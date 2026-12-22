@@ -5,7 +5,18 @@ import {
   polyToString as idealPolyToString,
 } from '../polynomial/ideal.js';
 import { derivativeOfAdditiveTerms } from '../expression-adapters/string-derivative.js';
-import { simplifyPolynomialText } from '../polynomial/canonical-form.js';
+import { type AssumptionInput } from './assumptions-store.js';
+import {
+  COMBINE_TARGETS,
+  type CasSimplifyOptions,
+  type CombineOptions,
+  type CombineTarget,
+  combineAst,
+  complexExpandAst,
+  functionExpandAst,
+  powerExpandAst,
+  simplifyExprAst,
+} from './symbolic-simplify.js';
 
 type f64 = number;
 
@@ -52,30 +63,72 @@ export function reduce(expr: string): string {
 }
 
 /**
- * Combine two expressions by addition.
+ * Combine terms of a target function family (`'log'`, `'ln'`, `'exp'`,
+ * `'power'`, `'sincos'`, `'sinhcosh'`, `'atan'`, `'gamma'`, `'trig'`, `'hyp'`,
+ * `'all'`, or an array of targets) matching MATLAB `combine(expr, target)`.
  *
- * @param a - First expression
- * @param b - Second expression
+ * For backwards compatibility, passing two arbitrary non-target expression
+ * strings `combine(a, b)` still returns `a.trim() + ' + ' + b.trim()`.
+ *
+ * @param expr - Expression string (or first summand for 2-expression addition)
+ * @param targetOrExpr - MATLAB target keyword / target array, or second expression string
+ * @param options - Optional MATLAB combine options (valid only with a target)
  * @returns Combined expression string
  */
-export function combine(a: string, b: string): string {
-  if (arguments.length !== 2 || typeof a !== 'string' || typeof b !== 'string') {
+export function combine(
+  expr: string,
+  target: CombineTarget | readonly CombineTarget[],
+  options?: CombineOptions
+): string;
+/** Combine two expression strings by addition (legacy 2-expression form). */
+export function combine(a: string, b: string): string;
+/** Implementation of `combine`. */
+export function combine(
+  a: string,
+  b: string | CombineTarget | readonly CombineTarget[],
+  options?: CombineOptions
+): string {
+  const isTargetArray = Array.isArray(b);
+  const isTargetString = typeof b === 'string' && COMBINE_TARGETS.has(b);
+  const hasOptions = options !== undefined;
+
+  if (typeof a !== 'string') {
     throw new TypeError('combine expects two string expressions');
+  }
+  if (isTargetArray) {
+    if (arguments.length > 3 || (hasOptions && (typeof options !== 'object' || options === null))) {
+      throw new TypeError('combine expects two string expressions');
+    }
+    return combineAst(a, b, options);
+  }
+  if (typeof b !== 'string') {
+    throw new TypeError('combine expects two string expressions');
+  }
+  if (arguments.length === 3) {
+    if (isTargetString && typeof options === 'object' && options !== null) {
+      return combineAst(a, b as CombineTarget, options);
+    }
+    throw new TypeError('combine expects two string expressions');
+  }
+  if (arguments.length !== 2) {
+    throw new TypeError('combine expects two string expressions');
+  }
+  if (isTargetString) {
+    return combineAst(a, b as CombineTarget);
   }
   return a.trim() + ' + ' + b.trim();
 }
 
 /**
- * Expand complex-valued expressions using i^2 = -1.
+ * Expand complex-valued expressions into real and imaginary parts assuming
+ * variables (other than `complexVars`) are real (Mathematica `ComplexExpand`).
  *
  * @param expr - Expression string
+ * @param complexVars - Optional list of variables treated as complex rather than real
  * @returns Expanded expression
  */
-export function complexExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/i\^2/g, '(-1)');
-  result = result.replace(/i\s*\*\s*i/g, '(-1)');
-  return result;
+export function complexExpand(expr: string, complexVars?: readonly string[]): string {
+  return complexExpandAst(expr, complexVars);
 }
 
 /**
@@ -94,29 +147,32 @@ export function normalForm(expr: string): string {
 }
 
 /**
- * Expand powers in an expression.
+ * Expand powers, roots, and logarithms over the parsed AST (Mathematica
+ * `PowerExpand`), respecting active or passed assumptions.
  *
  * @param expr - Expression string
+ * @param options - Optional local assumptions
  * @returns Expanded expression
  */
-export function powerExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/\((\w+)\s*\*\s*(\w+)\)\^(\d+)/g, '$1^$3 * $2^$3');
-  result = result.replace(
-    /\((\w+)\^(\d+)\)\^(\d+)/g,
-    (_: string, base: string, m: string, n: string) => base + '^' + parseInt(m) * parseInt(n)
-  );
-  return result;
+export function powerExpand(expr: string, options?: { assumptions?: AssumptionInput }): string {
+  return powerExpandAst(expr, options);
 }
 
 /**
- * Full simplification -- more aggressive than basic simplify.
+ * Full symbolic simplification — applies exact rational arithmetic, polynomial
+ * canonicalization & GCD cancellation, trigonometric & hyperbolic identities,
+ * exp/log/sqrt inverses, and assumption-aware rules over the parsed AST.
  *
  * @param expr - Expression string
+ * @param options - Optional simplification options (assumptions, complexityFunction, etc.)
  * @returns Fully simplified expression
  */
-export function fullSimplify(expr: string): string {
-  return simplifyPolynomialText(expr.trim()) ?? reduce(expr);
+export function fullSimplify(expr: string, options?: CasSimplifyOptions): string {
+  if (typeof expr !== 'string') {
+    throw new TypeError(`fullSimplify expects a string expression, got ${typeof expr}`);
+  }
+  const simplified = simplifyExprAst(expr, options);
+  return simplified === expr.trim() ? reduce(expr) : simplified;
 }
 
 /**
@@ -224,16 +280,12 @@ export function symbolicPartialDerivative(expr: string, variable: string): strin
 }
 
 /**
- * Expand special function expressions.
+ * Expand elementary and special function expressions over the parsed AST
+ * (Mathematica `FunctionExpand`).
  *
  * @param expr - Expression string
  * @returns Expanded expression
  */
 export function functionExpand(expr: string): string {
-  let result = expr;
-  result = result.replace(/exp\((\w+)\s*\+\s*(\w+)\)/g, 'exp($1)*exp($2)');
-  result = result.replace(/ln\((\w+)\s*\*\s*(\w+)\)/g, 'ln($1) + ln($2)');
-  result = result.replace(/ln\((\w+)\s*\/\s*(\w+)\)/g, 'ln($1) - ln($2)');
-  result = result.replace(/ln\((\w+)\^(\d+)\)/g, '$2*ln($1)');
-  return result;
+  return functionExpandAst(expr);
 }

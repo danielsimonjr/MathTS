@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1891 exports).
+> `@danielsimonjr/mathts-functions` (1949 exports).
 
 ### Functions by category
 
@@ -1591,7 +1591,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `stiffODESolver` (typed)
 `valueAndDerivativeAt` (scalar)
 
-**Signal Processing** (105):
+**Signal Processing** (106):
 `autoCorrelation` (typed)
 `bandpassFilter` (typed)
 `bartlettPSD` (typed)
@@ -1633,6 +1633,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `firwinBandpass` (signal)
 `flattopWindow` (signal)
 `fourier` (typed)
+`frac` (typed)
 `freqz` (factories)
 `gaussianWindow` (signal)
 `gaussPulse` (signal)
@@ -2105,10 +2106,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rate` (finance)
 `TimeValue` (finance)
 
-**Other exports (uncategorized)** (365):
+**Other exports (uncategorized)** (408):
 `acosd` (typed)
 `acotd` (typed)
 `acscd` (typed)
+`addSides` (cas)
+`applySides` (cas)
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
@@ -2117,8 +2120,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `asecd` (typed)
 `asind` (typed)
 `aslinearoperator` (numeric)
+`assumeAlso` (cas)
+`assumeFunction` (cas)
+`assumptionsOf` (cas)
 `atan2d` (typed)
 `atand` (typed)
+`between` (cas)
 `bicg` (numeric)
 `bicgstabl` (numeric)
 `bitrevorder` (signal)
@@ -2132,9 +2139,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `cgs` (numeric)
 `chop` (typed)
 `codataUncertainty` (support)
+`coeffsWithTerms` (cas)
 `colamd` (numeric)
 `colperm` (numeric)
 `compile` (support)
+`complexityFunction` (cas)
+`compose` (cas)
 `computeUncertainty` (cas)
 `convmtx` (signal)
 `convn` (signal)
@@ -2222,6 +2232,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `digitrevorder` (signal)
 `digits` (typed)
 `dissect` (numeric)
+`divideSides` (cas)
 `dmperm` (numeric)
 `dmsList` (typed)
 `dstn` (signal)
@@ -2232,6 +2243,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `emptyLike` (typed)
 `equilibrate` (numeric)
 `etree` (numeric)
+`excludedForms` (cas)
+`expandDenominator` (cas)
+`expandNumerator` (cas)
 `expmMultiply` (numeric)
 `eye` (typed)
 `factorized` (numeric)
@@ -2243,6 +2257,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `filter2` (signal)
 `floorDivide` (typed)
 `fourierParameters` (signal)
+`foxHReduce` (cas)
 `freqspace` (typed)
 `fromDMS` (typed)
 `fromfunction` (typed)
@@ -2252,10 +2267,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `frustumIntersectsSphere` (geometry)
 `fsst` (signal)
 `fullLike` (typed)
+`functionAnalytic` (cas)
+`functionBijective` (cas)
+`functionContinuous` (cas)
+`functionConvexity` (cas)
+`functionDiscontinuities` (cas)
+`functionMeromorphic` (cas)
 `functionSingularities` (cas)
+`functionSurjective` (cas)
 `funmMultiplyKrylov` (numeric)
 `fwht` (signal)
 `gcrotmk` (numeric)
+`generateConditions` (cas)
 `geomspace` (typed)
 `gudermannian` (typed)
 `haversineFn` (typed)
@@ -2263,6 +2286,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `hfft2` (signal)
 `hfftn` (signal)
 `hht` (signal)
+`horner` (cas)
 `icceps` (signal)
 `icpt` (signal)
 `idctn` (signal)
@@ -2331,11 +2355,13 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isSparseMatrix` (support)
 `isspmatrix` (numeric)
 `isSptriangular` (numeric)
+`isStrictInequality` (cas)
 `isString` (support)
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
 `lgmres` (numeric)
+`lhs` (cas)
 `linspace` (typed)
 `lobpcg` (numeric)
 `logpts` (typed)
@@ -2355,7 +2381,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`meijerGReduce` (cas)
 `meshgrid` (typed)
+`multiplySides` (cas)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
@@ -2369,14 +2397,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `nufft` (signal)
 `nufftn` (signal)
 `num` (typed)
+`numden` (cas)
 `numeratorDenominator` (typed)
 `oaconvolve` (signal)
 `onenormest` (numeric)
 `onesLike` (typed)
 `parallelAxis` (geometry)
+`partialFractionElements` (cas)
+`partialFractions` (cas)
 `pcg` (numeric)
 `pol2cart` (typed)
 `pol2xy` (typed)
+`polynomialExpressionQ` (cas)
 `pow2` (signal)
 `precision` (typed)
 `prevFastLen` (signal)
@@ -2387,17 +2419,22 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`rationalExpressionQ` (cas)
 `rceps` (signal)
 `realExponent` (typed)
 `realValuedNumberQ` (typed)
+`refine` (cas)
+`regionFunction` (cas)
 `repelem` (typed)
 `repmat` (typed)
 `rfft2` (signal)
 `rfftn` (signal)
+`rhs` (cas)
 `rotateTensor` (geometry)
 `secd` (typed)
 `setAccuracy` (typed)
 `setPrecision` (typed)
+`simplifyFraction` (cas)
 `sincUnnormalized` (typed)
 `sind` (typed)
 `sinpi` (typed)
@@ -2432,12 +2469,16 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
 `stftmag2sig` (signal)
+`strictInequalities` (cas)
+`subexpr` (cas)
+`subtractSides` (cas)
 `symamd` (numeric)
 `symbfact` (numeric)
 `symmlq` (numeric)
 `symrcm` (numeric)
 `tand` (typed)
 `tfqmr` (numeric)
+`timeConstraint` (cas)
 `tobsr` (numeric)
 `tocoo` (numeric)
 `tocsc` (numeric)
@@ -2445,7 +2486,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `todia` (numeric)
 `todok` (numeric)
 `tolil` (numeric)
+`transformationFunctions` (cas)
 `tri` (typed)
+`trigFactor` (typed)
 `unmesh` (numeric)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
@@ -2463,6 +2506,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 `vmd` (signal)
+`withAssumptions` (cas)
 `wvd` (signal)
 `xcorr2` (signal)
 `xspectrogram` (signal)
@@ -2472,8 +2516,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `xyz2sph` (typed)
 `zerosLike` (typed)
 
-### Constants & values (85)
+### Constants & values (99)
 
+`$Assumptions`
 `Algebraics`
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -2481,6 +2526,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `bohrMagneton`
 `bohrRadius`
 `boltzmann`
+`Booleans`
 `CAS_BATCH_THRESHOLD`
 `CENTRALITY_WORKER_THRESHOLD`
 `classicalElectronRadius`
@@ -2534,8 +2580,17 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `molarPlanckConstant`
 `molarVolume`
 `MUTATE_CONSTANT_NEGATE_PROBABILITY`
+`NegativeIntegers`
+`NegativeRationals`
+`NegativeReals`
 `neutronMass`
 `nodeOperations`
+`NonNegativeIntegers`
+`NonNegativeRationals`
+`NonNegativeReals`
+`NonPositiveIntegers`
+`NonPositiveRationals`
+`NonPositiveReals`
 `nuclearMagneton`
 `planckCharge`
 `planckConstant`
@@ -2543,6 +2598,9 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `planckMass`
 `planckTemperature`
 `planckTime`
+`PositiveIntegers`
+`PositiveRationals`
+`PositiveReals`
 `protonMass`
 `quantumOfCirculation`
 `reducedPlanckConstant`

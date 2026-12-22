@@ -1,4 +1,56 @@
-import { assumptions } from './helpers.js';
+/**
+ * Symbolic assumptions API (`assume`, `assumeAlso`, `assumeFunction`,
+ * `getAssumptions`, `clearAssumptions`, `assumptionsOf`, `withAssumptions`,
+ * `$Assumptions`, and all 13 mathematical domain constants) (#1618).
+ *
+ * @packageDocumentation
+ */
+
+import {
+  $Assumptions,
+  type AssumeOptions,
+  type AssumptionDomain,
+  type AssumptionInput,
+  Booleans,
+  NegativeIntegers,
+  NegativeRationals,
+  NegativeReals,
+  NonNegativeIntegers,
+  NonNegativeRationals,
+  NonNegativeReals,
+  NonPositiveIntegers,
+  NonPositiveRationals,
+  NonPositiveReals,
+  PositiveIntegers,
+  PositiveRationals,
+  PositiveReals,
+  assumptions,
+  assumptionsOf,
+  isAssumptionDomain,
+  normalizeAssumptionTarget,
+  setGlobalAssumption,
+  withAssumptions,
+} from '../../typed/algebra/assumptions-store.js';
+
+export {
+  $Assumptions,
+  Booleans,
+  NegativeIntegers,
+  NegativeRationals,
+  NegativeReals,
+  NonNegativeIntegers,
+  NonNegativeRationals,
+  NonNegativeReals,
+  NonPositiveIntegers,
+  NonPositiveRationals,
+  NonPositiveReals,
+  PositiveIntegers,
+  PositiveRationals,
+  PositiveReals,
+  assumptionsOf,
+  withAssumptions,
+};
+export type { AssumeOptions, AssumptionDomain, AssumptionInput };
 
 /** Numeric interval constraint for a variable (Mathcad `RealRange` / inequality assumptions). */
 export interface AssumptionBounds {
@@ -15,21 +67,9 @@ export interface AssumptionBounds {
 /** Per-variable interval bounds registered by {@link assume}. */
 const assumptionBounds = new Map<string, AssumptionBounds>();
 
-const VALID_PROPERTIES = [
-  'real',
-  'positive',
-  'negative',
-  'integer',
-  'nonzero',
-  'nonnegative',
-  'nonpositive',
-  'rational',
-  'even',
-  'odd',
-] as const;
-
 function intersectBounds(varName: string, next: Partial<AssumptionBounds>): void {
-  const cur: AssumptionBounds = assumptionBounds.get(varName) ?? {
+  const key = normalizeAssumptionTarget(varName);
+  const cur: AssumptionBounds = assumptionBounds.get(key) ?? {
     min: -Infinity,
     max: Infinity,
     minInclusive: false,
@@ -51,50 +91,49 @@ function intersectBounds(varName: string, next: Partial<AssumptionBounds>): void
       cur.maxInclusive = cur.maxInclusive && (next.maxInclusive ?? false);
     }
   }
-  assumptionBounds.set(varName, cur);
+  assumptionBounds.set(key, cur);
 }
 
-function addProperty(varName: string, property: string): void {
-  if (!assumptions.has(varName)) {
-    assumptions.set(varName, new Set());
-  }
-  assumptions.get(varName)!.add(property);
-  if (property === 'positive') intersectBounds(varName, { min: 0, minInclusive: false });
-  else if (property === 'nonnegative') intersectBounds(varName, { min: 0, minInclusive: true });
-  else if (property === 'negative') intersectBounds(varName, { max: 0, maxInclusive: false });
-  else if (property === 'nonpositive') intersectBounds(varName, { max: 0, maxInclusive: true });
+function syncSignBounds(varName: string): void {
+  const key = normalizeAssumptionTarget(varName);
+  const props = assumptionsOf(key);
+  if (props.has('positive')) intersectBounds(key, { min: 0, minInclusive: false });
+  else if (props.has('nonnegative')) intersectBounds(key, { min: 0, minInclusive: true });
+  if (props.has('negative')) intersectBounds(key, { max: 0, maxInclusive: false });
+  else if (props.has('nonpositive')) intersectBounds(key, { max: 0, maxInclusive: true });
 }
 
 /**
- * Declare an assumption about a variable's properties or numeric range.
+ * Declare an assumption about a variable's or function's properties, numeric
+ * interval range (`RealRange`), or relational/domain statement such as
+ * `'x > 0'`, `'0 < x <= 5'`, `'f(x) > 0'`, or `'Element(x, PositiveReals)'`.
  *
- * Supports:
- * - Named properties: `assume('x', 'positive')`, `assume('n', 'integer')`,
- *   `assume('x', 'real')`, `'negative'`, `'nonzero'`, `'nonnegative'`,
- *   `'nonpositive'`, `'rational'`, `'even'`, `'odd'`.
- * - Range objects (Mathcad `RealRange`): `assume('x', { min: 0, max: 1, minInclusive: true, maxInclusive: false })`.
- * - Single-argument inequalities: `assume('x > 0')`, `assume('x >= 2')`, `assume('0 < x <= 5')`.
+ * By default accumulates onto existing assumptions on the target (preserving
+ * MathTS behavior). Pass `{ replace: true }` for MATLAB-style replacement.
  *
- * @param varNameOrCond - Variable name, or single-argument inequality condition string
- * @param propertyOrRange - Property name or `RealRange` bounds object (when 1st arg is a variable name)
+ * @param targetOrStatement - Variable name, function name/call (`'f'` or `'f(x)'`), or relational statement
+ * @param propertyOrRange - Property name (`'real'`, `'positive'`, `'PositiveReals'`, ...), {@link AssumptionDomain}, or `RealRange` bounds object
+ * @param options - Optional `{ replace?: boolean }` flag
  *
  * @example
  * assume('x', 'positive')
- * assume('n', 'integer')
- * assume('x > 0')
+ * assume('n', PositiveIntegers)
+ * assume('f(x)', 'positive')
+ * assume('0 < x <= 5')
+ * assume('r', { min: 2, max: 10, minInclusive: true, maxInclusive: false })
  */
 export function assume(
-  varNameOrCond: string,
-  propertyOrRange?: string | Partial<AssumptionBounds>
+  targetOrStatement: string,
+  propertyOrRange?: string | AssumptionDomain | Partial<AssumptionBounds>,
+  options?: AssumeOptions
 ): void {
-  if (typeof varNameOrCond !== 'string' || varNameOrCond.trim() === '') {
+  if (typeof targetOrStatement !== 'string' || targetOrStatement.trim() === '') {
     throw new TypeError('assume: variable name or condition must be a non-empty string');
   }
 
-  // Single-argument inequality form: e.g. 'x > 0', 'x >= 1', '0 < x <= 5', 'x != 0'
+  // Single-argument form: chained numeric bounds, simple numeric inequalities, or general statement
   if (propertyOrRange === undefined) {
-    const cond = varNameOrCond.trim();
-    // Chained bound: a (<|<=) x (<|<=) b
+    const cond = targetOrStatement.trim();
     const chained = cond.match(
       /^(-?\d+(?:\.\d+)?)\s*(<=|<)\s*([A-Za-z_]\w*)\s*(<=|<)\s*(-?\d+(?:\.\d+)?)$/
     );
@@ -104,72 +143,128 @@ export function assume(
       const v = chained[3];
       const hiInc = chained[4] === '<=';
       const hi = Number(chained[5]);
-      addProperty(v, 'real');
+      if (options?.replace === true) assumptionBounds.delete(v);
+      setGlobalAssumption(v, 'real', options);
       intersectBounds(v, { min: lo, minInclusive: loInc, max: hi, maxInclusive: hiInc });
-      if (lo > 0 || (lo === 0 && !loInc)) addProperty(v, 'positive');
-      else if (lo === 0 && loInc) addProperty(v, 'nonnegative');
-      if (hi < 0 || (hi === 0 && !hiInc)) addProperty(v, 'negative');
-      else if (hi === 0 && hiInc) addProperty(v, 'nonpositive');
+      if (lo > 0 || (lo === 0 && !loInc)) setGlobalAssumption(v, 'positive', { replace: false });
+      else if (lo === 0 && loInc) setGlobalAssumption(v, 'nonnegative', { replace: false });
+      if (hi < 0 || (hi === 0 && !hiInc)) setGlobalAssumption(v, 'negative', { replace: false });
+      else if (hi === 0 && hiInc) setGlobalAssumption(v, 'nonpositive', { replace: false });
       return;
     }
+
     const simple = cond.match(/^([A-Za-z_]\w*)\s*(>=|<=|>|<|!=|~=)\s*(-?\d+(?:\.\d+)?)$/);
     if (simple) {
       const v = simple[1];
       const op = simple[2];
       const num = Number(simple[3]);
-      addProperty(v, 'real');
+      if (options?.replace === true) assumptionBounds.delete(v);
+      setGlobalAssumption(v, 'real', options);
       if (op === '>') {
         intersectBounds(v, { min: num, minInclusive: false });
-        if (num >= 0) addProperty(v, 'positive');
+        if (num >= 0) setGlobalAssumption(v, 'positive', { replace: false });
       } else if (op === '>=') {
         intersectBounds(v, { min: num, minInclusive: true });
-        if (num > 0) addProperty(v, 'positive');
-        else if (num === 0) addProperty(v, 'nonnegative');
+        if (num > 0) setGlobalAssumption(v, 'positive', { replace: false });
+        else if (num === 0) setGlobalAssumption(v, 'nonnegative', { replace: false });
       } else if (op === '<') {
         intersectBounds(v, { max: num, maxInclusive: false });
-        if (num <= 0) addProperty(v, 'negative');
+        if (num <= 0) setGlobalAssumption(v, 'negative', { replace: false });
       } else if (op === '<=') {
         intersectBounds(v, { max: num, maxInclusive: true });
-        if (num < 0) addProperty(v, 'negative');
-        else if (num === 0) addProperty(v, 'nonpositive');
+        if (num < 0) setGlobalAssumption(v, 'negative', { replace: false });
+        else if (num === 0) setGlobalAssumption(v, 'nonpositive', { replace: false });
       } else if ((op === '!=' || op === '~=') && num === 0) {
-        addProperty(v, 'nonzero');
+        setGlobalAssumption(v, 'nonzero', { replace: false });
       }
       return;
     }
-    throw new Error(`assume: unrecognized condition '${cond}'`);
+
+    setGlobalAssumption(targetOrStatement, undefined, options);
+    return;
   }
 
   // Range-object form (Mathcad RealRange)
-  if (typeof propertyOrRange === 'object' && propertyOrRange !== null) {
-    const v = varNameOrCond.trim();
-    addProperty(v, 'real');
+  if (
+    typeof propertyOrRange === 'object' &&
+    propertyOrRange !== null &&
+    !isAssumptionDomain(propertyOrRange)
+  ) {
+    const v = normalizeAssumptionTarget(targetOrStatement);
+    if (options?.replace === true) assumptionBounds.delete(v);
+    setGlobalAssumption(v, 'real', options);
     intersectBounds(v, propertyOrRange);
     const b = assumptionBounds.get(v);
     if (b) {
-      if (b.min > 0 || (b.min === 0 && !b.minInclusive)) addProperty(v, 'positive');
-      else if (b.min === 0 && b.minInclusive) addProperty(v, 'nonnegative');
-      if (b.max < 0 || (b.max === 0 && !b.maxInclusive)) addProperty(v, 'negative');
-      else if (b.max === 0 && b.maxInclusive) addProperty(v, 'nonpositive');
+      if (b.min > 0 || (b.min === 0 && !b.minInclusive)) {
+        setGlobalAssumption(v, 'positive', { replace: false });
+      } else if (b.min === 0 && b.minInclusive) {
+        setGlobalAssumption(v, 'nonnegative', { replace: false });
+      }
+      if (b.max < 0 || (b.max === 0 && !b.maxInclusive)) {
+        setGlobalAssumption(v, 'negative', { replace: false });
+      } else if (b.max === 0 && b.maxInclusive) {
+        setGlobalAssumption(v, 'nonpositive', { replace: false });
+      }
     }
     return;
   }
 
-  const property = propertyOrRange;
-  if (!(VALID_PROPERTIES as readonly string[]).includes(property)) {
-    throw new Error(`Unknown property '${property}'. Valid: ${VALID_PROPERTIES.join(', ')}`);
-  }
-  addProperty(varNameOrCond, property);
+  const key = normalizeAssumptionTarget(targetOrStatement);
+  if (options?.replace === true) assumptionBounds.delete(key);
+  setGlobalAssumption(targetOrStatement, propertyOrRange, options);
+  syncSignBounds(key);
 }
 
 /**
- * Query assumptions about a variable.
+ * Append an additional assumption onto a variable or function without clearing
+ * existing assumptions (MATLAB `assumeAlso` equivalent).
  *
- * @param varName - Variable name
- * @returns Set of assumed properties, or empty set if none
+ * @param targetOrStatement - Variable name, function name/call, or relational statement
+ * @param property - Property name, {@link AssumptionDomain}, or `RealRange` bounds object (omit when passing a relational statement)
+ *
+ * @example
+ * assume('x', 'real')
+ * assumeAlso('x', 'positive')
+ */
+export function assumeAlso(
+  targetOrStatement: string,
+  property?: string | AssumptionDomain | Partial<AssumptionBounds>
+): void {
+  assume(targetOrStatement, property, { replace: false });
+}
+
+/**
+ * Declare a symbolic assumption on a function name or function application
+ * (Mathcad `assume` on functions equivalent).
+ *
+ * Consulted automatically by `assumptionsOf`, `casSimplify`, `fullSimplify`,
+ * `powerExpand`, and `refine` when simplifying expressions such as
+ * `sqrt(f(x)^2)` or `abs(f(x))`.
+ *
+ * @param fnOrCall - Function name (`'f'`) or call (`'f(x)'`)
+ * @param property - Property name or {@link AssumptionDomain}
+ * @param options - Optional `{ replace?: boolean }` flag
+ */
+export function assumeFunction(
+  fnOrCall: string,
+  property: string | AssumptionDomain,
+  options?: AssumeOptions
+): void {
+  if (typeof fnOrCall !== 'string' || fnOrCall.trim().length === 0) {
+    throw new TypeError('assumeFunction expects a non-empty function name or call string');
+  }
+  setGlobalAssumption(fnOrCall, property, options);
+}
+
+/**
+ * Query directly stored assumptions about a variable or function.
+ *
+ * @param varName - Variable or function target name
+ * @returns Set of stored properties, or empty set if none
  */
 export function getAssumptions(varName: string): Set<string> {
-  return assumptions.get(varName) ?? new Set();
+  return assumptions.get(normalizeAssumptionTarget(varName)) ?? new Set();
 }
 
 /**
@@ -179,52 +274,33 @@ export function getAssumptions(varName: string): Set<string> {
  * @returns Interval bounds, or `undefined` when no bounds have been declared
  */
 export function getAssumptionBounds(varName: string): AssumptionBounds | undefined {
-  const b = assumptionBounds.get(varName);
+  const b = assumptionBounds.get(normalizeAssumptionTarget(varName));
   return b ? { ...b } : undefined;
 }
 
 /**
- * Test whether a variable satisfies an implied assumption property (e.g.,
- * `'positive'` implies `'real'`, `'nonnegative'`, `'nonzero'`; `'integer'`
- * implies `'real'` and `'rational'`).
+ * Test whether a variable or function satisfies an implied assumption property
+ * (e.g., `'positive'` implies `'real'`, `'nonnegative'`, `'nonzero'`;
+ * `'integer'` implies `'real'` and `'rational'`).
  *
- * @param varName - Variable name
+ * @param varName - Variable or function target name
  * @param property - Property to test
  * @returns True if `varName` is known to satisfy `property`
  */
 export function hasAssumption(varName: string, property: string): boolean {
-  const set = assumptions.get(varName);
-  if (!set || set.size === 0) return false;
-  if (set.has(property)) return true;
-  if (property === 'real') {
-    return (
-      set.has('positive') ||
-      set.has('negative') ||
-      set.has('nonnegative') ||
-      set.has('nonpositive') ||
-      set.has('integer') ||
-      set.has('rational') ||
-      set.has('even') ||
-      set.has('odd')
-    );
-  }
-  if (property === 'nonnegative') return set.has('positive');
-  if (property === 'nonpositive') return set.has('negative');
-  if (property === 'nonzero') return set.has('positive') || set.has('negative');
-  if (property === 'integer') return set.has('even') || set.has('odd');
-  if (property === 'rational') return set.has('integer') || set.has('even') || set.has('odd');
-  return false;
+  return assumptionsOf(varName).has(property);
 }
 
 /**
- * Clear all assumptions about a variable (or all variables).
+ * Clear all assumptions about a variable or function (or all targets when omitted).
  *
- * @param varName - Variable name, or undefined to clear all
+ * @param varName - Variable/function name, or undefined to clear all
  */
 export function clearAssumptions(varName?: string): void {
   if (varName) {
-    assumptions.delete(varName);
-    assumptionBounds.delete(varName);
+    const key = normalizeAssumptionTarget(varName);
+    assumptions.delete(key);
+    assumptionBounds.delete(key);
   } else {
     assumptions.clear();
     assumptionBounds.clear();

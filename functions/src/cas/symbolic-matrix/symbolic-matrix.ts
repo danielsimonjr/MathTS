@@ -310,10 +310,19 @@ function sConj(expr: string): string {
     const otherVars = variables(s).filter((v) => v !== 'i');
     if (otherVars.every((v) => hasAssumption(v, 'real'))) {
       const flipped = s.replace(/\bi\b/g, '(-i)');
-      return symScalarSimplify(flipped)
+      const simplified = symScalarSimplify(flipped)
         .replace(/\+\s*\(-i\)/g, '- i')
         .replace(/-\s*\(-i\)/g, '+ i')
         .replace(/^\(-i\)$/, '-i');
+      const leadNegI = /^-(?:(\d+(?:\.\d+)?\*))?i\s*\+\s*(.+)$/.exec(simplified);
+      if (leadNegI) {
+        return `${leadNegI[2]} - ${leadNegI[1] ?? ''}i`;
+      }
+      const leadPosI = /^(?:(\d+(?:\.\d+)?\*))?i\s*\+\s*(.+)$/.exec(simplified);
+      if (leadPosI) {
+        return `${leadPosI[2]} + ${leadPosI[1] ?? ''}i`;
+      }
+      return simplified;
     }
   }
   const free = variables(s);

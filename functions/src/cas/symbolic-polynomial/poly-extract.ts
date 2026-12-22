@@ -261,34 +261,6 @@ export function CoefficientList(
 }
 
 /**
- * Extract polynomial coefficients from a symbolic expression string or numeric
- * coefficient array (Mathcad `coeffs` / MATLAB `coeffs`).
- *
- * Returns ascending coefficients `[c_0, c_1, ..., c_d]` (for univariate string
- * input, matching Mathcad `coeffs(poly, x)` and `CoefficientList`). For a
- * numeric array, delegates to trimmed ascending coefficients.
- *
- * @param exprOrCoeffs - Polynomial expression string or numeric coefficient vector
- * @param vars - Variable name or array of variable names
- * @returns Ascending coefficient list (strings for expressions, numbers for numeric arrays)
- */
-export function coeffs(exprOrCoeffs: readonly number[] | Float64Array): number[];
-export function coeffs(expr: string, variable?: string): string[];
-export function coeffs(expr: string, vars: readonly string[]): NestedCoefficientList;
-export function coeffs(
-  exprOrCoeffs: string | readonly number[] | Float64Array,
-  vars?: string | readonly string[]
-): number[] | NestedCoefficientList {
-  if (isNumericVector(exprOrCoeffs)) {
-    return CoefficientList(exprOrCoeffs);
-  }
-  if (typeof vars === 'string' || vars === undefined) {
-    return CoefficientList(exprOrCoeffs, vars);
-  }
-  return CoefficientList(exprOrCoeffs, vars);
-}
-
-/**
  * Return the highest power (degree) of `variable` in a symbolic polynomial
  * expression, or the degree of a numeric coefficient vector.
  *

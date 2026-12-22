@@ -1,10 +1,9 @@
 // Real polynomial and rational CAS engines for casExpand and casFactor.
 import { expand as algebraExpand, factor as algebraFactor } from '../../typed/algebra.js';
 import { _casDerivativeOne } from './helpers.js';
-import { simplifyPolynomialText } from '../../typed/polynomial/canonical-form.js';
-import { hasAssumption } from './assumptions.js';
+import { type CasSimplifyOptions, simplifyExprAst } from '../../typed/algebra/symbolic-simplify.js';
 import { operatorName, parseTree } from './syntax-tree.js';
-import { _evalNumeric, assumptions, type ParsedNode as MathNode } from './helpers.js';
+import { _evalNumeric, type ParsedNode as MathNode } from './helpers.js';
 import { Factor, type FactorOptions } from '../symbolic-polynomial/poly-factor-ext.js';
 
 // =============================================================================
@@ -20,116 +19,29 @@ import { Factor, type FactorOptions } from '../symbolic-polynomial/poly-factor-e
 export const CAS_BATCH_THRESHOLD = 16;
 
 /**
- * Apply variable assumptions registered via `assume(...)` to simplify radical,
- * absolute-value, sign, conjugate, exponential/log, and integer-multiple trig
- * subexpressions. Runs only when at least one assumption is active so the
- * zero-assumption fast path stays untouched.
- */
-function applyAssumptionRewrites(expr: string): string {
-  if (assumptions.size === 0) return expr;
-  let cur = expr;
-  for (let pass = 0; pass < 4; pass++) {
-    const prev = cur;
-    // sqrt(x^2) and sqrt(x^(2k))
-    cur = cur.replace(
-      /sqrt\(\s*([A-Za-z_]\w*)\s*\^\s*(\d+)\s*\)/g,
-      (m, v: string, pStr: string) => {
-        const p = Number(pStr);
-        if (p % 2 !== 0 || p < 2) return m;
-        const half = p / 2;
-        const powText = half === 1 ? v : `${v}^${half}`;
-        if (hasAssumption(v, 'positive') || hasAssumption(v, 'nonnegative')) return powText;
-        if (hasAssumption(v, 'negative')) return half % 2 === 1 ? `(-${powText})` : powText;
-        if (hasAssumption(v, 'real')) return half % 2 === 0 ? powText : `abs(${powText})`;
-        return m;
-      }
-    );
-    // abs(x^2k) -> x^(2k) for real x; abs(x) -> x or -x
-    cur = cur.replace(/abs\(\s*([A-Za-z_]\w*)\s*\^\s*(\d+)\s*\)/g, (m, v: string, pStr: string) => {
-      const p = Number(pStr);
-      if (p % 2 === 0 && hasAssumption(v, 'real')) return `${v}^${p}`;
-      if (hasAssumption(v, 'positive') || hasAssumption(v, 'nonnegative')) return `${v}^${p}`;
-      if (hasAssumption(v, 'negative')) return p % 2 === 1 ? `(-${v}^${p})` : `${v}^${p}`;
-      return m;
-    });
-    cur = cur.replace(/abs\(\s*([A-Za-z_]\w*)\s*\)/g, (m, v: string) => {
-      if (hasAssumption(v, 'positive') || hasAssumption(v, 'nonnegative')) return v;
-      if (hasAssumption(v, 'negative')) return `(-${v})`;
-      return m;
-    });
-    // sign(x) -> 1 or -1
-    cur = cur.replace(/sign\(\s*([A-Za-z_]\w*)\s*\)/g, (m, v: string) => {
-      if (hasAssumption(v, 'positive')) return '1';
-      if (hasAssumption(v, 'negative')) return '(-1)';
-      return m;
-    });
-    // conj(x) -> x, re(x) -> x, im(x) -> 0 for real x
-    cur = cur.replace(/conj\(\s*([A-Za-z_]\w*)\s*\)/g, (m, v: string) =>
-      hasAssumption(v, 'real') ? v : m
-    );
-    cur = cur.replace(/re\(\s*([A-Za-z_]\w*)\s*\)/g, (m, v: string) =>
-      hasAssumption(v, 'real') ? v : m
-    );
-    cur = cur.replace(/im\(\s*([A-Za-z_]\w*)\s*\)/g, (m, v: string) =>
-      hasAssumption(v, 'real') ? '0' : m
-    );
-    // log(exp(x)) -> x for real x; exp(log(x)) -> x for positive x
-    cur = cur.replace(/(?:log|ln)\(\s*exp\(\s*([A-Za-z_]\w*)\s*\)\s*\)/g, (m, v: string) =>
-      hasAssumption(v, 'real') ? v : m
-    );
-    cur = cur.replace(/exp\(\s*(?:log|ln)\(\s*([A-Za-z_]\w*)\s*\)\s*\)/g, (m, v: string) =>
-      hasAssumption(v, 'positive') ? v : m
-    );
-    // sin(n*pi) -> 0, cos(n*pi) -> (-1)^n (or 1/-1 for even/odd), (-1)^(2*n) -> 1
-    cur = cur.replace(
-      /sin\(\s*(?:([A-Za-z_]\w*)\s*\*\s*pi|pi\s*\*\s*([A-Za-z_]\w*))\s*\)/g,
-      (m, v1: string | undefined, v2: string | undefined) => {
-        const v = v1 ?? v2 ?? '';
-        return hasAssumption(v, 'integer') ? '0' : m;
-      }
-    );
-    cur = cur.replace(
-      /cos\(\s*(?:([A-Za-z_]\w*)\s*\*\s*pi|pi\s*\*\s*([A-Za-z_]\w*))\s*\)/g,
-      (m, v1: string | undefined, v2: string | undefined) => {
-        const v = v1 ?? v2 ?? '';
-        if (hasAssumption(v, 'even')) return '1';
-        if (hasAssumption(v, 'odd')) return '(-1)';
-        return hasAssumption(v, 'integer') ? `(-1)^${v}` : m;
-      }
-    );
-    cur = cur.replace(/\(\s*-1\s*\)\s*\^\s*\(\s*2\s*\*\s*([A-Za-z_]\w*)\s*\)/g, (m, v: string) =>
-      hasAssumption(v, 'integer') ? '1' : m
-    );
-    if (cur === prev) break;
-  }
-  // Unwrap trivial outer parentheses around a signed/simple result like '(-x)' -> '-x'
-  const unwrapped = cur.match(/^\(\s*(-?[A-Za-z0-9_^]+)\s*\)$/);
-  if (unwrapped) cur = unwrapped[1];
-  return cur;
-}
-
-/**
  * Self-contained simplify kernel.
  *
- * Applies algebraic identity rules and active variable assumptions (`assume`)
- * to a single expression string:
- * - Remove multiplication by 1
- * - Remove addition/subtraction of 0
- * - Collapse x^0 → 1, x^1 → x
- * - Evaluate pure-numeric sub-expressions
- * - Combine like-terms for simple polynomial patterns (2*x + x → 3*x)
- * - Apply assumption-backed rewrites (`sqrt(x^2) → x` when `x` is positive)
+ * Applies algebraic, rational-GCD, trigonometric, exponential/logarithmic,
+ * exact-rational, and assumption-aware simplification rules over the AST.
  *
  * @internal
  */
-function _casSimplifyOne(expr: string): string {
-  const original = applyAssumptionRewrites(expr.trim());
-  const text = applyAssumptionRewrites(simplifyPolynomialText(original) ?? original);
-  if (/^[\d\s+\-*/().^]+$/.test(text)) return _evalNumeric(text) ?? text;
+function _casSimplifyOne(expr: string, options?: CasSimplifyOptions): string {
+  const original = expr.trim();
+  if (original.length === 0) return original;
+  const text = simplifyExprAst(original, options);
+  // Keep pure integer/decimal arithmetic evaluation for expressions without rational fractions
+  if (/^[\d\s+\-*().^]+$/.test(text)) return _evalNumeric(text) ?? text;
 
   // Keep constants before non-polynomial terms, but only move a complete
   // operand of the outermost addition. Never split a nested sum.
-  if (!text.includes('(')) return text || '0';
+  if (
+    !text.includes('(') ||
+    options?.complexityFunction !== undefined ||
+    options?.excludedForms !== undefined
+  ) {
+    return text || '0';
+  }
   const tree = parseTree(text);
   if (tree && operatorName(tree) === 'add' && tree.args?.[1]?.type === 'ConstantNode') {
     const right = tree.args[1];
@@ -160,47 +72,52 @@ function _nodeToStr(expr: string | MathNode): string {
 /**
  * Simplify a single expression (CAS batch-capable variant).
  *
- * Named `casSimplify` to avoid ambiguity with the factory-generated
- * `simplify` from the mathjs compatibility layer.  Both perform algebraic
- * simplification; this one uses string-level pattern matching and supports
- * a batch-array overload for array inputs.
+ * Applies exact rational arithmetic, polynomial GCD cancellation (univariate
+ * and multivariate), trigonometric/hyperbolic identities, exp/log inverses,
+ * and assumption-aware simplification over the parsed AST.
  *
  * @param expr - Expression string or parsed MathNode
+ * @param options - Optional CAS simplification options (`assumptions`, `complexityFunction`, `excludedForms`, `transformationFunctions`, `timeConstraint`)
  * @returns Simplified expression string
  *
  * @example
- * casSimplify('x + x')   // => '2*x'
- * casSimplify('1*y')     // => 'y'
- * casSimplify('2 * 3')   // => '6'
+ * casSimplify('x + x')               // => '2*x'
+ * casSimplify('(x^2 - 1)/(x - 1)')   // => 'x + 1'
+ * casSimplify('sin(x)^2 + cos(x)^2') // => '1'
  */
-export function casSimplify(expr: string | MathNode): string;
+export function casSimplify(expr: string | MathNode, options?: CasSimplifyOptions): string;
 /**
  * Simplify an array of expressions (batch overload).
  *
  * Arrays are processed synchronously in-process.
  *
  * @param exprs - Array of expression strings (or MathNodes)
+ * @param options - Optional CAS simplification options
  * @returns Promise resolving to an array of simplified expression strings
  *
  * @example
  * await casSimplify(['x + x', '2 * 3']) // => ['2*x', '6']
  */
-export function casSimplify(exprs: Array<string | MathNode>): Promise<string[]>;
+export function casSimplify(
+  exprs: Array<string | MathNode>,
+  options?: CasSimplifyOptions
+): Promise<string[]>;
 /**
  * Implementation of the `casSimplify` overloads.
  *
  * One expression gives a string. An array gives a Promise of an array of strings.
  */
 export function casSimplify(
-  input: string | MathNode | Array<string | MathNode>
+  input: string | MathNode | Array<string | MathNode>,
+  options?: CasSimplifyOptions
 ): string | Promise<string[]> {
   if (!Array.isArray(input)) {
     // Single expression — synchronous path
-    return _casSimplifyOne(_nodeToStr(input));
+    return _casSimplifyOne(_nodeToStr(input), options);
   }
 
   const strs = input.map(_nodeToStr);
-  return Promise.resolve(strs.map(_casSimplifyOne));
+  return Promise.resolve(strs.map((s) => _casSimplifyOne(s, options)));
 }
 
 /**

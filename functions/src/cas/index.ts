@@ -13,6 +13,7 @@
  */
 
 export * from './symbolic-core/symbolic.js';
+export * from './formula/index.js';
 
 export { symbolicIntegral } from './integration/symbolic-integral.js';
 
@@ -41,7 +42,6 @@ export {
   extractSymbolicPolynomial,
   Coefficient,
   CoefficientList,
-  coeffs,
   Exponent,
   Collect,
   CoefficientArrays,
