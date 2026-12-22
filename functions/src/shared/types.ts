@@ -13,8 +13,8 @@ export type {
 // Type aliases for common types used internally
 /** The BigNumber type: the local Decimal class. */
 export type BigNumber = import('@danielsimonjr/mathts-core/factory-substrate').Decimal;
-/** The Complex type from `complex.js`. */
-export type Complex = import('complex.js').default;
+/** The Complex type: the native Complex class from `@danielsimonjr/mathts-core`. */
+export type Complex = import('@danielsimonjr/mathts-core').Complex;
 /** The Fraction type from `fraction.js`. */
 export type Fraction = import('fraction.js').default;
 

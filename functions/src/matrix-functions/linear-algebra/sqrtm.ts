@@ -16,8 +16,7 @@ import { isMatrix } from '../../shared/is.js';
 import { DenseMatrix, matrixSqrtm } from '@danielsimonjr/mathts-matrix';
 
 // Type definitions
-import type { BigNumber } from '@danielsimonjr/mathts-core';
-import type { Complex } from 'complex.js';
+import type { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 
 /** Scalar types supported by sqrtm */
 type Scalar = number | BigNumber | Complex;
