@@ -16,6 +16,8 @@ export type Prim =
       cy: number;
       r: number;
       fill: string;
+      stroke?: string;
+      w?: number;
       opacity?: number;
       live?: string;
     }

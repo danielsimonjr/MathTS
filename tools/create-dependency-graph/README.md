@@ -26,7 +26,7 @@ npm run build:exe:linux   # dist/create-dependency-graph (node22-linux-x64)
 dist/create-dependency-graph --root=<repo root>
 ```
 
-`build:exe` first bundles the source and `js-yaml` into `dist/create-dependency-graph.cjs`
+`build:exe` first bundles the source and `yaml` into `dist/create-dependency-graph.cjs`
 with esbuild (`npm run build:bundle`), then packs that file with pkg; see
 [`tools/README.md`](../README.md#standalone-executables-buildexe).
 

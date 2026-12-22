@@ -191,6 +191,9 @@
       "COMPLEX_ZERO": {
         "kind": "object"
       },
+      "ChopInput": {
+        "kind": "type"
+      },
       "Complex": {
         "kind": "function"
       },
@@ -326,6 +329,9 @@
       "LOG2E": {
         "kind": "number"
       },
+      "MACHINE_EPSILON": {
+        "kind": "number"
+      },
       "MATHTS_CONVERSIONS": {
         "kind": "object"
       },
@@ -334,6 +340,9 @@
       },
       "MAX_UNIT_STRING_LENGTH": {
         "kind": "number"
+      },
+      "MappableMatrix": {
+        "kind": "type"
       },
       "MathError": {
         "kind": "function"
@@ -398,6 +407,15 @@
       "PartitionedMap": {
         "kind": "function"
       },
+      "PrecisionInput": {
+        "kind": "type"
+      },
+      "PrecisionResult": {
+        "kind": "type"
+      },
+      "PrecisionScalar": {
+        "kind": "type"
+      },
       "REFUSED_UNIT_SPELLINGS": {
         "kind": "object"
       },
@@ -417,6 +435,9 @@
         "kind": "type"
       },
       "RangeMapCallback": {
+        "kind": "type"
+      },
+      "RationalInput": {
         "kind": "type"
       },
       "ReferTo": {
@@ -527,6 +548,9 @@
       "abs": {
         "kind": "function"
       },
+      "accuracy": {
+        "kind": "function"
+      },
       "addExactScales": {
         "kind": "function"
       },
@@ -540,6 +564,9 @@
         "kind": "function"
       },
       "boxMuller": {
+        "kind": "function"
+      },
+      "chop": {
         "kind": "function"
       },
       "clearExactScaleNumberCache": {
@@ -567,6 +594,9 @@
         "kind": "function"
       },
       "decimalExactScale": {
+        "kind": "function"
+      },
+      "digits": {
         "kind": "function"
       },
       "dim": {
@@ -634,6 +664,9 @@
       },
       "i": {
         "kind": "object"
+      },
+      "inexactNumberQ": {
+        "kind": "function"
       },
       "initTypedWasm": {
         "kind": "function"
@@ -713,11 +746,38 @@
       "isUnitValue": {
         "kind": "function"
       },
+      "machineEpsilon": {
+        "kind": "number"
+      },
+      "machinePrecision": {
+        "kind": "number"
+      },
       "math": {
         "kind": "object"
       },
       "mathTyped": {
         "kind": "function"
+      },
+      "maxExtraPrecision": {
+        "kind": "number"
+      },
+      "maxMachineNumber": {
+        "kind": "number"
+      },
+      "maxNumber": {
+        "kind": "object"
+      },
+      "maxPrecision": {
+        "kind": "number"
+      },
+      "minMachineNumber": {
+        "kind": "number"
+      },
+      "minNumber": {
+        "kind": "object"
+      },
+      "minPrecision": {
+        "kind": "number"
       },
       "mulberry32": {
         "kind": "function"
@@ -744,6 +804,9 @@
         "kind": "function"
       },
       "number": {
+        "kind": "function"
+      },
+      "numeratorDenominator": {
         "kind": "function"
       },
       "pairwiseDot": {
@@ -776,6 +839,9 @@
       "powerOfTwoScaleOf": {
         "kind": "function"
       },
+      "precision": {
+        "kind": "function"
+      },
       "ratioExactScale": {
         "kind": "function"
       },
@@ -786,6 +852,12 @@
         "kind": "function"
       },
       "readUnitScale": {
+        "kind": "function"
+      },
+      "realExponent": {
+        "kind": "function"
+      },
+      "realValuedNumberQ": {
         "kind": "function"
       },
       "registerNativeTypes": {
@@ -806,7 +878,13 @@
       "scaledDistance": {
         "kind": "function"
       },
+      "setAccuracy": {
+        "kind": "function"
+      },
       "setDeterministic": {
+        "kind": "function"
+      },
+      "setPrecision": {
         "kind": "function"
       },
       "squareSumsKeepDigits": {
@@ -4516,6 +4594,24 @@
   },
   "@danielsimonjr/mathts-tensor": {
     ".": {
+      "Antihermitian": {
+        "kind": "function"
+      },
+      "Antisymmetric": {
+        "kind": "function"
+      },
+      "ArrayReduceOptions": {
+        "kind": "type"
+      },
+      "ArrayReducer": {
+        "kind": "type"
+      },
+      "AtomicTensorSymmetry": {
+        "kind": "type"
+      },
+      "AxisReductionOptions": {
+        "kind": "type"
+      },
       "CastOptions": {
         "kind": "type"
       },
@@ -4531,6 +4627,9 @@
       "ContractNetworkResult": {
         "kind": "type"
       },
+      "CumulativeOptions": {
+        "kind": "type"
+      },
       "DtypeConstructor": {
         "kind": "type"
       },
@@ -4540,11 +4639,29 @@
       "DtypeKind": {
         "kind": "type"
       },
+      "EinsumOptimizeMode": {
+        "kind": "type"
+      },
+      "EinsumOptions": {
+        "kind": "type"
+      },
+      "EinsumPathOptions": {
+        "kind": "type"
+      },
+      "EinsumPathResult": {
+        "kind": "type"
+      },
+      "EinsumPathStep": {
+        "kind": "type"
+      },
       "EinsumSpec": {
         "kind": "type"
       },
       "FloatInfo": {
         "kind": "type"
+      },
+      "Hermitian": {
+        "kind": "function"
       },
       "IdivideRounding": {
         "kind": "type"
@@ -4552,10 +4669,19 @@
       "Index": {
         "kind": "function"
       },
+      "IndexMode": {
+        "kind": "type"
+      },
+      "IndexModeOptions": {
+        "kind": "type"
+      },
       "IndexOpts": {
         "kind": "type"
       },
       "IntInfo": {
+        "kind": "type"
+      },
+      "LeviCivitaOptions": {
         "kind": "type"
       },
       "NestedArray": {
@@ -4579,19 +4705,46 @@
       "ScatterOpts": {
         "kind": "type"
       },
+      "SearchSortedSide": {
+        "kind": "type"
+      },
       "SliceRange": {
+        "kind": "type"
+      },
+      "SortKind": {
+        "kind": "type"
+      },
+      "SortOptions": {
         "kind": "type"
       },
       "StackOpts": {
         "kind": "type"
       },
+      "Symmetric": {
+        "kind": "function"
+      },
+      "SymmetrizedArrayRule": {
+        "kind": "type"
+      },
+      "SymmetrizedDependentComponent": {
+        "kind": "type"
+      },
+      "SymmetrizedReplaceRule": {
+        "kind": "type"
+      },
       "Tensor": {
         "kind": "function"
+      },
+      "TensorAddExpr": {
+        "kind": "type"
       },
       "TensorCholeskyOpts": {
         "kind": "type"
       },
       "TensorCholeskyResult": {
+        "kind": "type"
+      },
+      "TensorContractExpr": {
         "kind": "type"
       },
       "TensorDtype": {
@@ -4609,6 +4762,9 @@
       "TensorEigResult": {
         "kind": "type"
       },
+      "TensorExpr": {
+        "kind": "type"
+      },
       "TensorFromArrayOptions": {
         "kind": "type"
       },
@@ -4624,6 +4780,9 @@
       "TensorPinvOpts": {
         "kind": "type"
       },
+      "TensorProductExpr": {
+        "kind": "type"
+      },
       "TensorQrOpts": {
         "kind": "type"
       },
@@ -4634,6 +4793,9 @@
         "kind": "type"
       },
       "TensorScalarValue": {
+        "kind": "type"
+      },
+      "TensorScaleExpr": {
         "kind": "type"
       },
       "TensorSolveOpts": {
@@ -4651,13 +4813,70 @@
       "TensorSvdResult": {
         "kind": "type"
       },
+      "TensorSymbolExpr": {
+        "kind": "type"
+      },
+      "TensorSymmetryGenerator": {
+        "kind": "type"
+      },
+      "TensorSymmetryOptions": {
+        "kind": "type"
+      },
+      "TensorSymmetrySpec": {
+        "kind": "type"
+      },
+      "TensorTransposeExpr": {
+        "kind": "type"
+      },
+      "TensorTransposeOptions": {
+        "kind": "type"
+      },
       "TensorTypedArray": {
         "kind": "type"
+      },
+      "TensorZeroExpr": {
+        "kind": "type"
+      },
+      "VarianceOptions": {
+        "kind": "type"
+      },
+      "ZeroSymmetric": {
+        "kind": "function"
+      },
+      "all": {
+        "kind": "function"
       },
       "allfinite": {
         "kind": "function"
       },
+      "antihermitian": {
+        "kind": "function"
+      },
+      "antisymmetric": {
+        "kind": "function"
+      },
+      "any": {
+        "kind": "function"
+      },
       "anynan": {
+        "kind": "function"
+      },
+      "argmax": {
+        "kind": "function"
+      },
+      "argmin": {
+        "kind": "function"
+      },
+      "argpartition": {
+        "kind": "function"
+      },
+      "argsort": {
+        "kind": "function"
+      },
+      "arrayDepth": {
+        "kind": "function"
+      },
+      "arrayReduce": {
         "kind": "function"
       },
       "bool": {
@@ -4667,6 +4886,12 @@
         "kind": "function"
       },
       "cast": {
+        "kind": "function"
+      },
+      "choose": {
+        "kind": "function"
+      },
+      "clip": {
         "kind": "function"
       },
       "clongdouble": {
@@ -4681,7 +4906,13 @@
       "complex64": {
         "kind": "function"
       },
+      "compress": {
+        "kind": "function"
+      },
       "concatenate": {
+        "kind": "function"
+      },
+      "conjugate": {
         "kind": "function"
       },
       "contractNetwork": {
@@ -4690,7 +4921,16 @@
       "double": {
         "kind": "function"
       },
+      "einsum": {
+        "kind": "function"
+      },
+      "einsumPath": {
+        "kind": "function"
+      },
       "eps": {
+        "kind": "function"
+      },
+      "evaluateTensorExpr": {
         "kind": "function"
       },
       "finfo": {
@@ -4714,6 +4954,12 @@
       "gather": {
         "kind": "function"
       },
+      "hermitian": {
+        "kind": "function"
+      },
+      "hodgeDual": {
+        "kind": "function"
+      },
       "idivide": {
         "kind": "function"
       },
@@ -4721,6 +4967,9 @@
         "kind": "function"
       },
       "iinfo": {
+        "kind": "function"
+      },
+      "inner": {
         "kind": "function"
       },
       "int16": {
@@ -4759,25 +5008,43 @@
       "isscalar": {
         "kind": "function"
       },
+      "leviCivitaTensor": {
+        "kind": "function"
+      },
       "longdouble": {
         "kind": "function"
       },
       "ndim": {
         "kind": "function"
       },
+      "nonzero": {
+        "kind": "function"
+      },
       "pad": {
+        "kind": "function"
+      },
+      "partition": {
         "kind": "function"
       },
       "promoteTypes": {
         "kind": "function"
       },
+      "put": {
+        "kind": "function"
+      },
       "randomTensor": {
+        "kind": "function"
+      },
+      "ravel": {
         "kind": "function"
       },
       "realmax": {
         "kind": "function"
       },
       "realmin": {
+        "kind": "function"
+      },
+      "repeat": {
         "kind": "function"
       },
       "resultType": {
@@ -4787,6 +5054,9 @@
         "kind": "function"
       },
       "scatter": {
+        "kind": "function"
+      },
+      "searchsorted": {
         "kind": "function"
       },
       "shape": {
@@ -4801,13 +5071,46 @@
       "stack": {
         "kind": "function"
       },
+      "swapaxes": {
+        "kind": "function"
+      },
+      "symmetric": {
+        "kind": "function"
+      },
+      "symmetrizedArrayRules": {
+        "kind": "function"
+      },
+      "symmetrizedDependentComponents": {
+        "kind": "function"
+      },
+      "symmetrizedIndependentComponents": {
+        "kind": "function"
+      },
+      "symmetrizedReplacePart": {
+        "kind": "function"
+      },
+      "take": {
+        "kind": "function"
+      },
+      "tensorAdd": {
+        "kind": "function"
+      },
       "tensorCholesky": {
+        "kind": "function"
+      },
+      "tensorContract": {
+        "kind": "function"
+      },
+      "tensorDimensions": {
         "kind": "function"
       },
       "tensorEig": {
         "kind": "function"
       },
       "tensorEigWasm": {
+        "kind": "function"
+      },
+      "tensorExpand": {
         "kind": "function"
       },
       "tensorKron": {
@@ -4819,7 +5122,19 @@
       "tensorPinv": {
         "kind": "function"
       },
+      "tensorProduct": {
+        "kind": "function"
+      },
       "tensorQr": {
+        "kind": "function"
+      },
+      "tensorRank": {
+        "kind": "function"
+      },
+      "tensorReduce": {
+        "kind": "function"
+      },
+      "tensorScale": {
         "kind": "function"
       },
       "tensorSolve": {
@@ -4829,6 +5144,15 @@
         "kind": "function"
       },
       "tensorSvdWasm": {
+        "kind": "function"
+      },
+      "tensorSymbol": {
+        "kind": "function"
+      },
+      "tensorSymmetry": {
+        "kind": "function"
+      },
+      "tensorTranspose": {
         "kind": "function"
       },
       "typecast": {
@@ -4847,6 +5171,9 @@
         "kind": "function"
       },
       "uintp": {
+        "kind": "function"
+      },
+      "zeroSymmetric": {
         "kind": "function"
       }
     }
@@ -4938,6 +5265,15 @@
       "ArgumentsError": {
         "kind": "function"
       },
+      "ArrayCoercionOptions": {
+        "kind": "type"
+      },
+      "ArrayConvertibleMatrix": {
+        "kind": "type"
+      },
+      "ArrayCreationInput": {
+        "kind": "type"
+      },
       "AsecCallable": {
         "kind": "type"
       },
@@ -5013,6 +5349,9 @@
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "CenteredInterval": {
+        "kind": "function"
+      },
       "CentralityRestartOptions": {
         "kind": "type"
       },
@@ -5038,6 +5377,9 @@
         "kind": "type"
       },
       "CholeskyResult": {
+        "kind": "type"
+      },
+      "ChopInput": {
         "kind": "type"
       },
       "CircularOptions": {
@@ -5085,7 +5427,22 @@
       "CooMatrix": {
         "kind": "function"
       },
+      "Coord2Input": {
+        "kind": "type"
+      },
+      "Coord2Tuple": {
+        "kind": "type"
+      },
+      "Coord3Input": {
+        "kind": "type"
+      },
+      "Coord3Tuple": {
+        "kind": "type"
+      },
       "CoordinateDescentOptions": {
+        "kind": "type"
+      },
+      "CoordinateMap3D": {
         "kind": "type"
       },
       "CorrelationTestResult": {
@@ -5101,6 +5458,12 @@
         "kind": "type"
       },
       "CoulombFG": {
+        "kind": "type"
+      },
+      "CreateMeshOptions": {
+        "kind": "type"
+      },
+      "CreateSpaceOptions": {
         "kind": "type"
       },
       "CscCallable": {
@@ -5280,6 +5643,12 @@
       "ForcingFunction": {
         "kind": "type"
       },
+      "FreqspaceFlag": {
+        "kind": "type"
+      },
+      "FreqspaceMeshgridResult": {
+        "kind": "type"
+      },
       "FrequencyResponse": {
         "kind": "type"
       },
@@ -5382,6 +5751,9 @@
       "GeometricDiscrepancyOptions": {
         "kind": "type"
       },
+      "GeomspaceOptions": {
+        "kind": "type"
+      },
       "GlmFamily": {
         "kind": "type"
       },
@@ -5457,8 +5829,17 @@
       "ImportOptions": {
         "kind": "type"
       },
+      "IndicesOptions": {
+        "kind": "type"
+      },
       "Interval": {
         "kind": "function"
+      },
+      "IntervalInput": {
+        "kind": "type"
+      },
+      "IntervalLike": {
+        "kind": "type"
       },
       "IsSptriangularResult": {
         "kind": "type"
@@ -5562,6 +5943,9 @@
       "LinregressResult": {
         "kind": "type"
       },
+      "LinspaceOptions": {
+        "kind": "type"
+      },
       "LjungBoxResult": {
         "kind": "type"
       },
@@ -5581,6 +5965,9 @@
         "kind": "type"
       },
       "LogisticRegressionResult": {
+        "kind": "type"
+      },
+      "LogspaceOptions": {
         "kind": "type"
       },
       "LombScargleOptions": {
@@ -5617,6 +6004,9 @@
         "kind": "type"
       },
       "MannWhitneyResult": {
+        "kind": "type"
+      },
+      "MappableMatrix": {
         "kind": "type"
       },
       "MassProperties2D": {
@@ -5662,6 +6052,24 @@
         "kind": "type"
       },
       "MedianCallable": {
+        "kind": "type"
+      },
+      "MeshCallbackReturn": {
+        "kind": "type"
+      },
+      "MeshFunction": {
+        "kind": "type"
+      },
+      "MeshFunctionTuple": {
+        "kind": "type"
+      },
+      "MeshResult": {
+        "kind": "type"
+      },
+      "MeshgridIndexing": {
+        "kind": "type"
+      },
+      "MeshgridOptions": {
         "kind": "type"
       },
       "MinCutResult": {
@@ -5727,6 +6135,12 @@
       "NelderMeadOptions": {
         "kind": "type"
       },
+      "NestedConvertibleTensor": {
+        "kind": "type"
+      },
+      "NestedValues": {
+        "kind": "type"
+      },
       "NewtonOptions": {
         "kind": "type"
       },
@@ -5758,6 +6172,9 @@
         "kind": "type"
       },
       "NumericJacobianOptions": {
+        "kind": "type"
+      },
+      "NumericTypedArray": {
         "kind": "type"
       },
       "ODEMatrixSolution": {
@@ -5814,6 +6231,9 @@
       "ParameterDimensionResult": {
         "kind": "type"
       },
+      "ParametricTriple": {
+        "kind": "type"
+      },
       "ParetoFrontError": {
         "kind": "function"
       },
@@ -5855,6 +6275,15 @@
       },
       "PolynomialSizeError": {
         "kind": "function"
+      },
+      "PrecisionInput": {
+        "kind": "type"
+      },
+      "PrecisionResult": {
+        "kind": "type"
+      },
+      "PrecisionScalar": {
+        "kind": "type"
       },
       "Preconditioner": {
         "kind": "type"
@@ -5994,6 +6423,9 @@
       "RationalDimension": {
         "kind": "type"
       },
+      "RationalInput": {
+        "kind": "type"
+      },
       "RationalNullspaceOptions": {
         "kind": "type"
       },
@@ -6036,6 +6468,9 @@
       "ScalarDimensionFilter": {
         "kind": "type"
       },
+      "ScalarEarlyStopOptions": {
+        "kind": "type"
+      },
       "ScalarEvalError": {
         "kind": "function"
       },
@@ -6073,6 +6508,9 @@
         "kind": "type"
       },
       "ScalarSolveOptions": {
+        "kind": "type"
+      },
+      "ScalarWarmupMaxSizeOptions": {
         "kind": "type"
       },
       "ScaleOptions": {
@@ -6142,6 +6580,15 @@
         "kind": "function"
       },
       "SpaceCoefficient": {
+        "kind": "type"
+      },
+      "SpaceCurveFunction": {
+        "kind": "type"
+      },
+      "SpaceCurveFunctionTuple": {
+        "kind": "type"
+      },
+      "SpaceResult": {
         "kind": "type"
       },
       "SparseBlockEntry": {
@@ -6312,6 +6759,9 @@
       "abs": {
         "kind": "function"
       },
+      "accuracy": {
+        "kind": "function"
+      },
       "acf": {
         "kind": "function"
       },
@@ -6381,6 +6831,9 @@
       "apply": {
         "kind": "function"
       },
+      "arange": {
+        "kind": "function"
+      },
       "arcLength": {
         "kind": "function"
       },
@@ -6388,6 +6841,18 @@
         "kind": "function"
       },
       "arg": {
+        "kind": "function"
+      },
+      "array": {
+        "kind": "function"
+      },
+      "asarray": {
+        "kind": "function"
+      },
+      "asarrayChkfinite": {
+        "kind": "function"
+      },
+      "ascontiguousarray": {
         "kind": "function"
       },
       "asec": {
@@ -6570,6 +7035,9 @@
       "blackmanHarrisWindow": {
         "kind": "function"
       },
+      "block": {
+        "kind": "function"
+      },
       "blockDiag": {
         "kind": "function"
       },
@@ -6663,6 +7131,9 @@
       "ceil": {
         "kind": "function"
       },
+      "centeredInterval": {
+        "kind": "function"
+      },
       "centroid": {
         "kind": "function"
       },
@@ -6730,6 +7201,9 @@
         "kind": "function"
       },
       "choleskyUpdate": {
+        "kind": "function"
+      },
+      "chop": {
         "kind": "function"
       },
       "circmean": {
@@ -6858,6 +7332,9 @@
       "compositionsGen": {
         "kind": "function"
       },
+      "computeUncertainty": {
+        "kind": "function"
+      },
       "concat": {
         "kind": "function"
       },
@@ -6898,6 +7375,12 @@
         "kind": "function"
       },
       "coordinateTransform": {
+        "kind": "function"
+      },
+      "copy": {
+        "kind": "function"
+      },
+      "copyArray": {
         "kind": "function"
       },
       "corr": {
@@ -7074,6 +7557,9 @@
       "createMean": {
         "kind": "function"
       },
+      "createMesh": {
+        "kind": "function"
+      },
       "createMin": {
         "kind": "function"
       },
@@ -7108,6 +7594,9 @@
         "kind": "function"
       },
       "createSmallerEq": {
+        "kind": "function"
+      },
+      "createSpace": {
         "kind": "function"
       },
       "createSqrt": {
@@ -7230,6 +7719,9 @@
       "cwt": {
         "kind": "function"
       },
+      "cyl2xyz": {
+        "kind": "function"
+      },
       "dagostinoTest": {
         "kind": "function"
       },
@@ -7308,6 +7800,12 @@
       "diag": {
         "kind": "function"
       },
+      "diagMatrix": {
+        "kind": "function"
+      },
+      "diagflat": {
+        "kind": "function"
+      },
       "diags": {
         "kind": "function"
       },
@@ -7327,6 +7825,9 @@
         "kind": "function"
       },
       "digitalRoot": {
+        "kind": "function"
+      },
+      "digits": {
         "kind": "function"
       },
       "directionalDerivative": {
@@ -7500,6 +8001,12 @@
       "ellipticPi": {
         "kind": "function"
       },
+      "empty": {
+        "kind": "function"
+      },
+      "emptyLike": {
+        "kind": "function"
+      },
       "enableGpu": {
         "kind": "function"
       },
@@ -7612,6 +8119,9 @@
         "kind": "function"
       },
       "exponentialWindow": {
+        "kind": "function"
+      },
+      "eye": {
         "kind": "function"
       },
       "fCDF": {
@@ -7758,6 +8268,9 @@
       "frechetDistance": {
         "kind": "function"
       },
+      "freqspace": {
+        "kind": "function"
+      },
       "freqz": {
         "kind": "function"
       },
@@ -7771,6 +8284,9 @@
         "kind": "function"
       },
       "frobeniusNumber": {
+        "kind": "function"
+      },
+      "fromfunction": {
         "kind": "function"
       },
       "frontToJson": {
@@ -7795,6 +8311,12 @@
         "kind": "function"
       },
       "fsum": {
+        "kind": "function"
+      },
+      "full": {
+        "kind": "function"
+      },
+      "fullLike": {
         "kind": "function"
       },
       "fullSimplify": {
@@ -7885,6 +8407,9 @@
         "kind": "function"
       },
       "geometricPMF": {
+        "kind": "function"
+      },
+      "geomspace": {
         "kind": "function"
       },
       "getAssumptions": {
@@ -8139,6 +8664,12 @@
       "indexFn": {
         "kind": "function"
       },
+      "indices": {
+        "kind": "function"
+      },
+      "inexactNumberQ": {
+        "kind": "function"
+      },
       "inferScalarDimension": {
         "kind": "function"
       },
@@ -8185,6 +8716,15 @@
         "kind": "function"
       },
       "interval": {
+        "kind": "function"
+      },
+      "intervalIntersection": {
+        "kind": "function"
+      },
+      "intervalMemberQ": {
+        "kind": "function"
+      },
+      "intervalUnion": {
         "kind": "function"
       },
       "inv": {
@@ -8253,6 +8793,9 @@
       "isCarmichael": {
         "kind": "function"
       },
+      "isCenteredInterval": {
+        "kind": "function"
+      },
       "isChain": {
         "kind": "function"
       },
@@ -8308,6 +8851,9 @@
         "kind": "function"
       },
       "isInteger": {
+        "kind": "function"
+      },
+      "isInterval": {
         "kind": "function"
       },
       "isIsomorphic": {
@@ -8637,6 +9183,9 @@
       "linsolve": {
         "kind": "function"
       },
+      "linspace": {
+        "kind": "function"
+      },
       "liouvilleLambda": {
         "kind": "function"
       },
@@ -8691,6 +9240,12 @@
       "logisticRegression": {
         "kind": "function"
       },
+      "logpts": {
+        "kind": "function"
+      },
+      "logspace": {
+        "kind": "function"
+      },
       "logsumexp": {
         "kind": "function"
       },
@@ -8738,6 +9293,12 @@
       },
       "lyap": {
         "kind": "function"
+      },
+      "machineEpsilon": {
+        "kind": "number"
+      },
+      "machinePrecision": {
+        "kind": "number"
       },
       "mad": {
         "kind": "function"
@@ -8859,8 +9420,20 @@
       "maxClique": {
         "kind": "function"
       },
+      "maxExtraPrecision": {
+        "kind": "number"
+      },
       "maxFlow": {
         "kind": "function"
+      },
+      "maxMachineNumber": {
+        "kind": "number"
+      },
+      "maxNumber": {
+        "kind": "object"
+      },
+      "maxPrecision": {
+        "kind": "number"
       },
       "maxSelect": {
         "kind": "function"
@@ -8889,11 +9462,23 @@
       "mertens": {
         "kind": "function"
       },
+      "meshgrid": {
+        "kind": "function"
+      },
       "min": {
         "kind": "function"
       },
       "minCut": {
         "kind": "function"
+      },
+      "minMachineNumber": {
+        "kind": "number"
+      },
+      "minNumber": {
+        "kind": "object"
+      },
+      "minPrecision": {
+        "kind": "number"
       },
       "minSelect": {
         "kind": "function"
@@ -9027,6 +9612,9 @@
       "narayana": {
         "kind": "function"
       },
+      "ndgrid": {
+        "kind": "function"
+      },
       "nearestNeighbor": {
         "kind": "function"
       },
@@ -9129,6 +9717,9 @@
       "number": {
         "kind": "function"
       },
+      "numeratorDenominator": {
+        "kind": "function"
+      },
       "numeric": {
         "kind": "function"
       },
@@ -9157,6 +9748,9 @@
         "kind": "function"
       },
       "ones": {
+        "kind": "function"
+      },
+      "onesLike": {
         "kind": "function"
       },
       "or": {
@@ -9390,6 +9984,9 @@
       "poissonPMF": {
         "kind": "function"
       },
+      "pol2xy": {
+        "kind": "function"
+      },
       "polarDecomposition": {
         "kind": "function"
       },
@@ -9451,6 +10048,9 @@
         "kind": "function"
       },
       "powerfit": {
+        "kind": "function"
+      },
+      "precision": {
         "kind": "function"
       },
       "prevPrime": {
@@ -9630,7 +10230,13 @@
       "re": {
         "kind": "function"
       },
+      "realExponent": {
+        "kind": "function"
+      },
       "realRoots": {
+        "kind": "function"
+      },
+      "realValuedNumberQ": {
         "kind": "function"
       },
       "reduce": {
@@ -9645,7 +10251,13 @@
       "remez": {
         "kind": "function"
       },
+      "repelem": {
+        "kind": "function"
+      },
       "replacer": {
+        "kind": "function"
+      },
+      "repmat": {
         "kind": "function"
       },
       "resample": {
@@ -9828,6 +10440,9 @@
       "seriesCoefficient": {
         "kind": "function"
       },
+      "setAccuracy": {
+        "kind": "function"
+      },
       "setCartesian": {
         "kind": "function"
       },
@@ -9856,6 +10471,9 @@
         "kind": "function"
       },
       "setPowerset": {
+        "kind": "function"
+      },
+      "setPrecision": {
         "kind": "function"
       },
       "setSize": {
@@ -10096,6 +10714,9 @@
         "kind": "object"
       },
       "spfun": {
+        "kind": "function"
+      },
+      "sph2xyz": {
         "kind": "function"
       },
       "sphericalBesselI": {
@@ -10419,6 +11040,9 @@
       "trapzF64": {
         "kind": "function"
       },
+      "tri": {
+        "kind": "function"
+      },
       "triangleArea": {
         "kind": "function"
       },
@@ -10695,6 +11319,15 @@
       "xor": {
         "kind": "function"
       },
+      "xy2pol": {
+        "kind": "function"
+      },
+      "xyz2cyl": {
+        "kind": "function"
+      },
+      "xyz2sph": {
+        "kind": "function"
+      },
       "zTransform": {
         "kind": "function"
       },
@@ -10702,6 +11335,9 @@
         "kind": "function"
       },
       "zeros": {
+        "kind": "function"
+      },
+      "zerosLike": {
         "kind": "function"
       },
       "zeta": {
@@ -12013,6 +12649,9 @@
       "COMPLEX_ZERO": {
         "kind": "object"
       },
+      "ChopInput": {
+        "kind": "type"
+      },
       "Complex": {
         "kind": "function"
       },
@@ -12049,10 +12688,40 @@
       "IFraction": {
         "kind": "type"
       },
+      "MACHINE_EPSILON": {
+        "kind": "number"
+      },
+      "MappableMatrix": {
+        "kind": "type"
+      },
+      "PrecisionInput": {
+        "kind": "type"
+      },
+      "PrecisionResult": {
+        "kind": "type"
+      },
+      "PrecisionScalar": {
+        "kind": "type"
+      },
+      "RationalInput": {
+        "kind": "type"
+      },
       "RoundingMode": {
         "kind": "type"
       },
+      "accuracy": {
+        "kind": "function"
+      },
       "bignumber": {
+        "kind": "function"
+      },
+      "chop": {
+        "kind": "function"
+      },
+      "digits": {
+        "kind": "function"
+      },
+      "inexactNumberQ": {
         "kind": "function"
       },
       "isBigNumber": {
@@ -12062,6 +12731,51 @@
         "kind": "function"
       },
       "isFraction": {
+        "kind": "function"
+      },
+      "machineEpsilon": {
+        "kind": "number"
+      },
+      "machinePrecision": {
+        "kind": "number"
+      },
+      "maxExtraPrecision": {
+        "kind": "number"
+      },
+      "maxMachineNumber": {
+        "kind": "number"
+      },
+      "maxNumber": {
+        "kind": "object"
+      },
+      "maxPrecision": {
+        "kind": "number"
+      },
+      "minMachineNumber": {
+        "kind": "number"
+      },
+      "minNumber": {
+        "kind": "object"
+      },
+      "minPrecision": {
+        "kind": "number"
+      },
+      "numeratorDenominator": {
+        "kind": "function"
+      },
+      "precision": {
+        "kind": "function"
+      },
+      "realExponent": {
+        "kind": "function"
+      },
+      "realValuedNumberQ": {
+        "kind": "function"
+      },
+      "setAccuracy": {
+        "kind": "function"
+      },
+      "setPrecision": {
         "kind": "function"
       }
     },
@@ -13951,6 +14665,18 @@
       "ConvexHullResult": {
         "kind": "type"
       },
+      "Coord2Input": {
+        "kind": "type"
+      },
+      "Coord2Tuple": {
+        "kind": "type"
+      },
+      "Coord3Input": {
+        "kind": "type"
+      },
+      "Coord3Tuple": {
+        "kind": "type"
+      },
       "DelaunayResult": {
         "kind": "type"
       },
@@ -14057,6 +14783,9 @@
         "kind": "function"
       },
       "curvature": {
+        "kind": "function"
+      },
+      "cyl2xyz": {
         "kind": "function"
       },
       "delaunay": {
@@ -14209,6 +14938,9 @@
       "pointInTriangle": {
         "kind": "function"
       },
+      "pol2xy": {
+        "kind": "function"
+      },
       "polygonArea": {
         "kind": "function"
       },
@@ -14311,6 +15043,9 @@
       "slerp": {
         "kind": "function"
       },
+      "sph2xyz": {
+        "kind": "function"
+      },
       "sphericalVoronoi": {
         "kind": "function"
       },
@@ -14366,6 +15101,15 @@
         "kind": "function"
       },
       "voronoiDiagram": {
+        "kind": "function"
+      },
+      "xy2pol": {
+        "kind": "function"
+      },
+      "xyz2cyl": {
+        "kind": "function"
+      },
+      "xyz2sph": {
         "kind": "function"
       }
     },
@@ -23365,13 +24109,70 @@
       "AxisSpec": {
         "kind": "type"
       },
+      "Coord2Input": {
+        "kind": "type"
+      },
+      "Coord2Tuple": {
+        "kind": "type"
+      },
+      "Coord3Input": {
+        "kind": "type"
+      },
+      "Coord3Tuple": {
+        "kind": "type"
+      },
+      "CoordinateMap3D": {
+        "kind": "type"
+      },
+      "CreateMeshOptions": {
+        "kind": "type"
+      },
+      "CreateSpaceOptions": {
+        "kind": "type"
+      },
       "Data": {
         "kind": "type"
       },
       "Layer2D": {
         "kind": "type"
       },
+      "MeshCallbackReturn": {
+        "kind": "type"
+      },
+      "MeshFunction": {
+        "kind": "type"
+      },
+      "MeshFunctionTuple": {
+        "kind": "type"
+      },
+      "MeshResult": {
+        "kind": "type"
+      },
+      "ParametricTriple": {
+        "kind": "type"
+      },
       "PlotOptions": {
+        "kind": "type"
+      },
+      "PolarData": {
+        "kind": "type"
+      },
+      "PolarFunction": {
+        "kind": "type"
+      },
+      "PolarOptions": {
+        "kind": "type"
+      },
+      "PolarSeries": {
+        "kind": "type"
+      },
+      "SpaceCurveFunction": {
+        "kind": "type"
+      },
+      "SpaceCurveFunctionTuple": {
+        "kind": "type"
+      },
+      "SpaceResult": {
         "kind": "type"
       },
       "VERSION": {
@@ -23386,7 +24187,16 @@
       "contour": {
         "kind": "function"
       },
+      "createMesh": {
+        "kind": "function"
+      },
+      "createSpace": {
+        "kind": "function"
+      },
       "curve3d": {
+        "kind": "function"
+      },
+      "cyl2xyz": {
         "kind": "function"
       },
       "errorbar": {
@@ -23407,6 +24217,12 @@
       "plot": {
         "kind": "function"
       },
+      "pol2xy": {
+        "kind": "function"
+      },
+      "polar": {
+        "kind": "function"
+      },
       "quiver": {
         "kind": "function"
       },
@@ -23414,6 +24230,9 @@
         "kind": "function"
       },
       "scatter3d": {
+        "kind": "function"
+      },
+      "sph2xyz": {
         "kind": "function"
       },
       "step": {
@@ -23429,6 +24248,15 @@
         "kind": "function"
       },
       "viridis": {
+        "kind": "function"
+      },
+      "xy2pol": {
+        "kind": "function"
+      },
+      "xyz2cyl": {
+        "kind": "function"
+      },
+      "xyz2sph": {
         "kind": "function"
       }
     },

@@ -73,10 +73,20 @@ function primTikZ(p: Prim, X: (x: number) => number, Y: (y: number) => number, s
       return `\\fill${op}[color=${f.color}] ${pt(p.x, p.y)} rectangle ${pt(p.x + p.w, p.y + p.h)};`;
     }
     case 'circle': {
+      if (p.stroke !== undefined && p.fill === 'none') {
+        const st = tikzColor(p.stroke);
+        const op =
+          p.opacity !== undefined && p.opacity < 1 ? `,draw opacity=${round(p.opacity)}` : '';
+        return `\\draw[color=${st.color},line width=${round((p.w ?? 1) * s)}pt${op}] ${pt(p.cx, p.cy)} circle (${round(p.r * s)}pt);`;
+      }
       const f = tikzColor(p.fill);
       const a = (p.opacity ?? 1) * f.alpha;
       const op = a < 1 ? `,fill opacity=${round(a)}` : '';
-      return `\\filldraw[fill=${f.color},draw=none${op}] ${pt(p.cx, p.cy)} circle (${round(p.r * s)}pt);`;
+      const drawOpt =
+        p.stroke !== undefined
+          ? `draw=${tikzColor(p.stroke).color},line width=${round((p.w ?? 1) * s)}pt`
+          : 'draw=none';
+      return `\\filldraw[fill=${f.color},${drawOpt}${op}] ${pt(p.cx, p.cy)} circle (${round(p.r * s)}pt);`;
     }
     case 'text': {
       const { color } = tikzColor(p.fill);

@@ -1,5 +1,5 @@
 /**
- * Interval arithmetic with outward rounding.
+ * Interval arithmetic with outward rounding, centered intervals, and interval set operations.
  *
  * `Interval` (constructed via the `interval(lo, hi)` factory) implements
  * rigorous interval arithmetic: every operation guarantees the true
@@ -13,6 +13,12 @@
  * MATLAB's INTLAB — a verified-bounds numeric type, the first in this
  * library.
  *
+ * {@link CenteredInterval} (constructed via {@link centeredInterval}) represents
+ * the closed interval `[center - radius, center + radius]` directly in
+ * center-radius form (Wolfram `CenteredInterval`). {@link intervalUnion},
+ * {@link intervalIntersection}, and {@link intervalMemberQ} provide exact
+ * set operations over single intervals and coalesced interval unions.
+ *
  * @packageDocumentation
  */
 
@@ -21,8 +27,8 @@ const EPS = Number.EPSILON;
 
 /** Widen `[lo, hi]` outward by a relative epsilon plus one ULP, then build an `Interval`. */
 function outward(lo: number, hi: number): Interval {
-  const loOut = lo - Math.abs(lo) * EPS - Number.MIN_VALUE;
-  const hiOut = hi + Math.abs(hi) * EPS + Number.MIN_VALUE;
+  const loOut = Number.isFinite(lo) ? lo - Math.abs(lo) * EPS - Number.MIN_VALUE : lo;
+  const hiOut = Number.isFinite(hi) ? hi + Math.abs(hi) * EPS + Number.MIN_VALUE : hi;
   return new Interval(loOut, hiOut);
 }
 
@@ -33,10 +39,27 @@ function outward(lo: number, hi: number): Interval {
  * directly (both work; the factory reads more naturally at call sites).
  */
 export class Interval {
+  /** Inclusive lower endpoint. */
   readonly lo: number;
+  /** Inclusive upper endpoint. */
   readonly hi: number;
 
+  /**
+   * Construct a closed real interval `[lo, hi]`.
+   *
+   * @param lo - Lower endpoint (must be `<= hi` and not `NaN`)
+   * @param hi - Upper endpoint (must be `>= lo` and not `NaN`)
+   * @throws `TypeError` if `lo` or `hi` is not a number
+   * @throws `RangeError` if `lo` or `hi` is `NaN`
+   * @throws `Error` if `lo > hi`
+   */
   constructor(lo: number, hi: number) {
+    if (typeof lo !== 'number' || typeof hi !== 'number') {
+      throw new TypeError('Interval: endpoints lo and hi must be numbers');
+    }
+    if (Number.isNaN(lo) || Number.isNaN(hi)) {
+      throw new RangeError('Interval: endpoints lo and hi must not be NaN');
+    }
     if (lo > hi) {
       throw new Error(`Interval: lo (${lo}) must be <= hi (${hi})`);
     }
@@ -175,7 +198,371 @@ export class Interval {
   }
 }
 
-/** Construct an `Interval([lo, hi])`. Throws if `lo > hi`. */
+/**
+ * Construct an `Interval([lo, hi])`. Throws if `lo > hi` or either endpoint is `NaN`.
+ *
+ * @param lo - Lower endpoint
+ * @param hi - Upper endpoint
+ * @returns Closed interval `[lo, hi]`
+ */
 export function interval(lo: number, hi: number): Interval {
   return new Interval(lo, hi);
+}
+
+/**
+ * Type guard testing whether `value` is an {@link Interval} instance.
+ *
+ * @param value - Value to inspect
+ * @returns `true` if `value` is an `Interval`
+ */
+export function isInterval(value: unknown): value is Interval {
+  return value instanceof Interval;
+}
+
+/**
+ * A closed real interval represented in center-radius form `[center - radius, center + radius]`.
+ *
+ * Mirrors Wolfram Language `CenteredInterval[center, radius]`. Arithmetic methods
+ * delegate through outward-rounded {@link Interval} bounds so the resulting
+ * centered interval rigorously contains the exact mathematical range.
+ */
+export class CenteredInterval {
+  /** Midpoint (center) of the interval. */
+  readonly center: number;
+  /** Non-negative half-width (radius) of the interval. */
+  readonly radius: number;
+
+  /**
+   * Construct a centered interval `[center - radius, center + radius]`.
+   *
+   * @param center - Midpoint (must be a finite number, or any non-NaN number when `radius === 0`)
+   * @param radius - Non-negative half-width (default `0`)
+   * @throws `TypeError` if `center` or `radius` is not a number
+   * @throws `RangeError` if `center` or `radius` is `NaN`, `radius < 0`, or `center` is infinite with `radius === Infinity`
+   */
+  constructor(center: number, radius: number = 0) {
+    if (typeof center !== 'number' || typeof radius !== 'number') {
+      throw new TypeError('CenteredInterval: center and radius must be numbers');
+    }
+    if (Number.isNaN(center) || Number.isNaN(radius)) {
+      throw new RangeError('CenteredInterval: center and radius must not be NaN');
+    }
+    if (radius < 0) {
+      throw new RangeError(`CenteredInterval: radius (${radius}) must be >= 0`);
+    }
+    if (!Number.isFinite(center) && radius === Infinity) {
+      throw new RangeError(
+        'CenteredInterval: infinite center with infinite radius is indeterminate'
+      );
+    }
+    this.center = center;
+    this.radius = radius;
+  }
+
+  /**
+   * Convert an endpoint {@link Interval} into a rigorously enclosing {@link CenteredInterval}.
+   *
+   * Uses `radius = max(center - lo, hi - center)` so floating-point rounding of
+   * the midpoint never shrinks the enclosure below `[lo, hi]`.
+   *
+   * @param iv - Endpoint interval to enclose
+   * @returns Enclosing `CenteredInterval`
+   * @throws `TypeError` if `iv` is not an {@link Interval}
+   * @throws `RangeError` if `iv` is one-sided infinite (cannot be centered symmetrically)
+   */
+  static fromInterval(iv: Interval): CenteredInterval {
+    if (!isInterval(iv)) {
+      throw new TypeError('CenteredInterval.fromInterval: expected an Interval');
+    }
+    if (iv.lo === -Infinity && iv.hi === Infinity) {
+      return new CenteredInterval(0, Infinity);
+    }
+    if (!Number.isFinite(iv.lo) || !Number.isFinite(iv.hi)) {
+      if (iv.lo === iv.hi) {
+        return new CenteredInterval(iv.lo, 0);
+      }
+      throw new RangeError(
+        'CenteredInterval.fromInterval: one-sided infinite interval cannot be centered symmetrically'
+      );
+    }
+    const center = iv.lo / 2 + iv.hi / 2;
+    const radius = Math.max(center - iv.lo, iv.hi - center);
+    return new CenteredInterval(center, radius);
+  }
+
+  /**
+   * Convert to an outward-rounded endpoint {@link Interval} `[center - radius, center + radius]`.
+   *
+   * When `radius === 0`, returns the exact degenerate interval `[center, center]`.
+   * When `radius === Infinity`, returns `[-Infinity, Infinity]`.
+   */
+  toInterval(): Interval {
+    if (this.radius === 0) {
+      return new Interval(this.center, this.center);
+    }
+    if (this.radius === Infinity) {
+      return new Interval(-Infinity, Infinity);
+    }
+    return outward(this.center - this.radius, this.center + this.radius);
+  }
+
+  /** Outward-rounded lower bound of `[center - radius, center + radius]`. */
+  get lo(): number {
+    return this.toInterval().lo;
+  }
+
+  /** Outward-rounded upper bound of `[center - radius, center + radius]`. */
+  get hi(): number {
+    return this.toInterval().hi;
+  }
+
+  /** Full width `2 * radius`. */
+  width(): number {
+    return 2 * this.radius;
+  }
+
+  /** Midpoint (`center`). */
+  mid(): number {
+    return this.center;
+  }
+
+  /** Whether the outward-rounded interval contains the real number `x`. */
+  contains(x: number): boolean {
+    return this.toInterval().contains(x);
+  }
+
+  /** Sum `this + b`, rigorously enclosed in center-radius form. */
+  add(b: CenteredInterval): CenteredInterval {
+    return CenteredInterval.fromInterval(this.toInterval().add(b.toInterval()));
+  }
+
+  /** Difference `this - b`, rigorously enclosed in center-radius form. */
+  sub(b: CenteredInterval): CenteredInterval {
+    return CenteredInterval.fromInterval(this.toInterval().sub(b.toInterval()));
+  }
+
+  /** Product `this * b`, rigorously enclosed in center-radius form. */
+  mul(b: CenteredInterval): CenteredInterval {
+    return CenteredInterval.fromInterval(this.toInterval().mul(b.toInterval()));
+  }
+
+  /** Quotient `this / b`, throwing if `b` contains `0`. */
+  div(b: CenteredInterval): CenteredInterval {
+    return CenteredInterval.fromInterval(this.toInterval().div(b.toInterval()));
+  }
+
+  /** Negation `-this`. */
+  neg(): CenteredInterval {
+    return new CenteredInterval(-this.center, this.radius);
+  }
+
+  /** Square root, throwing if the interval contains negative values. */
+  sqrt(): CenteredInterval {
+    return CenteredInterval.fromInterval(this.toInterval().sqrt());
+  }
+
+  /** Exponential `exp(this)`. */
+  exp(): CenteredInterval {
+    return CenteredInterval.fromInterval(this.toInterval().exp());
+  }
+
+  /** Natural logarithm `log(this)`, throwing if the interval is not strictly positive. */
+  log(): CenteredInterval {
+    return CenteredInterval.fromInterval(this.toInterval().log());
+  }
+
+  /** Integer power `this^n`, throwing if `n` is not an integer or division by zero occurs. */
+  pow(n: number): CenteredInterval {
+    return CenteredInterval.fromInterval(this.toInterval().pow(n));
+  }
+}
+
+/**
+ * Construct a {@link CenteredInterval} representing `[center - radius, center + radius]`.
+ *
+ * Matches Wolfram Language `CenteredInterval[center, radius]`.
+ *
+ * @param center - Interval midpoint
+ * @param radius - Non-negative half-width (default `0`)
+ * @returns A {@link CenteredInterval} instance
+ */
+export function centeredInterval(center: number, radius: number = 0): CenteredInterval {
+  return new CenteredInterval(center, radius);
+}
+
+/**
+ * Type guard testing whether `value` is a {@link CenteredInterval} instance.
+ *
+ * @param value - Value to inspect
+ * @returns `true` if `value` is a `CenteredInterval`
+ */
+export function isCenteredInterval(value: unknown): value is CenteredInterval {
+  return value instanceof CenteredInterval;
+}
+
+/** A single interval representation accepted by interval set operations. */
+export type IntervalLike = Interval | CenteredInterval;
+
+/** A single interval or a collection of intervals representing a union set. */
+export type IntervalInput = IntervalLike | readonly IntervalLike[];
+
+/** Convert a single {@link IntervalLike} to an {@link Interval}, validating type. */
+function coerceSingleInterval(fnName: string, value: unknown): Interval {
+  if (isInterval(value)) return value;
+  if (isCenteredInterval(value)) return value.toInterval();
+  throw new TypeError(`${fnName}: expected an Interval, CenteredInterval, or array of intervals`);
+}
+
+/** Flatten and coalesce an {@link IntervalInput} into sorted, disjoint {@link Interval} components. */
+function normalizeIntervalSet(fnName: string, input: IntervalInput): Interval[] {
+  const raw: Interval[] = [];
+  if (Array.isArray(input)) {
+    for (let i = 0; i < input.length; i++) {
+      raw.push(coerceSingleInterval(fnName, input[i]));
+    }
+  } else {
+    raw.push(coerceSingleInterval(fnName, input));
+  }
+  return coalesceSorted(raw);
+}
+
+/** Sort a list of intervals by `(lo, hi)` and merge overlapping or touching components. */
+function coalesceSorted(raw: Interval[]): Interval[] {
+  if (raw.length <= 1) return raw.slice();
+  const sorted = raw.slice().sort((a, b) => (a.lo !== b.lo ? a.lo - b.lo : a.hi - b.hi));
+  const merged: Interval[] = [sorted[0]!];
+  for (let i = 1; i < sorted.length; i++) {
+    const next = sorted[i]!;
+    const last = merged[merged.length - 1]!;
+    if (next.lo <= last.hi) {
+      if (next.hi > last.hi) {
+        merged[merged.length - 1] = new Interval(last.lo, next.hi);
+      }
+    } else {
+      merged.push(next);
+    }
+  }
+  return merged;
+}
+
+/** Intersect two sorted, disjoint interval lists in `O(|a| + |b|)` time. */
+function intersectTwoSets(a: readonly Interval[], b: readonly Interval[]): Interval[] {
+  const out: Interval[] = [];
+  let i = 0;
+  let j = 0;
+  while (i < a.length && j < b.length) {
+    const ai = a[i]!;
+    const bj = b[j]!;
+    const lo = Math.max(ai.lo, bj.lo);
+    const hi = Math.min(ai.hi, bj.hi);
+    if (lo <= hi) {
+      out.push(new Interval(lo, hi));
+    }
+    if (ai.hi < bj.hi) {
+      i++;
+    } else {
+      j++;
+    }
+  }
+  return out;
+}
+
+/**
+ * Compute the coalesced set union of zero or more intervals (or interval sets).
+ *
+ * Overlapping and touching closed intervals (e.g. `[1, 2]` and `[2, 3]`) are
+ * merged into a single component. Returns a sorted array of disjoint
+ * {@link Interval} components (`[]` for empty input).
+ *
+ * Matches Wolfram Language `IntervalUnion[int1, int2, ...]`.
+ *
+ * @param intervals - Intervals, centered intervals, or arrays of intervals to unite
+ * @returns Sorted, disjoint array of coalesced {@link Interval} components
+ * @throws `TypeError` if any argument is not an interval or interval array
+ */
+export function intervalUnion(...intervals: IntervalInput[]): Interval[] {
+  const raw: Interval[] = [];
+  for (let i = 0; i < intervals.length; i++) {
+    const arg = intervals[i];
+    if (Array.isArray(arg)) {
+      for (let j = 0; j < arg.length; j++) {
+        raw.push(coerceSingleInterval('intervalUnion', arg[j]));
+      }
+    } else {
+      raw.push(coerceSingleInterval('intervalUnion', arg));
+    }
+  }
+  return coalesceSorted(raw);
+}
+
+/**
+ * Compute the exact set intersection of intervals (or multi-interval union sets).
+ *
+ * Always returns a sorted, disjoint array of {@link Interval} components so
+ * intersections of multi-interval unions compose directly with
+ * {@link intervalUnion} and {@link intervalMemberQ}:
+ * - Disjoint inputs (or zero arguments) return `[]` (empty set).
+ * - Touching closed intervals `[1, 2]` and `[2, 3]` return `[Interval(2, 2)]`.
+ * - Multi-interval unions yield all overlapping components in ascending order.
+ *
+ * Matches Wolfram Language `IntervalIntersection[int1, int2, ...]`.
+ *
+ * @param intervals - Intervals, centered intervals, or arrays of intervals to intersect
+ * @returns Sorted, disjoint array of {@link Interval} components in the intersection (`[]` if empty)
+ * @throws `TypeError` if any argument is not an interval or interval array
+ */
+export function intervalIntersection(...intervals: IntervalInput[]): Interval[] {
+  if (intervals.length === 0) return [];
+  let acc = normalizeIntervalSet('intervalIntersection', intervals[0]!);
+  for (let i = 1; i < intervals.length; i++) {
+    const next = normalizeIntervalSet('intervalIntersection', intervals[i]!);
+    if (acc.length === 0 || next.length === 0) {
+      acc = [];
+    } else {
+      acc = intersectTwoSets(acc, next);
+    }
+  }
+  return acc;
+}
+
+/**
+ * Test whether a real number `x` belongs to `iv`, or whether every point of a
+ * sub-interval / interval union `x` is contained in `iv` (`x ⊆ iv`).
+ *
+ * Adjacent or overlapping components of `iv` are coalesced before testing
+ * sub-interval containment, so `[1.5, 2.5]` is recognized as contained in
+ * `[interval(1, 2), interval(2, 3)]`. Returns `false` when `x` is `NaN`, and
+ * `true` when `x` is the empty interval set `[]`.
+ *
+ * Matches Wolfram Language `IntervalMemberQ[interval, x]`.
+ *
+ * @param iv - Target interval, centered interval, or interval union array
+ * @param x - Real number or sub-interval (or interval union) to test for membership/containment
+ * @returns `true` if `x` is a member/subset of `iv`, otherwise `false`
+ * @throws `TypeError` if `iv` is not an interval/interval array, or `x` is neither a number nor an interval/interval array
+ */
+export function intervalMemberQ(iv: IntervalInput, x: number | IntervalInput): boolean {
+  const host = normalizeIntervalSet('intervalMemberQ', iv);
+  if (typeof x === 'number') {
+    if (Number.isNaN(x)) return false;
+    for (let i = 0; i < host.length; i++) {
+      if (host[i]!.contains(x)) return true;
+    }
+    return false;
+  }
+  const sub = normalizeIntervalSet('intervalMemberQ', x);
+  // Every component of sub must be contained in some coalesced component of host.
+  for (let i = 0; i < sub.length; i++) {
+    const part = sub[i]!;
+    let covered = false;
+    for (let j = 0; j < host.length; j++) {
+      const h = host[j]!;
+      if (h.lo <= part.lo && part.hi <= h.hi) {
+        covered = true;
+        break;
+      }
+    }
+    if (!covered) return false;
+  }
+  return true;
 }
