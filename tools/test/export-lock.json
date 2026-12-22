@@ -4099,6 +4099,24 @@
   },
   "@danielsimonjr/mathts-tensor": {
     ".": {
+      "Antihermitian": {
+        "kind": "function"
+      },
+      "Antisymmetric": {
+        "kind": "function"
+      },
+      "ArrayReduceOptions": {
+        "kind": "type"
+      },
+      "ArrayReducer": {
+        "kind": "type"
+      },
+      "AtomicTensorSymmetry": {
+        "kind": "type"
+      },
+      "AxisReductionOptions": {
+        "kind": "type"
+      },
       "CastOptions": {
         "kind": "type"
       },
@@ -4114,6 +4132,9 @@
       "ContractNetworkResult": {
         "kind": "type"
       },
+      "CumulativeOptions": {
+        "kind": "type"
+      },
       "DtypeConstructor": {
         "kind": "type"
       },
@@ -4123,11 +4144,29 @@
       "DtypeKind": {
         "kind": "type"
       },
+      "EinsumOptimizeMode": {
+        "kind": "type"
+      },
+      "EinsumOptions": {
+        "kind": "type"
+      },
+      "EinsumPathOptions": {
+        "kind": "type"
+      },
+      "EinsumPathResult": {
+        "kind": "type"
+      },
+      "EinsumPathStep": {
+        "kind": "type"
+      },
       "EinsumSpec": {
         "kind": "type"
       },
       "FloatInfo": {
         "kind": "type"
+      },
+      "Hermitian": {
+        "kind": "function"
       },
       "IdivideRounding": {
         "kind": "type"
@@ -4135,10 +4174,19 @@
       "Index": {
         "kind": "function"
       },
+      "IndexMode": {
+        "kind": "type"
+      },
+      "IndexModeOptions": {
+        "kind": "type"
+      },
       "IndexOpts": {
         "kind": "type"
       },
       "IntInfo": {
+        "kind": "type"
+      },
+      "LeviCivitaOptions": {
         "kind": "type"
       },
       "NestedArray": {
@@ -4162,19 +4210,46 @@
       "ScatterOpts": {
         "kind": "type"
       },
+      "SearchSortedSide": {
+        "kind": "type"
+      },
       "SliceRange": {
+        "kind": "type"
+      },
+      "SortKind": {
+        "kind": "type"
+      },
+      "SortOptions": {
         "kind": "type"
       },
       "StackOpts": {
         "kind": "type"
       },
+      "Symmetric": {
+        "kind": "function"
+      },
+      "SymmetrizedArrayRule": {
+        "kind": "type"
+      },
+      "SymmetrizedDependentComponent": {
+        "kind": "type"
+      },
+      "SymmetrizedReplaceRule": {
+        "kind": "type"
+      },
       "Tensor": {
         "kind": "function"
+      },
+      "TensorAddExpr": {
+        "kind": "type"
       },
       "TensorCholeskyOpts": {
         "kind": "type"
       },
       "TensorCholeskyResult": {
+        "kind": "type"
+      },
+      "TensorContractExpr": {
         "kind": "type"
       },
       "TensorDtype": {
@@ -4192,6 +4267,9 @@
       "TensorEigResult": {
         "kind": "type"
       },
+      "TensorExpr": {
+        "kind": "type"
+      },
       "TensorFromArrayOptions": {
         "kind": "type"
       },
@@ -4207,6 +4285,9 @@
       "TensorPinvOpts": {
         "kind": "type"
       },
+      "TensorProductExpr": {
+        "kind": "type"
+      },
       "TensorQrOpts": {
         "kind": "type"
       },
@@ -4217,6 +4298,9 @@
         "kind": "type"
       },
       "TensorScalarValue": {
+        "kind": "type"
+      },
+      "TensorScaleExpr": {
         "kind": "type"
       },
       "TensorSolveOpts": {
@@ -4234,13 +4318,70 @@
       "TensorSvdResult": {
         "kind": "type"
       },
+      "TensorSymbolExpr": {
+        "kind": "type"
+      },
+      "TensorSymmetryGenerator": {
+        "kind": "type"
+      },
+      "TensorSymmetryOptions": {
+        "kind": "type"
+      },
+      "TensorSymmetrySpec": {
+        "kind": "type"
+      },
+      "TensorTransposeExpr": {
+        "kind": "type"
+      },
+      "TensorTransposeOptions": {
+        "kind": "type"
+      },
       "TensorTypedArray": {
         "kind": "type"
+      },
+      "TensorZeroExpr": {
+        "kind": "type"
+      },
+      "VarianceOptions": {
+        "kind": "type"
+      },
+      "ZeroSymmetric": {
+        "kind": "function"
+      },
+      "all": {
+        "kind": "function"
       },
       "allfinite": {
         "kind": "function"
       },
+      "antihermitian": {
+        "kind": "function"
+      },
+      "antisymmetric": {
+        "kind": "function"
+      },
+      "any": {
+        "kind": "function"
+      },
       "anynan": {
+        "kind": "function"
+      },
+      "argmax": {
+        "kind": "function"
+      },
+      "argmin": {
+        "kind": "function"
+      },
+      "argpartition": {
+        "kind": "function"
+      },
+      "argsort": {
+        "kind": "function"
+      },
+      "arrayDepth": {
+        "kind": "function"
+      },
+      "arrayReduce": {
         "kind": "function"
       },
       "bool": {
@@ -4250,6 +4391,12 @@
         "kind": "function"
       },
       "cast": {
+        "kind": "function"
+      },
+      "choose": {
+        "kind": "function"
+      },
+      "clip": {
         "kind": "function"
       },
       "clongdouble": {
@@ -4264,7 +4411,13 @@
       "complex64": {
         "kind": "function"
       },
+      "compress": {
+        "kind": "function"
+      },
       "concatenate": {
+        "kind": "function"
+      },
+      "conjugate": {
         "kind": "function"
       },
       "contractNetwork": {
@@ -4273,7 +4426,16 @@
       "double": {
         "kind": "function"
       },
+      "einsum": {
+        "kind": "function"
+      },
+      "einsumPath": {
+        "kind": "function"
+      },
       "eps": {
+        "kind": "function"
+      },
+      "evaluateTensorExpr": {
         "kind": "function"
       },
       "finfo": {
@@ -4297,6 +4459,12 @@
       "gather": {
         "kind": "function"
       },
+      "hermitian": {
+        "kind": "function"
+      },
+      "hodgeDual": {
+        "kind": "function"
+      },
       "idivide": {
         "kind": "function"
       },
@@ -4304,6 +4472,9 @@
         "kind": "function"
       },
       "iinfo": {
+        "kind": "function"
+      },
+      "inner": {
         "kind": "function"
       },
       "int16": {
@@ -4342,25 +4513,43 @@
       "isscalar": {
         "kind": "function"
       },
+      "leviCivitaTensor": {
+        "kind": "function"
+      },
       "longdouble": {
         "kind": "function"
       },
       "ndim": {
         "kind": "function"
       },
+      "nonzero": {
+        "kind": "function"
+      },
       "pad": {
+        "kind": "function"
+      },
+      "partition": {
         "kind": "function"
       },
       "promoteTypes": {
         "kind": "function"
       },
+      "put": {
+        "kind": "function"
+      },
       "randomTensor": {
+        "kind": "function"
+      },
+      "ravel": {
         "kind": "function"
       },
       "realmax": {
         "kind": "function"
       },
       "realmin": {
+        "kind": "function"
+      },
+      "repeat": {
         "kind": "function"
       },
       "resultType": {
@@ -4370,6 +4559,9 @@
         "kind": "function"
       },
       "scatter": {
+        "kind": "function"
+      },
+      "searchsorted": {
         "kind": "function"
       },
       "shape": {
@@ -4384,13 +4576,46 @@
       "stack": {
         "kind": "function"
       },
+      "swapaxes": {
+        "kind": "function"
+      },
+      "symmetric": {
+        "kind": "function"
+      },
+      "symmetrizedArrayRules": {
+        "kind": "function"
+      },
+      "symmetrizedDependentComponents": {
+        "kind": "function"
+      },
+      "symmetrizedIndependentComponents": {
+        "kind": "function"
+      },
+      "symmetrizedReplacePart": {
+        "kind": "function"
+      },
+      "take": {
+        "kind": "function"
+      },
+      "tensorAdd": {
+        "kind": "function"
+      },
       "tensorCholesky": {
+        "kind": "function"
+      },
+      "tensorContract": {
+        "kind": "function"
+      },
+      "tensorDimensions": {
         "kind": "function"
       },
       "tensorEig": {
         "kind": "function"
       },
       "tensorEigWasm": {
+        "kind": "function"
+      },
+      "tensorExpand": {
         "kind": "function"
       },
       "tensorKron": {
@@ -4402,7 +4627,19 @@
       "tensorPinv": {
         "kind": "function"
       },
+      "tensorProduct": {
+        "kind": "function"
+      },
       "tensorQr": {
+        "kind": "function"
+      },
+      "tensorRank": {
+        "kind": "function"
+      },
+      "tensorReduce": {
+        "kind": "function"
+      },
+      "tensorScale": {
         "kind": "function"
       },
       "tensorSolve": {
@@ -4412,6 +4649,15 @@
         "kind": "function"
       },
       "tensorSvdWasm": {
+        "kind": "function"
+      },
+      "tensorSymbol": {
+        "kind": "function"
+      },
+      "tensorSymmetry": {
+        "kind": "function"
+      },
+      "tensorTranspose": {
         "kind": "function"
       },
       "typecast": {
@@ -4430,6 +4676,9 @@
         "kind": "function"
       },
       "uintp": {
+        "kind": "function"
+      },
+      "zeroSymmetric": {
         "kind": "function"
       }
     }
