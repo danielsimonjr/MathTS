@@ -116,6 +116,12 @@ function prefix(msg: string): string {
   return `fitScalarParameters: ${msg}`;
 }
 
+class EvalBudgetExceeded extends Error {
+  constructor() {
+    super('fitScalarParameters: evaluation budget reached');
+  }
+}
+
 /** Options for {@link fitScalarParameters}. */
 export interface FitScalarOptions {
   readonly parameters: readonly string[];
@@ -127,6 +133,13 @@ export interface FitScalarOptions {
   readonly algorithm?: 'lm' | 'bfgs' | 'nelder-mead';
   readonly restarts?: number;
   readonly maxIterations?: number;
+  /**
+   * Maximum number of objective/residual evaluations across all attempts and
+   * restarts (finite positive integer >= 1). When reached, fitting stops
+   * immediately and returns the best finite point evaluated so far.
+   * Default: unbounded.
+   */
+  readonly maxEvaluations?: number;
   readonly bounds?: readonly (readonly [number, number])[];
   readonly rng?: SeededRng;
 }
@@ -307,6 +320,16 @@ export function fitScalarParameters(
   }
   const rng = options.rng;
 
+  const maxEvaluations = options.maxEvaluations;
+  if (maxEvaluations !== undefined) {
+    if (typeof maxEvaluations !== 'number') {
+      throw new TypeError(prefix('maxEvaluations must be a positive integer'));
+    }
+    if (!Number.isInteger(maxEvaluations) || maxEvaluations < 1) {
+      throw new RangeError(prefix('maxEvaluations must be a positive integer'));
+    }
+  }
+
   if (!(observed instanceof Float64Array)) {
     throw new RangeError(prefix('observed must be a Float64Array'));
   }
@@ -381,19 +404,19 @@ export function fitScalarParameters(
     parameters: paramNames,
   });
 
+  type EvalBatch = { values: Float64Array; grad: Float64Array; valid: Uint8Array };
   const valuesBuf = new Float64Array(n);
   const gradBuf = new Float64Array(n * p);
   let evaluations = 0;
   let cacheKey: Float64Array | null = null;
-  let cacheVal: { values: Float64Array; grad: Float64Array; valid: Uint8Array } | null = null;
+  let cacheVal: EvalBatch | null = null;
 
-  function evaluateAt(x: ArrayLike<number>): {
-    values: Float64Array;
-    grad: Float64Array;
-    valid: Uint8Array;
-  } {
+  function evaluateAt(x: ArrayLike<number>): EvalBatch {
     if (cacheVal !== null && cacheKey !== null && sameParams(x, cacheKey)) {
       return cacheVal;
+    }
+    if (maxEvaluations !== undefined && evaluations >= maxEvaluations) {
+      throw new EvalBudgetExceeded();
     }
     evaluations++;
     const batch = compiled.evaluate(columns, x, { values: valuesBuf, grad: gradBuf });
@@ -553,8 +576,6 @@ export function fitScalarParameters(
     return pairwiseSum(terms);
   }
 
-  type EvalBatch = { values: Float64Array; grad: Float64Array; valid: Uint8Array };
-
   function buildLmResiduals(batch: EvalBatch): number[] {
     const r = new Array<number>(m);
     for (let j = 0; j < m; j++) {
@@ -612,12 +633,44 @@ export function fitScalarParameters(
     return { J: jacobianMatrix(cols.map((col, i) => divideByScale(col, scales[i]))), scales };
   }
 
+  let bestX = Float64Array.from(xBase);
+  let bestLoss = computeLoss(lossTag, customLoss, freezeBatch, frozenRows, weights, true);
+  let bestBatch: EvalBatch = freezeBatch;
+  let bestConverged = pFree === 0;
+
+  function withinBounds(x: ArrayLike<number>): boolean {
+    for (let i = 0; i < p; i++) {
+      const v = x[i];
+      if (!Number.isFinite(v) || v < boundsLo[i] || v > boundsHi[i]) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function noteEvaluated(x: ArrayLike<number>, batch: EvalBatch, loss: number): void {
+    if (
+      maxEvaluations !== undefined &&
+      Number.isFinite(loss) &&
+      loss < bestLoss &&
+      withinBounds(x)
+    ) {
+      bestLoss = loss;
+      bestX = Float64Array.from(x);
+      bestBatch = batch;
+      bestConverged = false;
+    }
+  }
+
   /**
    * One undamped GLS step from the least-squares problem J Δx = -r.
    * Returns null if a frozen row is inactive or the step is nonfinite.
    */
-  function glsStep(x: Float64Array): { x: Float64Array<ArrayBuffer>; loss: number } | null {
-    const batch = evaluateAt(x);
+  function glsStep(
+    x: Float64Array,
+    precomputedBatch?: EvalBatch
+  ): { x: Float64Array<ArrayBuffer>; loss: number; batch: EvalBatch } | null {
+    const batch = precomputedBatch ?? evaluateAt(x);
     const rVec = new Array<number>(m);
     for (let j = 0; j < m; j++) {
       const row = frozenRows[j];
@@ -645,11 +698,12 @@ export function fitScalarParameters(
         xNew[pi] = nudgeInterior(xNew[pi], boundsLo[pi], boundsHi[pi]);
       }
     }
-    const lossNew = computeLoss(lossTag, customLoss, evaluateAt(xNew), frozenRows, weights, false);
+    const batchNew = evaluateAt(xNew);
+    const lossNew = computeLoss(lossTag, customLoss, batchNew, frozenRows, weights, false);
     if (!Number.isFinite(lossNew)) {
       return null;
     }
-    return { x: xNew, loss: lossNew };
+    return { x: xNew, loss: lossNew, batch: batchNew };
   }
 
   function gradL2(x: number[], batch: EvalBatch): number[] {
@@ -745,9 +799,28 @@ export function fitScalarParameters(
     return out;
   }
 
+  function finalizeAttempt(
+    xOut: Float64Array,
+    converged: boolean
+  ): { x: Float64Array; loss: number; batch: EvalBatch; converged: boolean } {
+    if (maxEvaluations !== undefined) {
+      if (sameParams(xOut, bestX)) {
+        return { x: xOut, loss: bestLoss, batch: bestBatch, converged };
+      }
+      if (evaluations >= maxEvaluations) {
+        return { x: xOut, loss: Number.POSITIVE_INFINITY, batch: bestBatch, converged: false };
+      }
+    }
+    const batch = evaluateAt(xOut);
+    const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+    noteEvaluated(xOut, batch, loss);
+    return { x: xOut, loss, batch, converged };
+  }
+
   function runAttempt(startX: Float64Array): {
     x: Float64Array;
     loss: number;
+    batch: EvalBatch;
     converged: boolean;
   } {
     const maxIter = options.maxIterations;
@@ -755,7 +828,8 @@ export function fitScalarParameters(
     if (maxIter === 0) {
       const batch = evaluateAt(startX);
       const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
-      return { x: startX, loss, converged: false };
+      noteEvaluated(startX, batch, loss);
+      return { x: startX, loss, batch, converged: false };
     }
 
     if (algorithm === 'bfgs') {
@@ -772,6 +846,7 @@ export function fitScalarParameters(
       const objective = (xv: number[]) => {
         const batch = evaluateAt(xv);
         const l = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+        noteEvaluated(xv, batch, l);
         // BFGS sees the previous 2x Huber scale (objective and gradient), so its
         // absolute ||g||inf < 1e-8 test and Armijo search follow the same path as
         // before #1600 for the default delta; the reported loss stays standard.
@@ -799,10 +874,7 @@ export function fitScalarParameters(
         opts.grad = gradFn;
       }
       const res = bfgs(objective, x0, opts);
-      const xOut = Float64Array.from(res.x);
-      const batch = evaluateAt(xOut);
-      const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
-      return { x: xOut, loss, converged: res.converged };
+      return finalizeAttempt(Float64Array.from(res.x), res.converged);
     }
 
     if (algorithm === 'lm') {
@@ -810,6 +882,10 @@ export function fitScalarParameters(
       const residual = (z: number[]) => {
         const xFull = xFromFreeZ(z);
         const batch = evaluateAt(xFull);
+        if (maxEvaluations !== undefined) {
+          const l = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+          noteEvaluated(xFull, batch, l);
+        }
         return buildLmResiduals(batch);
       };
       const jac = (z: number[]) => {
@@ -826,10 +902,7 @@ export function fitScalarParameters(
         lmOpts.maxIter = maxIter;
       }
       const lmRes = levenbergMarquardt(residual, z0, lmOpts);
-      const xOut = xFromFreeZ(lmRes.x);
-      const batch = evaluateAt(xOut);
-      const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
-      return { x: xOut, loss, converged: lmRes.converged };
+      return finalizeAttempt(xFromFreeZ(lmRes.x), lmRes.converged);
     }
 
     // nelder-mead
@@ -837,38 +910,48 @@ export function fitScalarParameters(
     const objective = (z: number[]) => {
       const xFull = xFromFreeZ(z);
       const batch = evaluateAt(xFull);
-      return computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+      const l = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+      noteEvaluated(xFull, batch, l);
+      return l;
     };
     const nmOpts: { maxIter?: number; step?: number } = { step: 0.5 };
     if (maxIter !== undefined) {
       nmOpts.maxIter = maxIter;
     }
     const res = nelderMead(objective, z0, nmOpts);
-    const xOut = xFromFreeZ(res.x);
-    const batch = evaluateAt(xOut);
-    const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
-    return { x: xOut, loss, converged: res.converged };
+    return finalizeAttempt(xFromFreeZ(res.x), res.converged);
   }
 
-  let bestX = Float64Array.from(xBase);
-  let bestLoss = computeLoss(lossTag, customLoss, freezeBatch, frozenRows, weights, true);
-  let bestConverged = pFree === 0;
   const attempts = restarts + 1;
+  let budgetExhausted = false;
 
-  for (let attempt = 0; attempt < attempts; attempt++) {
-    const start = perturbStart(xBase, attempt);
-    const { x, loss, converged } = runAttempt(start);
-    if (Number.isFinite(loss) && loss < bestLoss) {
-      bestLoss = loss;
-      bestX = Float64Array.from(x);
-      bestConverged = converged;
-    } else if (converged && loss === bestLoss && sameParams(x, bestX)) {
-      bestConverged = true;
+  try {
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      if (maxEvaluations !== undefined && attempt > 0 && evaluations >= maxEvaluations) {
+        budgetExhausted = true;
+        break;
+      }
+      const start = perturbStart(xBase, attempt);
+      const { x, loss, batch, converged } = runAttempt(start);
+      if (Number.isFinite(loss) && loss < bestLoss) {
+        bestLoss = loss;
+        bestX = Float64Array.from(x);
+        bestBatch = batch;
+        bestConverged = converged;
+      } else if (converged && loss === bestLoss && sameParams(x, bestX)) {
+        bestConverged = true;
+      }
+    }
+  } catch (err) {
+    if (err instanceof EvalBudgetExceeded) {
+      budgetExhausted = true;
+    } else {
+      throw err;
     }
   }
 
   if (!Number.isFinite(bestLoss)) {
-    const batch = evaluateAt(bestX);
+    const batch = maxEvaluations !== undefined ? bestBatch : evaluateAt(bestX);
     bestLoss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
   }
 
@@ -877,26 +960,42 @@ export function fitScalarParameters(
   // from the real-arithmetic OLS on short weighted linear problems, and can
   // underflow residuals so a step from the LM point does not land on the
   // exact linear fit; one step from the start covers that case. Skip when
-  // the caller asked for zero iterations.
-  if (algorithm === 'lm' && lossTag === 'l2' && pFree > 0 && options.maxIterations !== 0) {
-    const fromBest = glsStep(bestX);
-    // The affine, unconstrained QR solve gives the least-squares
-    // minimizer even when evaluation rounds its objective slightly above LM's.
-    const affine =
-      freeIdx.every((pi) => !isFiniteBound(boundsLo[pi]) && !isFiniteBound(boundsHi[pi])) &&
-      parameterDegree(node, new Set(freeIdx.map((pi) => paramNames[pi]))) <= 1;
-    if (
-      fromBest &&
-      (fromBest.loss < bestLoss ||
-        (affine && fromBest.loss - bestLoss <= Number.EPSILON * bestLoss))
-    ) {
-      bestX = fromBest.x;
-      bestLoss = fromBest.loss;
-    }
-    const fromInit = glsStep(xBase);
-    if (fromInit && fromInit.loss < bestLoss) {
-      bestX = fromInit.x;
-      bestLoss = fromInit.loss;
+  // the caller asked for zero iterations or the evaluation budget was reached.
+  if (
+    !budgetExhausted &&
+    algorithm === 'lm' &&
+    lossTag === 'l2' &&
+    pFree > 0 &&
+    options.maxIterations !== 0
+  ) {
+    try {
+      const fromBest = glsStep(bestX, maxEvaluations !== undefined ? bestBatch : undefined);
+      // The affine, unconstrained QR solve gives the least-squares
+      // minimizer even when evaluation rounds its objective slightly above LM's.
+      const affine =
+        freeIdx.every((pi) => !isFiniteBound(boundsLo[pi]) && !isFiniteBound(boundsHi[pi])) &&
+        parameterDegree(node, new Set(freeIdx.map((pi) => paramNames[pi]))) <= 1;
+      if (
+        fromBest &&
+        (fromBest.loss < bestLoss ||
+          (affine && fromBest.loss - bestLoss <= Number.EPSILON * bestLoss))
+      ) {
+        bestX = fromBest.x;
+        bestLoss = fromBest.loss;
+        bestBatch = fromBest.batch;
+      }
+      if (maxEvaluations === undefined || evaluations < maxEvaluations) {
+        const fromInit = glsStep(xBase, maxEvaluations !== undefined ? freezeBatch : undefined);
+        if (fromInit && fromInit.loss < bestLoss) {
+          bestX = fromInit.x;
+          bestLoss = fromInit.loss;
+          bestBatch = fromInit.batch;
+        }
+      }
+    } catch (err) {
+      if (!(err instanceof EvalBudgetExceeded)) {
+        throw err;
+      }
     }
   }
 
@@ -905,7 +1004,7 @@ export function fitScalarParameters(
     if (pFree === 0 && m >= 1) {
       standardErrors = new Float64Array(p);
     } else if (pFree > 0 && m > pFree) {
-      const batch = evaluateAt(bestX);
+      const batch = maxEvaluations !== undefined ? bestBatch : evaluateAt(bestX);
       const rVec = new Array<number>(m);
       let ok = true;
       for (let j = 0; j < m; j++) {
