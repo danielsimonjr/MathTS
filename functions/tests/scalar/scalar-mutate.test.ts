@@ -59,6 +59,9 @@ function stubRng(opts: { next?: number[]; nextInt?: number[] }): SeededRng {
     },
     normal: () => base.normal(),
     fork: (label) => base.fork(label),
+    getState: () => base.getState(),
+    serialize: () => base.serialize(),
+    restore: (state) => base.restore(state),
   };
 }
 

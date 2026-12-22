@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **2098** exports
+**Coverage**: the [export index](#complete-export-index) below lists **2122** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (2098 exports).
+> `@danielsimonjr/mathts-functions` (2122 exports).
 
 ### Functions by category
 
@@ -4769,7 +4769,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (636):
+**Other exports (uncategorized)** (654):
 `accelfactor` (statistics)
 `acosd` (typed)
 `acotd` (typed)
@@ -4798,6 +4798,7 @@ await terminatePool();
 `BernoulliProcess` (statistics)
 `bicg` (numeric)
 `bicgstabl` (numeric)
+`bindScalarParameters` (scalar)
 `BinomialPointProcess` (statistics)
 `BinomialProcess` (statistics)
 `bitrevorder` (signal)
@@ -4833,6 +4834,7 @@ await terminatePool();
 `colamd` (numeric)
 `colperm` (numeric)
 `compile` (support)
+`compileScalarVariableGradient` (scalar)
 `complete` (statistics)
 `CompoundPoissonProcess` (statistics)
 `CompoundRenewalProcess` (statistics)
@@ -4868,6 +4870,7 @@ await terminatePool();
 `createAtan` (factories)
 `createAtan2` (factories)
 `createAtanh` (factories)
+`createBreakConnectionMutation` (scalar)
 `createCbrt` (factories)
 `createCeil` (factories)
 `createCompare` (factories)
@@ -4885,6 +4888,7 @@ await terminatePool();
 `createExpm1` (factories)
 `createFix` (factories)
 `createFloor` (factories)
+`createFormConnectionMutation` (scalar)
 `createGcd` (factories)
 `createHypot` (factories)
 `createInstanceEvaluator` (support)
@@ -4969,10 +4973,13 @@ await terminatePool();
 `EstimatedPointProcess` (statistics)
 `EstimatedProcess` (statistics)
 `etree` (numeric)
+`evalDiffTreeArray` (scalar)
 `EventSeriesAccumulate` (statistics)
 `EventSeriesLookup` (statistics)
 `EventSeriesQ` (statistics)
 `expmMultiply` (numeric)
+`extendOperators` (scalar)
+`extractExtraMappings` (scalar)
 `eye` (typed)
 `factorized` (numeric)
 `FARIMAProcess` (statistics)
@@ -5012,6 +5019,7 @@ await terminatePool();
 `fromDMS` (typed)
 `fromfunction` (typed)
 `fromMlabLinkage` (statistics)
+`frontToCsv` (scalar)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
@@ -5220,6 +5228,7 @@ await terminatePool();
 `OrthogonalMatrix` (numeric)
 `OrthogonalMatrixQ` (numeric)
 `parallelAxis` (geometry)
+`parseEquationCsv` (scalar)
 `pcg` (numeric)
 `pdist` (statistics)
 `PenttinenPointProcess` (statistics)
@@ -5290,6 +5299,7 @@ await terminatePool();
 `russellrao` (statistics)
 `SARIMAProcess` (statistics)
 `SARMAProcess` (statistics)
+`scalarToEquationString` (scalar)
 `ScalingMatrix` (numeric)
 `secd` (typed)
 `setAccuracy` (typed)
@@ -5345,6 +5355,8 @@ await terminatePool();
 `SymmetricMatrix` (numeric)
 `SymmetricMatrixQ` (numeric)
 `symmlq` (numeric)
+`sympy2jax` (scalar)
+`sympy2torch` (scalar)
 `symrcm` (numeric)
 `taguchi` (statistics)
 `taguchiDOE` (statistics)
@@ -5364,8 +5376,14 @@ await terminatePool();
 `tocsr` (numeric)
 `todia` (numeric)
 `todok` (numeric)
+`toJaxSource` (scalar)
+`toJsSource` (scalar)
 `tolil` (numeric)
 `toMlabLinkage` (statistics)
+`toOnnxGraph` (scalar)
+`toSympySource` (scalar)
+`toTensorFlowGraph` (scalar)
+`toTorchSource` (scalar)
 `toTree` (statistics)
 `TransformedProcess` (statistics)
 `tri` (typed)
@@ -5407,7 +5425,7 @@ await terminatePool();
 `yule` (statistics)
 `zerosLike` (typed)
 
-### Constants & values (82)
+### Constants & values (84)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -5421,7 +5439,9 @@ await terminatePool();
 `conductanceQuantum`
 `coulomb`
 `coulombConstant`
+`DEFAULT_BINARY_OPERATORS`
 `DEFAULT_MUTATION_WEIGHTS`
+`DEFAULT_UNARY_OPERATORS`
 `deuteronMass`
 `DIST_WORKER_THRESHOLD`
 `EARTH_RADIUS_KM`
@@ -5492,7 +5512,7 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (45)
+### Classes & types (49)
 
 `AcceleratedLifeModel`
 `ArgumentsError`
@@ -5525,6 +5545,7 @@ await terminatePool();
 `MRG32k3a`
 `MT19937`
 `MultinomialQMC`
+`MultitargetSymbolicRegressor`
 `MultivariateNormalQMC`
 `Parser`
 `PCG64`
@@ -5538,7 +5559,10 @@ await terminatePool();
 `SFC64`
 `Sobol`
 `Spa`
+`StructuredLoggerSpec`
 `SuperLU`
+`SymbolicRegressor`
+`TensorBoardLoggerSpec`
 
 ### Namespace aggregates (16)
 

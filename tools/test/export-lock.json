@@ -470,6 +470,9 @@
       "SeededRng": {
         "kind": "type"
       },
+      "SeededRngState": {
+        "kind": "type"
+      },
       "SiDimensionExponent": {
         "kind": "type"
       },
@@ -588,6 +591,9 @@
         "kind": "function"
       },
       "createSeededRng": {
+        "kind": "function"
+      },
+      "createSeededRngFromState": {
         "kind": "function"
       },
       "createTypedFunction": {
@@ -5538,6 +5544,9 @@
       "AbsCallable": {
         "kind": "type"
       },
+      "AbstractLoggerSpec": {
+        "kind": "type"
+      },
       "AccelLifeDistribution": {
         "kind": "type"
       },
@@ -5796,6 +5805,9 @@
       "BoxedMatrixLike": {
         "kind": "type"
       },
+      "BreakConnectionMutation": {
+        "kind": "type"
+      },
       "BridgeMatrix": {
         "kind": "type"
       },
@@ -5946,6 +5958,9 @@
       "ColumnCastTarget": {
         "kind": "type"
       },
+      "ColumnarFeatureInput": {
+        "kind": "type"
+      },
       "ColumnarTable": {
         "kind": "type"
       },
@@ -5959,6 +5974,9 @@
         "kind": "type"
       },
       "CompiledScalarGradient": {
+        "kind": "type"
+      },
+      "CompiledScalarVariableGradient": {
         "kind": "type"
       },
       "ComplexBound": {
@@ -6189,7 +6207,13 @@
       "DDESolution": {
         "kind": "type"
       },
+      "DEFAULT_BINARY_OPERATORS": {
+        "kind": "object"
+      },
       "DEFAULT_MUTATION_WEIGHTS": {
+        "kind": "object"
+      },
+      "DEFAULT_UNARY_OPERATORS": {
         "kind": "object"
       },
       "DIST_WORKER_THRESHOLD": {
@@ -6432,6 +6456,9 @@
       "EppsSingletonOptions": {
         "kind": "type"
       },
+      "EquationCsvRow": {
+        "kind": "type"
+      },
       "EquilibrateResult": {
         "kind": "type"
       },
@@ -6448,6 +6475,9 @@
         "kind": "function"
       },
       "EtreeMode": {
+        "kind": "type"
+      },
+      "EvalDiffTreeArrayOptions": {
         "kind": "type"
       },
       "EvaluateCallable": {
@@ -6489,6 +6519,9 @@
       "ExpmMultiplyOptions": {
         "kind": "type"
       },
+      "ExpressionSpec": {
+        "kind": "type"
+      },
       "ExtraWindowName": {
         "kind": "type"
       },
@@ -6511,6 +6544,9 @@
         "kind": "type"
       },
       "FactorLabel": {
+        "kind": "type"
+      },
+      "FeatureMatrixInput": {
         "kind": "type"
       },
       "Ff2nOptions": {
@@ -6621,6 +6657,9 @@
       "ForcingFunction": {
         "kind": "type"
       },
+      "FormConnectionMutation": {
+        "kind": "type"
+      },
       "FormulaTerm": {
         "kind": "type"
       },
@@ -6672,10 +6711,16 @@
       "FrontCandidate": {
         "kind": "type"
       },
+      "FrontCsvOptions": {
+        "kind": "type"
+      },
       "FrontJson": {
         "kind": "type"
       },
       "FrontJsonNumber": {
+        "kind": "type"
+      },
+      "FrontJsonOptions": {
         "kind": "type"
       },
       "FrontJsonRow": {
@@ -6909,6 +6954,9 @@
       "GpuReduceOp": {
         "kind": "type"
       },
+      "GraphMutationConfig": {
+        "kind": "type"
+      },
       "GroupCountsOptions": {
         "kind": "type"
       },
@@ -7123,6 +7171,9 @@
         "kind": "type"
       },
       "JarqueBeraResult": {
+        "kind": "type"
+      },
+      "JaxExport": {
         "kind": "type"
       },
       "JordanBlockSpec": {
@@ -7372,6 +7423,15 @@
         "kind": "type"
       },
       "LogRankWeight": {
+        "kind": "type"
+      },
+      "LoggerEndSummary": {
+        "kind": "type"
+      },
+      "LoggerScalarEvent": {
+        "kind": "type"
+      },
+      "LoggerStartMetadata": {
         "kind": "type"
       },
       "LogisticRegressionOptions": {
@@ -7665,6 +7725,9 @@
       "MovingMapWindowSpec": {
         "kind": "type"
       },
+      "MultiTargetMatrixInput": {
+        "kind": "type"
+      },
       "MultinomialQMC": {
         "kind": "function"
       },
@@ -7682,6 +7745,9 @@
       },
       "MultiscaleGraphcorrResult": {
         "kind": "type"
+      },
+      "MultitargetSymbolicRegressor": {
+        "kind": "function"
       },
       "MultivariateDistribution": {
         "kind": "type"
@@ -7843,6 +7909,27 @@
         "kind": "type"
       },
       "OneNormEstResult": {
+        "kind": "type"
+      },
+      "OnnxGraphDescriptor": {
+        "kind": "type"
+      },
+      "OnnxGraphInitializer": {
+        "kind": "type"
+      },
+      "OnnxGraphNode": {
+        "kind": "type"
+      },
+      "OperatorDescriptor": {
+        "kind": "type"
+      },
+      "OperatorExtensionBase": {
+        "kind": "type"
+      },
+      "OperatorExtensionResult": {
+        "kind": "type"
+      },
+      "OperatorExtraMappings": {
         "kind": "type"
       },
       "OptimalDOECriterion": {
@@ -8397,6 +8484,18 @@
       "ReflectionMatrix": {
         "kind": "function"
       },
+      "RegressorDeserializeOptions": {
+        "kind": "type"
+      },
+      "RegressorEquationRow": {
+        "kind": "type"
+      },
+      "RegressorEquationsOptions": {
+        "kind": "type"
+      },
+      "RegressorStorageAdapter": {
+        "kind": "type"
+      },
       "RegularizedRegressionResult": {
         "kind": "type"
       },
@@ -8520,6 +8619,9 @@
       "ScalarBatchResult": {
         "kind": "type"
       },
+      "ScalarCodeExportOptions": {
+        "kind": "type"
+      },
       "ScalarComplexFunction": {
         "kind": "type"
       },
@@ -8536,6 +8638,12 @@
         "kind": "function"
       },
       "ScalarFitOptions": {
+        "kind": "type"
+      },
+      "ScalarFormatOptions": {
+        "kind": "type"
+      },
+      "ScalarGraphExportOptions": {
         "kind": "type"
       },
       "ScalarLossDescriptor": {
@@ -8607,6 +8715,9 @@
       "ScoredCandidate": {
         "kind": "type"
       },
+      "SearchCheckpoint": {
+        "kind": "type"
+      },
       "SearchProgress": {
         "kind": "type"
       },
@@ -8629,6 +8740,30 @@
         "kind": "type"
       },
       "SegmentClosestResult": {
+        "kind": "type"
+      },
+      "SerializedComplexityFrequency": {
+        "kind": "type"
+      },
+      "SerializedHallOfFame": {
+        "kind": "type"
+      },
+      "SerializedIndividual": {
+        "kind": "type"
+      },
+      "SerializedIsland": {
+        "kind": "type"
+      },
+      "SerializedMultitargetSymbolicRegressor": {
+        "kind": "type"
+      },
+      "SerializedRegressorRow": {
+        "kind": "type"
+      },
+      "SerializedSearchNumber": {
+        "kind": "type"
+      },
+      "SerializedSymbolicRegressor": {
         "kind": "type"
       },
       "SeriesInput": {
@@ -8889,6 +9024,12 @@
       "StringResult": {
         "kind": "type"
       },
+      "StructuredLoggerOptions": {
+        "kind": "type"
+      },
+      "StructuredLoggerSpec": {
+        "kind": "function"
+      },
       "StudentTTestOptions": {
         "kind": "type"
       },
@@ -8914,6 +9055,15 @@
         "kind": "type"
       },
       "SymbfactResult": {
+        "kind": "type"
+      },
+      "SymbolicRegressor": {
+        "kind": "function"
+      },
+      "SymbolicRegressorFitOptions": {
+        "kind": "type"
+      },
+      "SymbolicRegressorOptions": {
         "kind": "type"
       },
       "SymmetricMatrix": {
@@ -8979,6 +9129,9 @@
       "TanhSinhOptions": {
         "kind": "type"
       },
+      "TargetVectorInput": {
+        "kind": "type"
+      },
       "TelegraphProcess": {
         "kind": "function"
       },
@@ -8986,6 +9139,21 @@
         "kind": "type"
       },
       "TemporalData": {
+        "kind": "type"
+      },
+      "TensorBoardLoggerOptions": {
+        "kind": "type"
+      },
+      "TensorBoardLoggerSpec": {
+        "kind": "function"
+      },
+      "TensorBoardScalarRecord": {
+        "kind": "type"
+      },
+      "TensorFlowGraphDescriptor": {
+        "kind": "type"
+      },
+      "TensorFlowGraphNode": {
         "kind": "type"
       },
       "TestAlternative": {
@@ -9028,6 +9196,15 @@
         "kind": "function"
       },
       "ToeplitzResult": {
+        "kind": "type"
+      },
+      "TorchExport": {
+        "kind": "type"
+      },
+      "TracingFrontEntry": {
+        "kind": "type"
+      },
+      "TracingRecord": {
         "kind": "type"
       },
       "TransferFunction": {
@@ -9525,6 +9702,9 @@
       "bin": {
         "kind": "function"
       },
+      "bindScalarParameters": {
+        "kind": "function"
+      },
       "binomialDist": {
         "kind": "function"
       },
@@ -9915,6 +10095,9 @@
       "compileScalarGradient": {
         "kind": "function"
       },
+      "compileScalarVariableGradient": {
+        "kind": "function"
+      },
       "complete": {
         "kind": "function"
       },
@@ -10137,6 +10320,9 @@
       "createAtanh": {
         "kind": "function"
       },
+      "createBreakConnectionMutation": {
+        "kind": "function"
+      },
       "createCbrt": {
         "kind": "function"
       },
@@ -10186,6 +10372,9 @@
         "kind": "function"
       },
       "createFloor": {
+        "kind": "function"
+      },
+      "createFormConnectionMutation": {
         "kind": "function"
       },
       "createGcd": {
@@ -10812,6 +11001,9 @@
       "eulerianNumber": {
         "kind": "function"
       },
+      "evalDiffTreeArray": {
+        "kind": "function"
+      },
       "evaluate": {
         "kind": "function"
       },
@@ -10870,6 +11062,12 @@
         "kind": "function"
       },
       "exponentialWindow": {
+        "kind": "function"
+      },
+      "extendOperators": {
+        "kind": "function"
+      },
+      "extractExtraMappings": {
         "kind": "function"
       },
       "eye": {
@@ -11137,6 +11335,9 @@
         "kind": "function"
       },
       "fromfunction": {
+        "kind": "function"
+      },
+      "frontToCsv": {
         "kind": "function"
       },
       "frontToJson": {
@@ -13149,6 +13350,9 @@
       "parse": {
         "kind": "function"
       },
+      "parseEquationCsv": {
+        "kind": "function"
+      },
       "parseNumberWithConfig": {
         "kind": "function"
       },
@@ -13791,6 +13995,9 @@
       "scalar": {
         "kind": "object"
       },
+      "scalarToEquationString": {
+        "kind": "function"
+      },
       "scalarToNode": {
         "kind": "function"
       },
@@ -14409,6 +14616,12 @@
       "symmlq": {
         "kind": "function"
       },
+      "sympy2jax": {
+        "kind": "function"
+      },
+      "sympy2torch": {
+        "kind": "function"
+      },
       "symrcm": {
         "kind": "function"
       },
@@ -14481,13 +14694,31 @@
       "toDegrees": {
         "kind": "function"
       },
+      "toJaxSource": {
+        "kind": "function"
+      },
+      "toJsSource": {
+        "kind": "function"
+      },
       "toMlabLinkage": {
+        "kind": "function"
+      },
+      "toOnnxGraph": {
         "kind": "function"
       },
       "toRadians": {
         "kind": "function"
       },
       "toRadicals": {
+        "kind": "function"
+      },
+      "toSympySource": {
+        "kind": "function"
+      },
+      "toTensorFlowGraph": {
+        "kind": "function"
+      },
+      "toTorchSource": {
         "kind": "function"
       },
       "toTree": {
