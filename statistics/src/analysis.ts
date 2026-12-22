@@ -74,3 +74,4 @@ export {
   nanvariance,
   nanstd,
 } from '@danielsimonjr/mathts-arithmetic/internal';
+export type { QuantileParams } from './quantile-numpy-methods.js';

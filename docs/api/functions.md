@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1496 exports).
 
 ### Functions by category
 
@@ -1065,7 +1065,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (90):
+**Probability Distributions** (92):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -1076,6 +1076,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `cauchyCDF` (statistics)
 `cauchyPDF` (statistics)
 `cauchyQuantile` (statistics)
+`cdf` (typed)
 `chiSquaredCDF` (statistics)
 `chiSquaredDist` (typed)
 `chiSquaredQuantile` (statistics)
@@ -1129,6 +1130,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `normalQuantile` (statistics)
 `owensT` (statistics)
 `paretoDist` (typed)
+`pdf` (typed)
 `pickRandom` (typed)
 `poissonDist` (typed)
 `poissonPMF` (typed)
@@ -1881,9 +1883,19 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (221):
+`birnbaumImportance` (typed)
+`blockRandom` (typed)
+`BootstrapMethod` (typed)
+`ccdf` (typed)
+`censoredDist` (typed)
+`centralMomentGeneratingFunction` (typed)
+`characteristicFunction` (typed)
 `codataUncertainty` (support)
 `compile` (support)
+`conditioned` (typed)
+`covarianceFunction` (typed)
+`coxModelFit` (typed)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -1948,14 +1960,28 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createUnaryPlus` (factories)
 `createVariance` (factories)
 `createXgcd` (factories)
+`cumulant` (typed)
 `den` (typed)
+`distributed` (typed)
+`distributionParameterAssumptions` (typed)
+`distributionParameterQ` (typed)
 `eigSym3` (geometry)
+`expectation` (typed)
+`factorialMomentGeneratingFunction` (typed)
+`fitLocScale` (typed)
 `floorDivide` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`getRandomGeneratorState` (typed)
+`hazardFunction` (typed)
+`iccdf` (typed)
+`ilogccdf` (typed)
+`ilogcdf` (typed)
 `importFactory` (support)
+`inverseCDF` (typed)
+`inverseSurvivalFunction` (typed)
 `isAccessorNode` (support)
 `isArray` (support)
 `isArrayNode` (support)
@@ -1971,6 +1997,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isConstantNode` (support)
 `isDate` (support)
 `isDenseMatrix` (support)
+`isDistribution` (typed)
+`isf` (typed)
 `isFraction` (support)
 `isFunction` (support)
 `isFunctionAssignmentNode` (support)
@@ -1999,6 +2027,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `isSymbolNode` (support)
 `isUndefined` (support)
 `isUnit` (support)
+`likelihood` (typed)
+`locationEquivalenceTest` (typed)
+`logccdf` (typed)
+`logcdf` (typed)
+`logLikelihood` (typed)
+`logpdf` (typed)
+`logpmf` (typed)
+`logsf` (typed)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -2012,20 +2048,47 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `mat4Multiply` (geometry)
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
+`mixtureDist` (typed)
+`momentConvert` (typed)
+`momentGeneratingFunction` (typed)
+`MonteCarloMethod` (typed)
+`monteCarloTest` (typed)
 `nanmean` (typed)
 `nanmedian` (composite)
 `nanstd` (typed)
 `nanvariance` (typed)
+`nExpectation` (typed)
+`nnlf` (typed)
 `NoClosedFormError` (cas)
+`nProbability` (typed)
 `num` (typed)
 `parallelAxis` (geometry)
+`PermutationMethod` (typed)
+`pmf` (typed)
+`pointDensity` (typed)
+`probability` (typed)
 `quatConjugate` (geometry)
 `quatIntegrate` (geometry)
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`randomStateDraw` (typed)
+`rarerProbability` (typed)
+`ripleyK` (typed)
 `rotateTensor` (geometry)
+`rvContinuous` (typed)
+`rvDiscrete` (typed)
+`rvHistogram` (typed)
+`setRandomGeneratorState` (typed)
+`sf` (typed)
+`smoothKernelDistribution` (typed)
 `solveBoxLcp` (numeric)
+`spatialRandomnessTest` (typed)
+`survivalFunction` (typed)
+`survivalModelFit` (typed)
+`trainClassifier` (typed)
+`transformedDist` (typed)
+`truncatedDist` (typed)
 `vec2Add` (geometry)
 `vec2Dot` (geometry)
 `vec2Length` (geometry)
@@ -2041,6 +2104,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3Scale` (geometry)
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
+`withLocScale` (typed)
 
 ### Constants & values (73)
 
@@ -2118,10 +2182,13 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (12)
 
 `ArgumentsError`
+`CensoredData`
 `Chain`
+`ClassifierFunction`
+`Covariance`
 `FibonacciHeap`
 `Help`
 `ImmutableDenseMatrix`

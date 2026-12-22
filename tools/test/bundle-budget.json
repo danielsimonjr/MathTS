@@ -1,7 +1,7 @@
 {
   "note": "Per-entry byte ceilings of bun run build output, before build:prod: each exports[].import file plus the files it statically imports. A growth past a ceiling updates this file in the same PR; ordinary size wiggle changes no line (see ceilingFor).",
   "files": {
-    "statistics/dist/native.js": 70656,
+    "statistics/dist/native.js": 73728,
     "packages/typed-function/dist/index.js": 4608,
     "packages/typed-function/package.json": 2304,
     "core/dist/index.js": 335872,
@@ -49,8 +49,8 @@
     "trigonometry/dist/index.js": 256,
     "trigonometry/dist/internal.js": 21504,
     "trigonometry/package.json": 2304,
-    "statistics/dist/index.js": 5120,
-    "statistics/dist/analysis.js": 303104,
+    "statistics/dist/index.js": 7424,
+    "statistics/dist/analysis.js": 524288,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
     "signal/dist/index.js": 768,
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1736704
+      "maxBytes": 1900544
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1736704
+      "maxBytes": 1900544
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1769472
+      "maxBytes": 1900544
     },
     {
       "label": "expression evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2621440
+      "maxBytes": 2752512
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2621440
+      "maxBytes": 2818048
     }
   ]
 }
