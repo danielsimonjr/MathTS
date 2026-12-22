@@ -5313,6 +5313,9 @@
       "AlphaShapeResult": {
         "kind": "type"
       },
+      "AnalogPrototypeInput": {
+        "kind": "type"
+      },
       "Anova2Effect": {
         "kind": "type"
       },
@@ -5385,6 +5388,18 @@
       "BiquadCoefficients": {
         "kind": "type"
       },
+      "BiquadModelType": {
+        "kind": "type"
+      },
+      "BiquadraticFilterModel": {
+        "kind": "function"
+      },
+      "BiquadraticFilterModelObject": {
+        "kind": "type"
+      },
+      "BiquadraticFilterModelOptions": {
+        "kind": "type"
+      },
       "BootstrapCIOptions": {
         "kind": "type"
       },
@@ -5421,6 +5436,15 @@
       "Cartesian3DCoordinates": {
         "kind": "type"
       },
+      "CascadeFilterInput": {
+        "kind": "type"
+      },
+      "CascadeTransferFunction": {
+        "kind": "type"
+      },
+      "CascadedFilterObject": {
+        "kind": "type"
+      },
       "CcepsResult": {
         "kind": "type"
       },
@@ -5435,6 +5459,9 @@
       },
       "Chain": {
         "kind": "function"
+      },
+      "ChebyAnalogPrototype": {
+        "kind": "type"
       },
       "Chi2ContingencyOptions": {
         "kind": "type"
@@ -5524,6 +5551,15 @@
         "kind": "type"
       },
       "CoordinateMap3D": {
+        "kind": "type"
+      },
+      "CornerFilter": {
+        "kind": "function"
+      },
+      "CornerFilterOptions": {
+        "kind": "type"
+      },
+      "Correlate2DOptions": {
         "kind": "type"
       },
       "CorrelationTestResult": {
@@ -5628,6 +5664,9 @@
       "DiaMatrix": {
         "kind": "function"
       },
+      "DifferentiatorFilter": {
+        "kind": "function"
+      },
       "DimensionInference": {
         "kind": "type"
       },
@@ -5703,7 +5742,19 @@
       "EmdResult": {
         "kind": "type"
       },
+      "EntropyFilter": {
+        "kind": "function"
+      },
+      "EntropyFilterOptions": {
+        "kind": "type"
+      },
       "EquilibrateResult": {
+        "kind": "type"
+      },
+      "EquirippleFilterKernel": {
+        "kind": "function"
+      },
+      "EquirippleKernelOptions": {
         "kind": "type"
       },
       "EtreeMode": {
@@ -5748,6 +5799,12 @@
       "FindRootOptions": {
         "kind": "type"
       },
+      "FirKernelFilterOptions": {
+        "kind": "type"
+      },
+      "Firwin2DOptions": {
+        "kind": "type"
+      },
       "FisherExactResult": {
         "kind": "type"
       },
@@ -5774,6 +5831,9 @@
       },
       "FrequencyResponse": {
         "kind": "type"
+      },
+      "FrequencySamplingFilterKernel": {
+        "kind": "function"
       },
       "FreqzFunction": {
         "kind": "type"
@@ -5857,6 +5917,9 @@
         "kind": "type"
       },
       "GammaDistOptions": {
+        "kind": "type"
+      },
+      "GammatoneOptions": {
         "kind": "type"
       },
       "GaussLegendre4Options": {
@@ -5955,6 +6018,9 @@
       "HhtResult": {
         "kind": "type"
       },
+      "HilbertFilter": {
+        "kind": "function"
+      },
       "HistogramResult": {
         "kind": "type"
       },
@@ -5965,6 +6031,9 @@
         "kind": "type"
       },
       "HungarianResult": {
+        "kind": "type"
+      },
+      "IirCombOptions": {
         "kind": "type"
       },
       "ImmutableDenseMatrix": {
@@ -5986,6 +6055,9 @@
         "kind": "type"
       },
       "IntervalLike": {
+        "kind": "type"
+      },
+      "InvResResult": {
         "kind": "type"
       },
       "InverseRealTrigCallable": {
@@ -6015,6 +6087,9 @@
       "KSTestResult": {
         "kind": "type"
       },
+      "KaiserBesselWindow": {
+        "kind": "function"
+      },
       "KendallTauTestResult": {
         "kind": "type"
       },
@@ -6032,6 +6107,9 @@
       },
       "KrylovResult": {
         "kind": "type"
+      },
+      "KuwaharaFilter": {
+        "kind": "function"
       },
       "LDLResult": {
         "kind": "type"
@@ -6183,6 +6261,15 @@
       "MathNode": {
         "kind": "type"
       },
+      "MathcadIirFamily": {
+        "kind": "type"
+      },
+      "MathcadIirOptions": {
+        "kind": "type"
+      },
+      "MathcadIirResult": {
+        "kind": "type"
+      },
       "Matrix": {
         "kind": "type"
       },
@@ -6195,7 +6282,16 @@
       "MatrixValue": {
         "kind": "type"
       },
+      "MaxFilter": {
+        "kind": "function"
+      },
       "MaxFlowResult": {
+        "kind": "type"
+      },
+      "MaxLenSeqOptions": {
+        "kind": "type"
+      },
+      "MaxLenSeqResult": {
         "kind": "type"
       },
       "McNemarOptions": {
@@ -6231,6 +6327,9 @@
       "MinCutResult": {
         "kind": "type"
       },
+      "MinFilter": {
+        "kind": "function"
+      },
       "MinimizeOptions": {
         "kind": "type"
       },
@@ -6238,6 +6337,9 @@
         "kind": "type"
       },
       "MinimizeScalarResult": {
+        "kind": "type"
+      },
+      "MinimumPhaseOptions": {
         "kind": "type"
       },
       "ModeCallable": {
@@ -6315,6 +6417,9 @@
       "NormalizationType": {
         "kind": "type"
       },
+      "NormalizedTransferFunction": {
+        "kind": "type"
+      },
       "NumberTypedArray": {
         "kind": "type"
       },
@@ -6361,6 +6466,30 @@
         "kind": "type"
       },
       "OrthOptions": {
+        "kind": "type"
+      },
+      "P2Correlate2DBoundary": {
+        "kind": "type"
+      },
+      "P2CorrelateMode": {
+        "kind": "type"
+      },
+      "P2FreqResponse": {
+        "kind": "type"
+      },
+      "P2FreqzOptions": {
+        "kind": "type"
+      },
+      "P2RealVec": {
+        "kind": "type"
+      },
+      "P2RootInput": {
+        "kind": "type"
+      },
+      "P2WindowSpec": {
+        "kind": "type"
+      },
+      "P2ZpkResult": {
         "kind": "type"
       },
       "PCAResult": {
@@ -6624,10 +6753,19 @@
       "RemezType": {
         "kind": "type"
       },
+      "RidgeFilter": {
+        "kind": "function"
+      },
+      "RidgeFilterOptions": {
+        "kind": "type"
+      },
       "RidgeOptions": {
         "kind": "type"
       },
       "RombergOptions": {
+        "kind": "type"
+      },
+      "RootClusterMode": {
         "kind": "type"
       },
       "RootsLegendreResult": {
@@ -6921,6 +7059,9 @@
       "UncertaintyPropagationResult": {
         "kind": "type"
       },
+      "UniqueRootsResult": {
+        "kind": "type"
+      },
       "UnitDimensionOptions": {
         "kind": "type"
       },
@@ -6960,6 +7101,21 @@
       "WASM_INTERP_THRESHOLD": {
         "kind": "number"
       },
+      "WaveletFamilyName": {
+        "kind": "type"
+      },
+      "WaveletFilterBank": {
+        "kind": "type"
+      },
+      "WaveletFilterCoefficients": {
+        "kind": "function"
+      },
+      "WhittakerHendersonOptions": {
+        "kind": "type"
+      },
+      "WhittakerHendersonResult": {
+        "kind": "type"
+      },
       "WilcoxonResult": {
         "kind": "type"
       },
@@ -6979,6 +7135,12 @@
         "kind": "type"
       },
       "ZPKValue": {
+        "kind": "type"
+      },
+      "ZeroPhaseOptions": {
+        "kind": "type"
+      },
+      "ZeroPhaseResult": {
         "kind": "type"
       },
       "Zpk2tfFunction": {
@@ -7146,6 +7308,9 @@
       "avogadro": {
         "kind": "object"
       },
+      "band_stop_obj": {
+        "kind": "function"
+      },
       "bandpassFilter": {
         "kind": "function"
       },
@@ -7252,6 +7417,9 @@
         "kind": "function"
       },
       "bilinear": {
+        "kind": "function"
+      },
+      "bilinear_zpk": {
         "kind": "function"
       },
       "bin": {
@@ -7368,6 +7536,9 @@
       "casSimplify": {
         "kind": "function"
       },
+      "cascade": {
+        "kind": "function"
+      },
       "catalan": {
         "kind": "function"
       },
@@ -7416,6 +7587,9 @@
       "characteristicPolynomial": {
         "kind": "function"
       },
+      "cheby": {
+        "kind": "function"
+      },
       "cheby1": {
         "kind": "function"
       },
@@ -7432,6 +7606,12 @@
         "kind": "function"
       },
       "chebyshevT": {
+        "kind": "function"
+      },
+      "check_COLA": {
+        "kind": "function"
+      },
+      "check_NOLA": {
         "kind": "function"
       },
       "chi2Contingency": {
@@ -7668,7 +7848,13 @@
       "correlate": {
         "kind": "function"
       },
+      "correlate2d": {
+        "kind": "function"
+      },
       "correlateAsync": {
+        "kind": "function"
+      },
+      "correlation_lags": {
         "kind": "function"
       },
       "corrmtx": {
@@ -7978,6 +8164,15 @@
         "kind": "function"
       },
       "cspline": {
+        "kind": "function"
+      },
+      "ctf": {
+        "kind": "function"
+      },
+      "ctf2zp": {
+        "kind": "function"
+      },
+      "ctffilt": {
         "kind": "function"
       },
       "ctranspose": {
@@ -8535,6 +8730,9 @@
       "findRoot": {
         "kind": "function"
       },
+      "findfreqs": {
+        "kind": "function"
+      },
       "fineStructure": {
         "kind": "number"
       },
@@ -8551,6 +8749,9 @@
         "kind": "function"
       },
       "firwinBandpass": {
+        "kind": "function"
+      },
+      "firwin_2d": {
         "kind": "function"
       },
       "fisherExact": {
@@ -8607,10 +8808,16 @@
       "frechetDistance": {
         "kind": "function"
       },
+      "freqs_zpk": {
+        "kind": "function"
+      },
       "freqspace": {
         "kind": "function"
       },
       "freqz": {
+        "kind": "function"
+      },
+      "freqz_zpk": {
         "kind": "function"
       },
       "fresnelC": {
@@ -8713,6 +8920,9 @@
         "kind": "function"
       },
       "gammaincp": {
+        "kind": "function"
+      },
+      "gammatone": {
         "kind": "function"
       },
       "gasConstant": {
@@ -8943,6 +9153,9 @@
       "highpassFilter": {
         "kind": "function"
       },
+      "hilbert2": {
+        "kind": "function"
+      },
       "hilbertMatrix": {
         "kind": "function"
       },
@@ -9043,6 +9256,21 @@
         "kind": "function"
       },
       "iirPeak": {
+        "kind": "function"
+      },
+      "iircomb": {
+        "kind": "function"
+      },
+      "iirhigh": {
+        "kind": "function"
+      },
+      "iirlow": {
+        "kind": "function"
+      },
+      "iirpass": {
+        "kind": "function"
+      },
+      "iirstop": {
         "kind": "function"
       },
       "im": {
@@ -9169,6 +9397,12 @@
         "kind": "function"
       },
       "invmod": {
+        "kind": "function"
+      },
+      "invres": {
+        "kind": "function"
+      },
+      "invresz": {
         "kind": "function"
       },
       "iqr": {
@@ -9429,6 +9663,12 @@
       "kaiserWindow": {
         "kind": "function"
       },
+      "kaiser_atten": {
+        "kind": "function"
+      },
+      "kaiser_beta": {
+        "kind": "function"
+      },
       "katzCentrality": {
         "kind": "function"
       },
@@ -9576,6 +9816,9 @@
       "lfilterZi": {
         "kind": "function"
       },
+      "lfiltic": {
+        "kind": "function"
+      },
       "lgamma": {
         "kind": "function"
       },
@@ -9682,6 +9925,18 @@
         "kind": "function"
       },
       "lowpassFilter": {
+        "kind": "function"
+      },
+      "lp2bp_zpk": {
+        "kind": "function"
+      },
+      "lp2bs_zpk": {
+        "kind": "function"
+      },
+      "lp2hp_zpk": {
+        "kind": "function"
+      },
+      "lp2lp_zpk": {
         "kind": "function"
       },
       "lsmr": {
@@ -9858,6 +10113,9 @@
       "maxSelect": {
         "kind": "function"
       },
+      "max_len_seq": {
+        "kind": "function"
+      },
       "maximize": {
         "kind": "function"
       },
@@ -9919,6 +10177,9 @@
         "kind": "function"
       },
       "minimumSpanningTree": {
+        "kind": "function"
+      },
+      "minimum_phase": {
         "kind": "function"
       },
       "minkowskiDistance": {
@@ -10119,6 +10380,9 @@
       "normalQuantile": {
         "kind": "function"
       },
+      "normalize": {
+        "kind": "function"
+      },
       "not": {
         "kind": "function"
       },
@@ -10189,6 +10453,9 @@
         "kind": "function"
       },
       "or": {
+        "kind": "function"
+      },
+      "order_filter": {
         "kind": "function"
       },
       "orient2D": {
@@ -10902,6 +11169,9 @@
       "sem": {
         "kind": "function"
       },
+      "sepfir2d": {
+        "kind": "function"
+      },
       "series": {
         "kind": "function"
       },
@@ -11115,10 +11385,22 @@
       "sort": {
         "kind": "function"
       },
+      "sos2ctf": {
+        "kind": "function"
+      },
       "sos2tf": {
         "kind": "function"
       },
+      "sos2zpk": {
+        "kind": "function"
+      },
       "sosfilt": {
+        "kind": "function"
+      },
+      "sosfilt_zi": {
+        "kind": "function"
+      },
+      "sosfreqz": {
         "kind": "function"
       },
       "spalloc": {
@@ -11637,6 +11919,9 @@
       "uniformDist": {
         "kind": "function"
       },
+      "unique_roots": {
+        "kind": "function"
+      },
       "unit": {
         "kind": "function"
       },
@@ -11775,6 +12060,9 @@
       "welchPSD": {
         "kind": "function"
       },
+      "whittaker_henderson": {
+        "kind": "function"
+      },
       "wienDisplacement": {
         "kind": "object"
       },
@@ -11835,6 +12123,9 @@
       "zeckendorf": {
         "kind": "function"
       },
+      "zerophase": {
+        "kind": "function"
+      },
       "zeros": {
         "kind": "function"
       },
@@ -11845,6 +12136,12 @@
         "kind": "function"
       },
       "zipfPMF": {
+        "kind": "function"
+      },
+      "zp2ctf": {
+        "kind": "function"
+      },
+      "zp2ss": {
         "kind": "function"
       },
       "zpk2sos": {
@@ -18203,16 +18500,52 @@
   },
   "@danielsimonjr/mathts-signal": {
     ".": {
+      "AnalogPrototypeInput": {
+        "kind": "type"
+      },
+      "BiquadModelType": {
+        "kind": "type"
+      },
+      "BiquadraticFilterModel": {
+        "kind": "function"
+      },
+      "BiquadraticFilterModelObject": {
+        "kind": "type"
+      },
+      "BiquadraticFilterModelOptions": {
+        "kind": "type"
+      },
+      "CascadeFilterInput": {
+        "kind": "type"
+      },
+      "CascadeTransferFunction": {
+        "kind": "type"
+      },
+      "CascadedFilterObject": {
+        "kind": "type"
+      },
       "CcepsResult": {
         "kind": "type"
       },
       "CepstrumKind": {
         "kind": "type"
       },
+      "ChebyAnalogPrototype": {
+        "kind": "type"
+      },
       "ComplexSplit": {
         "kind": "type"
       },
       "ConvMode": {
+        "kind": "type"
+      },
+      "CornerFilter": {
+        "kind": "function"
+      },
+      "CornerFilterOptions": {
+        "kind": "type"
+      },
+      "Correlate2DOptions": {
         "kind": "type"
       },
       "CorrmtxMethod": {
@@ -18233,10 +18566,25 @@
       "DhtOptions": {
         "kind": "type"
       },
+      "DifferentiatorFilter": {
+        "kind": "function"
+      },
       "EmdOptions": {
         "kind": "type"
       },
       "EmdResult": {
+        "kind": "type"
+      },
+      "EntropyFilter": {
+        "kind": "function"
+      },
+      "EntropyFilterOptions": {
+        "kind": "type"
+      },
+      "EquirippleFilterKernel": {
+        "kind": "function"
+      },
+      "EquirippleKernelOptions": {
         "kind": "type"
       },
       "Fft1DOptions": {
@@ -18248,6 +18596,15 @@
       "FftNorm": {
         "kind": "type"
       },
+      "FirKernelFilterOptions": {
+        "kind": "type"
+      },
+      "Firwin2DOptions": {
+        "kind": "type"
+      },
+      "FrequencySamplingFilterKernel": {
+        "kind": "function"
+      },
       "FsstOptions": {
         "kind": "type"
       },
@@ -18257,16 +18614,85 @@
       "FwhtOrdering": {
         "kind": "type"
       },
+      "GammatoneOptions": {
+        "kind": "type"
+      },
       "HhtOptions": {
         "kind": "type"
       },
       "HhtResult": {
         "kind": "type"
       },
+      "HilbertFilter": {
+        "kind": "function"
+      },
+      "IirCombOptions": {
+        "kind": "type"
+      },
+      "InvResResult": {
+        "kind": "type"
+      },
+      "KaiserBesselWindow": {
+        "kind": "function"
+      },
+      "KuwaharaFilter": {
+        "kind": "function"
+      },
       "LfilterOptions": {
         "kind": "type"
       },
       "LfilterStateResult": {
+        "kind": "type"
+      },
+      "MathcadIirFamily": {
+        "kind": "type"
+      },
+      "MathcadIirOptions": {
+        "kind": "type"
+      },
+      "MathcadIirResult": {
+        "kind": "type"
+      },
+      "MaxFilter": {
+        "kind": "function"
+      },
+      "MaxLenSeqOptions": {
+        "kind": "type"
+      },
+      "MaxLenSeqResult": {
+        "kind": "type"
+      },
+      "MinFilter": {
+        "kind": "function"
+      },
+      "MinimumPhaseOptions": {
+        "kind": "type"
+      },
+      "NormalizedTransferFunction": {
+        "kind": "type"
+      },
+      "P2Correlate2DBoundary": {
+        "kind": "type"
+      },
+      "P2CorrelateMode": {
+        "kind": "type"
+      },
+      "P2FreqResponse": {
+        "kind": "type"
+      },
+      "P2FreqzOptions": {
+        "kind": "type"
+      },
+      "P2RealVec": {
+        "kind": "type"
+      },
+      "P2RootInput": {
+        "kind": "type"
+      },
+      "P2WindowSpec": {
+        "kind": "type"
+      },
+      "P2ZpkResult": {
         "kind": "type"
       },
       "PspectrumOptions": {
@@ -18276,6 +18702,15 @@
         "kind": "type"
       },
       "RcepsResult": {
+        "kind": "type"
+      },
+      "RidgeFilter": {
+        "kind": "function"
+      },
+      "RidgeFilterOptions": {
+        "kind": "type"
+      },
+      "RootClusterMode": {
         "kind": "type"
       },
       "StftBoundary": {
@@ -18296,10 +18731,28 @@
       "StftScaling": {
         "kind": "type"
       },
+      "UniqueRootsResult": {
+        "kind": "type"
+      },
       "VmdOptions": {
         "kind": "type"
       },
       "VmdResult": {
+        "kind": "type"
+      },
+      "WaveletFamilyName": {
+        "kind": "type"
+      },
+      "WaveletFilterBank": {
+        "kind": "type"
+      },
+      "WaveletFilterCoefficients": {
+        "kind": "function"
+      },
+      "WhittakerHendersonOptions": {
+        "kind": "type"
+      },
+      "WhittakerHendersonResult": {
         "kind": "type"
       },
       "WvdOptions": {
@@ -18314,7 +18767,16 @@
       "XwvdResult": {
         "kind": "type"
       },
+      "ZeroPhaseOptions": {
+        "kind": "type"
+      },
+      "ZeroPhaseResult": {
+        "kind": "type"
+      },
       "autoCorrelation": {
+        "kind": "function"
+      },
+      "band_stop_obj": {
         "kind": "function"
       },
       "bandpassFilter": {
@@ -18323,7 +18785,13 @@
       "bartlettPSD": {
         "kind": "function"
       },
+      "bilinear_zpk": {
+        "kind": "function"
+      },
       "bitrevorder": {
+        "kind": "function"
+      },
+      "cascade": {
         "kind": "function"
       },
       "cceps": {
@@ -18333,6 +18801,15 @@
         "kind": "function"
       },
       "cepstrumArray": {
+        "kind": "function"
+      },
+      "cheby": {
+        "kind": "function"
+      },
+      "check_COLA": {
+        "kind": "function"
+      },
+      "check_NOLA": {
         "kind": "function"
       },
       "chirpZTransform": {
@@ -18356,7 +18833,13 @@
       "correlate": {
         "kind": "function"
       },
+      "correlate2d": {
+        "kind": "function"
+      },
       "correlateAsync": {
+        "kind": "function"
+      },
+      "correlation_lags": {
         "kind": "function"
       },
       "corrmtx": {
@@ -18366,6 +18849,15 @@
         "kind": "function"
       },
       "crossCorrelation": {
+        "kind": "function"
+      },
+      "ctf": {
+        "kind": "function"
+      },
+      "ctf2zp": {
+        "kind": "function"
+      },
+      "ctffilt": {
         "kind": "function"
       },
       "dct": {
@@ -18428,16 +18920,31 @@
       "filter2": {
         "kind": "function"
       },
+      "findfreqs": {
+        "kind": "function"
+      },
+      "firwin_2d": {
+        "kind": "function"
+      },
       "fourier": {
         "kind": "function"
       },
       "fourierParameters": {
         "kind": "function"
       },
+      "freqs_zpk": {
+        "kind": "function"
+      },
+      "freqz_zpk": {
+        "kind": "function"
+      },
       "fsst": {
         "kind": "function"
       },
       "fwht": {
+        "kind": "function"
+      },
+      "gammatone": {
         "kind": "function"
       },
       "goertzel": {
@@ -18459,6 +18966,9 @@
         "kind": "function"
       },
       "highpassFilter": {
+        "kind": "function"
+      },
+      "hilbert2": {
         "kind": "function"
       },
       "hilbertTransform": {
@@ -18515,7 +19025,28 @@
       "ihfftn": {
         "kind": "function"
       },
+      "iircomb": {
+        "kind": "function"
+      },
+      "iirhigh": {
+        "kind": "function"
+      },
+      "iirlow": {
+        "kind": "function"
+      },
+      "iirpass": {
+        "kind": "function"
+      },
+      "iirstop": {
+        "kind": "function"
+      },
       "invFourier": {
+        "kind": "function"
+      },
+      "invres": {
+        "kind": "function"
+      },
+      "invresz": {
         "kind": "function"
       },
       "irfft": {
@@ -18530,16 +19061,43 @@
       "istft": {
         "kind": "function"
       },
+      "kaiser_atten": {
+        "kind": "function"
+      },
+      "kaiser_beta": {
+        "kind": "function"
+      },
       "lfilter": {
         "kind": "function"
       },
       "lfilterZi": {
         "kind": "function"
       },
+      "lfiltic": {
+        "kind": "function"
+      },
       "lowpassFilter": {
         "kind": "function"
       },
+      "lp2bp_zpk": {
+        "kind": "function"
+      },
+      "lp2bs_zpk": {
+        "kind": "function"
+      },
+      "lp2hp_zpk": {
+        "kind": "function"
+      },
+      "lp2lp_zpk": {
+        "kind": "function"
+      },
+      "max_len_seq": {
+        "kind": "function"
+      },
       "medfilt": {
+        "kind": "function"
+      },
+      "minimum_phase": {
         "kind": "function"
       },
       "multiTaperPSD": {
@@ -18551,6 +19109,9 @@
       "nextpow2": {
         "kind": "function"
       },
+      "normalize": {
+        "kind": "function"
+      },
       "nufft": {
         "kind": "function"
       },
@@ -18558,6 +19119,9 @@
         "kind": "function"
       },
       "oaconvolve": {
+        "kind": "function"
+      },
+      "order_filter": {
         "kind": "function"
       },
       "parallelAutoCorr": {
@@ -18611,6 +19175,21 @@
       "rfftn": {
         "kind": "function"
       },
+      "sepfir2d": {
+        "kind": "function"
+      },
+      "sos2ctf": {
+        "kind": "function"
+      },
+      "sos2zpk": {
+        "kind": "function"
+      },
+      "sosfilt_zi": {
+        "kind": "function"
+      },
+      "sosfreqz": {
+        "kind": "function"
+      },
       "spectrogram": {
         "kind": "function"
       },
@@ -18623,6 +19202,9 @@
       "typedSignal": {
         "kind": "object"
       },
+      "unique_roots": {
+        "kind": "function"
+      },
       "unwrapPhase": {
         "kind": "function"
       },
@@ -18630,6 +19212,9 @@
         "kind": "function"
       },
       "welchPSD": {
+        "kind": "function"
+      },
+      "whittaker_henderson": {
         "kind": "function"
       },
       "windowFunction": {
@@ -18645,6 +19230,15 @@
         "kind": "function"
       },
       "xwvd": {
+        "kind": "function"
+      },
+      "zerophase": {
+        "kind": "function"
+      },
+      "zp2ctf": {
+        "kind": "function"
+      },
+      "zp2ss": {
         "kind": "function"
       }
     }
