@@ -1,8 +1,6 @@
 {
   "package.json": {
-    "dependencies": {
-      "workerpool": "npm:@danielsimonjr/workerpool@10.2.2"
-    },
+    "dependencies": {},
     "peerDependencies": {},
     "optionalDependencies": {}
   },
@@ -158,8 +156,7 @@
   },
   "parallel/package.json": {
     "dependencies": {
-      "@danielsimonjr/mathts-core": "^0.32.0",
-      "workerpool": "npm:@danielsimonjr/workerpool@10.2.2"
+      "@danielsimonjr/mathts-core": "^0.32.0"
     },
     "peerDependencies": {},
     "optionalDependencies": {}

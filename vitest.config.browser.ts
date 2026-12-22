@@ -41,10 +41,7 @@ export default defineConfig({
   // `/wasm` feature-detection subpath) to a browser shim so the WebGPU smoke
   // test builds and runs. See parallel/src/workerpool/workerpool-browser-shim.ts.
   resolve: {
-    alias: [
-      { find: /^workerpool\/wasm$/, replacement: workerpoolBrowserShim },
-      { find: /^workerpool$/, replacement: workerpoolBrowserShim },
-    ],
+    alias: [{ find: /vendored-workerpool\/cjs\/index\.js$/, replacement: workerpoolBrowserShim }],
   },
   test: {
     include: ['**/*.browser.test.ts'],

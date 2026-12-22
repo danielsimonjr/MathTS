@@ -91,13 +91,18 @@ if (fromWorkspace) {
 function copyTreeTo(destRoot) {
   mkdirSync(destRoot, { recursive: true });
   const workspaceNames = new Set();
-  const externalDeps = new Set();
+  const externalDepSources = new Map();
   for (const rel of workspaceDirs(treeRoot)) {
     const srcPkg = join(treeRoot, rel);
     const pkg = JSON.parse(readFileSync(join(srcPkg, 'package.json'), 'utf8'));
     workspaceNames.add(pkg.name);
     for (const dep of Object.keys(pkg.dependencies ?? {})) {
-      externalDeps.add(dep);
+      if (!externalDepSources.has(dep)) {
+        const hoisted = join(treeRoot, 'node_modules', dep);
+        const nested = join(srcPkg, 'node_modules', dep);
+        if (existsSync(hoisted)) externalDepSources.set(dep, hoisted);
+        else if (existsSync(nested)) externalDepSources.set(dep, nested);
+      }
     }
     const destPkg = join(destRoot, pkg.name);
     mkdirSync(destPkg, { recursive: true });
@@ -119,11 +124,10 @@ function copyTreeTo(destRoot) {
   // Copy base tree's external runtime dependencies (dereferenced, since worktree is deleted
   // after copying) so the base snapshot resolves its own dependency versions even when HEAD
   // removes or replaces a runtime dependency (e.g. DR-9 / DR-10).
-  for (const dep of externalDeps) {
+  for (const [dep, srcDep] of externalDepSources) {
     if (workspaceNames.has(dep)) continue;
-    const srcDep = join(treeRoot, 'node_modules', dep);
     const destDep = join(destRoot, dep);
-    if (existsSync(srcDep) && !existsSync(destDep)) {
+    if (!existsSync(destDep)) {
       cpSync(srcDep, destDep, { recursive: true, dereference: true });
     }
   }

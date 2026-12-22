@@ -60,3 +60,5 @@ tools/test/compress-for-context.package-sample.json
 
 # Vendored third-party runtime files (must match upstream tarball bytes verbatim)
 packages/typed-function/vendor/
+# Vendored third-party workerpool runtime (Apache-2.0, kept verbatim for provenance).
+parallel/vendored-workerpool/

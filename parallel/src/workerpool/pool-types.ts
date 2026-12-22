@@ -5,7 +5,7 @@
  *
  * @packageDocumentation
  */
-import { Transfer as WorkerpoolTransfer } from 'workerpool';
+import { Transfer as WorkerpoolTransfer } from './vendor-workerpool.js';
 
 /**
  * An object that a worker call can transfer instead of copy: an `ArrayBuffer`, a
