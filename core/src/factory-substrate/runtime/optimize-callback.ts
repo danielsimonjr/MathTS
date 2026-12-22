@@ -1,5 +1,5 @@
 import { isUnaryCollectionCallback } from '../../typed-function/collection-callback.js';
-import typed, { type TypedFunction } from 'typed-function';
+import { typed, type TypedFunction } from '@danielsimonjr/mathts-typed-function';
 import { get, arraySize } from '../../collections/array.js';
 import { typeOf as _typeOf } from '../predicates/factory-guards.js';
 import { callbackArity } from './function-source.js';

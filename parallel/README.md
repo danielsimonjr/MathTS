@@ -83,7 +83,7 @@ no `workerScript` is set. After `terminate()`, call `initialize()` to spawn work
 
 ### Relationship to the workerpool fork
 
-Task queueing and worker threads come from the npm alias `workerpool` → `npm:@danielsimonjr/workerpool@10.2.2` (`@danielsimonjr/workerpool` on npm). This package adds `MathWorkerPool`, transfer helpers, capability detection, and the `./worker` entry (`dist/worker.js`).
+Task queueing and worker threads are provided by a vendored copy of `@danielsimonjr/workerpool@10.2.2` (Apache-2.0; see `vendored-workerpool/LICENSE` and `vendored-workerpool/NOTICE`), with no external `workerpool` npm dependency. This package adds `MathWorkerPool`, transfer helpers, capability detection, and the `./worker` entry (`dist/worker.js`).
 
 `MathWorkerPool.exec` forwards to `pool.exec(...).timeout(ms)`, which rejects on timeout but does **not** terminate workers. Hung-worker termination and replacement live in this package (`WorkerPool.execute(data, transferables?, timeoutMs?)` — third positional argument).
 

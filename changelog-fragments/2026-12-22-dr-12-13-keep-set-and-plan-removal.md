@@ -1,0 +1,1 @@
+- Record the dependency-reduction keep set in `docs/Architecture/OVERVIEW.md` (published packages' only third-party runtime dependency is `yaml` on `workbook`, plus `@webgpu/types` as a peer of `gpu` and `matrix`; dev tooling remains intentionally external) and remove the completed `docs/plans/DEPENDENCY_REDUCTION_PLAN.md` plan (`#1804` DR-12/DR-13).
