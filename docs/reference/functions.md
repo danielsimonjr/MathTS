@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1429** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1487** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -2408,15 +2408,62 @@ n ≥ 262 144, `Float64Array` input only, f32 precision) is separate from the wo
 
 ### numpy.fft-style helpers (vs `numpy.fft`)
 
-| Function           | Description                                                                                                                                                      |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rfft(x)`          | Real FFT: full `fft(x)` truncated to the non-redundant first `floor(n/2)+1` bins → `{ re, im }` — `numpy.fft.rfft`                                               |
-| `irfft(spec, n)`   | Inverse real FFT: rebuilds the conjugate-symmetric length-`n` spectrum from `rfft`'s half-spectrum, inverse-FFTs, and returns the real parts — `numpy.fft.irfft` |
-| `fftshift(x)`      | Roll the zero-frequency component to the center of the spectrum (roll by `floor(n/2)`) — `numpy.fft.fftshift`                                                    |
-| `ifftshift(x)`     | Inverse of `fftshift` (roll by `ceil(n/2)`) — `numpy.fft.ifftshift`                                                                                              |
-| `fftfreq(n[, d])`  | DFT sample frequencies for a length-`n` `fft`, sample spacing `d` (default 1) — `numpy.fft.fftfreq`                                                              |
-| `rfftfreq(n[, d])` | DFT sample frequencies for an `rfft` output (`0..floor(n/2)`) — `numpy.fft.rfftfreq`                                                                             |
-| `fftn(x)`          | 2-D FFT: FFT each row, then FFT each column → `{ re, im }` — `numpy.fft.fft2`                                                                                    |
+| Function                               | Description                                                                                                                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `rfft(x[, n, axis, norm])`             | Real FFT along `axis` (default `-1`), returning the non-redundant `floor(n/2)+1` bins → `{ re, im }`; supports `n`, `axis`, and `norm` (`'backward' \| 'ortho' \| 'forward'`) — `numpy.fft.rfft` |
+| `irfft(spec[, n, axis, norm])`         | Inverse real FFT along `axis` (default `n = 2*(m-1)`) returning real arrays — `numpy.fft.irfft`                                                                                                  |
+| `fftshift(x[, axes])`                  | Roll zero frequency to the center along `axes` (default: all axes) — `numpy.fft.fftshift`                                                                                                        |
+| `ifftshift(x[, axes])`                 | Inverse of `fftshift` along `axes` (default: all axes) — `numpy.fft.ifftshift`                                                                                                                   |
+| `fftfreq(n[, d])`                      | DFT sample frequencies for a length-`n` `fft`, sample spacing `d` (default 1) — `numpy.fft.fftfreq`                                                                                              |
+| `rfftfreq(n[, d])`                     | DFT sample frequencies for an `rfft` output (`0..floor(n/2)`) — `numpy.fft.rfftfreq`                                                                                                             |
+| `fftn(x[, s, axes, norm])`             | N-D forward FFT over `axes` (default: all axes) → `{ re, im }` — `numpy.fft.fftn` / `scipy.fft.fftn`                                                                                             |
+| `ifftn(x[, s, axes, norm])`            | N-D inverse FFT over `axes` → `{ re, im }` — `numpy.fft.ifftn` / `scipy.fft.ifftn`                                                                                                               |
+| `fft2(x[, s, axes, norm])`             | 2-D forward FFT along the last two axes → `{ re, im }` — `numpy.fft.fft2` / MATLAB `fft2`                                                                                                        |
+| `ifft2(x[, s, axes, norm])`            | 2-D inverse FFT along the last two axes → `{ re, im }` — `numpy.fft.ifft2` / MATLAB `ifft2`                                                                                                      |
+| `rfft2(x[, s, axes, norm])`            | 2-D real FFT → `{ re, im }` — `numpy.fft.rfft2` / `scipy.fft.rfft2`                                                                                                                              |
+| `irfft2(spec[, s, axes, norm])`        | 2-D inverse real FFT → real nested array — `numpy.fft.irfft2` / `scipy.fft.irfft2`                                                                                                               |
+| `rfftn(x[, s, axes, norm])`            | N-D real FFT → `{ re, im }` — `numpy.fft.rfftn` / `scipy.fft.rfftn`                                                                                                                              |
+| `irfftn(spec[, s, axes, norm])`        | N-D inverse real FFT → real nested array — `numpy.fft.irfftn` / `scipy.fft.irfftn`                                                                                                               |
+| `hfft(x[, n, axis, norm])`             | 1-D Hermitian FFT (Hermitian-symmetric input → real spectrum) — `numpy.fft.hfft` / `scipy.fft.hfft`                                                                                              |
+| `ihfft(x[, n, axis, norm])`            | 1-D inverse Hermitian FFT (real spectrum → Hermitian half-signal `{ re, im }`) — `numpy.fft.ihfft` / `scipy.fft.ihfft`                                                                           |
+| `hfft2(x[, s, axes, norm])`            | 2-D Hermitian FFT → real 2-D array — `scipy.fft.hfft2`                                                                                                                                           |
+| `ihfft2(x[, s, axes, norm])`           | 2-D inverse Hermitian FFT → `{ re, im }` — `scipy.fft.ihfft2`                                                                                                                                    |
+| `hfftn(x[, s, axes, norm])`            | N-D Hermitian FFT → real N-D array — `scipy.fft.hfftn`                                                                                                                                           |
+| `ihfftn(x[, s, axes, norm])`           | N-D inverse Hermitian FFT → `{ re, im }` — `scipy.fft.ihfftn`                                                                                                                                    |
+| `dctn(x[, type, s, axes, norm])`       | N-D Discrete Cosine Transform (Types I–IV, `'backward' \| 'ortho' \| 'forward'`) — `scipy.fft.dctn`                                                                                              |
+| `idctn(x[, type, s, axes, norm])`      | N-D Inverse Discrete Cosine Transform (Types I–IV) — `scipy.fft.idctn`                                                                                                                           |
+| `dstn(x[, type, s, axes, norm])`       | N-D Discrete Sine Transform (Types I–IV, `'backward' \| 'ortho' \| 'forward'`) — `scipy.fft.dstn`                                                                                                |
+| `idstn(x[, type, s, axes, norm])`      | N-D Inverse Discrete Sine Transform (Types I–IV) — `scipy.fft.idstn`                                                                                                                             |
+| `fht(a, dln, mu[, offset, bias])`      | Fast Hankel Transform (FFTLog) along the last axis — `scipy.fft.fht`                                                                                                                             |
+| `ifht(A, dln, mu[, offset, bias])`     | Inverse Fast Hankel Transform (FFTLog) — `scipy.fft.ifht`                                                                                                                                        |
+| `fhtoffset(dln, mu[, initial, bias])`  | Optimal low-ringing logarithmic offset for `fht` / `ifht` — `scipy.fft.fhtoffset`                                                                                                                |
+| `dht(x[, opts])` / `idht(X[, opts])`   | Discrete Hartley Transform and inverse (O(n log n) via `fftExactFloat64`, `norm`: `'backward' \| 'ortho' \| 'forward'`)                                                                          |
+| `fwht(x[, n, ordering])`               | Fast Walsh-Hadamard Transform (`'sequency'` default, `'hadamard'`, `'dyadic'`) — MATLAB `fwht`                                                                                                   |
+| `ifwht(x[, n, ordering])`              | Inverse Fast Walsh-Hadamard Transform — MATLAB `ifwht`                                                                                                                                           |
+| `nextFastLen(target[, real])`          | Next fast FFT length ≥ `target` (5-smooth for `real=true`, 11-smooth for `real=false`) — `scipy.fft.next_fast_len`                                                                               |
+| `prevFastLen(target[, real])`          | Largest fast FFT length ≤ `target` — `scipy.fft.prev_fast_len`                                                                                                                                   |
+| `nextpow2(n)` / `pow2(f[, e])`         | Next power-of-2 exponent (`ceil(log2(abs(n)))`, `0 → 0`) and base-2 power or scaling (`2^f`, `f·2^trunc(e)`) — MATLAB                                                                            |
+| `bitrevorder(x)`                       | Bit-reversed permutation of a power-of-two array — MATLAB `bitrevorder`                                                                                                                          |
+| `digitrevorder(x, radix)`              | Base-`radix` digit-reversed permutation (length `radix^p`, `2 ≤ radix ≤ 36`) — MATLAB `digitrevorder`                                                                                            |
+| `fourierParameters(x[, params, inv])`  | Parameterized DFT with Mathematica `FourierParameters -> [a, b]` convention                                                                                                                      |
+| `nufft(x[, t, f])` / `nufftn(x, t, f)` | 1-D and N-D Non-Uniform Discrete Fourier Transform — MATLAB `nufft` / `nufftn`                                                                                                                   |
+
+### Cepstrum & time-frequency analysis (vs MATLAB / SciPy / Mathcad)
+
+| Function                                | Description                                                                                                                |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `rceps(x)`                              | Real cepstrum `y` and minimum-phase reconstructed sequence `ym` → `{ y, ym }` — MATLAB `rceps`                             |
+| `cceps(x[, n])` / `icceps(xhat[, nd])`  | Complex cepstrum `{ xhat, nd }` (with circular delay `nd`) and its exact inverse — MATLAB `cceps` / `icceps`               |
+| `cepstrumArray(x[, kind])`              | Power (`'power'`, default), real (`'real'`), or complex (`'complex'`) cepstrum — Mathematica `CepstrumArray`               |
+| `wvd(x[, opts])` / `xwvd(x, y[, opts])` | Discrete Wigner-Ville and Cross Wigner-Ville Distribution via analytic signal — MATLAB `wvd` / `xwvd`                      |
+| `xspectrogram(x, y[, opts])`            | Cross-spectrogram `S_x·conj(S_y)` across windowed STFT frames — MATLAB `xspectrogram`                                      |
+| `pspectrum(x[, opts])`                  | Unified Kaiser-windowed power spectrum / spectrogram with `leakage` control — MATLAB `pspectrum`                           |
+| `stftmag2sig(mag[, opts])`              | Griffin-Lim iterative phase reconstruction from STFT magnitude spectrogram — MATLAB `stftmag2sig`                          |
+| `emd(x[, opts])`                        | Empirical Mode Decomposition (cubic spline envelopes) → `{ imf, residual }` — MATLAB `emd`                                 |
+| `hht(imf[, fs, opts])`                  | Hilbert-Huang Transform of IMFs → `{ hs, frequencies, times, instantaneousFrequency, instantaneousEnergy }` — MATLAB `hht` |
+| `vmd(x[, opts])`                        | Variational Mode Decomposition (frequency-domain ADMM) → `{ imf, residual, centerFrequencies }` — MATLAB `vmd`             |
+| `fsst(x[, fs, opts])` / `ifsst(s[, r])` | Fourier Synchrosqueezed Transform and inverse reconstruction — MATLAB `fsst` / `ifsst`                                     |
+| `cpt(x[, opts])` / `icpt(coeffs[, n])`  | Local Cosine / Cosine Packet Transform (lapped orthogonal DCT-IV) and inverse — Mathcad `cpt`                              |
 
 ### Digital filter design & application (vs `scipy.signal`)
 
@@ -2427,7 +2474,7 @@ n ≥ 262 144, `Float64Array` input only, f32 precision) is separate from the wo
 | `cheby1(N, rp, Wn[, btype])`                     | Chebyshev Type I IIR design — equiripple passband (`rp` dB ripple); same `Wn`/`btype` convention as `butter` — `scipy.signal.cheby1(N, rp, Wn, btype)`                                                                                                                                                                                                                                                                                                                                                        |
 | `cheby2(N, rs, Wn[, btype])`                     | Chebyshev Type II IIR design — equiripple stopband (`rs` dB attenuation), monotone passband — `scipy.signal.cheby2(N, rs, Wn, btype)`                                                                                                                                                                                                                                                                                                                                                                         |
 | `ellip(N, rp, rs, Wn[, btype])`                  | Elliptic (Cauer) IIR design — equiripple in both bands, steepest roll-off for a given order; full nome-based closed-form port (not an approximation) — `scipy.signal.ellip(N, rp, rs, Wn, btype)`                                                                                                                                                                                                                                                                                                             |
-| `lfilter(b, a, x)`                               | Apply an IIR/FIR filter (numerator `b`, denominator `a`) to `x` via direct-form II transposed; `a[0]` normalizes — `scipy.signal.lfilter`                                                                                                                                                                                                                                                                                                                                                                     |
+| `lfilter(b, a, x[, zi])`                         | Apply an IIR/FIR filter (numerator `b`, denominator `a`) to `x` via direct-form II transposed; `a[0]` normalizes; when `zi` is passed returns `{ y, zf }` — `scipy.signal.lfilter`                                                                                                                                                                                                                                                                                                                            |
 | `lfilterZi(b, a)`                                | Steady-state initial conditions for `lfilter` so a constant input is unchanged at the boundary — `scipy.signal.lfilter_zi`                                                                                                                                                                                                                                                                                                                                                                                    |
 | `filtfilt(b, a, x)`                              | Zero-phase forward–backward filtering with odd-reflection padding (default padlen `3·max(len a, len b)`); no phase distortion — `scipy.signal.filtfilt`                                                                                                                                                                                                                                                                                                                                                       |
 | `bilinear(b, a, fs)`                             | Analog → digital bilinear (Tustin) transform of a transfer function (`s = 2·fs·(z−1)/(z+1)`, no pre-warping) — `scipy.signal.bilinear(b, a, fs)`                                                                                                                                                                                                                                                                                                                                                              |
@@ -2495,6 +2542,15 @@ Time-vector functions take a `number[]` (or `Float64Array`) of sample times and 
 | `lombScargle(t, y, freqs[, opts])` | Lomb–Scargle periodogram of unevenly sampled data at **angular** frequencies `freqs` (rad per time unit, with the Scargle τ phase offset); `opts.normalize` scales a unit sinusoid to ≈ 1, `opts.precenter` removes the mean | number[]   | —     |
 | `dtw(a, b[, { window, dist }])`    | Dynamic time warping: `{ distance, path }` with the path of `[i, j]` pairs from `[0, 0]` to the last pair; `window` is a Sakoe–Chiba half-width, `dist` the local cost (default `\|x − y\|`)                                 | number[]   | —     |
 | `conv2(image, kernel[, mode])`     | 2-D convolution, `mode` `'full'` (default), `'same'` or `'valid'`                                                                                                                                                            | number[][] | —     |
+| `convn(a, b[, mode])`              | N-D discrete linear convolution (`'full'`, `'same'`, `'valid'`) — MATLAB `convn`                                                                                                                                             | N-D array  | —     |
+| `fftconvolve(a, b[, mode, axes])`  | N-D FFT-based linear convolution — `scipy.signal.fftconvolve`                                                                                                                                                                | N-D array  | —     |
+| `oaconvolve(a, b[, mode, axes])`   | Overlap-add FFT convolution — `scipy.signal.oaconvolve`                                                                                                                                                                      | N-D array  | —     |
+| `cconv(a, b[, n])`                 | Modulo-`n` circular convolution of two 1-D vectors — MATLAB `cconv`                                                                                                                                                          | number[]   | —     |
+| `convmtx(h, n)`                    | `(h.length + n - 1) × n` Toeplitz convolution matrix — MATLAB `convmtx`                                                                                                                                                      | number[][] | —     |
+| `corrmtx(x, m[, method])`          | Autocorrelation / covariance data matrix (`'autocorrelation'`, `'prewindowed'`, `'postwindowed'`, `'covariance'`, `'modified'`) — MATLAB `corrmtx`                                                                           | number[][] | —     |
+| `filter2(h, x[, mode])`            | 2-D FIR filter (`conv2(x, rot180(h), mode)`, default `'same'`) — MATLAB `filter2`                                                                                                                                            | number[][] | —     |
+| `xcorr2(a, b)`                     | 2-D cross-correlation (`conv2(a, rot180(b), 'full')`) — MATLAB `xcorr2`                                                                                                                                                      | number[][] | —     |
+| `fftfilt(b, x[, n])`               | Overlap-add FFT FIR filtering matching `lfilter(b, [1], x)` — MATLAB / Mathcad `fftfilt`                                                                                                                                     | number[]   | —     |
 
 ### System responses & transfer-function conversions
 
@@ -3374,7 +3430,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1487 exports).
 
 ### Functions by category
 
@@ -4218,15 +4274,19 @@ await terminatePool();
 `stiffODESolver` (typed)
 `valueAndDerivativeAt` (scalar)
 
-**Signal Processing** (105):
+**Signal Processing** (163):
 `autoCorrelation` (typed)
 `bandpassFilter` (typed)
 `bartlettPSD` (typed)
 `bilinear` (signal)
+`bitrevorder` (signal)
 `blackmanHarrisWindow` (signal)
 `bohmanWindow` (signal)
 `butter` (signal)
 `buttord` (signal)
+`cceps` (signal)
+`cconv` (signal)
+`cepstrumArray` (signal)
 `cheby1` (signal)
 `cheby2` (signal)
 `chirp` (signal)
@@ -4234,25 +4294,40 @@ await terminatePool();
 `coherence` (signal)
 `cont2discrete` (signal)
 `conv2` (signal)
+`convmtx` (signal)
+`convn` (signal)
 `convolve` (typed)
 `correlate` (typed)
+`corrmtx` (signal)
 `cosineWindow` (signal)
+`cpt` (signal)
 `crossCorrelation` (typed)
 `csd` (signal)
 `cwt` (signal)
 `dct` (typed)
+`dctn` (signal)
 `decimate` (signal)
 `deconvolve` (signal)
+`dht` (signal)
+`digitrevorder` (signal)
 `dst` (typed)
+`dstn` (signal)
 `dtw` (signal)
 `dwt` (typed)
 `ellip` (signal)
+`emd` (signal)
 `exponentialWindow` (signal)
 `fft` (factories)
+`fft2` (signal)
 `fft2d` (typed)
+`fftconvolve` (signal)
+`fftfilt` (signal)
 `fftfreq` (signal)
 `fftn` (signal)
 `fftshift` (signal)
+`fht` (signal)
+`fhtoffset` (signal)
+`filter2` (signal)
 `filtfilt` (signal)
 `findPeaks` (signal)
 `firls` (signal)
@@ -4260,24 +4335,46 @@ await terminatePool();
 `firwinBandpass` (signal)
 `flattopWindow` (signal)
 `fourier` (typed)
+`fourierParameters` (signal)
 `freqz` (factories)
+`fsst` (signal)
+`fwht` (signal)
 `gaussianWindow` (signal)
 `gaussPulse` (signal)
 `getWindow` (signal)
 `goertzel` (typed)
 `groupDelay` (typed)
+`hfft` (signal)
+`hfft2` (signal)
+`hfftn` (signal)
+`hht` (signal)
 `highpassFilter` (typed)
 `hilbertTransform` (typed)
+`icceps` (signal)
+`icpt` (signal)
 `idct` (typed)
+`idctn` (signal)
+`idht` (signal)
 `idst` (typed)
+`idstn` (signal)
 `idwt` (signal)
 `ifft` (factories)
+`ifft2` (signal)
+`ifftn` (signal)
 `ifftshift` (signal)
+`ifht` (signal)
+`ifsst` (signal)
+`ifwht` (signal)
+`ihfft` (signal)
+`ihfft2` (signal)
+`ihfftn` (signal)
 `iirNotch` (signal)
 `iirPeak` (signal)
 `impulseResponse` (signal)
 `invFourier` (typed)
 `irfft` (signal)
+`irfft2` (signal)
+`irfftn` (signal)
 `istft` (signal)
 `kaiserWindow` (signal)
 `lfilter` (signal)
@@ -4286,7 +4383,12 @@ await terminatePool();
 `lowpassFilter` (typed)
 `medfilt` (typed)
 `multiTaperPSD` (typed)
+`nextFastLen` (signal)
+`nextpow2` (signal)
+`nufft` (signal)
+`nufftn` (signal)
 `nuttallWindow` (signal)
+`oaconvolve` (signal)
 `parallelAutoCorr` (typed)
 `parallelConv` (typed)
 `parallelFFT` (typed)
@@ -4297,10 +4399,16 @@ await terminatePool();
 `parzenWindow` (signal)
 `peakWidths` (signal)
 `periodogram` (typed)
+`pow2` (signal)
+`prevFastLen` (signal)
+`pspectrum` (signal)
+`rceps` (signal)
 `remez` (signal)
 `resample` (typed)
 `rfft` (signal)
+`rfft2` (signal)
 `rfftfreq` (signal)
+`rfftn` (signal)
 `savgol` (signal)
 `sawtooth` (signal)
 `sinc` (signal)
@@ -4311,17 +4419,23 @@ await terminatePool();
 `ss2tf` (signal)
 `stepResponse` (signal)
 `stft` (signal)
+`stftmag2sig` (signal)
 `sweepPoly` (signal)
 `tf2ss` (signal)
 `tf2zpk` (signal)
 `tukeyWindow` (signal)
 `unitImpulse` (signal)
 `unwrapPhase` (typed)
+`vmd` (signal)
 `wavedec` (signal)
 `waverec` (signal)
 `welchPSD` (typed)
 `wiener` (signal)
 `windowFunction` (typed)
+`wvd` (signal)
+`xcorr2` (signal)
+`xspectrogram` (signal)
+`xwvd` (signal)
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 

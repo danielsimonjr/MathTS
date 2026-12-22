@@ -54,6 +54,11 @@ export interface BSplineFitOptions {
    * `s > 0`, or set this directly with `s` left at 0). Overrides the
    * `s`-derived heuristic. */
   nknots?: i32;
+  /** Knot placement strategy for smoothing fits: `'uniform'` (default) or `'durbin-watson'`
+   * (Mathcad DWS adaptive knot insertion driven by residual autocorrelation). */
+  knotSelection?: 'uniform' | 'durbin-watson';
+  /** Target Durbin-Watson statistic when `knotSelection === 'durbin-watson'` (default `1.5`). */
+  dwThreshold?: f64;
 }
 
 /** A fitted B-spline in scipy's `tck` tuple shape: knot vector `t`,
@@ -166,6 +171,64 @@ function fitSpline(
   const s = opts.s ?? 0;
   const x0 = x[0];
   const xN = x[n - 1];
+
+  if (opts.knotSelection === 'durbin-watson') {
+    const maxInterior = Math.max(0, Math.min(opts.nknots ?? n - k - 2, n - k - 2));
+    const dwTarget = opts.dwThreshold ?? 1.5;
+    const interior: f64[] = [];
+
+    const buildKnotVec = (knots: readonly f64[]): f64[] => [
+      ...new Array<f64>(k + 1).fill(x0),
+      ...knots,
+      ...new Array<f64>(k + 1).fill(xN),
+    ];
+
+    let t = buildKnotVec(interior);
+    let numCoef = interior.length + k + 1;
+    let A = buildDesignMatrix(x, t, k, numCoef);
+    let c = leastSquares(A, [...y]);
+
+    while (interior.length < maxInterior) {
+      let rss = 0;
+      let diffSq = 0;
+      let prevR = 0;
+      const residuals = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        let pred = 0;
+        for (let j = 0; j < numCoef; j++) pred += A[i][j] * c[j];
+        const r = y[i] - pred;
+        residuals[i] = r;
+        rss += r * r;
+        if (i > 0) diffSq += (r - prevR) * (r - prevR);
+        prevR = r;
+      }
+      if (rss <= 1e-24 || diffSq / rss >= dwTarget) break;
+
+      // Split the knot span with the largest residual squared error
+      const edges = [x0, ...interior, xN];
+      let bestSpan = 0;
+      let bestErr = -1;
+      for (let sp = 0; sp < edges.length - 1; sp++) {
+        let err = 0;
+        for (let i = 0; i < n; i++) {
+          if (x[i] >= edges[sp] && x[i] <= edges[sp + 1]) err += residuals[i] * residuals[i];
+        }
+        if (err > bestErr) {
+          bestErr = err;
+          bestSpan = sp;
+        }
+      }
+      const mid = 0.5 * (edges[bestSpan] + edges[bestSpan + 1]);
+      if (interior.includes(mid)) break;
+      interior.push(mid);
+      interior.sort((a, b) => a - b);
+      t = buildKnotVec(interior);
+      numCoef = interior.length + k + 1;
+      A = buildDesignMatrix(x, t, k, numCoef);
+      c = leastSquares(A, [...y]);
+    }
+    return { t, c, k };
+  }
 
   if (s <= 0 && opts.nknots === undefined) {
     // Interpolation: numCoef = n, knots via de Boor's averaging rule

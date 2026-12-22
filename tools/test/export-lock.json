@@ -4401,7 +4401,13 @@
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "CcepsResult": {
+        "kind": "type"
+      },
       "CentralityRestartOptions": {
+        "kind": "type"
+      },
+      "CepstrumKind": {
         "kind": "type"
       },
       "Chain": {
@@ -4446,6 +4452,9 @@
       "ComplexMatrix": {
         "kind": "type"
       },
+      "ComplexSplit": {
+        "kind": "type"
+      },
       "ComplexValue": {
         "kind": "type"
       },
@@ -4470,6 +4479,9 @@
       "CorrelationTestResult": {
         "kind": "type"
       },
+      "CorrmtxMethod": {
+        "kind": "type"
+      },
       "CosCallable": {
         "kind": "type"
       },
@@ -4480,6 +4492,9 @@
         "kind": "type"
       },
       "CoulombFG": {
+        "kind": "type"
+      },
+      "CptOptions": {
         "kind": "type"
       },
       "CscCallable": {
@@ -4515,6 +4530,15 @@
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "DctOptions": {
+        "kind": "type"
+      },
+      "DctType": {
+        "kind": "type"
+      },
+      "DctnOptions": {
+        "kind": "type"
+      },
       "DeconvolveResult": {
         "kind": "type"
       },
@@ -4525,6 +4549,9 @@
         "kind": "type"
       },
       "DetCallable": {
+        "kind": "type"
+      },
+      "DhtOptions": {
         "kind": "type"
       },
       "DimensionInference": {
@@ -4575,6 +4602,12 @@
       "ElementwiseLeaf": {
         "kind": "type"
       },
+      "EmdOptions": {
+        "kind": "type"
+      },
+      "EmdResult": {
+        "kind": "type"
+      },
       "EvaluateCallable": {
         "kind": "type"
       },
@@ -4591,6 +4624,15 @@
         "kind": "type"
       },
       "FTestResult": {
+        "kind": "type"
+      },
+      "Fft1DOptions": {
+        "kind": "type"
+      },
+      "FftNDOptions": {
+        "kind": "type"
+      },
+      "FftNorm": {
         "kind": "type"
       },
       "FibonacciHeap": {
@@ -4642,6 +4684,15 @@
         "kind": "type"
       },
       "FsolveOptions": {
+        "kind": "type"
+      },
+      "FsstOptions": {
+        "kind": "type"
+      },
+      "FsstResult": {
+        "kind": "type"
+      },
+      "FwhtOrdering": {
         "kind": "type"
       },
       "GAUSS_WORKER_THRESHOLD": {
@@ -4755,6 +4806,12 @@
       "HessenbergResult": {
         "kind": "type"
       },
+      "HhtOptions": {
+        "kind": "type"
+      },
+      "HhtResult": {
+        "kind": "type"
+      },
       "HistogramResult": {
         "kind": "type"
       },
@@ -4825,6 +4882,12 @@
         "kind": "type"
       },
       "LMResult": {
+        "kind": "type"
+      },
+      "LfilterOptions": {
+        "kind": "type"
+      },
+      "LfilterStateResult": {
         "kind": "type"
       },
       "Limit1": {
@@ -5094,6 +5157,12 @@
       "ProportionZResult": {
         "kind": "type"
       },
+      "PspectrumOptions": {
+        "kind": "type"
+      },
+      "PspectrumResult": {
+        "kind": "type"
+      },
       "PublicAbs": {
         "kind": "type"
       },
@@ -5212,6 +5281,9 @@
         "kind": "type"
       },
       "RayHit": {
+        "kind": "type"
+      },
+      "RcepsResult": {
         "kind": "type"
       },
       "RegularizedRegressionResult": {
@@ -5358,10 +5430,22 @@
       "StdCallable": {
         "kind": "type"
       },
+      "StftBoundary": {
+        "kind": "type"
+      },
+      "StftMag2SigOptions": {
+        "kind": "type"
+      },
+      "StftMag2SigResult": {
+        "kind": "type"
+      },
       "StftOptions": {
         "kind": "type"
       },
       "StftResult": {
+        "kind": "type"
+      },
+      "StftScaling": {
         "kind": "type"
       },
       "StiffODESolverOptions": {
@@ -5430,6 +5514,12 @@
       "VectorField": {
         "kind": "type"
       },
+      "VmdOptions": {
+        "kind": "type"
+      },
+      "VmdResult": {
+        "kind": "type"
+      },
       "VoronoiResult": {
         "kind": "type"
       },
@@ -5440,6 +5530,18 @@
         "kind": "type"
       },
       "WindowOptions": {
+        "kind": "type"
+      },
+      "WvdOptions": {
+        "kind": "type"
+      },
+      "WvdResult": {
+        "kind": "type"
+      },
+      "XspectrogramResult": {
+        "kind": "type"
+      },
+      "XwvdResult": {
         "kind": "type"
       },
       "ZPKValue": {
@@ -5697,6 +5799,9 @@
       "bitXor": {
         "kind": "function"
       },
+      "bitrevorder": {
+        "kind": "function"
+      },
       "blackmanHarrisWindow": {
         "kind": "function"
       },
@@ -5790,10 +5895,19 @@
       "cbrt": {
         "kind": "function"
       },
+      "cceps": {
+        "kind": "function"
+      },
+      "cconv": {
+        "kind": "function"
+      },
       "ceil": {
         "kind": "function"
       },
       "centroid": {
+        "kind": "function"
+      },
+      "cepstrumArray": {
         "kind": "function"
       },
       "cg": {
@@ -6015,6 +6129,12 @@
       "convexHull3D": {
         "kind": "function"
       },
+      "convmtx": {
+        "kind": "function"
+      },
+      "convn": {
+        "kind": "function"
+      },
       "convolve": {
         "kind": "function"
       },
@@ -6028,6 +6148,9 @@
         "kind": "function"
       },
       "correlate": {
+        "kind": "function"
+      },
+      "corrmtx": {
         "kind": "function"
       },
       "cos": {
@@ -6073,6 +6196,9 @@
         "kind": "function"
       },
       "cov": {
+        "kind": "function"
+      },
+      "cpt": {
         "kind": "function"
       },
       "createAbs": {
@@ -6369,6 +6495,9 @@
       "dct": {
         "kind": "function"
       },
+      "dctn": {
+        "kind": "function"
+      },
       "decimate": {
         "kind": "function"
       },
@@ -6423,6 +6552,9 @@
       "dftMatrix": {
         "kind": "function"
       },
+      "dht": {
+        "kind": "function"
+      },
       "diag": {
         "kind": "function"
       },
@@ -6442,6 +6574,9 @@
         "kind": "function"
       },
       "digitalRoot": {
+        "kind": "function"
+      },
+      "digitrevorder": {
         "kind": "function"
       },
       "directionalDerivative": {
@@ -6528,6 +6663,9 @@
       "dst": {
         "kind": "function"
       },
+      "dstn": {
+        "kind": "function"
+      },
       "dtw": {
         "kind": "function"
       },
@@ -6601,6 +6739,9 @@
         "kind": "function"
       },
       "ellipticPi": {
+        "kind": "function"
+      },
+      "emd": {
         "kind": "function"
       },
       "enableGpu": {
@@ -6747,10 +6888,19 @@
       "fft": {
         "kind": "function"
       },
+      "fft2": {
+        "kind": "function"
+      },
       "fft2d": {
         "kind": "function"
       },
       "fftGpuDispatch": {
+        "kind": "function"
+      },
+      "fftconvolve": {
+        "kind": "function"
+      },
+      "fftfilt": {
         "kind": "function"
       },
       "fftfreq": {
@@ -6762,6 +6912,12 @@
       "fftshift": {
         "kind": "function"
       },
+      "fht": {
+        "kind": "function"
+      },
+      "fhtoffset": {
+        "kind": "function"
+      },
       "fibonacci": {
         "kind": "function"
       },
@@ -6769,6 +6925,9 @@
         "kind": "function"
       },
       "filter": {
+        "kind": "function"
+      },
+      "filter2": {
         "kind": "function"
       },
       "filtfilt": {
@@ -6837,6 +6996,9 @@
       "fourier": {
         "kind": "function"
       },
+      "fourierParameters": {
+        "kind": "function"
+      },
       "fourierSeries": {
         "kind": "function"
       },
@@ -6885,6 +7047,9 @@
       "fsolve": {
         "kind": "function"
       },
+      "fsst": {
+        "kind": "function"
+      },
       "fsum": {
         "kind": "function"
       },
@@ -6904,6 +7069,9 @@
         "kind": "function"
       },
       "fuseUnaryChainReduceAsync": {
+        "kind": "function"
+      },
+      "fwht": {
         "kind": "function"
       },
       "gTest": {
@@ -7128,6 +7296,18 @@
       "hex": {
         "kind": "function"
       },
+      "hfft": {
+        "kind": "function"
+      },
+      "hfft2": {
+        "kind": "function"
+      },
+      "hfftn": {
+        "kind": "function"
+      },
+      "hht": {
+        "kind": "function"
+      },
       "highpassFilter": {
         "kind": "function"
       },
@@ -7167,7 +7347,16 @@
       "hypot": {
         "kind": "function"
       },
+      "icceps": {
+        "kind": "function"
+      },
+      "icpt": {
+        "kind": "function"
+      },
       "idct": {
+        "kind": "function"
+      },
+      "idctn": {
         "kind": "function"
       },
       "identity": {
@@ -7176,7 +7365,13 @@
       "identityMutation": {
         "kind": "function"
       },
+      "idht": {
+        "kind": "function"
+      },
       "idst": {
+        "kind": "function"
+      },
+      "idstn": {
         "kind": "function"
       },
       "idwt": {
@@ -7185,7 +7380,31 @@
       "ifft": {
         "kind": "function"
       },
+      "ifft2": {
+        "kind": "function"
+      },
+      "ifftn": {
+        "kind": "function"
+      },
       "ifftshift": {
+        "kind": "function"
+      },
+      "ifht": {
+        "kind": "function"
+      },
+      "ifsst": {
+        "kind": "function"
+      },
+      "ifwht": {
+        "kind": "function"
+      },
+      "ihfft": {
+        "kind": "function"
+      },
+      "ihfft2": {
+        "kind": "function"
+      },
+      "ihfftn": {
         "kind": "function"
       },
       "iirNotch": {
@@ -7303,6 +7522,12 @@
         "kind": "function"
       },
       "irfft": {
+        "kind": "function"
+      },
+      "irfft2": {
+        "kind": "function"
+      },
+      "irfftn": {
         "kind": "function"
       },
       "isAccessorNode": {
@@ -8106,7 +8331,13 @@
       "newtonInterp": {
         "kind": "function"
       },
+      "nextFastLen": {
+        "kind": "function"
+      },
       "nextPrime": {
+        "kind": "function"
+      },
+      "nextpow2": {
         "kind": "function"
       },
       "nintegrate": {
@@ -8169,6 +8400,12 @@
       "nuclearMagneton": {
         "kind": "object"
       },
+      "nufft": {
+        "kind": "function"
+      },
+      "nufftn": {
+        "kind": "function"
+      },
       "nullish": {
         "kind": "function"
       },
@@ -8191,6 +8428,9 @@
         "kind": "function"
       },
       "nuttallWindow": {
+        "kind": "function"
+      },
+      "oaconvolve": {
         "kind": "function"
       },
       "oct": {
@@ -8490,6 +8730,9 @@
       "pow": {
         "kind": "function"
       },
+      "pow2": {
+        "kind": "function"
+      },
       "powerDivergence": {
         "kind": "function"
       },
@@ -8497,6 +8740,9 @@
         "kind": "function"
       },
       "powerfit": {
+        "kind": "function"
+      },
+      "prevFastLen": {
         "kind": "function"
       },
       "prevPrime": {
@@ -8543,6 +8789,9 @@
       },
       "protonMass": {
         "kind": "object"
+      },
+      "pspectrum": {
+        "kind": "function"
       },
       "ptp": {
         "kind": "function"
@@ -8670,6 +8919,9 @@
       "rbfInterpolate": {
         "kind": "function"
       },
+      "rceps": {
+        "kind": "function"
+      },
       "re": {
         "kind": "function"
       },
@@ -8721,7 +8973,13 @@
       "rfft": {
         "kind": "function"
       },
+      "rfft2": {
+        "kind": "function"
+      },
       "rfftfreq": {
+        "kind": "function"
+      },
+      "rfftn": {
         "kind": "function"
       },
       "ricePDF": {
@@ -9153,6 +9411,9 @@
       "stft": {
         "kind": "function"
       },
+      "stftmag2sig": {
+        "kind": "function"
+      },
       "stiffODESolver": {
         "kind": "function"
       },
@@ -9534,6 +9795,9 @@
       "vec3Sub": {
         "kind": "function"
       },
+      "vmd": {
+        "kind": "function"
+      },
       "vonMangoldt": {
         "kind": "function"
       },
@@ -9606,10 +9870,22 @@
       "workerKernel": {
         "kind": "function"
       },
+      "wvd": {
+        "kind": "function"
+      },
+      "xcorr2": {
+        "kind": "function"
+      },
       "xgcd": {
         "kind": "function"
       },
       "xor": {
+        "kind": "function"
+      },
+      "xspectrogram": {
+        "kind": "function"
+      },
+      "xwvd": {
         "kind": "function"
       },
       "zTransform": {
@@ -15053,6 +15329,117 @@
   },
   "@danielsimonjr/mathts-signal": {
     ".": {
+      "CcepsResult": {
+        "kind": "type"
+      },
+      "CepstrumKind": {
+        "kind": "type"
+      },
+      "ComplexSplit": {
+        "kind": "type"
+      },
+      "ConvMode": {
+        "kind": "type"
+      },
+      "CorrmtxMethod": {
+        "kind": "type"
+      },
+      "CptOptions": {
+        "kind": "type"
+      },
+      "DctOptions": {
+        "kind": "type"
+      },
+      "DctType": {
+        "kind": "type"
+      },
+      "DctnOptions": {
+        "kind": "type"
+      },
+      "DhtOptions": {
+        "kind": "type"
+      },
+      "EmdOptions": {
+        "kind": "type"
+      },
+      "EmdResult": {
+        "kind": "type"
+      },
+      "Fft1DOptions": {
+        "kind": "type"
+      },
+      "FftNDOptions": {
+        "kind": "type"
+      },
+      "FftNorm": {
+        "kind": "type"
+      },
+      "FsstOptions": {
+        "kind": "type"
+      },
+      "FsstResult": {
+        "kind": "type"
+      },
+      "FwhtOrdering": {
+        "kind": "type"
+      },
+      "HhtOptions": {
+        "kind": "type"
+      },
+      "HhtResult": {
+        "kind": "type"
+      },
+      "LfilterOptions": {
+        "kind": "type"
+      },
+      "LfilterStateResult": {
+        "kind": "type"
+      },
+      "PspectrumOptions": {
+        "kind": "type"
+      },
+      "PspectrumResult": {
+        "kind": "type"
+      },
+      "RcepsResult": {
+        "kind": "type"
+      },
+      "StftBoundary": {
+        "kind": "type"
+      },
+      "StftMag2SigOptions": {
+        "kind": "type"
+      },
+      "StftMag2SigResult": {
+        "kind": "type"
+      },
+      "StftOptions": {
+        "kind": "type"
+      },
+      "StftResult": {
+        "kind": "type"
+      },
+      "StftScaling": {
+        "kind": "type"
+      },
+      "VmdOptions": {
+        "kind": "type"
+      },
+      "VmdResult": {
+        "kind": "type"
+      },
+      "WvdOptions": {
+        "kind": "type"
+      },
+      "WvdResult": {
+        "kind": "type"
+      },
+      "XspectrogramResult": {
+        "kind": "type"
+      },
+      "XwvdResult": {
+        "kind": "type"
+      },
       "autoCorrelation": {
         "kind": "function"
       },
@@ -15062,7 +15449,28 @@
       "bartlettPSD": {
         "kind": "function"
       },
+      "bitrevorder": {
+        "kind": "function"
+      },
+      "cceps": {
+        "kind": "function"
+      },
+      "cconv": {
+        "kind": "function"
+      },
+      "cepstrumArray": {
+        "kind": "function"
+      },
       "chirpZTransform": {
+        "kind": "function"
+      },
+      "conv2": {
+        "kind": "function"
+      },
+      "convmtx": {
+        "kind": "function"
+      },
+      "convn": {
         "kind": "function"
       },
       "convolve": {
@@ -15071,22 +15479,82 @@
       "correlate": {
         "kind": "function"
       },
+      "corrmtx": {
+        "kind": "function"
+      },
+      "cpt": {
+        "kind": "function"
+      },
       "crossCorrelation": {
         "kind": "function"
       },
       "dct": {
         "kind": "function"
       },
+      "dctn": {
+        "kind": "function"
+      },
+      "dht": {
+        "kind": "function"
+      },
+      "digitrevorder": {
+        "kind": "function"
+      },
       "dst": {
+        "kind": "function"
+      },
+      "dstn": {
         "kind": "function"
       },
       "dwt": {
         "kind": "function"
       },
+      "emd": {
+        "kind": "function"
+      },
       "fft": {
         "kind": "function"
       },
+      "fft2": {
+        "kind": "function"
+      },
+      "fft2d": {
+        "kind": "function"
+      },
+      "fftconvolve": {
+        "kind": "function"
+      },
+      "fftfilt": {
+        "kind": "function"
+      },
+      "fftfreq": {
+        "kind": "function"
+      },
+      "fftn": {
+        "kind": "function"
+      },
+      "fftshift": {
+        "kind": "function"
+      },
+      "fht": {
+        "kind": "function"
+      },
+      "fhtoffset": {
+        "kind": "function"
+      },
+      "filter2": {
+        "kind": "function"
+      },
       "fourier": {
+        "kind": "function"
+      },
+      "fourierParameters": {
+        "kind": "function"
+      },
+      "fsst": {
+        "kind": "function"
+      },
+      "fwht": {
         "kind": "function"
       },
       "goertzel": {
@@ -15095,22 +15563,94 @@
       "groupDelay": {
         "kind": "function"
       },
+      "hfft": {
+        "kind": "function"
+      },
+      "hfft2": {
+        "kind": "function"
+      },
+      "hfftn": {
+        "kind": "function"
+      },
+      "hht": {
+        "kind": "function"
+      },
       "highpassFilter": {
         "kind": "function"
       },
       "hilbertTransform": {
         "kind": "function"
       },
+      "icceps": {
+        "kind": "function"
+      },
+      "icpt": {
+        "kind": "function"
+      },
       "idct": {
+        "kind": "function"
+      },
+      "idctn": {
+        "kind": "function"
+      },
+      "idht": {
         "kind": "function"
       },
       "idst": {
         "kind": "function"
       },
+      "idstn": {
+        "kind": "function"
+      },
       "ifft": {
         "kind": "function"
       },
+      "ifft2": {
+        "kind": "function"
+      },
+      "ifftn": {
+        "kind": "function"
+      },
+      "ifftshift": {
+        "kind": "function"
+      },
+      "ifht": {
+        "kind": "function"
+      },
+      "ifsst": {
+        "kind": "function"
+      },
+      "ifwht": {
+        "kind": "function"
+      },
+      "ihfft": {
+        "kind": "function"
+      },
+      "ihfft2": {
+        "kind": "function"
+      },
+      "ihfftn": {
+        "kind": "function"
+      },
       "invFourier": {
+        "kind": "function"
+      },
+      "irfft": {
+        "kind": "function"
+      },
+      "irfft2": {
+        "kind": "function"
+      },
+      "irfftn": {
+        "kind": "function"
+      },
+      "istft": {
+        "kind": "function"
+      },
+      "lfilter": {
+        "kind": "function"
+      },
+      "lfilterZi": {
         "kind": "function"
       },
       "lowpassFilter": {
@@ -15120,6 +15660,21 @@
         "kind": "function"
       },
       "multiTaperPSD": {
+        "kind": "function"
+      },
+      "nextFastLen": {
+        "kind": "function"
+      },
+      "nextpow2": {
+        "kind": "function"
+      },
+      "nufft": {
+        "kind": "function"
+      },
+      "nufftn": {
+        "kind": "function"
+      },
+      "oaconvolve": {
         "kind": "function"
       },
       "parallelAutoCorr": {
@@ -15146,7 +15701,40 @@
       "periodogram": {
         "kind": "function"
       },
+      "pow2": {
+        "kind": "function"
+      },
+      "prevFastLen": {
+        "kind": "function"
+      },
+      "pspectrum": {
+        "kind": "function"
+      },
+      "rceps": {
+        "kind": "function"
+      },
       "resample": {
+        "kind": "function"
+      },
+      "rfft": {
+        "kind": "function"
+      },
+      "rfft2": {
+        "kind": "function"
+      },
+      "rfftfreq": {
+        "kind": "function"
+      },
+      "rfftn": {
+        "kind": "function"
+      },
+      "spectrogram": {
+        "kind": "function"
+      },
+      "stft": {
+        "kind": "function"
+      },
+      "stftmag2sig": {
         "kind": "function"
       },
       "typedSignal": {
@@ -15155,10 +15743,25 @@
       "unwrapPhase": {
         "kind": "function"
       },
+      "vmd": {
+        "kind": "function"
+      },
       "welchPSD": {
         "kind": "function"
       },
       "windowFunction": {
+        "kind": "function"
+      },
+      "wvd": {
+        "kind": "function"
+      },
+      "xcorr2": {
+        "kind": "function"
+      },
+      "xspectrogram": {
+        "kind": "function"
+      },
+      "xwvd": {
         "kind": "function"
       }
     }

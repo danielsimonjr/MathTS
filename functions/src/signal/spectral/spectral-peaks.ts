@@ -425,40 +425,121 @@ function coherenceValue(
 // Short-time Fourier transform + inverse (overlap-add, COLA-normalized)
 // =============================================================================
 
+/** Boundary extension mode for {@link stft}, matching `scipy.signal.stft`. */
+export type StftBoundary = 'zeros' | 'even' | 'odd' | 'constant' | null;
+
+/** Scaling mode for {@link stft} / {@link istft}. */
+export type StftScaling = 'none' | 'spectrum' | 'psd';
+
 /** Options for {@link stft} / {@link istft}: `window` and `noverlap` must match between the two calls. */
 export interface StftOptions {
   /**
    * Frame length. For `stft` the default is 256 clamped to the signal length, as
    * `scipy.signal.stft` clamps `nperseg`; an explicit value longer than the signal throws
-   * `RangeError`. For `istft` the default is the number of bins in a frame of the input, so
-   * `istft(stft(x))` needs no options; an explicit value that differs from that width throws.
+   * `RangeError` unless `boundary` extension is requested. For `istft` the default is the
+   * number of bins in a frame of the input, so `istft(stft(x))` needs no options.
    */
   nperseg?: number;
   /** Samples of overlap between frames (default `floor(nperseg/2)`). */
   noverlap?: number;
-  /** Window applied to each frame (default `'hann'`) — see {@link windowFunction}. */
-  window?: string;
+  /** Window name (default `'hann'`) or custom window vector of length `nperseg`. */
+  window?: string | readonly number[];
+  /** Use DFT-periodic window (SciPy/MATLAB convention) when `true`; default `false` (symmetric). */
+  periodic?: boolean;
+  /** FFT length per frame (`>= nperseg`, default `nperseg`). */
+  nfft?: number;
+  /** Boundary extension (`'zeros' | 'even' | 'odd' | 'constant' | null`, default `null`). */
+  boundary?: StftBoundary;
+  /** Zero-pad end of signal so the final sample is covered by a frame (default `false`). */
+  padded?: boolean;
+  /** Keep only the non-redundant one-sided bins `0..floor(nfft/2)` (default `false`). */
+  onesided?: boolean;
+  /** Frame scaling: `'none'` (default), `'spectrum'` (`1/sum(win)`), or `'psd'` (`1/sqrt(fs*sum(win^2))`). */
+  scaling?: StftScaling;
+  /** Sampling frequency in Hz used when `scaling === 'psd'` (default `1`). */
+  fs?: number;
 }
 
 /**
- * `stft`'s output: one row per frame, and `nperseg` columns per row, the whole two-sided spectrum
- * of the frame. Bin `k` of a row is at the frequency `k / nperseg` (cycles per sample), for a frame
- * of any length: the transform has exactly `nperseg` points, not the next power of two.
+ * `stft`'s output: one row per frame, and `nfft` (or `floor(nfft/2)+1` when `onesided`) columns
+ * per row. Bin `k` of a row is at frequency `k / nfft` (cycles per sample).
  */
 export interface StftResult {
   re: number[][];
   im: number[][];
 }
 
+function resolveStftWindow(
+  fn: string,
+  winOpt: string | readonly number[] | undefined,
+  nperseg: number,
+  periodic: boolean
+): number[] {
+  if (winOpt === undefined)
+    return periodic ? windowFunctionCore(nperseg, 'hann', true) : windowFunction(nperseg, 'hann');
+  if (typeof winOpt === 'string') {
+    return periodic ? windowFunctionCore(nperseg, winOpt, true) : windowFunction(nperseg, winOpt);
+  }
+  if (Array.isArray(winOpt) || (ArrayBuffer.isView(winOpt) && !(winOpt instanceof DataView))) {
+    const arr = Array.from(winOpt as ArrayLike<number>);
+    if (arr.length !== nperseg) {
+      throw new RangeError(
+        `${fn}: custom window length (${arr.length}) must equal nperseg (${nperseg})`
+      );
+    }
+    return arr;
+  }
+  throw new TypeError(`${fn}: window must be a string or numeric array`);
+}
+
+function computeStftScale(win: readonly number[], scaling: StftScaling, fs: number): number {
+  if (scaling === 'none') return 1;
+  if (scaling === 'spectrum') {
+    let s = 0;
+    for (let i = 0; i < win.length; i++) s += win[i];
+    if (s === 0) throw new RangeError('stft: window sum is zero; cannot apply spectrum scaling');
+    return 1 / s;
+  }
+  let sq = 0;
+  for (let i = 0; i < win.length; i++) sq += win[i] * win[i];
+  if (!(sq > 0) || !(fs > 0)) {
+    throw new RangeError('stft: positive fs and nonzero window energy required for psd scaling');
+  }
+  return 1 / Math.sqrt(fs * sq);
+}
+
+function extendBoundary(x: readonly number[], pad: number, boundary: StftBoundary): number[] {
+  if (boundary === null || pad <= 0) return Array.from(x);
+  const n = x.length;
+  const out = new Array<number>(n + 2 * pad);
+  const clampIdx = (idx: number): number => Math.max(0, Math.min(n - 1, idx));
+  for (let i = 0; i < pad; i++) {
+    const k = pad - i;
+    if (boundary === 'zeros') out[i] = 0;
+    else if (boundary === 'constant') out[i] = x[0];
+    else if (boundary === 'even') out[i] = x[clampIdx(k)];
+    else if (boundary === 'odd') out[i] = 2 * x[0] - x[clampIdx(k)];
+    else throw new RangeError(`stft: unknown boundary mode '${String(boundary)}'`);
+  }
+  for (let i = 0; i < n; i++) out[pad + i] = x[i];
+  for (let i = 0; i < pad; i++) {
+    const k = i + 1;
+    if (boundary === 'zeros') out[pad + n + i] = 0;
+    else if (boundary === 'constant') out[pad + n + i] = x[n - 1];
+    else if (boundary === 'even') out[pad + n + i] = x[clampIdx(n - 1 - k)];
+    else out[pad + n + i] = 2 * x[n - 1] - x[clampIdx(n - 1 - k)];
+  }
+  return out;
+}
+
 /**
  * Short-time Fourier transform: windowed, overlapping frames, each transformed independently
- * with a DFT of exactly `nperseg` points (a power of two uses the radix-2 FFT, any other length
- * Bluestein's chirp-z) — `scipy.signal.stft` (magnitude/phase convention; frames are not scaled).
- * An empty signal returns no frames.
+ * with an exact `nfft`-point DFT (radix-2 for powers of two, Bluestein chirp-z otherwise) —
+ * `scipy.signal.stft`. An empty signal returns no frames.
  *
  * @param x - Input signal
- * @param opts - `{ nperseg?, noverlap?, window? }`
- * @returns `{ re, im }`, each `number[frame][bin]` with `nperseg` bins per frame
+ * @param opts - `{ nperseg?, noverlap?, window?, periodic?, nfft?, boundary?, padded?, onesided?, scaling?, fs? }`
+ * @returns `{ re, im }`, each `number[frame][bin]`
  */
 export const stft = /* @__PURE__ */ mathTyped('stft', {
   any: stftValue,
@@ -468,27 +549,55 @@ export const stft = /* @__PURE__ */ mathTyped('stft', {
 function stftValue(inputX: SampleInput, opts?: StftOptions): StftResult {
   const x = samples('stft', inputX);
   if (x.length === 0) return { re: [], im: [] };
+  const boundary = opts?.boundary ?? null;
   const nperseg = opts?.nperseg ?? Math.min(256, x.length);
-  if (opts?.nperseg !== undefined && nperseg > x.length) {
+  if (opts?.nperseg !== undefined && boundary === null && nperseg > x.length) {
     throw new RangeError(`stft: nperseg (${nperseg}) exceeds the signal length (${x.length})`);
   }
-  if (nperseg < 1) throw new RangeError(`stft: nperseg must be at least 1 (got ${nperseg})`);
+  if (!Number.isInteger(nperseg) || nperseg < 1) {
+    throw new RangeError(`stft: nperseg must be at least 1 (got ${nperseg})`);
+  }
   const noverlap = opts?.noverlap ?? Math.floor(nperseg / 2);
-  const winType = opts?.window ?? 'hann';
   const step = nperseg - noverlap;
   if (step <= 0) throw new Error('stft: noverlap must be less than nperseg');
 
-  const win = windowFunction(nperseg, winType);
+  const nfft = opts?.nfft ?? nperseg;
+  if (!Number.isInteger(nfft) || nfft < nperseg) {
+    throw new RangeError(`stft: nfft (${nfft}) must be an integer >= nperseg (${nperseg})`);
+  }
+  const periodic = opts?.periodic ?? false;
+  const onesided = opts?.onesided ?? false;
+  const scaling: StftScaling = opts?.scaling ?? 'none';
+  const fs = opts?.fs ?? 1;
+
+  const win = resolveStftWindow('stft', opts?.window, nperseg, periodic);
+  const scale = computeStftScale(win, scaling, fs);
+
+  let ext = extendBoundary(x, Math.floor(nperseg / 2), boundary);
+  if (opts?.padded) {
+    const rem = ext.length >= nperseg ? (ext.length - nperseg) % step : nperseg - ext.length;
+    const extra = ext.length < nperseg ? rem : rem === 0 ? 0 : step - rem;
+    for (let i = 0; i < extra; i++) ext.push(0);
+  }
+
+  const outBins = onesided ? Math.floor(nfft / 2) + 1 : nfft;
   const re: number[][] = [];
   const im: number[][] = [];
-  const frameRe = new Float64Array(nperseg);
-  const frameIm = new Float64Array(nperseg);
+  const frameRe = new Float64Array(nfft);
+  const frameIm = new Float64Array(nfft);
 
-  for (let start = 0; start + nperseg <= x.length; start += step) {
-    for (let i = 0; i < nperseg; i++) frameRe[i] = x[start + i] * win[i];
+  for (let start = 0; start + nperseg <= ext.length; start += step) {
+    frameRe.fill(0);
+    for (let i = 0; i < nperseg; i++) frameRe[i] = ext[start + i] * win[i];
     const spectrum = fftExactFloat64(frameRe, frameIm, false);
-    re.push(Array.from(spectrum.real));
-    im.push(Array.from(spectrum.imag));
+    const rRow = new Array<number>(outBins);
+    const iRow = new Array<number>(outBins);
+    for (let k = 0; k < outBins; k++) {
+      rRow[k] = spectrum.real[k] * scale;
+      iRow[k] = spectrum.imag[k] * scale;
+    }
+    re.push(rRow);
+    im.push(iRow);
   }
 
   return { re, im };
@@ -496,14 +605,11 @@ function stftValue(inputX: SampleInput, opts?: StftOptions): StftResult {
 
 /**
  * Inverse short-time Fourier transform via overlap-add: each frame is inverse-transformed
- * back to `nperseg` samples (an exact `nperseg`-point inverse DFT), re-windowed, and
- * accumulated; the accumulation is normalized by the running sum of squared window values
- * (the standard constant-overlap-add / COLA normalization), so reconstruction is exact in the
- * interior wherever the window's overlap sum is nonzero — `scipy.signal.istft`.
+ * back to `nperseg` samples (exact `nfft`-point inverse DFT), re-windowed, and
+ * accumulated with COLA normalization — `scipy.signal.istft`.
  *
  * @param S - `{ re, im }` as returned by {@link stft}
- * @param opts - `{ nperseg?, noverlap?, window? }`; `window` and `noverlap` must match the `stft`
- *   call, and `nperseg` defaults to the frame width of `S`
+ * @param opts - `{ nperseg?, noverlap?, window?, periodic?, nfft?, boundary?, onesided?, scaling?, fs? }`
  * @returns Reconstructed signal
  */
 export function istft(
@@ -514,30 +620,53 @@ export function istft(
   const im = nativeMatrixRows(S.im);
   if (re.length !== im.length)
     throw new RangeError('istft: real and imaginary frame counts must match');
-  // A frame of stft holds nperseg bins, so the default frame length is the frame width.
   const width = re.length > 0 ? re[0].length : 0;
-  const nperseg = opts?.nperseg ?? (width > 0 ? width : 256);
-  if (re.length > 0 && width !== nperseg) {
+  const onesided = opts?.onesided ?? false;
+  const nperseg =
+    opts?.nperseg ?? (width > 0 ? (onesided ? Math.max(1, 2 * (width - 1)) : width) : 256);
+  const nfft = opts?.nfft ?? nperseg;
+  const expectedWidth = onesided ? Math.floor(nfft / 2) + 1 : nfft;
+  if (re.length > 0 && width !== expectedWidth) {
     throw new RangeError(
-      `istft: a frame of the input has ${width} bins but nperseg is ${nperseg}; the frame length must equal the bin count`
+      `istft: a frame of the input has ${width} bins but expected ${expectedWidth}; the frame length must equal the bin count`
     );
   }
   const noverlap = opts?.noverlap ?? Math.floor(nperseg / 2);
-  const winType = opts?.window ?? 'hann';
   const step = nperseg - noverlap;
   if (step <= 0) throw new Error('istft: noverlap must be less than nperseg');
 
-  const win = windowFunction(nperseg, winType);
+  const periodic = opts?.periodic ?? false;
+  const scaling: StftScaling = opts?.scaling ?? 'none';
+  const fs = opts?.fs ?? 1;
+  const win = resolveStftWindow('istft', opts?.window, nperseg, periodic);
+  const invScale = 1 / computeStftScale(win, scaling, fs);
   const nFrames = re.length;
   const outLength = nFrames > 0 ? (nFrames - 1) * step + nperseg : 0;
 
   const output = new Array<number>(outLength).fill(0);
   const normalizer = new Array<number>(outLength).fill(0);
+  const fullRe = new Float64Array(nfft);
+  const fullIm = new Float64Array(nfft);
 
   for (let f = 0; f < nFrames; f++) {
     if (re[f].length !== width || im[f].length !== width)
       throw new RangeError('istft: all real and imaginary frames must have the same width');
-    const frame = fftExactFloat64(Float64Array.from(re[f]), Float64Array.from(im[f]), true).real;
+    if (onesided) {
+      for (let k = 0; k < width; k++) {
+        fullRe[k] = re[f][k] * invScale;
+        fullIm[k] = im[f][k] * invScale;
+      }
+      for (let k = width; k < nfft; k++) {
+        fullRe[k] = fullRe[nfft - k];
+        fullIm[k] = -fullIm[nfft - k];
+      }
+    } else {
+      for (let k = 0; k < nfft; k++) {
+        fullRe[k] = re[f][k] * invScale;
+        fullIm[k] = im[f][k] * invScale;
+      }
+    }
+    const frame = fftExactFloat64(fullRe, fullIm, true).real;
     const start = f * step;
     for (let i = 0; i < nperseg; i++) {
       output[start + i] += frame[i] * win[i];
@@ -547,6 +676,13 @@ export function istft(
 
   for (let i = 0; i < outLength; i++) {
     if (normalizer[i] > 1e-12) output[i] /= normalizer[i];
+  }
+
+  if (opts?.boundary !== undefined && opts.boundary !== null) {
+    const pad = Math.floor(nperseg / 2);
+    if (outLength > 2 * pad) {
+      return output.slice(pad, outLength - pad);
+    }
   }
 
   return output;

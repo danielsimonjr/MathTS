@@ -864,6 +864,14 @@
       "names": ["ParseOptions"],
       "filesGlob": ["core/src/types/unit/unit-types.ts", "expression/src/parsing/parse.ts"],
       "reason": "Two native option bags share the spelling and must stay split. core/src/types/unit/unit-types.ts is Unit.parse ({ allowNoUnits?, affine? }) and stays on @danielsimonjr/mathts-core/internal. expression/src/parsing/parse.ts is { nodes?: Record<string, NodeConstructor> }, which is the mathjs 15.3.0 public ParseOptions (types/index.d.ts types that field as MathNode instances; the parser stores constructors). Compat publishes the expression bag. Merging them would type Unit.parse options as node constructors."
+    },
+    {
+      "names": ["fft2", "ifft2"],
+      "filesGlob": [
+        "functions/src/signal/fft-helpers.ts",
+        "functions/src/signal/transforms/fft.ts"
+      ],
+      "reason": "#1695: functions/src/signal/transforms/fft.ts is the legacy internal power-of-2 ComplexNumber[][] toolkit kept only for conv.ts and its direct test (functions/tests/signal/transforms/fft.test.ts). functions/src/signal/fft-helpers.ts exports the public exact-length NumPy/SciPy fft2/ifft2 ({ re, im } with s/axes/norm) built on fftExactFloat64."
     }
   ]
 }

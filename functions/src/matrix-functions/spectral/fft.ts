@@ -5,6 +5,7 @@ import {
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';
+import { runBoxedFft1D, type Fft1DOptions, type FftNorm } from '../../signal/fft-axis-core.js';
 import { complexToSplit } from './complex-to-interleaved.js';
 
 // Below this length the recursive path runs, so short inputs keep the values they had before
@@ -152,8 +153,9 @@ function buildFft(
     log2,
     complex,
   }: Dependencies,
-  extended: boolean
+  boxedFft1D?: typeof runBoxedFft1D
 ) {
+  const extended = boxedFft1D !== undefined;
   /**
    * Final shaping of a spectrum.
    *
@@ -244,7 +246,7 @@ function buildFft(
       const data = matrix.valueOf();
       return matrix.create(finish(data, _ndFft(data), size) as unknown[], matrix._datatype);
     },
-    ...(extended && {
+    ...(boxedFft1D !== undefined && {
       Float64Array: function (arr: Float64Array): unknown[] {
         const n = arr.length;
         if (n === 0) return [];
@@ -255,8 +257,41 @@ function buildFft(
         const out = fftExactFloat64(arr, undefined, false);
         return boxSpectrum(out.real, out.imag, complex);
       },
+      'Array | Matrix | Float64Array, number | Object': function (
+        arr: ComplexArrayND | Matrix | Float64Array,
+        nOrOpts: number | Fft1DOptions
+      ): unknown {
+        const out = boxedFft1D('fft', arr, false, complex, nOrOpts);
+        return isMatrixInput(arr) ? arr.create(out) : out;
+      },
+      'Array | Matrix | Float64Array, number, number | Object': function (
+        arr: ComplexArrayND | Matrix | Float64Array,
+        n: number,
+        axisOrOpts: number | Fft1DOptions
+      ): unknown {
+        const out = boxedFft1D('fft', arr, false, complex, n, axisOrOpts);
+        return isMatrixInput(arr) ? arr.create(out) : out;
+      },
+      'Array | Matrix | Float64Array, number, number, string': function (
+        arr: ComplexArrayND | Matrix | Float64Array,
+        n: number,
+        axis: number,
+        norm: FftNorm
+      ): unknown {
+        const out = boxedFft1D('fft', arr, false, complex, n, axis, norm);
+        return isMatrixInput(arr) ? arr.create(out) : out;
+      },
     }),
   });
+
+  function isMatrixInput(value: unknown): value is Matrix {
+    return (
+      typeof value === 'object' &&
+      value !== null &&
+      typeof (value as { create?: unknown }).create === 'function' &&
+      typeof (value as { size?: unknown }).size === 'function'
+    );
+  }
 
   /**
    * Perform an N-dimensional Fourier transform
@@ -430,12 +465,12 @@ function buildFft(
 }
 
 export const createFft = /* #__PURE__ */ factory(name, dependencies, (deps: Dependencies) =>
-  buildFft(deps, true)
+  buildFft(deps, runBoxedFft1D)
 );
 
 export const createSelectedFft = /* #__PURE__ */ factory(
   name,
   dependencies.filter((dependency) => dependency !== 'complex'),
   (deps: Omit<Dependencies, 'complex'>) =>
-    buildFft({ ...deps, complex: (re, im) => new Complex(re, im) }, false)
+    buildFft({ ...deps, complex: (re, im) => new Complex(re, im) }, undefined)
 );
