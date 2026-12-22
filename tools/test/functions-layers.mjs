@@ -50,6 +50,7 @@ const DOMAINS = [
   'finance',
   'geometry',
   'graph',
+  'image',
   'ml',
   'numbertheory',
   'numeric',

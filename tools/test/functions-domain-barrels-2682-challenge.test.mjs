@@ -10,8 +10,11 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const factoriesDir = resolve(root, 'functions/src/factories');
 const domains = [
+  'control',
+  'finance',
   'geometry',
   'graph',
+  'image',
   'ml',
   'numbertheory',
   'numeric',

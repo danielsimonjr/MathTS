@@ -315,7 +315,7 @@ const DOMAIN_SUPPLEMENT = {
     'quaternionToRotationMatrix',
     'slerp',
   ],
-  'Graph Theory': ['betweennessCentrality', 'eigenvectorCentrality', 'pageRank'],
+  'Graph Theory': ['betweennessCentrality', 'eigenvectorCentrality', 'nearest', 'pageRank'],
   'Computer Algebra System (CAS)': [
     'Algebraics',
     'AssumptionBounds',
