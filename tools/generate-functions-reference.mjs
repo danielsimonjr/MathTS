@@ -417,6 +417,7 @@ const DOMAIN_SUPPLEMENT = {
   'Combinatorics & Number Theory': ['gcd'],
   Algebra: ['expand', 'factor', 'reduce', 'simplify', 'variables'],
   'Complex Number Utilities': ['conj', 're'],
+  'Finance & Actuarial': ['rate'],
 };
 
 /**

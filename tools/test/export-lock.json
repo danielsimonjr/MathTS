@@ -4584,6 +4584,24 @@
       "AlphaShapeResult": {
         "kind": "type"
       },
+      "Annuity": {
+        "kind": "function"
+      },
+      "AnnuityDue": {
+        "kind": "function"
+      },
+      "AnnuityDueSpec": {
+        "kind": "type"
+      },
+      "AnnuityPayment": {
+        "kind": "type"
+      },
+      "AnnuityPaymentInput": {
+        "kind": "type"
+      },
+      "AnnuitySpec": {
+        "kind": "type"
+      },
       "Anova2Effect": {
         "kind": "type"
       },
@@ -4638,6 +4656,18 @@
       "BiquadCoefficients": {
         "kind": "type"
       },
+      "BondAmbient": {
+        "kind": "type"
+      },
+      "BondMetrics": {
+        "kind": "type"
+      },
+      "BondProperty": {
+        "kind": "type"
+      },
+      "BondSpec": {
+        "kind": "type"
+      },
       "BootstrapCIOptions": {
         "kind": "type"
       },
@@ -4659,11 +4689,26 @@
       "BridgeMatrix": {
         "kind": "type"
       },
+      "BusinessDayOptions": {
+        "kind": "type"
+      },
+      "BusinessDayQ": {
+        "kind": "function"
+      },
       "CAS_BATCH_THRESHOLD": {
         "kind": "number"
       },
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "Cashflow": {
+        "kind": "function"
+      },
+      "CashflowEntry": {
+        "kind": "type"
+      },
+      "CashflowSpec": {
+        "kind": "type"
       },
       "CenteredInterval": {
         "kind": "function"
@@ -4785,10 +4830,40 @@
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "DayCount": {
+        "kind": "function"
+      },
+      "DayCountConvention": {
+        "kind": "type"
+      },
+      "DayCountDayType": {
+        "kind": "type"
+      },
+      "DayCountSpec": {
+        "kind": "type"
+      },
       "DeconvolveResult": {
         "kind": "type"
       },
       "DelaunayResult": {
+        "kind": "type"
+      },
+      "DerivativeGreeks": {
+        "kind": "type"
+      },
+      "DerivativeInstrument": {
+        "kind": "type"
+      },
+      "DerivativeInstrumentObject": {
+        "kind": "type"
+      },
+      "DerivativeMarket": {
+        "kind": "type"
+      },
+      "DerivativeParams": {
+        "kind": "type"
+      },
+      "DerivativeProperty": {
         "kind": "type"
       },
       "DescribeResult": {
@@ -4830,6 +4905,9 @@
       "EVALUATE_SCOPE_OMIT": {
         "kind": "object"
       },
+      "EffectiveInterest": {
+        "kind": "function"
+      },
       "EigenvectorOptions": {
         "kind": "type"
       },
@@ -4870,6 +4948,15 @@
         "kind": "type"
       },
       "FibonacciHeap": {
+        "kind": "function"
+      },
+      "FinanceDateInput": {
+        "kind": "type"
+      },
+      "FinancialBond": {
+        "kind": "function"
+      },
+      "FinancialDerivative": {
         "kind": "function"
       },
       "FindPeaksOptions": {
@@ -5013,6 +5100,9 @@
       "GmresOptions": {
         "kind": "type"
       },
+      "GompertzMakehamParams": {
+        "kind": "type"
+      },
       "GpuChainOptions": {
         "kind": "type"
       },
@@ -5047,6 +5137,9 @@
         "kind": "type"
       },
       "HistogramResult": {
+        "kind": "type"
+      },
+      "HolidayCalendarName": {
         "kind": "type"
       },
       "HotellingResult": {
@@ -5259,6 +5352,30 @@
       "MonteCarloResult": {
         "kind": "type"
       },
+      "MortalityData": {
+        "kind": "function"
+      },
+      "MortalityFunctionProperty": {
+        "kind": "type"
+      },
+      "MortalityGender": {
+        "kind": "type"
+      },
+      "MortalityProperty": {
+        "kind": "type"
+      },
+      "MortalityQuery": {
+        "kind": "type"
+      },
+      "MortalityRecord": {
+        "kind": "type"
+      },
+      "MortalityScalarProperty": {
+        "kind": "type"
+      },
+      "MortalityTableName": {
+        "kind": "type"
+      },
       "MultinomialQMC": {
         "kind": "function"
       },
@@ -5352,6 +5469,15 @@
       "OptimizeResult": {
         "kind": "type"
       },
+      "OptionDirection": {
+        "kind": "type"
+      },
+      "OptionExerciseStyle": {
+        "kind": "type"
+      },
+      "OptionFlavor": {
+        "kind": "type"
+      },
       "OrthOptions": {
         "kind": "type"
       },
@@ -5389,6 +5515,9 @@
         "kind": "function"
       },
       "ParserScopeInstance": {
+        "kind": "type"
+      },
+      "PaymentTiming": {
         "kind": "type"
       },
       "PermutationOptions": {
@@ -5770,6 +5899,18 @@
         "kind": "type"
       },
       "TanhSinhOptions": {
+        "kind": "type"
+      },
+      "TimeValue": {
+        "kind": "function"
+      },
+      "TimeValueInstrument": {
+        "kind": "type"
+      },
+      "TimeValueRate": {
+        "kind": "type"
+      },
+      "TimeValueTimeInput": {
         "kind": "type"
       },
       "TransferFunction": {
@@ -6279,6 +6420,9 @@
       "closestPair": {
         "kind": "function"
       },
+      "cnper": {
+        "kind": "function"
+      },
       "cochranQ": {
         "kind": "function"
       },
@@ -6460,6 +6604,9 @@
         "kind": "function"
       },
       "cov": {
+        "kind": "function"
+      },
+      "crate": {
         "kind": "function"
       },
       "createAbs": {
@@ -6711,10 +6858,16 @@
       "cubicSpline": {
         "kind": "function"
       },
+      "cumint": {
+        "kind": "function"
+      },
       "cummax": {
         "kind": "function"
       },
       "cummin": {
+        "kind": "function"
+      },
+      "cumprn": {
         "kind": "function"
       },
       "cumprod": {
@@ -6934,6 +7087,9 @@
         "kind": "function"
       },
       "ecdf": {
+        "kind": "function"
+      },
+      "eff": {
         "kind": "function"
       },
       "efimovFactor": {
@@ -7297,6 +7453,15 @@
         "kind": "function"
       },
       "fuseUnaryChainReduceAsync": {
+        "kind": "function"
+      },
+      "fv": {
+        "kind": "function"
+      },
+      "fvadj": {
+        "kind": "function"
+      },
+      "fvc": {
         "kind": "function"
       },
       "gTest": {
@@ -7707,10 +7872,16 @@
       "invmod": {
         "kind": "function"
       },
+      "ipmt": {
+        "kind": "function"
+      },
       "iqr": {
         "kind": "function"
       },
       "irfft": {
+        "kind": "function"
+      },
+      "irr": {
         "kind": "function"
       },
       "isAccessorNode": {
@@ -8424,6 +8595,9 @@
       "minres": {
         "kind": "function"
       },
+      "mirr": {
+        "kind": "function"
+      },
       "mod": {
         "kind": "function"
       },
@@ -8562,6 +8736,9 @@
       "nodeToScalar": {
         "kind": "function"
       },
+      "nom": {
+        "kind": "function"
+      },
       "noncentralChi2CDF": {
         "kind": "function"
       },
@@ -8599,6 +8776,12 @@
         "kind": "function"
       },
       "not": {
+        "kind": "function"
+      },
+      "nper": {
+        "kind": "function"
+      },
+      "npv": {
         "kind": "function"
       },
       "nthRoot": {
@@ -8868,6 +9051,9 @@
       "pmean": {
         "kind": "function"
       },
+      "pmt": {
+        "kind": "function"
+      },
       "pointInPolygon": {
         "kind": "function"
       },
@@ -8943,6 +9129,9 @@
       "powerfit": {
         "kind": "function"
       },
+      "ppmt": {
+        "kind": "function"
+      },
       "precision": {
         "kind": "function"
       },
@@ -8992,6 +9181,9 @@
         "kind": "object"
       },
       "ptp": {
+        "kind": "function"
+      },
+      "pv": {
         "kind": "function"
       },
       "qr": {
@@ -9097,6 +9289,9 @@
         "kind": "function"
       },
       "rankdata": {
+        "kind": "function"
+      },
+      "rate": {
         "kind": "function"
       },
       "rationalNullspace": {
