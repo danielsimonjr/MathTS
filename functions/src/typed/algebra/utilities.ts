@@ -287,7 +287,7 @@ export function fullSimplify(expr: string, options?: CasSimplifyOptions): string
   if (typeof expr !== 'string') {
     throw new TypeError(`fullSimplify expects a string expression, got ${typeof expr}`);
   }
-  const simplified = simplifyExprAst(expr, options);
+  const simplified = simplifyExprAst(expr, options, options?.assumptions === undefined);
   return simplified === expr.trim() ? reduce(expr) : simplified;
 }
 

@@ -514,6 +514,7 @@ interface SimplifyCtx {
   assumptions?: AssumptionInput;
   excluded: readonly ExcludedFormPattern[];
   conditions: Set<string>;
+  assumeRealInverses?: boolean;
 }
 
 /** Apply Pythagorean and hyperbolic identities across an additive term list. */
@@ -850,13 +851,13 @@ function simplifyNode(node: Expr, ctx: SimplifyCtx): Expr {
           if (isOneExpr(arg)) return numExpr(0);
           if (arg.kind === 'sym' && arg.name === 'e') return numExpr(1);
           if (arg.kind === 'call' && arg.fn === 'exp' && arg.args.length === 1) {
-            if (inferIsReal(arg.args[0], ctx.assumptions)) {
+            if (ctx.assumeRealInverses || inferIsReal(arg.args[0], ctx.assumptions)) {
               ctx.conditions.add(`${renderExpr(arg.args[0])} in Reals`);
               return arg.args[0];
             }
           }
           if (arg.kind === 'pow' && arg.base.kind === 'sym' && arg.base.name === 'e') {
-            if (inferIsReal(arg.exp, ctx.assumptions)) {
+            if (ctx.assumeRealInverses || inferIsReal(arg.exp, ctx.assumptions)) {
               ctx.conditions.add(`${renderExpr(arg.exp)} in Reals`);
               return arg.exp;
             }
@@ -1333,8 +1334,17 @@ function simplifyAstFixedPoint(expr: string, ctx: SimplifyCtx, deadlineMs: numbe
  * identities, exp/log/sqrt inverses, assumption-aware simplifications, and
  * honours `ComplexityFunction`, `ExcludedForms`, `TransformationFunctions`,
  * `TimeConstraint`, and `GenerateConditions`.
+ *
+ * @param expr - Expression string to simplify.
+ * @param options - Optional simplification options (assumptions, complexityFunction, etc.).
+ * @param assumeRealInverses - When `true`, collapse `log(exp(u))` and `log(e^u)` to `u` even without explicit real assumptions.
+ * @returns Simplified expression string.
  */
-export function simplifyExprAst(expr: string, options?: CasSimplifyOptions): string {
+export function simplifyExprAst(
+  expr: string,
+  options?: CasSimplifyOptions,
+  assumeRealInverses = false
+): string {
   if (typeof expr !== 'string') {
     throw new TypeError(`Expected a string expression, got ${typeof expr}`);
   }
@@ -1350,6 +1360,7 @@ export function simplifyExprAst(expr: string, options?: CasSimplifyOptions): str
     assumptions: options?.assumptions,
     excluded,
     conditions: new Set(),
+    assumeRealInverses,
   };
 
   // Resolve transformation pipeline
@@ -2322,6 +2333,23 @@ export function functionExpandAst(expr: string): string {
         case 'sinc':
           return divExpr(callExpr('sin', [a]), a);
         case 'gamma': {
+          const n = extractInteger(a);
+          if (n !== null && n >= 1 && n <= 21) {
+            let acc = 1;
+            for (let k = 2; k <= n - 1; k++) acc *= k;
+            return numExpr(acc);
+          }
+          const r = extractExactRat(a);
+          if (r !== null && r.den === 2n) {
+            if (r.num === 1n) return callExpr('sqrt', [symExpr('pi')]);
+            if (r.num === 3n) return divExpr(callExpr('sqrt', [symExpr('pi')]), numExpr(2));
+            if (r.num === 5n) {
+              return divExpr(mulExpr([numExpr(3), callExpr('sqrt', [symExpr('pi')])]), numExpr(4));
+            }
+            if (r.num === -1n) {
+              return negateClean(mulExpr([numExpr(2), callExpr('sqrt', [symExpr('pi')])]));
+            }
+          }
           // gamma(x + 1) -> x*gamma(x)
           if (a.kind === 'add' && a.terms.length === 2) {
             if (isOneExpr(a.terms[1]))
@@ -2331,6 +2359,18 @@ export function functionExpandAst(expr: string): string {
           }
           return node;
         }
+        case 'factorial': {
+          const n = extractInteger(a);
+          if (n !== null && n >= 0 && n <= 20) {
+            let acc = 1;
+            for (let k = 2; k <= n; k++) acc *= k;
+            return numExpr(acc);
+          }
+          return node;
+        }
+        case 'erf':
+        case 'erfi':
+          return a.kind === 'neg' ? negateClean(callExpr(node.fn, [a.arg])) : node;
         default:
           return node;
       }
