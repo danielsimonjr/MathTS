@@ -12,6 +12,7 @@ import {
   type RepeatedEigenvalue,
 } from './eig-multiplicity.js';
 import { decompositionInputToNestedArray, type DecompositionMatrixInput } from '../as-packed.js';
+import { lu, luSolve } from '../triangular/lu.js';
 import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 export type { RepeatedEigenvalue };
@@ -30,23 +31,25 @@ export interface EigResult {
   /** Eigenvalues (may be complex for non-symmetric matrices) */
   values: Array<{ re: number; im: number }>;
   /**
-   * Eigenvectors as rows (`vectors[k]` is the eigenvector of `values[k]`). For a real
-   * eigenvalue this is the full (real) eigenvector, unit-normalised. For a
-   * complex-conjugate eigenvalue pair this holds the REAL PART of the
-   * corresponding complex eigenvector — see {@link vectorsIm} for the
-   * imaginary part.
+   * Eigenvectors as rows by default (`vectors[k]` is the eigenvector of `values[k]`),
+   * or as columns when `vectorLayout: 'columns'` is requested. For a complex-conjugate
+   * eigenvalue pair this holds the REAL PART — see {@link vectorsIm} for the imaginary part.
    */
   vectors: number[][];
   /**
-   * Imaginary parts of the eigenvector rows (same shape as {@link vectors}).
-   * All-zero for real eigenvalues. For a complex-conjugate eigenvalue pair at
-   * indices `j`/`j+1`, the full complex eigenvectors are
-   * `vectors[j] + i*vectorsIm[j]` (for `values[j]`) and
-   * `vectors[j+1] - i*vectorsIm[j] === vectors[j+1] + i*vectorsIm[j+1]` (for
-   * the conjugate `values[j+1]`), each unit-normalised by the complex 2-norm
-   * `sqrt(sum(re_i^2 + im_i^2))`.
+   * Imaginary parts of the eigenvector rows (or columns when `vectorLayout: 'columns'`).
+   * All-zero for real eigenvalues.
    */
   vectorsIm: number[][];
+  /**
+   * Left eigenvectors `y` satisfying `yᴴ A = λ yᴴ` (real part), present only when
+   * `options.left === true`. Follows the same `vectorLayout` as {@link vectors}.
+   */
+  leftVectors?: number[][];
+  /**
+   * Imaginary parts of the left eigenvectors, present only when `options.left === true`.
+   */
+  leftVectorsIm?: number[][];
   /**
    * Whether the matrix is symmetric up to the rounding of its entries: every
    * `|a_ij - a_ji|` is at most `8 * n * eps * ||A||_F`. The test is relative, so it does
@@ -63,8 +66,16 @@ export interface EigOptions {
   maxIterations?: number;
   /** Convergence tolerance */
   tolerance?: number;
-  /** Whether to compute eigenvectors */
+  /** Whether to compute right eigenvectors (default `true`). */
   computeVectors?: boolean;
+  /** Alias for `computeVectors` (SciPy `right=True/False`). */
+  right?: boolean;
+  /** When `true`, also compute left eigenvectors `yᴴ A = λ yᴴ` (SciPy `left=True`). */
+  left?: boolean;
+  /** Optional right-hand matrix `B` for the generalized problem `A v = λ B v` (SciPy `b=B`). */
+  b?: DecompositionMatrixInput;
+  /** Layout for eigenvector matrices: `'rows'` (default, backward-compatible) or `'columns'` (NumPy/SciPy). */
+  vectorLayout?: 'rows' | 'columns';
 }
 
 // =============================================================================
@@ -827,12 +838,61 @@ function refineSymmetricEigenvaluesRayleigh(A: number[][], result: EigResult): v
   }
 }
 
+/** Transpose a square n×n nested array. */
+function transposeSquare(M: readonly (readonly number[])[]): number[][] {
+  const n = M.length;
+  const out: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) out[j][i] = M[i][j];
+  }
+  return out;
+}
+
+/**
+ * Compute left eigenvectors `y` satisfying `yᴴ M = λ yᴴ` (matching `targetValues` order).
+ * Since `yᴴ M = λ yᴴ` iff `Mᵀ conj(y) = λ conj(y)` iff `Mᵀ y = conj(λ) y`,
+ * we compute right eigenvectors of `Mᵀ` and match each eigenvalue `targetValues[i]`
+ * to `conj(eig(Mᵀ).values[j])` (equivalently taking `conj(v)` of the `λ`-eigenvector of `Mᵀ`).
+ */
+function computeLeftEigenvectors(
+  M: number[][],
+  targetValues: ReadonlyArray<{ re: number; im: number }>,
+  maxIterations: number
+): { leftVectors: number[][]; leftVectorsIm: number[][] } {
+  const n = M.length;
+  const Mt = transposeSquare(M);
+  const symT = isRoundingSymmetric(Mt);
+  const resT = eigGeneral(Mt, true, symT, maxIterations);
+  const used = new Array<boolean>(n).fill(false);
+  const leftVectors: number[][] = new Array(n);
+  const leftVectorsIm: number[][] = new Array(n);
+
+  for (let i = 0; i < n; i++) {
+    const tv = targetValues[i];
+    // Match `resT.values[j] ≈ tv`, then conjugate `v` so `conj(v)^H M = v^T M = tv v^T = tv conj(v)^H`.
+    let bestJ = -1;
+    let bestDist = Infinity;
+    for (let j = 0; j < n; j++) {
+      if (used[j]) continue;
+      const d = Math.hypot(resT.values[j].re - tv.re, resT.values[j].im - tv.im);
+      if (d < bestDist) {
+        bestDist = d;
+        bestJ = j;
+      }
+    }
+    used[bestJ] = true;
+    leftVectors[i] = resT.vectors[bestJ].slice();
+    leftVectorsIm[i] = resT.vectorsIm[bestJ].map((v) => (v === 0 ? 0 : -v));
+  }
+  return { leftVectors, leftVectorsIm };
+}
+
 /**
  * Compute eigenvalues and eigenvectors of a square matrix
  * Uses QR algorithm with implicit shifts
  *
  * @param matrix - Square `DenseMatrix`, nested `number[][]`, square `Float64Array`, or `{ data, rows, cols }`.
- * @param options - Computation options
+ * @param options - Computation options (`computeVectors`, `right`, `left`, `b`, `vectorLayout`, `maxIterations`, `tolerance`).
  * @returns Eigenvalues and eigenvectors
  * @throws {TypeError} if `matrix` is not one of the accepted shapes, or a non-square `Float64Array`.
  * @throws {RangeError} if an entry is `NaN` or infinite.
@@ -840,7 +900,14 @@ function refineSymmetricEigenvaluesRayleigh(A: number[][], result: EigResult): v
 export function eig(matrix: DecompositionMatrixInput, options: EigOptions = {}): EigResult {
   // maxIterations bounds the QR iterations for one eigenvalue; tolerance is
   // accepted for API compatibility (hqr2 uses machine epsilon).
-  const { computeVectors = true } = options;
+  const computeRight = options.right ?? options.computeVectors ?? true;
+  const computeLeft = options.left === true;
+  const vectorLayout = options.vectorLayout ?? 'rows';
+  if (vectorLayout !== 'rows' && vectorLayout !== 'columns') {
+    throw new TypeError(
+      `eig: vectorLayout must be 'rows' or 'columns' (got "${String(vectorLayout)}")`
+    );
+  }
   const maxIterations =
     options.maxIterations === undefined ? MAX_QR_ITERATIONS : options.maxIterations;
   if (!(maxIterations === Infinity || Number.isInteger(maxIterations)) || maxIterations < 1) {
@@ -851,7 +918,18 @@ export function eig(matrix: DecompositionMatrixInput, options: EigOptions = {}):
 
   const n = A.length;
   if (n === 0) {
-    return { values: [], vectors: [], vectorsIm: [], isSymmetric: true, repeatedEigenvalues: [] };
+    const emptyRes: EigResult = {
+      values: [],
+      vectors: [],
+      vectorsIm: [],
+      isSymmetric: true,
+      repeatedEigenvalues: [],
+    };
+    if (computeLeft) {
+      emptyRes.leftVectors = [];
+      emptyRes.leftVectorsIm = [];
+    }
+    return emptyRes;
   }
 
   // Check dimensions
@@ -864,35 +942,88 @@ export function eig(matrix: DecompositionMatrixInput, options: EigOptions = {}):
     }
   }
 
-  const symmetric = isRoundingSymmetric(A);
+  // Generalized eigenvalue problem A v = λ B v when `options.b` is provided
+  let workA = A;
+  let bFac: ReturnType<typeof lu> | null = null;
+  if (options.b !== undefined) {
+    const B = decompositionInputToNestedArray(options.b);
+    if (B.length !== n) {
+      throw new RangeError(
+        `eig: B must have the same dimensions as A (${n}×${n}, got ${B.length})`
+      );
+    }
+    for (let i = 0; i < n; i++) {
+      if (B[i].length !== n) {
+        throw notSquareError('eig: B must be square');
+      }
+      for (let j = 0; j < n; j++) {
+        if (!Number.isFinite(B[i][j])) throw new RangeError('eig: B has a non-finite entry');
+      }
+    }
+    bFac = lu(B);
+    // Compute M = B⁻¹ A column by column
+    workA = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+    const colVec = new Float64Array(n);
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) colVec[i] = A[i][j];
+      const sol = luSolve(bFac, colVec);
+      for (let i = 0; i < n; i++) workA[i][j] = sol[i];
+    }
+  }
+
+  const symmetric = isRoundingSymmetric(workA);
 
   // Special cases
   if (n === 1) {
-    return {
-      values: [{ re: A[0][0], im: 0 }],
+    const res1: EigResult = {
+      values: [{ re: workA[0][0], im: 0 }],
       vectors: [[1]],
       vectorsIm: [[0]],
       isSymmetric: symmetric,
       repeatedEigenvalues: [],
     };
+    if (computeLeft) {
+      res1.leftVectors = [[1]];
+      res1.leftVectorsIm = [[0]];
+    }
+    return res1;
   }
 
-  // Route ALL matrices (symmetric and non-symmetric) through the robust JAMA
-  // orthes/hqr2 solver (Hessenberg reduction + Francis double-shift QR). The
-  // former symmetric-only Givens/Wilkinson path produced GROSSLY WRONG
-  // eigenvalues for symmetric matrices with structural off-diagonal zeros — e.g.
-  // the tridiagonal [[2,-1,0],[-1,2,-1],[0,-1,2]] gave [19.05, 2, 0.94]
-  // (sum 22 ≠ trace 6) instead of [0.586, 2, 3.414]. hqr2 is correct for
-  // symmetric input too (verified vs numpy), so the buggy fast path is removed.
-  // Rayleigh refinement needs eigenvectors. Only pay that cost when the matrix
-  // already spans many orders of magnitude (the 1e15 / small-eigenvalue case).
-  const needRayleigh = symmetric && matrixHasHugeDynamicRange(A);
-  const result = eigGeneral(A, computeVectors || needRayleigh, symmetric, maxIterations);
-  if (needRayleigh) refineSymmetricEigenvaluesRayleigh(A, result);
-  if (!computeVectors && needRayleigh) {
+  const needRayleigh = symmetric && matrixHasHugeDynamicRange(workA);
+  const result = eigGeneral(workA, computeRight || needRayleigh, symmetric, maxIterations);
+  if (needRayleigh) refineSymmetricEigenvaluesRayleigh(workA, result);
+  if (!computeRight && needRayleigh) {
     result.vectors = eye(n);
     result.vectorsIm = Array.from({ length: n }, () => new Array<number>(n).fill(0));
   }
+
+  if (computeLeft) {
+    const left = computeLeftEigenvectors(workA, result.values, maxIterations);
+    // For generalized problem A v = λ B v, `zᴴ (B⁻¹ A) = λ zᴴ` means `(B⁻ᴴ z)ᴴ A = λ (B⁻ᴴ z)ᴴ B`
+    if (bFac !== null && options.b !== undefined) {
+      const Bt = transposeSquare(decompositionInputToNestedArray(options.b));
+      const btFac = lu(Bt);
+      for (let i = 0; i < n; i++) {
+        const yRe = luSolve(btFac, left.leftVectors[i]);
+        const yIm = luSolve(btFac, left.leftVectorsIm[i]);
+        let nrm2 = 0;
+        for (let k = 0; k < n; k++) nrm2 += yRe[k] * yRe[k] + yIm[k] * yIm[k];
+        const invNrm = nrm2 > 0 ? 1 / Math.sqrt(nrm2) : 1;
+        left.leftVectors[i] = yRe.map((v) => v * invNrm);
+        left.leftVectorsIm[i] = yIm.map((v) => v * invNrm);
+      }
+    }
+    result.leftVectors =
+      vectorLayout === 'columns' ? transposeSquare(left.leftVectors) : left.leftVectors;
+    result.leftVectorsIm =
+      vectorLayout === 'columns' ? transposeSquare(left.leftVectorsIm) : left.leftVectorsIm;
+  }
+
+  if (vectorLayout === 'columns') {
+    result.vectors = transposeSquare(result.vectors);
+    result.vectorsIm = transposeSquare(result.vectorsIm);
+  }
+
   return result;
 }
 
@@ -911,13 +1042,14 @@ function matrixHasHugeDynamicRange(A: number[][]): boolean {
 }
 
 /**
- * Compute only eigenvalues (faster, no eigenvector computation)
+ * Compute only eigenvalues (faster, no eigenvector computation).
+ * Supports generalized eigenvalues when `options.b` is supplied.
  */
 export function eigvals(
   matrix: DecompositionMatrixInput,
-  options?: Omit<EigOptions, 'computeVectors'>
+  options?: Omit<EigOptions, 'computeVectors' | 'left' | 'right' | 'vectorLayout'>
 ): Array<{ re: number; im: number }> {
-  return eig(matrix, { ...options, computeVectors: false }).values;
+  return eig(matrix, { ...options, computeVectors: false, right: false, left: false }).values;
 }
 
 /**

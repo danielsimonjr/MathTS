@@ -1,4 +1,4 @@
-import { arraySize } from '@danielsimonjr/mathts-core/internal';
+import { arraySize, DimensionError } from '@danielsimonjr/mathts-core/internal';
 import {
   cond as matrixCond,
   norm2 as matrixNorm2,
@@ -6,13 +6,22 @@ import {
   lowRankApprox as matrixLowRankApprox,
   singularValues as matrixSingularValues,
   matrixPinv,
+  type CondNorm,
   type PinvOptions,
   DenseMatrix,
   SparseMatrix,
   isDenseMatrix,
   isSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
-import { mathTyped, BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
+import {
+  mathTyped,
+  BigNumber,
+  Complex,
+  Fraction,
+  Unit,
+  isUnit,
+  norm2 as coreNorm2,
+} from '@danielsimonjr/mathts-core';
 import {
   collectionSize,
   isNumberMatrix,
@@ -172,28 +181,107 @@ function genericPinv(A: unknown[][]): unknown {
   return factoryPinv(A);
 }
 
+/** Normalize a native DenseMatrix or boxed matrix to an input accepted by matrix kernels. */
+function asCondOrNormInput(A: unknown): DenseMatrix | number[][] {
+  return isDenseMatrix(A) ? A : (A as { toArray(): number[][] }).toArray();
+}
+
 /**
- * Compute the condition number of a matrix (ratio σ_max / σ_min via SVD).
+ * Compute the condition number of a matrix in the specified norm (default: 2-norm `σ_max / σ_min`).
  *
- * Returns `Infinity` for singular or rank-deficient matrices.
+ * Supports `p` values `2` (default), `1`, `-1`, `-2`, `Infinity` / `'inf'`, `-Infinity` / `'-inf'`,
+ * and `'fro'`, or an options object `{ p }`. Returns `Infinity` for singular or rank-deficient
+ * matrices.
  *
  * @example
- * cond([[1,0],[0,2]])  // => 2
- * cond([[1,2],[2,4]])  // => Infinity
+ * cond([[1,0],[0,2]])       // => 2
+ * cond([[1,0],[0,2]], 1)    // => 2
+ * cond([[1,2],[2,4]])       // => Infinity
  */
 export const cond = mathTyped('cond', {
   Array: (A: number[][]) => matrixCond(A),
+  'Array, number | string': (A: number[][], p: CondNorm) => matrixCond(A, p),
+  'Array, Object': (A: number[][], opts: { p?: CondNorm }) => matrixCond(A, opts),
+  DenseMatrix: (A: DenseMatrix) => matrixCond(asCondOrNormInput(A)),
+  'DenseMatrix, number | string': (A: DenseMatrix, p: CondNorm) =>
+    matrixCond(asCondOrNormInput(A), p),
+  'DenseMatrix, Object': (A: DenseMatrix, opts: { p?: CondNorm }) =>
+    matrixCond(asCondOrNormInput(A), opts),
 });
 
 /**
- * Compute the spectral norm (2-norm) of a matrix — the largest singular value.
+ * Compute the 2-norm of a matrix (largest singular value / spectral norm), vector (Euclidean
+ * 2-norm), or scalar, preserving {@link Unit} dimensions on Unit vectors and matrices.
  *
  * @example
  * norm2([[3,0],[0,2]])  // => 3
+ * norm2([3, 4])         // => 5
  */
 export const norm2 = mathTyped('norm2', {
-  Array: (A: number[][]) => matrixNorm2(A),
+  Unit: (x: Unit) => {
+    if (x.value === null || x.value === undefined) {
+      throw new TypeError('norm2: cannot compute norm of a valueless unit');
+    }
+    return x.abs();
+  },
+  DenseMatrix: (A: DenseMatrix) => matrixNorm2(asCondOrNormInput(A)),
+  Array: (A: unknown[]) => norm2Array(A),
 });
+
+/** Narrowing guard for core Unit instances. */
+function isUnitObj(v: unknown): v is Unit {
+  return isUnit(v);
+}
+
+/** Compute the 2-norm of a 1-D or 2-D Array, supporting plain numbers and compatible Units. */
+function norm2Array(A: unknown[]): number | Unit {
+  if (A.length === 0) return 0;
+  const is2D = Array.isArray(A[0]);
+  let baseUnit: Unit | null = null;
+  let sawNumber = false;
+
+  const extractLeaf = (el: unknown): number => {
+    if (isUnitObj(el)) {
+      if (sawNumber) throw new TypeError('norm2: cannot mix Unit and non-Unit entries');
+      if (el.value === null || el.value === undefined) {
+        throw new TypeError('norm2: cannot compute norm of a valueless unit');
+      }
+      if (baseUnit === null) {
+        const copy = el.clone();
+        copy.value = null;
+        copy.clearExactSI();
+        baseUnit = copy;
+      } else if (!el.equalBase(baseUnit)) {
+        throw new DimensionError(
+          `norm2: incompatible units (${el.formatUnits()} vs ${baseUnit.formatUnits()})`
+        );
+      }
+      return Number(el.toNumeric(baseUnit));
+    }
+    if (typeof el === 'number') {
+      if (baseUnit !== null) throw new TypeError('norm2: cannot mix Unit and non-Unit entries');
+      sawNumber = true;
+      return el;
+    }
+    throw new TypeError('norm2: entries must be numbers or compatible Units');
+  };
+
+  let mag: number;
+  if (is2D) {
+    const rows = (A as unknown[][]).map((row) => {
+      if (!Array.isArray(row)) throw new TypeError('norm2: ragged matrix rows are not supported');
+      return row.map(extractLeaf);
+    });
+    mag = matrixNorm2(rows);
+  } else {
+    mag = coreNorm2(A.map(extractLeaf));
+  }
+
+  if (baseUnit === null || !Number.isFinite(mag)) return mag;
+  const wrapped = new Unit(mag, baseUnit);
+  if (wrapped.hasBase('NONE')) return Number(wrapped.value);
+  return wrapped;
+}
 
 /**
  * Compute the Frobenius norm of a matrix — `sqrt(sum(A_ij²))`.

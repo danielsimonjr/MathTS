@@ -28,6 +28,8 @@ import {
   type DecompositionMatrixInput,
   type DecompositionSource,
 } from '../as-packed.js';
+import { lu, luSolve } from '../triangular/lu.js';
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 /**
  * Result of SVD decomposition
@@ -42,6 +44,11 @@ export interface SVDResult {
   /** Rank estimate */
   rank: number;
 }
+
+/**
+ * Norm order accepted by {@link cond}.
+ */
+export type CondNorm = 1 | 2 | -1 | -2 | number | 'fro' | 'inf' | '-inf';
 
 /**
  * Options for SVD computation
@@ -59,9 +66,25 @@ export interface SVDOptions {
    * accepted but ignored — B-4).
    */
   fullMatrices?: boolean;
+  /** Snake-case alias for {@link fullMatrices} (NumPy/SciPy `full_matrices`). */
+  full_matrices?: boolean;
+  /** When `false`, compute and return only the singular values array `S` (default `true`). */
+  computeUv?: boolean;
+  /** Snake-case alias for {@link computeUv} (NumPy/SciPy `compute_uv`). */
+  compute_uv?: boolean;
   /** Threshold for rank determination */
   rankTolerance?: number;
 }
+
+/**
+ * Return type of {@link svd} conditioned on `computeUv` / `compute_uv`.
+ */
+export type SVDReturn<TOpts> = TOpts extends { computeUv: false } | { compute_uv: false }
+  ? number[]
+  : TOpts extends
+        (SVDOptions & { computeUv?: true; compute_uv?: true }) | 'econ' | 'full' | undefined
+    ? SVDResult
+    : SVDResult | number[];
 
 const DEFAULT_MAX_ITERATIONS = 1000;
 const DEFAULT_TOLERANCE = 1e-12;
@@ -419,8 +442,29 @@ function completeOrthonormalBasis(cols: number[][], m: number): number[][] {
  *   input, all arrays are empty and the rank is 0.
  * @throws Error if a `Float64Array` length is not a perfect square.
  */
-export function svd(matrix: DecompositionMatrixInput, options: SVDOptions = {}): SVDResult {
-  return svdOfSource(decompositionSource(matrix), options);
+export function svd<const TOpts extends SVDOptions | 'econ' | 'full' | undefined = undefined>(
+  matrix: DecompositionMatrixInput,
+  options?: TOpts
+): SVDReturn<TOpts>;
+export function svd(
+  matrix: DecompositionMatrixInput,
+  options: SVDOptions | 'econ' | 'full' = {}
+): SVDResult | number[] {
+  let resolved: SVDOptions;
+  if (typeof options === 'string') {
+    if (options === 'econ') resolved = { fullMatrices: false };
+    else if (options === 'full') resolved = { fullMatrices: true };
+    else {
+      throw new TypeError(`svd: unknown string option "${options}" (expected 'econ' or 'full')`);
+    }
+  } else {
+    resolved = options;
+  }
+  const computeUv = resolved.computeUv ?? resolved.compute_uv ?? true;
+  if (!computeUv) {
+    return singularValues(matrix, resolved);
+  }
+  return svdOfSource(decompositionSource(matrix), resolved);
 }
 
 /**
@@ -489,9 +533,9 @@ function svdKernel(source: DecompositionSource, options: SVDOptions): SVDResult 
   const {
     maxIterations = DEFAULT_MAX_ITERATIONS,
     tolerance = DEFAULT_TOLERANCE,
-    fullMatrices = false,
     rankTolerance = 1e-10,
   } = options;
+  const fullMatrices = options.fullMatrices ?? options.full_matrices ?? false;
 
   let m = source.rows;
   let n = source.cols;
@@ -758,20 +802,131 @@ function lowRankOfSvd({ U, S, V }: SVDResult, m: number, n: number, r: number): 
   return result;
 }
 
+/** Helper: compute matrix norm for cond(A, p) where p ∈ {1, -1, Infinity, -Infinity, 'fro'}. */
+function condMatrixNorm(
+  rows: readonly (readonly number[])[],
+  p: 1 | -1 | 'inf' | '-inf' | 'fro'
+): number {
+  const m = rows.length;
+  const n = m > 0 ? rows[0].length : 0;
+  if (m === 0 || n === 0) return 0;
+  if (p === 'fro') {
+    let ss = 0;
+    for (let i = 0; i < m; i++) {
+      for (let j = 0; j < n; j++) ss += rows[i][j] * rows[i][j];
+    }
+    return sqrtOfSumSquares(ss, () => rows.flat());
+  }
+  if (p === 1 || p === -1) {
+    let best = p === 1 ? 0 : Infinity;
+    for (let j = 0; j < n; j++) {
+      let s = 0;
+      for (let i = 0; i < m; i++) s += Math.abs(rows[i][j]);
+      if (p === 1 ? s > best : s < best) best = s;
+    }
+    return best;
+  }
+  // 'inf' or '-inf'
+  let best = p === 'inf' ? 0 : Infinity;
+  for (let i = 0; i < m; i++) {
+    let s = 0;
+    for (let j = 0; j < n; j++) s += Math.abs(rows[i][j]);
+    if (p === 'inf' ? s > best : s < best) best = s;
+  }
+  return best;
+}
+
 /**
- * Compute condition number using SVD
+ * Compute condition number of a matrix in the requested norm `p` (default: 2-norm via SVD).
+ *
+ * Supported norms `p` (matching `numpy.linalg.cond` / MATLAB `cond`):
+ * - `undefined` or `2`: spectral condition number `σ_max / σ_min`
+ * - `-2`: reciprocal spectral condition number `σ_min / σ_max`
+ * - `1`: `‖A‖₁ · ‖A⁻¹‖₁` (requires square matrix)
+ * - `-1`: `‖A‖₋₁ · ‖A⁻¹‖₋₁` (requires square matrix)
+ * - `Infinity` or `'inf'`: `‖A‖_∞ · ‖A⁻¹‖_∞` (requires square matrix)
+ * - `-Infinity` or `'-inf'`: `‖A‖₋∞ · ‖A⁻¹‖₋∞` (requires square matrix)
+ * - `'fro'`: `‖A‖_F · ‖A⁻¹‖_F` (requires square matrix)
  */
-export function cond(matrix: DecompositionMatrixInput, options?: SVDOptions): number {
-  // The condition number does not change when A is scaled.
-  return svdScaled(
-    decompositionSource(matrix),
-    (src) => {
-      const S = svdKernel(src, { ...options }).S;
-      const c = S.length === 0 || S[S.length - 1] === 0 ? Infinity : S[0] / S[S.length - 1];
-      return { value: c, S };
-    },
-    (c) => c
-  );
+export function cond(
+  matrix: DecompositionMatrixInput,
+  pOrOptions?: CondNorm | (SVDOptions & { p?: CondNorm })
+): number {
+  const source = decompositionSource(matrix);
+  const isObj = typeof pOrOptions === 'object' && pOrOptions !== null;
+  const svdOpts = isObj ? pOrOptions : undefined;
+  const p = isObj ? (pOrOptions.p ?? 2) : (pOrOptions ?? 2);
+
+  if (p === 2 || p === -2) {
+    // The condition number does not change when A is scaled.
+    return svdScaled(
+      source,
+      (src) => {
+        const S = svdKernel(src, { ...svdOpts }).S;
+        let c: number;
+        if (S.length === 0) {
+          c = Infinity;
+        } else if (p === 2) {
+          c = S[S.length - 1] === 0 ? Infinity : S[0] / S[S.length - 1];
+        } else {
+          c = S[0] === 0 ? 0 : S[S.length - 1] / S[0];
+        }
+        return { value: c, S };
+      },
+      (c) => c
+    );
+  }
+
+  let normKind: 1 | -1 | 'inf' | '-inf' | 'fro';
+  if (p === 1) normKind = 1;
+  else if (p === -1) normKind = -1;
+  else if (p === Infinity || p === 'inf') normKind = 'inf';
+  else if (p === -Infinity || p === '-inf') normKind = '-inf';
+  else if (p === 'fro') normKind = 'fro';
+  else {
+    throw new TypeError(
+      `cond: invalid norm order "${String(p)}" (expected 1, -1, 2, -2, Infinity, -Infinity, or 'fro')`
+    );
+  }
+
+  const m = source.rows;
+  const n = source.cols;
+  if (m !== n) {
+    throw notSquareError(`cond: matrix must be square for p=${String(p)} (got ${m}×${n})`);
+  }
+  if (n === 0) return Infinity;
+  const rows = source.copyRows(false);
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      if (Number.isNaN(rows[i][j])) return NaN;
+      if (!Number.isFinite(rows[i][j])) return Infinity;
+    }
+  }
+
+  const normA = condMatrixNorm(rows, normKind);
+  if (normA === 0) return Infinity;
+
+  let fac;
+  try {
+    fac = lu(rows);
+  } catch {
+    return Infinity;
+  }
+
+  const invRows: number[][] = Array.from({ length: n }, () => new Array<number>(n).fill(0));
+  const e = new Float64Array(n);
+  for (let col = 0; col < n; col++) {
+    e[col] = 1;
+    const sol = luSolve(fac, e);
+    e[col] = 0;
+    for (let row = 0; row < n; row++) {
+      if (!Number.isFinite(sol[row])) return Infinity;
+      invRows[row][col] = sol[row];
+    }
+  }
+
+  const normInv = condMatrixNorm(invRows, normKind);
+  return normA * normInv;
 }
 
 /**

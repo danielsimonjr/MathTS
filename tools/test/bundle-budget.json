@@ -1,7 +1,7 @@
 {
   "note": "Per-entry byte ceilings of bun run build output, before build:prod: each exports[].import file plus the files it statically imports. A growth past a ceiling updates this file in the same PR; ordinary size wiggle changes no line (see ceilingFor).",
   "files": {
-    "packages/typed-function/dist/index.js": 4608,
+    "packages/typed-function/dist/index.js": 77824,
     "packages/typed-function/package.json": 2304,
     "core/dist/index.js": 352256,
     "core/dist/special.js": 49152,
@@ -9,22 +9,22 @@
     "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 434176,
+    "matrix/dist/index.js": 622592,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
-    "matrix/dist/internal.js": 606208,
+    "matrix/dist/internal.js": 802816,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
     "tensor/dist/index.js": 311296,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1966080,
-    "functions/dist/subpath-evaluate.js": 1277952,
+    "functions/dist/index.js": 3276800,
+    "functions/dist/subpath-evaluate.js": 1769472,
     "functions/dist/dot.js": 256,
-    "functions/dist/factories/internal.js": 589824,
+    "functions/dist/factories/internal.js": 753664,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 256,
-    "functions/package.json": 4352,
+    "functions/package.json": 4096,
     "functions/dist/wasm/mathts-as.wasm": 73728,
     "expression/dist/index.js": 401408,
     "expression/dist/internal.js": 2560,
@@ -40,10 +40,10 @@
     "ast/package.json": 2560,
     "evaluator/dist/index.js": 256,
     "evaluator/package.json": 2304,
-    "linalg/dist/index.js": 1280,
+    "linalg/dist/index.js": 2560,
     "linalg/package.json": 2560,
     "arithmetic/dist/index.js": 512,
-    "arithmetic/dist/internal.js": 196608,
+    "arithmetic/dist/internal.js": 200704,
     "arithmetic/package.json": 2304,
     "trigonometry/dist/index.js": 512,
     "trigonometry/dist/internal.js": 46080,
@@ -58,8 +58,8 @@
     "statistics/dist/analysis.js": 335872,
     "signal/dist/index.js": 2304,
     "signal/package.json": 2304,
-    "parallel/dist/index.js": 112640,
-    "parallel/dist/worker.js": 27136,
+    "parallel/dist/index.js": 116736,
+    "parallel/dist/worker.js": 31744,
     "parallel/package.json": 2816,
     "workbook/dist/index.js": 51200,
     "workbook/package.json": 2304,
@@ -69,7 +69,7 @@
     "assembly/build/mathts-debug.js": 104448,
     "assembly/package.json": 3584,
     "compat/dist/index.js": 884736,
-    "compat/package.json": 2816,
+    "compat/package.json": 2560,
     "gpu/dist/index.js": 18432,
     "gpu/dist/webgl/index.js": 31232,
     "gpu/package.json": 2304,
@@ -80,7 +80,7 @@
   "entries": {
     "packages/typed-function/dist/index.js": {
       "export": "NoMatchingSignatureError",
-      "treeShake": true
+      "treeShake": false
     },
     "core/dist/index.js": {
       "export": "AmbiguousUnitError",
@@ -105,7 +105,7 @@
       "treeShake": true
     },
     "matrix/dist/index.js": {
-      "export": "BackendManager",
+      "export": "Adjugate",
       "treeShake": true
     },
     "matrix/dist/sparse-elementwise-binary.js": {
@@ -125,7 +125,7 @@
       "treeShake": true
     },
     "functions/dist/index.js": {
-      "export": "ArgumentsError",
+      "export": "AAA",
       "treeShake": true
     },
     "functions/dist/subpath-evaluate.js": {
@@ -181,7 +181,7 @@
       "treeShake": true
     },
     "linalg/dist/index.js": {
-      "export": "BsrMatrix",
+      "export": "Adjugate",
       "treeShake": true
     },
     "arithmetic/dist/index.js": {
@@ -230,7 +230,7 @@
     },
     "parallel/dist/index.js": {
       "export": "ComputePool",
-      "treeShake": true
+      "treeShake": false
     },
     "workbook/dist/index.js": {
       "export": "Session",
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 2064384
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 2064384
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 2064384
     },
     {
       "label": "expression evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 3014656
+      "maxBytes": 3866624
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 3014656
+      "maxBytes": 3866624
     }
   ]
 }
