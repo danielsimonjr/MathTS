@@ -7,7 +7,7 @@
  * @packageDocumentation
  */
 
-import { worker } from 'workerpool';
+import { worker } from './vendor-workerpool.js';
 import {
   sumChunk,
   prodChunk,

@@ -1,7 +1,7 @@
 {
   "note": "Per-entry byte ceilings of bun run build output, before build:prod: each exports[].import file plus the files it statically imports. A growth past a ceiling updates this file in the same PR; ordinary size wiggle changes no line (see ceilingFor).",
   "files": {
-    "packages/typed-function/dist/index.js": 4608,
+    "packages/typed-function/dist/index.js": 77824,
     "packages/typed-function/package.json": 2304,
     "core/dist/index.js": 352256,
     "core/dist/special.js": 49152,
@@ -24,7 +24,7 @@
     "functions/dist/factories/internal.js": 581632,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 256,
-    "functions/package.json": 4352,
+    "functions/package.json": 4096,
     "functions/dist/wasm/mathts-as.wasm": 77824,
     "expression/dist/index.js": 401408,
     "expression/dist/internal.js": 2560,
@@ -58,8 +58,8 @@
     "statistics/dist/analysis.js": 344064,
     "signal/dist/index.js": 1280,
     "signal/package.json": 2304,
-    "parallel/dist/index.js": 116736,
-    "parallel/dist/worker.js": 30720,
+    "parallel/dist/index.js": 122880,
+    "parallel/dist/worker.js": 35328,
     "parallel/package.json": 2816,
     "workbook/dist/index.js": 51200,
     "workbook/package.json": 2304,
@@ -69,7 +69,7 @@
     "assembly/build/mathts-debug.js": 106496,
     "assembly/package.json": 3584,
     "compat/dist/index.js": 884736,
-    "compat/package.json": 2816,
+    "compat/package.json": 2560,
     "gpu/dist/index.js": 18432,
     "gpu/dist/webgl/index.js": 31232,
     "gpu/package.json": 2304,
@@ -80,7 +80,7 @@
   "entries": {
     "packages/typed-function/dist/index.js": {
       "export": "NoMatchingSignatureError",
-      "treeShake": true
+      "treeShake": false
     },
     "core/dist/index.js": {
       "export": "AmbiguousUnitError",

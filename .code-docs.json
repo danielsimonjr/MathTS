@@ -7,6 +7,10 @@
     {
       "path": "functions/tests/fixtures/dedup-bucketB-slice2/",
       "reason": "Frozen test input: byte copies of the code before the Bucket B slice 2 redirect, which functions/tests/shared/dedup-bucketB-slice2-equivalence.test.ts compares with the current code. A doc edit would change the frozen copies."
+    },
+    {
+      "path": "parallel/vendored-workerpool/",
+      "reason": "Vendored third-party @danielsimonjr/workerpool@10.2.2 runtime (Apache-2.0), kept verbatim for provenance."
     }
   ]
 }

@@ -9,7 +9,7 @@
  * @packageDocumentation
  */
 
-import { pool as createPool } from 'workerpool';
+import { pool as createPool } from './vendor-workerpool.js';
 import {
   Transfer,
   type Pool,
@@ -95,27 +95,6 @@ function exactBuffer<T extends Float64Array | Int32Array>(x: T): ArrayBuffer {
   return exact.buffer as ArrayBuffer;
 }
 
-// Try to import WASM feature detection from workerpool/wasm subpath
-// These may not be available in all environments
-let _canUseWasm: (() => boolean) | undefined;
-let _canUseSharedMemory: (() => boolean) | undefined;
-
-// Dynamically import WASM utilities if available
-try {
-  // Use dynamic import to avoid TypeScript resolution issues
-  const wasmPath = 'workerpool/wasm';
-  import(/* @vite-ignore */ wasmPath)
-    .then((wasmModule) => {
-      _canUseWasm = wasmModule.canUseWasm;
-      _canUseSharedMemory = wasmModule.canUseSharedMemory;
-    })
-    .catch(() => {
-      // WASM module not available, fallbacks will be used
-    });
-} catch {
-  // Import not available
-}
-
 // =============================================================================
 // Synchronous Feature Detection
 // =============================================================================
@@ -125,11 +104,6 @@ try {
  * Can be called before pool initialization for configuration decisions.
  */
 export function canUseWasm(): boolean {
-  // Use workerpool's native sync detection if available
-  if (typeof _canUseWasm === 'function') {
-    return _canUseWasm();
-  }
-  // Fallback: check WebAssembly global
   return typeof WebAssembly !== 'undefined';
 }
 
@@ -138,11 +112,6 @@ export function canUseWasm(): boolean {
  * Required for shared memory workers.
  */
 export function canUseSharedMemory(): boolean {
-  // Use workerpool's native sync detection if available
-  if (typeof _canUseSharedMemory === 'function') {
-    return _canUseSharedMemory();
-  }
-  // Fallback: check SharedArrayBuffer global
   if (typeof SharedArrayBuffer === 'undefined') return false;
   // In browsers without COOP/COEP headers, SharedArrayBuffer exists but
   // instantiation throws. crossOriginIsolated must be true to use it safely.

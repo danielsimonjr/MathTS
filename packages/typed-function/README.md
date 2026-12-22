@@ -2,11 +2,11 @@
 
 Utility helpers around [typed-function](https://github.com/josdejong/typed-function) for MathTS.
 
-## Relationship to the dispatch fork
+## Vendored dispatcher
 
-Runtime polymorphic dispatch in `@danielsimonjr/mathts-core` and `@danielsimonjr/mathts-functions` uses the published npm alias `typed-function` → `npm:@danielsimonjr/typed-function@5.0.0-alpha.4`. No workspace package depends on `@danielsimonjr/mathts-typed-function` by name.
+This package vendors the ESM runtime of `@danielsimonjr/typed-function@5.0.0-alpha.4` (MIT, integrity `sha512-8frL4OQGbB2v9NnKf4Uc92GBQZ9p9F8HbkfJlceiTEkpgJU7DWCC1x4evdxRdsW/tKyJkEqNQX9z3dueUEea1g==`) under `vendor/` and bundles it with zero external runtime dependencies. `@danielsimonjr/mathts-core` depends on `@danielsimonjr/mathts-typed-function` directly for polymorphic dispatch.
 
-This workspace package re-exports `typed` and `create` from that fork and adds MathTS-specific helpers (signature parsing, safe conversions, robust type tests, and shared guards).
+In addition to `typed` and `create`, this package exports MathTS-specific helpers (signature parsing, safe conversions, robust type tests, and shared guards).
 
 ## Install
 

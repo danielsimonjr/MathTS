@@ -1,0 +1,1 @@
+- `parallel`: vendored `@danielsimonjr/workerpool@10.2.2` under `parallel/vendored-workerpool/` (Apache-2.0) and dropped the external `workerpool` npm dependency and `patchedDependencies` patch (DR-10, Refs #1804).
