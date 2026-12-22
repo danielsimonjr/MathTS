@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1429 exports).
+> `@danielsimonjr/mathts-functions` (1440 exports).
 
 ### Functions by category
 
@@ -1065,7 +1065,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (90):
+**Probability Distributions** (94):
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
 `betaDist` (typed)
@@ -1085,6 +1085,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `circvar` (statistics)
 `dirichletPdf` (statistics)
 `dirichletSample` (statistics)
+`discrepancy` (statistics)
 `discreteUniformDist` (typed)
 `entropy` (typed)
 `exponentialCDF` (typed)
@@ -1099,6 +1100,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `gammaPDF` (typed)
 `gammaQuantile` (statistics)
 `gaussianKDE` (ml)
+`geometricDiscrepancy` (statistics)
 `geometricPMF` (typed)
 `gevCDF` (statistics)
 `gevPDF` (statistics)
@@ -1136,6 +1138,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `randomInt` (typed)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
 `skewNormalCDF` (statistics)
@@ -1152,6 +1155,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `truncatedNormalMean` (statistics)
 `truncatedNormalPDF` (statistics)
 `uniformDist` (typed)
+`updateDiscrepancy` (statistics)
 `vonMisesPDF` (statistics)
 `weibullDist` (typed)
 `wishartSample` (statistics)
@@ -2118,16 +2122,23 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (9)
+### Classes & types (16)
 
 `ArgumentsError`
 `Chain`
 `FibonacciHeap`
+`Halton`
 `Help`
 `ImmutableDenseMatrix`
 `Interval`
+`LatinHypercube`
 `MatrixIndex`
+`MultinomialQMC`
+`MultivariateNormalQMC`
 `Parser`
+`PoissonDisk`
+`QMCEngine`
+`Sobol`
 `Spa`
 
 ### Namespace aggregates (16)

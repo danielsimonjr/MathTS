@@ -1,6 +1,5 @@
 /* eslint no-template-curly-in-string: "off" */
 
-import escapeLatexLib from 'escape-latex';
 import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 import type { MathNode } from '../Node.js';
 
@@ -321,13 +320,49 @@ const latexUnits = {
   deg: '^\\circ',
 };
 
+const LATEX_CHAR_ESCAPES: Readonly<Record<string, string>> = {
+  '{': '\\{',
+  '}': '\\}',
+  '\\': '\\textbackslash{}',
+  '#': '\\#',
+  $: '\\$',
+  '%': '\\%',
+  '&': '\\&',
+  '^': '\\textasciicircum{}',
+  _: '\\_',
+  '~': '\\textasciitilde{}',
+  '\u2013': '\\--',
+  '\u2014': '\\---',
+  ' ': '~',
+  '\t': '\\qquad{}',
+  '\n': '\\newline{}',
+};
+
 /**
- * Escape the LaTeX special characters in a string.
- * This function calls the `escape-latex` package with `preserveFormatting: true`.
+ * Escape the LaTeX special characters in a string while preserving formatting
+ * (en/em dashes, spaces, tabs, and newlines).
  * @param string - The text to escape.
  */
-export function escapeLatex(string: string) {
-  return escapeLatexLib(string, { preserveFormatting: true });
+export function escapeLatex(string: string): string {
+  const input = String(string);
+  let result = '';
+  let lastIndex = 0;
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (ch === '\r' && input[i + 1] === '\n') {
+      result += input.slice(lastIndex, i) + '\\newline{}';
+      i++;
+      lastIndex = i + 1;
+      continue;
+    }
+    if (hasOwnProperty(LATEX_CHAR_ESCAPES, ch)) {
+      result += input.slice(lastIndex, i) + LATEX_CHAR_ESCAPES[ch];
+      lastIndex = i + 1;
+    }
+  }
+
+  return lastIndex === 0 ? input : result + input.slice(lastIndex);
 }
 
 // @param {string} name
