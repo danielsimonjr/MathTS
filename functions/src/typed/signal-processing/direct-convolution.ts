@@ -146,9 +146,9 @@ function toSignalNumbers(
   name: string,
   x: readonly number[] | Float64Array | VectorMatrix
 ): number[] {
-  if (matrixVector(x)) return vectorMatrixEntries(name, x) as number[];
+  if (matrixVector(x)) return numberVector(name, vectorMatrixEntries(name, x));
   if (x instanceof Float64Array) return Array.from(x);
-  return [...x];
+  return numberVector(name, x);
 }
 
 async function runAsyncConvolution(

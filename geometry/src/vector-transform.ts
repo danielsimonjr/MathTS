@@ -27,7 +27,11 @@ export function matrixVector(x: unknown): x is VectorMatrix {
 /** Put transformed samples back in the input vector's orientation and storage. */
 export function vectorResult(input: VectorMatrix, samples: number[]): OutputMatrix {
   const shape = collectionSize(input);
-  if (shape.length === 1) return denseOfSize(samples, [samples.length]);
+  if (shape.length === 1) {
+    return isNativeMatrix(input)
+      ? DenseMatrix.fromArray(samples)
+      : denseOfSize(samples, [samples.length]);
+  }
   const row = shape[0] === 1;
   const dims: [number, number] = row ? [1, samples.length] : [samples.length, 1];
   const data = row ? [samples] : samples.map((x) => [x]);
