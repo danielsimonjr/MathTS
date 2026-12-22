@@ -57,7 +57,6 @@
       "@danielsimonjr/mathts-parallel": "^0.12.2",
       "@danielsimonjr/mathts-statistics": "^0.6.0",
       "@danielsimonjr/mathts-trigonometry": "^0.2.4",
-      "complex.js": "^2.2.5",
       "fraction.js": "^5.2.1",
       "typed-function": "npm:@danielsimonjr/typed-function@5.0.0-alpha.4"
     },
