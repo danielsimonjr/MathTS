@@ -1,0 +1,631 @@
+{
+  "meta": {
+    "generator": "core/tests/types/unit/units-1709/gen-units-1709-oracle.py",
+    "versions": {
+      "scipy": "1.18.1",
+      "pint": "0.26.2",
+      "sympy": "1.14.0",
+      "numpy": "2.5.5",
+      "mpmath": "1.3.0"
+    },
+    "physicalConstantsTotal": 445,
+    "physicalConstantsCurrent": 355,
+    "physicalConstantsObsolete": 90
+  },
+  "numericConstants": {
+    "quetta": 1e30,
+    "ronna": 1e27,
+    "yotta": 1e24,
+    "zetta": 1e21,
+    "exa": 1e18,
+    "peta": 1000000000000000.0,
+    "tera": 1000000000000.0,
+    "giga": 1000000000.0,
+    "mega": 1000000.0,
+    "kilo": 1000.0,
+    "hecto": 100.0,
+    "deka": 10.0,
+    "deci": 0.1,
+    "centi": 0.01,
+    "milli": 0.001,
+    "micro": 1e-6,
+    "nano": 1e-9,
+    "pico": 1e-12,
+    "femto": 1e-15,
+    "atto": 1e-18,
+    "zepto": 1e-21,
+    "yocto": 1e-24,
+    "ronto": 1e-27,
+    "quecto": 1e-30,
+    "kibi": 1024.0,
+    "mebi": 1048576.0,
+    "gibi": 1073741824.0,
+    "tebi": 1099511627776.0,
+    "pebi": 1125899906842624.0,
+    "exbi": 1.152921504606847e18,
+    "zebi": 1.1805916207174113e21,
+    "yobi": 1.2089258196146292e24,
+    "barrel": 0.15898729492799998,
+    "bbl": 0.15898729492799998,
+    "blob": 175.12683524647636,
+    "Btu_th": 1054.3502644888888,
+    "calorie_IT": 4.1868,
+    "carat": 0.0002,
+    "fermi": 1e-15,
+    "fluid_ounce_imp": 2.84130625e-5,
+    "gallon_imp": 0.00454609,
+    "mach": 340.5,
+    "micron": 1e-6,
+    "mmHg": 133.32236842105263,
+    "nautical_mile": 1852.0,
+    "slug": 14.593902937206364,
+    "survey_foot": 0.3048006096012192,
+    "survey_mile": 1609.3472186944373,
+    "ton_TNT": 4184000000.0,
+    "troy_ounce": 0.031103476799999998,
+    "troy_pound": 0.37324172159999996
+  },
+  "sampleCodata": {
+    "speed of light in vacuum": {
+      "value": 299792458.0,
+      "unit": "m s^-1",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "Planck constant": {
+      "value": 6.62607015e-34,
+      "unit": "J Hz^-1",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "reduced Planck constant": {
+      "value": 1.0545718176461565e-34,
+      "unit": "J s",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "elementary charge": {
+      "value": 1.602176634e-19,
+      "unit": "C",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "Boltzmann constant": {
+      "value": 1.380649e-23,
+      "unit": "J K^-1",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "Avogadro constant": {
+      "value": 6.02214076e23,
+      "unit": "mol^-1",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "Newtonian constant of gravitation": {
+      "value": 6.6743e-11,
+      "unit": "m^3 kg^-1 s^-2",
+      "uncertainty": 1.5e-15,
+      "precision": 2.2474266964325848e-5,
+      "obsolete": false
+    },
+    "electron mass": {
+      "value": 9.1093837139e-31,
+      "unit": "kg",
+      "uncertainty": 2.8e-40,
+      "precision": 3.0737534919376406e-10,
+      "obsolete": false
+    },
+    "proton mass": {
+      "value": 1.67262192595e-27,
+      "unit": "kg",
+      "uncertainty": 5.2e-37,
+      "precision": 3.1088914472088803e-10,
+      "obsolete": false
+    },
+    "neutron mass": {
+      "value": 1.67492750056e-27,
+      "unit": "kg",
+      "uncertainty": 8.5e-37,
+      "precision": 5.074846521510982e-10,
+      "obsolete": false
+    },
+    "fine-structure constant": {
+      "value": 0.0072973525643,
+      "unit": "",
+      "uncertainty": 1.1e-12,
+      "precision": 1.5073959909534913e-10,
+      "obsolete": false
+    },
+    "Bohr radius": {
+      "value": 5.29177210544e-11,
+      "unit": "m",
+      "uncertainty": 8.2e-21,
+      "precision": 1.5495754232443817e-10,
+      "obsolete": false
+    },
+    "Rydberg constant": {
+      "value": 10973731.568157,
+      "unit": "m^-1",
+      "uncertainty": 1.2e-5,
+      "precision": 1.0935204606991638e-12,
+      "obsolete": false
+    },
+    "Hartree energy": {
+      "value": 4.359744722206e-18,
+      "unit": "J",
+      "uncertainty": 4.8e-30,
+      "precision": 1.1009818936305137e-12,
+      "obsolete": false
+    },
+    "Faraday constant": {
+      "value": 96485.33212331001,
+      "unit": "C mol^-1",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "molar gas constant": {
+      "value": 8.31446261815324,
+      "unit": "J mol^-1 K^-1",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "Stefan-Boltzmann constant": {
+      "value": 5.6703744191844314e-8,
+      "unit": "W m^-2 K^-4",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "vacuum electric permittivity": {
+      "value": 8.8541878188e-12,
+      "unit": "F m^-1",
+      "uncertainty": 1.4e-21,
+      "precision": 1.5811726932507522e-10,
+      "obsolete": false
+    },
+    "vacuum mag. permeability": {
+      "value": 1.25663706127e-6,
+      "unit": "N A^-2",
+      "uncertainty": 2e-16,
+      "precision": 1.59154943112909e-10,
+      "obsolete": false
+    },
+    "electron charge to mass quotient": {
+      "value": -175882000838.0,
+      "unit": "C kg^-1",
+      "uncertainty": 55.0,
+      "precision": -3.1270965612142976e-10,
+      "obsolete": false
+    },
+    "deuteron-electron mag. mom. ratio": {
+      "value": -0.000466434555,
+      "unit": "",
+      "uncertainty": 1.2e-12,
+      "precision": -2.572708190541329e-9,
+      "obsolete": false
+    },
+    "standard acceleration of gravity": {
+      "value": 9.80665,
+      "unit": "m s^-2",
+      "uncertainty": 0.0,
+      "precision": 0.0,
+      "obsolete": false
+    },
+    "atomic mass constant": {
+      "value": 1.66053906892e-27,
+      "unit": "kg",
+      "uncertainty": 5.2e-37,
+      "precision": 3.1315131919070317e-10,
+      "obsolete": false
+    },
+    "Bohr magneton in inverse meters per tesla": {
+      "value": 46.68644814,
+      "unit": "m^-1 T^-1",
+      "uncertainty": 2.9e-7,
+      "precision": 6.211652664824032e-9,
+      "obsolete": true
+    },
+    "Boltzmann constant in inverse meters per kelvin": {
+      "value": 69.503457,
+      "unit": "m^-1 K^-1",
+      "uncertainty": 4e-5,
+      "precision": 5.755109418514248e-7,
+      "obsolete": true
+    },
+    "Compton wavelength over 2 pi": {
+      "value": 3.8615926764e-13,
+      "unit": "m",
+      "uncertainty": 1.8e-22,
+      "precision": 4.661289138548046e-10,
+      "obsolete": true
+    }
+  },
+  "findQueries": {
+    "__all__": 355,
+    "boltzmann": [
+      "Boltzmann constant",
+      "Boltzmann constant in Hz/K",
+      "Boltzmann constant in eV/K",
+      "Boltzmann constant in inverse meter per kelvin",
+      "Stefan-Boltzmann constant"
+    ],
+    "radius": [
+      "Bohr radius",
+      "alpha particle rms charge radius",
+      "classical electron radius",
+      "deuteron rms charge radius",
+      "proton rms charge radius"
+    ],
+    "electron mass": [
+      "alpha particle-electron mass ratio",
+      "deuteron-electron mass ratio",
+      "electron mass",
+      "electron mass energy equivalent",
+      "electron mass energy equivalent in MeV",
+      "electron mass in u",
+      "helion-electron mass ratio",
+      "muon-electron mass ratio",
+      "neutron-electron mass ratio",
+      "proton-electron mass ratio",
+      "tau-electron mass ratio",
+      "triton-electron mass ratio"
+    ],
+    "planck": [
+      "Planck constant",
+      "Planck constant in eV/Hz",
+      "Planck length",
+      "Planck mass",
+      "Planck mass energy equivalent in GeV",
+      "Planck temperature",
+      "Planck time",
+      "molar Planck constant",
+      "reduced Planck constant",
+      "reduced Planck constant in eV s",
+      "reduced Planck constant times c in MeV fm"
+    ],
+    "nonexistent_xyz_123": []
+  },
+  "convertTemperature": [
+    {
+      "old": "Celsius",
+      "oldShort": "C",
+      "new": "Celsius",
+      "newShort": "C",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15]
+    },
+    {
+      "old": "Celsius",
+      "oldShort": "C",
+      "new": "Kelvin",
+      "newShort": "K",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [233.14999999999998, 273.15, 293.15, 310.15, 373.15, 546.3, 646.3]
+    },
+    {
+      "old": "Celsius",
+      "oldShort": "C",
+      "new": "Fahrenheit",
+      "newShort": "F",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [-40.0, 32.0, 68.0, 98.6, 212.0, 523.67, 703.67]
+    },
+    {
+      "old": "Celsius",
+      "oldShort": "C",
+      "new": "Rankine",
+      "newShort": "R",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        419.66999999999996, 491.66999999999996, 527.67, 558.27, 671.67, 983.3399999999999, 1163.34
+      ]
+    },
+    {
+      "old": "Kelvin",
+      "oldShort": "K",
+      "new": "Celsius",
+      "newShort": "C",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        -313.15, -273.15, -253.14999999999998, -236.14999999999998, -173.14999999999998, 0.0, 100.0
+      ]
+    },
+    {
+      "old": "Kelvin",
+      "oldShort": "K",
+      "new": "Kelvin",
+      "newShort": "K",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15]
+    },
+    {
+      "old": "Kelvin",
+      "oldShort": "K",
+      "new": "Fahrenheit",
+      "newShort": "F",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        -531.67, -459.66999999999996, -423.66999999999996, -393.07, -279.66999999999996, 32.0, 212.0
+      ]
+    },
+    {
+      "old": "Kelvin",
+      "oldShort": "K",
+      "new": "Rankine",
+      "newShort": "R",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [-72.0, 0.0, 36.0, 66.6, 180.0, 491.66999999999996, 671.67]
+    },
+    {
+      "old": "Fahrenheit",
+      "oldShort": "F",
+      "new": "Celsius",
+      "newShort": "C",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        -40.0, -17.77777777777777, -6.666666666666686, 2.7777777777777715, 37.77777777777777,
+        133.97222222222223, 189.52777777777777
+      ]
+    },
+    {
+      "old": "Fahrenheit",
+      "oldShort": "F",
+      "new": "Kelvin",
+      "newShort": "K",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        233.14999999999998, 255.3722222222222, 266.4833333333333, 275.92777777777775,
+        310.92777777777775, 407.1222222222222, 462.67777777777775
+      ]
+    },
+    {
+      "old": "Fahrenheit",
+      "oldShort": "F",
+      "new": "Fahrenheit",
+      "newShort": "F",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        -40.0, 1.0658141036401503e-14, 19.999999999999964, 36.999999999999986, 99.99999999999999,
+        273.15, 373.15
+      ]
+    },
+    {
+      "old": "Fahrenheit",
+      "oldShort": "F",
+      "new": "Rankine",
+      "newShort": "R",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        419.66999999999996, 459.66999999999996, 479.6699999999999, 496.66999999999996, 559.67,
+        732.8199999999999, 832.8199999999999
+      ]
+    },
+    {
+      "old": "Rankine",
+      "oldShort": "R",
+      "new": "Celsius",
+      "newShort": "C",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        -295.3722222222222, -273.15, -262.0388888888889, -252.59444444444443, -217.59444444444443,
+        -121.39999999999998, -65.84444444444443
+      ]
+    },
+    {
+      "old": "Rankine",
+      "oldShort": "R",
+      "new": "Kelvin",
+      "newShort": "K",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        -22.22222222222222, 0.0, 11.11111111111111, 20.555555555555557, 55.55555555555556, 151.75,
+        207.30555555555554
+      ]
+    },
+    {
+      "old": "Rankine",
+      "oldShort": "R",
+      "new": "Fahrenheit",
+      "newShort": "F",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [
+        -499.66999999999996, -459.66999999999996, -439.66999999999996, -422.66999999999996,
+        -359.66999999999996, -186.51999999999998, -86.51999999999998
+      ]
+    },
+    {
+      "old": "Rankine",
+      "oldShort": "R",
+      "new": "Rankine",
+      "newShort": "R",
+      "inputs": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15],
+      "expected": [-40.0, 0.0, 20.0, 37.0, 100.0, 273.15, 373.15]
+    }
+  ],
+  "optical": {
+    "wavelengths": [1.0, 5e-7, 6.328e-7, 1e-10, 299792458.0],
+    "lambda2nu": [299792458.0, 599584916000000.0, 473755464601769.94, 2.99792458e18, 1.0],
+    "frequencies": [1.0, 500000000000000.0, 100000000.0, 2400000000.0, 299792458.0],
+    "nu2lambda": [299792458.0, 5.99584916e-7, 2.99792458, 0.12491352416666666, 1.0]
+  },
+  "pintConversions": {
+    "slug_to_kg": 14.59390293720637,
+    "slug_to_lb": 32.17404855643045,
+    "slug_to_g": 14593.902937206369,
+    "slug_to_oz": 514.7847769028872,
+    "10_lbf_div_1_slug_in_ft_s2": 10.0,
+    "5_m_to_ft": 16.404199475065617,
+    "5_m_to_cm": 500.0,
+    "10_N_to_dyn": 1000000.0,
+    "10_N_to_lbf": 2.2480894309971053,
+    "1_J_to_erg": 10000000.0,
+    "1_turn_per_s_to_rad_per_s": 6.283185307179586,
+    "60_rpm_to_rad_per_s": 6.283185307179586,
+    "5ft_11in_to_m": 1.8034,
+    "2h_30min_45s_to_s": 9045.0
+  },
+  "sympyRewrite": {
+    "tan_sincos": {
+      "expr": "tan(x)",
+      "target": "sincos",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [0.25534192122103627, 0.5463024898437905, 0.9315964599440725, 2.5721516221263188]
+    },
+    "cot_sincos": {
+      "expr": "cot(x)",
+      "target": "sincos",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [3.91631736464594, 1.830487721712452, 1.0734261485493775, 0.38877956936820496]
+    },
+    "sec_sincos": {
+      "expr": "sec(x)",
+      "target": "sincos",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [1.0320850239843857, 1.139493927324549, 1.366701124672226, 2.759703601332406]
+    },
+    "csc_sincos": {
+      "expr": "csc(x)",
+      "target": "sincos",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [4.041972501221071, 2.085829642933488, 1.46705272447501, 1.0729163777098973]
+    },
+    "sin_tan": {
+      "expr": "sin(x)",
+      "target": "tan",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [0.24740395925452294, 0.479425538604203, 0.6816387600233341, 0.9320390859672263]
+    },
+    "cos_tan": {
+      "expr": "cos(x)",
+      "target": "tan",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [0.9689124217106447, 0.8775825618903728, 0.7316888688738209, 0.3623577544766736]
+    },
+    "asinh_log": {
+      "expr": "asinh(x)",
+      "target": "log",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [0.24746646154726346, 0.48121182505960347, 0.6931471805599453, 1.015973134179692]
+    },
+    "acosh_log": {
+      "expr": "acosh(x)",
+      "target": "log",
+      "xs": [1.5, 2.0, 3.5],
+      "vals": [0.9624236501192069, 1.3169578969248168, 1.9248473002384139]
+    },
+    "atanh_log": {
+      "expr": "atanh(x)",
+      "target": "log",
+      "xs": [0.2, 0.5, -0.4],
+      "vals": [0.2027325540540822, 0.5493061443340549, -0.42364893019360184]
+    },
+    "sinh_exp": {
+      "expr": "sinh(x)",
+      "target": "exp",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [0.2526123168081683, 0.5210953054937474, 0.82231673193583, 1.5094613554121725]
+    },
+    "cosh_exp": {
+      "expr": "cosh(x)",
+      "target": "exp",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [1.0314130998795732, 1.1276259652063807, 1.2946832846768448, 1.8106555673243747]
+    },
+    "tanh_exp": {
+      "expr": "tanh(x)",
+      "target": "exp",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [0.24491866240370913, 0.46211715726000974, 0.6351489523872873, 0.8336546070121552]
+    },
+    "exp_sinhcosh": {
+      "expr": "exp(x)",
+      "target": "sinhcosh",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [1.2840254166877414, 1.6487212707001282, 2.117000016612675, 3.3201169227365472]
+    },
+    "pow_half_sqrt": {
+      "expr": "x^(1/2)",
+      "target": "sqrt",
+      "xs": [0.25, 0.5, 0.75, 1.2],
+      "vals": [0.5, 0.7071067811865476, 0.8660254037844386, 1.0954451150103321]
+    }
+  },
+  "unitaryOracle": {
+    "real_input": [
+      [3.0, 1.0],
+      [1.0, 2.0]
+    ],
+    "real_polar_u": [
+      [1.0000000000000002, 1.0080055546220108e-16],
+      [-8.51707166716318e-17, 1.0]
+    ],
+    "complex_input": [
+      [
+        {
+          "re": 1.0,
+          "im": 1.0
+        },
+        {
+          "re": 2.0,
+          "im": 0.0
+        }
+      ],
+      [
+        {
+          "re": 0.0,
+          "im": 0.0
+        },
+        {
+          "re": 1.0,
+          "im": -2.0
+        }
+      ]
+    ],
+    "complex_polar_u": [
+      [
+        {
+          "re": 0.6201265366760209,
+          "im": 0.620126536676021
+        },
+        {
+          "re": 0.4805061467040841,
+          "im": -2.7755575615628914e-17
+        }
+      ],
+      [
+        {
+          "re": -0.4558481559887746,
+          "im": 0.15194938532959149
+        },
+        {
+          "re": 0.3922024586816337,
+          "im": -0.7844049173632675
+        }
+      ]
+    ]
+  },
+  "aroundOracle": {
+    "x2_sin_y": {
+      "value": 4.314829847437827,
+      "uncertainty": 0.3281744692976568
+    },
+    "weighted_mean": {
+      "value": 10.857142857142858,
+      "uncertainty": 0.4364357804719848
+    },
+    "sample_mean_sem": {
+      "data": [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0],
+      "value": 5.0,
+      "uncertainty": 0.7559289460184544
+    }
+  }
+}

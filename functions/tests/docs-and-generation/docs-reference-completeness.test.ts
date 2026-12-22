@@ -13,7 +13,7 @@ describe('GC2: functions.md export-reference completeness', () => {
   const here = dirname(fileURLToPath(import.meta.url));
   const docPath = resolve(here, '..', '..', '..', 'docs', 'reference', 'functions.md');
   const doc = readFileSync(docPath, 'utf8');
-  const documented = new Set([...doc.matchAll(/`([A-Za-z_][A-Za-z0-9_]*)`/g)].map((m) => m[1]));
+  const documented = new Set([...doc.matchAll(/`([A-Za-z_$][A-Za-z0-9_$]*)`/g)].map((m) => m[1]));
 
   it('documents every public export', () => {
     const missing = Object.keys(fns).filter((name) => !documented.has(name));

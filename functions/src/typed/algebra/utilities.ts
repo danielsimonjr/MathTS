@@ -109,6 +109,21 @@ export function powerExpand(expr: string): string {
   return result;
 }
 
+function reducePythagoreanIdentities(expr: string): string {
+  let out = expr;
+  let prev = '';
+  while (out !== prev) {
+    prev = out;
+    out = out
+      .replace(/sin\(([^()]+)\)\s*\^\s*2\s*\+\s*cos\(\1\)\s*\^\s*2/g, '1')
+      .replace(/cos\(([^()]+)\)\s*\^\s*2\s*\+\s*sin\(\1\)\s*\^\s*2/g, '1')
+      .replace(/cosh\(([^()]+)\)\s*\^\s*2\s*-\s*sinh\(\1\)\s*\^\s*2/g, '1')
+      .replace(/sec\(([^()]+)\)\s*\^\s*2\s*-\s*tan\(\1\)\s*\^\s*2/g, '1')
+      .replace(/csc\(([^()]+)\)\s*\^\s*2\s*-\s*cot\(\1\)\s*\^\s*2/g, '1');
+  }
+  return out;
+}
+
 /**
  * Full simplification -- more aggressive than basic simplify.
  *
@@ -116,7 +131,13 @@ export function powerExpand(expr: string): string {
  * @returns Fully simplified expression
  */
 export function fullSimplify(expr: string): string {
-  return simplifyPolynomialText(expr.trim()) ?? reduce(expr);
+  const reduced = reducePythagoreanIdentities(expr.trim());
+  const simplified = simplifyPolynomialText(reduced) ?? reduce(reduced);
+  const afterPyth = reducePythagoreanIdentities(simplified);
+  if (afterPyth !== simplified) {
+    return simplifyPolynomialText(afterPyth) ?? reduce(afterPyth);
+  }
+  return afterPyth;
 }
 
 /**

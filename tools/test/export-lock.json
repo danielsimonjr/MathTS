@@ -131,6 +131,9 @@
   },
   "@danielsimonjr/mathts-core": {
     ".": {
+      "$UnitSystem": {
+        "kind": "object"
+      },
       "ALL_UNITS": {
         "kind": "object"
       },
@@ -142,6 +145,18 @@
       },
       "ArgumentsError": {
         "kind": "function"
+      },
+      "Around": {
+        "kind": "function"
+      },
+      "AroundBinding": {
+        "kind": "type"
+      },
+      "AroundReplace": {
+        "kind": "function"
+      },
+      "AroundValue": {
+        "kind": "type"
       },
       "BASE_UNITS": {
         "kind": "object"
@@ -173,6 +188,9 @@
       "BIGNUMBER_ZERO": {
         "kind": "object"
       },
+      "BUILTIN_UNIT_SYSTEMS": {
+        "kind": "object"
+      },
       "BackendType": {
         "kind": "type"
       },
@@ -181,6 +199,9 @@
       },
       "BigNumberConfig": {
         "kind": "type"
+      },
+      "Btu_th": {
+        "kind": "number"
       },
       "COMPLEX_NEG_ONE": {
         "kind": "object"
@@ -191,10 +212,34 @@
       "COMPLEX_ZERO": {
         "kind": "object"
       },
+      "CURRENCY_DIMENSION": {
+        "kind": "object"
+      },
+      "CURRENCY_META": {
+        "kind": "object"
+      },
+      "CheckUnitsResult": {
+        "kind": "type"
+      },
       "Complex": {
         "kind": "function"
       },
+      "ComplexOrReal": {
+        "kind": "type"
+      },
       "ConversionDef": {
+        "kind": "type"
+      },
+      "CurrencyAmount": {
+        "kind": "type"
+      },
+      "CurrencyConvert": {
+        "kind": "function"
+      },
+      "CurrencyConvertOptions": {
+        "kind": "type"
+      },
+      "CurrencyMeta": {
         "kind": "type"
       },
       "DEFAULT_CONFIG": {
@@ -214,6 +259,12 @@
       },
       "DimensionMismatchError": {
         "kind": "function"
+      },
+      "DimensionPowerPair": {
+        "kind": "type"
+      },
+      "DimensionlessGroup": {
+        "kind": "type"
       },
       "Dimensions": {
         "kind": "type"
@@ -243,6 +294,9 @@
         "kind": "type"
       },
       "ErrorMessageParams": {
+        "kind": "type"
+      },
+      "EvaluateWithUnitsOptions": {
         "kind": "type"
       },
       "ExactScale": {
@@ -278,6 +332,9 @@
       "FactoryImport": {
         "kind": "type"
       },
+      "FindUnitsOptions": {
+        "kind": "type"
+      },
       "Fraction": {
         "kind": "function"
       },
@@ -302,8 +359,26 @@
       "IMatrix": {
         "kind": "type"
       },
+      "IndependentPhysicalQuantity": {
+        "kind": "function"
+      },
+      "IndependentPhysicalQuantityValue": {
+        "kind": "type"
+      },
+      "IndependentUnitDimension": {
+        "kind": "function"
+      },
+      "IndependentUnitDimensionValue": {
+        "kind": "type"
+      },
       "IndexError": {
         "kind": "function"
+      },
+      "InflationAdjust": {
+        "kind": "function"
+      },
+      "InflationAdjustOptions": {
+        "kind": "type"
       },
       "IrrationalName": {
         "kind": "type"
@@ -356,11 +431,38 @@
       "MatrixDimensions": {
         "kind": "type"
       },
+      "MeanAround": {
+        "kind": "function"
+      },
+      "MixedMagnitude": {
+        "kind": "function"
+      },
+      "MixedMagnitudeValue": {
+        "kind": "type"
+      },
       "NAMED_IRRATIONALS": {
         "kind": "object"
       },
       "NAMED_SCALES": {
         "kind": "object"
+      },
+      "NewUnitSystemOptions": {
+        "kind": "type"
+      },
+      "NondimensionalVariableInput": {
+        "kind": "type"
+      },
+      "NondimensionalizationOptions": {
+        "kind": "type"
+      },
+      "NondimensionalizationResult": {
+        "kind": "type"
+      },
+      "NondimensionalizationTransform": {
+        "kind": "function"
+      },
+      "NumericArrayInput": {
+        "kind": "type"
       },
       "NumericError": {
         "kind": "function"
@@ -398,6 +500,48 @@
       "PartitionedMap": {
         "kind": "function"
       },
+      "PhysicalConstantEntry": {
+        "kind": "type"
+      },
+      "PreparedUnitAxis": {
+        "kind": "type"
+      },
+      "Quantity": {
+        "kind": "function"
+      },
+      "QuantityArray": {
+        "kind": "function"
+      },
+      "QuantityArrayValue": {
+        "kind": "type"
+      },
+      "QuantityMagnitude": {
+        "kind": "function"
+      },
+      "QuantitySeriesLike": {
+        "kind": "type"
+      },
+      "QuantityUnit": {
+        "kind": "function"
+      },
+      "QuantityVariable": {
+        "kind": "function"
+      },
+      "QuantityVariableCanonicalUnit": {
+        "kind": "function"
+      },
+      "QuantityVariableDimensions": {
+        "kind": "function"
+      },
+      "QuantityVariableIdentifier": {
+        "kind": "function"
+      },
+      "QuantityVariablePhysicalQuantity": {
+        "kind": "function"
+      },
+      "QuantityVariableValue": {
+        "kind": "type"
+      },
       "REFUSED_UNIT_SPELLINGS": {
         "kind": "object"
       },
@@ -425,6 +569,9 @@
       "ReferToSelf": {
         "kind": "type"
       },
+      "RemoveUnitOptions": {
+        "kind": "type"
+      },
       "RoundingMode": {
         "kind": "type"
       },
@@ -449,6 +596,9 @@
       "SeededRng": {
         "kind": "type"
       },
+      "SeparatedUnits": {
+        "kind": "type"
+      },
       "SiDimensionExponent": {
         "kind": "type"
       },
@@ -461,8 +611,20 @@
       "SignatureFunction": {
         "kind": "type"
       },
+      "SymbolicUnitsResult": {
+        "kind": "type"
+      },
       "TAU": {
         "kind": "number"
+      },
+      "TargetUnits": {
+        "kind": "function"
+      },
+      "TargetUnitsSpec": {
+        "kind": "type"
+      },
+      "TemperatureScale": {
+        "kind": "type"
       },
       "TypeDef": {
         "kind": "type"
@@ -503,6 +665,9 @@
       "UnitDef": {
         "kind": "type"
       },
+      "UnitInfoResult": {
+        "kind": "type"
+      },
       "UnitInstance": {
         "kind": "type"
       },
@@ -521,6 +686,24 @@
       "UnitRow": {
         "kind": "type"
       },
+      "UnitSystemAccessor": {
+        "kind": "type"
+      },
+      "UnitSystemSummary": {
+        "kind": "type"
+      },
+      "UnitaryMatrix": {
+        "kind": "function"
+      },
+      "UnitaryMatrixInput": {
+        "kind": "type"
+      },
+      "UnitaryMatrixOptions": {
+        "kind": "type"
+      },
+      "UnitaryMatrixQ": {
+        "kind": "function"
+      },
       "VERSION": {
         "kind": "string"
       },
@@ -533,16 +716,49 @@
       "addScalar": {
         "kind": "function"
       },
+      "atto": {
+        "kind": "number"
+      },
+      "barrel": {
+        "kind": "number"
+      },
+      "bbl": {
+        "kind": "number"
+      },
       "bignumber": {
         "kind": "function"
       },
       "binaryExactScale": {
         "kind": "function"
       },
+      "blob": {
+        "kind": "number"
+      },
       "boxMuller": {
         "kind": "function"
       },
+      "calorie_IT": {
+        "kind": "number"
+      },
+      "carat": {
+        "kind": "number"
+      },
+      "centi": {
+        "kind": "number"
+      },
+      "checkUnits": {
+        "kind": "function"
+      },
       "clearExactScaleNumberCache": {
+        "kind": "function"
+      },
+      "constantPrecision": {
+        "kind": "function"
+      },
+      "constantUnit": {
+        "kind": "function"
+      },
+      "convert_temperature": {
         "kind": "function"
       },
       "create": {
@@ -566,8 +782,14 @@
       "createTypedFunction": {
         "kind": "function"
       },
+      "deci": {
+        "kind": "number"
+      },
       "decimalExactScale": {
         "kind": "function"
+      },
+      "deka": {
+        "kind": "number"
       },
       "dim": {
         "kind": "function"
@@ -587,6 +809,12 @@
       "equal": {
         "kind": "function"
       },
+      "evaluateWithUnits": {
+        "kind": "function"
+      },
+      "exa": {
+        "kind": "number"
+      },
       "exactScaleNumberCacheSize": {
         "kind": "function"
       },
@@ -599,14 +827,35 @@
       "exactScalesEqual": {
         "kind": "function"
       },
+      "exbi": {
+        "kind": "number"
+      },
       "extrema": {
         "kind": "function"
       },
       "factory": {
         "kind": "function"
       },
+      "femto": {
+        "kind": "number"
+      },
+      "fermi": {
+        "kind": "number"
+      },
+      "find": {
+        "kind": "function"
+      },
+      "findConstant": {
+        "kind": "function"
+      },
+      "findUnits": {
+        "kind": "function"
+      },
       "fix": {
         "kind": "function"
+      },
+      "fluid_ounce_imp": {
+        "kind": "number"
       },
       "formatErrorMessage": {
         "kind": "function"
@@ -618,6 +867,12 @@
         "kind": "function"
       },
       "fromSiDimensions": {
+        "kind": "function"
+      },
+      "gallon_imp": {
+        "kind": "number"
+      },
+      "getExchangeRates": {
         "kind": "function"
       },
       "getPrefix": {
@@ -632,6 +887,18 @@
       "getUnitRow": {
         "kind": "function"
       },
+      "getUnitSystem": {
+        "kind": "function"
+      },
+      "gibi": {
+        "kind": "number"
+      },
+      "giga": {
+        "kind": "number"
+      },
+      "hecto": {
+        "kind": "number"
+      },
       "i": {
         "kind": "object"
       },
@@ -639,6 +906,9 @@
         "kind": "function"
       },
       "irrationalPower": {
+        "kind": "function"
+      },
+      "isAround": {
         "kind": "function"
       },
       "isArray": {
@@ -654,6 +924,9 @@
         "kind": "function"
       },
       "isComplex": {
+        "kind": "function"
+      },
+      "isCurrencyAmount": {
         "kind": "function"
       },
       "isDenseMatrix": {
@@ -674,10 +947,19 @@
       "isFunction": {
         "kind": "function"
       },
+      "isIndependentPhysicalQuantity": {
+        "kind": "function"
+      },
+      "isIndependentUnitDimension": {
+        "kind": "function"
+      },
       "isMathError": {
         "kind": "function"
       },
       "isMatrix": {
+        "kind": "function"
+      },
+      "isMixedMagnitude": {
         "kind": "function"
       },
       "isNull": {
@@ -690,6 +972,12 @@
         "kind": "function"
       },
       "isObject": {
+        "kind": "function"
+      },
+      "isQuantityArray": {
+        "kind": "function"
+      },
+      "isQuantityVariable": {
         "kind": "function"
       },
       "isRationalScale": {
@@ -713,10 +1001,43 @@
       "isUnitValue": {
         "kind": "function"
       },
+      "kibi": {
+        "kind": "number"
+      },
+      "kilo": {
+        "kind": "number"
+      },
+      "lambda2nu": {
+        "kind": "function"
+      },
+      "mach": {
+        "kind": "number"
+      },
       "math": {
         "kind": "object"
       },
       "mathTyped": {
+        "kind": "function"
+      },
+      "mebi": {
+        "kind": "number"
+      },
+      "mega": {
+        "kind": "number"
+      },
+      "micro": {
+        "kind": "number"
+      },
+      "micron": {
+        "kind": "number"
+      },
+      "milli": {
+        "kind": "number"
+      },
+      "mmHg": {
+        "kind": "number"
+      },
+      "money": {
         "kind": "function"
       },
       "mulberry32": {
@@ -734,13 +1055,25 @@
       "namedIrrationalScale": {
         "kind": "function"
       },
+      "nano": {
+        "kind": "number"
+      },
+      "nautical_mile": {
+        "kind": "number"
+      },
       "neumaierCumsum": {
         "kind": "function"
       },
       "neumaierSum": {
         "kind": "function"
       },
+      "newUnitSystem": {
+        "kind": "function"
+      },
       "norm2": {
+        "kind": "function"
+      },
+      "nu2lambda": {
         "kind": "function"
       },
       "number": {
@@ -758,10 +1091,22 @@
       "pairwiseSumChecked": {
         "kind": "function"
       },
+      "pebi": {
+        "kind": "number"
+      },
+      "peta": {
+        "kind": "number"
+      },
       "phi": {
         "kind": "number"
       },
+      "physical_constants": {
+        "kind": "object"
+      },
       "pi": {
+        "kind": "number"
+      },
+      "pico": {
         "kind": "number"
       },
       "pow": {
@@ -775,6 +1120,18 @@
       },
       "powerOfTwoScaleOf": {
         "kind": "function"
+      },
+      "precision": {
+        "kind": "function"
+      },
+      "prepareUnitAxis": {
+        "kind": "function"
+      },
+      "quecto": {
+        "kind": "number"
+      },
+      "quetta": {
+        "kind": "number"
       },
       "ratioExactScale": {
         "kind": "function"
@@ -794,6 +1151,21 @@
       "registry": {
         "kind": "object"
       },
+      "removeUnit": {
+        "kind": "function"
+      },
+      "removeUnitSystem": {
+        "kind": "function"
+      },
+      "resetExchangeRates": {
+        "kind": "function"
+      },
+      "ronna": {
+        "kind": "number"
+      },
+      "ronto": {
+        "kind": "number"
+      },
       "round": {
         "kind": "function"
       },
@@ -806,8 +1178,23 @@
       "scaledDistance": {
         "kind": "function"
       },
+      "scipyConstants": {
+        "kind": "object"
+      },
+      "separateUnits": {
+        "kind": "function"
+      },
       "setDeterministic": {
         "kind": "function"
+      },
+      "setExchangeRates": {
+        "kind": "function"
+      },
+      "setUnitSystem": {
+        "kind": "function"
+      },
+      "slug": {
+        "kind": "number"
       },
       "squareSumsKeepDigits": {
         "kind": "function"
@@ -824,8 +1211,26 @@
       "sumSquaredDeviationsChecked": {
         "kind": "function"
       },
+      "survey_foot": {
+        "kind": "number"
+      },
+      "survey_mile": {
+        "kind": "number"
+      },
+      "symbolicUnits": {
+        "kind": "function"
+      },
       "tau": {
         "kind": "number"
+      },
+      "tebi": {
+        "kind": "number"
+      },
+      "tera": {
+        "kind": "number"
+      },
+      "toSI": {
+        "kind": "function"
       },
       "toSiDimensionVector": {
         "kind": "function"
@@ -833,7 +1238,22 @@
       "toSiDimensions": {
         "kind": "function"
       },
+      "toUnitSystem": {
+        "kind": "function"
+      },
+      "ton_TNT": {
+        "kind": "number"
+      },
+      "troy_ounce": {
+        "kind": "number"
+      },
+      "troy_pound": {
+        "kind": "number"
+      },
       "typed": {
+        "kind": "function"
+      },
+      "unitInfo": {
         "kind": "function"
       },
       "unitPrefixExactScale": {
@@ -850,6 +1270,30 @@
       },
       "unitRowValue": {
         "kind": "function"
+      },
+      "unitSystems": {
+        "kind": "function"
+      },
+      "value": {
+        "kind": "function"
+      },
+      "yobi": {
+        "kind": "number"
+      },
+      "yocto": {
+        "kind": "number"
+      },
+      "yotta": {
+        "kind": "number"
+      },
+      "zebi": {
+        "kind": "number"
+      },
+      "zepto": {
+        "kind": "number"
+      },
+      "zetta": {
+        "kind": "number"
       }
     },
     "./special": {
@@ -4290,6 +4734,9 @@
   },
   "@danielsimonjr/mathts-functions": {
     ".": {
+      "$UnitSystem": {
+        "kind": "object"
+      },
       "ARRAY_WORKER_THRESHOLD": {
         "kind": "number"
       },
@@ -4332,6 +4779,18 @@
       "ArgumentsError": {
         "kind": "function"
       },
+      "Around": {
+        "kind": "function"
+      },
+      "AroundBinding": {
+        "kind": "type"
+      },
+      "AroundReplace": {
+        "kind": "function"
+      },
+      "AroundValue": {
+        "kind": "type"
+      },
       "AsecCallable": {
         "kind": "type"
       },
@@ -4352,6 +4811,9 @@
       },
       "BSplineTuple": {
         "kind": "type"
+      },
+      "BUILTIN_UNIT_SYSTEMS": {
+        "kind": "object"
       },
       "BellmanFordResult": {
         "kind": "type"
@@ -4395,17 +4857,29 @@
       "BridgeMatrix": {
         "kind": "type"
       },
+      "Btu_th": {
+        "kind": "number"
+      },
       "CAS_BATCH_THRESHOLD": {
         "kind": "number"
       },
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "CURRENCY_DIMENSION": {
+        "kind": "object"
+      },
+      "CURRENCY_META": {
+        "kind": "object"
+      },
       "CentralityRestartOptions": {
         "kind": "type"
       },
       "Chain": {
         "kind": "function"
+      },
+      "CheckUnitsResult": {
+        "kind": "type"
       },
       "Chi2ContingencyOptions": {
         "kind": "type"
@@ -4444,6 +4918,9 @@
         "kind": "type"
       },
       "ComplexMatrix": {
+        "kind": "type"
+      },
+      "ComplexOrReal": {
         "kind": "type"
       },
       "ComplexValue": {
@@ -4488,6 +4965,18 @@
       "CsdOptions": {
         "kind": "type"
       },
+      "CurrencyAmount": {
+        "kind": "type"
+      },
+      "CurrencyConvert": {
+        "kind": "function"
+      },
+      "CurrencyConvertOptions": {
+        "kind": "type"
+      },
+      "CurrencyMeta": {
+        "kind": "type"
+      },
       "DAEConstraint": {
         "kind": "type"
       },
@@ -4528,6 +5017,12 @@
         "kind": "type"
       },
       "DimensionInference": {
+        "kind": "type"
+      },
+      "DimensionPowerPair": {
+        "kind": "type"
+      },
+      "DimensionlessGroup": {
         "kind": "type"
       },
       "DiscrepancyMethod": {
@@ -4584,6 +5079,9 @@
       "EvaluateCallable": {
         "kind": "type"
       },
+      "EvaluateWithUnitsOptions": {
+        "kind": "type"
+      },
       "ExactData": {
         "kind": "type"
       },
@@ -4606,6 +5104,9 @@
         "kind": "type"
       },
       "FindRootOptions": {
+        "kind": "type"
+      },
+      "FindUnitsOptions": {
         "kind": "type"
       },
       "FisherExactResult": {
@@ -4797,6 +5298,24 @@
       "ImportOptions": {
         "kind": "type"
       },
+      "IndependentPhysicalQuantity": {
+        "kind": "function"
+      },
+      "IndependentPhysicalQuantityValue": {
+        "kind": "type"
+      },
+      "IndependentUnitDimension": {
+        "kind": "function"
+      },
+      "IndependentUnitDimensionValue": {
+        "kind": "type"
+      },
+      "InflationAdjust": {
+        "kind": "function"
+      },
+      "InflationAdjustOptions": {
+        "kind": "type"
+      },
       "Interval": {
         "kind": "function"
       },
@@ -4953,6 +5472,9 @@
       "McNemarResult": {
         "kind": "type"
       },
+      "MeanAround": {
+        "kind": "function"
+      },
       "MeanCallable": {
         "kind": "type"
       },
@@ -4969,6 +5491,12 @@
         "kind": "type"
       },
       "MinimizeScalarResult": {
+        "kind": "type"
+      },
+      "MixedMagnitude": {
+        "kind": "function"
+      },
+      "MixedMagnitudeValue": {
         "kind": "type"
       },
       "ModeCallable": {
@@ -5022,6 +5550,9 @@
       "NelderMeadOptions": {
         "kind": "type"
       },
+      "NewUnitSystemOptions": {
+        "kind": "type"
+      },
       "NewtonOptions": {
         "kind": "type"
       },
@@ -5034,6 +5565,18 @@
       "NoClosedFormError": {
         "kind": "function"
       },
+      "NondimensionalVariableInput": {
+        "kind": "type"
+      },
+      "NondimensionalizationOptions": {
+        "kind": "type"
+      },
+      "NondimensionalizationResult": {
+        "kind": "type"
+      },
+      "NondimensionalizationTransform": {
+        "kind": "function"
+      },
       "NormalityTestResult": {
         "kind": "type"
       },
@@ -5041,6 +5584,9 @@
         "kind": "type"
       },
       "NumberTypedArray": {
+        "kind": "type"
+      },
+      "NumericArrayInput": {
         "kind": "type"
       },
       "NumericEquivalence": {
@@ -5115,6 +5661,9 @@
       "PermutationOptions": {
         "kind": "type"
       },
+      "PhysicalConstantEntry": {
+        "kind": "type"
+      },
       "PhysicsEvaluateOptions": {
         "kind": "type"
       },
@@ -5140,6 +5689,9 @@
         "kind": "function"
       },
       "Preconditioner": {
+        "kind": "type"
+      },
+      "PreparedUnitAxis": {
         "kind": "type"
       },
       "ProcrustesResult": {
@@ -5271,6 +5823,42 @@
       "QuadResult": {
         "kind": "type"
       },
+      "Quantity": {
+        "kind": "function"
+      },
+      "QuantityArray": {
+        "kind": "function"
+      },
+      "QuantityArrayValue": {
+        "kind": "type"
+      },
+      "QuantityMagnitude": {
+        "kind": "function"
+      },
+      "QuantitySeriesLike": {
+        "kind": "type"
+      },
+      "QuantityUnit": {
+        "kind": "function"
+      },
+      "QuantityVariable": {
+        "kind": "function"
+      },
+      "QuantityVariableCanonicalUnit": {
+        "kind": "function"
+      },
+      "QuantityVariableDimensions": {
+        "kind": "function"
+      },
+      "QuantityVariableIdentifier": {
+        "kind": "function"
+      },
+      "QuantityVariablePhysicalQuantity": {
+        "kind": "function"
+      },
+      "QuantityVariableValue": {
+        "kind": "type"
+      },
       "RationalDimension": {
         "kind": "type"
       },
@@ -5287,6 +5875,12 @@
         "kind": "type"
       },
       "RemezType": {
+        "kind": "type"
+      },
+      "RemoveUnitOptions": {
+        "kind": "type"
+      },
+      "RewriteTarget": {
         "kind": "type"
       },
       "RidgeOptions": {
@@ -5373,6 +5967,9 @@
       "SegmentClosestResult": {
         "kind": "type"
       },
+      "SeparatedUnits": {
+        "kind": "type"
+      },
       "Shape": {
         "kind": "type"
       },
@@ -5457,6 +6054,9 @@
       "SvdsResult": {
         "kind": "type"
       },
+      "SymbolicUnitsResult": {
+        "kind": "type"
+      },
       "TTestPowerAlternative": {
         "kind": "type"
       },
@@ -5473,6 +6073,15 @@
         "kind": "type"
       },
       "TanhSinhOptions": {
+        "kind": "type"
+      },
+      "TargetUnits": {
+        "kind": "function"
+      },
+      "TargetUnitsSpec": {
+        "kind": "type"
+      },
+      "TemperatureScale": {
         "kind": "type"
       },
       "TransferFunction": {
@@ -5493,8 +6102,29 @@
       "UnitDimensionOptions": {
         "kind": "type"
       },
+      "UnitInfoResult": {
+        "kind": "type"
+      },
       "UnitQuadResult": {
         "kind": "type"
+      },
+      "UnitSystemAccessor": {
+        "kind": "type"
+      },
+      "UnitSystemSummary": {
+        "kind": "type"
+      },
+      "UnitaryMatrix": {
+        "kind": "function"
+      },
+      "UnitaryMatrixInput": {
+        "kind": "type"
+      },
+      "UnitaryMatrixOptions": {
+        "kind": "type"
+      },
+      "UnitaryMatrixQ": {
+        "kind": "function"
       },
       "VarNormalization": {
         "kind": "type"
@@ -5640,6 +6270,9 @@
       "atomicMass": {
         "kind": "object"
       },
+      "atto": {
+        "kind": "number"
+      },
       "autoCorrelation": {
         "kind": "function"
       },
@@ -5652,6 +6285,9 @@
       "barnesG": {
         "kind": "function"
       },
+      "barrel": {
+        "kind": "number"
+      },
       "bartlettPSD": {
         "kind": "function"
       },
@@ -5660,6 +6296,9 @@
       },
       "barycentricCoordinates": {
         "kind": "function"
+      },
+      "bbl": {
+        "kind": "number"
       },
       "bellNumbers": {
         "kind": "function"
@@ -5778,6 +6417,9 @@
       "blackmanHarrisWindow": {
         "kind": "function"
       },
+      "blob": {
+        "kind": "number"
+      },
       "blockDiag": {
         "kind": "function"
       },
@@ -5817,8 +6459,14 @@
       "buttord": {
         "kind": "function"
       },
+      "calorie_IT": {
+        "kind": "number"
+      },
       "cancel": {
         "kind": "function"
+      },
+      "carat": {
+        "kind": "number"
       },
       "care": {
         "kind": "function"
@@ -5871,6 +6519,9 @@
       "ceil": {
         "kind": "function"
       },
+      "centi": {
+        "kind": "number"
+      },
       "centroid": {
         "kind": "function"
       },
@@ -5899,6 +6550,9 @@
         "kind": "function"
       },
       "chebyshevT": {
+        "kind": "function"
+      },
+      "checkUnits": {
         "kind": "function"
       },
       "chi2Contingency": {
@@ -6075,6 +6729,12 @@
       "connectedComponents": {
         "kind": "function"
       },
+      "constantPrecision": {
+        "kind": "function"
+      },
+      "constantUnit": {
+        "kind": "function"
+      },
       "cont2discrete": {
         "kind": "function"
       },
@@ -6082,6 +6742,9 @@
         "kind": "function"
       },
       "conv2": {
+        "kind": "function"
+      },
+      "convert_temperature": {
         "kind": "function"
       },
       "convexHull": {
@@ -6447,6 +7110,9 @@
       "dct": {
         "kind": "function"
       },
+      "deci": {
+        "kind": "number"
+      },
       "decimate": {
         "kind": "function"
       },
@@ -6458,6 +7124,9 @@
       },
       "degree": {
         "kind": "function"
+      },
+      "deka": {
+        "kind": "number"
       },
       "delannoy": {
         "kind": "function"
@@ -6744,11 +7413,20 @@
       "evaluateScalar": {
         "kind": "function"
       },
+      "evaluateWithUnits": {
+        "kind": "function"
+      },
       "eventDetection": {
         "kind": "function"
       },
       "ewma": {
         "kind": "function"
+      },
+      "exa": {
+        "kind": "number"
+      },
+      "exbi": {
+        "kind": "number"
       },
       "exp": {
         "kind": "function"
@@ -6819,6 +7497,12 @@
       "fareySequence": {
         "kind": "function"
       },
+      "femto": {
+        "kind": "number"
+      },
+      "fermi": {
+        "kind": "number"
+      },
       "fermiCoupling": {
         "kind": "object"
       },
@@ -6855,10 +7539,19 @@
       "filtfilt": {
         "kind": "function"
       },
+      "find": {
+        "kind": "function"
+      },
+      "findConstant": {
+        "kind": "function"
+      },
       "findPeaks": {
         "kind": "function"
       },
       "findRoot": {
+        "kind": "function"
+      },
+      "findUnits": {
         "kind": "function"
       },
       "fineStructure": {
@@ -6908,6 +7601,9 @@
       },
       "floydWarshall": {
         "kind": "function"
+      },
+      "fluid_ounce_imp": {
+        "kind": "number"
       },
       "forEach": {
         "kind": "function"
@@ -6990,6 +7686,9 @@
       "gTest": {
         "kind": "function"
       },
+      "gallon_imp": {
+        "kind": "number"
+      },
       "gamma": {
         "kind": "function"
       },
@@ -7059,7 +7758,16 @@
       "getComputePool": {
         "kind": "function"
       },
+      "getExchangeRates": {
+        "kind": "function"
+      },
       "getMatrixDataType": {
+        "kind": "function"
+      },
+      "getUnitDef": {
+        "kind": "function"
+      },
+      "getUnitSystem": {
         "kind": "function"
       },
       "getWindow": {
@@ -7070,6 +7778,12 @@
       },
       "gevPDF": {
         "kind": "function"
+      },
+      "gibi": {
+        "kind": "number"
+      },
+      "giga": {
+        "kind": "number"
       },
       "glassDelta": {
         "kind": "function"
@@ -7184,6 +7898,9 @@
       },
       "haversine": {
         "kind": "function"
+      },
+      "hecto": {
+        "kind": "number"
       },
       "hedgesG": {
         "kind": "function"
@@ -7392,6 +8109,9 @@
       "isAccessorNode": {
         "kind": "function"
       },
+      "isAround": {
+        "kind": "function"
+      },
       "isArray": {
         "kind": "function"
       },
@@ -7437,6 +8157,9 @@
       "isConstantNode": {
         "kind": "function"
       },
+      "isCurrencyAmount": {
+        "kind": "function"
+      },
       "isDate": {
         "kind": "function"
       },
@@ -7467,6 +8190,12 @@
       "isHelp": {
         "kind": "function"
       },
+      "isIndependentPhysicalQuantity": {
+        "kind": "function"
+      },
+      "isIndependentUnitDimension": {
+        "kind": "function"
+      },
       "isIndex": {
         "kind": "function"
       },
@@ -7483,6 +8212,9 @@
         "kind": "function"
       },
       "isMatrix": {
+        "kind": "function"
+      },
+      "isMixedMagnitude": {
         "kind": "function"
       },
       "isNaN": {
@@ -7534,6 +8266,12 @@
         "kind": "function"
       },
       "isPrimePower": {
+        "kind": "function"
+      },
+      "isQuantityArray": {
+        "kind": "function"
+      },
+      "isQuantityVariable": {
         "kind": "function"
       },
       "isRange": {
@@ -7650,6 +8388,12 @@
       "khatriRao": {
         "kind": "function"
       },
+      "kibi": {
+        "kind": "number"
+      },
+      "kilo": {
+        "kind": "number"
+      },
       "kldivergence": {
         "kind": "function"
       },
@@ -7690,6 +8434,9 @@
         "kind": "function"
       },
       "lahNumber": {
+        "kind": "function"
+      },
+      "lambda2nu": {
         "kind": "function"
       },
       "lambertW": {
@@ -7881,6 +8628,9 @@
       "lyap": {
         "kind": "function"
       },
+      "mach": {
+        "kind": "number"
+      },
       "mad": {
         "kind": "function"
       },
@@ -8019,6 +8769,9 @@
       "meanCI": {
         "kind": "function"
       },
+      "mebi": {
+        "kind": "number"
+      },
       "medfilt": {
         "kind": "function"
       },
@@ -8028,8 +8781,20 @@
       "medianSelect": {
         "kind": "function"
       },
+      "mega": {
+        "kind": "number"
+      },
       "mertens": {
         "kind": "function"
+      },
+      "micro": {
+        "kind": "number"
+      },
+      "micron": {
+        "kind": "number"
+      },
+      "milli": {
+        "kind": "number"
       },
       "min": {
         "kind": "function"
@@ -8067,6 +8832,9 @@
       "minres": {
         "kind": "function"
       },
+      "mmHg": {
+        "kind": "number"
+      },
       "mod": {
         "kind": "function"
       },
@@ -8092,6 +8860,9 @@
         "kind": "object"
       },
       "moment": {
+        "kind": "function"
+      },
+      "money": {
         "kind": "function"
       },
       "monteCarloIntegrate": {
@@ -8160,6 +8931,9 @@
       "nanmedian": {
         "kind": "function"
       },
+      "nano": {
+        "kind": "number"
+      },
       "nanstd": {
         "kind": "function"
       },
@@ -8168,6 +8942,9 @@
       },
       "narayana": {
         "kind": "function"
+      },
+      "nautical_mile": {
+        "kind": "number"
       },
       "nearestNeighbor": {
         "kind": "function"
@@ -8180,6 +8957,9 @@
       },
       "neutronMass": {
         "kind": "object"
+      },
+      "newUnitSystem": {
+        "kind": "function"
       },
       "newcombePairedInterval": {
         "kind": "function"
@@ -8248,6 +9028,9 @@
         "kind": "function"
       },
       "nthRoots": {
+        "kind": "function"
+      },
+      "nu2lambda": {
         "kind": "function"
       },
       "nuclearMagneton": {
@@ -8457,6 +9240,9 @@
       "pearsonr": {
         "kind": "function"
       },
+      "pebi": {
+        "kind": "number"
+      },
       "pell": {
         "kind": "function"
       },
@@ -8475,11 +9261,20 @@
       "permutationsGen": {
         "kind": "function"
       },
+      "peta": {
+        "kind": "number"
+      },
+      "physical_constants": {
+        "kind": "object"
+      },
       "physicsScope": {
         "kind": "function"
       },
       "pickRandom": {
         "kind": "function"
+      },
+      "pico": {
+        "kind": "number"
       },
       "piecewise": {
         "kind": "function"
@@ -8581,6 +9376,12 @@
         "kind": "function"
       },
       "powerfit": {
+        "kind": "function"
+      },
+      "precision": {
+        "kind": "function"
+      },
+      "prepareUnitAxis": {
         "kind": "function"
       },
       "prevPrime": {
@@ -8706,6 +9507,12 @@
       "quaternionToRotationMatrix": {
         "kind": "function"
       },
+      "quecto": {
+        "kind": "number"
+      },
+      "quetta": {
+        "kind": "number"
+      },
       "quickSelect": {
         "kind": "function"
       },
@@ -8772,10 +9579,19 @@
       "remez": {
         "kind": "function"
       },
+      "removeUnit": {
+        "kind": "function"
+      },
+      "removeUnitSystem": {
+        "kind": "function"
+      },
       "replacer": {
         "kind": "function"
       },
       "resample": {
+        "kind": "function"
+      },
+      "resetExchangeRates": {
         "kind": "function"
       },
       "resetGpuElementwise": {
@@ -8800,6 +9616,9 @@
         "kind": "function"
       },
       "reviver": {
+        "kind": "function"
+      },
+      "rewrite": {
         "kind": "function"
       },
       "rfft": {
@@ -8831,6 +9650,12 @@
       },
       "romberg": {
         "kind": "function"
+      },
+      "ronna": {
+        "kind": "number"
+      },
+      "ronto": {
+        "kind": "number"
       },
       "root": {
         "kind": "function"
@@ -8919,6 +9744,9 @@
       "schur": {
         "kind": "function"
       },
+      "scipyConstants": {
+        "kind": "object"
+      },
       "scoreFront": {
         "kind": "function"
       },
@@ -8949,6 +9777,9 @@
       "sem": {
         "kind": "function"
       },
+      "separateUnits": {
+        "kind": "function"
+      },
       "series": {
         "kind": "function"
       },
@@ -8968,6 +9799,9 @@
         "kind": "function"
       },
       "setEqual": {
+        "kind": "function"
+      },
+      "setExchangeRates": {
         "kind": "function"
       },
       "setIntersect": {
@@ -8992,6 +9826,9 @@
         "kind": "function"
       },
       "setUnion": {
+        "kind": "function"
+      },
+      "setUnitSystem": {
         "kind": "function"
       },
       "shapiroWilkTest": {
@@ -9092,6 +9929,9 @@
       },
       "slu": {
         "kind": "function"
+      },
+      "slug": {
+        "kind": "number"
       },
       "smallOmega": {
         "kind": "function"
@@ -9318,6 +10158,12 @@
       "summation": {
         "kind": "function"
       },
+      "survey_foot": {
+        "kind": "number"
+      },
+      "survey_mile": {
+        "kind": "number"
+      },
       "svds": {
         "kind": "function"
       },
@@ -9342,6 +10188,9 @@
       "symbolicProduct": {
         "kind": "function"
       },
+      "symbolicUnits": {
+        "kind": "function"
+      },
       "tDist": {
         "kind": "function"
       },
@@ -9362,6 +10211,12 @@
       },
       "taylor": {
         "kind": "function"
+      },
+      "tebi": {
+        "kind": "number"
+      },
+      "tera": {
+        "kind": "number"
       },
       "terminatePool": {
         "kind": "function"
@@ -9402,6 +10257,12 @@
       "toRadicals": {
         "kind": "function"
       },
+      "toSI": {
+        "kind": "function"
+      },
+      "toUnitSystem": {
+        "kind": "function"
+      },
       "toeplitz": {
         "kind": "function"
       },
@@ -9410,6 +10271,9 @@
       },
       "together": {
         "kind": "function"
+      },
+      "ton_TNT": {
+        "kind": "number"
       },
       "topologicalSort": {
         "kind": "function"
@@ -9458,6 +10322,12 @@
       },
       "triu": {
         "kind": "function"
+      },
+      "troy_ounce": {
+        "kind": "number"
+      },
+      "troy_pound": {
+        "kind": "number"
       },
       "truncatedNormalCDF": {
         "kind": "function"
@@ -9543,6 +10413,12 @@
       "unitImpulse": {
         "kind": "function"
       },
+      "unitInfo": {
+        "kind": "function"
+      },
+      "unitSystems": {
+        "kind": "function"
+      },
       "unitToRationalDimension": {
         "kind": "function"
       },
@@ -9562,6 +10438,9 @@
         "kind": "object"
       },
       "validateClosureSource": {
+        "kind": "function"
+      },
+      "value": {
         "kind": "function"
       },
       "valueAndDerivativeAt": {
@@ -9702,17 +10581,35 @@
       "xor": {
         "kind": "function"
       },
+      "yobi": {
+        "kind": "number"
+      },
+      "yocto": {
+        "kind": "number"
+      },
+      "yotta": {
+        "kind": "number"
+      },
       "zTransform": {
         "kind": "function"
       },
+      "zebi": {
+        "kind": "number"
+      },
       "zeckendorf": {
         "kind": "function"
+      },
+      "zepto": {
+        "kind": "number"
       },
       "zeros": {
         "kind": "function"
       },
       "zeta": {
         "kind": "function"
+      },
+      "zetta": {
+        "kind": "number"
       },
       "zipfPMF": {
         "kind": "function"
@@ -10773,14 +11670,59 @@
   },
   "@danielsimonjr/mathts-units": {
     ".": {
+      "$UnitSystem": {
+        "kind": "object"
+      },
       "ALL_UNITS": {
         "kind": "object"
+      },
+      "Around": {
+        "kind": "function"
+      },
+      "AroundBinding": {
+        "kind": "type"
+      },
+      "AroundReplace": {
+        "kind": "function"
+      },
+      "AroundValue": {
+        "kind": "type"
       },
       "BASE_UNITS": {
         "kind": "object"
       },
       "BEST_PREFIXES": {
         "kind": "object"
+      },
+      "BUILTIN_UNIT_SYSTEMS": {
+        "kind": "object"
+      },
+      "Btu_th": {
+        "kind": "number"
+      },
+      "CURRENCY_DIMENSION": {
+        "kind": "object"
+      },
+      "CURRENCY_META": {
+        "kind": "object"
+      },
+      "CheckUnitsResult": {
+        "kind": "type"
+      },
+      "ComplexOrReal": {
+        "kind": "type"
+      },
+      "CurrencyAmount": {
+        "kind": "type"
+      },
+      "CurrencyConvert": {
+        "kind": "function"
+      },
+      "CurrencyConvertOptions": {
+        "kind": "type"
+      },
+      "CurrencyMeta": {
+        "kind": "type"
       },
       "DERIVED_UNITS": {
         "kind": "object"
@@ -10791,10 +11733,40 @@
       "DimensionMismatchError": {
         "kind": "function"
       },
+      "DimensionPowerPair": {
+        "kind": "type"
+      },
+      "DimensionlessGroup": {
+        "kind": "type"
+      },
       "Dimensions": {
         "kind": "type"
       },
+      "EvaluateWithUnitsOptions": {
+        "kind": "type"
+      },
       "ExactScale": {
+        "kind": "type"
+      },
+      "FindUnitsOptions": {
+        "kind": "type"
+      },
+      "IndependentPhysicalQuantity": {
+        "kind": "function"
+      },
+      "IndependentPhysicalQuantityValue": {
+        "kind": "type"
+      },
+      "IndependentUnitDimension": {
+        "kind": "function"
+      },
+      "IndependentUnitDimensionValue": {
+        "kind": "type"
+      },
+      "InflationAdjust": {
+        "kind": "function"
+      },
+      "InflationAdjustOptions": {
         "kind": "type"
       },
       "IrrationalName": {
@@ -10806,23 +11778,98 @@
       "LN2_EXACT_SCALE": {
         "kind": "object"
       },
+      "MeanAround": {
+        "kind": "function"
+      },
+      "MixedMagnitude": {
+        "kind": "function"
+      },
+      "MixedMagnitudeValue": {
+        "kind": "type"
+      },
       "NAMED_IRRATIONALS": {
         "kind": "object"
       },
       "NAMED_SCALES": {
         "kind": "object"
       },
+      "NewUnitSystemOptions": {
+        "kind": "type"
+      },
+      "NondimensionalVariableInput": {
+        "kind": "type"
+      },
+      "NondimensionalizationOptions": {
+        "kind": "type"
+      },
+      "NondimensionalizationResult": {
+        "kind": "type"
+      },
+      "NondimensionalizationTransform": {
+        "kind": "function"
+      },
+      "NumericArrayInput": {
+        "kind": "type"
+      },
       "PI_EXACT_SCALE": {
         "kind": "object"
       },
+      "PhysicalConstantEntry": {
+        "kind": "type"
+      },
+      "PreparedUnitAxis": {
+        "kind": "type"
+      },
+      "Quantity": {
+        "kind": "function"
+      },
+      "QuantityArray": {
+        "kind": "function"
+      },
+      "QuantityArrayValue": {
+        "kind": "type"
+      },
+      "QuantityMagnitude": {
+        "kind": "function"
+      },
+      "QuantitySeriesLike": {
+        "kind": "type"
+      },
+      "QuantityUnit": {
+        "kind": "function"
+      },
+      "QuantityVariable": {
+        "kind": "function"
+      },
+      "QuantityVariableCanonicalUnit": {
+        "kind": "function"
+      },
+      "QuantityVariableDimensions": {
+        "kind": "function"
+      },
+      "QuantityVariableIdentifier": {
+        "kind": "function"
+      },
+      "QuantityVariablePhysicalQuantity": {
+        "kind": "function"
+      },
+      "QuantityVariableValue": {
+        "kind": "type"
+      },
       "REFUSED_UNIT_SPELLINGS": {
         "kind": "object"
+      },
+      "RemoveUnitOptions": {
+        "kind": "type"
       },
       "SI_DIMENSION_LENGTH": {
         "kind": "number"
       },
       "SI_PREFIXES": {
         "kind": "object"
+      },
+      "SeparatedUnits": {
+        "kind": "type"
       },
       "SiDimensionExponent": {
         "kind": "type"
@@ -10831,6 +11878,18 @@
         "kind": "type"
       },
       "SiDimensionVector": {
+        "kind": "type"
+      },
+      "SymbolicUnitsResult": {
+        "kind": "type"
+      },
+      "TargetUnits": {
+        "kind": "function"
+      },
+      "TargetUnitsSpec": {
+        "kind": "type"
+      },
+      "TemperatureScale": {
         "kind": "type"
       },
       "UNIT_ALIASES": {
@@ -10860,6 +11919,9 @@
       "UnitDef": {
         "kind": "type"
       },
+      "UnitInfoResult": {
+        "kind": "type"
+      },
       "UnitInstance": {
         "kind": "type"
       },
@@ -10875,23 +11937,86 @@
       "UnitRow": {
         "kind": "type"
       },
+      "UnitSystemAccessor": {
+        "kind": "type"
+      },
+      "UnitSystemSummary": {
+        "kind": "type"
+      },
+      "UnitaryMatrix": {
+        "kind": "function"
+      },
+      "UnitaryMatrixInput": {
+        "kind": "type"
+      },
+      "UnitaryMatrixOptions": {
+        "kind": "type"
+      },
+      "UnitaryMatrixQ": {
+        "kind": "function"
+      },
       "addExactScales": {
         "kind": "function"
       },
+      "atto": {
+        "kind": "number"
+      },
+      "barrel": {
+        "kind": "number"
+      },
+      "bbl": {
+        "kind": "number"
+      },
       "binaryExactScale": {
+        "kind": "function"
+      },
+      "blob": {
+        "kind": "number"
+      },
+      "calorie_IT": {
+        "kind": "number"
+      },
+      "carat": {
+        "kind": "number"
+      },
+      "centi": {
+        "kind": "number"
+      },
+      "checkUnits": {
         "kind": "function"
       },
       "clearExactScaleNumberCache": {
         "kind": "function"
       },
+      "constantPrecision": {
+        "kind": "function"
+      },
+      "constantUnit": {
+        "kind": "function"
+      },
+      "convert_temperature": {
+        "kind": "function"
+      },
+      "deci": {
+        "kind": "number"
+      },
       "decimalExactScale": {
         "kind": "function"
+      },
+      "deka": {
+        "kind": "number"
       },
       "dim": {
         "kind": "function"
       },
       "divideExactScales": {
         "kind": "function"
+      },
+      "evaluateWithUnits": {
+        "kind": "function"
+      },
+      "exa": {
+        "kind": "number"
       },
       "exactScaleNumberCacheSize": {
         "kind": "function"
@@ -10905,6 +12030,27 @@
       "exactScalesEqual": {
         "kind": "function"
       },
+      "exbi": {
+        "kind": "number"
+      },
+      "femto": {
+        "kind": "number"
+      },
+      "fermi": {
+        "kind": "number"
+      },
+      "find": {
+        "kind": "function"
+      },
+      "findConstant": {
+        "kind": "function"
+      },
+      "findUnits": {
+        "kind": "function"
+      },
+      "fluid_ounce_imp": {
+        "kind": "number"
+      },
       "formatExactScale": {
         "kind": "function"
       },
@@ -10912,6 +12058,12 @@
         "kind": "function"
       },
       "fromSiDimensions": {
+        "kind": "function"
+      },
+      "gallon_imp": {
+        "kind": "number"
+      },
+      "getExchangeRates": {
         "kind": "function"
       },
       "getPrefix": {
@@ -10926,7 +12078,40 @@
       "getUnitRow": {
         "kind": "function"
       },
+      "getUnitSystem": {
+        "kind": "function"
+      },
+      "gibi": {
+        "kind": "number"
+      },
+      "giga": {
+        "kind": "number"
+      },
+      "hecto": {
+        "kind": "number"
+      },
       "irrationalPower": {
+        "kind": "function"
+      },
+      "isAround": {
+        "kind": "function"
+      },
+      "isCurrencyAmount": {
+        "kind": "function"
+      },
+      "isIndependentPhysicalQuantity": {
+        "kind": "function"
+      },
+      "isIndependentUnitDimension": {
+        "kind": "function"
+      },
+      "isMixedMagnitude": {
+        "kind": "function"
+      },
+      "isQuantityArray": {
+        "kind": "function"
+      },
+      "isQuantityVariable": {
         "kind": "function"
       },
       "isRationalScale": {
@@ -10938,6 +12123,39 @@
       "isUnitValue": {
         "kind": "function"
       },
+      "kibi": {
+        "kind": "number"
+      },
+      "kilo": {
+        "kind": "number"
+      },
+      "lambda2nu": {
+        "kind": "function"
+      },
+      "mach": {
+        "kind": "number"
+      },
+      "mebi": {
+        "kind": "number"
+      },
+      "mega": {
+        "kind": "number"
+      },
+      "micro": {
+        "kind": "number"
+      },
+      "micron": {
+        "kind": "number"
+      },
+      "milli": {
+        "kind": "number"
+      },
+      "mmHg": {
+        "kind": "number"
+      },
+      "money": {
+        "kind": "function"
+      },
       "multiplyExactScales": {
         "kind": "function"
       },
@@ -10947,8 +12165,44 @@
       "namedIrrationalScale": {
         "kind": "function"
       },
+      "nano": {
+        "kind": "number"
+      },
+      "nautical_mile": {
+        "kind": "number"
+      },
+      "newUnitSystem": {
+        "kind": "function"
+      },
+      "nu2lambda": {
+        "kind": "function"
+      },
+      "pebi": {
+        "kind": "number"
+      },
+      "peta": {
+        "kind": "number"
+      },
+      "physical_constants": {
+        "kind": "object"
+      },
+      "pico": {
+        "kind": "number"
+      },
       "powerExactScale": {
         "kind": "function"
+      },
+      "precision": {
+        "kind": "function"
+      },
+      "prepareUnitAxis": {
+        "kind": "function"
+      },
+      "quecto": {
+        "kind": "number"
+      },
+      "quetta": {
+        "kind": "number"
       },
       "ratioExactScale": {
         "kind": "function"
@@ -10959,10 +12213,73 @@
       "readUnitScale": {
         "kind": "function"
       },
+      "removeUnit": {
+        "kind": "function"
+      },
+      "removeUnitSystem": {
+        "kind": "function"
+      },
+      "resetExchangeRates": {
+        "kind": "function"
+      },
+      "ronna": {
+        "kind": "number"
+      },
+      "ronto": {
+        "kind": "number"
+      },
+      "scipyConstants": {
+        "kind": "object"
+      },
+      "separateUnits": {
+        "kind": "function"
+      },
+      "setExchangeRates": {
+        "kind": "function"
+      },
+      "setUnitSystem": {
+        "kind": "function"
+      },
+      "slug": {
+        "kind": "number"
+      },
+      "survey_foot": {
+        "kind": "number"
+      },
+      "survey_mile": {
+        "kind": "number"
+      },
+      "symbolicUnits": {
+        "kind": "function"
+      },
+      "tebi": {
+        "kind": "number"
+      },
+      "tera": {
+        "kind": "number"
+      },
+      "toSI": {
+        "kind": "function"
+      },
       "toSiDimensionVector": {
         "kind": "function"
       },
       "toSiDimensions": {
+        "kind": "function"
+      },
+      "toUnitSystem": {
+        "kind": "function"
+      },
+      "ton_TNT": {
+        "kind": "number"
+      },
+      "troy_ounce": {
+        "kind": "number"
+      },
+      "troy_pound": {
+        "kind": "number"
+      },
+      "unitInfo": {
         "kind": "function"
       },
       "unitPrefixExactScale": {
@@ -10976,6 +12293,30 @@
       },
       "unitRowValue": {
         "kind": "function"
+      },
+      "unitSystems": {
+        "kind": "function"
+      },
+      "value": {
+        "kind": "function"
+      },
+      "yobi": {
+        "kind": "number"
+      },
+      "yocto": {
+        "kind": "number"
+      },
+      "yotta": {
+        "kind": "number"
+      },
+      "zebi": {
+        "kind": "number"
+      },
+      "zepto": {
+        "kind": "number"
+      },
+      "zetta": {
+        "kind": "number"
       }
     }
   },

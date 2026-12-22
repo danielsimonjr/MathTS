@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1440 exports).
+> `@danielsimonjr/mathts-functions` (1555 exports).
 
 ### Functions by category
 
@@ -1161,7 +1161,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `wishartSample` (statistics)
 `zipfPMF` (statistics)
 
-**Linear Algebra** (106):
+**Linear Algebra** (108):
 `bicgstab` (numeric)
 `blockDiag` (composite)
 `care` (numeric)
@@ -1265,6 +1265,8 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `transpose` (typed)
 `tril` (numeric)
 `triu` (numeric)
+`UnitaryMatrix` (typed)
+`UnitaryMatrixQ` (typed)
 `usolve` (factories)
 `usolveAll` (factories)
 `vander` (numeric)
@@ -1300,7 +1302,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `subset` (factories)
 `zeros` (factories)
 
-**Algebra** (50):
+**Algebra** (51):
 `apart` (typed)
 `cancel` (typed)
 `coefficientList` (typed)
@@ -1337,6 +1339,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `reduce` (typed)
 `resolve` (factories)
 `resultant` (typed)
+`rewrite` (typed)
 `simplify` (factories)
 `simplifyConstant` (factories)
 `simplifyCore` (factories)
@@ -1774,13 +1777,70 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `setSymDifference` (typed)
 `setUnion` (typed)
 
-**Units** (6):
+**Units** (55):
+`Around` (typed)
+`AroundReplace` (typed)
+`checkUnits` (typed)
+`convert_temperature` (typed)
 `createUnit` (factories)
+`CurrencyConvert` (typed)
+`evaluateWithUnits` (typed)
+`findUnits` (typed)
+`getExchangeRates` (typed)
+`getUnitDef` (typed)
+`getUnitSystem` (typed)
+`IndependentPhysicalQuantity` (typed)
+`IndependentUnitDimension` (typed)
+`InflationAdjust` (typed)
+`isAround` (typed)
+`isCurrencyAmount` (typed)
+`isIndependentPhysicalQuantity` (typed)
+`isIndependentUnitDimension` (typed)
+`isMixedMagnitude` (typed)
+`isQuantityArray` (typed)
+`isQuantityVariable` (typed)
+`lambda2nu` (typed)
+`MeanAround` (typed)
+`MixedMagnitude` (typed)
+`money` (typed)
+`newUnitSystem` (typed)
+`NondimensionalizationTransform` (typed)
+`nu2lambda` (typed)
+`prepareUnitAxis` (typed)
+`Quantity` (typed)
+`QuantityArray` (typed)
+`QuantityMagnitude` (typed)
+`QuantityUnit` (typed)
+`QuantityVariable` (typed)
+`QuantityVariableCanonicalUnit` (typed)
+`QuantityVariableDimensions` (typed)
+`QuantityVariableIdentifier` (typed)
+`QuantityVariablePhysicalQuantity` (typed)
+`removeUnit` (typed)
+`removeUnitSystem` (typed)
+`resetExchangeRates` (typed)
+`separateUnits` (typed)
+`setExchangeRates` (typed)
+`setUnitSystem` (typed)
 `splitUnit` (factories)
+`symbolicUnits` (typed)
+`TargetUnits` (typed)
 `to` (typed)
 `toBest` (typed)
+`toSI` (typed)
+`toUnitSystem` (typed)
 `unit` (factories)
+`unitInfo` (typed)
+`unitSystems` (typed)
 `unitToRationalDimension` (scalar)
+
+**Physical Constants** (6):
+`constantPrecision` (typed)
+`constantUnit` (typed)
+`find` (typed)
+`findConstant` (typed)
+`precision` (typed)
+`value` (typed)
 
 **Complex Number Utilities** (6):
 `arg` (typed)
@@ -2046,21 +2106,35 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 
-### Constants & values (73)
+### Constants & values (130)
 
+`$UnitSystem`
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
+`atto`
 `avogadro`
+`barrel`
+`bbl`
+`blob`
 `bohrMagneton`
 `bohrRadius`
 `boltzmann`
+`Btu_th`
+`BUILTIN_UNIT_SYSTEMS`
+`calorie_IT`
+`carat`
 `CAS_BATCH_THRESHOLD`
+`centi`
 `CENTRALITY_WORKER_THRESHOLD`
 `classicalElectronRadius`
 `conductanceQuantum`
 `coulomb`
 `coulombConstant`
+`CURRENCY_DIMENSION`
+`CURRENCY_META`
+`deci`
 `DEFAULT_MUTATION_WEIGHTS`
+`deka`
 `deuteronMass`
 `DIST_WORKER_THRESHOLD`
 `EARTH_RADIUS_KM`
@@ -2069,12 +2143,20 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `electronMass`
 `elementaryCharge`
 `EVALUATE_SCOPE_OMIT`
+`exa`
+`exbi`
 `faraday`
+`femto`
+`fermi`
 `fermiCoupling`
 `fineStructure`
 `firstRadiation`
+`fluid_ounce_imp`
+`gallon_imp`
 `gasConstant`
 `GAUSS_WORKER_THRESHOLD`
+`gibi`
+`giga`
 `GL4_A`
 `GL4_B`
 `GL4_C`
@@ -2084,21 +2166,37 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `gravitationConstant`
 `gravity`
 `hartreeEnergy`
+`hecto`
 `inverseConductanceQuantum`
 `josephson`
+`kibi`
+`kilo`
 `klitzing`
 `loschmidt`
+`mach`
 `magneticConstant`
 `magneticFluxQuantum`
 `MASS_PROPERTY_SHAPES`
+`mebi`
+`mega`
+`micro`
+`micron`
+`milli`
+`mmHg`
 `molarMass`
 `molarMassC12`
 `molarPlanckConstant`
 `molarVolume`
 `MUTATE_CONSTANT_NEGATE_PROBABILITY`
+`nano`
+`nautical_mile`
 `neutronMass`
 `nodeOperations`
 `nuclearMagneton`
+`pebi`
+`peta`
+`physical_constants`
+`pico`
 `planckCharge`
 `planckConstant`
 `planckLength`
@@ -2107,20 +2205,39 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `planckTime`
 `protonMass`
 `quantumOfCirculation`
+`quecto`
+`quetta`
 `reducedPlanckConstant`
+`ronna`
+`ronto`
 `rydberg`
 `sackurTetrode`
 `scalar`
+`scipyConstants`
 `secondRadiation`
 `simplifyUtil`
+`slug`
 `spectralRadiance`
 `speedOfLight`
 `stefanBoltzmann`
+`survey_foot`
+`survey_mile`
+`tebi`
+`tera`
 `thomsonCrossSection`
+`ton_TNT`
+`troy_ounce`
+`troy_pound`
 `vacuumImpedance`
 `WASM_INTERP_THRESHOLD`
 `weakMixingAngle`
 `wienDisplacement`
+`yobi`
+`yocto`
+`yotta`
+`zebi`
+`zepto`
+`zetta`
 
 ### Classes & types (16)
 
