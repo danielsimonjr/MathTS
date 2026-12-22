@@ -10,6 +10,7 @@ import {
   _selectInitialStep,
   _underflowError,
 } from './stiff.js';
+import { _resolveStepMonitor } from './ode-options.js';
 import type { ForcingFunction, ODEOptions } from './types.js';
 
 // ---------------------------------------------------------------------------------------------
@@ -179,6 +180,7 @@ export function radauSolve(
 
   const tOut: number[] = [t];
   const yOut: number[][] = [y.slice()];
+  const onStep = _resolveStepMonitor(options);
   let acceptedSteps = 0;
   let attempts = 0;
   const attemptCap = odeMaxAttempts(maxIter);
@@ -274,6 +276,7 @@ export function radauSolve(
     tOut.push(t);
     yOut.push(y.slice());
     acceptedSteps++;
+    onStep?.(t, y.slice(), acceptedSteps);
     hAbs *= factor;
 
     if (attempts >= attemptCap && (dir > 0 ? t < tf : t > tf)) {

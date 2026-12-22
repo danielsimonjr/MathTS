@@ -6,6 +6,7 @@ import {
   odeMaxStepsError,
 } from './step-limit.js';
 import { DenseMatrix, lu, luSolve } from '@danielsimonjr/mathts-matrix';
+import { _resolveStepMonitor } from './ode-options.js';
 import type { ForcingFunction, ODEOptions } from './types.js';
 
 /**
@@ -194,6 +195,7 @@ function _linearlyImplicitDriver(
 
   const tOut: number[] = [t];
   const yOut: number[][] = [y.slice()];
+  const onStep = _resolveStepMonitor(options);
   let acceptedSteps = 0;
   let attempts = 0;
   const attemptCap = odeMaxAttempts(maxIter);
@@ -228,6 +230,7 @@ function _linearlyImplicitDriver(
       tOut.push(t);
       yOut.push(y.slice());
       acceptedSteps++;
+      onStep?.(t, y.slice(), acceptedSteps);
     }
     h *= Math.min(
       control.growMax,
@@ -506,8 +509,10 @@ function _minStep(t: number): number {
 }
 
 export {
+  _allFinite,
   _fAccepted,
   _fArr,
+  _fdTimeDerivative,
   _jacobianAt,
   _minStep,
   _newtonTol,

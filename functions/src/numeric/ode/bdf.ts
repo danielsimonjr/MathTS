@@ -11,6 +11,7 @@ import {
   _selectInitialStep,
   _underflowError,
 } from './stiff.js';
+import { _resolveStepMonitor } from './ode-options.js';
 import type { ForcingFunction, ODEOptions } from './types.js';
 
 // ---------------------------------------------------------------------------------------------
@@ -177,6 +178,7 @@ export function bdfSolve(
 
   const tOut: number[] = [t];
   const yOut: number[][] = [y.slice()];
+  const onStep = _resolveStepMonitor(options);
   let acceptedSteps = 0;
   let attempts = 0;
   const attemptCap = odeMaxAttempts(maxIter);
@@ -265,6 +267,7 @@ export function bdfSolve(
         tOut.push(t);
         yOut.push(y.slice());
         acceptedSteps++;
+        onStep?.(t, y.slice(), acceptedSteps);
       }
     }
 

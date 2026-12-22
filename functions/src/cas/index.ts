@@ -35,3 +35,5 @@ export {
   type PeriodicSingularity,
   type SingularityKind,
 } from './symbolic-core/singularities.js';
+
+export { Wronskian, type WronskianOptions } from './symbolic-core/wronskian.js';
