@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1504 exports).
+> `@danielsimonjr/mathts-functions` (1532 exports).
 
 ### Functions by category
 
@@ -1269,11 +1269,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (30):
+**Matrix Construction & Manipulation** (43):
 `apply` (factories)
+`argpartition` (typed)
+`argsort` (typed)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
+`csort` (typed)
 `diag` (factories)
 `diff` (factories)
 `filter` (factories)
@@ -1284,19 +1287,29 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
+`issorted` (typed)
+`issortedrows` (typed)
+`lexsort` (typed)
 `map` (factories)
 `mapSlices` (factories)
 `matrixFromColumns` (factories)
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
 `ones` (factories)
+`order` (typed)
+`partition` (typed)
 `partitionSelect` (factories)
 `range` (factories)
 `reshape` (factories)
 `resize` (factories)
+`reverse` (typed)
 `row` (factories)
+`rsort` (typed)
+`searchsorted` (typed)
 `size` (factories)
 `sort` (factories)
+`sortArray` (typed)
+`sortrows` (typed)
 `squeeze` (factories)
 `subset` (factories)
 `zeros` (factories)
@@ -1760,8 +1773,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `wilcoxon` (statistics)
 `wilsonInterval` (statistics)
 
-**Set Operations** (13):
+**Set Operations** (29):
+`indices` (typed)
+`intersect1d` (typed)
+`intersectSet` (typed)
+`isin` (typed)
+`ismember` (typed)
+`ismembertol` (typed)
 `setCartesian` (typed)
+`setdiff` (typed)
 `setDifference` (typed)
 `setDisjoint` (typed)
 `setDistinct` (typed)
@@ -1774,6 +1794,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `setSize` (typed)
 `setSymDifference` (typed)
 `setUnion` (typed)
+`setxor` (typed)
+`union` (typed)
+`union1d` (typed)
+`unique` (typed)
+`uniqueAll` (typed)
+`uniqueCounts` (typed)
+`uniqueInverse` (typed)
+`uniquetol` (typed)
+`uniqueValues` (typed)
 
 **Units** (6):
 `createUnit` (factories)
@@ -1887,7 +1916,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (211):
+**Other exports (uncategorized)** (210):
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
@@ -1986,7 +2015,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `fullLike` (typed)
 `geomspace` (typed)
 `importFactory` (support)
-`indices` (typed)
 `inexactNumberQ` (typed)
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)

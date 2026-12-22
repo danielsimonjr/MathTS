@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1504** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1532** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -1709,27 +1709,38 @@ const { values, eigenvectors } = eigs(A); // eigenvectors: [{ value, vector }, .
 
 ## Matrix Construction & Manipulation
 
-| Function                                         | Description                                         |
-| ------------------------------------------------ | --------------------------------------------------- |
-| `identity(n)`                                    | Identity matrix                                     |
-| `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                                 |
-| `diag(v[, k])`                                   | Diagonal matrix (offset `k`) or diagonal extraction |
-| `range(start, end[, step[, includeEnd]])`        | Numeric range                                       |
-| `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors                           |
-| `matrixFromFunction(size, fn)`                   | Build matrix from a generator                       |
-| `concat(...)`                                    | Concatenate matrices                                |
-| `reshape(A, size)` / `resize(A, size)`           | Reshape (one `-1` is inferred) / resize             |
-| `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims                       |
-| `subset(A, index[, replacement])`                | Get/set a submatrix                                 |
-| `size(A)` / `count(A)`                           | Dimensions / element count                          |
-| `column(A, i)` / `row(A, i)`                     | Extract a column / row                              |
-| `diff(A[, axis])`                                | Discrete differences                                |
-| `sort(A[, compare])`                             | Sort a one-dimensional collection                   |
-| `partitionSelect(A, k)`                          | kth smallest element (zero-based) via partitioning  |
-| `map` / `forEach` / `filter`                     | Functional iteration                                |
-| `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                  |
-| `getMatrixDataType(A)`                           | Detect element data type                            |
-| `indexFn(...ranges)`                             | Construct an `Index` object                         |
+| Function                                         | Description                                                                             |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `identity(n)`                                    | Identity matrix                                                                         |
+| `zeros(...dims)` / `ones(...dims)`               | Zero / one matrices                                                                     |
+| `diag(v[, k])`                                   | Diagonal matrix (offset `k`) or diagonal extraction                                     |
+| `range(start, end[, step[, includeEnd]])`        | Numeric range                                                                           |
+| `matrixFromRows(...)` / `matrixFromColumns(...)` | Build matrix from vectors                                                               |
+| `matrixFromFunction(size, fn)`                   | Build matrix from a generator                                                           |
+| `concat(...)`                                    | Concatenate matrices                                                                    |
+| `reshape(A, size)` / `resize(A, size)`           | Reshape (one `-1` is inferred) / resize                                                 |
+| `flatten(A)` / `squeeze(A)`                      | Flatten / drop singleton dims                                                           |
+| `subset(A, index[, replacement])`                | Get/set a submatrix                                                                     |
+| `size(A)` / `count(A)`                           | Dimensions / element count                                                              |
+| `column(A, i)` / `row(A, i)`                     | Extract a column / row                                                                  |
+| `diff(A[, axis])`                                | Discrete differences                                                                    |
+| `sort(A[, compare])`                             | Sort a one-dimensional collection (mathjs-compatible)                                   |
+| `sortArray(A[, axisOrOpts[, opts]])`             | Non-mutating N-D stable sort (`axis`, `direction`, `missingPlacement`, `returnIndices`) |
+| `argsort(A[, axisOrOpts[, opts]])`               | Stable 0-based sort permutation indices along `axis` (NumPy `argsort`)                  |
+| `searchsorted(a, v[, sideOrOpts[, sorter]])`     | Binary search insertion indices in sorted 1-D array (NumPy `searchsorted`)              |
+| `lexsort(keys[, axis])`                          | Indirect stable lexicographic sort (last key primary; NumPy `lexsort`)                  |
+| `partition(A, kth[, axis])`                      | Linear-time partitioned copy at `kth` along `axis` (NumPy `partition`)                  |
+| `argpartition(A, kth[, axis])`                   | Indirect partition indices at `kth` along `axis` (NumPy `argpartition`)                 |
+| `partitionSelect(A, k)`                          | kth smallest element (zero-based) via partitioning (mathjs-compatible)                  |
+| `issorted(A[, dirOrAxis[, opts]])`               | Test whether array is sorted (`ascend`, `descend`, `monotonic`, `strict*`; MATLAB)      |
+| `sortrows(A[, col[, dir[, opts]]])`              | Sort 2-D matrix rows lexicographically (signed MATLAB columns, `returnIndices`)         |
+| `issortedrows(A[, col[, dir[, opts]]])`          | Test whether 2-D matrix rows are sorted lexicographically (MATLAB)                      |
+| `csort(A, n[, opts])` / `rsort(A, n[, opts])`    | Sort rows by column `n` / columns by row `n` (Mathcad `csort` / `rsort`)                |
+| `order(v[, opts])` / `reverse(A[, axis])`        | Ascending sort indices / reverse vector or matrix rows (Mathcad `order` / `reverse`)    |
+| `map` / `forEach` / `filter`                     | Functional iteration                                                                    |
+| `mapSlices(A, dim, fn)`                          | Apply a function along a dimension                                                      |
+| `getMatrixDataType(A)`                           | Detect element data type                                                                |
+| `indexFn(...ranges)`                             | Construct an `Index` object                                                             |
 
 ### Details
 
@@ -2982,21 +2993,32 @@ studentTTest([2.1, 2.5, 2.3], [3.1, 3.5, 2.9]);
 
 ## Set Operations
 
-| Function                 | Description                                                       | Types | Accel |
-| ------------------------ | ----------------------------------------------------------------- | ----- | ----- |
-| `setUnion(a, b)`         | Union of two multisets                                            | Array | —     |
-| `setIntersect(a, b)`     | Intersection of two multisets                                     | Array | —     |
-| `setDifference(a, b)`    | Elements of `a` not in `b` (multiset difference)                  | Array | —     |
-| `setSymDifference(a, b)` | Symmetric difference of two multisets                             | Array | —     |
-| `setCartesian(a, b)`     | Cartesian product — all ordered pairs                             | Array | —     |
-| `setPowerset(a)`         | All subsets ordered by size                                       | Array | —     |
-| `setDistinct(a)`         | Distinct elements (remove duplicates)                             | Array | —     |
-| `setMultiplicity(e, a)`  | Count occurrences of element `e` in multiset `a`                  | Array | —     |
-| `setIsSubset(a, b)`      | True when every element of `a` (with multiplicity) appears in `b` | Array | —     |
-| `setSize(a[, unique])`   | Element count; pass `true` for distinct count                     | Array | —     |
-| `setIsSuperset(a, b)`    | True when every element of `b` (with multiplicity) appears in `a` | Array | —     |
-| `setEqual(a, b)`         | True when `a` and `b` are equal as multisets                      | Array | —     |
-| `setDisjoint(a, b)`      | True when `a` and `b` share no elements                           | Array | —     |
+| Function                                         | Description                                                                                     | Types | Accel |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------- | ----- | ----- |
+| `setUnion(a, b)`                                 | Union of two multisets                                                                          | Array | —     |
+| `setIntersect(a, b)`                             | Intersection of two multisets                                                                   | Array | —     |
+| `setDifference(a, b)`                            | Elements of `a` not in `b` (multiset difference)                                                | Array | —     |
+| `setSymDifference(a, b)`                         | Symmetric difference of two multisets                                                           | Array | —     |
+| `setCartesian(a, b)`                             | Cartesian product — all ordered pairs                                                           | Array | —     |
+| `setPowerset(a)`                                 | All subsets ordered by size                                                                     | Array | —     |
+| `setDistinct(a)`                                 | Distinct elements (remove duplicates)                                                           | Array | —     |
+| `setMultiplicity(e, a)`                          | Count occurrences of element `e` in multiset `a`                                                | Array | —     |
+| `setIsSubset(a, b)`                              | True when every element of `a` (with multiplicity) appears in `b`                               | Array | —     |
+| `setSize(a[, unique])`                           | Element count; pass `true` for distinct count                                                   | Array | —     |
+| `setIsSuperset(a, b)`                            | True when every element of `b` (with multiplicity) appears in `a`                               | Array | —     |
+| `setEqual(a, b)`                                 | True when `a` and `b` are equal as multisets                                                    | Array | —     |
+| `setDisjoint(a, b)`                              | True when `a` and `b` share no elements                                                         | Array | —     |
+| `unique(a[, opts])`                              | Unique values/slices with `returnIndex`, `returnInverse`, `returnCounts`, `axis`, `stable`      | Array | —     |
+| `uniqueAll(a)` / `uniqueCounts(a)`               | NumPy 2 Array API unique outputs (`values`, `indices`, `inverseIndices`, `counts`)              | Array | —     |
+| `uniqueInverse(a)` / `uniqueValues(a)`           | NumPy 2 Array API unique values and shaped inverse indices                                      | Array | —     |
+| `uniquetol(a[, tol[, opts]])`                    | Unique numeric values or rows within relative tolerance `tol * dataScale` (MATLAB)              | Array | —     |
+| `isin(elem, test[, opts])`                       | Element-wise membership test preserving shape (`invert`, `assumeUnique`; NumPy)                 | Array | —     |
+| `ismember(a, b[, opts])`                         | Element or row membership mask and 0-based `locb` indices (MATLAB)                              | Array | —     |
+| `ismembertol(a, b[, tol[, opts]])`               | Numeric membership within relative tolerance (`byRows`, `dataScale`, `outputAllIndices`)        | Array | —     |
+| `intersect1d(a, b[, opts])`                      | Sorted 1-D unique intersection with optional `returnIndices` (NumPy)                            | Array | —     |
+| `intersectSet(a, b[, opts])`                     | MATLAB set intersection (`sorted`/`stable`, `rows`, `returnIndices`; geometry intersect intact) | Array | —     |
+| `union1d(a, b)` / `union(a, b[, opts])`          | Sorted 1-D unique union (NumPy) and MATLAB `union` (`sorted`/`stable`, `rows`, `returnIndices`) | Array | —     |
+| `setdiff(a, b[, opts])` / `setxor(a, b[, opts])` | MATLAB set difference and symmetric difference (`sorted`/`stable`, `rows`, `returnIndices`)     | Array | —     |
 
 ### Details
 
@@ -3392,7 +3414,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1504 exports).
+> `@danielsimonjr/mathts-functions` (1532 exports).
 
 ### Functions by category
 
@@ -4010,11 +4032,14 @@ await terminatePool();
 `usolveAll` (factories)
 `vander` (numeric)
 
-**Matrix Construction & Manipulation** (30):
+**Matrix Construction & Manipulation** (43):
 `apply` (factories)
+`argpartition` (typed)
+`argsort` (typed)
 `column` (factories)
 `concat` (factories)
 `count` (factories)
+`csort` (typed)
 `diag` (factories)
 `diff` (factories)
 `filter` (factories)
@@ -4025,19 +4050,29 @@ await terminatePool();
 `identity` (factories)
 `index` (factories)
 `indexFn` (factories)
+`issorted` (typed)
+`issortedrows` (typed)
+`lexsort` (typed)
 `map` (factories)
 `mapSlices` (factories)
 `matrixFromColumns` (factories)
 `matrixFromFunction` (factories)
 `matrixFromRows` (factories)
 `ones` (factories)
+`order` (typed)
+`partition` (typed)
 `partitionSelect` (factories)
 `range` (factories)
 `reshape` (factories)
 `resize` (factories)
+`reverse` (typed)
 `row` (factories)
+`rsort` (typed)
+`searchsorted` (typed)
 `size` (factories)
 `sort` (factories)
+`sortArray` (typed)
+`sortrows` (typed)
 `squeeze` (factories)
 `subset` (factories)
 `zeros` (factories)
@@ -4501,8 +4536,15 @@ await terminatePool();
 `wilcoxon` (statistics)
 `wilsonInterval` (statistics)
 
-**Set Operations** (13):
+**Set Operations** (29):
+`indices` (typed)
+`intersect1d` (typed)
+`intersectSet` (typed)
+`isin` (typed)
+`ismember` (typed)
+`ismembertol` (typed)
 `setCartesian` (typed)
+`setdiff` (typed)
 `setDifference` (typed)
 `setDisjoint` (typed)
 `setDistinct` (typed)
@@ -4515,6 +4557,15 @@ await terminatePool();
 `setSize` (typed)
 `setSymDifference` (typed)
 `setUnion` (typed)
+`setxor` (typed)
+`union` (typed)
+`union1d` (typed)
+`unique` (typed)
+`uniqueAll` (typed)
+`uniqueCounts` (typed)
+`uniqueInverse` (typed)
+`uniquetol` (typed)
+`uniqueValues` (typed)
 
 **Units** (6):
 `createUnit` (factories)
@@ -4628,7 +4679,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (211):
+**Other exports (uncategorized)** (210):
 `arange` (typed)
 `array` (typed)
 `asarray` (typed)
@@ -4727,7 +4778,6 @@ await terminatePool();
 `fullLike` (typed)
 `geomspace` (typed)
 `importFactory` (support)
-`indices` (typed)
 `inexactNumberQ` (typed)
 `intervalIntersection` (numeric)
 `intervalMemberQ` (numeric)

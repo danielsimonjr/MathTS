@@ -1,0 +1,1028 @@
+{
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sort_and_argsort": [
+    {
+      "label": "1d_ints",
+      "input": [3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5],
+      "axis": -1,
+      "sorted": [1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9],
+      "argsort": [1, 3, 6, 0, 9, 2, 4, 8, 10, 7, 5]
+    },
+    {
+      "label": "1d_specials",
+      "input": [3.0, "NaN", "-0", 0.0, "NaN", 1.0, 3.0, "-Inf", "Inf"],
+      "axis": -1,
+      "sorted": ["-Inf", "-0", 0.0, 1.0, 3.0, 3.0, "Inf", "NaN", "NaN"],
+      "argsort": [7, 2, 3, 5, 0, 6, 8, 1, 4]
+    },
+    {
+      "label": "1d_empty",
+      "input": [],
+      "axis": -1,
+      "sorted": [],
+      "argsort": []
+    },
+    {
+      "label": "1d_single",
+      "input": [42],
+      "axis": -1,
+      "sorted": [42],
+      "argsort": [0]
+    },
+    {
+      "label": "1d_ties",
+      "input": [2, 1, 2, 1, 2, 1],
+      "axis": -1,
+      "sorted": [1, 1, 1, 2, 2, 2],
+      "argsort": [1, 3, 5, 0, 2, 4]
+    },
+    {
+      "label": "1d_strings",
+      "input": ["banana", "apple", "cherry", "apple", "10", "2"],
+      "axis": -1,
+      "sorted": ["10", "2", "apple", "apple", "banana", "cherry"],
+      "argsort": [4, 5, 1, 3, 0, 2]
+    },
+    {
+      "label": "2d_axis_neg1",
+      "input": [
+        [3, 1, 2],
+        [2, 1, 3]
+      ],
+      "axis": -1,
+      "sorted": [
+        [1, 2, 3],
+        [1, 2, 3]
+      ],
+      "argsort": [
+        [1, 2, 0],
+        [1, 0, 2]
+      ]
+    },
+    {
+      "label": "2d_axis_0",
+      "input": [
+        [3, 1, 2],
+        [2, 1, 3]
+      ],
+      "axis": 0,
+      "sorted": [
+        [2, 1, 2],
+        [3, 1, 3]
+      ],
+      "argsort": [
+        [1, 0, 0],
+        [0, 1, 1]
+      ]
+    },
+    {
+      "label": "2d_axis_1",
+      "input": [
+        [3, 1, 2],
+        [2, 1, 3]
+      ],
+      "axis": 1,
+      "sorted": [
+        [1, 2, 3],
+        [1, 2, 3]
+      ],
+      "argsort": [
+        [1, 2, 0],
+        [1, 0, 2]
+      ]
+    },
+    {
+      "label": "2d_axis_none",
+      "input": [
+        [3, 1, 2],
+        [2, 1, 3]
+      ],
+      "axis": null,
+      "sorted": [1, 1, 2, 2, 3, 3],
+      "argsort": [1, 4, 2, 3, 0, 5]
+    },
+    {
+      "label": "2d_nan_axis_0",
+      "input": [
+        [3.0, "NaN"],
+        [1.0, 2.0],
+        ["NaN", 1.0]
+      ],
+      "axis": 0,
+      "sorted": [
+        [1.0, 1.0],
+        [3.0, 2.0],
+        ["NaN", "NaN"]
+      ],
+      "argsort": [
+        [1, 2],
+        [0, 1],
+        [2, 0]
+      ]
+    },
+    {
+      "label": "3d_axis_1",
+      "input": [
+        [
+          [10, 11],
+          [8, 9],
+          [6, 7]
+        ],
+        [
+          [4, 5],
+          [2, 3],
+          [0, 1]
+        ]
+      ],
+      "axis": 1,
+      "sorted": [
+        [
+          [6, 7],
+          [8, 9],
+          [10, 11]
+        ],
+        [
+          [0, 1],
+          [2, 3],
+          [4, 5]
+        ]
+      ],
+      "argsort": [
+        [
+          [2, 2],
+          [1, 1],
+          [0, 0]
+        ],
+        [
+          [2, 2],
+          [1, 1],
+          [0, 0]
+        ]
+      ]
+    },
+    {
+      "label": "3d_axis_none",
+      "input": [
+        [
+          [4, 2],
+          [3, 1]
+        ],
+        [
+          [8, 6],
+          [7, 5]
+        ]
+      ],
+      "axis": null,
+      "sorted": [1, 2, 3, 4, 5, 6, 7, 8],
+      "argsort": [3, 1, 2, 0, 7, 5, 6, 4]
+    }
+  ],
+  "searchsorted": [
+    {
+      "label": "nan_array_left_0.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 0.0,
+      "side": "left",
+      "sorter": null,
+      "expected": 0
+    },
+    {
+      "label": "nan_array_left_1.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 1.0,
+      "side": "left",
+      "sorter": null,
+      "expected": 0
+    },
+    {
+      "label": "nan_array_left_2.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 2.0,
+      "side": "left",
+      "sorter": null,
+      "expected": 1
+    },
+    {
+      "label": "nan_array_left_2.5",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 2.5,
+      "side": "left",
+      "sorter": null,
+      "expected": 3
+    },
+    {
+      "label": "nan_array_left_3.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 3.0,
+      "side": "left",
+      "sorter": null,
+      "expected": 3
+    },
+    {
+      "label": "nan_array_left_4.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 4.0,
+      "side": "left",
+      "sorter": null,
+      "expected": 4
+    },
+    {
+      "label": "nan_array_left_NaN",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": "NaN",
+      "side": "left",
+      "sorter": null,
+      "expected": 4
+    },
+    {
+      "label": "nan_array_left_Inf",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": "Inf",
+      "side": "left",
+      "sorter": null,
+      "expected": 4
+    },
+    {
+      "label": "nan_array_left_-Inf",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": "-Inf",
+      "side": "left",
+      "sorter": null,
+      "expected": 0
+    },
+    {
+      "label": "nan_array_right_0.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 0.0,
+      "side": "right",
+      "sorter": null,
+      "expected": 0
+    },
+    {
+      "label": "nan_array_right_1.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 1.0,
+      "side": "right",
+      "sorter": null,
+      "expected": 1
+    },
+    {
+      "label": "nan_array_right_2.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 2.0,
+      "side": "right",
+      "sorter": null,
+      "expected": 3
+    },
+    {
+      "label": "nan_array_right_2.5",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 2.5,
+      "side": "right",
+      "sorter": null,
+      "expected": 3
+    },
+    {
+      "label": "nan_array_right_3.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 3.0,
+      "side": "right",
+      "sorter": null,
+      "expected": 4
+    },
+    {
+      "label": "nan_array_right_4.0",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": 4.0,
+      "side": "right",
+      "sorter": null,
+      "expected": 4
+    },
+    {
+      "label": "nan_array_right_NaN",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": "NaN",
+      "side": "right",
+      "sorter": null,
+      "expected": 6
+    },
+    {
+      "label": "nan_array_right_Inf",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": "Inf",
+      "side": "right",
+      "sorter": null,
+      "expected": 4
+    },
+    {
+      "label": "nan_array_right_-Inf",
+      "a": [1.0, 2.0, 2.0, 3.0, "NaN", "NaN"],
+      "v": "-Inf",
+      "side": "right",
+      "sorter": null,
+      "expected": 0
+    },
+    {
+      "label": "signed_zero_left_-0",
+      "a": [-1.0, "-0", 0.0, 1.0],
+      "v": "-0",
+      "side": "left",
+      "sorter": null,
+      "expected": 1
+    },
+    {
+      "label": "signed_zero_left_0.0",
+      "a": [-1.0, "-0", 0.0, 1.0],
+      "v": 0.0,
+      "side": "left",
+      "sorter": null,
+      "expected": 1
+    },
+    {
+      "label": "signed_zero_right_-0",
+      "a": [-1.0, "-0", 0.0, 1.0],
+      "v": "-0",
+      "side": "right",
+      "sorter": null,
+      "expected": 3
+    },
+    {
+      "label": "signed_zero_right_0.0",
+      "a": [-1.0, "-0", 0.0, 1.0],
+      "v": 0.0,
+      "side": "right",
+      "sorter": null,
+      "expected": 3
+    },
+    {
+      "label": "with_sorter_left",
+      "a": [30, 10, 20, 20],
+      "v": [5, 10, 15, 20, 25, 30, 35],
+      "side": "left",
+      "sorter": [1, 2, 3, 0],
+      "expected": [0, 0, 1, 1, 3, 3, 4]
+    },
+    {
+      "label": "with_sorter_right",
+      "a": [30, 10, 20, 20],
+      "v": [5, 10, 15, 20, 25, 30, 35],
+      "side": "right",
+      "sorter": [1, 2, 3, 0],
+      "expected": [0, 1, 1, 3, 3, 4, 4]
+    },
+    {
+      "label": "2d_v",
+      "a": [1, 2, 3, 5],
+      "v": [
+        [0, 2],
+        [3, 6]
+      ],
+      "side": "left",
+      "sorter": null,
+      "expected": [
+        [0, 1],
+        [2, 4]
+      ]
+    },
+    {
+      "label": "empty_a",
+      "a": [],
+      "v": [1, 2, 3],
+      "side": "right",
+      "sorter": null,
+      "expected": [0, 0, 0]
+    },
+    {
+      "label": "strings_left",
+      "a": ["a", "b", "b", "d"],
+      "v": ["a", "b", "c", "z"],
+      "side": "left",
+      "sorter": null,
+      "expected": [0, 1, 3, 4]
+    },
+    {
+      "label": "strings_right",
+      "a": ["a", "b", "b", "d"],
+      "v": ["a", "b", "c", "z"],
+      "side": "right",
+      "sorter": null,
+      "expected": [1, 3, 3, 4]
+    }
+  ],
+  "lexsort": [
+    {
+      "label": "strings_2keys",
+      "keys": [
+        ["Heinrich", "Galileo", "Gustav"],
+        ["Hertz", "Galilei", "Hertz"]
+      ],
+      "axis": -1,
+      "expected": [1, 2, 0]
+    },
+    {
+      "label": "numeric_2keys",
+      "keys": [
+        [1, 5, 1, 4, 3, 4, 4],
+        [9, 4, 0, 4, 0, 2, 1]
+      ],
+      "axis": -1,
+      "expected": [2, 4, 6, 5, 3, 1, 0]
+    },
+    {
+      "label": "numeric_3keys_ties",
+      "keys": [
+        [10, 20, 10, 20],
+        [1, 1, 1, 1],
+        [2, 2, 1, 1]
+      ],
+      "axis": -1,
+      "expected": [2, 3, 0, 1]
+    },
+    {
+      "label": "with_nan",
+      "keys": [
+        [2, 1, 3, 0],
+        [1.0, "NaN", 1.0, "NaN"]
+      ],
+      "axis": -1,
+      "expected": [0, 2, 3, 1]
+    },
+    {
+      "label": "single_key",
+      "keys": [[3, 1, 2, 1]],
+      "axis": -1,
+      "expected": [1, 3, 2, 0]
+    },
+    {
+      "label": "empty_keys",
+      "keys": [[], []],
+      "axis": -1,
+      "expected": []
+    },
+    {
+      "label": "2d_axis_0",
+      "keys": [
+        [
+          [2, 1],
+          [1, 2]
+        ],
+        [
+          [1, 1],
+          [1, 1]
+        ]
+      ],
+      "axis": 0,
+      "expected": [
+        [1, 0],
+        [0, 1]
+      ]
+    },
+    {
+      "label": "2d_axis_neg1",
+      "keys": [
+        [
+          [2, 1, 3],
+          [4, 5, 4]
+        ],
+        [
+          [1, 2, 1],
+          [2, 1, 2]
+        ]
+      ],
+      "axis": -1,
+      "expected": [
+        [0, 2, 1],
+        [1, 0, 2]
+      ]
+    }
+  ],
+  "partition": [
+    {
+      "label": "1d_single_kth",
+      "input": [3, 4, 2, 1],
+      "kth": 2,
+      "axis": -1,
+      "sortedRef": [1, 2, 3, 4],
+      "numpyPartition": [1, 2, 3, 4]
+    },
+    {
+      "label": "1d_neg_kth",
+      "input": [5, 1, 4, 2, 3],
+      "kth": -2,
+      "axis": -1,
+      "sortedRef": [1, 2, 3, 4, 5],
+      "numpyPartition": [1, 2, 3, 4, 5]
+    },
+    {
+      "label": "1d_multi_kth",
+      "input": [7, 1, 7, 7, 1, 5, 7, 2, 3, 2, 6, 2, 3, 0],
+      "kth": [1, 3, 9],
+      "axis": -1,
+      "sortedRef": [0, 1, 1, 2, 2, 2, 3, 3, 5, 6, 7, 7, 7, 7],
+      "numpyPartition": [0, 1, 1, 2, 2, 2, 3, 3, 5, 6, 7, 7, 7, 7]
+    },
+    {
+      "label": "1d_nan",
+      "input": [3.0, "NaN", 1.0, 2.0, "-Inf", "Inf"],
+      "kth": [0, 2, 4],
+      "axis": -1,
+      "sortedRef": ["-Inf", 1.0, 2.0, 3.0, "Inf", "NaN"],
+      "numpyPartition": ["-Inf", 1.0, 2.0, 3.0, "Inf", "NaN"]
+    },
+    {
+      "label": "2d_axis_0",
+      "input": [
+        [3, 4, 2],
+        [1, 3, 1],
+        [5, 0, 4]
+      ],
+      "kth": 1,
+      "axis": 0,
+      "sortedRef": [
+        [1, 0, 1],
+        [3, 3, 2],
+        [5, 4, 4]
+      ],
+      "numpyPartition": [
+        [1, 0, 1],
+        [3, 3, 2],
+        [5, 4, 4]
+      ]
+    },
+    {
+      "label": "2d_axis_1",
+      "input": [
+        [3, 4, 2, 1],
+        [8, 6, 7, 5]
+      ],
+      "kth": [1, 2],
+      "axis": 1,
+      "sortedRef": [
+        [1, 2, 3, 4],
+        [5, 6, 7, 8]
+      ],
+      "numpyPartition": [
+        [1, 2, 3, 4],
+        [5, 6, 7, 8]
+      ]
+    },
+    {
+      "label": "2d_axis_none",
+      "input": [
+        [3, 4, 2],
+        [1, 3, 1]
+      ],
+      "kth": 3,
+      "axis": null,
+      "sortedRef": [1, 1, 2, 3, 3, 4],
+      "numpyPartition": [1, 1, 2, 3, 3, 4]
+    },
+    {
+      "label": "1d_empty",
+      "input": [],
+      "kth": 0,
+      "axis": -1,
+      "sortedRef": [],
+      "numpyPartition": []
+    }
+  ],
+  "unique": [
+    {
+      "label": "1d_ints",
+      "input": [3, 1, 2, 1, 3, 3, 0],
+      "axis": null,
+      "equalNan": true,
+      "values": [0, 1, 2, 3],
+      "indices": [6, 1, 2, 0],
+      "inverse": [3, 1, 2, 1, 3, 3, 0],
+      "counts": [1, 2, 1, 3],
+      "uniqueAll": {
+        "values": [0, 1, 2, 3],
+        "indices": [6, 1, 2, 0],
+        "inverseIndices": [3, 1, 2, 1, 3, 3, 0],
+        "counts": [1, 2, 1, 3]
+      },
+      "uniqueCounts": {
+        "values": [0, 1, 2, 3],
+        "counts": [1, 2, 1, 3]
+      },
+      "uniqueInverse": {
+        "values": [0, 1, 2, 3],
+        "inverseIndices": [3, 1, 2, 1, 3, 3, 0]
+      },
+      "uniqueValuesSorted": [0, 1, 2, 3]
+    },
+    {
+      "label": "1d_empty",
+      "input": [],
+      "axis": null,
+      "equalNan": true,
+      "values": [],
+      "indices": [],
+      "inverse": [],
+      "counts": [],
+      "uniqueAll": {
+        "values": [],
+        "indices": [],
+        "inverseIndices": [],
+        "counts": []
+      },
+      "uniqueCounts": {
+        "values": [],
+        "counts": []
+      },
+      "uniqueInverse": {
+        "values": [],
+        "inverseIndices": []
+      },
+      "uniqueValuesSorted": []
+    },
+    {
+      "label": "1d_nan_equal_true",
+      "input": [2.0, "NaN", 1.0, "NaN", "-0", 0.0],
+      "axis": null,
+      "equalNan": true,
+      "values": ["-0", 1.0, 2.0, "NaN"],
+      "indices": [4, 2, 0, 1],
+      "inverse": [2, 3, 1, 3, 0, 0],
+      "counts": [2, 1, 1, 2],
+      "uniqueAll": {
+        "values": ["-0", 1.0, 2.0, "NaN", "NaN"],
+        "indices": [4, 2, 0, 1, 3],
+        "inverseIndices": [2, 3, 1, 4, 0, 0],
+        "counts": [2, 1, 1, 1, 1]
+      },
+      "uniqueCounts": {
+        "values": [0.0, 1.0, 2.0, "NaN", "NaN"],
+        "counts": [2, 1, 1, 1, 1]
+      },
+      "uniqueInverse": {
+        "values": ["-0", 1.0, 2.0, "NaN", "NaN"],
+        "inverseIndices": [2, 3, 1, 4, 0, 0]
+      },
+      "uniqueValuesSorted": [0.0, 1.0, 2.0, "NaN", "NaN"]
+    },
+    {
+      "label": "1d_nan_equal_false",
+      "input": [2.0, "NaN", 1.0, "NaN", "-0", 0.0],
+      "axis": null,
+      "equalNan": false,
+      "values": ["-0", 1.0, 2.0, "NaN", "NaN"],
+      "indices": [4, 2, 0, 1, 3],
+      "inverse": [2, 3, 1, 4, 0, 0],
+      "counts": [2, 1, 1, 1, 1]
+    },
+    {
+      "label": "1d_strings",
+      "input": ["b", "a", "b", "c", "a"],
+      "axis": null,
+      "equalNan": true,
+      "values": ["a", "b", "c"],
+      "indices": [1, 0, 3],
+      "inverse": [1, 0, 1, 2, 0],
+      "counts": [2, 2, 1],
+      "uniqueAll": {
+        "values": ["a", "b", "c"],
+        "indices": [1, 0, 3],
+        "inverseIndices": [1, 0, 1, 2, 0],
+        "counts": [2, 2, 1]
+      },
+      "uniqueCounts": {
+        "values": ["a", "b", "c"],
+        "counts": [2, 2, 1]
+      },
+      "uniqueInverse": {
+        "values": ["a", "b", "c"],
+        "inverseIndices": [1, 0, 1, 2, 0]
+      },
+      "uniqueValuesSorted": ["a", "b", "c"]
+    },
+    {
+      "label": "2d_axis_none",
+      "input": [
+        [3, 1],
+        [1, 2]
+      ],
+      "axis": null,
+      "equalNan": true,
+      "values": [1, 2, 3],
+      "indices": [1, 3, 0],
+      "inverse": [
+        [2, 0],
+        [0, 1]
+      ],
+      "counts": [2, 1, 1],
+      "uniqueAll": {
+        "values": [1, 2, 3],
+        "indices": [1, 3, 0],
+        "inverseIndices": [
+          [2, 0],
+          [0, 1]
+        ],
+        "counts": [2, 1, 1]
+      },
+      "uniqueCounts": {
+        "values": [1, 2, 3],
+        "counts": [2, 1, 1]
+      },
+      "uniqueInverse": {
+        "values": [1, 2, 3],
+        "inverseIndices": [
+          [2, 0],
+          [0, 1]
+        ]
+      },
+      "uniqueValuesSorted": [1, 2, 3]
+    },
+    {
+      "label": "2d_axis_0",
+      "input": [
+        [1, 2],
+        [3, 4],
+        [1, 2],
+        [0, 5]
+      ],
+      "axis": 0,
+      "equalNan": true,
+      "values": [
+        [0, 5],
+        [1, 2],
+        [3, 4]
+      ],
+      "indices": [3, 0, 1],
+      "inverse": [1, 2, 1, 0],
+      "counts": [1, 2, 1]
+    },
+    {
+      "label": "2d_axis_1",
+      "input": [
+        [1, 2, 1],
+        [3, 4, 3]
+      ],
+      "axis": 1,
+      "equalNan": true,
+      "values": [
+        [1, 2],
+        [3, 4]
+      ],
+      "indices": [0, 1],
+      "inverse": [0, 1, 0],
+      "counts": [2, 1]
+    },
+    {
+      "label": "3d_axis_0",
+      "input": [
+        [
+          [1, 2],
+          [3, 4]
+        ],
+        [
+          [1, 2],
+          [3, 4]
+        ],
+        [
+          [0, 0],
+          [1, 1]
+        ]
+      ],
+      "axis": 0,
+      "equalNan": true,
+      "values": [
+        [
+          [0, 0],
+          [1, 1]
+        ],
+        [
+          [1, 2],
+          [3, 4]
+        ]
+      ],
+      "indices": [2, 0],
+      "inverse": [1, 1, 0],
+      "counts": [1, 2]
+    },
+    {
+      "label": "scalar",
+      "input": 5,
+      "axis": null,
+      "equalNan": true,
+      "values": [5],
+      "indices": [0],
+      "inverse": 0,
+      "counts": [1],
+      "uniqueAll": {
+        "values": [5],
+        "indices": [0],
+        "inverseIndices": 0,
+        "counts": [1]
+      },
+      "uniqueCounts": {
+        "values": [5],
+        "counts": [1]
+      },
+      "uniqueInverse": {
+        "values": [5],
+        "inverseIndices": 0
+      },
+      "uniqueValuesSorted": [5]
+    }
+  ],
+  "isin": [
+    {
+      "label": "1d_basic",
+      "element": [0, 1, 2, 5, 0],
+      "testElements": [0, 2],
+      "invert": false,
+      "expected": [true, false, true, false, true]
+    },
+    {
+      "label": "1d_invert",
+      "element": [0, 1, 2, 5, 0],
+      "testElements": [0, 2],
+      "invert": true,
+      "expected": [false, true, false, true, false]
+    },
+    {
+      "label": "2d_shape",
+      "element": [
+        [1, 2],
+        [3, 4]
+      ],
+      "testElements": [2, 4],
+      "invert": false,
+      "expected": [
+        [false, true],
+        [false, true]
+      ]
+    },
+    {
+      "label": "2d_invert",
+      "element": [
+        [1, 2],
+        [3, 4]
+      ],
+      "testElements": [2, 4],
+      "invert": true,
+      "expected": [
+        [true, false],
+        [true, false]
+      ]
+    },
+    {
+      "label": "scalar_true",
+      "element": 3,
+      "testElements": [
+        [1, 2],
+        [3, 4]
+      ],
+      "invert": false,
+      "expected": true
+    },
+    {
+      "label": "scalar_false",
+      "element": 9,
+      "testElements": [
+        [1, 2],
+        [3, 4]
+      ],
+      "invert": false,
+      "expected": false
+    },
+    {
+      "label": "nan_behavior",
+      "element": [1.0, "NaN", 2.0, "-0"],
+      "testElements": ["NaN", 0.0, 2.0],
+      "invert": false,
+      "expected": [false, false, true, true]
+    },
+    {
+      "label": "nan_invert",
+      "element": [1.0, "NaN", 2.0],
+      "testElements": ["NaN"],
+      "invert": true,
+      "expected": [true, true, true]
+    },
+    {
+      "label": "empty_test",
+      "element": [1, 2],
+      "testElements": [],
+      "invert": false,
+      "expected": [false, false]
+    },
+    {
+      "label": "empty_elem",
+      "element": [],
+      "testElements": [1, 2],
+      "invert": false,
+      "expected": []
+    },
+    {
+      "label": "strings",
+      "element": ["a", "b", "c"],
+      "testElements": ["b", "d"],
+      "invert": false,
+      "expected": [false, true, false]
+    }
+  ],
+  "intersect1d": [
+    {
+      "label": "1d_basic",
+      "ar1": [1, 3, 4, 3],
+      "ar2": [3, 1, 2, 1],
+      "values": [1, 3],
+      "indices1": [0, 1],
+      "indices2": [1, 0]
+    },
+    {
+      "label": "2d_flattened",
+      "ar1": [
+        [3, 1],
+        [2, 1]
+      ],
+      "ar2": [
+        [2, 3],
+        [3, 4]
+      ],
+      "values": [2, 3],
+      "indices1": [2, 0],
+      "indices2": [0, 1]
+    },
+    {
+      "label": "nan_excluded",
+      "ar1": [1.0, "NaN", 2.0, "-0"],
+      "ar2": ["NaN", 2.0, 0.0, 3.0],
+      "values": ["-0", 2.0],
+      "indices1": [3, 2],
+      "indices2": [2, 1]
+    },
+    {
+      "label": "disjoint",
+      "ar1": [1, 2],
+      "ar2": [3, 4],
+      "values": [],
+      "indices1": [],
+      "indices2": []
+    },
+    {
+      "label": "empty_left",
+      "ar1": [],
+      "ar2": [1, 2],
+      "values": [],
+      "indices1": [],
+      "indices2": []
+    },
+    {
+      "label": "strings",
+      "ar1": ["b", "a", "c", "a"],
+      "ar2": ["c", "a", "d"],
+      "values": ["a", "c"],
+      "indices1": [1, 2],
+      "indices2": [1, 0]
+    }
+  ],
+  "union1d": [
+    {
+      "label": "1d_basic",
+      "ar1": [3, 1, 2, 1],
+      "ar2": [2, 4, 0],
+      "expected": [0, 1, 2, 3, 4]
+    },
+    {
+      "label": "2d_flattened",
+      "ar1": [
+        [3, 1],
+        [2, 1]
+      ],
+      "ar2": [
+        [5, 2],
+        [0, 3]
+      ],
+      "expected": [0, 1, 2, 3, 5]
+    },
+    {
+      "label": "nan_collapsed",
+      "ar1": [1.0, "NaN", "-0"],
+      "ar2": [2.0, "NaN", 0.0],
+      "expected": [0.0, 1.0, 2.0, "NaN"]
+    },
+    {
+      "label": "empty_both",
+      "ar1": [],
+      "ar2": [],
+      "expected": []
+    },
+    {
+      "label": "empty_right",
+      "ar1": [3, 1],
+      "ar2": [],
+      "expected": [1.0, 3.0]
+    },
+    {
+      "label": "strings",
+      "ar1": ["b", "a"],
+      "ar2": ["c", "a", "d"],
+      "expected": ["a", "b", "c", "d"]
+    }
+  ]
+}
