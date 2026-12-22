@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1504** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1595** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -719,6 +719,71 @@ Exact integer functions: the `bigint` entry points are marked in the Types colum
 | `hermiteNormalForm(A)` | Row-style Hermite normal form (upper triangular, exact `bigint` arithmetic)                              | number[][], bigint[][] | —     |
 | `smithNormalForm(A)`   | Smith normal form `{ D, invariants }`; `invariants` are the diagonal entries with each dividing the next | number[][], bigint[][] | —     |
 | `lll(basis[, delta])`  | LLL lattice-basis reduction of the row vectors (default `delta = 0.75`, float64 Gram–Schmidt)            | number[][]             | —     |
+
+### List predicates, ordering & exact zero
+
+| Function                                                                                                                                          | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `deleteDuplicates(list[, test])` `deleteAdjacentDuplicates(list[, test])`                                                                         | Order-preserving deduplication (first-occurrence order) / collapse consecutive duplicate runs    |
+| `ordering(list[, n, cmp])`                                                                                                                        | 0-based argsort indices with stable tie-breaking (signed `n` selects smallest or largest)        |
+| `possibleZeroQ(value[, opts])` `isZeroExact(value[, opts])`                                                                                       | Exact zero test for numbers, bigints, Fractions, BigNumbers, Complex, and exact rational strings |
+| `allTrue(list, pred)` `anyTrue(list, pred)` `noneTrue(list, pred)`                                                                                | Quantified predicate checks over arrays                                                          |
+| `allMatch(list, pat)` `anyMatch(list, pat)` `freeQ(expr, pat[, opts])`                                                                            | Pattern matching (callback, `RegExp`, or structural value) across elements or nested structures  |
+| `containsAll(a, b[, test])` `containsAny(a, b[, test])` `containsExactly(a, b[, test])` `containsNone(a, b[, test])` `containsOnly(a, b[, test])` | Set-inclusion predicates ignoring order and multiplicity                                         |
+| `disjointQ(...lists)` `intersectingQ(...lists)` `duplicateFreeQ(list[, test])`                                                                    | Variadic pairwise-disjointness, intersection, and uniqueness predicates                          |
+| `combinationTable(...arrays)`                                                                                                                     | MATLAB-style Cartesian product table of all element combinations across input arrays             |
+
+### Permutations & discrete distances
+
+| Function                                              | Description                                                                                     |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `cycles(list)` `permutationCycles(perm)`              | Canonical 0-based disjoint-cycle permutation constructor and converter                          |
+| `inversePermutation(perm)` `permute(list, perm)`      | Permutation inversion and left-to-right action on lists                                         |
+| `signature(input)` `findPermutation(a[, b])`          | Permutation parity (`-1`, `0`, `1`) and canonical permutation sorting `a` or mapping `a` to `b` |
+| `hammingDistance(u, v)` `matchingDissimilarity(u, v)` | Count and fraction of differing positions between equal-length strings or arrays                |
+
+### Boolean algebra & piecewise expansion
+
+| Function                                                                                                           | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `nand(...args)` `nor(...args)` `implies(p, q)` `equivalent(...args)` `conjunction(...args)` `disjunction(...args)` | Type-aware logical connectives                                                                                           |
+| `booleanVariables(expr)` `booleanTable(expr[, vars, opts])`                                                        | Variable extraction and truth-table evaluation (capped at 20 variables)                                                  |
+| `booleanFunction(spec[, arity])` `booleanCountingFunction(spec, n)` `booleanConsecutiveFunction(spec, n)`          | Structured Boolean function objects by Wolfram rule index, truth table, Hamming weight, or consecutive runs              |
+| `booleanMinterms(indices, vars)` `booleanMaxterms(indices, vars)`                                                  | Canonical DNF sum of minterms and CNF product of maxterms                                                                |
+| `booleanConvert(expr[, form, vars])` `booleanMinimize(expr[, form, vars])`                                         | Normal-form conversion (`DNF`, `CNF`, `ANF`, `NAND`, `NOR`, `AND`, `OR`, `ESOP`, `BFF`) and Quine–McCluskey minimization |
+| `satisfiableQ(expr[, vars])` `tautologyQ(expr[, vars])`                                                            | Exact SAT and tautology decision procedures (capped at 20 variables)                                                     |
+| `piecewiseExpand(expr[, opts])`                                                                                    | Flatten nested piecewise definitions and operators into mutually pruned branches with numeric evaluation                 |
+
+### Combinatorial structures & finite group counts
+
+| Function                                           | Description                                                                                                   |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `bellY(n, k, x)`                                   | Partial (`B_{n,k}`) and complete (`B_n`) exponential Bell polynomials over numbers or exact bigints           |
+| `cycleIndexPolynomial(group[, vars])`              | Exact Pólya cycle index polynomial with numerical evaluation and exact `bigint` coloring count                |
+| `deBruijnSequence(alphabetOrK, n)`                 | Lexicographically smallest cyclic de Bruijn sequence via FKM Lyndon-word concatenation                        |
+| `groupings(list[, aritySpec, opts])`               | All binary, `k`-ary (Fuss–Catalan), or mixed-arity parenthesizations                                          |
+| `karyTree(n[, k])`                                 | Complete `k`-ary tree on `n` vertices with parent/child navigation and adjacency lists                        |
+| `finiteAbelianGroupCount(n)` `finiteGroupCount(n)` | Exact `bigint` counts of non-isomorphic abelian (OEIS A000688) and general (OEIS A000001) groups of order `n` |
+
+### Permutation groups & sporadic simple groups
+
+| Function                                                                                                                                                                                                                                                                             | Description                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `cyclicGroup(n)` `dihedralGroup(n)` `alternatingGroup(n)` `abelianGroup(orders)`                                                                                                                                                                                                     | Named finite permutation group constructors                                                                |
+| `groupGenerators(G)` `groupOrder(G)` `groupElements(G)` `groupElementQ(G, p)` `groupElementPosition(G, p)`                                                                                                                                                                           | Exact BSGS group order (`bigint`), membership, enumeration, and canonical element ranking                  |
+| `groupElementFromWord(G, word)` `groupElementToWord(G, p)` `groupMultiplicationTable(G)`                                                                                                                                                                                             | Signed 1-based generator word evaluation/factorization and Cayley multiplication table                     |
+| `groupOrbits(G[, pts])` `groupActionBase(G)` `groupStabilizer(G, pts)` `groupSetwiseStabilizer(G, set)` `groupStabilizerChain(G[, base])` `groupCentralizer(G, target)`                                                                                                              | Deterministic Schreier–Sims orbits, base, pointwise/setwise stabilizers, stabilizer chain, and centralizer |
+| `babyMonsterGroupB()` `conwayGroupCo1()` `conwayGroupCo2()` `conwayGroupCo3()` `fischerGroupFi22()` `fischerGroupFi23()` `fischerGroupFi24Prime()` `haradaNortonGroupHN()` `heldGroupHe()` `higmanSimsGroupHS()` `jankoGroupJ1()` `jankoGroupJ2()` `jankoGroupJ3()` `jankoGroupJ4()` | Sporadic finite simple group descriptors with exact `bigint` orders and ATLAS invariants                   |
+
+### Discrete algorithms
+
+| Function                                                                          | Description                                                                                             |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `clusteringTree(data[, opts])`                                                    | Hierarchical agglomerative clustering tree (single, complete, average, Ward, or centroid linkage)       |
+| `findShortestTour(input[, opts])`                                                 | Traveling salesperson solver (exact Held–Karp DP for `n ≤ 16`, 2-opt heuristic for larger instances)    |
+| `substitutionSystem(rules, init[, steps])`                                        | Deterministic string, 1-D array, and 2-D tile substitution system evolution                             |
+| `axiomaticTheory(name[, symbols])` `findEquationalProof(theorem, axioms[, opts])` | Canonical first-order algebraic axiom systems and bidirectional equational proof search                 |
+| `generateSymmetricKey([opts])`                                                    | Web Crypto CSPRNG symmetric key and IV generator (`AES-GCM`, `AES-CBC`, `AES-CTR`, `ChaCha20-Poly1305`) |
 
 ### Details
 
@@ -3392,7 +3457,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1504 exports).
+> `@danielsimonjr/mathts-functions` (1595 exports).
 
 ### Functions by category
 
@@ -3604,29 +3669,69 @@ await terminatePool();
 `workerKernel` (typed)
 `zeta` (factories)
 
-**Combinatorics & Number Theory** (84):
+**Combinatorics & Number Theory** (175):
+`abelianGroup` (typed)
+`allMatch` (typed)
+`allTrue` (typed)
+`alternatingGroup` (typed)
+`anyMatch` (typed)
+`anyTrue` (typed)
+`axiomaticTheory` (typed)
+`babyMonsterGroupB` (typed)
 `bellNumbers` (typed)
+`bellY` (typed)
 `bernoulli` (typed)
 `bigOmega` (numbertheory)
 `binomialMod` (numbertheory)
+`booleanConsecutiveFunction` (typed)
+`booleanConvert` (typed)
+`booleanCountingFunction` (typed)
+`booleanFunction` (typed)
+`booleanMaxterms` (typed)
+`booleanMinimize` (typed)
+`booleanMinterms` (typed)
+`booleanTable` (typed)
+`booleanVariables` (typed)
 `carmichaelLambda` (typed)
 `catalan` (typed)
 `chineseRemainder` (typed)
+`clusteringTree` (typed)
 `collatzSteps` (numbertheory)
 `combinations` (typed)
 `combinationsGen` (numbertheory)
 `combinationsWithRep` (typed)
+`combinationTable` (typed)
 `composition` (typed)
 `compositionsGen` (numbertheory)
+`conjunction` (typed)
+`containsAll` (typed)
+`containsAny` (typed)
+`containsExactly` (typed)
+`containsNone` (typed)
+`containsOnly` (typed)
 `continuedFraction` (numbertheory)
+`conwayGroupCo1` (typed)
+`conwayGroupCo2` (typed)
+`conwayGroupCo3` (typed)
+`cycleIndexPolynomial` (typed)
+`cycles` (typed)
+`cyclicGroup` (typed)
+`deBruijnSequence` (typed)
 `delannoy` (numbertheory)
+`deleteAdjacentDuplicates` (typed)
+`deleteDuplicates` (typed)
 `digitalRoot` (numbertheory)
 `digitSum` (numbertheory)
+`dihedralGroup` (typed)
 `discreteLog` (numbertheory)
+`disjointQ` (typed)
+`disjunction` (typed)
 `divisors` (typed)
 `divisorSigma` (typed)
 `doubleFactorial` (typed)
+`duplicateFreeQ` (typed)
 `egyptianFraction` (numbertheory)
+`equivalent` (typed)
 `eulerianNumber` (numbertheory)
 `eulerNumbers` (numbertheory)
 `eulerPhi` (typed)
@@ -3634,21 +3739,59 @@ await terminatePool();
 `fallingFactorial` (typed)
 `fareySequence` (numbertheory)
 `fibonacci` (typed)
+`findEquationalProof` (typed)
+`findPermutation` (typed)
+`findShortestTour` (typed)
+`finiteAbelianGroupCount` (typed)
+`finiteGroupCount` (typed)
+`fischerGroupFi22` (typed)
+`fischerGroupFi23` (typed)
+`fischerGroupFi24Prime` (typed)
+`freeQ` (typed)
 `frobeniusNumber` (numbertheory)
 `gcd` (typed)
+`generateSymmetricKey` (typed)
 `grayCode` (numbertheory)
+`groupActionBase` (typed)
+`groupCentralizer` (typed)
+`groupElementFromWord` (typed)
+`groupElementPosition` (typed)
+`groupElementQ` (typed)
+`groupElements` (typed)
+`groupElementToWord` (typed)
+`groupGenerators` (typed)
+`groupings` (typed)
+`groupMultiplicationTable` (typed)
+`groupOrbits` (typed)
+`groupOrder` (typed)
+`groupSetwiseStabilizer` (typed)
+`groupStabilizer` (typed)
+`groupStabilizerChain` (typed)
+`hammingDistance` (typed)
+`haradaNortonGroupHN` (typed)
 `harmonicNumber` (typed)
+`heldGroupHe` (typed)
 `hermiteNormalForm` (numbertheory)
+`higmanSimsGroupHS` (typed)
+`implies` (typed)
 `integerDigits` (typed)
 `integerNthRoot` (numbertheory)
 `integerPartitionsGen` (numbertheory)
 `integerSqrt` (numbertheory)
+`intersectingQ` (typed)
+`inversePermutation` (typed)
 `isCarmichael` (numbertheory)
 `isPerfect` (numbertheory)
 `isPerfectPower` (numbertheory)
 `isPrimePower` (numbertheory)
 `isSquarefree` (numbertheory)
+`isZeroExact` (typed)
 `jacobiSymbol` (typed)
+`jankoGroupJ1` (typed)
+`jankoGroupJ2` (typed)
+`jankoGroupJ3` (typed)
+`jankoGroupJ4` (typed)
+`karyTree` (typed)
 `kroneckerSymbol` (numbertheory)
 `lahNumber` (numbertheory)
 `legendreSymbol` (numbertheory)
@@ -3657,19 +3800,28 @@ await terminatePool();
 `lll` (numbertheory)
 `lucas` (typed)
 `lucasL` (typed)
+`matchingDissimilarity` (typed)
 `mertens` (numbertheory)
 `modPow` (numbertheory)
 `moebiusMu` (typed)
 `motzkin` (numbertheory)
 `multinomial` (typed)
 `multiplicativeOrder` (numbertheory)
+`nand` (typed)
 `narayana` (numbertheory)
 `nextPrime` (typed)
+`noneTrue` (typed)
+`nor` (typed)
+`ordering` (typed)
 `partitions` (typed)
 `pell` (numbertheory)
 `pellSolve` (numbertheory)
+`permutationCycles` (typed)
 `permutations` (typed)
 `permutationsGen` (numbertheory)
+`permute` (typed)
+`piecewiseExpand` (typed)
+`possibleZeroQ` (typed)
 `prevPrime` (numbertheory)
 `prime` (typed)
 `primeFactors` (typed)
@@ -3678,14 +3830,18 @@ await terminatePool();
 `primorial` (numbertheory)
 `radical` (numbertheory)
 `risingFactorial` (typed)
+`satisfiableQ` (typed)
 `schroder` (numbertheory)
+`signature` (typed)
 `smallOmega` (numbertheory)
 `smithNormalForm` (numbertheory)
 `sqrtMod` (numbertheory)
 `stirlingS1` (numbertheory)
 `stirlingS2` (typed)
 `subfactorial` (typed)
+`substitutionSystem` (typed)
 `sumOfTwoSquares` (numbertheory)
+`tautologyQ` (typed)
 `tribonacci` (numbertheory)
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)

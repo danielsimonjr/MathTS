@@ -124,7 +124,7 @@ const TRIAL_PRIMES: readonly bigint[] = (() => {
  * Trial division by the primes below 1000, then Miller-Rabin and Pollard's rho.
  * @throws RangeError when a composite factor resists {@link POLLARD_STEPS_MAX} rho steps
  */
-function factorizeBigInt(fn: string, n: bigint): Array<[bigint, number]> {
+export function factorizeBigInt(fn: string, n: bigint): Array<[bigint, number]> {
   const counts = new Map<bigint, number>();
   const add = (p: bigint): void => {
     counts.set(p, (counts.get(p) ?? 0) + 1);
