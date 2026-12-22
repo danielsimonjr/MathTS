@@ -39,6 +39,17 @@ export function binomialDist(n: number, p: f64): Distribution {
   const logQ = q > 0 ? Math.log1p(-p) : -Infinity;
   const mean = n * p;
   const variance = n * p * q;
+  const drawBatch = (sz: number, rng: () => number): Float64Array => {
+    const out = new Float64Array(sz);
+    for (let j = 0; j < sz; j++) {
+      let successes = 0;
+      for (let i = 0; i < n; i++) {
+        if (rng() < p) successes++;
+      }
+      out[j] = successes;
+    }
+    return out;
+  };
 
   const logpmfFn = (k: f64): f64 => {
     if (Number.isNaN(k)) return NaN;
@@ -125,17 +136,8 @@ export function binomialDist(n: number, p: f64): Distribution {
       }
       return successes;
     },
+    drawBatch,
     sampleN: (count: number, opts?: SampleNOptions) =>
-      _sampleNDispatch(null, [], count, opts, (sz, rng) => {
-        const out = new Float64Array(sz);
-        for (let j = 0; j < sz; j++) {
-          let successes = 0;
-          for (let i = 0; i < n; i++) {
-            if (rng() < p) successes++;
-          }
-          out[j] = successes;
-        }
-        return out;
-      }),
+      _sampleNDispatch(null, [], count, opts, drawBatch),
   });
 }

@@ -69,6 +69,12 @@ export interface DistributionStats {
 }
 
 /**
+ * Synchronous uniform random source accepted by {@link Distribution.sampleWith}:
+ * either a `() => number` closure returning values in `[0, 1)` or any `Generator` instance.
+ */
+export type SampleWithRng = (() => number) | { readonly bitGenerator: { nextDouble(): number } };
+
+/**
  * A probability distribution object with common statistical methods.
  */
 export interface Distribution {
@@ -163,8 +169,16 @@ export interface Distribution {
   /**
    * One random sample (synchronous), or `sample(n)`: `n` samples in a `Float64Array` (unseeded).
    * `n` must be an integer from 0 to 2**26 (67,108,864); above that it throws `RangeError`.
+   * For synchronous seeded sampling, use {@link sampleWith}; for async worker batches, use {@link sampleN}.
    */
   sample: { (): f64; (n: number): Float64Array };
+  /**
+   * Synchronous seeded sampling using a caller-supplied `Generator` or uniform `() => number` RNG.
+   *
+   * - `sampleWith(rng)` returns one sample.
+   * - `sampleWith(rng, n)` returns a `Float64Array` of `n` samples (`0 <= n <= 2**26`).
+   */
+  sampleWith?: { (rng: SampleWithRng): f64; (rng: SampleWithRng, n: number): Float64Array };
   /**
    * Generate `n` random samples.
    *
@@ -192,4 +206,6 @@ export interface MultivariateDistribution {
   mean: number[];
   /** Covariance matrix. */
   cov: number[][];
+  /** Synchronous seeded vector sampling using a `Generator` or uniform `() => number` RNG. */
+  sampleWith?: { (rng: SampleWithRng): number[]; (rng: SampleWithRng, n: number): number[][] };
 }

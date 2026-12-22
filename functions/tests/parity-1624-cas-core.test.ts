@@ -1124,7 +1124,8 @@ describe('Issue #1624: Edge cases and clear TypeError/RangeError contracts', () 
     expect(() => CylindricalDecomposition('', 'x')).toThrow(TypeError);
     expect(() => CylindricalDecomposition('x > 0', ['x', 'y', 'z'])).toThrow(RangeError);
     expect(() => Factor('x^2 + 1', { modulus: 4 })).toThrow(RangeError); // non-prime modulus
-    expect(Number.isNaN(chebyshevU(-1, 0.5))).toBe(true);
+    // #1628 extended chebyshevU to negative and fractional orders matching SciPy/mpmath/Mathematica (U_{-1}(x) = 0).
+    expect(chebyshevU(-1, 0.5)).toBe(0);
     expect(() => chebyshevU(-1, 'x')).toThrow(RangeError);
     expect(bernstein(3, 5, 0.5)).toBe(0);
     expect(() => bernstein(-1, 0, 0.5)).toThrow(RangeError);

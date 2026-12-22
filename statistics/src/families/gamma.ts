@@ -121,6 +121,13 @@ export function gammaDist(
   const logRate = Math.log(rate);
   const lgShape = _lgamma(shape);
   const logNormalizer = shape * logRate - lgShape;
+  const drawBatch = (count: number, rng: () => number): Float64Array => {
+    const out = new Float64Array(count);
+    for (let i = 0; i < count; i++) {
+      out[i] = _gammaRandomRng(shape, rng) * scale;
+    }
+    return out;
+  };
 
   const cdfFn = (x: f64): f64 => {
     if (Number.isNaN(x)) return NaN;
@@ -211,13 +218,8 @@ export function gammaDist(
       return shape * Math.exp(_lgamma(n) + n * logScale);
     },
     sample: () => _gammaRandom(shape) * scale,
+    drawBatch,
     sampleN: (n: number, opts?: SampleNOptions) =>
-      _sampleNDispatch('gamma', [shape, scale], n, opts, (count, rng) => {
-        const out = new Float64Array(count);
-        for (let i = 0; i < count; i++) {
-          out[i] = _gammaRandomRng(shape, rng) * scale;
-        }
-        return out;
-      }),
+      _sampleNDispatch('gamma', [shape, scale], n, opts, drawBatch),
   });
 }

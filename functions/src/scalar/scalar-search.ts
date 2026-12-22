@@ -23,10 +23,17 @@
 
 import { isPlainObject } from '../shared/is.js';
 import { _onlyKeys } from '../shared/only-keys.js';
-import { createSeededRng, pairwiseSum, type SeededRng } from '@danielsimonjr/mathts-core';
+import {
+  createSeededRng,
+  createSeededRngFromState,
+  pairwiseSum,
+  type SeededRng,
+  type SeededRngState,
+} from '@danielsimonjr/mathts-core';
 import type { AbortSignalLike } from '@danielsimonjr/mathts-core/internal';
 import type { WorkerPool } from '@danielsimonjr/mathts-parallel';
 import {
+  createScalarBuilder,
   enumerateScalars,
   getScalarBinaryOperator,
   mapScalar,
@@ -40,13 +47,22 @@ import {
   type ScalarNode,
 } from '@danielsimonjr/mathts-expression';
 import {
+  fitScalarObjective,
   fitScalarParameters,
-  namedScalarLossTerm,
-  rankScalarBatchLoss,
+  rankResolvedBatchLoss,
   INVALID_ROW_PENALTY,
-  HUBER_DELTA,
-  type NamedScalarLoss,
 } from './fit-scalar.js';
+import {
+  assertMarginTargets,
+  describeResolvedLoss,
+  evalResolvedLossUnweighted,
+  HUBER_DELTA,
+  resolveBuiltInLoss,
+  type ElementwiseScalarLossFn,
+  type ResolvedBuiltInLoss,
+  type ScalarLossOption,
+  type ScalarLossReduction,
+} from './scalar-losses.js';
 import { simplifyScalarAlgebraic } from './scalar-simplifier.js';
 import { paretoFront, scoreFront, selectFrontModel, type ScoredCandidate } from './pareto-front.js';
 import {
@@ -83,6 +99,66 @@ export interface ScalarSearchProblem {
 }
 
 /**
+ * Dataset view passed to full-objective hooks ({@link ScalarSearchOptions.lossFunction}
+ * and {@link ScalarSearchOptions.lossFunctionExpression}).
+ */
+export interface ScalarObjectiveDataset {
+  /** Names of the input variables, in the order of `columns`. */
+  readonly variables: readonly string[];
+  /** Input feature columns; each has length `observed.length`. */
+  readonly columns: readonly Float64Array[];
+  /** Observed target values. */
+  readonly observed: Float64Array;
+  /** Optional per-row weights (`rowWeights`), when provided to `searchScalars`. */
+  readonly weights: Float64Array | undefined;
+  /** Names of the fitted parameters (`problem.parameters ?? grammar.parameters ?? []`). */
+  readonly parameterNames: readonly string[];
+  /** Current parameter values for the tree being scored (aligned with `parameterNames`). */
+  readonly parameters: Float64Array;
+  /** Compiles and evaluates `node` (defaults to the candidate tree) on `columns` and `params` (defaults to `parameters`). */
+  evaluate(node?: ScalarNode, params?: ArrayLike<number>): ScalarBatchResult;
+}
+
+/**
+ * Full-objective loss function (`loss_function` in PySR): receives the candidate
+ * {@link ScalarNode} and {@link ScalarObjectiveDataset} and returns a scalar loss
+ * (non-finite values are treated as `+Infinity`).
+ */
+export type ScalarLossFunction = (node: ScalarNode, dataset: ScalarObjectiveDataset) => number;
+
+/**
+ * Expression wrapper passed to {@link ScalarSearchOptions.lossFunctionExpression}
+ * (`loss_function_expression` in PySR). Bundles the candidate tree with its
+ * parameter bindings, complexity, canonical key, and evaluation helper.
+ */
+export interface ScalarObjectiveExpression {
+  /** Underlying scalar expression tree. */
+  readonly node: ScalarNode;
+  /** Names of the input variables. */
+  readonly variables: readonly string[];
+  /** Names of the fitted parameters. */
+  readonly parameterNames: readonly string[];
+  /** Current parameter values for this expression. */
+  readonly parameters: Float64Array;
+  /** Complexity of `node` under the search's complexity rule (`complexityWeights` / `complexityOf`). */
+  readonly complexity: number;
+  /** Canonical structural key (`scalarCanonicalKey(node)`). */
+  readonly canonicalKey: string;
+  /** Evaluates this expression on `columns` (defaults to dataset columns) and `params` (defaults to `this.parameters`). */
+  evaluate(columns?: readonly Float64Array[], params?: ArrayLike<number>): ScalarBatchResult;
+}
+
+/**
+ * Expression-level full-objective loss function (`loss_function_expression` in PySR):
+ * receives the {@link ScalarObjectiveExpression} and {@link ScalarObjectiveDataset}
+ * and returns a scalar loss (non-finite values are treated as `+Infinity`).
+ */
+export type ScalarLossFunctionExpression = (
+  expression: ScalarObjectiveExpression,
+  dataset: ScalarObjectiveDataset
+) => number;
+
+/**
  * Opt-in SI dimension filter for the scalar search
  * ({@link ScalarSearchOptions.dimensions}).
  *
@@ -93,17 +169,26 @@ export interface ScalarSearchProblem {
  * dimensions are not fixed by the equations implied by the tree: `'keep'` (the
  * default) scores the tree normally — for example `x^p` with a free exponent
  * parameter stays scorable under any `target` because the solver does not assign
- * a unique dimension to `p`. `'reject'` scores it `Infinity`. Listed grammar
+ * a unique dimension to `p`. `'reject'` treats it as a violation. Listed grammar
  * parameters that do not appear in the tree are ignored for underdetermined
- * detection. Before the first yield the filter is copied into a frozen snapshot
+ * detection. When `penalty` is omitted (default), a violation scores `+Infinity`
+ * (hard filter); when `penalty` is set (finite `>= 0`), violating trees remain
+ * scorable with `loss + penalty` (PySR `dimensional_constraint_penalty`).
+ * Before the first yield the filter is copied into a frozen snapshot
  * (plain-data `symbols` only, same rules as `complexityWeights`).
  */
 export interface ScalarDimensionFilter {
   readonly symbols: Readonly<Record<string, RationalDimension>>;
   readonly target: RationalDimension;
   readonly onUnderdetermined?: 'keep' | 'reject';
-  /** Caller equality for the inferred root dimension and `target` (infer mode only). A `false` result or a throw scores `Infinity`. Omitted: exact per-axis equality. */
+  /** Caller equality for the inferred root dimension and `target` (infer mode only). A `false` result or a throw counts as a violation. Omitted: exact per-axis equality. */
   readonly equal?: (left: RationalDimension, right: RationalDimension) => boolean;
+  /**
+   * Soft dimensional constraint penalty (`dimensional_constraint_penalty` in PySR).
+   * Finite number `>= 0`. Omitted: hard rejection (`+Infinity`). Set: violating trees
+   * are kept with `loss + penalty`.
+   */
+  readonly penalty?: number;
 }
 
 /**
@@ -126,12 +211,39 @@ export interface ScalarSearchOptions {
   /** Chance that an evaluated tree has its parameters refitted. Default 0.14. */
   readonly optimizeProbability?: number;
   /**
-   * Residual loss for ranking and for every refit. Default `'l2'`: today's sum of
-   * squares, including `+Infinity` when any row is invalid. `'l1'` and `'huber'`
-   * reuse {@link fitScalarParameters}'s named losses. Omitted is the default
-   * branch, so the seed-7 pin is unchanged.
+   * Elementwise loss for ranking and for every refit. Default `'l2'`: today's sum of
+   * squares, including `+Infinity` when any row is invalid. Accepts all LossFunctions.jl
+   * distance and classification margin losses (string name, parameterized spec object,
+   * or descriptor returned by {@link huberLoss}, {@link quantileLoss}, {@link dwdMarginLoss},
+   * etc.) as well as a custom elementwise function `(pred, obs, weight) => number`
+   * (incompatible with `parallel`). Mutually exclusive with `lossFunction` and
+   * `lossFunctionExpression`. Omitted is the default branch, so the seed-7 pin is unchanged.
    */
-  readonly loss?: NamedScalarLoss;
+  readonly loss?: ScalarLossOption;
+  /**
+   * Full-objective loss function (`loss_function` in PySR) receiving `(node, dataset)`
+   * and replacing elementwise batch loss scoring entirely. Mutually exclusive with
+   * `loss` and `lossFunctionExpression`; incompatible with `parallel`.
+   */
+  readonly lossFunction?: ScalarLossFunction;
+  /**
+   * Expression-level full-objective loss function (`loss_function_expression` in PySR)
+   * receiving `(expression, dataset)` and replacing elementwise batch loss scoring
+   * entirely. Mutually exclusive with `loss` and `lossFunction`; incompatible with
+   * `parallel`.
+   */
+  readonly lossFunctionExpression?: ScalarLossFunctionExpression;
+  /**
+   * How elementwise row losses are aggregated across positively weighted valid rows:
+   * `'sum'` (default, preserves seed-7 pin) or `'mean'` (divides by total active weight).
+   */
+  readonly lossReduction?: ScalarLossReduction;
+  /**
+   * Pareto front scoring scale forwarded to {@link scoreFront}: `'log'` (default,
+   * `-Math.log(loss / prevLoss) / dComplexity`) or `'linear'` (PySR's
+   * `-dLoss / dComplexity`, supporting negative and zero losses directly).
+   */
+  readonly lossScale?: 'log' | 'linear';
   /**
    * Per-row weights for that loss. Length must equal `observed.length`; every
    * weight is finite and `>= 0`. A zero weight drops that row. Omitted: every
@@ -392,6 +504,69 @@ export interface ScalarSearchOptions {
    * `HuberLoss(d)`). Used by both the ranker and the parameter refits.
    */
   readonly huberDelta?: number;
+  /**
+   * Optional checkpoint previously returned on {@link ScalarSearchResult.checkpoint}
+   * to resume evolution seamlessly (`warmStart`). Every `ScalarNode` inside the
+   * checkpoint is validated through `createScalarBuilder().from(...)` before use.
+   * Omitted: fresh search from generation 0 (seed-7 pin unchanged).
+   */
+  readonly resumeFrom?: SearchCheckpoint;
+}
+
+/**
+ * JSON-safe numeric value in a {@link SearchCheckpoint}: finite numbers stay
+ * numbers, while `Infinity`, `-Infinity`, and `NaN` are stored as strings so
+ * `JSON.parse(JSON.stringify(checkpoint))` is lossless.
+ */
+export type SerializedSearchNumber = number | 'Infinity' | '-Infinity' | 'NaN';
+
+/** Serialized evaluated tree in a {@link SearchCheckpoint}. */
+export interface SerializedIndividual {
+  readonly node: ScalarNode;
+  readonly key: string;
+  readonly loss: SerializedSearchNumber;
+  readonly complexity: number;
+  readonly parameters: readonly number[];
+}
+
+/** Serialized island state in a {@link SearchCheckpoint}. */
+export interface SerializedIsland {
+  readonly rng: SeededRngState;
+  readonly population: readonly SerializedIndividual[];
+}
+
+/** Serialized hall-of-fame state in a {@link SearchCheckpoint}. */
+export interface SerializedHallOfFame {
+  readonly byKey: readonly SerializedIndividual[];
+  readonly byComplexityKeys: readonly (readonly [number, string])[];
+}
+
+/** Serialized complexity frequency sliding window in a {@link SearchCheckpoint}. */
+export interface SerializedComplexityFrequency {
+  readonly ring: readonly number[];
+  readonly next: number;
+}
+
+/**
+ * Plain JSON-serializable snapshot of a {@link searchScalars} run (`stateStream_`),
+ * containing islands, hall of fame, RNG states, annealing temperature, generation,
+ * evaluations, and adaptive-parsimony window. Resuming from a checkpoint via
+ * {@link ScalarSearchOptions.resumeFrom} reproduces an uninterrupted run bit-for-bit.
+ */
+export interface SearchCheckpoint {
+  readonly schemaVersion: 1;
+  readonly seed: number;
+  readonly generation: number;
+  readonly evaluations: number;
+  readonly temperature: number;
+  readonly simplifyFallbacks: number;
+  readonly earlyStreak: number;
+  readonly pendingMigration: boolean;
+  readonly parameterNames: readonly string[];
+  readonly migrationRng: SeededRngState;
+  readonly islands: readonly SerializedIsland[];
+  readonly hallOfFame: SerializedHallOfFame;
+  readonly frequency?: SerializedComplexityFrequency;
 }
 
 /**
@@ -478,6 +653,10 @@ export interface ScalarFitOptions {
 export interface SearchProgress {
   readonly status: 'fitted';
   readonly evaluations: number;
+  /** Generation number (`0` for the initial population, `1..N` for evolution generations). */
+  readonly generation: number;
+  /** Annealing temperature used during this generation. */
+  readonly temperature: number;
   /** Pareto front of the hall of fame, ascending complexity. */
   readonly front: ScoredCandidate<ScalarNode>[];
   /** Names that `fittedParameters` rows are ordered by. */
@@ -512,6 +691,8 @@ export interface ScalarSearchResult {
    * `'off'` or omitted.
    */
   readonly simplifyFallbacks: number;
+  /** Serializable checkpoint snapshot for exact warm-start resumption. */
+  readonly checkpoint: SearchCheckpoint;
 }
 
 /**
@@ -533,12 +714,13 @@ export function simplifyCandidateForTest(
  */
 export function hallFrontForTest(
   individuals: readonly EvaluatedIndividual[],
-  constantParsimony = 0
+  constantParsimony = 0,
+  lossScale: 'log' | 'linear' = 'log'
 ): {
   front: ScoredCandidate<ScalarNode>[];
   fittedParameters: Float64Array[];
 } {
-  const hall = new HallOfFame(constantParsimony);
+  const hall = new HallOfFame(constantParsimony, lossScale);
   for (const ind of individuals) {
     hall.add(ind);
   }
@@ -869,11 +1051,25 @@ function normalizeDimensionFilter(raw: ScalarDimensionFilter): Readonly<ScalarDi
       `searchScalars: dimensions.equal must be a function, got ${String(equal)}`
     );
   }
+  const penalty = record.penalty;
+  if (penalty !== undefined) {
+    if (typeof penalty !== 'number') {
+      throw new TypeError(
+        `searchScalars: dimensions.penalty must be a finite number >= 0, got ${typeof penalty}`
+      );
+    }
+    if (!Number.isFinite(penalty) || penalty < 0) {
+      throw new RangeError(
+        `searchScalars: dimensions.penalty must be a finite number >= 0, got ${penalty}`
+      );
+    }
+  }
   return Object.freeze({
     symbols,
     target,
     onUnderdetermined: onUnderdetermined === 'reject' ? 'reject' : 'keep',
     ...(equal === undefined ? {} : { equal: equal as ScalarDimensionFilter['equal'] }),
+    ...(penalty === undefined ? {} : { penalty }),
   });
 }
 
@@ -904,11 +1100,16 @@ function clampParametersToBounds(
 function assertFitOptions(
   fit: ScalarFitOptions,
   parameterCount: number,
-  loss: NamedScalarLoss
+  lossInfo: { readonly isL2: boolean; readonly isZeroOne: boolean; readonly label: string }
 ): void {
-  if (fit.algorithm === 'lm' && loss !== 'l2') {
+  if (fit.algorithm === 'lm' && !lossInfo.isL2) {
     throw new RangeError(
-      `searchScalars: fit.algorithm 'lm' is only valid for loss 'l2', got loss '${loss}'`
+      `searchScalars: fit.algorithm 'lm' is only valid for loss 'l2', got loss '${lossInfo.label}'`
+    );
+  }
+  if (fit.algorithm === 'bfgs' && lossInfo.isZeroOne) {
+    throw new RangeError(
+      "searchScalars: fit.algorithm 'bfgs' is not valid for non-differentiable loss 'zero-one'; use 'nelder-mead'"
     );
   }
   if (fit.restarts !== undefined && (!Number.isInteger(fit.restarts) || fit.restarts < 0)) {
@@ -1238,13 +1439,72 @@ function assertSearchInputs(
     );
   }
   if (
-    options.loss !== undefined &&
-    options.loss !== 'l2' &&
-    options.loss !== 'l1' &&
-    options.loss !== 'huber'
+    options.huberDelta !== undefined &&
+    !(Number.isFinite(options.huberDelta) && options.huberDelta > 0)
   ) {
     throw new RangeError(
-      `searchScalars: loss must be 'l2', 'l1', or 'huber', got ${String(options.loss)}`
+      `searchScalars: huberDelta must be a finite number > 0, got ${String(options.huberDelta)}`
+    );
+  }
+  if (
+    options.lossReduction !== undefined &&
+    options.lossReduction !== 'sum' &&
+    options.lossReduction !== 'mean'
+  ) {
+    throw new RangeError(
+      `searchScalars: lossReduction must be 'sum' or 'mean', got ${String(options.lossReduction)}`
+    );
+  }
+  if (
+    options.lossScale !== undefined &&
+    options.lossScale !== 'log' &&
+    options.lossScale !== 'linear'
+  ) {
+    throw new RangeError(
+      `searchScalars: lossScale must be 'log' or 'linear', got ${String(options.lossScale)}`
+    );
+  }
+  if (options.lossFunction !== undefined && typeof options.lossFunction !== 'function') {
+    throw new TypeError(
+      `searchScalars: lossFunction must be a function, got ${typeof options.lossFunction}`
+    );
+  }
+  if (
+    options.lossFunctionExpression !== undefined &&
+    typeof options.lossFunctionExpression !== 'function'
+  ) {
+    throw new TypeError(
+      `searchScalars: lossFunctionExpression must be a function, got ${typeof options.lossFunctionExpression}`
+    );
+  }
+  if (options.lossFunction !== undefined && options.lossFunctionExpression !== undefined) {
+    throw new RangeError(
+      'searchScalars: lossFunction and lossFunctionExpression are mutually exclusive'
+    );
+  }
+  const hasFullObjective =
+    options.lossFunction !== undefined || options.lossFunctionExpression !== undefined;
+  if (hasFullObjective && options.loss !== undefined) {
+    throw new RangeError(
+      'searchScalars: loss cannot be combined with lossFunction or lossFunctionExpression'
+    );
+  }
+  if (!hasFullObjective) {
+    const lossOpt = options.loss ?? 'l2';
+    if (typeof lossOpt !== 'function') {
+      const resolved = resolveBuiltInLoss(
+        lossOpt,
+        options.huberDelta ?? HUBER_DELTA,
+        'searchScalars'
+      );
+      if (resolved.kind === 'margin') {
+        assertMarginTargets(problem.observed, resolved.name, 'searchScalars');
+      }
+    }
+  }
+  if (options.parallel !== undefined && (typeof options.loss === 'function' || hasFullObjective)) {
+    throw new RangeError(
+      'searchScalars: parallel is not supported with custom function losses, lossFunction, or lossFunctionExpression (JS closures cannot cross worker threads)'
     );
   }
   if (options.rowWeights !== undefined) {
@@ -1288,14 +1548,6 @@ function assertSearchInputs(
     );
   }
   if (
-    options.huberDelta !== undefined &&
-    !(Number.isFinite(options.huberDelta) && options.huberDelta > 0)
-  ) {
-    throw new RangeError(
-      `searchScalars: huberDelta must be a finite number > 0, got ${String(options.huberDelta)}`
-    );
-  }
-  if (
     options.maxWallClockMs !== undefined &&
     !(Number.isFinite(options.maxWallClockMs) && options.maxWallClockMs > 0)
   ) {
@@ -1320,10 +1572,16 @@ function compareLoss(a: number, b: number): number {
 }
 
 interface RankLoss {
-  readonly name: NamedScalarLoss;
+  readonly rawLoss: ScalarLossOption;
+  readonly resolved: ResolvedBuiltInLoss | null;
+  readonly customElementwise: ElementwiseScalarLossFn | null;
+  readonly lossFunction: ScalarLossFunction | null;
+  readonly lossFunctionExpression: ScalarLossFunctionExpression | null;
   readonly huberDelta: number;
+  readonly reduction: ScalarLossReduction;
   readonly weights: Float64Array | undefined;
   readonly invalidRows: 'reject' | 'penalize';
+  readonly computeComplexity: ComputeComplexity;
 }
 
 interface Scored {
@@ -1345,6 +1603,7 @@ function penalizedBatchLoss(
 ): number {
   let invalid = 0;
   const terms: number[] = [];
+  const activeWeights: number[] = [];
   for (let i = 0; i < observed.length; i += 1) {
     const w = rank.weights === undefined ? 1 : rank.weights[i]!;
     if (w === 0) {
@@ -1354,12 +1613,31 @@ function penalizedBatchLoss(
       invalid += 1;
       continue;
     }
-    terms.push(namedScalarLossTerm(rank.name, batch.values[i]!, observed[i]!, w, rank.huberDelta));
+    if (rank.customElementwise !== null) {
+      const t = rank.customElementwise(batch.values[i]!, observed[i]!, w);
+      if (typeof t !== 'number') {
+        throw new TypeError(`searchScalars: custom loss must return a number, got ${typeof t}`);
+      }
+      if (!Number.isFinite(t)) {
+        return Number.POSITIVE_INFINITY;
+      }
+      terms.push(t);
+    } else if (rank.resolved !== null) {
+      terms.push(w * evalResolvedLossUnweighted(rank.resolved, batch.values[i]!, observed[i]!));
+    }
+    if (rank.reduction === 'mean') {
+      activeWeights.push(w);
+    }
   }
   if (terms.length === 0 && invalid === 0) {
     return Number.POSITIVE_INFINITY;
   }
-  const validLoss = terms.length === 0 ? 0 : pairwiseSum(terms);
+  const validLoss =
+    terms.length === 0
+      ? 0
+      : rank.reduction === 'mean'
+        ? pairwiseSum(terms) / pairwiseSum(activeWeights)
+        : pairwiseSum(terms);
   const total = INVALID_ROW_PENALTY * invalid + validLoss;
   return Number.isFinite(total) ? total : Number.POSITIVE_INFINITY;
 }
@@ -1376,15 +1654,79 @@ function scoreBatch(batch: ScalarBatchResult, observed: Float64Array, rank: Rank
     loss:
       rank.invalidRows === 'penalize'
         ? penalizedBatchLoss(batch, observed, rank)
-        : rankScalarBatchLoss(
-            rank.name,
+        : rankResolvedBatchLoss(
+            rank.resolved,
+            rank.customElementwise,
             batch.values,
             batch.valid,
             observed,
             rank.weights,
-            rank.huberDelta
+            rank.reduction
           ),
     validRows,
+  };
+}
+
+function scoreFullObjective(
+  node: ScalarNode,
+  problem: ScalarSearchProblem,
+  names: readonly string[],
+  parameters: Float64Array,
+  rank: RankLoss
+): Scored {
+  const paramCopy = Float64Array.from(parameters);
+  let compiledSelf: ReturnType<typeof compileScalar> | null = null;
+  const evalSelf = (
+    cols: readonly Float64Array[] = problem.columns,
+    params: ArrayLike<number> = paramCopy
+  ): ScalarBatchResult => {
+    compiledSelf ??= compileScalar(node, { variables: problem.variables, parameters: names });
+    return compiledSelf.evaluate(cols, params);
+  };
+  const dataset: ScalarObjectiveDataset = {
+    variables: problem.variables,
+    columns: problem.columns,
+    observed: problem.observed,
+    weights: rank.weights,
+    parameterNames: names,
+    parameters: paramCopy,
+    evaluate(evalNode?: ScalarNode, evalParams?: ArrayLike<number>): ScalarBatchResult {
+      if (evalNode === undefined || evalNode === node) {
+        return evalSelf(problem.columns, evalParams ?? paramCopy);
+      }
+      return compileScalar(evalNode, { variables: problem.variables, parameters: names }).evaluate(
+        problem.columns,
+        evalParams ?? paramCopy
+      );
+    },
+  };
+  let raw: number;
+  if (rank.lossFunction !== null) {
+    raw = rank.lossFunction(node, dataset);
+    if (typeof raw !== 'number') {
+      throw new TypeError(`searchScalars: lossFunction must return a number, got ${typeof raw}`);
+    }
+  } else {
+    const expr: ScalarObjectiveExpression = {
+      node,
+      variables: problem.variables,
+      parameterNames: names,
+      parameters: paramCopy,
+      complexity: rank.computeComplexity(node),
+      canonicalKey: scalarCanonicalKey(node),
+      evaluate: evalSelf,
+    };
+    raw = rank.lossFunctionExpression!(expr, dataset);
+    if (typeof raw !== 'number') {
+      throw new TypeError(
+        `searchScalars: lossFunctionExpression must return a number, got ${typeof raw}`
+      );
+    }
+  }
+  const finite = Number.isFinite(raw);
+  return {
+    loss: finite ? raw : Number.POSITIVE_INFINITY,
+    validRows: finite ? problem.observed.length : 0,
   };
 }
 
@@ -1395,6 +1737,9 @@ function scoreOnProblem(
   parameters: Float64Array,
   rank: RankLoss
 ): Scored {
+  if (rank.lossFunction !== null || rank.lossFunctionExpression !== null) {
+    return scoreFullObjective(node, problem, names, parameters, rank);
+  }
   const compiled = compileScalar(node, { variables: problem.variables, parameters: names });
   return scoreBatch(compiled.evaluate(problem.columns, parameters), problem.observed, rank);
 }
@@ -1706,6 +2051,7 @@ async function evaluateNodes(
       : nodes.map((node) => dimensionAccepts(node, dimensions, names));
   const firsts = await score(nodes, inherited);
   const fitAllConstants = fit.constants === 'all';
+  const softPenalty = dimensions?.penalty;
 
   const runFitSafe = (
     targetNode: ScalarNode,
@@ -1715,6 +2061,21 @@ async function evaluateNodes(
     bounds: readonly (readonly [number, number])[] | undefined,
     maxEvaluations: number | undefined
   ) => {
+    if (rank.lossFunction !== null || rank.lossFunctionExpression !== null) {
+      const objAlgo = fit.algorithm === 'nelder-mead' ? 'nelder-mead' : 'bfgs';
+      return fitScalarObjective(
+        (params) => scoreOnProblem(targetNode, problem, paramList, params, rank).loss,
+        {
+          initial: startVec,
+          bounds,
+          algorithm: objAlgo,
+          restarts: fit.restarts ?? 2,
+          maxIterations: fit.maxIterations ?? 8,
+          maxEvaluations,
+          rng: fitRng,
+        }
+      );
+    }
     try {
       return fitScalarParameters(targetNode, problem.columns, problem.observed, problem.variables, {
         parameters: paramList,
@@ -1723,14 +2084,19 @@ async function evaluateNodes(
         maxIterations: fit.maxIterations ?? 8,
         maxEvaluations,
         rng: fitRng,
-        loss: rank.name,
+        loss: rank.rawLoss,
         huberDelta: rank.huberDelta,
+        lossReduction: rank.reduction,
         weights: rank.weights,
         bounds,
         algorithm: fit.algorithm,
       });
     } catch (err) {
-      if (!(err instanceof RangeError && err.message.includes('no valid rows to fit'))) {
+      if (!(
+        err instanceof RangeError &&
+        (err.message.includes('no valid rows to fit') ||
+          err.message.includes('custom loss returned a non-finite value'))
+      )) {
         throw err;
       }
       return undefined;
@@ -1743,12 +2109,15 @@ async function evaluateNodes(
     let parameters = inherited[i]!;
     const first = firsts[i]!;
     let loss = first.loss;
-    // A dimension failure is the same bucket as a numerical failure: `Infinity`.
-    // No refit and no clamp rescore runs — no fit can rescue the dimension — so
-    // the random stream draws nothing for a rejected tree.
-    const rejected = dimensionChecks !== undefined && !dimensionChecks[i]!;
+    // Hard dimension filter (no penalty): reject with `Infinity` and draw no RNG.
+    // Soft penalty mode (`dimensions.penalty` set): keep the tree with `loss + penalty`.
+    const dimViolated = dimensionChecks !== undefined && !dimensionChecks[i]!;
+    const rejected = dimViolated && softPenalty === undefined;
+    let dimPenalty = dimViolated && softPenalty !== undefined ? softPenalty : 0;
     if (rejected) {
       loss = Number.POSITIVE_INFINITY;
+    } else if (dimPenalty > 0 && Number.isFinite(loss)) {
+      loss += dimPenalty;
     }
     if (!rejected) {
       const hasFittable = fitAllConstants
@@ -1775,8 +2144,12 @@ async function evaluateNodes(
           );
           if (fitResult !== undefined) {
             const fitted = scoreOnProblem(node, problem, names, fitResult.parameters, rank);
-            if (fitted.loss < loss) {
-              loss = fitted.loss;
+            const fittedLoss =
+              dimPenalty > 0 && Number.isFinite(fitted.loss)
+                ? fitted.loss + dimPenalty
+                : fitted.loss;
+            if (fittedLoss < loss) {
+              loss = fittedLoss;
               parameters = fitResult.parameters;
             }
           }
@@ -1802,8 +2175,12 @@ async function evaluateNodes(
               );
               if (fitResult !== undefined) {
                 const fitted = scoreOnProblem(node, problem, names, fitResult.parameters, rank);
-                if (fitted.loss < loss) {
-                  loss = fitted.loss;
+                const fittedLoss =
+                  dimPenalty > 0 && Number.isFinite(fitted.loss)
+                    ? fitted.loss + dimPenalty
+                    : fitted.loss;
+                if (fittedLoss < loss) {
+                  loss = fittedLoss;
                   parameters = fitResult.parameters;
                 }
               }
@@ -1844,12 +2221,19 @@ async function evaluateNodes(
               if (admit !== undefined && !admit(candidateNode)) {
                 return null;
               }
-              if (dimensions !== undefined && !dimensionAccepts(candidateNode, dimensions, names)) {
+              const candDimOk =
+                dimensions === undefined || dimensionAccepts(candidateNode, dimensions, names);
+              if (!candDimOk && softPenalty === undefined) {
                 return 'dimension-rejected' as const;
               }
+              const candDimPenalty = !candDimOk && softPenalty !== undefined ? softPenalty : 0;
               const candidateNamed = res.parameters.slice(0, names.length);
               const fitted = scoreOnProblem(candidateNode, problem, names, candidateNamed, rank);
-              return { candidateNode, candidateNamed, loss: fitted.loss };
+              const candLoss =
+                candDimPenalty > 0 && Number.isFinite(fitted.loss)
+                  ? fitted.loss + candDimPenalty
+                  : fitted.loss;
+              return { candidateNode, candidateNamed, loss: candLoss, dimPenalty: candDimPenalty };
             };
 
             const initialBounds = buildCombinedBounds(
@@ -1899,13 +2283,15 @@ async function evaluateNodes(
               loss = outcome.loss;
               node = outcome.candidateNode;
               parameters = outcome.candidateNamed;
+              dimPenalty = outcome.dimPenalty;
             }
           }
         }
       }
       if (fit.bounds !== undefined) {
         parameters = clampParametersToBounds(parameters, fit.bounds);
-        loss = scoreOnProblem(node, problem, names, parameters, rank).loss;
+        const clamped = scoreOnProblem(node, problem, names, parameters, rank).loss;
+        loss = dimPenalty > 0 && Number.isFinite(clamped) ? clamped + dimPenalty : clamped;
       }
     }
     out.push(individual(node, loss, parameters, computeComplexity));
@@ -1940,6 +2326,52 @@ export class ComplexityFrequency {
   share(complexity: number): number {
     return this.ring.length === 0 ? 0 : (this.counts.get(complexity) ?? 0) / this.ring.length;
   }
+
+  /** Capture a JSON-serializable snapshot of the sliding frequency window. */
+  serialize(): SerializedComplexityFrequency {
+    return {
+      ring: this.ring.slice(),
+      next: this.next,
+    };
+  }
+
+  /** Reconstruct a {@link ComplexityFrequency} from a serialized snapshot. */
+  static fromSerialized(raw: unknown): ComplexityFrequency {
+    if (!isDataPlainObject(raw)) {
+      throw new TypeError('searchScalars: checkpoint frequency must be a plain object');
+    }
+    const { ring, next } = raw;
+    if (!Array.isArray(ring)) {
+      throw new TypeError('searchScalars: checkpoint frequency.ring must be an array');
+    }
+    if (ring.length > FREQUENCY_WINDOW) {
+      throw new RangeError(
+        `searchScalars: checkpoint frequency.ring length ${ring.length} exceeds ${FREQUENCY_WINDOW}`
+      );
+    }
+    if (typeof next !== 'number') {
+      throw new TypeError('searchScalars: checkpoint frequency.next must be an integer');
+    }
+    if (!Number.isInteger(next) || next < 0 || next >= FREQUENCY_WINDOW) {
+      throw new RangeError(
+        `searchScalars: checkpoint frequency.next must be an integer in [0, ${FREQUENCY_WINDOW}), got ${next}`
+      );
+    }
+    const freq = new ComplexityFrequency();
+    for (let i = 0; i < ring.length; i += 1) {
+      const c: unknown = ring[i];
+      if (typeof c !== 'number') {
+        throw new TypeError(`searchScalars: checkpoint frequency.ring[${i}] must be a number`);
+      }
+      if (!Number.isFinite(c)) {
+        throw new RangeError(`searchScalars: checkpoint frequency.ring[${i}] must be finite`);
+      }
+      freq.ring.push(c);
+      freq.counts.set(c, (freq.counts.get(c) ?? 0) + 1);
+    }
+    freq.next = next;
+    return freq;
+  }
 }
 
 /**
@@ -1958,21 +2390,25 @@ function rankingCost(ind: EvaluatedIndividual, constantParsimony: number): numbe
  * @internal Exported for the unit tests, not the package barrel.
  *
  * Ordering key of a contestant under adaptive parsimony:
- * `log(cost) + scaling * share`, where `cost = loss + constantParsimony * complexity`
- * (the logarithm of `cost * exp(scaling * share)`). Working in log space keeps the
- * order while `exp(1040 * share)` would overflow to `Infinity` for a share above 0.68
- * and turn a zero loss into `NaN`. A zero cost counts as the smallest positive double
- * so that two perfect trees are still told apart by how crowded their size is.
+ * on the `'log'` scale (default), `log(cost) + scaling * share`, where
+ * `cost = loss + constantParsimony * complexity` (the logarithm of
+ * `cost * exp(scaling * share)`). Working in log space keeps the order while
+ * `exp(1040 * share)` would overflow to `Infinity` for a share above 0.68 and
+ * turn a zero loss into `NaN`. On the `'linear'` scale, `cost + scaling * share`,
+ * preserving ordering across negative, zero, and positive losses.
  */
 export function parsimonyKey(
   ind: EvaluatedIndividual,
   share: number,
   scaling: number,
-  constantParsimony = 0
+  constantParsimony = 0,
+  lossScale: 'log' | 'linear' = 'log'
 ): number {
-  return (
-    Math.log(Math.max(rankingCost(ind, constantParsimony), Number.MIN_VALUE)) + scaling * share
-  );
+  const cost = rankingCost(ind, constantParsimony);
+  if (lossScale === 'linear') {
+    return cost + scaling * share;
+  }
+  return Math.log(Math.max(cost, Number.MIN_VALUE)) + scaling * share;
 }
 
 /**
@@ -1985,7 +2421,8 @@ export function tournamentSelect(
   tournamentSize: number,
   tournamentP: number,
   parsimony?: { readonly frequency: ComplexityFrequency; readonly scaling: number },
-  constantParsimony = 0
+  constantParsimony = 0,
+  lossScale: 'log' | 'linear' = 'log'
 ): EvaluatedIndividual {
   const n = population.length;
   const k = Math.min(tournamentSize, n);
@@ -2005,7 +2442,8 @@ export function tournamentSelect(
               ind,
               parsimony.frequency.share(ind.complexity),
               parsimony.scaling,
-              constantParsimony
+              constantParsimony,
+              lossScale
             ),
           }))
           .sort((a, b) => compareLoss(a.key, b.key))
@@ -2301,9 +2739,11 @@ class HallOfFame {
   private readonly byComplexity = new Map<number, EvaluatedIndividual>();
   private readonly byKey = new Map<string, EvaluatedIndividual>();
   private readonly parsimony: number;
+  private readonly lossScale: 'log' | 'linear';
 
-  constructor(parsimony = 0) {
+  constructor(parsimony = 0, lossScale: 'log' | 'linear' = 'log') {
     this.parsimony = parsimony;
+    this.lossScale = lossScale;
   }
 
   /** Whether `candidate` should replace `prev` as the survivor for their shared key. */
@@ -2356,7 +2796,7 @@ class HallOfFame {
       complexity: ind.complexity,
       item: ind.node,
     }));
-    const front = scoreFront(paretoFront(rows));
+    const front = scoreFront(paretoFront(rows), { lossScale: this.lossScale });
     const byNode = new Map<ScalarNode, EvaluatedIndividual>();
     for (const ind of this.byComplexity.values()) {
       byNode.set(ind.node, ind);
@@ -2364,6 +2804,311 @@ class HallOfFame {
     const fittedParameters = front.map((row) => new Float64Array(byNode.get(row.item)!.parameters));
     return { front, fittedParameters };
   }
+
+  serialize(): SerializedHallOfFame {
+    const byKey = [...this.byKey.values()].map(serializeIndividual);
+    const byComplexityKeys: [number, string][] = [];
+    for (const [complexity, ind] of this.byComplexity.entries()) {
+      byComplexityKeys.push([complexity, ind.key]);
+    }
+    return { byKey, byComplexityKeys };
+  }
+
+  static fromSerialized(
+    raw: unknown,
+    parsimony: number,
+    paramCount: number,
+    lossScale: 'log' | 'linear' = 'log'
+  ): HallOfFame {
+    if (!isDataPlainObject(raw)) {
+      throw new TypeError('searchScalars: checkpoint hallOfFame must be a plain object');
+    }
+    const { byKey, byComplexityKeys } = raw;
+    if (!Array.isArray(byKey)) {
+      throw new TypeError('searchScalars: checkpoint hallOfFame.byKey must be an array');
+    }
+    if (!Array.isArray(byComplexityKeys)) {
+      throw new TypeError('searchScalars: checkpoint hallOfFame.byComplexityKeys must be an array');
+    }
+    const hall = new HallOfFame(parsimony, lossScale);
+    for (let i = 0; i < byKey.length; i += 1) {
+      const ind = deserializeIndividual(byKey[i], paramCount, `hallOfFame.byKey[${i}]`);
+      hall.byKey.set(ind.key, ind);
+    }
+    for (let i = 0; i < byComplexityKeys.length; i += 1) {
+      const entry: unknown = byComplexityKeys[i];
+      if (!Array.isArray(entry) || entry.length !== 2) {
+        throw new TypeError(
+          `searchScalars: checkpoint hallOfFame.byComplexityKeys[${i}] must be a [complexity, key] pair`
+        );
+      }
+      const complexity: unknown = entry[0];
+      const key: unknown = entry[1];
+      if (typeof complexity !== 'number' || !Number.isFinite(complexity)) {
+        throw new RangeError(
+          `searchScalars: checkpoint hallOfFame.byComplexityKeys[${i}][0] must be finite`
+        );
+      }
+      if (typeof key !== 'string') {
+        throw new TypeError(
+          `searchScalars: checkpoint hallOfFame.byComplexityKeys[${i}][1] must be a string`
+        );
+      }
+      const ind = hall.byKey.get(key);
+      if (ind === undefined) {
+        throw new RangeError(
+          `searchScalars: checkpoint hallOfFame.byComplexityKeys[${i}] references unknown key`
+        );
+      }
+      hall.byComplexity.set(complexity, ind);
+    }
+    return hall;
+  }
+}
+
+const checkpointScalarBuilder = createScalarBuilder();
+
+function encodeSearchNumber(value: number): SerializedSearchNumber {
+  if (Number.isFinite(value)) {
+    return Object.is(value, -0) ? 0 : value;
+  }
+  if (value === Number.POSITIVE_INFINITY) return 'Infinity';
+  if (value === Number.NEGATIVE_INFINITY) return '-Infinity';
+  return 'NaN';
+}
+
+function decodeSearchNumber(raw: unknown, label: string): number {
+  if (typeof raw === 'number') {
+    return raw;
+  }
+  if (raw === 'Infinity') return Number.POSITIVE_INFINITY;
+  if (raw === '-Infinity') return Number.NEGATIVE_INFINITY;
+  if (raw === 'NaN') return Number.NaN;
+  throw new TypeError(`searchScalars: checkpoint ${label} must be a number or non-finite tag`);
+}
+
+function serializeIndividual(ind: EvaluatedIndividual): SerializedIndividual {
+  return {
+    node: ind.node,
+    key: ind.key,
+    loss: encodeSearchNumber(ind.loss),
+    complexity: ind.complexity,
+    parameters: Array.from(ind.parameters),
+  };
+}
+
+function deserializeIndividual(
+  raw: unknown,
+  paramCount: number,
+  label: string
+): EvaluatedIndividual {
+  if (!isDataPlainObject(raw)) {
+    throw new TypeError(`searchScalars: checkpoint ${label} must be a plain object`);
+  }
+  // Always validate every loaded tree through createScalarBuilder().from() — zero eval.
+  const node = checkpointScalarBuilder.from(raw.node);
+  const { key, loss, complexity, parameters } = raw;
+  if (typeof key !== 'string') {
+    throw new TypeError(`searchScalars: checkpoint ${label}.key must be a string`);
+  }
+  const decodedLoss = decodeSearchNumber(loss, `${label}.loss`);
+  if (typeof complexity !== 'number') {
+    throw new TypeError(`searchScalars: checkpoint ${label}.complexity must be a number`);
+  }
+  if (!Number.isFinite(complexity)) {
+    throw new RangeError(`searchScalars: checkpoint ${label}.complexity must be finite`);
+  }
+  if (!Array.isArray(parameters)) {
+    throw new TypeError(`searchScalars: checkpoint ${label}.parameters must be an array`);
+  }
+  if (parameters.length !== paramCount) {
+    throw new RangeError(
+      `searchScalars: checkpoint ${label}.parameters length ${parameters.length} does not match expected ${paramCount}`
+    );
+  }
+  const paramVec = new Float64Array(paramCount);
+  for (let i = 0; i < paramCount; i += 1) {
+    const val: unknown = parameters[i];
+    if (typeof val !== 'number') {
+      throw new TypeError(`searchScalars: checkpoint ${label}.parameters[${i}] must be a number`);
+    }
+    if (!Number.isFinite(val)) {
+      throw new RangeError(`searchScalars: checkpoint ${label}.parameters[${i}] must be finite`);
+    }
+    paramVec[i] = val;
+  }
+  return {
+    node,
+    key,
+    loss: decodedLoss,
+    complexity,
+    parameters: paramVec,
+  };
+}
+
+interface RestoredCheckpointState {
+  readonly seed: number;
+  readonly generation: number;
+  readonly evaluations: number;
+  readonly temperature: number;
+  readonly simplifyFallbacks: number;
+  readonly earlyStreak: number;
+  readonly pendingMigration: boolean;
+  readonly migrationRng: SeededRng;
+  readonly islands: Island[];
+  readonly hallOfFame: HallOfFame;
+  readonly frequency: ComplexityFrequency | undefined;
+}
+
+function restoreSearchCheckpoint(
+  raw: unknown,
+  expectedParameterNames: readonly string[],
+  constantParsimony: number,
+  lossScale: 'log' | 'linear' = 'log'
+): RestoredCheckpointState {
+  if (!isDataPlainObject(raw)) {
+    throw new TypeError('searchScalars: resumeFrom must be a plain checkpoint object');
+  }
+  if (raw.schemaVersion !== 1) {
+    throw new RangeError(
+      `searchScalars: unsupported resumeFrom.schemaVersion ${String(raw.schemaVersion)}`
+    );
+  }
+  const {
+    seed,
+    generation,
+    evaluations,
+    temperature,
+    simplifyFallbacks,
+    earlyStreak,
+    pendingMigration,
+    parameterNames,
+    migrationRng: rawMigrationRng,
+    islands: rawIslands,
+    hallOfFame: rawHall,
+    frequency: rawFrequency,
+  } = raw;
+  if (typeof seed !== 'number' || !Number.isInteger(seed) || (seed | 0) !== seed) {
+    throw new RangeError(`searchScalars: resumeFrom.seed must be an int32 integer`);
+  }
+  if (typeof generation !== 'number' || !Number.isInteger(generation) || generation < 0) {
+    throw new RangeError(`searchScalars: resumeFrom.generation must be an integer >= 0`);
+  }
+  if (typeof evaluations !== 'number' || !Number.isInteger(evaluations) || evaluations < 0) {
+    throw new RangeError(`searchScalars: resumeFrom.evaluations must be an integer >= 0`);
+  }
+  if (typeof temperature !== 'number' || !Number.isFinite(temperature) || temperature < 0) {
+    throw new RangeError(`searchScalars: resumeFrom.temperature must be finite >= 0`);
+  }
+  if (
+    typeof simplifyFallbacks !== 'number' ||
+    !Number.isInteger(simplifyFallbacks) ||
+    simplifyFallbacks < 0
+  ) {
+    throw new RangeError(`searchScalars: resumeFrom.simplifyFallbacks must be an integer >= 0`);
+  }
+  if (typeof earlyStreak !== 'number' || !Number.isInteger(earlyStreak) || earlyStreak < 0) {
+    throw new RangeError(`searchScalars: resumeFrom.earlyStreak must be an integer >= 0`);
+  }
+  if (typeof pendingMigration !== 'boolean') {
+    throw new TypeError(`searchScalars: resumeFrom.pendingMigration must be a boolean`);
+  }
+  if (!Array.isArray(parameterNames)) {
+    throw new TypeError(`searchScalars: resumeFrom.parameterNames must be an array`);
+  }
+  if (
+    parameterNames.length !== expectedParameterNames.length ||
+    parameterNames.some((n, i) => n !== expectedParameterNames[i])
+  ) {
+    throw new RangeError(
+      `searchScalars: resumeFrom.parameterNames [${parameterNames.join(', ')}] does not match problem parameters [${expectedParameterNames.join(', ')}]`
+    );
+  }
+  if (!Array.isArray(rawIslands)) {
+    throw new TypeError(`searchScalars: resumeFrom.islands must be an array`);
+  }
+  const migrationRng = createSeededRngFromState(rawMigrationRng as SeededRngState);
+  const islands: Island[] = [];
+  for (let i = 0; i < rawIslands.length; i += 1) {
+    const entry: unknown = rawIslands[i];
+    if (!isDataPlainObject(entry)) {
+      throw new TypeError(`searchScalars: resumeFrom.islands[${i}] must be a plain object`);
+    }
+    const rng = createSeededRngFromState(entry.rng as SeededRngState);
+    if (!Array.isArray(entry.population)) {
+      throw new TypeError(`searchScalars: resumeFrom.islands[${i}].population must be an array`);
+    }
+    const population: EvaluatedIndividual[] = [];
+    for (let j = 0; j < entry.population.length; j += 1) {
+      population.push(
+        deserializeIndividual(
+          entry.population[j],
+          expectedParameterNames.length,
+          `islands[${i}].population[${j}]`
+        )
+      );
+    }
+    islands.push({ rng, population });
+  }
+  const hallOfFame = HallOfFame.fromSerialized(
+    rawHall,
+    constantParsimony,
+    expectedParameterNames.length,
+    lossScale
+  );
+  const frequency =
+    rawFrequency === undefined ? undefined : ComplexityFrequency.fromSerialized(rawFrequency);
+  return {
+    seed: seed | 0,
+    generation,
+    evaluations,
+    temperature,
+    simplifyFallbacks,
+    earlyStreak,
+    pendingMigration,
+    migrationRng,
+    islands,
+    hallOfFame,
+    frequency,
+  };
+}
+
+/**
+ * Strictly validate an unknown checkpoint payload (verifying every `ScalarNode`
+ * through `createScalarBuilder().from(...)` and every `SeededRngState`) and
+ * return a normalized {@link SearchCheckpoint}.
+ *
+ * @internal Shared with `scalar-regressor.ts`; not re-exported on the public barrel.
+ */
+export function validateSearchCheckpoint(raw: unknown): SearchCheckpoint {
+  if (!isDataPlainObject(raw)) {
+    throw new TypeError('SymbolicRegressor.fromJSON: checkpoint must be a plain object');
+  }
+  const rawNames = raw.parameterNames;
+  if (!Array.isArray(rawNames) || !rawNames.every((n): n is string => typeof n === 'string')) {
+    throw new TypeError(
+      'SymbolicRegressor.fromJSON: checkpoint.parameterNames must be a string array'
+    );
+  }
+  const restored = restoreSearchCheckpoint(raw, rawNames, 0);
+  return {
+    schemaVersion: 1,
+    seed: restored.seed,
+    generation: restored.generation,
+    evaluations: restored.evaluations,
+    temperature: restored.temperature,
+    simplifyFallbacks: restored.simplifyFallbacks,
+    earlyStreak: restored.earlyStreak,
+    pendingMigration: restored.pendingMigration,
+    parameterNames: rawNames.slice(),
+    migrationRng: restored.migrationRng.serialize(),
+    islands: restored.islands.map((island) => ({
+      rng: island.rng.serialize(),
+      population: island.population.map(serializeIndividual),
+    })),
+    hallOfFame: restored.hallOfFame.serialize(),
+    ...(restored.frequency === undefined ? {} : { frequency: restored.frequency.serialize() }),
+  };
 }
 
 function pickSelected(
@@ -2479,19 +3224,58 @@ export async function* searchScalars(
       ? {}
       : normalizeComplexityWeights(options.complexityWeights, options.grammar.maxSize);
   const computeComplexity = makeComplexityComputer(complexityWeights, options.complexityOf);
+  const huberDelta = options.huberDelta ?? HUBER_DELTA;
+  const lossReduction: ScalarLossReduction = options.lossReduction ?? 'sum';
+  const lossScale: 'log' | 'linear' = options.lossScale ?? 'log';
+  const lossFunction = options.lossFunction ?? null;
+  const lossFunctionExpression = options.lossFunctionExpression ?? null;
+  const hasFullObjective = lossFunction !== null || lossFunctionExpression !== null;
+  const rawLoss: ScalarLossOption = options.loss ?? 'l2';
+  const customElementwise = !hasFullObjective && typeof rawLoss === 'function' ? rawLoss : null;
+  const resolved =
+    !hasFullObjective && customElementwise === null
+      ? resolveBuiltInLoss(rawLoss, huberDelta, 'searchScalars')
+      : null;
   const rank: RankLoss = {
-    name: options.loss ?? 'l2',
-    huberDelta: options.huberDelta ?? HUBER_DELTA,
+    rawLoss,
+    resolved,
+    customElementwise,
+    lossFunction,
+    lossFunctionExpression,
+    huberDelta,
+    reduction: lossReduction,
     weights: options.rowWeights,
     invalidRows: options.invalidRows ?? 'reject',
+    computeComplexity,
   };
-  assertFitOptions(fit, names.length, rank.name);
+  const lossInfo =
+    resolved !== null
+      ? {
+          isL2: resolved.name === 'l2',
+          isZeroOne: resolved.name === 'zero-one',
+          label: describeResolvedLoss(resolved),
+        }
+      : {
+          isL2: false,
+          isZeroOne: false,
+          label:
+            lossFunction !== null
+              ? 'lossFunction'
+              : lossFunctionExpression !== null
+                ? 'lossFunctionExpression'
+                : 'custom',
+        };
+  assertFitOptions(fit, names.length, lossInfo);
   const dimensionsFilter =
     options.dimensions === undefined ? undefined : normalizeDimensionFilter(options.dimensions);
   const maxEvaluations = options.maxEvaluations ?? Number.POSITIVE_INFINITY;
   const maxIterations = options.iterations;
   const cyclesPerGeneration = options.cyclesPerGeneration ?? DEFAULT_CYCLES_PER_GENERATION;
   const constantParsimony = options.parsimony ?? DEFAULT_PARSIMONY;
+  const restored =
+    options.resumeFrom === undefined
+      ? undefined
+      : restoreSearchCheckpoint(options.resumeFrom, names, constantParsimony, lossScale);
   const budget = Math.floor(
     Math.min(maxEvaluations, options.maxCandidates ?? Number.POSITIVE_INFINITY)
   );
@@ -2516,22 +3300,28 @@ export async function* searchScalars(
     const parsimony =
       (options.adaptiveParsimony ?? multiIsland)
         ? {
-            frequency: new ComplexityFrequency(),
+            frequency: restored?.frequency ?? new ComplexityFrequency(),
             scaling: options.adaptiveParsimonyScaling ?? DEFAULT_PARSIMONY_SCALING,
           }
         : undefined;
     const frequencyRecordTiming = options.frequencyRecordTiming ?? 'island-boundary';
     const fractionReplaced = options.fractionReplaced ?? DEFAULT_FRACTION_REPLACED;
-    const migrationRng = options.rng.fork('migration');
-    let temperature = annealing ? (options.initialTemperature ?? DEFAULT_INITIAL_TEMPERATURE) : 1;
+    const migrationRng = restored?.migrationRng ?? options.rng.fork('migration');
+    let temperature =
+      restored?.temperature ??
+      (annealing ? (options.initialTemperature ?? DEFAULT_INITIAL_TEMPERATURE) : 1);
 
-    let evaluations = 0;
-    let simplifyFallbacks = 0;
-    const hallOfFame = new HallOfFame(constantParsimony);
+    let evaluations = restored?.evaluations ?? 0;
+    let simplifyFallbacks = restored?.simplifyFallbacks ?? 0;
+    const hallOfFame = restored?.hallOfFame ?? new HallOfFame(constantParsimony, lossScale);
+    const islands: Island[] = restored?.islands ?? [];
+    let generation = restored?.generation ?? 0;
+    let migratedAfterLastGen = restored === undefined ? true : !restored.pendingMigration;
+    const effectiveSeed = restored?.seed ?? options.rng.seed;
 
     // SR-15 + #1650: track the consecutive-generation streak whose Pareto front
     // satisfies `earlyStop` (`loss` threshold and/or `when(loss, complexity)`).
-    let earlyStreak = 0;
+    let earlyStreak = restored?.earlyStreak ?? 0;
     const earlyStopMet = (front: readonly ScoredCandidate<ScalarNode>[]): boolean => {
       if (earlyStop === undefined || front.length === 0) {
         return false;
@@ -2577,6 +3367,24 @@ export async function* searchScalars(
       }
       return null;
     };
+    const buildCheckpoint = (): SearchCheckpoint => ({
+      schemaVersion: 1,
+      seed: effectiveSeed,
+      generation,
+      evaluations,
+      temperature,
+      simplifyFallbacks,
+      earlyStreak,
+      pendingMigration: generation > 0 && !migratedAfterLastGen,
+      parameterNames: names.slice(),
+      migrationRng: migrationRng.serialize(),
+      islands: islands.map((island) => ({
+        rng: island.rng.serialize(),
+        population: island.population.map(serializeIndividual),
+      })),
+      hallOfFame: hallOfFame.serialize(),
+      ...(parsimony === undefined ? {} : { frequency: parsimony.frequency.serialize() }),
+    });
     const resultWith = (stopReason: ScalarSearchStopReason): ScalarSearchResult => {
       const { front, fittedParameters } = hallOfFame.front();
       return {
@@ -2585,9 +3393,10 @@ export async function* searchScalars(
         fittedParameters,
         stopReason,
         evaluations,
-        seed: options.rng.seed,
+        seed: effectiveSeed,
         selected: pickSelected(front, options.modelSelection, options.bestLossFactor),
         simplifyFallbacks,
+        checkpoint: buildCheckpoint(),
       };
     };
 
@@ -2612,54 +3421,10 @@ export async function* searchScalars(
             },
     };
 
-    // The signal is checked before the initial population, so an already-aborted
-    // run does not enumerate, score, or start a worker: the result carries the
-    // empty hall (front []) and zero evaluations.
+    // The signal is checked before the initial population (or resumed loop), so an
+    // already-aborted run does not enumerate, score, or start a worker.
     if (options.signal?.aborted) {
       return resultWith('cancelled');
-    }
-
-    const trees = initialTrees(
-      initGrammar,
-      options.seeds,
-      Math.min(populationSize * populations, budget),
-      seedAccept
-    );
-    if (trees.length === 0 && budget >= 1) {
-      throw new RangeError('searchScalars: the grammar admits no tree');
-    }
-
-    // The initial trees are dealt round-robin, so every island gets a share of the small
-    // ones. An island that would get none (fewer trees than islands) is dropped.
-    const islands: Island[] = [];
-    for (let index = 0; index < populations; index += 1) {
-      const mine = trees.filter((_, t) => t % populations === index);
-      if (mine.length === 0) {
-        continue;
-      }
-      // One island draws from the 'population' stream, which is what makes
-      // `populations: 1` the same search as M13a.
-      const rng = options.rng.fork(multiIsland ? `island:${index}` : 'population');
-      const population = await evaluateNodes(
-        mine,
-        mine.map(() => defaultParameters(names.length)),
-        score,
-        problem,
-        names,
-        optimizeProbability,
-        rng,
-        rank,
-        fit,
-        computeComplexity,
-        dimensionsFilter,
-        options.grammar.admit
-      );
-      evaluations += population.length;
-      for (const ind of population) {
-        hallOfFame.add(ind);
-        parsimony?.frequency.record(ind.complexity);
-      }
-      islands.push({ rng, population });
     }
 
     const report = (): SearchProgress => {
@@ -2667,6 +3432,8 @@ export async function* searchScalars(
       return {
         status: 'fitted',
         evaluations,
+        generation,
+        temperature,
         front,
         parameterNames: names,
         fittedParameters,
@@ -2674,18 +3441,69 @@ export async function* searchScalars(
       };
     };
 
-    const initProgress = report();
-    noteEarlyStop(initProgress.front);
-    yield initProgress;
+    if (restored === undefined) {
+      const trees = initialTrees(
+        initGrammar,
+        options.seeds,
+        Math.min(populationSize * populations, budget),
+        seedAccept
+      );
+      if (trees.length === 0 && budget >= 1) {
+        throw new RangeError('searchScalars: the grammar admits no tree');
+      }
 
-    // Between-generation checks: an abort or a met early-stop bound ends the run
-    // on the progress just yielded; no further generation starts.
-    const firstStop = betweenGenerations();
-    if (firstStop !== null) {
-      return resultWith(firstStop);
+      // The initial trees are dealt round-robin, so every island gets a share of the small
+      // ones. An island that would get none (fewer trees than islands) is dropped.
+      for (let index = 0; index < populations; index += 1) {
+        const mine = trees.filter((_, t) => t % populations === index);
+        if (mine.length === 0) {
+          continue;
+        }
+        // One island draws from the 'population' stream, which is what makes
+        // `populations: 1` the same search as M13a.
+        const rng = options.rng.fork(multiIsland ? `island:${index}` : 'population');
+        const population = await evaluateNodes(
+          mine,
+          mine.map(() => defaultParameters(names.length)),
+          score,
+          problem,
+          names,
+          optimizeProbability,
+          rng,
+          rank,
+          fit,
+          computeComplexity,
+          dimensionsFilter,
+          options.grammar.admit
+        );
+        evaluations += population.length;
+        for (const ind of population) {
+          hallOfFame.add(ind);
+          parsimony?.frequency.record(ind.complexity);
+        }
+        islands.push({ rng, population });
+      }
+
+      const initProgress = report();
+      noteEarlyStop(initProgress.front);
+      yield initProgress;
+
+      // Between-generation checks: an abort or a met early-stop bound ends the run
+      // on the progress just yielded; no further generation starts.
+      const firstStop = betweenGenerations();
+      if (firstStop !== null) {
+        return resultWith(firstStop);
+      }
+    } else if (
+      !migratedAfterLastGen &&
+      evaluations < budget &&
+      (maxIterations === undefined || generation < maxIterations)
+    ) {
+      // Complete the migration that the checkpointed run skipped at its final generation boundary.
+      migrateIslands(islands, fractionReplaced, migrationRng, constantParsimony);
+      migratedAfterLastGen = true;
     }
 
-    let generation = 0;
     while (evaluations < budget && (maxIterations === undefined || generation < maxIterations)) {
       generation += 1;
       const genMaxSize = effectiveMaxSizeForGeneration(generation, warmupMaxSize);
@@ -2732,7 +3550,8 @@ export async function* searchScalars(
               tournamentSize,
               tournamentP,
               parsimony,
-              constantParsimony
+              constantParsimony,
+              lossScale
             );
             let child: ScalarNode | null = null;
             // Probability 0 skips the coin so the island stream matches today's
@@ -2744,7 +3563,8 @@ export async function* searchScalars(
                 tournamentSize,
                 tournamentP,
                 parsimony,
-                constantParsimony
+                constantParsimony,
+                lossScale
               );
               const crossed = crossoverSubtrees(parent.node, mate.node, island.rng, mutationCtx);
               if (crossed !== null) {
@@ -2838,6 +3658,9 @@ export async function* searchScalars(
         evaluations < budget && (maxIterations === undefined || generation < maxIterations);
       if (hasMoreGenerations) {
         migrateIslands(islands, fractionReplaced, migrationRng, constantParsimony);
+        migratedAfterLastGen = true;
+      } else {
+        migratedAfterLastGen = false;
       }
       if (annealing) {
         temperature *= TEMPERATURE_DECAY;
@@ -2889,12 +3712,12 @@ export interface ScalarSearchRunProblem extends Omit<ScalarSearchProblem, 'colum
 
 /**
  * Options for {@link runScalarSearch}: {@link ScalarSearchOptions} with `rng`
- * optional — exactly one of `seed` and `rng` must be set.
+ * optional — exactly one of `seed` and `rng` must be set (unless `resumeFrom` is provided).
  */
 export type ScalarSearchRunOptions = Omit<ScalarSearchOptions, 'rng'> & {
-  /** Seed for a fresh {@link createSeededRng}; required when `rng` is omitted. */
+  /** Seed for a fresh {@link createSeededRng}; required when `rng` and `resumeFrom` are omitted. */
   readonly seed?: number;
-  /** Caller-owned random stream; required when `seed` is omitted, never advanced. */
+  /** Caller-owned random stream; required when `seed` and `resumeFrom` are omitted, never advanced. */
   readonly rng?: SeededRng;
 };
 
@@ -2907,6 +3730,10 @@ const RUN_OPTION_KEY_MAP: Record<keyof ScalarSearchRunOptions, true> = {
   tournamentP: true,
   optimizeProbability: true,
   loss: true,
+  lossFunction: true,
+  lossFunctionExpression: true,
+  lossReduction: true,
+  lossScale: true,
   rowWeights: true,
   invalidRows: true,
   complexityWeights: true,
@@ -2937,6 +3764,7 @@ const RUN_OPTION_KEY_MAP: Record<keyof ScalarSearchRunOptions, true> = {
   bestLossFactor: true,
   maxWallClockMs: true,
   huberDelta: true,
+  resumeFrom: true,
 };
 const RUN_OPTION_KEYS: readonly string[] = Object.keys(RUN_OPTION_KEY_MAP);
 
@@ -2944,9 +3772,9 @@ const RUN_OPTION_KEYS: readonly string[] = Object.keys(RUN_OPTION_KEY_MAP);
  * Consume {@link searchScalars} to its final {@link ScalarSearchResult} (SR-16).
  * A thin wrapper: when `seed` is set and `rng` is omitted it builds
  * {@link createSeededRng}(seed) and passes that; when both are set, or neither
- * is, it throws `RangeError`. A `columns` record is read in `variables` order.
- * It does not reimplement any search behavior, so every documented default and
- * the seed-7 pin hold unchanged.
+ * is (without `resumeFrom`), it throws `RangeError`. A `columns` record is read in
+ * `variables` order. It does not reimplement any search behavior, so every documented
+ * default and the seed-7 pin hold unchanged.
  *
  * @throws {RangeError} `seed` and `rng` are both set, neither is set, a variable
  * has no entry in `columns`, `bestLossFactor` is non-finite, or any check
@@ -2966,6 +3794,12 @@ export async function runScalarSearch(
     resolvedRng = rng;
   } else if (seed !== undefined) {
     resolvedRng = createSeededRng(seed);
+  } else if (options.resumeFrom !== undefined) {
+    const resumeSeed =
+      isDataPlainObject(options.resumeFrom) && typeof options.resumeFrom.seed === 'number'
+        ? options.resumeFrom.seed
+        : 0;
+    resolvedRng = createSeededRng(resumeSeed);
   } else {
     throw new RangeError('runScalarSearch: one of seed or rng is required');
   }

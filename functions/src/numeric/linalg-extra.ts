@@ -177,33 +177,7 @@ function vanderValue(
   return matrixVector(x) ? matrixResult(x, result, [v.length, N]) : result;
 }
 
-/**
- * Toeplitz matrix: first column `c`, first row `r` (defaults to `c`). Constant
- * along each diagonal. `T[i][j] = c[i-j]` for `i ≥ j`, else `r[j-i]`.
- */
-export const toeplitz = /* @__PURE__ */ mathTyped('toeplitz', {
-  any: toeplitzValue,
-  'any, any': toeplitzValue,
-}) as {
-  (c: Vec, r?: Vec): number[][];
-  (c: VectorMatrix, r?: InputVector): OutputMatrix;
-  (c: Vec, r: VectorMatrix): OutputMatrix;
-};
-
-function toeplitzValue(c: InputVector, r?: InputVector): number[][] | OutputMatrix {
-  const col = entries('toeplitz', c);
-  const row = r === undefined ? col : entries('toeplitz', r);
-  const m = col.length;
-  const n = row.length;
-  const result = Array.from({ length: m }, (_, i) =>
-    Array.from({ length: n }, (_, j) => (i >= j ? col[i - j] : row[j - i]))
-  );
-  return matrixVector(c)
-    ? matrixResult(c, result, [m, n])
-    : matrixVector(r)
-      ? matrixResult(r, result, [m, n])
-      : result;
-}
+export { toeplitz } from '@danielsimonjr/mathts-matrix';
 
 /** Circulant matrix: each row is the previous one rotated right by one. */
 export const circulant = /* @__PURE__ */ mathTyped('circulant', { any: circulantValue }) as {

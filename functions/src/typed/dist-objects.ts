@@ -59,7 +59,7 @@ export {
   type SurvivalModel,
   coxModelFit,
   type CoxModelFitOptions,
-  type CoxModel,
+  type CoxModelFitResult,
   Covariance,
   type EigendecompositionInput,
   covarianceFunction,

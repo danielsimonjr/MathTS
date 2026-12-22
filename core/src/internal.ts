@@ -401,5 +401,5 @@ export {
 export * from './kernels/number/index.js';
 export { _onlyKeys } from './config/only-keys.js';
 export { assertLoopOrder, MAX_LOOP_ORDER } from './numeric/loop-order.js';
-export { secant, type SecantOptions } from './numeric/secant.js';
+export { secantNumeric, type SecantNumericOptions } from './numeric/secant.js';
 export { kernelSource, numberLiteral, type KernelBuilder } from './platform/worker-kernels.js';

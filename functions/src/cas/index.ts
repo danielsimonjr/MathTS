@@ -37,6 +37,7 @@ export {
   type SingularityKind,
 } from './symbolic-core/singularities.js';
 
+export { RSolve, type RSolveResult } from './equation-solving/rsolve.js';
 // Symbolic polynomial algebra, extraction, extended factorization, Groebner/Eliminate, Convergents
 export {
   extractSymbolicPolynomial,

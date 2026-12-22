@@ -334,6 +334,8 @@ export { typedAlgebra } from './algebra.js';
 export {
   logsumexp,
   softmax,
+  log_softmax,
+  logSoftmax,
   cumprod,
   cummax,
   cummin,

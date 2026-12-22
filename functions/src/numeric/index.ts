@@ -71,7 +71,11 @@ export type {
 export { dlyap, care, dare } from './matrix-numerics/control-equations.js';
 
 export { minimizeScalar } from './optimizers/minimize-scalar.js';
-export type { MinimizeScalarOptions, MinimizeScalarResult } from './optimizers/minimize-scalar.js';
+export type {
+  MinimizeScalarOptions,
+  MinimizeScalarResult,
+  UnitMinimizeScalarResult,
+} from './optimizers/minimize-scalar.js';
 
 export { quad } from './quadrature/adaptive-quad.js';
 export type {
@@ -127,7 +131,11 @@ export type {
 } from './optimizers/global-optimizers.js';
 
 export { minimizeConstrained } from './optimizers/constrained.js';
-export type { ConstrainedOptions, ConstrainedResult } from './optimizers/constrained.js';
+export type {
+  ConstrainedOptions,
+  ConstrainedResult,
+  UnitConstrainedResult,
+} from './optimizers/constrained.js';
 
 export {
   rootsHermite,
@@ -413,6 +421,82 @@ export type {
   SpaceResult,
 } from './elementwise-and-fitting/mesh-space.js';
 
+export {
+  magic,
+  rosser,
+  wilkinson,
+  gallery,
+  invpascal,
+  fiedler_companion,
+  fiedlerCompanion,
+  convolution_matrix,
+  convolutionMatrix,
+  BoxMatrix,
+  CrossMatrix,
+  DiamondMatrix,
+  DiskMatrix,
+  GaussianMatrix,
+  GaborMatrix,
+  ShenCastanMatrix,
+  CauchyMatrix,
+  JordanMatrix,
+  PermutationMatrix,
+  ReflectionMatrix,
+  ScalingMatrix,
+  ShearingMatrix,
+  SymmetricMatrix,
+  HermitianMatrix,
+  LowerTriangularMatrix,
+  UpperTriangularMatrix,
+  OrthogonalMatrix,
+  BlockLowerTriangularMatrix,
+  BlockUpperTriangularMatrix,
+  issymmetric,
+  ishermitian,
+  isdiag,
+  istril,
+  istriu,
+  isbanded,
+  SquareMatrixQ,
+  VectorQ,
+  SymmetricMatrixQ,
+  AntisymmetricMatrixQ,
+  HermitianMatrixQ,
+  AntihermitianMatrixQ,
+  DiagonalMatrixQ,
+  LowerTriangularMatrixQ,
+  UpperTriangularMatrixQ,
+  OrthogonalMatrixQ,
+  NormalMatrixQ,
+  PositiveDefiniteMatrixQ,
+  PositiveSemidefiniteMatrixQ,
+  NegativeDefiniteMatrixQ,
+  NegativeSemidefiniteMatrixQ,
+  IndefiniteMatrixQ,
+  DiagonalizableMatrixQ,
+} from './matrix-numerics/special-matrices.js';
+export type {
+  InvPascalKind,
+  ConvolutionMode,
+  ToeplitzResult,
+  GalleryName,
+  KernelRadiusSpec,
+  KernelWidthSpec,
+  ScaleKernelSpec,
+  GaussianMatrixOptions,
+  GaborMatrixOptions,
+  ShenCastanMatrixOptions,
+  SymmetryMode,
+  JordanBlockSpec,
+  SkewFlag,
+  TriangularPredicateOptions,
+  ComplexEntry,
+  ScalarEntry,
+  BoxedMatrixLike,
+  ComplexOrRealMatrixInput,
+  SpecialMatrixVectorInput,
+  ComplexVectorInput,
+} from './matrix-numerics/special-matrices.js';
 export * from './ode-1634/index.js';
 export * from './splines-and-interpolation/index.js';
 

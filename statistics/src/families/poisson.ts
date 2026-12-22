@@ -32,6 +32,20 @@ export function poissonDist(lambda: f64): Distribution {
   lambda = _numberArg('poissonDist', 'lambda', lambda);
   if (lambda <= 0) throw prefixedDomainError('poissonDist', 'lambda must be positive');
   const logLambda = Math.log(lambda);
+  const drawBatch = (count: number, rng: () => number): Float64Array => {
+    const out = new Float64Array(count);
+    const L = Math.exp(-lambda);
+    for (let j = 0; j < count; j++) {
+      let kk = 0;
+      let pp = 1;
+      do {
+        kk++;
+        pp *= rng();
+      } while (pp > L);
+      out[j] = kk - 1;
+    }
+    return out;
+  };
 
   const logpmfFn = (k: f64): f64 => {
     if (Number.isNaN(k)) return NaN;
@@ -127,20 +141,7 @@ export function poissonDist(lambda: f64): Distribution {
       } while (p > L);
       return k - 1;
     },
-    sampleN: (n: number, opts?: SampleNOptions) =>
-      _sampleNDispatch(null, [], n, opts, (count, rng) => {
-        const out = new Float64Array(count);
-        const L = Math.exp(-lambda);
-        for (let j = 0; j < count; j++) {
-          let kk = 0;
-          let pp = 1;
-          do {
-            kk++;
-            pp *= rng();
-          } while (pp > L);
-          out[j] = kk - 1;
-        }
-        return out;
-      }),
+    drawBatch,
+    sampleN: (n: number, opts?: SampleNOptions) => _sampleNDispatch(null, [], n, opts, drawBatch),
   });
 }

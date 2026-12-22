@@ -12,11 +12,19 @@
  *
  * @packageDocumentation
  */
+import type { UnitInstance } from '@danielsimonjr/mathts-core';
+import {
+  attachIntegralUnit,
+  createUnitCallbackAdapter,
+  normalizeLimits,
+  type NumericOrUnit,
+} from '@danielsimonjr/mathts-matrix/internal';
 import {
   quad,
   checkFiniteLimits,
   type AdaptiveQuadOptions as QuadOptions,
   type AdaptiveQuadResult as QuadResult,
+  type UnitQuadResult,
 } from './adaptive-quad.js';
 import { makeIntervalTransform } from './kronrod-rules.js';
 
@@ -115,37 +123,12 @@ function tanhSinhFinite(
   return { value, error, converged };
 }
 
-/**
- * Tanh-sinh (double-exponential) quadrature of `f` over `[a, b]` (finite or infinite bounds).
- *
- * On finite intervals, uses the substitution `x = m + h·tanh(π/2 · sinh t)` (`m` midpoint,
- * `h` half-width) with the trapezoid rule in `t` at step `2^{-k}`. Infinite limits are first
- * mapped onto a finite open interval before applying tanh-sinh; if an improper integral yields
- * a non-finite estimate or does not converge to a finite value with overflow, a `RangeError`
- * is thrown.
- *
- * @param f - Scalar integrand
- * @param a - Lower integration limit (finite or `±Infinity`)
- * @param b - Upper integration limit (finite or `±Infinity`)
- * @param opts - Optional `{ tol, maxLevel }`
- * @returns `{ value, error, converged }`
- * @throws TypeError when `f` is not a function or limits are not numbers
- * @throws RangeError when a limit is NaN, both limits are equal infinities, or an improper
- *   integral produces a non-finite result
- *
- * @example
- * tanhSinh((x) => 1 / Math.sqrt(1 - x * x), -1, 1).value // ~pi
- * tanhSinh((x) => Math.exp(-x), 0, Infinity).value       // ~1
- */
-export function tanhSinh(
+function tanhSinhNumeric(
   f: (x: number) => number,
   a: number,
   b: number,
   opts: TanhSinhOptions = {}
 ): QuadResult {
-  if (typeof f !== 'function') {
-    throw new TypeError('tanhSinh: integrand f must be a function');
-  }
   const transform = makeIntervalTransform('tanhSinh', a, b);
   const tol = opts.tol ?? 1e-12;
   const maxLevel = opts.maxLevel ?? 10;
@@ -158,7 +141,6 @@ export function tanhSinh(
     return tanhSinhFinite(f, a, b, tol, maxLevel);
   }
 
-  // Infinite interval: map via makeIntervalTransform and detect divergent/non-finite estimates.
   let sawNonFinite = false;
   const mapped = (u: number): number => {
     const val = f(transform.toX(u)) * transform.jacobian(u);
@@ -178,8 +160,82 @@ export function tanhSinh(
 }
 
 /**
+ * Tanh-sinh (double-exponential) quadrature of `f` over `[a, b]` (finite or infinite bounds).
+ *
+ * On finite intervals, uses the substitution `x = m + h·tanh(π/2 · sinh t)` (`m` midpoint,
+ * `h` half-width) with the trapezoid rule in `t` at step `2^{-k}`. Infinite limits are first
+ * mapped onto a finite open interval before applying tanh-sinh. Accepts plain numbers or
+ * physical Units.
+ *
+ * @param f - Scalar integrand
+ * @param a - Lower integration limit (finite, `±Infinity`, or Unit)
+ * @param b - Upper integration limit (finite, `±Infinity`, or Unit)
+ * @param opts - Optional `{ tol, maxLevel }`
+ * @returns `{ value, error, converged }`
+ * @throws TypeError when `f` is not a function or limits are not numbers/compatible Units
+ * @throws RangeError when a limit is NaN, both limits are equal infinities, or an improper
+ *   integral produces a non-finite result
+ *
+ * @example
+ * tanhSinh((x) => 1 / Math.sqrt(1 - x * x), -1, 1).value // ~pi
+ * tanhSinh((x) => Math.exp(-x), 0, Infinity).value       // ~1
+ */
+export function tanhSinh(
+  f: (x: number) => number,
+  a: number,
+  b: number,
+  opts?: TanhSinhOptions
+): QuadResult;
+export function tanhSinh(
+  f: (x: UnitInstance) => UnitInstance,
+  a: UnitInstance,
+  b: UnitInstance,
+  opts?: TanhSinhOptions
+): UnitQuadResult;
+export function tanhSinh(
+  f: (x: UnitInstance) => number,
+  a: UnitInstance,
+  b: UnitInstance,
+  opts?: TanhSinhOptions
+): UnitQuadResult;
+export function tanhSinh(
+  f: (x: number) => UnitInstance,
+  a: number,
+  b: number,
+  opts?: TanhSinhOptions
+): UnitQuadResult;
+export function tanhSinh(
+  f: (x: NumericOrUnit) => NumericOrUnit,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
+  opts?: TanhSinhOptions
+): QuadResult | UnitQuadResult;
+export function tanhSinh(
+  f: (x: never) => unknown,
+  a: NumericOrUnit,
+  b: NumericOrUnit,
+  opts: TanhSinhOptions = {}
+): QuadResult | UnitQuadResult {
+  if (typeof f !== 'function') {
+    throw new TypeError('tanhSinh: integrand f must be a function');
+  }
+  const { aNum, bNum, xUnit } = normalizeLimits('tanhSinh', a, b);
+  const adapter = createUnitCallbackAdapter('tanhSinh', f, xUnit, 'integrand');
+  const r = tanhSinhNumeric(adapter.call, aNum, bNum, opts);
+  if (adapter.getYUnit() === undefined && xUnit !== null && Number.isFinite(aNum)) {
+    adapter.call(aNum);
+  }
+  const yUnit = adapter.getYUnit() ?? null;
+  if (xUnit === null && yUnit === null) return r;
+  return {
+    value: attachIntegralUnit(r.value, yUnit, xUnit),
+    error: attachIntegralUnit(r.error, yUnit, xUnit),
+    converged: r.converged,
+  };
+}
+
+/**
  * Clenshaw-Curtis quadrature of `f` over `[a, b]` with `n` intervals on the
- * Chebyshev extreme points (exact for polynomials of degree `n`). An odd `n`
  * is rounded up to the next even value.
  *
  * @param f - Scalar integrand

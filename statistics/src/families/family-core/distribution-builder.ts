@@ -89,6 +89,8 @@ export interface DistributionSpec {
   expect?: (fn?: (x: f64) => f64, opts?: ExpectOptions) => f64;
   /** Single random draw. */
   sample: () => f64;
+  /** Optional synchronous batch random sampler used by `sampleWith`. */
+  drawBatch?: (count: number, rng: () => number) => Float64Array;
   /** Async batch random sampler. */
   sampleN: (n: number, opts?: SampleNOptions) => Promise<Float64Array>;
 }
@@ -530,54 +532,57 @@ export function buildDistribution(spec: DistributionSpec): Distribution {
   const withLocScaleMethod = (shift: f64 = 0, factor: f64 = 1): Distribution =>
     withLocScale(built, shift, factor);
 
-  built = _withSampleCount({
-    kind,
-    loc,
-    scale,
-    pdf,
-    pmf,
-    logpdf,
-    logpmf,
-    cdf,
-    logcdf,
-    sf,
-    ccdf: sf,
-    logsf,
-    logccdf: logsf,
-    quantile,
-    isf,
-    iccdf: isf,
-    ilogcdf,
-    ilogccdf,
-    hazard,
-    mean: spec.mean,
-    variance: spec.variance,
-    std,
-    standardDeviation: std,
-    skewness: spec.skewness,
-    kurtosis: spec.kurtosis,
-    mode: spec.mode,
-    median,
-    entropy,
-    logentropy,
-    support,
-    moment,
-    lmoment,
-    interval,
-    expect,
-    stats,
-    nnlf,
-    logLikelihood,
-    likelihood,
-    characteristicFunction,
-    mgf,
-    cmgf,
-    fmgf,
-    cumulant,
-    withLocScale: withLocScaleMethod,
-    sample: spec.sample,
-    sampleN: spec.sampleN,
-  });
+  built = _withSampleCount(
+    {
+      kind,
+      loc,
+      scale,
+      pdf,
+      pmf,
+      logpdf,
+      logpmf,
+      cdf,
+      logcdf,
+      sf,
+      ccdf: sf,
+      logsf,
+      logccdf: logsf,
+      quantile,
+      isf,
+      iccdf: isf,
+      ilogcdf,
+      ilogccdf,
+      hazard,
+      mean: spec.mean,
+      variance: spec.variance,
+      std,
+      standardDeviation: std,
+      skewness: spec.skewness,
+      kurtosis: spec.kurtosis,
+      mode: spec.mode,
+      median,
+      entropy,
+      logentropy,
+      support,
+      moment,
+      lmoment,
+      interval,
+      expect,
+      stats,
+      nnlf,
+      logLikelihood,
+      likelihood,
+      characteristicFunction,
+      mgf,
+      cmgf,
+      fmgf,
+      cumulant,
+      withLocScale: withLocScaleMethod,
+      sample: spec.sample,
+      sampleN: spec.sampleN,
+    },
+    spec.drawBatch
+  );
 
   return built;
 }
@@ -714,6 +719,16 @@ export function withLocScale(dist: Distribution, loc: f64 = 0, scale: f64 = 1): 
         : Math.pow(scale, order) * dist.cumulant(order);
     },
     sample: () => loc + scale * dist.sample(),
+    drawBatch: (count: number, rng: () => number): Float64Array => {
+      const base = dist.sampleWith
+        ? dist.sampleWith(rng, count)
+        : Float64Array.from({ length: count }, () => dist.quantile(rng()));
+      const out = new Float64Array(count);
+      for (let i = 0; i < count; i++) {
+        out[i] = loc + scale * base[i];
+      }
+      return out;
+    },
     sampleN: async (n: number, opts?: SampleNOptions) => {
       const arr = await dist.sampleN(n, opts);
       for (let i = 0; i < arr.length; i++) {

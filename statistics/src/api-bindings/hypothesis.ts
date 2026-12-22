@@ -45,29 +45,49 @@ export {
   type MWBootstrapResult,
   type SWBootstrapResult,
   type ChiSquareBootstrapResult,
+  type TestAlternative,
 } from '../tests-of-significance/shared.js';
-export { studentTTest } from '../tests-of-significance/student.js';
+export {
+  type StudentTTestOptions,
+  type TTestFromStatsOptions,
+  studentTTest,
+  ttestIndFromStats,
+} from '../tests-of-significance/student.js';
 export { chiSquareTest } from '../tests-of-significance/chi-square.js';
-export { anova } from '../tests-of-significance/anova.js';
+export { type ModelAnovaResult, anova } from '../tests-of-significance/anova.js';
 export { kolmogorovSmirnovTest } from '../tests-of-significance/kolmogorov-smirnov.js';
-export { mannWhitneyTest } from '../tests-of-significance/mann-whitney.js';
+export {
+  type MannWhitneyMethod,
+  type MannWhitneyOptions,
+  mannWhitneyTest,
+} from '../tests-of-significance/mann-whitney.js';
 export { shapiroWilkTest } from '../tests-of-significance/shapiro-wilk.js';
 export { principalComponentAnalysis } from '../tests-of-significance/pca.js';
 export { type KS2Options, kolmogorovSmirnov2Test } from '../tests-of-significance/two-sample-ks.js';
 export {
   type VarianceTestResult,
   leveneTest,
+  brownForsytheTest,
   bartlettTest,
 } from '../tests-of-significance/variance-homogeneity.js';
 export {
   studentTTestPaired,
+  type PairedZTestOptions,
+  pairedZTest,
   type ProportionZResult,
   proportionZTest,
+  type BinomialTestOptions,
   binomialTest,
 } from '../tests-of-significance/paired-and-proportions.js';
 export {
   type NormalityTestResult,
+  type AndersonDarlingDist,
+  type AndersonDarlingOptions,
+  type AndersonDarlingResult,
   andersonDarlingTest,
+  type ShapeTestOptions,
+  skewtest,
+  kurtosistest,
   dagostinoTest,
 } from '../tests-of-significance/normality.js';
 export { friedmanTest } from '../tests-of-significance/friedman.js';
@@ -80,9 +100,12 @@ export { multipleComparison } from '../tests-of-significance/multiple-comparison
 export {
   type ConfidenceInterval,
   meanCI,
+  type ProportionCIMethod,
   proportionCI,
+  type BootstrapCIMethod,
   type BootstrapCIOptions,
   bootstrapCI,
+  type PermutationType,
   type PermutationOptions,
   permutationTest,
 } from '../tests-of-significance/confidence-and-resampling.js';

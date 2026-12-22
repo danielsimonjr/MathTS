@@ -114,6 +114,8 @@ export { implicitNumber, isTypedScalar } from './entry-rule.js';
 // Sparse constructors, ordering, direct/iterative sparse solvers, and matrix-free operators (#1706)
 export * from './sparse-linalg/index.js';
 
+// Special matrix constructors, image kernels, and matrix structure predicates (#1705)
+export * from './special-matrices/index.js';
 // Linear algebra parity part 1: extended decompositions, updates, utilities & batched/page ops (#1703)
 export * from './decompositions-1703/index.js';
 export * from './batched-page/index.js';

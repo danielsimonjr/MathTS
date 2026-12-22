@@ -12,13 +12,12 @@ The generated index gives the source barrel for each function.
   run synchronously. Use the `parallel*` exports for worker execution.
 - **factories** exposes activated mathjs functions such as `det`, `inv` and `eigs`.
   Compat imports factory-only bindings from the internal factories entry point.
-- **control**, **finance**, **geometry**, **graph**, **image**, **ml**,
-  **numbertheory**, **numeric**, **scalar**, **signal**, **special** and
-  **statistics** group algorithms by domain.
+- **geometry**, **graph**, **ml**, **numbertheory**, **numeric**, **scalar**,
+  **signal**, **special** and **statistics** group algorithms by domain.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **3456** exports
+**Coverage**: the [export index](#complete-export-index) below lists **3970** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -2580,154 +2579,6 @@ const filtered = await parallelConv(signal, new Float64Array([0.25, 0.5, 0.25]))
 
 ---
 
-## Control Systems
-
-Continuous- and discrete-time Linear Time-Invariant (LTI) system models, conversions, block-diagram interconnections, frequency and time responses, stability margins, H₂ / H∞ norms, and classical/modern controller and estimator design (`scipy.signal`, MATLAB Control System Toolbox, and Wolfram Control Systems parity).
-
-### Models, Factories & Conversions
-
-| Function / Class                                                      | Description                                                                                                          |
-| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `TransferFunctionModel` / `tf(num, den[, dtOrOpts])`                  | Immutable SISO/MIMO continuous (`dt = 0`) or discrete (`dt > 0`) transfer function model with arithmetic methods     |
-| `StateSpaceModel` / `ss(A, B, C, D[, dtOrOpts])`                      | Immutable SISO/MIMO continuous or discrete state-space model implementing `StateSpace` with names, delays & `dt`     |
-| `ZerosPolesGainModel` / `ZerosPolesGain` / `zpk(z, p, k[, dtOrOpts])` | Immutable SISO continuous or discrete zero-pole-gain model                                                           |
-| `lti(...args)` / `dlti(...args)`                                      | SciPy-compatible continuous (`dt = 0`) and discrete (`dt = 1` default) LTI model factories                           |
-| `isLtiModel(value)`                                                   | Type guard for `TransferFunctionModel`, `StateSpaceModel`, and `ZerosPolesGainModel`                                 |
-| `abcdNormalize(A, B, C, D)` / `abcd_normalize(...)`                   | Normalize and validate `(A, B, C, D)` state-space matrices into consistent 2D arrays (`scipy.signal.abcd_normalize`) |
-| `ss2zpk(A, B, C, D[, input])` / `zpk2ss(z, p, k)`                     | Convert between state-space realizations and zero-pole-gain form                                                     |
-
-### Block-Diagram Interconnections
-
-| Function                                                                           | Description                                                                                                   |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `seriesConnect(sys1, sys2[, out1, in2])` / `systemsModelSeriesConnect(...systems)` | Series (cascade) interconnection `sys2 * sys1` (named `seriesConnect` to preserve CAS Taylor series)          |
-| `parallel(sys1, sys2[, in1, in2, out1, out2])`                                     | Full or partial-channel parallel interconnection `sys1 + sys2`                                                |
-| `feedback(sys1[, sys2, sign])` / `systemsModelFeedbackConnect(sys1[, sys2, opts])` | Negative (sign = -1) or positive (sign = +1) feedback interconnection with algebraic-loop check               |
-| `connect(systems, specOrQ[, inputs, outputs])`                                     | Named-signal (with `sumBlocks` or static `sumblk`) and 1-based index-matrix `Q` block-diagram interconnection |
-
-### Structural, Modal & Norm Analysis
-
-| Function                                                          | Description                                                                                                 |
-| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `ctrb(A, B)` / `controllabilityMatrix(sysOrA[, B])`               | Controllability matrix `[B, A B, ..., A^(n-1) B]`                                                           |
-| `obsv(A, C)` / `observabilityMatrix(sysOrA[, C])`                 | Observability matrix `[C; C A; ...; C A^(n-1)]`                                                             |
-| `pole(sys)` / `zero(sys)`                                         | System poles and zeros (transmission zeros for square MIMO with invertible `D`)                             |
-| `dcgain(sys)`                                                     | Steady-state gain (`H(0)` continuous, `H(1)` discrete; `±Infinity` for integrators)                         |
-| `damp(sysOrPoles[, dt])`                                          | Natural frequencies `wn`, damping ratios ζ, and time constants sorted by ascending `wn`                     |
-| `h2Norm(sys)` / `hinfNorm(sys[, tol])` / `ltiNorm(sys[, p, tol])` | H₂ (Lyapunov Gramian) and H∞ (Bruinsma–Steinbuch Hamiltonian) system norms (preserves vector/matrix `norm`) |
-
-### Frequency Responses & Stability Margins
-
-| Function                                                  | Description                                                                                                       |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `freqs(b, a[, worN])`                                     | Analog complex frequency response `B(jw) / A(jw)` (`scipy.signal.freqs`)                                          |
-| `freqresp(sys[, w, n])` / `dfreqresp(sys[, w, n, whole])` | Continuous `H(jw)` (`rad/s`) and discrete `H(e^{jw})` (`rad/sample`) complex frequency responses                  |
-| `bode(sys[, w, n])` / `dbode(sys[, w, n])`                | Bode magnitude (dB) and unwrapped phase (deg); `dbode` follows SciPy `w` in rad/sample → returned `w / dt`        |
-| `allmargin(sys)` / `margin(sys)`                          | Exact polynomial gain, phase, and delay stability margins and crossover frequencies for continuous & discrete LTI |
-
-### Time-Domain Simulation & Metrics
-
-| Function                                                                        | Description                                                                                                  |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `step(sys[, opts])` / `dstep(sys[, opts])`                                      | Continuous and discrete unit step responses                                                                  |
-| `impulse(sys[, opts])` / `dimpulse(sys[, opts])`                                | Continuous unit impulse and discrete unit pulse responses                                                    |
-| `initial(sys, x0[, optsOrT])`                                                   | Zero-input initial-condition response (`C exp(At) x0` continuous, `C A^k x0` discrete)                       |
-| `lsim(sys, u[, t, x0, opts])` / `dlsim(sys, u[, t, x0])`                        | Linear simulation with exact FOH (`interp = true`) / ZOH (`interp = false`) discretization and discrete loop |
-| `stateResponse(sys, u[, t, x0, opts])`                                          | Full state and output trajectory accepting sampled arrays or `(t) => u(t)` callbacks                         |
-| `stepinfo(yOrSys[, t, yfinal, yinit, opts])` / `lsiminfo(y[, t, yfinal, opts])` | MATLAB-convention rise time (10–90%), settling time (2%), overshoot, undershoot, peak, and extrema metrics   |
-
-### Controller & Estimator Design
-
-| Function                                                 | Description                                                                                                   |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `lqr(A, B, Q, R[, N])` / `dlqr(A, B, Q, R[, N])`         | Continuous and discrete Linear Quadratic Regulator `{ K, S, E }` (also accepts `(sys, Q, R[, N])`)            |
-| `placePoles(A, B, poles[, opts])` / `place_poles(...)`   | MIMO/SISO pole placement via Yang–Tits (`'YT'`) and Kautsky–Nichols–Van Dooren (`'KNV0'`) plus SISO Ackermann |
-| `place(A, B, poles)` / `stateFeedbackGains(sysOrA, ...)` | State-feedback gain matrix `K` placing `eig(A - B K) = poles`                                                 |
-| `kalmanEstimator(sys, Q, R[, N, G])`                     | Steady-state continuous or discrete Kalman estimator `{ estimator, L, P, M?, poles }`                         |
-
-### Details
-
-- All LTI models also expose chainable methods (`.toTf()`, `.toSs()`, `.toZpk()`, `.toDiscrete(dt, method)`, `.series(other)`, `.parallel(other)`, `.feedback(other, sign)`, `.poles()`, `.zeros()`, `.dcgain()`, `.damp()`, `.norm(p)`, `.bode()`, `.freqresp()`, `.step()`, `.impulse()`, `.lsim()`).
-- Existing low-level signal functions (`tf2ss`, `ss2tf`, `tf2zpk`, `zpk2tf`, `cont2discrete`, `stepResponse`, `impulseResponse`, `freqz`) and `care`/`dare`/`dlyap` remain unchanged.
-
----
-
-## Image Processing
-
-Multidimensional spatial filtering, rank and edge-preserving filters, 2-D/3-D kernel and FIR filter design, Fourier and iterative deconvolution, saturating image arithmetic, contrast and histogram enhancement, local tone mapping, dehazing, noise synthesis, connected-component filtering, and Wolfram/Mathcad image utilities (lives in the `image` domain barrel).
-
-| Function                                                                                                                               | Description                                                                                                 |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `padarray(input, padsize, padval?, direction?)`                                                                                        | N-D array padding with constant, `'replicate'`, `'symmetric'`, `'mirror'`, `'circular'` modes               |
-| `psf2otf(psf, outSize?)` / `otf2psf(otf, outSize?)`                                                                                    | Point-spread function to/from optical transfer function via centered N-D FFT                                |
-| `integralImage(image, orientation?)` / `integralImage3(volume)`                                                                        | 2-D upright/rotated and 3-D summed-area tables with leading zero row/column/slice                           |
-| `integralBoxFilter(J, size?, opts?)` / `integralBoxFilter3(J, size?, opts?)`                                                           | O(1)-per-pixel 2-D and 3-D box filtering from precomputed integral images                                   |
-| `centerOfMass(input, labels?, index?)`                                                                                                 | N-D center of mass (`scipy.ndimage.center_of_mass` parity)                                                  |
-| `convmtx2(H, m, n?)`                                                                                                                   | 2-D Toeplitz-block-Toeplitz convolution matrix (MATLAB column-major convention)                             |
-| `ndConvolve(input, weights, opts?)` / `convolveND`                                                                                     | N-D convolution with SciPy boundary modes (`reflect`, `constant`, `nearest`, `mirror`, `wrap`) and `origin` |
-| `ndCorrelate(input, weights, opts?)` / `correlateND`                                                                                   | N-D correlation (`scipy.ndimage.correlate` parity)                                                          |
-| `imfilter(image, kernel, opts?)`                                                                                                       | MATLAB-style N-D/RGB image filtering (`'corr'`/`'conv'`, `'same'`/`'full'`, boundary padding)               |
-| `gaussianFilter1d(input, sigma, opts?)` / `gaussianFilter(input, sigma, opts?)`                                                        | Separable N-D Gaussian smoothing and Hermite Gaussian derivatives (`scipy.ndimage` parity)                  |
-| `imgaussfilt(image, sigma?, opts?)` / `imgaussfilt3(volume, sigma?, opts?)`                                                            | 2-D (grayscale/RGB) and 3-D Gaussian smoothing with MATLAB defaults                                         |
-| `uniformFilter(input, size?, opts?)`                                                                                                   | Fast O(1)-per-element separable N-D uniform running-sum filter (`scipy.ndimage.uniform_filter`)             |
-| `imboxfilt(image, size?, opts?)` / `imboxfilt3(volume, size?, opts?)`                                                                  | Fast 2-D (grayscale/RGB) and 3-D box filtering with MATLAB defaults                                         |
-| `sobel(input, opts?)`                                                                                                                  | N-D Sobel derivative filter (`scipy.ndimage.sobel`) and Mathcad gradient magnitude mode                     |
-| `maxhessiannorm(image, opts?)` / `fibermetric(image, thickness?, opts?)`                                                               | Maximum Hessian Frobenius norm and multi-scale Frangi tubular vesselness filter                             |
-| `minimumFilter(input, sizeOrOpts?, opts?)` / `maximumFilter(input, sizeOrOpts?, opts?)`                                                | O(1)-amortized separable monotone-deque and general-footprint N-D min/max filters                           |
-| `medianFilter(input, sizeOrOpts?, opts?)`                                                                                              | N-D median filter (`scipy.ndimage.median_filter` parity)                                                    |
-| `medfilt2(image, size?, pad?)` / `medfilt3(volume, size?, pad?)`                                                                       | 2-D and 3-D median filtering with MATLAB defaults                                                           |
-| `ordfilt2(image, order, domain, opts?)` / `modefilt(image, size?, opts?)`                                                              | 2-D order-statistic filter and 2-D/3-D local statistical mode filter                                        |
-| `rangefilt(image, nhood?)` / `stdfilt(image, nhood?)` / `entropyfilt(image, nhood?)`                                                   | Local range, Bessel-corrected standard deviation, and 256-bin Shannon entropy filters                       |
-| `nlfilter(image, blockSize, fun)` / `roifilt2(...)` / `wiener2(image, nhood?, noise?)`                                                 | Sliding-block nonlinear filter, masked ROI filter, and adaptive local Wiener filter                         |
-| `imbilatfilt(image, deg?, sigma?, opts?)` / `imguidedfilter(image, guide?, opts?)`                                                     | Edge-preserving bilateral filter and O(N) He–Sun–Tang guided image filter                                   |
-| `imnlmfilt(image, opts?)`                                                                                                              | Non-Local Means (NLM) denoising filter                                                                      |
-| `imdiffuseest(image, opts?)` / `imdiffusefilt(image, opts?)`                                                                           | Perona–Malik anisotropic diffusion parameter estimation and filtering                                       |
-| `fspecial(type, p1?, p2?)` / `fspecial3(type, hsize?, param?)`                                                                         | Predefined 2-D (9 types) and 3-D (7 types) image filter kernels                                             |
-| `gabor(wavelength, orientation, opts?)` / `imgaborfilt(image, filterOrWl, ori?, opts?)`                                                | 2-D Gabor filter bank builder and magnitude/phase response filter                                           |
-| `freqz2(h, n1?, n2?)` / `fsamp2(Hd)` / `ftrans2(b, t?)` / `fwind1(Hd, w1, w2?)` / `fwind2(Hd, win)`                                    | 2-D FIR frequency response, frequency sampling, McClellan transform, and 1-D/2-D window design              |
-| `edgetaper(image, psf)`                                                                                                                | PSF-projection autocorrelation edge tapering before Fourier deconvolution                                   |
-| `deconvwnr(image, psf, nsr?)` / `deconvreg(image, psf, opts?)`                                                                         | Frequency-domain Wiener and constrained least-squares regularized deconvolution                             |
-| `deconvlucy(image, psf, opts?)` / `deconvblind(image, initPsf, opts?)`                                                                 | Accelerated Richardson–Lucy and simultaneous blind ML-EM deconvolution                                      |
-| `imadd` / `imsubtract` / `immultiply` / `imdivide` / `imabsdiff` / `imcomplement`                                                      | Saturating image arithmetic (`float64`, `uint8`, `uint16`, `int16`, …) and intensity complement             |
-| `imlincomb(terms, offset?, opts?)` / `imapplymatrix(M, image, C?, opts?)` / `intlut(image, lut)`                                       | Double-precision linear combinations, linear channel transforms, and LUT remapping                          |
-| `stretchlim(image, tol?)` / `imadjust(image, in?, out?, gamma?)` / `imadjustn(vol, in?, out?, gamma?)`                                 | Quantile contrast limits and 2-D/RGB/N-D power-law contrast adjustment                                      |
-| `decorrstretch(image, opts?)` / `imflatfield(image, sigma, mask?, opts?)` / `imsharpen(image, opts?)`                                  | Multi-band decorrelation stretch, flat-field shading correction, and unsharp masking                        |
-| `histeq(image, nOrHgram?)` / `adapthisteq(image, opts?)`                                                                               | Global histogram equalization/specification and CLAHE adaptive histogram equalization                       |
-| `imhistmatch(image, ref, nBins?)` / `imhistmatchn(vol, ref, nBins?)`                                                                   | 2-D/RGB and N-D reference histogram matching                                                                |
-| `locallapfilt(image, sigma, alpha, beta?, opts?)` / `localcontrast(image, thresh?, amt?)`                                              | Fast Aubry–Paris–Hasinoff–Kautz local Laplacian filtering and edge-aware local contrast                     |
-| `localtonemap(hdr, opts?)` / `imreducehaze(image, amt?, opts?)` / `imlocalbrighten(image, amt?, opts?)`                                | HDR log-luminance tone mapping, Dark Channel Prior dehazing, and low-light brightening                      |
-| `imnoise(image, type, opts?)` / `addnoise(image, type?, level?, opts?)`                                                                | Synthetic noise injection (Gaussian, localvar, Poisson, salt & pepper, speckle, uniform)                    |
-| `burstinterpolant(images, transforms?, scale?, opts?)`                                                                                 | Multi-frame super-resolution burst interpolation via robust Gaussian kernel splatting                       |
-| `bwareafilt(bw, rangeOrN, opts?)` / `bwpropfilt(bw, prop, rangeOrN, opts?)`                                                            | Connected-component binary object filtering by area and 13 region properties                                |
-| `binarize(image, spec?)` / `threshold(data, spec?)` / `edgeDetect(image, r?, t?, opts?)`                                               | Wolfram-style Otsu/Kapur/manual binarization, shrinkage thresholding, and Canny/Sobel/LoG edge detection    |
-| `imageAdjust(image, adj?, in?, out?)` / `imageRotate(image, theta?, opts?)` / `imagePeriodogram(image, opts?)` / `alphaChannel(image)` | Wolfram-style intensity adjustment, rotation, centered 2-D power spectrum, and alpha extraction             |
-
-### Details
-
-- All image functions operate on plain nested numeric arrays (`number[]`, `number[][]`, `number[][][]`, or arbitrary-rank `NDImage`), are 100% browser-safe with zero Node built-in dependencies, and throw `TypeError` on invalid input types.
-- Shared boundary modes map MATLAB aliases (`'symmetric'`, `'replicate'`, `'circular'`) directly onto `scipy.ndimage` modes (`'reflect'`, `'nearest'`, `'wrap'`), plus `'mirror'` and `'constant'`.
-- Existing 1-D signal convolution and correlation exports are preserved unchanged; N-D image convolution and correlation are exported as `ndConvolve` (`convolveND`) and `ndCorrelate` (`correlateND`).
-
-### Examples
-
-```typescript
-import { gaussianFilter, imfilter, imadd, edgeDetect } from '@danielsimonjr/mathts-functions';
-
-const smoothed = gaussianFilter(
-  [
-    [0, 0, 0],
-    [0, 1, 0],
-    [0, 0, 0],
-  ],
-  1.0,
-  { mode: 'reflect' }
-);
-const saturated = imadd([[250, 120]], 20, { dtype: 'uint8' }); // [[255, 140]]
-const edges = edgeDetect(smoothed as number[][], 1.0);
-```
-
----
-
 ## Geometry
 
 Geometric operations on 2D/3D/nD coordinate arrays.
@@ -2916,55 +2767,34 @@ convexHull([
 
 Algorithms over adjacency-matrix representations.
 
-| Function                                                                                                                                                                                                                                                                   | Description                                                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `adjacencyMatrix(edges, n[, directed])`                                                                                                                                                                                                                                    | Build adjacency matrix from an edge list (`directed=true` keeps `[u,v]` one-directional; default `false` symmetrizes)                                           |
-| `shortestPath(adj, start, end)`                                                                                                                                                                                                                                            | Dijkstra shortest path (node sequence)                                                                                                                          |
-| `graphDistance(adj, start, end)`                                                                                                                                                                                                                                           | Shortest-path length                                                                                                                                            |
-| `minimumSpanningTree(adj)`                                                                                                                                                                                                                                                 | MST (Prim) → edge list                                                                                                                                          |
-| `connectedComponents(adj)`                                                                                                                                                                                                                                                 | Connected components                                                                                                                                            |
-| `stronglyConnectedComponents(adj)`                                                                                                                                                                                                                                         | SCCs (Kosaraju)                                                                                                                                                 |
-| `topologicalSort(adj)`                                                                                                                                                                                                                                                     | Topological order (DAGs)                                                                                                                                        |
-| `isConnected(adj)`                                                                                                                                                                                                                                                         | Connectivity test                                                                                                                                               |
-| `pageRank(adj[, opts])`                                                                                                                                                                                                                                                    | PageRank centrality (power iteration; `dampingFactor` default 0.85) — `async`                                                                                   |
-| `betweennessCentrality(adj[, opts])`                                                                                                                                                                                                                                       | Brandes betweenness centrality — `async`                                                                                                                        |
-| `eigenvectorCentrality(adj[, opts])`                                                                                                                                                                                                                                       | Power-iteration eigenvector centrality — `async`                                                                                                                |
-| `bfs(adj, start)`                                                                                                                                                                                                                                                          | Breadth-first traversal order (ascending-index neighbor visitation)                                                                                             |
-| `dfs(adj, start)`                                                                                                                                                                                                                                                          | Depth-first traversal order (ascending-index neighbor visitation)                                                                                               |
-| `floydWarshall(adj)`                                                                                                                                                                                                                                                       | All-pairs shortest-path distances (negative weights okay)                                                                                                       |
-| `bellmanFord(adj, source)`                                                                                                                                                                                                                                                 | Single-source shortest paths + negative-cycle detection                                                                                                         |
-| `closenessCentrality(adj)`                                                                                                                                                                                                                                                 | Distance-based closeness centrality (networkx convention)                                                                                                       |
-| `harmonicCentrality(adj)`                                                                                                                                                                                                                                                  | Distance-based harmonic centrality (networkx convention)                                                                                                        |
-| `maxFlow(capacity, source, sink)`                                                                                                                                                                                                                                          | Maximum flow (Edmonds-Karp) → `{ maxFlow, flow }`                                                                                                               |
-| `minCut(capacity, source, sink)`                                                                                                                                                                                                                                           | Minimum s-t cut via max-flow-min-cut → `{ value, partition: [S, T] }`                                                                                           |
-| `astar(adj, start, goal, heuristic)`                                                                                                                                                                                                                                       | A\* heuristic shortest path → `{ path, cost }` (reduces to Dijkstra at h=0)                                                                                     |
-| `hungarian(cost)`                                                                                                                                                                                                                                                          | Kuhn-Munkres optimal assignment on square or rectangular matrices (minimize) → `{ assignment, cost }`                                                           |
-| `graphColoring(adj)`                                                                                                                                                                                                                                                       | Greedy proper vertex coloring (Welsh-Powell heuristic) → color index per vertex                                                                                 |
-| `maxClique(adj)`                                                                                                                                                                                                                                                           | Maximum clique via Bron-Kerbosch with pivoting → vertex set                                                                                                     |
-| `louvainCommunities(adj)`                                                                                                                                                                                                                                                  | Louvain modularity community detection → partition (array of vertex groups)                                                                                     |
-| `katzCentrality(adj, alpha[, beta])`                                                                                                                                                                                                                                       | Katz centrality (L2-normalized) — `networkx.katz_centrality_numpy` convention                                                                                   |
-| `isIsomorphic(graphA, graphB)`                                                                                                                                                                                                                                             | Graph isomorphism test (backtracking + degree-sequence pruning)                                                                                                 |
-| `Graph` `Digraph` `graph(...)` `digraph(...)` `directedEdge(...)` `isGraphLike(x)`                                                                                                                                                                                         | Immutable undirected/directed graph objects with weighted edges, multigraphs, self-loops, node names, capacities, and annotations                               |
-| `adjacencyGraph(adj[, opts])` `adjacencyList(g[, node, d])` `directedGraph(g[, opts])` `isDirectedGraph(g)`                                                                                                                                                                | Graph conversions, neighbor/d-hop adjacency lists, and directedness test                                                                                        |
-| `addGraphNode(g, spec)` `addVertex(g, spec)` `addEdge(g, ...)` `edgeAdd(g, edges)` `rmNode(g, nodes)` `rmEdge(g, ...)`                                                                                                                                                     | Immutable vertex and edge insertion/removal (`Graph.prototype.addNode` also available)                                                                          |
-| `findNode(g, ref)` `findEdge(g[, s, t])` `flipEdge(g[, ...])` `reorderNodes(g, order)` `subgraph(g, nodes)`                                                                                                                                                                | Vertex/edge lookup, edge reversal, vertex permutation, and induced subgraphs                                                                                    |
-| `numNodes(g)` `numEdges(g)` `edgeCount(g[, s, t])` `vertexDegree(g[, v])` `graphDegree(g[, v])` `inDegree(g[, v])` `outDegree(g[, v])`                                                                                                                                     | Node/edge counts and total/in/out degree queries (`Graph.prototype.degree` also available)                                                                      |
-| `neighbors(g, v)` `predecessors(g, v)` `successors(g, v)` `inEdges(g, v)` `outEdges(g, v)`                                                                                                                                                                                 | Adjacent vertex and incident edge queries                                                                                                                       |
-| `isMultigraph(g)` `simplifyGraph(g[, opts])` `graphUnion(g1, g2, ...)` `booleanGraph(op, g1, g2)`                                                                                                                                                                          | Multigraph test, parallel-edge/self-loop simplification (`Graph.prototype.simplify`), graph union, and Boolean graph algebra                                    |
-| `annotationValue(g, target, key)` `setAnnotationValue(g, target, key, val)` `edgeCapacity(g[, u, v])` `setEdgeCapacity(g, ...)`                                                                                                                                            | Graph/vertex/edge annotations and network edge capacities                                                                                                       |
-| `breadthFirstOrder(g, start[, opts])` `depthFirstOrder(g, start[, opts])` `breadthFirstTree(g, start[, opts])` `depthFirstTree(g, start[, opts])`                                                                                                                          | SciPy `csgraph`-compatible BFS/DFS traversal orders with `-9999` predecessors and spanning trees                                                                |
-| `csgraphConnectedComponents(g[, opts])` `dijkstra(g[, opts])` `csgraphBellmanFord(g[, opts])` `johnson(g[, opts])` `csgraphShortestPath(g[, opts])`                                                                                                                        | SciPy `csgraph` weak/strong components and multi-source/all-pairs shortest-path solvers (distance cap, `minOnly`, `unweighted`, `'auto'\|'FW'\|'D'\|'BF'\|'J'`) |
-| `constructDistMatrix(g, pred[, opts])` `reconstructPath(g, pred[, directed])`                                                                                                                                                                                              | Distance matrix and predecessor-tree reconstruction from SciPy predecessor arrays                                                                               |
-| `isBipartiteGraph(g)` `isDAG(g)` `hasCycles(g[, opts])` `isCompleteGraph(g)`                                                                                                                                                                                               | Structural predicates (2-colorability, DAG check, cycle detection, completeness)                                                                                |
-| `condensation(g)` `transClosure(g[, opts])` `transReduction(g)`                                                                                                                                                                                                            | Strongly connected component condensation DAG, transitive closure, and transitive reduction                                                                     |
-| `incidence(g[, opts])` `incidenceMatrix(g[, opts])` `edgeConnectivity(g[, s, t])`                                                                                                                                                                                          | Oriented MATLAB and Mathematica node-edge incidence matrices, and global/local edge connectivity                                                                |
-| `globalClusteringCoefficient(g)` `graphAssortativity(g)` `graphDiameter(g[, opts])` `degreeCentrality(g[, opts])` `eccentricityCentrality(g[, opts])` `edgeBetweennessCentrality(g[, opts])`                                                                               | Global transitivity, Newman degree assortativity, graph diameter, and degree/eccentricity/edge-betweenness centralities                                         |
-| `isomorphism(g1, g2)` `nearest(g, src, maxDist[, opts])` `shortestPathTree(g, src[, targets, opts])` `connectedGraphComponents(g)`                                                                                                                                         | Vertex isomorphism permutation, distance-bounded neighbors, shortest-path tree, and component subgraphs                                                         |
-| `biconnectedComponents(g)` `bcTree(g)` `cycleBasis(g)` `dominatorVertexList(g, root)` `dominatorTreeGraph(g, root)` `matchPairs(cost, costUnmatched[, obj])`                                                                                                               | Tarjan biconnected components, block-cut tree, fundamental cycle basis, Cooper-Harvey-Kennedy dominators, and rectangular assignment with unmatched penalty     |
-| `allCycles(g[, opts])` `allPaths(g, s, t[, opts])` `findEulerianCycle(g)` `findHamiltonianCycle(g[, opts])` `isHamiltonianGraph(g[, opts])`                                                                                                                                | Simple cycle/path enumeration (Johnson/DFS), Hierholzer Eulerian cycles, and Held-Karp/Posa/MRV Hamiltonian cycles                                              |
-| `findIndependentVertexSet(g[, opts])` `findVertexCover(g[, opts])` `canonicalGraph(g[, opts])` `chromaticPolynomial(g[, k])`                                                                                                                                               | Exact branch-and-bound maximum independent set & minimum vertex cover, canonical graph labeling, and exact deletion-contraction chromatic polynomial            |
-| `isPlanarGraph(g)` `dualPlanarGraph(g)`                                                                                                                                                                                                                                    | Exact Demoucron–Malgrange–Pertuiset (DMP) planarity testing and combinatorial planar dual construction                                                          |
-| `randomGraph(spec[, opts])` `buckyballGraph()` `butterflyGraph(n[, b, opts])` `cayleyGraph(spec[, opts])` `circulantGraph(n, jumps[, opts])` `completeGraph(nOrParts[, opts])` `completeKaryTree(levels[, k, opts])` `cycleGraph(n[, opts])` `deBruijnGraph(m, n[, opts])` | Seeded random graph models (Erdős–Rényi, Bernoulli, Barabási–Albert, Watts–Strogatz) and classic named graph families                                           |
+| Function                                | Description                                                                                                           |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `adjacencyMatrix(edges, n[, directed])` | Build adjacency matrix from an edge list (`directed=true` keeps `[u,v]` one-directional; default `false` symmetrizes) |
+| `shortestPath(adj, start, end)`         | Dijkstra shortest path (node sequence)                                                                                |
+| `graphDistance(adj, start, end)`        | Shortest-path length                                                                                                  |
+| `minimumSpanningTree(adj)`              | MST (Prim) → edge list                                                                                                |
+| `connectedComponents(adj)`              | Connected components                                                                                                  |
+| `stronglyConnectedComponents(adj)`      | SCCs (Kosaraju)                                                                                                       |
+| `topologicalSort(adj)`                  | Topological order (DAGs)                                                                                              |
+| `isConnected(adj)`                      | Connectivity test                                                                                                     |
+| `pageRank(adj[, opts])`                 | PageRank centrality (power iteration; `dampingFactor` default 0.85) — `async`                                         |
+| `betweennessCentrality(adj[, opts])`    | Brandes betweenness centrality — `async`                                                                              |
+| `eigenvectorCentrality(adj[, opts])`    | Power-iteration eigenvector centrality — `async`                                                                      |
+| `bfs(adj, start)`                       | Breadth-first traversal order (ascending-index neighbor visitation)                                                   |
+| `dfs(adj, start)`                       | Depth-first traversal order (ascending-index neighbor visitation)                                                     |
+| `floydWarshall(adj)`                    | All-pairs shortest-path distances (negative weights okay)                                                             |
+| `bellmanFord(adj, source)`              | Single-source shortest paths + negative-cycle detection                                                               |
+| `closenessCentrality(adj)`              | Distance-based closeness centrality (networkx convention)                                                             |
+| `harmonicCentrality(adj)`               | Distance-based harmonic centrality (networkx convention)                                                              |
+| `maxFlow(capacity, source, sink)`       | Maximum flow (Edmonds-Karp) → `{ maxFlow, flow }`                                                                     |
+| `minCut(capacity, source, sink)`        | Minimum s-t cut via max-flow-min-cut → `{ value, partition: [S, T] }`                                                 |
+| `astar(adj, start, goal, heuristic)`    | A\* heuristic shortest path → `{ path, cost }` (reduces to Dijkstra at h=0)                                           |
+| `hungarian(cost)`                       | Kuhn-Munkres optimal assignment (minimize) → `{ assignment, cost }`                                                   |
+| `graphColoring(adj)`                    | Greedy proper vertex coloring (Welsh-Powell heuristic) → color index per vertex                                       |
+| `maxClique(adj)`                        | Maximum clique via Bron-Kerbosch with pivoting → vertex set                                                           |
+| `louvainCommunities(adj)`               | Louvain modularity community detection → partition (array of vertex groups)                                           |
+| `katzCentrality(adj, alpha[, beta])`    | Katz centrality (L2-normalized) — `networkx.katz_centrality_numpy` convention                                         |
+| `isIsomorphic(graphA, graphB)`          | Graph isomorphism test (backtracking + degree-sequence pruning)                                                       |
 
 ### Details
 
@@ -3556,89 +3386,13 @@ const spectrum = await parallelFFT(new Float64Array([1, 0, 0, 0]));
 await terminatePool();
 ```
 
----
-
-## Finance & Actuarial
-
-Time-value-of-money (TVM), loan amortization, cash-flow valuation, interest-rate conversion, fixed-income bonds, option pricing with Greeks, business-day calendars, day-count conventions, and actuarial mortality tables.
-
-| Function                                                      | Returns                              | Description                                                                                                         | Accel |
-| ------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ----- |
-| `pv(rate, nper, pmt[, fv, type])`                             | scalar                               | Present value of constant periodic payments and optional future value                                               | —     |
-| `fv(rate, nper, pmt[, pv, type])`                             | scalar                               | Future value of constant periodic payments and optional present value                                               | —     |
-| `pmt(rate, nper, pv[, fv, type])`                             | scalar                               | Constant periodic payment for a loan or savings schedule                                                            | —     |
-| `ipmt(rate, per, nper, pv[, fv, type])`                       | scalar                               | Interest portion of the periodic payment at period `per`                                                            | —     |
-| `ppmt(rate, per, nper, pv[, fv, type])`                       | scalar                               | Principal portion of the periodic payment at period `per`                                                           | —     |
-| `nper(rate, pmt, pv[, fv, type])`                             | scalar                               | Number of compounding periods required to amortize or accumulate                                                    | —     |
-| `rate(nper, pmt, pv[, fv, type, guess])`                      | scalar                               | Periodic interest rate solved by safeguarded Newton–Raphson and Brent fallback                                      | —     |
-| `cumint(rate, nper, pv, start, end[, type])`                  | scalar                               | Cumulative interest paid over periods `start..end` in O(1) closed form                                              | —     |
-| `cumprn(rate, nper, pv, start, end[, type])`                  | scalar                               | Cumulative principal paid over periods `start..end` in O(1) closed form                                             | —     |
-| `cnper(rate, pv, fv)`                                         | scalar                               | Compounding periods for lump sum `pv` to reach `fv` at fixed `rate`                                                 | —     |
-| `crate(nper, pv, fv)`                                         | scalar                               | Fixed periodic rate for lump sum `pv` to reach `fv` over `nper` periods                                             | —     |
-| `npv(rate, values)`                                           | scalar                               | Net present value of regular periodic cash flows (Mathcad/Excel 1-based discounting)                                | —     |
-| `fvc(rate, values)`                                           | scalar                               | Future value of regular periodic cash flows at fixed `rate`                                                         | —     |
-| `fvadj(principal, schedule)`                                  | scalar                               | Future value of initial principal compounded across a schedule of periodic rates                                    | —     |
-| `irr(values[, guess])`                                        | scalar                               | Internal rate of return for a cash-flow series (requires a sign change)                                             | —     |
-| `mirr(values, financeRate, reinvestRate)`                     | scalar                               | Modified internal rate of return with separate financing and reinvestment rates                                     | —     |
-| `eff(nominalRate, npery)`                                     | scalar                               | Effective annual interest rate from nominal rate and periods per year                                               | —     |
-| `nom(effectiveRate, npery)`                                   | scalar                               | Nominal annual interest rate from effective rate and periods per year                                               | —     |
-| `EffectiveInterest(rateSpec[, q])`                            | scalar or array                      | Wolfram effective interest conversion at compounding interval `q` (`0` = continuous) or schedule CAGR               | —     |
-| `Annuity(payment, periods[, interval])`                       | `AnnuitySpec`                        | Wolfram ordinary annuity descriptor (discrete, continuous, perpetuity, or functional)                               | —     |
-| `AnnuityDue(payment, periods[, interval])`                    | `AnnuityDueSpec`                     | Wolfram annuity-due descriptor with payments at interval beginnings                                                 | —     |
-| `Cashflow(flows)`                                             | `CashflowSpec`                       | Wolfram timed cash-flow schedule descriptor or expanded annuity schedule                                            | —     |
-| `TimeValue(instrument, rate[, time])`                         | scalar                               | Wolfram time-value evaluator for lump sums, annuities, and cash-flow schedules                                      | —     |
-| `FinancialBond(params, ambient[, property])`                  | scalar or `BondMetrics`              | Bond pricing (clean/dirty), accrued interest, Macaulay/modified duration, convexity, and YTM                        | —     |
-| `FinancialDerivative(instrument, params, market[, property])` | scalar, array, or `DerivativeGreeks` | European Black–Scholes–Merton and American CRR binomial option pricing, Greeks, and implied volatility              | —     |
-| `BusinessDayQ(date[, options])`                               | flag                                 | Business-day predicate with US Federal, NYSE, UK, TARGET2, and custom holiday calendars                             | —     |
-| `DayCount(date1, date2[, spec, options])`                     | scalar                               | Financial day-count year fractions (ACT/ACT, ACT/360, ACT/365, 30/360 US, 30E/360) and calendar/business day counts | —     |
-| `MortalityData(query[, property])`                            | record, scalar, curve, or list       | Offline deterministic actuarial life tables (US period tables and analytical Gompertz–Makeham)                      | —     |
-
-### Details
-
-- **Sign conventions:** Mathcad/Excel TVM functions (`pv`, `fv`, `pmt`, `ipmt`, `ppmt`, `nper`, `rate`, `cumint`, `cumprn`, `npv`, `irr`, `mirr`) follow the standard cash-flow convention where outflows are negative and inflows are positive (`pv*(1+r)^n + pmt*(1+r*type)*((1+r)^n - 1)/r + fv = 0`). `cnper` and `crate` take `pv` and `fv` of the same sign. Wolfram `TimeValue` is linear in cash flows so positive inflows have positive time value.
-- **Numerical stability:** TVM compounding and annuity factors use `log1p` and `expm1` so rates arbitrarily close to zero (`1e-12` and below) converge smoothly to the zero-rate limits without catastrophic cancellation. `rate` and `irr` use safeguarded Newton–Raphson with geometric bracket scanning and Brent's method, throwing a `NumericError` when cash flows lack a sign change.
-- **Fixed income & derivatives:** `FinancialBond` handles annual, semiannual, quarterly, zero-coupon, and perpetual consol bonds, plus off-coupon settlement with accrued interest and exact analytical modified duration and convexity. `FinancialDerivative` provides exact Black–Scholes–Merton valuation and analytical Greeks (`Delta`, `Gamma`, `Theta`, `Vega`, `Rho`, `ImpliedVolatility`) for European vanilla and digital options, and Cox–Ross–Rubinstein binomial pricing and Greeks for American options.
-- **Calendars & actuarial data:** `BusinessDayQ` and `DayCount` run completely offline in UTC using exact civil-date arithmetic and Meeus/Jones/Butcher Easter calculations. `MortalityData` provides offline deterministic US period life tables (`Male`, `Female`, `Total`, ages `0..119`) and the analytical Gompertz–Makeham mortality law.
-
-### Background & History
-
-Time-value-of-money formulas trace back to compound interest tables of the 16th–17th centuries and actuarial annuities analyzed by Jan de Witt (1671) and Edmond Halley (1693). Modern option valuation builds on Fischer Black, Myron Scholes, and Robert Merton (1973) and the Cox–Ross–Rubinstein (1979) binomial lattice; parametric mortality modeling builds on Benjamin Gompertz (1825) and William Makeham (1860).
-
-### Examples
-
-```typescript
-import {
-  pmt,
-  irr,
-  Annuity,
-  TimeValue,
-  FinancialBond,
-  FinancialDerivative,
-  DayCount,
-  MortalityData,
-} from '@danielsimonjr/mathts-functions';
-
-pmt(0.06 / 12, 60, 10000); // -193.328...
-irr([-1000, 400, 400, 400]); // 0.09701...
-TimeValue(Annuity(1000, 10), 0.06, 0); // 7360.087...
-FinancialBond({ faceValue: 1000, coupon: 0.0575, maturity: 30 }, { interestRate: 0.06 });
-FinancialDerivative(
-  ['European', 'Call'],
-  { strikePrice: 100, expiration: 1 },
-  { currentPrice: 100, interestRate: 0.05, volatility: 0.2 },
-  'All'
-);
-DayCount('2024-01-01', '2024-07-01', 'ACT/360'); // 182 / 360
-MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
-```
-
 ## Complete export index
 
 <!-- BEGIN GENERATED EXPORT INDEX (tools/generate-functions-reference.mjs) -->
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (3456 exports).
+> `@danielsimonjr/mathts-functions` (3970 exports).
 
 ### Functions by category
 
@@ -3987,14 +3741,22 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (115):
+**Statistics** (172):
+`accumarray` (statistics)
 `acf` (statistics)
 `adfuller` (statistics)
+`allbetween` (statistics)
+`anymissing` (statistics)
 `bootstrapCI` (typed)
+`canoncorr` (statistics)
+`canonvars` (statistics)
 `cohensD` (statistics)
+`contingencyAssociation` (statistics)
+`contingencyMargins` (statistics)
 `corr` (factories)
 `corrcoef` (statistics)
 `cov` (statistics)
+`crosstab` (statistics)
 `cummax` (typed)
 `cummin` (typed)
 `cumprod` (typed)
@@ -4003,24 +3765,48 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `dbscan` (ml)
 `describe` (statistics)
 `detrend` (statistics)
+`discretize` (statistics)
+`dummyvar` (statistics)
 `durbinWatson` (statistics)
 `ecdf` (statistics)
 `elasticNet` (ml)
 `energyDistance` (statistics)
 `etaSquared` (statistics)
 `ewma` (statistics)
+`expectedFreq` (statistics)
+`fillmissing` (statistics)
+`fillmissing2` (statistics)
+`filloutliers` (statistics)
+`findgroups` (statistics)
 `fitDistribution` (statistics)
 `gaussianProcessRegression` (statistics)
 `glassDelta` (statistics)
 `glm` (ml)
 `gmean` (statistics)
 `gpRegression` (statistics)
+`groupcounts` (statistics)
+`groupfilter` (statistics)
+`groupmeans` (statistics)
+`groupsummary` (statistics)
+`grouptransform` (statistics)
 `gstd` (statistics)
 `gzscore` (statistics)
+`hamming` (statistics)
 `hedgesG` (statistics)
+`histcounts` (statistics)
+`histcounts2` (statistics)
 `histogram` (statistics)
 `hmean` (statistics)
+`inconsistent` (statistics)
 `iqr` (statistics)
+`isbetween` (statistics)
+`ischange` (statistics)
+`islocalmax` (statistics)
+`islocalmax2` (statistics)
+`islocalmin` (statistics)
+`islocalmin2` (statistics)
+`ismissing` (statistics)
+`isoutlier` (statistics)
 `jackknife` (statistics)
 `kendalltau` (statistics)
 `kendallTau` (statistics)
@@ -4036,6 +3822,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `logsumexp` (typed)
 `mad` (factories)
 `mahalanobis` (typed)
+`margmean` (statistics)
 `max` (typed)
 `maxSelect` (typed)
 `mean` (typed)
@@ -4046,10 +3833,22 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `minSelect` (typed)
 `mode` (factories)
 `moment` (statistics)
+`movfun` (statistics)
 `movingAverage` (statistics)
+`movmad` (statistics)
+`movmax` (statistics)
+`movmean` (statistics)
+`movmedian` (statistics)
+`movmin` (statistics)
+`movprod` (statistics)
+`movstd` (statistics)
+`movsum` (statistics)
+`movvar` (statistics)
 `mutualInformation` (statistics)
 `mvnPdf` (statistics)
 `mvnSample` (statistics)
+`normalize` (statistics)
+`oddsRatio` (statistics)
 `ols` (ml)
 `pacf` (statistics)
 `parallelStatCorr` (typed)
@@ -4081,21 +3880,33 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `quickSelect` (typed)
 `rankBiserial` (statistics)
 `rankdata` (statistics)
+`relativeRisk` (statistics)
+`rescale` (typed)
 `ridge` (ml)
+`rmmissing` (statistics)
+`rmoutliers` (statistics)
+`rms` (statistics)
 `sem` (statistics)
 `siegelSlopes` (statistics)
 `skewness` (statistics)
+`smoothdata` (statistics)
+`smoothdata2` (statistics)
 `softmax` (typed)
 `sorted` (numeric)
 `spearman` (statistics)
 `spearmanr` (statistics)
 `spectralClustering` (ml)
+`splitapply` (statistics)
+`standardizeMissing` (statistics)
 `std` (typed)
 `sum` (typed)
+`summary` (statistics)
 `theilSen` (statistics)
+`trenddecomp` (statistics)
 `trimmedMean` (statistics)
 `tTestPower` (statistics)
 `variance` (typed)
+`varianceComponent` (statistics)
 `variation` (statistics)
 `wassersteinDistance` (statistics)
 `weightedMean` (statistics)
@@ -4104,7 +3915,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `weightedVariance` (statistics)
 `zscore` (statistics)
 
-**Probability Distributions** (105):
+**Probability Distributions** (106):
 `bdtr` (statistics)
 `bernoulliPMF` (typed)
 `betaCDF` (statistics)
@@ -4188,6 +3999,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `randomInt` (typed)
 `rayleighDist` (typed)
 `ricePDF` (statistics)
+`rng` (statistics)
 `scale` (statistics)
 `seedProbabilityRng` (typed)
 `skellamPMF` (statistics)
@@ -4746,155 +4558,6 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Control Systems** (53):
-`abcd_normalize` (control)
-`abcdNormalize` (control)
-`allmargin` (control)
-`bode` (control)
-`connect` (control)
-`controlFreqs` (control)
-`controllabilityMatrix` (control)
-`ctrb` (control)
-`damp` (control)
-`dbode` (control)
-`dcgain` (control)
-`dfreqresp` (control)
-`dimpulse` (control)
-`dlqr` (control)
-`dlsim` (control)
-`dlti` (control)
-`dstep` (control)
-`feedback` (control)
-`freqresp` (control)
-`freqs` (signal)
-`h2Norm` (control)
-`hinfNorm` (control)
-`impulse` (control)
-`initial` (control)
-`interp` (numeric)
-`isLtiModel` (control)
-`kalmanEstimator` (control)
-`lqr` (control)
-`lsim` (control)
-`lsiminfo` (control)
-`lti` (control)
-`ltiNorm` (control)
-`margin` (control)
-`observabilityMatrix` (control)
-`obsv` (control)
-`parallel` (control)
-`place` (control)
-`place_poles` (control)
-`placePoles` (control)
-`pole` (control)
-`seriesConnect` (control)
-`ss` (control)
-`ss2zpk` (control)
-`stateFeedbackGains` (control)
-`stateResponse` (control)
-`step` (control)
-`stepinfo` (control)
-`systemsModelFeedbackConnect` (control)
-`systemsModelSeriesConnect` (control)
-`tf` (control)
-`zero` (control)
-`zpk` (control)
-`zpk2ss` (control)
-
-**Image Processing** (92):
-`adapthisteq` (image)
-`addnoise` (image)
-`alphaChannel` (image)
-`binarize` (image)
-`burstinterpolant` (image)
-`bwareafilt` (image)
-`bwpropfilt` (image)
-`centerOfMass` (image)
-`convmtx2` (image)
-`convolveND` (image)
-`correlateND` (image)
-`deconvblind` (image)
-`deconvlucy` (image)
-`deconvreg` (image)
-`deconvwnr` (image)
-`decorrstretch` (image)
-`edgeDetect` (image)
-`edgetaper` (image)
-`entropyfilt` (image)
-`fibermetric` (image)
-`freqz2` (image)
-`fsamp2` (image)
-`fspecial` (image)
-`fspecial3` (image)
-`ftrans2` (image)
-`fwind1` (image)
-`fwind2` (image)
-`gabor` (image)
-`gaussianFilter` (image)
-`gaussianFilter1d` (image)
-`histeq` (image)
-`imabsdiff` (image)
-`imadd` (image)
-`imadjust` (image)
-`imadjustn` (image)
-`imageAdjust` (image)
-`imagePeriodogram` (image)
-`imageRotate` (image)
-`imapplymatrix` (image)
-`imbilatfilt` (image)
-`imboxfilt` (image)
-`imboxfilt3` (image)
-`imcomplement` (image)
-`imdiffuseest` (image)
-`imdiffusefilt` (image)
-`imdivide` (image)
-`imfilter` (image)
-`imflatfield` (image)
-`imgaborfilt` (image)
-`imgaussfilt` (image)
-`imgaussfilt3` (image)
-`imguidedfilter` (image)
-`imhistmatch` (image)
-`imhistmatchn` (image)
-`imlincomb` (image)
-`imlocalbrighten` (image)
-`immultiply` (image)
-`imnlmfilt` (image)
-`imnoise` (image)
-`imreducehaze` (image)
-`imsharpen` (image)
-`imsubtract` (image)
-`integralBoxFilter` (image)
-`integralBoxFilter3` (image)
-`integralImage` (image)
-`integralImage3` (image)
-`intlut` (image)
-`localcontrast` (image)
-`locallapfilt` (image)
-`localtonemap` (image)
-`maxhessiannorm` (image)
-`maximumFilter` (image)
-`medfilt2` (image)
-`medfilt3` (image)
-`medianFilter` (image)
-`minimumFilter` (image)
-`modefilt` (image)
-`ndConvolve` (image)
-`ndCorrelate` (image)
-`nlfilter` (image)
-`ordfilt2` (image)
-`otf2psf` (image)
-`padarray` (image)
-`psf2otf` (image)
-`rangefilt` (image)
-`roifilt2` (image)
-`sobel` (image)
-`stdfilt` (image)
-`stretchlim` (image)
-`threshold` (image)
-`uniformFilter` (image)
-`wiener2` (image)
-
 **Geometry** (84):
 `alphaShape` (geometry)
 `angle2D` (typed)
@@ -4981,171 +4644,134 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
 
-**Graph Theory** (124):
-`addEdge` (graph)
-`addGraphNode` (graph)
+**Graph Theory** (28):
 `addGraphVertex` (graph)
-`addVertex` (composite)
-`adjacencyGraph` (graph)
-`adjacencyList` (graph)
 `adjacencyMatrix` (typed)
-`allCycles` (graph)
-`allPaths` (graph)
-`annotationValue` (graph)
 `astar` (graph)
-`bcTree` (graph)
 `bellmanFord` (graph)
 `betweennessCentrality` (typed)
 `bfs` (graph)
-`biconnectedComponents` (graph)
-`booleanGraph` (graph)
-`breadthFirstOrder` (graph)
-`breadthFirstTree` (graph)
-`buckyballGraph` (graph)
-`butterflyGraph` (graph)
-`canonicalGraph` (graph)
-`cayleyGraph` (graph)
-`chromaticPolynomial` (graph)
-`circulantGraph` (graph)
 `closenessCentrality` (graph)
-`completeGraph` (graph)
-`completeKaryTree` (graph)
-`condensation` (graph)
 `connectedComponents` (typed)
-`connectedGraphComponents` (graph)
-`constructDistMatrix` (graph)
-`csgraphBellmanFord` (graph)
-`csgraphConnectedComponents` (graph)
-`csgraphShortestPath` (graph)
-`cycleBasis` (graph)
-`cycleGraph` (graph)
-`deBruijnGraph` (graph)
-`degreeCentrality` (graph)
-`depthFirstOrder` (graph)
-`depthFirstTree` (graph)
 `dfs` (graph)
-`digraph` (graph)
-`Digraph` (graph)
-`dijkstra` (graph)
-`directedEdge` (graph)
-`directedGraph` (graph)
-`dominatorTreeGraph` (graph)
-`dominatorVertexList` (graph)
-`dualPlanarGraph` (graph)
-`eccentricityCentrality` (graph)
-`edgeAdd` (graph)
-`edgeBetweennessCentrality` (graph)
-`edgeCapacity` (graph)
-`edgeConnectivity` (graph)
-`edgeCount` (graph)
 `eigenvectorCentrality` (typed)
-`findEdge` (graph)
-`findEulerianCycle` (graph)
-`findHamiltonianCycle` (graph)
-`findIndependentVertexSet` (graph)
-`findNode` (graph)
-`findVertexCover` (graph)
-`flipEdge` (graph)
 `floydWarshall` (graph)
-`globalClusteringCoefficient` (graph)
-`graph` (graph)
-`graphAssortativity` (graph)
 `graphColoring` (graph)
-`graphDegree` (graph)
-`graphDiameter` (graph)
 `graphDistance` (typed)
-`graphUnion` (graph)
 `harmonicCentrality` (graph)
-`hasCycles` (graph)
 `hungarian` (graph)
-`incidence` (graph)
-`incidenceMatrix` (graph)
-`inDegree` (graph)
-`inEdges` (graph)
-`isBipartiteGraph` (graph)
-`isCompleteGraph` (graph)
 `isConnected` (typed)
-`isDAG` (graph)
-`isDirectedGraph` (graph)
-`isGraphLike` (graph)
-`isHamiltonianGraph` (graph)
 `isIsomorphic` (graph)
-`isMultigraph` (graph)
-`isomorphism` (graph)
-`isPlanarGraph` (graph)
-`johnson` (graph)
 `katzCentrality` (graph)
 `louvainCommunities` (graph)
-`matchPairs` (graph)
 `maxClique` (graph)
 `maxFlow` (graph)
 `minCut` (graph)
 `minimumSpanningTree` (typed)
 `nearest` (graph)
-`neighbors` (graph)
-`numEdges` (graph)
-`numNodes` (graph)
-`outDegree` (graph)
-`outEdges` (graph)
 `pageRank` (typed)
-`predecessors` (graph)
-`randomGraph` (graph)
-`reconstructPath` (graph)
-`reorderNodes` (graph)
-`rmEdge` (graph)
-`rmNode` (graph)
-`setAnnotationValue` (graph)
-`setEdgeCapacity` (graph)
 `shortestPath` (typed)
-`shortestPathTree` (graph)
-`simplifyGraph` (graph)
 `stronglyConnectedComponents` (typed)
-`subgraph` (graph)
-`successors` (graph)
 `topologicalSort` (typed)
-`transClosure` (graph)
-`transReduction` (graph)
-`vertexDegree` (graph)
 
-**Hypothesis Tests** (39):
+**Hypothesis Tests** (98):
+`alexandergovern` (statistics)
 `andersonDarlingTest` (typed)
+`andersonKsamp` (statistics)
 `anova` (typed)
 `anova2` (typed)
+`anovan` (statistics)
+`ansari` (statistics)
+`baringhausHenzeTest` (statistics)
+`barnardExact` (statistics)
 `bartlettTest` (typed)
 `binomialTest` (typed)
+`blomqvistBetaTest` (statistics)
+`boschlooExact` (statistics)
+`brownForsytheTest` (statistics)
+`brunnermunzel` (statistics)
+`bwsTest` (statistics)
+`chatterjeexi` (statistics)
 `chi2Contingency` (statistics)
 `chiSquareTest` (typed)
 `cochranQ` (statistics)
+`coeftest` (statistics)
 `cohensKappa` (statistics)
+`combinePvalues` (statistics)
+`conoverTest` (statistics)
+`cramerVonMises` (statistics)
+`cramerVonMises2Samp` (statistics)
 `dagostinoTest` (typed)
+`dunnett` (statistics)
+`eppsSingleton2Samp` (statistics)
 `fisherExact` (statistics)
+`fitrm` (statistics)
+`fligner` (statistics)
 `friedmanTest` (typed)
 `fTest` (statistics)
+`goodmanKruskalGammaTest` (statistics)
+`goodnessOfFit` (statistics)
 `gTest` (statistics)
+`hoeffdingDTest` (statistics)
 `hotellingT2` (typed)
 `jarqueBera` (statistics)
 `kendallTauTest` (statistics)
 `kolmogorovSmirnov2Test` (typed)
 `kolmogorovSmirnovTest` (typed)
 `kruskalWallis` (statistics)
+`kuiperTest` (statistics)
+`kurtosistest` (statistics)
 `leveneTest` (typed)
+`logRankTest` (statistics)
 `mannWhitneyTest` (typed)
+`manova` (statistics)
+`manova1` (statistics)
+`mardiaCombinedTest` (statistics)
+`mardiaKurtosisTest` (statistics)
+`mardiaSkewnessTest` (statistics)
+`mauchly` (statistics)
 `mcnemar` (statistics)
+`monteCarloTest` (statistics)
 `moodMedianTest` (statistics)
+`moodScaleTest` (statistics)
 `multipleComparison` (typed)
 `multipleTest` (statistics)
+`multiscaleGraphcorr` (statistics)
 `newcombePairedInterval` (statistics)
+`pageTrendTest` (statistics)
+`pairedZTest` (statistics)
+`pearsonCorrelationTest` (statistics)
 `permutationTest` (typed)
+`pillaiTraceTest` (statistics)
+`pointbiserialr` (statistics)
+`poissonMeansTest` (statistics)
 `powerDivergence` (statistics)
 `principalComponentAnalysis` (typed)
 `proportionZTest` (typed)
+`quantileTest` (statistics)
+`ranksums` (statistics)
+`ranova` (statistics)
 `runsTest` (statistics)
 `shapiroWilkTest` (typed)
+`siegelTukeyTest` (statistics)
+`signedRankTest` (statistics)
 `signTest` (statistics)
+`skewtest` (statistics)
+`somersd` (statistics)
+`spearmanRankTest` (statistics)
+`spearmanrho` (statistics)
+`sphericityEpsilon` (statistics)
+`statisticalPower` (statistics)
 `studentTTest` (typed)
 `studentTTestPaired` (typed)
+`ttestIndFromStats` (statistics)
 `tukeyHSD` (statistics)
+`varianceEquivalenceTest` (statistics)
+`verifyTestAssumptions` (statistics)
+`watsonUSquareTest` (statistics)
+`weightedtau` (statistics)
 `wilcoxon` (statistics)
+`wilksWTest` (statistics)
 `wilsonInterval` (statistics)
 
 **Set Operations** (13):
@@ -5221,21 +4847,38 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `typeOf` (factories)
 `validateClosureSource` (typed)
 
-**Expression Evaluation** (41):
+**Expression Evaluation** (64):
 `addNode` (scalar)
 `compileExpr` (support)
 `compileScalar` (scalar)
 `compileScalarGradient` (scalar)
 `crossoverSubtrees` (scalar)
 `deleteNode` (scalar)
+`dwdMarginLoss` (scalar)
+`epsilonInsLoss` (scalar)
 `evaluate` (support)
 `evaluateScalar` (scalar)
+`expLoss` (scalar)
 `fitScalarParameters` (scalar)
 `frontToJson` (support)
 `frontToLatexTable` (support)
+`hingeLoss` (scalar)
+`huberLoss` (scalar)
 `identityMutation` (scalar)
 `inferScalarDimension` (scalar)
 `insertNode` (scalar)
+`l1DistLoss` (scalar)
+`l1EpsilonInsLoss` (scalar)
+`l1HingeLoss` (scalar)
+`l2DistLoss` (scalar)
+`l2EpsilonInsLoss` (scalar)
+`l2HingeLoss` (scalar)
+`l2MarginLoss` (scalar)
+`logCoshLoss` (scalar)
+`logitDistLoss` (scalar)
+`logitMarginLoss` (scalar)
+`lpDistLoss` (scalar)
+`modifiedHuberLoss` (scalar)
 `mutateConstant` (scalar)
 `mutateFeature` (scalar)
 `mutateOperator` (scalar)
@@ -5246,7 +4889,10 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `ParetoFrontError` (scalar)
 `parse` (support)
 `parser` (support)
+`perceptronLoss` (scalar)
+`periodicLoss` (scalar)
 `physicsScope` (support)
+`quantileLoss` (scalar)
 `randomizeTree` (scalar)
 `replacer` (support)
 `reviver` (support)
@@ -5258,11 +4904,14 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `scoreFront` (scalar)
 `searchScalars` (scalar)
 `selectFrontModel` (scalar)
+`sigmoidLoss` (scalar)
 `simplifyConstants` (scalar)
 `simplifyScalar` (factories)
+`smoothedL1HingeLoss` (scalar)
 `solveParameterDimensions` (scalar)
 `swapOperands` (scalar)
 `weightedMutation` (scalar)
+`zeroOneLoss` (scalar)
 
 **Parallel Execution Model** (12):
 `enableGpu` (typed)
@@ -5278,55 +4927,48 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Finance & Actuarial** (28):
-`Annuity` (finance)
-`AnnuityDue` (finance)
-`BusinessDayQ` (finance)
-`Cashflow` (finance)
-`cnper` (finance)
-`crate` (finance)
-`cumint` (finance)
-`cumprn` (finance)
-`DayCount` (finance)
-`eff` (finance)
-`EffectiveInterest` (finance)
-`FinancialBond` (finance)
-`FinancialDerivative` (finance)
-`fv` (finance)
-`fvadj` (finance)
-`fvc` (finance)
-`ipmt` (finance)
-`irr` (finance)
-`mirr` (finance)
-`MortalityData` (finance)
-`nom` (finance)
-`nper` (finance)
-`npv` (finance)
-`pmt` (finance)
-`ppmt` (finance)
-`pv` (finance)
+**Finance & Actuarial** (1):
 `rate` (finance)
-`TimeValue` (finance)
 
-**Other exports (uncategorized)** (1578):
+**Control Systems** (4):
+`controlFreqs` (control)
+`freqs` (signal)
+`parallel` (control)
+`step` (control)
+
+**Other exports (uncategorized)** (2189):
+`abcd_normalize` (control)
+`abcdNormalize` (control)
 `abelianGroup` (typed)
 `absArg` (typed)
+`accelfactor` (statistics)
 `acosd` (typed)
 `acotd` (typed)
 `AcousticPDEComponent` (pde)
 `acscd` (typed)
 `Adams` (numeric)
 `AdamsBDF` (numeric)
+`adapthisteq` (image)
 `adaptmesh` (pde)
 `addboundary` (geometry)
 `addCell` (pde)
+`addEdge` (graph)
 `addFace` (pde)
 `addGeometryCell` (pde)
+`addGraphNode` (graph)
+`addnoise` (image)
+`addReplicates` (statistics)
+`addruns` (statistics)
 `addSides` (cas)
+`addVertex` (composite)
 `addVoid` (pde)
+`adjacencyGraph` (graph)
+`adjacencyList` (graph)
 `adjugate` (numeric)
 `Adjugate` (numeric)
+`AdjustTimeSeriesForecast` (statistics)
 `AffineTransform` (geometry)
+`agm` (special)
 `Akima1DInterpolator` (numeric)
 `algebraicIntegerQ` (numbertheory)
 `algebraicNumber` (numbertheory)
@@ -5336,10 +4978,14 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `algebraicNumberTrace` (numbertheory)
 `algebraicUnitQ` (numbertheory)
 `allclose` (typed)
+`allCycles` (graph)
+`allmargin` (control)
 `allMatch` (typed)
+`allPaths` (graph)
 `allTrue` (typed)
 `allunique` (typed)
 `alphabeticSort` (typed)
+`alphaChannel` (image)
 `alphaSpectrum` (geometry)
 `alphaTriangulation` (geometry)
 `alternatingGroup` (typed)
@@ -5349,6 +4995,11 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `anglePath` (typed)
 `anglePath3D` (typed)
 `angleVector` (typed)
+`annotationValue` (graph)
+`Annuity` (finance)
+`AnnuityDue` (finance)
+`AntihermitianMatrixQ` (numeric)
+`AntisymmetricMatrixQ` (numeric)
 `anyMatch` (typed)
 `anyTrue` (typed)
 `append` (typed)
@@ -5358,11 +5009,16 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `applySides` (cas)
 `aptknt` (numeric)
 `arange` (typed)
+`ARCHProcess` (statistics)
 `argpartition` (typed)
 `argsort` (typed)
+`ARIMAProcess` (statistics)
+`ArithmeticGeometricMean` (special)
+`ARMAProcess` (statistics)
 `around` (typed)
 `Around` (typed)
 `AroundReplace` (typed)
+`ARProcess` (statistics)
 `array` (typed)
 `ArrayDot` (numeric)
 `arrayEqual` (typed)
@@ -5392,6 +5048,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `atleast3d` (typed)
 `augknt` (numeric)
 `aveknt` (numeric)
+`average` (statistics)
 `axiomaticTheory` (typed)
 `babyMonsterGroupB` (typed)
 `balance` (numeric)
@@ -5410,17 +5067,28 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `bayesianMinimization` (numeric)
 `BayesianMinimization` (numeric)
 `BayesianMinimizationObject` (numeric)
+`bbdesign` (statistics)
+`bcTree` (graph)
 `bellY` (typed)
+`BernoulliProcess` (statistics)
 `BernsteinBasis` (numeric)
 `bessel` (signal)
 `besselap` (signal)
 `besself` (signal)
 `BesselFilterModel` (signal)
+`BesselYZero` (special)
+`betaln` (typed)
 `between` (cas)
 `bicg` (numeric)
 `bicgstabl` (numeric)
+`biconnectedComponents` (graph)
 `Bicubic2D` (numeric)
 `BilateralFilter` (signal)
+`binarize` (image)
+`bindScalarParameters` (scalar)
+`binom` (typed)
+`BinomialPointProcess` (statistics)
+`BinomialProcess` (statistics)
 `Binterp` (numeric)
 `birnbaumImportance` (typed)
 `bisect` (numeric)
@@ -5436,13 +5104,17 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `bitSet` (numbertheory)
 `bitwiseCount` (typed)
 `block` (typed)
+`BlockLowerTriangularMatrix` (numeric)
 `blockMap` (typed)
 `blockRandom` (typed)
+`BlockUpperTriangularMatrix` (numeric)
+`bode` (control)
 `boole` (typed)
 `booleanConsecutiveFunction` (typed)
 `booleanConvert` (typed)
 `booleanCountingFunction` (typed)
 `booleanFunction` (typed)
+`booleanGraph` (graph)
 `booleanMaxterms` (typed)
 `booleanMinimize` (typed)
 `booleanMinterms` (typed)
@@ -5454,38 +5126,63 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `boundary` (geometry)
 `boundaryFacets` (geometry)
 `boundaryshape` (geometry)
+`boxbehnken` (statistics)
+`BoxMatrix` (numeric)
+`boxwilson` (statistics)
 `bracket` (numeric)
 `bracketMinimum` (numeric)
 `bracketRoot` (numeric)
+`braycurtis` (statistics)
 `BrayCurtisDistance` (geometry)
+`breadthFirstOrder` (graph)
+`breadthFirstTree` (graph)
 `brenth` (numeric)
 `brk2knt` (numeric)
 `broadcastArrays` (typed)
 `broadcastShapes` (typed)
 `broadcastTo` (typed)
+`BrownianBridgeProcess` (statistics)
 `broyden1` (numeric)
 `broyden2` (numeric)
 `bsxfun` (typed)
+`buckyballGraph` (graph)
 `Bulstoer` (numeric)
 `bunchKaufman` (numeric)
 `BunchKaufmanDecomposition` (numeric)
+`burstinterpolant` (image)
+`BusinessDayQ` (finance)
 `buttap` (signal)
+`butterflyGraph` (graph)
 `bvalfit` (numeric)
 `bvp4c` (numeric)
 `bvp5c` (numeric)
 `bvpinit` (numeric)
 `bvpxtend` (numeric)
+`bwareafilt` (image)
+`bwpropfilt` (image)
 `byteArray` (numbertheory)
+`canberra` (statistics)
 `CanberraDistance` (geometry)
+`candexch` (statistics)
+`candgen` (statistics)
+`canonicalGraph` (graph)
 `cantorStaircase` (typed)
+`capability` (statistics)
 `cart2pol` (typed)
 `cart2sph` (typed)
 `cases` (typed)
+`Cashflow` (finance)
+`CastColumns` (statistics)
 `catenate` (typed)
+`CauchyMatrix` (numeric)
+`CauchyPointProcess` (statistics)
+`cayleyGraph` (graph)
+`ccdesign` (statistics)
 `ccdf` (typed)
 `cceps` (signal)
 `cconv` (signal)
 `cdf2rdf` (numeric)
+`cdist` (statistics)
 `ceilTo` (typed)
 `cellEdges` (pde)
 `cellFaces` (pde)
@@ -5495,7 +5192,9 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `censoredDist` (typed)
 `CenterArray` (numeric)
 `centeredInterval` (numeric)
+`centerOfMass` (image)
 `centralMomentGeneratingFunction` (typed)
+`centroidLinkage` (statistics)
 `cepstrumArray` (signal)
 `cfirpm` (signal)
 `cgs` (numeric)
@@ -5509,6 +5208,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `cheb1ord` (signal)
 `cheb2ap` (signal)
 `cheb2ord` (signal)
+`ChebyshevU` (typed)
 `checkGrad` (numeric)
 `checkGradients` (numeric)
 `checkUnits` (typed)
@@ -5524,76 +5224,107 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `chop` (typed)
 `choSolve` (numeric)
 `choSolveBanded` (numeric)
+`chromaticPolynomial` (graph)
 `Circle` (geometry)
 `circlePoints` (typed)
 `circshift` (typed)
+`circulantGraph` (graph)
 `circumcenter` (geometry)
 `circumcircle` (geometry)
 `cKDTree` (geometry)
 `clarkson_woodruff_transform` (numeric)
 `clarksonWoodruffTransform` (numeric)
 `clip` (typed)
+`clusterdata` (statistics)
 `clusteringTree` (typed)
+`cnper` (finance)
 `codataUncertainty` (support)
+`coefci` (statistics)
 `coeffsWithTerms` (cas)
 `colamd` (numeric)
 `colperm` (numeric)
 `columnStack` (typed)
 `combinationTable` (typed)
 `compile` (support)
+`compileScalarVariableGradient` (scalar)
+`complete` (statistics)
+`completeGraph` (graph)
+`completeKaryTree` (graph)
 `complexityFunction` (cas)
 `complexOde` (numeric)
 `ComponentExpand` (numeric)
 `compose` (cas)
 `composeList` (typed)
 `compositeQ` (numbertheory)
+`CompoundPoissonProcess` (statistics)
+`CompoundRenewalProcess` (statistics)
 `computeUncertainty` (cas)
 `concatenate` (typed)
 `cond1` (numeric)
 `conde` (numeric)
 `condeig` (numeric)
+`condensation` (graph)
 `condi` (numeric)
 `conditioned` (typed)
 `conjunction` (typed)
+`connect` (control)
+`connectedGraphComponents` (graph)
 `ConservativeConvectionPDETerm` (pde)
 `constantPrecision` (typed)
 `constantUnit` (typed)
+`constructDistMatrix` (graph)
 `containsAll` (typed)
 `containsAny` (typed)
 `containsExactly` (typed)
 `containsNone` (typed)
 `containsOnly` (typed)
+`ContinuousMarkovProcess` (statistics)
+`controllabilityMatrix` (control)
+`controlrules` (statistics)
 `conv` (typed)
 `ConvectionPDETerm` (pde)
 `convert_temperature` (typed)
 `convhulln` (geometry)
 `convmtx` (signal)
+`convmtx2` (image)
 `convn` (signal)
+`convolution_matrix` (numeric)
+`convolutionMatrix` (numeric)
 `convolveAsync` (typed)
+`convolveND` (image)
 `conwayGroupCo1` (typed)
 `conwayGroupCo2` (typed)
 `conwayGroupCo3` (typed)
 `coordinateBoundingBoxArray` (typed)
 `coordinateBoundsArray` (typed)
+`cophenet` (statistics)
 `coprimeQ` (numbertheory)
 `copy` (typed)
 `copyArray` (typed)
 `copysign` (typed)
 `copyto` (typed)
+`cordexch` (statistics)
 `coreNilpotentDecomposition` (numeric)
 `CoreNilpotentDecomposition` (numeric)
 `correlateAsync` (typed)
+`correlateND` (image)
+`correlation` (statistics)
 `CorrelationDistance` (geometry)
+`correspond` (statistics)
 `corrmtx` (signal)
 `cosd` (typed)
+`cosine` (statistics)
 `CosineDistance` (geometry)
 `cospi` (typed)
 `cotd` (typed)
 `countMatches` (typed)
 `covarianceFunction` (typed)
+`CoxIngersollRossProcess` (statistics)
 `coxModelFit` (typed)
+`coxphfit` (statistics)
 `cplxpair` (signal)
 `cpt` (signal)
+`crate` (finance)
 `createAbs` (factories)
 `createAcos` (factories)
 `createAcosh` (factories)
@@ -5605,6 +5336,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `createAtan` (factories)
 `createAtan2` (factories)
 `createAtanh` (factories)
+`createBreakConnectionMutation` (scalar)
 `createCbrt` (factories)
 `createCeil` (factories)
 `createCompare` (factories)
@@ -5622,6 +5354,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `createExpm1` (factories)
 `createFix` (factories)
 `createFloor` (factories)
+`createFormConnectionMutation` (scalar)
 `createGcd` (factories)
 `createHypot` (factories)
 `createInstanceEvaluator` (support)
@@ -5664,33 +5397,60 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `createXgcd` (factories)
 `criticalAlpha` (geometry)
 `crossBatched` (numeric)
+`CrossMatrix` (numeric)
 `csape` (numeric)
 `csapi` (numeric)
 `csaps` (numeric)
 `cscd` (typed)
 `cscvn` (numeric)
 `csgdel` (pde)
+`csgraphBellmanFord` (graph)
+`csgraphConnectedComponents` (graph)
+`csgraphShortestPath` (graph)
 `csort` (typed)
+`ctrb` (control)
 `cubature` (numeric)
 `CubicSpline` (numeric)
+`cumint` (finance)
+`cumprn` (finance)
 `cumulant` (typed)
 `cumulativeSimpson` (numeric)
 `CurrencyConvert` (typed)
 `curveFit` (numeric)
+`cutTree` (statistics)
+`cycleBasis` (graph)
+`cycleGraph` (graph)
 `cycleIndexPolynomial` (typed)
 `cycles` (typed)
 `cyclicGroup` (typed)
 `cyl2xyz` (typed)
+`DAi` (typed)
+`damp` (control)
+`Databin` (statistics)
 `datastats` (numeric)
+`daugment` (statistics)
+`DayCount` (finance)
+`DBi` (typed)
+`dbode` (control)
+`dcgain` (control)
+`dcovary` (statistics)
 `dctn` (signal)
 `ddensd` (numeric)
 `ddesd` (numeric)
+`deBruijnGraph` (graph)
 `deBruijnSequence` (typed)
 `decic` (numeric)
 `decomposition` (numeric)
 `deconv` (typed)
+`deconvblind` (image)
+`deconvlucy` (image)
+`deconvreg` (image)
+`deconvwnr` (image)
+`decorrstretch` (image)
 `decrypt` (numbertheory)
 `decsg` (pde)
+`defaultRng` (statistics)
+`degreeCentrality` (graph)
 `del2` (numeric)
 `delaunayn` (geometry)
 `deleteAdjacentDuplicates` (typed)
@@ -5702,36 +5462,58 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `deleteDuplicatesBy` (typed)
 `deleteElements` (typed)
 `den` (typed)
+`dendrogram` (statistics)
+`depthFirstOrder` (graph)
+`depthFirstTree` (graph)
 `DerivativePDETerm` (pde)
 `designfilt` (signal)
 `detBatched` (numeric)
 `deval` (numeric)
 `dFixedPoints` (numeric)
+`dfreqresp` (control)
 `dht` (signal)
 `diagbroyden` (numeric)
 `diagflat` (typed)
 `diagMatrix` (typed)
+`DiagonalizableMatrixQ` (numeric)
+`DiagonalMatrixQ` (numeric)
 `diags` (numeric)
+`DiamondMatrix` (numeric)
+`dice` (statistics)
+`DifferenceRoot` (special)
+`DifferentialRoot` (special)
 `differentiate` (numeric)
 `differentiateHessian` (numeric)
 `differentiateJacobian` (numeric)
 `DiffusionPDETerm` (pde)
+`DiggleGatesPointProcess` (statistics)
+`DiggleGrattonPointProcess` (statistics)
 `digitalFilter` (signal)
 `digitalSignature` (numbertheory)
 `digitCount` (numbertheory)
 `digitrevorder` (signal)
 `digits` (typed)
+`digraph` (graph)
+`Digraph` (graph)
 `dihedralAngle` (typed)
 `dihedralGroup` (typed)
+`dijkstra` (graph)
+`dimpulse` (control)
+`directedEdge` (graph)
+`directedGraph` (graph)
+`directedHausdorff` (statistics)
 `directedInfinity` (typed)
 `dirichletCharacter` (numbertheory)
 `DirichletCondition` (pde)
 `dirichletL` (numbertheory)
 `DiscreteGeometry` (pde)
+`DiscreteMarkovProcess` (statistics)
 `disjointQ` (typed)
 `disjunction` (typed)
 `Disk` (geometry)
+`DiskMatrix` (numeric)
 `dissect` (numeric)
+`distfcn` (statistics)
 `distributed` (typed)
 `distributionParameterAssumptions` (typed)
 `distributionParameterQ` (typed)
@@ -5739,22 +5521,43 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `divisible` (numbertheory)
 `divisorSum` (numbertheory)
 `divmod` (typed)
+`dlqr` (control)
+`dlsim` (control)
+`dlti` (control)
 `dmperm` (numeric)
 `dmsList` (typed)
 `Dodecahedron` (geometry)
+`doeBlock` (statistics)
+`doelabel` (statistics)
+`dominatorTreeGraph` (graph)
+`dominatorVertexList` (graph)
 `dop853` (numeric)
 `dotLeftDivide` (typed)
 `dsplit` (typed)
 `dStabilityConditions` (numeric)
 `dstack` (typed)
+`dstep` (control)
 `dstn` (signal)
+`dualPlanarGraph` (graph)
 `duplicateFreeQ` (typed)
+`eccentricityCentrality` (graph)
+`edgeAdd` (graph)
 `edgeAttachments` (geometry)
 `edgeBC` (pde)
+`edgeBetweennessCentrality` (graph)
+`edgeCapacity` (graph)
+`edgeConnectivity` (graph)
+`edgeCount` (graph)
+`edgeDetect` (image)
 `edgeIC` (pde)
 `edgeLoad` (pde)
 `edges` (geometry)
+`edgetaper` (image)
 `ediff1d` (numeric)
+`eff` (finance)
+`EffectiveInterest` (finance)
+`effects` (statistics)
+`effectsgraph` (statistics)
 `eigBatched` (numeric)
 `eigh` (numeric)
 `eigsK` (numeric)
@@ -5766,22 +5569,37 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `elementwise` (typed)
 `ellipap` (signal)
 `ellipord` (signal)
+`ellipticCE` (typed)
+`ellipticCK` (typed)
+`ellipticCPi` (typed)
+`ellipticNome` (typed)
+`EllipticTheta` (special)
 `emd` (signal)
 `empty` (typed)
 `emptyLike` (typed)
 `encrypt` (numbertheory)
+`entropyfilt` (image)
 `eqtflength` (signal)
 `equilibrate` (numeric)
 `equivalent` (typed)
+`ErlangB` (statistics)
+`ErlangC` (statistics)
 `EstimatedBackground` (numeric)
+`EstimatedPointProcess` (statistics)
+`EstimatedProcess` (statistics)
 `etree` (numeric)
 `eulerMatrix` (typed)
+`eval_chebyu` (typed)
+`evalDiffTreeArray` (scalar)
 `evaluateCGradient` (pde)
 `evaluateGradient` (pde)
 `evaluateSolution` (pde)
 `evaluateWithUnits` (typed)
 `evaluationMonitor` (numeric)
 `evenQ` (numbertheory)
+`EventSeriesAccumulate` (statistics)
+`EventSeriesLookup` (statistics)
+`EventSeriesQ` (statistics)
 `excitingmixing` (numeric)
 `excludedForms` (cas)
 `exp2` (typed)
@@ -5789,10 +5607,13 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `expandDims` (typed)
 `expandNumerator` (cas)
 `expectation` (typed)
+`expit` (typed)
 `expmMultiply` (numeric)
 `expmv` (numeric)
 `exprHead` (typed)
+`extendOperators` (scalar)
 `extract` (typed)
+`extractExtraMappings` (scalar)
 `extrude` (pde)
 `eye` (typed)
 `fabs` (typed)
@@ -5806,36 +5627,56 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `factorIntegerPower` (numbertheory)
 `factorized` (numeric)
 `farFieldBC` (pde)
+`FARIMAProcess` (statistics)
+`fcluster` (statistics)
+`fclusterdata` (statistics)
 `featureEdges` (geometry)
+`feedback` (control)
 `fegeometry` (pde)
 `femodel` (pde)
+`ff2n` (statistics)
 `fft2` (signal)
 `fft2dAsync` (typed)
 `fftconvolve` (signal)
 `fftfilt` (signal)
 `fht` (signal)
 `fhtoffset` (signal)
+`fibermetric` (image)
+`fiedler_companion` (numeric)
+`fiedlerCompanion` (numeric)
 `filter2` (signal)
 `filternorm` (signal)
 `filtic` (signal)
 `filtord` (signal)
+`FinancialBond` (finance)
+`FinancialDerivative` (finance)
 `find` (numeric)
+`FindAstroEvent` (statistics)
 `findBoundaryConditions` (pde)
 `findCell` (pde)
 `findCoefficients` (pde)
 `findConstant` (typed)
+`findEdge` (graph)
 `findElements` (pde)
 `findEquationalProof` (typed)
+`findEulerianCycle` (graph)
 `FindGeometricConjectures` (geometry)
+`findHamiltonianCycle` (graph)
+`FindHiddenMarkovStates` (statistics)
+`findIndependentVertexSet` (graph)
 `findInitialConditions` (pde)
 `findList` (typed)
 `findMinimum` (numeric)
+`findNode` (graph)
 `findNodes` (pde)
 `findPermutation` (typed)
+`FindPointProcessParameters` (statistics)
+`FindProcessParameters` (statistics)
 `findRootElementwise` (numeric)
 `findShortestTour` (typed)
 `findSubscripts` (typed)
 `findUnits` (typed)
+`findVertexCover` (graph)
 `finiteAbelianGroupCount` (typed)
 `finiteGroupCount` (typed)
 `fir1` (signal)
@@ -5852,11 +5693,16 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `fischerGroupFi22` (typed)
 `fischerGroupFi23` (typed)
 `fischerGroupFi24Prime` (typed)
+`fitacclife` (statistics)
+`fitcox` (statistics)
+`fitgmdist` (statistics)
+`fitlm` (statistics)
 `fitLocScale` (typed)
 `fixedPointList` (numeric)
 `fixedQuad` (numeric)
 `flattenAt` (typed)
 `flip` (typed)
+`flipEdge` (graph)
 `fliplr` (typed)
 `flipud` (typed)
 `floatPower` (typed)
@@ -5892,29 +5738,51 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `fnxtr` (numeric)
 `fnzeros` (numeric)
 `foldList` (typed)
+`foldover` (statistics)
 `fourierParameters` (signal)
+`FoxH` (special)
 `foxHReduce` (cas)
+`fracfact` (statistics)
+`fracfactgen` (statistics)
+`fractalias` (statistics)
+`fractfact` (statistics)
+`FractionalBrownianMotionProcess` (statistics)
+`fractionalFactorialDOE` (statistics)
+`fractionalFactorialTypes` (statistics)
+`FractionalGaussianNoiseProcess` (statistics)
 `fractionalPart` (typed)
+`fractresol` (statistics)
+`fractruns` (statistics)
 `franke` (numeric)
 `freeBoundary` (geometry)
 `freeQ` (typed)
+`freqresp` (control)
 `freqspace` (typed)
 `freqz_sos` (signal)
+`freqz2` (image)
 `frexp` (typed)
 `fromCharacterCode` (numbertheory)
 `fromContinuedFraction` (numbertheory)
 `fromDigits` (numbertheory)
 `fromDMS` (typed)
 `fromfunction` (typed)
+`fromMlabLinkage` (statistics)
 `fromPolarCoordinates` (typed)
 `fromRomanNumeral` (numbertheory)
 `fromSphericalCoordinates` (typed)
+`frontToCsv` (scalar)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
 `frustumIntersectsSphere` (geometry)
+`fsamp2` (image)
 `fseminf` (numeric)
+`fspecial` (image)
+`fspecial3` (image)
 `fsst` (signal)
+`ftrans2` (image)
+`fullfact` (statistics)
+`fullFactorialDOE` (statistics)
 `fullLike` (typed)
 `functionAnalytic` (cas)
 `functionBijective` (cas)
@@ -5927,17 +5795,31 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `functionSingularities` (cas)
 `functionSurjective` (cas)
 `funmMultiplyKrylov` (numeric)
+`fv` (finance)
+`fvadj` (finance)
+`fvc` (finance)
 `fwht` (signal)
+`fwind1` (image)
+`fwind2` (image)
 `fzero` (numeric)
+`gabor` (image)
+`GaborMatrix` (numeric)
+`gagerr` (statistics)
+`gallery` (numeric)
+`GARCHProcess` (statistics)
 `gather` (typed)
 `gatherBy` (typed)
 `gaussdesign` (signal)
+`gaussianFilter` (image)
+`gaussianFilter1d` (image)
+`GaussianMatrix` (numeric)
 `gcdExtended` (numbertheory)
 `gcrotmk` (numeric)
 `generateAsymmetricKeyPair` (numbertheory)
 `generateConditions` (cas)
 `generateMesh` (pde)
 `generateSymmetricKey` (typed)
+`GeometricBrownianMotionProcess` (statistics)
 `GeometricScene` (geometry)
 `geometryArea` (pde)
 `geometryFromEdges` (pde)
@@ -5952,8 +5834,15 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `getUnitDef` (typed)
 `getUnitSystem` (typed)
 `getVariables` (typed)
+`GibbsPointProcess` (statistics)
+`globalClusteringCoefficient` (graph)
 `golden` (numeric)
 `GradientFilter` (signal)
+`graph` (graph)
+`graphAssortativity` (graph)
+`graphDegree` (graph)
+`graphDiameter` (graph)
+`graphUnion` (graph)
 `greater` (typed)
 `greaterEqual` (typed)
 `griddatan` (numeric)
@@ -5978,32 +5867,49 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `gudermannian` (typed)
 `guidedFilter` (numeric)
 `GuidedFilter` (numeric)
+`h2Norm` (control)
 `HalfLine` (geometry)
 `hammingDistance` (typed)
 `haradaNortonGroupHN` (typed)
+`HardcorePointProcess` (statistics)
+`hasCycles` (graph)
 `hasScalarBinaryOperator` (scalar)
 `hasScalarUnaryOperator` (scalar)
 `hasVariables` (typed)
 `haversineFn` (typed)
 `hazardFunction` (typed)
+`hazardratio` (statistics)
 `head` (typed)
 `HeatTransferPDEComponent` (pde)
 `heaviside` (typed)
 `heldGroupHe` (typed)
 `HelmholtzPDEComponent` (pde)
+`HermitianMatrix` (numeric)
+`HermitianMatrixQ` (numeric)
 `Hexahedron` (geometry)
 `hfft` (signal)
 `hfft2` (signal)
 `hfftn` (signal)
 `hht` (signal)
+`HiddenMarkovProcess` (statistics)
 `highpass` (signal)
 `higmanSimsGroupHS` (typed)
 `hilbert` (signal)
+`hinfNorm` (control)
+`histeq` (image)
+`hmmdecode` (statistics)
+`hmmestimate` (statistics)
+`hmmgenerate` (statistics)
+`hmmtrain` (statistics)
+`hmmviterbi` (statistics)
+`hnswSearcher` (statistics)
 `holes` (geometry)
+`HolidayCalendar` (statistics)
 `horner` (cas)
 `hsplit` (typed)
 `hstack` (typed)
 `hull` (pde)
+`HypergeometricU` (special)
 `hypotElementwise` (typed)
 `i0` (typed)
 `iccdf` (typed)
@@ -6026,21 +5932,61 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `iirfilter` (signal)
 `ilogccdf` (typed)
 `ilogcdf` (typed)
+`imabsdiff` (image)
+`imadd` (image)
+`imadjust` (image)
+`imadjustn` (image)
+`imageAdjust` (image)
+`imagePeriodogram` (image)
+`imageRotate` (image)
+`imapplymatrix` (image)
+`imbilatfilt` (image)
+`imboxfilt` (image)
+`imboxfilt3` (image)
+`imcomplement` (image)
+`imdiffuseest` (image)
+`imdiffusefilt` (image)
+`imdivide` (image)
+`imfilter` (image)
+`imflatfield` (image)
+`imgaborfilt` (image)
+`imgaussfilt` (image)
+`imgaussfilt3` (image)
+`imguidedfilter` (image)
+`imhistmatch` (image)
+`imhistmatchn` (image)
+`imlincomb` (image)
+`imlocalbrighten` (image)
+`immultiply` (image)
+`imnlmfilt` (image)
+`imnoise` (image)
 `impinvar` (signal)
 `ImplicitRegion` (geometry)
 `implies` (typed)
 `importFactory` (support)
 `importGeometry` (pde)
+`impulse` (control)
 `impz` (signal)
 `impzlength` (signal)
+`imreducehaze` (image)
+`imsharpen` (image)
+`imsubtract` (image)
 `Inactive` (pde)
 `incenter` (geometry)
+`incidence` (graph)
+`incidenceMatrix` (graph)
+`IndefiniteMatrixQ` (numeric)
+`inDegree` (graph)
 `IndependentPhysicalQuantity` (typed)
 `IndependentUnitDimension` (typed)
 `indices` (typed)
+`inEdges` (graph)
 `inexactNumberQ` (typed)
 `InfiniteLine` (geometry)
 `InflationAdjust` (typed)
+`InhomogeneousPoissonPointProcess` (statistics)
+`InhomogeneousPoissonProcess` (statistics)
+`initial` (control)
 `initmesh` (pde)
 `innerProduct` (numeric)
 `inpolygon` (geometry)
@@ -6054,7 +6000,12 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `integerReverse` (numbertheory)
 `integral2` (numeric)
 `integral3` (numeric)
+`integralBoxFilter` (image)
+`integralBoxFilter3` (image)
+`integralImage` (image)
+`integralImage3` (image)
 `integralInterpolant` (numeric)
+`interp` (numeric)
 `interp1` (numeric)
 `interp1d` (numeric)
 `interp2` (numeric)
@@ -6068,15 +6019,23 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `intervalMemberQ` (numeric)
 `intervalUnion` (numeric)
 `intfilt` (signal)
+`intlut` (image)
 `invBatched` (numeric)
+`InverseBetaRegularized` (special)
 `inverseCDF` (typed)
+`InverseEllipticNomeQ` (typed)
+`InverseGammaRegularized` (special)
 `inverseGudermannian` (typed)
 `inverseHaversine` (typed)
 `inversePermutation` (typed)
 `inverseSurvivalFunction` (typed)
+`InverseWeierstrassP` (special)
+`invpascal` (numeric)
 `ipermute` (typed)
+`ipmt` (finance)
 `irfft2` (signal)
 `irfftn` (signal)
+`irr` (finance)
 `isAccessorNode` (support)
 `isAlgebraicNumber` (numbertheory)
 `isallpass` (signal)
@@ -6085,23 +6044,30 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `isArray` (support)
 `isArrayNode` (support)
 `isAssignmentNode` (support)
+`isbanded` (numeric)
 `isBigInt` (support)
 `isBigNumber` (support)
+`isBipartiteGraph` (graph)
 `isBlockNode` (support)
 `isBoolean` (support)
 `isCenteredInterval` (numeric)
 `isChain` (support)
 `isclose` (typed)
+`isClusterIsomorphic` (statistics)
 `isCollection` (support)
 `iscolumn` (typed)
+`isCompleteGraph` (graph)
 `iscomplex` (typed)
 `isComplex` (support)
 `iscomplexobj` (typed)
 `isConditionalNode` (support)
 `isConstantNode` (support)
 `isCurrencyAmount` (typed)
+`isDAG` (graph)
 `isDate` (support)
 `isDenseMatrix` (support)
+`isdiag` (numeric)
+`isDirectedGraph` (graph)
 `isDistribution` (typed)
 `isElementOf` (numbertheory)
 `isempty` (typed)
@@ -6111,7 +6077,10 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `isFunction` (support)
 `isFunctionAssignmentNode` (support)
 `isFunctionNode` (support)
+`isGraphLike` (graph)
+`isHamiltonianGraph` (graph)
 `isHelp` (support)
+`ishermitian` (numeric)
 `ishole` (geometry)
 `isin` (typed)
 `isIndependentPhysicalQuantity` (typed)
@@ -6123,6 +6092,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `isInterval` (numeric)
 `isLinearOperator` (numeric)
 `islinphase` (signal)
+`isLtiModel` (control)
 `isMap` (support)
 `isMatlabMatrix` (typed)
 `ismatrix` (typed)
@@ -6132,6 +6102,8 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `ismembertol` (typed)
 `isminphase` (signal)
 `isMixedMagnitude` (typed)
+`isMonotonic` (statistics)
+`isMultigraph` (graph)
 `isneginf` (typed)
 `isNode` (support)
 `isNothing` (typed)
@@ -6141,10 +6113,12 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `isObject` (support)
 `isObjectNode` (support)
 `isObjectWrappingMap` (support)
+`isomorphism` (graph)
 `isOperatorNode` (support)
 `isotonicRegression` (numeric)
 `isParenthesisNode` (support)
 `isPartitionedMap` (support)
+`isPlanarGraph` (graph)
 `isposinf` (typed)
 `isPrimitiveRoot` (numbertheory)
 `isQuantityArray` (typed)
@@ -6171,28 +6145,56 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `isStrictInequality` (cas)
 `isString` (support)
 `isSymbolNode` (support)
+`issymmetric` (numeric)
 `isThreaded` (typed)
+`istril` (numeric)
+`istriu` (numeric)
 `isUndefined` (support)
 `isuniform` (typed)
 `isUnit` (support)
 `isUpTo` (typed)
+`isValidDm` (statistics)
+`isValidIm` (statistics)
+`isValidLinkage` (statistics)
+`isValidY` (statistics)
 `isvector` (typed)
 `isZeroExact` (typed)
+`ItoProcess` (statistics)
+`jaccard` (statistics)
+`jacobiAM` (special)
+`JacobiAmplitude` (special)
+`jacobiCD` (special)
+`jacobiCS` (special)
+`jacobiDC` (special)
+`jacobiDS` (special)
+`jacobiNC` (special)
+`jacobiND` (special)
+`jacobiNS` (special)
+`jacobiSC` (special)
+`jacobiSD` (special)
+`jacobiZeta` (special)
 `jankoGroupJ1` (typed)
 `jankoGroupJ2` (typed)
 `jankoGroupJ3` (typed)
 `jankoGroupJ4` (typed)
 `jigglemesh` (pde)
+`johnson` (graph)
 `jordanDecomposition` (numeric)
 `JordanDecomposition` (numeric)
+`JordanMatrix` (numeric)
 `juliaSetBoettcher` (numeric)
 `juliaSetIterationCount` (numeric)
 `juliaSetPoints` (numeric)
 `kaiserord` (signal)
+`kalmanEstimator` (control)
+`KalmanFilter` (statistics)
 `karyTree` (typed)
+`kmeans2` (statistics)
+`kmedoids` (statistics)
 `knt2brk` (numeric)
 `knt2mlt` (numeric)
 `kroneckerDelta` (special)
+`kummerU` (special)
 `LaGuerre` (numeric)
 `laguerreRoots` (numeric)
 `lambda2nu` (typed)
@@ -6201,20 +6203,27 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `latc2tf` (signal)
 `latcfilt` (signal)
 `ldexp` (typed)
+`leaders` (statistics)
 `leastSquaresNonlinear` (numeric)
+`leavesList` (statistics)
 `lebedevRule` (numeric)
 `leftDivide` (typed)
 `length` (typed)
 `lengthWhile` (typed)
 `less` (typed)
 `lessEqual` (typed)
+`leviCivita` (special)
 `lexicographicSort` (typed)
 `lexsort` (typed)
 `lgmres` (numeric)
 `lhs` (cas)
+`lhsdesign` (statistics)
+`lhsnorm` (statistics)
 `likelihood` (typed)
 `linearmixing` (numeric)
 `lineSearch` (numeric)
+`linhyptest` (statistics)
+`linkage` (statistics)
 `linspace` (typed)
 `linterp` (numeric)
 `list` (typed)
@@ -6225,23 +6234,37 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `listSplit` (typed)
 `ln0` (typed)
 `lobpcg` (numeric)
+`localcontrast` (image)
+`locallapfilt` (image)
+`localtonemap` (image)
 `locationEquivalenceTest` (typed)
+`log_ndtr` (typed)
+`log_softmax` (typed)
 `logaddexp` (typed)
 `logaddexp2` (typed)
 `logccdf` (typed)
 `logcdf` (typed)
+`logit` (typed)
 `logLikelihood` (typed)
+`logNdtr` (typed)
+`LogNormal` (statistics)
 `logpdf` (typed)
 `logpmf` (typed)
 `logpts` (typed)
 `logsf` (typed)
+`logSoftmax` (typed)
 `logspace` (typed)
+`LowerTriangularMatrix` (numeric)
+`LowerTriangularMatrixQ` (numeric)
 `lowpass` (signal)
 `lp2bp` (signal)
 `lp2bs` (signal)
 `lp2hp` (signal)
 `lp2lp` (signal)
+`lqr` (control)
 `lscov` (numeric)
+`lsim` (control)
+`lsiminfo` (control)
 `lsmr` (numeric)
 `lsoda` (numeric)
 `lspline` (numeric)
@@ -6252,8 +6275,11 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `lsqnonlin` (numeric)
 `lsqr` (numeric)
 `lstsqFull` (numeric)
+`lti` (control)
+`ltiNorm` (control)
 `lu_factor` (numeric)
 `luFactor` (numeric)
+`magic` (numeric)
 `make_interp_spline` (numeric)
 `makima` (numeric)
 `mandelbrotSetBoettcher` (numeric)
@@ -6264,7 +6290,10 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `mapApply` (typed)
 `mapAt` (typed)
 `mapIndexed` (typed)
+`MAProcess` (statistics)
 `mapThread` (typed)
+`margin` (control)
+`MarkovProcessProperties` (statistics)
 `mat3Inverse` (geometry)
 `mat3Multiply` (geometry)
 `mat3MulVec` (geometry)
@@ -6279,16 +6308,31 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `mat4Orthographic` (geometry)
 `mat4Perspective` (geometry)
 `matchingDissimilarity` (typed)
+`matchPairs` (graph)
 `materialProperties` (pde)
+`MaternPointProcess` (statistics)
 `matmulBatched` (numeric)
 `matrix_norm` (numeric)
 `matrixNorm` (numeric)
 `matrixTranspose` (typed)
+`maxdists` (statistics)
 `maxflat` (signal)
+`maxhessiannorm` (image)
 `maximum` (typed)
+`maximumFilter` (image)
+`maxinconsts` (statistics)
+`maxRstat` (statistics)
 `MeanAround` (typed)
+`meanfailtime` (statistics)
 `MeanShiftFilter` (signal)
+`medfilt2` (image)
+`medfilt3` (image)
+`medianFilter` (image)
+`medianLinkage` (statistics)
+`meijerG` (special)
+`MeijerG` (special)
 `meijerGReduce` (cas)
+`MergingFunction` (statistics)
 `mersennePrimeExponent` (numbertheory)
 `mersennePrimeExponentQ` (numbertheory)
 `meshgrid` (typed)
@@ -6296,20 +6340,28 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `minerr` (numeric)
 `minimizeResult` (numeric)
 `minimum` (typed)
+`minimumFilter` (image)
+`MinimumTimeIncrement` (statistics)
 `minors` (numeric)
 `Minors` (numeric)
+`mirr` (finance)
 `mixedFractionParts` (typed)
 `MixedMagnitude` (typed)
 `mixedRadix` (numbertheory)
 `mixtureDist` (typed)
+`mixtureDOE` (statistics)
 `mkpp` (numeric)
+`modefilt` (image)
 `modf` (typed)
 `momentConvert` (typed)
 `momentGeneratingFunction` (typed)
 `money` (typed)
+`montecarlo` (statistics)
 `MonteCarloMethod` (typed)
-`monteCarloTest` (typed)
+`MortalityData` (finance)
 `moveaxis` (typed)
+`MovingMap` (statistics)
+`mtaguchi` (statistics)
 `multigrid` (numeric)
 `multiplySides` (cas)
 `nand` (typed)
@@ -6318,9 +6370,14 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `nanstd` (typed)
 `nanToNum` (typed)
 `nanvariance` (typed)
+`ndConvolve` (image)
+`ndCorrelate` (image)
 `ndgrid` (typed)
 `ndims` (typed)
 `nearestvertex` (geometry)
+`NegativeDefiniteMatrixQ` (numeric)
+`NegativeSemidefiniteMatrixQ` (numeric)
+`neighbors` (graph)
 `nest` (typed)
 `nestList` (typed)
 `NeumannValue` (pde)
@@ -6332,19 +6389,26 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `nextafter` (typed)
 `nextFastLen` (signal)
 `nextpow2` (signal)
+`NeymanScottPointProcess` (statistics)
+`nlfilter` (image)
 `nnlf` (typed)
 `nnz` (numeric)
 `NoClosedFormError` (cas)
+`nom` (finance)
 `NondimensionalizationTransform` (typed)
 `noneTrue` (typed)
 `nonzero` (typed)
 `nonzeros` (numeric)
 `nor` (typed)
 `norm1` (numeric)
+`Normal` (statistics)
+`NormalMatrixQ` (numeric)
 `norme` (numeric)
 `normest` (numeric)
 `normi` (numeric)
+`nper` (finance)
 `nProbability` (typed)
+`npv` (finance)
 `nquad` (numeric)
 `nsidedpoly` (geometry)
 `nsum` (numeric)
@@ -6367,15 +6431,22 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `numberFieldSignature` (numbertheory)
 `numboundaries` (geometry)
 `numden` (cas)
+`numEdges` (graph)
 `numeratorDenominator` (typed)
 `numericalOrder` (typed)
 `numericalSort` (typed)
 `numericArray` (typed)
+`numNodes` (graph)
+`numObsDm` (statistics)
+`numObsLinkage` (statistics)
+`numObsY` (statistics)
 `numol` (pde)
 `numRegions` (geometry)
 `numsides` (geometry)
 `numunique` (typed)
 `oaconvolve` (signal)
+`observabilityMatrix` (control)
+`obsv` (control)
 `oddQ` (numbertheory)
 `ode` (numeric)
 `ode113` (numeric)
@@ -6394,16 +6465,26 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `odextend` (numeric)
 `onenormest` (numeric)
 `onesLike` (typed)
+`optimalDOE` (statistics)
+`optimalLeafOrdering` (statistics)
 `OptimizeResult` (numeric)
 `optknt` (numeric)
 `ordeig` (numeric)
 `ordering` (typed)
+`ordfilt2` (image)
 `ordqz` (numeric)
 `ordschur` (numeric)
+`OrnsteinUhlenbeckProcess` (statistics)
+`OrthogonalMatrix` (numeric)
+`OrthogonalMatrixQ` (numeric)
+`otf2psf` (image)
+`outDegree` (graph)
+`outEdges` (graph)
 `outer2d` (numeric)
 `overlaps` (geometry)
 `packbits` (typed)
 `pad` (typed)
+`padarray` (image)
 `paddata` (typed)
 `padecoef` (numeric)
 `pagectranspose` (numeric)
@@ -6418,6 +6499,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `parallelGlobalMinimize` (typed)
 `parallelKendallTau` (typed)
 `parallelTheilSen` (typed)
+`parseEquationCsv` (scalar)
 `partialFractionElements` (cas)
 `partialFractions` (cas)
 `partition` (typed)
@@ -6429,11 +6511,14 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `pdepe` (pde)
 `pdesolve` (pde)
 `pdeval` (pde)
+`pdist` (statistics)
+`PenttinenPointProcess` (statistics)
 `perfectNumber` (numbertheory)
 `PeriodicBoundaryCondition` (pde)
 `permanent` (numeric)
 `Permanent` (numeric)
 `permutationCycles` (typed)
+`PermutationMatrix` (numeric)
 `PermutationMethod` (typed)
 `permute` (typed)
 `permuteArray` (typed)
@@ -6442,16 +6527,29 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `phasedelay` (signal)
 `phasez` (signal)
 `piecewiseExpand` (typed)
+`PivotToColumns` (statistics)
+`place` (control)
+`place_poles` (control)
+`placePoles` (control)
+`plackettburman` (statistics)
 `planarAngle` (typed)
 `planerot` (numeric)
 `pmf` (typed)
+`pmt` (finance)
 `pointDensity` (typed)
 `pointInRingsStatus` (geometry)
 `pointLocation` (geometry)
 `pointOnSegment2D` (geometry)
+`PointProcessEstimator` (statistics)
+`PointProcessFitTest` (statistics)
+`PointProcessParameterAssumptions` (statistics)
+`PointProcessParameterQ` (statistics)
 `pointToSegmentDist2D` (geometry)
+`PoissonPointProcess` (statistics)
+`PoissonProcess` (statistics)
 `pol2cart` (typed)
 `pol2xy` (typed)
+`pole` (control)
 `poly` (typed)
 `polybuffer` (geometry)
 `polycompanion` (typed)
@@ -6495,22 +6593,33 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `positionIndex` (typed)
 `positionLargest` (typed)
 `positionSmallest` (typed)
+`PositiveDefiniteMatrixQ` (numeric)
+`PositiveSemidefiniteMatrixQ` (numeric)
 `possibleZeroQ` (typed)
 `pow2` (signal)
 `powerRange` (typed)
+`PowerSpectralDensity` (statistics)
 `ppmak` (numeric)
+`ppmt` (finance)
 `ppval` (numeric)
 `precision` (typed)
+`predecessors` (graph)
 `prepareUnitAxis` (typed)
 `prepend` (typed)
 `prependTo` (typed)
 `prevFastLen` (signal)
 `primes` (numbertheory)
+`PrimeZetaP` (special)
 `privateKey` (numbertheory)
 `probability` (typed)
+`ProcessParameterAssumptions` (statistics)
+`ProcessParameterQ` (statistics)
+`psf2otf` (image)
 `pspectrum` (signal)
 `pspline` (numeric)
 `publicKey` (numbertheory)
+`pv` (finance)
+`pyVq` (statistics)
 `qmcQuad` (numeric)
 `qmr` (numeric)
 `qr_delete` (numeric)
@@ -6539,15 +6648,36 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `quatMultiply` (geometry)
 `quatNormalize` (geometry)
 `quatRotate` (geometry)
+`QueueingNetworkProcess` (statistics)
+`QueueingProcess` (statistics)
+`QueueProperties` (statistics)
+`quickscreen` (statistics)
 `quotientRemainder` (numbertheory)
 `ramanujanTau` (numbertheory)
 `ramanujanTauL` (numbertheory)
 `ramanujanTauTheta` (numbertheory)
 `ramanujanTauZ` (numbertheory)
+`rand` (statistics)
+`randi` (statistics)
+`randn` (statistics)
+`randomComplex` (statistics)
+`RandomFunction` (statistics)
+`randomGeneratorState` (statistics)
+`randomGraph` (graph)
+`randomInstance` (statistics)
+`randomize` (statistics)
+`randomizeRunOrder` (statistics)
+`randomPermutation` (statistics)
 `RandomPoint` (geometry)
 `RandomPointConfiguration` (geometry)
 `randomPrime` (numbertheory)
+`randomSeeding` (statistics)
 `randomStateDraw` (typed)
+`randomVariate` (statistics)
+`RandomWalkProcess` (statistics)
+`randomWord` (statistics)
+`randperm` (statistics)
+`rangefilt` (image)
 `rarerProbability` (typed)
 `rat` (numbertheory)
 `rationalApproximation` (numbertheory)
@@ -6570,28 +6700,37 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `realValuedNumberQ` (typed)
 `reap` (typed)
 `reciprocal` (typed)
+`reconstructPath` (graph)
 `RectBivariateSpline` (numeric)
 `rectint` (geometry)
 `reducePDEModel` (pde)
 `refine` (cas)
+`ReflectionMatrix` (numeric)
 `Region` (geometry)
 `RegionDifference` (geometry)
 `RegionDimension` (geometry)
 `regionFunction` (cas)
 `RegionUnion` (geometry)
+`RegularlySampledQ` (statistics)
 `RegularPolygon` (geometry)
+`ReIm` (typed)
 `relax` (numeric)
 `rem` (typed)
 `removeUnit` (typed)
 `removeUnitSystem` (typed)
+`RenameColumns` (statistics)
+`RenewalProcess` (statistics)
+`reorderNodes` (graph)
 `repeat` (typed)
 `repelem` (typed)
 `replacePart` (typed)
 `repmat` (typed)
-`rescale` (typed)
+`ResamplingMethod` (statistics)
 `resetExchangeRates` (typed)
+`Residual` (statistics)
 `residuez` (signal)
 `resizeArray` (typed)
+`responseSurfaceDOE` (statistics)
 `reverse` (typed)
 `reverseSort` (typed)
 `reverseSortBy` (typed)
@@ -6608,13 +6747,18 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `ripleyK` (typed)
 `rkfixed` (numeric)
 `rmboundary` (geometry)
+`rmEdge` (graph)
 `rmholes` (geometry)
+`rmNode` (graph)
 `rmslivers` (geometry)
+`rogerstanimoto` (statistics)
+`roifilt2` (image)
 `roll` (typed)
 `rollaxis` (typed)
 `rollPitchYawMatrix` (typed)
 `romanNumeral` (numbertheory)
 `romb` (numeric)
+`Root` (special)
 `rootOfUnityQ` (numbertheory)
 `rootResult` (numeric)
 `RootResults` (numeric)
@@ -6624,23 +6768,31 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `rosenDer` (numeric)
 `rosenHess` (numeric)
 `rosenHessProd` (numeric)
+`rosser` (numeric)
 `rot90` (typed)
 `rotateTensor` (geometry)
 `roundOptions` (typed)
 `roundSignificant` (typed)
 `roundTo` (typed)
+`rowexch` (statistics)
 `rpmak` (numeric)
 `rscvn` (numeric)
 `rsf2csf` (numeric)
 `rsmak` (numeric)
+`RSolve` (cas)
 `rsort` (typed)
 `rudinShapiro` (numbertheory)
+`russellrao` (statistics)
 `rvContinuous` (typed)
 `rvDiscrete` (typed)
 `rvHistogram` (typed)
+`SARIMAProcess` (statistics)
+`SARMAProcess` (statistics)
 `SASTriangle` (geometry)
 `satisfiableQ` (typed)
+`scalarToEquationString` (scalar)
 `scaleFilterSections` (signal)
+`ScalingMatrix` (numeric)
 `ScalingTransform` (geometry)
 `scan` (typed)
 `scatteredInterpolant` (numeric)
@@ -6652,8 +6804,11 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `separateUnits` (typed)
 `sequenceReplace` (typed)
 `sequenceSplit` (typed)
+`seriesConnect` (control)
 `setAccuracy` (typed)
+`setAnnotationValue` (graph)
 `setdiff` (typed)
+`setEdgeCapacity` (graph)
 `setExchangeRates` (typed)
 `setInitialConditions` (pde)
 `setPrecision` (typed)
@@ -6661,21 +6816,30 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `setUnitSystem` (typed)
 `setupRadiation` (pde)
 `setxor` (typed)
+`seuclidean` (statistics)
 `sf` (typed)
+`ShearingMatrix` (numeric)
+`ShenCastanMatrix` (numeric)
 `shiftdim` (typed)
 `shiftRegisterSequence` (numbertheory)
 `shortCircuitOr` (typed)
+`shortestPathTree` (graph)
 `signature` (typed)
 `signbit` (typed)
 `SignedRegionDistance` (geometry)
 `signedRingArea` (geometry)
+`signIm` (typed)
 `Simplex` (geometry)
 `simplifyFraction` (cas)
+`simplifyGraph` (graph)
 `simpsonSamples` (numeric)
 `sind` (typed)
+`single` (statistics)
 `sinpi` (typed)
 `smooth` (numeric)
 `smoothKernelDistribution` (typed)
+`sobel` (image)
+`sokalsneath` (statistics)
 `solidAngle` (typed)
 `solveBatched` (numeric)
 `solveBoxLcp` (numeric)
@@ -6714,6 +6878,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `spcrv` (numeric)
 `spdiags` (numeric)
 `specifyCoefficients` (pde)
+`spence` (typed)
 `spfun` (numeric)
 `sph2cart` (typed)
 `sph2xyz` (typed)
@@ -6737,29 +6902,47 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `sprank` (numeric)
 `spsolve` (numeric)
 `spsolveTriangular` (numeric)
+`sqeuclidean` (statistics)
+`squareform` (statistics)
+`SquareMatrixQ` (numeric)
 `squaresR` (numbertheory)
 `squeezeAxis` (typed)
+`ss` (control)
 `ss2sos` (signal)
 `ss2zp` (signal)
+`ss2zpk` (control)
+`ssinint` (typed)
 `stack` (typed)
+`stateFeedbackGains` (control)
+`stateResponse` (control)
+`stdfilt` (image)
+`stepinfo` (control)
 `stepz` (signal)
 `stftmag2sig` (signal)
+`StieltjesGamma` (special)
 `stmak` (numeric)
 `str2num` (typed)
 `str2vec` (typed)
+`StratonovichProcess` (statistics)
+`StraussHardcorePointProcess` (statistics)
+`StraussPointProcess` (statistics)
 `strConcat` (typed)
+`stretchlim` (image)
 `strictInequalities` (cas)
 `strlen` (typed)
 `strSearch` (typed)
 `subdivide` (typed)
 `subexpr` (cas)
+`subgraph` (graph)
 `subsequences` (typed)
 `subsetMap` (typed)
 `substitutionSystem` (typed)
 `substr` (typed)
 `subtractSides` (cas)
+`successors` (graph)
 `surfaceArea` (geometry)
 `surfaceToSurfaceSettings` (pde)
+`survival` (statistics)
 `survivalFunction` (typed)
 `survivalModelFit` (typed)
 `svdappend` (numeric)
@@ -6771,8 +6954,17 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `symamd` (numeric)
 `symbfact` (numeric)
 `symbolicUnits` (typed)
+`SymmetricMatrix` (numeric)
+`SymmetricMatrixQ` (numeric)
 `symmlq` (numeric)
+`sympy2jax` (scalar)
+`sympy2torch` (scalar)
 `symrcm` (numeric)
+`systemsModelFeedbackConnect` (control)
+`systemsModelSeriesConnect` (control)
+`taguchi` (statistics)
+`taguchiDOE` (statistics)
+`taguchiTypes` (statistics)
 `tail` (typed)
 `takeDrop` (typed)
 `takeList` (typed)
@@ -6780,14 +6972,24 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `tand` (typed)
 `TargetUnits` (typed)
 `tautologyQ` (typed)
+`TelegraphProcess` (statistics)
+`tf` (control)
 `tf2latc` (signal)
 `tf2sos` (signal)
 `tfqmr` (numeric)
+`ThomasPointProcess` (statistics)
 `thread` (typed)
 `threaded` (typed)
+`threshold` (image)
 `thueMorse` (numbertheory)
 `tile` (typed)
 `timeConstraint` (cas)
+`TimeObservationWindow` (statistics)
+`TimeSeriesAggregate` (statistics)
+`TimeSeriesEvents` (statistics)
+`TimeSeriesInsert` (statistics)
+`TimeSeriesInvertibility` (statistics)
+`TimeValue` (finance)
 `tobsr` (numeric)
 `toCharacterCode` (numbertheory)
 `tocoo` (numeric)
@@ -6795,21 +6997,32 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `tocsr` (numeric)
 `todia` (numeric)
 `todok` (numeric)
+`toJaxSource` (scalar)
+`toJsSource` (scalar)
 `tolil` (numeric)
+`toMlabLinkage` (statistics)
 `toms748` (numeric)
+`toOnnxGraph` (scalar)
 `toPolarCoordinates` (typed)
 `toSI` (typed)
 `toSphericalCoordinates` (typed)
+`toSympySource` (scalar)
 `TotalVariationFilter` (signal)
+`toTensorFlowGraph` (scalar)
+`toTorchSource` (scalar)
+`toTree` (statistics)
 `toUnitSystem` (typed)
 `tpaps` (numeric)
 `traceOffset` (numeric)
 `trainClassifier` (typed)
+`transClosure` (graph)
 `transformationFunctions` (cas)
 `transformedDist` (typed)
+`TransformedProcess` (statistics)
 `TransformedRegion` (geometry)
 `translate` (geometry)
 `TranslationTransform` (geometry)
+`transReduction` (graph)
 `trapezoid` (numeric)
 `tri` (typed)
 `Triangle` (geometry)
@@ -6824,6 +7037,9 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `truncTo` (typed)
 `tsearchn` (geometry)
 `turningdist` (geometry)
+`Ucheb` (typed)
+`Uniform` (statistics)
+`uniformFilter` (image)
 `union` (typed)
 `union1d` (typed)
 `unique` (typed)
@@ -6841,6 +7057,8 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `unmkpp` (numeric)
 `unpackbits` (typed)
 `unstack` (typed)
+`UpperTriangularMatrix` (numeric)
+`UpperTriangularMatrixQ` (numeric)
 `upTo` (typed)
 `value` (typed)
 `vec2Add` (geometry)
@@ -6863,32 +7081,53 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `vector_norm` (numeric)
 `vectorAngle` (typed)
 `vectorNorm` (numeric)
+`VectorQ` (numeric)
 `verifyDigitalSignature` (numbertheory)
 `vertcat` (typed)
 `vertexAttachments` (geometry)
 `vertexBC` (pde)
+`vertexDegree` (graph)
 `vertexIC` (pde)
 `vertexLoad` (pde)
 `vertexNormal` (geometry)
 `vmd` (signal)
 `voronoin` (geometry)
+`vq` (statistics)
 `vsplit` (typed)
 `vstack` (typed)
+`ward` (statistics)
+`Weibull` (statistics)
+`WeierstrassP` (special)
+`weighted` (statistics)
 `where` (typed)
+`whiten` (statistics)
+`whittakerM` (special)
+`whittakerW` (special)
+`wiener2` (image)
+`WienerProcess` (statistics)
+`wilkinson` (numeric)
 `withAssumptions` (cas)
 `withLocScale` (typed)
 `wolframRange` (typed)
+`wrightOmega` (special)
 `wvd` (signal)
 `xcorr2` (signal)
+`xlog1py` (typed)
+`xlogy` (typed)
 `xspectrogram` (signal)
 `xwvd` (signal)
 `xy2pol` (typed)
 `xyz2cyl` (typed)
 `xyz2sph` (typed)
+`yule` (statistics)
 `yulewalk` (signal)
+`zero` (control)
 `zerosLike` (typed)
+`ZetaZero` (special)
+`zpk` (control)
+`zpk2ss` (control)
 
-### Constants & values (167)
+### Constants & values (172)
 
 `$Assumptions`
 `$UnitSystem`
@@ -6909,6 +7148,8 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `calorie_IT`
 `carat`
 `CAS_BATCH_THRESHOLD`
+`CATALAN`
+`catalanConstant`
 `centi`
 `CENTRALITY_WORKER_THRESHOLD`
 `classicalElectronRadius`
@@ -6920,7 +7161,9 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `CURRENCY_DIMENSION`
 `CURRENCY_META`
 `deci`
+`DEFAULT_BINARY_OPERATORS`
 `DEFAULT_MUTATION_WEIGHTS`
+`DEFAULT_UNARY_OPERATORS`
 `degreeRad`
 `deka`
 `deuteronMass`
@@ -6930,6 +7173,7 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `electricConstant`
 `electronMass`
 `elementaryCharge`
+`eulergamma`
 `eulerGamma`
 `EVALUATE_SCOPE_OMIT`
 `exa`
@@ -7058,14 +7302,16 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `zepto`
 `zetta`
 
-### Classes & types (89)
+### Classes & types (111)
 
 `AAA`
+`AcceleratedLifeModel`
 `AlphaShape`
 `ArgumentsError`
 `BarycentricInterpolator`
 `BezierSurface`
 `BFGS`
+`BitGenerator`
 `BivariateSpline`
 `BoundaryMeshRegion`
 `BPoly`
@@ -7078,9 +7324,11 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `Chain`
 `ClassifierFunction`
 `CloughTocher2DInterpolator`
+`ClusterNode`
 `ConvexHull`
 `CooMatrix`
 `Covariance`
+`CoxModel`
 `CscMatrix`
 `CsrMatrix`
 `Delaunay`
@@ -7088,16 +7336,20 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `DenseOutput`
 `DiaMatrix`
 `DigitalFilter`
+`DisjointSet`
 `DokMatrix`
 `EigenResults`
+`ExhaustiveSearcher`
 `FEMesh`
 `FEModel`
 `FibonacciHeap`
+`Generator`
 `Graph`
 `Halton`
 `Help`
 `HermiteDenseOutput`
 `HessianUpdateStrategy`
+`HnswSearcher`
 `ImmutableDenseMatrix`
 `IntegralInterpolant`
 `Interval`
@@ -7109,39 +7361,53 @@ MortalityData({ age: 65, gender: 'Female' }, 'RemainingLifeExpectancy');
 `LatinHypercube`
 `LbfgsInvHessProduct`
 `LilMatrix`
+`LinearModel`
 `LinearNDInterpolator`
 `LinearOperator`
 `MatrixDecomposition`
 `MatrixIndex`
+`MRG32k3a`
+`MT19937`
 `MultinomialQMC`
+`MultitargetSymbolicRegressor`
 `MultivariateNormalQMC`
 `ODEResults`
 `OdeSolution`
 `OdeSolver`
 `Parser`
+`PCG64`
+`PCG64DXSM`
 `PDEGeometry`
 `PDEInterpolant`
 `PDEModel`
+`Philox`
 `PoissonDisk`
 `Poly1d`
 `PolynomialDenseOutput`
 `Polyshape`
 `PPoly`
 `QMCEngine`
+`RandStream`
 `ReducedStructuralModel`
 `ReducedThermalModel`
 `RegularGridInterpolator`
+`RepeatedMeasuresModel`
 `RigidTransform`
 `Rotation`
+`SeedSequence`
+`SFC64`
 `Sobol`
 `Spa`
 `SR1`
 `StateSpaceModel`
 `StationaryResults`
+`StructuredLoggerSpec`
 `SuperLU`
 `SymbolicMatrix`
+`SymbolicRegressor`
 `SymExpr`
 `SymFunction`
+`TensorBoardLoggerSpec`
 `TimeDependentResults`
 `TransferFunctionModel`
 `Triangulation`

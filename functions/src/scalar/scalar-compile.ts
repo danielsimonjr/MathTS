@@ -199,6 +199,53 @@ export interface CompiledScalarGradient {
   ): ScalarBatchResult & { readonly grad: Float64Array };
 }
 
+/**
+ * Batch primal values and exact input-variable gradients of a compiled scalar.
+ * `grad[r * nVars + v]` is ∂f/∂`variables[v]` at row `r`. Uses the same
+ * register tape as {@link compileScalar} with one forward lane per variable.
+ *
+ * @example
+ * ```ts
+ * import { compileScalarVariableGradient, scalar } from '@danielsimonjr/mathts-functions';
+ * const node = scalar.op('+', [
+ *   scalar.op('*', [scalar.symbol('x'), scalar.symbol('y')]),
+ *   scalar.op('^', [scalar.symbol('x'), scalar.number(2)]),
+ * ]);
+ * const g = compileScalarVariableGradient(node, { variables: ['x', 'y'] });
+ * const { values, grad } = g.evaluate([new Float64Array([3]), new Float64Array([2])]);
+ * values[0]; // 15
+ * [...grad]; // 8, 3 — ∂/∂x = y + 2x, ∂/∂y = x
+ * ```
+ */
+export interface CompiledScalarVariableGradient {
+  readonly variables: readonly string[];
+  readonly parameters: readonly string[];
+  /**
+   * Evaluate every row. Invalid rows store `NaN` in `values` and every
+   * gradient entry for that row. The `valid` mask matches {@link compileScalar}
+   * (primal evaluation only). When a variable partial is non-finite on a valid
+   * primal row (for example `sqrt(x)` at `x = 0`), the row stays valid and the
+   * affected gradient entries are `NaN`.
+   */
+  evaluate(
+    columns: readonly Float64Array[],
+    params?: ArrayLike<number>,
+    out?: { values?: Float64Array; grad?: Float64Array }
+  ): ScalarBatchResult & { readonly grad: Float64Array };
+}
+
+/** Options for {@link evalDiffTreeArray}. */
+export interface EvalDiffTreeArrayOptions extends CompileScalarOptions {
+  /** Parameter values aligned with `parameters`. Optional when `parameters` is empty. */
+  readonly params?: ArrayLike<number>;
+  /**
+   * Optional 0-based variable index (SymbolicRegression.jl `direction`).
+   * When provided, `grad` has length `nRows` with `grad[r] = ∂f/∂variables[direction]`.
+   * When omitted, `grad` has length `nRows * variables.length` in row-major order.
+   */
+  readonly direction?: number;
+}
+
 function isScalarNode(value: unknown): value is ScalarNode {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
   const kind = (value as { kind?: unknown }).kind;
@@ -286,7 +333,8 @@ function runRow(
   params: ArrayLike<number>,
   row: number,
   grad: Float64Array | undefined,
-  nParams: number
+  nParams: number,
+  gradTarget: 'param' | 'variable' = 'param'
 ): { value: number; valid: boolean } {
   let valid = true;
   if (grad !== undefined && nParams > 0) {
@@ -299,10 +347,16 @@ function runRow(
         break;
       case 'column':
         scratch[instr.dest] = columns[instr.index][row];
+        if (grad !== undefined && nParams > 0 && gradTarget === 'variable') {
+          const destBase = instr.dest * nParams;
+          for (let p = 0; p < nParams; p++) {
+            grad[destBase + p] = p === instr.index ? 1 : 0;
+          }
+        }
         break;
       case 'param':
         scratch[instr.dest] = params[instr.index] as number;
-        if (grad !== undefined && nParams > 0) {
+        if (grad !== undefined && nParams > 0 && gradTarget === 'param') {
           const destBase = instr.dest * nParams;
           for (let p = 0; p < nParams; p++) {
             grad[destBase + p] = p === instr.index ? 1 : 0;
@@ -757,6 +811,77 @@ export function compileScalar(node: ScalarNode, options: CompileScalarOptions): 
   };
 }
 
+function evaluateGradientTape(
+  tape: readonly TapeInstr[],
+  scratch: Float64Array,
+  gradScratch: Float64Array,
+  rootReg: number,
+  columns: readonly Float64Array[],
+  variables: readonly string[],
+  params: ArrayLike<number> | undefined,
+  parameters: readonly string[],
+  nLanes: number,
+  gradTarget: 'param' | 'variable',
+  messagePrefix: string,
+  out?: { values?: Float64Array; grad?: Float64Array }
+): ScalarBatchResult & { readonly grad: Float64Array } {
+  const n = compileRowCount(columns, variables, messagePrefix);
+  const boundParams = checkCompileParams(params, parameters, messagePrefix);
+  let values: Float64Array;
+  if (out?.values !== undefined) {
+    if (out.values.length !== n) {
+      throw new ScalarEvalError(
+        `${messagePrefix} out values length ${out.values.length} does not match row count ${n}`
+      );
+    }
+    values = out.values;
+  } else {
+    values = new Float64Array(n);
+  }
+  let grad: Float64Array;
+  const gradLen = n * nLanes;
+  if (out?.grad !== undefined) {
+    if (out.grad.length !== gradLen) {
+      throw new ScalarEvalError(
+        `${messagePrefix} out grad length ${out.grad.length} does not match ${gradLen}`
+      );
+    }
+    grad = out.grad;
+  } else {
+    grad = new Float64Array(gradLen);
+  }
+  const valid = new Uint8Array(n);
+  let allValid = true;
+  const rootBase = rootReg * nLanes;
+  for (let row = 0; row < n; row++) {
+    const { value, valid: rowValid } = runRow(
+      tape,
+      scratch,
+      rootReg,
+      columns,
+      boundParams,
+      row,
+      nLanes > 0 ? gradScratch : undefined,
+      nLanes,
+      gradTarget
+    );
+    values[row] = rowValid ? value : Number.NaN;
+    valid[row] = rowValid ? 1 : 0;
+    const gradRow = row * nLanes;
+    if (rowValid && nLanes > 0) {
+      for (let lane = 0; lane < nLanes; lane++) {
+        grad[gradRow + lane] = gradScratch[rootBase + lane];
+      }
+    } else if (nLanes > 0) {
+      for (let lane = 0; lane < nLanes; lane++) {
+        grad[gradRow + lane] = Number.NaN;
+      }
+    }
+    if (!rowValid) allValid = false;
+  }
+  return { values, valid, allValid, grad };
+}
+
 /**
  * Compile `node` once for batch primal values and exact parameter gradients.
  * Shares the M3 register tape; adds one forward lane per parameter via
@@ -789,60 +914,143 @@ export function compileScalarGradient(
     variables,
     parameters,
     evaluate(columns, params, out) {
-      const n = compileRowCount(columns, variables, messagePrefix);
-      const boundParams = checkCompileParams(params, parameters, messagePrefix);
-      let values: Float64Array;
-      if (out?.values !== undefined) {
-        if (out.values.length !== n) {
-          throw new ScalarEvalError(
-            `${messagePrefix} out values length ${out.values.length} does not match row count ${n}`
-          );
-        }
-        values = out.values;
-      } else {
-        values = new Float64Array(n);
-      }
-      let grad: Float64Array;
-      const gradLen = n * nParams;
-      if (out?.grad !== undefined) {
-        if (out.grad.length !== gradLen) {
-          throw new ScalarEvalError(
-            `${messagePrefix} out grad length ${out.grad.length} does not match ${gradLen}`
-          );
-        }
-        grad = out.grad;
-      } else {
-        grad = new Float64Array(gradLen);
-      }
-      const valid = new Uint8Array(n);
-      let allValid = true;
-      const rootBase = rootReg * nParams;
-      for (let row = 0; row < n; row++) {
-        const { value, valid: rowValid } = runRow(
-          tape,
-          scratch,
-          rootReg,
-          columns,
-          boundParams,
-          row,
-          nParams > 0 ? gradScratch : undefined,
-          nParams
-        );
-        values[row] = rowValid ? value : Number.NaN;
-        valid[row] = rowValid ? 1 : 0;
-        const gradRow = row * nParams;
-        if (rowValid && nParams > 0) {
-          for (let p = 0; p < nParams; p++) {
-            grad[gradRow + p] = gradScratch[rootBase + p];
-          }
-        } else if (nParams > 0) {
-          for (let p = 0; p < nParams; p++) {
-            grad[gradRow + p] = Number.NaN;
-          }
-        }
-        if (!rowValid) allValid = false;
-      }
-      return { values, valid, allValid, grad };
+      return evaluateGradientTape(
+        tape,
+        scratch,
+        gradScratch,
+        rootReg,
+        columns,
+        variables,
+        params,
+        parameters,
+        nParams,
+        'param',
+        messagePrefix,
+        out
+      );
     },
+  };
+}
+
+/**
+ * Compile `node` once for batch primal values and exact analytical gradients
+ * with respect to input feature `variables`. Shares the M3 register tape and
+ * {@link DUAL_UNARY_RULES}; one forward tangent lane per variable. Not reentrant.
+ *
+ * @param node - Canonical {@link ScalarNode} expression tree.
+ * @param options - Variable, parameter, and constant bindings.
+ * @returns A compiled evaluator returning primal `values`, `valid`, `allValid`,
+ *   and row-major input Jacobian `grad` (`grad[r * nVars + v] = ∂f/∂variables[v]`).
+ *
+ * @example
+ * ```ts
+ * import { compileScalarVariableGradient, scalar } from '@danielsimonjr/mathts-functions';
+ * const node = scalar.call('sin', scalar.op('*', [scalar.symbol('a'), scalar.symbol('x')]));
+ * const g = compileScalarVariableGradient(node, { variables: ['x'], parameters: ['a'] });
+ * const { values, grad } = g.evaluate([new Float64Array([0])], [2]);
+ * values[0]; // 0
+ * grad[0]; // 2 — a * cos(a * x)
+ * ```
+ */
+export function compileScalarVariableGradient(
+  node: ScalarNode,
+  options: CompileScalarOptions
+): CompiledScalarVariableGradient {
+  const messagePrefix = 'compileScalarVariableGradient:';
+  const { tape, rootReg, nRegs, variables, parameters } = buildTape(node, options, messagePrefix);
+  const scratch = new Float64Array(nRegs);
+  const nVars = variables.length;
+  const gradScratch = nVars > 0 ? new Float64Array(nRegs * nVars) : new Float64Array(0);
+
+  return {
+    variables,
+    parameters,
+    evaluate(columns, params, out) {
+      return evaluateGradientTape(
+        tape,
+        scratch,
+        gradScratch,
+        rootReg,
+        columns,
+        variables,
+        params ?? [],
+        parameters,
+        nVars,
+        'variable',
+        messagePrefix,
+        out
+      );
+    },
+  };
+}
+
+/**
+ * Evaluate a scalar tree and its analytical derivative(s) with respect to input
+ * variables over columnar `Float64Array` data (`eval_diff_tree_array`).
+ *
+ * When `options.direction` is omitted, `grad` is the full row-major Jacobian
+ * (`nRows * variables.length`). When `options.direction` is a valid variable
+ * index `0 <= direction < variables.length`, `grad` has length `nRows` with
+ * `grad[r] = ∂f/∂variables[direction]`.
+ *
+ * @param node - Canonical {@link ScalarNode} expression tree.
+ * @param columns - Input feature columns aligned with `options.variables`.
+ * @param options - Bindings, optional `params`, and optional `direction` index.
+ * @returns Primal batch values, validity mask, and variable derivative array.
+ * @throws TypeError when `options.direction` is defined and not a number.
+ * @throws RangeError when `options.direction` is not an integer in `[0, variables.length)`.
+ *
+ * @example
+ * ```ts
+ * import { evalDiffTreeArray, scalar } from '@danielsimonjr/mathts-functions';
+ * const node = scalar.op('+', [
+ *   scalar.op('^', [scalar.symbol('x'), scalar.number(2)]),
+ *   scalar.op('*', [scalar.number(3), scalar.symbol('y')]),
+ * ]);
+ * const res = evalDiffTreeArray(node, [new Float64Array([2, 4]), new Float64Array([1, 5])], {
+ *   variables: ['x', 'y'],
+ *   direction: 0,
+ * });
+ * [...res.grad]; // [4, 8] — ∂/∂x = 2x
+ * ```
+ */
+export function evalDiffTreeArray(
+  node: ScalarNode,
+  columns: readonly Float64Array[],
+  options: EvalDiffTreeArrayOptions
+): ScalarBatchResult & { readonly grad: Float64Array } {
+  const { direction, params, ...compileOpts } = options;
+  if (direction !== undefined) {
+    if (typeof direction !== 'number') {
+      throw new TypeError(
+        `evalDiffTreeArray: direction must be an integer variable index, got ${typeof direction}`
+      );
+    }
+    if (
+      !Number.isInteger(direction) ||
+      direction < 0 ||
+      direction >= compileOpts.variables.length
+    ) {
+      throw new RangeError(
+        `evalDiffTreeArray: direction must be an integer in [0, ${compileOpts.variables.length}), got ${direction}`
+      );
+    }
+  }
+  const compiled = compileScalarVariableGradient(node, compileOpts);
+  const full = compiled.evaluate(columns, params);
+  if (direction === undefined) {
+    return full;
+  }
+  const nVars = compileOpts.variables.length;
+  const nRows = full.values.length;
+  const directional = new Float64Array(nRows);
+  for (let r = 0; r < nRows; r++) {
+    directional[r] = full.grad[r * nVars + direction]!;
+  }
+  return {
+    values: full.values,
+    valid: full.valid,
+    allValid: full.allValid,
+    grad: directional,
   };
 }

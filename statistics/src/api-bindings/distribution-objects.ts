@@ -98,7 +98,7 @@ export {
 export {
   coxModelFit,
   type CoxModelFitOptions,
-  type CoxModel,
+  type CoxModelFitResult,
 } from '../survival-analysis/cox-model.js';
 export {
   Covariance,

@@ -35,6 +35,13 @@ export function chiSquaredDist(k: number): Distribution {
   if (k <= 0) throw prefixedDomainError('chiSquaredDist', 'k must be positive');
   const halfK = k / 2;
   const lgHalfK = _lgamma(halfK);
+  const drawBatch = (count: number, rng: () => number): Float64Array => {
+    const out = new Float64Array(count);
+    for (let j = 0; j < count; j++) {
+      out[j] = gammaSampleRng(halfK, rng) * 2;
+    }
+    return out;
+  };
 
   return buildDistribution({
     kind: 'continuous',
@@ -100,13 +107,7 @@ export function chiSquaredDist(k: number): Distribution {
       return k * Math.exp((n - 1) * Math.LN2 + _lgamma(n));
     },
     sample: () => _gammaRandom(halfK) * 2,
-    sampleN: (n: number, opts?: SampleNOptions) =>
-      _sampleNDispatch(null, [], n, opts, (count, rng) => {
-        const out = new Float64Array(count);
-        for (let j = 0; j < count; j++) {
-          out[j] = gammaSampleRng(halfK, rng) * 2;
-        }
-        return out;
-      }),
+    drawBatch,
+    sampleN: (n: number, opts?: SampleNOptions) => _sampleNDispatch(null, [], n, opts, drawBatch),
   });
 }

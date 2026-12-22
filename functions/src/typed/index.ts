@@ -527,6 +527,9 @@ export const typedFunctions = {
 export {
   logsumexp,
   softmax,
+  log_softmax,
+  logSoftmax,
+  type SampleNestedNumberArray,
   cumprod,
   cummax,
   cummin,

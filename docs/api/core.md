@@ -376,9 +376,9 @@ The main ones:
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-core` (317 exports).
+> `@danielsimonjr/mathts-core` (318 exports).
 
-### Functions (170)
+### Functions (171)
 
 `abs`
 `accuracy`
@@ -401,6 +401,7 @@ The main ones:
 `createMathTSTyped`
 `createRangeClass`
 `createSeededRng`
+`createSeededRngFromState`
 `createTypedFunction`
 `CurrencyConvert`
 `decimalExactScale`

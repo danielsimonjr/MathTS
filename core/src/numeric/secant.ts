@@ -1,9 +1,9 @@
 import { NumericError } from '../error/index.js';
 
 /**
- * Options for the secant method.
+ * Options for the numeric secant method.
  */
-export interface SecantOptions {
+export interface SecantNumericOptions {
   /** Absolute tolerance for convergence (default 1e-12) */
   tol?: number;
   /** Maximum iterations (default 100) */
@@ -14,7 +14,8 @@ export interface SecantOptions {
  * Find a root of f(x) = 0 via the secant method:
  * `x_{k+1} = x_k - f(x_k) (x_k - x_{k-1}) / (f(x_k) - f(x_{k-1}))`.
  *
- * Requires no derivative, but two initial estimates.
+ * Requires no derivative, but two initial estimates. Plain-number kernel;
+ * the Unit-aware public `secant` in `@danielsimonjr/mathts-functions` wraps this.
  *
  * @param f - Function whose root is sought
  * @param x0 - First initial estimate
@@ -23,13 +24,13 @@ export interface SecantOptions {
  * @returns Approximate root
  *
  * @example
- * secant(x => x ** 2 - 2, 1, 2) // => ~1.4142135623730951
+ * secantNumeric(x => x ** 2 - 2, 1, 2) // => ~1.4142135623730951
  */
-export function secant(
+export function secantNumeric(
   f: (x: number) => number,
   x0: number,
   x1: number,
-  opts?: SecantOptions
+  opts?: SecantNumericOptions
 ): number {
   const tol = opts?.tol ?? 1e-12;
   const maxIter = opts?.maxIter ?? 100;

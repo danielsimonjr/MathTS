@@ -1,4 +1,4 @@
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { mathTyped, Unit, type UnitInstance } from '@danielsimonjr/mathts-core';
 import {
   complexDivideParts,
   ABS_CUTOFF_LO,
@@ -13,7 +13,14 @@ import {
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import { singularValues as matrixSingularValues } from '@danielsimonjr/mathts-matrix';
 import {
+  convertToUnitScale,
+  derivedUnitScale,
+  isUnitValue,
   matrixRows,
+  normalizeLimits,
+  normalizeScalarUnit,
+  wrapUnit,
+  type NumericOrUnit,
   type ScientificVector,
   type VectorMatrix,
   vectorCoordinates,
@@ -1083,6 +1090,14 @@ function linprogOptions(objective: ScientificVector, opts: LinprogOptions): Linp
   return linprogTwoPhase(vectorCoordinates('linprog', objective), opts);
 }
 
+/** Solution returned by {@link solvePDE} when any input carries physical Units. */
+export interface UnitPDESolution {
+  /** Spatial grid points `[0, ..., L]`, carrying `L`'s Unit when supplied. */
+  x: NumericOrUnit[];
+  /** Field values at final time `T`, carrying `bc`'s Unit when supplied. */
+  u: NumericOrUnit[];
+}
+
 /**
  * Simple 1D PDE solver using finite differences (heat equation).
  *
@@ -1093,6 +1108,10 @@ function linprogOptions(objective: ScientificVector, opts: LinprogOptions): Linp
  * (Crank–Nicolson / BDF) limits do not apply — use {@link solveParabolicPDE} for an
  * implicit method of lines.
  *
+ * Accepts plain numbers or physically consistent Units: when `L` has length unit `xUnit`
+ * and `T` has time unit `tUnit`, `alpha` must have dimension `xUnit² / tUnit` so the
+ * mesh Fourier number `r` is dimensionless.
+ *
  * `{ allowUnstable: true }` is an explicit opt-out for callers who want the legacy
  * integrator anyway (a demonstration of the instability, not a solution of the PDE).
  * It does not bypass non-finite `r` or a malformed boundary object. The default
@@ -1102,26 +1121,79 @@ function linprogOptions(objective: ScientificVector, opts: LinprogOptions): Linp
  * @param domain - `{ L: domain length, nx: spatial points, nt: time steps, T: final time }`
  * @param bc - `{ left, right }` finite Dirichlet values and `initial(x)`
  * @param options - `{ allowUnstable?: boolean }` — default false
- * @returns `{ x: number[], u: number[] }` solution at final time
+ * @returns `{ x, u }` solution at final time (carrying `L` and `bc` Units when supplied)
  */
 export function solvePDE(
   pde: { alpha: f64 },
   domain: { L: f64; nx: i32; nt: i32; T: f64 },
   bc: { left: f64; right: f64; initial: (x: f64) => f64 },
   options?: { allowUnstable?: boolean }
-): { x: number[]; u: number[] } {
-  if (
-    typeof bc?.initial !== 'function' ||
-    !Number.isFinite(bc.left) ||
-    !Number.isFinite(bc.right)
-  ) {
+): { x: number[]; u: number[] };
+export function solvePDE(
+  pde: { alpha: NumericOrUnit },
+  domain: { L: NumericOrUnit; nx: i32; nt: i32; T: NumericOrUnit },
+  bc: {
+    left: NumericOrUnit;
+    right: NumericOrUnit;
+    initial:
+      | ((x: f64) => NumericOrUnit)
+      | ((x: UnitInstance) => NumericOrUnit)
+      | ((x: NumericOrUnit) => NumericOrUnit);
+  },
+  options?: { allowUnstable?: boolean }
+): { x: number[]; u: number[] } | UnitPDESolution;
+export function solvePDE(
+  pde: { alpha: NumericOrUnit },
+  domain: { L: NumericOrUnit; nx: i32; nt: i32; T: NumericOrUnit },
+  bc: {
+    left: NumericOrUnit;
+    right: NumericOrUnit;
+    initial: (x: never) => unknown;
+  },
+  options?: { allowUnstable?: boolean }
+): { x: number[]; u: number[] } | UnitPDESolution {
+  if (typeof bc?.initial !== 'function') {
     throw new TypeError(
       'solvePDE: bc must be { left: number, right: number, initial: (x: number) => number } with finite left and right'
     );
   }
+  const bcHasUnits = isUnitValue(bc.left) || isUnitValue(bc.right);
+  let leftNum: number;
+  let rightNum: number;
+  let uUnit: UnitInstance | null;
+  if (bcHasUnits) {
+    const norm = normalizeLimits('solvePDE', bc.left, bc.right);
+    leftNum = norm.aNum;
+    rightNum = norm.bNum;
+    uUnit = norm.xUnit;
+  } else {
+    if (
+      typeof bc.left !== 'number' ||
+      typeof bc.right !== 'number' ||
+      !Number.isFinite(bc.left) ||
+      !Number.isFinite(bc.right)
+    ) {
+      throw new TypeError(
+        'solvePDE: bc must be { left: number, right: number, initial: (x: number) => number } with finite left and right'
+      );
+    }
+    leftNum = bc.left;
+    rightNum = bc.right;
+    uUnit = null;
+  }
 
-  const { alpha } = pde;
-  const { L, nx, nt, T } = domain;
+  const { value: L, unit: xUnit } = normalizeScalarUnit('solvePDE', domain.L, 'L');
+  const { value: T, unit: tUnit } = normalizeScalarUnit('solvePDE', domain.T, 'T');
+  const { nx, nt } = domain;
+
+  let alpha: number;
+  if (xUnit === null && tUnit === null && typeof pde.alpha === 'number') {
+    alpha = pde.alpha;
+  } else {
+    const alphaScale = derivedUnitScale(xUnit, tUnit, 1, 2);
+    alpha = convertToUnitScale('solvePDE', pde.alpha, alphaScale, 'alpha');
+  }
+
   const dx = L / (nx - 1);
   const dt = T / nt;
   const r = (alpha * dt) / (dx * dx);
@@ -1142,19 +1214,36 @@ export function solvePDE(
 
   for (let i = 0; i < nx; i++) {
     x[i] = i * dx;
-    u[i] = bc.initial(x[i]);
+    const rawU = bc.initial((xUnit !== null ? new Unit(x[i], xUnit) : x[i]) as never);
+    if (uUnit !== null) {
+      u[i] = convertToUnitScale('solvePDE', rawU, uUnit, 'bc.initial');
+    } else if (isUnitValue(rawU)) {
+      throw new TypeError(
+        'solvePDE: bc.initial returned a Unit but bc.left/bc.right are plain numbers'
+      );
+    } else if (typeof rawU !== 'number') {
+      throw new TypeError('solvePDE: bc.initial must return a number');
+    } else {
+      u[i] = rawU;
+    }
   }
 
   // Explicit forward Euler
   for (let step = 0; step < nt; step++) {
     const uNew = u.slice();
-    uNew[0] = bc.left;
-    uNew[nx - 1] = bc.right;
+    uNew[0] = leftNum;
+    uNew[nx - 1] = rightNum;
     for (let i = 1; i < nx - 1; i++) {
       uNew[i] = u[i] + r * (u[i + 1] - 2 * u[i] + u[i - 1]);
     }
     u = uNew;
   }
 
-  return { x, u };
+  if (xUnit === null && uUnit === null) {
+    return { x, u };
+  }
+  return {
+    x: xUnit !== null ? x.map((v) => wrapUnit(v, xUnit)) : x,
+    u: uUnit !== null ? u.map((v) => wrapUnit(v, uUnit)) : u,
+  };
 }

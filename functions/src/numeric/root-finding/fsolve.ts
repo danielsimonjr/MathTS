@@ -4,64 +4,40 @@
  * (`./open-root-finders.ts`) and reuses the two Phase 1 foundations:
  * `numericJacobian` (Task 1, central-difference Jacobian) and `linsolve`
  * (`../../typed/numeric/root-finding.ts`, LU with partial pivoting) for the Newton step.
+ * Accepts plain numbers, homogeneous Unit vectors, heterogeneous per-coordinate
+ * Unit vectors, and boxed/native matrices.
  *
  * @packageDocumentation
  */
 
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { mathTyped, norm2 } from '@danielsimonjr/mathts-core';
-import { numericJacobian, type VectorField } from './numeric-jacobian.js';
-import { vectorResult } from '../../shared/vector-transform.js';
-import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import { DimensionError, NumericError } from '@danielsimonjr/mathts-core/internal';
+import { mathTyped, norm2, type UnitInstance } from '@danielsimonjr/mathts-core';
+import { numericJacobian } from './numeric-jacobian.js';
+import { matrixVector, vectorResult } from '../../shared/vector-transform.js';
+import {
+  createUnitResidualAdapter,
+  extractHeterogeneousUnitVector,
+  isUnitValue,
+  normalizeScalarUnit,
+  packUnitVectorResult,
+  unitToFiniteNumber,
+  wrapUnitVector,
+  type NumericOrUnit,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { linsolve } from '../../typed/numeric.js';
 import { rootResult, type RootSystemMethod } from '../optimize/nonlinear-systems.js';
 import type { OptimizeResult } from '../optimize/results.js';
 import { assertKnownOptions } from '../optimize/validation.js';
 
-/** Residual map for `fsolve` — vector form, or scalar in 1-D when `x0` is a number. */
-export type FsolveField = ((x: number[]) => number | number[]) | ((x: number) => number);
-
-function coerceResidual(r: number | number[], n: number): number[] {
-  if (typeof r === 'number') {
-    if (n !== 1) {
-      throw new TypeError(`fsolve: F(x0) must be a number[] of length ${n}`);
-    }
-    return [r];
-  }
-  if (!Array.isArray(r) || r.length !== n) {
-    throw new TypeError(`fsolve: F(x0) must be a number[] of length ${n}`);
-  }
-  return r.slice();
-}
-
-/**
- * Bind `F` and initial `x` for damped Newton. A numeric `x0` selects the SciPy-style
- * scalar call `F(x[0])`; an array `x0` always calls `F(x)`.
- */
-function prepareFsolve(
-  F: FsolveField,
-  x0: number | readonly number[]
-): { x: number[]; evalF: VectorField } {
-  if (typeof x0 === 'number') {
-    const x = [x0];
-    const scalarF = F as (x: number) => number;
-    return {
-      x,
-      evalF: (v) => coerceResidual(scalarF(v[0]), v.length),
-    };
-  }
-  if (!Array.isArray(x0) && !ArrayBuffer.isView(x0)) {
-    throw new TypeError(
-      'fsolve: x0 must be a finite number or a non-empty array of finite numbers'
-    );
-  }
-  const x = Array.from(x0 as ArrayLike<number>);
-  const vecF = F as (x: number[]) => number | number[];
-  return {
-    x,
-    evalF: (v) => coerceResidual(vecF(v), v.length),
-  };
-}
+/** Residual map for `fsolve` — vector form, or scalar in 1-D when `x0` is a scalar number or Unit. */
+export type FsolveField =
+  | ((x: number[]) => NumericOrUnit | NumericOrUnit[])
+  | ((x: number) => NumericOrUnit)
+  | ((x: UnitInstance[]) => NumericOrUnit | NumericOrUnit[])
+  | ((x: UnitInstance) => NumericOrUnit)
+  | ((x: NumericOrUnit[]) => NumericOrUnit | NumericOrUnit[])
+  | ((x: NumericOrUnit) => NumericOrUnit);
 
 function assertFiniteGuess(x: readonly number[]): void {
   if (x.length === 0 || x.some((xi) => !Number.isFinite(xi))) {
@@ -81,7 +57,7 @@ type i32 = number;
 /** Options for `fsolve` / `root`. */
 export interface FsolveOptions {
   /** Absolute tolerance on max|F_i(x)| for convergence (default 1e-10). */
-  tol?: f64;
+  tol?: f64 | UnitInstance;
   /** Maximum iterations (default 100). */
   maxIter?: i32;
   /** Analytic Jacobian `J(x)` (used by `'hybr'`, `'lm'`, `'dogleg'`). */
@@ -101,18 +77,25 @@ function maxNorm(v: readonly number[]): number {
   return m;
 }
 
-/**
- * Solve `F(x) = 0` for `F: R^n -> R^n` via damped Newton's method (default `'hybr'`)
- * or any selected {@link RootSystemMethod} (`'lm'`, `'dogleg'`, `'broyden1'`, `'broyden2'`,
- * `'anderson'`, `'linearmixing'`, `'diagbroyden'`, `'excitingmixing'`, `'krylov'`, `'df-sane'`).
- *
- * @param F - Residual map `F(x) = 0`. For `x0` as a number, `F` is called as
- *   `F(x[0])` (SciPy-style 1-D). For array `x0`, `F(x)` must return a length-`n`
- *   residual vector (or a scalar when `n === 1`).
- * @param x0 - Initial guess: a number for 1-D, or a length-`n` vector.
- * @param opts - Options (`tol`, `maxIter`, `jac`, `method`, `fullOutput`)
- * @returns Approximate solution vector `x` (or {@link OptimizeResult} when `fullOutput: true`).
- */
+function resolveFsolveToleranceCheck(
+  tolOpt: f64 | UnitInstance | undefined,
+  resUnits: readonly (UnitInstance | null)[]
+): (fx: readonly number[]) => boolean {
+  if (isUnitValue(tolOpt)) {
+    const tolVec = resUnits.map((ru, i) => {
+      if (ru === null) {
+        throw new DimensionError(
+          `fsolve: tol has a Unit (${tolOpt.formatUnits()}) but F(x)[${i}] is a plain number`
+        );
+      }
+      return unitToFiniteNumber('fsolve', tolOpt, ru, `tol[${i}]`);
+    });
+    return (fx) => fx.every((vi, i) => Math.abs(vi) < tolVec[i]);
+  }
+  const tol = tolOpt ?? 1e-10;
+  return (fx) => maxNorm(fx) < tol;
+}
+
 /** Public callable signature for {@link fsolve} and {@link root}. */
 export interface FsolveFn {
   (
@@ -120,6 +103,11 @@ export interface FsolveFn {
     x0: number | readonly number[],
     opts?: FsolveOptions & { fullOutput?: false }
   ): number[];
+  (
+    F: FsolveField,
+    x0: UnitInstance | readonly UnitInstance[] | readonly NumericOrUnit[],
+    opts?: FsolveOptions & { fullOutput?: false }
+  ): NumericOrUnit[];
   (
     F: FsolveField,
     x0: number | readonly number[] | VectorMatrix,
@@ -132,30 +120,85 @@ export interface FsolveFn {
   ): ReturnType<typeof vectorResult>;
 }
 
+/**
+ * Solve `F(x) = 0` for `F: R^n -> R^n` via damped Newton's method (default `'hybr'`)
+ * or any selected {@link RootSystemMethod} (`'lm'`, `'dogleg'`, `'broyden1'`, `'broyden2'`,
+ * `'anderson'`, `'linearmixing'`, `'diagbroyden'`, `'excitingmixing'`, `'krylov'`, `'df-sane'`).
+ *
+ * @param F - Residual map `F(x) = 0`. For scalar `x0`, `F` is called as
+ *   `F(x[0])` (SciPy-style 1-D). For array/matrix `x0`, `F(x)` must return a length-`n`
+ *   residual vector (or a scalar when `n === 1`). Accepts plain numbers or Units.
+ * @param x0 - Initial guess: a number/Unit for 1-D, or a length-`n` vector/matrix.
+ * @param opts - Options (`tol`, `maxIter`, `jac`, `method`, `fullOutput`)
+ * @returns Approximate solution vector `x` (or {@link OptimizeResult} when `fullOutput: true`).
+ */
 function solveSystem(
   F: FsolveField,
-  x0: number | readonly number[] | VectorMatrix,
+  x0: NumericOrUnit | readonly NumericOrUnit[] | VectorMatrix,
   opts: FsolveOptions = {}
-): number[] | OptimizeResult | ReturnType<typeof vectorResult> {
+): NumericOrUnit[] | OptimizeResult | ReturnType<typeof vectorResult> {
   assertKnownOptions('fsolve', opts, FSOLVE_ALLOWED);
-  if (typeof x0 === 'object' && x0 !== null && 'toArray' in x0) {
-    const guess = vectorCoordinates('fsolve', x0);
-    if (opts.fullOutput) {
-      return solveSystem(F, guess, { ...opts, fullOutput: true });
-    }
-    return vectorResult(
-      x0,
-      solveSystem(F, guess, opts as FsolveOptions & { fullOutput?: false }) as number[]
+  const isMatrixInput = matrixVector(x0);
+  let x: number[];
+  let xUnits: (UnitInstance | null)[];
+  let hasUnits: boolean;
+  let isScalarInput = false;
+
+  if (isUnitValue(x0)) {
+    const scalar = normalizeScalarUnit('fsolve', x0, 'x0');
+    x = [scalar.value];
+    xUnits = [scalar.unit];
+    hasUnits = true;
+    isScalarInput = true;
+  } else if (typeof x0 === 'number') {
+    x = [x0];
+    xUnits = [null];
+    hasUnits = false;
+    isScalarInput = true;
+  } else if (isMatrixInput || Array.isArray(x0) || ArrayBuffer.isView(x0)) {
+    const extracted = extractHeterogeneousUnitVector('fsolve', x0, 'x0');
+    x = extracted.values;
+    xUnits = extracted.units;
+    hasUnits = extracted.hasUnits;
+  } else {
+    throw new TypeError(
+      'fsolve: x0 must be a finite number or a non-empty array of finite numbers'
     );
   }
 
+  assertFiniteGuess(x);
+
+  const maxIter = opts.maxIter ?? 100;
+  const userJac = opts.jac;
+  const adapter = createUnitResidualAdapter(
+    'fsolve',
+    F as (v: never) => unknown,
+    xUnits,
+    isScalarInput,
+    x.length
+  );
+  const evalF = adapter.call;
+
+  const finish = (sol: number[]): NumericOrUnit[] | ReturnType<typeof vectorResult> => {
+    if (hasUnits) {
+      const wrapped = wrapUnitVector(sol, xUnits);
+      return isMatrixInput ? packUnitVectorResult(x0 as VectorMatrix, wrapped) : wrapped;
+    }
+    return isMatrixInput ? vectorResult(x0 as VectorMatrix, sol) : sol;
+  };
+
   if (opts.method !== undefined || opts.fullOutput) {
-    const res = rootResult(F, x0, {
-      method: opts.method ?? 'hybr',
-      ...(opts.jac ? { jac: opts.jac } : {}),
-      ...(opts.tol !== undefined ? { tol: opts.tol } : {}),
-      ...(opts.maxIter !== undefined ? { maxIter: opts.maxIter } : {}),
-    });
+    const numericTol = isUnitValue(opts.tol) ? undefined : opts.tol;
+    const res = rootResult(
+      isScalarInput ? (v: number) => evalF([v])[0] : (v: number[]) => evalF(v),
+      isScalarInput ? x[0] : x,
+      {
+        method: opts.method ?? 'hybr',
+        ...(userJac ? { jac: userJac } : {}),
+        ...(numericTol !== undefined ? { tol: numericTol } : {}),
+        ...(opts.maxIter !== undefined ? { maxIter: opts.maxIter } : {}),
+      }
+    );
     if (opts.fullOutput) return res;
     if (!res.success) {
       throw new NumericError({
@@ -164,23 +207,18 @@ function solveSystem(
         message: `fsolve (${res.method ?? 'root'}): ${res.message}`,
       });
     }
-    return res.x;
+    return finish(res.x);
   }
 
-  const tol = opts.tol ?? 1e-10;
-  const maxIter = opts.maxIter ?? 100;
-  const userJac = opts.jac;
-
-  const { x: xInit, evalF } = prepareFsolve(F, x0);
-  let x = xInit;
-  assertFiniteGuess(x);
   let Fx = evalF(x);
   if (!residualIsFinite(Fx)) {
     throw new Error('fsolve: non-finite residual at the initial guess');
   }
 
+  const isConverged = resolveFsolveToleranceCheck(opts.tol, adapter.getResUnits() ?? []);
+
   for (let iter = 0; iter < maxIter; iter++) {
-    if (maxNorm(Fx) < tol) return x;
+    if (isConverged(Fx)) return finish(x);
 
     const J = userJac ? userJac(x.slice()) : numericJacobian(evalF, x);
     const rhs = Fx.map((v) => -v);
@@ -204,7 +242,6 @@ function solveSystem(
 
     // Backtracking line search: largest lambda in {1, 1/2, 1/4, ...} that
     // improves the residual norm; fall back to a full Newton step (lambda=1).
-    // Full Newton step (lambda = 1) — also the fallback if no halving below improves it.
     let xNext = x.map((xi, i) => xi + delta[i]);
     let FxNext = evalF(xNext);
     let nextNorm = norm2(FxNext);
@@ -234,7 +271,7 @@ function solveSystem(
     Fx = FxNext;
   }
 
-  if (maxNorm(Fx) < tol) return x;
+  if (isConverged(Fx)) return finish(x);
   const resid = maxNorm(Fx);
   const iters = `${maxIter} iteration${maxIter === 1 ? '' : 's'}`;
   throw new NumericError({

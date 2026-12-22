@@ -9,17 +9,17 @@
     "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 622592,
+    "matrix/dist/index.js": 720896,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
-    "matrix/dist/internal.js": 802816,
+    "matrix/dist/internal.js": 917504,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 77824,
     "tensor/dist/index.js": 311296,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 5242880,
-    "functions/dist/subpath-evaluate.js": 2555904,
+    "functions/dist/index.js": 5505024,
+    "functions/dist/subpath-evaluate.js": 2621440,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 966656,
     "functions/dist/matrix/kron-arrays.js": 768,
@@ -40,7 +40,7 @@
     "ast/package.json": 2560,
     "evaluator/dist/index.js": 256,
     "evaluator/package.json": 2304,
-    "linalg/dist/index.js": 2560,
+    "linalg/dist/index.js": 3584,
     "linalg/package.json": 2560,
     "arithmetic/dist/index.js": 1536,
     "arithmetic/dist/internal.js": 286720,
@@ -51,11 +51,11 @@
     "geometry/dist/index.js": 344064,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
-    "statistics/dist/index.js": 7680,
+    "statistics/dist/index.js": 17920,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
-    "statistics/dist/native.js": 73728,
-    "statistics/dist/analysis.js": 622592,
+    "statistics/dist/native.js": 100352,
+    "statistics/dist/analysis.js": 1769472,
     "signal/dist/index.js": 2304,
     "signal/package.json": 2304,
     "parallel/dist/index.js": 122880,
@@ -209,7 +209,7 @@
       "treeShake": true
     },
     "statistics/dist/index.js": {
-      "export": "BootstrapMethod",
+      "export": "ARCHProcess",
       "treeShake": true
     },
     "statistics/dist/internal.js": {
@@ -221,7 +221,7 @@
       "treeShake": true
     },
     "statistics/dist/analysis.js": {
-      "export": "BootstrapMethod",
+      "export": "ARCHProcess",
       "treeShake": true
     },
     "signal/dist/index.js": {
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 2686976
+      "maxBytes": 2752512
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 2686976
+      "maxBytes": 2752512
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 2686976
+      "maxBytes": 2818048
     },
     {
       "label": "expression evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 5505024
+      "maxBytes": 6422528
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 5505024
+      "maxBytes": 6422528
     }
   ]
 }

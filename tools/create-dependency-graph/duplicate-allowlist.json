@@ -875,12 +875,12 @@
         "matrix/src/types/dense/arithmetic.ts",
         "statistics/src/distribution-functions/qmc-discrepancy.ts"
       ],
-      "reason": "#1690: Unrelated homonyms in distinct domains — matrix/src/types/dense/arithmetic.ts is an internal dense-matrix scalar multiplication helper, whereas statistics/src/distribution-functions/qmc-discrepancy.ts is the public SciPy scipy.stats.qmc.scale affine mapping between [0, 1]^d and [lBounds, uBounds]."
+      "reason": "#1690: Unrelated homonyms in distinct domains \u2014 matrix/src/types/dense/arithmetic.ts is an internal dense-matrix scalar multiplication helper, whereas statistics/src/distribution-functions/qmc-discrepancy.ts is the public SciPy scipy.stats.qmc.scale affine mapping between [0, 1]^d and [lBounds, uBounds]."
     },
     {
       "names": ["polyline"],
       "filesGlob": ["plot/src/render/svg.ts", "functions/src/typed/polynomial/power-series.ts"],
-      "reason": "#1614: Unrelated homonyms in distinct domains — plot/src/render/svg.ts renders an SVG <polyline> element, whereas functions/src/typed/polynomial/power-series.ts implements numpy.polynomial.polynomial.polyline(off, scl)."
+      "reason": "#1614: Unrelated homonyms in distinct domains \u2014 plot/src/render/svg.ts renders an SVG <polyline> element, whereas functions/src/typed/polynomial/power-series.ts implements numpy.polynomial.polynomial.polyline(off, scl)."
     },
     {
       "names": ["conv"],
@@ -917,12 +917,12 @@
         "functions/src/cas/symbolic-toolbox/sym-operators.ts",
         "tensor/src/operations/ndarray/public.ts"
       ],
-      "reason": "#1624 / #1608: Distinct package surfaces and operand contracts — tensor/src/operations/ndarray/public.ts implements rank-N Tensor boolean reductions, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts exports unified NumPy/MATLAB scalar/array/symbolic all/any on @danielsimonjr/mathts-functions without altering compat's `all` factory bundle."
+      "reason": "#1624 / #1608: Distinct package surfaces and operand contracts \u2014 tensor/src/operations/ndarray/public.ts implements rank-N Tensor boolean reductions, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts exports unified NumPy/MATLAB scalar/array/symbolic all/any on @danielsimonjr/mathts-functions without altering compat's `all` factory bundle."
     },
     {
       "names": ["isinf"],
       "filesGlob": ["functions/src/cas/symbolic-toolbox/sym-operators.ts", "tensor/src/dtype.ts"],
-      "reason": "#1624 / #1608: Distinct package surfaces — tensor/src/dtype.ts implements Tensor elementwise isinf, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts implements unified NumPy/MATLAB scalar/array/Complex/symbolic isinf on @danielsimonjr/mathts-functions."
+      "reason": "#1624 / #1608: Distinct package surfaces \u2014 tensor/src/dtype.ts implements Tensor elementwise isinf, whereas functions/src/cas/symbolic-toolbox/sym-operators.ts implements unified NumPy/MATLAB scalar/array/Complex/symbolic isinf on @danielsimonjr/mathts-functions."
     },
     {
       "names": ["lu"],
@@ -935,12 +935,12 @@
     {
       "names": ["step"],
       "filesGlob": ["plot/src/charts/marks2d.ts", "functions/src/control/simulation.ts"],
-      "reason": "#1665: Unrelated homonyms in distinct packages — plot/src/charts/marks2d.ts is the 2D step-chart plot mark on @danielsimonjr/mathts-plot, whereas functions/src/control/simulation.ts is the LTI system step response (scipy.signal.step / MATLAB step) on @danielsimonjr/mathts-functions."
+      "reason": "#1665: Unrelated homonyms in distinct packages \u2014 plot/src/charts/marks2d.ts is the 2D step-chart plot mark on @danielsimonjr/mathts-plot, whereas functions/src/control/simulation.ts is the LTI system step response (scipy.signal.step / MATLAB step) on @danielsimonjr/mathts-functions."
     },
     {
       "names": ["initial"],
       "filesGlob": ["core/src/collections/array.ts", "functions/src/control/simulation.ts"],
-      "reason": "#1665: Unrelated homonyms on distinct entry points — core/src/collections/array.ts is the internal array helper returning all elements except the last on @danielsimonjr/mathts-core/internal, whereas functions/src/control/simulation.ts is the LTI state-space zero-input initial-condition response (MATLAB initial) on @danielsimonjr/mathts-functions."
+      "reason": "#1665: Unrelated homonyms on distinct entry points \u2014 core/src/collections/array.ts is the internal array helper returning all elements except the last on @danielsimonjr/mathts-core/internal, whereas functions/src/control/simulation.ts is the LTI state-space zero-input initial-condition response (MATLAB initial) on @danielsimonjr/mathts-functions."
     },
     {
       "names": ["choose", "clip", "nonzero"],
@@ -983,6 +983,22 @@
       "names": ["idivide"],
       "filesGlob": ["arithmetic/src/ufuncs/division-rounding.ts", "tensor/src/dtype.ts"],
       "reason": "#1605: arithmetic/src/ufuncs/division-rounding.ts exports the polymorphic mathTyped MATLAB idivide (fix/floor/ceil/round over scalars, BigNumber, Fraction, bigint, Arrays, Matrices), whereas tensor/src/dtype.ts defines dtype-typed integer division for Tensor instances."
+    },
+    {
+      "names": ["normalize"],
+      "filesGlob": [
+        "functions/src/typed/polynomial/ideal.ts",
+        "statistics/src/descriptive-measures/group-ops.ts"
+      ],
+      "reason": "#1694: Unrelated homonyms in distinct domains \u2014 functions/src/typed/polynomial/ideal.ts exports an internal multivariate polynomial monic-normalization helper (not publicly exported), whereas statistics/src/descriptive-measures/group-ops.ts exports the public MATLAB-style statistical normalize(x, method) function."
+    },
+    {
+      "names": ["single"],
+      "filesGlob": [
+        "tensor/src/dtype.ts",
+        "statistics/src/spatial-clustering/hierarchical-linkage.ts"
+      ],
+      "reason": "#1689: Unrelated homonyms in distinct packages \u2014 tensor/src/dtype.ts exports the MATLAB float32 dtype constructor alias on @danielsimonjr/mathts-tensor, whereas statistics/src/spatial-clustering/hierarchical-linkage.ts exports the SciPy scipy.cluster.hierarchy.single agglomerative single-linkage clustering function on @danielsimonjr/mathts-statistics and @danielsimonjr/mathts-functions."
     }
   ]
 }

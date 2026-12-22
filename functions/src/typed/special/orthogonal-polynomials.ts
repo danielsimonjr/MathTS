@@ -290,26 +290,43 @@ function assertNumberArray(name: string, arr: unknown[]): number[] {
 
 /** Chebyshev polynomial of the second kind U_n(x). */
 function chebyshevUScalar(n: f64, x: f64): f64 {
-  if (!Number.isFinite(n) || n < 0) return NaN;
-  const ni = Math.round(n);
-  if (ni === 0) return 1;
-  if (ni === 1) return 2 * x;
-  if (ni > 4000000000) {
-    throw new RangeError(`chebyshevU: n = ${ni} exceeds the supported maximum of 4000000000`);
+  if (!Number.isFinite(n) || Number.isNaN(x)) return NaN;
+  if (!Number.isInteger(n)) {
+    if (x === 1) return n + 1;
+    if (x > -1 && x < 1) {
+      return Math.sin((n + 1) * Math.acos(x)) / Math.sqrt(1 - x * x);
+    }
+    if (x > 1) {
+      return Math.sinh((n + 1) * Math.acosh(x)) / Math.sqrt(x * x - 1);
+    }
+    return NaN;
+  }
+  if (n === -1) return 0;
+  if (n < -1) return -chebyshevUScalar(-n - 2, x);
+  if (n === 0) return 1;
+  if (n === 1) return x === 0 ? 0 : 2 * x;
+  if (n > MAX_CHEBYSHEV_ORDER) {
+    throw new RangeError(
+      `chebyshevU: n = ${n} exceeds the supported maximum of ${MAX_CHEBYSHEV_ORDER}`
+    );
+  }
+  if (!Number.isFinite(x)) {
+    if (x === Infinity) return Infinity;
+    return n % 2 === 1 ? -Infinity : Infinity;
   }
   let prev = 1;
   let curr = 2 * x;
-  for (let k = 2; k <= ni; k++) {
+  for (let k = 2; k <= n; k++) {
     let next = 2 * x * curr - prev;
     if (!Number.isFinite(next)) {
       next = 2 * (x * curr - 0.5 * prev);
       if (Number.isNaN(next)) return NaN;
-      if (!Number.isFinite(next)) return x < 0 && ni % 2 === 1 ? -Infinity : Infinity;
+      if (!Number.isFinite(next)) return x < 0 && n % 2 === 1 ? -Infinity : Infinity;
     }
     prev = curr;
     curr = next;
   }
-  return curr;
+  return curr === 0 ? 0 : curr;
 }
 
 /** Generalized Laguerre polynomial L_n^(alpha)(x). */
@@ -398,12 +415,14 @@ export const chebyshevT = mathTyped('chebyshevT', {
 export const chebyshevU = mathTyped('chebyshevU', {
   'number, number': chebyshevUScalar,
   'number, Float64Array': (n: f64, x: Float64Array): Float64Array => {
-    assertPolynomialArrayWork('chebyshevT', n, x);
+    const effN = Number.isInteger(n) ? (n < -1 ? -n - 2 : n) : 0;
+    assertPolynomialArrayWork('chebyshevT', effN, x);
     return f64Unary(x, (v) => chebyshevUScalar(n, v));
   },
   'number, Array': (n: f64, x: unknown[]): number[] => {
     const nums = assertNumberArray('chebyshevU', x);
-    assertPolynomialArrayWork('chebyshevT', n, new Float64Array(nums));
+    const effN = Number.isInteger(n) ? (n < -1 ? -n - 2 : n) : 0;
+    assertPolynomialArrayWork('chebyshevT', effN, new Float64Array(nums));
     return nums.map((v) => chebyshevUScalar(n, v));
   },
   'number, string': (n: f64, x: string): string => chebyshevUSymbolic(n, x),

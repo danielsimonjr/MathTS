@@ -414,6 +414,20 @@ const heavisideHolder: { fn?: ScalarOp } = {};
  * @returns Step value(s) with NumPy broadcasting.
  */
 export const heaviside = mathTyped('heaviside', {
+  number: (x1: f64): f64 => heavisideNumber(x1, 0.5),
+  Fraction: (x1: Fraction): Fraction =>
+    x1.isZero() ? new Fraction(1, 2) : new Fraction(x1.isNegative() ? 0 : 1),
+  BigNumber: (x1: BigNumber): BigNumber => {
+    if (x1.isNaN()) return BigNumber.fromNumber(NaN);
+    if (x1.isZero()) return new BigNumber(0.5);
+    return new BigNumber(x1.isNegative() ? 0 : 1);
+  },
+  'Float64Array | Array | Matrix': (a: unknown): unknown => {
+    if (a instanceof Float64Array) return f64Unary(a, (v) => heavisideNumber(v, 0.5));
+    const raw = isUfuncMatrixLike(a) ? (a.toArray() as unknown[]) : (a as unknown[]);
+    const mapped = deepMapArray(raw, (v) => heaviside(v, 0.5));
+    return isUfuncMatrixLike(a) ? wrapMatrixResult(a, mapped) : mapped;
+  },
   'number, number': (x1: f64, x2: f64): f64 => heavisideNumber(x1, x2),
   'Fraction, Fraction': (x1: Fraction, x2: Fraction): Fraction =>
     x1.isZero() ? x2 : new Fraction(x1.isNegative() ? 0 : 1),
@@ -590,7 +604,85 @@ export const rescale = mathTyped('rescale', {
     domain: unknown[],
     range: unknown[]
   ): unknown => rescaleCollection(a, parseBounds(domain, 'domain'), parseBounds(range, 'range')),
+  'Float64Array | Array | Matrix, Object': (a: unknown, opts: Record<string, unknown>): unknown =>
+    rescaleMatlabBounds(a, 0, 1, opts),
+  'Float64Array | Array | Matrix, number, number': (a: unknown, lower: f64, upper: f64): unknown =>
+    rescaleMatlabBounds(a, lower, upper),
+  'Float64Array | Array | Matrix, number, number, Object': (
+    a: unknown,
+    lower: f64,
+    upper: f64,
+    opts: Record<string, unknown>
+  ): unknown => rescaleMatlabBounds(a, lower, upper, opts),
 });
+
+function rescaleMatlabBounds(
+  input: unknown,
+  lower: f64,
+  upper: f64,
+  opts?: Record<string, unknown>
+): unknown {
+  if (Number.isNaN(lower) || Number.isNaN(upper)) {
+    throw new TypeError('rescale: lower and upper bounds must be numbers');
+  }
+  if (lower > upper) {
+    throw new RangeError('rescale: lower bound must be <= upper bound');
+  }
+  const optMin = opts?.inputMin;
+  const optMax = opts?.inputMax;
+  if (optMin !== undefined && typeof optMin !== 'number') {
+    throw new TypeError('rescale: inputMin must be a number');
+  }
+  if (optMax !== undefined && typeof optMax !== 'number') {
+    throw new TypeError('rescale: inputMax must be a number');
+  }
+  let dataMin = Infinity;
+  let dataMax = -Infinity;
+  const raw =
+    input instanceof Float64Array
+      ? input
+      : isUfuncMatrixLike(input)
+        ? (input.toArray() as unknown[])
+        : (input as unknown[]);
+  const scan = (v: unknown): void => {
+    if (v instanceof Float64Array) {
+      for (let i = 0; i < v.length; i++) {
+        const val = v[i];
+        if (!Number.isNaN(val)) {
+          if (val < dataMin) dataMin = val;
+          if (val > dataMax) dataMax = val;
+        }
+      }
+    } else if (Array.isArray(v)) {
+      for (let i = 0; i < v.length; i++) scan(v[i]);
+    } else if (typeof v === 'number') {
+      if (!Number.isNaN(v)) {
+        if (v < dataMin) dataMin = v;
+        if (v > dataMax) dataMax = v;
+      }
+    } else {
+      throw new TypeError('rescale: expected numeric elements');
+    }
+  };
+  scan(raw);
+  const inMin = optMin ?? dataMin;
+  const inMax = optMax ?? dataMax;
+  if (inMin > inMax) {
+    throw new RangeError('rescale: inputMin must be <= inputMax');
+  }
+  const scaleOne = (v: f64): f64 => {
+    if (Number.isNaN(v)) return NaN;
+    const clamped = v < inMin ? inMin : v > inMax ? inMax : v;
+    if (inMin === inMax) return lower;
+    return lower + ((clamped - inMin) / (inMax - inMin)) * (upper - lower);
+  };
+  if (input instanceof Float64Array) return f64Unary(input, scaleOne);
+  const mapped = deepMapArray(raw as unknown[], (v) => {
+    if (typeof v !== 'number') throw new TypeError('rescale: expected numeric elements');
+    return scaleOne(v);
+  });
+  return isUfuncMatrixLike(input) ? wrapMatrixResult(input, mapped) : mapped;
+}
 
 // =============================================================================
 // ratios (Mathematica Ratios[list, k = 1])

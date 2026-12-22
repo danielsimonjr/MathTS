@@ -6,6 +6,8 @@ import { anova } from '../tests-of-significance/anova.js';
 import { andersonDarlingTest } from '../tests-of-significance/normality.js';
 import { leveneTest } from '../tests-of-significance/variance-homogeneity.js';
 import { jarqueBera, kruskalWallis } from '../statistical-inference/hypothesis-tests.js';
+import { _assertAllowedOptionKeys, _assertAlternative } from '../tests-of-significance/shared.js';
+import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 
 /** Bootstrap interval construction method. */
 export type BootstrapIntervalType = 'percentile' | 'basic' | 'BCa';
@@ -140,6 +142,68 @@ export class MonteCarloMethod {
   }
 }
 
+// =============================================================================
+// 3. monteCarloTest (scipy.stats.monte_carlo_test)
+// =============================================================================
+
+const MC_TEST_ALLOWED_KEYS = new Set(['resamples', 'alternative', 'seed']);
+
+/**
+ * Perform a one-sample Monte Carlo hypothesis test (`scipy.stats.monte_carlo_test`).
+ *
+ * Evaluates `statistic(data)`, draws `resamples` null samples of size `data.length` from
+ * `rvs(n, rng)`, and computes the empirical Monte Carlo p-value with the `(count + 1) / (B + 1)`
+ * adjustment matching SciPy.
+ */
+export function _monteCarloRvsTest(
+  dataInput: ArrayLike<number> | VectorMatrix,
+  rvs: (n: number, rng: () => number) => number[],
+  statistic: (sample: number[]) => number,
+  opts?: MonteCarloTestOptions
+): MonteCarloTestResult {
+  _assertAllowedOptionKeys('monteCarloTest', opts, MC_TEST_ALLOWED_KEYS);
+  const alternative = _assertAlternative('monteCarloTest', opts?.alternative);
+  if (typeof rvs !== 'function') {
+    throw new TypeError('monteCarloTest: rvs must be a sampling function (n, rng) => number[]');
+  }
+  if (typeof statistic !== 'function') {
+    throw new TypeError('monteCarloTest: statistic must be a function');
+  }
+  const B = opts?.resamples ?? 9999;
+  if (typeof B !== 'number' || !Number.isInteger(B) || B < 1) {
+    throw new RangeError('monteCarloTest: resamples must be a positive integer');
+  }
+  const rng = opts?.seed !== undefined ? mulberry32(opts.seed >>> 0) : Math.random;
+
+  const data = numberVector('monteCarloTest', dataInput);
+  const n = data.length;
+  if (n < 1) throw new RangeError('monteCarloTest: data must be non-empty');
+  if (data.some(Number.isNaN)) {
+    return { statistic: NaN, pValue: NaN, nullDistribution: new Float64Array(B).fill(NaN) };
+  }
+
+  const obs = statistic(data);
+  const nullDist = new Float64Array(B);
+  const tol = 1e-12 * Math.max(1, Math.abs(obs));
+  let countGe = 1;
+  let countLe = 1;
+
+  for (let b = 0; b < B; b++) {
+    const sample = rvs(n, rng);
+    const val = statistic(sample);
+    nullDist[b] = val;
+    if (val >= obs - tol) countGe++;
+    if (val <= obs + tol) countLe++;
+  }
+
+  let pValue: number;
+  if (alternative === 'greater') pValue = countGe / (B + 1);
+  else if (alternative === 'less') pValue = countLe / (B + 1);
+  else pValue = Math.min(1, (2 * Math.min(countGe, countLe)) / (B + 1));
+
+  return { statistic: obs, pValue, nullDistribution: nullDist };
+}
+
 /** Result returned by {@link monteCarloTest}. */
 export interface MonteCarloTestResult {
   /** Observed test statistic on the sample. */
@@ -152,8 +216,12 @@ export interface MonteCarloTestResult {
 
 /** Options for {@link monteCarloTest}. */
 export interface MonteCarloTestOptions {
+  /** Number of Monte Carlo null draws (default `9999`, matching SciPy; used by the `rvs` overload). */
+  resamples?: number;
   /** Alternative hypothesis: `'two-sided'` (default), `'greater'`, or `'less'`. */
   alternative?: 'two-sided' | 'greater' | 'less';
+  /** Deterministic PRNG seed (used by the `rvs` overload when no `MonteCarloMethod` is passed). */
+  seed?: number;
 }
 
 /**
@@ -172,7 +240,30 @@ export function monteCarloTest(
   distOrMethod: Distribution | MonteCarloMethod,
   methodOrOpts?: MonteCarloMethod | MonteCarloTestOptions,
   maybeOpts?: MonteCarloTestOptions
+): MonteCarloTestResult;
+export function monteCarloTest(
+  sample: ArrayLike<f64> | VectorMatrix,
+  rvs: (n: number, rng: () => number) => number[],
+  statistic: (sample: number[]) => number,
+  opts?: MonteCarloTestOptions
+): MonteCarloTestResult;
+export function monteCarloTest(
+  sample: ArrayLike<f64> | VectorMatrix,
+  statistic: ((x: f64[]) => f64) | ((n: number, rng: () => number) => number[]),
+  distOrMethod: Distribution | MonteCarloMethod | ((sample: number[]) => number),
+  methodOrOpts?: MonteCarloMethod | MonteCarloTestOptions,
+  maybeOpts?: MonteCarloTestOptions
 ): MonteCarloTestResult {
+  if (typeof statistic === 'function' && typeof distOrMethod === 'function') {
+    return _monteCarloRvsTest(
+      sample as Parameters<typeof _monteCarloRvsTest>[0],
+      statistic as (n: number, rng: () => number) => number[],
+      distOrMethod as (sample: number[]) => number,
+      methodOrOpts as MonteCarloTestOptions | undefined
+    );
+  }
+  const statFn = statistic as (x: f64[]) => f64;
+  const distOrMeth = distOrMethod as Distribution | MonteCarloMethod;
   if (
     sample === null ||
     sample === undefined ||
@@ -180,8 +271,9 @@ export function monteCarloTest(
   ) {
     throw new TypeError('monteCarloTest: sample must be an array or typed array');
   }
-  if (sample.length === 0) throw new RangeError('monteCarloTest: sample must be non-empty');
-  if (typeof statistic !== 'function') {
+  if ((sample as ArrayLike<f64>).length === 0)
+    throw new RangeError('monteCarloTest: sample must be non-empty');
+  if (typeof statFn !== 'function') {
     throw new TypeError('monteCarloTest: statistic must be a function');
   }
 
@@ -189,8 +281,8 @@ export function monteCarloTest(
   let rvs: (n: number, rng: () => number) => Float64Array;
   let opts: MonteCarloTestOptions;
 
-  if (distOrMethod instanceof MonteCarloMethod) {
-    method = distOrMethod;
+  if (distOrMeth instanceof MonteCarloMethod) {
+    method = distOrMeth;
     if (!method.rvs) {
       throw new TypeError(
         'monteCarloTest: MonteCarloMethod must specify rvs when no Distribution is provided'
@@ -199,7 +291,7 @@ export function monteCarloTest(
     rvs = method.rvs;
     opts = (methodOrOpts as MonteCarloTestOptions | undefined) ?? {};
   } else {
-    const dist = distOrMethod;
+    const dist = distOrMeth;
     method = methodOrOpts instanceof MonteCarloMethod ? methodOrOpts : new MonteCarloMethod();
     opts = (methodOrOpts instanceof MonteCarloMethod ? maybeOpts : methodOrOpts) ?? {};
     rvs =
@@ -216,18 +308,19 @@ export function monteCarloTest(
     throw new TypeError(`monteCarloTest: unknown alternative "${String(alternative)}"`);
   }
 
-  const data = Array.from(sample);
+  const data = Array.from(sample as ArrayLike<f64>);
   const n = data.length;
-  const observed = statistic(data);
-  const B = method.nResamples;
-  const rng = method.seed !== undefined ? mulberry32(method.seed >>> 0) : Math.random;
+  const observed = statFn(data);
+  const B = opts.resamples ?? method.nResamples;
+  const effSeed = opts.seed ?? method.seed;
+  const rng = effSeed !== undefined ? mulberry32(effSeed >>> 0) : Math.random;
   const nullDist = new Float64Array(B);
 
   let greaterCount = 0;
   let lessCount = 0;
   for (let b = 0; b < B; b++) {
     const draw = rvs(n, rng);
-    const stat = statistic(Array.from(draw));
+    const stat = statFn(Array.from(draw));
     nullDist[b] = stat;
     if (stat >= observed - 1e-12) greaterCount++;
     if (stat <= observed + 1e-12) lessCount++;

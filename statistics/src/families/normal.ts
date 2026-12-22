@@ -50,6 +50,18 @@ export function normalDist(mu: f64 = 0, sigma: f64 = 1): Distribution {
   const logSigma = Math.log(sigma);
   const invSigma = 1 / sigma;
   const variance = sigma * sigma;
+  const drawBatch = (count: number, rng: () => number): Float64Array => {
+    const out = new Float64Array(count);
+    for (let i = 0; i < count; i++) {
+      // Keep the historical left-associative `mu + sigma * sqrt * cos`.
+      const u1 = rng();
+      const u2 = rng();
+      out[i] =
+        mu +
+        sigma * Math.sqrt(-2 * Math.log(u1 < 1e-300 ? 1e-300 : u1)) * Math.cos(2 * Math.PI * u2);
+    }
+    return out;
+  };
 
   return buildDistribution({
     kind: 'continuous',
@@ -122,20 +134,8 @@ export function normalDist(mu: f64 = 0, sigma: f64 = 1): Distribution {
       const u2 = Math.random();
       return mu + sigma * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
     },
+    drawBatch,
     sampleN: (n: number, opts?: SampleNOptions) =>
-      _sampleNDispatch('normal', [mu, sigma], n, opts, (count, rng) => {
-        const out = new Float64Array(count);
-        for (let i = 0; i < count; i++) {
-          // Keep the historical left-associative `mu + sigma * sqrt * cos`.
-          const u1 = rng();
-          const u2 = rng();
-          out[i] =
-            mu +
-            sigma *
-              Math.sqrt(-2 * Math.log(u1 < 1e-300 ? 1e-300 : u1)) *
-              Math.cos(2 * Math.PI * u2);
-        }
-        return out;
-      }),
+      _sampleNDispatch('normal', [mu, sigma], n, opts, drawBatch),
   });
 }

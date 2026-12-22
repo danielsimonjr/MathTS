@@ -109,8 +109,25 @@ function mixFork(parentSeed: number, label: string | number): number {
 }
 
 /**
+ * Serializable snapshot of a {@link SeededRng} stream's internal state.
+ *
+ * Plain JSON-safe data that captures the coerced int32 seed (used by `fork`),
+ * the current Mulberry32 state word, and the optional Box–Muller spare normal.
+ */
+export interface SeededRngState {
+  /** Snapshot format version (always `1`). */
+  readonly version: 1;
+  /** Coerced int32 seed that determines {@link SeededRng.fork} outputs. */
+  readonly seed: number;
+  /** Current Mulberry32 internal int32 state word. */
+  readonly state: number;
+  /** Cached Box–Muller spare normal, or `null` when empty. */
+  readonly spare: number | null;
+}
+
+/**
  * Instance-scoped Mulberry32 stream with optional string seeds, Box–Muller normals,
- * integer draws, and splittable child streams.
+ * integer draws, splittable child streams, and exact state serialization/restoration.
  */
 export interface SeededRng {
   /** Next U[0, 1) from this stream. Does not touch the normal spare. */
@@ -131,13 +148,96 @@ export interface SeededRng {
    * Does not advance this stream and does not read this stream's normal spare.
    */
   fork(label: string | number): SeededRng;
+  /**
+   * Capture a plain JSON-serializable snapshot of this stream's current state.
+   * Does not advance the stream or modify the Box–Muller spare.
+   */
+  getState(): SeededRngState;
+  /**
+   * Alias for {@link getState}: returns a plain JSON-serializable snapshot of this stream.
+   */
+  serialize(): SeededRngState;
+  /**
+   * Restore this stream's evolving state word and Box–Muller spare from a snapshot
+   * previously produced by {@link getState} or {@link serialize}.
+   *
+   * @throws TypeError when `state` is not a plain object or has invalid field types.
+   * @throws RangeError when `state` has an unsupported version, out-of-range int32 fields,
+   *   non-finite spare, or a `seed` that differs from this frozen stream's `seed`.
+   */
+  restore(state: SeededRngState): void;
   /** Int32 seed actually used. Not the evolving PRNG state. */
   readonly seed: number;
 }
 
-function makeSeededRng(seedInt: number): SeededRng {
-  const uniform = mulberry32(seedInt);
-  let spare: number | null = null;
+function isPlainStateRecord(value: unknown): value is Record<string, unknown> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return false;
+  }
+  const proto: unknown = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
+function validateSeededRngState(raw: unknown, prefix: string): SeededRngState {
+  if (!isPlainStateRecord(raw)) {
+    throw new TypeError(`${prefix}: state must be a plain object`);
+  }
+  const { version, seed, state, spare } = raw;
+  if (typeof version !== 'number') {
+    throw new TypeError(`${prefix}: state.version must be 1`);
+  }
+  if (version !== 1) {
+    throw new RangeError(`${prefix}: unsupported state.version ${version}`);
+  }
+  if (typeof seed !== 'number') {
+    throw new TypeError(`${prefix}: state.seed must be an int32 integer`);
+  }
+  if (!Number.isInteger(seed) || (seed | 0) !== seed) {
+    throw new RangeError(`${prefix}: state.seed must be an int32 integer, got ${seed}`);
+  }
+  if (typeof state !== 'number') {
+    throw new TypeError(`${prefix}: state.state must be an int32 integer`);
+  }
+  if (!Number.isInteger(state) || (state | 0) !== state) {
+    throw new RangeError(`${prefix}: state.state must be an int32 integer, got ${state}`);
+  }
+  if (spare !== null) {
+    if (typeof spare !== 'number') {
+      throw new TypeError(`${prefix}: state.spare must be null or a finite number`);
+    }
+    if (!Number.isFinite(spare)) {
+      throw new RangeError(`${prefix}: state.spare must be finite, got ${spare}`);
+    }
+  }
+  return {
+    version: 1,
+    seed: seed | 0,
+    state: state | 0,
+    spare: spare === null ? null : spare,
+  };
+}
+
+function makeSeededRng(
+  seedInt: number,
+  initialState: number = seedInt,
+  initialSpare: number | null = null
+): SeededRng {
+  let s = initialState | 0;
+  let spare: number | null = initialSpare;
+  const uniform = (): number => {
+    s = (s + 0x6d2b79f5) | 0;
+    let z = s;
+    z = Math.imul(z ^ (z >>> 15), z | 1);
+    z ^= z + Math.imul(z ^ (z >>> 7), z | 61);
+    z = (z ^ (z >>> 14)) >>> 0;
+    return z / 0x100000000;
+  };
+  const snapshot = (): SeededRngState => ({
+    version: 1,
+    seed: seedInt,
+    state: s,
+    spare,
+  });
   const rng: SeededRng = {
     seed: seedInt,
     next: () => uniform(),
@@ -159,6 +259,18 @@ function makeSeededRng(seedInt: number): SeededRng {
     },
     fork(label: string | number): SeededRng {
       return makeSeededRng(mixFork(seedInt, label));
+    },
+    getState: snapshot,
+    serialize: snapshot,
+    restore(rawState: SeededRngState): void {
+      const valid = validateSeededRngState(rawState, 'SeededRng.restore');
+      if (valid.seed !== seedInt) {
+        throw new RangeError(
+          `SeededRng.restore: state.seed (${valid.seed}) does not match stream seed (${seedInt})`
+        );
+      }
+      s = valid.state;
+      spare = valid.spare;
     },
   };
   return Object.freeze(rng);
@@ -184,4 +296,34 @@ function makeSeededRng(seedInt: number): SeededRng {
  */
 export function createSeededRng(seed: number | string): SeededRng {
   return makeSeededRng(coerceSeedInt(seed));
+}
+
+/**
+ * Recreate a frozen {@link SeededRng} stream from a snapshot produced by
+ * {@link SeededRng.serialize} or {@link SeededRng.getState}.
+ *
+ * Produces the exact bit-identical sequence of uniforms, integers, normals
+ * (including any cached Box–Muller spare), and `fork` children as the original
+ * stream at the moment the snapshot was taken.
+ *
+ * @param state - Snapshot returned by {@link SeededRng.serialize}.
+ * @returns A frozen {@link SeededRng} restored to `state`.
+ * @throws TypeError when `state` is not a plain object or has invalid field types.
+ * @throws RangeError when `state` has an unsupported version, out-of-range int32 fields,
+ *   or a non-finite spare.
+ *
+ * @example
+ * ```ts
+ * import { createSeededRng, createSeededRngFromState } from '@danielsimonjr/mathts-core';
+ *
+ * const a = createSeededRng(42);
+ * a.next();
+ * const saved = a.serialize();
+ * const b = createSeededRngFromState(saved);
+ * a.next() === b.next(); // true
+ * ```
+ */
+export function createSeededRngFromState(state: SeededRngState): SeededRng {
+  const valid = validateSeededRngState(state, 'createSeededRngFromState');
+  return makeSeededRng(valid.seed, valid.state, valid.spare);
 }

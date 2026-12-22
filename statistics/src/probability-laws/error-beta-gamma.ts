@@ -421,6 +421,18 @@ export const betaincc = mathTyped('betaincc', {
   'number, number, number': betainccScalar,
   'number, number, Float64Array': (a: f64, b: f64, x: Float64Array): Float64Array =>
     f64Unary(x, (v) => betainccScalar(a, b, v)),
+  'Float64Array, Float64Array, Float64Array': (
+    as: Float64Array,
+    bs: Float64Array,
+    xs: Float64Array
+  ): Float64Array => {
+    if (as.length !== bs.length || as.length !== xs.length) {
+      throw new RangeError(`betaincc: length mismatch (${as.length}, ${bs.length}, ${xs.length})`);
+    }
+    const out = new Float64Array(as.length);
+    for (let i = 0; i < as.length; i++) out[i] = betainccScalar(as[i], bs[i], xs[i]);
+    return out;
+  },
 });
 
 /**

@@ -506,7 +506,14 @@ export {
   extrema,
 } from './numeric/stable.js';
 export type { Extrema } from './numeric/stable.js';
-export { mulberry32, boxMuller, createSeededRng, type SeededRng } from './numeric/rng.js';
+export {
+  mulberry32,
+  boxMuller,
+  createSeededRng,
+  createSeededRngFromState,
+  type SeededRng,
+  type SeededRngState,
+} from './numeric/rng.js';
 export { rowMajorStrides } from './numeric/strides.js';
 
 // Deterministic mode (process-wide switch for reproducible implicit routing)

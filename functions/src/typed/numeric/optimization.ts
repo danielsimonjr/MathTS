@@ -1,14 +1,25 @@
-import { createSeededRng, isDeterministic, mathTyped } from '@danielsimonjr/mathts-core';
-import { NumericError } from '@danielsimonjr/mathts-core/internal';
+import {
+  createSeededRng,
+  isDeterministic,
+  mathTyped,
+  type UnitInstance,
+} from '@danielsimonjr/mathts-core';
+import { DimensionError, NumericError } from '@danielsimonjr/mathts-core/internal';
 import { computePool } from '@danielsimonjr/mathts-parallel';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import {
+  createUnitVectorCallbackAdapter,
+  isUnitValue,
+  packUnitVectorResult,
+  type NumericOrUnit,
   type ScientificVector,
   type VectorMatrix,
+  unitToFiniteNumber,
   vectorCoordinates,
+  wrapUnitVector,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
   matrixResult,
@@ -17,10 +28,11 @@ import {
   type OutputMatrix,
 } from '../../shared/vector-transform.js';
 import {
+  extractOptimizerPoint,
   optimizerBounds,
-  optimizerPoint,
   type OptimizerBounds,
   type OptimizerPoint,
+  type UnitOptimizerPoint,
 } from '../../numeric/optimizers/inputs.js';
 import { nelderMead } from '../../numeric/optimizers/local-optimizers.js';
 import { minimizeResult, type MinimizeMethod } from '../../numeric/optimize/minimize-dispatch.js';
@@ -44,8 +56,8 @@ export interface MinimizeOptions {
   tol?: f64;
   /** Maximum iterations (default 1000) */
   maxIter?: i32;
-  /** Initial simplex step size (default 0.1) */
-  step?: f64;
+  /** Initial simplex step size (default 0.1; accepts a compatible Unit when all coordinates share one dimension) */
+  step?: f64 | UnitInstance;
   /**
    * Optimization method (`'Nelder-Mead'`, `'Powell'`, `'CG'`, `'BFGS'`, `'Newton-CG'`,
    * `'L-BFGS-B'`, `'TNC'`, `'COBYLA'`, `'SLSQP'`, `'trust-ncg'`, `'dogleg'`,
@@ -85,6 +97,12 @@ const MINIMIZE_ALLOWED = new Set([
 
 type Objective = (x: number[]) => number;
 
+/** Objective callback accepted by {@link minimize} and {@link maximize}. */
+type UnitObjective =
+  | ((x: number[]) => NumericOrUnit)
+  | ((x: UnitInstance[]) => NumericOrUnit)
+  | ((x: NumericOrUnit[]) => NumericOrUnit);
+
 /** Dispatch a callback optimizer and restore its coordinate result to matrix storage. */
 function optimizerWithMatrixResult<Input, Options>(
   name: string,
@@ -105,6 +123,28 @@ function optimizerWithMatrixResult<Input, Options>(
   ) => T extends VectorMatrix ? OutputMatrix : number[];
 }
 
+function resolveMinimizeStep(
+  name: string,
+  stepOpt: f64 | UnitInstance | undefined,
+  xUnits: readonly (UnitInstance | null)[]
+): f64 {
+  if (!isUnitValue(stepOpt)) return stepOpt ?? 0.1;
+  if (xUnits.length === 0 || xUnits.some((u) => u === null)) {
+    throw new DimensionError(
+      `${name}: step has a Unit (${stepOpt.formatUnits()}) but x0 contains plain numbers`
+    );
+  }
+  const firstUnit = xUnits[0]!;
+  for (let i = 1; i < xUnits.length; i++) {
+    if (!firstUnit.equalBase(xUnits[i]!)) {
+      throw new DimensionError(
+        `${name}: scalar Unit step cannot apply to coordinates with different dimensions`
+      );
+    }
+  }
+  return unitToFiniteNumber(name, stepOpt, firstUnit, 'step');
+}
+
 function usesDispatch(opts: MinimizeOptions | undefined): boolean {
   if (!opts) return false;
   return (
@@ -118,15 +158,24 @@ function usesDispatch(opts: MinimizeOptions | undefined): boolean {
   );
 }
 
-function minimizeCore(
-  f: (x: number[]) => f64,
-  x0: OptimizerPoint,
-  opts?: MinimizeOptions
-): OptimizeResult {
-  assertKnownOptions('minimize', opts, MINIMIZE_ALLOWED);
-  const start = optimizerPoint('minimize', x0);
+function minimizeCoreWithUnits(
+  name: string,
+  f: (x: never) => unknown,
+  x0Input: UnitOptimizerPoint,
+  opts: MinimizeOptions | undefined,
+  negate: boolean
+): {
+  res: OptimizeResult;
+  xUnits: (UnitInstance | null)[];
+  hasUnits: boolean;
+} {
+  assertKnownOptions(name, opts, MINIMIZE_ALLOWED);
+  const { values: start, units: xUnits, hasUnits } = extractOptimizerPoint(name, x0Input);
+  const step = resolveMinimizeStep(name, opts?.step, xUnits);
+  const adapter = createUnitVectorCallbackAdapter(name, f, xUnits, 'objective');
+  const objective = negate ? (x: number[]) => -adapter.call(x) : adapter.call;
   if (usesDispatch(opts)) {
-    return minimizeResult(f, start, {
+    const res = minimizeResult(objective, start, {
       ...(opts?.method !== undefined ? { method: opts.method } : {}),
       ...(opts?.bounds !== undefined ? { bounds: opts.bounds } : {}),
       ...(opts?.constraints !== undefined ? { constraints: opts.constraints } : {}),
@@ -136,14 +185,14 @@ function minimizeCore(
       ...(opts?.hessp !== undefined ? { hessp: opts.hessp } : {}),
       ...(opts?.tol !== undefined ? { tol: opts.tol } : {}),
       ...(opts?.maxIter !== undefined ? { maxIter: opts.maxIter } : {}),
-      ...(opts?.step !== undefined ? { step: opts.step } : {}),
+      step,
     });
+    return { res, xUnits, hasUnits };
   }
   const tol = opts?.tol ?? 1e-8;
   const maxIter = opts?.maxIter ?? 1000;
-  const step = opts?.step ?? 0.1;
-  return new OptimizeResult(
-    nelderMead(f, start, {
+  const res = new OptimizeResult(
+    nelderMead(objective, start, {
       tol,
       maxIter,
       step,
@@ -151,6 +200,7 @@ function minimizeCore(
       tolRule: 'absolute',
     })
   );
+  return { res, xUnits, hasUnits };
 }
 
 function minimizeArray(
@@ -158,37 +208,34 @@ function minimizeArray(
   x0: OptimizerPoint,
   opts?: MinimizeOptions
 ): number[] {
-  return minimizeCore(f, x0, opts).x;
-}
-
-interface MinimizeFn {
-  <T extends OptimizerPoint>(
-    objective: Objective,
-    input: T,
-    opts?: MinimizeOptions & { fullOutput?: false }
-  ): T extends VectorMatrix ? OutputMatrix : number[];
-  (
-    objective: Objective,
-    input: OptimizerPoint,
-    opts: MinimizeOptions & { fullOutput: true }
-  ): OptimizeResult;
+  return minimizeCoreWithUnits('minimize', f as (x: never) => unknown, x0, opts, false).res.x;
 }
 
 function runMinimize(
-  objective: Objective,
-  input: OptimizerPoint,
+  objective: (x: never) => unknown,
+  input: UnitOptimizerPoint,
   opts?: MinimizeOptions
-): number[] | OutputMatrix | OptimizeResult {
-  const res = minimizeCore(objective, input, opts);
+): NumericOrUnit[] | OutputMatrix | OptimizeResult {
+  const { res, xUnits, hasUnits } = minimizeCoreWithUnits(
+    'minimize',
+    objective,
+    input,
+    opts,
+    false
+  );
   if (opts?.fullOutput) return res;
+  if (hasUnits) {
+    const wrapped = wrapUnitVector(res.x, xUnits);
+    return matrixVector(input) ? packUnitVectorResult(input, wrapped) : wrapped;
+  }
   return matrixVector(input) ? vectorResult(input, res.x) : res.x;
 }
 
 function runMaximize(
-  objective: Objective,
-  input: OptimizerPoint,
+  objective: (x: never) => unknown,
+  input: UnitOptimizerPoint,
   opts?: MinimizeOptions
-): number[] | OutputMatrix | OptimizeResult {
+): NumericOrUnit[] | OutputMatrix | OptimizeResult {
   assertKnownOptions('maximize', opts, MINIMIZE_ALLOWED);
   const userHess = opts?.hess;
   const negHess =
@@ -206,7 +253,13 @@ function runMaximize(
           : {}),
       }
     : undefined;
-  const res = minimizeCore((x) => -objective(x), input, negOpts);
+  const { res, xUnits, hasUnits } = minimizeCoreWithUnits(
+    'maximize',
+    objective,
+    input,
+    negOpts,
+    true
+  );
   if (opts?.fullOutput) {
     return new OptimizeResult({
       x: res.x,
@@ -222,14 +275,44 @@ function runMaximize(
       method: res.method,
     });
   }
+  if (hasUnits) {
+    const wrapped = wrapUnitVector(res.x, xUnits);
+    return matrixVector(input) ? packUnitVectorResult(input, wrapped) : wrapped;
+  }
   return matrixVector(input) ? vectorResult(input, res.x) : res.x;
+}
+
+interface MinimizeLike {
+  (
+    f: (x: number[]) => number,
+    x0: readonly number[],
+    opts?: MinimizeOptions & { fullOutput?: false }
+  ): number[];
+  (f: Objective, x0: OptimizerPoint, opts: MinimizeOptions & { fullOutput: true }): OptimizeResult;
+  (
+    f: UnitObjective,
+    x0: VectorMatrix,
+    opts?: MinimizeOptions & { fullOutput?: false }
+  ): OutputMatrix;
+  (
+    f: UnitObjective,
+    x0:
+      readonly UnitInstance[] | readonly NumericOrUnit[] | ReadonlyArray<readonly NumericOrUnit[]>,
+    opts?: MinimizeOptions & { fullOutput?: false }
+  ): NumericOrUnit[];
+  (
+    f: UnitObjective,
+    x0: UnitOptimizerPoint,
+    opts?: MinimizeOptions & { fullOutput?: false }
+  ): NumericOrUnit[] | OutputMatrix;
 }
 
 /**
  * Minimize a scalar function using Nelder-Mead (default) or any SciPy method
  * (`method: 'BFGS' | 'L-BFGS-B' | 'Powell' | 'CG' | 'Newton-CG' | 'TNC' | 'COBYLA' | 'SLSQP' | 'trust-ncg' | 'dogleg' | 'trust-exact' | 'trust-constr'`).
  *
- * Returns coordinates (preserving matrix storage) by default; pass `{ fullOutput: true }`
+ * Accepts plain numbers or physical Units (homogeneous or heterogeneous per coordinate).
+ * Returns coordinates (preserving matrix storage and Units) by default; pass `{ fullOutput: true }`
  * for a standardized {@link OptimizeResult}, or call {@link minimizeResult} directly.
  *
  * @param f - Objective function (n-dimensional input)
@@ -243,10 +326,11 @@ function runMaximize(
 export const minimize = /* @__PURE__ */ mathTyped('minimize', {
   'function, any': runMinimize,
   'function, any, any': runMinimize,
-}) as MinimizeFn;
+}) as MinimizeLike;
 
 /**
- * Maximize a function (negates the objective and delegates to {@link minimize}).
+ * Maximize a function (negates the objective and delegates to the same optimizer dispatch).
+ * Accepts plain numbers or physical Units.
  *
  * @param f - Objective function
  * @param x0 - Initial coordinates as an array or matrix vector
@@ -256,7 +340,7 @@ export const minimize = /* @__PURE__ */ mathTyped('minimize', {
 export const maximize = /* @__PURE__ */ mathTyped('maximize', {
   'function, any': runMaximize,
   'function, any, any': runMaximize,
-}) as MinimizeFn;
+}) as MinimizeLike;
 
 function globalMinimizeArray(
   f: (x: number[]) => f64,
@@ -310,6 +394,8 @@ export const globalMinimize = /* @__PURE__ */ optimizerWithMatrixResult(
  * Options for {@link parallelGlobalMinimize}.
  */
 export interface ParallelGlobalMinimizeOptions extends MinimizeOptions {
+  /** Initial simplex step size (default 0.1). */
+  step?: f64;
   /** Number of independent multi-start Nelder-Mead restarts (default 20). */
   nHops?: i32;
   /**

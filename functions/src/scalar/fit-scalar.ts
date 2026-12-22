@@ -24,6 +24,20 @@ import {
 } from '../numeric/optimizers/local-optimizers.js';
 import { compileScalarGradient } from './scalar-compile.js';
 import { lstsq, qr } from '@danielsimonjr/mathts-matrix';
+import {
+  assertMarginTargets,
+  evalResolvedLossDerivUnweighted,
+  evalResolvedLossUnweighted,
+  HUBER_DELTA,
+  resolveBuiltInLoss,
+  type ElementwiseScalarLossFn,
+  type NamedScalarLoss,
+  type ResolvedBuiltInLoss,
+  type ScalarLossOption,
+  type ScalarLossReduction,
+} from './scalar-losses.js';
+
+export { HUBER_DELTA, type NamedScalarLoss };
 
 /**
  * Residual a frozen row pays inside the fitter when the tree is invalid or
@@ -34,15 +48,9 @@ import { lstsq, qr } from '@danielsimonjr/mathts-matrix';
  */
 export const INVALID_ROW_PENALTY = 1e8;
 
-/** Named residual losses shared by {@link fitScalarParameters} and {@link searchScalars}. */
-export type NamedScalarLoss = 'l2' | 'l1' | 'huber';
-
-/** Default Huber threshold `d` used by both the fitter and the search ranker. */
-export const HUBER_DELTA = 1;
-
 /**
- * One row of a named residual loss. `l1` and `huber` live here so the search
- * ranker and the fitter cannot drift apart. `l2` is `weight * residual²`.
+ * One row of a named loss. Shared by the search ranker and the fitter so
+ * neither can drift apart. `l2` is `weight * residual²`.
  *
  * @internal Used by the search ranker; not the package barrel.
  */
@@ -53,36 +61,40 @@ export function namedScalarLossTerm(
   weight: number,
   huberDelta: number = HUBER_DELTA
 ): number {
-  const a = pred - obs;
   if (loss === 'l2') {
+    const a = pred - obs;
     return weight * a * a;
   }
   if (loss === 'l1') {
-    return weight * Math.abs(a);
+    return weight * Math.abs(pred - obs);
   }
-  const abs = Math.abs(a);
-  // Standard Huber (LossFunctions.jl HuberLoss): a^2/2 inside, d*(|a| - d/2) outside.
-  const rho = abs <= huberDelta ? 0.5 * a * a : huberDelta * (abs - 0.5 * huberDelta);
-  return weight * rho;
+  if (loss === 'huber') {
+    const a = pred - obs;
+    const abs = Math.abs(a);
+    // Standard Huber (LossFunctions.jl HuberLoss): a^2/2 inside, d*(|a| - d/2) outside.
+    const rho = abs <= huberDelta ? 0.5 * a * a : huberDelta * (abs - 0.5 * huberDelta);
+    return weight * rho;
+  }
+  const resolved = resolveBuiltInLoss(loss, huberDelta, 'namedScalarLossTerm');
+  return weight * evalResolvedLossUnweighted(resolved, pred, obs);
 }
 
 /**
- * Hall / ranking loss for a compiled batch. `'l2'` with weights omitted is the
- * search's sum of squares (`pairwiseSum` of `d²` over every row); any invalid
- * row, or a non-finite sum, is `+Infinity`. A zero weight drops that row. Other
- * named losses use {@link namedScalarLossTerm}.
+ * Hall / ranking loss for a compiled batch using a pre-resolved built-in loss
+ * or a custom elementwise loss function.
  *
  * @internal Used by the search ranker; not the package barrel.
  */
-export function rankScalarBatchLoss(
-  loss: NamedScalarLoss,
+export function rankResolvedBatchLoss(
+  resolved: ResolvedBuiltInLoss | null,
+  customLoss: ElementwiseScalarLossFn | null,
   values: Float64Array,
   valid: Uint8Array,
   observed: Float64Array,
   weights?: Float64Array,
-  huberDelta: number = HUBER_DELTA
+  reduction: ScalarLossReduction = 'sum'
 ): number {
-  if (loss === 'l2' && weights === undefined) {
+  if (resolved !== null && resolved.name === 'l2' && weights === undefined && reduction === 'sum') {
     const terms = new Float64Array(observed.length);
     for (let i = 0; i < observed.length; i += 1) {
       if (valid[i] === 0) {
@@ -95,6 +107,7 @@ export function rankScalarBatchLoss(
     return Number.isFinite(total) ? total : Number.POSITIVE_INFINITY;
   }
   const terms: number[] = [];
+  const activeWeights: number[] = [];
   for (let i = 0; i < observed.length; i += 1) {
     const w = weights === undefined ? 1 : weights[i]!;
     if (w === 0) {
@@ -103,13 +116,54 @@ export function rankScalarBatchLoss(
     if (valid[i] === 0) {
       return Number.POSITIVE_INFINITY;
     }
-    terms.push(namedScalarLossTerm(loss, values[i]!, observed[i]!, w, huberDelta));
+    if (customLoss !== null) {
+      const t = customLoss(values[i]!, observed[i]!, w);
+      if (typeof t !== 'number') {
+        throw new TypeError(
+          `rankScalarBatchLoss: custom loss must return a number, got ${typeof t}`
+        );
+      }
+      if (!Number.isFinite(t)) {
+        return Number.POSITIVE_INFINITY;
+      }
+      terms.push(t);
+    } else if (resolved !== null) {
+      terms.push(w * evalResolvedLossUnweighted(resolved, values[i]!, observed[i]!));
+    }
+    if (reduction === 'mean') {
+      activeWeights.push(w);
+    }
   }
   if (terms.length === 0) {
     return Number.POSITIVE_INFINITY;
   }
-  const total = pairwiseSum(terms);
+  const sum = pairwiseSum(terms);
+  const total = reduction === 'mean' ? sum / pairwiseSum(activeWeights) : sum;
   return Number.isFinite(total) ? total : Number.POSITIVE_INFINITY;
+}
+
+/**
+ * Hall / ranking loss for a compiled batch. `'l2'` with weights omitted and
+ * `'sum'` reduction is the search's sum of squares (`pairwiseSum` of `d²` over
+ * every row); any invalid row, or a non-finite sum, is `+Infinity`. A zero
+ * weight drops that row.
+ *
+ * @internal Used by the search ranker; not the package barrel.
+ */
+export function rankScalarBatchLoss(
+  loss: ScalarLossOption,
+  values: Float64Array,
+  valid: Uint8Array,
+  observed: Float64Array,
+  weights?: Float64Array,
+  huberDelta: number = HUBER_DELTA,
+  reduction: ScalarLossReduction = 'sum'
+): number {
+  if (typeof loss === 'function') {
+    return rankResolvedBatchLoss(null, loss, values, valid, observed, weights, reduction);
+  }
+  const resolved = resolveBuiltInLoss(loss, huberDelta, 'rankScalarBatchLoss');
+  return rankResolvedBatchLoss(resolved, null, values, valid, observed, weights, reduction);
 }
 
 function prefix(msg: string): string {
@@ -126,10 +180,17 @@ class EvalBudgetExceeded extends Error {
 export interface FitScalarOptions {
   readonly parameters: readonly string[];
   readonly initial?: ArrayLike<number>;
-  readonly loss?: 'l2' | 'l1' | 'huber' | ((pred: number, obs: number, w: number) => number);
+  /**
+   * Elementwise loss: any named distance or margin loss (string name, parameterized
+   * spec object, or descriptor from {@link huberLoss}, {@link quantileLoss}, etc.),
+   * or a custom function `(pred, obs, weight) => number`. Default `'l2'`.
+   */
+  readonly loss?: ScalarLossOption;
   readonly weights?: Float64Array;
-  /** Huber threshold d for loss 'huber' (finite > 0, default 1). */
+  /** Huber threshold d for loss `'huber'` when not set on a spec object (finite > 0, default 1). */
   readonly huberDelta?: number;
+  /** How row losses are aggregated across positively weighted valid rows (`'sum'` or `'mean'`, default `'sum'`). */
+  readonly lossReduction?: ScalarLossReduction;
   readonly algorithm?: 'lm' | 'bfgs' | 'nelder-mead';
   readonly restarts?: number;
   readonly maxIterations?: number;
@@ -286,28 +347,39 @@ export function fitScalarParameters(
 ): FitScalarResult {
   const paramNames = options.parameters;
   const p = paramNames.length;
-  const lossOpt = options.loss ?? 'l2';
-  const customLoss = typeof lossOpt === 'function' ? lossOpt : null;
-  const lossTag: 'l2' | 'l1' | 'huber' | 'custom' = customLoss
-    ? 'custom'
-    : (lossOpt as 'l2' | 'l1' | 'huber');
-
-  if (lossTag !== 'l2' && lossTag !== 'l1' && lossTag !== 'huber' && lossTag !== 'custom') {
-    throw new RangeError(prefix(`unknown loss '${String(lossOpt)}'`));
-  }
-
   const huberDelta = options.huberDelta ?? HUBER_DELTA;
   if (typeof huberDelta !== 'number' || !Number.isFinite(huberDelta) || huberDelta <= 0) {
     throw new RangeError(prefix('huberDelta must be a finite number > 0'));
   }
 
-  const algorithm = options.algorithm ?? (lossTag === 'l2' ? 'lm' : 'bfgs');
+  const lossReduction = options.lossReduction ?? 'sum';
+  if (lossReduction !== 'sum' && lossReduction !== 'mean') {
+    throw new RangeError(
+      prefix(`lossReduction must be 'sum' or 'mean', got '${String(lossReduction)}'`)
+    );
+  }
+
+  const lossOpt = options.loss ?? 'l2';
+  const customLoss = typeof lossOpt === 'function' ? lossOpt : null;
+  const resolvedLoss =
+    customLoss !== null ? null : resolveBuiltInLoss(lossOpt, huberDelta, 'fitScalarParameters');
+  const isL2 = resolvedLoss !== null && resolvedLoss.name === 'l2';
+  const isL1 = resolvedLoss !== null && resolvedLoss.name === 'l1';
+  const isHuber = resolvedLoss !== null && resolvedLoss.name === 'huber';
+  const isZeroOne = resolvedLoss !== null && resolvedLoss.name === 'zero-one';
+
+  const algorithm = options.algorithm ?? (isL2 ? 'lm' : isZeroOne ? 'nelder-mead' : 'bfgs');
 
   if (algorithm !== 'lm' && algorithm !== 'bfgs' && algorithm !== 'nelder-mead') {
     throw new RangeError(prefix(`unknown algorithm '${String(options.algorithm)}'`));
   }
-  if (lossTag !== 'l2' && algorithm === 'lm') {
+  if (!isL2 && algorithm === 'lm') {
     throw new RangeError(prefix("'lm' is only valid for loss 'l2'"));
+  }
+  if (isZeroOne && algorithm === 'bfgs') {
+    throw new RangeError(
+      prefix("'bfgs' is not valid for non-differentiable loss 'zero-one'; use 'nelder-mead'")
+    );
   }
 
   const restartsRaw = options.restarts ?? 2;
@@ -334,6 +406,9 @@ export function fitScalarParameters(
     throw new RangeError(prefix('observed must be a Float64Array'));
   }
   const n = observed.length;
+  if (resolvedLoss !== null && resolvedLoss.kind === 'margin') {
+    assertMarginTargets(observed, resolvedLoss.name, 'fitScalarParameters');
+  }
   if (options.weights !== undefined && !(options.weights instanceof Float64Array)) {
     throw new RangeError(prefix('weights must be a Float64Array when provided'));
   }
@@ -484,8 +559,11 @@ export function fitScalarParameters(
   }
   const pFree = freeIdx.length;
 
+  const frozenWeightSum =
+    weights === undefined ? m : pairwiseSum(frozenRows.map((row) => weights[row]!));
+
   if (p === 0) {
-    const loss = computeLoss(lossTag, customLoss, freezeBatch, frozenRows, weights, true);
+    const loss = computeLoss(freezeBatch, frozenRows, weights, true);
     return {
       parameters: new Float64Array(0),
       loss,
@@ -497,8 +575,8 @@ export function fitScalarParameters(
   }
 
   if (pFree === 0) {
-    const loss = computeLoss(lossTag, customLoss, freezeBatch, frozenRows, weights, true);
-    const se = lossTag === 'l2' && m >= 1 ? new Float64Array(p) : null;
+    const loss = computeLoss(freezeBatch, frozenRows, weights, true);
+    const se = isL2 && m >= 1 ? new Float64Array(p) : null;
     return {
       parameters: Float64Array.from(xBase),
       loss,
@@ -526,15 +604,14 @@ export function fitScalarParameters(
   }
 
   function computeLoss(
-    tag: 'l2' | 'l1' | 'huber' | 'custom',
-    custom: ((pred: number, obs: number, w: number) => number) | null,
     batch: { values: Float64Array; valid: Uint8Array },
     rows: number[],
     wts: Float64Array | undefined,
     strictFreeze: boolean
   ): number {
-    if (tag === 'l2') {
+    if (isL2) {
       const rVec: number[] = [];
+      const wVec: number[] = [];
       for (const row of rows) {
         if (!rowActive(row, batch)) {
           if (strictFreeze) {
@@ -543,13 +620,18 @@ export function fitScalarParameters(
           return Number.POSITIVE_INFINITY;
         }
         rVec.push(sqrtW(row) * (batch.values[row] - observed[row]));
+        if (lossReduction === 'mean') {
+          wVec.push(wAt(row));
+        }
       }
       if (rVec.length === 0) {
         return Number.POSITIVE_INFINITY;
       }
-      return pairwiseDot(rVec, rVec);
+      const total = pairwiseDot(rVec, rVec);
+      return lossReduction === 'mean' ? total / pairwiseSum(wVec) : total;
     }
     const terms: number[] = [];
+    const wVec: number[] = [];
     for (const row of rows) {
       if (!rowActive(row, batch)) {
         if (strictFreeze) {
@@ -560,20 +642,27 @@ export function fitScalarParameters(
       const pred = batch.values[row];
       const obs = observed[row];
       const w = wts === undefined ? 1 : wts[row];
-      if (tag === 'l1' || tag === 'huber') {
-        terms.push(namedScalarLossTerm(tag, pred, obs, w, huberDelta));
-      } else if (custom) {
-        const t = custom(pred, obs, w);
+      if (resolvedLoss !== null) {
+        terms.push(w * evalResolvedLossUnweighted(resolvedLoss, pred, obs));
+      } else if (customLoss !== null) {
+        const t = customLoss(pred, obs, w);
+        if (typeof t !== 'number') {
+          throw new TypeError(prefix(`custom loss must return a number, got ${typeof t}`));
+        }
         if (!Number.isFinite(t)) {
           throw new RangeError(prefix('custom loss returned a non-finite value'));
         }
         terms.push(t);
       }
+      if (lossReduction === 'mean') {
+        wVec.push(w);
+      }
     }
     if (terms.length === 0) {
       return Number.POSITIVE_INFINITY;
     }
-    return pairwiseSum(terms);
+    const total = pairwiseSum(terms);
+    return lossReduction === 'mean' ? total / pairwiseSum(wVec) : total;
   }
 
   function buildLmResiduals(batch: EvalBatch): number[] {
@@ -634,7 +723,7 @@ export function fitScalarParameters(
   }
 
   let bestX = Float64Array.from(xBase);
-  let bestLoss = computeLoss(lossTag, customLoss, freezeBatch, frozenRows, weights, true);
+  let bestLoss = computeLoss(freezeBatch, frozenRows, weights, true);
   let bestBatch: EvalBatch = freezeBatch;
   let bestConverged = pFree === 0;
 
@@ -699,7 +788,7 @@ export function fitScalarParameters(
       }
     }
     const batchNew = evaluateAt(xNew);
-    const lossNew = computeLoss(lossTag, customLoss, batchNew, frozenRows, weights, false);
+    const lossNew = computeLoss(batchNew, frozenRows, weights, false);
     if (!Number.isFinite(lossNew)) {
       return null;
     }
@@ -721,11 +810,37 @@ export function fitScalarParameters(
       if (col.some((v) => !Number.isFinite(v))) {
         return Number.POSITIVE_INFINITY;
       }
-      return 2 * pairwiseDot(rVec, col);
+      const raw = 2 * pairwiseDot(rVec, col);
+      return lossReduction === 'mean' ? raw / frozenWeightSum : raw;
     });
   }
 
-  function gradRobust(_x: number[], batch: EvalBatch, loss: 'l1' | 'huber'): number[] {
+  function projectRowWeightsToGrad(batch: EvalBatch, ws: readonly number[]): number[] {
+    const mRows = frozenRows.length;
+    const g = new Array<number>(freeIdx.length);
+    for (let fi = 0; fi < freeIdx.length; fi++) {
+      const pi = freeIdx[fi];
+      const terms: number[] = [];
+      for (let j = 0; j < mRows; j++) {
+        const row = frozenRows[j];
+        const dPred = batch.grad[row * p + pi];
+        if (!Number.isFinite(dPred)) {
+          return freeIdx.map(() => Number.POSITIVE_INFINITY);
+        }
+        terms.push(ws[j] * dPred);
+      }
+      const raw = pairwiseSum(terms);
+      g[fi] = lossReduction === 'mean' ? raw / frozenWeightSum : raw;
+    }
+    return g;
+  }
+
+  function gradRobust(
+    _x: number[],
+    batch: EvalBatch,
+    loss: 'l1' | 'huber',
+    delta: number
+  ): number[] {
     const mRows = frozenRows.length;
     const r = new Array<number>(mRows);
     const ws = new Array<number>(mRows);
@@ -744,24 +859,27 @@ export function fitScalarParameters(
     } else {
       for (let j = 0; j < mRows; j++) {
         const row = frozenRows[j];
-        ws[j] = wAt(row) * Math.max(-huberDelta, Math.min(huberDelta, r[j]));
+        ws[j] = wAt(row) * Math.max(-delta, Math.min(delta, r[j]));
       }
     }
-    const g = new Array<number>(freeIdx.length);
-    for (let fi = 0; fi < freeIdx.length; fi++) {
-      const pi = freeIdx[fi];
-      const terms: number[] = [];
-      for (let j = 0; j < mRows; j++) {
-        const row = frozenRows[j];
-        const dPred = batch.grad[row * p + pi];
-        if (!Number.isFinite(dPred)) {
-          return freeIdx.map(() => Number.POSITIVE_INFINITY);
-        }
-        terms.push(ws[j] * dPred);
+    return projectRowWeightsToGrad(batch, ws);
+  }
+
+  function gradResolvedLoss(batch: EvalBatch, loss: ResolvedBuiltInLoss): number[] {
+    const mRows = frozenRows.length;
+    const ws = new Array<number>(mRows);
+    for (let j = 0; j < mRows; j++) {
+      const row = frozenRows[j];
+      if (!rowActive(row, batch)) {
+        return freeIdx.map(() => Number.POSITIVE_INFINITY);
       }
-      g[fi] = pairwiseSum(terms);
+      const dLoss = evalResolvedLossDerivUnweighted(loss, batch.values[row], observed[row]);
+      if (!Number.isFinite(dLoss)) {
+        return freeIdx.map(() => Number.POSITIVE_INFINITY);
+      }
+      ws[j] = wAt(row) * dLoss;
     }
-    return g;
+    return projectRowWeightsToGrad(batch, ws);
   }
 
   function scatterFreeGrad(gFree: number[]): number[] {
@@ -812,7 +930,7 @@ export function fitScalarParameters(
       }
     }
     const batch = evaluateAt(xOut);
-    const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+    const loss = computeLoss(batch, frozenRows, weights, false);
     noteEvaluated(xOut, batch, loss);
     return { x: xOut, loss, batch, converged };
   }
@@ -827,7 +945,7 @@ export function fitScalarParameters(
 
     if (maxIter === 0) {
       const batch = evaluateAt(startX);
-      const loss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+      const loss = computeLoss(batch, frozenRows, weights, false);
       noteEvaluated(startX, batch, loss);
       return { x: startX, loss, batch, converged: false };
     }
@@ -843,23 +961,29 @@ export function fitScalarParameters(
         ]);
       }
       const x0 = Array.from(startX);
+      const huberBfgsScale = isHuber && lossReduction === 'sum' ? 2 : 1;
       const objective = (xv: number[]) => {
         const batch = evaluateAt(xv);
-        const l = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+        const l = computeLoss(batch, frozenRows, weights, false);
         noteEvaluated(xv, batch, l);
         // BFGS sees the previous 2x Huber scale (objective and gradient), so its
         // absolute ||g||inf < 1e-8 test and Armijo search follow the same path as
         // before #1600 for the default delta; the reported loss stays standard.
-        return lossTag === 'huber' ? 2 * l : l;
+        return huberBfgsScale === 2 ? 2 * l : l;
       };
-      const gradFn =
-        lossTag === 'l2'
-          ? (xv: number[]) => scatterFreeGrad(gradL2(xv, evaluateAt(xv)))
-          : lossTag === 'l1'
-            ? (xv: number[]) => scatterFreeGrad(gradRobust(xv, evaluateAt(xv), 'l1'))
-            : lossTag === 'huber'
-              ? (xv: number[]) =>
-                  scatterFreeGrad(gradRobust(xv, evaluateAt(xv), 'huber')).map((g) => 2 * g)
+      const gradFn = isL2
+        ? (xv: number[]) => scatterFreeGrad(gradL2(xv, evaluateAt(xv)))
+        : isL1
+          ? (xv: number[]) => scatterFreeGrad(gradRobust(xv, evaluateAt(xv), 'l1', 0))
+          : isHuber && resolvedLoss !== null
+            ? (xv: number[]) => {
+                const g = scatterFreeGrad(
+                  gradRobust(xv, evaluateAt(xv), 'huber', resolvedLoss.param)
+                );
+                return huberBfgsScale === 2 ? g.map((v) => 2 * v) : g;
+              }
+            : resolvedLoss !== null && resolvedLoss.differentiable
+              ? (xv: number[]) => scatterFreeGrad(gradResolvedLoss(evaluateAt(xv), resolvedLoss))
               : undefined;
 
       const opts: {
@@ -883,7 +1007,7 @@ export function fitScalarParameters(
         const xFull = xFromFreeZ(z);
         const batch = evaluateAt(xFull);
         if (maxEvaluations !== undefined) {
-          const l = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+          const l = computeLoss(batch, frozenRows, weights, false);
           noteEvaluated(xFull, batch, l);
         }
         return buildLmResiduals(batch);
@@ -910,7 +1034,7 @@ export function fitScalarParameters(
     const objective = (z: number[]) => {
       const xFull = xFromFreeZ(z);
       const batch = evaluateAt(xFull);
-      const l = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+      const l = computeLoss(batch, frozenRows, weights, false);
       noteEvaluated(xFull, batch, l);
       return l;
     };
@@ -952,7 +1076,7 @@ export function fitScalarParameters(
 
   if (!Number.isFinite(bestLoss)) {
     const batch = maxEvaluations !== undefined ? bestBatch : evaluateAt(bestX);
-    bestLoss = computeLoss(lossTag, customLoss, batch, frozenRows, weights, false);
+    bestLoss = computeLoss(batch, frozenRows, weights, false);
   }
 
   // Closed-form GLS update (same (JᵀJ)⁻¹ Jᵀr as standard errors), not a
@@ -961,13 +1085,7 @@ export function fitScalarParameters(
   // underflow residuals so a step from the LM point does not land on the
   // exact linear fit; one step from the start covers that case. Skip when
   // the caller asked for zero iterations or the evaluation budget was reached.
-  if (
-    !budgetExhausted &&
-    algorithm === 'lm' &&
-    lossTag === 'l2' &&
-    pFree > 0 &&
-    options.maxIterations !== 0
-  ) {
+  if (!budgetExhausted && algorithm === 'lm' && isL2 && pFree > 0 && options.maxIterations !== 0) {
     try {
       const fromBest = glsStep(bestX, maxEvaluations !== undefined ? bestBatch : undefined);
       // The affine, unconstrained QR solve gives the least-squares
@@ -1000,7 +1118,7 @@ export function fitScalarParameters(
   }
 
   let standardErrors: Float64Array | null = null;
-  if (lossTag === 'l2') {
+  if (isL2) {
     if (pFree === 0 && m >= 1) {
       standardErrors = new Float64Array(p);
     } else if (pFree > 0 && m > pFree) {
@@ -1052,4 +1170,164 @@ export function fitScalarParameters(
     validRows: m,
     standardErrors,
   };
+}
+
+/**
+ * Fits a parameter vector against a full-objective scalar callback (used by
+ * {@link searchScalars} for `lossFunction` and `lossFunctionExpression` refits).
+ *
+ * @internal Used by `scalar-search.ts`; not on the package barrel.
+ */
+export function fitScalarObjective(
+  objective: (params: Float64Array) => number,
+  options: {
+    readonly initial: Float64Array;
+    readonly bounds?: readonly (readonly [number, number])[];
+    readonly algorithm?: 'bfgs' | 'nelder-mead';
+    readonly restarts: number;
+    readonly maxIterations: number;
+    readonly maxEvaluations?: number;
+    readonly rng: SeededRng;
+  }
+): { readonly parameters: Float64Array; readonly loss: number; readonly evaluations: number } {
+  const p = options.initial.length;
+  const maxEvaluations = options.maxEvaluations;
+  let evaluations = 0;
+
+  const evalSafe = (x: Float64Array): number => {
+    if (maxEvaluations !== undefined && evaluations >= maxEvaluations) {
+      throw new EvalBudgetExceeded();
+    }
+    evaluations += 1;
+    const v = objective(x);
+    return Number.isFinite(v) ? v : Number.POSITIVE_INFINITY;
+  };
+
+  if (p === 0) {
+    const empty = new Float64Array(0);
+    return { parameters: empty, loss: evalSafe(empty), evaluations };
+  }
+
+  const boundsLo: number[] = new Array(p);
+  const boundsHi: number[] = new Array(p);
+  const fixed: boolean[] = new Array(p);
+  const freeIdx: number[] = [];
+  const xBase = Float64Array.from(options.initial);
+  for (let i = 0; i < p; i += 1) {
+    if (options.bounds === undefined) {
+      boundsLo[i] = Number.NEGATIVE_INFINITY;
+      boundsHi[i] = Number.POSITIVE_INFINITY;
+      fixed[i] = false;
+    } else {
+      const [lo, hi] = options.bounds[i]!;
+      boundsLo[i] = lo;
+      boundsHi[i] = hi;
+      fixed[i] = isFixedBound(lo, hi);
+    }
+    if (fixed[i]) {
+      xBase[i] = boundsLo[i]!;
+    } else {
+      freeIdx.push(i);
+      if (options.bounds !== undefined) {
+        xBase[i] = nudgeInterior(xBase[i]!, boundsLo[i]!, boundsHi[i]!);
+      }
+    }
+  }
+
+  let bestX = Float64Array.from(xBase);
+  let bestLoss = evalSafe(xBase);
+
+  if (freeIdx.length === 0 || options.maxIterations === 0) {
+    return { parameters: bestX, loss: bestLoss, evaluations };
+  }
+
+  const notePoint = (x: Float64Array, loss: number): void => {
+    if (Number.isFinite(loss) && loss < bestLoss) {
+      bestLoss = loss;
+      bestX = Float64Array.from(x);
+    }
+  };
+
+  const xFromFreeZ = (z: number[]): Float64Array => {
+    const x = Float64Array.from(xBase);
+    for (let fi = 0; fi < freeIdx.length; fi += 1) {
+      const pi = freeIdx[fi]!;
+      x[pi] = zToX(z[fi]!, boundsLo[pi]!, boundsHi[pi]!);
+    }
+    return x;
+  };
+
+  const algo = options.algorithm ?? 'bfgs';
+  const attempts = options.restarts + 1;
+  try {
+    for (let attempt = 0; attempt < attempts; attempt += 1) {
+      if (maxEvaluations !== undefined && attempt > 0 && evaluations >= maxEvaluations) {
+        break;
+      }
+      const start = Float64Array.from(xBase);
+      if (attempt > 0) {
+        for (const pi of freeIdx) {
+          const baseVal = xBase[pi]!;
+          const sign = options.rng.next() < 0.5 ? -1 : 1;
+          const mag = Math.exp((options.rng.next() * 2 - 1) * Math.LN10);
+          const scale = baseVal === 0 ? 1 : Math.abs(baseVal);
+          start[pi] = sign * mag * scale;
+          if (options.bounds !== undefined) {
+            start[pi] = nudgeInterior(start[pi]!, boundsLo[pi]!, boundsHi[pi]!);
+          }
+        }
+      }
+      if (algo === 'bfgs') {
+        const bfgsBounds: [number, number][] = [];
+        for (let i = 0; i < p; i += 1) {
+          bfgsBounds.push([
+            isFiniteBound(boundsLo[i]!) ? boundsLo[i]! : Number.NEGATIVE_INFINITY,
+            isFiniteBound(boundsHi[i]!) ? boundsHi[i]! : Number.POSITIVE_INFINITY,
+          ]);
+        }
+        const res = bfgs(
+          (xv: number[]) => {
+            const arr = Float64Array.from(xv);
+            const l = evalSafe(arr);
+            notePoint(arr, l);
+            return l;
+          },
+          Array.from(start),
+          { maxIter: options.maxIterations, bounds: bfgsBounds }
+        );
+        const xEnd = Float64Array.from(res.x);
+        if (
+          !sameParams(xEnd, bestX) &&
+          (maxEvaluations === undefined || evaluations < maxEvaluations)
+        ) {
+          notePoint(xEnd, evalSafe(xEnd));
+        }
+      } else {
+        const z0 = freeIdx.map((pi) => xToZ(start[pi]!, boundsLo[pi]!, boundsHi[pi]!));
+        const res = nelderMead(
+          (z: number[]) => {
+            const xFull = xFromFreeZ(z);
+            const l = evalSafe(xFull);
+            notePoint(xFull, l);
+            return l;
+          },
+          z0,
+          { maxIter: options.maxIterations, step: 0.5 }
+        );
+        const xEnd = xFromFreeZ(res.x);
+        if (
+          !sameParams(xEnd, bestX) &&
+          (maxEvaluations === undefined || evaluations < maxEvaluations)
+        ) {
+          notePoint(xEnd, evalSafe(xEnd));
+        }
+      }
+    }
+  } catch (err) {
+    if (!(err instanceof EvalBudgetExceeded)) {
+      throw err;
+    }
+  }
+
+  return { parameters: bestX, loss: bestLoss, evaluations };
 }

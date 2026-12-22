@@ -38,12 +38,15 @@ export {
 // public entry, distinct from the legacy explicit-Euler heat-only `solvePDE`).
 export {
   solveParabolicPDE,
+  type NumericSolveParabolicPDEOptions,
   type SolveParabolicPDEOptions,
   type ParabolicPDESolution,
+  type UnitParabolicPDESolution,
   type ParabolicBC,
   type SpaceCoefficient,
   type BoundaryDatum,
   type ParabolicSource,
+  type ParabolicInitial,
 } from '../numeric/ode/solveParabolicPDE.js';
 
 // Semi-explicit index-1 DAE solver (BDF + coupled Newton on the algebraic constraint).

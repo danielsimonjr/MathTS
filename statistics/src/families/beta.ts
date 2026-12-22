@@ -33,6 +33,15 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
     throw prefixedDomainError('betaDist', 'alpha and beta must be positive');
   const ab = alpha + beta_;
   const lnB = _lgamma(alpha) + _lgamma(beta_) - _lgamma(ab);
+  const drawBatch = (count: number, rng: () => number): Float64Array => {
+    const out = new Float64Array(count);
+    for (let i = 0; i < count; i++) {
+      const ga = _gammaRandomRng(alpha, rng);
+      const gb = _gammaRandomRng(beta_, rng);
+      out[i] = ga / (ga + gb);
+    }
+    return out;
+  };
 
   const cdfFn = (x: f64): f64 => {
     if (Number.isNaN(x)) return NaN;
@@ -184,15 +193,8 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
       const gb = _gammaRandom(beta_);
       return ga / (ga + gb);
     },
+    drawBatch,
     sampleN: (n: number, opts?: SampleNOptions) =>
-      _sampleNDispatch('beta', [alpha, beta_], n, opts, (count, rng) => {
-        const out = new Float64Array(count);
-        for (let i = 0; i < count; i++) {
-          const ga = _gammaRandomRng(alpha, rng);
-          const gb = _gammaRandomRng(beta_, rng);
-          out[i] = ga / (ga + gb);
-        }
-        return out;
-      }),
+      _sampleNDispatch('beta', [alpha, beta_], n, opts, drawBatch),
   });
 }

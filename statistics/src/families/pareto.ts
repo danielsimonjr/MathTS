@@ -6,7 +6,12 @@ import { buildDistribution } from './family-core/distribution-builder.js';
 import { log1mexp } from './family-core/tail-math.js';
 
 /**
- * Pareto distribution (shape `b` > 0, scale `xm` > 0) — `scipy.stats.pareto(b, scale=xm)`.
+ * Pareto Type I distribution (shape `b` > 0, scale `xm` > 0, support `[xm, ∞)`) —
+ * `scipy.stats.pareto(b, scale=xm)`.
+ *
+ * Note: NumPy's `Generator.pareto(a)` samples the shifted Pareto Type II (Lomax) form on
+ * `[0, ∞)` (`X_numpy = X_type1 / xm - 1`). Use `defaultRng(seed).pareto(a)` for the NumPy form.
+ *
  * @example paretoDist(3, 2).cdf(4) // 0.875
  */
 export function paretoDist(b: number, xm: number): Distribution {

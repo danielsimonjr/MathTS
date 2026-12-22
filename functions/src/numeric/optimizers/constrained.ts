@@ -16,11 +16,19 @@
  *
  * @packageDocumentation
  */
+import type { UnitInstance } from '@danielsimonjr/mathts-core';
 import {
-  optimizerBounds,
-  optimizerPoint,
-  type OptimizerBounds,
+  createUnitVectorCallbackAdapter,
+  normalizeUnitBounds,
+  wrapUnit,
+  wrapUnitVector,
+  type NumericOrUnit,
+} from '@danielsimonjr/mathts-matrix/internal';
+import {
+  extractOptimizerPoint,
   type OptimizerPoint,
+  type UnitOptimizerBounds,
+  type UnitOptimizerPoint,
 } from './inputs.js';
 import { bfgs } from './bfgs.js';
 import { fmincon } from '../optimize/constrained-solvers.js';
@@ -28,13 +36,13 @@ import type { LagrangeMultipliers } from '../optimize/results.js';
 import { assertKnownOptions } from '../optimize/validation.js';
 
 /** Options for {@link minimizeConstrained}. */
-export interface ConstrainedOptions {
+export interface ConstrainedOptions<X extends NumericOrUnit = number> {
   /** Equality constraints `h(x) = 0`. */
-  eq?: ReadonlyArray<(x: number[]) => number>;
+  eq?: ReadonlyArray<(x: X[]) => NumericOrUnit>;
   /** Inequality constraints `g(x) ≤ 0`. */
-  ineq?: ReadonlyArray<(x: number[]) => number>;
-  /** Box constraints `[lo, hi]` per coordinate. */
-  bounds?: OptimizerBounds;
+  ineq?: ReadonlyArray<(x: X[]) => NumericOrUnit>;
+  /** Box constraints `[lo, hi]` per coordinate (numbers or compatible Units). */
+  bounds?: UnitOptimizerBounds;
   /** Analytic objective gradient `(x) => number[]`. */
   grad?: (x: number[]) => number[];
   /** Analytic objective Hessian `(x) => number[][]`. */
@@ -49,7 +57,7 @@ export interface ConstrainedOptions {
   mu0?: number;
 }
 
-/** Result of {@link minimizeConstrained}. */
+/** Result of {@link minimizeConstrained} for plain numeric problems. */
 export interface ConstrainedResult {
   /** The constrained minimizer estimate. */
   x: number[];
@@ -67,6 +75,24 @@ export interface ConstrainedResult {
    * (no feasible point was found), and `'max-iterations'` when the outer loop ran out before
    * either happened.
    */
+  status: 'optimal' | 'infeasible' | 'max-iterations';
+  /** Optional Lagrange multipliers (populated by `'sqp'` and `'interior-point'` methods). */
+  lagrangeMultipliers?: LagrangeMultipliers;
+}
+
+/** Result of {@link minimizeConstrained} when coordinates or objective carry physical Units. */
+export interface UnitConstrainedResult {
+  /** The constrained minimizer estimate, carrying coordinate Units. */
+  x: NumericOrUnit[];
+  /** Objective value `f(x)`, carrying the objective Unit when returned. */
+  fx: NumericOrUnit;
+  /** Maximum of `|h_i(x)|` and `max(0, g_j(x))` in each constraint's unit at the returned point. */
+  constraintViolation: number;
+  /** Number of outer iterations performed. */
+  outerIterations: number;
+  /** Whether the constraint violation fell below `tol`. */
+  converged: boolean;
+  /** Convergence classification matching {@link ConstrainedResult.status}. */
   status: 'optimal' | 'infeasible' | 'max-iterations';
   /** Optional Lagrange multipliers (populated by `'sqp'` and `'interior-point'` methods). */
   lagrangeMultipliers?: LagrangeMultipliers;
@@ -91,7 +117,9 @@ const INNER_MAX_ITER = 500;
  * Minimize `f` from `x0` subject to the constraints in `opts`.
  *
  * With no equality or inequality constraints this is a single {@link bfgs}
- * call (projected onto `bounds` if given).
+ * call (projected onto `bounds` if given). Accepts plain numbers or physical
+ * Units (homogeneous or heterogeneous per coordinate, with Unit bounds,
+ * objective, and constraints).
  *
  * @example
  * // min x² + y²  s.t.  x + y = 1  →  x ≈ [0.5, 0.5], fx ≈ 0.5
@@ -102,24 +130,106 @@ const INNER_MAX_ITER = 500;
 export function minimizeConstrained(
   f: (x: number[]) => number,
   initial: OptimizerPoint,
-  opts: ConstrainedOptions = {}
-): ConstrainedResult {
+  opts?: ConstrainedOptions<number>
+): ConstrainedResult;
+export function minimizeConstrained(
+  f: (x: UnitInstance[]) => NumericOrUnit,
+  initial: readonly UnitInstance[],
+  opts?: ConstrainedOptions<UnitInstance>
+): UnitConstrainedResult;
+export function minimizeConstrained(
+  f: (x: NumericOrUnit[]) => NumericOrUnit,
+  initial: readonly NumericOrUnit[] | ReadonlyArray<readonly NumericOrUnit[]>,
+  opts?: ConstrainedOptions<NumericOrUnit>
+): UnitConstrainedResult;
+export function minimizeConstrained(
+  f: (x: number[]) => UnitInstance,
+  initial: OptimizerPoint,
+  opts?: ConstrainedOptions<number>
+): UnitConstrainedResult;
+export function minimizeConstrained(
+  f: (x: NumericOrUnit[]) => NumericOrUnit,
+  initial: UnitOptimizerPoint,
+  opts?: ConstrainedOptions<NumericOrUnit>
+): ConstrainedResult | UnitConstrainedResult;
+export function minimizeConstrained(
+  f: (x: never) => unknown,
+  initial: UnitOptimizerPoint,
+  opts: ConstrainedOptions<never> = {}
+): ConstrainedResult | UnitConstrainedResult {
   assertKnownOptions('minimizeConstrained', opts, CONSTRAINED_ALLOWED);
-  const x0 = optimizerPoint('minimizeConstrained', initial);
-  const eq = opts.eq ?? [];
-  const ineq = opts.ineq ?? [];
+  const {
+    values: x0,
+    units: xUnits,
+    hasUnits,
+  } = extractOptimizerPoint('minimizeConstrained', initial);
+  const fAdapter = createUnitVectorCallbackAdapter('minimizeConstrained', f, xUnits, 'objective');
+  const eq = (opts.eq ?? []).map(
+    (h, i) =>
+      createUnitVectorCallbackAdapter(
+        'minimizeConstrained',
+        h as (x: never) => unknown,
+        xUnits,
+        `eq[${i}]`
+      ).call
+  );
+  const ineq = (opts.ineq ?? []).map(
+    (g, j) =>
+      createUnitVectorCallbackAdapter(
+        'minimizeConstrained',
+        g as (x: never) => unknown,
+        xUnits,
+        `ineq[${j}]`
+      ).call
+  );
   const tol = opts.tol ?? 1e-8;
   const maxOuter = opts.maxOuter ?? 50;
   const mu0 = opts.mu0 ?? 10;
-  const bounds = opts.bounds === undefined ? undefined : optimizerBounds(opts.bounds);
+  const bounds =
+    opts.bounds === undefined
+      ? undefined
+      : normalizeUnitBounds('minimizeConstrained', opts.bounds, xUnits);
   const method = opts.method ?? 'augmented-lagrangian';
 
   if (method !== 'augmented-lagrangian' && method !== 'sqp' && method !== 'interior-point') {
     throw new TypeError(`minimizeConstrained: unknown method "${String(method)}"`);
   }
 
+  const packResult = (
+    solX: number[],
+    solFx: number,
+    constraintViolation: number,
+    outerIterations: number,
+    converged: boolean,
+    status: ConstrainedResult['status'],
+    lagrangeMultipliers?: LagrangeMultipliers
+  ): ConstrainedResult | UnitConstrainedResult => {
+    const extra = lagrangeMultipliers ? { lagrangeMultipliers } : {};
+    const yUnit = fAdapter.getYUnit() ?? null;
+    if (!hasUnits && yUnit === null) {
+      return {
+        x: solX,
+        fx: solFx,
+        constraintViolation,
+        outerIterations,
+        converged,
+        status,
+        ...extra,
+      };
+    }
+    return {
+      x: hasUnits ? wrapUnitVector(solX, xUnits) : solX,
+      fx: wrapUnit(solFx, yUnit),
+      constraintViolation,
+      outerIterations,
+      converged,
+      status,
+      ...extra,
+    };
+  };
+
   if (method === 'sqp' || method === 'interior-point') {
-    const res = fmincon(f, x0, {
+    const res = fmincon(fAdapter.call, x0, {
       eq,
       ineq,
       bounds,
@@ -131,15 +241,15 @@ export function minimizeConstrained(
     });
     const viol = res.maxcv ?? 0;
     const conv = res.success && viol <= tol;
-    return {
-      x: res.x,
-      fx: res.fun,
-      constraintViolation: viol,
-      outerIterations: res.nit,
-      converged: conv,
-      status: conv ? 'optimal' : viol > tol ? 'infeasible' : 'max-iterations',
-      ...(res.lagrangeMultipliers ? { lagrangeMultipliers: res.lagrangeMultipliers } : {}),
-    };
+    return packResult(
+      res.x,
+      res.fun,
+      viol,
+      res.nit,
+      conv,
+      conv ? 'optimal' : viol > tol ? 'infeasible' : 'max-iterations',
+      res.lagrangeMultipliers
+    );
   }
 
   const innerOpts = {
@@ -157,15 +267,8 @@ export function minimizeConstrained(
   };
 
   if (eq.length === 0 && ineq.length === 0) {
-    const r = bfgs(f, x0, innerOpts);
-    return {
-      x: r.x,
-      fx: r.fval,
-      constraintViolation: 0,
-      outerIterations: 0,
-      converged: r.converged,
-      status: r.converged ? 'optimal' : 'max-iterations',
-    };
+    const r = bfgs(fAdapter.call, x0, innerOpts);
+    return packResult(r.x, r.fval, 0, 0, r.converged, r.converged ? 'optimal' : 'max-iterations');
   }
 
   const lambdaEq = eq.map(() => 0);
@@ -182,7 +285,7 @@ export function minimizeConstrained(
   let bestF = Number.POSITIVE_INFINITY;
   const consider = (y: number[], v: number): void => {
     if (!y.every(Number.isFinite) || !Number.isFinite(v)) return;
-    const fy = f(y);
+    const fy = fAdapter.call(y);
     if (v < bestV - 1e-15 || (Math.abs(v - bestV) <= 1e-15 && fy < bestF)) {
       bestX = y.slice();
       bestV = v;
@@ -197,7 +300,7 @@ export function minimizeConstrained(
     const lEq = lambdaEq.slice();
     const lIneq = lambdaIneq.slice();
     const augmented = (y: number[]): number => {
-      let val = f(y);
+      let val = fAdapter.call(y);
       eq.forEach((h, i) => {
         const hv = h(y);
         val += lEq[i] * hv + (muNow / 2) * hv * hv;
@@ -246,12 +349,5 @@ export function minimizeConstrained(
       ? 'infeasible'
       : 'max-iterations';
 
-  return {
-    x,
-    fx: f(x),
-    constraintViolation: violation,
-    outerIterations: outer,
-    converged,
-    status,
-  };
+  return packResult(x, fAdapter.call(x), violation, outer, converged, status);
 }

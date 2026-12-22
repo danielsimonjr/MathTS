@@ -16,101 +16,202 @@
  * @packageDocumentation
  */
 
+import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   betaincScalar,
   gammaincScalar,
   gammaincpScalar,
   lgammaScalar,
 } from '@danielsimonjr/mathts-core/special';
+import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import { betaQuantile, gammaQuantile } from './cdf-quantile.js';
+
+function betalnLocal(a: number, b: number): number {
+  return lgammaScalar(a) + lgammaScalar(b) - lgammaScalar(a + b);
+}
+
+function f64BinaryAlias(
+  a: Float64Array,
+  b: Float64Array,
+  fn: (x: number, y: number) => number,
+  name: string
+): Float64Array {
+  if (a.length !== b.length) {
+    throw new RangeError(`${name}: length mismatch (${a.length} vs ${b.length})`);
+  }
+  const out = new Float64Array(a.length);
+  for (let i = 0; i < a.length; i++) out[i] = fn(a[i], b[i]);
+  return out;
+}
+
+function f64TernaryAlias(
+  a: Float64Array,
+  b: Float64Array,
+  c: Float64Array,
+  fn: (x: number, y: number, z: number) => number,
+  name: string
+): Float64Array {
+  if (a.length !== b.length || a.length !== c.length) {
+    throw new RangeError(`${name}: length mismatch (${a.length}, ${b.length}, ${c.length})`);
+  }
+  const out = new Float64Array(a.length);
+  for (let i = 0; i < a.length; i++) out[i] = fn(a[i], b[i], c[i]);
+  return out;
+}
+
+function betaincinvScalar(a: number, b: number, y: number): number {
+  if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(y)) return NaN;
+  if (!(a > 0) || !(b > 0) || y < 0 || y > 1) return NaN;
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return NaN;
+  if (y === 0) return 0;
+  if (y === 1) return 1;
+  if (a === 1) return -Math.expm1(Math.log1p(-y) / b);
+  if (b === 1) return Math.pow(y, 1 / a);
+  if (y > 0.5) return 1 - betaincinvScalar(b, a, 1 - y);
+
+  let lo = 0;
+  let hi = 1;
+  let x = betaQuantile(y, a, b);
+  if (!Number.isFinite(x) || x <= 0 || x >= 1) {
+    x = Math.min(0.5, Math.max(1e-12, Math.exp((Math.log(y * a) + betalnLocal(a, b)) / a)));
+  }
+  const lnBeta = betalnLocal(a, b);
+  for (let iter = 0; iter < 50; iter++) {
+    const fx = betaincScalar(a, b, x) - y;
+    if (fx === 0) return x;
+    if (fx < 0) lo = x;
+    else hi = x;
+    const logPdf = (a - 1) * Math.log(x) + (b - 1) * Math.log1p(-x) - lnBeta;
+    let next = 0.5 * (lo + hi);
+    if (logPdf > -700 && logPdf < 700) {
+      const pdf = Math.exp(logPdf);
+      const hRatio = (a - 1) / x - (b - 1) / (1 - x);
+      const newton = fx / pdf;
+      const denom = 1 - 0.5 * newton * hRatio;
+      const step = Math.abs(denom) > 0.2 ? newton / denom : newton;
+      const candidate = x - step;
+      if (candidate > lo && candidate < hi) next = candidate;
+    }
+    const delta = Math.abs(next - x);
+    x = next;
+    if (delta <= 1e-15 * Math.max(x, 1e-300) || hi - lo <= 1e-15 * Math.max(x, 1e-300)) break;
+  }
+  return x;
+}
+
+function gammaincinvScalar(a: number, y: number, tail: 'lower' | 'upper' = 'lower'): number {
+  if (Number.isNaN(a) || Number.isNaN(y)) return NaN;
+  if (!(a > 0) || !Number.isFinite(a) || y < 0 || y > 1) return NaN;
+  if (tail === 'lower') {
+    if (y === 0) return 0;
+    if (y === 1) return Infinity;
+    if (a === 1) return -Math.log1p(-y);
+  } else {
+    if (y === 0) return Infinity;
+    if (y === 1) return 0;
+    if (a === 1) return -Math.log(y);
+  }
+  const isUpper = tail === 'upper';
+  const lga = lgammaScalar(a);
+  let x: number;
+  if (!isUpper) {
+    x = gammaQuantile(y, a, 1);
+  } else if (y > 1e-12) {
+    x = gammaQuantile(1 - y, a, 1);
+  } else {
+    const c = -Math.log(y) - lga;
+    x = Math.max(a + 1, c);
+    for (let i = 0; i < 6; i++) x = Math.max(1e-6, c + (a - 1) * Math.log(x));
+  }
+  if (!Number.isFinite(x) || x <= 0) x = Math.max(1e-12, a);
+
+  const evalDiff = (v: number): number =>
+    isUpper ? y - gammaincpScalar(a, v) : gammaincScalar(a, v) - y;
+  let lo = 0;
+  let hi = Infinity;
+  let fx = evalDiff(x);
+  if (fx < 0) {
+    lo = x;
+    let probe = Math.max(x * 2, a + 1);
+    while (evalDiff(probe) < 0 && probe < 1e300) {
+      lo = probe;
+      probe *= 2;
+    }
+    hi = probe;
+  } else if (fx > 0) {
+    hi = x;
+    let probe = x * 0.5;
+    while (evalDiff(probe) > 0 && probe > 1e-300) {
+      hi = probe;
+      probe *= 0.5;
+    }
+    lo = probe;
+  } else {
+    return x;
+  }
+  for (let iter = 0; iter < 60; iter++) {
+    fx = evalDiff(x);
+    if (fx === 0) return x;
+    if (fx < 0) lo = x;
+    else hi = x;
+    const logPdf = (a - 1) * Math.log(x) - x - lga;
+    let next = Number.isFinite(hi) ? 0.5 * (lo + hi) : x * 2;
+    if (logPdf > -700 && logPdf < 700) {
+      const pdf = Math.exp(logPdf);
+      const hRatio = (a - 1) / x - 1;
+      const newton = fx / pdf;
+      const denom = 1 - 0.5 * newton * hRatio;
+      const step = Math.abs(denom) > 0.2 ? newton / denom : newton;
+      const candidate = x - step;
+      if (candidate > lo && candidate < hi) next = candidate;
+    }
+    const delta = Math.abs(next - x);
+    x = next;
+    if (delta <= 1e-15 * Math.max(x, 1e-300) || hi - lo <= 1e-15 * Math.max(x, 1e-300)) break;
+  }
+  return x;
+}
 
 /**
  * Inverse of the regularized incomplete beta function: finds `x in [0, 1]` such that
  * `betainc(a, b, x) = y` (matches `scipy.special.betaincinv`).
  */
-export function betaincinv(a: number, b: number, y: number): number {
-  if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(y)) return NaN;
-  if (!(a > 0) || !(b > 0) || !Number.isFinite(a) || !Number.isFinite(b)) return NaN;
-  if (y < 0 || y > 1) return NaN;
-  if (y === 0) return 0;
-  if (y === 1) return 1;
-  return betaQuantile(y, a, b);
-}
+export const betaincinv = mathTyped('betaincinv', {
+  'number, number, number': betaincinvScalar,
+  'number, number, Float64Array': (a: number, b: number, ys: Float64Array): Float64Array =>
+    f64Unary(ys, (y) => betaincinvScalar(a, b, y)),
+  'Float64Array, Float64Array, Float64Array': (
+    as: Float64Array,
+    bs: Float64Array,
+    ys: Float64Array
+  ): Float64Array => f64TernaryAlias(as, bs, ys, betaincinvScalar, 'betaincinv'),
+});
 
 /**
- * Inverse of the regularized lower incomplete gamma function: finds `x >= 0` such that
- * `gammainc(a, x) = y` (matches `scipy.special.gammaincinv`).
+ * Inverse of the regularized incomplete gamma function `gammaincinv(a, y, tail?)`.
+ *
+ * Solves `gammainc(a, x) = y` (`tail = 'lower'`, default) or `gammaincp(a, x) = y` (`tail = 'upper'`).
  */
-export function gammaincinv(a: number, y: number): number {
-  if (Number.isNaN(a) || Number.isNaN(y)) return NaN;
-  if (!(a > 0) || !Number.isFinite(a)) return NaN;
-  if (y < 0 || y > 1) return NaN;
-  if (y === 0) return 0;
-  if (y === 1) return Infinity;
-  let x = gammaQuantile(y, a, 1);
-  if (!Number.isFinite(x) || x <= 0) return x;
-  // Polish with Newton on P(a, x) - y using exact PDF derivative x^(a-1) e^(-x) / Gamma(a)
-  const lgA = lgammaScalar(a);
-  for (let i = 0; i < 8; i++) {
-    const f = gammaincScalar(a, x) - y;
-    const fp = Math.exp((a - 1) * Math.log(x) - x - lgA);
-    if (fp === 0 || !Number.isFinite(fp)) break;
-    const dx = f / fp;
-    const next = x - dx;
-    if (next <= 0) {
-      x *= 0.5;
-    } else {
-      x = next;
+export const gammaincinv = mathTyped('gammaincinv', {
+  'number, number': (a: number, y: number): number => gammaincinvScalar(a, y, 'lower'),
+  'number, number, string': (a: number, y: number, tail: string): number => {
+    if (tail !== 'lower' && tail !== 'upper') {
+      throw new RangeError(`gammaincinv: tail must be 'lower' or 'upper', got "${tail}"`);
     }
-    if (Math.abs(dx) <= 1e-14 * x) break;
-  }
-  return x;
-}
+    return gammaincinvScalar(a, y, tail);
+  },
+  'number, Float64Array': (a: number, ys: Float64Array): Float64Array =>
+    f64Unary(ys, (y) => gammaincinvScalar(a, y, 'lower')),
+  'Float64Array, Float64Array': (as: Float64Array, ys: Float64Array): Float64Array =>
+    f64BinaryAlias(as, ys, (a, y) => gammaincinvScalar(a, y, 'lower'), 'gammaincinv'),
+});
 
 /**
  * Inverse of the regularized upper incomplete gamma function: finds `x >= 0` such that
  * `gammaincp(a, x) = y` (matches `scipy.special.gammainccinv`).
- *
- * Uses direct upper-tail Halley/Newton polishing on `ln(Q(a, x)) - ln(y)` so deep upper
- * tails (e.g. `y = 1e-12`) stay accurate to ~1e-14 without `1 - y` cancellation.
  */
 export function gammainccinv(a: number, y: number): number {
-  if (Number.isNaN(a) || Number.isNaN(y)) return NaN;
-  if (!(a > 0) || !Number.isFinite(a)) return NaN;
-  if (y < 0 || y > 1) return NaN;
-  if (y === 0) return Infinity;
-  if (y === 1) return 0;
-  let x: number;
-  if (y > 1e-12) {
-    x = gammaQuantile(1 - y, a, 1);
-  } else {
-    // Asymptotic upper-tail seed: Q(a, x) ~ x^(a-1) e^(-x) / Gamma(a) = y
-    const c = -Math.log(y) - lgammaScalar(a);
-    x = Math.max(a + 1, c);
-    for (let i = 0; i < 6; i++) {
-      x = Math.max(1e-12, c + (a - 1) * Math.log(x));
-    }
-  }
-  if (!Number.isFinite(x) || x <= 0) return x;
-  const lgA = lgammaScalar(a);
-  const logY = Math.log(y);
-  for (let i = 0; i < 16; i++) {
-    const q = gammaincpScalar(a, x);
-    if (q <= 0 || !Number.isFinite(q)) {
-      x *= 0.9;
-      continue;
-    }
-    // g(x) = ln(Q(a, x)) - ln(y), g'(x) = -pdf(x) / Q(a, x)
-    const g = Math.log(q) - logY;
-    const logPdf = (a - 1) * Math.log(x) - x - lgA;
-    const gp = -Math.exp(logPdf - Math.log(q));
-    if (gp === 0 || !Number.isFinite(gp)) break;
-    const dx = g / gp;
-    const next = x - dx;
-    x = next > 0 ? next : 0.5 * x;
-    if (Math.abs(dx) <= 1e-14 * x) break;
-  }
-  return x;
+  return gammaincinvScalar(a, y, 'upper');
 }
 
 /**
@@ -195,7 +296,7 @@ export function gdtrix(a: number, b: number, p: number): number {
   if (p < 0 || p > 1) return NaN;
   if (p === 0) return 0;
   if (p === 1) return Infinity;
-  return gammaincinv(b, p) / a;
+  return gammaincinvScalar(b, p, 'lower') / a;
 }
 
 /** Scalar elementwise Kullback-Leibler divergence matching `scipy.special.kl_div`. */

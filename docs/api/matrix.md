@@ -274,7 +274,7 @@ package exports only `.`, and `transpose` is taken.
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-matrix` (346 exports).
+> `@danielsimonjr/mathts-matrix` (399 exports).
 
 ### Functions by category
 
@@ -310,9 +310,11 @@ package exports only `.`, and `transpose` is taken.
 `unaryMinus`
 `zeros`
 
-**Factory / uncategorized** (277):
+**Factory / uncategorized** (330):
 `adjugate`
 `Adjugate`
+`AntihermitianMatrixQ`
+`AntisymmetricMatrixQ`
 `ArrayDot`
 `ArrayExpand`
 `ArrayFilter`
@@ -329,8 +331,12 @@ package exports only `.`, and `transpose` is taken.
 `bandwidth`
 `bicg`
 `bicgstabl`
+`BlockLowerTriangularMatrix`
+`BlockUpperTriangularMatrix`
+`BoxMatrix`
 `bunchKaufman`
 `BunchKaufmanDecomposition`
+`CauchyMatrix`
 `cdf2rdf`
 `CenterArray`
 `cgs`
@@ -358,6 +364,8 @@ package exports only `.`, and `transpose` is taken.
 `condeig`
 `condest`
 `condi`
+`convolution_matrix`
+`convolutionMatrix`
 `coreNilpotentDecomposition`
 `CoreNilpotentDecomposition`
 `createBackendManager`
@@ -366,6 +374,7 @@ package exports only `.`, and `transpose` is taken.
 `createSyncManager`
 `createWASMBackend`
 `crossBatched`
+`CrossMatrix`
 `decomposition`
 `decompositionInputToDenseMatrix`
 `decompositionInputToNestedArray`
@@ -376,7 +385,11 @@ package exports only `.`, and `transpose` is taken.
 `detBatched`
 `detectGPUCapabilities`
 `detectWasmFeatures`
+`DiagonalizableMatrixQ`
+`DiagonalMatrixQ`
 `diags`
+`DiamondMatrix`
+`DiskMatrix`
 `dissect`
 `dmperm`
 `eig`
@@ -393,7 +406,12 @@ package exports only `.`, and `transpose` is taken.
 `expmMultiply`
 `expmv`
 `factorized`
+`fiedler_companion`
+`fiedlerCompanion`
 `funmMultiplyKrylov`
+`GaborMatrix`
+`gallery`
+`GaussianMatrix`
 `gcrotmk`
 `getCachedFeatures`
 `getGlobalGPUBackend`
@@ -401,13 +419,20 @@ package exports only `.`, and `transpose` is taken.
 `getRecommendedWorkgroupSize`
 `gsvd`
 `hasWebGPU`
+`HermitianMatrix`
+`HermitianMatrixQ`
 `implicitNumber`
+`IndefiniteMatrixQ`
 `initializeGlobalGPUBackend`
 `initializeParallelMatrix`
 `innerProduct`
 `invBatched`
+`invpascal`
 `isAtomicsAvailable`
+`isbanded`
 `isDenseMatrix`
+`isdiag`
+`ishermitian`
 `isLinearOperator`
 `isMatrix`
 `isNativeMatrix`
@@ -417,13 +442,19 @@ package exports only `.`, and `transpose` is taken.
 `isSparseMatrix`
 `isspmatrix`
 `isSptriangular`
+`issymmetric`
 `isTensorBoxLike`
+`istril`
+`istriu`
 `isTypedScalar`
 `isWasmAvailable`
 `jordanDecomposition`
 `JordanDecomposition`
+`JordanMatrix`
 `lgmres`
 `lobpcg`
+`LowerTriangularMatrix`
+`LowerTriangularMatrixQ`
 `lowRankApprox`
 `lq`
 `lscov`
@@ -436,6 +467,7 @@ package exports only `.`, and `transpose` is taken.
 `lu_factor`
 `luFactor`
 `luSolve`
+`magic`
 `matMul`
 `matmulBatched`
 `matrix_norm`
@@ -448,11 +480,14 @@ package exports only `.`, and `transpose` is taken.
 `minors`
 `Minors`
 `mpower`
+`NegativeDefiniteMatrixQ`
+`NegativeSemidefiniteMatrixQ`
 `nestedMatrixShape`
 `nnz`
 `nonzeros`
 `norm1`
 `norm2`
+`NormalMatrixQ`
 `norme`
 `normest`
 `normFro`
@@ -461,6 +496,8 @@ package exports only `.`, and `transpose` is taken.
 `ordeig`
 `ordqz`
 `ordschur`
+`OrthogonalMatrix`
+`OrthogonalMatrixQ`
 `outer2d`
 `pagectranspose`
 `pageeig`
@@ -512,8 +549,11 @@ package exports only `.`, and `transpose` is taken.
 `pcg`
 `permanent`
 `Permanent`
+`PermutationMatrix`
 `pinv`
 `planerot`
+`PositiveDefiniteMatrixQ`
+`PositiveSemidefiniteMatrixQ`
 `powerIteration`
 `ql`
 `qmr`
@@ -530,9 +570,14 @@ package exports only `.`, and `transpose` is taken.
 `qrUpdate`
 `rcond`
 `readRightHandSide`
+`ReflectionMatrix`
 `registerPageTensorBoxer`
+`rosser`
 `rq`
 `rsf2csf`
+`ScalingMatrix`
+`ShearingMatrix`
+`ShenCastanMatrix`
 `singularValues`
 `solveBatched`
 `spalloc`
@@ -563,6 +608,7 @@ package exports only `.`, and `transpose` is taken.
 `sprank`
 `spsolve`
 `spsolveTriangular`
+`SquareMatrixQ`
 `svd`
 `svdappend`
 `svdBatched`
@@ -571,6 +617,8 @@ package exports only `.`, and `transpose` is taken.
 `svdWasm`
 `symamd`
 `symbfact`
+`SymmetricMatrix`
+`SymmetricMatrixQ`
 `symmlq`
 `symrcm`
 `terminateParallelMatrix`
@@ -581,13 +629,18 @@ package exports only `.`, and `transpose` is taken.
 `tocsr`
 `todia`
 `todok`
+`toeplitz`
 `tolil`
 `traceOffset`
 `transposeNestedArray`
 `unmesh`
+`UpperTriangularMatrix`
+`UpperTriangularMatrixQ`
 `vecnorm`
 `vector_norm`
 `vectorNorm`
+`VectorQ`
+`wilkinson`
 
 ### Constants & values (12)
 

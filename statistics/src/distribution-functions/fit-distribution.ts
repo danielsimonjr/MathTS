@@ -23,7 +23,7 @@ import { mean as _mean, std as _std } from '@danielsimonjr/mathts-arithmetic/int
 import { type VectorMatrix, vectorCoordinates } from '@danielsimonjr/mathts-matrix/internal';
 
 import { digamma as _digamma, lgamma as _lgamma } from '../probability-laws/error-beta-gamma.js';
-import { secant } from '@danielsimonjr/mathts-core/internal';
+import { secantNumeric } from '@danielsimonjr/mathts-core/internal';
 import { CensoredData } from '../survival-analysis/censored-data.js';
 import {
   fitBernoulli,
@@ -163,7 +163,7 @@ function fitGamma(data: readonly number[]): FitDistributionResult {
 
   // Shape equation: ln(k) - psi(k) - s = 0 (monotone decreasing in k for k > 0).
   const f = (k: number): number => Math.log(k) - (_digamma(k) as number) - s;
-  const shape = secant(f, k0, k0 * 1.1, { tol: 1e-12, maxIter: 200 });
+  const shape = secantNumeric(f, k0, k0 * 1.1, { tol: 1e-12, maxIter: 200 });
   const scale = xbar / shape;
 
   let logLikelihood = 0;
