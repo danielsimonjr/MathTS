@@ -18,51 +18,46 @@ interface ListenerEntry {
   ctx: unknown;
 }
 
-/**
- * Extend given object with emitter functions `on`, `off`, `once`, `emit`
- * @param obj - Object to extend with emitter functions
- * @return The object with emitter methods
- */
-export function mixin<T extends object>(obj: T): T & EmitterMixin {
-  const listeners = new Map<string, ListenerEntry[]>();
+class EventEmitter {
+  readonly #listeners = new Map<string, ListenerEntry[]>();
 
-  const on = (event: string, callback: EventCallback, context?: unknown): void => {
-    let entries = listeners.get(event);
+  on(event: string, callback: EventCallback, context?: unknown): void {
+    let entries = this.#listeners.get(event);
     if (!entries) {
       entries = [];
-      listeners.set(event, entries);
+      this.#listeners.set(event, entries);
     }
     entries.push({ fn: callback, ctx: context });
-  };
+  }
 
-  const off = (event: string, callback?: EventCallback): void => {
+  off(event: string, callback?: EventCallback): void {
     if (!callback) {
-      listeners.delete(event);
+      this.#listeners.delete(event);
       return;
     }
-    const entries = listeners.get(event);
+    const entries = this.#listeners.get(event);
     if (!entries) {
       return;
     }
     const remaining = entries.filter((entry) => entry.fn !== callback && entry.fn._ !== callback);
     if (remaining.length > 0) {
-      listeners.set(event, remaining);
+      this.#listeners.set(event, remaining);
     } else {
-      listeners.delete(event);
+      this.#listeners.delete(event);
     }
-  };
+  }
 
-  const once = (event: string, callback: EventCallback, context?: unknown): void => {
+  once(event: string, callback: EventCallback, context?: unknown): void {
     const listener: ListenerCallback = (...args: unknown[]): void => {
-      off(event, listener);
+      this.off(event, listener);
       callback.apply(context, args);
     };
     listener._ = callback;
-    on(event, listener, context);
-  };
+    this.on(event, listener, context);
+  }
 
-  const emit = (event: string, ...args: unknown[]): void => {
-    const entries = listeners.get(event);
+  emit(event: string, ...args: unknown[]): void {
+    const entries = this.#listeners.get(event);
     if (!entries) {
       return;
     }
@@ -70,8 +65,21 @@ export function mixin<T extends object>(obj: T): T & EmitterMixin {
     for (const entry of snapshot) {
       entry.fn.apply(entry.ctx, args);
     }
-  };
+  }
+}
 
-  const methods: EmitterMixin = { on, off, once, emit };
+/**
+ * Extend given object with emitter functions `on`, `off`, `once`, `emit`
+ * @param obj - Object to extend with emitter functions
+ * @return The object with emitter methods
+ */
+export function mixin<T extends object>(obj: T): T & EmitterMixin {
+  const emitter = new EventEmitter();
+  const methods: EmitterMixin = {
+    on: emitter.on.bind(emitter),
+    off: emitter.off.bind(emitter),
+    once: emitter.once.bind(emitter),
+    emit: emitter.emit.bind(emitter),
+  };
   return Object.assign(obj, methods);
 }
