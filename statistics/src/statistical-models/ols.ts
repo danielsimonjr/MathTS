@@ -7,11 +7,21 @@
  * `studentTTwoSidedP`-based significance testing (the tail computed directly).
  */
 import { NumericError } from '@danielsimonjr/mathts-core/internal';
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  isDeterministic,
+  mathTyped,
+  pairwiseDot,
+  sumSquaredDeviations,
+} from '@danielsimonjr/mathts-core';
 import { vectorCoordinates, type ScientificVector } from '@danielsimonjr/mathts-matrix/internal';
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
-import { pairwiseDot, sumSquaredDeviations } from '@danielsimonjr/mathts-core';
-import { matMul as matmul } from '@danielsimonjr/mathts-matrix';
+import {
+  DENSE_MATRIX_MAX_ELEMENTS,
+  DenseMatrix,
+  backendManager,
+  matMul as matmul,
+  wasmBackend,
+} from '@danielsimonjr/mathts-matrix';
 import { studentTTwoSidedP } from '../distribution-functions/cdf-quantile.js';
 
 /** Options for `ols`. */
@@ -134,6 +144,53 @@ export const ols = /* @__PURE__ */ mathTyped('ols', {
   'any, any, any': olsValue,
 }) as typeof olsValue;
 
+function tryOlsNormalEquationsGemm(
+  design: number[][],
+  y: number[],
+  n: number,
+  p: number
+): { XtX: number[][]; Xty: number[] } | null {
+  if (isDeterministic() || !wasmBackend.isReady()) return null;
+  if (backendManager.selectBackend(p * n * p, 'multiply').type !== 'wasm') return null;
+  const colsXy = p + 1;
+  if (
+    p * n > DENSE_MATRIX_MAX_ELEMENTS ||
+    n * colsXy > DENSE_MATRIX_MAX_ELEMENTS ||
+    p * colsXy > DENSE_MATRIX_MAX_ELEMENTS
+  ) {
+    return null;
+  }
+
+  const xtBuf = new Float64Array(p * n);
+  const xyBuf = new Float64Array(n * colsXy);
+  for (let i = 0; i < n; i++) {
+    const row = design[i];
+    const xyOff = i * colsXy;
+    for (let j = 0; j < p; j++) {
+      const v = row[j];
+      xtBuf[j * n + i] = v;
+      xyBuf[xyOff + j] = v;
+    }
+    xyBuf[xyOff + p] = y[i];
+  }
+
+  const product = backendManager.multiply(
+    new DenseMatrix(p, n, xtBuf),
+    new DenseMatrix(n, colsXy, xyBuf)
+  );
+  const out = product.toFloat64Array();
+  const XtX: number[][] = new Array(p);
+  const Xty = new Array<number>(p);
+  for (let j = 0; j < p; j++) {
+    const rowOut = new Array<number>(p);
+    const off = j * colsXy;
+    for (let k = 0; k < p; k++) rowOut[k] = out[off + k];
+    XtX[j] = rowOut;
+    Xty[j] = out[off + p];
+  }
+  return { XtX, Xty };
+}
+
 function olsValue(
   XInput: NativeMatrixInput<number[][]>,
   response: ScientificVector,
@@ -150,9 +207,17 @@ function olsValue(
   const p = design[0].length;
   if (n <= p) throw new Error(`ols: need more observations (${n}) than parameters (${p})`);
 
-  const Xt = transpose(design);
-  const XtX = matmul(Xt, design);
-  const Xty = matVec(Xt, y);
+  const gemm = tryOlsNormalEquationsGemm(design, y, n, p);
+  let XtX: number[][];
+  let Xty: number[];
+  if (gemm !== null) {
+    XtX = gemm.XtX;
+    Xty = gemm.Xty;
+  } else {
+    const Xt = transpose(design);
+    XtX = matmul(Xt, design);
+    Xty = matVec(Xt, y);
+  }
   const XtXinv = invert(XtX);
   const coefficients = matVec(XtXinv, Xty);
 

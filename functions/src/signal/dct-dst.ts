@@ -13,7 +13,7 @@ import {
   axisStrides,
   checkNonNegInt,
   isPlainObject,
-  normalizeAxis,
+  normalizeSignalAxis,
   parseNorm,
   reshapeToNested,
   resolveAxesAndShape,
@@ -359,7 +359,7 @@ export function runDct1D(
     return Array.from(out.data);
   }
   const buf = unwrapRealND(fn, x);
-  const ax = normalizeAxis(fn, axis, buf.shape.length);
+  const ax = normalizeSignalAxis(fn, axis, buf.shape.length);
   const targetLen = n ?? buf.shape[ax];
   const out = transformRealAxis(buf, ax, targetLen, kind, type, norm, inverse);
   return reshapeToNested(out.data, out.shape);

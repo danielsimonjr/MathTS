@@ -317,9 +317,26 @@ export {
   translateWasmAbort,
   guardWasmAborts,
   WasmModuleLoader,
+  registerWasmModuleProvider,
+  getLoadedWasmModule,
 } from './platform/wasm-loader.js';
 
 export { allocAsHeader } from './platform/wasm-as-header.js';
+export {
+  DETERMINISTIC_WASM,
+  wasmPolicyAllows,
+  overrideWasmPolicy,
+  wasmDispatchPolicy,
+  type WasmBand,
+} from './platform/wasm-policy.js';
+export {
+  WASM_ELEMENTWISE_OPS,
+  WASM_ELEMENTWISE_THRESHOLD,
+  elementwiseUnaryDispatch,
+  elementwiseChainDispatch,
+  resetElementwiseScratch,
+  type WasmElementwiseOp,
+} from './platform/wasm-elementwise.js';
 export { importModule } from './platform/node-module-import.js';
 
 // Power-of-2 scaling for kernels that square their entries, shared by matrix and functions (#1104, #1122).

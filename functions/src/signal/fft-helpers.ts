@@ -30,7 +30,7 @@ import {
 } from './transforms/fft.js';
 import {
   inferShape,
-  normalizeAxis,
+  normalizeSignalAxis,
   parseFft1DArgs,
   parseFftNDArgs,
   runFftND,
@@ -172,7 +172,7 @@ function spectrumShift(name: string, roll: (data: unknown[]) => unknown[]) {
       const list = Array.isArray(axes) ? axes : [axes];
       axisSet = new Set<number>();
       for (const ax of list) {
-        axisSet.add(normalizeAxis(name, ax, shape.length));
+        axisSet.add(normalizeSignalAxis(name, ax, shape.length));
       }
     }
     const shifted = shiftSelectedAxes(raw, roll, axisSet, 0);

@@ -1,0 +1,1 @@
+- Route wide-design `ols` and `ridge` normal equations (`XᵀX` and `Xᵀy`) through `backendManager.multiply` (WASM SIMD GEMM) when `p²n >= 13,824` flops, WASM is initialized, and deterministic mode is off; narrow designs stay on JS unchanged. (Refs #1803, Wave 2.2)

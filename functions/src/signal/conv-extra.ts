@@ -14,7 +14,7 @@ import { fftExactFloat64 } from './transforms/fft-core-f64.js';
 import {
   axisStrides,
   checkNonNegInt,
-  normalizeAxis,
+  normalizeSignalAxis,
   reshapeToNested,
   shapeSize,
   transformAxisComplex,
@@ -113,7 +113,7 @@ function resolveConvAxes(
   const axList =
     axes === undefined
       ? Array.from({ length: ndim }, (_, i) => i)
-      : axes.map((a) => normalizeAxis(fn, a, ndim));
+      : axes.map((a) => normalizeSignalAxis(fn, a, ndim));
   const axSet = new Set(axList);
   if (axSet.size !== axList.length) {
     throw new RangeError(`${fn}: duplicate axis in axes`);

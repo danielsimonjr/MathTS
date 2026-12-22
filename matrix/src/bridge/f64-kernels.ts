@@ -8,39 +8,15 @@
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, isDenseMatrix, SparseMatrix, isSparseMatrix } from '../index.js';
-import { deepMap } from '@danielsimonjr/mathts-core/internal';
+import {
+  deepMap,
+  WASM_ELEMENTWISE_OPS,
+  type WasmElementwiseOp,
+} from '@danielsimonjr/mathts-core/internal';
 import { assertAllocSize } from './allocation.js';
 import { collectionSize, isNumberMatrix } from './collection-shape.js';
-/**
- * Unary ops with an `array_<op>_ptr` kernel that is benchmark-confirmed
- * net-faster than JS (see tools/benchmark/wasm/{elementwise,transcendental}.bench.mjs).
- * Excluded after measuring (JS wins): sqrt, cbrt, asin, acos, cosh, asinh, acosh.
- */
-export const WASM_ELEMENTWISE_OPS = [
-  'abs',
-  'sin',
-  'cos',
-  'tan',
-  'exp',
-  'log',
-  // extended transcendentals (Tier 1, all win at every benchmarked size)
-  'atan',
-  'sinh',
-  'tanh',
-  'atanh',
-  'expm1',
-  'log1p',
-  'log2',
-  'log10',
-  'sec',
-  'csc',
-  'cot',
-  // expensive special with an existing libm kernel (Tier 2, ~5–7× — its JS is a
-  // continued-fraction scalar, far costlier than Math.*)
-  'erfc',
-] as const;
-/** Name of an element-wise operation that has a WebAssembly kernel. */
-export type WasmElementwiseOp = (typeof WASM_ELEMENTWISE_OPS)[number];
+
+export { WASM_ELEMENTWISE_OPS, type WasmElementwiseOp };
 
 type UnaryDispatch = (op: WasmElementwiseOp, input: Float64Array) => Float64Array | null;
 let dispatch: UnaryDispatch | undefined;

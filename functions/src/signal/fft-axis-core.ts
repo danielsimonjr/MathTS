@@ -103,7 +103,7 @@ export function checkNonNegInt(fn: string, label: string, value: unknown): numbe
 }
 
 /** Normalize a possibly-negative axis index into `[0, ndim)`. */
-export function normalizeAxis(fn: string, axis: unknown, ndim: number): number {
+export function normalizeSignalAxis(fn: string, axis: unknown, ndim: number): number {
   if (typeof axis !== 'number') {
     throw new TypeError(`${fn}: axis must be an integer (got ${typeof axis})`);
   }
@@ -428,7 +428,7 @@ export function runBoxedFft1D(
 ): unknown[] {
   const { n, axis, norm } = parseFft1DArgs(fn, arg1, arg2, arg3);
   const buf = unwrapComplexND(fn, input);
-  const ax = normalizeAxis(fn, axis ?? -1, buf.shape.length);
+  const ax = normalizeSignalAxis(fn, axis ?? -1, buf.shape.length);
   const targetLen = n ?? buf.shape[ax];
   const out = transformAxisComplex(buf, ax, targetLen, inverse, norm);
   return boxComplexND(out, makeComplex);

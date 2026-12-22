@@ -3,22 +3,22 @@
   "files": {
     "packages/typed-function/dist/index.js": 4608,
     "packages/typed-function/package.json": 2304,
-    "core/dist/index.js": 335872,
+    "core/dist/index.js": 352256,
     "core/dist/special.js": 49152,
-    "core/dist/internal.js": 344064,
+    "core/dist/internal.js": 352256,
     "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 237568,
+    "matrix/dist/index.js": 425984,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
-    "matrix/dist/internal.js": 417792,
+    "matrix/dist/internal.js": 606208,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 73728,
-    "tensor/dist/index.js": 155648,
+    "tensor/dist/index.js": 303104,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 1703936,
+    "functions/dist/index.js": 1769472,
     "functions/dist/subpath-evaluate.js": 1212416,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 581632,
@@ -33,22 +33,22 @@
     "parser/package.json": 2560,
     "units/dist/index.js": 1024,
     "units/package.json": 2304,
-    "numbers/dist/index.js": 512,
+    "numbers/dist/index.js": 768,
     "numbers/dist/internal.js": 11520,
     "numbers/package.json": 2304,
     "ast/dist/index.js": 512,
     "ast/package.json": 2560,
     "evaluator/dist/index.js": 256,
     "evaluator/package.json": 2304,
-    "linalg/dist/index.js": 512,
+    "linalg/dist/index.js": 1280,
     "linalg/package.json": 2560,
     "arithmetic/dist/index.js": 512,
     "arithmetic/dist/internal.js": 196608,
     "arithmetic/package.json": 2304,
-    "trigonometry/dist/index.js": 256,
-    "trigonometry/dist/internal.js": 21504,
+    "trigonometry/dist/index.js": 512,
+    "trigonometry/dist/internal.js": 46080,
     "trigonometry/package.json": 2048,
-    "geometry/dist/index.js": 110592,
+    "geometry/dist/index.js": 114688,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
     "statistics/dist/index.js": 5632,
@@ -73,7 +73,7 @@
     "gpu/dist/index.js": 18432,
     "gpu/dist/webgl/index.js": 31232,
     "gpu/package.json": 2304,
-    "plot/dist/index.js": 38912,
+    "plot/dist/index.js": 58368,
     "plot/dist/render-file.js": 6656,
     "plot/package.json": 2560
   },
@@ -117,7 +117,7 @@
       "treeShake": true
     },
     "tensor/dist/index.js": {
-      "export": "Index",
+      "export": "Antihermitian",
       "treeShake": true
     },
     "autograd/dist/index.js": {
@@ -181,7 +181,7 @@
       "treeShake": true
     },
     "linalg/dist/index.js": {
-      "export": "DenseMatrix",
+      "export": "BsrMatrix",
       "treeShake": true
     },
     "arithmetic/dist/index.js": {
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1736704
+      "maxBytes": 1802240
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1736704
+      "maxBytes": 1802240
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1769472
+      "maxBytes": 1835008
     },
     {
       "label": "expression evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2752512
+      "maxBytes": 2949120
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2752512
+      "maxBytes": 2949120
     }
   ]
 }

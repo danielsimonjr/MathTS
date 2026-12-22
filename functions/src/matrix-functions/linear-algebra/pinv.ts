@@ -7,8 +7,7 @@ import {
 } from '@danielsimonjr/mathts-core/internal';
 
 // Type definitions
-import type { BigNumber } from '@danielsimonjr/mathts-core';
-import type { Complex } from 'complex.js';
+import type { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 
 /** Scalar types supported by pinv */
 type Scalar = number | BigNumber | Complex;

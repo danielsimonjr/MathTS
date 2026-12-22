@@ -24,6 +24,15 @@ import {
   readJsonSize,
   type SparseMatrixJSON,
 } from './matrix-json.js';
+import {
+  getSparseFormatConverters,
+  type BsrMatrixLike,
+  type CooMatrixLike,
+  type CscMatrixLike,
+  type DiaMatrixLike,
+  type DokMatrixLike,
+  type LilMatrixLike,
+} from './sparse-formats/format-types.js';
 
 /**
  * Sparse matrix using Compressed Sparse Row (CSR) format
@@ -407,6 +416,13 @@ export class SparseMatrix extends Matrix<number> {
   // =========================================================================
   // Properties
   // =========================================================================
+
+  /**
+   * Matrix dimensions `[rows, cols]` (matching DenseMatrix and SciPy sparse classes).
+   */
+  get shape(): [number, number] {
+    return [this.rows, this.cols];
+  }
 
   /**
    * Number of non-zero elements
@@ -1002,6 +1018,95 @@ export class SparseMatrix extends Matrix<number> {
       colIndices: new Int32Array(this._colIndices),
       rowPointers: new Int32Array(this._rowPointers),
     };
+  }
+
+  /**
+   * Convert this CSR sparse matrix to Compressed Sparse Column (CSC) format.
+   */
+  toCSC(): CscMatrixLike {
+    const { values, colIndices, rowPointers } = this.getCSR();
+    return getSparseFormatConverters().toCSC({
+      rows: this.rows,
+      cols: this.cols,
+      values,
+      colIndices,
+      rowPointers,
+    });
+  }
+
+  /**
+   * Convert this CSR sparse matrix to Coordinate (COO) format.
+   */
+  toCOO(): CooMatrixLike {
+    const { values, colIndices, rowPointers } = this.getCSR();
+    return getSparseFormatConverters().toCOO({
+      rows: this.rows,
+      cols: this.cols,
+      values,
+      colIndices,
+      rowPointers,
+    });
+  }
+
+  /**
+   * Convert this CSR sparse matrix to Dictionary-of-Keys (DOK) format.
+   */
+  toDOK(): DokMatrixLike {
+    const { values, colIndices, rowPointers } = this.getCSR();
+    return getSparseFormatConverters().toDOK({
+      rows: this.rows,
+      cols: this.cols,
+      values,
+      colIndices,
+      rowPointers,
+    });
+  }
+
+  /**
+   * Convert this CSR sparse matrix to List-of-Lists (LIL) format.
+   */
+  toLIL(): LilMatrixLike {
+    const { values, colIndices, rowPointers } = this.getCSR();
+    return getSparseFormatConverters().toLIL({
+      rows: this.rows,
+      cols: this.cols,
+      values,
+      colIndices,
+      rowPointers,
+    });
+  }
+
+  /**
+   * Convert this CSR sparse matrix to Diagonal (DIA) format.
+   */
+  toDIA(): DiaMatrixLike {
+    const { values, colIndices, rowPointers } = this.getCSR();
+    return getSparseFormatConverters().toDIA({
+      rows: this.rows,
+      cols: this.cols,
+      values,
+      colIndices,
+      rowPointers,
+    });
+  }
+
+  /**
+   * Convert this CSR sparse matrix to Block Sparse Row (BSR) format.
+   *
+   * @param blocksize - Optional `[R, C]` block dimensions dividing `[rows, cols]`.
+   */
+  toBSR(blocksize?: [number, number]): BsrMatrixLike {
+    const { values, colIndices, rowPointers } = this.getCSR();
+    return getSparseFormatConverters().toBSR(
+      {
+        rows: this.rows,
+        cols: this.cols,
+        values,
+        colIndices,
+        rowPointers,
+      },
+      blocksize
+    );
   }
 
   // =========================================================================

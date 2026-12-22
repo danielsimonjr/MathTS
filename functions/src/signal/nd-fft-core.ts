@@ -15,7 +15,7 @@ import {
   axisStrides,
   checkNonNegInt,
   isPlainObject,
-  normalizeAxis,
+  normalizeSignalAxis,
   normScale,
   parseNorm,
   transformAxisComplex,
@@ -33,7 +33,7 @@ export {
   checkNonNegInt,
   inferShape,
   isPlainObject,
-  normalizeAxis,
+  normalizeSignalAxis,
   normScale,
   parseFft1DArgs,
   parseNorm,
@@ -151,7 +151,7 @@ export function resolveAxesAndShape(
   let resolvedAxes: number[];
 
   if (axes !== undefined) {
-    resolvedAxes = axes.map((a) => normalizeAxis(fn, a, ndim));
+    resolvedAxes = axes.map((a) => normalizeSignalAxis(fn, a, ndim));
     const seen = new Set<number>();
     for (const a of resolvedAxes) {
       if (seen.has(a)) {
@@ -334,7 +334,7 @@ export function runRfft1D(
   norm: FftNorm
 ): ComplexSplit {
   const buf = unwrapRealND(fn, x);
-  const ax = normalizeAxis(fn, axis ?? -1, buf.shape.length);
+  const ax = normalizeSignalAxis(fn, axis ?? -1, buf.shape.length);
   const targetLen = n ?? buf.shape[ax];
   const out = transformAxisRfft(buf, ax, targetLen, norm);
   return packComplexSplit(out);
@@ -349,7 +349,7 @@ export function runIrfft1D(
   norm: FftNorm
 ): unknown {
   const buf = unwrapComplexND(fn, spec);
-  const ax = normalizeAxis(fn, axis ?? -1, buf.shape.length);
+  const ax = normalizeSignalAxis(fn, axis ?? -1, buf.shape.length);
   const m = buf.shape[ax];
   const targetLen = n ?? (m === 0 ? 0 : 2 * (m - 1));
   if (n === undefined && m === 1) {
@@ -432,7 +432,7 @@ export function runHfft1D(
   norm: FftNorm
 ): unknown {
   const buf = conjugateInPlace(unwrapComplexND(fn, x));
-  const ax = normalizeAxis(fn, axis ?? -1, buf.shape.length);
+  const ax = normalizeSignalAxis(fn, axis ?? -1, buf.shape.length);
   const m = buf.shape[ax];
   const targetLen = n ?? (m === 0 ? 0 : 2 * (m - 1));
   if (n === undefined && m === 1) {
@@ -453,7 +453,7 @@ export function runIhfft1D(
   norm: FftNorm
 ): ComplexSplit {
   const buf = unwrapRealND(fn, x);
-  const ax = normalizeAxis(fn, axis ?? -1, buf.shape.length);
+  const ax = normalizeSignalAxis(fn, axis ?? -1, buf.shape.length);
   const targetLen = n ?? buf.shape[ax];
   const out = conjugateInPlace(transformAxisRfft(buf, ax, targetLen, swapNorm(norm)));
   return packComplexSplit(out);

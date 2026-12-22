@@ -345,4 +345,40 @@ describe('scalar-enumerate stop reasons', () => {
     );
     expect(gen.next()).toEqual({ done: true, value: 'candidate-limit' });
   });
+
+  it('scalarGrammarAccepts enforces an optional effectiveMaxSize clamped to grammar.maxSize', () => {
+    const b = createScalarBuilder();
+    const x = b.symbol('x');
+    const size3 = b.op('+', [x, x]);
+    const size5 = b.op('+', [size3, x]);
+    const size7 = b.op('+', [size5, x]);
+    const grammar: ScalarGrammar = {
+      variables: ['x'],
+      binary: ['+'],
+      unary: [],
+      maxSize: 5,
+    };
+
+    expect(scalarGrammarAccepts(grammar, size5)).toBe(true);
+    expect(scalarGrammarAccepts(grammar, size5, undefined)).toBe(true);
+    expect(scalarGrammarAccepts(grammar, size7)).toBe(false);
+
+    // Tighter effectiveMaxSize rejects trees larger than it while accepting smaller ones.
+    expect(scalarGrammarAccepts(grammar, x, 3)).toBe(true);
+    expect(scalarGrammarAccepts(grammar, size3, 3)).toBe(true);
+    expect(scalarGrammarAccepts(grammar, size5, 3)).toBe(false);
+    expect(scalarGrammarAccepts(grammar, size3, 2)).toBe(false);
+
+    // Larger effectiveMaxSize cannot bypass grammar.maxSize.
+    expect(scalarGrammarAccepts(grammar, size5, 10)).toBe(true);
+    expect(scalarGrammarAccepts(grammar, size7, 10)).toBe(false);
+    expect(scalarGrammarAccepts(grammar, size5, Number.POSITIVE_INFINITY)).toBe(true);
+    expect(scalarGrammarAccepts(grammar, size7, Number.POSITIVE_INFINITY)).toBe(false);
+
+    // Degenerate values reject every tree cleanly.
+    expect(scalarGrammarAccepts(grammar, x, 0)).toBe(false);
+    expect(scalarGrammarAccepts(grammar, x, -1)).toBe(false);
+    expect(scalarGrammarAccepts(grammar, x, Number.NaN)).toBe(false);
+    expect(scalarGrammarAccepts(grammar, x, Number.NEGATIVE_INFINITY)).toBe(false);
+  });
 });

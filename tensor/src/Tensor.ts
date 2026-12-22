@@ -26,7 +26,53 @@ import { resolveReshapeShape } from './reshape-shape.js';
 import { slice as sliceTensor, type SliceRange } from './operations/slice.js';
 import { broadcastShape, broadcastOp } from './broadcasting.js';
 import { reduceAxes } from './reductions.js';
-import { einsum, type EinsumSpec } from './einsum.js';
+import {
+  einsumPathKernel,
+  einsumSpecKernel,
+  einsumStringKernel,
+  type EinsumOptions,
+  type EinsumPathOptions,
+  type EinsumPathResult,
+  type EinsumSpec,
+} from './einsum.js';
+import {
+  allKernel,
+  anyKernel,
+  argmaxKernel,
+  argminKernel,
+  cumprodKernel,
+  cumsumKernel,
+  stdKernel,
+  varKernel,
+  type AxisReductionOptions,
+  type CumulativeOptions,
+  type VarianceOptions,
+} from './operations/ndarray/reductions.js';
+import {
+  argpartitionKernel,
+  argsortKernel,
+  nonzeroKernel,
+  partitionKernel,
+  searchsortedKernel,
+  sortKernel,
+  type SearchSortedSide,
+} from './operations/ndarray/order.js';
+import {
+  chooseKernel,
+  clipKernel,
+  compressKernel,
+  conjKernel,
+  putKernel,
+  ravelKernel,
+  repeatKernel,
+  resizeKernel,
+  roundKernel,
+  squeezeKernel,
+  swapaxesKernel,
+  takeKernel,
+  type IndexModeOptions,
+} from './operations/ndarray/elementwise-indexing.js';
+import type { IndexMode, SortOptions } from './operations/ndarray/helpers.js';
 import {
   allocTypedArray,
   convertContiguousTypedArray,
@@ -55,7 +101,22 @@ import {
   type TensorTypedArray,
 } from './dtype-core.js';
 
-export type { EinsumSpec } from './einsum.js';
+export type {
+  EinsumOptimizeMode,
+  EinsumOptions,
+  EinsumPathOptions,
+  EinsumPathResult,
+  EinsumPathStep,
+  EinsumSpec,
+} from './einsum.js';
+export type {
+  AxisReductionOptions,
+  CumulativeOptions,
+  VarianceOptions,
+} from './operations/ndarray/reductions.js';
+export type { SearchSortedSide } from './operations/ndarray/order.js';
+export type { IndexModeOptions } from './operations/ndarray/elementwise-indexing.js';
+export type { IndexMode, SortKind, SortOptions } from './operations/ndarray/helpers.js';
 export type {
   TensorDtype,
   TensorDtypeAlias,
@@ -451,6 +512,26 @@ export class Tensor {
   /** Total bytes consumed by logical elements (`this.size * this.itemsize`, NumPy `ndarray.nbytes`). */
   get nbytes(): number {
     return Tensor.sizeOf(this.shape) * itemsizeOf(this._dtype);
+  }
+
+  /**
+   * View of this tensor with all axes reversed (NumPy `ndarray.T`).
+   * Equivalent to `this.transpose()`.
+   */
+  get T(): Tensor {
+    return this.transpose();
+  }
+
+  /**
+   * Matrix transpose view swapping the last two axes (NumPy 2.x `ndarray.mT`).
+   * Throws `RangeError` if `this.ndim < 2`.
+   */
+  get mT(): Tensor {
+    const rank = this.shape.length;
+    if (rank < 2) {
+      throw new RangeError(`Tensor.mT: matrix transpose with ndim=${rank} < 2 is undefined`);
+    }
+    return swapaxesKernel(Tensor, this, rank - 2, rank - 1);
   }
 
   /**
@@ -1893,8 +1974,284 @@ export class Tensor {
     return this.matmul(other);
   }
 
-  static einsum(spec: EinsumSpec, ...operands: Tensor[]): Tensor {
-    return einsum(Tensor, spec, operands);
+  // -------------------------------------------------------------------------
+  // NumPy ndarray-style reductions, ordering, elementwise & indexing (#1708)
+  // -------------------------------------------------------------------------
+
+  /** Element-wise complex conjugate (NumPy `ndarray.conj`). Returns a clone for real dtypes. */
+  conj(): Tensor {
+    return conjKernel(Tensor, this);
+  }
+
+  /** Alias of {@link conj} (NumPy `ndarray.conjugate`). */
+  conjugate(): Tensor {
+    return conjKernel(Tensor, this);
+  }
+
+  /**
+   * Test whether all elements along `axis` (or all axes) evaluate to truthy
+   * (NumPy `ndarray.all`). Returns a `'bool'` Tensor.
+   */
+  all(axis?: number | ReadonlyArray<number>, opts?: AxisReductionOptions): Tensor {
+    return allKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Test whether any element along `axis` (or all axes) evaluates to truthy
+   * (NumPy `ndarray.any`). Returns a `'bool'` Tensor.
+   */
+  any(axis?: number | ReadonlyArray<number>, opts?: AxisReductionOptions): Tensor {
+    return anyKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Indices of the maximum values along `axis` (or flattened when omitted),
+   * returning an `'int32'` Tensor (NumPy `ndarray.argmax`; first `NaN` wins).
+   */
+  argmax(axis?: number, opts?: AxisReductionOptions): Tensor {
+    return argmaxKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Indices of the minimum values along `axis` (or flattened when omitted),
+   * returning an `'int32'` Tensor (NumPy `ndarray.argmin`; first `NaN` wins).
+   */
+  argmin(axis?: number, opts?: AxisReductionOptions): Tensor {
+    return argminKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Variance along `axis` (or all axes) with `ddof` (default `0`) and `keepDims`
+   * (NumPy `ndarray.var`). Complex inputs return real variance.
+   */
+  var(axis?: number | ReadonlyArray<number>, opts?: VarianceOptions): Tensor {
+    return varKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Standard deviation along `axis` (or all axes) with `ddof` (default `0`)
+   * and `keepDims` (NumPy `ndarray.std`).
+   */
+  std(axis?: number | ReadonlyArray<number>, opts?: VarianceOptions): Tensor {
+    return stdKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Cumulative sum along `axis` (or flattened 1-D when omitted, NumPy `ndarray.cumsum`).
+   */
+  cumsum(axis?: number, opts?: CumulativeOptions): Tensor {
+    return cumsumKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Cumulative product along `axis` (or flattened 1-D when omitted, NumPy `ndarray.cumprod`).
+   */
+  cumprod(axis?: number, opts?: CumulativeOptions): Tensor {
+    return cumprodKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Indices that would sort this tensor along `axis` (default `-1`; `null`
+   * flattens), using stable merge sort with `NaN` last (NumPy `ndarray.argsort`).
+   */
+  argsort(axis: number | null = -1, opts?: SortOptions): Tensor {
+    return argsortKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Return a sorted copy of this tensor along `axis` (default `-1`; `null`
+   * flattens), placing `NaN` last (NumPy `sort`).
+   */
+  sort(axis: number | null = -1, opts?: SortOptions): Tensor {
+    return sortKernel(Tensor, this, axis, opts);
+  }
+
+  /**
+   * Indirect partition along `axis` (default `-1`; `null` flattens) by
+   * quickselect, returning `'int32'` indices (NumPy `ndarray.argpartition`).
+   */
+  argpartition(kth: number | ReadonlyArray<number>, axis: number | null = -1): Tensor {
+    return argpartitionKernel(Tensor, this, kth, axis);
+  }
+
+  /**
+   * Return a partitioned copy along `axis` (default `-1`; `null` flattens) so
+   * elements at `kth` occupy their final sorted positions (NumPy `partition`).
+   */
+  partition(kth: number | ReadonlyArray<number>, axis: number | null = -1): Tensor {
+    return partitionKernel(Tensor, this, kth, axis);
+  }
+
+  /**
+   * Find insertion indices into this sorted 1-D tensor (NumPy `ndarray.searchsorted`).
+   * Returns an `'int32'` Tensor matching the shape of `v`.
+   */
+  searchsorted(
+    v: Tensor | NestedTensorValue,
+    side: SearchSortedSide = 'left',
+    sorter?: ReadonlyArray<number> | Tensor
+  ): Tensor {
+    return searchsortedKernel(Tensor, this, v, side, sorter);
+  }
+
+  /**
+   * Return one 1-D `'int32'` Tensor per axis holding the row-major coordinates
+   * of all non-zero elements (NumPy `ndarray.nonzero`). Throws on 0-D tensors.
+   */
+  nonzero(): Tensor[] {
+    return nonzeroKernel(Tensor, this);
+  }
+
+  /**
+   * Clamp element values into `[min, max]` with NumPy broadcasting and `NaN`
+   * propagation (NumPy `ndarray.clip`).
+   */
+  clip(min?: Tensor | TensorScalarInput | null, max?: Tensor | TensorScalarInput | null): Tensor {
+    return clipKernel(Tensor, this, min, max);
+  }
+
+  /**
+   * Round elements to `decimals` decimal places using IEEE-754 half-to-even
+   * rounding (NumPy `ndarray.round`). Supports negative `decimals`.
+   */
+  round(decimals = 0): Tensor {
+    return roundKernel(Tensor, this, decimals);
+  }
+
+  /**
+   * Construct a tensor by selecting from `choices` using this tensor as an
+   * index array with NumPy broadcasting (NumPy `ndarray.choose`).
+   */
+  choose(
+    choices: Tensor | ReadonlyArray<Tensor | NestedTensorValue>,
+    opts?: IndexModeOptions
+  ): Tensor {
+    return chooseKernel(Tensor, this, choices, opts);
+  }
+
+  /**
+   * Return selected slices where `condition` is truthy along `axis` (or
+   * flattened when omitted, NumPy `ndarray.compress`).
+   */
+  compress(condition: ReadonlyArray<boolean | number> | Tensor, axis?: number): Tensor {
+    return compressKernel(Tensor, this, condition, axis);
+  }
+
+  /**
+   * Mutate elements in place at flat C-order `indices` with cycling `values`
+   * (NumPy `ndarray.put`). Returns `this` for chaining.
+   */
+  put(
+    indices: number | Tensor | NestedTensorValue,
+    values: Tensor | NestedTensorValue,
+    mode: IndexMode = 'raise'
+  ): this {
+    putKernel(Tensor, this, indices, values, mode);
+    return this;
+  }
+
+  /**
+   * Return a contiguous 1-D tensor (zero-copy view when contiguous or 1-D/0-D,
+   * contiguous copy otherwise; NumPy `ndarray.ravel`).
+   */
+  ravel(): Tensor {
+    return ravelKernel(Tensor, this);
+  }
+
+  /**
+   * Repeat elements along `axis` (or flattened 1-D when omitted; NumPy `ndarray.repeat`).
+   */
+  repeat(repeats: number | ReadonlyArray<number> | Tensor, axis?: number): Tensor {
+    return repeatKernel(Tensor, this, repeats, axis);
+  }
+
+  /**
+   * Return a new tensor with `newShape`, repeating elements cyclically if larger
+   * (or zero-filling if empty; NumPy `np.resize` semantics).
+   */
+  resize(newShape: ReadonlyArray<number>): Tensor {
+    return resizeKernel(Tensor, this, newShape);
+  }
+
+  /**
+   * Remove length-1 axes as a zero-copy strided view (NumPy `ndarray.squeeze`).
+   */
+  squeeze(axis?: number | ReadonlyArray<number>): Tensor {
+    return squeezeKernel(Tensor, this, axis);
+  }
+
+  /**
+   * Interchange two axes as a zero-copy strided view (NumPy `ndarray.swapaxes`).
+   */
+  swapaxes(axis1: number, axis2: number): Tensor {
+    return swapaxesKernel(Tensor, this, axis1, axis2);
+  }
+
+  /**
+   * Take elements at `indices` along `axis` (or flattened when omitted),
+   * supporting arbitrary-rank indices and `mode` (NumPy `ndarray.take`).
+   */
+  take(
+    indices: number | Tensor | NestedTensorValue,
+    axis?: number,
+    opts?: IndexModeOptions
+  ): Tensor {
+    return takeKernel(Tensor, this, indices, axis, opts);
+  }
+
+  /**
+   * Evaluate an Einstein summation given either a structured {@link EinsumSpec}
+   * or a NumPy 2.5.5 subscript string (e.g. `'ij,jk->ik'`, `'...ij,...jk->...ik'`,
+   * `'ii->i'`, `'ii'`).
+   */
+  static einsum(spec: EinsumSpec, ...operands: Tensor[]): Tensor;
+  static einsum(subscripts: string, ...operands: Tensor[]): Tensor;
+  static einsum(subscripts: string, operands: ReadonlyArray<Tensor>, opts?: EinsumOptions): Tensor;
+  static einsum(
+    spec: string | EinsumSpec,
+    ...rest: ReadonlyArray<Tensor | ReadonlyArray<Tensor> | EinsumOptions | undefined>
+  ): Tensor {
+    if (typeof spec === 'string') {
+      if (rest.length >= 1 && Array.isArray(rest[0])) {
+        const rawOps = rest[0] as ReadonlyArray<unknown>;
+        const ops = rawOps.map((o) => asTensorOperand('einsum', o));
+        const opts = rest[1] as EinsumOptions | undefined;
+        return einsumStringKernel(Tensor, spec, ops, opts);
+      }
+      const ops = rest.map((o) => asTensorOperand('einsum', o));
+      return einsumStringKernel(Tensor, spec, ops);
+    }
+    if (typeof spec === 'object' && spec !== null && 'contractions' in spec && 'free' in spec) {
+      const ops = rest.map((o) => asTensorOperand('einsum', o));
+      return einsumSpecKernel(Tensor, spec, ops);
+    }
+    throw new TypeError('Tensor.einsum: first argument must be a subscript string or EinsumSpec');
+  }
+
+  /**
+   * Plan an optimal or greedy pairwise contraction schedule for an einsum
+   * subscript string (NumPy 2.5.5 `einsum_path`).
+   */
+  static einsumPath(
+    subscripts: string,
+    operands: ReadonlyArray<Tensor | ReadonlyArray<number>>,
+    opts?: EinsumPathOptions
+  ): EinsumPathResult {
+    const shapes = operands.map((op) => {
+      if (op instanceof Tensor) return op.shape;
+      if (Array.isArray(op)) {
+        for (const d of op) {
+          if (typeof d !== 'number' || !Number.isInteger(d) || d < 0) {
+            throw new RangeError(
+              `Tensor.einsumPath: shape dimensions must be non-negative integers, got ${String(d)}`
+            );
+          }
+        }
+        return op;
+      }
+      throw new TypeError('Tensor.einsumPath: operands must be Tensor instances or shape arrays');
+    });
+    return einsumPathKernel(subscripts, shapes, opts);
   }
 
   // -------------------------------------------------------------------------

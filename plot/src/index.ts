@@ -27,4 +27,33 @@ export { contour } from './charts/contour.js';
 export { overlay } from './charts/overlay.js';
 export { surface } from './three/surface.js';
 export { scatter3d, curve3d } from './three/points3d.js';
+export { polar } from './charts/polar.js';
+export type { PolarData, PolarFunction, PolarOptions, PolarSeries } from './charts/polar.js';
+export {
+  createMesh,
+  createSpace,
+  pol2xy,
+  xy2pol,
+  cyl2xyz,
+  xyz2cyl,
+  sph2xyz,
+  xyz2sph,
+} from '@danielsimonjr/mathts-functions';
+export type {
+  Coord2Input,
+  Coord2Tuple,
+  Coord3Input,
+  Coord3Tuple,
+  CoordinateMap3D,
+  CreateMeshOptions,
+  CreateSpaceOptions,
+  MeshCallbackReturn,
+  MeshFunction,
+  MeshFunctionTuple,
+  MeshResult,
+  ParametricTriple,
+  SpaceCurveFunction,
+  SpaceCurveFunctionTuple,
+  SpaceResult,
+} from '@danielsimonjr/mathts-functions';
 export { viridis } from './render/palette.js';
