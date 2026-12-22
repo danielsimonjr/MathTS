@@ -651,7 +651,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1467 exports).
+> `@danielsimonjr/mathts-functions` (1522 exports).
 
 ### Functions by category
 
@@ -1606,6 +1606,59 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
+**Control Systems** (51):
+`abcd_normalize` (control)
+`abcdNormalize` (control)
+`allmargin` (control)
+`bode` (control)
+`connect` (control)
+`controllabilityMatrix` (control)
+`ctrb` (control)
+`damp` (control)
+`dbode` (control)
+`dcgain` (control)
+`dfreqresp` (control)
+`dimpulse` (control)
+`dlqr` (control)
+`dlsim` (control)
+`dlti` (control)
+`dstep` (control)
+`feedback` (control)
+`freqresp` (control)
+`freqs` (control)
+`h2Norm` (control)
+`hinfNorm` (control)
+`impulse` (control)
+`initial` (control)
+`isLtiModel` (control)
+`kalmanEstimator` (control)
+`lqr` (control)
+`lsim` (control)
+`lsiminfo` (control)
+`lti` (control)
+`ltiNorm` (control)
+`margin` (control)
+`observabilityMatrix` (control)
+`obsv` (control)
+`parallel` (control)
+`place` (control)
+`place_poles` (control)
+`placePoles` (control)
+`pole` (control)
+`seriesConnect` (control)
+`ss` (control)
+`ss2zpk` (control)
+`stateFeedbackGains` (control)
+`stateResponse` (control)
+`step` (control)
+`stepinfo` (control)
+`systemsModelFeedbackConnect` (control)
+`systemsModelSeriesConnect` (control)
+`tf` (control)
+`zero` (control)
+`zpk` (control)
+`zpk2ss` (control)
+
 **Geometry** (82):
 `alphaShape` (geometry)
 `angle2D` (typed)
@@ -2148,7 +2201,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (17)
+### Classes & types (21)
 
 `ArgumentsError`
 `CenteredInterval`
@@ -2167,6 +2220,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `QMCEngine`
 `Sobol`
 `Spa`
+`StateSpaceModel`
+`TransferFunctionModel`
+`ZerosPolesGain`
+`ZerosPolesGainModel`
 
 ### Namespace aggregates (16)
 

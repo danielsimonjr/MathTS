@@ -877,6 +877,16 @@
       "names": ["digits"],
       "filesGlob": ["core/src/numeric/number.ts", "core/src/numeric/precision.ts"],
       "reason": "#1607: Two unrelated functions share the name on distinct entry points. core/src/numeric/number.ts exports the internal mathjs helper digits(value: number) on @danielsimonjr/mathts-core/internal (counts significant digits of a JS number for compat). core/src/numeric/precision.ts exports the public MATLAB-style digits(n?: number) on @danielsimonjr/mathts-core, @danielsimonjr/mathts-numbers, and @danielsimonjr/mathts-functions (queries/updates BigNumber working precision)."
+    },
+    {
+      "names": ["step"],
+      "filesGlob": ["plot/src/charts/marks2d.ts", "functions/src/control/simulation.ts"],
+      "reason": "#1665: Unrelated homonyms in distinct packages — plot/src/charts/marks2d.ts is the 2D step-chart plot mark on @danielsimonjr/mathts-plot, whereas functions/src/control/simulation.ts is the LTI system step response (scipy.signal.step / MATLAB step) on @danielsimonjr/mathts-functions."
+    },
+    {
+      "names": ["initial"],
+      "filesGlob": ["core/src/collections/array.ts", "functions/src/control/simulation.ts"],
+      "reason": "#1665: Unrelated homonyms on distinct entry points — core/src/collections/array.ts is the internal array helper returning all elements except the last on @danielsimonjr/mathts-core/internal, whereas functions/src/control/simulation.ts is the LTI state-space zero-input initial-condition response (MATLAB initial) on @danielsimonjr/mathts-functions."
     }
   ]
 }
