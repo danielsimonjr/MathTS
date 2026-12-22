@@ -27,14 +27,20 @@ export interface VarianceTestResult {
  * prerequisite). Robust to non-normality — it runs a one-way ANOVA F-test on the
  * absolute deviations from each group's center. `center` defaults to `'median'`
  * (the Brown–Forsythe variant, scipy's default); `'mean'` gives the original
- * Levene test. Pinned to `scipy.stats.levene`.
+ * Levene test, and `'trimmed'` uses the 10% trimmed mean (5% per tail).
+ * Pinned to `scipy.stats.levene`.
  *
  * @example leveneTest([[8.1,8.3,7.9],[9.1,9.5,8.9]]) // { statistic, pValue, degreesOfFreedom }
  */
 export function leveneTest(
   groupsInput: NativeMatrixInput<f64[][]>,
-  center: 'median' | 'mean' = 'median'
+  center: 'median' | 'mean' | 'trimmed' = 'median'
 ): VarianceTestResult {
+  if (center !== 'median' && center !== 'mean' && center !== 'trimmed') {
+    throw new TypeError(
+      `leveneTest: center must be 'median', 'mean', or 'trimmed' (got ${typeof center === 'string' ? JSON.stringify(center) : typeof center})`
+    );
+  }
   const groups: f64[][] = nativeMatrixRows(groupsInput);
   const k = groups.length;
   if (k < 2) throw new Error('leveneTest: need at least 2 groups');
@@ -43,9 +49,16 @@ export function leveneTest(
     if (g.length < 1) throw new Error('leveneTest: every group must be non-empty');
     N += g.length;
   }
+  const _trimmedCenter = (arr: f64[], prop = 0.05): f64 => {
+    const s = arr.slice().sort((a, b) => a - b);
+    const cut = Math.floor(s.length * prop);
+    const slice = s.slice(cut, s.length - cut);
+    return _mean(slice.length > 0 ? slice : s);
+  };
   // z_ij = |x_ij − center_i|, then a one-way ANOVA F on the z's.
   const z = groups.map((g) => {
-    const c = center === 'median' ? _median(g) : _mean(g);
+    const c =
+      center === 'median' ? _median(g) : center === 'mean' ? _mean(g) : _trimmedCenter(g, 0.05);
     return g.map((x) => Math.abs(x - c));
   });
   const allZ: f64[] = [];
@@ -60,6 +73,17 @@ export function leveneTest(
   }
   const W = ((N - k) / (k - 1)) * (num / den);
   return { statistic: W, pValue: _fPValue(W, k - 1, N - k), degreesOfFreedom: [k - 1, N - k] };
+}
+
+/**
+ * Brown–Forsythe test for equality of variances across ≥2 groups (median-centered
+ * Levene test; Mathematica `BrownForsytheTest`). Robust to skewed distributions.
+ *
+ * @param groupsInput - Array of sample arrays (at least 2 non-empty groups)
+ * @returns Test result `{ statistic, pValue, degreesOfFreedom: [k - 1, N - k] }`
+ */
+export function brownForsytheTest(groupsInput: NativeMatrixInput<f64[][]>): VarianceTestResult {
+  return leveneTest(groupsInput, 'median');
 }
 
 /**

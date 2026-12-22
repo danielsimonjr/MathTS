@@ -5289,6 +5289,21 @@
       "AlphaShapeResult": {
         "kind": "type"
       },
+      "AndersonDarlingDist": {
+        "kind": "type"
+      },
+      "AndersonDarlingOptions": {
+        "kind": "type"
+      },
+      "AndersonDarlingResult": {
+        "kind": "type"
+      },
+      "AndersonKsampOptions": {
+        "kind": "type"
+      },
+      "AndersonKsampResult": {
+        "kind": "type"
+      },
       "Anova2Effect": {
         "kind": "type"
       },
@@ -5296,6 +5311,18 @@
         "kind": "type"
       },
       "AnovaResult": {
+        "kind": "type"
+      },
+      "AnovaTableRow": {
+        "kind": "type"
+      },
+      "AnovanOptions": {
+        "kind": "type"
+      },
+      "AnovanResult": {
+        "kind": "type"
+      },
+      "AnsariOptions": {
         "kind": "type"
       },
       "AnySparseMatrix": {
@@ -5322,6 +5349,15 @@
       "AsinhCallable": {
         "kind": "type"
       },
+      "AssociationTestResult": {
+        "kind": "type"
+      },
+      "AssumptionCheck": {
+        "kind": "type"
+      },
+      "AssumptionTargetTest": {
+        "kind": "type"
+      },
       "Atan2dCallable": {
         "kind": "type"
       },
@@ -5335,6 +5371,12 @@
         "kind": "type"
       },
       "BSplineTuple": {
+        "kind": "type"
+      },
+      "BaringhausHenzeOptions": {
+        "kind": "type"
+      },
+      "BarnardExactOptions": {
         "kind": "type"
       },
       "BellmanFordResult": {
@@ -5358,13 +5400,25 @@
       "BicgstablOptions": {
         "kind": "type"
       },
+      "BinomialTestOptions": {
+        "kind": "type"
+      },
       "BiquadCoefficients": {
+        "kind": "type"
+      },
+      "BlomqvistBetaOptions": {
+        "kind": "type"
+      },
+      "BootstrapCIMethod": {
         "kind": "type"
       },
       "BootstrapCIOptions": {
         "kind": "type"
       },
       "BootstrapOptions": {
+        "kind": "type"
+      },
+      "BoschlooExactOptions": {
         "kind": "type"
       },
       "Bound": {
@@ -5382,14 +5436,29 @@
       "BridgeMatrix": {
         "kind": "type"
       },
+      "BrunnerMunzelOptions": {
+        "kind": "type"
+      },
       "BsrMatrix": {
         "kind": "function"
+      },
+      "BwsTestOptions": {
+        "kind": "type"
       },
       "CAS_BATCH_THRESHOLD": {
         "kind": "number"
       },
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "CanonCorrResult": {
+        "kind": "type"
+      },
+      "CanonCorrStats": {
+        "kind": "type"
+      },
+      "CanonVarsResult": {
+        "kind": "type"
       },
       "Cartesian2DCoordinates": {
         "kind": "type"
@@ -5398,6 +5467,9 @@
         "kind": "type"
       },
       "CcepsResult": {
+        "kind": "type"
+      },
+      "CdfSpec": {
         "kind": "type"
       },
       "CenteredInterval": {
@@ -5411,6 +5483,9 @@
       },
       "Chain": {
         "kind": "function"
+      },
+      "ChatterjeeXiOptions": {
+        "kind": "type"
       },
       "Chi2ContingencyOptions": {
         "kind": "type"
@@ -5442,6 +5517,15 @@
       "CochranQResult": {
         "kind": "type"
       },
+      "CoefTestModelInput": {
+        "kind": "type"
+      },
+      "CoefTestResult": {
+        "kind": "type"
+      },
+      "CombinePvaluesOptions": {
+        "kind": "type"
+      },
       "CompileScalarOptions": {
         "kind": "type"
       },
@@ -5469,10 +5553,19 @@
       "ConnectedComponentsResult": {
         "kind": "type"
       },
+      "ConoverTestResult": {
+        "kind": "type"
+      },
       "ConstrainedOptions": {
         "kind": "type"
       },
       "ConstrainedResult": {
+        "kind": "type"
+      },
+      "ContingencyAssociationMethod": {
+        "kind": "type"
+      },
+      "ContingencyAssociationOptions": {
         "kind": "type"
       },
       "ConvMode": {
@@ -5523,10 +5616,22 @@
       "CptOptions": {
         "kind": "type"
       },
+      "CramerVonMises2SampOptions": {
+        "kind": "type"
+      },
       "CreateMeshOptions": {
         "kind": "type"
       },
       "CreateSpaceOptions": {
+        "kind": "type"
+      },
+      "CrosstabOptions": {
+        "kind": "type"
+      },
+      "CrosstabResult": {
+        "kind": "type"
+      },
+      "CrosstabValue": {
         "kind": "type"
       },
       "CscCallable": {
@@ -5637,6 +5742,12 @@
       "DualFn": {
         "kind": "type"
       },
+      "DunnettOptions": {
+        "kind": "type"
+      },
+      "DunnettResult": {
+        "kind": "type"
+      },
       "EARTH_RADIUS_KM": {
         "kind": "number"
       },
@@ -5679,6 +5790,9 @@
       "EmdResult": {
         "kind": "type"
       },
+      "EppsSingletonOptions": {
+        "kind": "type"
+      },
       "EquilibrateResult": {
         "kind": "type"
       },
@@ -5686,6 +5800,9 @@
         "kind": "type"
       },
       "EvaluateCallable": {
+        "kind": "type"
+      },
+      "Exact2x2Result": {
         "kind": "type"
       },
       "ExactData": {
@@ -5706,6 +5823,9 @@
       "FTestResult": {
         "kind": "type"
       },
+      "FactorLabel": {
+        "kind": "type"
+      },
       "Fft1DOptions": {
         "kind": "type"
       },
@@ -5724,6 +5844,9 @@
       "FindRootOptions": {
         "kind": "type"
       },
+      "FisherExactOptions": {
+        "kind": "type"
+      },
       "FisherExactResult": {
         "kind": "type"
       },
@@ -5736,7 +5859,13 @@
       "FitScalarResult": {
         "kind": "type"
       },
+      "FitrmOptions": {
+        "kind": "type"
+      },
       "FixedPointOptions": {
+        "kind": "type"
+      },
+      "FlignerOptions": {
         "kind": "type"
       },
       "ForcingFunction": {
@@ -5892,6 +6021,24 @@
       "GmresOptions": {
         "kind": "type"
       },
+      "GoodmanKruskalGammaResult": {
+        "kind": "type"
+      },
+      "GoodnessOfFitCustomDist": {
+        "kind": "type"
+      },
+      "GoodnessOfFitDistName": {
+        "kind": "type"
+      },
+      "GoodnessOfFitOptions": {
+        "kind": "type"
+      },
+      "GoodnessOfFitResult": {
+        "kind": "type"
+      },
+      "GoodnessOfFitStatistic": {
+        "kind": "type"
+      },
       "GpuChainOptions": {
         "kind": "type"
       },
@@ -5905,6 +6052,9 @@
         "kind": "type"
       },
       "GpuReduceOp": {
+        "kind": "type"
+      },
+      "GroupMeanEntry": {
         "kind": "type"
       },
       "HalfspaceIntersectionResult": {
@@ -6093,6 +6243,15 @@
       "LogCallable": {
         "kind": "type"
       },
+      "LogRankOptions": {
+        "kind": "type"
+      },
+      "LogRankResult": {
+        "kind": "type"
+      },
+      "LogRankWeight": {
+        "kind": "type"
+      },
       "LogisticRegressionOptions": {
         "kind": "type"
       },
@@ -6135,10 +6294,52 @@
       "MadCallable": {
         "kind": "type"
       },
+      "MannWhitneyMethod": {
+        "kind": "type"
+      },
+      "MannWhitneyOptions": {
+        "kind": "type"
+      },
       "MannWhitneyResult": {
         "kind": "type"
       },
+      "Manova1Options": {
+        "kind": "type"
+      },
+      "Manova1Result": {
+        "kind": "type"
+      },
+      "ManovaEffectResult": {
+        "kind": "type"
+      },
+      "ManovaOptions": {
+        "kind": "type"
+      },
+      "ManovaResult": {
+        "kind": "type"
+      },
+      "ManovaStatsBundle": {
+        "kind": "type"
+      },
       "MappableMatrix": {
+        "kind": "type"
+      },
+      "MardiaCombinedResult": {
+        "kind": "type"
+      },
+      "MardiaKurtosisResult": {
+        "kind": "type"
+      },
+      "MardiaSkewnessResult": {
+        "kind": "type"
+      },
+      "MardiaTestOptions": {
+        "kind": "type"
+      },
+      "MarginalMeanEntry": {
+        "kind": "type"
+      },
+      "MargmeanOptions": {
         "kind": "type"
       },
       "MassProperties2D": {
@@ -6169,6 +6370,9 @@
         "kind": "type"
       },
       "MatrixValue": {
+        "kind": "type"
+      },
+      "MauchlyResult": {
         "kind": "type"
       },
       "MaxFlowResult": {
@@ -6219,10 +6423,22 @@
       "ModeCallable": {
         "kind": "type"
       },
+      "ModelAnovaResult": {
+        "kind": "type"
+      },
       "MonteCarloOptions": {
         "kind": "type"
       },
       "MonteCarloResult": {
+        "kind": "type"
+      },
+      "MonteCarloTestOptions": {
+        "kind": "type"
+      },
+      "MonteCarloTestResult": {
+        "kind": "type"
+      },
+      "MoodScaleTestOptions": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -6237,6 +6453,12 @@
       "MultipleTestMethod": {
         "kind": "type"
       },
+      "MultiscaleGraphcorrOptions": {
+        "kind": "type"
+      },
+      "MultiscaleGraphcorrResult": {
+        "kind": "type"
+      },
       "MultivariateDistribution": {
         "kind": "type"
       },
@@ -6247,6 +6469,9 @@
         "kind": "type"
       },
       "MultivariateNormalQMCOptions": {
+        "kind": "type"
+      },
+      "MultivariateStatDetail": {
         "kind": "type"
       },
       "MutationWeightKey": {
@@ -6321,6 +6546,12 @@
       "ODESolution": {
         "kind": "type"
       },
+      "OddsRatioOptions": {
+        "kind": "type"
+      },
+      "OddsRatioResult": {
+        "kind": "type"
+      },
       "OlsOptions": {
         "kind": "type"
       },
@@ -6336,6 +6567,9 @@
       "OptimizeResult": {
         "kind": "type"
       },
+      "OrdinalAssociationOptions": {
+        "kind": "type"
+      },
       "OrthOptions": {
         "kind": "type"
       },
@@ -6349,6 +6583,15 @@
         "kind": "type"
       },
       "PageRankResult": {
+        "kind": "type"
+      },
+      "PageTrendTestOptions": {
+        "kind": "type"
+      },
+      "PageTrendTestResult": {
+        "kind": "type"
+      },
+      "PairedZTestOptions": {
         "kind": "type"
       },
       "ParabolicBC": {
@@ -6381,6 +6624,12 @@
       "PcgOptions": {
         "kind": "type"
       },
+      "PearsonCorrelationTestOptions": {
+        "kind": "type"
+      },
+      "PearsonCorrelationTestResult": {
+        "kind": "type"
+      },
       "PeriodicSingularity": {
         "kind": "type"
       },
@@ -6388,6 +6637,9 @@
         "kind": "type"
       },
       "PermutationOptions": {
+        "kind": "type"
+      },
+      "PermutationType": {
         "kind": "type"
       },
       "PhysicsEvaluateOptions": {
@@ -6403,6 +6655,9 @@
         "kind": "type"
       },
       "PoissonDiskOptions": {
+        "kind": "type"
+      },
+      "PoissonMeansTestOptions": {
         "kind": "type"
       },
       "Polar2DCoordinates": {
@@ -6430,6 +6685,9 @@
         "kind": "type"
       },
       "ProcrustesResult": {
+        "kind": "type"
+      },
+      "ProportionCIMethod": {
         "kind": "type"
       },
       "ProportionZResult": {
@@ -6567,6 +6825,24 @@
       "QuadResult": {
         "kind": "type"
       },
+      "QuantileTestOptions": {
+        "kind": "type"
+      },
+      "QuantileTestResult": {
+        "kind": "type"
+      },
+      "RanksumsOptions": {
+        "kind": "type"
+      },
+      "RanovaResult": {
+        "kind": "type"
+      },
+      "RanovaRow": {
+        "kind": "type"
+      },
+      "RatioConfidenceInterval": {
+        "kind": "type"
+      },
       "RationalDimension": {
         "kind": "type"
       },
@@ -6594,8 +6870,14 @@
       "RegularizedRegressionResult": {
         "kind": "type"
       },
+      "RelativeRiskResult": {
+        "kind": "type"
+      },
       "RemezType": {
         "kind": "type"
+      },
+      "RepeatedMeasuresModel": {
+        "kind": "function"
       },
       "RidgeOptions": {
         "kind": "type"
@@ -6690,7 +6972,13 @@
       "Shape": {
         "kind": "type"
       },
+      "ShapeTestOptions": {
+        "kind": "type"
+      },
       "ShapiroWilkResult": {
+        "kind": "type"
+      },
+      "SiegelTukeyOptions": {
         "kind": "type"
       },
       "SimplifyOptions": {
@@ -6733,6 +7021,9 @@
         "kind": "type"
       },
       "SolveResult": {
+        "kind": "type"
+      },
+      "SomersDResult": {
         "kind": "type"
       },
       "Spa": {
@@ -6792,10 +7083,16 @@
       "SpbandwidthResult": {
         "kind": "type"
       },
+      "SpearmanRhoOptions": {
+        "kind": "type"
+      },
       "SphericalCoordinates": {
         "kind": "type"
       },
       "SphericalVoronoiResult": {
+        "kind": "type"
+      },
+      "SphericityEpsilonResult": {
         "kind": "type"
       },
       "SpiluOptions": {
@@ -6813,7 +7110,16 @@
       "SqrtCallable": {
         "kind": "type"
       },
+      "StatPValueResult": {
+        "kind": "type"
+      },
       "StateSpace": {
+        "kind": "type"
+      },
+      "StatisticalPowerOptions": {
+        "kind": "type"
+      },
+      "StatisticalPowerResult": {
         "kind": "type"
       },
       "StdCallable": {
@@ -6846,8 +7152,14 @@
       "StringResult": {
         "kind": "type"
       },
+      "StudentTTestOptions": {
+        "kind": "type"
+      },
       "SuperLU": {
         "kind": "function"
+      },
+      "SurvivalGroup": {
+        "kind": "type"
       },
       "SvdsOptions": {
         "kind": "type"
@@ -6856,6 +7168,9 @@
         "kind": "type"
       },
       "SymbfactResult": {
+        "kind": "type"
+      },
+      "TTestFromStatsOptions": {
         "kind": "type"
       },
       "TTestPowerAlternative": {
@@ -6874,6 +7189,9 @@
         "kind": "type"
       },
       "TanhSinhOptions": {
+        "kind": "type"
+      },
+      "TestAlternative": {
         "kind": "type"
       },
       "TransferFunction": {
@@ -6915,10 +7233,31 @@
       "VarianceCallable": {
         "kind": "type"
       },
+      "VarianceComponentOptions": {
+        "kind": "type"
+      },
+      "VarianceComponentResult": {
+        "kind": "type"
+      },
+      "VarianceEquivalenceMethod": {
+        "kind": "type"
+      },
+      "VarianceEquivalenceOptions": {
+        "kind": "type"
+      },
+      "VarianceEquivalenceResult": {
+        "kind": "type"
+      },
       "VarianceTestResult": {
         "kind": "type"
       },
       "VectorField": {
+        "kind": "type"
+      },
+      "VerifyAssumptionsOptions": {
+        "kind": "type"
+      },
+      "VerifyAssumptionsResult": {
         "kind": "type"
       },
       "VmdOptions": {
@@ -6933,7 +7272,19 @@
       "WASM_INTERP_THRESHOLD": {
         "kind": "number"
       },
+      "WeightedTauOptions": {
+        "kind": "type"
+      },
+      "WilcoxonMethod": {
+        "kind": "type"
+      },
+      "WilcoxonOptions": {
+        "kind": "type"
+      },
       "WilcoxonResult": {
+        "kind": "type"
+      },
+      "WilcoxonZeroMethod": {
         "kind": "type"
       },
       "WindowOptions": {
@@ -7014,6 +7365,9 @@
       "airyBi": {
         "kind": "function"
       },
+      "alexandergovern": {
+        "kind": "function"
+      },
       "alphaShape": {
         "kind": "function"
       },
@@ -7021,6 +7375,9 @@
         "kind": "function"
       },
       "andersonDarlingTest": {
+        "kind": "function"
+      },
+      "andersonKsamp": {
         "kind": "function"
       },
       "angle2D": {
@@ -7033,6 +7390,12 @@
         "kind": "function"
       },
       "anova2": {
+        "kind": "function"
+      },
+      "anovan": {
+        "kind": "function"
+      },
+      "ansari": {
         "kind": "function"
       },
       "apart": {
@@ -7120,6 +7483,12 @@
         "kind": "object"
       },
       "bandpassFilter": {
+        "kind": "function"
+      },
+      "baringhausHenzeTest": {
+        "kind": "function"
+      },
+      "barnardExact": {
         "kind": "function"
       },
       "barnesG": {
@@ -7266,6 +7635,9 @@
       "blockDiag": {
         "kind": "function"
       },
+      "blomqvistBetaTest": {
+        "kind": "function"
+      },
       "bohmanWindow": {
         "kind": "function"
       },
@@ -7284,7 +7656,16 @@
       "bootstrapCI": {
         "kind": "function"
       },
+      "boschlooExact": {
+        "kind": "function"
+      },
       "boundingBox": {
+        "kind": "function"
+      },
+      "brownForsytheTest": {
+        "kind": "function"
+      },
+      "brunnermunzel": {
         "kind": "function"
       },
       "bspline": {
@@ -7302,7 +7683,16 @@
       "buttord": {
         "kind": "function"
       },
+      "bwsTest": {
+        "kind": "function"
+      },
       "cancel": {
+        "kind": "function"
+      },
+      "canoncorr": {
+        "kind": "function"
+      },
+      "canonvars": {
         "kind": "function"
       },
       "care": {
@@ -7387,6 +7777,9 @@
         "kind": "function"
       },
       "characteristicPolynomial": {
+        "kind": "function"
+      },
+      "chatterjeexi": {
         "kind": "function"
       },
       "cheby1": {
@@ -7491,6 +7884,9 @@
       "coefficientList": {
         "kind": "function"
       },
+      "coeftest": {
+        "kind": "function"
+      },
       "cohensD": {
         "kind": "function"
       },
@@ -7525,6 +7921,9 @@
         "kind": "function"
       },
       "combine": {
+        "kind": "function"
+      },
+      "combinePvalues": {
         "kind": "function"
       },
       "companion": {
@@ -7593,7 +7992,16 @@
       "connectedComponents": {
         "kind": "function"
       },
+      "conoverTest": {
+        "kind": "function"
+      },
       "cont2discrete": {
+        "kind": "function"
+      },
+      "contingencyAssociation": {
+        "kind": "function"
+      },
+      "contingencyMargins": {
         "kind": "function"
       },
       "continuedFraction": {
@@ -7696,6 +8104,12 @@
         "kind": "function"
       },
       "cpt": {
+        "kind": "function"
+      },
+      "cramerVonMises": {
+        "kind": "function"
+      },
+      "cramerVonMises2Samp": {
         "kind": "function"
       },
       "createAbs": {
@@ -7909,6 +8323,9 @@
         "kind": "function"
       },
       "crossoverSubtrees": {
+        "kind": "function"
+      },
+      "crosstab": {
         "kind": "function"
       },
       "csAmd": {
@@ -8205,6 +8622,12 @@
       "dtw": {
         "kind": "function"
       },
+      "dummyvar": {
+        "kind": "function"
+      },
+      "dunnett": {
+        "kind": "function"
+      },
       "durbinWatson": {
         "kind": "function"
       },
@@ -8298,6 +8721,9 @@
       "entropy": {
         "kind": "function"
       },
+      "eppsSingleton2Samp": {
+        "kind": "function"
+      },
       "equal": {
         "kind": "function"
       },
@@ -8374,6 +8800,9 @@
         "kind": "function"
       },
       "expand": {
+        "kind": "function"
+      },
+      "expectedFreq": {
         "kind": "function"
       },
       "expfit": {
@@ -8526,6 +8955,9 @@
       "fitScalarParameters": {
         "kind": "function"
       },
+      "fitrm": {
+        "kind": "function"
+      },
       "fix": {
         "kind": "function"
       },
@@ -8536,6 +8968,9 @@
         "kind": "function"
       },
       "flattopWindow": {
+        "kind": "function"
+      },
+      "fligner": {
         "kind": "function"
       },
       "floor": {
@@ -8763,6 +9198,12 @@
       "goertzel": {
         "kind": "function"
       },
+      "goodmanKruskalGammaTest": {
+        "kind": "function"
+      },
+      "goodnessOfFit": {
+        "kind": "function"
+      },
       "gpRegression": {
         "kind": "function"
       },
@@ -8812,6 +9253,9 @@
         "kind": "function"
       },
       "groupDelay": {
+        "kind": "function"
+      },
+      "groupmeans": {
         "kind": "function"
       },
       "gstd": {
@@ -8917,6 +9361,9 @@
         "kind": "function"
       },
       "hmean": {
+        "kind": "function"
+      },
+      "hoeffdingDTest": {
         "kind": "function"
       },
       "hotellingT2": {
@@ -9456,7 +9903,13 @@
       "kruskalWallis": {
         "kind": "function"
       },
+      "kuiperTest": {
+        "kind": "function"
+      },
       "kurtosis": {
+        "kind": "function"
+      },
+      "kurtosistest": {
         "kind": "function"
       },
       "lagrangeInterp": {
@@ -9606,6 +10059,9 @@
       "logNormalDist": {
         "kind": "function"
       },
+      "logRankTest": {
+        "kind": "function"
+      },
       "logdet": {
         "kind": "function"
       },
@@ -9702,10 +10158,28 @@
       "mannWhitneyTest": {
         "kind": "function"
       },
+      "manova": {
+        "kind": "function"
+      },
+      "manova1": {
+        "kind": "function"
+      },
       "map": {
         "kind": "function"
       },
       "mapSlices": {
+        "kind": "function"
+      },
+      "mardiaCombinedTest": {
+        "kind": "function"
+      },
+      "mardiaKurtosisTest": {
+        "kind": "function"
+      },
+      "mardiaSkewnessTest": {
+        "kind": "function"
+      },
+      "margmean": {
         "kind": "function"
       },
       "massProperties": {
@@ -9796,6 +10270,9 @@
         "kind": "function"
       },
       "matvec": {
+        "kind": "function"
+      },
+      "mauchly": {
         "kind": "function"
       },
       "max": {
@@ -9924,7 +10401,13 @@
       "monteCarloIntegrate": {
         "kind": "function"
       },
+      "monteCarloTest": {
+        "kind": "function"
+      },
       "moodMedianTest": {
+        "kind": "function"
+      },
+      "moodScaleTest": {
         "kind": "function"
       },
       "motzkin": {
@@ -9952,6 +10435,9 @@
         "kind": "function"
       },
       "multiplyScalar": {
+        "kind": "function"
+      },
+      "multiscaleGraphcorr": {
         "kind": "function"
       },
       "multivariateNormal": {
@@ -10134,6 +10620,9 @@
       "oct": {
         "kind": "function"
       },
+      "oddsRatio": {
+        "kind": "function"
+      },
       "odeAdaptiveStep": {
         "kind": "function"
       },
@@ -10180,6 +10669,12 @@
         "kind": "function"
       },
       "pageRank": {
+        "kind": "function"
+      },
+      "pageTrendTest": {
+        "kind": "function"
+      },
+      "pairedZTest": {
         "kind": "function"
       },
       "parabolicCylinderD": {
@@ -10317,6 +10812,9 @@
       "peakWidths": {
         "kind": "function"
       },
+      "pearsonCorrelationTest": {
+        "kind": "function"
+      },
       "pearsonr": {
         "kind": "function"
       },
@@ -10345,6 +10843,9 @@
         "kind": "function"
       },
       "piecewise": {
+        "kind": "function"
+      },
+      "pillaiTraceTest": {
         "kind": "function"
       },
       "pinv": {
@@ -10377,7 +10878,13 @@
       "pointInTriangle": {
         "kind": "function"
       },
+      "pointbiserialr": {
+        "kind": "function"
+      },
       "poissonDist": {
+        "kind": "function"
+      },
+      "poissonMeansTest": {
         "kind": "function"
       },
       "poissonPMF": {
@@ -10527,6 +11034,9 @@
       "quantileSeq": {
         "kind": "function"
       },
+      "quantileTest": {
+        "kind": "function"
+      },
       "quantumOfCirculation": {
         "kind": "object"
       },
@@ -10620,6 +11130,12 @@
       "rankdata": {
         "kind": "function"
       },
+      "ranksums": {
+        "kind": "function"
+      },
+      "ranova": {
+        "kind": "function"
+      },
       "rationalNullspace": {
         "kind": "function"
       },
@@ -10660,6 +11176,9 @@
         "kind": "object"
       },
       "reflectVector": {
+        "kind": "function"
+      },
+      "relativeRisk": {
         "kind": "function"
       },
       "remez": {
@@ -10920,6 +11439,9 @@
       "siegelSlopes": {
         "kind": "function"
       },
+      "siegelTukeyTest": {
+        "kind": "function"
+      },
       "siegelZ": {
         "kind": "function"
       },
@@ -10930,6 +11452,9 @@
         "kind": "function"
       },
       "signTest": {
+        "kind": "function"
+      },
+      "signedRankTest": {
         "kind": "function"
       },
       "signm": {
@@ -11010,6 +11535,9 @@
       "skewness": {
         "kind": "function"
       },
+      "skewtest": {
+        "kind": "function"
+      },
       "slerp": {
         "kind": "function"
       },
@@ -11065,6 +11593,9 @@
         "kind": "function"
       },
       "solveParameterDimensions": {
+        "kind": "function"
+      },
+      "somersd": {
         "kind": "function"
       },
       "sort": {
@@ -11130,7 +11661,13 @@
       "spearman": {
         "kind": "function"
       },
+      "spearmanRankTest": {
+        "kind": "function"
+      },
       "spearmanr": {
+        "kind": "function"
+      },
+      "spearmanrho": {
         "kind": "function"
       },
       "spectralClustering": {
@@ -11170,6 +11707,9 @@
         "kind": "function"
       },
       "sphericalVoronoi": {
+        "kind": "function"
+      },
+      "sphericityEpsilon": {
         "kind": "function"
       },
       "spheroidalAngular": {
@@ -11236,6 +11776,9 @@
         "kind": "function"
       },
       "ss2tf": {
+        "kind": "function"
+      },
+      "statisticalPower": {
         "kind": "function"
       },
       "std": {
@@ -11523,6 +12066,9 @@
       "truncatedNormalPDF": {
         "kind": "function"
       },
+      "ttestIndFromStats": {
+        "kind": "function"
+      },
       "tukeyHSD": {
         "kind": "function"
       },
@@ -11634,6 +12180,12 @@
       "variance": {
         "kind": "function"
       },
+      "varianceComponent": {
+        "kind": "function"
+      },
+      "varianceEquivalenceTest": {
+        "kind": "function"
+      },
       "variation": {
         "kind": "function"
       },
@@ -11682,6 +12234,9 @@
       "vec3Sub": {
         "kind": "function"
       },
+      "verifyTestAssumptions": {
+        "kind": "function"
+      },
       "vmd": {
         "kind": "function"
       },
@@ -11698,6 +12253,9 @@
         "kind": "function"
       },
       "wassersteinDistance": {
+        "kind": "function"
+      },
+      "watsonUSquareTest": {
         "kind": "function"
       },
       "wavedec": {
@@ -11727,6 +12285,9 @@
       "weightedVariance": {
         "kind": "function"
       },
+      "weightedtau": {
+        "kind": "function"
+      },
       "welchPSD": {
         "kind": "function"
       },
@@ -11743,6 +12304,9 @@
         "kind": "function"
       },
       "wilcoxon": {
+        "kind": "function"
+      },
+      "wilksWTest": {
         "kind": "function"
       },
       "wilsonInterval": {
@@ -15895,19 +16459,124 @@
   },
   "@danielsimonjr/mathts-statistics": {
     ".": {
+      "AndersonDarlingDist": {
+        "kind": "type"
+      },
+      "AndersonDarlingOptions": {
+        "kind": "type"
+      },
+      "AndersonDarlingResult": {
+        "kind": "type"
+      },
+      "AndersonKsampOptions": {
+        "kind": "type"
+      },
+      "AndersonKsampResult": {
+        "kind": "type"
+      },
       "Anova2Effect": {
         "kind": "type"
       },
       "Anova2Result": {
         "kind": "type"
       },
+      "AnovaTableRow": {
+        "kind": "type"
+      },
+      "AnovanOptions": {
+        "kind": "type"
+      },
+      "AnovanResult": {
+        "kind": "type"
+      },
+      "AnsariOptions": {
+        "kind": "type"
+      },
+      "AssociationTestResult": {
+        "kind": "type"
+      },
+      "AssumptionCheck": {
+        "kind": "type"
+      },
+      "AssumptionTargetTest": {
+        "kind": "type"
+      },
+      "BaringhausHenzeOptions": {
+        "kind": "type"
+      },
+      "BarnardExactOptions": {
+        "kind": "type"
+      },
+      "BinomialTestOptions": {
+        "kind": "type"
+      },
+      "BlomqvistBetaOptions": {
+        "kind": "type"
+      },
+      "BootstrapCIMethod": {
+        "kind": "type"
+      },
       "BootstrapCIOptions": {
+        "kind": "type"
+      },
+      "BoschlooExactOptions": {
+        "kind": "type"
+      },
+      "BrunnerMunzelOptions": {
+        "kind": "type"
+      },
+      "BwsTestOptions": {
+        "kind": "type"
+      },
+      "CanonCorrResult": {
+        "kind": "type"
+      },
+      "CanonCorrStats": {
+        "kind": "type"
+      },
+      "CanonVarsResult": {
+        "kind": "type"
+      },
+      "CdfSpec": {
+        "kind": "type"
+      },
+      "ChatterjeeXiOptions": {
+        "kind": "type"
+      },
+      "CoefTestModelInput": {
+        "kind": "type"
+      },
+      "CoefTestResult": {
+        "kind": "type"
+      },
+      "CombinePvaluesOptions": {
         "kind": "type"
       },
       "ConfidenceInterval": {
         "kind": "type"
       },
+      "ConoverTestResult": {
+        "kind": "type"
+      },
+      "ContingencyAssociationMethod": {
+        "kind": "type"
+      },
+      "ContingencyAssociationOptions": {
+        "kind": "type"
+      },
       "CorrelationTestResult": {
+        "kind": "type"
+      },
+      "CramerVonMises2SampOptions": {
+        "kind": "type"
+      },
+      "CrosstabOptions": {
+        "kind": "type"
+      },
+      "CrosstabResult": {
+        "kind": "type"
+      },
+      "CrosstabValue": {
         "kind": "type"
       },
       "DIST_WORKER_THRESHOLD": {
@@ -15925,6 +16594,30 @@
       "Distribution": {
         "kind": "type"
       },
+      "DunnettOptions": {
+        "kind": "type"
+      },
+      "DunnettResult": {
+        "kind": "type"
+      },
+      "EppsSingletonOptions": {
+        "kind": "type"
+      },
+      "Exact2x2Result": {
+        "kind": "type"
+      },
+      "FactorLabel": {
+        "kind": "type"
+      },
+      "FisherExactOptions": {
+        "kind": "type"
+      },
+      "FitrmOptions": {
+        "kind": "type"
+      },
+      "FlignerOptions": {
+        "kind": "type"
+      },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
       },
@@ -15932,6 +16625,27 @@
         "kind": "type"
       },
       "GeometricDiscrepancyOptions": {
+        "kind": "type"
+      },
+      "GoodmanKruskalGammaResult": {
+        "kind": "type"
+      },
+      "GoodnessOfFitCustomDist": {
+        "kind": "type"
+      },
+      "GoodnessOfFitDistName": {
+        "kind": "type"
+      },
+      "GoodnessOfFitOptions": {
+        "kind": "type"
+      },
+      "GoodnessOfFitResult": {
+        "kind": "type"
+      },
+      "GoodnessOfFitStatistic": {
+        "kind": "type"
+      },
+      "GroupMeanEntry": {
         "kind": "type"
       },
       "Halton": {
@@ -15955,6 +16669,72 @@
       "LinRegressResult": {
         "kind": "type"
       },
+      "LogRankOptions": {
+        "kind": "type"
+      },
+      "LogRankResult": {
+        "kind": "type"
+      },
+      "LogRankWeight": {
+        "kind": "type"
+      },
+      "MannWhitneyMethod": {
+        "kind": "type"
+      },
+      "MannWhitneyOptions": {
+        "kind": "type"
+      },
+      "Manova1Options": {
+        "kind": "type"
+      },
+      "Manova1Result": {
+        "kind": "type"
+      },
+      "ManovaEffectResult": {
+        "kind": "type"
+      },
+      "ManovaOptions": {
+        "kind": "type"
+      },
+      "ManovaResult": {
+        "kind": "type"
+      },
+      "ManovaStatsBundle": {
+        "kind": "type"
+      },
+      "MardiaCombinedResult": {
+        "kind": "type"
+      },
+      "MardiaKurtosisResult": {
+        "kind": "type"
+      },
+      "MardiaSkewnessResult": {
+        "kind": "type"
+      },
+      "MardiaTestOptions": {
+        "kind": "type"
+      },
+      "MarginalMeanEntry": {
+        "kind": "type"
+      },
+      "MargmeanOptions": {
+        "kind": "type"
+      },
+      "MauchlyResult": {
+        "kind": "type"
+      },
+      "ModelAnovaResult": {
+        "kind": "type"
+      },
+      "MonteCarloTestOptions": {
+        "kind": "type"
+      },
+      "MonteCarloTestResult": {
+        "kind": "type"
+      },
+      "MoodScaleTestOptions": {
+        "kind": "type"
+      },
       "MultinomialQMC": {
         "kind": "function"
       },
@@ -15962,6 +16742,12 @@
         "kind": "type"
       },
       "MultinomialQMCOptions": {
+        "kind": "type"
+      },
+      "MultiscaleGraphcorrOptions": {
+        "kind": "type"
+      },
+      "MultiscaleGraphcorrResult": {
         "kind": "type"
       },
       "MultivariateDistribution": {
@@ -15976,10 +16762,40 @@
       "MultivariateNormalQMCOptions": {
         "kind": "type"
       },
+      "MultivariateStatDetail": {
+        "kind": "type"
+      },
       "NormalityTestResult": {
         "kind": "type"
       },
+      "OddsRatioOptions": {
+        "kind": "type"
+      },
+      "OddsRatioResult": {
+        "kind": "type"
+      },
+      "OrdinalAssociationOptions": {
+        "kind": "type"
+      },
+      "PageTrendTestOptions": {
+        "kind": "type"
+      },
+      "PageTrendTestResult": {
+        "kind": "type"
+      },
+      "PairedZTestOptions": {
+        "kind": "type"
+      },
+      "PearsonCorrelationTestOptions": {
+        "kind": "type"
+      },
+      "PearsonCorrelationTestResult": {
+        "kind": "type"
+      },
       "PermutationOptions": {
+        "kind": "type"
+      },
+      "PermutationType": {
         "kind": "type"
       },
       "PoissonDisk": {
@@ -15989,6 +16805,12 @@
         "kind": "type"
       },
       "PoissonDiskOptions": {
+        "kind": "type"
+      },
+      "PoissonMeansTestOptions": {
+        "kind": "type"
+      },
+      "ProportionCIMethod": {
         "kind": "type"
       },
       "QMCEngine": {
@@ -16006,10 +16828,40 @@
       "QMCSeed": {
         "kind": "type"
       },
+      "QuantileTestOptions": {
+        "kind": "type"
+      },
+      "QuantileTestResult": {
+        "kind": "type"
+      },
+      "RanksumsOptions": {
+        "kind": "type"
+      },
+      "RanovaResult": {
+        "kind": "type"
+      },
+      "RanovaRow": {
+        "kind": "type"
+      },
+      "RatioConfidenceInterval": {
+        "kind": "type"
+      },
+      "RelativeRiskResult": {
+        "kind": "type"
+      },
+      "RepeatedMeasuresModel": {
+        "kind": "function"
+      },
       "SampleNOptions": {
         "kind": "type"
       },
       "ScaleOptions": {
+        "kind": "type"
+      },
+      "ShapeTestOptions": {
+        "kind": "type"
+      },
+      "SiegelTukeyOptions": {
         "kind": "type"
       },
       "Sobol": {
@@ -16018,16 +16870,97 @@
       "SobolOptions": {
         "kind": "type"
       },
+      "SomersDResult": {
+        "kind": "type"
+      },
+      "SpearmanRhoOptions": {
+        "kind": "type"
+      },
+      "SphericityEpsilonResult": {
+        "kind": "type"
+      },
+      "StatPValueResult": {
+        "kind": "type"
+      },
+      "StatisticalPowerOptions": {
+        "kind": "type"
+      },
+      "StatisticalPowerResult": {
+        "kind": "type"
+      },
+      "StudentTTestOptions": {
+        "kind": "type"
+      },
+      "SurvivalGroup": {
+        "kind": "type"
+      },
+      "TTestFromStatsOptions": {
+        "kind": "type"
+      },
+      "TestAlternative": {
+        "kind": "type"
+      },
+      "VarianceComponentOptions": {
+        "kind": "type"
+      },
+      "VarianceComponentResult": {
+        "kind": "type"
+      },
+      "VarianceEquivalenceMethod": {
+        "kind": "type"
+      },
+      "VarianceEquivalenceOptions": {
+        "kind": "type"
+      },
+      "VarianceEquivalenceResult": {
+        "kind": "type"
+      },
+      "VerifyAssumptionsOptions": {
+        "kind": "type"
+      },
+      "VerifyAssumptionsResult": {
+        "kind": "type"
+      },
+      "WeightedTauOptions": {
+        "kind": "type"
+      },
+      "WilcoxonMethod": {
+        "kind": "type"
+      },
+      "WilcoxonOptions": {
+        "kind": "type"
+      },
+      "WilcoxonZeroMethod": {
+        "kind": "type"
+      },
       "acf": {
         "kind": "function"
       },
+      "alexandergovern": {
+        "kind": "function"
+      },
       "andersonDarlingTest": {
+        "kind": "function"
+      },
+      "andersonKsamp": {
         "kind": "function"
       },
       "anova": {
         "kind": "function"
       },
       "anova2": {
+        "kind": "function"
+      },
+      "anovan": {
+        "kind": "function"
+      },
+      "ansari": {
+        "kind": "function"
+      },
+      "baringhausHenzeTest": {
+        "kind": "function"
+      },
+      "barnardExact": {
         "kind": "function"
       },
       "bartlettTest": {
@@ -16063,7 +16996,28 @@
       "binomialTest": {
         "kind": "function"
       },
+      "blomqvistBetaTest": {
+        "kind": "function"
+      },
       "bootstrapCI": {
+        "kind": "function"
+      },
+      "boschlooExact": {
+        "kind": "function"
+      },
+      "brownForsytheTest": {
+        "kind": "function"
+      },
+      "brunnermunzel": {
+        "kind": "function"
+      },
+      "bwsTest": {
+        "kind": "function"
+      },
+      "canoncorr": {
+        "kind": "function"
+      },
+      "canonvars": {
         "kind": "function"
       },
       "cauchyCDF": {
@@ -16073,6 +17027,9 @@
         "kind": "function"
       },
       "cauchyQuantile": {
+        "kind": "function"
+      },
+      "chatterjeexi": {
         "kind": "function"
       },
       "chiSquareTest": {
@@ -16087,10 +17044,25 @@
       "chiSquaredQuantile": {
         "kind": "function"
       },
+      "coeftest": {
+        "kind": "function"
+      },
       "combinations": {
         "kind": "function"
       },
       "combinationsWithRep": {
+        "kind": "function"
+      },
+      "combinePvalues": {
+        "kind": "function"
+      },
+      "conoverTest": {
+        "kind": "function"
+      },
+      "contingencyAssociation": {
+        "kind": "function"
+      },
+      "contingencyMargins": {
         "kind": "function"
       },
       "corr": {
@@ -16100,6 +17072,15 @@
         "kind": "function"
       },
       "cov": {
+        "kind": "function"
+      },
+      "cramerVonMises": {
+        "kind": "function"
+      },
+      "cramerVonMises2Samp": {
+        "kind": "function"
+      },
+      "crosstab": {
         "kind": "function"
       },
       "cummax": {
@@ -16138,10 +17119,22 @@
       "doubleFactorial": {
         "kind": "function"
       },
+      "dummyvar": {
+        "kind": "function"
+      },
+      "dunnett": {
+        "kind": "function"
+      },
       "entropy": {
         "kind": "function"
       },
+      "eppsSingleton2Samp": {
+        "kind": "function"
+      },
       "ewma": {
+        "kind": "function"
+      },
+      "expectedFreq": {
         "kind": "function"
       },
       "exponentialCDF": {
@@ -16174,6 +17167,12 @@
       "fisherExact": {
         "kind": "function"
       },
+      "fitrm": {
+        "kind": "function"
+      },
+      "fligner": {
+        "kind": "function"
+      },
       "friedmanTest": {
         "kind": "function"
       },
@@ -16201,6 +17200,15 @@
       "gmean": {
         "kind": "function"
       },
+      "goodmanKruskalGammaTest": {
+        "kind": "function"
+      },
+      "goodnessOfFit": {
+        "kind": "function"
+      },
+      "groupmeans": {
+        "kind": "function"
+      },
       "gumbelDist": {
         "kind": "function"
       },
@@ -16208,6 +17216,9 @@
         "kind": "function"
       },
       "hmean": {
+        "kind": "function"
+      },
+      "hoeffdingDTest": {
         "kind": "function"
       },
       "hotellingT2": {
@@ -16249,7 +17260,13 @@
       "kruskalWallis": {
         "kind": "function"
       },
+      "kuiperTest": {
+        "kind": "function"
+      },
       "kurtosis": {
+        "kind": "function"
+      },
+      "kurtosistest": {
         "kind": "function"
       },
       "laplaceCDF": {
@@ -16276,6 +17293,9 @@
       "logNormalDist": {
         "kind": "function"
       },
+      "logRankTest": {
+        "kind": "function"
+      },
       "logisticCDF": {
         "kind": "function"
       },
@@ -16295,6 +17315,27 @@
         "kind": "function"
       },
       "mannWhitneyTest": {
+        "kind": "function"
+      },
+      "manova": {
+        "kind": "function"
+      },
+      "manova1": {
+        "kind": "function"
+      },
+      "mardiaCombinedTest": {
+        "kind": "function"
+      },
+      "mardiaKurtosisTest": {
+        "kind": "function"
+      },
+      "mardiaSkewnessTest": {
+        "kind": "function"
+      },
+      "margmean": {
+        "kind": "function"
+      },
+      "mauchly": {
         "kind": "function"
       },
       "max": {
@@ -16327,6 +17368,12 @@
       "moment": {
         "kind": "function"
       },
+      "monteCarloTest": {
+        "kind": "function"
+      },
+      "moodScaleTest": {
+        "kind": "function"
+      },
       "movingAverage": {
         "kind": "function"
       },
@@ -16334,6 +17381,9 @@
         "kind": "function"
       },
       "multipleComparison": {
+        "kind": "function"
+      },
+      "multiscaleGraphcorr": {
         "kind": "function"
       },
       "multivariateNormal": {
@@ -16367,6 +17417,15 @@
         "kind": "function"
       },
       "normalQuantile": {
+        "kind": "function"
+      },
+      "oddsRatio": {
+        "kind": "function"
+      },
+      "pageTrendTest": {
+        "kind": "function"
+      },
+      "pairedZTest": {
         "kind": "function"
       },
       "parallelStatCorr": {
@@ -16429,6 +17488,9 @@
       "paretoDist": {
         "kind": "function"
       },
+      "pearsonCorrelationTest": {
+        "kind": "function"
+      },
       "pearsonr": {
         "kind": "function"
       },
@@ -16441,7 +17503,16 @@
       "pickRandom": {
         "kind": "function"
       },
+      "pillaiTraceTest": {
+        "kind": "function"
+      },
+      "pointbiserialr": {
+        "kind": "function"
+      },
       "poissonDist": {
+        "kind": "function"
+      },
+      "poissonMeansTest": {
         "kind": "function"
       },
       "poissonPMF": {
@@ -16468,6 +17539,9 @@
       "quantileSeq": {
         "kind": "function"
       },
+      "quantileTest": {
+        "kind": "function"
+      },
       "quickSelect": {
         "kind": "function"
       },
@@ -16480,7 +17554,16 @@
       "rankdata": {
         "kind": "function"
       },
+      "ranksums": {
+        "kind": "function"
+      },
+      "ranova": {
+        "kind": "function"
+      },
       "rayleighDist": {
+        "kind": "function"
+      },
+      "relativeRisk": {
         "kind": "function"
       },
       "risingFactorial": {
@@ -16498,19 +17581,43 @@
       "shapiroWilkTest": {
         "kind": "function"
       },
+      "siegelTukeyTest": {
+        "kind": "function"
+      },
+      "signedRankTest": {
+        "kind": "function"
+      },
       "skewness": {
+        "kind": "function"
+      },
+      "skewtest": {
         "kind": "function"
       },
       "softmax": {
         "kind": "function"
       },
+      "somersd": {
+        "kind": "function"
+      },
       "spearman": {
+        "kind": "function"
+      },
+      "spearmanRankTest": {
         "kind": "function"
       },
       "spearmanr": {
         "kind": "function"
       },
+      "spearmanrho": {
+        "kind": "function"
+      },
       "spectralClustering": {
+        "kind": "function"
+      },
+      "sphericityEpsilon": {
+        "kind": "function"
+      },
+      "statisticalPower": {
         "kind": "function"
       },
       "std": {
@@ -16555,6 +17662,9 @@
       "trimmedMean": {
         "kind": "function"
       },
+      "ttestIndFromStats": {
+        "kind": "function"
+      },
       "tukeyHSD": {
         "kind": "function"
       },
@@ -16576,13 +17686,31 @@
       "variance": {
         "kind": "function"
       },
+      "varianceComponent": {
+        "kind": "function"
+      },
+      "varianceEquivalenceTest": {
+        "kind": "function"
+      },
       "variation": {
+        "kind": "function"
+      },
+      "verifyTestAssumptions": {
+        "kind": "function"
+      },
+      "watsonUSquareTest": {
         "kind": "function"
       },
       "weibullDist": {
         "kind": "function"
       },
+      "weightedtau": {
+        "kind": "function"
+      },
       "wilcoxon": {
+        "kind": "function"
+      },
+      "wilksWTest": {
         "kind": "function"
       },
       "zscore": {
@@ -16861,6 +17989,21 @@
       "AdfullerResult": {
         "kind": "type"
       },
+      "AndersonDarlingDist": {
+        "kind": "type"
+      },
+      "AndersonDarlingOptions": {
+        "kind": "type"
+      },
+      "AndersonDarlingResult": {
+        "kind": "type"
+      },
+      "AndersonKsampOptions": {
+        "kind": "type"
+      },
+      "AndersonKsampResult": {
+        "kind": "type"
+      },
       "Anova2Effect": {
         "kind": "type"
       },
@@ -16870,10 +18013,70 @@
       "AnovaResult": {
         "kind": "type"
       },
+      "AnovaTableRow": {
+        "kind": "type"
+      },
+      "AnovanOptions": {
+        "kind": "type"
+      },
+      "AnovanResult": {
+        "kind": "type"
+      },
+      "AnsariOptions": {
+        "kind": "type"
+      },
+      "AssociationTestResult": {
+        "kind": "type"
+      },
+      "AssumptionCheck": {
+        "kind": "type"
+      },
+      "AssumptionTargetTest": {
+        "kind": "type"
+      },
+      "BaringhausHenzeOptions": {
+        "kind": "type"
+      },
+      "BarnardExactOptions": {
+        "kind": "type"
+      },
+      "BinomialTestOptions": {
+        "kind": "type"
+      },
+      "BlomqvistBetaOptions": {
+        "kind": "type"
+      },
+      "BootstrapCIMethod": {
+        "kind": "type"
+      },
       "BootstrapCIOptions": {
         "kind": "type"
       },
       "BootstrapOptions": {
+        "kind": "type"
+      },
+      "BoschlooExactOptions": {
+        "kind": "type"
+      },
+      "BrunnerMunzelOptions": {
+        "kind": "type"
+      },
+      "BwsTestOptions": {
+        "kind": "type"
+      },
+      "CanonCorrResult": {
+        "kind": "type"
+      },
+      "CanonCorrStats": {
+        "kind": "type"
+      },
+      "CanonVarsResult": {
+        "kind": "type"
+      },
+      "CdfSpec": {
+        "kind": "type"
+      },
+      "ChatterjeeXiOptions": {
         "kind": "type"
       },
       "Chi2ContingencyOptions": {
@@ -16894,13 +18097,46 @@
       "CochranQResult": {
         "kind": "type"
       },
+      "CoefTestModelInput": {
+        "kind": "type"
+      },
+      "CoefTestResult": {
+        "kind": "type"
+      },
+      "CombinePvaluesMethod": {
+        "kind": "type"
+      },
+      "CombinePvaluesOptions": {
+        "kind": "type"
+      },
       "ConfidenceInterval": {
+        "kind": "type"
+      },
+      "ConoverTestResult": {
+        "kind": "type"
+      },
+      "ContingencyAssociationMethod": {
+        "kind": "type"
+      },
+      "ContingencyAssociationOptions": {
         "kind": "type"
       },
       "CorrelationTestResult": {
         "kind": "type"
       },
       "CovLayoutOptions": {
+        "kind": "type"
+      },
+      "CramerVonMises2SampOptions": {
+        "kind": "type"
+      },
+      "CrosstabOptions": {
+        "kind": "type"
+      },
+      "CrosstabResult": {
+        "kind": "type"
+      },
+      "CrosstabValue": {
         "kind": "type"
       },
       "DIST_WORKER_THRESHOLD": {
@@ -16921,13 +18157,37 @@
       "DistributionName": {
         "kind": "type"
       },
+      "DunnettOptions": {
+        "kind": "type"
+      },
+      "DunnettResult": {
+        "kind": "type"
+      },
+      "EppsSingletonOptions": {
+        "kind": "type"
+      },
+      "Exact2x2Result": {
+        "kind": "type"
+      },
       "FTestResult": {
+        "kind": "type"
+      },
+      "FactorLabel": {
+        "kind": "type"
+      },
+      "FisherExactOptions": {
         "kind": "type"
       },
       "FisherExactResult": {
         "kind": "type"
       },
       "FitDistributionResult": {
+        "kind": "type"
+      },
+      "FitrmOptions": {
+        "kind": "type"
+      },
+      "FlignerOptions": {
         "kind": "type"
       },
       "GPKernel": {
@@ -16955,6 +18215,27 @@
         "kind": "type"
       },
       "GeometricDiscrepancyOptions": {
+        "kind": "type"
+      },
+      "GoodmanKruskalGammaResult": {
+        "kind": "type"
+      },
+      "GoodnessOfFitCustomDist": {
+        "kind": "type"
+      },
+      "GoodnessOfFitDistName": {
+        "kind": "type"
+      },
+      "GoodnessOfFitOptions": {
+        "kind": "type"
+      },
+      "GoodnessOfFitResult": {
+        "kind": "type"
+      },
+      "GoodnessOfFitStatistic": {
+        "kind": "type"
+      },
+      "GroupMeanEntry": {
         "kind": "type"
       },
       "Halton": {
@@ -17008,19 +18289,85 @@
       "LjungBoxResult": {
         "kind": "type"
       },
+      "LogRankOptions": {
+        "kind": "type"
+      },
+      "LogRankResult": {
+        "kind": "type"
+      },
+      "LogRankWeight": {
+        "kind": "type"
+      },
       "LoopShape": {
         "kind": "type"
       },
       "MWBootstrapResult": {
         "kind": "type"
       },
+      "MannWhitneyMethod": {
+        "kind": "type"
+      },
+      "MannWhitneyOptions": {
+        "kind": "type"
+      },
       "MannWhitneyResult": {
+        "kind": "type"
+      },
+      "Manova1Options": {
+        "kind": "type"
+      },
+      "Manova1Result": {
+        "kind": "type"
+      },
+      "ManovaEffectResult": {
+        "kind": "type"
+      },
+      "ManovaOptions": {
+        "kind": "type"
+      },
+      "ManovaResult": {
+        "kind": "type"
+      },
+      "ManovaStatsBundle": {
+        "kind": "type"
+      },
+      "MardiaCombinedResult": {
+        "kind": "type"
+      },
+      "MardiaKurtosisResult": {
+        "kind": "type"
+      },
+      "MardiaSkewnessResult": {
+        "kind": "type"
+      },
+      "MardiaTestOptions": {
+        "kind": "type"
+      },
+      "MarginalMeanEntry": {
+        "kind": "type"
+      },
+      "MargmeanOptions": {
+        "kind": "type"
+      },
+      "MauchlyResult": {
         "kind": "type"
       },
       "McNemarOptions": {
         "kind": "type"
       },
       "McNemarResult": {
+        "kind": "type"
+      },
+      "ModelAnovaResult": {
+        "kind": "type"
+      },
+      "MonteCarloTestOptions": {
+        "kind": "type"
+      },
+      "MonteCarloTestResult": {
+        "kind": "type"
+      },
+      "MoodScaleTestOptions": {
         "kind": "type"
       },
       "MultinomialQMC": {
@@ -17038,6 +18385,12 @@
       "MultipleTestMethod": {
         "kind": "type"
       },
+      "MultiscaleGraphcorrOptions": {
+        "kind": "type"
+      },
+      "MultiscaleGraphcorrResult": {
+        "kind": "type"
+      },
       "MultivariateDistribution": {
         "kind": "type"
       },
@@ -17048,6 +18401,9 @@
         "kind": "type"
       },
       "MultivariateNormalQMCOptions": {
+        "kind": "type"
+      },
+      "MultivariateStatDetail": {
         "kind": "type"
       },
       "MvnCov": {
@@ -17068,16 +18424,43 @@
       "NormalizationType": {
         "kind": "type"
       },
+      "OddsRatioOptions": {
+        "kind": "type"
+      },
+      "OddsRatioResult": {
+        "kind": "type"
+      },
       "OlsOptions": {
         "kind": "type"
       },
       "OlsResult": {
         "kind": "type"
       },
+      "OrdinalAssociationOptions": {
+        "kind": "type"
+      },
       "PCAResult": {
         "kind": "type"
       },
+      "PageTrendTestOptions": {
+        "kind": "type"
+      },
+      "PageTrendTestResult": {
+        "kind": "type"
+      },
+      "PairedZTestOptions": {
+        "kind": "type"
+      },
+      "PearsonCorrelationTestOptions": {
+        "kind": "type"
+      },
+      "PearsonCorrelationTestResult": {
+        "kind": "type"
+      },
       "PermutationOptions": {
+        "kind": "type"
+      },
+      "PermutationType": {
         "kind": "type"
       },
       "PickRandomOptions": {
@@ -17090,6 +18473,12 @@
         "kind": "type"
       },
       "PoissonDiskOptions": {
+        "kind": "type"
+      },
+      "PoissonMeansTestOptions": {
+        "kind": "type"
+      },
+      "ProportionCIMethod": {
         "kind": "type"
       },
       "ProportionZResult": {
@@ -17109,6 +18498,30 @@
       },
       "QMCSeed": {
         "kind": "type"
+      },
+      "QuantileTestOptions": {
+        "kind": "type"
+      },
+      "QuantileTestResult": {
+        "kind": "type"
+      },
+      "RanksumsOptions": {
+        "kind": "type"
+      },
+      "RanovaResult": {
+        "kind": "type"
+      },
+      "RanovaRow": {
+        "kind": "type"
+      },
+      "RatioConfidenceInterval": {
+        "kind": "type"
+      },
+      "RelativeRiskResult": {
+        "kind": "type"
+      },
+      "RepeatedMeasuresModel": {
+        "kind": "function"
       },
       "Rng": {
         "kind": "type"
@@ -17134,13 +18547,46 @@
       "ScaledLineFit": {
         "kind": "type"
       },
+      "ShapeTestOptions": {
+        "kind": "type"
+      },
       "ShapiroWilkResult": {
+        "kind": "type"
+      },
+      "SiegelTukeyOptions": {
         "kind": "type"
       },
       "Sobol": {
         "kind": "function"
       },
       "SobolOptions": {
+        "kind": "type"
+      },
+      "SomersDResult": {
+        "kind": "type"
+      },
+      "SpearmanRhoOptions": {
+        "kind": "type"
+      },
+      "SphericityEpsilonResult": {
+        "kind": "type"
+      },
+      "StatPValueResult": {
+        "kind": "type"
+      },
+      "StatisticalPowerOptions": {
+        "kind": "type"
+      },
+      "StatisticalPowerResult": {
+        "kind": "type"
+      },
+      "StudentTTestOptions": {
+        "kind": "type"
+      },
+      "SurvivalGroup": {
+        "kind": "type"
+      },
+      "TTestFromStatsOptions": {
         "kind": "type"
       },
       "TTestPowerAlternative": {
@@ -17152,10 +18598,34 @@
       "TTestResult": {
         "kind": "type"
       },
+      "TestAlternative": {
+        "kind": "type"
+      },
       "TukeyComparison": {
         "kind": "type"
       },
+      "VarianceComponentOptions": {
+        "kind": "type"
+      },
+      "VarianceComponentResult": {
+        "kind": "type"
+      },
+      "VarianceEquivalenceMethod": {
+        "kind": "type"
+      },
+      "VarianceEquivalenceOptions": {
+        "kind": "type"
+      },
+      "VarianceEquivalenceResult": {
+        "kind": "type"
+      },
       "VarianceTestResult": {
+        "kind": "type"
+      },
+      "VerifyAssumptionsOptions": {
+        "kind": "type"
+      },
+      "VerifyAssumptionsResult": {
         "kind": "type"
       },
       "WASM_SORT_THRESHOLD": {
@@ -17164,7 +18634,19 @@
       "WASM_SPECIAL_THRESHOLD": {
         "kind": "number"
       },
+      "WeightedTauOptions": {
+        "kind": "type"
+      },
+      "WilcoxonMethod": {
+        "kind": "type"
+      },
+      "WilcoxonOptions": {
+        "kind": "type"
+      },
       "WilcoxonResult": {
+        "kind": "type"
+      },
+      "WilcoxonZeroMethod": {
         "kind": "type"
       },
       "activeRng": {
@@ -17173,7 +18655,13 @@
       "adfuller": {
         "kind": "function"
       },
+      "alexandergovern": {
+        "kind": "function"
+      },
       "andersonDarlingTest": {
+        "kind": "function"
+      },
+      "andersonKsamp": {
         "kind": "function"
       },
       "anova": {
@@ -17182,7 +18670,19 @@
       "anova2": {
         "kind": "function"
       },
+      "anovan": {
+        "kind": "function"
+      },
+      "ansari": {
+        "kind": "function"
+      },
       "argsortF64JS": {
+        "kind": "function"
+      },
+      "baringhausHenzeTest": {
+        "kind": "function"
+      },
+      "barnardExact": {
         "kind": "function"
       },
       "bartlettTest": {
@@ -17230,7 +18730,28 @@
       "binomialTest": {
         "kind": "function"
       },
+      "blomqvistBetaTest": {
+        "kind": "function"
+      },
       "bootstrapCI": {
+        "kind": "function"
+      },
+      "boschlooExact": {
+        "kind": "function"
+      },
+      "brownForsytheTest": {
+        "kind": "function"
+      },
+      "brunnermunzel": {
+        "kind": "function"
+      },
+      "bwsTest": {
+        "kind": "function"
+      },
+      "canoncorr": {
+        "kind": "function"
+      },
+      "canonvars": {
         "kind": "function"
       },
       "catalanLoop": {
@@ -17243,6 +18764,9 @@
         "kind": "function"
       },
       "cauchyQuantile": {
+        "kind": "function"
+      },
+      "chatterjeexi": {
         "kind": "function"
       },
       "chi2Contingency": {
@@ -17281,6 +18805,9 @@
       "cochranQ": {
         "kind": "function"
       },
+      "coeftest": {
+        "kind": "function"
+      },
       "cohensD": {
         "kind": "function"
       },
@@ -17293,6 +18820,18 @@
       "combinationsWithRep": {
         "kind": "function"
       },
+      "combinePvalues": {
+        "kind": "function"
+      },
+      "conoverTest": {
+        "kind": "function"
+      },
+      "contingencyAssociation": {
+        "kind": "function"
+      },
+      "contingencyMargins": {
+        "kind": "function"
+      },
       "corr": {
         "kind": "function"
       },
@@ -17300,6 +18839,12 @@
         "kind": "function"
       },
       "cov": {
+        "kind": "function"
+      },
+      "cramerVonMises": {
+        "kind": "function"
+      },
+      "cramerVonMises2Samp": {
         "kind": "function"
       },
       "createBernoulli": {
@@ -17321,6 +18866,9 @@
         "kind": "function"
       },
       "createSelectedGamma": {
+        "kind": "function"
+      },
+      "crosstab": {
         "kind": "function"
       },
       "cummax": {
@@ -17380,6 +18928,12 @@
       "doubleFactorialBigInt": {
         "kind": "function"
       },
+      "dummyvar": {
+        "kind": "function"
+      },
+      "dunnett": {
+        "kind": "function"
+      },
       "durbinWatson": {
         "kind": "function"
       },
@@ -17393,6 +18947,9 @@
         "kind": "function"
       },
       "entropy": {
+        "kind": "function"
+      },
+      "eppsSingleton2Samp": {
         "kind": "function"
       },
       "erfc": {
@@ -17432,6 +18989,9 @@
         "kind": "function"
       },
       "exitSeedFrame": {
+        "kind": "function"
+      },
+      "expectedFreq": {
         "kind": "function"
       },
       "exponentialCDF": {
@@ -17486,6 +19046,12 @@
         "kind": "function"
       },
       "fitLineScaled": {
+        "kind": "function"
+      },
+      "fitrm": {
+        "kind": "function"
+      },
+      "fligner": {
         "kind": "function"
       },
       "fractionOf": {
@@ -17545,7 +19111,16 @@
       "gmean": {
         "kind": "function"
       },
+      "goodmanKruskalGammaTest": {
+        "kind": "function"
+      },
+      "goodnessOfFit": {
+        "kind": "function"
+      },
       "gpRegression": {
+        "kind": "function"
+      },
+      "groupmeans": {
         "kind": "function"
       },
       "gstd": {
@@ -17567,6 +19142,9 @@
         "kind": "function"
       },
       "hmean": {
+        "kind": "function"
+      },
+      "hoeffdingDTest": {
         "kind": "function"
       },
       "hotellingT2": {
@@ -17626,6 +19204,12 @@
       "kruskalWallis": {
         "kind": "function"
       },
+      "kuiperTest": {
+        "kind": "function"
+      },
+      "kurtosistest": {
+        "kind": "function"
+      },
       "laplaceCDF": {
         "kind": "function"
       },
@@ -17665,6 +19249,9 @@
       "logNormalDist": {
         "kind": "function"
       },
+      "logRankTest": {
+        "kind": "function"
+      },
       "logSinPiForReflection": {
         "kind": "function"
       },
@@ -17690,6 +19277,27 @@
         "kind": "function"
       },
       "mannWhitneyTest": {
+        "kind": "function"
+      },
+      "manova": {
+        "kind": "function"
+      },
+      "manova1": {
+        "kind": "function"
+      },
+      "mardiaCombinedTest": {
+        "kind": "function"
+      },
+      "mardiaKurtosisTest": {
+        "kind": "function"
+      },
+      "mardiaSkewnessTest": {
+        "kind": "function"
+      },
+      "margmean": {
+        "kind": "function"
+      },
+      "mauchly": {
         "kind": "function"
       },
       "max": {
@@ -17725,7 +19333,13 @@
       "mode": {
         "kind": "function"
       },
+      "monteCarloTest": {
+        "kind": "function"
+      },
       "moodMedianTest": {
+        "kind": "function"
+      },
+      "moodScaleTest": {
         "kind": "function"
       },
       "multinomial": {
@@ -17738,6 +19352,9 @@
         "kind": "function"
       },
       "multipleTest": {
+        "kind": "function"
+      },
+      "multiscaleGraphcorr": {
         "kind": "function"
       },
       "multivariateNormal": {
@@ -17800,6 +19417,9 @@
       "normalSampleRng": {
         "kind": "function"
       },
+      "oddsRatio": {
+        "kind": "function"
+      },
       "ols": {
         "kind": "function"
       },
@@ -17807,6 +19427,12 @@
         "kind": "function"
       },
       "pacf": {
+        "kind": "function"
+      },
+      "pageTrendTest": {
+        "kind": "function"
+      },
+      "pairedZTest": {
         "kind": "function"
       },
       "parallelStatCorr": {
@@ -17875,6 +19501,9 @@
       "partitionsBigInt": {
         "kind": "function"
       },
+      "pearsonCorrelationTest": {
+        "kind": "function"
+      },
       "pearsonr": {
         "kind": "function"
       },
@@ -17887,10 +19516,19 @@
       "pickRandom": {
         "kind": "function"
       },
+      "pillaiTraceTest": {
+        "kind": "function"
+      },
       "pmean": {
         "kind": "function"
       },
+      "pointbiserialr": {
+        "kind": "function"
+      },
       "poissonDist": {
+        "kind": "function"
+      },
+      "poissonMeansTest": {
         "kind": "function"
       },
       "poissonPMF": {
@@ -17920,6 +19558,9 @@
       "quantileSeq": {
         "kind": "function"
       },
+      "quantileTest": {
+        "kind": "function"
+      },
       "quickSelect": {
         "kind": "function"
       },
@@ -17935,6 +19576,12 @@
       "rankBiserial": {
         "kind": "function"
       },
+      "ranksums": {
+        "kind": "function"
+      },
+      "ranova": {
+        "kind": "function"
+      },
       "rayleighDist": {
         "kind": "function"
       },
@@ -17942,6 +19589,9 @@
         "kind": "function"
       },
       "registerStatisticsAcceleration": {
+        "kind": "function"
+      },
+      "relativeRisk": {
         "kind": "function"
       },
       "reseedProcessRng": {
@@ -17989,10 +19639,16 @@
       "siegelSlopes": {
         "kind": "function"
       },
+      "siegelTukeyTest": {
+        "kind": "function"
+      },
       "sigmoid": {
         "kind": "function"
       },
       "signTest": {
+        "kind": "function"
+      },
+      "signedRankTest": {
         "kind": "function"
       },
       "skellamPMF": {
@@ -18004,7 +19660,13 @@
       "skewNormalPDF": {
         "kind": "function"
       },
+      "skewtest": {
+        "kind": "function"
+      },
       "softmax": {
+        "kind": "function"
+      },
+      "somersd": {
         "kind": "function"
       },
       "sortF64JS": {
@@ -18013,10 +19675,22 @@
       "spearman": {
         "kind": "function"
       },
+      "spearmanRankTest": {
+        "kind": "function"
+      },
       "spearmanr": {
         "kind": "function"
       },
+      "spearmanrho": {
+        "kind": "function"
+      },
       "spectralClustering": {
+        "kind": "function"
+      },
+      "sphericityEpsilon": {
+        "kind": "function"
+      },
+      "statisticalPower": {
         "kind": "function"
       },
       "std": {
@@ -18088,6 +19762,9 @@
       "truncatedNormalPDF": {
         "kind": "function"
       },
+      "ttestIndFromStats": {
+        "kind": "function"
+      },
       "tukeyHSD": {
         "kind": "function"
       },
@@ -18115,7 +19792,16 @@
       "variance": {
         "kind": "function"
       },
+      "varianceComponent": {
+        "kind": "function"
+      },
+      "varianceEquivalenceTest": {
+        "kind": "function"
+      },
       "variation": {
+        "kind": "function"
+      },
+      "verifyTestAssumptions": {
         "kind": "function"
       },
       "vonMisesPDF": {
@@ -18124,10 +19810,19 @@
       "wassersteinDistance": {
         "kind": "function"
       },
+      "watsonUSquareTest": {
+        "kind": "function"
+      },
       "weibullDist": {
         "kind": "function"
       },
+      "weightedtau": {
+        "kind": "function"
+      },
       "wilcoxon": {
+        "kind": "function"
+      },
+      "wilksWTest": {
         "kind": "function"
       },
       "wilsonInterval": {

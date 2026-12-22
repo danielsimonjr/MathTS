@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1669** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1741** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -3392,7 +3392,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1669 exports).
+> `@danielsimonjr/mathts-functions` (1741 exports).
 
 ### Functions by category
 
@@ -3690,14 +3690,19 @@ await terminatePool();
 `vonMangoldt` (numbertheory)
 `zeckendorf` (numbertheory)
 
-**Statistics** (114):
+**Statistics** (126):
 `acf` (statistics)
 `adfuller` (statistics)
 `bootstrapCI` (typed)
+`canoncorr` (statistics)
+`canonvars` (statistics)
 `cohensD` (statistics)
+`contingencyAssociation` (statistics)
+`contingencyMargins` (statistics)
 `corr` (factories)
 `corrcoef` (statistics)
 `cov` (statistics)
+`crosstab` (statistics)
 `cummax` (typed)
 `cummin` (typed)
 `cumprod` (typed)
@@ -3706,18 +3711,21 @@ await terminatePool();
 `dbscan` (ml)
 `describe` (statistics)
 `detrend` (statistics)
+`dummyvar` (statistics)
 `durbinWatson` (statistics)
 `ecdf` (statistics)
 `elasticNet` (ml)
 `energyDistance` (statistics)
 `etaSquared` (statistics)
 `ewma` (statistics)
+`expectedFreq` (statistics)
 `fitDistribution` (statistics)
 `gaussianProcessRegression` (statistics)
 `glassDelta` (statistics)
 `glm` (ml)
 `gmean` (statistics)
 `gpRegression` (statistics)
+`groupmeans` (statistics)
 `gstd` (statistics)
 `gzscore` (statistics)
 `hedgesG` (statistics)
@@ -3739,6 +3747,7 @@ await terminatePool();
 `logsumexp` (typed)
 `mad` (factories)
 `mahalanobis` (typed)
+`margmean` (statistics)
 `max` (typed)
 `maxSelect` (typed)
 `mean` (typed)
@@ -3753,6 +3762,7 @@ await terminatePool();
 `mutualInformation` (statistics)
 `mvnPdf` (statistics)
 `mvnSample` (statistics)
+`oddsRatio` (statistics)
 `ols` (ml)
 `pacf` (statistics)
 `parallelStatCorr` (typed)
@@ -3784,6 +3794,7 @@ await terminatePool();
 `quickSelect` (typed)
 `rankBiserial` (statistics)
 `rankdata` (statistics)
+`relativeRisk` (statistics)
 `ridge` (ml)
 `sem` (statistics)
 `siegelSlopes` (statistics)
@@ -3798,6 +3809,7 @@ await terminatePool();
 `trimmedMean` (statistics)
 `tTestPower` (statistics)
 `variance` (typed)
+`varianceComponent` (statistics)
 `variation` (statistics)
 `wassersteinDistance` (statistics)
 `weightedMean` (statistics)
@@ -4461,45 +4473,104 @@ await terminatePool();
 `stronglyConnectedComponents` (typed)
 `topologicalSort` (typed)
 
-**Hypothesis Tests** (39):
+**Hypothesis Tests** (98):
+`alexandergovern` (statistics)
 `andersonDarlingTest` (typed)
+`andersonKsamp` (statistics)
 `anova` (typed)
 `anova2` (typed)
+`anovan` (statistics)
+`ansari` (statistics)
+`baringhausHenzeTest` (statistics)
+`barnardExact` (statistics)
 `bartlettTest` (typed)
 `binomialTest` (typed)
+`blomqvistBetaTest` (statistics)
+`boschlooExact` (statistics)
+`brownForsytheTest` (statistics)
+`brunnermunzel` (statistics)
+`bwsTest` (statistics)
+`chatterjeexi` (statistics)
 `chi2Contingency` (statistics)
 `chiSquareTest` (typed)
 `cochranQ` (statistics)
+`coeftest` (statistics)
 `cohensKappa` (statistics)
+`combinePvalues` (statistics)
+`conoverTest` (statistics)
+`cramerVonMises` (statistics)
+`cramerVonMises2Samp` (statistics)
 `dagostinoTest` (typed)
+`dunnett` (statistics)
+`eppsSingleton2Samp` (statistics)
 `fisherExact` (statistics)
+`fitrm` (statistics)
+`fligner` (statistics)
 `friedmanTest` (typed)
 `fTest` (statistics)
+`goodmanKruskalGammaTest` (statistics)
+`goodnessOfFit` (statistics)
 `gTest` (statistics)
+`hoeffdingDTest` (statistics)
 `hotellingT2` (typed)
 `jarqueBera` (statistics)
 `kendallTauTest` (statistics)
 `kolmogorovSmirnov2Test` (typed)
 `kolmogorovSmirnovTest` (typed)
 `kruskalWallis` (statistics)
+`kuiperTest` (statistics)
+`kurtosistest` (statistics)
 `leveneTest` (typed)
+`logRankTest` (statistics)
 `mannWhitneyTest` (typed)
+`manova` (statistics)
+`manova1` (statistics)
+`mardiaCombinedTest` (statistics)
+`mardiaKurtosisTest` (statistics)
+`mardiaSkewnessTest` (statistics)
+`mauchly` (statistics)
 `mcnemar` (statistics)
+`monteCarloTest` (statistics)
 `moodMedianTest` (statistics)
+`moodScaleTest` (statistics)
 `multipleComparison` (typed)
 `multipleTest` (statistics)
+`multiscaleGraphcorr` (statistics)
 `newcombePairedInterval` (statistics)
+`pageTrendTest` (statistics)
+`pairedZTest` (statistics)
+`pearsonCorrelationTest` (statistics)
 `permutationTest` (typed)
+`pillaiTraceTest` (statistics)
+`pointbiserialr` (statistics)
+`poissonMeansTest` (statistics)
 `powerDivergence` (statistics)
 `principalComponentAnalysis` (typed)
 `proportionZTest` (typed)
+`quantileTest` (statistics)
+`ranksums` (statistics)
+`ranova` (statistics)
 `runsTest` (statistics)
 `shapiroWilkTest` (typed)
+`siegelTukeyTest` (statistics)
+`signedRankTest` (statistics)
 `signTest` (statistics)
+`skewtest` (statistics)
+`somersd` (statistics)
+`spearmanRankTest` (statistics)
+`spearmanrho` (statistics)
+`sphericityEpsilon` (statistics)
+`statisticalPower` (statistics)
 `studentTTest` (typed)
 `studentTTestPaired` (typed)
+`ttestIndFromStats` (statistics)
 `tukeyHSD` (statistics)
+`varianceEquivalenceTest` (statistics)
+`verifyTestAssumptions` (statistics)
+`watsonUSquareTest` (statistics)
+`weightedtau` (statistics)
 `wilcoxon` (statistics)
+`wilksWTest` (statistics)
 `wilsonInterval` (statistics)
 
 **Set Operations** (13):
@@ -5081,7 +5152,7 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (27)
+### Classes & types (28)
 
 `ArgumentsError`
 `BsrMatrix`
@@ -5107,6 +5178,7 @@ await terminatePool();
 `Parser`
 `PoissonDisk`
 `QMCEngine`
+`RepeatedMeasuresModel`
 `Sobol`
 `Spa`
 `SuperLU`
