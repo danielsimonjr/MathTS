@@ -360,3 +360,35 @@ export { rowMajorStrides } from './numeric/strides.js';
 
 // Deterministic mode (process-wide switch for reproducible implicit routing)
 export { setDeterministic, isDeterministic } from './config/deterministic.js';
+
+// Numeric precision, machine limits, predicates, real exponent, rational decomposition, and chop (#1607, #1605)
+export {
+  MACHINE_EPSILON,
+  machineEpsilon,
+  machinePrecision,
+  maxMachineNumber,
+  minMachineNumber,
+  maxNumber,
+  minNumber,
+  minPrecision,
+  maxPrecision,
+  maxExtraPrecision,
+  precision,
+  accuracy,
+  setPrecision,
+  setAccuracy,
+  digits,
+  inexactNumberQ,
+  realValuedNumberQ,
+  realExponent,
+  numeratorDenominator,
+  chop,
+} from './numeric/precision.js';
+export type {
+  PrecisionScalar,
+  RationalInput,
+  MappableMatrix,
+  PrecisionInput,
+  PrecisionResult,
+  ChopInput,
+} from './numeric/precision.js';
