@@ -4506,6 +4506,12 @@
       "AlphaShapeResult": {
         "kind": "type"
       },
+      "AnglePath3DOptions": {
+        "kind": "type"
+      },
+      "AnglePathOptions": {
+        "kind": "type"
+      },
       "Anova2Effect": {
         "kind": "type"
       },
@@ -4560,6 +4566,9 @@
       "BiquadCoefficients": {
         "kind": "type"
       },
+      "BitOrder": {
+        "kind": "type"
+      },
       "BootstrapCIOptions": {
         "kind": "type"
       },
@@ -4612,6 +4621,9 @@
         "kind": "type"
       },
       "CholeskyResult": {
+        "kind": "type"
+      },
+      "CirclePointsOptions": {
         "kind": "type"
       },
       "CircularOptions": {
@@ -4714,6 +4726,9 @@
         "kind": "type"
       },
       "DimensionInference": {
+        "kind": "type"
+      },
+      "DirectedInfinityValue": {
         "kind": "type"
       },
       "DiscrepancyMethod": {
@@ -4836,6 +4851,9 @@
       "FsolveOptions": {
         "kind": "type"
       },
+      "FunctionAnalysisOptions": {
+        "kind": "type"
+      },
       "GAUSS_WORKER_THRESHOLD": {
         "kind": "number"
       },
@@ -4899,6 +4917,9 @@
       "GcdFunction": {
         "kind": "type"
       },
+      "GeometricCircle": {
+        "kind": "type"
+      },
       "GeometricDiscrepancyMethod": {
         "kind": "type"
       },
@@ -4906,6 +4927,9 @@
         "kind": "type"
       },
       "GeometricDiscrepancyOptions": {
+        "kind": "type"
+      },
+      "GeometricRay": {
         "kind": "type"
       },
       "GlmFamily": {
@@ -4974,6 +4998,9 @@
       "HungarianResult": {
         "kind": "type"
       },
+      "IDivideRoundingMode": {
+        "kind": "type"
+      },
       "ImmutableDenseMatrix": {
         "kind": "function"
       },
@@ -4981,6 +5008,9 @@
         "kind": "type"
       },
       "ImportOptions": {
+        "kind": "type"
+      },
+      "IndeterminateValue": {
         "kind": "type"
       },
       "Interval": {
@@ -5265,6 +5295,9 @@
       "PCAResult": {
         "kind": "type"
       },
+      "PackbitsOptions": {
+        "kind": "type"
+      },
       "PageRankOptions": {
         "kind": "type"
       },
@@ -5307,6 +5340,9 @@
       "PickRandomOptions": {
         "kind": "type"
       },
+      "PlanarAngleOrientation": {
+        "kind": "type"
+      },
       "PoissonDisk": {
         "kind": "function"
       },
@@ -5317,6 +5353,12 @@
         "kind": "type"
       },
       "PolarResult": {
+        "kind": "type"
+      },
+      "PolygonAngleOptions": {
+        "kind": "type"
+      },
+      "PolyhedronEdgeAngle": {
         "kind": "type"
       },
       "PolynomialDegreeError": {
@@ -5664,6 +5706,9 @@
       "TransferFunction": {
         "kind": "type"
       },
+      "TriangleConstructType": {
+        "kind": "type"
+      },
       "TukeyComparison": {
         "kind": "type"
       },
@@ -5676,10 +5721,16 @@
       "UncertaintyPropagationResult": {
         "kind": "type"
       },
+      "UndefinedValue": {
+        "kind": "type"
+      },
       "UnitDimensionOptions": {
         "kind": "type"
       },
       "UnitQuadResult": {
+        "kind": "type"
+      },
+      "UnpackbitsOptions": {
         "kind": "type"
       },
       "VarNormalization": {
@@ -5713,6 +5764,9 @@
         "kind": "type"
       },
       "abs": {
+        "kind": "function"
+      },
+      "absArg": {
         "kind": "function"
       },
       "acf": {
@@ -5766,10 +5820,25 @@
       "andersonDarlingTest": {
         "kind": "function"
       },
+      "angle": {
+        "kind": "function"
+      },
       "angle2D": {
         "kind": "function"
       },
       "angle3D": {
+        "kind": "function"
+      },
+      "angleBisector": {
+        "kind": "function"
+      },
+      "anglePath": {
+        "kind": "function"
+      },
+      "anglePath3D": {
+        "kind": "function"
+      },
+      "angleVector": {
         "kind": "function"
       },
       "anova": {
@@ -5791,6 +5860,9 @@
         "kind": "function"
       },
       "arg": {
+        "kind": "function"
+      },
+      "around": {
         "kind": "function"
       },
       "asec": {
@@ -5961,6 +6033,15 @@
       "bitXor": {
         "kind": "function"
       },
+      "bitget": {
+        "kind": "function"
+      },
+      "bitset": {
+        "kind": "function"
+      },
+      "bitwiseCount": {
+        "kind": "function"
+      },
       "blackmanHarrisWindow": {
         "kind": "function"
       },
@@ -5978,6 +6059,9 @@
       },
       "boltzmann": {
         "kind": "object"
+      },
+      "boole": {
+        "kind": "function"
       },
       "boolean": {
         "kind": "function"
@@ -6004,6 +6088,9 @@
         "kind": "function"
       },
       "cancel": {
+        "kind": "function"
+      },
+      "cantorStaircase": {
         "kind": "function"
       },
       "care": {
@@ -6057,6 +6144,9 @@
       "ceil": {
         "kind": "function"
       },
+      "ceilTo": {
+        "kind": "function"
+      },
       "centroid": {
         "kind": "function"
       },
@@ -6064,6 +6154,9 @@
         "kind": "function"
       },
       "chain": {
+        "kind": "function"
+      },
+      "champernowneNumber": {
         "kind": "function"
       },
       "characteristicPolynomial": {
@@ -6121,6 +6214,9 @@
         "kind": "function"
       },
       "choleskyUpdate": {
+        "kind": "function"
+      },
+      "circlePoints": {
         "kind": "function"
       },
       "circmean": {
@@ -6234,6 +6330,9 @@
       "complexExpand": {
         "kind": "function"
       },
+      "complexInfinity": {
+        "kind": "object"
+      },
       "complexSin": {
         "kind": "function"
       },
@@ -6283,6 +6382,9 @@
         "kind": "function"
       },
       "coordinateTransform": {
+        "kind": "function"
+      },
+      "copysign": {
         "kind": "function"
       },
       "corr": {
@@ -6645,6 +6747,9 @@
       "degree": {
         "kind": "function"
       },
+      "degreeRad": {
+        "kind": "number"
+      },
       "delannoy": {
         "kind": "function"
       },
@@ -6708,6 +6813,12 @@
       "digitalRoot": {
         "kind": "function"
       },
+      "dihedralAngle": {
+        "kind": "function"
+      },
+      "directedInfinity": {
+        "kind": "function"
+      },
       "directionalDerivative": {
         "kind": "function"
       },
@@ -6766,6 +6877,9 @@
         "kind": "function"
       },
       "divisors": {
+        "kind": "function"
+      },
+      "divmod": {
         "kind": "function"
       },
       "dlyap": {
@@ -6912,6 +7026,12 @@
       "etaSquared": {
         "kind": "function"
       },
+      "eulerGamma": {
+        "kind": "number"
+      },
+      "eulerMatrix": {
+        "kind": "function"
+      },
       "eulerNumbers": {
         "kind": "function"
       },
@@ -6937,6 +7057,9 @@
         "kind": "function"
       },
       "exp": {
+        "kind": "function"
+      },
+      "exp2": {
         "kind": "function"
       },
       "expIntegralE1": {
@@ -6988,6 +7111,9 @@
         "kind": "function"
       },
       "fTest": {
+        "kind": "function"
+      },
+      "fabs": {
         "kind": "function"
       },
       "factor": {
@@ -7086,13 +7212,22 @@
       "flattopWindow": {
         "kind": "function"
       },
+      "floatPower": {
+        "kind": "function"
+      },
       "floor": {
         "kind": "function"
       },
       "floorDivide": {
         "kind": "function"
       },
+      "floorTo": {
+        "kind": "function"
+      },
       "floydWarshall": {
+        "kind": "function"
+      },
+      "fmod": {
         "kind": "function"
       },
       "forEach": {
@@ -7113,6 +7248,9 @@
       "fractionalMatrixPower": {
         "kind": "function"
       },
+      "fractionalPart": {
+        "kind": "function"
+      },
       "frechetDistance": {
         "kind": "function"
       },
@@ -7125,10 +7263,19 @@
       "fresnelS": {
         "kind": "function"
       },
+      "frexp": {
+        "kind": "function"
+      },
       "friedmanTest": {
         "kind": "function"
       },
       "frobeniusNumber": {
+        "kind": "function"
+      },
+      "fromPolarCoordinates": {
+        "kind": "function"
+      },
+      "fromSphericalCoordinates": {
         "kind": "function"
       },
       "frontToJson": {
@@ -7159,6 +7306,12 @@
         "kind": "function"
       },
       "functionExpand": {
+        "kind": "function"
+      },
+      "functionInjective": {
+        "kind": "function"
+      },
+      "functionSign": {
         "kind": "function"
       },
       "funm": {
@@ -7257,6 +7410,9 @@
       "gevPDF": {
         "kind": "function"
       },
+      "glaisher": {
+        "kind": "number"
+      },
       "glassDelta": {
         "kind": "function"
       },
@@ -7274,6 +7430,9 @@
       },
       "goertzel": {
         "kind": "function"
+      },
+      "goldenAngle": {
+        "kind": "number"
       },
       "gpRegression": {
         "kind": "function"
@@ -7371,6 +7530,9 @@
       "haversine": {
         "kind": "function"
       },
+      "heaviside": {
+        "kind": "function"
+      },
       "hedgesG": {
         "kind": "function"
       },
@@ -7437,6 +7599,12 @@
       "hypot": {
         "kind": "function"
       },
+      "hypotElementwise": {
+        "kind": "function"
+      },
+      "i0": {
+        "kind": "function"
+      },
       "idct": {
         "kind": "function"
       },
@@ -7444,6 +7612,9 @@
         "kind": "function"
       },
       "identityMutation": {
+        "kind": "function"
+      },
+      "idivide": {
         "kind": "function"
       },
       "idst": {
@@ -7485,6 +7656,9 @@
       "incompleteLU": {
         "kind": "function"
       },
+      "indeterminate": {
+        "kind": "object"
+      },
       "index": {
         "kind": "function"
       },
@@ -7510,6 +7684,9 @@
         "kind": "function"
       },
       "integerNthRoot": {
+        "kind": "function"
+      },
+      "integerPart": {
         "kind": "function"
       },
       "integerPartitionsGen": {
@@ -7836,6 +8013,9 @@
       "khatriRao": {
         "kind": "function"
       },
+      "khinchin": {
+        "kind": "number"
+      },
       "kldivergence": {
         "kind": "function"
       },
@@ -7911,6 +8091,9 @@
       "lcm": {
         "kind": "function"
       },
+      "ldexp": {
+        "kind": "function"
+      },
       "ldl": {
         "kind": "function"
       },
@@ -7983,6 +8166,9 @@
       "lll": {
         "kind": "function"
       },
+      "ln0": {
+        "kind": "function"
+      },
       "loadWasm": {
         "kind": "function"
       },
@@ -8005,6 +8191,12 @@
         "kind": "function"
       },
       "logNormalDist": {
+        "kind": "function"
+      },
+      "logaddexp": {
+        "kind": "function"
+      },
+      "logaddexp2": {
         "kind": "function"
       },
       "logdet": {
@@ -8253,6 +8445,9 @@
       "minres": {
         "kind": "function"
       },
+      "mixedFractionParts": {
+        "kind": "function"
+      },
       "mod": {
         "kind": "function"
       },
@@ -8260,6 +8455,9 @@
         "kind": "function"
       },
       "mode": {
+        "kind": "function"
+      },
+      "modf": {
         "kind": "function"
       },
       "moebiusMu": {
@@ -8379,6 +8577,9 @@
       "nextPrime": {
         "kind": "function"
       },
+      "nextafter": {
+        "kind": "function"
+      },
       "nintegrate": {
         "kind": "function"
       },
@@ -8457,6 +8658,9 @@
       "numericJacobian": {
         "kind": "function"
       },
+      "numericalOrder": {
+        "kind": "function"
+      },
       "numericallyEquivalent": {
         "kind": "function"
       },
@@ -8500,6 +8704,9 @@
         "kind": "function"
       },
       "pacf": {
+        "kind": "function"
+      },
+      "packbits": {
         "kind": "function"
       },
       "padeApproximant": {
@@ -8673,6 +8880,9 @@
       "pinv": {
         "kind": "function"
       },
+      "planarAngle": {
+        "kind": "function"
+      },
       "planckCharge": {
         "kind": "object"
       },
@@ -8721,6 +8931,9 @@
       "polygamma": {
         "kind": "function"
       },
+      "polygonAngle": {
+        "kind": "function"
+      },
       "polygonArea": {
         "kind": "function"
       },
@@ -8731,6 +8944,9 @@
         "kind": "function"
       },
       "polygonPerimeter": {
+        "kind": "function"
+      },
+      "polyhedronAngle": {
         "kind": "function"
       },
       "polylog": {
@@ -8895,6 +9111,9 @@
       "quickSelect": {
         "kind": "function"
       },
+      "quotient": {
+        "kind": "function"
+      },
       "qz": {
         "kind": "function"
       },
@@ -8928,6 +9147,9 @@
       "rationalize": {
         "kind": "function"
       },
+      "ratios": {
+        "kind": "function"
+      },
       "rayPlaneIntersect": {
         "kind": "function"
       },
@@ -8943,7 +9165,28 @@
       "re": {
         "kind": "function"
       },
+      "realAbs": {
+        "kind": "function"
+      },
+      "realIfClose": {
+        "kind": "function"
+      },
       "realRoots": {
+        "kind": "function"
+      },
+      "realSign": {
+        "kind": "function"
+      },
+      "reallog": {
+        "kind": "function"
+      },
+      "realpow": {
+        "kind": "function"
+      },
+      "realsqrt": {
+        "kind": "function"
+      },
+      "reciprocal": {
         "kind": "function"
       },
       "reduce": {
@@ -8955,6 +9198,9 @@
       "reflectVector": {
         "kind": "function"
       },
+      "rem": {
+        "kind": "function"
+      },
       "remez": {
         "kind": "function"
       },
@@ -8962,6 +9208,9 @@
         "kind": "function"
       },
       "resample": {
+        "kind": "function"
+      },
+      "rescale": {
         "kind": "function"
       },
       "resetGpuElementwise": {
@@ -9012,7 +9261,13 @@
       "rightLogShift": {
         "kind": "function"
       },
+      "rint": {
+        "kind": "function"
+      },
       "risingFactorial": {
+        "kind": "function"
+      },
+      "rollPitchYawMatrix": {
         "kind": "function"
       },
       "romberg": {
@@ -9058,6 +9313,9 @@
         "kind": "function"
       },
       "round": {
+        "kind": "function"
+      },
+      "roundTo": {
         "kind": "function"
       },
       "row": {
@@ -9204,6 +9462,9 @@
       "signTest": {
         "kind": "function"
       },
+      "signbit": {
+        "kind": "function"
+      },
       "signm": {
         "kind": "function"
       },
@@ -9294,6 +9555,9 @@
       "softmax": {
         "kind": "function"
       },
+      "solidAngle": {
+        "kind": "function"
+      },
       "solve": {
         "kind": "function"
       },
@@ -9337,6 +9601,9 @@
         "kind": "function"
       },
       "sosfilt": {
+        "kind": "function"
+      },
+      "spacing": {
         "kind": "function"
       },
       "sparse": {
@@ -9582,10 +9849,16 @@
       "toDegrees": {
         "kind": "function"
       },
+      "toPolarCoordinates": {
+        "kind": "function"
+      },
       "toRadians": {
         "kind": "function"
       },
       "toRadicals": {
+        "kind": "function"
+      },
+      "toSphericalCoordinates": {
         "kind": "function"
       },
       "toeplitz": {
@@ -9618,6 +9891,9 @@
       "triangleArea": {
         "kind": "function"
       },
+      "triangleConstruct": {
+        "kind": "function"
+      },
       "triangularDist": {
         "kind": "function"
       },
@@ -9643,6 +9919,12 @@
         "kind": "function"
       },
       "triu": {
+        "kind": "function"
+      },
+      "trunc": {
+        "kind": "function"
+      },
+      "truncTo": {
         "kind": "function"
       },
       "truncatedNormalCDF": {
@@ -9717,6 +9999,9 @@
       "unaryPlus": {
         "kind": "function"
       },
+      "undefinedValue": {
+        "kind": "object"
+      },
       "unequal": {
         "kind": "function"
       },
@@ -9730,6 +10015,12 @@
         "kind": "function"
       },
       "unitToRationalDimension": {
+        "kind": "function"
+      },
+      "unitize": {
+        "kind": "function"
+      },
+      "unpackbits": {
         "kind": "function"
       },
       "unwrapPhase": {
@@ -9808,6 +10099,9 @@
         "kind": "function"
       },
       "vec3Sub": {
+        "kind": "function"
+      },
+      "vectorAngle": {
         "kind": "function"
       },
       "vonMangoldt": {
@@ -11842,10 +12136,97 @@
   },
   "@danielsimonjr/mathts-arithmetic": {
     ".": {
+      "AnglePath3DOptions": {
+        "kind": "type"
+      },
+      "AnglePathOptions": {
+        "kind": "type"
+      },
+      "BitOrder": {
+        "kind": "type"
+      },
+      "CirclePointsOptions": {
+        "kind": "type"
+      },
+      "DirectedInfinityValue": {
+        "kind": "type"
+      },
+      "FunctionAnalysisOptions": {
+        "kind": "type"
+      },
+      "GeometricCircle": {
+        "kind": "type"
+      },
+      "GeometricRay": {
+        "kind": "type"
+      },
+      "IDivideRoundingMode": {
+        "kind": "type"
+      },
+      "IndeterminateValue": {
+        "kind": "type"
+      },
+      "PackbitsOptions": {
+        "kind": "type"
+      },
+      "PlanarAngleOrientation": {
+        "kind": "type"
+      },
+      "PolygonAngleOptions": {
+        "kind": "type"
+      },
+      "PolyhedronEdgeAngle": {
+        "kind": "type"
+      },
+      "TriangleConstructType": {
+        "kind": "type"
+      },
+      "UndefinedValue": {
+        "kind": "type"
+      },
+      "UnpackbitsOptions": {
+        "kind": "type"
+      },
       "abs": {
         "kind": "function"
       },
+      "absArg": {
+        "kind": "function"
+      },
       "add": {
+        "kind": "function"
+      },
+      "angle": {
+        "kind": "function"
+      },
+      "angleBisector": {
+        "kind": "function"
+      },
+      "anglePath": {
+        "kind": "function"
+      },
+      "anglePath3D": {
+        "kind": "function"
+      },
+      "angleVector": {
+        "kind": "function"
+      },
+      "around": {
+        "kind": "function"
+      },
+      "bitget": {
+        "kind": "function"
+      },
+      "bitset": {
+        "kind": "function"
+      },
+      "bitwiseCount": {
+        "kind": "function"
+      },
+      "boole": {
+        "kind": "function"
+      },
+      "cantorStaircase": {
         "kind": "function"
       },
       "cbrt": {
@@ -11854,7 +12235,22 @@
       "ceil": {
         "kind": "function"
       },
+      "ceilTo": {
+        "kind": "function"
+      },
+      "champernowneNumber": {
+        "kind": "function"
+      },
+      "circlePoints": {
+        "kind": "function"
+      },
       "compare": {
+        "kind": "function"
+      },
+      "complexInfinity": {
+        "kind": "object"
+      },
+      "copysign": {
         "kind": "function"
       },
       "cosh": {
@@ -11863,7 +12259,19 @@
       "cube": {
         "kind": "function"
       },
+      "degreeRad": {
+        "kind": "number"
+      },
+      "dihedralAngle": {
+        "kind": "function"
+      },
+      "directedInfinity": {
+        "kind": "function"
+      },
       "divide": {
+        "kind": "function"
+      },
+      "divmod": {
         "kind": "function"
       },
       "dot": {
@@ -11872,20 +12280,89 @@
       "equal": {
         "kind": "function"
       },
+      "eulerGamma": {
+        "kind": "number"
+      },
+      "eulerMatrix": {
+        "kind": "function"
+      },
       "exp": {
+        "kind": "function"
+      },
+      "exp2": {
         "kind": "function"
       },
       "expm1": {
         "kind": "function"
       },
+      "fabs": {
+        "kind": "function"
+      },
       "fix": {
+        "kind": "function"
+      },
+      "floatPower": {
         "kind": "function"
       },
       "floor": {
         "kind": "function"
       },
+      "floorDivide": {
+        "kind": "function"
+      },
+      "floorTo": {
+        "kind": "function"
+      },
+      "fmod": {
+        "kind": "function"
+      },
+      "fractionalPart": {
+        "kind": "function"
+      },
+      "frexp": {
+        "kind": "function"
+      },
+      "fromPolarCoordinates": {
+        "kind": "function"
+      },
+      "fromSphericalCoordinates": {
+        "kind": "function"
+      },
+      "functionInjective": {
+        "kind": "function"
+      },
+      "functionSign": {
+        "kind": "function"
+      },
       "gcd": {
         "kind": "function"
+      },
+      "glaisher": {
+        "kind": "number"
+      },
+      "goldenAngle": {
+        "kind": "number"
+      },
+      "heaviside": {
+        "kind": "function"
+      },
+      "hypotElementwise": {
+        "kind": "function"
+      },
+      "i0": {
+        "kind": "function"
+      },
+      "idivide": {
+        "kind": "function"
+      },
+      "indeterminate": {
+        "kind": "object"
+      },
+      "integerPart": {
+        "kind": "function"
+      },
+      "khinchin": {
+        "kind": "number"
       },
       "larger": {
         "kind": "function"
@@ -11894,6 +12371,12 @@
         "kind": "function"
       },
       "lcm": {
+        "kind": "function"
+      },
+      "ldexp": {
+        "kind": "function"
+      },
+      "ln0": {
         "kind": "function"
       },
       "log": {
@@ -11908,6 +12391,12 @@
       "log2": {
         "kind": "function"
       },
+      "logaddexp": {
+        "kind": "function"
+      },
+      "logaddexp2": {
+        "kind": "function"
+      },
       "max": {
         "kind": "function"
       },
@@ -11917,10 +12406,19 @@
       "min": {
         "kind": "function"
       },
+      "mixedFractionParts": {
+        "kind": "function"
+      },
       "mod": {
         "kind": "function"
       },
+      "modf": {
+        "kind": "function"
+      },
       "multiply": {
+        "kind": "function"
+      },
+      "nextafter": {
         "kind": "function"
       },
       "norm": {
@@ -11929,13 +12427,73 @@
       "nthRoot": {
         "kind": "function"
       },
+      "numericalOrder": {
+        "kind": "function"
+      },
+      "packbits": {
+        "kind": "function"
+      },
+      "planarAngle": {
+        "kind": "function"
+      },
+      "polygonAngle": {
+        "kind": "function"
+      },
+      "polyhedronAngle": {
+        "kind": "function"
+      },
       "pow": {
+        "kind": "function"
+      },
+      "quotient": {
+        "kind": "function"
+      },
+      "ratios": {
+        "kind": "function"
+      },
+      "realAbs": {
+        "kind": "function"
+      },
+      "realIfClose": {
+        "kind": "function"
+      },
+      "realSign": {
+        "kind": "function"
+      },
+      "reallog": {
+        "kind": "function"
+      },
+      "realpow": {
+        "kind": "function"
+      },
+      "realsqrt": {
+        "kind": "function"
+      },
+      "reciprocal": {
+        "kind": "function"
+      },
+      "rem": {
+        "kind": "function"
+      },
+      "rescale": {
+        "kind": "function"
+      },
+      "rint": {
+        "kind": "function"
+      },
+      "rollPitchYawMatrix": {
         "kind": "function"
       },
       "round": {
         "kind": "function"
       },
+      "roundTo": {
+        "kind": "function"
+      },
       "sign": {
+        "kind": "function"
+      },
+      "signbit": {
         "kind": "function"
       },
       "sinh": {
@@ -11945,6 +12503,12 @@
         "kind": "function"
       },
       "smallerEq": {
+        "kind": "function"
+      },
+      "solidAngle": {
+        "kind": "function"
+      },
+      "spacing": {
         "kind": "function"
       },
       "sqrt": {
@@ -11965,6 +12529,21 @@
       "tanh": {
         "kind": "function"
       },
+      "toPolarCoordinates": {
+        "kind": "function"
+      },
+      "toSphericalCoordinates": {
+        "kind": "function"
+      },
+      "triangleConstruct": {
+        "kind": "function"
+      },
+      "trunc": {
+        "kind": "function"
+      },
+      "truncTo": {
+        "kind": "function"
+      },
       "typedArithmetic": {
         "kind": "object"
       },
@@ -11974,7 +12553,19 @@
       "unaryPlus": {
         "kind": "function"
       },
+      "undefinedValue": {
+        "kind": "object"
+      },
+      "unitize": {
+        "kind": "function"
+      },
+      "unpackbits": {
+        "kind": "function"
+      },
       "variance": {
+        "kind": "function"
+      },
+      "vectorAngle": {
         "kind": "function"
       },
       "xgcd": {
@@ -11988,7 +12579,22 @@
       "AddCallable": {
         "kind": "type"
       },
+      "AnglePath3DOptions": {
+        "kind": "type"
+      },
+      "AnglePathOptions": {
+        "kind": "type"
+      },
+      "BitOrder": {
+        "kind": "type"
+      },
+      "CirclePointsOptions": {
+        "kind": "type"
+      },
       "CoshCallable": {
+        "kind": "type"
+      },
+      "DirectedInfinityValue": {
         "kind": "type"
       },
       "ExactData": {
@@ -12000,7 +12606,22 @@
       "FractionParts": {
         "kind": "type"
       },
+      "FunctionAnalysisOptions": {
+        "kind": "type"
+      },
       "GcdFunction": {
+        "kind": "type"
+      },
+      "GeometricCircle": {
+        "kind": "type"
+      },
+      "GeometricRay": {
+        "kind": "type"
+      },
+      "IDivideRoundingMode": {
+        "kind": "type"
+      },
+      "IndeterminateValue": {
         "kind": "type"
       },
       "Log10Callable": {
@@ -12013,6 +12634,18 @@
         "kind": "type"
       },
       "MeanCallable": {
+        "kind": "type"
+      },
+      "PackbitsOptions": {
+        "kind": "type"
+      },
+      "PlanarAngleOrientation": {
+        "kind": "type"
+      },
+      "PolygonAngleOptions": {
+        "kind": "type"
+      },
+      "PolyhedronEdgeAngle": {
         "kind": "type"
       },
       "PublicAbs": {
@@ -12063,7 +12696,16 @@
       "TanhCallable": {
         "kind": "type"
       },
+      "TriangleConstructType": {
+        "kind": "type"
+      },
       "TypedBuilder": {
+        "kind": "type"
+      },
+      "UndefinedValue": {
+        "kind": "type"
+      },
+      "UnpackbitsOptions": {
         "kind": "type"
       },
       "VarNormalization": {
@@ -12075,11 +12717,47 @@
       "abs": {
         "kind": "function"
       },
+      "absArg": {
+        "kind": "function"
+      },
       "add": {
+        "kind": "function"
+      },
+      "angle": {
+        "kind": "function"
+      },
+      "angleBisector": {
+        "kind": "function"
+      },
+      "anglePath": {
+        "kind": "function"
+      },
+      "anglePath3D": {
+        "kind": "function"
+      },
+      "angleVector": {
         "kind": "function"
       },
       "arithmeticFactories": {
         "kind": "object"
+      },
+      "around": {
+        "kind": "function"
+      },
+      "bitget": {
+        "kind": "function"
+      },
+      "bitset": {
+        "kind": "function"
+      },
+      "bitwiseCount": {
+        "kind": "function"
+      },
+      "boole": {
+        "kind": "function"
+      },
+      "cantorStaircase": {
+        "kind": "function"
       },
       "cbrt": {
         "kind": "function"
@@ -12087,7 +12765,22 @@
       "ceil": {
         "kind": "function"
       },
+      "ceilTo": {
+        "kind": "function"
+      },
+      "champernowneNumber": {
+        "kind": "function"
+      },
+      "circlePoints": {
+        "kind": "function"
+      },
       "compare": {
+        "kind": "function"
+      },
+      "complexInfinity": {
+        "kind": "object"
+      },
+      "copysign": {
         "kind": "function"
       },
       "cosh": {
@@ -12246,7 +12939,19 @@
       "cube": {
         "kind": "function"
       },
+      "degreeRad": {
+        "kind": "number"
+      },
+      "dihedralAngle": {
+        "kind": "function"
+      },
+      "directedInfinity": {
+        "kind": "function"
+      },
       "divide": {
+        "kind": "function"
+      },
+      "divmod": {
         "kind": "function"
       },
       "dot": {
@@ -12258,13 +12963,25 @@
       "euclidSnap": {
         "kind": "function"
       },
+      "eulerGamma": {
+        "kind": "number"
+      },
+      "eulerMatrix": {
+        "kind": "function"
+      },
       "exactReductions": {
         "kind": "function"
       },
       "exp": {
         "kind": "function"
       },
+      "exp2": {
+        "kind": "function"
+      },
       "expm1": {
+        "kind": "function"
+      },
+      "fabs": {
         "kind": "function"
       },
       "factoryImplementation": {
@@ -12279,16 +12996,43 @@
       "fix": {
         "kind": "function"
       },
+      "floatPower": {
+        "kind": "function"
+      },
       "floor": {
         "kind": "function"
       },
       "floorDivide": {
         "kind": "function"
       },
+      "floorTo": {
+        "kind": "function"
+      },
+      "fmod": {
+        "kind": "function"
+      },
       "fractionNumDen": {
         "kind": "function"
       },
+      "fractionalPart": {
+        "kind": "function"
+      },
+      "frexp": {
+        "kind": "function"
+      },
+      "fromPolarCoordinates": {
+        "kind": "function"
+      },
+      "fromSphericalCoordinates": {
+        "kind": "function"
+      },
       "fsum": {
+        "kind": "function"
+      },
+      "functionInjective": {
+        "kind": "function"
+      },
+      "functionSign": {
         "kind": "function"
       },
       "gcd": {
@@ -12297,8 +13041,35 @@
       "getComputePool": {
         "kind": "function"
       },
+      "glaisher": {
+        "kind": "number"
+      },
+      "goldenAngle": {
+        "kind": "number"
+      },
+      "heaviside": {
+        "kind": "function"
+      },
+      "hypotElementwise": {
+        "kind": "function"
+      },
+      "i0": {
+        "kind": "function"
+      },
+      "idivide": {
+        "kind": "function"
+      },
+      "indeterminate": {
+        "kind": "object"
+      },
       "initializePool": {
         "kind": "function"
+      },
+      "integerPart": {
+        "kind": "function"
+      },
+      "khinchin": {
+        "kind": "number"
       },
       "larger": {
         "kind": "function"
@@ -12307,6 +13078,12 @@
         "kind": "function"
       },
       "lcm": {
+        "kind": "function"
+      },
+      "ldexp": {
+        "kind": "function"
+      },
+      "ln0": {
         "kind": "function"
       },
       "log": {
@@ -12319,6 +13096,12 @@
         "kind": "function"
       },
       "log2": {
+        "kind": "function"
+      },
+      "logaddexp": {
+        "kind": "function"
+      },
+      "logaddexp2": {
         "kind": "function"
       },
       "matmul": {
@@ -12339,7 +13122,13 @@
       "min": {
         "kind": "function"
       },
+      "mixedFractionParts": {
+        "kind": "function"
+      },
       "mod": {
+        "kind": "function"
+      },
+      "modf": {
         "kind": "function"
       },
       "multiply": {
@@ -12357,16 +13146,61 @@
       "nativeRoundingResult": {
         "kind": "function"
       },
+      "nextafter": {
+        "kind": "function"
+      },
       "norm": {
         "kind": "function"
       },
       "nthRoot": {
         "kind": "function"
       },
+      "numericalOrder": {
+        "kind": "function"
+      },
       "outer": {
         "kind": "function"
       },
+      "packbits": {
+        "kind": "function"
+      },
+      "planarAngle": {
+        "kind": "function"
+      },
+      "polygonAngle": {
+        "kind": "function"
+      },
+      "polyhedronAngle": {
+        "kind": "function"
+      },
       "pow": {
+        "kind": "function"
+      },
+      "quotient": {
+        "kind": "function"
+      },
+      "ratios": {
+        "kind": "function"
+      },
+      "realAbs": {
+        "kind": "function"
+      },
+      "realIfClose": {
+        "kind": "function"
+      },
+      "realSign": {
+        "kind": "function"
+      },
+      "reallog": {
+        "kind": "function"
+      },
+      "realpow": {
+        "kind": "function"
+      },
+      "realsqrt": {
+        "kind": "function"
+      },
+      "reciprocal": {
         "kind": "function"
       },
       "registerCompatFactoryTypes": {
@@ -12375,13 +13209,31 @@
       "registerExactReductions": {
         "kind": "function"
       },
+      "rem": {
+        "kind": "function"
+      },
+      "rescale": {
+        "kind": "function"
+      },
+      "rint": {
+        "kind": "function"
+      },
+      "rollPitchYawMatrix": {
+        "kind": "function"
+      },
       "round": {
+        "kind": "function"
+      },
+      "roundTo": {
         "kind": "function"
       },
       "shouldParallelize": {
         "kind": "function"
       },
       "sign": {
+        "kind": "function"
+      },
+      "signbit": {
         "kind": "function"
       },
       "sinh": {
@@ -12397,6 +13249,12 @@
         "kind": "function"
       },
       "snapNumber": {
+        "kind": "function"
+      },
+      "solidAngle": {
+        "kind": "function"
+      },
+      "spacing": {
         "kind": "function"
       },
       "sqrt": {
@@ -12423,7 +13281,22 @@
       "terminatePool": {
         "kind": "function"
       },
+      "toPolarCoordinates": {
+        "kind": "function"
+      },
+      "toSphericalCoordinates": {
+        "kind": "function"
+      },
       "transpose": {
+        "kind": "function"
+      },
+      "triangleConstruct": {
+        "kind": "function"
+      },
+      "trunc": {
+        "kind": "function"
+      },
+      "truncTo": {
         "kind": "function"
       },
       "typedArithmetic": {
@@ -12435,7 +13308,19 @@
       "unaryPlus": {
         "kind": "function"
       },
+      "undefinedValue": {
+        "kind": "object"
+      },
+      "unitize": {
+        "kind": "function"
+      },
+      "unpackbits": {
+        "kind": "function"
+      },
       "variance": {
+        "kind": "function"
+      },
+      "vectorAngle": {
         "kind": "function"
       },
       "xgcd": {

@@ -59,6 +59,9 @@ const NOT_NAN_ALLOWLIST: Record<string, string> = {
   isZero: 'predicate: NaN is not zero',
   isPrime: 'predicate: NaN is not prime (pinned to false below)',
   range: 'a range with a NaN bound has no elements',
+  copysign: 'IEEE 754 copysign reads only the sign bit of y, so copysign(0.5, NaN) keeps |0.5|',
+  signbit: 'predicate: IEEE 754 sign bit of canonical NaN is false',
+  heaviside: 'NumPy heaviside(x, h0) ignores h0 when x !== 0, so heaviside(0.5, NaN) is 1',
 };
 
 /**
@@ -73,6 +76,9 @@ const THROWS_ON_NAN: Record<string, string[]> = {
   bitNot: ['Error'],
   bitOr: ['Error'],
   bitXor: ['Error'],
+  bitget: ['Error'],
+  bitset: ['Error', 'RangeError'],
+  bitwiseCount: ['Error'],
   carmichaelLambda: ['Error'],
   catalan: ['TypeError'],
   combinations: ['TypeError'],

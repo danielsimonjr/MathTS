@@ -651,56 +651,104 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1440 exports).
+> `@danielsimonjr/mathts-functions` (1521 exports).
 
 ### Functions by category
 
 **Numerical accuracy — what we guarantee** (1):
 `fsum` (typed)
 
-**Arithmetic** (43):
+**Arithmetic** (91):
 `abs` (typed)
 `add` (typed)
 `addScalar` (factories)
+`around` (typed)
+`boole` (typed)
+`cantorStaircase` (typed)
 `cbrt` (typed)
 `ceil` (typed)
+`ceilTo` (typed)
+`champernowneNumber` (typed)
 `clamp` (numeric)
+`copysign` (typed)
 `cube` (typed)
+`directedInfinity` (typed)
 `divide` (typed)
 `divideScalar` (factories)
+`divmod` (typed)
 `dot` (typed)
 `dotDivide` (factories)
 `dotMultiply` (factories)
 `dotPow` (factories)
 `exp` (typed)
+`exp2` (typed)
 `expm1` (typed)
+`fabs` (typed)
 `fix` (typed)
+`floatPower` (typed)
 `floor` (typed)
+`floorDivide` (typed)
+`floorTo` (typed)
+`fmod` (typed)
+`fractionalPart` (typed)
+`frexp` (typed)
+`functionInjective` (typed)
+`functionSign` (typed)
+`heaviside` (typed)
+`hypotElementwise` (typed)
+`i0` (typed)
+`idivide` (typed)
+`integerPart` (typed)
 `invmod` (typed)
 `lcm` (typed)
+`ldexp` (typed)
+`ln0` (typed)
 `log` (typed)
 `log10` (typed)
 `log1p` (typed)
 `log2` (typed)
+`logaddexp` (typed)
+`logaddexp2` (typed)
 `matmul` (typed)
 `matvec` (typed)
+`mixedFractionParts` (typed)
 `mod` (typed)
+`modf` (typed)
 `multiply` (typed)
 `multiplyScalar` (factories)
+`nextafter` (typed)
 `norm` (typed)
 `nthRoot` (typed)
 `nthRoots` (factories)
+`numericalOrder` (typed)
 `outer` (typed)
 `pow` (typed)
+`quotient` (typed)
+`ratios` (typed)
+`realAbs` (typed)
+`reallog` (typed)
+`realpow` (typed)
+`realSign` (typed)
+`realsqrt` (typed)
+`reciprocal` (typed)
+`rem` (typed)
+`rescale` (typed)
+`rint` (typed)
 `round` (typed)
+`roundTo` (typed)
 `sigmoid` (numeric)
 `sign` (typed)
+`signbit` (typed)
+`spacing` (typed)
 `sqrt` (typed)
 `square` (typed)
 `subtract` (typed)
 `subtractScalar` (factories)
+`trunc` (typed)
+`truncTo` (typed)
 `unaryMinus` (typed)
 `unaryPlus` (typed)
+`unitize` (typed)
 `xgcd` (typed)
 
 **Relational & Comparison** (13):
@@ -748,18 +796,23 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `toDegrees` (typed)
 `toRadians` (typed)
 
-**Logical & Bitwise** (12):
+**Logical & Bitwise** (17):
 `and` (typed)
 `bitAnd` (typed)
+`bitget` (typed)
 `bitNot` (typed)
 `bitOr` (typed)
+`bitset` (typed)
+`bitwiseCount` (typed)
 `bitXor` (typed)
 `leftShift` (typed)
 `not` (typed)
 `nullish` (typed)
 `or` (typed)
+`packbits` (typed)
 `rightArithShift` (typed)
 `rightLogShift` (typed)
+`unpackbits` (typed)
 `xor` (typed)
 
 **Special Functions** (99):
@@ -1606,10 +1659,14 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (82):
+**Geometry** (100):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
+`angleBisector` (typed)
+`anglePath` (typed)
+`anglePath3D` (typed)
+`angleVector` (typed)
 `arcLength` (geometry)
 `area` (typed)
 `barycentricCoordinates` (geometry)
@@ -1617,6 +1674,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `catmullRom` (geometry)
 `centroid` (typed)
 `chebyshevDistance` (typed)
+`circlePoints` (typed)
 `closestPair` (geometry)
 `convexHull` (geometry)
 `convexHull2D` (typed)
@@ -1626,6 +1684,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `curvature` (geometry)
 `delaunay` (geometry)
 `delaunayTriangulation` (typed)
+`dihedralAngle` (typed)
 `distance` (factories)
 `distance2D` (typed)
 `distance3D` (typed)
@@ -1635,7 +1694,10 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `dot3D` (typed)
 `douglasPeucker` (geometry)
 `earClipping` (geometry)
+`eulerMatrix` (typed)
 `frechetDistance` (geometry)
+`fromPolarCoordinates` (typed)
+`fromSphericalCoordinates` (typed)
 `halfspaceIntersection` (geometry)
 `hausdorffDistance` (geometry)
 `haversine` (geometry)
@@ -1655,12 +1717,15 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `nearestNeighbor` (typed)
 `orient2D` (geometry)
 `orient3D` (geometry)
+`planarAngle` (typed)
 `pointInPolygon` (typed)
 `pointInTriangle` (geometry)
+`polygonAngle` (typed)
 `polygonArea` (typed)
 `polygonClip` (geometry)
 `polygonIsConvex` (geometry)
 `polygonPerimeter` (typed)
+`polyhedronAngle` (typed)
 `procrustes` (geometry)
 `projectVector` (typed)
 `quaternionConjugate` (geometry)
@@ -1681,12 +1746,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `rayPlaneIntersect` (geometry)
 `rayTriangleIntersect` (geometry)
 `reflectVector` (typed)
+`rollPitchYawMatrix` (typed)
 `rotateVector2D` (typed)
 `rotateVector3D` (typed)
 `segmentSegmentClosest` (geometry)
 `slerp` (geometry)
+`solidAngle` (typed)
 `sphericalVoronoi` (geometry)
+`toPolarCoordinates` (typed)
+`toSphericalCoordinates` (typed)
 `triangleArea` (typed)
+`triangleConstruct` (typed)
+`vectorAngle` (typed)
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
 
@@ -1782,13 +1853,16 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `unit` (factories)
 `unitToRationalDimension` (scalar)
 
-**Complex Number Utilities** (6):
+**Complex Number Utilities** (9):
+`absArg` (typed)
+`angle` (typed)
 `arg` (typed)
 `complexCos` (numeric)
 `complexSin` (numeric)
 `conj` (typed)
 `im` (typed)
 `re` (typed)
+`realIfClose` (typed)
 
 **Type Conversion** (10):
 `bigint` (factories)
@@ -1885,7 +1959,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (158):
 `codataUncertainty` (support)
 `compile` (support)
 `createAbs` (factories)
@@ -1954,7 +2028,6 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `createXgcd` (factories)
 `den` (typed)
 `eigSym3` (geometry)
-`floorDivide` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
@@ -2046,7 +2119,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 
-### Constants & values (73)
+### Constants & values (81)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -2057,10 +2130,12 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `CAS_BATCH_THRESHOLD`
 `CENTRALITY_WORKER_THRESHOLD`
 `classicalElectronRadius`
+`complexInfinity`
 `conductanceQuantum`
 `coulomb`
 `coulombConstant`
 `DEFAULT_MUTATION_WEIGHTS`
+`degreeRad`
 `deuteronMass`
 `DIST_WORKER_THRESHOLD`
 `EARTH_RADIUS_KM`
@@ -2068,6 +2143,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `electricConstant`
 `electronMass`
 `elementaryCharge`
+`eulerGamma`
 `EVALUATE_SCOPE_OMIT`
 `faraday`
 `fermiCoupling`
@@ -2078,14 +2154,18 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `GL4_A`
 `GL4_B`
 `GL4_C`
+`glaisher`
+`goldenAngle`
 `GPU_ELEMENTWISE_OPS`
 `GPU_MIN_ELEMENTS`
 `GPU_REDUCE_OPS`
 `gravitationConstant`
 `gravity`
 `hartreeEnergy`
+`indeterminate`
 `inverseConductanceQuantum`
 `josephson`
+`khinchin`
 `klitzing`
 `loschmidt`
 `magneticConstant`
@@ -2117,6 +2197,7 @@ simplify('0.4 * x', {}, { exactFractions: false }).toString(); // '0.4 * x'
 `speedOfLight`
 `stefanBoltzmann`
 `thomsonCrossSection`
+`undefinedValue`
 `vacuumImpedance`
 `WASM_INTERP_THRESHOLD`
 `weakMixingAngle`

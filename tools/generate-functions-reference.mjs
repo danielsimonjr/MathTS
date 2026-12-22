@@ -118,6 +118,7 @@ const DOMAIN_SUPPLEMENT = {
     'multiply',
     'norm',
     'pow',
+    'quotient',
     'sigmoid',
     'sqrt',
   ],
@@ -415,7 +416,7 @@ const DOMAIN_SUPPLEMENT = {
   ],
   'Combinatorics & Number Theory': ['gcd'],
   Algebra: ['expand', 'factor', 'reduce', 'simplify', 'variables'],
-  'Complex Number Utilities': ['conj', 're'],
+  'Complex Number Utilities': ['angle', 'conj', 're'],
 };
 
 /**

@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1440** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1521** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -215,6 +215,39 @@ The package also provides scalar variants used internally and by
 the expression evaluator: `addScalar`, `subtractScalar`, `multiplyScalar`,
 `divideScalar`, `dotMultiply`, `dotDivide`, `dotPow`, `invmod`, `nthRoots`.
 
+### Elementwise Ufuncs, Rounding, Float Bits & Mathematical Constants
+
+| Function / Constant                                                                                 | Description                                                                                                  | Types                                                                               | Accel |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ----- |
+| `floorDivide(a, b)`                                                                                 | Floored integer division (element-wise with broadcasting)                                                    | number, bigint, Fraction, BigNumber, Float64Array, Array, Matrix                    | —     |
+| `fmod(a, b)` / `rem(a, b)`                                                                          | Remainder after division toward zero (sign of dividend)                                                      | number, bigint, Fraction, BigNumber, Float64Array, Array, Matrix                    | —     |
+| `divmod(a, b)`                                                                                      | Simultaneous floored `[quotient, remainder]` tuple                                                           | number, bigint, Fraction, BigNumber, Float64Array, Array, Matrix                    | —     |
+| `idivide(a, b[, opt])`                                                                              | MATLAB integer division with `'fix'`, `'floor'`, `'ceil'`, or `'round'`                                      | number, bigint, Fraction, BigNumber, Float64Array, Array, Matrix                    | —     |
+| `quotient(m, n[, d])`                                                                               | Mathematica offset integer quotient `floor((m - d) / n)`                                                     | number, bigint, Fraction, BigNumber, Float64Array, Array, Matrix                    | —     |
+| `rint(x)` / `around(x[, n])`                                                                        | IEEE-754 round-half-to-even (banker's rounding; negative `n` supported)                                      | number, bigint, Fraction, BigNumber, Complex, Float64Array, Array, Matrix           | —     |
+| `trunc(x)`                                                                                          | Element-wise truncation toward zero                                                                          | number, bigint, Fraction, BigNumber, Complex, Float64Array, Array, Matrix           | —     |
+| `roundTo(x[, step])` / `floorTo(x[, step])` / `ceilTo(x[, step])` / `truncTo(x[, step])`            | Step rounding to multiples of `step` (Mathcad convention; 1-arg or 2-arg `Unit` support)                     | number, Fraction, BigNumber, Unit, Float64Array, Array, Matrix                      | —     |
+| `integerPart(x)` / `fractionalPart(x)` / `mixedFractionParts(x)`                                    | Mathematica integer/fractional decomposition (`[intPart, fracPart]`)                                         | number, bigint, Fraction, BigNumber, Complex, Float64Array, Array, Matrix           | —     |
+| `copysign(x, y)` / `signbit(x)`                                                                     | IEEE-754 sign copy and sign-bit predicate                                                                    | number, bigint, Fraction, BigNumber, Float64Array, Array, Matrix                    | —     |
+| `ldexp(x, i)` / `frexp(x)`                                                                          | Exact binary64 mantissa/exponent composition and `[mantissa, exponent]` dissection                           | number, Float64Array, Array, Matrix                                                 | —     |
+| `modf(x)`                                                                                           | NumPy `[fractionalPart, integralPart]` split preserving signed zero                                          | number, Float64Array, Array, Matrix                                                 | —     |
+| `nextafter(x1, x2)` / `spacing(x)`                                                                  | Adjacent IEEE-754 binary64 step toward `x2` and signed ULP spacing                                           | number, Float64Array, Array, Matrix                                                 | —     |
+| `exp2(x)` / `reciprocal(x)`                                                                         | Base-2 exponential `2^x` and multiplicative inverse `1 / x`                                                  | number, Fraction, BigNumber, Complex, Dual, Float64Array, Array, Matrix             | —     |
+| `logaddexp(a, b)` / `logaddexp2(a, b)`                                                              | Overflow-safe `ln(e^a + e^b)` and `log2(2^a + 2^b)`                                                          | number, BigNumber, Float64Array, Array, Matrix                                      | —     |
+| `reallog(x)` / `realsqrt(x)` / `realpow(x, y)`                                                      | MATLAB real-domain log, square root, and power (throw `RangeError` on complex output)                        | number, Fraction, BigNumber, Float64Array, Array, Matrix                            | —     |
+| `ln0(x)`                                                                                            | Natural logarithm returning `0` at `x = 0` (Mathcad convention)                                              | number, Fraction, BigNumber, Complex, Float64Array, Array, Matrix                   | —     |
+| `fabs(x)` / `realAbs(x)` / `realSign(x)`                                                            | Real-only absolute value and sign                                                                            | number, bigint, Fraction, BigNumber, Float64Array, Array, Matrix                    | —     |
+| `floatPower(a, b)`                                                                                  | Element-wise IEEE float64 (or Complex) power with broadcasting                                               | number, bigint, Fraction, BigNumber, Complex, Float64Array, Array, Matrix           | —     |
+| `hypotElementwise(a, b)`                                                                            | Pairwise element-wise hypotenuse `sqrt(a^2 + b^2)` with broadcasting                                         | number, BigNumber, Float64Array, Array, Matrix                                      | —     |
+| `i0(x)`                                                                                             | Modified Bessel function of the first kind, order 0                                                          | number, Fraction, BigNumber, Float64Array, Array, Matrix                            | —     |
+| `heaviside(x1, x2)`                                                                                 | Heaviside step function (`0` for `x1 < 0`, `x2` at `0`, `1` for `x1 > 0`)                                    | number, Fraction, BigNumber, Float64Array, Array, Matrix                            | —     |
+| `boole(x)` / `unitize(x)`                                                                           | Boolean-to-0/1 indicator and nonzero-to-1 indicator                                                          | boolean / number, bigint, Fraction, BigNumber, Complex, Float64Array, Array, Matrix | —     |
+| `rescale(x[, domain[, range]])` / `ratios(list[, k])`                                               | Linear rescaling to `[ymin, ymax]` and `k`-th successive ratios                                              | number, Float64Array, Array, Matrix                                                 | —     |
+| `cantorStaircase(x)` / `numericalOrder(a, b)`                                                       | Cantor function (Devil's staircase) and Mathematica canonical numerical order (`1 / 0 / -1`)                 | number, bigint, Fraction, BigNumber, Complex, Float64Array, Array, Matrix           | —     |
+| `functionInjective(f[, domain])` / `functionSign(f[, domain])`                                      | Numerical injectivity test and constant-sign test on `[a, b]`                                                | function                                                                            | —     |
+| `eulerGamma` / `glaisher` / `khinchin` / `goldenAngle` / `degreeRad` / `champernowneNumber([base])` | Mathematical constants (Euler-Mascheroni, Glaisher-Kinkelin, Khinchin, golden angle, `pi/180`, Champernowne) | number                                                                              | —     |
+| `directedInfinity([z])` / `complexInfinity` / `indeterminate` / `undefinedValue`                    | Mathematica symbolic directed/complex infinity, indeterminate, and undefined values                          | object / number / Complex                                                           | —     |
+
 ### Details
 
 - Operators dispatch polymorphically through typed-function; mixed-type
@@ -225,11 +258,17 @@ the expression evaluator: `addScalar`, `subtractScalar`, `multiplyScalar`,
   are synchronous too. The lower-level pool API (`computePool.matmul` and the others)
   returns a `Promise` of a `ParallelResult`.
 - `multiply` on two matrices (a `DenseMatrix` or nested arrays) is the matrix product,
-  not the element-wise product. `add` and `subtract` are element-wise. Use `dotMultiply` /
-  `dotDivide` / `dotPow` for element-wise products, quotients and powers.
+  not the element-wise product. `add` and `subtract` are element-wise. For NumPy-style
+  element-wise division, multiplication, and power use `dotDivide`, `dotMultiply`, and
+  `dotPow` (or `floatPower` for real float64 powers returning `NaN` on negative bases with
+  fractional exponents).
 - `pow` with a negative base and a fractional exponent returns a `Complex`;
   `sqrt` and `log` of negative reals likewise return `Complex` when the
-  input type allows it. `cbrt` stays real: `cbrt(-8)` is `-2`.
+  input type allows it. `cbrt` stays real: `cbrt(-8)` is `-2`. Use `reallog`, `realsqrt`,
+  and `realpow` when complex outputs should raise `RangeError`.
+- `round` preserves mathjs half-away-from-zero semantics; use `rint` / `around` for NumPy
+  round-half-to-even (banker's rounding), and `roundTo` / `floorTo` / `ceilTo` / `truncTo`
+  for Mathcad step rounding and 1-argument `Unit` rounding.
 - `expm1` and `log1p` preserve precision for arguments near zero, where
   `exp(x) - 1` and `log(1 + x)` lose significant digits to cancellation.
 - `mod` returns a result with the sign of the divisor (true mathematical
@@ -398,6 +437,11 @@ toDegrees(Math.PI); // 180
 | `leftShift(x, n)`       | Bitwise left shift                       | number, bigint, BigNumber, Int32Array | —     |
 | `rightArithShift(x, n)` | Arithmetic (sign-preserving) right shift | number, bigint, BigNumber, Int32Array | —     |
 | `rightLogShift(x, n)`   | Logical (zero-filling) right shift       | number, bigint, Int32Array            | —     |
+| `bitget(a, bit)`        | Get bit at 1-based position (MATLAB)     | number, bigint, Array, Matrix         | —     |
+| `bitset(a, bit[, v])`   | Set/clear bit at 1-based position        | number, bigint, Array, Matrix         | —     |
+| `bitwiseCount(x)`       | Population count of 1-bits in `          | x                                     | `     | number, bigint, typed int arrays, Array, Matrix | —   |
+| `packbits(a[, opts])`   | Pack binary elements into `Uint8Array`   | Array, typed arrays, Matrix           | —     |
+| `unpackbits(a[, opts])` | Unpack `uint8` bytes into binary bits    | Uint8Array, Array, Matrix             | —     |
 
 `Int32Array` paths are synchronous and return a new `Int32Array`; a length mismatch
 throws `RangeError`. Bitwise ops have **no** WASM dispatch entry in `wasmPolicyAllows`,
@@ -2613,6 +2657,23 @@ Geometric operations on 2D/3D/nD coordinate arrays.
 | `nearestNeighbor(points, query)`                              | Nearest-neighbour search (k-d tree, JS)                                | —                                                                                                                                                                          |
 | `distanceMatrix(points)`                                      | All-pairs Euclidean distance matrix (via `computePool.distanceMatrix`) | parallel only when the worker pool is initialized and n² reaches the `distanceMatrix` entry of `DEFAULT_THRESHOLD_BY_OP` (50 000); otherwise sequential on the main thread |
 
+### Coordinates, Angles, Rotations & Triangle Constructions
+
+| Function                                                                          | Description                                                                                                                                      |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `fromPolarCoordinates(coords)` / `toPolarCoordinates(coords)`                     | Polar `[r, theta]` <-> Cartesian `[x, y]` conversion                                                                                             |
+| `fromSphericalCoordinates(coords)` / `toSphericalCoordinates(coords)`             | Spherical `[r, theta, phi]` <-> Cartesian `[x, y, z]` conversion (Mathematica convention)                                                        |
+| `vectorAngle(u, v)`                                                               | Numerically stable angle in `[0, pi]` between real or complex n-D vectors                                                                        |
+| `planarAngle(p, q1, q2[, orientation])`                                           | Planar angle `< q1 p q2` (`'unsigned'`, `'counterclockwise'`, or `'clockwise'`)                                                                  |
+| `polygonAngle(vertices[, opts])`                                                  | Interior or exterior vertex angles of a simple 2-D polygon                                                                                       |
+| `dihedralAngle(a, b[, c, d])`                                                     | Dihedral angle between two planes or two half-planes sharing an edge                                                                             |
+| `solidAngle(apex, points)`                                                        | Solid angle (steradians) subtended by a spherical triangle or polygon                                                                            |
+| `polyhedronAngle(vertices, faces[, mode])`                                        | Edge dihedral angles or vertex solid angles of a 3-D polyhedron                                                                                  |
+| `eulerMatrix(angles[, axes])` / `rollPitchYawMatrix(angles[, axes])`              | 3x3 Euler (default ZYZ) and Roll-Pitch-Yaw (default `[1, 2, 3]`) rotation matrices                                                               |
+| `angleVector(a[, b])` / `anglePath(steps[, opts])` / `anglePath3D(steps[, opts])` | 2-D angle vector and 2-D/3-D relative-angle turtle paths                                                                                         |
+| `angleBisector(p1, q, p2[, kind])` / `circlePoints(n[, opts])`                    | Interior/exterior angle bisector ray and `n` equally spaced points on a circle                                                                   |
+| `triangleConstruct(vertices, type)`                                               | Circumcenter, circumcircle, incenter, incircle, centroid, orthocenter, nine-point circle, medial/orthic triangles, altitudes, medians, bisectors |
+
 ### Geodesy & interpolation
 
 | Function                                      | Description                                                                                                  |
@@ -3129,13 +3190,16 @@ boltzmann.toNumeric(); // 1.380649e-23    (J/K, exact since 2019)
 
 ## Complex Number Utilities
 
-| Function                        | Description                                                                                                                                                                         | Types                                     | Accel |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ----- |
-| `arg(z)`                        | Phase angle in radians — `atan2(im, re)`                                                                                                                                            | number, bigint, BigNumber, Complex, Array | —     |
-| `conj(z)`                       | Complex conjugate — negates the imaginary part                                                                                                                                      | number, bigint, BigNumber, Complex, Array | —     |
-| `re(z)`                         | Real part — identity for real types, `re` for Complex                                                                                                                               | number, bigint, BigNumber, Complex, Array | —     |
-| `im(z)`                         | Imaginary part — 0 for real types, `im` for Complex                                                                                                                                 | number, bigint, BigNumber, Complex, Array | —     |
-| `complexCos(z)` `complexSin(z)` | `cos(z) = cos(re)cosh(im) − i·sin(re)sinh(im)`, `sin(z) = sin(re)cosh(im) + i·cos(re)sinh(im)` on a `{ re, im }` value; the analytic base functions behind the matrix `cosm`/`sinm` | Complex                                   | —     |
+| Function                          | Description                                                                                                                                                                         | Types                                                       | Accel |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ----- |
+| `arg(z)`                          | Phase angle in radians — `atan2(im, re)`                                                                                                                                            | number, bigint, BigNumber, Complex, Array                   | —     |
+| `conj(z)`                         | Complex conjugate — negates the imaginary part                                                                                                                                      | number, bigint, BigNumber, Complex, Array                   | —     |
+| `re(z)`                           | Real part — identity for real types, `re` for Complex                                                                                                                               | number, bigint, BigNumber, Complex, Array                   | —     |
+| `im(z)`                           | Imaginary part — 0 for real types, `im` for Complex                                                                                                                                 | number, bigint, BigNumber, Complex, Array                   | —     |
+| `absArg(z)`                       | Modulus and principal argument `[abs, arg]` (Mathematica `AbsArg`)                                                                                                                  | number, bigint, Fraction, BigNumber, Complex, Array, Matrix | —     |
+| `angle(z[, deg])` / `angle(x, y)` | Phase angle in radians or degrees (NumPy `angle`), or 2-D point angle in `[0, 2*pi)` (Mathcad `angle`)                                                                              | number, BigNumber, Complex, Float64Array, Array, Matrix     | —     |
+| `realIfClose(a[, tol])`           | Return real values when all imaginary parts are within `tol` (NumPy `real_if_close`)                                                                                                | number, Complex, Array, Matrix                              | —     |
+| `complexCos(z)` `complexSin(z)`   | `cos(z) = cos(re)cosh(im) − i·sin(re)sinh(im)`, `sin(z) = sin(re)cosh(im) + i·cos(re)sinh(im)` on a `{ re, im }` value; the analytic base functions behind the matrix `cosm`/`sinm` | Complex                                                     | —     |
 
 ### Details
 
@@ -3392,56 +3456,104 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1440 exports).
+> `@danielsimonjr/mathts-functions` (1521 exports).
 
 ### Functions by category
 
 **Numerical accuracy — what we guarantee** (1):
 `fsum` (typed)
 
-**Arithmetic** (43):
+**Arithmetic** (91):
 `abs` (typed)
 `add` (typed)
 `addScalar` (factories)
+`around` (typed)
+`boole` (typed)
+`cantorStaircase` (typed)
 `cbrt` (typed)
 `ceil` (typed)
+`ceilTo` (typed)
+`champernowneNumber` (typed)
 `clamp` (numeric)
+`copysign` (typed)
 `cube` (typed)
+`directedInfinity` (typed)
 `divide` (typed)
 `divideScalar` (factories)
+`divmod` (typed)
 `dot` (typed)
 `dotDivide` (factories)
 `dotMultiply` (factories)
 `dotPow` (factories)
 `exp` (typed)
+`exp2` (typed)
 `expm1` (typed)
+`fabs` (typed)
 `fix` (typed)
+`floatPower` (typed)
 `floor` (typed)
+`floorDivide` (typed)
+`floorTo` (typed)
+`fmod` (typed)
+`fractionalPart` (typed)
+`frexp` (typed)
+`functionInjective` (typed)
+`functionSign` (typed)
+`heaviside` (typed)
+`hypotElementwise` (typed)
+`i0` (typed)
+`idivide` (typed)
+`integerPart` (typed)
 `invmod` (typed)
 `lcm` (typed)
+`ldexp` (typed)
+`ln0` (typed)
 `log` (typed)
 `log10` (typed)
 `log1p` (typed)
 `log2` (typed)
+`logaddexp` (typed)
+`logaddexp2` (typed)
 `matmul` (typed)
 `matvec` (typed)
+`mixedFractionParts` (typed)
 `mod` (typed)
+`modf` (typed)
 `multiply` (typed)
 `multiplyScalar` (factories)
+`nextafter` (typed)
 `norm` (typed)
 `nthRoot` (typed)
 `nthRoots` (factories)
+`numericalOrder` (typed)
 `outer` (typed)
 `pow` (typed)
+`quotient` (typed)
+`ratios` (typed)
+`realAbs` (typed)
+`reallog` (typed)
+`realpow` (typed)
+`realSign` (typed)
+`realsqrt` (typed)
+`reciprocal` (typed)
+`rem` (typed)
+`rescale` (typed)
+`rint` (typed)
 `round` (typed)
+`roundTo` (typed)
 `sigmoid` (numeric)
 `sign` (typed)
+`signbit` (typed)
+`spacing` (typed)
 `sqrt` (typed)
 `square` (typed)
 `subtract` (typed)
 `subtractScalar` (factories)
+`trunc` (typed)
+`truncTo` (typed)
 `unaryMinus` (typed)
 `unaryPlus` (typed)
+`unitize` (typed)
 `xgcd` (typed)
 
 **Relational & Comparison** (13):
@@ -3489,18 +3601,23 @@ await terminatePool();
 `toDegrees` (typed)
 `toRadians` (typed)
 
-**Logical & Bitwise** (12):
+**Logical & Bitwise** (17):
 `and` (typed)
 `bitAnd` (typed)
+`bitget` (typed)
 `bitNot` (typed)
 `bitOr` (typed)
+`bitset` (typed)
+`bitwiseCount` (typed)
 `bitXor` (typed)
 `leftShift` (typed)
 `not` (typed)
 `nullish` (typed)
 `or` (typed)
+`packbits` (typed)
 `rightArithShift` (typed)
 `rightLogShift` (typed)
+`unpackbits` (typed)
 `xor` (typed)
 
 **Special Functions** (99):
@@ -4347,10 +4464,14 @@ await terminatePool();
 `zpk2sos` (signal)
 `zpk2tf` (factories)
 
-**Geometry** (82):
+**Geometry** (100):
 `alphaShape` (geometry)
 `angle2D` (typed)
 `angle3D` (typed)
+`angleBisector` (typed)
+`anglePath` (typed)
+`anglePath3D` (typed)
+`angleVector` (typed)
 `arcLength` (geometry)
 `area` (typed)
 `barycentricCoordinates` (geometry)
@@ -4358,6 +4479,7 @@ await terminatePool();
 `catmullRom` (geometry)
 `centroid` (typed)
 `chebyshevDistance` (typed)
+`circlePoints` (typed)
 `closestPair` (geometry)
 `convexHull` (geometry)
 `convexHull2D` (typed)
@@ -4367,6 +4489,7 @@ await terminatePool();
 `curvature` (geometry)
 `delaunay` (geometry)
 `delaunayTriangulation` (typed)
+`dihedralAngle` (typed)
 `distance` (factories)
 `distance2D` (typed)
 `distance3D` (typed)
@@ -4376,7 +4499,10 @@ await terminatePool();
 `dot3D` (typed)
 `douglasPeucker` (geometry)
 `earClipping` (geometry)
+`eulerMatrix` (typed)
 `frechetDistance` (geometry)
+`fromPolarCoordinates` (typed)
+`fromSphericalCoordinates` (typed)
 `halfspaceIntersection` (geometry)
 `hausdorffDistance` (geometry)
 `haversine` (geometry)
@@ -4396,12 +4522,15 @@ await terminatePool();
 `nearestNeighbor` (typed)
 `orient2D` (geometry)
 `orient3D` (geometry)
+`planarAngle` (typed)
 `pointInPolygon` (typed)
 `pointInTriangle` (geometry)
+`polygonAngle` (typed)
 `polygonArea` (typed)
 `polygonClip` (geometry)
 `polygonIsConvex` (geometry)
 `polygonPerimeter` (typed)
+`polyhedronAngle` (typed)
 `procrustes` (geometry)
 `projectVector` (typed)
 `quaternionConjugate` (geometry)
@@ -4422,12 +4551,18 @@ await terminatePool();
 `rayPlaneIntersect` (geometry)
 `rayTriangleIntersect` (geometry)
 `reflectVector` (typed)
+`rollPitchYawMatrix` (typed)
 `rotateVector2D` (typed)
 `rotateVector3D` (typed)
 `segmentSegmentClosest` (geometry)
 `slerp` (geometry)
+`solidAngle` (typed)
 `sphericalVoronoi` (geometry)
+`toPolarCoordinates` (typed)
+`toSphericalCoordinates` (typed)
 `triangleArea` (typed)
+`triangleConstruct` (typed)
+`vectorAngle` (typed)
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
 
@@ -4523,13 +4658,16 @@ await terminatePool();
 `unit` (factories)
 `unitToRationalDimension` (scalar)
 
-**Complex Number Utilities** (6):
+**Complex Number Utilities** (9):
+`absArg` (typed)
+`angle` (typed)
 `arg` (typed)
 `complexCos` (numeric)
 `complexSin` (numeric)
 `conj` (typed)
 `im` (typed)
 `re` (typed)
+`realIfClose` (typed)
 
 **Type Conversion** (10):
 `bigint` (factories)
@@ -4626,7 +4764,7 @@ await terminatePool();
 `terminateSignal` (typed)
 `terminateStatistics` (typed)
 
-**Other exports (uncategorized)** (159):
+**Other exports (uncategorized)** (158):
 `codataUncertainty` (support)
 `compile` (support)
 `createAbs` (factories)
@@ -4695,7 +4833,6 @@ await terminatePool();
 `createXgcd` (factories)
 `den` (typed)
 `eigSym3` (geometry)
-`floorDivide` (typed)
 `frustumContainsPoint` (geometry)
 `frustumFromMatrix` (geometry)
 `frustumIntersectsAabb` (geometry)
@@ -4787,7 +4924,7 @@ await terminatePool();
 `vec3ScaleAndAdd` (geometry)
 `vec3Sub` (geometry)
 
-### Constants & values (73)
+### Constants & values (81)
 
 `ARRAY_WORKER_THRESHOLD`
 `atomicMass`
@@ -4798,10 +4935,12 @@ await terminatePool();
 `CAS_BATCH_THRESHOLD`
 `CENTRALITY_WORKER_THRESHOLD`
 `classicalElectronRadius`
+`complexInfinity`
 `conductanceQuantum`
 `coulomb`
 `coulombConstant`
 `DEFAULT_MUTATION_WEIGHTS`
+`degreeRad`
 `deuteronMass`
 `DIST_WORKER_THRESHOLD`
 `EARTH_RADIUS_KM`
@@ -4809,6 +4948,7 @@ await terminatePool();
 `electricConstant`
 `electronMass`
 `elementaryCharge`
+`eulerGamma`
 `EVALUATE_SCOPE_OMIT`
 `faraday`
 `fermiCoupling`
@@ -4819,14 +4959,18 @@ await terminatePool();
 `GL4_A`
 `GL4_B`
 `GL4_C`
+`glaisher`
+`goldenAngle`
 `GPU_ELEMENTWISE_OPS`
 `GPU_MIN_ELEMENTS`
 `GPU_REDUCE_OPS`
 `gravitationConstant`
 `gravity`
 `hartreeEnergy`
+`indeterminate`
 `inverseConductanceQuantum`
 `josephson`
+`khinchin`
 `klitzing`
 `loschmidt`
 `magneticConstant`
@@ -4858,6 +5002,7 @@ await terminatePool();
 `speedOfLight`
 `stefanBoltzmann`
 `thomsonCrossSection`
+`undefinedValue`
 `vacuumImpedance`
 `WASM_INTERP_THRESHOLD`
 `weakMixingAngle`

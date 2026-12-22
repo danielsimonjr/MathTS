@@ -872,6 +872,21 @@
         "statistics/src/distribution-functions/qmc-discrepancy.ts"
       ],
       "reason": "#1690: Unrelated homonyms in distinct domains — matrix/src/types/dense/arithmetic.ts is an internal dense-matrix scalar multiplication helper, whereas statistics/src/distribution-functions/qmc-discrepancy.ts is the public SciPy scipy.stats.qmc.scale affine mapping between [0, 1]^d and [lBounds, uBounds]."
+    },
+    {
+      "names": ["copysign", "ldexp", "signbit"],
+      "filesGlob": [
+        "arithmetic/src/ufuncs/float-bits.ts",
+        "core/src/numeric/number.ts",
+        "core/src/numeric/pow2-scale.ts",
+        "core/src/types/complex/elementary/helpers.ts"
+      ],
+      "reason": "#1605: arithmetic/src/ufuncs/float-bits.ts exports the polymorphic mathTyped public ufuncs (BigNumber, Fraction, bigint, Float64Array, Array, Matrix + broadcasting) while core keeps its low-level scalar number helpers for internal matrix scaling and complex elementary kernels."
+    },
+    {
+      "names": ["idivide"],
+      "filesGlob": ["arithmetic/src/ufuncs/division-rounding.ts", "tensor/src/dtype.ts"],
+      "reason": "#1605: arithmetic/src/ufuncs/division-rounding.ts exports the polymorphic mathTyped MATLAB idivide (fix/floor/ceil/round over scalars, BigNumber, Fraction, bigint, Arrays, Matrices), whereas tensor/src/dtype.ts defines dtype-typed integer division for Tensor instances."
     }
   ]
 }
