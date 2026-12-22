@@ -17,7 +17,7 @@ The generated index gives the source barrel for each function.
 - **composite** combines existing operations. **cas** supplies symbolic
   algorithms. **support** provides evaluation, configuration and utilities.
 
-**Coverage**: the [export index](#complete-export-index) below lists **1467** exports
+**Coverage**: the [export index](#complete-export-index) below lists **1565** exports
 (incl. 53 CODATA names — see [Physical Constants](#physical-constants) — and 8
 type-conversion helpers in the generated index). The
 complete, always-current export list is the [export index](#complete-export-index)
@@ -2767,34 +2767,55 @@ convexHull([
 
 Algorithms over adjacency-matrix representations.
 
-| Function                                | Description                                                                                                           |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `adjacencyMatrix(edges, n[, directed])` | Build adjacency matrix from an edge list (`directed=true` keeps `[u,v]` one-directional; default `false` symmetrizes) |
-| `shortestPath(adj, start, end)`         | Dijkstra shortest path (node sequence)                                                                                |
-| `graphDistance(adj, start, end)`        | Shortest-path length                                                                                                  |
-| `minimumSpanningTree(adj)`              | MST (Prim) → edge list                                                                                                |
-| `connectedComponents(adj)`              | Connected components                                                                                                  |
-| `stronglyConnectedComponents(adj)`      | SCCs (Kosaraju)                                                                                                       |
-| `topologicalSort(adj)`                  | Topological order (DAGs)                                                                                              |
-| `isConnected(adj)`                      | Connectivity test                                                                                                     |
-| `pageRank(adj[, opts])`                 | PageRank centrality (power iteration; `dampingFactor` default 0.85) — `async`                                         |
-| `betweennessCentrality(adj[, opts])`    | Brandes betweenness centrality — `async`                                                                              |
-| `eigenvectorCentrality(adj[, opts])`    | Power-iteration eigenvector centrality — `async`                                                                      |
-| `bfs(adj, start)`                       | Breadth-first traversal order (ascending-index neighbor visitation)                                                   |
-| `dfs(adj, start)`                       | Depth-first traversal order (ascending-index neighbor visitation)                                                     |
-| `floydWarshall(adj)`                    | All-pairs shortest-path distances (negative weights okay)                                                             |
-| `bellmanFord(adj, source)`              | Single-source shortest paths + negative-cycle detection                                                               |
-| `closenessCentrality(adj)`              | Distance-based closeness centrality (networkx convention)                                                             |
-| `harmonicCentrality(adj)`               | Distance-based harmonic centrality (networkx convention)                                                              |
-| `maxFlow(capacity, source, sink)`       | Maximum flow (Edmonds-Karp) → `{ maxFlow, flow }`                                                                     |
-| `minCut(capacity, source, sink)`        | Minimum s-t cut via max-flow-min-cut → `{ value, partition: [S, T] }`                                                 |
-| `astar(adj, start, goal, heuristic)`    | A\* heuristic shortest path → `{ path, cost }` (reduces to Dijkstra at h=0)                                           |
-| `hungarian(cost)`                       | Kuhn-Munkres optimal assignment (minimize) → `{ assignment, cost }`                                                   |
-| `graphColoring(adj)`                    | Greedy proper vertex coloring (Welsh-Powell heuristic) → color index per vertex                                       |
-| `maxClique(adj)`                        | Maximum clique via Bron-Kerbosch with pivoting → vertex set                                                           |
-| `louvainCommunities(adj)`               | Louvain modularity community detection → partition (array of vertex groups)                                           |
-| `katzCentrality(adj, alpha[, beta])`    | Katz centrality (L2-normalized) — `networkx.katz_centrality_numpy` convention                                         |
-| `isIsomorphic(graphA, graphB)`          | Graph isomorphism test (backtracking + degree-sequence pruning)                                                       |
+| Function                                                                                                                                                                                                                                                                   | Description                                                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `adjacencyMatrix(edges, n[, directed])`                                                                                                                                                                                                                                    | Build adjacency matrix from an edge list (`directed=true` keeps `[u,v]` one-directional; default `false` symmetrizes)                                           |
+| `shortestPath(adj, start, end)`                                                                                                                                                                                                                                            | Dijkstra shortest path (node sequence)                                                                                                                          |
+| `graphDistance(adj, start, end)`                                                                                                                                                                                                                                           | Shortest-path length                                                                                                                                            |
+| `minimumSpanningTree(adj)`                                                                                                                                                                                                                                                 | MST (Prim) → edge list                                                                                                                                          |
+| `connectedComponents(adj)`                                                                                                                                                                                                                                                 | Connected components                                                                                                                                            |
+| `stronglyConnectedComponents(adj)`                                                                                                                                                                                                                                         | SCCs (Kosaraju)                                                                                                                                                 |
+| `topologicalSort(adj)`                                                                                                                                                                                                                                                     | Topological order (DAGs)                                                                                                                                        |
+| `isConnected(adj)`                                                                                                                                                                                                                                                         | Connectivity test                                                                                                                                               |
+| `pageRank(adj[, opts])`                                                                                                                                                                                                                                                    | PageRank centrality (power iteration; `dampingFactor` default 0.85) — `async`                                                                                   |
+| `betweennessCentrality(adj[, opts])`                                                                                                                                                                                                                                       | Brandes betweenness centrality — `async`                                                                                                                        |
+| `eigenvectorCentrality(adj[, opts])`                                                                                                                                                                                                                                       | Power-iteration eigenvector centrality — `async`                                                                                                                |
+| `bfs(adj, start)`                                                                                                                                                                                                                                                          | Breadth-first traversal order (ascending-index neighbor visitation)                                                                                             |
+| `dfs(adj, start)`                                                                                                                                                                                                                                                          | Depth-first traversal order (ascending-index neighbor visitation)                                                                                               |
+| `floydWarshall(adj)`                                                                                                                                                                                                                                                       | All-pairs shortest-path distances (negative weights okay)                                                                                                       |
+| `bellmanFord(adj, source)`                                                                                                                                                                                                                                                 | Single-source shortest paths + negative-cycle detection                                                                                                         |
+| `closenessCentrality(adj)`                                                                                                                                                                                                                                                 | Distance-based closeness centrality (networkx convention)                                                                                                       |
+| `harmonicCentrality(adj)`                                                                                                                                                                                                                                                  | Distance-based harmonic centrality (networkx convention)                                                                                                        |
+| `maxFlow(capacity, source, sink)`                                                                                                                                                                                                                                          | Maximum flow (Edmonds-Karp) → `{ maxFlow, flow }`                                                                                                               |
+| `minCut(capacity, source, sink)`                                                                                                                                                                                                                                           | Minimum s-t cut via max-flow-min-cut → `{ value, partition: [S, T] }`                                                                                           |
+| `astar(adj, start, goal, heuristic)`                                                                                                                                                                                                                                       | A\* heuristic shortest path → `{ path, cost }` (reduces to Dijkstra at h=0)                                                                                     |
+| `hungarian(cost)`                                                                                                                                                                                                                                                          | Kuhn-Munkres optimal assignment on square or rectangular matrices (minimize) → `{ assignment, cost }`                                                           |
+| `graphColoring(adj)`                                                                                                                                                                                                                                                       | Greedy proper vertex coloring (Welsh-Powell heuristic) → color index per vertex                                                                                 |
+| `maxClique(adj)`                                                                                                                                                                                                                                                           | Maximum clique via Bron-Kerbosch with pivoting → vertex set                                                                                                     |
+| `louvainCommunities(adj)`                                                                                                                                                                                                                                                  | Louvain modularity community detection → partition (array of vertex groups)                                                                                     |
+| `katzCentrality(adj, alpha[, beta])`                                                                                                                                                                                                                                       | Katz centrality (L2-normalized) — `networkx.katz_centrality_numpy` convention                                                                                   |
+| `isIsomorphic(graphA, graphB)`                                                                                                                                                                                                                                             | Graph isomorphism test (backtracking + degree-sequence pruning)                                                                                                 |
+| `Graph` `Digraph` `graph(...)` `digraph(...)` `directedEdge(...)` `isGraphLike(x)`                                                                                                                                                                                         | Immutable undirected/directed graph objects with weighted edges, multigraphs, self-loops, node names, capacities, and annotations                               |
+| `adjacencyGraph(adj[, opts])` `adjacencyList(g[, node, d])` `directedGraph(g[, opts])` `isDirectedGraph(g)`                                                                                                                                                                | Graph conversions, neighbor/d-hop adjacency lists, and directedness test                                                                                        |
+| `addGraphNode(g, spec)` `addVertex(g, spec)` `addEdge(g, ...)` `edgeAdd(g, edges)` `rmNode(g, nodes)` `rmEdge(g, ...)`                                                                                                                                                     | Immutable vertex and edge insertion/removal (`Graph.prototype.addNode` also available)                                                                          |
+| `findNode(g, ref)` `findEdge(g[, s, t])` `flipEdge(g[, ...])` `reorderNodes(g, order)` `subgraph(g, nodes)`                                                                                                                                                                | Vertex/edge lookup, edge reversal, vertex permutation, and induced subgraphs                                                                                    |
+| `numNodes(g)` `numEdges(g)` `edgeCount(g[, s, t])` `vertexDegree(g[, v])` `graphDegree(g[, v])` `inDegree(g[, v])` `outDegree(g[, v])`                                                                                                                                     | Node/edge counts and total/in/out degree queries (`Graph.prototype.degree` also available)                                                                      |
+| `neighbors(g, v)` `predecessors(g, v)` `successors(g, v)` `inEdges(g, v)` `outEdges(g, v)`                                                                                                                                                                                 | Adjacent vertex and incident edge queries                                                                                                                       |
+| `isMultigraph(g)` `simplifyGraph(g[, opts])` `graphUnion(g1, g2, ...)` `booleanGraph(op, g1, g2)`                                                                                                                                                                          | Multigraph test, parallel-edge/self-loop simplification (`Graph.prototype.simplify`), graph union, and Boolean graph algebra                                    |
+| `annotationValue(g, target, key)` `setAnnotationValue(g, target, key, val)` `edgeCapacity(g[, u, v])` `setEdgeCapacity(g, ...)`                                                                                                                                            | Graph/vertex/edge annotations and network edge capacities                                                                                                       |
+| `breadthFirstOrder(g, start[, opts])` `depthFirstOrder(g, start[, opts])` `breadthFirstTree(g, start[, opts])` `depthFirstTree(g, start[, opts])`                                                                                                                          | SciPy `csgraph`-compatible BFS/DFS traversal orders with `-9999` predecessors and spanning trees                                                                |
+| `csgraphConnectedComponents(g[, opts])` `dijkstra(g[, opts])` `csgraphBellmanFord(g[, opts])` `johnson(g[, opts])` `csgraphShortestPath(g[, opts])`                                                                                                                        | SciPy `csgraph` weak/strong components and multi-source/all-pairs shortest-path solvers (distance cap, `minOnly`, `unweighted`, `'auto'\|'FW'\|'D'\|'BF'\|'J'`) |
+| `constructDistMatrix(g, pred[, opts])` `reconstructPath(g, pred[, directed])`                                                                                                                                                                                              | Distance matrix and predecessor-tree reconstruction from SciPy predecessor arrays                                                                               |
+| `isBipartiteGraph(g)` `isDAG(g)` `hasCycles(g[, opts])` `isCompleteGraph(g)`                                                                                                                                                                                               | Structural predicates (2-colorability, DAG check, cycle detection, completeness)                                                                                |
+| `condensation(g)` `transClosure(g[, opts])` `transReduction(g)`                                                                                                                                                                                                            | Strongly connected component condensation DAG, transitive closure, and transitive reduction                                                                     |
+| `incidence(g[, opts])` `incidenceMatrix(g[, opts])` `edgeConnectivity(g[, s, t])`                                                                                                                                                                                          | Oriented MATLAB and Mathematica node-edge incidence matrices, and global/local edge connectivity                                                                |
+| `globalClusteringCoefficient(g)` `graphAssortativity(g)` `graphDiameter(g[, opts])` `degreeCentrality(g[, opts])` `eccentricityCentrality(g[, opts])` `edgeBetweennessCentrality(g[, opts])`                                                                               | Global transitivity, Newman degree assortativity, graph diameter, and degree/eccentricity/edge-betweenness centralities                                         |
+| `isomorphism(g1, g2)` `nearest(g, src, maxDist[, opts])` `shortestPathTree(g, src[, targets, opts])` `connectedGraphComponents(g)`                                                                                                                                         | Vertex isomorphism permutation, distance-bounded neighbors, shortest-path tree, and component subgraphs                                                         |
+| `biconnectedComponents(g)` `bcTree(g)` `cycleBasis(g)` `dominatorVertexList(g, root)` `dominatorTreeGraph(g, root)` `matchPairs(cost, costUnmatched[, obj])`                                                                                                               | Tarjan biconnected components, block-cut tree, fundamental cycle basis, Cooper-Harvey-Kennedy dominators, and rectangular assignment with unmatched penalty     |
+| `allCycles(g[, opts])` `allPaths(g, s, t[, opts])` `findEulerianCycle(g)` `findHamiltonianCycle(g[, opts])` `isHamiltonianGraph(g[, opts])`                                                                                                                                | Simple cycle/path enumeration (Johnson/DFS), Hierholzer Eulerian cycles, and Held-Karp/Posa/MRV Hamiltonian cycles                                              |
+| `findIndependentVertexSet(g[, opts])` `findVertexCover(g[, opts])` `canonicalGraph(g[, opts])` `chromaticPolynomial(g[, k])`                                                                                                                                               | Exact branch-and-bound maximum independent set & minimum vertex cover, canonical graph labeling, and exact deletion-contraction chromatic polynomial            |
+| `isPlanarGraph(g)` `dualPlanarGraph(g)`                                                                                                                                                                                                                                    | Exact Demoucron–Malgrange–Pertuiset (DMP) planarity testing and combinatorial planar dual construction                                                          |
+| `randomGraph(spec[, opts])` `buckyballGraph()` `butterflyGraph(n[, b, opts])` `cayleyGraph(spec[, opts])` `circulantGraph(n, jumps[, opts])` `completeGraph(nOrParts[, opts])` `completeKaryTree(levels[, k, opts])` `cycleGraph(n[, opts])` `deBruijnGraph(m, n[, opts])` | Seeded random graph models (Erdős–Rényi, Bernoulli, Barabási–Albert, Watts–Strogatz) and classic named graph families                                           |
 
 ### Details
 
@@ -3392,7 +3413,7 @@ await terminatePool();
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-functions` (1467 exports).
+> `@danielsimonjr/mathts-functions` (1565 exports).
 
 ### Functions by category
 
@@ -4431,33 +4452,130 @@ await terminatePool();
 `voronoi` (geometry)
 `voronoiDiagram` (typed)
 
-**Graph Theory** (26):
+**Graph Theory** (123):
+`addEdge` (graph)
+`addGraphNode` (graph)
+`addVertex` (graph)
+`adjacencyGraph` (graph)
+`adjacencyList` (graph)
 `adjacencyMatrix` (typed)
+`allCycles` (graph)
+`allPaths` (graph)
+`annotationValue` (graph)
 `astar` (graph)
+`bcTree` (graph)
 `bellmanFord` (graph)
 `betweennessCentrality` (typed)
 `bfs` (graph)
+`biconnectedComponents` (graph)
+`booleanGraph` (graph)
+`breadthFirstOrder` (graph)
+`breadthFirstTree` (graph)
+`buckyballGraph` (graph)
+`butterflyGraph` (graph)
+`canonicalGraph` (graph)
+`cayleyGraph` (graph)
+`chromaticPolynomial` (graph)
+`circulantGraph` (graph)
 `closenessCentrality` (graph)
+`completeGraph` (graph)
+`completeKaryTree` (graph)
+`condensation` (graph)
 `connectedComponents` (typed)
+`connectedGraphComponents` (graph)
+`constructDistMatrix` (graph)
+`csgraphBellmanFord` (graph)
+`csgraphConnectedComponents` (graph)
+`csgraphShortestPath` (graph)
+`cycleBasis` (graph)
+`cycleGraph` (graph)
+`deBruijnGraph` (graph)
+`degreeCentrality` (graph)
+`depthFirstOrder` (graph)
+`depthFirstTree` (graph)
 `dfs` (graph)
+`digraph` (graph)
+`Digraph` (graph)
+`dijkstra` (graph)
+`directedEdge` (graph)
+`directedGraph` (graph)
+`dominatorTreeGraph` (graph)
+`dominatorVertexList` (graph)
+`dualPlanarGraph` (graph)
+`eccentricityCentrality` (graph)
+`edgeAdd` (graph)
+`edgeBetweennessCentrality` (graph)
+`edgeCapacity` (graph)
+`edgeConnectivity` (graph)
+`edgeCount` (graph)
 `eigenvectorCentrality` (typed)
+`findEdge` (graph)
+`findEulerianCycle` (graph)
+`findHamiltonianCycle` (graph)
+`findIndependentVertexSet` (graph)
+`findNode` (graph)
+`findVertexCover` (graph)
+`flipEdge` (graph)
 `floydWarshall` (graph)
+`globalClusteringCoefficient` (graph)
+`graph` (graph)
+`graphAssortativity` (graph)
 `graphColoring` (graph)
+`graphDegree` (graph)
+`graphDiameter` (graph)
 `graphDistance` (typed)
+`graphUnion` (graph)
 `harmonicCentrality` (graph)
+`hasCycles` (graph)
 `hungarian` (graph)
+`incidence` (graph)
+`incidenceMatrix` (graph)
+`inDegree` (graph)
+`inEdges` (graph)
+`isBipartiteGraph` (graph)
+`isCompleteGraph` (graph)
 `isConnected` (typed)
+`isDAG` (graph)
+`isDirectedGraph` (graph)
+`isGraphLike` (graph)
+`isHamiltonianGraph` (graph)
 `isIsomorphic` (graph)
+`isMultigraph` (graph)
+`isomorphism` (graph)
+`isPlanarGraph` (graph)
+`johnson` (graph)
 `katzCentrality` (graph)
 `louvainCommunities` (graph)
+`matchPairs` (graph)
 `maxClique` (graph)
 `maxFlow` (graph)
 `minCut` (graph)
 `minimumSpanningTree` (typed)
+`nearest` (graph)
+`neighbors` (graph)
+`numEdges` (graph)
+`numNodes` (graph)
+`outDegree` (graph)
+`outEdges` (graph)
 `pageRank` (typed)
+`predecessors` (graph)
+`randomGraph` (graph)
+`reconstructPath` (graph)
+`reorderNodes` (graph)
+`rmEdge` (graph)
+`rmNode` (graph)
+`setAnnotationValue` (graph)
+`setEdgeCapacity` (graph)
 `shortestPath` (typed)
+`shortestPathTree` (graph)
+`simplifyGraph` (graph)
 `stronglyConnectedComponents` (typed)
+`subgraph` (graph)
+`successors` (graph)
 `topologicalSort` (typed)
+`transClosure` (graph)
+`transReduction` (graph)
+`vertexDegree` (graph)
 
 **Hypothesis Tests** (39):
 `andersonDarlingTest` (typed)
@@ -4889,12 +5007,13 @@ await terminatePool();
 `weakMixingAngle`
 `wienDisplacement`
 
-### Classes & types (17)
+### Classes & types (18)
 
 `ArgumentsError`
 `CenteredInterval`
 `Chain`
 `FibonacciHeap`
+`Graph`
 `Halton`
 `Help`
 `ImmutableDenseMatrix`

@@ -4581,7 +4581,19 @@
       "AdfullerResult": {
         "kind": "type"
       },
+      "AdjacencyGraphOptions": {
+        "kind": "type"
+      },
+      "AllCyclesOptions": {
+        "kind": "type"
+      },
+      "AllPathsOptions": {
+        "kind": "type"
+      },
       "AlphaShapeResult": {
+        "kind": "type"
+      },
+      "AnnotationTarget": {
         "kind": "type"
       },
       "Anova2Effect": {
@@ -4635,7 +4647,19 @@
       "BfgsResult": {
         "kind": "type"
       },
+      "BiconnectedComponent": {
+        "kind": "type"
+      },
+      "BiconnectedComponentsResult": {
+        "kind": "type"
+      },
       "BiquadCoefficients": {
+        "kind": "type"
+      },
+      "BlockCutTreeResult": {
+        "kind": "type"
+      },
+      "BooleanGraphOperator": {
         "kind": "type"
       },
       "BootstrapCIOptions": {
@@ -4664,6 +4688,15 @@
       },
       "CENTRALITY_WORKER_THRESHOLD": {
         "kind": "number"
+      },
+      "CanonicalGraphOptions": {
+        "kind": "type"
+      },
+      "CayleyGraphOptions": {
+        "kind": "type"
+      },
+      "CayleyGroupSpec": {
+        "kind": "type"
       },
       "CenteredInterval": {
         "kind": "function"
@@ -4704,6 +4737,9 @@
       "CochranQResult": {
         "kind": "type"
       },
+      "CombinatorialSearchOptions": {
+        "kind": "type"
+      },
       "CompileScalarOptions": {
         "kind": "type"
       },
@@ -4726,6 +4762,9 @@
         "kind": "type"
       },
       "ConstrainedResult": {
+        "kind": "type"
+      },
+      "ConstructDistMatrixOptions": {
         "kind": "type"
       },
       "ConvMode": {
@@ -4758,6 +4797,18 @@
       "CsdOptions": {
         "kind": "type"
       },
+      "CsgraphConnectedComponentsOptions": {
+        "kind": "type"
+      },
+      "CsgraphConnectedComponentsResult": {
+        "kind": "type"
+      },
+      "CsgraphDispatchOptions": {
+        "kind": "type"
+      },
+      "CsgraphShortestPathOptions": {
+        "kind": "type"
+      },
       "DAEConstraint": {
         "kind": "type"
       },
@@ -4785,7 +4836,13 @@
       "DIST_WORKER_THRESHOLD": {
         "kind": "number"
       },
+      "DeBruijnGraphOptions": {
+        "kind": "type"
+      },
       "DeconvolveResult": {
+        "kind": "type"
+      },
+      "DegreeCentralityOptions": {
         "kind": "type"
       },
       "DelaunayResult": {
@@ -4797,7 +4854,22 @@
       "DetCallable": {
         "kind": "type"
       },
+      "Digraph": {
+        "kind": "function"
+      },
+      "DijkstraOptions": {
+        "kind": "type"
+      },
       "DimensionInference": {
+        "kind": "type"
+      },
+      "DirectedEdgeSpec": {
+        "kind": "type"
+      },
+      "DirectedGraphMode": {
+        "kind": "type"
+      },
+      "DirectedGraphOptions": {
         "kind": "type"
       },
       "DiscrepancyMethod": {
@@ -4829,6 +4901,18 @@
       },
       "EVALUATE_SCOPE_OMIT": {
         "kind": "object"
+      },
+      "EccentricityCentralityOptions": {
+        "kind": "type"
+      },
+      "EdgeAggregation": {
+        "kind": "type"
+      },
+      "EdgeBetweennessOptions": {
+        "kind": "type"
+      },
+      "EdgeEndpointsResult": {
+        "kind": "type"
       },
       "EigenvectorOptions": {
         "kind": "type"
@@ -4867,6 +4951,9 @@
         "kind": "type"
       },
       "FTestResult": {
+        "kind": "type"
+      },
+      "FamilyGraphOptions": {
         "kind": "type"
       },
       "FibonacciHeap": {
@@ -5028,6 +5115,36 @@
       "GpuReduceOp": {
         "kind": "type"
       },
+      "Graph": {
+        "kind": "function"
+      },
+      "GraphConstructOptions": {
+        "kind": "type"
+      },
+      "GraphDiameterOptions": {
+        "kind": "type"
+      },
+      "GraphEdge": {
+        "kind": "type"
+      },
+      "GraphEdgeInput": {
+        "kind": "type"
+      },
+      "GraphInput": {
+        "kind": "type"
+      },
+      "GraphLike": {
+        "kind": "type"
+      },
+      "GraphNode": {
+        "kind": "type"
+      },
+      "GraphNodeRef": {
+        "kind": "type"
+      },
+      "GraphSpec": {
+        "kind": "type"
+      },
       "HalfspaceIntersectionResult": {
         "kind": "type"
       },
@@ -5038,6 +5155,12 @@
         "kind": "function"
       },
       "HaltonOptions": {
+        "kind": "type"
+      },
+      "HamiltonianOptions": {
+        "kind": "type"
+      },
+      "HasCyclesOptions": {
         "kind": "type"
       },
       "Help": {
@@ -5065,6 +5188,12 @@
         "kind": "type"
       },
       "ImportOptions": {
+        "kind": "type"
+      },
+      "IncidenceMatrixOptions": {
+        "kind": "type"
+      },
+      "IncidentEdgesResult": {
         "kind": "type"
       },
       "Interval": {
@@ -5208,6 +5337,9 @@
       "Mat4DepthRange": {
         "kind": "type"
       },
+      "MatchPairsResult": {
+        "kind": "type"
+      },
       "MathNode": {
         "kind": "type"
       },
@@ -5296,6 +5428,9 @@
         "kind": "type"
       },
       "NDArrayInput": {
+        "kind": "type"
+      },
+      "NearestResult": {
         "kind": "type"
       },
       "NelderMeadOptions": {
@@ -5559,6 +5694,12 @@
       "QuadResult": {
         "kind": "type"
       },
+      "RandomGraphOptions": {
+        "kind": "type"
+      },
+      "RandomGraphSpec": {
+        "kind": "type"
+      },
       "RationalDimension": {
         "kind": "type"
       },
@@ -5676,6 +5817,21 @@
       "ShapiroWilkResult": {
         "kind": "type"
       },
+      "ShortestPathMatrixResult": {
+        "kind": "type"
+      },
+      "ShortestPathMethod": {
+        "kind": "type"
+      },
+      "ShortestPathTreeOptions": {
+        "kind": "type"
+      },
+      "ShortestPathTreeResult": {
+        "kind": "type"
+      },
+      "SimplifyGraphOptions": {
+        "kind": "type"
+      },
       "SimplifyOptions": {
         "kind": "type"
       },
@@ -5772,7 +5928,22 @@
       "TanhSinhOptions": {
         "kind": "type"
       },
+      "ToAdjacencyOptions": {
+        "kind": "type"
+      },
+      "TransClosureOptions": {
+        "kind": "type"
+      },
       "TransferFunction": {
+        "kind": "type"
+      },
+      "TraversalOrderOptions": {
+        "kind": "type"
+      },
+      "TraversalOrderResult": {
+        "kind": "type"
+      },
+      "TraversalTreeOptions": {
         "kind": "type"
       },
       "TukeyComparison": {
@@ -5853,13 +6024,28 @@
       "add": {
         "kind": "function"
       },
+      "addEdge": {
+        "kind": "function"
+      },
+      "addGraphNode": {
+        "kind": "function"
+      },
       "addNode": {
         "kind": "function"
       },
       "addScalar": {
         "kind": "function"
       },
+      "addVertex": {
+        "kind": "function"
+      },
       "adfuller": {
+        "kind": "function"
+      },
+      "adjacencyGraph": {
+        "kind": "function"
+      },
+      "adjacencyList": {
         "kind": "function"
       },
       "adjacencyMatrix": {
@@ -5869,6 +6055,12 @@
         "kind": "function"
       },
       "airyBi": {
+        "kind": "function"
+      },
+      "allCycles": {
+        "kind": "function"
+      },
+      "allPaths": {
         "kind": "function"
       },
       "alphaShape": {
@@ -5884,6 +6076,9 @@
         "kind": "function"
       },
       "angle3D": {
+        "kind": "function"
+      },
+      "annotationValue": {
         "kind": "function"
       },
       "anova": {
@@ -5961,6 +6156,9 @@
       "barycentricCoordinates": {
         "kind": "function"
       },
+      "bcTree": {
+        "kind": "function"
+      },
       "bellNumbers": {
         "kind": "function"
       },
@@ -6036,6 +6234,9 @@
       "bicgstab": {
         "kind": "function"
       },
+      "biconnectedComponents": {
+        "kind": "function"
+      },
       "bigOmega": {
         "kind": "function"
       },
@@ -6096,10 +6297,19 @@
       "boolean": {
         "kind": "function"
       },
+      "booleanGraph": {
+        "kind": "function"
+      },
       "bootstrapCI": {
         "kind": "function"
       },
       "boundingBox": {
+        "kind": "function"
+      },
+      "breadthFirstOrder": {
+        "kind": "function"
+      },
+      "breadthFirstTree": {
         "kind": "function"
       },
       "bspline": {
@@ -6111,13 +6321,22 @@
       "bsplineFit": {
         "kind": "function"
       },
+      "buckyballGraph": {
+        "kind": "function"
+      },
       "butter": {
+        "kind": "function"
+      },
+      "butterflyGraph": {
         "kind": "function"
       },
       "buttord": {
         "kind": "function"
       },
       "cancel": {
+        "kind": "function"
+      },
+      "canonicalGraph": {
         "kind": "function"
       },
       "care": {
@@ -6163,6 +6382,9 @@
         "kind": "function"
       },
       "cauchyQuantile": {
+        "kind": "function"
+      },
+      "cayleyGraph": {
         "kind": "function"
       },
       "cbrt": {
@@ -6243,6 +6465,9 @@
       "chop": {
         "kind": "function"
       },
+      "chromaticPolynomial": {
+        "kind": "function"
+      },
       "circmean": {
         "kind": "function"
       },
@@ -6250,6 +6475,9 @@
         "kind": "function"
       },
       "circulant": {
+        "kind": "function"
+      },
+      "circulantGraph": {
         "kind": "function"
       },
       "circvar": {
@@ -6345,6 +6573,12 @@
       "compileScalarGradient": {
         "kind": "function"
       },
+      "completeGraph": {
+        "kind": "function"
+      },
+      "completeKaryTree": {
+        "kind": "function"
+      },
       "complex": {
         "kind": "function"
       },
@@ -6372,6 +6606,9 @@
       "cond": {
         "kind": "function"
       },
+      "condensation": {
+        "kind": "function"
+      },
       "conductanceQuantum": {
         "kind": "object"
       },
@@ -6382,6 +6619,12 @@
         "kind": "function"
       },
       "connectedComponents": {
+        "kind": "function"
+      },
+      "connectedGraphComponents": {
+        "kind": "function"
+      },
+      "constructDistMatrix": {
         "kind": "function"
       },
       "cont2discrete": {
@@ -6699,6 +6942,15 @@
       "csd": {
         "kind": "function"
       },
+      "csgraphBellmanFord": {
+        "kind": "function"
+      },
+      "csgraphConnectedComponents": {
+        "kind": "function"
+      },
+      "csgraphShortestPath": {
+        "kind": "function"
+      },
       "cspline": {
         "kind": "function"
       },
@@ -6738,6 +6990,12 @@
       "cwt": {
         "kind": "function"
       },
+      "cycleBasis": {
+        "kind": "function"
+      },
+      "cycleGraph": {
+        "kind": "function"
+      },
       "dagostinoTest": {
         "kind": "function"
       },
@@ -6756,6 +7014,9 @@
       "dct": {
         "kind": "function"
       },
+      "deBruijnGraph": {
+        "kind": "function"
+      },
       "decimate": {
         "kind": "function"
       },
@@ -6766,6 +7027,9 @@
         "kind": "function"
       },
       "degree": {
+        "kind": "function"
+      },
+      "degreeCentrality": {
         "kind": "function"
       },
       "delannoy": {
@@ -6781,6 +7045,12 @@
         "kind": "function"
       },
       "den": {
+        "kind": "function"
+      },
+      "depthFirstOrder": {
+        "kind": "function"
+      },
+      "depthFirstTree": {
         "kind": "function"
       },
       "derivative": {
@@ -6832,6 +7102,18 @@
         "kind": "function"
       },
       "digits": {
+        "kind": "function"
+      },
+      "digraph": {
+        "kind": "function"
+      },
+      "dijkstra": {
+        "kind": "function"
+      },
+      "directedEdge": {
+        "kind": "function"
+      },
+      "directedGraph": {
         "kind": "function"
       },
       "directionalDerivative": {
@@ -6897,6 +7179,12 @@
       "dlyap": {
         "kind": "function"
       },
+      "dominatorTreeGraph": {
+        "kind": "function"
+      },
+      "dominatorVertexList": {
+        "kind": "function"
+      },
       "dot": {
         "kind": "function"
       },
@@ -6924,6 +7212,9 @@
       "dtw": {
         "kind": "function"
       },
+      "dualPlanarGraph": {
+        "kind": "function"
+      },
       "durbinWatson": {
         "kind": "function"
       },
@@ -6933,7 +7224,25 @@
       "earClipping": {
         "kind": "function"
       },
+      "eccentricityCentrality": {
+        "kind": "function"
+      },
       "ecdf": {
+        "kind": "function"
+      },
+      "edgeAdd": {
+        "kind": "function"
+      },
+      "edgeBetweennessCentrality": {
+        "kind": "function"
+      },
+      "edgeCapacity": {
+        "kind": "function"
+      },
+      "edgeConnectivity": {
+        "kind": "function"
+      },
+      "edgeCount": {
         "kind": "function"
       },
       "efimovFactor": {
@@ -7167,10 +7476,28 @@
       "filtfilt": {
         "kind": "function"
       },
+      "findEdge": {
+        "kind": "function"
+      },
+      "findEulerianCycle": {
+        "kind": "function"
+      },
+      "findHamiltonianCycle": {
+        "kind": "function"
+      },
+      "findIndependentVertexSet": {
+        "kind": "function"
+      },
+      "findNode": {
+        "kind": "function"
+      },
       "findPeaks": {
         "kind": "function"
       },
       "findRoot": {
+        "kind": "function"
+      },
+      "findVertexCover": {
         "kind": "function"
       },
       "fineStructure": {
@@ -7210,6 +7537,9 @@
         "kind": "function"
       },
       "flattopWindow": {
+        "kind": "function"
+      },
+      "flipEdge": {
         "kind": "function"
       },
       "floor": {
@@ -7389,6 +7719,9 @@
       "glm": {
         "kind": "function"
       },
+      "globalClusteringCoefficient": {
+        "kind": "function"
+      },
       "globalMinimize": {
         "kind": "function"
       },
@@ -7428,10 +7761,25 @@
       "gradientSymbolic": {
         "kind": "function"
       },
+      "graph": {
+        "kind": "function"
+      },
+      "graphAssortativity": {
+        "kind": "function"
+      },
       "graphColoring": {
         "kind": "function"
       },
+      "graphDegree": {
+        "kind": "function"
+      },
+      "graphDiameter": {
+        "kind": "function"
+      },
       "graphDistance": {
+        "kind": "function"
+      },
+      "graphUnion": {
         "kind": "function"
       },
       "gravitationConstant": {
@@ -7487,6 +7835,9 @@
       },
       "hartreeEnergy": {
         "kind": "object"
+      },
+      "hasCycles": {
+        "kind": "function"
       },
       "hasNumericValue": {
         "kind": "function"
@@ -7603,6 +7954,18 @@
         "kind": "function"
       },
       "inCircle": {
+        "kind": "function"
+      },
+      "inDegree": {
+        "kind": "function"
+      },
+      "inEdges": {
+        "kind": "function"
+      },
+      "incidence": {
+        "kind": "function"
+      },
+      "incidenceMatrix": {
         "kind": "function"
       },
       "incompleteCholesky": {
@@ -7731,6 +8094,9 @@
       "isBigNumber": {
         "kind": "function"
       },
+      "isBipartiteGraph": {
+        "kind": "function"
+      },
       "isBlockNode": {
         "kind": "function"
       },
@@ -7752,6 +8118,9 @@
       "isCollection": {
         "kind": "function"
       },
+      "isCompleteGraph": {
+        "kind": "function"
+      },
       "isComplex": {
         "kind": "function"
       },
@@ -7764,10 +8133,16 @@
       "isConstantNode": {
         "kind": "function"
       },
+      "isDAG": {
+        "kind": "function"
+      },
       "isDate": {
         "kind": "function"
       },
       "isDenseMatrix": {
+        "kind": "function"
+      },
+      "isDirectedGraph": {
         "kind": "function"
       },
       "isFinite": {
@@ -7789,6 +8164,12 @@
         "kind": "function"
       },
       "isGpuEnabled": {
+        "kind": "function"
+      },
+      "isGraphLike": {
+        "kind": "function"
+      },
+      "isHamiltonianGraph": {
         "kind": "function"
       },
       "isHelp": {
@@ -7813,6 +8194,9 @@
         "kind": "function"
       },
       "isMatrix": {
+        "kind": "function"
+      },
+      "isMultigraph": {
         "kind": "function"
       },
       "isNaN": {
@@ -7855,6 +8239,9 @@
         "kind": "function"
       },
       "isPerfectPower": {
+        "kind": "function"
+      },
+      "isPlanarGraph": {
         "kind": "function"
       },
       "isPositive": {
@@ -7908,6 +8295,9 @@
       "isolateRealRoots": {
         "kind": "function"
       },
+      "isomorphism": {
+        "kind": "function"
+      },
       "istft": {
         "kind": "function"
       },
@@ -7933,6 +8323,9 @@
         "kind": "function"
       },
       "jarqueBera": {
+        "kind": "function"
+      },
+      "johnson": {
         "kind": "function"
       },
       "jordanForm": {
@@ -8283,6 +8676,9 @@
       "mat4Perspective": {
         "kind": "function"
       },
+      "matchPairs": {
+        "kind": "function"
+      },
       "mathieuA": {
         "kind": "function"
       },
@@ -8526,10 +8922,16 @@
       "narayana": {
         "kind": "function"
       },
+      "nearest": {
+        "kind": "function"
+      },
       "nearestNeighbor": {
         "kind": "function"
       },
       "negativeBinomialDist": {
+        "kind": "function"
+      },
+      "neighbors": {
         "kind": "function"
       },
       "nelderMead": {
@@ -8619,6 +9021,12 @@
       "num": {
         "kind": "function"
       },
+      "numEdges": {
+        "kind": "function"
+      },
+      "numNodes": {
+        "kind": "function"
+      },
       "number": {
         "kind": "function"
       },
@@ -8662,6 +9070,12 @@
         "kind": "function"
       },
       "orth": {
+        "kind": "function"
+      },
+      "outDegree": {
+        "kind": "function"
+      },
+      "outEdges": {
         "kind": "function"
       },
       "outer": {
@@ -8946,6 +9360,9 @@
       "precision": {
         "kind": "function"
       },
+      "predecessors": {
+        "kind": "function"
+      },
       "prevPrime": {
         "kind": "function"
       },
@@ -9081,6 +9498,9 @@
       "random": {
         "kind": "function"
       },
+      "randomGraph": {
+        "kind": "function"
+      },
       "randomInt": {
         "kind": "function"
       },
@@ -9129,6 +9549,9 @@
       "realValuedNumberQ": {
         "kind": "function"
       },
+      "reconstructPath": {
+        "kind": "function"
+      },
       "reduce": {
         "kind": "function"
       },
@@ -9139,6 +9562,9 @@
         "kind": "function"
       },
       "remez": {
+        "kind": "function"
+      },
+      "reorderNodes": {
         "kind": "function"
       },
       "replacer": {
@@ -9196,6 +9622,12 @@
         "kind": "function"
       },
       "risingFactorial": {
+        "kind": "function"
+      },
+      "rmEdge": {
+        "kind": "function"
+      },
+      "rmNode": {
         "kind": "function"
       },
       "romberg": {
@@ -9327,6 +9759,9 @@
       "setAccuracy": {
         "kind": "function"
       },
+      "setAnnotationValue": {
+        "kind": "function"
+      },
       "setCartesian": {
         "kind": "function"
       },
@@ -9337,6 +9772,9 @@
         "kind": "function"
       },
       "setDistinct": {
+        "kind": "function"
+      },
+      "setEdgeCapacity": {
         "kind": "function"
       },
       "setEqual": {
@@ -9375,6 +9813,9 @@
       "shortestPath": {
         "kind": "function"
       },
+      "shortestPathTree": {
+        "kind": "function"
+      },
       "shouldParallelize": {
         "kind": "function"
       },
@@ -9406,6 +9847,9 @@
         "kind": "function"
       },
       "simplifyCore": {
+        "kind": "function"
+      },
+      "simplifyGraph": {
         "kind": "function"
       },
       "simplifyScalar": {
@@ -9669,6 +10113,9 @@
       "subfactorial": {
         "kind": "function"
       },
+      "subgraph": {
+        "kind": "function"
+      },
       "subset": {
         "kind": "function"
       },
@@ -9682,6 +10129,9 @@
         "kind": "function"
       },
       "subtractScalar": {
+        "kind": "function"
+      },
+      "successors": {
         "kind": "function"
       },
       "sum": {
@@ -9793,6 +10243,12 @@
         "kind": "function"
       },
       "trace": {
+        "kind": "function"
+      },
+      "transClosure": {
+        "kind": "function"
+      },
+      "transReduction": {
         "kind": "function"
       },
       "transpose": {
@@ -9997,6 +10453,9 @@
         "kind": "function"
       },
       "vec3Sub": {
+        "kind": "function"
+      },
+      "vertexDegree": {
         "kind": "function"
       },
       "vonMangoldt": {
