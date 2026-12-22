@@ -52,7 +52,12 @@ export { anova } from '../tests-of-significance/anova.js';
 export { kolmogorovSmirnovTest } from '../tests-of-significance/kolmogorov-smirnov.js';
 export { mannWhitneyTest } from '../tests-of-significance/mann-whitney.js';
 export { shapiroWilkTest } from '../tests-of-significance/shapiro-wilk.js';
-export { principalComponentAnalysis } from '../tests-of-significance/pca.js';
+export {
+  principalComponentAnalysis,
+  pca,
+  type PcaOptions,
+  type PcaResult,
+} from '../tests-of-significance/pca.js';
 export { type KS2Options, kolmogorovSmirnov2Test } from '../tests-of-significance/two-sample-ks.js';
 export {
   type VarianceTestResult,

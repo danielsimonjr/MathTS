@@ -51,11 +51,11 @@
     "geometry/dist/index.js": 114688,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
-    "statistics/dist/index.js": 5632,
+    "statistics/dist/index.js": 7424,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
     "statistics/dist/native.js": 70656,
-    "statistics/dist/analysis.js": 335872,
+    "statistics/dist/analysis.js": 606208,
     "signal/dist/index.js": 1280,
     "signal/package.json": 2304,
     "parallel/dist/index.js": 112640,
@@ -209,7 +209,7 @@
       "treeShake": true
     },
     "statistics/dist/index.js": {
-      "export": "Halton",
+      "export": "CensoredLinearModel",
       "treeShake": true
     },
     "statistics/dist/internal.js": {
@@ -221,7 +221,7 @@
       "treeShake": true
     },
     "statistics/dist/analysis.js": {
-      "export": "Halton",
+      "export": "CensoredLinearModel",
       "treeShake": true
     },
     "signal/dist/index.js": {
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1802240
+      "maxBytes": 1867776
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 1802240
+      "maxBytes": 1867776
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 1835008
+      "maxBytes": 1900544
     },
     {
       "label": "expression evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 2949120
+      "maxBytes": 3080192
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 2949120
+      "maxBytes": 3080192
     }
   ]
 }
