@@ -16,6 +16,7 @@
 
 import { Complex, isComplex, rowMajorStrides } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, backendManager } from '@danielsimonjr/mathts-matrix';
+import { assertTensorAllocSize } from './alloc-limit.js';
 import {
   arraySize,
   validate,
@@ -761,6 +762,7 @@ export class Tensor {
       throw new RangeError(`Tensor.eye: diagonal offset k must be an integer, got ${k}`);
     }
     const targetDtype = dtype !== undefined ? normalizeDtype(dtype) : 'float64';
+    assertTensorAllocSize('Tensor.eye', [n, cols]);
     const out = allocTypedArray(targetDtype, n * cols);
     for (let i = 0; i < n; i++) {
       const j = i + k;
@@ -789,6 +791,7 @@ export class Tensor {
     >
   ): Tensor {
     const { shape, dtype } = parseFactoryShapeAndDtype('zeros', args);
+    assertTensorAllocSize('Tensor.zeros', shape);
     const size = Tensor.sizeOf(shape);
     return new Tensor(shape, allocTypedArray(dtype, size), undefined, { dtype });
   }
@@ -807,6 +810,7 @@ export class Tensor {
     >
   ): Tensor {
     const { shape, dtype } = parseFactoryShapeAndDtype('ones', args);
+    assertTensorAllocSize('Tensor.ones', shape);
     const size = Tensor.sizeOf(shape);
     const out = allocTypedArray(dtype, size);
     if (dtype === 'float64') {
@@ -824,6 +828,7 @@ export class Tensor {
     dtype?: TensorDtypeInput
   ): Tensor {
     const targetDtype = dtype !== undefined ? normalizeDtype(dtype) : 'float64';
+    assertTensorAllocSize('Tensor.full', shape);
     const size = Tensor.sizeOf(shape);
     const out = allocTypedArray(targetDtype, size);
     if (targetDtype === 'float64' && typeof value === 'number') {
@@ -848,6 +853,7 @@ export class Tensor {
     >
   ): Tensor {
     const { shape, dtype } = parseFactoryShapeAndDtype('empty', args);
+    assertTensorAllocSize('Tensor.empty', shape);
     const size = Tensor.sizeOf(shape);
     return new Tensor(shape, allocTypedArray(dtype, size), undefined, { dtype });
   }
@@ -885,6 +891,7 @@ export class Tensor {
     if (step === 0) throw new RangeError('Tensor.arange: step must be non-zero');
     const quot = (e - s) / step;
     const len = quot > 0 ? Math.ceil(quot) : 0;
+    assertTensorAllocSize('Tensor.arange', [len]);
     const out = allocTypedArray(resolvedDtype, len);
     if (resolvedDtype === 'float64') {
       const f64 = out as Float64Array;
@@ -910,6 +917,7 @@ export class Tensor {
     if (!Number.isInteger(num) || num < 0) {
       throw new RangeError(`Tensor.linspace: num must be a non-negative integer, got ${num}`);
     }
+    assertTensorAllocSize('Tensor.linspace', [num]);
     const targetDtype = dtype !== undefined ? normalizeDtype(dtype) : 'float64';
     const out = allocTypedArray(targetDtype, num);
     if (num === 0) {
