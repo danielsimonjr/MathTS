@@ -3,6 +3,7 @@ import { nodeDefaults } from './default-node.js';
 import { isNode, isConstantNode } from '../guards/is.js';
 import { createSubScope } from '../evaluator/scope.js';
 import { customsFor } from '../sandbox/customs.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { getAssociativity, getPrecedence, isAssociativeWith, properties } from './operators.js';
 import { latexOperators } from './serialization/latex.js';
 import { escapeMathML, inlineOperator, parenthesizeLower } from './serialization/mathml.js';
@@ -923,6 +924,7 @@ export const createOperatorNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(OperatorNode);
     return OperatorNode;
   },
   { isClass: true, isNode: true },

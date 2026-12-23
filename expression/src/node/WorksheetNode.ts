@@ -12,6 +12,7 @@
 import { escapeMathML } from './serialization/mathml.js';
 import { escapeLatex } from './serialization/latex.js';
 import { compileWorksheetNode } from '../compiler/worksheet-nodes.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import type { CompiledNode } from '../compiler/scope-types.js';
 import {
   directiveArguments,
@@ -218,6 +219,7 @@ export function worksheetNodeFor(Node: new () => MathNode): WorksheetNodeClass {
       });
     }
   }
+  installObservedCompile(WorksheetNode);
   classes.set(Node, WorksheetNode);
   return WorksheetNode;
 }
