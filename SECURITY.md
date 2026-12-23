@@ -31,9 +31,11 @@ Security vulnerabilities should **not** be reported through public GitHub issues
 
 ### 2. Report Privately
 
-Please report security vulnerabilities by emailing:
+Please report security vulnerabilities privately through GitHub:
 
-**security@mathts.dev** (or danielsimonjr@gmail.com)
+**[Open a private vulnerability report](https://github.com/danielsimonjr/MathTS/security/advisories/new)**
+
+If you cannot use GitHub private vulnerability reporting, email **danielsimonjr@gmail.com**.
 
 Include the following information:
 
