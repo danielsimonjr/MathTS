@@ -102,7 +102,8 @@ function wasmManifestBeside(wasmPath: string): string {
  */
 export async function loadWasmManifest(wasmPath: string): Promise<WasmManifest | null> {
   const isNode = typeof process !== 'undefined' && process.versions?.node !== undefined;
-  const manifestPath = wasmManifestBeside(wasmPath);
+  const cleanPath = wasmPath.replace(/[?#].*$/, '');
+  const manifestPath = wasmManifestBeside(cleanPath);
 
   try {
     if (isNode) {
@@ -131,7 +132,8 @@ export async function verifyWasmIntegrity(
   wasmPath: string,
   options: { manifest?: WasmManifest | null; required?: boolean } = {}
 ): Promise<void> {
-  const fileName = wasmPath.split(/[/\\]/).pop() || wasmPath;
+  const cleanPath = wasmPath.replace(/[?#].*$/, '');
+  const fileName = cleanPath.split(/[/\\]/).pop() || cleanPath;
   const manifest =
     options.manifest !== undefined ? options.manifest : await loadWasmManifest(wasmPath);
 
@@ -151,7 +153,9 @@ export async function verifyWasmIntegrity(
     return;
   }
 
-  const expected = manifest[fileName];
+  const expected = Object.prototype.hasOwnProperty.call(manifest, fileName)
+    ? manifest[fileName]
+    : undefined;
   if (!expected) {
     if (options.required) {
       throw new Error(`WASM integrity check failed: manifest has no entry for "${fileName}"`);
@@ -261,13 +265,42 @@ interface WasmAbortExports {
   abort_column(): number;
 }
 
+/** Minimal AssemblyScript allocator recorded per Memory for disjoint pointer-ABI scratch. */
+export interface AsScratchAllocator {
+  __new: (size: number, id: number) => number;
+  __pin?: (ptr: number) => number;
+}
+
+const wasmScratchAllocators = new WeakMap<object, AsScratchAllocator>();
+
+/** Record an AssemblyScript module's `__new` allocator for its linear memory. */
+export function registerWasmScratchAllocator(exports: object): void {
+  const rec = exports as { memory?: unknown; __new?: unknown; __pin?: unknown };
+  if (typeof rec.memory === 'object' && rec.memory !== null && typeof rec.__new === 'function') {
+    wasmScratchAllocators.set(rec.memory, {
+      __new: rec.__new as (size: number, id: number) => number,
+      __pin: typeof rec.__pin === 'function' ? (rec.__pin as (ptr: number) => number) : undefined,
+    });
+  }
+}
+
+/** Look up the AssemblyScript allocator associated with `memory`, if any. */
+export function getWasmScratchAllocator(memory: object): AsScratchAllocator | undefined {
+  return wasmScratchAllocators.get(memory);
+}
+
 /** Read the AssemblyScript string at `pointer` (UTF-16, byte length at `pointer - 4`). */
 function readAsString(memory: WasmAbortExports['memory'], pointer: number): string {
-  if (!pointer) return '';
-  const end = (pointer + new Uint32Array(memory.buffer)[(pointer - 4) >>> 2]!) >>> 1;
+  const ptr = pointer >>> 0;
+  const byteLength = memory.buffer.byteLength;
+  if (ptr < 4 || ptr > byteLength) return '';
+  const strByteLen = new Uint32Array(memory.buffer)[(ptr - 4) >>> 2] ?? 0;
+  const endBytes = Math.min(byteLength, ptr + strByteLen);
+  if (endBytes <= ptr) return '';
+  const end = endBytes >>> 1;
   const units = new Uint16Array(memory.buffer);
   let text = '';
-  for (let start = pointer >>> 1; start < end; start += 1024) {
+  for (let start = ptr >>> 1; start < end; start += 1024) {
     text += String.fromCharCode(...units.subarray(start, Math.min(start + 1024, end)));
   }
   return text;
@@ -403,6 +436,7 @@ function guardFunction(fn: WasmFunction, exports: object, text?: string): WasmFu
  * @returns A copy with guarded functions; every other export is the same object.
  */
 export function guardWasmAborts<T extends object>(exports: T, text?: string): T {
+  registerWasmScratchAllocator(exports);
   if (typeof (exports as Partial<WasmAbortExports>).abort_take !== 'function') return exports;
   const guarded: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(exports)) {
@@ -411,6 +445,7 @@ export function guardWasmAborts<T extends object>(exports: T, text?: string): T 
         ? guardFunction(value as WasmFunction, exports, text)
         : value;
   }
+  registerWasmScratchAllocator(guarded);
   return guarded as T;
 }
 
@@ -467,7 +502,11 @@ export function getLoadedWasmModule(): Record<string, unknown> | null {
   if (wasmModuleProviderOverride !== null) {
     try {
       const mod = wasmModuleProviderOverride();
-      return isRecordObject(mod) ? mod : null;
+      if (isRecordObject(mod)) {
+        registerWasmScratchAllocator(mod);
+        return mod;
+      }
+      return null;
     } catch {
       return null;
     }
@@ -477,7 +516,10 @@ export function getLoadedWasmModule(): Record<string, unknown> | null {
     try {
       const getter = Reflect.get(entry.loader, 'getModule');
       const mod = typeof getter === 'function' ? getter.call(entry.loader) : entry.readField();
-      if (isRecordObject(mod)) return mod;
+      if (isRecordObject(mod)) {
+        registerWasmScratchAllocator(mod);
+        return mod;
+      }
     } catch {
       // Ignore a throwing loader and fall through to the next loader or null.
     }

@@ -23,20 +23,32 @@ jobs:
     if: github.event_name != 'pull_request'
     permissions:
       contents: read
+      # Opens or updates the drift issue.
       issues: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      # This job reads one file and pushes nothing, so the checkout keeps no credential.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
 
+      # The two values come from the registry and from a file of the ref that runs. They go
+      # into step outputs and into the issue text, so the step accepts only a plain version:
+      # one line, no quote and no shell character. `%q` keeps a refused value on one log line.
       - name: Compare the latest mathjs with the pinned oracle
         id: check
         run: |
           latest="$(npm view mathjs version)"
           pinned="$(node -e "console.log(require('./compat/package.json').devDependencies.mathjs)")"
+          version='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'
+          if [[ ! $latest =~ $version || ! $pinned =~ $version ]]; then
+            printf '::error::Expected two plain versions. npm has %q and compat/package.json pins %q.\n' "$latest" "$pinned"
+            exit 1
+          fi
           echo "latest=$latest" >> "$GITHUB_OUTPUT"
           echo "pinned=$pinned" >> "$GITHUB_OUTPUT"
           if [ "$latest" = "$pinned" ]; then
@@ -47,20 +59,25 @@ jobs:
             echo "mathjs $latest is newer than the pinned oracle $pinned"
           fi
 
+      # The script reads the versions from the environment. An expression inside the script
+      # text would become part of the program before it runs.
       - name: Open or update the drift issue
         if: steps.check.outputs.drifted == 'true'
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          LATEST: ${{ steps.check.outputs.latest }}
+          PINNED: ${{ steps.check.outputs.pinned }}
         with:
           script: |
-            const latest = '${{ steps.check.outputs.latest }}';
-            const pinned = '${{ steps.check.outputs.pinned }}';
+            const latest = process.env.LATEST;
+            const pinned = process.env.PINNED;
             const title = `[parity] mathjs oracle update: ${latest}`;
             const body =
               `mathjs ${latest} is on npm; the compat parity oracle pins ${pinned} ` +
               `(\`compat/package.json\`).\n\n` +
               `Bump the pin, regenerate \`compat/src/parity/parity-names.generated.ts\` ` +
               `(\`node compat/scripts/generators/gen-parity-names.mjs\`), diff the mathjs ` +
-              `HISTORY.md for behavior changes, and file `[parity]` issues for each ` +
+              `HISTORY.md for behavior changes, and file \`[parity]\` issues for each ` +
               `behavior change before updating the differential expectations.\n\n` +
               `Opened by the scheduled \`mathjs oracle check\` workflow (#1574).`;
             // Reopen-or-update: find the existing open issue with this title.
@@ -92,15 +109,18 @@ jobs:
 
       - name: Fail while the oracle is behind
         if: steps.check.outputs.drifted == 'true'
+        env:
+          LATEST: ${{ steps.check.outputs.latest }}
+          PINNED: ${{ steps.check.outputs.pinned }}
         run: |
-          echo "mathjs ${{ steps.check.outputs.latest }} is newer than the pinned oracle ${{ steps.check.outputs.pinned }}; see the opened issue." >&2
+          echo "mathjs ${LATEST} is newer than the pinned oracle ${PINNED}; see the opened issue." >&2
           exit 1
 
   unit-suite:
     name: Pinned MathJS unit suite against compat
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
           persist-credentials: false
@@ -128,7 +148,7 @@ jobs:
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: steps.scope.outputs.run == 'true'
         with:
           node-version: 22
@@ -146,7 +166,7 @@ jobs:
 
       - name: Check out MathJS v15.3.0
         if: steps.scope.outputs.run == 'true'
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: josdejong/mathjs
           ref: 0f5c9095c38db71180a175990c73407db4a0db70

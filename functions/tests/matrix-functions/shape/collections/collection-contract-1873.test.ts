@@ -69,14 +69,13 @@ const boxedScalarResults = new Set<string>();
 const expressionSkip = new Set<string>();
 const perOperand = new Set<Call>();
 /**
- * Async functions and the reason for each. `evaluate` refuses a Promise by design (a Promise is a
- * host object), so the expression form of an async function cannot return its result. The test
- * awaits the direct call and checks the settled value on every operand kind; it skips only the
- * expression check. Each entry must return a Promise, and a function that returns a Promise must
- * have an entry.
+ * Async functions and the reason for each. A default `evaluate` refuses an asynchronous function
+ * in the call, because an expression cannot wait for its result. The test awaits the direct call
+ * and checks the settled value on every operand kind; it skips only the expression check. Each
+ * entry must return a Promise, and a function that returns a Promise must have an entry.
  */
 const ASYNC_NO_EXPRESSION: Readonly<Record<string, string>> = {
-  chiSquareTest: 'async (runs the bootstrap on workers); evaluate refuses a Promise',
+  chiSquareTest: 'async (runs the bootstrap on workers); a default evaluate refuses the call',
 };
 const isPromise = (value: unknown): value is Promise<unknown> => value instanceof Promise;
 for (const [name, list] of Object.entries(CALLS)) calls[name] = [...list];

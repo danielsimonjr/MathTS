@@ -1,0 +1,3 @@
+### Fixed
+
+- **GPU buffer pool, WebGL2 resource limits, and matrix GPU batch/sync guards:** `BufferPool.evictToSize` now removes buffers by identity so a later `acquire` cannot return a destroyed handle, `acquire` enforces `maxCacheSize` and rejects non-finite or oversized requests, `GPUContext.readBuffer` validates offset and length, WebGL2 shader builders accept only own-property op names, `WebGL2Context` caps unused pooled targets and rejects non-integer texture layouts, `isGpuChainSupported` uses an own-property lookup, `BatchExecutor` releases per-operation uniform buffers after the submitted GPU work completes, and `SyncManager` rounds staging sizes above 2^31 without 32-bit wraparound.

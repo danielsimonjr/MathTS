@@ -20,16 +20,28 @@ export function tensorTranspose(
   }
   const sh = new Int32Array(rank);
   const pm = new Int32Array(rank);
+  let seen: i32 = 0;
+  let total64: i64 = 1;
   for (let k = 0; k < rank; k++) {
-    sh[k] = <i32>shape[k];
-    pm[k] = <i32>perm[k];
-    if (sh[k] <= 0 || pm[k] < 0 || pm[k] >= rank) {
+    const sk: f64 = shape[k];
+    const pk: f64 = perm[k];
+    if (!isFinite(sk) || !isFinite(pk) || Math.floor(sk) != sk || Math.floor(pk) != pk) {
       return new Float64Array(0);
     }
+    if (sk <= 0.0 || sk > 2147483647.0 || pk < 0.0 || pk >= <f64>rank) {
+      return new Float64Array(0);
+    }
+    sh[k] = <i32>sk;
+    pm[k] = <i32>pk;
+    const bit: i32 = 1 << pm[k];
+    if ((seen & bit) != 0) return new Float64Array(0);
+    seen |= bit;
+    total64 *= <i64>sh[k];
+    if (total64 > 0x0fffffff) return new Float64Array(0);
   }
 
-  let total: i32 = 1;
-  for (let k = 0; k < rank; k++) total *= sh[k];
+  const total: i32 = <i32>total64;
+  if (total != data.length) return new Float64Array(0);
 
   const outShape = new Int32Array(rank);
   for (let k = 0; k < rank; k++) outShape[k] = sh[pm[k]];

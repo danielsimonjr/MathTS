@@ -70,11 +70,14 @@ function _erfc(x: f64): f64 {
   return x < 1.5 ? 1.0 - _erfSeries(x) : _erfcCF(x);
 }
 
+import { checkPairPtr } from '../ops/bounds';
+
 // ---------------------------------------------------------------------------
 // Pointer-ABI kernels — array_<op>_ptr(inPtr, outPtr, n).
 // ---------------------------------------------------------------------------
 
 export function array_abs_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, abs(load<f64>(inPtr + off)));
@@ -82,6 +85,7 @@ export function array_abs_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_sin_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.sin(load<f64>(inPtr + off)));
@@ -89,6 +93,7 @@ export function array_sin_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_cos_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.cos(load<f64>(inPtr + off)));
@@ -96,6 +101,7 @@ export function array_cos_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_tan_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.tan(load<f64>(inPtr + off)));
@@ -103,6 +109,7 @@ export function array_tan_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_exp_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.exp(load<f64>(inPtr + off)));
@@ -110,6 +117,7 @@ export function array_exp_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_log_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.log(load<f64>(inPtr + off)));
@@ -117,6 +125,7 @@ export function array_log_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_atan_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.atan(load<f64>(inPtr + off)));
@@ -124,6 +133,7 @@ export function array_atan_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_sinh_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.sinh(load<f64>(inPtr + off)));
@@ -131,6 +141,7 @@ export function array_sinh_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_tanh_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.tanh(load<f64>(inPtr + off)));
@@ -138,6 +149,7 @@ export function array_tanh_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_atanh_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.atanh(load<f64>(inPtr + off)));
@@ -145,6 +157,7 @@ export function array_atanh_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_expm1_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.expm1(load<f64>(inPtr + off)));
@@ -152,6 +165,7 @@ export function array_expm1_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_log1p_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.log1p(load<f64>(inPtr + off)));
@@ -159,6 +173,7 @@ export function array_log1p_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_log2_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.log2(load<f64>(inPtr + off)));
@@ -166,6 +181,7 @@ export function array_log2_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_log10_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, Math.log10(load<f64>(inPtr + off)));
@@ -173,6 +189,7 @@ export function array_log10_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_sec_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, 1.0 / Math.cos(load<f64>(inPtr + off)));
@@ -180,6 +197,7 @@ export function array_sec_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_csc_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, 1.0 / Math.sin(load<f64>(inPtr + off)));
@@ -187,6 +205,7 @@ export function array_csc_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_cot_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, 1.0 / Math.tan(load<f64>(inPtr + off)));
@@ -194,6 +213,7 @@ export function array_cot_ptr(inPtr: usize, outPtr: usize, n: i32): void {
 }
 
 export function array_erfc_ptr(inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, _erfc(load<f64>(inPtr + off)));
