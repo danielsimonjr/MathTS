@@ -1,15 +1,22 @@
-import type { UnitInstance } from '@danielsimonjr/mathts-core';
+import { BigNumber, type UnitInstance } from '@danielsimonjr/mathts-core';
+import { evaluate } from '../../support/evaluate.js';
 import { isUnitValue, type NumericOrUnit } from '@danielsimonjr/mathts-matrix/internal';
 import { quadValue } from '../../numeric/quadrature/adaptive-quad.js';
 import { type VectorField, numericJacobian } from '../../numeric/root-finding/numeric-jacobian.js';
 import { compileAt, compileAtValue, evalAt, numericalDerivative } from './helpers.js';
 import { symbolicIntegral } from '../integration/symbolic-integral.js';
+import {
+  symbolicDivergence,
+  symbolicJacobian,
+  symbolicLaplacian,
+} from '../vector-fields/symbolic-operators.js';
 import { antiderivativeReciprocal } from '../integration/antiderivative.js';
 import {
   type AstNode,
   parseTree,
   operatorName,
   callName,
+  containsSymbol,
   polynomialCoefficients,
   constantValue,
 } from './syntax-tree.js';
@@ -17,6 +24,7 @@ import { jetValueIsZero, jetCoefficients } from '../series/taylor-jet.js';
 import { powerRuleText } from '../equation-solving/exact-roots.js';
 import { _casDerivativeOne } from './helpers.js';
 import { exactLimitNumber } from '../limits/exact-limit.js';
+import { type SampledLimit, sampledLimit } from '../limits/sampled-limit.js';
 
 /** Double-precision numeric value used by the CAS. */
 type f64 = number;
@@ -31,7 +39,8 @@ type f64 = number;
  * Use symbolicIntegral for indefinite integrals. Preserve the compact power rule
  * notation and return integral(expr, var) when no rule applies.
  * Both definite forms use adaptive Gauss-Kronrod quadrature and accept plain
- * numbers or physical Units for bounds and integrand values.
+ * numbers or physical Units for bounds and integrand values. Bounds given as expression strings
+ * select the exact definite integral of `symbolicIntegral`.
  *
  * @param expr - Expression string or integrand function (see overload)
  * @param varNameOrA - Integration variable (symbolic) or lower bound (numeric `integrate(fn, a, b)`)
@@ -44,8 +53,10 @@ type f64 = number;
  * integrate('x^2', 'x')          // => 'x^3/3'
  * integrate('sin(x)', 'x')       // => '-cos(x)'
  * integrate('x^2', 'x', 0, 1)   // => 0.3333...
+ * integrate('x^2', 'x', '0', '1') // => '1 / 3', exact with bounds given as expressions
  */
 export function integrate(expr: string, varName?: string): string;
+export function integrate(expr: string, varName: string, a: string, b: string): string;
 export function integrate(expr: string, varName: string, a: f64, b: f64): f64;
 export function integrate(
   expr: string,
@@ -74,13 +85,11 @@ export function integrate(
 export function integrate(
   expr: string | ((x: never) => unknown),
   varNameOrA?: string | NumericOrUnit,
-  a?: NumericOrUnit,
-  b?: NumericOrUnit
+  a?: string | NumericOrUnit,
+  b?: string | NumericOrUnit
 ): string | NumericOrUnit {
   if (typeof expr === 'function') {
-    const loValid = typeof varNameOrA === 'number' || isUnitValue(varNameOrA);
-    const hiValid = typeof a === 'number' || isUnitValue(a);
-    if (!loValid || !hiValid) {
+    if (!isNumericBound(varNameOrA) || !isNumericBound(a)) {
       throw new TypeError(
         'integrate(fn, a, b) requires numeric or Unit bounds; integrate(expr, var) is symbolic — use quad(fn, a, b) for numeric quadrature'
       );
@@ -89,6 +98,14 @@ export function integrate(
   }
   const varName = typeof varNameOrA === 'string' ? varNameOrA : 'x';
   const trimmed = expr.trim();
+  if (typeof a === 'string' || typeof b === 'string') {
+    if (!isSymbolicBound(a) || !isSymbolicBound(b)) {
+      throw new TypeError(
+        'integrate(expr, var, a, b) needs both bounds: numbers or Units for a numeric value, expressions for an exact one'
+      );
+    }
+    return symbolicIntegral(trimmed, varName, a, b);
+  }
   if (a !== undefined && b !== undefined) {
     if (typeof a === 'number' && typeof b === 'number') {
       // For f(x)/sqrt(c+m*x) use u=sqrt(c+m*x). The Jacobian cancels
@@ -144,6 +161,14 @@ export function integrate(
   return result;
 }
 
+function isNumericBound(v: unknown): v is NumericOrUnit {
+  return typeof v === 'number' || isUnitValue(v);
+}
+
+function isSymbolicBound(v: unknown): v is string | number {
+  return typeof v === 'number' || typeof v === 'string';
+}
+
 /** `quotientLimit` takes at most this many L'Hopital steps. */
 const LIMIT_RULE_MAX_STEPS = 8;
 /** `quotientLimit` stops when the text of the numerator or the denominator is longer than this. */
@@ -154,30 +179,10 @@ const LIMIT_RULE_TEXT_LIMIT = 200;
  * jet rule, of the values just beside the point.
  */
 const LIMIT_ZERO_RATIO = 1e-14;
-/**
- * In the sampling path of `limit`, steps of one sign where each is at least this fraction of the
- * step before diverge (a convergent sequence has steps that shrink by much more per sample).
- */
-const LIMIT_DIVERGENT_STEP_RATIO = 0.9;
-/**
- * In the sampling path of `limit`, samples whose size falls by at least this factor at every step
- * (the steps of the distance are factors of 100) go to 0: `x*log(x)` falls by about 67 per step,
- * `sqrt(x)*log(x)` by about 7. A sequence that falls by a factor of 2 at each of three steps
- * cannot converge to a value other than 0.
- */
-const LIMIT_VANISHING_STEP_FACTOR = 2;
-/**
- * In the sampling path of `limit`, a divergent one-sign sequence moves by at least this fraction
- * of its last value at each step: `log(x)` moves by 4.6 at -23, but `x^0.001` (converging to 1)
- * moves by 0.0045 at 0.98.
- */
-const LIMIT_DIVERGENT_STEP_SIZE = 0.1;
-/**
- * In the sampling path of `limit`, samples that change sign at least twice, while the two nearest
- * the point are at least this fraction of the largest sample, oscillate: the limit does not
- * exist (`sin(1/x)` at 0).
- */
-const LIMIT_OSCILLATION_SIZE_RATIO = 1e-3;
+/** A direct value that a sample at this distance confirms is the limit. */
+const LIMIT_DIRECT_OFFSET = 1e-7;
+/** The part of `max(1, |value|)` by which that sample may differ from the direct value. */
+const LIMIT_DIRECT_TOLERANCE = 1e-3;
 /** The distance from the point at which `quotientLimit` reads the sign of a pole. */
 const LIMIT_POLE_OFFSET = 1e-8;
 /** The distances from the point at which a finite L'Hopital result is checked against a sample. */
@@ -387,18 +392,75 @@ function infinityLimit(tree: AstNode, variable: string, x: number): number | und
   return undefined;
 }
 
+/** Functions with an algebraic or logarithmic tail (see {@link hasKnownTail}). */
+const TAIL_FUNCTIONS: ReadonlySet<string> = new Set(['sqrt', 'cbrt', 'log', 'atan', 'abs']);
+
+/**
+ * True when `node` has only arithmetic, powers and {@link TAIL_FUNCTIONS}. A variable exponent,
+ * and `exp`, are allowed with `exponential`, when the exponent grows no faster than the variable.
+ */
+function hasKnownTail(node: AstNode, variable: string, exponential: boolean): boolean {
+  if (!containsSymbol(node, variable)) return constantValue(node) !== null;
+  if (node.type === 'SymbolNode') return true;
+  if (node.content !== undefined) return hasKnownTail(node.content, variable, exponential);
+  const args = node.args ?? [];
+  const isExp = callName(node) === 'exp';
+  const power = operatorName(node) === 'pow' ? args[1] : isExp ? args[0] : undefined;
+  if (power && containsSymbol(power, variable)) {
+    const lead = exponential ? leadingTerm(power, variable) : undefined;
+    if (lead === undefined || lead.degree > 1) return false;
+  }
+  if (operatorName(node) === null && !isExp && !TAIL_FUNCTIONS.has(callName(node) ?? '')) {
+    return false;
+  }
+  return args.length > 0 && args.every((arg) => hasKnownTail(arg, variable, exponential));
+}
+
+/**
+ * The limit at infinity from three samples with 80 digits, or `undefined` when they show none.
+ * The error of an algebraic tail falls as a power of the distance and that of an exponential one
+ * faster, so the last sample has all digits of a double.
+ */
+function sampledTail(tree: AstNode, variable: string, value: f64): f64 | undefined {
+  const isAlgebraic = hasKnownTail(tree, variable, false);
+  if (!isAlgebraic && !hasKnownTail(tree, variable, true)) return undefined;
+  const text = tree.toString();
+  const samples = (isAlgebraic ? ['1e12', '1e18', '1e24'] : ['200', '600', '1800']).map((size) => {
+    try {
+      const x = new BigNumber(value < 0 ? `-${size}` : size);
+      return Number(evaluate(text, { [variable]: x }, { digits: 80 }));
+    } catch {
+      return NaN;
+    }
+  });
+  const [first, middle, last] = samples as [f64, f64, f64];
+  if (samples.every(Number.isFinite)) {
+    if (Math.abs(last - middle) <= 1e-11 * Math.abs(last)) return last;
+    const [a, b, c] = [Math.abs(first), Math.abs(middle), Math.abs(last)];
+    if (c <= b / 10 && b <= a / 10) return 0;
+    const growth = isAlgebraic ? 0.9 * (b - a) : 10 * b;
+    if (c > b && b > a && c - b >= growth) return Math.sign(last) * Infinity;
+  }
+  if (!isAlgebraic) return undefined;
+  // Without a variable exponent, arithmetic with infinity gives the limit or NaN.
+  const direct: unknown = evalAt(text, variable, value);
+  return typeof direct === 'number' && !Number.isNaN(direct) ? direct : undefined;
+}
+
 /**
  * Compute a limit of an expression at a finite point or at infinity.
  *
- * Check jumps and symbolic tails before direct evaluation. A quotient `N/D` that is 0/0 or c/0 at the point then takes
- * L'Hopital's rule with symbolic derivatives (see {@link quotientLimit}): up to 8 steps, with a
- * check of a finite result against a sample, and `+-Infinity` for a pole. Every other form, and
- * every other limit at infinity, goes to the exact method of {@link Limit}. An expression that the
- * exact method cannot decide is sampled at distances 1e-4 to 1e-10 from the point: the
- * sample sequence gives `+-Infinity` when its values grow without bound, 0 when they fall in size
- * by 2 times or more at each step (`x*log(x)` at 0+), `NaN` when they change sign twice or more
- * without falling in size (`sin(1/x)` at 0+), otherwise the value at which two successive samples
- * differ least. The last resort at infinity is a sample at the signed value of 1e8.
+ * Check jumps and symbolic tails before direct evaluation. The value at the point is the limit when
+ * the function is continuous there, which a sample beside the point must confirm. A quotient `N/D`
+ * that is 0/0 or c/0 at the point then takes L'Hopital's rule with symbolic derivatives (see
+ * {@link quotientLimit}): up to 8 steps, with a check of a finite result against a sample, and
+ * `+-Infinity` for a pole. Every other form, and every other limit at infinity, goes to the exact
+ * method of {@link Limit}. An expression that the exact method cannot decide is sampled at
+ * distances 1e-2 to 1e-10 from the point (at 1e2 to 1e10 for an infinite point, where an algebraic
+ * expression is sampled with 80 digits first, so a difference of two large values keeps its digits). The samples give
+ * `+-Infinity` when they grow without bound and the value to which they converge. They give `NaN`
+ * when they have not converged: the limit then does not exist (`sin(1/x)` at 0), or the function
+ * is too slow for samples.
  *
  * @param expr - Expression string
  * @param varName - Variable approaching the limit
@@ -411,11 +473,9 @@ function infinityLimit(tree: AstNode, variable: string, x: number): number | und
  * limit('(1-cos(x))/x^2', 'x', 0)         // => 0.5
  * limit('1/x', 'x', 0, 'right')           // => Infinity
  * limit('(x^2-1)/(x-1)', 'x', 1)          // => 2
+ * limit('sqrt(x^2+x) - x', 'x', Infinity) // => 0.5
  */
 export function limit(expr: string, varName: string, value: f64, dir?: 'left' | 'right'): f64 {
-  const eps = 1e-10;
-  const steps = [1e-4, 1e-6, 1e-8, 1e-10];
-
   const parsed = parseTree(expr);
   const tree = parsed && unwrapParens(parsed);
   if (value === Infinity || value === -Infinity) {
@@ -429,25 +489,30 @@ export function limit(expr: string, varName: string, value: f64, dir?: 'left' | 
     }
     const exact = exactLimitNumber(expr, varName, value);
     if (exact !== null) return exact;
-    const sample = evalAt(expr, varName, Math.sign(value) * 1e8);
-    return Math.abs(sample) > 1e100 ? Math.sign(sample) * Infinity : sample;
+    const tail = tree ? sampledTail(tree, varName, value) : undefined;
+    if (tail !== undefined) return tail;
+    return sampledLimit((h) => evalAt(expr, varName, Math.sign(value) / h)).value;
   }
   if (tree) {
     const jump = jumpLimit(tree, varName, value, dir);
     if (jump !== undefined) return jump;
   }
 
-  // Try direct evaluation first
+  // The value at the point, when the function is continuous there
+  let direct: f64 = NaN;
   try {
-    const direct = evalAt(expr, varName, value);
-    if (isFinite(direct)) return direct;
+    direct = evalAt(expr, varName, value);
   } catch {
-    // Fall through to numerical approach
+    // Fall through to the rules
   }
+  const sides = dir === 'right' ? [1] : dir === 'left' ? [-1] : [1, -1];
+  if (Number.isFinite(direct) && isConfirmed(expr, varName, value, direct, sides)) return direct;
 
   // L'Hopital's rule for a 0/0 or c/0 quotient
-  const byRule = quotientLimit(expr, varName, value, dir);
-  if (byRule !== undefined) return byRule;
+  if (!Number.isFinite(direct)) {
+    const byRule = quotientLimit(expr, varName, value, dir);
+    if (byRule !== undefined) return byRule;
+  }
 
   // The exact method (Gruntz's algorithm over series) decides most other forms.
   if (typeof expr === 'string') {
@@ -455,100 +520,41 @@ export function limit(expr: string, varName: string, value: f64, dir?: 'left' | 
     if (exact !== null) return exact;
   }
 
-  // Numerical approach from the specified direction
-  const approach = (direction: number): f64 => {
-    const vals: f64[] = [];
-    for (const h of steps) {
-      try {
-        vals.push(evalAt(expr, varName, value + direction * h));
-      } catch {
-        vals.push(NaN);
-      }
-    }
-    // The two samples nearest the point overflow to one infinity (exp(1/x)): the limit is it.
-    const [nearA, nearB] = vals.slice(-2);
-    if (nearA === nearB && (nearA === Infinity || nearA === -Infinity)) return nearA;
-    const valid = vals.filter(isFinite);
-    const count = valid.length;
-    if (count === 0) return NaN;
-    if (count === 1) return valid[0];
-    const sizes = valid.map(Math.abs);
-    const lastSize = sizes[count - 1];
-    const previousSize = sizes[count - 2];
-    // Values that fall in size by a factor of 2 or more at every step go to 0: the nearest
-    // sample is only the size of the function at 1e-10 (x*log(x) gives -2.3e-9 there).
-    if (
-      count >= 3 &&
-      sizes.every((v, i) => v !== 0 && (i === 0 || LIMIT_VANISHING_STEP_FACTOR * v <= sizes[i - 1]))
-    ) {
-      return 0;
-    }
-    // Values that change sign twice or more and do not fall in size oscillate: no limit.
-    const largest = Math.max(...sizes);
-    let signChanges = 0;
-    for (let i = 1; i < count; i++) if (valid[i] * valid[i - 1] < 0) signChanges++;
-    if (
-      signChanges >= 2 &&
-      Math.max(lastSize, previousSize) >= LIMIT_OSCILLATION_SIZE_RATIO * largest
-    ) {
-      return NaN;
-    }
-    // Values that grow at every step, by 100 times in all and at least 2 times in the last
-    // step, diverge: the limit is infinite, and the last sample is only its size at 1e-10.
-    if (
-      count >= 3 &&
-      sizes.every((v, i) => i === 0 || v > sizes[i - 1]) &&
-      lastSize >= 100 * sizes[0] &&
-      lastSize >= 2 * previousSize
-    ) {
-      return valid[count - 1] > 0 ? Infinity : -Infinity;
-    }
-    // Values that move by one sign at every step, with steps that do not shrink, diverge
-    // (log(x) moves by -4.6 for each factor of 100). A convergent sequence has shrinking steps.
-    if (count >= 3) {
-      const d = valid.slice(1).map((v, i) => v - valid[i]);
-      const oneSign = d.every((s) => s > 0) || d.every((s) => s < 0);
-      const notShrinking = d.every(
-        (s, i) => i === 0 || Math.abs(s) >= LIMIT_DIVERGENT_STEP_RATIO * Math.abs(d[i - 1])
-      );
-      const large = Math.abs(d[d.length - 1]) >= LIMIT_DIVERGENT_STEP_SIZE * lastSize;
-      if (oneSign && notShrinking && large) return d[0] > 0 ? Infinity : -Infinity;
-    }
-    // Converged values: take the sample that differs least from the one before it. The last
-    // sample is not safe, because a difference of two close values (1 - cos(h)) rounds to 0.
-    let best = count - 1;
-    let bestDiff = Math.abs(valid[best] - valid[best - 1]);
-    for (let i = count - 2; i >= 1; i--) {
-      const diff = Math.abs(valid[i] - valid[i - 1]);
-      if (diff < bestDiff) {
-        best = i;
-        bestDiff = diff;
-      }
-    }
-    return valid[best];
-  };
+  const found = sides
+    .map((side): SampledLimit => sampledLimit((h) => evalAt(expr, varName, value + side * h)))
+    .filter((side) => side.isDefined);
+  if (found.length === 0) return Number.isFinite(direct) ? direct : NaN;
+  const [first, second] = found;
+  if (second === undefined || first.value === second.value) return first.value;
+  // Two sides of a continuous function agree up to the error of the samples.
+  const scale = Math.max(1, Math.abs(first.value));
+  return Math.abs(first.value - second.value) <= 2e-6 * scale
+    ? (first.value + second.value) / 2
+    : NaN;
+}
 
-  if (dir === 'right') return approach(1);
-  if (dir === 'left') return approach(-1);
-
-  // Both sides
-  const fromRight = approach(1);
-  const fromLeft = approach(-1);
-
-  if (isNaN(fromRight) && isNaN(fromLeft)) return NaN;
-  if (isNaN(fromRight)) return fromLeft;
-  if (isNaN(fromLeft)) return fromRight;
-
-  // Two infinities of one sign agree (their difference is NaN)
-  if (fromRight === fromLeft) return fromRight;
-
-  // Check if limits agree
-  if (Math.abs(fromRight - fromLeft) < Math.max(1e-6, eps * Math.abs(fromRight))) {
-    return (fromRight + fromLeft) / 2;
-  }
-
-  // Limits disagree
-  return NaN;
+/**
+ * Whether the samples beside the point are close to the value at the point, so that the value is
+ * the limit. A side without a real value (`sqrt(x)` at 0-) does not count.
+ */
+function isConfirmed(
+  expr: string,
+  varName: string,
+  value: f64,
+  direct: f64,
+  sides: readonly number[]
+): boolean {
+  const offset = LIMIT_DIRECT_OFFSET * Math.max(1, Math.abs(value));
+  return sides.every((side) => {
+    let beside: f64;
+    try {
+      beside = evalAt(expr, varName, value + side * offset);
+    } catch {
+      return true;
+    }
+    if (typeof beside !== 'number' || Number.isNaN(beside)) return true;
+    return Math.abs(beside - direct) <= LIMIT_DIRECT_TOLERANCE * Math.max(1, Math.abs(direct));
+  });
 }
 
 /**
@@ -657,17 +663,21 @@ export function gradientSymbolic(
 /**
  * Compute the Jacobian matrix of a vector-valued function.
  *
- * Polymorphic: symbolic when `exprs` is an array of expression strings
- * (J[i][j] = partial derivative of exprs[i] with respect to vars[j]);
+ * Polymorphic: for an array of expression strings, J[i][j] is the partial derivative of
+ * exprs[i] with respect to vars[j], as an expression text without `scope` and as a number at
+ * `scope`;
  * numeric (central differences) when `exprs` is a plain function
  * `f: number[] => number[]` — dispatches to `numericJacobian(f, x0)`.
  *
  * @param exprs - Array of expression strings (vector field components), OR a
  *   numeric vector field `f: (x: number[]) => number[]`
  * @param vars - Variable names (symbolic), OR the numeric evaluation point `x0`
- * @param scope - Variable values at which to evaluate (symbolic path only)
+ * @param scope - Variable values at which to evaluate (expression strings only); without it the
+ *   result is symbolic
  * @returns 2D array (matrix) of partial derivatives
  *
+ * @example
+ * jacobian(['x*y', 'x^2'], ['x', 'y']) // => [['y', 'x'], ['2 * x', '0']]
  * @example
  * jacobian(['x*y', 'x^2'], ['x', 'y'], { x: 2, y: 3 })
  * // => [[3, 2], [4, 0]]
@@ -676,22 +686,24 @@ export function gradientSymbolic(
  * // => [[3, 2], [4, 0]] (numeric, central differences)
  */
 export function jacobian(exprs: VectorField, vars: number[]): f64[][];
+export function jacobian(exprs: string[], vars: string[]): string[][];
 export function jacobian(exprs: string[], vars: string[], scope: Record<string, f64>): f64[][];
 /**
  * Implementation of the `jacobian` overloads.
  *
  * A function input uses numeric central differences at the point `vars`. String
- * expressions use symbolic partial derivatives, evaluated at `scope`.
+ * expressions use symbolic partial derivatives, evaluated at `scope` when it is given.
  */
 export function jacobian(
   exprs: string[] | VectorField,
   vars: string[] | number[],
   scope?: Record<string, f64>
-): f64[][] {
+): f64[][] | string[][] {
   if (typeof exprs === 'function') {
     return numericJacobian(exprs, vars as number[]);
   }
-  return exprs.map((expr) => (vars as string[]).map((v) => partialDerivative(expr, v, scope!)));
+  if (scope === undefined) return symbolicJacobian(exprs, vars as string[]);
+  return exprs.map((expr) => (vars as string[]).map((v) => partialDerivative(expr, v, scope)));
 }
 
 /**
@@ -702,13 +714,16 @@ export function jacobian(
  *
  * @param expr - Expression string
  * @param vars - Variable names
- * @param scope - Variable values at which to evaluate
- * @returns Laplacian value
+ * @param scope - Variable values at which to evaluate; without it the result is an expression
+ * @returns Laplacian value, or its expression text without `scope`
  *
  * @example
  * laplacian('x^2 + y^2 + z^2', ['x', 'y', 'z'], { x: 1, y: 2, z: 3 }) // => 6
+ * laplacian('sin(x)*y^3', ['x', 'y']) // => 'y * (6 - y^2) * sin(x)'
  */
-export function laplacian(expr: string, vars: string[], scope: Record<string, f64>): f64 {
+export function laplacian(expr: string, vars: string[]): string;
+export function laplacian(expr: string, vars: string[], scope: Record<string, f64>): f64;
+export function laplacian(expr: string, vars: string[], scope?: Record<string, f64>): f64 | string {
   // B-5 (upstream parity): validate the variables array — a silent 0 for an
   // empty/malformed list, or a crash on scope lookup, hides caller bugs.
   if (!Array.isArray(vars) || vars.length === 0) {
@@ -718,10 +733,11 @@ export function laplacian(expr: string, vars: string[], scope: Record<string, f6
     if (typeof v !== 'string' || v.length === 0) {
       throw new Error('laplacian: variables must be non-empty strings');
     }
-    if (!(v in scope)) {
+    if (scope !== undefined && !(v in scope)) {
       throw new Error(`laplacian: variables must have a value in scope (missing '${v}')`);
     }
   }
+  if (scope === undefined) return symbolicLaplacian(expr, vars);
   let sum: f64 = 0;
   for (const v of vars) {
     const x0 = scope[v];
@@ -737,17 +753,25 @@ export function laplacian(expr: string, vars: string[], scope: Record<string, f6
  *
  * @param exprs - Array of expression strings (vector field components)
  * @param vars - Variable names (must match length of exprs)
- * @param scope - Variable values at which to evaluate
- * @returns Divergence value
+ * @param scope - Variable values at which to evaluate; without it the result is an expression
+ * @returns Divergence value, or its expression text without `scope`
  *
  * @example
  * divergence(['x^2', 'y^2', 'z^2'], ['x', 'y', 'z'], { x: 1, y: 2, z: 3 })
  * // => 2 + 4 + 6 = 12
+ * divergence(['x^2', 'x*y'], ['x', 'y']) // => '3 * x'
  */
-export function divergence(exprs: string[], vars: string[], scope: Record<string, f64>): f64 {
+export function divergence(exprs: string[], vars: string[]): string;
+export function divergence(exprs: string[], vars: string[], scope: Record<string, f64>): f64;
+export function divergence(
+  exprs: string[],
+  vars: string[],
+  scope?: Record<string, f64>
+): f64 | string {
   if (exprs.length !== vars.length) {
     throw new Error('exprs and vars must have the same length');
   }
+  if (scope === undefined) return symbolicDivergence(exprs, vars);
   let sum: f64 = 0;
   for (let i = 0; i < exprs.length; i++) {
     sum += partialDerivative(exprs[i], vars[i], scope);

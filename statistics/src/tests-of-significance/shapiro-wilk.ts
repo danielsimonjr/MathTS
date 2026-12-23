@@ -167,13 +167,13 @@ export async function shapiroWilkTest(
     } else {
       const mu1 = 0.544 - 0.39978 * n + 0.025054 * n * n - 0.0006714 * n ** 3;
       const sigma1 = Math.exp(1.3822 - 0.77857 * n + 0.062767 * n * n - 0.0020322 * n ** 3);
-      pValue = 1 - _normalCDF((-Math.log(arg) - mu1) / sigma1);
+      pValue = _normalCDF((mu1 + Math.log(arg)) / sigma1);
     }
   } else {
     const lnN = Math.log(n);
     const mu1 = -1.5861 - 0.31082 * lnN - 0.083751 * lnN * lnN + 0.0038915 * lnN ** 3;
     const sigma1 = Math.exp(-0.4803 - 0.082676 * lnN + 0.0030302 * lnN * lnN);
-    pValue = 1 - _normalCDF((Math.log(1 - W) - mu1) / sigma1);
+    pValue = _normalCDF((mu1 - Math.log(1 - W)) / sigma1);
   }
 
   const baseResult: ShapiroWilkResult = { statistic: W, pValue: Math.max(0, Math.min(1, pValue)) };

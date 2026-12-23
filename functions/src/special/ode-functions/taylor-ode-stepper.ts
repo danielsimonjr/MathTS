@@ -11,7 +11,7 @@
  */
 
 /** The ODE `P y'' + Q y' + R y = F`; the polynomials hold ascending coefficients in `x`. */
-export interface LinearOde {
+export interface PolynomialOde {
   p: readonly number[];
   q: readonly number[];
   r: readonly number[];
@@ -43,7 +43,7 @@ function shiftPolynomial(poly: readonly number[], x0: number, h: number): Float6
 const MAX_TERMS = 160;
 
 /** One Taylor step of length `h` from `x0`. */
-function taylorStep(ode: LinearOde, x0: number, y: ValueAndSlope, h: number): ValueAndSlope {
+function taylorStep(ode: PolynomialOde, x0: number, y: ValueAndSlope, h: number): ValueAndSlope {
   const p = shiftPolynomial(ode.p, x0, h);
   const q = shiftPolynomial(ode.q, x0, h);
   const r = ode.rSeries?.(x0, h, MAX_TERMS) ?? shiftPolynomial(ode.r, x0, h);
@@ -78,7 +78,7 @@ function taylorStep(ode: LinearOde, x0: number, y: ValueAndSlope, h: number): Va
  * stay inside the radius of convergence (the distance to the nearest zero of `P`).
  */
 export function integrateLinearOde(
-  ode: LinearOde,
+  ode: PolynomialOde,
   x0: number,
   y0: ValueAndSlope,
   x1: number,

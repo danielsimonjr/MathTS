@@ -709,6 +709,42 @@ export const Algebraics: SymbolicDomain = Object.freeze({
   contains: containsAlgebraic,
 });
 
+/** Membership in a domain by the rules of {@link inDomain}; false when it cannot be decided. */
+const decided =
+  (domain: DomainName) =>
+  (value: DomainValue): boolean =>
+    checkScalarAgainstDomain(value, domain) === true;
+
+/**
+ * The symbolic domain of real numbers (Wolfram `Reals`).
+ *
+ * Can be passed to {@link inDomain}, `Resolve`, `FindInstance`, `Exists` and `ForAll`. A text with
+ * symbols is a member when the assumptions on its symbols make it real.
+ *
+ * @example
+ * Reals.contains('sqrt(2)') // => true
+ * Reals.contains('2 + i')   // => false
+ */
+export const Reals: SymbolicDomain = /* @__PURE__ */ Object.freeze({
+  name: 'Reals',
+  symbol: 'ℝ',
+  contains: decided('Reals'),
+});
+
+/**
+ * The symbolic domain of complex numbers (Wolfram `Complexes`): every finite number and every
+ * expression of numbers.
+ *
+ * @example
+ * Complexes.contains('2 + i')   // => true
+ * Complexes.contains(Infinity)  // => false
+ */
+export const Complexes: SymbolicDomain = /* @__PURE__ */ Object.freeze({
+  name: 'Complexes',
+  symbol: 'ℂ',
+  contains: decided('Complexes'),
+});
+
 function isSymbolicDomain(value: unknown): value is SymbolicDomain {
   return (
     typeof value === 'object' &&

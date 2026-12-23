@@ -1,6 +1,7 @@
 // Factory creators and typed operations share a single implementation.
 export * from './trig-dispatch/trigonometry.js';
 export * from './trig-dispatch/degree-trig.js';
+export * from './trig-dispatch/atan2xy.js';
 export * from './trig-dispatch/coordinates.js';
 export * from './trig-dispatch/trig-variants.js';
 export type { NumericCollection, TrigMatrix } from './trig-dispatch/collection-map.js';

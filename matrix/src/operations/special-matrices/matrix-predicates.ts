@@ -563,6 +563,25 @@ export function UpperTriangularMatrixQ(
   return true;
 }
 
+/** Options of `OrthogonalMatrixQ` and `UnitaryMatrixQ` (#1704). */
+export interface OrthogonalityOptions {
+  /** Absolute tolerance of the test (Wolfram `Tolerance`). */
+  tolerance?: number;
+  /** Whether the columns must have length 1 (Wolfram `Normalized`). Default `true`. */
+  normalized?: boolean;
+}
+
+/** Read `tol` or `{ tolerance, normalized }`. */
+function orthogonalityOptions(
+  fn: string,
+  value: number | OrthogonalityOptions | undefined
+): { tolerance: number | undefined; normalized: boolean } {
+  if (typeof value !== 'object' || value === null) return { tolerance: value, normalized: true };
+  const { tolerance, normalized = true } = value;
+  if (typeof normalized !== 'boolean') throw new TypeError(`${fn}: normalized must be a boolean`);
+  return { tolerance, normalized };
+}
+
 /**
  * Test whether `A` is an orthogonal matrix, matching Wolfram `OrthogonalMatrixQ[A]`.
  *
@@ -570,10 +589,16 @@ export function UpperTriangularMatrixQ(
  * (using the non-conjugated transpose, matching Wolfram Language).
  *
  * @param A - Real or complex matrix input.
- * @param tol - Optional non-negative tolerance (defaults to `1e-12 * max(1, ||A||_max²)`).
- * @returns `true` if `A` is non-empty, finite, and orthogonal within `tol`.
+ * @param tolOrOptions - Optional non-negative tolerance (defaults to
+ *   `1e-12 * max(1, ||A||_max²)`), or `{ tolerance, normalized }`. With `normalized: false`
+ *   (Wolfram `Normalized -> False`) the columns must be orthogonal, but can have any length (#1704).
+ * @returns `true` if `A` is non-empty, finite, and orthogonal within the tolerance.
  */
-export function OrthogonalMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean {
+export function OrthogonalMatrixQ(
+  A: ComplexOrRealMatrixInput,
+  tolOrOptions?: number | OrthogonalityOptions
+): boolean {
+  const { tolerance: tol, normalized } = orthogonalityOptions('OrthogonalMatrixQ', tolOrOptions);
   const M = parseMatrix('OrthogonalMatrixQ', A);
   if (M.rows === 0 || M.cols === 0 || !isAllFiniteMatrix(M)) return false;
   const scale = maxEntryAbs(M);
@@ -598,6 +623,7 @@ export function OrthogonalMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): bo
             sumRe += ar * br;
           }
         }
+        if (i === j && !normalized) continue;
         const target = i === j ? 1 : 0;
         if (Math.hypot(sumRe - target, sumIm) > effTol) return false;
       }
@@ -622,6 +648,7 @@ export function OrthogonalMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): bo
           sumRe += ar * br;
         }
       }
+      if (i === j && !normalized) continue;
       const target = i === j ? 1 : 0;
       if (Math.hypot(sumRe - target, sumIm) > effTol) return false;
     }

@@ -12,7 +12,7 @@ import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
 import * as activatedFactories from '../../../functions/src/factories/index.js';
 import * as typedFns from '../../../functions/src/typed/expression-eval-barrel.js';
 
-import { createNode } from '../../src/node/Node.js';
+import { createNode } from '../../src/node/create-node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
 import { createSymbolNode } from '../../src/node/SymbolNode.js';
 import { createOperatorNode } from '../../src/node/OperatorNode.js';

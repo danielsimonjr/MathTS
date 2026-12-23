@@ -1,0 +1,2817 @@
+{
+  "versions": { "python": "3.13.18", "mpmath": "1.3.0", "sympy": "1.14.0" },
+  "cases": [
+    {
+      "fn": "LaplaceTransform",
+      "args": ["1", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.5714285714285714, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.3076923076923077, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["t^3", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.6397334443981675, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.05377962956479115, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["t*sin(t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.21207100591715977, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.048619430241051864, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["sinh(t)/2", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.24242424242424243, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.05228758169934641, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["sqrt(t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.38281404896610216, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.1512585382919158, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["1/sqrt(t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [1.3398491713813576, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.9831804988974527, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["t^2*exp(-a*t)*cos(b*t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.010037889389474584, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.016091080445085094, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["heaviside(t-2)*(t-2)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.009860370097083591, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.00014233743838840924, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["heaviside(t-a)*t^2", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.32616525536797153, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.03511284113162327, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["sin(t)/t", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.5191461142465229, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.2984989315861793, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["(1-exp(-t))/t", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.4519851237430572, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.26826398659467937, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["(cos(a*t)-cos(b*t))/t", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.14550960719566428, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.05153667554165216, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["log(t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.6496179730496889, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [-0.540267895767132, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["t*log(t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.044679658069209975, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [-0.07156171940763825, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["besselJ(0,a*t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.5305581090772911, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.30079439420727055, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["t*besselJ(1,t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.12212650790322063, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.025434451791353348, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["exp(-t^2)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.4114854268338038, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.2678720222578345, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["rectangularPulse(1,2,t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.08204374858750092, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.011467928811921366, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["triangularPulse(0,1,3,t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.24227358172209731, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.0891709193452575, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["sin(t)^2", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.16182048040455121, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.04225817101353582, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["erf(sqrt(t))", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.3445843938031584, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.14925269233005106, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["(exp(-a*t)-exp(-b*t))/t", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.21905356606268467, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.14141165404982856, 0.0] }
+      ]
+    },
+    {
+      "fn": "LaplaceTransform",
+      "args": ["cosh(t)*sin(t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.3783941605839416, 0.0] },
+        { "at": { "s": 3.25, "a": 0.7, "b": 1.3 }, "value": [0.10870373500084503, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/s^3", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.1953125, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [3.125, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/(s^2+1)^2", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.03912266162485048, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [1.3006655914856453, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/(s^2+a^2)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.6052517960056257, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [1.40569420981991, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["s/(s^2+a^2)^2", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.18914118625175805, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [1.7571177622748875, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/((s+a)*(s+b))", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.3365020272446869, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [0.22499955936453853, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["(s+3)/(s^2+2*s+5)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.6767347611384955, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [-0.05542888766274582, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/(s^4+1)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.04068271286006587, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [2.483661743080499, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/(s^3+1)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.19451834871755946, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [2.3484491036214235, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/sqrt(s)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.7136496464611084, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [0.3568248232305542, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/sqrt(s+3)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.10944171787193821, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [0.00019735423260958313, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/sqrt(s^2+a^2)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.952717846005507, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [0.3690325301851508, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["exp(-a*sqrt(s))", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.3285120947722844, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [0.04756666086033937, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["exp(-a*sqrt(s))/s", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.5312499859948482, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [0.7542430423910373, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["exp(-1/s)/s", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.46613296629199924, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [-0.3100447889863826, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["log((s+1)/(s+2))", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [-0.3980106106540802, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [-0.030138820649925332, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/(s*(s+1)^3)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.025656930899025574, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [0.45618688411667047, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["s^(-5/2)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.37169252419849397, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [2.9735401935879517, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["log(s)/s", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [-0.1072120356557973, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [-1.4935063967756879, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["1/(sqrt(s)*(s+1))", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.5987652268431664, 0.0] },
+        { "at": { "t": 2.5, "a": 0.7, "b": 1.3 }, "value": [0.4572569885457053, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["exp(-2*s)/s", "s", "t"],
+      "engine": "sympy.inverse_laplace_transform",
+      "samples": [
+        { "at": { "t": 0.5 }, "value": [0.0, 0] },
+        { "at": { "t": 1.5 }, "value": [0.0, 0] },
+        { "at": { "t": 2.75 }, "value": [1.0, 0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["exp(-s)/(s+1)^2", "s", "t"],
+      "engine": "sympy.inverse_laplace_transform",
+      "samples": [
+        { "at": { "t": 0.5 }, "value": [0.0, 0] },
+        { "at": { "t": 1.5 }, "value": [0.3032653298563167, 0] },
+        { "at": { "t": 2.75 }, "value": [0.30410440103827896, 0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["(1-exp(-s))/s^2", "s", "t"],
+      "engine": "sympy.inverse_laplace_transform",
+      "samples": [
+        { "at": { "t": 0.5 }, "value": [0.5, 0] },
+        { "at": { "t": 1.5 }, "value": [1.0, 0] },
+        { "at": { "t": 2.75 }, "value": [1.0, 0] }
+      ]
+    },
+    {
+      "fn": "InverseLaplaceTransform",
+      "args": ["exp(-2*s)/(s^2+1)", "s", "t"],
+      "engine": "sympy.inverse_laplace_transform",
+      "samples": [
+        { "at": { "t": 0.5 }, "value": [0.0, 0] },
+        { "at": { "t": 1.5 }, "value": [0.0, 0] },
+        { "at": { "t": 2.75 }, "value": [0.6816387600233341, 0] }
+      ]
+    },
+    {
+      "fn": "BilateralLaplaceTransform",
+      "args": ["exp(-abs(t))", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.25, "a": 0.7, "b": 1.3 }, "value": [2.1333333333333333, 0.0] },
+        { "at": { "s": -0.375, "a": 0.7, "b": 1.3 }, "value": [2.327272727272727, 0.0] }
+      ]
+    },
+    {
+      "fn": "BilateralLaplaceTransform",
+      "args": ["exp(-t^2)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.25, "a": 0.7, "b": 1.3 }, "value": [1.800365937632925, 0.0] },
+        { "at": { "s": -0.375, "a": 0.7, "b": 1.3 }, "value": [1.8358749739908113, 0.0] }
+      ]
+    },
+    {
+      "fn": "BilateralLaplaceTransform",
+      "args": ["t*exp(-abs(t))", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.25, "a": 0.7, "b": 1.3 }, "value": [-1.1377777777777778, 0.0] },
+        { "at": { "s": -0.375, "a": 0.7, "b": 1.3 }, "value": [2.0310743801652893, 0.0] }
+      ]
+    },
+    {
+      "fn": "BilateralLaplaceTransform",
+      "args": ["t*exp(-a*t^2+t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.25, "a": 0.7, "b": 1.3 }, "value": [1.3874131401205017, 0.0] },
+        { "at": { "s": -0.375, "a": 0.7, "b": 1.3 }, "value": [4.087392040142878, 0.0] }
+      ]
+    },
+    {
+      "fn": "BilateralLaplaceTransform",
+      "args": ["triangularPulse(-1,0,1,t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.25, "a": 0.7, "b": 1.3 }, "value": [1.0052191961463417, 0.0] },
+        { "at": { "s": -0.375, "a": 0.7, "b": 1.3 }, "value": [1.0117738197985673, 0.0] }
+      ]
+    },
+    {
+      "fn": "BilateralLaplaceTransform",
+      "args": ["exp(-a*t)*heaviside(t)+exp(b*t)*heaviside(-t)", "t", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.25, "a": 0.7, "b": 1.3 }, "value": [2.0050125313283207, 0.0] },
+        { "at": { "s": -0.375, "a": 0.7, "b": 1.3 }, "value": [3.673938002296212, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseBilateralLaplaceTransform",
+      "args": ["1/(1-s^2)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": -1.25 }, "value": [0.14325239843009505, 0.0] },
+        { "at": { "t": 0.5 }, "value": [0.3032653298563167, 0.0] },
+        { "at": { "t": 2.75 }, "value": [0.031963930603353785, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseBilateralLaplaceTransform",
+      "args": ["exp(s^2/4)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": -1.25 }, "value": [0.1182605612236454, 0.0] },
+        { "at": { "t": 0.5 }, "value": [0.4393912894677224, 0.0] },
+        { "at": { "t": 2.75 }, "value": [0.00029313862354689616, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseBilateralLaplaceTransform",
+      "args": ["1/(s-2)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": -1.25 }, "value": [-0.0820849986238988, 0.0] },
+        { "at": { "t": 0.5 }, "value": [0.0, 0.0] },
+        { "at": { "t": 2.75 }, "value": [0.0, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseBilateralLaplaceTransform",
+      "args": ["1/(s+1)", "s", "t", { "region": ["-Infinity", -1] }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": -1.25 }, "value": [-3.4903429574618414, 0.0] },
+        { "at": { "t": 0.5 }, "value": [0.0, 0.0] },
+        { "at": { "t": 2.75 }, "value": [0.0, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseBilateralLaplaceTransform",
+      "args": ["exp(-2*s)/(s+3)", "s", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": -1.25 }, "value": [0.0, 0.0] },
+        { "at": { "t": 0.5 }, "value": [0.0, 0.0] },
+        { "at": { "t": 2.75 }, "value": [0.10539922456186433, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["exp(-t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.6826794607865128, 9.685919003649682e-40]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.36541198340116277, -1.633440479753769e-38]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["exp(-t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [1.711223638917318, -2.427899844033402e-39]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.9159520094823485, 4.094428091477624e-38]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["exp(-t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.6826794607865128, -9.685919003649682e-40]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.36541198340116277, 1.633440479753769e-38]
+        }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["t*exp(-a*t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [2.872083306599432e-39, 0.21529183003298152]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [5.779973381044612e-40, -0.3820205422518633]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["t*exp(-a*t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [7.199245223417832e-39, -0.539656588457723]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [1.4488244703540965e-39, 0.9575834926983874]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["t*exp(-a*t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [2.872083306599432e-39, -0.21529183003298152]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [5.779973381044612e-40, 0.3820205422518633]
+        }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["exp(-a*abs(t))", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.8856597701676999, -8.133427821512657e-39]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.17840501259716693, -1.868490175212367e-39]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["exp(-a*abs(t))", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [2.22001982160555, 2.038748014707405e-38]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.44719504891195844, 4.683610304057552e-39]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["exp(-a*abs(t))", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.8856597701676999, 8.133427821512657e-39]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.17840501259716693, 1.868490175212367e-39]
+        }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["exp(-t)*heaviside(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.3497576156944067, 0.13115910588540253]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.10958071221326907, -0.17806865734656221]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["exp(-t)*heaviside(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.8767123287671232, -0.3287671232876712]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.27467811158798283, 0.44635193133047213]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["exp(-t)*heaviside(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.3497576156944067, -0.13115910588540253]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.10958071221326907, 0.17806865734656221]
+        }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["rectangularPulse(-1/2,1/2,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.39660883351831966, 0.0] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.3564745212564754, 0.0] }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["rectangularPulse(-1/2,1/2,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.9941509160654394, 0.0] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.8935491141670309, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["rectangularPulse(-1/2,1/2,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.39660883351831966, 0.0] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.3564745212564754, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["triangularPulse(-1,0,1,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.39428903516188285, 0.0] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.31852749269184, 0.0] }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["triangularPulse(-1,0,1,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.9883360439137523, 0.0] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.7984300194286855, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["triangularPulse(-1,0,1,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.39428903516188285, 0.0] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.31852749269184, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["exp(-t^2+i*b*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.3506453937934075, 7.368628483005611e-39]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.6886791162821851, 4.6563417231628456e-39]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["exp(-t^2+i*b*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [1.4311219154464607, 2.2489652289154907e-38]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.2087659925692863, -2.0720385469006698e-38]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["exp(-t^2+i*b*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.5709350404806773, 8.972073169670759e-39]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.08328558114585961, -8.26623782980224e-39]
+        }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["t^2*exp(-abs(t))", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.6216746361151099, -1.3775535409408824e-38]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [-0.22891063402682713, -1.465482490362641e-40]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["t^2*exp(-abs(t))", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [1.558307220507073, 3.4530146555404696e-38]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [-0.5737938676153541, 3.6734198463196485e-40]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["t^2*exp(-abs(t))", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.6216746361151099, 1.3775535409408824e-38]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [-0.22891063402682713, 1.465482490362641e-40]
+        }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["sech(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [1.063424818340835, 1.727437485514963e-38]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.1940473689989044, 1.1792554414636876e-38]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["sech(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [2.6656107175974726, -4.3300436438492856e-38]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.4864046217504088, -2.955955032585342e-38]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["sech(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [1.063424818340835, -1.727437485514963e-38]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.1940473689989044, -1.1792554414636876e-38]
+        }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["exp(-abs(t-a))", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.6755528177175593, 0.1815212092809306]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.09201816332810081, -0.19890798770887042]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["exp(-abs(t-a))", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [1.6933597938974763, -0.45500619562879185]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.23065532997783092, 0.49858838604101013]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["exp(-abs(t-a))", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.6755528177175593, -0.1815212092809306]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.09201816332810081, 0.19890798770887042]
+        }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["t*exp(-t)*heaviside(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.26351601182455303, 0.2299776103196099]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [-0.04938186601885516, -0.0978231250659226]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["t*exp(-t)*heaviside(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.6605366860574217, -0.5764683805592044]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [-0.12378198161690214, 0.24520621120300615]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["t*exp(-t)*heaviside(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.26351601182455303, -0.2299776103196099]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [-0.04938186601885516, 0.0978231250659226]
+        }
+      ]
+    },
+    {
+      "fn": "FourierTransform",
+      "args": ["exp(-(t-1)^2)*cos(3*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [-0.07484517967745431, -0.03592817118526997]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.042728633517662755, 0.21785084385991574]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["exp(-(t-1)^2)*cos(3*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [-0.18760904359934452, 0.09005856974878049]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.10710480091171934, -0.546071084871488]
+        }
+      ]
+    },
+    {
+      "fn": "InverseFourierTransform",
+      "args": ["exp(-(t-1)^2)*cos(3*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "w": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [-0.07484517967745431, 0.03592817118526997]
+        },
+        {
+          "at": { "w": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.042728633517662755, -0.21785084385991574]
+        }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["1/(t^2+1)", "t", "w"],
+      "engine": "mpmath.quadosc",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [2.1591829491407455, 0.0] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.6186162722275554, 0.0] }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["1/(t^2+1)^2", "t", "w"],
+      "engine": "mpmath.quadosc",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [1.4844382775342626, 0.0] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.8119338572986665, 0.0] }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["t/(t^2+a^2)", "t", "w"],
+      "engine": "mpmath.quadosc",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.0, -2.4162817359825275] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.0, 1.0072560845739689] }
+      ]
+    },
+    {
+      "fn": "symbolicFourier",
+      "args": ["sin(t)/t", "t", "w"],
+      "engine": "mpmath.quadosc",
+      "samples": [
+        { "at": { "w": 0.375, "a": 0.7, "b": 1.3 }, "value": [3.141592653589793, 0.0] },
+        { "at": { "w": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.0, 0.0] }
+      ]
+    },
+    {
+      "fn": "ifourier",
+      "args": ["exp(-w^2)", "w", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "t": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.2723497008693918, -1.7278552799513187e-46]
+        },
+        {
+          "at": { "t": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.14577828994407036, 1.7115731970173898e-46]
+        }
+      ]
+    },
+    {
+      "fn": "ifourier",
+      "args": ["exp(-abs(w))", "w", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        {
+          "at": { "t": 0.375, "a": 0.7, "b": 1.3 },
+          "value": [0.2790662015857891, -3.64122922719103e-39]
+        },
+        {
+          "at": { "t": -1.625, "a": 0.7, "b": 1.3 },
+          "value": [0.08743275843674937, 5.7961865144322845e-40]
+        }
+      ]
+    },
+    {
+      "fn": "ifourier",
+      "args": ["1/(1+w^2)", "w", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.3436446393954861, 0.0] },
+        { "at": { "t": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.09845583760209703, 0.0] }
+      ]
+    },
+    {
+      "fn": "ifourier",
+      "args": ["rectangularPulse(-1,1,w)", "w", "t"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "t": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.3109017787883439, 0.0] },
+        { "at": { "t": -1.625, "a": 0.7, "b": 1.3 }, "value": [0.19559532145118874, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosTransform",
+      "args": ["exp(-a*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.6342304528738177, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.10058877848933016, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierCosTransform",
+      "args": ["exp(-a*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.6342304528738177, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.10058877848933016, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosTransform",
+      "args": ["exp(-t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.64131800317731, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.19944862586419052, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierCosTransform",
+      "args": ["exp(-t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.64131800317731, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.19944862586419052, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosTransform",
+      "args": ["rectangularPulse(0,1,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.7469441290352878, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.2759167070984002, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierCosTransform",
+      "args": ["rectangularPulse(0,1,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.7469441290352878, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.2759167070984002, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosTransform",
+      "args": ["t*exp(-t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.25142278295214643, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [-0.0881921504129004, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierCosTransform",
+      "args": ["t*exp(-t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.25142278295214643, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [-0.0881921504129004, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosTransform",
+      "args": ["1/(t^2+a^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [1.1560006084414252, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.3706364175805312, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierCosTransform",
+      "args": ["1/(t^2+a^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [1.1560006084414252, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.3706364175805312, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosTransform",
+      "args": ["1/sqrt(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [1.2649110640673518, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.6666666666666666, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierCosTransform",
+      "args": ["1/sqrt(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [1.2649110640673518, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.6666666666666666, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosTransform",
+      "args": ["t^(-1/3)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.739003586233279, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.3146141215017912, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierCosTransform",
+      "args": ["t^(-1/3)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.739003586233279, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.3146141215017912, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierSinTransform",
+      "args": ["exp(-a*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.5662771900659087, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.3233210737157041, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierSinTransform",
+      "args": ["exp(-a*t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.5662771900659087, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.3233210737157041, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierSinTransform",
+      "args": ["t*exp(-t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.2004118759929094, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.2243797040972143, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierSinTransform",
+      "args": ["t*exp(-t^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.2004118759929094, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.2243797040972143, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierSinTransform",
+      "args": ["rectangularPulse(0,1,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.24132737339059673, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.577375375945308, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierSinTransform",
+      "args": ["rectangularPulse(0,1,t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.24132737339059673, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.577375375945308, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierSinTransform",
+      "args": ["t*exp(-t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.5157390419531209, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.09768976661121276, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierSinTransform",
+      "args": ["t*exp(-t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.5157390419531209, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.09768976661121276, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierSinTransform",
+      "args": ["t/(t^2+a^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.8092004259089975, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.2594454923063718, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierSinTransform",
+      "args": ["t/(t^2+a^2)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.8092004259089975, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.2594454923063718, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierSinTransform",
+      "args": ["1/sqrt(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [1.2649110640673518, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.6666666666666666, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierSinTransform",
+      "args": ["1/sqrt(t)", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [1.2649110640673518, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.6666666666666666, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierSinTransform",
+      "args": ["exp(-t)/t", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.4456977693876796, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.9196194017921042, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseFourierSinTransform",
+      "args": ["exp(-t)/t", "t", "w"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "w": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.4456977693876796, 0.0] },
+        { "at": { "w": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.9196194017921042, 0.0] }
+      ]
+    },
+    {
+      "fn": "htrans",
+      "args": ["exp(-t^2)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.3856170980316569, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.40558056898137357, 0.0] }
+      ]
+    },
+    {
+      "fn": "ihtrans",
+      "args": ["exp(-t^2)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.3856170980316569, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.40558056898137357, -0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHilbertTransform",
+      "args": ["exp(-t^2)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.3856170980316569, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.40558056898137357, -0.0] }
+      ]
+    },
+    {
+      "fn": "htrans",
+      "args": ["t*exp(-t^2)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.41958317178588495, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.14557641216964742, 0.0] }
+      ]
+    },
+    {
+      "fn": "ihtrans",
+      "args": ["t*exp(-t^2)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.41958317178588495, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.14557641216964742, -0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHilbertTransform",
+      "args": ["t*exp(-t^2)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.41958317178588495, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.14557641216964742, -0.0] }
+      ]
+    },
+    {
+      "fn": "htrans",
+      "args": ["1/(t^2+1)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.3287671232876712, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.4307692307692308, 0.0] }
+      ]
+    },
+    {
+      "fn": "ihtrans",
+      "args": ["1/(t^2+1)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.3287671232876712, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.4307692307692308, -0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHilbertTransform",
+      "args": ["1/(t^2+1)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.3287671232876712, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.4307692307692308, -0.0] }
+      ]
+    },
+    {
+      "fn": "htrans",
+      "args": ["t/(t^2+a^2)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-1.110009910802775, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.19704433497536944, 0.0] }
+      ]
+    },
+    {
+      "fn": "ihtrans",
+      "args": ["t/(t^2+a^2)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [1.110009910802775, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.19704433497536944, -0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHilbertTransform",
+      "args": ["t/(t^2+a^2)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [1.110009910802775, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.19704433497536944, -0.0] }
+      ]
+    },
+    {
+      "fn": "htrans",
+      "args": ["1/(t^2+1)^2", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.4526177519234378, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.3214201183431953, 0.0] }
+      ]
+    },
+    {
+      "fn": "ihtrans",
+      "args": ["1/(t^2+1)^2", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.4526177519234378, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.3214201183431953, -0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHilbertTransform",
+      "args": ["1/(t^2+1)^2", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.4526177519234378, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.3214201183431953, -0.0] }
+      ]
+    },
+    {
+      "fn": "htrans",
+      "args": ["rectangularPulse(-1,1,t)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.2509737726383229, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.41357461879903923, 0.0] }
+      ]
+    },
+    {
+      "fn": "ihtrans",
+      "args": ["rectangularPulse(-1,1,t)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.2509737726383229, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.41357461879903923, -0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHilbertTransform",
+      "args": ["rectangularPulse(-1,1,t)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.2509737726383229, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.41357461879903923, -0.0] }
+      ]
+    },
+    {
+      "fn": "htrans",
+      "args": ["triangularPulse(-1,0,1,t)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [0.4670395719982312, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.1933687024346874, 0.0] }
+      ]
+    },
+    {
+      "fn": "ihtrans",
+      "args": ["triangularPulse(-1,0,1,t)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.4670395719982312, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.1933687024346874, -0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHilbertTransform",
+      "args": ["triangularPulse(-1,0,1,t)", "t", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "a": 0.7, "b": 1.3 }, "value": [-0.4670395719982312, -0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [-0.1933687024346874, -0.0] }
+      ]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["exp(-x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 1.25, "a": 0.7, "b": 1.3 }, "value": [0.906402477055477, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["exp(-a*x^2)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 1.25, "a": 0.7, "b": 1.3 }, "value": [0.8963755213946882, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["x^2*heaviside(1-x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 1.25, "a": 0.7, "b": 1.3 }, "value": [0.3076923076923077, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["1/(1+x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 0.375, "a": 0.7, "b": 1.3 }, "value": [3.400435384741121, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["1/(1+x)^2", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 1.25, "a": 0.7, "b": 1.3 }, "value": [1.1107207345395915, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["log(1+x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": -0.375, "a": 0.7, "b": 1.3 }, "value": [9.067827692614868, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["besselK(1,x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [1.5295019459279706, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["1/(exp(x)-1)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [1.6544245656399996, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["1/(exp(x)+1)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 1.25, "a": 0.7, "b": 1.3 }, "value": [0.6626697304820229, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["exp(-x)*log(x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 1.25, "a": 0.7, "b": 1.3 }, "value": [-0.2061644460672676, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["(1-x)^2*heaviside(1-x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 1.25, "a": 0.7, "b": 1.3 }, "value": [0.2188034188034188, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["erfc(x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 1.25, "a": 0.7, "b": 1.3 }, "value": [0.4250571373098742, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["atan(x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": -0.375, "a": 0.7, "b": 1.3 }, "value": [5.037815144183236, 0.0] }]
+    },
+    {
+      "fn": "MellinTransform",
+      "args": ["expIntegralE1(x)", "x", "s"],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "s": 1.25, "a": 0.7, "b": 1.3 }, "value": [0.7251219816443817, 0.0] }]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["gamma(s)", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.6065306597126334, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.17377394345044514, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["gamma(s+2)", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.15163266492815836, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.5321827018169882, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["3^(-s)*gamma(s)", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.22313016014842982, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.005247518399181385, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["gamma(s)*gamma(1-s)", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.6666666666666666, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.36363636363636365, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["pi/sin(pi*s)", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.6666666666666666, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.36363636363636365, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["gamma(s/2)", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5, "a": 0.7, "b": 1.3 }, "value": [1.5576015661428098, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.09354124476791796, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["s*gamma(s)", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.3032653298563167, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.30410440103827896, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["gamma(s)*zeta(s)", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5, "a": 0.7, "b": 1.3 }, "value": [1.5414940825367982, 0.0] },
+        { "at": { "x": 1.75, "a": 0.7, "b": 1.3 }, "value": [0.21032251654728903, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["1/(s+1)", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5 }, "value": [0.5, 0.0] },
+        { "at": { "x": 1.75 }, "value": [0.0, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["1/s", "s", "x", { "region": ["-Infinity", 0] }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5 }, "value": [0.0, 0.0] },
+        { "at": { "x": 1.75 }, "value": [-1.0, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseMellinTransform",
+      "args": ["1/(s+1)^2", "s", "x"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.5 }, "value": [0.34657359027997264, 0.0] },
+        { "at": { "x": 1.75 }, "value": [0.0, 0.0] }
+      ]
+    },
+    {
+      "fn": "MellinConvolve",
+      "args": ["x^2*exp(-x)", "x^3*exp(-x)", "x", "y"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "y": 0.5 }, "value": [0.11108563090805901, 0.0] },
+        { "at": { "y": 2.75 }, "value": [0.6915534177369349, 0.0] }
+      ]
+    },
+    {
+      "fn": "MellinConvolve",
+      "args": ["heaviside(1-x)", "x*heaviside(1-x)", "x", "y"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "y": 0.5 }, "value": [0.5, 0.0] },
+        { "at": { "y": 2.75 }, "value": [0.0, 0.0] }
+      ]
+    },
+    {
+      "fn": "MellinConvolve",
+      "args": ["heaviside(1-x)", "heaviside(x-1)/x", "x", "y"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "y": 0.5 }, "value": [1.0, 0.0] },
+        { "at": { "y": 2.75 }, "value": [0.36363636363636365, 0.0] }
+      ]
+    },
+    {
+      "fn": "UnilateralConvolve",
+      "args": ["exp(-x)", "sin(x)", "x", "y"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "y": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.10418681821323185, 0.0] },
+        { "at": { "y": 2.75, "a": 0.7, "b": 1.3 }, "value": [0.6849456159457514, 0.0] }
+      ]
+    },
+    {
+      "fn": "UnilateralConvolve",
+      "args": ["x", "x^2", "x", "y"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "y": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.005208333333333333, 0.0] },
+        { "at": { "y": 2.75, "a": 0.7, "b": 1.3 }, "value": [4.765950520833333, 0.0] }
+      ]
+    },
+    {
+      "fn": "UnilateralConvolve",
+      "args": ["heaviside(x-1)", "exp(-x)", "x", "y"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "y": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.0, 0.0] },
+        { "at": { "y": 2.75, "a": 0.7, "b": 1.3 }, "value": [0.8262260565495548, 0.0] }
+      ]
+    },
+    {
+      "fn": "UnilateralConvolve",
+      "args": ["1/sqrt(x)", "1/sqrt(x)", "x", "y"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "y": 0.5, "a": 0.7, "b": 1.3 }, "value": [3.141592653589793, 0.0] },
+        { "at": { "y": 2.75, "a": 0.7, "b": 1.3 }, "value": [3.141592653589793, 0.0] }
+      ]
+    },
+    {
+      "fn": "UnilateralConvolve",
+      "args": ["exp(-a*x)", "x*exp(-b*x)", "x", "y"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "y": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.07230161091497937, 0.0] },
+        { "at": { "y": 2.75, "a": 0.7, "b": 1.3 }, "value": [0.19898577376260992, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["exp(-r^2)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.4534803089436918, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.14103147584690773, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["exp(-r^2)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.4534803089436918, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.14103147584690773, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["exp(-a*r)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.8470548322224724, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.05350140524741, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["exp(-a*r)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.8470548322224724, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.05350140524741, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["exp(-r)/r", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.847998304005088, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.4061384660534476, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["exp(-r)/r", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.847998304005088, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.4061384660534476, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["heaviside(2-r)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [1.6339944330236176, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [-0.20538705059855167, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["heaviside(2-r)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [1.6339944330236176, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [-0.20538705059855167, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["r^2*exp(-r^2)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.4091951225234094, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [-0.03746148577183487, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["r^2*exp(-r^2)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.4091951225234094, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [-0.03746148577183487, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["sqrt(1-r^2)*heaviside(1-r)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.32049284403077516, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.1923918878914971, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["sqrt(1-r^2)*heaviside(1-r)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.32049284403077516, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.1923918878914971, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["r^2*heaviside(1-r)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.23401940766430532, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.08384318988086241, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["r^2*heaviside(1-r)", "r", "s"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.23401940766430532, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.08384318988086241, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["r*exp(-r^2)", "r", "s", { "order": 1 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.14171259654490367, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.1586604103277712, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["r*exp(-r^2)", "r", "s", { "order": 1 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.14171259654490367, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.1586604103277712, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["r*heaviside(1-r)", "r", "s", { "order": 1 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.0756127112855676, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.17986558970750988, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["r*heaviside(1-r)", "r", "s", { "order": 1 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.0756127112855676, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.17986558970750988, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["exp(-r)/r", "r", "s", { "order": 1 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.24320271359185922, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.26393845953180106, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["exp(-r)/r", "r", "s", { "order": 1 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.24320271359185922, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.26393845953180106, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["r*exp(-r)", "r", "s", { "order": 1 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.8221975728770453, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.0745889328664425, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["r*exp(-r)", "r", "s", { "order": 1 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.8221975728770453, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.0745889328664425, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["exp(-r^2)*r^2", "r", "s", { "order": 2 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.0442851864202824, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.17849296161874262, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseHankelTransform",
+      "args": ["exp(-r^2)*r^2", "r", "s", { "order": 2 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "s": 0.625, "a": 0.7, "b": 1.3 }, "value": [0.0442851864202824, 0.0] },
+        { "at": { "s": 2.25, "a": 0.7, "b": 1.3 }, "value": [0.17849296161874262, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["1/(r^2+1)", "r", "s"],
+      "engine": "mpmath.quadosc",
+      "samples": [
+        { "at": { "s": 0.625 }, "value": [0.745847890728717, 0.0] },
+        { "at": { "s": 2.25 }, "value": [0.08404311197465811, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["1/sqrt(r^2+4)", "r", "s"],
+      "engine": "mpmath.quadosc",
+      "samples": [
+        { "at": { "s": 0.625 }, "value": [0.45840767497630414, 0.0] },
+        { "at": { "s": 2.25 }, "value": [0.004937331794774359, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["1/(r^2+1)^2", "r", "s"],
+      "engine": "mpmath.quadosc",
+      "samples": [
+        { "at": { "s": 0.625 }, "value": [0.3850207846105971, 0.0] },
+        { "at": { "s": 2.25 }, "value": [0.11386834038936591, 0.0] }
+      ]
+    },
+    {
+      "fn": "HankelTransform",
+      "args": ["1/(r^2+1)^(3/2)", "r", "s"],
+      "engine": "mpmath.quadosc",
+      "samples": [
+        { "at": { "s": 0.625 }, "value": [0.5352614285189903, 0.0] },
+        { "at": { "s": 2.25 }, "value": [0.10539922456186433, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["exp(-x^2-y^2)", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [1.539934592197769, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [1.199302266282367, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["x*exp(-x^2-y^2)", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [0.5067824042116966, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [0.470856280843866, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["x^2*exp(-x^2-y^2)", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [0.34375487051519893, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [0.5478897213902802, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["exp(-(x-1)^2-(y-2)^2)", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [0.2094179341987499, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [0.15891918368219574, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["1/(1+x^2+y^2)^2", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [1.2894530917666556, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [0.9578661544697487, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["1/(1+x^2+y^2)", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [2.9415648655926834, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [2.6640652421189888, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["x*y*exp(-x^2-y^2)", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [-0.2328409092987287, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [0.06411311404941514, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["exp(-2*x^2-y^2)", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [1.2715449621184902, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [0.859881786401606, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["heaviside(1-x^2-y^2)", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [1.8540496217739157, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [1.5612494995995996, 0.0] }
+      ]
+    },
+    {
+      "fn": "RadonTransform",
+      "args": ["(1-x^2-y^2)*heaviside(1-x^2-y^2)", ["x", "y"], ["p", "phi"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "p": 0.375, "phi": 0.5 }, "value": [1.0622159291413058, 0.0] },
+        { "at": { "p": -0.625, "phi": 2.25 }, "value": [0.6342576092123373, 0.0] }
+      ]
+    },
+    {
+      "fn": "InverseRadonTransform",
+      "args": ["sqrt(pi)*exp(-p^2)", ["p", "phi"], ["x", "y"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "y": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.676633846161729, 0.0] },
+        {
+          "at": { "x": -0.625, "y": 1.25, "a": 0.7, "b": 1.3 },
+          "value": [0.14183015908734253, 0.0]
+        }
+      ]
+    },
+    {
+      "fn": "InverseRadonTransform",
+      "args": ["sqrt(pi)*p*cos(phi)*exp(-p^2)", ["p", "phi"], ["x", "y"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "y": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.25373769231064836, 0.0] },
+        {
+          "at": { "x": -0.625, "y": 1.25, "a": 0.7, "b": 1.3 },
+          "value": [-0.08864384942958908, 0.0]
+        }
+      ]
+    },
+    {
+      "fn": "InverseRadonTransform",
+      "args": ["sqrt(pi)*exp(-(p-a*cos(phi)-b*sin(phi))^2)", ["p", "phi"], ["x", "y"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "y": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.4744376837046789, 0.0] },
+        {
+          "at": { "x": -0.625, "y": 1.25, "a": 0.7, "b": 1.3 },
+          "value": [0.17236775055443374, 0.0]
+        }
+      ]
+    },
+    {
+      "fn": "InverseRadonTransform",
+      "args": ["pi/(2*(1+p^2)^(3/2))", ["p", "phi"], ["x", "y"]],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "x": 0.375, "y": 0.5, "a": 0.7, "b": 1.3 }, "value": [0.5171064259563186, 0.0] },
+        {
+          "at": { "x": -0.625, "y": 1.25, "a": 0.7, "b": 1.3 },
+          "value": [0.11466644270877076, 0.0]
+        }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-1.2732395447351628, 0.0] },
+        { "at": { "n": 2 }, "value": [-1.81180821686672e-34, 0.0] },
+        { "at": { "n": 5 }, "value": [-0.05092958178940651, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t", "t", 0],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [1.5707963267948966, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["t", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [2.0, 0.0] },
+        { "at": { "n": 2 }, "value": [-1.0, 0.0] },
+        { "at": { "n": 5 }, "value": [0.4, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["t", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.5806213365028146, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["t", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.857267114265134, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["t", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.857267114265134, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-0.6079271018540267, 0.0] },
+        { "at": { "n": 2 }, "value": [-3.5041314893564788e-31, 0.0] },
+        { "at": { "n": 5 }, "value": [-0.024317084074161065, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t", "t", 0, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [0.75, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["t", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [0.954929658551372, 0.0] },
+        { "at": { "n": 2 }, "value": [-0.477464829275686, 0.0] },
+        { "at": { "n": 5 }, "value": [0.1909859317102744, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["t", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.6404201520270943, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["t", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.45857972580705236, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["t", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.45857972580705236, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t^2", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-4.0, 0.0] },
+        { "at": { "n": 2 }, "value": [1.0, 0.0] },
+        { "at": { "n": 5 }, "value": [-0.16, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t^2", "t", 0],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [3.289868133696453, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["t^2", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [3.736706217709261, 0.0] },
+        { "at": { "n": 2 }, "value": [-3.141592653589793, 0.0] },
+        { "at": { "n": 5 }, "value": [1.2362652287201548, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["t^2", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.49446402082177177, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["t^2", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [1.113262412585652, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["t^2", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.49446402082177177, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t^2", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-0.91189065278104, 0.0] },
+        { "at": { "n": 2 }, "value": [0.22797266319526, 0.0] },
+        { "at": { "n": 5 }, "value": [-0.036475626111241596, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t^2", "t", 0, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [0.75, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["t^2", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [0.8518668680294672, 0.0] },
+        { "at": { "n": 2 }, "value": [-0.716197243913529, 0.0] },
+        { "at": { "n": 5 }, "value": [0.2818346766070309, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["t^2", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.3882001103451526, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["t^2", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.1423264870082224, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["t^2", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.3882001103451526, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["1", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-1.1234111862856742e-37, 0.0] },
+        { "at": { "n": 2 }, "value": [-1.154526331388168e-34, 0.0] },
+        { "at": { "n": 5 }, "value": [-3.3208116014041658e-37, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["1", "t", 0],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [1.0, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["1", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [1.2732395447351628, 0.0] },
+        { "at": { "n": 2 }, "value": [3.015497920482898e-38, 0.0] },
+        { "at": { "n": 5 }, "value": [0.25464790894703254, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["1", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [1.0, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["1", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [1.1498955674961722, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["1", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [1.0, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["1", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [2.335018020931455e-31, 0.0] },
+        { "at": { "n": 2 }, "value": [-2.3371579847366533e-31, 0.0] },
+        { "at": { "n": 5 }, "value": [2.335016742106287e-31, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["1", "t", 0, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [1.0, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["1", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [1.2732395447351628, 0.0] },
+        { "at": { "n": 2 }, "value": [8.803894726356109e-37, 0.0] },
+        { "at": { "n": 5 }, "value": [0.25464790894703254, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["1", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [1.0, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["1", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.9297495205931938, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["1", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [1.0, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["exp(t)", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-7.684221124337843, 0.0] },
+        { "at": { "n": 2 }, "value": [2.8190405407881047, 0.0] },
+        { "at": { "n": 5 }, "value": [-0.5910939326413726, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["exp(t)", "t", 0],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [7.047601351970262, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["exp(t)", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [7.684221124337843, 0.0] },
+        { "at": { "n": 2 }, "value": [-5.6380810815762095, 0.0] },
+        { "at": { "n": 5 }, "value": [2.9554696632068627, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["exp(t)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [2.1652242801604737, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["exp(t)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [3.544408265911388, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["exp(t)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [2.8432020732616703, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["exp(t)", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-1.3568980196693587, 0.0] },
+        { "at": { "n": 2 }, "value": [0.2503106470522736, 0.0] },
+        { "at": { "n": 5 }, "value": [-0.06604706993870348, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["exp(t)", "t", 0, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [2.321126046892043, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["exp(t)", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [2.8418805668425304, 0.0] },
+        { "at": { "n": 2 }, "value": [-1.0484987865263071, 0.0] },
+        { "at": { "n": 5 }, "value": [0.691643299035207, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["exp(t)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [1.8808371884855484, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["exp(t)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [1.4185746062634346, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["exp(t)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [1.6341750067129175, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["abs(t-1)", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-0.6879342619429089, 0.0] },
+        { "at": { "n": 2 }, "value": [0.4507735383608561, 0.0] },
+        { "at": { "n": 5 }, "value": [-0.01444679647511118, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["abs(t-1)", "t", 0],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [0.8891062129786873, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["abs(t-1)", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [0.9286058663953448, 0.0] },
+        { "at": { "n": 2 }, "value": [-0.6528185880725151, 0.0] },
+        { "at": { "n": 5 }, "value": [0.44883761227630364, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["abs(t-1)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.4314046233232323, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["abs(t-1)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.540819400985444, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["abs(t-1)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.27284133952509243, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["abs(t-1)", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [0.3039635509270133, 0.0] },
+        { "at": { "n": 2 }, "value": [0.22797266319526, 0.0] },
+        { "at": { "n": 5 }, "value": [0.012158542037080533, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["abs(t-1)", "t", 0, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [0.4166666666666667, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["abs(t-1)", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [0.42844934469673507, 0.0] },
+        { "at": { "n": 2 }, "value": [0.29077502155555457, 0.0] },
+        { "at": { "n": 5 }, "value": [0.2120451442644599, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["abs(t-1)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.34567136898897516, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["abs(t-1)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.3341587190377044, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["abs(t-1)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.4659604968267639, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["heaviside(t-1)", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-0.5356970668023275, 0.0] },
+        { "at": { "n": 2 }, "value": [-0.28943836044009646, 0.0] },
+        { "at": { "n": 5 }, "value": [0.12209403069075905, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["heaviside(t-1)", "t", 0],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [0.6816901138162094, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["heaviside(t-1)", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [0.9805869033390358, 0.0] },
+        { "at": { "n": 2 }, "value": [-0.4507735383608561, 0.0] },
+        { "at": { "n": 5 }, "value": [0.16344094566129422, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["heaviside(t-1)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.16496317066978736, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["heaviside(t-1)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.14798772038118074, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["heaviside(t-1)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.15647544552548404, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["heaviside(t-1)", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-0.5513288954217921, 0.0] },
+        { "at": { "n": 2 }, "value": [0.27566444771089604, 0.0] },
+        { "at": { "n": 5 }, "value": [0.1102657790843584, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["heaviside(t-1)", "t", 0, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [0.3333333333333333, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["heaviside(t-1)", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [0.3183098861837907, 0.0] },
+        { "at": { "n": 2 }, "value": [-0.477464829275686, 0.0] },
+        { "at": { "n": 5 }, "value": [0.06366197723675814, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["heaviside(t-1)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [-0.04809349955500542, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["heaviside(t-1)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [-0.23137411352882106, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["heaviside(t-1)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [-0.13973380654191325, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t*sin(t/2)", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-1.4147106052612919, 0.0] },
+        { "at": { "n": 2 }, "value": [0.1924006423155357, 0.0] },
+        { "at": { "n": 5 }, "value": [-0.02624164759070532, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t*sin(t/2)", "t", 0],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [1.2732395447351628, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["t*sin(t/2)", "t", "n"],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [1.534898182457633, 0.0] },
+        { "at": { "n": 2 }, "value": [-1.1572081454033893, 0.0] },
+        { "at": { "n": 5 }, "value": [0.39884403818085845, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["t*sin(t/2)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.20966798291091907, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["t*sin(t/2)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.43032249320660343, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["t*sin(t/2)", "t", 3],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.20966798291091907, 0.0] }]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t*sin(t/2)", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [-0.42316021673450355, 0.0] },
+        { "at": { "n": 2 }, "value": [0.09637012014454752, 0.0] },
+        { "at": { "n": 5 }, "value": [-0.015032078826703158, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosCoefficient",
+      "args": ["t*sin(t/2)", "t", 0, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": {}, "value": [0.35432562231458264, 0.0] }]
+    },
+    {
+      "fn": "FourierSinCoefficient",
+      "args": ["t*sin(t/2)", "t", "n", { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [
+        { "at": { "n": 1 }, "value": [0.40763687726623443, 0.0] },
+        { "at": { "n": 2 }, "value": [-0.3351720838410985, 0.0] },
+        { "at": { "n": 5 }, "value": [0.12846108934424263, 0.0] }
+      ]
+    },
+    {
+      "fn": "FourierCosSeries",
+      "args": ["t*sin(t/2)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.19112488658982282, 0.0] }]
+    },
+    {
+      "fn": "FourierSinSeries",
+      "args": ["t*sin(t/2)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.07842667047966152, 0.0] }]
+    },
+    {
+      "fn": "FourierTrigSeries",
+      "args": ["t*sin(t/2)", "t", 3, { "period": 3 }],
+      "engine": "mpmath.quad",
+      "samples": [{ "at": { "t": 0.625 }, "value": [0.19112488658982282, 0.0] }]
+    }
+  ]
+}

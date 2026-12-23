@@ -32,6 +32,11 @@ import {
 import { dwt } from '../../typed/signal.js';
 import { idwtPeriodization } from './wavelet-filters.js';
 import { convDirect } from '../correlation/conv.js';
+import {
+  analyticCwt,
+  type AnalyticCwt,
+  type AnalyticCwtOptions,
+} from '../time-scale/analytic-cwt.js';
 
 type TwoVectorTransform<Result> = ((a: number[], b: number[], wavelet?: string) => Result) &
   ((a: VectorMatrix, b: ScientificVector, wavelet?: string) => OutputMatrix) &
@@ -172,20 +177,39 @@ function morletWavelet(points: number, scale: number): number[] {
 }
 
 /**
- * Continuous wavelet transform: convolves `x` with a discretized, normalized
- * wavelet at each requested scale.
+ * Continuous wavelet transform.
+ *
+ * With `scales`, convolves `x` with a discretized, normalized real wavelet at each requested scale.
+ * With an options object, or `x` alone, uses an analytic wavelet as MATLAB `[wt, f, coi] = cwt(x,
+ * wname, fs)` does: a generalized Morse wavelet by default, or the analytic Morlet or bump wavelet. A
+ * sinusoid of amplitude `A` then has coefficients of the magnitude `A` at its frequency.
  *
  * @param x - Input signal
- * @param scales - Wavelet scales to evaluate (each > 0)
- * @param wavelet - 'ricker' (Mexican-hat, default) or 'morlet'
- * @returns `scales.length` x `x.length` matrix, row `i` = CWT at `scales[i]`
+ * @param scales - Wavelet scales to evaluate (each > 0), or {@link AnalyticCwtOptions}
+ * @param wavelet - 'ricker' (Mexican-hat, default) or 'morlet', for given scales
+ * @returns `scales.length` x `x.length` matrix, row `i` = CWT at `scales[i]`; with options, an
+ *   {@link AnalyticCwt}
  */
 export const cwt = /* @__PURE__ */ mathTyped('cwt', {
+  any: (x: ScientificVector) => analyticCwt(x, {}),
   'any, any': cwtValue,
   'any, any, string | undefined': cwtValue,
-}) as TwoVectorTransform<number[][]>;
+}) as ContinuousWaveletTransform;
 
-function cwtValue(x: ScientificVector, scales: ScientificVector, wavelet?: string) {
+/** Call signatures of {@link cwt}. */
+export interface ContinuousWaveletTransform extends TwoVectorTransform<number[][]> {
+  (x: ScientificVector, opts?: AnalyticCwtOptions): AnalyticCwt;
+}
+
+function cwtValue(
+  x: ScientificVector,
+  scales: ScientificVector | AnalyticCwtOptions,
+  wavelet?: string
+) {
+  if (isCwtOptions(scales)) {
+    if (wavelet !== undefined) throw new TypeError('cwt: give the wavelet in the options object');
+    return analyticCwt(x, scales);
+  }
   const samples = vectorCoordinates('cwt', x),
     scaleValues = vectorCoordinates('cwt', scales);
   const rows = cwtArray(samples, scaleValues, wavelet);
@@ -193,16 +217,26 @@ function cwtValue(x: ScientificVector, scales: ScientificVector, wavelet?: strin
   return container ? matrixResult(container, rows, [scaleValues.length, samples.length]) : rows;
 }
 
+/** A plain object is the options; vectors are arrays, typed arrays or matrices. */
+function isCwtOptions(value: unknown): value is AnalyticCwtOptions {
+  return (
+    typeof value === 'object' && value !== null && Object.getPrototypeOf(value) === Object.prototype
+  );
+}
+
 function cwtArray(x: number[], scales: number[], wavelet: string = 'ricker'): number[][] {
   if (wavelet !== 'ricker' && wavelet !== 'morlet') {
     throw new Error(`cwt: unsupported wavelet "${wavelet}"`);
   }
 
-  const n = x.length;
   return scales.map((scale) => {
     if (scale <= 0) throw new Error('cwt: scales must be positive');
-    const points = Math.max(1, Math.min(Math.round(10 * scale), n));
-    const psi = wavelet === 'ricker' ? rickerWavelet(points, scale) : morletWavelet(points, scale);
-    return convDirect(x, psi, 'same');
+    return convDirect(x, sampledWavelet(wavelet, scale, x.length), 'same');
   });
+}
+
+/** The samples of a wavelet that `cwt` convolves with a signal of length `n` at one scale. */
+export function sampledWavelet(wavelet: 'ricker' | 'morlet', scale: number, n: number): number[] {
+  const points = Math.max(1, Math.min(Math.round(10 * scale), n));
+  return wavelet === 'ricker' ? rickerWavelet(points, scale) : morletWavelet(points, scale);
 }

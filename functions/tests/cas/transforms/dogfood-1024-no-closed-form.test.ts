@@ -12,18 +12,18 @@ import {
 import * as functions from '../../../src/index.js';
 
 describe('#1024 laplace and inverseLaplace: a typed error, not a marker', () => {
-  it('laplace(t*sin(t)) throws NoClosedFormError', () => {
-    expect(() => laplace('t*sin(t)', 't', 's')).toThrow(NoClosedFormError);
-    expect(() => laplace('t*sin(t)', 't', 's')).toThrow(/^laplace: no closed form for t\*sin\(t\)/);
+  it('laplace(tan(t)) throws NoClosedFormError', () => {
+    expect(() => laplace('tan(t)', 't', 's')).toThrow(NoClosedFormError);
+    expect(() => laplace('tan(t)', 't', 's')).toThrow(/^laplace: no closed form for tan\(t\)/);
   });
 
-  it('inverseLaplace(1/(s^4+1)) throws NoClosedFormError', () => {
-    expect(() => inverseLaplace('1/(s^4+1)', 's', 't')).toThrow(NoClosedFormError);
-    expect(() => inverseLaplace('1/(s^4+1)', 's', 't')).toThrow(/^inverseLaplace: no closed form/);
+  it('inverseLaplace(sin(s)) throws NoClosedFormError', () => {
+    expect(() => inverseLaplace('sin(s)', 's', 't')).toThrow(NoClosedFormError);
+    expect(() => inverseLaplace('sin(s)', 's', 't')).toThrow(/^inverseLaplace: no closed form/);
   });
 
-  it('inverseLaplace(5) throws: the delta function has no text form', () => {
-    expect(() => inverseLaplace('5', 's', 't')).toThrow(NoClosedFormError);
+  it('inverseLaplace(5) is an impulse', () => {
+    expect(inverseLaplace('5', 's', 't')).toBe('5*dirac(t)');
   });
 
   it('the error is an Error with its own name, exported from the package', () => {

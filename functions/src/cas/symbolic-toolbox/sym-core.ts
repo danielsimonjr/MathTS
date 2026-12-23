@@ -9,8 +9,8 @@
  * @packageDocumentation
  */
 
-import { BigNumber, Fraction, isBigNumber, isFraction } from '@danielsimonjr/mathts-core';
-import { isSymValue, type SymValue } from '../../shared/sym-brand.js';
+import { BigNumber } from '@danielsimonjr/mathts-core';
+import { type SymValue } from '../../shared/sym-brand.js';
 import { evaluate, parse } from '../../support/evaluate.js';
 import { expand, factor, variables } from '../../typed/algebra.js';
 import { fold as wolframFold } from '../../typed/wolfram-lists/functional.js';
@@ -19,7 +19,10 @@ import { assume, getAssumptions, type AssumptionBounds } from '../symbolic-core/
 import { casSimplify } from '../symbolic-core/batch.js';
 import { type AstNode, callName, operatorName, parseTree } from '../symbolic-core/syntax-tree.js';
 import { floatToRat } from '../symbolic-polynomial/exact-mpoly.js';
+import { toExprString, type SymInput } from './expr-string.js';
+export { toExprString, type SymInput };
 import { SymbolicMatrix, symScalarSimplify } from '../symbolic-matrix/symbolic-matrix.js';
+import { displayText } from './sym-display.js';
 
 /** Euler-Mascheroni constant gamma to 105 decimal digits for arbitrary-precision `vpa`. */
 const EULER_GAMMA_105 =
@@ -28,27 +31,6 @@ const EULER_GAMMA_105 =
 /** Catalan's constant G to 105 decimal digits for arbitrary-precision `vpa`. */
 const CATALAN_105 =
   '0.915965594177219015054603514932384110774149374281672134266498119621763019776254769479356512926115106248574';
-
-/** Accepted symbolic input (expression string, `SymExpr`, or number). */
-export type SymInput = string | number | bigint | Fraction | BigNumber | SymValue;
-
-/** Normalize a symbolic input to its expression text. */
-export function toExprString(input: SymInput): string {
-  if (typeof input === 'string') return input.trim();
-  if (typeof input === 'number') {
-    if (!Number.isFinite(input)) return String(input);
-    return Object.is(input, -0) ? '0' : String(input);
-  }
-  if (typeof input === 'bigint') return input.toString();
-  if (isSymValue(input)) return input.expr;
-  if (isFraction(input)) {
-    return input.denominator === 1n
-      ? input.numerator.toString()
-      : `${input.numerator.toString()}/${input.denominator.toString()}`;
-  }
-  if (isBigNumber(input)) return input.toString();
-  throw new TypeError(`Expected symbolic expression, number, or SymExpr`);
-}
 
 function wrapExpr(s: string): string {
   const t = s.trim();
@@ -88,9 +70,9 @@ export class SymExpr implements SymValue {
     return variables(this.expr);
   }
 
-  /** Return the expression string. */
+  /** Return the expression string, in the form that the display preferences of `sympref` ask for. */
   toString(): string {
-    return this.expr;
+    return displayText(this.expr);
   }
 
   /** Return numeric value when constant, else the expression string. */
@@ -160,11 +142,11 @@ export class SymExpr implements SymValue {
 
   /** Substitute variable values or symbolic expressions into this expression. */
   subs(replacements: Record<string, SymInput>): SymExpr {
-    let out = this.expr;
-    for (const [k, val] of Object.entries(replacements)) {
-      const rep = wrapExpr(toExprString(val));
-      out = out.replace(new RegExp(`\\b${k}\\b`, 'g'), rep);
-    }
+    // One pass over the names, so a new name is not replaced again: f(y, x) exchanges x and y.
+    const values = new Map(
+      Object.entries(replacements).map(([k, val]) => [k, wrapExpr(toExprString(val))])
+    );
+    const out = this.expr.replace(/(?<![\w.])[A-Za-z_]\w*/g, (name) => values.get(name) ?? name);
     return new SymExpr(symScalarSimplify(out));
   }
 

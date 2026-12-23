@@ -19,6 +19,11 @@ export function isNumericSequence(v: unknown): boolean {
   return Array.isArray(v) || v instanceof Float64Array;
 }
 
+/** Check whether an unknown value is an array of arrays (judged by its first entry). */
+export function isNestedSequence(v: unknown): boolean {
+  return Array.isArray(v) && isNumericSequence(v[0]);
+}
+
 /**
  * Coerce a 1-D vector input (array, typed array, or 1-D/row/column Matrix) to a plain `number[]`.
  *

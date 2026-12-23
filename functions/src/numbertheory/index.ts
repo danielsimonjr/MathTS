@@ -77,3 +77,5 @@ export {
   MultipleHarmonicNumber,
   Fibonorial,
 } from './harmonic-numbers.js';
+// Wolfram argument order and pair form (#1712)
+export { factorInteger, DivisorSigma } from './factor-integer.js';

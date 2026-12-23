@@ -8,6 +8,7 @@ export {
   median_abs_deviation,
   trimmean,
   type WolframQuantileParams,
+  type HyndmanFanType,
   type QuantileOptions,
   type PrctileOptions,
   type QuartilesOptions,

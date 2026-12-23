@@ -26,6 +26,7 @@ import {
   type TypedFunction,
 } from '@danielsimonjr/mathts-core';
 import { exactReductions, liveConfig } from './dependencies.js';
+import { withAxisOptions, type AxisReductionCall } from './axis-options.js';
 
 // =============================================================================
 // Comparison Operations
@@ -380,9 +381,21 @@ export interface ExtremumCall extends Omit<TypedFunction, never> {
 /**
  * Minimum of values. The Float64Array signature is synchronous.
  */
-export const min = mathTyped('min', extremumSignatures('min')) as ExtremumCall;
+export const min = mathTyped(
+  'min',
+  withAxisOptions('min', extremumSignatures('min'), {
+    reduce: (leaves) => min(leaves),
+    initial: true,
+  })
+) as ExtremumCall & AxisReductionCall;
 
 /**
  * Maximum of values. The Float64Array signature is synchronous.
  */
-export const max = mathTyped('max', extremumSignatures('max')) as ExtremumCall;
+export const max = mathTyped(
+  'max',
+  withAxisOptions('max', extremumSignatures('max'), {
+    reduce: (leaves) => max(leaves),
+    initial: true,
+  })
+) as ExtremumCall & AxisReductionCall;

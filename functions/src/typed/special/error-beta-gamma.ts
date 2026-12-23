@@ -7,6 +7,7 @@ export {
   beta,
   gammainc,
   gammaincp,
+  gammaincc,
   gammaUpper,
   igamma,
   betainc,

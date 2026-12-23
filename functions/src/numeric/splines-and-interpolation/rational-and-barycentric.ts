@@ -337,8 +337,10 @@ function cAbs(a: ComplexRoot): number {
 /**
  * Find all complex roots of a real polynomial `coeffsDesc` (descending powers) using
  * the Aberth-Ehrlich iteration.
+ *
+ * @internal
  */
-function complexPolyRootsDesc(coeffsDesc: readonly number[]): ComplexRoot[] {
+export function complexPolyRootsDesc(coeffsDesc: readonly number[]): ComplexRoot[] {
   // Trim leading near-zero coefficients
   let lead = 0;
   const maxAbs = coeffsDesc.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
@@ -417,8 +419,13 @@ function complexPolyRootsDesc(coeffsDesc: readonly number[]): ComplexRoot[] {
 /**
  * Expand `sum_{j=0}^{m-1} a_j * prod_{k != j} (u - u_k)` into descending polynomial coefficients
  * on shifted/scaled coordinates `u` for numerical stability.
+ *
+ * @internal
  */
-function barycentricPolyDesc(uNodes: readonly number[], coeffs: readonly number[]): number[] {
+export function barycentricPolyDesc(
+  uNodes: readonly number[],
+  coeffs: readonly number[]
+): number[] {
   const m = uNodes.length;
   if (m === 0) return [0];
   // First build full nodal polynomial P(u) = prod_{k=0}^{m-1} (u - u_k) in descending powers

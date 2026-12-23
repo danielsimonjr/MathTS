@@ -1,3 +1,6 @@
+import type { PredictorInput } from '../../numeric/regression-fits/fit-kernel.js';
+import { LoessModel, type LoessOptions } from '../../numeric/regression-fits/local-regression.js';
+import type { SplineVectorInput } from '../../numeric/splines-and-interpolation/helpers.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   nativeMatrixRows,
@@ -354,13 +357,38 @@ export function bspline(
  * with two samples `loess` is linear interpolation. When the selected samples share one
  * `x`, the result is their mean.
  *
+ * With an options object instead of `x`, `loess` returns a {@link LoessModel} (Mathcad
+ * `loess(vx, vy, span)`): local quadratic or linear regression for one or more variables.
+ *
  * @param xs - x-coordinates
  * @param ys - y-values
- * @param x - Point to evaluate
+ * @param x - Point or points to evaluate, or the options `{ span, degree }`
  * @param bandwidth - Fraction of data to use (default 0.3); values above 1 use every sample
- * @returns Smoothed value at x
+ * @returns Smoothed value at x, one value per point, or a model with `evaluate`
+ *
+ * @example
+ * const model = loess(vx, vy, { span: 0.75 });
+ * model.evaluate([1.5, 2.5]);
  */
-export function loess(xs: number[], ys: number[], x: f64, bandwidth: f64 = 0.3): f64 {
+export function loess(xs: number[], ys: number[], x: f64, bandwidth?: f64): f64;
+export function loess(xs: number[], ys: number[], x: readonly f64[], bandwidth?: f64): f64[];
+export function loess(xs: PredictorInput, ys: SplineVectorInput, x: LoessOptions): LoessModel;
+export function loess(
+  xs: PredictorInput,
+  ys: SplineVectorInput,
+  x: f64 | readonly f64[] | LoessOptions,
+  bandwidth: f64 = 0.3
+): f64 | f64[] | LoessModel {
+  if (typeof x === 'object' && x !== null && !Array.isArray(x)) {
+    return new LoessModel(xs, ys, x as LoessOptions);
+  }
+  if (Array.isArray(x)) {
+    return x.map((v: f64) => loessAt(xs as number[], ys as number[], v, bandwidth));
+  }
+  return loessAt(xs as number[], ys as number[], x as f64, bandwidth);
+}
+
+function loessAt(xs: number[], ys: number[], x: f64, bandwidth: f64): f64 {
   const n = xs.length;
   const k = Math.min(n, Math.max(2, Math.ceil(bandwidth * n) || 2));
 

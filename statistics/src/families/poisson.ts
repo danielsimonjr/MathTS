@@ -129,6 +129,7 @@ export function poissonDist(lambda: f64): Distribution {
       return new Complex(mag * Math.cos(im), mag * Math.sin(im));
     },
     mgf: (t: f64) => (Number.isNaN(t) ? NaN : Math.exp(lambda * Math.expm1(t))),
+    cgf: (t: f64) => lambda * Math.expm1(t),
     fmgf: (t: f64) => (Number.isNaN(t) ? NaN : Math.exp(lambda * (t - 1))),
     cumulant: (n: number) => {
       if (!Number.isInteger(n) || n < 1) {

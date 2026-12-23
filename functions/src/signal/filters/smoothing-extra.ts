@@ -941,7 +941,8 @@ export type ResamplePadType =
   | 'antisymmetric'
   | 'antireflect';
 
-const RESAMPLE_PAD_TYPES: readonly ResamplePadType[] = [
+/** All values of {@link ResamplePadType}. */
+export const resamplePadTypes: readonly ResamplePadType[] = [
   'constant',
   'line',
   'mean',
@@ -965,6 +966,14 @@ export interface ResamplePolyOptions {
   padtype?: ResamplePadType;
   /** Constant pad value when `padtype === 'constant'` (default `0`). */
   cval?: number;
+  /**
+   * Number of neighbours of MATLAB `resample(x, p, q, n)` (default 10): the filter has
+   * `2 n max(p, q) + 1` taps and uses `2 n` input samples around each output sample when it
+   * upsamples. `0` takes the nearest input sample. Not with a `window`.
+   */
+  n?: number;
+  /** Shape of the Kaiser window, MATLAB `resample(x, p, q, n, beta)` (default 5). Not with a `window`. */
+  beta?: number;
 }
 
 function gcdInt(a: number, b: number): number {
@@ -995,7 +1004,8 @@ function designResampleFir(numtaps: number, cutoff: number, winSpec: WindowSpec)
   return h;
 }
 
-function extendSample(
+/** Sample `idx` of `x`, extended beyond both ends by the rule `padtype`. */
+export function extendSample(
   x: readonly number[],
   idx: number,
   padtype: ResamplePadType,
@@ -1066,7 +1076,7 @@ function extendSample(
  * @param x - Input 1-D real signal
  * @param up - Upsampling factor (positive integer)
  * @param down - Downsampling factor (positive integer)
- * @param opts - Optional `{ window?, padtype?, cval? }`
+ * @param opts - Optional `{ window?, padtype?, cval?, n?, beta? }`
  * @returns Resampled signal of length `ceil(x.length * (up / gcd) / (down / gcd))`
  */
 export function resamplePoly(
@@ -1083,13 +1093,26 @@ export function resamplePoly(
     throw new RangeError(`resamplePoly: down must be a positive integer, got ${String(down)}`);
   }
   const padtype: ResamplePadType = opts?.padtype ?? 'constant';
-  if (!RESAMPLE_PAD_TYPES.includes(padtype)) {
+  if (!resamplePadTypes.includes(padtype)) {
     throw new RangeError(
-      `resamplePoly: padtype must be one of ${RESAMPLE_PAD_TYPES.join(', ')} (got ${String(padtype)})`
+      `resamplePoly: padtype must be one of ${resamplePadTypes.join(', ')} (got ${String(padtype)})`
     );
   }
   const cval = opts?.cval ?? 0;
   assertFinite('resamplePoly', 'cval', cval);
+
+  const neighbours = opts?.n ?? 10;
+  const beta = opts?.beta ?? 5;
+  if (opts?.window !== undefined && (opts.n !== undefined || opts.beta !== undefined)) {
+    throw new RangeError('resamplePoly: give a window, or n and beta');
+  }
+  if (typeof neighbours !== 'number' || !Number.isInteger(neighbours) || neighbours < 0) {
+    throw new RangeError(
+      `resamplePoly: n must be a non-negative integer, got ${String(neighbours)}`
+    );
+  }
+  assertFinite('resamplePoly', 'beta', beta);
+  if (beta < 0) throw new RangeError(`resamplePoly: beta must not be negative, got ${beta}`);
 
   const nIn = xx.length;
   if (nIn === 0) return [];
@@ -1102,6 +1125,13 @@ export function resamplePoly(
   const nOut = Math.ceil((nIn * p) / q);
   assertAllocSize('resamplePoly', [nOut]);
   assertLoopOrder('resamplePoly', 'nOut', nOut, 1_000_000);
+
+  if (neighbours === 0) {
+    // A sample halfway between two others takes the later one, as MATLAB does.
+    return Array.from({ length: nOut }, (_, k) =>
+      extendSample(xx, Math.floor((2 * k * q + p) / (2 * p)), padtype, cval)
+    );
+  }
 
   // Build or accept FIR prototype h.
   let hRaw: number[];
@@ -1117,8 +1147,9 @@ export function resamplePoly(
   } else {
     const maxRate = Math.max(p, q);
     const fc = 1 / maxRate;
-    halfLen = 10 * maxRate;
-    const spec: WindowSpec = (winOpt as WindowSpec | undefined) ?? ['kaiser', 5.0];
+    halfLen = neighbours * maxRate;
+    assertLoopOrder('resamplePoly', 'filter length', 2 * halfLen + 1, 50_000_000);
+    const spec: WindowSpec = (winOpt as WindowSpec | undefined) ?? ['kaiser', beta];
     hRaw = designResampleFir(2 * halfLen + 1, fc, spec);
   }
   for (let i = 0; i < hRaw.length; i++) hRaw[i] *= p;

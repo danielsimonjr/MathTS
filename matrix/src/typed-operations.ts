@@ -8,6 +8,13 @@
  */
 
 import { rectangularArraySize } from './operations/array-shape.js';
+import {
+  diagonalArguments,
+  matrixDiagonal,
+  stackDiagonal,
+  type DiagonalMatrixInput,
+  type DiagonalOptions,
+} from './operations/batched-page/array-products.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import type { TypedFunction } from '@danielsimonjr/mathts-core';
 import type { SignatureFunction } from '@danielsimonjr/mathts-core';
@@ -307,11 +314,34 @@ export const column: TypedFunction = mathTyped('column', {
 } as Signatures);
 
 /**
- * Get diagonal from matrix
+ * Get the diagonal of a matrix, or of each matrix in a stack (NumPy `linalg.diagonal`).
+ *
+ * - `diagonal(A, offset)`: `offset` is 0 for the main diagonal, positive above it.
+ * - `diagonal(A, offset, axis1, axis2)`: `A` is a nested array or matrix of any rank, and the two
+ *   axes hold the rows and the columns. The defaults are the last two axes. The diagonal is the last
+ *   axis of the result.
+ * - `diagonal(A, { offset, axis1, axis2 })`: the same, by name. `numpy.diagonal` has the defaults
+ *   `axis1 = 0` and `axis2 = 1`, which differ for an array of rank 3 or more.
+ *
+ * An array gives an array. A matrix, dense or sparse, gives a matrix of its class.
  */
 export const diagonal: TypedFunction = mathTyped('diagonal', {
-  DenseMatrix: (a: DenseMatrix) => a.diagonal(),
-  'DenseMatrix, number': (a: DenseMatrix, k: number) => a.diagonal(k),
+  Array: (a: unknown[]) => stackDiagonal(a),
+  'Array, number': (a: unknown[], k: number) => stackDiagonal(a, k),
+  'Array, number, number, number': (a: unknown[], k: number, axis1: number, axis2: number) =>
+    stackDiagonal(a, k, axis1, axis2),
+  'Array, Object': (a: unknown[], options: DiagonalOptions) =>
+    stackDiagonal(a, ...diagonalArguments(options)),
+  Matrix: (a: DiagonalMatrixInput) => matrixDiagonal(a),
+  'Matrix, number': (a: DiagonalMatrixInput, k: number) => matrixDiagonal(a, k),
+  'Matrix, number, number, number': (
+    a: DiagonalMatrixInput,
+    k: number,
+    axis1: number,
+    axis2: number
+  ) => matrixDiagonal(a, k, axis1, axis2),
+  'Matrix, Object': (a: DiagonalMatrixInput, options: DiagonalOptions) =>
+    matrixDiagonal(a, ...diagonalArguments(options)),
 } as Signatures);
 
 // =============================================================================

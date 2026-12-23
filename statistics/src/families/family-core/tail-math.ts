@@ -1,4 +1,10 @@
-import { _lgamma, betaincClosedScalar, erfcScalar } from '@danielsimonjr/mathts-core/special';
+import {
+  _lgamma,
+  betaincClosedScalar,
+  erfcScalar,
+  logBetaTail,
+  logGammaTailLargeShape,
+} from '@danielsimonjr/mathts-core/special';
 import { erfcxReal as erfcx } from '../../probability-laws/erfcx-real.js';
 import { type ContinuousTails, _normalQuantileStd, invertContinuousQuantile } from '../scalars.js';
 import { type f64 } from '../types.js';
@@ -188,6 +194,7 @@ export function logGammaincScalar(a: f64, x: f64): f64 {
   if (Number.isNaN(a) || Number.isNaN(x) || a <= 0 || x < 0) return NaN;
   if (x === 0) return -Infinity;
   if (x === Infinity) return 0;
+  if (a >= 100) return logGammaTailLargeShape(a, x, false);
   if (x < a + 1) {
     let sum = 1 / a;
     let term = 1 / a;
@@ -209,6 +216,7 @@ export function logGammaincpScalar(a: f64, x: f64): f64 {
   if (Number.isNaN(a) || Number.isNaN(x) || a <= 0 || x < 0) return NaN;
   if (x === 0) return 0;
   if (x === Infinity) return -Infinity;
+  if (a >= 100) return logGammaTailLargeShape(a, x, true);
   if (x < a + 1) {
     return log1mexp(-logGammaincScalar(a, x));
   }
@@ -252,18 +260,19 @@ function incompleteBetaCfFactor(a: f64, b: f64, x: f64): f64 {
 
 /**
  * Logarithm of the regularized incomplete beta `ln I_x(a, b)`, without tail underflow.
- * Argument order matches `betaincClosedScalar(x, a, b)`.
+ * Argument order matches `betaincClosedScalar(x, a, b, xc)`, with `xc = 1 - x`.
  */
-export function logBetaincScalar(x: f64, a: f64, b: f64): f64 {
+export function logBetaincScalar(x: f64, a: f64, b: f64, xc: f64 = 1 - x): f64 {
   if (Number.isNaN(x) || Number.isNaN(a) || Number.isNaN(b) || a <= 0 || b <= 0) return NaN;
+  if (a + b >= 100 && x > 0 && xc > 0) return logBetaTail(a, b, x, xc);
   if (x <= 0) return -Infinity;
-  if (x >= 1) return 0;
+  if (xc <= 0) return 0;
   if (x <= (a + 1) / (a + b + 2)) {
     const lnBeta = _lgamma(a) + _lgamma(b) - _lgamma(a + b);
     const f = incompleteBetaCfFactor(a, b, x);
     return a * Math.log(x) + b * Math.log1p(-x) - lnBeta - Math.log(a) + Math.log(f);
   }
-  return Math.log1p(-betaincClosedScalar(1 - x, b, a));
+  return Math.log1p(-betaincClosedScalar(xc, b, a, x));
 }
 
 /** Midpoint of `[lo, hi]` using geometric splitting when both ends share a sign and span > 4x. */

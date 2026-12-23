@@ -18,7 +18,7 @@ import {
   exactDivide as exactDivideIntPoly,
   mul as mulIntPoly,
   polyGcdZ,
-  trim as trimIntPoly,
+  trimIntPoly,
   type IntPoly,
 } from '../factorization/integer-poly.js';
 import { factorUnivariateZ } from '../factorization/zassenhaus.js';

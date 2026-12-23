@@ -149,7 +149,7 @@ describe('special — scalar branches the base suites miss', () => {
     expect(expIntegralEi(0) as number).toBe(-Infinity);
     // li(x) = Ei(ln x); li(2) ~ 1.0451637801174927
     expect(logIntegral(2) as number).toBeCloseTo(1.0451637801174927, 5);
-    expect(Number.isNaN(logIntegral(1) as number)).toBe(true);
+    expect(logIntegral(1)).toBe(-Infinity);
     expect(Number.isNaN(cosIntegral(-1) as number)).toBe(true);
   });
 

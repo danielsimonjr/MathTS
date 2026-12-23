@@ -4,7 +4,7 @@
  *
  * @packageDocumentation
  */
-import { fitNelderMead } from '../distribution-functions/fit-extended.js';
+import { fitNelderMead } from '../distribution-functions/fit-nelder-mead.js';
 
 /** Coordinate in which a parameter is free: itself, its logarithm or its logit. */
 export type FitScale = 'real' | 'log' | 'logit';

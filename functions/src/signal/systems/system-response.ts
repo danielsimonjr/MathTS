@@ -19,6 +19,7 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { binaryVectorTransform } from '../../shared/vector-transform.js';
+import { checkOptions, positiveNumber } from '../spectral/spectral-options.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { complexDivideParts } from '@danielsimonjr/mathts-core/internal';
 
@@ -337,23 +338,58 @@ function checkW0Q(w0: number, Q: number, name: string): void {
   if (!(Q > 0)) throw new RangeError(`${name}: Q must be > 0`);
 }
 
-/** scipy's band-edge parameter: bandwidth w0 pi / Q rad, edge gain 1/sqrt(2). */
-function notchPeakGain(w0: number, Q: number): number {
-  const bw = (w0 / Q) * Math.PI;
-  const gb = Math.SQRT1_2;
-  const beta = (Math.sqrt(1 - gb * gb) / gb) * Math.tan(bw / 2);
-  return 1 / (1 + beta);
+/** Options of {@link iirNotch} and {@link iirPeak}. */
+export interface NotchPeakWidthOptions {
+  /**
+   * `true` when the second argument is the bandwidth in units of the Nyquist frequency, as in MATLAB
+   * `iirnotch(w0, bw)` and `iirpeak(w0, bw)`, and not the quality factor `w0 / bw` (default `false`).
+   */
+  bandwidth?: boolean;
+  /** Attenuation in dB at which the bandwidth is measured (default `10 log10(2)`, the -3 dB width). */
+  ab?: number;
+}
+
+/** scipy's band-edge parameter: bandwidth `w0 pi / Q` rad at the level `gb` (`1/sqrt(2)`). */
+function notchPeakGain(
+  fn: string,
+  w0: number,
+  width: number,
+  opts: NotchPeakWidthOptions,
+  peak: boolean
+): number {
+  const o = checkOptions(fn, opts, ['bandwidth', 'ab']);
+  if (o.bandwidth !== undefined && typeof o.bandwidth !== 'boolean') {
+    throw new TypeError(`${fn}: bandwidth must be a boolean`);
+  }
+  let gb = Math.SQRT1_2;
+  let ratio = Math.sqrt(1 - gb * gb) / gb;
+  if (o.ab !== undefined) {
+    gb = 10 ** (-positiveNumber(fn, 'ab', o.ab) / 20);
+    ratio = Math.sqrt((1 - gb) * (1 + gb)) / gb;
+    // For a peak the band is where the gain is above gb, for a notch where it is below.
+    if (peak) ratio = 1 / ratio;
+  }
+  const bw = (o.bandwidth === true ? width : w0 / width) * Math.PI;
+  if (o.bandwidth === true && !(width < 1)) {
+    throw new RangeError(`${fn}: the bandwidth must be in (0, 1) (got ${width})`);
+  }
+  return 1 / (1 + ratio * Math.tan(bw / 2));
 }
 
 /**
  * Second-order IIR notch at normalised frequency w0 (x pi rad/sample), quality
  * factor Q = w0 / bandwidth (scipy.signal.iirnotch convention: -3 dB bandwidth
- * w0 pi / Q). Zero at w0, unity gain at DC.
+ * w0 pi / Q). Zero at w0, unity gain at DC. With `{ bandwidth: true }` the second argument is the
+ * bandwidth, as in MATLAB `iirnotch(w0, bw, ab)`.
  */
-export function iirNotch(w0: number, Q: number): BiquadCoefficients {
+export function iirNotch(
+  w0: number,
+  Q: number,
+  opts: NotchPeakWidthOptions = {}
+): BiquadCoefficients {
   checkW0Q(w0, Q, 'iirNotch');
   const c = Math.cos(Math.PI * w0);
-  const gain = notchPeakGain(w0, Q);
+  const gain = notchPeakGain('iirNotch', w0, Q, opts, false);
   return {
     b: [gain, -2 * gain * c, gain],
     a: [1, -2 * gain * c, 2 * gain - 1],
@@ -364,10 +400,14 @@ export function iirNotch(w0: number, Q: number): BiquadCoefficients {
  * Second-order IIR peak (band-pass) at w0 (x pi rad/sample), unity gain at w0 and
  * zero gain at DC and Nyquist (scipy.signal.iirpeak convention, Q = w0 / bandwidth).
  */
-export function iirPeak(w0: number, Q: number): BiquadCoefficients {
+export function iirPeak(
+  w0: number,
+  Q: number,
+  opts: NotchPeakWidthOptions = {}
+): BiquadCoefficients {
   checkW0Q(w0, Q, 'iirPeak');
   const c = Math.cos(Math.PI * w0);
-  const gain = notchPeakGain(w0, Q);
+  const gain = notchPeakGain('iirPeak', w0, Q, opts, true);
   return {
     b: [1 - gain, 0, -(1 - gain)],
     a: [1, -2 * gain * c, 2 * gain - 1],

@@ -1,7 +1,8 @@
 import { _lgamma } from '@danielsimonjr/mathts-core/special';
 import { normalLogCdfStd } from '../family-core/tail-math.js';
 import { type f64 } from '../types.js';
-import { devianceHalf, logBetaKernel, logPoissonMass, stirlingError } from './saddle-point.js';
+import { stirlingError } from '@danielsimonjr/mathts-core/special';
+import { devianceHalf, logBetaKernel, logPoissonMass } from './saddle-point.js';
 import { logUnimodalIntegral } from './unimodal-integral.js';
 
 /** Largest index of a series term: above it `j + 1` is not exact. */

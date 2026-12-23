@@ -82,8 +82,13 @@ describe('#1024 symbolicIntegral: powers of sin and cos, polynomial times log', 
   });
 
   it('keeps the marker for a form outside the supported subset', () => {
-    expect(symbolicIntegral('sin(x^2)', 'x')).toBe('integral(sin(x^2), x)');
-    expect(symbolicIntegral('log(x)^2', 'x')).toMatch(MARKER);
+    expect(symbolicIntegral('sin(sin(x))', 'x')).toBe('integral(sin(sin(x)), x)');
+    expect(symbolicIntegral('x^x', 'x')).toMatch(MARKER);
+  });
+
+  it('integrates the two forms that kept the marker before #1619', () => {
+    expectAntiderivative(symbolicIntegral('sin(x^2)', 'x'), (x) => Math.sin(x * x));
+    expectAntiderivative(symbolicIntegral('log(x)^2', 'x'), (x) => Math.log(x) ** 2);
   });
 });
 
@@ -111,8 +116,8 @@ describe('#1024 laplace: linearity, shift theorem, t^n*exp', () => {
     expect(laplace('exp(-t)', 't', 's')).toBe('1/(s + 1)');
   });
 
-  it('throws NoClosedFormError for t*sin(t) (outside the supported forms)', () => {
-    expect(() => laplace('t*sin(t)', 't', 's')).toThrow(NoClosedFormError);
+  it('throws NoClosedFormError for tan(t) (outside the supported forms)', () => {
+    expect(() => laplace('tan(t)', 't', 's')).toThrow(NoClosedFormError);
   });
 });
 
@@ -175,25 +180,31 @@ describe('#1024 inverseLaplace: rational functions', () => {
     expect(inverseLaplace('1/(s + 1)', 's', 't')).toBe('exp(-1*t)');
   });
 
-  it('throws NoClosedFormError when the degree of the numerator is not below the denominator', () => {
-    expect(() => inverseLaplace('5', 's', 't')).toThrow(NoClosedFormError);
-    expect(() => inverseLaplace('s^2/(s+1)', 's', 't')).toThrow(NoClosedFormError);
+  it('gives impulses when the degree of the numerator is not below the denominator', () => {
+    expect(inverseLaplace('5', 's', 't')).toBe('5*dirac(t)');
+    // s^2/(s+1) = s - 1 + 1/(s+1)
+    expect(inverseLaplace('s^2/(s+1)', 's', 't')).toBe('dirac(1, t) - dirac(t) + exp(-t)');
   });
 });
 
 describe('#1024 log with a base is not the natural log', () => {
-  // SymPy: integrate(x*log(x, 2), x) = x^2*log(x)/(2*log(2)) - x^2/(4*log(2)). No rule here
-  // carries the factor 1/log(base), so each form keeps the marker.
-  it('x*log(x, 2) keeps the marker (it gave the natural-log antiderivative)', () => {
-    expect(symbolicIntegral('x*log(x, 2)', 'x')).toBe('integral(x*log(x, 2), x)');
+  // SymPy: integrate(x*log(x, 2), x) = x^2*log(x)/(2*log(2)) - x^2/(4*log(2)). The rules carry the
+  // factor 1/log(base) since #1619; before, these forms kept the marker.
+  it('x*log(x, 2) has the factor 1/log(2) (it gave the natural-log antiderivative)', () => {
+    const F = symbolicIntegral('x*log(x, 2)', 'x');
+    expectAntiderivative(F, (x) => x * Math.log2(x));
+    const reference = (x: number) =>
+      (x ** 2 * Math.log(x)) / (2 * Math.LN2) - x ** 2 / (4 * Math.LN2);
+    const shift = value(F, { x: 1 }) - reference(1);
+    expectSameFunction(F, 'x', (x) => reference(x) + shift, [0.3, 2.1, 5]);
   });
 
-  it('x^2*log(2*x + 1, 10) keeps the marker', () => {
-    expect(symbolicIntegral('x^2*log(2*x + 1, 10)', 'x')).toMatch(MARKER);
-  });
-
-  it('log(x, 10) keeps the marker (it gave x*log(x) - x)', () => {
-    expect(symbolicIntegral('log(x, 10)', 'x')).toMatch(MARKER);
+  it('x^2*log(2*x + 1, 10) and log(x, 10) (it gave x*log(x) - x)', () => {
+    expectAntiderivative(
+      symbolicIntegral('x^2*log(2*x + 1, 10)', 'x'),
+      (x) => x ** 2 * Math.log10(2 * x + 1)
+    );
+    expectAntiderivative(symbolicIntegral('log(x, 10)', 'x'), Math.log10);
   });
 
   it('the one-argument forms still integrate', () => {

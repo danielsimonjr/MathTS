@@ -64,6 +64,7 @@ export {
   type ArrayDomainSpec,
   type ArraySymbolExpr,
   type ArrayZeroExpr,
+  type ArrayDeltaExpr,
   type ArrayLiteralExpr,
   type ArrayScaleExpr,
   type ArrayAddExpr,
@@ -71,3 +72,16 @@ export {
   type ArrayTransposeExpr,
   type SymbolicArrayExpr,
 } from './array-symbolic.js';
+
+export {
+  matvec,
+  multiDot,
+  pagelsqminnorm,
+  pagepinv,
+  tensorinv,
+  tensorsolve,
+  vecdot,
+  vecmat,
+  type PageToleranceOptions,
+} from './array-products.js';
+export { matrixTranspose, type StackInput } from './stack-transpose.js';

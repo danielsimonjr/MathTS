@@ -10,6 +10,7 @@ import {
   hasTopLevelComma,
   isParenthesised,
 } from '../expression-adapters/call-rewrite.js';
+import { namedRewriteTargets, rewriteNamedFunctions } from './rewrite-named-functions.js';
 import { expToTrig } from './trig-identities.js';
 
 /** Supported target forms for {@link rewrite}. */
@@ -29,9 +30,17 @@ export type RewriteTarget =
   | 'sinhcosh'
   | 'asin'
   | 'acos'
-  | 'atan';
+  | 'atan'
+  | 'asinh'
+  | 'atanh'
+  | 'gamma'
+  | 'factorial'
+  | 'sign'
+  | 'abs'
+  | 'heaviside'
+  | 'erf';
 
-const VALID_TARGETS = new Set<string>([
+const VALID_TARGETS = /* @__PURE__ */ new Set<string>([
   'exp',
   'sincos',
   'sin',
@@ -48,6 +57,7 @@ const VALID_TARGETS = new Set<string>([
   'asin',
   'acos',
   'atan',
+  ...namedRewriteTargets,
 ]);
 
 function group(arg: string): string {
@@ -223,7 +233,9 @@ const ATAN_RULES: Readonly<Record<string, (w: string) => string>> = Object.freez
  *
  * Supported targets: `'exp'`, `'sincos'`, `'sin'`, `'cos'`, `'tan'`, `'cot'`,
  * `'log'`/`'ln'`, `'sqrt'`, `'sinh'`, `'cosh'`, `'tanh'`, `'sinhcosh'`,
- * `'asin'`, `'acos'`, `'atan'`.
+ * `'asin'`, `'acos'`, `'atan'`, `'asinh'`, `'atanh'`, `'gamma'` and `'factorial'` (factorials,
+ * binomial coefficients and beta functions), `'sign'`, `'abs'` and `'heaviside'` (absolute values,
+ * signs, steps, and `max` and `min` of two arguments), and `'erf'`.
  *
  * @param expr - Input symbolic expression string
  * @param target - Target function family name
@@ -244,6 +256,7 @@ export function rewrite(expr: string, target: RewriteTarget | string): string {
       `rewrite: unsupported target "${target}". Choices are: ${[...VALID_TARGETS].join(', ')}`
     );
   }
+  if (namedRewriteTargets.includes(key)) return rewriteNamedFunctions(expr, key);
   switch (key) {
     case 'exp':
       return applyUnaryRewriteMap(expr, EXP_RULES);

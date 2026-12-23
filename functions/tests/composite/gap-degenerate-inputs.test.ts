@@ -17,6 +17,7 @@ import {
   studentizedRangeCDF,
   studentizedRangeQuantile,
   companion,
+  evaluate,
   slerp,
   quaternionNormalize,
   acf,
@@ -286,10 +287,13 @@ describe('signal-filter-extra — degenerate input guards', () => {
 });
 
 describe('cas-integration — honors the integral(...) marker contract', () => {
-  it('symbolicIntegral returns a marker (not throw) for symbolic constant coefficients', () => {
-    // 'a' and 'n' are free parameters — out of scope, so return the unevaluated marker
-    // instead of leaking the evaluator's "Undefined symbol" error.
-    expect(symbolicIntegral('a/x')).toBe('integral(a/x, x)');
-    expect(symbolicIntegral('x^n')).toBe('integral(x^n, x)');
+  it('symbolicIntegral accepts free parameters and returns a marker (not throw) otherwise', () => {
+    // 'a' and 'n' are free parameters: closed forms since #1619, never the evaluator's
+    // "Undefined symbol" error.
+    const diff = (F: string, p: Record<string, number>) =>
+      (evaluate(F, { x: 2, ...p }) as number) - (evaluate(F, { x: 1, ...p }) as number);
+    expect(diff(symbolicIntegral('a/x'), { a: 3 })).toBeCloseTo(3 * Math.LN2, 12);
+    expect(diff(symbolicIntegral('x^n'), { n: 2.5 })).toBeCloseTo((2 ** 3.5 - 1) / 3.5, 12);
+    expect(symbolicIntegral('x^(a*x)')).toBe('integral(x^(a*x), x)');
   });
 });

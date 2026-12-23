@@ -21,101 +21,25 @@ import { tDist } from '../families/student-t.js';
 import { uniformDist } from '../families/uniform.js';
 import { triangularDist } from '../families/triangular.js';
 import { CensoredData } from '../survival-analysis/censored-data.js';
+import {
+  FAMILY_LIKELIHOODS,
+  type LikelihoodForm,
+} from '../likelihood-estimation/family-likelihoods.js';
+import { fitNelderMead } from './fit-nelder-mead.js';
+import { evaluateObjective, solveLikelihood } from '../likelihood-estimation/newton-likelihood.js';
+import { constantJet } from '../likelihood-estimation/parameter-jets.js';
+import {
+  extremeValueStart,
+  generalizedExtremeValueStart,
+  generalizedParetoStart,
+  type FitData,
+} from '../likelihood-estimation/start-values.js';
 import { log1mexp } from '../families/family-core/tail-math.js';
 
 /** Result of fitting a distribution: fitted parameter map plus achieved log-likelihood. */
 export interface ExtendedFitResult {
   params: Record<string, number>;
   logLikelihood: number;
-}
-
-/**
- * Nelder-Mead simplex minimization in unconstrained `R^d` for multi-parameter MLEs.
- */
-export function fitNelderMead(
-  f: (x: readonly number[]) => number,
-  x0: readonly number[],
-  stepScale = 0.2,
-  maxIter = 800,
-  tol = 1e-11
-): { x: number[]; fx: number } {
-  const d = x0.length;
-  const simplex: number[][] = [x0.slice()];
-  for (let i = 0; i < d; i++) {
-    const v = x0.slice();
-    const delta = Math.abs(v[i]) > 1e-6 ? v[i] * stepScale : stepScale;
-    v[i] += delta;
-    simplex.push(v);
-  }
-  const fvals = simplex.map((v) => f(v));
-
-  for (let iter = 0; iter < maxIter; iter++) {
-    // Sort vertices by function value ascending.
-    const order = Array.from({ length: d + 1 }, (_, i) => i).sort((a, b) => fvals[a] - fvals[b]);
-    const sortedSimplex = order.map((i) => simplex[i]);
-    const sortedVals = order.map((i) => fvals[i]);
-    for (let i = 0; i <= d; i++) {
-      simplex[i] = sortedSimplex[i];
-      fvals[i] = sortedVals[i];
-    }
-
-    const fSpread = Math.abs(fvals[d] - fvals[0]);
-    let xSpread = 0;
-    for (let i = 1; i <= d; i++) {
-      for (let j = 0; j < d; j++) {
-        xSpread = Math.max(xSpread, Math.abs(simplex[i][j] - simplex[0][j]));
-      }
-    }
-    if (fSpread < tol && xSpread < tol) break;
-
-    const centroid = new Array<number>(d).fill(0);
-    for (let i = 0; i < d; i++) {
-      for (let j = 0; j < d; j++) centroid[j] += simplex[i][j];
-    }
-    for (let j = 0; j < d; j++) centroid[j] /= d;
-
-    const worst = simplex[d];
-    const xr = centroid.map((c, j) => c + (c - worst[j]));
-    const fr = f(xr);
-
-    if (fr < fvals[0]) {
-      const xe = centroid.map((c, j) => c + 2 * (xr[j] - c));
-      const fe = f(xe);
-      if (fe < fr) {
-        simplex[d] = xe;
-        fvals[d] = fe;
-      } else {
-        simplex[d] = xr;
-        fvals[d] = fr;
-      }
-    } else if (fr < fvals[d - 1]) {
-      simplex[d] = xr;
-      fvals[d] = fr;
-    } else {
-      const xc =
-        fr < fvals[d]
-          ? centroid.map((c, j) => c + 0.5 * (xr[j] - c))
-          : centroid.map((c, j) => c + 0.5 * (worst[j] - c));
-      const fc = f(xc);
-      if (fc < Math.min(fr, fvals[d])) {
-        simplex[d] = xc;
-        fvals[d] = fc;
-      } else {
-        for (let i = 1; i <= d; i++) {
-          for (let j = 0; j < d; j++) {
-            simplex[i][j] = simplex[0][j] + 0.5 * (simplex[i][j] - simplex[0][j]);
-          }
-          fvals[i] = f(simplex[i]);
-        }
-      }
-    }
-  }
-
-  let best = 0;
-  for (let i = 1; i <= d; i++) {
-    if (fvals[i] < fvals[best]) best = i;
-  }
-  return { x: simplex[best], fx: fvals[best] };
 }
 
 /** Monotone 1-D root finder using bracket expansion + Brent/bisection hybrid on `(0, +inf)`. */
@@ -651,6 +575,75 @@ export function fitTriangular(data: readonly number[]): ExtendedFitResult {
   return { params: { a, c, b }, logLikelihood: -fx };
 }
 
+/** Read exact and right-censored observations for an extreme value fit. */
+function extremeSample(data: readonly number[] | CensoredData): FitData {
+  if (data instanceof CensoredData && data.left.length + data.interval.length > 0) {
+    throw new Error('fitDistribution: extreme value fits take only right-censored data');
+  }
+  const [exact, right] =
+    data instanceof CensoredData ? [data.uncensored, data.right] : [data, [] as number[]];
+  const x = [...exact, ...right];
+  assertAllFinite('extreme value', x);
+  const events = exact.length;
+  if (events === 0) throw new RangeError('fitDistribution: every observation is censored');
+  return {
+    x,
+    censored: x.map((_, i) => i >= events),
+    freq: x.map(() => 1),
+    n: x.length,
+    events,
+    isComplete: events === x.length,
+  };
+}
+
+/** Maximum likelihood estimates with exact derivatives. */
+function fitForm(
+  name: string,
+  parameters: readonly string[],
+  form: LikelihoodForm,
+  sample: FitData,
+  start: readonly number[]
+): ExtendedFitResult {
+  const scales = parameters.map((p) => (p === 'sigma' ? 'log' : 'real'));
+  const values = solveLikelihood((p) => form(sample, p), start, scales);
+  if (!values) {
+    throw new RangeError(`fitDistribution: the ${name} likelihood has no maximum for these data`);
+  }
+  return {
+    params: Object.fromEntries(parameters.map((p, i) => [p, values[i]])),
+    logLikelihood: -evaluateObjective((p) => form(sample, p), values).v,
+  };
+}
+
+/** Generalized extreme value MLE (`k`, `sigma`, `mu`). */
+export function fitGeneralizedExtremeValue(
+  data: readonly number[] | CensoredData
+): ExtendedFitResult {
+  const sample = extremeSample(data);
+  const form = FAMILY_LIKELIHOODS.GeneralizedExtremeValue;
+  const start = generalizedExtremeValueStart(sample);
+  return fitForm('gev', ['k', 'sigma', 'mu'], form, sample, start);
+}
+
+/** Generalized Pareto MLE with the threshold 0 (`k`, `sigma`). */
+export function fitGeneralizedPareto(data: readonly number[] | CensoredData): ExtendedFitResult {
+  const sample = extremeSample(data);
+  if (sample.x.some((v) => v < 0)) {
+    throw new Error('fitDistribution: gpd requires all data >= 0');
+  }
+  const form: LikelihoodForm = (d, [k, sigma]) =>
+    FAMILY_LIKELIHOODS.GeneralizedPareto(d, [k, sigma, constantJet(0, 2)]);
+  const [k, sigma] = generalizedParetoStart(sample, 0);
+  return fitForm('gpd', ['k', 'sigma'], form, sample, [k, sigma]);
+}
+
+/** MLE of the extreme value law of minima (`mu`, `sigma`). */
+export function fitExtremeValue(data: readonly number[] | CensoredData): ExtendedFitResult {
+  const sample = extremeSample(data);
+  const start = extremeValueStart(sample, (x) => x);
+  return fitForm('extremeValue', ['mu', 'sigma'], FAMILY_LIKELIHOODS.ExtremeValue, sample, start);
+}
+
 /** Compute the censored-data negative log-likelihood for any univariate {@link Distribution}. */
 function censoredNll(dist: Distribution, censored: CensoredData): number {
   let ll = 0;
@@ -768,7 +761,10 @@ export function fitCensoredDistribution(name: string, censored: CensoredData): E
         1200,
         1e-11
       );
-      return { params: { shape: Math.exp(x[0]), scale: Math.exp(x[1]) }, logLikelihood: -fx };
+      return {
+        params: { shape: Math.exp(x[0]), scale: Math.exp(x[1]), rate: Math.exp(-x[1]) },
+        logLikelihood: -fx,
+      };
     }
     case 'rayleigh': {
       const sigma0 = Math.max(1e-3, mu0 / Math.sqrt(Math.PI / 2));
@@ -818,6 +814,12 @@ export function fitCensoredDistribution(name: string, censored: CensoredData): E
         logLikelihood: -fx,
       };
     }
+    case 'gev':
+      return fitGeneralizedExtremeValue(censored);
+    case 'gpd':
+      return fitGeneralizedPareto(censored);
+    case 'extremeValue':
+      return fitExtremeValue(censored);
     default:
       throw new Error(`fitDistribution: censored MLE is not supported for '${name}'`);
   }

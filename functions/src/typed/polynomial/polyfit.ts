@@ -19,6 +19,12 @@ import {
 } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import { assertAllocSize } from '../../shared/limits.js';
+import type { PredictorInput } from '../../numeric/regression-fits/fit-kernel.js';
+import {
+  polynomialRegression,
+  type PolynomialRegressionFunction,
+  type PolynomialTerms,
+} from '../../numeric/regression-fits/polynomial-regression.js';
 import {
   polyfitWithUnits,
   type UnitPolyFitOptions,
@@ -39,6 +45,9 @@ import {
 
 export type { PolyFitOptions, PolyFitResult, PolyFitStructure } from './polyfit-types.js';
 
+const isMultiColumn = (x: unknown): x is number[][] =>
+  Array.isArray(x) && Array.isArray(x[0]) && x[0].length > 1;
+
 const POLYFIT_ALLOWED_OPTIONS = new Set(['w', 'rcond', 'full', 'cov', 'order', 'normalize']);
 
 /**
@@ -55,9 +64,13 @@ const POLYFIT_ALLOWED_OPTIONS = new Set(['w', 'rcond', 'full', 'cov', 'order', '
  * The samples may be Units: the coefficient of `x^k` then has the unit of `y` over the unit of `x`
  * to the power `k` (see {@link UnitPolyFitResult}).
  *
- * @param x - 1-D vector of sample x-coordinates
+ * Regression with several variables (Mathcad `polyfit`): when `x` is a matrix with more than one
+ * column, or `deg` is a list of terms, the result is the fitted function. The terms are a total
+ * degree, a text such as `'A B AB'`, or a matrix of exponents, see {@link PolynomialTerms}.
+ *
+ * @param x - 1-D vector of sample x-coordinates, or a matrix with one column per variable
  * @param y - 1-D vector of sample y-values (same length as `x`)
- * @param deg - Non-negative integer polynomial degree
+ * @param deg - Non-negative integer polynomial degree, or the terms of a regression
  * @param options - Optional `{ w?, rcond?, full?, cov?, order?, normalize? }`
  * @returns Coefficient vector (default) or {@link PolyFitResult} when diagnostics are requested
  *
@@ -65,6 +78,7 @@ const POLYFIT_ALLOWED_OPTIONS = new Set(['w', 'rcond', 'full', 'cov', 'order', '
  * ```typescript
  * polyfit([0, 1, 2, 3], [1, 3, 7, 13], 2); // [1, 1, 1] (ascending)
  * polyfit([0, 1, 2, 3], [1, 3, 7, 13], 2, { order: 'descending', cov: true });
+ * polyfit([[0, 0], [1, 0], [0, 1], [1, 1]], [1, 3, 4, 6], 'A B')(2, 2); // 11
  * ```
  */
 export function polyfit(
@@ -78,6 +92,16 @@ export function polyfit(
   deg: number,
   options: PolyFitOptions & ({ full: true } | { cov: true | 'unscaled' } | { normalize: true })
 ): PolyFitResult;
+export function polyfit(
+  x: readonly (readonly number[])[],
+  y: readonly number[] | Float64Array,
+  terms: PolynomialTerms
+): PolynomialRegressionFunction;
+export function polyfit(
+  x: readonly number[] | Float64Array,
+  y: readonly number[] | Float64Array,
+  terms: string | readonly (readonly number[])[]
+): PolynomialRegressionFunction;
 export function polyfit(
   x: RealVectorInput,
   y: RealVectorInput,
@@ -102,11 +126,25 @@ export function polyfit(
   options?: UnitPolyFitOptions
 ): NumericOrUnit[] | UnitPolyFitResult;
 export function polyfit(
-  x: RealVectorInput | NumericOrUnitVector,
+  x: RealVectorInput | NumericOrUnitVector | readonly (readonly number[])[],
   y: RealVectorInput | NumericOrUnitVector,
-  deg: number,
+  deg: PolynomialTerms,
   options?: PolyFitOptions | UnitPolyFitOptions
-): number[] | OutputMatrix | PolyFitResult | NumericOrUnit[] | UnitPolyFitResult {
+):
+  | number[]
+  | OutputMatrix
+  | PolyFitResult
+  | NumericOrUnit[]
+  | UnitPolyFitResult
+  | PolynomialRegressionFunction {
+  if (typeof deg === 'string' || typeof deg === 'object' || isMultiColumn(x)) {
+    if (options !== undefined) {
+      throw new RangeError(
+        'polyfit: the options apply only to a fit with one variable and a degree'
+      );
+    }
+    return polynomialRegression(x as PredictorInput, y as number[], deg);
+  }
   if (holdsUnits(x) || holdsUnits(y)) {
     return polyfitWithUnits(
       (xs, ys, n, o) => polyfit(xs, ys, n, o) as number[] | PolyFitResult,

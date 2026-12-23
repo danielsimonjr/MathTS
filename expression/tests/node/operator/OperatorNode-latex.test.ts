@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createOperatorNode } from '../../../src/node/OperatorNode.js';
-import { createNode } from '../../../src/node/Node.js';
+import { createNode } from '../../../src/node/create-node.js';
 import { createConstantNode } from '../../../src/node/ConstantNode.js';
 import { createSymbolNode } from '../../../src/node/SymbolNode.js';
 import { parse } from '../../helpers/bootstrap.js';

@@ -35,6 +35,24 @@ export {
   nbdtr,
   pdtr,
 } from './distributions/cdf-quantile.js';
+// Tail probabilities and parameter inverses of the cdflib family (#1629).
+export {
+  bdtrc,
+  bdtri,
+  bdtrik,
+  bdtrin,
+  betainccinv,
+  btdtria,
+  btdtrib,
+  chdtriv,
+  chndtridf,
+  chndtrinc,
+  chndtrix,
+  fdtridfd,
+  gdtrc,
+  gdtria,
+  gdtrib,
+} from './distributions/cdf-quantile.js';
 
 export { moment, skewness, kurtosis, rankdata } from './reductions/moments.js';
 
@@ -87,7 +105,11 @@ export type {
 } from './inference/contingency-and-multiple-testing.js';
 
 export { fitDistribution } from './distributions/fit-distribution.js';
-export type { DistributionName, FitDistributionResult } from './distributions/fit-distribution.js';
+export type {
+  DistributionName,
+  FitDistributionResult,
+  FitDistributionOptions,
+} from './distributions/fit-distribution.js';
 
 export {
   noncentralChi2CDF,
@@ -378,6 +400,7 @@ export {
 } from './reductions/quantile-extra.js';
 export type {
   WolframQuantileParams,
+  HyndmanFanType,
   QuantileOptions,
   PrctileOptions,
   QuartilesOptions,
@@ -1847,3 +1870,57 @@ export type {
   VonMisesFisherDistribution,
 } from './distributions/distribution-families-1680.js';
 // --- end #1680, #1681 ---
+// Mathcad hypergeometric functions in the order (m, a, b, n) (#1712)
+export {
+  dhypergeom,
+  phypergeom,
+  qhypergeom,
+  rhypergeom,
+  type HypergeometricSampleOptions,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+// --- #1687: distribution fitting and likelihoods ---
+export {
+  betafit,
+  betalike,
+  binofit,
+  bootci,
+  copulafit,
+  evfit,
+  evlike,
+  explike,
+  exponentialFit,
+  gamfit,
+  gamlike,
+  gevfit,
+  gevlike,
+  gpfit,
+  gplike,
+  lognfit,
+  lognlike,
+  nbinfit,
+  normfit,
+  normlike,
+  paramci,
+  poissfit,
+  raylfit,
+  unifit,
+  wblfit,
+  wbllike,
+} from './distributions/distribution-fits-1687.js';
+export type {
+  ArchimedeanCopulaFit,
+  BootciOptions,
+  BootciResult,
+  BootciType,
+  CompleteFitOptions,
+  CopulafitOptions,
+  FitEstimate,
+  FitEstimateOptions,
+  GaussianCopulaFit,
+  LikelihoodOptions,
+  LikelihoodValue,
+  ParamciType,
+  ScalarFitEstimate,
+  StudentCopulaFit,
+} from './distributions/distribution-fits-1687.js';
+// --- end #1687 ---

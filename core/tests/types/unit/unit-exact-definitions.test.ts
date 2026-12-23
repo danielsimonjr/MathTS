@@ -106,6 +106,7 @@ const DEFINITIONS: Record<string, Def> = {
   chain: r(mul(q(66), foot)),
   ch: r(mul(q(66), foot)),
   angstrom: r(q(1, 10n ** 10n)),
+  micron: r(q(1, 1_000_000)),
   astronomicalUnit: r(au),
   lightyear: r(mul(c, julianYear)),
   ly: r(mul(c, julianYear)),
@@ -149,6 +150,7 @@ const DEFINITIONS: Record<string, Def> = {
   gallon: r(usGallon),
   beerbarrel: r(mul(q(31), usGallon)),
   oilbarrel: r(mul(q(42), usGallon)),
+  barrel: r(mul(q(42), usGallon)),
   hogshead: r(mul(q(63), usGallon)),
   g: r(q(1, 1000)),
   gram: r(q(1, 1000)),
@@ -169,6 +171,7 @@ const DEFINITIONS: Record<string, Def> = {
   stick: r(q(115, 1000)), // butter stick as mathjs states it (convention)
   stone: r(mul(q(14), pound)),
   slug: r(div(lbf, foot)),
+  carat: r(q(1, 5000)),
   s: r(q(1)),
   second: r(q(1)),
   sec: r(q(1)),

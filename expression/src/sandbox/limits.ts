@@ -18,3 +18,10 @@ export const MAX_COMPILE_DEPTH = 512;
  * `a=a=...` or `1?1:1?1:...` has no parenthesis to count and used to overflow the stack.
  */
 export const MAX_PARSE_RECURSION = MAX_PARSE_NESTING * 4;
+
+/**
+ * Iterations that the loops, range variables and sums of one worksheet run may take together
+ * before it stops with an error, so a `while` loop that never ends cannot hang the host.
+ * A worksheet can set its own limit (`maxIterations`).
+ */
+export const MAX_WORKSHEET_ITERATIONS = 1_000_000;

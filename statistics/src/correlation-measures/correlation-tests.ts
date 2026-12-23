@@ -172,8 +172,7 @@ function _pearsonPValue(r: number, n: number): number {
   // argument 0 and the regularized beta a hard 0; one ulp inside the endpoint
   // stays in the representable tail (the perfect-line sample lands there).
   const complement = t >= 1 ? Number.EPSILON : 1 - t;
-  if (t > 0.5) return 2 * betaincScalar(ab, ab, complement);
-  return 2 * (1 - betaincScalar(ab, ab, t));
+  return 2 * betaincScalar(ab, ab, complement);
 }
 
 /** Pearson r with scaled norms (matches SciPy `pearsonr`, avoids r === 1 flush). */

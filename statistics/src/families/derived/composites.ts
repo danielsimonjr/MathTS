@@ -260,6 +260,13 @@ export function mixtureDist(
       }
       return sum;
     },
+    cgf: (t: f64) => {
+      if (Number.isNaN(t)) return NaN;
+      const logs = components.map((c, i) => (ws[i] > 0 ? Math.log(ws[i]) + c.cgf(t) : -Infinity));
+      const top = Math.max(...logs);
+      if (!Number.isFinite(top)) return top;
+      return top + Math.log(logs.reduce((sum, v) => sum + Math.exp(v - top), 0));
+    },
     sample: () => components[pickComponent(Math.random())].sample(),
     drawBatch,
     sampleN: async (n: number, opts?: SampleNOptions) =>

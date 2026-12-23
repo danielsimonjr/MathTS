@@ -35,6 +35,19 @@ import type { UnitInstance as Unit } from '@danielsimonjr/mathts-core';
 // Internal helpers
 // =============================================================================
 
+/** The truth value of a symbolic operand that is a constant, or null. */
+function knownTruth(v: SymValue): boolean | null {
+  const t = v.expr.trim();
+  if (t === 'false' || t === '0') return false;
+  return t === 'true' || t === '1' ? true : null;
+}
+
+/** A symbolic condition as an operand: a condition with its own connectives gets parentheses. */
+function groupLogical(expr: string): string {
+  const t = expr.trim();
+  return /&&|\|\||\b(?:xor|and|or)\b/.test(t) ? `(${t})` : t;
+}
+
 /** Return true when a number is logically truthy (not 0 and not NaN) */
 function isTruthyNumber(x: number): boolean {
   return x !== 0 && !Number.isNaN(x);
@@ -80,6 +93,16 @@ function isTruthy(x: unknown): boolean {
 // not — logical NOT
 // =============================================================================
 
+/** The negation of a symbolic condition; two negations cancel. */
+function symbolicNot(v: SymValue): boolean | SymValue {
+  const known = knownTruth(v);
+  if (known !== null) return !known;
+  const t = v.expr.trim();
+  const inner = /^!\(([^()]*)\)$/.exec(t) ?? /^!([A-Za-z_]\w*)$/.exec(t);
+  if (inner !== null) return makeSymValue(inner[1]);
+  return makeSymValue(/^[A-Za-z_]\w*$/.test(t) ? `!${t}` : `!(${t})`);
+}
+
 /**
  * Logical `not`. Flips the boolean value of a given parameter.
  *
@@ -104,7 +127,7 @@ export const not = mathTyped('not', {
   // Before `any`: a Unit is a non-null object, so `!!unit` is always true.
   Unit: (x: Unit): boolean => !isTruthyUnit(x),
 
-  any: (x: unknown): boolean => !isTruthy(x),
+  any: (x: unknown): boolean | SymValue => (isSymValue(x) ? symbolicNot(x) : !isTruthy(x)),
 
   'Array | Matrix': mapEachLeaf((self, x) => self(x)),
 });
@@ -117,14 +140,9 @@ export const not = mathTyped('not', {
 function symbolicAnd(values: readonly unknown[]): boolean | SymValue {
   const parts: string[] = [];
   for (const v of values) {
-    if (isSymValue(v)) {
-      const t = v.expr.trim();
-      if (t === 'false' || t === '0') return false;
-      if (t === 'true' || t === '1') continue;
-      parts.push(t.includes('||') || t.includes('&&') ? `(${t})` : t);
-    } else if (!isTruthy(v)) {
-      return false;
-    }
+    const known = isSymValue(v) ? knownTruth(v) : isTruthy(v);
+    if (known === false) return false;
+    if (known === null) parts.push(groupLogical((v as SymValue).expr));
   }
   if (parts.length === 0) return true;
   if (parts.length === 1) return makeSymValue(parts[0]);
@@ -181,8 +199,21 @@ export const and = mathTyped('and', {
 // or — logical OR
 // =============================================================================
 
+/** Combine operands into a symbolic disjunction when at least one operand is a `SymValue`. */
+function symbolicOr(values: readonly unknown[]): boolean | SymValue {
+  const parts: string[] = [];
+  for (const v of values) {
+    const known = isSymValue(v) ? knownTruth(v) : isTruthy(v);
+    if (known === true) return true;
+    if (known === null) parts.push(groupLogical((v as SymValue).expr));
+  }
+  if (parts.length === 0) return false;
+  return makeSymValue(parts.join(' || '));
+}
+
 /**
- * Logical `or`. Returns true when at least one input is truthy.
+ * Logical `or`. Returns true when at least one input is truthy, or a symbolic disjunction when an
+ * operand is a symbolic expression (`SymExpr`) and no other operand is true.
  *
  * @example
  * ```typescript
@@ -193,7 +224,8 @@ export const and = mathTyped('and', {
  */
 export const or = mathTyped('or', {
   ...collectionBinaryRows('or'),
-  'any, any': (a: unknown, b: unknown): boolean => isTruthy(a) || isTruthy(b),
+  'any, any': (a: unknown, b: unknown): boolean | SymValue =>
+    isSymValue(a) || isSymValue(b) ? symbolicOr([a, b]) : isTruthy(a) || isTruthy(b),
 
   'number, number': (a: number, b: number): boolean => isTruthyNumber(a) || isTruthyNumber(b),
 
@@ -216,8 +248,11 @@ export const or = mathTyped('or', {
   // Variadic: reduce-or over three or more arbitrary values.
   // Note: typed-function passes rest args as [[val1, val2, ...]], so rest[0]
   // is the flat array of remaining values.
-  'any, any, ...any': (a: unknown, b: unknown, ...rest: unknown[]): boolean => {
+  'any, any, ...any': (a: unknown, b: unknown, ...rest: unknown[]): boolean | SymValue => {
     const restArr = rest[0] as unknown[];
+    if (isSymValue(a) || isSymValue(b) || restArr.some(isSymValue)) {
+      return symbolicOr([a, b, ...restArr]);
+    }
     return isTruthy(a) || isTruthy(b) || restArr.some(isTruthy);
   },
 });
@@ -226,8 +261,23 @@ export const or = mathTyped('or', {
 // xor — logical XOR
 // =============================================================================
 
+/** Combine operands into a symbolic exclusive or; a known true operand negates the rest. */
+function symbolicXor(values: readonly unknown[]): boolean | SymValue {
+  const parts: string[] = [];
+  let flip = false;
+  for (const v of values) {
+    const known = isSymValue(v) ? knownTruth(v) : isTruthy(v);
+    if (known === null) parts.push(groupLogical((v as SymValue).expr));
+    else flip = flip !== known;
+  }
+  if (parts.length === 0) return flip;
+  const joined = makeSymValue(parts.join(' xor '));
+  return flip ? symbolicNot(joined) : joined;
+}
+
 /**
- * Logical `xor`. Returns true when exactly one input is truthy.
+ * Logical `xor`. Returns true when exactly one input is truthy, or a symbolic condition when an
+ * operand is a symbolic expression (`SymExpr`).
  *
  * @example
  * ```typescript
@@ -238,7 +288,8 @@ export const or = mathTyped('or', {
  */
 export const xor = mathTyped('xor', {
   ...collectionBinaryRows('xor'),
-  'any, any': (a: unknown, b: unknown): boolean => isTruthy(a) !== isTruthy(b),
+  'any, any': (a: unknown, b: unknown): boolean | SymValue =>
+    isSymValue(a) || isSymValue(b) ? symbolicXor([a, b]) : isTruthy(a) !== isTruthy(b),
 
   'number, number': (a: number, b: number): boolean => isTruthyNumber(a) !== isTruthyNumber(b),
 
@@ -264,8 +315,11 @@ export const xor = mathTyped('xor', {
   // Variadic: reduce-xor over three or more values (true when odd count are truthy).
   // Note: typed-function passes rest args as [[val1, val2, ...]], so rest[0]
   // is the flat array of remaining values.
-  'any, any, ...any': (a: unknown, b: unknown, ...rest: unknown[]): boolean => {
+  'any, any, ...any': (a: unknown, b: unknown, ...rest: unknown[]): boolean | SymValue => {
     const restArr = rest[0] as unknown[];
+    if (isSymValue(a) || isSymValue(b) || restArr.some(isSymValue)) {
+      return symbolicXor([a, b, ...restArr]);
+    }
     let result = isTruthy(a) !== isTruthy(b);
     for (const v of restArr) {
       result = result !== isTruthy(v);

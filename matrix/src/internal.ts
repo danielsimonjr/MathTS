@@ -87,6 +87,7 @@ export {
 } from './bridge/collection-binary.js';
 export { assertInnerDimensions, sparseProduct, cscProduct } from './bridge/sparse-product.js';
 export * from './bridge/reduction-input.js';
+export * from './bridge/axis-reduction.js';
 export { complexRows } from './bridge/complex-rows.js';
 export {
   attachDerivativeUnit,

@@ -19,11 +19,15 @@ import {
   lgammaScalar,
   wofzCx,
 } from '@danielsimonjr/mathts-core/special';
-import { fixedPointBits, fromFixedPoint, toFixedPoint } from '../fixed-point-bigint.js';
+import { fromFixed, magnitudeBits, toFixedPoint } from '../extended-precision/fixed-point.js';
 import { GAUSS_16_NODES, GAUSS_16_WEIGHTS } from '../gauss-legendre-16.js';
 import { requireNumber } from '../special-args.js';
 import { rgamma } from '../gamma-zeta/stable-scalars.js';
-import { integrateLinearOde, type LinearOde, type ValueAndSlope } from './taylor-ode-stepper.js';
+import {
+  integrateLinearOde,
+  type PolynomialOde,
+  type ValueAndSlope,
+} from './taylor-ode-stepper.js';
 
 // =============================================================================
 // Power series in exact fixed-point arithmetic
@@ -51,10 +55,10 @@ function lommelSeries(mu: number, nu: number, z: number, sign: 1 | -1): number {
       term = (term * z2) / factor;
       if (k > 0 && sign < 0) term = -term;
       sum += term;
-      largest = Math.max(largest, fixedPointBits(term));
-      if (2 * k + 1 + mu > nu && 2 * k > z && fixedPointBits(term) <= 2) break;
+      largest = Math.max(largest, magnitudeBits(term));
+      if (2 * k + 1 + mu > nu && 2 * k > z && magnitudeBits(term) <= 2) break;
     }
-    if (fixedPointBits(sum) >= 80 && largest > 0) return fromFixedPoint(sum, bits);
+    if (magnitudeBits(sum) >= 80 && largest > 0) return fromFixed(sum, bits);
   }
   return NaN;
 }
@@ -183,7 +187,7 @@ function lommelS2Kernel(mu: number, nu: number, z: number): number {
   }
   const power = start ** (mu - 1);
   const initial: ValueAndSlope = [power * expansion.s, (power / start) * expansion.d];
-  const ode: LinearOde = {
+  const ode: PolynomialOde = {
     p: [0, 0, 1],
     q: [0, 1],
     r: [-nu * nu, 0, 1],

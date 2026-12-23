@@ -182,6 +182,10 @@ export {
   type IsAlwaysOptions,
 } from './symbolic-logic/logic-cad.js';
 
+// Mathcad worksheets: the notation is in the expression package, the calculus is here
+export { worksheet, type WorksheetHostOptions } from './worksheet-host/worksheet.js';
+export { symbolicEvaluate } from './worksheet-host/symbolic-steps.js';
+
 // Mathcad solve blocks: numeric, symbolic and differential equations over one region
 export { solveBlock } from './solve-block/index.js';
 export type {
@@ -356,3 +360,360 @@ export {
   type OutputTracker,
   type StateTransformationLinearization,
 } from './control-symbolic/exact-linearization.js';
+// Poles, residues and contour integrals of expressions (#1629).
+export {
+  functionPoles,
+  type FunctionPole,
+  type FunctionPolesOptions,
+  type PoleRegion,
+} from './symbolic-toolbox/function-poles.js';
+export {
+  contourIntegrate,
+  type CirclePath,
+  type ContourIntegrateResult,
+  type PolygonPath,
+} from './symbolic-toolbox/contour-integrate.js';
+// Integration, differentiation, vector calculus, asymptotics and differential equations (#1619)
+export {
+  ArcCurvature,
+  hessian,
+  Normalize,
+  potential,
+  vectorPotential,
+} from './vector-fields/symbolic-operators.js';
+export { TransformedField, type FieldChart } from './vector-fields/transformed-field.js';
+export {
+  Area,
+  LineIntegrate,
+  NLineIntegrate,
+  NSurfaceIntegrate,
+  SurfaceIntegrate,
+  Volume,
+  type CircleCurve,
+  type CurveInput,
+  type ParametricCurve,
+  type ParametricSolid,
+  type ParametricSurface,
+  type SphereSurface,
+  type SurfaceInput,
+  type TriangleSurface,
+} from './vector-fields/curve-surface-integrals.js';
+export type { ParameterRange } from './vector-fields/field-input.js';
+export {
+  changeIntegrationVariable,
+  IntegrateChangeVariables,
+  integrateByParts,
+} from './integration-transforms/change-variables.js';
+export {
+  Dt,
+  functionalDerivative,
+  type TotalDerivativeOptions,
+} from './variational-calculus/total-derivative.js';
+export { FunctionDomain, FunctionRange } from './domain-and-range/function-domain.js';
+export {
+  vpaintegral,
+  vpasum,
+  type VpaIntegralOptions,
+  type VpaOptions,
+} from './vpa-calculus/vpa-integral-sum.js';
+export {
+  AsymptoticEqual,
+  AsymptoticEquivalent,
+  AsymptoticGreater,
+  AsymptoticGreaterEqual,
+  AsymptoticLess,
+  AsymptoticLessEqual,
+  MaxLimit,
+  MinLimit,
+  type LimitBoundOptions,
+  type LimitDirection,
+} from './asymptotic-analysis/limit-bounds.js';
+export {
+  AsymptoticExpectation,
+  AsymptoticIntegrate,
+  AsymptoticProbability,
+  DiscreteAsymptotic,
+  type AsymptoticDistribution,
+  type AsymptoticOptions,
+} from './asymptotic-analysis/asymptotic-integrals.js';
+export {
+  symCumprod,
+  symCumsum,
+  type CumulativeDirection,
+  type CumulativeInput,
+  type CumulativeResult,
+} from './symbolic-toolbox/sym-cumulative.js';
+export { DSolveValue } from './differential-equations/dsolve-value.js';
+export { DSolveChangeVariables } from './differential-equations/change-ode-variables.js';
+export {
+  DifferentialRootReduce,
+  type DifferentialRootForm,
+} from './differential-equations/differential-root.js';
+export { GreenFunction } from './differential-equations/green-function.js';
+export {
+  DEigensystem,
+  DEigenvalues,
+  type EigensystemOptions,
+  type SymbolicEigensystem,
+} from './differential-equations/symbolic-eigen.js';
+export {
+  NDEigensystem,
+  NDEigenvalues,
+  type NDEigenOptions,
+  type NumericEigensystem,
+} from './differential-equations/numeric-eigen.js';
+export {
+  NDSolveValue,
+  type InterpolatedSolution,
+} from './differential-equations/nd-solve-value.js';
+export type { InterpolatedField } from './differential-equations/nd-evolution.js';
+// Integral transforms, symbolic sums and recurrences (#1622)
+export {
+  LaplaceTransform,
+  InverseLaplaceTransform,
+  ilaplace,
+  BilateralLaplaceTransform,
+  InverseBilateralLaplaceTransform,
+  type InverseBilateralLaplaceOptions,
+} from './integral-transforms/laplace-transforms.js';
+export {
+  FourierTransform,
+  InverseFourierTransform,
+  symbolicFourier,
+  ifourier,
+  FourierCosTransform,
+  FourierSinTransform,
+  InverseFourierCosTransform,
+  InverseFourierSinTransform,
+  type FourierTransformOptions,
+} from './integral-transforms/fourier-transforms.js';
+export {
+  FourierCosCoefficient,
+  FourierSinCoefficient,
+  FourierCosSeries,
+  FourierSinSeries,
+  FourierTrigSeries,
+  type FourierSeriesOptions,
+} from './integral-transforms/fourier-series.js';
+export {
+  htrans,
+  ihtrans,
+  InverseHilbertTransform,
+} from './integral-transforms/hilbert-transforms.js';
+export {
+  MellinTransform,
+  InverseMellinTransform,
+  MellinConvolve,
+  type InverseMellinOptions,
+} from './integral-transforms/mellin-transforms.js';
+export {
+  HankelTransform,
+  InverseHankelTransform,
+  type HankelTransformOptions,
+} from './integral-transforms/hankel-transforms.js';
+export { RadonTransform, InverseRadonTransform } from './integral-transforms/radon-transforms.js';
+export { UnilateralConvolve } from './integral-transforms/unilateral-convolve.js';
+export {
+  ZTransform,
+  ztrans,
+  InverseZTransform,
+  iztrans,
+  GeneratingFunction,
+  ExponentialGeneratingFunction,
+  FourierSequenceTransform,
+} from './symbolic-sums/sequence-transforms.js';
+export { symsum, symprod, TruncateSum } from './symbolic-sums/symbolic-sums.js';
+export { type SumBound } from './symbolic-sums/sum-bounds.js';
+export { NSum, NProduct, type NSumMethod, type NSumOptions } from './symbolic-sums/numeric-sums.js';
+export { AsymptoticSum, AsymptoticProduct } from './symbolic-asymptotics/asymptotic-sums.js';
+export {
+  SumConvergence,
+  type ConvergenceCondition,
+} from './symbolic-asymptotics/sum-convergence.js';
+export { DifferenceDelta, DifferenceQuotient } from './recurrences/difference-operators.js';
+export {
+  LinearRecurrence,
+  FindLinearRecurrence,
+  FindGeneratingFunction,
+  type ExactEntry as SequenceEntry,
+} from './recurrences/linear-recurrences.js';
+export {
+  DifferenceRootReduce,
+  RSolveValue,
+  type DifferenceRootReduction,
+} from './recurrences/difference-root-reduce.js';
+// dsolve, reduction of differential-algebraic systems and parametric solutions (#1623)
+export { dsolve, type DsolveOptions } from './differential-equations/matlab-dsolve.js';
+export {
+  ParametricNDSolveValue,
+  type ParametricSolutionValue,
+  type ParametricValue,
+} from './differential-equations/parametric-nd-solve-value.js';
+export { type DaeOptions } from './dae-systems/dae-text.js';
+export {
+  reduceDifferentialOrder,
+  odeToVectorField,
+  type DerivativeRelation,
+  type ReducedOrderSystem,
+  type OdeVectorField,
+} from './dae-systems/order-reduction.js';
+export {
+  odeFunction,
+  daeFunction,
+  massMatrixForm,
+  type OdeFunctionOptions,
+  type OdeState,
+  type OdeCallback,
+  type DaeCallback,
+  type MassMatrixForm,
+} from './dae-systems/ode-function.js';
+export {
+  isLowIndexDAE,
+  daeIncidenceMatrix,
+  reduceDAEIndex,
+  reduceDAEToODE,
+  type DaeToOdeResult,
+  type ReducedIndexSystem,
+} from './dae-systems/index-reduction.js';
+export {
+  reduceRedundancies,
+  type ReducedRedundancies,
+  type ReplacedFunction,
+} from './dae-systems/redundancies.js';
+
+// Finite and number fields, polynomial algebra, exact cylindrical decomposition, quantifiers, symbolic
+// matrices and functions, and the Mathcad symbolic keywords (#1625; `ToNumberField`: #1626)
+export {
+  ToNumberField,
+  IsolatingInterval,
+  RootApproximant,
+  QuadraticIrrationalQ,
+  type IsolatingRectangle,
+} from './number-fields/number-field-forms.js';
+export type { AlgebraicInputValue, NumberFieldElement } from './number-fields/algebraic-tower.js';
+export {
+  FiniteField,
+  FiniteFieldElement,
+  PrimitivePolynomialQ,
+  type FiniteFieldObject,
+  type FiniteFieldOptions,
+  type FiniteFieldRepresentation,
+  type FiniteFieldValue,
+} from './finite-fields/finite-field-core.js';
+export {
+  FiniteFieldElementNorm,
+  FiniteFieldElementTrace,
+  FiniteFieldElementPrimitiveQ,
+  FrobeniusAutomorphism,
+  FiniteFieldIndex,
+  FromFiniteFieldIndex,
+  FromFiniteField,
+  ToFiniteField,
+  FiniteFieldEmbedding,
+  type FiniteFieldEmbeddingMap,
+  type FiniteFieldSource,
+} from './finite-fields/finite-field-maps.js';
+export {
+  PolynomialExtendedGCD,
+  PolynomialMod,
+  PolynomialQuotientRemainder,
+  PolynomialReduce,
+  PolynomialReduction,
+  polynomialReduce,
+  type MonomialOrderOptions,
+  type PolynomialModulusOption,
+  type PolynomialReduceResult,
+} from './polynomial-algebra/polynomial-division.js';
+export {
+  Subresultants,
+  SubresultantPolynomials,
+  SubresultantPolynomialRemainders,
+} from './polynomial-algebra/subresultants.js';
+export {
+  SymmetricPolynomial,
+  SymmetricReduction,
+} from './polynomial-algebra/symmetric-polynomials.js';
+export {
+  CoefficientRules,
+  Cyclotomic,
+  MonomialList,
+  poly2sym,
+  polynomialDegree,
+  sym2poly,
+  type CoefficientRule,
+} from './polynomial-algebra/polynomial-terms.js';
+export {
+  ApartSquareFree,
+  FactorSquareFreeList,
+  FactorTerms,
+  FactorTermsList,
+  IrreduciblePolynomialQ,
+  type IrreducibleOptions,
+} from './polynomial-algebra/polynomial-factors.js';
+export { RootSum, SolveAlways, type RootSumResult } from './polynomial-algebra/root-sum.js';
+export { PolynomialSumOfSquaresList } from './polynomial-algebra/sum-of-squares.js';
+export {
+  AsymptoticSolve,
+  type AsymptoticSolveOptions,
+} from './polynomial-algebra/asymptotic-solve.js';
+export {
+  symNthroot,
+  symReshape,
+  symSort,
+  symTranspose,
+  symTril,
+  symTriu,
+  symVertcat,
+  type SymSortOptions,
+  type SymSortResult,
+} from './symbolic-matrix/symbolic-arrays.js';
+export type { SymArrayInput } from './symbolic-matrix/exact-rows.js';
+export {
+  symNorm,
+  symOrth,
+  symPinv,
+  symQr,
+  symRref,
+  symSqrtm,
+  symSvd,
+  type SymbolicQrResult,
+  type SymbolicSvdResult,
+  type SymNormOrder,
+  type SymOrthOptions,
+} from './symbolic-matrix/symbolic-factorizations.js';
+export { symfalse, symfun, symFunType, symtrue } from './symbolic-toolbox/sym-function-types.js';
+export {
+  symfunmatrix,
+  symfunmatrix2symfun,
+  symmatrix,
+  symmatrix2sym,
+  SymMatrixExpr,
+  SymMatrixFunction,
+  type SymMatrixOperand,
+} from './symbolic-toolbox/sym-matrix-variables.js';
+export { sympref, type SymPreferenceName } from './symbolic-toolbox/sym-preference-access.js';
+export type { SymPreferences } from './symbolic-core/sym-preferences.js';
+export { Complexes, Reals } from './symbolic-logic/domains.js';
+export {
+  CylindricalDecompositionFunction,
+  GenericCylindricalDecomposition,
+  SemialgebraicComponentInstances,
+  type CylindricalDecompositionFunctionResult,
+  type GenericDecomposition,
+} from './cell-decomposition/real-decomposition.js';
+export { Resolve } from './cell-decomposition/resolve.js';
+export { denom, numer } from './expression-forms/rational-parts.js';
+export { rectangular } from './expression-forms/rectangular-form.js';
+export {
+  decomp,
+  explicit,
+  type DecompOptions,
+  type DecompPart,
+  type DecompResult,
+} from './expression-forms/explicit-values.js';
+export {
+  confrac,
+  type ConfracOptions,
+  type ConfracResult,
+} from './expression-forms/function-continued-fraction.js';
+export { symbolicPrincipalValue } from './expression-forms/symbolic-principal-value.js';

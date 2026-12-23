@@ -27,11 +27,11 @@ There is one active code graph. Every file is reachable from a package `src/inde
 | Lines of Code                | 326,260                                                      |
 | Total Exports                | 14,519 (7,433 re-exports)                                    |
 | Modules                      | 139                                                          |
-| Circular Dependencies        | 1 runtime (3 type-only)                                      |
+| Circular Dependencies        | 1 runtime (1 type-only)                                      |
 | Classes / Interfaces / Funcs | 71 / 822 / 3,332 (232 type guards, 2,492 constants, 0 enums) |
 
 `repo-tools map` counts type-only cycles differently and reports 1 runtime and
-4 type-only circular dependencies. The Verification table at the end of this
+2 type-only circular dependencies. The Verification table at the end of this
 file uses the `repo-tools` figures.
 
 ## Packages
@@ -214,4 +214,4 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 | -------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
 | totalModules         | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
 | runtimeCircularDeps  | 1     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| typeOnlyCircularDeps | 4     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| typeOnlyCircularDeps | 2     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |

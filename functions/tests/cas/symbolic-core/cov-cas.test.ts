@@ -82,7 +82,11 @@ describe('integrate — coefficient and fallback branches', () => {
   });
 
   it('unrecognised form falls back to integral notation', () => {
-    expect(integrate('tan(x)', 'x')).toBe('integral(tan(x), x)');
+    expect(integrate('x^x', 'x')).toBe('integral(x^x, x)');
+    // tan(x) had no rule before #1619: F(1) - F(0) = -log(cos(1))
+    const F = integrate('tan(x)', 'x');
+    const at = (x: number) => evaluate(F, { x }) as number;
+    expect(at(1) - at(0)).toBeCloseTo(-Math.log(Math.cos(1)), 12);
   });
 
   it('definite integral via Simpson rule', () => {
@@ -159,7 +163,7 @@ describe('laplace transform table', () => {
   });
 
   it('unrecognised form throws NoClosedFormError', () => {
-    expect(() => laplace('t*sin(t)', 't', 's')).toThrow(NoClosedFormError);
+    expect(() => laplace('tan(t)', 't', 's')).toThrow(NoClosedFormError);
   });
 });
 
@@ -183,7 +187,7 @@ describe('inverseLaplace transform table', () => {
   });
 
   it('unrecognised form throws NoClosedFormError', () => {
-    expect(() => inverseLaplace('1/(s^4+1)', 's', 't')).toThrow(NoClosedFormError);
+    expect(() => inverseLaplace('sin(s)', 's', 't')).toThrow(NoClosedFormError);
   });
 });
 
@@ -466,9 +470,12 @@ describe('inverseLaplaceTransform — pattern matcher', () => {
   });
 
   it('throws on a form not in the lookup table', () => {
-    // The cosh/sinh forms (e.g. s/(s^2 - a^2)) are not matched by the numeric
-    // table — the matcher only recognises the listed sin/cos/exp/power pairs.
-    expect(() => inverseLaplaceTransform('s/(s^2 - 4)')).toThrow(/could not find/);
+    expect(() => inverseLaplaceTransform('sin(s)')).toThrow(/could not find/);
+  });
+
+  it('a form outside the lookup table goes to the exact rules', () => {
+    // cosh(2*t)
+    expect(inverseLaplaceTransform('s/(s^2 - 4)')).toBe('exp(-2*t)/2 + exp(2*t)/2');
   });
 });
 

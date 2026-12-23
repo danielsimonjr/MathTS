@@ -135,6 +135,12 @@ const EXPRESSION_DECIDED: Readonly<Record<string, string>> = {
     'JSON reviver stays out of the expression scope (native stricter; docs/expressions/security.md, #1860)',
 };
 
+/** Names whose value deliberately differs in a native expression, and why. */
+const EXPRESSION_VALUE_DECIDED: Readonly<Record<string, string>> = {
+  coulomb:
+    'the unit of charge in a native expression; the Coulomb constant is coulombConstant (#1711)',
+};
+
 function classifyExpressionName(name: string): ExpressionEntry {
   const mathjs = attempt(() => oracleEvaluate(name));
   const outside = EXPRESSION_DECIDED[name];
@@ -161,6 +167,8 @@ function classifyExpressionName(name: string): ExpressionEntry {
     const a = normalize(mathjs.value);
     const b = normalize(here.value);
     if (!sameNorm(a, b)) {
+      const reason = EXPRESSION_VALUE_DECIDED[name];
+      if (reason !== undefined) return { name, status: 'by-design', ref: reason };
       return {
         name,
         status: 'value-differs',

@@ -16,7 +16,9 @@ import {
   type VectorMatrix,
   vectorMatrixEntries,
 } from '@danielsimonjr/mathts-matrix/internal';
+import { sincUnnormalized } from '@danielsimonjr/mathts-trigonometry';
 import { assertLoopOrder } from '../../shared/limits.js';
+import { _onlyKeys } from '../../shared/only-keys.js';
 import {
   axisStrides,
   normalizeSignalAxis,
@@ -99,22 +101,54 @@ export function filterTransform<Options = undefined>(
 export const sincScalar = (x: number): number =>
   x === 0 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x);
 
+/** Options of {@link sinc}. */
+export interface SincOptions {
+  /**
+   * `true` (the default) gives `sin(pi x) / (pi x)` (`numpy.sinc`, MATLAB `sinc`); `false` gives
+   * `sin(x) / x` (Wolfram `Sinc`, Mathcad `sinc`), as `sincUnnormalized`.
+   */
+  normalized?: boolean;
+}
+
 /**
  * Normalized sinc function `sin(pi x) / (pi x)`, with `sinc(0) = 1`, as `numpy.sinc`.
+ * With `{ normalized: false }` it is `sin(x) / x`, as Wolfram `Sinc` and Mathcad `sinc`.
  *
  * A number returns a number. An array, nested array, typed array or Matrix is mapped
- * element-wise and keeps its shape.
+ * element-wise and keeps its shape. `sinc` can be the callback of `Array.prototype.map`: a
+ * second argument that is an array index is not an option.
  *
  * @param x - Number, array or Matrix
+ * @param options - `normalized: false` for `sin(x) / x`
  * @returns sinc(x), element-wise for array and Matrix input
+ *
+ * @example
+ * sinc(0.5); // 0.6366197723675814
+ * sinc(0.5, { normalized: false }); // 0.958851077208406
  */
-export function sinc(x: number): number;
-export function sinc(x: number[]): number[];
-export function sinc(x: VectorMatrix): OutputMatrix;
-export function sinc(x: unknown): unknown;
-export function sinc(x: unknown): unknown {
+export function sinc(x: number, options?: SincOptions | number): number;
+export function sinc(x: number[], options?: SincOptions): number[];
+export function sinc(x: VectorMatrix, options?: SincOptions): OutputMatrix;
+export function sinc(x: unknown, options?: SincOptions | number): unknown;
+export function sinc(x: unknown, options?: SincOptions | number): unknown {
+  if (typeof options === 'number') {
+    if (Number.isNaN(options) && typeof x === 'number') return NaN;
+    if (!Number.isInteger(options) || options < 0) {
+      throw new TypeError('sinc: options must be an object');
+    }
+  } else if (options !== undefined) {
+    if (options === null || typeof options !== 'object' || Array.isArray(options)) {
+      throw new TypeError('sinc: options must be an object');
+    }
+    _onlyKeys('sinc', options, ['normalized']);
+    const { normalized = true } = options;
+    if (typeof normalized !== 'boolean') {
+      throw new TypeError('sinc: normalized must be a boolean');
+    }
+    if (!normalized) return sincUnnormalized(x);
+  }
   if (typeof x === 'number') return sincScalar(x);
-  if (Array.isArray(x)) return x.map(sinc);
+  if (Array.isArray(x)) return x.map((v: unknown) => sinc(v));
   if (matrixVector(x)) {
     return vectorResult(x, (vectorMatrixEntries('sinc', x) as number[]).map(sincScalar));
   }

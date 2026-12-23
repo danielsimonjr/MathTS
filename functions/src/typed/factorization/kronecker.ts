@@ -19,7 +19,7 @@
  */
 
 import { degreeIn, fromTerms, unkey, type MultiPoly } from './multi-poly.js';
-import { trim, type IntPoly } from './integer-poly.js';
+import { trimIntPoly, type IntPoly } from './integer-poly.js';
 
 /**
  * One substitution base per variable of `p`: `bases[0] = 1`,
@@ -87,7 +87,7 @@ export function substitute(p: MultiPoly, bases: bigint[]): IntPoly {
     const idx = Number(deg);
     out[idx] += coeff;
   }
-  return trim(out);
+  return trimIntPoly(out);
 }
 
 /**
@@ -111,7 +111,7 @@ export function backSubstitute(
   vars: string[]
 ): MultiPoly | null {
   const n = bases.length;
-  const trimmed = trim(u);
+  const trimmed = trimIntPoly(u);
   const entries: Array<[number[], bigint]> = [];
   for (let e = 0; e < trimmed.length; e += 1) {
     const coeff = trimmed[e];

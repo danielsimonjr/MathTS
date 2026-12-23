@@ -480,8 +480,8 @@ no duplicated implementation. They let consumers install a focused domain.
 
 Per-package edges (source of truth: each `package.json`; generated form:
 `DEPENDENCY_GRAPH.md`, not committed). `dependency-graph.json` reports
-1 runtime circular dependency and 3 type-only circular dependencies; `repo-tools map` reports
-1 runtime and 4 type-only (see the Verification table).
+1 runtime circular dependency and 1 type-only circular dependency; `repo-tools map` reports
+1 runtime and 2 type-only (see the Verification table).
 
 ```
 typed-function

@@ -395,6 +395,8 @@ describe('arithmetic — matrix helpers + pool lifecycle', () => {
 
     const mv = matvec(A, 2, 3, Float64Array.from([1, 1, 1]));
     expect(Array.from(mv)).toEqual([6, 15]);
+    // A stack of matrices (#1704).
+    expect(matvec([[[1, 2]], [[3, 4]]], [1, 1])).toEqual([[3], [7]]);
 
     const o = outer(Float64Array.from([1, 2]), Float64Array.from([3, 4]));
     expect(Array.from(o)).toEqual([3, 4, 6, 8]);

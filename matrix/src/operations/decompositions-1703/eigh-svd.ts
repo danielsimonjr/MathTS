@@ -246,13 +246,14 @@ function householderTridiag(S: number[][]): {
 /**
  * Implicit QL algorithm with Wilkinson shift on symmetric tridiagonal `(diag, off)`
  * accumulating eigenvectors directly into `Q` (`n × n`, columns are eigenvectors).
- * Returns eigenvalues and eigenvectors sorted in ascending order.
+ * Returns eigenvalues and eigenvectors sorted in ascending order. `fn` names the caller in an error.
  */
-function symTridiagQL(
+export function symTridiagQL(
   diagIn: Float64Array,
   offIn: Float64Array,
   Q: number[][],
-  computeVectors: boolean
+  computeVectors: boolean,
+  fn = 'eigh'
 ): { values: number[]; vectors: number[][] } {
   const n = diagIn.length;
   const d = new Float64Array(diagIn);
@@ -272,8 +273,8 @@ function symTridiagQL(
         if (iter++ >= maxIter) {
           throw new NumericError({
             reason: 'convergence',
-            fn: 'eigh',
-            message: 'eigh: symmetric tridiagonal QL iteration did not converge',
+            fn,
+            message: `${fn}: symmetric tridiagonal QL iteration did not converge`,
           });
         }
         let g = (d[l + 1] - d[l]) / (2 * e[l]);

@@ -1,4 +1,3 @@
-import { isMap } from '../guards/is.js';
 import {
   NATIVE_MATRIX_BRAND,
   ObjectWrappingMap,
@@ -29,37 +28,18 @@ import {
 import { accessFactory } from '../node/subset/access.js';
 import { assignFactory } from '../node/subset/assign.js';
 import { MAX_COMPILE_DEPTH } from '../sandbox/limits.js';
+import { rememberDefinition } from './function-definitions.js';
+import { withStackFrame } from './nested-calls.js';
+import { testCondition } from './test-condition.js';
+import { compileWorksheetNode, matrixLiterals } from './worksheet-nodes.js';
+import { worksheetIndexOrigin, shiftIndex } from './index-origin.js';
+import { scopeMap, type CompiledNode, type Scope } from './scope-types.js';
+import { compileUnitOperand } from './unit-operands.js';
+import { isWorksheetNode } from '../node/worksheet-node-shape.js';
 import type { MathNode } from '../node/Node.js';
 
-/**
- * A Map-like scope with has/get/set methods.
- */
-export interface Scope {
-  has(key: string): boolean;
-  get(key: string): unknown;
-  set(key: string, value: unknown): void;
-}
-
-function isScopeMap(scope: Scope): scope is Map<string, unknown> {
-  return isMap(scope);
-}
-
-/** Keep a full map intact and forward the three operations of a minimal compiler scope. */
-export function scopeMap(scope: Scope): Map<string, unknown> {
-  if (isScopeMap(scope)) return scope;
-  return new (class extends Map<string, unknown> {
-    override get(key: string) {
-      return scope.get(key);
-    }
-    override has(key: string) {
-      return scope.has(key);
-    }
-    override set(key: string, value: unknown) {
-      scope.set(key, value);
-      return this;
-    }
-  })();
-}
+export { scopeMap };
+export type { Scope };
 
 function isScope(value: Scope | Record<string, unknown>): value is Scope {
   return (
@@ -78,9 +58,6 @@ export interface CompiledExpression {
 
 /** A math-namespace function resolved and invoked dynamically at runtime. */
 type MathFunction = (...args: unknown[]) => unknown;
-
-// This host setting uses a symbol so it cannot be resolved as an expression name.
-const MATRIX_LITERALS = Symbol.for('mathts.expression.matrixLiterals');
 
 /**
  * Duck-typed discriminant flags this tree-walker reads off a parsed node.
@@ -158,12 +135,6 @@ export function compile(node: MathNode, mathScope: Record<string, unknown>): Com
 }
 
 /**
- * Internal type for compiled node evaluation functions.
- * Matches the mathjs _compile signature: (scope, args, context) => value
- */
-type EvalFunction = (scope: Scope, args: Record<string, unknown>, context: unknown) => unknown;
-
-/**
  * Compile a single AST node into an evaluation function.
  *
  * @param node - AST node
@@ -176,7 +147,7 @@ function compileNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   if (depth >= MAX_COMPILE_DEPTH) {
     throw new Error(`expression exceeds compile depth ${MAX_COMPILE_DEPTH}`);
   }
@@ -227,13 +198,18 @@ function compileNode(
   if (n.isIndexNode) {
     return compileIndexNode(node, math, argNames, nextDepth);
   }
+  if (isWorksheetNode(node)) {
+    return compileWorksheetNode(node, math, argNames, (child, names) =>
+      compileNode(child, math, names, nextDepth)
+    );
+  }
 
   throw new Error(`Unknown node type: ${node.type || node.constructor?.name}`);
 }
 
 // ---- Individual node compilers ----
 
-function compileConstantNode(node: MathNode): EvalFunction {
+function compileConstantNode(node: MathNode): CompiledNode {
   const value = (node as MathNode & { value: unknown }).value;
   return function evalConstantNode() {
     return value;
@@ -254,7 +230,7 @@ function compileSymbolNode(
   node: MathNode,
   math: Record<string, unknown>,
   argNames: Record<string, boolean>
-): EvalFunction {
+): CompiledNode {
   const name = (node as MathNode & { name: string }).name;
 
   if (argNames[name] === true) {
@@ -281,7 +257,8 @@ function compileSymbolNode(
   // Valueless unit symbols (`km`, `s`, …) are not own properties of the math
   // namespace. Resolve them through the trusted Unit constructor when the
   // name is a real unit. A same-named function already on `math` (for
-  // example `min`) keeps the branch above. User scope still wins.
+  // example `min`) keeps the branch above, except as an operand (compileUnitOperand).
+  // User scope still wins.
   const unitCtor = math.Unit as
     | {
         isValuelessUnit?: (unitName: string) => boolean;
@@ -315,7 +292,7 @@ function compileOperatorNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const opNode = node as MathNode & { fn: string; args: MathNode[] };
   const fnName: string = opNode.fn;
 
@@ -330,13 +307,15 @@ function compileOperatorNode(
   // scope, so it can short-circuit without evaluating the other side.
   if (fn.rawArgs === true) {
     const rawNodes = opNode.args;
-    return function evalOperatorNodeRaw(scope: Scope) {
-      return fn(rawNodes, math, scope);
+    // The operands may name parameters of an enclosing expression function (`f(a) = a and b`).
+    return function evalOperatorNodeRaw(scope: Scope, args: Record<string, unknown>) {
+      return fn(rawNodes, math, rawArgsScope(scope, args));
     };
   }
 
-  const evalArgs: EvalFunction[] = opNode.args.map((arg) =>
-    compileNode(arg, math, argNames, depth)
+  const evalArgs: CompiledNode[] = opNode.args.map(
+    (arg) =>
+      compileUnitOperand(fnName, arg, math, argNames) ?? compileNode(arg, math, argNames, depth)
   );
 
   // Optimize for common arity
@@ -374,7 +353,7 @@ function compileFunctionNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const fnNodeOuter = node as MathNode & {
     args: MathNode[];
     fn: MathNode & {
@@ -418,11 +397,11 @@ function compileFunctionNode(
           );
           return (shadow as MathFunction)(...values);
         }
-        return staticFn(rawNodes, math, scope);
+        return staticFn(rawNodes, math, rawArgsScope(scope, args));
       };
     }
 
-    const evalArgs: EvalFunction[] = fnNodeOuter.args.map((arg) =>
+    const evalArgs: CompiledNode[] = fnNodeOuter.args.map((arg) =>
       compileNode(arg, math, argNames, depth)
     );
     const rawNodes = fnNodeOuter.args;
@@ -506,7 +485,7 @@ function compileFunctionNode(
     fnNode.index.isObjectProperty &&
     fnNode.index.isObjectProperty()
   ) {
-    const evalArgs: EvalFunction[] = fnNodeOuter.args.map((arg) =>
+    const evalArgs: CompiledNode[] = fnNodeOuter.args.map((arg) =>
       compileNode(arg, math, argNames, depth)
     );
     const evalObject = compileNode(fnNode.object as MathNode, math, argNames, depth);
@@ -527,7 +506,7 @@ function compileFunctionNode(
   }
 
   // General fallback (computed accessor, etc.)
-  const evalArgs: EvalFunction[] = fnNodeOuter.args.map((arg) =>
+  const evalArgs: CompiledNode[] = fnNodeOuter.args.map((arg) =>
     compileNode(arg, math, argNames, depth)
   );
   const evalFn = compileNode(fnNode, math, argNames, depth);
@@ -554,8 +533,8 @@ function compileParameterCall(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
-  const evalArgs: EvalFunction[] = argNodes.map((arg) => compileNode(arg, math, argNames, depth));
+): CompiledNode {
+  const evalArgs: CompiledNode[] = argNodes.map((arg) => compileNode(arg, math, argNames, depth));
   return function evalParameterCall(scope: Scope, args: Record<string, unknown>, context: unknown) {
     // `argNames` marks `name` as a parameter, so `args` (a prototype chain of plain objects that
     // the function assignment compiler builds) holds it.
@@ -584,15 +563,14 @@ function compileArrayNode(
   argNames: Record<string, boolean>,
   depth: number,
   nested = false
-): EvalFunction {
+): CompiledNode {
   const items = (node as MathNode & { items: MathNode[] }).items;
-  const evalItems: EvalFunction[] = items.map((item) =>
+  const evalItems: CompiledNode[] = items.map((item) =>
     (item as MathNode & NodeFlags).isArrayNode === true && depth < MAX_COMPILE_DEPTH
       ? compileArrayNode(item, math, argNames, depth + 1, true)
       : compileNode(item, math, argNames, depth)
   );
-  const useMatrix = (math as Record<symbol, (() => boolean) | undefined>)[MATRIX_LITERALS];
-  const matrix = !nested && useMatrix?.() ? (math.matrix as MathFunction) : undefined;
+  const matrix = !nested && matrixLiterals(math) ? (math.matrix as MathFunction) : undefined;
   return function evalArrayNode(scope: Scope, args: Record<string, unknown>, context: unknown) {
     const values = evalItems.map((e) => e(scope, args, context));
     return matrix ? matrix(values) : values;
@@ -604,7 +582,7 @@ function compileAssignmentNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const asgNode = node as MathNode & {
     value: MathNode;
     name?: string;
@@ -766,7 +744,7 @@ function compileBlockNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const blocks = (node as MathNode & { blocks: Array<{ node: MathNode; visible: boolean }> })
     .blocks;
   const evalBlocks = blocks.map((block) => ({
@@ -798,7 +776,7 @@ function compileConditionalNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const condNode = node as MathNode & {
     condition: MathNode;
     trueExpr: MathNode;
@@ -825,10 +803,10 @@ function compileObjectNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const properties = (node as MathNode & { properties: Record<string, MathNode> }).properties;
   const keys = Object.keys(properties);
-  const evalProps: Array<{ key: string; evaluate: EvalFunction }> = keys.map((key) => ({
+  const evalProps: Array<{ key: string; evaluate: CompiledNode }> = keys.map((key) => ({
     key,
     evaluate: compileNode(properties[key], math, argNames, depth),
   }));
@@ -850,7 +828,7 @@ function compileRangeNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const rangeFn = math.range as MathFunction | undefined;
   if (!rangeFn) {
     throw new Error('Function "range" missing in math namespace (required for range expressions)');
@@ -881,9 +859,9 @@ function compileRelationalNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const relNode = node as MathNode & { params: MathNode[]; conditionals: string[] };
-  const compiled: EvalFunction[] = relNode.params.map((p) => compileNode(p, math, argNames, depth));
+  const compiled: CompiledNode[] = relNode.params.map((p) => compileNode(p, math, argNames, depth));
   const conditionals: string[] = relNode.conditionals;
 
   return function evalRelationalNode(
@@ -914,14 +892,14 @@ function compileFunctionAssignmentNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const faNode = node as MathNode & { params: string[]; expr: MathNode; name: string };
   const childArgNames: Record<string, boolean> = Object.create(argNames);
   for (const param of faNode.params) {
     childArgNames[param] = true;
   }
 
-  const evalExpr = compileNode(faNode.expr, math, childArgNames, depth);
+  const evalExpr = withStackFrame(compileNode(faNode.expr, math, childArgNames, depth));
   const bodyText = String(faNode.expr);
   const name: string = faNode.name;
   const params: string[] = faNode.params;
@@ -945,6 +923,7 @@ function compileFunctionAssignmentNode(
     // The declared name is the function's `.name` (#1580); the closure variable
     // would otherwise infer the name `fn`.
     Object.defineProperty(fn, 'name', { value: name, configurable: true });
+    rememberDefinition(fn, { params, body: faNode.expr });
     scope.set(name, fn);
     return fn;
   };
@@ -955,7 +934,7 @@ function compileAccessorNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const accNode = node as MathNode & {
     object: MathNode;
     optionalChaining?: boolean;
@@ -1012,7 +991,7 @@ function compileIndexNode(
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,
   depth: number
-): EvalFunction {
+): CompiledNode {
   const dimensionNodes = (node as MathNode & { dimensions: MathNode[] }).dimensions;
   // `end` support (mathjs parity): inside dimension i of `A[...]`, the symbol
   // `end` resolves to the size of A along that dimension (1-based last index).
@@ -1026,7 +1005,7 @@ function compileIndexNode(
           (n as { name?: string }).name === 'end'
       )?.length ?? 0
   );
-  const evalDimensions: EvalFunction[] = dimensionNodes.map((dim, i) => {
+  const evalDimensions: CompiledNode[] = dimensionNodes.map((dim, i) => {
     if (usesEnd[i]) {
       const childArgNames: Record<string, boolean> = Object.create(argNames);
       childArgNames.end = true;
@@ -1034,10 +1013,11 @@ function compileIndexNode(
     }
     return compileNode(dim, math, argNames, depth);
   });
-  const anyEnd = usesEnd.some((n) => n > 0);
+  const originOf = worksheetIndexOrigin(math);
 
   return function evalIndexNode(scope: Scope, args: Record<string, unknown>, context: unknown) {
-    const dimensions = evalDimensions.map((e, i) => {
+    const shift = originOf === undefined ? 0 : originOf(scope) - 1;
+    let dimensions = evalDimensions.map((e, i) => {
       if (usesEnd[i]) {
         const sizeFn = math.size as ((x: unknown) => unknown) | undefined;
         if (!sizeFn || context === undefined || context === null) {
@@ -1046,12 +1026,12 @@ function compileIndexNode(
         const s = sizeFn(context) as { valueOf(): unknown };
         const sizes = (Array.isArray(s) ? s : (s.valueOf() as number[])) as number[];
         const childArgs: Record<string, unknown> = Object.create(args);
-        childArgs.end = sizes[i];
+        childArgs.end = (sizes[i] as number) + shift;
         return e(scope, childArgs, context);
       }
       return e(scope, args, context);
     });
-    void anyEnd;
+    if (shift !== 0) dimensions = dimensions.map((dim) => shiftIndex(dim, -shift, math));
     // Use math.index if available
     if (math.index) {
       return (math.index as MathFunction)(...dimensions);
@@ -1082,36 +1062,4 @@ function rawArgsScope(scope: Scope, args: Record<string, unknown>): Scope {
   if (params.size === 0) return scope;
   // A `Map` view (as mathjs passes), so `node.evaluate(scope)` accepts it.
   return new PartitionedMap(scopeMap(scope), params, new Set(params.keys()));
-}
-
-/**
- * Test whether a condition is truthy.
- * Handles numbers, booleans, strings, BigNumbers, Complex numbers.
- */
-function testCondition(condition: unknown): boolean {
-  if (
-    typeof condition === 'number' ||
-    typeof condition === 'boolean' ||
-    typeof condition === 'string'
-  ) {
-    return !!condition;
-  }
-
-  if (condition) {
-    const c = condition as { isZero?: () => boolean; re?: unknown; im?: unknown };
-    // BigNumber
-    if (typeof c.isZero === 'function') {
-      return !c.isZero();
-    }
-    // Complex
-    if (c.re !== undefined || c.im !== undefined) {
-      return !!(c.re || c.im);
-    }
-  }
-
-  if (condition === null || condition === undefined) {
-    return false;
-  }
-
-  throw new TypeError(`Unsupported type of condition "${typeof condition}"`);
 }

@@ -18,6 +18,7 @@ import type { CompiledExpression } from '../compiler/compile.js';
 import type { EvaluateOptions } from './evaluate.js';
 import type { MathNode } from '../node/Node.js';
 import type { Scope } from '../compiler/compile.js';
+import type { ParseOptions } from '../parsing/parse.js';
 
 export { defaultMathScope };
 
@@ -29,9 +30,15 @@ export interface CallableCompiledExpression extends CompiledExpression {
   (scope?: Record<string, unknown> | Scope): unknown;
 }
 
-/** Ready-to-call parse (no factory bootstrap). */
-export function parse(expr: string): MathNode {
-  return getDefaultParse()(expr);
+/**
+ * Ready-to-call parse (no factory bootstrap).
+ *
+ * @param expr - The expression
+ * @param options - Grammar options, such as `{ worksheet: true }`. An index is not one, so
+ *   `texts.map(parse)` works
+ */
+export function parse(expr: string, options?: ParseOptions): MathNode {
+  return typeof options === 'object' ? getDefaultParse()(expr, options) : getDefaultParse()(expr);
 }
 
 /** Ready-to-call evaluate against the default math scope. */
@@ -43,12 +50,14 @@ export function evaluate(
   return getDefaultEvaluate()(expr, scope, options);
 }
 
+const OPTION_KEYS = ['unsafe', 'definitions', 'safe', 'policy'];
+
 function isEvaluateOptions(x: unknown): x is EvaluateOptions {
   return (
     typeof x === 'object' &&
     x !== null &&
     !('has' in x) &&
-    ('unsafe' in x || Object.keys(x).length === 0)
+    (OPTION_KEYS.some((key) => key in x) || Object.keys(x).length === 0)
   );
 }
 

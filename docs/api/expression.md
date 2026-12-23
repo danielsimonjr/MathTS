@@ -308,9 +308,9 @@ compiled.evaluate({ x: 2 }); // 4
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-expression` (124 exports).
+> `@danielsimonjr/mathts-expression` (132 exports).
 
-### Functions (91)
+### Functions (96)
 
 `compile`
 `compileExpression`
@@ -363,6 +363,7 @@ compiled.evaluate({ x: 2 }); // 4
 `createSumTransform`
 `createSymbolNode`
 `createVarianceTransform`
+`createWorksheet`
 `defineScalarOperator`
 `enumerateScalars`
 `escapeMathML`
@@ -382,6 +383,7 @@ compiled.evaluate({ x: 2 }); // 4
 `hasScalarUnaryOperator`
 `isAssociativeWith`
 `isCustomScalarOperator`
+`isWorksheetNode`
 `listCustomScalarOperators`
 `mapScalar`
 `mathMLDocument`
@@ -403,9 +405,13 @@ compiled.evaluate({ x: 2 }); // 4
 `scalarTupleParts`
 `setStringSubset`
 `toMathMLSymbol`
+`vectorize`
+`WorksheetError`
+`worksheetNodeFor`
 
-### Constants & values (15)
+### Constants & values (16)
 
+`DEFAULT_SYSTEM_VARIABLES`
 `defaultMathScope`
 `docs`
 `embeddedDocs`
@@ -422,7 +428,7 @@ compiled.evaluate({ x: 2 }); // 4
 `SCALAR_UNARY_OPERATOR_NAMES`
 `SCALAR_UNARY_OPERATORS`
 
-### Classes & types (18)
+### Classes & types (20)
 
 `AccessorNode`
 `ArrayNode`
@@ -439,8 +445,10 @@ compiled.evaluate({ x: 2 }); // 4
 `ParenthesisNode`
 `Parser`
 `RangeNode`
+`RangeVariable`
 `RelationalNode`
 `ResultSet`
 `SymbolNode`
+`Worksheet`
 
 <!-- END GENERATED EXPORT INDEX -->

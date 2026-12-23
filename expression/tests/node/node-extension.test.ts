@@ -3,7 +3,7 @@
  * exercises `isNode`, `forEach`, `map`, `traverse`, `clone`, `toJSON`, and `_toString`.
  */
 import { describe, it, expect } from 'vitest';
-import { createNode } from '../../src/node/Node.js';
+import { createNode } from '../../src/node/create-node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
 import { isNode } from '../../src/guards/is.js';
 

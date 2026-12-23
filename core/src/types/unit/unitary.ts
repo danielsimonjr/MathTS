@@ -126,12 +126,24 @@ function extractMatrix(
  * $A^T A = I$) and complex matrices ($A^\dagger A = I$).
  *
  * @param matrix - 2-D array of numbers/Complex values or `IMatrix`
- * @param tol - Maximum elementwise deviation from the identity matrix (default `1e-10`)
+ * @param tolOrOptions - Maximum elementwise deviation from the identity matrix (default `1e-10`),
+ *   or `{ tolerance, normalized }`. With `normalized: false` (Wolfram `Normalized -> False`) the
+ *   columns must be orthogonal, but can have any length (#1704)
  * @returns `true` if `matrix` is non-empty, square, finite, and unitary within `tol`
  * @throws TypeError if `matrix` is not a valid 2-D matrix or `tol` is not a number
  * @throws RangeError if `tol < 0` or `tol` is NaN
  */
-export function UnitaryMatrixQ(matrix: UnitaryMatrixInput, tol = 1e-10): boolean {
+export function UnitaryMatrixQ(
+  matrix: UnitaryMatrixInput,
+  tolOrOptions: number | { readonly tolerance?: number; readonly normalized?: boolean } = 1e-10
+): boolean {
+  const { tolerance: tol = 1e-10, normalized = true } =
+    typeof tolOrOptions === 'object' && tolOrOptions !== null
+      ? tolOrOptions
+      : { tolerance: tolOrOptions };
+  if (typeof normalized !== 'boolean') {
+    throw new TypeError('UnitaryMatrixQ: normalized must be a boolean');
+  }
   if (typeof tol !== 'number') {
     throw new TypeError('UnitaryMatrixQ: tol must be a number');
   }
@@ -154,6 +166,7 @@ export function UnitaryMatrixQ(matrix: UnitaryMatrixInput, tol = 1e-10): boolean
         sumRe += a.re * b.re + a.im * b.im;
         sumIm += a.re * b.im - a.im * b.re;
       }
+      if (i === j && !normalized) continue;
       const targetRe = i === j ? 1 : 0;
       if (Math.hypot(sumRe - targetRe, sumIm) > tol) {
         return false;

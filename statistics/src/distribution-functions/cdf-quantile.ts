@@ -14,7 +14,7 @@ import { chiSquaredDist as chiSquared } from '../families/chi-squared.js';
 import { fDist as fisherF } from '../families/fisher-f.js';
 import { gammaDist as gammaD, type GammaDistOptions } from '../families/gamma.js';
 import { betaDist as betaD } from '../families/beta.js';
-import { betaincScalar, gammaincpScalar } from '@danielsimonjr/mathts-core/special';
+import { betaincClosedScalar, gammaincpScalar } from '@danielsimonjr/mathts-core/special';
 
 /** True when any argument is NaN. The distribution constructors throw on a NaN parameter. */
 function nanIn(...xs: number[]): boolean {
@@ -58,7 +58,8 @@ export const fSF = (x: number, d1: number, d2: number): number => {
   if (!(d1 > 0) || !(d2 > 0) || Number.isNaN(x)) return NaN;
   if (x <= 0) return 1;
   if (x === Number.POSITIVE_INFINITY) return 0;
-  return betaincScalar(d2 / 2, d1 / 2, d2 / (d2 + d1 * x));
+  const s = d2 + d1 * x;
+  return betaincClosedScalar(d2 / s, d2 / 2, d1 / 2, (d1 * x) / s);
 };
 
 /**
@@ -143,5 +144,5 @@ export function studentTTwoSidedP(t: number, df: number): number {
   if (Number.isNaN(t)) return NaN;
   if (!Number.isFinite(t)) return 0;
   if (t === 0) return 1;
-  return betaincScalar(df / 2, 0.5, df / (df + t * t));
+  return betaincClosedScalar(df / (df + t * t), df / 2, 0.5, (t * t) / (df + t * t));
 }

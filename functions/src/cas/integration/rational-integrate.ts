@@ -21,7 +21,7 @@ import {
   type Poly,
 } from '../../typed/polynomial/ideal.js';
 import {
-  trim as trimIntPoly,
+  trimIntPoly,
   mul as mulIntPoly,
   exactDivide as exactDivideIntPoly,
   type IntPoly,

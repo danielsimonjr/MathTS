@@ -154,13 +154,20 @@ export interface TemporalData<V = number> {
   readonly processKind: string;
 }
 
+/**
+ * The fields that every time series or event series object has: the results of `RandomFunction`
+ * and of the `TimeSeries*` operations, and the objects that `TimeSeries()` and `EventSeries()`
+ * return.
+ */
+export interface SeriesRecord<V = number> {
+  readonly kind: 'TimeSeries' | 'EventSeries';
+  readonly timestamps: readonly number[];
+  readonly values: readonly V[];
+}
+
 /** Accepted input formats for time-series and event-series operations. */
 export type SeriesInput<V = number> =
-  | TimeSeriesData<V>
-  | EventSeriesData<V>
-  | TemporalData<V>
-  | readonly (readonly [number | Date, V])[]
-  | readonly V[];
+  SeriesRecord<V> | TemporalData<V> | readonly (readonly [number | Date, V])[] | readonly V[];
 
 /** Row-oriented tabular data (`Record<string, unknown>[]`). */
 export type RowTable = readonly Record<string, unknown>[];
@@ -904,10 +911,13 @@ export function normalizeSpatialRegion(region: SpatialRegion, fn: string): Norma
     });
   }
   if (typeof region === 'object' && region !== null) {
-    if ('bounds' in region && Array.isArray(region.bounds)) {
-      return normalizeSpatialRegion(region.bounds, fn);
-    }
-    if ('center' in region && 'radius' in region) {
+    // A normalized ball has its bounding box too, so the center and the radius decide first.
+    if (
+      'center' in region &&
+      'radius' in region &&
+      region.center !== undefined &&
+      region.radius !== undefined
+    ) {
       const center = assertStochasticFiniteVector(region.center, 'region.center', fn, 1);
       const radius = assertPositiveFinite(region.radius, 'region.radius', fn);
       const d = center.length;
@@ -920,6 +930,9 @@ export function normalizeSpatialRegion(region: SpatialRegion, fn: string): Norma
         radius,
         volume: unitBallVolume(d) * Math.pow(radius, d),
       });
+    }
+    if ('bounds' in region && Array.isArray(region.bounds)) {
+      return normalizeSpatialRegion(region.bounds, fn);
     }
   }
   throw new TypeError(`${fn}: region must be [[lo, hi], ...], { bounds }, or { center, radius }`);
@@ -1048,10 +1061,10 @@ export function createFrozenEventSeries<V>(
   });
 }
 
-/** Type guard for {@link TimeSeriesData} or {@link EventSeriesData} or {@link TemporalData}. */
+/** Type guard for a {@link SeriesRecord} or a {@link TemporalData} object. */
 export function isSeriesObject<V = number>(
   input: unknown
-): input is TimeSeriesData<V> | EventSeriesData<V> | TemporalData<V> {
+): input is SeriesRecord<V> | TemporalData<V> {
   if (typeof input !== 'object' || input === null) return false;
   const rec = input as { kind?: unknown; timestamps?: unknown; values?: unknown };
   return (

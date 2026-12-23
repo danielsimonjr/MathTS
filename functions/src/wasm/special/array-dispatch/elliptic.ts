@@ -119,59 +119,66 @@ function _carlsonRD(x: number, y: number, z: number): number {
   return 3.0 * sum + fac / (zz * zz * Math.sqrt(zz));
 }
 
+/** `RC(1, 1 + e)` for `e > -1`. */
+function _carlsonRCNearOne(e: number): number {
+  if (Math.abs(e) < 1e-3) {
+    // atan(sqrt(e)) / sqrt(e)
+    return 1 - e * (1 / 3 - e * (1 / 5 - e * (1 / 7 - e * (1 / 9 - e * (1 / 11 - e / 13)))));
+  }
+  const root = Math.sqrt(Math.abs(e));
+  return (e > 0 ? Math.atan(root) : Math.atanh(root)) / root;
+}
+
+/** RJ by the duplication theorem of B. C. Carlson, Numer. Algorithms 10 (1995), algorithm 4. */
 function _carlsonRJ(x: number, y: number, z: number, p: number): number {
-  if (x < 0 || y < 0 || z < 0 || p === 0) return NaN;
+  if (x < 0 || y < 0 || z < 0 || !(p > 0)) return NaN;
   let xx = x;
   let yy = y;
   let zz = z;
   let pp = p;
-  let sum = 0.0;
-  let fac = 1.0;
-  for (let i = 0; i < 50; i++) {
+  let sum = 0;
+  let fac = 1;
+  // (p - x)(p - y)(p - z) / 64^i, as three factors so that the product keeps its range
+  let delta = [p - x, p - y, p - z];
+  for (let i = 0; i < 1100; i++) {
+    const ave = (xx + yy + zz + 2 * pp) / 5;
+    const dx = 1 - xx / ave;
+    const dy = 1 - yy / ave;
+    const dz = 1 - zz / ave;
+    // The terms of order 6 that the series leaves out are below the rounding error.
+    if (Math.max(Math.abs(dx), Math.abs(dy), Math.abs(dz), Math.abs(1 - pp / ave)) < 1.5e-3) {
+      const dp = -(dx + dy + dz) / 2;
+      const p2 = dp * dp;
+      const e2 = dx * dy + dx * dz + dy * dz - 3 * p2;
+      const e3 = dx * dy * dz + 2 * e2 * dp + 4 * p2 * dp;
+      const e4 = (2 * dx * dy * dz + e2 * dp + 3 * p2 * dp) * dp;
+      const e5 = dx * dy * dz * p2;
+      const series =
+        1 -
+        (3 * e2) / 14 +
+        e3 / 6 +
+        (9 * e2 * e2) / 88 -
+        (3 * e4) / 22 -
+        (9 * e2 * e3) / 52 +
+        (3 * e5) / 26;
+      return 6 * sum + (fac * series) / (ave * Math.sqrt(ave));
+    }
     const sx = Math.sqrt(xx);
     const sy = Math.sqrt(yy);
     const sz = Math.sqrt(zz);
+    const sp = Math.sqrt(pp);
+    const e =
+      (delta[0] / (sp + sx) ** 2) * (delta[1] / (sp + sy) ** 2) * (delta[2] / (sp + sz) ** 2);
+    sum += (fac / (sp + sx) / (sp + sy) / (sp + sz)) * _carlsonRCNearOne(e);
     const lam = sx * sy + sy * sz + sz * sx;
-    const alpha = pp * (sx + sy + sz) + sx * sy * sz;
-    const beta = pp * (pp + lam) * (pp + lam);
-    sum += fac * _carlsonRC(alpha * alpha, beta);
-    fac /= 4.0;
-    xx = (xx + lam) / 4.0;
-    yy = (yy + lam) / 4.0;
-    zz = (zz + lam) / 4.0;
-    pp = (pp + lam) / 4.0;
-    const ave = (xx + yy + zz + pp + pp) / 5.0;
-    const dx = (ave - xx) / ave;
-    const dy = (ave - yy) / ave;
-    const dz = (ave - zz) / ave;
-    const dp = (ave - pp) / ave;
-    if (
-      Math.abs(dx) < 1e-16 &&
-      Math.abs(dy) < 1e-16 &&
-      Math.abs(dz) < 1e-16 &&
-      Math.abs(dp) < 1e-16
-    ) {
-      const xyz = dx * dy + dy * dz + dz * dx;
-      const p2 = dp * dp;
-      const e2 = xyz - 3.0 * p2;
-      const e3 = dx * dy * dz + 2.0 * xyz * dp - 3.0 * p2 * dp;
-      const e4 = (2.0 * dx * dy * dz + xyz * dp + 3.0 * p2 * dp) * dp;
-      const e5 = dx * dy * dz * p2;
-      return (
-        3.0 * sum +
-        (fac *
-          (1.0 +
-            e2 * (-3.0 / 14.0) +
-            e3 / 6.0 +
-            e2 * e2 * (9.0 / 88.0) -
-            e4 * (45.0 / 132.0) +
-            e5 * (-5.0 / 44.0) +
-            e3 * e2 * (-3.0 / 44.0))) /
-          (ave * ave * Math.sqrt(ave))
-      );
-    }
+    fac /= 4;
+    delta = [delta[0] / 4, delta[1] / 4, delta[2] / 4];
+    xx = (xx + lam) / 4;
+    yy = (yy + lam) / 4;
+    zz = (zz + lam) / 4;
+    pp = (pp + lam) / 4;
   }
-  return 3.0 * sum + fac / (pp * pp * Math.sqrt(pp));
+  return NaN;
 }
 
 // ---------------------------------------------------------------------------
@@ -303,7 +310,7 @@ export function carlsonRDJS(xs: Float64Array, ys: Float64Array, zs: Float64Array
  *
  * The function reads element `i` of each input array and writes element `i` of a new
  * array. It does not change the inputs.
- * An element with a negative `x`, `y` or `z`, or with `p` equal to 0, gives NaN.
+ * An element with a negative `x`, `y` or `z`, or with `p <= 0`, gives NaN.
  */
 export function carlsonRJJS(
   xs: Float64Array,
@@ -385,7 +392,7 @@ export function carlsonRDScalar(x: number, y: number, z: number): number {
 /**
  * Return the Carlson integral RJ(x, y, z, p).
  *
- * The result is NaN if `x`, `y` or `z` is negative, or if `p` is 0.
+ * The result is NaN if `x`, `y` or `z` is negative, or if `p <= 0`.
  */
 export function carlsonRJScalar(x: number, y: number, z: number, p: number): number {
   return _carlsonRJ(x, y, z, p);

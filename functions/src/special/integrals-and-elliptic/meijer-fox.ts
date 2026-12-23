@@ -90,6 +90,9 @@ function complexLogGamma(zr: number, zi: number): [number, number] {
   return [re, im];
 }
 
+/** Most steps along the contour of the Mellin–Barnes integral. */
+const MAX_CONTOUR_STEPS = 20_000;
+
 /** Validate a Fox H parameter list `Array<[number, number]>` with positive scaling factors. */
 function validateFoxHList(list: readonly NumericFoxHParam[], fnName: string, label: string): void {
   if (!Array.isArray(list)) {
@@ -269,24 +272,49 @@ function evaluateFoxHMellinBarnes(
   // Vertical contour when delta >= 1 (exponential decay exp(-pi*delta*|t|));
   // parabolic right-bending contour s(t) = c + alpha*t^2 + i*t when delta < 1
   const alpha = delta >= 1 ? 0 : mu > 1e-12 ? 0.15 : 0.08;
-  const h = 0.05;
-  let total = 0;
-  for (let k = 0; k <= 800; k++) {
-    const t = k * h;
-    const sr = c + alpha * t * t;
-    const si = t;
-    const [lpRe, lpIm] = evalLogPhi(sr, si);
-    if (lpRe < -500 && k > 12) break;
-    if (lpRe > 700) {
-      throw new RangeError(`${fnName}: Mellin–Barnes integrand overflowed (divergent parameters)`);
+  // The error of the trapezoidal rule is about exp(-2 pi d / h), d the distance to the next pole.
+  const h = Math.min(0.05, 0.15 * Math.min(c - left, right - c));
+  /** The trapezoidal sum on the contour through `at`, and the sum of the sizes of its terms. */
+  const integrate = (at: number): { total: number; size: number } => {
+    let total = 0;
+    let size = 0;
+    let quiet = 0;
+    for (let k = 0; k <= MAX_CONTOUR_STEPS; k++) {
+      const t = k * h;
+      const [lpRe, lpIm] = evalLogPhi(at + alpha * t * t, t);
+      if (lpRe > 700) {
+        throw new RangeError(
+          `${fnName}: Mellin–Barnes integrand overflowed (divergent parameters)`
+        );
+      }
+      const mag = Math.exp(lpRe);
+      // Re(exp(lp) * (1 - 2*i*alpha*t)) = mag * (cos(lpIm) + 2*alpha*t*sin(lpIm))
+      const weight = k === 0 ? 0.5 : 1;
+      total += weight * mag * (Math.cos(lpIm) + 2 * alpha * t * Math.sin(lpIm));
+      const part = mag * (1 + 2 * alpha * t);
+      size += weight * part;
+      quiet = part <= 1e-18 * size ? quiet + 1 : 0;
+      if (k > 12 && quiet >= 10) return { total, size };
     }
-    const mag = Math.exp(lpRe);
-    // Re(exp(lp) * (1 - 2*i*alpha*t)) = mag * (cos(lpIm) + 2*alpha*t*sin(lpIm))
-    const reVal = mag * (Math.cos(lpIm) + 2 * alpha * t * Math.sin(lpIm));
-    const weight = k === 0 ? 0.5 : 1;
-    total += weight * reVal;
+    throw new RangeError(`${fnName}: the contour integral did not converge`);
+  };
+  let best = integrate(c);
+  // An exponentially small value cancels on a contour that passes far from the saddle point. On
+  // the side without poles the contour can move there.
+  const side = !Number.isFinite(left) ? -1 : !Number.isFinite(right) ? 1 : 0;
+  for (let shift = 1; side !== 0 && shift < 1000; shift *= 1.5) {
+    if (best.size <= 10 * Math.abs(best.total)) break;
+    let next: { total: number; size: number };
+    try {
+      next = integrate(c + side * shift);
+    } catch (error) {
+      if (error instanceof RangeError) break;
+      throw error;
+    }
+    if (next.size > 10 * best.size) break;
+    if (next.size < best.size) best = next;
   }
-  return (h / Math.PI) * total;
+  return (h / Math.PI) * best.total;
 }
 
 /** Validate an array of real numbers for `meijerG`. */

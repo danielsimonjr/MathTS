@@ -160,6 +160,8 @@ export interface Distribution {
   mgf: (t: f64) => f64;
   /** Central moment generating function `E[exp(t * (X - mu))]`. */
   cmgf: (t: f64) => f64;
+  /** Cumulant generating function `log E[exp(t * X)]`. */
+  cgf: (t: f64) => f64;
   /** Factorial moment generating function `E[t^X]`. */
   fmgf: (t: f64) => f64;
   /** `order`-th cumulant `kappa_n` (`order >= 1` integer). */

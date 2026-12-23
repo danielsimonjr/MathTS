@@ -3,18 +3,17 @@
  * and Whittaker functions (`whittakerM`, `whittakerW`) (DLMF Ch. 13).
  *
  * - `HypergeometricU(a, b, z)` / `kummerU(a, b, z)` uses exact terminating polynomials when
- *   `a` or `a - b + 1` is a non-positive integer, peak-centered double-exponential quadrature
- *   of the Laplace integral for `a > 0`, and stable downward recurrence in `a` (DLMF §13.3.7)
- *   for non-integer `a < 0`.
+ *   `a` or `a - b + 1` is a non-positive integer, quadrature of the Laplace integral from its
+ *   peak for `a >= 1`, and stable recurrences in `a` and `b` (DLMF §13.3) for a smaller `a`.
  * - `whittakerM(kappa, mu, z)` evaluates `exp(-z/2) * z^(mu + 1/2) * 1F1(mu - kappa + 1/2; 2*mu + 1; z)`
- *   with Kummer's transformation when helpful to avoid cancellation.
+ *   with Kummer's transformation for a large `z`.
  * - `whittakerW(kappa, mu, z)` evaluates `exp(-z/2) * z^(mu + 1/2) * U(mu - kappa + 1/2, 2*mu + 1, z)`.
  *
  * @packageDocumentation
  */
 
 import { _lgamma } from '@danielsimonjr/mathts-core/special';
-import { binomScalar } from '../gamma-zeta/everyday-scalars.js';
+import { hyp1f1 } from './hypergeometric.js';
 
 /** Sign of `Gamma(v)` for real `v` away from non-positive integer poles. */
 function gammaSignReal(v: number): number {
@@ -23,51 +22,66 @@ function gammaSignReal(v: number): number {
 }
 
 /**
- * Exact terminating polynomial `U(-n, b, z)` for non-negative integer `n` (DLMF §13.2.7):
- * `U(-n, b, z) = sum_{k=0}^n (-1)^{n - k} * C(n, k) * (b + k)_{n - k} * z^k`.
- * Works for all real `b` (including non-positive integers) and all real `z`.
+ * `U(alpha - m, b, z)` from `U(alpha, b, z)` and `U(alpha + 1, b, z)` by the downward recurrence
+ * (DLMF §13.3.7), which is stable for `z > 0`.
  */
-function hyperUPolynomial(n: number, b: number, z: number): number {
-  let sum = 0;
-  let zPow = 1;
-  for (let k = 0; k <= n; k++) {
-    let poch = 1;
-    for (let j = k; j < n; j++) {
-      poch *= b + j;
-    }
-    const sign = (n - k) % 2 === 0 ? 1 : -1;
-    sum += sign * binomScalar(n, k) * poch * zPow;
-    zPow *= z;
+function stepDown(
+  alpha: number,
+  m: number,
+  b: number,
+  z: number,
+  at: number,
+  above: number
+): number {
+  let next = above;
+  let current = at;
+  for (let step = 0; step < m; step++) {
+    const c = alpha - step;
+    const previous = (2 * c - b + z) * current - c * (c - b + 1) * next;
+    next = current;
+    current = previous;
   }
-  return sum;
+  return current;
 }
 
 /**
- * Peak-centered double-exponential quadrature of the Laplace integral for `U(a, b, z)`
- * when `a > 0` and `z > 0` (DLMF §13.4.4):
- * `U(a, b, z) = (z^{-a} / Gamma(a)) * int_0^inf exp(-u) * u^{a-1} * (1 + u/z)^{b-a-1} du`.
+ * Terminating polynomial `U(-n, b, z)` for non-negative integer `n` (DLMF §13.2.7), all real `b`
+ * and `z`. Its alternating sum loses digits as `n` grows; the recurrence does not.
  */
-function hyperUDoubleExp(a: number, b: number, z: number): number {
-  const logPref = -a * Math.log(z) - _lgamma(a);
-  const uCenter = Math.max(1, a);
-  const logCenter = Math.log(uCenter);
-  const h = 0.05;
-  let total = 0;
-  for (let k = -150; k <= 150; k++) {
-    const s = k * h;
-    const arg = 0.5 * Math.PI * Math.sinh(s);
-    const logU = logCenter + arg;
-    if (logU > 700 || logU < -700) continue;
-    const u = Math.exp(logU);
-    if (u > 720) continue;
-    const ch = Math.cosh(s);
-    const logJacobian = Math.log(0.5 * Math.PI * ch);
-    const logIntegrand = logPref - u + a * logU + (b - a - 1) * Math.log1p(u / z) + logJacobian;
-    if (logIntegrand > -745) {
-      total += Math.exp(logIntegrand);
+function hyperUPolynomial(n: number, b: number, z: number): number {
+  return stepDown(0, n, b, z, 1, 0);
+}
+
+/**
+ * `U(a, b, z)` for `a >= 1` and `z > 0` from the Laplace integral (DLMF §13.4.4) in `y = ln u`:
+ * `z^(-a) / Gamma(a) * integral of exp(-e^y + a y) (1 + e^y / z)^(b - a - 1)`. The integrand has
+ * one peak and is analytic for `|Im(y)| < pi / 2`, so the trapezoidal rule converges geometrically
+ * with a step below the width of the peak.
+ */
+function hyperUIntegral(a: number, b: number, z: number): number {
+  const c = b - a - 1;
+  const half = (b - 1 - z) / 2;
+  const root = Math.sqrt(half * half + a * z);
+  const peak = half > 0 ? half + root : (a * z) / (root - half);
+  const share = peak / (peak + z);
+  const curvature = Math.max(peak - c * share * (1 - share), 0.1);
+  const h = Math.min(0.12, 0.5 / Math.sqrt(curvature));
+  const base = c * Math.log1p(peak / z);
+  const center = Math.log(peak);
+  const relative = (y: number): number => {
+    return Math.exp(
+      -peak * Math.expm1(y) + a * y + c * Math.log1p((peak * Math.expm1(y)) / (peak + z))
+    );
+  };
+  let total = 1;
+  for (const side of [1, -1]) {
+    for (let k = 1; ; k++) {
+      const value = relative(side * k * h);
+      total += value;
+      if (value < 1e-18 * total) break;
     }
   }
-  return h * total;
+  return h * total * Math.exp(a * (center - Math.log(z)) - peak + base - _lgamma(a));
 }
 
 /** Large-`z` asymptotic expansion `U(a, b, z) ~ z^{-a} sum (-1)^k (a)_k (a-b+1)_k / (k! z^k)` (DLMF §13.7.3). */
@@ -109,7 +123,7 @@ export function HypergeometricU(a: number, b: number, z: number): number {
   if (!Number.isFinite(a) || !Number.isFinite(b)) return NaN;
 
   // Exact terminating polynomial when a is a non-positive integer
-  if (Number.isInteger(a) && a <= 0) {
+  if (Number.isInteger(a) && a <= 0 && (a === 0 || !(b < 0 && a - b + 1 <= 0 && z > 0))) {
     if (a === 0) return 1;
     if (!Number.isFinite(z)) {
       return z === Infinity ? Infinity : -a % 2 === 0 ? Infinity : -Infinity;
@@ -140,24 +154,31 @@ export function HypergeometricU(a: number, b: number, z: number): number {
     return hyperUAsymptotic(a, b, z);
   }
 
-  if (a > 0) {
-    return hyperUDoubleExp(a, b, z);
+  if (a >= 1) {
+    return hyperUIntegral(a, b, z);
   }
+  if (b < 0) return Math.pow(z, 1 - b) * HypergeometricU(aKummer, 2 - b, z);
+  if (b <= 2) return hyperUSmallB(a, b, z);
+  // A second solution grows faster than U in the recurrence in `a` when `b` is large, so step up
+  // in `b` instead (DLMF §13.3.9), where U is the dominant solution.
+  const steps = Math.ceil(b) - 2;
+  const b0 = b - steps;
+  let previous = hyperUSmallB(a, b0 - 1, z);
+  let current = hyperUSmallB(a, b0, z);
+  for (let step = 0; step < steps; step++) {
+    const c = b0 + step;
+    const next = ((c - 1 + z) * current - (c - a - 1) * previous) / z;
+    previous = current;
+    current = next;
+  }
+  return current;
+}
 
-  // Non-integer a < 0: compute U(a+m, b, z) and U(a+m+1, b, z) with a+m in (0, 1],
-  // then step down via the stable dominant direction (DLMF §13.3.7):
-  //   U(alpha - 1, b, z) = (2*alpha - b + z) * U(alpha, b, z) - alpha*(alpha - b + 1) * U(alpha + 1, b, z)
-  const m = Math.ceil(-a);
-  const aPos = a + m; // in (0, 1]
-  let uNext = hyperUDoubleExp(aPos + 1, b, z);
-  let uCurr = hyperUDoubleExp(aPos, b, z);
-  for (let step = 0; step < m; step++) {
-    const alpha = aPos - step;
-    const uPrev = (2 * alpha - b + z) * uCurr - alpha * (alpha - b + 1) * uNext;
-    uNext = uCurr;
-    uCurr = uPrev;
-  }
-  return uCurr;
+/** `U(a, b, z)` for `a < 1` and `0 <= b <= 2`, from the integral at `1 <= a + m < 2`. */
+function hyperUSmallB(a: number, b: number, z: number): number {
+  const m = Math.ceil(1 - a);
+  const start = hyperUIntegral(a + m, b, z);
+  return stepDown(a + m, m, b, z, start, hyperUIntegral(a + m + 1, b, z));
 }
 
 /**
@@ -168,25 +189,6 @@ export const kummerU = HypergeometricU;
 // =============================================================================
 // Whittaker Functions M_{kappa, mu}(z) and W_{kappa, mu}(z)
 // =============================================================================
-
-/** Confluent hypergeometric `1F1(a; b; z)` with up to 1500 terms for Whittaker M. */
-function confluent1F1(a: number, b: number, z: number): number {
-  if (Number.isInteger(b) && b <= 0) {
-    // Only well-defined if a is a non-positive integer with a >= b
-    if (!(Number.isInteger(a) && a <= 0 && a >= b)) return NaN;
-  }
-  let sum = 1;
-  let term = 1;
-  for (let n = 0; n < 1500; n++) {
-    const num = a + n;
-    if (num === 0) break;
-    const den = (b + n) * (n + 1);
-    term *= (num * z) / den;
-    sum += term;
-    if (Math.abs(term) <= 1e-16 * Math.abs(sum)) break;
-  }
-  return sum;
-}
 
 /**
  * Whittaker function of the first kind `M_{kappa, mu}(z)` (MATLAB `whittakerM`, DLMF §13.14.2):
@@ -219,13 +221,10 @@ export function whittakerM(kappa: number, mu: number, z: number): number {
   if (!Number.isFinite(z)) return NaN;
 
   const a = mu - kappa + 0.5;
-  // Choose Kummer transformation when z < 0 or when a < 0 and b - a > 0 to reduce cancellation:
-  // exp(-z/2) * 1F1(a; b; z) = exp(z/2) * 1F1(b - a; b; -z)
   const zPow = Math.pow(z, expPow);
-  if (z < 0 || (a < 0 && b - a > 0 && !(Number.isInteger(a) && a <= 0))) {
-    return Math.exp(0.5 * z) * zPow * confluent1F1(b - a, b, -z);
-  }
-  return Math.exp(-0.5 * z) * zPow * confluent1F1(a, b, z);
+  // Kummer's transformation keeps 1F1 finite where it exceeds the doubles and the result does not.
+  if (z > 100) return Math.exp(0.5 * z) * hyp1f1(b - a, b, -z) * zPow;
+  return Math.exp(-0.5 * z) * zPow * hyp1f1(a, b, z);
 }
 
 /**

@@ -126,7 +126,7 @@ describe('CAS #1597 against SymPy ' + oracle.sympy, () => {
   it('respects index names and rejects unsupported inputs', () => {
     expect(zTransform('k^2', 'k', 'q')).toBe('q*(q + 1)/(q - 1)^3');
     expect(() => zTransform('n^171', 'n', 'z')).toThrow(RangeError);
-    for (const source of ['sin(n^2)', '1/n', 'n^n', 'cos(n+1)']) {
+    for (const source of ['sin(n^2)', '1/n', 'n^n', 'log(n)']) {
       expect(() => zTransform(source, 'n', 'z')).toThrow(/zTransform: unsupported expression/);
     }
   });

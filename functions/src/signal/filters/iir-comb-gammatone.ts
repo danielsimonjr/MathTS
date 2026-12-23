@@ -18,6 +18,11 @@ export interface IircombOptions {
   fs?: number;
   /** Put a notch or peak at frequency zero (default `false`). */
   passZero?: boolean;
+  /**
+   * Attenuation in dB at which the bandwidth `w0 / Q` is measured, as in MATLAB `iircomb(n, bw, ab)`
+   * (default `10 log10(2)`, the -3 dB width).
+   */
+  ab?: number;
 }
 
 /** Options for {@link gammatone}. */
@@ -49,7 +54,7 @@ function positive(fn: string, name: string, v: unknown): number {
  *
  * @param w0 - Fundamental frequency, `0 < w0 < fs / 2`; `fs` must be an integer multiple of it
  * @param Q - Quality factor: `w0` divided by the -3 dB bandwidth
- * @param ftypeOrOpts - `'notch'` (default), `'peak'`, or `{ ftype?, fs?, passZero? }`
+ * @param ftypeOrOpts - `'notch'` (default), `'peak'`, or `{ ftype?, fs?, passZero?, ab? }`
  * @param fs - Sampling frequency when the third argument is a type (default `2`)
  * @param opts - `{ passZero? }` when the third argument is a type
  * @returns `{ b, a }`, each of length `fs / w0 + 1`
@@ -84,7 +89,12 @@ export function iircomb(
   assertAllocSize('iircomb', [N + 1]);
   // Orfanidis, Introduction to Signal Processing, eqs. 11.5.1, 11.5.3 and 11.5.4 at -3 dB.
   const bandwidth = (2 * Math.PI * f0) / rate / q;
-  const beta = Math.tan((N * bandwidth) / 4);
+  let beta = Math.tan((N * bandwidth) / 4);
+  if (o.ab !== undefined) {
+    const gb = 10 ** (-positive('iircomb', 'ab', o.ab) / 20);
+    const ratio = Math.sqrt((1 - gb) * (1 + gb)) / gb;
+    beta *= type === 'notch' ? ratio : 1 / ratio;
+  }
   const [G0, G] = type === 'notch' ? [1, 0] : [0, 1];
   const sign = (type === 'peak') === (o.passZero ?? false) ? -1 : 1;
   const b = new Array<number>(N + 1).fill(0);

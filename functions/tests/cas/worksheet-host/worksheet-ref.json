@@ -1,0 +1,1141 @@
+{
+  "engines": {
+    "python": "3.13.18",
+    "mpmath": "1.3.0",
+    "numpy": "2.5.5",
+    "pint": "0.26.2",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0"
+  },
+  "cases": [
+    {
+      "row": 1,
+      "sheet": "x := 0.7; ∂(sin(x)*exp(x/2), x, 1)",
+      "expected": 1.542456934864908,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := sin(x)*exp(x/2); f'(0.7)",
+      "expected": 1.542456934864908,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "x := 0.7; ∂(sin(x)*exp(x/2), x, 2)",
+      "expected": 0.39972141712889797,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := sin(x)*exp(x/2); f''(0.7)",
+      "expected": 0.39972141712889797,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "x := 0.7; ∂(sin(x)*exp(x/2), x, 3)",
+      "expected": -1.5283497514522368,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := sin(x)*exp(x/2); f'''(0.7)",
+      "expected": -1.5283497514522368,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "x := 2; ∂(sin(x)*exp(x/2), x, 1)",
+      "expected": 0.10465895224559582,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := sin(x)*exp(x/2); f'(2)",
+      "expected": 0.10465895224559582,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "x := 2; ∂(sin(x)*exp(x/2), x, 2)",
+      "expected": -2.984999387760428,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := sin(x)*exp(x/2); f''(2)",
+      "expected": -2.984999387760428,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "x := 2; ∂(sin(x)*exp(x/2), x, 3)",
+      "expected": -3.1158230780674225,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := sin(x)*exp(x/2); f'''(2)",
+      "expected": -3.1158230780674225,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "x := 0.7; ∂(1/(1 + x^2), x, 1)",
+      "expected": -0.6306022251249944,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := 1/(1 + x^2); f'(0.7)",
+      "expected": -0.6306022251249944,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "x := 0.7; ∂(1/(1 + x^2), x, 2)",
+      "expected": 0.28416399406399556,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := 1/(1 + x^2); f''(0.7)",
+      "expected": 0.28416399406399556,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "x := 0.7; ∂(1/(1 + x^2), x, 3)",
+      "expected": 1.7383386413967683,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := 1/(1 + x^2); f'''(0.7)",
+      "expected": 1.7383386413967683,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "x := 2; ∂(1/(1 + x^2), x, 1)",
+      "expected": -0.16,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := 1/(1 + x^2); f'(2)",
+      "expected": -0.16,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "x := 2; ∂(1/(1 + x^2), x, 2)",
+      "expected": 0.176,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := 1/(1 + x^2); f''(2)",
+      "expected": 0.176,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "x := 2; ∂(1/(1 + x^2), x, 3)",
+      "expected": -0.2304,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := 1/(1 + x^2); f'''(2)",
+      "expected": -0.2304,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "x := 0.7; ∂(x^5 - 3 x^2, x, 1)",
+      "expected": -2.9995,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := x^5 - 3 x^2; f'(0.7)",
+      "expected": -2.9995,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "x := 0.7; ∂(x^5 - 3 x^2, x, 2)",
+      "expected": 0.86,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := x^5 - 3 x^2; f''(0.7)",
+      "expected": 0.86,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "x := 0.7; ∂(x^5 - 3 x^2, x, 3)",
+      "expected": 29.4,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := x^5 - 3 x^2; f'''(0.7)",
+      "expected": 29.4,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "x := 2; ∂(x^5 - 3 x^2, x, 1)",
+      "expected": 68.0,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := x^5 - 3 x^2; f'(2)",
+      "expected": 68.0,
+      "engine": "mpmath",
+      "tol": 1e-10
+    },
+    {
+      "row": 1,
+      "sheet": "x := 2; ∂(x^5 - 3 x^2, x, 2)",
+      "expected": 154.0,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := x^5 - 3 x^2; f''(2)",
+      "expected": 154.0,
+      "engine": "mpmath",
+      "tol": 1e-8
+    },
+    {
+      "row": 1,
+      "sheet": "x := 2; ∂(x^5 - 3 x^2, x, 3)",
+      "expected": 240.0,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "f(x) := x^5 - 3 x^2; f'''(2)",
+      "expected": 240.0,
+      "engine": "mpmath",
+      "tol": 1e-6
+    },
+    {
+      "row": 1,
+      "sheet": "fall(t) := 9.81 m/s^2 * t^2 / 2; (fall'(3 s) to km/hour) / (1 km/hour)",
+      "expected": 105.94800000000001,
+      "engine": "pint",
+      "tol": 1e-9
+    },
+    {
+      "row": 5,
+      "sheet": "∫(exp(-x^2), x, 0, Infinity, \"adaptive\")",
+      "expected": 0.886226925452758,
+      "engine": "mpmath",
+      "tol": 1e-9
+    },
+    {
+      "row": 5,
+      "sheet": "∫(1/(1 + x^2), x, -Infinity, Infinity, \"infinite limit\")",
+      "expected": 3.141592653589793,
+      "engine": "mpmath",
+      "tol": 1e-9
+    },
+    {
+      "row": 5,
+      "sheet": "∫(1/sqrt(x), x, 0, 1, \"singular endpoint\")",
+      "expected": 2.0,
+      "engine": "mpmath",
+      "tol": 1e-9
+    },
+    {
+      "row": 5,
+      "sheet": "∫(sin(x)*exp(-x), x, 0, 2, \"adaptive\")",
+      "expected": 0.46662966259317556,
+      "engine": "mpmath",
+      "tol": 1e-9
+    },
+    {
+      "row": 5,
+      "sheet": "∫(sin(x)*exp(-x), x, 0, 2, \"Romberg\")",
+      "expected": 0.46662966259317556,
+      "engine": "mpmath",
+      "tol": 1e-9
+    },
+    {
+      "row": 5,
+      "sheet": "∫(sin(x)*exp(-x), x, 0, 2, \"Simpson\")",
+      "expected": 0.46662966259317556,
+      "engine": "mpmath",
+      "tol": 1e-9
+    },
+    {
+      "row": 5,
+      "sheet": "∫(sin(x)*exp(-x), x, 0, 2, \"gauss\")",
+      "expected": 0.46662966259317556,
+      "engine": "mpmath",
+      "tol": 1e-9
+    },
+    {
+      "row": 5,
+      "sheet": "∫(sin(x)*exp(-x), x, 0, 2, \"tanhSinh\")",
+      "expected": 0.46662966259317556,
+      "engine": "mpmath",
+      "tol": 1e-9
+    },
+    {
+      "row": 5,
+      "sheet": "F(x) := 3 N/m * x; ∫(F(x), x, 0, 2 m) / (1 J)",
+      "expected": 6.0,
+      "engine": "pint",
+      "tol": 1e-9
+    },
+    {
+      "row": 2,
+      "sheet": "i := 1..5; i^2 =",
+      "expected": [1, 4, 9, 16, 25],
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 2,
+      "sheet": "i := 1..4; y[i] := i^2 + 1; y",
+      "expected": [2, 5, 10, 17],
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 2,
+      "sheet": "F := [1, 1]; i := 1..8; F[i+2] := F[i] + F[i+1]; F",
+      "expected": [1, 1, 2, 3, 5, 8, 13, 21, 34, 55],
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 2,
+      "sheet": "i := 1..3; j := 1..2; A[i,j] := i/j; A",
+      "expected": [
+        [1.0, 0.5],
+        [2.0, 1.0],
+        [3.0, 1.5]
+      ],
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 6,
+      "sheet": "r := 0, 0.25..1; r",
+      "expected": [0.0, 0.25, 0.5, 0.75, 1.0],
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 6,
+      "sheet": "r := 5..1; r",
+      "expected": [5, 4, 3, 2, 1],
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 6,
+      "sheet": "r := 1, 0.5..-1; r",
+      "expected": [1.0, 0.5, 0.0, -0.5, -1.0],
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 3,
+      "sheet": "A(m, n) := if(m == 0, n + 1, if(n == 0, A(m - 1, 1), A(m - 1, A(m, n - 1)))); A(2, 3)",
+      "expected": 9,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 15,
+      "sheet": "c(n) := program {\n  s := 0\n  while n > 1 {\n    if mod(n, 2) == 0 { n := n / 2 } else { n := 3*n + 1 }\n    s := s + 1\n  }\n  return s\n}\nc(27)",
+      "expected": 111,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 15,
+      "sheet": "program {\n  s := 0\n  for i ∈ 1..99 {\n    if mod(i, 3) == 0 { continue }\n    if i > 50 { break }\n    s := s + i\n  }\n  s\n}",
+      "expected": 867,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 10,
+      "sheet": "x := 10; f(y) := program { x := y; x := x + 1; x }; f(1) + x",
+      "expected": 12,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 19,
+      "sheet": "g(x) := try log(undefinedName) + x on error -x; g(3)",
+      "expected": -3,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 4,
+      "sheet": "v := [1, 2, 4]; w := [3, 5, 7]; vectorize(sin(v)*w/(1 + v^2))",
+      "expected": [1.2622064772118446, 0.9092974268256817, -0.3116245568914998],
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 4,
+      "sheet": "M := [1, 2; 3, 4]; vectorize(M^2)",
+      "expected": [
+        [1, 4],
+        [9, 16]
+      ],
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 4,
+      "sheet": "M := [1, 2; 3, 4]; M^2",
+      "expected": [
+        [7, 10],
+        [15, 22]
+      ],
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 7,
+      "sheet": "y := 2*c; c ≡ 21; y",
+      "expected": 42,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 8,
+      "sheet": "ORIGIN := 0; M := [1, 2; 3, 4]; M[1, 0]",
+      "expected": 3,
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 8,
+      "sheet": "ORIGIN := -1; v := [5, 6, 7]; v[-1] + v[1]",
+      "expected": 12,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 21,
+      "sheet": "ORIGIN := 0; i := 0..3; z[i] := 2^i; z[3]",
+      "expected": 8,
+      "engine": "numpy",
+      "tol": 1e-12
+    },
+    {
+      "row": 9,
+      "sheet": "lim((1 + 1/x)^x, x, Infinity)",
+      "expected": 2.718281828459045,
+      "engine": "sympy",
+      "tol": 1e-12
+    },
+    {
+      "row": 9,
+      "sheet": "lim(sin(3 x)/x, x, 0)",
+      "expected": 3.0,
+      "engine": "sympy",
+      "tol": 1e-12
+    },
+    {
+      "row": 9,
+      "sheet": "lim(abs(x)/x, x, 0, \"left\")",
+      "expected": -1.0,
+      "engine": "sympy",
+      "tol": 1e-12
+    },
+    {
+      "row": 9,
+      "sheet": "lim(abs(x)/x, x, 0, \"right\")",
+      "expected": 1.0,
+      "engine": "sympy",
+      "tol": 1e-12
+    },
+    {
+      "row": 9,
+      "sheet": "lim(sqrt(x^2 + x) - x, x, Infinity)",
+      "expected": 0.5,
+      "engine": "sympy",
+      "tol": 1e-12
+    },
+    {
+      "row": 9,
+      "sheet": "lim((2^x + 3^x)^(1/x), x, Infinity)",
+      "expected": 3.0,
+      "engine": "sympy",
+      "tol": 1e-12
+    },
+    {
+      "row": 9,
+      "sheet": "lim(x^5*exp(-x), x, Infinity)",
+      "expected": 0.0,
+      "engine": "sympy",
+      "tol": 1e-12
+    },
+    {
+      "row": 9,
+      "sheet": "lim(atan(x), x, -Infinity)",
+      "expected": -1.5707963267948966,
+      "engine": "sympy",
+      "tol": 1e-12
+    },
+    {
+      "row": 11,
+      "sheet": "∑(1/k^2, k, 1, 50)",
+      "expected": 1.6251327336215293,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 11,
+      "sheet": "∏((2*k)^2/((2*k)^2 - 1), k, 1, 20)",
+      "expected": 1.5517584807696165,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 11,
+      "sheet": "i := 1..5; ∑(i^3, i)",
+      "expected": 225,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 11,
+      "sheet": "∑(1/k^2, k, 1, Infinity)",
+      "expected": 1.6449340668482264,
+      "engine": "sympy",
+      "tol": 1e-9
+    },
+    {
+      "row": 14,
+      "sheet": "20% * 150",
+      "expected": 30,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 14,
+      "sheet": "50% + 1",
+      "expected": 1.5,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 16,
+      "sheet": "z := 5∠30 deg; z",
+      "expected": {
+        "re": 4.330127018922194,
+        "im": 2.4999999999999996
+      },
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 16,
+      "sheet": "(2∠1) * (3∠0.5)",
+      "expected": {
+        "re": 0.4244232100062174,
+        "im": 5.9849699196243265
+      },
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 17,
+      "sheet": "T(q) := q to degF; 100 degC to T; ((100 degC to T) to degF) / (1 degF)",
+      "expected": 212,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 17,
+      "sheet": "half(q) := q / 2; 10 to half",
+      "expected": 5,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 20,
+      "sheet": "3 ∈ [1, 2, 3]",
+      "expected": true,
+      "engine": "python",
+      "tol": 1e-12
+    },
+    {
+      "row": 20,
+      "sheet": "2.5 ∈ ℤ",
+      "expected": false,
+      "engine": "python",
+      "tol": 1e-12
+    }
+  ],
+  "symbolic": [
+    {
+      "row": 12,
+      "sheet": "(x + a)^3 → expand",
+      "samples": [
+        {
+          "at": {
+            "a": 0.6,
+            "x": 0.9
+          },
+          "value": 3.375
+        },
+        {
+          "at": {
+            "a": 1.1,
+            "x": 1.4
+          },
+          "value": 15.625
+        },
+        {
+          "at": {
+            "a": 1.6,
+            "x": 1.9
+          },
+          "value": 42.875
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "sheet": "x^4 - 1 → factor",
+      "samples": [
+        {
+          "at": {
+            "x": 0.6
+          },
+          "value": -0.8704000000000001
+        },
+        {
+          "at": {
+            "x": 1.1
+          },
+          "value": 0.4641000000000004
+        },
+        {
+          "at": {
+            "x": 1.6
+          },
+          "value": 5.553600000000001
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "sheet": "(3 x + 5)/((x + 1) (x + 2)) → parfrac",
+      "samples": [
+        {
+          "at": {
+            "x": 0.6
+          },
+          "value": 1.6346153846153844
+        },
+        {
+          "at": {
+            "x": 1.1
+          },
+          "value": 1.2749615975422426
+        },
+        {
+          "at": {
+            "x": 1.6
+          },
+          "value": 1.047008547008547
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "sheet": "a/x + b/(x + 1) → together",
+      "samples": [
+        {
+          "at": {
+            "a": 0.6,
+            "b": 0.9,
+            "x": 1.2
+          },
+          "value": 0.9090909090909091
+        },
+        {
+          "at": {
+            "a": 1.1,
+            "b": 1.4,
+            "x": 1.7
+          },
+          "value": 1.1655773420479303
+        },
+        {
+          "at": {
+            "a": 1.6,
+            "b": 1.9,
+            "x": 2.2
+          },
+          "value": 1.3210227272727273
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "sheet": "sin(x)*x^2 → diff(x, 2)",
+      "samples": [
+        {
+          "at": {
+            "x": 0.6
+          },
+          "value": 2.906819132151086
+        },
+        {
+          "at": {
+            "x": 1.1
+          },
+          "value": 2.699876748721074
+        },
+        {
+          "at": {
+            "x": 1.6
+          },
+          "value": -0.7466381604314916
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "sheet": "exp(x) → series(x = 0, 4)",
+      "samples": [
+        {
+          "at": {
+            "x": 0.6
+          },
+          "value": 1.8214000000000001
+        },
+        {
+          "at": {
+            "x": 1.1
+          },
+          "value": 2.9878375000000004
+        },
+        {
+          "at": {
+            "x": 1.6
+          },
+          "value": 4.835733333333334
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "sheet": "a*x^2 → substitute(x = b + 1)",
+      "samples": [
+        {
+          "at": {
+            "a": 0.6,
+            "b": 0.9
+          },
+          "value": 2.166
+        },
+        {
+          "at": {
+            "a": 1.1,
+            "b": 1.4
+          },
+          "value": 6.336
+        },
+        {
+          "at": {
+            "a": 1.6,
+            "b": 1.9
+          },
+          "value": 13.456000000000001
+        }
+      ]
+    },
+    {
+      "row": 12,
+      "sheet": "c := 3; f(x) := c*x^2; f(t) + 1 → diff(t)",
+      "samples": [
+        {
+          "at": {
+            "t": 0.6
+          },
+          "value": 3.5999999999999996
+        },
+        {
+          "at": {
+            "t": 1.1
+          },
+          "value": 6.6000000000000005
+        },
+        {
+          "at": {
+            "t": 1.6
+          },
+          "value": 9.600000000000001
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "sheet": "∑(k^3, k, 1, n) →",
+      "samples": [
+        {
+          "at": {
+            "n": 3
+          },
+          "value": 36.0
+        },
+        {
+          "at": {
+            "n": 4
+          },
+          "value": 100.0
+        },
+        {
+          "at": {
+            "n": 5
+          },
+          "value": 225.0
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "sheet": "∏(2*k, k, 1, n) →",
+      "samples": [
+        {
+          "at": {
+            "n": 3
+          },
+          "value": 48.0
+        },
+        {
+          "at": {
+            "n": 4
+          },
+          "value": 384.0
+        },
+        {
+          "at": {
+            "n": 5
+          },
+          "value": 3840.0
+        }
+      ]
+    },
+    {
+      "row": 11,
+      "sheet": "∑(k^2, k, 1, n) → factor",
+      "samples": [
+        {
+          "at": {
+            "n": 3
+          },
+          "value": 14.0
+        },
+        {
+          "at": {
+            "n": 4
+          },
+          "value": 30.0
+        },
+        {
+          "at": {
+            "n": 5
+          },
+          "value": 55.0
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "sheet": "∫(x^2*exp(x), x) →",
+      "samples": [
+        {
+          "at": {
+            "x": 0.6
+          },
+          "value": 2.1136578084529902
+        },
+        {
+          "at": {
+            "x": 1.1
+          },
+          "value": 3.034207684185897
+        },
+        {
+          "at": {
+            "x": 1.6
+          },
+          "value": 6.736124097177358
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "sheet": "∫(exp(-x^2), x) →",
+      "samples": [
+        {
+          "at": {
+            "x": 0.6
+          },
+          "value": 0.5351535268080787
+        },
+        {
+          "at": {
+            "x": 1.1
+          },
+          "value": 0.7800614325765695
+        },
+        {
+          "at": {
+            "x": 1.6
+          },
+          "value": 0.8652662259422946
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "sheet": "∫(x^2 + a, x, 0, b) →",
+      "samples": [
+        {
+          "at": {
+            "a": 0.6,
+            "b": 0.9
+          },
+          "value": 0.783
+        },
+        {
+          "at": {
+            "a": 1.1,
+            "b": 1.4
+          },
+          "value": 2.4546666666666663
+        },
+        {
+          "at": {
+            "a": 1.6,
+            "b": 1.9
+          },
+          "value": 5.3263333333333325
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "sheet": "∫(exp(-x^2), x, 0, Infinity) →",
+      "samples": [
+        {
+          "at": {},
+          "value": 0.886226925452758
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "sheet": "∫(1/(1 + x^2), x, -Infinity, Infinity) →",
+      "samples": [
+        {
+          "at": {},
+          "value": 3.141592653589793
+        }
+      ]
+    },
+    {
+      "row": 13,
+      "sheet": "∫(x*exp(-x), x, 0, Infinity) →",
+      "samples": [
+        {
+          "at": {},
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "row": 1,
+      "sheet": "∂(x^3*log(x), x, 2) →",
+      "samples": [
+        {
+          "at": {
+            "x": 0.6
+          },
+          "value": 1.1610277544424334
+        },
+        {
+          "at": {
+            "x": 1.1
+          },
+          "value": 6.1290471867085445
+        },
+        {
+          "at": {
+            "x": 1.6
+          },
+          "value": 12.512034840759064
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "expr": "x*(sqrt(x^2 + 1) - x)",
+      "value": 0.5
+    },
+    {
+      "expr": "cbrt(x^3 + x^2) - x",
+      "value": 0.3333333333333333
+    },
+    {
+      "expr": "log(x + 1) - log(x)",
+      "value": 0.0
+    },
+    {
+      "expr": "log(x)",
+      "value": "Infinity"
+    },
+    {
+      "expr": "log(log(x))",
+      "value": "Infinity"
+    },
+    {
+      "expr": "x - log(x)",
+      "value": "Infinity"
+    },
+    {
+      "expr": "log(x)/sqrt(x)",
+      "value": 0.0
+    },
+    {
+      "expr": "(1 + 2/x)^(3*x)",
+      "value": 403.4287934927351
+    },
+    {
+      "expr": "(exp(x) + x)^(1/x)",
+      "value": 2.718281828459045
+    },
+    {
+      "expr": "x^(1/x)",
+      "value": 1.0
+    },
+    {
+      "expr": "2^x/3^x",
+      "value": 0.0
+    },
+    {
+      "expr": "x*sin(1/x)",
+      "value": 1.0
+    },
+    {
+      "expr": "tanh(x)",
+      "value": 1.0
+    }
+  ],
+  "dms": [
+    [45.50416666666667, "45° 30' 15\""],
+    [-0.5, "-0° 30' 0\""],
+    [359.9999999, "359° 59' 59.99964\""],
+    [12.582222, "12° 34' 55.9992\""],
+    [0.0, "0° 0' 0\""]
+  ],
+  "feet": [
+    [76.5, "6' 4-1/2\""],
+    [0.0, "0' 0\""],
+    [11.999, "1' 0\""],
+    [-30.25, "-2' 6-1/4\""],
+    [0.375, "0' 3/8\""],
+    [1200.015625, "100' 1/64\""]
+  ],
+  "clock": [
+    [5415, "1:30:15"],
+    [59, "0:00:59"],
+    [0, "0:00:00"],
+    [86399, "23:59:59"],
+    [3600.5, "1:00:00.5"]
+  ],
+  "mixed": [
+    [7, 3, "2 1/3"],
+    [-7, 3, "-2 1/3"],
+    [1, 2, "1/2"],
+    [8, 4, "2"],
+    [0, 5, "0"],
+    [355, 113, "3 16/113"]
+  ],
+  "polar": [
+    [3.0, 4.0, 5.0, 0.9272952180016122],
+    [-1.0, 0.0, 1.0, 3.141592653589793],
+    [-2.0, -2.0, 2.8284271247461903, -2.356194490192345],
+    [0.0, 1.0, 1.0, 1.5707963267948966]
+  ],
+  "csv": {
+    "table": [
+      ["name", "x, m", "say \"hi\""],
+      ["a\nb", 1.5, -2e-9],
+      ["", 0.1, 12345678.9]
+    ],
+    "text": "name,\"x, m\",\"say \"\"hi\"\"\"\n\"a\nb\",1.5,-2e-09\n,0.1,12345678.9\n",
+    "quoted": "a,b,c\n1,\"2,5\",3\n\"x \"\"y\"\"\",,-4e3\n",
+    "quotedCells": [
+      ["a", "b", "c"],
+      ["1", "2,5", "3"],
+      ["x \"y\"", "", "-4e3"]
+    ]
+  },
+  "units": {
+    "slug": ["kg", 14.59390293720637],
+    "barrel": ["m^3", 0.15898729492799996],
+    "bbl": ["m^3", 0.11734776530399998],
+    "carat": ["kg", 0.0002],
+    "micron": ["m", 1e-6]
+  }
+}

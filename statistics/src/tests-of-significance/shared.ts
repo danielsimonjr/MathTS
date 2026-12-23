@@ -1,4 +1,4 @@
-import { betaincClosedScalar, gammaincScalar } from '@danielsimonjr/mathts-core/special';
+import { betaincClosedScalar, gammaincpScalar } from '@danielsimonjr/mathts-core/special';
 import { erfcScalar } from '@danielsimonjr/mathts-core/special';
 import { assertLoopOrder, MAX_LOOP_ORDER } from '@danielsimonjr/mathts-core/internal';
 
@@ -299,7 +299,7 @@ export function _variance(arr: f64[], ddof: number = 1): f64 {
  */
 export function _tPValue(t: f64, df: f64): f64 {
   const x = df / (df + t * t);
-  const ib = betaincClosedScalar(x, df / 2, 0.5);
+  const ib = betaincClosedScalar(x, df / 2, 0.5, (t * t) / (df + t * t));
   return ib;
 }
 
@@ -314,14 +314,14 @@ export function _normalCDF(x: f64): f64 {
  * Upper-tail p-value from chi-squared distribution.
  */
 export function _chiSquaredPValue(x: f64, df: f64): f64 {
-  return 1 - gammaincScalar(df / 2, x / 2);
+  return gammaincpScalar(df / 2, x / 2);
 }
 
 /**
  * Upper-tail p-value from F-distribution.
  */
 export function _fPValue(f: f64, d1: f64, d2: f64): f64 {
-  return 1 - betaincClosedScalar((d1 * f) / (d1 * f + d2), d1 / 2, d2 / 2);
+  return betaincClosedScalar(d2 / (d1 * f + d2), d2 / 2, d1 / 2, (d1 * f) / (d1 * f + d2));
 }
 
 /**

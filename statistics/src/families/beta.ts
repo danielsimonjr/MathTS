@@ -54,7 +54,7 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
     if (Number.isNaN(x)) return NaN;
     if (x <= 0) return 1;
     if (x >= 1) return 0;
-    return betaincClosedScalar(1 - x, beta_, alpha);
+    return betaincClosedScalar(1 - x, beta_, alpha, x);
   };
   const tails = { cdf: cdfFn, sf: sfFn };
 
@@ -112,7 +112,7 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
       if (Number.isNaN(x)) return NaN;
       if (x <= 0) return 0;
       if (x >= 1) return -Infinity;
-      return logBetaincScalar(1 - x, beta_, alpha);
+      return logBetaincScalar(1 - x, beta_, alpha, x);
     },
     quantile: (p: f64) => {
       if (Number.isNaN(alpha) || Number.isNaN(beta_) || Number.isNaN(p)) return NaN;

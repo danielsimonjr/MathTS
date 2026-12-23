@@ -201,15 +201,25 @@ class PrecisionError extends Error {}
 
 /** The largest number of terms of a composed series. */
 const COMPOSE_LIMIT = 400;
+/** The same for a series from symbolic derivatives, which grow with their order. */
+const DERIVATIVE_LIMIT = 40;
 
 /** `sum f(k)*r^k` for a series `r` with a positive lowest exponent. */
-function compose(r: Puiseux, coefficient: (k: number) => Sx, ctx: Context): Puiseux {
+function compose(
+  r: Puiseux,
+  coefficient: (k: number) => Sx,
+  ctx: Context,
+  limit = COMPOSE_LIMIT
+): Puiseux {
   let out = constant(coefficient(0));
   const v = valuation(r);
   if (v === null) return out;
   if (r.terms.length > 0 && v.num <= 0n) throw new NoSeriesError('the argument does not tend to 0');
+  if (compareRat(bigRatMul(v, { num: BigInt(limit), den: 1n }), ctx.width) < 0) {
+    throw new NoSeriesError('the series needs too many terms');
+  }
   let power: Puiseux = constant(SX_ONE);
-  for (let k = 1; k <= COMPOSE_LIMIT; k++) {
+  for (let k = 1; k <= limit; k++) {
     const low = bigRatMul(v, { num: BigInt(k), den: 1n });
     if (compareRat(low, ctx.width) >= 0) {
       return make(out.terms, minOrder(out.order, low), ctx);
@@ -514,7 +524,8 @@ function taylorCall(fn: string, order: Sx | null, a: Puiseux, ctx: Context): Pui
       }
       return sxMul(at(derivatives[k]), sxNum(1n, factorial(k)));
     },
-    ctx
+    ctx,
+    DERIVATIVE_LIMIT
   );
 }
 

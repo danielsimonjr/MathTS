@@ -247,6 +247,9 @@ describe('transition and pulse metrics (rows 20, 24, 39, 41, 58-60, 68, 75, 78; 
     expectClose(dutycycle(pulse, levels).values, [0.3]);
     expectClose(pulsewidth(pulse, { ...levels, polarity: 'negative' }).values, [70]);
     expectClose(dutycycle(2e-6, 5e4), 0.1);
+    expect(dutycycle(NaN, 5e4)).toBeNaN();
+    expect(dutycycle(2e-6, NaN)).toBeNaN();
+    expect(() => dutycycle(Infinity, 0)).toThrow(RangeError);
   });
 
   it('measures the aberrations and the settling time', () => {

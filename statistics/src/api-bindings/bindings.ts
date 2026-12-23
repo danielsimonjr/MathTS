@@ -31,6 +31,7 @@ import type {
   ModeInfoResult,
   MadOptions,
 } from '../descriptive-measures/reduction-extensions.js';
+import { withCumsumOptions, withProdOptions } from './options-signatures.js';
 import { createGamma } from '../probability-laws/gamma.js';
 import { createBernoulli } from '../probability-laws/bernoulli.js';
 import { createFactorial } from '../probability-laws/factorial.js';
@@ -89,8 +90,8 @@ export const mode = bind(createMode) as PublicMode & {
     opts: ModeOptions
   ): number | number[] | ModeInfoResult;
 };
-export const prod = bind(createProd);
-export const cumsum = bind(createCumSum);
+export const prod = withProdOptions(bind(createProd));
+export const cumsum = withCumsumOptions(bind(createCumSum));
 export const quantileSeq = bind(createQuantileSeq);
 export const mad = bind(createMad) as PublicMad & {
   (

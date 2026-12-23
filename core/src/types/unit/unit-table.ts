@@ -280,6 +280,7 @@ export const UNIT_ROWS: Readonly<Record<string, UnitRow>> = Object.freeze({
   rod: { base: 'LENGTH', prefixes: 'NONE', scale: '16.5*foot' }, // 16.5 ft (international foot)
   chain: { base: 'LENGTH', prefixes: 'NONE', scale: '66*foot' }, // 66 ft (international foot)
   angstrom: { base: 'LENGTH', prefixes: 'NONE', scale: '1e-10' },
+  micron: { base: 'LENGTH', prefixes: 'NONE', scale: '1e-6' }, // the micrometre by its old name
   astronomicalUnit: { base: 'LENGTH', prefixes: 'NONE', scale: 'astronomical_unit' }, // IAU 2012 Resolution B2
   lightyear: { base: 'LENGTH', prefixes: 'NONE', scale: 'speed_of_light*julian_year' }, // c × Julian year (IAU)
   ly: { base: 'LENGTH', prefixes: 'SHORT_UP_ONLY', scale: 'speed_of_light*julian_year' }, // c × Julian year (IAU)
@@ -331,6 +332,7 @@ export const UNIT_ROWS: Readonly<Record<string, UnitRow>> = Object.freeze({
   gallon: { base: 'VOLUME', prefixes: 'NONE', scale: 'us_gallon' }, // US gallon, 231 in^3
   beerbarrel: { base: 'VOLUME', prefixes: 'NONE', scale: '31*us_gallon' }, // 31 US gal
   oilbarrel: { base: 'VOLUME', prefixes: 'NONE', scale: '42*us_gallon' }, // 42 US gal
+  barrel: { base: 'VOLUME', prefixes: 'NONE', scale: '42*us_gallon' }, // oil barrel; bbl is the beer barrel, as in mathjs
   hogshead: { base: 'VOLUME', prefixes: 'NONE', scale: '63*us_gallon' }, // 63 US gal
   g: { base: 'MASS', prefixes: 'SHORT', scale: '1e-3' },
   gram: { base: 'MASS', prefixes: 'LONG', scale: '1e-3' },
@@ -351,6 +353,7 @@ export const UNIT_ROWS: Readonly<Record<string, UnitRow>> = Object.freeze({
   lbm: { base: 'MASS', prefixes: 'NONE', scale: 'pound' },
   cwt: { base: 'MASS', prefixes: 'NONE', scale: '100*pound' },
   slug: { base: 'MASS', prefixes: 'NONE', scale: 'lbf/foot' }, // USCS mass unit: 1 lbf·s²/ft
+  carat: { base: 'MASS', prefixes: 'NONE', scale: '2e-4' }, // metric carat, 200 mg (4th CGPM, 1907)
   s: { base: 'TIME', prefixes: 'SHORT', scale: '1' },
   min: { base: 'TIME', prefixes: 'NONE', scale: '60' },
   h: { base: 'TIME', prefixes: 'NONE', scale: '3600' },
@@ -543,6 +546,7 @@ export const UNIT_ROW_ALIASES: Readonly<Record<string, string>> = Object.freeze(
   rods: 'rod',
   chains: 'chain',
   angstroms: 'angstrom',
+  microns: 'micron',
   Angstrom: 'angstrom',
 
   lt: 'l',
@@ -570,6 +574,7 @@ export const UNIT_ROW_ALIASES: Readonly<Record<string, string>> = Object.freeze(
   beerbarrels: 'beerbarrel',
   obl: 'oilbarrel',
   oilbarrels: 'oilbarrel',
+  barrels: 'barrel',
   hogsheads: 'hogshead',
   gtts: 'gtt',
 
@@ -584,6 +589,7 @@ export const UNIT_ROW_ALIASES: Readonly<Record<string, string>> = Object.freeze(
   lb: 'lbm',
   lbs: 'lbm',
   slugs: 'slug',
+  carats: 'carat',
 
   kips: 'kip',
   kgf: 'kilogramforce',

@@ -61,6 +61,23 @@ export function rejectInvalidBinaryScalars(fn: string, args: unknown[]): void {
   }
 }
 
+const isQuantity = (x: unknown): boolean =>
+  (x as { constructor?: { prototype?: { isUnit?: boolean } } }).constructor?.prototype?.isUnit ===
+  true;
+const isPlainScalar = (x: unknown): boolean =>
+  typeof x !== 'object' || isBigNumber(x) || isFraction(x) || isComplex(x);
+
+/**
+ * Reject the sum of a quantity with a unit and a number. Without this check typed-function
+ * tries the variadic signature and reports "Too few arguments" (#1711).
+ */
+function rejectQuantityPlusNumber(args: unknown[]): void {
+  const [a, b] = args;
+  if ((isQuantity(a) && isPlainScalar(b)) || (isPlainScalar(a) && isQuantity(b))) {
+    throw new TypeError(`add: cannot add ${String(a)} and ${String(b)}: one of them has no unit`);
+  }
+}
+
 /** Convert numeric text through the registered scalar conversions before arithmetic dispatch. */
 export function numericOperand(text: string, other?: unknown): unknown {
   if (text.trim() === '' || Number.isNaN(Number(text))) {
@@ -98,6 +115,7 @@ export function withBinaryScalarGuards<T extends (...args: never[]) => unknown>(
     if (typeof a === 'string') operands[0] = numericOperand(a, b);
     if (typeof b === 'string') operands[1] = numericOperand(b, a);
     rejectInvalidBinaryScalars(name, operands);
+    if (args.length === 2 && name === 'add') rejectQuantityPlusNumber(operands);
     return typedFn.apply(this, args);
   };
   Object.defineProperty(guarded, 'name', { value: name });

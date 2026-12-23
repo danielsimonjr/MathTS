@@ -20,7 +20,7 @@
  */
 
 import {
-  trim,
+  trimIntPoly,
   degree,
   lc,
   isZero,
@@ -263,8 +263,8 @@ function comparePolys(a: IntPoly, b: IntPoly): number {
   if (da !== db) {
     return da - db;
   }
-  const ta = trim(a);
-  const tb = trim(b);
+  const ta = trimIntPoly(a);
+  const tb = trimIntPoly(b);
   for (let i = 0; i < ta.length; i += 1) {
     if (ta[i] !== tb[i]) {
       return ta[i] < tb[i] ? -1 : 1;
@@ -279,7 +279,7 @@ function comparePolys(a: IntPoly, b: IntPoly): number {
  * constant, degree ≤ 1) short-circuit.
  */
 export function factorUnivariateZ(f: IntPoly): Factorization {
-  const tf = trim(f);
+  const tf = trimIntPoly(f);
   if (isZero(tf)) {
     return { constant: 0n, factors: [] };
   }

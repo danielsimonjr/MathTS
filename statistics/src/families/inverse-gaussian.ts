@@ -153,6 +153,10 @@ export function invGaussDist(mu: number, lambda: number): Distribution {
       if (disc < 0) return Infinity;
       return Math.exp((lambda / mu) * (1 - Math.sqrt(disc)));
     },
+    cgf: (t: f64) => {
+      const disc = 1 - (2 * mu * mu * t) / lambda;
+      return disc < 0 ? Infinity : (2 * mu * t) / (1 + Math.sqrt(disc));
+    },
     cumulant: (n: number) => {
       if (!Number.isInteger(n) || n < 1) {
         throw new RangeError(`cumulant: order must be a positive integer (got ${n})`);

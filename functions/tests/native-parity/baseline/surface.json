@@ -18,8 +18,8 @@
     },
     "expression": {
       "alias": 2,
-      "by-design": 12,
-      "native": 296,
+      "by-design": 13,
+      "native": 295,
       "value-differs": 5
     },
     "classes": {
@@ -186,6 +186,11 @@
       "name": "compile",
       "status": "by-design",
       "ref": "refused by the native expression sandbox (#1824; plan S3); mathjs 15.3.0 resolves it"
+    },
+    {
+      "name": "coulomb",
+      "status": "by-design",
+      "ref": "the unit of charge in a native expression; the Coulomb constant is coulombConstant (#1711)"
     },
     {
       "name": "createUnit",
@@ -1554,8 +1559,8 @@
   "nativeExtraPrototypeNames": {
     "Complex": 13,
     "Fraction": 26,
-    "BigNumber": 29,
-    "Unit": 3,
+    "BigNumber": 44,
+    "Unit": 4,
     "DenseMatrix": 6,
     "SparseMatrix": 6,
     "Range": 0,

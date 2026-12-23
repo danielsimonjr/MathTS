@@ -44,10 +44,45 @@ const WOLFRAM_QUARTILE_PARAMS: WolframQuantileParams = [
   [0, 1],
 ];
 
+/**
+ * Hyndman-Fan sample quantile type 1 to 9 (R `quantile(type=)`, Mathcad and Excel conventions):
+ * 1 `inverted_cdf`, 2 `averaged_inverted_cdf`, 3 `closest_observation`,
+ * 4 `interpolated_inverted_cdf`, 5 `hazen` (MATLAB), 6 `weibull`, 7 `linear` (the default),
+ * 8 `median_unbiased`, 9 `normal_unbiased`.
+ */
+export type HyndmanFanType = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+
+const HYNDMAN_FAN: readonly NumpyQuantileMethod[] = [
+  'inverted_cdf',
+  'averaged_inverted_cdf',
+  'closest_observation',
+  'interpolated_inverted_cdf',
+  'hazen',
+  'weibull',
+  'linear',
+  'median_unbiased',
+  'normal_unbiased',
+];
+
+/** Read a method name or a Hyndman-Fan type number. */
+function quantileMethod(fn: string, method: string | number): NumpyQuantileMethod {
+  if (typeof method === 'string') return assertNumpyQuantileMethod(method);
+  const name = Number.isInteger(method) ? HYNDMAN_FAN[method - 1] : undefined;
+  if (name === undefined) {
+    throw new RangeError(
+      `${fn}: method must be a method name or a Hyndman-Fan type from 1 to 9 (got ${String(method)})`
+    );
+  }
+  return name;
+}
+
 /** Options for {@link quantile}. */
 export interface QuantileOptions {
-  /** NumPy/SciPy quantile interpolation method (default `'linear'`). */
-  method?: NumpyQuantileMethod | 'inclusive' | 'exclusive';
+  /**
+   * NumPy/SciPy quantile interpolation method (default `'linear'`), or the number of a
+   * Hyndman-Fan type ({@link HyndmanFanType}).
+   */
+  method?: NumpyQuantileMethod | 'inclusive' | 'exclusive' | HyndmanFanType;
   /** Wolfram Language `[[a, b], [c, d]]` quantile parameters (overrides `method`). */
   params?: WolframQuantileParams;
   /** Optional non-negative observation weights (length must match `x`). */
@@ -70,8 +105,8 @@ export interface QuantileOptions {
 
 /** Options for MATLAB-compatible {@link prctile}. */
 export interface PrctileOptions {
-  /** Quantile method (default `'hazen'`, MATLAB's midpoint rule). */
-  method?: NumpyQuantileMethod | 'exact' | 'approximate';
+  /** Quantile method (default `'hazen'`, MATLAB's midpoint rule) or Hyndman-Fan type number. */
+  method?: NumpyQuantileMethod | 'exact' | 'approximate' | HyndmanFanType;
   /** Axis to reduce along for 2D inputs (`0` = column-wise, `1` = row-wise). */
   dim?: number;
   /** Alias for {@link dim}. */
@@ -84,8 +119,8 @@ export interface PrctileOptions {
 export interface QuartilesOptions {
   /** Wolfram `[[a, b], [c, d]]` parameters (default `[[0.5, 0], [0, 1]]`). */
   params?: WolframQuantileParams;
-  /** Alternative NumPy/SciPy method name (overrides default Wolfram params when given). */
-  method?: NumpyQuantileMethod | 'inclusive' | 'exclusive';
+  /** Alternative NumPy/SciPy method name or Hyndman-Fan type (overrides the Wolfram params). */
+  method?: NumpyQuantileMethod | 'inclusive' | 'exclusive' | HyndmanFanType;
   /** NaN handling policy (`'propagate'`, `'omit'`, `'raise'`). Default `'propagate'`. */
   nanPolicy?: StatsNanPolicy;
   /** Shorthand for `nanPolicy: 'omit'`. */
@@ -364,7 +399,7 @@ function quantile1D(
     }
     return probs.map((p) => wolframQuantile(sorted, p, opts.params!));
   }
-  const method = assertNumpyQuantileMethod(opts?.method ?? 'linear');
+  const method = quantileMethod('quantile', opts?.method ?? 'linear');
   return probs.map((p) => quantileOfSorted(sorted, p, method));
 }
 
@@ -487,7 +522,7 @@ export function prctile(
   const method: NumpyQuantileMethod =
     rawMethod === 'exact' || rawMethod === 'approximate'
       ? 'hazen'
-      : assertNumpyQuantileMethod(rawMethod);
+      : quantileMethod('prctile', rawMethod);
   const nanFlag = opts?.nanFlag ?? 'omitnan';
   if (nanFlag !== 'omitnan' && nanFlag !== 'includenan') {
     throw new TypeError("prctile: nanFlag must be 'omitnan' or 'includenan'");
@@ -542,7 +577,7 @@ function parseQuartilesSpec(
     return { params: spec.params, nanPolicy };
   }
   if (spec.method !== undefined) {
-    return { method: assertNumpyQuantileMethod(spec.method), nanPolicy };
+    return { method: quantileMethod(fn, spec.method), nanPolicy };
   }
   return { params: WOLFRAM_QUARTILE_PARAMS, nanPolicy };
 }

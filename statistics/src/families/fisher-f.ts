@@ -44,21 +44,13 @@ export function fDist(d1: f64, d2: f64): Distribution {
     if (Number.isNaN(x)) return NaN;
     if (x <= 0) return 0;
     if (x === Infinity) return 1;
-    if (d1 * x > d2) {
-      const upper = betaincClosedScalar(d2 / (d1 * x + d2), h2, h1);
-      if (upper < 0.9) return 1 - upper;
-    }
-    return betaincClosedScalar((d1 * x) / (d1 * x + d2), h1, h2);
+    return betaincClosedScalar((d1 * x) / (d1 * x + d2), h1, h2, d2 / (d1 * x + d2));
   };
   const sfFn = (x: f64): f64 => {
     if (Number.isNaN(x)) return NaN;
     if (x <= 0) return 1;
     if (x === Infinity) return 0;
-    if (d1 * x < d2) {
-      const lower = betaincClosedScalar((d1 * x) / (d1 * x + d2), h1, h2);
-      if (lower < 0.9) return 1 - lower;
-    }
-    return betaincClosedScalar(d2 / (d1 * x + d2), h2, h1);
+    return betaincClosedScalar(d2 / (d1 * x + d2), h2, h1, (d1 * x) / (d1 * x + d2));
   };
   const tails = { cdf: cdfFn, sf: sfFn };
 
@@ -113,14 +105,14 @@ export function fDist(d1: f64, d2: f64): Distribution {
       if (Number.isNaN(x)) return NaN;
       if (x <= 0) return -Infinity;
       if (x === Infinity) return 0;
-      return logBetaincScalar((d1 * x) / (d1 * x + d2), h1, h2);
+      return logBetaincScalar((d1 * x) / (d1 * x + d2), h1, h2, d2 / (d1 * x + d2));
     },
     sf: sfFn,
     logsf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
       if (x <= 0) return 0;
       if (x === Infinity) return -Infinity;
-      return logBetaincScalar(d2 / (d1 * x + d2), h2, h1);
+      return logBetaincScalar(d2 / (d1 * x + d2), h2, h1, (d1 * x) / (d1 * x + d2));
     },
     quantile: (p: f64) => {
       if (Number.isNaN(d1) || Number.isNaN(d2) || Number.isNaN(p)) return NaN;

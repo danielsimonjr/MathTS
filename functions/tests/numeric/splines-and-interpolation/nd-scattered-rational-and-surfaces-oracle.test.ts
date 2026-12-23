@@ -53,6 +53,9 @@ interface RefFixture {
     rbs_ev_dy1: number[];
     rbs_ev_dx1_dy1: number[];
     rbs_grid: number[][];
+    bisplrep_tx: number[];
+    bisplrep_ty: number[];
+    bisplrep_grid: number[][];
     rbs_integral: number;
   };
   rgi3d: {
@@ -193,7 +196,7 @@ describe('#1641 N-D grids, bivariate splines, scattered data, rational/barycentr
       }
       expectRelClose(rbs.integral(0.5, 3.5, 0.25, 2.75), bv.rbs_integral, 1e-10);
 
-      // bisplrep / bisplev on flattened rectangular grid matches RectBivariateSpline
+      // bisplrep / bisplev on a flattened rectangular grid: the knots and values of SciPy bisplrep
       const xFlat: number[] = [];
       const yFlat: number[] = [];
       const zFlat: number[] = [];
@@ -205,9 +208,11 @@ describe('#1641 N-D grids, bivariate splines, scattered data, rational/barycentr
         }
       }
       const tck = bisplrep(xFlat, yFlat, zFlat, { kx: 3, ky: 3, s: 0 });
+      expectArrClose(tck.tx, bv.bisplrep_tx, 1e-12);
+      expectArrClose(tck.ty, bv.bisplrep_ty, 1e-12);
       const evGrid = bisplev(bv.rbs_qx, bv.rbs_qy, tck);
       for (let i = 0; i < bv.rbs_qx.length; i++) {
-        expectArrClose(evGrid[i], bv.rbs_grid[i], 1e-10);
+        expectArrClose(evGrid[i], bv.bisplrep_grid[i], 1e-10);
       }
 
       // Mathcad Bicubic2D matches exact bicubic surface

@@ -47,7 +47,7 @@ import { type EquationOptions, NoExactSolutionError, solveEquation } from './exa
 export type SystemSolution = Map<string, Sx>;
 
 /** The result of {@link solveSymbolicLinear}. */
-export interface LinearSolution {
+export interface ExactLinearSolution {
   /** The value of each unknown; a free unknown is its own symbol. Null without a solution. */
   readonly values: Sx[] | null;
   /** The positions of the free unknowns. */
@@ -62,7 +62,7 @@ export function solveSymbolicLinear(
   A: ReadonlyArray<readonly Sx[]>,
   b: readonly Sx[],
   names: readonly string[]
-): LinearSolution {
+): ExactLinearSolution {
   const n = names.length;
   const M = A.map((row, i) => [...row.map(sxCancel), sxCancel(b[i])]);
   const pivots: number[] = [];
@@ -305,13 +305,17 @@ export function solveSystem(
     }
     const assign = (v: string, value: Sx, rest: readonly Sx[]): void => {
       const next: SystemSolution = new Map();
-      for (const [k, old] of known) next.set(k, sxSimplify(sxReplaceSymbol(old, v, value)));
-      next.set(v, value);
-      visit(
-        rest.map((e) => sxReplaceSymbol(e, v, value)),
-        next,
-        based
-      );
+      let left: Sx[];
+      try {
+        for (const [k, old] of known) next.set(k, sxSimplify(sxReplaceSymbol(old, v, value)));
+        next.set(v, value);
+        left = rest.map((e) => sxReplaceSymbol(e, v, value));
+      } catch (error) {
+        // A root of a numerator that is a pole of another equation.
+        if (error instanceof SxDomainError) return;
+        throw error;
+      }
+      visit(left, next, based);
     };
     const linear = readLinear(list, open);
     if (linear !== null) {
@@ -374,6 +378,20 @@ export function solveSystem(
         visitBased(basis, known);
         return;
       }
+    }
+    // Each factor of a product can be zero.
+    const product = list.find((e) => e.kind === 'mul' && e.factors.length > 1);
+    if (product?.kind === 'mul') {
+      for (const f of product.factors) {
+        if (unknownsOf(f).length > 0) {
+          visit(
+            list.map((e) => (e === product ? f : e)),
+            known,
+            based
+          );
+        }
+      }
+      return;
     }
     // Solve one equation for one unknown in terms of the others.
     const ordered = [...list].sort((a, b) => sxSize(a) - sxSize(b));

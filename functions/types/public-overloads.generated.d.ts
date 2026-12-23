@@ -4,7 +4,7 @@ import type { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import type { ElementwiseLeaf, NumberTypedArray } from '@danielsimonjr/mathts-matrix/internal';
 export type { ElementwiseLeaf, NumberTypedArray };
 import type { StatReduceOptions } from './stat-reduce-options.js';
-import type { BridgeMatrix, MatrixValue } from '@danielsimonjr/mathts-matrix/internal';
+import type { AxisReduceOptions, BridgeMatrix, MatrixValue } from '@danielsimonjr/mathts-matrix/internal';
 import type { ExactData } from '@danielsimonjr/mathts-arithmetic/internal';
 import type { PhysicsEvaluateOptions } from './physics-evaluate-options.js';
 
@@ -61,7 +61,7 @@ export interface MedianCallable {
   (first: bigint, ...rest: bigint[]): bigint | Fraction;
   (first: number, ...rest: number[]): number;
   <T extends Fraction | BigNumber>(first: T, ...rest: T[]): T;
-  (a: readonly unknown[] | NumberTypedArray | Matrix | MatrixValue, b?: number | BigNumber | StatReduceOptions, c?: StatReduceOptions): unknown;
+  (a: readonly unknown[] | NumberTypedArray | Matrix | MatrixValue, b?: number | BigNumber | AxisReduceOptions, c?: AxisReduceOptions): unknown;
   readonly name: string;
   readonly signatures: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>;
 }

@@ -8,6 +8,7 @@
 
 import { Complex } from '@danielsimonjr/mathts-core';
 import { besselJ, besselY } from '../../typed/special.js';
+import { besselZeroGuess } from './bessel-zero-guess.js';
 import { assertLoopOrder, MAX_SPHERICAL_BESSEL_ORDER } from '../../shared/limits.js';
 
 /** Largest `k * max(1, |nu|)` that `besselJZeros` accepts (the cost grows with this product). */
@@ -316,7 +317,10 @@ function besselJDerivative(nu: number, x: number): number {
 }
 
 /**
- * First `k` positive zeros of `J_ν(x)`, via McMahon's asymptotic guess refined by Newton.
+ * First `k` positive zeros of `J_ν(x)`: a guess from the phase of `J_ν` (Debye's expansion, DLMF
+ * §10.19.6), refined by Newton's method.
+ *
+ * @throws RangeError when `k` is not a positive integer or the work limits are exceeded
  *
  * @example
  * besselJZeros(0, 2) // [2.404825557695773, 5.520078110286311]
@@ -332,15 +336,15 @@ export function besselJZeros(nu: number, k: number): number[] {
     k * Math.max(1, Math.abs(nu)),
     MAX_ZEROS_WORK
   );
-  const mu = 4 * nu * nu;
+  // J_(-n) = (-1)^n J_n
+  const order = Number.isInteger(nu) ? Math.abs(nu) : nu;
   const zeros: number[] = [];
   for (let s = 1; s <= k; s += 1) {
-    const beta = (s + nu / 2 - 0.25) * Math.PI;
-    const b8 = 8 * beta;
-    let x = beta - (mu - 1) / b8 - (4 * (mu - 1) * (7 * mu - 31)) / (3 * b8 * b8 * b8);
+    let x = besselZeroGuess(order, (s - 0.25) * Math.PI);
     for (let it = 0; it < 100; it += 1) {
-      const dx = asNumber(besselJ(nu, x), 'besselJZeros') / besselJDerivative(nu, x);
-      x -= dx;
+      const dx = asNumber(besselJ(order, x), 'besselJZeros') / besselJDerivative(order, x);
+      // The guess is within a part of the distance between two zeros, which is at least about 3.
+      x -= Math.max(-1, Math.min(1, dx));
       if (Math.abs(dx) <= 1e-15 * Math.max(1, Math.abs(x))) break;
     }
     zeros.push(x);

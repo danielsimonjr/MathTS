@@ -19,6 +19,8 @@ import {
   sinPiScalar,
   cosPiScalar,
   erfcSelfContained,
+  GAMMA_TAIL_KERNEL_DEPS,
+  BETA_TAIL_KERNEL_DEPS,
   upperGammaQ,
   incompleteBetaFraction,
   erfcScalar,
@@ -353,6 +355,16 @@ export const gammaincp = mathTyped('gammaincp', {
 });
 
 /**
+ * SciPy name of {@link gammaincp}: the regularized upper incomplete gamma function
+ * `Q(a, x) = Gamma(a, x) / Gamma(a)` (`scipy.special.gammaincc`, #1712).
+ *
+ * The unregularized integral `Gamma(a, x)` of Mathcad and Wolfram is {@link gammaUpper}.
+ *
+ * @example gammaincc(3, 1) // 0.9196986029286058
+ */
+export const gammaincc = gammaincp;
+
+/**
  * Unregularized upper incomplete gamma function `Gamma(a, x) = int_x^inf t^(a - 1) e^(-t) dt`
  * (Mathcad `Gamma(a, x)` / Mathematica `Gamma[a, x]`).
  *
@@ -464,7 +476,7 @@ export default {
     1,
     (a: number) =>
       kernelSource(
-        [sinPiScalar, _lgamma, upperGammaQ, gammaincScalar],
+        [...GAMMA_TAIL_KERNEL_DEPS, upperGammaQ, gammaincScalar],
         `(x) => gammaincScalar(${numberLiteral(a)}, x)`
       ),
   ],
@@ -473,7 +485,7 @@ export default {
     1,
     (a: number) =>
       kernelSource(
-        [sinPiScalar, _lgamma, upperGammaQ, gammaincScalar, gammaincpScalar],
+        [...GAMMA_TAIL_KERNEL_DEPS, upperGammaQ, gammaincScalar, gammaincpScalar],
         `(x) => gammaincpScalar(${numberLiteral(a)}, x)`
       ),
   ],
@@ -482,7 +494,7 @@ export default {
     2,
     (a: number, b: number) =>
       kernelSource(
-        [sinPiScalar, _lgamma, incompleteBetaFraction, betaincScalar],
+        [...BETA_TAIL_KERNEL_DEPS, incompleteBetaFraction, betaincScalar],
         `(x) => betaincScalar(${numberLiteral(a)}, ${numberLiteral(b)}, x)`
       ),
   ],

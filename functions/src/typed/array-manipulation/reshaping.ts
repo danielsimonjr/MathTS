@@ -8,6 +8,7 @@
  * MathTS uses 0-based axes across all native functions (subtract 1 from MATLAB
  * 1-based dimension order arguments when porting MATLAB `permute`/`ipermute`).
  */
+import { matrixTranspose as transposeStack } from '@danielsimonjr/mathts-matrix';
 import { assertAllocSize } from '../../shared/limits.js';
 import { assertInt, isNumericTypedArray } from '../array-creation/helpers.js';
 import {
@@ -467,12 +468,13 @@ export function matrixTranspose(a: ArrayManipulationInput): ArrayManipulationOut
   if (ndim < 2) {
     throw new RangeError(`matrixTranspose: input must have at least 2 dimensions (got ${ndim}-D)`);
   }
-  const perm = new Array<number>(ndim);
-  for (let d = 0; d < ndim; d++) perm[d] = d;
-  perm[ndim - 2] = ndim - 1;
-  perm[ndim - 1] = ndim - 2;
-  const out = permuteFlat(tensor, perm);
-  return fromFlatTensor(out.data, out.shape);
+  if (tensor.data.length === 0) {
+    const [rows, cols] = tensor.shape.slice(-2);
+    return fromFlatTensor([], [...tensor.shape.slice(0, -2), cols, rows]);
+  }
+  return transposeStack(
+    fromFlatTensor(tensor.data, tensor.shape) as ArrayManipulationOutput[]
+  ) as ArrayManipulationOutput;
 }
 
 /**

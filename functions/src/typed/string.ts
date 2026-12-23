@@ -26,6 +26,7 @@ import {
   formatGeneric as formatValue,
 } from '@danielsimonjr/mathts-core/internal';
 import { mathTyped, BigNumber, isBigNumber } from '@danielsimonjr/mathts-core';
+import { formatDisplay, hasDisplayOptions } from '../string/display-format.js';
 import { formatWithOptions, fillPrintTemplate } from '../string/print-format.js';
 
 // =============================================================================
@@ -195,6 +196,9 @@ export const oct = mathTyped('oct', {
  * format(3.14159, 3)                          // '3.14'
  * format(0.0001, { precision: 2 })            // '1e-4'
  * format(12400, { notation: 'engineering' })  // '12.4e+3'
+ * format(complex(3, 4), { complex: 'polar' }) // '5∠0.9272952180016122'
+ * format(complex(3, 4), { imaginaryUnit: 'j' }) // '3 + 4j'
+ * format(fraction(7, 3), { fraction: 'mixed' }) // '2 1/3'
  * format(Infinity)                            // 'Infinity'
  * format(NaN)                                 // 'NaN'
  * ```
@@ -213,7 +217,8 @@ export const format = /* #__PURE__ */ unaryCollectionCallback(
       return formatValue(x, undefined);
     },
 
-    'any, any': formatWithOptions,
+    'any, any': (x: unknown, options: unknown): string =>
+      hasDisplayOptions(options) ? formatDisplay(x, options) : formatWithOptions(x, options),
   })
 );
 

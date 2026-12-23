@@ -17,6 +17,7 @@
 
 import {
   flatToNested,
+  readNdComplex,
   readNdReal,
   pageRowMajorStrides,
   pageShapeSize,
@@ -107,6 +108,16 @@ export interface ArrayZeroExpr {
   readonly dims: readonly number[];
 }
 
+/** Array of ones and zeros: 1 where the indices agree inside each group of axes (#1704). */
+export interface ArrayDeltaExpr {
+  /** Discriminant tag `'ArrayDelta'`. */
+  readonly kind: 'ArrayDelta';
+  /** Dimensions of the array. */
+  readonly dims: readonly number[];
+  /** Disjoint groups of axes (from 0). No groups gives the array of ones. */
+  readonly groups: readonly (readonly number[])[];
+}
+
 /** Concrete array literal node inside symbolic expressions. */
 export interface ArrayLiteralExpr {
   /** Discriminant tag `'ArrayLiteral'`. */
@@ -157,6 +168,7 @@ export interface ArrayTransposeExpr {
 export type SymbolicArrayExpr =
   | ArraySymbolExpr
   | ArrayZeroExpr
+  | ArrayDeltaExpr
   | ArrayLiteralExpr
   | ArrayScaleExpr
   | ArrayAddExpr
@@ -528,29 +540,33 @@ export function Arrays(
 
   const contains = (value: unknown): boolean => {
     try {
-      const buf = readNdReal('Arrays.contains', value);
+      const buf = readNdComplex(
+        'Arrays.contains',
+        value instanceof Float64Array ? Array.from(value) : value
+      );
+      const { re, im } = buf;
       if (buf.shape.length !== frozenDims.length) return false;
       for (let i = 0; i < frozenDims.length; i++) {
         if (buf.shape[i] !== frozenDims[i]) return false;
       }
-      if (domain === 'Integers') {
-        for (let i = 0; i < buf.data.length; i++) {
-          if (!Number.isInteger(buf.data[i])) return false;
-        }
-      } else {
-        for (let i = 0; i < buf.data.length; i++) {
-          if (!Number.isFinite(buf.data[i])) return false;
-        }
+      for (let i = 0; i < re.length; i++) {
+        if (!Number.isFinite(re[i]) || !Number.isFinite(im[i])) return false;
+        if (domain !== 'Complexes' && im[i] !== 0) return false;
+        if (domain === 'Integers' && !Number.isInteger(re[i])) return false;
       }
-      if (symmetry === 'Symmetric' || symmetry === 'Antisymmetric') {
+      if (symmetry !== 'None') {
         if (frozenDims.length !== 2 || frozenDims[0] !== frozenDims[1]) return false;
         const n = frozenDims[0];
+        // A = signRe · Re(Aᵀ) + i · signIm · Im(Aᵀ)
+        const signRe = symmetry === 'Antisymmetric' ? -1 : 1;
+        const signIm = symmetry === 'Symmetric' ? 1 : -1;
         for (let i = 0; i < n; i++) {
           for (let j = i; j < n; j++) {
-            const a = buf.data[i * n + j];
-            const b = buf.data[j * n + i];
-            const diff = symmetry === 'Symmetric' ? Math.abs(a - b) : Math.abs(a + b);
-            if (diff > 1e-12 * Math.max(1, Math.abs(a), Math.abs(b))) return false;
+            const a = i * n + j;
+            const b = j * n + i;
+            const diff = Math.hypot(re[a] - signRe * re[b], im[a] - signIm * im[b]);
+            const size = Math.max(1, Math.hypot(re[a], im[a]), Math.hypot(re[b], im[b]));
+            if (diff > 1e-12 * size) return false;
           }
         }
       }
@@ -601,6 +617,7 @@ function exprDims(expr: SymbolicArrayExpr): readonly number[] {
   switch (expr.kind) {
     case 'ArraySymbol':
     case 'ArrayZero':
+    case 'ArrayDelta':
     case 'ArrayLiteral':
       return expr.dims;
     case 'ArrayScale':
@@ -619,6 +636,11 @@ function exprDims(expr: SymbolicArrayExpr): readonly number[] {
   }
 }
 
+/** Whether a node is an identity matrix (#1704). */
+function isIdentityMatrix(expr: SymbolicArrayExpr): boolean {
+  return expr.kind === 'ArrayDelta' && expr.dims.length === 2 && expr.groups.length === 1;
+}
+
 /** Canonical string key for a monomial symbolic expression (used to collect like terms in `ArraySimplify`). */
 function exprKey(expr: SymbolicArrayExpr): string {
   switch (expr.kind) {
@@ -626,6 +648,8 @@ function exprKey(expr: SymbolicArrayExpr): string {
       return `S(${expr.name})`;
     case 'ArrayZero':
       return 'Z';
+    case 'ArrayDelta':
+      return `I(${JSON.stringify([expr.dims, expr.groups])})`;
     case 'ArrayLiteral':
       return `L(${JSON.stringify(expr.value)})`;
     case 'ArrayScale':
@@ -659,6 +683,7 @@ export function ArrayExpand(expr: SymbolicArrayExpr): SymbolicArrayExpr {
   switch (expr.kind) {
     case 'ArraySymbol':
     case 'ArrayZero':
+    case 'ArrayDelta':
     case 'ArrayLiteral':
       return expr;
     case 'ArrayScale': {
@@ -755,6 +780,7 @@ export function ArraySimplify(expr: SymbolicArrayExpr): SymbolicArrayExpr {
     switch (node.kind) {
       case 'ArraySymbol':
       case 'ArrayZero':
+      case 'ArrayDelta':
       case 'ArrayLiteral':
         return node;
       case 'ArrayScale': {
@@ -772,6 +798,9 @@ export function ArraySimplify(expr: SymbolicArrayExpr): SymbolicArrayExpr {
           if (inner.symmetry === 'Antisymmetric') {
             return { kind: 'ArrayScale', scalar: -1, expr: inner };
           }
+        }
+        if (inner.kind === 'ArrayDelta' && inner.dims.length === 2) {
+          return { ...inner, dims: [inner.dims[1], inner.dims[0]] };
         }
         if (inner.kind === 'ArrayTranspose') return inner.expr;
         if (inner.kind === 'ArrayScale') {
@@ -792,7 +821,11 @@ export function ArraySimplify(expr: SymbolicArrayExpr): SymbolicArrayExpr {
         const pL = peelScalar(L);
         const pR = peelScalar(R);
         const s = pL.scalar * pR.scalar;
-        const d: SymbolicArrayExpr = { kind: 'ArrayDot', left: pL.core, right: pR.core };
+        const d: SymbolicArrayExpr = isIdentityMatrix(pL.core)
+          ? pR.core
+          : isIdentityMatrix(pR.core)
+            ? pL.core
+            : { kind: 'ArrayDot', left: pL.core, right: pR.core };
         return s === 1 ? d : { kind: 'ArrayScale', scalar: s, expr: d };
       }
       case 'ArrayAdd': {
@@ -853,6 +886,16 @@ export function ComponentExpand(
       case 'ArrayZero': {
         const dims = [...node.dims];
         return { shape: dims, data: new Float64Array(pageShapeSize(dims)) };
+      }
+      case 'ArrayDelta': {
+        const dims = [...node.dims];
+        const data = new Float64Array(pageShapeSize(dims));
+        const strides = pageRowMajorStrides(dims);
+        for (let flat = 0; flat < data.length; flat++) {
+          const at = (axis: number): number => Math.floor(flat / strides[axis]) % dims[axis];
+          data[flat] = node.groups.every((g) => g.every((axis) => at(axis) === at(g[0]))) ? 1 : 0;
+        }
+        return { shape: dims, data };
       }
       case 'ArrayLiteral': {
         const buf = readNdReal('ComponentExpand', node.value);

@@ -70,6 +70,9 @@ interface RefFixture {
     makeInterpK3_int: number;
     makeInterpK3_nat: number[];
     makeInterpK5: number[];
+    smooth_t: number[];
+    smooth_c: number[];
+    smooth_fp: number;
     splev_d0: number[];
     splev_d1: number[];
     splev_d2: number[];
@@ -81,6 +84,7 @@ interface RefFixture {
     designMatrix: number[][];
     bspl3_t: number[];
   };
+  naturalSquare: number;
   csaps: {
     x: number[];
     y: number[];
@@ -155,12 +159,16 @@ describe('#1641 B-splines, knot utilities, MATLAB forms, and fn* operations', ()
       expectArrClose(splev(b.xq, tck, 1), b.splev_d1, 1e-11);
       expectArrClose(splev(b.xq, tck, 2), b.splev_d2, 1e-10);
 
-      // Smoothing splrep with s > 0 reduces knots and hits residual target
+      // Smoothing splrep with s > 0: the knots, coefficients and residual of SciPy. FITPACK
+      // accepts a residual that differs from s by at most 0.001 s.
       const noisyY = b.y.map((v, i) => v + (i % 2 === 0 ? 0.05 : -0.05));
       const tckSmooth = splrep(b.x, noisyY, { k: 3, s: 0.05 });
       const evalSmooth = splev(b.x, tckSmooth);
       const sse = evalSmooth.reduce((acc, v, i) => acc + (v - noisyY[i]) ** 2, 0);
-      expect(sse).toBeLessThanOrEqual(0.05 + 1e-9);
+      expect(Math.abs(sse - 0.05)).toBeLessThanOrEqual(0.001 * 0.05);
+      expectRelClose(sse, b.smooth_fp, 1e-10);
+      expectArrClose(tckSmooth.t, b.smooth_t, 0);
+      expectArrClose(tckSmooth.c, b.smooth_c, 1e-10);
 
       // UnivariateSpline
       const us = new UnivariateSpline(b.x, b.y, { k: 3, s: 0 });
@@ -287,7 +295,11 @@ describe('#1641 B-splines, knot utilities, MATLAB forms, and fn* operations', ()
       expectRelClose(fnval(b2, 2.5) as number, 2.5 * 2.5 - 5 + 1, 1e-10);
 
       const smoothRes = spaps(xs, ys, 1e-8);
-      expectRelClose(fnval(smoothRes.sp, 2.5) as number, 2.5 * 2.5 - 5 + 1, 1e-5);
+      // spaps minimises the integral of f''^2, so its limit is the natural spline and not the
+      // parabola. The distance to the limit is proportional to sqrt(tol) (2.5e-5 for tol = 1e-8).
+      expectRelClose(fnval(smoothRes.sp, 2.5) as number, ref.naturalSquare, 2e-5);
+      const nearLimit = spaps(xs, ys, 1e-16);
+      expectRelClose(fnval(nearLimit.sp, 2.5) as number, ref.naturalSquare, 2e-9);
 
       const curve = spcrv(
         [

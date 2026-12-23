@@ -28,13 +28,9 @@
  * (a separate bug — they BigInt-convert constants), so this builds clean output
  * directly and does not route results through `simplify`.
  *
- * OUT OF SCOPE (returns an unevaluated `integral(expr, v)` marker rather than a
- * wrong answer): general u-substitution / a full transcendental Risch-style
- * integrator, non-linear inner arguments (`sin(x^2)`), products of two
- * transcendental factors (`sin(x)·cos(x)` beyond a trig identity), a full
- * transcendental Risch decision procedure (nested exp/log towers that prove
- * non-elementarity), and `tan`/`sec`/…. Rational functions of any degree,
- * including irreducible cubics+, are in scope (Layers 1–3).
+ * Integrands outside these rules go to the search of `antiderivative-rules/` (#1619). What the
+ * search cannot integrate either returns an unevaluated `integral(expr, v)` marker rather than a
+ * wrong answer.
  */
 import { parse as _parseRaw } from '../../support/evaluate.js';
 import { evaluate as _evaluateRaw } from '../../support/evaluate.js';
@@ -42,6 +38,10 @@ import { apart, variables } from '../../typed/algebra.js';
 import { renderPolynomial } from '../../typed/polynomial/render.js';
 import { polyFromExpression, polyToDenseCoefficients } from '../../typed/polynomial/ideal.js';
 import { integrateRationalFunction } from './rational-integrate.js';
+import { antiderivative } from '../antiderivative-rules/antiderivative-search.js';
+import { exactDefiniteIntegral } from '../antiderivative-rules/definite-integral.js';
+import { exParse, exText } from '../calculus-kernel/ex-text.js';
+import type { SymInput } from '../symbolic-toolbox/expr-string.js';
 
 interface Node {
   type: string;
@@ -571,7 +571,20 @@ function tryByParts(expr: string, x: string): string | null {
  * `log(a·x+b)` goes by parts. Rational functions
  * with irreducible-quadratic, repeated, and degree-≥3 irreducible factors
  * are integrated (Layers 1–3: rational part + `log` + `arctan` / residues).
- * Nested transcendental towers that are not elementary still return the marker.
+ *
+ * When these rules give nothing, a search over substitutions, integration by parts, radicals,
+ * trigonometric and exponential forms runs with exact coefficients and with free parameters. It
+ * uses `erf`, `erfi`, `fresnelC`, `fresnelS`, `sinIntegral`, `cosIntegral`, `expIntegralEi`,
+ * `logIntegral` and `polylog(2, u)` where no elementary form exists, and it checks each result by
+ * differentiation. A parameter with an undecided sign counts as positive where the form depends
+ * on it (see `assume`), and `x^n` gives `x^(n + 1) / (n + 1)`. An integrand without a closed form
+ * here still returns the marker.
+ *
+ * With `lower` and `upper` the result is the definite integral: a closed form (`'1 / 3'`,
+ * `'sqrt(pi)'`), with poles and jumps inside the interval taken into account. Without a closed
+ * form the result is the decimal text of adaptive quadrature, or `integral(expr, variable, lower,
+ * upper)` when a parameter leaves no number. An integral that grows without bound gives
+ * `'Infinity'` or `'-Infinity'`.
  *
  * @example symbolicIntegral('x^3')          // 'x^4 / 4'
  * @example symbolicIntegral('cos(3*x + 1)') // 'sin(3 * x + 1) / 3'
@@ -580,8 +593,22 @@ function tryByParts(expr: string, x: string): string | null {
  * @example symbolicIntegral('x * sin(x)')   // by parts → 'sin(x) - x*cos(x)'
  * @example symbolicIntegral('cos(x)^2')     // reduction → '0.5 * cos(x) * sin(x) + 0.5 * x'
  * @example symbolicIntegral('x * log(x)')   // by parts → '(0.5*x^2) * log(x) - (0.25*x^2)'
+ * @example symbolicIntegral('exp(-x)*cos(x)') // '(sin(x) - cos(x)) * exp(-x) / 2'
+ * @example symbolicIntegral('x^2', 'x', 0, 1) // '1 / 3'
+ * @example symbolicIntegral('exp(-x^2)', 'x', '-Infinity', 'Infinity') // 'sqrt(pi)'
  */
-export function symbolicIntegral(expr: string, variable = 'x'): string {
+export function symbolicIntegral(
+  expr: string,
+  variable = 'x',
+  lower?: SymInput,
+  upper?: SymInput
+): string {
+  if (lower !== undefined || upper !== undefined) {
+    if (lower === undefined || upper === undefined) {
+      throw new TypeError('symbolicIntegral: a definite integral needs both bounds');
+    }
+    return definiteText(expr, variable, lower, upper);
+  }
   try {
     return integrateNode(parse(expr), variable);
   } catch (e) {
@@ -590,7 +617,39 @@ export function symbolicIntegral(expr: string, variable = 'x'): string {
       tryPartialFractions(expr, variable) ??
       tryByParts(expr, variable) ??
       integrateRationalFunction(expr, variable) ??
+      searchText(expr, variable) ??
       `integral(${expr}, ${variable})`
     );
+  }
+}
+
+/** The text of the antiderivative from the search, or null. */
+function searchText(expr: string, variable: string): string | null {
+  let f;
+  try {
+    f = exParse(expr, 'symbolicIntegral');
+  } catch {
+    // Syntax outside of scalar expressions: the marker says that no rule applies.
+    return null;
+  }
+  const F = antiderivative(f, variable);
+  return F === null ? null : exText(F);
+}
+
+function definiteText(expr: string, variable: string, lower: SymInput, upper: SymInput): string {
+  const f = exParse(expr, 'symbolicIntegral');
+  const [a, b] = [lower, upper].map((v) => exParse(v, 'symbolicIntegral'));
+  const r = exactDefiniteIntegral(f, variable, a, b);
+  switch (r.kind) {
+    case 'exact':
+      return exText(r.value);
+    case 'numeric':
+      return String(r.value);
+    case 'divergent':
+      throw new RangeError(
+        `symbolicIntegral: the integral of ${expr} from ${exText(a)} to ${exText(b)} does not converge`
+      );
+    case 'unknown':
+      return `integral(${expr}, ${variable}, ${exText(a)}, ${exText(b)})`;
   }
 }

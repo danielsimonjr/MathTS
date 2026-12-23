@@ -10,24 +10,13 @@ import { type f64 } from '../types.js';
  *
  * @packageDocumentation
  */
+import { stirlingError } from '@danielsimonjr/mathts-core/special';
 
 /**
  * Size of the parameters from which the central densities use these forms. Below it the direct
  * formula loses at most two digits, and it is faster.
  */
 export const SADDLE_POINT_FROM = 100;
-
-/** `ln Gamma(n + 1) - (n + 1/2) ln(n) + n - ln(2 pi) / 2` for `n > 0`. */
-export function stirlingError(n: f64): f64 {
-  // Upward recurrence to the range of the asymptotic series, at most 15 steps.
-  let shift = 0;
-  while (n < 15) {
-    shift += (n + 0.5) * Math.log((n + 1) / n) - 1;
-    n += 1;
-  }
-  const m = 1 / (n * n);
-  return shift + (1 / 12 - m * (1 / 360 - m * (1 / 1260 - m * (1 / 1680 - m / 1188)))) / n;
-}
 
 /** `x ln(x / m) + m - x` without cancellation for `x` near `m`. */
 export function devianceHalf(x: f64, m: f64): f64 {

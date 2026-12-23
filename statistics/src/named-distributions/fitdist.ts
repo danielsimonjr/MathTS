@@ -13,21 +13,57 @@ import { type NumericResult } from './broadcasting.js';
 import { findFamily, randomFromDist } from './by-name.js';
 import { parametersAreValid, type NamedFamily } from './family-definition.js';
 import { type RandomFunctionArg } from './family-functions.js';
-import { type FitData, type FitdistOptions, type FitRule, type Limits } from './fit-rule.js';
+import { type FitdistOptions, type FitRule, type Limits } from './fit-rule.js';
 import { MATLAB_FAMILIES } from './matlab-families.js';
 import {
   invertPositiveDefinite,
   minimizeLikelihood,
   numericHessian,
+  type FitScale,
 } from './maximum-likelihood.js';
 import { SHAPE_FIT_RULES } from './shape-family-fits.js';
+import { likelihoodForm } from '../likelihood-estimation/family-likelihoods.js';
+import {
+  likelihoodRatioLimits,
+  profileMinimizer,
+} from '../likelihood-estimation/likelihood-ratio-limits.js';
+import {
+  evaluateObjective,
+  hessianRows,
+  solveLikelihood,
+  type JetObjective,
+} from '../likelihood-estimation/newton-likelihood.js';
+import { constantJet } from '../likelihood-estimation/parameter-jets.js';
+import {
+  extremeValueStart,
+  generalizedExtremeValueStart,
+  generalizedParetoStart,
+  fitDataMean,
+  fitDataVariance,
+  type FitData,
+} from '../likelihood-estimation/start-values.js';
 
 export type { FitdistOptions } from './fit-rule.js';
 
-/** Options of the `paramci` method of a {@link FittedDistribution}. */
+/**
+ * Kind of confidence limits: `'exact'` from the law of the estimate, `'wald'` from its asymptotic
+ * covariance, `'lr'` from the likelihood ratio.
+ */
+export type ParamciType = 'exact' | 'wald' | 'lr';
+
+/** Options of `paramci`. */
 export interface ParamciOptions {
   /** Significance level: the confidence is `1 - alpha` (default 0.05). */
   alpha?: number;
+  /** Kind of the limits (default: `'exact'` where the family has them, otherwise `'wald'`). */
+  type?: ParamciType;
+  /** Names or 0-based indices of the parameters (default: all; MATLAB counts from 1). */
+  parameter?: string | number | readonly (string | number)[];
+  /**
+   * For Wald limits: whether each selected parameter (or all of them) is treated on the log scale.
+   * The default is the MATLAB choice for the family, mostly `true` for a positive parameter.
+   */
+  logFlag?: boolean | readonly boolean[];
 }
 
 /** A distribution that {@link fitdist} estimated from data. */
@@ -48,8 +84,9 @@ export interface FittedDistribution extends Distribution {
   negloglik: () => number;
   /**
    * Confidence limits `[lower[], upper[]]` of the parameters. They are exact for the normal,
-   * lognormal (complete data), exponential, Rayleigh, half-normal, Poisson and binomial families,
+   * lognormal, half-normal, Poisson and binomial (complete data), exponential and Rayleigh families,
    * and Wald limits otherwise, on the log scale for a positive parameter where MATLAB does that.
+   * `type` selects another kind.
    */
   paramci: (options?: ParamciOptions) => [number[], number[]];
   /** The distribution restricted to `[lower, upper]`. */
@@ -59,15 +96,6 @@ export interface FittedDistribution extends Distribution {
   /** Random numbers with the size arguments of `rand`. */
   random: (...args: RandomFunctionArg[]) => NumericResult;
 }
-
-const weightedMean = (d: FitData, f: (x: number) => number = (x) => x): number =>
-  d.x.reduce((acc, v, i) => acc + d.freq[i] * f(v), 0) / d.n;
-
-/** Unbiased variance of `f(x)`. */
-const weightedVariance = (d: FitData, f: (x: number) => number = (x) => x): number => {
-  const m = weightedMean(d, f);
-  return d.x.reduce((acc, v, i) => acc + d.freq[i] * (f(v) - m) ** 2, 0) / Math.max(1, d.n - 1);
-};
 
 /** Quantile `p` of the weighted sample (a rough one, for start values). */
 const roughQuantile = (d: FitData, p: number): number => {
@@ -94,6 +122,14 @@ const chiSquareScale = (
   ];
 };
 
+/** Clopper-Pearson limits of a probability after `hits` successes in `total` trials. */
+export function clopperPearson(hits: number, total: number, alpha: number): [number, number] {
+  return [
+    hits === 0 ? 0 : betaDist(hits, total - hits + 1).quantile(alpha / 2),
+    hits === total ? 1 : betaDist(hits + 1, total - hits).isf(alpha / 2),
+  ];
+}
+
 /** Limits of the mean and the standard deviation of a complete normal sample. */
 const normalLimits = (
   d: FitData,
@@ -105,29 +141,9 @@ const normalLimits = (
   return [[mu - half, mu + half], chiSquareScale(sigma, d.n - 1, alpha, 0.5)];
 };
 
-const EULER_GAMMA = 0.5772156649015329;
 const isCount = (x: number): boolean => Number.isInteger(x) && x >= 0;
 const positiveData = { accepts: (x: number) => x > 0, requires: 'positive data' };
 const anyData = { accepts: () => true, requires: 'finite data' };
-
-/** Moment start values of the (minimum) extreme value law of `f(x)`. */
-const extremeValueStart = (d: FitData, f: (x: number) => number): [number, number] => {
-  const sigma = Math.sqrt(weightedVariance(d, f) * 6) / Math.PI || 1;
-  return [weightedMean(d, f) + EULER_GAMMA * sigma, sigma];
-};
-
-/** First three L-moments of the sample, for the GEV and generalized Pareto start values. */
-const sampleLMoments = (d: FitData): [number, number, number] => {
-  const sorted = d.x.flatMap((v, i) => new Array<number>(d.freq[i]).fill(v)).sort((a, b) => a - b);
-  const n = sorted.length;
-  let [b0, b1, b2] = [0, 0, 0];
-  sorted.forEach((v, i) => {
-    b0 += v / n;
-    if (n > 1) b1 += (v * i) / (n * (n - 1));
-    if (n > 2) b2 += (v * i * (i - 1)) / (n * (n - 1) * (n - 2));
-  });
-  return [b0, 2 * b1 - b0, 6 * b2 - 6 * b1 + b0];
-};
 
 const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
   beta: {
@@ -135,8 +151,8 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     requires: 'data in (0, 1)',
     scales: ['log', 'log'],
     start: (d) => {
-      const m = weightedMean(d);
-      const common = Math.max((m * (1 - m)) / (weightedVariance(d) || 1e-3) - 1, 0.1);
+      const m = fitDataMean(d);
+      const common = Math.max((m * (1 - m)) / (fitDataVariance(d) || 1e-3) - 1, 0.1);
       return [m * common, (1 - m) * common];
     },
   },
@@ -146,26 +162,19 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     scales: ['real', 'logit'],
     fixed: (o) => [o.ntrials ?? 1, undefined],
     closed: true,
-    start: (d, [trials]) => [trials ?? 1, weightedMean(d) / (trials ?? 1)],
+    start: (d, [trials]) => [trials ?? 1, fitDataMean(d) / (trials ?? 1)],
     exactLimits: (d, [trials, p], alpha) => {
-      // Clopper-Pearson.
+      if (!d.isComplete) return undefined;
       const total = trials * d.n;
-      const hits = Math.round(p * total);
-      return [
-        [trials, trials],
-        [
-          hits === 0 ? 0 : betaDist(hits, total - hits + 1).quantile(alpha / 2),
-          hits === total ? 1 : betaDist(hits + 1, total - hits).isf(alpha / 2),
-        ],
-      ];
+      return [[trials, trials], clopperPearson(Math.round(p * total), total, alpha)];
     },
   },
   birnbaumSaunders: {
     ...positiveData,
     scales: ['log', 'log'],
     start: (d) => {
-      const m = weightedMean(d);
-      const inverse = weightedMean(d, (x) => 1 / x);
+      const m = fitDataMean(d);
+      const inverse = fitDataMean(d, (x) => 1 / x);
       return [Math.sqrt(m / inverse), 2 * Math.sqrt(Math.max(Math.sqrt(m * inverse) - 1, 1e-6))];
     },
   },
@@ -182,7 +191,7 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     requires: 'non-negative data',
     scales: ['log'],
     closed: true,
-    start: (d) => [weightedMean(d)],
+    start: (d) => [fitDataMean(d)],
     // With censoring the limits use the number of exact observations.
     exactLimits: (d, [mu], alpha) => [chiSquareScale(mu, 2 * d.events, alpha, 1)],
   },
@@ -196,7 +205,7 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     scales: ['log', 'log'],
     start: (d) => {
       // The mean is nu2 / (nu2 - 2) for nu2 > 2.
-      const m = weightedMean(d);
+      const m = fitDataMean(d);
       return [2, m > 1.1 ? Math.max(2.5, (2 * m) / (m - 1)) : 20];
     },
   },
@@ -204,8 +213,8 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     ...positiveData,
     scales: ['log', 'log'],
     start: (d) => {
-      const m = weightedMean(d);
-      const s = Math.log(m) - weightedMean(d, Math.log);
+      const m = fitDataMean(d);
+      const s = Math.log(m) - fitDataMean(d, Math.log);
       const shape = s > 0 ? (3 - s + Math.sqrt((s - 3) ** 2 + 24 * s)) / (12 * s) : 1e3;
       return [shape, m / shape];
     },
@@ -213,35 +222,20 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
   generalizedExtremeValue: {
     ...anyData,
     scales: ['real', 'log', 'real'],
-    start: (d) => {
-      // Hosking's L-moment estimate.
-      const [l1, l2, l3] = sampleLMoments(d);
-      const c = 2 / (3 + l3 / l2) - Math.LN2 / Math.log(3);
-      const k = 7.859 * c + 2.9554 * c * c;
-      const sigma = Math.max(l2 / Math.LN2, 1e-12);
-      return [Math.max(-0.4, Math.min(0.4, -k)), sigma, l1 - EULER_GAMMA * sigma];
-    },
+    start: generalizedExtremeValueStart,
   },
   generalizedPareto: {
     ...anyData,
     scales: ['real', 'log', 'real'],
     fixed: (o) => [undefined, undefined, o.theta ?? 0],
-    start: (d, fixed) => {
-      const theta = fixed[2] ?? 0;
-      const m = weightedMean(d) - theta;
-      const ratio = (m * m) / (weightedVariance(d) || m * m);
-      const k = Math.max(-0.4, Math.min(0.4, (1 - ratio) / 2));
-      // The upper end point must be above the largest observation.
-      const largest = Math.max(...d.x) - theta;
-      return [k, Math.max(m * (1 - k), k < 0 ? -1.01 * k * largest : 0), theta];
-    },
+    start: (d, [, , theta]) => generalizedParetoStart(d, theta ?? 0),
   },
   geometric: {
     accepts: isCount,
     requires: 'non-negative integer data',
     scales: ['logit'],
     closed: true,
-    start: (d) => [1 / (1 + weightedMean(d))],
+    start: (d) => [1 / (1 + fitDataMean(d))],
     waldScales: ['real'],
   },
   halfNormal: {
@@ -249,7 +243,7 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     scales: ['real', 'log'],
     fixed: (o) => [o.mu ?? 0, undefined],
     closed: true,
-    start: (d, [mu]) => [mu ?? 0, Math.sqrt(weightedMean(d, (x) => (x - (mu ?? 0)) ** 2))],
+    start: (d, [mu]) => [mu ?? 0, Math.sqrt(fitDataMean(d, (x) => (x - (mu ?? 0)) ** 2))],
     exactLimits: (d, [mu, sigma], alpha) =>
       d.isComplete ? [[mu, mu], chiSquareScale(sigma, d.n, alpha, 0.5)] : undefined,
   },
@@ -258,8 +252,8 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     scales: ['log', 'log'],
     closed: true,
     start: (d) => {
-      const mu = weightedMean(d);
-      return [mu, 1 / (weightedMean(d, (x) => 1 / x) - 1 / mu)];
+      const mu = fitDataMean(d);
+      return [mu, 1 / (fitDataMean(d, (x) => 1 / x) - 1 / mu)];
     },
     waldScales: ['real', 'real'],
   },
@@ -267,14 +261,14 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     ...positiveData,
     scales: ['real', 'log'],
     closed: true,
-    start: (d) => [weightedMean(d, Math.log), Math.sqrt(weightedVariance(d, Math.log))],
+    start: (d) => [fitDataMean(d, Math.log), Math.sqrt(fitDataVariance(d, Math.log))],
     exactLimits: normalLimits,
   },
   normal: {
     ...anyData,
     scales: ['real', 'log'],
     closed: true,
-    start: (d) => [weightedMean(d), Math.sqrt(weightedVariance(d))],
+    start: (d) => [fitDataMean(d), Math.sqrt(fitDataVariance(d))],
     exactLimits: normalLimits,
   },
   poisson: {
@@ -282,8 +276,9 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     requires: 'non-negative integer data',
     scales: ['log'],
     closed: true,
-    start: (d) => [weightedMean(d)],
+    start: (d) => [fitDataMean(d)],
     exactLimits: (d, [lambda], alpha) => {
+      if (!d.isComplete) return undefined;
       const total = lambda * d.n;
       return [
         [
@@ -297,7 +292,7 @@ const RULES: Partial<Record<keyof typeof MATLAB_FAMILIES, FitRule>> = {
     ...positiveData,
     scales: ['log'],
     closed: true,
-    start: (d) => [Math.sqrt(weightedMean(d, (x) => x * x) / 2)],
+    start: (d) => [Math.sqrt(fitDataMean(d, (x) => x * x) / 2)],
     exactLimits: (d, [b], alpha) => [chiSquareScale(b, 2 * d.events, alpha, 0.5)],
   },
   weibull: {
@@ -330,7 +325,11 @@ function ruleOf(fn: string, family: NamedFamily): FitRule {
 }
 
 /** Read the sample, the censoring flags and the frequencies; drop observations of frequency 0. */
-function readSample(fn: string, data: ArrayLike<number>, options: FitdistOptions): FitData {
+export function readSample(
+  fn: string,
+  data: ArrayLike<number>,
+  options: Pick<FitdistOptions, 'censoring' | 'frequency'>
+): FitData {
   const values = finiteSample(fn, data);
   const flags =
     options.censoring === undefined
@@ -357,7 +356,6 @@ function readSample(fn: string, data: ArrayLike<number>, options: FitdistOptions
   const n = freq.reduce((a, b) => a + b, 0);
   const events = freq.reduce((a, b, i) => a + (censored[i] ? 0 : b), 0);
   if (n === 0) throw new RangeError(`${fn}: every observation has the frequency 0`);
-  if (events === 0) throw new RangeError(`${fn}: every observation is censored`);
   return { x: kept.map((i) => values[i]), censored, freq, n, events, isComplete: events === n };
 }
 
@@ -398,6 +396,7 @@ export function fitdist(
   const rule = ruleOf(fn, family);
   assertOptions(fn, options, ['censoring', 'frequency', ...(EXTRA_OPTIONS[family.name] ?? [])]);
   const sample = readSample(fn, data, options);
+  if (sample.events === 0) throw new RangeError(`${fn}: every observation is censored`);
   const bad = sample.x.find((v) => !rule.accepts(v));
   if (bad !== undefined) {
     throw new RangeError(`${fn}: ${family.name} requires ${rule.requires}, got ${bad}`);
@@ -423,18 +422,39 @@ export function fitdist(
   };
   const start = rule.start(sample, fixed);
   const usable = Number.isFinite(likelihood(start));
+  // Families with exact derivatives use them; the others use finite differences.
+  const form = likelihoodForm(family.name, sample.isComplete);
+  const objective =
+    form &&
+    ((indices: readonly number[], at: readonly number[]): JetObjective =>
+      (jets) =>
+        form(
+          sample,
+          at.map((v, i) =>
+            indices.includes(i) ? jets[indices.indexOf(i)] : constantJet(v, jets[0].g.length)
+          )
+        ));
+  /** Maximize the likelihood over some parameters, with the others at their values in `from`. */
+  const maximize = (from: readonly number[], indices: readonly number[]): number[] | null => {
+    const at = indices.map((i) => from[i]);
+    const scales = indices.map((i) => rule.scales[i]);
+    const full = (part: readonly number[]): number[] => {
+      const all = from.slice();
+      indices.forEach((i, k) => (all[i] = part[k]));
+      return all;
+    };
+    const found = objective
+      ? solveLikelihood(objective(indices, from), at, scales)
+      : minimizeLikelihood((part) => likelihood(full(part)), at, scales);
+    return found && full(found);
+  };
   let values = start;
   if (!(rule.closed && sample.isComplete)) {
-    if (!usable) {
+    const found = usable ? maximize(start, free) : null;
+    if (!found) {
       throw new RangeError(`${fn}: the ${family.name} likelihood has no maximum for these data`);
     }
-    values = complete(
-      minimizeLikelihood(
-        (part) => likelihood(complete(part)),
-        free.map((i) => start[i]),
-        free.map((i) => rule.scales[i])
-      )
-    );
+    values = found;
   }
   if (!parametersAreValid(family, values)) {
     throw new RangeError(
@@ -457,7 +477,9 @@ export function fitdist(
       return 0.02 * (rule.scales[i] === 'logit' ? Math.min(v, 1 - v) : width);
     });
     const inverse = invertPositiveDefinite(
-      numericHessian((part) => likelihood(complete(part)), at, step)
+      objective
+        ? hessianRows(evaluateObjective(objective(free, values), at))
+        : numericHessian((part) => likelihood(complete(part)), at, step)
     );
     covariance = values.map((_, i) =>
       values.map((__, j) => {
@@ -467,21 +489,70 @@ export function fitdist(
     );
     return covariance;
   };
-  const paramci = ({ alpha = 0.05 }: ParamciOptions = {}): [number[], number[]] => {
-    checkAlpha(alpha);
-    let limits = rule.exactLimits?.(sample, values, alpha);
-    if (!limits) {
-      const z = normalIsfStd(alpha / 2);
-      const cov = parameterCovariance();
-      const scales = rule.waldScales ?? rule.scales;
-      limits = values.map((v, i) => {
-        const se = Math.sqrt(cov[i][i]);
-        if (scales[i] !== 'log') return [v - z * se, v + z * se];
-        const factor = Math.exp((z * se) / v);
-        return [v / factor, v * factor];
+
+  const waldLimits = (z: number, scales: readonly FitScale[]): Limits => {
+    const cov = parameterCovariance();
+    return values.map((v, i) => {
+      const se = Math.sqrt(cov[i][i]);
+      if (scales[i] !== 'log' || se === 0) return [v - z * se, v + z * se];
+      const factor = Math.exp((z * se) / v);
+      return [v / factor, v * factor];
+    });
+  };
+  const ratioLimits = (z: number, selected: readonly number[]): Limits => {
+    // `sigma` of a complete normal sample is the unbiased one, which is not at the maximum.
+    const best =
+      sample.isComplete && rule.exactLimits === normalLimits
+        ? [values[0], values[1] * Math.sqrt((sample.n - 1) / sample.n)]
+        : values;
+    const lowest = likelihood(best);
+    const cov = parameterCovariance();
+    return values.map((v, i) => {
+      if (!selected.includes(i)) return [NaN, NaN];
+      if (fixed[i] !== undefined) return [v, v];
+      const others = free.filter((j) => j !== i);
+      const at = profileMinimizer({
+        estimate: best,
+        index: i,
+        covariance: cov,
+        nll: likelihood,
+        minimize: (from) => maximize(from, others),
       });
+      return likelihoodRatioLimits(
+        {
+          estimate: best[i],
+          scale: rule.scales[i],
+          standardError: Math.sqrt(cov[i][i]),
+          excess: (value) => {
+            if (others.length === 0) {
+              return likelihood(best.map((v, j) => (j === i ? value : v))) - lowest;
+            }
+            const found = at(value);
+            return found ? likelihood(found) - lowest : NaN;
+          },
+        },
+        z
+      );
+    });
+  };
+  const paramci = (options: ParamciOptions = {}): [number[], number[]] => {
+    const { alpha, type, selected, logFlags } = readParamciOptions(options, family);
+    const z = normalIsfStd(alpha / 2);
+    let limits: Limits | undefined;
+    if (type === 'lr') limits = ratioLimits(z, selected);
+    else {
+      if (type !== 'wald') limits = rule.exactLimits?.(sample, values, alpha);
+      if (!limits && type === 'exact') {
+        throw new RangeError(`paramci: this ${family.name} fit has no exact limits`);
+      }
+      const scales = (rule.waldScales ?? rule.scales).map((scale, i): FitScale => {
+        const flag = logFlags?.[selected.indexOf(i)];
+        return flag === undefined ? scale : flag ? 'log' : 'real';
+      });
+      limits ??= waldLimits(z, scales);
     }
-    return [limits.map((l) => l[0]), limits.map((l) => l[1])];
+    const chosen = limits;
+    return [selected.map((i) => chosen[i][0]), selected.map((i) => chosen[i][1])];
   };
   return withFitMembers(family.make(...values), {
     distributionName: family.name,
@@ -502,9 +573,52 @@ const EXTRA_OPTIONS: Readonly<Record<string, readonly string[]>> = {
   HalfNormal: ['mu'],
 };
 
-function checkAlpha(alpha: unknown): void {
-  if (typeof alpha !== 'number') throw new TypeError('paramci: alpha must be a number');
-  if (!(alpha > 0 && alpha < 1)) throw new RangeError('paramci: alpha must be in (0, 1)');
+/** Check the options of `paramci` and complete them. */
+function readParamciOptions(
+  options: ParamciOptions,
+  family: Pick<NamedFamily, 'name' | 'parameters'>
+): { alpha: number; type?: ParamciType; selected: number[]; logFlags?: readonly boolean[] } {
+  const fn = 'paramci';
+  assertOptions(fn, options, ['alpha', 'type', 'parameter', 'logFlag']);
+  const { alpha = 0.05, type, parameter, logFlag } = options;
+  if (typeof alpha !== 'number') throw new TypeError(`${fn}: alpha must be a number`);
+  if (!(alpha > 0 && alpha < 1)) throw new RangeError(`${fn}: alpha must be in (0, 1)`);
+  if (type !== undefined && !['exact', 'wald', 'lr'].includes(type)) {
+    throw new RangeError(`${fn}: type must be 'exact', 'wald' or 'lr'`);
+  }
+  const names = family.parameters.map((p) => p.name);
+  const wanted: readonly (string | number)[] =
+    parameter === undefined
+      ? names
+      : typeof parameter === 'string' || typeof parameter === 'number'
+        ? [parameter]
+        : parameter;
+  if (!Array.isArray(wanted)) {
+    throw new TypeError(`${fn}: parameter must be a name, an index or an array of them`);
+  }
+  const selected = wanted.map((p: string | number) => {
+    const index = typeof p === 'string' ? names.indexOf(p) : p;
+    if (typeof index !== 'number') throw new TypeError(`${fn}: parameter must be a name or index`);
+    if (!Number.isInteger(index) || index < 0 || index >= names.length) {
+      throw new RangeError(
+        `${fn}: ${family.name} has no parameter ${JSON.stringify(p)} (${names.join(', ')})`
+      );
+    }
+    return index;
+  });
+  if (logFlag === undefined) return { alpha, type, selected };
+  if (type !== 'wald') throw new TypeError(`${fn}: logFlag needs the type 'wald'`);
+  const logFlags = typeof logFlag === 'boolean' ? selected.map(() => logFlag) : logFlag;
+  if (!Array.isArray(logFlags) || logFlags.some((v) => typeof v !== 'boolean')) {
+    throw new TypeError(`${fn}: logFlag must be a boolean or an array of booleans`);
+  }
+  if (logFlags.length !== selected.length) {
+    throw new RangeError(`${fn}: logFlag must have one entry for each selected parameter`);
+  }
+  if (selected.some((i, k) => logFlags[k] && family.parameters[i].valid(-1))) {
+    throw new RangeError(`${fn}: only a positive parameter has limits on the log scale`);
+  }
+  return { alpha, type, selected, logFlags };
 }
 
 /** The members of a fit that depend on the family. */
@@ -552,8 +666,8 @@ function fitKernel(
     covariance: () => [],
     inputData: { data: sample.x, censored: sample.censored, frequency: sample.freq },
     negloglik: () => -sample.x.reduce((acc, x, i) => acc + sample.freq[i] * dist.logpdf(x), 0),
-    paramci: ({ alpha = 0.05 }: ParamciOptions = {}) => {
-      checkAlpha(alpha);
+    paramci: (paramciOptions: ParamciOptions = {}) => {
+      readParamciOptions(paramciOptions, { name: 'Kernel', parameters: [] });
       return [[], []];
     },
   });

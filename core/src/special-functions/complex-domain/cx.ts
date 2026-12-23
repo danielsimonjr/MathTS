@@ -259,12 +259,12 @@ function logSinPiPrincipal(x: number, y: number): Cx {
   // Handle large |y| directly without cosh/sinh overflow:
   // sin(pi*(x + i*y)) = (exp(i*pi*x - pi*y) - exp(-i*pi*x + pi*y)) / (2i)
   const k = Math.floor(x);
-  const f = x - k; // f in [0, 1)
+  // The sines below take x itself: x - k rounds away the digits of a small negative x.
   if (y === 0) {
     // On the real axis x < 0.5, continuous from upper half-plane:
     // Each crossing of an integer pole adds +pi to Im(ln(sin(pi*z))) going left
     // (so -ln(sin) decreases by pi at each negative integer: Im(loggamma(-2.5)) = -3*pi).
-    const s = sinPiScalar(f);
+    const s = sinPiScalar(x);
     // For k = 0 (x in (0, 0.5)), s > 0 and Im = 0.
     // For k = -1 (x in (-1, 0)), sin(pi*x) < 0 and upper half-plane gives Im = +pi.
     // In general for k <= -1, Im(ln sin(pi*z)) = -k * pi (so -Im = k * pi).
@@ -278,11 +278,12 @@ function logSinPiPrincipal(x: number, y: number): Cx {
     const im = y > 0 ? Math.PI * (0.5 - x) : Math.PI * (x - 0.5);
     return { re, im };
   }
-  // Exact sin(pi*(f + i*y)) where f in [0, 1): its Im has sign of cos(pi*f)*sinh(pi*y),
+  // sin(pi*(f + i*y)) where f = x - k in [0, 1): its Im has sign of cos(pi*f)*sinh(pi*y),
   // and Re = sin(pi*f)*cosh(pi*y) >= 0, so atan2 lies in [-pi/2, pi/2] (principal).
   // Adding the winding for k: sin(pi*(k + f + i*y)) = (-1)^k * sin(pi*(f + i*y)).
   // As z moves left with y > 0 (resp. y < 0), phase shifts by -k*pi (resp. +k*pi).
-  const sf = cxSinPi({ re: f, im: y });
+  const sx = cxSinPi({ re: x, im: y });
+  const sf = k % 2 === 0 ? sx : cxNeg(sx);
   const base = cxLog(sf);
   const winding = y > 0 ? -k * Math.PI : k * Math.PI;
   return { re: base.re, im: base.im + winding };
@@ -304,6 +305,20 @@ export function cxGamma(z: Cx): Cx {
   }
   return cxExp(cxLgamma(z));
 }
+
+/**
+ * Taylor coefficients of `1/Γ(1+u)` at `u = 0`, from `u^0` on (DLMF 5.7.1). For |u| ≤ 1/2 the
+ * first omitted term is below 1e-20.
+ */
+export const RECIPROCAL_GAMMA_TAYLOR: readonly number[] = [
+  1, 0.577215664901532860607, -0.655878071520253881077, -0.042002635034095235529,
+  0.166538611382291489502, -0.0421977345555443367482, -0.00962197152787697356211,
+  0.0072189432466630995424, -0.00116516759185906511211, -0.000215241674114950972816,
+  0.000128050282388116186153, -0.0000201348547807882386557, -0.00000125049348214267065735,
+  0.00000113302723198169588237, -2.05633841697760710345e-7, 6.11609510448141581786e-9,
+  5.00200764446922293006e-9, -1.18127457048702014459e-9, 1.04342671169110051049e-10,
+  7.78226343990507125405e-12, -3.69680561864220570819e-12, 5.10037028745447597902e-13,
+];
 
 /** Complex reciprocal Gamma function `1 / Gamma(z)` (entire; 0 at non-positive integers). */
 export function cxRgamma(z: Cx): Cx {
@@ -350,99 +365,4 @@ export function cxDigamma(z: Cx): Cx {
     poly = cxSub({ re: coeffs[i], im: 0 }, cxMul(inv2, poly));
   }
   return cxSub(cxAdd(res, cxSub(cxLog(v), cxScale(inv, 0.5))), cxMul(inv2, poly));
-}
-
-const BERNOULLI_EVEN: readonly number[] = [
-  1 / 6,
-  -1 / 30,
-  1 / 42,
-  -1 / 30,
-  5 / 66,
-  -691 / 2730,
-  7 / 6,
-  -3617 / 510,
-  43867 / 798,
-  -174611 / 330,
-  854513 / 138,
-  -236364091 / 2730,
-  8553103 / 6,
-  -23749461029 / 870,
-  8615841276005 / 14322,
-  -7709321041217 / 510,
-];
-
-/**
- * Complex Hurwitz zeta function `zeta(s, a)` via Euler-Maclaurin summation.
- *
- * Valid for all complex `s != 1` and `a` not a non-positive integer.
- */
-export function cxHurwitzZeta(s: Cx, a: Cx): Cx {
-  if (cxIsNaN(s) || cxIsNaN(a) || !cxIsFinite(s) || !cxIsFinite(a)) {
-    return { re: NaN, im: NaN };
-  }
-  if (cxAbs(cxSub(s, { re: 1, im: 0 })) < 1e-15) return { re: Infinity, im: 0 };
-  let prefix: Cx = { re: 0, im: 0 };
-  let aa: Cx = { re: a.re, im: a.im };
-  const negS = cxNeg(s);
-  let shiftSteps = 0;
-  while (aa.re <= 0) {
-    if (cxAbs(aa) < 1e-15) return { re: Infinity, im: 0 };
-    prefix = cxAdd(prefix, cxPow(aa, negS));
-    aa = { re: aa.re + 1, im: aa.im };
-    if (++shiftSteps > 500) break;
-  }
-  // For non-positive integer s = -m (0 <= m <= 30), Euler-Maclaurin terminates
-  // identically as the exact Bernoulli polynomial -B_{m+1}(a)/(m+1) with N = 0 (zero cancellation).
-  const isSmallNonPosInt = s.im === 0 && s.re <= 0 && s.re >= -30 && Number.isInteger(s.re);
-  const N = isSmallNonPosInt ? 0 : Math.min(200, Math.max(24, Math.ceil(cxAbs(s) * 0.85) + 20));
-  let total = prefix;
-  for (let k = 0; k < N; k++) {
-    total = cxAdd(total, cxPow({ re: aa.re + k, im: aa.im }, negS));
-  }
-  const v: Cx = { re: aa.re + N, im: aa.im };
-  const vMs = cxPow(v, negS);
-  const sMinus1: Cx = { re: s.re - 1, im: s.im };
-  total = cxAdd(total, cxAdd(cxDiv(cxMul(v, vMs), sMinus1), cxScale(vMs, 0.5)));
-  const invV = cxInv(v);
-  const invV2 = cxMul(invV, invV);
-  let f = cxScale(cxMul(cxMul(s, vMs), invV), 0.5);
-  let prev = Infinity;
-  const maxK = isSmallNonPosInt
-    ? Math.min(BERNOULLI_EVEN.length, Math.floor((1 - s.re) / 2))
-    : BERNOULLI_EVEN.length;
-  for (let k = 1; k <= maxK; k++) {
-    const term = cxScale(f, BERNOULLI_EVEN[k - 1]);
-    const mag = cxAbs(term);
-    if (!isSmallNonPosInt && mag > prev && k > 2) break;
-    total = cxAdd(total, term);
-    prev = mag;
-    if (!isSmallNonPosInt && mag <= 1e-16 * Math.max(cxAbs(total), 1e-300)) break;
-    const fac = cxMul({ re: s.re + 2 * k - 1, im: s.im }, { re: s.re + 2 * k, im: s.im });
-    f = cxScale(cxMul(cxMul(f, fac), invV2), 1 / ((2 * k + 1) * (2 * k + 2)));
-  }
-  return total;
-}
-
-/**
- * Complex Riemann zeta function `zeta(s)` via Hurwitz zeta and Riemann's
- * functional reflection equation for `Re(s) < 0`.
- */
-export function cxZeta(s: Cx): Cx {
-  if (cxIsNaN(s) || !cxIsFinite(s)) return { re: NaN, im: NaN };
-  if (cxAbs(cxSub(s, { re: 1, im: 0 })) < 1e-15) return { re: Infinity, im: 0 };
-  if (s.im === 0 && s.re < 0 && Number.isInteger(s.re) && Math.round(s.re) % 2 === 0) {
-    return { re: 0, im: 0 };
-  }
-  if (s.re < 0) {
-    const oneMinusS: Cx = { re: 1 - s.re, im: -s.im };
-    const logPref = cxAdd(
-      cxAdd(cxScale(s, Math.LN2), cxScale({ re: s.re - 1, im: s.im }, Math.log(Math.PI))),
-      cxLgamma(oneMinusS)
-    );
-    return cxMul(
-      cxMul(cxExp(logPref), cxSinPi(cxScale(s, 0.5))),
-      cxHurwitzZeta(oneMinusS, { re: 1, im: 0 })
-    );
-  }
-  return cxHurwitzZeta(s, { re: 1, im: 0 });
 }

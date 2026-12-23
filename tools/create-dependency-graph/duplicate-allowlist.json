@@ -951,6 +951,23 @@
       "reason": "#1665: Unrelated homonyms on distinct entry points \u2014 core/src/collections/array.ts is the internal array helper returning all elements except the last on @danielsimonjr/mathts-core/internal, whereas functions/src/control/simulation.ts is the LTI state-space zero-input initial-condition response (MATLAB initial) on @danielsimonjr/mathts-functions."
     },
     {
+      "names": ["argmax", "argmin", "compress", "put", "take"],
+      "filesGlob": [
+        "functions/src/typed/axis-reductions/index-extrema.ts",
+        "functions/src/typed/indexing-binning/selection.ts",
+        "tensor/src/operations/**"
+      ],
+      "reason": "#1609 / #1612: Distinct package-surface APIs sharing NumPy names. @danielsimonjr/mathts-tensor exports Tensor-in/Tensor-out operations while @danielsimonjr/mathts-functions does not depend on tensor and exports operations on scalars, nested arrays, typed arrays and matrices that return plain JS values. Both sides are pinned to NumPy fixtures."
+    },
+    {
+      "names": ["diagonal"],
+      "filesGlob": [
+        "functions/src/typed/indexing-binning/selection.ts",
+        "matrix/src/typed-operations.ts"
+      ],
+      "reason": "#1612: @danielsimonjr/mathts-matrix exports diagonal(matrix): DenseMatrix, the main diagonal of a 2-D matrix as a matrix; @danielsimonjr/mathts-functions exports the numpy.diagonal of an array of any rank with offset, axis1 and axis2, returning nested arrays."
+    },
+    {
       "names": ["choose", "clip", "nonzero"],
       "filesGlob": [
         "functions/src/typed/array-ops/reductions-selection.ts",
@@ -1007,6 +1024,19 @@
         "statistics/src/spatial-clustering/hierarchical-linkage.ts"
       ],
       "reason": "#1689: Unrelated homonyms in distinct packages \u2014 tensor/src/dtype.ts exports the MATLAB float32 dtype constructor alias on @danielsimonjr/mathts-tensor, whereas statistics/src/spatial-clustering/hierarchical-linkage.ts exports the SciPy scipy.cluster.hierarchy.single agglomerative single-linkage clustering function on @danielsimonjr/mathts-statistics and @danielsimonjr/mathts-functions."
+    },
+    {
+      "names": ["hessian"],
+      "filesGlob": [
+        "functions/src/cas/vector-fields/symbolic-operators.ts",
+        "functions/src/numeric/elementwise-and-fitting/gradient-and-hessian.ts"
+      ],
+      "reason": "#1619: the CAS hessian is the public front door. It builds a symbolic matrix from an expression with variable names, and hands a function with a point to the numeric hessian, which cannot import cas/. functions/tests/cas/vector-fields/vector-calculus-1619.test.ts pins that the numeric call gives the same bits."
+    },
+    {
+      "names": ["matrixTranspose"],
+      "filesGlob": ["functions/src/typed/array-manipulation/reshaping.ts"],
+      "reason": "#1704: the functions export checks its input (typed arrays, boxed matrices, empty stacks) and then calls matrixTranspose of the matrix package, the only implementation. functions/tests/linalg-1704/linalg-1704-parity.test.ts compares the two."
     }
   ]
 }

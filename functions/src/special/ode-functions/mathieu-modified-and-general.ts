@@ -24,7 +24,11 @@ import { assertLoopOrder } from '../../shared/limits.js';
 import { readScalar, requireInteger, requireNumber } from '../special-args.js';
 import { classOf, mathieuA, mathieuB, solveMode } from '../wave-and-other/mathieu.js';
 import { carryWave, outgoingWave, regularSolution } from './singular-wave-equation.js';
-import { integrateLinearOde, type LinearOde, type ValueAndSlope } from './taylor-ode-stepper.js';
+import {
+  integrateLinearOde,
+  type PolynomialOde,
+  type ValueAndSlope,
+} from './taylor-ode-stepper.js';
 
 // =============================================================================
 // Fourier coefficients
@@ -263,7 +267,7 @@ interface HalfPeriod {
 }
 
 function halfPeriod(a: number, q: number): HalfPeriod {
-  const ode: LinearOde = {
+  const ode: PolynomialOde = {
     p: [1],
     q: [],
     r: [],

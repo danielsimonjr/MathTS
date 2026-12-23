@@ -197,13 +197,13 @@ export function negativeBinomialDist(r: number, p: f64): Distribution {
     if (Number.isNaN(k)) return NaN;
     if (k < 0) return 0;
     if (k === Infinity || p === 1) return 1;
-    return Math.min(1, betaincClosedScalar(p, r, Math.floor(k) + 1));
+    return Math.min(1, betaincClosedScalar(p, r, Math.floor(k) + 1, q));
   };
   const sf = (k: f64): f64 => {
     if (Number.isNaN(k)) return NaN;
     if (k < 0) return 1;
     if (k === Infinity || p === 1) return 0;
-    return Math.min(1, betaincClosedScalar(q, Math.floor(k) + 1, r));
+    return Math.min(1, betaincClosedScalar(q, Math.floor(k) + 1, r, p));
   };
 
   const mean = (r * q) / p;
@@ -221,14 +221,14 @@ export function negativeBinomialDist(r: number, p: f64): Distribution {
       if (Number.isNaN(k)) return NaN;
       if (k < 0) return -Infinity;
       if (k === Infinity || p === 1) return 0;
-      return logBetaincScalar(p, r, Math.floor(k) + 1);
+      return logBetaincScalar(p, r, Math.floor(k) + 1, q);
     },
     sf,
     logsf: (k: f64) => {
       if (Number.isNaN(k)) return NaN;
       if (k < 0) return 0;
       if (k === Infinity || p === 1) return -Infinity;
-      return logBetaincScalar(q, Math.floor(k) + 1, r);
+      return logBetaincScalar(q, Math.floor(k) + 1, r, p);
     },
     quantile: (prob: f64) => {
       if (Number.isNaN(prob)) return NaN;
@@ -257,6 +257,11 @@ export function negativeBinomialDist(r: number, p: f64): Distribution {
       if (q === 0) return 1;
       const qe = q * Math.exp(t);
       return qe < 1 ? Math.pow(p / (1 - qe), r) : Infinity;
+    },
+    cgf: (t: f64) => {
+      if (q === 0) return 0;
+      const s = 1 - q * Math.exp(t);
+      return s <= 0 ? Infinity : r * (logP - Math.log(s));
     },
     fmgf: (t: f64) => {
       if (Number.isNaN(t)) return NaN;

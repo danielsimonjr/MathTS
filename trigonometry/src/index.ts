@@ -19,6 +19,7 @@ export {
   acos,
   atan,
   atan2,
+  atan2xy,
   acsc,
   asec,
   acot,

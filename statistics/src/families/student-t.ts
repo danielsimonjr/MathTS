@@ -46,7 +46,8 @@ export function tDist(nu: f64): Distribution {
     : lgHalfNuPlus1 - lgHalfNu - 0.5 * Math.log(nu * Math.PI);
   const coeff = Math.exp(logCoeff);
 
-  const tail = (x: f64): f64 => 0.5 * betaincClosedScalar(nu / (nu + x * x), halfNu, 0.5);
+  const tail = (x: f64): f64 =>
+    0.5 * betaincClosedScalar(nu / (nu + x * x), halfNu, 0.5, (x * x) / (nu + x * x));
   const cdfFn = (x: f64): f64 => {
     if (Number.isNaN(x)) return NaN;
     if (x === Infinity) return 1;
@@ -61,7 +62,8 @@ export function tDist(nu: f64): Distribution {
     const t = tail(x);
     return x >= 0 ? t : 1 - t;
   };
-  const logTail = (x: f64): f64 => logBetaincScalar(nu / (nu + x * x), halfNu, 0.5) - Math.LN2;
+  const logTail = (x: f64): f64 =>
+    logBetaincScalar(nu / (nu + x * x), halfNu, 0.5, (x * x) / (nu + x * x)) - Math.LN2;
   const quantileFn = (p: f64): f64 => {
     if (Number.isNaN(nu) || Number.isNaN(p)) return NaN;
     if (p <= 0) return -Infinity;

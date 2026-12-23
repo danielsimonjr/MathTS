@@ -13,7 +13,7 @@
 import { describe, expect, it } from 'vitest';
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { createParse } from '../../src/parsing/parse.js';
-import { createNode } from '../../src/node/Node.js';
+import { createNode } from '../../src/node/create-node.js';
 import { createAccessorNode } from '../../src/node/AccessorNode.js';
 import { createArrayNode } from '../../src/node/ArrayNode.js';
 import { createAssignmentNode } from '../../src/node/AssignmentNode.js';

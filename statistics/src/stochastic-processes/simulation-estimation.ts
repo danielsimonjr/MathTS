@@ -66,6 +66,7 @@ import {
   type ContinuousOrMarkovProcess,
   type StochasticProcessRef,
 } from './continuous-markov.js';
+import { WhiteNoiseProcess } from './white-noise.js';
 import { HiddenMarkovProcess, hmmtrain, type HiddenMarkovProcessSpec } from './hmm.js';
 import type { QueueingNetworkProcessSpec, QueueingProcessSpec } from './queueing.js';
 import { simulatePointProcess, type SpatialPointProcess } from './point-processes.js';
@@ -699,6 +700,14 @@ function simulateSinglePath(
       return createFrozenTimeSeries(timestamps, vals);
     }
 
+    case 'WhiteNoiseProcess':
+      return createFrozenTimeSeries(
+        timestamps,
+        timestamps.map(() =>
+          proc.gaussian ? proc.sigma * rng.normal() : sampleFromDist(proc.distribution, rng)
+        )
+      );
+
     case 'ARProcess':
     case 'MAProcess':
     case 'ARMAProcess':
@@ -948,13 +957,18 @@ function toVec1D(val: number | readonly number[], name: string): number[] {
 
 /** Convert an AR/MA/ARMA linear process into exact Hamilton state-space form. */
 function linearProcessToStateSpace(proc: LinearTimeSeriesProcess): KalmanStateSpaceModel {
-  if (proc.kind !== 'ARProcess' && proc.kind !== 'MAProcess' && proc.kind !== 'ARMAProcess') {
+  if (
+    proc.kind !== 'ARProcess' &&
+    proc.kind !== 'MAProcess' &&
+    proc.kind !== 'ARMAProcess' &&
+    proc.kind !== 'WhiteNoiseProcess'
+  ) {
     throw new TypeError(
-      `KalmanFilter: process-to-state-space conversion supports ARProcess, MAProcess, and ARMAProcess (got ${proc.kind})`
+      `KalmanFilter: process-to-state-space conversion supports ARProcess, MAProcess, ARMAProcess, and WhiteNoiseProcess (got ${proc.kind})`
     );
   }
-  const a = proc.kind === 'MAProcess' ? [] : proc.a;
-  const b = proc.kind === 'ARProcess' ? [] : proc.b;
+  const a = 'a' in proc ? proc.a : [];
+  const b = 'b' in proc ? proc.b : [];
   const r = Math.max(a.length, b.length + 1, 1);
 
   // Companion matrix A (r x r)
@@ -1467,6 +1481,22 @@ export function FindProcessParameters(
   };
 
   switch (kind) {
+    case 'WhiteNoiseProcess': {
+      if (isObj && processSpec.kind === 'WhiteNoiseProcess' && !processSpec.gaussian) {
+        throw new RangeError(
+          'FindProcessParameters: estimation of a WhiteNoiseProcess supports normal values only'
+        );
+      }
+      // Maximum likelihood with the known mean 0.
+      const v = values.reduce((s, x) => s + x * x, 0) / n;
+      if (!(v > 0)) {
+        throw new RangeError('FindProcessParameters: the data of a WhiteNoiseProcess are all 0');
+      }
+      const sigma = Math.sqrt(v);
+      const ll = -0.5 * n * (Math.log(2 * Math.PI * v) + 1);
+      return makeResult(WhiteNoiseProcess(sigma), { sigma }, ll, 1);
+    }
+
     case 'ARProcess': {
       const p = opts?.p ?? (isObj && processSpec.kind === 'ARProcess' ? processSpec.p : 1);
       const res = estimateAR(values, p, includeConstant, opts?.method ?? 'yule-walker');
@@ -2045,6 +2075,16 @@ const PROCESS_ASSUMPTIONS: Record<
     readonly check: (p: Readonly<Record<string, unknown>>) => boolean;
   }
 > = {
+  WhiteNoiseProcess: {
+    conditions: ['sigma > 0', 'the distribution has mean 0 and a finite variance'],
+    check: (p) => {
+      if (!isPos(p.sigma)) return false;
+      const dist = p.distribution as { mean?: unknown; variance?: unknown } | null | undefined;
+      if (dist === undefined) return true;
+      if (typeof dist !== 'object' || dist === null || !isPos(dist.variance)) return false;
+      return isFinNum(dist.mean) && Math.abs(dist.mean as number) <= 1e-12 * (p.sigma as number);
+    },
+  },
   ARProcess: {
     conditions: ['a is a finite vector', 'v > 0', 'c is finite'],
     check: (p) => isFinArr(p.a) && isPos(p.v) && isFinNum(p.c ?? 0),

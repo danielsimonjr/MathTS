@@ -35,6 +35,29 @@ describe('named statistics (#1855)', () => {
     }
   );
 
+  it('keeps the mathjs layout of cumsum along a dimension of a 3-D array', () => {
+    const cube = [
+      [
+        [1, 2],
+        [3, 4],
+      ],
+      [
+        [5, 6],
+        [7, 8],
+      ],
+    ];
+    for (const args of [
+      [cube, 0],
+      [cube, 1],
+      [cube, 2],
+      [cube, 3],
+    ]) {
+      const expected = outcome(mathjs.cumsum, args);
+      expect(outcome(instance.cumsum, args)).toEqual(expected);
+      expect(outcome(shim.cumsum, args)).toEqual(expected);
+    }
+  });
+
   it.each(['max', 'min', 'mode', 'sum'] as const)(
     'matches the default instance and the MathJS oracle for %s',
     (name) => {

@@ -98,7 +98,7 @@ function runsTestValue(
   const mean = (2 * n1 * n2) / n + 1;
   const variance = (2 * n1 * n2 * (2 * n1 * n2 - n)) / (n * n * (n - 1));
   const z = (runs - mean) / Math.sqrt(variance);
-  return { runs, z, pValue: 2 * (1 - normalCDF(Math.abs(z))) };
+  return { runs, z, pValue: 2 * normalCDF(-Math.abs(z)) };
 }
 
 /**

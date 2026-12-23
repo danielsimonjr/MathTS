@@ -53,6 +53,7 @@ const NOT_NAN_ALLOWLIST: Record<string, string> = {
   isBounded: 'predicate: NaN is not bounded',
   isInteger: 'predicate: NaN is not an integer',
   isNaN: 'predicate: NaN is NaN',
+  IsNaN: 'predicate: NaN is NaN (the Mathcad name)',
   isNegative: 'predicate: NaN is not negative',
   isNumeric: 'predicate: NaN has type number',
   isPositive: 'predicate: NaN is not positive',
@@ -244,6 +245,7 @@ function allNumberJobs(values: string[]): Job[] {
  */
 const PLAIN_NOT_SCALAR: Record<string, string> = {
   arrayLength: 'MATLAB length returns array extent (1 for any scalar, including NaN)',
+  arrayPlace: 'NumPy place writes a value where the mask is true; NaN is truthy and is replaced',
   binaryDistance: 'discrete indicator distance (0 if equal, 1 otherwise) over arbitrary values',
   divergence: 'takes a vector field callback and a point',
   emptyLike: 'reads prototype shape only (NumPy empty_like); a 0-D scalar prototype yields 0',
@@ -259,6 +261,7 @@ const PLAIN_NOT_SCALAR: Record<string, string> = {
   onesLike: 'reads prototype shape only (NumPy ones_like); a 0-D scalar prototype yields 1',
   polygonArea: 'takes a vertex array',
   polygonPerimeter: 'takes a vertex array',
+  putmask: 'NumPy putmask writes a value where the mask is true; NaN is truthy and is replaced',
   replacer: 'JSON replacer; takes a key and a value',
   reviver: 'JSON reviver; takes a key and a value',
   sow: 'returns its first value argument unchanged regardless of the second tag argument',

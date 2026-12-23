@@ -15,7 +15,7 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { eig } from '@danielsimonjr/mathts-matrix';
 import { complexDivideParts, gcdBigInt } from '@danielsimonjr/mathts-core/internal';
 import {
-  trim,
+  trimIntPoly,
   degree,
   sub,
   mul,
@@ -49,7 +49,7 @@ function joinTerms(parts: string[]): string {
 
 /** Render a dense ascending `bigint` polynomial in the canonical polynomial form. */
 function renderPoly(p: IntPoly, v: string): string {
-  const t = trim(p);
+  const t = trimIntPoly(p);
   return renderPolynomial(
     t.map((c, i) => ({ exps: [i], coeff: c.toString() })),
     [v]
@@ -84,8 +84,8 @@ export function detZ(matrix: bigint[][]): bigint {
 
 /** Sylvester resultant of two integer polynomials. */
 export function resultantZ(a: IntPoly, b: IntPoly): bigint {
-  const ta = trim(a);
-  const tb = trim(b);
+  const ta = trimIntPoly(a);
+  const tb = trimIntPoly(b);
   const m = ta.length - 1;
   const n = tb.length - 1;
   if (m < 0 || n < 0) return 0n;
@@ -135,7 +135,7 @@ function interpolateAtIntegers(values: bigint[]): IntPoly {
     rhs.push(ratFromBigint(values[k]));
   }
   const coeffs = solveLinearSystemRat(matrix, rhs);
-  return trim(
+  return trimIntPoly(
     coeffs.map((r) => {
       if (r.den !== 1n) {
         throw new Error('rothsteinResultant: non-integer interpolated coefficient');
@@ -166,7 +166,7 @@ function solveLinearSystemRat(matrix: readonly Rat[][], rhs: readonly Rat[]): Ra
 }
 
 function intToRatPoly(p: IntPoly): Rat[] {
-  return trim(p).map(ratFromBigint);
+  return trimIntPoly(p).map(ratFromBigint);
 }
 
 function ratPolyToInt(p: Rat[]): { poly: IntPoly; den: bigint } {
@@ -176,7 +176,7 @@ function ratPolyToInt(p: Rat[]): { poly: IntPoly; den: bigint } {
     const g = gcdBigInt(lcm, r.den);
     lcm = (lcm / g) * r.den;
   }
-  return { poly: trim(p.map((r) => (r.num * lcm) / r.den)), den: lcm };
+  return { poly: trimIntPoly(p.map((r) => (r.num * lcm) / r.den)), den: lcm };
 }
 
 function rpAdd(a: Rat[], b: Rat[]): Rat[] {
@@ -230,7 +230,7 @@ export function hermiteReduce(
 ): { rational: string; squareFreeNumer: IntPoly; squareFreeDenom: IntPoly } {
   const Q1 = polyGcdZ(Q, derivative(Q));
   if (degree(Q1) <= 0) {
-    return { rational: '0', squareFreeNumer: trim(R), squareFreeDenom: trim(Q) };
+    return { rational: '0', squareFreeNumer: trimIntPoly(R), squareFreeDenom: trimIntPoly(Q) };
   }
   const Q2 = exactDivide(Q, Q1);
   if (Q2 === null) {
@@ -284,7 +284,7 @@ export function hermiteReduce(
   const rational =
     degree(Pint.poly) < 0 ? '0' : `(${renderPoly(Pint.poly, v)})/(${renderPoly(q1Scaled, v)})`;
   const q2Scaled = Sint.den === 1n ? Q2 : scalarMul(Q2, Sint.den);
-  return { rational, squareFreeNumer: Sint.poly, squareFreeDenom: trim(q2Scaled) };
+  return { rational, squareFreeNumer: Sint.poly, squareFreeDenom: trimIntPoly(q2Scaled) };
 }
 
 function ratPolyExactQuotient(a: Rat[], b: Rat[]): Rat[] {
@@ -325,7 +325,7 @@ function evalPolyC(p: IntPoly, re: number, im: number): { re: number; im: number
 }
 
 function companionRoots(B: IntPoly): Array<{ re: number; im: number }> {
-  const t = trim(B);
+  const t = trimIntPoly(B);
   const n = t.length - 1;
   if (n <= 0) return [];
   const lead = Number(t[n]);
@@ -406,12 +406,12 @@ export function rothsteinTrager(A: IntPoly, B: IntPoly, v: string): string {
     const R = rothsteinResultant(A, B);
     if (degree(R) < 0) return '0';
     const { factors } = factorUnivariateZ(R);
-    const allLinear = factors.every((f) => trim(f.poly).length - 1 === 1);
+    const allLinear = factors.every((f) => trimIntPoly(f.poly).length - 1 === 1);
     if (allLinear) {
       const Bp = derivative(B);
       const parts: string[] = [];
       for (const { poly } of factors) {
-        const q = trim(poly);
+        const q = trimIntPoly(poly);
         if (q.length !== 2) continue;
         const c = ratDiv(ratFromBigint(-q[0]), ratFromBigint(q[1]));
         if (ratEq(c, RAT_ZERO)) continue;

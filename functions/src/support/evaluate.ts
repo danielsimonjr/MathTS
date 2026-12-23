@@ -170,6 +170,9 @@ const evaluateConstantsAndOverrides: Record<string, unknown> = {
     // Native parse nodes and inline map/filter callbacks close over this scope.
     mwt[name] = transforms[name];
   }
+  // The NumPy names of max and min (#1609) take the same one-based dimension.
+  mwt.amax = transforms.amax = transforms.max;
+  mwt.amin = transforms.amin = transforms.min;
   // Same object Node.compile and inline map/filter callbacks close over.
   for (const key of EVALUATE_SCOPE_OMIT) delete mwt[key];
 }
@@ -285,7 +288,20 @@ function bindNumericConstants(
   bindLivePhysicalConstants(scope, imported, activatedFactories, physicalConstantDeps);
 }
 
-bindNumericConstants(factoryScope.mathWithTransform as Record<string, unknown>);
+/** Whether an expression reads the name as a unit when nothing else has it. */
+function isUnitName(name: string): boolean {
+  return (factoryScope.Unit as { isValuelessUnit(name: string): boolean }).isValuelessUnit(name);
+}
+
+/** Prepare the scope of compiled nodes and map/filter callbacks: a unit wins over a constant. */
+function bindCompileScope(scope: Record<string, unknown>): void {
+  for (const [name, value] of Object.entries(scope)) {
+    if (typeof value !== 'function' && isUnitName(name)) delete scope[name];
+  }
+  bindNumericConstants(scope);
+}
+
+bindCompileScope(factoryScope.mathWithTransform as Record<string, unknown>);
 
 /**
  * The compiler's host setting for the kind of a matrix literal `[...]` (a symbol, so no
@@ -332,7 +348,12 @@ function expressionScopes(): ExpressionScopes {
     for (const key of Object.keys(layer)) owners.set(key, layer);
   }
   const unsafeMathScope: Record<string, unknown> = {};
-  for (const [key, owner] of owners) unsafeMathScope[key] = owner[key];
+  for (const [key, owner] of owners) {
+    const value = owner[key];
+    // `1 slug` is a mass: the unit wins over a physical constant of the same name.
+    if (typeof value !== 'function' && isUnitName(key)) continue;
+    unsafeMathScope[key] = value;
+  }
   const mathScope = omitEvaluateInternals(unsafeMathScope);
   bindNumericConstants(mathScope);
   bindNumericConstants(unsafeMathScope);
@@ -349,6 +370,11 @@ function expressionScopes(): ExpressionScopes {
 }
 type ExpressionScope = Parameters<typeof _compileExpression>[1];
 
+/** The namespace that sandboxed expressions resolve against. A worksheet takes a copy of it. */
+export function sandboxedNamespace(): Record<string, unknown> {
+  return expressionScopes().safe;
+}
+
 /** Expression strings in nested arrays, as `evaluate` and `compile` take them (mathjs). */
 export type NestedExpressions = ReadonlyArray<string | NestedExpressions>;
 
@@ -363,6 +389,14 @@ function eachExpression<R>(exprs: unknown, one: (expr: string) => R): unknown {
     return (exprs as BridgeMatrix).map((e) => eachExpression(e, one));
   }
   return one(exprs as string);
+}
+
+/** The policy flags for the expression package, or `undefined` for the default policy. */
+function policyOf(
+  options: PhysicsEvaluateOptions | undefined
+): { unsafe: true } | { definitions: true } | undefined {
+  if (options?.unsafe === true) return { unsafe: true };
+  return options?.definitions === true ? { definitions: true } : undefined;
 }
 
 /**
@@ -384,7 +418,7 @@ function runEvaluate(
     }
   }
   const bound = physics === undefined ? scope : physicsScope(scope, physics);
-  const inner = options?.unsafe === true ? { unsafe: true as const } : undefined;
+  const inner = policyOf(options);
   const runner = options?.unsafe === true ? unsafeRunner : safeRunner;
   // A collection evaluates each string with the same scope (mathjs).
   const exec = () => eachExpression(exprOrExprs, (expr) => runner(expr, bound, inner));
@@ -414,7 +448,7 @@ function compileInScope(
     parseExpression,
     options?.unsafe === true ? unsafeScope : safeScope,
     expr,
-    options?.unsafe === true ? { unsafe: true } : undefined
+    policyOf(options)
   );
   const physics = assertPhysicsOptions(options);
   if (physics === undefined) return compiled;
@@ -453,6 +487,11 @@ export interface PhysicsEvaluateOptions {
    * Only opt out when the host is providing trusted, hand-authored input.
    */
   unsafe?: boolean;
+  /**
+   * When `true`, the sandbox also takes definitions: `x = 2`, `A[1] = 2`, `f(x) = x^2` and
+   * blocks of them, which write into the scope. The other rules of the sandbox stay.
+   */
+  definitions?: boolean;
   /**
    * Opt-in physics constant bindings (CODATA units on `e0`, `G`, `c`, `hbar`, …).
    *
@@ -741,11 +780,11 @@ export type ParserScopeInstance = ParserInstance & {
  *
  * By default the parser is sandboxed like {@link evaluate}: assignment (`x = 5`) and function
  * definitions throw a `Security:` error, so manage retained state with `set` / `get`. Pass
- * `{ unsafe: true }` to this call to build a parser that allows them; the choice holds for
- * every `evaluate` of that parser.
+ * `{ definitions: true }` to this call to build a parser that allows them and stays sandboxed;
+ * the choice holds for every `evaluate` of that parser. `{ unsafe: true }` has no sandbox.
  *
- * @param options - Optional flags for every evaluate of the parser. `{ unsafe: true }` allows
- *   assignment and function definitions; `{ physics: true }` binds the physics constants.
+ * @param options - Optional flags for every evaluate of the parser. `{ definitions: true }`
+ *   allows assignment and function definitions; `{ physics: true }` binds the physics constants.
  * @example
  * ```ts
  * const p = parser();
@@ -754,14 +793,22 @@ export type ParserScopeInstance = ParserInstance & {
  * p.set('y', p.evaluate('x + 1')); // retain a computed value
  * p.get('y');                      // 4
  * p.getAll();                      // { x: 3, y: 4 }
- * parser({ unsafe: true }).evaluate('a = 2'); // 2
+ * parser({ definitions: true }).evaluate('a = 2'); // 2
  * parser({ physics: true }).evaluate('exp(1)'); // Euler's number
  * ```
  */
 export function parser(options?: PhysicsEvaluateOptions): ParserScopeInstance {
   const own: PhysicsEvaluateOptions | undefined =
-    options?.physics === true || options?.unsafe === true || options?.charge !== undefined
-      ? { physics: options?.physics, unsafe: options?.unsafe, charge: options?.charge }
+    options?.physics === true ||
+    options?.unsafe === true ||
+    options?.definitions === true ||
+    options?.charge !== undefined
+      ? {
+          physics: options?.physics,
+          unsafe: options?.unsafe,
+          definitions: options?.definitions,
+          charge: options?.charge,
+        }
       : undefined;
   return new Parser(own as Readonly<Record<string, unknown>> | undefined) as ParserScopeInstance;
 }

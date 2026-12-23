@@ -10,11 +10,11 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { createNode } from './Node.js';
+import { createNodeBase } from './Node.js';
 import { getDefaultMathScope } from '../evaluator/default-math-scope.js';
 import type { DefaultDependencies } from '../factory/factory.js';
 
-type NodeBase = ReturnType<typeof createNode>;
+type NodeBase = ReturnType<typeof createNodeBase>;
 
 const nodeBaseByScope = new WeakMap<object, NodeBase>();
 
@@ -22,7 +22,7 @@ const nodeBaseByScope = new WeakMap<object, NodeBase>();
 export function nodeBaseFor(math: Record<string, unknown>): NodeBase {
   let base = nodeBaseByScope.get(math);
   if (base === undefined) {
-    base = createNode({ mathWithTransform: math });
+    base = createNodeBase({ mathWithTransform: math });
     nodeBaseByScope.set(math, base);
   }
   return base;

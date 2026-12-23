@@ -6,6 +6,7 @@
  * `Thread` (`thread`), `Elementwise` (`elementwise`), `BlockMap` (`blockMap`),
  * and `SubsetMap` (`subsetMap`) (`#1613`).
  */
+import { isNonThreadable } from '@danielsimonjr/mathts-matrix';
 import { assertAllocSize } from '../../shared/limits.js';
 import { assertNonNegInt } from '../array-creation/helpers.js';
 import {
@@ -419,6 +420,11 @@ function prepareThreadedArgs(args: readonly unknown[], remainingDepth: number): 
   });
 }
 
+/** The value of an argument without its `threaded` or `NonThreadable` mark. */
+function unmarked(arg: unknown): unknown {
+  return isThreaded(arg) || isNonThreadable(arg) ? arg.value : arg;
+}
+
 /** Recursively thread `fn` across `args` down to `levels` depth (`Infinity` = all array levels). */
 function threadRecursive(
   fnName: string,
@@ -427,7 +433,7 @@ function threadRecursive(
   levels: number
 ): unknown {
   if (levels === 0) {
-    const unwrapped = rawArgs.map((a) => (isThreaded(a) ? a.value : a));
+    const unwrapped = rawArgs.map(unmarked);
     return Reflect.apply(fn, undefined, unwrapped);
   }
 
@@ -453,7 +459,7 @@ function threadRecursive(
   }
 
   if (commonLen === -1) {
-    const unwrapped = args.map((a) => (isThreaded(a) ? a.value : a));
+    const unwrapped = args.map(unmarked);
     return Reflect.apply(fn, undefined, unwrapped);
   }
 
@@ -474,7 +480,8 @@ function threadRecursive(
  * Thread `fn` across corresponding elements of `lists` at depth `level`, matching
  * Wolfram `MapThread[f, {list1, list2, ...}, level?]`.
  *
- * Honors {@link threaded} wrappers for deepest-level broadcasting. All non-scalar
+ * Honors {@link threaded} wrappers for deepest-level broadcasting, and passes a value
+ * marked by `NonThreadable` whole. All non-scalar
  * lists at each threaded level must have identical length.
  *
  * @param fn - Function applied to corresponding elements from each list.
@@ -494,7 +501,7 @@ export function mapThread<R = unknown>(
   const depth = assertNonNegInt('mapThread', 'level', level);
 
   if (depth === 0) {
-    const unwrapped = arr.map((a) => (isThreaded(a) ? a.value : a));
+    const unwrapped = arr.map(unmarked);
     return Reflect.apply(fn, undefined, unwrapped);
   }
 

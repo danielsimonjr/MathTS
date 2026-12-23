@@ -14,9 +14,25 @@ import {
 import { NoClosedFormError } from './no-closed-form.js';
 import { readPolynomial, sturmRoots, polishRoot } from './solver.js';
 import { type ParsedNode as MathNode } from './helpers.js';
+import { ilaplace, LaplaceTransform } from '../integral-transforms/laplace-transforms.js';
+import { ztrans } from '../symbolic-sums/sequence-transforms.js';
 
 /** Double-precision numeric value used by the CAS. */
 type f64 = number;
+
+/**
+ * The answer of the general transform engine, or null. The engine reads variable names that are
+ * identifiers only.
+ */
+function engineResult(names: readonly string[], run: () => string): string | null {
+  if (!names.every((name) => /^[A-Za-z_]\w*$/.test(name))) return null;
+  try {
+    return run();
+  } catch {
+    // The caller reports the failure with its own error.
+    return null;
+  }
+}
 
 // =============================================================================
 // TRANSFORMS (4 functions)
@@ -286,8 +302,9 @@ function laplaceOfTerms(trimmed: string, t: string, s: string): string | null {
  * A table gives the common single forms (constants, `t^n`, `exp(a*t)`, `sin(a*t)`, `cos(a*t)`) in
  * a fixed text. Any other sum of terms `c * t^n * exp(alpha*t)`, `c * exp(alpha*t) * sin(b*t)` and
  * `c * exp(alpha*t) * cos(b*t)` has its transform by linearity and the shift theorem (`n` an integer
- * of 0 or more; `n` must be 0 for `sin` and `cos`). Any other input, such as `t*sin(t)` or
- * `1/t`, throws a {@link NoClosedFormError}.
+ * of 0 or more; `n` must be 0 for `sin` and `cos`). Any other input goes to the rules of
+ * `LaplaceTransform`. An input that they do not cover, such as `1/t`, throws a
+ * {@link NoClosedFormError}.
  *
  * @param expr - Time-domain expression string
  * @param t - Time variable name
@@ -316,7 +333,8 @@ export function laplace(expr: string, t: string, s: string): string {
     return `${trimmed}/${s}`;
   }
 
-  const text = laplaceOfTerms(trimmed, t, s);
+  const text =
+    laplaceOfTerms(trimmed, t, s) ?? engineResult([t, s], () => LaplaceTransform(trimmed, t, s));
   if (text === null) throw new NoClosedFormError(`laplace: no closed form for ${trimmed}`);
   return text;
 }
@@ -683,9 +701,9 @@ function inverseLaplaceSum(
  * fractions `N(s)/D(s)` with polynomials `N` and `D` of `deg N < deg D <= 4` is inverted by partial
  * fractions: `D` may have any real roots, repeated ones included, and one simple pair of complex
  * roots (`1/(s+1)^2` gives `t*exp(-1*t)`, `1/(s^2 + 2*s + 5)` gives `0.5*exp(-1*t)*sin(2*t)`). A
- * repeated complex pair (`1/(s^2+1)^2`) is outside this step. (3) The lookup table of
- * {@link inverseLaplaceTransform} gives the other forms it knows. Any other input throws a
- * {@link NoClosedFormError}.
+ * repeated complex pair (`1/(s^2+1)^2`) is outside this step. (3) The exact rules of `ilaplace`.
+ * (4) The lookup table of {@link inverseLaplaceTransform} gives the other forms it knows. Any
+ * other input throws a {@link NoClosedFormError}.
  *
  * @param expr - Frequency-domain expression string
  * @param s - Frequency variable name
@@ -710,6 +728,8 @@ export function inverseLaplace(expr: string, s: string, t: string): string {
   if (tree !== null) {
     const texts: string[] = [];
     if (inverseLaplaceSum(tree, s, t, 1, texts)) return joinTerms(texts);
+    const exact = engineResult([s, t], () => ilaplace(trimmed, s, t));
+    if (exact !== null) return exact;
     // A quotient of two polynomials in `s` belongs to the exact reader. When it refuses (poles
     // too close to separate), the sampled table must not answer: it reads 1/(s^2-1e-14) as 1/s^2.
     if (isPolynomialQuotient(tree, s)) throw noInverse(trimmed);
@@ -850,7 +870,8 @@ function polynomialZ(coeffs: number[], a: string, z: string): string {
 
 /**
  * Compute the one-sided Z-transform of a polynomial, a geometric sequence
- * times a polynomial, or a sine or cosine with argument w*n.
+ * times a polynomial, or a sine or cosine with argument w*n. Any other sequence goes to the rules
+ * of `ztrans`.
  *
  * @param expr - Expression in terms of the sequence index
  * @param n - Sequence index variable
@@ -863,13 +884,19 @@ function polynomialZ(coeffs: number[], a: string, z: string): string {
  */
 export function zTransform(expr: string, n: string, z: string): string {
   const tree = parseTree(expr);
-  const unsupported = () => new RangeError('zTransform: unsupported expression ' + expr);
-  if (!tree) throw unsupported();
+  const text = tree === null ? null : tableZ(tree, n, z);
+  const result = text ?? engineResult([n, z], () => ztrans(expr, n, z));
+  if (result === null) throw new RangeError('zTransform: unsupported expression ' + expr);
+  return result;
+}
+
+/** The fixed forms of {@link zTransform}, or null. */
+function tableZ(tree: AstNode, n: string, z: string): string | null {
   const root = unwrapParens(tree);
   const fn = callName(root);
   if ((fn === 'sin' || fn === 'cos') && root.args?.length === 1) {
     const w = indexMultiplier(root.args[0], n);
-    if (w === null) throw unsupported();
+    if (w === null) return null;
     const cosine = 'cos(' + w + ')';
     const numerator = fn === 'sin' ? z + '*sin(' + w + ')' : z + '*(' + z + ' - ' + cosine + ')';
     return numerator + '/(' + z + '^2 - 2*' + z + '*' + cosine + ' + 1)';
@@ -885,13 +912,13 @@ export function zTransform(expr: string, n: string, z: string): string {
       const geometric = geometricBase(factor, n);
       if (geometric !== null) {
         const coeffs = densePolynomialIn(rest, n);
-        if (!coeffs) throw unsupported();
+        if (!coeffs) return null;
         return polynomialZ(coeffs, geometric, z);
       }
     }
   }
   const coeffs = densePolynomialIn(root, n);
-  if (!coeffs) throw unsupported();
+  if (!coeffs) return null;
   return polynomialZ(coeffs, '1', z);
 }
 
@@ -928,18 +955,20 @@ function iltGcd(a: number, b: number): number {
 }
 
 function iltNiceNumber(val: f64): string {
+  // The sampled value has an error of a few units in the last place.
+  const tolerance = 1e-12 * Math.max(1, Math.abs(val));
   const rounded = Math.round(val);
-  if (Math.abs(val - rounded) < 1e-8) return String(rounded);
+  if (Math.abs(val - rounded) < tolerance) return String(rounded);
   for (let den = 2; den <= 12; den++) {
     const num = Math.round(val * den);
-    if (Math.abs(val - num / den) < 1e-8) {
+    if (Math.abs(val - num / den) < tolerance) {
       const g = iltGcd(Math.abs(num), den);
       const n = num / g;
       const d = den / g;
       return d === 1 ? String(n) : n + '/' + d;
     }
   }
-  return val.toPrecision(6);
+  return String(Number(val.toPrecision(14)));
 }
 
 function iltFactorial(n: number): f64 {
@@ -1197,7 +1226,8 @@ function _inverseLaplaceNode(node: MathNode, sVar: string, tVar: string): string
  *   - s/(s^2 - a^2)     → cosh(a*t)
  *   - a/(s^2 - a^2)     → sinh(a*t)
  *
- * For sums/differences, each term is transformed independently.
+ * For sums/differences, each term is transformed independently. An expression that the table does
+ * not match goes to the exact rules of `ilaplace`.
  *
  * @param expr - Expression in the s-domain (string or parsed Node)
  * @param sVar - Name of the s-domain variable (default: 's')
@@ -1223,12 +1253,18 @@ export function inverseLaplaceTransform(
     node = expr;
   }
   const tree = parseTree(node.toString());
-  if (tree !== null && hasInseparablePoles(tree, sVar)) {
-    throw new Error(
-      'inverseLaplaceTransform: the poles of "' +
-        node.toString() +
-        '" are too close to separate; the lookup table cannot match it.'
-    );
+  try {
+    if (tree !== null && hasInseparablePoles(tree, sVar)) {
+      throw new Error(
+        'inverseLaplaceTransform: the poles of "' +
+          node.toString() +
+          '" are too close to separate; the lookup table cannot match it.'
+      );
+    }
+    return _inverseLaplaceNode(node, sVar, tVar);
+  } catch (error) {
+    const exact = engineResult([sVar, tVar], () => ilaplace(node.toString(), sVar, tVar));
+    if (exact === null) throw error;
+    return exact;
   }
-  return _inverseLaplaceNode(node, sVar, tVar);
 }

@@ -408,7 +408,7 @@ export function pulsesep(x: SignalInput, opts?: PulseTrainOptions): PulseResult 
  *
  * @param x - Real waveform, or the pulse width `tau`
  * @param opts - {@link PulseTrainOptions}, or the pulse repetition frequency
- * @returns A {@link PulseResult}, or a number for two numbers
+ * @returns A {@link PulseResult}, or a number for two numbers, which is NaN if one of them is
  * @example
  * dutycycle(0.002, 100); // 0.2
  */

@@ -119,3 +119,15 @@ export * from './special-matrices/index.js';
 // Linear algebra parity part 1: extended decompositions, updates, utilities & batched/page ops (#1703)
 export * from './decompositions-1703/index.js';
 export * from './batched-page/index.js';
+// Linear algebra parity part 2: exact forms, structured solvers, stacked products & array objects (#1704)
+export * from './exact-forms/index.js';
+export * from './structured-solve/index.js';
+export * from './array-structures/index.js';
+export { coshm, sinhm, tanhm, tanm } from './matrix-function/hyperbolic.js';
+export {
+  expmCond,
+  expmFrechet,
+  type ExpmFrechetOptions,
+  type ExpmFrechetResult,
+} from './matrix-function/expm-frechet.js';
+export { LinAlgError } from './linalg-error.js';

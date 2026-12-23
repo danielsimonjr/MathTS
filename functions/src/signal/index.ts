@@ -21,6 +21,7 @@ export type {
   FirwinOptions,
   LfilterOptions,
   LfilterStateResult,
+  SincOptions,
 } from './filters/filter-design.js';
 
 export {
@@ -134,6 +135,7 @@ export type {
 } from './filters/image-spatial-filters.js';
 
 export { idwt, wavedec, waverec, cwt } from './wavelets/wavelet-transforms.js';
+export { icwt } from './wavelets/inverse-cwt.js';
 
 export { findPeaks, peakWidths, csd, coherence, stft, istft } from './spectral/spectral-peaks.js';
 export type {
@@ -898,3 +900,265 @@ export type {
   ThresholdRule,
   WaveletThresholdSpec,
 } from './wavelets/wavelet-shrinkage.js';
+// Multirate, vibration, time-scale and filter-design functions (#1701)
+export {
+  allpassbpc2bpc,
+  allpasslp2bp,
+  allpasslp2bpc,
+  allpasslp2bs,
+  allpasslp2bsc,
+  allpasslp2hp,
+  allpasslp2lp,
+  allpasslp2mb,
+  allpasslp2mbc,
+  allpasslp2xc,
+  allpasslp2xn,
+  allpassrateup,
+  allpassshift,
+  allpassshiftc,
+  type AllpassMapping,
+  type MappingBand,
+} from './frequency-transforms/allpass-mappings.js';
+export {
+  allpass2wdf,
+  ca2tf,
+  cl2tf,
+  type CoupledAllpass,
+  type CoupledLattice,
+  type CoupledPhase,
+  type CoupledTransfer,
+} from './frequency-transforms/coupled-allpass.js';
+export {
+  iirbpc2bpc,
+  iirftransf,
+  iirlp2bp,
+  iirlp2bpc,
+  iirlp2bs,
+  iirlp2bsc,
+  iirlp2hp,
+  iirlp2lp,
+  type TransformedFilter,
+} from './frequency-transforms/iir-transforms.js';
+export { euclidfactors, type EuclidFactors } from './multirate/euclidfactors.js';
+export {
+  fillgaps,
+  interpolateSignal,
+  type FillgapsOptions,
+  type InterpolateSignalOptions,
+} from './multirate/interpolate-signal.js';
+export { iscola, type IscolaResult } from './multirate/overlap-condition.js';
+export { downsample, upfirdn, type UpfirdnMode, type UpfirdnOptions } from './multirate/upfirdn.js';
+export {
+  firceqrip,
+  firlp2hp,
+  firlp2lp,
+  ifir,
+  type FirceqripOptions,
+  type InterpolatedFir,
+} from './equiripple/ceqrip-ifir.js';
+export {
+  fircband,
+  firgr,
+  type EquirippleFir,
+  type FirgrOptions,
+  type FirOrder,
+} from './equiripple/firgr.js';
+export { firminphase } from './equiripple/minimum-phase-factor.js';
+export {
+  fireqint,
+  firhalfband,
+  firnyquist,
+  firpr2chfb,
+  type FireqintOptions,
+  type FirhalfbandOptions,
+  type FirnyquistOptions,
+  type TwoChannelBank,
+} from './equiripple/nyquist-fir.js';
+export {
+  designHalfbandIIR,
+  iirlinphase,
+  type HalfbandIir,
+  type HalfbandIirOptions,
+} from './filter-responses/halfband-iir.js';
+export {
+  designFracDelayFIR,
+  designHalfbandFIR,
+  designMultirateFIR,
+  type FracDelayFilter,
+  type FracDelayOptions,
+  type HalfbandFirOptions,
+  type MultirateFirOptions,
+} from './filter-responses/multirate-fir.js';
+export {
+  designBandpassFIR,
+  designBandpassIIR,
+  designBandstopFIR,
+  designBandstopIIR,
+  designHighpassFIR,
+  designHighpassIIR,
+  designLowpassFIR,
+  designLowpassIIR,
+  designNotchPeakIIR,
+  type FirResponseOptions,
+  type IirResponseOptions,
+  type NotchPeakOptions,
+  type ResponseFrequency,
+} from './filter-responses/response-designs.js';
+export {
+  cspline1d,
+  cspline1dEval,
+  cspline2d,
+  gaussSpline,
+  type SplineImage,
+} from './spline-filters/bspline-coefficients.js';
+export {
+  firlpnorm,
+  iirgrpdelay,
+  type FirLpNormOptions,
+  type GroupDelayFilter,
+  type GroupDelayOptions,
+  type LpNormFilter,
+  type LpNormOptions,
+} from './iir-optimization/lp-norm-designs.js';
+export type {
+  AnalyticCwt,
+  AnalyticCwtOptions,
+  AnalyticWavelet,
+} from './time-scale/analytic-cwt.js';
+export {
+  cqt,
+  ewt,
+  tqwt,
+  type CqtOptions,
+  type CqtResult,
+  type EwtOptions,
+  type EwtResult,
+  type TqwtOptions,
+  type TqwtResult,
+} from './time-scale/band-splitting.js';
+export {
+  wcoherence,
+  wsst,
+  type WcoherenceOptions,
+  type WcoherenceResult,
+  type WsstOptions,
+  type WsstResult,
+} from './time-scale/coherence-synchrosqueezing.js';
+export type { OrthogonalFilterPair, OrthogonalWavelet } from './time-scale/fejer-korovkin.js';
+export {
+  modwpt,
+  modwt,
+  type ModwptOptions,
+  type ModwptResult,
+  type ModwtOptions,
+} from './time-scale/maximal-overlap.js';
+export {
+  tfridge,
+  type TfridgeOptions,
+  type TfridgeResult,
+  type TimeFrequencyMatrix,
+} from './time-scale/ridge-tracking.js';
+export {
+  envspectrum,
+  tsa,
+  type EnvspectrumOptions,
+  type EnvspectrumResult,
+  type TsaOptions,
+  type TsaResult,
+} from './vibration/averages-and-envelopes.js';
+export { rainflow, type RainflowCycle, type RainflowOptions } from './vibration/cycle-counting.js';
+export {
+  modalfrf,
+  type ModalfrfOptions,
+  type ModalfrfResult,
+  type SignalChannels,
+} from './vibration/modal-frequency-response.js';
+export {
+  modalfit,
+  modalsd,
+  type FrequencyResponses,
+  type ModalfitOptions,
+  type ModalfitResult,
+  type ModalsdOptions,
+  type StabilizationPole,
+} from './vibration/modal-parameters.js';
+export {
+  orderspectrum,
+  ordertrack,
+  rpmfreqmap,
+  rpmordermap,
+  type OrdertrackOptions,
+  type OrdertrackResult,
+  type RpmFrequencyMap,
+  type RpmMapOptions,
+  type RpmOrderMap,
+  type SpectrumAmplitude,
+} from './vibration/order-analysis.js';
+export { orderwaveform, type VoldKalmanOptions } from './vibration/order-waveforms.js';
+export {
+  rpmtrack,
+  tachorpm,
+  type RpmtrackOptions,
+  type TachorpmOptions,
+  type TachorpmResult,
+} from './vibration/rotation-speed.js';
+export {
+  ChirpZTransform,
+  czt,
+  cztPoints,
+  type ChirpZOptions,
+} from './transforms/chirp-z-objects.js';
+// Frequency transformations, least p-th designs, spline filters and shock spectra (#1702)
+export {
+  iirpowcomp,
+  tf2ca,
+  tf2cl,
+  wdf2allpass,
+  type PowerComplement,
+} from './frequency-transforms/coupled-allpass.js';
+export {
+  iirlp2mb,
+  iirlp2mbc,
+  iirlp2xc,
+  iirlp2xn,
+  iirrateup,
+  iirshift,
+  iirshiftc,
+} from './frequency-transforms/iir-transforms.js';
+export {
+  zpkbpc2bpc,
+  zpkftransf,
+  zpklp2bp,
+  zpklp2bpc,
+  zpklp2bs,
+  zpklp2bsc,
+  zpklp2hp,
+  zpklp2lp,
+  zpklp2mb,
+  zpklp2mbc,
+  zpklp2xc,
+  zpklp2xn,
+  zpkrateup,
+  zpkshift,
+  zpkshiftc,
+  type MappedZpk,
+  type TransformedZpk,
+} from './frequency-transforms/zpk-transforms.js';
+export { iirparameq, type ParametricEqOptions } from './filter-responses/parametric-equalizer.js';
+export { kaiserwin } from './filter-responses/response-designs.js';
+export {
+  qspline1d,
+  qspline1dEval,
+  qspline2d,
+  smoothingSplineFilter,
+} from './spline-filters/bspline-coefficients.js';
+export {
+  iirlpnorm,
+  iirlpnormc,
+  iirls,
+  type IirLpNormOptions,
+} from './iir-optimization/lp-norm-designs.js';
+export { srs, type SrsOptions } from './vibration/shock-response.js';
+export { ZoomFFT, zoomFft, type ZoomFFTOptions } from './transforms/chirp-z-objects.js';
+export type { ContinuousWaveletTransform } from './wavelets/wavelet-transforms.js';
+export type { NotchPeakWidthOptions } from './systems/system-response.js';

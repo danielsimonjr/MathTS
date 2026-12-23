@@ -340,6 +340,12 @@ function exposeUnitSignatures(
   );
 }
 
+/** The units of the native registry that mathjs 15.3.0 does not have. */
+const NATIVE_UNIT_NAMES = [
+  ...['knot', 'knots', 'mph', 'slug', 'slugs'],
+  ...['barrel', 'barrels', 'carat', 'carats', 'micron', 'microns'],
+] as const;
+
 /**
  * Wrap one compatibility instance's unit constructor, `unit()`, and `createUnit()`.
  * Pins `UNITS` keys and `isValuelessUnit` to mathjs 15.3.0 without changing native core.
@@ -361,8 +367,8 @@ export function wrapCompatUnitSources<T extends LocalUnitSources>(
       delete sources.Unit.UNITS[name];
     }
   }
-  // MathJS leaves these velocity and USCS aliases available for user-defined units.
-  for (const name of ['knot', 'knots', 'mph', 'slug', 'slugs']) {
+  // MathJS leaves these names available for user-defined units.
+  for (const name of NATIVE_UNIT_NAMES) {
     delete sources.Unit.UNITS[name];
   }
   const builtinUnitKeys = new Set(Object.keys(sources.Unit.UNITS));

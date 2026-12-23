@@ -31,7 +31,8 @@ export interface CopulaRankOptions {
 /** Largest dimension of an Archimedean copula: its density has a term per order. */
 const MAX_DIMENSION = 100;
 
-function familyArg(fn: string, family: unknown): RankFamily {
+/** Read the name of a copula family; the case does not matter. */
+export function familyArg(fn: string, family: unknown): RankFamily {
   if (typeof family !== 'string') throw new TypeError(`${fn}: family must be a string`);
   const name = family.toLowerCase();
   if (!['gaussian', 't', 'clayton', 'frank', 'gumbel'].includes(name)) {
@@ -82,7 +83,7 @@ export function copulaOf(
 }
 
 /** Read the points: an array of rows of the same length. */
-function pointsArg(fn: string, u: unknown): f64[][] {
+export function pointsArg(fn: string, u: unknown): f64[][] {
   if (!Array.isArray(u) || !u.every((row) => Array.isArray(row) || ArrayBuffer.isView(row))) {
     throw new TypeError(`${fn}: u must be an array of points`);
   }

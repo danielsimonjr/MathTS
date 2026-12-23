@@ -4,6 +4,7 @@
  * and parameter validation/assumptions.
  */
 
+import type { SeededRng } from '@danielsimonjr/mathts-core';
 import { lgammaNumber } from '@danielsimonjr/mathts-core/internal';
 import { chiSquaredSF } from '../distribution-functions/cdf-quantile.js';
 import { normalDist } from '../families/normal.js';
@@ -19,6 +20,7 @@ import {
   normalizeSpatialRegion,
   pointInRegion,
   sampleFromDist,
+  sampleGamma,
   sampleStochasticPoisson,
   sampleUnitBall,
   sampleUnitSphere,
@@ -29,6 +31,13 @@ import {
   type SpatialPointData,
   type SpatialRegion,
 } from './helpers.js';
+import {
+  ballOverlapFraction,
+  cauchyPairCdf,
+  maternPairCdf,
+  thomasPairCdf,
+} from './cluster-distances.js';
+import { VarianceGammaPointProcess, type VarianceGammaPointProcessSpec } from './variance-gamma.js';
 
 /** Base interface shared by all spatial point process specifications. */
 export interface BasePointProcess<K extends string> {
@@ -164,6 +173,7 @@ export type SpatialPointProcess =
   | MaternPointProcessSpec
   | ThomasPointProcessSpec
   | CauchyPointProcessSpec
+  | VarianceGammaPointProcessSpec
   | NeymanScottPointProcessSpec
   | HardcorePointProcessSpec
   | StraussPointProcessSpec
@@ -243,7 +253,12 @@ export interface PointProcessFitTestResult {
   readonly ripleyK: {
     readonly radii: readonly number[];
     readonly empirical: readonly number[];
+    /** K function of the tested process (`NaN` when it has no closed form). */
     readonly theoretical: readonly number[];
+    /**
+     * Largest difference of the L functions. The reference is `theoretical`, or the L function of
+     * a Poisson process when `theoretical` is `NaN`.
+     */
     readonly maxLDeviation: number;
   };
   readonly process: SpatialPointProcess;
@@ -269,31 +284,6 @@ function euclideanDistance(a: readonly number[], b: readonly number[]): number {
     s += d * d;
   }
   return Math.sqrt(s);
-}
-
-/** Exact CDF of pairwise distance between two uniform points in a 2D disk of radius `rm`. */
-function maternDiskPairCDF(r: number, rm: number): number {
-  if (r <= 0) return 0;
-  const z = r / (2 * rm);
-  if (z >= 1) return 1;
-  const sq = Math.sqrt(Math.max(0, 1 - z * z));
-  return (2 / Math.PI) * (4 * z * z * Math.acos(z) + Math.asin(z) - z * sq * (1 + 2 * z * z));
-}
-
-/** Normalized overlap fraction of two balls of radius `rp` separated by distance `r` in R^d. */
-function ballOverlapFraction(r: number, rp: number, d: number): number {
-  if (r >= 2 * rp) return 0;
-  if (r <= 0) return 1;
-  const u = r / (2 * rp);
-  if (d === 1) return 1 - u;
-  if (d === 2) {
-    return (2 / Math.PI) * (Math.acos(u) - u * Math.sqrt(Math.max(0, 1 - u * u)));
-  }
-  if (d === 3) {
-    return (1 - u) * (1 - u) * (1 + 0.5 * u);
-  }
-  // General d fallback using spherical cap approximation
-  return Math.pow(Math.max(0, 1 - u), (d + 1) / 2);
 }
 
 /** Extract points matrix and spatial region from raw `number[][]` or `SpatialPointData`. */
@@ -374,55 +364,80 @@ function normalizePointInput(
   return { points: Object.freeze(pts), dimension: d, region };
 }
 
-/** Empirical Ripley's K(r) with isotropic/border-corrected weighting on a rectangular region. */
+/** Distance of a point of `region` to the border of the box or the ball. */
+function distanceToBorder(x: readonly number[], region: NormalizedSpatialRegion): number {
+  if (region.kind === 'ball' && region.center && region.radius !== undefined) {
+    return region.radius - euclideanDistance(x, region.center);
+  }
+  return Math.min(...region.bounds.map(([lo, hi], k) => Math.min(x[k] - lo, hi - x[k])));
+}
+
+/**
+ * Index of the quadrat of a point. A box has a grid of `divs` cells for each axis. A ball has the
+ * orthants of `divs` shells around its center. The cells of one region have the same volume.
+ */
+function quadratIndex(x: readonly number[], region: NormalizedSpatialRegion, divs: number): number {
+  const { center, radius } = region;
+  if (region.kind === 'ball' && center && radius !== undefined) {
+    const inside = Math.pow(euclideanDistance(x, center) / radius, region.dimension);
+    const shell = Math.min(divs - 1, Math.floor(inside * divs));
+    return x.reduce((index, v, k) => 2 * index + (v < center[k] ? 0 : 1), shell);
+  }
+  return region.bounds.reduce((index, [lo, hi], k) => {
+    const cell = Math.floor(((x[k] - lo) / (hi - lo)) * divs);
+    return index * divs + Math.min(divs - 1, Math.max(0, cell));
+  }, 0);
+}
+
+/** Empirical Ripley's K(r) with the border correction. */
 function empiricalRipleyK(
   points: readonly (readonly number[])[],
   region: NormalizedSpatialRegion,
   radii: readonly number[]
 ): number[] {
   const n = points.length;
+  const m = radii.length;
   if (n < 2) return radii.map(() => 0);
   const vol = region.volume;
   const lambdaHat = n / vol;
-  const out = new Array<number>(radii.length).fill(0);
+  const last = radii[m - 1];
 
-  // Pairwise distances + simple border-correction weights
-  for (let rIdx = 0; rIdx < radii.length; rIdx++) {
-    const r = radii[rIdx];
-    let interiorCount = 0;
-    let sumPairs = 0;
-    for (let i = 0; i < n; i++) {
-      // Border check: distance to boundary >= r
-      let distToBorder = Number.POSITIVE_INFINITY;
-      for (let k = 0; k < region.dimension; k++) {
-        const dLo = points[i][k] - region.bounds[k][0];
-        const dHi = region.bounds[k][1] - points[i][k];
-        const dm = Math.min(dLo, dHi);
-        if (dm < distToBorder) distToBorder = dm;
-      }
-      if (distToBorder >= r) {
-        interiorCount++;
-        for (let j = 0; j < n; j++) {
-          if (i !== j && euclideanDistance(points[i], points[j]) <= r) {
-            sumPairs += 1;
-          }
-        }
-      }
-    }
-    if (interiorCount > 0) {
-      out[rIdx] = sumPairs / (interiorCount * lambdaHat);
-    } else {
-      // Uncorrected fallback when r is large relative to window
-      let pairs = 0;
-      for (let i = 0; i < n; i++) {
-        for (let j = i + 1; j < n; j++) {
-          if (euclideanDistance(points[i], points[j]) <= r) pairs += 2;
-        }
-      }
-      out[rIdx] = (vol * pairs) / (n * (n - 1));
+  // `within[i][k]`: number of points whose distance to point i has radius k as its first radius.
+  // The radii ascend, so one pass over the pairs serves all of them.
+  const within = points.map(() => new Array<number>(m).fill(0));
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const distance = euclideanDistance(points[i], points[j]);
+      if (!(distance <= last)) continue;
+      let k = 0;
+      while (radii[k] < distance) k++;
+      within[i][k]++;
+      within[j][k]++;
     }
   }
-  return out;
+
+  // Border correction: a point counts for the radii up to its distance to the border.
+  const interior = new Array<number>(m).fill(0);
+  const interiorPairs = new Array<number>(m).fill(0);
+  const allPairs = new Array<number>(m).fill(0);
+  for (let i = 0; i < n; i++) {
+    const border = distanceToBorder(points[i], region);
+    let pairs = 0;
+    for (let k = 0; k < m; k++) {
+      pairs += within[i][k];
+      allPairs[k] += pairs;
+      if (border >= radii[k]) {
+        interior[k]++;
+        interiorPairs[k] += pairs;
+      }
+    }
+  }
+  return radii.map((_, k) =>
+    interior[k] > 0
+      ? interiorPairs[k] / (interior[k] * lambdaHat)
+      : // No point is that far from the border: the estimate without a correction.
+        (vol * allPairs[k]) / (n * (n - 1))
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -528,15 +543,7 @@ export function MaternPointProcess(
     intensity: () => m * lam,
     ripleyK: (r: number) => {
       const rr = assertNonNegativeFinite(r, 'r', 'MaternPointProcess.ripleyK');
-      if (dim === 2) {
-        return Math.PI * rr * rr + maternDiskPairCDF(rr, rad) / m;
-      }
-      if (dim === 1) {
-        const z = Math.min(1, rr / (2 * rad));
-        const cdf1D = 2 * z - z * z;
-        return 2 * rr + cdf1D / m;
-      }
-      return vd * Math.pow(rr, dim);
+      return vd * Math.pow(rr, dim) + maternPairCdf(rr, rad, dim) / m;
     },
   });
 }
@@ -567,16 +574,7 @@ export function ThomasPointProcess(
     intensity: () => m * lam,
     ripleyK: (r: number) => {
       const rr = assertNonNegativeFinite(r, 'r', 'ThomasPointProcess.ripleyK');
-      if (dim === 2) {
-        return Math.PI * rr * rr + (1 - Math.exp(-(rr * rr) / (4 * sig * sig))) / m;
-      }
-      if (dim === 1) {
-        const erfArg = rr / (2 * sig);
-        // 1D normal difference has std sqrt(2)*sigma -> P(|Z| <= r) = 2*Phi(r/(sqrt(2)*sigma)) - 1
-        const cdf1D = 2 * normalDist(0, 1).cdf(erfArg * Math.SQRT2) - 1;
-        return 2 * rr + cdf1D / m;
-      }
-      return vd * Math.pow(rr, dim);
+      return vd * Math.pow(rr, dim) + thomasPairCdf(rr, sig, dim) / m;
     },
   });
 }
@@ -607,10 +605,7 @@ export function CauchyPointProcess(
     intensity: () => m * lam,
     ripleyK: (r: number) => {
       const rr = assertNonNegativeFinite(r, 'r', 'CauchyPointProcess.ripleyK');
-      if (dim === 2) {
-        return Math.PI * rr * rr + (1 - 1 / Math.sqrt(1 + (rr * rr) / (4 * scale * scale))) / m;
-      }
-      return vd * Math.pow(rr, dim);
+      return vd * Math.pow(rr, dim) + cauchyPairCdf(rr, scale, dim) / m;
     },
   });
 }
@@ -941,6 +936,81 @@ function expandBoxRegion(region: NormalizedSpatialRegion, buffer: number): Norma
   return normalizeSpatialRegion(expanded, 'expandBoxRegion');
 }
 
+/** Process whose points are Poisson clusters around the points of a Poisson process. */
+type ClusterProcess =
+  | MaternPointProcessSpec
+  | ThomasPointProcessSpec
+  | CauchyPointProcessSpec
+  | VarianceGammaPointProcessSpec
+  | NeymanScottPointProcessSpec;
+
+/** Displacement of one point from the center of its cluster. */
+function sampleDisplacement(proc: ClusterProcess, rng: SeededRng): number[] {
+  const normals = (scale: number): number[] =>
+    Array.from({ length: proc.dimension }, () => scale * rng.normal());
+  switch (proc.kind) {
+    case 'MaternPointProcess':
+      return sampleUnitBall(proc.dimension, proc.rm, rng);
+    case 'ThomasPointProcess':
+      return normals(proc.sigma);
+    case 'CauchyPointProcess':
+      // Exact isotropic d-dimensional Cauchy law: b Z / |Z0|
+      return normals(proc.b / Math.max(1e-300, Math.abs(rng.normal())));
+    case 'VarianceGammaPointProcess':
+      return normals(Math.sqrt(sampleGamma(proc.alpha, 0.5 * proc.beta * proc.beta, rng)));
+    case 'NeymanScottPointProcess': {
+      const radius = Math.abs(sampleFromDist(proc.clusterDistribution, rng));
+      return sampleUnitSphere(proc.dimension, rng).map((c) => c * radius);
+    }
+  }
+}
+
+/**
+ * Points of a cluster process inside `region`.
+ *
+ * The clusters of a kernel with a bounded or normal tail come from the parents in the region
+ * enlarged by the reach of the kernel. No finite enlargement is enough for a heavy tail: 12% of the
+ * points of a planar Cauchy cluster are more than 8 scales from its center. For the other kernels the simulation is
+ * exact by the formula of Mecke: a pair of a cluster and one of its points in the region has the
+ * density `mu lambda` in that point, and the rest of the cluster is again a Poisson cluster. A
+ * cluster with K points in the region has K such pairs, so each pair is kept with probability 1/K.
+ */
+function simulateClusters(
+  proc: ClusterProcess,
+  region: NormalizedSpatialRegion,
+  rng: SeededRng
+): (readonly number[])[] {
+  const pts: (readonly number[])[] = [];
+  const childrenOf = (parent: readonly number[]): (readonly number[])[] => {
+    const inside: (readonly number[])[] = [];
+    for (let k = sampleStochasticPoisson(proc.lambda, rng); k > 0; k--) {
+      const offset = sampleDisplacement(proc, rng);
+      const child = parent.map((v, i) => v + offset[i]);
+      if (pointInRegion(child, region)) inside.push(Object.freeze(child));
+    }
+    return inside;
+  };
+
+  if (proc.kind === 'MaternPointProcess' || proc.kind === 'ThomasPointProcess') {
+    // A normal displacement above 8 sigma has a probability below 2e-14 in the plane.
+    const reach = proc.kind === 'MaternPointProcess' ? proc.rm : 8 * proc.sigma;
+    const expanded = expandBoxRegion(region, reach);
+    for (let p = sampleStochasticPoisson(proc.mu * expanded.volume, rng); p > 0; p--) {
+      pts.push(...childrenOf(sampleUniformInRegion(expanded, rng)));
+    }
+    return pts;
+  }
+
+  const pairs = sampleStochasticPoisson(proc.mu * proc.lambda * region.volume, rng);
+  for (let p = 0; p < pairs; p++) {
+    const point = sampleUniformInRegion(region, rng);
+    const offset = sampleDisplacement(proc, rng);
+    const others = childrenOf(point.map((v, i) => v - offset[i]));
+    if (rng.next() * (others.length + 1) < 1) pts.push(Object.freeze(point), ...others);
+  }
+  return pts;
+}
+
 /**
  * Simulate a spatial point configuration from any {@link SpatialPointProcess} inside `region`.
  */
@@ -1019,51 +1089,15 @@ export function simulatePointProcess(
     });
   }
 
-  // Cluster processes: Matérn, Thomas, Cauchy, Neyman-Scott
+  // Cluster processes: Matérn, Thomas, Cauchy, variance-gamma, Neyman-Scott
   if (
     proc.kind === 'MaternPointProcess' ||
     proc.kind === 'ThomasPointProcess' ||
     proc.kind === 'CauchyPointProcess' ||
+    proc.kind === 'VarianceGammaPointProcess' ||
     proc.kind === 'NeymanScottPointProcess'
   ) {
-    const buffer =
-      proc.kind === 'MaternPointProcess'
-        ? proc.rm
-        : proc.kind === 'ThomasPointProcess'
-          ? 4 * proc.sigma
-          : proc.kind === 'CauchyPointProcess'
-            ? 8 * proc.b
-            : 4 *
-              (Math.abs(proc.clusterDistribution.mean) +
-                Math.sqrt(proc.clusterDistribution.variance));
-    const expanded = expandBoxRegion(region, Math.max(0, buffer));
-    const nParents = sampleStochasticPoisson(proc.mu * expanded.volume, rng);
-    const pts: (readonly number[])[] = [];
-
-    for (let p = 0; p < nParents; p++) {
-      const parent = sampleUniformInRegion(expanded, rng);
-      const nKids = sampleStochasticPoisson(proc.lambda, rng);
-      for (let k = 0; k < nKids; k++) {
-        let offset: number[];
-        if (proc.kind === 'MaternPointProcess') {
-          offset = sampleUnitBall(proc.dimension, proc.rm, rng);
-        } else if (proc.kind === 'ThomasPointProcess') {
-          offset = Array.from({ length: proc.dimension }, () => proc.sigma * rng.normal());
-        } else if (proc.kind === 'CauchyPointProcess') {
-          // Exact isotropic d-dim Cauchy kernel: X = b * Z / |Z0|
-          const z0 = Math.max(1e-12, Math.abs(rng.normal()));
-          offset = Array.from({ length: proc.dimension }, () => (proc.b * rng.normal()) / z0);
-        } else {
-          const rad = Math.abs(sampleFromDist(proc.clusterDistribution, rng));
-          const dir = sampleUnitSphere(proc.dimension, rng);
-          offset = dir.map((c) => c * rad);
-        }
-        const child = parent.map((v, i) => v + offset[i]);
-        if (pointInRegion(child, region)) {
-          pts.push(Object.freeze(child));
-        }
-      }
-    }
+    const pts = simulateClusters(proc, region, rng);
     return Object.freeze({
       kind: 'SpatialPointData',
       points: Object.freeze(pts),
@@ -1212,13 +1246,12 @@ function straussPseudolikelihoodAtRadius(
   const n = points.length;
   const d = region.dimension;
   // Build regular dummy quadrature grid over region
-  const totalDummy = Math.pow(gridSize, d);
   const dummyPts: number[][] = [];
   const stepPerAxis = region.bounds.map(([lo, hi]) => (hi - lo) / gridSize);
 
   const recurse = (axis: number, current: number[]): void => {
     if (axis === d) {
-      dummyPts.push([...current]);
+      if (pointInRegion(current, region)) dummyPts.push([...current]);
       return;
     }
     const [lo] = region.bounds[axis];
@@ -1247,7 +1280,7 @@ function straussPseudolikelihoodAtRadius(
     dummyNeigh[m] = c;
   }
 
-  const wDummy = region.volume / totalDummy;
+  const wDummy = region.volume / dummyPts.length;
   // Negative log pseudolikelihood over (logMu, logGamma) with logGamma <= 0 (gamma in (0, 1])
   const obj = (theta: readonly number[]): number => {
     const logMu = theta[0];
@@ -1321,7 +1354,7 @@ export function FindPointProcessParameters(
   }
 
   if (kind === 'BinomialPointProcess') {
-    const fitted = BinomialPointProcess(n, region.bounds);
+    const fitted = BinomialPointProcess(n, region);
     return Object.freeze({
       kind,
       dimension: d,
@@ -1456,6 +1489,40 @@ export function FindPointProcessParameters(
     });
   }
 
+  if (kind === 'VarianceGammaPointProcess') {
+    const rMax = opts?.rMax ?? estSpec.rMax ?? 0.25 * minSide;
+    const numRadii = estSpec.numRadii ?? 16;
+    const radii = Array.from({ length: numRadii }, (_, i) => ((i + 1) / numRadii) * rMax);
+    const kEmp = empiricalRipleyK(points, region, radii).map((k) => Math.sqrt(Math.max(0, k)));
+    const build = (theta: readonly number[]): VarianceGammaPointProcessSpec => {
+      const [mu, alpha, beta] = theta.map(Math.exp);
+      return VarianceGammaPointProcess(mu, lambdaHat / mu, alpha, beta, d);
+    };
+    // alpha outside [0.05, 50] is not identifiable from K, and costs time in the Bessel function.
+    const contrast = (theta: readonly number[]): number => {
+      if (theta.some((v) => Math.abs(v) > 20) || theta[1] < -3 || theta[1] > 4) return 1e12;
+      const candidate = build(theta);
+      return radii.reduce((s, r, i) => s + (kEmp[i] - Math.sqrt(candidate.ripleyK(r))) ** 2, 0);
+    };
+    const start = [Math.max(1e-3, lambdaHat / 5), 1, 1 / (0.05 * minSide)].map(Math.log);
+    const opt = nelderMeadMinimize(contrast, start, { maxIter: 600, tol: 1e-8 });
+    const fitted = build(opt.x);
+    return Object.freeze({
+      kind,
+      dimension: d,
+      estimator: estSpec.method === 'Automatic' ? 'MinimumContrast' : estSpec.method,
+      params: Object.freeze({
+        mu: fitted.mu,
+        lambda: fitted.lambda,
+        alpha: fitted.alpha,
+        beta: fitted.beta,
+      }),
+      objective: opt.fval,
+      region,
+      process: fitted,
+    });
+  }
+
   // Other pairwise Gibbs families: match activity via empirical density and retain interaction parameters
   const fittedPoisson = PoissonPointProcess(lambdaHat, d);
   return Object.freeze({
@@ -1495,8 +1562,18 @@ export function EstimatedPointProcess(
 export function PointProcessFitTest(
   pointsInput: readonly (readonly number[])[] | SpatialPointData,
   process?: SpatialPointProcess,
+  opts?: PointProcessFitTestOptions
+): PointProcessFitTestResult;
+export function PointProcessFitTest(
+  pointsInput: readonly (readonly number[])[] | SpatialPointData,
+  process: SpatialPointProcess | undefined,
+  propertyOrOpts: string | PointProcessFitTestOptions | undefined
+): unknown;
+export function PointProcessFitTest(
+  pointsInput: readonly (readonly number[])[] | SpatialPointData,
+  process?: SpatialPointProcess,
   propertyOrOpts?: string | PointProcessFitTestOptions
-): PointProcessFitTestResult | unknown {
+): unknown {
   const property = typeof propertyOrOpts === 'string' ? propertyOrOpts : undefined;
   const opts: PointProcessFitTestOptions =
     typeof propertyOrOpts === 'object' && propertyOrOpts !== null ? propertyOrOpts : {};
@@ -1518,16 +1595,15 @@ export function PointProcessFitTest(
   }
 
   // 1. Clark-Evans nearest-neighbor test
-  let nnSum = 0;
+  const nearest = new Array<number>(n).fill(Number.POSITIVE_INFINITY);
   for (let i = 0; i < n; i++) {
-    let best = Number.POSITIVE_INFINITY;
-    for (let j = 0; j < n; j++) {
-      if (i === j) continue;
+    for (let j = i + 1; j < n; j++) {
       const dist = euclideanDistance(points[i], points[j]);
-      if (dist < best) best = dist;
+      if (dist < nearest[i]) nearest[i] = dist;
+      if (dist < nearest[j]) nearest[j] = dist;
     }
-    nnSum += Number.isFinite(best) ? best : 0;
   }
+  const nnSum = nearest.reduce((sum, dist) => sum + (Number.isFinite(dist) ? dist : 0), 0);
   const meanNN = nnSum / n;
   const vd = unitBallVolume(d);
   const gamma1 = Math.exp(lgammaNumber(1 + 1 / d));
@@ -1537,22 +1613,13 @@ export function PointProcessFitTest(
   const seNN = Math.sqrt(Math.max(1e-30, varSingleNN / n));
   const clarkR = expectedNN > 0 ? meanNN / expectedNN : 1;
   const clarkZ = (meanNN - expectedNN) / seNN;
-  const clarkP = 2 * (1 - normalDist(0, 1).cdf(Math.abs(clarkZ)));
+  const clarkP = 2 * normalDist(0, 1).cdf(-Math.abs(clarkZ));
 
   // 2. Quadrat chi-square dispersion test
   const divs = opts.gridDivisions ?? (d <= 2 ? 4 : 2);
-  const numCells = Math.pow(divs, d);
+  const numCells = region.kind === 'ball' ? divs * Math.pow(2, d) : Math.pow(divs, d);
   const counts = new Array<number>(numCells).fill(0);
-  for (let i = 0; i < n; i++) {
-    let cellIdx = 0;
-    for (let k = 0; k < d; k++) {
-      const [lo, hi] = region.bounds[k];
-      const frac = Math.min(1 - 1e-12, Math.max(0, (points[i][k] - lo) / (hi - lo)));
-      const bin = Math.floor(frac * divs);
-      cellIdx = cellIdx * divs + bin;
-    }
-    counts[cellIdx]++;
-  }
+  for (const x of points) counts[quadratIndex(x, region, divs)]++;
   const expectedPerCell = n / numCells;
   let chi2 = 0;
   for (let c = 0; c < numCells; c++) {
@@ -1567,10 +1634,10 @@ export function PointProcessFitTest(
   const numRadii = 12;
   const radii = Array.from({ length: numRadii }, (_, i) => ((i + 1) / numRadii) * 0.25 * minSide);
   const empK = empiricalRipleyK(points, region, radii);
-  const theoK = radii.map((r) => {
-    const kVal = hypProc.ripleyK(r);
-    return Number.isFinite(kVal) ? kVal : vd * Math.pow(r, d);
-  });
+  // A process without a closed form is compared with the K of a Poisson process. The Monte Carlo
+  // test is exact with any reference curve, because the simulations have the same one.
+  const theoretical = radii.map((r) => hypProc.ripleyK(r));
+  const theoK = theoretical.map((k, i) => (Number.isFinite(k) ? k : vd * Math.pow(radii[i], d)));
   let maxLDev = 0;
   for (let i = 0; i < radii.length; i++) {
     const lEmp = Math.pow(Math.max(0, empK[i]) / vd, 1 / d);
@@ -1601,7 +1668,7 @@ export function PointProcessFitTest(
     const baseSeed = opts.seed ?? 1691;
     let exceed = 0;
     for (let s = 0; s < sims; s++) {
-      const simData = simulatePointProcess(hypProc, region.bounds, {
+      const simData = simulatePointProcess(hypProc, region, {
         seed: typeof baseSeed === 'number' ? baseSeed + s + 1 : `${baseSeed}_${s}`,
         mcmcSteps: 400,
       });
@@ -1640,7 +1707,7 @@ export function PointProcessFitTest(
     ripleyK: Object.freeze({
       radii: Object.freeze(radii),
       empirical: Object.freeze(empK),
-      theoretical: Object.freeze(theoK),
+      theoretical: Object.freeze(theoretical),
       maxLDeviation: maxLDev,
     }),
     process: hypProc,
@@ -1716,6 +1783,15 @@ const POINT_PROCESS_ASSUMPTIONS: Record<
     conditions: ['mu > 0', 'lambda > 0', 'b > 0', 'd is a positive integer'],
     check: (p) =>
       isPosNum(p.mu) && isPosNum(p.lambda) && isPosNum(p.b) && isPosInt(p.dimension ?? p.d ?? 2),
+  },
+  VarianceGammaPointProcess: {
+    conditions: ['mu > 0', 'lambda > 0', 'alpha > 0', 'beta > 0', 'd is a positive integer'],
+    check: (p) =>
+      isPosNum(p.mu) &&
+      isPosNum(p.lambda) &&
+      isPosNum(p.alpha) &&
+      isPosNum(p.beta) &&
+      isPosInt(p.dimension ?? p.d ?? 2),
   },
   NeymanScottPointProcess: {
     conditions: ['mu > 0', 'lambda > 0', 'clusterDistribution is valid', 'd is a positive integer'],
