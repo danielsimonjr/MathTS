@@ -18,7 +18,7 @@ import {
 } from '../integral-transforms/transform-input.js';
 
 /** Names written as `name(` or `name[`, with optional space before the opener. */
-function calledNames(text: string): string[] {
+export function calledNames(text: string): string[] {
   const names: string[] = [];
   for (let i = 0; i < text.length; i++) {
     const c = text.charCodeAt(i);
