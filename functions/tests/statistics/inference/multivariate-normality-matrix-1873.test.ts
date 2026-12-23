@@ -29,7 +29,7 @@ for (const [storage, make] of Object.entries({
       const sw = await shapiroWilkTest(sample);
       expect(sw.statistic).toBeCloseTo(0.9701646113026628, 12);
       expect(await evaluate('shapiroWilkTest(sample)', { sample }, { unsafe: true })).toEqual(sw);
-      expect(() => evaluate('shapiroWilkTest(sample)', { sample })).toThrow(/host object/);
+      expect(() => evaluate('shapiroWilkTest(sample)', { sample })).toThrow(/asynchronous/);
     }
   });
   it(`uses ${storage} vectors and square matrices in multivariate statistics`, () => {
