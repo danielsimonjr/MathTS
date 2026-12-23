@@ -591,8 +591,12 @@ describe('WebGL2Context lifecycle on a mocked context', () => {
     expect(ctx.layoutFlat(0)).toEqual({ width: 1, height: 1 });
     expect(ctx.layoutFlat(20)).toEqual({ width: 8, height: 3 });
     expect(() => ctx.layoutFlat(65)).toThrow(W.WebGL2UnsupportedError);
+    expect(() => ctx.layoutFlat(Number.NaN)).toThrow(RangeError);
+    expect(() => ctx.layoutFlat(-1)).toThrow(RangeError);
+    expect(() => ctx.layoutFlat(1.5)).toThrow(RangeError);
     expect(() => ctx.acquire(0, 1)).toThrow(W.WebGL2UnsupportedError);
     expect(() => ctx.acquire(9, 1)).toThrow(W.WebGL2UnsupportedError);
+    expect(() => ctx.acquire(Number.NaN, 1)).toThrow(W.WebGL2UnsupportedError);
   });
 
   it('rejects incomplete float framebuffers and failed allocations', () => {
@@ -621,6 +625,18 @@ describe('WebGL2Context lifecycle on a mocked context', () => {
     const rg = ctx.acquire(2, 1, 'RG32F');
     ctx.upload(rg, Float32Array.from([1, 2, 3, 4]));
     expect([...ctx.read(rg)]).toEqual([1, 2, 3, 4]);
+    ctx.dispose();
+  });
+
+  it('caps unused pooled targets and drops the oldest entries', () => {
+    const ctx = new W.WebGL2Context({ maxPooledTargets: 3, maxPooledBytes: 1024 * 1024 });
+    ctx.initialize();
+    for (let i = 1; i <= 8; i++) {
+      const target = ctx.acquire(i, 1);
+      ctx.release(target);
+    }
+    expect(ctx.getStats().pooled).toBeLessThanOrEqual(3);
+    expect(ctx.getStats().inUse).toBe(0);
     ctx.dispose();
   });
 
@@ -808,6 +824,9 @@ describe('WebGL2Backend kernels on a mocked context', () => {
     expect(be.reduce(new Float32Array(0), 'sum')).toBe(0);
     expect(be.reduce(new Float32Array(0), 'max')).toBe(-Infinity);
     expect(be.reduce(new Float32Array(0), 'min')).toBe(Infinity);
+    expect(() => be.reduce(new Float32Array([1]), 'toString' as W.WebGL2ReduceOp)).toThrow(
+      TypeError
+    );
   });
 
   it('chain + reduce applies the chain first and declines bad input', () => {

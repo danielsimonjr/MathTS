@@ -1,6 +1,7 @@
 import { EXPRESSION_SCOPE_OMIT } from '../evaluator/default-math-scope.js';
 import { nodeDefaults } from './default-node.js';
 import { customsFor } from '../sandbox/customs.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { factory } from '../factory/factory.js';
 import { toSymbol } from './serialization/latex.js';
 import { toMathMLSymbol } from './serialization/mathml.js';
@@ -242,6 +243,7 @@ export const createSymbolNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(SymbolNode);
     return SymbolNode;
   },
   { isClass: true, isNode: true },

@@ -136,7 +136,7 @@ class PolynomialReader {
     this.tokens =
       text
         .replaceAll('**', '^')
-        .match(/\d+\.?\d*(?:[eE][+-]?\d+)?|\.\d+(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|\S/g) ?? [];
+        .match(/\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|\.\d+(?:[eE][+-]?\d+)?|[A-Za-z_]\w*|\S/g) ?? [];
   }
 
   read(): RationalPolynomial {
@@ -262,7 +262,7 @@ export function readPolynomialMatrix(
   for (const row of rowsIn) {
     for (const x of row) {
       if (typeof x !== 'string') continue;
-      for (const name of x.replace(/\d+\.?\d*(?:[eE][+-]?\d+)?/g, ' ').match(/[A-Za-z_]\w*/g) ??
+      for (const name of x.replace(/\d+(?:\.\d*)?(?:[eE][+-]?\d+)?/g, ' ').match(/[A-Za-z_]\w*/g) ??
         []) {
         names.add(name);
       }

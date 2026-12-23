@@ -1,6 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { isArrayNode, isNode } from '../guards/is.js';
 import { factory } from '../factory/factory.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { currentConfig } from '../factory/current-config.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { mapChildArray } from './Node.js';
@@ -225,6 +226,7 @@ export const createArrayNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(ArrayNode);
     return ArrayNode;
   },
   { isClass: true, isNode: true },

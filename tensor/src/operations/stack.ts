@@ -17,6 +17,7 @@
 
 import { Tensor } from '../Tensor.js';
 import { Index } from '../named-index.js';
+import { assertTensorAllocSize } from '../alloc-limit.js';
 
 /** Configures the label of the new axis that `stack` inserts. */
 export interface StackOpts {
@@ -94,6 +95,7 @@ export function stack(tensors: Tensor[], axis = 0, opts?: StackOpts): Tensor {
   for (let k = 0; k < ax; k++) outShape.push(first.shape[k]);
   outShape.push(tensors.length);
   for (let k = ax; k < inRank; k++) outShape.push(first.shape[k]);
+  assertTensorAllocSize('stack', outShape);
 
   const outSize = outShape.reduce((a, b) => a * b, 1);
   const outData = new Float64Array(outSize);

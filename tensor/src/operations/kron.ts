@@ -22,6 +22,7 @@
 
 import { Tensor } from '../Tensor.js';
 import { Index } from '../named-index.js';
+import { assertTensorAllocSize } from '../alloc-limit.js';
 
 /** Configures the separator for the axis-label names of `tensorKron` output. */
 export interface TensorKronOpts {
@@ -77,6 +78,7 @@ export function tensorKron(a: Tensor, b: Tensor, opts?: TensorKronOpts): Tensor 
 
   // --- Output shape ---
   const outShape = aShape.map((d, k) => d * bShape[k]);
+  assertTensorAllocSize('kron', outShape);
   const outSize = outShape.reduce((acc, d) => acc * d, 1);
 
   // Pre-compute strides for the output (row-major).

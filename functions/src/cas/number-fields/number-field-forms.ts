@@ -312,7 +312,7 @@ export function RootApproximant(x: number | string | Complex, maxDegree = 8): Al
     im = fromDouble(x.im);
   } else if (typeof x === 'string') {
     const text = x.trim();
-    if (!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(text)) {
+    if (!/^[+-]?(\d+(?:\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(text)) {
       throw new TypeError('RootApproximant: text must hold one decimal number');
     }
     const r = decimalToRational(text.replace(/^[+-]/, ''));

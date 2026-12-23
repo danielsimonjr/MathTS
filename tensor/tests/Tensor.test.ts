@@ -95,4 +95,17 @@ describe('Tensor — construction + elementwise', () => {
   it('constructor throws when data length does not match the shape', () => {
     expect(() => new Tensor([2, 2], new Float64Array(3))).toThrow(/data length/);
   });
+
+  it('shape constructors throw before they allocate past the dense cap', () => {
+    expect(() => Tensor.zeros([100_000_001])).toThrow(
+      new RangeError(
+        'Tensor.zeros: result too large (100000001 exceeds limit of 100000000 elements)'
+      )
+    );
+    expect(() => Tensor.ones([2 ** 30])).toThrow(RangeError);
+    expect(() => Tensor.arange(100_000_001)).toThrow(RangeError);
+    expect(() => Tensor.linspace(0, 1, 100_000_001)).toThrow(RangeError);
+    expect(() => Tensor.eye(10_001, 10_001)).toThrow(RangeError);
+    expect(Tensor.zeros([2, 2]).size).toBe(4);
+  });
 });
