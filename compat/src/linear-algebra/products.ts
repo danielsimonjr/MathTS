@@ -16,7 +16,8 @@
  * throws the TypeError above, and rejects Fraction entries. Pinned by
  * `tests/linear-algebra/solvers-and-products/slu-oracle-2669.test.ts`.
  */
-import { isInteger } from '@danielsimonjr/mathts-core/internal';
+import { arraySize, isInteger } from '@danielsimonjr/mathts-core/internal';
+import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
 import { factory_compatBridge } from '@danielsimonjr/mathts-functions/internal/factories';
 import { orderedDenseDot, orderedSparseDot } from '@danielsimonjr/mathts-functions/internal/dot';
 import { createKronArrayKernel } from '@danielsimonjr/mathts-functions/internal/kron-arrays';
@@ -130,17 +131,31 @@ export const createKron: LinalgFactory = /* #__PURE__ */ factory(
   ({ typed, matrix, multiplyScalar }: KronDependencies) => {
     const kron = createKronArrayKernel(multiplyScalar);
 
+    const assertKronSize = (sx: readonly number[], sy: readonly number[]): void => {
+      const rank = Math.max(sx.length, sy.length);
+      const px = [...Array<number>(rank - sx.length).fill(1), ...sx];
+      const py = [...Array<number>(rank - sy.length).fill(1), ...sy];
+      assertAllocSize(
+        'kron',
+        px.map((n, i) => n * (py[i] as number))
+      );
+    };
+
     return typed('kron', {
       'Matrix, Matrix': function (x: Dense, y: Dense) {
+        assertKronSize(x.size(), y.size());
         return matrix(kron(x.toArray(), y.toArray()));
       },
       'Matrix, Array': function (x: Dense, y: unknown[]) {
+        assertKronSize(x.size(), arraySize(y));
         return matrix(kron(x.toArray(), y));
       },
       'Array, Matrix': function (x: unknown[], y: Dense) {
+        assertKronSize(arraySize(x), y.size());
         return matrix(kron(x, y.toArray()));
       },
       'Array, Array': function (x: unknown[], y: unknown[]) {
+        assertKronSize(arraySize(x), arraySize(y));
         return kron(x, y);
       },
     });
