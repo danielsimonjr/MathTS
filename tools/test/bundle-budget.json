@@ -6,7 +6,7 @@
     "core/dist/index.js": 516096,
     "core/dist/special.js": 151552,
     "core/dist/internal.js": 360448,
-    "core/dist/factory-substrate.js": 274432,
+    "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
     "matrix/dist/index.js": 868352,

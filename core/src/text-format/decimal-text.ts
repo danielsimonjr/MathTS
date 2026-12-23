@@ -22,13 +22,24 @@ export function trimRadixFractionZeros(text: string): string {
 /**
  * mathjs `notation: 'auto'`: drop trailing zeros after the decimal point, and
  * drop the point when the fraction becomes empty. An exponent suffix is kept.
+ *
+ * `str` is the text from `toPrecision`, `toFixed`, or BigNumber formatting, so it
+ * contains at most one `'.'`. A second point is outside that domain: the previous
+ * pattern could match at a later point, and this scan looks only at the first.
  */
 export function stripAutoFractionZeros(str: string): string {
-  // The previous pattern ended at `$` or a lowercase `e`, so an uppercase `E` stays in the text.
-  const exp = str.indexOf('e');
-  const cut = exp === -1 ? str.length : exp;
+  // The previous pattern ended at `$` or a lowercase `e` after the point, so an
+  // uppercase `E` stays in the text. An `e` before the point does not end the fraction.
   const dot = str.indexOf('.');
-  if (dot === -1 || dot >= cut) return str;
+  if (dot === -1) return str;
+  const exp = str.indexOf('e', dot + 1);
+  const cut = exp === -1 ? str.length : exp;
+  // The old pattern matched only when every character after the point, up to that
+  // end, was a digit. Anything else leaves the text unchanged.
+  for (let i = dot + 1; i < cut; i++) {
+    const code = str.charCodeAt(i);
+    if (code < 48 || code > 57) return str;
+  }
   let end = cut;
   while (end > dot + 1 && str.charCodeAt(end - 1) === 48) end--;
   if (end === cut) return str;
