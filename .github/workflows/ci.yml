@@ -248,7 +248,7 @@ jobs:
       # bare gh-pages repository and stub npm and curl programs.
       - name: Site generators and Site workflow
         if: steps.changes.outputs.non_code != 'true'
-        run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs
+        run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs tools/test/dependabot-lock-workflow.test.mjs
 
       # Domain derivation of the generated functions export index: a name the curated
       # reference text lists in two sections needs an explicit DOMAIN_SUPPLEMENT home.
