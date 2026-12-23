@@ -250,12 +250,17 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: node --test tools/test/sync-readme-functions-stats.test.mjs
 
-      # The generators, the Site workflow, and the Publish workflow. The deploy and publish
-      # steps run in bash against stub programs, so a bad artifact or a ref that is not on
-      # the default branch is shown to stop the job.
+      # The Publish workflow: its steps run in bash against stub programs, so a bad artifact
+      # or a ref that is not on the default branch is shown to stop the job.
+      - name: Publish workflow
+        if: steps.changes.outputs.non_code != 'true'
+        run: node --test tools/test/publish-workflow.test.mjs
+
+      # The generators, and the Site workflow: its deploy steps run in bash against a local
+      # bare gh-pages repository and stub npm and curl programs.
       - name: Site generators and Site workflow
         if: steps.changes.outputs.non_code != 'true'
-        run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs tools/test/release-workflow.test.mjs tools/test/publish-workflow.test.mjs
+        run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs tools/test/release-workflow.test.mjs
 
       # Domain derivation of the generated functions export index: a name the curated
       # reference text lists in two sections needs an explicit DOMAIN_SUPPLEMENT home.
@@ -426,7 +431,7 @@ jobs:
       # step sees the change.
       - name: Setup Node.js 22 (changesets CLI)
         if: steps.changes.outputs.non_code != 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -534,7 +539,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.compat_test_only != 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -683,7 +688,7 @@ jobs:
 
       - name: Setup Node.js ${{ matrix.node-version }}
         if: steps.changes.outputs.non_code != 'true' || (steps.changes.outputs.docs_gates == 'true' && matrix.node-version == '22.x')
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -844,7 +849,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -927,7 +932,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -976,7 +981,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -1126,7 +1131,7 @@ jobs:
       # documents, so this job needs no Bun, no install of the workspace and no build.
       - name: Setup Node.js 22
         id: setup_node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 

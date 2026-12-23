@@ -120,7 +120,7 @@ jobs:
         run: node tools/test/check-bun-version.mjs
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # 22.x, not 20.x: @changesets/cli v3 declares
           # engines.node '^22.11 || ^24 || >=26'. On Node 20 its bin.js dies with
@@ -171,7 +171,7 @@ jobs:
 
       # No checkout and no Bun: this job runs npm and the steps of this file, nothing else.
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
           registry-url: https://registry.npmjs.org
