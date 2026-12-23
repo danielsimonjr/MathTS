@@ -66,6 +66,10 @@ describe('WASM scratch pin lifetime', () => {
     expect(pinCount()).toBe(sizes.length);
     expect(unpinCount()).toBe(sizes.length - 1);
     expect(pinned.size).toBe(1);
+
+    resetElementwiseScratch();
+    expect(pinned.size).toBe(0);
+    expect(unpinCount()).toBe(sizes.length);
   });
 
   it('reuses a large enough scratch buffer without pinning again', () => {

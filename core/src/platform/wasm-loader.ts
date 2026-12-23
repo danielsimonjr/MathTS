@@ -254,6 +254,7 @@ interface WasmAbortExports {
 export interface AsScratchAllocator {
   __new: (size: number, id: number) => number;
   __pin?: (ptr: number) => number;
+  /** Releases a pin taken by {@link AsScratchAllocator.__pin} when a scratch region is replaced. */
   __unpin?: (ptr: number) => void;
 }
 
