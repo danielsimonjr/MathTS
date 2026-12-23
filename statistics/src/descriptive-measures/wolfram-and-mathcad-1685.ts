@@ -16,6 +16,12 @@ import type { DescriptiveVector } from './trimmed-and-winsorized.js';
 
 const MAD_NORMAL_SCALE = 1.482602218505602;
 
+function trimClockFraction(text: string): string {
+  let end = text.length;
+  while (end > 0 && text.charCodeAt(end - 1) === 48) end--;
+  return end === text.length ? text : text.slice(0, end);
+}
+
 function isMatrixLike(x: unknown): x is { toArray: () => unknown } {
   return typeof x === 'object' && x !== null && 'toArray' in x && typeof x.toArray === 'function';
 }
@@ -225,7 +231,7 @@ function buildTimeObject(
     const intSec = Math.floor(second);
     const frac = second - intSec;
     const secStr =
-      frac === 0 ? pad2(intSec) : `${pad2(intSec)}${frac.toFixed(6).slice(1).replace(/0+$/, '')}`;
+      frac === 0 ? pad2(intSec) : `${pad2(intSec)}${trimClockFraction(frac.toFixed(6).slice(1))}`;
     const base = `${pad2(hour)}:${pad2(minute)}:${secStr}`;
     if (timeZone === undefined) return base;
     if (typeof timeZone === 'string') return `${base}${timeZone}`;

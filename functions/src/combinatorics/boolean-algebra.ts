@@ -1951,12 +1951,12 @@ function isAtomsSatisfiable(atoms: readonly ComparisonAtom[]): boolean {
       a.lhs.length > 0 &&
       Number.isFinite(lNum) &&
       !Number.isNaN(lNum) &&
-      /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(a.lhs);
+      /^[+-]?(\d+(?:\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(a.lhs);
     const rIsNum =
       a.rhs.length > 0 &&
       Number.isFinite(rNum) &&
       !Number.isNaN(rNum) &&
-      /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(a.rhs);
+      /^[+-]?(\d+(?:\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(a.rhs);
 
     if (lIsNum && rIsNum) {
       const ok =
@@ -2177,8 +2177,8 @@ interface InternalBranch {
 function combineScalarExpr(op: 'add' | 'sub' | 'mul' | 'div', a: string, b: string): string {
   const numA = Number(a);
   const numB = Number(b);
-  const isNumA = /^[+-]?(\d+\.?\d*|\.\d+)$/.test(a);
-  const isNumB = /^[+-]?(\d+\.?\d*|\.\d+)$/.test(b);
+  const isNumA = /^[+-]?(\d+(?:\.\d*)?|\.\d+)$/.test(a);
+  const isNumB = /^[+-]?(\d+(?:\.\d*)?|\.\d+)$/.test(b);
   if (isNumA && isNumB) {
     if (op === 'add') return String(numA + numB);
     if (op === 'sub') return String(numA - numB);
