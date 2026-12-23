@@ -1,6 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { isBigNumber, isComplex, isNode, isUnit, typeOf } from '../guards/is.js';
 import { factory } from '../factory/factory.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { getPrecedence } from './operators.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
@@ -312,6 +313,7 @@ export const createConditionalNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(ConditionalNode);
     return ConditionalNode;
   },
   { isClass: true, isNode: true },
