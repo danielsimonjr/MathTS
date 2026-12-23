@@ -18,6 +18,15 @@ export function assertMatmulBuffers(
   bLength: number,
   bCols: number
 ): void {
+  if (
+    !Number.isInteger(aRows) ||
+    aRows < 0 ||
+    !Number.isInteger(aCols) ||
+    aCols < 0 ||
+    !Number.isInteger(bCols) ||
+    bCols < 0
+  )
+    throw new RangeError('dimensions');
   if (aLength !== aRows * aCols) {
     throw new Error(`matmul: a has ${aLength} elements, expected ${aRows}x${aCols}`);
   }

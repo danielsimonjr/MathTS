@@ -287,7 +287,9 @@ worker.on('message', function (request) {
   }
 
   try {
-    var method = worker.methods[request.method];
+    var method = Object.prototype.hasOwnProperty.call(worker.methods, request.method)
+      ? worker.methods[request.method]
+      : undefined;
 
     if (method) {
       currentRequestId = request.id;

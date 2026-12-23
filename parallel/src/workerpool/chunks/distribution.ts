@@ -19,6 +19,7 @@ function _workerNormalRandom(rng: () => number): number {
  * Marsaglia & Tsang gamma variate using a provided PRNG.
  */
 function _workerGammaRandom(alpha: number, rng: () => number): number {
+  if (!(alpha > 0) || !Number.isFinite(alpha)) throw new RangeError('positive finite');
   if (alpha < 1) {
     return _workerGammaRandom(alpha + 1, rng) * Math.pow(rng(), 1 / alpha);
   }
@@ -61,58 +62,42 @@ export function sampleChunk(
   seed: number,
   count: number
 ): ArrayBuffer | TransferDescriptor<ArrayBuffer> {
+  if (!Number.isInteger(count) || count < 0) throw new RangeError('non-negative integer');
   const rng = _workerMulberry32(seed);
   const out = new Float64Array(count);
 
   switch (distName) {
-    case 'normal': {
+    case 'normal':
       // params: [mu, sigma]
-      const mu = params[0];
-      const sigma = params[1];
-      for (let i = 0; i < count; i++) {
-        out[i] = mu + sigma * _workerNormalRandom(rng);
-      }
+      for (let i = 0; i < count; i++) out[i] = params[0] + params[1] * _workerNormalRandom(rng);
       break;
-    }
-    case 'gamma': {
+    case 'gamma':
       // params: [shape, scale]  (scale = 1/rate)
-      const shape = params[0];
-      const scale = params[1];
-      for (let i = 0; i < count; i++) {
-        out[i] = _workerGammaRandom(shape, rng) * scale;
-      }
+      for (let i = 0; i < count; i++) out[i] = _workerGammaRandom(params[0], rng) * params[1];
       break;
-    }
-    case 'beta': {
+    case 'beta':
       // params: [alpha, beta_]
-      const alpha = params[0];
-      const beta_ = params[1];
       for (let i = 0; i < count; i++) {
-        const ga = _workerGammaRandom(alpha, rng);
-        const gb = _workerGammaRandom(beta_, rng);
+        const ga = _workerGammaRandom(params[0], rng);
+        const gb = _workerGammaRandom(params[1], rng);
         out[i] = ga / (ga + gb);
       }
       break;
-    }
-    case 'studentT': {
+    case 'studentT':
       // params: [nu]
-      const nu = params[0];
       for (let i = 0; i < count; i++) {
         const z = _workerNormalRandom(rng);
-        const chi = _workerGammaRandom(nu / 2, rng) * 2;
-        out[i] = z / Math.sqrt(chi / nu);
+        const chi = _workerGammaRandom(params[0] / 2, rng) * 2;
+        out[i] = z / Math.sqrt(chi / params[0]);
       }
       break;
-    }
-    case 'exponential': {
+    case 'exponential':
       // params: [lambda]
-      const lambda = params[0];
       for (let i = 0; i < count; i++) {
         const u = rng();
-        out[i] = -Math.log(u < 1e-300 ? 1e-300 : u) / lambda;
+        out[i] = -Math.log(u < 1e-300 ? 1e-300 : u) / params[0];
       }
       break;
-    }
     default:
       throw new Error(`sampleChunk: unknown distribution "${distName}"`);
   }
