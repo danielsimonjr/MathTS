@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Processing — MathTS Reference</title>
+<style>
+:root {
+  --bg: #0d1117; --surface: #161b22; --border: #30363d;
+  --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff;
+  --green: #3fb950; --purple: #bc8cff; --orange: #d29922;
+  --pink: #f778ba; --red: #f85149; --code-bg: #1c2128;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); }
+code { background: var(--code-bg); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9rem; }
+.search-box { width: 100%; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--accent); }
+footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.func-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--accent); font-family: monospace; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); padding: 0.5rem 0.75rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; margin-top: 0.25rem; color: var(--green); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: monospace; }
+.accel { color: var(--orange); font-family: monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Image Processing</div>
+  <h1><span>Image Processing</span> (277)</h1>
+  
+</header>
+
+<input type="text" class="search-box" id="search" placeholder="Filter Image Processing..." oninput="filterFuncs()">
+<div class="func-card" id="applylut" data-name="applylut">
+  <div class="func-name">applylut</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">applylut(…)</div>
+  </div>
+</div>
+<div class="func-card" id="arrayComponents" data-name="arraycomponents">
+  <div class="func-name">arrayComponents</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">arrayComponents(…)</div>
+  </div>
+</div>
+<div class="func-card" id="barcodeRecognize" data-name="barcoderecognize">
+  <div class="func-name">barcodeRecognize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">barcodeRecognize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="binaryClosing" data-name="binaryclosing">
+  <div class="func-name">binaryClosing</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryClosing(…)</div>
+  </div>
+</div>
+<div class="func-card" id="binaryDilation" data-name="binarydilation">
+  <div class="func-name">binaryDilation</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryDilation(…)</div>
+  </div>
+</div>
+<div class="func-card" id="binaryErosion" data-name="binaryerosion">
+  <div class="func-name">binaryErosion</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryErosion(…)</div>
+  </div>
+</div>
+<div class="func-card" id="binaryFillHoles" data-name="binaryfillholes">
+  <div class="func-name">binaryFillHoles</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryFillHoles(…)</div>
+  </div>
+</div>
+<div class="func-card" id="binaryHitOrMiss" data-name="binaryhitormiss">
+  <div class="func-name">binaryHitOrMiss</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryHitOrMiss(…)</div>
+  </div>
+</div>
+<div class="func-card" id="binaryOpening" data-name="binaryopening">
+  <div class="func-name">binaryOpening</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryOpening(…)</div>
+  </div>
+</div>
+<div class="func-card" id="binaryPropagation" data-name="binarypropagation">
+  <div class="func-name">binaryPropagation</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryPropagation(…)</div>
+  </div>
+</div>
+<div class="func-card" id="blackTophat" data-name="blacktophat">
+  <div class="func-name">blackTophat</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">blackTophat(…)</div>
+  </div>
+</div>
+<div class="func-card" id="blend" data-name="blend">
+  <div class="func-name">blend</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">blend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="blur" data-name="blur">
+  <div class="func-name">blur</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">blur(…)</div>
+  </div>
+</div>
+<div class="func-card" id="borderDimensions" data-name="borderdimensions">
+  <div class="func-name">borderDimensions</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">borderDimensions(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bottomHatTransform" data-name="bottomhattransform">
+  <div class="func-name">bottomHatTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bottomHatTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="brightnessEqualize" data-name="brightnessequalize">
+  <div class="func-name">brightnessEqualize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">brightnessEqualize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwhitmiss" data-name="bwhitmiss">
+  <div class="func-name">bwhitmiss</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwhitmiss(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwlookup" data-name="bwlookup">
+  <div class="func-name">bwlookup</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwlookup(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwmorph" data-name="bwmorph">
+  <div class="func-name">bwmorph</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwmorph(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwmorph3" data-name="bwmorph3">
+  <div class="func-name">bwmorph3</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwmorph3(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwpack" data-name="bwpack">
+  <div class="func-name">bwpack</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwpack(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwperim" data-name="bwperim">
+  <div class="func-name">bwperim</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwperim(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwpropfilt3" data-name="bwpropfilt3">
+  <div class="func-name">bwpropfilt3</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwpropfilt3(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwskel" data-name="bwskel">
+  <div class="func-name">bwskel</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwskel(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwulterode" data-name="bwulterode">
+  <div class="func-name">bwulterode</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwulterode(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwunpack" data-name="bwunpack">
+  <div class="func-name">bwunpack</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwunpack(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bwvolumefilt" data-name="bwvolumefilt">
+  <div class="func-name">bwvolumefilt</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bwvolumefilt(…)</div>
+  </div>
+</div>
+<div class="func-card" id="canny" data-name="canny">
+  <div class="func-name">canny</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">canny(…)</div>
+  </div>
+</div>
+<div class="func-card" id="centsmooth" data-name="centsmooth">
+  <div class="func-name">centsmooth</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">centsmooth(…)</div>
+  </div>
+</div>
+<div class="func-card" id="chanVeseBinarize" data-name="chanvesebinarize">
+  <div class="func-name">chanVeseBinarize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chanVeseBinarize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="closing" data-name="closing">
+  <div class="func-name">closing</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">closing(…)</div>
+  </div>
+</div>
+<div class="func-card" id="cnvxhull" data-name="cnvxhull">
+  <div class="func-name">cnvxhull</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cnvxhull(…)</div>
+  </div>
+</div>
+<div class="func-card" id="colgrad" data-name="colgrad">
+  <div class="func-name">colgrad</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">colgrad(…)</div>
+  </div>
+</div>
+<div class="func-card" id="colorRules" data-name="colorrules">
+  <div class="func-name">colorRules</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">colorRules(…)</div>
+  </div>
+</div>
+<div class="func-card" id="commonestFilter" data-name="commonestfilter">
+  <div class="func-name">commonestFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">commonestFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="compgrad" data-name="compgrad">
+  <div class="func-name">compgrad</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">compgrad(…)</div>
+  </div>
+</div>
+<div class="func-card" id="concomp" data-name="concomp">
+  <div class="func-name">concomp</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">concomp(…)</div>
+  </div>
+</div>
+<div class="func-card" id="conndef" data-name="conndef">
+  <div class="func-name">conndef</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">conndef(…)</div>
+  </div>
+</div>
+<div class="func-card" id="convolve1d" data-name="convolve1d">
+  <div class="func-name">convolve1d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">convolve1d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="correlate1d" data-name="correlate1d">
+  <div class="func-name">correlate1d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">correlate1d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="curvatureFlowFilter" data-name="curvatureflowfilter">
+  <div class="func-name">curvatureFlowFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">curvatureFlowFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="darker" data-name="darker">
+  <div class="func-name">darker</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">darker(…)</div>
+  </div>
+</div>
+<div class="func-card" id="dct2" data-name="dct2">
+  <div class="func-name">dct2</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dct2(…)</div>
+  </div>
+</div>
+<div class="func-card" id="dctmtx" data-name="dctmtx">
+  <div class="func-name">dctmtx</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dctmtx(…)</div>
+  </div>
+</div>
+<div class="func-card" id="dilation" data-name="dilation">
+  <div class="func-name">dilation</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dilation(…)</div>
+  </div>
+</div>
+<div class="func-card" id="distanceTransformBf" data-name="distancetransformbf">
+  <div class="func-name">distanceTransformBf</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">distanceTransformBf(…)</div>
+  </div>
+</div>
+<div class="func-card" id="distanceTransformCdt" data-name="distancetransformcdt">
+  <div class="func-name">distanceTransformCdt</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">distanceTransformCdt(…)</div>
+  </div>
+</div>
+<div class="func-card" id="distanceTransformEdt" data-name="distancetransformedt">
+  <div class="func-name">distanceTransformEdt</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">distanceTransformEdt(…)</div>
+  </div>
+</div>
+<div class="func-card" id="distform" data-name="distform">
+  <div class="func-name">distform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">distform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="equalize" data-name="equalize">
+  <div class="func-name">equalize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">equalize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="erosion" data-name="erosion">
+  <div class="func-name">erosion</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">erosion(…)</div>
+  </div>
+</div>
+<div class="func-card" id="extractColorPlane" data-name="extractcolorplane">
+  <div class="func-name">extractColorPlane</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">extractColorPlane(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fan2para" data-name="fan2para">
+  <div class="func-name">fan2para</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fan2para(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fanbeam" data-name="fanbeam">
+  <div class="func-name">fanbeam</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fanbeam(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fillingTransform" data-name="fillingtransform">
+  <div class="func-name">fillingTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fillingTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="findObjects" data-name="findobjects">
+  <div class="func-name">findObjects</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">findObjects(…)</div>
+  </div>
+</div>
+<div class="func-card" id="findThreshold" data-name="findthreshold">
+  <div class="func-name">findThreshold</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">findThreshold(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fourierDCTFilter" data-name="fourierdctfilter">
+  <div class="func-name">fourierDCTFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierDCTFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fourierEllipsoid" data-name="fourierellipsoid">
+  <div class="func-name">fourierEllipsoid</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierEllipsoid(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fourierGaussian" data-name="fouriergaussian">
+  <div class="func-name">fourierGaussian</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierGaussian(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fourierShift" data-name="fouriershift">
+  <div class="func-name">fourierShift</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierShift(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fourierUniform" data-name="fourieruniform">
+  <div class="func-name">fourierUniform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fourierUniform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="freichen" data-name="freichen">
+  <div class="func-name">freichen</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">freichen(…)</div>
+  </div>
+</div>
+<div class="func-card" id="funcdeconv" data-name="funcdeconv">
+  <div class="func-name">funcdeconv</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">funcdeconv(…)</div>
+  </div>
+</div>
+<div class="func-card" id="funconv" data-name="funconv">
+  <div class="func-name">funconv</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">funconv(…)</div>
+  </div>
+</div>
+<div class="func-card" id="funmap" data-name="funmap">
+  <div class="func-name">funmap</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">funmap(…)</div>
+  </div>
+</div>
+<div class="func-card" id="gaborFilter" data-name="gaborfilter">
+  <div class="func-name">gaborFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gaborFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="gaussianGradientMagnitude" data-name="gaussiangradientmagnitude">
+  <div class="func-name">gaussianGradientMagnitude</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gaussianGradientMagnitude(…)</div>
+  </div>
+</div>
+<div class="func-card" id="gaussianLaplace" data-name="gaussianlaplace">
+  <div class="func-name">gaussianLaplace</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gaussianLaplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="generateBinaryStructure" data-name="generatebinarystructure">
+  <div class="func-name">generateBinaryStructure</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">generateBinaryStructure(…)</div>
+  </div>
+</div>
+<div class="func-card" id="genericFilter" data-name="genericfilter">
+  <div class="func-name">genericFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">genericFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="genericFilter1d" data-name="genericfilter1d">
+  <div class="func-name">genericFilter1d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">genericFilter1d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="genericGradientMagnitude" data-name="genericgradientmagnitude">
+  <div class="func-name">genericGradientMagnitude</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">genericGradientMagnitude(…)</div>
+  </div>
+</div>
+<div class="func-card" id="genericLaplace" data-name="genericlaplace">
+  <div class="func-name">genericLaplace</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">genericLaplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="geometricTransform" data-name="geometrictransform">
+  <div class="func-name">geometricTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">geometricTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getnoise" data-name="getnoise">
+  <div class="func-name">getnoise</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getnoise(…)</div>
+  </div>
+</div>
+<div class="func-card" id="gradientOrientationFilter" data-name="gradientorientationfilter">
+  <div class="func-name">gradientOrientationFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gradientOrientationFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="grayClose" data-name="grayclose">
+  <div class="func-name">grayClose</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayClose(…)</div>
+  </div>
+</div>
+<div class="func-card" id="grayDilate" data-name="graydilate">
+  <div class="func-name">grayDilate</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayDilate(…)</div>
+  </div>
+</div>
+<div class="func-card" id="grayErode" data-name="grayerode">
+  <div class="func-name">grayErode</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayErode(…)</div>
+  </div>
+</div>
+<div class="func-card" id="grayOpen" data-name="grayopen">
+  <div class="func-name">grayOpen</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayOpen(…)</div>
+  </div>
+</div>
+<div class="func-card" id="grayToRgb" data-name="graytorgb">
+  <div class="func-name">grayToRgb</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">grayToRgb(…)</div>
+  </div>
+</div>
+<div class="func-card" id="greyClosing" data-name="greyclosing">
+  <div class="func-name">greyClosing</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">greyClosing(…)</div>
+  </div>
+</div>
+<div class="func-card" id="greyDilation" data-name="greydilation">
+  <div class="func-name">greyDilation</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">greyDilation(…)</div>
+  </div>
+</div>
+<div class="func-card" id="greyErosion" data-name="greyerosion">
+  <div class="func-name">greyErosion</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">greyErosion(…)</div>
+  </div>
+</div>
+<div class="func-card" id="greyOpening" data-name="greyopening">
+  <div class="func-name">greyOpening</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">greyOpening(…)</div>
+  </div>
+</div>
+<div class="func-card" id="harmonicMeanFilter" data-name="harmonicmeanfilter">
+  <div class="func-name">harmonicMeanFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">harmonicMeanFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="hist2d" data-name="hist2d">
+  <div class="func-name">hist2d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hist2d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="histogramTransform" data-name="histogramtransform">
+  <div class="func-name">histogramTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">histogramTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="hitMissTransform" data-name="hitmisstransform">
+  <div class="func-name">hitMissTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hitMissTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="hlsToRgb" data-name="hlstorgb">
+  <div class="func-name">hlsToRgb</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hlsToRgb(…)</div>
+  </div>
+</div>
+<div class="func-card" id="horzflip" data-name="horzflip">
+  <div class="func-name">horzflip</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">horzflip(…)</div>
+  </div>
+</div>
+<div class="func-card" id="hough" data-name="hough">
+  <div class="func-name">hough</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hough(…)</div>
+  </div>
+</div>
+<div class="func-card" id="houghlines" data-name="houghlines">
+  <div class="func-name">houghlines</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">houghlines(…)</div>
+  </div>
+</div>
+<div class="func-card" id="houghpeaks" data-name="houghpeaks">
+  <div class="func-name">houghpeaks</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">houghpeaks(…)</div>
+  </div>
+</div>
+<div class="func-card" id="hsvToRgb" data-name="hsvtorgb">
+  <div class="func-name">hsvToRgb</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hsvToRgb(…)</div>
+  </div>
+</div>
+<div class="func-card" id="idct2" data-name="idct2">
+  <div class="func-name">idct2</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">idct2(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ifanbeam" data-name="ifanbeam">
+  <div class="func-name">ifanbeam</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ifanbeam(…)</div>
+  </div>
+</div>
+<div class="func-card" id="image" data-name="image">
+  <div class="func-name">image</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">image(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageAdd" data-name="imageadd">
+  <div class="func-name">imageAdd</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageAdd(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageAlign" data-name="imagealign">
+  <div class="func-name">imageAlign</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageAlign(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageApply" data-name="imageapply">
+  <div class="func-name">imageApply</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageApply(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageApplyIndexed" data-name="imageapplyindexed">
+  <div class="func-name">imageApplyIndexed</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageApplyIndexed(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageAssemble" data-name="imageassemble">
+  <div class="func-name">imageAssemble</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageAssemble(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageBinarize" data-name="imagebinarize">
+  <div class="func-name">imageBinarize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageBinarize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageClip" data-name="imageclip">
+  <div class="func-name">imageClip</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageClip(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageClose" data-name="imageclose">
+  <div class="func-name">imageClose</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageClose(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageCompose" data-name="imagecompose">
+  <div class="func-name">imageCompose</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageCompose(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageCorners" data-name="imagecorners">
+  <div class="func-name">imageCorners</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageCorners(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageCorrespondingPoints" data-name="imagecorrespondingpoints">
+  <div class="func-name">imageCorrespondingPoints</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageCorrespondingPoints(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageCrop" data-name="imagecrop">
+  <div class="func-name">imageCrop</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageCrop(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageDeconvolve" data-name="imagedeconvolve">
+  <div class="func-name">imageDeconvolve</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageDeconvolve(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageDilate" data-name="imagedilate">
+  <div class="func-name">imageDilate</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageDilate(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageDisplacements" data-name="imagedisplacements">
+  <div class="func-name">imageDisplacements</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageDisplacements(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageDistance" data-name="imagedistance">
+  <div class="func-name">imageDistance</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageDistance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageEffect" data-name="imageeffect">
+  <div class="func-name">imageEffect</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageEffect(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageErode" data-name="imageerode">
+  <div class="func-name">imageErode</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageErode(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageFeatureTrack" data-name="imagefeaturetrack">
+  <div class="func-name">imageFeatureTrack</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageFeatureTrack(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageFilter" data-name="imagefilter">
+  <div class="func-name">imageFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageForestingComponents" data-name="imageforestingcomponents">
+  <div class="func-name">imageForestingComponents</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageForestingComponents(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageForwardTransformation" data-name="imageforwardtransformation">
+  <div class="func-name">imageForwardTransformation</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageForwardTransformation(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageKeypoints" data-name="imagekeypoints">
+  <div class="func-name">imageKeypoints</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageKeypoints(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageLines" data-name="imagelines">
+  <div class="func-name">imageLines</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageLines(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageMeasurements" data-name="imagemeasurements">
+  <div class="func-name">imageMeasurements</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageMeasurements(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageMesh" data-name="imagemesh">
+  <div class="func-name">imageMesh</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageMesh(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageMultiply" data-name="imagemultiply">
+  <div class="func-name">imageMultiply</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageMultiply(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageOpen" data-name="imageopen">
+  <div class="func-name">imageOpen</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageOpen(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imagePad" data-name="imagepad">
+  <div class="func-name">imagePad</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imagePad(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imagePartition" data-name="imagepartition">
+  <div class="func-name">imagePartition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imagePartition(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imagePerspectiveTransformation" data-name="imageperspectivetransformation">
+  <div class="func-name">imagePerspectiveTransformation</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imagePerspectiveTransformation(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageReflect" data-name="imagereflect">
+  <div class="func-name">imageReflect</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageReflect(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageResize" data-name="imageresize">
+  <div class="func-name">imageResize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageResize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageScale" data-name="imagescale">
+  <div class="func-name">imageScale</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageScan" data-name="imagescan">
+  <div class="func-name">imageScan</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageScan(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageSegmentationComponents" data-name="imagesegmentationcomponents">
+  <div class="func-name">imageSegmentationComponents</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageSegmentationComponents(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageSegmentationFilter" data-name="imagesegmentationfilter">
+  <div class="func-name">imageSegmentationFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageSegmentationFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageSkeleton" data-name="imageskeleton">
+  <div class="func-name">imageSkeleton</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageSkeleton(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageStitch" data-name="imagestitch">
+  <div class="func-name">imageStitch</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageStitch(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageSubtract" data-name="imagesubtract">
+  <div class="func-name">imageSubtract</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageSubtract(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageTake" data-name="imagetake">
+  <div class="func-name">imageTake</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageTake(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageThin" data-name="imagethin">
+  <div class="func-name">imageThin</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageThin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageThreshold" data-name="imagethreshold">
+  <div class="func-name">imageThreshold</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageThreshold(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageTransformation" data-name="imagetransformation">
+  <div class="func-name">imageTransformation</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageTransformation(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageTranslate" data-name="imagetranslate">
+  <div class="func-name">imageTranslate</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageTranslate(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageTrim" data-name="imagetrim">
+  <div class="func-name">imageTrim</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageTrim(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageType" data-name="imagetype">
+  <div class="func-name">imageType</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageType(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageValue" data-name="imagevalue">
+  <div class="func-name">imageValue</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageValue(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imageValuePositions" data-name="imagevaluepositions">
+  <div class="func-name">imageValuePositions</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imageValuePositions(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imbothat" data-name="imbothat">
+  <div class="func-name">imbothat</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imbothat(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imclearborder" data-name="imclearborder">
+  <div class="func-name">imclearborder</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imclearborder(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imclose" data-name="imclose">
+  <div class="func-name">imclose</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imclose(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imcrop" data-name="imcrop">
+  <div class="func-name">imcrop</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imcrop(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imcrop3" data-name="imcrop3">
+  <div class="func-name">imcrop3</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imcrop3(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imdilate" data-name="imdilate">
+  <div class="func-name">imdilate</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imdilate(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imerode" data-name="imerode">
+  <div class="func-name">imerode</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imerode(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imextendedmax" data-name="imextendedmax">
+  <div class="func-name">imextendedmax</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imextendedmax(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imextendedmin" data-name="imextendedmin">
+  <div class="func-name">imextendedmin</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imextendedmin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imfill" data-name="imfill">
+  <div class="func-name">imfill</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imfill(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imhist" data-name="imhist">
+  <div class="func-name">imhist</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhist(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imhist2" data-name="imhist2">
+  <div class="func-name">imhist2</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhist2(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imhmax" data-name="imhmax">
+  <div class="func-name">imhmax</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhmax(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imhmin" data-name="imhmin">
+  <div class="func-name">imhmin</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imhmin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imimposemin" data-name="imimposemin">
+  <div class="func-name">imimposemin</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imimposemin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imkeepborder" data-name="imkeepborder">
+  <div class="func-name">imkeepborder</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imkeepborder(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imopen" data-name="imopen">
+  <div class="func-name">imopen</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imopen(…)</div>
+  </div>
+</div>
+<div class="func-card" id="impyramid" data-name="impyramid">
+  <div class="func-name">impyramid</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">impyramid(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imreconstruct" data-name="imreconstruct">
+  <div class="func-name">imreconstruct</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imreconstruct(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imregionalmax" data-name="imregionalmax">
+  <div class="func-name">imregionalmax</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imregionalmax(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imregionalmin" data-name="imregionalmin">
+  <div class="func-name">imregionalmin</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imregionalmin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imresize" data-name="imresize">
+  <div class="func-name">imresize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imresize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imresize3" data-name="imresize3">
+  <div class="func-name">imresize3</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imresize3(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imrotate" data-name="imrotate">
+  <div class="func-name">imrotate</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imrotate(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imrotate3" data-name="imrotate3">
+  <div class="func-name">imrotate3</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imrotate3(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imtophat" data-name="imtophat">
+  <div class="func-name">imtophat</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imtophat(…)</div>
+  </div>
+</div>
+<div class="func-card" id="imtranslate" data-name="imtranslate">
+  <div class="func-name">imtranslate</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">imtranslate(…)</div>
+  </div>
+</div>
+<div class="func-card" id="inpaint" data-name="inpaint">
+  <div class="func-name">inpaint</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">inpaint(…)</div>
+  </div>
+</div>
+<div class="func-card" id="inverseDistanceTransform" data-name="inversedistancetransform">
+  <div class="func-name">inverseDistanceTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">inverseDistanceTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="invertimage" data-name="invertimage">
+  <div class="func-name">invertimage</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">invertimage(…)</div>
+  </div>
+</div>
+<div class="func-card" id="iradon" data-name="iradon">
+  <div class="func-name">iradon</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">iradon(…)</div>
+  </div>
+</div>
+<div class="func-card" id="iterateStructure" data-name="iteratestructure">
+  <div class="func-name">iterateStructure</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">iterateStructure(…)</div>
+  </div>
+</div>
+<div class="func-card" id="iwave2d" data-name="iwave2d">
+  <div class="func-name">iwave2d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">iwave2d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="kirsch" data-name="kirsch">
+  <div class="func-name">kirsch</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">kirsch(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledComprehension" data-name="labeledcomprehension">
+  <div class="func-name">labeledComprehension</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledComprehension(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledExtrema" data-name="labeledextrema">
+  <div class="func-name">labeledExtrema</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledExtrema(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledHistogram" data-name="labeledhistogram">
+  <div class="func-name">labeledHistogram</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledHistogram(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMaximum" data-name="labeledmaximum">
+  <div class="func-name">labeledMaximum</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMaximum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMaximumPosition" data-name="labeledmaximumposition">
+  <div class="func-name">labeledMaximumPosition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMaximumPosition(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMean" data-name="labeledmean">
+  <div class="func-name">labeledMean</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMean(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMedian" data-name="labeledmedian">
+  <div class="func-name">labeledMedian</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMedian(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMinimum" data-name="labeledminimum">
+  <div class="func-name">labeledMinimum</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMinimum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledMinimumPosition" data-name="labeledminimumposition">
+  <div class="func-name">labeledMinimumPosition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledMinimumPosition(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledStandardDeviation" data-name="labeledstandarddeviation">
+  <div class="func-name">labeledStandardDeviation</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledStandardDeviation(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledSum" data-name="labeledsum">
+  <div class="func-name">labeledSum</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledSum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="labeledVariance" data-name="labeledvariance">
+  <div class="func-name">labeledVariance</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">labeledVariance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="laplacianGaussianFilter" data-name="laplaciangaussianfilter">
+  <div class="func-name">laplacianGaussianFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">laplacianGaussianFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="levelmap" data-name="levelmap">
+  <div class="func-name">levelmap</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">levelmap(…)</div>
+  </div>
+</div>
+<div class="func-card" id="lighter" data-name="lighter">
+  <div class="func-name">lighter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lighter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="localAdaptiveBinarize" data-name="localadaptivebinarize">
+  <div class="func-name">localAdaptiveBinarize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">localAdaptiveBinarize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="makelut" data-name="makelut">
+  <div class="func-name">makelut</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">makelut(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mapCoordinates" data-name="mapcoordinates">
+  <div class="func-name">mapCoordinates</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mapCoordinates(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mask" data-name="mask">
+  <div class="func-name">mask</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mask(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matconv" data-name="matconv">
+  <div class="func-name">matconv</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matconv(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matdeconv" data-name="matdeconv">
+  <div class="func-name">matdeconv</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matdeconv(…)</div>
+  </div>
+</div>
+<div class="func-card" id="maximumFilter1d" data-name="maximumfilter1d">
+  <div class="func-name">maximumFilter1d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">maximumFilter1d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="minimumFilter1d" data-name="minimumfilter1d">
+  <div class="func-name">minimumFilter1d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">minimumFilter1d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="momentInvariant" data-name="momentinvariant">
+  <div class="func-name">momentInvariant</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">momentInvariant(…)</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalBinarize" data-name="morphologicalbinarize">
+  <div class="func-name">morphologicalBinarize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalBinarize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalBranchPoints" data-name="morphologicalbranchpoints">
+  <div class="func-name">morphologicalBranchPoints</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalBranchPoints(…)</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalComponents" data-name="morphologicalcomponents">
+  <div class="func-name">morphologicalComponents</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalComponents(…)</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalEulerNumber" data-name="morphologicaleulernumber">
+  <div class="func-name">morphologicalEulerNumber</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalEulerNumber(…)</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalGradient" data-name="morphologicalgradient">
+  <div class="func-name">morphologicalGradient</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalGradient(…)</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalLaplace" data-name="morphologicallaplace">
+  <div class="func-name">morphologicalLaplace</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalLaplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalPerimeter" data-name="morphologicalperimeter">
+  <div class="func-name">morphologicalPerimeter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalPerimeter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="morphologicalTransform" data-name="morphologicaltransform">
+  <div class="func-name">morphologicalTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">morphologicalTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ndAffineTransform" data-name="ndaffinetransform">
+  <div class="func-name">ndAffineTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndAffineTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ndLabel" data-name="ndlabel">
+  <div class="func-name">ndLabel</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndLabel(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ndLaplace" data-name="ndlaplace">
+  <div class="func-name">ndLaplace</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndLaplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ndRotate" data-name="ndrotate">
+  <div class="func-name">ndRotate</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndRotate(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ndShift" data-name="ndshift">
+  <div class="func-name">ndShift</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndShift(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ndZoom" data-name="ndzoom">
+  <div class="func-name">ndZoom</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ndZoom(…)</div>
+  </div>
+</div>
+<div class="func-card" id="nonlocalMeansFilter" data-name="nonlocalmeansfilter">
+  <div class="func-name">nonlocalMeansFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nonlocalMeansFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="offsetstrel" data-name="offsetstrel">
+  <div class="func-name">offsetstrel</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">offsetstrel(…)</div>
+  </div>
+</div>
+<div class="func-card" id="opening" data-name="opening">
+  <div class="func-name">opening</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">opening(…)</div>
+  </div>
+</div>
+<div class="func-card" id="para2fan" data-name="para2fan">
+  <div class="func-name">para2fan</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">para2fan(…)</div>
+  </div>
+</div>
+<div class="func-card" id="percentileFilter" data-name="percentilefilter">
+  <div class="func-name">percentileFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">percentileFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="peronaMalikFilter" data-name="peronamalikfilter">
+  <div class="func-name">peronaMalikFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">peronaMalikFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pixelValue" data-name="pixelvalue">
+  <div class="func-name">pixelValue</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pixelValue(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pixelValuePositions" data-name="pixelvaluepositions">
+  <div class="func-name">pixelValuePositions</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pixelValuePositions(…)</div>
+  </div>
+</div>
+<div class="func-card" id="prewitt" data-name="prewitt">
+  <div class="func-name">prewitt</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">prewitt(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pruning" data-name="pruning">
+  <div class="func-name">pruning</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pruning(…)</div>
+  </div>
+</div>
+<div class="func-card" id="putregion" data-name="putregion">
+  <div class="func-name">putregion</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">putregion(…)</div>
+  </div>
+</div>
+<div class="func-card" id="quantfilt" data-name="quantfilt">
+  <div class="func-name">quantfilt</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quantfilt(…)</div>
+  </div>
+</div>
+<div class="func-card" id="radon" data-name="radon">
+  <div class="func-name">radon</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">radon(…)</div>
+  </div>
+</div>
+<div class="func-card" id="randomImage" data-name="randomimage">
+  <div class="func-name">randomImage</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">randomImage(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rangeFilter" data-name="rangefilter">
+  <div class="func-name">rangeFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rangeFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rankFilter" data-name="rankfilter">
+  <div class="func-name">rankFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rankFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="regGrow" data-name="reggrow">
+  <div class="func-name">regGrow</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">regGrow(…)</div>
+  </div>
+</div>
+<div class="func-card" id="regionBinarize" data-name="regionbinarize">
+  <div class="func-name">regionBinarize</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">regionBinarize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="removeAlphaChannel" data-name="removealphachannel">
+  <div class="func-name">removeAlphaChannel</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">removeAlphaChannel(…)</div>
+  </div>
+</div>
+<div class="func-card" id="removeBackground" data-name="removebackground">
+  <div class="func-name">removeBackground</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">removeBackground(…)</div>
+  </div>
+</div>
+<div class="func-card" id="replaceGray" data-name="replacegray">
+  <div class="func-name">replaceGray</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">replaceGray(…)</div>
+  </div>
+</div>
+<div class="func-card" id="replaceImageValue" data-name="replaceimagevalue">
+  <div class="func-name">replaceImageValue</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">replaceImageValue(…)</div>
+  </div>
+</div>
+<div class="func-card" id="replacePixelValue" data-name="replacepixelvalue">
+  <div class="func-name">replacePixelValue</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">replacePixelValue(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToGray" data-name="rgbtogray">
+  <div class="func-name">rgbToGray</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToGray(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToHls" data-name="rgbtohls">
+  <div class="func-name">rgbToHls</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToHls(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToHsv" data-name="rgbtohsv">
+  <div class="func-name">rgbToHsv</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToHsv(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToYcbcr" data-name="rgbtoycbcr">
+  <div class="func-name">rgbToYcbcr</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToYcbcr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rgbToYiq" data-name="rgbtoyiq">
+  <div class="func-name">rgbToYiq</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rgbToYiq(…)</div>
+  </div>
+</div>
+<div class="func-card" id="roberts" data-name="roberts">
+  <div class="func-name">roberts</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">roberts(…)</div>
+  </div>
+</div>
+<div class="func-card" id="robinson3" data-name="robinson3">
+  <div class="func-name">robinson3</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">robinson3(…)</div>
+  </div>
+</div>
+<div class="func-card" id="robinson5" data-name="robinson5">
+  <div class="func-name">robinson5</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">robinson5(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rowgrad" data-name="rowgrad">
+  <div class="func-name">rowgrad</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rowgrad(…)</div>
+  </div>
+</div>
+<div class="func-card" id="selectComponents" data-name="selectcomponents">
+  <div class="func-name">selectComponents</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">selectComponents(…)</div>
+  </div>
+</div>
+<div class="func-card" id="setAlphaChannel" data-name="setalphachannel">
+  <div class="func-name">setAlphaChannel</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">setAlphaChannel(…)</div>
+  </div>
+</div>
+<div class="func-card" id="shapeFeatures" data-name="shapefeatures">
+  <div class="func-name">shapeFeatures</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">shapeFeatures(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sharpen" data-name="sharpen">
+  <div class="func-name">sharpen</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sharpen(…)</div>
+  </div>
+</div>
+<div class="func-card" id="skeletonTransform" data-name="skeletontransform">
+  <div class="func-name">skeletonTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">skeletonTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="splineFilter" data-name="splinefilter">
+  <div class="func-name">splineFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">splineFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="splineFilter1d" data-name="splinefilter1d">
+  <div class="func-name">splineFilter1d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">splineFilter1d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="standardDeviationFilter" data-name="standarddeviationfilter">
+  <div class="func-name">standardDeviationFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">standardDeviationFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="strel" data-name="strel">
+  <div class="func-name">strel</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">strel(…)</div>
+  </div>
+</div>
+<div class="func-card" id="subcolor" data-name="subcolor">
+  <div class="func-name">subcolor</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">subcolor(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sumLabels" data-name="sumlabels">
+  <div class="func-name">sumLabels</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sumLabels(…)</div>
+  </div>
+</div>
+<div class="func-card" id="thinning" data-name="thinning">
+  <div class="func-name">thinning</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">thinning(…)</div>
+  </div>
+</div>
+<div class="func-card" id="thumbnail" data-name="thumbnail">
+  <div class="func-name">thumbnail</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">thumbnail(…)</div>
+  </div>
+</div>
+<div class="func-card" id="topHatTransform" data-name="tophattransform">
+  <div class="func-name">topHatTransform</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">topHatTransform(…)</div>
+  </div>
+</div>
+<div class="func-card" id="uniformFilter1d" data-name="uniformfilter1d">
+  <div class="func-name">uniformFilter1d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">uniformFilter1d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="valueIndices" data-name="valueindices">
+  <div class="func-name">valueIndices</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">valueIndices(…)</div>
+  </div>
+</div>
+<div class="func-card" id="vectorizedFilter" data-name="vectorizedfilter">
+  <div class="func-name">vectorizedFilter</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vectorizedFilter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="vertflip" data-name="vertflip">
+  <div class="func-name">vertflip</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vertflip(…)</div>
+  </div>
+</div>
+<div class="func-card" id="watershedIft" data-name="watershedift">
+  <div class="func-name">watershedIft</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">watershedIft(…)</div>
+  </div>
+</div>
+<div class="func-card" id="wave2d" data-name="wave2d">
+  <div class="func-name">wave2d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wave2d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="wavescale" data-name="wavescale">
+  <div class="func-name">wavescale</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wavescale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="whiteTophat" data-name="whitetophat">
+  <div class="func-name">whiteTophat</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">whiteTophat(…)</div>
+  </div>
+</div>
+<div class="func-card" id="wiener2d" data-name="wiener2d">
+  <div class="func-name">wiener2d</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wiener2d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ycbcrToRgb" data-name="ycbcrtorgb">
+  <div class="func-name">ycbcrToRgb</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ycbcrToRgb(…)</div>
+  </div>
+</div>
+<div class="func-card" id="yiqToRgb" data-name="yiqtorgb">
+  <div class="func-name">yiqToRgb</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">yiqToRgb(…)</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-23 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

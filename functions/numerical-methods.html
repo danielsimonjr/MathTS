@@ -44,17 +44,41 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Numerical Methods</div>
-  <h1><span>Numerical Methods</span> (50)</h1>
+  <h1><span>Numerical Methods</span> (166)</h1>
   <p class="cat-desc">Root-finding, optimization, linear systems, and differential equations.</p>
 </header>
 
 <input type="text" class="search-box" id="search" placeholder="Filter Numerical Methods..." oninput="filterFuncs()">
+<div class="func-card" id="addGeometryVertex" data-name="addgeometryvertex">
+  <div class="func-name">addGeometryVertex</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">addGeometryVertex(…)</div>
+  </div>
+</div>
+<div class="func-card" id="basinhopping" data-name="basinhopping">
+  <div class="func-name">basinhopping</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">basinhopping(…)</div>
+  </div>
+</div>
 <div class="func-card" id="bfgs" data-name="bfgs">
   <div class="func-name">bfgs</div>
   <div class="func-desc">BFGS quasi-Newton minimization (inverse-Hessian update + Armijo line search; analytic <code>grad</code> optional, else central differences; optional box <code>bounds</code> via projection); returns <code>{ x, fval, iterations, converged }</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">bfgs(f, x0[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="brute" data-name="brute">
+  <div class="func-name">brute</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">brute(…)</div>
   </div>
 </div>
 <div class="func-card" id="cond" data-name="cond">
@@ -65,12 +89,68 @@ h1 span { color: var(--accent); }
     <div class="example">cond(A)</div>
   </div>
 </div>
+<div class="func-card" id="coneprog" data-name="coneprog">
+  <div class="func-name">coneprog</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">coneprog(…)</div>
+  </div>
+</div>
+<div class="func-card" id="conicOptimization" data-name="conicoptimization">
+  <div class="func-name">conicOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">conicOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ConicOptimization" data-name="conicoptimization">
+  <div class="func-name">ConicOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ConicOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="convexOptimization" data-name="convexoptimization">
+  <div class="func-name">convexOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">convexOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ConvexOptimization" data-name="convexoptimization">
+  <div class="func-name">ConvexOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ConvexOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createOptimProblem" data-name="createoptimproblem">
+  <div class="func-name">createOptimProblem</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createOptimProblem(…)</div>
+  </div>
+</div>
 <div class="func-card" id="derivativeAt" data-name="derivativeat">
   <div class="func-name">derivativeAt</div>
   <div class="func-desc">Exact scalar derivative of <code>f: ℝ → ℝ</code> at <code>x</code> via forward-mode autodiff (the <code>Dual</code> type; no finite differences); <code>f</code> must be written with the typed arithmetic functions (<code>multiply</code>, <code>sin</code>, …), because a native operator such as <code>x * x</code> throws a <code>TypeError</code> (&quot;derivativeAt: the function must return a Dual; use the typed arithmetic functions&quot;)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">derivativeAt(f, x)</div>
+  </div>
+</div>
+<div class="func-card" id="derivativeNumeric" data-name="derivativenumeric">
+  <div class="func-name">derivativeNumeric</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">derivativeNumeric(…)</div>
   </div>
 </div>
 <div class="func-card" id="differentialEvolution" data-name="differentialevolution">
@@ -81,12 +161,76 @@ h1 span { color: var(--accent); }
     <div class="example">differentialEvolution(f, bounds[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="direct" data-name="direct">
+  <div class="func-name">direct</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">direct(…)</div>
+  </div>
+</div>
+<div class="func-card" id="dualAnnealing" data-name="dualannealing">
+  <div class="func-name">dualAnnealing</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dualAnnealing(…)</div>
+  </div>
+</div>
+<div class="func-card" id="eqnproblem" data-name="eqnproblem">
+  <div class="func-name">eqnproblem</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eqnproblem(…)</div>
+  </div>
+</div>
+<div class="func-card" id="evaluateOptimExpr" data-name="evaluateoptimexpr">
+  <div class="func-name">evaluateOptimExpr</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">evaluateOptimExpr(…)</div>
+  </div>
+</div>
 <div class="func-card" id="eventDetection" data-name="eventdetection">
   <div class="func-name">eventDetection</div>
   <div class="func-desc">ODE event detection</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">eventDetection(...)</div>
+  </div>
+</div>
+<div class="func-card" id="fcn2optimexpr" data-name="fcn2optimexpr">
+  <div class="func-name">fcn2optimexpr</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fcn2optimexpr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fgoalattain" data-name="fgoalattain">
+  <div class="func-name">fgoalattain</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fgoalattain(…)</div>
+  </div>
+</div>
+<div class="func-card" id="findiis" data-name="findiis">
+  <div class="func-name">findiis</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">findiis(…)</div>
+  </div>
+</div>
+<div class="func-card" id="findindex" data-name="findindex">
+  <div class="func-name">findindex</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">findindex(…)</div>
   </div>
 </div>
 <div class="func-card" id="findRoot" data-name="findroot">
@@ -113,6 +257,14 @@ h1 span { color: var(--accent); }
     <div class="example">fixedPoint(g, x0[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="fminimax" data-name="fminimax">
+  <div class="func-name">fminimax</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fminimax(…)</div>
+  </div>
+</div>
 <div class="func-card" id="fsolve" data-name="fsolve">
   <div class="func-name">fsolve</div>
   <div class="func-desc">Nonlinear system solver <code>F(x) = 0</code> for <code>F: ℝⁿ → ℝⁿ</code> (damped Newton)</div>
@@ -121,12 +273,100 @@ h1 span { color: var(--accent); }
     <div class="example">fsolve(F, x0[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="ga" data-name="ga">
+  <div class="func-name">ga</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ga(…)</div>
+  </div>
+</div>
+<div class="func-card" id="gamultiobj" data-name="gamultiobj">
+  <div class="func-name">gamultiobj</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gamultiobj(…)</div>
+  </div>
+</div>
 <div class="func-card" id="gaussLegendre4" data-name="gausslegendre4">
   <div class="func-name">gaussLegendre4</div>
   <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">gaussLegendre4(…)</div>
+  </div>
+</div>
+<div class="func-card" id="geometricOptimization" data-name="geometricoptimization">
+  <div class="func-name">geometricOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">geometricOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="GeometricOptimization" data-name="geometricoptimization">
+  <div class="func-name">GeometricOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">GeometricOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="geometryRotate" data-name="geometryrotate">
+  <div class="func-name">geometryRotate</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">geometryRotate(…)</div>
+  </div>
+</div>
+<div class="func-card" id="geometryScale" data-name="geometryscale">
+  <div class="func-name">geometryScale</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">geometryScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="geometrySubtract" data-name="geometrysubtract">
+  <div class="func-name">geometrySubtract</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">geometrySubtract(…)</div>
+  </div>
+</div>
+<div class="func-card" id="geometryTranslate" data-name="geometrytranslate">
+  <div class="func-name">geometryTranslate</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">geometryTranslate(…)</div>
+  </div>
+</div>
+<div class="func-card" id="geometryUnion" data-name="geometryunion">
+  <div class="func-name">geometryUnion</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">geometryUnion(…)</div>
+  </div>
+</div>
+<div class="func-card" id="geometryVolume" data-name="geometryvolume">
+  <div class="func-name">geometryVolume</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">geometryVolume(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getSolveBlockTolerances" data-name="getsolveblocktolerances">
+  <div class="func-name">getSolveBlockTolerances</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getSolveBlockTolerances(…)</div>
   </div>
 </div>
 <div class="func-card" id="GL4ConvergenceError" data-name="gl4convergenceerror">
@@ -143,6 +383,14 @@ h1 span { color: var(--accent); }
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">globalMinimize(f, bounds[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="GlobalOptimSolution" data-name="globaloptimsolution">
+  <div class="func-name">GlobalOptimSolution</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">GlobalOptimSolution(…)</div>
   </div>
 </div>
 <div class="func-card" id="gradient" data-name="gradient">
@@ -185,12 +433,68 @@ h1 span { color: var(--accent); }
     <div class="example">hessian(f, x[, h])</div>
   </div>
 </div>
+<div class="func-card" id="infeasibility" data-name="infeasibility">
+  <div class="func-name">infeasibility</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">infeasibility(…)</div>
+  </div>
+</div>
+<div class="func-card" id="integerConstraint" data-name="integerconstraint">
+  <div class="func-name">integerConstraint</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">integerConstraint(…)</div>
+  </div>
+</div>
+<div class="func-card" id="IntegerConstraint" data-name="integerconstraint">
+  <div class="func-name">IntegerConstraint</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">IntegerConstraint(…)</div>
+  </div>
+</div>
 <div class="func-card" id="interval" data-name="interval">
   <div class="func-name">interval</div>
   <div class="func-desc">Construct an <code>Interval</code> <code>[lo, hi]</code>; throws if <code>lo &gt; hi</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">interval(lo, hi)</div>
+  </div>
+</div>
+<div class="func-card" id="intlinprog" data-name="intlinprog">
+  <div class="func-name">intlinprog</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">intlinprog(…)</div>
+  </div>
+</div>
+<div class="func-card" id="issatisfied" data-name="issatisfied">
+  <div class="func-name">issatisfied</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">issatisfied(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isVectorAround" data-name="isvectoraround">
+  <div class="func-name">isVectorAround</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isVectorAround(…)</div>
+  </div>
+</div>
+<div class="func-card" id="LaplacianPDETerm" data-name="laplacianpdeterm">
+  <div class="func-name">LaplacianPDETerm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LaplacianPDETerm(…)</div>
   </div>
 </div>
 <div class="func-card" id="leastSquares" data-name="leastsquares">
@@ -207,6 +511,22 @@ h1 span { color: var(--accent); }
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">levenbergMarquardt(residual, x0[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="linearFractionalOptimization" data-name="linearfractionaloptimization">
+  <div class="func-name">linearFractionalOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">linearFractionalOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="LinearFractionalOptimization" data-name="linearfractionaloptimization">
+  <div class="func-name">LinearFractionalOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LinearFractionalOptimization(…)</div>
   </div>
 </div>
 <div class="func-card" id="linprog" data-name="linprog">
@@ -226,6 +546,22 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">linsolve(A, b)</div>
   </div>
 </div>
+<div class="func-card" id="listStartPoints" data-name="liststartpoints">
+  <div class="func-name">listStartPoints</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">listStartPoints(…)</div>
+  </div>
+</div>
+<div class="func-card" id="loadings" data-name="loadings">
+  <div class="func-name">loadings</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">loadings(…)</div>
+  </div>
+</div>
 <div class="func-card" id="lsqBounded" data-name="lsqbounded">
   <div class="func-name">lsqBounded</div>
   <div class="func-desc">Box-constrained least squares (projected-gradient); returns <code>{ x, residual }</code></div>
@@ -234,12 +570,76 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">lsqBounded(A, b, lower, upper[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="MagneticPDEComponent" data-name="magneticpdecomponent">
+  <div class="func-name">MagneticPDEComponent</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MagneticPDEComponent(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MagnetostaticPDEComponent" data-name="magnetostaticpdecomponent">
+  <div class="func-name">MagnetostaticPDEComponent</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MagnetostaticPDEComponent(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MassImpermeableBoundaryValue" data-name="massimpermeableboundaryvalue">
+  <div class="func-name">MassImpermeableBoundaryValue</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MassImpermeableBoundaryValue(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MassTransportPDEComponent" data-name="masstransportpdecomponent">
+  <div class="func-name">MassTransportPDEComponent</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MassTransportPDEComponent(…)</div>
+  </div>
+</div>
 <div class="func-card" id="maximize" data-name="maximize">
   <div class="func-name">maximize</div>
   <div class="func-desc">Local maximization</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">maximize(f, x0[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="mergeCells" data-name="mergecells">
+  <div class="func-name">mergeCells</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mergeCells(…)</div>
+  </div>
+</div>
+<div class="func-card" id="meshQuality" data-name="meshquality">
+  <div class="func-name">meshQuality</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">meshQuality(…)</div>
+  </div>
+</div>
+<div class="func-card" id="meshToPet" data-name="meshtopet">
+  <div class="func-name">meshToPet</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">meshToPet(…)</div>
+  </div>
+</div>
+<div class="func-card" id="milp" data-name="milp">
+  <div class="func-name">milp</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">milp(…)</div>
   </div>
 </div>
 <div class="func-card" id="minimize" data-name="minimize">
@@ -266,6 +666,62 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">minimizeScalar(f[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="multicuboid" data-name="multicuboid">
+  <div class="func-name">multicuboid</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">multicuboid(…)</div>
+  </div>
+</div>
+<div class="func-card" id="multicylinder" data-name="multicylinder">
+  <div class="func-name">multicylinder</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">multicylinder(…)</div>
+  </div>
+</div>
+<div class="func-card" id="multisphere" data-name="multisphere">
+  <div class="func-name">multisphere</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">multisphere(…)</div>
+  </div>
+</div>
+<div class="func-card" id="NArgMax" data-name="nargmax">
+  <div class="func-name">NArgMax</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NArgMax(…)</div>
+  </div>
+</div>
+<div class="func-card" id="NDSolve" data-name="ndsolve">
+  <div class="func-name">NDSolve</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NDSolve(…)</div>
+  </div>
+</div>
+<div class="func-card" id="nearestEdge" data-name="nearestedge">
+  <div class="func-name">nearestEdge</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nearestEdge(…)</div>
+  </div>
+</div>
+<div class="func-card" id="nearestFace" data-name="nearestface">
+  <div class="func-name">nearestFace</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nearestFace(…)</div>
+  </div>
+</div>
 <div class="func-card" id="nelderMead" data-name="neldermead">
   <div class="func-name">nelderMead</div>
   <div class="func-desc">Derivative-free downhill-simplex minimization; <code>NelderMeadOptions.stepRule</code> / <code>tolRule</code> default <code>'relative'</code>; <code>minimize</code> is the <code>'absolute'</code> wrapper and returns <code>x</code> only. Result <code>{ x, fx, iterations, converged }</code></div>
@@ -274,12 +730,44 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">nelderMead(f, x0[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="NeumannBoundaryUnitNormal" data-name="neumannboundaryunitnormal">
+  <div class="func-name">NeumannBoundaryUnitNormal</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NeumannBoundaryUnitNormal(…)</div>
+  </div>
+</div>
 <div class="func-card" id="newton" data-name="newton">
   <div class="func-name">newton</div>
   <div class="func-desc">Newton–Raphson root-finding (analytic or central-difference derivative)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">newton(f, x0[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="Nipals" data-name="nipals">
+  <div class="func-name">Nipals</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Nipals(…)</div>
+  </div>
+</div>
+<div class="func-card" id="Nipals2" data-name="nipals2">
+  <div class="func-name">Nipals2</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Nipals2(…)</div>
+  </div>
+</div>
+<div class="func-card" id="NMaxValue" data-name="nmaxvalue">
+  <div class="func-name">NMaxValue</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NMaxValue(…)</div>
   </div>
 </div>
 <div class="func-card" id="nnls" data-name="nnls">
@@ -314,6 +802,215 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">odeAdaptiveStep(...)</div>
   </div>
 </div>
+<div class="func-card" id="optimconstr" data-name="optimconstr">
+  <div class="func-name">optimconstr</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">optimconstr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="optimeq" data-name="optimeq">
+  <div class="func-name">optimeq</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">optimeq(…)</div>
+  </div>
+</div>
+<div class="func-card" id="optimexpr" data-name="optimexpr">
+  <div class="func-name">optimexpr</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">optimexpr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="optimineq" data-name="optimineq">
+  <div class="func-name">optimineq</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">optimineq(…)</div>
+  </div>
+</div>
+<div class="func-card" id="optimproblem" data-name="optimproblem">
+  <div class="func-name">optimproblem</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">optimproblem(…)</div>
+  </div>
+</div>
+<div class="func-card" id="optimvalues" data-name="optimvalues">
+  <div class="func-name">optimvalues</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">optimvalues(…)</div>
+  </div>
+</div>
+<div class="func-card" id="optimvar" data-name="optimvar">
+  <div class="func-name">optimvar</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">optimvar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="optimwarmstart" data-name="optimwarmstart">
+  <div class="func-name">optimwarmstart</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">optimwarmstart(…)</div>
+  </div>
+</div>
+<div class="func-card" id="OptimWarmStart" data-name="optimwarmstart">
+  <div class="func-name">OptimWarmStart</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">OptimWarmStart(…)</div>
+  </div>
+</div>
+<div class="func-card" id="packfcn" data-name="packfcn">
+  <div class="func-name">packfcn</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">packfcn(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelGlobalMinimize" data-name="parallelglobalminimize">
+  <div class="func-name">parallelGlobalMinimize</div>
+  <div class="func-desc">Opt-in multi-start Nelder–Mead global minimizer (<code>opts.workerCount &gt; 1</code> fans starts across <code>ComputePool</code> workers with deterministic seeded starts; serial fallback otherwise; objective must be closure-free)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelGlobalMinimize(f, bounds[, opts])</div>
+  </div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">parallel</span></span></div>
+</div>
+<div class="func-card" id="parametricConvexOptimization" data-name="parametricconvexoptimization">
+  <div class="func-name">parametricConvexOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parametricConvexOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ParametricConvexOptimization" data-name="parametricconvexoptimization">
+  <div class="func-name">ParametricConvexOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ParametricConvexOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ParametricNDSolve" data-name="parametricndsolve">
+  <div class="func-name">ParametricNDSolve</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ParametricNDSolve(…)</div>
+  </div>
+</div>
+<div class="func-card" id="paretosearch" data-name="paretosearch">
+  <div class="func-name">paretosearch</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">paretosearch(…)</div>
+  </div>
+</div>
+<div class="func-card" id="particleswarm" data-name="particleswarm">
+  <div class="func-name">particleswarm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">particleswarm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="patternsearch" data-name="patternsearch">
+  <div class="func-name">patternsearch</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">patternsearch(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PCAeigenvals" data-name="pcaeigenvals">
+  <div class="func-name">PCAeigenvals</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PCAeigenvals(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PCAvariance" data-name="pcavariance">
+  <div class="func-name">PCAvariance</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PCAvariance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pdearcl" data-name="pdearcl">
+  <div class="func-name">pdearcl</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pdearcl(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pdecirc" data-name="pdecirc">
+  <div class="func-name">pdecirc</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pdecirc(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pdeellip" data-name="pdeellip">
+  <div class="func-name">pdeellip</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pdeellip(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pdepoly" data-name="pdepoly">
+  <div class="func-name">pdepoly</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pdepoly(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pderect" data-name="pderect">
+  <div class="func-name">pderect</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pderect(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PoissonPDEComponent" data-name="poissonpdecomponent">
+  <div class="func-name">PoissonPDEComponent</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PoissonPDEComponent(…)</div>
+  </div>
+</div>
+<div class="func-card" id="prob2struct" data-name="prob2struct">
+  <div class="func-name">prob2struct</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">prob2struct(…)</div>
+  </div>
+</div>
 <div class="func-card" id="propagateUncertainty" data-name="propagateuncertainty">
   <div class="func-name">propagateUncertainty</div>
   <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
@@ -338,12 +1035,36 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">rank(A[, tol])</div>
   </div>
 </div>
+<div class="func-card" id="ReactionPDETerm" data-name="reactionpdeterm">
+  <div class="func-name">ReactionPDETerm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ReactionPDETerm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="refinemesh" data-name="refinemesh">
+  <div class="func-name">refinemesh</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">refinemesh(…)</div>
+  </div>
+</div>
 <div class="func-card" id="residue" data-name="residue">
   <div class="func-name">residue</div>
   <div class="func-desc">Partial-fraction residues</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">residue(b, a)</div>
+  </div>
+</div>
+<div class="func-card" id="revolve" data-name="revolve">
+  <div class="func-name">revolve</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">revolve(…)</div>
   </div>
 </div>
 <div class="func-card" id="ridders" data-name="ridders">
@@ -354,12 +1075,60 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">ridders(f, a, b[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="robustConvexOptimization" data-name="robustconvexoptimization">
+  <div class="func-name">robustConvexOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">robustConvexOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="RobustConvexOptimization" data-name="robustconvexoptimization">
+  <div class="func-name">RobustConvexOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">RobustConvexOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="romInterface" data-name="rominterface">
+  <div class="func-name">romInterface</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">romInterface(…)</div>
+  </div>
+</div>
 <div class="func-card" id="root" data-name="root">
   <div class="func-name">root</div>
   <div class="func-desc">Alias of <code>fsolve</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">root(F, x0[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="run" data-name="run">
+  <div class="func-name">run</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">run(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SchrodingerPDEComponent" data-name="schrodingerpdecomponent">
+  <div class="func-name">SchrodingerPDEComponent</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SchrodingerPDEComponent(…)</div>
+  </div>
+</div>
+<div class="func-card" id="scores" data-name="scores">
+  <div class="func-name">scores</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">scores(…)</div>
   </div>
 </div>
 <div class="func-card" id="secant" data-name="secant">
@@ -370,12 +1139,108 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">secant(f, x0, x1[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="secondordercone" data-name="secondordercone">
+  <div class="func-name">secondordercone</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">secondordercone(…)</div>
+  </div>
+</div>
+<div class="func-card" id="secondOrderConeOptimization" data-name="secondorderconeoptimization">
+  <div class="func-name">secondOrderConeOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">secondOrderConeOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SecondOrderConeOptimization" data-name="secondorderconeoptimization">
+  <div class="func-name">SecondOrderConeOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SecondOrderConeOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="semidefiniteOptimization" data-name="semidefiniteoptimization">
+  <div class="func-name">semidefiniteOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">semidefiniteOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SemidefiniteOptimization" data-name="semidefiniteoptimization">
+  <div class="func-name">SemidefiniteOptimization</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SemidefiniteOptimization(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SensitivityAnalysis" data-name="sensitivityanalysis">
+  <div class="func-name">SensitivityAnalysis</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SensitivityAnalysis(…)</div>
+  </div>
+</div>
+<div class="func-card" id="setSolveBlockTolerances" data-name="setsolveblocktolerances">
+  <div class="func-name">setSolveBlockTolerances</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">setSolveBlockTolerances(…)</div>
+  </div>
+</div>
+<div class="func-card" id="shgo" data-name="shgo">
+  <div class="func-name">shgo</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">shgo(…)</div>
+  </div>
+</div>
+<div class="func-card" id="simulannealbnd" data-name="simulannealbnd">
+  <div class="func-name">simulannealbnd</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">simulannealbnd(…)</div>
+  </div>
+</div>
 <div class="func-card" id="simulatedAnnealing" data-name="simulatedannealing">
   <div class="func-name">simulatedAnnealing</div>
   <div class="func-desc">Seeded simulated annealing with <code>opts.T0</code>, <code>opts.cooling</code> and optional <code>opts.bounds</code>; same result shape as <code>differentialEvolution</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">simulatedAnnealing(f, x0[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="SolidBoundaryLoadValue" data-name="solidboundaryloadvalue">
+  <div class="func-name">SolidBoundaryLoadValue</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SolidBoundaryLoadValue(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SolidMechanicsPDEComponent" data-name="solidmechanicspdecomponent">
+  <div class="func-name">SolidMechanicsPDEComponent</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SolidMechanicsPDEComponent(…)</div>
+  </div>
+</div>
+<div class="func-card" id="solveBlock" data-name="solveblock">
+  <div class="func-name">solveBlock</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solveBlock(…)</div>
   </div>
 </div>
 <div class="func-card" id="solveBVP" data-name="solvebvp">
@@ -418,6 +1283,14 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">solveODESystem(f, y0, tspan[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="solveOptimProblem" data-name="solveoptimproblem">
+  <div class="func-name">solveOptimProblem</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solveOptimProblem(…)</div>
+  </div>
+</div>
 <div class="func-card" id="solveParabolicPDE" data-name="solveparabolicpde">
   <div class="func-name">solveParabolicPDE</div>
   <div class="func-desc">General 1-D parabolic PDE <code>u_t = D(x)·u_xx + c(x)·u_x + f(x,t,u)</code> via method-of-lines onto the BDF stiff solver; Dirichlet/Neumann BCs; returns <code>{ x, t, u[t][x] }</code> (O(h²) in space)</div>
@@ -434,12 +1307,36 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">solvePDE(...)</div>
   </div>
 </div>
+<div class="func-card" id="solvers" data-name="solvers">
+  <div class="func-name">solvers</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solvers(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SourcePDETerm" data-name="sourcepdeterm">
+  <div class="func-name">SourcePDETerm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SourcePDETerm(…)</div>
+  </div>
+</div>
 <div class="func-card" id="stiffODESolver" data-name="stiffodesolver">
   <div class="func-name">stiffODESolver</div>
   <div class="func-desc">Stiff-ODE solver</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">stiffODESolver(...)</div>
+  </div>
+</div>
+<div class="func-card" id="surrogateopt" data-name="surrogateopt">
+  <div class="func-name">surrogateopt</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">surrogateopt(…)</div>
   </div>
 </div>
 <div class="func-card" id="valueAndDerivativeAt" data-name="valueandderivativeat">
@@ -450,9 +1347,41 @@ linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })</div>
     <div class="example">valueAndDerivativeAt(f, x)</div>
   </div>
 </div>
+<div class="func-card" id="varindex" data-name="varindex">
+  <div class="func-name">varindex</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">varindex(…)</div>
+  </div>
+</div>
+<div class="func-card" id="VectorAround" data-name="vectoraround">
+  <div class="func-name">VectorAround</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VectorAround(…)</div>
+  </div>
+</div>
+<div class="func-card" id="WavePDEComponent" data-name="wavepdecomponent">
+  <div class="func-name">WavePDEComponent</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">WavePDEComponent(…)</div>
+  </div>
+</div>
+<div class="func-card" id="wgeom" data-name="wgeom">
+  <div class="func-name">wgeom</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wgeom(…)</div>
+  </div>
+</div>
 
 <footer>
-  <p>Generated 2026-12-21 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-23 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>

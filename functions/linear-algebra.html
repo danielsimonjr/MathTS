@@ -44,11 +44,19 @@ h1 span { color: var(--accent); }
 <div class="container">
 <header>
   <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Linear Algebra</div>
-  <h1><span>Linear Algebra</span> (106)</h1>
+  <h1><span>Linear Algebra</span> (167)</h1>
   <p class="cat-desc">Operates on <code>DenseMatrix</code> (and <code>SparseMatrix</code> where applicable). The functions in this section run on JavaScript; none of them reaches the WASM or GPU tier (<code>det</code>, <code>inv</code>, <code>lup</code>, <code>qr</code>, <code>svd</code>, <code>eigs</code>, <code>cholesky</code>, <code>matrixPower</code> and <code>expm</code> made no WASM-backend call on a 60x60 input). Only the dense product behind <code>multiply</code> and <code>pow</code> can run on WASM: from 13,824 flops (<code>rows(A)·cols(A)·cols(B)</code>), and only after <code>await backendManager.initialize()</code> (from <code>@danielsimonjr/mathts-matrix</code>). The explicit <code>gpu*</code> helpers below are the only GPU entry points.</p>
 </header>
 
 <input type="text" class="search-box" id="search" placeholder="Filter Linear Algebra..." oninput="filterFuncs()">
+<div class="func-card" id="adjoint" data-name="adjoint">
+  <div class="func-name">adjoint</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">adjoint(…)</div>
+  </div>
+</div>
 <div class="func-card" id="bicgstab" data-name="bicgstab">
   <div class="func-name">bicgstab</div>
   <div class="func-desc">General nonsymmetric</div>
@@ -89,6 +97,14 @@ h1 span { color: var(--accent); }
     <div class="example">characteristicPolynomial(A)</div>
   </div>
 </div>
+<div class="func-card" id="chol" data-name="chol">
+  <div class="func-name">chol</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chol(…)</div>
+  </div>
+</div>
 <div class="func-card" id="cholesky" data-name="cholesky">
   <div class="func-name">cholesky</div>
   <div class="func-desc">Cholesky decomposition</div>
@@ -123,6 +139,14 @@ h1 span { color: var(--accent); }
     <div class="example">circulant(c)</div>
   </div>
 </div>
+<div class="func-card" id="colspace" data-name="colspace">
+  <div class="func-name">colspace</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">colspace(…)</div>
+  </div>
+</div>
 <div class="func-card" id="companion" data-name="companion">
   <div class="func-name">companion</div>
   <div class="func-desc">Companion matrix of the polynomial <code>[a₀, …, aₙ]</code> (highest degree first, numpy <code>np.companion</code> convention); its eigenvalues are the polynomial's roots</div>
@@ -131,12 +155,28 @@ h1 span { color: var(--accent); }
     <div class="example">companion(coeffs)</div>
   </div>
 </div>
+<div class="func-card" id="coshm" data-name="coshm">
+  <div class="func-name">coshm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">coshm(…)</div>
+  </div>
+</div>
 <div class="func-card" id="cosm" data-name="cosm">
   <div class="func-name">cosm</div>
   <div class="func-desc">Matrix cosine <code>cos(A)</code> via <code>funm</code>, valid for any real spectrum (unlike <code>matrixSqrtm</code>/<code>matrixLogm</code>, which require positive/real spectra)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">cosm(A)</div>
+  </div>
+</div>
+<div class="func-card" id="cossin" data-name="cossin">
+  <div class="func-name">cossin</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cossin(…)</div>
   </div>
 </div>
 <div class="func-card" id="cross" data-name="cross">
@@ -251,6 +291,46 @@ h1 span { color: var(--accent); }
     <div class="example">dlyap(A, Q)</div>
   </div>
 </div>
+<div class="func-card" id="DrazinInverse" data-name="drazininverse">
+  <div class="func-name">DrazinInverse</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DrazinInverse(…)</div>
+  </div>
+</div>
+<div class="func-card" id="eig" data-name="eig">
+  <div class="func-name">eig</div>
+  <div class="func-desc"><span class="prose"><code>dlyap</code> builds the <code>(I − A⊗A) vec(X) = vec(Q)</code> system explicitly (practical for the <code>n ≲ 20</code> this targets) and solves it with <code>linsolve</code>. <code>care</code>/<code>dare</code> both converge quadratically without needing a stabilizing initial gain (the natural starting point is not always stabilizing — e.g. the classic double-integrator `A…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eig(…)</div>
+  </div>
+</div>
+<div class="func-card" id="eigBanded" data-name="eigbanded">
+  <div class="func-name">eigBanded</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigBanded(…)</div>
+  </div>
+</div>
+<div class="func-card" id="EigenvalueDecomposition" data-name="eigenvaluedecomposition">
+  <div class="func-name">EigenvalueDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">EigenvalueDecomposition(…)</div>
+  </div>
+</div>
+<div class="func-card" id="eighTridiagonal" data-name="eightridiagonal">
+  <div class="func-name">eighTridiagonal</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eighTridiagonal(…)</div>
+  </div>
+</div>
 <div class="func-card" id="eigs" data-name="eigs">
   <div class="func-name">eigs</div>
   <div class="func-desc">Eigenvalues and eigenvectors</div>
@@ -265,6 +345,30 @@ h1 span { color: var(--accent); }
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">eigsh(A, k[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="eigvals" data-name="eigvals">
+  <div class="func-name">eigvals</div>
+  <div class="func-desc"><span class="prose"><code>svd</code>, <code>qrPivoted</code>, <code>lq</code>, <code>rq</code>, <code>ql</code>, <code>condest</code>, <code>eigvals</code>, <code>powerIteration</code>, <code>matrixPinv</code> and <code>lstsq</code> are exported by <code>@danielsimonjr/mathts-matrix</code> (see <code>docs/api/matrix.md</code>); <code>functions</code> no longer re-exports them.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigvals(…)</div>
+  </div>
+</div>
+<div class="func-card" id="eigvalsBanded" data-name="eigvalsbanded">
+  <div class="func-name">eigvalsBanded</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigvalsBanded(…)</div>
+  </div>
+</div>
+<div class="func-card" id="eigvalshTridiagonal" data-name="eigvalshtridiagonal">
+  <div class="func-name">eigvalshTridiagonal</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigvalshTridiagonal(…)</div>
   </div>
 </div>
 <div class="func-card" id="elementwiseChainGpuDispatch" data-name="elementwisechaingpudispatch">
@@ -291,6 +395,22 @@ h1 span { color: var(--accent); }
     <div class="example">expm(A)</div>
   </div>
 </div>
+<div class="func-card" id="expmCond" data-name="expmcond">
+  <div class="func-name">expmCond</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">expmCond(…)</div>
+  </div>
+</div>
+<div class="func-card" id="expmFrechet" data-name="expmfrechet">
+  <div class="func-name">expmFrechet</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">expmFrechet(…)</div>
+  </div>
+</div>
 <div class="func-card" id="fftGpuDispatch" data-name="fftgpudispatch">
   <div class="func-name">fftGpuDispatch</div>
   <div class="func-desc"><span class="prose"><strong><code>parallel</code></strong> — <code>ComputePool</code> may dispatch to worker threads when the typed path passes an <strong>op name</strong> and length meets that op's <code>DEFAULT_THRESHOLD_BY_OP</code> entry (for example <code>matmul</code> at 7,077,888 multiply-adds via <code>poolOptions(..., 'matmul')</code> — 192³, the smallest measured size where workers took at most 0.90 of…</span></div>
@@ -315,6 +435,22 @@ h1 span { color: var(--accent); }
     <div class="example">fractionalMatrixPower(A, t)</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number[][]</span></span></div>
+</div>
+<div class="func-card" id="FrobeniusDecomposition" data-name="frobeniusdecomposition">
+  <div class="func-name">FrobeniusDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FrobeniusDecomposition(…)</div>
+  </div>
+</div>
+<div class="func-card" id="FrobeniusReduce" data-name="frobeniusreduce">
+  <div class="func-name">FrobeniusReduce</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FrobeniusReduce(…)</div>
+  </div>
 </div>
 <div class="func-card" id="funm" data-name="funm">
   <div class="func-name">funm</div>
@@ -416,6 +552,22 @@ h1 span { color: var(--accent); }
     <div class="example">helmertMatrix(n[, full])</div>
   </div>
 </div>
+<div class="func-card" id="HermiteDecomposition" data-name="hermitedecomposition">
+  <div class="func-name">HermiteDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">HermiteDecomposition(…)</div>
+  </div>
+</div>
+<div class="func-card" id="HermiteReduce" data-name="hermitereduce">
+  <div class="func-name">HermiteReduce</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">HermiteReduce(…)</div>
+  </div>
+</div>
 <div class="func-card" id="hessenbergForm" data-name="hessenbergform">
   <div class="func-name">hessenbergForm</div>
   <div class="func-desc">Hessenberg reduction</div>
@@ -472,12 +624,28 @@ h1 span { color: var(--accent); }
     <div class="example">isGpuEnabled(…)</div>
   </div>
 </div>
+<div class="func-card" id="jordan" data-name="jordan">
+  <div class="func-name">jordan</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">jordan(…)</div>
+  </div>
+</div>
 <div class="func-card" id="jordanForm" data-name="jordanform">
   <div class="func-name">jordanForm</div>
   <div class="func-desc">Jordan normal form</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">jordanForm(A)</div>
+  </div>
+</div>
+<div class="func-card" id="JordanReduce" data-name="jordanreduce">
+  <div class="func-name">JordanReduce</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">JordanReduce(…)</div>
   </div>
 </div>
 <div class="func-card" id="khatriRao" data-name="khatrirao">
@@ -504,12 +672,28 @@ h1 span { color: var(--accent); }
     <div class="example">laplacianMatrix(adjacency[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="ldivide" data-name="ldivide">
+  <div class="func-name">ldivide</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ldivide(…)</div>
+  </div>
+</div>
 <div class="func-card" id="ldl" data-name="ldl">
   <div class="func-name">ldl</div>
   <div class="func-desc">Symmetric indefinite <code>A</code> — Bunch–Kaufman-pivoted <code>LDLᵀ</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">ldl(A)</div>
+  </div>
+</div>
+<div class="func-card" id="LDLDecomposition" data-name="ldldecomposition">
+  <div class="func-name">LDLDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LDLDecomposition(…)</div>
   </div>
 </div>
 <div class="func-card" id="leslieMatrix" data-name="lesliematrix">
@@ -520,12 +704,28 @@ h1 span { color: var(--accent); }
     <div class="example">leslieMatrix(f, s)</div>
   </div>
 </div>
+<div class="func-card" id="LinAlgError" data-name="linalgerror">
+  <div class="func-name">LinAlgError</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LinAlgError(…)</div>
+  </div>
+</div>
 <div class="func-card" id="logdet" data-name="logdet">
   <div class="func-name">logdet</div>
   <div class="func-desc">Natural log of the absolute determinant via LU (the <code>logabsdet</code> part of numpy <code>slogdet</code>), stable where <code>log(det(A))</code> overflows; returns <code>{ sign, value }</code> with <code>det = sign · exp(value)</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">logdet(A)</div>
+  </div>
+</div>
+<div class="func-card" id="logm" data-name="logm">
+  <div class="func-name">logm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">logm(…)</div>
   </div>
 </div>
 <div class="func-card" id="lowRankApprox" data-name="lowrankapprox">
@@ -552,6 +752,22 @@ h1 span { color: var(--accent); }
     <div class="example">lsolveAll(A, b)</div>
   </div>
 </div>
+<div class="func-card" id="lstsq" data-name="lstsq">
+  <div class="func-name">lstsq</div>
+  <div class="func-desc"><span class="prose"><code>svd</code>, <code>qrPivoted</code>, <code>lq</code>, <code>rq</code>, <code>ql</code>, <code>condest</code>, <code>eigvals</code>, <code>powerIteration</code>, <code>matrixPinv</code> and <code>lstsq</code> are exported by <code>@danielsimonjr/mathts-matrix</code> (see <code>docs/api/matrix.md</code>); <code>functions</code> no longer re-exports them.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lstsq(…)</div>
+  </div>
+</div>
+<div class="func-card" id="lu" data-name="lu">
+  <div class="func-name">lu</div>
+  <div class="func-desc"><span class="prose">&gt; The authoritative, always-current map of which functions are effectively &gt; parallelized (vs threshold-disabled) and each op's threshold is the generated &gt; report <code>docs/Architecture/parallel-pairing.md</code> &gt; (<code>bun run docs:deps</code> writes it, and the repository does not commit it; data in &gt; <code>parallel-pairing.json</code>).…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lu(…)</div>
+  </div>
+</div>
 <div class="func-card" id="lup" data-name="lup">
   <div class="func-name">lup</div>
   <div class="func-desc">LU decomposition with partial pivoting</div>
@@ -574,6 +790,22 @@ h1 span { color: var(--accent); }
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">lyap(A, Q)</div>
+  </div>
+</div>
+<div class="func-card" id="matmulToeplitz" data-name="matmultoeplitz">
+  <div class="func-name">matmulToeplitz</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matmulToeplitz(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrixBalance" data-name="matrixbalance">
+  <div class="func-name">matrixBalance</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrixBalance(…)</div>
   </div>
 </div>
 <div class="func-card" id="matrixExpm" data-name="matrixexpm">
@@ -632,6 +864,46 @@ h1 span { color: var(--accent); }
     <div class="example">minres(A, b[, opts])</div>
   </div>
 </div>
+<div class="func-card" id="mldivide" data-name="mldivide">
+  <div class="func-name">mldivide</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mldivide(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mpower" data-name="mpower">
+  <div class="func-name">mpower</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mpower(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mrdivide" data-name="mrdivide">
+  <div class="func-name">mrdivide</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mrdivide(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mtimes" data-name="mtimes">
+  <div class="func-name">mtimes</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mtimes(…)</div>
+  </div>
+</div>
+<div class="func-card" id="multiDot" data-name="multidot">
+  <div class="func-name">multiDot</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">multiDot(…)</div>
+  </div>
+</div>
 <div class="func-card" id="norm2" data-name="norm2">
   <div class="func-name">norm2</div>
   <div class="func-desc">Spectral norm (2-norm) of a matrix — the largest singular value</div>
@@ -648,12 +920,44 @@ h1 span { color: var(--accent); }
     <div class="example">normFro(A)</div>
   </div>
 </div>
+<div class="func-card" id="OrderedSchurDecomposition" data-name="orderedschurdecomposition">
+  <div class="func-name">OrderedSchurDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">OrderedSchurDecomposition(…)</div>
+  </div>
+</div>
 <div class="func-card" id="orth" data-name="orth">
   <div class="func-name">orth</div>
   <div class="func-desc">Orthonormal basis for the column space of <code>A</code> — the leading columns of <code>svd(A).U</code> above a rank tolerance (default <code>max(m, n) · S[0] · 2.22e-16</code>)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">orth(A[, opts])</div>
+  </div>
+</div>
+<div class="func-card" id="orthogonalProcrustes" data-name="orthogonalprocrustes">
+  <div class="func-name">orthogonalProcrustes</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">orthogonalProcrustes(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pagelsqminnorm" data-name="pagelsqminnorm">
+  <div class="func-name">pagelsqminnorm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagelsqminnorm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pagepinv" data-name="pagepinv">
+  <div class="func-name">pagepinv</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagepinv(…)</div>
   </div>
 </div>
 <div class="func-card" id="pascalMatrix" data-name="pascalmatrix">
@@ -664,12 +968,28 @@ h1 span { color: var(--accent); }
     <div class="example">pascalMatrix(n[, kind])</div>
   </div>
 </div>
+<div class="func-card" id="PfaffianDet" data-name="pfaffiandet">
+  <div class="func-name">PfaffianDet</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PfaffianDet(…)</div>
+  </div>
+</div>
 <div class="func-card" id="pinv" data-name="pinv">
   <div class="func-name">pinv</div>
   <div class="func-desc">Moore–Penrose pseudoinverse</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">pinv(A)</div>
+  </div>
+</div>
+<div class="func-card" id="pinvh" data-name="pinvh">
+  <div class="func-name">pinvh</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pinvh(…)</div>
   </div>
 </div>
 <div class="func-card" id="polarDecomposition" data-name="polardecomposition">
@@ -680,6 +1000,46 @@ h1 span { color: var(--accent); }
     <div class="example">polarDecomposition(A)</div>
   </div>
 </div>
+<div class="func-card" id="PolynomialHermiteDecomposition" data-name="polynomialhermitedecomposition">
+  <div class="func-name">PolynomialHermiteDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PolynomialHermiteDecomposition(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PolynomialHermiteReduce" data-name="polynomialhermitereduce">
+  <div class="func-name">PolynomialHermiteReduce</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PolynomialHermiteReduce(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PolynomialSmithDecomposition" data-name="polynomialsmithdecomposition">
+  <div class="func-name">PolynomialSmithDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PolynomialSmithDecomposition(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PolynomialSmithReduce" data-name="polynomialsmithreduce">
+  <div class="func-name">PolynomialSmithReduce</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PolynomialSmithReduce(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PopovDecomposition" data-name="popovdecomposition">
+  <div class="func-name">PopovDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PopovDecomposition(…)</div>
+  </div>
+</div>
 <div class="func-card" id="qr" data-name="qr">
   <div class="func-name">qr</div>
   <div class="func-desc">QR decomposition</div>
@@ -688,12 +1048,36 @@ h1 span { color: var(--accent); }
     <div class="example">qr(A)</div>
   </div>
 </div>
+<div class="func-card" id="qrMultiply" data-name="qrmultiply">
+  <div class="func-name">qrMultiply</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qrMultiply(…)</div>
+  </div>
+</div>
 <div class="func-card" id="qz" data-name="qz">
   <div class="func-name">qz</div>
   <div class="func-desc">Generalized (QZ) Schur decomposition of <code>(A, B)</code>; returns orthogonal <code>Q</code>, <code>Z</code> and upper-(quasi-)triangular <code>AA</code>, <code>BB</code> with <code>A = Q·AA·Zᵀ</code>, <code>B = Q·BB·Zᵀ</code> (matches <code>scipy.linalg.qz</code>; factors not unique)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">qz(A, B)</div>
+  </div>
+</div>
+<div class="func-card" id="RangeSpace" data-name="rangespace">
+  <div class="func-name">RangeSpace</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">RangeSpace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="RankDecomposition" data-name="rankdecomposition">
+  <div class="func-name">RankDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">RankDecomposition(…)</div>
   </div>
 </div>
 <div class="func-card" id="rationalNullspace" data-name="rationalnullspace">
@@ -769,6 +1153,14 @@ h1 span { color: var(--accent); }
     <div class="example">singularValues(A)</div>
   </div>
 </div>
+<div class="func-card" id="sinhm" data-name="sinhm">
+  <div class="func-name">sinhm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sinhm(…)</div>
+  </div>
+</div>
 <div class="func-card" id="sinm" data-name="sinm">
   <div class="func-name">sinm</div>
   <div class="func-desc">Matrix sine <code>sin(A)</code> via <code>funm</code>, valid for any real spectrum</div>
@@ -785,12 +1177,44 @@ h1 span { color: var(--accent); }
     <div class="example">slu(A)</div>
   </div>
 </div>
+<div class="func-card" id="SmithDecomposition" data-name="smithdecomposition">
+  <div class="func-name">SmithDecomposition</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SmithDecomposition(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SmithReduce" data-name="smithreduce">
+  <div class="func-name">SmithReduce</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SmithReduce(…)</div>
+  </div>
+</div>
 <div class="func-card" id="solveBanded" data-name="solvebanded">
   <div class="func-name">solveBanded</div>
   <div class="func-desc">Banded <code>Ax = b</code> (<code>l</code> lower / <code>u</code> upper diagonals) — band-limited Gaussian elimination</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">solveBanded(l, u, A, b)</div>
+  </div>
+</div>
+<div class="func-card" id="solveCirculant" data-name="solvecirculant">
+  <div class="func-name">solveCirculant</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solveCirculant(…)</div>
+  </div>
+</div>
+<div class="func-card" id="solvehBanded" data-name="solvehbanded">
+  <div class="func-name">solvehBanded</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solvehBanded(…)</div>
   </div>
 </div>
 <div class="func-card" id="sqrtm" data-name="sqrtm">
@@ -810,6 +1234,14 @@ h1 span { color: var(--accent); }
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number[][]</span></span></div>
 </div>
+<div class="func-card" id="svd" data-name="svd">
+  <div class="func-name">svd</div>
+  <div class="func-desc"><span class="prose">Operates on <code>DenseMatrix</code> (and <code>SparseMatrix</code> where applicable). The functions in this section run on JavaScript; none of them reaches the WASM or GPU tier (<code>det</code>, <code>inv</code>, <code>lup</code>, <code>qr</code>, <code>svd</code>, <code>eigs</code>, <code>cholesky</code>, <code>matrixPower</code> and <code>expm</code> made no WASM-backend call on a 60x60 input). Only the dense product behind…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">svd(…)</div>
+  </div>
+</div>
 <div class="func-card" id="svds" data-name="svds">
   <div class="func-name">svds</div>
   <div class="func-desc"><span class="prose"><code>svds(A, k = 1, opts?)</code> — the <code>k</code> <strong>largest</strong> singular triplets of a dense <code>m × n</code> matrix <code>A</code>, for large/sparse problems where a full <code>svd</code> (which factors the whole matrix) is wasteful. It runs the Lanczos iteration on the smaller of the two normal operators (<code>AᵀA</code> when <code>m ≥ n</code>, else <code>A Aᵀ</code>) — never forming that…</span></div>
@@ -824,6 +1256,46 @@ h1 span { color: var(--accent); }
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">sylvester(A, B, C)</div>
+  </div>
+</div>
+<div class="func-card" id="tanhm" data-name="tanhm">
+  <div class="func-name">tanhm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tanhm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="tanm" data-name="tanm">
+  <div class="func-name">tanm</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tanm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="tensorinv" data-name="tensorinv">
+  <div class="func-name">tensorinv</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tensorinv(…)</div>
+  </div>
+</div>
+<div class="func-card" id="tensorsolve" data-name="tensorsolve">
+  <div class="func-name">tensorsolve</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tensorsolve(…)</div>
+  </div>
+</div>
+<div class="func-card" id="TensorWedge" data-name="tensorwedge">
+  <div class="func-name">TensorWedge</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">TensorWedge(…)</div>
   </div>
 </div>
 <div class="func-card" id="thomasSolve" data-name="thomassolve">
@@ -906,9 +1378,25 @@ h1 span { color: var(--accent); }
     <div class="example">vander(x[, n][, increasing])</div>
   </div>
 </div>
+<div class="func-card" id="vecdot" data-name="vecdot">
+  <div class="func-name">vecdot</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vecdot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="vecmat" data-name="vecmat">
+  <div class="func-name">vecmat</div>
+  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vecmat(…)</div>
+  </div>
+</div>
 
 <footer>
-  <p>Generated 2026-12-21 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-23 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>
