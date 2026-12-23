@@ -4,7 +4,7 @@ import { ComputePool } from '../../src/ComputePool.js';
 import { WorkerPool } from '../../src/WorkerPool.js';
 import { MathWorkerPool } from '../../src/workerpool/pool.js';
 import { chunkTyped, chunkPairTyped } from '../../src/workerpool/numeric-kernels/chunk-typed.js';
-import { calculateOptimalChunks } from '../../src/strategies/chunk.js';
+import { calculateOptimalChunks, chunkFloat64Array } from '../../src/strategies/chunk.js';
 import { sampleChunk } from '../../src/workerpool/chunks/distribution.js';
 
 const require = createRequire(import.meta.url);
@@ -59,12 +59,51 @@ describe('chunkTyped and chunk planning bounds', () => {
     expect(() =>
       calculateOptimalChunks(10, { targetChunkSize: 1e-9, maxChunks: Infinity })
     ).toThrow(/maxChunks/);
+    expect(() => calculateOptimalChunks(10, { targetChunkSize: -1, maxChunks: 4 })).toThrow(
+      /targetChunkSize/
+    );
+  });
+
+  it('returns an empty plan for a zero-length array', () => {
+    const plan = chunkFloat64Array(new Float64Array(0), { minChunkSize: 1, maxChunks: 2 });
+    expect(plan.numChunks).toBe(0);
+    expect(plan.chunks).toEqual([]);
   });
 });
+
+function sampleValues(result: ReturnType<typeof sampleChunk>): Float64Array {
+  const buffer = result instanceof ArrayBuffer ? result : result.message;
+  return new Float64Array(buffer);
+}
 
 describe('sampleChunk distribution parameters', () => {
   it('rejects a non-positive gamma shape instead of recursing', () => {
     expect(() => sampleChunk('gamma', [-1e6, 1], 1, 1)).toThrow(/positive finite/);
+  });
+
+  it('rejects a non-integer sample count', () => {
+    expect(() => sampleChunk('normal', [0, 1], 1, -1)).toThrow(/non-negative integer/);
+    expect(() => sampleChunk('normal', [0, 1], 1, 1.5)).toThrow(/non-negative integer/);
+  });
+
+  it('draws finite samples from each supported distribution', () => {
+    const cases: Array<[string, number[]]> = [
+      ['normal', [0, 1]],
+      ['gamma', [0.5, 1]],
+      ['gamma', [2, 1]],
+      ['beta', [2, 3]],
+      ['studentT', [5]],
+      ['exponential', [1.5]],
+    ];
+    for (const [name, params] of cases) {
+      const values = sampleValues(sampleChunk(name, params, 7, 8));
+      expect(values.length).toBe(8);
+      expect(values.every((v) => Number.isFinite(v))).toBe(true);
+    }
+  });
+
+  it('rejects an unknown distribution name', () => {
+    expect(() => sampleChunk('uniform', [], 1, 2)).toThrow(/unknown distribution/);
   });
 });
 
@@ -104,6 +143,20 @@ describe('ComputePool input bounds', () => {
         forceSequential: true,
       })
     ).rejects.toThrow(/elements, expected/);
+  });
+
+  it('rejects a tensordot shape whose product is not a safe integer', async () => {
+    await expect(
+      pool.tensordot(
+        new Float64Array(0),
+        [Number.MAX_SAFE_INTEGER, 2],
+        new Float64Array(1),
+        [1],
+        [0],
+        [0],
+        { forceSequential: true }
+      )
+    ).rejects.toThrow(/shape product/);
   });
 
   it('rejects a non-power-of-two fftBatch frame length', async () => {
