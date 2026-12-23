@@ -984,6 +984,9 @@ export function sparseExpm(A: SparseMatrixInput): SparseMatrix {
   if (Number.isNaN(norm1)) {
     throw new Error('sparseExpm: input matrix contains NaN');
   }
+  if (!Number.isFinite(norm1)) {
+    throw new Error('sparseExpm: input matrix contains a non-finite value');
+  }
   if (norm1 === 0) return SparseMatrix.identity(n);
 
   const s = Math.max(0, Math.ceil(Math.log2(norm1 / THETA_13)));

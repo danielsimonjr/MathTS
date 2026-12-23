@@ -98,6 +98,23 @@ export interface NetworkQueuePropertiesResult {
 // ---------------------------------------------------------------------------
 
 /**
+ * Largest integer server count that `ErlangB` evaluates with the stepwise recurrence.
+ * `ErlangB(1e7, 3)` took about 70 ms. Above this count, and for any count that is not a
+ * safe integer, the recurrence cannot finish: once the index reaches `2^53`, `k++` no
+ * longer advances. Those cases use the incomplete-gamma continuation already used for a
+ * non-integer server count.
+ */
+const MAX_ERLANG_RECURRENCE = 10_000_000;
+
+function erlangBFromGamma(servers: number, traffic: number): number {
+  // B(c, a) = (a^c e^(-a) / Gamma(c + 1)) / Q(c + 1, a)
+  const q = gammaincpScalar(servers + 1, traffic);
+  if (!(q > 0)) return 1;
+  const logNum = servers * Math.log(traffic) - traffic - lgammaNumber(servers + 1);
+  return Math.exp(logNum) / q;
+}
+
+/**
  * Compute the Erlang B blocking (loss) probability for an `M/M/c/c` loss system
  * with `c` servers and offered traffic intensity `a = lambda / mu >= 0`.
  *
@@ -111,7 +128,11 @@ export function ErlangB(c: number, a: number): number {
   if (servers === 0) return 1;
   if (traffic === 0) return 0;
 
-  if (Number.isInteger(servers)) {
+  if (
+    Number.isInteger(servers) &&
+    Number.isSafeInteger(servers) &&
+    servers <= MAX_ERLANG_RECURRENCE
+  ) {
     let b = 1;
     for (let k = 1; k <= servers; k++) {
       b = (traffic * b) / (k + traffic * b);
@@ -119,12 +140,7 @@ export function ErlangB(c: number, a: number): number {
     return b;
   }
 
-  // Exact analytic continuation via upper incomplete gamma:
-  // B(c, a) = (a^c e^(-a) / Gamma(c + 1)) / Q(c + 1, a)
-  const q = gammaincpScalar(servers + 1, traffic);
-  if (!(q > 0)) return 1;
-  const logNum = servers * Math.log(traffic) - traffic - lgammaNumber(servers + 1);
-  return Math.exp(logNum) / q;
+  return erlangBFromGamma(servers, traffic);
 }
 
 /**
