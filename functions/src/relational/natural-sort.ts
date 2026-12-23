@@ -11,17 +11,32 @@ export interface NaturalSort {
   insensitive?: boolean;
 }
 
+/** Strip only ASCII spaces (U+0020) from both ends, matching `/(^[ ]*|[ ]*$)/g`. */
+function trimAsciiSpaces(value: string): string {
+  const length = value.length;
+  let start = 0;
+  let end = length;
+  while (start < end && value.charCodeAt(start) === 32) {
+    start += 1;
+  }
+  while (end > start && value.charCodeAt(end - 1) === 32) {
+    end -= 1;
+  }
+  return start === 0 && end === length ? value : value.slice(start, end);
+}
+
 export const naturalSort: NaturalSort = function naturalSort(a: unknown, b: unknown): number {
   const re = /(^([+-]?(?:0|[1-9]\d*)(?:\.\d*)?(?:[eE][+-]?\d+)?)?$|^0x[0-9a-f]+$|\d+)/gi;
-  const sre = /(^[ ]*|[ ]*$)/g;
+  // Date-like prefix: same language as the original nested pattern, with each
+  // alternative split so separators stay unambiguous.
   const dre =
-    /(^([\w ]+,?[\w ]+)?[\w ]+,?[\w ]+\d+:\d+(:\d+)?[\w ]?|^\d{1,4}[/\\-]\d{1,4}[/\\-]\d{1,4}|^\w+, \w+ \d+, \d{4})/;
+    /(^(?:[\w ]{2,}|[\w ]+,[\w ]+|[\w ]+,[\w ]{2,},[\w ]+)\d:\d|^\d{1,4}[/\\-]\d{1,4}[/\\-]\d{1,4}|^\w+, \w+ \d+, \d{4})/;
   const hre = /^0x[0-9a-f]+$/i;
   const ore = /^0/;
   const i = (s: unknown): string =>
     (naturalSort as NaturalSort).insensitive ? String(s).toLowerCase() : String(s);
-  const x = i(a).replace(sre, '') || '';
-  const y = i(b).replace(sre, '') || '';
+  const x = trimAsciiSpaces(i(a)) || '';
+  const y = trimAsciiSpaces(i(b)) || '';
   const xN = x.replace(re, '\0$1\0').replace(/\0$/, '').replace(/^\0/, '').split('\0');
   const yN = y.replace(re, '\0$1\0').replace(/\0$/, '').replace(/^\0/, '').split('\0');
   const xMatch = x.match(hre);
