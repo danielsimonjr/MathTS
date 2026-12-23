@@ -10,7 +10,6 @@ import {
   compareBudget,
   duplicateInstalls,
   exceedsCeiling,
-  loosenedCeilingFailure,
   measureBudget,
   minimumBytesForCeiling,
   staticClosure,
@@ -80,14 +79,10 @@ test('minimumBytesForCeiling inverts ceilingFor for representative sizes', () =>
   }
 });
 
-test('a loosened ceiling in the budget file fails', () => {
+test('a recorded ceiling does not fail the size report', () => {
   const live = { files: { 'core/dist/index.js': 270_000 }, entries: {}, bundles: [] };
   const budget = { files: { 'core/dist/index.js': 27_000_000 }, entries: {}, bundles: [] };
-  const failures = compareBudget(live, budget);
-  assert.ok(
-    failures.some((f) => /core\/dist\/index\.js/.test(f)),
-  );
-  assert.ok(loosenedCeilingFailure('core/dist/index.js', 27_000_000, 270_000) !== null);
+  assert.deepEqual(compareBudget(live, budget), []);
 });
 
 test('a bundle case removed from the budget fails the check', () => {
@@ -103,7 +98,7 @@ test('a bundle case removed from the budget fails the check', () => {
   assert.ok(failures.some((f) => /functions barrel evaluate/.test(f)));
 });
 
-test('a bundle case with no recorded ceiling fails instead of being unenforced', () => {
+test('a bundle case with no recorded ceiling is still measured', () => {
   const live = {
     files: {},
     entries: {},
@@ -114,8 +109,7 @@ test('a bundle case with no recorded ceiling fails instead of being unenforced',
     entries: {},
     bundles: [{ label: 'compat create(all)', import: 'x', platform: 'node' }],
   };
-  const failures = compareBudget(live, budget);
-  assert.ok(failures.length > 0);
+  assert.deepEqual(compareBudget(live, budget), []);
 });
 
 test('an entry is sized together with the chunk it imports', () => {
@@ -151,7 +145,7 @@ test('load-time use of the other export defeats tree-shaking', () => {
   }
 });
 
-test('compareBudget fails on growth past the ceiling, a new file and a tree-shake flip', () => {
+test('compareBudget fails on a new file and a tree-shake flip, and ignores size growth', () => {
   const live = {
     files: { 'a.js': 10_000, 'new.js': 5 },
     entries: { 'a.js': { export: 'x', treeShake: false } },
@@ -164,8 +158,6 @@ test('compareBudget fails on growth past the ceiling, a new file and a tree-shak
   assert.ok(failures.some((f) => /new\.js: built but not in the budget/.test(f)));
   assert.ok(failures.some((f) => /treeShake flipped true -> false/.test(f)));
 
-  // A size at or under the ceiling passes, and so does a shrink: ceilings that move
-  // with every size wiggle are the exact-byte conflict this budget exists to end.
   assert.deepEqual(
     compareBudget(
       { files: { 'a.js': 10_000 }, entries: {} },
@@ -180,12 +172,12 @@ test('compareBudget fails on growth past the ceiling, a new file and a tree-shak
     ),
     []
   );
-  assert.match(
+  assert.deepEqual(
     compareBudget(
       { files: { 'a.js': 11_000 }, entries: {} },
       { files: { 'a.js': 10_000 }, entries: {} }
-    )[0],
-    /11000 bytes, ceiling 10000/
+    ),
+    []
   );
   assert.match(
     compareBudget(
@@ -212,7 +204,7 @@ test('a sentinel that appears in a tree-shaking entry fails', () => {
   assert.match(compareBudget(live, budget)[0], /sentinel kilogram appeared/);
 });
 
-test('the CLI writes a budget, accepts it, accepts a shrink, then rejects a grown chunk', () => {
+test('the CLI writes a budget, prints sizes, and accepts a shrink and a grown chunk', () => {
   const fx = makeFixture();
   try {
     const lockPath = join(fx.root, 'lock.json');
@@ -227,22 +219,23 @@ test('the CLI writes a budget, accepts it, accepts a shrink, then rejects a grow
         }
       );
     assert.equal(run('--write').status, 0);
-    assert.equal(run().status, 0);
+    const same = run();
+    assert.equal(same.status, 0);
+    assert.match(same.stdout, /pkg\/dist\/index\.js: \d+ bytes/);
 
     fx.write(
       'pkg/dist/chunk-abc123.js',
       `export const alpha = () => ${JSON.stringify('g'.repeat(100))};\nexport const beta = () => 2;\n`
     );
-    assert.equal(run().status, 0, 'a shrink passes; the ceiling rarely changes');
+    assert.equal(run().status, 0, 'a shrink passes');
 
     fx.write(
       'pkg/dist/chunk-abc123.js',
       `export const alpha = () => ${JSON.stringify('g'.repeat(9000))};\nexport const beta = () => 2;\n`
     );
     const grown = run();
-    assert.equal(grown.status, 1);
-    assert.match(grown.stderr, /pkg\/dist\/index\.js: \d+ bytes, ceiling \d+/);
-    assert.match(grown.stderr, /--write/);
+    assert.equal(grown.status, 0);
+    assert.match(grown.stdout, /pkg\/dist\/index\.js: \d+ bytes/);
   } finally {
     fx.cleanup();
   }

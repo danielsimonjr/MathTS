@@ -225,6 +225,13 @@ function besselKAsymScaled(nu: Cx, z: Cx): Cx {
 }
 
 /**
+ * Largest order of the upward K recurrence. `besselJe(1e8, 1e8)` returned in about 1 s.
+ * `besselJe(1e9, 1e9)` took about 12 s, and an order near `2^53` does not finish.
+ * The Hankel expansion still runs for a large order when `|z|` is large enough.
+ */
+const MAX_BESSEL_K_RECURRENCE = 100_000_000;
+
+/**
  * Compute `(exp(z)*K_nu(z), exp(z)*K_{nu+1}(z))` for `Re(z) >= 0`, `Re(nu) >= 0`.
  */
 function besselKPairScaledRight(nu: Cx, z: Cx): [Cx, Cx] {
@@ -233,6 +240,11 @@ function besselKPairScaledRight(nu: Cx, z: Cx): [Cx, Cx] {
     return [besselKAsymScaled(nu, z), besselKAsymScaled({ re: nu.re + 1, im: nu.im }, z)];
   }
   const n = Math.max(0, Math.round(nu.re));
+  if (n > MAX_BESSEL_K_RECURRENCE) {
+    throw new RangeError(
+      `Bessel order ${nu.re} exceeds the recurrence limit of ${MAX_BESSEL_K_RECURRENCE}`
+    );
+  }
   const mu: Cx = { re: nu.re - n, im: nu.im };
   let k0: Cx;
   let k1: Cx;

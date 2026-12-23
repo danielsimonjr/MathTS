@@ -180,7 +180,7 @@ jobs:
         run: node --test tools/test/workflow-policy.test.mjs
 
       # challenger-pr1753 fails on any runtime import cycle in compat/src (and pins the
-      # docs-only manifest guard and three bundle-budget checks). It reads source files only.
+      # docs-only manifest guard and the bundle-record checks). It reads source files only.
       - name: Tracked directory layout
         run: |
           node --test tools/test/check-layout.test.mjs
@@ -262,7 +262,7 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: node --test tools/test/generate-functions-reference.test.mjs
 
-      - name: Bundle size and tree-shake record
+      - name: Bundle size report and tree-shake record
         id: bundle_budget
         if: steps.changes.outputs.non_code != 'true'
         run: |
@@ -425,7 +425,7 @@ jobs:
       # step sees the change.
       - name: Setup Node.js 22 (changesets CLI)
         if: steps.changes.outputs.non_code != 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -533,7 +533,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.compat_test_only != 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -682,7 +682,7 @@ jobs:
 
       - name: Setup Node.js ${{ matrix.node-version }}
         if: steps.changes.outputs.non_code != 'true' || (steps.changes.outputs.docs_gates == 'true' && matrix.node-version == '22.x')
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -843,7 +843,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -926,7 +926,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -975,7 +975,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 
@@ -1125,7 +1125,7 @@ jobs:
       # documents, so this job needs no Bun, no install of the workspace and no build.
       - name: Setup Node.js 22
         id: setup_node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.x
 

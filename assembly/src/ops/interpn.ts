@@ -4,6 +4,8 @@
  * Pointer ABI over linear memory; caller owns all scratch buffers.
  */
 
+import { checkedMul, checkMemRange, failBounds } from './bounds';
+
 /**
  * Evaluate N-D multilinear interpolation at `nQueries` points of dimension `dims`.
  *
@@ -33,6 +35,26 @@ export function interpn_linear_ptr(
   locIdxPtr: usize,
   locFracPtr: usize
 ): i32 {
+  if (dims <= 0 || dims > 20 || nQueries < 0) failBounds();
+  if (nQueries == 0) return 0;
+  checkMemRange(gridOffsetsPtr, dims, 2);
+  checkMemRange(gridLensPtr, dims, 2);
+  checkMemRange(stridesPtr, dims, 2);
+  checkMemRange(locIdxPtr, dims, 2);
+  checkMemRange(locFracPtr, dims, 3);
+  checkMemRange(queryPtr, checkedMul(nQueries, dims), 3);
+  checkMemRange(outPtr, nQueries, 3);
+  let maxFlat: i64 = 0;
+  for (let d = 0; d < dims; d++) {
+    const gOff = load<i32>(gridOffsetsPtr + ((<usize>d) << 2));
+    const gLen = load<i32>(gridLensPtr + ((<usize>d) << 2));
+    const stride = load<i32>(stridesPtr + ((<usize>d) << 2));
+    if (gOff < 0 || gLen < 2 || stride < 0) failBounds();
+    checkMemRange(gridsPtr + ((<usize>gOff) << 3), gLen, 3);
+    maxFlat += (<i64>(gLen - 1)) * (<i64>stride);
+    if (maxFlat > 0x0fffffff) failBounds();
+  }
+  checkMemRange(valsPtr, <i32>maxFlat + 1, 3);
   const numCorners = 1 << dims;
 
   for (let q = 0; q < nQueries; q++) {

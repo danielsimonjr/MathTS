@@ -846,6 +846,10 @@ describe('#1695 FFT completeness (SIG-1)', () => {
       expect(() => nextFastLen(-1)).toThrow(RangeError);
       expect(() => Reflect.apply(nextFastLen, undefined, ['5'])).toThrow(TypeError);
       expect(() => prevFastLen(1.5)).toThrow(RangeError);
+      expect(nextFastLen(1_000_000_000_000)).toBe(1_000_000_000_000);
+      expect(prevFastLen(1_000_000_000_000)).toBe(1_000_000_000_000);
+      expect(() => nextFastLen(1e300)).toThrow(RangeError);
+      expect(() => prevFastLen(1e300)).toThrow(RangeError);
       expect(() => bitrevorder([1, 2, 3])).toThrow(RangeError);
       expect(() => digitrevorder([1, 2, 3, 4], 3)).toThrow(RangeError);
       expect(() => digitrevorder([1, 2, 3, 4], 1)).toThrow(RangeError);

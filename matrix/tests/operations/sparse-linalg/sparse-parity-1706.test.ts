@@ -490,6 +490,18 @@ describe('Direct sparse linear algebra (#1706 / SciPy 1.18.1 oracle)', () => {
     expectMatrixClose(sparseMatrixPower(As, 3).toArray(), direct.pow_3_small, 1e-12);
     expectMatrixClose(sparseMatrixPower(As, -2).toArray(), direct.pow_m2_small, 1e-12);
     expectMatrixClose(sparseExpm(As).toArray(), direct.expm_small, 1e-12);
+    const infStarted = performance.now();
+    expect(() =>
+      sparseExpm(
+        SparseMatrix.fromDense(
+          DenseMatrix.fromArray([
+            [Infinity, 1],
+            [1, 1],
+          ])
+        )
+      )
+    ).toThrow(/non-finite/);
+    expect(performance.now() - infStarted).toBeLessThan(5_000);
   });
 });
 

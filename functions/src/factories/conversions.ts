@@ -28,6 +28,7 @@ import {
   coreIsBigNumber,
   coreIsFraction,
   formatNumber,
+  readDecimal,
 } from './dependencies.js';
 import { type ScalarValue } from './tiers/tier-01.js';
 
@@ -121,16 +122,22 @@ function compatDecimalCombinations(n: CoreBigNumber, k: CoreBigNumber, replaceme
   )
     return nativeCount(n, k);
   const Decimal = n.constructor as typeof CoreBigNumber;
-  const other = replacement ? n.minus(1) : n.minus(k);
-  const [smaller, larger] = k.lt(other) ? [k, other] : [other, k];
+  // Compatibility decimals rebuild their coefficient fields on every operation.
+  // The loop keeps the mathjs order and the per-step rounding on the native decimal,
+  // then wraps the result once in the caller's constructor.
+  const nn = readDecimal(n);
+  const kk = readDecimal(k);
+  const other = replacement ? nn.minus(1) : nn.minus(kk);
+  const [smaller, larger] = kk.lt(other) ? [kk, other] : [other, kk];
   const iterations = larger.toNumber();
   if (smaller.isZero()) return new Decimal(1);
   if (iterations > MAX_LOOP_ORDER) return nativeCount(n, k);
-  let result = new Decimal(1);
+  const NativeDecimal = smaller.constructor as new (value: number) => CoreBigNumber;
+  let result = new NativeDecimal(1);
   for (let i = 1; i <= iterations; i++) {
     result = result.times(smaller.plus(i)).div(i);
   }
-  return result;
+  return new Decimal(result);
 }
 
 const createSelectedCombinations = /* #__PURE__ */ factory(

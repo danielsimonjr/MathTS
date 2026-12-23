@@ -15,6 +15,7 @@
 
 import { Tensor } from '../Tensor.js';
 import { Index } from '../named-index.js';
+import { assertTensorAllocSize } from '../alloc-limit.js';
 
 /**
  * Concatenate tensors along an existing `axis`.
@@ -70,6 +71,7 @@ export function concatenate(tensors: Tensor[], axis: number): Tensor {
   const joinDim = tensors.reduce((sum, t) => sum + t.shape[ax], 0);
   const outShape = [...first.shape];
   outShape[ax] = joinDim;
+  assertTensorAllocSize('concatenate', outShape);
 
   const outSize = outShape.reduce((a, b) => a * b, 1);
   const outData = new Float64Array(outSize);

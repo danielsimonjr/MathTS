@@ -97,6 +97,8 @@ export class BatchExecutor {
   private bufferPool: BufferPool;
   private operations: BatchOperation[] = [];
   private options: Required<BatchOptions>;
+  /** Uniform buffers acquired for the in-flight batch; released after submit. */
+  private pendingUniformBuffers: GPUBuffer[] = [];
 
   /**
    * Create a new batch executor
@@ -291,13 +293,16 @@ export class BatchExecutor {
       const commandBuffer = encoder.finish();
       this.context.submitCommands([commandBuffer]);
 
-      // Wait for completion if requested
-      if (this.options.waitForCompletion) {
-        await this.context.getDevice().queue.onSubmittedWorkDone();
-      }
-
       // Clear operations
       this.operations = [];
+
+      // Uniform buffers stay in use until the GPU has consumed the submitted work.
+      if (this.options.waitForCompletion) {
+        await this.context.getDevice().queue.onSubmittedWorkDone();
+        this.releasePendingUniforms();
+      } else {
+        this.releasePendingUniformsWhenIdle();
+      }
 
       return {
         success: true,
@@ -305,6 +310,7 @@ export class BatchExecutor {
         duration: performance.now() - start,
       };
     } catch (error) {
+      this.releasePendingUniforms();
       return {
         success: false,
         operationCount,
@@ -331,8 +337,34 @@ export class BatchExecutor {
       this.context.submitCommands([commandBuffer]);
 
       this.operations = [];
+      this.releasePendingUniformsWhenIdle();
     } catch {
+      this.releasePendingUniforms();
       // Fire and forget - errors are ignored
+    }
+  }
+
+  /** Return uniform buffers acquired while encoding the last batch to the pool. */
+  private releasePendingUniforms(): void {
+    for (const buffer of this.pendingUniformBuffers) {
+      this.bufferPool.release(buffer);
+    }
+    this.pendingUniformBuffers = [];
+  }
+
+  /** Release this batch's uniforms after the GPU finishes the submitted work. */
+  private releasePendingUniformsWhenIdle(): void {
+    const pending = this.pendingUniformBuffers;
+    this.pendingUniformBuffers = [];
+    const release = (): void => {
+      for (const buffer of pending) {
+        this.bufferPool.release(buffer);
+      }
+    };
+    try {
+      void this.context.getDevice().queue.onSubmittedWorkDone().then(release, release);
+    } catch {
+      release();
     }
   }
 
@@ -419,6 +451,7 @@ export class BatchExecutor {
     }
 
     const buffer = this.bufferPool.acquireUniformBuffer(16, 'batch-params');
+    this.pendingUniformBuffers.push(buffer);
     this.context.writeBuffer(buffer, data);
     return buffer;
   }

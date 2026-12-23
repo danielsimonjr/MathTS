@@ -77,6 +77,26 @@ describe('WorkbookExecutor - runReport', () => {
     );
   });
 
+  it('refuses a long dependency ring without overflowing the stack', async () => {
+    const n = 8000;
+    const cells: Workbook['cells'] = [];
+    for (let i = 0; i < n; i++) {
+      cells.push({
+        id: `c${i}`,
+        type: 'code',
+        content: '1',
+        dependsOn: [`c${(i + 1) % n}`],
+      });
+    }
+    const started = Date.now();
+    const report = await new WorkbookExecutor(makeWorkbook(cells)).runReport();
+    expect(Date.now() - started).toBeLessThan(5000);
+    expect(report.ok).toBe(false);
+    expect(report.cells.some((c) => c.status === 'error' && /cycle/i.test(c.error ?? ''))).toBe(
+      true
+    );
+  });
+
   it('should NOT inject transitive dependencies into scope', async () => {
     // c depends only on b; it references `a`, which is b's dependency, not c's.
     const wb = makeWorkbook([

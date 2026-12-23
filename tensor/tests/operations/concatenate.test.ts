@@ -148,6 +148,15 @@ describe('concatenate', () => {
     expect(maxAbsDiff(c.data, data)).toBe(0);
   });
 
+  it('rejects a concatenation whose result exceeds the dense cap', () => {
+    const left = new Tensor([50_000_001], new Float64Array(50_000_001));
+    expect(() => concatenate([left, left], 0)).toThrow(
+      new RangeError(
+        'concatenate: result too large (100000002 exceeds limit of 100000000 elements)'
+      )
+    );
+  });
+
   it('14. 3-D tensor concatenation along middle axis', () => {
     // Two 2×2×3 tensors concatenated along axis 1 → 2×4×3
     const t1 = new Tensor([2, 2, 3], new Float64Array(12).fill(1));

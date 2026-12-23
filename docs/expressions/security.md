@@ -34,6 +34,12 @@ User code cannot reach:
 - Node.js built-ins (`process`, `require`, `Buffer`)
 - The host application's variables
 
+When a scope value is a promise, or a function in the scope returns one, the
+evaluator observes a rejection so an ignored result does not end the process.
+The value itself is unchanged: a caller that awaits it still receives the
+rejection or the fulfilled result. The default safe policy still refuses a
+promise as a result.
+
 A user expression can only read variables that are explicitly placed in the
 scope you provide:
 
@@ -46,6 +52,26 @@ evaluate('x * 2', scope); // 6 — reads x from scope
 // Cannot escape scope:
 evaluate('process.exit(1)'); // throws: Undefined symbol 'process'
 evaluate('globalThis'); // throws: Undefined symbol 'globalThis'
+```
+
+The namespace holds math values and functions that are synchronous and stateless. These are
+not in it, and the host calls them directly:
+
+- functions that change what later calls of the process read: the unit registry and the unit
+  system (`setUnitSystem`, `newUnitSystem`, `removeUnit`, ...), the exchange rates, the seeds of
+  the random generators and the worker pools;
+- objects that group functions (`math`, `scipyConstants`, `$UnitSystem`, ...). Their functions
+  have a name of their own where an expression can use them (`value`, `convert_temperature`);
+- the internal `factory_*` names.
+
+An asynchronous function (`chiSquareTest`, `pageRank`, `parallelRomberg`, ...) throws a
+`TypeError` in the call: an expression cannot wait for a result. A function that has synchronous
+signatures too keeps those (`parallelStatMax(1, 2)`).
+
+```typescript
+evaluate('setUnitSystem("us")'); // throws: Undefined function "setUnitSystem"
+evaluate('chiSquareTest(x)', { x: [1, 2] }); // throws: ... is asynchronous
+await chiSquareTest([1, 2], [1, 2]); // the host waits for it
 ```
 
 By default `evaluate()` rejects scope-mutating expressions. Assignment (`y = 99`)
@@ -71,6 +97,8 @@ evaluate('y = 99', scope, { unsafe: true }); // 99 — writes y to scope
 | Access JavaScript globals | No        | Not in scope                                            |
 | Call arbitrary JS code    | No        | No code generation                                      |
 | Import modules            | No        | `import` is a forbidden function                        |
+| Change process settings   | No        | Units, exchange rates, seeds, pools: the host sets them |
+| Call async functions      | No        | A `TypeError` in the call; the host waits for them      |
 | Build objects from JSON   | No        | `reviver` is not in the expression scope                |
 | Access the file system    | No        | Not in scope                                            |
 | Infinite loops            | Partially | `for`/`while` don't exist; recursion can stack-overflow |

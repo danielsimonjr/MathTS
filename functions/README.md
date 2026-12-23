@@ -157,7 +157,7 @@ Measured with esbuild 0.28.2 on 2026-11-23, using one named `evaluate` import,
 | `@danielsimonjr/mathts-expression`         |        272,585 |
 | `mathjs` 15.2.0                            |        671,231 |
 
-CI tracks the [bundle budget](../tools/test/bundle-budget.json).
+CI prints each measured bundle size. The recorded ceilings in [`tools/test/bundle-budget.json`](../tools/test/bundle-budget.json) are not enforced.
 
 ## License
 

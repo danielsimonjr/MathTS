@@ -47,7 +47,11 @@ export function decimalTextToRat(text: string): Rat | null {
 /** The number of significant digits in the shortest text of a double. */
 function significantDigits(text: string): number {
   const mantissa = text.replace(/^-/, '').replace(/e.*$/, '').replace('.', '');
-  return mantissa.replace(/^0+/, '').replace(/0+$/, '').length;
+  let start = 0;
+  while (start < mantissa.length && mantissa.charCodeAt(start) === 48) start++;
+  let end = mantissa.length;
+  while (end > start && mantissa.charCodeAt(end - 1) === 48) end--;
+  return end - start;
 }
 
 /**

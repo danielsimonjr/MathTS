@@ -1,4 +1,5 @@
 import { scaledDiagonalProduct } from './diagonal-product';
+import { checkedMul, checkLen } from '../ops/bounds';
 
 /**
  * Dense matrix decompositions: LU, QR, Cholesky, inverse, determinant.
@@ -86,12 +87,18 @@ export function matrix_lu_decompose(
   u_out: Float64Array,
   perm_out: Int32Array
 ): i32 {
+  const nn = checkedMul(n, n);
+  checkLen(a.length, nn);
+  checkLen(l_out.length, nn);
+  checkLen(u_out.length, nn);
+  checkLen(perm_out.length, n);
+  if (n == 0) return 0;
   // The elimination happens in place in `u_out` (no internal allocation: the stub
   // runtime never frees, so a scratch array here leaked n*n*8 bytes per call). After
   // we're done, L lives below the diagonal and U on/above; the final split moves L
   // into l_out and zeroes it in u_out.
   const work = u_out;
-  for (let i = 0; i < n * n; i++) work[i] = a[i];
+  for (let i = 0; i < nn; i++) work[i] = a[i];
 
   for (let i = 0; i < n; i++) perm_out[i] = i;
 
@@ -186,11 +193,16 @@ export function matrix_qr_decompose(
   // five arguments pass `undefined`, which arrives as null.
   v_work: Float64Array | null
 ): i32 {
+  const mn = checkedMul(m, n);
+  const mm = checkedMul(m, m);
+  checkLen(a.length, mn);
+  checkLen(q_out.length, mm);
+  checkLen(r_out.length, mn);
   // R starts as a copy of A; we annihilate the below-diagonal entries.
-  for (let i = 0; i < m * n; i++) r_out[i] = a[i];
+  for (let i = 0; i < mn; i++) r_out[i] = a[i];
 
   // Q starts as the identity; we accumulate reflectors into it.
-  for (let i = 0; i < m * m; i++) q_out[i] = 0.0;
+  for (let i = 0; i < mm; i++) q_out[i] = 0.0;
   for (let i = 0; i < m; i++) q_out[i * m + i] = 1.0;
 
   const minDim: i32 = m < n ? m : n;
@@ -307,7 +319,10 @@ export function matrix_qr_decompose(
  * `L[i,j] = (A[i,j] - sum_k L[i,k] * L[j,k]) / L[j,j]` for i > j.
  */
 export function matrix_cholesky(a: Float64Array, n: i32, l_out: Float64Array): i32 {
-  for (let i = 0; i < n * n; i++) l_out[i] = 0.0;
+  const nn = checkedMul(n, n);
+  checkLen(a.length, nn);
+  checkLen(l_out.length, nn);
+  for (let i = 0; i < nn; i++) l_out[i] = 0.0;
 
   for (let i = 0; i < n; i++) {
     for (let j = 0; j <= i; j++) {
@@ -345,8 +360,13 @@ export function matrix_inverse(
   result: Float64Array,
   work: Float64Array
 ): i32 {
+  const nn = checkedMul(n, n);
+  checkLen(a.length, nn);
+  checkLen(result.length, nn);
+  checkLen(work.length, nn);
+  if (n == 0) return 0;
   // Copy A into the work buffer; LU will eliminate in place.
-  for (let i = 0; i < n * n; i++) work[i] = a[i];
+  for (let i = 0; i < nn; i++) work[i] = a[i];
 
   // The row permutation lives in `work`'s tail when the caller sized it n*n + n (the
   // stub runtime never frees, so an internal array leaked n*4 bytes per call); a caller
@@ -445,7 +465,10 @@ export function matrix_inverse(
  * `work` is a scratch Float64Array of length >= n*n.
  */
 export function matrix_determinant(a: Float64Array, n: i32, work: Float64Array): f64 {
-  for (let i = 0; i < n * n; i++) work[i] = a[i];
+  const nn = checkedMul(n, n);
+  checkLen(a.length, nn);
+  checkLen(work.length, nn);
+  for (let i = 0; i < nn; i++) work[i] = a[i];
 
   // Only the parity of the row swaps matters, so no permutation array is kept (one was
   // allocated and never read, leaking n*4 bytes per call under the stub runtime).

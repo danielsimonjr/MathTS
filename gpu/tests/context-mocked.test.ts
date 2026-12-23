@@ -170,6 +170,11 @@ describe('GPUContext (mocked WebGPU)', () => {
     // Test readBuffer
     const result = await ctx.readBuffer(buffer);
     expect(result).toBeDefined();
+    await expect(ctx.readBuffer(buffer, -1)).rejects.toThrow(RangeError);
+    await expect(ctx.readBuffer(buffer, 0, 32)).rejects.toThrow(RangeError);
+    await expect(ctx.readBuffer(buffer, 8, 16)).rejects.toThrow(RangeError);
+    const empty = await ctx.readBuffer(buffer, 16, 0);
+    expect(empty.byteLength).toBe(0);
 
     // Test submitCommands
     ctx.submitCommands([]);

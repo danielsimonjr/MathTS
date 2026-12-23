@@ -35,8 +35,11 @@ function _applyWindowInplace(buf: Float64Array, windowType: i32): void {
   }
 }
 
-/** Next power of 2 >= n. */
+const MAX_POW2_I32: i32 = 0x40000000;
+
+/** Next power of 2 >= n, or -1 if n is outside [1, 2^30]. */
 function _nextPow2(n: i32): i32 {
+  if (n <= 0 || n > MAX_POW2_I32) return -1;
   let p: i32 = 1;
   while (p < n) p <<= 1;
   return p;
@@ -147,13 +150,15 @@ export function welch_psd_f64(
   windowType: i32,
 ): Float64Array {
   const n: i32 = samples.length;
-  if (n < frameLength || frameLength < 2 || overlap >= frameLength) {
+  if (n < frameLength || frameLength < 2 || overlap < 0 || overlap >= frameLength) {
     return new Float64Array(0);
   }
   // The kernel zero-pads each frame to the next power of two, so bin k sits at k / nextPow2(frame).
   // That is the spectrum of the frame only for a power-of-two frame; any other frame would get its
   // bins on the wrong grid, so it returns empty (the caller then takes its exact-length path).
-  if ((frameLength & (frameLength - 1)) != 0) return new Float64Array(0);
+  if ((frameLength & (frameLength - 1)) != 0 || frameLength > (MAX_POW2_I32 >> 1)) {
+    return new Float64Array(0);
+  }
 
   const psdLen: i32 = frameLength / 2 + 1;
   const psd = new Float64Array(psdLen);
@@ -286,11 +291,13 @@ export function chirp_z_transform_f64(
   phiStepIm: f64,
 ): Float64Array {
   const n: i32 = samples.length;
-  if (n == 0 || m == 0) return new Float64Array(0);
+  if (n <= 0 || m <= 0) return new Float64Array(0);
 
-  // L = next power of 2 >= N+M-1
-  const lMin: i32 = n + m - 1;
-  const l: i32 = _nextPow2(lMin);
+  // L = next power of 2 >= N+M-1; 2*L must stay within signed i32.
+  const lMin64: i64 = (<i64>n) + (<i64>m) - 1;
+  if (lMin64 <= 0 || lMin64 > (<i64>(MAX_POW2_I32 >> 1))) return new Float64Array(0);
+  const l: i32 = _nextPow2(<i32>lMin64);
+  if (l <= 0) return new Float64Array(0);
 
   // arg(W) — the angle of the step complex number
   const argW: f64 = Math.atan2(phiStepIm, phiStepRe);
