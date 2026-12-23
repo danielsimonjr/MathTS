@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { interpnLinearWasm } from '../../src/wasm/interpolation/interpn-wasm.js';
+import { interpnLinearWasm } from '../../../src/wasm/interpolation/interpn-wasm.js';
 import {
   chirpZTransformDispatch,
   chirpZTransformJS,
   welchPSDDispatch,
   welchPSDJS,
-} from '../../src/wasm/signal/wasm-bridge.js';
+} from '../../../src/wasm/signal/wasm-bridge.js';
 import { WASMBackend } from '@danielsimonjr/mathts-matrix';
 import {
   overrideWasmPolicy,
