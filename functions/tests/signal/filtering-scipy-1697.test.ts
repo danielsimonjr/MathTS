@@ -423,7 +423,10 @@ describe('windows and sequences (rows 8, 9, 34, 35, 43)', () => {
     expect(kaiserBeta(65)).toBeCloseTo(6.20426, 12);
     expectTypeError(kaiserAtten, '3', 0.1);
     expectTypeError(kaiserBeta, null);
-    expectRangeError(kaiserAtten, 10, NaN);
+    expect(kaiserAtten(10, NaN)).toBeNaN();
+    expect(kaiserAtten(NaN, 0.1)).toBeNaN();
+    expect(kaiserBeta(NaN)).toBeNaN();
+    expectRangeError(kaiserAtten, 10, Infinity);
   });
 
   it('checkCOLA and checkNOLA match', () => {

@@ -153,6 +153,7 @@ function assertKaiserNumber(fn: string, name: string, v: unknown): void {
  * kaiserAtten(211, 0.0375); // 64.48099630593983
  */
 export function kaiserAtten(numtaps: number, width: number): number {
+  if (Number.isNaN(numtaps) || Number.isNaN(width)) return NaN;
   assertKaiserNumber('kaiserAtten', 'numtaps', numtaps);
   assertKaiserNumber('kaiserAtten', 'width', width);
   return 2.285 * (numtaps - 1) * Math.PI * width + 7.95;
@@ -163,11 +164,12 @@ export function kaiserAtten(numtaps: number, width: number): number {
  * matching `scipy.signal.kaiser_beta(a)`. The result is `0` (a rectangular window) for `a <= 21`.
  *
  * @param a - Desired attenuation in the stopband and maximum ripple in the passband (dB)
- * @returns Shape parameter for a Kaiser window
+ * @returns Shape parameter for a Kaiser window; `NaN` for a `NaN` argument
  * @example
  * kaiserBeta(65); // 6.20426
  */
 export function kaiserBeta(a: number): number {
+  if (Number.isNaN(a)) return NaN;
   assertKaiserNumber('kaiserBeta', 'a', a);
   if (a > 50) return 0.1102 * (a - 8.7);
   if (a > 21) return 0.5842 * Math.pow(a - 21, 0.4) + 0.07886 * (a - 21);
