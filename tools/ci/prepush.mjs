@@ -61,7 +61,7 @@ if (binaryAvailable('repo-tools')) {
     : undefined;
   console.log(
     'prepush: skipping the code-docs check — the `repo-tools` global binary is not installed.\n' +
-      `  CI runs it (Architecture docs job); to run it locally: npm install --global @danielsimonjr/repo-tools@${pin ?? '<version pinned in .github/workflows/ci.yml>'}`
+      `  CI runs it (Architecture docs job); to run it locally: npm install --global --ignore-scripts @danielsimonjr/repo-tools@${pin ?? '<version pinned in .github/workflows/ci.yml>'}`
   );
 }
 

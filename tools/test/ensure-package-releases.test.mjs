@@ -412,8 +412,13 @@ test('release.yml runs the tag step before the changesets action', () => {
   assert.ok(stepsAt > 0, 'the release job has no steps');
   assert.doesNotMatch(
     job.slice(0, stepsAt),
-    /^ {4}if:/m,
-    'the Version job must not be gated: the version PR step has to run while releases are off'
+    /RELEASES_ENABLED/,
+    'the Version job must not be gated on RELEASES_ENABLED: the version PR step has to run while releases are off'
+  );
+  assert.match(
+    job.slice(0, stepsAt),
+    /github\.event\.repository\.default_branch/,
+    'the Version job runs only on the default branch'
   );
   assert.ok(
     tagStep < actionStep,
@@ -438,7 +443,7 @@ test('release.yml runs the tag step before the changesets action', () => {
   assert.ok(publishJob, 'the publish job is missing');
   assert.match(
     publishJob,
-    /if: vars\.RELEASES_ENABLED == 'true' && needs\.release\.outputs\.versions_bumped == 'true'/
+    /vars\.RELEASES_ENABLED == 'true' && needs\.release\.outputs\.versions_bumped == 'true'/
   );
 
   const publishYaml = readFileSync(publishWorkflow, 'utf8');

@@ -173,6 +173,12 @@ jobs:
           node --test tools/test/classify-pr-changes.test.mjs
           node --test tools/test/docs-only-ci-guard.test.mjs
 
+      # Rules for the files under .github: action pins, expressions in program text, token
+      # permissions and checkout credentials. The file also runs the steps of the mathjs
+      # oracle check. It reads .github only, so it needs no build.
+      - name: Workflow rules
+        run: node --test tools/test/workflow-policy.test.mjs
+
       # challenger-pr1753 fails on any runtime import cycle in compat/src (and pins the
       # docs-only manifest guard and three bundle-budget checks). It reads source files only.
       - name: Tracked directory layout
@@ -248,7 +254,7 @@ jobs:
       # bare gh-pages repository and stub npm and curl programs.
       - name: Site generators and Site workflow
         if: steps.changes.outputs.non_code != 'true'
-        run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs tools/test/dependabot-lock-workflow.test.mjs
+        run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs tools/test/release-workflow.test.mjs tools/test/dependabot-lock-workflow.test.mjs
 
       # Domain derivation of the generated functions export index: a name the curated
       # reference text lists in two sections needs an explicit DOMAIN_SUPPLEMENT home.
@@ -419,7 +425,7 @@ jobs:
       # step sees the change.
       - name: Setup Node.js 22 (changesets CLI)
         if: steps.changes.outputs.non_code != 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22.x
 
@@ -527,7 +533,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.compat_test_only != 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22.x
 
@@ -676,7 +682,7 @@ jobs:
 
       - name: Setup Node.js ${{ matrix.node-version }}
         if: steps.changes.outputs.non_code != 'true' || (steps.changes.outputs.docs_gates == 'true' && matrix.node-version == '22.x')
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ matrix.node-version }}
 
@@ -837,7 +843,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22.x
 
@@ -920,7 +926,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22.x
 
@@ -969,7 +975,7 @@ jobs:
 
       - name: Setup Node.js 22
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22.x
 
@@ -1030,7 +1036,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: steps.changes.outputs.non_code != 'true' && steps.changes.outputs.full_suite == 'true'
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: false
@@ -1119,13 +1125,16 @@ jobs:
       # documents, so this job needs no Bun, no install of the workspace and no build.
       - name: Setup Node.js 22
         id: setup_node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22.x
 
+      # No lockfile pins this install, so the packages under repo-tools resolve when the job
+      # runs. `--ignore-scripts` keeps their install scripts from running. The tool is one
+      # bundled file and needs none of them.
       - name: Install repo-tools
         id: install_repo_tools
-        run: npm install --global "@danielsimonjr/repo-tools@${REPO_TOOLS_VERSION}"
+        run: npm install --global --ignore-scripts "@danielsimonjr/repo-tools@${REPO_TOOLS_VERSION}"
 
       # Each architecture document ends with a Verification table of counts that the parse of the
       # source gives. The check exits 1 when a document claims a count that the parse does not
