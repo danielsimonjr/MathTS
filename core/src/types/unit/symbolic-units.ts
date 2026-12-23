@@ -278,7 +278,7 @@ function parseAndEvalUnits(
       return inner;
     }
     // Number literal, optionally immediately followed by a unit token (e.g. `5 m`, `200 cm`)
-    const numMatch = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(src.slice(pos));
+    const numMatch = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(src.slice(pos));
     if (numMatch) {
       pos += numMatch[0].length;
       const n = Number(numMatch[0]);

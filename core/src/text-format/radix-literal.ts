@@ -8,6 +8,8 @@
  * decimal expansion, which {@link radixLiteralDecimalText} writes out.
  */
 
+import { trimRadixFractionZeros } from './decimal-text.js';
+
 /** A radix number text, read exactly. */
 export interface RadixLiteral {
   /** The signed integer of all the digits (integer and fraction part), word size applied. */
@@ -132,6 +134,6 @@ export function radixLiteralDecimalText(literal: RadixLiteral): string {
   n *= 5n ** BigInt(scale);
   let text = n.toString().padStart(scale + 1, '0');
   text = text.slice(0, -scale) + '.' + text.slice(-scale);
-  text = text.replace(/\.?0+$/, '');
+  text = trimRadixFractionZeros(text);
   return (negative && n !== 0n ? '-' : '') + text;
 }
