@@ -388,3 +388,20 @@ describe('polynomial objects (scipy 1.18.1 coefficients)', () => {
     expect(jacobi(9, 0.3, 1.2).eval(0.7)).toBeCloseTo(math.jacobiP(9, 0.3, 1.2, 0.7) as number, 12);
   });
 });
+
+describe('HurwitzLerchPhi left of -1', () => {
+  it('keeps its digits for a large |z|', () => {
+    // mpmath 1.3 at 30 digits: the integral t^(s-1) exp(-a t) / (1 - z exp(-t)) / Gamma(s).
+    const cases = [
+      [-44.66962199517152, 1, 5.05805391108374, 0.005357931097031892],
+      [-46.79499796466116, 0.5007488714547664, 1.025422801583373, 0.04411247819865508],
+      [-55.06939621439605, 2, 4.595360022806877, 0.0013579732274961647],
+      [-57.649891286819425, 1.1656099682895091, 1.9505430696362265, 0.016734517470048445],
+      [-59.80707844879333, 0.48160254858104634, 5.921524741827177, 0.007619189388850612],
+      [-11.760392746985628, 0.4068137929576682, 2.84544796624399, 0.05961070782156954],
+    ];
+    for (const [z, s, a, expected] of cases) {
+      expect(Math.abs((HurwitzLerchPhi(z, s, a) as number) / expected - 1)).toBeLessThan(1e-13);
+    }
+  });
+});

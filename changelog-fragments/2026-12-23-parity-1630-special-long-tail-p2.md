@@ -8,4 +8,5 @@
 
 ### Fixed
 
+- `lerchPhi(z, s, a)` for `z` below -1.05 lost its digits as `|z|` grew, up to a wrong order of magnitude near `z = -30`. It now has a relative error below 1e-14 (#1630).
 - `kelvinKeip(x)` keeps full precision for a small `x`; the relative error was 3e-11 at `x = 0.001` and grew as `x` decreased.
