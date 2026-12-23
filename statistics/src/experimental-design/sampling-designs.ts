@@ -3,7 +3,8 @@
  * and Mathcad Monte Carlo simulation (`montecarlo`) with distribution specifiers
  * (`Normal`, `LogNormal`, `Uniform`, `Weibull`).
  */
-import { cholesky } from '@danielsimonjr/mathts-matrix/internal';
+import { assertAllocSize, cholesky } from '@danielsimonjr/mathts-matrix/internal';
+import { assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
 import { LatinHypercube } from '../distribution-functions/qmc.js';
 import { normalDist } from '../families/normal.js';
 import { logNormalDist } from '../families/log-normal.js';
@@ -22,6 +23,20 @@ import {
 
 /** Optimization criterion for {@link lhsdesign}. */
 export type LhsCriterion = 'maximin' | 'correlation' | 'none';
+
+/**
+ * Largest `n * p` sample that `lhsdesign` and `lhsnorm` allocate as nested arrays.
+ *
+ * `lhsdesign(4000, 2500, { criterion: 'none' })` took 354 ms and about 985 MB.
+ */
+const MAX_LHS_SAMPLE_ELEMENTS = 10_000_000;
+
+/**
+ * Largest maximin work `iterations * n * n * p` that `lhsdesign` accepts.
+ *
+ * `lhsdesign(2000, 2000)` with the default 5 maximin iterations took 18.5 s.
+ */
+const MAX_LHS_MAXIMIN_WORK = 40_000_000_000;
 
 /** Options for {@link lhsdesign}. */
 export interface LhsDesignOptions {
@@ -59,6 +74,12 @@ export interface LhsDesignOptions {
 export function lhsdesign(n: number, p: number, opts?: LhsDesignOptions): number[][] {
   const nRows = assertDoePositiveInt('lhsdesign', 'n', n);
   const nCols = assertDoePositiveInt('lhsdesign', 'p', p);
+  if (nRows > MAX_LHS_SAMPLE_ELEMENTS / nCols) {
+    throw new RangeError(
+      `lhsdesign: result too large (${nRows}×${nCols} exceeds limit of ${MAX_LHS_SAMPLE_ELEMENTS} elements)`
+    );
+  }
+  assertAllocSize('lhsdesign', [nRows, nCols]);
 
   const smooth = opts?.smooth ?? 'on';
   if (smooth !== 'on' && smooth !== 'off') {
@@ -72,9 +93,18 @@ export function lhsdesign(n: number, p: number, opts?: LhsDesignOptions): number
     opts?.iterations === undefined
       ? 5
       : assertDoePositiveInt('lhsdesign', 'iterations', opts.iterations);
+  assertLoopOrder('lhsdesign', 'iterations', iterations);
 
   const scramble = smooth === 'on';
   const totalIter = criterion === 'none' || nRows <= 1 ? 1 : iterations;
+  if (criterion === 'maximin' && nRows > 1) {
+    const pairs = (nRows * (nRows - 1)) / 2;
+    if (totalIter > MAX_LHS_MAXIMIN_WORK / (pairs * nCols)) {
+      throw new RangeError(
+        `lhsdesign: maximin search of ${nRows}×${nCols} over ${totalIter} iterations exceeds the supported work limit`
+      );
+    }
+  }
   const rng = makeInternalRng('lhsdesign', opts?.seed);
 
   let bestSample: number[][] | null = null;
@@ -199,6 +229,12 @@ export function lhsnorm(
     throw new RangeError(`lhsnorm: sigma must be a ${p}x${p} matrix matching mu length`);
   }
   const nRows = assertDoePositiveInt('lhsnorm', 'n', n);
+  if (nRows > MAX_LHS_SAMPLE_ELEMENTS / p) {
+    throw new RangeError(
+      `lhsnorm: result too large (${nRows}×${p} exceeds limit of ${MAX_LHS_SAMPLE_ELEMENTS} elements)`
+    );
+  }
+  assertAllocSize('lhsnorm', [nRows, p]);
   const smooth = opts?.smooth ?? 'on';
   if (smooth !== 'on' && smooth !== 'off') {
     throw new TypeError("lhsnorm: smooth must be 'on' or 'off'");

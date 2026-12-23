@@ -23,6 +23,7 @@ import {
   pageShapeSize,
   type PageArrayInput,
 } from './tensor-bridge.js';
+import { assertAllocSize } from '../../bridge/allocation.js';
 
 /** Padding mode for {@link ArrayFilter}. */
 export type ArrayFilterPadding = 'fixed' | 'periodic' | 'reversed' | number;
@@ -487,6 +488,7 @@ export function ArrayResample(
       );
     }
   }
+  assertAllocSize('ArrayResample', dims);
 
   let curShape = [...buf.shape];
   let curData = buf.data;
@@ -501,6 +503,7 @@ export function ArrayResample(
     const inner = pageShapeSize(curShape.slice(axis + 1));
     const nextShape = curShape.slice();
     nextShape[axis] = nOut;
+    assertAllocSize('ArrayResample', nextShape);
     const nextData = new Float64Array(outer * nOut * inner);
     const lineIn = new Float64Array(nIn);
 

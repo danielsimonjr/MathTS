@@ -1199,6 +1199,41 @@ function factorMultivariate(expr: string, vars: string[]): { text: string; count
   return { text: parts.join('*'), count };
 }
 
+/** Replace each `-` and the whitespace around it with ` + -`. */
+function replaceSpacedMinus(text: string): string {
+  let out = '';
+  let cursor = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] !== '-') continue;
+    let left = i;
+    while (left > cursor && /\s/.test(text[left - 1]!)) left--;
+    let right = i + 1;
+    while (right < text.length && /\s/.test(text[right]!)) right++;
+    out += text.slice(cursor, left) + ' + -';
+    cursor = right;
+    i = right - 1;
+  }
+  return out + text.slice(cursor);
+}
+
+/** Split on `+`, dropping the whitespace that touches each plus. */
+function splitOnPlus(text: string): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] !== '+') continue;
+    let left = i;
+    while (left > start && /\s/.test(text[left - 1]!)) left--;
+    let right = i + 1;
+    while (right < text.length && /\s/.test(text[right]!)) right++;
+    parts.push(text.slice(start, left));
+    start = right;
+    i = right - 1;
+  }
+  parts.push(text.slice(start));
+  return parts;
+}
+
 /**
  * Factor an expression string.
  *
@@ -1307,8 +1342,8 @@ export function factor(expr: string): string {
   }
 
   // Normalize subtraction so negative terms are handled as "+ -coeff*var"
-  const normalized = expr.replace(/\s*-\s*/g, ' + -');
-  const terms = normalized.split(/\s*\+\s*/).filter((t) => t.trim() !== '');
+  const normalized = replaceSpacedMinus(expr);
+  const terms = splitOnPlus(normalized).filter((t) => t.trim() !== '');
   if (terms.length < 2) return expr;
 
   const coeffs: number[] = [];

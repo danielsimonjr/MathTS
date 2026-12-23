@@ -227,6 +227,7 @@ export function diags(
     const n = first.length + Math.abs(offsetList[0]);
     rows = n;
     cols = n;
+    assertSparseShape('diags', rows, cols);
   }
 
   const rIdx: number[] = [];

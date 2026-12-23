@@ -556,6 +556,7 @@ describe('Group B: Batched & MATLAB page ops + Wolfram Array algebra (#1703)', (
     ).toBe(70);
 
     expect(ArrayResample([0, 10], 5, { method: 'linear' })).toEqual([0, 2.5, 5, 7.5, 10]);
+    expect(() => ArrayResample([1, 2, 3], 100000001)).toThrow(RangeError);
     expect(ArrayResample([0, 10], 3, { method: 'nearest' })).toEqual([0, 10, 10]);
     expectVecClose(
       ArrayResample([0, 1, 4, 9], 4, { method: 'cubic' }) as number[],

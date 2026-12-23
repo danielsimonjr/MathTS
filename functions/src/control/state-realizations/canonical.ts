@@ -39,6 +39,22 @@ import {
 } from '../system-kernels/model-access.js';
 import { blockDiagonalSchur, normalizeModalBasis } from './block-schur.js';
 import { transposeRealization } from './reduction.js';
+import { assertAllocSize } from '../../shared/limits.js';
+
+/**
+ * Largest state count `rss` and `drss` accept.
+ *
+ * Both build a random orthogonal basis with a full QR factorization. `rss(1024)` took
+ * 8.9 s on this host; `rss(2000)` did not finish in 20 s.
+ */
+const MAX_RANDOM_MODEL_STATES = 1024;
+
+/**
+ * Largest nested matrix `rss` and `drss` allocate (`n×n`, `n×m`, `p×n`, or `p×m`).
+ *
+ * `rss(2, 1e6, 1)` took 3.0 s and about 817 MB. `rss(2, 1e7, 1)` did not finish in 20 s.
+ */
+const MAX_RANDOM_MODEL_ELEMENTS = 2_000_000;
 
 /** Result of {@link canon}. */
 export interface CanonicalFormResult {
@@ -449,6 +465,27 @@ function randomModel(
       throw new RangeError(`${name}: ${label} must be an integer >= ${lowest}, got ${String(v)}`);
     }
   }
+  if (n > MAX_RANDOM_MODEL_STATES) {
+    throw new RangeError(
+      `${name}: n = ${n} exceeds the supported maximum of ${MAX_RANDOM_MODEL_STATES}`
+    );
+  }
+  for (const dims of [
+    [n, n],
+    [n, m],
+    [p, n],
+    [p, m],
+  ] as const) {
+    if (dims[0] > 0 && dims[1] > MAX_RANDOM_MODEL_ELEMENTS / dims[0]) {
+      throw new RangeError(
+        `${name}: result too large (${dims[0]}×${dims[1]} exceeds limit of ${MAX_RANDOM_MODEL_ELEMENTS} elements)`
+      );
+    }
+  }
+  assertAllocSize(name, [n, n]);
+  assertAllocSize(name, [n, m]);
+  assertAllocSize(name, [p, n]);
+  assertAllocSize(name, [p, m]);
   const seed = options.seed;
   if (seed !== undefined && typeof seed !== 'number' && typeof seed !== 'string') {
     throw new TypeError(`${name}: seed must be a number or a string`);

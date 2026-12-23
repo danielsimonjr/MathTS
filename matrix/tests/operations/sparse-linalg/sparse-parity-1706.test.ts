@@ -781,6 +781,12 @@ describe('onenormest, expmMultiply, funmMultiplyKrylov, lobpcg, eigsSparse (#170
     expect(() => Reflect.apply(spones, undefined, ['bad'])).toThrow(TypeError);
     expect(() => Reflect.apply(spfun, undefined, ['not-fn', zero3])).toThrow(TypeError);
     expect(() => Reflect.apply(sparseEye, undefined, [2.5])).toThrow(TypeError);
+    expect(() => SparseMatrix.zeros(100000001, 1)).toThrow(RangeError);
+    expect(() => SparseMatrix.identity(100000001)).toThrow(RangeError);
+    expect(() => sparseEye(1, 100000001)).toThrow(RangeError);
+    expect(() => spalloc(100000001, 1)).toThrow(RangeError);
+    expect(() => diags([1, 2, 3], 100000000)).toThrow(RangeError);
+    expect(SparseMatrix.zeros(3, 4).shape).toEqual([3, 4]);
     expect(() => Reflect.apply(sparseMatrixPower, undefined, [zero3, 1.5])).toThrow(TypeError);
     expect(() => Reflect.apply(etree, undefined, [zero3, 'bad-mode'])).toThrow(TypeError);
     expect(() => Reflect.apply(bicg, undefined, [zero3, 'not-a-vec'])).toThrow(TypeError);
