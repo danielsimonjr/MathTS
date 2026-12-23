@@ -233,6 +233,13 @@ function isCompleteFactoryBundle(factories: unknown): boolean {
  *
  * @param factories - The factory functions to load (`all` for every function).
  * @param config - Configuration options
+ * @param isDefault - Whether the instance shares the module-level classes.
+ * @param matrixOwners - The matrix constructors the instance reports as its own.
+ * @param resultSetOwner - The `ResultSet` class the instance reports as its own.
+ * @param bigNumberOwner - The `BigNumber` class the instance reports as its own.
+ * @param readonlyConfig - A `config` function that replaces the writable one, for an
+ *   instance whose settings no caller may change. Expressions evaluated by the instance
+ *   read the same function.
  * @returns MathTS instance with mathjs-compatible API
  *
  * @example
@@ -252,7 +259,8 @@ export function createCompatInstance(
   isDefault = false,
   matrixOwners?: Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
   resultSetOwner?: typeof instanceSymbols.ResultSet,
-  bigNumberOwner?: typeof instanceSymbols.BigNumber
+  bigNumberOwner?: typeof instanceSymbols.BigNumber,
+  readonlyConfig?: (settings?: Partial<CompatConfig>) => unknown
 ): MathInstance {
   if (!isCompleteFactoryBundle(factories)) {
     return createSelectedCompatInstance(factories, config) as MathInstance;
@@ -551,7 +559,7 @@ export function createCompatInstance(
 
     // Per-instance config — does not mutate the functions singleton; wrapped
     // methods run under runWithConfig(currentConfig, …).
-    config: instanceConfig,
+    config: readonlyConfig ?? instanceConfig,
 
     // Type creation
     complex: baseShims.complex,

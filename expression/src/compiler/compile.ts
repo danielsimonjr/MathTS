@@ -36,6 +36,7 @@ import { worksheetIndexOrigin, shiftIndex } from './index-origin.js';
 import { scopeMap, type CompiledNode, type Scope } from './scope-types.js';
 import { compileUnitOperand } from './unit-operands.js';
 import { isWorksheetNode } from '../node/worksheet-node-shape.js';
+import { observeCompiled } from '../sandbox/observe-promise.js';
 import type { MathNode } from '../node/Node.js';
 
 export { scopeMap };
@@ -143,6 +144,15 @@ export function compile(node: MathNode, mathScope: Record<string, unknown>): Com
  * @returns Evaluation function
  */
 function compileNode(
+  node: MathNode,
+  math: Record<string, unknown>,
+  argNames: Record<string, boolean>,
+  depth: number
+): CompiledNode {
+  return observeCompiled(compileNodeValue(node, math, argNames, depth));
+}
+
+function compileNodeValue(
   node: MathNode,
   math: Record<string, unknown>,
   argNames: Record<string, boolean>,

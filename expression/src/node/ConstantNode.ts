@@ -3,6 +3,7 @@ import { typeOf } from '../guards/is.js';
 import { escapeLatex } from './serialization/latex.js';
 import { constantToMathML } from './serialization/mathml.js';
 import { factory } from '../factory/factory.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import type { MathNode, StringOptions } from './Node.js';
 import {
   jsonTagged,
@@ -198,6 +199,7 @@ export const createConstantNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(ConstantNode);
     return ConstantNode;
   },
   { isClass: true, isNode: true },

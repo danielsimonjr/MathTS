@@ -170,5 +170,25 @@ describe('deep chains (iterative traversals)', () => {
     expect(g.executionOrder[n - 1]).toBe(`c${n - 1}`);
     expect(getDependents(g, 'c0').length).toBe(n - 1);
     expect(getAncestors(g, `c${n - 1}`).length).toBe(n);
+    expect(detectCycles(g)).toEqual([]);
+  });
+
+  it('reports a 20,000-cell dependency ring without overflowing the stack', () => {
+    const n = 20000;
+    const cells: Cell[] = [];
+    for (let i = 0; i < n; i++) {
+      cells.push({
+        id: `c${i}`,
+        type: 'code',
+        content: '0',
+        dependsOn: [`c${(i + 1) % n}`],
+      });
+    }
+    const started = Date.now();
+    const cycles = detectCycles(buildDependencyGraph(cells));
+    expect(Date.now() - started).toBeLessThan(5000);
+    expect(cycles.length).toBeGreaterThan(0);
+    expect(cycles[0]!.length).toBe(n);
+    expect(new Set(cycles[0]).size).toBe(n);
   });
 });

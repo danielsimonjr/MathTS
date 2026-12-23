@@ -1843,6 +1843,11 @@ describe('Edge cases and input validation (never silent NaN)', () => {
 
     expect(() => ErlangB(-1, 5)).toThrow(RangeError);
     expect(() => ErlangB(5, NaN)).toThrow(RangeError);
+    // A server count at or above 2^53 used to leave the recurrence index unchanged.
+    const started = performance.now();
+    expect(ErlangB(1e300, 3)).toBe(0);
+    expect(ErlangC(1e300, 3)).toBe(0);
+    expect(performance.now() - started).toBeLessThan(5_000);
     expect(() => ErlangC(2, 3)).toThrow(RangeError);
     expect(() => QueueingProcess(2, 3, 2, 1)).toThrow(RangeError);
 

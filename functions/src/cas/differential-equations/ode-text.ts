@@ -121,7 +121,7 @@ export function replaceDerivatives(
     const word = /^[A-Za-z_][A-Za-z0-9_]*/.exec(text.slice(i))?.[0];
     if (word === undefined) {
       // A digit run can hold an exponent letter: 1e5.
-      const number = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?/.exec(text.slice(i))?.[0];
+      const number = /^(\d+(?:\.\d*)?|\.\d+)([eE][+-]?\d+)?/.exec(text.slice(i))?.[0];
       out += number ?? text[i];
       i += number?.length ?? 1;
       continue;

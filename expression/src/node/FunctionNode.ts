@@ -1,5 +1,6 @@
 import { isFunctionAssignmentNode, isIndexNode, isNode, isSymbolNode } from '../guards/is.js';
 import { customsFor } from '../sandbox/customs.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { createSubScope } from '../evaluator/scope.js';
 import { factory } from '../factory/factory.js';
 import type { DefaultDependencies } from '../factory/factory.js';
@@ -656,6 +657,7 @@ export const createFunctionNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(FunctionNode);
     return FunctionNode;
   },
   { isClass: true, isNode: true },
