@@ -174,7 +174,7 @@ export class WorkerPool {
       this.handleWorkerError(worker, { message });
     };
     child.on('message', (data: unknown) => {
-      this.handleWorkerMessage(worker, data as WorkerMessage);
+      this.handleWorkerMessage(worker, data);
     });
     child.on('error', (error) => fail(error.message));
     child.on('exit', (code, signal) => fail(`process ended with ${signal ?? `code ${code}`}`));
@@ -199,7 +199,7 @@ export class WorkerPool {
       // assignment (that just sets an inert property). Listeners must be
       // registered via `.on(...)`, and the 'message' event delivers the
       // posted value directly (not wrapped in a MessageEvent).
-      worker.on('message', (data: WorkerMessage) => {
+      worker.on('message', (data: unknown) => {
         this.handleWorkerMessage(worker, data);
       });
       worker.on('error', (error: Error) => {
@@ -211,7 +211,7 @@ export class WorkerPool {
       // Browser Web Worker
       const worker = new Worker(this.workerScript, { type: 'module' });
 
-      worker.onmessage = (event: MessageEvent<WorkerMessage>) => {
+      worker.onmessage = (event: MessageEvent<unknown>) => {
         this.handleWorkerMessage(worker, event.data);
       };
 
@@ -222,9 +222,12 @@ export class WorkerPool {
     }
   }
 
-  private handleWorkerMessage(worker: PoolWorker, message: WorkerMessage): void {
+  private handleWorkerMessage(worker: PoolWorker, raw: unknown): void {
     this.readyWorkers.add(worker);
     this.startupFailures = 0;
+    if (raw === null || typeof raw !== 'object') return;
+    const message = raw as WorkerMessage;
+    if (typeof message.id !== 'string') return;
     const task = this.activeTasks.get(message.id);
     if (!task) {
       // The task is gone (timed out or rejected) but the worker is still a member of the
@@ -241,6 +244,11 @@ export class WorkerPool {
       return;
     }
 
+    // A reply is accepted only from the worker that owns the task.
+    if (task.worker !== worker) {
+      return;
+    }
+
     this.activeTasks.delete(message.id);
     if (task.timeoutHandle) {
       clearTimeout(task.timeoutHandle);
@@ -251,6 +259,8 @@ export class WorkerPool {
       task.resolve(message.data);
     } else if (message.type === 'error') {
       task.reject(new Error(message.error || 'Worker error'));
+    } else {
+      task.reject(new Error('message type'));
     }
 
     // Return worker to pool and process next task
@@ -347,10 +357,20 @@ export class WorkerPool {
       data: task.data,
     };
 
-    if (task.transferables && task.transferables.length > 0) {
-      worker.postMessage(message, task.transferables);
-    } else {
-      worker.postMessage(message);
+    try {
+      if (task.transferables?.length) worker.postMessage(message, task.transferables);
+      else worker.postMessage(message);
+    } catch (err) {
+      this.activeTasks.delete(task.id);
+      this.clearTaskTimer(task);
+      task.reject(err instanceof Error ? err : new Error(String(err)));
+      if (
+        this.workers.includes(worker) &&
+        !this.availableWorkers.includes(worker) &&
+        !this.isBusy(worker)
+      )
+        this.availableWorkers.push(worker);
+      this.processQueue();
     }
   }
 

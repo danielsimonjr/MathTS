@@ -74,7 +74,7 @@ function planChunks(
   options: ChunkOptions = {},
   unbalancedChunkMin: number = 0
 ): ChunkInfo[] {
-  const { balanced } = { ...DEFAULT_CHUNK_OPTIONS, ...options };
+  const { balanced } = normalizeChunkOptions(options);
 
   if (totalElements === 0) {
     return [];
@@ -138,6 +138,26 @@ function planChunks(
 }
 
 /**
+ * Merge chunk options with defaults and reject sizes that would stall or invert a chunk loop.
+ *
+ * @param options - Caller-supplied chunking options
+ * @returns Options with every field filled in
+ */
+function normalizeChunkOptions(options: ChunkOptions): Required<ChunkOptions> {
+  const merged = { ...DEFAULT_CHUNK_OPTIONS, ...options };
+  if (!Number.isFinite(merged.minChunkSize) || merged.minChunkSize <= 0) {
+    throw new RangeError('minChunkSize');
+  }
+  if (!Number.isInteger(merged.maxChunks) || merged.maxChunks < 1) {
+    throw new RangeError('maxChunks');
+  }
+  if (!Number.isFinite(merged.targetChunkSize) || merged.targetChunkSize < 0) {
+    throw new RangeError('targetChunkSize');
+  }
+  return merged;
+}
+
+/**
  * Calculate optimal number of chunks for a given array size
  *
  * @param totalElements - Total number of elements
@@ -145,10 +165,7 @@ function planChunks(
  * @returns Optimal number of chunks
  */
 export function calculateOptimalChunks(totalElements: number, options: ChunkOptions = {}): number {
-  const { minChunkSize, maxChunks, targetChunkSize } = {
-    ...DEFAULT_CHUNK_OPTIONS,
-    ...options,
-  };
+  const { minChunkSize, maxChunks, targetChunkSize } = normalizeChunkOptions(options);
 
   if (totalElements === 0) return 0;
 
@@ -227,7 +244,7 @@ export function chunkFloat64Array(
   data: Float64Array,
   options: ChunkOptions = {}
 ): ChunkResult<Float64Array> {
-  const { minChunkSize } = { ...DEFAULT_CHUNK_OPTIONS, ...options };
+  const { minChunkSize } = normalizeChunkOptions(options);
   return assembleChunks(data.length, options, minChunkSize, data, (start, end) =>
     data.subarray(start, end)
   );

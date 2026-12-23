@@ -1037,7 +1037,7 @@ function isNumber(value) {
  * @returns {boolean} Returns true if value is an integer
  */
 function isInteger(value) {
-  return Math.round(value) == value;
+  return Number.isInteger(value);
 }
 
 // ============================================================================

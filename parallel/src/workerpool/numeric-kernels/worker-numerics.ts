@@ -93,14 +93,14 @@ export function _workerPairwiseSum(xs: ArrayLike<number>, start = 0, end = xs.le
     // Unrolled by 8: this is the leaf of the recursion and where all the time goes. Eight
     // independent accumulators also break the serial dependency chain, which lets the CPU keep
     // several additions in flight.
-    let s0 = 0;
-    let s1 = 0;
-    let s2 = 0;
-    let s3 = 0;
-    let s4 = 0;
-    let s5 = 0;
-    let s6 = 0;
-    let s7 = 0;
+    let s0 = 0,
+      s1 = 0,
+      s2 = 0,
+      s3 = 0,
+      s4 = 0,
+      s5 = 0,
+      s6 = 0,
+      s7 = 0;
 
     let i = start;
     const limit = start + (n - (n % 8));
@@ -141,14 +141,14 @@ export function _workerPairwiseDot(
   if (n <= PAIRWISE_BLOCK) {
     // Eight independent accumulators, exactly as in pairwiseSum, so the multiply-adds stay in
     // flight instead of serialising on one running total.
-    let s0 = 0;
-    let s1 = 0;
-    let s2 = 0;
-    let s3 = 0;
-    let s4 = 0;
-    let s5 = 0;
-    let s6 = 0;
-    let s7 = 0;
+    let s0 = 0,
+      s1 = 0,
+      s2 = 0,
+      s3 = 0,
+      s4 = 0,
+      s5 = 0,
+      s6 = 0,
+      s7 = 0;
 
     let i = start;
     const limit = start + (n - (n % 8));
