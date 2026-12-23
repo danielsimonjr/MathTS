@@ -80,7 +80,9 @@ function addReport(files, text) {
       const taken = parts[3];
       const prev = rec.branches.get(key);
       // `-` means the block of the branch did not run. A count from another batch wins.
-      const add = taken === '-' ? null : toCount(taken, line);
+      // Vitest computes the count of an implicit `else` by subtraction, and V8 can report
+      // counts that make the difference negative: the branch has no known hit.
+      const add = taken === '-' ? null : toCount(taken.replace(/^-\d+$/, '0'), line);
       if (prev === undefined) rec.branches.set(key, add);
       else if (add !== null) rec.branches.set(key, (prev ?? 0) + add);
     } else if (!['LF', 'LH', 'FNF', 'FNH', 'BRF', 'BRH'].includes(kind)) {

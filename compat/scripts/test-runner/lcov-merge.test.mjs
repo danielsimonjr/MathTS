@@ -85,6 +85,13 @@ test('a branch that no batch ran stays "-"', () => {
   assert.match(merged, /BRDA:2,0,0,-/);
 });
 
+test('a negative branch count is no hit, and a negative line count is an error', () => {
+  const report = (n) => `SF:x\nDA:1,1\nBRDA:1,0,1,${n}\nend_of_record`;
+  assert.match(mergeLcov([report(-1), report(0)]), /BRDA:1,0,1,0\nBRF:1\nBRH:0/);
+  assert.match(mergeLcov([report(-1), report(2)]), /BRDA:1,0,1,2\nBRF:1\nBRH:1/);
+  assert.throws(() => mergeLcov(['SF:x\nDA:1,-1\nend_of_record']), /bad count/);
+});
+
 test('rejects an unknown record kind and a bad count', () => {
   assert.throws(() => mergeLcov(['SF:x\nXX:1\nend_of_record']), /unknown record kind/);
   assert.throws(() => mergeLcov(['SF:x\nDA:1,abc\nend_of_record']), /bad count/);
