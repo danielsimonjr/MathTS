@@ -1,5 +1,17 @@
 import { arraySize as size, factory } from '@danielsimonjr/mathts-core/internal';
+import { assertAllocSize } from '../../shared/limits.js';
 import { createKronArrayKernel } from '../kron-arrays.js';
+
+/** Reject a Kronecker result larger than the dense allocation cap. */
+function assertKronSize(sx: readonly number[], sy: readonly number[]): void {
+  const rank = Math.max(sx.length, sy.length);
+  const px = [...Array<number>(rank - sx.length).fill(1), ...sx];
+  const py = [...Array<number>(rank - sy.length).fill(1), ...sy];
+  assertAllocSize(
+    'kron',
+    px.map((n, i) => n * (py[i] as number))
+  );
+}
 
 // Type definitions
 interface Matrix {
@@ -67,18 +79,30 @@ export const createKron = /* #__PURE__ */ factory(
      */
     return typed(name, {
       'Matrix, Matrix': function (x: Matrix, y: Matrix): Matrix {
-        return _kronMatrix(x, x.size(), y, y.size());
+        const sx = x.size();
+        const sy = y.size();
+        assertKronSize(sx, sy);
+        return _kronMatrix(x, sx, y, sy);
       },
 
       'Matrix, Array': function (x: Matrix, y: unknown[]): Matrix {
-        return _kronMatrix(x, x.size(), y, size(y));
+        const sx = x.size();
+        const sy = size(y);
+        assertKronSize(sx, sy);
+        return _kronMatrix(x, sx, y, sy);
       },
 
       'Array, Matrix': function (x: unknown[], y: Matrix): Matrix {
-        return _kronMatrix(x, size(x), y, y.size());
+        const sx = size(x);
+        const sy = y.size();
+        assertKronSize(sx, sy);
+        return _kronMatrix(x, sx, y, sy);
       },
 
-      'Array, Array': _kron,
+      'Array, Array': function (x: unknown[], y: unknown[]): unknown[] {
+        assertKronSize(size(x), size(y));
+        return _kron(x, y);
+      },
     });
 
     /**
