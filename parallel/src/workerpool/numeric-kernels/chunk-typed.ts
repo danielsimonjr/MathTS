@@ -7,6 +7,17 @@
  */
 
 /**
+ * Reject a chunk length that would stall the slice loop.
+ *
+ * @param chunkSize - Requested maximum length of each chunk
+ */
+function assertChunkSize(chunkSize: number): void {
+  if (!Number.isInteger(chunkSize) || chunkSize < 1) {
+    throw new RangeError(`chunkSize must be a positive integer (got ${chunkSize})`);
+  }
+}
+
+/**
  * Split a typed array into `slice()` copies of at most `chunkSize` elements.
  *
  * Each chunk owns its buffer. A `subarray` shares the parent ArrayBuffer, so a
@@ -25,12 +36,6 @@
  * chunks[1].byteLength === 16; // true — 2 f64s, not the parent buffer
  * ```
  */
-function assertChunkSize(chunkSize: number): void {
-  if (!Number.isInteger(chunkSize) || chunkSize < 1) {
-    throw new RangeError(`chunkSize must be a positive integer (got ${chunkSize})`);
-  }
-}
-
 export function chunkTyped<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[] {
   assertChunkSize(chunkSize);
   const chunks: T[] = [];

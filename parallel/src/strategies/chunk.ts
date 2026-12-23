@@ -138,11 +138,10 @@ function planChunks(
 }
 
 /**
- * Calculate optimal number of chunks for a given array size
+ * Merge chunk options with defaults and reject sizes that would stall or invert a chunk loop.
  *
- * @param totalElements - Total number of elements
- * @param options - Chunking options
- * @returns Optimal number of chunks
+ * @param options - Caller-supplied chunking options
+ * @returns Options with every field filled in
  */
 function normalizeChunkOptions(options: ChunkOptions): Required<ChunkOptions> {
   const merged = { ...DEFAULT_CHUNK_OPTIONS, ...options };
@@ -162,6 +161,13 @@ function normalizeChunkOptions(options: ChunkOptions): Required<ChunkOptions> {
   return merged;
 }
 
+/**
+ * Calculate optimal number of chunks for a given array size
+ *
+ * @param totalElements - Total number of elements
+ * @param options - Chunking options
+ * @returns Optimal number of chunks
+ */
 export function calculateOptimalChunks(totalElements: number, options: ChunkOptions = {}): number {
   const { minChunkSize, maxChunks, targetChunkSize } = normalizeChunkOptions(options);
 

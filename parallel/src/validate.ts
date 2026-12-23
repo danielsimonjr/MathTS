@@ -36,7 +36,7 @@ export function assertIntegerInRange(
  * or the product is not a safe integer.
  * @internal
  */
-export function shapeSize(op: string, shape: readonly number[]): number {
+export function checkedShapeSize(op: string, shape: readonly number[]): number {
   let size = 1;
   for (let i = 0; i < shape.length; i++) {
     const dim = shape[i];

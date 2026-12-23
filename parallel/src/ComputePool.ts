@@ -35,7 +35,7 @@ import {
   assertMatmulShape,
   assertMatmulArgs,
   assertIntegerInRange,
-  shapeSize,
+  checkedShapeSize,
   MAX_FANOUT_WORKERS,
 } from './validate.js';
 import {
@@ -1871,8 +1871,8 @@ export class ComputePool {
 
     const aRank = aShape.length;
     const bRank = bShape.length;
-    const aSize = shapeSize('tensordot', aShape);
-    const bSize = shapeSize('tensordot', bShape);
+    const aSize = checkedShapeSize('tensordot', aShape);
+    const bSize = checkedShapeSize('tensordot', bShape);
     if (a.length !== aSize) {
       throw new Error(`tensordot: a has ${a.length} elements, expected ${aSize}`);
     }
