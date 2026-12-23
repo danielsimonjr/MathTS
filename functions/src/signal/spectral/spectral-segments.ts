@@ -34,7 +34,8 @@ export function windowFunctionCore(n: number, type: string, periodic = false): n
       type === 'hanning' ||
       type === 'blackman' ||
       type === 'rectangular' ||
-      type === 'rect'
+      type === 'rect' ||
+      type === 'boxcar'
     ) {
       return [1];
     }
@@ -58,6 +59,7 @@ export function windowFunctionCore(n: number, type: string, periodic = false): n
       break;
     case 'rectangular':
     case 'rect':
+    case 'boxcar':
       for (let i = 0; i < n; i++) w[i] = 1;
       break;
     default:

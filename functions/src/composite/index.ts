@@ -14,6 +14,8 @@ export {
   fiedlerMatrix,
   leslieMatrix,
   helmertMatrix,
+  HadamardMatrix,
+  type HadamardMatrixOptions,
 } from './linalg-special-matrices.js';
 export {
   subspaceAngles,

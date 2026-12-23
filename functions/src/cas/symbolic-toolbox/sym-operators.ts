@@ -40,7 +40,11 @@ import {
 import { arrayIsequaln } from '../../typed/array-ops/comparisons.js';
 import { arrayIsinf } from '../../typed/array-ops/predicates-shape.js';
 import type { ArrayOpsInput, NestedValues } from '../../typed/array-ops/helpers.js';
-import { _registerDivideHandlers } from '@danielsimonjr/mathts-statistics/internal/analysis';
+import {
+  _registerDivideHandlers,
+  mldivide as numericMldivide,
+  mrdivide as numericMrdivide,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
 import { getAssumptionBounds } from '../symbolic-core/assumptions.js';
 import {
   isSymbolicMatrixInput,
@@ -922,10 +926,27 @@ function symbolicMrdivideHook(a: unknown, b: unknown): { handled: true; value: u
   return null;
 }
 
-_registerDivideHandlers({
-  mldivide: symbolicMldivideHook,
-  mrdivide: symbolicMrdivideHook,
-});
+/**
+ * Register the symbolic cases of a matrix division and return the same function. The exports below
+ * call this as a pure expression, not as a statement of the module: a statement would keep the
+ * symbolic solver in every bundle that imports any name of this package (#930).
+ */
+function withSymbolicDivide<T>(divide: T, hooks: Parameters<typeof _registerDivideHandlers>[0]): T {
+  _registerDivideHandlers(hooks);
+  return divide;
+}
+
+/** Left matrix division `A \ B`, with symbolic operands (see `mldivide` of the statistics package). */
+export const unifiedMldivide: typeof numericMldivide = /* @__PURE__ */ withSymbolicDivide(
+  numericMldivide,
+  { mldivide: symbolicMldivideHook }
+);
+
+/** Right matrix division `A / B`, with symbolic operands (see `mrdivide` of the statistics package). */
+export const unifiedMrdivide: typeof numericMrdivide = /* @__PURE__ */ withSymbolicDivide(
+  numericMrdivide,
+  { mrdivide: symbolicMrdivideHook }
+);
 
 // =============================================================================
 // Symbolic-aware max / min (honoring assume bounds when provable)

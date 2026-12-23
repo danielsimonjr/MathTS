@@ -3,7 +3,7 @@
  *
  * Vitest coverage sets NODE_V8_COVERAGE on the worker; inherited children get
  * V8 instrumentation and uneven slowdown. Perf gates must also run with
- * --expose-gc so ABBA samples can flush GC between rounds instead of during
+ * --expose-gc so ABBA samples can flush GC before each arm instead of during
  * a timed arm.
  */
 import { execFileSync } from 'node:child_process';

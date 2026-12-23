@@ -403,7 +403,8 @@ export function nu2lambda(nu: NumericArrayInput): NumericArrayInput {
 /**
  * Aggregated `scipy.constants`-shaped namespace exposing `physical_constants`,
  * `value`, `unit`, `precision`, `find`, `convert_temperature`, `lambda2nu`,
- * `nu2lambda`, SI/IEC prefixes, and SI conversion factors.
+ * `nu2lambda`, SI/IEC prefixes, and SI conversion factors. `year` and `Julian_year` are here only: a
+ * top-level `year` would take the place of the Unit in an expression.
  */
 export const scipyConstants = /* #__PURE__ */ Object.freeze({
   physical_constants,
@@ -465,4 +466,8 @@ export const scipyConstants = /* #__PURE__ */ Object.freeze({
   ton_TNT,
   troy_ounce,
   troy_pound,
+  /** 365 days in seconds, as SciPy defines it; the Unit `year` is the Julian year, as in mathjs. */
+  year: 365 * 86400,
+  /** 365.25 days in seconds (`scipy.constants.Julian_year`). */
+  Julian_year: 365.25 * 86400,
 });

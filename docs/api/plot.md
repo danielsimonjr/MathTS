@@ -173,9 +173,9 @@ await renderToFile(svg, 'chart.png');
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-plot` (28 exports).
+> `@danielsimonjr/mathts-plot` (29 exports).
 
-### Functions (27)
+### Functions (28)
 
 `area`
 `bar`
@@ -185,6 +185,7 @@ await renderToFile(svg, 'chart.png');
 `curve3d`
 `cyl2xyz`
 `errorbar`
+`graphPlot`
 `heatmap`
 `histogram`
 `line`

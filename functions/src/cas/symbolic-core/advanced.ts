@@ -1,3 +1,4 @@
+import { DSolve, type DSolveResult } from '../differential-equations/dsolve.js';
 import { evaluate } from '../../support/evaluate.js';
 import {
   polyFromExpression,
@@ -282,7 +283,11 @@ export function piecewise(
  *
  * For an ODE dy/dx = f(x, y), returns solution values at specified points.
  *
- * @param ode - Right-hand side expression f(x, y) where dy/dx = f(x, y)
+ * An equation such as `y'' + y = 0` in place of the right-hand side, with no numbers after the
+ * names, is solved exactly instead: see `DSolve`, whose result is returned.
+ *
+ * @param ode - Right-hand side expression f(x, y) where dy/dx = f(x, y), or an equation with
+ *   `y'`, `y''` or `diff(y, x)`, or a list of an equation and conditions
  * @param y - Dependent variable name
  * @param x - Independent variable name
  * @param x0 - Initial x value
@@ -293,6 +298,7 @@ export function piecewise(
  *
  * @example
  * odeGeneral('y', 'y', 'x', 0, 1, 1, 100) // dy/dx = y, y(0)=1 => e^x
+ * odeGeneral("y'' + y = 0", 'y', 'x').solutions // => [{ y: 'C1*cos(x) + C2*sin(x)' }]
  */
 export function odeGeneral(
   ode: string,
@@ -301,8 +307,22 @@ export function odeGeneral(
   x0: f64,
   y0: f64,
   xEnd: f64,
+  steps?: number
+): Array<{ x: f64; y: f64 }>;
+export function odeGeneral(ode: string | readonly string[], y?: string, x?: string): DSolveResult;
+export function odeGeneral(
+  ode: string | readonly string[],
+  y: string = 'y',
+  x: string = 'x',
+  x0?: f64,
+  y0?: f64,
+  xEnd?: f64,
   steps: number = 100
-): Array<{ x: f64; y: f64 }> {
+): Array<{ x: f64; y: f64 }> | DSolveResult {
+  if (x0 === undefined && y0 === undefined && xEnd === undefined) return DSolve(ode, y, x);
+  if (typeof ode !== 'string' || x0 === undefined || y0 === undefined || xEnd === undefined) {
+    throw new TypeError('odeGeneral: a numeric solution needs f(x, y) as text, x0, y0 and xEnd');
+  }
   const h = (xEnd - x0) / steps;
   const result: Array<{ x: f64; y: f64 }> = [];
 

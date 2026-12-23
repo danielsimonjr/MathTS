@@ -1,17 +1,11 @@
 import { type Complex } from '@danielsimonjr/mathts-core';
 import { type Distribution, type MultivariateDistribution, type f64 } from '../families/types.js';
+import { type NumericArg, type NumericResult } from '../named-distributions/broadcasting.js';
+import { cdfByName, pdfByName } from '../named-distributions/by-name.js';
+import { isDistribution } from '../named-distributions/is-distribution.js';
 import { type SurvivalModel } from '../survival-analysis/kaplan-meier.js';
 
-/** Type guard for univariate {@link Distribution}. */
-export function isDistribution(v: unknown): v is Distribution {
-  return (
-    v !== null &&
-    typeof v === 'object' &&
-    typeof (v as Distribution).pdf === 'function' &&
-    typeof (v as Distribution).cdf === 'function' &&
-    typeof (v as Distribution).sf === 'function'
-  );
-}
+export { isDistribution };
 
 /** Type guard for {@link MultivariateDistribution}. */
 function isMultivariateDistribution(v: unknown): v is MultivariateDistribution {
@@ -62,14 +56,26 @@ function mapScalarOrArray(
 
 /**
  * Evaluate the probability density (or mass) function of `dist` at `x` (Wolfram `PDF`).
+ *
+ * `pdf(name, x, ...params)` is the MATLAB form: a distribution name and its MATLAB parameters, with
+ * broadcasting (see `distributionByName`).
+ *
+ * @example
+ * ```ts
+ * pdf(normalDist(0, 1), 0); // 0.3989422804014327
+ * pdf('Normal', [0, 1], 0, 1); // [0.3989422804014327, 0.24197072451914337]
+ * ```
  */
 export function pdf(dist: Distribution, x: f64): f64;
 export function pdf(dist: Distribution, x: readonly f64[] | Float64Array): f64[];
 export function pdf(dist: MultivariateDistribution, x: number[]): f64;
+export function pdf(name: string, x: NumericArg, ...params: NumericArg[]): NumericResult;
 export function pdf(
-  dist: Distribution | MultivariateDistribution,
-  x: f64 | readonly f64[] | Float64Array
-): f64 | f64[] {
+  dist: Distribution | MultivariateDistribution | string,
+  x: NumericArg,
+  ...params: NumericArg[]
+): NumericResult {
+  if (typeof dist === 'string') return pdfByName(dist, x, params);
   if (isMultivariateDistribution(dist)) {
     if (!Array.isArray(x)) {
       throw new TypeError('pdf: multivariate distribution requires a numeric coordinate array');
@@ -77,7 +83,7 @@ export function pdf(
     return dist.pdf(x as number[]);
   }
   assertDist('pdf', dist);
-  return mapScalarOrArray('pdf', dist.pdf, x);
+  return mapScalarOrArray('pdf', dist.pdf, x as f64 | readonly f64[] | Float64Array);
 }
 
 /** Evaluate the probability mass function of `dist` at `k`. */
@@ -114,12 +120,34 @@ export function logpmf(dist: Distribution, k: f64 | readonly f64[] | Float64Arra
   return mapScalarOrArray('logpmf', dist.logpmf, k);
 }
 
-/** Evaluate the cumulative distribution function `P(X <= x)` of `dist` (Wolfram `CDF`). */
+/**
+ * Evaluate the cumulative distribution function `P(X <= x)` of `dist` (Wolfram `CDF`).
+ *
+ * `cdf(name, x, ...params)` is the MATLAB form: a distribution name and its MATLAB parameters, with
+ * broadcasting; a last argument `'upper'` gives `P(X > x)` with full accuracy in the tail.
+ *
+ * @example
+ * ```ts
+ * cdf(normalDist(0, 1), 0); // 0.5
+ * cdf('Gamma', 2, 1, 2); // 0.6321205588285577
+ * cdf('Normal', 10, 0, 1, 'upper'); // 7.61985302416047e-24
+ * ```
+ */
 export function cdf(dist: Distribution, x: f64): f64;
 export function cdf(dist: Distribution, x: readonly f64[] | Float64Array): f64[];
-export function cdf(dist: Distribution, x: f64 | readonly f64[] | Float64Array): f64 | f64[] {
+export function cdf(
+  name: string,
+  x: NumericArg,
+  ...params: (NumericArg | 'upper')[]
+): NumericResult;
+export function cdf(
+  dist: Distribution | string,
+  x: NumericArg,
+  ...params: (NumericArg | 'upper')[]
+): NumericResult {
+  if (typeof dist === 'string') return cdfByName(dist, x, params);
   assertDist('cdf', dist);
-  return mapScalarOrArray('cdf', dist.cdf, x);
+  return mapScalarOrArray('cdf', dist.cdf, x as f64 | readonly f64[] | Float64Array);
 }
 
 /** Evaluate the log cumulative distribution function `ln P(X <= x)` of `dist`. */

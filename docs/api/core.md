@@ -376,9 +376,9 @@ The main ones:
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-core` (318 exports).
+> `@danielsimonjr/mathts-core` (320 exports).
 
-### Functions (171)
+### Functions (173)
 
 `abs`
 `accuracy`
@@ -470,6 +470,7 @@ The main ones:
 `isUndefined`
 `isUnit`
 `isUnitValue`
+`isVectorAround`
 `lambda2nu`
 `MathError`
 `mathTyped`
@@ -551,6 +552,7 @@ The main ones:
 `unitRowValue`
 `unitSystems`
 `value`
+`VectorAround`
 
 ### Constants & values (130)
 

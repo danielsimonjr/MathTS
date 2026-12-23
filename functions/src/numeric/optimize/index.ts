@@ -174,3 +174,6 @@ export type {
   GpPrediction,
   GuidedFilterOptions,
 } from './bayesian-and-extra.js';
+
+export { getSolveBlockTolerances, setSolveBlockTolerances } from './solve-block-tolerances.js';
+export type { SolveBlockTolerances } from './solve-block-tolerances.js';

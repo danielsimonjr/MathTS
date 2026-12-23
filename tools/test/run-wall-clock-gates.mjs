@@ -14,7 +14,7 @@
  * and a gate would then time Bun, not Node.
  *
  * Every gate process starts through tools/test/perf-gate-spawn.mjs: it has
- * `--expose-gc` (a gate with `gcBetween` collects between rounds) and it has no
+ * `--expose-gc` (a gate with `gcBetween` collects before each arm) and it has no
  * V8 coverage or vitest worker state from the parent environment.
  *
  * A gate with `initialProcesses`, `blockProcesses` and `maxProcesses` in the list

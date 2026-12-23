@@ -6,9 +6,12 @@ import {
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
+  combineUnitScales,
+  convertToUnitScale,
   extractHeterogeneousUnitVector,
   extractNumericOrUnitVector,
   isUnitValue,
+  offsetFreeUnit,
   unitToNumber,
   wrapUnit,
   type NumericOrUnit,
@@ -21,6 +24,14 @@ import {
   type OutputMatrix,
 } from '../../shared/vector-transform.js';
 import { levenbergMarquardt } from '../../numeric/optimizers/local-optimizers.js';
+import {
+  covarianceWithUnits,
+  jacobianAdapter,
+  optionInUnit,
+  unitBoxBounds,
+  withParameterUnits,
+  type UnitBoxBounds,
+} from '../../numeric/optimizers/unit-least-squares.js';
 import {
   curveFit,
   type CurveFitOptions,
@@ -37,6 +48,29 @@ type f64 = number;
 export interface CurvefitOptions extends CurveFitOptions {
   /** When `true`, return `{ popt, pcov, infodict, mesg, ier, success }` instead of bare parameters. */
   fullOutput?: boolean;
+}
+
+/** {@link CurvefitOptions} for Unit data or parameters. */
+export interface UnitCurvefitOptions extends Omit<
+  CurvefitOptions,
+  'sigma' | 'bounds' | 'jac' | 'fScale'
+> {
+  /** Standard deviations of `ys` in its unit, or its covariance matrix in the square of its unit. */
+  sigma?: NumericOrUnitVector | readonly (readonly NumericOrUnit[])[];
+  /** Box constraints in the units of the parameters. */
+  bounds?: UnitBoxBounds;
+  /** Analytic Jacobian; entry `(i, j)` has the unit of `ys` over the unit of parameter `j`. */
+  jac?: (params: NumericOrUnit[]) => NumericOrUnit[][];
+  /** Soft margin of a robust loss. */
+  fScale?: NumericOrUnit;
+}
+
+/** Result of {@link curvefit} with `fullOutput` for Unit data or parameters. */
+export interface UnitCurveFitResult extends Omit<CurveFitResult, 'popt' | 'pcov'> {
+  /** Fitted parameters in the units of `p0`. */
+  popt: NumericOrUnit[];
+  /** Covariance; entry `(i, j)` has the product of the units of the two parameters. */
+  pcov: NumericOrUnit[][];
 }
 
 const CURVEFIT_ALLOWED = new Set([
@@ -92,13 +126,25 @@ export interface CurvefitFn {
     f: UnitCurveModel,
     xs: NumericOrUnitVector,
     ys: NumericOrUnitVector,
-    p0: NumericOrUnitVector
+    p0: NumericOrUnitVector,
+    opts?: UnitCurvefitOptions & { fullOutput?: false }
   ): NumericOrUnit[] | OutputMatrix;
+  (
+    f: UnitCurveModel,
+    xs: NumericOrUnitVector,
+    ys: NumericOrUnitVector,
+    p0: NumericOrUnitVector,
+    opts: UnitCurvefitOptions & { fullOutput: true }
+  ): UnitCurveFitResult;
 }
 
 /**
  * Nonlinear curve fitting via {@link levenbergMarquardt} on `ys[i] − f(xᵢ, p)` (default),
  * or weighted/bounded/robust least squares ({@link curveFit}) when `opts` is provided.
+ *
+ * The data and the parameters may be Units. A fitted parameter has the unit of its entry in `p0`, and
+ * the model must return the dimension of `ys`; the diagnostics of `infodict` stay numbers, in the units
+ * of `ys` and `p0`.
  *
  * @param f - Model function `f(x, params) => y`
  * @param xs - x data
@@ -120,8 +166,8 @@ function curvefitValue(
   xData: NumericOrUnitVector,
   yData: NumericOrUnitVector,
   p0: NumericOrUnitVector,
-  opts?: CurvefitOptions
-): number[] | NumericOrUnit[] | OutputMatrix | CurveFitResult {
+  opts?: CurvefitOptions | UnitCurvefitOptions
+): number[] | NumericOrUnit[] | OutputMatrix | CurveFitResult | UnitCurveFitResult {
   if (opts !== undefined) {
     assertKnownOptions('curvefit', opts, CURVEFIT_ALLOWED);
   }
@@ -136,7 +182,7 @@ function curvefitValue(
   if (xUnit === null && yUnit === null && !pHasUnits) {
     const model = f as CurveModel;
     if (opts !== undefined) {
-      const { fullOutput, ...fitOpts } = opts;
+      const { fullOutput, ...fitOpts } = opts as CurvefitOptions;
       const res = curveFit(model, xs, ys, initial, fitOpts);
       if (fullOutput) return res;
       return matrixVector(p0) ? vectorResult(p0, res.popt) : res.popt;
@@ -193,14 +239,45 @@ function curvefitValue(
     });
   };
 
-  const { x } = levenbergMarquardt(residual, initial, {
-    maxIter: 200,
-    tol: 1e-12,
-  });
+  let x: number[];
+  if (opts === undefined) {
+    ({ x } = levenbergMarquardt(residual, initial, { maxIter: 200, tol: 1e-12 }));
+  } else {
+    // The same residual as an index model, so that every option of `curveFit` applies.
+    const { fullOutput, sigma, bounds, jac, fScale, ...rest } = opts as UnitCurvefitOptions;
+    let at: { p: number[]; r: number[] } | undefined;
+    const residualAt = (p: number[]): number[] => {
+      if (at === undefined || at.p.some((v, j) => v !== p[j])) at = { p: [...p], r: residual(p) };
+      return at.r;
+    };
+    const res = curveFit(
+      (i, p) => -residualAt(p)[i],
+      xs.map((_, i) => i),
+      xs.map(() => 0),
+      initial,
+      {
+        ...rest,
+        sigma: sigma && sigmaInUnit(sigma, yUnit),
+        bounds: bounds && unitBoxBounds('curvefit', bounds, pUnits),
+        jac: jac && jacobianAdapter('curvefit', jac, pUnits, () => yUnit),
+        // With sigma the solver sees the residual over sigma, which has no unit.
+        fScale:
+          fScale === undefined
+            ? undefined
+            : optionInUnit('curvefit', fScale, sigma ? null : yUnit, 'fScale'),
+      }
+    );
+    if (fullOutput) {
+      return {
+        ...res,
+        popt: withParameterUnits(res.popt, pUnits),
+        pcov: covarianceWithUnits(res.pcov, pUnits),
+      };
+    }
+    x = res.popt;
+  }
 
-  const fitted: NumericOrUnit[] = x.map((v, j) =>
-    pUnits[j] !== null ? wrapUnit(v, pUnits[j]) : v
-  );
+  const fitted = withParameterUnits(x, pUnits);
   if (!matrixVector(p0)) return fitted;
   if (!pHasUnits) return vectorResult(p0, x);
   const shape = collectionSize(p0);
@@ -210,6 +287,24 @@ function curvefitValue(
     isRow ? [fitted] : fitted.map((v) => [v]),
     isRow ? [1, fitted.length] : [fitted.length, 1]
   );
+}
+
+/** The `sigma` option as numbers: deviations in `yUnit`, or a covariance matrix in its square. */
+function sigmaInUnit(
+  sigma: NonNullable<UnitCurvefitOptions['sigma']>,
+  yUnit: UnitInstance | null
+): number[] | number[][] {
+  if (Array.isArray(sigma) && Array.isArray(sigma[0])) {
+    const one = yUnit === null ? 1 : new Unit(1, offsetFreeUnit(yUnit));
+    const square = combineUnitScales(one, one, 'multiply');
+    return (sigma as readonly unknown[]).map((row, i) =>
+      (row as readonly NumericOrUnit[]).map((v, j) =>
+        convertToUnitScale('curvefit', v, square, `sigma[${i}][${j}]`)
+      )
+    );
+  }
+  const { values, unit } = extractNumericOrUnitVector('curvefit', sigma, 'sigma');
+  return values.map((v, i) => optionInUnit('curvefit', wrapUnit(v, unit), yUnit, `sigma[${i}]`));
 }
 
 /** OLS slope + intercept on transformed coordinates (internal; not barrel-exported). */

@@ -67,7 +67,8 @@ type NamedFactory = <
   create: (
     injected: Pick<
       import('../instance/instance-core.js').MathJsInstance,
-      Extract<import('../instance/instance-core.js').MathJsFunctionName, TDeps[number]>
+      // An intersection stays one type; `Extract` makes one conditional type per function name (TS2859).
+      TDeps[number] & keyof import('../instance/instance-core.js').MathJsInstance
     >
   ) => T,
   meta?: import('@danielsimonjr/mathts-core/internal').FactoryMeta

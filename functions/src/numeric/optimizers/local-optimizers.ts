@@ -5,14 +5,31 @@
  * elimination that `linsolve` uses (`numeric/matrix-numerics/solve-pivoted.ts`).
  */
 import { hypotList } from '@danielsimonjr/mathts-core/factory-substrate';
-import { pairwiseDot } from '@danielsimonjr/mathts-core';
+import { pairwiseDot, type UnitInstance } from '@danielsimonjr/mathts-core';
 import { solvePivoted } from '../matrix-numerics/solve-pivoted.js';
 import { centralDifferenceGradient, numericJacobian } from '../root-finding/numeric-jacobian.js';
 import { leastSquaresNonlinear, type RobustLoss } from '../optimize/least-squares.js';
 import { OptimizeResult } from '../optimize/results.js';
 import { assertKnownOptions, type BoxBoundsInput } from '../optimize/validation.js';
 
-import { vectorCoordinates, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  extractHeterogeneousUnitVector,
+  holdsUnits,
+  vectorCoordinates,
+  wrapUnit,
+  type NumericOrUnit,
+  type NumericOrUnitVector,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
+import {
+  jacobianAdapter,
+  optionInUnit,
+  residualAdapter,
+  unitBoxBounds,
+  withParameterUnits,
+  type ParameterUnits,
+  type UnitBoxBounds,
+} from './unit-least-squares.js';
 
 export { OptimizeResult };
 
@@ -231,6 +248,28 @@ export interface LMOptions {
   fScale?: number;
 }
 
+/** Result of {@link levenbergMarquardt} when a parameter or a residual is a Unit. */
+export interface UnitLMResult {
+  /** The solution, each entry in the unit of its initial value. */
+  x: NumericOrUnit[];
+  /** The residual norm, in the unit of the residuals. */
+  residualNorm: NumericOrUnit;
+  iterations: number;
+  converged: boolean;
+}
+
+/** {@link LMOptions} for Unit parameters or residuals. */
+export interface UnitLMOptions extends Omit<LMOptions, 'jacobian' | 'jac' | 'bounds' | 'fScale'> {
+  /** Analytic Jacobian; `J[i][j]` has the residual unit over the unit of `x_j`. */
+  jacobian?: (x: NumericOrUnit[]) => NumericOrUnit[][];
+  /** Alias for `jacobian`. */
+  jac?: (x: NumericOrUnit[]) => NumericOrUnit[][];
+  /** Box constraints in the units of the parameters. */
+  bounds?: UnitBoxBounds;
+  /** Soft margin of a robust loss, in the unit of the residuals. */
+  fScale?: NumericOrUnit;
+}
+
 /**
  * Levenberg–Marquardt nonlinear least squares: minimize ½‖r(x)‖² for a vector
  * residual `r`. Uses `opts.jacobian` when provided, otherwise a forward-difference
@@ -238,14 +277,82 @@ export interface LMOptions {
  * solved by pivoted Gaussian elimination. When `bounds` or a robust `loss` is supplied,
  * delegates to trust-region reflective least squares ({@link leastSquaresNonlinear}).
  * Mirrors `scipy.optimize.least_squares(method='lm')`.
+ *
+ * The parameters may be Units of different dimensions, and the residual may return Units of one
+ * dimension. `x` then keeps the units of `initial`, and `residualNorm` has the residual unit.
+ *
+ * @throws {TypeError} when the residual does not return numbers, or Units of one dimension.
+ * @throws {RangeError} when the parameters or residuals are Units and the residual at `initial` is NaN.
  */
 export function levenbergMarquardt(
   residual: (x: number[]) => number[],
   initial: readonly number[] | VectorMatrix,
-  opts: LMOptions = {}
-): LMResult {
+  opts?: LMOptions
+): LMResult;
+export function levenbergMarquardt(
+  residual: (x: UnitInstance[]) => readonly NumericOrUnit[],
+  initial: readonly UnitInstance[],
+  opts?: UnitLMOptions
+): UnitLMResult;
+export function levenbergMarquardt(
+  residual: (x: NumericOrUnit[]) => readonly NumericOrUnit[],
+  initial: NumericOrUnitVector,
+  opts?: UnitLMOptions
+): UnitLMResult;
+export function levenbergMarquardt(
+  residual: (x: never) => unknown,
+  initial: readonly number[] | VectorMatrix | NumericOrUnitVector,
+  opts: LMOptions | UnitLMOptions = {}
+): LMResult | UnitLMResult {
   assertKnownOptions('levenbergMarquardt', opts, LM_ALLOWED);
-  const x0 = 'toArray' in initial ? vectorCoordinates('levenbergMarquardt', initial) : initial;
+  const start = holdsUnits(initial)
+    ? extractHeterogeneousUnitVector('levenbergMarquardt', initial, 'initial')
+    : undefined;
+  const x0 =
+    start?.values ??
+    ('toArray' in initial
+      ? vectorCoordinates('levenbergMarquardt', initial)
+      : (initial as readonly number[]));
+  const units: ParameterUnits = start?.units ?? x0.map(() => null);
+  const adapter = residualAdapter('levenbergMarquardt', residual, units);
+  const r0 = adapter.call(Array.from(x0));
+  const unit = adapter.unit() ?? null;
+  if (start === undefined && unit === null) {
+    return solveLM(adapter.call, x0, r0, opts as LMOptions);
+  }
+  if (r0.some((v) => Number.isNaN(v))) {
+    throw new RangeError('levenbergMarquardt: the residual at the initial guess is NaN');
+  }
+  const given = opts as UnitLMOptions;
+  const jac = given.jacobian ?? given.jac;
+  const res = solveLM(adapter.call, x0, r0, {
+    maxIter: given.maxIter,
+    tol: given.tol,
+    loss: given.loss,
+    jac: jac && jacobianAdapter('levenbergMarquardt', jac, units, adapter.unit),
+    bounds:
+      given.bounds === undefined
+        ? undefined
+        : unitBoxBounds('levenbergMarquardt', given.bounds, units),
+    fScale:
+      given.fScale === undefined
+        ? undefined
+        : optionInUnit('levenbergMarquardt', given.fScale, unit, 'fScale'),
+  });
+  return {
+    ...res,
+    x: withParameterUnits(res.x, units),
+    residualNorm: wrapUnit(res.residualNorm, unit),
+  };
+}
+
+/** {@link levenbergMarquardt} of plain numbers from `x0` with the residual `r0`. */
+function solveLM(
+  residual: (x: number[]) => number[],
+  x0: readonly number[],
+  r0: number[],
+  opts: LMOptions
+): LMResult {
   const { maxIter = 200, tol = 1e-10, bounds, loss, fScale } = opts;
   const jacobian = opts.jacobian ?? opts.jac;
 
@@ -273,7 +380,7 @@ export function levenbergMarquardt(
   const n = x0.length;
   let x = Array.from(x0);
   let lambda = 1e-3;
-  let r = residual(x);
+  let r = r0;
   let cost = pairwiseDot(r, r);
   let iter = 0;
   for (; iter < maxIter; iter++) {

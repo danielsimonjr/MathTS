@@ -208,8 +208,8 @@ describe('Probability Distribution Functions', () => {
       expect(geometricPMF(1, 1)).toBeCloseTo(1, 10);
     });
 
-    it('geometricPMF with k < 1 returns NaN', () => {
-      expect(geometricPMF(0, 0.5)).toBeNaN();
+    it('geometricPMF with k < 1 returns 0', () => {
+      expect(geometricPMF(0, 0.5)).toBe(0);
     });
 
     it('geometricPMF with p <= 0 returns NaN', () => {

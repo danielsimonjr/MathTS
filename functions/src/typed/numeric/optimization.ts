@@ -11,10 +11,16 @@ import {
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import {
+  attachUnitScale,
   createUnitVectorCallbackAdapter,
+  holdsUnits,
   isUnitValue,
   packUnitVectorResult,
+  reduceUnitSystem,
+  unitMatrixRows,
+  unitRhsColumns,
   type NumericOrUnit,
+  type NumericOrUnitMatrix,
   type ScientificVector,
   type VectorMatrix,
   unitToFiniteNumber,
@@ -505,12 +511,15 @@ const LEAST_SQUARES_PIVOT_TOL = 1e-13;
 /**
  * Least squares solution: minimize ||Ax - b||^2 via normal equations.
  *
+ * `A` and `b` may hold Units: the unit of `x_j` is the unit of `b` over the unit of column `j`.
+ *
  * @param AInput - Matrix (m x n), m >= n
  * @param b - Right-hand side (length m)
  * @returns Least squares solution x (length n)
  */
 export const leastSquares = /* @__PURE__ */ mathTyped('leastSquares', {
-  'any, any': leastSquaresValue,
+  'any, any': (A: NativeMatrixInput<number[][]>, b: ScientificVector): unknown =>
+    leastSquaresValue(A, b),
 }) as typeof leastSquaresValue;
 
 function leastSquaresValue(AInput: NativeMatrixInput<number[][]>, rhs: number[]): number[];
@@ -520,9 +529,24 @@ function leastSquaresValue(
   rhs: ScientificVector
 ): number[] | OutputMatrix;
 function leastSquaresValue(
-  AInput: NativeMatrixInput<number[][]>,
-  rhs: ScientificVector
-): number[] | OutputMatrix {
+  AInput: NativeMatrixInput<number[][]> | NumericOrUnitMatrix,
+  rhs: readonly NumericOrUnit[]
+): NumericOrUnit[];
+function leastSquaresValue(
+  AUnit: NativeMatrixInput<number[][]> | NumericOrUnitMatrix,
+  rhsUnit: ScientificVector | readonly NumericOrUnit[]
+): number[] | OutputMatrix | NumericOrUnit[] {
+  if (holdsUnits(rhsUnit) || holdsUnits(AUnit)) {
+    const { columns } = unitRhsColumns('leastSquares', rhsUnit);
+    if (columns.length !== 1) throw new TypeError('leastSquares: b must be a vector');
+    const rows = unitMatrixRows('leastSquares', AUnit);
+    const system = reduceUnitSystem('leastSquares', rows, columns[0], true);
+    return leastSquaresValue(system.A, system.b).map((v, j) =>
+      attachUnitScale(v, system.xScales[j])
+    );
+  }
+  const AInput = AUnit as NativeMatrixInput<number[][]>;
+  const rhs = rhsUnit as ScientificVector;
   const b = vectorCoordinates('leastSquares', rhs);
   const A: number[][] = nativeMatrixRows(AInput);
   const m = A.length;

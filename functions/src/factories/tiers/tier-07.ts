@@ -16,6 +16,20 @@ const sortFactory = createSort(factoryScope as Parameters<typeof createSort>[0])
 factoryScope.sort = sortFactory;
 
 /**
+ * Whether every item is a number and at least one is NaN (holes are skipped). One plain loop: a
+ * callback for each item would box each number and cost a third of the time of the sort.
+ */
+function isNumericWithNaN(data: readonly unknown[]): boolean {
+  let nan = false;
+  for (let i = 0; i < data.length; i++) {
+    const v = data[i];
+    if (typeof v === 'number') nan ||= v !== v;
+    else if (i in data) return false;
+  }
+  return nan;
+}
+
+/**
  * Native `sort` (#1599). The mathjs-compatible factory leaves NaN in arbitrary positions,
  * because its `compare` is not a total order once NaN is present. The native function orders
  * numeric data as NumPy does: `-Infinity < finite < Infinity < NaN`, with NaN last for both
@@ -34,8 +48,7 @@ const sortNative = ((...args: unknown[]): unknown => {
   const data = (
     isArray ? result : (result as { toArray?: () => unknown } | null)?.toArray?.()
   ) as unknown;
-  if (!Array.isArray(data) || !data.every((v) => typeof v === 'number')) return result;
-  if (!data.some((v) => Number.isNaN(v))) return result;
+  if (!Array.isArray(data) || !isNumericWithNaN(data)) return result;
   // Ascending with NaN last; descending reverses only the non-NaN prefix, so NaN stays last.
   const sorted = (data as number[]).sort((a, b) =>
     a < b ? -1 : a > b ? 1 : a === b ? 0 : Number.isNaN(a) ? 1 : -1

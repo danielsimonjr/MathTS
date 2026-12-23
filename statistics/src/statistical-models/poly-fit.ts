@@ -1,4 +1,14 @@
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { isMatrix, mathTyped } from '@danielsimonjr/mathts-core';
+import {
+  attachUnitScale,
+  extractNumericOrUnitVector,
+  holdsUnits,
+  packUnitVectorResult,
+  polynomialCoefficientScales,
+  type NumericOrUnit,
+  type NumericOrUnitVector,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { binaryVectorTransform } from '@danielsimonjr/mathts-geometry/internal';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { acceleration } from '../api-bindings/acceleration.js';
@@ -83,6 +93,18 @@ const polyFitCore = /* @__PURE__ */ binaryVectorTransform(
   'number'
 );
 
+/** {@link polyFit} of Unit samples: coefficient `k` has the unit `yUnit / xUnit^k`. */
+function polyFitUnits(xs: unknown, ys: unknown, degree: number): unknown {
+  const x = extractNumericOrUnitVector('polyFit', xs, 'xs');
+  const y = extractNumericOrUnitVector('polyFit', ys, 'ys');
+  const scales = polynomialCoefficientScales(y.unit, x.unit, degree);
+  const fitted = (polyFitCore(x.values, y.values, degree) as number[]).map((c, k) =>
+    attachUnitScale(c, scales[k]!)
+  );
+  const owner = [xs, ys].find((v) => isMatrix(v));
+  return owner === undefined ? fitted : packUnitVectorResult(owner as VectorMatrix, fitted);
+}
+
 /**
  * Least-squares polynomial fit.
  *
@@ -92,6 +114,9 @@ const polyFitCore = /* @__PURE__ */ binaryVectorTransform(
  * When `@danielsimonjr/mathts-functions` is loaded, passing a 4th options object
  * `{ w?, rcond?, full?, cov?, order?, normalize? }` delegates to the full `polyfit`
  * implementation.
+ *
+ * Samples may be Units. Coefficient `k` then has the unit `yUnit / xUnit^k`, in the units of the
+ * first samples, and it is a plain number when that unit is dimensionless.
  *
  * @param xs - x-coordinates
  * @param ys - y-values
@@ -103,7 +128,10 @@ const polyFitCore = /* @__PURE__ */ binaryVectorTransform(
  * polyFit([0, 1, 2, 3], [0, 1, 4, 9], 2) // => ~[0, 0, 1] (x^2)
  */
 export const polyFit = /* @__PURE__ */ mathTyped('polyFit', {
-  'any, any, number': polyFitCore,
+  'any, any, number': (xs: unknown, ys: unknown, degree: number): unknown =>
+    holdsUnits(xs) || holdsUnits(ys)
+      ? polyFitUnits(xs, ys, degree)
+      : (polyFitCore as (a: unknown, b: unknown, n: number) => unknown)(xs, ys, degree),
   'any, any, number, Object': (
     xs: unknown,
     ys: unknown,
@@ -116,5 +144,6 @@ export const polyFit = /* @__PURE__ */ mathTyped('polyFit', {
     throw new Error('polyFit: options form requires @danielsimonjr/mathts-functions');
   },
 }) as typeof polyFitCore & {
+  (xs: NumericOrUnitVector, ys: NumericOrUnitVector, degree: number): NumericOrUnit[];
   (xs: unknown, ys: unknown, degree: number, options: Record<string, unknown>): unknown;
 };

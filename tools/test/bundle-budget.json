@@ -3,23 +3,23 @@
   "files": {
     "packages/typed-function/dist/index.js": 77824,
     "packages/typed-function/package.json": 2304,
-    "core/dist/index.js": 507904,
+    "core/dist/index.js": 516096,
     "core/dist/special.js": 118784,
     "core/dist/internal.js": 360448,
     "core/dist/factory-substrate.js": 270336,
     "core/dist/types/decimal-fields.js": 3584,
     "core/package.json": 2304,
-    "matrix/dist/index.js": 720896,
+    "matrix/dist/index.js": 737280,
     "matrix/dist/sparse-elementwise-binary.js": 2048,
-    "matrix/dist/internal.js": 917504,
+    "matrix/dist/internal.js": 933888,
     "matrix/package.json": 2816,
     "matrix/dist/wasm/mathts-as.wasm": 77824,
     "tensor/dist/index.js": 311296,
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 6160384,
-    "functions/dist/subpath-evaluate.js": 2686976,
+    "functions/dist/index.js": 6815744,
+    "functions/dist/subpath-evaluate.js": 2883584,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 983040,
     "functions/dist/matrix/kron-arrays.js": 768,
@@ -51,11 +51,11 @@
     "geometry/dist/index.js": 638976,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
-    "statistics/dist/index.js": 25600,
+    "statistics/dist/index.js": 27136,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
     "statistics/dist/native.js": 129024,
-    "statistics/dist/analysis.js": 2555904,
+    "statistics/dist/analysis.js": 2752512,
     "signal/dist/index.js": 4352,
     "signal/package.json": 2304,
     "parallel/dist/index.js": 122880,
@@ -73,7 +73,7 @@
     "gpu/dist/index.js": 18432,
     "gpu/dist/webgl/index.js": 31232,
     "gpu/package.json": 2304,
-    "plot/dist/index.js": 59392,
+    "plot/dist/index.js": 69632,
     "plot/dist/render-file.js": 6656,
     "plot/package.json": 2560
   },
@@ -270,19 +270,19 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 2883584
+      "maxBytes": 3014656
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 2883584
+      "maxBytes": 3014656
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 3014656
+      "maxBytes": 3080192
     },
     {
       "label": "expression evaluate",
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 7471104
+      "maxBytes": 7864320
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 7471104
+      "maxBytes": 7864320
     }
   ]
 }

@@ -1,4 +1,13 @@
 import { polynomialGCD, polyder, polynomialQuotient } from '../../typed/algebra.js';
+import { parseEquationSx, printSx, requireVariable } from '../exact-expression/sx-text.js';
+import {
+  NoExactSolutionError,
+  type SolutionSet,
+  solveEquation,
+} from '../equation-solving/exact-solve.js';
+import { solveSystem, type SystemSolution } from '../equation-solving/exact-system.js';
+import { orderConstants } from '../equation-solving/polynomial-radicals.js';
+import { isInequality, pieceText, reducePieces } from '../function-properties/reduce-conditions.js';
 import { scaleToSafeIntegers } from '../../typed/algebra/polynomial-cas.js';
 import { eig } from '@danielsimonjr/mathts-matrix';
 import { companion } from '../../numeric/linalg-extra.js';
@@ -319,6 +328,78 @@ function lowDegreeRoots(dense: readonly f64[]): SolveResult {
   return roots;
 }
 
+const isTextList = (value: unknown): value is readonly string[] =>
+  Array.isArray(value) && value.length > 0 && value.every((v) => typeof v === 'string');
+
+/** The general exact solver with the name of the caller in its messages. */
+function generalSolution(equation: string, varName: string, caller: string): SolutionSet {
+  const e = parseEquationSx(equation, caller);
+  try {
+    return solveEquation(e, requireVariable(varName, caller));
+  } catch (error) {
+    if (!(error instanceof NoExactSolutionError)) throw error;
+    throw new Error(`${caller}: no exact solution found for "${equation}": ${error.message}`);
+  }
+}
+
+/** Every solution of one equation as exact text, for `solve(..., { exact: true })`. */
+function exactRootTexts(equation: string, varName: string): string[] {
+  const found = generalSolution(equation, varName, 'solve');
+  if (found.identity) throw identityError('solve', varName, equation);
+  if (found.families.length > 0) {
+    throw new Error(
+      `solve: the solutions of "${equation}" repeat with period ` +
+        `${printSx(found.families[0].period)}, so no finite list holds them. ` +
+        `solveExact("${equation}", "${varName}", { radicals: true }) returns one member of ` +
+        'each family and the period.'
+    );
+  }
+  if (found.unresolved.length > 0) {
+    throw new Error(
+      `solve: "${equation}" has a factor of degree ${found.unresolved[0].poly.length - 1} ` +
+        'without a radical form. Leave out { exact: true } for the roots as numbers.'
+    );
+  }
+  return orderConstants(found.roots).map(printSx);
+}
+
+/** `solve` for a list of equations. */
+function solveEquations(
+  equations: readonly string[],
+  unknowns: string | readonly string[],
+  options?: SolveOptions
+): SystemSolutionRecord[] {
+  const names = typeof unknowns === 'string' ? [unknowns] : [...unknowns];
+  if (names.length === 0) throw new TypeError('solve: give at least one unknown');
+  names.forEach((v) => requireVariable(v, 'solve', 'unknown'));
+  if (options?.numeric === true) {
+    throw new RangeError('solve: a system has no numeric scan; use NSolve or fsolve');
+  }
+  const system = equations.map((e) => {
+    if (isInequality(e)) throw new RangeError('solve: a system of inequalities needs Reduce');
+    return parseEquationSx(e, 'solve');
+  });
+  let solutions: readonly SystemSolution[];
+  try {
+    solutions = solveSystem(system, names);
+  } catch (error) {
+    if (!(error instanceof NoExactSolutionError)) throw error;
+    throw new Error(`solve: no exact solution found: ${error.message}. Use NSolve for numbers.`);
+  }
+  return solutions.map((s) => {
+    const record: SystemSolutionRecord = {};
+    for (const v of names) {
+      const value = s.get(v);
+      if (value === undefined) continue;
+      record[v] =
+        value.kind === 'num' && options?.exact !== true
+          ? Number(value.value.num) / Number(value.value.den)
+          : printSx(value);
+    }
+    return record;
+  });
+}
+
 /** Options of {@link solve}. */
 export interface SolveOptions {
   /**
@@ -328,6 +409,23 @@ export interface SolveOptions {
   numeric?: boolean;
   /** The closed interval `[a, b]` of the numeric scan, with finite `a < b`. Needs `numeric: true`. */
   range?: readonly [number, number];
+  /**
+   * Return every solution as exact text: radicals for polynomials of degree 3 and 4, other
+   * symbols as parameters, `lambertW` for `x*exp(x) = 2`. Default false.
+   */
+  exact?: boolean;
+}
+
+/** One solution of a system of equations: the value of each unknown. */
+export type SystemSolutionRecord = Record<string, f64 | Complex | string>;
+
+/** Options of {@link solveExact}. */
+export interface SolveExactOptions {
+  /**
+   * Also solve polynomials of degree 3 and more in radicals (complex roots included), and
+   * equations outside the form `a*F(p*x + q) = b`. Default false.
+   */
+  radicals?: boolean;
 }
 
 /**
@@ -451,7 +549,19 @@ function requireExpression(expr: string, equation: string, caller: string) {
  * The scan does not look outside the range and can miss two roots that are closer than one
  * grid step.
  *
+ * With `{ exact: true }` every root is exact text, and other symbols are parameters.
+ *
+ * An inequality (`<`, `<=`, `>`, `>=`, `!=`) gives the pieces of its real solution set as text;
+ * `Reduce` gives them as one condition.
+ *
+ * A list of equations with a list of unknowns is a system. Each solution is one record; a
+ * rational value is a number and any other value is exact text. An unknown that the equations
+ * leave free is missing from the record.
+ *
  * @example
+ * solve('x^2 > 4', 'x')                         // => ['x < -2', 'x > 2']
+ * solve(['x + y = 3', 'x*y = 2'], ['x', 'y'])   // => [{ x: 1, y: 2 }, { x: 2, y: 1 }]
+ * solve('x^3 = a', 'x', { exact: true })[0]     // => 'a^(1/3)'
  * solve('x^2 - 4', 'x')       // => [-2, 2]
  * solve('x^2 - 2', 'x')       // => ['-sqrt(2)', 'sqrt(2)']
  * solve('x^2 + 1 = 0', 'x')   // => [Complex(0, 1), Complex(0, -1)]
@@ -472,13 +582,31 @@ function requireExpression(expr: string, equation: string, caller: string) {
  * @throws A `PolynomialDegreeError` when the polynomial has a degree above 1000.
  * @throws A `RangeError` when roots cannot be resolved or `numeric: true` has no valid `range`.
  */
-export function solve(equation: unknown, varName: string, options?: SolveOptions): SolveResult {
+export function solve(
+  equations: readonly string[],
+  unknowns: string | readonly string[],
+  options?: SolveOptions
+): SystemSolutionRecord[];
+export function solve(equation: unknown, varName: string, options?: SolveOptions): SolveResult;
+export function solve(
+  equation: unknown,
+  varName: string | readonly string[],
+  options?: SolveOptions
+): SolveResult | SystemSolutionRecord[] {
+  if (isTextList(equation)) return solveEquations(equation, varName, options);
   if (typeof equation !== 'string') {
     throw new TypeError(
       'solve(equation, variable) is symbolic; for linear systems A x = b use linsolve or lusolve'
     );
   }
+  if (typeof varName !== 'string') return solveEquations([equation], varName, options);
   const scanRange = readScanRange(options);
+  if (scanRange === null && isInequality(equation)) {
+    return reducePieces(equation, varName, undefined, 'solve').map(
+      (piece) => pieceText(piece, varName) || `-Infinity < ${varName} < Infinity`
+    );
+  }
+  if (scanRange === null && options?.exact === true) return exactRootTexts(equation, varName);
   const expr = normalizeEquation(equation, 'solve');
   const tree = requireExpression(expr, equation, 'solve');
 
@@ -584,6 +712,32 @@ function polynomialExactSolution(
   return { roots: texts, period: null };
 }
 
+/** The general exact solver behind `solveExact(..., { radicals: true })`. */
+function generalExactSolution(equation: string, varName: string): ExactSolution {
+  const found = generalSolution(equation, varName, 'solveExact');
+  if (found.identity) throw identityError('solveExact', varName, equation);
+  if (found.unresolved.length > 0) {
+    throw new Error(
+      `solveExact: "${equation}" has a factor of degree ${found.unresolved[0].poly.length - 1} ` +
+        'without a radical form. Use solve for the roots as numbers.'
+    );
+  }
+  if (found.families.length === 0) {
+    return { roots: orderConstants(found.roots).map(printSx), period: null };
+  }
+  const periods = new Set(found.families.map((f) => printSx(f.period)));
+  if (periods.size > 1 || found.roots.length > 0) {
+    throw new Error(
+      `solveExact: the solutions of "${equation}" have no common period. ` +
+        'Reduce with a bounded domain lists the solutions in it.'
+    );
+  }
+  return {
+    roots: orderConstants(found.families.map((f) => f.base)).map(printSx),
+    period: [...periods][0],
+  };
+}
+
 /**
  * Solve an equation of the form `a*F(p*x + q) = b`, or a polynomial equation of degree 1 or 2,
  * exactly, and return its solution set as plain data: the principal real roots as text and the
@@ -616,17 +770,27 @@ function polynomialExactSolution(
  * solveExact('exp(x) = 2', 'x');   // => { roots: ['log(2)'], period: null }
  * solveExact('sin(x) = 2', 'x');   // => { roots: [], period: null }
  *
+ * With `{ radicals: true }` the general exact solver runs: polynomials of any degree with a
+ * radical form (complex roots included), polynomials in one function of the variable, sums of
+ * sines and cosines, and `lambertW` forms. Then `roots` holds one member of each family.
+ *
  * @param equation - Expression (`expr = 0`) or equation with one `=` sign.
  * @param varName  - Variable to solve for.
+ * @param options  - `{ radicals: true }` for the general exact solver.
  * @returns The principal roots as text, and the period as text or `null`.
  * @throws An `Error` when the equation is not of the form `a*F(p*x + q) = b` or a polynomial of
  *   degree 1 or 2 (use {@link solve} for a polynomial of a higher degree), when every value is a
  *   solution, or when a constant of it has no exact text.
  */
-export function solveExact(equation: unknown, varName: string): ExactSolution {
+export function solveExact(
+  equation: unknown,
+  varName: string,
+  options: SolveExactOptions = {}
+): ExactSolution {
   if (typeof equation !== 'string') {
     throw new TypeError('solveExact(equation, variable) takes the equation as a string');
   }
+  if (options.radicals === true) return generalExactSolution(equation, varName);
   const expr = normalizeEquation(equation, 'solveExact');
   requireExpression(expr, equation, 'solveExact');
   const polynomial = polynomialExactSolution(expr, equation, varName);

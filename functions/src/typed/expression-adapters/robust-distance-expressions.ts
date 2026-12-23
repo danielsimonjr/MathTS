@@ -27,7 +27,7 @@ const wassersteinDistanceExpression = mathTyped('wassersteinDistance', {
   'any, any': wassersteinDistance,
   'any, any, Object': wassersteinDistance,
 });
-const ecdfExpression = mathTyped('ecdf', { any: ecdf });
+const ecdfExpression = mathTyped('ecdf', { any: ecdf, 'any, Object': ecdf });
 
 export {
   gstdExpression as gstd,

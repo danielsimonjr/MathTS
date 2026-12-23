@@ -152,6 +152,8 @@ export {
   colon,
   ldivide,
   unifiedMpower as mpower,
+  unifiedMldivide as mldivide,
+  unifiedMrdivide as mrdivide,
   mtimes,
   symMax,
   symMin,
@@ -178,3 +180,151 @@ export {
   type QuantifierDomain,
   type IsAlwaysOptions,
 } from './symbolic-logic/logic-cad.js';
+
+// Mathcad solve blocks: numeric, symbolic and differential equations over one region
+export { solveBlock } from './solve-block/index.js';
+export type {
+  OdeBlockFunction,
+  OdeBlockOptions,
+  SolveBlock,
+  SolveBlockDefinition,
+  SolveBlockFunction,
+  SolveBlockGuess,
+  SolveBlockMethod,
+  SolveBlockMultiStart,
+  SolveBlockObjective,
+  SolveBlockParameters,
+  SolveBlockSolution,
+  SolveBlockValues,
+  SymbolicSolution,
+} from './solve-block/index.js';
+// Exact equation solving, differential and recurrence equations (#1621)
+export {
+  Roots,
+  NRoots,
+  NSolve,
+  ToRadicals,
+  RootReduce,
+  type RadicalOptions,
+} from './equation-solving/root-forms.js';
+export {
+  isolate,
+  finverse,
+  poles,
+  equationsToMatrix,
+  symLinsolve,
+  findDecoupledBlocks,
+  type IsolateOptions,
+  type PoleResult,
+  type EquationMatrix,
+  type SymbolicLinearSolution,
+  type DecoupledBlocks,
+} from './equation-solving/equation-tools.js';
+export { DSolve, type DSolveResult } from './differential-equations/dsolve.js';
+export {
+  NDSolve,
+  ParametricNDSolve,
+  type OdeSolutionFunction,
+  type NDSolveOptions,
+  type NDSolveResult,
+  type ParametricSolution,
+} from './differential-equations/ndsolve.js';
+export { AsymptoticDSolveValue } from './differential-equations/series-dsolve.js';
+export {
+  pdeCoefficients,
+  pdeCoefficientsToDouble,
+  type PdeCoefficients,
+  type PdeCoefficientsOptions,
+  type PdeCoefficientState,
+  type NumericPdeCoefficient,
+} from './differential-equations/pde-coefficients.js';
+export {
+  RecurrenceTable,
+  solveRecurrence,
+  type RecurrenceTableOptions,
+  type RecurrenceSolution,
+} from './recurrence-equations/recurrence-table.js';
+export { AsymptoticRSolveValue } from './recurrence-equations/asymptotic-recurrence.js';
+
+// Series, limits, function analysis and discrete calculus (#1620)
+export {
+  SeriesData,
+  Series,
+  SeriesCoefficient,
+  SeriesNormal,
+  BigO,
+  ComposeSeries,
+  InverseSeries,
+  type SeriesCenter,
+  type SeriesOptions,
+} from './series/series-data.js';
+export {
+  Limit,
+  DiscreteLimit,
+  DiscreteMaxLimit,
+  DiscreteMinLimit,
+  type LimitOptions,
+  type DiscreteLimitOptions,
+} from './limits/exact-limit.js';
+export {
+  D,
+  type DerivativeSpec,
+  type DerivativeOptions,
+  type DerivativeResult,
+} from './function-properties/derivative-operator.js';
+export {
+  discontPoints,
+  isContinuous,
+  type DiscontinuityKind,
+  type DiscontinuityPoint,
+} from './function-properties/continuity.js';
+export {
+  localExtrema,
+  localMaxima,
+  localMinima,
+  globalExtrema,
+  globalMaxima,
+  globalMinima,
+  FunctionMonotonicity,
+  FunctionPeriod,
+  functionAnalysis,
+  type ExtremumPoint,
+  type MonotonicityOptions,
+  type MonotonicityResult,
+  type FunctionAnalysis,
+} from './function-properties/extrema.js';
+export { Reduce, type SymbolicReduceOptions } from './function-properties/reduce-conditions.js';
+export {
+  UnitStep,
+  DiscreteDelta,
+  DiscreteConvolve,
+  UnilateralDiscreteConvolve,
+  BilateralZTransform,
+  InverseBilateralZTransform,
+  InverseFourierSequenceTransform,
+  ListZTransform,
+  type BilateralZTransformResult,
+  type InverseBilateralZTransformOptions,
+  type ListZTransformEntry,
+} from './discrete-calculus/discrete-transforms.js';
+export {
+  DiscreteShift,
+  DiscreteRatio,
+  Casoratian,
+  ContinuedFractionK,
+  RFixedPoints,
+  RStabilityConditions,
+  type ShiftSpec,
+  type ContinuedFractionOptions,
+  type StabilityCondition,
+} from './discrete-calculus/shift-operators.js';
+export {
+  DirichletTransform,
+  DirichletConvolve,
+  NorlundB,
+} from './discrete-calculus/dirichlet-series.js';
+export {
+  FindRepeat,
+  FindTransientRepeat,
+  FindSequenceFunction,
+} from './discrete-calculus/find-patterns.js';

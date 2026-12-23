@@ -6,12 +6,19 @@ import {
   type Matrix as FactoryMatrix,
 } from '@danielsimonjr/mathts-core/internal';
 import {
+  attachUnitScale,
+  coherentUnitSystem,
   createUnitCallbackAdapter,
+  holdsUnits,
   isUnitValue,
   normalizeLimits,
+  reduceUnitSystem,
+  unitMatrixRows,
+  unitRhsColumns,
   unitToFiniteNumber,
   wrapUnit,
   type NumericOrUnit,
+  type NumericOrUnitMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import {
   bunchKaufman,
@@ -421,6 +428,32 @@ function solveWithOpts(
   return Array.from({ length: n }, (_, i) => solvedCols.map((c) => c[i]));
 }
 
+/** {@link linsolve} with Unit entries: one reduced numeric solve per right-hand side column. */
+function solveWithUnits(A: unknown, b: unknown, opts?: LinsolveOptions): unknown[] {
+  if (opts !== undefined) validateLinsolveOptions(opts);
+  const stored = unitMatrixRows('linsolve', A);
+  const transpose = <T>(m: readonly (readonly T[])[]): T[][] =>
+    m.length === 0 ? [] : m[0].map((_, j) => m.map((row) => row[j]));
+  const rows = opts?.TRANSA ? transpose(stored) : stored;
+  const { columns, isVector } = unitRhsColumns('linsolve', b);
+  if (opts === undefined && columns.length !== 1) {
+    throw new TypeError(
+      `linsolve: b must be a vector of length n or an n x 1 matrix (got ${rows.length} x ${columns.length})`
+    );
+  }
+  const solved = columns.map((col) => {
+    const reduced = reduceUnitSystem('linsolve', rows, col, opts?.RECT === true);
+    const system = opts?.SYM || opts?.POSDEF ? coherentUnitSystem(reduced) : reduced;
+    const x =
+      opts === undefined
+        ? linsolve(system.A, system.b)
+        : linsolve(opts.TRANSA ? transpose(system.A) : system.A, system.b, opts);
+    return x.map((v, j) => attachUnitScale(v, system.xScales[j]));
+  });
+  if (isVector || solved.length === 1) return solved[0];
+  return transpose(solved);
+}
+
 /**
  * Solve linear system Ax = b using LU decomposition with partial pivoting, or a
  * structure-specialized solver when MATLAB-style `opts` (`LT`, `UT`, `SYM`, `POSDEF`,
@@ -430,6 +463,10 @@ function solveWithOpts(
  * numeric string, a boolean, `null` and `undefined` convert to numbers. When an entry of `A` or
  * `b` is a BigNumber, Fraction or Complex, the typed `lusolve` solves the system in that type, as
  * mathjs `lusolve` does, and the result holds values of that type.
+ *
+ * `A` and `b` may hold Units (Mathcad `lsolve`). The unit of `x_j` is the unit of `b_i` over the
+ * unit of `A_ij`, and it must agree over the equations; a plain `0` is a zero of any dimension.
+ * The equations may have different dimensions, except with `opts.RECT`.
  *
  * @param A - Coefficient matrix (`n x n`, or `m x n` when `opts.RECT` is `true`), read by `matrixRows`.
  * @param b - Right-hand side vector or (when `opts` is provided) multi-column matrix.
@@ -465,19 +502,39 @@ export function linsolve(
   opts?: LinsolveOptions
 ): unknown[];
 export function linsolve(
-  A: MatrixArgument | unknown[][],
-  b: unknown[] | NumberTypedArray | unknown[][] | DenseMatrix | SparseMatrix | FactoryMatrix,
+  A: MatrixArgument | NumericOrUnitMatrix,
+  b: readonly NumericOrUnit[]
+): NumericOrUnit[];
+export function linsolve(
+  A: MatrixArgument | NumericOrUnitMatrix,
+  b: readonly NumericOrUnit[] | NumericOrUnitMatrix,
+  opts: LinsolveOptions
+): NumericOrUnit[] | NumericOrUnit[][];
+export function linsolve(
+  A: MatrixArgument | unknown[][] | NumericOrUnitMatrix,
+  b:
+    | unknown[]
+    | NumberTypedArray
+    | unknown[][]
+    | DenseMatrix
+    | SparseMatrix
+    | FactoryMatrix
+    | readonly NumericOrUnit[]
+    | NumericOrUnitMatrix,
   opts?: LinsolveOptions
 ): unknown[] {
-  const rows = matrixRows('linsolve', A);
+  if (holdsUnits(b) || holdsUnits(A)) return solveWithUnits(A, b, opts);
+  const matrix = A as MatrixArgument | unknown[][];
+  const side = b as unknown[] | NumberTypedArray | DenseMatrix | SparseMatrix | FactoryMatrix;
+  const rows = matrixRows('linsolve', matrix);
   if (opts !== undefined) {
-    return solveWithOpts(rows as number[][], b, opts);
+    return solveWithOpts(rows as number[][], side, opts);
   }
   // The nested rows of a matrix with no rows are `[]`, so the order comes from the size that the
   // matrix reports (B2): a 0 x 3 matrix is not square.
-  const n = squareOrder('linsolve', collectionSize(A));
+  const n = squareOrder('linsolve', collectionSize(matrix));
   if (n === 0) throw new Error('linsolve: empty matrix');
-  const rhs = readRightHandSide('linsolve', b, n);
+  const rhs = readRightHandSide('linsolve', side, n);
   let values: readonly unknown[];
   if (rhs.kind === 'vector') values = rhs.values;
   else if (rhs.cols === 1) values = rhs.rows.map((row) => row[0]);

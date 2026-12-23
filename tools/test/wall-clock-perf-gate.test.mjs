@@ -543,7 +543,7 @@ describe('wallClockAbGate on real timers', () => {
     assert.ok(a >= 4, `warmup ran ${a} pairs`);
   });
 
-  test('gcBetween collects once per round', () => {
+  test('gcBetween collects before each arm of a round', () => {
     const fn = () => busyMs(1);
     const savedGc = globalThis.gc;
     let calls = 0;
@@ -559,7 +559,7 @@ describe('wallClockAbGate on real timers', () => {
           gcBetween: true,
         })
       );
-      assert.equal(calls, r.rounds);
+      assert.equal(calls, 2 * r.rounds);
     } finally {
       if (savedGc === undefined) delete globalThis.gc;
       else globalThis.gc = savedGc;
@@ -611,7 +611,7 @@ writeFileSync(
 after(() => rmSync(selfTestDir, { recursive: true, force: true }));
 
 // The runner starts every gate through the shared spawn helper: the child gets --expose-gc (so
-// gcBetween can collect between rounds) and none of the coverage or vitest state of its parent.
+// gcBetween can collect before each arm) and none of the coverage or vitest state of its parent.
 // The probe gate reports what its own process sees.
 const spawnProbeScript = join(selfTestDir, 'spawn-probe-gate.mjs');
 writeFileSync(

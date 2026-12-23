@@ -26,3 +26,5 @@ export {
 } from './community-coloring.js';
 
 export * from './parity-1659/index.js';
+export * from './parity-1660/index.js';
+export * from './parity-1661/index.js';

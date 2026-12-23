@@ -13,6 +13,7 @@ import { type UnitInstance } from '@danielsimonjr/mathts-core';
 import {
   convertQueryPoint,
   extractNumericOrUnitVector,
+  isUnitValue,
   wrapUnit,
   type NumericOrUnit,
   type NumericOrUnitVector,
@@ -26,9 +27,19 @@ import {
   toNumericMatrix,
   type SplineVectorInput,
 } from './helpers.js';
-import { buildCubicSplinePPoly, type MathcadSplineEvaluator } from './cubic-splines.js';
+import {
+  buildCubicSplinePPoly,
+  type MathcadSplineEvaluator,
+  type UnitSplineEvaluator,
+} from './cubic-splines.js';
 import { Akima1DInterpolator, PchipInterpolator } from './shape-preserving.js';
 import { PPoly, type PPForm, ppval } from './ppoly.js';
+import {
+  evaluateUnitQueries,
+  fillOptionInYUnit,
+  fillValueInYUnit,
+  readUnitSamples,
+} from './unit-samples.js';
 
 /** Options for NumPy-compatible {@link interp}. */
 export interface InterpOptions {
@@ -38,6 +49,16 @@ export interface InterpOptions {
   right?: number;
   /** Positive period for periodic interpolation (wraps `x` and `xp` modulo `period`). */
   period?: number;
+}
+
+/** {@link InterpOptions} for Unit samples: the fill values have the unit of `fp`, the period that of `xp`. */
+export interface UnitInterpOptions {
+  /** Value to return for `x < xp[0]` (default `fp[0]`). */
+  left?: NumericOrUnit;
+  /** Value to return for `x > xp[xp.length - 1]` (default the last entry of `fp`). */
+  right?: NumericOrUnit;
+  /** Positive period for periodic interpolation. */
+  period?: NumericOrUnit;
 }
 
 /** Single-point linear interpolation with NumPy clamping semantics. */
@@ -80,6 +101,9 @@ function numpyInterpScalar(
  * - When `vs` is a spline evaluator returned by `lspline` / `pspline` / `cspline` (or a `PPoly` / `PPForm`),
  *   evaluates that spline at `x`.
  *
+ * Both forms take Unit samples: the queries must have the dimension of `xp`, and the result has the
+ * unit of `fp`.
+ *
  * @param xOrVs - Query point(s) (NumPy form) or spline object (Mathcad form)
  * @param xpInput - Increasing x-coordinates of data points
  * @param fpInput - Corresponding y-values
@@ -117,12 +141,38 @@ export function interp(
   x: SplineVectorInput
 ): number[];
 export function interp(
-  xOrVs: number | SplineVectorInput | MathcadSplineEvaluator | PPoly | PPForm,
-  xpInput: SplineVectorInput,
-  fpInput: SplineVectorInput,
-  leftOrOpts?: number | InterpOptions | SplineVectorInput,
+  x: NumericOrUnit,
+  xp: NumericOrUnitVector,
+  fp: NumericOrUnitVector,
+  opts?: UnitInterpOptions
+): NumericOrUnit;
+export function interp(
+  x: NumericOrUnitVector,
+  xp: NumericOrUnitVector,
+  fp: NumericOrUnitVector,
+  opts?: UnitInterpOptions
+): NumericOrUnit[];
+export function interp(
+  vs: UnitSplineEvaluator,
+  vx: NumericOrUnitVector,
+  vy: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit;
+export function interp(
+  xOrVs:
+    | number
+    | NumericOrUnit
+    | NumericOrUnitVector
+    | UnitSplineEvaluator
+    | SplineVectorInput
+    | MathcadSplineEvaluator
+    | PPoly
+    | PPForm,
+  xpInput: SplineVectorInput | NumericOrUnitVector,
+  fpInput: SplineVectorInput | NumericOrUnitVector,
+  leftOrOpts?: NumericOrUnit | InterpOptions | UnitInterpOptions | SplineVectorInput,
   rightVal?: number
-): number | number[] {
+): number | number[] | NumericOrUnit | NumericOrUnit[] {
   // Mathcad form: interp(vs, vx, vy, x)
   if (
     typeof xOrVs === 'function' ||
@@ -138,6 +188,7 @@ export function interp(
         : xOrVs.evaluate(leftOrOpts as SplineVectorInput);
     }
     if (typeof xOrVs === 'function') {
+      if (isUnitValue(leftOrOpts)) return (xOrVs as UnitSplineEvaluator)(leftOrOpts);
       const ev = xOrVs as MathcadSplineEvaluator;
       if (typeof leftOrOpts === 'number') return ev(leftOrOpts);
       const pts = toNumericArray('interp', leftOrOpts, 'x');
@@ -147,6 +198,27 @@ export function interp(
     return typeof leftOrOpts === 'number'
       ? (ppval(pp, leftOrOpts) as number)
       : (ppval(pp, leftOrOpts as SplineVectorInput) as number[]);
+  }
+
+  const samples = readUnitSamples('interp', xpInput, fpInput);
+  if (samples !== null) {
+    if (leftOrOpts !== undefined && (typeof leftOrOpts !== 'object' || isUnitValue(leftOrOpts))) {
+      throw new TypeError('interp: with Unit samples, pass { left, right, period } options');
+    }
+    const { left, right, period } = (leftOrOpts ?? {}) as UnitInterpOptions;
+    const fill = (v: NumericOrUnit | undefined): number | undefined =>
+      v === undefined ? undefined : fillValueInYUnit<never>('interp', v, samples.yUnit);
+    const opts: InterpOptions = {
+      left: fill(left),
+      right: fill(right),
+      period:
+        period === undefined
+          ? undefined
+          : convertQueryPoint('interp', period, samples.xUnit, 'period'),
+    };
+    return evaluateUnitQueries('interp', samples, xOrVs, (q) =>
+      interp(q, samples.xs, samples.ys, opts)
+    );
   }
 
   let xp = toNumericArray('interp', xpInput, 'xp');
@@ -235,10 +307,15 @@ export function linterp(
   x: NumericOrUnit
 ): UnitInstance;
 export function linterp(
+  vx: NumericOrUnitVector,
+  vy: NumericOrUnitVector,
+  x: readonly NumericOrUnit[]
+): NumericOrUnit[];
+export function linterp(
   vx: NumericOrUnitVector | SplineVectorInput,
   vy: NumericOrUnitVector | SplineVectorInput,
-  x: NumericOrUnit | SplineVectorInput
-): NumericOrUnit | number[] {
+  x: NumericOrUnit | SplineVectorInput | readonly NumericOrUnit[]
+): NumericOrUnit | number[] | NumericOrUnit[] {
   const vxNorm: NumericOrUnitVector = vx instanceof Float64Array ? Array.from(vx) : vx;
   const vyNorm: NumericOrUnitVector = vy instanceof Float64Array ? Array.from(vy) : vy;
   const { values: xs, unit: xUnit } = extractNumericOrUnitVector('linterp', vxNorm, 'vx');
@@ -257,6 +334,9 @@ export function linterp(
   };
 
   if (Array.isArray(x) || x instanceof Float64Array) {
+    if (xUnit !== null || yUnit !== null) {
+      return evaluateUnitQueries('linterp', { xs, ys, xUnit, yUnit }, x, evalScalar);
+    }
     const qs = toNumericArray('linterp', x, 'x');
     return qs.map(evalScalar);
   }
@@ -423,6 +503,9 @@ function evalV5Cubic(xs: readonly number[], ys: readonly number[], q: number): n
  * - `'spline'`, `'pchip'`, and `'makima'` extrapolate by default unless a numeric `extrap` fill value is provided.
  * - `'linear'`, `'nearest'`, `'next'`, `'previous'`, `'cubic'`, `'v5cubic'` return `NaN` out of bounds unless `extrap` is `'extrap'` or a numeric fill value.
  *
+ * The samples may be Units: the queries then have the dimension of `x`, and the result and a numeric
+ * fill value have the unit of `v`. An out-of-range query without a fill value stays a plain `NaN`.
+ *
  * @param x - Strictly increasing sample points
  * @param v - Corresponding sample values
  * @param xq - Query point or vector of query points
@@ -448,12 +531,47 @@ export function interp1(
   extrap?: 'extrap' | number
 ): number[];
 export function interp1(
-  x: SplineVectorInput,
-  v: SplineVectorInput,
-  xq: number | SplineVectorInput,
+  x: NumericOrUnitVector,
+  v: NumericOrUnitVector,
+  xq: NumericOrUnit,
+  method?: Interp1Method,
+  extrap?: 'extrap' | NumericOrUnit
+): NumericOrUnit;
+export function interp1(
+  x: NumericOrUnitVector,
+  v: NumericOrUnitVector,
+  xq: NumericOrUnitVector,
+  method?: Interp1Method,
+  extrap?: 'extrap' | NumericOrUnit
+): NumericOrUnit[];
+export function interp1(
+  x: SplineVectorInput | NumericOrUnitVector,
+  v: SplineVectorInput | NumericOrUnitVector,
+  xq: number | SplineVectorInput | NumericOrUnit | NumericOrUnitVector,
   method: Interp1Method = 'linear',
+  extrap?: 'extrap' | NumericOrUnit
+): number | number[] | NumericOrUnit | NumericOrUnit[] {
+  const samples = readUnitSamples('interp1', x, v);
+  if (samples !== null) {
+    const fill =
+      extrap === undefined ? undefined : fillValueInYUnit('interp1', extrap, samples.yUnit);
+    // The interpolant is built once and queried with numbers.
+    const at = interp1Evaluator(samples.xs, samples.ys, method, fill);
+    return evaluateUnitQueries('interp1', samples, xq, at);
+  }
+  const at = interp1Evaluator(x, v, method, extrap as 'extrap' | number | undefined);
+  if (typeof xq === 'number') return at(xq);
+  const qs = toNumericArray('interp1', xq, 'xq');
+  return qs.map(at);
+}
+
+/** The interpolant of {@link interp1} as a function of one query. */
+function interp1Evaluator(
+  x: unknown,
+  v: unknown,
+  method: Interp1Method,
   extrap?: 'extrap' | number
-): number | number[] {
+): (q: number) => number {
   const xs = toNumericArray('interp1', x, 'x');
   const vs = toNumericArray('interp1', v, 'v');
   if (xs.length !== vs.length) {
@@ -529,17 +647,13 @@ export function interp1(
       throw new RangeError(`interp1: unsupported method '${String(method)}'`);
   }
 
-  const evalOne = (q: number): number => {
+  return (q: number): number => {
     if (Number.isNaN(q)) return NaN;
     if (!shouldExtrap && (q < xMin || q > xMax)) {
       return fillVal;
     }
     return evalCore(q);
   };
-
-  if (typeof xq === 'number') return evalOne(xq);
-  const qs = toNumericArray('interp1', xq, 'xq');
-  return qs.map(evalOne);
 }
 
 /** Interpolation kind for SciPy-compatible {@link interp1d}. */
@@ -553,6 +667,9 @@ export type Interp1dKind =
   | 'cubic'
   | 'previous'
   | 'next'
+  | 'pchip'
+  | 'akima'
+  | 'makima'
   | 0
   | 1
   | 2
@@ -582,6 +699,20 @@ export interface Interp1dOptions {
 export interface Interp1dCallable {
   (xNew: number): number;
   (xNew: SplineVectorInput): number[];
+}
+
+/** {@link Interp1dOptions} for Unit samples: the fill values have the unit of `y`. */
+export interface UnitInterp1dOptions extends Omit<Interp1dOptions, 'fill_value' | 'fillValue'> {
+  /** Out-of-bounds fill value: Unit, `[below, above]` pair, or `'extrapolate'` (default `NaN`). */
+  fill_value?: NumericOrUnit | readonly [NumericOrUnit, NumericOrUnit] | 'extrapolate';
+  /** CamelCase alias of `fill_value`. */
+  fillValue?: NumericOrUnit | readonly [NumericOrUnit, NumericOrUnit] | 'extrapolate';
+}
+
+/** Callable interpolator returned by {@link interp1d} for Unit samples. */
+export interface UnitInterp1dCallable {
+  (xNew: NumericOrUnit): NumericOrUnit;
+  (xNew: NumericOrUnitVector): NumericOrUnit[];
 }
 
 /** Callable multi-channel interpolator returned by {@link interp1d} for 2-D `y`. */
@@ -672,6 +803,17 @@ function buildSingleInterp1d(
       core = (q: number) => pp.evaluate(q);
       break;
     }
+    case 'pchip': {
+      const pc = new PchipInterpolator(xs, ys, true);
+      core = (q: number) => pc.evaluate(q);
+      break;
+    }
+    case 'akima':
+    case 'makima': {
+      const ak = new Akima1DInterpolator(xs, ys, { method: kind, extrapolate: true });
+      core = (q: number) => ak.evaluate(q);
+      break;
+    }
     default:
       throw new RangeError(`interp1d: unsupported kind '${String(kind)}'`);
   }
@@ -704,7 +846,8 @@ function buildSingleInterp1d(
  * Returns a reusable callable interpolator supporting `kind` (`'linear'`, `'nearest'`,
  * `'nearest-up'`, `'zero'`, `'slinear'`, `'quadratic'`, `'cubic'`, `'previous'`, `'next'`,
  * or integer orders `0..3`), `bounds_error`, `fill_value` (scalar, `[below, above]`, or
- * `'extrapolate'`), `assume_sorted`, and 2-D `y` along `axis`.
+ * `'extrapolate'`), `assume_sorted`, and 2-D `y` along `axis`. The samples `x` and a 1-D `y` may be
+ * Units: the queries then have the dimension of `x`, and the results have the unit of `y`.
  *
  * @param x - 1-D array of real x-coordinates
  * @param y - 1-D or 2-D array of corresponding y-values
@@ -722,9 +865,38 @@ export function interp1d(
   options?: Interp1dOptions | Interp1dKind
 ): Interp1dMatrixCallable;
 export function interp1d(
+  x: NumericOrUnitVector,
+  y: NumericOrUnitVector,
+  options?: UnitInterp1dOptions | Interp1dKind
+): UnitInterp1dCallable;
+export function interp1d(
+  x: SplineVectorInput | NumericOrUnitVector,
+  y: SplineVectorInput | readonly (readonly number[])[] | NumericOrUnitVector,
+  options: Interp1dOptions | UnitInterp1dOptions | Interp1dKind = {}
+): Interp1dCallable | Interp1dMatrixCallable | UnitInterp1dCallable {
+  const samples = readUnitSamples('interp1d', x, y);
+  if (samples !== null) {
+    const given: UnitInterp1dOptions = typeof options === 'object' ? options : { kind: options };
+    const { fill_value, fillValue, ...rest } = given;
+    const at = interp1d(samples.xs, samples.ys, {
+      ...rest,
+      fill_value: fillOptionInYUnit('interp1d', fill_value ?? fillValue, samples),
+    });
+    return ((xNew: unknown) =>
+      evaluateUnitQueries('interp1d', samples, xNew, at)) as UnitInterp1dCallable;
+  }
+  return interp1dNumbers(
+    x as SplineVectorInput,
+    y as SplineVectorInput | readonly (readonly number[])[],
+    options as Interp1dOptions | Interp1dKind
+  );
+}
+
+/** {@link interp1d} of plain numbers. */
+function interp1dNumbers(
   x: SplineVectorInput,
   y: SplineVectorInput | readonly (readonly number[])[],
-  options: Interp1dOptions | Interp1dKind = {}
+  options: Interp1dOptions | Interp1dKind
 ): Interp1dCallable | Interp1dMatrixCallable {
   const opts: Interp1dOptions =
     typeof options === 'string' || typeof options === 'number' ? { kind: options } : options;

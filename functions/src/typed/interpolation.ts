@@ -20,6 +20,8 @@ import { mathTyped, type UnitInstance } from '@danielsimonjr/mathts-core';
 import { pchipEvaluate } from './numeric/pchip-end-slope.js';
 import {
   convertQueryPoint,
+  convertToUnitScale,
+  derivedUnitScale,
   extractNumericOrUnitVector,
   wrapUnit,
   type NumericOrUnit,
@@ -48,7 +50,12 @@ import {
   type CubicSplineOptions,
 } from '../numeric/splines-and-interpolation/cubic-splines.js';
 import { polyFit as statisticsPolyFit } from '@danielsimonjr/mathts-statistics/internal/analysis';
+import {
+  readUnitSamples,
+  unitInterpolant,
+} from '../numeric/splines-and-interpolation/unit-samples.js';
 import type { PolyFitOptions, PolyFitResult } from './polynomial/polyfit.js';
+import type { UnitPolyFitOptions, UnitPolyFitResult } from './polynomial/polyfit-units.js';
 import type { RealVectorInput } from './polynomial/helpers.js';
 
 // =============================================================================
@@ -163,6 +170,9 @@ function evalNewton(xs: Float64Array, coeffs: Float64Array, x: number): number {
  * dispatch bridge; Newton/Lagrange kernels stay on JS per `wasmPolicyAllows`
  * (`functions/src/wasm/policy.ts`). Below the threshold the direct Lagrange formula runs.
  *
+ * The samples may be Units: `x` then has the dimension of the x-coordinates, and the result has the
+ * unit of the y-values.
+ *
  * @param coordinates - Distinct x-coordinates
  * @param values - Corresponding y-values
  * @param x - Point to evaluate at
@@ -172,10 +182,38 @@ function evalNewton(xs: Float64Array, coeffs: Float64Array, x: number): number {
  * lagrangeInterp([0, 1, 2], [0, 1, 4], 1.5) // => 2.25
  */
 export const lagrangeInterp = /* @__PURE__ */ mathTyped('lagrangeInterp', {
-  'any, any, number': lagrangeInterpValue,
+  'any, any, number | Unit': lagrangeInterpValue,
 }) as typeof lagrangeInterpValue;
 
 function lagrangeInterpValue(
+  coordinates: ScientificVector,
+  values: ScientificVector,
+  x: number
+): number;
+function lagrangeInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit;
+function lagrangeInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit {
+  const samples = readUnitSamples('lagrangeInterp', coordinates, values);
+  if (samples === null) {
+    if (typeof x !== 'number') {
+      throw new TypeError('lagrangeInterp: x is a Unit but the samples are plain numbers');
+    }
+    return lagrangeInterpNumbers(coordinates as ScientificVector, values as ScientificVector, x);
+  }
+  return unitInterpolant('lagrangeInterp', samples, (q) =>
+    lagrangeInterpNumbers(samples.xs, samples.ys, q)
+  )(x);
+}
+
+/** {@link lagrangeInterp} of plain numbers. */
+function lagrangeInterpNumbers(
   coordinates: ScientificVector,
   values: ScientificVector,
   x: number
@@ -230,6 +268,9 @@ function lagrangeInterpValue(
  * dispatch bridge; Newton/Lagrange kernels stay on JS per `wasmPolicyAllows`
  * (`functions/src/wasm/policy.ts`). Otherwise the pure-JS path runs.
  *
+ * The samples may be Units: `x` then has the dimension of the x-coordinates, and the result has the
+ * unit of the y-values.
+ *
  * @param coordinates - Distinct x-coordinates
  * @param values - Corresponding y-values
  * @param x  - Point to evaluate at
@@ -240,10 +281,38 @@ function lagrangeInterpValue(
  * newtonInterp([0, 1, 2], [0, 1, 4], 1.5) // => 2.25
  */
 export const newtonInterp = /* @__PURE__ */ mathTyped('newtonInterp', {
-  'any, any, number': newtonInterpValue,
+  'any, any, number | Unit': newtonInterpValue,
 }) as typeof newtonInterpValue;
 
 function newtonInterpValue(
+  coordinates: ScientificVector,
+  values: ScientificVector,
+  x: number
+): number;
+function newtonInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit;
+function newtonInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit {
+  const samples = readUnitSamples('newtonInterp', coordinates, values);
+  if (samples === null) {
+    if (typeof x !== 'number') {
+      throw new TypeError('newtonInterp: x is a Unit but the samples are plain numbers');
+    }
+    return newtonInterpNumbers(coordinates as ScientificVector, values as ScientificVector, x);
+  }
+  return unitInterpolant('newtonInterp', samples, (q) =>
+    newtonInterpNumbers(samples.xs, samples.ys, q)
+  )(x);
+}
+
+/** {@link newtonInterp} of plain numbers. */
+function newtonInterpNumbers(
   coordinates: ScientificVector,
   values: ScientificVector,
   x: number
@@ -440,6 +509,9 @@ function cubicSplineValue(
  * Constructs the unique polynomial that matches both function values
  * and first derivatives at each data point.
  *
+ * The samples may be Units: `x` then has the dimension of the x-coordinates, and the result has the
+ * unit of the y-values (`derivatives` has the unit of `y` over the unit of `x`).
+ *
  * @param coordinates - Distinct x-coordinates
  * @param values - Function values at xs
  * @param derivatives - Derivative values at xs
@@ -450,10 +522,51 @@ function cubicSplineValue(
  * hermiteInterp([0, 1], [0, 1], [1, 1], 0.5) // => 0.5 (linear)
  */
 export const hermiteInterp = /* @__PURE__ */ mathTyped('hermiteInterp', {
-  'any, any, any, number': hermiteInterpValue,
+  'any, any, any, number | Unit': hermiteInterpValue,
 }) as typeof hermiteInterpValue;
 
 function hermiteInterpValue(
+  coordinates: ScientificVector,
+  values: ScientificVector,
+  derivatives: ScientificVector,
+  x: number
+): number;
+function hermiteInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  derivatives: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit;
+function hermiteInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  derivatives: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit {
+  const samples = readUnitSamples('hermiteInterp', coordinates, values);
+  if (samples === null) {
+    if (typeof x !== 'number') {
+      throw new TypeError('hermiteInterp: x is a Unit but the samples are plain numbers');
+    }
+    return hermiteInterpNumbers(
+      coordinates as ScientificVector,
+      values as ScientificVector,
+      derivatives as ScientificVector,
+      x
+    );
+  }
+  const slope = derivedUnitScale(samples.yUnit, samples.xUnit);
+  const read = extractNumericOrUnitVector('hermiteInterp', derivatives, 'derivatives');
+  const dys = read.values.map((d, i) =>
+    convertToUnitScale('hermiteInterp', wrapUnit(d, read.unit), slope, `derivatives[${i}]`)
+  );
+  return unitInterpolant('hermiteInterp', samples, (q) =>
+    hermiteInterpNumbers(samples.xs, samples.ys, dys, q)
+  )(x);
+}
+
+/** {@link hermiteInterp} of plain numbers. */
+function hermiteInterpNumbers(
   coordinates: ScientificVector,
   values: ScientificVector,
   derivatives: ScientificVector,
@@ -508,6 +621,9 @@ function hermiteInterpValue(
  * Unlike cubic splines, PCHIP preserves monotonicity and avoids overshoot.
  * Uses Fritsch-Carlson method to compute slopes.
  *
+ * The samples may be Units: `x` then has the dimension of the x-coordinates, and the result has the
+ * unit of the y-values.
+ *
  * @param coordinates - Sorted x-coordinates (ascending, at least 2 points)
  * @param values - Corresponding y-values
  * @param x - Point to interpolate at
@@ -517,10 +633,38 @@ function hermiteInterpValue(
  * pchipInterp([0, 1, 2, 3], [0, 1, 4, 9], 1.5)
  */
 export const pchipInterp = /* @__PURE__ */ mathTyped('pchipInterp', {
-  'any, any, number': pchipInterpValue,
+  'any, any, number | Unit': pchipInterpValue,
 }) as typeof pchipInterpValue;
 
 function pchipInterpValue(
+  coordinates: ScientificVector,
+  values: ScientificVector,
+  x: number
+): number;
+function pchipInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit;
+function pchipInterpValue(
+  coordinates: NumericOrUnitVector,
+  values: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit {
+  const samples = readUnitSamples('pchipInterp', coordinates, values);
+  if (samples === null) {
+    if (typeof x !== 'number') {
+      throw new TypeError('pchipInterp: x is a Unit but the samples are plain numbers');
+    }
+    return pchipInterpNumbers(coordinates as ScientificVector, values as ScientificVector, x);
+  }
+  return unitInterpolant('pchipInterp', samples, (q) =>
+    pchipInterpNumbers(samples.xs, samples.ys, q)
+  )(x);
+}
+
+/** {@link pchipInterp} of plain numbers. */
+function pchipInterpNumbers(
   coordinates: ScientificVector,
   values: ScientificVector,
   x: number
@@ -555,6 +699,19 @@ export const polyFit = statisticsPolyFit as {
     degree: number,
     options: PolyFitOptions
   ): number[] | OutputMatrix | PolyFitResult;
+  (
+    xs: NumericOrUnitVector,
+    ys: NumericOrUnitVector,
+    degree: number,
+    options: UnitPolyFitOptions &
+      ({ full: true } | { cov: true | 'unscaled' } | { normalize: true })
+  ): UnitPolyFitResult;
+  (
+    xs: NumericOrUnitVector,
+    ys: NumericOrUnitVector,
+    degree: number,
+    options: UnitPolyFitOptions
+  ): NumericOrUnit[] | UnitPolyFitResult;
 } & typeof statisticsPolyFit;
 
 type OrthogonalSeriesFitDeps = {

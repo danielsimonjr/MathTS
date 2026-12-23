@@ -18,8 +18,13 @@ describe('#1022 limit: samples that shrink to zero, and an oscillation', () => {
     expect(limit(expr, 'x', 0, dir)).toBe(0);
   });
 
-  it('a slow convergent sequence is not read as divergent: x^0.001*log(x)/log(x) at 0+ is near 1', () => {
-    const value = limit('x^0.001*log(x)/log(x)', 'x', 0, 'right');
+  it('x^0.001*log(x)/log(x) at 0+ is 0 (SymPy: 0); the sampled value 0.98 was wrong (#1620)', () => {
+    expect(limit('x^0.001*log(x)/log(x)', 'x', 0, 'right')).toBe(0);
+  });
+
+  it('a slow convergent sequence is not read as divergent on the sampling path', () => {
+    // `hypot` has no series rule, so the exact method hands this expression to the samples.
+    const value = limit('hypot(x^0.001, 0)*log(x)/log(x)', 'x', 0, 'right');
     expect(Number.isFinite(value)).toBe(true);
     expect(Math.abs(value - 1)).toBeLessThan(0.05);
   });

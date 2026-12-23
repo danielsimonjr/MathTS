@@ -1,6 +1,17 @@
 import { studentTCDF as _studentTCDF } from '../distribution-functions/cdf-quantile.js';
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  attachUnitScale,
+  derivedUnitScale,
+  extractNumericOrUnitVector,
+  hasNaN,
+  holdsUnits,
+  numberVector,
+  offsetFreeUnit,
+  type NumericOrUnit,
+  type NumericOrUnitVector,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { mean as _mean } from '@danielsimonjr/mathts-arithmetic/internal';
 import { spearman, _kendallTauCore } from '@danielsimonjr/mathts-statistics/kernels';
 export {
@@ -49,6 +60,20 @@ export interface LinRegressResult {
   interceptStdErr: number;
 }
 
+/** Result of {@link linregress} for Unit samples. */
+export interface UnitLinRegressResult {
+  /** Slope, with the unit of `y` over the unit of `x`. */
+  slope: NumericOrUnit;
+  /** Intercept, with the unit of `y`. */
+  intercept: NumericOrUnit;
+  rValue: number;
+  pValue: number;
+  /** Standard error of the slope, with the unit of the slope. */
+  stdErr: NumericOrUnit;
+  /** Standard error of the intercept, with the unit of `y`. */
+  interceptStdErr: NumericOrUnit;
+}
+
 /**
  * OLS simple linear regression **with inference** — `y ≈ slope·x + intercept`,
  * plus the correlation coefficient, the slope p-value (t-test, df = n−2), and
@@ -57,12 +82,43 @@ export interface LinRegressResult {
  * Slope inference (p-value, slope standard error) is delegated to
  * {@link linregressFromFit} (`studentTTwoSidedP`, same incomplete-beta tail as SciPy
  * `t.sf`). Unlike `linearRegression`, a zero-variance predictor does not throw.
+ *
+ * Samples may be Units: the slope and its error then have the unit of `y` over the unit of `x`,
+ * and the intercept and its error have the unit of `y`.
  */
 export const linregress = /* @__PURE__ */ mathTyped('linregress', {
   'any, any': linregressValue,
 }) as typeof linregressValue;
 
-function linregressValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinRegressResult {
+function linregressValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinRegressResult;
+function linregressValue(x: NumericOrUnitVector, y: NumericOrUnitVector): UnitLinRegressResult;
+function linregressValue(
+  x: Vec | VectorMatrix | NumericOrUnitVector,
+  y: Vec | VectorMatrix | NumericOrUnitVector
+): LinRegressResult | UnitLinRegressResult {
+  if (holdsUnits(x) || holdsUnits(y)) {
+    const xs = extractNumericOrUnitVector('linregress', x, 'x');
+    const ys = extractNumericOrUnitVector('linregress', y, 'y');
+    const fit = linregressNumbers(xs.values, ys.values);
+    const slope = derivedUnitScale(ys.unit, xs.unit);
+    const intercept = derivedUnitScale(ys.unit, null);
+    return {
+      slope: attachUnitScale(fit.slope, slope),
+      intercept: attachUnitScale(fit.intercept, intercept),
+      rValue: fit.rValue,
+      pValue: fit.pValue,
+      stdErr: attachUnitScale(fit.stdErr, slope),
+      interceptStdErr: attachUnitScale(
+        fit.interceptStdErr,
+        derivedUnitScale(ys.unit === null ? null : offsetFreeUnit(ys.unit), null)
+      ),
+    };
+  }
+  return linregressNumbers(x as Vec | VectorMatrix, y as Vec | VectorMatrix);
+}
+
+/** {@link linregress} of plain numbers. */
+function linregressNumbers(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinRegressResult {
   const xs = numberVector('linregress x', x);
   const ys = numberVector('linregress y', y);
   const n = xs.length;

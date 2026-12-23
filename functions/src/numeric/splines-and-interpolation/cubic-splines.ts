@@ -29,6 +29,13 @@ import {
   type PPForm,
   type PPForm2D,
 } from './ppoly.js';
+import {
+  evaluateUnitQueries,
+  readUnitSamples,
+  unitInterpolant,
+  type NumericOrUnit,
+  type NumericOrUnitVector,
+} from './unit-samples.js';
 
 /** Single-endpoint boundary condition specification (SciPy convention). */
 export type CubicSplineSideBC =
@@ -82,6 +89,28 @@ export interface MathcadSplineEvaluator {
   readonly y: number[];
   /** Boundary condition used. */
   readonly bcType: CubicSplineBC;
+}
+
+/** Callable cubic spline of Unit samples, returned by {@link lspline} and {@link pspline}. */
+export interface UnitSplineEvaluator {
+  (x: NumericOrUnit): NumericOrUnit;
+}
+
+/** {@link lspline} or {@link pspline} of Unit samples, or `null` when no sample is a Unit. */
+function unitMathcadSpline(
+  x: unknown,
+  y: unknown,
+  xq: unknown,
+  bcType: CubicSplineBC,
+  fnName: string
+): UnitSplineEvaluator | NumericOrUnit | NumericOrUnit[] | null {
+  const samples = readUnitSamples(fnName, x, y);
+  if (samples === null) return null;
+  const pp = buildCubicSplinePPoly(samples.xs, samples.ys, bcType, true, fnName);
+  const at = (q: number): number => pp.evaluate(q);
+  return xq === undefined
+    ? unitInterpolant(fnName, samples, at)
+    : evaluateUnitQueries(fnName, samples, xq, at);
 }
 
 /** Normalized single-side boundary condition. */
@@ -706,8 +735,7 @@ function makeMathcadSpline(
  * Mathcad linear-endpoint (natural) cubic spline (`lspline`).
  *
  * Sets the second derivative to zero at both endpoints (`S''(x_0) = S''(x_{n-1}) = 0`).
- * Note: Unit-valued vectors will integrate once UNITS-1/2 (#1638/#1639) land; numeric arrays
- * and MathTS vectors are supported.
+ * The samples may be Units: the queries then have the dimension of `x` and the values the unit of `y`.
  *
  * @param x - Strictly increasing x-coordinates
  * @param y - Corresponding y-values
@@ -721,14 +749,38 @@ export function lspline(
   y: SplineVectorInput,
   xq: SplineVectorInput
 ): number[];
+export function lspline(x: NumericOrUnitVector, y: NumericOrUnitVector): UnitSplineEvaluator;
 export function lspline(
-  x: SplineVectorInput,
-  y: SplineVectorInput,
-  xq?: number | SplineVectorInput
-): MathcadSplineEvaluator | number | number[] {
-  const ev = makeMathcadSpline(x, y, 'natural', 'lspline');
-  if (xq === undefined) return ev;
-  return typeof xq === 'number' ? ev.ppoly.evaluate(xq) : ev.ppoly.evaluate(xq);
+  x: NumericOrUnitVector,
+  y: NumericOrUnitVector,
+  xq: NumericOrUnit
+): NumericOrUnit;
+export function lspline(
+  x: NumericOrUnitVector,
+  y: NumericOrUnitVector,
+  xq: NumericOrUnitVector
+): NumericOrUnit[];
+export function lspline(
+  x: SplineVectorInput | NumericOrUnitVector,
+  y: SplineVectorInput | NumericOrUnitVector,
+  xq?: number | SplineVectorInput | NumericOrUnit | NumericOrUnitVector
+):
+  | MathcadSplineEvaluator
+  | number
+  | number[]
+  | UnitSplineEvaluator
+  | NumericOrUnit
+  | NumericOrUnit[] {
+  const withUnits = unitMathcadSpline(x, y, xq, 'natural', 'lspline');
+  if (withUnits !== null) return withUnits;
+  const [xs, ys, q] = [x, y, xq] as [
+    SplineVectorInput,
+    SplineVectorInput,
+    number | SplineVectorInput | undefined,
+  ];
+  const ev = makeMathcadSpline(xs, ys, 'natural', 'lspline');
+  if (q === undefined) return ev;
+  return typeof q === 'number' ? ev.ppoly.evaluate(q) : ev.ppoly.evaluate(q);
 }
 
 /**
@@ -736,7 +788,7 @@ export function lspline(
  *
  * Constrains the first and last pieces to be quadratic (`S''' = 0` on the boundary
  * intervals, equivalently `S''(x_0) = S''(x_1)` and `S''(x_{n-1}) = S''(x_{n-2})`).
- * Note: Unit-valued vectors will integrate once UNITS-1/2 (#1638/#1639) land.
+ * The samples may be Units: the queries then have the dimension of `x` and the values the unit of `y`.
  *
  * @param x - Strictly increasing x-coordinates
  * @param y - Corresponding y-values
@@ -750,12 +802,36 @@ export function pspline(
   y: SplineVectorInput,
   xq: SplineVectorInput
 ): number[];
+export function pspline(x: NumericOrUnitVector, y: NumericOrUnitVector): UnitSplineEvaluator;
 export function pspline(
-  x: SplineVectorInput,
-  y: SplineVectorInput,
-  xq?: number | SplineVectorInput
-): MathcadSplineEvaluator | number | number[] {
-  const ev = makeMathcadSpline(x, y, 'parabolic', 'pspline');
-  if (xq === undefined) return ev;
-  return typeof xq === 'number' ? ev.ppoly.evaluate(xq) : ev.ppoly.evaluate(xq);
+  x: NumericOrUnitVector,
+  y: NumericOrUnitVector,
+  xq: NumericOrUnit
+): NumericOrUnit;
+export function pspline(
+  x: NumericOrUnitVector,
+  y: NumericOrUnitVector,
+  xq: NumericOrUnitVector
+): NumericOrUnit[];
+export function pspline(
+  x: SplineVectorInput | NumericOrUnitVector,
+  y: SplineVectorInput | NumericOrUnitVector,
+  xq?: number | SplineVectorInput | NumericOrUnit | NumericOrUnitVector
+):
+  | MathcadSplineEvaluator
+  | number
+  | number[]
+  | UnitSplineEvaluator
+  | NumericOrUnit
+  | NumericOrUnit[] {
+  const withUnits = unitMathcadSpline(x, y, xq, 'parabolic', 'pspline');
+  if (withUnits !== null) return withUnits;
+  const [xs, ys, q] = [x, y, xq] as [
+    SplineVectorInput,
+    SplineVectorInput,
+    number | SplineVectorInput | undefined,
+  ];
+  const ev = makeMathcadSpline(xs, ys, 'parabolic', 'pspline');
+  if (q === undefined) return ev;
+  return typeof q === 'number' ? ev.ppoly.evaluate(q) : ev.ppoly.evaluate(q);
 }

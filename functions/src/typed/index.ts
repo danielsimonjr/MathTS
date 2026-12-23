@@ -351,6 +351,7 @@ export {
   type PolyFitStructure,
   type PolyFitResult,
 } from './polynomial/polyfit.js';
+export type { UnitPolyFitOptions, UnitPolyFitResult } from './polynomial/polyfit-units.js';
 export { Poly1d, poly1d, type Poly1dOperand, type Poly1dDivResult } from './polynomial/poly1d.js';
 export type { PolynomialOrder, PolynomialScalar } from './polynomial/helpers.js';
 // Orthogonal-polynomial series and series classes of numpy.polynomial (#1615, #1616, #1617).

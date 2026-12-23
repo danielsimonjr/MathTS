@@ -112,6 +112,19 @@ export {
   type NumericOrUnit,
   type NumericOrUnitVector,
 } from './bridge/numeric-unit-adapters.js';
+export {
+  attachUnitScale,
+  coherentUnitSystem,
+  combineUnitScales,
+  holdsUnits,
+  offsetFreeUnit,
+  polynomialCoefficientScales,
+  reduceUnitSystem,
+  unitMatrixRows,
+  unitRhsColumns,
+  type NumericOrUnitMatrix,
+  type UnitLinearSystem,
+} from './operations/unit-linear-system.js';
 export * from './bridge/matrix-factories/ordering/compare.js';
 export * from './bridge/matrix-factories/ordering/compareUnits.js';
 export * from './bridge/matrix-factories/ordering/complex-order.js';
