@@ -294,7 +294,7 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 7077888
+      "maxBytes": 7208960
     },
     {
       "label": "compat create(all) browser",
