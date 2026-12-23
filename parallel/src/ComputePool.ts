@@ -30,7 +30,14 @@ import {
   type PoolStats,
 } from './workerpool/index.js';
 
-import { assertSameLength, assertMatmulShape, assertMatmulArgs } from './validate.js';
+import {
+  assertSameLength,
+  assertMatmulShape,
+  assertMatmulArgs,
+  boundInt,
+  checkedShapeProduct,
+  MAX_FANOUT_WORKERS,
+} from './validate.js';
 import {
   bitAnd as bitAndOp,
   bitOr as bitOrOp,
@@ -960,6 +967,8 @@ export class ComputePool {
   ): Promise<ParallelResult<Float64Array>> {
     this.assertActive();
     data = toFloat64Data('transpose', data);
+    boundInt('rows', rows, 0);
+    boundInt('cols', cols, 0);
     if (data.length !== rows * cols) {
       throw new Error(`transpose: data length ${data.length} !== rows*cols (${rows * cols})`);
     }
@@ -1263,6 +1272,7 @@ export class ComputePool {
     force?: DispatchOptions
   ): Promise<number> {
     this.assertActive();
+    boundInt('workerCount', workerCount, 1, MAX_FANOUT_WORKERS);
     const h = (b - a) / workerCount;
     const tasks: Promise<number>[] = [];
     for (let k = 0; k < workerCount; k++) {
@@ -1368,6 +1378,8 @@ export class ComputePool {
     force?: DispatchOptions
   ): Promise<Float64Array> {
     this.assertActive();
+    boundInt('workerCount', workerCount, 1, MAX_FANOUT_WORKERS);
+    boundInt('n', n, 0);
     // SplitMix64-style seed derivation constant (Fibonacci hashing).
     // Low 32 bits of the golden-ratio fractional part × 2^64.
     const SPLIT_MIX_CONST = 0x9e3779b9; // truncated to 32-bit safe range for JS
@@ -1611,6 +1623,8 @@ export class ComputePool {
     this.assertActive();
     matrix = toFloat64Data('matvec', matrix);
     vector = toFloat64Data('matvec', vector);
+    boundInt('rows', rows, 0);
+    boundInt('cols', cols, 0);
     if (matrix.length !== rows * cols) {
       throw new Error(`matvec: matrix length ${matrix.length} !== rows*cols (${rows * cols})`);
     }
@@ -1837,6 +1851,14 @@ export class ComputePool {
 
     const aRank = aShape.length;
     const bRank = bShape.length;
+    const aSize = checkedShapeProduct('tensordot', aShape);
+    const bSize = checkedShapeProduct('tensordot', bShape);
+    if (a.length !== aSize) {
+      throw new Error(`tensordot: a elements, expected ${aSize}`);
+    }
+    if (b.length !== bSize) {
+      throw new Error(`tensordot: b elements, expected ${bSize}`);
+    }
     const aContracted = new Set<number>();
     const bContracted = new Set<number>();
 
