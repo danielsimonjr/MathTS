@@ -58,21 +58,34 @@ export function interpnLinearWasm(
   ) {
     return null;
   }
+  // Verify grid, stride, and flat-value bounds before marshalling to pointer-ABI WASM.
+  if (strides.length !== dims || flat.length === 0) return null;
+  let gridTotal = 0;
+  let maxFlatIndex = 0;
+  for (let d = 0; d < dims; d++) {
+    const gLen = grids[d].length;
+    const stride = strides[d];
+    if (gLen < 2 || !Number.isInteger(stride) || stride < 0 || stride > 0x7fffffff) {
+      return null;
+    }
+    gridTotal += gLen;
+    maxFlatIndex += (gLen - 1) * stride;
+    if (!Number.isSafeInteger(maxFlatIndex) || maxFlatIndex >= flat.length) return null;
+  }
   // Verify every query row has the expected dimensionality before copying.
   for (let q = 0; q < nQueries; q++) {
     if (query[q].length !== dims) return null;
   }
+  const totalBytes =
+    gridTotal * 8 +
+    flat.length * 8 +
+    nQueries * dims * 8 +
+    nQueries * 8 +
+    dims * 8 +
+    dims * 4 * 4 +
+    32;
+  if (totalBytes > 0x7fffffff) return null;
   try {
-    let gridTotal = 0;
-    for (let d = 0; d < dims; d++) gridTotal += grids[d].length;
-    const totalBytes =
-      gridTotal * 8 +
-      flat.length * 8 +
-      nQueries * dims * 8 +
-      nQueries * 8 +
-      dims * 8 +
-      dims * 4 * 4 +
-      32;
     const base = ensureWasmScratch(mem, totalBytes);
     const gridsPtr = base;
     const valsPtr = gridsPtr + gridTotal * 8;

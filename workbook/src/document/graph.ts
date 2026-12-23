@@ -196,40 +196,48 @@ export function toDOT(graph: DependencyGraph): string {
 }
 
 /**
- * Detect circular dependencies
+ * Detect circular dependencies.
+ *
+ * Iterative depth-first walk (explicit stack) so a long dependency ring cannot
+ * overflow the call stack. Cycle paths match the previous recursive walk:
+ * each back-edge records the nodes from the first repeated id through the
+ * node that closed the cycle.
  */
 export function detectCycles(graph: DependencyGraph): string[][] {
   const cycles: string[][] = [];
   const visited = new Set<string>();
-  const stack = new Set<string>();
+  const onPath = new Set<string>();
 
-  function dfs(id: string, path: string[]): boolean {
-    if (stack.has(id)) {
-      // Found a cycle
-      const cycleStart = path.indexOf(id);
-      cycles.push(path.slice(cycleStart));
-      return true;
-    }
+  for (const root of graph.nodes.keys()) {
+    if (visited.has(root)) continue;
 
-    if (visited.has(id)) return false;
+    const path: string[] = [];
+    const frames: Array<{ id: string; deps: readonly string[]; i: number }> = [];
 
-    visited.add(id);
-    stack.add(id);
+    const enter = (id: string): void => {
+      visited.add(id);
+      onPath.add(id);
+      path.push(id);
+      frames.push({ id, deps: graph.nodes.get(id)?.dependencies ?? [], i: 0 });
+    };
 
-    const node = graph.nodes.get(id);
-    if (node) {
-      for (const depId of node.dependencies) {
-        dfs(depId, [...path, id]);
+    enter(root);
+
+    while (frames.length > 0) {
+      const frame = frames[frames.length - 1]!;
+      if (frame.i < frame.deps.length) {
+        const depId = frame.deps[frame.i++]!;
+        if (onPath.has(depId)) {
+          const cycleStart = path.indexOf(depId);
+          cycles.push(path.slice(cycleStart));
+        } else if (!visited.has(depId)) {
+          enter(depId);
+        }
+      } else {
+        onPath.delete(frame.id);
+        path.pop();
+        frames.pop();
       }
-    }
-
-    stack.delete(id);
-    return false;
-  }
-
-  for (const id of graph.nodes.keys()) {
-    if (!visited.has(id)) {
-      dfs(id, []);
     }
   }
 

@@ -63,7 +63,8 @@ function tokenIsNaN(token: string): boolean {
  */
 function parseComplexString(text: string): ComplexParts {
   const parts: ComplexParts = { re: 0, im: 0 };
-  const tokens = text.replace(/_/g, '').match(/\d+\.?\d*e[+-]?\d+|\d+\.?\d*|\.\d+|./g);
+  // `\d+(?:\.\d*)?` names the same tokens as `\d+\.?\d*`, without splitting a long digit run.
+  const tokens = text.replace(/_/g, '').match(/\d+(?:\.\d*)?e[+-]?\d+|\d+(?:\.\d*)?|\.\d+|./g);
   let plus = 1;
   let minus = 0;
 

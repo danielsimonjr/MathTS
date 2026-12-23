@@ -54,6 +54,26 @@ evaluate('process.exit(1)'); // throws: Undefined symbol 'process'
 evaluate('globalThis'); // throws: Undefined symbol 'globalThis'
 ```
 
+The namespace holds math values and functions that are synchronous and stateless. These are
+not in it, and the host calls them directly:
+
+- functions that change what later calls of the process read: the unit registry and the unit
+  system (`setUnitSystem`, `newUnitSystem`, `removeUnit`, ...), the exchange rates, the seeds of
+  the random generators and the worker pools;
+- objects that group functions (`math`, `scipyConstants`, `$UnitSystem`, ...). Their functions
+  have a name of their own where an expression can use them (`value`, `convert_temperature`);
+- the internal `factory_*` names.
+
+An asynchronous function (`chiSquareTest`, `pageRank`, `parallelRomberg`, ...) throws a
+`TypeError` in the call: an expression cannot wait for a result. A function that has synchronous
+signatures too keeps those (`parallelStatMax(1, 2)`).
+
+```typescript
+evaluate('setUnitSystem("us")'); // throws: Undefined function "setUnitSystem"
+evaluate('chiSquareTest(x)', { x: [1, 2] }); // throws: ... is asynchronous
+await chiSquareTest([1, 2], [1, 2]); // the host waits for it
+```
+
 By default `evaluate()` rejects scope-mutating expressions. Assignment (`y = 99`)
 and function definitions (`f(x) = x^2`) throw a `Security:` error unless you opt
 in with `{ unsafe: true }`:
@@ -77,6 +97,8 @@ evaluate('y = 99', scope, { unsafe: true }); // 99 — writes y to scope
 | Access JavaScript globals | No        | Not in scope                                            |
 | Call arbitrary JS code    | No        | No code generation                                      |
 | Import modules            | No        | `import` is a forbidden function                        |
+| Change process settings   | No        | Units, exchange rates, seeds, pools: the host sets them |
+| Call async functions      | No        | A `TypeError` in the call; the host waits for them      |
 | Build objects from JSON   | No        | `reviver` is not in the expression scope                |
 | Access the file system    | No        | Not in scope                                            |
 | Infinite loops            | Partially | `for`/`while` don't exist; recursion can stack-overflow |

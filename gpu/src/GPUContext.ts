@@ -347,23 +347,35 @@ export class GPUContext {
    * Read data from a buffer (async)
    */
   async readBuffer(buffer: GPUBuffer, offset: number = 0, size?: number): Promise<ArrayBuffer> {
+    if (!Number.isInteger(offset) || offset < 0 || offset > buffer.size) {
+      throw new RangeError(
+        `readBuffer: offset ${offset} is out of bounds for buffer size ${buffer.size}`
+      );
+    }
     const readSize = size ?? buffer.size - offset;
+    if (!Number.isInteger(readSize) || readSize < 0 || offset + readSize > buffer.size) {
+      throw new RangeError(
+        `readBuffer: read range [${offset}, ${offset + readSize}) exceeds buffer size ${buffer.size}`
+      );
+    }
+    if (readSize === 0) return new ArrayBuffer(0);
 
     // Create staging buffer
     const stagingBuffer = this.createStagingBuffer(readSize);
+    try {
+      // Copy to staging buffer
+      const encoder = this.createCommandEncoder();
+      encoder.copyBufferToBuffer(buffer, offset, stagingBuffer, 0, readSize);
+      this.submitCommands([encoder.finish()]);
 
-    // Copy to staging buffer
-    const encoder = this.createCommandEncoder();
-    encoder.copyBufferToBuffer(buffer, offset, stagingBuffer, 0, readSize);
-    this.submitCommands([encoder.finish()]);
-
-    // Map and read
-    await stagingBuffer.mapAsync(GPUMapMode.READ);
-    const data = stagingBuffer.getMappedRange().slice(0);
-    stagingBuffer.unmap();
-    stagingBuffer.destroy();
-
-    return data;
+      // Map and read
+      await stagingBuffer.mapAsync(GPUMapMode.READ);
+      const data = stagingBuffer.getMappedRange().slice(0);
+      stagingBuffer.unmap();
+      return data;
+    } finally {
+      stagingBuffer.destroy();
+    }
   }
 
   /**

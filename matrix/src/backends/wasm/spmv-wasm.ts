@@ -72,10 +72,39 @@ function getMemory(wasm: Record<string, unknown>): WebAssembly.Memory | null {
   return mem;
 }
 
+/** Maximum byte budget for one WASM32 scratch dispatch (fits within signed i32 offsets). */
+const MAX_CSR_SCRATCH_BYTES = 0x7fffffff;
+
+/**
+ * Validate CSR index arrays so the pointer-ABI WASM kernels never read or write outside
+ * the allocated scratch buffers.
+ */
+function hasValidCsrIndices(
+  rowPointers: Int32Array,
+  colIndices: Int32Array,
+  rows: number,
+  nnz: number,
+  colBound: number
+): boolean {
+  if (colIndices.length !== nnz || rowPointers.length !== rows + 1) return false;
+  const first = rowPointers[0]!;
+  if (first < 0 || first > nnz) return false;
+  for (let i = 0; i < rows; i++) {
+    const start = rowPointers[i]!;
+    const end = rowPointers[i + 1]!;
+    if (start < 0 || end < start || end > nnz) return false;
+  }
+  for (let k = 0; k < nnz; k++) {
+    const col = colIndices[k]!;
+    if (col < 0 || col >= colBound) return false;
+  }
+  return true;
+}
+
 /**
  * Compute CSR sparse matrix-vector product `y = A * x` via `csr_matvec_ptr`.
  * Returns `null` when below policy threshold, WASM is not loaded, deterministic mode
- * is active, or the export is unavailable. Never throws.
+ * is active, inputs are invalid, or the export is unavailable. Never throws.
  */
 export function csrMatvecWasm(
   values: Float64Array,
@@ -85,19 +114,29 @@ export function csrMatvecWasm(
   rows: number
 ): Float64Array | null {
   const nnz = values.length;
-  if (rows <= 0 || nnz === 0 || !wasmPolicyAllows('csr_matvec_ptr', nnz)) return null;
+  if (
+    !Number.isInteger(rows) ||
+    rows <= 0 ||
+    nnz === 0 ||
+    !wasmPolicyAllows('csr_matvec_ptr', nnz)
+  ) {
+    return null;
+  }
+  if (!hasValidCsrIndices(rowPointers, colIndices, rows, nnz, x.length)) return null;
+  const valBytes = nnz * 8;
+  const xBytes = x.length * 8;
+  const yBytes = rows * 8;
+  const colBytes = nnz * 4;
+  const rowBytes = (rows + 1) * 4;
+  const totalBytes = valBytes + xBytes + yBytes + colBytes + rowBytes + 16;
+  if (totalBytes > MAX_CSR_SCRATCH_BYTES) return null;
   const wasm = getActiveWasmModule();
   if (!wasm) return null;
   const fn = wasm.csr_matvec_ptr;
   const mem = getMemory(wasm);
   if (typeof fn !== 'function' || !mem) return null;
   try {
-    const valBytes = nnz * 8;
-    const xBytes = x.length * 8;
-    const yBytes = rows * 8;
-    const colBytes = nnz * 4;
-    const rowBytes = (rows + 1) * 4;
-    const base = ensureWasmScratch(mem, valBytes + xBytes + yBytes + colBytes + rowBytes + 16);
+    const base = ensureWasmScratch(mem, totalBytes);
     const valPtr = base;
     const xPtr = valPtr + valBytes;
     const yPtr = xPtr + xBytes;
@@ -132,18 +171,31 @@ export function csrPageRankWasm(
   tol: number
 ): Float64Array | null {
   const nnz = values.length;
-  if (n <= 0 || nnz === 0 || !wasmPolicyAllows('csr_pagerank_ptr', nnz)) return null;
+  if (
+    !Number.isInteger(n) ||
+    !Number.isInteger(maxIter) ||
+    n <= 0 ||
+    maxIter < 0 ||
+    nnz === 0 ||
+    !wasmPolicyAllows('csr_pagerank_ptr', nnz)
+  ) {
+    return null;
+  }
+  if (outDegree.length !== n || initRank.length !== n) return null;
+  if (!hasValidCsrIndices(rowPointers, colIndices, n, nnz, n)) return null;
+  const valBytes = nnz * 8;
+  const vecBytes = n * 8;
+  const colBytes = nnz * 4;
+  const rowBytes = (n + 1) * 4;
+  const totalBytes = valBytes + vecBytes * 3 + colBytes + rowBytes + 16;
+  if (totalBytes > MAX_CSR_SCRATCH_BYTES) return null;
   const wasm = getActiveWasmModule();
   if (!wasm) return null;
   const fn = wasm.csr_pagerank_ptr;
   const mem = getMemory(wasm);
   if (typeof fn !== 'function' || !mem) return null;
   try {
-    const valBytes = nnz * 8;
-    const vecBytes = n * 8;
-    const colBytes = nnz * 4;
-    const rowBytes = (n + 1) * 4;
-    const base = ensureWasmScratch(mem, valBytes + vecBytes * 3 + colBytes + rowBytes + 16);
+    const base = ensureWasmScratch(mem, totalBytes);
     const valPtr = base;
     const outDegPtr = valPtr + valBytes;
     const rankPtr = outDegPtr + vecBytes;
@@ -190,18 +242,31 @@ export function csrEigenvectorCentralityWasm(
   tol: number
 ): Float64Array | null {
   const nnz = values.length;
-  if (n <= 0 || nnz === 0 || !wasmPolicyAllows('csr_eigenvector_centrality_ptr', nnz)) return null;
+  if (
+    !Number.isInteger(n) ||
+    !Number.isInteger(maxIter) ||
+    n <= 0 ||
+    maxIter < 0 ||
+    nnz === 0 ||
+    !wasmPolicyAllows('csr_eigenvector_centrality_ptr', nnz)
+  ) {
+    return null;
+  }
+  if (initVec.length !== n) return null;
+  if (!hasValidCsrIndices(rowPointers, colIndices, n, nnz, n)) return null;
+  const valBytes = nnz * 8;
+  const vecBytes = n * 8;
+  const colBytes = nnz * 4;
+  const rowBytes = (n + 1) * 4;
+  const totalBytes = valBytes + vecBytes * 2 + colBytes + rowBytes + 16;
+  if (totalBytes > MAX_CSR_SCRATCH_BYTES) return null;
   const wasm = getActiveWasmModule();
   if (!wasm) return null;
   const fn = wasm.csr_eigenvector_centrality_ptr;
   const mem = getMemory(wasm);
   if (typeof fn !== 'function' || !mem) return null;
   try {
-    const valBytes = nnz * 8;
-    const vecBytes = n * 8;
-    const colBytes = nnz * 4;
-    const rowBytes = (n + 1) * 4;
-    const base = ensureWasmScratch(mem, valBytes + vecBytes * 2 + colBytes + rowBytes + 16);
+    const base = ensureWasmScratch(mem, totalBytes);
     const valPtr = base;
     const vecPtr = valPtr + valBytes;
     const nextPtr = vecPtr + vecBytes;

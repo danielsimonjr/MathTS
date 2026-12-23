@@ -576,7 +576,9 @@ export function realDigits(
       exp2++;
     }
     const numBits = num.toString(2);
-    const stripped = numBits.replace(/0+$/, '');
+    let bitEnd = numBits.length;
+    while (bitEnd > 0 && numBits.charCodeAt(bitEnd - 1) === 48) bitEnd--;
+    const stripped = bitEnd === numBits.length ? numBits : numBits.slice(0, bitEnd);
     const digits = Array.from(stripped, (ch) => (ch === '1' ? 1 : 0));
     return { digits, exponent: numBits.length - exp2 };
   }

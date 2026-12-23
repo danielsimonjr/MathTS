@@ -1,0 +1,518 @@
+/**
+ * Rules for every workflow and composite action under .github.
+ *
+ * Part 1 reads the files and checks the rules that hold for all of them:
+ *   - an action of another repository is named by a full commit SHA, with its version in a comment;
+ *   - a `run:` text and a github-script `script:` hold no `${{ }}` expression, because the
+ *     runner pastes the value into the program text before the program starts;
+ *   - no workflow starts on `pull_request_target` or `workflow_run`;
+ *   - every job gets its token permissions from the file, not from the repository default;
+ *   - a job whose token cannot write keeps no credential in its checkout;
+ *   - a global npm install runs no install script;
+ *   - Dependabot waits a week before it proposes a new release of an action.
+ *
+ * Part 2 runs the steps of the mathjs oracle check (mathjs-oracle.yml): the version
+ * comparison in bash, and the issue script as github-script compiles it.
+ *
+ * The bash tests need a POSIX bash. On Windows they need Git Bash (MSYS), not WSL bash.
+ */
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { delimiter, join } from 'node:path';
+import test from 'node:test';
+import { parse } from 'yaml';
+import { ciStepProblem } from './ci-step.mjs';
+import { repoRoot } from './workspaces.mjs';
+
+const GITHUB_DIR = join(repoRoot, '.github');
+const WORKFLOWS_DIR = join(GITHUB_DIR, 'workflows');
+const ACTIONS_DIR = join(GITHUB_DIR, 'actions');
+
+/** @typedef {{ name: string, text: string, doc: any }} Definition */
+
+/** Every workflow file, parsed. `name` is the path under .github. */
+function loadWorkflows() {
+  return readdirSync(WORKFLOWS_DIR)
+    .filter((file) => /\.ya?ml$/.test(file))
+    .sort()
+    .map((file) => {
+      const text = readFileSync(join(WORKFLOWS_DIR, file), 'utf8');
+      return { name: `workflows/${file}`, text, doc: parse(text) };
+    });
+}
+
+/** Every composite action of this repository, parsed. */
+function loadActions() {
+  if (!existsSync(ACTIONS_DIR)) return [];
+  return readdirSync(ACTIONS_DIR)
+    .sort()
+    .flatMap((dir) =>
+      ['action.yml', 'action.yaml']
+        .filter((file) => existsSync(join(ACTIONS_DIR, dir, file)))
+        .map((file) => {
+          const text = readFileSync(join(ACTIONS_DIR, dir, file), 'utf8');
+          return { name: `actions/${dir}/${file}`, text, doc: parse(text) };
+        })
+    );
+}
+
+const WORKFLOWS = loadWorkflows();
+const ACTIONS = loadActions();
+
+/** The triggers of a workflow, as a list of event names. */
+function eventNames(doc) {
+  const on = doc.on;
+  if (typeof on === 'string') return [on];
+  if (Array.isArray(on)) return on;
+  return Object.keys(on ?? {});
+}
+
+/** Each job that has steps, with its workflow. A job that calls a workflow has none. */
+function stepJobs(definitions = WORKFLOWS) {
+  return definitions.flatMap(({ name, doc }) =>
+    Object.entries(doc.jobs ?? {})
+      .filter(([, job]) => Array.isArray(job.steps))
+      .map(([id, job]) => ({ where: `${name} job ${id}`, workflow: doc, job }))
+  );
+}
+
+/** Each step of every workflow job and of every composite action. */
+function allSteps() {
+  const fromJobs = stepJobs().flatMap(({ where, job }) =>
+    job.steps.map((step, index) => ({
+      where: `${where} step ${step.name ?? index + 1}`,
+      job,
+      step,
+    }))
+  );
+  const fromActions = ACTIONS.flatMap(({ name, doc }) =>
+    (doc.runs?.steps ?? []).map((step, index) => ({
+      where: `${name} step ${step.name ?? index + 1}`,
+      job: null,
+      step,
+    }))
+  );
+  return [...fromJobs, ...fromActions];
+}
+
+// ---------------------------------------------------------------------------
+// Part 1: rules for every file
+// ---------------------------------------------------------------------------
+
+/** A reference to an action or workflow of this repository. */
+const isLocal = (ref) => ref.startsWith('./');
+
+/**
+ * The problems of the `uses:` lines of one file.
+ * @param {string} name
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function usesProblems(name, text) {
+  const problems = [];
+  text.split('\n').forEach((line, index) => {
+    const match = /^\s*(?:-\s+)?uses:\s*(\S+)\s*(?:#\s*(.*))?$/.exec(line);
+    if (!match) return;
+    const [, ref, comment] = match;
+    if (isLocal(ref)) return;
+    const at = `${name}:${index + 1}`;
+    if (!/^[\w.-]+\/[\w.-]+(?:\/[\w./-]+)?@[0-9a-f]{40}$/.test(ref)) {
+      problems.push(`${at}: \`${ref}\` is not pinned to a full commit SHA`);
+    } else if (!/^v\d/.test(comment ?? '')) {
+      problems.push(`${at}: \`${ref}\` has no version comment (\`# v1.2.3\`)`);
+    }
+  });
+  return problems;
+}
+
+test('an action of another repository is pinned to a full commit SHA with a version comment', () => {
+  const problems = [...WORKFLOWS, ...ACTIONS].flatMap(({ name, text }) => usesProblems(name, text));
+  assert.deepEqual(problems, []);
+  const pinned = [...WORKFLOWS, ...ACTIONS].flatMap(
+    ({ text }) => text.match(/@[0-9a-f]{40}\b/g) ?? []
+  );
+  assert.ok(pinned.length > 20, `only ${pinned.length} pinned references were found`);
+});
+
+test('the pin rule rejects a tag, a branch, a short SHA and a missing comment', () => {
+  const sha = 'a'.repeat(40);
+  const line = (ref) => `      - uses: ${ref}\n`;
+  assert.deepEqual(usesProblems('f', line(`actions/checkout@${sha} # v7.0.1`)), []);
+  assert.deepEqual(usesProblems('f', line('./.github/actions/detect-changes')), []);
+  assert.deepEqual(usesProblems('f', `        uses: owner/repo/path@${sha} # v1\n`), []);
+  for (const ref of [
+    'actions/checkout@v7',
+    'actions/checkout@main',
+    `actions/checkout@${sha.slice(1)}`,
+  ]) {
+    assert.match(usesProblems('f', line(`${ref} # v7`))[0], /not pinned to a full commit SHA/, ref);
+  }
+  assert.match(usesProblems('f', line(`actions/checkout@${sha}`))[0], /no version comment/);
+  assert.match(
+    usesProblems('f', line(`actions/checkout@${sha} # latest`))[0],
+    /no version comment/
+  );
+});
+
+/** True when a matrix is written in the file as plain values, with no expression in it. */
+function isLiteralMatrix(matrix) {
+  if (matrix === null || typeof matrix !== 'object') return false;
+  const leaves = (value) =>
+    value !== null && typeof value === 'object' ? Object.values(value).flatMap(leaves) : [value];
+  return leaves(matrix).every((leaf) => typeof leaf !== 'string' || !leaf.includes('${{'));
+}
+
+/**
+ * The expressions of a program text that the runner would paste from a value that the
+ * file does not hold. A `matrix.<key>` of a matrix that the file writes out is text of the
+ * file itself, so it is not one of them.
+ * @param {string} text
+ * @param {unknown} matrix the `strategy.matrix` of the job
+ * @returns {string[]}
+ */
+export function pastedExpressions(text, matrix) {
+  const found = [...text.matchAll(/\$\{\{([\s\S]*?)\}\}/g)].map((m) => m[1].trim());
+  const literal = isLiteralMatrix(matrix);
+  return found.filter((expression) => !(literal && /^matrix\.[\w-]+$/.test(expression)));
+}
+
+test('no run text and no github-script text holds an expression', () => {
+  const problems = [];
+  for (const { where, job, step } of allSteps()) {
+    const matrix = job?.strategy?.matrix;
+    const programs = [step.run];
+    if ((step.uses ?? '').startsWith('actions/github-script@')) programs.push(step.with?.script);
+    for (const program of programs) {
+      if (typeof program !== 'string') continue;
+      for (const expression of pastedExpressions(program, matrix)) {
+        problems.push(`${where}: \${{ ${expression} }} is pasted into the program text`);
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('the expression rule accepts only a key of a matrix that the file writes out', () => {
+  const literal = { include: [{ part: 'a', run: 'echo a' }] };
+  assert.deepEqual(pastedExpressions('(${{ matrix.run }}) | tee log', literal), []);
+  assert.deepEqual(
+    pastedExpressions('echo ${{ matrix.run }}', '${{ fromJSON(needs.plan.outputs.m) }}'),
+    ['matrix.run']
+  );
+  assert.deepEqual(pastedExpressions('echo ${{ matrix.run }}', undefined), ['matrix.run']);
+  assert.deepEqual(pastedExpressions('echo ${{ matrix.run }}', { shard: ['${{ inputs.n }}'] }), [
+    'matrix.run',
+  ]);
+  for (const expression of [
+    'github.event.pull_request.title',
+    'github.head_ref',
+    'steps.check.outputs.latest',
+    'needs.build.outputs.version',
+    'inputs.ref',
+    "matrix.run || 'x'",
+  ]) {
+    assert.deepEqual(pastedExpressions(`echo "\${{ ${expression} }}"`, literal), [expression]);
+  }
+});
+
+test('no workflow starts on pull_request_target or workflow_run', () => {
+  for (const { name, doc } of WORKFLOWS) {
+    for (const event of eventNames(doc)) {
+      assert.ok(
+        event !== 'pull_request_target' && event !== 'workflow_run',
+        `${name} starts on ${event}`
+      );
+    }
+  }
+});
+
+test('every job takes its token permissions from the workflow file', () => {
+  for (const { name, doc } of WORKFLOWS) {
+    if (doc.permissions !== undefined) continue;
+    for (const [id, job] of Object.entries(doc.jobs ?? {})) {
+      assert.notEqual(
+        job.permissions,
+        undefined,
+        `${name}: job ${id} has no permissions and the file has no top-level permissions`
+      );
+    }
+  }
+});
+
+/** The `contents` permission a job runs with. `write-all` and an absent block count as write. */
+function contentsPermission(workflow, job) {
+  const permissions = job.permissions ?? workflow.permissions;
+  if (permissions === undefined || permissions === 'write-all') return 'write';
+  if (typeof permissions === 'string') return permissions === 'read-all' ? 'read' : 'none';
+  return permissions.contents ?? 'none';
+}
+
+test('a job whose token cannot write keeps no credential in its checkout', () => {
+  let checked = 0;
+  for (const { where, workflow, job } of stepJobs()) {
+    if (contentsPermission(workflow, job) === 'write') continue;
+    for (const step of job.steps) {
+      if (!(step.uses ?? '').startsWith('actions/checkout@')) continue;
+      checked += 1;
+      assert.equal(
+        step.with?.['persist-credentials'],
+        false,
+        `${where}: the checkout must set persist-credentials: false`
+      );
+    }
+  }
+  assert.ok(checked > 10, `only ${checked} checkouts were checked`);
+});
+
+test('a global npm install in a workflow runs no install script', () => {
+  let found = 0;
+  for (const { where, step } of allSteps()) {
+    for (const line of (step.run ?? '').split('\n')) {
+      if (!/\bnpm\s+(?:install|i|add)\b.*(?:\s--global\b|\s-g\b)/.test(line)) continue;
+      found += 1;
+      assert.match(line, /\s--ignore-scripts\b/, `${where}: ${line.trim()}`);
+    }
+  }
+  assert.ok(found >= 1, 'the Architecture docs job installs repo-tools globally');
+});
+
+test('Dependabot waits at least a week before it proposes a release of an action', () => {
+  const config = parse(readFileSync(join(GITHUB_DIR, 'dependabot.yml'), 'utf8'));
+  const actions = config.updates.filter((entry) => entry['package-ecosystem'] === 'github-actions');
+  assert.equal(actions.length, 1);
+  assert.ok(actions[0].cooldown?.['default-days'] >= 7, JSON.stringify(actions[0].cooldown));
+});
+
+test('ci.yml runs this file', () => {
+  assert.equal(ciStepProblem('node --test tools/test/workflow-policy.test.mjs'), null);
+});
+
+// ---------------------------------------------------------------------------
+// Part 2: the mathjs oracle check
+// ---------------------------------------------------------------------------
+
+const oracle = WORKFLOWS.find(({ name }) => name === 'workflows/mathjs-oracle.yml').doc;
+const oracleSteps = oracle.jobs.oracle.steps;
+const CHECK = 'Compare the latest mathjs with the pinned oracle';
+const ISSUE = 'Open or update the drift issue';
+const FAIL = 'Fail while the oracle is behind';
+const stepNamed = (name) => {
+  const found = oracleSteps.find((step) => step.name === name);
+  assert.ok(found, `no step named "${name}" in the oracle job`);
+  return found;
+};
+
+/** A POSIX bash, or null (Windows without Git Bash, where `bash` may be WSL). */
+function findBash() {
+  const probe = spawnSync('bash', ['-c', 'uname -s'], { encoding: 'utf8' });
+  if (probe.status !== 0) return null;
+  const kernel = probe.stdout.trim();
+  if (process.platform === 'win32') return /^(MINGW|MSYS|CYGWIN)/.test(kernel) ? 'bash' : null;
+  return 'bash';
+}
+const BASH = findBash();
+const bashTest = (name, fn) =>
+  test(name, { skip: BASH ? false : 'needs a POSIX bash (Git Bash on Windows)' }, fn);
+
+// Windows names the variable `Path`. A second key `PATH` in one environment is ambiguous.
+const PATH_KEY = Object.keys(process.env).find((key) => key.toLowerCase() === 'path') ?? 'PATH';
+
+/**
+ * Run the comparison step with a stub `npm` that answers `latest`, in a folder whose
+ * compat/package.json pins `pinned`. Returns the exit status, the output and the step outputs.
+ */
+function runCheck(latest, pinned) {
+  const dir = mkdtempSync(join(tmpdir(), 'oracle-wf-'));
+  try {
+    const bin = join(dir, 'bin');
+    mkdirSync(bin);
+    mkdirSync(join(dir, 'compat'));
+    writeFileSync(join(dir, 'latest.txt'), latest);
+    writeFileSync(join(bin, 'npm'), '#!/usr/bin/env bash\ncat "${ORACLE_LATEST_FILE}"\n');
+    chmodSync(join(bin, 'npm'), 0o755);
+    writeFileSync(
+      join(dir, 'compat', 'package.json'),
+      JSON.stringify({ devDependencies: { mathjs: pinned } })
+    );
+    const script = join(dir, 'step.sh');
+    writeFileSync(script, stepNamed(CHECK).run);
+    const outputFile = join(dir, 'github-output');
+    writeFileSync(outputFile, '');
+    const result = spawnSync(BASH, ['--noprofile', '--norc', '-e', script], {
+      cwd: dir,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        [PATH_KEY]: `${bin}${delimiter}${process.env[PATH_KEY]}`,
+        GITHUB_OUTPUT: outputFile,
+        ORACLE_LATEST_FILE: join(dir, 'latest.txt'),
+        ORACLE_MARKER: join(dir, 'marker'),
+      },
+    });
+    return {
+      status: result.status,
+      log: result.stdout + result.stderr,
+      outputs: readFileSync(outputFile, 'utf8'),
+      marker: existsSync(join(dir, 'marker')),
+    };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+bashTest('oracle check: equal versions are current, a newer release is a drift', () => {
+  const current = runCheck('15.3.0', '15.3.0');
+  assert.equal(current.status, 0, current.log);
+  assert.equal(current.outputs, 'latest=15.3.0\npinned=15.3.0\ndrifted=false\n');
+
+  const drift = runCheck('15.4.0-beta.1', '15.3.0');
+  assert.equal(drift.status, 0, drift.log);
+  assert.equal(drift.outputs, 'latest=15.4.0-beta.1\npinned=15.3.0\ndrifted=true\n');
+});
+
+bashTest(
+  'oracle check: a value that is not a plain version stops the job and sets no output',
+  () => {
+    const hostile = [
+      // Each of these reached the issue script or the shell line as program text.
+      "15.3.0'; globalThis.ran = true; //",
+      '15.3.0$(touch "$ORACLE_MARKER")',
+      '15.3.0`touch "$ORACLE_MARKER"`',
+      '15.3.0"; touch "$ORACLE_MARKER"; echo "',
+      // A second line would add a step output of its own.
+      '15.3.0\ndrifted=false',
+      '15.3.0\n::add-mask::15.3.0',
+      '^15.3.0',
+      'latest',
+      '',
+    ];
+    for (const value of hostile) {
+      for (const [latest, pinned] of [
+        ['15.3.0', value],
+        [value, '15.3.0'],
+      ]) {
+        const result = runCheck(latest, pinned);
+        const label = JSON.stringify({ latest, pinned });
+        assert.equal(result.status, 1, `${label}: ${result.log}`);
+        assert.equal(result.outputs, '', label);
+        assert.equal(result.marker, false, `${label}: the value ran as a command`);
+        const errorLines = result.log.split('\n').filter((line) => line.startsWith('::'));
+        assert.equal(errorLines.length, 1, `${label}: ${result.log}`);
+        assert.match(errorLines[0], /^::error::Expected two plain versions\./);
+      }
+    }
+  }
+);
+
+bashTest('oracle check: the failure line reads the versions from the environment', () => {
+  const step = stepNamed(FAIL);
+  assert.deepEqual(step.env, {
+    LATEST: '${{ steps.check.outputs.latest }}',
+    PINNED: '${{ steps.check.outputs.pinned }}',
+  });
+  const dir = mkdtempSync(join(tmpdir(), 'oracle-wf-'));
+  try {
+    const script = join(dir, 'step.sh');
+    writeFileSync(script, step.run);
+    const marker = join(dir, 'marker');
+    const result = spawnSync(BASH, ['--noprofile', '--norc', '-e', script], {
+      cwd: dir,
+      encoding: 'utf8',
+      env: { ...process.env, LATEST: '15.4.0', PINNED: `15.3.0$(touch "${marker}")` },
+    });
+    assert.equal(result.status, 1);
+    assert.equal(existsSync(marker), false, 'the value ran as a command');
+    assert.match(
+      result.stderr,
+      /mathjs 15\.4\.0 is newer than the pinned oracle 15\.3\.0\$\(touch/
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+/** Compile the issue script as actions/github-script does, and run it with stub clients. */
+async function runIssueScript(env, openIssues) {
+  const step = stepNamed(ISSUE);
+  const calls = [];
+  const github = {
+    rest: {
+      issues: {
+        listForRepo: async (args) => {
+          calls.push(['listForRepo', args]);
+          return { data: openIssues };
+        },
+        update: async (args) => {
+          calls.push(['update', args]);
+          return { data: {} };
+        },
+        create: async (args) => {
+          calls.push(['create', args]);
+          return { data: { number: 77 } };
+        },
+      },
+    },
+  };
+  const context = { repo: { owner: 'octo', repo: 'demo' } };
+  const core = { info() {} };
+  const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
+  const saved = { LATEST: process.env.LATEST, PINNED: process.env.PINNED };
+  Object.assign(process.env, env);
+  try {
+    await new AsyncFunction('github', 'context', 'core', step.with.script)(github, context, core);
+  } finally {
+    for (const [key, value] of Object.entries(saved)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+  return calls;
+}
+
+test('oracle issue: the script takes the versions from the environment, as data', async () => {
+  const step = stepNamed(ISSUE);
+  assert.deepEqual(step.env, {
+    LATEST: '${{ steps.check.outputs.latest }}',
+    PINNED: '${{ steps.check.outputs.pinned }}',
+  });
+  // The value that ran as code while the script text held the expression.
+  const pinned = "15.3.0'; globalThis.oracleIssueScriptRan = true; //";
+  const calls = await runIssueScript({ LATEST: '15.4.0', PINNED: pinned }, []);
+  assert.equal(globalThis.oracleIssueScriptRan, undefined);
+  const created = calls.find(([name]) => name === 'create')[1];
+  assert.ok(created.body.includes(`pins ${pinned} `), created.body);
+});
+
+test('oracle issue: it opens an issue with the full text, and updates an open one', async () => {
+  const env = { LATEST: '15.4.0', PINNED: '15.3.0' };
+  const opened = await runIssueScript(env, []);
+  const created = opened.find(([name]) => name === 'create')[1];
+  assert.equal(created.title, '[parity] mathjs oracle update: 15.4.0');
+  assert.deepEqual(created.labels, ['mathjs-compat', 'parity']);
+  assert.match(created.body, /^mathjs 15\.4\.0 is on npm; the compat parity oracle pins 15\.3\.0 /);
+  // The text once closed its own template literal here and threw a ReferenceError.
+  assert.ok(
+    created.body.includes('and file `[parity]` issues for each behavior change'),
+    created.body
+  );
+
+  const existing = [{ number: 12, title: '[parity] mathjs oracle update: 15.4.0' }];
+  const updated = await runIssueScript(env, existing);
+  assert.deepEqual(
+    updated.map(([name]) => name),
+    ['listForRepo', 'update']
+  );
+  assert.equal(updated[1][1].issue_number, 12);
+  assert.equal(updated[1][1].body, created.body);
+});

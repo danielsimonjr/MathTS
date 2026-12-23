@@ -127,7 +127,7 @@ export const GPU_ELEMENTWISE_OPS: readonly GpuElementwiseOp[] = Object.keys(
 
 /** Whether every op in the chain has a GPU kernel. */
 export function isGpuChainSupported(ops: readonly string[]): ops is readonly GpuElementwiseOp[] {
-  return ops.every((op) => op in WGSL_OP_BODY);
+  return ops.every((op) => Object.prototype.hasOwnProperty.call(WGSL_OP_BODY, op));
 }
 
 const WORKGROUP_SIZE = 256;

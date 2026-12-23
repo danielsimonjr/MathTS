@@ -20,7 +20,7 @@
  */
 
 import type { WasmMemoryHandle } from './platform-types.js';
-import { getLoadedWasmModule } from './wasm-loader.js';
+import { getLoadedWasmModule, getWasmScratchAllocator } from './wasm-loader.js';
 import { wasmPolicyAllows } from './wasm-policy.js';
 
 /** Element-count threshold above which the WASM kernel beats JS. */
@@ -67,23 +67,70 @@ const kernelName = (op: WasmElementwiseOp): string => `array_${op}_ptr`;
 // ---------------------------------------------------------------------------
 // Self-managed scratch region (pointer-ABI elementwise + fusion path).
 //
-// Keyed by `(scratchMem, scratchBase)` so reloading a fresh WebAssembly.Memory
-// instance after `wasmLoader.reset()` automatically re-captures the base past
-// static data + heap instead of reusing a detached memory's stale byteLength.
+// For AssemblyScript memories (which expose `__new`), scratch is allocated
+// through `__new` so the stub bump allocator advances past it and cannot
+// place managed headers/buffers inside the scratch region. For raw mock
+// memories without an allocator, scratch starts past the initial byteLength
+// and grows via `mem.grow`. Cached per `WebAssembly.Memory` instance via a
+// WeakMap so reloading a module never reuses a stale pointer.
 // ---------------------------------------------------------------------------
 
-let scratchMem: WebAssembly.Memory | null = null;
-let scratchBase = -1;
+/** Maximum byte count accepted by `ensureWasmScratch` (fits within WASM32 signed i32). */
+const MAX_WASM_SCRATCH_BYTES = 0x7fffffff;
+
+interface ScratchRegion {
+  ptr: number;
+  capacity: number;
+  managed: boolean;
+}
+
+let scratchRegions = new WeakMap<WebAssembly.Memory, ScratchRegion>();
 
 function ensureScratch(mem: WebAssembly.Memory, need: number): number {
-  if (scratchMem !== mem || scratchBase < 0) {
-    scratchMem = mem;
-    scratchBase = (mem.buffer.byteLength + 7) & ~7;
+  if (!Number.isInteger(need) || need < 0 || need > MAX_WASM_SCRATCH_BYTES) {
+    throw new RangeError(
+      `ensureWasmScratch: need must be an integer in [0, ${MAX_WASM_SCRATCH_BYTES}] (got ${need})`
+    );
   }
-  if (scratchBase + need > mem.buffer.byteLength) {
-    mem.grow(Math.ceil((scratchBase + need - mem.buffer.byteLength) / 65536));
+  const alloc = getWasmScratchAllocator(mem);
+  const existing = scratchRegions.get(mem);
+
+  if (alloc) {
+    if (
+      existing &&
+      existing.managed &&
+      existing.capacity >= need &&
+      existing.ptr + need <= mem.buffer.byteLength
+    ) {
+      return existing.ptr;
+    }
+    // Allocate through AS `__new` (id=1 = ArrayBuffer, 16-byte aligned) so the stub
+    // bump allocator advances past this scratch region and never overlaps it with
+    // pooled managed buffers or headers.
+    const allocBytes = Math.max(16, need);
+    const rawPtr = alloc.__new(allocBytes, 1) >>> 0;
+    const ptr = alloc.__pin ? alloc.__pin(rawPtr) >>> 0 : rawPtr;
+    if (ptr + need > mem.buffer.byteLength) {
+      throw new RangeError('ensureWasmScratch: allocated scratch exceeds linear memory');
+    }
+    scratchRegions.set(mem, { ptr, capacity: allocBytes, managed: true });
+    return ptr;
   }
-  return scratchBase;
+
+  let base: number;
+  if (existing && !existing.managed) {
+    base = existing.ptr;
+  } else {
+    base = (mem.buffer.byteLength + 7) & ~7;
+    scratchRegions.set(mem, { ptr: base, capacity: 0, managed: false });
+  }
+  if (base + need > MAX_WASM_SCRATCH_BYTES) {
+    throw new RangeError('ensureWasmScratch: requested scratch exceeds 32-bit linear memory');
+  }
+  if (base + need > mem.buffer.byteLength) {
+    mem.grow(Math.ceil((base + need - mem.buffer.byteLength) / 65536));
+  }
+  return base;
 }
 
 /**
@@ -104,8 +151,7 @@ export function ensureWasmScratch(mem: WasmMemoryHandle, need: number): number {
  * automatically.
  */
 export function resetElementwiseScratch(): void {
-  scratchMem = null;
-  scratchBase = -1;
+  scratchRegions = new WeakMap();
 }
 
 function runElementwiseChainPtr(

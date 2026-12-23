@@ -150,6 +150,11 @@ describe('core special-functions complex & extended kernels (#1627)', () => {
     expect(besselKeScalar(0, 200)).toBeCloseTo(Math.sqrt(Math.PI / 400), 3);
     expect(Number.isFinite(besselJeScalar(0, 10))).toBe(true);
     expect(Number.isFinite(besselYeScalar(0, 10))).toBe(true);
+    expect(Number.isFinite(besselJeScalar(20, 5))).toBe(true);
+    const besselStarted = performance.now();
+    expect(() => besselJeScalar(2 ** 53, 2 ** 52)).toThrow(RangeError);
+    expect(() => besselYeScalar(2 ** 53, 2 ** 52)).toThrow(RangeError);
+    expect(performance.now() - besselStarted).toBeLessThan(5_000);
     // Complex scaled Bessel
     const one = { re: 1, im: 0 };
     const zero = { re: 0, im: 0 };
