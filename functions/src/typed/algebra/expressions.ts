@@ -11,6 +11,59 @@ import {
   polynomialSizeMessage,
 } from '../polynomial/size-limits.js';
 
+function isTermSpace(ch: string): boolean {
+  return /\s/.test(ch);
+}
+
+/** True when `+` or `-` at `at` is the exponent sign of a literal such as `1e+3`. */
+function isExponentSign(text: string, at: number): boolean {
+  if (at < 2) return false;
+  const marker = text[at - 1];
+  if (marker !== 'e' && marker !== 'E') return false;
+  let i = at - 2;
+  if (!/[0-9.]/.test(text[i]!)) return false;
+  while (i >= 0 && /[0-9.]/.test(text[i]!)) i--;
+  // The number must not continue a name or a dotted token.
+  return i < 0 || !/[\w.]/.test(text[i]!);
+}
+
+/**
+ * Split a factor into additive terms. A minus after a name, digit, dot, `)` and
+ * optional space becomes ` + -`, except an exponent sign. A plus splits the same way.
+ */
+function splitSignedTerms(factor: string): string[] {
+  let withSigns = '';
+  let cursor = 0;
+  for (let i = 0; i < factor.length; i++) {
+    if (factor[i] !== '-' || isExponentSign(factor, i)) continue;
+    let left = i;
+    while (left > cursor && isTermSpace(factor[left - 1]!)) left--;
+    const prev = left > 0 ? factor[left - 1]! : '';
+    if (!/[\w.)]/.test(prev)) continue;
+    let right = i + 1;
+    while (right < factor.length && isTermSpace(factor[right]!)) right++;
+    withSigns += factor.slice(cursor, left) + ' + -';
+    cursor = right;
+    i = right - 1;
+  }
+  withSigns += factor.slice(cursor);
+
+  const parts: string[] = [];
+  let start = 0;
+  for (let i = 0; i < withSigns.length; i++) {
+    if (withSigns[i] !== '+' || isExponentSign(withSigns, i)) continue;
+    let left = i;
+    while (left > start && isTermSpace(withSigns[left - 1]!)) left--;
+    let right = i + 1;
+    while (right < withSigns.length && isTermSpace(withSigns[right]!)) right++;
+    parts.push(withSigns.slice(start, left));
+    start = right;
+    i = right - 1;
+  }
+  parts.push(withSigns.slice(start));
+  return parts;
+}
+
 /** Reserved math identifiers that are not variables */
 const MATH_KEYWORDS = new Set([
   'sin',
@@ -247,9 +300,7 @@ export function expand(expr: string): string {
   // terms such as "1*-4", and a cut there leaves "1*" and "-4" (the text "1**5"). The sign of an
   // exponent ("2e-3", "2.5E+2") is part of the number literal: a cut there leaves "2e" and "-3".
   const splitTerms = (factor: string): string[] =>
-    factor
-      .replace(/(?<=[\w.)])\s*(?<!(?<![\w.])[\d.]+[eE])-\s*/g, ' + -')
-      .split(/\s*(?<!(?<![\w.])[\d.]+[eE])\+\s*/)
+    splitSignedTerms(factor)
       .map((t) => t.trim())
       .filter((t) => t !== '');
 

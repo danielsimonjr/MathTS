@@ -5,4 +5,4 @@
 '@danielsimonjr/mathts-statistics': patch
 ---
 
-Classify long numeric text in linear time.
+Classify long numeric and relation text in linear time.
