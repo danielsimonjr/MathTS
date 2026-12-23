@@ -77,4 +77,46 @@ describe('decimal text stays bounded on long inputs', () => {
     expect(trimTrailingZeros('1200')).toBe('12');
     expect(trimTrailingZeros('12')).toBe('12');
   });
+
+  it('matches the previous auto-notation zero strip, including an uppercase exponent', () => {
+    const cases = ['1.20E50', '1.2E10', '1.000', '1.2300e5', '1.000e-7', '100', '0.0'];
+    for (const text of cases) {
+      expect(stripAutoFractionZeros(text), text).toBe(legacyStripAutoFractionZeros(text));
+    }
+    expect(stripAutoFractionZeros('1.20E50')).toBe('1.20E50');
+  });
+
+  it('matches the previous zero strip on random decimal text', () => {
+    const alphabet = '0123456789.eE+-';
+    const next = mulberry32(0xdec1a1);
+    for (let n = 0; n < 400; n++) {
+      const length = 1 + Math.floor(next() * 24);
+      let text = '';
+      for (let i = 0; i < length; i++) {
+        text += alphabet[Math.floor(next() * alphabet.length)]!;
+      }
+      expect(stripAutoFractionZeros(text), text).toBe(legacyStripAutoFractionZeros(text));
+    }
+  });
 });
+
+/** The replacement `notation: 'auto'` used before the linear scan. */
+function legacyStripAutoFractionZeros(str: string): string {
+  return str.replace(
+    /((\.\d*?)(0+))($|e)/,
+    (_match: string, _all: string, digits: string, _zeros: string, e: string) =>
+      digits !== '.' ? digits + e : e
+  );
+}
+
+/** Fixed-seed generator so the differential cases stay the same on every run. */
+function mulberry32(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
