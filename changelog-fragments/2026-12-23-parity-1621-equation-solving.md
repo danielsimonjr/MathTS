@@ -8,3 +8,4 @@
 ### Fixed
 
 - **functions:** a bundle that imports one name, such as `evaluate`, no longer keeps the symbolic `mldivide`/`mrdivide` code and the solvers behind it.
+- **functions:** `sort` of a plain number array no longer makes two extra callback passes over the result.

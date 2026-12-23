@@ -1,7 +1,7 @@
 /**
  * Shared wall-clock A/B gate statistics for CI perf gates (G26 / #876).
  *
- * Interleaved ABBA sampling, symmetric warmup, optional GC between rounds, and
+ * Interleaved ABBA sampling, symmetric warmup, optional GC before each arm, and
  * a sequential verdict on the median of the per-round ratios. The gate stops
  * early when a distribution-free confidence bound of the median is on one side
  * of the limit, and it takes more rounds while the noise is as large as the
@@ -339,6 +339,12 @@ export function wallClockAbGate(baseline, candidate, opts) {
         'start the gate through run-wall-clock-gates.mjs (tools/test/perf-gate-spawn.mjs)'
     );
   }
+  // Collect before each arm, not once per round: the second arm would pay for the garbage of the
+  // first one, and the ratio would then have one mode for each order of the arms.
+  const timeArm = (fn, arm) => {
+    if (gcBetween) globalThis.gc();
+    return timeMs(fn, arm);
+  };
   const discard = opts.discard ?? 0;
   const baselineMs = [];
   const candidateMs = [];
@@ -347,15 +353,14 @@ export function wallClockAbGate(baseline, candidate, opts) {
   const takeRounds = (count) => {
     const out = [];
     for (let i = 0; i < count; i++, round++) {
-      if (gcBetween) globalThis.gc();
       let b;
       let c;
       if (round % 2 === 0) {
-        b = timeMs(baseline, 'baseline');
-        c = timeMs(cand, 'candidate');
+        b = timeArm(baseline, 'baseline');
+        c = timeArm(cand, 'candidate');
       } else {
-        c = timeMs(cand, 'candidate');
-        b = timeMs(baseline, 'baseline');
+        c = timeArm(cand, 'candidate');
+        b = timeArm(baseline, 'baseline');
       }
       if (round >= discard) {
         baselineMs.push(b.wall);
