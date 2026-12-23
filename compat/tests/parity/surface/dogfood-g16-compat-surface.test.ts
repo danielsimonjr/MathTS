@@ -173,9 +173,13 @@ describe('G16 dogfood — mathjs compat surface', () => {
       const escaped = [...name]
         .map((ch) => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'))
         .join('');
-      const viaMember = safe(`mathWithTransform["${escaped}"]`);
-      expect(viaMember, name).not.toBeTypeOf('function');
-      expect(viaMember, name).not.toBe('leaked-' + name);
+      // The safe namespace holds no object that groups functions (#2992), so a
+      // member path has no base to start from, escaped name or not.
+      for (const key of [name, escaped]) {
+        expect(() => safe(`mathWithTransform["${key}"]`), 'member ' + name).toThrow(
+          /Undefined symbol "?mathWithTransform/
+        );
+      }
     }
 
     const layers = (mt as { expression: { mathWithTransform: Record<string, unknown> } }).expression
