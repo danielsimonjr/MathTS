@@ -17,6 +17,7 @@ export type {
   EventSeriesData,
   TemporalData,
   SeriesInput,
+  SeriesRecord,
   RowTable,
   ColumnarTable,
   TabularData,
@@ -37,7 +38,6 @@ export {
   type SARMASeasonalInput,
   type SARIMASeasonalSpec,
   type SARIMASeasonalInput,
-  type BaseLinearProcess,
   type ARProcessSpec,
   type MAProcessSpec,
   type ARMAProcessSpec,
@@ -236,3 +236,33 @@ export {
   type PivotToColumnsOptions,
   type MergingStrategyName,
 } from './time-series-data.js';
+
+// Random processes and time series, part 2 (#1692)
+export {
+  TimeSeriesQ,
+  TimeSeriesMap,
+  TimeSeriesMapThread,
+  TimeSeriesThread,
+  TimeSeriesShift,
+  TimeSeriesRescale,
+  TimeSeriesWindow,
+  type TimedSeriesData,
+  type TimeBound,
+  type WindowDaySpec,
+  type TimeSeriesWindowOptions,
+  type TimeSeriesThreadOptions,
+} from './time-series-transforms.js';
+export {
+  TransformMissing,
+  TransformAnomalies,
+  type TransformMissingMethod,
+  type TransformSeedOptions,
+  type AnomalyTransform,
+  type AnomalyTest,
+  type AnomalyDetector,
+} from './missing-anomalies.js';
+export { ToInvertibleTimeSeries, WeakStationarity } from './stationarity.js';
+export { WhiteNoiseProcess, type WhiteNoiseProcessSpec } from './white-noise.js';
+export { VarianceGammaPointProcess, type VarianceGammaPointProcessSpec } from './variance-gamma.js';
+
+export type { BaseLinearProcess } from './linear-process.js';

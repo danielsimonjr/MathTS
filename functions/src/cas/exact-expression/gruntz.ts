@@ -27,6 +27,7 @@ import {
   sxAdd,
   sxCall,
   sxDiv,
+  sxExpand,
   sxFreeSymbols,
   sxHas,
   sxInteger,
@@ -44,11 +45,17 @@ import {
 import { sxConstantSign, sxIsZero } from './sx-text.js';
 import { sxSimplify } from './sx-rational.js';
 import { NoSeriesError, leadingTermAt } from './puiseux.js';
+import { compileSx } from './sx-compile.js';
+import {
+  FRACTIONAL_PART,
+  type LimitValue,
+  boundsOf,
+  limitByContinuity,
+  rewriteElementary,
+  withFloors,
+} from './elementary-calls.js';
 
-/** The value of a limit: a finite exact value, or an infinity with a sign. */
-export type LimitValue =
-  | { readonly kind: 'finite'; readonly value: Sx }
-  | { readonly kind: 'infinite'; readonly sign: 1 | -1 };
+export type { LimitValue };
 
 /** The limit does not exist because the expression oscillates. */
 export class OscillationError extends RangeError {
@@ -380,7 +387,7 @@ export function signAtInfinity(e: Sx, budget: Budget = { steps: 5000 }): -1 | 0 
 /** True when `e` stays between two finite values for all large `z`. */
 function isBounded(e: Sx, budget: Budget): boolean {
   if (!sxHas(e, Z)) return true;
-  if (e.kind === 'call' && (e.fn === 'sin' || e.fn === 'cos')) return !sxHas(e, 'i');
+  if (boundsOf(e, Z)?.every(Number.isFinite)) return !sxHas(e, 'i');
   try {
     return limitAtInfinity(e, budget).kind === 'finite';
   } catch (error) {
@@ -392,12 +399,15 @@ function isBounded(e: Sx, budget: Budget): boolean {
     const n = sxInteger(e.exp);
     return n !== null && n > 0 && isBounded(e.base, budget);
   }
-  return e.kind === 'call' && (e.fn === 'atan' || e.fn === 'abs') && isBounded(e.args[0], budget);
+  return (
+    e.kind === 'call' && ['abs', 'exp', 'asinh'].includes(e.fn) && isBounded(e.args[0], budget)
+  );
 }
 
 /** True when `sin` or `cos` of a growing argument is part of `e`. */
 function findOscillation(e: Sx, budget: Budget): boolean {
   if (!sxHas(e, Z)) return false;
+  if (e.kind === 'call' && e.fn === FRACTIONAL_PART) return true;
   if (e.kind === 'call' && ['sin', 'cos', 'tan', 'cot', 'sec', 'csc'].includes(e.fn)) {
     if (limitAtInfinity(e.args[0], budget).kind === 'infinite') return true;
   }
@@ -414,44 +424,146 @@ function findOscillation(e: Sx, budget: Budget): boolean {
   return children.some((c) => findOscillation(c, budget));
 }
 
+/** The limit of a part of an oscillating expression, or null when it has none that is known. */
+function partLimit(e: Sx, budget: Budget): LimitValue | null {
+  try {
+    return limitAtInfinity(e, budget);
+  } catch (error) {
+    if (error instanceof RangeError) return null;
+    throw error;
+  }
+}
+
+/** Windows `[start, 2*start]` of the symbol in which {@link refuseOscillation} samples. */
+const SAMPLE_WINDOWS = [20, 1e2, 1e3, 1e4, 1e5];
+const WINDOW_SAMPLES = 97;
+
+/**
+ * No rule decides the limit of an expression with an oscillating part. The parts can cancel
+ * (`sin(z)^2 + cos(z)^2`), so read from samples whether the values settle.
+ *
+ * @throws OscillationError when the spread of the values does not shrink, else
+ *   UndecidedLimitError
+ */
+function refuseOscillation(e: Sx, budget: Budget): LimitValue {
+  const simpler = sxSimplify(e);
+  if (simpler.key !== e.key) return limitAtInfinity(simpler, budget);
+  let f: ReturnType<typeof compileSx>;
+  try {
+    f = compileSx(withFloors(e), [Z], 'limit');
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    // A parameter without a value: the oscillation is there for almost every value.
+    throw new OscillationError('the expression oscillates, so it has no limit');
+  }
+  const spreads: number[] = [];
+  const smallest: number[] = [];
+  let size = 0;
+  for (const start of SAMPLE_WINDOWS) {
+    let low = Infinity;
+    let high = -Infinity;
+    for (let k = 0; k < WINDOW_SAMPLES; k++) {
+      const v = f([start * (1 + (k * Math.SQRT2 * 0.7) / WINDOW_SAMPLES)]);
+      if (Number.isNaN(v)) continue;
+      low = Math.min(low, v);
+      high = Math.max(high, v);
+    }
+    if (low === Infinity && high === -Infinity) break;
+    if (low === high && !Number.isFinite(low)) break;
+    spreads.push(high - low);
+    smallest.push(low > 0 ? low : high < 0 ? -high : 0);
+    if (Number.isFinite(low) && Number.isFinite(high)) {
+      size = Math.max(size, Math.abs(low), Math.abs(high));
+    } else break;
+  }
+  const last = spreads.at(-1) ?? 0;
+  const before = spreads.at(-2) ?? 0;
+  const isGrowing = smallest.length >= 2 && smallest[smallest.length - 1] > 1.5 * smallest[0];
+  if (spreads.length >= 2 && !isGrowing && last > 1e-6 * size && last >= 0.7 * before) {
+    throw new OscillationError('the expression oscillates, so it has no limit');
+  }
+  throw new UndecidedLimitError('the limit of an oscillating part is not known');
+}
+
 /** The squeeze rule: a bounded oscillating part does not change a dominant term. */
 function squeeze(e: Sx, budget: Budget): LimitValue {
   if (e.kind === 'mul') {
     const calm = e.factors.filter((f) => !findOscillation(f, budget));
     const wild = e.factors.filter((f) => !calm.includes(f));
-    if (wild.length > 0 && wild.every((f) => isBounded(f, budget))) {
-      const c = limitAtInfinity(sxMul(...calm), budget);
-      if (c.kind === 'finite' && sxIsZero(c.value)) return finite(SX_ZERO);
+    const main = partLimit(sxMul(...calm), budget);
+    if (main?.kind === 'finite' && sxIsZero(main.value)) {
+      if (wild.every((f) => isBounded(f, budget))) return finite(SX_ZERO);
     }
+    const parts = wild.map((f) => partLimit(f, budget));
+    const product = main === null ? null : productOfLimits([main, ...parts]);
+    if (product !== null) return product;
+    if (main?.kind === 'infinite') {
+      const signs = wild.map((f) => signOfBounds(boundsOf(f, Z)));
+      if (!signs.includes(0)) {
+        return infinite(signs.reduce<number>((a, b) => a * b, main.sign) > 0 ? 1 : -1);
+      }
+    }
+    const expanded = sxExpand(e);
+    if (expanded.kind === 'add') return squeeze(expanded, budget);
   }
   if (e.kind === 'add') {
     const calm = e.terms.filter((f) => !findOscillation(f, budget));
     const wild = e.terms.filter((f) => !calm.includes(f));
-    const main = limitAtInfinity(sxAdd(...calm), budget);
-    if (main.kind === 'finite') {
-      const parts = wild.map((f) => squeeze(f, budget));
-      if (parts.every((p) => p.kind === 'finite')) {
+    const main = partLimit(sxAdd(...calm), budget);
+    if (main?.kind === 'finite') {
+      const parts = wild.map((f) => partLimit(f, budget));
+      if (parts.every((p) => p?.kind === 'finite')) {
         return finite(
-          sxAdd(main.value, ...parts.map((p) => (p.kind === 'finite' ? p.value : SX_ZERO)))
+          sxAdd(main.value, ...parts.map((p) => (p?.kind === 'finite' ? p.value : SX_ZERO)))
         );
       }
+      const unbounded = wild.filter((_, i) => parts[i]?.kind !== 'finite');
+      const only = unbounded.length === 1 ? parts[wild.indexOf(unbounded[0])] : null;
+      if (only !== null) return only;
     } else if (
+      main !== null &&
       wild.every((f) => {
         // |f/main| -> 0 or f bounded keeps the infinity.
         if (isBounded(f, budget)) return true;
-        try {
-          const q = squeeze(sxDiv(f, sxAdd(...calm)), budget);
-          return q.kind === 'finite' && sxIsZero(q.value);
-        } catch (error) {
-          if (error instanceof RangeError) return false;
-          throw error;
-        }
+        const q = partLimit(sxDiv(f, sxAdd(...calm)), budget);
+        return q?.kind === 'finite' && sxIsZero(q.value);
       })
     ) {
       return main;
     }
   }
-  throw new OscillationError('the expression oscillates, so it has no limit');
+  if (e.kind === 'call' || e.kind === 'pow') {
+    const inner = e.kind === 'pow' ? e.base : e.args[0];
+    if (e.kind === 'pow' && sxHas(e.exp, Z)) {
+      return squeeze(sxCall('exp', sxMul(e.exp, sxCall('log', e.base))), budget);
+    }
+    const to = partLimit(inner, budget);
+    const value = to === null ? null : limitByContinuity(e, to);
+    if (value !== null) return value;
+  }
+  return refuseOscillation(e, budget);
+}
+
+/** The sign that holds between the bounds; 0 when they do not exclude zero. */
+function signOfBounds(bounds: readonly [number, number] | null): -1 | 0 | 1 {
+  return bounds === null ? 0 : bounds[0] > 0 ? 1 : bounds[1] < 0 ? -1 : 0;
+}
+
+/** The product of limits, or null for an unknown factor or a zero with an infinity. */
+function productOfLimits(parts: ReadonlyArray<LimitValue | null>): LimitValue | null {
+  const values: Sx[] = [];
+  let sign = 1;
+  let isInfinite = false;
+  for (const p of parts) {
+    if (p === null) return null;
+    if (p.kind === 'infinite') {
+      isInfinite = true;
+      sign *= p.sign;
+    } else values.push(p.value);
+  }
+  if (!isInfinite) return finite(sxMul(...values));
+  for (const v of values) sign *= sxConstantSign(v) ?? 0;
+  return sign === 0 ? null : infinite(sign > 0 ? 1 : -1);
 }
 
 /**
@@ -465,6 +577,12 @@ export function limitAtInfinity(e: Sx, budget: Budget = { steps: 5000 }): LimitV
   if (!sxHas(e, Z)) return finite(e);
   if (e.kind === 'sym') return infinite(1);
   if (findOscillation(e, budget)) return squeeze(e, budget);
+  if (e.kind === 'call' && e.args.length === 1) {
+    // A slow argument such as `x^0.001` needs thousands of terms of a series.
+    const to = partLimit(e.args[0], budget);
+    const value = to === null ? null : limitByContinuity(e, to);
+    if (value !== null) return value;
+  }
   let lead: { c: Sx; k: -1 | 0 | 1 } | null;
   try {
     const f = tractable(e, budget);
@@ -515,7 +633,12 @@ export function oneSidedLimit(
       : point === -1
         ? sxNeg(LIMIT_SYMBOL)
         : sxAdd(point, sxMul(sxNum(side === 'right' ? 1 : -1), sxPow(LIMIT_SYMBOL, SX_NEG_ONE)));
-  const value = limitAtInfinity(sxReplaceSymbol(e, variable, x));
+  const moved = rewriteElementary(sxReplaceSymbol(e, variable, x), {
+    symbol: Z,
+    sign: (u) => signAtInfinity(u),
+    limit: (u) => limitAtInfinity(u),
+  });
+  const value = limitAtInfinity(moved);
   if (value.kind === 'infinite') return value;
   return finite(sxSimplify(value.value));
 }

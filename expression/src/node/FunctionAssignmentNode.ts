@@ -1,6 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { isNode } from '../guards/is.js';
 
+import { withStackFrame } from '../compiler/nested-calls.js';
 import { keywords } from '../parsing/keywords.js';
 import { toSymbol } from './serialization/latex.js';
 import { getPrecedence } from './operators.js';
@@ -140,7 +141,7 @@ export const createFunctionAssignmentNode = /* #__PURE__ */ factory(
 
         // compile the function expression with the child args
         const expr = this.expr;
-        const evalExpr = expr._compile(math, childArgNames);
+        const evalExpr = withStackFrame(expr._compile(math, childArgNames));
         const name = this.name;
         const params = this.params;
         const signature = join(this.types, ',');

@@ -110,6 +110,8 @@ export function erfcinv(y: number): number {
   if (y === 0) return Infinity;
   if (y === 2) return -Infinity;
   if (y === 1) return 0;
+  // 1 - y is exact here, and the inverse is near 0.
+  if (y >= 0.5 && y <= 1.5) return erfinv(1 - y);
   if (y > 1) return -erfcinvCore(2 - y);
   return erfcinvCore(y);
 }

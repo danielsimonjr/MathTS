@@ -10,16 +10,17 @@
 import { compile } from '../compiler/compile.js';
 import { MAX_COMPILE_DEPTH } from '../sandbox/limits.js';
 import { sanitizeEvaluateResult, trustedMathFunctions } from '../sandbox/safe-result.js';
-import { createParse } from '../parsing/parse.js';
+import { createParse, type ParseOptions } from '../parsing/parse.js';
 import { getDefaultMathScope } from './default-math-scope.js';
 import { MUTATING_LIST_METHODS } from '../sandbox/customs.js';
 import type { CompiledExpression, Scope } from '../compiler/compile.js';
 import type { MathNode } from '../node/Node.js';
+import { isWorksheetNode } from '../node/worksheet-node-shape.js';
 
-let defaultParse: ((expr: string) => MathNode) | undefined;
+let defaultParse: ReturnType<typeof createParse> | undefined;
 
 /** The default parse function. It is built once, on first use. */
-export function getDefaultParse(): (expr: string) => MathNode {
+export function getDefaultParse(): (expr: string, options?: ParseOptions) => MathNode {
   defaultParse ??= createParse();
   return defaultParse;
 }
@@ -48,15 +49,21 @@ export type EvaluatePolicy = 'safe' | 'compat';
  * @property policy - `'compat'` runs the mathjs-compatible policy: no AST validator and
  *   no result sanitizer, with a scope that may expose the expression-building
  *   names. `'safe'` is the default validator-plus-sanitizer policy.
+ * @property definitions - When `true`, the safe policy also takes definitions: `x = 2`,
+ *   `A[1] = 2`, `f(x) = x^2` and a block of them, which write into the scope of the call.
+ *   Everything else stays as in the safe policy: the forbidden functions, the writes to a
+ *   property (`a.b = 2`) and the methods that change their receiver throw, and the result is
+ *   sanitized.
  */
 export interface EvaluateOptions {
   unsafe?: boolean;
+  definitions?: boolean;
   safe?: boolean;
   policy?: EvaluatePolicy;
 }
 
 /** How one evaluate / compile run treats untrusted shapes. */
-type PolicyMode = 'validate' | 'skip';
+type PolicyMode = 'validate' | 'define' | 'skip';
 
 /**
  * Resolve the policy of one call. `unsafe: true` and `policy: 'compat'` both
@@ -66,13 +73,14 @@ type PolicyMode = 'validate' | 'skip';
  * with the same rule the runner applies.
  */
 export function resolveMode(options?: EvaluateOptions): PolicyMode {
+  const checked = options?.definitions === true ? 'define' : 'validate';
   if (options?.safe === true) {
     if (options.unsafe === true) {
       throw new TypeError('Pass either `{ safe: true }` or `{ unsafe: true }`, not both');
     }
-    return 'validate';
+    return checked;
   }
-  return options?.unsafe === true || options?.policy === 'compat' ? 'skip' : 'validate';
+  return options?.unsafe === true || options?.policy === 'compat' ? 'skip' : checked;
 }
 
 /**
@@ -93,6 +101,18 @@ const FORBIDDEN_FUNCTIONS: ReadonlySet<string> = new Set([
   'chain',
 ]);
 
+/** The worksheet nodes that write a name of the scope. */
+const DEFINING_KINDS: ReadonlySet<string> = new Set(['element', 'global', 'for']);
+
+/** True for `x = v` and `x[i] = v`; false for `x.p = v` and for a target inside another value. */
+function isNamedTarget(assignment: Record<string, unknown>): boolean {
+  const { object, index } = assignment as {
+    object?: { isSymbolNode?: unknown };
+    index?: { isObjectProperty?: () => boolean } | null;
+  };
+  return object?.isSymbolNode === true && (!index || index.isObjectProperty?.() !== true);
+}
+
 /**
  * Walk an AST and throw on dangerous shapes.
  *
@@ -102,9 +122,11 @@ const FORBIDDEN_FUNCTIONS: ReadonlySet<string> = new Set([
  *   - FunctionNode whose name is in {@link FORBIDDEN_FUNCTIONS} → reject
  *   - method call of an Array mutator ({@link MUTATING_LIST_METHODS}: `a.push(x)`) → reject
  *
- * Caller can opt out with `{ unsafe: true }`.
+ * Caller can opt out with `{ unsafe: true }`, or allow only the definitions with
+ * `{ definitions: true }`: an assignment to a name or to an element of a named array, and a
+ * function definition.
  */
-function validateAst(node: unknown, depth = 0): void {
+export function validateAst(node: unknown, definitions = false, depth = 0): void {
   if (node === null || node === undefined || typeof node !== 'object') {
     return;
   }
@@ -117,12 +139,17 @@ function validateAst(node: unknown, depth = 0): void {
   const n = node as Record<string, unknown>;
 
   // Hard rejections.
-  if (n.isAssignmentNode === true) {
+  if (isWorksheetNode(node) && !definitions && DEFINING_KINDS.has(node.kind)) {
+    throw new Error(
+      'Security: definitions are disabled. Pass `{ definitions: true }` to allow them.'
+    );
+  }
+  if (n.isAssignmentNode === true && !(definitions && isNamedTarget(n))) {
     throw new Error(
       'Security: assignment expressions are disabled. Pass `{ unsafe: true }` to opt out.'
     );
   }
-  if (n.isFunctionAssignmentNode === true) {
+  if (n.isFunctionAssignmentNode === true && !definitions) {
     throw new Error(
       'Security: function definitions (FunctionAssignmentNode) are disabled. ' +
         'Pass `{ unsafe: true }` to opt out.'
@@ -155,7 +182,7 @@ function validateAst(node: unknown, depth = 0): void {
   if (typeof n.forEach === 'function') {
     try {
       (n.forEach as (callback: (child: unknown) => void) => void)((child) =>
-        validateAst(child, depth + 1)
+        validateAst(child, definitions, depth + 1)
       );
       return;
     } catch (err) {
@@ -187,18 +214,19 @@ function validateAst(node: unknown, depth = 0): void {
     'end',
     'step',
   ]) {
-    if (key in n) validateAst(n[key], depth + 1);
+    if (key in n) validateAst(n[key], definitions, depth + 1);
   }
   for (const key of ['args', 'items', 'params']) {
     const arr = n[key];
-    if (Array.isArray(arr)) for (const child of arr) validateAst(child, depth + 1);
+    if (Array.isArray(arr)) for (const child of arr) validateAst(child, definitions, depth + 1);
   }
   if (Array.isArray(n.blocks)) {
-    for (const b of n.blocks) validateAst(b && (b as { node?: unknown }).node, depth + 1);
+    for (const b of n.blocks)
+      validateAst(b && (b as { node?: unknown }).node, definitions, depth + 1);
   }
   if (n.properties && typeof n.properties === 'object') {
     const properties = n.properties as Record<string, unknown>;
-    for (const k of Object.keys(properties)) validateAst(properties[k], depth + 1);
+    for (const k of Object.keys(properties)) validateAst(properties[k], definitions, depth + 1);
   }
 }
 
@@ -377,9 +405,15 @@ export function createEvaluate(
     options?: EvaluateOptions
   ): unknown {
     const mode = resolveMode(options);
-    // Safe, mathjs-policy and unsafe compiles of the same text are distinct entries.
+    // Compiles of the same text under two policies are distinct entries.
     const key =
-      (mode === 'skip' ? (options?.unsafe === true ? 'u:' : 'm:') : 's:') +
+      (mode === 'skip'
+        ? options?.unsafe === true
+          ? 'u:'
+          : 'm:'
+        : mode === 'define'
+          ? 'd:'
+          : 's:') +
       (cacheKey ? cacheKey() + '\u0000' : '') +
       expr;
     let compiled = cache.get(key);
@@ -389,9 +423,7 @@ export function createEvaluate(
       cache.set(key, compiled);
     } else {
       const node = parse(expr);
-      if (mode === 'validate') {
-        validateAst(node);
-      }
+      if (mode !== 'skip') validateAst(node, mode === 'define');
       compiled = compile(node, mathNamespace);
       cache.set(key, compiled);
       if (cache.size > COMPILE_CACHE_SIZE) {
@@ -431,9 +463,7 @@ export function compileExpressionWithDeps(
 ): CompiledExpression {
   const node = parseFn(expr);
   const mode = resolveMode(options);
-  if (mode === 'validate') {
-    validateAst(node);
-  }
+  if (mode !== 'skip') validateAst(node, mode === 'define');
   const compiled = compile(node, mathScope);
   if (mode === 'skip') return compiled;
   const trusted = trustedMathFunctions(mathScope);

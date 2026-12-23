@@ -1,0 +1,36 @@
+{
+  "versions": {
+    "sympy": "1.14.0"
+  },
+  "rows": [
+    ["hypot(x^0.001, 0)*log(x)/log(x)", 0, "right", "0.0"],
+    ["cbrt(x)/abs(x)^(1/3)", 0, "left", "-1.0"],
+    ["nthRoot(x,5)/x^(1/5)", 0, "right", "1.0"],
+    ["(cbrt(1+x)-1)/x", 0, "both", "0.3333333333333333"],
+    ["log2(1+x)/x", 0, "both", "1.4426950408889634"],
+    ["log1p(x)/x", 0, "both", "1.0"],
+    ["expm1(x)/x", 0, "both", "1.0"],
+    ["log10(x)", 0, "right", "-Infinity"],
+    ["coth(x)-1/x", 0, "both", "0.0"],
+    ["csc(x)-cot(x)", 0, "both", "0.0"],
+    ["asec(x)", "Infinity", "both", "1.5707963267948966"],
+    ["x*acot(x)", "Infinity", "both", "1.0"],
+    ["x*acsch(x)", "Infinity", "both", "1.0"],
+    ["x*acoth(x)", "Infinity", "both", "1.0"],
+    ["asech(x)", 0, "right", "Infinity"],
+    ["asinh(x)-log(x)", "Infinity", "both", "0.6931471805599453"],
+    ["hypot(x,1)-x", "Infinity", "both", "0.0"],
+    ["log(x)/hypot(x,1)", "Infinity", "both", "0.0"],
+    ["min(x,x^2)/x", 0, "right", "0.0"],
+    ["sign(x)*x", 0, "both", "0.0"],
+    ["x*sin(1/x)", 0, "both", "0.0"],
+    ["sin(1/x)", 0, "right", "nan"],
+    ["sin(x)/x+cos(x)/x^2", "Infinity", "both", "0.0"],
+    ["exp(sin(x)/x)", "Infinity", "both", "1.0"],
+    ["x+sin(x)", "Infinity", "both", "Infinity"],
+    ["floor(x)/x", "Infinity", "both", "1.0"],
+    ["ceil(x)", 2, "right", "3.0"],
+    ["round(x)", 2.5, "left", "2.0"],
+    ["hypot(x,3,4)", 0, "both", "5.0"]
+  ]
+}

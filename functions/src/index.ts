@@ -185,6 +185,8 @@ export {
   isFinite,
   isInteger,
   isNaN,
+  // Mathcad name (#1643).
+  isNaN as IsNaN,
   isNegative,
   isNumeric,
   isPositive,
@@ -299,3 +301,8 @@ export * from './support/index.js';
 // the factory version for the public barrel, mirroring how `cond` is
 // resolved inside typed/index.js.
 export { to, toBest } from './typed/unit.js';
+
+// Explicit re-export to resolve the `hessian` ambiguity: the CAS version (#1619) takes an
+// expression with variable names, and hands a function with a point to the numeric version of
+// typed/index.js.
+export { hessian } from './cas/index.js';

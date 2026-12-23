@@ -73,7 +73,7 @@ export function binomialDist(n: number, p: f64): Distribution {
     if (p === 0) return 1;
     if (p === 1) return 0;
     const kInt = Math.floor(k);
-    return betaincClosedScalar(q, n - kInt, kInt + 1);
+    return betaincClosedScalar(q, n - kInt, kInt + 1, p);
   };
   const sfFn = (k: f64): f64 => {
     if (Number.isNaN(k)) return NaN;
@@ -82,7 +82,7 @@ export function binomialDist(n: number, p: f64): Distribution {
     if (p === 0) return 0;
     if (p === 1) return 1;
     const kInt = Math.floor(k);
-    return betaincClosedScalar(p, kInt + 1, n - kInt);
+    return betaincClosedScalar(p, kInt + 1, n - kInt, q);
   };
 
   return buildDistribution({
@@ -100,7 +100,7 @@ export function binomialDist(n: number, p: f64): Distribution {
       if (p === 0) return 0;
       if (p === 1) return -Infinity;
       const kInt = Math.floor(k);
-      return logBetaincScalar(q, n - kInt, kInt + 1);
+      return logBetaincScalar(q, n - kInt, kInt + 1, p);
     },
     sf: sfFn,
     logsf: (k: f64) => {
@@ -110,7 +110,7 @@ export function binomialDist(n: number, p: f64): Distribution {
       if (p === 0) return -Infinity;
       if (p === 1) return 0;
       const kInt = Math.floor(k);
-      return logBetaincScalar(p, kInt + 1, n - kInt);
+      return logBetaincScalar(p, kInt + 1, n - kInt, q);
     },
     quantile: (prob: f64) => {
       if (Number.isNaN(prob)) return NaN;
@@ -130,6 +130,12 @@ export function binomialDist(n: number, p: f64): Distribution {
       return base.pow(n);
     },
     mgf: (t: f64) => (Number.isNaN(t) ? NaN : Math.pow(q + p * Math.exp(t), n)),
+    cgf: (t: f64) => {
+      const x = p * Math.expm1(t);
+      if (p === 0 || Math.abs(x) < 0.5) return n * (p === 0 ? 0 : Math.log1p(x));
+      if (q === 0) return n * t;
+      return n * (t > 0 ? t + Math.log(p + q * Math.exp(-t)) : Math.log(q + p * Math.exp(t)));
+    },
     fmgf: (t: f64) => (Number.isNaN(t) ? NaN : Math.pow(q + p * t, n)),
     sample: () => {
       let successes = 0;

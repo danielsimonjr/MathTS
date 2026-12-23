@@ -11,39 +11,36 @@
  */
 
 import { Complex } from '@danielsimonjr/mathts-core';
+import { lambertWBranchSeries } from '@danielsimonjr/mathts-core/special';
 
 // =============================================================================
 // Wright Omega Function
 // =============================================================================
 
-/** Real-valued lower branch Lambert W_{-1}(x) for x in [-1/e, 0). */
-function lambertWm1Real(x: number): number {
-  if (x <= -Math.exp(-1)) return -1;
-  let w = Math.log(-x) - Math.log(-Math.log(-x));
-  for (let i = 0; i < 40; i++) {
-    const ew = Math.exp(w);
-    const f = w * ew - x;
-    const fp = ew * (w + 1);
-    const fpp = ew * (w + 2);
-    const dw = f / (fp - (f * fpp) / (2 * fp));
-    w -= dw;
-    if (Math.abs(dw) <= 1e-15 * Math.max(1, Math.abs(w))) break;
+/**
+ * Wright omega on its two branch cuts `x + i pi` (`side = 1`) and `x - i pi` (`side = -1`) for
+ * `x < -1`, where it is real: the root `w` of `w + ln(-w) = x` in (-1, 0) or below -1. The equation
+ * holds the logarithm, so `exp(x)` can underflow.
+ */
+function wrightOmegaOnCut(x: number, side: 1 | -1): number {
+  const p = Math.sqrt(-2 * Math.expm1(x + 1));
+  if (p < 0.2) return lambertWBranchSeries(side * p);
+  if (side === 1) {
+    // Newton's method on u - exp(u) = x with w = -exp(u) rises to the root from u = x.
+    let u = x;
+    for (let i = 0; i < 60; i++) {
+      const eu = Math.exp(u);
+      const du = (x + eu - u) / (1 - eu);
+      u += du;
+      if (Math.abs(du) <= 1e-16 * Math.abs(u)) break;
+    }
+    return -Math.exp(u);
   }
-  return w;
-}
-
-/** Real-valued principal branch Lambert W_0(x) for x in [-1/e, 0). */
-function lambertW0NegReal(x: number): number {
-  if (x <= -Math.exp(-1)) return -1;
-  let w = x * (1 - x);
-  for (let i = 0; i < 40; i++) {
-    const ew = Math.exp(w);
-    const f = w * ew - x;
-    const fp = ew * (w + 1);
-    const fpp = ew * (w + 2);
-    const dw = f / (fp - (f * fpp) / (2 * fp));
+  let w = x - Math.log(-x);
+  for (let i = 0; i < 60; i++) {
+    const dw = ((w + Math.log(-w) - x) * w) / (w + 1);
     w -= dw;
-    if (Math.abs(dw) <= 1e-15 * Math.max(1, Math.abs(w))) break;
+    if (Math.abs(dw) <= 1e-16 * Math.abs(w)) break;
   }
   return w;
 }
@@ -121,11 +118,11 @@ function wrightOmegaComplex(z: Complex): Complex {
   // Exact branch cuts: x <= -1, y = ±pi
   if (x <= -1 && y === Math.PI) {
     if (x === -1) return new Complex(-1, 0);
-    return new Complex(lambertW0NegReal(-Math.exp(x)), 0);
+    return new Complex(wrightOmegaOnCut(x, 1), 0);
   }
   if (x <= -1 && y === -Math.PI) {
     if (x === -1) return new Complex(-1, 0);
-    return new Complex(lambertWm1Real(-Math.exp(x)), 0);
+    return new Complex(wrightOmegaOnCut(x, -1), 0);
   }
 
   // Schwarz reflection off the exact lower cut: omega(x - i*y) = conj(omega(x + i*y))

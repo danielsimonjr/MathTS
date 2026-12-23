@@ -71,7 +71,9 @@ describe('CAS #1598 against SymPy ' + oracle.sympy, () => {
 
   it('uses the symbolic integrator before returning an unevaluated integral', () => {
     expect(integrate('exp(2*x)', 'x')).toBe('exp(2 * x) / 2');
-    expect(integrate('sin(x^2)', 'x')).toBe('integral(sin(x^2), x)');
+    // #1619 gives sin(x^2) a closed form with fresnelS; x^x has none
+    expect(integrate('sin(x^2)', 'x')).toContain('fresnelS');
+    expect(integrate('x^x', 'x')).toBe('integral(x^x, x)');
   });
   it('distinguishes integrable and divergent endpoint poles', () => {
     expect(integrate('1/sqrt(x)', 'x', 0, 1)).toBeCloseTo(2, 12);

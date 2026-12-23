@@ -151,6 +151,7 @@ export {
   acos,
   atan,
   atan2,
+  atan2xy,
   acsc,
   asec,
   acot,
@@ -228,6 +229,8 @@ export { firls, remez, savgol, wiener, deconvolve } from '../signal/filters/fir-
 export { zpk2sos, sosfilt, bilinear } from '../signal/filters/iir-design.js';
 export { chirpZExpression as chirpZTransform } from './expression-adapters/chirp-z-expression.js';
 export { cwt, idwt, wavedec, waverec } from '../signal/wavelets/wavelet-transforms.js';
+// The inverse of cwt (#1622).
+export { icwt } from '../signal/wavelets/inverse-cwt.js';
 export {
   findPeaks,
   peakWidths,
@@ -472,7 +475,7 @@ export { fftn } from '../signal/fft-helpers.js';
 export { bsplineFit, bsplineEval } from '../numeric/elementwise-and-fitting/bspline.js';
 export { dlyap, care, dare } from '../numeric/matrix-numerics/control-equations.js';
 export { orth } from '../numeric/linalg-svd-extra.js';
-export { svd } from '@danielsimonjr/mathts-matrix';
+export { diagonal, svd } from '@danielsimonjr/mathts-matrix';
 export { svds } from '../numeric/matrix-numerics/svds.js';
 export { incompleteLU, incompleteCholesky } from '../numeric/matrix-numerics/krylov.js';
 export { cosm, sinm } from '../numeric/matrix-numerics/complex-matrix-functions.js';
@@ -545,3 +548,24 @@ export { ols } from '../ml/index.js';
 export { logisticRegression } from '../ml/index.js';
 export { mutualInformation } from '../statistics/association/distances.js';
 export { ridge, lasso, elasticNet } from '../ml/index.js';
+// The names that the symbolic transforms and sums write in their results (#1622).
+export {
+  dirac,
+  diracDelta,
+  diracComb,
+  heavisideTheta,
+  heavisideLambda,
+  heavisidePi,
+  unitStep,
+  unitBox,
+  unitTriangle,
+  ramp,
+  rectangularPulse,
+  triangularPulse,
+} from '../special/generalized-functions/steps-and-impulses.js';
+export { kroneckerDelta } from '../special/wave-and-other/kronecker-delta.js';
+export { polygamma } from '../special/gamma-zeta/polygamma-orthopoly.js';
+export { polylog } from '../special/wave-and-other/polylog-struve-kelvin-barnes.js';
+export { dawson } from '../special/integrals-and-elliptic/erfinv-erfcx-dawson.js';
+export { expIntegralE1 } from '../special/integrals-and-elliptic/exp-integrals.js';
+export { eulerGamma } from '@danielsimonjr/mathts-arithmetic';

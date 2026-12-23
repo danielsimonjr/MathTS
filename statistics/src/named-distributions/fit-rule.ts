@@ -4,6 +4,7 @@
  * @packageDocumentation
  */
 import { type KernelDistOptions } from '../families/parametric-families/data-families.js';
+import { type FitData } from '../likelihood-estimation/start-values.js';
 import { type FitScale } from './maximum-likelihood.js';
 
 /** Options of {@link fitdist}. */
@@ -24,18 +25,6 @@ export interface FitdistOptions {
   bandwidth?: number;
   /** Support of a `'Kernel'` fit. */
   support?: KernelDistOptions['support'];
-}
-
-/** Weighted sample that a fit reads. */
-export interface FitData {
-  x: number[];
-  censored: boolean[];
-  freq: number[];
-  /** Number of observations, with multiplicity. */
-  n: number;
-  /** Number of exact (not censored) observations. */
-  events: number;
-  isComplete: boolean;
 }
 
 /** How one family is fitted. */

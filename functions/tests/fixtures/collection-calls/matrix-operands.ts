@@ -136,6 +136,8 @@ Object.assign(fixtures, {
   sort: [[v]],
 });
 for (const [name, operands] of Object.entries(coreCollectionCalls)) fixtures[name] ??= [operands];
+// mathjs has no `atan2xy`, so it is not a row of the oracle table.
+fixtures.atan2xy = [coreCollectionCalls.atan2];
 Object.assign(fixtures, {
   add: [
     [a, b],

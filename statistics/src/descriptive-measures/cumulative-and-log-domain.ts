@@ -18,7 +18,9 @@ import {
   type BridgeDenseMatrix,
   type BridgeSparseMatrix,
   assertNumberScalar,
+  cumulateWithAxisOptions,
   numberVector,
+  type AxisCumulateOptions,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { isMatrix } from '@danielsimonjr/mathts-core/internal';
@@ -434,8 +436,39 @@ export function softmax(x: Vec): number[] {
   return e.map((v) => v / z);
 }
 
-/** Cumulative product (running ∏). Output has the same length as the input. */
-export function cumprod(x: Vec): number[] {
+/**
+ * Cumulative product (running ∏). Output has the same shape as the input.
+ *
+ * A vector needs no axis. For an array of more dimensions, pass an axis or the options
+ * `{ axis, dtype, includeInitial, skipNaN, out }`; the axis defaults to 0, as in `cumsum`, and
+ * `axis: null` flattens (the NumPy default).
+ *
+ * @example cumprod([[1, 2], [3, 4]], 1) // [[1, 2], [3, 12]]
+ */
+export function cumprod(x: object, axis: number, options?: AxisCumulateOptions): unknown;
+export function cumprod(x: object, options: AxisCumulateOptions): unknown;
+export function cumprod(x: Vec): number[];
+export function cumprod(
+  x: Vec | object,
+  axisOrOptions?: number | AxisCumulateOptions,
+  options?: AxisCumulateOptions
+): unknown {
+  if (axisOrOptions === undefined && options === undefined) return cumprodVector(x as Vec);
+  const byOptions = axisOrOptions !== null && typeof axisOrOptions === 'object';
+  if (byOptions && options !== undefined) {
+    throw new TypeError('cumprod: options object cannot be supplied twice');
+  }
+  return cumulateWithAxisOptions(
+    'cumprod',
+    x,
+    byOptions ? undefined : axisOrOptions,
+    (byOptions ? axisOrOptions : options) ?? {},
+    0,
+    { scan: (line) => cumprodVector(line as number[]), op: 'prod' }
+  );
+}
+
+function cumprodVector(x: Vec): number[] {
   const a = numberVector('cumprod', x);
   const out = new Array<number>(a.length);
   let p = 1;

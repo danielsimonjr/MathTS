@@ -42,23 +42,28 @@ import {
   cxSqrt,
   cxSub,
   isNearInt,
+  RECIPROCAL_GAMMA_TAYLOR,
 } from './cx.js';
 
 const TWO_OVER_PI = 0.636619772367581343075535053490057448138;
 const HALF_PI = 1.570796326794896619231321691639751442099;
 
-// Reciprocal-gamma Taylor coefficients around 1: 1/Gamma(1 + u) = 1 + sum c_k u^k
-const RGAMMA_C1 = 0.577215664901532860606512090082402431042;
-const RGAMMA_C2 = -0.655878071520253881077019515145390481279;
-const RGAMMA_C3 = -0.042002635034095235529003934875429818711;
-const RGAMMA_C4 = 0.166538611382291489501700795102105235717;
-const RGAMMA_C5 = -0.042197734555544336748208301289187391301;
-const RGAMMA_C6 = -0.009621971527876973562114921672348198975;
-
 /** Compute `e^(i * angle * nu)` where `angle` is a real multiplier (e.g. `+/- pi` or `+/- pi/2`). */
 function expIAngleNu(angle: number, nu: Cx): Cx {
   // i * angle * (re + i*im) = (-angle * im) + i * (angle * re)
   return cxExp({ re: -angle * nu.im, im: angle * nu.re });
+}
+
+/** `sum c[start + 2 j] * square^j` by Horner's rule. */
+function evenPolynomial(c: readonly number[], start: 0 | 1, square: Cx): Cx {
+  let j = c.length - 1;
+  if (j % 2 !== start) j--;
+  let sum: Cx = { re: 0, im: 0 };
+  for (; j >= start; j -= 2) {
+    sum = cxMul(sum, square);
+    sum = { re: sum.re + c[j], im: sum.im };
+  }
+  return sum;
 }
 
 /**
@@ -83,31 +88,29 @@ function besselKTemmePair(mu: Cx, z: Cx): [Cx, Cx] {
     sinhcSigma = cxDiv(cxSinh(sigma), sigma);
   }
 
+  // Gamma_1 = (1/Gamma(1-mu) - 1/Gamma(1+mu))/(2 mu) and Gamma_2 = (1/Gamma(1-mu) + 1/Gamma(1+mu))/2
+  // are the odd and the even part of the Taylor series of 1/Gamma(1+mu). The difference of two
+  // gamma values loses the digits that the division by mu brings to the front (mu = 0.02: 1e-14).
   const absMu = cxAbs(mu);
+  const mu2 = cxMul(mu, mu);
   let dFactor: Cx;
   let g1: Cx;
   let g2: Cx;
-  if (absMu < 1e-4) {
-    const pm = cxScale(mu, Math.PI);
-    const pm2 = cxMul(pm, pm);
-    const pm4 = cxMul(pm2, pm2);
-    dFactor = cxAdd({ re: 1, im: 0 }, cxAdd(cxScale(pm2, 1 / 6), cxScale(pm4, 7 / 360)));
-    const m2 = cxMul(mu, mu);
-    const m4 = cxMul(m2, m2);
-    const m6 = cxMul(m4, m2);
-    g1 = cxNeg(
-      cxAdd({ re: RGAMMA_C1, im: 0 }, cxAdd(cxScale(m2, RGAMMA_C3), cxScale(m4, RGAMMA_C5)))
-    );
-    g2 = cxAdd(
-      { re: 1, im: 0 },
-      cxAdd(cxScale(m2, RGAMMA_C2), cxAdd(cxScale(m4, RGAMMA_C4), cxScale(m6, RGAMMA_C6)))
-    );
+  if (absMu <= 0.55) {
+    g1 = cxNeg(evenPolynomial(RECIPROCAL_GAMMA_TAYLOR, 1, mu2));
+    g2 = evenPolynomial(RECIPROCAL_GAMMA_TAYLOR, 0, mu2);
   } else {
-    dFactor = cxDiv(cxScale(mu, Math.PI), cxSinPi(mu));
     const rgPlus = cxRgamma({ re: 1 + mu.re, im: mu.im });
     const rgMinus = cxRgamma({ re: 1 - mu.re, im: -mu.im });
     g1 = cxDiv(cxSub(rgMinus, rgPlus), cxScale(mu, 2));
     g2 = cxScale(cxAdd(rgMinus, rgPlus), 0.5);
+  }
+  if (absMu < 1e-4) {
+    const pm2 = cxScale(mu2, Math.PI * Math.PI);
+    const pm4 = cxMul(pm2, pm2);
+    dFactor = cxAdd({ re: 1, im: 0 }, cxAdd(cxScale(pm2, 1 / 6), cxScale(pm4, 7 / 360)));
+  } else {
+    dFactor = cxDiv(cxScale(mu, Math.PI), cxSinPi(mu));
   }
 
   let f = cxMul(dFactor, cxAdd(cxMul(g1, coshSigma), cxMul(cxMul(g2, negLnHalfZ), sinhcSigma)));
@@ -117,7 +120,6 @@ function besselKTemmePair(mu: Cx, z: Cx): [Cx, Cx] {
   let q = cxScale(cxMul(expNegSigma, cxGamma({ re: 1 - mu.re, im: -mu.im })), 0.5);
 
   const z2Over4 = cxMul(halfZ, halfZ);
-  const mu2 = cxMul(mu, mu);
   let c: Cx = { re: 1, im: 0 };
   let sumK = f;
   let sumK1 = p; // h_0 = p_0 - 0*f_0
@@ -183,6 +185,24 @@ function besselKCF2PairScaled(mu: Cx, z: Cx): [Cx, Cx] {
   return [kMu, kMu1];
 }
 
+/** Whether Hankel's expansions of order `nu` reach full precision at `|z| = az`. */
+function hankelApplies(nu: Cx, az: number): boolean {
+  const anu = cxAbs(nu);
+  return az > Math.max(60, 2.5 * anu * anu + 30);
+}
+
+/** `exp(-Re(z)) * I_nu(z)` for `Re(z) >= 0` where `hankelApplies` (DLMF 10.40.5). */
+function besselIAsymScaled(nu: Cx, z: Cx): Cx {
+  // sqrt(pi / (2 z)) sum a_k(nu) / z^k is exp(z) K_nu(z); at -z the signs of the sum alternate.
+  const sgn = z.im >= 0 ? 1 : -1;
+  const decaying = besselKAsymScaled(nu, z);
+  const growing = cxMul(besselKAsymScaled(nu, cxNeg(z)), { re: 0, im: -sgn });
+  const turn = cxMul({ re: 0, im: sgn }, expIAngleNu(sgn * Math.PI, nu));
+  const small = cxMul(turn, cxMul(cxExp({ re: -2 * z.re, im: -z.im }), decaying));
+  const large = cxMul({ re: Math.cos(z.im), im: Math.sin(z.im) }, growing);
+  return cxScale(cxAdd(large, small), 1 / Math.PI);
+}
+
 /** Hankel asymptotic expansion for `exp(z)*K_nu(z)` when `|z|` is very large. */
 function besselKAsymScaled(nu: Cx, z: Cx): Cx {
   const fourNu2 = cxScale(cxMul(nu, nu), 4);
@@ -209,8 +229,7 @@ function besselKAsymScaled(nu: Cx, z: Cx): Cx {
  */
 function besselKPairScaledRight(nu: Cx, z: Cx): [Cx, Cx] {
   const az = cxAbs(z);
-  const anu = cxAbs(nu);
-  if (az > Math.max(60, 2.5 * anu * anu + 30)) {
+  if (hankelApplies(nu, az)) {
     return [besselKAsymScaled(nu, z), besselKAsymScaled({ re: nu.re + 1, im: nu.im }, z)];
   }
   const n = Math.max(0, Math.round(nu.re));
@@ -222,6 +241,9 @@ function besselKPairScaledRight(nu: Cx, z: Cx): [Cx, Cx] {
     const ez = cxExp(z);
     k0 = cxMul(ez, u0);
     k1 = cxMul(ez, u1);
+  } else if (hankelApplies(mu, az)) {
+    k0 = besselKAsymScaled(mu, z);
+    k1 = besselKAsymScaled({ re: mu.re + 1, im: mu.im }, z);
   } else {
     [k0, k1] = besselKCF2PairScaled(mu, z);
   }
@@ -244,7 +266,9 @@ function besselICF1Ratio(nu: Cx, z: Cx): Cx {
   let c = f;
   let d: Cx = { re: 0, im: 0 };
   const twoOverZ = cxDiv({ re: 2, im: 0 }, z);
-  for (let k = 1; k <= 2000; k++) {
+  // On the imaginary axis the fraction starts to converge at k = |z|.
+  const maxTerms = 2000 + 2 * Math.ceil(cxAbs(z));
+  for (let k = 1; k <= maxTerms; k++) {
     const b = cxMul({ re: nu.re + k, im: nu.im }, twoOverZ);
     d = cxAdd(b, d);
     if (cxAbs(d) < TINY) d = { re: TINY, im: 0 };
@@ -290,13 +314,24 @@ function besselIRightNonNeg(nu: Cx, z: Cx, scaled: boolean): Cx {
     return { re: NaN, im: NaN };
   }
   if (az <= 2.2 || az < 0.7 * cxAbs(nu)) {
-    return besselISeriesRight(nu, z, scaled);
+    // The terms are about q^k / k!: away from the real axis they cancel by exp(|q| - Re(q)).
+    const q = (az * az) / (4 * cxAbs({ re: nu.re + 1, im: nu.im }));
+    const cancelled = q - (z.re * z.re - z.im * z.im) / (4 * cxAbs({ re: nu.re + 1, im: nu.im }));
+    if (az <= 2.2 || cancelled < 1.5) return besselISeriesRight(nu, z, scaled);
+  }
+  if (hankelApplies(nu, az)) {
+    const value = besselIAsymScaled(nu, z);
+    if (scaled) return value;
+    const root = Math.exp(z.re / 2);
+    return cxScale(cxScale(value, root), root);
   }
   const ratio = besselICF1Ratio(nu, z);
   const [ks0, ks1] = besselKPairScaledRight(nu, z);
   // Wronskian: exp(-z) * I_nu(z) = 1 / (z * (ks1 + ratio * ks0))
   const denom = cxMul(z, cxAdd(ks1, cxMul(ratio, ks0)));
   const expNegZTimesI = cxInv(denom);
+  // K_nu(z) overflows for a large order, where the function itself is close to the smallest double.
+  if (!cxIsFinite(denom)) return besselISeriesRight(nu, z, scaled);
   if (scaled) {
     // exp(-Re(z)) * I_nu(z) = exp(i * Im(z)) * (exp(-z) * I_nu(z))
     return cxMul({ re: Math.cos(z.im), im: Math.sin(z.im) }, expNegZTimesI);
@@ -516,7 +551,8 @@ export function besselKeScalar(nu: number, x: number): number {
   if (x === 0) return Infinity;
   if (x === Infinity) return 0;
   const r = besselKeCx({ re: nu, im: 0 }, { re: x, im: 0 });
-  return r.re;
+  // The recurrence in the order overflows for a large order and a small x.
+  return Number.isNaN(r.re) ? Infinity : r.re;
 }
 
 /** Real exponentially scaled `besselJe(nu, x) = J_nu(x)` (since `Im(x) = 0`) for real `nu, x`. */
@@ -536,5 +572,7 @@ export function besselYeScalar(nu: number, x: number): number {
   if (x === 0) return -Infinity;
   if (x === Infinity) return 0;
   const r = besselYeCx({ re: nu, im: 0 }, { re: x, im: 0 });
-  return r.re;
+  if (!Number.isNaN(r.re)) return r.re;
+  // The recurrence in the order overflows; Y_{-a} = cos(pi a) Y_a + sin(pi a) J_a.
+  return nu >= 0 || cxCosPi({ re: nu, im: 0 }).re > 0 ? -Infinity : Infinity;
 }

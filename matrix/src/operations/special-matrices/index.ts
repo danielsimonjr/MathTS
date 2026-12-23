@@ -73,6 +73,7 @@ export {
   LowerTriangularMatrixQ,
   UpperTriangularMatrixQ,
   OrthogonalMatrixQ,
+  type OrthogonalityOptions,
   NormalMatrixQ,
   PositiveDefiniteMatrixQ,
   PositiveSemidefiniteMatrixQ,

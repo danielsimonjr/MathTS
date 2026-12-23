@@ -13,6 +13,7 @@ import {
   weightedMeanNumeric,
   weightedVarianceNumeric,
   type StatReduceOptions,
+  type AxisReduceOptions,
   type NumericVectorInput,
   type VarianceRequest,
 } from '@danielsimonjr/mathts-matrix/internal';
@@ -28,10 +29,17 @@ import {
   sumSquaredDeviations,
   sumSquaredDeviationsChecked,
   ROOT_SAFE_MIN,
+  type TypedFunction,
 } from '@danielsimonjr/mathts-core';
 import { exactReductions } from './dependencies.js';
 import { type PublicMean, type PublicStd, type PublicVariance } from '../overloads.generated.js';
 import { assertNonemptyMatrixReduction } from './comparison.js';
+import {
+  sumWithOptions,
+  withAxisOptions,
+  type AxisReductionCall,
+  type AxisReductionInput,
+} from './axis-options.js';
 
 // =============================================================================
 // Statistical Operations
@@ -93,6 +101,36 @@ export const sum = mathTyped('sum', {
     exactReductions('sum').sum(arr, dim),
   'Matrix, number | BigNumber': (m: unknown, dim: unknown): unknown =>
     exactReductions('sum').sum(m, dim),
+  // MATLAB flags ('omitnan', 'all', 'native', ...) and the NumPy axis options.
+  'Array | Matrix | Float64Array | Float32Array | NumericTypedArray, string': (
+    data: unknown,
+    flag: string
+  ): unknown => {
+    // A numeric string is a dimension, as in mathjs.
+    const dim = flag.trim() === '' ? NaN : Number(flag);
+    return Number.isNaN(dim)
+      ? sumWithOptions(sum, data, [flag])
+      : exactReductions('sum').sum(data, dim);
+  },
+  'Array | Matrix | Float64Array | Float32Array | NumericTypedArray, string, string': (
+    data: unknown,
+    first: string,
+    second: string
+  ): unknown => sumWithOptions(sum, data, [first, second]),
+  'Array | Matrix | Float64Array | Float32Array | NumericTypedArray, number | BigNumber, string': (
+    data: unknown,
+    dim: unknown,
+    flag: string
+  ): unknown => sumWithOptions(sum, data, [dim, flag]),
+  'Array | Matrix | Float64Array | Float32Array | NumericTypedArray, Object': (
+    data: unknown,
+    opts: object
+  ): unknown => sumWithOptions(sum, data, [opts]),
+  'Array | Matrix | Float64Array | Float32Array | NumericTypedArray, number | BigNumber, Object': (
+    data: unknown,
+    dim: unknown,
+    opts: object
+  ): unknown => sumWithOptions(sum, data, [dim, opts]),
 
   // Synchronous pairwise sum on typed arrays (no worker pool).
   Float64Array: (a: Float64Array): f64 => pairwiseSum(a),
@@ -101,7 +139,7 @@ export const sum = mathTyped('sum', {
   // computes the result, so an exact scalar type stays exact.
   '...number | bigint | Fraction | BigNumber | Complex | Unit': (values: unknown[]): unknown =>
     sum(values) as unknown,
-});
+}) as TypedFunction & AxisReductionCall;
 
 /**
  * Synchronous pairwise mean. Returns a number for `number[]`, `Float32Array` and `Float64Array`.
@@ -399,7 +437,7 @@ const exactMean = (...args: unknown[]): unknown => {
 // The generated overloads distinguish bigint variadics from number variadics.
 // Both use the same runtime signature, so dispatch cannot infer that split.
 type ReductionRows = Record<string, (...args: never[]) => unknown>;
-export const mean = mathTyped('mean', {
+const meanSignatures: ReductionRows = {
   // The number keys keep `number` as their public type. Exact data is not a number, so the
   // `unknown` fallback overloads in the manifest type it; the cast marks that split.
   Array: (arr: f64[]): f64 => (meanOfInput(arr, false) ?? exactMean(arr)) as f64,
@@ -469,7 +507,17 @@ export const mean = mathTyped('mean', {
   // computes the result, so an exact scalar type stays exact.
   '...number | bigint | Fraction | BigNumber | Complex | Unit': (values: unknown[]): f64 =>
     mean(values) as f64,
-} as ReductionRows) as PublicMean;
+};
+
+export const mean = mathTyped(
+  'mean',
+  withAxisOptions('mean', meanSignatures, {
+    reduce: (leaves) => mean(leaves),
+    empty: NaN,
+    dtype: 'float',
+    weighted: (leaves, weights) => weightedMeanNumeric(leaves, weights, false),
+  })
+) as PublicMean & AxisReductionCall;
 
 /**
  * Variance normalization, matching mathjs's `variance(array, normalization)`:
@@ -592,7 +640,7 @@ function varianceWithParsed(
  * `parallelStatVariance` variant. An optional normalization argument selects
  * 'unbiased' | 'uncorrected' (population) | 'biased'. See VarNormalization.
  */
-export const variance = mathTyped('variance', {
+const varianceSignatures = {
   Array: (arr: f64[]): f64 => (varianceWith(arr, UNBIASED, false) ?? exactVariance(arr)) as f64,
   'Array, string': (arr: f64[], norm: string): f64 => {
     const parsed = normalizationFromSecondArg(norm);
@@ -722,7 +770,23 @@ export const variance = mathTyped('variance', {
   // collection rows; an `any` rest ranks below every typed row, so it takes only the calls that
   // no other row takes.
   '...': (values: unknown[]): unknown => variance(flatValues(values)),
-}) as PublicVariance;
+};
+
+/** A missing request is the unbiased default. */
+const requestOf = (stat: StatReduceOptions | undefined): VarianceRequest =>
+  normalizationFromSecondArg(stat).request;
+
+export const variance = mathTyped(
+  'variance',
+  withAxisOptions('variance', varianceSignatures, {
+    reduce: (leaves, stat) => (stat ? variance(leaves, stat) : variance(leaves)),
+    empty: NaN,
+    dtype: 'float',
+    normalization: true,
+    weighted: (leaves, weights, stat) =>
+      weightedVarianceNumeric(leaves, weights, requestOf(stat), false),
+  })
+) as PublicVariance & AxisReductionCall;
 
 /**
  * Standard deviation. The Float64Array signature is synchronous — sqrt of {@link variance};
@@ -980,41 +1044,105 @@ const stdSignatures = {
   '...': (values: unknown[]): unknown => std(flatValues(values)),
 };
 
-export const std = mathTyped('std', withScaledStd(stdSignatures)) as PublicStd;
+export const std = mathTyped(
+  'std',
+  withAxisOptions('std', withScaledStd(stdSignatures), {
+    reduce: (leaves, stat) => (stat ? std(leaves, stat) : std(leaves)),
+    empty: NaN,
+    dtype: 'float',
+    normalization: true,
+    weighted: (leaves, weights, stat) =>
+      Math.sqrt(weightedVarianceNumeric(leaves, weights, requestOf(stat), false)),
+  })
+) as PublicStd & AxisReductionCall;
 
-type NanReduce = (
-  x: NumericVectorInput | number[][],
-  dimOrOpts?: number | StatReduceOptions,
-  opts?: StatReduceOptions
-) => number | number[];
+/** Options of the `nan*` reductions. NaN is always left out, so the NaN flags are not options. */
+export type NanReduceOptions = Omit<AxisReduceOptions, 'skipNaN' | 'skipna' | 'nanFlag'>;
 
-/** `mean` with NaN omitted (`numpy.nanmean`). A `dim` reduces along that axis. */
-export function nanmean(x: NumericVectorInput | number[][], dim?: number): number | number[] {
-  const call = mean as NanReduce;
-  if (dim === undefined) return call(x, { skipNaN: true }) as number;
-  return call(x, dim, { skipNaN: true }) as number | number[];
+/** Data of a `nan*` reduction: numbers or exact scalars at any depth, or a matrix. */
+type NanData = NumericVectorInput | number[][];
+
+type NanReduce = (x: AxisReductionInput, opts: AxisReduceOptions) => unknown;
+
+/** Call `reduce` with NaN left out, on the plain path when the call has no axis option. */
+function nanReduce(
+  fn: string,
+  reduce: unknown,
+  x: AxisReductionInput,
+  dim: number | undefined,
+  opts: NanReduceOptions | undefined
+): unknown {
+  if (opts !== undefined && (opts === null || typeof opts !== 'object')) {
+    throw new TypeError(`${fn}: options must be a plain object`);
+  }
+  for (const key of ['skipNaN', 'skipna', 'nanFlag']) {
+    if (opts && Object.hasOwn(opts, key)) throw new TypeError(`${fn}: unknown option "${key}"`);
+  }
+  const merged: AxisReduceOptions = { ...opts, skipNaN: true };
+  const call = reduce as NanReduce & ((x: unknown, dim: number, o: AxisReduceOptions) => unknown);
+  return dim === undefined ? call(x, merged) : call(x, dim, merged);
 }
 
-/** `variance` with NaN omitted (`numpy.nanvar`, default sample `ddof=1`). */
+/**
+ * `mean` with NaN omitted (`numpy.nanmean`). A `dim` reduces along that axis; the options
+ * `axis`, `keepdims`, `where`, `dtype` and `out` work as in `mean`. An all-NaN slice gives NaN.
+ *
+ * @example nanmean([[1, NaN], [3, 4]], { axis: 0, keepdims: true }) // [[2, 4]]
+ */
+export function nanmean(x: AxisReductionInput, options: NanReduceOptions): unknown;
+export function nanmean(x: AxisReductionInput, dim: number, options: NanReduceOptions): unknown;
+export function nanmean(x: NanData, dim?: number): number | number[];
+export function nanmean(
+  x: AxisReductionInput,
+  dimOrOptions?: number | NanReduceOptions,
+  options?: NanReduceOptions
+): unknown {
+  return typeof dimOrOptions === 'object'
+    ? nanReduce('nanmean', mean, x, undefined, dimOrOptions)
+    : nanReduce('nanmean', mean, x, dimOrOptions, options);
+}
+
+/**
+ * `variance` with NaN omitted (`numpy.nanvar`, default sample `ddof=1`). The options object takes
+ * `ddof` and the axis options of `variance`.
+ *
+ * @example nanvariance([[1, NaN], [3, 4]], { ddof: 0, axis: 0 }) // [1, 0]
+ */
+export function nanvariance(x: AxisReductionInput, options: NanReduceOptions): unknown;
+export function nanvariance(x: NanData, ddof?: number, dim?: number): number | number[];
 export function nanvariance(
-  x: NumericVectorInput | number[][],
-  ddof: number = 1,
+  x: AxisReductionInput,
+  ddofOrOptions: number | NanReduceOptions = 1,
   dim?: number
-): number | number[] {
-  const call = variance as NanReduce;
-  if (dim === undefined) return call(x, { skipNaN: true, ddof }) as number;
-  return call(x, dim, { skipNaN: true, ddof }) as number | number[];
+): unknown {
+  return typeof ddofOrOptions === 'object'
+    ? nanReduce('nanvariance', variance, x, dim, withDefaultDdof(ddofOrOptions))
+    : nanReduce('nanvariance', variance, x, dim, { ddof: ddofOrOptions });
 }
 
-/** `std` with NaN omitted (`numpy.nanstd`, default sample `ddof=1`). */
+/**
+ * `std` with NaN omitted (`numpy.nanstd`, default sample `ddof=1`). The options object takes
+ * `ddof` and the axis options of `std`.
+ *
+ * @example nanstd([[1, NaN], [3, 4]], { ddof: 0, axis: 0 }) // [1, 0]
+ */
+export function nanstd(x: AxisReductionInput, options: NanReduceOptions): unknown;
+export function nanstd(x: NanData, ddof?: number, dim?: number): number | number[];
 export function nanstd(
-  x: NumericVectorInput | number[][],
-  ddof: number = 1,
+  x: AxisReductionInput,
+  ddofOrOptions: number | NanReduceOptions = 1,
   dim?: number
-): number | number[] {
-  const call = std as NanReduce;
-  if (dim === undefined) return call(x, { skipNaN: true, ddof }) as number;
-  return call(x, dim, { skipNaN: true, ddof }) as number | number[];
+): unknown {
+  return typeof ddofOrOptions === 'object'
+    ? nanReduce('nanstd', std, x, dim, withDefaultDdof(ddofOrOptions))
+    : nanReduce('nanstd', std, x, dim, { ddof: ddofOrOptions });
+}
+
+/** `ddof: 1` unless the options name a divisor. */
+function withDefaultDdof(opts: NanReduceOptions | null): NanReduceOptions {
+  return opts !== null && opts.ddof === undefined && opts.normalization === undefined
+    ? { ...opts, ddof: 1 }
+    : (opts as NanReduceOptions);
 }
 
 /**

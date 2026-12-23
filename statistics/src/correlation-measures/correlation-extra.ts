@@ -962,9 +962,9 @@ function partialCorrPValue(r: number, n: number, k: number, tail: PartialCorrTai
     return r <= -1 ? 0 : 1;
   }
   const t = r * Math.sqrt(df / (1 - r * r));
-  if (tail === 'right') return 1 - studentTCDF(t, df);
+  if (tail === 'right') return studentTCDF(-t, df);
   if (tail === 'left') return studentTCDF(t, df);
-  return 2 * Math.min(1, 1 - studentTCDF(Math.abs(t), df));
+  return 2 * studentTCDF(-Math.abs(t), df);
 }
 
 function kendallPartialPair(

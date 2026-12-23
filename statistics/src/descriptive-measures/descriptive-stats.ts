@@ -32,7 +32,12 @@ import { createQuantileSeq } from '../quantileSeq.js';
 import { createPartitionSelect } from '../partition-select.js';
 import { createIsNumeric } from '@danielsimonjr/mathts-core/factory-substrate';
 import { factoryScope } from '@danielsimonjr/mathts-arithmetic/internal';
-import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  assertAllocSize,
+  hasAxisOptions,
+  reduceWithAxisOptions,
+  type AxisReduceOptions,
+} from '@danielsimonjr/mathts-matrix/internal';
 import { SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import { assertNumpyQuantileMethod, type NumpyQuantileMethod } from '../quantile-numpy-methods.js';
 
@@ -399,8 +404,32 @@ function kendallTauValue(x: Vec | VectorMatrix, y: Vec | VectorMatrix): number {
 // Descriptive conveniences — Wave D
 // ===========================================================================
 
-/** Peak-to-peak / statistical range: max − min. (`np.ptp`; `range` is taken.) */
-export function ptp(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number {
+/** Options of {@link ptp}: the NaN policy, plus `axis`, `keepdims`, `where`, `out`. */
+export type PtpOptions = NaNPolicyOptions &
+  Pick<AxisReduceOptions, 'axis' | 'keepdims' | 'where' | 'out'>;
+
+/**
+ * Peak-to-peak / statistical range: max − min. (`np.ptp`; `range` is taken.)
+ *
+ * A vector gives a number. Pass the options `{ axis, keepdims, where, out }` to reduce an array
+ * of any rank (`axis: null` reduces all of it).
+ *
+ * @example ptp([[1, 5], [2, 9]], { axis: 1 }) // [4, 7]
+ */
+export function ptp(x: Vec | VectorMatrix, opts: NaNPolicyOptions): number;
+export function ptp(x: object, opts: PtpOptions): unknown;
+export function ptp(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number;
+export function ptp(x: Vec | VectorMatrix | object, opts?: PtpOptions): unknown {
+  // A callback such as `rows.map(ptp)` passes an index here, so only an object holds options.
+  if (opts !== null && typeof opts === 'object' && hasAxisOptions(opts)) {
+    return reduceWithAxisOptions('ptp', x, undefined, opts, {
+      reduce: (leaves) => ptpVector(leaves as number[]),
+    });
+  }
+  return ptpVector(x as Vec, opts);
+}
+
+function ptpVector(x: Vec | VectorMatrix, opts?: NaNPolicyOptions): number {
   const skipNaN = skipOf(opts);
   const a = numberVector('ptp', x);
   if (a.length === 0) return NaN;

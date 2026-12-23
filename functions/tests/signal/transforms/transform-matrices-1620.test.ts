@@ -85,6 +85,9 @@ describe('transform matrices (rows 22, 39, 46, 47)', () => {
     expect(HadamardMatrix(1)).toEqual([[1]]);
     expect(() => HadamardMatrix(6)).toThrow(RangeError);
     expect(() => hadamardMatrix(4, { order: wrongType<'walsh'>('x') })).toThrow(RangeError);
+    const unknownKey = wrongType<{ order: 'walsh' }>({ ordering: 'walsh' });
+    expect(() => hadamardMatrix(4, unknownKey)).toThrow(/unknown option 'ordering'/);
+    expect(() => HadamardMatrix(4, unknownKey)).toThrow(/unknown option 'ordering'/);
   });
 
   it('DiscreteHadamardTransform of a vector and a matrix', () => {

@@ -37,6 +37,10 @@ import {
   type CurveFitOptions,
   type CurveFitResult,
 } from '../../numeric/optimize/least-squares.js';
+import {
+  fitShiftedExponential,
+  fitShiftedLogarithm,
+} from '../../numeric/regression-fits/named-curve-fits.js';
 import { assertKnownOptions } from '../../numeric/optimize/validation.js';
 type f64 = number;
 
@@ -333,15 +337,81 @@ function linearFit(
   return finalize(slope, intercept);
 }
 
+/** Third argument of {@link expfit}. */
+export interface ExpfitOptions {
+  /** Fit the three parameters of `a * exp(b * x) + c` (default `false`). */
+  offset?: boolean;
+  /** Initial `[a, b, c]` for the fit with offset. */
+  guess?: readonly number[];
+}
+
+/** Third argument of {@link logfit}. */
+export interface LogfitOptions {
+  /** Fit the three parameters of `a * ln(x + b) + c` (default `false`). */
+  shift?: boolean;
+  /** Initial `[a, b, c]` for the fit with shift. */
+  guess?: readonly number[];
+}
+
+/** Two-parameter fit with a three-parameter form behind an option or a guess vector. */
+function withThirdParameter<Options extends { guess?: readonly number[] }>(
+  name: string,
+  key: Exclude<keyof Options, 'guess'> & string,
+  plain: (xs: number[], ys: number[]) => number[],
+  shifted: (xs: number[], ys: number[], guess?: readonly number[]) => number[]
+) {
+  const two = binaryVectorTransform(name, plain);
+  const allowed = new Set([key, 'guess']);
+  const run = (
+    xs: number[] | VectorMatrix,
+    ys: number[] | VectorMatrix,
+    third: Options | readonly number[] | undefined
+  ): number[] | OutputMatrix => {
+    if (third === undefined) return two(xs as number[], ys as number[]);
+    let guess: readonly number[] | undefined;
+    if (Array.isArray(third)) {
+      guess = third;
+    } else {
+      const options = third as Options;
+      assertKnownOptions(name, options, allowed);
+      if ((options as Record<string, unknown>)[key] !== true) {
+        if (options.guess !== undefined) {
+          throw new RangeError(`${name}: guess needs ${key}: true`);
+        }
+        return two(xs as number[], ys as number[]);
+      }
+      guess = options.guess;
+    }
+    return binaryVectorTransform(name, (a: number[], b: number[]) => shifted(a, b, guess))(
+      xs as number[],
+      ys as number[]
+    );
+  };
+  return mathTyped(name, { 'any, any': two, 'any, any, any': run }) as typeof two &
+    ((
+      xs: readonly number[],
+      ys: readonly number[],
+      options: Options | readonly number[]
+    ) => number[]);
+}
+
 /**
- * Exponential fit: y = a * exp(b * x).
+ * Exponential fit: y = a * exp(b * x), by a linear fit of ln(y).
+ *
+ * With `{ offset: true }` or a guess `[a, b, c]` as third argument (Mathcad `expfit`):
+ * least-squares fit of y = a * exp(b * x) + c.
  *
  * @param xs - x data
- * @param ys - y data (must be positive)
- * @returns [a, b] coefficients
+ * @param ys - y data (must be positive for the fit without offset)
+ * @param options - `{ offset, guess }`, or the guess values
+ * @returns [a, b] coefficients, or [a, b, c] with offset
+ *
+ * @example
+ * expfit([0, 1, 2, 3], [3, 2, 1.5, 1.25], { offset: true }); // [2, -0.693, 1]
  */
-export const expfit = /* @__PURE__ */ binaryVectorTransform(
+export const expfit = /* @__PURE__ */ withThirdParameter<ExpfitOptions>(
   'expfit',
+  'offset',
   (xs: number[], ys: number[]): [f64, f64] =>
     linearFit(
       xs,
@@ -349,18 +419,27 @@ export const expfit = /* @__PURE__ */ binaryVectorTransform(
       (x) => x,
       (y) => Math.log(Math.abs(y) || 1e-15),
       (b, lna) => [Math.exp(lna), b]
-    )
+    ),
+  fitShiftedExponential
 );
 
 /**
  * Logarithmic fit: y = a * ln(x) + b.
  *
- * @param xs - x data (must be positive)
+ * With `{ shift: true }` or a guess `[a, b, c]` as third argument (Mathcad `logfit`):
+ * least-squares fit of y = a * ln(x + b) + c.
+ *
+ * @param xs - x data (must be positive for the fit without shift)
  * @param ys - y data
- * @returns [a, b] coefficients
+ * @param options - `{ shift, guess }`, or the guess values
+ * @returns [a, b] coefficients, or [a, b, c] with shift
+ *
+ * @example
+ * logfit([0, 1, 3, 7], [1, 3, 5, 7], { shift: true }); // [2.885, 1, 1]
  */
-export const logfit = /* @__PURE__ */ binaryVectorTransform(
+export const logfit = /* @__PURE__ */ withThirdParameter<LogfitOptions>(
   'logfit',
+  'shift',
   (xs: number[], ys: number[]): [f64, f64] =>
     linearFit(
       xs,
@@ -368,7 +447,8 @@ export const logfit = /* @__PURE__ */ binaryVectorTransform(
       (x) => Math.log(x),
       (y) => y,
       (a, b) => [a, b]
-    )
+    ),
+  fitShiftedLogarithm
 );
 
 /**

@@ -17,7 +17,10 @@ export * from './statistical-models/repeated-measures.js';
 export * from './distribution-functions/cdf-quantile.js';
 export * from './distribution-functions/scipy-special-aliases.js';
 export * from './distribution-functions/noncentral-discrete-inverses.js';
+export * from './distribution-functions/cdflib-inverses.js';
+export * from './distribution-functions/real-ufunc.js';
 export * from './distribution-functions/fit-distribution.js';
+export * from './distribution-functions/mathcad-hypergeometric.js';
 export * from './distribution-functions/multivariate-sampling.js';
 export * from './distribution-functions/mvn.js';
 export {
@@ -883,3 +886,6 @@ export * from './api-bindings/distribution-families-1679.js';
 // --- #1680, #1681: distribution families, parts 4 and 5 ---
 export * from './api-bindings/distribution-families-1680.js';
 // --- end #1680, #1681 ---
+// --- #1687: distribution fitting and likelihoods ---
+export * from './api-bindings/distribution-fits-1687.js';
+// --- end #1687 ---

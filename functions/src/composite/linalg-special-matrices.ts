@@ -5,6 +5,7 @@
  * Hadamard (Sylvester), Pascal, DFT, Hankel, block-diagonal, Khatri-Rao,
  * Fiedler, Leslie and Helmert matrices.
  */
+import { checkOptions } from '../signal/spectral/spectral-options.js';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
@@ -67,10 +68,14 @@ export interface HadamardMatrixOptions {
  * @param n - Order, a power of 2
  * @param options - Scale and order of the rows
  * @throws RangeError if n is not a positive power of 2, or if n by n exceeds the element limit
+ * @throws TypeError for an unknown option
  */
 export function hadamardMatrix(n: number, options: HadamardMatrixOptions = {}): number[][] {
   const H = sylvesterMatrix(n);
-  const { normalized = false, order = 'natural' } = options;
+  const { normalized = false, order = 'natural' } = checkOptions('hadamardMatrix', options, [
+    'normalized',
+    'order',
+  ]);
   const bits = Math.round(Math.log2(n));
   const row = {
     natural: (k: number): number => k,
@@ -102,7 +107,8 @@ export function HadamardMatrix(
   n: number,
   options: Pick<HadamardMatrixOptions, 'order'> = {}
 ): number[][] {
-  return hadamardMatrix(n, { normalized: true, order: options.order ?? 'sequency' });
+  const { order = 'sequency' } = checkOptions('HadamardMatrix', options, ['order']);
+  return hadamardMatrix(n, { normalized: true, order });
 }
 
 function sylvesterMatrix(n: number): number[][] {

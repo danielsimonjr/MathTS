@@ -232,8 +232,9 @@ describe('spherical Bessel functions (#989)', () => {
 });
 
 describe('orthogonal polynomials and angular functions (#989)', () => {
-  it('polygamma(1e9, 2) is NaN at once (hang before the fix)', () => {
-    expect(polygamma(1e9, 2)).toBeNaN();
+  it('polygamma(1e9, 2) overflows to -Infinity at once (hang before the fix)', () => {
+    // -(1e9)! / 2^(1e9 + 1) is about -e^(1.9e10) (mpmath); the earlier NaN was Infinity * 0.
+    expect(polygamma(1e9, 2)).toBe(-Infinity);
   });
   it('polygamma refuses a huge negative argument (hang before the fix)', () => {
     expect(() => polygamma(1, -1e12 + 0.5)).toThrow(RangeError);

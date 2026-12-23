@@ -11,9 +11,20 @@
 
 import { _lgamma } from '../log-gamma-dd.js';
 import { gammaincScalar, gammaincpScalar } from '../gamma-beta.js';
+import { gammaTailFactor, logDeficit, stirlingError } from '../large-parameter-tails.js';
 
 /** 64-bit float */
 type f64 = number;
+
+/** The scaled lower or `upper` function for `a >= 100` and finite `x > 0`. */
+function scaledTailLargeShape(a: f64, x: f64, upper: boolean): f64 {
+  // Gamma(a + 1) exp(x) / x^a = scale * exp(growth)
+  const scale = Math.sqrt(2 * Math.PI * a) * Math.exp(stirlingError(a));
+  const growth = a * logDeficit((x - a) / a, x / a);
+  const factor = gammaTailFactor(a, x);
+  if (upper === x >= a) return scale * factor;
+  return scale * (Math.exp(growth) - factor);
+}
 
 /** Exponential integral `E_1(x) = Gamma(0, x)` for `x > 0`. */
 function expIntegralE1Pos(x: f64): f64 {
@@ -71,6 +82,7 @@ export function gammaincScaledLowerScalar(a: f64, x: f64): f64 {
   if (a === 0) return x === 0 ? 1 : Infinity;
   if (x === 0) return 1;
   if (x === Infinity) return Infinity;
+  if (a >= 100) return scaledTailLargeShape(a, x, false);
   if (x < a + 1) {
     let sum = 1;
     let term = 1;
@@ -103,6 +115,7 @@ export function gammaincScaledUpperScalar(a: f64, x: f64): f64 {
   if (x === 0) return a === 0 ? 0 : Infinity;
   if (x === Infinity) return 0;
   if (a === 0) return 0;
+  if (a >= 100) return scaledTailLargeShape(a, x, true);
   if (x >= a + 1) {
     // Upper Lentz CF computes Q(a, x) / (exp(-x) * x^a / Gamma(a)) = f directly!
     // Multiply by a = Gamma(a + 1) / Gamma(a) to get (Gamma(a + 1) * exp(x) / x^a) * Q(a, x).
@@ -154,6 +167,10 @@ export function gammaUpperScalar(a: f64, x: f64): f64 {
   }
   if (a === 0) return expIntegralE1Pos(x);
   if (a > 0) {
+    if (a >= 100 && x >= a) {
+      const scaled = scaledTailLargeShape(a, x, true);
+      return Math.exp(Math.log(scaled / a) - x + a * Math.log(x));
+    }
     if (x >= a + 1) {
       // Compute via scaled upper CF directly so Gamma(a) * Q(a, x) stays finite even if Gamma(a) > 1e308!
       const TINY = 1e-30;

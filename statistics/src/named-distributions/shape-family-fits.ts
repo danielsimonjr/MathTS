@@ -7,7 +7,8 @@
  *
  * @packageDocumentation
  */
-import { type FitData, type FitRule } from './fit-rule.js';
+import { type FitData } from '../likelihood-estimation/start-values.js';
+import { type FitRule } from './fit-rule.js';
 
 /** Mean of `f(x)` over the weighted sample. */
 const mean = (d: FitData, f: (x: number) => number): number =>

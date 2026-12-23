@@ -28,28 +28,25 @@ import {
   cxSqrt,
   cxSub,
 } from './cx.js';
+import { lambertWBranchCoefficients, lambertWBranchDistance } from '../lambert-w-branch-point.js';
 
 const NEG_INV_E = -1 / Math.E;
 const TWO_PI = 2 * Math.PI;
 
-/**
- * Branch-point series around `z = -1/e` using `p = +/- sqrt(2 * (e * z + 1))`.
- */
-function branchPointGuess(p: Cx): Cx {
-  const p2 = cxMul(p, p);
-  const p3 = cxMul(p2, p);
-  const p4 = cxMul(p2, p2);
-  const p5 = cxMul(p4, p);
-  return cxAdd(
-    { re: -1, im: 0 },
-    cxAdd(
-      p,
-      cxAdd(
-        cxScale(p2, -1 / 3),
-        cxAdd(cxScale(p3, 11 / 72), cxAdd(cxScale(p4, -43 / 540), cxScale(p5, 769 / 17280)))
-      )
-    )
-  );
+/** The variable `p = sqrt(2 (e z + 1))` of the series around the branch point `z = -1/e`. */
+function branchPointVariable(z: Cx): Cx {
+  return cxSqrt({ re: 2 * Math.E * lambertWBranchDistance(z.re), im: 2 * Math.E * z.im });
+}
+
+/** Branch-point series: `W_0` for `p`, the branch below it for `-p`. */
+function branchPointSeries(p: Cx): Cx {
+  const c = lambertWBranchCoefficients();
+  let w: Cx = { re: 0, im: 0 };
+  for (let n = c.length - 1; n >= 0; n--) {
+    w = cxMul(w, p);
+    w.re += c[n];
+  }
+  return w;
 }
 
 /**
@@ -85,7 +82,7 @@ export function lambertWCx(z: Cx, k = 0): Cx {
     return k === 0 ? { re: 0, im: 0 } : { re: -Infinity, im: 0 };
   }
   // Exact branch point z = -1/e on k = 0 or k = -1
-  if (Math.abs(z.re - NEG_INV_E) < 1e-16 && z.im === 0 && (k === 0 || k === -1)) {
+  if (z.re === NEG_INV_E && z.im === 0 && (k === 0 || k === -1)) {
     return { re: -1, im: 0 };
   }
 
@@ -93,10 +90,13 @@ export function lambertWCx(z: Cx, k = 0): Cx {
   const distBranch = Math.hypot(z.re - NEG_INV_E, z.im);
 
   let w: Cx;
+  // Close to the branch point the series is exact, and Halley's step loses half of the digits.
+  let isExact = false;
   if (k === 0) {
     if (distBranch < 0.2) {
-      const p = cxSqrt({ re: 2 * (Math.E * z.re + 1), im: 2 * Math.E * z.im });
-      w = branchPointGuess(p);
+      const p = branchPointVariable(z);
+      w = branchPointSeries(p);
+      isExact = cxAbs(p) < 0.2;
     } else if (az < 1.5 && !(z.re < NEG_INV_E && Math.abs(z.im) < 0.5)) {
       // Padé [2/1] around z = 0: w ~ z * (1 + (4/3)*z) / (1 + (7/3)*z + (5/6)*z^2)
       // Safe at z = 1 (avoids log(log(1)) = log(0)!) and accurate for |z| < 1.5 away from the branch cut.
@@ -112,21 +112,23 @@ export function lambertWCx(z: Cx, k = 0): Cx {
     }
   } else if (k === -1) {
     if (distBranch < 0.2 && z.im >= 0) {
-      const p = cxSqrt({ re: 2 * (Math.E * z.re + 1), im: 2 * Math.E * z.im });
-      w = branchPointGuess({ re: -p.re, im: -p.im });
+      const p = branchPointVariable(z);
+      w = branchPointSeries({ re: -p.re, im: -p.im });
+      isExact = cxAbs(p) < 0.2;
     } else {
       w = asymptoticGuess(z, -1);
     }
   } else if (k === 1 && distBranch < 0.2 && z.im < 0) {
-    const p = cxSqrt({ re: 2 * (Math.E * z.re + 1), im: 2 * Math.E * z.im });
-    w = branchPointGuess({ re: -p.re, im: -p.im });
+    const p = branchPointVariable(z);
+    w = branchPointSeries({ re: -p.re, im: -p.im });
+    isExact = cxAbs(p) < 0.2;
   } else {
     w = asymptoticGuess(z, k);
   }
 
   // Halley's method: w_{n+1} = w_n - f / (f' - f * f'' / (2 * f'))
   // For f(w) = w*e^w - z: f' = (w + 1)*e^w, f'' = (w + 2)*e^w.
-  for (let iter = 0; iter < 50; iter++) {
+  for (let iter = 0; iter < 50 && !isExact; iter++) {
     const ew = cxExp(w);
     const wew = cxMul(w, ew);
     const f = cxSub(wew, z);

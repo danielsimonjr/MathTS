@@ -1,4 +1,4 @@
-import { DENSE_MATRIX_MAX_ELEMENTS } from '../index.js';
+import { DENSE_MATRIX_MAX_ELEMENTS } from '../types/dense/limits.js';
 /** Maximum number of elements that one dense result may hold (same cap as `DenseMatrix`). */
 export const MAX_ALLOC_ELEMENTS: number = DENSE_MATRIX_MAX_ELEMENTS;
 

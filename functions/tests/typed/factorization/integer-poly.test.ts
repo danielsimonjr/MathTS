@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  trim,
+  trimIntPoly,
   degree,
   lc,
   add,
@@ -19,7 +19,7 @@ const P = (...c: number[]): IntPoly => c.map(BigInt);
 
 describe('integer-poly core', () => {
   it('trims trailing zeros and reports degree', () => {
-    expect(trim(P(1, 2, 0, 0))).toEqual(P(1, 2));
+    expect(trimIntPoly(P(1, 2, 0, 0))).toEqual(P(1, 2));
     expect(degree(P(1, 2, 3))).toBe(2);
     expect(degree(P())).toBe(-1);
     expect(lc(P(3, 0, 5))).toBe(5n);

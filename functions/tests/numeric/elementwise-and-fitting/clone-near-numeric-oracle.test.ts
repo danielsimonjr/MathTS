@@ -128,10 +128,11 @@ describe('clone-near numeric oracles — Struve / Kelvin series', () => {
     expect([0.5686566270482879, 0.568656627048288]).toContain(struveH(0, 1));
   });
 
-  it('struveL(0,1) matches origin/main series bits (positive ratio)', () => {
-    // #1872, as above. Old 0.7102431859378905; reference 0.71024318593789089…: V8 gives
-    // 0.7102431859378907, JavaScriptCore 0.7102431859378908 (Math.exp), both closer than before.
-    expect([0.7102431859378907, 0.7102431859378908]).toContain(struveL(0, 1));
+  it('struveL(0,1) is one of the two doubles next to the exact value', () => {
+    // mpmath: 0.71024318593789088874. The nearest double is 0.7102431859378909; a Math.exp that
+    // rounds the other way (JavaScriptCore) gives its neighbour. The earlier V8 value,
+    // 0.7102431859378907, was 2.5e-16 away.
+    expect([0.7102431859378908, 0.7102431859378909]).toContain(struveL(0, 1));
   });
 
   it('struveH/L z<0 keep wrapper error text; z=0 short-circuits', () => {

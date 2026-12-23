@@ -14,6 +14,7 @@
 import { lstsq } from '@danielsimonjr/mathts-matrix';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { normalQuantile } from '../distribution-functions/cdf-quantile.js';
+import type { SeriesRecord } from '../stochastic-processes/helpers.js';
 
 type NumericSequence = readonly number[] | Float64Array | VectorMatrix;
 
@@ -23,8 +24,12 @@ export interface EventSeriesObject {
   readonly kind: 'EventSeries';
   /** Sorted timestamps. */
   readonly times: readonly number[];
+  /** The same timestamps, under the name that the stochastic-process functions read. */
+  readonly timestamps: readonly number[];
   /** Corresponding observation values. */
   readonly values: readonly number[];
+  /** The `[time, value]` pairs. */
+  readonly path: readonly (readonly [number, number])[];
   /** Number of events. */
   readonly length: number;
   /** Earliest timestamp (`NaN` if empty). */
@@ -58,8 +63,12 @@ export interface TimeSeriesObject {
   readonly kind: 'TimeSeries';
   /** Sorted timestamps. */
   readonly times: readonly number[];
+  /** The same timestamps, under the name that the stochastic-process functions read. */
+  readonly timestamps: readonly number[];
   /** Corresponding observation values. */
   readonly values: readonly number[];
+  /** The `[time, value]` pairs. */
+  readonly path: readonly (readonly [number, number])[];
   /** Number of stored knots. */
   readonly length: number;
   /** Earliest timestamp. */
@@ -304,7 +313,9 @@ function buildEventSeries(times: number[], values: number[]): EventSeriesObject 
   return {
     kind: 'EventSeries',
     times,
+    timestamps: times,
     values,
+    path: times.map((t, i) => [t, values[i]] as const),
     length: n,
     firstTime: n > 0 ? times[0] : NaN,
     lastTime: n > 0 ? times[n - 1] : NaN,
@@ -376,7 +387,9 @@ function buildTimeSeries(
   return {
     kind: 'TimeSeries',
     times,
+    timestamps: times,
     values,
+    path: times.map((t, i) => [t, values[i]] as const),
     length: n,
     firstTime: n > 0 ? times[0] : NaN,
     lastTime: n > 0 ? times[n - 1] : NaN,
@@ -497,13 +510,13 @@ function levinsonDurbin(r: readonly number[], p: number): { phi: number[]; sigma
  * Holt's linear trend smoothing, or linear trend extrapolation, returning point forecasts
  * and confidence intervals.
  *
- * @param series - Numeric array, `TimeSeriesObject`, or `EventSeriesObject`
+ * @param series - Numeric array, or a time series or event series object
  * @param steps - Positive integer forecast horizon
  * @param opts - Optional `{ method, order, alpha, beta, confidenceLevel }`
  * @returns A {@link TimeSeriesForecastResult}
  */
 export function TimeSeriesForecast(
-  series: NumericSequence | TimeSeriesObject | EventSeriesObject,
+  series: NumericSequence | SeriesRecord,
   steps: number,
   opts?: TimeSeriesForecastOptions
 ): TimeSeriesForecastResult {
@@ -525,7 +538,7 @@ export function TimeSeriesForecast(
     'kind' in series &&
     (series.kind === 'TimeSeries' || series.kind === 'EventSeries')
   ) {
-    times = Array.from(series.times);
+    times = Array.from(series.timestamps);
     ys = Array.from(series.values);
   } else {
     ys = numberVector('TimeSeriesForecast', series as NumericSequence);

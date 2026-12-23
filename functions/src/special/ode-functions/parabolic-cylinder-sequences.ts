@@ -28,13 +28,17 @@ import {
 import { assertLoopOrder } from '../../shared/limits.js';
 import { readScalar, requireInteger, requireNumber, toComplex } from '../special-args.js';
 import { rgamma } from '../gamma-zeta/stable-scalars.js';
-import { integrateLinearOde, type LinearOde, type ValueAndSlope } from './taylor-ode-stepper.js';
+import {
+  integrateLinearOde,
+  type PolynomialOde,
+  type ValueAndSlope,
+} from './taylor-ode-stepper.js';
 
 /** Largest `|v|` or `|a|`. */
 const MAX_ORDER = 1000;
 
 /** The equation `y'' = (sign·x²/4 + a) y`. */
-function weberEquation(a: number, sign: 1 | -1): LinearOde {
+function weberEquation(a: number, sign: 1 | -1): PolynomialOde {
   return { p: [1], q: [], r: [-a, 0, -sign / 4] };
 }
 

@@ -7,7 +7,11 @@ import {
   airyCx,
   airyeCx,
   fresnelCx,
+  lambertWBranchCoefficients,
+  lambertWBranchDistance,
+  lambertWBranchSeries,
   lambertWCx,
+  lambertWNearBranch,
 } from '@danielsimonjr/mathts-core/special';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import { kernelSource } from '../fast-paths/parallel-map.js';
@@ -113,11 +117,22 @@ function lambertWScalar(x: f64): f64 {
 
   let w: f64;
   if (x < 1) {
+    if (x < -0.3) {
+      const near = lambertWNearBranch(x, 1);
+      if (!Number.isNaN(near)) return near;
+    }
     w = x;
   } else if (x < Math.E) {
     w = Math.log(x);
   } else {
     w = Math.log(x) - Math.log(Math.log(x));
+  }
+  if (x === Infinity) return Infinity;
+  if (x > 1e100) {
+    // Halley's step on w exp(w) overflows; Newton's step on w + log(w) = log(x) does not.
+    const target = Math.log(x);
+    for (let i = 0; i < 8; i++) w -= ((w + Math.log(w) - target) * w) / (w + 1);
+    return w;
   }
 
   for (let i = 0; i < 100; i++) {
@@ -137,9 +152,18 @@ function lambertWScalar(x: f64): f64 {
 /** Lambert W function, lower real branch W_-1. Defined for x in [-1/e, 0); NaN otherwise. */
 function lambertWm1Scalar(x: f64): f64 {
   if (x < -1 / Math.E || x >= 0) return NaN;
-  if (x === -1 / Math.E) return -1;
+  if (x < -0.3) {
+    const near = lambertWNearBranch(x, -1);
+    if (!Number.isNaN(near)) return near;
+  }
 
   let w = Math.log(-x) - Math.log(-Math.log(-x));
+  if (x > -1e-100) {
+    // exp(w) underflows with x, so take the logarithm of w exp(w) = x.
+    const target = Math.log(-x);
+    for (let i = 0; i < 8; i++) w -= ((w + Math.log(-w) - target) * w) / (w + 1);
+    return w;
+  }
 
   for (let i = 0; i < 60; i++) {
     const ew = Math.exp(w);
@@ -201,9 +225,27 @@ function sinIntegralScalar(x: f64): f64 {
 /** Exponential integral Ei(x). */
 function expIntegralEiScalar(x: f64): f64 {
   if (x === 0) return -Infinity;
+  if (x === Infinity) return Infinity;
+  if (x === -Infinity) return 0;
   const euler = 0.5772156649015329;
 
-  if (Math.abs(x) <= 40) {
+  if (x < -1) {
+    // Ei(x) = -E1(-x): the power series cancels, the continued fraction (DLMF 6.9.1) does not.
+    let b = 1 - x;
+    let c = Infinity;
+    let d = 1 / b;
+    let h = d;
+    for (let i = 1; i <= 500; i++) {
+      b += 2;
+      d = 1 / (b - i * i * d);
+      c = b - (i * i) / c;
+      h *= c * d;
+      if (Math.abs(c * d - 1) < 1e-16) break;
+    }
+    return -h * Math.exp(x);
+  }
+
+  if (x <= 40) {
     let sum: f64 = 0;
     let term: f64 = 1;
     for (let n = 1; n < 200; n++) {
@@ -226,7 +268,8 @@ function expIntegralEiScalar(x: f64): f64 {
 
 /** Logarithmic integral li(x) = Ei(ln(x)). */
 function logIntegralScalar(x: f64): f64 {
-  if (x <= 0 || x === 1) return NaN;
+  if (x === 0) return 0;
+  if (!(x > 0)) return NaN;
   return expIntegralEiScalar(Math.log(x));
 }
 
@@ -558,7 +601,21 @@ export const airye = mathTyped('airye', {
 });
 
 export default {
-  lambertW: [0, 0, () => kernelSource([lambertWScalar], '(x) => lambertWScalar(x)')],
+  lambertW: [
+    0,
+    0,
+    () =>
+      kernelSource(
+        [
+          lambertWBranchCoefficients,
+          lambertWBranchDistance,
+          lambertWBranchSeries,
+          lambertWNearBranch,
+          lambertWScalar,
+        ],
+        '(x) => lambertWScalar(x)'
+      ),
+  ],
   cosIntegral: [
     0,
     0,

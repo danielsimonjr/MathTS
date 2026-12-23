@@ -28,13 +28,13 @@ import {
 } from '@danielsimonjr/mathts-core/special';
 import { assertLoopOrder } from '../../shared/limits.js';
 import {
-  fixedPointBits,
   fixedDiv,
   fixedMul,
-  fromFixedPoint,
+  fromFixed,
+  magnitudeBits,
   toFixedCx,
   type FixedCx,
-} from '../fixed-point-bigint.js';
+} from '../extended-precision/fixed-point.js';
 import { readScalar, requireInteger } from '../special-args.js';
 
 /** A real or complex argument. */
@@ -584,11 +584,17 @@ export function QHypergeometricPFQ(
 function exactSeries(top: readonly Cx[], low: readonly Cx[], q: Cx, z: Cx, count: number): Cx {
   const extra = 1 + low.length - top.length;
   for (let bits = 192; ; bits *= 2) {
-    const shift = BigInt(bits);
-    const one: FixedCx = { re: 1n << shift, im: 0n };
+    const one: FixedCx = { re: 1n << BigInt(bits), im: 0n };
     const complement = (v: FixedCx, p: FixedCx): FixedCx => {
-      const w = fixedMul(v, p, shift);
+      const w = fixedMul(v, p, bits);
       return { re: one.re - w.re, im: -w.im };
+    };
+    // A divisor that is zero at this precision asks for more bits; an exact zero is a pole.
+    let pole = false;
+    const over = (v: FixedCx, divisor: FixedCx): FixedCx => {
+      const ratio = fixedDiv(v, divisor, bits);
+      pole ||= ratio === undefined;
+      return ratio ?? v;
     };
     const a = top.map((v) => toFixedCx(v, bits));
     const b = low.map((v) => toFixedCx(v, bits));
@@ -599,22 +605,26 @@ function exactSeries(top: readonly Cx[], low: readonly Cx[], q: Cx, z: Cx, count
     let re = one.re;
     let im = 0n;
     let quiet = 0;
-    for (let k = 0; k < count && quiet < 4; k++) {
-      term = fixedMul(term, x, shift);
-      for (const v of a) term = fixedMul(term, complement(v, power), shift);
-      for (const v of b) term = fixedDiv(term, complement(v, power), shift);
+    for (let k = 0; k < count && quiet < 4 && !pole; k++) {
+      term = fixedMul(term, x, bits);
+      for (const v of a) term = fixedMul(term, complement(v, power), bits);
+      for (const v of b) term = over(term, complement(v, power));
       const step: FixedCx = { re: -power.re, im: -power.im };
-      for (let i = 0; i < extra; i++) term = fixedMul(term, step, shift);
-      for (let i = 0; i > extra; i--) term = fixedDiv(term, step, shift);
-      power = fixedMul(power, base, shift);
-      term = fixedDiv(term, { re: one.re - power.re, im: -power.im }, shift);
+      for (let i = 0; i < extra; i++) term = fixedMul(term, step, bits);
+      for (let i = 0; i > extra; i--) term = over(term, step);
+      power = fixedMul(power, base, bits);
+      term = over(term, { re: one.re - power.re, im: -power.im });
       re += term.re;
       im += term.im;
-      quiet = fixedPointBits(term.re) + fixedPointBits(term.im) <= 8 ? quiet + 1 : 0;
+      quiet = magnitudeBits(term.re) + magnitudeBits(term.im) <= 8 ? quiet + 1 : 0;
+    }
+    if (pole) {
+      if (bits > 2000) return { re: NaN, im: NaN };
+      continue;
     }
     // 90 bits of the sum are left, or the sum is zero to 2000 bits.
-    if (Math.max(fixedPointBits(re), fixedPointBits(im)) >= 90 || bits > 2000) {
-      return { re: fromFixedPoint(re, bits), im: fromFixedPoint(im, bits) };
+    if (Math.max(magnitudeBits(re), magnitudeBits(im)) >= 90 || bits > 2000) {
+      return { re: fromFixed(re, bits), im: fromFixed(im, bits) };
     }
   }
 }

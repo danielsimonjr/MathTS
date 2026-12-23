@@ -313,4 +313,24 @@ describe('Matrix structure predicates: containers, tolerances, bands, and edge c
     expect(() => Reflect.apply(PositiveDefiniteMatrixQ, undefined, ['bad'])).toThrow(TypeError);
     expect(() => PositiveDefiniteMatrixQ([[1]], -0.1)).toThrow(RangeError);
   });
+
+  it('OrthogonalMatrixQ takes the options tolerance and normalized (#1704)', () => {
+    // Columns (1, 1) and (1, -1): orthogonal, with length sqrt(2).
+    const A = [
+      [1, 1],
+      [1, -1],
+    ];
+    expect(OrthogonalMatrixQ(A)).toBe(false);
+    expect(OrthogonalMatrixQ(A, { normalized: false })).toBe(true);
+    const skew = [
+      [1, 1],
+      [1, -1.01],
+    ];
+    expect(OrthogonalMatrixQ(skew, { normalized: false })).toBe(false);
+    expect(OrthogonalMatrixQ(skew, { normalized: false, tolerance: 0.02 })).toBe(true);
+    expect(OrthogonalMatrixQ([[1.001]], { tolerance: 0.01 })).toBe(true);
+    expect(() => Reflect.apply(OrthogonalMatrixQ, undefined, [A, { normalized: 'no' }])).toThrow(
+      TypeError
+    );
+  });
 });

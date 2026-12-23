@@ -1,3 +1,4 @@
+import { compileUnitOperand } from '../compiler/unit-operands.js';
 import { nodeDefaults } from './default-node.js';
 import { isNode, isConstantNode } from '../guards/is.js';
 import { createSubScope } from '../evaluator/scope.js';
@@ -410,8 +411,9 @@ export const createOperatorNode = /* #__PURE__ */ factory(
         const fn = getSafeProperty(math, this.fn) as ((...args: unknown[]) => unknown) & {
           rawArgs?: boolean;
         };
+        const operator = this.fn;
         const evalArgs = map(this.args, function (arg: MathNode): CompileFunction {
-          return arg._compile(math, argNames);
+          return compileUnitOperand(operator, arg, math, argNames) ?? arg._compile(math, argNames);
         });
 
         if (typeof fn === 'function' && fn.rawArgs === true) {

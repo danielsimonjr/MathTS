@@ -26,7 +26,7 @@ import { execFileSync } from 'node:child_process';
 
 /**
  * Retained heap after bootstrap and 64 parses, read in a child process after a forced collection.
- * With 6,300 exports in the functions package, Node 22 retains 178 MiB and Bun retains 122 MiB.
+ * With 6,900 exports in the functions package, Node 22 retains 193 MiB and Bun retains 122 MiB.
  * A reading in the test process itself also counts the module copies of vitest (388 MiB for the
  * same graph) and the garbage of the loader.
  */

@@ -1,6 +1,7 @@
 import { isDistribution } from '../named-distributions/is-distribution.js';
 import { finiteSample } from '../families/parametric-families/data-families.js';
 import { type Distribution } from '../families/types.js';
+import { profileMinimizer } from './likelihood-ratio-limits.js';
 import { findFamily } from '../named-distributions/by-name.js';
 import { type FittedDistribution } from '../named-distributions/fitdist.js';
 import { minimizeLikelihood } from '../named-distributions/maximum-likelihood.js';
@@ -101,25 +102,26 @@ export function proflik(
   const result = values.map(() => ({ ll: NaN, parameters: estimate.slice() }));
   const visit = (order: number[]): void => {
     // Go away from the estimate, so that each maximum starts the next search.
-    let start = estimate.slice();
+    const at = profileMinimizer({
+      estimate,
+      index,
+      covariance: pd.parameterCovariance,
+      nll: objective,
+      minimize: (from) => {
+        if (free.length === 0) return from.slice();
+        const full = (part: readonly number[]): number[] => {
+          const p = from.slice();
+          free.forEach((j, k) => (p[j] = part[k]));
+          return p;
+        };
+        const start = free.map((j) => from[j]);
+        return full(minimizeLikelihood((part) => objective(full(part)), start, scales));
+      },
+    });
     for (const i of order) {
-      const full = (part: readonly number[]): number[] => {
-        const p = estimate.slice();
-        p[index] = values[i];
-        free.forEach((j, k) => {
-          p[j] = part[k];
-        });
-        return p;
-      };
-      let part = free.map((j) => start[j]);
-      const profile = (u: readonly number[]): number => objective(full(u));
-      if (!(profile(part) < Infinity)) {
-        result[i] = { ll: -Infinity, parameters: full(part) };
-        continue;
-      }
-      if (free.length > 0) part = minimizeLikelihood(profile, part, scales);
-      result[i] = { ll: -profile(part), parameters: full(part) };
-      start = result[i].parameters;
+      const found = at(values[i]);
+      const parameters = found ?? estimate.map((v, j) => (j === index ? values[i] : v));
+      result[i] = { ll: found ? -objective(found) : -Infinity, parameters };
     }
   };
   const order = values.map((_, i) => i).sort((i, j) => values[i] - values[j]);

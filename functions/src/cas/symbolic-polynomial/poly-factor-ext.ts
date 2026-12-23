@@ -8,8 +8,8 @@
  * - `Factor(expr, options?)`: supports `modulus` (exact finite-field
  *   Cantor-Zassenhaus over `F_p[x]` with char-`p` square-free splitting),
  *   `gaussianIntegers` (exact Trager norm factorization over `Q(i)[x]`), and
- *   `extension` (exact Trager norm factorization over quadratic radical
- *   extensions `Q(sqrt(d))` / `Q(i)`)
+ *   `extension` (exact Trager norm factorization over any algebraic extension,
+ *   with a short path for one quadratic extension `Q(sqrt(d))` / `Q(i)`)
  * - `FactorList(expr, options?)`: Mathematica-style `[factor, multiplicity]`
  *   list beginning with `[constant, 1]`
  *
@@ -54,8 +54,11 @@ import {
   ratNeg,
   mpolyRatSub,
   type ExactRat,
+  tryParseExactMPoly,
   type MPoly,
 } from './exact-mpoly.js';
+import { perfectPower } from '../exact-expression/sx.js';
+import { factorWithExtension } from '../number-fields/extension-factor.js';
 
 /** Options for {@link Factor} and {@link FactorList}. */
 export interface FactorOptions {
@@ -64,8 +67,9 @@ export interface FactorOptions {
   /** Factor over the Gaussian integers/rationals `Q(i)[x]` (Mathematica `GaussianIntegers -> True`). */
   gaussianIntegers?: boolean;
   /**
-   * Algebraic extension(s) to factor over, e.g. `'sqrt(2)'`, `'i'`, `'sqrt(-3)'`,
-   * or `['sqrt(2)', 'i']` (Mathematica `Extension -> ...`).
+   * Algebraic extension(s) to factor over, e.g. `'sqrt(2)'`, `'i'`, `'2^(1/3)'`,
+   * `'Root([-1, -1, 0, 1], 1)'` or `['sqrt(2)', 'i']` (Mathematica `Extension -> ...`). `'auto'`
+   * takes the algebraic numbers in the coefficients (`Extension -> Automatic`).
    */
   extension?: string | readonly string[];
 }
@@ -448,6 +452,16 @@ function splitOverQuadExt(f: IntPoly, d: ExactRat): ExtPoly[] {
   return result;
 }
 
+/** True for an extension that the quadratic path handles: `i` or the root of a non-square. */
+function isQuadExtension(spec: string): boolean {
+  const m = /^\s*(?:i|I|sqrt\(\s*(-?\d+)(?:\s*\/\s*(\d+))?\s*\))\s*$/.exec(spec);
+  if (m === null) return false;
+  if (m[1] === undefined) return true;
+  const r = makeRat(BigInt(m[1]), m[2] === undefined ? 1n : BigInt(m[2]));
+  const square = (n: bigint): boolean => perfectPower(n).k % 2 === 0 || n === 1n;
+  return r.n < 0n || (r.n > 0n && !(square(r.n) && square(r.d)));
+}
+
 /** Parse a quadratic extension spec like `'i'`, `'sqrt(2)'`, `'sqrt(-3)'`, `'sqrt(1/2)'`. */
 function parseQuadExtension(spec: string): { d: ExactRat; symbol: string } {
   const s = spec.trim();
@@ -669,28 +683,15 @@ export function FactorList(expr: string, options?: FactorOptions): FactorListEnt
     if (vars.length !== 1) {
       throw new RangeError('FactorList: algebraic Extension requires a univariate polynomial');
     }
-    const extList = Array.isArray(options.extension) ? options.extension : [options.extension];
-    if (extList.length === 0) {
-      return FactorList(src);
+    const spec = options.extension;
+    if (typeof spec !== 'string' && spec.length === 0) return FactorList(src);
+    const only = typeof spec === 'string' ? spec : spec.length === 1 ? spec[0] : null;
+    const rational = tryParseExactMPoly(src, vars) !== null;
+    if (rational && only !== null && isQuadExtension(only)) {
+      return factorListOverQuadExt(src, vars[0], only);
     }
-    // Apply first extension cleanly; if multiple extensions include 'i' + 'sqrt(d)',
-    // factor over sqrt(d) first and then check linear/quadratic splits over 'i'.
-    const firstEntries = factorListOverQuadExt(src, vars[0], extList[0]);
-    if (extList.length === 1) return firstEntries;
-    // Handle second extension on any rational factors that didn't use the first extension
-    const out: FactorListEntry[] = [firstEntries[0]];
-    for (let i = 1; i < firstEntries.length; i++) {
-      const [fac, mult] = firstEntries[i];
-      if (fac.includes('sqrt(') || fac.includes('i')) {
-        out.push([fac, mult]);
-      } else {
-        const sub = factorListOverQuadExt(fac, vars[0], extList[1]);
-        for (let j = 1; j < sub.length; j++) {
-          out.push([sub[j][0], sub[j][1] * mult]);
-        }
-      }
-    }
-    return out;
+    const { constant, factors } = factorWithExtension(src, vars[0], spec, 'Factor');
+    return [[constant, 1], ...factors];
   }
 
   if (vars.length === 0) {
@@ -748,7 +749,7 @@ export function FactorList(expr: string, options?: FactorOptions): FactorListEnt
 /**
  * Factor a polynomial expression over `Z`/`Q`, over a finite field `F_p`
  * (`modulus`), over the Gaussian integers `Z[i]` (`gaussianIntegers: true`),
- * or over a quadratic algebraic extension (`extension: 'sqrt(2)'`).
+ * or over an algebraic extension (`extension: 'sqrt(2)'`).
  *
  * Matches Mathematica `Factor[poly, options]`. When `options` is omitted,
  * delegates to MathTS's exact `factor`.

@@ -2,7 +2,7 @@
  * Dense univariate polynomial arithmetic over ℤ, backed by `bigint[]`.
  *
  * Convention: index = degree (coefficient of x^i lives at index i).
- * `[]` denotes the zero polynomial. After `trim`, the last entry (highest
+ * `[]` denotes the zero polynomial. After `trimIntPoly`, the last entry (highest
  * degree) is guaranteed nonzero. `degree([])` is -1 by convention.
  *
  * This module is part of the univariate factorization engine
@@ -20,7 +20,7 @@ export type IntPoly = bigint[];
  * Removes trailing (highest-degree) zero coefficients so the last entry
  * (if any) is nonzero. Does not mutate the input.
  */
-export function trim(p: IntPoly): IntPoly {
+export function trimIntPoly(p: IntPoly): IntPoly {
   let n = p.length;
   while (n > 0 && p[n - 1] === 0n) {
     n -= 1;
@@ -30,19 +30,19 @@ export function trim(p: IntPoly): IntPoly {
 
 /** Degree of `p`; the zero polynomial has degree -1 by convention. */
 export function degree(p: IntPoly): number {
-  const t = trim(p);
+  const t = trimIntPoly(p);
   return t.length - 1;
 }
 
 /** Leading coefficient of `p` (0n for the zero polynomial). */
 export function lc(p: IntPoly): bigint {
-  const t = trim(p);
+  const t = trimIntPoly(p);
   return t.length === 0 ? 0n : t[t.length - 1];
 }
 
 /** True iff `p` is the zero polynomial (ignoring trailing zero padding). */
 export function isZero(p: IntPoly): boolean {
-  return trim(p).length === 0;
+  return trimIntPoly(p).length === 0;
 }
 
 /** Zip coefficient vectors with a per-index combiner, then trim. */
@@ -58,7 +58,7 @@ export function zipIntPoly(
     const bv = i < b.length ? b[i] : 0n;
     out[i] = combine(av, bv);
   }
-  return trim(out);
+  return trimIntPoly(out);
 }
 
 /** `a + b`, trimmed. */
@@ -85,8 +85,8 @@ export function schoolbookMul(
   b: IntPoly,
   mix: (acc: bigint, ai: bigint, bj: bigint) => bigint
 ): IntPoly {
-  const ta = trim(a);
-  const tb = trim(b);
+  const ta = trimIntPoly(a);
+  const tb = trimIntPoly(b);
   if (ta.length === 0 || tb.length === 0) {
     return [];
   }
@@ -98,7 +98,7 @@ export function schoolbookMul(
       out[i + j] = mix(out[i + j], ai, tb[j]);
     }
   }
-  return trim(out);
+  return trimIntPoly(out);
 }
 
 /** `a * b` via the schoolbook convolution, trimmed. */
@@ -108,13 +108,13 @@ export function mul(a: IntPoly, b: IntPoly): IntPoly {
 
 /** `p * k` for a scalar `k: bigint`, trimmed. */
 export function scalarMul(p: IntPoly, k: bigint): IntPoly {
-  return trim(p.map((c) => c * k));
+  return trimIntPoly(p.map((c) => c * k));
 }
 
 /** Structural equality after trimming (so trailing-zero padding is ignored). */
 export function equals(a: IntPoly, b: IntPoly): boolean {
-  const ta = trim(a);
-  const tb = trim(b);
+  const ta = trimIntPoly(a);
+  const tb = trimIntPoly(b);
   if (ta.length !== tb.length) return false;
   for (let i = 0; i < ta.length; i += 1) {
     if (ta[i] !== tb[i]) return false;
@@ -124,7 +124,7 @@ export function equals(a: IntPoly, b: IntPoly): boolean {
 
 /** Evaluates `p(x)` at a bigint `x` via Horner's method. */
 export function evaluate(p: IntPoly, x: bigint): bigint {
-  const t = trim(p);
+  const t = trimIntPoly(p);
   let acc = 0n;
   for (let i = t.length - 1; i >= 0; i -= 1) {
     acc = acc * x + t[i];
@@ -137,7 +137,7 @@ export const bigintGcd = gcdBigInt;
 
 /** Content of `p`: the non-negative gcd of its (trimmed) coefficients. */
 export function content(p: IntPoly): bigint {
-  const t = trim(p);
+  const t = trimIntPoly(p);
   let g = 0n;
   for (const c of t) {
     g = bigintGcd(g, c);
@@ -150,13 +150,13 @@ export function content(p: IntPoly): bigint {
  * leading coefficient is positive. The zero polynomial maps to itself.
  */
 export function primitivePart(p: IntPoly): IntPoly {
-  const t = trim(p);
+  const t = trimIntPoly(p);
   if (t.length === 0) {
     return [];
   }
   const g = content(t);
   const divided = g === 0n ? t.slice() : t.map((c) => c / g);
-  const reduced = trim(divided);
+  const reduced = trimIntPoly(divided);
   if (reduced.length === 0) {
     return reduced;
   }
@@ -172,11 +172,11 @@ export function primitivePart(p: IntPoly): IntPoly {
  * it must never silently round.
  */
 export function exactDivide(a: IntPoly, b: IntPoly): IntPoly | null {
-  const tb = trim(b);
+  const tb = trimIntPoly(b);
   if (tb.length === 0) {
     return null; // division by zero polynomial
   }
-  let rem = trim(a);
+  let rem = trimIntPoly(a);
   if (rem.length === 0) {
     return [];
   }
@@ -200,17 +200,17 @@ export function exactDivide(a: IntPoly, b: IntPoly): IntPoly | null {
     for (let i = 0; i <= db; i += 1) {
       rem[shift + i] -= coeff * tb[i];
     }
-    rem = trim(rem);
+    rem = trimIntPoly(rem);
   }
   if (!isZero(rem)) {
     return null; // nonzero remainder
   }
-  return trim(q);
+  return trimIntPoly(q);
 }
 
 /** Formal derivative `p'` over ℤ: coefficient i*p[i] at index i-1. */
 export function derivative(p: IntPoly): IntPoly {
-  const t = trim(p);
+  const t = trimIntPoly(p);
   if (t.length <= 1) {
     return [];
   }
@@ -218,7 +218,7 @@ export function derivative(p: IntPoly): IntPoly {
   for (let i = 1; i < t.length; i += 1) {
     out[i - 1] = t[i] * BigInt(i);
   }
-  return trim(out);
+  return trimIntPoly(out);
 }
 
 /**
@@ -229,7 +229,7 @@ export function derivative(p: IntPoly): IntPoly {
 function pseudoRemainder(a: IntPoly, b: IntPoly): IntPoly {
   const db = degree(b);
   const lb = lc(b);
-  let rem = trim(a);
+  let rem = trimIntPoly(a);
   while (!isZero(rem) && degree(rem) >= db) {
     const dr = degree(rem);
     const lr = rem[dr];
@@ -239,7 +239,7 @@ function pseudoRemainder(a: IntPoly, b: IntPoly): IntPoly {
     for (let i = 0; i <= db; i += 1) {
       scaled[shift + i] -= lr * b[i];
     }
-    rem = trim(scaled);
+    rem = trimIntPoly(scaled);
   }
   return rem;
 }
@@ -295,7 +295,7 @@ function isqrt(n: bigint): bigint {
  * stays safe/over-estimating). Always positive.
  */
 export function landauMignotte(p: IntPoly): bigint {
-  const t = trim(p);
+  const t = trimIntPoly(p);
   const d = t.length - 1;
   if (d < 0) {
     return 1n; // zero polynomial: no factors to bound; return a safe positive value

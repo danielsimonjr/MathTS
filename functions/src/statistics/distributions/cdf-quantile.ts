@@ -34,3 +34,22 @@ export {
   nbdtr,
   pdtr,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';
+
+// Tail probabilities and parameter inverses of the cdflib family (#1629).
+export {
+  bdtrc,
+  bdtri,
+  bdtrik,
+  bdtrin,
+  betainccinv,
+  btdtria,
+  btdtrib,
+  chdtriv,
+  chndtridf,
+  chndtrinc,
+  chndtrix,
+  fdtridfd,
+  gdtrc,
+  gdtria,
+  gdtrib,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';

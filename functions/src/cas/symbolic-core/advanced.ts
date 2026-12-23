@@ -1,4 +1,6 @@
+import { minimalIntegers, readAlgebraic } from '../number-fields/algebraic-tower.js';
 import { DSolve, type DSolveResult } from '../differential-equations/dsolve.js';
+import { symbolicCurl } from '../vector-fields/symbolic-operators.js';
 import { evaluate } from '../../support/evaluate.js';
 import {
   polyFromExpression,
@@ -9,6 +11,7 @@ import {
 import { renderPolynomial } from '../../typed/polynomial/render.js';
 import { gcdNumber } from '@danielsimonjr/mathts-core/internal';
 import { evalAt, formatCoeff, evalWith } from './helpers.js';
+import { leadingPower } from '../symbolic-asymptotics/asymptotic-sums.js';
 import { limit, partialDerivative } from './calculus.js';
 
 /** Double-precision numeric value used by the CAS. */
@@ -18,11 +21,26 @@ type f64 = number;
 // ADVANCED (8 functions)
 // =============================================================================
 
+/** The leading power at plus or minus infinity from the exact expansion, or null. */
+function exactLeadingTerm(
+  expr: string,
+  varName: string,
+  towards: f64
+): { leadingTerm: string; order: f64; coefficient: f64 } | null {
+  if (!/^[A-Za-z_]\w*$/.test(varName)) return null;
+  const found = leadingPower(expr, varName, towards < 0);
+  if (found === null) return null;
+  const { coefficient, power } = found;
+  const factor = power === 0 ? '' : power === 1 ? `*${varName}` : `*${varName}^${power}`;
+  return { leadingTerm: `${formatCoeff(coefficient)}${factor}`, order: power, coefficient };
+}
+
 /**
  * Compute the asymptotic expansion of an expression.
  *
  * Finds the leading-order behavior as the variable approaches
- * the specified limit (typically infinity).
+ * the specified limit (typically infinity). At infinity the term is exact for an expression with
+ * an expansion in powers of the variable; any other expression is fitted at large values.
  *
  * @param expr - Expression string
  * @param varName - Variable name
@@ -39,6 +57,8 @@ export function asymptotic(
   towards: f64 = Infinity
 ): { leadingTerm: string; order: f64; coefficient: f64 } {
   if (towards === Infinity || towards === -Infinity) {
+    const exact = exactLeadingTerm(expr, varName, towards);
+    if (exact !== null) return exact;
     // Find the growth rate by evaluating at large values
     const x1 = 100;
     const x2 = 1000;
@@ -112,11 +132,10 @@ export function groebnerBasis(
 /**
  * Compute the minimal polynomial of a numerical algebraic expression.
  *
- * Given a numerical value (expressed as a string that evaluates to a number),
- * attempts to find a polynomial with integer coefficients that has this
- * value as a root.
- *
- * Uses the LLL-like approach of checking polynomials of increasing degree.
+ * An exact constant (rational numbers, `i`, radicals, `sin`, `cos` and `tan` of rational multiples
+ * of `pi`, `Root([c0, ...], k)`) gives the exact answer, up to degree 64. Text with a decimal
+ * number is read as an approximation: a polynomial with small integer coefficients and a degree of
+ * at most 6 that has the value as a root is searched for.
  *
  * @param expr - Expression string that evaluates to a number
  * @param varName - Variable name for the resulting polynomial
@@ -127,6 +146,15 @@ export function groebnerBasis(
  * minimalPolynomial('1.618033988749895', 'x') // => 'x^2 - x - 1' (golden ratio)
  */
 export function minimalPolynomial(expr: string, varName: string): string | null {
+  if (typeof expr === 'string' && !/\d*\.\d|\d[eE][+-]?\d/.test(expr)) {
+    const exact = exactMinimalPolynomial(expr);
+    if (exact !== null) {
+      return renderPolynomial(
+        exact.map((c, k) => ({ exps: [k], coeff: String(c) })),
+        [varName]
+      );
+    }
+  }
   const alpha = evaluate(expr) as f64;
   if (!isFinite(alpha)) return null;
 
@@ -166,6 +194,21 @@ export function minimalPolynomial(expr: string, varName: string): string | null 
   }
 
   return null;
+}
+
+/** The minimal polynomial of an exact constant, or null when the text is not one. */
+function exactMinimalPolynomial(expr: string): bigint[] | null {
+  try {
+    const {
+      field,
+      values: [a],
+    } = readAlgebraic([expr], 'minimalPolynomial');
+    return minimalIntegers(field, a);
+  } catch (error) {
+    // Not algebraic, not readable (`1/0`), or a field of a very large degree.
+    if (error instanceof RangeError || error instanceof SyntaxError) return null;
+    throw error;
+  }
 }
 
 /**
@@ -355,18 +398,26 @@ export function odeGeneral(
  *
  * @param exprs - Three expression strings [F1, F2, F3]
  * @param vars - Three variable names [x, y, z]
- * @param scope - Point at which to evaluate
- * @returns Three-element array [curl_x, curl_y, curl_z]
+ * @param scope - Point at which to evaluate; without it the result is symbolic
+ * @returns Three-element array [curl_x, curl_y, curl_z]: numbers, or expression texts without `scope`
  *
  * @example
  * // F = (y, -x, 0), curl = (0, 0, -2)
  * curl(['y', '-x', '0'], ['x', 'y', 'z'], { x: 0, y: 0, z: 0 })
  * // => [0, 0, -2]
+ * curl(['y*z', 'x', '0'], ['x', 'y', 'z']) // => ['0', 'y', '1 - z']
  */
-export function curl(exprs: string[], vars: string[], scope: Record<string, f64>): [f64, f64, f64] {
+export function curl(exprs: string[], vars: string[]): [string, string, string];
+export function curl(exprs: string[], vars: string[], scope: Record<string, f64>): [f64, f64, f64];
+export function curl(
+  exprs: string[],
+  vars: string[],
+  scope?: Record<string, f64>
+): [f64, f64, f64] | [string, string, string] {
   if (exprs.length !== 3 || vars.length !== 3) {
     throw new Error('curl requires exactly 3 expressions and 3 variables');
   }
+  if (scope === undefined) return symbolicCurl(exprs, vars);
 
   const [F1, F2, F3] = exprs;
   const [x, y, z] = vars;

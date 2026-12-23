@@ -118,6 +118,11 @@ export function uniformDist(a: f64 = 0, b: f64 = 1): Distribution {
       const u = 0.5 * t * range;
       return Math.abs(u) < 1e-8 ? 1 + (u * u) / 6 + (u * u * u * u) / 120 : Math.sinh(u) / u;
     },
+    cgf: (t: f64) => {
+      const u = 0.5 * Math.abs(t) * range;
+      if (u < 1e-8) return t * mid + (u * u) / 6;
+      return t * mid + u + Math.log(-Math.expm1(-2 * u) / (2 * u));
+    },
     cumulant: (n: number) => {
       if (!Number.isInteger(n) || n < 1) {
         throw new RangeError(`cumulant: order must be a positive integer (got ${n})`);

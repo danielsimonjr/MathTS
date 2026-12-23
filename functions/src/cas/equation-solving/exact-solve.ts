@@ -332,8 +332,15 @@ class ExactSolver {
       case 'asinh':
       case 'acosh':
       case 'atanh': {
-        const forward = g.fn.slice(1);
-        return this.inner(u, [sxCall(forward, y)], null, depth);
+        let value: Sx;
+        try {
+          value = sxCall(g.fn.slice(1), y);
+        } catch (error) {
+          // atan never has the values where tan has its poles.
+          if (error instanceof SxDomainError) return empty();
+          throw error;
+        }
+        return this.inner(u, [value], null, depth);
       }
       case 'abs':
         if (sign === -1) return empty();

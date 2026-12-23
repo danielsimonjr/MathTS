@@ -1,0 +1,229 @@
+{
+  "versions": {
+    "python": "3.13.18",
+    "mpmath": "1.3.0",
+    "sympy": "1.14.0"
+  },
+  "n": [200, 800],
+  "productN": [40, 100],
+  "sums": [
+    [
+      "1/k",
+      1,
+      ["5.878030948121444476057386397130861636837", "7.262452262361147168597803701098854684196"]
+    ],
+    ["k", 1, ["20100.0", "320400.0"]],
+    [
+      "1/k^2",
+      1,
+      ["1.63994654601499726794569455282818613229", "1.643684847772705704864228717570995297425"]
+    ],
+    [
+      "sqrt(k)",
+      1,
+      ["1892.484211028349089202225043339984588018", "15098.88038785086614954147099413431857921"]
+    ],
+    [
+      "log(k)",
+      1,
+      ["863.2319871924054734957066166881351851459", "4551.950730698041714741934059983938675242"]
+    ],
+    [
+      "k*log(k)",
+      1,
+      ["96496.86934857450543567779291292642247995", "1981750.403350260415313847493798952613321"]
+    ],
+    [
+      "1/sqrt(k)",
+      1,
+      ["26.85925734634338440270393248907295475038", "55.12586381422014931376883897146127774377"]
+    ],
+    [
+      "1/(k^2+1)",
+      0,
+      ["2.071686567989943110325167246584201808172", "2.075424829042881814873420622417286998428"]
+    ]
+  ],
+  "tails": [
+    [
+      "1/k^3",
+      [
+        "0.00001256265624869794921728525796522001515967",
+        "0.000000782227172851244609057901892817123212386"
+      ]
+    ],
+    [
+      "1/sqrt(k^3+1)",
+      ["0.1415983526288890606819696259128960576261", "0.07073278210101854824221826654201352892074"]
+    ]
+  ],
+  "products": [
+    [
+      "k",
+      1,
+      ["110.3206397147573954290535346141269756323", "363.7393755555634901440799933696556380278"]
+    ],
+    [
+      "1+1/k",
+      1,
+      ["3.713572066704307803866763373037407588376", "4.615120516841259450884198266912989156891"]
+    ],
+    [
+      "1+1/k^2",
+      1,
+      ["1.277158802288765526207449448663145255888", "1.291896396117210284763391046068311340397"]
+    ],
+    [
+      "2*k-1",
+      1,
+      ["135.6265973485384963428159213287306473764", "430.1778935808474524099034111726618903105"]
+    ],
+    [
+      "sqrt(k)",
+      1,
+      ["55.16031985737869771452676730706348781613", "181.8696877777817450720399966848278190139"]
+    ],
+    [
+      "1+1/(2*k)",
+      1,
+      ["1.97451956605572730265408280396671183974", "2.427104877348507075165522890474843930346"]
+    ]
+  ],
+  "convergence": [
+    {
+      "expr": "1/n^2",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "1/n",
+      "converges": false,
+      "engine": "sympy"
+    },
+    {
+      "expr": "(-1)^n/n",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "1/(n*log(n+1))",
+      "converges": false,
+      "engine": "sympy"
+    },
+    {
+      "expr": "1/n^(3/2)",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "1/sqrt(n)",
+      "converges": false,
+      "engine": "sympy"
+    },
+    {
+      "expr": "2^n/factorial(n)",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "n/2^n",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "(-1)^n",
+      "converges": false,
+      "engine": "sympy"
+    },
+    {
+      "expr": "n",
+      "converges": false,
+      "engine": "sympy"
+    },
+    {
+      "expr": "1/(n^2+1)",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "factorial(n)/n^n",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "log(n)/n^2",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "3^n/n^2",
+      "converges": false,
+      "engine": "sympy"
+    },
+    {
+      "expr": "(-1)^n/sqrt(n)",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "(n+1)/(n^3+2)",
+      "converges": true,
+      "engine": "sympy"
+    },
+    {
+      "expr": "sin(n)/n",
+      "converges": true,
+      "engine": "Dirichlet test"
+    },
+    {
+      "expr": "cos(n)/sqrt(n)",
+      "converges": true,
+      "engine": "Dirichlet test"
+    },
+    {
+      "expr": "sin(n)",
+      "converges": false,
+      "engine": "the terms do not tend to 0"
+    },
+    {
+      "expr": "exp(-sqrt(n))",
+      "converges": true,
+      "engine": "comparison with 1/n^2"
+    },
+    {
+      "expr": "n^n/factorial(n)",
+      "converges": false,
+      "engine": "ratio e"
+    },
+    {
+      "expr": "binomial(2*n,n)/4^n",
+      "converges": false,
+      "engine": "terms like 1/sqrt(pi n)"
+    },
+    {
+      "expr": "1/(n*log(n)^2)",
+      "converges": true,
+      "engine": "integral test"
+    },
+    {
+      "expr": "1/(n*log(n))",
+      "converges": false,
+      "engine": "integral test"
+    },
+    {
+      "expr": "log(1+1/n^2)",
+      "converges": true,
+      "engine": "comparison with 1/n^2"
+    },
+    {
+      "expr": "1",
+      "converges": false,
+      "engine": "the terms do not tend to 0"
+    },
+    {
+      "expr": "0",
+      "converges": true,
+      "engine": "all terms are 0"
+    }
+  ]
+}

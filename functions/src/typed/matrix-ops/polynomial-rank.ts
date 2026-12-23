@@ -3,6 +3,7 @@ import {
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
 import { cloneRows as cloneMatrix, multiplyRows as matMul, assertSquare } from './helpers.js';
+import { Fraction, isFraction } from '@danielsimonjr/mathts-core';
 import { svd } from '@danielsimonjr/mathts-matrix';
 
 type f64 = number;
@@ -67,27 +68,81 @@ export function characteristicPolynomial(AInput: NativeMatrixInput<number[][]>):
 // 2. Row Reduce (RREF) — Gauss-Jordan Elimination
 // =============================================================================
 
+const toFraction = (v: number | Fraction): Fraction => {
+  if (isFraction(v)) return v;
+  if (!Number.isFinite(v)) throw new RangeError('rowReduce: an entry is not finite');
+  return Fraction.fromNumber(v);
+};
+
+const isFractionRow = (row: ReadonlyArray<number | Fraction>): boolean => row.some(isFraction);
+
+/** The reduced row echelon form over the rational numbers. */
+function exactRowReduce(rows: ReadonlyArray<ReadonlyArray<Fraction>>): Fraction[][] {
+  const M = rows.map((r) => [...r]);
+  const n = M[0].length;
+  let top = 0;
+  for (let col = 0; col < n && top < M.length; col++) {
+    const at = M.findIndex((r, i) => i >= top && r[col].numerator !== 0n);
+    if (at < 0) continue;
+    [M[top], M[at]] = [M[at], M[top]];
+    const pivot = M[top][col];
+    M[top] = M[top].map((v) => v.divide(pivot));
+    for (let i = 0; i < M.length; i++) {
+      const factor = M[i][col];
+      if (i === top || factor.numerator === 0n) continue;
+      M[i] = M[i].map((v, j) => v.subtract(factor.multiply(M[top][j])));
+    }
+    top++;
+  }
+  return M;
+}
+
 /**
- * Compute the reduced row echelon form (RREF) of a matrix.
+ * Compute the reduced row echelon form (RREF) of a matrix (MATLAB `rref`).
  *
- * Uses Gauss-Jordan elimination with partial pivoting for numerical
- * stability. The result has leading 1s in each pivot column and zeros
- * in all other entries of pivot columns.
+ * A matrix of integers is reduced with exact rational arithmetic, and each entry of the result is the
+ * double nearest to the exact quotient. A matrix with `Fraction` entries (and integers) gives
+ * `Fraction` entries. Other matrices use Gauss-Jordan elimination with partial pivoting. The result
+ * has leading 1s in each pivot column and zeros in all other entries of pivot columns.
  *
  * @param AInput - Matrix (m x n), not modified in place
- * @param tol - Optional absolute tolerance for zero detection in the RREF. When
- *   omitted, the rank counts singular values above `S.max() * max(m, n) * eps`,
- *   matching `numpy.linalg.matrix_rank`.
+ * @param tol - Absolute tolerance for zero detection, default 1e-10. A tolerance that is given selects
+ *   the floating-point elimination for integer matrices too.
  * @returns RREF matrix (m x n)
+ * @throws TypeError when an entry is not a number or a `Fraction`
  *
  * @example
  * rowReduce([[1,2,3],[4,5,6],[7,8,9]])
  * // => [[1,0,-1],[0,1,2],[0,0,0]]
+ * rowReduce([[3,1,1],[1,3,2]])
+ * // => [[1,0,0.125],[0,1,0.625]]
  */
-export function rowReduce(AInput: NativeMatrixInput<number[][]>, tol: f64 = 1e-10): number[][] {
-  const A: number[][] = nativeMatrixRows(AInput);
+export function rowReduce(AInput: NativeMatrixInput<number[][]>, tol?: f64): number[][];
+export function rowReduce(AInput: ReadonlyArray<ReadonlyArray<number | Fraction>>): Fraction[][];
+export function rowReduce(
+  AInput: NativeMatrixInput<number[][]> | ReadonlyArray<ReadonlyArray<number | Fraction>>,
+  tol?: f64
+): number[][] | Fraction[][] {
+  const A = nativeMatrixRows(AInput as NativeMatrixInput<number[][]>);
   const m = A.length;
   if (m === 0) return [];
+  const n = A[0].length;
+  for (const row of A) {
+    if (row.length !== n) throw new RangeError('rowReduce: every row needs the same length');
+    if (row.some((v) => typeof v !== 'number' && !isFraction(v))) {
+      throw new TypeError('rowReduce: every entry must be a number or a Fraction');
+    }
+  }
+  const fractions = A.some(isFractionRow);
+  if (fractions || (tol === undefined && A.every((row) => row.every(Number.isSafeInteger)))) {
+    const exact = exactRowReduce(A.map((row) => row.map((v) => toFraction(v))));
+    return fractions ? exact : exact.map((row) => row.map((v) => v.valueOf()));
+  }
+  return floatRowReduce(A, tol ?? 1e-10);
+}
+
+function floatRowReduce(A: number[][], tol: f64): number[][] {
+  const m = A.length;
   const n = A[0].length;
   const M = cloneMatrix(A);
 
@@ -172,7 +227,7 @@ export function matrixRank(AInput: NativeMatrixInput<number[][]>, tol?: f64): i3
     const cutoff = sMax * Math.max(m, cols) * Number.EPSILON;
     return S.filter((s) => s > cutoff).length;
   }
-  const rref = rowReduce(A, tol);
+  const rref = A.length === 0 ? [] : floatRowReduce(A, tol);
   let r = 0;
   for (let i = 0; i < rref.length; i++) {
     let nonzero = false;

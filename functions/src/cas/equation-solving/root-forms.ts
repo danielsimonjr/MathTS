@@ -31,7 +31,12 @@ import {
   NSolveValues,
   type SymbolicSolveOptions,
 } from '../symbolic-solve/parametric-system-solve.js';
-import { type CubicForm, orderConstants, polynomialRadicals } from './polynomial-radicals.js';
+import {
+  type CubicForm,
+  orderConstants,
+  polynomialRadicals,
+  type RadicalDegrees,
+} from './polynomial-radicals.js';
 
 const complexOf = (v: number | Complex): { re: number; im: number } =>
   typeof v === 'number' ? { re: v, im: 0 } : v;
@@ -64,14 +69,14 @@ interface RootText {
   readonly at: { re: number; im: number };
 }
 
-function rootTexts(e: Sx, x: string, caller: string, form: CubicForm): RootText[] {
+function rootTexts(e: Sx, x: string, caller: string, style: RootStyle): RootText[] {
   const c = sxCoefficients(e, x);
   if (c === null) throw new RangeError(`${caller}: the equation is not a polynomial in ${x}`);
   if (c.length === 1 && c[0].kind === 'num' && c[0].value.num === 0n) {
     throw new RangeError(`${caller}: every value of ${x} solves the equation`);
   }
   if (c.length === 1) return [];
-  const found = polynomialRadicals(c, form);
+  const found = polynomialRadicals(c, style.form, style);
   const order = orderConstants(found.roots.map((r) => r.value));
   const out: RootText[] = order.map((value) => {
     const own = found.roots.find((r) => r.value.key === value.key);
@@ -106,14 +111,34 @@ export interface RadicalOptions {
    * text such as `2*cos(pi/9)`) or `'complex'` (Cardano, with cube roots of complex numbers).
    */
   cubicForm?: CubicForm;
+  /**
+   * Whether an irreducible cubic factor gets a radical form (Wolfram `Cubics`), default true. With
+   * `false` its roots are `Root(...)` texts, except for binomials such as `x^3 - 2`. A cubic with
+   * parameters always gets its radical form, because a `Root` needs integer coefficients.
+   */
+  cubics?: boolean;
+  /**
+   * Whether an irreducible quartic factor gets a radical form (Wolfram `Quartics`), default true. With
+   * `false` its roots are `Root(...)` texts, except for polynomials in `x^2`. A quartic with
+   * parameters always gets its radical form.
+   */
+  quartics?: boolean;
 }
 
-function readForm(options: RadicalOptions, caller: string): CubicForm {
-  const form = options.cubicForm ?? 'trigonometric';
+/** The checked options. */
+interface RootStyle extends RadicalDegrees {
+  readonly form: CubicForm;
+}
+
+function readForm(options: RadicalOptions, caller: string): RootStyle {
+  const { cubicForm: form = 'trigonometric', cubics = true, quartics = true } = options;
+  if (typeof cubics !== 'boolean' || typeof quartics !== 'boolean') {
+    throw new TypeError(`${caller}: cubics and quartics must be boolean`);
+  }
   if (form !== 'trigonometric' && form !== 'complex') {
     throw new RangeError(`${caller}: cubicForm must be 'trigonometric' or 'complex'`);
   }
-  return form;
+  return { form, cubics, quartics };
 }
 
 /**

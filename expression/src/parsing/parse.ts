@@ -27,6 +27,15 @@ import {
 import { expressionView } from '../evaluator/default-math-scope.js';
 import { parseDefaults } from './parse-defaults.js';
 import { currentConfig } from '../factory/current-config.js';
+import { worksheetNodeFor } from '../node/WorksheetNode.js';
+import { TOKENTYPE, isAt, type NodeConstructor, type ParserState } from './parser-state.js';
+import {
+  createWorksheetGrammar,
+  isWorksheetKeyword,
+  readWorksheetKeyword,
+  readWorksheetSign,
+  type WorksheetGrammar,
+} from './worksheet-grammar.js';
 import {
   OPERATOR_SYMBOLS,
   RADICAL_SYMBOLS,
@@ -34,10 +43,6 @@ import {
   isMathDigitPair,
   isMathLetterPair,
 } from './char-classes.js';
-
-/** An AST node constructor injected as a factory dependency. The mathjs node
- *  constructors accept heterogeneous positional args and all yield a MathNode. */
-type NodeConstructor = new (...args: unknown[]) => MathNode;
 
 /** A node carrying an optional parsed comment (attached during block parsing). */
 type CommentableNode = MathNode & { comment?: string };
@@ -111,29 +116,15 @@ const dependencies = [
   'SymbolNode',
 ] as const;
 
-enum TOKENTYPE {
-  NULL = 0,
-  DELIMITER = 1,
-  NUMBER = 2,
-  SYMBOL = 3,
-  UNKNOWN = 4,
-}
-
-interface ParserState {
-  extraNodes: Record<string, NodeConstructor>;
-  expression: string;
-  comment: string;
-  index: number;
-  token: string;
-  tokenType: TOKENTYPE;
-  nestingLevel: number;
-  conditionalLevel: number | null;
-  recursionDepth: number;
-}
-
 /** Options for `parse`: extra node constructors keyed by node type. */
 export interface ParseOptions {
   nodes?: Record<string, NodeConstructor>;
+  /**
+   * Read the worksheet syntax: `:=` and `≡`, range variables `a..b`, programs with loops, the
+   * operators `∈` and `∠`, prime notation and symbolic evaluation with `→`. Default false. The
+   * mathjs grammar of the compat package has no such syntax and ignores the option.
+   */
+  worksheet?: boolean;
 }
 
 // Operator lookup tables, hoisted so they are built once (not per parse call).
@@ -335,6 +326,7 @@ export const createParse = /* #__PURE__ */ factory(
      * @param expr - Expression to be parsed
      * @param options - Optional. Available options:
      *                                                   - `nodes` a set of custom nodes
+     *                                                   - `worksheet` read the worksheet syntax
      * @returns node
      * @throws {Error}
      */
@@ -352,21 +344,17 @@ export const createParse = /* #__PURE__ */ factory(
         if (expression.length > MAX_EXPRESSION_LENGTH) {
           throw new ParseError(`expression exceeds ${MAX_EXPRESSION_LENGTH} characters`);
         }
-        const extraNodes = options.nodes !== undefined ? options.nodes : {};
-
-        return parseStart(expression, extraNodes);
+        return parseStart(expression, options);
       },
       'Array | Matrix, Object': parseMultiple,
     });
 
     function parseMultiple(expressions: unknown, options: ParseOptions = {}) {
-      const extraNodes = options.nodes !== undefined ? options.nodes : {};
-
       // parse an array or matrix with expressions
       return deepMap(expressions, function (elem: unknown): MathNode {
         if (typeof elem !== 'string') throw new TypeError('String expected');
 
-        return parseStart(elem, extraNodes);
+        return parseStart(elem, options);
       });
     }
 
@@ -460,6 +448,11 @@ export const createParse = /* #__PURE__ */ factory(
         nestingLevel: 0, // level of nesting inside parameters, used to ignore newline characters
         conditionalLevel: null, // when a conditional is being parsed, the level of the conditional is stored here
         recursionDepth: 0, // re-entries of parseAssignment and parseUnary, capped by MAX_PARSE_RECURSION
+        worksheet: false, // the worksheet syntax is on
+        outerNesting: 0, // bracket levels outside the current program block
+        loopDepth: 0, // loops around the current statement
+        programDepth: 0, // programs around the current statement
+        operand: null, // an operand that a statement rule has read already
       };
     }
 
@@ -510,6 +503,21 @@ export const createParse = /* #__PURE__ */ factory(
      */
     function nextCharacter(state: ParserState): string {
       return state.expression.charAt(state.index + 1);
+    }
+
+    /** True at the `..` of a worksheet range, whose first dot is no decimal mark: `1..5`. */
+    function isRangeSign(state: ParserState): boolean {
+      return state.worksheet && currentString(state, 2) === '..';
+    }
+
+    /** True for a word that may be a property name or an object key. */
+    function isPropertyWord(state: ParserState): boolean {
+      return (
+        state.tokenType === TOKENTYPE.SYMBOL ||
+        (state.tokenType === TOKENTYPE.DELIMITER &&
+          (state.token in NAMED_DELIMITERS ||
+            (state.worksheet && isWorksheetKeyword(state.token) && state.token !== 'on error')))
+      );
     }
 
     /**
@@ -575,6 +583,8 @@ export const createParse = /* #__PURE__ */ factory(
         next(state);
         return;
       }
+
+      if (state.worksheet && readWorksheetSign(state)) return;
 
       const c1 = currentCharacter(state);
       const c2 = currentString(state, 2);
@@ -679,7 +689,10 @@ export const createParse = /* #__PURE__ */ factory(
             state.token += currentCharacter(state);
             next(state);
           }
-          if (parse.isDecimalMark(currentCharacter(state), nextCharacter(state))) {
+          if (
+            parse.isDecimalMark(currentCharacter(state), nextCharacter(state)) &&
+            !isRangeSign(state)
+          ) {
             state.token += currentCharacter(state);
             next(state);
           }
@@ -716,7 +729,10 @@ export const createParse = /* #__PURE__ */ factory(
               next(state);
             }
 
-            if (parse.isDecimalMark(currentCharacter(state), nextCharacter(state))) {
+            if (
+              parse.isDecimalMark(currentCharacter(state), nextCharacter(state)) &&
+              !isRangeSign(state)
+            ) {
               throw createSyntaxError(
                 state,
                 'Digit expected, got "' + currentCharacter(state) + '"'
@@ -753,6 +769,7 @@ export const createParse = /* #__PURE__ */ factory(
           state.tokenType = TOKENTYPE.DELIMITER;
         } else {
           state.tokenType = TOKENTYPE.SYMBOL;
+          if (state.worksheet) readWorksheetKeyword(state);
         }
 
         return;
@@ -781,7 +798,7 @@ export const createParse = /* #__PURE__ */ factory(
      * New line characters will be ignored until closeParams(state) is called
      */
     function openParams(state: ParserState): void {
-      if (state.nestingLevel >= MAX_PARSE_NESTING) {
+      if (state.outerNesting + state.nestingLevel >= MAX_PARSE_NESTING) {
         throw createSyntaxError(state, 'expression exceeds nesting limit');
       }
       state.nestingLevel++;
@@ -902,9 +919,11 @@ export const createParse = /* #__PURE__ */ factory(
      * @returns node
      * @private
      */
-    function parseStart(expression: string, extraNodes: Record<string, NodeConstructor>): MathNode {
+    function parseStart(expression: string, options: ParseOptions): MathNode {
       const state = initialState();
-      Object.assign(state, { expression, extraNodes });
+      state.expression = expression;
+      state.extraNodes = options.nodes ?? {};
+      state.worksheet = !compatSyntax && options.worksheet === true;
       getToken(state);
 
       const node = parseBlock(state);
@@ -990,7 +1009,7 @@ export const createParse = /* #__PURE__ */ factory(
     function parseAssignment(state: ParserState): MathNode {
       enterRecursion(state);
       try {
-        return parseAssignmentRule(state);
+        return state.worksheet ? worksheetRules().statement(state) : parseAssignmentRule(state);
       } finally {
         state.recursionDepth--;
       }
@@ -1189,14 +1208,14 @@ export const createParse = /* #__PURE__ */ factory(
      * @returns node
      */
     function parseRelational(state: ParserState): MathNode {
-      const params: MathNode[] = [parseShift(state)];
+      const params: MathNode[] = [parseMembership(state)];
       const conditionals: Array<{ name: string; fn: string }> = [];
 
       while (hasOwnProperty(RELATIONAL_OPERATORS, state.token)) {
         const cond = { name: state.token, fn: RELATIONAL_OPERATORS[state.token] };
         conditionals.push(cond);
         getTokenSkipNewline(state);
-        params.push(parseShift(state));
+        params.push(parseMembership(state));
       }
 
       if (params.length === 1) {
@@ -1209,6 +1228,14 @@ export const createParse = /* #__PURE__ */ factory(
           params
         );
       }
+    }
+
+    /** The worksheet operator `x ∈ S`. Its token is a syntax error in the other grammars. */
+    function parseMembership(state: ParserState): MathNode {
+      const node = parseShift(state);
+      if (!state.worksheet || state.token !== '∈') return node;
+      getTokenSkipNewline(state);
+      return worksheetRules().call('elementOf', [node, parseShift(state)]);
     }
 
     /**
@@ -1287,12 +1314,13 @@ export const createParse = /* #__PURE__ */ factory(
             'The true-expression of a conditional operator may not be empty'
           );
         } else {
-          // implicit start of range = 1 (one-based)
-          node = new ConstantNode(1);
+          // implicit start of range = 1 (one-based), or the index origin of a worksheet
+          node = state.worksheet ? new SymbolNode('ORIGIN') : new ConstantNode(1);
         }
       } else {
         // explicit start
         node = parseAddSubtract(state);
+        if (state.token === '..') return worksheetRules().range(state, node);
       }
 
       if (state.token === ':' && state.conditionalLevel !== state.nestingLevel) {
@@ -1371,7 +1399,7 @@ export const createParse = /* #__PURE__ */ factory(
       let name: string;
       let fn: string;
 
-      node = parseImplicitMultiplication(state);
+      node = parsePolar(state);
 
       while (true) {
         if (hasOwnProperty(MULTIPLY_DIVIDE_OPERATORS, state.token)) {
@@ -1379,7 +1407,7 @@ export const createParse = /* #__PURE__ */ factory(
           name = state.token;
           fn = MULTIPLY_DIVIDE_OPERATORS[name];
           getTokenSkipNewline(state);
-          last = parseImplicitMultiplication(state);
+          last = parsePolar(state);
           node = new OperatorNode(name, fn, [node, last]);
         } else {
           break;
@@ -1387,6 +1415,14 @@ export const createParse = /* #__PURE__ */ factory(
       }
 
       return node;
+    }
+
+    /** The worksheet operator `r∠φ`, above `*` and `/` and below an implicit product (`30 deg`). */
+    function parsePolar(state: ParserState): MathNode {
+      const node = parseImplicitMultiplication(state);
+      if (!state.worksheet || state.token !== '∠') return node;
+      getTokenSkipNewline(state);
+      return worksheetRules().call('complexFromPolar', [node, parseImplicitMultiplication(state)]);
     }
 
     /**
@@ -1505,7 +1541,11 @@ export const createParse = /* #__PURE__ */ factory(
         // If it fails, then the only possibility is that this is a unary percentage.
         // If it succeeds, then we presume that this must be binary modulo, since the
         // only things that parseUnary can handle are _higher_ precedence than unary %.
+        // In a worksheet `50% + 1` is a percentage: `%` is no modulo of a signed number there.
         try {
+          if (state.worksheet && isAt(state, '+', '-')) {
+            throw createSyntaxError(state, 'Value expected');
+          }
           parseUnary(state);
           // Not sure if we could somehow use the result of that parseUnary? Without
           // further analysis/testing, safer just to discard and let the parse proceed
@@ -1637,7 +1677,10 @@ export const createParse = /* #__PURE__ */ factory(
       let fn: string;
       let params: MathNode[];
 
-      node = parseCustomNodes(state);
+      node = (state.worksheet && worksheetRules().primary(state)) || parseCustomNodes(state);
+      if (state.worksheet && state.token === "'" && isSymbolNode(node)) {
+        node = worksheetRules().prime(state, node.name) ?? node;
+      }
 
       while (hasOwnProperty(POSTFIX_OPERATORS, state.token)) {
         name = state.token;
@@ -1851,10 +1894,7 @@ export const createParse = /* #__PURE__ */ factory(
           // consume the `.` (if it was ?., already consumed):
           if (!optional) getToken(state);
 
-          const isPropertyName =
-            state.tokenType === TOKENTYPE.SYMBOL ||
-            (state.tokenType === TOKENTYPE.DELIMITER && state.token in NAMED_DELIMITERS);
-          if (!isPropertyName) {
+          if (!isPropertyWord(state)) {
             let message = 'Property name expected after ';
             message += optional ? 'optional chain' : 'dot';
             throw createSyntaxError(state, message);
@@ -2064,10 +2104,7 @@ export const createParse = /* #__PURE__ */ factory(
             // parse key
             if ((state.token as string) === '"' || (state.token as string) === "'") {
               key = parseStringToken(state, state.token as '"' | "'");
-            } else if (
-              state.tokenType === TOKENTYPE.SYMBOL ||
-              (state.tokenType === TOKENTYPE.DELIMITER && state.token in NAMED_DELIMITERS)
-            ) {
+            } else if (isPropertyWord(state)) {
               key = state.token;
               getToken(state);
             } else {
@@ -2217,6 +2254,31 @@ export const createParse = /* #__PURE__ */ factory(
       } else {
         throw createSyntaxError(state, 'Value expected');
       }
+    }
+
+    let grammar: WorksheetGrammar | undefined;
+
+    /** The worksheet rules over the rules and node classes of this parser, built on first use. */
+    function worksheetRules(): WorksheetGrammar {
+      grammar ??= createWorksheetGrammar({
+        getToken,
+        getTokenSkipNewline,
+        openParams,
+        closeParams,
+        parseExpression: parseConditional,
+        parseStatement: parseAssignment,
+        parseSum: parseAddSubtract,
+        parseAccessors: (state, node) => parseAccessors(state, node),
+        syntaxError: createSyntaxError,
+        AssignmentNode,
+        ConditionalNode,
+        FunctionAssignmentNode,
+        FunctionNode,
+        ParenthesisNode,
+        SymbolNode,
+        WorksheetNode: worksheetNodeFor(Object.getPrototypeOf(ConstantNode) as new () => MathNode),
+      });
+      return grammar;
     }
 
     /**

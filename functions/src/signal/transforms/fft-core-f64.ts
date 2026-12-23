@@ -355,7 +355,7 @@ function bluesteinPlan(n: i32, inverse: boolean): BluesteinPlan {
  */
 export function fftExactFloat64(
   realIn: Float64Array,
-  imagIn: Float64Array | undefined,
+  imagIn?: Float64Array,
   inverse: boolean = false
 ): { real: Float64Array; imag: Float64Array } {
   const n: i32 = realIn.length;

@@ -305,12 +305,13 @@ describe('logIntegral', () => {
     expectClose(logIntegral(2) as number, 1.0451, 0.01);
   });
 
-  it('should return NaN for x <= 0', () => {
-    expect(logIntegral(0)).toBeNaN();
+  it('should return NaN for x < 0 and 0 for x = 0 (mpmath 1.3 li(0) = 0)', () => {
+    expect(logIntegral(-1)).toBeNaN();
+    expect(logIntegral(0)).toBe(0);
   });
 
-  it('should return NaN for x = 1', () => {
-    expect(logIntegral(1)).toBeNaN();
+  it('should return -Infinity for x = 1 (mpmath 1.3 li(1) = -inf)', () => {
+    expect(logIntegral(1)).toBe(-Infinity);
   });
 });
 

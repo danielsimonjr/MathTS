@@ -21,6 +21,7 @@ import type { Scope } from '../compiler/compile.js';
 import { EXPRESSION_SCOPE_OMIT } from '../sandbox/scope-denylist.js';
 import { compileInlineExpression } from '../transform/callbacks/compileInlineExpression.js';
 import type { MathNode } from '../node/Node.js';
+import { COMPARISONS, mapList, mapPair, listRange } from '../worksheet/array-functions.js';
 
 export { EXPRESSION_SCOPE_OMIT };
 
@@ -86,6 +87,26 @@ function nthRoot(a: number, n: number = 2): number {
 /** A value of the default scope: a real number or a Complex. */
 type Operand = number | Complex;
 
+/** What a value is, for an error message. */
+function kindOf(x: unknown): string {
+  if (x === null || x === undefined) return String(x);
+  if (Array.isArray(x)) return 'Array';
+  return typeof x === 'object' ? (x.constructor?.name ?? 'Object') : typeof x;
+}
+
+/**
+ * Check one operand that is not a list. A value that has no number (a word, a missing argument, an
+ * object) throws here, because JavaScript would turn it into NaN without a word.
+ */
+function operand(name: string, x: unknown): Operand {
+  if (typeof x === 'number' || isComplex(x)) return x;
+  const value = typeof x === 'string' && x.trim() === '' ? NaN : Number(x ?? undefined);
+  if (Number.isNaN(value)) {
+    throw new TypeError(`Unexpected type of argument in function ${name} (got ${kindOf(x)})`);
+  }
+  return x as Operand;
+}
+
 /** Lifts a real operand to Complex, so a Complex operation can take it on either side. */
 function complexOf(x: Operand): Complex {
   return isComplex(x) ? x : Complex.fromNumber(x);
@@ -105,84 +126,140 @@ function powReal(a: number, b: number): Operand {
   return complexOf(a).pow(b);
 }
 
+/** What a binary operator does with lists. `scalar` and `left` name the operands that may be one. */
+type ListRule = 'elementwise' | 'scalar' | 'left' | 'none';
+
+/** The operator that works element by element where the plain one is a matrix operation. */
+const ELEMENTWISE_SIGN: Readonly<Record<string, string>> = {
+  multiply: '.*',
+  divide: './',
+  pow: '.^',
+};
+
 /**
  * A binary operator. A Complex operand routes to Complex arithmetic; two real
  * operands keep the plain JS result, or a Complex when the real form says so (a negative
  * base with a non-integer exponent). Without the Complex branch a Complex coerces to its
  * magnitude through `valueOf`, so `1 + i` would return 2.
+ *
+ * A list works element by element where that is what the operator means for a matrix. The matrix
+ * products and powers need the functions package, so they throw instead of giving NaN.
  */
 function binary(
+  name: string,
+  lists: ListRule,
   real: (a: number, b: number) => Operand,
   complex: (a: Complex, b: Operand) => Complex
-): (a: Operand, b: Operand) => Operand {
-  return (a, b) => (isComplex(a) || isComplex(b) ? complex(complexOf(a), b) : real(a, b));
+): (a: unknown, b: unknown) => unknown {
+  const single = (x: unknown, y: unknown): Operand => {
+    const a = operand(name, x);
+    const b = operand(name, y);
+    return isComplex(a) || isComplex(b) ? complex(complexOf(a), b) : real(a, b);
+  };
+  return (a, b) => {
+    const [inA, inB] = [Array.isArray(a), Array.isArray(b)];
+    if (!inA && !inB) return single(a, b);
+    if (lists === 'none' || (lists !== 'elementwise' && inB && (inA || lists === 'left'))) {
+      throw new TypeError(
+        `${name}: the default scope has no matrix form; use ${ELEMENTWISE_SIGN[name]} for the ` +
+          'elementwise operation, or evaluate with @danielsimonjr/mathts-functions'
+      );
+    }
+    return mapPair(name, a, b, single);
+  };
 }
 
 /**
  * A function of one argument with a real form and a Complex form. A Complex argument takes the
  * Complex form. A real argument keeps the plain JS result, or a Complex when the real form says
- * so (a negative real outside the real domain, as in mathjs).
+ * so (a negative real outside the real domain, as in mathjs). A list maps element by element.
  */
 function unary(
+  name: string,
   real: (a: number) => Operand,
   complex: (a: Complex) => Operand
-): (a: Operand) => Operand {
-  return (a) => (isComplex(a) ? complex(a) : real(a));
+): (a: unknown) => unknown {
+  return (x) =>
+    mapList(x, (item) => {
+      const a = operand(name, item);
+      return isComplex(a) ? complex(a) : real(a);
+    });
 }
 
 /**
  * A real-only function (`mod`, `nthRoot`; mathjs also rejects a complex value for both).
  * A Complex argument throws. It is never coerced to a number, because `valueOf` returns the magnitude.
  */
-function realOnly(name: string, fn: (...args: number[]) => number): (...args: Operand[]) => number {
-  return (...args) => {
-    if (args.some((arg) => isComplex(arg))) {
+function realOnly(
+  name: string,
+  fn: (a: number, b?: number) => number
+): (a: unknown, b?: unknown) => unknown {
+  const single = (item: unknown): number => {
+    if (isComplex(item)) {
       throw new TypeError(`${name} does not take a complex value in the default scope`);
     }
-    return fn(...(args as number[]));
+    return operand(name, item) as number;
   };
+  return (a, b) =>
+    b === undefined
+      ? mapList(a, (x) => fn(single(x)))
+      : mapPair(name, a, b, (x, y) => fn(single(x), single(y)));
 }
+
+const complexTimes = (a: Complex, b: Operand): Complex => a.mul(complexOf(b));
+const complexOver = (a: Complex, b: Operand): Complex => a.div(complexOf(b));
+const complexPower = (a: Complex, b: Operand): Complex => a.pow(b);
 
 /** Minimal math scope for arithmetic expressions (no matrix/functions barrel). */
 export const defaultMathScope: Record<string, unknown> = {
   add: binary(
+    'add',
+    'elementwise',
     (a, b) => a + b,
     (a, b) => a.add(complexOf(b))
   ),
   subtract: binary(
+    'subtract',
+    'elementwise',
     (a, b) => a - b,
     (a, b) => a.sub(complexOf(b))
   ),
-  multiply: binary(
-    (a, b) => a * b,
-    (a, b) => a.mul(complexOf(b))
-  ),
-  divide: binary(
-    (a, b) => a / b,
-    (a, b) => a.div(complexOf(b))
-  ),
-  pow: binary(powReal, (a, b) => a.pow(b)),
-  mod: realOnly('mod', (a, b) => a % b),
+  multiply: binary('multiply', 'scalar', (a, b) => a * b, complexTimes),
+  dotMultiply: binary('dotMultiply', 'elementwise', (a, b) => a * b, complexTimes),
+  divide: binary('divide', 'left', (a, b) => a / b, complexOver),
+  dotDivide: binary('dotDivide', 'elementwise', (a, b) => a / b, complexOver),
+  pow: binary('pow', 'none', powReal, complexPower),
+  dotPow: binary('dotPow', 'elementwise', powReal, complexPower),
+  mod: realOnly('mod', (a, b = NaN) => a % b),
   unaryMinus: unary(
+    'unaryMinus',
     (a) => -a,
     (a) => a.neg()
   ),
-  unaryPlus: (a: Operand): Operand => (isComplex(a) ? a : +a),
-  sin: unary(Math.sin, (z) => z.sin()),
-  cos: unary(Math.cos, (z) => z.cos()),
-  tan: unary(Math.tan, (z) => z.tan()),
+  unaryPlus: unary(
+    'unaryPlus',
+    (a) => +a,
+    (a) => a
+  ),
+  sin: unary('sin', Math.sin, (z) => z.sin()),
+  cos: unary('cos', Math.cos, (z) => z.cos()),
+  tan: unary('tan', Math.tan, (z) => z.tan()),
   sqrt: unary(
+    'sqrt',
     (a) => (a < 0 ? complexOf(a).sqrt() : Math.sqrt(a)),
     (z) => z.sqrt()
   ),
-  cbrt: unary(Math.cbrt, (z) => z.cbrt()),
+  cbrt: unary('cbrt', Math.cbrt, (z) => z.cbrt()),
   nthRoot: realOnly('nthRoot', nthRoot),
-  abs: unary(Math.abs, (z) => z.abs()),
-  exp: unary(Math.exp, (z) => z.exp()),
+  abs: unary('abs', Math.abs, (z) => z.abs()),
+  exp: unary('exp', Math.exp, (z) => z.exp()),
   log: unary(
+    'log',
     (a) => (a < 0 ? complexOf(a).log() : Math.log(a)),
     (z) => z.log()
   ),
+  range: listRange,
+  ...COMPARISONS,
   pi: Math.PI,
   π: Math.PI,
   e: Math.E,

@@ -182,7 +182,13 @@ def main():
     basis_t = np.array([0.0, 1.0, 2.0, 3.0, 4.0])
     basis_el = si.BSpline.basis_element(basis_t)
     basis_q = np.array([0.0, 0.5, 1.5, 2.0, 2.5, 3.5, 4.0])
+    # Smoothing: FITPACK stops when the residual equals s within the relative tolerance 0.001.
+    noisy = by + 0.05 * np.where(np.arange(len(by)) % 2 == 0, 1, -1)
+    (smooth_t, smooth_c, _), smooth_fp, _, _ = si.splrep(bx, noisy, k=3, s=0.05, full_output=1)
     out["bspline"] = {
+        "smooth_t": enc(smooth_t),
+        "smooth_c": enc(smooth_c[: len(smooth_t) - 4]),
+        "smooth_fp": enc(smooth_fp),
         "x": enc(bx),
         "y": enc(by),
         "xq": enc(bq),
@@ -216,6 +222,8 @@ def main():
         lam = (1.0 - p_val) / p_val
         sm = si.make_smoothing_spline(sx, sy, lam=lam)
         csaps_cases[str(p_val)] = enc(sm(sq))
+    # Natural interpolating spline of (t - 1)^2: the limit of MATLAB spaps for tol -> 0
+    out["naturalSquare"] = enc(si.CubicSpline(np.arange(6.0), (np.arange(6.0) - 1) ** 2, bc_type="natural")(2.5))
     out["csaps"] = {"x": enc(sx), "y": enc(sy), "xq": enc(sq), "cases": csaps_cases}
 
     # 8. RegularGridInterpolator (2-D and 3-D) & RectBivariateSpline & bisplrep/bisplev
@@ -232,7 +240,13 @@ def main():
     rbs = si.RectBivariateSpline(gx, gy, ZZ, kx=3, ky=3, s=0)
     rbs_qx = np.array([0.5, 1.7, 2.8])
     rbs_qy = np.array([0.25, 1.1, 2.2])
+    # surfit chooses other knots than the grid interpolant, so the values between the grid
+    # points differ from RectBivariateSpline (by up to 8.6e-4 here).
+    bis = si.bisplrep(XX, YY, ZZ, kx=3, ky=3, s=0)
     out["bivariate"] = {
+        "bisplrep_tx": enc(bis[0]),
+        "bisplrep_ty": enc(bis[1]),
+        "bisplrep_grid": enc(si.bisplev(rbs_qx, rbs_qy, bis)),
         "gx": enc(gx),
         "gy": enc(gy),
         "Z": enc(ZZ),

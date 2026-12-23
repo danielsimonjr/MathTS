@@ -340,6 +340,7 @@ export {
   nnlf,
   characteristicFunction,
   momentGeneratingFunction,
+  cumulantGeneratingFunction,
   centralMomentGeneratingFunction,
   factorialMomentGeneratingFunction,
   cumulant,
@@ -391,6 +392,7 @@ export type {
   MomentConvertOptions,
   DistributionName,
   FitDistributionResult,
+  FitDistributionOptions,
   RvContinuousSpec,
   RvDiscreteSpec,
   HistogramInput,
@@ -811,6 +813,7 @@ export type {
   RankDataMethod,
   // Quantile / percentile / quartile / MAD / trimmean types
   WolframQuantileParams,
+  HyndmanFanType,
   QuantileOptions,
   PrctileOptions,
   QuartilesOptions,
@@ -2015,6 +2018,7 @@ export type {
   EventSeriesData,
   TemporalData,
   SeriesInput,
+  SeriesRecord,
   RowTable,
   ColumnarTable,
   TabularData,
@@ -2259,6 +2263,44 @@ export type {
   TuneSamplerOptions,
   DrawSamplesOptions,
   ChainDiagnostics,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+
+// Random processes and time series, part 2 (#1692)
+export {
+  TimeSeriesQ,
+  TimeSeriesMap,
+  TimeSeriesMapThread,
+  TimeSeriesThread,
+  TimeSeriesShift,
+  TimeSeriesRescale,
+  TimeSeriesWindow,
+  TransformMissing,
+  TransformAnomalies,
+  ToInvertibleTimeSeries,
+  WeakStationarity,
+  WhiteNoiseProcess,
+  VarianceGammaPointProcess,
+  type TimedSeriesData,
+  type TimeBound,
+  type WindowDaySpec,
+  type TimeSeriesWindowOptions,
+  type TimeSeriesThreadOptions,
+  type TransformMissingMethod,
+  type TransformSeedOptions,
+  type AnomalyTransform,
+  type AnomalyTest,
+  type AnomalyDetector,
+  type WhiteNoiseProcessSpec,
+  type VarianceGammaPointProcessSpec,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+
+// Mathcad hypergeometric functions in the order (m, a, b, n) (#1712)
+export {
+  dhypergeom,
+  phypergeom,
+  qhypergeom,
+  rhypergeom,
+  type HypergeometricSampleOptions,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';
 
 export { rescale } from '@danielsimonjr/mathts-arithmetic';
@@ -2663,3 +2705,49 @@ export type {
   VonMisesFisherDistribution,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';
 // --- end #1680, #1681 ---
+// --- #1687: distribution fitting and likelihoods ---
+export {
+  betafit,
+  betalike,
+  binofit,
+  bootci,
+  copulafit,
+  evfit,
+  evlike,
+  explike,
+  exponentialFit,
+  gamfit,
+  gamlike,
+  gevfit,
+  gevlike,
+  gpfit,
+  gplike,
+  lognfit,
+  lognlike,
+  nbinfit,
+  normfit,
+  normlike,
+  paramci,
+  poissfit,
+  raylfit,
+  unifit,
+  wblfit,
+  wbllike,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+export type {
+  ArchimedeanCopulaFit,
+  BootciOptions,
+  BootciResult,
+  BootciType,
+  CompleteFitOptions,
+  CopulafitOptions,
+  FitEstimate,
+  FitEstimateOptions,
+  GaussianCopulaFit,
+  LikelihoodOptions,
+  LikelihoodValue,
+  ParamciType,
+  ScalarFitEstimate,
+  StudentCopulaFit,
+} from '@danielsimonjr/mathts-statistics/internal/analysis';
+// --- end #1687 ---

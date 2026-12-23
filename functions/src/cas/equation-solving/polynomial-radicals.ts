@@ -58,6 +58,14 @@ export interface PolynomialRoots {
 /** How a cubic with three irrational real roots is written. */
 export type CubicForm = 'trigonometric' | 'complex';
 
+/** Which irreducible factors keep a root object instead of a radical form. */
+export interface RadicalDegrees {
+  /** Write the roots of cubics in radicals, default true. */
+  readonly cubics?: boolean;
+  /** Write the roots of quartics in radicals, default true. */
+  readonly quartics?: boolean;
+}
+
 const tidy = (e: Sx): Sx => (sxFreeSymbols(e).size === 0 ? sxExpand(e) : sxSimplify(e));
 
 /** `e^(2*pi*i*k/n)` with exact cosine and sine where they have radicals. */
@@ -224,7 +232,11 @@ function cyclotomicIndex(poly: readonly bigint[]): number | null {
 }
 
 /** The roots of one irreducible integer polynomial, or null when no radical form is known here. */
-function irreducibleRoots(poly: readonly bigint[], form: CubicForm): Sx[] | null {
+function irreducibleRoots(
+  poly: readonly bigint[],
+  form: CubicForm,
+  use: RadicalDegrees
+): Sx[] | null {
   const d = poly.length - 1;
   const c = poly.map((v) => sxNum(v));
   if (d === 1) return [sxDiv(sxNeg(c[0]), c[1])];
@@ -242,13 +254,14 @@ function irreducibleRoots(poly: readonly bigint[], form: CubicForm): Sx[] | null
   if (step > 1) {
     const inner = polynomialRadicals(
       c.filter((_, k) => k % step === 0),
-      form
+      form,
+      use
     );
     if (inner.unresolved.length > 0) return null;
     return inner.roots.flatMap((x) => nthRootsOf(x.value, step));
   }
-  if (d === 3) return cubicRadicals(c, form);
-  if (d === 4) return quarticRadicals(c, form);
+  if (d === 3) return use.cubics === false ? null : cubicRadicals(c, form);
+  if (d === 4) return use.quartics === false ? null : quarticRadicals(c, form);
   // (x - s)^d = a is a binomial after the shift that removes the second coefficient.
   const s: BigRat = { num: -poly[d - 1], den: BigInt(d) * poly[d] };
   const shift = sxRat(reduce(s));
@@ -286,7 +299,8 @@ export function shiftPolynomial(c: readonly Sx[], s: Sx): Sx[] {
  */
 export function polynomialRadicals(
   coefficients: readonly Sx[],
-  form: CubicForm = 'trigonometric'
+  form: CubicForm = 'trigonometric',
+  use: RadicalDegrees = {}
 ): PolynomialRoots {
   let c = [...coefficients];
   while (c.length > 0 && sxIsZero(c[c.length - 1])) c.pop();
@@ -300,7 +314,7 @@ export function polynomialRadicals(
     const unresolved: UnresolvedFactor[] = [];
     for (const { poly, mult } of factorIntegers(toPrimitiveIntegers(rational).ints)) {
       if (poly.length < 2) continue;
-      const found = irreducibleRoots(poly, form);
+      const found = irreducibleRoots(poly, form, use);
       if (found === null) unresolved.push({ poly, mult });
       else for (const value of found) roots.push({ value, mult });
     }

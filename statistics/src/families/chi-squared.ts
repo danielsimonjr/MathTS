@@ -107,6 +107,7 @@ export function chiSquaredDist(k: number): Distribution {
       if (Number.isNaN(t)) return NaN;
       return t < 0.5 ? Math.pow(1 - 2 * t, -halfK) : Infinity;
     },
+    cgf: (t: f64) => (t < 0.5 ? -halfK * Math.log1p(-2 * t) : Number.isNaN(t) ? NaN : Infinity),
     cumulant: (n: number) => {
       if (!Number.isInteger(n) || n < 1) {
         throw new RangeError(`cumulant: order must be a positive integer (got ${n})`);

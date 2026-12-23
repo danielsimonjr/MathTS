@@ -1,0 +1,158 @@
+{
+  "sympy": "1.14.0",
+  "fields": [
+    {
+      "p": 2,
+      "modulus": [1, 1, 0, 1],
+      "a": [0, 1, 1],
+      "b": [1, 1],
+      "order": 8,
+      "sum": [1, 0, 1],
+      "difference": [1, 0, 1],
+      "product": [1, 0, 0],
+      "quotient": [0, 1, 0],
+      "power": [1, 1, 0],
+      "frobenius": [0, 1, 0],
+      "norm": 1,
+      "trace": 0,
+      "primitive": [true, true],
+      "index": 6
+    },
+    {
+      "p": 3,
+      "modulus": [1, 0, 1],
+      "a": [1, 1],
+      "b": [1, 2],
+      "order": 9,
+      "sum": [2, 0],
+      "difference": [0, 2],
+      "product": [2, 0],
+      "quotient": [0, 1],
+      "power": [2, 2],
+      "frobenius": [1, 2],
+      "norm": 2,
+      "trace": 2,
+      "primitive": [true, true],
+      "index": 4
+    },
+    {
+      "p": 5,
+      "modulus": [2, 0, 1],
+      "a": [3, 4],
+      "b": [0, 1],
+      "order": 25,
+      "sum": [3, 0],
+      "difference": [3, 3],
+      "product": [2, 3],
+      "quotient": [4, 1],
+      "power": [3, 4],
+      "frobenius": [3, 1],
+      "norm": 1,
+      "trace": 1,
+      "primitive": [false, false],
+      "index": 23
+    },
+    {
+      "p": 7,
+      "modulus": [2, 0, 0, 1],
+      "a": [5, 0, 3],
+      "b": [6, 2],
+      "order": 343,
+      "sum": [4, 2, 3],
+      "difference": [6, 5, 3],
+      "product": [4, 3, 4],
+      "quotient": [0, 0, 4],
+      "power": [1, 6, 3],
+      "frobenius": [5, 0, 6],
+      "norm": 2,
+      "trace": 1,
+      "primitive": [false, false],
+      "index": 152
+    },
+    {
+      "p": 2,
+      "modulus": [1, 1, 0, 1, 1, 0, 0, 0, 1],
+      "a": [1, 1, 0, 0, 1, 0, 1],
+      "b": [1, 0, 0, 1, 1, 1],
+      "order": 256,
+      "sum": [0, 1, 0, 1, 0, 1, 1, 0],
+      "difference": [0, 1, 0, 1, 0, 1, 1, 0],
+      "product": [0, 0, 1, 0, 1, 1, 0, 0],
+      "quotient": [1, 0, 1, 1, 0, 0, 1, 1],
+      "power": [1, 1, 0, 1, 0, 1, 0, 0],
+      "frobenius": [1, 0, 1, 0, 1, 1, 0, 1],
+      "norm": 1,
+      "trace": 0,
+      "primitive": [false, false],
+      "index": 83
+    }
+  ],
+  "polynomials": [
+    {
+      "p": 2,
+      "poly": [1, 1, 0, 0, 1],
+      "irreducible": true,
+      "primitive": true
+    },
+    {
+      "p": 2,
+      "poly": [1, 1, 1, 1, 1],
+      "irreducible": true,
+      "primitive": false
+    },
+    {
+      "p": 2,
+      "poly": [1, 0, 1],
+      "irreducible": false,
+      "primitive": false
+    },
+    {
+      "p": 3,
+      "poly": [1, 0, 1],
+      "irreducible": true,
+      "primitive": false
+    },
+    {
+      "p": 3,
+      "poly": [2, 1, 1],
+      "irreducible": true,
+      "primitive": true
+    },
+    {
+      "p": 5,
+      "poly": [2, 0, 1],
+      "irreducible": true,
+      "primitive": false
+    },
+    {
+      "p": 5,
+      "poly": [2, 1, 1],
+      "irreducible": true,
+      "primitive": true
+    },
+    {
+      "p": 7,
+      "poly": [2, 0, 0, 1],
+      "irreducible": true,
+      "primitive": false
+    },
+    {
+      "p": 2,
+      "poly": [1, 1, 0, 1, 1, 0, 0, 0, 1],
+      "irreducible": true,
+      "primitive": false
+    },
+    {
+      "p": 2,
+      "poly": [1, 0, 1, 1, 1, 0, 0, 0, 1],
+      "irreducible": true,
+      "primitive": true
+    },
+    {
+      "p": 7,
+      "poly": [3, 2],
+      "irreducible": true,
+      "primitive": false
+    }
+  ]
+}

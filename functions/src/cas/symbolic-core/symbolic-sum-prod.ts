@@ -1,3 +1,4 @@
+import { definiteProduct, definiteSum } from '../symbolic-sums/symbolic-sums.js';
 import { NoClosedFormError } from './no-closed-form.js';
 import { readPolynomial, summation, symbolicProduct } from './solver.js';
 import { containsSymbol, parseTree } from './syntax-tree.js';
@@ -119,6 +120,8 @@ function matchGeometric(
  *   `1/k^p -> zeta(p)`), exponential series (`1/factorial(k) -> exp(1)`, `x^k/factorial(k) -> exp(x)`),
  *   alternating harmonic series (`(-1)^(k+1)/k -> log(2)`), and telescoping `1/(k*(k+1))`.
  *
+ * Any other summand with a symbolic or infinite bound goes to `symsum`.
+ *
  * @param expr - Summand expression string
  * @param variable - Summation index variable
  * @param lower - Lower bound (finite integer or numeric string)
@@ -231,7 +234,7 @@ export function symbolicSum(
       return a === 1 ? '1' : `1/${a}`;
     }
 
-    throw new NoClosedFormError(`symbolicSum: no closed form found for infinite sum of "${expr}"`);
+    return definiteSum('symbolicSum', trimmed, variable, a, Infinity);
   }
 
   // Symbolic upper bound (hi.kind === 'sym')
@@ -288,7 +291,7 @@ export function symbolicSum(
     return a === 1 ? `${n} / (${n} + 1)` : `1/${a} - 1/(${n} + 1)`;
   }
 
-  throw new NoClosedFormError(`symbolicSum: no closed form found for "${expr}"`);
+  return definiteSum('symbolicSum', trimmed, variable, a, n);
 }
 
 /**
@@ -301,6 +304,8 @@ export function symbolicSum(
  *   `k + m -> factorial(n + m) / factorial(m)`), and telescoping products
  *   (`(k + 1)/k -> n + 1`, `k/(k + 1) -> 1/(n + 1)`, `1 - 1/k^2 -> (n + 1)/(2*n)`).
  * - Infinite products (`1 - 1/k^2` from 2 -> `'1/2'`, Wallis product `(4*k^2)/(4*k^2 - 1)` -> `'pi / 2'`).
+ *
+ * Any other factor with a symbolic or infinite bound goes to `symprod`.
  *
  * @param expr - Factor expression string
  * @param variable - Product index variable
@@ -345,9 +350,7 @@ export function symbolicProd(
     ) {
       return 'pi / 2';
     }
-    throw new NoClosedFormError(
-      `symbolicProd: no closed form found for infinite product of "${expr}"`
-    );
+    return definiteProduct('symbolicProd', trimmed, variable, a, Infinity);
   }
 
   // Symbolic upper bound
@@ -410,5 +413,5 @@ export function symbolicProd(
     return `(${n} + 1) / (2 * ${n})`;
   }
 
-  throw new NoClosedFormError(`symbolicProd: no closed form found for "${expr}"`);
+  return definiteProduct('symbolicProd', trimmed, variable, a, n);
 }

@@ -119,6 +119,7 @@ export function normalDist(mu: f64 = 0, sigma: f64 = 1): Distribution {
       return new Complex(env * Math.cos(mu * t), env * Math.sin(mu * t));
     },
     mgf: (t: f64) => (Number.isNaN(t) ? NaN : Math.exp(mu * t + 0.5 * variance * t * t)),
+    cgf: (t: f64) => mu * t + 0.5 * variance * t * t,
     cmgf: (t: f64) => (Number.isNaN(t) ? NaN : Math.exp(0.5 * variance * t * t)),
     cumulant: (n: number) => {
       if (!Number.isInteger(n) || n < 1) {

@@ -23,7 +23,10 @@
  * @packageDocumentation
  */
 
+import { Complex } from '@danielsimonjr/mathts-core';
+import { lgammaScalar } from '@danielsimonjr/mathts-core/special';
 import { digamma } from '../../typed/special.js';
+import { complexPolygamma } from './complex-polygamma.js';
 import { assertLoopOrder, MAX_GEGENBAUER_ORDER, MAX_JACOBI_ORDER } from '../../shared/limits.js';
 import { gegenbauerCSymbolic, jacobiPSymbolic } from '../../shared/orthopoly-symbolic.js';
 
@@ -33,8 +36,24 @@ const MAX_POLYGAMMA_SHIFT = 2_000_000_000;
 /** Argument threshold above which the Bernoulli asymptotic series is accurate. */
 const SHIFT_THRESHOLD = 12;
 
-/** Bernoulli numbers B_2, B_4, B_6, B_8 (even-index only; odd ones vanish). */
-const BERNOULLI_EVEN = [1 / 6, -1 / 30, 1 / 42, -1 / 30];
+/** Bernoulli numbers B_2, B_4, ..., B_24 (even-index only; odd ones vanish). */
+const BERNOULLI_EVEN = [
+  1 / 6,
+  -1 / 30,
+  1 / 42,
+  -1 / 30,
+  5 / 66,
+  -691 / 2730,
+  7 / 6,
+  -3617 / 510,
+  43867 / 798,
+  -174611 / 330,
+  854513 / 138,
+  -236364091 / 2730,
+];
+
+/** Up to this order `n!/x^(n+1)` is a product; above it, the exponential of a logarithm. */
+const MAX_PRODUCT_TERMS = 2000;
 
 /** Factorial of a small nonnegative integer (exact for n <= ~20, double-precision beyond). */
 function factorial(n: number): number {
@@ -45,6 +64,35 @@ function factorial(n: number): number {
   return result;
 }
 
+/** `weight * m! / x^(m + 1)` without an overflow or underflow of its parts. */
+function factorialOverPower(m: number, x: number, weight = 1): number {
+  const numerator = factorial(m);
+  const denominator = Math.pow(x, m + 1);
+  if (numerator !== Infinity && Number.isFinite(denominator) && Math.abs(denominator) > 1e-290) {
+    const quotient = numerator / denominator;
+    if (Number.isFinite(quotient)) return weight * quotient;
+  }
+  if (m > MAX_PRODUCT_TERMS) {
+    const size = lgammaScalar(m + 1) - (m + 1) * Math.log(Math.abs(x)) + Math.log(Math.abs(weight));
+    return Math.sign(weight) * (x < 0 && m % 2 === 0 ? -1 : 1) * Math.exp(size);
+  }
+  let result = weight / x;
+  for (let i = 1; i <= m; i++) result *= i / x;
+  return result;
+}
+
+/**
+ * The sum of `n! / (x + k)^(n + 1)` over `k = 0, ..., terms - 1`, for a negative `x` where single
+ * terms overflow: in units of the largest term, because terms of opposite signs can cancel.
+ */
+function scaledRecurrenceSum(n: number, x: number, terms: number): number {
+  let smallest = Infinity;
+  for (let k = 0; k < terms; k++) smallest = Math.min(smallest, Math.abs(x + k));
+  let sum = 0;
+  for (let k = 0; k < terms; k++) sum += Math.pow(smallest / (x + k), n + 1);
+  return sum === 0 ? 0 : factorialOverPower(n, smallest, sum);
+}
+
 /**
  * Polygamma function ψ^(n)(x): the n-th derivative of the digamma function.
  *
@@ -53,17 +101,20 @@ function factorial(n: number): number {
  * asymptotic expansion to converge.
  *
  * @param n - Derivative order (nonnegative integer)
- * @param x - Argument (must not be a nonpositive integer, where ψ^(n) has poles)
- * @returns ψ^(n)(x)
+ * @param x - Argument, a number or a Complex (must not be a nonpositive integer, where ψ^(n) has poles)
+ * @returns ψ^(n)(x), a Complex for a Complex argument
  *
  * @example
  * polygamma(1, 2) // ~0.6449340668 (trigamma(2))
  * polygamma(2, 1) // ~-2.4041138063
  */
-export function polygamma(n: number, x: number): number {
+export function polygamma(n: number, x: number): number;
+export function polygamma(n: number, x: Complex): Complex;
+export function polygamma(n: number, x: number | Complex): number | Complex {
   if (!Number.isInteger(n) || n < 0) {
     throw new Error('polygamma: n must be a nonnegative integer');
   }
+  if (typeof x !== 'number' && x instanceof Complex) return complexPolygamma(n, x);
   if (n === 0) {
     return digamma(x) as number;
   }
@@ -74,28 +125,40 @@ export function polygamma(n: number, x: number): number {
 
   // (-1)^(n+1): +1 for odd n, -1 for even n. Also equals (-1)^(n-1).
   const sign = n % 2 === 1 ? 1 : -1;
-  const nFactorial = factorial(n);
+
+  // Reflection: the derivatives of cot(pi x) of an even order are 0 at half-integers.
+  if (x < 0 && n % 2 === 0 && Number.isInteger(2 * x)) return polygamma(n, 1 - x);
 
   assertLoopOrder('polygamma', '-x', -x, MAX_POLYGAMMA_SHIFT);
   let recurrenceSum = 0;
   let shifted = x;
-  while (shifted < SHIFT_THRESHOLD) {
-    recurrenceSum += 1 / Math.pow(shifted, n + 1);
+  // The terms of the expansion below decrease while 2j + n stays below 2 pi times the argument.
+  const threshold = Math.max(SHIFT_THRESHOLD, n + 10);
+  let isComplete = false;
+  while (shifted < threshold && !isComplete) {
+    const term = factorialOverPower(n, shifted);
+    recurrenceSum += term;
+    // The sum of all later terms is below term * (1 + shifted / n).
+    isComplete = shifted > 0 && term * (1 + shifted / n) <= 1e-17 * Math.abs(recurrenceSum);
     shifted += 1;
   }
+  if (!Number.isFinite(recurrenceSum) && x < 0) {
+    recurrenceSum = scaledRecurrenceSum(n, x, Math.round(shifted - x));
+  }
+  if (isComplete) return sign * recurrenceSum;
 
-  let bracket =
-    factorial(n - 1) / Math.pow(shifted, n) + nFactorial / (2 * Math.pow(shifted, n + 1));
+  const lead = factorialOverPower(n - 1, shifted);
+  let bracket = lead + (lead * n) / (2 * shifted);
+  // (2j + n - 1)! / ((2j)! shifted^(2j + n))
+  let factor = (((lead * n) / shifted) * ((n + 1) / shifted)) / 2;
   for (let j = 1; j <= BERNOULLI_EVEN.length; j++) {
-    const twoJ = 2 * j;
-    const term =
-      (BERNOULLI_EVEN[j - 1] * factorial(twoJ + n - 1)) /
-      factorial(twoJ) /
-      Math.pow(shifted, twoJ + n);
+    const term = BERNOULLI_EVEN[j - 1] * factor;
     bracket += term;
+    if (Math.abs(term) <= 1e-17 * bracket) break;
+    factor *= ((2 * j + n) / (2 * j + 1) / shifted) * ((2 * j + n + 1) / (2 * j + 2) / shifted);
   }
 
-  return sign * (nFactorial * recurrenceSum + bracket);
+  return sign * (recurrenceSum + bracket);
 }
 
 /**

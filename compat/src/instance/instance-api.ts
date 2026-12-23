@@ -11,7 +11,7 @@ import {
 } from '../bignumber/bignumber.js';
 import { fractionCompatConstantStringOptions } from '../fraction/fraction-format-parity.js';
 import { isCompatFractionValue, compatFractionClass } from '../fraction/fraction-class.js';
-import { isFraction as isCoreFraction } from '@danielsimonjr/mathts-core';
+import { isFraction as isCoreFraction, scipyConstants } from '@danielsimonjr/mathts-core';
 /**
  * mathjs instance methods on `create(all)`: import, typed, compile, and
  * expression scope wired for per-instance evaluate.
@@ -41,6 +41,9 @@ const INTERNAL_NAMES: ReadonlySet<string> = new Set<string>(COMPAT_INTERNAL_NAME
 // still needed by the compat wiring and by parsed-node compilation, so hide them at the
 // evaluator boundary rather than deleting them from the instance or public constructors.
 const COMPAT_EXPRESSION_HIDDEN_NAMES: ReadonlySet<string> = new Set([
+  // The numeric scipy.constants (`slug`, `barrel`, `carat`, `kilo`, ...) are native too: mathjs
+  // reads the name as a unit when it has one (`1 bbl`) and as an undefined symbol otherwise.
+  ...Object.entries(scipyConstants).flatMap(([name, x]) => (typeof x === 'number' ? [name] : [])),
   'importFactory',
   'create',
   'createInstanceEvaluator',

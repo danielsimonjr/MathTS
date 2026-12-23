@@ -17,7 +17,6 @@ import {
   assertStrictIncreasing,
   isNumericSequence,
   solveDenseLinear,
-  solveLeastSquaresQR,
   toNumericArray,
   toNumericMatrix,
   type SplineVectorInput,
@@ -25,6 +24,16 @@ import {
 import { PPoly, type ExtrapolateMode } from './ppoly.js';
 import { buildCubicSplinePPoly, type CubicSplineBC } from './cubic-splines.js';
 import { aptknt, augknt, aveknt, evalBSplineBasisOrder, knt2brk } from './knots.js';
+import { checkSplineKnots } from '../dierckx-splines/knot-checks.js';
+import { variationalSpline } from '../dierckx-splines/variational-spline.js';
+import {
+  clampedKnots,
+  fitSmoothingSpline,
+  fitUnivariateSpline,
+  leastSquaresSpline,
+  periodicKnots,
+  type SmoothingProblem,
+} from '../dierckx-splines/smoothing-core.js';
 
 /**
  * MATLAB Curve Fitting Toolbox univariate B-form spline structure (`form: 'B-'`).
@@ -687,56 +696,42 @@ export interface SplrepOptions {
   xe?: number;
   /** Spline degree `1 <= k <= 5` (default `3`). */
   k?: number;
-  /** FITPACK task flag (`0` default, `-1` use explicit interior knots `t`). */
+  /** FITPACK task flag: `0` (default) finds the knots, `-1` uses the interior knots `t`. */
   task?: number;
-  /** Smoothing condition `sum((w * (y - g(x)))^2) <= s` (default `0` when unweighted). */
+  /**
+   * Smoothing condition `sum((w * (y - g(x)))^2) <= s`. The default is `0` without weights
+   * and `m - sqrt(2 m)` for `m` weighted points.
+   */
   s?: number;
-  /** Explicit interior knots when `task === -1` or passed directly. */
+  /** Interior knots of a least-squares spline; they imply `task: -1`. */
   t?: SplineVectorInput;
   /** Periodic flag (default `false`). */
   per?: boolean;
 }
 
-/**
- * Build a weighted least-squares penalized B-spline fit minimizing
- * `sum_i w_i^2 (y_i - B(x_i) c)^2 + lambda * ||D^2 c||^2`.
- */
-function solvePenalizedBSpline(
+/** Weighted least-squares coefficients on the knots `t`. */
+function fitOnKnots(
   xs: readonly number[],
   ys: readonly number[],
   ws: readonly number[],
   t: readonly number[],
   k: number,
-  lambda: number
+  fnName: string
 ): number[] {
-  const n = xs.length;
-  const numCoef = t.length - k - 1;
-  const B = BSpline.designMatrix(xs, t, k);
-  const diffOrder = Math.min(2, numCoef - 1);
-  const numPen = lambda > 0 && diffOrder > 0 ? numCoef - diffOrder : 0;
-  const totalRows = n + numPen;
-
-  const A: number[][] = Array.from({ length: totalRows }, () => new Array<number>(numCoef).fill(0));
-  const rhs = new Array<number>(totalRows).fill(0);
-  for (let i = 0; i < n; i++) {
-    const wi = ws[i];
-    for (let j = 0; j < numCoef; j++) A[i][j] = wi * B[i][j];
-    rhs[i] = wi * ys[i];
-  }
-  if (numPen > 0) {
-    const sqrtLam = Math.sqrt(lambda);
-    for (let i = 0; i < numPen; i++) {
-      if (diffOrder === 2) {
-        A[n + i][i] = sqrtLam;
-        A[n + i][i + 1] = -2 * sqrtLam;
-        A[n + i][i + 2] = sqrtLam;
-      } else {
-        A[n + i][i] = sqrtLam;
-        A[n + i][i + 1] = -sqrtLam;
-      }
-    }
-  }
-  return solveLeastSquaresQR(A, rhs, 'splrep');
+  const problem: SmoothingProblem = {
+    fnName,
+    x: xs,
+    y: [ys],
+    w: ws,
+    xb: t[k],
+    xe: t[t.length - k - 1],
+    k,
+    s: 0,
+    nest: t.length,
+    periodic: false,
+    rule: 'proportional',
+  };
+  return leastSquaresSpline(problem, t).fit.c[0];
 }
 
 /** Compute weighted residual sum of squares `sum_i (w_i * (y_i - g(x_i)))^2`. */
@@ -762,10 +757,13 @@ function weightedResidual(
  * - With `s = 0` (default when `w` is not provided), constructs an exact interpolating B-spline
  *   (not-a-knot for cubic, matching SciPy `splrep(x, y, s=0)`).
  * - With `t` specified (or `task = -1`), computes the weighted least-squares B-spline on those knots.
- * - With `s > 0`, finds a smoothing B-spline whose weighted squared residual satisfies
- *   `sum_i (w_i * (y_i - g(x_i)))^2 <= s` (matching FITPACK's smoothing condition).
+ * - With `s > 0`, uses the FITPACK algorithm `curfit`: knots are added where the residual is
+ *   largest until `sum_i (w_i * (y_i - g(x_i)))^2 <= s`, then the jumps of the highest derivative
+ *   are reduced until that sum equals `s` within the relative tolerance `0.001` of FITPACK.
+ * - With `per`, the spline is closed with the period `x[m - 1] - x[0]` (FITPACK `percur`); the
+ *   last value of `y` is replaced by the first one.
  *
- * @param x - Strictly increasing x-coordinates
+ * @param x - Increasing x-coordinates; for a fit (`s > 0` or `t`) equal values are possible
  * @param y - Corresponding y-values
  * @param options - FITPACK options (`w`, `xb`, `xe`, `k`, `task`, `s`, `t`, `per`)
  * @returns Fitted {@link BSplineTuple} `{ t, c, k }`
@@ -784,7 +782,25 @@ export function splrep(
   if (!Number.isInteger(k) || k < 1 || k > 5) {
     throw new RangeError('splrep: degree k must be an integer in [1, 5]');
   }
-  assertStrictIncreasing('splrep', xs, k + 1, 'x');
+  const task = options.task ?? 0;
+  if (task === 1) {
+    throw new RangeError(
+      'splrep: task 1 continues a stored fit; use UnivariateSpline.setSmoothingFactor'
+    );
+  }
+  if (task !== 0 && task !== -1) throw new RangeError('splrep: task must be 0 or -1');
+  if (task === -1 && options.t === undefined) {
+    throw new RangeError('splrep: task -1 needs the interior knots t');
+  }
+  const closed = options.per === true;
+  const fitsKnots = options.t !== undefined;
+  const s = options.s ?? (options.w === undefined ? 0 : xs.length - Math.sqrt(2 * xs.length));
+  if (!Number.isFinite(s) || s < 0) {
+    throw new RangeError('splrep: smoothing factor s must be a finite non-negative number');
+  }
+  // Repeated abscissae are possible for a fit, not for interpolation (as in SciPy).
+  if (closed || (!fitsKnots && s === 0)) assertStrictIncreasing('splrep', xs, k + 1, 'x');
+  else assertNonDecreasing('splrep', xs, k + 1, 'x');
   assertFiniteArray('splrep', ys, 'y');
 
   const n = xs.length;
@@ -807,108 +823,42 @@ export function splrep(
     throw new RangeError('splrep: [xb, xe] must contain all x data points');
   }
 
-  // Periodic spline
-  if (options.per && k === 3) {
+  const problem: SmoothingProblem = {
+    fnName: 'splrep',
+    x: xs,
+    // The last value of a closed curve is replaced by the first one (FITPACK percur).
+    y: [closed ? [...ys.slice(0, n - 1), ys[0]] : ys],
+    w: ws,
+    xb: closed ? xs[0] : xb,
+    xe: closed ? xs[n - 1] : xe,
+    k,
+    s,
+    nest: Math.max(closed ? n + 2 * k : n + k + 1, 2 * k + 3),
+    periodic: closed,
+    rule: 'proportional',
+  };
+
+  if (options.t !== undefined) {
+    const inner = toNumericArray('splrep', options.t, 't');
+    assertStrictIncreasing('splrep', [problem.xb, ...inner, problem.xe], 2, 't');
+    const knots = closed
+      ? periodicKnots(inner, problem.xb, problem.xe, k)
+      : clampedKnots(inner, problem.xb, problem.xe, k);
+    checkSplineKnots('splrep', xs, knots, k, closed);
+    return { t: knots, c: leastSquaresSpline(problem, knots).fit.c[0], k };
+  }
+  if (s === 0 && closed && k === 3) {
     const pp = buildCubicSplinePPoly(xs, ys, 'periodic', 'periodic', 'splrep');
     return BSpline.fromPowerBasis(pp).tck;
   }
-
-  // Explicit interior knots mode (task === -1 or options.t given)
-  if (options.t !== undefined) {
-    const inner = toNumericArray('splrep', options.t, 't');
-    assertStrictIncreasing('splrep', [xb, ...inner, xe], 2, 't');
-    const tFull = augknt([xb, ...inner, xe], k + 1);
-    const c = solvePenalizedBSpline(xs, ys, ws, tFull, k, 0);
-    return { t: tFull, c, k };
-  }
-
-  const s = options.s ?? (options.w !== undefined ? n - Math.sqrt(2 * n) : 0);
-  if (!Number.isFinite(s) || s < 0) {
-    throw new RangeError('splrep: smoothing factor s must be a finite non-negative number');
-  }
-
-  // Exact interpolation (s === 0)
-  if (s === 0) {
+  if (s === 0 && !closed) {
     const spl = make_interp_spline(xs, ys, k);
-    return spl.tck;
+    if (xb === xs[0] && xe === xs[n - 1]) return spl.tck;
+    const t = spl.t.map((v, i) => (i <= k ? xb : i >= spl.t.length - k - 1 ? xe : v));
+    return make_interp_spline(xs, ys, k, { t }).tck;
   }
-
-  // Check pure degree-k polynomial (0 interior knots) first
-  const polyT = augknt([xb, xe], k + 1);
-  const polyC = solvePenalizedBSpline(xs, ys, ws, polyT, k, 0);
-  const polyRss = weightedResidual(xs, ys, ws, polyT, polyC, k);
-  if (polyRss <= s) {
-    return { t: polyT, c: polyC, k };
-  }
-
-  // Adaptive knot insertion + penalized bisection to hit target residual s cleanly
-  const maxInterior = n - k - 1;
-  // Choose knot vector (all interpolation knots, or subset when n is large)
-  let bestT: number[] = polyT;
-  let bestC: number[] = polyC;
-  const fullSpl = make_interp_spline(xs, ys, k);
-  const fullT = fullSpl.t;
-
-  // Try growing interior knot counts geometrically until unpenalized RSS <= s
-  let targetT = fullT;
-  for (let m = 1; m <= maxInterior; m = m < 8 ? m + 1 : Math.min(maxInterior, m * 2)) {
-    const interior: number[] = [];
-    for (let j = 1; j <= m; j++) {
-      const pos = (j * (n - 1)) / (m + 1);
-      const lo = Math.floor(pos);
-      const frac = pos - lo;
-      interior.push(xs[lo] + frac * (xs[Math.min(n - 1, lo + 1)] - xs[lo]));
-    }
-    const candT = augknt([xb, ...interior, xe], k + 1);
-    const candC = solvePenalizedBSpline(xs, ys, ws, candT, k, 0);
-    const rss = weightedResidual(xs, ys, ws, candT, candC, k);
-    if (rss <= s) {
-      targetT = candT;
-      bestT = candT;
-      bestC = candC;
-      break;
-    }
-    if (m === maxInterior) {
-      targetT = fullT;
-      bestT = fullT;
-      bestC = fullSpl.c;
-      break;
-    }
-  }
-
-  // Refine via penalized smoothing bisection on targetT so RSS matches s closely
-  let loLam = 0;
-  let hiLam = 1;
-  while (hiLam < 1e14) {
-    const cTry = solvePenalizedBSpline(xs, ys, ws, targetT, k, hiLam);
-    if (weightedResidual(xs, ys, ws, targetT, cTry, k) >= s) break;
-    hiLam *= 10;
-  }
-
-  const cHi = solvePenalizedBSpline(xs, ys, ws, targetT, k, hiLam);
-  if (weightedResidual(xs, ys, ws, targetT, cHi, k) < s) {
-    return { t: bestT, c: bestC, k };
-  }
-
-  for (let iter = 0; iter < 50; iter++) {
-    const mid = 0.5 * (loLam + hiLam);
-    const cMid = solvePenalizedBSpline(xs, ys, ws, targetT, k, mid);
-    const rss = weightedResidual(xs, ys, ws, targetT, cMid, k);
-    if (Math.abs(rss - s) <= 1e-6 * Math.max(1, s)) {
-      bestT = targetT;
-      bestC = cMid;
-      break;
-    }
-    if (rss < s) {
-      loLam = mid;
-      bestT = targetT;
-      bestC = cMid;
-    } else {
-      hiLam = mid;
-    }
-  }
-
-  return { t: bestT, c: bestC, k };
+  const { t, c } = fitSmoothingSpline(problem);
+  return { t, c: c[0], k };
 }
 
 /** Accepted spline tuple formats for {@link splev}. */
@@ -988,7 +938,7 @@ export interface UnivariateSplineOptions {
   bbox?: readonly [number, number];
   /** Spline degree `1 <= k <= 5` (default `3`). */
   k?: number;
-  /** Smoothing factor (`0` = interpolation; positive = smoothing target). */
+  /** Bound on `sum((w * (y - g(x)))^2)`; `0` interpolates (default: the number of points). */
   s?: number;
   /** Extrapolation mode (`0 | 1 | 2 | 3` or `'extrapolate' | 'zeros' | 'raise' | 'const'`). */
   ext?: 0 | 1 | 2 | 3 | 'extrapolate' | 'zeros' | 'raise' | 'const';
@@ -1018,12 +968,15 @@ export class UnivariateSpline {
   private readonly bbox: readonly [number, number];
   private readonly k: number;
   private readonly ext: 0 | 1 | 2 | 3;
-  private spl: BSpline;
+  /** Knot limit that the last fit has reached; {@link setSmoothingFactor} starts with it. */
+  private nest: number | undefined;
+  /** The fitted spline; subclasses with another fitting rule replace it. */
+  protected spl: BSpline;
 
   /**
    * Construct a 1-D smoothing spline.
    *
-   * @param x - Strictly increasing x-coordinates
+   * @param x - Increasing x-coordinates; equal values are possible when `s > 0`
    * @param y - Corresponding y-values
    * @param options - Weights, bounding box, degree `k`, smoothing factor `s`, and `ext`
    */
@@ -1042,15 +995,51 @@ export class UnivariateSpline {
     this.k = options.k ?? 3;
     this.bbox = options.bbox ?? [this.xs[0], this.xs[n - 1]];
     this.ext = normalizeExt(options.ext);
-    const defaultS = options.s ?? n;
-    const tck = splrep(this.xs, this.ys, {
-      w: this.ws,
-      xb: this.bbox[0],
-      xe: this.bbox[1],
-      k: this.k,
-      s: defaultS,
-    });
-    this.spl = new BSpline(tck.t, tck.c, tck.k, true);
+    this.spl = this.refit(options.s ?? n);
+  }
+
+  /** Check the data and fit with the smoothing factor `s`. */
+  private refit(s: number): BSpline {
+    const fnName = 'UnivariateSpline';
+    const { xs, ys, ws, k } = this;
+    const [xb, xe] = this.bbox;
+    if (xs.length !== ys.length || xs.length !== ws.length) {
+      throw new RangeError(`${fnName}: x, y and w must have the same length`);
+    }
+    if (!Number.isInteger(k) || k < 1 || k > 5) {
+      throw new RangeError(`${fnName}: degree k must be an integer in [1, 5]`);
+    }
+    if (typeof s !== 'number' || !Number.isFinite(s) || s < 0) {
+      throw new RangeError(`${fnName}: smoothing factor s must be a finite non-negative number`);
+    }
+    if (s === 0) assertStrictIncreasing(fnName, xs, k + 1, 'x');
+    else assertNonDecreasing(fnName, xs, k + 1, 'x');
+    assertFiniteArray(fnName, xs, 'x');
+    assertFiniteArray(fnName, ys, 'y');
+    if (ws.some((v) => !Number.isFinite(v) || v <= 0)) {
+      throw new RangeError(`${fnName}: weights must be positive finite numbers`);
+    }
+    if (!(xb <= xs[0] && xe >= xs[xs.length - 1] && xb < xe)) {
+      throw new RangeError(`${fnName}: bbox must contain all x data points`);
+    }
+    const fit = fitUnivariateSpline(
+      {
+        fnName,
+        x: xs,
+        y: [ys],
+        w: ws,
+        xb,
+        xe,
+        k,
+        s,
+        nest: 0,
+        periodic: false,
+        rule: 'proportional',
+      },
+      this.nest
+    );
+    this.nest = fit.nest;
+    return new BSpline(fit.t, fit.c[0], k, true);
   }
 
   /** Evaluate the spline or its `nu`-th derivative at scalar or vector `x`. */
@@ -1108,14 +1097,7 @@ export class UnivariateSpline {
 
   /** Refit the spline with a new smoothing factor `s`. */
   public setSmoothingFactor(s: number): void {
-    const tck = splrep(this.xs, this.ys, {
-      w: this.ws,
-      xb: this.bbox[0],
-      xe: this.bbox[1],
-      k: this.k,
-      s,
-    });
-    this.spl = new BSpline(tck.t, tck.c, tck.k, true);
+    this.spl = this.refit(s);
   }
 }
 
@@ -1272,7 +1254,7 @@ export function spapi(
  * @param k - Spline order (`degree + 1 >= 1`)
  * @param x - Data x-coordinates
  * @param y - Data y-values
- * @param w - Optional positive weights (default all `1`)
+ * @param w - Optional positive weights of `sum_j w[j] (y[j] - f(x[j]))^2` (default all `1`)
  * @returns Fitted {@link BForm}
  */
 export function spap2(
@@ -1297,10 +1279,12 @@ export function spap2(
   const idx = xs.map((_, i) => i).sort((a, b) => xs[a] - xs[b]);
   const sx = idx.map((i) => xs[i]);
   const sy = idx.map((i) => ys[i]);
-  const ws =
-    w !== undefined
-      ? idx.map((i) => toNumericArray('spap2', w, 'w')[i])
-      : new Array<number>(sx.length).fill(1);
+  const weights = w === undefined ? xs.map(() => 1) : toNumericArray('spap2', w, 'w');
+  if (weights.length !== xs.length || weights.some((v) => !Number.isFinite(v) || v <= 0)) {
+    throw new RangeError('spap2: w must hold one positive finite weight for each data point');
+  }
+  // MATLAB weights the squares: sum_j w(j) (y(j) - f(x(j)))^2.
+  const ws = idx.map((i) => Math.sqrt(weights[i]));
 
   let t: number[];
   if (typeof knotsOrPieces === 'number') {
@@ -1324,32 +1308,41 @@ export function spap2(
   }
 
   const deg = k - 1;
-  const c = solvePenalizedBSpline(sx, sy, ws, t, deg, 0);
+  const c = fitOnKnots(sx, sy, ws, t, deg, 'spap2');
   return spmak(t, c);
 }
 
 /** Result of MATLAB smoothing spline {@link spaps}. */
 export interface SpapsResult {
-  /** Fitted smoothing spline in B-form. */
+  /** Fitted smoothing spline in B-form, of order `2 m`. */
   sp: BForm;
   /** Smoothed values evaluated at the input `x` sites. */
   values: number[];
-  /** Smoothing parameter `rho` (`>= 0`, `Infinity` for exact interpolation). */
+  /**
+   * Smoothing parameter: `sp` minimises `rho E(f) + int (D^m f)^2 dx`. `Infinity` for
+   * interpolation, `0` when a polynomial of degree `m - 1` satisfies the tolerance.
+   */
   rho: number;
 }
 
 /**
  * MATLAB smoothing spline (`spaps`), minimizing `int (D^m f)^2 dx` subject to
- * weighted squared residual `sum_i w_i (y_i - f(x_i))^2 <= tol`.
+ * weighted squared residual `E(f) = sum_i w_i (y_i - f(x_i))^2 <= tol`.
  *
  * Supports `m = 1` (linear, order 2), `m = 2` (cubic, order 4, default), and `m = 3` (quintic, order 6).
+ * The result is a natural spline with knots at all sites. The default weights are those of
+ * the trapezoidal rule, so that `E(f)` approximates the integral of `(y - f)^2`.
  *
  * @param x - Strictly increasing data sites
  * @param y - Data values
- * @param tol - Non-negative error tolerance (`0` gives exact interpolation)
- * @param w - Optional positive weights (default trapezoidal / uniform `1`)
+ * @param tol - Error tolerance: `0` gives the natural interpolating spline, a negative number
+ *   gives the smoothing parameter directly, `rho = -tol`
+ * @param w - Optional positive weights (default trapezoidal rule)
  * @param m - Roughness derivative order `1 | 2 | 3` (default `2`, cubic)
  * @returns `{ sp, values, rho }`
+ *
+ * @example
+ * const { sp, rho } = spaps([0, 1, 2, 3, 4], [0.1, 0.9, 4.2, 8.9, 16.1], 0.05);
  */
 export function spaps(
   x: SplineVectorInput,
@@ -1358,8 +1351,8 @@ export function spaps(
   w?: SplineVectorInput,
   m: 1 | 2 | 3 = 2
 ): SpapsResult {
-  if (typeof tol !== 'number' || !Number.isFinite(tol) || tol < 0) {
-    throw new RangeError('spaps: tol must be a finite non-negative number');
+  if (typeof tol !== 'number' || !Number.isFinite(tol)) {
+    throw new RangeError('spaps: tol must be a finite number');
   }
   if (m !== 1 && m !== 2 && m !== 3) {
     throw new RangeError('spaps: roughness order m must be 1, 2, or 3');
@@ -1369,34 +1362,23 @@ export function spaps(
   if (xs.length !== ys.length) {
     throw new RangeError('spaps: x and y must have the same length');
   }
-  const deg = 2 * m - 1;
-  assertStrictIncreasing('spaps', xs, Math.max(2, deg + 1), 'x');
+  assertStrictIncreasing('spaps', xs, m + 1, 'x');
   assertFiniteArray('spaps', ys, 'y');
 
   const n = xs.length;
-  const weights = w !== undefined ? toNumericArray('spaps', w, 'w') : new Array<number>(n).fill(1);
+  const weights =
+    w !== undefined
+      ? toNumericArray('spaps', w, 'w')
+      : xs.map((_, i) => (xs[Math.min(i + 1, n - 1)] - xs[Math.max(i - 1, 0)]) / 2);
   if (weights.length !== n) {
     throw new RangeError('spaps: weights w must match x.length');
   }
-  const sqrtW = weights.map((wi) => {
-    if (!Number.isFinite(wi) || wi <= 0) {
-      throw new RangeError('spaps: weights must be positive finite numbers');
-    }
-    return Math.sqrt(wi);
-  });
-
-  if (tol === 0) {
-    const spl = make_interp_spline(xs, ys, deg);
-    const sp = spl.toBForm();
-    return { sp, values: [...ys], rho: Infinity };
+  if (weights.some((v) => !Number.isFinite(v) || v <= 0)) {
+    throw new RangeError('spaps: weights must be positive finite numbers');
   }
-
-  const tck = splrep(xs, ys, { w: sqrtW, k: deg, s: tol });
-  const spl = new BSpline(tck.t, tck.c, tck.k, true);
-  const values = spl.evaluate(xs);
-  const rss = weightedResidual(xs, ys, sqrtW, tck.t, tck.c, tck.k);
-  const rho = rss > 0 ? tol / rss : 0;
-  return { sp: spl.toBForm(), values, rho };
+  const goal = tol < 0 ? { rho: -tol } : { bound: tol };
+  const { t, c, values, rho } = variationalSpline(xs, ys, weights, m, goal, 'spaps');
+  return { sp: spmak(t, c), values, rho };
 }
 
 /**
@@ -1513,12 +1495,35 @@ export interface BinterpResult {
  * @param vx - Strictly increasing x-coordinates
  * @param vy - Corresponding y-values
  * @param options - Optional degree, explicit knots, `dwThreshold`, and `maxKnots`
- * @returns A {@link BinterpResult} containing the fitted `BSpline`, knots, `dw`, and `evaluate`
+ * @returns A {@link BinterpResult} containing the fitted `BSpline`, knots, `dw`, and `evaluate`.
+ *   With a number `x` and a fit `b` (from `Binterp` or `Spline2`) as in Mathcad: the value and the
+ *   first three derivatives at `x`
  */
 export function Binterp(
   vx: SplineVectorInput,
   vy: SplineVectorInput,
+  options?: BinterpOptions
+): BinterpResult;
+export function Binterp(x: number, b: BinterpResult): number[];
+export function Binterp(
+  vx: SplineVectorInput | number,
+  vy: SplineVectorInput | BinterpResult,
   options: BinterpOptions = {}
+): BinterpResult | number[] {
+  if (typeof vx === 'number') {
+    const spline = (vy as Partial<BinterpResult> | null)?.spline;
+    if (!(spline instanceof BSpline)) {
+      throw new TypeError('Binterp: b must be the result of Binterp or Spline2');
+    }
+    return [0, 1, 2, 3].map((nu) => spline.evaluate(vx, nu));
+  }
+  return fitBinterp(vx, vy as SplineVectorInput, options);
+}
+
+function fitBinterp(
+  vx: SplineVectorInput,
+  vy: SplineVectorInput,
+  options: BinterpOptions
 ): BinterpResult {
   const xs = toNumericArray('Binterp', vx, 'vx');
   const ys = toNumericArray('Binterp', vy, 'vy');
@@ -1537,7 +1542,7 @@ export function Binterp(
 
   const fitWithKnots = (t: number[]): { spl: BSpline; dw: number; rss: number } => {
     const ws = new Array<number>(n).fill(1);
-    const c = solvePenalizedBSpline(xs, ys, ws, t, k, 0);
+    const c = fitOnKnots(xs, ys, ws, t, k, 'Binterp');
     const spl = new BSpline(t, c, k, true);
     const residuals = xs.map((xv, i) => ys[i] - spl.evaluate(xv));
     let rss = 0;

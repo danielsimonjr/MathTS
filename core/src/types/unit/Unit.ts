@@ -1862,6 +1862,27 @@ const buildUnitClass =
     }
 
     /**
+     * The quantity of a number times a logarithmic unit without a value (`2 * dB`): the reading
+     * of the number on the scale of the unit. Undefined for any other pair.
+     */
+    function levelReading(
+      unit: UnitInstance,
+      other: UnitInstance | Numeric
+    ): UnitInstance | undefined {
+      let [scale, reading] = [unit, other];
+      if (isUnit(other) && unit.units.length === 0) {
+        if (unit.value === null) return undefined;
+        [scale, reading] = [other, unit.value];
+      }
+      if (scale.value !== null || isUnit(reading)) return undefined;
+      if (logarithmicKindOf(scale) === undefined) return undefined;
+      const res = scale.clone();
+      res.value = scale._normalize(reading);
+      storeExactSI(res, undefined);
+      return res;
+    }
+
+    /**
      * Multiply this unit with another one or with a scalar
      * @memberof Unit
      * @param other
@@ -1871,6 +1892,10 @@ const buildUnitClass =
       this: UnitInstance,
       _other: UnitInstance | Numeric
     ): UnitInstance | Numeric {
+      // `2 dBm` reads 2 on the logarithmic scale. It is not twice the power of `1 dBm`.
+      const level = levelReading(this, _other);
+      if (level !== undefined) return level;
+
       const res = this.clone();
       const other = isUnit(_other) ? _other : new Ctor(_other);
 

@@ -30,6 +30,7 @@
     {
       "name": "mean",
       "source": "../arithmetic/src/arith-dispatch/statistical.ts",
+      "mathTypedPattern": "const meanSignatures",
       "leadingOverloads": {
         "...number | bigint | Fraction | BigNumber | Complex | Unit": [
           "(...values: bigint[]): Fraction;"
@@ -44,6 +45,7 @@
     {
       "name": "variance",
       "source": "../arithmetic/src/arith-dispatch/statistical.ts",
+      "mathTypedPattern": "const varianceSignatures",
       "fallback": [
         "<T extends Fraction | BigNumber>(a: ExactData<T>): T;",
         "(a: ExactData<Complex | bigint>): number;",
@@ -98,7 +100,7 @@
         "(first: bigint, ...rest: bigint[]): bigint | Fraction;",
         "(first: number, ...rest: number[]): number;",
         "<T extends Fraction | BigNumber>(first: T, ...rest: T[]): T;",
-        "(a: readonly unknown[] | NumberTypedArray | Matrix | MatrixValue, b?: number | BigNumber | StatReduceOptions, c?: StatReduceOptions): unknown;"
+        "(a: readonly unknown[] | NumberTypedArray | Matrix | MatrixValue, b?: number | BigNumber | AxisReduceOptions, c?: AxisReduceOptions): unknown;"
       ]
     },
     {

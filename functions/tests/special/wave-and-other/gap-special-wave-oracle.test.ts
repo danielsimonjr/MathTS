@@ -143,7 +143,7 @@ describe('gap: advanced special functions oracle (siegelZ, lerchPhi, pcfd, coulo
     ];
     for (const [L, eta, rho, expected] of cases) {
       it(`matches mpmath.coulombf(${L}, ${eta}, ${rho})`, () => {
-        expect(relerr(coulombF(L, eta, rho) as number, expected)).toBeLessThan(1e-6);
+        expect(relerr(coulombF(L, eta, rho) as number, expected)).toBeLessThan(1e-12);
       });
     }
 
@@ -160,11 +160,8 @@ describe('gap: advanced special functions oracle (siegelZ, lerchPhi, pcfd, coulo
   });
 
   describe('coulombG(L, eta, rho) — irregular Coulomb wave function', () => {
-    // mpmath.coulombg(L, eta, rho) at dps=30, within the validated domain
-    // (the prototype achieves max relerr 3.0e-10 here). The deep-sub-turning-
-    // point corner (eta=+5, rho<=1) is intentionally excluded — see the module
-    // docstring's "Validated domain" note. Turning point rho_tp = eta +
-    // sqrt(eta^2 + L(L+1)); above it, accuracy is ~1e-12.
+    // mpmath.coulombg(L, eta, rho) at dps=30. `../convergence-grid` has the points far below the
+    // turning point rho_tp = eta + sqrt(eta^2 + L(L+1)).
     const cases: Array<[number, number, number, number]> = [
       [0, 0.0, 1.0, 0.5403023058681397174],
       [0, 1.0, 2.0, 1.2757787847682765892],
@@ -187,7 +184,7 @@ describe('gap: advanced special functions oracle (siegelZ, lerchPhi, pcfd, coulo
     ];
     for (const [L, eta, rho, expected] of cases) {
       it(`matches mpmath.coulombg(${L}, ${eta}, ${rho})`, () => {
-        expect(relerr(coulombG(L, eta, rho) as number, expected)).toBeLessThan(1e-6);
+        expect(relerr(coulombG(L, eta, rho) as number, expected)).toBeLessThan(1e-12);
       });
     }
 

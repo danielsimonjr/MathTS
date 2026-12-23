@@ -7,6 +7,7 @@ import {
   isDenseMatrix,
   isSparseMatrix,
 } from '@danielsimonjr/mathts-matrix';
+export { matvec } from '@danielsimonjr/mathts-matrix';
 import { matmulSequential } from '@danielsimonjr/mathts-parallel';
 import { exactReductions } from './dependencies.js';
 
@@ -102,31 +103,6 @@ function transposeFlat(data: Float64Array, rows: i32, cols: i32): Float64Array {
   const out = new Float64Array(rows * cols);
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) out[j * rows + i] = data[i * cols + j];
-  }
-  return out;
-}
-
-/**
- * Matrix-vector product of a row-major `rows x cols` matrix and a vector of length cols.
- * @throws Error when the matrix or the vector length does not match the shape
- */
-export function matvec(
-  matrix: Float64Array,
-  rows: i32,
-  cols: i32,
-  vector: Float64Array
-): Float64Array {
-  if (matrix.length !== rows * cols) {
-    throw new Error(`matvec: matrix length ${matrix.length} !== rows*cols (${rows * cols})`);
-  }
-  if (vector.length !== cols) {
-    throw new Error(`matvec: vector length ${vector.length} !== cols (${cols})`);
-  }
-  const out = new Float64Array(rows);
-  for (let i = 0; i < rows; i++) {
-    let s = 0;
-    for (let j = 0; j < cols; j++) s += matrix[i * cols + j] * vector[j];
-    out[i] = s;
   }
   return out;
 }

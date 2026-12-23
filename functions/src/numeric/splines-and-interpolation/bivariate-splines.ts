@@ -13,13 +13,14 @@ import {
   assertFiniteScalar,
   assertNonDecreasing,
   assertStrictIncreasing,
-  solveLeastSquaresQR,
   toNumericArray,
   toNumericMatrix,
   type SplineVectorInput,
 } from './helpers.js';
 import { BSpline, make_interp_spline, type BForm2D } from './bspline-ops.js';
-import { evalBSplineBasisOrder } from './knots.js';
+import { fitRectGrid } from '../dierckx-splines/grid-core.js';
+import { clampedKnots, interpolationKnots } from '../dierckx-splines/smoothing-core.js';
+import { fitTensorSurface, type SurfaceAxis } from '../dierckx-splines/surface-core.js';
 
 /**
  * Bivariate B-spline tuple `{ tx, ty, c, kx, ky }` matching SciPy `bisplrep` / `bisplev`.
@@ -48,14 +49,16 @@ export type BivariateTckInput =
 
 /** Options for {@link RectBivariateSpline}. */
 export interface RectBivariateSplineOptions {
-  /** Domain bounding box `[xmin, xmax, ymin, ymax]` (defaults to grid endpoints). */
-  bbox?: readonly [number, number, number, number];
+  /** Domain bounding box `[xmin, xmax, ymin, ymax]` (`null` entries default to grid endpoints). */
+  bbox?: readonly [number | null, number | null, number | null, number | null];
   /** Spline degree in x (`1 <= kx <= 5`, default `3`). */
   kx?: number;
   /** Spline degree in y (`1 <= ky <= 5`, default `3`). */
   ky?: number;
-  /** Non-negative smoothing factor (`0` default = exact interpolation). */
+  /** Bound on the sum of squared residuals (`0` default = exact interpolation). */
   s?: number;
+  /** Limit on the iterations for the smoothing parameter when `s > 0` (default `20`). */
+  maxit?: number;
 }
 
 /** Options for {@link bisplrep}. */
@@ -76,10 +79,19 @@ export interface BisplrepOptions {
   ky?: number;
   /** Target weighted sum of squared residuals (`>= 0`, default `m - sqrt(2*m)`). */
   s?: number;
-  /** Explicit knot vector in x (when supplied alongside `ty`, fits fixed-knot LSQ). */
+  /**
+   * Full knot vector in x for a least-squares spline; needs `ty`. The `kx + 1` knots at each
+   * end are replaced by `xb` and `xe`, as in FITPACK.
+   */
   tx?: SplineVectorInput;
-  /** Explicit knot vector in y. */
+  /** Full knot vector in y; needs `tx`. */
   ty?: SplineVectorInput;
+  /** Threshold of the rank test, in `(0, 1)` (default `1e-16`). */
+  eps?: number;
+  /** Largest number of knots in x (default `max(kx + sqrt(m / 2), 2 kx + 3)`; `kx + sqrt(3 m)` when `s = 0`). */
+  nxest?: number;
+  /** Largest number of knots in y (default `max(ky + sqrt(m / 2), 2 ky + 3)`; `ky + sqrt(3 m)` when `s = 0`). */
+  nyest?: number;
 }
 
 /** Evaluate a bivariate B-spline `(tx, ty, c, kx, ky)` and partial derivatives `(dx, dy)` at `(qx, qy)`. */
@@ -344,25 +356,15 @@ export class BivariateSpline {
   }
 }
 
-/** Build a clamped B-spline knot vector on `[a, b]` with `nInterior` equally spaced interior knots. */
-function clampedUniformKnots(a: number, b: number, k: number, nInterior: number): number[] {
-  const t: number[] = [];
-  for (let i = 0; i <= k; i++) t.push(a);
-  for (let i = 1; i <= nInterior; i++) {
-    t.push(a + (i * (b - a)) / (nInterior + 1));
-  }
-  for (let i = 0; i <= k; i++) t.push(b);
-  return t;
-}
-
 /**
  * Bivariate B-spline approximation over a rectangular mesh
  * (SciPy `scipy.interpolate.RectBivariateSpline` parity).
  *
  * Fits a tensor-product B-spline of degrees `(kx, ky)` to grid values `z[i][j] = f(x[i], y[j])`.
  * When `s === 0` (default), constructs an exact interpolating bivariate spline matching SciPy's
- * not-a-knot interior knots; when `s > 0`, fits a least-squares smoothing spline meeting the
- * residual target `sum (z - S(x, y))^2 <= s`.
+ * not-a-knot interior knots; when `s > 0`, uses the FITPACK algorithm `regrid`: knots are added
+ * until `sum (z - S(x, y))^2 <= s`, then the jumps of the highest derivatives are reduced until
+ * the sum equals `s` within the relative tolerance `0.001`.
  *
  * @example
  * const rbs = new RectBivariateSpline([0, 1, 2, 3], [0, 1, 2, 3], z);
@@ -376,7 +378,7 @@ export class RectBivariateSpline extends BivariateSpline {
    * @param x - Strictly increasing 1-D x-grid (length `mx > kx`)
    * @param y - Strictly increasing 1-D y-grid (length `my > ky`)
    * @param z - 2-D grid values of shape `[x.length, y.length]`
-   * @param options - Optional `{ bbox, kx, ky, s }` (defaults: `kx=3, ky=3, s=0`)
+   * @param options - Optional `{ bbox, kx, ky, s, maxit }` (defaults: `kx=3, ky=3, s=0, maxit=20`)
    */
   public constructor(
     x: SplineVectorInput,
@@ -415,100 +417,55 @@ export class RectBivariateSpline extends BivariateSpline {
       throw new RangeError('RectBivariateSpline: smoothing factor s must be >= 0');
     }
 
-    if (s === 0) {
-      // Exact tensor-product interpolation: solve along y rows, then along x columns
-      let ty: number[] = [];
-      const rowCoefs: number[][] = Array.from({ length: mx }, (_, ix) => {
-        const splY = make_interp_spline(ys, zMat[ix], ky, { bc_type: 'not-a-knot' });
-        if (ix === 0) ty = [...splY.t];
-        return [...splY.c];
-      });
-      let tx: number[] = [];
-      const colCoefs: number[][] = Array.from({ length: my }, (_, iy) => {
-        const col = rowCoefs.map((r) => r[iy]);
-        const splX = make_interp_spline(xs, col, kx, { bc_type: 'not-a-knot' });
-        if (iy === 0) tx = [...splX.t];
-        return [...splX.c];
-      });
-      // Pack into row-major flat array c[ix * my + iy]
-      const c = new Array<number>(mx * my);
-      for (let ix = 0; ix < mx; ix++) {
-        for (let iy = 0; iy < my; iy++) {
-          c[ix * my + iy] = colCoefs[iy][ix];
-        }
-      }
-      super(tx, ty, c, kx, ky, 0);
+    const maxit = options.maxit ?? 20;
+    if (!Number.isInteger(maxit) || maxit < 1) {
+      throw new RangeError('RectBivariateSpline: maxit must be a positive integer');
+    }
+    const bbox = options.bbox ?? [null, null, null, null];
+    if (bbox.length !== 4) {
+      throw new RangeError('RectBivariateSpline: bbox must have 4 entries');
+    }
+    const xlo = bbox[0] ?? xs[0];
+    const xhi = bbox[1] ?? xs[mx - 1];
+    const ylo = bbox[2] ?? ys[0];
+    const yhi = bbox[3] ?? ys[my - 1];
+    if (!(xlo <= xs[0] && xhi >= xs[mx - 1] && ylo <= ys[0] && yhi >= ys[my - 1])) {
+      throw new RangeError('RectBivariateSpline: bbox must contain the grid');
+    }
+
+    if (s > 0) {
+      const fit = fitRectGrid(
+        { data: xs, lo: xlo, hi: xhi, k: kx },
+        { data: ys, lo: ylo, hi: yhi, k: ky },
+        zMat,
+        s,
+        maxit,
+        'RectBivariateSpline'
+      );
+      super(fit.tx, fit.ty, fit.c, kx, ky, fit.fp);
       return;
     }
 
-    // Smoothing s > 0: increase interior knot counts until weighted SSE <= s
-    const xmin = options.bbox ? options.bbox[0] : xs[0];
-    const xmax = options.bbox ? options.bbox[1] : xs[mx - 1];
-    const ymin = options.bbox ? options.bbox[2] : ys[0];
-    const ymax = options.bbox ? options.bbox[3] : ys[my - 1];
-
-    const maxIntX = Math.max(0, mx - kx - 1);
-    const maxIntY = Math.max(0, my - ky - 1);
-    let bestTx = clampedUniformKnots(xmin, xmax, kx, 0);
-    let bestTy = clampedUniformKnots(ymin, ymax, ky, 0);
-    let bestC: number[] = [];
-    let bestRes = Infinity;
-
-    const maxSteps = Math.max(maxIntX, maxIntY);
-    for (let step = 0; step <= maxSteps; step++) {
-      const nIntX = Math.min(step, maxIntX);
-      const nIntY = Math.min(step, maxIntY);
-      const tx = clampedUniformKnots(xmin, xmax, kx, nIntX);
-      const ty = clampedUniformKnots(ymin, ymax, ky, nIntY);
-      const nx = tx.length - kx - 1;
-      const ny = ty.length - ky - 1;
-
-      const Bx = BSpline.designMatrix(xs, tx, kx);
-      const By = BSpline.designMatrix(ys, ty, ky);
-
-      // Separable least squares: solve By * W_i = z_i for each row, then Bx * C_j = W_j
-      const W: number[][] = Array.from({ length: mx }, (_, ix) =>
-        solveLeastSquaresQR(By, zMat[ix], 'RectBivariateSpline')
-      );
-      const Ccols: number[][] = Array.from({ length: ny }, (_, iy) =>
-        solveLeastSquaresQR(
-          Bx,
-          W.map((row) => row[iy]),
-          'RectBivariateSpline'
-        )
-      );
-      const c = new Array<number>(nx * ny);
-      for (let ix = 0; ix < nx; ix++) {
-        for (let iy = 0; iy < ny; iy++) {
-          c[ix * ny + iy] = Ccols[iy][ix];
-        }
-      }
-
-      // Compute residual SSE
-      let sse = 0;
-      for (let ix = 0; ix < mx; ix++) {
-        for (let iy = 0; iy < my; iy++) {
-          let pred = 0;
-          for (let a = 0; a < nx; a++) {
-            const bxa = Bx[ix][a];
-            if (bxa === 0) continue;
-            for (let b = 0; b < ny; b++) {
-              const byb = By[iy][b];
-              if (byb !== 0) pred += bxa * byb * c[a * ny + b];
-            }
-          }
-          const diff = zMat[ix][iy] - pred;
-          sse += diff * diff;
-        }
-      }
-      bestTx = tx;
-      bestTy = ty;
-      bestC = c;
-      bestRes = sse;
-      if (sse <= s) break;
-    }
-
-    super(bestTx, bestTy, bestC, kx, ky, bestRes);
+    // Exact tensor-product interpolation: solve along y rows, then along x columns
+    const knotsOn = (v: readonly number[], k: number, lo: number, hi: number): number[] => {
+      const plain = interpolationKnots(v, k, false);
+      return clampedKnots(plain.slice(k + 1, plain.length - k - 1), lo, hi, k);
+    };
+    const tx = knotsOn(xs, kx, xlo, xhi);
+    const ty = knotsOn(ys, ky, ylo, yhi);
+    const rowCoefs = zMat.map((row) => make_interp_spline(ys, row, ky, { t: ty }).c);
+    const colCoefs = ys.map(
+      (_, iy) =>
+        make_interp_spline(
+          xs,
+          rowCoefs.map((r) => r[iy]),
+          kx,
+          { t: tx }
+        ).c
+    );
+    // Row-major flat array c[ix * my + iy]
+    const c = xs.flatMap((_, ix) => colCoefs.map((col) => col[ix]));
+    super(tx, ty, c, kx, ky, 0);
   }
 }
 
@@ -517,13 +474,17 @@ export class RectBivariateSpline extends BivariateSpline {
  * (SciPy `scipy.interpolate.bisplrep` parity).
  *
  * Accepts 1-D arrays `(x, y, z)` of scattered or flattened-grid points (or 2-D meshgrid matrices
- * flattened automatically), fits a tensor-product B-spline of degrees `(kx, ky)` meeting the
- * smoothing target `s` via weighted QR least squares with progressive knot refinement.
+ * flattened automatically) and fits a tensor-product B-spline of degrees `(kx, ky)` with the
+ * FITPACK algorithm `surfit`: knots are added where the residual is largest until
+ * `sum (w * (z - S(x, y)))^2 <= s`, then the jumps of the highest derivatives are reduced until
+ * the sum equals `s` within the relative tolerance `0.001`. When `nxest` and `nyest` stop the
+ * search before that, the result is the least-squares spline on the knots found so far;
+ * `SmoothBivariateSpline` also reports the FITPACK status.
  *
  * @param x - x-coordinates (1-D array of length `m`, or 2-D array)
  * @param y - y-coordinates (same shape as `x`)
  * @param z - Function values (same shape as `x`)
- * @param options - Optional `{ w, xb, xe, yb, ye, kx, ky, s, tx, ty }`
+ * @param options - Optional `{ w, xb, xe, yb, ye, kx, ky, s, tx, ty, eps, nxest, nyest }`
  * @returns A {@link BivariateBSplineTuple} `{ tx, ty, c, kx, ky }`
  *
  * @example
@@ -589,108 +550,52 @@ export function bisplrep(
   if (!(xe > xb) || !(ye > yb)) {
     throw new RangeError('bisplrep: bounding box requires xe > xb and ye > yb');
   }
+  if (xs.some((v) => v < xb || v > xe) || ys.some((v) => v < yb || v > ye)) {
+    throw new RangeError('bisplrep: [xb, xe] x [yb, ye] must contain the data points');
+  }
+  const s = options.s ?? m - Math.sqrt(2 * m);
+  if (!Number.isFinite(s) || s < 0) {
+    throw new RangeError('bisplrep: s must be a finite non-negative number');
+  }
+  const eps = options.eps ?? 1e-16;
+  if (!(eps > 0 && eps < 1)) throw new RangeError('bisplrep: eps must be in (0, 1)');
+  if ((options.tx === undefined) !== (options.ty === undefined)) {
+    throw new RangeError('bisplrep: give both tx and ty, or neither');
+  }
 
-  // Fit helper for a fixed knot pair (tx, ty)
-  const fitFixedKnots = (tx: number[], ty: number[]): { c: number[]; sse: number } => {
-    const nx = tx.length - kx - 1;
-    const ny = ty.length - ky - 1;
-    const nCols = nx * ny;
-    const A: number[][] = Array.from({ length: m }, () => new Array<number>(nCols).fill(0));
-    const b = new Array<number>(m);
-    for (let p = 0; p < m; p++) {
-      const wp = weights[p];
-      b[p] = wp * zs[p];
-      const bx = evalBSplineBasisOrder(tx, kx + 1, xs[p]);
-      const by = evalBSplineBasisOrder(ty, ky + 1, ys[p]);
-      for (let i = 0; i <= kx; i++) {
-        const ix = bx.span - kx + i;
-        if (ix < 0 || ix >= nx || bx.values[i] === 0) continue;
-        const wbx = wp * bx.values[i];
-        for (let j = 0; j <= ky; j++) {
-          const iy = by.span - ky + j;
-          if (iy >= 0 && iy < ny && by.values[j] !== 0) {
-            A[p][ix * ny + iy] = wbx * by.values[j];
-          }
-        }
-      }
+  const axis = (
+    data: number[],
+    k: number,
+    lo: number,
+    hi: number,
+    knots: SplineVectorInput | undefined,
+    limit: number | undefined,
+    name: 'x' | 'y'
+  ): SurfaceAxis => {
+    if (limit !== undefined && (!Number.isInteger(limit) || limit < 2 * k + 2)) {
+      throw new RangeError(`bisplrep: n${name}est must be an integer >= ${2 * k + 2}`);
     }
-    const c = solveLeastSquaresQR(A, b, 'bisplrep');
-    let sse = 0;
-    for (let p = 0; p < m; p++) {
-      let pred = 0;
-      const row = A[p];
-      for (let col = 0; col < nCols; col++) pred += row[col] * c[col];
-      const r = b[p] - pred;
-      sse += r * r;
+    const size = Math.floor(k + Math.sqrt(s === 0 ? 3 * m : m / 2));
+    const nest = s === 0 ? size : Math.max(limit ?? size, 2 * k + 3);
+    let inner: number[] = [];
+    if (knots !== undefined) {
+      const t = toNumericArray('bisplrep', knots, `t${name}`);
+      assertNonDecreasing('bisplrep', t, 2 * k + 2, `t${name}`);
+      inner = t.slice(k + 1, t.length - k - 1);
+      assertStrictIncreasing('bisplrep', [lo, ...inner, hi], 2, `t${name}`);
     }
-    return { c, sse };
+    return { data, lo, hi, k, inner, nest };
   };
-
-  if (options.tx !== undefined && options.ty !== undefined) {
-    const tx = toNumericArray('bisplrep', options.tx, 'tx');
-    const ty = toNumericArray('bisplrep', options.ty, 'ty');
-    assertNonDecreasing('bisplrep', tx, 2 * kx + 2, 'tx');
-    assertNonDecreasing('bisplrep', ty, 2 * ky + 2, 'ty');
-    const { c } = fitFixedKnots(tx, ty);
-    return { tx, ty, c, kx, ky };
-  }
-
-  // Detect exact rectangular grid layout for fast exact tensor-product fit when s === 0
-  const s = options.s ?? Math.max(0, m - Math.sqrt(2 * m));
-  const uniqueX = Array.from(new Set(xs)).sort((a, b) => a - b);
-  const uniqueY = Array.from(new Set(ys)).sort((a, b) => a - b);
-  if (
-    s === 0 &&
-    options.w === undefined &&
-    uniqueX.length * uniqueY.length === m &&
-    uniqueX.length > kx &&
-    uniqueY.length > ky
-  ) {
-    const xIndex = new Map<number, number>(uniqueX.map((v, idx) => [v, idx]));
-    const yIndex = new Map<number, number>(uniqueY.map((v, idx) => [v, idx]));
-    const zGrid: number[][] = Array.from({ length: uniqueX.length }, () =>
-      new Array<number>(uniqueY.length).fill(NaN)
-    );
-    let complete = true;
-    for (let p = 0; p < m; p++) {
-      const ix = xIndex.get(xs[p]);
-      const iy = yIndex.get(ys[p]);
-      if (ix === undefined || iy === undefined) {
-        complete = false;
-        break;
-      }
-      zGrid[ix][iy] = zs[p];
-    }
-    if (complete && zGrid.every((row) => row.every((v) => !Number.isNaN(v)))) {
-      const rbs = new RectBivariateSpline(uniqueX, uniqueY, zGrid, { kx, ky, s: 0 });
-      return rbs.tck;
-    }
-  }
-
-  // Progressive knot refinement on [xb, xe] x [yb, ye] until weighted SSE <= s
-  const maxIntX = Math.max(0, Math.min(uniqueX.length - kx - 1, Math.floor(Math.sqrt(m)) - kx));
-  const maxIntY = Math.max(0, Math.min(uniqueY.length - ky - 1, Math.floor(Math.sqrt(m)) - ky));
-  let bestTx = clampedUniformKnots(xb, xe, kx, 0);
-  let bestTy = clampedUniformKnots(yb, ye, ky, 0);
-  let bestC: number[] = [];
-
-  const maxStep = Math.max(maxIntX, maxIntY);
-  for (let step = 0; step <= maxStep; step++) {
-    const nIntX = Math.min(step, maxIntX);
-    const nIntY = Math.min(step, maxIntY);
-    const nx = nIntX + kx + 1;
-    const ny = nIntY + ky + 1;
-    if (nx * ny > m) break;
-    const tx = clampedUniformKnots(xb, xe, kx, nIntX);
-    const ty = clampedUniformKnots(yb, ye, ky, nIntY);
-    const { c, sse } = fitFixedKnots(tx, ty);
-    bestTx = tx;
-    bestTy = ty;
-    bestC = c;
-    if (sse <= s) break;
-  }
-
-  return { tx: bestTx, ty: bestTy, c: bestC, kx, ky };
+  const fit = fitTensorSurface(
+    axis(xs, kx, xb, xe, options.tx, options.nxest, 'x'),
+    axis(ys, ky, yb, ye, options.ty, options.nyest, 'y'),
+    zs,
+    weights,
+    options.tx === undefined ? s : null,
+    eps,
+    'bisplrep'
+  );
+  return { tx: fit.tx, ty: fit.ty, c: fit.c, kx, ky };
 }
 
 /**

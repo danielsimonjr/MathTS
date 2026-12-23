@@ -1122,7 +1122,9 @@ describe('Issue #1624: Edge cases and clear TypeError/RangeError contracts', () 
     expect(() => fold('f', [])).toThrow(RangeError);
     expect(() => LogicalExpand('')).toThrow(TypeError);
     expect(() => CylindricalDecomposition('', 'x')).toThrow(TypeError);
-    expect(() => CylindricalDecomposition('x > 0', ['x', 'y', 'z'])).toThrow(RangeError);
+    // #1625: three and more variables are supported; a function without a polynomial form is not.
+    expect(CylindricalDecomposition('x > 0', ['x', 'y', 'z'])).toBe('x > 0');
+    expect(() => CylindricalDecomposition('sin(x) > 0', ['x', 'y', 'z'])).toThrow(RangeError);
     expect(() => Factor('x^2 + 1', { modulus: 4 })).toThrow(RangeError); // non-prime modulus
     // #1628 extended chebyshevU to negative and fractional orders matching SciPy/mpmath/Mathematica (U_{-1}(x) = 0).
     expect(chebyshevU(-1, 0.5)).toBe(0);

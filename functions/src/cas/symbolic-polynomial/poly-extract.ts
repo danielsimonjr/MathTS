@@ -12,6 +12,7 @@
  * @packageDocumentation
  */
 
+import { gcdWithExtension } from '../number-fields/extension-factor.js';
 import {
   coefficientList as numericCoefficientList,
   degree as numericDegree,
@@ -502,7 +503,7 @@ function symbolicResultantMPoly(
 }
 
 /** Extract two polynomials in `variable` into a common exact parameter ring `Q[paramVars]`. */
-function extractPairInCommonRing(
+export function extractPairInCommonRing(
   pExpr: string,
   qExpr: string,
   variable: string
@@ -689,6 +690,11 @@ export function Discriminant(
 export interface PolynomialGCDOptions {
   /** Optional prime integer modulus `p >= 2` to compute the GCD over `F_p`. */
   modulus?: number;
+  /**
+   * Algebraic number(s) to add to the rationals for univariate polynomials, e.g. `'sqrt(2)'` or
+   * `['sqrt(2)', 'i']`; `'auto'` takes those in the coefficients. The result is monic.
+   */
+  extension?: string | readonly string[];
 }
 
 function isPrimeMod(p: number): boolean {
@@ -713,7 +719,7 @@ function isPrimeMod(p: number): boolean {
  *
  * @param p - First polynomial expression string or numeric coefficient vector
  * @param q - Second polynomial expression string or numeric coefficient vector
- * @param options - Optional `{ modulus?: number }`
+ * @param options - Optional `{ modulus?: number, extension?: string | string[] }`
  * @returns Exact GCD polynomial string (or numeric coefficient array for numeric vectors)
  */
 export function PolynomialGCD(
@@ -732,6 +738,16 @@ export function PolynomialGCD(
   const pSrc = assertNonEmptyString('PolynomialGCD', 'p', p);
   const qSrc = assertNonEmptyString('PolynomialGCD', 'q', q);
   const allVars = [...new Set([...variables(pSrc), ...variables(qSrc)])].sort();
+
+  if (options?.extension !== undefined) {
+    if (options.modulus !== undefined) {
+      throw new RangeError('PolynomialGCD: modulus and extension cannot be used together');
+    }
+    if (allVars.length > 1) {
+      throw new RangeError('PolynomialGCD: an extension requires univariate polynomials');
+    }
+    return gcdWithExtension(pSrc, qSrc, allVars[0] ?? 'x', options.extension, 'PolynomialGCD');
+  }
 
   if (options?.modulus !== undefined) {
     const mod = options.modulus;

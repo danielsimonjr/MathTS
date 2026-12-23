@@ -87,12 +87,8 @@ export {
   wigner6j,
   sphericalHarmonic,
 } from './wave-and-other/angular-momentum.js';
-export {
-  hurwitzZeta,
-  dirichletEta,
-  bernoulliPolynomial,
-  eulerPolynomial,
-} from './gamma-zeta/hurwitz-eta-bernoulli-euler.js';
+export { hurwitzZeta, dirichletEta } from './gamma-zeta/hurwitz-eta-bernoulli-euler.js';
+export { bernoulliPolynomial, eulerPolynomial } from './gamma-zeta/bernoulli-euler-polynomials.js';
 export { wrightOmega } from './faddeeva.js';
 export {
   eulergamma,
@@ -381,3 +377,104 @@ export {
   mathieuSPrime,
 } from './ode-functions/mathieu-modified-and-general.js';
 export { PauliMatrix } from './wave-and-other/pauli-matrix.js';
+
+// Special functions of the SciPy and Wolfram long tail, part 1 (#1629).
+export { aiZeros, biZeros, AiryAiZero, AiryBiZero } from './bessel/airy-zeros.js';
+export type { AiZeros, BiZeros } from './bessel/airy-zeros.js';
+export { AngerJ, besselpoly, h1vp } from './bessel/bessel-integrals-anger.js';
+export { DirichletBeta, DirichletLambda } from './gamma-zeta/dirichlet-beta-lambda.js';
+export {
+  boxcox1p,
+  boxcoxTransform,
+  cosdg,
+  cosm1,
+  cotdg,
+  ellipkm1,
+  exp10,
+  exprel,
+  factorialk,
+  gammasgn,
+} from './gamma-zeta/elementary-helpers.js';
+export type { FactorialkOptions } from './gamma-zeta/elementary-helpers.js';
+export { GeneralizedPolyLog } from './gamma-zeta/generalized-polylog.js';
+export {
+  chebyc,
+  chebys,
+  chebyt,
+  chebyu,
+  gegenbauer,
+  genlaguerre,
+} from './gamma-zeta/orthopoly-objects.js';
+export {
+  assocLaguerre,
+  assocLegendrePAll,
+  evalChebyc,
+  evalChebys,
+  evalGenlaguerre,
+  evalHermitenorm,
+  evalShChebyt,
+  evalShChebyu,
+  evalShJacobi,
+  evalShLegendre,
+} from './gamma-zeta/orthopoly-values.js';
+export type { AssocLegendrePAllOptions } from './gamma-zeta/orthopoly-values.js';
+export { AppellF1, AppellF2, AppellF3, AppellF4 } from './integrals-and-elliptic/appell-series.js';
+export { BilateralHypergeometricPFQ } from './integrals-and-elliptic/bilateral-hypergeometric.js';
+export {
+  carlsonRE,
+  carlsonRG,
+  carlsonRK,
+  carlsonRM,
+  elliprg,
+} from './integrals-and-elliptic/carlson-complex.js';
+export {
+  EllipticExp,
+  EllipticExpPrime,
+  EllipticLog,
+} from './integrals-and-elliptic/elliptic-curve-log.js';
+export {
+  ellipHarm,
+  ellipHarm2,
+  ellipNormal,
+} from './integrals-and-elliptic/ellipsoidal-harmonics.js';
+export {
+  erfZeros,
+  FresnelF,
+  FresnelG,
+  fresnelcZeros,
+  fresnelsZeros,
+  fresnelZeros,
+} from './integrals-and-elliptic/erf-fresnel-extra.js';
+export type { FresnelZeros } from './integrals-and-elliptic/erf-fresnel-extra.js';
+export {
+  DedekindEta,
+  EllipticNomeQ,
+  EllipticThetaPrime,
+} from './integrals-and-elliptic/modular-theta-nome.js';
+export { CoulombH2 } from './wave-and-other/coulomb-h2.js';
+export {
+  beip,
+  beipZeros,
+  beiZeros,
+  berp,
+  berpZeros,
+  berZeros,
+} from './wave-and-other/kelvin-ber-bei-zeros.js';
+// Generalised functions (#1622)
+export {
+  dirac,
+  diracDelta,
+  diracComb,
+  discreteIndicator,
+  heavisideTheta,
+  heavisideLambda,
+  heavisidePi,
+  unitStep,
+  unitBox,
+  unitTriangle,
+  ramp,
+  rectangularPulse,
+  triangularPulse,
+} from './generalized-functions/steps-and-impulses.js';
+// Dilogarithm and offset logarithmic integral (#1625)
+export { dilog, Li } from './integrals-and-elliptic/dilog-and-offset-li.js';

@@ -10,7 +10,7 @@
  */
 
 import {
-  trim,
+  trimIntPoly,
   degree,
   lc,
   isZero,
@@ -32,7 +32,7 @@ function modP(a: bigint, p: bigint): bigint {
  * (highest-degree) zero coefficients. Does not mutate the input.
  */
 export function reduceModP(a: IntPoly, p: bigint): IntPoly {
-  return trim(a.map((c) => modP(c, p)));
+  return trimIntPoly(a.map((c) => modP(c, p)));
 }
 
 /** `a + b` over 𝔽_p, coefficients reduced into `[0, p)`. */
@@ -84,7 +84,7 @@ export function makeMonicP(a: IntPoly, p: bigint): IntPoly {
     return [];
   }
   const inv = invModP(lc(t), p);
-  return trim(t.map((c) => modP(c * inv, p)));
+  return trimIntPoly(t.map((c) => modP(c * inv, p)));
 }
 
 /**
@@ -109,9 +109,9 @@ export function divmodP(a: IntPoly, b: IntPoly, p: bigint): { q: IntPoly; r: Int
     for (let i = 0; i <= db; i += 1) {
       rem[shift + i] = modP(rem[shift + i] - coeff * tb[i], p);
     }
-    rem = trim(rem);
+    rem = trimIntPoly(rem);
   }
-  return { q: trim(q), r: rem };
+  return { q: trimIntPoly(q), r: rem };
 }
 
 /**
@@ -219,7 +219,7 @@ function* trialPolys(p: bigint): Generator<IntPoly> {
         kk /= p;
       }
       poly[deg] = 1n;
-      yield trim(poly);
+      yield trimIntPoly(poly);
     }
     deg += 1;
   }

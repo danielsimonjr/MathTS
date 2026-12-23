@@ -81,6 +81,8 @@ export interface DistributionSpec {
   mgf?: (t: f64) => f64;
   /** Optional closed-form central MGF `E[exp(t * (X - mu))]`. */
   cmgf?: (t: f64) => f64;
+  /** Optional closed-form cumulant generating function `log E[exp(t * X)]`. */
+  cgf?: (t: f64) => f64;
   /** Optional closed-form factorial MGF `E[t^X]`. */
   fmgf?: (t: f64) => f64;
   /** Optional closed-form `n`-th cumulant `kappa_n` for `n >= 1`. */
@@ -489,6 +491,8 @@ export function buildDistribution(spec: DistributionSpec): Distribution {
       return expect((x) => Math.exp(t * x));
     });
 
+  const cgf: (t: f64) => f64 = spec.cgf ?? ((t: f64): f64 => Math.log(mgf(t)));
+
   const cmgf: (t: f64) => f64 =
     spec.cmgf ??
     ((t: f64): f64 => {
@@ -575,6 +579,7 @@ export function buildDistribution(spec: DistributionSpec): Distribution {
       characteristicFunction,
       mgf,
       cmgf,
+      cgf,
       fmgf,
       cumulant,
       withLocScale: withLocScaleMethod,
@@ -703,6 +708,7 @@ export function withLocScale(dist: Distribution, loc: f64 = 0, scale: f64 = 1): 
       return Math.exp(loc * t) * dist.mgf(scale * t);
     },
     cmgf: (t: f64) => dist.cmgf(scale * t),
+    cgf: (t: f64) => (t === 0 ? 0 : loc * t + dist.cgf(scale * t)),
     fmgf: (t: f64) => {
       if (Number.isNaN(t)) return NaN;
       if (t === 1) return 1;

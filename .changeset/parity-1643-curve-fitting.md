@@ -1,0 +1,5 @@
+---
+'@danielsimonjr/mathts-functions': minor
+---
+
+Implement the curve fitting and regression family #1643: fit objects (`fittype`, `cfit`, `sfit`, `fitCurve`, `fitSurface`, `confint`, `predint`, with `differentiate` and `integrate` methods), nonlinear regression (`nlinfit`, `nlparci`, `nlpredci`, `fitnlm`, `NonLinearModel`, `profileLikelihood`), nonlinear mixed effects (`nlmefit`, `nlmefitsa`), Mathcad fits (`genfit`, `LeastSquaresFit`, `confidence`, `linfit`, `lnfit`, `pwrfit`, `lgsfit`, `sinfit`, `medfit`, `multidfit`, `rationalfit`, `rationalfitnp`), multivariate polynomial regression (`polycoeff`, `polyfitc`, `polyfitstat`), the Wolfram `Fit`, NIPALS principal components (`Nipals`, `Nipals2`, `scores`, `loadings`, `PCAeigenvals`, `PCAvariance`), and data preparation (`prepareCurveData`, `prepareSurfaceData`, `excludedata`, `filterNaN`, `markNaN`, `matchNaN`, `IsNaN`, `trim`, `Grubbs`, `GrubbsClassic`, `ThreeSigma`, `localmax`, `localmin`, `DWS`). `expfit` takes `{ offset: true }`, `logfit` takes `{ shift: true }`, `polyfit` takes several variables or a list of terms, and `loess` takes `{ span, degree }` and then returns a model.

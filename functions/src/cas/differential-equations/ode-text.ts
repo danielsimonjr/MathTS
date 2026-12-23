@@ -4,8 +4,17 @@
  * @packageDocumentation
  */
 
-import { type Sx, sxFreeSymbols } from '../exact-expression/sx.js';
 import {
+  type Sx,
+  sxAdd,
+  sxFreeSymbols,
+  sxInteger,
+  sxMapChildren,
+  sxMul,
+  sxSym,
+} from '../exact-expression/sx.js';
+import {
+  differentiateSx,
   parseEquationSx,
   parseSx,
   requireVariable,
@@ -15,6 +24,40 @@ import {
 
 /** The symbol of the `k`-th derivative of a function in a parsed equation. */
 export const derivativeName = (y: string, k: number): string => `${y}_d${k}_`;
+
+/** The function and the order of a {@link derivativeName} symbol, or null for another symbol. */
+export function readDerivativeName(symbol: string): { fn: string; order: number } | null {
+  const m = /^(.+)_d(\d+)_$/.exec(symbol);
+  return m === null ? null : { fn: m[1], order: Number(m[2]) };
+}
+
+/** `d/dx` of an expression that holds {@link derivativeName} symbols. */
+export function totalDerivative(e: Sx, x: string): Sx {
+  const parts = [differentiateSx(e, x)];
+  for (const s of sxFreeSymbols(e)) {
+    const d = readDerivativeName(s);
+    if (d === null) continue;
+    parts.push(sxMul(differentiateSx(e, s), sxSym(derivativeName(d.fn, d.order + 1))));
+  }
+  return sxAdd(...parts);
+}
+
+/** Work out `diff(u, x)` and `diff(u, x, n)` of expressions, such as `diff(x*y(x), x)`. */
+function resolveDerivatives(e: Sx, x: string, caller: string): Sx {
+  const n = sxMapChildren(e, (c) => resolveDerivatives(c, x, caller));
+  if (n.kind !== 'call' || n.fn !== 'diff') return n;
+  const [u, ...by] = n.args;
+  let order = by.length === 0 ? 1 : 0;
+  by.forEach((v, k) => {
+    const times = sxInteger(v);
+    if (v.kind === 'sym' && v.name === x) order++;
+    else if (times !== null && times >= 0 && times <= 50) order += times - (k === 0 ? 0 : 1);
+    else throw new RangeError(`${caller}: diff(...) must be a derivative by ${x}`);
+  });
+  let out = u;
+  for (let k = 0; k < order; k++) out = totalDerivative(out, x);
+  return out;
+}
 
 /** An initial or boundary condition `y^(order)(at) = value`. */
 export interface OdeCondition {
@@ -62,10 +105,10 @@ const splitArgs = (text: string): string[] => {
 };
 
 /**
- * Replace `y''`, `y''(x)`, `diff(y(x), x, 2)`, `diff(y, x, x)` and `y(x)` with symbols. `points`
+ * Replace `y''`, `y''(x)`, `diff(y(x), x, 2)`, `diff(y, x, x)`, `diff(y(x), 2)` and `y(x)` with symbols. `points`
  * collects function values at other places than the variable.
  */
-function replaceDerivatives(
+export function replaceDerivatives(
   text: string,
   names: readonly string[],
   x: string,
@@ -89,7 +132,8 @@ function replaceDerivatives(
       const [inner, ...by] = splitArgs(text.slice(end + 1, stop - 1));
       const name = inner.replace(/\(\s*[A-Za-z_]\w*\s*\)$/, '').trim();
       if (names.includes(name)) {
-        let order = 0;
+        // MATLAB's diff(y(x), 2) names no variable.
+        let order = /^\d+$/.test(by[0] ?? '') ? Number(by.shift()) : 0;
         for (let k = 0; k < by.length; k++) {
           if (by[k] !== x) {
             throw new SyntaxError(`${caller}: "${text.slice(i, stop)}" is no derivative by ${x}`);
@@ -182,7 +226,8 @@ export function readOdeProblem(
       });
       continue;
     }
-    const e = parseEquationSx(plain, caller);
+    const read = parseEquationSx(plain, caller);
+    const e = /\bdiff\b/.test(plain) ? resolveDerivatives(read, x, caller) : read;
     out.equations.push(e);
     const used = sxFreeSymbols(e);
     names.forEach((y, j) => {

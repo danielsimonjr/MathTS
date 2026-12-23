@@ -2365,7 +2365,7 @@ export function fitlmcens(
         g[p] += 1;
       } else if (flags[i] === 1) {
         // d/dz [-log(1 - Phi(z))] = phi(z) / (1 - Phi(z)) (inverse Mills ratio)
-        const sf = Math.max(1 - smNormalCdf(z), Number.MIN_VALUE);
+        const sf = Math.max(smNormalCdf(-z), Number.MIN_VALUE);
         const imr = z < 6 ? smNormalPdf(z) / sf : z + 1 / z - 2 / (z * z * z);
         dNllDz = imr;
       } else {

@@ -195,6 +195,7 @@ export {
   acos,
   atan,
   atan2,
+  atan2xy,
   acsc,
   asec,
   acot,
@@ -720,6 +721,12 @@ export * from './array-creation/index.js';
 
 // Elementwise selection, predicates, comparisons, rounding options, and string helpers (#1608).
 export * from './array-ops/index.js';
+
+// Index, NaN-aware, percentile and cumulative reductions along an axis (#1609).
+export * from './axis-reductions/index.js';
+
+// Indexing helpers, element replacement, binning and table lookup (#1612).
+export * from './indexing-binning/index.js';
 
 // Sorting, searching, partitioning, unique, membership, and set operations (#1610).
 export * from './sorting-sets/index.js';

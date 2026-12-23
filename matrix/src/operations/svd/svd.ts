@@ -265,7 +265,7 @@ function handleZero(
  * rotations. Returns the pre-sort `{ d, U, V }` so the shared tail (positive-σ /
  * sort / transpose) applies unchanged.
  */
-function jacobiSVD(A: number[][]): { d: number[]; U: number[][]; V: number[][] } {
+export function jacobiSVD(A: number[][]): { d: number[]; U: number[][]; V: number[][] } {
   const m = A.length;
   const n = A[0].length;
   const W = A.map((row) => row.slice()); // m×n; columns converge to σ·u

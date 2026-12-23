@@ -23,6 +23,7 @@ import {
   add,
   bignumber,
   codataUncertainty,
+  coulomb,
   divide,
   evaluate,
   fineStructure,
@@ -38,7 +39,7 @@ import {
 } from '../../src/index.js';
 
 /** `evaluate` typed as returning `unknown`: a constant evaluates to a number, a BigNumber or a Unit. */
-const ev = (expr: string): unknown => evaluate(expr);
+const ev = (expr: string, scope?: Record<string, unknown>): unknown => evaluate(expr, scope);
 
 /** CODATA 2022 values of the three constants (scipy.constants, as in the CODATA 2022 guard). */
 const DIMENSIONLESS: Record<string, { value: number; text: string; unc: number }> = {
@@ -285,7 +286,8 @@ describe('identities between the CODATA 2022 constants (value and unit)', () => 
   });
   for (const [name, rhs] of Object.entries(IDENTITIES)) {
     it(`${name} = ${rhs}`, () => {
-      const ratio = ev(`${name} / (${rhs})`);
+      // In an expression `coulomb` is the unit (#1711), so this row binds the exported constant.
+      const ratio = ev(`${name} / (${rhs})`, name === 'coulomb' ? { coulomb } : {});
       // Equal dimensions divide to a plain number.
       expect(typeof ratio).toBe('number');
       let tolerance = 3 * relUnc(name);

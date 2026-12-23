@@ -18,6 +18,7 @@
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
+  betaincClosedScalar,
   betaincScalar,
   gammaincScalar,
   gammaincpScalar,
@@ -59,7 +60,8 @@ function f64TernaryAlias(
   return out;
 }
 
-function betaincinvScalar(a: number, b: number, y: number): number {
+/** Scalar kernel of {@link betaincinv}. */
+export function betaincinvScalar(a: number, b: number, y: number): number {
   if (Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(y)) return NaN;
   if (!(a > 0) || !(b > 0) || y < 0 || y > 1) return NaN;
   if (!Number.isFinite(a) || !Number.isFinite(b)) return NaN;
@@ -90,6 +92,8 @@ function betaincinvScalar(a: number, b: number, y: number): number {
       const denom = 1 - 0.5 * newton * hRatio;
       const step = Math.abs(denom) > 0.2 ? newton / denom : newton;
       const candidate = x - step;
+      // The step is below the spacing of x: the iteration has converged.
+      if (candidate === x) return x;
       if (candidate > lo && candidate < hi) next = candidate;
     }
     const delta = Math.abs(next - x);
@@ -163,6 +167,8 @@ function gammaincinvScalar(a: number, y: number, tail: 'lower' | 'upper' = 'lowe
       const denom = 1 - 0.5 * newton * hRatio;
       const step = Math.abs(denom) > 0.2 ? newton / denom : newton;
       const candidate = x - step;
+      // The step is below the spacing of x: the iteration has converged.
+      if (candidate === x) return x;
       if (candidate > lo && candidate < hi) next = candidate;
     }
     const delta = Math.abs(next - x);
@@ -226,7 +232,7 @@ export function bdtr(k: number, n: number, p: number): number {
   if (fk >= n) return 1;
   if (p === 0) return 1;
   if (p === 1) return 0;
-  return betaincScalar(n - fk, fk + 1, 1 - p);
+  return betaincClosedScalar(1 - p, n - fk, fk + 1, p);
 }
 
 /**
@@ -358,7 +364,7 @@ export function nbdtr(k: number, n: number, p: number): number {
   if (k === Infinity) return 1;
   if (p === 0) return 0;
   if (p === 1) return 1;
-  return betaincScalar(n, Math.floor(k) + 1, p);
+  return betaincClosedScalar(p, n, Math.floor(k) + 1, 1 - p);
 }
 
 /**

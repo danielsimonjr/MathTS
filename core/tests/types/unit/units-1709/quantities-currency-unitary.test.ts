@@ -515,6 +515,32 @@ describe('UnitaryMatrix and UnitaryMatrixQ (SciPy polar oracle, #1709)', () => {
   });
 });
 
+describe('UnitaryMatrixQ options (#1704)', () => {
+  it('normalized: false accepts orthogonal columns of any length', () => {
+    // Columns (1, i) and (i, 1): the inner product is conj(1)·i + conj(i)·1 = 0.
+    const A = [
+      [new Complex(1, 0), new Complex(0, 1)],
+      [new Complex(0, 1), new Complex(1, 0)],
+    ];
+    expect(UnitaryMatrixQ(A)).toBe(false);
+    expect(UnitaryMatrixQ(A, { normalized: false })).toBe(true);
+    expect(UnitaryMatrixQ([[1.001]], { tolerance: 0.01 })).toBe(true);
+    expect(
+      UnitaryMatrixQ(
+        [
+          [1, 1],
+          [0, 1],
+        ],
+        { normalized: false }
+      )
+    ).toBe(false);
+    expect(() => Reflect.apply(UnitaryMatrixQ, undefined, [A, { normalized: 1 }])).toThrow(
+      TypeError
+    );
+    expect(() => UnitaryMatrixQ(A, { tolerance: -1 })).toThrow(RangeError);
+  });
+});
+
 describe('evaluateWithUnits and symbolicUnits (#1709)', () => {
   it('evaluates expressions with units and built-in CODATA constants', () => {
     const energy = evaluateWithUnits('m * c^2', { m: '1 kg' }, { targetUnit: 'J' });

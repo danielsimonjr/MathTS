@@ -201,48 +201,64 @@ function _carlsonRD(x: f64, y: f64, z: f64): f64 {
   return 3.0 * sum + fac / (zz * zz * Math.sqrt(zz));
 }
 
+/** `RC(1, 1 + e)` for `e > -1`. */
+function _carlsonRCNearOne(e: f64): f64 {
+  if (Math.abs(e) < 1e-3) {
+    // atan(sqrt(e)) / sqrt(e)
+    return 1.0 - e * (1.0 / 3.0 - e * (1.0 / 5.0 - e * (1.0 / 7.0 - e * (1.0 / 9.0 - e * (1.0 / 11.0 - e / 13.0)))));
+  }
+  const root: f64 = Math.sqrt(Math.abs(e));
+  return (e > 0.0 ? Math.atan(root) : Math.atanh(root)) / root;
+}
+
+/** RJ by the duplication theorem of B. C. Carlson, Numer. Algorithms 10 (1995), algorithm 4. */
 function _carlsonRJ(x: f64, y: f64, z: f64, p: f64): f64 {
-  if (x < 0.0 || y < 0.0 || z < 0.0 || p == 0.0) return NaN;
+  if (x < 0.0 || y < 0.0 || z < 0.0 || !(p > 0.0)) return NaN;
   let xx: f64 = x;
   let yy: f64 = y;
   let zz: f64 = z;
   let pp: f64 = p;
   let sum: f64 = 0.0;
   let fac: f64 = 1.0;
-  for (let i: i32 = 0; i < 50; i++) {
+  // (p - x)(p - y)(p - z) / 64^i, as three factors so that the product keeps its range
+  let deltaX: f64 = p - x;
+  let deltaY: f64 = p - y;
+  let deltaZ: f64 = p - z;
+  for (let i: i32 = 0; i < 1100; i++) {
+    const ave: f64 = (xx + yy + zz + 2.0 * pp) / 5.0;
+    const dx: f64 = 1.0 - xx / ave;
+    const dy: f64 = 1.0 - yy / ave;
+    const dz: f64 = 1.0 - zz / ave;
+    // The terms of order 6 that the series leaves out are below the rounding error.
+    if (Math.max(Math.max(Math.abs(dx), Math.abs(dy)), Math.max(Math.abs(dz), Math.abs(1.0 - pp / ave))) < 1.5e-3) {
+      const dp: f64 = -(dx + dy + dz) / 2.0;
+      const p2: f64 = dp * dp;
+      const e2: f64 = dx * dy + dx * dz + dy * dz - 3.0 * p2;
+      const e3: f64 = dx * dy * dz + 2.0 * e2 * dp + 4.0 * p2 * dp;
+      const e4: f64 = (2.0 * dx * dy * dz + e2 * dp + 3.0 * p2 * dp) * dp;
+      const e5: f64 = dx * dy * dz * p2;
+      const series: f64 = 1.0 - 3.0 * e2 / 14.0 + e3 / 6.0 + 9.0 * e2 * e2 / 88.0 -
+        3.0 * e4 / 22.0 - 9.0 * e2 * e3 / 52.0 + 3.0 * e5 / 26.0;
+      return 6.0 * sum + (fac * series) / (ave * Math.sqrt(ave));
+    }
     const sx: f64 = Math.sqrt(xx);
     const sy: f64 = Math.sqrt(yy);
     const sz: f64 = Math.sqrt(zz);
+    const sp: f64 = Math.sqrt(pp);
+    const e: f64 = (deltaX / ((sp + sx) * (sp + sx))) * (deltaY / ((sp + sy) * (sp + sy))) *
+      (deltaZ / ((sp + sz) * (sp + sz)));
+    sum += (fac / (sp + sx) / (sp + sy) / (sp + sz)) * _carlsonRCNearOne(e);
     const lam: f64 = sx * sy + sy * sz + sz * sx;
-    const alpha: f64 = pp * (sx + sy + sz) + sx * sy * sz;
-    const alpha2: f64 = alpha * alpha;
-    const beta: f64 = pp * (pp + lam) * (pp + lam);
-    sum += fac * _carlsonRC(alpha2, beta);
     fac /= 4.0;
+    deltaX /= 4.0;
+    deltaY /= 4.0;
+    deltaZ /= 4.0;
     xx = (xx + lam) / 4.0;
     yy = (yy + lam) / 4.0;
     zz = (zz + lam) / 4.0;
     pp = (pp + lam) / 4.0;
-    const ave: f64 = (xx + yy + zz + pp + pp) / 5.0;
-    const dx: f64 = (ave - xx) / ave;
-    const dy: f64 = (ave - yy) / ave;
-    const dz: f64 = (ave - zz) / ave;
-    const dp: f64 = (ave - pp) / ave;
-    if (Math.abs(dx) < 1e-16 && Math.abs(dy) < 1e-16 &&
-        Math.abs(dz) < 1e-16 && Math.abs(dp) < 1e-16) {
-      const xyz: f64 = dx * dy + dy * dz + dz * dx;
-      const p2: f64 = dp * dp;
-      const e2: f64 = xyz - 3.0 * p2;
-      const e3: f64 = dx * dy * dz + 2.0 * xyz * dp - 3.0 * p2 * dp;
-      const e4: f64 = (2.0 * dx * dy * dz + xyz * dp + 3.0 * p2 * dp) * dp;
-      const e5: f64 = dx * dy * dz * p2;
-      return 3.0 * sum +
-        fac * (1.0 + e2 * (-3.0 / 14.0) + e3 / 6.0 + e2 * e2 * (9.0 / 88.0) -
-          e4 * (45.0 / 132.0) + e5 * (-5.0 / 44.0) + e3 * e2 * (-3.0 / 44.0)) /
-        (ave * ave * Math.sqrt(ave));
-    }
   }
-  return 3.0 * sum + fac / (pp * pp * Math.sqrt(pp));
+  return NaN;
 }
 
 // ===========================================================================

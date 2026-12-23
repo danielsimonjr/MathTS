@@ -50,13 +50,35 @@ function readCount(fn: string, name: string, value: unknown): number {
 }
 
 /** The numbers of a statistic: a number, or a nested array read row by row. */
-function flattenStatistic(fn: string, value: unknown): number[] {
+export function flattenStatistic(fn: string, value: unknown): number[] {
   if (typeof value === 'number') return [value];
   if (Array.isArray(value)) return value.flatMap((v: unknown) => flattenStatistic(fn, v));
   if (ArrayBuffer.isView(value) && !(value instanceof DataView)) {
     return Array.from(value as Float64Array, Number);
   }
   throw new TypeError(`${fn}: bootfun must return a number or an array of numbers`);
+}
+
+/** The data sets of a bootstrap, checked for the same positive number of observations. */
+export function columnsOf(
+  fn: string,
+  data: readonly unknown[] | { sets: readonly (readonly unknown[])[] }
+): unknown[][] {
+  if (typeof data !== 'object' || data === null)
+    throw new TypeError(`${fn}: data must be an array`);
+  const sets: readonly unknown[] = 'sets' in data ? data.sets : [data];
+  const columns = sets.map((set) => {
+    if (Array.isArray(set)) return set as unknown[];
+    if (ArrayBuffer.isView(set) && !(set instanceof DataView))
+      return Array.from(set as Float64Array);
+    throw new TypeError(`${fn}: data must be an array`);
+  });
+  const n = columns[0]?.length ?? 0;
+  if (n === 0) throw new RangeError(`${fn}: data must not be empty`);
+  if (columns.some((c) => c.length !== n)) {
+    throw new RangeError(`${fn}: the data sets must have the same number of observations`);
+  }
+  return columns;
 }
 
 /**
@@ -101,18 +123,8 @@ export function bootstrp(
   assertOptions(fn, options, ['weights', 'stream', 'seed']);
   const replicates = readCount(fn, 'nboot', nboot);
   if (typeof bootfun !== 'function') throw new TypeError(`${fn}: bootfun must be a function`);
-  const sets: readonly unknown[] = 'sets' in data ? data.sets : [data];
-  const columns = sets.map((set) => {
-    if (Array.isArray(set)) return set as unknown[];
-    if (ArrayBuffer.isView(set) && !(set instanceof DataView))
-      return Array.from(set as Float64Array);
-    throw new TypeError(`${fn}: data must be an array`);
-  });
-  const n = columns[0]?.length ?? 0;
-  if (n === 0) throw new RangeError(`${fn}: data must not be empty`);
-  if (columns.some((c) => c.length !== n)) {
-    throw new RangeError(`${fn}: the data sets must have the same number of observations`);
-  }
+  const columns = columnsOf(fn, data);
+  const n = columns[0].length;
   const weights = options.weights === undefined ? null : normalizedWeights(fn, options.weights, n);
   const next = samplerOf(streamOf(fn, options), n, weights);
   const statistic = bootfun as (...samples: unknown[][]) => unknown;

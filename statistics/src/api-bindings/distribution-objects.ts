@@ -146,6 +146,7 @@ export {
   nnlf,
   characteristicFunction,
   momentGeneratingFunction,
+  cumulantGeneratingFunction,
   centralMomentGeneratingFunction,
   factorialMomentGeneratingFunction,
   cumulant,

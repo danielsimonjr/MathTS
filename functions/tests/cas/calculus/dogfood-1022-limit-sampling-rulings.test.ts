@@ -22,11 +22,20 @@ describe('#1022 limit: samples that shrink to zero, and an oscillation', () => {
     expect(limit('x^0.001*log(x)/log(x)', 'x', 0, 'right')).toBe(0);
   });
 
-  it('a slow convergent sequence is not read as divergent on the sampling path', () => {
-    // `hypot` has no series rule, so the exact method hands this expression to the samples.
-    const value = limit('hypot(x^0.001, 0)*log(x)/log(x)', 'x', 0, 'right');
-    expect(Number.isFinite(value)).toBe(true);
-    expect(Math.abs(value - 1)).toBeLessThan(0.05);
+  it('hypot(x^0.001, 0)*log(x)/log(x) at 0+ is 0 (SymPy: 0); the sampled value 0.98 was wrong', () => {
+    expect(limit('hypot(x^0.001, 0)*log(x)/log(x)', 'x', 0, 'right')).toBe(0);
+  });
+
+  it('a slow argument of a continuous function: airyAi(0) (mpmath), not a sample near it', () => {
+    expect(limit('airyAi(x^0.001*log(x)/log(x))', 'x', 0, 'right')).toBeCloseTo(
+      0.3550280538878172,
+      15
+    );
+  });
+
+  it('a slow sequence that no exact rule decides is NaN, not the sample nearest the point', () => {
+    // The limit is besselJ(0, 0) = 1; at the smallest sample the function is 0.77.
+    expect(limit('besselJ(0, x^0.001)', 'x', 0, 'right')).toBeNaN();
   });
 
   it('sin(1/x) at 0+ is NaN (no limit)', () => {
@@ -48,8 +57,10 @@ describe('#1022 limit: samples that shrink to zero, and an oscillation', () => {
 });
 
 describe('#1024 inverseLaplaceTransform: poles the sampled table cannot see', () => {
-  it('1/(s^2-1e-14) throws, and does not give t', () => {
-    expect(() => inverseLaplaceTransform('1/(s^2-1e-14)', 's', 't')).toThrow(/too close/);
+  it('1/(s^2-1e-14) has two exponentials (#1622), and does not give t', () => {
+    expect(inverseLaplaceTransform('1/(s^2-1e-14)', 's', 't')).toBe(
+      '5000000*exp(1e-7*t) - 5000000*exp(-1e-7*t)'
+    );
   });
 
   it('1/(s-1e-9) is not read as 1/s', () => {

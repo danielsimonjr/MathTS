@@ -5,7 +5,13 @@
  * contribute to a quantile.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import {
+  axisData,
+  nestAxisData,
+  numberVector,
+  reduceWithAxisOptions,
+  type VectorMatrix,
+} from '@danielsimonjr/mathts-matrix/internal';
 type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 /** Validates matching lengths and weights; returns true when some weight is NaN. */
@@ -25,10 +31,82 @@ function checkWeights(x: number[], w: number[]): boolean {
   return hasNaN;
 }
 
-/** Weighted arithmetic mean: Σwᵢxᵢ / Σwᵢ. */
+/** Options of {@link weightedMean} for an average over some axes. */
+export interface WeightedMeanOptions {
+  /** Axis, or axes, to average over. Negative values count from the last axis. Default: all. */
+  axis?: number | readonly number[] | null;
+  /** Keep each averaged axis with length 1. */
+  keepdims?: boolean;
+  /** Return `[average, sumOfWeights]`, both with the shape of the result. */
+  returned?: boolean;
+}
+
+/** Call signatures of {@link weightedMean}. */
+interface WeightedMeanCall {
+  (
+    x: object,
+    w: object | null | undefined,
+    options: WeightedMeanOptions & { returned: true }
+  ): [average: unknown, sumOfWeights: unknown];
+  (x: object, w: object | null | undefined, options: WeightedMeanOptions): unknown;
+  (x: Vec, w: Vec): number;
+}
+
+/**
+ * Weighted arithmetic mean: Σwᵢxᵢ / Σwᵢ.
+ *
+ * With an options object this is `numpy.average`: `axis` selects the axes, `keepdims` keeps them
+ * and `returned` adds the sum of the weights. The weights have the shape of the data, or the
+ * shape of the averaged axes. `null` weights give every element the weight 1.
+ *
+ * @example weightedMean([1, 2, 3], [3, 2, 1]) // 1.6666666666666667
+ * @example weightedMean([[0, 1], [2, 3], [4, 5]], [0.25, 0.75], { axis: 1 }) // [0.75, 2.75, 4.75]
+ * @throws RangeError when the weights sum to zero, are negative, or have another shape.
+ */
 export const weightedMean = /* @__PURE__ */ mathTyped('weightedMean', {
   'any, any': weightedMeanValue,
-}) as typeof weightedMeanValue;
+  'any, any, Object': weightedMeanAlong,
+}) as WeightedMeanCall;
+
+const WEIGHTED_MEAN_KEYS: ReadonlySet<string> = new Set(['axis', 'keepdims', 'returned']);
+
+/** Any container of weights as nested arrays, the form that the axis engine takes. */
+function plainWeights(w: unknown): number[] {
+  const { shape, data } = axisData('weightedMean: weights', w);
+  return nestAxisData(shape, data) as number[];
+}
+
+function weightedMeanAlong(x: unknown, w: unknown, options: WeightedMeanOptions): unknown {
+  for (const key of Object.keys(options)) {
+    if (!WEIGHTED_MEAN_KEYS.has(key)) throw new TypeError(`weightedMean: unknown option "${key}"`);
+  }
+  const { returned = false, axis = null, keepdims } = options;
+  if (typeof returned !== 'boolean') {
+    throw new TypeError('weightedMean: returned must be a boolean');
+  }
+  // One pass collects the sum of the weights of each slice next to its average.
+  const totals: number[] = [];
+  const average = (xs: number[], ws: number[]): number => {
+    totals.push(ws.reduce((total, wi) => total + wi, 0));
+    return weightedMeanValue(xs, ws);
+  };
+  const request = keepdims === undefined ? { axis } : { axis, keepdims };
+  const result = reduceWithAxisOptions(
+    'weightedMean',
+    x,
+    undefined,
+    w === null || w === undefined ? request : { ...request, weights: plainWeights(w) },
+    {
+      reduce: (leaves) => {
+        const xs = numberVector('weightedMean', leaves as number[]);
+        return average(xs, new Array<number>(xs.length).fill(1));
+      },
+      weighted: average,
+    }
+  );
+  if (!returned) return result;
+  return [result, nestAxisData(axisData('weightedMean', result).shape, totals)];
+}
 
 function weightedMeanValue(x: Vec, w: Vec): number {
   const xs = numberVector('weightedMean', x);

@@ -325,6 +325,26 @@ export function momentGeneratingFunction(dist: Distribution, t: f64): f64 {
   return dist.mgf(t);
 }
 
+/**
+ * Evaluate the cumulant generating function `log E[exp(t * X)]` of `dist` (Wolfram
+ * `CumulantGeneratingFunction`).
+ *
+ * The value is `Infinity` where the expectation diverges. A family with a closed form keeps a
+ * finite value where the moment generating function itself is beyond the range of a double.
+ *
+ * @param dist - the distribution
+ * @param t - the argument
+ * @returns the value; its derivatives at 0 are the cumulants
+ *
+ * @example
+ * cumulantGeneratingFunction(normalDist(1, 2), 3) // 21
+ */
+export function cumulantGeneratingFunction(dist: Distribution, t: f64): f64 {
+  assertDist('cumulantGeneratingFunction', dist);
+  if (typeof t !== 'number') throw new TypeError('cumulantGeneratingFunction: t must be a number');
+  return dist.cgf(t);
+}
+
 /** Evaluate the central moment generating function `E[exp(t * (X - mu))]` of `dist` (Wolfram `CentralMomentGeneratingFunction`). */
 export function centralMomentGeneratingFunction(dist: Distribution, t: f64): f64 {
   assertDist('centralMomentGeneratingFunction', dist);

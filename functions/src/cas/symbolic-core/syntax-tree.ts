@@ -42,6 +42,20 @@ export function containsSymbol(node: AstNode, name: string): boolean {
   return (node.args ?? []).some((a) => containsSymbol(a, name));
 }
 
+/** `expr` with the expression `value` in place of the free symbol `name`; a function name stays. */
+export function replaceSymbol(expr: string, name: string, value: string): string {
+  const replacement = parse(`(${value})`);
+  const isReplaced = (node: AstNode, path: string | null, parent: AstNode | null): boolean =>
+    node.type === 'SymbolNode' &&
+    node.name === name &&
+    !(path === 'fn' && parent?.type === 'FunctionNode');
+  return parse(expr)
+    .transform((node, path, parent) =>
+      isReplaced(node as AstNode, path, parent as AstNode | null) ? replacement : node
+    )
+    .toString();
+}
+
 /** The name of an operator node (`add`, `multiply`, `pow`, `unaryMinus`, ...), or null. */
 export function operatorName(node: AstNode): string | null {
   if (node.type !== 'OperatorNode') return null;

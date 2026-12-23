@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { compile } from '../../src/compiler/compile.js';
 import { createEvaluate } from '../../src/evaluator/evaluate.js';
 import type { MathNode } from '../../src/node/Node.js';
-import { createNode } from '../../src/node/Node.js';
+import { createNode } from '../../src/node/create-node.js';
 import { createConstantNode } from '../../src/node/ConstantNode.js';
 import { createSymbolNode } from '../../src/node/SymbolNode.js';
 import { createIndexNode } from '../../src/node/IndexNode.js';

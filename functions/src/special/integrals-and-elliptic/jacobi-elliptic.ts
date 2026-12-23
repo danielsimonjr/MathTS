@@ -112,7 +112,8 @@ function jacobiEllipticUnit(u: number, m: number, fnName: string): JacobiEllipti
   while (n < MAX_AGM_ITERATIONS && Math.abs(c[n]) > AGM_TOLERANCE) {
     a.push((a[n] + b[n]) / 2);
     b.push(Math.sqrt(a[n] * b[n]));
-    c.push((a[n] - b[n]) / 2);
+    // (a - b) / 2 without the cancellation for a small m
+    c.push((c[n] * c[n]) / (4 * a[n + 1]));
     n++;
   }
 

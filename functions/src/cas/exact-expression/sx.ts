@@ -976,7 +976,13 @@ export function sxCall(name: string, ...args: Sx[]): Sx {
     const [a, b] = args;
     if (fn === 'log') return sxDiv(sxCall('log', a), sxCall('log', b));
     if (fn === 'pow') return sxPow(a, b);
-    if (fn === 'nthRoot') return sxPow(a, sxPow(b, SX_NEG_ONE));
+    if (fn === 'nthRoot') {
+      const n = sxInteger(b);
+      if (n === null || n % 2 === 0 || n < 0) return sxPow(a, sxPow(b, SX_NEG_ONE));
+      if (n === 3) return sxCall('cbrt', a);
+      // The odd root of a negative value is real, unlike the principal power.
+      return sxMul(sxCall('sign', a), sxPow(sxCall('abs', a), sxNum(1, n)));
+    }
     if (fn === 'polygamma') {
       if (sxIsZeroNum(a)) return sxCall('digamma', b);
       const value = polygammaValue(sxInteger(a), sxInteger(b));

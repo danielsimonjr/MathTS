@@ -1,0 +1,3 @@
+### Added
+
+- **Multirate, time-frequency and DSP functions, part 2 (#1702):** `functions` and `signal` export 38 more names: `iirpowcomp`, `tf2ca`, `tf2cl`, `wdf2allpass`, `iirlp2mb`, `iirlp2xn`, `iirrateup`, `iirshift`, `iirlp2mbc`, `iirlp2xc`, `iirshiftc`, `zpkftransf`, `zpklp2lp`, `zpklp2hp`, `zpklp2bp`, `zpklp2bs`, `zpklp2mb`, `zpklp2xn`, `zpkrateup`, `zpkshift`, `zpklp2bpc`, `zpklp2bsc`, `zpklp2mbc`, `zpklp2xc`, `zpkbpc2bpc`, `zpkshiftc`, `iirparameq`, `kaiserwin`, `qspline1d`, `qspline1dEval`, `qspline2d`, `smoothingSplineFilter`, `iirlpnorm`, `iirlpnormc`, `iirls`, `srs`, `ZoomFFT`, `zoomFft`. `iirNotch` and `iirPeak` also take `{ bandwidth, ab }`, the form of MATLAB.

@@ -4,6 +4,7 @@
  * @packageDocumentation
  */
 
+import { type BigRat, bigRat, bigRatDiv } from '../../typed/algebra/expr-ast.js';
 import {
   SX_I,
   SX_ONE,
@@ -23,6 +24,7 @@ import {
   sxNeg,
   sxNum,
   sxPow,
+  sxRat,
   sxRational,
   sxReplaceSymbol,
   sxSub,
@@ -35,6 +37,7 @@ import {
   parseSx,
   printSx,
   sxIsZero,
+  sxToNumber,
   sxValueAt,
 } from '../exact-expression/sx-text.js';
 import {
@@ -45,6 +48,7 @@ import {
 } from '../exact-expression/sx-rational.js';
 import { NoExactSolutionError, solveEquation } from '../equation-solving/exact-solve.js';
 import { solveSystem } from '../equation-solving/exact-system.js';
+import { explicitSystem } from './explicit-system.js';
 import { polynomialRadicals } from '../equation-solving/polynomial-radicals.js';
 import {
   type ExactPair,
@@ -414,6 +418,13 @@ const GENERIC = [1.7, 0.6, 2.3, 1.1];
 
 /** Write `f(x, y) = A(x)*B(y)`, or null. */
 function separate(f: Sx, x: string, y: string): { A: Sx; B: Sx } | null {
+  const factors = f.kind === 'mul' ? f.factors : [f];
+  if (factors.every((v) => !(sxHas(v, x) && sxHas(v, y)))) {
+    return {
+      A: sxMul(...factors.filter((v) => !sxHas(v, y))),
+      B: sxMul(...factors.filter((v) => sxHas(v, y))),
+    };
+  }
   for (const at of SEPARATION_POINTS) {
     const y0 = parseSx(at);
     const A = sxValueAt(f, y, y0);
@@ -471,57 +482,75 @@ function scaleConstant(e: Sx): Sx {
     : e;
 }
 
-/** Use `C1` for any constant that a solution step has turned into `exp(k*C1)` or similar. */
+/** The greatest common divisor of two rational numbers. */
+function commonUnit(a: BigRat, b: BigRat): BigRat {
+  let [m, n] = [a.num * b.den, b.num * a.den].map((v) => (v < 0n ? -v : v));
+  while (n !== 0n) [m, n] = [n, m % n];
+  return bigRat(m, a.den * b.den);
+}
+
+/**
+ * Use `C1` for `exp(k*C1)`. With the largest `k` that divides every exponent, the powers of the new
+ * constant are whole numbers, so it can also be negative.
+ */
 function tidyConstant(e: Sx, x: string): Sx {
-  const c = constant(1);
-  let inner: Sx | null = null;
-  const look = (n: Sx): void => {
-    if (inner !== null || !sxHas(n, 'C1')) return;
-    if (n.kind === 'call' && n.fn === 'exp' && !sxHas(n, x)) {
-      inner = n;
-      return;
+  /** `[k, rest]` of `exp(k*C1 + rest)`, or null. */
+  const split = (n: Sx): [Sx, Sx] | null => {
+    if (n.kind !== 'call' || n.fn !== 'exp' || !sxHas(n, 'C1')) return null;
+    const c = sxCoefficients(n.args[0], 'C1');
+    return c === null || c.length !== 2 || sxHas(c[1], x) ? null : [c[1], c[0]];
+  };
+  let first: Sx | null = null;
+  let unit: BigRat = { num: 1n, den: 1n };
+  const ratio = (k: Sx): BigRat | null =>
+    first === null ? null : sxRational(sxCancel(sxDiv(k, first)));
+  const look = (n: Sx): Sx => {
+    const k = split(n)?.[0];
+    if (k !== undefined) {
+      first ??= k;
+      const r = ratio(k);
+      if (r !== null) unit = commonUnit(unit, r);
     }
-    if (n.kind === 'call' && n.fn === 'exp') {
-      const parts = n.args[0].kind === 'add' ? n.args[0].terms : [n.args[0]];
-      const own = parts.filter((t) => sxHas(t, 'C1'));
-      if (own.length === 1 && !sxHas(own[0], x)) {
-        inner = sxCall('exp', own[0]);
-        return;
-      }
-    }
-    sxMapChildren(n, (k) => {
-      look(k);
-      return k;
+    return sxMapChildren(n, (c) => {
+      look(c);
+      return c;
     });
   };
   look(e);
-  if (inner === null) return scaleConstant(e);
-  const mark = sxSym('exp_c_');
-  const own = inner as Sx;
+  if (first === null) return scaleConstant(e);
   const swap = (n: Sx): Sx => {
-    if (n.kind === 'call' && n.fn === 'exp' && own.kind === 'call' && sxHas(n, 'C1')) {
-      const parts = n.args[0].kind === 'add' ? n.args[0].terms : [n.args[0]];
-      const mine = parts.filter((t) => sxHas(t, 'C1'));
-      const r = sxSimplify(sxDiv(sxAdd(...mine), own.args[0]));
-      if (r.kind === 'num') {
-        return sxMul(
-          sxPow(mark, r),
-          sxCall('exp', sxAdd(...parts.filter((t) => !mine.includes(t))))
-        );
-      }
-    }
-    return sxMapChildren(n, swap);
+    const found = split(n);
+    const r = found === null ? null : ratio(found[0]);
+    if (found === null || r === null) return sxMapChildren(n, swap);
+    return sxMul(sxPow(sxSym('exp_c_'), sxRat(bigRatDiv(r, unit))), sxCall('exp', swap(found[1])));
   };
   const out = swap(e);
-  return sxHas(out, 'C1') ? scaleConstant(e) : sxReplaceSymbol(out, 'exp_c_', c);
+  return sxHas(out, 'C1') ? scaleConstant(e) : sxReplaceSymbol(out, 'exp_c_', constant(1));
 }
 
-/** Methods for `y' = f(x, y)`. `M + N*y' = 0` is the same equation before the division. */
-function solveFirstOrder(f: Sx, M: Sx, N: Sx, x: string, y: string): General {
+/** Solve `y = b(x)*C1 + p(x)` for `C1`. */
+function forConstant(solution: Sx, y: Sx): Sx {
+  const [p, b] = sxCoefficients(solution, 'C1') ?? [];
+  if (b === undefined) throw cannot('the solution is not linear in its constant');
+  return sxSimplify(sxDiv(sxSub(y, p), b));
+}
+
+/**
+ * Methods for `y' = f(x, y)`. `M + N*y' = 0` is the same equation before the division. With
+ * `implicit` the result is a relation, also when it could be solved for `y`.
+ */
+function solveFirstOrder(
+  f: Sx,
+  M: Sx,
+  N: Sx,
+  x: string,
+  y: string,
+  implicit: boolean = false
+): General {
   const X = sxSym(x);
   const Y = sxSym(y);
   const relation = (r: Sx, method: string): General => {
-    const explicit = explicitForms(r, y);
+    const explicit = implicit ? [] : explicitForms(r, y);
     return explicit.length > 0
       ? { explicit: explicit.map((e) => tidyConstant(e, x)), implicit: [], method }
       : { explicit: [], implicit: [r], method };
@@ -566,6 +595,9 @@ function solveFirstOrder(f: Sx, M: Sx, N: Sx, x: string, y: string): General {
     if (fits && power !== null) {
       const up = sxSub(SX_ONE, power);
       const inner = solveLinearOde([sxMul(sxNum(-1), up, P), SX_ONE], sxMul(up, Q), x).explicit[0];
+      if (implicit) {
+        return { explicit: [], implicit: [forConstant(inner, sxPow(Y, up))], method: 'bernoulli' };
+      }
       const roots = solveEquation(sxSub(sxPow(Y, up), sxSym('v_inner_')), y).roots;
       const base = roots.length > 0 ? roots : [sxPow(sxSym('v_inner_'), sxPow(up, sxNum(-1)))];
       return {
@@ -637,8 +669,62 @@ function solveFirstOrder(f: Sx, M: Sx, N: Sx, x: string, y: string): General {
 // One equation
 // ---------------------------------------------------------------------------
 
-/** Rename the constants of an inner solution before a further integration adds one. */
-function generalSolution(problem: OdeProblem): General {
+/**
+ * The lines `y = C1*x + h(C1)` of Clairaut's equation `y = x*y' + h(y')` and their envelope, or
+ * null for another equation.
+ */
+function solveClairaut(e: Sx, x: string, y: string): Sx[] | null {
+  const p = derivativeName(y, 1);
+  const c = sxCoefficients(e, derivativeName(y, 0));
+  if (c === null || c.length !== 2 || sxHas(c[1], p)) return null;
+  const right = sxSimplify(sxNeg(sxDiv(c[0], c[1])));
+  const h = sxSimplify(sxExpand(sxSub(right, sxMul(sxSym(x), sxSym(p)))));
+  if (sxHas(h, x) || !sxHas(h, p) || (sxCoefficients(h, p)?.length ?? 3) <= 2) return null;
+  const lines = sxReplaceSymbol(right, p, constant(1));
+  try {
+    const slopes = solveEquation(sxAdd(sxSym(x), differentiateSx(h, p)), p).roots;
+    return [lines, ...slopes.map((v) => sxSimplify(sxReplaceSymbol(right, p, v)))];
+  } catch (error) {
+    if (error instanceof RangeError) return [lines];
+    throw error;
+  }
+}
+
+/** True when the slope of the curves `relation(x, y) = C1` is `slope(x, y)`. */
+function isRelation(relation: Sx, slope: Sx, x: string, y: string): boolean {
+  return sxIsZero(sxAdd(differentiateSx(relation, x), sxMul(differentiateSx(relation, y), slope)));
+}
+
+/** True unless the slope of the relation at a condition is not `slope`, as for the root of `y^2`. */
+function holdsAtConditions(problem: OdeProblem, relation: Sx, slope: Sx, y: string): boolean {
+  const x = problem.variable;
+  const gap = sxAdd(differentiateSx(relation, x), sxMul(differentiateSx(relation, y), slope));
+  return problem.conditions.every((c) => {
+    if (c.order > 0) return true;
+    try {
+      const v = evaluateSx(gap, { [x]: evaluateSx(c.at).re, [y]: evaluateSx(c.value).re });
+      return !(Math.hypot(v.re, v.im) > 1e-9 * Math.max(1, v.m));
+    } catch {
+      // A parameter, or a point where the relation has no slope.
+      return true;
+    }
+  });
+}
+
+/**
+ * Write the root of a fraction as a fraction of roots, and `sqrt(u^2)` as `u`. It holds up to a
+ * sign, so a result needs the check of {@link solves}.
+ */
+function splitRoots(e: Sx): Sx {
+  const n = sxMapChildren(e, splitRoots);
+  const half = n.kind === 'pow' ? sxRational(n.exp) : null;
+  if (n.kind !== 'pow' || half?.den !== 2n || isNumber(n.base)) return n;
+  const { num, den } = sxNumerDenom(n.base);
+  return sxDiv(plainRoots(sxPow(num, n.exp)), plainRoots(sxPow(den, n.exp)));
+}
+
+/** The general solution of one equation; `implicit` asks for relations when the order is 1. */
+function generalSolution(problem: OdeProblem, implicit: boolean): General {
   const [y] = problem.names;
   const x = problem.variable;
   const n = problem.orders[0];
@@ -657,7 +743,15 @@ function generalSolution(problem: OdeProblem): General {
     a.push(c[1] ?? SX_ZERO);
     rest = c[0];
   }
-  if (rest !== null) return solveLinearOde(a, sxNeg(rest), x);
+  if (n === 1) {
+    const clairaut = solveClairaut(e, x, y);
+    if (clairaut !== null) return { explicit: clairaut, implicit: [], method: 'clairaut' };
+  }
+  if (rest !== null) {
+    const linear = solveLinearOde(a, sxNeg(rest), x);
+    if (!implicit || n !== 1) return linear;
+    return { ...linear, explicit: [], implicit: [forConstant(linear.explicit[0], sxSym(y))] };
+  }
   const top = names[n];
   const slopes = ((): Sx[] => {
     const found = solveEquation(e, top);
@@ -677,8 +771,14 @@ function generalSolution(problem: OdeProblem): General {
     return merge(
       slopes.map((f) => {
         const own = c !== null && c.length === 2;
-        const g = solveFirstOrder(f, own ? c[0] : sxNeg(f), own ? c[1] : SX_ONE, x, plainY);
-        return { ...g, implicit: g.implicit.map((r) => sxReplaceSymbol(r, plainY, sxSym(y))) };
+        const [M, N] = own ? [c[0], c[1]] : [sxNeg(f), SX_ONE];
+        const g = solveFirstOrder(f, M, N, x, plainY, implicit);
+        return {
+          ...g,
+          implicit: g.implicit
+            .filter((r) => isRelation(r, f, x, plainY) && holdsAtConditions(problem, r, f, plainY))
+            .map((r) => sxReplaceSymbol(r, plainY, sxSym(y))),
+        };
       })
     );
   }
@@ -707,7 +807,9 @@ function generalSolution(problem: OdeProblem): General {
         const own = sxDiv(sxReplaceSymbol(f, names[1], sxSym(p)), sxSym(p));
         const inner = solveFirstOrder(sxSimplify(own), sxNeg(own), SX_ONE, plainY, p);
         const solved = inner.explicit.flatMap((q) => {
-          const G = integrateSx(sxSimplify(sxPow(q, sxNum(-1))), plainY);
+          const inverse = sxSimplify(sxPow(q, sxNum(-1)));
+          const G =
+            integrateSx(inverse, plainY) ?? integrateSx(sxCancel(splitRoots(inverse)), plainY);
           if (G === null) return [];
           const r = sxSub(G, sxAdd(sxSym(x), constant(2)));
           const roots = solveEquation(r, plainY);
@@ -827,26 +929,98 @@ function matrixExponential(A: Matrix, t: string): Matrix {
   return out.map((row) => row.map(sxSimplify));
 }
 
-/** Solve a linear system with constant coefficients; higher orders become first-order rows. */
-function solveOdeSystem(problem: OdeProblem): { values: Map<string, Sx>; count: number } {
-  const { names, variable: t, orders, equations } = problem;
-  if (equations.length !== names.length) {
-    throw cannot(`${names.length} functions need ${names.length} equations`);
-  }
-  if (orders.some((n) => n === 0)) throw cannot('a function appears without its derivative');
-  const tops = names.map((y, j) => derivativeName(y, orders[j]));
-  const found = solveSystem(equations, tops);
-  if (found.length !== 1 || found[0].size !== names.length) {
-    throw cannot('the system cannot be solved for the highest derivatives');
-  }
-  const states: string[] = names.flatMap((y, j) =>
-    Array.from({ length: orders[j] }, (_, k) => derivativeName(y, k))
+/** The functions of a system from the values of its states. */
+function withAlgebraic(
+  names: readonly string[],
+  algebraic: ReadonlyMap<string, Sx>,
+  values: ReadonlyMap<string, Sx>
+): Map<string, Sx> {
+  return new Map(
+    names.map((y) => {
+      const own = derivativeName(y, 0);
+      const e = algebraic.get(own);
+      const value = e === undefined ? values.get(own) : sxSimplify(sxSubstitute(e, values));
+      return [y, value ?? SX_ZERO] as [string, Sx];
+    })
   );
-  const slopes = names.flatMap((y, j) =>
-    Array.from({ length: orders[j] }, (_, k) =>
-      k + 1 < orders[j] ? sxSym(derivativeName(y, k + 1)) : (found[0].get(tops[j]) ?? SX_ZERO)
-    )
-  );
+}
+
+/**
+ * Solve a system one function at a time: an equation with one unknown function is solved, and its
+ * solution goes into the other equations. Null when each equation holds two unknown functions.
+ */
+function solveTriangular(problem: OdeProblem): Array<Map<string, Sx>> | null {
+  const { names, variable: x } = problem;
+  // The constants of a solved function must differ from the C1 of the next equation.
+  const mark = (k: number): string => `fixed_${k}_`;
+  const visit = (
+    equations: readonly Sx[],
+    known: ReadonlyMap<string, Sx>,
+    used: number
+  ): Array<Map<string, Sx>> | null => {
+    if (equations.length === 0) {
+      const back = new Map(
+        Array.from({ length: used }, (_, k) => [mark(k + 1), constant(k + 1)] as [string, Sx])
+      );
+      return [new Map([...known].map(([y, e]) => [y, sxSubstitute(e, back)] as [string, Sx]))];
+    }
+    for (const e of equations) {
+      const inside = names.filter(
+        (y, j) =>
+          !known.has(y) &&
+          Array.from({ length: problem.orders[j] + 1 }, (_, k) => derivativeName(y, k)).some((s) =>
+            sxHas(e, s)
+          )
+      );
+      if (inside.length !== 1) continue;
+      const [y] = inside;
+      let order = 0;
+      for (let k = 1; k <= problem.orders[names.indexOf(y)]; k++) {
+        if (sxHas(e, derivativeName(y, k))) order = k;
+      }
+      const solutions =
+        order === 0
+          ? solveEquation(e, derivativeName(y, 0)).roots
+          : generalSolution(
+              { names: [y], variable: x, equations: [e], conditions: [], orders: [order] },
+              false
+            ).explicit;
+      if (solutions.length === 0) return null;
+      const out: Array<Map<string, Sx>> = [];
+      for (const s of solutions) {
+        const own = constantsIn([s]);
+        const value = sxSubstitute(
+          s,
+          new Map(own.map((c, k) => [c, sxSym(mark(used + k + 1))] as [string, Sx]))
+        );
+        const table = new Map<string, Sx>();
+        let d = value;
+        for (let k = 0; k <= problem.orders[names.indexOf(y)]; k++) {
+          if (k > 0) d = differentiateSx(d, x);
+          table.set(derivativeName(y, k), d);
+        }
+        const rest = equations
+          .filter((q) => q !== e)
+          .map((q) => sxSimplify(sxSubstitute(q, table)));
+        const found = visit(rest, new Map([...known, [y, value]]), used + own.length);
+        if (found === null) return null;
+        out.push(...found);
+      }
+      return out;
+    }
+    return null;
+  };
+  return visit(problem.equations, new Map(), 0);
+}
+
+/**
+ * Solve a linear system with constant coefficients; higher orders become first-order rows, and a
+ * function without a derivative is solved for first.
+ */
+function solveOdeSystem(problem: OdeProblem): Map<string, Sx> {
+  const { names, variable: t } = problem;
+  const { states, slopes, algebraic } = explicitSystem(problem, 'DSolve');
+  if (states.length === 0) throw cannot('the equations hold no derivative');
   const A: Matrix = [];
   const g: Sx[] = [];
   for (const s of slopes) {
@@ -866,7 +1040,6 @@ function solveOdeSystem(problem: OdeProblem): { values: Map<string, Sx>; count: 
     g.push(rest);
   }
   const E = matrixExponential(A, t);
-  const n = states.length;
   let y: Sx[] = E.map((row) => sxAdd(...row.map((v, k) => sxMul(constant(k + 1), v))));
   if (g.some((v) => !sxIsZero(v))) {
     // y = E(t)*(c + integral of E(-s)*g(s)).
@@ -883,7 +1056,7 @@ function solveOdeSystem(problem: OdeProblem): { values: Map<string, Sx>; count: 
   }
   const values = new Map<string, Sx>();
   states.forEach((s, i) => values.set(s, y[i]));
-  return { values, count: n };
+  return withAlgebraic(names, algebraic, values);
 }
 
 // ---------------------------------------------------------------------------
@@ -899,23 +1072,57 @@ const constantsIn = (list: readonly Sx[]): string[] => {
 };
 
 /**
- * The values of one constant that repeat with a period, as in `tan(x + C1)`: one member of each
- * family when the period does not change the solution, else null.
+ * The constants one after the other, for conditions that give values with a period, as in
+ * `tan(x + C1)`. One member of each family is kept when the period does not change the solution,
+ * or changes it by a number that another constant takes up; else the result is null.
  */
-function periodicConstant(
+function periodicConstants(
   solution: ReadonlyMap<string, Sx>,
   equations: readonly Sx[],
-  names: readonly string[]
+  names: readonly string[],
+  x: string
 ): Array<ReadonlyMap<string, Sx>> | null {
-  if (names.length !== 1 || equations.length !== 1) return null;
-  const [C] = names;
-  const { roots, families } = solveEquation(equations[0], C);
-  const same = families.every(({ base, period }) =>
-    [...solution.values()].every((e) =>
-      sxIsZero(sxSub(sxReplaceSymbol(e, C, base), sxReplaceSymbol(e, C, sxAdd(base, period))))
-    )
-  );
-  return same ? [...roots, ...families.map((f) => f.base)].map((v) => new Map([[C, v]])) : null;
+  const visit = (
+    left: readonly Sx[],
+    known: ReadonlyMap<string, Sx>
+  ): Array<ReadonlyMap<string, Sx>> | null => {
+    const rest = left.filter((e) => names.some((c) => sxHas(e, c)));
+    if (left.some((e) => !rest.includes(e) && !sxIsZero(e))) return [];
+    if (rest.length === 0) return [known];
+    const e = rest.find((q) => names.filter((c) => sxHas(q, c)).length === 1);
+    const C = names.find((c) => e !== undefined && sxHas(e, c));
+    if (e === undefined || C === undefined) return null;
+    const open = names.some((c) => c !== C && !known.has(c));
+    let found: ReturnType<typeof solveEquation>;
+    try {
+      found = solveEquation(e, C);
+    } catch (error) {
+      if (error instanceof NoExactSolutionError) return null;
+      throw error;
+    }
+    const same = found.families.every(({ base, period }) =>
+      [...solution.values()].every((v) => {
+        const own = sxSubstitute(v, known);
+        const gap = sxSub(
+          sxReplaceSymbol(own, C, base),
+          sxReplaceSymbol(own, C, sxAdd(base, period))
+        );
+        return sxIsZero(open ? differentiateSx(gap, x) : gap);
+      })
+    );
+    if (!same) return null;
+    const out: Array<ReadonlyMap<string, Sx>> = [];
+    for (const value of [...found.roots, ...found.families.map((f) => f.base)]) {
+      const next = visit(
+        rest.filter((q) => q !== e).map((q) => sxReplaceSymbol(q, C, value)),
+        new Map([...known, [C, value]])
+      );
+      if (next === null) return null;
+      out.push(...next);
+    }
+    return out;
+  };
+  return visit(equations, new Map());
 }
 
 /** Fit the constants of a solution to the conditions. */
@@ -939,18 +1146,59 @@ function applyConditions(
     found = solveSystem(equations, names);
   } catch (error) {
     if (!(error instanceof NoExactSolutionError)) throw error;
-    const periodic = periodicConstant(solution, equations, names);
+    const periodic = periodicConstants(solution, equations, names, x);
     if (periodic === null) throw cannot(`the constants have no exact form: ${error.message}`);
     found = periodic;
   }
-  return found.map(
-    (s) =>
-      new Map([...solution].map(([f, e]) => [f, trigSimplify(sxSubstitute(e, s))] as [string, Sx]))
-  );
+  return found.flatMap((s) => {
+    try {
+      return [
+        new Map(
+          [...solution].map(([f, e]) => [f, trigSimplify(sxSubstitute(e, s))] as [string, Sx])
+        ),
+      ];
+    } catch (error) {
+      // The solution has no value for these constants.
+      if (error instanceof RangeError) return [];
+      throw error;
+    }
+  });
+}
+
+/** Steps from a condition to the points where a solution is tested. */
+const NEAR = [0.004, 0.009];
+
+/**
+ * Test a solution on both sides of each condition: a root or an absolute value can solve the
+ * equation on another branch only. One side is enough, as for `y = x^2` of `y' = 2*sqrt(y)`.
+ */
+function solvesNearConditions(problem: OdeProblem, solution: ReadonlyMap<string, Sx>): boolean {
+  return problem.conditions.every((c) => {
+    const at = sxToNumber(c.at);
+    if (at === null) return true;
+    const size = Math.max(1, Math.abs(at));
+    const sides = [1, -1].map((side) =>
+      residualTest(
+        problem,
+        solution,
+        NEAR.map((h) => at + side * h * size)
+      )
+    );
+    return sides.includes('zero') || !sides.includes('other');
+  });
 }
 
 /** Substitute a solution into the equations at generic points. */
 function solves(problem: OdeProblem, solution: ReadonlyMap<string, Sx>): boolean {
+  return residualTest(problem, solution, GENERIC) === 'zero';
+}
+
+/** Whether the equations hold at the points; `'none'` when one has no value at any of them. */
+function residualTest(
+  problem: OdeProblem,
+  solution: ReadonlyMap<string, Sx>,
+  points: readonly number[]
+): 'zero' | 'other' | 'none' {
   const x = problem.variable;
   const values = new Map<string, Sx>();
   for (const [f, e] of solution) {
@@ -961,9 +1209,10 @@ function solves(problem: OdeProblem, solution: ReadonlyMap<string, Sx>): boolean
       if (k < n) d = differentiateSx(d, x);
     }
   }
-  return problem.equations.every((equation) => {
+  let result: 'zero' | 'none' = 'zero';
+  for (const equation of problem.equations) {
     let seen = 0;
-    for (const at of GENERIC) {
+    for (const at of points) {
       try {
         const scope: Record<string, number | { re: number; im: number }> = {};
         let k = 0;
@@ -978,13 +1227,14 @@ function solves(problem: OdeProblem, solution: ReadonlyMap<string, Sx>): boolean
         const v = evaluateSx(equation, scope);
         if (!Number.isFinite(v.re) || !Number.isFinite(v.im)) continue;
         seen++;
-        if (Math.hypot(v.re, v.im) > 1e-7 * Math.max(1, v.m)) return false;
+        if (Math.hypot(v.re, v.im) > 1e-7 * Math.max(1, v.m)) return 'other';
       } catch (error) {
         if (!(error instanceof SxDomainError)) throw error;
       }
     }
-    return seen > 0;
-  });
+    if (seen === 0) result = 'none';
+  }
+  return result;
 }
 
 /**
@@ -994,7 +1244,9 @@ function solves(problem: OdeProblem, solution: ReadonlyMap<string, Sx>): boolean
  * have a radical form, first-order linear, separable, Bernoulli, homogeneous and exact equations
  * (also with an integrating factor of one variable), `y' = F(a*x + b*y)`, Cauchy-Euler, Bessel
  * and Airy equations, second-order linear equations with one simple known solution, second-order
- * equations without `y` or without `x`, and linear systems with constant coefficients. Every
+ * equations without `y` or without `x`, linear systems with constant coefficients, and systems
+ * that can be solved one function at a time. A function of a system can occur without a
+ * derivative when the equations give its value. Every
  * explicit solution is put back into the equation before it is returned.
  *
  * @param equations - Equation, or list of equations and conditions. Derivatives are `y'`, `y''`,
@@ -1016,39 +1268,178 @@ export function DSolve(
   variable: string
 ): DSolveResult {
   const problem = readOdeProblem(equations, functions, variable, 'DSolve');
-  const order = problem.orders.reduce((a, b) => a + b, 0);
-  if (problem.names.length > 1) {
-    const { values } = solveOdeSystem(problem);
-    const own = new Map(
-      problem.names.map((y) => [y, values.get(derivativeName(y, 0)) ?? SX_ZERO] as [string, Sx])
-    );
-    if (!solves(problem, own)) throw cannot('the solution of the system failed its check');
-    return report(problem, applyConditions(problem, own), [], order, 'constant-coefficients');
+  try {
+    return solveOdeProblem(problem);
+  } catch (error) {
+    const relation = error instanceof RangeError ? relationsWithConditions(problem) : null;
+    if (relation !== null) return relation;
+    throw error;
   }
+}
+
+/**
+ * Relations of a first-order equation that meet its conditions, or null. The constant of an
+ * explicit solution can have no exact form when that of the relation has one.
+ */
+export function relationsWithConditions(problem: OdeProblem): DSolveResult | null {
+  if (problem.orders.length !== 1 || problem.orders[0] !== 1 || problem.conditions.length === 0) {
+    return null;
+  }
+  try {
+    return solveOdeProblem(problem, { implicit: true });
+  } catch (error) {
+    if (error instanceof RangeError) return null;
+    throw error;
+  }
+}
+
+/** Settings of {@link solveOdeProblem}. */
+export interface ExactOdeSettings {
+  /** Give relations `F(x, y) = C1` in place of `y = f(x)` for a first-order equation. */
+  readonly implicit?: boolean;
+  /**
+   * Add the constant solutions of a first-order equation that no value of `C1` gives, such as
+   * `y = 0` of `y' = y^2`.
+   */
+  readonly constantSolutions?: boolean;
+}
+
+/** Solve a system, with the solutions of a family for each branch. */
+function solveSystemProblem(problem: OdeProblem, order: number): DSolveResult {
+  let found: Array<Map<string, Sx>> | null;
+  let method = 'constant-coefficients';
+  try {
+    found = [solveOdeSystem(problem)];
+  } catch (error) {
+    if (!(error instanceof RangeError) || problem.equations.length !== problem.names.length) {
+      throw error;
+    }
+    try {
+      found = solveTriangular(problem);
+    } catch (second) {
+      if (!(second instanceof RangeError)) throw second;
+      throw error;
+    }
+    if (found === null) throw error;
+    method = 'one-function-at-a-time';
+  }
+  const good = found.filter((s) => solves(problem, s));
+  if (good.length === 0) throw cannot('the solution of the system failed its check');
+  const fitted = good
+    .flatMap((s) => applyConditions(problem, s))
+    .filter((s) => solvesNearConditions(problem, s));
+  if (fitted.length === 0) throw cannot('no solution of the equation meets the conditions');
+  return report(problem, fitted, [], order, method);
+}
+
+/** The constant that the conditions name, when it solves the equation. */
+function constantFromConditions(problem: OdeProblem): Sx | null {
+  const [first] = problem.conditions.filter((c) => c.order === 0);
+  if (first === undefined) return null;
+  const meets = problem.conditions.every((c) =>
+    sxIsZero(c.order === 0 ? sxSub(c.value, first.value) : c.value)
+  );
+  return meets && isConstantSolution(problem, first.value) ? first.value : null;
+}
+
+function isConstantSolution(problem: OdeProblem, value: Sx): boolean {
+  const [y] = problem.names;
+  const table = new Map<string, Sx>([[derivativeName(y, 0), value]]);
+  for (let k = 1; k <= problem.orders[0]; k++) table.set(derivativeName(y, k), SX_ZERO);
+  try {
+    return sxIsZero(sxSubstitute(problem.equations[0], table));
+  } catch (error) {
+    if (error instanceof RangeError) return false;
+    throw error;
+  }
+}
+
+/** The constant solutions of a first-order equation that no value of `C1` gives. */
+function constantSolutions(problem: OdeProblem, { explicit, implicit }: General): Sx[] {
+  const [y] = problem.names;
+  let roots: readonly Sx[];
+  try {
+    const still = sxReplaceSymbol(problem.equations[0], derivativeName(y, 1), SX_ZERO);
+    roots = solveEquation(still, derivativeName(y, 0)).roots;
+  } catch (error) {
+    if (error instanceof RangeError || error instanceof NoExactSolutionError) return [];
+    throw error;
+  }
+  const onRelation = (value: Sx): boolean =>
+    implicit.some((r) => {
+      const at = sxValueAt(r, y, value);
+      return at !== null && sxIsZero(differentiateSx(at, problem.variable));
+    });
+  const inFamily = (value: Sx): boolean =>
+    explicit.some((s) => {
+      if (!sxHas(s, 'C1')) return sxIsZero(sxSub(s, value));
+      try {
+        return solveEquation(sxSub(s, value), 'C1').roots.some(
+          (c) => !sxHas(c, problem.variable) && sxValueAt(s, 'C1', c) !== null
+        );
+      } catch (error) {
+        if (error instanceof RangeError || error instanceof NoExactSolutionError) return false;
+        throw error;
+      }
+    });
+  return roots.filter(
+    (v) =>
+      !sxHas(v, problem.variable) &&
+      isConstantSolution(problem, v) &&
+      !inFamily(v) &&
+      !onRelation(v) &&
+      problem.conditions.every((c) => sxIsZero(c.order === 0 ? sxSub(c.value, v) : c.value))
+  );
+}
+
+/** Solve a problem that {@link readOdeProblem} has read. */
+export function solveOdeProblem(
+  problem: OdeProblem,
+  settings: ExactOdeSettings = {}
+): DSolveResult {
+  const order = problem.orders.reduce((a, b) => a + b, 0);
+  if (problem.names.length > 1) return solveSystemProblem(problem, order);
   if (problem.equations.length !== 1) throw cannot('one function needs one equation');
+  const { implicit: relations = false } = settings;
+  const [y] = problem.names;
+  const atRest = (): DSolveResult | null => {
+    const value = constantFromConditions(problem);
+    if (value === null) return null;
+    const own = [new Map([[y, value]])];
+    return report(problem, own, relations ? [`${y} = ${printSx(value)}`] : [], order, 'constant');
+  };
   let general: General;
   try {
-    general = generalSolution(problem);
+    general = generalSolution(problem, relations);
   } catch (error) {
+    if (!(error instanceof NoExactSolutionError) && !(error instanceof RangeError)) throw error;
+    const still = atRest();
+    if (still !== null) return still;
     if (!(error instanceof NoExactSolutionError)) throw error;
     throw cannot(error.message);
   }
-  const [y] = problem.names;
+  const constants =
+    settings.constantSolutions === true && order === 1 ? constantSolutions(problem, general) : [];
   const good = general.explicit
     .map((e) => new Map([[y, e]]))
     .filter((s) => solves(problem, s))
     .filter((s, i, list) => !list.slice(0, i).some((t) => sameFamily(t.get(y), s.get(y))))
     .flatMap((s) => applyConditions(problem, s))
+    .filter((s) => solvesNearConditions(problem, s))
+    .concat(constants.map((v) => new Map([[y, v]])))
     .filter((s, i, list) => !list.slice(0, i).some((t) => sameFamily(t.get(y), s.get(y))));
-  const implicit = general.implicit.map((r) => implicitText(problem, r));
+  const implicit = general.implicit.flatMap((r) => implicitText(problem, r));
+  if (relations) implicit.push(...good.map((s) => `${y} = ${printSx(s.get(y) ?? SX_ZERO)}`));
   if (good.length === 0 && implicit.length === 0) {
+    const still = atRest();
+    if (still !== null) return still;
     throw cannot(
       problem.conditions.length > 0
         ? 'no solution of the equation meets the conditions'
         : 'a solution was found but failed its check'
     );
   }
-  return report(problem, good, implicit, order, general.method);
+  return report(problem, relations ? [] : good, implicit, order, general.method);
 }
 
 /** True when two solutions are equal, also after a change of the sign of `C1`. */
@@ -1058,17 +1449,23 @@ function sameFamily(a: Sx | undefined, b: Sx | undefined): boolean {
   return sxIsZero(sxSub(a, b)) || sxIsZero(sxSub(a, turned));
 }
 
-/** `F(x, y) = C1`, or with the value of `C1` from one condition. */
-function implicitText(problem: OdeProblem, relation: Sx): string {
+/**
+ * `F(x, y) = C1`, or with the value of `C1` from the conditions; an empty list when the conditions
+ * need different values or lie outside the domain of `F`.
+ */
+function implicitText(problem: OdeProblem, relation: Sx): string[] {
   const [y] = problem.names;
-  const [c] = problem.conditions;
-  let right: Sx = constant(1);
-  if (c !== undefined) {
+  let right: Sx | null = null;
+  for (const c of problem.conditions) {
+    if (c.order > 0) {
+      throw cannot(`a condition on a derivative of ${y} needs an explicit solution`);
+    }
     const at = sxValueAt(sxReplaceSymbol(relation, y, c.value), problem.variable, c.at);
-    if (at === null) throw cannot('the condition lies outside the domain of the solution');
-    right = sxSimplify(at);
+    if (at === null) return [];
+    if (right === null) right = sxSimplify(at);
+    else if (!sxIsZero(sxSub(right, at))) return [];
   }
-  return `${printSx(sxSimplify(relation))} = ${printSx(right)}`;
+  return [`${printSx(sxSimplify(relation))} = ${printSx(right ?? constant(1))}`];
 }
 
 function report(
@@ -1083,10 +1480,12 @@ function report(
       Object.fromEntries(problem.names.map((y) => [y, printSx(s.get(y) ?? SX_ZERO)]))
     ),
     implicit,
-    constants:
-      implicit.length > 0 && problem.conditions.length === 0
-        ? ['C1']
-        : constantsIn(solutions.flatMap((s) => [...s.values()])),
+    constants: [
+      ...new Set([
+        ...constantsIn(solutions.flatMap((s) => [...s.values()])),
+        ...implicit.flatMap((text) => text.match(/\bC\d+\b/g) ?? []),
+      ]),
+    ].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1))),
     order,
     method,
   };

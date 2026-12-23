@@ -157,8 +157,8 @@ describe('clone oracle — Laplace table walk (laplace / inverseLaplace)', () =>
   });
 
   it('unknown expression throws NoClosedFormError (#1024)', () => {
-    expect(() => laplace('t*sin(t)', 't', 's')).toThrow(NoClosedFormError);
-    expect(() => inverseLaplace('1/(s^4+1)', 's', 't')).toThrow(NoClosedFormError);
+    expect(() => laplace('tan(t)', 't', 's')).toThrow(NoClosedFormError);
+    expect(() => inverseLaplace('sin(s)', 's', 't')).toThrow(NoClosedFormError);
   });
 
   it('whitespace is trimmed', () => {
@@ -166,8 +166,8 @@ describe('clone oracle — Laplace table walk (laplace / inverseLaplace)', () =>
     expect(inverseLaplace('  1/s  ', 's', 't')).toBe('1');
   });
 
-  it('inverse Laplace of constant not in table throws (no c/s fallback)', () => {
-    expect(() => inverseLaplace('5', 's', 't')).toThrow(NoClosedFormError);
+  it('inverse Laplace of a constant is an impulse (no c/s fallback)', () => {
+    expect(inverseLaplace('5', 's', 't')).toBe('5*dirac(t)');
     expect(laplace('5', 't', 's')).toBe('5/s');
   });
 

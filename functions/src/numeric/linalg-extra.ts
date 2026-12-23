@@ -11,7 +11,7 @@ import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../matrix-functions/acceleration/native-matrix-rows.js';
-import { DenseMatrix, lu, matrixSchur } from '@danielsimonjr/mathts-matrix';
+import { DenseMatrix, lu, OrderedSchurDecomposition } from '@danielsimonjr/mathts-matrix';
 import { arithmeticFactories } from '@danielsimonjr/mathts-arithmetic/internal';
 import { correctEigs } from '../matrix-functions/acceleration/native-det-eigs.js';
 import { multiply as _multiplyRaw } from '@danielsimonjr/mathts-arithmetic/internal';
@@ -35,28 +35,6 @@ const _eigs = (m: number[][]) =>
     eigenvectors?: unknown;
   };
 const _multiply = _multiplyRaw as (a: number[][], b: number[][]) => number[][];
-const _qr = arithmeticFactories.qr as (m: number[][]) => {
-  Q: number[][];
-  R: number[][];
-};
-
-const transposeArr = (A: number[][]): number[][] => A[0].map((_, j) => A.map((r) => r[j]));
-
-/**
- * Real Schur decomposition `M = U S Uᵀ` (U orthogonal, S quasi-upper-triangular),
- * delegated to the matrix package's hardened `matrixSchur` — Householder reduction
- * to upper Hessenberg followed by **Francis double-shift** implicit QR with
- * exceptional-shift stall breaking (Golub & Van Loan §7.5). The earlier homegrown
- * single-shift QR here (no Hessenberg reduction) stalled on non-symmetric `B⁻¹A`
- * pencils — e.g. it threw "failed to converge" on `A=[[1,2,0],[0,3,1],[1,0,4]]`,
- * `B=diag(2,1,3)` (all-real spectrum). Routing to the maintained, oracle-pinned
- * matrix-layer primitive is the native-accel pattern (prefer the matrix
- * decomposition over a second, weaker copy).
- */
-function realSchur(M: number[][]): { U: number[][]; S: number[][] } {
-  const { Q, T } = matrixSchur(DenseMatrix.fromArray(M));
-  return { U: Q.toArray(), S: T.toArray() };
-}
 
 type Vec = readonly number[] | Float64Array;
 type InputVector = Vec | VectorMatrix;
@@ -261,11 +239,9 @@ export function logdet(AInput: NativeMatrixInput<readonly number[][]>): {
 /**
  * Generalized (QZ) Schur decomposition of the pencil `(A, B)` with `B` nonsingular:
  * returns orthogonal `Q`, `Z` and upper-(quasi-)triangular `AA`, `BB` with
- * `A = Q·AA·Zᵀ` and `B = Q·BB·Zᵀ`. Built from the real Schur of `B⁻¹A` (= Z S Zᵀ) and
- * the QR of `B·Z` (= Q·BB): then `AA = Qᵀ·A·Z`. The Schur step is the hardened
- * Hessenberg + Francis double-shift `matrixSchur` (see {@link realSchur}), so `qz`
- * no longer stalls on non-symmetric `B⁻¹A` pencils; matches the decomposition
- * contract of `scipy.linalg.qz` (the factors are not unique).
+ * `A = Q·AA·Zᵀ` and `B = Q·BB·Zᵀ`. The matrix package computes it, from the real Schur form of
+ * `B⁻¹A` (Hessenberg reduction and Francis double-shift QR) and the QR factorization of `B·Z`.
+ * It matches the decomposition contract of `scipy.linalg.qz` (the factors are not unique).
  */
 export function qz(
   AInput: NativeMatrixInput<readonly number[][]>,
@@ -273,12 +249,10 @@ export function qz(
 ): { AA: number[][]; BB: number[][]; Q: number[][]; Z: number[][] } {
   const B: readonly number[][] = nativeMatrixRows(BInput);
   const A: readonly number[][] = nativeMatrixRows(AInput);
-  const Aa = A as number[][];
-  const Bb = B as number[][];
-  const M = _multiply(_inv(Bb), Aa);
-  const { U: Z } = realSchur(M); // M = Z S Zᵀ
-  const { Q, R } = _qr(_multiply(Bb, Z)); // B·Z = Q·R  ⇒ BB = Qᵀ·B·Z = R
-  const Qt = transposeArr(Q);
-  const AA = _multiply(_multiply(Qt, Aa), Z); // Qᵀ·A·Z
-  return { AA, BB: R, Q, Z };
+  // One selected group holds every eigenvalue, so they keep the order of the Schur form.
+  const { S, T, Q, P } = OrderedSchurDecomposition(
+    [A as number[][], B as number[][]] as const,
+    () => true
+  );
+  return { AA: S, BB: T, Q, Z: P };
 }

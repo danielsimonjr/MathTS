@@ -27,4 +27,5 @@ export * from './log-gamma-dd.js';
 export * from './bessel.js';
 export * from './elliptic.js';
 export * from './airy.js';
+export * from './large-parameter-tails.js';
 export * from './gamma-beta.js';

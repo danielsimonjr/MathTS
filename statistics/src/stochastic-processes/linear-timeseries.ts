@@ -20,6 +20,8 @@ import {
   seasonalDiffPoly,
   solveLinear,
 } from './helpers.js';
+import type { BaseLinearProcess } from './linear-process.js';
+import type { WhiteNoiseProcessSpec } from './white-noise.js';
 
 /** Seasonal specification for {@link SARMAProcess}. */
 export interface SARMASeasonalSpec {
@@ -50,27 +52,6 @@ export interface SARIMASeasonalSpec {
 /** Tuple or object seasonal specification for {@link SARIMAProcess}. */
 export type SARIMASeasonalInput =
   SARIMASeasonalSpec | readonly [number, readonly number[], number, readonly number[]];
-
-/** Shared interface for linear discrete-time stochastic processes. */
-export interface BaseLinearProcess<K extends string> {
-  readonly category: 'StochasticProcess';
-  readonly kind: K;
-  readonly timeType: 'discrete';
-  readonly c: number;
-  readonly v: number;
-  readonly isStationary: boolean;
-  readonly isInvertible: boolean;
-  /** Exact theoretical mean (stationary mean, or `NaN` for non-stationary integrated processes). */
-  readonly mean: (t?: number) => number;
-  /** Exact theoretical stationary variance (`NaN` if non-stationary). */
-  readonly variance: (t?: number) => number;
-  /** Exact theoretical covariance `Cov(X_s, X_t)`. */
-  readonly covariance: (s: number, t: number) => number;
-  /** Exact theoretical autocovariance at integer lag `h`. */
-  readonly autocovariance: (lag: number) => number;
-  /** Exact analytical power spectral density `S(omega)` at angular frequency `omega`. */
-  readonly spectralDensity: (omega: number) => number;
-}
 
 /** Frozen specification of an autoregressive process AR(p). */
 export interface ARProcessSpec extends BaseLinearProcess<'ARProcess'> {
@@ -189,6 +170,7 @@ export type LinearTimeSeriesProcess =
   | SARMAProcessSpec
   | SARIMAProcessSpec
   | FARIMAProcessSpec
+  | WhiteNoiseProcessSpec
   | ARCHProcessSpec
   | GARCHProcessSpec;
 
@@ -1388,6 +1370,7 @@ export function TimeSeriesInvertibility(
   const proc = processOrMaCoeffs;
   switch (proc.kind) {
     case 'ARProcess':
+    case 'WhiteNoiseProcess':
       return true;
     case 'MAProcess':
     case 'ARMAProcess':

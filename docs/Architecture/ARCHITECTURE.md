@@ -13,7 +13,7 @@ The figures in this section come from `docs/Architecture/dependency-graph.json` 
 - **326,260 lines of code**
 - **14,519 total exports** (7,433 re-exports) — 71 classes, 822 interfaces, 3,332 functions, 232 type guards, 2,492 constants, 0 enums and 619 type-only imports
 - Test-coverage figures are in the generated `TEST_COVERAGE.md`
-- **1 runtime circular dependency** and **3 type-only circular dependencies** in the dependency-graph `statistics`; `repo-tools map` counts 1 runtime and 4 type-only (see the Verification table)
+- **1 runtime circular dependency** and **1 type-only circular dependency** in the dependency-graph `statistics`; `repo-tools map` counts 1 runtime and 2 type-only (see the Verification table)
 - All 24 packages have a `build` script. 23 packages have a `typecheck` script. Each one runs `tsc --noEmit`, then `tsc -p tsconfig.test.json`. `assembly` has no `typecheck` script.
 - The CI workflow (`.github/workflows/ci.yml`) runs `bun run build` and `bun run typecheck`.
 - `tsconfig.base.json` sets `strict: true`. The seven packages `ast`, `evaluator`, `linalg`, `numbers`, `parser`, `signal` and `units` set `strict: false` in their own `tsconfig.json`; the other TypeScript packages inherit or set `strict: true`.
@@ -377,4 +377,4 @@ Regenerate: `repo-tools map . --out=<dir>` · Check: `repo-tools check . --docs=
 | -------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
 | totalModules         | 6     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
 | runtimeCircularDeps  | 1     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
-| typeOnlyCircularDeps | 4     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |
+| typeOnlyCircularDeps | 2     | `repo-tools map . --out=<tmp>`, `statistics` of its dependency-graph.json; `repo-tools check` fails on drift |

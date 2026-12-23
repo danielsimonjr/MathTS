@@ -10,6 +10,7 @@ import {
   numberVector,
   packUnitVectorResult,
   vectorCoordinates,
+  type AxisCumulateOptions,
   type NumericOrUnit,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
@@ -39,7 +40,24 @@ function scan(name: string, kernel: (samples: Samples) => number[]) {
   return mathTyped<VectorSignatures>(name, { any: run }) as typeof run;
 }
 
-const cumulativeProduct = scan('cumprod', kernels.cumprod);
+const vectorProduct = /* @__PURE__ */ scan('cumprod', kernels.cumprod);
+
+/** `cumprod` of a vector or a matrix vector, plus the axis forms that give nested arrays. */
+interface CumulativeProduct {
+  (x: object, axis: number, options?: AxisCumulateOptions): unknown;
+  (x: object, options: AxisCumulateOptions): unknown;
+  (x: VectorMatrix): ReturnType<typeof vectorResult>;
+  (x: Samples): number[];
+}
+
+const cumulativeProduct: CumulativeProduct = /* @__PURE__ */ mathTyped<VectorSignatures>(
+  'cumprod',
+  {
+    any: vectorProduct,
+    'any, number | Object': kernels.cumprod,
+    'any, number, Object': kernels.cumprod,
+  }
+) as CumulativeProduct;
 const cumulativeMax = scan('cummax', kernels.cummax);
 const cumulativeMin = scan('cummin', kernels.cummin);
 const baseSoftmax = scan('softmax', kernels.softmax);

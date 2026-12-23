@@ -2,9 +2,11 @@ import { describe, it, expect } from 'vitest';
 import {
   hurwitzZeta,
   dirichletEta,
+} from '../../../src/special/gamma-zeta/hurwitz-eta-bernoulli-euler.js';
+import {
   bernoulliPolynomial,
   eulerPolynomial,
-} from '../../../src/special/gamma-zeta/hurwitz-eta-bernoulli-euler.js';
+} from '../../../src/special/gamma-zeta/bernoulli-euler-polynomials.js';
 
 const relErr = (a: number, b: number): number => Math.abs(a - b) / Math.max(1e-300, Math.abs(b));
 

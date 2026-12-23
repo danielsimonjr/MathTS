@@ -251,6 +251,9 @@ export type { CubatureRule, CubatureOptions, CubatureResult } from './quadrature
 export { qmcQuad } from './quadrature/qmc-quad.js';
 export type { QmcQuadEngineInput, QmcQuadOptions, QmcQuadResult } from './quadrature/qmc-quad.js';
 
+export { definiteIntegral } from './quadrature/definite-integral.js';
+export type { DefiniteIntegralOptions, IntegralMethod } from './quadrature/definite-integral.js';
+export { derivativeNumeric } from './differentiation/derivative-numeric.js';
 export { nsum } from './quadrature/nsum.js';
 export type { NsumOptions, NsumResult } from './quadrature/nsum.js';
 
@@ -569,6 +572,9 @@ export type {
 } from './matrix-numerics/special-matrices.js';
 export * from './ode-1634/index.js';
 export * from './splines-and-interpolation/index.js';
+export * from './dierckx-splines/index.js';
+export * from './pointwise-interpolants/index.js';
+export * from './regression-fits/index.js';
 
 export {
   eigvals,
@@ -796,3 +802,7 @@ export type {
   ContourIntegralResult,
   PrincipalValueResult,
 } from './quadrature/contour-and-principal-value.js';
+
+// Linear algebra options, batching & missing decompositions, part 2 (#1704)
+export * from './matrix-numerics/linalg-1704.js';
+export { NArgMax, NMaxValue, type GlobalMaximumOptions } from './optimizers/global-maximum.js';

@@ -3,12 +3,15 @@
 import * as sinPiGamma from './sin-pi-gamma.js';
 import * as logGammaDd from './log-gamma-dd.js';
 import * as bessel from './bessel.js';
+import * as tails from './large-parameter-tails.js';
 
 // Vite must retain bare names when workers serialize these functions.
 const sinPiScalar = sinPiGamma.sinPiScalar;
 const _lgamma = logGammaDd._lgamma;
 const rgammaScalar = logGammaDd.rgammaScalar;
 const besselGammaAux = bessel.besselGammaAux;
+const gammaTailLargeShape = tails.gammaTailLargeShape;
+const betaTail = tails.betaTail;
 
 /** 64-bit float (default for decimals) */
 type f64 = number;
@@ -35,8 +38,11 @@ export function betaScalar(a: f64, b: f64): f64 {
 /**
  * Lentz continued-fraction kernel for the regularized incomplete beta on (0, 1),
  * on the side that does not use the symmetry flip. Caller supplies domain policy.
+ * From `a + b = 100` the result comes from `betaTail`; below it the fraction needs at most
+ * 60 terms.
  */
 export function incompleteBetaFraction(a: f64, b: f64, x: f64): f64 {
+  if (a + b >= 100) return betaTail(a, b, x, 1 - x);
   const lnBeta = _lgamma(a) + _lgamma(b) - _lgamma(a + b);
   const front = Math.exp(Math.log(x) * a + Math.log(1 - x) * b - lnBeta) / a;
 
@@ -71,15 +77,17 @@ export function incompleteBetaFraction(a: f64, b: f64, x: f64): f64 {
 
 /**
  * Regularized incomplete beta I_x(a,b) with closed domain [0,1] (out-of-range → 0/1).
- * Argument order matches dist-objects/hypothesis call sites: (x, a, b).
+ * Argument order matches dist-objects/hypothesis call sites: (x, a, b). A caller that knows
+ * `xc = 1 - x` more exactly than the subtraction gives it passes `xc`, so `x` may round to 1.
  * @internal — not re-exported from special.ts or the package barrel.
  */
-export function betaincClosedScalar(x: f64, a: f64, b: f64): f64 {
+export function betaincClosedScalar(x: f64, a: f64, b: f64, xc: f64 = 1 - x): f64 {
+  if (a + b >= 100 && x > 0 && xc > 0) return betaTail(a, b, x, xc);
   if (x <= 0) return 0;
-  if (x >= 1) return 1;
+  if (xc <= 0) return 1;
 
   if (x > (a + 1) / (a + b + 2)) {
-    return 1 - betaincClosedScalar(1 - x, b, a);
+    return 1 - betaincClosedScalar(xc, b, a, x);
   }
 
   return incompleteBetaFraction(a, b, x);
@@ -104,8 +112,11 @@ export function chooseScalar(n: number, k: number): f64 {
  * `x >= a + 1` branch and returns `1 - Q`. `gammaincpScalar` passes `1e-15`
  * and returns `Q`. Those two cutoffs are the behavior; do not unify them.
  * Worker kernels must list this function in `kernelSource` next to its callers.
+ * From `a = 100` the result comes from `gammaTailLargeShape`; below it the fraction needs at most
+ * 90 terms.
  */
 export function upperGammaQ(a: f64, x: f64, tol: f64): f64 {
+  if (a >= 100) return gammaTailLargeShape(a, x, true);
   const TINY = 1e-30;
   const b0 = x + 1 - a;
   let c = 1.0 / TINY;
@@ -130,8 +141,10 @@ export function upperGammaQ(a: f64, x: f64, tol: f64): f64 {
 export function gammaincScalar(a: f64, x: f64): f64 {
   if (x < 0) return NaN;
   if (x === 0) return 0;
+  if (a >= 100) return gammaTailLargeShape(a, x, false);
 
   if (x < a + 1) {
+    // Below a = 100 the series needs at most 90 terms.
     let sum = 1.0 / a;
     let term = 1.0 / a;
     for (let n = 1; n < 200; n++) {
@@ -155,6 +168,7 @@ export function gammaincScalar(a: f64, x: f64): f64 {
 export function gammaincpScalar(a: f64, x: f64): f64 {
   if (x < 0) return NaN;
   if (x === 0) return 1;
+  if (a >= 100) return gammaTailLargeShape(a, x, true);
   if (x < a + 1) return 1 - gammaincScalar(a, x);
   return upperGammaQ(a, x, 1e-15);
 }
@@ -164,6 +178,7 @@ export function betaincScalar(a: f64, b: f64, x: f64): f64 {
   if (x < 0 || x > 1) return NaN;
   if (x === 0) return 0;
   if (x === 1) return 1;
+  if (a + b >= 100) return betaTail(a, b, x, 1 - x);
 
   if (x > (a + 1) / (a + b + 2)) {
     return 1 - betaincScalar(b, a, 1 - x);

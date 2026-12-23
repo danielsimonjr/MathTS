@@ -11,13 +11,17 @@
  */
 
 import type { Cx } from '@danielsimonjr/mathts-core/special';
-import { integrateLinearOde, type LinearOde, type ValueAndSlope } from './taylor-ode-stepper.js';
+import {
+  integrateLinearOde,
+  type PolynomialOde,
+  type ValueAndSlope,
+} from './taylor-ode-stepper.js';
 
 /** `s = +1` (singular points on the real axis) or `s = -1` (on the imaginary axis). */
 export type Kind = 1 | -1;
 
 /** `(x² - s) y'' + 2(m+1) x y' + (k x² - Λ) y = 0`. */
-function modeEquation(s: number, k: number, m: number, lambda: number): LinearOde {
+function modeEquation(s: number, k: number, m: number, lambda: number): PolynomialOde {
   return { p: [-s, 0, 1], q: [0, 2 * (m + 1)], r: [m * (m + 1) - lambda, 0, k] };
 }
 

@@ -23,6 +23,15 @@ export { embeddedDocs as docs } from './embeddedDocs/embeddedDocs.js';
 export { ResultSet } from './evaluator/ResultSet.js';
 export type { ResultSetJSON } from './evaluator/ResultSet.js';
 export * from './node/classes.js';
+export { worksheetNodeFor, type WorksheetNodeClass } from './node/WorksheetNode.js';
+export {
+  isWorksheetNode,
+  type SymbolicDirective,
+  type WorksheetNodeDetail,
+  type WorksheetNodeKind,
+  type WorksheetNodeShape,
+} from './node/worksheet-node-shape.js';
+export * from './worksheet/index.js';
 export * from './compiler/index.js';
 export * from './evaluator/index.js';
 export { defaultMathScope } from './evaluator/default-instance.js';
@@ -40,7 +49,7 @@ export {
 } from './node/serialization/mathml.js';
 
 // Node constructors (for bootstrapping parse outside the expression package)
-export { createNode } from './node/Node.js';
+export { createNode } from './node/create-node.js';
 export { createAccessorNode } from './node/AccessorNode.js';
 export { createArrayNode } from './node/ArrayNode.js';
 export { createAssignmentNode } from './node/AssignmentNode.js';

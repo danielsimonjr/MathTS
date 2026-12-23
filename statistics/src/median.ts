@@ -10,15 +10,17 @@ import {
 import { exactOrder, flattenForStatistics } from './numeric-data.js';
 import {
   finiteNumbers,
+  hasAxisOptions,
   hasNaN,
   isFloatTyped,
   numberGrid,
   parseReductionFlag,
   parseStatOptions,
   reduceNumericMatrix,
+  reduceWithAxisOptions,
   reduceVecdimNumeric,
   type FloatTyped,
-  type StatReduceOptions,
+  type AxisReduceOptions,
   reductionError as improveErrorMessage,
 } from '@danielsimonjr/mathts-matrix/internal';
 
@@ -226,8 +228,15 @@ export const createMedian = /* #__PURE__ */ factory(
     function medianWithOpts(
       array: unknown[] | MatrixType | FloatTyped,
       dim: number | { valueOf(): number } | undefined,
-      opts: StatReduceOptions
+      opts: AxisReduceOptions
     ): number | number[] {
+      if (hasAxisOptions(opts)) {
+        return reduceWithAxisOptions('median', array, dim, opts, {
+          reduce: (leaves) => _median(leaves),
+          empty: NaN,
+          dtype: 'float',
+        }) as number | number[];
+      }
       const parsed = Object.keys(opts).length === 0 ? {} : parseStatOptions(opts);
       const skip = parsed.skipNaN === true;
       if (parsed.vecdim !== undefined) {
@@ -316,9 +325,9 @@ export const createMedian = /* #__PURE__ */ factory(
       },
       'Float64Array | Float32Array, string': (array: FloatTyped, flag: string): number =>
         medianWithFlag(array, undefined, flag) as number,
-      'Array | Matrix, Object': (array: unknown[] | MatrixType, opts: StatReduceOptions): number =>
+      'Array | Matrix, Object': (array: unknown[] | MatrixType, opts: AxisReduceOptions): number =>
         medianWithOpts(array, undefined, opts) as number,
-      'Float64Array | Float32Array, Object': (array: FloatTyped, opts: StatReduceOptions): number =>
+      'Float64Array | Float32Array, Object': (array: FloatTyped, opts: AxisReduceOptions): number =>
         medianWithOpts(array, undefined, opts) as number,
 
       // median([a, b, c, d, ...], dim)
@@ -337,7 +346,7 @@ export const createMedian = /* #__PURE__ */ factory(
       'Array | Matrix, number | BigNumber, Object': (
         _array: unknown[] | MatrixType,
         _dim: number | { valueOf(): number },
-        opts: StatReduceOptions
+        opts: AxisReduceOptions
       ): number | number[] => medianWithOpts(_array, _dim, opts),
 
       // median(a, b, c, d, ...)

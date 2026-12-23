@@ -41,8 +41,10 @@ export {
   nanmean,
   nanvariance,
   nanstd,
+  type NanReduceOptions,
   dot,
 } from './statistical.js';
+export type { AxisReductionCall, AxisReductionInput } from './axis-options.js';
 export { matmul, transpose, matvec, outer } from './matrix-operations.js';
 export {
   initializePool,

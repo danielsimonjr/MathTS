@@ -6,11 +6,10 @@
 
 import { solveIvp } from '../../numeric/ode-1634/solve-ivp.js';
 import type { OdeMethod, SolveIvpResult } from '../../numeric/ode-1634/types.js';
-import { type Sx, SX_ZERO, sxFreeSymbols, sxSubstitute, sxSym } from '../exact-expression/sx.js';
+import { type Sx, sxFreeSymbols, sxSubstitute } from '../exact-expression/sx.js';
 import { numberToSx, requireVariable, sxToNumber, toSx } from '../exact-expression/sx-text.js';
 import { compileSx } from '../exact-expression/sx-compile.js';
-import { NoExactSolutionError } from '../equation-solving/exact-solve.js';
-import { solveSystem } from '../equation-solving/exact-system.js';
+import { explicitSystem } from './explicit-system.js';
 import { derivativeName, type OdeProblem, readOdeProblem } from './ode-text.js';
 
 /** A numeric function on an interval, with its derivative. */
@@ -25,9 +24,9 @@ export interface OdeSolutionFunction {
 
 /** Options of {@link NDSolve}. */
 export interface NDSolveOptions {
-  /** Relative tolerance (default `1e-10`). */
+  /** Relative tolerance (default `1e-10`; `NDSolveValue`: `1e-8` for boundary values and partial equations). */
   rtol?: number;
-  /** Absolute tolerance (default `1e-12`). */
+  /** Absolute tolerance (default `1e-12`; `NDSolveValue`: `1e-10` for boundary values and partial equations). */
   atol?: number;
   /** Integration method of `solveIvp` (default `'DOP853'`; use `'Radau'` for a stiff problem). */
   method?: OdeMethod;
@@ -45,41 +44,14 @@ interface Compiled {
 }
 
 function compileProblem(problem: OdeProblem, caller: string): Compiled {
-  const { names, orders, variable, equations } = problem;
-  if (equations.length !== names.length) {
-    throw new RangeError(
-      `${caller}: ${names.length} functions need ${names.length} equations, got ${equations.length}`
-    );
-  }
+  const { names, orders, variable } = problem;
   const still = orders.findIndex((n) => n === 0);
-  if (still >= 0)
+  if (still >= 0) {
     throw new RangeError(`${caller}: ${names[still]} has no derivative in the equations`);
-  const tops = names.map((y, j) => derivativeName(y, orders[j]));
-  let found: ReadonlyArray<ReadonlyMap<string, Sx>>;
-  try {
-    found = solveSystem(equations, tops);
-  } catch (error) {
-    if (!(error instanceof NoExactSolutionError)) throw error;
-    found = [];
   }
-  if (found.length !== 1 || found[0].size !== tops.length) {
-    throw new RangeError(
-      `${caller}: the equations do not give one value for the highest derivatives`
-    );
-  }
-  const states = names.flatMap((y, j) =>
-    Array.from({ length: orders[j] }, (_, k) => derivativeName(y, k))
-  );
+  const { states, slopes: right } = explicitSystem(problem, caller);
   const slots = [variable, ...states];
-  const slopes = names.flatMap((y, j) =>
-    Array.from({ length: orders[j] }, (_, k) =>
-      compileSx(
-        k + 1 < orders[j] ? sxSym(derivativeName(y, k + 1)) : (found[0].get(tops[j]) ?? SX_ZERO),
-        slots,
-        caller
-      )
-    )
-  );
+  const slopes = right.map((e) => compileSx(e, slots, caller));
   const values = new Float64Array(slots.length);
   const rhs = (t: number, y: ArrayLike<number>): number[] => {
     values[0] = t;

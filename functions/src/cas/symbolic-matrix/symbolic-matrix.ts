@@ -201,9 +201,11 @@ export function symScalarSimplify(expr: string): string {
   }
 }
 
+/** Numerator and denominator of a product with one division; `a/b*c` is `(a*c)/b`. */
 function splitTopLevelFraction(expr: string): { num: string; den: string } | null {
   let depth = 0;
   let slashPos = -1;
+  let end = expr.length;
   for (let i = 0; i < expr.length; i++) {
     const c = expr[i];
     if (c === '(') depth++;
@@ -213,13 +215,13 @@ function splitTopLevelFraction(expr: string): { num: string; den: string } | nul
       if (c === '/') {
         if (slashPos !== -1) return null;
         slashPos = i;
-      }
+      } else if (c === '*' && slashPos !== -1 && end === expr.length) end = i;
     }
   }
   if (slashPos === -1) return null;
   return {
-    num: expr.slice(0, slashPos).trim(),
-    den: expr.slice(slashPos + 1).trim(),
+    num: expr.slice(0, slashPos).trim() + expr.slice(end),
+    den: expr.slice(slashPos + 1, end).trim(),
   };
 }
 

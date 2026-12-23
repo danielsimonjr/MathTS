@@ -35,6 +35,7 @@
   ],
   "apply": ["case 1, operand 1: native dense: matrix-package result family (Array)"],
   "atan2": ["case 1, operand 2: native sparse: matrix-package result family (boxed dense)"],
+  "atan2xy": ["case 1, operand 1: native sparse: matrix-package result family (boxed dense)"],
   "bitOr": [
     "case 1, operand 1: native sparse: matrix-package result family (boxed dense)",
     "case 1, operand 2: native sparse: matrix-package result family (boxed dense)"

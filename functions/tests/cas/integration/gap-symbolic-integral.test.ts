@@ -101,8 +101,13 @@ describe.each([
   });
 
   it('returns an unevaluated marker for out-of-scope integrands', () => {
-    // non-linear inner argument (needs a general u-substitution / Risch)
-    expect(antiderivative('sin(x^2)')).toBe('integral(sin(x^2), x)');
+    // no closed form in the functions of the library
+    expect(antiderivative('sin(sin(x))')).toBe('integral(sin(sin(x)), x)');
+  });
+
+  it('∫sin(x^2) is a Fresnel integral (#1619) and differentiates back', () => {
+    const F = antiderivative('sin(x^2)');
+    for (const x of [0.4, 1.1, 1.9]) expect(dF(F, x)).toBeCloseTo(Math.sin(x * x), 6);
   });
 
   it('∫1/(x^3-2) is now Layer 3 (no marker) and differentiates back', () => {

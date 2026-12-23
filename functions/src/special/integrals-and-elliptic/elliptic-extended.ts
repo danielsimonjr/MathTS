@@ -23,6 +23,11 @@ import { jacobiCN, jacobiDN, jacobiSN } from './jacobi-elliptic.js';
 // Arithmetic-Geometric Mean (AGM)
 // =============================================================================
 
+/** Whether a product of this size has all its digits. */
+function hasNormalSize(product: number): boolean {
+  return product > 1e-290 && product < 1e300;
+}
+
 /** Real AGM for non-negative `a, b >= 0` (DLMF §19.8). */
 function agmRealNonNeg(aInit: number, bInit: number): number {
   if (aInit === 0 || bInit === 0) return 0;
@@ -30,15 +35,16 @@ function agmRealNonNeg(aInit: number, bInit: number): number {
   let a = aInit;
   let b = bInit;
   for (let i = 0; i < 60; i++) {
-    const aNext = 0.5 * (a + b);
-    const bNext = Math.sqrt(a * b);
+    const aNext = 0.5 * a + 0.5 * b;
+    const product = a * b;
+    const bNext = hasNormalSize(product) ? Math.sqrt(product) : Math.sqrt(a) * Math.sqrt(b);
     if (Math.abs(aNext - bNext) <= 1e-16 * aNext) {
       return aNext;
     }
     a = aNext;
     b = bNext;
   }
-  return 0.5 * (a + b);
+  return 0.5 * a + 0.5 * b;
 }
 
 /** Complex AGM choosing the right-branch square root `Re(b_{n+1}/a_{n+1}) >= 0` (DLMF §19.8.1). */
@@ -61,8 +67,9 @@ function agmComplex(aInit: Complex, bInit: Complex): Complex {
     return new Complex(0, 0);
   }
   for (let i = 0; i < 60; i++) {
-    const aNext = new Complex(0.5 * (a.re + b.re), 0.5 * (a.im + b.im));
-    let bNext = a.mul(b).sqrt();
+    const aNext = new Complex(0.5 * a.re + 0.5 * b.re, 0.5 * a.im + 0.5 * b.im);
+    // The sign of the root is chosen below.
+    let bNext = hasNormalSize(a.abs() * b.abs()) ? a.mul(b).sqrt() : a.sqrt().mul(b.sqrt());
     // Choose sign of bNext so |aNext - bNext| <= |aNext + bNext| (right choice, DLMF §19.8.1)
     const dMinus = Math.hypot(aNext.re - bNext.re, aNext.im - bNext.im);
     const dPlus = Math.hypot(aNext.re + bNext.re, aNext.im + bNext.im);
@@ -534,6 +541,31 @@ function complexJacobiCN(u: number, v: number, m: number): Complex {
   return new Complex((cnU * cnV) / denom, (-snU * dnU * snV * dnV) / denom);
 }
 
+/**
+ * `P(z; g2, g3)` by its Laurent series at 0 (DLMF §23.9), or undefined where `|z|` is not small
+ * against the periods. The closed forms cancel near the pole.
+ */
+function weierstrassNearPole(z: Complex, g2: number, g3: number): Complex | undefined {
+  const size =
+    z.abs() * Math.max(Math.sqrt(Math.sqrt(Math.abs(g2))), Math.cbrt(Math.sqrt(Math.abs(g3))));
+  if (!(size < 0.5) || size === 0) return undefined;
+  const square = z.mul(z);
+  // P = z^-2 (1 + sum_(k >= 2) c_k z^(2k))
+  const c = [0, 0, g2 / 20, g3 / 28];
+  let power = square.mul(square);
+  let sum = scaleComplex(power, c[2]);
+  power = power.mul(square);
+  sum = sum.add(scaleComplex(power, c[3]));
+  for (let k = 4; k <= 16; k++) {
+    let value = 0;
+    for (let j = 2; j <= k - 2; j++) value += c[j] * c[k - j];
+    c.push((3 * value) / ((2 * k + 1) * (k - 3)));
+    power = power.mul(square);
+    sum = sum.add(scaleComplex(power, c[k]));
+  }
+  return sum.add(new Complex(1, 0)).div(square);
+}
+
 /** Parse `(g2OrPair, g3?)` accepting both Mathematica `[g2, g3]` and 3-arg `(g2, g3)`. */
 function parseInvariants(
   fnName: string,
@@ -653,6 +685,9 @@ export function WeierstrassP(
       return -cubic.c + (3 * cubic.c) / (sn * sn);
     }
 
+    const near = weierstrassNearPole(new Complex(z, 0), g2, g3);
+    if (near !== undefined) return near.re;
+
     if (cubic.kind === 'three-real') {
       const { e1, e2, e3 } = cubic;
       const m = (e2 - e3) / (e1 - e3);
@@ -684,6 +719,9 @@ export function WeierstrassP(
     const sn = zs.sin();
     return new Complex(-cubic.c, 0).add(new Complex(3 * cubic.c, 0).div(sn.mul(sn)));
   }
+
+  const near = weierstrassNearPole(z, g2, g3);
+  if (near !== undefined) return near;
 
   if (cubic.kind === 'three-real') {
     const { e1, e2, e3 } = cubic;
@@ -772,8 +810,8 @@ export function InverseWeierstrassP(
       if (p >= e2) {
         const H = Math.sqrt(3 * e2 * e2 - g2 / 4);
         const m = 0.5 - (3 * e2) / (4 * H);
-        const cnVal = Math.max(-1, Math.min(1, (p - e2 - H) / (p - e2 + H)));
-        const phi = Math.acos(cnVal);
+        // cos(phi) = (p - e2 - H) / (p - e2 + H)
+        const phi = 2 * Math.atan(Math.sqrt(H / (p - e2)));
         const fVal =
           phi <= Math.PI / 2
             ? ellipticFIncompleteScalar(phi, m)

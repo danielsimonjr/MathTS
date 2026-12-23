@@ -87,6 +87,34 @@ export type {
   FrontJsonRow,
   FrontLatexTableOptions,
 } from './front-export.js';
+// Mixed notations, tables of data as text and tables with units (Mathcad)
+export {
+  formatClockTime,
+  formatDMS,
+  formatFeetInches,
+  parseClockTime,
+  parseFeetInches,
+  systemTime,
+  type FeetInchesOptions,
+  type MixedNotationOptions,
+} from './measure-text.js';
+export {
+  readCsv,
+  readPrn,
+  writeCsv,
+  writePrn,
+  type CsvCell,
+  type ReadCsvOptions,
+  type WriteCsvOptions,
+  type WritePrnOptions,
+} from './delimited-text.js';
+export {
+  formatUnitTable,
+  unitTable,
+  type UnitTable,
+  type UnitTableColumnSpec,
+} from './unit-table.js';
+export type { DisplayFormatOptions } from '../string/display-format.js';
 // CODATA 2022 absolute uncertainty of a physical constant by name. The dimensionless
 // constants (`fineStructure`, ...) are plain numbers, so their uncertainty lives here (#1860).
 export { codataUncertainty } from '@danielsimonjr/mathts-core/factory-substrate';
