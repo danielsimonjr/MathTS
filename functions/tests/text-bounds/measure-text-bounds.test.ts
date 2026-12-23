@@ -41,6 +41,21 @@ describe('measure and rewrite text stays bounded', () => {
     expect(reduce('x^2 < 4')).toBe('-2 < x && x < 2');
   });
 
+  it.each([
+    // A digit inside a name is part of the base; leading digits are a coefficient.
+    ['x2^0.5', 'sqrt(x2)'],
+    ['x20^(3/2)', '(sqrt(x20)^3)'],
+    ['a1^(-1/2)', '(1/sqrt(a1))'],
+    ['2x^(1/2)', '2sqrt(x)'],
+    ['3_a^0.5', '3sqrt(_a)'],
+    ['x + 1.5^0.5', 'x + sqrt(1.5)'],
+    ['f2(x)^(1/2)', 'sqrt(f2(x))'],
+    ['f()^(1/2)', 'sqrt(f())'],
+    ['(a+b)^0.5*c3^(1/2)', 'sqrt((a+b))*sqrt(c3)'],
+  ])('reads the whole base of %s', (input, expected) => {
+    expect(rewrite(input, 'sqrt')).toBe(expected);
+  });
+
   it('rejects long measure and rewrite strings quickly', () => {
     const spaces = ' '.repeat(100_000);
     const letters = 'a'.repeat(100_000);

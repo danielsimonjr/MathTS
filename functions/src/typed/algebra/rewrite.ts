@@ -126,41 +126,52 @@ function isDigitChar(text: string, i: number): boolean {
   return c >= 48 && c <= 57;
 }
 
-/** Base ending at `end`: a parenthesized group, a name, a call, or a decimal number. */
-function readRewriteBase(text: string, end: number): { start: number; base: string } | null {
-  if (end <= 0) return null;
+/**
+ * Base ending at `end`, read no further back than `from`: a parenthesized group, a name, a call,
+ * or a decimal number. A digit belongs to a name when a letter or `_` stands before it in the same
+ * run (`x2`), and to a coefficient when it leads the run (`2x`).
+ */
+function readRewriteBase(
+  text: string,
+  end: number,
+  from: number
+): { start: number; base: string } | null {
+  if (end <= from) return null;
+  const baseAt = (start: number) => ({ start, base: text.slice(start, end) });
   if (text[end - 1] === ')') {
-    const open = text.lastIndexOf('(', end - 1);
-    if (open >= 0 && !text.slice(open + 1, end - 1).includes(')') && end - 1 > open + 1) {
-      // Prefer `name(...)` when an identifier sits immediately before the parenthesis.
-      let nameStart = open;
-      while (nameStart > 0 && isIdentPart(text, nameStart - 1)) nameStart--;
-      if (nameStart < open && isIdentStart(text, nameStart)) {
-        return { start: nameStart, base: text.slice(nameStart, end) };
-      }
-      return { start: open, base: text.slice(open, end) };
-    }
+    let open = end - 2;
+    while (open >= from && text[open] !== '(' && text[open] !== ')') open--;
+    if (open < from || text[open] !== '(') return null;
+    const name = nameStartBefore(text, open, from);
+    if (name >= 0) return baseAt(name);
+    return end - open > 2 ? baseAt(open) : null;
   }
-  // Number `\d+(?:\.\d+)?` ending at `end`.
-  let i = end;
-  let sawDigit = false;
-  while (i > 0 && isDigitChar(text, i - 1)) {
-    i--;
-    sawDigit = true;
+  const name = nameStartBefore(text, end, from);
+  if (name >= 0) return baseAt(name);
+  // No name ends here, so a run is all digits: `\d+(?:\.\d+)?`.
+  const digits = digitRunStart(text, end, from);
+  if (digits === end) return null;
+  if (digits > from && text[digits - 1] === '.') {
+    const whole = digitRunStart(text, digits - 1, from);
+    if (whole < digits - 1) return baseAt(whole);
   }
-  if (sawDigit && i > 0 && text[i - 1] === '.' && i - 1 > 0 && isDigitChar(text, i - 2)) {
-    i -= 2;
-    while (i > 0 && isDigitChar(text, i - 1)) i--;
-    return { start: i, base: text.slice(i, end) };
-  }
-  if (sawDigit) return { start: i, base: text.slice(i, end) };
+  return baseAt(digits);
+}
 
-  // Identifier, optionally followed by `(...)`. Already handled the call form above when the
-  // base ends in `)`. A bare identifier ends here.
-  let j = end;
-  while (j > 0 && isIdentPart(text, j - 1)) j--;
-  if (j < end && isIdentStart(text, j)) return { start: j, base: text.slice(j, end) };
-  return null;
+/** Start of the name `[A-Za-z_]\w*` that ends at `end`, or `-1`. Leading digits of the run are skipped. */
+function nameStartBefore(text: string, end: number, from: number): number {
+  let start = -1;
+  for (let i = end - 1; i >= from && isIdentPart(text, i); i--) {
+    if (isIdentStart(text, i)) start = i;
+  }
+  return start;
+}
+
+/** Start of the run of digits that ends at `end`; `end` when there is none. */
+function digitRunStart(text: string, end: number, from: number): number {
+  let i = end;
+  while (i > from && isDigitChar(text, i - 1)) i--;
+  return i;
 }
 
 function skipRewriteSpace(text: string, i: number): number {
@@ -217,14 +228,14 @@ function rewriteHalfPowers(text: string, kind: 'ratio' | 'decimal'): string {
     }
     let baseEnd = caret;
     while (baseEnd > i && isRewriteSpace(text[baseEnd - 1]!)) baseEnd--;
-    const base = readRewriteBase(text, baseEnd);
+    const base = readRewriteBase(text, baseEnd, i);
     const exp =
       base === null
         ? null
         : kind === 'ratio'
           ? readRatioHalf(text, caret + 1)
           : readDecimalHalf(text, caret + 1);
-    if (base === null || exp === null || base.start < i) {
+    if (base === null || exp === null) {
       out += text.slice(i, caret + 1);
       i = caret + 1;
       continue;
