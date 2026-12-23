@@ -7,6 +7,921 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Conventions of the reference systems (#1712):** `atan2xy(x, y)` (Mathcad order), `gammaincc`, `factorInteger`, `DivisorSigma(k, n)`, `dhypergeom`, `phypergeom`, `qhypergeom` and `rhypergeom`; the option `normalized` of `sinc`; the types 1 to 9 as `method` of `quantile`, `prctile`, `Quartiles` and `InterquartileRange`; the options `unbiased` and `parameterization` of `fitDistribution`. The defaults do not change.
+
+### Added
+
+- **Mathcad worksheets (#1711):** `worksheet()` in functions and `createWorksheet` in expression run a text of regions with `:=` and global definitions, range variables, programs and loops with local variables, `try … on error`, `ORIGIN`, `TOL` and `CTOL`, the operators `∑ ∏ ∫ ∂ lim f'(x) →`, `include` and a trace from an error back to its origin. `parse(text, { worksheet: true })` reads the notation; the default grammar does not change.
+- **Expression definitions without `unsafe` (#1711):** the option `{ definitions: true }` lets `evaluate`, `compileExpression` and `parser` take assignments and function definitions and keeps every other check.
+- **Numbers, text and tables (#1711):** `derivativeNumeric`, `definiteIntegral`, `symbolicEvaluate`, `formatDMS`, `formatFeetInches`, `formatClockTime` and their parsers, `readCsv`, `writeCsv`, `readPrn`, `writePrn`, `unitTable`, the units `barrel`, `carat` and `micron`, and the `format` options `complex: 'polar'`, `imaginaryUnit: 'j'` and `fraction: 'mixed'`.
+
+### Fixed
+
+- **Unit names in expressions (#1711):** `evaluate('1 slug')`, `1 bbl`, `1 barrel`, `1 carat`, `1 micron` and `1 coulomb` give the unit, not the scipy constant of the same name. compat no longer reads `slug`, `barrel`, `carat`, `micron`, `mach` and the other scipy constants, as in mathjs 15.3.0.
+- **`limit` at infinity (#1711):** limits such as `log(x)`, `(1 + 1/x)^x` and `sin(x)/x` at `±Infinity` are exact or `NaN` for an oscillation; before, one sample at 1e8 gave the value.
+- **`compileExpression` options (#1711):** `definitions`, `safe` and `policy` are read when `unsafe` is absent.
+- **Units with the name of a function (#1711):** `evaluate('5 min')`, `1 degree`, `1 cwt`, `1 sec`, `60 km/min` and `1 h to min` threw, because the name gave the function. As an operand of `*`, `/`, `^` or `to`, the name is now the unit. `min(2, 3)` stays the function, a variable with the name wins, and compat stays equal to mathjs.
+- **Logarithmic levels in expressions (#1711):** `evaluate('2 dBm')` was 4.01 dBm and `2 dB` was 2.52, because the number multiplied the power. A number times `dB`, `dBm`, `dBW` or `Np` is now that level.
+- **Error text (#1711):** `add` of a quantity and a number says that one of them has no unit; before, it said "Too few arguments".
+
+### Added
+
+- **Correlated uncertainties and time constants (#1710):** `VectorAround` (and `isVectorAround`) holds values with a covariance or correlation matrix, and `AroundReplace` propagates it to first order. `scipyConstants` has `year` (365 days) and `Julian_year` (365.25 days). They stay inside `scipyConstants`, because a function `year` would hide the unit `year` in expressions.
+
+### Added
+
+- **Linear algebra options, batching and missing decompositions, part 2/2 (#1704):** exact canonical forms of integer, rational and polynomial matrices (Hermite, Smith, Popov, Jordan, Frobenius, rank, LDL, Pfaffian, Drazin), ordered Schur forms, banded, circulant and Toeplitz solvers, `cossin`, `qrMultiply`, `orthogonalProcrustes`, `matrixBalance`, `pinvh`, hyperbolic matrix functions, `expmFrechet` and `expmCond`, products and solvers over stacks (`matvec`, `vecmat`, `vecdot`, `multiDot`, `tensorinv`, `tensorsolve`, `pagepinv`, `pagelsqminnorm`), symbolic and symmetrized arrays, vector inequalities for cones, `PadLeft`, `PadRight`, `Span`, `UnitVector`, `vec`, `vhlookup`, `NMaxValue` and `NArgMax`. The matrix package holds the implementations; `linalg` and `functions` re-export them. Pinned NumPy 2.5.5, SciPy 1.18.1 and SymPy 1.14 fixtures check the results.
+
+### Changed
+
+- **Shared integer normal forms and QZ (#1704):** `hermiteNormalForm`, `smithNormalForm` and `qz` of the functions package now use the matrix implementations. `Arrays(...).contains` accepts complex and Hermitian arrays.
+
+### Added
+
+- **Multirate, time-frequency and DSP functions, part 2 (#1702):** `functions` and `signal` export 38 more names: `iirpowcomp`, `tf2ca`, `tf2cl`, `wdf2allpass`, `iirlp2mb`, `iirlp2xn`, `iirrateup`, `iirshift`, `iirlp2mbc`, `iirlp2xc`, `iirshiftc`, `zpkftransf`, `zpklp2lp`, `zpklp2hp`, `zpklp2bp`, `zpklp2bs`, `zpklp2mb`, `zpklp2xn`, `zpkrateup`, `zpkshift`, `zpklp2bpc`, `zpklp2bsc`, `zpklp2mbc`, `zpklp2xc`, `zpkbpc2bpc`, `zpkshiftc`, `iirparameq`, `kaiserwin`, `qspline1d`, `qspline1dEval`, `qspline2d`, `smoothingSplineFilter`, `iirlpnorm`, `iirlpnormc`, `iirls`, `srs`, `ZoomFFT`, `zoomFft`. `iirNotch` and `iirPeak` also take `{ bandwidth, ab }`, the form of MATLAB.
+
+### Added
+
+- **Multirate, time-frequency and DSP functions, part 1 (#1701):** `functions` and `signal` export 86 more names.
+  - Frequency transformations and allpass forms: `allpasslp2lp`, `allpasslp2hp`, `allpasslp2bp`, `allpasslp2bs`, `allpasslp2mb`, `allpasslp2xn`, `allpassshift`, `allpassrateup`, `allpasslp2bpc`, `allpasslp2bsc`, `allpasslp2mbc`, `allpasslp2xc`, `allpassbpc2bpc`, `allpassshiftc`, `ca2tf`, `cl2tf`, `allpass2wdf`, `iirftransf`, `iirlp2lp`, `iirlp2hp`, `iirlp2bp`, `iirlp2bs`, `iirlp2bpc`, `iirlp2bsc`, `iirbpc2bpc`, `euclidfactors`.
+  - Multirate: `interpolateSignal`, `fillgaps`, `iscola`, `upfirdn`, `downsample`.
+  - Filter designs: `firceqrip`, `ifir`, `firlp2lp`, `firlp2hp`, `firgr`, `fircband`, `firminphase`, `firnyquist`, `firhalfband`, `fireqint`, `firpr2chfb`, `designHalfbandIIR`, `iirlinphase`, `designMultirateFIR`, `designHalfbandFIR`, `designFracDelayFIR`, `designLowpassFIR`, `designHighpassFIR`, `designBandpassFIR`, `designBandstopFIR`, `designLowpassIIR`, `designHighpassIIR`, `designBandpassIIR`, `designBandstopIIR`, `designNotchPeakIIR`, `firlpnorm`, `iirgrpdelay`.
+  - Splines and chirp z-transform: `cspline1d`, `cspline1dEval`, `cspline2d`, `gaussSpline`, `ChirpZTransform`, `czt`, `cztPoints`.
+  - Time-frequency: `cqt`, `ewt`, `tqwt`, `wcoherence`, `wsst`, `modwt`, `modwpt`, `tfridge`.
+  - Vibration: `tsa`, `envspectrum`, `rainflow`, `modalfrf`, `modalfit`, `modalsd`, `rpmfreqmap`, `rpmordermap`, `orderspectrum`, `ordertrack`, `orderwaveform`, `tachorpm`, `rpmtrack`.
+- **Options of existing signal functions (#1701):** `cwt` has an options form with the analytic Morse, Morlet and bump wavelets, `resamplePoly` and `resample` with `method: 'poly'` take the filter length `n` and the Kaiser `beta` of MATLAB, and `iircomb` takes the attenuation `ab` that defines the bandwidth.
+
+### Fixed
+
+- **`dutycycle` with a NaN (#1701):** `dutycycle(tau, prf)` returns `NaN` when one of the two numbers is `NaN`, as the other functions of numbers do; it threw a `RangeError`.
+
+### Added
+
+- **Short-time Fourier transform, peak finders and wavelet families (#1699):** `functions` and `signal` export 40 more names: `argrelextrema`, `argrelmax`, `argrelmin`, `BattleLemarieWavelet`, `BiorthogonalSplineWavelet`, `burg`, `CDFWavelet`, `closestStftDualWindow`, `CoifletWavelet`, `DGaussianWavelet`, `DiscreteWaveletPacketTransform`, `DiscreteWaveletTransform`, `findPeaksCwt`, `freqoctspace`, `GaborWavelet`, `InverseSpectrogram`, `InverseWaveletTransform`, `LiftingWaveletTransform`, `MexicanHatWavelet`, `MeyerWavelet`, `MorletWavelet`, `music`, `PaulWavelet`, `PeriodogramArray`, `refinepeaks`, `ReverseBiorthogonalSplineWavelet`, `ShannonWavelet`, `ShortTimeFFT`, `StationaryWaveletPacketTransform`, `StationaryWaveletTransform`, `SymletWavelet`, `undershoot`, `vectorstrength`, `WaveletBestBasis`, `WaveletMapIndexed`, `WaveletPhi`, `WaveletPsi`, `WaveletThreshold`, `yulew` and `zerocrossrate`. `WaveletFilterCoefficients` accepts the wavelet objects.
+
+### Added
+
+- **Spectral estimation, linear prediction and signal measurements (#1698):** `functions` and `signal` export 83 more names: `ac2poly`, `ac2rc`, `alignsignals`, `arburg`, `arcov`, `armcov`, `aryule`, `bandpassEnvelope`, `bandpower`, `cpsd`, `cusum`, `db`, `db2pow`, `dutycycle`, `edr`, `enbw`, `envelope`, `falltime`, `findchangepts`, `finddelay`, `findsignal`, `instbw`, `instfreq`, `invfreqs`, `invfreqz`, `is2rc`, `lar2rc`, `levinson`, `lpc`, `lsf2poly`, `meanfreq`, `medfreq`, `midcross`, `obw`, `overshoot`, `pburg`, `pcov`, `peak2rms`, `peakProminences`, `peig`, `plomb`, `pmcov`, `pmtm`, `pmusic`, `poctave`, `poly2ac`, `poly2lsf`, `poly2rc`, `pow2db`, `powerbw`, `prony`, `pulseperiod`, `pulsesep`, `pulsewidth`, `pwelch`, `pyulear`, `rc2ac`, `rc2is`, `rc2lar`, `rc2poly`, `risetime`, `rlevinson`, `rooteig`, `rootmusic`, `rssq`, `schurrc`, `seqperiod`, `settlingtime`, `sfdr`, `sinad`, `slewrate`, `snr`, `spectralCrest`, `spectralEntropy`, `spectralFlatness`, `spectralKurtosis`, `spectralSkewness`, `statelevels`, `stmcb`, `tfestimate`, `thd`, `toi` and `welch`.
+- **Options of existing signal functions (#1698):** `findPeaks` takes `plateauSize`, `threshold`, `width`, `wlen`, `relHeight` and limits `[min, max]`, and returns the properties with `properties: true`. `periodogram`, `welchPSD` and `spectrogram` take `fs`, `scaling`, `detrend`, `onesided` and SciPy window names, and `spectrogram` takes `nperseg`, `noverlap` and `mode`. `decimate` takes `ftype`, `n` and `zeroPhase`. `dtw` takes `metric`, `maxsamp` and signals with several channels, and returns the warping indices. `resamplePoly` has every `padtype` of SciPy. `detrend` (`functions` and `statistics`) takes a matrix with `axis`.
+
+### Fixed
+
+- **`resamplePoly` with `padtype: 'line'` (#1698):** the line now goes through the first and the last sample, as in SciPy.
+- **`findPeaks` with several conditions (#1698):** the conditions apply in the order of SciPy, and of two equal peaks that are too close the later one stays.
+
+### Added
+
+- **Filtering API and filter design, part 2 (#1697):** `functions` and `signal` export 58 more names. SciPy: `lp2lpZpk`, `lp2hpZpk`, `lp2bpZpk`, `lp2bsZpk`, `bilinearZpk`, `findfreqs`, `freqsZpk`, `freqzZpk`, `sos2zpk`, `sosfiltZi`, `sosfreqz`, `lfiltic`, `invres`, `invresz`, `uniqueRoots`, `normalizeTransferFunction`, `correlate2d`, `correlationLags`, `sepfir2d`, `orderFilter`, `hilbert2`, `checkCOLA`, `checkNOLA`, `maxLenSeq`, `kaiserAtten`, `kaiserBeta`, `iircomb`, `gammatone`, `bandStopObj`, `firwin2d`, `minimumPhase` and `whittakerHenderson`. MATLAB: `zerophase`, `zp2ss`, `ctf`, `sos2ctf`, `ctf2zp`, `zp2ctf`, `ctffilt` and `cascade`. Mathcad: `cheby`, `iirlow`, `iirhigh`, `iirpass` and `iirstop`. Wolfram Language: `BiquadraticFilterModel`, `EquirippleFilterKernel`, `FrequencySamplingFilterKernel`, `DifferentiatorFilter`, `HilbertFilter`, `KaiserBesselWindow`, `WaveletFilterCoefficients`, `MinFilter`, `MaxFilter`, `EntropyFilter`, `KuwaharaFilter`, `CornerFilter` and `RidgeFilter`.
+
+### Added
+
+- **Time series operations (#1692):** `TimeSeriesQ`, `TimeSeriesMap`, `TimeSeriesMapThread`, `TimeSeriesThread`, `TimeSeriesShift`, `TimeSeriesRescale` and `TimeSeriesWindow` (with `includeWindowTimes`, observation windows and the classes `'Weekday'`, `'Weekend'` and `'BusinessDay'`).
+- **Missing data and anomalies (#1692):** `TransformMissing` with the Wolfram methods (`'Mean'`, `'NearestElement'`, `'Interpolation'`, ...) and `TransformAnomalies` (`'Clip'`, `'Trim'`, `'Flag'`, `'Replace'`) with the detectors `'IQR'`, `'ZScore'`, `'ModifiedZScore'`, `{ scaled }` or a function.
+- **Processes (#1692):** `WhiteNoiseProcess`, `VarianceGammaPointProcess`, `ToInvertibleTimeSeries` and `WeakStationarity`.
+
+### Fixed
+
+- **Ripley's K of the cluster processes (#1692):** `ripleyK` of `MaternPointProcess`, `ThomasPointProcess` and `CauchyPointProcess` omitted the cluster term for three or more dimensions (`CauchyPointProcess` also for one dimension). Each now has the exact law in every dimension, so a minimum-contrast fit in 3D is possible. The ball overlap in `PenttinenPointProcess` was an approximation in four or more dimensions and is now exact.
+- **Simulation of cluster processes (#1692):** `RandomFunction` lost the clusters whose center is far from the region. A planar Cauchy process with the scale 0.2 in the unit square had 8% too few points. The simulation of Cauchy, variance-gamma and Neyman-Scott processes is now exact. The points for a given seed change for these processes and for `ThomasPointProcess`.
+- **`PointProcessFitTest` in a ball (#1692):** the test used the bounding box of a ball region for the quadrats, the border correction and the simulations. It now uses the ball. `ripleyK.theoretical` is `NaN` for a process without a closed form; it was the K function of a Poisson process.
+- **Series objects (#1692):** the objects of `TimeSeries()` and `EventSeries()` had no `timestamps`, so `EventSeriesQ` was false for them and functions such as `EventSeriesLookup`, `MovingMap`, `TimeSeriesInsert` and `KalmanFilter` rejected them. They now have `timestamps` and `path`, as every other series object. `TimeSeriesForecast` accepts the series of the `TimeSeries*` operations.
+
+### Added
+
+- **Fit functions (#1687):** `normfit`, `lognfit`, `exponentialFit` (MATLAB `expfit`; `expfit` stays the exponential curve fit), `gamfit`, `betafit`, `binofit`, `evfit`, `gevfit`, `gpfit`, `nbinfit`, `poissfit`, `raylfit`, `unifit` and `wblfit` return the maximum likelihood estimates and their confidence limits, with censoring and frequencies where MATLAB has them.
+- **Likelihood functions (#1687):** `normlike`, `lognlike`, `explike`, `gamlike`, `betalike`, `evlike`, `gevlike`, `gplike` and `wbllike` return the negative log-likelihood and the inverse of the observed information, from exact derivatives.
+- **Confidence limits (#1687):** `paramci` and the `paramci` method of a `fitdist` result have the options `type` (`'exact'`, `'wald'` or `'lr'` for the likelihood ratio), `parameter` and `logFlag`. `bootci` has the bootstrap intervals `bca`, `norm`, `per`, `cper` and `stud`.
+- **`copulafit` (#1687):** maximum likelihood fits of the Gaussian, t, Clayton, Frank and Gumbel copulas.
+- **`fitDistribution` (#1687):** the families `gev`, `gpd` and `extremeValue`, also for right-censored data, and the `rate` of a gamma fit next to its `scale`.
+
+### Changed
+
+- **`fitdist` (#1687):** the search and the covariance use exact derivatives instead of finite differences for eleven families.
+
+### Fixed
+
+- **`fitdist` without a maximum (#1687):** data whose likelihood grows without limit, such as equal observations in a Weibull fit, gave the point where the search stopped; they now give a `RangeError`.
+- **`fitdist` for a GEV law with a bounded support (#1687):** some samples failed because the start value made an observation impossible.
+- **`proflik` (#1687):** a value of the parameter that made an observation impossible at the estimates of the others had the log-likelihood `-Infinity`; the search now moves the others first.
+
+### Added
+
+- **Continuous laws (#1681):** `powerNormalDist`, `powerLogNormalDist`, `symmetricBetaDist`, `reciprocalInverseGaussianDist`, `relativisticBreitWignerDist`, `wignerSemicircleDist`, `shiftedExponentialDist`, `shiftedGammaDist`, `shiftedGompertzDist`, `shiftedWeibullDist`, `skewCauchyDist`, `studentizedRangeDist`, `suzukiDist`, `tracyWidomDist`, `trapezoidalDist`, `truncatedExponentialDist`, `truncatedParetoDist`, `truncatedWeibullDist`, `tsallisQExponentialDist`, `tsallisQGaussianDist`, `tukeyLambdaDist`, `varianceGammaDist`, `voigtDist`, `wakebyDist`, `reflectedWeibullDist` and `wrappedCauchyDist`.
+- **Discrete laws (#1681):** `skellamDist`, `waringYuleDist`, `yuleSimonDist`, `zipfDist` and `zipfianDist`.
+- **Laws of directions, matrices and tables (#1681):** `uniformDirectionDist`, `vonMisesFisherDist`, `wishartDist`, `specialOrthogonalGroupDist`, `unitaryGroupDist`, `randomCorrelationDist` and `randomTableDist`.
+- **Random graphs (#1681):** `uniformGraphDist`, `wattsStrogatzGraphDist`, `priceGraphDist` and `spatialGraphDist`; they are models of `graphPropertyDist`.
+- **Derived laws (#1681):** `probabilityDist` (from a density, a distribution, survival or hazard function), `productDist`, `quantityDist` (with units), `splicedDist`, `standbyDist` and `survivalDist` (Kaplan-Meier).
+- **MATLAB and Mathcad functions (#1681):** `rjtest`, `qgeom`, `rgeom`, `rcauchy` and `rlogis`.
+
+### Added
+
+- **Continuous laws (#1680):** `hyperbolicSecantDist`, `inverseChiSquaredDist`, `uniformSumDist` (Irwin-Hall), `jonesFaddySkewTDist`, `johnsonDist`, `kappa3Dist`, `kappa4Dist`, `kDist`, `kumaraswamyDist`, `landauDist`, `asymmetricLaplaceDist`, `levyDist`, `leftSkewedLevyDist`, `lindleyDist`, `logOfGammaDist`, `logGammaDist`, `logLaplaceDist`, `lomaxDist`, `marchenkoPasturDist`, `maxwellDist`, `meixnerDist`, `mielkeDist`, `minStableDist`, `moyalDist`, `noncentralBetaDist`, `normalInverseGaussianDist`, `pearson3Dist`, `pearsonCoefficientDist`, `pertDist` and `powerFunctionDist`.
+- **Kolmogorov-Smirnov laws (#1680):** `ksOneSidedDist`, `ksTwoSidedDist` and `kolmogorovDist` with densities, quantiles and moments.
+- **Discrete laws (#1680):** `logSeriesDist`, `walleniusHypergeometricDist`, `negativeHypergeometricDist`, `pascalDist`, `planckDist`, `poissonBinomialDist`, `poissonConsulDist`, `polyaAeppliDist` and `pointCountDist` for point processes.
+- **Multivariate and matrix laws (#1680):** `inverseWishartDist`, `matrixNormalDist`, `matrixTDist`, `logMultinormalDist`, `multivariateHypergeometricDist`, `multivariatePoissonDist`, `negativeMultinomialDist`, `normalInverseGammaDist`, `orthogonalGroupDist` and `matrixPropertyDist`.
+- **Derived and learned laws (#1680):** `orderDist`, `parameterMixtureDist`, `marginalDist` and `learnDistribution`, with a normal law, a Gaussian mixture, kernels, a density tree or a table, selected by cross-validation.
+- **MATLAB and Mathcad functions (#1680):** `knntest`, `mmdtest`, `pearsinv` and `pgeom`.
+- **Distribution names (#1680):** `cdf`, `pdf`, `icdf`, `randomFromDist` and `distributionByName` take 57 more names, with the SciPy names as aliases.
+
+### Fixed
+
+- **Poisson samples (#1680):** `poissonDist(lambda)` drew numbers near 745 for every `lambda` above 745, because `exp(-lambda)` underflowed.
+- **Gamma and Weibull laws at infinity (#1680):** `gammaDist` and `weibullDist` gave `NaN` for the density at `Infinity`, and `gammaDist` also for its tails.
+- **Log tails of the gamma law (#1680):** `logcdf` and `logsf` of `gammaDist` and the laws on it had an error of 4e-7 for a shape of 1500, because their series stopped too soon.
+- **Discrete quantiles (#1680):** the quantile search of a law with an infinite mean, or without a lower end of its support, did not end.
+- **`negativeBinomialDist` (#1680):** `r` can be any real number above 0.
+- `mixtureDist(...).sampleWith(rng, n)` draws from a component instead of a root search on the mixture
+  quantile (about 100 times faster), and `geometricPMF` keeps its digits for a tiny `p`.
+
+### Added
+
+- **Univariate families (#1679):** `alphaDist`, `anglitDist`, `arcsineDist`, `argusDist`, `batesDist`, `beckmannDist`, `benfordDist`, `beniniDist`, `benktanderGibratDist`, `benktanderWeibullDist`, `betaNegativeBinomialDist`, `betaPrimeDist`, `boltzmannDist`, `borelTannerDist`, `bradfordDist`, `chiDist`, `cosineDist`, `crystalBallDist`, `dagumDist`, `davisDist`, `discreteLaplaceDist`, `doubleGammaDist`, `doubleParetoLogNormalDist`, `doubleWeibullDist`, `exGaussianDist`, `expGammaDist`, `exponentialPowerDist`, `exponentiatedWeibullDist`, `fisherHypergeometricDist`, `fisherZDist`, `foldedCauchyDist`, `foldedNormalDist`, `frechetDist`, `gaussHypergeometricDist`, `generalizedExponentialDist`, `generalizedGammaDist`, `generalizedHalfLogisticDist`, `generalizedHyperbolicDist`, `generalizedInverseGaussianDist`, `generalizedLogisticDist`, `generalizedNormalDist`, `gibratDist`, `halfCauchyDist`, `halfGeneralizedNormalDist`, `halfLogisticDist`, `hjorthDist`, `hotellingTSquareDist`, `hoytDist`, `hyperbolicDist`, `hyperexponentialDist` and `smithBainDist`. `cdf`, `pdf`, `icdf`, `randomFromDist` and `distributionByName` take them by name.
+- **Laws of processes and data (#1679):** `coxianDist`, `firstPassageTimeDist` (discrete-time and continuous-time chains), `compoundPoissonDist`, `histogramDist`, `dataDist`, `categoricalDist`, `jointCategoricalDist`, `binormalDist` and `dirichletMultinomialDist`.
+- **Copulas (#1679):** `copulacdf`, `copulapdf`, `copularnd`, `copulastat` and `copulaparam` for the Gaussian, t, Clayton, Frank and Gumbel families, and `copulaDist`, which joins marginal laws with a kernel.
+- **Random matrices and graphs (#1679):** `circularUnitaryMatrixDist`, `circularOrthogonalMatrixDist`, `circularSymplecticMatrixDist`, `circularRealMatrixDist`, `circularQuaternionMatrixDist`, `gaussianOrthogonalMatrixDist`, `gaussianUnitaryMatrixDist`, `gaussianSymplecticMatrixDist`, `bernoulliGraphDist`, `barabasiAlbertGraphDist` and `degreeGraphDist`.
+
+### Fixed
+
+- **`fDist` far from its centre (#1679):** `cdf` and `sf` used a ratio that rounds to 1 for a tiny or a huge argument, so `fDist(0.02, 2).sf(1e-17)` was 1 instead of 0.35434577.
+- **Quantiles of discrete laws without a finite mean (#1679):** the search started at an infinite value; it now starts next to the support.
+
+### Added
+
+- **Distribution families, part 2 (#1678):** `laplaceDist`, `logisticDist`, `logLogisticDist`, `logUniformDist`, `nakagamiDist`, `riceDist`, `skewNormalDist`, `vonMisesDist`, `stableDist`, `truncatedNormalDist`, `tLocationScaleDist`, `noncentralChiSquaredDist`, `noncentralFDist`, `noncentralTDist`, `pearsonDist`, `piecewiseLinearDist`, `multinomialDist` and `multivariateTDist`, with log tails that stay accurate where the probability underflows. `paretotails` fits generalized Pareto tails, `reliabilityDist` gives the lifetime of a system, and `sliceDist` and `stationaryDist` give the laws of a stochastic process.
+- **MATLAB distribution functions (#1678):** `lognrnd`, `nbinrnd`, `poissrnd`, `raylrnd`, `trnd`, `unidrnd`, `wblrnd`, the inverse, density, random and moment functions of the noncentral F, t and chi-square laws, `pearspdf`, `pearscdf`, `pearsrnd`, `mvncdf`, `mvtcdf`, `mvtpdf`, `mvtrnd`, `mnpdf` and `mnrnd`.
+- **Likelihood and kernel estimates (#1678):** `makedist`, `mle` for named families and for user densities with censoring and truncation, `mlecov`, `negloglik`, `proflik`, `ksdensity` and `mvksdensity`. `fitdist` also fits Logistic, Loglogistic, Nakagami, NegativeBinomial, Rician, Stable and tLocationScale.
+- **Tests, comparisons and sampling (#1678):** `kstest`, `lillietest`, `ztest`, `vartest`, `ranksum`, `multcompare`, `meanEffectSize`, `sampsizepwr`, `mhsample`, `slicesample`, `posterior`, `randsample`, `sobolset` and `qrandstream`.
+
+### Changed
+
+- **`negativeBinomialDist` takes any positive real `r` (#1678):** it needed a positive integer.
+
+### Fixed
+
+- **`mixtureDist` of discrete laws inverts its distribution function exactly (#1678)**, and `truncatedDist` keeps its accuracy when the interval is in the upper tail.
+- **Noncentral distribution functions (#1678):** `noncentralTCDF` had an error of about 1e-4 and could leave `[0, 1]` (`noncentralTCDF(0.5, 0.7, 0.3)` was 976); `noncentralChi2CDF`, `noncentralFCDF` and `noncentralChi2PDF` returned 0 or a truncated sum for a large noncentrality. They now agree with mpmath to 1e-12 in both tails. `tTestPower` uses the same kernel; its error was 5e-5 for a small sample.
+- **Overflow in densities (#1678):** `vonMisesPDF` was NaN from a concentration of about 710, `skellamPMF` for large means, `logisticPDF` and `gevPDF` far on the left; `nakagamiPDF` and `inverseGammaPDF` lost digits for a large shape.
+- **Tails that cancelled (#1678):** `skewNormalCDF`, `inverseGammaCDF`, `cauchyCDF`, `cauchyQuantile`, `logisticQuantile`, `exponentialCDF`, `gevCDF` with a small shape, and the truncated normal functions on a narrow interval keep full relative precision. `cauchyQuantile(0)` and `cauchyQuantile(1)` are infinite, and a scale that is not positive gives NaN in the Cauchy, Laplace, logistic, GEV, Rice, inverse gamma, skew normal and truncated normal functions.
+- **Densities with large parameters (#1678):** the gamma, chi-squared, beta, F, Student t, Poisson and binomial densities use a saddle-point form, for the scalar functions and the distribution objects. `studentTPDF(2, 1e10)` had an error of 7e-7, `poissonPMF` 2e-10 for a count just above 20, and all of them about 1e-9 for parameters of 1e6.
+
+### Added
+
+- **Distribution families (#1677):** `gevDist`, `gevQuantile`, `extremeValueDist` (minimum type), `generalizedParetoDist`, `birnbaumSaundersDist`, `burrDist`, `inverseGammaDist`, `erlangDist`, `gompertzMakehamDist`, `halfNormalDist`, `cauchyDist`, `bernoulliDist`, `geometricDist`, `betaBinomialDist`, `hypoexponentialDist`, `dirichletDist`, `empiricalDist`, `kernelMixtureDist`, `kernelDist`, `failureDist` and `graphPropertyDist`. `multivariateNormal` has `cdf`, `logcdf` and `marginal`; `fitMultivariateNormal` fits it.
+- **Functions by distribution name (#1677):** `cdf`, `pdf` and `icdf` take `(name, x, ...params)`, `randomFromDist` draws, and `fitdist` fits 19 families with `paramci`, `negloglik`, `truncate` and censoring.
+- **MATLAB random and distribution functions (#1677):** `normrnd`, `unifrnd`, `betarnd`, `binornd`, `chi2rnd`, `evrnd`, `exprnd`, `frnd`, `gamrnd`, `geornd`, `gevrnd`, `gprnd`, `hygernd` with sizes, array parameters and seeds; `chi2inv` and the `geo*`, `gev*` and `gp*` functions.
+- **MATLAB procedures (#1677):** `ttest`, `ttest2`, `ansaribradley`, `barttest`, `chi2gof`, `jbtest`, `dwtest`, `bootstrp`, `datasample`, `gmdistribution`, `cluster`, `haltonset`, `johnsrnd`, `iwishrnd`, `hmcSampler` and `HamiltonianSampler`. `ecdf` takes censoring, frequencies and confidence bounds.
+
+### Fixed
+
+- **`geometricPMF(0, p)` is 0 (#1677):** it returned `NaN` for an integer below the support. The option `{ failures: true }` counts failures from 0.
+
+### Added
+
+- **Image processing: morphology, segmentation, geometry and transforms, part 2 (#1675):** `iwave2d`, `labeledComprehension`, `momentInvariant`, `morphologicalGradient`, `morphologicalLaplace`, `imageOpen`, `para2fan`, `putregion`, `regGrow`, `rgbToGray`, `imageScale`, `shapeFeatures`, `SHAPE_FEATURE_COLUMNS`, `ndShift`, `imageSkeleton`, `splineFilter`, `splineFilter1d`, `sumLabels`, `imageThin`, `imageThreshold`, `imageTranslate`, `valueIndices`, `vertflip`, `watershedIft`, `wave2d`, `wavescale`. Oracles: SciPy 1.18, scikit-image 0.26, PyWavelets.
+
+### Fixed
+
+- **`dwt` rejects a nested signal (#1675):** `dwt([[1, 2], [3, 4]], 'haar')` returned `NaN` without an error. It now throws a `TypeError` that points to `wave2d`.
+
+### Added
+
+- **Image processing: morphology, segmentation, geometry and transforms (#1674):** `geometricTransform`, `mapCoordinates`, `ndAffineTransform`, `ndRotate`, `ndZoom`, `impyramid`, `imresize`, `imresize3`, `imcrop`, `imcrop3`, `imrotate`, `imrotate3`, `imtranslate`, `conndef`, `generateBinaryStructure`, `offsetstrel`, `strel`, `binaryClosing`, `binaryDilation`, `binaryErosion`, `binaryFillHoles`, `binaryHitOrMiss`, `binaryOpening`, `binaryPropagation`, `greyClosing`, `greyDilation`, `greyErosion`, `greyOpening`, `bwhitmiss`, `imbothat`, `imclose`, `imdilate`, `imerode`, `imopen`, `imtophat`, `imclearborder`, `imextendedmax`, `imextendedmin`, `imfill`, `imhmax`, `imhmin`, `imimposemin`, `imkeepborder`, `imreconstruct`, `imregionalmax`, `imregionalmin`, `bwmorph`, `applylut`, `bwlookup`, `makelut`, `bwpack`, `bwperim`, `bwulterode`, `bwunpack`, `bwmorph3`, `bwskel`, `findObjects`, `ndLabel`, `distanceTransformBf`, `distanceTransformCdt`, `distanceTransformEdt`, `dct2`, `dctmtx`, `idct2`, `fourierEllipsoid`, `fourierGaussian`, `fourierShift`, `fourierUniform`, `hough`, `houghlines`, `houghpeaks`, `iradon`, `radon`, `fan2para`, `fanbeam`, `ifanbeam`, `grayClose`, `grayDilate`, `grayErode`, `grayOpen`, `imageClose`, `imageDilate`, `imageErode`, `extractColorPlane`, `grayToRgb`, `horzflip`, `imageBinarize`, `concomp`, `distform`. Oracles: SciPy 1.18, GNU Octave 8.4 with the image package, scikit-image 0.26.
+
+### Added
+
+- **Image processing, part 3 (#1673):** `@danielsimonjr/mathts-functions` has the SciPy functions `rankFilter`, `percentileFilter`, `vectorizedFilter`, `prewitt`, `whiteTophat`, `iterateStructure` and the labelled reductions (`labeledSum`, `labeledMean`, ...), the Mathcad functions `kirsch`, `roberts`, `robinson3`, `robinson5`, `rgbToHsv`, `rgbToYcbcr`, `quantfilt`, `matdeconv` and others, and the Wolfram image functions `morphologicalComponents`, `skeletonTransform`, `pruning`, `selectComponents`, `localAdaptiveBinarize`, `nonlocalMeansFilter`, `inpaint`, `removeBackground`, `randomImage` and others.
+
+### Added
+
+- **Image processing, part 2 (#1672):** `@danielsimonjr/mathts-functions` has the SciPy filters `convolve1d`, `correlate1d`, `genericFilter`, `gaussianLaplace`, `labeledExtrema` and their relatives, the Mathcad functions `canny`, `compgrad`, `freichen`, `hist2d`, `equalize`, `funconv`, `hsvToRgb` and others, the MATLAB filters `bwpropfilt3` and `bwvolumefilt`, and the Wolfram image functions from `arrayComponents` to `imageSubtract`, among them morphology, `findThreshold`, `imageResize`, `imageSegmentationComponents`, `imageKeypoints`, `imageAlign`, `imageStitch` and `barcodeRecognize` (linear codes).
+
+### Added
+
+- **PDE and FEM, part 2 (#1669):** shapes `pdecirc`, `pdeellip`, `pdepoly`, `pderect` and `pdearcl`; geometry operations `geometryUnion`, `geometrySubtract`, `geometryTranslate`, `geometryRotate`, `geometryScale`, `geometryVolume` and `mergeCells` (the names `union`, `subtract`, `translate`, `rotate`, `scale` and `volume` of MATLAB have other meanings here); solids `multicuboid`, `multicylinder`, `multisphere` and `revolve`; `nearestEdge`, `nearestFace`, `wgeom`; mesh tools `refinemesh`, `meshQuality` and `meshToPet`; `romInterface`; Wolfram terms `LaplacianPDETerm`, `ReactionPDETerm` and `SourcePDETerm`, components `PoissonPDEComponent`, `MassTransportPDEComponent`, `WavePDEComponent`, `SchrodingerPDEComponent`, `MagneticPDEComponent`, `MagnetostaticPDEComponent` and `SolidMechanicsPDEComponent`, and boundary values `NeumannBoundaryUnitNormal`, `MassImpermeableBoundaryValue` and `SolidBoundaryLoadValue`.
+
+### Fixed
+
+- `reducePDEModel` ignored `InterfaceNodes`; it now makes a Craig-Bampton reduction. `geometryIntersect` used bounding boxes in 3-D and one convex face in 2-D; it now intersects the solids and all faces. `decsg` missed intersections with ellipses, `extrude` ignored holes, the bounds of partial arcs were those of the whole circle, and rows 3 and 4 of `e` from `initmesh` were always 0 and 1 (#1669).
+
+### Added
+
+- **Control systems: system-model functions and charts (#1667):** Added `controllabilityGramian`, `observabilityGramian`, `controllableDecomposition`, `observableDecomposition`, `controllableModelQ`, `observableModelQ`, `outputControllableModelQ`, `outputControllabilityMatrix`, `internallyBalancedDecomposition`, `jordanModelDecomposition`, `kroneckerModelDecomposition`, `minimalStateSpaceModel`, `dualSystemsModel`, `descriptorStateSpace`, `dss2ss`, `toContinuousTimeModel`, `estimatorGains`, `lqEstimatorGains`, `discreteLQEstimatorGains`, `discreteLQRegulatorGains`, `lqOutputRegulatorGains`, `lqRegulatorTrain`, `lqgRegulator`, `estimatorRegulator`, `stateOutputEstimator`, `fullInformationOutputRegulator`, `extendedKalmanFilter`, `unscentedKalmanFilter`, `particleFilter`, `gainMargins`, `phaseMargins`, `gainPhaseMargins`, `stabilityMargins`, `feedbackSector`, `nicholsGridLines`, `nyquistGridLines`, `discreteInputOutputModel`, `inputOutputResponse`, `smithDelayCompensator`, `systemsConnectionsModel`, the `systemsModel*` functions, `nonlinearStateSpaceModel`, `stateSpaceTransform`, `feedbackLinearize`, `stateTransformationLinearize` and `carlemanLinearize`. The plot package has `bodePlot`, `nyquistPlot`, `nicholsPlot` and `poleZeroPlot`.
+
+### Added
+
+- **Control systems: estimation, reduction, discretization (#1666):** Added `absorbDelay`, `appendSystems`, `augstate`, `balreal`, `balred`, `systemBandwidth`, `bdschur`, `c2d`, `canon`, `compreal`, `covar`, `ctrbf`, `d2c`, `d2d`, `db2mag`, `delayss`, `dlyapchol`, `drss`, `dsort`, `dss`, `dssdata`, `esort`, `estim`, `evalfr`, `filt`, `frd`, `frdata`, `freqsep`, `gcare`, `gdare`, `gensig`, `getPassiveIndex`, `getPeakGain`, `gram`, `hsvd`, `icare`, `idare`, `imp2exp`, `isPassive`, `isproper`, `isStableSystem`, `kalman`, `kalmd`, `lft`, `lqg`, `lqgreg`, `lqgtrack`, `lqi`, `lqrd`, `lqry`, `lyapchol`, `mag2db`, `minreal`, `modalreal`, `modalsep`, `modred`, `modsep`, `nichols`, `nyquist`, `obsvf`, `pade`, `pid`, `pid2`, `piddata`, `pidstd`, `pidstd2`, `pidstddata`, `pidtune`, `prescale`, `reg`, `rss`, `sigma`, `sminreal`, `spectralfact`, `ss2ss`, `ssdata`, `stabsep`, `tfdata`, `thiran`, `totaldelay`, `tzero`, `xperm`, `zpkdata`, `affineStateSpaceModel` and `asymptoticOutputTracker`. `care` and `dare` accept a cross weight and a descriptor matrix, `dlyap` solves the Sylvester and descriptor forms, and `cont2discrete` has the `foh` and `impulse` methods.
+
+### Fixed
+
+- **Control systems: margins of loops with delays:** `margin` and `allmargin` ignored input, output and channel delays without an error. They now give the exact gain margins, phase margins, delay margins and closed-loop stability of the delayed loop, without a rational approximation, and also accept a `delayss` model with internal delays. `gainMargins`, `phaseMargins`, `gainPhaseMargins` and `stabilityMargins` no longer throw for a continuous delay. `margin` and `allmargin` now also report the phase crossover at zero frequency when the loop gain is negative there.
+- **Control systems: delays in responses:** `freqresp`, `bode`, `dfreqresp`, `dbode`, `step`, `impulse`, `initial`, `lsim`, `stepinfo`, `lsiminfo` and the matching model methods (`evalfr`, `freqresp`, `bode`, `step`, `impulse`, `initial`, `lsim`) ignored the delays of the model. They now include them.
+- **Control systems: delays in interconnections:** `seriesConnect`, `parallel`, `feedback`, `connect` and the model methods dropped the delays, and `entry` lost them. Discrete delays now become states; a continuous interconnection without an LTI form throws a `RangeError` and gives the exact result for `delayss(sys)` arguments.
+- **Control systems: delays in conversions and designs:** `toDiscrete` kept a delay in seconds as a number of samples; it now converts the delay, and `'zoh'` handles fractional delays exactly. `lqr`, `dlqr`, `place`, `kalmanEstimator`, `hinfNorm` and `ltiNorm` reject a delay that they cannot include.
+
+### Added
+
+- **Combinatorics and discrete math, part 2 (#1664):** permutation tools (`permutationCyclesQ`, `permutationListQ`, `permutationLength`, `permutationList`, `permutationMax`, `permutationMin`, `permutationOrder`, `permutationPower`, `permutationProduct`, `permutationReplace`, `permutationSupport`), groups (`permutationGroup`, `symmetricGroup`, `rightCosetRepresentative`, `mathieuGroupM11`, `mathieuGroupM12`, `mathieuGroupM22`, `mathieuGroupM23`, `mathieuGroupM24`, `mcLaughlinGroupMcL`, `suzukiGroupSuz`, `rudvalisGroupRu`, `titsGroupT`, `lyonsGroupLy`, `monsterGroupM`, `oNanGroupON`, `thompsonGroupTh`), Boolean functions (`xnor`, `majority`, `satisfiabilityCount`, `satisfiabilityInstances`, `unateQ`), patterns (`blank`, `blankSequence`, `blankNullSequence`, `memberQ`, `noneMatch`, `notElement`, `replaceList`, `subsetCases`, `subsetCount`, `subsetPosition`, `subsetReplace`), sets (`subsetQ`, `symmetricDifference`, `uniqueElements`), `turingMachine` and `proofObject`.
+
+### Fixed
+
+- The sporadic group objects gave the smallest ordinary character degree as `minimalBrauerDegree` for 14 groups, and wrong conjugacy classes for the standard generators of Co3 (#1664).
+
+### Added
+
+- **Graphs and networks, part 3 (#1661):** vertex accessors, components, neighborhoods and similarities, closure and reduction, generated graphs (relation, nested, nearest-neighbor, mesh, skeleton and molecule), `yen`, `reverseCuthillMckee`, `structuralRank`, `minWeightFullBipartiteMatching`, planar drawings, vertex normals, and vertex presentation properties.
+
+### Added
+
+- **Graphs and networks, part 2 (#1660):** edge accessors and tags, graph products and other combinations, cuts, connectivity and components, matchings, minimum-cost flow, partitions, path and subgraph search, cycles and polynomials, automorphism groups, graph measures and families, layouts, edge and highlight properties, and `graphPlot`.
+
+### Added
+
+- **Computational geometry & regions parity part 3/4 (#1657):** region queries for every region kind (`regionMoment`, `regionEqual`, `regionCongruent`, `regionHausdorffDistance`, `regionDilation`, `regionErosion`, `regionGaussianCurvature`, `regionFit`, `shortestCurveDistance` and others), mesh cells, refinement, simplification and repair, polygon and polyhedron structure, random shapes, fractal meshes, `RotationSpline`, SciPy conversions of `RigidTransform`, sequence alignment and point-pattern function objects.
+
+### Added
+
+- **Expression specifications and value types of symbolic regression (#1654, 12 rows):** `TemplateExpressionSpec` and `templateSpec` search for the parts of a given formula, with parameters, categories and derivatives. `GraphExpressionSpec` counts and evaluates a shared part once. `ComposableExpression` calls and composes trees. `AbstractExpressionSpec` is the class to extend. `searchTypedScalars` searches over complex data or a `ScalarTypeSpec` of the caller. The option `precision` rounds as Float16 or Float32 arithmetic. `SymbolicRegressor` takes `xUnits` and `yUnits` as unit strings, and `dimensionalConstraintPenalty` for a soft rule.
+
+### Added
+
+- **Row batches, denoising and feature selection for symbolic regression (#1652, 6 rows):** `batching: { size }` scores the offspring on a random batch of rows; reported losses use all rows. `denoiseTarget` smooths the target with the Gaussian process of PySR and can predict at other points (`resampled`). `selectKFeatures` keeps the features with the largest random-forest importances (`forestFeatureImportances`). All are options of `SymbolicRegressor`.
+
+### Added
+
+- **Evolution controls of symbolic regression (#1651, 33 rows):** `runScalarSearch`, `searchScalars` and `SymbolicRegressor` take `mutationWeights`, `mutations`, `defaultMutations`, `plugins`, `defaultPlugins`, `topn`, `hofMigration`, `fractionReplacedHof`, `fractionReplacedGuesses`, `annealingDecay`, `mutationAttempts`, `skipMutationFailures` and `mutateConstantNegateProbability`. `evolution: 'regularized'` runs the evolution of SymbolicRegression.jl, with its annealed acceptance and plugins. The default search is unchanged for a given seed. `BacksolveMutation` solves a subtree for the value that the target needs.
+
+### Added
+
+- **Derivative modes and worker options of symbolic regression (#1649, 7 rows):** `autodiff: 'reverse'` computes all partial derivatives of a tree in one backward sweep. `parallel` takes `procs`, `parallelism: 'multithreading' | 'multiprocessing'` and `refits: true`, which runs the constant refits on the workers. The result is the one of the serial run. `WorkerPool` can start child processes (`{ workerType: 'process' }`).
+- **Faster evaluation of scalar trees (#1649):** a tree is evaluated column by column. For 1,000 rows, evaluation takes 0.06 to 0.27 and a gradient 0.09 to 0.19 of the previous time, and a seeded search with refits 0.46 to 0.54 (interleaved, two runs each on Node and Bun; `docs/BENCHMARK_RESULTS.md`). No speedup is claimed for the worker options.
+
+### Added
+
+- **User-defined operators in symbolic regression (#1647, 5 rows):** `defineScalarOperator` registers a function with an optional gradient, for one argument or more. `defineScalarOperatorFromFormula('inv(x) = 1/x')` reads the operator and its derivative from a formula. `SymbolicRegressor` takes names, handles and formulas in `binaryOperators` and `unaryOperators`, and `operators: { 1: [...], 2: [...], 3: [...] }` (`scalarOperatorSet`).
+
+### Added
+
+- **Step, logical and three-argument operators of symbolic regression (#1646, 19 rows):** `ceil`, `floor`, `round`, `sign`, `relu`, `atanh_clip`, `max`, `min`, `mod`, `cond`, the comparisons, `logical_and`, `logical_or`, `clamp`, `fma` and `muladd` are operators of the scalar registry. The builder, the evaluators, gradients, fits, grammars (new field `nary`), mutations, dimension checks, LaTeX and source export know them. Values and partial derivatives are pinned to SymbolicRegression.jl 2.7.2. A fit whose parameter is under a step uses the derivative-free method by default.
+
+### Added
+
+- **Curve fitting and regression family (#1643):** fit objects (`fittype`, `cfit`, `sfit`, `fitCurve`, `fitSurface`, `confint`, `predint`), nonlinear regression (`nlinfit`, `nlparci`, `nlpredci`, `fitnlm`, `profileLikelihood`), nonlinear mixed effects (`nlmefit`, `nlmefitsa`), the Mathcad fit functions, multivariate polynomial regression (`polycoeff`, `polyfitc`, `polyfitstat`), rational regression, the Wolfram `Fit`, NIPALS principal components, and outlier and missing-value helpers.
+- **Options of existing fits (#1643):** `expfit` with `{ offset: true }`, `logfit` with `{ shift: true }`, `polyfit` with several variables or a list of terms, and `loess` with `{ span, degree }`, which returns a model.
+
+### Added
+
+- **Interpolation and splines, part 2/2 (#1642):** FITPACK-style smoothing and least-squares splines in one and two variables and on the sphere, spline calculus (`splder`, `splantider`, `splint`, `sproot`, `spalde`, `splinsert`), `NdBSpline`, `NdPPoly`, `NearestNDInterpolator`, `KroghInterpolator`, `FloaterHormannInterpolator`, `Thiele`, `rationalint`, `Spline2` and the Wolfram spline descriptors.
+
+### Fixed
+
+- **`splrep` and `UnivariateSpline` with `s > 0` (#1642):** they use the FITPACK algorithm, so knots and coefficients equal those of SciPy. Before, evenly spread knots and a penalty on coefficient differences gave another spline. `splrep` honours `per` for every degree, for smoothing and with given knots, `UnivariateSpline` has the knot limits of SciPy, and `task: -1` without knots and `task: 1` throw instead of being ignored.
+- **`bisplrep` and `RectBivariateSpline` with `s > 0` (#1642):** they use the FITPACK algorithms `surfit` and `regrid`. `bisplrep` also has the options `eps`, `nxest` and `nyest`, and throws when only one of `tx` and `ty` is given. `RectBivariateSpline` honours `bbox` for `s = 0` and has the option `maxit`. With `s = 0`, `bisplrep` on a grid chooses the knots of SciPy `bisplrep` instead of those of `RectBivariateSpline`.
+- **`spaps` (#1642):** it returns the natural spline with the smallest integral of `(D^m f)^2` and the matching `rho`; before, both came from another smoothing method. The default weights are those of the trapezoidal rule, `tol = 0` gives the natural interpolant, and a negative `tol` gives `rho` directly, as in MATLAB.
+- **`spap2` (#1642):** the weights multiply the squared residuals, as in MATLAB; before, they were squared too. A weight vector of the wrong length throws.
+
+### Added
+
+- **Mathcad solve blocks (#1640):** `solveBlock({ guesses, constraints, ... })` states equations and inequalities as text or functions over numbers, vectors and Units. `find` solves them, `minerr` gives the least-squares compromise, `minimize` and `maximize` take an objective with optional first and second derivatives, `findSymbolic` keeps the parameters as symbols, and `odesolve` solves differential equations of any order (`"y''(t) + y(t) = sin(t)"`) with conditions at one end or at both ends and returns interpolating functions. `toFunction` makes a block a function of its parameters, `method` selects the algorithm (Levenberg-Marquardt, conjugate gradient, quasi-Newton, SQP, interior point, linear), and `multiStart` adds seeded starts. `setSolveBlockTolerances` sets the `TOL` and `CTOL` that `solveBlock`, `find` and `minerr` use by default.
+
+### Added
+
+- **Units in data and matrix routines (#1639):** `polyFit`, `polyfit`, `linregress`, `leastSquares`, `lstsq`, `linsolve`, `curvefit`, `levenbergMarquardt`, `interp`, `interp1`, `interp1d`, `linterp`, `interpolate`, `cspline`, `lspline`, `pspline`, `pchip`, `pchipInterp`, `lagrangeInterp`, `newtonInterp` and `hermiteInterp` accept Units, convert mixed units of one dimension, and return coefficients, slopes, covariances and values with their units. `round`, `floor`, `ceil` and `fix` accept a Unit without a second argument (in the unit as written), and `mod` accepts two Units. The names of mathjs keep the behaviour of mathjs in `compat`.
+
+### Fixed
+
+- **`interpolate` with the methods `'pchip'`, `'akima'` and `'makima'` (#1639):** the documented methods no longer throw "unsupported kind".
+
+### Added
+
+- **Mixed-integer, quadratic and cone programming (#1637):** `milp`, `intlinprog` (branch and bound over a bounded dual simplex, with integer, semicontinuous and semi-integer variables), `coneprog`, `secondordercone`, `conicOptimization`, `secondOrderConeOptimization`, `semidefiniteOptimization` (homogeneous interior-point method with quadratic, exponential, power and semidefinite cones), `optimwarmstart`, `integerConstraint`, `findiis` / `InfeasibleSubset` and `SensitivityAnalysis`. `linprog` accepts `algorithm: 'dual-simplex' | 'interior-point'` and returns multipliers with `fullOutput`; `quadprog` has an options form with multipliers, two algorithms and a status.
+- **Convex optimization (#1637):** `convexOptimization`, `robustConvexOptimization`, `parametricConvexOptimization`, `geometricOptimization`, `linearFractionalOptimization`, `fgoalattain` and `fminimax`, with PascalCase aliases for the Wolfram Language names.
+- **Global optimization (#1637):** `basinhopping`, `dualAnnealing`, `direct`, `brute`, `shgo`, `ga`, `gamultiobj`, `paretosearch`, `particleswarm`, `patternsearch`, `simulannealbnd`, `surrogateopt`, `packfcn`, `createOptimProblem`, `MultiStart`, `GlobalSearch`, `RandomStartPointSet`, `CustomStartPointSet`, `GlobalOptimSolution`, `listStartPoints` and `run`. `differentialEvolution` has every SciPy strategy, dithering, constraints, integer variables and a polish step.
+- **Problem-based optimization (#1637):** `optimvar`, `optimexpr`, `optimconstr`, `optimeq`, `optimineq`, `fcn2optimexpr`, `optimproblem`, `eqnproblem`, `solveOptimProblem`, `prob2struct`, `solvers`, `varindex`, `findindex`, `evaluateOptimExpr`, `infeasibility`, `issatisfied` and `optimvalues`, with exact gradients. `solveOptimProblem` picks a solver from the form of the problem.
+- **Constraint objects and assignment (#1637):** `Bounds`, `LinearConstraint` and `NonlinearConstraint` for `minimize`, `fmincon`, `shgo` and `differentialEvolution`; `linearSumAssignment` and `quadraticAssignment`; `hungarian` accepts `{ maximize: true }` and forbidden pairs.
+
+### Added
+
+- **Special functions, long tail part 4 (#1632):** `@danielsimonjr/mathts-functions` has 67 new functions, pinned to SciPy 1.18.1 and mpmath 1.3.0 reference values:
+  - **Weierstrass and theta functions:** `WeierstrassPPrime`, `WeierstrassZeta`, `WeierstrassSigma`, `WeierstrassHalfPeriods` (and `W1`, `W2`, `W3`), `WeierstrassE1`/`E2`/`E3`, `WeierstrassEta1`/`2`/`3`, `WeierstrassInvariants` (and `G2`, `G3`), for real and complex invariants, and `SiegelTheta` for any genus, with characteristics.
+  - **Bessel family:** `ScorerGi`, `ScorerHi` and their derivatives, `WeberE`, `SphericalHankelH1`, `SphericalHankelH2`, `yvp`, `y0Zeros`, `y1Zeros`, `y1pZeros` (real and complex), `ynZeros`, `ynpZeros` and `wrightBessel`.
+  - **Spheroidal functions in the Wolfram convention:** `SpheroidalPS`, `SpheroidalQS`, `SpheroidalS1`, `SpheroidalS2`, their derivatives, `SpheroidalRadialFactor` and `SpheroidalJoiningFactor`, for integer `n` and `m`.
+  - **Spherical harmonics and rotations:** `sphLegendreP`, `sphLegendrePAll`, `sphHarmYAll` (with first and second derivatives) and `WignerD`.
+  - **Quadrature and polynomials:** `rootsChebys`, `rootsGegenbauer`, `rootsGenlaguerre`, `rootsHermitenorm`, `rootsShChebyt`, `rootsShChebyu`, `rootsShJacobi`, `rootsShLegendre`, `shChebyt`, `shChebyu`, `shJacobi`, `shLegendre` and `ZernikeR`.
+  - **Scalars and distributions:** `sindg`, `tandg`, `softplus`, `voigtProfile`, `zetac`, `smirnov`, `smirnovi`, `stdtridf` and `tklmbda`.
+
+### Added
+
+- **Special functions, long tail part 3 (#1631):** `functions` gets 90 rows of the SciPy and Wolfram parity list. Differential equations: `oblCv`, `oblCvSeq`, `proCvSeq`, `oblAng1`, `oblRad1`, `oblRad2`, `proRad2` and their `…Cv` forms, `mathieuEvenCoef`, `mathieuOddCoef`, `mathieuModcem1`/`2`, `mathieuModsem1`/`2`, `mathieuCharacteristicExponent`, `mathieuCPrime`, `mathieuSPrime`, `LommelS1`/`S2`/`T1`/`T2`, `modfresnelp`, `modfresnelm`, `pbvv`, `pbvvSeq`, `pbdvSeq`, `pbdnSeq`, `pbwa`. Sequences: `legendrePolynomial`, `legendrePAll`, `lqn`, `lqmn`, `lmbda`, `riccatiJn`, `riccatiYn`, `rootsChebyshevC`. Zeta, theta and q-functions: `logBarnesG`, `riemannSiegelTheta`, `riemannXi`, `MultipleZeta`, `MultiplePolyLog`, `ModularLambda`, `NevilleThetaC`/`D`/`N`/`S`, `MittagLefflerE`, `QPochhammer`, `QFactorial`, `QBinomial`, `QGamma`, `QPolyGamma`, `QHypergeometricPFQ`. Distributions: `MarcumQ`, `nbdtrc`, `nbdtri`, `nbdtrik`, `nbdtrin`, `pdtrc`, `pdtri`, `pdtrik`, `nrdtrimn`, `nrdtrisd`, `ncfdtri`, `ncfdtridfd`, `ncfdtridfn`, `ncfdtrinc`, `nctdtrit`, `nctdtridf`, `nctdtrinc`. Scalars: `logExpit`, `logWrightBessel`, `multigammaln`, `ndtriExp`, `powm1`, `pseudoHuber`, `radian`, `relEntr`, `rgamma`. Complex analysis and lists: `NContourIntegrate`, `principalValue`, `ResidueSum`, `PauliMatrix`, `RankedMax`, `RankedMin`. Pinned references come from SciPy 1.18.1, mpmath and sympy; where SciPy fails an identity, the reference is mpmath.
+
+### Added
+
+- **Special functions, long tail part 2 (#1630):** Added scaled Bessel and Hankel functions and derivatives (`jve`, `ive`, `kve`, `i0e`, `i1e`, `k0e`, `k1e`, `hankel1e`, `hankel2e`, `jvp`, `ivp`, `kvp`, `h2vp`), zeros (`jnpZeros`, `jnynZeros`, `jnjnpZeros`, `kerZeros`, `keiZeros`, `kerpZeros`, `keipZeros`, `kelvinZeros`), the Kelvin functions `ker`, `kei`, `kerp`, `keip`, integrals of Bessel, Airy and Struve functions (`itj0y0`, `iti0k0`, `it2j0y0`, `it2i0k0`, `itairy`, `itstruve0`, `it2struve0`, `itmodstruve0`), `invBoxcox`, `invBoxcox1p`, `huber`, `kolmogorov`, `kolmogi`, the twelve inverse Jacobi functions `InverseJacobiSN` to `InverseJacobiDC`, `JacobiEpsilon`, `JacobiZN`, `JacobiZeta`, `KleinInvariantJ`, the Heun functions (`HeunB`, `HeunC`, `HeunD`, `HeunG`, `HeunT` and their `Prime` forms), the Lamé functions (`LameC`, `LameS`, `LameCPrime`, `LameSPrime`, `LameEigenvalueA`, `LameEigenvalueB`), `HypergeometricPFQRegularized`, `hyperu`, `HurwitzLerchPhi`, `Hyperfactorial`, `HarmonicPolyLog`, and the polynomial objects `hermite`, `hermitenorm`, `laguerre` and `jacobi`.
+
+### Changed
+
+- The Jacobi elliptic functions (`jacobiSN`, `jacobiCN`, `jacobiDN` and their nine ratios) accept every real parameter `m`; a value outside `[0, 1]` threw before. `jacobiZeta` also accepts `m < 0`.
+
+### Fixed
+
+- `lerchPhi(z, s, a)` for `z` below -1.05 lost its digits as `|z|` grew, up to a wrong order of magnitude near `z = -30`. It now has a relative error below 1e-14 (#1630).
+- `kelvinKeip(x)` keeps full precision for a small `x`; the relative error was 3e-11 at `x = 0.001` and grew as `x` decreased.
+
+### Added
+
+- **Special-function long tail, part 1 (#1629):**
+  - Zeros: `aiZeros`, `biZeros`, `AiryAiZero`, `AiryBiZero`, `berZeros`, `beiZeros`, `berpZeros`, `beipZeros`, `erfZeros`, `fresnelZeros`, `fresnelcZeros`, `fresnelsZeros`.
+  - Bessel and wave functions: `h1vp`, `besselpoly`, `AngerJ`, `berp`, `beip`, `CoulombH2`, `FresnelF`, `FresnelG`.
+  - Hypergeometric and zeta families: `AppellF1` to `AppellF4` with analytic continuation, `BilateralHypergeometricPFQ`, `GeneralizedPolyLog`, `DirichletBeta`, `DirichletLambda`.
+  - Elliptic and modular functions: `carlsonRE`, `carlsonRG` (`elliprg`), `carlsonRK`, `carlsonRM`, `ellipkm1`, `EllipticNomeQ`, `EllipticThetaPrime`, `EllipticLog`, `EllipticExp`, `EllipticExpPrime`, `DedekindEta`, `ellipHarm`, `ellipHarm2`, `ellipNormal`.
+  - Orthogonal polynomials: `chebyt`, `chebyu`, `chebyc`, `chebys`, `gegenbauer` and `genlaguerre` return a `Poly1d`; `evalChebyc`, `evalChebys`, `evalGenlaguerre`, `evalHermitenorm`, `evalShChebyt`, `evalShChebyu`, `evalShJacobi`, `evalShLegendre`, `assocLaguerre` and `assocLegendrePAll` return values.
+  - Distribution inverses: `bdtrc`, `bdtri`, `bdtrik`, `bdtrin`, `betainccinv`, `btdtria`, `btdtrib`, `chdtriv`, `chndtridf`, `chndtrinc`, `chndtrix`, `fdtridfd`, `gdtrc`, `gdtria`, `gdtrib`.
+  - Elementary helpers: `cosm1`, `cosdg`, `cotdg`, `exp10`, `exprel`, `boxcoxTransform`, `boxcox1p`, `factorialk`, `gammasgn`.
+  - Complex analysis: `functionPoles` gives the poles of an expression with orders and residues; `contourIntegrate` integrates along circles and polygons, by residues or by quadrature.
+
+### Added
+
+- **Number fields (#1626):** `ToNumberField` in `@danielsimonjr/mathts-functions` writes algebraic numbers as elements of one number field, with a given or a computed generator.
+
+### Added
+
+- **Symbolic matrices, polynomial algebra and quantifier elimination (#1625, FN-CAS-7-p2):** `@danielsimonjr/mathts-functions` adds exact algebra for polynomials, finite fields, matrices of expressions and real formulas.
+  - **Real formulas:** `Resolve`, `GenericCylindricalDecomposition`, `CylindricalDecompositionFunction`, `SemialgebraicComponentInstances`, and the domains `Reals` and `Complexes`. `CylindricalDecomposition`, `Exists`, `ForAll` and `isAlways` use an exact decomposition in any number of variables, and read roots, absolute values, `max`, `min`, `pi` and `e`.
+  - **Finite fields:** `FiniteField`, `FiniteFieldElement`, `FiniteFieldElementNorm`, `FiniteFieldElementTrace`, `FiniteFieldElementPrimitiveQ`, `FiniteFieldEmbedding`, `FiniteFieldIndex`, `FrobeniusAutomorphism`, `FromFiniteField`, `FromFiniteFieldIndex`, `ToFiniteField` and `PrimitivePolynomialQ`.
+  - **Algebraic numbers:** `IsolatingInterval`, `RootApproximant` and `QuadraticIrrationalQ`.
+  - **Polynomials:** `PolynomialExtendedGCD`, `PolynomialQuotientRemainder`, `PolynomialMod`, `PolynomialReduce`, `PolynomialReduction`, `polynomialReduce`, `Subresultants`, `SubresultantPolynomials`, `SubresultantPolynomialRemainders`, `SymmetricPolynomial`, `SymmetricReduction`, `CoefficientRules`, `MonomialList`, `polynomialDegree`, `sym2poly`, `poly2sym`, `Cyclotomic`, `FactorTerms`, `FactorTermsList`, `FactorSquareFreeList`, `ApartSquareFree`, `IrreduciblePolynomialQ`, `RootSum`, `SolveAlways`, `PolynomialSumOfSquaresList` and `AsymptoticSolve`. `Factor`, `FactorList` and `PolynomialGCD` accept an `extension`, and `Roots` and `ToRadicals` accept `cubics` and `quartics`.
+  - **Matrices of expressions:** `symRref`, `symQr`, `symOrth`, `symPinv`, `symSvd`, `symSqrtm`, `symNorm`, `symTranspose`, `symTril`, `symTriu`, `symReshape`, `symVertcat`, `symSort` and `symNthroot`.
+  - **Symbolic functions:** `symfun`, `symFunType`, `symtrue`, `symfalse`, `symmatrix`, `symmatrix2sym`, `symfunmatrix`, `symfunmatrix2symfun` and `sympref`. `or`, `xor` and `not` accept symbolic conditions.
+  - **Forms and functions:** `numer`, `denom`, `rectangular`, `confrac`, `explicit`, `decomp`, `symbolicPrincipalValue`, `dilog` and `Li`. `rewrite` has the new targets `gamma`, `factorial`, `sign`, `abs`, `heaviside`, `erf`, `asinh` and `atanh`.
+
+### Fixed
+
+- **functions:** `CylindricalDecomposition`, `Exists`, `ForAll` and `isAlways` no longer sample a formula that is not rational, which gave wrong answers such as `false` for `Exists('x', 'sin(x) > 1/2')`. Such a formula gives a `RangeError`, or `false` in `isAlways` where the truth is not known.
+- **functions:** a product of a quotient and an expression, such as `x/(y + 1)*z` in the `sym` matrix functions, no longer moves the last factor into the denominator.
+- **functions:** `SymFunction.call` and `SymExpr.subs` put in all values at the same time, so `f(y, x)` exchanges the arguments.
+- **functions:** `minimalPolynomial` is exact for nested and mixed radicals of any degree up to 64.
+- **functions:** `rowReduce` and `matrixRank` use exact arithmetic for matrices of integers and fractions.
+- **functions:** `logIntegral(0)` is 0 and `logIntegral(1)` is `-Infinity`; both were NaN.
+
+### Added
+
+- **`dsolve` (#1623):** the MATLAB form of `DSolve`. It reads the function and the variable from the equations, accepts `Dy` and `diff(y(t), t)`, and gives constant, implicit and series solutions.
+- **Differential-algebraic systems (#1623):** `isLowIndexDAE`, `reduceDAEIndex`, `reduceDAEToODE`, `reduceDifferentialOrder`, `reduceRedundancies`, `massMatrixForm`, and `daeIncidenceMatrix` for MATLAB `incidenceMatrix` (`incidenceMatrix` stays the function for graphs).
+- **Equations as callbacks (#1623):** `odeFunction` and `odeToVectorField` turn equations into the callback of `solveODE`; `daeFunction` makes the residuals for `ode15i`.
+- **`ParametricNDSolveValue` (#1623):** numerical solutions as a function of parameters, with a `sweep` over a list of values.
+
+### Fixed
+
+- **`DSolve` (#1623):** it returned a solution on the wrong branch of a root, ignored all conditions after the first on an implicit solution, and refused conditions that a constant solution meets, such as `y' = y^2, y(0) = 0`.
+- **`DSolve` (#1623):** it solves Clairaut's equation, more second-order equations without the variable, such as `y'' = 1/y^3`, and triangular systems with variable coefficients.
+- **Exact systems of equations (#1623):** a product that must be zero gives the solutions of each factor, and a root at a pole of another equation no longer throws "division by zero".
+
+### Added
+
+- **FN-CAS-5 generalised functions, integral transforms, symbolic sums and recurrences (#1622):** all 72 rows, pinned by checked-in SymPy, mpmath and NumPy reference files.
+  - **Steps, pulses and impulses** for numbers, arrays, matrices and expressions: `dirac`, `diracDelta`, `heavisideTheta`, `unitStep`, `ramp`, `diracComb`, `rectangularPulse`, `triangularPulse`, `unitBox`, `unitTriangle`, `heavisidePi`, `heavisideLambda` and `discreteIndicator`. The transforms read and write them.
+  - **Transforms as text to text:** `LaplaceTransform`, `InverseLaplaceTransform`, `ilaplace`, `BilateralLaplaceTransform`, `InverseBilateralLaplaceTransform`, `FourierTransform` and `InverseFourierTransform` (with the Wolfram `FourierParameters`), `symbolicFourier` and `ifourier` (the MATLAB convention; `fourier` keeps its numeric meaning), `FourierCosTransform`, `FourierSinTransform`, `InverseFourierCosTransform`, `InverseFourierSinTransform`, `htrans`, `ihtrans`, `InverseHilbertTransform`, `MellinTransform`, `InverseMellinTransform`, `MellinConvolve`, `HankelTransform`, `InverseHankelTransform`, `RadonTransform`, `InverseRadonTransform`, `UnilateralConvolve`, `ZTransform`, `ztrans`, `InverseZTransform`, `iztrans`, `GeneratingFunction`, `ExponentialGeneratingFunction` and `FourierSequenceTransform`. An input outside the rules throws `NoClosedFormError`.
+  - **Fourier series:** `FourierCosCoefficient`, `FourierSinCoefficient`, `FourierCosSeries`, `FourierSinSeries` and `FourierTrigSeries`.
+  - **Sums and products:** `symsum` and `symprod` with symbolic, infinite or no bounds, `TruncateSum`, `NSum` and `NProduct` with series acceleration, `SumConvergence`, `AsymptoticSum` and `AsymptoticProduct`.
+  - **Recurrences:** `DifferenceDelta`, `DifferenceQuotient`, `LinearRecurrence`, `FindLinearRecurrence`, `FindGeneratingFunction`, `DifferenceRootReduce` and `RSolveValue`.
+  - `icwt` is the least-squares inverse of `cwt`. `cumulantGeneratingFunction` and the `cgf` method of a distribution stay finite where the moment generating function overflows. `polygamma` accepts a complex argument.
+
+### Changed
+
+- `laplace`, `inverseLaplace`, `inverseLaplaceTransform`, `zTransform`, `symbolicSum` and `symbolicProd` use the exact rules of the new engines before they give up, so inputs such as `t*sin(t)`, `exp(-s)/s^2`, `1/(s^2+1)^2` and `n^2` now have a closed form. `inverseLaplaceTransform` prints 14 digits instead of 6 (#1622).
+
+### Fixed
+
+- `asymptotic` returns the exact leading term of an algebraic expression: the coefficient of `x^2 + x` is 1, not 1.0001 (#1622).
+
+### Added
+
+- **Symbolic equation solving (#1621, FN-CAS-4):** `@danielsimonjr/mathts-functions` solves equations, systems and inequalities exactly.
+  - **Equations:** `solve` accepts systems, inequalities and `{ exact: true }`, and `solveExact` accepts `{ radicals: true }`. New: `Roots`, `NRoots`, `NSolve`, `ToRadicals`, `RootReduce`, `isolate`, `finverse`, `poles`, `equationsToMatrix`, `symLinsolve`, `findDecoupledBlocks`.
+  - **Differential equations:** `DSolve`, `NDSolve`, `ParametricNDSolve`, `AsymptoticDSolveValue`, `pdeCoefficients`, `pdeCoefficientsToDouble`, and an exact form of `odeGeneral`.
+  - **Recurrences and integer programs:** `RecurrenceTable`, `solveRecurrence`, `AsymptoticRSolveValue`, `FrobeniusSolve`, `KnapsackSolve`.
+
+### Fixed
+
+- **functions:** a bundle that imports one name, such as `evaluate`, no longer keeps the symbolic `mldivide`/`mrdivide` code and the solvers behind it.
+- **functions:** `sort` of a plain number array no longer makes two extra callback passes over the result.
+
+### Added
+
+- **Series, limits and function analysis (#1620, FN-CAS-3):** exact results in `@danielsimonjr/mathts-functions`.
+  - **Series and limits:** `Series`, `SeriesData`, `SeriesCoefficient`, `SeriesNormal`, `BigO`, `ComposeSeries`, `InverseSeries`, an `exact` option for `series`, `taylor` and `seriesCoefficient`, `Limit`, `DiscreteLimit`, `DiscreteMaxLimit`, `DiscreteMinLimit`.
+  - **Function analysis:** `D`, `localExtrema`, `localMaxima`, `localMinima`, `globalExtrema`, `globalMaxima`, `globalMinima`, `discontPoints`, `isContinuous`, `functionAnalysis`, `FunctionMonotonicity`, `FunctionPeriod`, `Reduce`.
+  - **Discrete calculus:** `UnitStep`, `DiscreteDelta`, `DiscreteConvolve`, `UnilateralDiscreteConvolve`, `BilateralZTransform`, `InverseBilateralZTransform`, `InverseFourierSequenceTransform`, `ListZTransform`, `DirichletConvolve`, `DirichletTransform`, `DiscreteShift`, `DiscreteRatio`, `Casoratian`, `ContinuedFractionK`, `RFixedPoints`, `RStabilityConditions`, `FindRepeat`, `FindTransientRepeat`, `FindSequenceFunction`, `NorlundB`, and five harmonic and factorial sequences.
+  - **Signal:** `HadamardMatrix`, `FourierDCTMatrix`, `FourierDSTMatrix`, `DiscreteHadamardTransform`, `DiscreteChirpZTransform`, `Cepstrogram`, and the window name `boxcar`.
+
+### Fixed
+
+- `limit` uses the exact method before it samples: `x^0.001*log(x)/log(x)` tends to 0 from the right at 0, not to a sampled value.
+
+### Added
+
+- **Symbolic integration and differentiation breadth (#1619):** 48 rows in `@danielsimonjr/mathts-functions`.
+  - `symbolicIntegral` and `integrate` take exact bounds and free parameters, and integrate through substitutions, radicals, parts and special functions. `tan(x)`, `sin(x^2)`, `a/x` and `x*log(x, 2)`, which gave an `integral(...)` marker before, now have closed forms.
+  - `DSolveValue`, `NDSolveValue`, `DEigensystem`, `DEigenvalues`, `NDEigensystem`, `NDEigenvalues`, `GreenFunction`, `DSolveChangeVariables` and `DifferentialRootReduce`.
+  - Symbolic `jacobian`, `hessian`, `divergence`, `curl` and `laplacian` when no point is given, and `potential`, `vectorPotential`, `ArcCurvature`, `Normalize`, `TransformedField`, `LineIntegrate`, `SurfaceIntegrate`, `NLineIntegrate`, `NSurfaceIntegrate`, `Area` and `Volume`.
+  - `MaxLimit`, `MinLimit`, `AsymptoticIntegrate`, `AsymptoticExpectation`, `AsymptoticProbability`, `DiscreteAsymptotic` and the six order relations.
+  - `changeIntegrationVariable`, `integrateByParts`, `IntegrateChangeVariables`, `Dt`, `functionalDerivative`, `FunctionDomain`, `FunctionRange`, `vpaintegral`, `vpasum`, `symCumsum` and `symCumprod`.
+
+### Added
+
+- **Series classes (#1617):** `Polynomial`, `Chebyshev`, `Legendre`, `Laguerre`, `Hermite` and `HermiteE`: immutable series with a domain and a window, and the methods `basis`, `cast`, `convert`, `copy`, `cutdeg`, `degree`, `deriv`, `fit`, `fromroots`, `identity`, `integ`, `linspace`, `mapparms`, `roots`, `trim` and `truncate`, arithmetic, evaluation and text output. The coefficients are real. `getdomain`, `mapdomain` and `mapparms` are functions too.
+
+### Added
+
+- **Laguerre, Hermite and HermiteE series (#1616):** all 79 `lag*`, `herm*` and `herme*` functions of `numpy.polynomial`, on the same kernel as the Chebyshev and Legendre series, and the Gauss rule `hermegauss`. The results agree with NumPy 2.5.5.
+
+### Added
+
+- **Chebyshev and Legendre series (#1615):** all 55 `cheb*` and `leg*` functions of `numpy.polynomial`: arithmetic, evaluation in one to N dimensions and on grids, `der`, `int`, `fit` (weights, `rcond`, a list of degrees, a domain and `full` diagnostics), companion matrices, roots, Vandermonde matrices, weights, conversions to and from power series, `chebpts1`, `chebpts2` and `chebinterpolate`. One kernel with the recurrence of the family as its parameter serves every family. The coefficients can be complex. The results agree with NumPy 2.5.5.
+
+### Added
+
+- Indexing helpers, element replacement, binning and table lookup (#1612): `take`, `takeAlongAxis`, `put`, `putAlongAxis`, `putmask`, `arrayPlace`, `compress`, `arrayExtract`, `argwhere`, `flatnonzero`, `diagonal`, `fillDiagonal`, `applyAlongAxis`, `applyOverAxes`, `arrayPiecewise`, `unravelIndex`, `ravelMultiIndex`, `sub2ind`, `ind2sub`, `ix`, the diagonal and triangle index sets, `maskIndices`, `bincount`, `digitize`, `histogramBinEdges`, `histogram2d`, `histogramdd`, `BinLists`, `lookup`, `vlookup`, `hlookup` and `match`.
+
+### Added
+
+- NumPy reductions along axes (#1609): the options `axis`, `keepdims`, `where`, `initial`, `dtype` and `out` on the existing reductions, `axis`, `dtype` and `includeInitial` on `cumsum` and `cumprod`, the MATLAB flags of `sum`, `returned` on `weightedMean`, and the new `argmax`, `argmin`, `countNonzero`, `percentile`, `cumulativeSum`, `cumulativeProd`, `amax`, `amin`, `nanmax`, `nanmin`, `nansum`, `nanprod`, `nanargmax`, `nanargmin`, `nancumsum`, `nancumprod`, `nanpercentile` and `nanquantile`.
+
+### Fixed
+
+- `nanmedian` of nested rows or a matrix without a `dim` returned NaN when a row held NaN. It now leaves the NaN out (#1609).
+- `cumsum(A, dim)` returned swapped axes for an array with three or more dimensions. The result now has the shape of `A`. compat keeps the layout of mathjs 15.3.0 (#1609).
+- TypeScript refused the axis options of `median`, such as `median(rows, { axis: 0 })`, although the function accepts them (#1609).
+
+### Fixed
+
+- **`coulombFG`, `coulombF`, `coulombG` far below the turning point:** `F` had no digits left for a small `rho` (`L = 3`, `eta = 5`, `rho = 0.5` gave 2.57e-8 instead of 2.43e-8). `F` now comes from its ascending series or its continued fraction, and `G` from an inward integration with the Wronskian.
+- **Kelvin functions `kelvinBer`, `kelvinBei`, `kelvinKer`, `kelvinKei`, `kelvinBerp`, `kelvinBeip`, `kelvinKerp`:** they lost digits for a small `x` and near zeros. The ascending series now gives the real and the imaginary part separately.
+- **Numeric `limit`:** the sampling fallback returned the sample nearest the point although the samples had not converged; it now returns `NaN` there. The exact method has rules for `hypot`, `cbrt`, `nthRoot`, `log2`, `log10`, `log1p`, `expm1`, `sign`, `abs`, `min`, `max`, `floor`, `ceil`, `round`, `mod`, `atan2`, the reciprocal and inverse families, and continuous functions such as `airyAi`. `limit('hypot(x^0.001, 0)*log(x)/log(x)', 'x', 0, 'right')` is 0, not 0.98. A series that needs more than 40 symbolic derivatives is refused at once instead of after 10 s.
+- **Hypergeometric functions:** `pFq` with `p = q + 1` returned infinity or a random size outside the unit disk and about 3 digits near `z = 1`; it now returns the analytic continuation. `hyp0f1`, `hyp1f1`, `hyp2f1`, `HypergeometricU`, `whittakerM` and `whittakerW` sum a cancelling series in extended precision.
+- **`polylog`, `lerchPhi`, `dirichletEta`, `struveH`, `struveL`, `polygamma`, `bernoulliPolynomial`, `eulerPolynomial`, `parabolicCylinderD`, `parabolicCylinderDPrime`:** wrong values for a large or negative order, near `|z| = 1` or for a large argument. Each now selects a method by the digits that it loses.
+- **Spheroidal functions:** the matrix had 48 rows for every `c`, and the coefficients of its symmetric form were used without their scaling, so `spheroidalAngular`, `spheroidalRadial` and `spheroidalRadialPrime` did not satisfy the differential equation (`spheroidalRadial(0, 0, 0.5, 20)` gave -4789 instead of -0.0523). They now have the scale of Flammer. `spheroidalLambda` and `proRad1` keep their digits for a large `c`.
+- **`besselJZeros`:** it skipped the first zeros of an order above about 10 (`nu = 50` was wrong by 25%).
+- **`meijerG` and `FoxH`:** exponentially small values had no digits (`exp(-20)` had 8), and a contour integral that did not converge was returned. It now throws a `RangeError`.
+- **`jacobiZeta` for a small `m`, `WeierstrassP` near its pole and `InverseWeierstrassP` of a large value, `agm` of numbers of very different size, `carlsonRJ`, `lambertW` near its branch point and for a large argument, `expIntegralEi`, `logIntegral` near 1, `erfcinv` near 1:** they lost digits.
+- **`besselJe`, `besselYe`, `besselIe`, `besselKe` for complex arguments, `cxLgamma` near negative integers, `cxZeta`, `cxHurwitzZeta`, `cxLerchPhi`:** the sums stopped before they converged for a large `|Im|` or a negative real part.
+- **`wrightOmega(x ± i π)` for `x < -1`:** it lost digits near `x = -1` and gave `NaN` below `x = -745`, where `exp(x)` underflows.
+- **`PointProcessFitTest` and `EstimatedPointProcess`:** the K function measures each distance once instead of once for each radius, and the Clark-Evans p-value keeps its digits for a large z-score.
+
+### Fixed
+
+- **Incomplete gamma and beta functions at large parameters (#1629):** `gammainc`, `gammaincp` and `betainc` stopped their series or continued fraction after 200 to 300 terms and returned the unfinished value without a sign: `gammainc(1e4, 9900)` was 0.15729 and is now 0.158651192193565, and `betainc` failed from about 1e7. From `a = 100` (gamma) and `a + b = 100` (beta) the values now come from Temme's uniform expansion, a saddle-point prefactor and a continued fraction or quadrature without a term limit (relative error at most 2.1e-13 against mpmath in 1,300 random cases, for parameters up to 1e12); smaller parameters give the same bits as before. The scaled forms, `gammaUpper`, the worker kernels, the logarithmic tails and every distribution function on these kernels (chi-squared, gamma, Poisson, binomial, beta, F, Student t, `gdtr`, `bdtr` and others) have the fix.
+- **Inverses and complements at large parameters (#1629):** `gammaincinv`, `gammainccinv`, `betaincinv`, `InverseGammaRegularized` and `InverseBetaRegularized` left a converged point and could return a value far from the root: `gammaincinv(1e3, 0.9)` was 1044.67 and is now 1040.73430801369. The Student t, F, binomial, negative binomial and beta tails take `1 - x` from its own formula: `studentTCDF(1.2, 1e12)` was 0.884927 and is now 0.8849303297781.
+- The p-values of the chi-squared, F, Shapiro-Wilk, runs, Pearson and partial-correlation tests keep a
+  far tail, which rounded to 0 before.
+
+### Fixed
+
+- **Endless recursion in an expression:** `f(x) = f(x); f(1)` never returned in Safari and Bun, whose engine reuses the stack frame of a call in tail position. It now throws the stack overflow error on every engine, as it did on Node.
+
+### Changed
+
+- **CI:** the full Node test run is split over four jobs for each Node version, and the coverage run of `functions` over two. As single jobs they took up to their limits of 50 and 30 minutes, and one run was cancelled there with no failed test.
+
+### Added
+
+- **LINALG-2 special matrix constructors, image kernels, and matrix structure predicates (#1705):** Implemented all 51 rows in `@danielsimonjr/mathts-matrix` (`matrix/src/operations/special-matrices/`) and re-exported identically from `@danielsimonjr/mathts-linalg` and `@danielsimonjr/mathts-functions` without affecting `compat` (`create(all)`):
+  - **MATLAB & SciPy special matrices:** `magic` (Moler exact odd/doubly-even/singly-even placement), `rosser`, `wilkinson`, `gallery` (47 named families plus numeric `gallery(3)` and `gallery(5)`), `invpascal` (exact `BigInt` binomial arithmetic), `fiedler_companion` / `fiedlerCompanion`, `convolution_matrix` / `convolutionMatrix`, and extended `toeplitz` for complex/Hermitian 1-argument form while preserving existing `DenseMatrix`/`SparseMatrix`/boxed matrix behavior.
+  - **Mathematica image kernels & special matrix builders:** `BoxMatrix`, `CrossMatrix`, `DiamondMatrix`, `DiskMatrix`, `GaussianMatrix` (Lindeberg `'Bessel'` default via scaled `ive` recurrence plus `'Gaussian'` Hermite derivatives), `GaborMatrix`, `ShenCastanMatrix`, `CauchyMatrix`, `JordanMatrix`, `PermutationMatrix`, `ReflectionMatrix`, `ScalingMatrix`, `ShearingMatrix`, `SymmetricMatrix`, `HermitianMatrix`, `LowerTriangularMatrix`, `UpperTriangularMatrix`, `OrthogonalMatrix`, `BlockLowerTriangularMatrix`, and `BlockUpperTriangularMatrix`.
+  - **MATLAB & Mathematica structure predicates:** `issymmetric`, `ishermitian`, `isdiag`, `istril`, `istriu`, `isbanded`, `SquareMatrixQ`, `VectorQ`, `SymmetricMatrixQ`, `AntisymmetricMatrixQ`, `HermitianMatrixQ`, `AntihermitianMatrixQ`, `DiagonalMatrixQ`, `LowerTriangularMatrixQ`, `UpperTriangularMatrixQ`, `OrthogonalMatrixQ`, `NormalMatrixQ`, `PositiveDefiniteMatrixQ`, `PositiveSemidefiniteMatrixQ`, `NegativeDefiniteMatrixQ`, `NegativeSemidefiniteMatrixQ`, `IndefiniteMatrixQ`, and `DiagonalizableMatrixQ` — pinned against a checked-in NumPy/SciPy/SymPy/mpmath Python oracle fixture (`matrix/tests/operations/special-matrices/special-matrices-1705-oracle.py`).
+
+### Added
+
+- **Linear algebra options, batched/page operations, and missing decompositions — part 1 (#1703):**
+  - Added Cholesky, LU, QR, Schur, SVD, and structured decomposition routines across `matrix`, `linalg`, and `functions`: `chol`, `cholFlag`, `choFactor`/`cho_factor`, `choSolve`/`cho_solve`, `choleskyBanded`/`cholesky_banded`, `choSolveBanded`/`cho_solve_banded`, `luFactor`/`lu_factor`, `planerot`, `qrUpdate`/`qrupdate`/`qr_update`, `qrInsert`/`qrinsert`/`qr_insert`, `qrDelete`/`qrdelete`/`qr_delete`, `ordschur`, `ordqz`, `ordeig`, `rsf2csf`, `cdf2rdf`, `eigh`, `eigvalsh`, `svdvals`, `eigsK`, `gsvd`, `condeig`, `svdappend`, `svdsketch`, `balance`, `bunchKaufman`/`BunchKaufmanDecomposition`, `coreNilpotentDecomposition`/`CoreNilpotentDecomposition`, and `clarksonWoodruffTransform`/`clarkson_woodruff_transform`.
+  - Extended existing decompositions, solvers, and norms with backward-compatible options: `cholesky` (`upper`/`lower` with strict option validation), `qr` (`mode: 'reduced' | 'complete' | 'full' | 'r' | 'raw'`), `svd` (`fullMatrices`/`full_matrices`, `computeUv`/`compute_uv`, `'econ'`/`'full'`), `cond` (`p`: `1`, `-1`, `2`, `-2`, `Infinity`, `-Infinity`, `'fro'`, plus `cond1`/`conde`/`condi`), `lstsq` (`rcond`/`cond` cutoff & `fullOutput` returning `{ x, residuals, rank, singularValues }`, plus `lstsqFull` and `lsqminnorm`), `eig`/`eigvals` (`left`, `right`, generalized `b`, `vectorLayout`), `schur` (`'complex'` mode), `ldl` (`{ upper: true }`), `linsolve` (`LT`/`UT`/`SYM`/`POSDEF`/`TRANSA`/`RECT`/`UHESS`), `funm` (real scalar callback overloads), `jordanForm` (delegated to exact `jordanDecomposition`), `norm`/`matrixNorm`/`vectorNorm` (`axis`, `keepdims`, `'nuc'`, `-1`, `-2`, `-Infinity`, plus `norm1`/`norm2`/`norme`/`normi` with `Unit` vector support), and `outer` (`{ shape: '2d' }` plus `outer2d`).
+  - Added matrix utilities and queries: `adjugate`/`Adjugate`, `minors`/`Minors`, `permanent`/`Permanent` (Ryser), `bandwidth`, `rcond`, `normest`, `vecnorm`, `expmv`, `lscov`, `decomposition`/`MatrixDecomposition`, `mpower`, `innerProduct`, `traceOffset`, `Band`, `CenterArray`, and `ComponentExpand`.
+  - Added MATLAB page operations, NumPy batched linear algebra, and Wolfram symbolic array utilities across `matrix`, `tensor`, `linalg`, and `functions`: `pagetranspose`, `pagectranspose`, `pageinv`, `pagemldivide`, `pagemrdivide`, `pagenorm`, `pageeig`, `pagesvd`, `detBatched`, `invBatched`, `solveBatched`, `choleskyBatched`, `eigBatched`, `svdBatched`, `crossBatched`, `matmulBatched`, `ArrayFilter`, `ArrayRules`, `ArrayDot`, `ArrayExpand`, `ArrayResample`, `Arrays`, `ArraySimplify`, and `ArraySymbol`.
+
+### Added
+
+- **Windows, waveform generation, and smoothing (#1700):** Added `periodic`/`fftbins` and SciPy tuple-specification support to `getWindow` and `windowFunction`, plus 24 SciPy/MATLAB/Mathcad/Mathematica window constructors (`barthann`, `barthannwin`, `bartlettHannWindow`, `blackmanNuttallWindow`, `cauchyWindow`, `chebwin`, `connesWindow`, `costaper`, `dirichletWindow`, `dpss`, `gausswin`, `generalCosine`, `generalGaussian`, `generalHamming`, `hannPoissonWindow`, `kaiserBesselDerived`, `lanczos`, `lanczosWindow`, `poissonWindow`, `taprect`, `taylorWindow`, `taylorwin`, `triang`, `welchWindow`). Expanded `chirp` with `vertexZero`, `shape`, `phiUnits`, and shorthand methods; added `gauspuls`, `gmonopuls`, `diric`, `marcumq`, `rectpuls`, `tripuls`, `pulstran`, `sawtoothWave`, `triangleWave`, `modulate`, `demod`, and `vco`. Added Savitzky-Golay (`savgolCoeffs`, `savgolFilter`, `savgol` `deriv`/`delta`/`mode` options, `sgolay`), outlier/median/IIR/resampling/phase filters (`hampel`, `medfilt` `padding`/`nanFlag`, `medfilt1`, `medfilt2d`, `symiirorder1`, `symiirorder2`, `resample` polyphase mode, `resamplePoly`, `upsample`, `multirate`, `unwrapPhase` `tol`/`dim`, `unwrap`, `phase`, `phasecor`), framing/quantization/noise/cepstrum/correlation (`buffer`, `framesig`, `shiftdata`, `unshiftdata`, `uencode`, `udecode`, `quantize`, `gaussn`, `onefn`, `whiten`, `walsh`, `lcorr`, `plcorr`, `timecorr`, `cepstrum`, `ccepstrum`, `cepstrogramArray`), `zscore(..., { ddof })` and `standardize`, and Mathematica signal/data helpers (`binaryReadList`, `contourDetect`, `crossingDetect`, `deleteAnomalies`, `deleteMissing`, `findAnomalies`, `findFaces`, `maxDetect`, `minDetect`, `missing`, `padding`, `pitchRecognize`, `resourceSearch`, `synthesizeMissingValues`, `transferFunctionTransform`). Re-exported all signal APIs identically from `@danielsimonjr/mathts-signal`.
+
+### Added
+
+- **Filtering API and filter design completeness (#1696):** Added analog filter prototypes (`buttap`, `cheb1ap`, `cheb2ap`, `ellipap`, `besselap`) and analog band transforms (`lp2lp`, `lp2hp`, `lp2bp`, `lp2bs` in transfer-function and ZPK forms); extended `butter`, `cheby1`, `cheby2`, and `ellip` with `analog`, `output: 'ba' | 'zpk' | 'sos'`, and `fs`; added Bessel filter designers (`bessel`, `besself`, `BesselFilterModel`), order estimators (`cheb1ord`, `cheb2ord`, `ellipord`, plus `analog`/`fs` on `buttord`), unified `iirfilter`/`iirdesign`, ZPK and prewarped `bilinear`, `impinvar`, and `DigitalFilter`/`digitalFilter`/`designfilt`/`filtord`; extended `firwin` with multiband, `window`, `pass_zero`, `width`, `scale`, and `fs`, and added `fir1`, `firwin2`, `fir2`, `firpm`, `firpmord`, `firtype`, `kaiserord`, `fircls`, `fircls1`, `cfirpm`, `gaussdesign`, `rcosdesign`, `intfilt`, `maxflat`, `yulewalk`, weighted/`fs` `firls`/`remez`, and one-call zero-phase `lowpass`/`highpass`/`bandpass`/`bandstop`; extended `lfilter` with N-D `axis`, `filtfilt` with `padtype`/`padlen`/`method: 'gust'`/`axis`, and `freqz` with `whole`/`fs`; added `filtic`, `sosfiltfilt`, analytic `hilbert`, `freqs`, `freqz_sos`, `impz`, `impzlength`, `stepz`, `phasez`, `phasedelay`, `cplxpair`, `eqtflength`, `filternorm`, filter predicates (`isallpass`, `isfir`, `islinphase`, `ismaxphase`, `isminphase`, `isstable`), lattice utilities (`tf2latc`, `latc2tf`, `latcfilt`), `polyscale`, `polystab`, `residuez`, `scaleFilterSections`, `tf2sos`, `sos2zp`, `sos2ss`, `ss2zp`, `ss2sos`, and spatial filters (`BilateralFilter`, `GradientFilter`, `LaplacianFilter`, `MeanShiftFilter`, `TotalVariationFilter`). Re-exported all 90 symbols identically from `@danielsimonjr/mathts-signal`.
+
+### Added
+
+- **Missing data, outliers, moving-window statistics, smoothing, and grouping operations (#1694, STAT-12):** added 43 new public exports to `@danielsimonjr/mathts-statistics` (re-exported identically from `@danielsimonjr/mathts-functions`):
+  - **Moving windows, smoothing & decomposition:** `movfun`, `movsum`, `movmean`, `movmedian`, `movmin`, `movmax`, `movprod`, `movvar`, `movstd`, `movmad` (O(n) sliding sums, products, shifted moments, and monotonic-deque extrema with odd/even scalar, `[kb, kf]`, `samplePoints`, `'shrink'|'discard'|'fill'|number` endpoints, and `'includenan'|'omitnan'` policies), `smoothdata` & `smoothdata2` (`'movmean'`, `'movmedian'`, `'gaussian'`, `'lowess'`, `'loess'`, `'rlowess'`, `'rloess'`, `'sgolay'`), and `trenddecomp` (`'ssa'` and `'stl'`).
+  - **Missing data, bounds, outliers, changepoints & local extrema:** `ismissing`, `anymissing`, `standardizeMissing`, `rmmissing`, `fillmissing` (including not-a-knot `'spline'`, `'pchip'`, and `'makima'`), `fillmissing2` (Delaunay `'linear'`, Sandwell `'v4'`/`'cubic'`/`'natural'`, `'nearest'`, `'constant'`, `'movmean'`, `'movmedian'`), `isbetween`, `allbetween`, `isoutlier` (`'median'`, `'mean'`, `'quartiles'`, `'grubbs'`, `'gesd'`, `'percentiles'`, `'movmedian'`, `'movmean'`), `filloutliers`, `rmoutliers`, `ischange` (PELT / optimal DP for `'mean'`, `'variance'`, `'linear'`), `islocalmax`, `islocalmin`, `islocalmax2`, and `islocalmin2`.
+  - **Histograms, normalization, grouping & summary:** `histcounts`, `histcounts2`, `normalize`, `rescale`, `rms`, `discretize`, `findgroups`, `splitapply`, `groupcounts`, `groupsummary`, `grouptransform`, `groupfilter`, `accumarray`, and `summary`.
+- **Extended existing statistics functions (#1694):** extended `histogram` with `binMethod`, `normalization`, `binEdges`, `binLimits`, and `binWidth`; extended `detrend` with arbitrary polynomial order `n`, continuous/discontinuous `breakpoints`, `samplePoints`, and `skipNaN`; extended `zscore` with optional `ddof` and `skipNaN` — preserving all existing default behaviors.
+
+### Added
+
+- **Design of experiments, quality control, survival analysis, and `fitlm` (#1693):** added 64 industrial statistics exports to `@danielsimonjr/mathts-statistics` and re-exported them from `@danielsimonjr/mathts-functions`, verified against pinned NumPy 2.5.5 / SciPy 1.18.1 reference fixtures:
+  - **Linear modeling & hypothesis testing:** `fitlm` and `LinearModel` with Wilkinson formula parsing (`y ~ x1 + x2 + x1:x2 + x1*x2 + x1^2 - 1`, weighted least squares, coefficient inference table, Type-III ANOVA, R²/adj-R², RMSE, raw/Pearson/standardized/studentized residuals, leverage, Cook's distance, DFFITS, `predict`, `predictInterval`, `coefCI`, `coefTest`) and `linhyptest` (exact F and Wald chi-squared tests).
+  - **Design of experiments:** `fullfact`, `fullFactorialDOE`, `ff2n`, `fracfact`, `fractfact`, `fracfactgen`, `fractionalFactorialDOE`, `fractionalFactorialTypes`, `fractalias`, `fractresol`, `fractruns`, `plackettburman`, `quickscreen`, `foldover`, `doeBlock` (Mathcad `block`), `bbdesign`, `boxbehnken`, `ccdesign`, `boxwilson`, `responseSurfaceDOE`, `mixtureDOE` (simplex-lattice, simplex-centroid, axial, extreme-vertices), `candgen`, `candexch`, `rowexch`, `cordexch`, `daugment`, `dcovary`, `optimalDOE` (D/A/I/G optimality), `addReplicates`, `addruns`, `randomize`, `randomizeRunOrder`, `doelabel`, `effects`, `effectsgraph` (with Lenth PSE/ME/SME and half-normal/Pareto plots), `coefci`, `Residual`, `lhsdesign` / `lhsnorm` (reusing `LatinHypercube`), and `montecarlo` with Mathcad distribution specifiers `Normal`, `LogNormal`, `Uniform`, `Weibull`.
+  - **Quality control & Taguchi:** `capability` (Cp, Cpk, Pp, Ppk, Cpm, defect probabilities, 2-D subgroup pooled sigma), `controlrules` (all Western Electric `we1`–`we4` and Nelson `n1`–`n8` rules), `gagerr` (ANOVA interaction/linear and Xbar-R Gage R&R with `%StudyVar`, `%Tolerance`, and `ndc`), and `taguchi` / `taguchiDOE` / `taguchiTypes` / `mtaguchi` (verified strength-2 orthogonal arrays `L4`–`L32` and Signal-to-Noise ratio analysis).
+  - **Survival & reliability analysis:** `survival` (Kaplan-Meier with right-censoring, Nelson-Aalen cumulative hazard, Greenwood SE, log-log/plain/log CIs), `CoxModel` / `coxphfit` / `fitcox` / `hazardratio` (Newton-Raphson partial MLE with Breslow and Efron tie handling, baseline hazard, concordance), and `AcceleratedLifeModel` / `fitacclife` / `accelfactor` / `meanfailtime` / `distfcn` (censored MLE for Weibull, log-normal, exponential, and log-logistic life distributions across Arrhenius, inverse-power, exponential, Eyring, and linear stress models).
+
+### Added
+
+- **Random processes, HMMs, queueing, spatial point processes, and time-series data operations (#1691):** added all 90 STAT-10-p1 parity exports to `@danielsimonjr/mathts-statistics` (re-exported with `===` reference identity from `@danielsimonjr/mathts-functions`):
+  - **Linear & volatility time-series processes:** `ARProcess`, `MAProcess`, `ARMAProcess`, `ARIMAProcess`, `SARMAProcess`, `SARIMAProcess`, `FARIMAProcess`, `ARCHProcess`, `GARCHProcess`, and `TimeSeriesInvertibility`, with exact closed-form autocovariances, spectral densities, and companion-matrix stationarity/invertibility checks.
+  - **Continuous-time diffusions, counting, renewal, Markov & derived processes:** `WienerProcess`, `GeometricBrownianMotionProcess`, `OrnsteinUhlenbeckProcess`, `CoxIngersollRossProcess`, `BrownianBridgeProcess`, `ItoProcess`, `StratonovichProcess`, `FractionalBrownianMotionProcess`, `FractionalGaussianNoiseProcess`, `TelegraphProcess`, `RandomWalkProcess`, `PoissonProcess`, `CompoundPoissonProcess`, `InhomogeneousPoissonProcess`, `RenewalProcess`, `CompoundRenewalProcess`, `BernoulliProcess`, `BinomialProcess`, `DiscreteMarkovProcess`, `ContinuousMarkovProcess`, `MarkovProcessProperties`, and `TransformedProcess`.
+  - **Simulation, filtering, and parametric estimation:** `RandomFunction`, `KalmanFilter` (with Joseph-form covariance updates and Rauch-Tung-Striebel smoother), `EstimatedProcess`, `FindProcessParameters`, `ProcessParameterQ`, and `ProcessParameterAssumptions`.
+  - **Hidden Markov Models:** `HiddenMarkovProcess`, `FindHiddenMarkovStates`, `hmmdecode`, `hmmestimate`, `hmmgenerate`, `hmmtrain`, and `hmmviterbi` (matching MATLAB Statistics Toolbox and Wolfram conventions).
+  - **Queueing theory:** `ErlangB`, `ErlangC`, `QueueingProcess` (`M/M/1`, `M/M/c`, `M/M/c/k`, `M/M/c/k/m`, `M/G/1`, `G/M/1`, `G/G/1`), `QueueingNetworkProcess` (open Jackson and closed Gordon-Newell MVA), and `QueueProperties`.
+  - **Spatial point processes & inference:** `PoissonPointProcess`, `InhomogeneousPoissonPointProcess`, `BinomialPointProcess`, `MaternPointProcess`, `ThomasPointProcess`, `CauchyPointProcess`, `NeymanScottPointProcess`, `HardcorePointProcess`, `StraussPointProcess`, `StraussHardcorePointProcess`, `PenttinenPointProcess`, `DiggleGatesPointProcess`, `DiggleGrattonPointProcess`, `GibbsPointProcess`, `PointProcessEstimator`, `EstimatedPointProcess`, `FindPointProcessParameters`, `PointProcessFitTest`, `PointProcessParameterQ`, and `PointProcessParameterAssumptions`.
+  - **Time/event-series containers, tabular ops, calendars & astronomy:** `MovingMap`, `AdjustTimeSeriesForecast`, `CastColumns`, `Databin`, `EventSeriesAccumulate`, `EventSeriesLookup`, `EventSeriesQ`, `FindAstroEvent`, `HolidayCalendar`, `MergingFunction`, `MinimumTimeIncrement`, `PivotToColumns`, `PowerSpectralDensity`, `RegularlySampledQ`, `RenameColumns`, `ResamplingMethod`, `TimeObservationWindow`, `TimeSeriesAggregate`, `TimeSeriesEvents`, and `TimeSeriesInsert`.
+  - Verified against checked-in NumPy 2.5.5 / SciPy 1.18.1 / SymPy 1.14.0 / mpmath 1.3.0 differential oracle fixtures (`statistics/tests/stochastic-1691-oracle.test.ts`).
+
+### Added
+
+- **Spatial distances, hierarchical clustering, vector quantization, and spatial searchers (#1689):** added pairwise distance computation (`pdist`, `cdist`, `squareform`, `isValidDm`, `isValidY`, `numObsDm`, `numObsY`, `directedHausdorff`) and 13 spatial/boolean dissimilarity metrics (`sqeuclidean`, `cosine`, `correlation`, `hamming`, `jaccard`, `braycurtis`, `canberra`, `dice`, `rogerstanimoto`, `russellrao`, `seuclidean`, `sokalsneath`, `yule`), full agglomerative hierarchical clustering (`linkage`, `single`, `complete`, `average`, `weighted`, `centroidLinkage`, `medianLinkage`, `ward`, `fcluster`, `fclusterdata`, `clusterdata`, `cophenet`, `inconsistent`, `maxdists`, `maxinconsts`, `maxRstat`, `ClusterNode`, `DisjointSet`, `toTree`, `cutTree`, `dendrogram`, `leavesList`, `leaders`, `correspond`, `isClusterIsomorphic`, `isMonotonic`, `isValidLinkage`, `isValidIm`, `numObsLinkage`, `optimalLeafOrdering`, `fromMlabLinkage`, `toMlabLinkage`), vector quantization and partitional/mixture clustering (`whiten`, `vq`, `pyVq`, `kmeans2`, `kmedoids`, `fitgmdist`, plus `init`, `seed`, `replicates`, `thresh`, and `distance` options on `kmeans` preserving the deterministic maximin default), and nearest-neighbor searchers (`ExhaustiveSearcher`, `HnswSearcher`, `hnswSearcher`), exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions` with pinned SciPy 1.18.1 differential tests.
+
+### Added
+
+- **Regression models and dimensionality reduction parity (#1688, STAT-7):** implemented and exported all 67 STAT-7 symbols from `@danielsimonjr/mathts-statistics` and re-exported identically from `@danielsimonjr/mathts-functions`:
+  - **PCA & Multivariate Decomposition:** upgraded `principalComponentAnalysis` (`pca`) with SVD-backed `latent`, `tsquared`, `Centered`, `Weights`, and `VariableWeights`; added `cmdscale`, `mdscale`, `pcacov`, `pcares`, `ppca` (complete MLE and observed-only EM), `rotatefactors`, `factoran` (Jöreskog ML), `nnmf` (ALS and multiplicative), and `plsregress` (SIMPLS + CV).
+  - **Regression Design & Post-Estimation Inference:** added `regress`, `x2fx`, `designMatrix`, `coefCI`, `coefTest`, `devianceTest` / `testDeviance`, `glmval`, `invpred` (exact Fieller intervals), `polyconf`, and `regstats`.
+  - **GLM, Fitting, Regularization & Mixed Effects:** fixed `glm` unknown-family handling and added `binomial` (`logit`/`probit`/`cloglog`), `normal`/`gaussian`, and `inversegaussian` families; added `glmfit`, `fitglm`, `fitmnr`, `fitrgp` (ARD kernels, universal Kriging bases, BFGS marginal-likelihood optimization), `lasso` lambda-path/CV options, `lassoglm`, `ridge` standardization options, `mvregress`, `mvregresslike`, `robustfit`, `stepwisefit`, `stepwiselm`, `stepwiseglm`, `fitlmcens`, `fitrqlinear` (Frisch–Newton interior-point LP), `fitlme`, `fitlmematrix`, `fitglme`, `fixedEffects`, `randomEffects`, and `covarianceParameters`.
+  - **Model Objects:** added `LinearModel`, `GeneralizedLinearModel`, `LinearMixedModel`, `GeneralizedLinearMixedModel`, `MultinomialRegression`, `CensoredLinearModel`, `ModelFit`, `FittedModel`, `ModelFitReport`, `PolynomialModel`, `ExponentialModel`, `LogModel`, `PowerModel`, `PeriodicModel`, `FormulaModel`, `ProbitModelFit`, `KernelModelFit`, `LocalModelFit`, `TimeSeriesModelFit`, `DecisionTreeModel`, `NearestModel`, `PerceptronModel`, `VariogramModel`, `EstimatedVariogramModel`, and `SystemModel`, verified against pinned NumPy 2.5.5 / SciPy 1.18.1 / SymPy 1.14.0 / mpmath 1.3.0 differential oracles.
+
+### Added
+
+- **Hypothesis tests, ANOVA/MANOVA, repeated measures, contingency tables, and resampling parity (#1686):**
+  - Extended existing hypothesis tests with backward-compatible options and strict unknown-option rejection: `mannWhitneyTest` (`alternative`, `method`), `studentTTest` (`equalVar`, `alternative`, `trim`), `wilcoxon` (`alternative`, `zeroMethod`, `correction`, `method`), `andersonDarlingTest` (`norm`, `expon`, `logistic`, `gumbel`, `gumbel_l`, `gumbel_r`, `extreme1`, `weibull_min`), `anova` (model-based Type I/II/III overload), `binomialTest` (`alternative`), `proportionCI` (`wald`, `exact` Clopper-Pearson, `wilson`), `bootstrapCI` (`percentile`, `basic`, `BCa`, multi-sample, `paired`), `fisherExact` (`alternative` for 2×2 and exact Freeman–Halton for R×C tables), `permutationTest` (`independent`, `samples`, `pairings`, `alternative`), and `leveneTest` (`trimmed` center plus strict non-string rejection).
+  - Added SciPy hypothesis, nonparametric, EDF, contingency, association, and resampling tests: `ttestIndFromStats`, `skewtest`, `kurtosistest`, `contingencyMargins`, `expectedFreq`, `crosstab`, `contingencyAssociation`, `oddsRatio`, `relativeRisk`, `barnardExact`, `boschlooExact`, `poissonMeansTest`, `quantileTest`, `alexandergovern`, `ansari`, `brunnermunzel`, `bwsTest`, `fligner`, `moodScaleTest`, `pageTrendTest`, `ranksums`, `andersonKsamp`, `cramerVonMises`, `cramerVonMises2Samp`, `eppsSingleton2Samp`, `combinePvalues`, `dunnett`, `monteCarloTest`, `goodnessOfFit`, `statisticalPower`, `chatterjeexi`, `multiscaleGraphcorr`, `pointbiserialr`, `somersd`, `spearmanrho`, and `weightedtau`.
+  - Added MATLAB ANOVA/MANOVA, canonical correlation, and repeated-measures models: `dummyvar`, `groupmeans`, `anovan` (Type I/II/III SS), `coeftest`, `margmean`, `varianceComponent` (ANOVA & REML), `manova1`, `manova`, `canoncorr`, `canonvars`, `RepeatedMeasuresModel`, `fitrm`, `mauchly`, `sphericityEpsilon`, and `ranova`.
+  - Added Mathematica hypothesis and diagnostic tests: `brownForsytheTest`, `pairedZTest`, `signedRankTest`, `conoverTest`, `siegelTukeyTest`, `kuiperTest`, `watsonUSquareTest`, `logRankTest`, `varianceEquivalenceTest`, `verifyTestAssumptions`, `blomqvistBetaTest`, `goodmanKruskalGammaTest`, `hoeffdingDTest`, `pearsonCorrelationTest`, `spearmanRankTest`, `mardiaSkewnessTest`, `mardiaKurtosisTest`, `mardiaCombinedTest`, `baringhausHenzeTest`, `pillaiTraceTest`, and `wilksWTest`.
+  - Exported all symbols canonically from `@danielsimonjr/mathts-statistics` and identically (`===`) re-exported from `@danielsimonjr/mathts-functions` with pinned SciPy 1.18.1 / NumPy / SymPy differential fixtures.
+
+### Added
+
+- **Descriptive statistics completion part 3/3 (#1685, STAT-4-p3):** added and exported all 29 parity symbols from `@danielsimonjr/mathts-statistics` and identically (`===`) from `@danielsimonjr/mathts-functions` — SciPy limit-trimmed statistics (`tmean`, `tmin`, `tmax`, `tvar`, `tstd`, `tsem`), proportion slicing (`trim1`, `trimboth`), shared rank tie correction (`tiecorrect`, reused by `kruskalWallis` and `wilcoxon`), comparative standardization (`zmap`), Yeo–Johnson power transform family (`yeojohnson`, `yeojohnson_llf`, `yeojohnson_normmax`, `yeojohnson_normplot`), exact N-D 1-Wasserstein optimal-transport distance (`wasserstein_distance_nd`), truncated distribution transform (`truncate`), Mathcad iterative median smoother (`VSmooth`), and Wolfram descriptive/spatial/multivariate symbols (`TakeLargestBy`, `TakeSmallest`, `TakeSmallestBy`, `TimeObject`, `TrimmedVariance`, `VarianceEstimatorFunction`, `VariogramFunction`, `WatershedComponents`, `Weights`, `WilksW`, `WinsorizedMean`, `WinsorizedVariance`), pinned with a checked-in SciPy 1.18.1 / NumPy 2.5.5 / SymPy 1.14.0 / mpmath 1.3.0 differential oracle.
+
+### Added
+
+- **Descriptive statistics completion part 2/3 (#1684):** added 90 SciPy, Wolfram Language, and Mathcad statistical functions across `@danielsimonjr/mathts-statistics` and `@danielsimonjr/mathts-functions` (`===` shared references, zero leaks into `compat` `create(all)`), covering moments/dispersion (`kstat`, `kstatvar`, `lmoment`, `expectile`, `QnDispersion`, `SnDispersion`, `ContraharmonicMean`, `FactorialMoment`, `PowerSymmetricPolynomial`, `MomentEvaluate`, `QuartileDeviation`, `QuartileSkewness`, `cumfreq`, `relfreq`, `scoreatpercentile`, `sigmaclip`, `obrientransform`), association and plots (`GoodmanKruskalGamma`, `HoeffdingD`, `PillaiTrace`, `kendtau`, `kendtau2`, `kendltau`, `kendltau2`, `contingtbl`, `pareto`, `probplot`, `ppcc_plot`, `ppcc_max`, `qqplot`), distributions/survival/sensitivity/reliability (`differential_entropy`, `directional_stats`, `estimated_cdf`, `statsExp`/`rvExp`, `statsLog`/`rvLog`, `logrank`, `make_distribution`, `mvsdist`, `order_statistic`, `sobol_indices`, `CriticalityFailureImportance`, `CriticalitySuccessImportance`, `FussellVeselyImportance`, `ImprovementImportance`, `RiskAchievementImportance`, `RiskReductionImportance`, `StructuralImportance`), smoothing and spatial statistics (`DesignMatrix`, `ksmooth`, `supsmooth`, `MeanShift`, `predict`, `HistogramPointDensity`, `SmoothPointDensity`, `NearestNeighborG`, `PairCorrelationG`, `SpatialJ`, `SpatialEstimate`, `SpatialEstimatorFunction`), Wolfram utilities, and statistical model descriptors, verified against pinned SciPy/NumPy/SymPy differential oracle fixtures.
+
+- Complete descriptive statistics parity batch 1/3 (`STAT-4-p1`, 90 rows): fix `pchip` boundary end slopes (matching SciPy `PchipInterpolator`), add the unified `Interpolation` front door, close all 34 partial gaps across descriptive reductions and estimators with backward-compatible defaults and strict option validation, and implement all 56 missing NumPy/SciPy/MATLAB/Mathcad/Wolfram descriptive statistics, Box-Cox, binned-statistics, covariance/matrix, generic bounded MLE, spatial/clustering, KDE, time-series, and symbolic utilities across `@danielsimonjr/mathts-statistics` and `@danielsimonjr/mathts-functions`. (Fixes #1683)
+
+### Added
+
+- **Random Generator API & Samplers (#1682 / STAT-3):** added NumPy 2.5.5 bit-exact `SeedSequence`, `BitGenerator`, `PCG64`, `PCG64DXSM`, `MT19937` (with Haramoto `2^128` jump and legacy seeding), `Philox`, `SFC64`, `MRG32k3a`, `Generator` (core `random`, `integers` with `endpoint`/`dtype`, `bytes`, `choice` with `replace`/`p`/`axis`/`size`/`shuffle`, `shuffle`, `permutation`, `permuted`, `spawn`, plus all 35 univariate and multivariate continuous/discrete samplers), and `defaultRng`; MATLAB-compatible `RandStream` (with substreams and `mt19937ar`/`combRecursive`), `rng`, `rand`, `randn`, `randi`, and `randperm`; Wolfram-compatible `randomVariate`, `randomComplex`, `randomGeneratorState`, `randomPermutation`, `randomSeeding`, `randomInstance`, and `randomWord`; and synchronous seeded `sampleWith(rng, n?)` on all distribution objects while preserving the mathjs-pinned `random`/`randomInt`/`pickRandom` stream. Exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions` with pinned NumPy 2.5.5 / SciPy 1.18.1 differential tests.
+
+### Added
+
+- **Image processing A — filtering, enhancement, colour, and histograms (part 1/3, #1671):** added the `functions/src/image/` domain barrel (exported from `@danielsimonjr/mathts-functions`) implementing all 90 parity rows from SciPy 1.18.1 `scipy.ndimage`, MATLAB R2026b Image Processing Toolbox, PTC Mathcad Prime, and Wolfram Language:
+  - **Core N-D utilities & boundary handling (`img-core/`):** shared boundary index extension (`reflect`/`symmetric`, `nearest`/`replicate`, `mirror`, `wrap`/`circular`, `constant`, `grid-*`), `padarray`, arbitrary-size N-D FFT-backed `psf2otf` and `otf2psf`, 2-D upright/rotated `integralImage`, 3-D `integralImage3`, O(1) `integralBoxFilter` / `integralBoxFilter3`, `centerOfMass` (`scipy.ndimage.center_of_mass`), and `convmtx2`.
+  - **Spatial & derivative filters (`img-spatial/`):** `ndConvolve` (`convolveND`), `ndCorrelate` (`correlateND`), `imfilter` (`'corr'`/`'conv'`, `'same'`/`'full'`, RGB support), separable `gaussianFilter1d` / `gaussianFilter` (arbitrary Hermite derivative orders), `imgaussfilt` / `imgaussfilt3`, O(1)-per-element running-sum `uniformFilter` / `imboxfilt` / `imboxfilt3`, `sobel` (SciPy axis & Mathcad magnitude modes), `maxhessiannorm`, and multi-scale Frangi `fibermetric`.
+  - **Rank, local-statistics, edge-preserving & anisotropic filters (`img-rank/`):** O(1) monotone-deque and general-footprint `minimumFilter` / `maximumFilter`, `medianFilter`, `medfilt2`, `medfilt3`, `ordfilt2`, `modefilt`, `rangefilt`, `stdfilt`, `entropyfilt`, `nlfilter`, `roifilt2`, `wiener2`, `imbilatfilt`, O(N) `imguidedfilter`, `imnlmfilt`, `imdiffuseest`, and Perona–Malik `imdiffusefilt`.
+  - **Kernel builders & 2-D FIR filter design (`img-kernels/`):** `fspecial` (all 9 types including exact analytical circular-disk overlap), `fspecial3` (all 7 volumetric types), `gabor` / `imgaborfilt`, `freqz2`, `fsamp2`, `ftrans2` (McClellan transform), `fwind1`, and `fwind2`.
+  - **Deconvolution & restoration (`img-deconv/`):** `edgetaper`, `deconvwnr`, `deconvreg`, accelerated Richardson–Lucy `deconvlucy`, and simultaneous ML-EM `deconvblind`.
+  - **Arithmetic, contrast, histograms, tone mapping, dehazing, noise, burst & binary properties (`img-enhance/`):** saturating `imadd`, `imsubtract`, `immultiply`, `imdivide`, `imabsdiff`, `imcomplement`, `imlincomb`, `imapplymatrix`, `intlut`, `stretchlim`, `imadjust`, `imadjustn`, `decorrstretch`, `imflatfield`, `imsharpen`, `histeq`, CLAHE `adapthisteq`, `imhistmatch`, `imhistmatchn`, `locallapfilt`, `localcontrast`, `localtonemap`, Dark Channel Prior `imreducehaze`, `imlocalbrighten`, `imnoise`, Mathcad `addnoise`, `burstinterpolant`, `bwareafilt`, and `bwpropfilt` (13 region properties).
+  - **Wolfram image utilities (`img-wolfram/`):** `binarize` (Otsu/Kapur/mean/median/range/predicate), `threshold` (hard/soft/firm/hyperbolic/piecewiseGarrote/largest/median), `edgeDetect` (Canny/Sobel/Prewitt/Roberts/Marr–Hildreth), `imageAdjust`, `imageRotate`, `imagePeriodogram`, and `alphaChannel`, with pinned SciPy 1.18.1 / NumPy 2.5.5 differential tests.
+
+### Added
+
+- **2-D and 3-D Finite-Element Method (FEM) and PDE solvers (`@danielsimonjr/mathts-functions`, #1668):**
+  - Added the `functions/src/pde/` domain barrel with MATLAB PDE Toolbox geometry & meshing (`decsg`, `csgdel`, `AnalyticGeometry`, `DiscreteGeometry`, `PDEGeometry`, `fegeometry`, `geometryFromEdges`, `geometryFromMesh`, `importGeometry`, `extrude`, `hull`, `addCell`/`addGeometryCell`, `addFace`, `addVertex`, `addVoid`, `deleteCell`, `cellFaces`, `cellEdges`, `faceEdges`, `facesAttachedToEdges`, `findCell`, `geometryArea`, `geometryIntersect`, `FEMesh`, `initmesh`, `generateMesh`, `jigglemesh`, `findNodes`, `findElements`).
+  - Added FEM model containers, physics descriptors, sparse assembly, solvers, and post-processing (`PDEModel`, `createpde`, `FEModel`, `femodel`, `specifyCoefficients`, `findCoefficients`, `applyBoundaryCondition`, `findBoundaryConditions`, `setInitialConditions`, `findInitialConditions`, `materialProperties`, `edgeBC`, `faceBC`, `vertexBC`, `farFieldBC`, `edgeIC`, `faceIC`, `cellIC`, `vertexIC`, `edgeLoad`, `faceLoad`, `cellLoad`, `vertexLoad`, `setupRadiation`, `surfaceToSurfaceSettings`, `assembleFEMatrices`, `solvepde`, `solveFEModel`, `solvepdeeig`, `adaptmesh`, `reducePDEModel`, `ReducedStructuralModel`, `ReducedThermalModel`, `StationaryResults`, `TimeDependentResults`, `EigenResults`, `createPDEResults`, `PDEInterpolant`, `pdeInterpolant`, `interpolateSolution`, `evaluateSolution`, `evaluateGradient`, `evaluateCGradient`).
+  - Added 1-D symmetry-aware (`m = 0, 1, 2`) and coupled parabolic-elliptic/hyperbolic PDE solvers (`pdepe`, `pdeval`, `numol`, `pdesolve`), keeping existing `solvePDE` and `solveParabolicPDE` unchanged.
+  - Added Wolfram PDE operator and boundary region builders (`BoundaryMeshRegion`, `DirichletCondition`, `NeumannValue`, `PeriodicBoundaryCondition`, `Inactive`, `DiffusionPDETerm`, `ConvectionPDETerm`, `ConservativeConvectionPDETerm`, `DerivativePDETerm`, `HeatTransferPDEComponent`, `HelmholtzPDEComponent`, `AcousticPDEComponent`, `ElectrostaticPDEComponent`, `ElectricCurrentPDEComponent`, `FluidFlowPDEComponent`). Non-colliding top-level names are used where `@danielsimonjr/mathts-functions` already exports a symbol (`solveFEModel`, `evaluateSolution`, `reducePDEModel`, `geometryArea`, `geometryIntersect`), and `ImplicitRegion`/`MeshRegion` remain in `@danielsimonjr/mathts-geometry` with duck-typed interoperability.
+
+### Added
+
+- **Combinatorics and discrete math parity part 1 (`#1663` / `FN-COMB-1-p1`):** added 90 parity rows (+ `isZeroExact` alias) to `@danielsimonjr/mathts-functions`:
+  - List predicates, order-preserving deduplication, ordering, exact zero testing, and MATLAB Cartesian combination table (`deleteDuplicates`, `deleteAdjacentDuplicates`, `ordering`, `possibleZeroQ` / `isZeroExact`, `allTrue`, `anyTrue`, `noneTrue`, `allMatch`, `anyMatch`, `containsAll`, `containsAny`, `containsExactly`, `containsNone`, `containsOnly`, `disjointQ`, `intersectingQ`, `duplicateFreeQ`, `freeQ`, `combinationTable`).
+  - Permutations and discrete distances (`cycles`, `permutationCycles`, `inversePermutation`, `permute`, `signature`, `findPermutation`, `hammingDistance`, `matchingDissimilarity`).
+  - Boolean algebra, Quine-McCluskey minimization (capped at 20 variables), logical connectives, and `piecewiseExpand` (`nand`, `nor`, `implies`, `equivalent`, `conjunction`, `disjunction`, `booleanConvert`, `booleanFunction`, `booleanMinimize`, `booleanTable`, `booleanMinterms`, `booleanMaxterms`, `booleanVariables`, `booleanCountingFunction`, `booleanConsecutiveFunction`, `satisfiableQ`, `tautologyQ`, `piecewiseExpand`).
+  - Counting structures and exact `bigint` finite group counts (`bellY`, `cycleIndexPolynomial`, `deBruijnSequence`, `groupings`, `karyTree`, `finiteAbelianGroupCount` [OEIS A000688], `finiteGroupCount` [OEIS A000001]).
+  - Deterministic Schreier-Sims BSGS permutation groups (`cyclicGroup`, `dihedralGroup`, `alternatingGroup`, `abelianGroup`, `groupGenerators`, `groupOrder`, `groupElements`, `groupElementQ`, `groupElementPosition`, `groupElementFromWord`, `groupElementToWord`, `groupOrbits`, `groupActionBase`, `groupStabilizer`, `groupSetwiseStabilizer`, `groupStabilizerChain`, `groupCentralizer`, `groupMultiplicationTable`) and all 14 sporadic simple groups (`babyMonsterGroupB`, `conwayGroupCo1`–`Co3`, `fischerGroupFi22`/`Fi23`/`Fi24Prime`, `haradaNortonGroupHN`, `heldGroupHe`, `higmanSimsGroupHS`, `jankoGroupJ1`–`J4`).
+  - Discrete algorithms (`clusteringTree` matching SciPy linkage, exact Held-Karp / 2-opt `findShortestTour`, 1-D/2-D `substitutionSystem`, `axiomaticTheory`, bidirectional `findEquationalProof`, and Web Crypto `generateSymmetricKey`). Existing mathjs-compatible exports (`combinations`, `combinationsWithRep`, `permutations`, `bellNumbers`, `stirlingS2`, `catalan`, `composition`, `setDistinct`, `setDisjoint`, `isZero`, `and`, `or`, `not`, `xor`) are unchanged.
+
+### Added
+
+- **Computational geometry & regions parity part 4/4 (#1658):** Implemented all 26 Mathematica parity functions in `@danielsimonjr/mathts-geometry` and re-exported identically from `@danielsimonjr/mathts-functions`: surface and solid primitives (`sphere`, `sphericalShell`, `tetrahedron`, `torus`, `tube`), triangle construction and centers (`sssTriangle`, `triangleCenter`), exact winding numbers and sweep-line winding-rule polygons (`windingCount`, `windingPolygon`), region predicates (`solidRegionQ`, `spatialObservationRegionQ`), mesh smoothing, triangulation, subdivision (`Chaikin`/`Loop`/`CatmullClark`), vertex truncation, and Platonic/Archimedean uniform polyhedra (`smoothMesh`, `triangulateMesh`, `subdivisionRegion`, `truncatedPolyhedron`, `uniformPolyhedron`), distance and boolean dissimilarity measures (`squaredEuclideanDistance`, `sokalSneathDissimilarity`, `yuleDissimilarity`), homogeneous transforms (`transformationFunction`, `transformationMatrix`), spatial point selection and boundary edge correction (`spatialPointSelect`, `spatialBoundaryCorrection`), unconstrained scene parameter descriptors (`unconstrainedParameters`), and offline WGS-84 geodesic/circuity travel estimators (`travelDistance`, `travelTime`).
+
+### Added
+
+- **Computational geometry & regions parity (#1656):** Implemented all 90 Mathematica parity functions in `@danielsimonjr/mathts-geometry` and re-exported identically from `@danielsimonjr/mathts-functions`: region primitives (`emptyRegion`, `fullRegion`, `affineSpace`, `affineHalfSpace`, `halfPlane`, `hyperplane`, `infinitePlane`, `annulus`, `diskSegment`, `cuboid`, `cylinder`, `cone`, `ellipsoid`, `filledTorus`, `conicHullRegion`), CSG regions & predicates (`csgRegion`, `csgRegionQ`, `csgRegionTree`, `boundedRegionQ`, `constantRegionQ`, `convexRegionQ`, `boundaryMeshRegionQ`, `canonicalizeRegion`, `inverseTransformedRegion`), triangles, circles, spheres, polygons, and 12-order Euler angles (`aasTriangle`, `asaTriangle`, `circleThrough`, `circumscribedBall`, `circumsphere`, `inscribedBall`, `insphere`, `collinearPoints`, `coplanarPoints`, `crossingCount`, `crossingPolygon`, `innerPolygon`, `canonicalizePolygon`, `eulerAngles`), meshes & polyhedra (`adjacentMeshCells`, `arrayMesh`, `boundaryMesh`, `boundaryDiscretizeRegion`, `discretizeRegion`, `concaveHullMesh`, `connectedMeshComponents`, `dimensionalMeshComponents`, `eulerCharacteristic`, `findMeshDefects`, `gradientFittedMesh`, `convexPolyhedronQ`, `canonicalizePolyhedron`, `dualPolyhedron`, `augmentedPolyhedron`, `beveledPolyhedron`, `innerPolyhedron`), fractals & curve ordering (`cantorMesh`, `hilbertCurve`, `kochCurve`, `findCurvePath`), distances, CTW, EDT, and geodesic morphology (`binaryDistance`, `damerauLevenshteinDistance`, `diceDissimilarity`, `jaccardDissimilarity`, `featureDistance`, `canonicalWarpingDistance`, `distanceTransform`, `geodesicDilation`, `geodesicErosion`, `geodesicOpening`, `geodesicClosing`, `geometricMeanFilter`), WGS-84/spherical geodesy & spherical astronomy (`geoPosition`, `latitude`, `longitude`, `latitudeLongitude`, `geoBounds`, `geoBoundingBox`, `geoDirection`, `geoDisplacement`, `geoDestination`, `astroPosition`, `astroAngularSeparation`), and projective/geometric scene transforms (`linearFractionalTransform`, `inverseFunction`, `annotation`, `geometricAssertion`, `geometricTest`, `geometricStep`, `geometricSolveValues`, `geometricTransformation`).
+
+### Added
+
+- **Symbolic regression estimator, checkpointed resume, variable gradients, loggers, and exports (#1653):**
+  - Added exact state serialization (`getState()`, `serialize()`, `restore()`, and `createSeededRngFromState()`) to `SeededRng` in `@danielsimonjr/mathts-core` without altering the Mulberry32 output sequence.
+  - Added analytical input-variable differentiation (`compileScalarVariableGradient` and `evalDiffTreeArray`) sharing the forward-mode register tape with `compileScalarGradient`.
+  - Added serializable `SearchCheckpoint` snapshots (`ScalarSearchResult.checkpoint`), `SearchProgress.generation`/`temperature`, and `ScalarSearchOptions.resumeFrom` so interrupted multi-island searches resume bit-for-bit identically to uninterrupted runs.
+  - Added `SymbolicRegressor` and `MultitargetSymbolicRegressor` (`fit`, `predict`, `predictGradient`, `score` $R^2$, `getBest`, `equations`, `equations_`, `warmStart`, `selectionMask_`, `expressionSpec_`, `nout_`, `runId_`, `outputDirectory_`, `printPrecision`, `equationFileContents_`, `stateStream_`, `trace_`, `toJSON`/`fromJSON`/`fromFile`, optional browser-safe `RegressorStorageAdapter`), validating every loaded `ScalarNode` through `createScalarBuilder().from(...)` with zero `eval`/`new Function`.
+  - Added browser-safe monitoring and tracing (`AbstractLoggerSpec`, `StructuredLoggerSpec`, `TensorBoardLoggerSpec`, `TracingRecord`), operator extensions (`extendOperators`, `extractExtraMappings`, `DEFAULT_BINARY_OPERATORS`, `DEFAULT_UNARY_OPERATORS`), and graph-mutation descriptors (`BreakConnectionMutation`, `FormConnectionMutation`, `createBreakConnectionMutation`, `createFormConnectionMutation`).
+  - Added pure code/graph/table exporters (`scalarToEquationString`, `bindScalarParameters`, `toJsSource`, `toSympySource`, `toJaxSource`, `sympy2jax`, `toTorchSource`, `sympy2torch`, `toTensorFlowGraph`, `toOnnxGraph`, `frontToCsv`, `parseEquationCsv`) and extended `frontToJson` with optional `FrontJsonOptions` (`includeNodes`, `fittedParameters`, `variables`, `parameterNames`, `includeEquation`, `precision`) while preserving the default schema.
+
+### Added
+
+- **Symbolic regression losses, objectives, and linear Pareto scoring (#1648):** added the full LossFunctions.jl / PySR 2.7.3 suite of 11 distance losses (`l2`, `l1`, `huber`, `lp`, `epsilon-ins`, `l1-epsilon-ins`, `l2-epsilon-ins`, `log-cosh`, `logit-dist`, `periodic`, `quantile`) and 12 binary-classification margin losses (`hinge`, `l1-hinge`, `l2-hinge`, `smoothed-l1-hinge`, `modified-huber`, `perceptron`, `exp`, `sigmoid`, `dwd-margin`, `l2-margin`, `logit-margin`, `zero-one`) with analytical derivatives, parameterized specs, exported descriptor constructors, upfront `{-1, +1}` target validation, and derivative-free Nelder-Mead routing for `ZeroOneLoss`; added custom elementwise `loss`, full-objective `lossFunction`, expression-level `lossFunctionExpression`, `lossReduction: 'sum' | 'mean'`, soft `dimensions.penalty`, and `lossScale: 'log' | 'linear'` on `searchScalars` / `runScalarSearch`.
+
+### Changed
+
+- **`scoreFront` linear scale (#1648):** `scoreFront(front, { lossScale: 'linear' })` now computes PySR's `-dLoss / dComplexity` (`0` for the first row, `(prev.loss - row.loss) / (row.complexity - prev.complexity)` thereafter, supporting zero and negative losses) instead of returning `null`.
+- **`HuberLoss(delta)` standardization (#1600 / #1648):** `huberLoss(delta)` and `{ name: 'huber', delta }` follow LossFunctions.jl (`0.5 * r^2` for `|r| <= delta`, `delta * (|r| - 0.5 * delta)` outside, default `delta = 1`).
+
+### Added
+
+- **Unified scalar operator registry and smooth / safe `*_abs` symbolic regression operators (#1645):**
+  - Replaced the six duplicated scalar-operator tables across `expression/src/scalar-tree/` and `functions/src/scalar/` with one canonical registry (`expression/src/scalar-tree/scalar-operators.ts`, exported from `@danielsimonjr/mathts-expression` with lookup helpers re-exported from `@danielsimonjr/mathts-functions`) holding each operator's `name`, `arity`, `evaluate`, exact `gradient`, `tex`, SI `dimension` rule, AST `bridge` target, and default `complexity`.
+  - Added exact forward-mode derivative rules for `cube`, `erf`, `erfc`, and `gamma` (`gamma(x) * digamma(x)`) to `DUAL_UNARY_RULES` in `@danielsimonjr/mathts-core`.
+  - Added 20 unary scalar operators (`inv`, `square`, `cube`, `cbrt`, `neg`, `asin`, `acos`, `asinh`, `acosh`, `atanh`, `erf`, `erfc`, `gamma`, `log1p`, `sqrt_abs`, `log_abs`, `log2_abs`, `log10_abs`, `log1p_abs`, `acosh_abs`) and the binary operator `pow_abs(x, y) = |x|^y` across builder, enumerator, canonicalizer, evaluator, batch/gradient tape compilers, SI dimension inference/solver, mutation, bridge, and LaTeX export (`scalarToTex`), verified against a pinned SymPy 1.14.0 / SciPy 1.18.1 oracle while preserving the legacy `SCALAR_FUNCTIONS` order and seed-7 search pin bit-for-bit.
+
+### Added
+
+- **Interpolation and splines parity part 1 (`#1641` / `FN-NUM-6-p1`):** added NumPy, SciPy, MATLAB, and Mathcad interpolation and spline primitives to `@danielsimonjr/mathts-functions`:
+  - **Piecewise polynomials & Bernstein forms:** `PPoly`, `mkpp`, `ppmak`, `unmkpp`, `ppval`, `BernsteinBasis`, `BPoly`
+  - **1-D cubic, shape-preserving, and gridded interpolators:** `CubicSpline`, `spline`, `csapi`, `csape`, `lspline`, `pspline`, `PchipInterpolator`, `Akima1DInterpolator`, `makima`, `interp`, `linterp`, `interp1`, `interp1d`, `interpft`
+  - **Knot utilities & B-spline fitting:** `sorted`, `brk2knt`, `knt2brk`, `knt2mlt`, `augknt`, `aveknt`, `aptknt`, `chbpnt`, `optknt`, `newknt`, `BSpline`, `make_interp_spline`, `splrep`, `splev`, `UnivariateSpline`, `spmak`, `spapi`, `spap2`, `spaps`, `spcrv`, `Binterp`
+  - **MATLAB spline forms & `fn*` toolkit:** `csaps`, `cscvn`, `rpmak`, `rsmak`, `rscvn`, `stmak`, `tpaps`, `fnval`, `fn2fm`, `fnbrk`, `fnchg`, `fncmb`, `fnder`, `fndir`, `fnint`, `fnjmp`, `fnmin`, `fnrfn`, `fntlr`, `fnxtr`, `fnzeros`
+  - **2-D / N-D gridded, bivariate, and scattered interpolation:** `RegularGridInterpolator`, `griddedInterpolant`, `interp2`, `interp3`, `BivariateSpline`, `RectBivariateSpline`, `bisplrep`, `bisplev`, `Bicubic2D`, `LinearNDInterpolator`, `CloughTocher2DInterpolator`, `scatteredInterpolant`, `griddatan`
+  - **Rational, barycentric, surfaces, and smoothing:** `BarycentricInterpolator`, `barycentric_interpolate`, `AAA`, `padecoef`, `BezierSurface`, `BSplineSurface`, `franke`, `smooth`, `datastats`, `EstimatedBackground`
+  - **Backward-compatible upgrades on existing exports:** added optional `bcType` to `cubicSpline` and `cspline`, extended `interpolate` methods/options, added optional `method` to `griddata` (default `'idw'`), optional `options` (`degree`, `smoothing`, `epsilon`) to `rbfInterpolate`, and optional `options`/method to `interpn` (default multilinear with `boundsError: true`).
+
+### Fixed
+
+- **Unified PCHIP endpoint slopes (`#1641`):** consolidated the Fritsch-Carlson 3-point one-sided endpoint derivative helper across `pchip`, `pchipInterp`, and `PchipInterpolator`, and pinned the SciPy reference value for `pchip([0, 1, 2, 4, 7], [0, 2, 3, 3.5, 9], 0.5)`.
+
+### Added
+
+- **Units through scalar numeric calculus, root-finding, optimization, and PDE solvers (`#1638` / `UNITS-1`):** extended the shared strip/re-attach Unit adapters (`@danielsimonjr/mathts-matrix/internal`) and wired Unit support across `cumtrapz`, `trapz`, `simpson`/`simpsons`, `tanhSinh`, definite `integrate` (expression string and callback forms), `derivativeAt`/`valueAndDerivativeAt`, `newton`, `secant`, `halley`, `fsolve`/`root`, `minimizeScalar` (both options-bracket and positional forms), `minimize`/`maximize`, `minimizeConstrained`, `solvePDE`, and `solveParabolicPDE` — converting compatible inputs across unit prefixes, returning quantities with the derived physical units (or plain numbers when dimensions cancel), and throwing `DimensionError`/`TypeError`/`RangeError` on dimension mismatches, mixed Unit/number inputs, or valueless/non-finite Units while leaving plain-number paths unchanged.
+
+### Added
+
+- **Optimization front end, least squares, and root-finding parity (#1636):**
+  - Added unified `minimizeResult` and extended `minimize`/`maximize` across 13 SciPy methods (`Nelder-Mead`, `Powell`, `CG`, `BFGS`, `Newton-CG`, `L-BFGS-B`, `TNC`, `COBYLA`, `SLSQP`, `trust-ncg`, `dogleg`, `trust-exact`, `trust-constr`), plus standalone `fminPowell`, `fminCg`, `fminNcg`, `fminLbfgsB`, `fminTnc`, `fminSlsqp`, `fminCobyla`, `fminunc`, `fmincon`, `fminsearch`, `fseminf`, standardized `OptimizeResult`, `HessianUpdateStrategy`/`BFGS`/`SR1`/`LbfgsInvHessProduct`, `bracket`, `lineSearch`, `checkGrad`, `checkGradients`, and `rosen`/`rosenDer`/`rosenHess`/`rosenHessProd`. Extended `minimizeConstrained` with `'sqp'` and `'interior-point'` methods, analytic derivatives, and Lagrange multipliers.
+  - Added `leastSquaresNonlinear` (`trf`, `dogbox`, `lm`, bounds, robust losses `linear`/`soft_l1`/`huber`/`cauchy`/`arctan`), `curveFit` (`popt`, `pcov`, 1-D/2-D `sigma`, `absoluteSigma`, `bounds`), `lsqnonlin`, `lsqcurvefit`, `lsqLinear` (`trf`/`bvls`, dense & `SparseMatrix`), `lsqlin` (general linear equality/inequality/box constraints), `mldivide`, `minerr`, and `find`. Extended `curvefit` with an optional 5th options object (`sigma`, `absoluteSigma`, `bounds`, `method`, `loss`, `fullOutput`) and `levenbergMarquardt` with `bounds`, `loss`, `fScale`, and `jac`.
+  - Added `RootResults`, `rootScalar`, `bisect`, `brenth`, `toms748`, `fzero`, `golden`, `fminbnd`, vectorized elementwise solvers (`bracketMinimum`, `bracketRoot`, `findMinimum`, `findRootElementwise`), `laguerreRoots`/`LaGuerre`, `InverseJacobian`, `BroydenFirst`, `KrylovJacobian`, `broyden1`, `broyden2`, `anderson`, `diagbroyden`, `linearmixing`, `excitingmixing`, `newtonKrylov`, `rootResult`, and extended `minimizeScalar` (`method: 'golden' | 'brent'`) and `fsolve`/`root` (`method`, `jac`, `fullOutput`).
+  - Added `isotonicRegression`, `relax`, `multigrid`, `bayesianMinimization`/`BayesianMinimization`, `bayesianMaximization`/`BayesianMaximization`, `BayesianMinimizationObject`, `BayesianMaximizationObject`, `guidedFilter`/`GuidedFilter`, and `spherePoints`/`SpherePoints`.
+
+### Changed
+
+- **Strict option validation on optimization and root-finding routines (#1636):** passing unrecognized option keys to `minimize`, `maximize`, `nelderMead`, `gradientDescent`, `bfgs`, `levenbergMarquardt`, `minimizeConstrained`, `minimizeScalar`, `fsolve`, `root`, or `curvefit` now throws a `TypeError` naming the unknown key instead of silently ignoring it.
+
+### Added
+
+- **ODE solvers, system simulation, Wronskian, and solid-mechanics parity (#1635, FN-NUM-2-p2):** implemented and exported all 13 rows from `@danielsimonjr/mathts-functions`:
+  - **Stiff & BVP ODE Solvers:** added Bader–Deuflhard semi-implicit midpoint extrapolation `Stiffb` (`solveODE(..., { method: 'Stiffb' })` and standalone Mathcad wrapper), `Stiffr` (`solveODE(..., { method: 'Stiffr' })` Rosenbrock alias and Mathcad wrapper), Mathcad load/score BVP shooting solver `sbval`, and `matrixExpm`-backed linear state-space solver `statespace` (exact Van Loan ZOH/FOH and 6th-order Gauss–Legendre exponential quadrature).
+  - **Mathematica `solveODE` Options & Simulation:** added `StepMonitor` (accepted-step callback across all `solveODE` methods + `StepMonitor` descriptor/collector), `WorkingPrecision` (precision-scoped `BigNumber` integration in `solveODE` + `WorkingPrecision` descriptor), and `SystemModelSimulate` (continuous/discrete state-space, transfer-function, and nonlinear ODE simulation).
+  - **Symbolic/Numeric Wronskian & Solid Mechanics:** added `Wronskian` (exact symbolic differentiation + determinant with trig/hyperbolic simplification, plus numeric callable mode) and continuum solid-mechanics operators `SolidDisplacementCondition`, `SolidFixedCondition`, `SolidMechanicsStrain`, `SolidMechanicsStress`, and `VonMisesStress`, verified against pinned NumPy 2.5.5 / SciPy 1.18.1 / SymPy 1.14.0 / mpmath 1.3.0 differential oracles.
+
+### Added
+
+- **ODE, BVP, DDE, DAE, multistep, sensitivity, and dynamical-systems parity (#1634):**
+  - Extended `solveODE` and added `solveIvp` (SciPy `solve_ivp` parity) with `tEval`, continuous dense output (`denseOutput: true`, `IvpSolution`, `deval`), `vectorized` RHS, graph-colored sparse Jacobians (`odeJacobian`), constant and state-dependent mass matrices (`odeMassMatrix`), `evaluationMonitor`, `odextend`, `DOP853` (`dop853`), `LSODA` (`lsoda`), variable-order Adams-Bashforth-Moulton (`ode113`, `Adams`), automatic Adams/BDF switching (`AdamsBDF`), `ode23t`/`ode23tb`, `ode78`/`ode89`, `Bulstoer`, `rkfixed`, callable `odesolve`, and `Unit`-valued `tspan`/`y0` across all stiff methods (`BDF`, `Radau`, `LSODA`, `Rosenbrock`, `RODAS`).
+  - Added SciPy/MATLAB ODE objects and wrappers: `odeint` (`tfirst`, `fullOutput`, `Dfun`, `args`), `ode`, `ODEResults`, `OdeSolver`, `complexOde`, and `odeEvent`.
+  - Added Lobatto IIIa collocation BVP solvers with unknown parameters and adaptive mesh refinement (`bvp4c`, `bvp5c`), `bvpinit`, `bvpxtend`, and Mathcad `bvalfit`.
+  - Added state-dependent, distributed, and neutral DDE solvers (`ddesd`, `ddensd`, `odeDelay`), fully implicit DAE solvers (`decic`, `ode15i`), and forward parameter sensitivity analysis (`odeSensitivity`).
+  - Added discrete dynamical-systems and complex quadratic iteration helpers (`dFixedPoints`, `dStabilityConditions`, `fixedPointList`, `juliaSetIterationCount`, `juliaSetBoettcher`, `juliaSetPoints`, `mandelbrotSetMemberQ`, `mandelbrotSetIterationCount`, `mandelbrotSetDistance`, `mandelbrotSetBoettcher`).
+
+### Changed
+
+- **`solveODE` option validation (#1634):** unknown keys in `ODEOptions` now throw a `TypeError` naming the unrecognized key instead of being silently ignored.
+
+- feat(functions): add 64 everyday missing special functions (`binom`, ND/axis `softmax` & `log_softmax`, `RSolve`, `betaln`, `betaincc`, `betaincinv`, `InverseBetaRegularized`, `gammaincinv`, `InverseGammaRegularized`, `log_ndtr`, `logit`, `expit`, `xlogy`, `xlog1py`, `spence`, `ssinint`, `eulergamma`, `catalanConstant`, `wofz`, `wrightOmega`, `DAi`/`DBi`, `chebyshevU`, `BesselYZero`, `ArithmeticGeometricMean`, `ellipticCK`/`CE`/`CPi`, `ellipticNome`/`InverseEllipticNomeQ`, `EllipticTheta`, `jacobiAM` + 9 Jacobi ratios + `jacobiZeta`, `WeierstrassP`/`InverseWeierstrassP`, `HypergeometricU`/`whittakerM`/`whittakerW`, `meijerG`/`FoxH`, `PrimeZetaP`/`StieltjesGamma`/`ZetaZero`, `Root`/`DifferenceRoot`/`DifferentialRoot`, `heaviside`/`kroneckerDelta`/`leviCivita`, `ReIm`/`signIm`) (Fixes #1628)
+
+### Added
+
+- **Symbolic core, polynomial algebra, orthogonal/Bernstein polynomials, and symbolic linear algebra parity (#1624):**
+  - **Polynomial algebra & symbolic extraction:** Added `extractSymbolicPolynomial`, `Coefficient`, `CoefficientList`, `coeffs`, `Exponent`, `Collect`, `CoefficientArrays`, `Resultant`, `Discriminant`, `PolynomialGCD`, `Decompose`, `Factor` (with `{ modulus, gaussianIntegers, extension }`, also forwarded by `casFactor`), `FactorList`, `FactorSquareFree`, `GroebnerBasis` (and `groebnerBasis` options `{ monomialOrder: 'lex' | 'grlex' | 'grevlex', modulus }`), `Eliminate` (and `eliminate` accepting bare `'expr'` as `== 0`), and exact `Convergents`.
+  - **Equation solving & instance finding:** Added `Solve`, `SolveValues`, `NSolveValues` (high-degree complex roots and multivariate systems), `FindInstance` (`Reals`, `Integers`, `Complexes`, `Booleans`, `PositiveReals`), and parametric linear/quadratic support in `solve`.
+  - **MATLAB & Mathcad symbolic core:** Added `SymExpr`, `SymFunction`, `sym`, `syms`, `vpa`, `floatDigits`, `argnames`, `formula`, `has`, `findSymType`, `hasSymType`, `isSymType`, `mapSymType`, `fold`, plus `assume` extensions (`RealRange` bounds, 1-arg inequalities, `getAssumptionBounds`, `hasAssumption`) wired into `casSimplify`.
+  - **Symbolic linear algebra & defective Jordan forms:** Added `SymbolicMatrix`, `symMatrix`, `symDet`, `symInv`, `symEig`, `symLu`, `symChol`, `symColspace`, `symCond`, `symCtranspose`, `symDiag`, `symExpm`, `symLogm`, `symFunm`, `symRank`, `symJordan`, and unified numeric/symbolic MATLAB functions `adjoint`, `chol`, `colspace`, `eig`, `jordan`, `logm`, `lu`. Fixed defective Jordan block eigenvalue clustering in `jordanForm` so non-triangular higher-order Jordan chains satisfy `A * P == P * J` to machine precision.
+  - **Orthogonal & Bernstein polynomials:** Added `chebyshevU`, `bernstein`, `bernsteinMatrix`; added 3-argument generalized `laguerreL(n, alpha, x)` and associated `legendreP(n, m, x)`; added plain `number[]` and exact symbolic `string` support across `chebyshevT`, `chebyshevU`, `hermiteH`, `laguerreL`, `legendreP`, `gegenbauerC`, and `jacobiP`.
+  - **Domains, Boolean algebra, CAD & MATLAB operators:** Added `Integers`, `GaussianIntegers`, `Algebraics`, `inDomain`, `symIn`, `LogicalExpand`, `CylindricalDecomposition` (1D & 2D real CAD), `Exists`, `ForAll`, `isAlways`, symbolic `and`, and MATLAB operators `all`, `any`, `eq`, `ne`, `lt`, `le`, `gt`, `ge`, `isequaln`, `isfinite`, `isinf`, `isnan`, `logical`, `cat`, `horzcat`, `colon`, `ldivide`, `mldivide`, `mrdivide`, `mpower`, `mtimes`, `symMax`, `symMin`.
+
+### Added
+
+- **Wolfram Language list and functional primitives (`#1613` / `FN-ARR-7`):** added all 76 Mathematica / Wolfram Language list-processing and functional primitives to `@danielsimonjr/mathts-functions` (`functions/src/typed/wolfram-lists/`): inclusive ranges and coordinate grids (`wolframRange`, `subdivide`, `powerRange`, `coordinateBoundsArray`, `coordinateBoundingBoxArray`), functional iteration and threading (`fold`, `foldList`, `nest`, `nestList`, `composeList`, `scan`, `mapApply`, `mapIndexed`, `mapAt`, `mapThread`, `thread`, `elementwise`, `blockMap`, `subsetMap`), indexing and structural editing (`first`, `last`, `append`, `appendTo`, `prepend`, `prependTo`, `insert`, `deleteAt`, `extract`, `replacePart`, `flattenAt`, `catenate`, `riffle`), partitioning and slicing (`partition`, `takeDrop`, `takeList`, `takeWhile`, `lengthWhile`, `split`, `splitBy`, `subsequences`), grouping and sequence patterns (`gather`, `gatherBy`, `groupBy`, `deleteDuplicatesBy`, `deleteElements`, `sequenceReplace`, `sequenceSplit`), matching and positions (`countMatches`, `cases`, `deleteCases`, `firstCase`, `position`, `firstPosition`, `positionIndex`, `positionLargest`, `positionSmallest`, `selectFirst`), sorting and browser-safe text/list utilities (`reverseSort`, `reverseSortBy`, `numericalSort`, `alphabeticSort`, `lexicographicSort`, `characters`, `characterRange`, `findList`, `readList`), and structural primitives (`list`, `nothing`, `splice`, `upTo`, `threaded`, `head`, `length`, `reap`, `sow`, `numericArray` plus type guards), all guarded by `assertAllocSize` and leaving existing mathjs-compatible exports (`count`, `range`, `map`, `filter`, `forEach`, `flatten`, `concat`, `reshape`, `subset`, `sort`, `partitionSelect`) unchanged.
+
+### Added
+
+- **Array stacking, splitting, reshaping, and flipping (`#1611` / `FN-ARR-5`):** added NumPy 2.5.5 and MATLAB R2026b array manipulation utilities to `@danielsimonjr/mathts-functions`: joining & stacking (`concatenate`, `cat`, `hstack`, `vstack`, `dstack`, `horzcat`, `vertcat`, `columnStack`, `stack`), splitting & unstacking (`arraySplit`, `split`, `hsplit`, `vsplit`, `dsplit`, `unstack`), reshaping & axis manipulation (`expandDims`, `squeezeAxis`, `atleast1d`, `atleast2d`, `atleast3d`, `ravel`, `permute`, `permuteDims`, `ipermute`, `matrixTranspose`, `swapaxes`, `moveaxis`, `rollaxis`, `shiftdim`), broadcasting & elementwise helpers (`broadcastShapes`, `broadcastTo`, `broadcastArrays`, `bsxfun`, `copyto`), flipping/rolling/tiling (`flip`, `fliplr`, `flipud`, `rot90`, `roll`, `circshift`, `repeat`, `tile`), full-mode padding/trimming/resizing (`pad`, `paddata`, `trimdata`, `resizeArray`, `trimZeros`), and editing/inspection (`append`, `insert`, `deleteElements`, `head`, `tail`, `isuniform`), leaving MathJS-compatible `concat`, `squeeze`, `resize`, `reshape`, `flatten`, and `transpose` untouched.
+
+### Added
+
+- **Sorting, searching, partitioning, and set operations (`#1610` / `FN-ARR-4`):** added 28 NumPy 2.5.5, MATLAB R2026b, and PTC Mathcad Prime 12 parity functions to `@danielsimonjr/mathts-functions`: sorting/searching/partitioning (`sortArray`, `argsort`, `searchsorted`, `lexsort`, `partition`, `argpartition`), unique extraction (`unique`, `uniqueAll`, `uniqueCounts`, `uniqueInverse`, `uniqueValues`, `uniquetol`), membership and set operations (`isin`, `ismember`, `ismembertol`, `intersect1d`, `intersectSet`, `union1d`, `union`, `setdiff`, `setxor`), row/sortedness helpers (`issorted`, `issortedrows`, `sortrows`), and Mathcad vector/matrix utilities (`csort`, `rsort`, `order`, `reverse`). Existing mathjs-compatible exports (`sort`, geometry `intersect`, `partitionSelect`, and `set*` multiset functions) remain completely unchanged.
+
+### Added
+
+- **Elementwise selection, predicates, comparisons, rounding options, left division, and string helpers (`#1608` / `FN-ARR-2`):** added NumPy 2.5.5, MATLAB R2026b, PTC Mathcad Prime 12.0.1, and Wolfram Language parity operations to `@danielsimonjr/mathts-functions`: boolean reductions and selection (`all`, `any`, `nonzero`, `where`, `select`, `choose`, `find`, `findSubscripts`), N-D clipping/extrema/rounding/non-finite handling (`clip`, `maximum`, `minimum`, `fmax`, `fmin`, `roundOptions`, `roundSignificant`, `nanToNum`), MATLAB left division (`dotLeftDivide`, `leftDivide`), tolerance/exact/chained comparisons and scalar short-circuit OR (`isclose`, `allclose`, `isapprox`, `arrayEqual`, `arrayEquiv`, `isequaln`, `greater`, `greaterEqual`, `less`, `lessEqual`, `shortCircuitOr`), MATLAB/NumPy shape, infinity, complex/real, uniqueness, and endian predicates (`length`, `ndims`, `isempty`, `isscalar`, `isvector`, `isrow`, `iscolumn`, `ismatrix` / `isMatlabMatrix`, `isinf`, `isposinf`, `isneginf`, `iscomplex`, `iscomplexobj`, `isreal`, `isrealobj`, `allunique`, `numunique`, `swapbytes`), and Mathcad string/variable utilities (`strConcat`, `num2str`, `str2num`, `strlen`, `substr`, `search` / `strSearch`, `str2vec`, `vec2str`, `getVariables`, `hasVariables`), leaving mathjs-compatible `round`, `clamp`, `deepEqual`, `isMatrix`, `isComplex`, `concat`, `variables`, and `scalarSymbols` untouched.
+
+- **Signal / WebGPU (Wave 5, #1803):** Added opt-in async WebGPU-accelerated `fft2dAsync` (single-upload 2D Stockham + GPU transpose at `rows * cols >= 262_144`, power-of-two dimensions) and `convolveAsync` / `correlateAsync` (standalone FFT convolution shader at padded length `>= 1_048_576`) with transparent exact f64 CPU fallback and unchanged synchronous `fft2d`/`convolve`/`correlate`. Closed Wave 5.3 (Welch/Bartlett GPU) as not-worth-it because the default 256-sample frame length is 1,024× below the 262,144-element GPU FFT threshold.
+- **Docs (Wave 6, #1803):** Refreshed `docs/reference/functions.md` Accel cells and descriptions to reflect all shipped Waves 0–5 WASM, ComputePool, and WebGPU paths (`matmul`, `chebyshevT`, `legendreP`, `ols`, `ridge`, `kmeans`, `dbscan`, `knnClassify`, `knnRegress`, `pageRank`, `eigenvectorCentrality`, `interpn`, `parallelKendallTau`, `parallelTheilSen`, `parallelGlobalMinimize`, `fft2dAsync`, `convolveAsync`, `correlateAsync`).
+
+- Add `parallelGlobalMinimize` (opt-in `{ workerCount }`, optional `seed`) backed by `ComputePool.multiStartMinimizeFanOut` and `multiStartNelderMeadChunk`, reusing `validateClosureSource` and falling back to serial Nelder-Mead when `workerCount <= 1`, deterministic mode is enabled, or the pool is not ready (`#1803` Wave 4.3).
+
+- **Parallel optimization (Wave 4.2, #1803):** Added worker-pool accelerated `parallelKendallTau` and `parallelTheilSen` async siblings (backed by balanced upper-triangular pair-band `ComputePool.kendallTauPairs` and `ComputePool.theilSenSlopes`, thresholds `kendallTau: 2000` and `theilSen: 1000`, keeping synchronous `kendallTau` and `theilSen` untouched).
+
+- perf(matrix): add right-looking blocked WASM-GEMM paths for `lu`, `cholesky`, and `qr` at leading dimension >= 256 (Refs #1803)
+
+- Add import-free AssemblyScript pointer-ABI WASM kernels for pairwise squared distances & k-means assignment (`kmeans`, `dbscan`, `knnClassify`, `knnRegress`), CSR SpMV / PageRank / eigenvector centrality (`SparseMatrix.multiply`, `pageRank`, `eigenvectorCentrality`), and N-D linear interpolation (`interpn`), enabled behind measured Node 22 size thresholds with exact JS fallback (`#1803` Waves 3.1, 3.2, 3.3).
+
+- Route wide-design `ols` and `ridge` normal equations (`XᵀX` and `Xᵀy`) through `backendManager.multiply` (WASM SIMD GEMM) when `p²n >= 13,824` flops, WASM is initialized, and deterministic mode is off; narrow designs stay on JS unchanged. (Refs #1803, Wave 2.2)
+
+### Changed
+
+- **`Tensor.einsum` WASM SIMD GEMM lowering (#1803 Wave 2.1):** Lower eligible 2-operand `float64` Einstein summation contractions — covering subscript strings (`'ij,jk->ik'`, transposed `'ij,kj->ik'` / `'ji,jk->ik'`, batched `'bij,bjk->bik'`, ellipsis-broadcasted `'...ij,...jk->...ik'`, higher-rank tensor contractions, and pairwise steps of multi-operand `einsum` / `einsumPath` chains) as well as structured `EinsumSpec` (`Tensor.tensordot`, `Tensor.contract`, `Tensor.einsum(spec, ...)`) — to `backendManager.multiply` (AssemblyScript WASM SIMD GEMM) when per-GEMM multiply-add flops `M * K * N >= 13,824` (matching `DEFAULT_CONFIG.backends.wasm.operationThresholds.multiply` via `backendManager.selectBackend`), WASM is ready, and `isDeterministic()` is off. Non-GEMM patterns (diagonals, traces, Hadamard, outer products, dot products, hyperedges, solo-axis reductions, size-1 contracted-axis broadcasts), sub-threshold sizes, non-`float64` dtypes, and deterministic/uninitialized calls stay on the pure TypeScript path with zero wrapper allocations. Measured on Node v22.23.5 (two independent runs, WASM off vs on, `einsum('ij,jk->ik', A, B)`): 14.1–20.2× faster at `24³`, 47.0–60.6× at `64³`, and 42.7–73.3× at `128³`.
+
+- perf(assembly,core,functions): add pointer-ABI WASM array drivers for `chebyshevT` and `legendreP` at n >= 1024 (Refs #1803)
+
+### Performance
+
+- **Route `Tensor` elementwise unary operations through measured WASM policy bands (#1803 Wave 1.1b):** Add `tensor/src/elementwise-wasm.ts` and wire contiguous `'float64'` `Tensor` unary operations (`abs`, `log10`, `log1p`, `sin`, `cos`, `atanh`, `log`, `sec`, plus `Tensor.map(Math.*)` for matching built-in unary references) through `@danielsimonjr/mathts-core/internal`'s `wasmPolicyAllows` + `elementwiseUnaryDispatch` inside the existing `WASM_DISPATCH_POLICY` bands only. No new policy keys or package dependencies are added; nothing auto-loads `mathts-as.wasm` until a host explicitly calls `loadWasm()`; non-`'float64'` dtypes, strided/offset views, out-of-band sizes, and deterministic-mode non-bit-identical kernels stay on JS with exact fallback.
+
+### Changed
+
+- **Move WASM dispatch policy and elementwise bridge to `@danielsimonjr/mathts-core/internal` (#1803 Wave 1.1a):** Relocate the measured WASM dispatch policy (`core/src/platform/wasm-policy.ts`) and elementwise pointer-ABI bridge (`core/src/platform/wasm-elementwise.ts`, including `WASM_ELEMENTWISE_OPS` / `WasmElementwiseOp`) into `@danielsimonjr/mathts-core/internal`, with `WasmModuleLoader` auto-registration (`getLoadedWasmModule` / `registerWasmModuleProvider`) and `WebAssembly.Memory`-keyed scratch state. `functions/src/wasm/policy.ts`, `functions/src/wasm/elementwise/wasm-bridge.ts`, and `matrix/src/bridge/f64-kernels.ts` re-export the shared symbols unchanged so both `@danielsimonjr/mathts-functions` and `@danielsimonjr/mathts-tensor` (Wave 1.1b) share one policy, deterministic-mode gate, and loaded WASM module singleton with zero behavior change and no upward `tensor -> functions` dependency.
+
+### Documentation
+
+- Updated `CLAUDE.md` and `AGENTS.md` to reflect Wave 0.1 (#2912) and Wave 0.2 (#2917) WASM SIMD GEMM routing for `DenseMatrix.multiply`, `matrix.multiply`, flat `matmul`, and matrix `pow` at ≥ 13,824 flops (Refs #1803).
+
+- **Dependency reduction (DR-9, #1804):** Vendored `@danielsimonjr/typed-function@5.0.0-alpha.4` (MIT, integrity `sha512-8frL4OQGbB2v9NnKf4Uc92GBQZ9p9F8HbkfJlceiTEkpgJU7DWCC1x4evdxRdsW/tKyJkEqNQX9z3dueUEea1g==`) under `packages/typed-function/vendor/`, switched `@danielsimonjr/mathts-core` to depend on `@danielsimonjr/mathts-typed-function`, and removed the external `typed-function` npm alias from `packages/typed-function`, `core`, `functions`, `compat`, root `package.json`, and `bun.lock`.
+
+### Dependencies
+
+- Removed unused type-only `complex.js` dependency from `@danielsimonjr/mathts-functions`; `pinv`, `sqrtm`, and `shared/types` now reference `Complex` from `@danielsimonjr/mathts-core` (DR-7, Refs #1804).
+
+- Remove the `fraction.js` runtime dependency from `@danielsimonjr/mathts-functions` by inlining a self-contained Farey-sequence and fraction-notation parser (`parseFractionInput`) and moving `fraction.js` to `@danielsimonjr/mathts-compat` `devDependencies` (bundled for mathjs 15.3.0 parity). (Refs #1804, DR-4)
+
+- Record the dependency-reduction keep set in `docs/Architecture/OVERVIEW.md` (published packages' only third-party runtime dependency is `yaml` on `workbook`, plus `@webgpu/types` as a peer of `gpu` and `matrix`; dev tooling remains intentionally external) and remove the completed `docs/plans/DEPENDENCY_REDUCTION_PLAN.md` plan (`#1804` DR-12/DR-13).
+
+- `parallel`: vendored `@danielsimonjr/workerpool@10.2.2` under `parallel/vendored-workerpool/` (Apache-2.0) and dropped the external `workerpool` npm dependency and `patchedDependencies` patch (DR-10, Refs #1804).
+
+### Added
+
+- **Plot data helpers from Mathcad graphing (#1713):** added `polar` plots (data series, function sampling `r = f(theta)`, multi-series overlays, negative-`r` reflection, degree/radian spoke labels, `Unit` inputs, and SVG/TikZ rendering) in `@danielsimonjr/mathts-plot`, `createMesh` / `createSpace` 3-D mesh and parametric space-curve generators (with `Unit` bounds/outputs and direct `surface`/`curve3d`/`scatter3d` support), and the six Mathcad coordinate converters (`pol2xy`, `xy2pol`, `cyl2xyz`, `xyz2cyl`, `sph2xyz`, `xyz2sph`) in `@danielsimonjr/mathts-geometry`, `@danielsimonjr/mathts-functions`, and `@danielsimonjr/mathts-plot`.
+
+### Added
+
+- **Unit systems, registry breadth, and CODATA 2022 physical constants (#1709):**
+  - Added the USCS mass unit `slug` (alias `slugs`, exact scale `lbf / foot`) to native `Unit` while keeping `@danielsimonjr/mathts-compat` aligned with mathjs 15.3.0.
+  - Added MATLAB/Mathcad/Wolfram unit-system and registry APIs: `unitSystems`, `getUnitSystem`, `setUnitSystem`, `$UnitSystem`, `newUnitSystem`, `removeUnitSystem`, `removeUnit`, `toSI`, `toUnitSystem`, `findUnits`, `unitInfo`, `checkUnits`, `separateUnits`, `prepareUnitAxis`, and `mks`/`uscs` built-in native systems.
+  - Added the full 445-entry SciPy 1.18.1 CODATA 2022 `physical_constants` table and helpers (`value`, `constantUnit`, `precision`/`constantPrecision`, `find`/`findConstant`, `scipyConstants`, `convert_temperature`, `lambda2nu`, `nu2lambda`), all 24 SI decimal and 8 IEC binary numeric prefixes (`quetta`..`quecto`, `kibi`..`yobi`), and SI conversion constants (`barrel`, `bbl`, `blob`, `Btu_th`, `calorie_IT`, `carat`, `fermi`, `fluid_ounce_imp`, `gallon_imp`, `mach`, `micron`, `mmHg`, `nautical_mile`, `slug`, `survey_foot`, `survey_mile`, `ton_TNT`, `troy_ounce`, `troy_pound`).
+  - Added Wolfram-style quantity and uncertainty APIs: `Quantity`, `QuantityMagnitude`, `QuantityUnit`, `MixedMagnitude`, `QuantityArray`, `IndependentUnitDimension`, `IndependentPhysicalQuantity`, `QuantityVariable`, `QuantityVariableCanonicalUnit`, `QuantityVariableDimensions`, `QuantityVariableIdentifier`, `QuantityVariablePhysicalQuantity`, `TargetUnits`, `NondimensionalizationTransform` (Buckingham $\pi$ theorem via exact rational RREF), `Around`, `AroundReplace`, and `MeanAround`.
+  - Added offline-deterministic money units and inflation helpers (`money`, `CURRENCY_DIMENSION`, `CURRENCY_META`, `CurrencyConvert`, `setExchangeRates`, `getExchangeRates`, `resetExchangeRates`, `InflationAdjust`), unitary matrix operations (`UnitaryMatrix`, `UnitaryMatrixQ`), unit-carrying symbolic evaluation (`evaluateWithUnits`, `symbolicUnits`), symbolic `rewrite(expr, target)`, and unit-aware axis rendering in `@danielsimonjr/mathts-plot`.
+
+### Fixed
+
+- **Symbolic trig simplification (#1709):** native `simplify` and `fullSimplify` now reduce Pythagorean trigonometric and hyperbolic identities (`sin(x)^2 + cos(x)^2 -> 1`, `cosh(x)^2 - sinh(x)^2 -> 1`, `sec(x)^2 - tan(x)^2 -> 1`, `csc(x)^2 - cot(x)^2 -> 1`) without altering `compat` rule-list parity.
+
+### Added
+
+- **NumPy ndarray methods, einsum subscript strings & path planning, and Wolfram tensor algebra/symmetry (#1708):**
+  - Added `.T` and `.mT` zero-copy view getters plus multi-dtype `Tensor` methods and free functions: `all`, `any`, `argmax`, `argmin`, `argsort`, `sort`, `argpartition`, `partition`, `searchsorted`, `nonzero`, `clip`, `round` (IEEE-754 half-to-even), `conj`, `conjugate`, `cumsum`, `cumprod`, `var`, `std`, `choose`, `compress`, `put`, `ravel`, `repeat`, `resize`, `squeeze`, `swapaxes`, and `take`.
+  - Extended `Tensor.einsum` and exported `einsum` and `einsumPath` with full NumPy 2.5.5 subscript string parsing (explicit & implicit outputs, ellipsis broadcasting, repeated-index diagonals/traces, hyperedges, size-1 broadcasting, multi-dtype support) and greedy/optimal contraction path planning.
+  - Added Wolfram Language tensor symmetry descriptors (`Symmetric`/`symmetric`, `Antisymmetric`/`antisymmetric`, `Hermitian`/`hermitian`, `Antihermitian`/`antihermitian`, `ZeroSymmetric`/`zeroSymmetric`) and operations (`tensorSymmetry`, `symmetrizedIndependentComponents`, `symmetrizedDependentComponents`, `symmetrizedArrayRules`, `symmetrizedReplacePart`).
+  - Added Wolfram tensor algebra functions (`leviCivitaTensor`, `hodgeDual`, `arrayReduce`, `arrayDepth`, `inner`, `tensorDimensions`, `tensorRank`, `tensorTranspose`, `tensorContract`) and symbolic expression expansion/reduction (`tensorSymbol`, `tensorAdd`, `tensorScale`, `tensorProduct`, `tensorExpand`, `tensorReduce`, `evaluateTensorExpr`).
+
+### Added
+
+- **Tensor multi-dtype system, machine limits, casting, and predicates (#1707):** extended `TensorDtype` in `@danielsimonjr/mathts-tensor` to 14 canonical dtypes (`bool`, `int8`, `int16`, `int32`, `int64`, `uint8`, `uint16`, `uint32`, `uint64`, `float16`, `float32`, `float64`, `complex64`, `complex128`) plus platform/MATLAB aliases (`single`, `double`, `intp`, `uintp`, `longdouble`, `clongdouble`) while keeping `'float64'` as the zero-overhead default; added `Tensor.astype`, `ndim`, `size`, `itemsize`, `nbytes`, `rawBuffer`, `rawData`, `toArray`, `toTypedArray`, `get`, `set`, `item`, `real`, `imag`, `Tensor.fromArray`, `Tensor.eye`, `Tensor.linspace`, and optional `dtype` across `Tensor` factories; added NumPy 2.5.5 promotion/casting (`promoteTypes`, `resultType`, `canCast`, `commonType`), machine limits (`finfo`, `iinfo`, `eps`, `realmax`, `realmin`, `flintmax`, `intmax`, `intmin`), MATLAB casting/division (`cast`, `typecast`, `idivide`), and predicates/structural helpers (`isinf`, `allfinite`, `anynan`, `isfloat`, `isinteger`, `isreal`, `isscalar`, `shape`, `ndim`).
+
+### Added
+
+- **Sparse storage formats, constructors, structural ordering, and sparse linear algebra (#1706):** added all seven SciPy sparse format classes (`CsrMatrix`, `CscMatrix`, `CooMatrix`, `DokMatrix`, `LilMatrix`, `DiaMatrix`, `BsrMatrix`) with `SparseMatrix` conversion methods, functional converters (`tocsr`, `tocsc`, `tocoo`, `todok`, `tolil`, `todia`, `tobsr`), and type guards (`issparse`, `isspmatrix`); sparse constructors and assembly (`diags`, `spdiags`, `spones`, `spalloc`, `sprand`, `sprandn`, `sprandsym`, `nonzeros`, `spfun`, `sparseEye`, `sparseBlockDiag`, `sparseKron`, `sparseKronsum`, `sparseHstack`, `sparseVstack`, `sparseBmat`, `sparseFind`, `nnz`, `density`); sparse structural ordering and graph analysis (`symrcm`, `symamd`, `colamd`, `colperm`, `dissect`, `etree`, `symbfact`, `sprank`, `dmperm`, `spbandwidth`, `isSptriangular`, `equilibrate`, `spaugment`, `unmesh`, `sparseConnectedComponents`); pure-sparse direct solvers (`SuperLU`, `splu`, `spilu`, `spsolve`, `spsolveTriangular`, `factorized`, `spnorm`, `sparseInv`, `sparseMatrixPower`, `sparseExpm`); matrix-free operators (`LinearOperator`, `isLinearOperator`, `aslinearoperator`, `LaplacianNd`); iterative Krylov and sparse least-squares solvers (`bicg`, `bicgstabl`, `cgs`, `qmr`, `tfqmr`, `symmlq`, `lgmres`, `gcrotmk`, `pcg`, `lsqr`, `lsmr`); and matrix-action/eigensolvers (`onenormest`, `expmMultiply`, `funmMultiplyKrylov`, `lobpcg`, `eigsSparse`), owned by `@danielsimonjr/mathts-matrix` and re-exported from `@danielsimonjr/mathts-linalg` and `@danielsimonjr/mathts-functions` with pinned SciPy 1.18.1 differential oracle tests.
+
+### Added
+
+- **Signal & FFT completeness (#1695):** Added unified `n`/`s`, `axis`/`axes`, and `norm` (`'backward' | 'ortho' | 'forward'`) support across `fft`, `ifft`, `rfft`, `irfft`, `fftn`, `ifftn`, `fft2`, `ifft2`, `rfft2`, `irfft2`, `rfftn`, `irfftn`, `hfft`, `ihfft`, `hfft2`, `ihfft2`, `hfftn`, `ihfftn`, plus `axes` on `fftshift`/`ifftshift`; DCT/DST types I–IV with `norm`/`axis`/`n` and multidimensional `dctn`/`idctn`/`dstn`/`idstn`; Fast Hankel (`fht`, `ifht`, `fhtoffset`), Discrete Hartley (`dht`, `idht`), Walsh-Hadamard (`fwht`, `ifwht`), `fourierParameters`, and non-uniform FFT (`nufft`, `nufftn`); length/bit-order helpers (`nextFastLen`, `prevFastLen`, `nextpow2`, `pow2`, `bitrevorder`, `digitrevorder`); convolution/correlation completeness (`convn`, `fftconvolve`, `oaconvolve`, `cconv`, `convmtx`, `corrmtx`, `filter2`, `xcorr2`, `fftfilt`) and stateful `lfilter(b, a, x, zi)`; cepstral analysis (`rceps`, `cceps`, `icceps`, `cepstrumArray`); SciPy-compatible `stft`/`istft`/`spectrogram` options; time-frequency transforms (`wvd`, `xwvd`, `xspectrogram`, `pspectrum`, `stftmag2sig`, `emd`, `hht`, `vmd`, `fsst`, `ifsst`, `cpt`, `icpt`); and Durbin-Watson adaptive knot selection on `bsplineFit`. Re-exported all signal APIs from `@danielsimonjr/mathts-signal`.
+
+### Added
+
+- **Quasi-Monte Carlo (QMC) sampling engines and discrepancy measures (#1690):** added `QMCEngine`, `Halton` (prime-base Van der Corput with optional Owen digit scrambling), `Sobol` (Gray-code sequence with embedded Joe & Kuo direction numbers up to 256 dimensions, LMS scrambling, and `randomBase2`), `LatinHypercube` (strength-1 classic/centered and strength-2 orthogonal-array LHS with optional `'random-cd'` / `'lloyd'` optimization), `PoissonDisk` (Bridson's algorithm with `'volume'` / `'surface'` hypersphere candidates and `fillSpace`), `MultivariateNormalQMC`, `MultinomialQMC`, `discrepancy` (`'CD'`, `'WD'`, `'MD'`, `'L2-star'`, plus `iterative` mode), `updateDiscrepancy`, `geometricDiscrepancy` (`'mindist'`, `'mst'`), and `scale`, exported from `@danielsimonjr/mathts-statistics` and re-exported from `@danielsimonjr/mathts-functions` with pinned SciPy 1.18.1 differential tests.
+
+### Added
+
+- **Distribution object API breadth & statistical methods (`STAT-1`, #1676):**
+  - Expanded every univariate `*Dist` object across all 20 families (plus `multivariateNormal.logpdf`/`entropy`) with tail-accurate `sf`/`ccdf`, `logsf`/`logccdf`, `logpdf`/`logpmf`, `logcdf`, `isf`/`iccdf`, `ilogcdf`, `ilogccdf`, `hazard`, `std`/`standardDeviation`, `skewness`, `kurtosis`, `mode`, `median`, `entropy`, `logentropy`, `support`, `moment`, `lmoment`, `interval`, `expect`, `stats`, `nnlf`/`logLikelihood`/`likelihood`, `characteristicFunction`, `mgf`, `cmgf`, `fmgf`, `cumulant`, and `withLocScale` (`loc`/`scale` shift-scale transform).
+  - Added custom, derived, composite, and nonparametric distribution constructors: `rvContinuous`, `rvDiscrete`, `rvHistogram`, `mixtureDist`, `transformedDist`, `truncatedDist`, `censoredDist`, and `smoothKernelDistribution` (with `interpolationPoints`, `maxExtraBandwidths`, and `maxMixtureKernels` options).
+  - Added generic Wolfram/SciPy distribution dispatchers (`isDistribution`, `pdf`, `pmf`, `logpdf`, `logpmf`, `cdf`, `logcdf`, `inverseCDF`, `sf`, `ccdf`, `survivalFunction`, `logsf`, `logccdf`, `isf`, `iccdf`, `inverseSurvivalFunction`, `ilogcdf`, `ilogccdf`, `hazardFunction`, `likelihood`, `logLikelihood`, `nnlf`, `characteristicFunction`, `momentGeneratingFunction`, `centralMomentGeneratingFunction`, `factorialMomentGeneratingFunction`, `cumulant`, `rarerProbability`), `distributed`/`conditioned`/`expectation`/`nExpectation`/`probability`/`nProbability`, `momentConvert`, `distributionParameterAssumptions`, `distributionParameterQ`, and `fitLocScale`.
+  - Added survival analysis (`CensoredData`, `survivalModelFit` Kaplan-Meier/Nelson-Aalen, `coxModelFit` Efron/Breslow PH), spatial statistics & covariance (`Covariance`, `covarianceFunction`, `pointDensity`, `ripleyK`, `spatialRandomnessTest`), resampling method descriptors (`BootstrapMethod` with `BCa`/`basic`/`percentile`, `PermutationMethod` with `independent`/`samples`/`pairings`, `MonteCarloMethod`, `monteCarloTest`, `locationEquivalenceTest`), PRNG state snapshots (`getRandomGeneratorState`, `setRandomGeneratorState`, `randomStateDraw`, `blockRandom`), `birnbaumImportance`, and `trainClassifier`/`ClassifierFunction`.
+  - Extended `fitDistribution` from 5 to 22 families plus `CensoredData` MLE support, and extended `quantileSeq` with Wolfram's 4-parameter `[[a, b], [c, d]]` rule (`QuantileParams`).
+
+### Added
+
+- **Finance and actuarial functions (#1670):** added the `functions/src/finance/` domain barrel exporting all 28 Mathcad/Excel and Wolfram Language finance and actuarial functions from `@danielsimonjr/mathts-functions`: time-value-of-money and loan amortization (`pv`, `fv`, `pmt`, `ipmt`, `ppmt`, `nper`, `rate`, `cumint`, `cumprn`, `cnper`, `crate`), cash-flow valuation and interest conversion (`npv`, `fvc`, `fvadj`, `irr`, `mirr`, `eff`, `nom`, `EffectiveInterest`), structured cash flows and annuities (`Annuity`, `AnnuityDue`, `Cashflow`, `TimeValue`), fixed-income and option pricing with Greeks (`FinancialBond`, `FinancialDerivative` supporting European Black–Scholes–Merton and American CRR binomial trees), holiday calendars and day-count conventions (`BusinessDayQ`, `DayCount` with `ACT/ACT`, `ACT/360`, `ACT/365`, `30/360 US`, `30E/360`, and Wolfram day types), and offline deterministic actuarial mortality tables (`MortalityData` with US period life tables and analytical Gompertz–Makeham). Verified with pinned SciPy 1.18.1 / SymPy 1.14.0 / mpmath 1.3.0 differential fixtures.
+
+### Added
+
+- **Control systems: LTI/DLTI models, interconnections, responses, stability margins, norms, and classical/modern design (#1665):** added immutable continuous- and discrete-time model classes (`TransferFunctionModel`, `StateSpaceModel`, `ZerosPolesGainModel`, `ZerosPolesGain`) with factories (`tf`, `ss`, `zpk`, `lti`, `dlti`, `isLtiModel`) and channel names/delays/sample-time `dt`; state-space/ZPK conversions (`abcdNormalize` / `abcd_normalize`, `ss2zpk`, `zpk2ss`); block-diagram interconnections (`seriesConnect`, `systemsModelSeriesConnect`, `parallel`, `feedback`, `systemsModelFeedbackConnect`, `connect`); structural, modal, and norm analysis (`ctrb`, `controllabilityMatrix`, `obsv`, `observabilityMatrix`, `pole`, `zero`, `dcgain`, `damp`, `h2Norm`, `hinfNorm`, `ltiNorm`); frequency responses and stability margins (`freqs`, `freqresp`, `dfreqresp`, `bode`, `dbode`, `allmargin`, `margin`); time-domain simulation and step/lsim metrics (`step`, `dstep`, `impulse`, `dimpulse`, `initial`, `lsim`, `dlsim`, `stateResponse`, `stepinfo`, `lsiminfo`); and optimal/pole-placement/observer design (`lqr`, `dlqr`, `placePoles` / `place_poles`, `place`, `stateFeedbackGains`, `kalmanEstimator`), exported from `@danielsimonjr/mathts-functions` with pinned SciPy 1.18.1 / NumPy 2.5.5 / SymPy 1.14.0 oracle tests.
+
+### Added
+
+- **Number theory parity suite in `@danielsimonjr/mathts-functions` (`FN-NT-1`, #1662):**
+  - Predicates, remainders, extended GCD, primes & domains: `evenQ`, `oddQ`, `compositeQ`, `coprimeQ`, `divisible`, `rem` (truncated remainder matching MATLAB `rem` / Mathcad `mod` while preserving floored `mod`), `gcdExtended` (Bezout outputs while preserving scalar `gcd`), `quotientRemainder`, `primes`, `factorIntegerPower`, `isPrimitiveRoot`, `divisorSum`, `randomPrime` (deterministic via `createSeededRng`), `Rationals`, `isElementOf` (domain membership without colliding with array-indexing `element`), and `rootOfUnityQ`.
+  - Continued fractions & rational approximations: `fromContinuedFraction` (finite exact `Fraction` + periodic quadratic irrationals), `rationalApproximation` (exact Stern–Brocot simplest rational within tolerance `dx`, distinct from expression `rationalize`), `rat`, and `rats`.
+  - Digits, radices, numerals, encodings & bits: `fromDigits`, `realDigits`, `mixedRadix`, `digitCount`, `integerExponent`, `integerLength`, `integerReverse`, `mantissaExponent`, `numberDecompose`, `numberCompose`, `numberExpand`, `numberDigit`, `integerName`, `romanNumeral`, `fromRomanNumeral`, `toCharacterCode`, `fromCharacterCode`, `characterCounts`, `byteArray`, `baseEncode`, `baseDecode`, `bitSet`, `bitClear`, `bitFlip`, `bitGet`, and `bitLength`.
+  - Sequences, automata & analytic number theory: `partitionsQ`, `squaresR`, `mersennePrimeExponent`, `mersennePrimeExponentQ`, `perfectNumber`, `polygonalNumber`, `thueMorse`, `rudinShapiro`, `cellularAutomaton`, `shiftRegisterSequence`, `riemannR`, `ramanujanTau`, `ramanujanTauL`, `ramanujanTauTheta`, `ramanujanTauZ`, `dirichletCharacter`, and `dirichletL`.
+  - Algebraic numbers, number fields & Web Crypto: `algebraicNumber`, `isAlgebraicNumber`, `algebraicIntegerQ`, `algebraicNumberDenominator`, `algebraicNumberNorm`, `algebraicNumberPolynomial`, `algebraicNumberTrace`, `algebraicUnitQ`, `numberFieldSignature`, `numberFieldIntegralBasis`, `numberFieldDiscriminant`, `numberFieldRootsOfUnity`, `numberFieldFundamentalUnits`, `numberFieldRegulator`, `numberFieldClassNumber`, `numberFieldNormRepresentatives`, `cryptographicEllipticCurveNames`, `publicKey`, `privateKey`, `generateAsymmetricKeyPair`, `encrypt`, `decrypt`, `digitalSignature`, and `verifyDigitalSignature`.
+
+### Added
+
+- **Graph/Digraph object API, `scipy.sparse.csgraph` parity, structural & combinatorial graph algorithms, exact planarity/dual, and graph generators (#1659):**
+  - Added immutable `Graph` and `Digraph` classes with `graph(...)`, `digraph(...)`, `directedEdge(...)`, and `isGraphLike(...)`, supporting weighted edges, multigraphs, self-loops, unique node names, capacities, and graph/vertex/edge annotations while preserving 100% backward compatibility with all existing adjacency-matrix graph APIs and avoiding top-level name collisions with `addNode`, polynomial `degree`, and CAS `simplify`.
+  - Added immutable graph operations and queries: `addEdge`, `edgeAdd`, `addGraphNode`/`addVertex`, `rmEdge`, `rmNode`, `findEdge`, `findNode`, `flipEdge`, `vertexDegree`/`graphDegree`, `inDegree`, `outDegree`, `inEdges`, `outEdges`, `neighbors`, `predecessors`, `successors`, `numNodes`, `numEdges`, `edgeCount`, `reorderNodes`, `simplifyGraph`, `isMultigraph`, `subgraph`, `graphUnion`, `booleanGraph`, `adjacencyGraph`, `adjacencyList`, `directedGraph`, `isDirectedGraph`, `annotationValue`/`setAnnotationValue`, and `edgeCapacity`/`setEdgeCapacity`.
+  - Added full `scipy.sparse.csgraph` parity: `breadthFirstOrder`, `depthFirstOrder`, `breadthFirstTree`, `depthFirstTree`, `csgraphConnectedComponents` (weak/strong), `dijkstra` (multi-source, `limit`, `unweighted`, `minOnly`, `sources`, `returnPredecessors`), `csgraphBellmanFord`, `johnson`, `csgraphShortestPath` (`method: 'auto' | 'FW' | 'D' | 'BF' | 'J'`), `constructDistMatrix`, and `reconstructPath`.
+  - Added structural predicates, measures, biconnectivity, dominators, and assignment: `isBipartiteGraph`, `isDAG`, `hasCycles`, `isCompleteGraph`, `condensation`, `transClosure`, `transReduction`, `incidence`, `incidenceMatrix`, `edgeConnectivity`, `globalClusteringCoefficient`, `graphAssortativity`, `graphDiameter`, `isomorphism`, `nearest`, `shortestPathTree`, `connectedGraphComponents`, `degreeCentrality`, `eccentricityCentrality`, `edgeBetweennessCentrality`, `biconnectedComponents`, `bcTree`, `cycleBasis`, `dominatorVertexList`, `dominatorTreeGraph`, `matchPairs` (rectangular + `costUnmatched` for `'min'`/`'max'`), and extended `hungarian` to rectangular `m x n` matrices.
+  - Added exact combinatorial & planarity algorithms with work caps: `allCycles`, `allPaths`, `findEulerianCycle`, `findHamiltonianCycle`/`isHamiltonianGraph`, `findIndependentVertexSet`, `findVertexCover`, `canonicalGraph`, `chromaticPolynomial`, `isPlanarGraph`, and `dualPlanarGraph` (Demoucron–Malgrange–Pertuiset embedding + half-edge rotation-system dual).
+  - Added deterministic seeded `randomGraph` (Erdős–Rényi, Bernoulli, Barabási–Albert, Watts–Strogatz via `createSeededRng`) and named families: `buckyballGraph`, `butterflyGraph`, `cayleyGraph`, `circulantGraph`, `completeGraph`, `completeKaryTree`, `cycleGraph`, and `deBruijnGraph`.
+
+### Added
+
+- **Computational geometry, polyshape, triangulation, spatial, transform, and region APIs (#1655):** added N-D `ConvexHull` / `convhulln` (with hyperplane `equations`, facet neighbors, and incremental `add_points`; upgraded `convexHull` to support N-D and `equations`), N-D `Delaunay` / `delaunayn` (`find_simplex`, `neighbors`, `transform`, `convex_hull`, `vertex_neighbor_vertices`, `lift_points`), N-D `Voronoi` / `voronoin` (`ridge_points`, `ridge_vertices`, `regions`, `point_region`), `KDTree` / `cKDTree` (`query`, `query_ball_point`, `query_ball_tree`, `query_pairs`, `count_neighbors`, `sparse_distance_matrix`), distance metrics (`BrayCurtisDistance`, `CanberraDistance`, `CorrelationDistance`, `CosineDistance`), `Rotation` (all 24 intrinsic/extrinsic Euler sequences, MRP, rotvec, `align_vectors`, `mean`, seeded `random`, `slerp`, batch `apply`) and `RigidTransform`, `AffineTransform` / `ScalingTransform` / `TranslationTransform`, MATLAB `Triangulation` / `triangulation` / constrained `DelaunayTriangulation` (`edges`, `freeBoundary`, `boundaryFacets`, `faceNormal`, `vertexNormal`, `featureEdges`, `incenter`, `circumcenter`, `pointLocation`, `tsearchn`, `nearestvertex`, `vertexAttachments`, `edgeAttachments`, `barycentricToCartesian`, `triangulationIsConnected`) and `AlphaShape` (`alphaSpectrum`, `alphaTriangulation`, `criticalAlpha`, `inShape`, `numRegions`, 2-D/3-D `surfaceArea`/`volume`), MATLAB `Polyshape` / `polyshape` with a general non-convex planar arrangement boolean engine (`addboundary`, `boundary`, `boundaryshape`, `holes`, `ishole`, `isinterior`, `isInterior`, `issimplified`, `inpolygon`, `nsidedpoly`, `numboundaries`, `numsides`, `overlaps`, `polybuffer`, `rectint`, `regions`, `rmboundary`, `rmholes`, `rmslivers`, `polyRotate`, `polyScale`, `polySubtract`, `polyUnion`, `polyIntersect`, `polyXor`, `sortboundaries`, `sortregions`, `translate`, `turningdist`), Mathematica Region algebra and Platonic solids (`Region`, `RegionDimension`, `SignedRegionDistance`, `Circle`, `Disk`, `Ball`, `HalfLine`, `InfiniteLine`, `Triangle`, `SASTriangle`, `RegularPolygon`, `Polygon`, `Simplex`, `ImplicitRegion`, `MeshRegion`, `Polyhedron` with exact non-convex winding number and volume, `Hexahedron`, `Dodecahedron`, `Icosahedron`, `RegionUnion`, `RegionDifference`, `BooleanRegion`, `TransformedRegion`, seeded `RandomPoint` / `RandomPointConfiguration`, `GeometricScene`, `FindGeometricConjectures`, `surfaceArea`, `volume`), and fixed `pointInPolygon` to throw a `TypeError` when given a point list instead of a single point. Implemented in `@danielsimonjr/mathts-geometry` and re-exported from `@danielsimonjr/mathts-functions` with pinned SciPy 1.18.1 / NumPy 2.5.5 / SymPy 1.14 / mpmath 1.3 differential oracle tests.
+
+### Added
+
+- **Parsimony, custom complexity, iteration budget, cycles per generation, warm-up maxSize, and predicate early stopping for symbolic regression (#1650):**
+  - Widened `earlyStop` (`ScalarEarlyStopOptions`) to `{ loss?, generations?, when?: (loss, complexity) => boolean }` (at least one of `loss` or `when`; `generations` defaults to `1`), evaluating `when` over the Pareto-front hall rows after each generation while keeping the existing `{ loss, generations }` form unchanged.
+  - Added constant `parsimony` (`>= 0`, default `0`) to add `parsimony * complexity` to the ranking cost used in tournament selection (including under `adaptiveParsimony`), elitist population/migration truncation, and same-key hall survival without altering reported `ScoredCandidate.loss`.
+  - Added `complexityOf?: (node: ScalarNode) => number` (mutually exclusive with `complexityWeights`) to route custom tree complexity into the hall of fame, truncation tie-break, constant/adaptive parsimony, and `earlyStop.when`.
+  - Added `iterations` (finite integer `>= 1`, reporting `stopReason: 'max-iterations'`) and `cyclesPerGeneration` (finite integer `>= 1`, default `1`) so `maxEvaluations` is optional when `iterations` is set and islands breed multiple batches before migrating (`(1 + iterations * cyclesPerGeneration) * populations * populationSize` uncapped evaluations).
+  - Added `warmupMaxSize` (`ScalarWarmupMaxSizeOptions`: `{ generations, startSize? }`) and optional `effectiveMaxSize` parameter on `scalarGrammarAccepts` (`@danielsimonjr/mathts-expression`) to linearly ramp effective raw-node `maxSize` from `min(3, grammar.maxSize)` to `grammar.maxSize`. All new options default to previous behavior so the seed-7 pin is bit-identical.
+
+### Added
+
+- **Per-leaf constant optimization and evaluation cap for symbolic regression (#1644):** added opt-in `fit.constants: 'named' | 'all'` (default `'named'`, leaving existing runs and the seed-7 pin bit-identical) on `ScalarFitOptions` so `searchScalars` / `runScalarSearch` can lift every numeric literal leaf in a candidate tree into an independent temporary parameter during refit (preserving shared named parameters as shared parameters) and write finite fitted values back as literal leaves. Added opt-in `maxEvaluations` (positive integer, default unbounded) on `FitScalarOptions` (`fitScalarParameters`) and `ScalarFitOptions` to cap objective/residual evaluations across attempts, restarts, and numerical Jacobian calls and immediately return the best finite feasible point evaluated so far.
+
+### Added
+
+- **Quadrature, multivariate integration, and numeric differentiation parity (#1633):** extended `quad` / `nintegrate` with strict option validation, interior breakpoints (`points` / `waypoints`), QUADPACK weights (`'cos'`, `'sin'`, `'alg'`, `'alg-loga'`, `'alg-logb'`, `'alg-log'`, `'cauchy'`), QAGS/QAGP Wynn-epsilon acceleration, `limit`, `fullOutput`, and array-valued integrands; added `quadVec`, `integral`, `quadgk`, `fixedQuad`, `newtonCotes`, `lebedevRule` (all 32 standard orders `3..131`), `cubature` (`'gk21'` / `'gk15'` / `'genz-malik'`), `nquad`, `integral2`, `integral3`, `quad2d`, `qmcQuad`, `nsum`, `IntegralInterpolant`, `integralInterpolant`, `trapezoid`, `simpsonSamples`, `cumulativeSimpson`, `romb`, `ediff1d`, `del2`, `riddersDerivative`, `differentiate`, `differentiateJacobian`, `differentiateHessian`, `DenseOutput`, `HermiteDenseOutput`, `PolynomialDenseOutput`, and `OdeSolution`; lifted finite-limit restrictions on `tanhSinh`, `dblquad`, and `tplquad`; upgraded `trapz`, `simpson`, `romberg`, `differences`, `gradient`, and `gradientSymbolic` with N-D axis/spacing, sample-array, `edgeOrder`, `prepend`/`append`, and symbolic-vector support, verified against pinned SciPy 1.18.1 / NumPy 2.5.5 / SymPy 1.14.0 fixtures.
+
+### Added
+
+- **Special functions: complex and extended domains (#1627):**
+  - Added complex special-function kernels in `@danielsimonjr/mathts-core/special` (`cxLgamma`, `cxGamma`, `cxRgamma`, `cxDigamma`, `cxHurwitzZeta`, `cxZeta`, `wofzCx`, `erfCx`, `erfcCx`, `erfiCx`, `erfcxCx`, `dawsonCx`, `fresnelCx`, `besselJCx`/`YCx`/`ICx`/`KCx`, scaled `besselJe`/`Ye`/`Ie`/`Ke` scalar & complex, `airyAiPrimeScalar`, `airyBiPrimeScalar`, `airyCx`, `airyeCx`, `ellipticKECx`/`KCx`/`ECx`, `ellipticPiCompleteScalar`, `lambertWCx`, `gammaincScaledLowerScalar`/`UpperScalar`, `gammaUpperScalar`) and extended `ellipticK`/`ellipticE` (and AS WASM) to all real `m < 1` (including `m < 0`).
+  - Extended `erf`, `erfc`, `erfi`, `erfcx`, `dawson`, `besselJ0`/`J1`/`Y0`/`Y1`, `besselJ`/`Y`/`I`/`K` (plus MATLAB 3rd scale flag), `ellipticK`/`E`, `ellipticPi` (2-arg complete form + `m < 0` + `n > 1` PV), `lambertW` (arbitrary complex integer branch `k`), `fresnelC`/`S`, `airyAi`/`Bi`, `legendreP` (3-arg associated), `hyp0f1`, `hyp1f1`, `hyp2f1` (full Kummer analytic continuation + ODE corners), `pFq`, `polylog`, `lerchPhi`, `parabolicCylinderD`, `kroneckerDelta` (variadic), `combinations` (`exact`, `repetition`), `logsumexp` (ND, `axis`, `b` weights, `keepdims`, `returnSign`), `tanhSinh` (infinite limits), `evaluate` (`digits`), and `gammainc`/`betainc` (tail modes).
+  - Added public exports `wofz`, `loggamma`, `gammaUpper`, `igamma`, `betaincc`, `besselJe`/`Ye`/`Ie`/`Ke`, `airyAiPrime`, `airyBiPrime`, `airy`, `airye`, `legendre`, `assocLegendreP`, `sincUnnormalized`, `kelvinKer`/`Kei`/`Berp`/`Beip`/`Kerp`/`Keip`/`kelvin`, `mathieuCePrime`/`SePrime`/`Cem`/`Sem`, `parabolicCylinderDPrime`, `pbdv`, `spheroidalRadialPrime`, `proRad1`, `bernoulliNumbers`, SciPy distribution/information-theory aliases (`betaincinv`, `gammaincinv`, `gammainccinv`, `bdtr`, `chdtri`, `entr`, `gdtr`, `gdtrix`, `klDiv`, `nbdtr`, `pdtr`), and CAS `symbolicSum`/`symbolicProd` plus special-function `derivative`, `symbolicIntegral`, `functionExpand`, `complexExpand`, `reduce`, and `fullSimplify` rules, verified against pinned SciPy 1.18.1 and mpmath 1.3.0 oracle fixtures.
+
+### Added
+
+- **CAS simplify engine and formula manipulation (#1618):** upgraded `casSimplify`, `fullSimplify`, `collect`, `powerExpand`, `trigExpand`, `trigReduce`, `apart`, `cancel`, `together`, `combine`, `complexExpand`, `functionExpand`, `divisors`, and `assume` to a full exact-rational AST simplification and multivariate GCD engine while preserving backwards compatibility. Added `refine`, `trigFactor`, `frac`, `coeffs`, `coeffsWithTerms`, `compose`, `horner`, `numden`, `simplifyFraction`, `subexpr`, `expandNumerator`, `expandDenominator`, `partialFractions`, `partialFractionElements`, `polynomialExpressionQ`, `rationalExpressionQ`, `lhs`, `rhs`, `addSides`, `subtractSides`, `multiplySides`, `divideSides`, `applySides`, `between`, `strictInequalities`, `isStrictInequality`, `regionFunction`, `assumeAlso`, `assumeFunction`, `assumptionsOf`, `withAssumptions`, `$Assumptions`, all 13 mathematical domain constants (`Booleans`, `Positive*`, `Negative*`, `NonNegative*`, `NonPositive*`), simplification option builders (`complexityFunction`, `excludedForms`, `transformationFunctions`, `timeConstraint`, `generateConditions`), function analysis predicates (`functionDiscontinuities`, `functionContinuous`, `functionAnalytic`, `functionMeromorphic`, `functionConvexity`, `functionSurjective`, `functionBijective`), and special-function reductions (`meijerGReduce`, `foxHReduce`), all pinned against SymPy 1.14.0 oracle fixtures.
+
+### Added
+
+- **Polynomial core: roots of any degree and power-basis series arithmetic (#1614):** added `polyroots` (ascending) and `roots` (descending) for real and complex polynomial roots of any degree via balanced companion eigenvalues with complex Newton polishing (and Aberth-Ehrlich for complex coefficients), `polyfromroots` (ascending) and `poly` (descending, roots or square matrix characteristic polynomial), `polyeig` (MATLAB polynomial eigenvalue problem including singular pencils), `polysub`, `polydiv`, `polypow`, `polymulx`, `polytrim`, `polyline`, `polyint`, `polycompanion`, `polyvalm`, `polyval2d`, `polyval3d`, `polyvalnd`, `polygrid2d`, `polygrid3d`, `polyvalfromroots`, `polyvander`, `polyvander2d`, `polyvander3d`, `polyfit` (column-scaled SVD fit with `w`, `rcond`, `full`, `cov`, `order`, and MATLAB `normalize`/`S`/`mu` — also accepted by 4-arg `polyFit`), `poly1d` / `Poly1d`, and MATLAB-compatible `conv` / `deconv` (including R2023b least-squares deconvolution with `shape` and `regularizationFactor`), with pinned NumPy 2.5.5 / SciPy 1.18.1 / SymPy 1.14.0 differential tests.
+
+### Fixed
+
+- **`vander`, `polyval`, and `polyder` validation and parity (#1614):** validated `vander(x, N)` column count as a non-negative integer (`TypeError`) and added `{ N?, n?, increasing? }` options-object support instead of silently returning empty rows; fixed `polyval([1, 2], Infinity)` returning `NaN`, added `Complex` and `{ order: 'descending' }` support, and rejected invalid `x` types with `TypeError`; extended `polyder` with `scl`, 2-D `axis`, `{ order }`, and MATLAB product/quotient derivative forms; normalized `-0` entries in `companion`.
+
+### Added
+
+- **Numeric precision, machine-number limits, `chop`, and interval set utilities (#1607, #1605):**
+  - Core & `@danielsimonjr/mathts-numbers` (re-exported in `@danielsimonjr/mathts-functions` in camelCase): IEEE-754 binary64 constants (`MACHINE_EPSILON` / `machineEpsilon`, `machinePrecision`, `maxMachineNumber`, `minMachineNumber` = `2^-1022`), `BigNumber` bounds (`maxNumber`, `minNumber`, `minPrecision`, `maxPrecision`, `maxExtraPrecision`), Wolfram-semantics `precision`, `accuracy`, `setPrecision`, `setAccuracy`, MATLAB-style `digits(n?)`, predicates `inexactNumberQ` and `realValuedNumberQ`, overflow-safe `realExponent`, exact `numeratorDenominator`, and recursive `chop`.
+  - Interval set & centered interval utilities in `@danielsimonjr/mathts-functions`: `intervalUnion`, `intervalIntersection`, `intervalMemberQ`, `CenteredInterval` / `centeredInterval`, `isInterval`, `isCenteredInterval`, and `computeUncertainty` (alias of `propagateUncertainty`).
+
+### Added
+
+- **Degree-based, pi-scaled, coordinate, and variant trigonometry (#1606):** added exact modulo-360° degree-based trigonometry (`sind`, `cosd`, `tand`, `cotd`, `secd`, `cscd`, `asind`, `acosd`, `atand`, `acotd`, `asecd`, `acscd`, `atan2d`), exact pi-scaled `sinpi` and `cospi`, collection/matrix support for `toRadians` and `toDegrees`, MATLAB-convention coordinate conversions (`cart2pol`, `pol2cart`, `cart2sph`, `sph2cart`), Mathematica/Mathcad trig variants (`gudermannian`, `inverseGudermannian`, `haversineFn`, `inverseHaversine`, `dmsList`, `fromDMS`, `sincUnnormalized`), `numpy.unwrap`-compatible `{ discont, axis, period }` options (including 2-D arrays and matrices) on `unwrapPhase`, and symbolic `functionSingularities` in the CAS layer.
+
+### Added
+
+- **Elementwise NumPy, MATLAB, Mathcad, and Mathematica arithmetic ufuncs (#1605):** added IEEE-754 float-bit operations (`copysign`, `signbit`, `ldexp`, `frexp`, `modf`, `nextafter`, `spacing`), division/remainder/rounding operations (`fmod`, `rem`, `divmod`, `idivide`, `quotient`, `rint`, `around`, `trunc`, `roundTo`, `floorTo`, `ceilTo`, `truncTo` with 1-arg/2-arg `Unit` support, `integerPart`, `fractionalPart`, `mixedFractionParts`, and array/Matrix/broadcasting support on `floorDivide`), exponential/log/real-domain/power/angle/Bessel operations (`exp2`, `logaddexp`, `logaddexp2`, `reciprocal`, `reallog`, `realsqrt`, `realpow`, `ln0`, `fabs`, `realAbs`, `realSign`, `floatPower`, `hypotElementwise`, `i0`, `absArg`, `angle`, `realIfClose`), bitwise/packing/indicator/analysis helpers (`bitget`, `bitset`, `bitwiseCount`, `packbits`, `unpackbits`, `heaviside`, `boole`, `unitize`, `rescale`, `ratios`, `cantorStaircase`, `numericalOrder`, `functionInjective`, `functionSign`), mathematical constants and symbolic values (`eulerGamma`, `glaisher`, `khinchin`, `goldenAngle`, `degreeRad`, `champernowneNumber`, `directedInfinity`, `complexInfinity`, `indeterminate`, `undefinedValue`), and coordinate/angle/rotation/triangle constructions (`fromPolarCoordinates`, `toPolarCoordinates`, `fromSphericalCoordinates`, `toSphericalCoordinates`, `vectorAngle`, `planarAngle`, `polygonAngle`, `dihedralAngle`, `solidAngle`, `polyhedronAngle`, `eulerMatrix`, `rollPitchYawMatrix`, `angleVector`, `anglePath`, `anglePath3D`, `angleBisector`, `circlePoints`, `triangleConstruct`), exported from `@danielsimonjr/mathts-arithmetic` and re-exported from `@danielsimonjr/mathts-functions` with pinned NumPy 2.5.5 / SciPy 1.18.1 / SymPy 1.14.0 / mpmath 1.3.0 differential oracle fixtures.
+
+### Added
+
+- **Array creation and coordinate grids (`#1604` / `FN-ARR-1`):** added NumPy, MATLAB, and Mathcad array builders to `@danielsimonjr/mathts-functions`: numeric ranges (`linspace`, `logspace`, `geomspace`, `arange`, `logpts`, `freqspace`), coordinate grids (`meshgrid`, `ndgrid`, `indices`, `fromfunction`), shaped fills (`full`, `empty`, `fullLike`, `onesLike`, `zerosLike`, `emptyLike`), matrix & repetition builders (`eye`, `tri`, `diagflat`, `diagMatrix`, `repmat`, `repelem`, `block`), and array coercion/checks (`array`, `asarray`, `asarrayChkfinite`, `ascontiguousarray`, `copyArray` / `copy`), all guarded by `assertAllocSize` and leaving mathjs-compatible `identity`, `diag`, `range`, `ones`, and `zeros` unchanged.
+
+### Documented
+
+- **Honest JSDoc on `tensorEigWasm` and `tensorSvdWasm` (#1803 Wave 0.5):** updated the JSDoc comments in `tensor/src/operations/eig.ts` and `tensor/src/operations/svd.ts` to clarify that the AssemblyScript WASM eig/svd kernels were removed (measured slower than JS) and that `eigWasm` / `svdWasm` are async JS shims delegating to the pure-JS `eig` / `svd` implementations, kept async for API compatibility with the same results as `tensorEig` / `tensorSvd`.
+
+### Changed
+
+- **Flat synchronous `matmul` WASM SIMD routing (#1803 Wave 0.2):** Route `matmul(a, aRows, aCols, b, bCols)` in `@danielsimonjr/mathts-arithmetic` through the AssemblyScript WASM SIMD GEMM kernel (`wasmBackend.multiply` via `DenseMatrix.multiply`) when `aRows * aCols * bCols >= 13,824` multiply-adds (reading the `multiply` threshold from `backendManager` in `@danielsimonjr/mathts-matrix`), WASM is initialized and enabled, and `isDeterministic()` is off; `matmul` remains synchronous (`Float64Array`, never a `Promise`) at every size, preserves exact `matmulSequential` length validation errors, and stays on `matmulSequential` with zero wrapper allocations below the cut or when WASM is unavailable/disabled. `computePool.matmul` (named op `'matmul'`, threshold `7,077,888` multiply-adds) remains the async worker-pool path.
+
+### Changed
+
+- **Public `DenseMatrix.multiply` and `matrix.multiply` WASM SIMD routing (#1803 Wave 0.1):** Route dense matrix products with `rows(A) * cols(A) * cols(B) >= 13,824` flops through `wasmBackend.multiply` (`matrix_multiply_simd_ptr`) when the AssemblyScript WASM backend is ready and deterministic mode (`isDeterministic()`) is off, via an internal registration seam (`matrix/src/types/dense/multiply-hook.ts`) that avoids a `DenseMatrix` ↔ `BackendManager` import cycle; below `13,824` flops, when WASM is unloaded/disabled, or in deterministic mode, execution stays on raw `Float64Array` `gemmF64` with zero extra `DenseMatrix` wrapper allocations. Also read contiguous `DenseMatrix` backing buffers directly in `WASMBackend.multiply` via `denseContiguousData`.
+
+### Changed
+
+- **Inline ARC4-drop[256] PRNG and drop `seedrandom` dependency (#1804, DR-6):** `@danielsimonjr/mathts-statistics` now uses an inlined ARC4-drop[256] generator bit-for-bit identical to `seedrandom@3.0.5`'s default export, removing the `seedrandom` runtime dependency. Seeded `random`, `randomInt`, `pickRandom`, and `createRng` sequences are unchanged; `null` seeds stay unreproducible.
+
+### Changed
+
+- **Remove unused `bignumber.js` dependency from `@danielsimonjr/mathts-functions` (#1804, DR-5):** retarget the type-only `BigNumber` imports in `pinv` and `sqrtm` to `@danielsimonjr/mathts-core` and drop `bignumber.js` from `functions/package.json` and `bun.lock`. No runtime or public API change.
+
+### Changed
+
+- **Inline event emitter and remove `tiny-emitter` dependency (#1804, DR-3):** replaced the `tiny-emitter` runtime dependency in `@danielsimonjr/mathts-functions` (`functions/src/factories/emitter.ts`) with a closure-backed `Map` emitter preserving `tiny-emitter@2.1.0` registration, snapshot-during-emit, `once`/`off` identity, and strict `this` semantics while keeping listener storage private.
+
+### Changed
+
+- **Replace `js-yaml` with `yaml` in dependency-graph and workflow tooling (#1804, DR-11):** switched `tools/create-dependency-graph/create-dependency-graph.ts` from `js-yaml`'s `dump` to `yaml`'s `stringify` (already depended on by `@danielsimonjr/mathts-workbook`) and `tools/test/site-workflow.test.mjs` from `js-yaml`'s `load` to `yaml`'s `parse`, removing `js-yaml` (and its transitive `argparse` dependency) from root `devDependencies`, root `overrides`, `bun.lock`, and `tools/create-dependency-graph`.
+
+### Changed
+
+- **Inline `escapeLatex` and drop `escape-latex` runtime dependency (DR-1, Refs #1804):** replaced the `escape-latex` package import in `@danielsimonjr/mathts-expression` (`expression/src/node/serialization/latex.ts`) with a local implementation matching `escape-latex@1.2.0` (`preserveFormatting: true`), removed `expression/src/escape-latex.d.ts`, and removed `escape-latex` from `@danielsimonjr/mathts-functions` `dependencies`.
+
 ### Fixed
 
 - **Unit support in numeric routines and clear dimension errors (#1603):**

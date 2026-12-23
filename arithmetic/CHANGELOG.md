@@ -1,5 +1,58 @@
 # @danielsimonjr/mathts-arithmetic
 
+## 0.4.0
+
+### Minor Changes
+
+- 8086028: Implement linear algebra options, batched/page operations, and missing decompositions parity part 1 (#1703): Cholesky/LU/QR/Schur/SVD/structured decompositions (`chol`, `cholFlag`, `choFactor`/`cho_factor`, `choSolve`/`cho_solve`, `choleskyBanded`/`cholesky_banded`, `choSolveBanded`/`cho_solve_banded`, `luFactor`/`lu_factor`, `planerot`, `qrUpdate`/`qrInsert`/`qrDelete` + aliases, `ordschur`, `ordqz`, `ordeig`, `rsf2csf`, `cdf2rdf`, `eigh`, `eigvalsh`, `svdvals`, `eigsK`, `gsvd`, `condeig`, `svdappend`, `svdsketch`, `balance`, `bunchKaufman`, `coreNilpotentDecomposition`, `clarksonWoodruffTransform`), extended options on `cholesky`, `qr`, `svd`, `cond`, `lstsq`, `eig`, `eigvals`, `schur`, `ldl`, `linsolve`, `funm`, `norm`, and `outer`, matrix utilities (`adjugate`, `minors`, `permanent`, `bandwidth`, `rcond`, `normest`, `vecnorm`, `expmv`, `lscov`, `decomposition`, `mpower`, `innerProduct`, `traceOffset`, `Band`, `CenterArray`, `ComponentExpand`), and MATLAB/NumPy/Wolfram page and batched linear algebra operations (`page*`, `*Batched`, `Array*`).
+- 7e29a12: Complete elementwise NumPy, MATLAB, Mathcad, and Mathematica arithmetic ufuncs, float-bit helpers, step/half-even rounding, real-domain operations, bitwise/packing helpers, mathematical constants, symbolic infinity quantities, and coordinate/angle/triangle constructions (#1605).
+- 7655496: Complete descriptive statistics parity batch 1/3 (`STAT-4-p1`, 90 rows across NumPy 2.5.5, SciPy 1.18.1, MATLAB, Mathcad, and Wolfram Language): fix `pchip` end-slope defect by delegating to the canonical three-point Fritsch-Carlson evaluator and add the unified `Interpolation` front door; extend `corr`, `cov`, `corrcoef`, `iqr`, `kurtosis`, `skewness`, `rankdata`, `zscore`, `quantileSeq`, `ecdf`, `entropy`, `histogram`, `trimmedMean`, `mad`, `mode`, `median`, `mean`, `std`, `variance`, `min`, and `max` with backward-compatible NumPy/SciPy/MATLAB options and strict unknown-option validation; and add `quantile`, `prctile`, `Quartiles`, `InterquartileRange`, `percentileofscore`, `median_abs_deviation`, `trimmean`, `boxcox`, `boxcox_llf`, `boxcox_normmax`, `boxcox_normplot`, `binned_statistic`, `binned_statistic_2d`, `binned_statistic_dd`, `hist`, `bounds`, `MinMax`, `maxWithIndex`, `minWithIndex`, `maxk`, `mink`, `rms`, `RootMeanSquare`, `rmse`, `mape`, `Counts`, `tabulate`, `crosstab`, `grpstats`, `Cumulant`, `BiweightLocation`, `BiweightMidvariance`, `bayes_mvs`, `AugmentedSymmetricPolynomial`, `boxplot`, `boxplotgraph`, `corrcov`, `cholcov`, `nearcorr`, `robustcov`, `partialcorr`, `partialcorri`, `xcorr`, `xcov`, `AbsoluteCorrelation`, `BlomqvistBeta`, `mldivide`, `mrdivide`, `fit`, `statsAbs`/`rvAbs`, `AlternativeHypothesis`, `ConfidenceLevel`, `ConfidenceTransform`, `BarlowProschanImportance`, `CentralFeature`, `SpatialMedian`, `MeanPointDensity`, `EmptySpaceF`, `BesagL`, `BinnedVariogramList`, `Dendrogram`, `ClusterDissimilarityFunction`, `ClusteringMeasurements`, `AnomalyDetection`, `ComponentMeasurements`, `kde`, `EventSeries`, `TimeSeries`, `TimeSeriesForecast`, `FindFormula`, `EditDistance`, `SequenceCount`, and `Association` (#1683).
+- 9956377: Add the second part of the linear algebra parity work (#1704):
+  
+  - Exact and canonical forms: `HermiteReduce`, `HermiteDecomposition`, `SmithReduce`, `SmithDecomposition`, `PolynomialHermiteReduce`, `PolynomialHermiteDecomposition`, `PolynomialSmithReduce`, `PolynomialSmithDecomposition`, `PopovDecomposition`, `JordanReduce`, `FrobeniusReduce`, `FrobeniusDecomposition`, `RankDecomposition`, `RangeSpace`, `DrazinInverse`, `LDLDecomposition`, `PfaffianDet`, `EigenvalueDecomposition` and `OrderedSchurDecomposition`.
+  - Banded, circulant and Toeplitz problems and orthogonal factors: `eigBanded`, `eigvalsBanded`, `eighTridiagonal`, `eigvalshTridiagonal`, `solvehBanded`, `solveCirculant`, `matmulToeplitz`, `pinvh`, `cossin`, `diagsvd`, `qrMultiply`, `orthogonalProcrustes` and `matrixBalance`.
+  - Matrix functions: `coshm`, `sinhm`, `tanhm`, `tanm`, `expmFrechet` and `expmCond`.
+  - Stacks of arrays: `matvec` (the flat form stays), `vecmat`, `vecdot`, `multiDot`, `tensorinv`, `tensorsolve`, `matrixTranspose`, `pagepinv`, `pagelsqminnorm`, and the offset and axes of `diagonal`.
+  - Symbolic and structured arrays, cones, padding and lookups: `Vectors`, `Matrices`, `VectorSymbol`, `MatrixSymbol`, the four `Symbolic*Array` constructors, `Indexed`, `SymmetrizedArray`, `Symmetrize`, `TensorWedge`, `VectorGreater`, `VectorGreaterEqual`, `VectorLess`, `VectorLessEqual`, `PadLeft`, `PadRight`, `UnitVector`, `TargetStructure`, `Span`, `NonThreadable`, `vec` and `vhlookup`.
+  - `NMaxValue` and `NArgMax`, the option `normalized` of `OrthogonalMatrixQ` and `UnitaryMatrixQ`, and the name `LinAlgError` for `NumericError`.
+- b6c1673: Units in the fitting, interpolation, rounding and matrix routines (#1639): `polyFit`, `polyfit`, `linregress`, `leastSquares`, `lstsq`, `linsolve`, `curvefit`, `levenbergMarquardt`, the interpolation and spline functions, `round`/`floor`/`ceil`/`fix` with one argument, and `mod` convert the units of their arguments and return Units. A wrong dimension throws a `DimensionError`.
+- 9956377: NumPy reductions along axes (#1609). `sum`, `prod`, `mean`, `median`, `max`, `min`, `std`, `variance`, `ptp` and the `nan*` reductions accept `axis`, `keepdims`, `where`, `initial`, `dtype` and `out` where NumPy does; `sum` also accepts the MATLAB flags `'omitnan'`, `'all'`, `'native'` and `'double'`. `cumsum` and `cumprod` accept `axis`, `dtype` and `includeInitial`, and `weightedMean` accepts `axis`, `keepdims` and `returned`. New functions: `argmax`, `argmin`, `nanargmax`, `nanargmin`, `countNonzero`, `nanmax`, `nanmin`, `nansum`, `nanprod`, `nancumsum`, `nancumprod`, `cumulativeSum`, `cumulativeProd`, `percentile`, `nanpercentile`, `nanquantile`, `amax` and `amin`.
+
+### Patch Changes
+
+- 91ea441: Route flat synchronous `matmul(a, aRows, aCols, b, bCols)` through the AssemblyScript WASM SIMD GEMM kernel at `aRows * aCols * bCols >= 13,824` flops when WASM is initialized (`backendManager.initialize()`), enabled, and deterministic mode is off, staying synchronous at every size and keeping sub-threshold or fallback calls on `matmulSequential` with zero wrapper allocations (Refs #1803 Wave 0.2).
+- 9956377: Mathcad worksheets: `parse(text, { worksheet: true })`, `createWorksheet` and `worksheet()`, numeric and symbolic operators, feet-inch, DMS and clock formats, CSV/PRN text and tables with units. A unit name now wins over the scipy constant of the same name in `evaluate`, `5 min` and `1 degree` are units although functions have these names, `2 dBm` is a level of 2 dBm, and compat reads these names as mathjs does (#1711).
+- Updated dependencies [3ba73ff]
+- Updated dependencies [7e29a12]
+- Updated dependencies [7e29a12]
+- Updated dependencies [b6c1673]
+- Updated dependencies [8086028]
+- Updated dependencies [903097d]
+- Updated dependencies [3daae79]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [0e06193]
+- Updated dependencies [134ff20]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [23e73b6]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [a18eac6]
+- Updated dependencies [cd764a6]
+- Updated dependencies [7655496]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [b6c1673]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-matrix@0.16.0
+  - @danielsimonjr/mathts-core@0.33.0
+  - @danielsimonjr/mathts-parallel@0.14.0
+
 ## 0.3.0
 
 ### Minor Changes

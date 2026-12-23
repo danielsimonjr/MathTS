@@ -1,5 +1,51 @@
 # @danielsimonjr/mathts-geometry
 
+## 0.3.0
+
+### Minor Changes
+
+- 7655496: Implement computational geometry and regions parity batch #1658 (26 Mathematica functions): surface and solid primitives (`sphere`, `sphericalShell`, `tetrahedron`, `torus`, `tube`), triangle construction and centers (`sssTriangle`, `triangleCenter`), exact winding numbers and winding-rule polygons (`windingCount`, `windingPolygon`), region predicates (`solidRegionQ`, `spatialObservationRegionQ`), mesh smoothing, triangulation, subdivision, truncation, and uniform polyhedra (`smoothMesh`, `triangulateMesh`, `subdivisionRegion`, `truncatedPolyhedron`, `uniformPolyhedron`), boolean and Euclidean distances (`squaredEuclideanDistance`, `sokalSneathDissimilarity`, `yuleDissimilarity`), homogeneous transforms (`transformationFunction`, `transformationMatrix`), spatial point filtering and boundary correction (`spatialPointSelect`, `spatialBoundaryCorrection`), unconstrained parameter descriptors (`unconstrainedParameters`), and offline geodesic/circuity travel estimates (`travelDistance`, `travelTime`).
+- 7e29a12: Add N-D computational geometry (`ConvexHull`, `convhulln`, `Delaunay`, `delaunayn`, `Voronoi`, `voronoin`, `KDTree`, `cKDTree`, `BrayCurtisDistance`, `CanberraDistance`, `CorrelationDistance`, `CosineDistance`), 3-D/affine transforms (`Rotation`, `RigidTransform`, `AffineTransform`, `ScalingTransform`, `TranslationTransform`), MATLAB `Triangulation` / `AlphaShape` / `Polyshape` APIs, and Mathematica `Region` / Platonic solid / seeded random point / geometric scene APIs (#1655).
+- 134ff20: Computational geometry and regions, part 3/4 (#1657): mesh cell queries, annotations, refinement and repair; region relations, moments, offsets, curvature, fits, conversions and shortest paths; polygon and polyhedron structure; random polygons and polyhedra; fractal meshes and space-filling curves; reflection, shear and rescaling transforms; `RotationSpline`; more `RigidTransform` conversions; `NeedlemanWunschSimilarity`, `PointDensityFunction` and `PointStatisticFunction`. `RigidTransform.from_matrix` now rejects a last row other than `[0, 0, 0, 1]`.
+- a7b03ba: Add Mathcad graphing and plot data helpers (#1713): `polar` plots (SVG and TikZ), `createMesh` and `createSpace` 3-D generators (with `Unit` support and direct `surface`/`curve3d` integration), and the six coordinate converters (`pol2xy`, `xy2pol`, `cyl2xyz`, `xyz2cyl`, `sph2xyz`, `xyz2sph`).
+- 7655496: Implement computational geometry and regions parity batch #1656 (90 Mathematica functions): region primitives (`emptyRegion`, `fullRegion`, `affineSpace`, `affineHalfSpace`, `halfPlane`, `hyperplane`, `infinitePlane`, `annulus`, `diskSegment`, `cuboid`, `cylinder`, `cone`, `ellipsoid`, `filledTorus`, `conicHullRegion`), CSG Boolean regions & predicates (`csgRegion`, `csgRegionQ`, `csgRegionTree`, `boundedRegionQ`, `constantRegionQ`, `convexRegionQ`, `boundaryMeshRegionQ`, `canonicalizeRegion`, `inverseTransformedRegion`), triangles/spheres/polygons/rotations (`aasTriangle`, `asaTriangle`, `circleThrough`, `circumscribedBall`, `circumsphere`, `inscribedBall`, `insphere`, `collinearPoints`, `coplanarPoints`, `crossingCount`, `crossingPolygon`, `innerPolygon`, `canonicalizePolygon`, `eulerAngles`), meshes & polyhedra (`adjacentMeshCells`, `arrayMesh`, `boundaryMesh`, `boundaryDiscretizeRegion`, `discretizeRegion`, `concaveHullMesh`, `connectedMeshComponents`, `dimensionalMeshComponents`, `eulerCharacteristic`, `findMeshDefects`, `gradientFittedMesh`, `convexPolyhedronQ`, `canonicalizePolyhedron`, `dualPolyhedron`, `augmentedPolyhedron`, `beveledPolyhedron`, `innerPolyhedron`), fractals & curve reconstruction (`cantorMesh`, `hilbertCurve`, `kochCurve`, `findCurvePath`), distances & morphology (`binaryDistance`, `damerauLevenshteinDistance`, `diceDissimilarity`, `jaccardDissimilarity`, `featureDistance`, `canonicalWarpingDistance`, `distanceTransform`, `geodesicDilation`, `geodesicErosion`, `geodesicOpening`, `geodesicClosing`, `geometricMeanFilter`), geodesy & spherical astronomy (`geoPosition`, `latitude`, `longitude`, `latitudeLongitude`, `geoBounds`, `geoBoundingBox`, `geoDirection`, `geoDisplacement`, `geoDestination`, `astroPosition`, `astroAngularSeparation`), and projective/geometric scene transforms (`linearFractionalTransform`, `inverseFunction`, `annotation`, `geometricAssertion`, `geometricTest`, `geometricStep`, `geometricSolveValues`, `geometricTransformation`).
+
+### Patch Changes
+
+- Updated dependencies [3ba73ff]
+- Updated dependencies [7e29a12]
+- Updated dependencies [f1eaf4b]
+- Updated dependencies [7e29a12]
+- Updated dependencies [9956377]
+- Updated dependencies [b6c1673]
+- Updated dependencies [8086028]
+- Updated dependencies [903097d]
+- Updated dependencies [3daae79]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [0e06193]
+- Updated dependencies [134ff20]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [23e73b6]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [a18eac6]
+- Updated dependencies [cd764a6]
+- Updated dependencies [7655496]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [b6c1673]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-matrix@0.16.0
+  - @danielsimonjr/mathts-core@0.33.0
+  - @danielsimonjr/mathts-trigonometry@0.3.0
+  - @danielsimonjr/mathts-parallel@0.14.0
+
 ## 0.2.1
 
 ### Patch Changes

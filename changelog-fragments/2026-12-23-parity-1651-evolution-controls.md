@@ -1,3 +1,0 @@
-### Added
-
-- **Evolution controls of symbolic regression (#1651, 33 rows):** `runScalarSearch`, `searchScalars` and `SymbolicRegressor` take `mutationWeights`, `mutations`, `defaultMutations`, `plugins`, `defaultPlugins`, `topn`, `hofMigration`, `fractionReplacedHof`, `fractionReplacedGuesses`, `annealingDecay`, `mutationAttempts`, `skipMutationFailures` and `mutateConstantNegateProbability`. `evolution: 'regularized'` runs the evolution of SymbolicRegression.jl, with its annealed acceptance and plugins. The default search is unchanged for a given seed. `BacksolveMutation` solves a subtree for the value that the target needs.

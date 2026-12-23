@@ -1,5 +1,40 @@
 # @danielsimonjr/mathts-trigonometry
 
+## 0.3.0
+
+### Minor Changes
+
+- f1eaf4b: Add degree-based trigonometry (`sind`, `cosd`, `tand`, `cotd`, `secd`, `cscd`, `asind`, `acosd`, `atand`, `acotd`, `asecd`, `acscd`, `atan2d`), pi-scaled trigonometry (`sinpi`, `cospi`), array/matrix support for `toRadians` and `toDegrees`, MATLAB coordinate conversions (`cart2pol`, `pol2cart`, `cart2sph`, `sph2cart`), Mathematica/Mathcad trigonometric variants (`gudermannian`, `inverseGudermannian`, `haversineFn`, `inverseHaversine`, `dmsList`, `fromDMS`, `sincUnnormalized`), `unwrapPhase` `{ discont, axis, period }` options, and CAS `functionSingularities` (#1606).
+- 9956377: Add the conventions of MATLAB, Mathcad, Mathematica, NumPy and SciPy as options and separate names (#1712). No default changes. New names: `atan2xy(x, y)`, `gammaincc`, `factorInteger` (`[prime, exponent]` pairs), `DivisorSigma(k, n)` and the Mathcad functions `dhypergeom`, `phypergeom`, `qhypergeom` and `rhypergeom` in the order `(m, a, b, n)`. New options: `sinc(x, { normalized: false })`, the Hyndman-Fan types 1 to 9 as `method` of `quantile`, `prctile`, `Quartiles` and `InterquartileRange`, and `fitDistribution(name, data, { unbiased, parameterization })`.
+
+### Patch Changes
+
+- Updated dependencies [3ba73ff]
+- Updated dependencies [7e29a12]
+- Updated dependencies [7e29a12]
+- Updated dependencies [b6c1673]
+- Updated dependencies [8086028]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [0e06193]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [23e73b6]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [cd764a6]
+- Updated dependencies [7655496]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [b6c1673]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-matrix@0.16.0
+  - @danielsimonjr/mathts-core@0.33.0
+
 ## 0.2.6
 
 ### Patch Changes

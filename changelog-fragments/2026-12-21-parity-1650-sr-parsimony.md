@@ -1,8 +1,0 @@
-### Added
-
-- **Parsimony, custom complexity, iteration budget, cycles per generation, warm-up maxSize, and predicate early stopping for symbolic regression (#1650):**
-  - Widened `earlyStop` (`ScalarEarlyStopOptions`) to `{ loss?, generations?, when?: (loss, complexity) => boolean }` (at least one of `loss` or `when`; `generations` defaults to `1`), evaluating `when` over the Pareto-front hall rows after each generation while keeping the existing `{ loss, generations }` form unchanged.
-  - Added constant `parsimony` (`>= 0`, default `0`) to add `parsimony * complexity` to the ranking cost used in tournament selection (including under `adaptiveParsimony`), elitist population/migration truncation, and same-key hall survival without altering reported `ScoredCandidate.loss`.
-  - Added `complexityOf?: (node: ScalarNode) => number` (mutually exclusive with `complexityWeights`) to route custom tree complexity into the hall of fame, truncation tie-break, constant/adaptive parsimony, and `earlyStop.when`.
-  - Added `iterations` (finite integer `>= 1`, reporting `stopReason: 'max-iterations'`) and `cyclesPerGeneration` (finite integer `>= 1`, default `1`) so `maxEvaluations` is optional when `iterations` is set and islands breed multiple batches before migrating (`(1 + iterations * cyclesPerGeneration) * populations * populationSize` uncapped evaluations).
-  - Added `warmupMaxSize` (`ScalarWarmupMaxSizeOptions`: `{ generations, startSize? }`) and optional `effectiveMaxSize` parameter on `scalarGrammarAccepts` (`@danielsimonjr/mathts-expression`) to linearly ramp effective raw-node `maxSize` from `min(3, grammar.maxSize)` to `grammar.maxSize`. All new options default to previous behavior so the seed-7 pin is bit-identical.

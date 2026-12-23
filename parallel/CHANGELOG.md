@@ -1,5 +1,33 @@
 # @danielsimonjr/mathts-parallel
 
+## 0.14.0
+
+### Minor Changes
+
+- 134ff20: Implement parity issue #1649: scalar trees are evaluated column by column. Add the option `autodiff: 'forward' | 'reverse'` of `compileScalarGradient`, `compileScalarVariableGradient`, `evalDiffTreeArray`, `fitScalarParameters` and the search `fit` options, and the options `procs`, `parallelism` and `refits` of the search option `parallel`. `WorkerPool` takes `{ workerType: 'process' }` to start child processes.
+- a18eac6: Add caller-opt-in multi-start Nelder-Mead worker fan-out (`ComputePool.multiStartMinimizeFanOut`, `multiStartNelderMeadChunk`, and `parallelGlobalMinimize` with `{ workerCount }`) while keeping synchronous `globalMinimize` unchanged (`#1803` Wave 4.3).
+- a18eac6: Add worker-pool accelerated `parallelKendallTau` and `parallelTheilSen` async siblings backed by balanced pair-band `ComputePool.kendallTauPairs` and `ComputePool.theilSenSlopes` (Wave 4.2, #1803).
+
+### Patch Changes
+
+- 3daae79: Vendor `@danielsimonjr/workerpool@10.2.2` into `parallel/vendored-workerpool/` and drop the external `workerpool` runtime dependency (DR-10).
+- Updated dependencies [7e29a12]
+- Updated dependencies [7e29a12]
+- Updated dependencies [b6c1673]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [cd764a6]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-core@0.33.0
+
 ## 0.13.0
 
 ### Minor Changes

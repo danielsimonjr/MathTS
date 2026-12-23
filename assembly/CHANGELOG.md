@@ -1,5 +1,17 @@
 # @danielsimonjr/mathts-wasm
 
+## 0.6.0
+
+### Minor Changes
+
+- 7e29a12: Extend special functions to complex and extended domains (Faddeeva `wofz`, complex `erf`/`erfc`/`erfi`/`erfcx`/`dawson`, complex/scaled Bessel and Airy families, negative-`m` and complex elliptic integrals, complete `ellipticPi`, complex Lambert W and Fresnel, analytic continuation for `hyp0f1`/`hyp1f1`/`hyp2f1`/`pFq`/`polylog`/`lerchPhi`, arbitrary-order Kelvin/Mathieu/parabolic-cylinder/spheroidal/Legendre families, SciPy aliases, ND weighted `logsumexp`, `bernoulliNumbers`, `combinations` options, and CAS special-function rules) (#1627).
+- a18eac6: Add import-free AssemblyScript WASM kernels for pairwise squared distances / k-means assignment (`distance.ts`), CSR sparse matrix-vector multiply / PageRank / eigenvector centrality (`spmv.ts`), and N-D multilinear interpolation gather (`interpn.ts`), wired behind measured Node 22 size bands (`#1803` Waves 3.1–3.3).
+
+### Patch Changes
+
+- 9956377: Fix special functions that returned a wrong value without a message where a series, a continued fraction or a quadrature stopped at a fixed number of terms, and numeric `limit` where its samples had not converged.
+- a18eac6: Add pointer-ABI AssemblyScript array drivers (`chebyshev_t_ptr`, `legendre_p_ptr`) and measured `WASM_DISPATCH_POLICY` bands (`min: 1024`) for `chebyshevT` and `legendreP` on `Float64Array` inputs when WASM is loaded (Refs #1803).
+
 ## 0.5.3
 
 ### Patch Changes

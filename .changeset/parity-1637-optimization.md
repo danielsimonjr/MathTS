@@ -1,5 +1,0 @@
----
-'@danielsimonjr/mathts-functions': minor
----
-
-Add mixed-integer, quadratic and cone programming, convex optimization, global optimization and problem-based optimization: `milp`, `intlinprog`, `coneprog`, `secondordercone`, `conicOptimization`, `secondOrderConeOptimization`, `semidefiniteOptimization`, `convexOptimization`, `robustConvexOptimization`, `geometricOptimization`, `linearFractionalOptimization`, `parametricConvexOptimization`, `SensitivityAnalysis`, `optimwarmstart`, `fgoalattain`, `fminimax`, `findiis`, `basinhopping`, `dualAnnealing`, `direct`, `brute`, `shgo`, `ga`, `gamultiobj`, `paretosearch`, `particleswarm`, `patternsearch`, `simulannealbnd`, `surrogateopt`, `MultiStart`, `GlobalSearch`, `linearSumAssignment`, `quadraticAssignment`, `Bounds`, `LinearConstraint`, `NonlinearConstraint`, `optimvar`, `optimproblem`, `eqnproblem` and the functions that work on them. `linprog` and `quadprog` return multipliers on request, `linprog` has an interior-point and a dual-simplex method, and `differentialEvolution` has every SciPy strategy, constraints and integer variables (#1637).

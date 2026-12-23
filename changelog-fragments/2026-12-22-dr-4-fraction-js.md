@@ -1,1 +1,0 @@
-- Remove the `fraction.js` runtime dependency from `@danielsimonjr/mathts-functions` by inlining a self-contained Farey-sequence and fraction-notation parser (`parseFractionInput`) and moving `fraction.js` to `@danielsimonjr/mathts-compat` `devDependencies` (bundled for mathjs 15.3.0 parity). (Refs #1804, DR-4)

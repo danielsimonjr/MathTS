@@ -1,5 +1,32 @@
 # @danielsimonjr/mathts-units
 
+## 0.10.0
+
+### Minor Changes
+
+- 7e29a12: Expand unit systems, unit registry breadth, CODATA 2022 `physical_constants`, Wolfram quantity/uncertainty APIs, currency/inflation helpers, unitary matrix operations, unit-aware plot axes, symbolic `rewrite`, and Pythagorean trig simplification (#1709).
+- b6c1673: `VectorAround` for correlated uncertain quantities, propagation of its covariance through `AroundReplace`, and `year` and `Julian_year` in `scipyConstants` (#1710).
+- 9956377: Mathcad worksheets: `parse(text, { worksheet: true })`, `createWorksheet` and `worksheet()`, numeric and symbolic operators, feet-inch, DMS and clock formats, CSV/PRN text and tables with units. A unit name now wins over the scipy constant of the same name in `evaluate`, `5 min` and `1 degree` are units although functions have these names, `2 dBm` is a level of 2 dBm, and compat reads these names as mathjs does (#1711).
+
+### Patch Changes
+
+- Updated dependencies [7e29a12]
+- Updated dependencies [7e29a12]
+- Updated dependencies [b6c1673]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [cd764a6]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-core@0.33.0
+
 ## 0.9.1
 
 ### Patch Changes

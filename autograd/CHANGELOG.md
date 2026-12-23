@@ -1,5 +1,33 @@
 # @danielsimonjr/mathts-autograd
 
+## 0.7.4
+
+### Patch Changes
+
+- Updated dependencies [f24baca]
+- Updated dependencies [7e29a12]
+- Updated dependencies [76f1abe]
+- Updated dependencies [7e29a12]
+- Updated dependencies [e38a8f7]
+- Updated dependencies [b6c1673]
+- Updated dependencies [3a30ee9]
+- Updated dependencies [8086028]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [cd764a6]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [cf3396a]
+- Updated dependencies [d496cf8]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-tensor@0.6.0
+  - @danielsimonjr/mathts-core@0.33.0
+
 ## 0.7.3
 
 ### Patch Changes
