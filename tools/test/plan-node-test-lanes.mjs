@@ -1,8 +1,25 @@
+/**
+ * Prints the job matrices of the Node test lanes for `$GITHUB_OUTPUT`: `matrix` (Node 22) and
+ * `matrix24` (Node 24). The lanes of one matrix run every work item of `run-vitest-node.mjs`
+ * exactly once.
+ *
+ * - Full tier (`FULL_SUITE=true`): four lanes on each Node version.
+ * - Changed files of a pull request (`CHANGED_PR=true`): lanes on Node 22 by changed package.
+ * - Otherwise one lane.
+ */
 import { execFileSync } from 'node:child_process';
 
-const ordinary = { check: 'Node 22 test execution', 'node-version': '22.x', lane: 'all' };
-const include = [ordinary];
-if (process.env.CHANGED_PR === 'true') {
+/** The name of a job; the lane that also runs the dist smoke test has the plain name. */
+const entry = (node, lane, suite) => ({
+  check: suite ? `Node ${node} ${suite} tests` : `Node ${node} test execution`,
+  'node-version': `${node}.x`,
+  lane,
+});
+
+const compatLanes = (node) =>
+  ['compat-first', 'compat-last'].map((lane) => entry(node, lane, lane));
+
+function changedLanes() {
   const paths = execFileSync(
     'git',
     [
@@ -18,13 +35,26 @@ if (process.env.CHANGED_PR === 'true') {
     { encoding: 'utf8' }
   ).split('\0');
   if (paths.some((path) => path.startsWith('functions/src/'))) {
-    ordinary.lane = 'rest';
-    include.push({ check: 'Node 22 functions tests', 'node-version': '22.x', lane: 'functions' });
-  } else if (paths.some((path) => path.startsWith('compat/src/'))) {
-    ordinary.lane = 'without-compat';
-    for (const lane of ['compat-first', 'compat-last']) {
-      include.push({ check: 'Node 22 ' + lane + ' tests', 'node-version': '22.x', lane });
-    }
+    return [entry(22, 'rest'), entry(22, 'functions', 'functions')];
   }
+  if (paths.some((path) => path.startsWith('compat/src/'))) {
+    return [entry(22, 'without-compat'), ...compatLanes(22)];
+  }
+  return [entry(22, 'all')];
 }
-console.log('matrix=' + JSON.stringify({ include }));
+
+const fullLanes = (node) => [
+  entry(node, 'others'),
+  entry(node, 'functions', 'functions'),
+  ...compatLanes(node),
+];
+
+const full = process.env.FULL_SUITE === 'true';
+const node22 = full
+  ? fullLanes(22)
+  : process.env.CHANGED_PR === 'true'
+    ? changedLanes()
+    : [entry(22, 'all')];
+const node24 = full ? fullLanes(24) : [entry(24, 'all')];
+console.log('matrix=' + JSON.stringify({ include: node22 }));
+console.log('matrix24=' + JSON.stringify({ include: node24 }));

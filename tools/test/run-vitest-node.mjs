@@ -31,6 +31,9 @@
  * commit `<base>` affect (vitest `--changed`), and an item with no such file passes. A pull
  * request uses it. Without the argument, every test file runs.
  *
+ * `RUN_VITEST_NODE_LANE` limits the run to one lane of the suite (see `LANES`), so that CI splits
+ * it over several jobs.
+ *
  * Prerequisite: `bun run build:wasm && bun run build`.
  */
 import { spawn } from 'node:child_process';
@@ -254,25 +257,32 @@ console.log(
     `shardFunctions=${shardFunctions} changedSince=${changedSince ?? 'none (every test file)'}`
 );
 
-if (
-  !['all', 'functions', 'rest', 'without-compat', 'compat-first', 'compat-last'].includes(lane) ||
-  (lane !== 'all' && !changedSince)
-) {
-  throw new Error('A split Node test lane requires --changed and a known lane');
-}
-const items = collectItems().filter((item) => {
-  if (lane === 'all') return true;
-  if (lane === 'functions' || lane === 'rest')
-    return (item.cwd === join(repoRoot, 'functions')) === (lane === 'functions');
-  const compat = item.cwd === join(repoRoot, 'compat');
-  if (lane === 'without-compat') return !compat;
-  if (!compat) return false;
+const inFunctions = (item) => item.cwd === join(repoRoot, 'functions');
+const inCompat = (item) => item.cwd === join(repoRoot, 'compat');
+/** True for the compat shards 1 and 2, false for 3 and 4. */
+function isFirstCompatHalf(item) {
   const shard = item.args.find((arg) => arg.startsWith('--shard='));
   if (!['--shard=1/4', '--shard=2/4', '--shard=3/4', '--shard=4/4'].includes(shard))
     throw new Error('Split compat lanes require the four compat shards');
-  const first = shard === '--shard=1/4' || shard === '--shard=2/4';
-  return first === (lane === 'compat-first');
-});
+  return shard === '--shard=1/4' || shard === '--shard=2/4';
+}
+/**
+ * The work items of each lane. A job matrix (`plan-node-test-lanes.mjs`) combines lanes that
+ * together run every item once: `rest` + `functions`, `without-compat` + the two compat lanes, or
+ * `others` + `functions` + the two compat lanes.
+ * @type {Record<string, (item: Item) => boolean>}
+ */
+const LANES = {
+  all: () => true,
+  functions: inFunctions,
+  rest: (item) => !inFunctions(item),
+  'without-compat': (item) => !inCompat(item),
+  'compat-first': (item) => inCompat(item) && isFirstCompatHalf(item),
+  'compat-last': (item) => inCompat(item) && !isFirstCompatHalf(item),
+  others: (item) => !inFunctions(item) && !inCompat(item),
+};
+if (!Object.hasOwn(LANES, lane)) throw new Error(`Unknown Node test lane "${lane}"`);
+const items = collectItems().filter(LANES[lane]);
 if (items.length === 0) throw new Error(`No test work items in lane ${lane}`);
 const tempDir = mkdtempSync(join(tmpdir(), 'run-vitest-node-'));
 /** @type {{ label: string, ok: boolean, status: number | string, durationMs: number }[]} */
