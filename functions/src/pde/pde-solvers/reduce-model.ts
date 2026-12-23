@@ -14,7 +14,7 @@
 
 import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
 import { denseModalProject, sparseMatvec } from '../pde-core/sparse-builder.js';
-import { solveGeneralizedSymEig, symmetricJacobiEig } from '../pde-core/linear-solver.js';
+import { solveDenseGeneralizedSymEig } from '../pde-core/linear-solver.js';
 import type { PDEReduceOptions } from '../pde-core/types.js';
 import { assertFiniteNumberArray, assertPositiveInt } from '../pde-core/validation.js';
 import { FEMesh } from '../pde-mesh/fe-mesh.js';
@@ -25,6 +25,7 @@ import {
   type PDEModelView,
 } from '../pde-model/model-views.js';
 import { assembleFEMatrices } from '../pde-assembly/assemble.js';
+import { craigBamptonBasis, modalBasis } from './craig-bampton.js';
 
 /** Reconstruct full nodal vector `u = V * q + ud` from reduced coordinates `q`. */
 function reconstructFromBasis(
@@ -57,11 +58,11 @@ export class ReducedStructuralModel {
   readonly C: number[][];
   /** Reduced load vector `F_r` (length `r`). */
   readonly F: number[];
-  /** Retained modal basis columns `Basis[mode][fullDof]`. */
+  /** Basis columns `Basis[coordinate][fullDof]`: interface coordinates first, then modes. */
   readonly Basis: number[][];
   /** Particular Dirichlet lifting vector `ud`. */
   readonly DirichletLift: number[];
-  /** Natural angular frequencies `ω_k = √λ_k` of the retained modes. */
+  /** Natural angular frequencies `ω_k = √λ_k` of the reduced model. */
   readonly NaturalFrequencies: number[];
   /** Underlying finite-element mesh. */
   readonly Mesh: FEMesh;
@@ -105,7 +106,10 @@ export class ReducedStructuralModel {
 
   /** Solve reduced modal eigenproblem `K_r z = ω² M_r z`. */
   solveModal(): { frequencies: number[]; eigenvalues: number[]; modeShapes: number[][] } {
-    const { values, vectors } = symmetricJacobiEig(this.K);
+    const { eigenvalues: values, eigenvectors: vectors } = solveDenseGeneralizedSymEig(
+      this.K,
+      this.M
+    );
     return {
       eigenvalues: values,
       frequencies: values.map((v) => Math.sqrt(Math.max(0, v))),
@@ -197,11 +201,11 @@ export class ReducedThermalModel {
   readonly M: number[][];
   /** Reduced thermal load vector `F_r` (length `r`). */
   readonly F: number[];
-  /** Retained modal basis columns `Basis[mode][fullDof]`. */
+  /** Basis columns `Basis[coordinate][fullDof]`: interface coordinates first, then modes. */
   readonly Basis: number[][];
   /** Particular Dirichlet lifting vector `ud`. */
   readonly DirichletLift: number[];
-  /** Thermal decay eigenvalues `λ_k` of the retained modes. */
+  /** Thermal decay eigenvalues `λ_k` of the reduced model. */
   readonly Eigenvalues: number[];
   /** Underlying finite-element mesh. */
   readonly Mesh: FEMesh;
@@ -283,6 +287,10 @@ export class ReducedThermalModel {
  * Compute a modal / Craig-Bampton reduced-order model from an `FEModel` or
  * `PDEModel` (non-colliding counterpart to MATLAB `reduce(model, ...)`).
  *
+ * With `InterfaceNodes` or `Interfaces` the free degrees of freedom of those nodes
+ * are the first reduced coordinates; `Basis` holds their static constraint modes and
+ * then the lowest modes with a fixed interface.
+ *
  * Returns a {@link ReducedThermalModel} for thermal models and a
  * {@link ReducedStructuralModel} for structural or general models.
  */
@@ -342,17 +350,30 @@ export function reducePDEModel(
       ? [freqRange[0] * freqRange[0], freqRange[1] * freqRange[1]]
       : freqRange;
 
-  const { eigenvalues, eigenvectors } = solveGeneralizedSymEig(fem.Kc!, massReduced, eigRange);
-  const maxModes =
-    opts.NumModes !== undefined
-      ? Math.min(
-          assertPositiveInt('reducePDEModel', 'NumModes', opts.NumModes, 1),
-          eigenvectors.length
+  const numModes =
+    opts.NumModes === undefined
+      ? 10
+      : assertPositiveInt('reducePDEModel', 'NumModes', opts.NumModes, 1);
+  const interfaceNodes = new Set([
+    ...(opts.InterfaceNodes ?? []),
+    ...[opts.Interfaces ?? []].flat().flatMap((r) => r.Nodes),
+  ]);
+  for (const id of interfaceNodes) {
+    if (assertPositiveInt('reducePDEModel', 'InterfaceNodes', id, 1) > mesh.NumNodes) {
+      throw new RangeError(`reducePDEModel: interface node ${id} does not exist`);
+    }
+  }
+  const { basis: keptRedVecs, eigenvalues: keptVals } =
+    interfaceNodes.size > 0
+      ? craigBamptonBasis(
+          fem.Kc!,
+          massReduced,
+          fem.freeDofs!.map((dof) => interfaceNodes.has((dof % mesh.NumNodes) + 1)),
+          eigRange,
+          numModes
         )
-      : Math.min(10, eigenvectors.length);
-
-  const keptVals = eigenvalues.slice(0, maxModes);
-  const keptRedVecs = eigenvectors.slice(0, maxModes);
+      : modalBasis(fem.Kc!, massReduced, eigRange, numModes);
+  const maxModes = keptRedVecs.length;
 
   // Lift reduced basis vectors to full DOF space: v_full = B * v_red
   const B = fem.B!;

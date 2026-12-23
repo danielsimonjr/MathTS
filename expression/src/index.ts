@@ -65,26 +65,47 @@ export type { IndexLike } from './node/subset/stringSubset.js';
 export {
   SCALAR_BINARY_OPERATOR_NAMES,
   SCALAR_BINARY_OPERATORS,
+  SCALAR_NARY_OPERATOR_NAMES,
+  SCALAR_NARY_OPERATORS,
   SCALAR_OPERATORS,
   SCALAR_UNARY_OPERATOR_NAMES,
   SCALAR_UNARY_OPERATORS,
   getScalarBinaryOperator,
+  getScalarNaryOperator,
   getScalarOperator,
   getScalarOperatorByBridgeFn,
   getScalarUnaryOperator,
   hasScalarBinaryOperator,
+  hasScalarNaryOperator,
   hasScalarUnaryOperator,
 } from './scalar-tree/scalar-operators.js';
 export type {
-  ScalarBinaryDimensionRule,
+  CustomScalarOperatorName,
   ScalarBinaryOperatorName,
+  ScalarNaryOperatorName,
+  ScalarUnaryOperatorName,
+} from './scalar-tree/scalar-operators.js';
+export type {
+  ScalarArgumentDimensionRule,
+  ScalarBinaryDimensionRule,
   ScalarBinaryOperatorSpec,
   ScalarBridgeTarget,
+  ScalarNaryOperatorSpec,
   ScalarOperatorSpec,
+  ScalarOperatorTraits,
   ScalarUnaryDimensionRule,
-  ScalarUnaryOperatorName,
   ScalarUnaryOperatorSpec,
-} from './scalar-tree/scalar-operators.js';
+} from './scalar-tree/scalar-operator-spec.js';
+export {
+  defineScalarOperator,
+  isCustomScalarOperator,
+  listCustomScalarOperators,
+  removeScalarOperator,
+} from './scalar-tree/scalar-custom-operators.js';
+export type {
+  ScalarOperatorDefinition,
+  ScalarOperatorHandle,
+} from './scalar-tree/scalar-custom-operators.js';
 export {
   createScalarBuilder,
   SCALAR_FUNCTIONS,
@@ -110,6 +131,7 @@ export {
   scalarEquals,
 } from './scalar-tree/scalar-structure.js';
 export type { ScalarComplexityWeights } from './scalar-tree/scalar-structure.js';
+export { scalarTuple, scalarTupleParts } from './scalar-tree/scalar-tuple.js';
 export { enumerateScalars, scalarGrammarAccepts } from './scalar-tree/scalar-enumerate.js';
 export type {
   EnumerationBudget,

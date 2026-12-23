@@ -43,7 +43,8 @@ import {
 import { nelderMead } from '../../numeric/optimizers/local-optimizers.js';
 import { minimizeResult, type MinimizeMethod } from '../../numeric/optimize/minimize-dispatch.js';
 import type { HessianUpdateStrategy } from '../../numeric/optimize/hessian-updates.js';
-import { OptimizeResult, type SciPyConstraint } from '../../numeric/optimize/results.js';
+import type { ConstraintInput } from '../../numeric/optimize/constraint-objects.js';
+import { OptimizeResult } from '../../numeric/optimize/results.js';
 import { assertKnownOptions, type BoxBoundsInput } from '../../numeric/optimize/validation.js';
 import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
 import { validateClosureSource } from '../integration.js';
@@ -73,8 +74,11 @@ export interface MinimizeOptions {
   method?: MinimizeMethod;
   /** Box constraints `[lo, hi][]` or `{ lb, ub }`. */
   bounds?: BoxBoundsInput;
-  /** Equality / inequality constraints (`{ type: 'eq' | 'ineq', fun, jac? }[]`). */
-  constraints?: readonly SciPyConstraint[];
+  /**
+   * Equality / inequality constraints: `{ type: 'eq' | 'ineq', fun, jac? }` records,
+   * `LinearConstraint` or `NonlinearConstraint` objects; one or an array.
+   */
+  constraints?: ConstraintInput | readonly ConstraintInput[];
   /** Analytic gradient `(x) => number[]`. */
   jac?: (x: number[]) => number[];
   /** Alias for `jac`. */

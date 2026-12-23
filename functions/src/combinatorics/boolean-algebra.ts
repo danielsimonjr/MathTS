@@ -73,7 +73,7 @@ export interface BooleanTableOptions {
 // =============================================================================
 
 /** Type-aware truthiness matching `functions/src/typed/logical.ts`. */
-function isLogicalTruthy(x: unknown): boolean {
+export function isLogicalTruthy(x: unknown): boolean {
   if (x === null || x === undefined) return false;
   if (typeof x === 'boolean') return x;
   if (typeof x === 'number') return x !== 0 && !Number.isNaN(x);
@@ -650,7 +650,7 @@ function bigIntToBits(index: bigint, numRows: number): Uint32Array {
 }
 
 /** Resolve any {@link BooleanExprInput} into `{ vars, bits }` (bit-sliced ascending minterm table). */
-function resolveToBits(
+export function resolveToBits(
   expr: BooleanExprInput,
   explicitVars: readonly string[] | undefined,
   fnName: string
@@ -745,7 +745,8 @@ interface Implicant {
   mask: number; // 1 = don't-care bit
 }
 
-function popcount32(x: number): number {
+/** Number of 1-bits of a 32-bit word. */
+export function popcount32(x: number): number {
   let v = x >>> 0;
   v = v - ((v >>> 1) & 0x55555555);
   v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);

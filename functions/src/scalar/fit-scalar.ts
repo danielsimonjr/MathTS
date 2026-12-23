@@ -22,7 +22,14 @@ import {
   levenbergMarquardt,
   type LMOptions,
 } from '../numeric/optimizers/local-optimizers.js';
-import { compileScalarGradient } from './scalar-compile.js';
+import {
+  compileScalar,
+  compileScalarGradient,
+  type CompiledScalar,
+  type CompiledScalarGradient,
+} from './scalar-compile.js';
+import type { ScalarAutodiffMode } from './tape-engine/reverse-sweep.js';
+import { derivativeBarriers } from './scalar-differentiability.js';
 import { lstsq, qr } from '@danielsimonjr/mathts-matrix';
 import {
   assertMarginTargets,
@@ -191,6 +198,13 @@ export interface FitScalarOptions {
   readonly huberDelta?: number;
   /** How row losses are aggregated across positively weighted valid rows (`'sum'` or `'mean'`, default `'sum'`). */
   readonly lossReduction?: ScalarLossReduction;
+  /**
+   * Default: `'nelder-mead'` when a parameter reaches the result only through an
+   * operator without a gradient, or through a step argument (`floor(a * x)`,
+   * `greater(x, a)`), and for loss `'zero-one'`; else `'lm'` for `'l2'` and
+   * `'bfgs'` for the other losses. `'lm'` and `'bfgs'` are a `RangeError` when an
+   * operator over a parameter has no gradient.
+   */
   readonly algorithm?: 'lm' | 'bfgs' | 'nelder-mead';
   readonly restarts?: number;
   readonly maxIterations?: number;
@@ -203,6 +217,12 @@ export interface FitScalarOptions {
   readonly maxEvaluations?: number;
   readonly bounds?: readonly (readonly [number, number])[];
   readonly rng?: SeededRng;
+  /**
+   * How the partial derivatives are calculated: `'forward'` (default) or `'reverse'`,
+   * which pays from about three parameters. The two agree up to rounding, so a fit can
+   * end at a slightly different point.
+   */
+  readonly autodiff?: ScalarAutodiffMode;
 }
 
 /** Result of {@link fitScalarParameters}. */
@@ -368,7 +388,10 @@ export function fitScalarParameters(
   const isHuber = resolvedLoss !== null && resolvedLoss.name === 'huber';
   const isZeroOne = resolvedLoss !== null && resolvedLoss.name === 'zero-one';
 
-  const algorithm = options.algorithm ?? (isL2 ? 'lm' : isZeroOne ? 'nelder-mead' : 'bfgs');
+  const barriers = derivativeBarriers(node, paramNames);
+  const derivativeFree =
+    isZeroOne || barriers.gradientless !== undefined || barriers.step !== undefined;
+  const algorithm = options.algorithm ?? (derivativeFree ? 'nelder-mead' : isL2 ? 'lm' : 'bfgs');
 
   if (algorithm !== 'lm' && algorithm !== 'bfgs' && algorithm !== 'nelder-mead') {
     throw new RangeError(prefix(`unknown algorithm '${String(options.algorithm)}'`));
@@ -379,6 +402,14 @@ export function fitScalarParameters(
   if (isZeroOne && algorithm === 'bfgs') {
     throw new RangeError(
       prefix("'bfgs' is not valid for non-differentiable loss 'zero-one'; use 'nelder-mead'")
+    );
+  }
+
+  if (barriers.gradientless !== undefined && algorithm !== 'nelder-mead') {
+    throw new RangeError(
+      prefix(
+        `'${algorithm}' needs a gradient, and operator '${barriers.gradientless}' has none; use 'nelder-mead'`
+      )
     );
   }
 
@@ -474,10 +505,14 @@ export function fitScalarParameters(
     }
   }
 
-  const compiled = compileScalarGradient(node, {
-    variables,
-    parameters: paramNames,
-  });
+  const compiled =
+    barriers.gradientless === undefined
+      ? compileScalarGradient(node, {
+          variables,
+          parameters: paramNames,
+          autodiff: options.autodiff,
+        })
+      : withoutGradient(compileScalar(node, { variables, parameters: paramNames }));
 
   type EvalBatch = { values: Float64Array; grad: Float64Array; valid: Uint8Array };
   const valuesBuf = new Float64Array(n);
@@ -1169,6 +1204,19 @@ export function fitScalarParameters(
     evaluations,
     validRows: m,
     standardErrors,
+  };
+}
+
+/** A value-only evaluator in the shape of a gradient evaluator: every partial is `NaN`. */
+function withoutGradient(compiled: CompiledScalar): CompiledScalarGradient {
+  return {
+    variables: compiled.variables,
+    parameters: compiled.parameters,
+    evaluate(columns, params, out) {
+      const batch = compiled.evaluate(columns, params, out?.values);
+      const grad = out?.grad ?? new Float64Array(batch.values.length * params.length);
+      return { ...batch, grad: grad.fill(Number.NaN) };
+    },
   };
 }
 

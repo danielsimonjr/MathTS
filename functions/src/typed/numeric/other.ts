@@ -26,6 +26,11 @@ import {
   vectorCoordinates,
 } from '@danielsimonjr/mathts-matrix/internal';
 import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
+import { BoundedSimplex } from '../../numeric/mathprog/lp-simplex.js';
+import { readLinearConstraints } from '../../numeric/mathprog/program-inputs.js';
+import type { ProgramMultipliers } from '../../numeric/mathprog/qp-active-set.js';
+import { interiorPointQp, solveQuadprog } from '../../numeric/mathprog/quadratic-program.js';
+import { assertKnownOptions } from '../../numeric/optimize/validation.js';
 type f64 = number;
 type i32 = number;
 import { linsolve } from './root-finding.js';
@@ -527,68 +532,57 @@ function programSolution<V extends ScientificVector>(
   return (matrixVector(objective) ? vectorResult(objective, x) : x) as ProgramSolution<V>;
 }
 
+/** Positional constraint argument of {@link quadprog}; `null` or `[]` leaves it out. */
+type OptionalMatrix = NativeMatrixInput<number[][]> | null;
+type OptionalVector = ScientificVector | null;
+
 /**
- * Quadratic programming: minimize 0.5 * x^T H x + f^T x subject to A x <= b.
- * Uses projected gradient descent.
+ * Convex quadratic programming: minimize `½ xᵀH x + fᵀx` subject to `A x ≤ b`,
+ * `Aeq x = beq` and `lb ≤ x ≤ ub`.
  *
- * @param HInput - Hessian matrix (n x n, positive definite)
- * @param objective - Linear term (length n)
- * @param AInput - Inequality constraint matrix (m x n)
- * @param rhs - Inequality constraint bounds (length m)
- * @returns Solution vector x, preserving the objective vector representation
+ * - Positional form `quadprog(H, f, A, b, Aeq, beq, lb, ub, x0)` (every argument after `f` is
+ *   optional): returns the solution vector in the representation of `f`, and throws when the
+ *   problem has no solution.
+ * - Options form `quadprog(H, f, { A, b, Aeq, beq, lb, ub, x0, algorithm })`: returns
+ *   `{ x, fun, success, status, exitflag, lambda, nit }`, like the options form of `linprog`.
+ *
+ * The default algorithm is the dual active-set method of Goldfarb and Idnani; the
+ * alternative is `'interior-point'`. A Hessian with a negative eigenvalue gives the status
+ * `'nonconvex'`.
+ *
+ * @returns Solution vector x, preserving the objective vector representation, or a result record
+ * @throws {RangeError} When the positional form has no solution (infeasible, unbounded, nonconvex).
+ * @example
+ * quadprog([[2, 0], [0, 2]], [-2, -5], [[1, 2]], [3]); // [0.4, 1.3]
+ * quadprog([[1, 0], [0, 1]], [0, 0], { Aeq: [[1, 1]], beq: [2], ub: [0.5, null] }).x; // [0.5, 1.5]
  */
 export const quadprog = /* @__PURE__ */ mathTyped('quadprog', {
+  'any, any': quadprogValue,
+  'any, any, Object': solveQuadprog,
   'any, any, any, any': quadprogValue,
-}) as typeof quadprogValue;
+  'any, any, any, any, any, any': quadprogValue,
+  'any, any, any, any, any, any, any, any': quadprogValue,
+  'any, any, any, any, any, any, any, any, any': quadprogValue,
+}) as typeof quadprogValue & typeof solveQuadprog;
 
 function quadprogValue<V extends ScientificVector>(
-  HInput: NativeMatrixInput<number[][]>,
+  H: NativeMatrixInput<number[][]>,
   objective: V,
-  AInput: NativeMatrixInput<number[][]>,
-  rhs: ScientificVector
+  A: OptionalMatrix = null,
+  b: OptionalVector = null,
+  Aeq: OptionalMatrix = null,
+  beq: OptionalVector = null,
+  lb: OptionalVector | (number | null)[] = null,
+  ub: OptionalVector | (number | null)[] = null,
+  x0: OptionalVector = null
 ): ProgramSolution<V> {
-  const f = vectorCoordinates('quadprog', objective);
-  const b = vectorCoordinates('quadprog', rhs);
-  const A: number[][] = nativeMatrixRows(AInput);
-  const H: number[][] = nativeMatrixRows(HInput);
-  const n = f.length;
-  const mConstraints = A.length;
-  let x = new Array(n).fill(0);
-  const lr = 0.01;
-
-  for (let iter = 0; iter < 2000; iter++) {
-    // Gradient: Hx + f
-    const grad = new Array(n).fill(0);
-    for (let i = 0; i < n; i++) {
-      grad[i] = f[i];
-      for (let j = 0; j < n; j++) grad[i] += H[i][j] * x[j];
-    }
-
-    // Gradient step
-    const xNew = x.map((xi, i) => xi - lr * grad[i]);
-
-    // Project onto feasible region (simple clipping for each constraint)
-    for (let c = 0; c < mConstraints; c++) {
-      let ax = 0;
-      for (let j = 0; j < n; j++) ax += A[c][j] * xNew[j];
-      if (ax > b[c]) {
-        // Project
-        let aNorm = 0;
-        for (let j = 0; j < n; j++) aNorm += A[c][j] * A[c][j];
-        if (aNorm > 1e-15) {
-          const scale = (ax - b[c]) / aNorm;
-          for (let j = 0; j < n; j++) xNew[j] -= scale * A[c][j];
-        }
-      }
-    }
-
-    let maxDiff = 0;
-    for (let i = 0; i < n; i++) maxDiff = Math.max(maxDiff, Math.abs(xNew[i] - x[i]));
-    x = xNew;
-    if (maxDiff < 1e-10) break;
+  const r = solveQuadprog(H, objective, { A, b, Aeq, beq, lb, ub, x0 });
+  if (!r.success) {
+    throw new RangeError(
+      `quadprog: no solution (${r.status}); the options form returns this status instead`
+    );
   }
-
-  return programSolution(objective, x);
+  return programSolution(objective, r.x);
 }
 
 /**
@@ -602,14 +596,42 @@ export interface LinprogOptions {
   b_eq?: ScientificVector;
   /** Per-variable [lower, upper] bounds; null = unbounded. Default: [0, null] for every variable. */
   bounds?: NativeMatrixInput<readonly (readonly [number | null, number | null])[]>;
+  /**
+   * `'simplex'` (default): two-phase primal tableau simplex. `'dual-simplex'`: bounded dual
+   * simplex with a primal clean-up phase. `'interior-point'`: homogeneous interior-point method.
+   */
+  algorithm?: 'simplex' | 'dual-simplex' | 'interior-point';
+  /** Add `lambda`, `slack`, `con`, `nit` and `algorithm` to the result (implied by `algorithm`). */
+  fullOutput?: boolean;
 }
 
-/** Result of the options form of {@link linprog}. */
-export interface LinprogResult {
+/** Fields that {@link linprog} adds to its result with `fullOutput` or an explicit `algorithm`. */
+export interface LinprogDetails {
+  /**
+   * Lagrange multipliers with `c + A_ubᵀ·ineqlin + A_eqᵀ·eqlin - lower + upper = 0`; all but
+   * `eqlin` are non-negative (MATLAB `lambda`; SciPy `marginals` are `-ineqlin`, `-eqlin`,
+   * `lower` and `-upper`).
+   */
+  lambda: ProgramMultipliers;
+  /** Slack `b_ub - A_ub x` of each inequality. */
+  slack: number[];
+  /** Residual `b_eq - A_eq x` of each equality. */
+  con: number[];
+  /** Iterations of the solver (pivots or interior-point steps). */
+  nit: number;
+  /** Algorithm that ran. */
+  algorithm: 'simplex' | 'dual-simplex' | 'interior-point';
+}
+
+/**
+ * Result of the options form of {@link linprog}. The {@link LinprogDetails} fields are present
+ * with `fullOutput` or an explicit `algorithm`.
+ */
+export interface LinprogResult extends Partial<LinprogDetails> {
   x: number[];
   fun: number;
   success: boolean;
-  status: 'optimal' | 'infeasible' | 'unbounded';
+  status: 'optimal' | 'infeasible' | 'unbounded' | 'iteration-limit';
 }
 
 /**
@@ -722,6 +744,12 @@ type LinprogVarExpansion =
 interface LinprogRawResult {
   xWork: number[];
   status: 'optimal' | 'infeasible' | 'unbounded';
+  /** Simplex multipliers of the rows, `∂fun/∂beq` (only for `'optimal'`). */
+  rowDual?: number[];
+  /** Reduced costs of the working columns (only for `'optimal'`). */
+  reducedCost?: number[];
+  /** Pivots of both phases. */
+  pivots?: number;
 }
 
 /**
@@ -744,7 +772,13 @@ function linprogSolveTwoPhase(
     for (let j = 0; j < nw; j++) {
       if (costWork[j] < -LINPROG_TOL) return { xWork: [], status: 'unbounded' };
     }
-    return { xWork: new Array(nw).fill(0), status: 'optimal' };
+    return {
+      xWork: new Array(nw).fill(0),
+      status: 'optimal',
+      rowDual: [],
+      reducedCost: costWork.slice(),
+      pivots: 0,
+    };
   }
 
   // Copy rows, flipping sign where the RHS is negative (so every row has b >= 0).
@@ -778,6 +812,8 @@ function linprogSolveTwoPhase(
       basis[i] = col;
     }
   }
+  const startBasis = basis.slice();
+  let pivots = 0;
   const totalCols = nextCol;
   const isArtificial = new Array(totalCols).fill(false);
   for (const col of artificialCols) isArtificial[col] = true;
@@ -793,6 +829,7 @@ function linprogSolveTwoPhase(
   }
 
   const pivot = (pr: number, pc: number, objRow: number[]): void => {
+    pivots++;
     const pivotVal = tableau[pr][pc];
     for (let j = 0; j < width; j++) tableau[pr][j] /= pivotVal;
     for (let i = 0; i < tableau.length; i++) {
@@ -902,7 +939,9 @@ function linprogSolveTwoPhase(
   for (let r = 0; r < tableau.length; r++) {
     if (basis[r] < nw) xWork[basis[r]] = Math.max(0, tableau[r][totalCols]);
   }
-  return { xWork, status: 'optimal' };
+  // The start basis was the identity, so its final reduced costs are the negated multipliers.
+  const rowDual = startBasis.map((col, i) => (flipped[i] ? 1 : -1) * objRow2[col] + 0);
+  return { xWork, status: 'optimal', rowDual, reducedCost: objRow2.slice(0, nw), pivots };
 }
 
 /**
@@ -911,7 +950,10 @@ function linprogSolveTwoPhase(
  * Uses a two-phase simplex (artificial variables in Phase 1) so it can start
  * from equality constraints and negative-RHS/`>=`-style rows directly.
  */
-function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
+function linprogTwoPhase(
+  c: number[],
+  opts: LinprogOptions
+): { result: LinprogResult; lambda: ProgramMultipliers | null; nit: number } {
   const n = c.length;
   const boundsResolved: [number | null, number | null][] = [];
   const bounds = matrixVector(opts.bounds) ? matrixRows('linprog', opts.bounds) : opts.bounds;
@@ -1043,7 +1085,11 @@ function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
 
   const raw = linprogSolveTwoPhase(costWorkFull, Aeq, beq, hasSlack, slackCol);
   if (raw.status !== 'optimal') {
-    return { x: new Array(n).fill(NaN), fun: NaN, success: false, status: raw.status };
+    return {
+      result: { x: new Array(n).fill(NaN), fun: NaN, success: false, status: raw.status },
+      lambda: null,
+      nit: raw.pivots ?? 0,
+    };
   }
 
   const x = new Array(n).fill(0);
@@ -1055,7 +1101,65 @@ function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
   let fun = constant;
   for (let j = 0; j < nx; j++) fun += cWork[j] * raw.xWork[j];
 
-  return { x, fun, success: true, status: 'optimal' };
+  const rowDual = raw.rowDual!;
+  const upper = new Array<number>(n).fill(0);
+  let row = A_ub.length;
+  for (let j = 0; j < n; j++) if (boundsResolved[j][1] !== null) upper[j] = -rowDual[row++] + 0;
+  const lambda: ProgramMultipliers = {
+    ineqlin: rowDual.slice(0, A_ub.length).map((v) => -v + 0),
+    eqlin: rowDual.slice(mUb).map((v) => -v + 0),
+    lower: expansions.map((e) => (e.kind === 'shift' ? raw.reducedCost![e.col] : 0)),
+    upper,
+  };
+  return { result: { x, fun, success: true, status: 'optimal' }, lambda, nit: raw.pivots! };
+}
+
+/** The bounded dual simplex or the interior-point method on the options form of {@link linprog}. */
+function linprogAlternative(
+  c: number[],
+  opts: LinprogOptions,
+  algorithm: 'dual-simplex' | 'interior-point'
+): { result: LinprogResult; lambda: ProgramMultipliers | null; nit: number } {
+  const n = c.length;
+  const pairs = matrixVector(opts.bounds) ? matrixRows('linprog', opts.bounds) : opts.bounds;
+  const cons = readLinearConstraints('linprog', n, {
+    A: opts.A_ub,
+    b: opts.b_ub,
+    Aeq: opts.A_eq,
+    beq: opts.b_eq,
+    lb: c.map((_, j) => (pairs?.[j] ? (pairs[j][0] as number | null) : 0)),
+    ub: c.map((_, j) => (pairs?.[j] ? (pairs[j][1] as number | null) : null)),
+  });
+  if (algorithm === 'interior-point') {
+    const r = interiorPointQp(null, c, cons, {});
+    const status = r.status === 'nonconvex' ? 'iteration-limit' : r.status;
+    const success = status === 'optimal';
+    return {
+      result: { x: r.x, fun: success ? r.fun : NaN, success, status },
+      lambda: success ? r.lambda : null,
+      nit: r.iterations,
+    };
+  }
+  const s = new BoundedSimplex({
+    c,
+    A: [...cons.A, ...cons.Aeq],
+    rowLo: [...cons.A.map(() => -Infinity), ...cons.beq],
+    rowHi: [...cons.b, ...cons.beq],
+    lb: cons.lb,
+    ub: cons.ub,
+  }).solve();
+  const success = s.status === 'optimal';
+  const lambda: ProgramMultipliers = {
+    ineqlin: s.rowDual.slice(0, cons.A.length).map((v) => -v + 0),
+    eqlin: s.rowDual.slice(cons.A.length).map((v) => -v + 0),
+    lower: s.reducedCost.map((v, j) => (cons.lb[j] === cons.ub[j] || v > 0 ? Math.max(0, v) : 0)),
+    upper: s.reducedCost.map((v) => (v < 0 ? -v : 0)),
+  };
+  return {
+    result: { x: s.x, fun: s.fun, success, status: s.status },
+    lambda: success ? lambda : null,
+    nit: s.iterations,
+  };
 }
 
 /**
@@ -1066,7 +1170,14 @@ function linprogTwoPhase(c: number[], opts: LinprogOptions): LinprogResult {
  *   `x >= 0`; returns the solution vector `x` (or `null` if unbounded).
  * - Options form `linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })` — a two-phase
  *   simplex supporting equality constraints, variable bounds, and negative-RHS
- *   rows; returns `{ x, fun, success, status }`.
+ *   rows; returns `{ x, fun, success, status }`. The option `algorithm` selects
+ *   `'dual-simplex'` or `'interior-point'`; `fullOutput: true` (or an explicit
+ *   `algorithm`) adds {@link LinprogDetails}: `lambda`, `slack`, `con`, `nit`.
+ *   An unknown option key is an error.
+ *
+ * @example
+ * linprog([-1, -2], { A_ub: [[1, 1]], b_ub: [4], bounds: [[0, null], [0, 3]], fullOutput: true })
+ *   .lambda; // { ineqlin: [1], eqlin: [], lower: [0, 0], upper: [0, 1] }
  */
 export const linprog = /* @__PURE__ */ mathTyped('linprog', {
   'any, any, any': linprogPositional,
@@ -1086,8 +1197,48 @@ function linprogPositional<V extends ScientificVector>(
   return x === null ? null : programSolution(objective, x);
 }
 
+const LINPROG_ALLOWED = new Set([
+  'A_ub',
+  'b_ub',
+  'A_eq',
+  'b_eq',
+  'bounds',
+  'algorithm',
+  'fullOutput',
+]);
+
 function linprogOptions(objective: ScientificVector, opts: LinprogOptions): LinprogResult {
-  return linprogTwoPhase(vectorCoordinates('linprog', objective), opts);
+  assertKnownOptions('linprog', opts, LINPROG_ALLOWED);
+  const c = vectorCoordinates('linprog', objective);
+  const algorithm = opts.algorithm ?? 'simplex';
+  if (algorithm !== 'simplex' && algorithm !== 'dual-simplex' && algorithm !== 'interior-point') {
+    throw new TypeError(`linprog: unknown algorithm "${String(algorithm)}"`);
+  }
+  const { result, lambda, nit } =
+    algorithm === 'simplex' ? linprogTwoPhase(c, opts) : linprogAlternative(c, opts, algorithm);
+  if (!(opts.fullOutput ?? opts.algorithm !== undefined)) return result;
+  const gap = (M: LinprogOptions['A_ub'], rhs: LinprogOptions['b_ub']): number[] => {
+    const v = vectorCoordinates('linprog', rhs ?? []);
+    return nativeMatrixRows(M ?? []).map((row, i) =>
+      row.reduce((s, a, j) => s - a * result.x[j], v[i])
+    );
+  };
+  const nans = (k: number): number[] => new Array<number>(k).fill(NaN);
+  const slack = gap(opts.A_ub, opts.b_ub);
+  const con = gap(opts.A_eq, opts.b_eq);
+  return {
+    ...result,
+    lambda: lambda ?? {
+      ineqlin: nans(slack.length),
+      eqlin: nans(con.length),
+      lower: nans(c.length),
+      upper: nans(c.length),
+    },
+    slack,
+    con,
+    nit,
+    algorithm,
+  };
 }
 
 /** Solution returned by {@link solvePDE} when any input carries physical Units. */

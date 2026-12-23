@@ -9,32 +9,22 @@
 
 import {
   getScalarBinaryOperator,
-  getScalarUnaryOperator,
+  getScalarNaryOperator,
   hasScalarUnaryOperator,
-  type LoweredScalarFn,
   type ScalarNode,
-  type ScalarOperator,
 } from '@danielsimonjr/mathts-expression';
+import { derivativeBarriers } from './scalar-differentiability.js';
 import { NUMERIC_LITERAL, ScalarEvalError } from './scalar-eval.js';
-
-type TapeInstr =
-  | { readonly tag: 'const'; readonly dest: number; readonly value: number }
-  | { readonly tag: 'column'; readonly dest: number; readonly index: number }
-  | { readonly tag: 'param'; readonly dest: number; readonly index: number }
-  | { readonly tag: 'mov'; readonly dest: number; readonly src: number }
-  | {
-      readonly tag: 'bin';
-      readonly dest: number;
-      readonly op: ScalarOperator;
-      readonly left: number;
-      readonly right: number;
-    }
-  | {
-      readonly tag: 'unary';
-      readonly dest: number;
-      readonly fn: LoweredScalarFn;
-      readonly arg: number;
-    };
+import {
+  TapeRegisters,
+  runTapeColumns,
+  runTapeRow,
+  type TapeInstr,
+  type TapeLanes,
+  type LaneSweep,
+} from './tape-engine/columnwise-tape.js';
+import { createReverseSweep, type ScalarAutodiffMode } from './tape-engine/reverse-sweep.js';
+import { assertScalarPrecision, type ScalarPrecision } from './tape-engine/scalar-precision.js';
 
 /**
  * Bindings for {@link compileScalar}.
@@ -63,6 +53,31 @@ export interface CompileScalarOptions {
   readonly variables: readonly string[];
   readonly parameters?: readonly string[];
   readonly constants?: Readonly<Record<string, number>>;
+  /**
+   * Width of the arithmetic: 64 (default), 32 or 16. With 32 or 16 every input,
+   * constant and operator result is rounded once to that IEEE 754 format, and a
+   * result that overflows it makes the row invalid. `+ - * /`, `sqrt` and `fma`
+   * are then the correctly rounded operations of the format. Values are still
+   * returned in a `Float64Array`. The gradient compilers accept only 64.
+   */
+  readonly precision?: ScalarPrecision;
+  /**
+   * Evaluate equal subexpressions once (default `false`). The values, the validity
+   * mask and the gradients do not change. It pays for a tree with repeated parts,
+   * such as an expanded template or graph expression.
+   */
+  readonly shareSubexpressions?: boolean;
+}
+
+/** Options of {@link compileScalarGradient} and {@link compileScalarVariableGradient}. */
+export interface CompileScalarGradientOptions extends CompileScalarOptions {
+  /**
+   * How the derivatives are calculated. `'forward'` (default) carries one lane per
+   * parameter or variable through the tree. `'reverse'` goes back from the result once,
+   * whatever their number, and is the faster one from about four of them. The results
+   * agree up to rounding.
+   */
+  readonly autodiff?: ScalarAutodiffMode;
 }
 
 /**
@@ -235,7 +250,7 @@ export interface CompiledScalarVariableGradient {
 }
 
 /** Options for {@link evalDiffTreeArray}. */
-export interface EvalDiffTreeArrayOptions extends CompileScalarOptions {
+export interface EvalDiffTreeArrayOptions extends CompileScalarGradientOptions {
   /** Parameter values aligned with `parameters`. Optional when `parameters` is empty. */
   readonly params?: ArrayLike<number>;
   /**
@@ -280,195 +295,9 @@ function evalStylePrefix(messagePrefix: string): string {
   return messagePrefix === 'compileScalar:' ? 'evaluateScalar:' : messagePrefix;
 }
 
-function copyRegisterGrad(
-  grad: Float64Array,
-  srcReg: number,
-  destReg: number,
-  nParams: number
-): void {
-  const srcBase = srcReg * nParams;
-  const destBase = destReg * nParams;
-  for (let p = 0; p < nParams; p++) {
-    grad[destBase + p] = grad[srcBase + p];
-  }
-}
-
-function setRegisterGradNaN(grad: Float64Array, reg: number, nParams: number): void {
-  const base = reg * nParams;
-  for (let p = 0; p < nParams; p++) {
-    grad[base + p] = Number.NaN;
-  }
-}
-
 function isFloat64ArrayColumn(col: unknown): col is Float64Array {
   if (col instanceof Float64Array) return true;
   return ArrayBuffer.isView(col) && (col as Float64Array).constructor.name === 'Float64Array';
-}
-
-/**
- * `requireFinite` from `scalar-eval.ts`: a still-valid row that is not a
- * finite number becomes invalid and stores `NaN`. Used after every binary,
- * unary call, and one-argument `+ - * /` (`evalOp` always ends with
- * `return requireFinite(acc, op)`, which is the n=1 path).
- */
-function storeChecked(
-  scratch: Float64Array,
-  dest: number,
-  result: number,
-  valid: boolean
-): boolean {
-  if (!valid || typeof result !== 'number' || !Number.isFinite(result)) {
-    scratch[dest] = Number.NaN;
-    return false;
-  }
-  scratch[dest] = result;
-  return true;
-}
-
-function runRow(
-  tape: readonly TapeInstr[],
-  scratch: Float64Array,
-  rootReg: number,
-  columns: readonly Float64Array[],
-  params: ArrayLike<number>,
-  row: number,
-  grad: Float64Array | undefined,
-  nParams: number,
-  gradTarget: 'param' | 'variable' = 'param'
-): { value: number; valid: boolean } {
-  let valid = true;
-  if (grad !== undefined && nParams > 0) {
-    grad.fill(0);
-  }
-  for (const instr of tape) {
-    switch (instr.tag) {
-      case 'const':
-        scratch[instr.dest] = instr.value;
-        break;
-      case 'column':
-        scratch[instr.dest] = columns[instr.index][row];
-        if (grad !== undefined && nParams > 0 && gradTarget === 'variable') {
-          const destBase = instr.dest * nParams;
-          for (let p = 0; p < nParams; p++) {
-            grad[destBase + p] = p === instr.index ? 1 : 0;
-          }
-        }
-        break;
-      case 'param':
-        scratch[instr.dest] = params[instr.index] as number;
-        if (grad !== undefined && nParams > 0 && gradTarget === 'param') {
-          const destBase = instr.dest * nParams;
-          for (let p = 0; p < nParams; p++) {
-            grad[destBase + p] = p === instr.index ? 1 : 0;
-          }
-        }
-        break;
-      case 'mov':
-        if (!valid) {
-          scratch[instr.dest] = Number.NaN;
-          if (grad !== undefined && nParams > 0) {
-            setRegisterGradNaN(grad, instr.dest, nParams);
-          }
-          break;
-        }
-        valid = storeChecked(scratch, instr.dest, scratch[instr.src], valid);
-        if (grad !== undefined && nParams > 0) {
-          if (valid) {
-            copyRegisterGrad(grad, instr.src, instr.dest, nParams);
-          } else {
-            setRegisterGradNaN(grad, instr.dest, nParams);
-          }
-        }
-        break;
-      case 'bin': {
-        if (!valid) {
-          scratch[instr.dest] = Number.NaN;
-          if (grad !== undefined && nParams > 0) {
-            setRegisterGradNaN(grad, instr.dest, nParams);
-          }
-          break;
-        }
-        const binSpec = getScalarBinaryOperator(instr.op)!;
-        const left = scratch[instr.left];
-        const right = scratch[instr.right];
-        const result = binSpec.evaluate(left, right);
-        valid = storeChecked(scratch, instr.dest, result, valid);
-        if (grad !== undefined && nParams > 0) {
-          if (!valid) {
-            setRegisterGradNaN(grad, instr.dest, nParams);
-            break;
-          }
-          const destBase = instr.dest * nParams;
-          const leftBase = instr.left * nParams;
-          const rightBase = instr.right * nParams;
-          const val = scratch[instr.dest];
-          let leftFactor: number | undefined;
-          let rightFactor: number | undefined;
-          for (let p = 0; p < nParams; p++) {
-            let g = 0;
-            const dl = grad[leftBase + p];
-            const dr = grad[rightBase + p];
-            if (dl !== 0) {
-              leftFactor ??= binSpec.gradientLeft(left, right, val);
-              if (!Number.isFinite(leftFactor)) {
-                grad[destBase + p] = Number.NaN;
-                continue;
-              }
-              g += dl * leftFactor;
-            }
-            if (dr !== 0) {
-              rightFactor ??= binSpec.gradientRight(left, right, val);
-              if (!Number.isFinite(rightFactor)) {
-                grad[destBase + p] = Number.NaN;
-                continue;
-              }
-              g += dr * rightFactor;
-            }
-            grad[destBase + p] = g;
-          }
-        }
-        break;
-      }
-      case 'unary': {
-        if (!valid) {
-          scratch[instr.dest] = Number.NaN;
-          if (grad !== undefined && nParams > 0) {
-            setRegisterGradNaN(grad, instr.dest, nParams);
-          }
-          break;
-        }
-        const x = scratch[instr.arg];
-        const spec = getScalarUnaryOperator(instr.fn)!;
-        const result = spec.evaluate(x);
-        valid = storeChecked(scratch, instr.dest, result, valid);
-        if (grad !== undefined && nParams > 0) {
-          if (!valid) {
-            setRegisterGradNaN(grad, instr.dest, nParams);
-            break;
-          }
-          const destBase = instr.dest * nParams;
-          const argBase = instr.arg * nParams;
-          const y = scratch[instr.dest];
-          let deriv: number | undefined;
-          for (let p = 0; p < nParams; p++) {
-            const al = grad[argBase + p];
-            if (al === 0) {
-              grad[destBase + p] = 0;
-              continue;
-            }
-            deriv ??= spec.gradient(x, y);
-            if (!Number.isFinite(deriv)) {
-              grad[destBase + p] = Number.NaN;
-              continue;
-            }
-            grad[destBase + p] = al * deriv;
-          }
-        }
-        break;
-      }
-    }
-  }
-  return { value: scratch[rootReg], valid };
 }
 
 interface CompileCtx {
@@ -477,15 +306,36 @@ interface CompileCtx {
   readonly constants: Readonly<Record<string, number>>;
   readonly messagePrefix: string;
   readonly tape: TapeInstr[];
+  /** Register of each instruction already emitted; set when subexpressions are shared. */
+  readonly emitted: Map<string, number> | undefined;
   nextReg: number;
-  rootReg: number;
 }
 
-function allocReg(ctx: CompileCtx): number {
-  return ctx.nextReg++;
+type WithoutDest<T> = T extends unknown ? Omit<T, 'dest'> : never;
+
+/**
+ * Appends one instruction and returns its register. With sharing on, an equal
+ * instruction on equal registers is an equal subexpression, so the register of the
+ * first one is returned and nothing is appended.
+ */
+function emit(ctx: CompileCtx, instr: WithoutDest<TapeInstr>): number {
+  let key: string | undefined;
+  if (ctx.emitted !== undefined) {
+    // JSON has no -0, NaN or infinity: name a constant by its text and its sign.
+    key =
+      instr.tag === 'const'
+        ? `const ${Object.is(instr.value, -0) ? '-0' : instr.value}`
+        : JSON.stringify(instr);
+    const known = ctx.emitted.get(key);
+    if (known !== undefined) return known;
+  }
+  const dest = ctx.nextReg++;
+  ctx.tape.push({ ...instr, dest });
+  if (key !== undefined) ctx.emitted!.set(key, dest);
+  return dest;
 }
 
-function bindSymbol(ctx: CompileCtx, name: string, dest: number): void {
+function bindSymbol(ctx: CompileCtx, name: string): number {
   const inVars = ctx.variables.indexOf(name);
   const inParams = ctx.parameters.indexOf(name);
   const inConsts = Object.prototype.hasOwnProperty.call(ctx.constants, name);
@@ -493,109 +343,73 @@ function bindSymbol(ctx: CompileCtx, name: string, dest: number): void {
   if (hits >= 2) {
     throw new ScalarEvalError(`${ctx.messagePrefix} symbol '${name}' is listed more than once`);
   }
-  if (inParams >= 0) {
-    ctx.tape.push({ tag: 'param', dest, index: inParams });
-    return;
-  }
-  if (inVars >= 0) {
-    ctx.tape.push({ tag: 'column', dest, index: inVars });
-    return;
-  }
+  if (inParams >= 0) return emit(ctx, { tag: 'param', index: inParams });
+  if (inVars >= 0) return emit(ctx, { tag: 'column', index: inVars });
   if (inConsts) {
     const value = ctx.constants[name];
     if (typeof value !== 'number') {
       throw new ScalarEvalError(`${ctx.messagePrefix} constant '${name}' is not a number`);
     }
-    ctx.tape.push({ tag: 'const', dest, value });
-    return;
+    return emit(ctx, { tag: 'const', value });
   }
   if (NUMERIC_LITERAL.test(name)) {
     const literal = Number(name);
-    if (Number.isFinite(literal)) {
-      ctx.tape.push({ tag: 'const', dest, value: literal });
-      return;
-    }
+    if (Number.isFinite(literal)) return emit(ctx, { tag: 'const', value: literal });
   }
   throw new ScalarEvalError(
     `${evalStylePrefix(ctx.messagePrefix)} symbol '${name}' has no value (not in scope, not a numeric literal).`
   );
 }
 
+/** Emits the instructions of `node` and returns the register that holds its value. */
 function compileNode(ctx: CompileCtx, node: ScalarNode): number {
   const canonical = assertScalarNode(node, ctx.messagePrefix);
-  const dest = allocReg(ctx);
   switch (canonical.kind) {
     case 'number':
-      ctx.tape.push({ tag: 'const', dest, value: canonical.value });
-      ctx.rootReg = dest;
-      return dest;
+      return emit(ctx, { tag: 'const', value: canonical.value });
     case 'symbol':
-      bindSymbol(ctx, canonical.name, dest);
-      ctx.rootReg = dest;
-      return dest;
+      return bindSymbol(ctx, canonical.name);
     case 'call': {
       if (!hasScalarUnaryOperator(canonical.fn)) {
         throw new ScalarEvalError(
           `${evalStylePrefix(ctx.messagePrefix)} unknown scalar function '${String(canonical.fn)}'.`
         );
       }
-      const argReg = compileNode(ctx, canonical.arg);
-      ctx.tape.push({ tag: 'unary', dest, fn: canonical.fn, arg: argReg });
-      ctx.rootReg = dest;
-      return dest;
+      return emit(ctx, { tag: 'unary', fn: canonical.fn, arg: compileNode(ctx, canonical.arg) });
     }
     case 'op': {
       const { op, args } = canonical;
-      const binSpec = getScalarBinaryOperator(op);
-      if (binSpec === undefined) {
+      const spec = getScalarBinaryOperator(op) ?? getScalarNaryOperator(op);
+      if (spec === undefined) {
         throw new ScalarEvalError(
           `${evalStylePrefix(ctx.messagePrefix)} unknown scalar operator '${String(op)}'.`
         );
       }
-      if (binSpec.exactArity) {
-        if (args.length !== 2) {
-          throw new ScalarEvalError(
-            `${evalStylePrefix(ctx.messagePrefix)} '${op}' needs exactly 2 args, got ${args.length}.`
-          );
-        }
-        const left = compileNode(ctx, args[0]);
-        const right = compileNode(ctx, args[1]);
-        ctx.tape.push({ tag: 'bin', dest, op, left, right });
-        ctx.rootReg = dest;
-        return dest;
+      if (spec.exactArity && args.length !== spec.arity) {
+        throw new ScalarEvalError(
+          `${evalStylePrefix(ctx.messagePrefix)} '${op}' needs exactly ${spec.arity} args, got ${args.length}.`
+        );
+      }
+      if (spec.arity !== 2) {
+        return emit(ctx, { tag: 'nary', op, args: args.map((arg) => compileNode(ctx, arg)) });
       }
       if (args.length === 0) {
-        const value = binSpec.emptyIdentity ?? 0;
-        ctx.tape.push({ tag: 'const', dest, value });
-        ctx.rootReg = dest;
-        return dest;
-      }
-      if (op === '-' && args.length === 1) {
-        // One-argument `-` negates, as `(-1) * x` (scalar-eval.ts evalOp).
-        const minusOne = allocReg(ctx);
-        ctx.tape.push({ tag: 'const', dest: minusOne, value: -1 });
-        const src = compileNode(ctx, args[0]);
-        ctx.tape.push({ tag: 'bin', dest, op: '*', left: minusOne, right: src });
-        ctx.rootReg = dest;
-        return dest;
+        const value = getScalarBinaryOperator(op)?.emptyIdentity ?? 0;
+        return emit(ctx, { tag: 'const', value });
       }
       if (args.length === 1) {
-        const src = compileNode(ctx, args[0]);
-        if (src !== dest) {
-          ctx.tape.push({ tag: 'mov', dest, src });
+        if (op === '-') {
+          // One-argument `-` negates, as `(-1) * x` (scalar-eval.ts evalOp).
+          const left = emit(ctx, { tag: 'const', value: -1 });
+          return emit(ctx, { tag: 'bin', op: '*', left, right: compileNode(ctx, args[0]!) });
         }
-        ctx.rootReg = dest;
-        return dest;
+        return emit(ctx, { tag: 'mov', src: compileNode(ctx, args[0]!) });
       }
-      let acc = compileNode(ctx, args[0]);
-      for (let i = 1; i < args.length; i++) {
-        const right = compileNode(ctx, args[i]);
-        const stepDest = i === args.length - 1 ? dest : acc;
-        ctx.tape.push({ tag: 'bin', dest: stepDest, op, left: acc, right });
-        acc = stepDest;
+      let left = compileNode(ctx, args[0]!);
+      for (const arg of args.slice(1)) {
+        left = emit(ctx, { tag: 'bin', op, left, right: compileNode(ctx, arg) });
       }
-      ctx.rootReg = dest;
-      return dest;
+      return left;
     }
   }
 }
@@ -677,39 +491,39 @@ export function evaluateScalarTape(
   parameters: readonly string[],
   messagePrefix: string,
   out?: Float64Array,
-  scratch: Float64Array = new Float64Array(nRegs)
+  registers: TapeRegisters = new TapeRegisters(nRegs),
+  precision: ScalarPrecision = 64
 ): ScalarBatchResult {
   const n = compileRowCount(columns, variables, messagePrefix);
   const boundParams = checkCompileParams(params, parameters, messagePrefix);
-  let values: Float64Array;
-  if (out !== undefined) {
-    if (out.length !== n) {
-      throw new ScalarEvalError(
-        `${messagePrefix} out length ${out.length} does not match row count ${n}`
-      );
-    }
-    values = out;
-  } else {
-    values = new Float64Array(n);
-  }
+  const values = outputBuffer(out, n, `${messagePrefix} out length`, `row count ${n}`);
   const valid = new Uint8Array(n);
-  let allValid = true;
-  for (let row = 0; row < n; row++) {
-    const { value, valid: rowValid } = runRow(
-      tape,
-      scratch,
-      rootReg,
-      columns,
-      boundParams,
-      row,
-      undefined,
-      0
-    );
-    values[row] = rowValid ? value : Number.NaN;
-    valid[row] = rowValid ? 1 : 0;
-    if (!rowValid) allValid = false;
-  }
+  const allValid = runTapeColumns(
+    tape,
+    rootReg,
+    registers,
+    columns,
+    boundParams,
+    n,
+    values,
+    valid,
+    precision
+  );
   return { values, valid, allValid };
+}
+
+/** The caller's buffer after a length check, or a new one. */
+function outputBuffer(
+  given: Float64Array | undefined,
+  length: number,
+  label: string,
+  expected: string
+): Float64Array {
+  if (given === undefined) return new Float64Array(length);
+  if (given.length !== length) {
+    throw new ScalarEvalError(`${label} ${given.length} does not match ${expected}`);
+  }
+  return given;
 }
 
 /**
@@ -738,13 +552,13 @@ export function buildTape(
     constants,
     messagePrefix,
     tape: [],
+    emitted: options.shareSubexpressions === true ? new Map() : undefined,
     nextReg: 0,
-    rootReg: 0,
   };
-  compileNode(ctx, canonical);
+  const rootReg = compileNode(ctx, canonical);
   return {
     tape: ctx.tape,
-    rootReg: ctx.rootReg,
+    rootReg,
     nRegs: ctx.nextReg,
     variables,
     parameters,
@@ -754,8 +568,11 @@ export function buildTape(
 /** Compiles a scalar tree into an evaluator that reads column arrays. */
 export function compileScalar(node: ScalarNode, options: CompileScalarOptions): CompiledScalar {
   const messagePrefix = 'compileScalar:';
+  const precision = options.precision ?? 64;
+  assertScalarPrecision(precision, messagePrefix);
   const { tape, rootReg, nRegs, variables, parameters } = buildTape(node, options, messagePrefix);
-  const scratch = new Float64Array(nRegs);
+  const registers = new TapeRegisters(nRegs);
+  const rowRegisters = new Float64Array(nRegs);
 
   return {
     variables,
@@ -771,7 +588,8 @@ export function compileScalar(node: ScalarNode, options: CompileScalarOptions): 
         parameters,
         messagePrefix,
         out,
-        scratch
+        registers,
+        precision
       );
     },
     evaluateRow(row, params) {
@@ -787,23 +605,8 @@ export function compileScalar(node: ScalarNode, options: CompileScalarOptions): 
         }
       }
       const boundParams = checkCompileParams(params, parameters, messagePrefix);
-      const columns: Float64Array[] = [];
-      for (let i = 0; i < nVars; i++) {
-        const col = new Float64Array(1);
-        col[0] = row[i] as number;
-        columns.push(col);
-      }
-      const { value, valid: rowValid } = runRow(
-        tape,
-        scratch,
-        rootReg,
-        columns,
-        boundParams,
-        0,
-        undefined,
-        0
-      );
-      if (!rowValid) {
+      const value = runTapeRow(tape, rootReg, rowRegisters, row, boundParams, precision);
+      if (value === undefined) {
         throw new ScalarEvalError('compileScalar: row produced a non-finite value.');
       }
       return value;
@@ -811,74 +614,89 @@ export function compileScalar(node: ScalarNode, options: CompileScalarOptions): 
   };
 }
 
+/** The gradient compilers work in double precision only. */
+function assertDoublePrecision(options: CompileScalarOptions, messagePrefix: string): void {
+  if (options.precision === undefined) return;
+  assertScalarPrecision(options.precision, messagePrefix);
+  if (options.precision !== 64) {
+    throw new RangeError(`${messagePrefix} precision ${options.precision} has no gradient; use 64`);
+  }
+}
+
+/** Throws when a gradient lane would go through an operator that has no `gradient`. */
+function assertDifferentiable(
+  node: ScalarNode,
+  names: readonly string[],
+  messagePrefix: string
+): void {
+  const { gradientless } = derivativeBarriers(node, names);
+  if (gradientless !== undefined) {
+    throw new ScalarEvalError(
+      `${messagePrefix} operator '${gradientless}' has no gradient; define it with 'gradient'`
+    );
+  }
+}
+
+/** The reverse sweep of a tape, or `undefined` for lanes. */
+function laneSweep(
+  mode: ScalarAutodiffMode | undefined,
+  tape: readonly TapeInstr[],
+  rootReg: number,
+  target: TapeLanes['target'],
+  messagePrefix: string
+): LaneSweep | undefined {
+  if (mode === undefined || mode === 'forward') return undefined;
+  if (mode !== 'reverse') {
+    throw new RangeError(
+      `${messagePrefix} autodiff must be 'forward' or 'reverse', got '${String(mode)}'`
+    );
+  }
+  return createReverseSweep(tape, rootReg, target);
+}
+
 function evaluateGradientTape(
   tape: readonly TapeInstr[],
-  scratch: Float64Array,
-  gradScratch: Float64Array,
+  registers: TapeRegisters,
   rootReg: number,
   columns: readonly Float64Array[],
   variables: readonly string[],
   params: ArrayLike<number> | undefined,
   parameters: readonly string[],
-  nLanes: number,
-  gradTarget: 'param' | 'variable',
+  target: TapeLanes['target'],
+  sweep: LaneSweep | undefined,
   messagePrefix: string,
   out?: { values?: Float64Array; grad?: Float64Array }
 ): ScalarBatchResult & { readonly grad: Float64Array } {
   const n = compileRowCount(columns, variables, messagePrefix);
   const boundParams = checkCompileParams(params, parameters, messagePrefix);
-  let values: Float64Array;
-  if (out?.values !== undefined) {
-    if (out.values.length !== n) {
-      throw new ScalarEvalError(
-        `${messagePrefix} out values length ${out.values.length} does not match row count ${n}`
-      );
-    }
-    values = out.values;
-  } else {
-    values = new Float64Array(n);
-  }
-  let grad: Float64Array;
-  const gradLen = n * nLanes;
-  if (out?.grad !== undefined) {
-    if (out.grad.length !== gradLen) {
-      throw new ScalarEvalError(
-        `${messagePrefix} out grad length ${out.grad.length} does not match ${gradLen}`
-      );
-    }
-    grad = out.grad;
-  } else {
-    grad = new Float64Array(gradLen);
-  }
+  const count = target === 'param' ? parameters.length : variables.length;
+  const values = outputBuffer(
+    out?.values,
+    n,
+    `${messagePrefix} out values length`,
+    `row count ${n}`
+  );
+  const grad = outputBuffer(
+    out?.grad,
+    n * count,
+    `${messagePrefix} out grad length`,
+    `${n * count}`
+  );
   const valid = new Uint8Array(n);
-  let allValid = true;
-  const rootBase = rootReg * nLanes;
-  for (let row = 0; row < n; row++) {
-    const { value, valid: rowValid } = runRow(
-      tape,
-      scratch,
-      rootReg,
-      columns,
-      boundParams,
-      row,
-      nLanes > 0 ? gradScratch : undefined,
-      nLanes,
-      gradTarget
-    );
-    values[row] = rowValid ? value : Number.NaN;
-    valid[row] = rowValid ? 1 : 0;
-    const gradRow = row * nLanes;
-    if (rowValid && nLanes > 0) {
-      for (let lane = 0; lane < nLanes; lane++) {
-        grad[gradRow + lane] = gradScratch[rootBase + lane];
-      }
-    } else if (nLanes > 0) {
-      for (let lane = 0; lane < nLanes; lane++) {
-        grad[gradRow + lane] = Number.NaN;
-      }
-    }
-    if (!rowValid) allValid = false;
-  }
+  const allValid = runTapeColumns(
+    tape,
+    rootReg,
+    registers,
+    columns,
+    boundParams,
+    n,
+    values,
+    valid,
+    64,
+    count === 0
+      ? undefined
+      : { count, target, out: grad, ...(sweep === undefined ? {} : { sweep }) }
+  );
   return { values, valid, allValid, grad };
 }
 
@@ -902,13 +720,14 @@ function evaluateGradientTape(
  */
 export function compileScalarGradient(
   node: ScalarNode,
-  options: CompileScalarOptions
+  options: CompileScalarGradientOptions
 ): CompiledScalarGradient {
   const messagePrefix = 'compileScalarGradient:';
+  assertDoublePrecision(options, messagePrefix);
+  assertDifferentiable(node, options.parameters ?? [], messagePrefix);
   const { tape, rootReg, nRegs, variables, parameters } = buildTape(node, options, messagePrefix);
-  const scratch = new Float64Array(nRegs);
-  const nParams = parameters.length;
-  const gradScratch = nParams > 0 ? new Float64Array(nRegs * nParams) : new Float64Array(0);
+  const registers = new TapeRegisters(nRegs);
+  const sweep = laneSweep(options.autodiff, tape, rootReg, 'param', messagePrefix);
 
   return {
     variables,
@@ -916,15 +735,14 @@ export function compileScalarGradient(
     evaluate(columns, params, out) {
       return evaluateGradientTape(
         tape,
-        scratch,
-        gradScratch,
+        registers,
         rootReg,
         columns,
         variables,
         params,
         parameters,
-        nParams,
         'param',
+        sweep,
         messagePrefix,
         out
       );
@@ -954,13 +772,14 @@ export function compileScalarGradient(
  */
 export function compileScalarVariableGradient(
   node: ScalarNode,
-  options: CompileScalarOptions
+  options: CompileScalarGradientOptions
 ): CompiledScalarVariableGradient {
   const messagePrefix = 'compileScalarVariableGradient:';
+  assertDoublePrecision(options, messagePrefix);
+  assertDifferentiable(node, options.variables, messagePrefix);
   const { tape, rootReg, nRegs, variables, parameters } = buildTape(node, options, messagePrefix);
-  const scratch = new Float64Array(nRegs);
-  const nVars = variables.length;
-  const gradScratch = nVars > 0 ? new Float64Array(nRegs * nVars) : new Float64Array(0);
+  const registers = new TapeRegisters(nRegs);
+  const sweep = laneSweep(options.autodiff, tape, rootReg, 'variable', messagePrefix);
 
   return {
     variables,
@@ -968,15 +787,14 @@ export function compileScalarVariableGradient(
     evaluate(columns, params, out) {
       return evaluateGradientTape(
         tape,
-        scratch,
-        gradScratch,
+        registers,
         rootReg,
         columns,
         variables,
         params ?? [],
         parameters,
-        nVars,
         'variable',
+        sweep,
         messagePrefix,
         out
       );

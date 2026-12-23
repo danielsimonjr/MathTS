@@ -25,7 +25,7 @@ export type SolveBlockFunction = (
 ) => unknown;
 
 /** Two expressions with the relation between them; an inequality reads `lhs <= rhs`. */
-export interface ConstraintRelation {
+export interface SolveBlockRelation {
   readonly kind: 'eq' | 'ineq';
   readonly lhs: string;
   readonly rhs: string;
@@ -34,7 +34,7 @@ export interface ConstraintRelation {
 const OPERATORS = ['<=', '>=', '==', '!=', '≤', '≥', '≠', ':=', '=', '<', '>'];
 
 /** Split `text` at the relational operators outside every bracket and string. */
-export function splitRelations(fn: string, text: string): ConstraintRelation[] {
+export function splitRelations(fn: string, text: string): SolveBlockRelation[] {
   const parts: string[] = [];
   const operators: string[] = [];
   let depth = 0;
@@ -126,7 +126,7 @@ export interface CompiledConstraint {
   readonly kind: 'eq' | 'ineq';
   readonly source: string;
   /** The relation of a text constraint, for a symbolic solution. */
-  readonly relation?: ConstraintRelation;
+  readonly relation?: SolveBlockRelation;
   /** A fresh evaluator: it keeps the unit that its first call sees. */
   readonly evaluator: () => (
     values: SolveBlockValues,

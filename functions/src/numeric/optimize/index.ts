@@ -18,6 +18,9 @@ export type {
   SciPyConstraint,
 } from './results.js';
 
+export { Bounds, LinearConstraint, NonlinearConstraint } from './constraint-objects.js';
+export type { ConstraintInput, NonlinearConstraintOptions } from './constraint-objects.js';
+
 export { rosen, rosenDer, rosenHess, rosenHessProd } from './rosen.js';
 
 export { bracket, lineSearch, checkGrad, checkGradients } from './line-search.js';

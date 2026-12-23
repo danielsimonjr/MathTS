@@ -96,6 +96,23 @@ export interface PDECoefficientsOptions {
   convection?: number[] | ((location: PDELocation, state: PDEState) => number[]);
   /** Whether convection is in conservative divergence form `div(v u)`. */
   conservativeConvection?: boolean;
+  /**
+   * Linear isotropic elasticity operator that replaces `c` for `N = 2` (2-D) or
+   * `N = 3` (3-D) displacement systems. It applies to the whole model.
+   */
+  Elasticity?: PDEElasticityConstants;
+}
+
+/** Linear isotropic elasticity constants of a displacement-based model. */
+export interface PDEElasticityConstants {
+  /** Young's modulus `E > 0`. */
+  YoungsModulus: number;
+  /** Poisson's ratio `-1 < ν < 0.5`. */
+  PoissonsRatio: number;
+  /** Mass density `ρ`. */
+  MassDensity: number;
+  /** Two-dimensional formulation. */
+  PlaneType: 'planeStress' | 'planeStrain';
 }
 
 /** Recorded PDE coefficient assignment stored on a {@link PDEModel}. */
@@ -445,14 +462,32 @@ export interface PDEFEMatrices {
   constrainedDofs?: number[];
 }
 
+/** Region of a mesh whose nodes stay in a reduced-order model; see `romInterface`. */
+export interface PDEROMInterface {
+  /** Runtime kind tag. */
+  readonly kind: 'ROMInterface';
+  /** Type of the region. */
+  readonly RegionType: PDERegionType;
+  /** 1-based IDs of the regions. */
+  readonly RegionID: readonly number[];
+  /** 1-based IDs of the mesh nodes on the regions. */
+  readonly Nodes: readonly number[];
+}
+
 /** Options for {@link reducePDEModel} / `FEModel.reduce`. */
 export interface PDEReduceOptions {
   /** Number of lowest eigenmodes to retain (default `min(10, nFree)`). */
   NumModes?: number;
   /** Optional eigenvalue / angular-frequency range `[min, max]` for modal retention. */
   FrequencyRange?: [number, number];
-  /** Optional 1-based node IDs retained as explicit interface DOFs (Craig-Bampton). */
+  /**
+   * Optional 1-based node IDs whose degrees of freedom stay in the reduced model
+   * (Craig-Bampton). `NumModes` and `FrequencyRange` then select the modes with a
+   * fixed interface that are added.
+   */
   InterfaceNodes?: number[];
+  /** Interfaces from `romInterface`; their nodes join `InterfaceNodes`. */
+  Interfaces?: PDEROMInterface | readonly PDEROMInterface[];
   /** Optional Rayleigh mass damping factor `α`. */
   RayleighAlpha?: number;
   /** Optional Rayleigh stiffness damping factor `β`. */
@@ -548,7 +583,10 @@ export interface PDETermDescriptor {
     | 'DiffusionPDETerm'
     | 'ConvectionPDETerm'
     | 'ConservativeConvectionPDETerm'
-    | 'DerivativePDETerm';
+    | 'DerivativePDETerm'
+    | 'LaplacianPDETerm'
+    | 'ReactionPDETerm'
+    | 'SourcePDETerm';
   /** Dependent variable name(s) and independent spatial/time variable names. */
   readonly variables: {
     readonly dependent: string | string[];
@@ -626,7 +664,14 @@ export interface PDEComponentDescriptor {
     | 'AcousticPDEComponent'
     | 'ElectrostaticPDEComponent'
     | 'ElectricCurrentPDEComponent'
-    | 'FluidFlowPDEComponent';
+    | 'FluidFlowPDEComponent'
+    | 'MagneticPDEComponent'
+    | 'MagnetostaticPDEComponent'
+    | 'MassTransportPDEComponent'
+    | 'PoissonPDEComponent'
+    | 'SchrodingerPDEComponent'
+    | 'SolidMechanicsPDEComponent'
+    | 'WavePDEComponent';
   /** Dependent variable(s), independent spatial variables, and optional time variable. */
   readonly variables: {
     readonly dependent: string | string[];

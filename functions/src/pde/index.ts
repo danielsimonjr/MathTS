@@ -16,7 +16,10 @@
  * Non-colliding names are used where `@danielsimonjr/mathts-functions` already
  * exports a symbol: `solveFEModel` (and `.solve()`), `evaluateSolution` (and
  * `.evaluate()`), `reducePDEModel` (and `.reduce()`), `geometryArea` (and
- * `.area()`), and `geometryIntersect` (and `.intersect()`). `ImplicitRegion`
+ * `.area()`), `geometryUnion`, `geometrySubtract` and `geometryIntersect`,
+ * `geometryTranslate`, `geometryRotate`, `geometryScale` and `geometryVolume`
+ * (MATLAB `union`, `subtract`, `intersect`, `translate`, `rotate`, `scale` and
+ * `volume`). `ImplicitRegion`
  * and `MeshRegion` live in `@danielsimonjr/mathts-geometry` and are intentionally
  * not redefined here.
  *
@@ -102,7 +105,6 @@ export {
   facesAttachedToEdges,
   findCell,
   geometryArea,
-  geometryIntersect,
   hull,
 } from './pde-geometry/geometry-ops.js';
 
@@ -214,3 +216,78 @@ export type {
   PDEHeatTransferParams,
   PDEHelmholtzParams,
 } from './pde-symbolic/pde-components.js';
+
+// Geometry construction, transforms and booleans, mesh tools, reduced-order interfaces and
+// further Wolfram components (#1669)
+export type { PDEElasticityConstants, PDEROMInterface } from './pde-core/types.js';
+export { pdearcl, pdecirc, pdeellip, pdepoly, pderect } from './pde-geometry/csg-shapes.js';
+export type { PDEShape } from './pde-geometry/csg-shapes.js';
+export type {
+  PDEAffineMap,
+  PDECellPrimitive,
+  PDEConicArc,
+  PDECurvedSurface,
+} from './pde-geometry/geometry-base.js';
+export {
+  geometryIntersect,
+  geometrySubtract,
+  geometryUnion,
+  mergeCells,
+} from './pde-geometry/geometry-boolean.js';
+export type { PDEBooleanOptions } from './pde-geometry/geometry-boolean.js';
+export { wgeom } from './pde-geometry/geometry-file.js';
+export {
+  geometryRotate,
+  geometryScale,
+  geometryTranslate,
+} from './pde-geometry/geometry-transforms.js';
+export { geometryVolume } from './pde-geometry/geometry-volume.js';
+export { multicuboid, multicylinder, multisphere } from './pde-geometry/multi-solids.js';
+export type { PDEMultiSolidOptions, PDEMultisphereOptions } from './pde-geometry/multi-solids.js';
+export { nearestEdge, nearestFace } from './pde-geometry/nearest-entities.js';
+export { revolve } from './pde-geometry/revolve.js';
+export { meshQuality, meshToPet } from './pde-mesh/mesh-quality.js';
+export type { PDEMeshQualityMeasure } from './pde-mesh/mesh-quality.js';
+export { refinemesh } from './pde-mesh/refine-mesh.js';
+export type { PDERefineOptions, PDERefineResult } from './pde-mesh/refine-mesh.js';
+export { romInterface } from './pde-solvers/craig-bampton.js';
+export {
+  MassImpermeableBoundaryValue,
+  NeumannBoundaryUnitNormal,
+  SolidBoundaryLoadValue,
+} from './pde-symbolic/pde-boundary-fluxes.js';
+export type {
+  PDEBoundaryNormalDescriptor,
+  PDEBoundaryPredicate,
+  PDEBoundaryVector,
+  PDEMassImpermeableParams,
+  PDEMassTransportModelForm,
+  PDESolidBoundaryLoadParams,
+} from './pde-symbolic/pde-boundary-fluxes.js';
+export {
+  MagneticPDEComponent,
+  MagnetostaticPDEComponent,
+  SolidMechanicsPDEComponent,
+} from './pde-symbolic/pde-field-components.js';
+export type {
+  PDEMagneticParams,
+  PDEMagnetostaticParams,
+  PDESolidMechanicsParams,
+} from './pde-symbolic/pde-field-components.js';
+export {
+  MassTransportPDEComponent,
+  PoissonPDEComponent,
+  SchrodingerPDEComponent,
+  WavePDEComponent,
+} from './pde-symbolic/pde-scalar-components.js';
+export type {
+  PDEMassTransportParams,
+  PDEPoissonParams,
+  PDESchrodingerParams,
+  PDEWaveParams,
+} from './pde-symbolic/pde-scalar-components.js';
+export {
+  LaplacianPDETerm,
+  ReactionPDETerm,
+  SourcePDETerm,
+} from './pde-symbolic/pde-source-terms.js';

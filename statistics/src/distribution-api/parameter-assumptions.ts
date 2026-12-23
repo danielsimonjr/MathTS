@@ -223,7 +223,7 @@ const ASSUMPTIONS_TABLE: Record<DistributionFamilyName, DistributionAssumptions>
   negativeBinomial: {
     family: 'negativeBinomial',
     parameters: [
-      { name: 'r', domain: 'positiveInteger', condition: 'r in Z, r >= 1' },
+      { name: 'r', domain: 'positive', condition: 'r > 0' },
       { name: 'p', domain: 'unitHalfOpen', condition: '0 < p <= 1' },
     ],
     constraints: [],

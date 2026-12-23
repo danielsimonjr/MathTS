@@ -13,7 +13,8 @@
  */
 
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import { WASM_SPECIAL_THRESHOLD, acceleration, lgammaJS } from './acceleration.js';
+import { logNoncentralChi2Density } from '../families/shape-families/noncentral-kernels.js';
+import * as saddlePoint from '../families/shape-families/saddle-point.js';
 import { _lgamma, erfcSelfContained, normalCDFScalar } from '@danielsimonjr/mathts-core/special';
 import { gammaDist, type GammaDistOptions } from '../families/gamma.js';
 import { geometricFailuresOption } from '../families/parametric-families/counting-families.js';
@@ -40,33 +41,18 @@ type i32 = number;
 
 const LN2 = Math.log(2);
 
-/**
- * Log-factorial using Stirling's approximation for large n,
- * exact lookup for small n.
- */
-function _logFactorial(n: i32): f64 {
-  if (n < 0) return NaN;
-  if (n <= 1) return 0;
-  if (n <= 20) {
-    // Exact computation for small values
-    let result = 0;
-    for (let i = 2; i <= n; i++) {
-      result += Math.log(i);
-    }
-    return result;
-  }
-  // Stirling's approximation
-  return (
-    0.5 * Math.log(2 * Math.PI * n) + n * Math.log(n) - n + 1 / (12 * n) - 1 / (360 * n * n * n)
-  );
-}
+// Local bindings: Vite must retain bare names when workers serialize the functions that use them.
+const logPoissonMass = saddlePoint.logPoissonMass;
+const logBinomialMass = saddlePoint.logBinomialMass;
+const { SADDLE_POINT_FROM, SADDLE_POINT_KERNEL_DEPS } = saddlePoint;
 
-/**
- * Binomial coefficient C(n, k) computed in log-space.
- */
-function _logBinom(n: i32, k: i32): f64 {
-  if (k < 0 || k > n) return -Infinity;
-  return _logFactorial(n) - _logFactorial(k) - _logFactorial(n - k);
+/** `ln(n!)` for a small `n >= 0`, as a sum of logarithms. */
+function _logFactorial(n: i32): f64 {
+  let result = 0;
+  for (let i = 2; i <= n; i++) {
+    result += Math.log(i);
+  }
+  return result;
 }
 
 // =============================================================================
@@ -95,13 +81,14 @@ function exponentialPDFScalar(x: f64, lambda: f64): f64 {
 function exponentialCDFScalar(x: f64, lambda: f64): f64 {
   if (lambda <= 0) return NaN;
   if (x < 0) return 0;
-  return 1 - Math.exp(-lambda * x);
+  return -Math.expm1(-lambda * x);
 }
 
 /** Poisson PMF for k events with mean lambda. */
 function poissonPMFScalar(k: i32, lambda: f64): f64 {
   if (lambda < 0 || k < 0 || !Number.isInteger(k)) return NaN;
   if (lambda === 0) return k === 0 ? 1 : 0;
+  if (k > 20) return Math.exp(logPoissonMass(lambda, k));
   return Math.exp(-lambda + k * Math.log(lambda) - _logFactorial(k));
 }
 
@@ -111,14 +98,18 @@ function binomialPMFScalar(k: i32, n: i32, p: f64): f64 {
   if (k < 0 || k > n || p < 0 || p > 1 || n < 0) return NaN;
   if (p === 0) return k === 0 ? 1 : 0;
   if (p === 1) return k === n ? 1 : 0;
-  return Math.exp(_logBinom(n, k) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+  if (n > 20) return Math.exp(logBinomialMass(k, n, p));
+  const logBinom = _logFactorial(n) - _logFactorial(k) - _logFactorial(n - k);
+  return Math.exp(logBinom + k * Math.log(p) + (n - k) * Math.log1p(-p));
 }
 
 /** Geometric PMF: probability the first success occurs on trial k. */
 function geometricPMFScalar(k: i32, p: f64): f64 {
   if (!Number.isInteger(k) || p <= 0 || p > 1) return NaN;
   if (k < 1) return 0;
-  return Math.pow(1 - p, k - 1) * p;
+  const q = 1 - p;
+  // log1p keeps the digits of a tiny p that `1 - p` drops.
+  return 1 - q === p ? Math.pow(q, k - 1) * p : p * Math.exp((k - 1) * Math.log1p(-p));
 }
 
 /** Bernoulli PMF for outcome k (0 or 1) with success probability p. */
@@ -457,16 +448,22 @@ export const jsDivergence = mathTyped('jsDivergence', {
 // =============================================================================
 
 /**
- * Beta PDF scalar:
+ * Beta density as a function of `x`:
  *   f(x; α, β) = x^(α-1) · (1−x)^(β-1) / B(α, β)
- * where B(α, β) = exp(lgamma(α) + lgamma(β) − lgamma(α+β)).
- * Returns 0 for x outside (0, 1).
+ * It returns 0 for x outside (0, 1).
  */
-function betaPDFScalar(x: f64, alpha: f64, beta_: f64): f64 {
-  if (alpha <= 0 || beta_ <= 0) return NaN;
-  if (x <= 0 || x >= 1) return 0;
-  const logB = _lgamma(alpha) + _lgamma(beta_) - _lgamma(alpha + beta_);
-  return Math.exp((alpha - 1) * Math.log(x) + (beta_ - 1) * Math.log(1 - x) - logB);
+function betaDensity(alpha: f64, beta_: f64): (x: f64) => f64 {
+  if (alpha <= 0 || beta_ <= 0) return () => NaN;
+  const large = alpha + beta_ >= SADDLE_POINT_FROM && alpha + beta_ < Infinity;
+  const logB = large ? 0 : _lgamma(alpha) + _lgamma(beta_) - _lgamma(alpha + beta_);
+  return (x) => {
+    if (x <= 0 || x >= 1) return 0;
+    if (large) {
+      // Saddle-point form: no cancellation for large parameters.
+      return Math.exp(saddlePoint.logBetaKernel(x, 1 - x, alpha, beta_)) / x / (1 - x);
+    }
+    return Math.exp((alpha - 1) * Math.log(x) + (beta_ - 1) * Math.log1p(-x) - logB);
+  };
 }
 
 /**
@@ -474,9 +471,7 @@ function betaPDFScalar(x: f64, alpha: f64, beta_: f64): f64 {
  *
  * f(x; α, β) = x^(α-1) · (1-x)^(β-1) / B(α, β),  x ∈ (0, 1).
  *
- * Float64Array PDF evaluation uses scalar `_lgamma` for normalisation constants; array
- * `lgamma_f64` AS runs only when `wasmPolicyAllows('lgamma_f64', n)` (n ≥ 131_072;
- * see `functions/src/wasm/policy.ts`).
+ * An array call computes the normalisation constant once.
  *
  * @param x      - Sample value(s) in (0, 1)
  * @param alpha  - Shape parameter α > 0
@@ -487,35 +482,9 @@ function betaPDFScalar(x: f64, alpha: f64, beta_: f64): f64 {
  * betaPDF(0.5, 2, 2) // 1.5
  */
 export const betaPDF = mathTyped('betaPDF', {
-  'number, number, number': (x: f64, alpha: f64, beta_: f64): f64 => betaPDFScalar(x, alpha, beta_),
-  'Float64Array, number, number': (x: Float64Array, alpha: f64, beta_: f64): Float64Array => {
-    const out = new Float64Array(x.length);
-    // Scalar lgamma values for the shape parameters (computed once)
-    const lgAlpha = _lgamma(alpha);
-    const lgBeta = _lgamma(beta_);
-    const lgAlphaBeta = _lgamma(alpha + beta_);
-    const logB = lgAlpha + lgBeta - lgAlphaBeta;
-
-    if (x.length >= WASM_SPECIAL_THRESHOLD) {
-      // Vectorised lgamma(x) via WASM — not useful here since we need log(x)
-      // and log(1-x); use the WASM lgamma only if alpha !== 1 to save a branch.
-      // In practice the bottleneck is the element-wise computation, so we just
-      // dispatch the hot loop using the pre-computed logB constant.
-      for (let i = 0; i < x.length; i++) {
-        const xi = x[i];
-        if (xi <= 0 || xi >= 1) {
-          out[i] = 0;
-        } else {
-          out[i] = Math.exp((alpha - 1) * Math.log(xi) + (beta_ - 1) * Math.log(1 - xi) - logB);
-        }
-      }
-      return out;
-    }
-    for (let i = 0; i < x.length; i++) {
-      out[i] = betaPDFScalar(x[i], alpha, beta_);
-    }
-    return out;
-  },
+  'number, number, number': (x: f64, alpha: f64, beta_: f64): f64 => betaDensity(alpha, beta_)(x),
+  'Float64Array, number, number': (x: Float64Array, alpha: f64, beta_: f64): Float64Array =>
+    f64Unary(x, betaDensity(alpha, beta_)),
 });
 
 // =============================================================================
@@ -561,15 +530,16 @@ export const gammaPDF = mathTyped('gammaPDF', {
 // =============================================================================
 
 /**
- * Student-t PDF scalar:
+ * Student-t density as a function of `x`:
  *   f(x; ν) = Γ((ν+1)/2) / (√(νπ) · Γ(ν/2)) · (1 + x²/ν)^(−(ν+1)/2)
  */
-function studentTPDFScalar(x: f64, df: f64): f64 {
-  if (df <= 0) return NaN;
-  const lgHalfNu1 = _lgamma((df + 1) / 2);
-  const lgHalfNu = _lgamma(df / 2);
-  const logNorm = lgHalfNu1 - lgHalfNu - 0.5 * Math.log(df * Math.PI);
-  return Math.exp(logNorm - ((df + 1) / 2) * Math.log(1 + (x * x) / df));
+function studentTDensity(df: f64): (x: f64) => f64 {
+  if (df <= 0) return () => NaN;
+  const logNorm =
+    df >= SADDLE_POINT_FROM && df < Infinity
+      ? saddlePoint.logStudentTNorm(df)
+      : _lgamma((df + 1) / 2) - _lgamma(df / 2) - 0.5 * Math.log(df * Math.PI);
+  return (x) => Math.exp(logNorm - ((df + 1) / 2) * Math.log1p((x * x) / df));
 }
 
 /**
@@ -577,7 +547,7 @@ function studentTPDFScalar(x: f64, df: f64): f64 {
  *
  * f(x; ν) = Γ((ν+1)/2) / (√(νπ)·Γ(ν/2)) · (1 + x²/ν)^(−(ν+1)/2).
  *
- * Float64Array paths pre-compute scalar `_lgamma` normalisation once; per-element loop only.
+ * An array call computes the normalisation constant once.
  *
  * @param x  - Sample value(s)
  * @param df - Degrees of freedom ν > 0
@@ -587,66 +557,30 @@ function studentTPDFScalar(x: f64, df: f64): f64 {
  * studentTPDF(0, 5) // ~0.3796 (peak of t(5))
  */
 export const studentTPDF = mathTyped('studentTPDF', {
-  'number, number': (x: f64, df: f64): f64 => studentTPDFScalar(x, df),
-  'Float64Array, number': (x: Float64Array, df: f64): Float64Array => {
-    const out = new Float64Array(x.length);
-    // Normalisation constant — computed once
-    const logNorm = _lgamma((df + 1) / 2) - _lgamma(df / 2) - 0.5 * Math.log(df * Math.PI);
-    const halfDf1 = (df + 1) / 2;
-
-    for (let i = 0; i < x.length; i++) {
-      out[i] = Math.exp(logNorm - halfDf1 * Math.log(1 + (x[i] * x[i]) / df));
-    }
-    return out;
-  },
+  'number, number': (x: f64, df: f64): f64 => studentTDensity(df)(x),
+  'Float64Array, number': (x: Float64Array, df: f64): Float64Array =>
+    f64Unary(x, studentTDensity(df)),
 });
 
 // =============================================================================
 // Noncentral Chi-squared Distribution
 // =============================================================================
 
-/**
- * Noncentral chi-squared PDF scalar using the modified Bessel sum formula:
- *
- *   f(x; k, λ) = ½ · exp(−(x+λ)/2) · (x/λ)^((k/2−1)/2) · I_{k/2−1}(√(λx))
- *
- * Computed numerically via the Poisson-mixture representation:
- *   f(x; k, λ) = Σ_{j=0}^∞ P(J=j) · chi2_{k+2j}(x)
- * where P(J=j) = exp(−λ/2) · (λ/2)^j / j!
- * and chi2_m(x) = x^(m/2-1) · exp(-x/2) / (2^(m/2) · Γ(m/2)).
- *
- * Truncated at ≥ 200 terms or until relative contribution < 1e-12.
- */
+/** Noncentral chi-squared density of a scalar; NaN for an invalid parameter and 0 for `x <= 0`. */
 function noncentralChi2PDFScalar(x: f64, df: f64, ncp: f64): f64 {
-  if (df <= 0 || ncp < 0) return NaN;
-  if (x <= 0) return 0;
-  // Poisson-mixture: sum over j = 0, 1, 2, ...
-  const halfNcp = ncp / 2;
-  const halfX = x / 2;
-  let sum: f64 = 0;
-  let logPoissonWeight = -halfNcp; // log(exp(-λ/2) · (λ/2)^0 / 0!) = -λ/2
-  const logHalfX = Math.log(halfX);
-  for (let j = 0; j < 200; j++) {
-    const m = df + 2 * j; // effective df for chi2 component
-    const halfM = m / 2;
-    // log chi2_m(x) = (halfM − 1)·log(x/2) − x/2 − log(2) − lgamma(halfM)
-    const logChi2 = (halfM - 1) * logHalfX - halfX - Math.log(2) - _lgamma(halfM);
-    const term = Math.exp(logPoissonWeight + logChi2);
-    sum += term;
-    if (j > 0 && term < sum * 1e-12) break;
-    // Advance Poisson weight: (λ/2)^{j+1} / (j+1)! = prev · (λ/2) / (j+1)
-    logPoissonWeight += Math.log(halfNcp) - Math.log(j + 1);
-  }
-  return sum;
+  if (Number.isNaN(x) || !(df > 0 && df < Infinity) || !(ncp >= 0 && ncp < Infinity)) return NaN;
+  if (x <= 0 || x === Infinity) return 0;
+  return Math.exp(logNoncentralChi2Density(x, df, ncp));
 }
 
 /**
- * Noncentral chi-squared probability density function.
+ * Noncentral chi-squared probability density function:
  *
- * f(x; k, λ) via Poisson-mixture of central chi-squared densities.
+ *   f(x; k, λ) = ½ · exp(−(x+λ)/2) · (x/λ)^((k/2−1)/2) · I_{k/2−1}(√(λx))
  *
- * For large x, `lgammaDispatch` builds Γ(m/2) for mixture terms; AS `lgamma_f64` runs
- * only when `wasmPolicyAllows('lgamma_f64', n)` (n ≥ 131_072; `functions/src/wasm/policy.ts`).
+ * The Poisson mixture of central densities is summed in logarithms from its largest term, and
+ * large arguments use the uniform expansion of the Bessel function, so a large λ neither
+ * underflows nor truncates the sum. `noncentralChiSquaredDist` has the other functions of the law.
  *
  * @param x   - Sample value(s)
  * @param df  - Degrees of freedom k > 0
@@ -657,49 +591,9 @@ function noncentralChi2PDFScalar(x: f64, df: f64, ncp: f64): f64 {
  * noncentralChi2PDF(1, 2, 1) // ~0.2220
  */
 export const noncentralChi2PDF = mathTyped('noncentralChi2PDF', {
-  'number, number, number': (x: f64, df: f64, ncp: f64): f64 => noncentralChi2PDFScalar(x, df, ncp),
-  'Float64Array, number, number': (x: Float64Array, df: f64, ncp: f64): Float64Array => {
-    const out = new Float64Array(x.length);
-    // Pre-compute lgamma for the Poisson-mixture terms (up to maxJ terms).
-    // lgamma(df/2 + j) for j = 0..maxJ — vectorise if array is large enough.
-    const maxJ = 200;
-    const halfDf = df / 2;
-    const halfNcp = ncp / 2;
-
-    // Build array of halfM values = (df + 2j) / 2  for j = 0..maxJ-1
-    let lgVec: Float64Array;
-    if (x.length >= WASM_SPECIAL_THRESHOLD) {
-      const mArr = new Float64Array(maxJ);
-      for (let j = 0; j < maxJ; j++) mArr[j] = halfDf + j;
-      lgVec = acceleration.lgamma(mArr);
-    } else {
-      const mArrJs = new Float64Array(maxJ);
-      for (let j = 0; j < maxJ; j++) mArrJs[j] = halfDf + j;
-      lgVec = lgammaJS(mArrJs);
-    }
-
-    for (let i = 0; i < x.length; i++) {
-      const xi = x[i];
-      if (xi <= 0) {
-        out[i] = 0;
-        continue;
-      }
-      const halfX = xi / 2;
-      const logHalfX = Math.log(halfX);
-      let sum: f64 = 0;
-      let logPW = -halfNcp;
-      for (let j = 0; j < maxJ; j++) {
-        const halfM = halfDf + j;
-        const logChi2 = (halfM - 1) * logHalfX - halfX - Math.log(2) - lgVec[j];
-        const term = Math.exp(logPW + logChi2);
-        sum += term;
-        if (j > 0 && term < sum * 1e-12) break;
-        logPW += Math.log(halfNcp) - Math.log(j + 1);
-      }
-      out[i] = sum;
-    }
-    return out;
-  },
+  'number, number, number': noncentralChi2PDFScalar,
+  'Float64Array, number, number': (x: Float64Array, df: f64, ncp: f64): Float64Array =>
+    f64Unary(x, (v) => noncentralChi2PDFScalar(v, df, ncp)),
 });
 
 // =============================================================================
@@ -751,7 +645,7 @@ export const distributionKernels: Record<string, KernelBuilder> = {
     1,
     (lambda: number) =>
       kernelSource(
-        [_logFactorial, poissonPMFScalar],
+        [...SADDLE_POINT_KERNEL_DEPS, _logFactorial, poissonPMFScalar],
         `(k) => poissonPMFScalar(k, ${numberLiteral(lambda)})`
       ),
   ],
@@ -760,7 +654,7 @@ export const distributionKernels: Record<string, KernelBuilder> = {
     2,
     (n: number, p: number) =>
       kernelSource(
-        [_logFactorial, _logBinom, binomialPMFScalar],
+        [...SADDLE_POINT_KERNEL_DEPS, _logFactorial, binomialPMFScalar],
         `(k) => binomialPMFScalar(k, ${numberLiteral(n)}, ${numberLiteral(p)})`
       ),
   ],

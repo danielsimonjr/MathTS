@@ -1,0 +1,3 @@
+### Added
+
+- **Expression specifications and value types of symbolic regression (#1654, 12 rows):** `TemplateExpressionSpec` and `templateSpec` search for the parts of a given formula, with parameters, categories and derivatives. `GraphExpressionSpec` counts and evaluates a shared part once. `ComposableExpression` calls and composes trees. `AbstractExpressionSpec` is the class to extend. `searchTypedScalars` searches over complex data or a `ScalarTypeSpec` of the caller. The option `precision` rounds as Float16 or Float32 arithmetic. `SymbolicRegressor` takes `xUnits` and `yUnits` as unit strings, and `dimensionalConstraintPenalty` for a soft rule.

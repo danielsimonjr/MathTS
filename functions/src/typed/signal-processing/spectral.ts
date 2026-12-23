@@ -5,11 +5,24 @@ import {
   nativeMatrixRows,
   type NativeMatrixInput,
 } from '../../matrix-functions/acceleration/native-matrix-rows.js';
-import { mathTyped } from '@danielsimonjr/mathts-core';
+import { Complex, mathTyped } from '@danielsimonjr/mathts-core';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import { fftCoreFloat64, fftExactFloat64 } from '../../signal/transforms/fft-core-f64.js';
 import { windowFunctionCore } from '../../signal/spectral/spectral-segments.js';
-import { windowFunction } from './windows.js';
+import {
+  averagedCrossSpectrum,
+  detrendInPlace,
+  frequencyBins,
+  planSegments,
+  powerScale,
+  sideFactor,
+  windowSamples,
+  type SegmentDetrend,
+  type SpectralScaling,
+  type SpectralWindow,
+} from '../../signal/spectral/averaged-spectrum.js';
+import { checkOptions, oneOf } from '../../signal/spectral/spectral-options.js';
+import { unwrap } from '../../signal/filters/smoothing-extra.js';
 import { fft2dGpuDispatch, type GpuFftOptions } from '../../gpu-kernels/fft-gpu.js';
 
 /** 64-bit float (default for decimals) */
@@ -314,10 +327,16 @@ export const hilbertTransform = /* @__PURE__ */ unaryVectorTransform(
  * the signal returns no frames. `windowSize` and `hopSize` must be integers of at least 1.
  * An empty signal has no frames and no frequencies, as for {@link welchPSD}.
  *
+ * `mode` and `scaling` add `values`, the array that `scipy.signal.spectrogram` returns. The
+ * defaults of this function are not those of SciPy: its call is
+ * `{ nperseg: 256, noverlap: 32, nfft: 256, window: ['tukey', 0.25], periodic: true,
+ * detrend: 'constant', mode: 'psd' }`.
+ *
  * @param x - Input signal
- * @param opts - { windowSize, hopSize, window }
- * @returns `{ magnitude: number[][], frequencies: number[], times: number[] }`
- * @throws TypeError if `x` has an unsupported shape or contains an invalid sample
+ * @param opts - {@link SpectrogramOptions}
+ * @returns `{ magnitude: number[][], frequencies: number[], times: number[], values? }`
+ * @throws TypeError if `x` has an unsupported shape or contains an invalid sample, or for an
+ *   unknown option
  * @throws RangeError if the window has no power (a Hann window of length 2 is all zeros)
  */
 export const spectrogram = /* @__PURE__ */ signalVectorFunction(
@@ -326,25 +345,119 @@ export const spectrogram = /* @__PURE__ */ signalVectorFunction(
   spectrogramArray
 );
 
-function spectrogramArray(
-  x: number[],
-  opts?: {
-    windowSize?: i32;
-    hopSize?: i32;
-    noverlap?: i32;
-    nfft?: i32;
-    fs?: f64;
-    onesided?: boolean;
-    periodic?: boolean;
-    window?: string | readonly number[];
+/** Names that {@link windowFunctionCore} evaluates itself. */
+function isClassicWindow(window: SpectralWindow): window is string & SpectralWindow {
+  return (
+    typeof window === 'string' &&
+    ['hamming', 'hann', 'hanning', 'blackman', 'bartlett', 'rectangular', 'rect'].includes(window)
+  );
+}
+
+function isComplexRow(row: number[] | Complex[]): row is Complex[] {
+  return row.length > 0 && typeof row[0] !== 'number';
+}
+
+/** Options for {@link spectrogram}. */
+export interface SpectrogramOptions {
+  /** Frame length in samples (`nperseg` is the SciPy name). */
+  windowSize?: i32;
+  /** SciPy name of `windowSize`. */
+  nperseg?: i32;
+  /** Distance between frame starts. */
+  hopSize?: i32;
+  /** Samples that two frames share: `windowSize - hopSize`. */
+  noverlap?: i32;
+  /** DFT length (default: the next power of two). */
+  nfft?: i32;
+  /** Sample rate in Hz (default 1). */
+  fs?: f64;
+  /** One-sided spectrum (default `true`). */
+  onesided?: boolean;
+  /** DFT-periodic form of a named window (default `false`). */
+  periodic?: boolean;
+  /** Window name, SciPy tuple such as `['tukey', 0.25]`, or window samples (default `'hann'`). */
+  window?: SpectralWindow;
+  /** Trend removed from each frame (default `false`; SciPy uses `'constant'`). */
+  detrend?: SegmentDetrend;
+  /** Scaling of `values`: `'density'` (default) or `'spectrum'`. */
+  scaling?: SpectralScaling;
+  /**
+   * Also return `values`, the output of `scipy.signal.spectrogram(..., mode)`: the power density,
+   * the complex STFT, its magnitude, its angle, or its phase unwrapped along the frequency axis.
+   */
+  mode?: SpectrogramMode;
+}
+
+/** Content of `values` in the result of {@link spectrogram}. */
+export type SpectrogramMode = 'psd' | 'complex' | 'magnitude' | 'angle' | 'phase';
+
+/** Result of {@link spectrogram}: one row per frame. */
+export interface SpectrogramResult {
+  /** Unscaled magnitude `|DFT(window * frame)|`. */
+  magnitude: number[][];
+  frequencies: number[];
+  times: number[];
+  /** Present when `mode` or `scaling` is given; scaled as SciPy scales it. */
+  values?: number[][] | Complex[][];
+}
+
+const SPECTROGRAM_KEYS = [
+  'windowSize',
+  'nperseg',
+  'hopSize',
+  'noverlap',
+  'nfft',
+  'fs',
+  'onesided',
+  'periodic',
+  'window',
+  'detrend',
+  'scaling',
+  'mode',
+] as const satisfies readonly (keyof SpectrogramOptions)[];
+
+/** One scaled spectrogram row in the form that `mode` names. */
+function spectrogramRow(
+  mode: SpectrogramMode,
+  real: Float64Array,
+  imag: Float64Array,
+  bins: i32,
+  nfft: i32,
+  scale: f64,
+  onesided: boolean
+): number[] | Complex[] {
+  const amplitude = Math.sqrt(scale);
+  const row = (f: (k: i32) => f64): number[] => Array.from({ length: bins }, (_, k) => f(k));
+  switch (mode) {
+    case 'psd':
+      return row((k) => (real[k] ** 2 + imag[k] ** 2) * scale * sideFactor(k, nfft, onesided));
+    case 'complex':
+      return Array.from(
+        { length: bins },
+        (_, k) => new Complex(real[k] * amplitude, imag[k] * amplitude)
+      );
+    case 'magnitude':
+      return row((k) => Math.hypot(real[k], imag[k]) * amplitude);
+    case 'angle':
+      return row((k) => Math.atan2(imag[k], real[k]));
+    case 'phase':
+      return unwrap(row((k) => Math.atan2(imag[k], real[k])));
   }
-): { magnitude: number[][]; frequencies: number[]; times: number[] } {
+}
+
+function spectrogramArray(x: number[], options?: SpectrogramOptions): SpectrogramResult {
+  const opts = checkOptions('spectrogram', options, SPECTROGRAM_KEYS);
   const samples = toSamples('spectrogram', x);
   if (samples.length === 0) return { magnitude: [], frequencies: [], times: [] };
+  const windowSpec = opts.window ?? 'hann';
   const customWin =
-    opts?.window !== undefined && typeof opts.window !== 'string' ? opts.window : undefined;
+    typeof windowSpec !== 'string' && typeof windowSpec[0] !== 'string' ? windowSpec : undefined;
+  if (opts.windowSize !== undefined && opts.nperseg !== undefined) {
+    throw new TypeError('spectrogram: give windowSize or nperseg, not both');
+  }
   const windowSize: i32 =
-    opts?.windowSize ??
+    opts.windowSize ??
+    opts.nperseg ??
     (customWin ? customWin.length : resolvePsdFrameLength(samples.length, undefined));
   if (!Number.isInteger(windowSize) || windowSize < 1) {
     throw new RangeError(
@@ -352,52 +465,67 @@ function spectrogramArray(
     );
   }
   const hopSize: i32 =
-    opts?.hopSize ??
-    (opts?.noverlap !== undefined
+    opts.hopSize ??
+    (opts.noverlap !== undefined
       ? windowSize - opts.noverlap
       : Math.max(1, Math.floor(windowSize / 2)));
   if (!Number.isInteger(hopSize) || hopSize < 1) {
     throw new RangeError(`spectrogram: hopSize must be an integer of at least 1 (got ${hopSize})`);
   }
-  const fs: f64 = opts?.fs ?? 1;
+  const fs: f64 = opts.fs ?? 1;
   if (!(fs > 0) || !Number.isFinite(fs)) {
     throw new RangeError(`spectrogram: fs must be positive and finite (got ${fs})`);
   }
-  const nfftOpt = opts?.nfft;
+  const nfftOpt = opts.nfft;
   if (nfftOpt !== undefined && (!Number.isInteger(nfftOpt) || nfftOpt < windowSize)) {
     throw new RangeError(
       `spectrogram: nfft must be an integer >= windowSize (${windowSize}), got ${nfftOpt}`
     );
   }
   const nfft: i32 = nfftOpt ?? nextPowerOf2(windowSize);
-  const onesided = opts?.onesided ?? true;
+  const onesided = opts.onesided ?? true;
   const nFreqs: i32 = onesided ? Math.floor(nfft / 2) + 1 : nfft;
 
-  let win: number[];
-  if (customWin !== undefined) {
-    if (customWin.length !== windowSize) {
-      throw new RangeError(
-        `spectrogram: custom window length (${customWin.length}) must equal windowSize (${windowSize})`
-      );
-    }
-    win = Array.from(customWin);
-  } else {
-    const winType = typeof opts?.window === 'string' ? opts.window : 'hann';
-    win = opts?.periodic
-      ? windowFunctionCore(windowSize, winType, true)
-      : windowFunction(windowSize, winType);
+  if (customWin !== undefined && customWin.length !== windowSize) {
+    throw new RangeError(
+      `spectrogram: custom window length (${customWin.length}) must equal windowSize (${windowSize})`
+    );
   }
+  const win = isClassicWindow(windowSpec)
+    ? windowFunctionCore(windowSize, windowSpec, opts.periodic ?? false)
+    : windowSamples('spectrogram', windowSpec, windowSize, opts.periodic ?? false);
+  const detrend = opts.detrend ?? false;
+  if (detrend !== false) oneOf('spectrogram', 'detrend', detrend, ['constant', 'linear']);
+  const mode =
+    opts.mode === undefined && opts.scaling === undefined
+      ? undefined
+      : oneOf('spectrogram', 'mode', opts.mode ?? 'psd', [
+          'psd',
+          'complex',
+          'magnitude',
+          'angle',
+          'phase',
+        ]);
+  const scaling = oneOf('spectrogram', 'scaling', opts.scaling ?? 'density', [
+    'density',
+    'spectrum',
+  ]);
   // A Hann window of length 2 is [0, 0]: every frame would have zero magnitude.
   let winPower: f64 = 0;
   for (let i: i32 = 0; i < windowSize; i++) winPower += win[i] * win[i];
   if (!(winPower > 0)) {
-    const winLabel = typeof opts?.window === 'string' ? opts.window : 'hann';
+    const winLabel = typeof windowSpec === 'string' ? windowSpec : 'custom';
     throw new RangeError(
       `spectrogram: the '${winLabel}' window of length ${windowSize} is all zeros; use another window or more samples`
     );
   }
 
-  const frequencies: number[] = Array.from({ length: nFreqs }, (_, i) => (i * fs) / nfft);
+  const frequencies = onesided
+    ? frequencyBins(nfft, fs, true)
+    : Array.from({ length: nFreqs }, (_, i) => (i * fs) / nfft);
+  const scale = mode === undefined ? 1 : powerScale('spectrogram', win, fs, scaling);
+  const realRows: number[][] = [];
+  const complexRows: Complex[][] = [];
 
   // Collect every frame start offset; each frame is an independent FFT.
   const starts: i32[] = [];
@@ -422,9 +550,9 @@ function spectrogramArray(
     const start: i32 = starts[f];
     const real = new Float64Array(nfft);
     const imag = new Float64Array(nfft);
-    for (let i: i32 = 0; i < windowSize; i++) {
-      real[i] = samples[start + i] * win[i];
-    }
+    for (let i: i32 = 0; i < windowSize; i++) real[i] = samples[start + i];
+    detrendInPlace(real, windowSize, detrend);
+    for (let i: i32 = 0; i < windowSize; i++) real[i] *= win[i];
 
     const result = useExact
       ? fftExactFloat64(real, imag, false)
@@ -435,9 +563,15 @@ function spectrogramArray(
       mag[i] = Math.sqrt(result.real[i] ** 2 + result.imag[i] ** 2);
     }
     magnitude[f] = mag;
+    if (mode !== undefined) {
+      const row = spectrogramRow(mode, result.real, result.imag, nFreqs, nfft, scale, onesided);
+      if (isComplexRow(row)) complexRows.push(row);
+      else realRows.push(row);
+    }
   }
-
-  return { magnitude, frequencies, times };
+  if (mode === undefined) return { magnitude, frequencies, times };
+  const values = mode === 'complex' ? complexRows : realRows;
+  return { magnitude, frequencies, times, values };
 }
 
 // =============================================================================
@@ -450,10 +584,13 @@ function spectrogramArray(
  * `nfft` can be any positive integer (default: the next power of two). A signal longer
  * than `nfft` is cropped to its first `nfft` samples, as SciPy does.
  *
+ * The call that `scipy.signal.periodogram(x, fs)` makes is `{ fs, nfft: x.length,
+ * window: 'rect', detrend: 'constant' }`.
+ *
  * @param x - Input signal (an array or a typed array)
- * @param opts - { nfft, window }
+ * @param opts - {@link PeriodogramOptions}
  * @returns `{ psd: number[], frequencies: number[] }`
- * @throws TypeError if x is not an array or a typed array
+ * @throws TypeError if x is not an array or a typed array, or for an unknown option
  * @throws RangeError if nfft is not a positive integer
  */
 export const periodogram = /* @__PURE__ */ signalVectorFunction(
@@ -462,10 +599,37 @@ export const periodogram = /* @__PURE__ */ signalVectorFunction(
   periodogramArray
 );
 
+/** Options for {@link periodogram}. */
+export interface PeriodogramOptions {
+  /** DFT length (default: the next power of two). A longer signal is cropped to it. */
+  nfft?: i32;
+  /** Window name, SciPy tuple such as `['kaiser', 8]`, or window samples (default `'hann'`). */
+  window?: SpectralWindow;
+  /** DFT-periodic form of a named window, as SciPy uses (default `false`: symmetric). */
+  periodic?: boolean;
+  /** Sample rate in Hz (default 1). */
+  fs?: f64;
+  /** `'density'` (units²/Hz, default) or `'spectrum'` (units²). */
+  scaling?: SpectralScaling;
+  /** Trend removed from the signal (default `false`; SciPy uses `'constant'`). */
+  detrend?: SegmentDetrend;
+  /** One-sided spectrum (default `true`), or all `nfft` bins in DFT order. */
+  onesided?: boolean;
+}
+
 function periodogramArray(
   x: number[] | Float64Array,
-  opts?: { nfft?: i32; window?: string }
+  options?: PeriodogramOptions
 ): { psd: number[]; frequencies: number[] } {
+  const opts = checkOptions('periodogram', options, [
+    'nfft',
+    'window',
+    'periodic',
+    'fs',
+    'scaling',
+    'detrend',
+    'onesided',
+  ]);
   // A nested array is not a signal: its rows would be read as NaN samples.
   if (Array.isArray(x) && Array.isArray(x[0])) {
     throw new TypeError('periodogram: signal must be a 1-D array or a typed array');
@@ -473,7 +637,7 @@ function periodogramArray(
   const samples = toSamples('periodogram', x);
   // SciPy: an empty signal has an empty spectrum.
   if (samples.length === 0) return { psd: [], frequencies: [] };
-  const nfftOpt = opts?.nfft;
+  const nfftOpt = opts.nfft;
   if (nfftOpt !== undefined && !(Number.isInteger(nfftOpt) && nfftOpt >= 1)) {
     throw new RangeError(`periodogram: nfft must be a positive integer (got ${nfftOpt})`);
   }
@@ -481,37 +645,28 @@ function periodogramArray(
   // SciPy crops the signal to nfft before the window and the normalisation.
   const seg = nfft < samples.length ? samples.subarray(0, nfft) : samples;
   const n: i32 = seg.length;
-  const winType = opts?.window ?? 'hann';
-
-  const win = windowFunction(n, winType);
-  let winPower: f64 = 0;
-  for (let i: i32 = 0; i < n; i++) winPower += win[i] * win[i];
-  winPower /= n;
+  const window = opts.window ?? 'hann';
+  const plan = planSegments(
+    'periodogram',
+    n,
+    {
+      ...opts,
+      nfft,
+      nperseg: n,
+      noverlap: 0,
+      // The classic names keep their own convention for a window of one sample.
+      window: isClassicWindow(window)
+        ? windowFunctionCore(n, window, opts.periodic ?? false)
+        : window,
+    },
+    { nperseg: n, window: 'hann', periodic: false, detrend: false }
+  );
   // A Hann window of length 2 is [0, 0]: no power, so the periodogram would be 0 / 0 (NaN).
-  if (!(winPower > 0)) {
+  if (!plan.win.some((w) => w !== 0)) {
     throw new RangeError(
-      `periodogram: the '${winType}' window of length ${n} is all zeros; use another window or more samples`
+      `periodogram: the '${typeof window === 'string' ? window : 'custom'}' window of length ${n} is all zeros; use another window or more samples`
     );
   }
-
-  const real = new Float64Array(nfft);
-  const imag = new Float64Array(nfft);
-  for (let i: i32 = 0; i < n; i++) {
-    real[i] = seg[i] * win[i];
-  }
-
-  // Any length: nfft need not be a power of two.
-  const result = fftExactFloat64(real, imag, false);
-
-  const nFreqs: i32 = Math.floor(nfft / 2) + 1;
-  const psd: number[] = new Array<number>(nFreqs);
-  const frequencies: number[] = new Array<number>(nFreqs);
-
-  for (let i: i32 = 0; i < nFreqs; i++) {
-    const power: f64 = (result.real[i] ** 2 + result.imag[i] ** 2) / (n * winPower);
-    psd[i] = i > 0 && i < nfft / 2 ? 2 * power : power;
-    frequencies[i] = i / nfft;
-  }
-
-  return { psd, frequencies };
+  const { re, frequencies } = averagedCrossSpectrum('periodogram', seg, seg, plan);
+  return { psd: re, frequencies };
 }

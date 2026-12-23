@@ -8,7 +8,8 @@
 import { nelderMead } from '../optimizers/local-optimizers.js';
 import { fminCobyla, fminSlsqp, trustConstr } from './constrained-solvers.js';
 import type { HessianUpdateStrategy } from './hessian-updates.js';
-import { OptimizeResult, type SciPyConstraint } from './results.js';
+import type { ConstraintInput } from './constraint-objects.js';
+import { OptimizeResult } from './results.js';
 import {
   doglegMinimize,
   fminCg,
@@ -65,8 +66,11 @@ export interface MinimizeDispatchOptions {
   hessp?: (x: number[], p: number[]) => number[];
   /** Box constraints `[lo, hi][]` or `{ lb, ub }`. */
   bounds?: BoxBoundsInput;
-  /** Equality / inequality constraints (`{ type: 'eq' | 'ineq', fun, jac? }[]`). */
-  constraints?: readonly SciPyConstraint[];
+  /**
+   * Equality / inequality constraints: `{ type: 'eq' | 'ineq', fun, jac? }` records,
+   * `LinearConstraint` or `NonlinearConstraint` objects; one or an array.
+   */
+  constraints?: ConstraintInput | readonly ConstraintInput[];
   /** Convergence tolerance. */
   tol?: number;
   /** Maximum iterations. */
@@ -116,7 +120,7 @@ export function minimizeResult(
 
   const rawMethod =
     opts.method ??
-    (opts.constraints && opts.constraints.length > 0
+    (opts.constraints && (!Array.isArray(opts.constraints) || opts.constraints.length > 0)
       ? 'SLSQP'
       : opts.bounds !== undefined
         ? 'L-BFGS-B'

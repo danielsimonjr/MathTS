@@ -541,7 +541,7 @@ export function geometryFromMesh(
 }
 
 /** Group 3-D boundary triangles into smooth/coplanar geometric faces by dihedral normal angle. */
-function buildDiscrete3DFromSurface(
+export function buildDiscrete3DFromSurface(
   vertices: number[][],
   triangles: Array<[number, number, number]>,
   sourceElements?: number[][]

@@ -1,11 +1,16 @@
-import type { ScalarNode } from '@danielsimonjr/mathts-expression';
+import {
+  getScalarOperator,
+  type MathNode,
+  type ScalarNode,
+} from '@danielsimonjr/mathts-expression';
 
 /**
  * Injection slot for the algebraic scalar simplifier used by
  * `searchScalars({ simplify: 'algebraic' })`. `native/` must not import
  * `factories/` (functions/ARCHITECTURE.md rule 5), so `factories/index.ts`
  * registers its `simplifyScalar` (the scalar bridge bound to the factory
- * `simplify`) here when it loads. This module has no runtime imports, so it is
+ * `simplify`) here when it loads. The only runtime import is the operator registry
+ * of the expression package, which does not import `functions`, so this module is
  * initialized before any import cycle through `factories/` can read it.
  */
 let scalarSimplifier: (node: ScalarNode) => ScalarNode = () => {
@@ -20,6 +25,60 @@ export function setScalarSimplifier(simplifier: (node: ScalarNode) => ScalarNode
 /** Simplify `node` with the registered algebraic scalar simplifier. */
 export function simplifyScalarAlgebraic(node: ScalarNode): ScalarNode {
   return scalarSimplifier(node);
+}
+
+/** The parser and the tree conversion behind `defineScalarOperatorFromFormula`. */
+export interface ScalarFormulaTools {
+  readonly parse: (source: string) => MathNode;
+  /** Expression node to scalar tree; a function name means the scalar operator of that name. */
+  readonly toScalar: (
+    node: MathNode,
+    intercept?: (node: MathNode, convert: (child: MathNode) => ScalarNode) => ScalarNode | undefined
+  ) => ScalarNode;
+}
+
+let formulaTools: ScalarFormulaTools | undefined;
+
+/** Register the expression parser for formula operators (called by `factories/tiers/tier-14.ts`). */
+export function setScalarFormulaTools(tools: ScalarFormulaTools): void {
+  formulaTools = tools;
+}
+
+/** The registered parser and tree conversion. */
+export function requireFormulaTools(): ScalarFormulaTools {
+  if (formulaTools === undefined) {
+    throw new Error('scalar formula: the expression parser is not registered');
+  }
+  return formulaTools;
+}
+
+/** Parses `name(a, b) = expression`; `prefix` starts every error message. */
+export function parseScalarFormula(
+  source: string,
+  prefix: string
+): { readonly name: string; readonly params: readonly string[]; readonly expr: MathNode } {
+  let node: unknown;
+  try {
+    node = requireFormulaTools().parse(source);
+  } catch (err) {
+    if (!(err instanceof Error) || err.message.startsWith('scalar formula:')) throw err;
+    throw new RangeError(`${prefix} cannot parse '${source}': ${err.message}`);
+  }
+  const { type, name, params, expr } = node as {
+    readonly type?: string;
+    readonly name?: string;
+    readonly params?: readonly string[];
+    readonly expr?: MathNode;
+  };
+  if (type !== 'FunctionAssignmentNode' || name === undefined || !params || expr === undefined) {
+    throw new RangeError(`${prefix} expected 'name(arguments) = expression', got '${source}'`);
+  }
+  return { name, params, expr };
+}
+
+/** Converts the parsed body of a formula to a scalar tree. */
+export function formulaToScalar(node: MathNode): ScalarNode {
+  return requireFormulaTools().toScalar(node);
 }
 
 const FALLBACK_TEX_FN: Readonly<Record<string, string>> = {
@@ -50,6 +109,12 @@ function fallbackScalarToTex(node: ScalarNode): string {
       return `${cmd}\\left(${arg}\\right)`;
     }
     case 'op': {
+      const spec = getScalarOperator(node.op);
+      if (spec?.customTex === true && node.args.length === spec.arity) {
+        return (spec.tex as (...args: readonly string[]) => string)(
+          ...node.args.map((child) => fallbackScalarToTex(child))
+        );
+      }
       if (node.args.length === 0) return node.op === '*' || node.op === '/' ? '1' : '0';
       if (node.args.length === 1) {
         const inner = fallbackScalarToTex(node.args[0]!);

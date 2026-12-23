@@ -12,11 +12,13 @@ import {
   createSetSymDifference,
   createSimplify,
   createScalarNodeBridge,
+  formulaNodeToScalar,
+  setScalarFormulaTools,
   setScalarSimplifier,
   setScalarTexRenderer,
 } from '../dependencies.js';
 import { type FactoryCallable, type ScalarValue, type SpectralResult } from './tier-01.js';
-import { _ConstantNode, _SymbolNode, _OperatorNode, _FunctionNode } from './tier-10.js';
+import { _ConstantNode, _SymbolNode, _OperatorNode, _FunctionNode, _parse } from './tier-10.js';
 
 // ---------------------------------------------------------------------------
 // Tier 14: factories unlocked by tier 13
@@ -87,4 +89,8 @@ const { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex } = createScalar
 export { scalarToNode, nodeToScalar, simplifyScalar, scalarToTex };
 setScalarSimplifier((node) => simplifyScalar(node));
 setScalarTexRenderer((node) => scalarToTex(node));
+setScalarFormulaTools({
+  parse: (source) => _parse(source) as import('@danielsimonjr/mathts-expression').MathNode,
+  toScalar: formulaNodeToScalar,
+});
 export type { MathNode, StringOptions, SimplifyOptions } from '../../scalar/scalar-node-bridge.js';

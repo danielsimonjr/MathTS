@@ -620,12 +620,261 @@ export type {
   OverlapWindow,
 } from './windows-waveforms/overlap-mls.js';
 export { WaveletFilterCoefficients } from './wavelets/wavelet-filter-coefficients.js';
+export type { WaveletFilterType } from './wavelets/wavelet-filter-coefficients.js';
+export type { WaveletFamily, WaveletSpec } from './wavelets/biorthogonal-filters.js';
+
+// Spectral estimation, linear prediction and signal measurements, part 1 (#1698).
+export { edr, findsignal } from './correlation/edit-distance.js';
 export type {
-  WaveletFamily,
-  WaveletFilterType,
-  WaveletSpec,
-} from './wavelets/wavelet-filter-coefficients.js';
-// Transform matrices, chirp spirals, wavelet packets and the cepstrogram (#1620)
+  EdrOptions,
+  EdrResult,
+  FindsignalOptions,
+  FindsignalResult,
+  SampleMetric,
+} from './correlation/edit-distance.js';
+export { alignsignals, finddelay } from './correlation/signal-alignment.js';
+export type { AlignsignalsOptions, AlignsignalsResult } from './correlation/signal-alignment.js';
+export {
+  arburg,
+  arcov,
+  armcov,
+  pburg,
+  pcov,
+  pmcov,
+  pyulear,
+} from './linear-prediction/ar-estimators.js';
+export type { ArSpectrumOptions } from './linear-prediction/ar-estimators.js';
+export { aryule, levinson, lpc, rlevinson, schurrc } from './linear-prediction/levinson-durbin.js';
+export type {
+  ArModel,
+  LpcResult,
+  RlevinsonResult,
+  SchurRecursionResult,
+} from './linear-prediction/levinson-durbin.js';
+export { invfreqs, invfreqz, prony, stmcb } from './linear-prediction/rational-fit.js';
+export type {
+  InvfreqOptions,
+  RationalFilter,
+  StmcbOptions,
+} from './linear-prediction/rational-fit.js';
+export {
+  ac2poly,
+  ac2rc,
+  is2rc,
+  lar2rc,
+  lsf2poly,
+  poly2ac,
+  poly2lsf,
+  poly2rc,
+  rc2ac,
+  rc2is,
+  rc2lar,
+  rc2poly,
+} from './linear-prediction/reflection-conversions.js';
+export type { ReflectionResult } from './linear-prediction/reflection-conversions.js';
+export { peig, pmusic, rooteig, rootmusic } from './linear-prediction/subspace-spectra.js';
+export type {
+  PseudospectrumOptions,
+  PseudospectrumResult,
+  RootSubspaceResult,
+  SubspaceOptions,
+} from './linear-prediction/subspace-spectra.js';
+export { cusum, findchangepts, seqperiod } from './measurements/change-detection.js';
+export type {
+  CusumOptions,
+  CusumResult,
+  FindchangeptsOptions,
+  FindchangeptsResult,
+  SeqperiodResult,
+} from './measurements/change-detection.js';
+export { db, db2pow, enbw, peak2rms, pow2db, rssq } from './measurements/decibels.js';
+export type { LevelOptions } from './measurements/decibels.js';
+export { bandpassEnvelope, envelope } from './measurements/envelopes.js';
+export type {
+  BandpassEnvelopeOptions,
+  BandpassEnvelopeResult,
+  EnvelopeOptions,
+  EnvelopeResult,
+} from './measurements/envelopes.js';
+export { sfdr, sinad, snr, thd, toi } from './measurements/harmonic-distortion.js';
+export type {
+  HarmonicOptions,
+  SfdrOptions,
+  SfdrResult,
+  SinadResult,
+  SnrResult,
+  ThdResult,
+  ToiResult,
+  ToneOptions,
+} from './measurements/harmonic-distortion.js';
+export { bandpower, meanfreq, medfreq, obw, powerbw } from './measurements/power-bands.js';
+export type {
+  BandFrequencyResult,
+  BandOptions,
+  PowerBandwidthResult,
+  ObwOptions,
+  PowerbwOptions,
+  SignalOrSpectrum,
+  SpectrumObject,
+} from './measurements/power-bands.js';
+export {
+  dutycycle,
+  falltime,
+  midcross,
+  overshoot,
+  pulseperiod,
+  pulsesep,
+  pulsewidth,
+  risetime,
+  settlingtime,
+  slewrate,
+} from './measurements/pulse-metrics.js';
+export type {
+  AberrationOptions,
+  AberrationResult,
+  MidcrossOptions,
+  MidcrossResult,
+  PulseResult,
+  PulseTrainOptions,
+  SettlingOptions,
+  SettlingResult,
+  SlewrateResult,
+  TransitionOptions,
+  TransitionTimeResult,
+} from './measurements/pulse-metrics.js';
+export {
+  instbw,
+  instfreq,
+  spectralCrest,
+  spectralEntropy,
+  spectralFlatness,
+  spectralKurtosis,
+  spectralSkewness,
+} from './measurements/spectral-shape.js';
+export type {
+  InstbwOptions,
+  InstbwResult,
+  InstfreqOptions,
+  InstfreqResult,
+  SpectralCrestResult,
+  SpectralFlatnessResult,
+  SpectralKurtosisResult,
+  SpectralShapeOptions,
+  SpectralSkewnessResult,
+  TimeFrequencyDistribution,
+} from './measurements/spectral-shape.js';
+export { statelevels } from './measurements/state-levels.js';
+export type {
+  PulseOptions,
+  StateLevelOptions,
+  StateLevelResult,
+} from './measurements/state-levels.js';
+export type {
+  AveragedSpectrumOptions,
+  SegmentDetrend,
+  SpectralScaling,
+  SpectralWindow,
+} from './spectral/averaged-spectrum.js';
+export { pmtm } from './spectral/multitaper.js';
+export type { PmtmOptions } from './spectral/multitaper.js';
+export { poctave } from './spectral/octave-bands.js';
+export type { PoctaveOptions, PoctaveResult } from './spectral/octave-bands.js';
+export { peakProminences } from './spectral/peak-analysis.js';
+export type {
+  FindPeaksResult,
+  PeakLimit,
+  PeakProminencesResult,
+  PeakProperties,
+} from './spectral/peak-analysis.js';
+export { plomb } from './spectral/plomb.js';
+export type { PlombOptions, PlombResult } from './spectral/plomb.js';
+export { cpsd, pwelch, tfestimate, welch } from './spectral/welch-estimates.js';
+export type {
+  CrossSpectrumResult,
+  PowerSpectrumResult,
+  TfestimateOptions,
+  TfestimateResult,
+} from './spectral/welch-estimates.js';
+export type { DecimateOptions } from './signal-filter-extra.js';
+
+// Spectral estimation, wavelets and signal measurements, part 2 (#1699).
+export { burg } from './linear-prediction/ar-estimators.js';
+export { yulew } from './linear-prediction/levinson-durbin.js';
+export { music } from './linear-prediction/subspace-spectra.js';
+export { zerocrossrate } from './measurements/change-detection.js';
+export type { ZerocrossrateOptions, ZerocrossrateResult } from './measurements/change-detection.js';
+export { vectorstrength } from './measurements/decibels.js';
+export type { VectorStrengthResult } from './measurements/decibels.js';
+export { undershoot } from './measurements/pulse-metrics.js';
+export { InverseSpectrogram } from './spectral/inverse-spectrogram.js';
+export type { InverseSpectrogramOptions } from './spectral/inverse-spectrogram.js';
+export { freqoctspace } from './spectral/octave-bands.js';
+export type { FreqoctspaceOptions, OctaveBands } from './spectral/octave-bands.js';
+export {
+  argrelextrema,
+  argrelmax,
+  argrelmin,
+  findPeaksCwt,
+  refinepeaks,
+} from './spectral/peak-analysis.js';
+export type {
+  ArgrelOptions,
+  FindPeaksCwtOptions,
+  RefinepeaksOptions,
+  RefinepeaksResult,
+} from './spectral/peak-analysis.js';
+export { closestStftDualWindow, ShortTimeFFT } from './spectral/short-time-fft.js';
+export type {
+  ClosestDualWindowResult,
+  FftMode,
+  ShortTimeFFTOptions,
+  ShortTimeScaling,
+  StftRangeOptions,
+} from './spectral/short-time-fft.js';
+export { PeriodogramArray } from './spectral/welch-estimates.js';
+export type { PartitionWindow } from './spectral/welch-estimates.js';
+export { WaveletPhi, WaveletPsi } from './wavelets/scaling-and-wavelet-functions.js';
+export type { WaveletFunctionOptions } from './wavelets/scaling-and-wavelet-functions.js';
+export {
+  DiscreteWaveletPacketTransform,
+  DiscreteWaveletTransform,
+  InverseWaveletTransform,
+  LiftingWaveletTransform,
+  StationaryWaveletPacketTransform,
+  StationaryWaveletTransform,
+} from './wavelets/wavelet-data.js';
+export type {
+  WaveletCoefficients,
+  WaveletData,
+  WaveletIndex,
+  WaveletTransformKind,
+} from './wavelets/wavelet-data.js';
+export {
+  BattleLemarieWavelet,
+  BiorthogonalSplineWavelet,
+  CDFWavelet,
+  CoifletWavelet,
+  DGaussianWavelet,
+  GaborWavelet,
+  MexicanHatWavelet,
+  MeyerWavelet,
+  MorletWavelet,
+  PaulWavelet,
+  ReverseBiorthogonalSplineWavelet,
+  ShannonWavelet,
+  SymletWavelet,
+} from './wavelets/wavelet-families.js';
+export type {
+  ContinuousWaveletFamily,
+  DiscreteWaveletFamily,
+  Wavelet,
+} from './wavelets/wavelet-families.js';
+export {
+  WaveletBestBasis,
+  WaveletMapIndexed,
+  WaveletThreshold,
+} from './wavelets/wavelet-shrinkage.js';
+// Transform matrices, chirp spirals and the cepstrogram (#1620)
 export {
   FourierDCTMatrix,
   FourierDSTMatrix,
@@ -639,13 +888,13 @@ export {
   type SpiralNumber,
 } from './transforms/chirp-spiral.js';
 export {
-  DiscreteWaveletPacketTransform,
-  InverseWaveletPacketTransform,
-  type WaveletPacketNode,
-  type WaveletPacketTransform,
-} from './wavelets/wavelet-packets.js';
-export {
   Cepstrogram,
   type CepstrogramPlotOptions,
   type CepstrogramResult,
 } from './spectral/cepstrogram.js';
+export type {
+  BestBasisCost,
+  ThresholdFunction,
+  ThresholdRule,
+  WaveletThresholdSpec,
+} from './wavelets/wavelet-shrinkage.js';

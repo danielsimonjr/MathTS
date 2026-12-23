@@ -43,6 +43,7 @@ import {
 } from './linalg-helpers.js';
 import { ctrbRaw } from './kernels-analysis.js';
 import { type LtiModelInput, StateSpaceModel, isLtiModel, toLtiModel } from './models.js';
+import { requireDelayFree } from './system-kernels/model-access.js';
 
 /** Result of {@link kalmanEstimator}. */
 export interface KalmanEstimatorResult {
@@ -61,7 +62,8 @@ export interface KalmanEstimatorResult {
 /** Matrix or scalar weight input accepted for `Q`, `R`, `N`, `G`. */
 export type WeightMatrixInput = number | ControlMatrixInput;
 
-function toWeightMatrix(input: WeightMatrixInput, name: string): number[][] {
+/** Coerce a scalar or matrix weight to a finite row matrix. */
+export function toWeightMatrix(input: WeightMatrixInput, name: string): number[][] {
   if (typeof input === 'number') {
     if (!Number.isFinite(input)) {
       throw new RangeError(`${name}: scalar weight must be finite, got ${input}`);
@@ -71,7 +73,8 @@ function toWeightMatrix(input: WeightMatrixInput, name: string): number[][] {
   return toFiniteMatrix(input, name);
 }
 
-function assertPositiveDefinite(R: number[][], name: string, param = 'R'): void {
+/** Reject a weight that is not square and positive definite. */
+export function assertPositiveDefinite(R: number[][], name: string, param = 'R'): void {
   const m = assertSquareMat(R, name);
   if (m === 0) throw new RangeError(`${name}: ${param} must not be empty`);
   const sym = symmetrizeMat(R);
@@ -131,7 +134,10 @@ export function lqr(
   let N: number[][] | undefined;
 
   if (isLtiModel(aOrSys) || isPlainStateSpaceObj(aOrSys)) {
-    const sys = toLtiModel(aOrSys as LtiModelInput, 'continuous', 'lqr').toSs();
+    const sys = requireDelayFree(
+      toLtiModel(aOrSys as LtiModelInput, 'continuous', 'lqr'),
+      'lqr'
+    ).toSs();
     A = sys.A;
     B = sys.B;
     Q = toWeightMatrix(bOrQ as WeightMatrixInput, 'lqr');
@@ -216,7 +222,10 @@ export function dlqr(
   let N: number[][] | undefined;
 
   if (isLtiModel(aOrSys) || isPlainStateSpaceObj(aOrSys)) {
-    const sys = toLtiModel(aOrSys as LtiModelInput, 'discrete', 'dlqr').toSs();
+    const sys = requireDelayFree(
+      toLtiModel(aOrSys as LtiModelInput, 'discrete', 'dlqr'),
+      'dlqr'
+    ).toSs();
     A = sys.A;
     B = sys.B;
     Q = toWeightMatrix(bOrQ as WeightMatrixInput, 'dlqr');
@@ -925,7 +934,10 @@ export function place(
   maybePoles?: readonly ControlComplexInput[]
 ): number[][] {
   if (maybePoles === undefined) {
-    const sys = toLtiModel(aOrSys as LtiModelInput, 'any', 'place').toSs();
+    const sys = requireDelayFree(
+      toLtiModel(aOrSys as LtiModelInput, 'any', 'place'),
+      'place'
+    ).toSs();
     return placePoles(sys.A, sys.B, bOrPoles as readonly ControlComplexInput[]).gainMatrix;
   }
   return placePoles(aOrSys as ControlMatrixInput, bOrPoles as ControlMatrixInput, maybePoles)
@@ -991,7 +1003,10 @@ export function kalmanEstimator(
   let G: number[][] | undefined;
 
   if (isLtiModel(sysOrA) || isPlainStateSpaceObj(sysOrA)) {
-    sys = toLtiModel(sysOrA as LtiModelInput, 'any', 'kalmanEstimator').toSs();
+    sys = requireDelayFree(
+      toLtiModel(sysOrA as LtiModelInput, 'any', 'kalmanEstimator'),
+      'kalmanEstimator'
+    ).toSs();
     Q = toWeightMatrix(qOrC as WeightMatrixInput, 'kalmanEstimator');
     R = toWeightMatrix(rOrQ, 'kalmanEstimator');
     N = nOrR !== undefined ? toWeightMatrix(nOrR, 'kalmanEstimator') : undefined;

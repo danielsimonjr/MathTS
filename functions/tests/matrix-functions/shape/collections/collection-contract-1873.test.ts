@@ -524,14 +524,16 @@ const withFixture = exported.filter((name) => (calls[name] ?? []).some(usable));
 
 describe('collection contract of the native API (#1873)', () => {
   it('has a fixture or a pending entry for every export that takes a collection', () => {
+    const covered = (name: string): boolean =>
+      withFixture.includes(name) || Object.hasOwn(domainOperands, name) || pending.has(name);
+    // An alias (`jve` for `besselJe`) is the same function object, so the entry of one name holds.
+    const coveredFunctions = new Set(exported.filter(covered).map((name) => m[name]));
     const missing = exported.filter(
       (name) =>
         (takesCollection(m[name]) ||
           takesCollection(Reflect.get(mathjs, name)) ||
           ANY_TYPED.includes(name)) &&
-        !withFixture.includes(name) &&
-        !Object.hasOwn(domainOperands, name) &&
-        !pending.has(name)
+        !coveredFunctions.has(m[name])
     );
     expect(missing, 'no fixture and no pending entry: ' + missing.join(' ')).toEqual([]);
   });

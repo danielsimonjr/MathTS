@@ -38,7 +38,9 @@ await computePool.terminate();
   was still starting. `@danielsimonjr/mathts-functions` uses it for `searchScalars`
   (`parallel` option). Construction requires a non-empty `workerScript` (worker entry path
   or `file://` URL string, not a `URL` object). Omit it and construction throws
-  `TypeError` before any worker starts. For chunked numeric work prefer `ComputePool`,
+  `TypeError` before any worker starts. The third constructor argument
+  `{ workerType: 'process' }` starts Node child processes in place of worker threads; the
+  script then uses `process.on('message')` and `process.send`. For chunked numeric work prefer `ComputePool`,
   which wires the worker script for you.
 
 ## Vite / browser workers

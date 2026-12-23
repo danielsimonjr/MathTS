@@ -18,15 +18,22 @@ import { createSeededRng, pairwiseSum } from '@danielsimonjr/mathts-core';
 import type { AbortSignalLike } from '@danielsimonjr/mathts-core/internal';
 import {
   createScalarBuilder,
+  hasScalarBinaryOperator,
+  hasScalarNaryOperator,
+  hasScalarUnaryOperator,
   SCALAR_FUNCTION_LOWERING,
   scalarCanonicalKey,
-  type LoweredScalarFn,
   type ScalarComplexityWeights,
   type ScalarFunctionName,
   type ScalarGrammar,
   type ScalarNode,
   type ScalarOperator,
 } from '@danielsimonjr/mathts-expression';
+import {
+  scalarOperatorSet,
+  type ScalarOperatorEntry,
+  type ScalarOperatorsByArity,
+} from './user-operators/operator-set.js';
 import type { NamedScalarLoss } from './fit-scalar.js';
 import type { ScoredCandidate } from './pareto-front.js';
 import { selectFrontModel } from './pareto-front.js';
@@ -61,6 +68,16 @@ import {
   DEFAULT_UNARY_OPERATORS,
   type ExpressionSpec,
 } from './scalar-extensions.js';
+import { denoiseTarget, type DenoiseTargetOptions } from './data-scale/denoise.js';
+import { selectKFeatures } from './data-scale/feature-selection.js';
+import type { ScalarBatchingOptions } from './data-scale/row-batches.js';
+import type { ScalarEvolutionOptions } from './evolution/evolution-options.js';
+import {
+  AbstractExpressionSpec,
+  type ExpressionSpecExports,
+  type ScalarExpressionView,
+} from './expression-specs/abstract-expression-spec.js';
+import type { ScalarPrecision } from './tape-engine/scalar-precision.js';
 import type { AbstractLoggerSpec, TracingFrontEntry, TracingRecord } from './scalar-logger.js';
 import {
   searchScalars,
@@ -121,15 +138,28 @@ export interface RegressorStorageAdapter {
 }
 
 /** Configuration options for {@link SymbolicRegressor} and {@link MultitargetSymbolicRegressor}. */
-export interface SymbolicRegressorOptions {
+export interface SymbolicRegressorOptions extends ScalarEvolutionOptions {
   /** Explicit grammar. When omitted, built from `binaryOperators`, `unaryOperators`, `literals`, `parameters`, `maxSize`, `maxDepth`. */
   readonly grammar?: ScalarGrammar;
   /** Input feature names. Defaults to `x0, x1, ...` derived from `X` in `fit`. */
   readonly variables?: readonly string[];
-  /** Allowed binary operators when `grammar` is omitted. Default `['+', '-', '*', '/']`. */
-  readonly binaryOperators?: readonly ScalarOperator[];
-  /** Allowed unary functions when `grammar` is omitted. Default `['sin', 'cos', 'exp', 'ln']`. */
-  readonly unaryOperators?: readonly ScalarFunctionName[];
+  /**
+   * Allowed binary operators when `grammar` is omitted: names, handles of
+   * `defineScalarOperator`, or formulas (`'hill(x, k) = x / (k + x)'`).
+   * Default `['+', '-', '*', '/']`.
+   */
+  readonly binaryOperators?: readonly ScalarOperatorEntry[];
+  /**
+   * Allowed unary functions when `grammar` is omitted, in the same forms.
+   * Default `['sin', 'cos', 'exp', 'ln']`.
+   */
+  readonly unaryOperators?: readonly ScalarOperatorEntry[];
+  /**
+   * Operators keyed by number of arguments (PySR `operators`), for example
+   * `{ 1: ['sin'], 2: ['+', '*'], 3: ['clamp'] }`. An arity that is not a key has
+   * no operators. Cannot be combined with `binaryOperators` or `unaryOperators`.
+   */
+  readonly operators?: ScalarOperatorsByArity;
   /** Numeric literal pool when `grammar` is omitted. Default `[1, 2]`. */
   readonly literals?: readonly number[];
   /** Named free parameters fitted per candidate expression. Default `[]`. */
@@ -229,8 +259,32 @@ export interface SymbolicRegressorOptions {
   readonly extraTorchMappings?: Readonly<Record<string, string>>;
   /** Custom JavaScript function mappings. */
   readonly extraJsMappings?: Readonly<Record<string, string>>;
-  /** Optional expression specification metadata (`expression_spec_`). */
-  readonly expressionSpec?: Partial<ExpressionSpec>;
+  /**
+   * What is evolved (`expression_spec`): a `TemplateExpressionSpec`, a
+   * `GraphExpressionSpec` or another {@link AbstractExpressionSpec}. A plain object is
+   * only copied to `expressionSpec_` and can describe standard expressions only.
+   */
+  readonly expressionSpec?: AbstractExpressionSpec | Partial<ExpressionSpec>;
+  /** Bits of the numbers in the search and in `predict`: 16, 32 or 64 (default). */
+  readonly precision?: ScalarPrecision;
+  /** Breeds on random batches of rows (`batching`, `batch_size`). */
+  readonly batching?: ScalarBatchingOptions;
+  /**
+   * Smooths `y` with {@link denoiseTarget} before the search (`denoise`). An object sets
+   * the restarts and the seed; the default seed is the one of the regressor, or 0 when
+   * that is a string.
+   */
+  readonly denoise?: boolean | Pick<DenoiseTargetOptions, 'restarts' | 'seed'>;
+  /**
+   * Searches on the `k` most important features only (`select_k_features`), see
+   * {@link selectKFeatures}. Cannot be combined with `selectionMask`.
+   */
+  readonly selectKFeatures?: number;
+  /**
+   * Loss added to an equation whose units do not match `xUnits` and `yUnits`
+   * (`dimensional_constraint_penalty`). Omitted: such an equation is rejected.
+   */
+  readonly dimensionalConstraintPenalty?: number;
   /** Boolean feature selection mask (`selection_mask_`). */
   readonly selectionMask?: readonly boolean[];
   /** Optional browser-safe storage adapter for writing/reading artifacts. */
@@ -253,6 +307,18 @@ export interface SymbolicRegressorFitOptions {
   readonly maxEvaluations?: number;
   /** Override generation limit for this call. */
   readonly iterations?: number;
+  /**
+   * Units of the features (`X_units`), by name or in the order of the features, for
+   * example `['m', 'm/s^2']`. `''` or a feature that is not named has no unit.
+   */
+  readonly xUnits?: readonly string[] | Readonly<Record<string, string>>;
+  /** Unit of the target (`y_units`). {@link MultitargetSymbolicRegressor} takes a list too. */
+  readonly yUnits?: string | readonly string[];
+  /**
+   * Points at which the denoised target is read (`Xresampled`); the search runs on them.
+   * Needs `denoise`, and the features of `X`.
+   */
+  readonly resampled?: FeatureMatrixInput;
   /** Internal target index tag used by {@link MultitargetSymbolicRegressor}. */
   readonly targetIndex?: number;
 }
@@ -283,6 +349,8 @@ export interface RegressorEquationRow {
   readonly tex: string;
   readonly parameterNames: readonly string[];
   readonly parameters: Float64Array;
+  /** The parts of the equation when `fit()` ran with an `expressionSpec`. */
+  readonly expression?: ScalarExpressionView;
   readonly jsFormat?: string;
   readonly jaxFormat?: string;
   readonly torchFormat?: string;
@@ -310,6 +378,8 @@ export interface SerializedSymbolicRegressor {
   readonly seed: number | string;
   readonly warmStart: boolean;
   readonly printPrecision?: number;
+  /** Bits of the numbers in the search and in `predict` when not 64. */
+  readonly precision?: ScalarPrecision;
   readonly useTracing: boolean;
   readonly tracingFile: string | null;
   readonly outputJaxFormat: boolean;
@@ -682,23 +752,20 @@ function readStringRecord(raw: unknown): Readonly<Record<string, string>> | unde
   return out;
 }
 
-const VALID_BINARY_SET: ReadonlySet<string> = new Set(['+', '-', '*', '/', '^']);
 const VALID_UNARY_SET: ReadonlySet<string> = new Set(Object.keys(SCALAR_FUNCTION_LOWERING));
 
 function isScalarOp(op: unknown): op is ScalarOperator {
-  return typeof op === 'string' && VALID_BINARY_SET.has(op);
+  return typeof op === 'string' && hasScalarBinaryOperator(op);
 }
 
 function isScalarFn(fn: unknown): fn is ScalarFunctionName {
-  return typeof fn === 'string' && VALID_UNARY_SET.has(fn);
+  return typeof fn === 'string' && (VALID_UNARY_SET.has(fn) || hasScalarUnaryOperator(fn));
 }
 
 function parseExpressionSpec(raw: unknown): ExpressionSpec | null {
   if (!isPlainRecord(raw)) return null;
   const kind = raw.kind;
-  if (kind !== 'standard' && kind !== 'template' && kind !== 'parametric' && kind !== 'graph') {
-    return null;
-  }
+  if (typeof kind !== 'string' || kind === '') return null;
   const variables = Array.isArray(raw.variables)
     ? raw.variables.filter((v): v is string => typeof v === 'string')
     : [];
@@ -711,6 +778,11 @@ function parseExpressionSpec(raw: unknown): ExpressionSpec | null {
   const unaryOperators = Array.isArray(raw.unaryOperators)
     ? raw.unaryOperators.filter(isScalarFn)
     : [];
+  const naryOperators = Array.isArray(raw.naryOperators)
+    ? raw.naryOperators.filter(
+        (op): op is ScalarOperator => typeof op === 'string' && hasScalarNaryOperator(op)
+      )
+    : [];
   const maxSize =
     typeof raw.maxSize === 'number' && Number.isFinite(raw.maxSize) ? raw.maxSize : 10;
   return Object.freeze({
@@ -719,6 +791,7 @@ function parseExpressionSpec(raw: unknown): ExpressionSpec | null {
     parameters,
     binaryOperators,
     unaryOperators,
+    ...(naryOperators.length === 0 ? {} : { naryOperators }),
     maxSize,
     ...(typeof raw.maxDepth === 'number' && Number.isFinite(raw.maxDepth)
       ? { maxDepth: raw.maxDepth }
@@ -737,11 +810,74 @@ function parseStopReason(raw: unknown): ScalarSearchStopReason | null {
     raw === 'max-iterations' ||
     raw === 'cancelled' ||
     raw === 'early-stop' ||
-    raw === 'time-limit'
+    raw === 'time-limit' ||
+    raw === 'stalled'
   ) {
     return raw;
   }
   return null;
+}
+
+/** Options that {@link SymbolicRegressor} hands to the search as they are. */
+const SEARCH_OPTION_KEYS = [
+  'mutationWeights',
+  'mutations',
+  'defaultMutations',
+  'mutateConstantNegateProbability',
+  'mutationAttempts',
+  'skipMutationFailures',
+  'topn',
+  'hofMigration',
+  'fractionReplacedHof',
+  'fractionReplacedGuesses',
+  'annealingDecay',
+  'evolution',
+  'plugins',
+  'defaultPlugins',
+  'precision',
+  'batching',
+] as const satisfies readonly (keyof ScalarSearchOptions & keyof SymbolicRegressorOptions)[];
+
+function pickDefined<T extends object, K extends keyof T>(
+  from: T,
+  keys: readonly K[]
+): Partial<Pick<T, K>> {
+  const out: Partial<Pick<T, K>> = {};
+  for (const key of keys) if (from[key] !== undefined) out[key] = from[key];
+  return out;
+}
+
+/** The dimension filter for the units of the features and of the target. */
+function dimensionsFromUnits(
+  xUnits: SymbolicRegressorFitOptions['xUnits'],
+  yUnits: SymbolicRegressorFitOptions['yUnits'],
+  penalty: number | undefined,
+  inputVariables: readonly string[]
+): ScalarDimensionFilter {
+  if (typeof (yUnits ?? '') !== 'string') {
+    throw new TypeError('SymbolicRegressor.fit: yUnits must be a string');
+  }
+  if (Array.isArray(xUnits) && xUnits.length !== inputVariables.length) {
+    throw new RangeError(
+      `SymbolicRegressor.fit: ${xUnits.length} xUnits for ${inputVariables.length} features`
+    );
+  }
+  const named: Readonly<Record<string, string>> = Array.isArray(xUnits)
+    ? Object.fromEntries(inputVariables.map((name, i) => [name, xUnits[i]]))
+    : { ...(xUnits as Readonly<Record<string, string>> | undefined) };
+  for (const [name, unit] of Object.entries(named)) {
+    if (!inputVariables.includes(name)) {
+      throw new RangeError(`SymbolicRegressor.fit: xUnits names no feature '${name}'`);
+    }
+    if (typeof unit !== 'string') {
+      throw new TypeError(`SymbolicRegressor.fit: the unit of '${name}' must be a string`);
+    }
+  }
+  return {
+    symbols: Object.fromEntries(inputVariables.map((name) => [name, named[name] ?? ''])),
+    target: (yUnits as string | undefined) ?? '',
+    ...(penalty === undefined ? {} : { penalty }),
+  };
 }
 
 /**
@@ -777,6 +913,7 @@ export class SymbolicRegressor {
   private front_: ScoredCandidate<ScalarNode>[] = [];
   private fittedParameters_: Float64Array[] = [];
   private parameterNames_: string[] = [];
+  private expressions_: readonly ScalarExpressionView[] | null = null;
   private selectedIndex_ = -1;
   private checkpoint_: SearchCheckpoint | null = null;
   private evaluations_ = 0;
@@ -823,6 +960,30 @@ export class SymbolicRegressor {
     }
     if (options.tracingFile !== undefined && typeof options.tracingFile !== 'string') {
       throw new TypeError('SymbolicRegressor: tracingFile must be a string');
+    }
+    if (
+      options.operators !== undefined &&
+      (options.binaryOperators !== undefined || options.unaryOperators !== undefined)
+    ) {
+      throw new RangeError(
+        'SymbolicRegressor: operators cannot be combined with binaryOperators or unaryOperators'
+      );
+    }
+    const spec = options.expressionSpec;
+    if (
+      spec !== undefined &&
+      !(spec instanceof AbstractExpressionSpec) &&
+      (spec.kind ?? 'standard') !== 'standard'
+    ) {
+      throw new RangeError(
+        `SymbolicRegressor: a plain expressionSpec cannot describe kind '${spec.kind}'; ` +
+          'pass an AbstractExpressionSpec such as TemplateExpressionSpec'
+      );
+    }
+    if (options.selectKFeatures !== undefined && options.selectionMask !== undefined) {
+      throw new RangeError(
+        'SymbolicRegressor: selectKFeatures cannot be combined with selectionMask'
+      );
     }
     this.options = { ...options };
     const seedVal = options.seed ?? 0;
@@ -873,6 +1034,34 @@ export class SymbolicRegressor {
     return rowIndex;
   }
 
+  /** Source text of one equation; the text of the `expressionSpec` when there is one. */
+  private sourceText(
+    target: keyof ExpressionSpecExports,
+    index: number,
+    options?: ScalarCodeExportOptions
+  ): string {
+    const { extraJsMappings, extraJaxMappings, extraTorchMappings, extraSympyMappings } =
+      this.options;
+    const all: ScalarCodeExportOptions = {
+      variables: this.variables_,
+      parameterNames: this.parameterNames_,
+      parameters: this.fittedParameters_[index],
+      precision: this.options.printPrecision,
+      extraMappings: {
+        js: extraJsMappings,
+        jax: extraJaxMappings,
+        torch: extraTorchMappings,
+        sympy: extraSympyMappings,
+      }[target],
+      ...options,
+    };
+    const node = this.front_[index]!.item;
+    const spec = this.options.expressionSpec;
+    if (spec instanceof AbstractExpressionSpec) return spec.createExports(node, all)[target];
+    const write = { js: toJsSource, jax: toJaxSource, torch: toTorchSource, sympy: toSympySource };
+    return write[target](node, all);
+  }
+
   private buildEquationRow(index: number, opts?: RegressorEquationsOptions): RegressorEquationRow {
     const row = this.front_[index]!;
     const params = new Float64Array(this.fittedParameters_[index]!);
@@ -898,50 +1087,11 @@ export class SymbolicRegressor {
       tex,
       parameterNames: this.parameterNames_.slice(),
       parameters: params,
-      ...(includeJs
-        ? {
-            jsFormat: toJsSource(row.item, {
-              variables: this.variables_,
-              parameterNames: this.parameterNames_,
-              parameters: params,
-              precision,
-              extraMappings: this.options.extraJsMappings,
-            }),
-          }
-        : {}),
-      ...(includeJax
-        ? {
-            jaxFormat: toJaxSource(row.item, {
-              variables: this.variables_,
-              parameterNames: this.parameterNames_,
-              parameters: params,
-              precision,
-              extraMappings: this.options.extraJaxMappings,
-            }),
-          }
-        : {}),
-      ...(includeTorch
-        ? {
-            torchFormat: toTorchSource(row.item, {
-              variables: this.variables_,
-              parameterNames: this.parameterNames_,
-              parameters: params,
-              precision,
-              extraMappings: this.options.extraTorchMappings,
-            }),
-          }
-        : {}),
-      ...(includeSympy
-        ? {
-            sympyFormat: toSympySource(row.item, {
-              variables: this.variables_,
-              parameterNames: this.parameterNames_,
-              parameters: params,
-              precision,
-              extraMappings: this.options.extraSympyMappings,
-            }),
-          }
-        : {}),
+      ...(this.expressions_ === null ? {} : { expression: this.expressions_[index]! }),
+      ...(includeJs ? { jsFormat: this.sourceText('js', index, { precision }) } : {}),
+      ...(includeJax ? { jaxFormat: this.sourceText('jax', index, { precision }) } : {}),
+      ...(includeTorch ? { torchFormat: this.sourceText('torch', index, { precision }) } : {}),
+      ...(includeSympy ? { sympyFormat: this.sourceText('sympy', index, { precision }) } : {}),
     };
   }
 
@@ -990,6 +1140,42 @@ export class SymbolicRegressor {
     );
   }
 
+  /** The data of the search: the active columns and `target`, denoised when asked for. */
+  private prepareTarget(
+    activeColumns: readonly Float64Array[],
+    target: Float64Array,
+    mask: readonly boolean[],
+    names: readonly string[],
+    fitOptions: SymbolicRegressorFitOptions | undefined
+  ): { readonly columns: readonly Float64Array[]; readonly observed: Float64Array } {
+    const { denoise = false, seed } = this.options;
+    const { resampled } = fitOptions ?? {};
+    if (denoise === false) {
+      if (resampled !== undefined) {
+        throw new RangeError('SymbolicRegressor.fit: resampled needs the option denoise');
+      }
+      return { columns: activeColumns, observed: target };
+    }
+    let points: Float64Array[] | undefined;
+    if (resampled !== undefined) {
+      if (fitOptions?.rowWeights !== undefined) {
+        throw new RangeError('SymbolicRegressor.fit: rowWeights have no rows in resampled');
+      }
+      const { columns } = normalizeFeatures(resampled, 'SymbolicRegressor.fit', names);
+      if (columns.length !== mask.length) {
+        throw new RangeError(
+          `SymbolicRegressor.fit: resampled has ${columns.length} features, X has ${mask.length}`
+        );
+      }
+      points = columns.filter((_, i) => mask[i]);
+    }
+    return denoiseTarget(activeColumns, target, {
+      seed: typeof seed === 'number' ? seed : 0,
+      ...(denoise === true ? {} : denoise),
+      ...(points === undefined ? {} : { resampled: points }),
+    });
+  }
+
   /**
    * Fit the symbolic regression model to feature matrix `X` and target vector `y`.
    *
@@ -1010,18 +1196,26 @@ export class SymbolicRegressor {
     const requestedVars =
       fitOptions?.variables ?? this.options.variables ?? this.options.grammar?.variables;
     const features = normalizeFeatures(X, 'SymbolicRegressor.fit', requestedVars);
-    const observed = normalizeTargetVector(y, 'SymbolicRegressor.fit');
-    if (features.nRows === 0 || observed.length === 0) {
+    const target = normalizeTargetVector(y, 'SymbolicRegressor.fit');
+    if (features.nRows === 0 || target.length === 0) {
       throw new RangeError('SymbolicRegressor.fit: X and y must have at least one row');
     }
-    if (features.nRows !== observed.length) {
+    if (features.nRows !== target.length) {
       throw new RangeError(
-        `SymbolicRegressor.fit: X has ${features.nRows} rows, y has ${observed.length}`
+        `SymbolicRegressor.fit: X has ${features.nRows} rows, y has ${target.length}`
       );
     }
 
+    const k = this.options.selectKFeatures;
+    const numericSeed = typeof this.options.seed === 'number' ? this.options.seed : 0;
+    const important =
+      k === undefined || fitOptions?.selectionMask !== undefined
+        ? undefined
+        : selectKFeatures(features.columns, target, k, { seed: numericSeed });
     const mask = validateSelectionMask(
-      fitOptions?.selectionMask ?? this.options.selectionMask,
+      important === undefined
+        ? (fitOptions?.selectionMask ?? this.options.selectionMask)
+        : features.columns.map((_, i) => important.includes(i)),
       features.columns.length,
       'SymbolicRegressor.fit'
     );
@@ -1033,16 +1227,44 @@ export class SymbolicRegressor {
         activeColumns.push(features.columns[i]!);
       }
     }
+    const { columns: searchColumns, observed } = this.prepareTarget(
+      activeColumns,
+      target,
+      mask,
+      features.names,
+      fitOptions
+    );
+    const { xUnits, yUnits } = fitOptions ?? {};
+    const { dimensions: dimensionFilter, dimensionalConstraintPenalty } = this.options;
+    const hasUnits = xUnits !== undefined || yUnits !== undefined;
+    if (hasUnits && dimensionFilter !== undefined) {
+      throw new RangeError(
+        'SymbolicRegressor.fit: pass xUnits and yUnits, or dimensions, not both'
+      );
+    }
+    if (!hasUnits && dimensionalConstraintPenalty !== undefined) {
+      throw new RangeError(
+        'SymbolicRegressor.fit: dimensionalConstraintPenalty needs xUnits or yUnits'
+      );
+    }
+    const dimensions = hasUnits
+      ? dimensionsFromUnits(xUnits, yUnits, dimensionalConstraintPenalty, features.names)
+      : dimensionFilter;
 
-    const rawUnary = this.options.unaryOperators ?? DEFAULT_UNARY_OPERATORS;
-    const loweredUnary: LoweredScalarFn[] = rawUnary.map((fn) => SCALAR_FUNCTION_LOWERING[fn]);
+    const operators = scalarOperatorSet(
+      this.options.operators ?? {
+        1: this.options.unaryOperators ?? DEFAULT_UNARY_OPERATORS,
+        2: this.options.binaryOperators ?? DEFAULT_BINARY_OPERATORS,
+      }
+    );
     const grammar: ScalarGrammar =
       this.options.grammar !== undefined
         ? { ...this.options.grammar, variables: activeVariables }
         : {
             variables: activeVariables,
-            binary: this.options.binaryOperators ?? DEFAULT_BINARY_OPERATORS,
-            unary: loweredUnary,
+            binary: operators.binary,
+            unary: operators.unary,
+            ...(operators.nary.length === 0 ? {} : { nary: operators.nary }),
             literals: this.options.literals ?? DEFAULT_LITERALS,
             parameters: this.options.parameters ?? [],
             maxSize: this.options.maxSize ?? DEFAULT_MAX_SIZE,
@@ -1073,6 +1295,11 @@ export class SymbolicRegressor {
 
     const modelSelection = this.options.modelSelection ?? 'best';
     const rng = createSeededRng(this.options.seed ?? 0);
+
+    const expressionSpec =
+      this.options.expressionSpec instanceof AbstractExpressionSpec
+        ? this.options.expressionSpec
+        : undefined;
 
     const searchOpts: ScalarSearchOptions = {
       grammar,
@@ -1124,7 +1351,9 @@ export class SymbolicRegressor {
         : { complexityOf: this.options.complexityOf }),
       ...(this.options.fit === undefined ? {} : { fit: this.options.fit }),
       ...(this.options.simplify === undefined ? {} : { simplify: this.options.simplify }),
-      ...(this.options.dimensions === undefined ? {} : { dimensions: this.options.dimensions }),
+      ...(dimensions === undefined ? {} : { dimensions }),
+      ...pickDefined(this.options, SEARCH_OPTION_KEYS),
+      ...(expressionSpec === undefined ? {} : { expressionSpec }),
       modelSelection,
       ...(this.options.bestLossFactor === undefined
         ? {}
@@ -1158,7 +1387,7 @@ export class SymbolicRegressor {
     const gen = searchScalars(
       {
         variables: activeVariables,
-        columns: activeColumns,
+        columns: searchColumns,
         observed,
         parameters: this.options.parameters ?? grammar.parameters,
       },
@@ -1228,6 +1457,7 @@ export class SymbolicRegressor {
     this.front_ = finalResult.front;
     this.fittedParameters_ = finalResult.fittedParameters.map((p) => new Float64Array(p));
     this.parameterNames_ = finalResult.parameterNames.slice();
+    this.expressions_ = finalResult.expressions ?? null;
     this.evaluations_ = finalResult.evaluations;
     this.stopReason_ = finalResult.stopReason;
     this.checkpoint_ = finalResult.checkpoint;
@@ -1257,14 +1487,14 @@ export class SymbolicRegressor {
       parameters: this.parameterNames_.slice(),
       binaryOperators: grammar.binary.slice(),
       unaryOperators: grammar.unary.slice(),
+      ...(grammar.nary === undefined || grammar.nary.length === 0
+        ? {}
+        : { naryOperators: grammar.nary.slice() }),
       maxSize: grammar.maxSize,
       ...(grammar.maxDepth === undefined ? {} : { maxDepth: grammar.maxDepth }),
-      ...(this.options.expressionSpec?.template === undefined
+      ...(this.options.expressionSpec instanceof AbstractExpressionSpec
         ? {}
-        : { template: this.options.expressionSpec.template }),
-      ...(this.options.expressionSpec?.maxSharedNodes === undefined
-        ? {}
-        : { maxSharedNodes: this.options.expressionSpec.maxSharedNodes }),
+        : pickDefined(this.options.expressionSpec ?? {}, ['template', 'maxSharedNodes'])),
     });
 
     this.equationFileContents_ = frontToCsv(this.front_, {
@@ -1327,6 +1557,8 @@ export class SymbolicRegressor {
       compiled = compileScalar(this.front_[idx]!.item, {
         variables: this.variables_,
         parameters: this.parameterNames_,
+        precision: this.options.precision,
+        shareSubexpressions: true,
       });
       this.compiledCache.set(idx, compiled);
     }
@@ -1477,27 +1709,13 @@ export class SymbolicRegressor {
   /** Export the selected (or indexed) equation as pure JavaScript source using `Math.*`. */
   toJsSource(rowIndex?: number, options?: ScalarCodeExportOptions): string {
     const idx = this.resolveRowIndex(rowIndex, 'toJsSource');
-    return toJsSource(this.front_[idx]!.item, {
-      variables: this.variables_,
-      parameterNames: this.parameterNames_,
-      parameters: this.fittedParameters_[idx],
-      precision: this.options.printPrecision,
-      extraMappings: this.options.extraJsMappings,
-      ...options,
-    });
+    return this.sourceText('js', idx, options);
   }
 
   /** Export the selected (or indexed) equation as a SymPy expression string. */
   toSympySource(rowIndex?: number, options?: ScalarCodeExportOptions): string {
     const idx = this.resolveRowIndex(rowIndex, 'toSympySource');
-    return toSympySource(this.front_[idx]!.item, {
-      variables: this.variables_,
-      parameterNames: this.parameterNames_,
-      parameters: this.fittedParameters_[idx],
-      precision: this.options.printPrecision,
-      extraMappings: this.options.extraSympyMappings,
-      ...options,
-    });
+    return this.sourceText('sympy', idx, options);
   }
 
   /** Export the selected (or indexed) equation as a JAX bundle (`jax()`). */
@@ -1575,6 +1793,7 @@ export class SymbolicRegressor {
       ...(this.options.printPrecision === undefined
         ? {}
         : { printPrecision: this.options.printPrecision }),
+      ...((this.options.precision ?? 64) === 64 ? {} : { precision: this.options.precision }),
       useTracing: this.options.useTracing === true,
       tracingFile: this.tracingFile_,
       outputJaxFormat: this.options.outputJaxFormat === true,
@@ -1735,6 +1954,7 @@ export class SymbolicRegressor {
         typeof parsed.outputDirectory === 'string' ? parsed.outputDirectory : undefined,
       warmStart: parsed.warmStart === true,
       printPrecision: typeof parsed.printPrecision === 'number' ? parsed.printPrecision : undefined,
+      precision: parsed.precision === 16 || parsed.precision === 32 ? parsed.precision : undefined,
       useTracing: parsed.useTracing === true,
       tracingFile: typeof parsed.tracingFile === 'string' ? parsed.tracingFile : undefined,
       outputJaxFormat: parsed.outputJaxFormat === true,
@@ -1912,6 +2132,12 @@ export class MultitargetSymbolicRegressor {
     const reuseWarm = this.options.warmStart === true && this.estimators.length === nout;
     const fitted: SymbolicRegressor[] = [];
     const baseSeed = this.options.seed ?? 0;
+    const { yUnits } = fitOptions ?? {};
+    if (Array.isArray(yUnits) && yUnits.length !== nout) {
+      throw new RangeError(
+        `MultitargetSymbolicRegressor.fit: ${yUnits.length} yUnits for ${nout} targets`
+      );
+    }
 
     for (let t = 0; t < nout; t += 1) {
       const est = reuseWarm
@@ -1921,7 +2147,11 @@ export class MultitargetSymbolicRegressor {
             seed: typeof baseSeed === 'number' ? baseSeed + t : `${baseSeed}:target:${t}`,
             runId: `${this.runId_}_target_${t}`,
           });
-      await est.fit(X, targetCols[t]!, { ...fitOptions, targetIndex: t });
+      await est.fit(X, targetCols[t]!, {
+        ...fitOptions,
+        ...(Array.isArray(yUnits) ? { yUnits: yUnits[t] } : {}),
+        targetIndex: t,
+      });
       fitted.push(est);
     }
 

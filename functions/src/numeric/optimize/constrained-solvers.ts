@@ -9,9 +9,16 @@
  * @packageDocumentation
  */
 
+import {
+  LinearConstraint,
+  NonlinearConstraint,
+  scalarConstraints,
+  type ConstraintInput,
+  type ScalarConstraint,
+} from './constraint-objects.js';
 import { BFGS, SR1, type HessianUpdateStrategy } from './hessian-updates.js';
 import { solveConvexQp } from './qp-solver.js';
-import { OptimizeResult, type LagrangeMultipliers, type SciPyConstraint } from './results.js';
+import { OptimizeResult, type LagrangeMultipliers } from './results.js';
 import { fminbnd } from './scalar-roots.js';
 import { fminLbfgsB, fminunc } from './unconstrained.js';
 import {
@@ -22,6 +29,8 @@ import {
   vecDot as dot,
   optEyeMatrix,
   finiteDiffGrad,
+  finiteDiffHess,
+  optCholeskyFactor,
   optMatVec,
   norm2,
   vecNormInf as normInf,
@@ -31,22 +40,25 @@ import {
 } from './validation.js';
 
 /** Normalized internal constraint representation: `eq(x) = 0`, `ineq(x) >= 0` (SciPy convention). */
-interface FlatConstraint {
-  readonly type: 'eq' | 'ineq';
-  readonly fun: (x: number[]) => number;
-  readonly jac?: (x: number[]) => number[];
-}
+type FlatConstraint = ScalarConstraint;
 
 function flattenSciPyConstraints(
   fnName: string,
-  constraints: readonly SciPyConstraint[] | undefined,
+  input: ConstraintInput | readonly ConstraintInput[] | undefined,
   sampleX: number[]
 ): { eq: FlatConstraint[]; ineq: FlatConstraint[] } {
   const eq: FlatConstraint[] = [];
   const ineq: FlatConstraint[] = [];
-  if (!constraints) return { eq, ineq };
+  if (!input) return { eq, ineq };
+  const constraints: readonly ConstraintInput[] = Array.isArray(input) ? input : [input];
   for (let cIdx = 0; cIdx < constraints.length; cIdx++) {
     const c = constraints[cIdx];
+    if (c instanceof LinearConstraint || c instanceof NonlinearConstraint) {
+      for (const part of scalarConstraints(c, sampleX)) {
+        (part.type === 'eq' ? eq : ineq).push(part);
+      }
+      continue;
+    }
     if (!c || (c.type !== 'eq' && c.type !== 'ineq')) {
       throw new TypeError(`${fnName}: constraint[${cIdx}].type must be 'eq' or 'ineq'`);
     }
@@ -91,10 +103,19 @@ export interface FminSlsqpOptions {
   eqcons?: ReadonlyArray<(x: number[]) => number>;
   /** Inequality constraints `g(x) >= 0` (SciPy SLSQP non-negative convention). */
   ieqcons?: ReadonlyArray<(x: number[]) => number>;
-  /** Unified SciPy-style constraint descriptors (`{ type: 'eq' | 'ineq', fun, jac? }`). */
-  constraints?: readonly SciPyConstraint[];
-  /** Box constraints `[lo, hi][]` or `{ lb, ub }`. */
+  /**
+   * Constraints: `{ type: 'eq' | 'ineq', fun, jac? }` records, `LinearConstraint` or
+   * `NonlinearConstraint` objects; one or an array.
+   */
+  constraints?: ConstraintInput | readonly ConstraintInput[];
+  /** Box constraints `[lo, hi][]`, `{ lb, ub }` or a `Bounds` object. */
   bounds?: BoxBoundsInput;
+  /**
+   * Analytic objective Hessian. With it each subproblem uses the Hessian of the Lagrangian
+   * (constraint curvature from `NonlinearConstraint` `hess`, or by finite differences) in
+   * place of the BFGS estimate.
+   */
+  hess?: (x: number[]) => number[][];
   /** Analytic objective gradient `(x) => number[]`. */
   fprime?: (x: number[]) => number[];
   /** Alias for `fprime`. */
@@ -120,6 +141,7 @@ const SLSQP_ALLOWED = new Set([
   'ieqcons',
   'constraints',
   'bounds',
+  'hess',
   'fprime',
   'grad',
   'jac',
@@ -156,6 +178,8 @@ export function fminSlsqp(
   const bounds = normalizeBounds('fminSlsqp', opts.bounds, n);
   const userGrad = opts.fprime ?? opts.grad ?? opts.jac;
   if (userGrad !== undefined) assertOptCallable('fminSlsqp', userGrad, 'fprime');
+
+  if (opts.hess !== undefined) assertOptCallable('fminSlsqp', opts.hess, 'hess');
 
   const acc = opts.acc ?? opts.ftol ?? opts.tol ?? 1e-6;
   const maxIter = opts.iter ?? opts.maxiter ?? opts.maxIter ?? 100;
@@ -252,11 +276,36 @@ export function fminSlsqp(
     return { ceq, cineq, maxcv, l1Viol };
   };
 
+  /** Hessian of the Lagrangian at `pt`, shifted until it is positive definite. */
+  const exactHessian = (pt: number[], muEq: number[], muIneq: number[]): number[][] => {
+    nhev++;
+    const W = opts.hess!(pt.slice()).map((row) => row.slice());
+    const addCurvature = (c: FlatConstraint, weight: number): void => {
+      if (weight === 0) return;
+      const C = c.hess ? c.hess(pt.slice()) : finiteDiffHess(c.fun, pt, c.jac).hess;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) W[i][j] += weight * C[i][j];
+    };
+    eqList.forEach((c, i) => addCurvature(c, muEq[i]));
+    ineqList.forEach((c, i) => addCurvature(c, -muIneq[i]));
+    let big = 1e-3;
+    for (const row of W) for (const v of row) big = Math.max(big, Math.abs(v));
+    let shift = 1e-10 * big;
+    let shifted = W;
+    while (!optCholeskyFactor(shifted)) {
+      const by = shift;
+      shifted = W.map((row, i) => row.map((v, j) => (i === j ? v + by : v)));
+      shift *= 10;
+    }
+    return shifted;
+  };
+  let nhev = 0;
+
   let cons = evalCons(x);
   let iter = 0;
   let converged = false;
 
   for (; iter < maxIter; iter++) {
+    if (opts.hess) B = exactHessian(x, lamEq, lamIneq);
     // Linearize constraints at x:
     // eq: J_eq d = -c_eq(x)
     // ineq (g(x) >= 0 -> -g(x) <= 0): (-J_ineq) d <= g(x)
@@ -438,6 +487,7 @@ export function fminSlsqp(
     nit: iter,
     nfev,
     njev,
+    ...(opts.hess ? { nhev } : {}),
     method: 'SLSQP',
   });
 }
@@ -447,7 +497,7 @@ export interface FminCobylaOptions {
   /** Inequality constraints `c(x) >= 0` (SciPy COBYLA convention). */
   cons?: ReadonlyArray<(x: number[]) => number>;
   /** Unified SciPy constraints (`type: 'ineq'` or `'eq'` converted to two inequalities). */
-  constraints?: readonly SciPyConstraint[];
+  constraints?: ConstraintInput | readonly ConstraintInput[];
   /** Optional box bounds converted to inequality constraints. */
   bounds?: BoxBoundsInput;
   /** Initial trust-region radius (default `1.0`). */
@@ -648,8 +698,8 @@ export interface TrustConstrOptions {
   jac?: (x: number[]) => number[];
   /** Analytic Hessian `(x) => number[][]` or a {@link HessianUpdateStrategy} (`BFGS`/`SR1`). */
   hess?: ((x: number[]) => number[][]) | HessianUpdateStrategy;
-  /** SciPy constraints (`type: 'eq' | 'ineq'`). */
-  constraints?: readonly SciPyConstraint[];
+  /** Constraints: descriptors, `LinearConstraint` or `NonlinearConstraint` objects. */
+  constraints?: ConstraintInput | readonly ConstraintInput[];
   /** Box constraints. */
   bounds?: BoxBoundsInput;
   /** Gradient/optimality tolerance (default `1e-8`). */
@@ -690,6 +740,7 @@ export function trustConstr(
     constraints: opts.constraints,
     bounds: opts.bounds,
     grad: userGrad,
+    ...(typeof opts.hess === 'function' ? { hess: opts.hess } : {}),
     acc: gtol,
     maxiter,
   });
@@ -706,6 +757,7 @@ export function trustConstr(
     nit: res.nit,
     nfev: res.nfev,
     njev: res.njev,
+    nhev: res.nhev,
     method: 'trust-constr',
   });
 }
@@ -737,6 +789,8 @@ export interface FminconOptions {
   eq?: ReadonlyArray<(x: number[]) => number>;
   /** Convenience inequality constraints `g(x) <= 0` (MATLAB convention). */
   ineq?: ReadonlyArray<(x: number[]) => number>;
+  /** `LinearConstraint` and `NonlinearConstraint` objects (or SciPy-style descriptors). */
+  constraints?: ConstraintInput | readonly ConstraintInput[];
   /** Analytic objective gradient `(x) => number[]`. */
   grad?: (x: number[]) => number[];
   /** Analytic objective Hessian `(x) => number[][]`. */
@@ -760,6 +814,7 @@ const FMINCON_ALLOWED = new Set([
   'nonlcon',
   'eq',
   'ineq',
+  'constraints',
   'grad',
   'hess',
   'algorithm',
@@ -813,7 +868,8 @@ export function fmincon(
     };
   }
 
-  const constraints: SciPyConstraint[] = [];
+  const constraints: ConstraintInput[] =
+    opts.constraints === undefined ? [] : [opts.constraints].flat(1);
   if (opts.A && opts.b) {
     if (opts.A.length !== opts.b.length) {
       throw new RangeError('fmincon: A row count must match b length');
@@ -959,6 +1015,7 @@ export function fmincon(
           constraints,
           bounds: boxInput,
           grad: opts.grad,
+          hess: opts.hess,
           acc: tol,
           maxiter: maxIter,
         });

@@ -131,3 +131,253 @@ export type {
   DifferentialRootSpec,
   DifferentialRootObject,
 } from './wave-and-other/holonomic-roots.js';
+export {
+  jve,
+  ive,
+  kve,
+  i0e,
+  i1e,
+  k0e,
+  k1e,
+  hankel1e,
+  hankel2e,
+  jvp,
+  ivp,
+  kvp,
+  h2vp,
+} from './bessel/bessel-scaled-derivatives.js';
+export { jnpZeros, jnynZeros, jnjnpZeros } from './bessel/bessel-zeros-extra.js';
+export type { JnynZeros, JnjnpZeros } from './bessel/bessel-zeros-extra.js';
+export {
+  itj0y0,
+  iti0k0,
+  it2j0y0,
+  it2i0k0,
+  itairy,
+  itstruve0,
+  it2struve0,
+  itmodstruve0,
+} from './bessel/bessel-struve-integrals.js';
+export {
+  ker,
+  kei,
+  kerp,
+  keip,
+  kerZeros,
+  keiZeros,
+  kerpZeros,
+  keipZeros,
+  kelvinZeros,
+} from './wave-and-other/kelvin-zeros.js';
+export type { KelvinZeros } from './wave-and-other/kelvin-zeros.js';
+export { invBoxcox, invBoxcox1p, huber } from './gamma-zeta/box-cox-huber.js';
+export { kolmogorov, kolmogi } from './gamma-zeta/kolmogorov-limit.js';
+export {
+  InverseJacobiSN,
+  InverseJacobiCN,
+  InverseJacobiDN,
+  InverseJacobiNS,
+  InverseJacobiNC,
+  InverseJacobiND,
+  InverseJacobiSC,
+  InverseJacobiSD,
+  InverseJacobiCS,
+  InverseJacobiCD,
+  InverseJacobiDS,
+  InverseJacobiDC,
+} from './integrals-and-elliptic/jacobi-inverse.js';
+export {
+  JacobiEpsilon,
+  JacobiZN,
+  JacobiZeta,
+  KleinInvariantJ,
+} from './integrals-and-elliptic/jacobi-epsilon-zeta.js';
+export {
+  HeunB,
+  HeunBPrime,
+  HeunC,
+  HeunCPrime,
+  HeunD,
+  HeunDPrime,
+  HeunG,
+  HeunGPrime,
+  HeunT,
+  HeunTPrime,
+} from './heun-lame/heun.js';
+export {
+  LameC,
+  LameCPrime,
+  LameEigenvalueA,
+  LameEigenvalueB,
+  LameS,
+  LameSPrime,
+} from './heun-lame/lame.js';
+export { HypergeometricPFQRegularized } from './heun-lame/pfq-regularized.js';
+export { HarmonicPolyLog } from './heun-lame/harmonic-polylog.js';
+export { Hyperfactorial } from './gamma-zeta/hyperfactorial.js';
+export {
+  hermite,
+  hermitenorm,
+  jacobi,
+  laguerre,
+} from './gamma-zeta/orthopoly-classical-objects.js';
+// The SciPy and Wolfram names of functions above.
+export { HypergeometricU as hyperu } from './integrals-and-elliptic/confluent-whittaker.js';
+export { lerchPhi as HurwitzLerchPhi } from './wave-and-other/wave-functions.js';
+// Special functions, long tail part 4/4 (#1632).
+export { sindg, softplus, tandg, voigtProfile, zetac } from './gamma-zeta/scipy-scalar-tail.js';
+export {
+  ZernikeR,
+  shChebyt,
+  shChebyu,
+  shJacobi,
+  shLegendre,
+} from './gamma-zeta/shifted-orthopoly.js';
+export {
+  SphericalHankelH1,
+  SphericalHankelH2,
+  wrightBessel,
+  y0Zeros,
+  y1Zeros,
+  y1pZeros,
+  ynZeros,
+  ynpZeros,
+  yvp,
+} from './bessel/bessel-y-derivatives-zeros.js';
+export type { BesselYZerosOptions, BesselZeroTable } from './bessel/bessel-y-derivatives-zeros.js';
+export { ScorerGi, ScorerGiPrime, ScorerHi, ScorerHiPrime, WeberE } from './bessel/scorer-weber.js';
+export { SiegelTheta } from './integrals-and-elliptic/siegel-theta.js';
+export type {
+  ThetaCharacteristics,
+  ThetaMatrix,
+  ThetaVector,
+} from './integrals-and-elliptic/siegel-theta.js';
+export {
+  WeierstrassE1,
+  WeierstrassE2,
+  WeierstrassE3,
+  WeierstrassEta1,
+  WeierstrassEta2,
+  WeierstrassEta3,
+  WeierstrassHalfPeriodW1,
+  WeierstrassHalfPeriodW2,
+  WeierstrassHalfPeriodW3,
+  WeierstrassHalfPeriods,
+  WeierstrassInvariantG2,
+  WeierstrassInvariantG3,
+  WeierstrassInvariants,
+  WeierstrassPPrime,
+  WeierstrassSigma,
+  WeierstrassZeta,
+} from './integrals-and-elliptic/weierstrass-lattice.js';
+export type {
+  WeierstrassFunction,
+  WeierstrassLatticeProperty,
+  WeierstrassPair,
+  WeierstrassScalar,
+} from './integrals-and-elliptic/weierstrass-lattice.js';
+export { smirnov, smirnovi, stdtridf, tklmbda } from './wave-and-other/smirnov-tukey-student.js';
+export {
+  WignerD,
+  sphHarmYAll,
+  sphLegendreP,
+  sphLegendrePAll,
+} from './wave-and-other/spherical-legendre.js';
+export type {
+  SphericalDerivativeOrder,
+  SphericalHarmonicTables,
+} from './wave-and-other/spherical-legendre.js';
+export {
+  SpheroidalJoiningFactor,
+  SpheroidalPS,
+  SpheroidalPSPrime,
+  SpheroidalQS,
+  SpheroidalQSPrime,
+  SpheroidalRadialFactor,
+  SpheroidalS1,
+  SpheroidalS1Prime,
+  SpheroidalS2,
+  SpheroidalS2Prime,
+} from './wave-and-other/spheroidal-wolfram.js';
+
+// Special functions, long tail part 3 (#1631).
+export {
+  logExpit,
+  multigammaln,
+  powm1,
+  pseudoHuber,
+  radian,
+  relEntr,
+  rgamma,
+  ndtriExp,
+} from './gamma-zeta/stable-scalars.js';
+export { legendrePolynomial, legendrePAll, lqn, lqmn } from './gamma-zeta/legendre-sequences.js';
+export type {
+  LegendrePolynomialOptions,
+  LegendrePAllOptions,
+} from './gamma-zeta/legendre-sequences.js';
+export { logBarnesG, riemannSiegelTheta, riemannXi } from './gamma-zeta/barnes-siegel-xi.js';
+export { MultiplePolyLog, MultipleZeta } from './gamma-zeta/multiple-zeta-polylog.js';
+export {
+  QPochhammer,
+  QFactorial,
+  QBinomial,
+  QGamma,
+  QPolyGamma,
+  QHypergeometricPFQ,
+} from './gamma-zeta/q-analogues.js';
+export type { QArgument } from './gamma-zeta/q-analogues.js';
+export { MarcumQ } from './gamma-zeta/marcum-q.js';
+export {
+  NevilleThetaC,
+  NevilleThetaD,
+  NevilleThetaN,
+  NevilleThetaS,
+  ModularLambda,
+} from './integrals-and-elliptic/neville-modular.js';
+export { MittagLefflerE } from './integrals-and-elliptic/mittag-leffler.js';
+export { lmbda, riccatiJn, riccatiYn, logWrightBessel } from './bessel/lambda-riccati-wright.js';
+export type { ValueDerivativeSequence } from './bessel/lambda-riccati-wright.js';
+export {
+  LommelS1,
+  LommelS2,
+  LommelT1,
+  LommelT2,
+  modfresnelp,
+  modfresnelm,
+} from './ode-functions/lommel.js';
+export {
+  oblCv,
+  oblCvSeq,
+  proCvSeq,
+  oblAng1,
+  oblAng1Cv,
+  proAng1Cv,
+  oblRad1,
+  oblRad1Cv,
+  oblRad2,
+  oblRad2Cv,
+  proRad1Cv,
+  proRad2,
+  proRad2Cv,
+} from './ode-functions/spheroidal-wave.js';
+export type { ValueAndSlope } from './ode-functions/taylor-ode-stepper.js';
+export {
+  pbvv,
+  pbvvSeq,
+  pbdvSeq,
+  pbwa,
+  pbdnSeq,
+} from './ode-functions/parabolic-cylinder-sequences.js';
+export {
+  mathieuEvenCoef,
+  mathieuOddCoef,
+  mathieuModcem1,
+  mathieuModcem2,
+  mathieuModsem1,
+  mathieuModsem2,
+  mathieuCharacteristicExponent,
+  mathieuCPrime,
+  mathieuSPrime,
+} from './ode-functions/mathieu-modified-and-general.js';
+export { PauliMatrix } from './wave-and-other/pauli-matrix.js';

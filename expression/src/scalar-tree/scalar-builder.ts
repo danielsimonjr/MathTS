@@ -14,15 +14,25 @@
  */
 
 import {
+  customOperatorSpec,
   getScalarBinaryOperator,
+  getScalarNaryOperator,
   hasScalarBinaryOperator,
+  hasScalarNaryOperator,
   hasScalarUnaryOperator,
+  type CustomScalarOperatorName,
   type ScalarBinaryOperatorName,
+  type ScalarNaryOperatorName,
   type ScalarUnaryOperatorName,
 } from './scalar-operators.js';
 
-/** Operators on the scalar numeric path (`+ - * / ^ pow_abs`). */
-export type ScalarOperator = ScalarBinaryOperatorName;
+/**
+ * Operators stored on an `op` node: the binary built-ins (`+ - * / ^ pow_abs max
+ * greater ...`), the built-ins with three arguments (`clamp fma muladd`), and
+ * custom operators with two or more arguments.
+ */
+export type ScalarOperator =
+  ScalarBinaryOperatorName | ScalarNaryOperatorName | CustomScalarOperatorName;
 
 /**
  * Input names accepted by {@link ScalarBuilder.call} and by a
@@ -67,13 +77,19 @@ export const SCALAR_FUNCTION_LOWERING = {
   log10_abs: 'log10_abs',
   log1p_abs: 'log1p_abs',
   acosh_abs: 'acosh_abs',
+  ceil: 'ceil',
+  floor: 'floor',
+  round: 'round',
+  sign: 'sign',
+  relu: 'relu',
+  atanh_clip: 'atanh_clip',
 } as const satisfies Record<string, ScalarUnaryOperatorName>;
 
 /** Names a caller may pass to {@link ScalarBuilder.call}. */
 export type ScalarFunctionName = keyof typeof SCALAR_FUNCTION_LOWERING;
 
 /** MathTS function stored on a built call node. */
-export type LoweredScalarFn = ScalarUnaryOperatorName;
+export type LoweredScalarFn = ScalarUnaryOperatorName | CustomScalarOperatorName;
 
 /**
  * Input names, in lowering-table order. Present so a consumer can see the
@@ -97,15 +113,16 @@ export interface ScalarBuilder {
   /** A named leaf. Resolution of the name happens at evaluation. */
   symbol(name: string): ScalarNode;
   /**
-   * An operator node. `^` and `pow_abs` require exactly two arguments.
-   * `+`, `-`, `*`, and `/` may be empty or n-ary; evaluation folds them left to right.
+   * An operator node. `+`, `-`, `*`, and `/` may be empty or n-ary; evaluation
+   * folds them left to right. Every other operator requires its exact number of
+   * arguments (two for `^` and `max`, three for `clamp`).
    */
   op(op: ScalarOperator, args: readonly ScalarNode[]): ScalarNode;
   /**
    * A unary call. `ln` is stored as `log` (natural). `log` is stored as
-   * `log10`.
+   * `log10`. A custom operator with one argument is stored under its own name.
    */
-  call(fn: ScalarFunctionName, arg: ScalarNode): ScalarNode;
+  call(fn: ScalarFunctionName | CustomScalarOperatorName, arg: ScalarNode): ScalarNode;
   /**
    * Normalize a typed tree. Accepts builder nodes and the scalar arms
    * `symbol`, `op`, `transcendental`, and `abs`. A string is rejected.
@@ -123,6 +140,14 @@ export class ScalarBuildError extends Error {
 
 function isScalarFunctionName(fn: string): fn is ScalarFunctionName {
   return Object.prototype.hasOwnProperty.call(SCALAR_FUNCTION_LOWERING, fn);
+}
+
+/** The stored name for an accepted input name, or `undefined`. */
+function lowerFunctionName(fn: string): LoweredScalarFn | undefined {
+  if (isScalarFunctionName(fn)) return SCALAR_FUNCTION_LOWERING[fn];
+  // A built-in lowered name that is not an input name does not exist today, but
+  // `call` must keep rejecting one; only a custom operator passes under its own name.
+  return customOperatorSpec(fn) !== undefined && hasScalarUnaryOperator(fn) ? fn : undefined;
 }
 
 function isCanonicalNode(value: unknown): value is ScalarNode {
@@ -162,18 +187,19 @@ export function createScalarBuilder(): ScalarBuilder {
     return { kind: 'symbol', name };
   }
 
-  function call(fn: ScalarFunctionName, arg: ScalarNode): ScalarNode {
-    if (!isScalarFunctionName(fn)) {
+  function call(fn: ScalarFunctionName | CustomScalarOperatorName, arg: ScalarNode): ScalarNode {
+    const lowered = typeof fn === 'string' ? lowerFunctionName(fn) : undefined;
+    if (lowered === undefined) {
       throw new ScalarBuildError(`unknown scalar function '${String(fn)}'`);
     }
     if (!isCanonicalNode(arg)) {
       throw new ScalarBuildError('scalar call argument must be a scalar node');
     }
-    return { kind: 'call', fn: SCALAR_FUNCTION_LOWERING[fn], arg };
+    return { kind: 'call', fn: lowered, arg };
   }
 
   function op(operator: ScalarOperator, args: readonly ScalarNode[]): ScalarNode {
-    const spec = getScalarBinaryOperator(operator);
+    const spec = getScalarBinaryOperator(operator) ?? getScalarNaryOperator(operator);
     if (spec === undefined) {
       throw new ScalarBuildError(`unknown scalar operator '${String(operator)}'`);
     }
@@ -187,8 +213,10 @@ export function createScalarBuilder(): ScalarBuilder {
       }
       copied.push(arg);
     }
-    if (spec.exactArity && copied.length !== 2) {
-      throw new ScalarBuildError(`'${operator}' needs exactly 2 args, got ${copied.length}`);
+    if (spec.exactArity && copied.length !== spec.arity) {
+      throw new ScalarBuildError(
+        `'${operator}' needs exactly ${spec.arity} args, got ${copied.length}`
+      );
     }
     return { kind: 'op', op: operator, args: copied };
   }
@@ -206,7 +234,10 @@ export function createScalarBuilder(): ScalarBuilder {
         return symbol(record.name);
       case 'op': {
         const operator = record.op;
-        if (typeof operator !== 'string' || !hasScalarBinaryOperator(operator)) {
+        if (
+          typeof operator !== 'string' ||
+          !(hasScalarBinaryOperator(operator) || hasScalarNaryOperator(operator))
+        ) {
           throw new ScalarBuildError(`unknown scalar operator '${String(operator)}'`);
         }
         const args = record.args;
@@ -229,10 +260,11 @@ export function createScalarBuilder(): ScalarBuilder {
       }
       case 'transcendental': {
         const fn = record.fn;
-        if (typeof fn !== 'string' || !isScalarFunctionName(fn)) {
+        const lowered = typeof fn === 'string' ? lowerFunctionName(fn) : undefined;
+        if (lowered === undefined) {
           throw new ScalarBuildError(`unknown scalar function '${String(fn)}'`);
         }
-        return call(fn, from(record.arg));
+        return { kind: 'call', fn: lowered, arg: from(record.arg) };
       }
       case 'abs':
         return call('abs', from(record.arg));

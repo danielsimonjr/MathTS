@@ -14,7 +14,8 @@ import {
 } from './scalar-builder.js';
 import {
   getScalarBinaryOperator,
-  getScalarUnaryOperator,
+  getScalarNaryOperator,
+  getScalarOperator,
   hasScalarUnaryOperator,
 } from './scalar-operators.js';
 
@@ -68,9 +69,9 @@ function spell(value: number): string {
   return value.toString();
 }
 
-function assertExactBinaryArity(op: string, args: readonly ScalarNode[]): void {
-  if (args.length !== 2) {
-    throw new ScalarBuildError(`'${op}' needs exactly 2 args, got ${args.length}`);
+function assertExactArity(op: string, args: readonly ScalarNode[], arity: number): void {
+  if (args.length !== arity) {
+    throw new ScalarBuildError(`'${op}' needs exactly ${arity} args, got ${args.length}`);
   }
 }
 
@@ -211,7 +212,7 @@ export function scalarDepth(node: ScalarNode): number {
 }
 
 function ownWeight(
-  record: Readonly<Record<string, number>> | undefined,
+  record: Readonly<Record<string, number | undefined>> | undefined,
   key: string,
   fallback = 1
 ): number {
@@ -236,9 +237,9 @@ function nodeWeight(node: ScalarNode, weights: ScalarComplexityWeights): number 
     case 'symbol':
       return symbolWeight(node.name, weights);
     case 'call':
-      return ownWeight(weights.call, node.fn, getScalarUnaryOperator(node.fn)?.complexity ?? 1);
+      return ownWeight(weights.call, node.fn, getScalarOperator(node.fn)?.complexity ?? 1);
     case 'op':
-      return ownWeight(weights.op, node.op, getScalarBinaryOperator(node.op)?.complexity ?? 1);
+      return ownWeight(weights.op, node.op, getScalarOperator(node.op)?.complexity ?? 1);
   }
 }
 
@@ -283,7 +284,7 @@ export function scalarSymbols(node: ScalarNode): readonly string[] {
       names.add(n.name);
     }
   });
-  return [...names].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return [...names].sort(byCodeUnit);
 }
 
 function factorToPowerNode(f: Factor): ScalarNode {
@@ -302,7 +303,7 @@ function collectFactors(node: ScalarNode): Factor[] {
     return out;
   }
   if (node.kind === 'op' && node.op === '^') {
-    assertExactBinaryArity('^', node.args);
+    assertExactArity('^', node.args, 2);
     const [base, expNode] = node.args;
     if (expNode.kind === 'number' && Number.isSafeInteger(expNode.value)) {
       const exponent = expNode.value;
@@ -332,49 +333,55 @@ function fullyFlattenFactors(factors: Factor[]): Factor[] {
   return out;
 }
 
+function byCodeUnit(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+/**
+ * The JSON text of the key object, written directly. It equals
+ * `JSON.stringify` of `{k:'n',v}`, `{k:'s',v}`, `{k:'c',f,a}`, `{k:'^',b,e}`,
+ * `{k:'+',a}`, `{k:'*',a}` and `{k:'b',f,a}`: operator names and number
+ * spellings hold no character that JSON escapes, and a symbol name is escaped.
+ */
 function encodeCanonicalKey(node: ScalarNode): string {
   switch (node.kind) {
     case 'number':
-      return JSON.stringify({ k: 'n', v: spell(node.value) });
+      return `{"k":"n","v":"${spell(node.value)}"}`;
     case 'symbol':
-      return JSON.stringify({ k: 's', v: node.name });
-    case 'call': {
-      assertCallFn(node.fn);
-      const argKey = encodeCanonicalKey(node.arg);
-      const obj = { k: 'c', f: node.fn, a: JSON.parse(argKey) as unknown };
-      return JSON.stringify(obj);
-    }
+      return `{"k":"s","v":${JSON.stringify(node.name)}}`;
+    case 'call':
+      return `{"k":"c","f":"${assertCallFn(node.fn)}","a":${encodeCanonicalKey(node.arg)}}`;
     case 'op': {
-      if (node.op === '^') {
-        assertExactBinaryArity('^', node.args);
-        const [base, exp] = node.args;
-        const obj = {
-          k: '^',
-          b: JSON.parse(encodeCanonicalKey(base)) as unknown,
-          e: JSON.parse(encodeCanonicalKey(exp)) as unknown,
-        };
-        return JSON.stringify(obj);
+      const { op, args } = node;
+      if (op === '^') {
+        assertExactArity('^', args, 2);
+        return `{"k":"^","b":${encodeCanonicalKey(args[0]!)},"e":${encodeCanonicalKey(args[1]!)}}`;
       }
-      if (node.op === '+' || node.op === '*') {
-        const keys = node.args
-          .map((arg) => encodeCanonicalKey(arg))
-          .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
-        const obj = { k: node.op, a: keys.map((k) => JSON.parse(k) as unknown) };
-        return JSON.stringify(obj);
+      if (op === '+' || op === '*') {
+        return `{"k":"${op}","a":[${args.map(encodeCanonicalKey).sort(byCodeUnit).join(',')}]}`;
       }
-      const spec = getScalarBinaryOperator(node.op);
-      if (spec !== undefined && spec.exactArity) {
-        assertExactBinaryArity(node.op, node.args);
-        const obj = {
-          k: 'b',
-          f: node.op,
-          a: node.args.map((arg) => JSON.parse(encodeCanonicalKey(arg)) as unknown),
-        };
-        return JSON.stringify(obj);
+      const spec = getScalarBinaryOperator(op) ?? getScalarNaryOperator(op);
+      if (spec?.exactArity === true) {
+        assertExactArity(op, args, spec.arity);
+        return `{"k":"b","f":"${op}","a":[${args.map(encodeCanonicalKey).join(',')}]}`;
       }
-      throw new ScalarBuildError(`scalar canonical: unexpected operator '${node.op}'`);
+      throw new ScalarBuildError(`scalar canonical: unexpected operator '${op}'`);
     }
   }
+}
+
+/** Canonical arguments of an exact-arity operator; the ones that commute are sorted by key. */
+function canonExactArguments(args: readonly ScalarNode[], commutative: number): ScalarNode[] {
+  const canonical = args.map((arg) => canon(arg));
+  if (commutative < 2) {
+    return canonical;
+  }
+  const head = canonical
+    .slice(0, commutative)
+    .map((node) => ({ node, key: encodeCanonicalKey(node) }))
+    .sort((a, b) => byCodeUnit(a.key, b.key))
+    .map((entry) => entry.node);
+  return [...head, ...canonical.slice(commutative)];
 }
 
 function baseKey(node: ScalarNode): string {
@@ -444,7 +451,7 @@ function fromProduct(factors: Factor[]): ScalarNode {
 
   const sorted = materialized
     .map((node) => ({ node, key: encodeCanonicalKey(node) }))
-    .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+    .sort((a, b) => byCodeUnit(a.key, b.key))
     .map((entry) => entry.node);
 
   return { kind: 'op', op: '*', args: sorted };
@@ -484,7 +491,7 @@ function fromSum(parts: ScalarNode[]): ScalarNode {
 
   const sorted = addends
     .map((node) => ({ node, key: encodeCanonicalKey(node) }))
-    .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+    .sort((a, b) => byCodeUnit(a.key, b.key))
     .map((entry) => entry.node);
 
   return { kind: 'op', op: '+', args: sorted };
@@ -558,17 +565,19 @@ function canon(node: ScalarNode): ScalarNode {
         return fromProduct(factors);
       }
       if (op === '^') {
-        assertExactBinaryArity('^', args);
+        assertExactArity('^', args, 2);
         const base = canon(args[0]);
         const expCanon = canon(args[1]);
         return fromProduct(collectFactors({ kind: 'op', op: '^', args: [base, expCanon] }));
       }
-      const spec = getScalarBinaryOperator(op);
+      const spec = getScalarBinaryOperator(op) ?? getScalarNaryOperator(op);
       if (spec !== undefined) {
-        if (spec.exactArity) {
-          assertExactBinaryArity(op, args);
-        }
-        return { kind: 'op', op, args: args.map((a) => canon(a)) };
+        assertExactArity(op, args, spec.arity);
+        return {
+          kind: 'op',
+          op,
+          args: canonExactArguments(args, spec.commutativeArguments ?? 0),
+        };
       }
       throw new ScalarBuildError(`unknown scalar operator '${String(op)}'`);
     }
@@ -577,8 +586,9 @@ function canon(node: ScalarNode): ScalarNode {
 
 /**
  * Canonical tree. Idempotent: `scalarCanonical(scalarCanonical(n))` is deeply
- * equal to `scalarCanonical(n)`. Does not mutate `n`. The result uses only
- * `number`, `symbol`, `call`, `+`, `*`, and `^`. See the algorithm below.
+ * equal to `scalarCanonical(n)`. Does not mutate `n`. `-` and `/` become `+`,
+ * `*`, and `^`; an operator with an exact number of arguments keeps its name,
+ * and its commuting arguments (`max(a, b)`) are sorted. See the algorithm below.
  *
  * @example
  * ```ts

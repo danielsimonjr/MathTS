@@ -58,6 +58,10 @@ export {
   hilbertTransform,
   spectrogram,
   periodogram,
+  type PeriodogramOptions,
+  type SpectrogramMode,
+  type SpectrogramOptions,
+  type SpectrogramResult,
 } from './signal-processing/spectral.js';
 export { lowpassFilter, highpassFilter, bandpassFilter } from './signal-processing/fir.js';
 export { resample, type ResampleOptions } from './signal-processing/resample.js';
@@ -75,5 +79,6 @@ export {
   multiTaperPSD,
   goertzel,
   chirpZTransform,
+  type WelchPsdOptions,
 } from './signal-processing/power-spectrum.js';
 export { typedSignal, initializeSignal, terminateSignal } from './signal-processing/registry.js';

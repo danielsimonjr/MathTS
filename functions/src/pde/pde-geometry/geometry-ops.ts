@@ -2,7 +2,7 @@
  * Immutable topological and geometric operations on {@link PDEGeometry} objects:
  * `addGeometryCell` (re-exported as `addCell`), `addFace`, `addVertex`, `addVoid`,
  * `deleteCell`, `cellEdges`, `cellFaces`, `faceEdges`, `facesAttachedToEdges`,
- * `findCell`, `extrude`, `hull`, `geometryArea`, and `geometryIntersect`.
+ * `findCell`, `extrude`, `hull`, and `geometryArea`.
  *
  * @packageDocumentation
  */
@@ -22,9 +22,10 @@ import {
   type PDEGeometryEdge,
   type PDEGeometryFace,
 } from './geometry-base.js';
+import { orientLoop, triangulatePolygonWithHoles } from './solid-tessellation.js';
 
 /** Validate that `gm` is a {@link PDEGeometry} instance. */
-function assertGeometry(fn: string, gm: unknown): PDEGeometry {
+export function assertGeometry(fn: string, gm: unknown): PDEGeometry {
   if (!(gm instanceof PDEGeometry)) {
     throw new TypeError(`${fn}: expected a PDEGeometry (AnalyticGeometry or DiscreteGeometry)`);
   }
@@ -578,76 +579,96 @@ export function extrude(
     const poly = face2d.polygon;
     if (!poly || poly.length < 3) continue;
     const n = poly.length;
-    const vBase = vertices.length;
-    for (const [x, y] of poly) vertices.push([x, y, z0]);
-    for (const [x, y] of poly) vertices.push([x, y, z1]);
+    // Outer loop counterclockwise and holes clockwise, so the solid is on the left of each loop
+    const loops = [
+      orientLoop(poly, true),
+      ...(face2d.holes ?? []).map((h) => orientLoop(h, false)),
+    ];
 
     const cellId = cells.length + 1;
     const bottomFaceId = faces.length + 1;
     const topFaceId = faces.length + 2;
     const cellFaceIds: number[] = [bottomFaceId, topFaceId];
     const cellEdgeIds: number[] = [];
-
     const bottomEdges: number[] = [];
     const topEdges: number[] = [];
-    const vertEdges: number[] = [];
-
-    for (let i = 0; i < n; i++) {
-      const next = (i + 1) % n;
-      const latFaceId = faces.length + 3 + i;
-      const bEid = edges.length + 1;
+    const lateralFaces: PDEGeometryFace[] = [];
+    const bottomVertex = new Map<string, number>();
+    const topVertex = new Map<string, number>();
+    const addEdge = (start: number, end: number, leftFace: number, rightFace: number): number => {
+      const id = edges.length + 1;
+      const attached = [Math.min(leftFace, rightFace), Math.max(leftFace, rightFace)];
       edges.push({
-        id: bEid,
+        id,
         curveType: 'line',
-        startVertex: vBase + i + 1,
-        endVertex: vBase + next + 1,
-        leftFace: bottomFaceId,
-        rightFace: latFaceId,
-        faces: [bottomFaceId, latFaceId],
+        startVertex: start + 1,
+        endVertex: end + 1,
+        leftFace,
+        rightFace,
+        faces: attached,
       });
-      bottomEdges.push(bEid);
-      cellEdgeIds.push(bEid);
+      cellEdgeIds.push(id);
+      return id;
+    };
 
-      const tEid = edges.length + 1;
-      edges.push({
-        id: tEid,
-        curveType: 'line',
-        startVertex: vBase + n + i + 1,
-        endVertex: vBase + n + next + 1,
-        leftFace: topFaceId,
-        rightFace: latFaceId,
-        faces: [topFaceId, latFaceId],
+    for (const loop of loops) {
+      const count = loop.length;
+      const vBase = vertices.length;
+      loop.forEach(([x, y], i) => {
+        bottomVertex.set(`${x},${y}`, vBase + i);
+        topVertex.set(`${x},${y}`, vBase + count + i);
+        vertices.push([x, y, z0]);
       });
-      topEdges.push(tEid);
-      cellEdgeIds.push(tEid);
-
-      const vEid = edges.length + 1;
-      const prevLat = faces.length + 3 + ((i - 1 + n) % n);
-      edges.push({
-        id: vEid,
-        curveType: 'line',
-        startVertex: vBase + i + 1,
-        endVertex: vBase + n + i + 1,
-        leftFace: latFaceId,
-        rightFace: prevLat,
-        faces: [prevLat, latFaceId],
+      for (const [x, y] of loop) vertices.push([x, y, z1]);
+      const firstLateral = topFaceId + lateralFaces.length + 1;
+      const loopEdges = loop.map((_, i) => {
+        const next = (i + 1) % count;
+        const lateral = firstLateral + i;
+        const previous = firstLateral + ((i - 1 + count) % count);
+        return {
+          bottom: addEdge(vBase + i, vBase + next, bottomFaceId, lateral),
+          top: addEdge(vBase + count + i, vBase + count + next, topFaceId, lateral),
+          vertical: addEdge(vBase + i, vBase + count + i, lateral, previous),
+        };
       });
-      vertEdges.push(vEid);
-      cellEdgeIds.push(vEid);
+      loop.forEach((p0, i) => {
+        const next = (i + 1) % count;
+        const p1 = loop[next];
+        const segLen = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+        const [b0, b1, t0, t1] = [vBase + i, vBase + next, vBase + count + i, vBase + count + next];
+        bottomEdges.push(loopEdges[i].bottom);
+        topEdges.push(loopEdges[i].top);
+        cellFaceIds.push(firstLateral + i);
+        lateralFaces.push({
+          id: firstLateral + i,
+          edges: [
+            loopEdges[i].bottom,
+            loopEdges[next].vertical,
+            loopEdges[i].top,
+            loopEdges[i].vertical,
+          ],
+          triangles: [
+            [b0, b1, t1],
+            [b0, t1, t0],
+          ],
+          cells: [cellId],
+          faceArea: segLen * dz,
+          normal: segLen > 0 ? [(p1[1] - p0[1]) / segLen, -(p1[0] - p0[0]) / segLen, 0] : [0, 0, 0],
+        });
+      });
     }
 
-    // Fan-triangulate bottom and top caps
-    const bottomTris: Array<[number, number, number]> = [];
-    const topTris: Array<[number, number, number]> = [];
-    for (let k = 1; k < n - 1; k++) {
-      bottomTris.push([vBase, vBase + k + 1, vBase + k]); // outward normal -z
-      topTris.push([vBase + n, vBase + n + k, vBase + n + k + 1]); // outward normal +z
-    }
-
+    const capTriangles = (ids: ReadonlyMap<string, number>, up: boolean) =>
+      triangulatePolygonWithHoles(loops[0], loops.slice(1)).map(
+        (corners): [number, number, number] => {
+          const [a, b, c] = corners.map(([x, y]) => ids.get(`${x},${y}`) ?? 0);
+          return up ? [a, b, c] : [a, c, b];
+        }
+      );
     faces.push({
       id: bottomFaceId,
       edges: bottomEdges,
-      triangles: bottomTris,
+      triangles: capTriangles(bottomVertex, false),
       cells: [cellId],
       faceArea: face2d.faceArea,
       normal: [0, 0, -1],
@@ -655,37 +676,12 @@ export function extrude(
     faces.push({
       id: topFaceId,
       edges: topEdges,
-      triangles: topTris,
+      triangles: capTriangles(topVertex, true),
       cells: [cellId],
       faceArea: face2d.faceArea,
       normal: [0, 0, 1],
     });
-
-    for (let i = 0; i < n; i++) {
-      const next = (i + 1) % n;
-      const latId = faces.length + 1;
-      const p0 = poly[i];
-      const p1 = poly[next];
-      const segLen = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
-      const nx = segLen > 0 ? (p1[1] - p0[1]) / segLen : 0;
-      const ny = segLen > 0 ? -(p1[0] - p0[0]) / segLen : 0;
-      const b0 = vBase + i;
-      const b1 = vBase + next;
-      const t0 = vBase + n + i;
-      const t1 = vBase + n + next;
-      faces.push({
-        id: latId,
-        edges: [bottomEdges[i], vertEdges[next], topEdges[i], vertEdges[i]],
-        triangles: [
-          [b0, b1, t1],
-          [b0, t1, t0],
-        ],
-        cells: [cellId],
-        faceArea: segLen * dz,
-        normal: [nx, ny, 0],
-      });
-      cellFaceIds.push(latId);
-    }
+    faces.push(...lateralFaces);
 
     let xmin = Infinity;
     let xmax = -Infinity;
@@ -1080,110 +1076,4 @@ function computeConvexHull3D(points: number[][]): {
     outTris.push([getV(a), getV(b), getV(c)]);
   }
   return { vertices: outVerts, triangles: outTris };
-}
-
-/** Sutherland-Hodgman clip of subject polygon against a convex clip polygon (both CCW). */
-function clipPolygonConvex(
-  subject: ReadonlyArray<readonly [number, number]>,
-  clip: ReadonlyArray<readonly [number, number]>
-): Array<[number, number]> {
-  let output: Array<[number, number]> = subject.map((p) => [p[0], p[1]]);
-  for (let i = 0; i < clip.length; i++) {
-    const a = clip[i];
-    const b = clip[(i + 1) % clip.length];
-    const input = output;
-    output = [];
-    if (input.length === 0) break;
-    const isInside = (p: [number, number]): boolean =>
-      (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= -1e-11;
-    const intersectEdge = (p1: [number, number], p2: [number, number]): [number, number] => {
-      const dx1 = p2[0] - p1[0];
-      const dy1 = p2[1] - p1[1];
-      const dx2 = b[0] - a[0];
-      const dy2 = b[1] - a[1];
-      const denom = dx1 * dy2 - dy1 * dx2;
-      if (Math.abs(denom) < 1e-14) return p1;
-      const t = ((a[0] - p1[0]) * dy2 - (a[1] - p1[1]) * dx2) / denom;
-      return [p1[0] + t * dx1, p1[1] + t * dy1];
-    };
-    let s = input[input.length - 1];
-    for (const e of input) {
-      if (isInside(e)) {
-        if (!isInside(s)) output.push(intersectEdge(s, e));
-        output.push(e);
-      } else if (isInside(s)) {
-        output.push(intersectEdge(s, e));
-      }
-      s = e;
-    }
-  }
-  return output;
-}
-
-/**
- * Boolean intersection of two {@link PDEGeometry} objects (non-colliding
- * counterpart to MATLAB `intersect(gm1, gm2)`).
- *
- * Supports 2-D polygonal domains (via convex clipping / CSG) and 3-D
- * cuboid/axis-aligned or extruded domains.
- */
-export function geometryIntersect(gm1: PDEGeometry, gm2: PDEGeometry): DiscreteGeometry {
-  const g1 = assertGeometry('geometryIntersect', gm1);
-  const g2 = assertGeometry('geometryIntersect', gm2);
-  if (g1.Dimension !== g2.Dimension) {
-    throw new RangeError(
-      `geometryIntersect: dimension mismatch (${g1.Dimension}-D vs ${g2.Dimension}-D)`
-    );
-  }
-
-  if (g1.Dimension === 2) {
-    const poly1 = g1.Faces[0]?.polygon;
-    const poly2 = g2.Faces[0]?.polygon;
-    if (!poly1 || !poly2) {
-      return new DiscreteGeometry({ dimension: 2, vertices: [], edges: [], faces: [], cells: [] });
-    }
-    const clipped = clipPolygonConvex(poly1, poly2);
-    if (clipped.length < 3 || Math.abs(polygonSignedArea(clipped)) < 1e-12) {
-      return new DiscreteGeometry({ dimension: 2, vertices: [], edges: [], faces: [], cells: [] });
-    }
-    const ccw = polygonSignedArea(clipped) < 0 ? clipped.slice().reverse() : clipped;
-    const edges: PDEGeometryEdge[] = ccw.map((_, i) => ({
-      id: i + 1,
-      curveType: 'line',
-      startVertex: i + 1,
-      endVertex: ((i + 1) % ccw.length) + 1,
-      leftFace: 1,
-      rightFace: 0,
-      faces: [1],
-    }));
-    return new DiscreteGeometry({
-      dimension: 2,
-      vertices: ccw.map((p) => [p[0], p[1]]),
-      edges,
-      faces: [
-        {
-          id: 1,
-          edges: edges.map((e) => e.id),
-          polygon: ccw,
-          cells: [],
-          faceArea: Math.abs(polygonSignedArea(ccw)),
-        },
-      ],
-      cells: [],
-    });
-  }
-
-  // 3-D intersection: axis-aligned box intersection (covers cuboids and bounding intersections)
-  const b1 = g1.bounds();
-  const b2 = g2.bounds();
-  const x0 = Math.max(b1[0][0], b2[0][0]);
-  const x1 = Math.min(b1[0][1], b2[0][1]);
-  const y0 = Math.max(b1[1][0], b2[1][0]);
-  const y1 = Math.min(b1[1][1], b2[1][1]);
-  const z0 = Math.max(b1[2][0], b2[2][0]);
-  const z1 = Math.min(b1[2][1], b2[2][1]);
-  if (!(x1 > x0 + 1e-12) || !(y1 > y0 + 1e-12) || !(z1 > z0 + 1e-12)) {
-    return new DiscreteGeometry({ dimension: 3, vertices: [], edges: [], faces: [], cells: [] });
-  }
-  return createCuboidGeometry([x0, x1], [y0, y1], [z0, z1]);
 }

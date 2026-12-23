@@ -21,6 +21,7 @@ export {
 } from './ComputePool.js';
 
 export { WorkerPool } from './WorkerPool.js';
+export type { WorkerPoolOptions } from './WorkerPool.js';
 
 // The sequential matmul kernel of the worker pool. The synchronous `matmul` of
 // @danielsimonjr/mathts-functions uses it at every size.

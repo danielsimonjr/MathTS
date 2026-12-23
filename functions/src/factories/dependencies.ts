@@ -478,8 +478,12 @@ export { createMad } from '../statistics/reductions/mad.js';
 export { createStd } from '../statistics/reductions/std.js';
 export { createSetSymDifference } from '../set/setSymDifference.js';
 export { createRuleListSimplify, createSimplify } from '../algebra/symbolic/simplify.js';
-export { createScalarNodeBridge } from '../scalar/scalar-node-bridge.js';
-export { setScalarSimplifier, setScalarTexRenderer } from '../scalar/scalar-simplifier.js';
+export { createScalarNodeBridge, formulaNodeToScalar } from '../scalar/scalar-node-bridge.js';
+export {
+  setScalarFormulaTools,
+  setScalarSimplifier,
+  setScalarTexRenderer,
+} from '../scalar/scalar-simplifier.js';
 export { createDerivative, createReferenceDerivative } from '../algebra/symbolic/derivative.js';
 export { createRationalize, createRuleEngineRationalize } from '../algebra/symbolic/rationalize.js';
 export { createSetUnion } from '../set/setUnion.js';

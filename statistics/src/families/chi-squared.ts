@@ -13,6 +13,7 @@ import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom } from './random.js';
 import { gammaDist } from './gamma.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
+import { SADDLE_POINT_FROM, logPoissonMass } from './shape-families/saddle-point.js';
 import { logGammaincScalar, logGammaincpScalar } from './family-core/tail-math.js';
 
 // ======================================================================// chiSquaredDist
@@ -43,6 +44,12 @@ export function chiSquaredDist(k: number): Distribution {
     return out;
   };
 
+  /** Log density at a finite `x > 0`; the saddle-point form does not cancel for a large shape. */
+  const interiorLogPdf = (x: f64): f64 =>
+    halfK >= SADDLE_POINT_FROM
+      ? Math.log(halfK / x) + logPoissonMass(x / 2, halfK)
+      : (halfK - 1) * Math.log(x) - x / 2 - halfK * Math.LN2 - lgHalfK;
+
   return buildDistribution({
     kind: 'continuous',
     loc: 0,
@@ -52,13 +59,13 @@ export function chiSquaredDist(k: number): Distribution {
       if (Number.isNaN(x)) return NaN;
       if (x < 0) return 0;
       if (x === 0) return halfK < 1 ? Infinity : halfK === 1 ? 0.5 : 0;
-      return Math.exp((halfK - 1) * Math.log(x) - x / 2 - halfK * Math.LN2 - lgHalfK);
+      return Math.exp(interiorLogPdf(x));
     },
     logpdf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
       if (x < 0) return -Infinity;
       if (x === 0) return halfK < 1 ? Infinity : halfK === 1 ? -Math.LN2 : -Infinity;
-      return (halfK - 1) * Math.log(x) - x / 2 - halfK * Math.LN2 - lgHalfK;
+      return interiorLogPdf(x);
     },
     cdf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;

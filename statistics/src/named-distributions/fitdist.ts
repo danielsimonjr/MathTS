@@ -7,40 +7,22 @@ import {
   assertOptions,
   finiteSample,
   kernelDist,
-  type KernelDistOptions,
 } from '../families/parametric-families/data-families.js';
 import { truncate, type TruncatedDistribution } from '../distribution-functions/truncate-dist.js';
 import { type NumericResult } from './broadcasting.js';
 import { findFamily, randomFromDist } from './by-name.js';
 import { parametersAreValid, type NamedFamily } from './family-definition.js';
 import { type RandomFunctionArg } from './family-functions.js';
+import { type FitData, type FitdistOptions, type FitRule, type Limits } from './fit-rule.js';
 import { MATLAB_FAMILIES } from './matlab-families.js';
 import {
   invertPositiveDefinite,
   minimizeLikelihood,
   numericHessian,
-  type FitScale,
 } from './maximum-likelihood.js';
+import { SHAPE_FIT_RULES } from './shape-family-fits.js';
 
-/** Options of {@link fitdist}. */
-export interface FitdistOptions {
-  /** 1 (or `true`) for a right-censored observation, 0 for an exact one. */
-  censoring?: ArrayLike<number | boolean>;
-  /** Non-negative integer count of each observation (default: 1 each). */
-  frequency?: ArrayLike<number>;
-  /** Number of trials of a `'Binomial'` fit (default 1). */
-  ntrials?: number;
-  /** Known threshold of a `'GeneralizedPareto'` fit (default 0). */
-  theta?: number;
-  /** Known location of a `'HalfNormal'` fit (default 0). */
-  mu?: number;
-  /** Kernel of a `'Kernel'` fit. */
-  kernel?: KernelDistOptions['kernel'];
-  /** Bandwidth of a `'Kernel'` fit. */
-  bandwidth?: number;
-  /** Support of a `'Kernel'` fit. */
-  support?: KernelDistOptions['support'];
-}
+export type { FitdistOptions } from './fit-rule.js';
 
 /** Options of the `paramci` method of a {@link FittedDistribution}. */
 export interface ParamciOptions {
@@ -77,41 +59,6 @@ export interface FittedDistribution extends Distribution {
   /** Random numbers with the size arguments of `rand`. */
   random: (...args: RandomFunctionArg[]) => NumericResult;
 }
-
-/** Weighted sample that a fit reads. */
-interface FitData {
-  x: number[];
-  censored: boolean[];
-  freq: number[];
-  /** Number of observations, with multiplicity. */
-  n: number;
-  /** Number of exact (not censored) observations. */
-  events: number;
-  isComplete: boolean;
-}
-
-/** How one family is fitted. */
-interface FitRule {
-  /** Whether an observation can come from the family. */
-  accepts: (x: number) => boolean;
-  /** Message for an observation that cannot. */
-  requires: string;
-  /** Free coordinate of each parameter. */
-  scales: readonly FitScale[];
-  /** Start values; for `closed` they are the estimates of complete data. */
-  start: (d: FitData, fixed: readonly (number | undefined)[]) => number[];
-  /** Whether `start` is the exact estimate when no observation is censored. */
-  closed?: boolean;
-  /** Fixed parameters from the options. */
-  fixed?: (options: FitdistOptions) => (number | undefined)[];
-  /** Exact confidence limits; `undefined` asks for Wald limits. */
-  exactLimits?: (d: FitData, values: readonly number[], alpha: number) => Limits | undefined;
-  /** Scale of the Wald limits, when it is not `scales`. */
-  waldScales?: readonly FitScale[];
-}
-
-/** Lower and upper limit of each parameter. */
-type Limits = [number, number][];
 
 const weightedMean = (d: FitData, f: (x: number) => number = (x) => x): number =>
   d.x.reduce((acc, v, i) => acc + d.freq[i] * f(v), 0) / d.n;
@@ -371,7 +318,12 @@ function ruleOf(fn: string, family: NamedFamily): FitRule {
       if (rule) return rule;
     }
   }
-  const known = Object.keys(RULES).map((k) => MATLAB_FAMILIES[k as keyof typeof RULES].name);
+  const shapeRule = SHAPE_FIT_RULES[family.name];
+  if (shapeRule) return shapeRule;
+  const known = [
+    ...Object.keys(RULES).map((k) => MATLAB_FAMILIES[k as keyof typeof RULES].name),
+    ...Object.keys(SHAPE_FIT_RULES),
+  ];
   throw new RangeError(
     `${fn}: '${family.name}' cannot be fitted (known: ${[...known, 'Kernel'].join(', ')})`
   );
@@ -419,8 +371,8 @@ function readSample(fn: string, data: ArrayLike<number>, options: FitdistOptions
  *
  * Families: Beta, Binomial, BirnbaumSaunders, Burr, Exponential, ExtremeValue, F,
  * Gamma, GeneralizedExtremeValue, GeneralizedPareto, Geometric, HalfNormal, InverseGaussian,
- * Kernel, Lognormal, Normal, Poisson, Rayleigh and Weibull. The parameters are those of
- * `distributionByName`.
+ * Kernel, Logistic, Loglogistic, Lognormal, Nakagami, NegativeBinomial, Normal, Poisson, Rayleigh,
+ * Rician, Stable, tLocationScale and Weibull. The parameters are those of `distributionByName`.
  *
  * @param data - Finite observations, not empty
  * @param name - Name of the family; the case does not matter

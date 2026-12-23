@@ -162,7 +162,8 @@ export function hypergeometricDist(
 /**
  * Negative-binomial distribution — the number of failures before the `r`-th
  * success in i.i.d. Bernoulli(`p`) trials. `negativeBinomialDist(r, p)` matches
- * `scipy.stats.nbinom(r, p)` (integer `r`).
+ * `scipy.stats.nbinom(r, p)`. Any real `r > 0` works (the Polya distribution, a gamma mixture
+ * of Poisson laws).
  *
  * @example negativeBinomialDist(5, 0.4).pmf(3) // 0.0774144
  */
@@ -170,8 +171,9 @@ export function negativeBinomialDist(r: number, p: f64): Distribution {
   _noIgnoredOptions('negativeBinomialDist', arguments, 2);
   r = _numberArg('negativeBinomialDist', 'r', r);
   p = _numberArg('negativeBinomialDist', 'p', p);
-  if (!Number.isInteger(r) || r < 1)
-    throw new Error('negativeBinomialDist: r must be a positive integer');
+  if (!(r > 0) || r === Infinity) {
+    throw new Error('negativeBinomialDist: r must be positive and finite');
+  }
   if (p <= 0 || p > 1) throw prefixedDomainError('negativeBinomialDist', 'p must be in (0, 1]');
 
   const q = 1 - p;

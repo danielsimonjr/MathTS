@@ -49,14 +49,14 @@ const MAX_MATHIEU_A_ORDER = 99;
 const MAX_MATHIEU_B_ORDER = 100;
 
 /** The four parity classes of periodic Mathieu solution. */
-type MathieuClass =
+export type MathieuClass =
   | 'even-cos' // ce_{2m}   : cos(2k·x),   harmonics 0,2,4,...
   | 'odd-cos' //  ce_{2m+1} : cos((2k+1)x), harmonics 1,3,5,...
   | 'odd-sin' //  se_{2m+1} : sin((2k+1)x), harmonics 1,3,5,...
   | 'even-sin'; // se_{2m+2}: sin((2k+2)x), harmonics 2,4,6,...
 
 /** The Fourier coefficients of one periodic solution: index `k` weights harmonic `harmonicAt(cls, k)`. */
-interface MathieuMode {
+export interface MathieuMode {
   /** Parity class of the solution. */
   cls: MathieuClass;
   /** Normalised Fourier coefficients (the length is the size of the matrix). */
@@ -104,7 +104,7 @@ function classTridiagonal(
 }
 
 /** The parity class of the order `n` (`ce_n` or `a_n`; `se_n` or `b_n` when `sine`) and its mode index `m`. */
-function classOf(sine: boolean, n: number): { cls: MathieuClass; m: number } {
+export function classOf(sine: boolean, n: number): { cls: MathieuClass; m: number } {
   const even = n % 2 === 0;
   if (!sine) return { cls: even ? 'even-cos' : 'odd-cos', m: Math.floor(n / 2) };
   return { cls: even ? 'even-sin' : 'odd-sin', m: Math.floor((n - (even ? 2 : 1)) / 2) };
@@ -193,7 +193,13 @@ let modeCacheTotal = 0;
  *
  * @throws RangeError if the matrix needs more than `MAX_MATHIEU_HARMONICS` harmonics
  */
-function solveMode(fn: string, cls: MathieuClass, n: number, m: number, q: f64): MathieuMode {
+export function solveMode(
+  fn: string,
+  cls: MathieuClass,
+  n: number,
+  m: number,
+  q: f64
+): MathieuMode {
   const key = `${cls}:${q}:${m}`;
   const cached = modeCache.get(key);
   if (cached) return cached;

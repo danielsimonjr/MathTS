@@ -12,6 +12,8 @@
  * `+ - * /` fold left to right. An empty `*` or `/` is 1; an empty `+` or `-`
  * is 0. A one-argument `-` negates: it is `(-1) * x`. A one-argument `+ * /`
  * returns that argument. `^` requires two arguments and calls MathTS `pow`.
+ * Every other operator needs its exact number of arguments. All arguments are
+ * evaluated, so `cond(x, y)` throws when `y` is not finite even if `x <= 0`.
  *
  * A non-finite operator or call result throws {@link ScalarEvalError}. That
  * includes `sqrt` of a negative argument (complex-valued in MathTS), and
@@ -25,6 +27,7 @@ import {
   ScalarBuildError,
   createScalarBuilder,
   getScalarBinaryOperator,
+  getScalarNaryOperator,
   getScalarUnaryOperator,
   type LoweredScalarFn,
   type ScalarNode,
@@ -100,6 +103,16 @@ function resolveSymbol(name: string, scope: ScalarScope): number {
 function evalOp(op: ScalarOperator, args: readonly ScalarNode[], scope: ScalarScope): number {
   const spec = getScalarBinaryOperator(op);
   if (spec === undefined) {
+    const nary = getScalarNaryOperator(op);
+    if (nary !== undefined) {
+      if (args.length !== nary.arity) {
+        throw new ScalarEvalError(
+          `evaluateScalar: '${op}' needs exactly ${nary.arity} args, got ${args.length}.`
+        );
+      }
+      const values = args.map((arg) => evalNode(arg, scope));
+      return requireFinite(nary.evaluate(...values), op, values.every(Number.isFinite));
+    }
     throw new ScalarEvalError(`evaluateScalar: unknown scalar operator '${String(op)}'.`);
   }
   if (spec.exactArity) {

@@ -105,24 +105,72 @@ function matScale(A: number[][], s: number): number[][] {
 }
 
 type EquationInput = NativeMatrixInput<number[][]>;
+/** Optional matrix operand; `null` and `[]` keep the default. */
+type OptionalInput = EquationInput | null;
 
 /** Store a matrix equation solution in the representation of its first matrix operand. */
-function matrixEquation<Args extends EquationInput[]>(
+function matrixEquation<Args extends (OptionalInput | undefined)[]>(
   name: string,
-  signature: string,
+  signatures: readonly string[],
   solve: (...args: Args) => number[][]
 ) {
-  return mathTyped(name, {
-    [signature]: (...args: Args) => {
-      const solution = solve(...args);
-      const input = args.find(matrixVector);
-      return input
-        ? matrixResult(input, solution, [solution.length, solution[0]?.length ?? 0])
-        : solution;
-    },
-  }) as <Values extends Args>(
+  const run = (...args: Args) => {
+    const solution = solve(...args);
+    const input = args.find(matrixVector);
+    return input
+      ? matrixResult(input, solution, [solution.length, solution[0]?.length ?? 0])
+      : solution;
+  };
+  return mathTyped(name, Object.fromEntries(signatures.map((s) => [s, run]))) as <
+    Values extends Args,
+  >(
     ...args: Values
   ) => Extract<Values[number], VectorMatrix> extends never ? number[][] : OutputMatrix;
+}
+
+/** Rows of an optional operand; `undefined` for a missing, `null` or `[]` operand. */
+function optionalRows(input: OptionalInput | undefined): number[][] | undefined {
+  if (input === undefined || input === null) return undefined;
+  const rows: number[][] = nativeMatrixRows(input);
+  return rows.length === 0 || (rows.length === 1 && rows[0].length === 0) ? undefined : rows;
+}
+
+/**
+ * Remove a cross weight `S` and a descriptor matrix `E` from a Riccati problem.
+ *
+ * The state `z = E x` turns the generalized equation into the standard one for
+ * `(A E⁻¹, B, E⁻ᵀ Q E⁻¹, R)` with cross weight `E⁻ᵀ S` and the same solution `X`; the feedback
+ * `u = v − R⁻¹ Sᵀ z` then removes the cross weight.
+ */
+function standardRiccati(
+  name: string,
+  A0: number[][],
+  B: number[][],
+  Q0: number[][],
+  R: number[][],
+  S0: number[][] | undefined,
+  E: number[][] | undefined
+): [number[][], number[][], number[][], number[][]] {
+  const n = assertSquare(A0, name);
+  if (B.length !== n) throw new Error(`${name}: B must have n rows (n = size of A)`);
+  let [A, Q, S] = [A0, Q0, S0];
+  if (S !== undefined && (S.length !== n || S.some((row) => row.length !== B[0].length))) {
+    throw new RangeError(`${name}: S must be ${n} x ${B[0].length}`);
+  }
+  if (E !== undefined) {
+    if (assertSquare(E, name) !== n) throw new RangeError(`${name}: E must be ${n} x ${n}`);
+    const Ei = inv(E);
+    const Eit = transpose(Ei);
+    A = matmul(A, Ei);
+    Q = matmul(matmul(Eit, Q), Ei);
+    if (S !== undefined) S = matmul(Eit, S);
+  }
+  if (S !== undefined) {
+    const RiSt = matmul(inv(R), transpose(S));
+    A = matadd(A, matmul(B, RiSt), -1);
+    Q = symmetrize(matadd(Q, matmul(S, RiSt), -1));
+  }
+  return [A, B, Q, R];
 }
 
 /** Dense inverse via `linsolve`, one identity column at a time. */
@@ -181,34 +229,21 @@ function maxAbsDiff(A: number[][], B: number[][]): number {
  */
 function sylvesterOperator(M: number[][], N: number[][]): number[][] {
   const n = M.length;
-  const n2 = n * n;
-  const L = zeros(n2, n2);
+  const m = N.length;
+  const L = zeros(n * m, n * m);
   for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      const row = i * n + j;
+    for (let j = 0; j < m; j++) {
+      const row = i * m + j;
       for (let p = 0; p < n; p++) {
         const mip = M[i][p];
         if (mip === 0) continue;
-        for (let q = 0; q < n; q++) {
-          L[row][p * n + q] = mip * N[q][j];
+        for (let q = 0; q < m; q++) {
+          L[row][p * m + q] = mip * N[q][j];
         }
       }
     }
   }
   return L;
-}
-
-function vecRowMajor(Q: number[][]): number[] {
-  const n = Q.length;
-  const v = new Array(n * n);
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) v[i * n + j] = Q[i][j];
-  return v;
-}
-
-function unvecRowMajor(v: number[], n: number): number[][] {
-  const X = zeros(n, n);
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) X[i][j] = v[i * n + j];
-  return X;
 }
 
 /**
@@ -219,32 +254,51 @@ function unvecRowMajor(v: number[], n: number): number[][] {
  * explicitly (practical for the `n ≲ 20` this targets — the system has
  * `n²` unknowns) and solves it with `linsolve`.
  *
+ * `dlyap(A, B, C)` solves the Sylvester equation `A X B − X + C = 0` (`X` is `n x m`), and
+ * `dlyap(A, Q, [], E)` solves the generalized equation `A X Aᵀ − E X Eᵀ + Q = 0`.
+ *
  * @example
  * dlyap([[0.5, 0], [0, 0.5]], [[1, 0], [0, 1]]) // => (4/3) * I  (since 0.25x - x + 1 = 0)
  */
-export const dlyap = /* @__PURE__ */ matrixEquation('dlyap', 'any, any', dlyapValue);
+export const dlyap = /* @__PURE__ */ matrixEquation(
+  'dlyap',
+  ['any, any', 'any, any, any', 'any, any, any, any'],
+  dlyapValue
+);
 
 function dlyapValue(
-  AInput: NativeMatrixInput<number[][]>,
-  QInput: NativeMatrixInput<number[][]>
+  AInput: EquationInput,
+  QInput: EquationInput,
+  CInput?: OptionalInput,
+  EInput?: OptionalInput
 ): number[][] {
+  const C = optionalRows(CInput);
+  const E = optionalRows(EInput);
   const Q: number[][] = nativeMatrixRows(QInput);
   const A: number[][] = nativeMatrixRows(AInput);
   const n = assertSquare(A, 'dlyap');
-  assertSquare(Q, 'dlyap');
-  if (Q.length !== n) throw new Error('dlyap: A and Q must have the same size');
-
-  const L = sylvesterOperator(A, transpose(A)); // vec(A X A^T) = L * vec(X)
-  const n2 = n * n;
-  const M = zeros(n2, n2);
-  for (let r = 0; r < n2; r++) {
-    for (let c = 0; c < n2; c++) {
-      M[r][c] = (r === c ? 1 : 0) - L[r][c];
+  const m = assertSquare(Q, 'dlyap');
+  if (C !== undefined) {
+    if (E !== undefined) throw new RangeError('dlyap: give either C or E, not both');
+    if (C.length !== n || C.some((row) => row.length !== m)) {
+      throw new RangeError(`dlyap: C must be ${n} x ${m}`);
     }
+    return solveSteinSystem(sylvesterOperator(A, Q), undefined, C);
   }
-  const vecQ = vecRowMajor(Q);
-  const vecX = linsolve(M, vecQ);
-  return symmetrize(unvecRowMajor(vecX, n));
+  if (Q.length !== n) throw new Error('dlyap: A and Q must have the same size');
+  if (E !== undefined && assertSquare(E, 'dlyap') !== n) {
+    throw new RangeError(`dlyap: E must be ${n} x ${n}`);
+  }
+  const right = E && sylvesterOperator(E, transpose(E));
+  return symmetrize(solveSteinSystem(sylvesterOperator(A, transpose(A)), right, Q));
+}
+
+/** Solve `(R − L) vec(X) = vec(C)` for row-major operators; `R` defaults to the identity. */
+function solveSteinSystem(L: number[][], R: number[][] | undefined, C: number[][]): number[][] {
+  const m = C[0].length;
+  const M = L.map((row, r) => row.map((v, c) => (R ? R[r][c] : r === c ? 1 : 0) - v));
+  const x = linsolve(M, C.flat());
+  return C.map((_, i) => x.slice(i * m, (i + 1) * m));
 }
 
 // ---------------------------------------------------------------------------
@@ -270,17 +324,28 @@ const RICCATI_TOL = 1e-13;
  * `X = U₂ U₁⁻¹` (real arithmetic throughout — no complex eigenvectors
  * needed, unlike the classical Hamiltonian-eigenvector construction).
  *
+ * `care(A, B, Q, R, S, E)` solves the generalized equation
+ * `AᵀXE + EᵀXA − (EᵀXB + S) R⁻¹ (BᵀXE + Sᵀ) + Q = 0` with a cross weight `S` (n×m) and an
+ * invertible descriptor matrix `E` (n×n); pass `[]` or `null` to keep `S = 0` or `E = I`.
+ * `icare` also returns the gain and the closed-loop eigenvalues.
+ *
  * @example
  * care([[0, 1], [0, 0]], [[0], [1]], [[1, 0], [0, 1]], [[1]])
  * // => [[sqrt(3), 1], [1, sqrt(3)]]  (pinned vs scipy.linalg.solve_continuous_are)
  */
-export const care = /* @__PURE__ */ matrixEquation('care', 'any, any, any, any', careValue);
+export const care = /* @__PURE__ */ matrixEquation(
+  'care',
+  ['any, any, any, any', 'any, any, any, any, any', 'any, any, any, any, any, any'],
+  careValue
+);
 
 function careValue(
   AInput: NativeMatrixInput<number[][]>,
   BInput: NativeMatrixInput<number[][]>,
   QInput: NativeMatrixInput<number[][]>,
-  RInput: NativeMatrixInput<number[][]>
+  RInput: NativeMatrixInput<number[][]>,
+  SInput?: OptionalInput,
+  EInput?: OptionalInput
 ): number[][] {
   const R: number[][] = nativeMatrixRows(RInput);
   const Q: number[][] = nativeMatrixRows(QInput);
@@ -293,6 +358,14 @@ function careValue(
   const m = B[0]?.length ?? 0;
   assertSquare(R, 'care');
   if (R.length !== m) throw new Error('care: R must be m x m (m = number of columns of B)');
+
+  const cross = optionalRows(SInput);
+  const E = optionalRows(EInput);
+  if (cross !== undefined || E !== undefined) {
+    const [As, Bs, Qs, Rs] = standardRiccati('care', A, B, Q, R, cross, E);
+    // The solution of the reduced problem is the solution of the generalized one.
+    return careValue(As, Bs, Qs, Rs);
+  }
 
   const Rinv = inv(R);
   const G = matmul(matmul(B, Rinv), transpose(B)); // B R^-1 B^T, n x n
@@ -355,18 +428,29 @@ function careValue(
  * the DARE directly) — only the standard stabilizability/detectability
  * assumptions.
  *
+ * `dare(A, B, Q, R, S, E)` solves the generalized equation
+ * `AᵀXA − EᵀXE − (AᵀXB + S)(R + BᵀXB)⁻¹(BᵀXA + Sᵀ) + Q = 0` with a cross weight `S` (n×m) and
+ * an invertible descriptor matrix `E` (n×n); pass `[]` or `null` to keep `S = 0` or `E = I`.
+ * `idare` also returns the gain and the closed-loop eigenvalues.
+ *
  * @example
  * dare([[1, 1], [0, 1]], [[0], [1]], [[1, 0], [0, 1]], [[1]])
  * // => [[2.94712297, 2.36920541], [2.36920541, 4.61313426]]
  * //    (pinned vs scipy.linalg.solve_discrete_are)
  */
-export const dare = /* @__PURE__ */ matrixEquation('dare', 'any, any, any, any', dareValue);
+export const dare = /* @__PURE__ */ matrixEquation(
+  'dare',
+  ['any, any, any, any', 'any, any, any, any, any', 'any, any, any, any, any, any'],
+  dareValue
+);
 
 function dareValue(
   AInput: NativeMatrixInput<number[][]>,
   BInput: NativeMatrixInput<number[][]>,
   QInput: NativeMatrixInput<number[][]>,
-  RInput: NativeMatrixInput<number[][]>
+  RInput: NativeMatrixInput<number[][]>,
+  SInput?: OptionalInput,
+  EInput?: OptionalInput
 ): number[][] {
   const R: number[][] = nativeMatrixRows(RInput);
   const Q: number[][] = nativeMatrixRows(QInput);
@@ -379,6 +463,14 @@ function dareValue(
   const m = B[0]?.length ?? 0;
   assertSquare(R, 'dare');
   if (R.length !== m) throw new Error('dare: R must be m x m (m = number of columns of B)');
+
+  const cross = optionalRows(SInput);
+  const E = optionalRows(EInput);
+  if (cross !== undefined || E !== undefined) {
+    const [As, Bs, Qs, Rs] = standardRiccati('dare', A, B, Q, R, cross, E);
+    // The solution of the reduced problem is the solution of the generalized one.
+    return dareValue(As, Bs, Qs, Rs);
+  }
 
   const Rinv = inv(R);
   let Ak = A.map((row) => row.slice());

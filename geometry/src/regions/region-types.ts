@@ -32,7 +32,8 @@ export type RegionKind =
   | 'boundaryMesh'
   | 'csg'
   | 'inverseTransformed'
-  | 'transformed';
+  | 'transformed'
+  | 'derived';
 
 /** Base interface implemented by every geometric region in MathTS. */
 export interface GeometricRegionSpec {

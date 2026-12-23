@@ -5,6 +5,7 @@ import { type f64, type SampleNOptions, type Distribution } from './types.js';
 import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
+import { SADDLE_POINT_FROM, logBinomialMass } from './shape-families/saddle-point.js';
 import {
   invertDiscreteIsf,
   invertDiscreteQuantile,
@@ -56,6 +57,7 @@ export function binomialDist(n: number, p: f64): Distribution {
     if (!Number.isInteger(k) || k < 0 || k > n) return -Infinity;
     if (p === 0) return k === 0 ? 0 : -Infinity;
     if (p === 1) return k === n ? 0 : -Infinity;
+    if (n >= SADDLE_POINT_FROM) return logBinomialMass(k, n, p);
     const logC = lgN1 - _lgamma(k + 1) - _lgamma(n - k + 1);
     return logC + k * logP + (n - k) * logQ;
   };

@@ -18,15 +18,15 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 6815744,
-    "functions/dist/subpath-evaluate.js": 2883584,
+    "functions/dist/index.js": 8257536,
+    "functions/dist/subpath-evaluate.js": 3080192,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 983040,
     "functions/dist/matrix/kron-arrays.js": 768,
     "functions/dist/statistics/ordered-reductions.js": 256,
     "functions/package.json": 4096,
     "functions/dist/wasm/mathts-as.wasm": 77824,
-    "expression/dist/index.js": 409600,
+    "expression/dist/index.js": 434176,
     "expression/dist/internal.js": 2560,
     "expression/package.json": 2560,
     "parser/dist/index.js": 768,
@@ -48,15 +48,15 @@
     "trigonometry/dist/index.js": 512,
     "trigonometry/dist/internal.js": 47104,
     "trigonometry/package.json": 2048,
-    "geometry/dist/index.js": 638976,
+    "geometry/dist/index.js": 917504,
     "geometry/dist/internal.js": 27648,
     "geometry/package.json": 2304,
-    "statistics/dist/index.js": 27136,
+    "statistics/dist/index.js": 35840,
     "statistics/package.json": 2816,
     "statistics/dist/internal.js": 25088,
     "statistics/dist/native.js": 129024,
-    "statistics/dist/analysis.js": 2752512,
-    "signal/dist/index.js": 4352,
+    "statistics/dist/analysis.js": 3342336,
+    "signal/dist/index.js": 5888,
     "signal/package.json": 2304,
     "parallel/dist/index.js": 122880,
     "parallel/dist/worker.js": 35328,
@@ -73,7 +73,7 @@
     "gpu/dist/index.js": 18432,
     "gpu/dist/webgl/index.js": 31232,
     "gpu/package.json": 2304,
-    "plot/dist/index.js": 69632,
+    "plot/dist/index.js": 90112,
     "plot/dist/render-file.js": 6656,
     "plot/package.json": 2560
   },
@@ -270,37 +270,37 @@
       "label": "functions/evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 3014656
+      "maxBytes": 3211264
     },
     {
       "label": "functions/evaluate three names",
       "import": "import { evaluate, parse, compileExpr } from '@danielsimonjr/mathts-functions/evaluate';",
       "platform": "node",
-      "maxBytes": 3014656
+      "maxBytes": 3211264
     },
     {
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 3080192
+      "maxBytes": 3211264
     },
     {
       "label": "expression evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-expression';",
       "platform": "node",
-      "maxBytes": 327680
+      "maxBytes": 335872
     },
     {
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 7864320
+      "maxBytes": 9306112
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 7864320
+      "maxBytes": 9306112
     }
   ]
 }

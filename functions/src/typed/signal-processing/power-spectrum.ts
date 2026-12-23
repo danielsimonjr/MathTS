@@ -1,9 +1,12 @@
 import { signalVectorFunction } from '../../shared/vector-transform.js';
 import { resolvePsdFrameLength } from './helpers.js';
+import { windowFunctionCore } from '../../signal/spectral/spectral-segments.js';
 import {
-  windowFunctionCore,
-  type SpectralSegmentOptions,
-} from '../../signal/spectral/spectral-segments.js';
+  averagedCrossSpectrum,
+  planSegments,
+  type AveragedSpectrumOptions,
+} from '../../signal/spectral/averaged-spectrum.js';
+import { checkOptions } from '../../signal/spectral/spectral-options.js';
 import { assertAllocSize } from '../../shared/limits.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 import {
@@ -18,6 +21,17 @@ import {
 type f64 = number;
 /** 32-bit signed integer */
 type i32 = number;
+
+/** Window names that the Welch dispatch knows. */
+const CLASSIC_WINDOWS = [
+  'hamming',
+  'hann',
+  'hanning',
+  'blackman',
+  'bartlett',
+  'rectangular',
+  'rect',
+] as const;
 
 // =============================================================================
 // Slice 5.6 — Spectral windowing WASM dispatch
@@ -71,8 +85,12 @@ function packPsd(
  * Uses a periodic window and subtracts the mean from each segment by default, as SciPy does.
  * Pass `{ periodic: false, detrend: false }` for the previous convention.
  *
+ * `fs`, `nfft`, `scaling`, `average: 'median'`, `onesided: false`, `detrend: 'linear'` and a
+ * window tuple or window samples work as in `welch`, which is the same estimate under the option
+ * names of SciPy.
+ *
  * @param signal - Input signal samples
- * @param opts - Segment length, overlap, window, periodicity and detrending
+ * @param opts - {@link WelchPsdOptions}
  * @returns `{ psd: number[], frequencies: number[], frameLength: number }`
  * @throws RangeError if the frame is shorter than 2, longer than the signal, or the window has zero power
  */
@@ -82,14 +100,42 @@ export const welchPSD = /* @__PURE__ */ signalVectorFunction(
   welchPSDArray
 );
 
+/** Options for {@link welchPSD}. */
+export interface WelchPsdOptions extends Omit<AveragedSpectrumOptions, 'nperseg' | 'noverlap'> {
+  /** Segment length (`nperseg` of SciPy; default 256, or the length of a shorter signal). */
+  frameLength?: i32;
+  /** Samples of overlap (`noverlap` of SciPy; default half the segment). */
+  overlap?: i32;
+}
+
 function welchPSDArray(
   signal: number[] | Float64Array,
-  opts?: { frameLength?: i32; overlap?: i32; window?: string } & SpectralSegmentOptions
+  options?: WelchPsdOptions
 ): { psd: number[]; frequencies: number[]; frameLength: number } {
+  const {
+    frameLength: requested,
+    overlap: requestedOverlap,
+    ...spectrum
+  } = checkOptions('welchPSD', options, [
+    'frameLength',
+    'overlap',
+    'window',
+    'periodic',
+    'detrend',
+    'fs',
+    'nfft',
+    'scaling',
+    'average',
+    'onesided',
+  ]);
   const samples = toSamples('welchPSD', signal);
-  const frameLength: i32 = resolvePsdFrameLength(samples.length, opts?.frameLength);
-  const overlap: i32 = opts?.overlap ?? Math.floor(frameLength / 2);
-  const window = opts?.window ?? 'hann';
+  const sampled = spectrum.window !== undefined && typeof spectrum.window !== 'string';
+  const frameLength: i32 = resolvePsdFrameLength(
+    samples.length,
+    requested ??
+      (sampled && typeof spectrum.window?.[0] === 'number' ? spectrum.window.length : undefined)
+  );
+  const overlap: i32 = requestedOverlap ?? Math.floor(frameLength / 2);
 
   assertPsdFrameLength(samples.length, frameLength, 'welchPSD');
   if (samples.length > 0 && overlap >= frameLength) {
@@ -97,8 +143,29 @@ function welchPSDArray(
       `welchPSD: overlap (${overlap}) must be less than frameLength (${frameLength})`
     );
   }
-  const periodic = opts?.periodic ?? true;
-  const detrend = opts?.detrend ?? 'constant';
+  const periodic = spectrum.periodic ?? true;
+  const detrend = spectrum.detrend ?? 'constant';
+  const { window: windowOption = 'hann' } = spectrum;
+  const extended =
+    spectrum.fs !== undefined ||
+    spectrum.nfft !== undefined ||
+    spectrum.scaling !== undefined ||
+    spectrum.average !== undefined ||
+    spectrum.onesided !== undefined;
+  const window = CLASSIC_WINDOWS.find((name) => name === windowOption);
+  if (samples.length > 0 && (extended || window === undefined || detrend === 'linear')) {
+    const plan = planSegments(
+      'welchPSD',
+      samples.length,
+      { ...spectrum, nperseg: frameLength, noverlap: overlap },
+      { nperseg: frameLength, window: 'hann', periodic: true, detrend: 'constant' }
+    );
+    const { re, frequencies } = averagedCrossSpectrum('welchPSD', samples, samples, plan);
+    return { psd: re, frequencies, frameLength };
+  }
+  // An empty signal returns the empty PSD of the dispatch below.
+  if (window === undefined || detrend === 'linear')
+    return { psd: [], frequencies: [], frameLength };
   if (samples.length > 0 && !periodic && frameLength === 2 && windowTypeCode(window) === 0) {
     throw new RangeError(
       "welchPSD: a 'hann' window of length 2 is all zeros; use another window, a periodic window or a longer frame"

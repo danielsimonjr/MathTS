@@ -85,30 +85,52 @@ export const betaQuantile = (p: number, a: number, b: number): number => betaD(a
 
 // --- Distribution breadth (Wave D): closed-form heavy-tail / location families ---
 
+// A scale that is not positive gives NaN, as a probability outside [0, 1] does.
+
 /** Cauchy (Lorentz) PDF / CDF / quantile — location `x0`, scale `gamma`. */
 export const cauchyPDF = (x: number, x0 = 0, gamma = 1): number =>
-  1 / (Math.PI * gamma * (1 + ((x - x0) / gamma) ** 2));
+  gamma > 0 ? 1 / (Math.PI * gamma * (1 + ((x - x0) / gamma) ** 2)) : NaN;
+/** Cauchy CDF; `atan2` keeps the relative precision of the lower tail. */
 export const cauchyCDF = (x: number, x0 = 0, gamma = 1): number =>
-  0.5 + Math.atan((x - x0) / gamma) / Math.PI;
-export const cauchyQuantile = (p: number, x0 = 0, gamma = 1): number =>
-  x0 + gamma * Math.tan(Math.PI * (p - 0.5));
+  gamma > 0 ? Math.atan2(1, -(x - x0) / gamma) / Math.PI : NaN;
+/** Cauchy quantile; near 0 and 1 the cotangent of the small tail angle replaces `tan`. */
+export const cauchyQuantile = (p: number, x0 = 0, gamma = 1): number => {
+  if (!(p >= 0 && p <= 1 && gamma > 0)) return NaN;
+  if (p < 0.25) return x0 - gamma / Math.tan(Math.PI * p);
+  if (p > 0.75) return x0 + gamma / Math.tan(Math.PI * (1 - p));
+  return x0 + gamma * Math.tan(Math.PI * (p - 0.5));
+};
 
 /** Laplace (double-exponential) PDF / CDF / quantile — location `mu`, scale `b`. */
 export const laplacePDF = (x: number, mu = 0, b = 1): number =>
-  Math.exp(-Math.abs(x - mu) / b) / (2 * b);
-export const laplaceCDF = (x: number, mu = 0, b = 1): number =>
-  x < mu ? 0.5 * Math.exp((x - mu) / b) : 1 - 0.5 * Math.exp(-(x - mu) / b);
-export const laplaceQuantile = (p: number, mu = 0, b = 1): number =>
-  p < 0.5 ? mu + b * Math.log(2 * p) : mu - b * Math.log(2 - 2 * p);
+  b > 0 ? Math.exp(-Math.abs(x - mu) / b) / (2 * b) : NaN;
+/** Laplace CDF. */
+export const laplaceCDF = (x: number, mu = 0, b = 1): number => {
+  if (!(b > 0)) return NaN;
+  return x < mu ? 0.5 * Math.exp((x - mu) / b) : 1 - 0.5 * Math.exp(-(x - mu) / b);
+};
+/** Laplace quantile. */
+export const laplaceQuantile = (p: number, mu = 0, b = 1): number => {
+  if (!(b > 0)) return NaN;
+  return p < 0.5 ? mu + b * Math.log(2 * p) : mu - b * Math.log(2 - 2 * p);
+};
 
 /** Logistic PDF / CDF / quantile — location `mu`, scale `s`. */
 export const logisticPDF = (x: number, mu = 0, s = 1): number => {
-  const e = Math.exp(-(x - mu) / s);
+  if (!(s > 0)) return NaN;
+  // The density is even; the exponential of a negative number does not overflow.
+  const e = Math.exp(-Math.abs(x - mu) / s);
   return e / (s * (1 + e) ** 2);
 };
-export const logisticCDF = (x: number, mu = 0, s = 1): number => 1 / (1 + Math.exp(-(x - mu) / s));
-export const logisticQuantile = (p: number, mu = 0, s = 1): number =>
-  mu + s * Math.log(p / (1 - p));
+/** Logistic CDF. */
+export const logisticCDF = (x: number, mu = 0, s = 1): number =>
+  s > 0 ? 1 / (1 + Math.exp(-(x - mu) / s)) : NaN;
+/** Logistic quantile (scaled logit); near `p = 1/2` as `2 atanh(2p - 1)`, which does not cancel. */
+export const logisticQuantile = (p: number, mu = 0, s = 1): number => {
+  if (!(s > 0)) return NaN;
+  const logit = Math.abs(p - 0.5) < 0.25 ? 2 * Math.atanh(2 * p - 1) : Math.log(p / (1 - p));
+  return mu + s * logit;
+};
 
 /**
  * Two-sided p-value of a Student-t statistic `t` with `df` degrees of freedom,

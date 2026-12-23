@@ -181,6 +181,8 @@ export type { IntervalLike, IntervalInput } from './elementwise-and-fitting/inte
 
 export { differentialEvolution, simulatedAnnealing } from './optimizers/global-optimizers.js';
 export type {
+  DifferentialEvolutionOptions,
+  EvolutionStrategy,
   GlobalOptimizeOptions,
   GlobalOptimizeResult,
   SimulatedAnnealingOptions,
@@ -196,6 +198,7 @@ export type {
 export {
   rootsHermite,
   rootsLaguerre,
+  rootsChebyshevC,
   rootsChebyshevT,
   rootsChebyshevU,
   rootsJacobi,
@@ -314,6 +317,11 @@ export type {
 
 // Optimization front end, least squares, and root-finding parity (#1636).
 export * from './optimize/index.js';
+
+// Mathematical programming, global search and problem-based optimization (#1637).
+export * from './mathprog/index.js';
+export * from './global-search/index.js';
+export * from './optim-problem/index.js';
 
 export {
   tril,
@@ -764,3 +772,27 @@ export type {
   ArrayTransposeExpr,
   SymbolicArrayExpr,
 } from './matrix-numerics/linalg-1703.js';
+// Scaled and shifted Gauss rules (#1632).
+export {
+  rootsChebys,
+  rootsGegenbauer,
+  rootsGenlaguerre,
+  rootsHermitenorm,
+  rootsShChebyt,
+  rootsShChebyu,
+  rootsShJacobi,
+  rootsShLegendre,
+} from './quadrature/shifted-gauss-nodes.js';
+
+// Contour and principal-value integrals (#1631).
+export { NContourIntegrate, principalValue } from './quadrature/contour-and-principal-value.js';
+export type {
+  ComplexIntegrand,
+  CircleContour,
+  PolylineContour,
+  ParametricContour,
+  Contour,
+  SingularIntegralOptions,
+  ContourIntegralResult,
+  PrincipalValueResult,
+} from './quadrature/contour-and-principal-value.js';

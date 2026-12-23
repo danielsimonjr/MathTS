@@ -11,7 +11,12 @@
  * @packageDocumentation
  */
 
-import type { ScalarNode } from '@danielsimonjr/mathts-expression';
+import {
+  forEachScalar,
+  isCustomScalarOperator,
+  listCustomScalarOperators,
+  type ScalarNode,
+} from '@danielsimonjr/mathts-expression';
 import { WorkerPool } from '@danielsimonjr/mathts-parallel';
 import {
   buildTape,
@@ -46,8 +51,38 @@ export function resolveScalarBatchWorkerScript(): string {
 }
 
 /** Starts the pool that {@link evaluateScalarPopulation} uses when it is not given one. */
-export function createScalarBatchPool(): WorkerPool {
-  return new WorkerPool(resolveScalarBatchWorkerScript());
+export function createScalarBatchPool(options: ScalarPopulationParallelOptions = {}): WorkerPool {
+  return new WorkerPool(resolveScalarBatchWorkerScript(), options.procs, {
+    workerType: options.parallelism === 'multiprocessing' ? 'process' : 'thread',
+  });
+}
+
+/** Checks the options that {@link resolveParallelTimeout} does not. */
+export function assertParallelOptions(options: ScalarPopulationParallelOptions): void {
+  const { procs, parallelism, pool, refits } = options;
+  if (procs !== undefined) {
+    if (typeof procs !== 'number') {
+      throw new TypeError(`parallel.procs must be a number, got ${typeof procs}`);
+    }
+    if (!Number.isInteger(procs) || procs < 1) {
+      throw new RangeError(`parallel.procs must be an integer >= 1, got ${procs}`);
+    }
+  }
+  if (
+    parallelism !== undefined &&
+    parallelism !== 'multithreading' &&
+    parallelism !== 'multiprocessing'
+  ) {
+    throw new RangeError(
+      `parallel.parallelism must be 'multithreading' or 'multiprocessing', got '${String(parallelism)}'; omit 'parallel' for a serial run`
+    );
+  }
+  if (parallelism !== undefined && pool !== undefined) {
+    throw new RangeError('parallel.parallelism has no effect on a given parallel.pool');
+  }
+  if (refits !== undefined && typeof refits !== 'boolean') {
+    throw new TypeError(`parallel.refits must be a boolean, got ${typeof refits}`);
+  }
 }
 
 /** How to run a population on workers. */
@@ -63,6 +98,24 @@ export interface ScalarPopulationParallelOptions {
   readonly timeoutMs?: number;
   /** A pool to use, which the caller owns and terminates. Default: one for the call. */
   readonly pool?: Pick<WorkerPool, 'execute'>;
+  /**
+   * Number of workers (`procs` in PySR), and of the parts that a population is split into.
+   * With `pool`, only the number of parts. Default: one less than the number of cores, at
+   * least 2.
+   */
+  readonly procs?: number;
+  /**
+   * `'multithreading'` (default) uses worker threads. `'multiprocessing'` uses child
+   * processes: each has its own heap, and the data are copied through a pipe. Node and Bun
+   * only. For a serial run omit `parallel`.
+   */
+  readonly parallelism?: 'multithreading' | 'multiprocessing';
+  /**
+   * Also run the parameter refits of `searchScalars` on the workers. They take most of the
+   * time of a search with constants. Default `false`. A `pool` must then run the worker
+   * script of this package.
+   */
+  readonly refits?: boolean;
 }
 
 /** Defines one scalar tree with its index and optional parameters to score within a population. */
@@ -84,6 +137,25 @@ export interface EvaluateScalarPopulationOptions extends CompileScalarOptions {
 export interface ScalarPopulationEvalResult {
   readonly index: number;
   readonly batch: ScalarBatchResult;
+}
+
+/**
+ * Throws when a tree uses an operator of `defineScalarOperator`: its function
+ * exists on the caller thread only. The row count does not matter, so a call does
+ * not start to fail when the data grows.
+ */
+function assertWorkerOperators(nodes: readonly ScalarNode[]): void {
+  if (listCustomScalarOperators().length === 0) return;
+  for (const node of nodes) {
+    forEachScalar(node, (n) => {
+      const name = n.kind === 'op' ? n.op : n.kind === 'call' ? n.fn : undefined;
+      if (name !== undefined && isCustomScalarOperator(name)) {
+        throw new RangeError(
+          `parallel: custom operator '${name}' runs on the caller thread only; omit 'parallel'`
+        );
+      }
+    });
+  }
 }
 
 /** Positive, finite timeout, or a `RangeError`: a zero would silently disable the guard. */
@@ -131,6 +203,8 @@ function evaluateSerial(options: EvaluateScalarPopulationOptions): ScalarPopulat
     variables: options.variables,
     parameters: options.parameters,
     constants: options.constants,
+    precision: options.precision,
+    shareSubexpressions: options.shareSubexpressions,
   };
   return options.items.map((item) => ({
     index: item.index,
@@ -168,12 +242,19 @@ async function evaluateOnPool(
     variables: options.variables,
     parameters: options.parameters,
     constants: options.constants,
+    precision: options.precision,
+    shareSubexpressions: options.shareSubexpressions,
   };
   const items = options.items.map((item, position) => taskItem(item, position, compileOptions));
   const variables = options.variables.slice();
   const replies = await Promise.all(
-    partition(items, defaultWorkerCount()).map((chunk) => {
-      const task: ScalarBatchTask = { items: chunk, columns: options.columns, variables };
+    partition(items, options.parallel?.procs ?? defaultWorkerCount()).map((chunk) => {
+      const task: ScalarBatchTask = {
+        items: chunk,
+        columns: options.columns,
+        variables,
+        precision: options.precision,
+      };
       return pool.execute<ScalarBatchTask, ScalarBatchTaskResult>(task, undefined, timeoutMs);
     })
   );
@@ -216,6 +297,10 @@ async function evaluateOnPool(
 export async function evaluateScalarPopulation(
   options: EvaluateScalarPopulationOptions
 ): Promise<ScalarPopulationEvalResult[]> {
+  if (options.parallel !== undefined) {
+    assertParallelOptions(options.parallel);
+    assertWorkerOperators(options.items.map((item) => item.node));
+  }
   const timeoutMs =
     options.parallel === undefined ? 0 : resolveParallelTimeout(options.parallel.timeoutMs);
   const matched = options.columns.length === options.variables.length;
@@ -229,7 +314,7 @@ export async function evaluateScalarPopulation(
     return evaluateSerial(options);
   }
   const given = options.parallel.pool;
-  const pool = given ?? createScalarBatchPool();
+  const pool = given ?? createScalarBatchPool(options.parallel);
   try {
     return await evaluateOnPool(pool, timeoutMs, options, rows);
   } finally {

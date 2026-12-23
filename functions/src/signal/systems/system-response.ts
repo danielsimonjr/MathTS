@@ -33,7 +33,7 @@ export interface StateSpace {
 }
 
 /** Discretisation method for {@link cont2discrete}. */
-export type DiscretizeMethod = 'zoh' | 'bilinear' | 'euler';
+export type DiscretizeMethod = 'zoh' | 'foh' | 'impulse' | 'bilinear' | 'euler';
 
 /** Second-order-section filter coefficients. */
 export interface BiquadCoefficients {
@@ -247,6 +247,11 @@ export function ss2tf(
  * - `bilinear`: Tustin (scipy, alpha = 1/2), with M = (I - A dt/2)^-1:
  *   Ad = M (I + A dt/2), Bd = M B dt, Cd = C M, Dd = D + C Bd / 2
  * - `euler`: forward Euler, Ad = I + A dt, Bd = B dt
+ * - `foh`: triangle-hold equivalent (scipy `foh`), exact for inputs that are linear
+ *   between samples
+ * - `impulse`: impulse-invariant (scipy `impulse`), h[k] = dt h(k dt); needs D = 0
+ *
+ * `c2d` accepts models and transfer functions and adds `matched` and `prewarp`.
  */
 export function cont2discrete(
   sys: { [Key in keyof StateSpace]: NativeMatrixInput<StateSpace[Key]> },
@@ -288,6 +293,30 @@ export function cont2discrete(
       Ad = add(identity(n), scale(A, dt));
       Bd = scale(B, dt);
       break;
+    case 'foh': {
+      const big = zeros(n + 2 * m, n + 2 * m);
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) big[i][j] = A[i][j] * dt;
+        for (let j = 0; j < m; j++) big[i][n + j] = B[i][j] * dt;
+      }
+      for (let j = 0; j < m; j++) big[n + j][n + m + j] = 1;
+      const E = expm(big);
+      const step = E.slice(0, n).map((row) => row.slice(n, n + m));
+      const ramp = E.slice(0, n).map((row) => row.slice(n + m, n + 2 * m));
+      Ad = E.slice(0, n).map((row) => row.slice(0, n));
+      Bd = add(add(step, scale(ramp, -1)), matMul(Ad, ramp));
+      Dd = add(D, matMul(C, ramp));
+      break;
+    }
+    case 'impulse': {
+      if (D.some((row) => row.some((v) => v !== 0))) {
+        throw new RangeError('cont2discrete: the impulse method needs a system with D = 0');
+      }
+      Ad = expm(scale(A, dt));
+      Bd = scale(matMul(Ad, B), dt);
+      Dd = scale(matMul(C, B), dt);
+      break;
+    }
     default:
       throw new Error(`cont2discrete: unknown method '${String(method)}'`);
   }

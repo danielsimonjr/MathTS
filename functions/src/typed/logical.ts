@@ -274,6 +274,27 @@ export const xor = mathTyped('xor', {
   },
 });
 
+/**
+ * Logical `xnor`, the negation of `xor` (Wolfram `Xnor`): true when an even number of inputs is
+ * truthy. Arrays and matrices work element by element, as in `xor`. `xnor()` is true and
+ * `xnor(a)` is `not(a)`.
+ *
+ * @example
+ * ```typescript
+ * xnor(1, 0)   // false
+ * xnor(1, 2)   // true
+ * xnor(1, 1, 1) // false (odd number of truthy values)
+ * ```
+ */
+export const xnor = mathTyped('xnor', {
+  '': (): boolean => true,
+  any: (a: unknown): unknown => not(a),
+  'any, any': (a: unknown, b: unknown): unknown => not(xor(a, b)),
+  // typed-function passes the rest arguments as one array.
+  'any, any, ...any': (a: unknown, b: unknown, rest: unknown[]): unknown =>
+    not(rest.reduce((acc, v) => xor(acc, v), xor(a, b))),
+});
+
 // =============================================================================
 // nullish — nullish coalescing (??)
 // =============================================================================

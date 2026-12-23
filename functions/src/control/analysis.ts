@@ -15,15 +15,8 @@ import type {
   LtiNormType,
 } from './types.js';
 import { assertSquareMat, toComplexPoint, toFiniteMatrix } from './linalg-helpers.js';
-import {
-  ctrbRaw,
-  dampRaw,
-  h2NormRaw,
-  hinfNormRaw,
-  ltiNormRaw,
-  obsvRaw,
-} from './kernels-analysis.js';
-import { type LtiModelInput, isLtiModel, toLtiModel } from './models.js';
+import { ctrbRaw, dampRaw, h2NormRaw, hinfNormRaw, obsvRaw } from './kernels-analysis.js';
+import { type LtiModelInput, isLtiModel, toLtiModel, withSeparableDelays } from './models.js';
 
 /**
  * Compute the controllability matrix `[B, A B, A^2 B, ..., A^(n-1) B]` (`n x (n*m)`),
@@ -229,7 +222,7 @@ export function hinfNorm(sys: LtiModelInput, tol = 1e-9): HinfNormResult {
   if (!m.isProper) {
     return { norm: Number.POSITIVE_INFINITY, frequency: Number.NaN };
   }
-  const ssModel = m.toSs();
+  const ssModel = withSeparableDelays(m.toSs(), 'hinfNorm');
   return hinfNormRaw(ssModel, ssModel.dt, tol);
 }
 
@@ -252,6 +245,5 @@ export function hinfNorm(sys: LtiModelInput, tol = 1e-9): HinfNormResult {
 export function ltiNorm(sys: LtiModelInput, p: LtiNormType = 2, tol = 1e-9): number {
   const m = toLtiModel(sys, 'any', 'ltiNorm');
   if (!m.isProper) return Number.POSITIVE_INFINITY;
-  const ssModel = m.toSs();
-  return ltiNormRaw(ssModel, ssModel.dt, p, tol);
+  return m.toSs().norm(p, tol);
 }

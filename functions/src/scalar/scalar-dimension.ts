@@ -10,7 +10,10 @@
 
 import {
   getScalarBinaryOperator,
+  getScalarNaryOperator,
   getScalarUnaryOperator,
+  type ScalarArgumentDimensionRule,
+  type ScalarBinaryDimensionRule,
   type ScalarNode,
 } from '@danielsimonjr/mathts-expression';
 import {
@@ -271,6 +274,54 @@ function violationResult(violation: DimensionViolation, path: readonly number[])
   return { ok: false, violation, path };
 }
 
+const BINARY_FOLD_RULES: ReadonlySet<string> = new Set(['same', 'add', 'subtract', 'power']);
+
+function isArgumentRule(rule: ScalarBinaryDimensionRule): rule is ScalarArgumentDimensionRule {
+  return !BINARY_FOLD_RULES.has(rule.kind);
+}
+
+/** Applies one of the rules that work for any number of arguments. */
+function walkArguments(
+  args: readonly ScalarNode[],
+  rule: ScalarArgumentDimensionRule,
+  path: readonly number[],
+  ctx: WalkContext
+): WalkSuccess | WalkFailure {
+  const nParams = ctx.mode === 'solve' ? ctx.parameters.length : 0;
+  const walked: LinearDimension[] = [];
+  for (let i = 0; i < args.length; i++) {
+    const arg = walkScalar(args[i]!, [...path, i], ctx);
+    if (!arg.ok) return arg;
+    walked.push(arg.forms);
+  }
+  const dimensionless: WalkSuccess = { ok: true, forms: zeroForms(nParams) };
+  const first = walked[0]!;
+  switch (rule.kind) {
+    case 'equal':
+      for (const forms of walked.slice(1)) {
+        if (!requireZero(subForms(first, forms), ctx)) {
+          return violationResult(ADD_MISMATCH, path);
+        }
+      }
+      return rule.result === 'first' ? { ok: true, forms: first } : dimensionless;
+    case 'select':
+      return { ok: true, forms: walked[rule.index]! };
+    case 'any-to-dimensionless':
+      return dimensionless;
+    case 'dimensionless':
+      return walked.every((forms) => requireZero(forms, ctx))
+        ? dimensionless
+        : violationResult('transcendental-arg-not-dimensionless', path);
+    case 'product-sum': {
+      const [x, y, z] = walked;
+      const product = addForms(x!, y!);
+      return requireZero(subForms(product, z!), ctx)
+        ? { ok: true, forms: product }
+        : violationResult(ADD_MISMATCH, path);
+    }
+  }
+}
+
 function walkScalar(
   node: ScalarNode,
   path: readonly number[],
@@ -327,11 +378,21 @@ function walkScalar(
             return violationResult('transcendental-arg-not-dimensionless', path);
           }
           return { ok: true, forms: zeroForms(nParams) };
+        case 'any-to-dimensionless':
+          return { ok: true, forms: zeroForms(nParams) };
       }
     }
 
     case 'op': {
-      const spec = getScalarBinaryOperator(node.op);
+      const spec = getScalarBinaryOperator(node.op) ?? getScalarNaryOperator(node.op);
+      if (spec !== undefined && isArgumentRule(spec.dimension)) {
+        if (node.args.length !== spec.arity) {
+          throw new TypeError(
+            `inferScalarDimension: '${node.op}' needs exactly ${spec.arity} args`
+          );
+        }
+        return walkArguments(node.args, spec.dimension, path, ctx);
+      }
       if (spec?.dimension.kind === 'power') {
         if (node.args.length !== 2) {
           throw new TypeError(`inferScalarDimension: '${node.op}' needs exactly 2 args`);

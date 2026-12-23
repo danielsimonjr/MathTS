@@ -1,10 +1,4 @@
-import {
-  _lgamma,
-  betaincClosedScalar,
-  erfcScalar,
-  gammaincScalar,
-  gammaincpScalar,
-} from '@danielsimonjr/mathts-core/special';
+import { _lgamma, betaincClosedScalar, erfcScalar } from '@danielsimonjr/mathts-core/special';
 import { erfcxReal as erfcx } from '../../probability-laws/erfcx-real.js';
 import { type ContinuousTails, _normalQuantileStd, invertContinuousQuantile } from '../scalars.js';
 import { type f64 } from '../types.js';
@@ -156,6 +150,12 @@ export function normalIsfStd(q: f64): f64 {
 }
 
 /**
+ * Limit on the terms of a series or continued fraction for the shape `a`: near the median the number
+ * of terms grows as `sqrt(a)`, so a fixed limit stops too early for a large shape.
+ */
+const termLimit = (a: f64): number => 500 + 20 * Math.sqrt(a);
+
+/**
  * Lentz continued-fraction factor `f` of `Q(a, x) = f * exp(-x + a*ln(x) - lgamma(a))`
  * for `x >= a + 1`, keeping the exponent separated so `logGammaincpScalar` never underflows.
  */
@@ -165,7 +165,8 @@ function upperGammaCfFactor(a: f64, x: f64): f64 {
   let c = 1 / TINY;
   let d = 1 / b0;
   let f = d;
-  for (let n = 1; n < 400; n++) {
+  const terms = termLimit(a);
+  for (let n = 1; n < terms; n++) {
     const an = n * (a - n);
     const bn = x + 2 * n + 1 - a;
     d = bn + an * d;
@@ -190,15 +191,15 @@ export function logGammaincScalar(a: f64, x: f64): f64 {
   if (x < a + 1) {
     let sum = 1 / a;
     let term = 1 / a;
-    for (let n = 1; n < 500; n++) {
+    const terms = termLimit(a);
+    for (let n = 1; n < terms; n++) {
       term *= x / (a + n);
       sum += term;
       if (Math.abs(term) <= Math.abs(sum) * 1e-16) break;
     }
     return -x + a * Math.log(x) - _lgamma(a) + Math.log(sum);
   }
-  const q = gammaincpScalar(a, x);
-  return Math.log1p(-q);
+  return log1mexp(-logGammaincpScalar(a, x));
 }
 
 /**
@@ -209,8 +210,7 @@ export function logGammaincpScalar(a: f64, x: f64): f64 {
   if (x === 0) return 0;
   if (x === Infinity) return -Infinity;
   if (x < a + 1) {
-    const p = gammaincScalar(a, x);
-    return Math.log1p(-p);
+    return log1mexp(-logGammaincScalar(a, x));
   }
   const f = upperGammaCfFactor(a, x);
   return Math.log(f) - x + a * Math.log(x) - _lgamma(a);
@@ -227,7 +227,8 @@ function incompleteBetaCfFactor(a: f64, b: f64, x: f64): f64 {
   if (Math.abs(d) < TINY) d = TINY;
   d = 1 / d;
   let f = d;
-  for (let m = 1; m <= 300; m++) {
+  const terms = termLimit(a + b);
+  for (let m = 1; m <= terms; m++) {
     let num = (m * (b - m) * x) / ((a + 2 * m - 1) * (a + 2 * m));
     d = 1 + num * d;
     if (Math.abs(d) < TINY) d = TINY;
@@ -408,6 +409,47 @@ export function invertContinuousLogTail(
 }
 
 /**
+ * The least integer `k` in `[lo, hi]` for which the monotone `satisfied` is true. An infinite end is
+ * bracketed with doubling steps from `guess`, which a heavy-tailed law can give as Infinity or NaN.
+ */
+function leastInteger(
+  satisfied: (k: number) => boolean,
+  lo: number,
+  hi: number,
+  guess: number | undefined
+): f64 {
+  const fallback = Number.isFinite(lo) ? lo + 8 : 0;
+  const start = guess !== undefined && Number.isFinite(guess) ? guess : fallback;
+  let left = lo;
+  let right = Number.isFinite(hi) ? hi : Math.max(lo + 1, Math.floor(start));
+
+  if (!Number.isFinite(hi)) {
+    while (!satisfied(right)) {
+      left = right;
+      const next = right === 0 ? 1 : right > 0 ? right * 2 : 0;
+      if (!Number.isSafeInteger(next)) return Infinity;
+      right = next;
+    }
+  }
+  if (left === -Infinity) {
+    let step = 1;
+    for (left = right - 1; satisfied(left); left -= step) {
+      if (!Number.isSafeInteger(left)) return -Infinity;
+      right = left;
+      step *= 2;
+    }
+  }
+
+  if (satisfied(left)) return left;
+  while (left + 1 < right) {
+    const mid = Math.floor(left + (right - left) / 2);
+    if (satisfied(mid)) right = mid;
+    else left = mid;
+  }
+  return right;
+}
+
+/**
  * Invert an integer-supported discrete CDF: smallest integer `k` in `[lo, hi]` with `cdf(k) >= p`.
  * Uses exponential bracketing when `hi = Infinity` and binary search in `O(log k)`.
  */
@@ -422,28 +464,7 @@ export function invertDiscreteQuantile(
   if (p === 0) return lo;
   if (p === 1) return hi;
 
-  let left = lo;
-  let right = Number.isFinite(hi) ? hi : Math.max(lo + 1, Math.floor(guess ?? lo + 8));
-
-  if (!Number.isFinite(hi)) {
-    let steps = 0;
-    while (cdf(right) < p && steps < 200) {
-      left = right;
-      const next = right === 0 ? 1 : right > 0 ? right * 2 : 0;
-      if (!Number.isSafeInteger(next)) return Infinity;
-      right = next;
-      steps++;
-    }
-    if (cdf(right) < p) return Infinity;
-  }
-
-  if (cdf(left) >= p) return left;
-  while (left + 1 < right) {
-    const mid = Math.floor(left + (right - left) / 2);
-    if (cdf(mid) >= p) right = mid;
-    else left = mid;
-  }
-  return right;
+  return leastInteger((k) => cdf(k) >= p, lo, hi, guess);
 }
 
 /**
@@ -461,28 +482,7 @@ export function invertDiscreteIsf(
   if (q === 0) return hi;
   if (q === 1) return lo;
 
-  let left = lo;
-  let right = Number.isFinite(hi) ? hi : Math.max(lo + 1, Math.floor(guess ?? lo + 8));
-
-  if (!Number.isFinite(hi)) {
-    let steps = 0;
-    while (sf(right) > q && steps < 200) {
-      left = right;
-      const next = right === 0 ? 1 : right > 0 ? right * 2 : 0;
-      if (!Number.isSafeInteger(next)) return Infinity;
-      right = next;
-      steps++;
-    }
-    if (sf(right) > q) return Infinity;
-  }
-
-  if (sf(left) <= q) return left;
-  while (left + 1 < right) {
-    const mid = Math.floor(left + (right - left) / 2);
-    if (sf(mid) <= q) right = mid;
-    else left = mid;
-  }
-  return right;
+  return leastInteger((k) => sf(k) <= q, lo, hi, guess);
 }
 
 /**
@@ -501,29 +501,10 @@ export function invertDiscreteLogTail(
   if (targetLog === 0) return decreasing ? lo : hi;
   if (targetLog === -Infinity) return decreasing ? hi : lo;
 
-  const satisfied = (k: number): boolean =>
-    decreasing ? logFn(k) <= targetLog : logFn(k) >= targetLog;
-
-  let left = lo;
-  let right = Number.isFinite(hi) ? hi : Math.max(lo + 1, Math.floor(guess ?? lo + 8));
-
-  if (!Number.isFinite(hi)) {
-    let steps = 0;
-    while (!satisfied(right) && steps < 200) {
-      left = right;
-      const next = right === 0 ? 1 : right > 0 ? right * 2 : 0;
-      if (!Number.isSafeInteger(next)) return Infinity;
-      right = next;
-      steps++;
-    }
-    if (!satisfied(right)) return Infinity;
-  }
-
-  if (satisfied(left)) return left;
-  while (left + 1 < right) {
-    const mid = Math.floor(left + (right - left) / 2);
-    if (satisfied(mid)) right = mid;
-    else left = mid;
-  }
-  return right;
+  return leastInteger(
+    (k) => (decreasing ? logFn(k) <= targetLog : logFn(k) >= targetLog),
+    lo,
+    hi,
+    guess
+  );
 }

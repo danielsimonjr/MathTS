@@ -3,7 +3,12 @@ import { type Distribution, type SampleNOptions, type f64 } from '../types.js';
 import { _sampleNDispatch } from '../sampling.js';
 import { buildDistribution } from '../family-core/distribution-builder.js';
 import { quadGK } from '../family-core/quadrature.js';
-import { invertContinuousLogTail, logSumExpArray } from '../family-core/tail-math.js';
+import {
+  invertContinuousLogTail,
+  invertDiscreteIsf,
+  invertDiscreteQuantile,
+  logSumExpArray,
+} from '../family-core/tail-math.js';
 
 /** Specification for a smooth monotone transformation `Y = forward(X)` ({@link transformedDist}). */
 export interface TransformedDistSpec {
@@ -169,10 +174,13 @@ export function mixtureDist(
     ? supHi
     : mean + (Number.isFinite(std) && std > 0 ? std : 1);
 
+  const integerInversion = allDiscrete && Number.isFinite(supLo);
+  const start = Number.isFinite(mean) ? mean : modeVal;
   const quantileFn = (p: f64): f64 => {
     if (Number.isNaN(p)) return NaN;
     if (p <= 0) return supLo;
     if (p >= 1) return supHi;
+    if (integerInversion) return invertDiscreteQuantile(p, cdfFn, supLo, supHi, start);
     if (p > 0.5) {
       return invertContinuousLogTail(Math.log1p(-p), logsfFn, true, support, {
         lo: initLo,
@@ -192,6 +200,16 @@ export function mixtureDist(
     return m - 1;
   };
 
+  // A draw picks a component first: the quantile of the mixture itself needs a root search.
+  const drawBatch = (count: number, rng: () => number): Float64Array => {
+    const out = new Float64Array(count);
+    for (let i = 0; i < count; i++) {
+      const idx = pickComponent(rng());
+      out[i] = components[idx].quantile(rng());
+    }
+    return out;
+  };
+
   return buildDistribution({
     kind,
     loc: 0,
@@ -204,6 +222,12 @@ export function mixtureDist(
     sf: sfFn,
     logsf: logsfFn,
     quantile: quantileFn,
+    isf: integerInversion
+      ? (q: f64) => {
+          if (Number.isNaN(q) || q < 0 || q > 1) return NaN;
+          return invertDiscreteIsf(q, sfFn, supLo, supHi, start);
+        }
+      : undefined,
     mean,
     variance,
     skewness,
@@ -237,15 +261,9 @@ export function mixtureDist(
       return sum;
     },
     sample: () => components[pickComponent(Math.random())].sample(),
+    drawBatch,
     sampleN: async (n: number, opts?: SampleNOptions) =>
-      _sampleNDispatch(null, [], n, opts, (count, rng) => {
-        const out = new Float64Array(count);
-        for (let i = 0; i < count; i++) {
-          const idx = pickComponent(rng());
-          out[i] = components[idx].quantile(rng());
-        }
-        return out;
-      }),
+      _sampleNDispatch(null, [], n, opts, drawBatch),
   });
 }
 
@@ -457,7 +475,9 @@ export function truncatedDist(dist: Distribution, low: f64, high: f64): Distribu
     if (Number.isNaN(x)) return NaN;
     if (x < a || (dist.kind === 'continuous' && x === a)) return 1;
     if (x >= b) return 0;
-    const num = fLow > 0.5 ? dist.sf(x) - sHigh : fHigh - dist.cdf(x);
+    // Above the median of the base law, 1 - cdf cancels and the tail difference does not.
+    const upper = dist.sf(x);
+    const num = upper < 0.5 ? upper - sHigh : fHigh - dist.cdf(x);
     return Math.min(1, Math.max(0, num / mass));
   };
   const quantileFn = (p: f64): f64 => {
@@ -471,7 +491,8 @@ export function truncatedDist(dist: Distribution, low: f64, high: f64): Distribu
     if (Number.isNaN(q) || q < 0 || q > 1) return NaN;
     if (q === 0) return b;
     if (q === 1) return a;
-    const raw = fLow > 0.5 ? dist.isf(sHigh + q * mass) : dist.quantile(fHigh - q * mass);
+    const upper = sHigh + q * mass;
+    const raw = upper < 0.5 ? dist.isf(upper) : dist.quantile(fHigh - q * mass);
     return Math.min(b, Math.max(a, raw));
   };
 

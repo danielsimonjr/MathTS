@@ -2,7 +2,7 @@
  * Evolutionary search over {@link ScalarNode} trees.
  *
  * `populations` islands each evolve by tournament selection and
- * {@link weightedMutation}. Each generation breeds `populationSize` offspring per
+ * weighted mutation ({@link ScalarSearchOptions.mutationWeights}). Each generation breeds `populationSize` offspring per
  * island from tournament winners, evaluates every island's batch at the same time
  * (the score calls overlap in this process when worker scoring is in use; each
  * island keeps its own rng; without `parallel`, or below the row threshold, scoring
@@ -14,7 +14,7 @@
  * per complexity among stored trees and one evaluated tree per {@link scalarCanonicalKey}
  * (loss first, then complexity, then first recorded); its Pareto front is reported
  * through {@link paretoFront} and {@link scoreFront}. Subtree crossover
- * ({@link crossoverSubtrees}) is opt-in:
+ * (`crossoverSubtrees`) is opt-in:
  * {@link ScalarSearchOptions.crossoverProbability} defaults to 0, so the
  * offspring loop stays mutation-only and the default random stream is unchanged.
  *
@@ -34,13 +34,14 @@ import type { AbortSignalLike } from '@danielsimonjr/mathts-core/internal';
 import type { WorkerPool } from '@danielsimonjr/mathts-parallel';
 import {
   createScalarBuilder,
-  enumerateScalars,
   getScalarBinaryOperator,
+  getScalarOperator,
+  isCustomScalarOperator,
   mapScalar,
   scalarCanonicalKey,
   scalarComplexity,
-  scalarGrammarAccepts,
   scalarSymbols,
+  scalarTupleParts,
   ScalarBuildError,
   type ScalarComplexityWeights,
   type ScalarGrammar,
@@ -48,9 +49,9 @@ import {
 } from '@danielsimonjr/mathts-expression';
 import {
   fitScalarObjective,
-  fitScalarParameters,
   rankResolvedBatchLoss,
   INVALID_ROW_PENALTY,
+  type FitScalarResult,
 } from './fit-scalar.js';
 import {
   assertMarginTargets,
@@ -66,25 +67,77 @@ import {
 import { simplifyScalarAlgebraic } from './scalar-simplifier.js';
 import { paretoFront, scoreFront, selectFrontModel, type ScoredCandidate } from './pareto-front.js';
 import {
+  assertParallelOptions,
   createScalarBatchPool,
   evaluateScalarPopulation,
   resolveParallelTimeout,
+  SCALAR_PARALLEL_MIN_ROWS,
+  scalarParallelWorkerCount,
   type ScalarPopulationParallelOptions,
 } from './scalar-batch-parallel.js';
-import { compileScalar, compileScalarGradient, type ScalarBatchResult } from './scalar-compile.js';
+import type { ScalarAutodiffMode } from './tape-engine/reverse-sweep.js';
+import { refitMessage, runRefitTask, type ScalarRefitTask } from './worker-tasks/refit-task.js';
 import {
-  crossoverSubtrees,
+  compileScalar,
+  compileScalarGradient,
+  type CompileScalarOptions,
+  type ScalarBatchResult,
+} from './scalar-compile.js';
+import {
+  assertScalarPrecision,
+  roundToPrecision,
+  type ScalarPrecision,
+} from './tape-engine/scalar-precision.js';
+import {
+  drawBatchRows,
+  resolveBatchSize,
+  takeRows,
+  type ScalarBatchingOptions,
+} from './data-scale/row-batches.js';
+import {
+  AbstractExpressionSpec,
+  type ScalarExpressionView,
+  type ScalarGenotype,
+} from './expression-specs/abstract-expression-spec.js';
+import { PLAIN_GENOTYPE } from './expression-specs/standard-expression.js';
+import { derivativeBarriers } from './scalar-differentiability.js';
+import {
   simplifyConstants,
   weightedMutation,
+  type MutationSearchAccess,
   type ScalarMutationContext,
 } from './scalar-mutate.js';
+import { resolveEvolution, type ScalarEvolutionOptions } from './evolution/evolution-options.js';
+import type {
+  PluginHooks,
+  PluginMember,
+  PluginSearchEvent,
+} from './evolution/evolution-plugins.js';
+import type { EvaluatedIndividual } from './evolution/evaluated-individual.js';
+import { migrateInto } from './evolution/island-migration.js';
+import {
+  evolveRegularized,
+  type EvolvedMember,
+  type Proposal,
+  type RegularizedOutcome,
+} from './evolution/regularized-evolution.js';
+import {
+  applyMutation,
+  combineConstants,
+  drawWeighted,
+  OperatorMutation,
+  type AbstractMutation,
+} from './evolution/scalar-mutations.js';
 import {
   inferScalarDimension,
   rationalDimensionsEqual,
+  unitToRationalDimension,
   solveParameterDimensions,
   validateDimensionVector,
   type RationalDimension,
 } from './scalar-dimension.js';
+
+export type { EvaluatedIndividual } from './evolution/evaluated-individual.js';
 
 /** Columnar regression target for {@link searchScalars}. */
 export interface ScalarSearchProblem {
@@ -178,8 +231,14 @@ export type ScalarLossFunctionExpression = (
  * (plain-data `symbols` only, same rules as `complexityWeights`).
  */
 export interface ScalarDimensionFilter {
-  readonly symbols: Readonly<Record<string, RationalDimension>>;
-  readonly target: RationalDimension;
+  /**
+   * Dimension of each variable: an SI vector, or a unit such as `'km/h'` or `'m/s^2'`
+   * (`X_units` in PySR). `''` and `'1'` are dimensionless. Only the dimension of a unit
+   * is used: the data is not converted, so `'km'` and `'m'` are the same here.
+   */
+  readonly symbols: Readonly<Record<string, RationalDimension | string>>;
+  /** Dimension of the observations, in the same two forms (`y_units` in PySR). */
+  readonly target: RationalDimension | string;
   readonly onUnderdetermined?: 'keep' | 'reject';
   /** Caller equality for the inferred root dimension and `target` (infer mode only). A `false` result or a throw counts as a violation. Omitted: exact per-axis equality. */
   readonly equal?: (left: RationalDimension, right: RationalDimension) => boolean;
@@ -198,7 +257,7 @@ export interface ScalarDimensionFilter {
 export type FrequencyRecordTiming = 'island-boundary' | 'after-merge' | 'per-offspring';
 
 /** Budget and evolution knobs for {@link searchScalars}. */
-export interface ScalarSearchOptions {
+export interface ScalarSearchOptions extends ScalarEvolutionOptions {
   readonly grammar: ScalarGrammar;
   /** Not advanced by the search: every stream is a `fork` of it. */
   readonly rng: SeededRng;
@@ -393,7 +452,8 @@ export interface ScalarSearchOptions {
   /**
    * Number of offspring batches each island breeds, evaluates, and merges before
    * migration, annealing decay, early-stop checking, and progress reporting
-   * (`ncycles_per_iteration`). Finite integer `>= 1`. Default `1`.
+   * (`ncycles_per_iteration`). Finite integer `>= 1`. Default `1`, and `tournamentSize`
+   * with `evolution: 'regularized'`, which makes about `populationSize` trees.
    */
   readonly cyclesPerGeneration?: number;
   /**
@@ -409,11 +469,17 @@ export interface ScalarSearchOptions {
   readonly fractionReplaced?: number;
   /**
    * Shrink the constant perturbation scale over the run: the mutation temperature starts
-   * at `initialTemperature` and is multiplied by 0.995 after every generation. Default:
-   * on when `populations > 1`, so a single population stays the M13a search.
+   * at `initialTemperature` and is multiplied by `annealingDecay` (0.995) after every
+   * generation. Default: on when `populations > 1`, so a single population stays the M13a
+   * search. With `evolution: 'regularized'` it is on by default and anneals the
+   * acceptance of a worse tree instead ({@link SimulatedAnnealingPlugin}).
    */
   readonly annealing?: boolean;
-  /** Starting temperature when `annealing` is on. Default 3.17. */
+  /**
+   * Starting temperature when `annealing` is on. Default 3.17. With
+   * `evolution: 'regularized'` it is the `alpha` of PySR: the cost difference that is
+   * accepted with probability 1/e at the start of a generation.
+   */
   readonly initialTemperature?: number;
   /**
    * Constant parsimony coefficient (`>= 0`, finite; default `0`). Adds
@@ -433,11 +499,13 @@ export interface ScalarSearchOptions {
   /** Strength of the adaptive-parsimony penalty. Default 1040. */
   readonly adaptiveParsimonyScaling?: number;
   /**
-   * Evaluate every generation's trees on worker threads (M14) once `observed` has at least
-   * 100 rows; below that, and when omitted, evaluation stays on the caller thread. The
-   * workers return the values the caller thread would compute, bit for bit, and parameter
-   * refits and every random draw stay on the caller thread, so a parallel run equals the
-   * serial run for the same seed. Overlapped islands only overlap worker score calls; the
+   * Evaluate every generation's trees on workers (M14) once `observed` has at least
+   * {@link SCALAR_PARALLEL_MIN_ROWS} (10,000) rows; below that, and when omitted,
+   * evaluation stays on the caller thread. `refits: true` also sends the parameter refits,
+   * `procs` sets the number of workers, and `parallelism: 'multiprocessing'` starts
+   * processes instead of threads. The workers return the values the caller thread would
+   * compute, bit for bit, and every random draw stays on the caller thread, so a parallel
+   * run equals the serial run for the same seed. Overlapped islands only overlap worker score calls; the
    * caller-thread path does not gain throughput from SR-13. `timeoutMs` (default 30000,
    * must be positive) bounds each worker task, including time queued behind other islands'
    * submissions in the same generation — scale it with `populations` when several islands
@@ -511,6 +579,29 @@ export interface ScalarSearchOptions {
    * Omitted: fresh search from generation 0 (seed-7 pin unchanged).
    */
   readonly resumeFrom?: SearchCheckpoint;
+  /**
+   * What the search evolves (`expression_spec` in PySR): a {@link TemplateExpressionSpec}
+   * fixes the structure of the equation, a {@link GraphExpressionSpec} shares
+   * subexpressions. Omitted, or a {@link StandardExpressionSpec}: one tree over the
+   * columns. `front` holds the whole trees in every case; `expressions` holds their
+   * parts. The parameters of the specification are added to the fitted parameters.
+   */
+  readonly expressionSpec?: AbstractExpressionSpec;
+  /**
+   * Bits of the floating-point numbers that trees are evaluated in: 64 (default), 32 or
+   * 16. Columns, observations, constants and every intermediate result are rounded to
+   * that format. Constants are refitted in double precision and rounded afterwards, and
+   * a refit is kept only when it lowers the loss in the reduced precision.
+   */
+  readonly precision?: ScalarPrecision;
+  /**
+   * Breeds each generation on a random batch of rows (`batching` in PySR). Every
+   * generation draws its own batch from the seed and scores parents, offspring and
+   * refits on it; its survivors and its best tree per complexity are then scored on all
+   * rows, and only those losses reach `front`. `evaluations` counts the offspring, not
+   * the two scorings of the population. A custom `lossFunction` gets the batch as its data.
+   */
+  readonly batching?: ScalarBatchingOptions;
 }
 
 /**
@@ -533,6 +624,8 @@ export interface SerializedIndividual {
 export interface SerializedIsland {
   readonly rng: SeededRngState;
   readonly population: readonly SerializedIndividual[];
+  /** State of the plugins by plugin name. */
+  readonly plugins?: Readonly<Record<string, unknown>>;
 }
 
 /** Serialized hall-of-fame state in a {@link SearchCheckpoint}. */
@@ -642,6 +735,12 @@ export interface ScalarFitOptions {
   /** Optimizer. Default: the fitter's choice (`'lm'` for `'l2'`, `'bfgs'` otherwise). */
   readonly algorithm?: 'lm' | 'bfgs' | 'nelder-mead';
   /**
+   * How a refit differentiates a tree (`autodiff_backend` in PySR). `'reverse'` is the
+   * faster one for trees with about four or more constants; its rounding differs, so the
+   * search can take another path than with `'forward'` (default).
+   */
+  readonly autodiff?: ScalarAutodiffMode;
+  /**
    * Start vector of every refit. Length must equal the parameter count and every
    * value must be finite. Default: the tree's inherited vector (ones at the
    * initial population).
@@ -664,16 +763,22 @@ export interface SearchProgress {
   /** Parameter values behind each `front` row's loss; same order as `front`. */
   readonly fittedParameters: Float64Array[];
   readonly selected?: ScoredCandidate<ScalarNode>;
+  /** With `expressionSpec`: the parts of each `front` row; same order as `front`. */
+  readonly expressions?: ScalarExpressionView[];
 }
 
-/** Names the reasons a scalar search stops: limits, cancellation or early stop. */
+/**
+ * Names the reasons a scalar search stops: limits, cancellation, early stop, or `'stalled'`
+ * when no mutation gave a tree to score for many generations.
+ */
 export type ScalarSearchStopReason =
   | 'max-evaluations'
   | 'max-candidates'
   | 'max-iterations'
   | 'cancelled'
   | 'early-stop'
-  | 'time-limit';
+  | 'time-limit'
+  | 'stalled';
 
 /** Final value of the async generator returned by {@link searchScalars}. */
 export interface ScalarSearchResult {
@@ -693,6 +798,8 @@ export interface ScalarSearchResult {
   readonly simplifyFallbacks: number;
   /** Serializable checkpoint snapshot for exact warm-start resumption. */
   readonly checkpoint: SearchCheckpoint;
+  /** With `expressionSpec`: the parts of each `front` row; same order as `front`. */
+  readonly expressions?: ScalarExpressionView[];
 }
 
 /**
@@ -727,18 +834,6 @@ export function hallFrontForTest(
   return hall.front();
 }
 
-/**
- * Defines one evaluated tree: its node, key, loss, complexity and parameters.
- * @internal Exported for the unit tests, not the package barrel.
- */
-export interface EvaluatedIndividual {
-  readonly node: ScalarNode;
-  readonly key: string;
-  readonly loss: number;
-  readonly complexity: number;
-  readonly parameters: Float64Array;
-}
-
 const DEFAULT_POPULATION_SIZE = 27;
 const DEFAULT_TOURNAMENT_SIZE = 15;
 const DEFAULT_TOURNAMENT_P = 0.982;
@@ -752,11 +847,8 @@ const DEFAULT_PARSIMONY_SCALING = 1040;
 const DEFAULT_CYCLES_PER_GENERATION = 1;
 const DEFAULT_WARMUP_START_SIZE = 3;
 
-/** Tries a mutation this often before an offspring falls back to a copy of its parent. */
-const MUTATION_ATTEMPTS = 10;
-
-/** The mutation temperature is multiplied by this after every generation. */
-const TEMPERATURE_DECAY = 0.995;
+/** A search ends after this many generations in a row without an evaluation. */
+const STALL_GENERATIONS = 1000;
 
 /** Migrants are drawn from the best this-many trees of the donor island. */
 const MIGRANT_POOL = 12;
@@ -961,7 +1053,18 @@ function normalizeComplexityWeights(
   return Object.freeze(snapshot) as Readonly<ScalarComplexityWeights>;
 }
 
-function cloneDimensionVector(vector: RationalDimension, label: string): RationalDimension {
+/** Dimension of a unit; the empty unit and `1` have none. */
+function unitDimension(unit: string): RationalDimension {
+  const name = unit.trim();
+  // An angle has no SI dimension.
+  return unitToRationalDimension(name === '' || name === '1' ? 'rad' : name);
+}
+
+function cloneDimensionVector(
+  vector: RationalDimension | string,
+  label: string
+): RationalDimension {
+  if (typeof vector === 'string') return unitDimension(vector);
   validateDimensionVector(vector, label);
   return [
     vector[0].clone(),
@@ -1015,11 +1118,17 @@ function readDimensionSymbolsRecord(
   return Object.freeze(out);
 }
 
+/** {@link ScalarDimensionFilter} with every unit read. */
+interface NormalizedDimensionFilter extends ScalarDimensionFilter {
+  readonly symbols: Readonly<Record<string, RationalDimension>>;
+  readonly target: RationalDimension;
+}
+
 /**
  * Copy caller `dimensions` into a frozen snapshot before the first yield, mirroring
  * {@link normalizeComplexityWeights}.
  */
-function normalizeDimensionFilter(raw: ScalarDimensionFilter): Readonly<ScalarDimensionFilter> {
+function normalizeDimensionFilter(raw: ScalarDimensionFilter): NormalizedDimensionFilter {
   if (!isDataPlainObject(raw)) {
     throw new RangeError(`searchScalars: dimensions must be a plain object, got ${String(raw)}`);
   }
@@ -1128,6 +1237,11 @@ function assertFitOptions(
   if (fit.constants !== undefined && fit.constants !== 'named' && fit.constants !== 'all') {
     throw new TypeError(
       `searchScalars: fit.constants must be 'named' or 'all', got ${String(fit.constants)}`
+    );
+  }
+  if (fit.autodiff !== undefined && fit.autodiff !== 'forward' && fit.autodiff !== 'reverse') {
+    throw new RangeError(
+      `searchScalars: fit.autodiff must be 'forward' or 'reverse', got ${String(fit.autodiff)}`
     );
   }
   if (fit.maxEvaluations !== undefined) {
@@ -1332,6 +1446,33 @@ function makeComplexityComputer(
   };
 }
 
+/** Each operator must exist with the arity of its grammar field. */
+function assertGrammarOperators(grammar: ScalarGrammar, parallel: boolean): void {
+  const fields: readonly [string, readonly string[], (arity: number) => boolean][] = [
+    ['unary', grammar.unary, (arity) => arity === 1],
+    ['binary', grammar.binary, (arity) => arity === 2],
+    ['nary', grammar.nary ?? [], (arity) => arity >= 3],
+  ];
+  for (const [field, names, fits] of fields) {
+    for (const name of names) {
+      const arity = getScalarOperator(name)?.arity;
+      if (arity === undefined) {
+        throw new RangeError(`searchScalars: grammar.${field} has unknown operator '${name}'`);
+      }
+      if (!fits(arity)) {
+        throw new RangeError(
+          `searchScalars: grammar.${field} has '${name}', an operator with ${arity} argument${arity === 1 ? '' : 's'}`
+        );
+      }
+      if (parallel && isCustomScalarOperator(name)) {
+        throw new RangeError(
+          `searchScalars: custom operator '${name}' runs on the caller thread only; omit 'parallel'`
+        );
+      }
+    }
+  }
+}
+
 function assertSearchInputs(
   problem: ScalarSearchProblem,
   options: ScalarSearchOptions,
@@ -1395,6 +1536,7 @@ function assertSearchInputs(
     'adaptiveParsimonyScaling',
     options.adaptiveParsimonyScaling ?? DEFAULT_PARSIMONY_SCALING
   );
+  assertGrammarOperators(options.grammar, options.parallel !== undefined);
   if (options.complexityOf !== undefined) {
     if (typeof options.complexityOf !== 'function') {
       throw new TypeError(
@@ -1502,6 +1644,7 @@ function assertSearchInputs(
       }
     }
   }
+  if (options.parallel !== undefined) assertParallelOptions(options.parallel);
   if (options.parallel !== undefined && (typeof options.loss === 'function' || hasFullObjective)) {
     throw new RangeError(
       'searchScalars: parallel is not supported with custom function losses, lossFunction, or lossFunctionExpression (JS closures cannot cross worker threads)'
@@ -1582,6 +1725,8 @@ interface RankLoss {
   readonly weights: Float64Array | undefined;
   readonly invalidRows: 'reject' | 'penalize';
   readonly computeComplexity: ComputeComplexity;
+  /** How trees are compiled for scoring. */
+  readonly compile: Pick<CompileScalarOptions, 'precision' | 'shareSubexpressions'>;
 }
 
 interface Scored {
@@ -1680,7 +1825,11 @@ function scoreFullObjective(
     cols: readonly Float64Array[] = problem.columns,
     params: ArrayLike<number> = paramCopy
   ): ScalarBatchResult => {
-    compiledSelf ??= compileScalar(node, { variables: problem.variables, parameters: names });
+    compiledSelf ??= compileScalar(node, {
+      variables: problem.variables,
+      parameters: names,
+      ...rank.compile,
+    });
     return compiledSelf.evaluate(cols, params);
   };
   const dataset: ScalarObjectiveDataset = {
@@ -1694,10 +1843,11 @@ function scoreFullObjective(
       if (evalNode === undefined || evalNode === node) {
         return evalSelf(problem.columns, evalParams ?? paramCopy);
       }
-      return compileScalar(evalNode, { variables: problem.variables, parameters: names }).evaluate(
-        problem.columns,
-        evalParams ?? paramCopy
-      );
+      return compileScalar(evalNode, {
+        variables: problem.variables,
+        parameters: names,
+        ...rank.compile,
+      }).evaluate(problem.columns, evalParams ?? paramCopy);
     },
   };
   let raw: number;
@@ -1740,8 +1890,27 @@ function scoreOnProblem(
   if (rank.lossFunction !== null || rank.lossFunctionExpression !== null) {
     return scoreFullObjective(node, problem, names, parameters, rank);
   }
-  const compiled = compileScalar(node, { variables: problem.variables, parameters: names });
+  const compiled = compileScalar(node, {
+    variables: problem.variables,
+    parameters: names,
+    ...rank.compile,
+  });
   return scoreBatch(compiled.evaluate(problem.columns, parameters), problem.observed, rank);
+}
+
+/** Loss of the mean of the observations, at least 0.01: the scale of a selection cost. */
+function baselineLoss(
+  problem: ScalarSearchProblem,
+  names: readonly string[],
+  rank: RankLoss
+): number {
+  const { observed } = problem;
+  const weights = rank.weights ?? new Float64Array(observed.length).fill(1);
+  const mean =
+    pairwiseSum(observed.map((y, i) => y * weights[i]!)) / pairwiseSum(Array.from(weights));
+  const constant: ScalarNode = { kind: 'number', value: Number.isFinite(mean) ? mean : 0 };
+  const { loss } = scoreOnProblem(constant, problem, names, defaultParameters(names.length), rank);
+  return Number.isFinite(loss) ? Math.max(loss, 0.01) : 0.01;
 }
 
 /** Scores trees, each with the parameters it inherited; the i-th result is for the i-th tree. */
@@ -1756,7 +1925,7 @@ type ScoreTrees = (
  */
 function dimensionAccepts(
   node: ScalarNode,
-  filter: ScalarDimensionFilter,
+  filter: NormalizedDimensionFilter,
   parameters: readonly string[]
 ): boolean {
   if (parameters.length > 0) {
@@ -1803,6 +1972,7 @@ function scoreOnWorkers(
       variables: problem.variables,
       parameters: names,
       columns: problem.columns,
+      ...rank.compile,
       items: nodes.map((node, index) => ({ index, node, params: inherited[index]! })),
       parallel,
     });
@@ -1845,6 +2015,7 @@ function scoreTrees(
     names,
     {
       timeoutMs: resolveParallelTimeout(parallel.timeoutMs),
+      procs: parallel.procs,
       pool: parallel.pool ?? {
         execute: <T, R>(data: T, transferables?: Transferable[], timeoutMs?: number) =>
           startPool().execute<T, R>(data, transferables, timeoutMs),
@@ -1852,6 +2023,38 @@ function scoreTrees(
     },
     rank
   );
+}
+
+/**
+ * Runs fits on workers, or `undefined` when `parallel.refits` is off or the data have
+ * fewer rows than the dispatch threshold. No more fits are sent than there are workers,
+ * so the timeout of a fit does not count time in the queue.
+ */
+function fitsOnWorkers(
+  parallel: ScalarPopulationParallelOptions | undefined,
+  rows: number,
+  startPool: () => WorkerPool
+): FitOnWorker | undefined {
+  if (parallel?.refits !== true || rows < SCALAR_PARALLEL_MIN_ROWS) return undefined;
+  const timeoutMs = resolveParallelTimeout(parallel.timeoutMs);
+  let free = parallel.procs ?? scalarParallelWorkerCount();
+  const waiting: (() => void)[] = [];
+  return async (task) => {
+    if (free > 0) free -= 1;
+    else await new Promise<void>((resolve) => waiting.push(resolve));
+    try {
+      const pool = parallel.pool ?? startPool();
+      return await pool.execute<ScalarRefitTask, FitScalarResult | undefined>(
+        refitMessage(task),
+        undefined,
+        timeoutMs
+      );
+    } finally {
+      const next = waiting.shift();
+      if (next === undefined) free += 1;
+      else next();
+    }
+  };
 }
 
 function hasNumericLeaf(node: ScalarNode): boolean {
@@ -1968,6 +2171,10 @@ function findNonDifferentiableExponentIndices(
   exponentIndices: readonly number[],
   weights: Float64Array | undefined
 ): number[] {
+  if (derivativeBarriers(liftedNode, allParamNames).gradientless !== undefined) {
+    // The refit of this tree is derivative-free, so a missing partial is no obstacle.
+    return [];
+  }
   const compiled = compileScalarGradient(liftedNode, {
     variables: problem.variables,
     parameters: allParamNames,
@@ -2021,54 +2228,70 @@ function buildCombinedBounds(
   return out;
 }
 
+/** Everything one evaluation needs besides the trees and the random stream. */
+interface EvaluationEnv {
+  readonly score: ScoreTrees;
+  readonly problem: ScalarSearchProblem;
+  readonly names: readonly string[];
+  readonly optimizeProbability: number;
+  readonly rank: RankLoss;
+  readonly fit: ScalarFitOptions;
+  readonly computeComplexity: ComputeComplexity;
+  readonly dimensions: NormalizedDimensionFilter | undefined;
+  readonly admit: ((node: ScalarNode) => boolean) | undefined;
+  /** How an evolved node becomes the tree that is scored. */
+  readonly genotype: ScalarGenotype;
+  /** Runs one fit on a worker; absent when refits stay on the caller thread. */
+  readonly fitOnWorker?: FitOnWorker;
+}
+
+type FitOnWorker = (task: ScalarRefitTask) => Promise<FitScalarResult | undefined>;
+
+/** A tree with its parameters and loss before or after a refit. */
+interface TreeFit {
+  readonly node: ScalarNode;
+  readonly parameters: Float64Array;
+  /** Includes `dimPenalty`. */
+  readonly loss: number;
+  readonly dimPenalty: number;
+}
+
+/** What the search reads from a fit. */
+type FitOutcome = Pick<FitScalarResult, 'parameters' | 'loss' | 'evaluations'>;
+
+/** Yields a fit that can run anywhere, gets its result, and returns the better tree. */
+type RefitSteps = Generator<ScalarRefitTask, TreeFit, FitScalarResult | undefined>;
+
 /**
- * Evaluates `nodes` (each with the parameters it inherited), then, with
- * probability `optimizeProbability` and in input order, refits the parameters of
- * a tree on the caller thread. The refit starts from the inherited values. Only the
- * first scoring can run on workers; every random draw is made here, in input order,
- * whichever thread did the scoring.
+ * Refits the constants of one tree, starting from its own values, and returns the
+ * better of the two versions. Draws from a fork of `rng` only.
  */
-async function evaluateNodes(
-  nodes: readonly ScalarNode[],
-  inherited: readonly Float64Array[],
-  score: ScoreTrees,
-  problem: ScalarSearchProblem,
-  names: readonly string[],
-  optimizeProbability: number,
-  rng: SeededRng,
-  rank: RankLoss,
-  fit: ScalarFitOptions,
-  computeComplexity: ComputeComplexity,
-  dimensions?: ScalarDimensionFilter,
-  admit?: (node: ScalarNode) => boolean
-): Promise<EvaluatedIndividual[]> {
-  // The dimension check runs before the score, on the tree that will be scored.
-  // The batch is still scored whole; the numeric result of a rejected tree is
-  // discarded in favor of `Infinity`.
-  const dimensionChecks =
-    dimensions === undefined
-      ? undefined
-      : nodes.map((node) => dimensionAccepts(node, dimensions, names));
-  const firsts = await score(nodes, inherited);
+function* refitSteps(start: TreeFit, rng: SeededRng, env: EvaluationEnv): RefitSteps {
+  const { problem, names, rank, fit, dimensions, admit, genotype } = env;
   const fitAllConstants = fit.constants === 'all';
   const softPenalty = dimensions?.penalty;
+  let { node, parameters, loss, dimPenalty } = start;
 
-  const runFitSafe = (
-    targetNode: ScalarNode,
+  const runFitSafe = function* (
+    fittedGenotype: ScalarNode,
     paramList: readonly string[],
     startVec: Float64Array,
     fitRng: SeededRng,
     bounds: readonly (readonly [number, number])[] | undefined,
     maxEvaluations: number | undefined
-  ) => {
+  ): Generator<ScalarRefitTask, FitOutcome | undefined, FitScalarResult | undefined> {
+    const targetNode = genotype.expand(fittedGenotype);
+    const barriers = derivativeBarriers(targetNode, paramList);
     if (rank.lossFunction !== null || rank.lossFunctionExpression !== null) {
-      const objAlgo = fit.algorithm === 'nelder-mead' ? 'nelder-mead' : 'bfgs';
+      // BFGS differentiates this objective numerically: it needs no operator
+      // gradient, but it cannot move a parameter under a step.
+      const objAlgo = fit.algorithm ?? (barriers.step === undefined ? 'bfgs' : 'nelder-mead');
       return fitScalarObjective(
         (params) => scoreOnProblem(targetNode, problem, paramList, params, rank).loss,
         {
           initial: startVec,
           bounds,
-          algorithm: objAlgo,
+          algorithm: objAlgo === 'nelder-mead' ? 'nelder-mead' : 'bfgs',
           restarts: fit.restarts ?? 2,
           maxIterations: fit.maxIterations ?? 8,
           maxEvaluations,
@@ -2076,227 +2299,287 @@ async function evaluateNodes(
         }
       );
     }
-    try {
-      return fitScalarParameters(targetNode, problem.columns, problem.observed, problem.variables, {
+    return yield {
+      node: targetNode,
+      columns: problem.columns,
+      observed: problem.observed,
+      variables: problem.variables,
+      options: {
         parameters: paramList,
         initial: startVec,
         restarts: fit.restarts ?? 2,
         maxIterations: fit.maxIterations ?? 8,
         maxEvaluations,
-        rng: fitRng,
         loss: rank.rawLoss,
         huberDelta: rank.huberDelta,
         lossReduction: rank.reduction,
         weights: rank.weights,
         bounds,
-        algorithm: fit.algorithm,
-      });
-    } catch (err) {
-      if (!(
-        err instanceof RangeError &&
-        (err.message.includes('no valid rows to fit') ||
-          err.message.includes('custom loss returned a non-finite value'))
-      )) {
-        throw err;
-      }
-      return undefined;
-    }
+        autodiff: fit.autodiff,
+        // One tree with an operator that has no gradient must not end the run.
+        algorithm: barriers.gradientless === undefined ? fit.algorithm : 'nelder-mead',
+      },
+      rng: fitRng.getState(),
+    };
   };
 
-  const out: EvaluatedIndividual[] = [];
-  for (let i = 0; i < nodes.length; i += 1) {
-    let node = nodes[i]!;
-    let parameters = inherited[i]!;
-    const first = firsts[i]!;
-    let loss = first.loss;
-    // Hard dimension filter (no penalty): reject with `Infinity` and draw no RNG.
-    // Soft penalty mode (`dimensions.penalty` set): keep the tree with `loss + penalty`.
-    const dimViolated = dimensionChecks !== undefined && !dimensionChecks[i]!;
-    const rejected = dimViolated && softPenalty === undefined;
-    let dimPenalty = dimViolated && softPenalty !== undefined ? softPenalty : 0;
-    if (rejected) {
-      loss = Number.POSITIVE_INFINITY;
-    } else if (dimPenalty > 0 && Number.isFinite(loss)) {
-      loss += dimPenalty;
+  const rawStart =
+    fit.initial !== undefined ? Float64Array.from(fit.initial) : new Float64Array(parameters);
+  const fitStart =
+    fit.bounds !== undefined ? clampParametersToBounds(rawStart, fit.bounds) : rawStart;
+
+  if (!fitAllConstants || !hasNumericLeaf(node)) {
+    const fitResult = yield* runFitSafe(
+      node,
+      names,
+      fitStart,
+      rng.fork('fit'),
+      fit.bounds,
+      fit.maxEvaluations
+    );
+    if (fitResult !== undefined) {
+      const fitted = scoreOnProblem(
+        genotype.expand(node),
+        problem,
+        names,
+        fitResult.parameters,
+        rank
+      );
+      const fittedLoss =
+        dimPenalty > 0 && Number.isFinite(fitted.loss) ? fitted.loss + dimPenalty : fitted.loss;
+      if (fittedLoss < loss) {
+        loss = fittedLoss;
+        parameters = fitResult.parameters;
+      }
     }
-    if (!rejected) {
-      const hasFittable = fitAllConstants
-        ? names.length > 0 || hasNumericLeaf(node)
-        : names.length > 0;
-      const tryRefit =
-        hasFittable &&
-        rng.next() < optimizeProbability &&
-        (first.validRows > 0 || rank.invalidRows === 'penalize');
-      if (tryRefit) {
-        const rawStart =
-          fit.initial !== undefined ? Float64Array.from(fit.initial) : new Float64Array(parameters);
-        const fitStart =
-          fit.bounds !== undefined ? clampParametersToBounds(rawStart, fit.bounds) : rawStart;
-
-        if (!fitAllConstants || !hasNumericLeaf(node)) {
-          const fitResult = runFitSafe(
-            node,
+  } else {
+    const reserved = new Set<string>([...problem.variables, ...names, ...scalarSymbols(node)]);
+    const { liftedNode, liftedNames, liftedInitial, exponentIndices } = liftNumericLeaves(
+      node,
+      reserved
+    );
+    if (liftedNames.length === 0) {
+      if (names.length > 0) {
+        const fitResult = yield* runFitSafe(
+          node,
+          names,
+          fitStart,
+          rng.fork('fit'),
+          fit.bounds,
+          fit.maxEvaluations
+        );
+        if (fitResult !== undefined) {
+          const fitted = scoreOnProblem(
+            genotype.expand(node),
+            problem,
             names,
-            fitStart,
-            rng.fork('fit'),
-            fit.bounds,
-            fit.maxEvaluations
+            fitResult.parameters,
+            rank
           );
-          if (fitResult !== undefined) {
-            const fitted = scoreOnProblem(node, problem, names, fitResult.parameters, rank);
-            const fittedLoss =
-              dimPenalty > 0 && Number.isFinite(fitted.loss)
-                ? fitted.loss + dimPenalty
-                : fitted.loss;
-            if (fittedLoss < loss) {
-              loss = fittedLoss;
-              parameters = fitResult.parameters;
-            }
-          }
-        } else {
-          const reserved = new Set<string>([
-            ...problem.variables,
-            ...names,
-            ...scalarSymbols(node),
-          ]);
-          const { liftedNode, liftedNames, liftedInitial, exponentIndices } = liftNumericLeaves(
-            node,
-            reserved
-          );
-          if (liftedNames.length === 0) {
-            if (names.length > 0) {
-              const fitResult = runFitSafe(
-                node,
-                names,
-                fitStart,
-                rng.fork('fit'),
-                fit.bounds,
-                fit.maxEvaluations
-              );
-              if (fitResult !== undefined) {
-                const fitted = scoreOnProblem(node, problem, names, fitResult.parameters, rank);
-                const fittedLoss =
-                  dimPenalty > 0 && Number.isFinite(fitted.loss)
-                    ? fitted.loss + dimPenalty
-                    : fitted.loss;
-                if (fittedLoss < loss) {
-                  loss = fittedLoss;
-                  parameters = fitResult.parameters;
-                }
-              }
-            }
-          } else {
-            const allParamNames = names.length === 0 ? liftedNames : [...names, ...liftedNames];
-            const allStart = new Float64Array(allParamNames.length);
-            allStart.set(fitStart, 0);
-            for (let k = 0; k < liftedInitial.length; k += 1) {
-              allStart[names.length + k] = liftedInitial[k]!;
-            }
-            const badExpIndices =
-              exponentIndices.length > 0
-                ? findNonDifferentiableExponentIndices(
-                    liftedNode,
-                    problem,
-                    allParamNames,
-                    allStart,
-                    names.length,
-                    exponentIndices,
-                    rank.weights
-                  )
-                : [];
-            const fitRng = rng.fork('fit');
-            const evalLiftedResult = (res: ReturnType<typeof runFitSafe>) => {
-              if (res === undefined) {
-                return null;
-              }
-              const valuesByName = new Map<string, number>();
-              for (let k = 0; k < liftedNames.length; k += 1) {
-                const v = res.parameters[names.length + k]!;
-                if (!Number.isFinite(v)) {
-                  return null;
-                }
-                valuesByName.set(liftedNames[k]!, v);
-              }
-              const candidateNode = substituteLiftedLeaves(liftedNode, valuesByName);
-              if (admit !== undefined && !admit(candidateNode)) {
-                return null;
-              }
-              const candDimOk =
-                dimensions === undefined || dimensionAccepts(candidateNode, dimensions, names);
-              if (!candDimOk && softPenalty === undefined) {
-                return 'dimension-rejected' as const;
-              }
-              const candDimPenalty = !candDimOk && softPenalty !== undefined ? softPenalty : 0;
-              const candidateNamed = res.parameters.slice(0, names.length);
-              const fitted = scoreOnProblem(candidateNode, problem, names, candidateNamed, rank);
-              const candLoss =
-                candDimPenalty > 0 && Number.isFinite(fitted.loss)
-                  ? fitted.loss + candDimPenalty
-                  : fitted.loss;
-              return { candidateNode, candidateNamed, loss: candLoss, dimPenalty: candDimPenalty };
-            };
-
-            const initialBounds = buildCombinedBounds(
-              fit.bounds,
-              names.length,
-              allStart,
-              badExpIndices
-            );
-            const firstFit = runFitSafe(
-              liftedNode,
-              allParamNames,
-              allStart,
-              fitRng,
-              initialBounds,
-              fit.maxEvaluations
-            );
-            let outcome = evalLiftedResult(firstFit);
-            if (
-              outcome === 'dimension-rejected' &&
-              firstFit !== undefined &&
-              exponentIndices.length > badExpIndices.length
-            ) {
-              const remainingEvals =
-                fit.maxEvaluations === undefined
-                  ? undefined
-                  : fit.maxEvaluations - firstFit.evaluations;
-              if (remainingEvals === undefined || remainingEvals >= 1) {
-                const allExpIndices = exponentIndices.map((idx) => names.length + idx);
-                const retryBounds = buildCombinedBounds(
-                  fit.bounds,
-                  names.length,
-                  allStart,
-                  allExpIndices
-                );
-                const retryFit = runFitSafe(
-                  liftedNode,
-                  allParamNames,
-                  allStart,
-                  fitRng.fork('dim-retry'),
-                  retryBounds,
-                  remainingEvals
-                );
-                outcome = evalLiftedResult(retryFit);
-              }
-            }
-            if (outcome !== null && outcome !== 'dimension-rejected' && outcome.loss < loss) {
-              loss = outcome.loss;
-              node = outcome.candidateNode;
-              parameters = outcome.candidateNamed;
-              dimPenalty = outcome.dimPenalty;
-            }
+          const fittedLoss =
+            dimPenalty > 0 && Number.isFinite(fitted.loss) ? fitted.loss + dimPenalty : fitted.loss;
+          if (fittedLoss < loss) {
+            loss = fittedLoss;
+            parameters = fitResult.parameters;
           }
         }
       }
-      if (fit.bounds !== undefined) {
-        parameters = clampParametersToBounds(parameters, fit.bounds);
-        const clamped = scoreOnProblem(node, problem, names, parameters, rank).loss;
-        loss = dimPenalty > 0 && Number.isFinite(clamped) ? clamped + dimPenalty : clamped;
+    } else {
+      const allParamNames = names.length === 0 ? liftedNames : [...names, ...liftedNames];
+      const allStart = new Float64Array(allParamNames.length);
+      allStart.set(fitStart, 0);
+      for (let k = 0; k < liftedInitial.length; k += 1) {
+        allStart[names.length + k] = liftedInitial[k]!;
+      }
+      const badExpIndices =
+        exponentIndices.length > 0
+          ? findNonDifferentiableExponentIndices(
+              genotype.expand(liftedNode),
+              problem,
+              allParamNames,
+              allStart,
+              names.length,
+              exponentIndices,
+              rank.weights
+            )
+          : [];
+      const fitRng = rng.fork('fit');
+      const evalLiftedResult = (res: FitOutcome | undefined) => {
+        if (res === undefined) {
+          return null;
+        }
+        const valuesByName = new Map<string, number>();
+        for (let k = 0; k < liftedNames.length; k += 1) {
+          const v = res.parameters[names.length + k]!;
+          if (!Number.isFinite(v)) {
+            return null;
+          }
+          valuesByName.set(liftedNames[k]!, v);
+        }
+        const candidateNode = substituteLiftedLeaves(liftedNode, valuesByName);
+        const candidateTree = genotype.expand(candidateNode);
+        if (admit !== undefined && !admit(candidateTree)) {
+          return null;
+        }
+        const candDimOk =
+          dimensions === undefined || dimensionAccepts(candidateTree, dimensions, names);
+        if (!candDimOk && softPenalty === undefined) {
+          return 'dimension-rejected' as const;
+        }
+        const candDimPenalty = !candDimOk && softPenalty !== undefined ? softPenalty : 0;
+        const candidateNamed = res.parameters.slice(0, names.length);
+        const fitted = scoreOnProblem(candidateTree, problem, names, candidateNamed, rank);
+        const candLoss =
+          candDimPenalty > 0 && Number.isFinite(fitted.loss)
+            ? fitted.loss + candDimPenalty
+            : fitted.loss;
+        return { candidateNode, candidateNamed, loss: candLoss, dimPenalty: candDimPenalty };
+      };
+
+      const initialBounds = buildCombinedBounds(fit.bounds, names.length, allStart, badExpIndices);
+      const firstFit = yield* runFitSafe(
+        liftedNode,
+        allParamNames,
+        allStart,
+        fitRng,
+        initialBounds,
+        fit.maxEvaluations
+      );
+      let outcome = evalLiftedResult(firstFit);
+      if (
+        outcome === 'dimension-rejected' &&
+        firstFit !== undefined &&
+        exponentIndices.length > badExpIndices.length
+      ) {
+        const remainingEvals =
+          fit.maxEvaluations === undefined ? undefined : fit.maxEvaluations - firstFit.evaluations;
+        if (remainingEvals === undefined || remainingEvals >= 1) {
+          const allExpIndices = exponentIndices.map((idx) => names.length + idx);
+          const retryBounds = buildCombinedBounds(
+            fit.bounds,
+            names.length,
+            allStart,
+            allExpIndices
+          );
+          const retryFit = yield* runFitSafe(
+            liftedNode,
+            allParamNames,
+            allStart,
+            fitRng.fork('dim-retry'),
+            retryBounds,
+            remainingEvals
+          );
+          outcome = evalLiftedResult(retryFit);
+        }
+      }
+      if (outcome !== null && outcome !== 'dimension-rejected' && outcome.loss < loss) {
+        loss = outcome.loss;
+        node = outcome.candidateNode;
+        parameters = outcome.candidateNamed;
+        dimPenalty = outcome.dimPenalty;
       }
     }
-    out.push(individual(node, loss, parameters, computeComplexity));
   }
-  return out;
+  return { node, parameters, loss, dimPenalty };
+}
+
+/** {@link refitSteps} on the caller thread. */
+function refitTree(start: TreeFit, rng: SeededRng, env: EvaluationEnv): TreeFit {
+  const steps = refitSteps(start, rng, env);
+  let step = steps.next();
+  while (step.done !== true) step = steps.next(runRefitTask(step.value));
+  return step.value;
+}
+
+/** {@link refitSteps} with every fit on a worker. */
+async function refitTreeOnWorkers(
+  start: TreeFit,
+  rng: SeededRng,
+  env: EvaluationEnv,
+  fitOnWorker: FitOnWorker
+): Promise<TreeFit> {
+  const steps = refitSteps(start, rng, env);
+  let step = steps.next();
+  while (step.done !== true) step = steps.next(await fitOnWorker(step.value));
+  return step.value;
+}
+
+/** Refits an evolved tree on its own; `null` when the search fits nothing in it. */
+function refitProposal(
+  node: ScalarNode,
+  parameters: Float64Array,
+  rng: SeededRng,
+  env: EvaluationEnv
+): Proposal | null {
+  const { names, fit, dimensions, genotype } = env;
+  if (names.length === 0 && !(fit.constants === 'all' && hasNumericLeaf(node))) return null;
+  const tree = genotype.expand(node);
+  const dimensionOk = dimensions === undefined || dimensionAccepts(tree, dimensions, names);
+  if (!dimensionOk && dimensions.penalty === undefined) return null;
+  const dimPenalty = dimensionOk ? 0 : dimensions.penalty!;
+  const loss = scoreOnProblem(tree, env.problem, names, parameters, env.rank).loss + dimPenalty;
+  return refitTree({ node, parameters, loss, dimPenalty }, rng, env);
+}
+
+/**
+ * Evaluates `nodes` (each with the parameters it inherited), then, with
+ * probability `optimizeProbability`, refits the parameters of a tree. The refit starts
+ * from the inherited values. The first scoring can run on workers, and with
+ * `fitOnWorker` the refits do. Every draw from `rng` is made here, in input order, and a
+ * refit has its own fork, so the result does not depend on where the work is done.
+ */
+async function evaluateNodes(
+  nodes: readonly ScalarNode[],
+  inherited: readonly Float64Array[],
+  rng: SeededRng,
+  env: EvaluationEnv,
+  optimizeProbability = env.optimizeProbability
+): Promise<EvaluatedIndividual[]> {
+  const { score, problem, names, rank, fit, computeComplexity, dimensions, genotype } = env;
+  const trees = nodes.map((node) => genotype.expand(node));
+  // The dimension check runs before the score, on the tree that will be scored.
+  // The batch is still scored whole; the numeric result of a rejected tree is
+  // discarded in favor of `Infinity`.
+  const dimensionChecks =
+    dimensions === undefined
+      ? undefined
+      : trees.map((tree) => dimensionAccepts(tree, dimensions, names));
+  const firsts = await score(trees, inherited);
+  const fitAllConstants = fit.constants === 'all';
+  const softPenalty = dimensions?.penalty;
+
+  const fits = nodes.map((node, i): TreeFit | Promise<TreeFit> => {
+    const first = firsts[i]!;
+    let { loss } = first;
+    // Hard dimension filter (no penalty): reject with `Infinity` and draw no RNG.
+    // Soft penalty mode (`dimensions.penalty` set): keep the tree with `loss + penalty`.
+    const dimViolated = dimensionChecks !== undefined && !dimensionChecks[i]!;
+    const dimPenalty = dimViolated ? (softPenalty ?? Number.POSITIVE_INFINITY) : 0;
+    if (dimPenalty > 0 && Number.isFinite(loss)) loss += dimPenalty;
+    const start: TreeFit = { node, parameters: inherited[i]!, loss, dimPenalty };
+    if (dimPenalty === Number.POSITIVE_INFINITY) {
+      return { ...start, loss: Number.POSITIVE_INFINITY };
+    }
+    const hasFittable = names.length > 0 || (fitAllConstants && hasNumericLeaf(node));
+    const tryRefit =
+      hasFittable &&
+      rng.next() < optimizeProbability &&
+      (first.validRows > 0 || rank.invalidRows === 'penalize');
+    if (!tryRefit) return start;
+    return env.fitOnWorker === undefined
+      ? refitTree(start, rng, env)
+      : refitTreeOnWorkers(start, rng, env, env.fitOnWorker);
+  });
+  const results = env.fitOnWorker === undefined ? (fits as TreeFit[]) : await Promise.all(fits);
+  return results.map(({ node, parameters, loss, dimPenalty }) => {
+    if (fit.bounds === undefined || dimPenalty === Number.POSITIVE_INFINITY) {
+      return individual(node, loss, parameters, computeComplexity);
+    }
+    const inside = clampParametersToBounds(parameters, fit.bounds);
+    const clamped = scoreOnProblem(genotype.expand(node), problem, names, inside, rank).loss;
+    const total = dimPenalty > 0 && Number.isFinite(clamped) ? clamped + dimPenalty : clamped;
+    return individual(node, total, inside, computeComplexity);
+  });
 }
 
 /**
@@ -2490,8 +2773,15 @@ function truncateDistinct(
  */
 export interface Island {
   readonly rng: SeededRng;
-  /** Best first after the first generation; the initial deal is in enumeration order. */
+  /**
+   * Best first after the first generation; the initial deal is in enumeration order.
+   * Oldest first with `evolution: 'regularized'`.
+   */
   population: EvaluatedIndividual[];
+  /** Hooks of the plugins on this island. */
+  hooks?: readonly PluginHooks[];
+  /** Plugin state from a checkpoint, until the hooks exist. */
+  savedPlugins?: Readonly<Record<string, unknown>>;
 }
 
 /**
@@ -2505,12 +2795,13 @@ export function migrateIslands(
   islands: Island[],
   fractionReplaced: number,
   rng: SeededRng,
-  constantParsimony = 0
+  constantParsimony = 0,
+  topn = MIGRANT_POOL
 ): void {
   if (islands.length < 2 || fractionReplaced <= 0) {
     return;
   }
-  const donors = islands.map((island) => island.population.slice(0, MIGRANT_POOL));
+  const donors = islands.map((island) => island.population.slice(0, topn));
   for (let i = 0; i < islands.length; i += 1) {
     const island = islands[i]!;
     const expected = fractionReplaced * island.population.length;
@@ -2548,13 +2839,16 @@ export function migrateIslands(
  * the node — the search does not copy it.
  */
 function grammarAdmits(
-  grammar: ScalarGrammar,
-  node: ScalarNode,
-  effectiveMaxSize?: number
+  { grammar, effectiveMaxSize, genotype }: AcceptContext,
+  node: ScalarNode
 ): boolean {
+  const sized =
+    effectiveMaxSize !== undefined && effectiveMaxSize < grammar.maxSize
+      ? { ...grammar, maxSize: effectiveMaxSize }
+      : grammar;
   return (
-    scalarGrammarAccepts(grammar, node, effectiveMaxSize) &&
-    (grammar.admit === undefined || grammar.admit(node))
+    genotype.accepts(node, sized) &&
+    (grammar.admit === undefined || grammar.admit(genotype.expand(node)))
   );
 }
 
@@ -2647,6 +2941,7 @@ interface AcceptContext {
   readonly parameters: Float64Array;
   readonly rowWeights: Float64Array | undefined;
   readonly onFallback?: () => void;
+  readonly genotype: ScalarGenotype;
 }
 
 /**
@@ -2657,18 +2952,17 @@ interface AcceptContext {
  * Otherwise the unsimplified tree is checked and kept if it passes.
  */
 function acceptCandidate(candidate: ScalarNode, ctx: AcceptContext): ScalarNode | null {
-  const { grammar, effectiveMaxSize, mode, problem, names, parameters, rowWeights, onFallback } =
-    ctx;
+  const { mode, problem, names, parameters, rowWeights, onFallback, genotype } = ctx;
   if (mode === undefined || mode === 'off') {
-    return grammarAdmits(grammar, candidate, effectiveMaxSize) ? candidate : null;
+    return grammarAdmits(ctx, candidate) ? candidate : null;
   }
-  const simplified = simplifyCandidate(candidate, mode, onFallback);
+  const simplified = genotype.map(candidate, (tree) => simplifyCandidate(tree, mode, onFallback));
   const sameKey = scalarCanonicalKey(simplified) === scalarCanonicalKey(candidate);
   if (sameKey) {
-    if (grammarAdmits(grammar, simplified, effectiveMaxSize)) {
+    if (grammarAdmits(ctx, simplified)) {
       return simplified;
     }
-    if (grammarAdmits(grammar, candidate, effectiveMaxSize)) {
+    if (grammarAdmits(ctx, candidate)) {
       if (simplified !== candidate) {
         onFallback?.();
       }
@@ -2677,12 +2971,19 @@ function acceptCandidate(candidate: ScalarNode, ctx: AcceptContext): ScalarNode 
     return null;
   }
   if (
-    grammarAdmits(grammar, simplified, effectiveMaxSize) &&
-    simplifyPreservesRows(candidate, simplified, problem, names, parameters, rowWeights)
+    grammarAdmits(ctx, simplified) &&
+    simplifyPreservesRows(
+      genotype.expand(candidate),
+      genotype.expand(simplified),
+      problem,
+      names,
+      parameters,
+      rowWeights
+    )
   ) {
     return simplified;
   }
-  if (grammarAdmits(grammar, candidate, effectiveMaxSize)) {
+  if (grammarAdmits(ctx, candidate)) {
     onFallback?.();
     return candidate;
   }
@@ -2713,9 +3014,18 @@ function initialTrees(
     }
   }
   if (out.length < limit) {
-    for (const tree of enumerateScalars(grammar, { maxCandidates: limit + seen.size })) {
+    const { genotype } = seedAccept;
+    for (const tree of genotype.enumerate(grammar, limit + seen.size)) {
       if (out.length >= limit) {
         break;
+      }
+      // A plain enumeration has applied `admit` already; a composed form has not.
+      if (
+        genotype !== PLAIN_GENOTYPE &&
+        grammar.admit !== undefined &&
+        !grammar.admit(genotype.expand(tree))
+      ) {
+        continue;
       }
       const key = scalarCanonicalKey(tree);
       if (!seen.has(key)) {
@@ -2725,6 +3035,14 @@ function initialTrees(
     }
   }
   return out;
+}
+
+/** The Pareto front with the aligned parameter vectors and expression views. */
+interface FrontReport {
+  readonly front: ScoredCandidate<ScalarNode>[];
+  readonly fittedParameters: Float64Array[];
+  /** Set when the search has an `expressionSpec`. */
+  readonly expressions?: ScalarExpressionView[];
 }
 
 /**
@@ -2741,9 +3059,21 @@ class HallOfFame {
   private readonly parsimony: number;
   private readonly lossScale: 'log' | 'linear';
 
-  constructor(parsimony = 0, lossScale: 'log' | 'linear' = 'log') {
+  private readonly genotype: ScalarGenotype;
+
+  constructor(
+    parsimony = 0,
+    lossScale: 'log' | 'linear' = 'log',
+    genotype: ScalarGenotype = PLAIN_GENOTYPE
+  ) {
     this.parsimony = parsimony;
     this.lossScale = lossScale;
+    this.genotype = genotype;
+  }
+
+  /** The best tree per complexity, small ones first. */
+  members(): EvaluatedIndividual[] {
+    return [...this.byComplexity.values()].sort((a, b) => a.complexity - b.complexity);
   }
 
   /** Whether `candidate` should replace `prev` as the survivor for their shared key. */
@@ -2790,19 +3120,21 @@ class HallOfFame {
     }
   }
 
-  front(): { front: ScoredCandidate<ScalarNode>[]; fittedParameters: Float64Array[] } {
-    const rows = [...this.byComplexity.values()].map((ind) => ({
-      loss: ind.loss,
-      complexity: ind.complexity,
-      item: ind.node,
-    }));
-    const front = scoreFront(paretoFront(rows), { lossScale: this.lossScale });
+  front(): FrontReport {
     const byNode = new Map<ScalarNode, EvaluatedIndividual>();
-    for (const ind of this.byComplexity.values()) {
-      byNode.set(ind.node, ind);
+    const rows = [...this.byComplexity.values()].map((ind) => {
+      const item = this.genotype.expand(ind.node);
+      byNode.set(item, ind);
+      return { loss: ind.loss, complexity: ind.complexity, item };
+    });
+    const front = scoreFront(paretoFront(rows), { lossScale: this.lossScale });
+    const individuals = front.map((row) => byNode.get(row.item)!);
+    const fittedParameters = individuals.map((ind) => new Float64Array(ind.parameters));
+    if (this.genotype === PLAIN_GENOTYPE) {
+      return { front, fittedParameters };
     }
-    const fittedParameters = front.map((row) => new Float64Array(byNode.get(row.item)!.parameters));
-    return { front, fittedParameters };
+    const expressions = individuals.map((ind) => this.genotype.view(ind.node, ind.parameters));
+    return { front, fittedParameters, expressions };
   }
 
   serialize(): SerializedHallOfFame {
@@ -2818,7 +3150,8 @@ class HallOfFame {
     raw: unknown,
     parsimony: number,
     paramCount: number,
-    lossScale: 'log' | 'linear' = 'log'
+    lossScale: 'log' | 'linear' = 'log',
+    genotype: ScalarGenotype = PLAIN_GENOTYPE
   ): HallOfFame {
     if (!isDataPlainObject(raw)) {
       throw new TypeError('searchScalars: checkpoint hallOfFame must be a plain object');
@@ -2830,9 +3163,9 @@ class HallOfFame {
     if (!Array.isArray(byComplexityKeys)) {
       throw new TypeError('searchScalars: checkpoint hallOfFame.byComplexityKeys must be an array');
     }
-    const hall = new HallOfFame(parsimony, lossScale);
+    const hall = new HallOfFame(parsimony, lossScale, genotype);
     for (let i = 0; i < byKey.length; i += 1) {
-      const ind = deserializeIndividual(byKey[i], paramCount, `hallOfFame.byKey[${i}]`);
+      const ind = deserializeIndividual(byKey[i], paramCount, `hallOfFame.byKey[${i}]`, genotype);
       hall.byKey.set(ind.key, ind);
     }
     for (let i = 0; i < byComplexityKeys.length; i += 1) {
@@ -2900,13 +3233,20 @@ function serializeIndividual(ind: EvaluatedIndividual): SerializedIndividual {
 function deserializeIndividual(
   raw: unknown,
   paramCount: number,
-  label: string
+  label: string,
+  genotype: ScalarGenotype
 ): EvaluatedIndividual {
   if (!isDataPlainObject(raw)) {
     throw new TypeError(`searchScalars: checkpoint ${label} must be a plain object`);
   }
   // Always validate every loaded tree through createScalarBuilder().from() — zero eval.
   const node = checkpointScalarBuilder.from(raw.node);
+  if (genotype === PLAIN_GENOTYPE && scalarTupleParts(node) !== undefined) {
+    throw new RangeError(
+      `searchScalars: checkpoint ${label} is from a search with another expressionSpec`
+    );
+  }
+  genotype.expand(node);
   const { key, loss, complexity, parameters } = raw;
   if (typeof key !== 'string') {
     throw new TypeError(`searchScalars: checkpoint ${label}.key must be a string`);
@@ -2964,7 +3304,8 @@ function restoreSearchCheckpoint(
   raw: unknown,
   expectedParameterNames: readonly string[],
   constantParsimony: number,
-  lossScale: 'log' | 'linear' = 'log'
+  lossScale: 'log' | 'linear' = 'log',
+  genotype: ScalarGenotype = PLAIN_GENOTYPE
 ): RestoredCheckpointState {
   if (!isDataPlainObject(raw)) {
     throw new TypeError('searchScalars: resumeFrom must be a plain checkpoint object');
@@ -3044,17 +3385,27 @@ function restoreSearchCheckpoint(
         deserializeIndividual(
           entry.population[j],
           expectedParameterNames.length,
-          `islands[${i}].population[${j}]`
+          `islands[${i}].population[${j}]`,
+          genotype
         )
       );
     }
-    islands.push({ rng, population });
+    const { plugins } = entry;
+    if (plugins !== undefined && !isDataPlainObject(plugins)) {
+      throw new TypeError(`searchScalars: resumeFrom.islands[${i}].plugins must be a plain object`);
+    }
+    islands.push({
+      rng,
+      population,
+      ...(plugins === undefined ? {} : { savedPlugins: structuredClone(plugins) }),
+    });
   }
   const hallOfFame = HallOfFame.fromSerialized(
     rawHall,
     constantParsimony,
     expectedParameterNames.length,
-    lossScale
+    lossScale,
+    genotype
   );
   const frequency =
     rawFrequency === undefined ? undefined : ComplexityFrequency.fromSerialized(rawFrequency);
@@ -3090,7 +3441,8 @@ export function validateSearchCheckpoint(raw: unknown): SearchCheckpoint {
       'SymbolicRegressor.fromJSON: checkpoint.parameterNames must be a string array'
     );
   }
-  const restored = restoreSearchCheckpoint(raw, rawNames, 0);
+  // The form of the trees is checked when a search resumes.
+  const restored = restoreSearchCheckpoint(raw, rawNames, 0, 'log', { ...PLAIN_GENOTYPE });
   return {
     schemaVersion: 1,
     seed: restored.seed,
@@ -3105,6 +3457,7 @@ export function validateSearchCheckpoint(raw: unknown): SearchCheckpoint {
     islands: restored.islands.map((island) => ({
       rng: island.rng.serialize(),
       population: island.population.map(serializeIndividual),
+      ...(island.savedPlugins === undefined ? {} : { plugins: island.savedPlugins }),
     })),
     hallOfFame: restored.hallOfFame.serialize(),
     ...(restored.frequency === undefined ? {} : { frequency: restored.frequency.serialize() }),
@@ -3214,7 +3567,35 @@ export async function* searchScalars(
     options.warmupMaxSize === undefined
       ? undefined
       : normalizeWarmupMaxSize(options.warmupMaxSize, options.grammar.maxSize);
-  const names = paramNames(problem, options.grammar);
+  const spec = options.expressionSpec;
+  if (spec !== undefined && !(spec instanceof AbstractExpressionSpec)) {
+    throw new TypeError('searchScalars: expressionSpec must be an AbstractExpressionSpec');
+  }
+  const names = paramNames(problem, options.grammar).concat(spec?.parameterNames ?? []);
+  if (new Set([...problem.variables, ...names]).size < problem.variables.length + names.length) {
+    throw new RangeError(
+      'searchScalars: a parameter of expressionSpec has the name of a variable or a parameter'
+    );
+  }
+  const genotype =
+    spec === undefined
+      ? PLAIN_GENOTYPE
+      : spec.createGenotype({
+          grammar: options.grammar,
+          columns: problem.columns,
+          parameterNames: names,
+        });
+  const precision = options.precision ?? 64;
+  assertScalarPrecision(precision, 'searchScalars:');
+  if (precision !== 64) {
+    const rounded = (column: Float64Array): Float64Array =>
+      column.map((value) => roundToPrecision(value, precision));
+    problem = {
+      ...problem,
+      columns: problem.columns.map(rounded),
+      observed: rounded(problem.observed),
+    };
+  }
   if (options.fit !== undefined && !isPlainObject(options.fit)) {
     throw new RangeError(`searchScalars: fit must be a plain object, got ${String(options.fit)}`);
   }
@@ -3223,7 +3604,8 @@ export async function* searchScalars(
     options.complexityWeights === undefined
       ? {}
       : normalizeComplexityWeights(options.complexityWeights, options.grammar.maxSize);
-  const computeComplexity = makeComplexityComputer(complexityWeights, options.complexityOf);
+  const treeComplexity = makeComplexityComputer(complexityWeights, options.complexityOf);
+  const computeComplexity: ComputeComplexity = (node) => genotype.complexity(node, treeComplexity);
   const huberDelta = options.huberDelta ?? HUBER_DELTA;
   const lossReduction: ScalarLossReduction = options.lossReduction ?? 'sum';
   const lossScale: 'log' | 'linear' = options.lossScale ?? 'log';
@@ -3246,7 +3628,8 @@ export async function* searchScalars(
     reduction: lossReduction,
     weights: options.rowWeights,
     invalidRows: options.invalidRows ?? 'reject',
-    computeComplexity,
+    computeComplexity: treeComplexity,
+    compile: { precision, shareSubexpressions: genotype !== PLAIN_GENOTYPE },
   };
   const lossInfo =
     resolved !== null
@@ -3270,35 +3653,81 @@ export async function* searchScalars(
     options.dimensions === undefined ? undefined : normalizeDimensionFilter(options.dimensions);
   const maxEvaluations = options.maxEvaluations ?? Number.POSITIVE_INFINITY;
   const maxIterations = options.iterations;
-  const cyclesPerGeneration = options.cyclesPerGeneration ?? DEFAULT_CYCLES_PER_GENERATION;
+  const evolution = resolveEvolution(options, genotype, genotype === PLAIN_GENOTYPE);
+  const { regularized, schedule, mutationAttempts, skipMutationFailures } = evolution;
+  const hasOwnMutations =
+    options.mutationWeights !== undefined ||
+    options.mutations !== undefined ||
+    options.defaultMutations !== undefined ||
+    genotype.mutations !== undefined;
+  // Without own mutations, the mix of built-in ones is one mutation that draws its operator.
+  const mutationMix = hasOwnMutations
+    ? schedule
+    : [new OperatorMutation('built-in', weightedMutation())];
+  const mixWeights = mutationMix.map(({ weight }) => weight);
+  const cyclesPerGeneration =
+    options.cyclesPerGeneration ?? (regularized ? tournamentSize : DEFAULT_CYCLES_PER_GENERATION);
   const constantParsimony = options.parsimony ?? DEFAULT_PARSIMONY;
   const restored =
     options.resumeFrom === undefined
       ? undefined
-      : restoreSearchCheckpoint(options.resumeFrom, names, constantParsimony, lossScale);
+      : restoreSearchCheckpoint(options.resumeFrom, names, constantParsimony, lossScale, genotype);
   const budget = Math.floor(
     Math.min(maxEvaluations, options.maxCandidates ?? Number.POSITIVE_INFINITY)
   );
   const candidatesBind =
     options.maxCandidates !== undefined && options.maxCandidates < maxEvaluations;
   let ownedPool: WorkerPool | undefined;
-  const score = scoreTrees(
+  const startPool = (): WorkerPool => {
+    ownedPool ??= createScalarBatchPool(options.parallel);
+    return ownedPool;
+  };
+  const score = scoreTrees(problem, names, options.parallel, startPool, rank);
+  const fitOnWorker = fitsOnWorkers(options.parallel, problem.observed.length, startPool);
+  const env: EvaluationEnv = {
+    score,
+    ...(fitOnWorker === undefined ? {} : { fitOnWorker }),
     problem,
     names,
-    options.parallel,
-    () => {
-      ownedPool ??= createScalarBatchPool();
-      return ownedPool;
-    },
-    rank
-  );
+    optimizeProbability,
+    rank,
+    fit,
+    computeComplexity,
+    dimensions: dimensionsFilter,
+    admit: options.grammar.admit,
+    genotype,
+  };
+  if (options.batching !== undefined && !isPlainObject(options.batching)) {
+    throw new TypeError('searchScalars: batching must be an object');
+  }
+  const rowCount = problem.observed.length;
+  const batchSize =
+    options.batching === undefined ? rowCount : resolveBatchSize(options.batching, rowCount);
+  /** The environment that generation `index` breeds in: its batch, or all rows. */
+  const breedingEnv = (index: number, seed: number): EvaluationEnv => {
+    if (batchSize >= rowCount) return env;
+    const rows = drawBatchRows(batchSize, rank.weights, rowCount, seed, index);
+    const batch: ScalarSearchProblem = {
+      ...problem,
+      columns: problem.columns.map((column) => takeRows(column, rows)),
+      observed: takeRows(problem.observed, rows),
+    };
+    const batchRank: RankLoss =
+      rank.weights === undefined ? rank : { ...rank, weights: takeRows(rank.weights, rows) };
+    return {
+      ...env,
+      problem: batch,
+      rank: batchRank,
+      score: scoreTrees(batch, names, options.parallel, startPool, batchRank),
+      ...(rows.length < SCALAR_PARALLEL_MIN_ROWS ? { fitOnWorker: undefined } : {}),
+    };
+  };
   try {
-    const mutate = weightedMutation();
     const populations = options.populations ?? 1;
     const multiIsland = populations > 1;
-    const annealing = options.annealing ?? multiIsland;
+    const annealing = !regularized && (options.annealing ?? multiIsland);
     const parsimony =
-      (options.adaptiveParsimony ?? multiIsland)
+      !regularized && (options.adaptiveParsimony ?? multiIsland)
         ? {
             frequency: restored?.frequency ?? new ComplexityFrequency(),
             scaling: options.adaptiveParsimonyScaling ?? DEFAULT_PARSIMONY_SCALING,
@@ -3313,7 +3742,8 @@ export async function* searchScalars(
 
     let evaluations = restored?.evaluations ?? 0;
     let simplifyFallbacks = restored?.simplifyFallbacks ?? 0;
-    const hallOfFame = restored?.hallOfFame ?? new HallOfFame(constantParsimony, lossScale);
+    const hallOfFame =
+      restored?.hallOfFame ?? new HallOfFame(constantParsimony, lossScale, genotype);
     const islands: Island[] = restored?.islands ?? [];
     let generation = restored?.generation ?? 0;
     let migratedAfterLastGen = restored === undefined ? true : !restored.pendingMigration;
@@ -3367,6 +3797,14 @@ export async function* searchScalars(
       }
       return null;
     };
+    const pluginState = ({ hooks = [] }: Island): Pick<SerializedIsland, 'plugins'> => {
+      const saved = hooks.flatMap((hook, i) =>
+        hook.serialize === undefined
+          ? []
+          : [[evolution.plugins[i]!.name, structuredClone(hook.serialize())] as const]
+      );
+      return saved.length === 0 ? {} : { plugins: Object.fromEntries(saved) };
+    };
     const buildCheckpoint = (): SearchCheckpoint => ({
       schemaVersion: 1,
       seed: effectiveSeed,
@@ -3381,16 +3819,21 @@ export async function* searchScalars(
       islands: islands.map((island) => ({
         rng: island.rng.serialize(),
         population: island.population.map(serializeIndividual),
+        ...pluginState(island),
       })),
       hallOfFame: hallOfFame.serialize(),
       ...(parsimony === undefined ? {} : { frequency: parsimony.frequency.serialize() }),
     });
     const resultWith = (stopReason: ScalarSearchStopReason): ScalarSearchResult => {
-      const { front, fittedParameters } = hallOfFame.front();
+      if (evolution.plugins.length > 0) {
+        const event = pluginEvent();
+        for (const plugin of evolution.plugins) plugin.onSearchEnd(event);
+      }
+      const { front, ...aligned } = hallOfFame.front();
       return {
         front,
         parameterNames: names,
-        fittedParameters,
+        ...aligned,
         stopReason,
         evaluations,
         seed: effectiveSeed,
@@ -3419,6 +3862,7 @@ export async function* searchScalars(
           : () => {
               simplifyFallbacks += 1;
             },
+      genotype,
     };
 
     // The signal is checked before the initial population (or resumed loop), so an
@@ -3427,8 +3871,96 @@ export async function* searchScalars(
       return resultWith('cancelled');
     }
 
+    // Selection cost for the plugins: independent of the scale of the observations.
+    const costScale = regularized ? baselineLoss(problem, names, rank) : 1;
+    const memberCost = (ind: EvaluatedIndividual): number =>
+      rankingCost(ind, constantParsimony) / costScale;
+    const asPluginMember = (ind: EvaluatedIndividual): PluginMember => ({
+      node: ind.node,
+      complexity: ind.complexity,
+      loss: ind.loss,
+      cost: memberCost(ind),
+    });
+    // Identity of this run for plugin state that the islands share.
+    const searchKey = {};
+    const pluginEvent = (): PluginSearchEvent => ({
+      search: searchKey,
+      generation,
+      evaluations,
+      populations: islands.map(({ population }) => population.map(asPluginMember)),
+      hallOfFame: hallOfFame.members().map(asPluginMember),
+    });
+    /** What a mutation of a tree with `parameters` can read and call. */
+    const searchAccess = (
+      population: readonly EvaluatedIndividual[],
+      parameters: Float64Array,
+      on: EvaluationEnv
+    ): MutationSearchAccess => ({
+      variables: on.problem.variables,
+      columns: on.problem.columns,
+      observed: on.problem.observed,
+      parameterNames: names,
+      parameters,
+      population,
+      costOf: (node, values) => {
+        const { loss } = scoreOnProblem(genotype.expand(node), on.problem, names, values, on.rank);
+        return constantParsimony === 0 ? loss : loss + constantParsimony * computeComplexity(node);
+      },
+      refit: (node, rng) => refitProposal(node, parameters, rng, on),
+    });
+    /** Migration into every island: other islands, then the front, then the seeds. */
+    let guesses: EvaluatedIndividual[] | undefined;
+    const migrate = async (): Promise<void> => {
+      const byCost = (a: EvaluatedIndividual, b: EvaluatedIndividual): number =>
+        compareLoss(rankingCost(a, constantParsimony), rankingCost(b, constantParsimony));
+      const immigrate = (donorsFor: (index: number) => EvaluatedIndividual[], share: number) => {
+        islands.forEach((island, i) => {
+          const donors = donorsFor(i);
+          if (donors.length === 0) return;
+          const next = migrateInto(island.population, donors, share, migrationRng);
+          island.population = regularized
+            ? next
+            : truncateDistinct(next, island.population.length, constantParsimony);
+        });
+      };
+      if (regularized) {
+        if (islands.length > 1 && fractionReplaced > 0) {
+          const best = islands.map(({ population }) =>
+            population.slice().sort(byCost).slice(0, evolution.topn)
+          );
+          immigrate((index) => best.filter((_, i) => i !== index).flat(), fractionReplaced);
+        }
+      } else {
+        migrateIslands(islands, fractionReplaced, migrationRng, constantParsimony, evolution.topn);
+      }
+      if (evolution.fractionReplacedHof > 0) {
+        const members = hallOfFame.members();
+        const front = members.filter((ind, i) =>
+          members.slice(0, i).every((m) => ind.loss < m.loss)
+        );
+        immigrate(() => front, evolution.fractionReplacedHof);
+      }
+      if (evolution.fractionReplacedGuesses > 0) {
+        if (guesses === undefined) {
+          const trees = (options.seeds ?? []).flatMap((seed) => {
+            const tree = acceptCandidate(seed, { ...seedAccept, effectiveMaxSize: undefined });
+            return tree === null ? [] : [tree];
+          });
+          guesses = await evaluateNodes(
+            trees,
+            trees.map(() => defaultParameters(names.length)),
+            createSeededRng(effectiveSeed).fork('guesses'),
+            env,
+            1
+          );
+        }
+        const found = guesses;
+        immigrate(() => found, evolution.fractionReplacedGuesses);
+      }
+    };
+
     const report = (): SearchProgress => {
-      const { front, fittedParameters } = hallOfFame.front();
+      const { front, ...aligned } = hallOfFame.front();
       return {
         status: 'fitted',
         evaluations,
@@ -3436,7 +3968,7 @@ export async function* searchScalars(
         temperature,
         front,
         parameterNames: names,
-        fittedParameters,
+        ...aligned,
         selected: pickSelected(front, options.modelSelection, options.bestLossFactor),
       };
     };
@@ -3465,16 +3997,8 @@ export async function* searchScalars(
         const population = await evaluateNodes(
           mine,
           mine.map(() => defaultParameters(names.length)),
-          score,
-          problem,
-          names,
-          optimizeProbability,
           rng,
-          rank,
-          fit,
-          computeComplexity,
-          dimensionsFilter,
-          options.grammar.admit
+          env
         );
         evaluations += population.length;
         for (const ind of population) {
@@ -3500,10 +4024,143 @@ export async function* searchScalars(
       (maxIterations === undefined || generation < maxIterations)
     ) {
       // Complete the migration that the checkpointed run skipped at its final generation boundary.
-      migrateIslands(islands, fractionReplaced, migrationRng, constantParsimony);
+      await migrate();
       migratedAfterLastGen = true;
     }
 
+    islands.forEach((island, index) => {
+      if (!regularized) {
+        if (island.savedPlugins !== undefined) {
+          throw new RangeError(
+            "searchScalars: resumeFrom is from a search with evolution: 'regularized'"
+          );
+        }
+        return;
+      }
+      island.hooks = evolution.plugins.map((plugin) => {
+        const hooks = plugin.createHooks({
+          island: index,
+          mutations: schedule,
+          maxSize: options.grammar.maxSize,
+          search: searchKey,
+          rng: island.rng,
+        });
+        const saved = island.savedPlugins?.[plugin.name];
+        if (saved !== undefined) hooks.restore?.(structuredClone(saved));
+        return hooks;
+      });
+    });
+
+    /** One mutation of `parent` that the grammar accepts, or `null`. */
+    const propose = (
+      mutation: AbstractMutation,
+      parent: EvaluatedIndividual,
+      rng: SeededRng,
+      context: ScalarMutationContext,
+      accept: AcceptContext
+    ): Proposal | null => {
+      const candidate = applyMutation(mutation, genotype, parent.node, rng, context);
+      if (candidate === null) return null;
+      const { parameters = parent.parameters } = candidate;
+      const node = acceptCandidate(candidate.node, { ...accept, parameters });
+      return node === null ? null : { node, parameters };
+    };
+    /** The cycles of one generation of regularized evolution on one island. */
+    const evolveIsland = (
+      island: Island,
+      islandBudget: number,
+      base: ScalarMutationContext,
+      accept: AcceptContext,
+      on: EvaluationEnv
+    ): Promise<RegularizedOutcome> =>
+      evolveRegularized({
+        population: island.population,
+        rng: island.rng,
+        schedule,
+        hooks: island.hooks ?? [],
+        cycles: cyclesPerGeneration,
+        tournamentSize,
+        tournamentP,
+        crossoverProbability,
+        mutationAttempts,
+        skipMutationFailures,
+        maxSize: base.grammar.maxSize,
+        featureCount: options.grammar.variables.length + (options.grammar.parameters?.length ?? 0),
+        budget: islandBudget,
+        costOf: memberCost,
+        mutate: (mutation, parent, population, constantScale) =>
+          propose(
+            mutation,
+            parent,
+            island.rng,
+            {
+              ...base,
+              temperature: constantScale,
+              search: searchAccess(population, parent.parameters, on),
+            },
+            accept
+          ),
+        crossover: (left: EvolvedMember, right: EvolvedMember) => {
+          const crossed = genotype.crossover(left.node, right.node, island.rng, base);
+          if (crossed === null) return null;
+          const { parameters } = left;
+          const node = acceptCandidate(crossed, { ...accept, parameters });
+          return node === null ? null : { node, parameters };
+        },
+        evaluate: async ({ node, parameters }) =>
+          (await evaluateNodes([node], [Float64Array.from(parameters)], island.rng, on, 0))[0]!,
+      });
+    /**
+     * The end of a generation of regularized evolution: merges constants, then refits
+     * each tree with probability `optimizeProbability`. Not counted as evaluations.
+     */
+    const polishIsland = async (
+      island: Island,
+      accept: AcceptContext,
+      on: EvaluationEnv,
+      found: (ind: EvaluatedIndividual) => void
+    ): Promise<void> => {
+      const next: EvaluatedIndividual[] = [];
+      for (const ind of island.population) {
+        const { parameters } = ind;
+        const merged = genotype.map(ind.node, (tree) => combineConstants(simplifyConstants(tree)));
+        const changed =
+          scalarCanonicalKey(merged) !== ind.key &&
+          grammarAdmits({ ...accept, parameters }, merged);
+        const refit = island.rng.next() < optimizeProbability;
+        if (!changed && !refit) {
+          next.push(ind);
+          continue;
+        }
+        const node = changed ? merged : ind.node;
+        const [better] = await evaluateNodes(
+          [node],
+          [Float64Array.from(parameters)],
+          island.rng,
+          on,
+          refit ? 1 : 0
+        );
+        next.push(better!);
+        found(better!);
+      }
+      island.population = next;
+    };
+
+    /** Scores the population of `island` again on the rows of `on`. */
+    const rescore = async (
+      population: readonly EvaluatedIndividual[],
+      island: Island,
+      on: EvaluationEnv
+    ): Promise<EvaluatedIndividual[]> =>
+      evaluateNodes(
+        population.map(({ node }) => node),
+        population.map(({ parameters }) => parameters),
+        island.rng,
+        on,
+        0
+      );
+
+    let idleGenerations = 0;
     while (evaluations < budget && (maxIterations === undefined || generation < maxIterations)) {
       generation += 1;
       const genMaxSize = effectiveMaxSizeForGeneration(generation, warmupMaxSize);
@@ -3515,13 +4172,57 @@ export async function* searchScalars(
         grammar: genGrammar,
         perturbationFactor: options.perturbationFactor ?? DEFAULT_PERTURBATION_FACTOR,
         temperature,
+        negateProbability: evolution.negateProbability,
       };
+      const evaluationsBefore = evaluations;
       const genAcceptBase: AcceptContext = {
         ...seedAccept,
         effectiveMaxSize: genMaxSize,
       };
 
-      for (let cycle = 0; cycle < cyclesPerGeneration && evaluations < budget; cycle += 1) {
+      const genEnv = breedingEnv(generation, effectiveSeed);
+      /** The best trees on the batch by island and complexity; they wait for all rows. */
+      const batchBest = islands.map(() => new Map<number, EvaluatedIndividual>());
+      const recordFound = (ind: EvaluatedIndividual, island: number): void => {
+        if (genEnv === env) {
+          hallOfFame.add(ind);
+          return;
+        }
+        const best = batchBest[island]!.get(ind.complexity);
+        if (best === undefined || ind.loss < best.loss) batchBest[island]!.set(ind.complexity, ind);
+      };
+      if (genEnv !== env) {
+        for (const island of islands) {
+          island.population = await rescore(island.population, island, genEnv);
+        }
+      }
+
+      if (regularized) {
+        const outcomes = await Promise.all(
+          islands.map((island, index) =>
+            evolveIsland(
+              island,
+              Math.floor((budget - evaluations + islands.length - 1 - index) / islands.length),
+              mutationCtx,
+              genAcceptBase,
+              genEnv
+            )
+          )
+        );
+        outcomes.forEach((outcome, i) => {
+          evaluations += outcome.evaluations;
+          for (const ind of outcome.accepted) recordFound(ind, i);
+          islands[i]!.population = [...outcome.population];
+        });
+        for (const [i, island] of islands.entries()) {
+          await polishIsland(island, genAcceptBase, genEnv, (ind) => recordFound(ind, i));
+        }
+      }
+      for (
+        let cycle = 0;
+        !regularized && cycle < cyclesPerGeneration && evaluations < budget;
+        cycle += 1
+      ) {
         // The offspring counts depend only on the budget arithmetic, never on a score:
         // every island takes `populationSize` offspring until the budget runs out. They
         // are fixed up front so every island can breed here, in island-index order, and
@@ -3566,7 +4267,7 @@ export async function* searchScalars(
                 constantParsimony,
                 lossScale
               );
-              const crossed = crossoverSubtrees(parent.node, mate.node, island.rng, mutationCtx);
+              const crossed = genotype.crossover(parent.node, mate.node, island.rng, mutationCtx);
               if (crossed !== null) {
                 child = acceptCandidate(crossed, {
                   ...genAcceptBase,
@@ -3574,17 +4275,23 @@ export async function* searchScalars(
                 });
               }
             }
-            for (let attempt = 0; attempt < MUTATION_ATTEMPTS && child === null; attempt += 1) {
-              const candidate = mutate(parent.node, island.rng, mutationCtx);
-              if (candidate !== null) {
-                child = acceptCandidate(candidate, {
-                  ...genAcceptBase,
-                  parameters: parent.parameters,
-                });
-              }
+            let { parameters } = parent;
+            const context: ScalarMutationContext = {
+              ...mutationCtx,
+              search: searchAccess(island.population, parent.parameters, genEnv),
+            };
+            for (let attempt = 0; attempt < mutationAttempts && child === null; attempt += 1) {
+              const mutation = hasOwnMutations
+                ? mutationMix[drawWeighted(mixWeights, island.rng)]!
+                : mutationMix[0]!;
+              const candidate = propose(mutation, parent, island.rng, context, genAcceptBase);
+              if (candidate !== null) ({ node: child, parameters } = candidate);
+            }
+            if (child === null && skipMutationFailures) {
+              continue;
             }
             nodes.push(child ?? parent.node);
-            inherited.push(new Float64Array(parent.parameters));
+            inherited.push(new Float64Array(parameters));
             if (parsimony !== undefined) {
               const complexity = computeComplexity(nodes[nodes.length - 1]!);
               if (frequencyRecordTiming === 'per-offspring') {
@@ -3612,20 +4319,7 @@ export async function* searchScalars(
         // own rng, so the refit draws stay on the island's own stream.
         const scored = await Promise.all(
           batches.map((batch) =>
-            evaluateNodes(
-              batch.nodes,
-              batch.inherited,
-              score,
-              problem,
-              names,
-              optimizeProbability,
-              batch.island.rng,
-              rank,
-              fit,
-              computeComplexity,
-              dimensionsFilter,
-              options.grammar.admit
-            )
+            evaluateNodes(batch.nodes, batch.inherited, batch.island.rng, genEnv)
           )
         );
         // One island at a time, in island-index order: hall updates and population
@@ -3636,7 +4330,7 @@ export async function* searchScalars(
           const offspring = scored[b]!;
           evaluations += offspring.length;
           for (const ind of offspring) {
-            hallOfFame.add(ind);
+            recordFound(ind, b);
           }
           if (parsimony !== undefined && frequencyRecordTiming === 'after-merge') {
             for (const complexity of batches[b]!.pendingComplexities) {
@@ -3651,19 +4345,32 @@ export async function* searchScalars(
         }
       }
 
+      if (genEnv !== env) {
+        for (const [i, island] of islands.entries()) {
+          island.population = await rescore(island.population, island, env);
+          const found = await rescore([...batchBest[i]!.values()], island, env);
+          for (const ind of [...island.population, ...found]) hallOfFame.add(ind);
+        }
+      }
+
+      if (evolution.plugins.length > 0) {
+        const event = pluginEvent();
+        for (const plugin of evolution.plugins) plugin.onGenerationEnd(event);
+      }
+      idleGenerations = evaluations === evaluationsBefore ? idleGenerations + 1 : 0;
       const genProgress = report();
       noteEarlyStop(genProgress.front);
       // After the last generation nothing breeds again, so migrating would change nothing.
       const hasMoreGenerations =
         evaluations < budget && (maxIterations === undefined || generation < maxIterations);
       if (hasMoreGenerations) {
-        migrateIslands(islands, fractionReplaced, migrationRng, constantParsimony);
+        await migrate();
         migratedAfterLastGen = true;
       } else {
         migratedAfterLastGen = false;
       }
       if (annealing) {
-        temperature *= TEMPERATURE_DECAY;
+        temperature *= evolution.annealingDecay;
       }
 
       yield genProgress;
@@ -3678,6 +4385,9 @@ export async function* searchScalars(
       const stop = betweenGenerations();
       if (stop !== null) {
         return resultWith(stop);
+      }
+      if (idleGenerations >= STALL_GENERATIONS) {
+        return resultWith('stalled');
       }
     }
 
@@ -3765,6 +4475,23 @@ const RUN_OPTION_KEY_MAP: Record<keyof ScalarSearchRunOptions, true> = {
   maxWallClockMs: true,
   huberDelta: true,
   resumeFrom: true,
+  mutationWeights: true,
+  mutations: true,
+  defaultMutations: true,
+  mutateConstantNegateProbability: true,
+  mutationAttempts: true,
+  skipMutationFailures: true,
+  topn: true,
+  hofMigration: true,
+  fractionReplacedHof: true,
+  fractionReplacedGuesses: true,
+  annealingDecay: true,
+  evolution: true,
+  plugins: true,
+  defaultPlugins: true,
+  expressionSpec: true,
+  precision: true,
+  batching: true,
 };
 const RUN_OPTION_KEYS: readonly string[] = Object.keys(RUN_OPTION_KEY_MAP);
 

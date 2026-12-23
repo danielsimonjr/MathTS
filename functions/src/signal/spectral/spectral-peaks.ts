@@ -18,7 +18,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import {
   matrixVector,
   vectorResult,
-  optionalVectorTransform,
+  signalVectorFunction,
   type OutputMatrix,
 } from '../../shared/vector-transform.js';
 import { vectorMatrixEntries, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
@@ -29,6 +29,13 @@ import {
   windowFunctionCore,
   type SpectralSegmentOptions,
 } from './spectral-segments.js';
+import {
+  prominenceAndBases,
+  selectPeaks,
+  widthEnds,
+  type FindPeaksOptions,
+  type FindPeaksResult,
+} from './peak-analysis.js';
 import { toSamples } from '@danielsimonjr/mathts-core/factory-substrate';
 
 type SampleInput = readonly number[] | VectorMatrix;
@@ -41,146 +48,49 @@ function samples(name: string, x: SampleInput): readonly number[] {
 // Peak detection
 // =============================================================================
 
-/** Options for {@link findPeaks}. */
-export interface FindPeaksOptions {
-  /** Minimum peak value to keep. */
-  height?: number;
-  /** Minimum index separation between kept peaks (greedily keeps the taller peak). */
-  distance?: number;
-  /** Minimum topographic prominence to keep (see {@link peakWidths} for the definition). */
-  prominence?: number;
-}
-
-/** Prominence of one peak and the sample indices of the two bases it was measured from. */
-interface PeakBases {
-  prominence: number;
-  leftBase: number;
-  rightBase: number;
-}
+export type { FindPeaksOptions } from './peak-analysis.js';
 
 /**
- * Topographic prominence of the peak at index `i`: how much the peak stands out from
- * the surrounding baseline, found by extending outward from the peak in each direction
- * while the samples do not rise above the peak, tracking the minimum sample seen along the
- * way, then taking the *higher* of the two direction minima as the peak's base. The base
- * index of a direction is the closest sample that holds that direction's minimum. Matches
- * `scipy.signal.peak_prominences`'s single-peak case, including the base indices.
- */
-function prominenceAndBases(x: ArrayLike<number>, i: number): PeakBases {
-  const peakHeight = x[i];
-
-  let leftMin = peakHeight;
-  let leftBase = i;
-  for (let j = i; j >= 0 && x[j] <= peakHeight; j--) {
-    if (x[j] < leftMin) {
-      leftMin = x[j];
-      leftBase = j;
-    }
-  }
-
-  let rightMin = peakHeight;
-  let rightBase = i;
-  for (let k = i; k < x.length && x[k] <= peakHeight; k++) {
-    if (x[k] < rightMin) {
-      rightMin = x[k];
-      rightBase = k;
-    }
-  }
-
-  return { prominence: peakHeight - Math.max(leftMin, rightMin), leftBase, rightBase };
-}
-
-/** Topographic prominence of the peak at index `i` (see {@link prominenceAndBases}). */
-function peakProminence(x: ArrayLike<number>, i: number): number {
-  return prominenceAndBases(x, i).prominence;
-}
-
-/**
- * Greedily thin `peaks` so no two survivors are closer than `distance` samples apart,
- * always keeping the taller of any two conflicting peaks — `scipy.signal.find_peaks`'s
- * `distance` filter. Processes peaks from tallest to shortest, removing any
- * not-yet-removed neighbor within `distance`.
- */
-function filterByDistance(x: ArrayLike<number>, peaks: number[], distance: number): number[] {
-  const order = peaks.map((_, idx) => idx).sort((a, b) => x[peaks[b]] - x[peaks[a]]);
-  const keep = new Array<boolean>(peaks.length).fill(true);
-
-  for (const idx of order) {
-    if (!keep[idx]) continue;
-    let j = idx - 1;
-    while (j >= 0 && peaks[idx] - peaks[j] < distance) {
-      keep[j] = false;
-      j--;
-    }
-    let k = idx + 1;
-    while (k < peaks.length && peaks[k] - peaks[idx] < distance) {
-      keep[k] = false;
-      k++;
-    }
-  }
-
-  return peaks.filter((_, idx) => keep[idx]);
-}
-
-/**
- * Find local-maxima peak indices in `x` (strict peaks and flat plateaus, the latter
- * reported at their middle sample), then
- * optionally filter by minimum `height`, minimum index `distance` (greedily keeping
- * the taller peak of any too-close pair), and/or minimum topographic `prominence` —
- * `scipy.signal.find_peaks`.
+ * Find local-maxima peak indices in `x` (strict peaks and flat plateaus, the latter reported at
+ * their middle sample), then keep the peaks that meet the conditions — `scipy.signal.find_peaks`.
+ *
+ * The conditions are applied in the order of SciPy: `plateauSize`, `height`, `threshold`,
+ * `distance`, `prominence`, `width`. Of two equal peaks that are too close, the later one stays.
  *
  * @param x - Input signal
- * @param opts - `{ height?, distance?, prominence? }`
- * @returns Ascending indices of the surviving peaks
- * @throws TypeError if `x` is not an array or a typed array (a Matrix is rejected by name)
+ * @param opts - {@link FindPeaksOptions}
+ * @returns Ascending indices of the surviving peaks, or `{ peaks, properties }` with
+ *   `properties: true`
+ * @throws TypeError if `x` is not an array or a typed array (a Matrix is rejected by name), or
+ *   for an unknown option
+ * @example
+ * findPeaks([0, 2, 0, 3, 0, 1, 0], { height: 1.5 }); // [1, 3]
  */
-export const findPeaks = /* @__PURE__ */ optionalVectorTransform(
+export const findPeaks = /* @__PURE__ */ signalVectorFunction(
   'findPeaks',
-  'Object',
+  ['any', 'any, Object | undefined'],
   findPeaksArray
-);
+) as FindPeaks;
 
-function findPeaksArray(x: ArrayLike<number>, opts?: FindPeaksOptions): number[] {
+/** Call signatures of {@link findPeaks}. */
+export interface FindPeaks {
+  (x: ArrayLike<number>, opts: FindPeaksOptions & { properties: true }): FindPeaksResult;
+  (x: ArrayLike<number>, opts?: FindPeaksOptions & { properties?: false }): number[];
+  (x: VectorMatrix, opts?: FindPeaksOptions & { properties?: false }): OutputMatrix;
+}
+
+function findPeaksArray(
+  x: readonly number[] | Float64Array,
+  opts?: FindPeaksOptions
+): number[] | FindPeaksResult {
   // Typed sample arrays use the shared sample conversion.
-  if (!Array.isArray(x)) x = toSamples('findPeaks', x, 'x');
-  let peaks: number[] = [];
-  // Local maxima, including flat plateaus: a plateau [start, end] is a peak when
-  // the samples just before and after it are lower, and is reported at its
-  // middle sample, rounded down for even-length plateaus, as in
-  // scipy.signal.find_peaks (#1595).
-  const n = x.length;
-  let i = 1;
-  while (i < n - 1) {
-    if (x[i - 1] < x[i]) {
-      let end = i;
-      while (end < n - 1 && x[end + 1] === x[i]) end++;
-      if (end < n - 1 && x[end + 1] < x[i]) {
-        peaks.push(Math.floor((i + end) / 2));
-      }
-      i = end + 1;
-    } else {
-      i++;
-    }
-  }
-
-  if (opts?.height !== undefined) {
-    const h = opts.height;
-    peaks = peaks.filter((i) => x[i] >= h);
-  }
-  if (opts?.prominence !== undefined) {
-    const p = opts.prominence;
-    peaks = peaks.filter((i) => peakProminence(x, i) >= p);
-  }
-  if (opts?.distance !== undefined && peaks.length > 1) {
-    peaks = filterByDistance(x, peaks, opts.distance);
-  }
-
-  return peaks;
+  const result = selectPeaks(Array.isArray(x) ? x : toSamples('findPeaks', x, 'x'), opts);
+  return opts?.properties === true ? result : result.peaks;
 }
 
 /**
  * Width (in samples) of each peak at `relHeight` down from the peak toward its
- * topographic base (see {@link peakProminence}), with linearly-interpolated crossing
+ * topographic base (see `peakProminences`), with linearly-interpolated crossing
  * points — `scipy.signal.peak_widths`.
  *
  * The walk to each side starts at the peak and stops at the first sample that is not above
@@ -225,19 +135,7 @@ function peakWidthsArray(
     if (!(Number.isInteger(p) && p >= 0 && p < x.length)) {
       throw new RangeError(`peakWidths: peak ${k} is not a valid index for x`);
     }
-    const { prominence, leftBase, rightBase } = prominenceAndBases(x, p);
-    const height = x[p] - relHeight * prominence;
-
-    let i = p;
-    while (leftBase < i && height < x[i]) i--;
-    let left = i;
-    if (x[i] < height) left += (height - x[i]) / (x[i + 1] - x[i]);
-
-    i = p;
-    while (i < rightBase && height < x[i]) i++;
-    let right = i;
-    if (x[i] < height) right -= (height - x[i]) / (x[i - 1] - x[i]);
-
+    const { left, right } = widthEnds(x, p, prominenceAndBases(x, p), relHeight);
     return right - left;
   });
 }

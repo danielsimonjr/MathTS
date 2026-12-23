@@ -6,37 +6,21 @@
  * - Extruded 2-D geometries and cylinders via conforming 3-tet-per-prism
  *   decomposition (globally ordered face diagonals guarantee zero hanging nodes)
  * - Spheres via smooth cubed-sphere Freudenthal mapping onto the exact ball
- * - Embedded 3-D tetrahedral meshes (`geometryFromMesh`) and general polyhedra
+ * - Several cells, holes and solids of revolution via `generateConformingMesh3D`
+ * - Embedded 3-D tetrahedral meshes (`geometryFromMesh`)
+ * - General polyhedra via a grid whose elements outside the solid are removed; the
+ *   boundary of that mesh has steps of the element size
  * - Quadratic P2 elevation (10-node tetrahedra)
  *
  * @packageDocumentation
  */
 
 import type { PDEMeshOptions } from '../pde-core/types.js';
-import {
-  DiscreteGeometry,
-  PDEGeometry,
-  type PDEGeometryCell,
-} from '../pde-geometry/geometry-base.js';
-import { FEMesh, tetSignedVolume3D, type FEMeshBoundaryFace } from './fe-mesh.js';
+import { DiscreteGeometry, PDEGeometry } from '../pde-geometry/geometry-base.js';
+import { FEMesh, type FEMeshBoundaryFace } from './fe-mesh.js';
 import { generateMesh2D } from './mesh-2d.js';
-
-/** Ensure positive signed volume on a 4-node tetrahedron by swapping nodes 2 and 3 if needed. */
-function orientTet(
-  xs: readonly number[],
-  ys: readonly number[],
-  zs: readonly number[],
-  a: number,
-  b: number,
-  c: number,
-  d: number
-): [number, number, number, number] {
-  const va = [xs[a - 1], ys[a - 1], zs[a - 1]];
-  const vb = [xs[b - 1], ys[b - 1], zs[b - 1]];
-  const vc = [xs[c - 1], ys[c - 1], zs[c - 1]];
-  const vd = [xs[d - 1], ys[d - 1], zs[d - 1]];
-  return tetSignedVolume3D(va, vb, vc, vd) < 0 ? [a, b, d, c] : [a, b, c, d];
-}
+import { generateConformingMesh3D } from './mesh-3d-conforming.js';
+import { classifyBoundaryFaces3D, mapVerticesAndEdges3D, orientTet } from './mesh-3d-topology.js';
 
 /** Elevate a 3-D linear P1 tetrahedral mesh to quadratic P2 (10-node tetrahedra). */
 export function elevateMesh3DToQuadratic(mesh: FEMesh): FEMesh {
@@ -100,187 +84,6 @@ export function elevateMesh3DToQuadratic(mesh: FEMesh): FEMesh {
     vertexNodes: mesh.VertexNodes,
     edgeNodes3D: mesh.EdgeNodes3D,
   });
-}
-
-/**
- * Extract boundary triangle faces of a 3-D tetrahedral mesh and match each to
- * the closest geometric face ID of `geom`.
- */
-function classifyBoundaryFaces3D(
-  geom: PDEGeometry,
-  xs: readonly number[],
-  ys: readonly number[],
-  zs: readonly number[],
-  tets: readonly [number[], number[], number[], number[]],
-  regions: readonly number[]
-): FEMeshBoundaryFace[] {
-  const faceMap = new Map<
-    string,
-    { count: number; nodes: [number, number, number]; opp: number; cellID: number }
-  >();
-  const nt = tets[0].length;
-
-  const addFace = (a: number, b: number, c: number, opp: number, cellID: number) => {
-    const key = [a, b, c].sort((x, y) => x - y).join(',');
-    const existing = faceMap.get(key);
-    if (existing) {
-      existing.count++;
-    } else {
-      faceMap.set(key, { count: 1, nodes: [a, b, c], opp, cellID });
-    }
-  };
-
-  for (let e = 0; e < nt; e++) {
-    const v0 = tets[0][e];
-    const v1 = tets[1][e];
-    const v2 = tets[2][e];
-    const v3 = tets[3][e];
-    const reg = regions[e] ?? 1;
-    addFace(v0, v1, v2, v3, reg);
-    addFace(v0, v1, v3, v2, reg);
-    addFace(v0, v2, v3, v1, reg);
-    addFace(v1, v2, v3, v0, reg);
-  }
-
-  // Precompute geometric face planes / centroids for fast matching
-  const geomFaceInfo = geom.Faces.map((f) => {
-    let cx = 0;
-    let cy = 0;
-    let cz = 0;
-    let cnt = 0;
-    const sampleVerts: number[][] = [];
-    if (f.triangles && f.triangles.length > 0) {
-      const seen = new Set<number>();
-      for (const [i, j, k] of f.triangles) {
-        for (const v of [i, j, k]) {
-          if (!seen.has(v)) {
-            seen.add(v);
-            const pt = geom.Vertices[v];
-            if (pt) {
-              cx += pt[0];
-              cy += pt[1];
-              cz += pt[2];
-              cnt++;
-              sampleVerts.push(pt);
-            }
-          }
-        }
-      }
-    }
-    const ref = cnt > 0 ? [cx / cnt, cy / cnt, cz / cnt] : [0, 0, 0];
-    return { id: f.id, normal: f.normal, ref, sampleVerts };
-  });
-
-  const out: FEMeshBoundaryFace[] = [];
-  for (const entry of faceMap.values()) {
-    if (entry.count !== 1) continue;
-    let [a, b, c] = entry.nodes;
-    const pa = [xs[a - 1], ys[a - 1], zs[a - 1]];
-    const pb = [xs[b - 1], ys[b - 1], zs[b - 1]];
-    const pc = [xs[c - 1], ys[c - 1], zs[c - 1]];
-    const po = [xs[entry.opp - 1], ys[entry.opp - 1], zs[entry.opp - 1]];
-    const e1x = pb[0] - pa[0];
-    const e1y = pb[1] - pa[1];
-    const e1z = pb[2] - pa[2];
-    const e2x = pc[0] - pa[0];
-    const e2y = pc[1] - pa[1];
-    const e2z = pc[2] - pa[2];
-    let nx = e1y * e2z - e1z * e2y;
-    let ny = e1z * e2x - e1x * e2z;
-    let nz = e1x * e2y - e1y * e2x;
-    if (nx * (po[0] - pa[0]) + ny * (po[1] - pa[1]) + nz * (po[2] - pa[2]) > 0) {
-      [b, c] = [c, b];
-      nx = -nx;
-      ny = -ny;
-      nz = -nz;
-    }
-    const nLen = Math.hypot(nx, ny, nz);
-    if (nLen > 0) {
-      nx /= nLen;
-      ny /= nLen;
-      nz /= nLen;
-    }
-
-    const mx = (pa[0] + pb[0] + pc[0]) / 3;
-    const my = (pa[1] + pb[1] + pc[1]) / 3;
-    const mz = (pa[2] + pb[2] + pc[2]) / 3;
-
-    // Match to geometric face by normal alignment + plane distance
-    let bestFaceId = 1;
-    let bestScore = Infinity;
-    for (const gf of geomFaceInfo) {
-      let score: number;
-      if (gf.normal) {
-        const align = nx * gf.normal[0] + ny * gf.normal[1] + nz * gf.normal[2];
-        const planeDist = Math.abs(
-          (mx - gf.ref[0]) * gf.normal[0] +
-            (my - gf.ref[1]) * gf.normal[1] +
-            (mz - gf.ref[2]) * gf.normal[2]
-        );
-        score = (1 - align) * 10 + planeDist;
-      } else {
-        score = Math.hypot(mx - gf.ref[0], my - gf.ref[1], mz - gf.ref[2]);
-      }
-      if (score < bestScore) {
-        bestScore = score;
-        bestFaceId = gf.id;
-      }
-    }
-    out.push({ nodes: [a, b, c], faceID: bestFaceId, cellID: entry.cellID });
-  }
-  return out;
-}
-
-/** Match 3-D geometric vertices and sharp edges to mesh node IDs. */
-function mapVerticesAndEdges3D(
-  geom: PDEGeometry,
-  xs: readonly number[],
-  ys: readonly number[],
-  zs: readonly number[]
-): { vertexNodes: Map<number, number>; edgeNodes3D: Map<number, number[]> } {
-  const vertexNodes = new Map<number, number>();
-  for (let vi = 0; vi < geom.Vertices.length; vi++) {
-    const [vx, vy, vz] = geom.Vertices[vi];
-    let best = 1;
-    let bestD = Infinity;
-    for (let k = 0; k < xs.length; k++) {
-      const d = Math.hypot(xs[k] - vx, ys[k] - vy, zs[k] - vz);
-      if (d < bestD) {
-        bestD = d;
-        best = k + 1;
-      }
-    }
-    vertexNodes.set(vi + 1, best);
-  }
-
-  const edgeNodes3D = new Map<number, number[]>();
-  const tol = 1e-6;
-  for (const edge of geom.Edges) {
-    const a = geom.Vertices[edge.startVertex - 1];
-    const b = geom.Vertices[edge.endVertex - 1];
-    if (!a || !b) continue;
-    const dx = b[0] - a[0];
-    const dy = b[1] - a[1];
-    const dz = b[2] - a[2];
-    const lenSq = dx * dx + dy * dy + dz * dz;
-    if (lenSq < 1e-24) continue;
-    const nodesOnEdge: number[] = [];
-    for (let k = 0; k < xs.length; k++) {
-      const px = xs[k] - a[0];
-      const py = ys[k] - a[1];
-      const pz = zs[k] - a[2];
-      const t = (px * dx + py * dy + pz * dz) / lenSq;
-      if (t < -tol || t > 1 + tol) continue;
-      const rx = px - t * dx;
-      const ry = py - t * dy;
-      const rz = pz - t * dz;
-      if (Math.hypot(rx, ry, rz) < tol * Math.max(1, Math.sqrt(lenSq))) {
-        nodesOnEdge.push(k + 1);
-      }
-    }
-    edgeNodes3D.set(edge.id, nodesOnEdge);
-  }
-  return { vertexNodes, edgeNodes3D };
 }
 
 /**
@@ -418,7 +221,6 @@ function decomposePrismToTets(
 function generateExtrudedMesh3D(
   geom: PDEGeometry,
   polygon: Array<[number, number]>,
-  holes: Array<Array<[number, number]>> | undefined,
   zRange: readonly [number, number],
   hMax: number,
   hMin: number
@@ -440,7 +242,6 @@ function generateExtrudedMesh3D(
         id: 1,
         edges: polygon.map((_, i) => i + 1),
         polygon,
-        holes,
         cells: [],
         faceArea: 1,
       },
@@ -693,6 +494,32 @@ function generateGeneral3DMesh(geom: PDEGeometry, hMax: number, hMin: number): F
   });
 }
 
+/** Mesh of a geometry by the method that fits its cells, with linear elements. */
+function generateLinearMesh3D(geom: PDEGeometry, hMax: number, hMin: number): FEMesh {
+  const prim = geom.Cells.length === 1 ? geom.Cells[0].primitive : undefined;
+  if (prim?.kind === 'cuboid') {
+    return generateCuboidMesh3D(geom, prim.x, prim.y, prim.z, hMax, hMin);
+  }
+  if (prim?.kind === 'extrusion' && !prim.holes?.length) {
+    return generateExtrudedMesh3D(geom, prim.polygon, prim.z, hMax, hMin);
+  }
+  if (prim?.kind === 'cylinder' && !prim.innerRadius) {
+    const nSeg = Math.max(12, Math.ceil((2 * Math.PI * prim.radius) / hMax));
+    const poly: Array<[number, number]> = Array.from({ length: nSeg }, (_, i) => {
+      const a = (2 * Math.PI * i) / nSeg;
+      return [
+        prim.center[0] + prim.radius * Math.cos(a),
+        prim.center[1] + prim.radius * Math.sin(a),
+      ];
+    });
+    return generateExtrudedMesh3D(geom, poly, prim.z, hMax, hMin);
+  }
+  if (prim?.kind === 'sphere' && !prim.innerRadius) {
+    return generateSphereMesh3D(geom, prim.center, prim.radius, hMax, hMin);
+  }
+  return generateConformingMesh3D(geom, hMax, hMin) ?? generateGeneral3DMesh(geom, hMax, hMin);
+}
+
 /** Generate a 3-D tetrahedral {@link FEMesh} for a 3-D {@link PDEGeometry}. */
 export function generateMesh3D(geom: PDEGeometry, options?: PDEMeshOptions): FEMesh {
   const [[xmin, xmax], [ymin, ymax], [zmin, zmax]] = geom.bounds();
@@ -737,34 +564,6 @@ export function generateMesh3D(geom: PDEGeometry, options?: PDEMeshOptions): FEM
     return order === 'quadratic' ? elevateMesh3DToQuadratic(baseMesh) : baseMesh;
   }
 
-  let linearMesh: FEMesh;
-  const solidCells: PDEGeometryCell[] = geom.Cells.filter((c) => !c.isVoid);
-  const hasVoids = geom.Cells.some((c) => c.isVoid);
-
-  if (solidCells.length === 1 && !hasVoids) {
-    const prim = solidCells[0].primitive;
-    if (prim?.kind === 'cuboid') {
-      linearMesh = generateCuboidMesh3D(geom, prim.x, prim.y, prim.z, hMax, hMin);
-    } else if (prim?.kind === 'extrusion') {
-      linearMesh = generateExtrudedMesh3D(geom, prim.polygon, prim.holes, prim.z, hMax, hMin);
-    } else if (prim?.kind === 'cylinder') {
-      const nSeg = Math.max(12, Math.ceil((2 * Math.PI * prim.radius) / hMax));
-      const poly: Array<[number, number]> = Array.from({ length: nSeg }, (_, i) => {
-        const a = (2 * Math.PI * i) / nSeg;
-        return [
-          prim.center[0] + prim.radius * Math.cos(a),
-          prim.center[1] + prim.radius * Math.sin(a),
-        ];
-      });
-      linearMesh = generateExtrudedMesh3D(geom, poly, undefined, prim.z, hMax, hMin);
-    } else if (prim?.kind === 'sphere') {
-      linearMesh = generateSphereMesh3D(geom, prim.center, prim.radius, hMax, hMin);
-    } else {
-      linearMesh = generateGeneral3DMesh(geom, hMax, hMin);
-    }
-  } else {
-    linearMesh = generateGeneral3DMesh(geom, hMax, hMin);
-  }
-
+  const linearMesh = generateLinearMesh3D(geom, hMax, hMin);
   return order === 'quadratic' ? elevateMesh3DToQuadratic(linearMesh) : linearMesh;
 }

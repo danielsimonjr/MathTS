@@ -19,14 +19,17 @@ import type { PermutationGroup } from './permutation-groups.js';
  * so `groupOrder(babyMonsterGroupB())` works directly.
  */
 export interface SporadicGroupObject extends PermutationGroup {
-  /** Group classification family. */
-  readonly family: 'Sporadic';
+  /**
+   * Group classification family: `'Sporadic'` for the 26 sporadic groups, `'Tits'` for the
+   * Tits group `2F4(2)'`, which is the derived subgroup of a group of Lie type.
+   */
+  readonly family: 'Sporadic' | 'Tits';
   /** Standard ATLAS short symbol (e.g. `'B'`, `'Co1'`, `'Fi24\''`, `'J1'`). */
   readonly atlasName: string;
   /** Full mathematical name of the sporadic simple group. */
   readonly fullName: string;
-  /** Griess Happy Family generation or Pariah classification. */
-  readonly generation: '2nd' | '3rd' | 'Pariah';
+  /** Griess Happy Family generation, Pariah classification, or `'Tits'` for the Tits group. */
+  readonly generation: SporadicGeneration;
   /** Mathematician(s) credited with predicting/discovering the group. */
   readonly discoverer: string;
   /** Year of discovery / announcement. */
@@ -35,7 +38,10 @@ export interface SporadicGroupObject extends PermutationGroup {
   readonly order: bigint;
   /** Exact prime factorization `[[prime, exponent], ...]` of `order`. */
   readonly orderFactorization: readonly (readonly [bigint, number])[];
-  /** Degree of the minimal faithful Brauer character (Jansen 2005). */
+  /**
+   * Smallest degree of a faithful irreducible representation over all characteristics
+   * (minimal faithful Brauer character degree; Jansen, LMS J. Comput. Math. 8, 2005).
+   */
   readonly minimalBrauerDegree: number;
   /** Standard ATLAS 2-generator classes `[class(a), class(b), order(ab)]`. */
   readonly standardGeneratorClasses: readonly [string, string, number];
@@ -45,27 +51,34 @@ export interface SporadicGroupObject extends PermutationGroup {
   readonly isAbelian: false;
 }
 
-interface SporadicSpec {
+/** Happy Family generation (`'1st'` is the Mathieu groups), Pariah, or the Tits group. */
+export type SporadicGeneration = '1st' | '2nd' | '3rd' | 'Pariah' | 'Tits';
+
+/** Input record of {@link makeSporadic}. */
+export interface SporadicSpec {
   readonly name: string;
   readonly atlasName: string;
   readonly fullName: string;
-  readonly generation: '2nd' | '3rd' | 'Pariah';
+  readonly generation: SporadicGeneration;
   readonly discoverer: string;
   readonly year: number;
   readonly order: bigint;
   readonly orderFactorization: readonly (readonly [bigint, number])[];
   readonly minimalBrauerDegree: number;
   readonly standardGeneratorClasses: readonly [string, string, number];
+  /** Explicit permutation representation; absent for a symbolic descriptor. */
+  readonly representation?: Pick<PermutationGroup, 'degree' | 'generators'>;
 }
 
-function makeSporadic(spec: SporadicSpec): SporadicGroupObject {
+/** Build the descriptor object of a sporadic group (or the Tits group) from its constants. */
+export function makeSporadic(spec: SporadicSpec): SporadicGroupObject {
   return {
     type: 'PermutationGroup',
-    degree: 0,
-    generators: [],
+    degree: spec.representation?.degree ?? 0,
+    generators: spec.representation?.generators ?? [],
     name: spec.name,
     knownOrder: spec.order,
-    family: 'Sporadic',
+    family: spec.generation === 'Tits' ? 'Tits' : 'Sporadic',
     atlasName: spec.atlasName,
     fullName: spec.fullName,
     generation: spec.generation,
@@ -113,7 +126,7 @@ export function babyMonsterGroupB(): SporadicGroupObject {
       [31n, 1],
       [47n, 1],
     ],
-    minimalBrauerDegree: 4371,
+    minimalBrauerDegree: 4370,
     standardGeneratorClasses: ['2C', '3A', 55],
   });
 }
@@ -143,7 +156,7 @@ export function conwayGroupCo1(): SporadicGroupObject {
       [13n, 1],
       [23n, 1],
     ],
-    minimalBrauerDegree: 276,
+    minimalBrauerDegree: 274,
     standardGeneratorClasses: ['2B', '3C', 40],
   });
 }
@@ -172,7 +185,7 @@ export function conwayGroupCo2(): SporadicGroupObject {
       [11n, 1],
       [23n, 1],
     ],
-    minimalBrauerDegree: 23,
+    minimalBrauerDegree: 22,
     standardGeneratorClasses: ['2A', '5A', 28],
   });
 }
@@ -201,8 +214,8 @@ export function conwayGroupCo3(): SporadicGroupObject {
       [11n, 1],
       [23n, 1],
     ],
-    minimalBrauerDegree: 23,
-    standardGeneratorClasses: ['2A', '7C', 17],
+    minimalBrauerDegree: 22,
+    standardGeneratorClasses: ['3A', '4A', 14],
   });
 }
 
@@ -230,7 +243,7 @@ export function fischerGroupFi22(): SporadicGroupObject {
       [11n, 1],
       [13n, 1],
     ],
-    minimalBrauerDegree: 78,
+    minimalBrauerDegree: 77,
     standardGeneratorClasses: ['2A', '13', 11],
   });
 }
@@ -261,7 +274,7 @@ export function fischerGroupFi23(): SporadicGroupObject {
       [17n, 1],
       [23n, 1],
     ],
-    minimalBrauerDegree: 782,
+    minimalBrauerDegree: 253,
     standardGeneratorClasses: ['2B', '3D', 28],
   });
 }
@@ -293,7 +306,7 @@ export function fischerGroupFi24Prime(): SporadicGroupObject {
       [23n, 1],
       [29n, 1],
     ],
-    minimalBrauerDegree: 8671,
+    minimalBrauerDegree: 781,
     standardGeneratorClasses: ['2A', '3E', 29],
   });
 }
@@ -322,7 +335,7 @@ export function haradaNortonGroupHN(): SporadicGroupObject {
       [11n, 1],
       [19n, 1],
     ],
-    minimalBrauerDegree: 133,
+    minimalBrauerDegree: 132,
     standardGeneratorClasses: ['2A', '3B', 22],
   });
 }
@@ -350,7 +363,7 @@ export function heldGroupHe(): SporadicGroupObject {
       [7n, 3],
       [17n, 1],
     ],
-    minimalBrauerDegree: 51,
+    minimalBrauerDegree: 50,
     standardGeneratorClasses: ['2A', '7C', 17],
   });
 }
@@ -378,7 +391,7 @@ export function higmanSimsGroupHS(): SporadicGroupObject {
       [7n, 1],
       [11n, 1],
     ],
-    minimalBrauerDegree: 22,
+    minimalBrauerDegree: 20,
     standardGeneratorClasses: ['2A', '5A', 11],
   });
 }
@@ -407,7 +420,7 @@ export function jankoGroupJ1(): SporadicGroupObject {
       [11n, 1],
       [19n, 1],
     ],
-    minimalBrauerDegree: 56,
+    minimalBrauerDegree: 7,
     standardGeneratorClasses: ['2', '3', 7],
   });
 }
@@ -434,7 +447,7 @@ export function jankoGroupJ2(): SporadicGroupObject {
       [5n, 2],
       [7n, 1],
     ],
-    minimalBrauerDegree: 14,
+    minimalBrauerDegree: 6,
     standardGeneratorClasses: ['2B', '3B', 7],
   });
 }
@@ -462,7 +475,7 @@ export function jankoGroupJ3(): SporadicGroupObject {
       [17n, 1],
       [19n, 1],
     ],
-    minimalBrauerDegree: 85,
+    minimalBrauerDegree: 18,
     standardGeneratorClasses: ['2A', '3A', 19],
   });
 }
@@ -495,7 +508,7 @@ export function jankoGroupJ4(): SporadicGroupObject {
       [37n, 1],
       [43n, 1],
     ],
-    minimalBrauerDegree: 1333,
+    minimalBrauerDegree: 112,
     standardGeneratorClasses: ['2A', '4A', 37],
   });
 }

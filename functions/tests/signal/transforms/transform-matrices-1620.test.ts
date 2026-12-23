@@ -1,6 +1,6 @@
 /**
- * Issue #1620: signal rows 6, 22, 32, 36, 39, 44, 46, 47 against SciPy 1.18.1, NumPy 2.5.5 and
- * PyWavelets (`transform-matrices-1620-ref.py` writes `transform-matrices-1620-ref.json`).
+ * Issue #1620: signal rows 6, 22, 32, 36, 39, 46, 47 against SciPy 1.18.1 and NumPy 2.5.5
+ * (`transform-matrices-1620-ref.py` writes `transform-matrices-1620-ref.json`).
  */
 import { describe, expect, it } from 'vitest';
 import { HadamardMatrix, hadamardMatrix } from '../../../src/composite/index.js';
@@ -8,10 +8,8 @@ import {
   Cepstrogram,
   DiscreteChirpZTransform,
   DiscreteHadamardTransform,
-  DiscreteWaveletPacketTransform,
   FourierDCTMatrix,
   FourierDSTMatrix,
-  InverseWaveletPacketTransform,
   type TrigTransformType,
   getWindow,
 } from '../../../src/signal/index.js';
@@ -124,28 +122,6 @@ describe('DiscreteChirpZTransform (row 36)', () => {
     expect(() => DiscreteChirpZTransform([1], { start: wrongType<number>('a') })).toThrow(
       TypeError
     );
-  });
-});
-
-describe('DiscreteWaveletPacketTransform (row 44)', () => {
-  it.each(ref.packets)('$wavelet, $levels levels', ({ wavelet, levels, x, nodes }) => {
-    const t = DiscreteWaveletPacketTransform(x, wavelet, levels);
-    expect(t.nodes.map((v) => v.index.map((b) => 'ad'[b]).join(''))).toEqual(
-      nodes.map((v) => v.path)
-    );
-    // 1e-11: the filter table of `dwt` differs from PyWavelets in the last digits (measured 2.1e-12
-    // for sym4).
-    t.nodes.forEach((v, k) => near(v.values, nodes[k].values, 1e-11));
-    near(InverseWaveletPacketTransform(t), x, 1e-11);
-  });
-
-  it('the default depth and wrong input', () => {
-    expect(DiscreteWaveletPacketTransform([1, 2, 3, 4, 5, 6, 7, 8]).levels).toBe(3);
-    expect(() => DiscreteWaveletPacketTransform([1, 2, 3])).toThrow(RangeError);
-    expect(() => DiscreteWaveletPacketTransform([])).toThrow(RangeError);
-    expect(() => DiscreteWaveletPacketTransform([1, 2], 'haar', 2)).toThrow(RangeError);
-    expect(() => DiscreteWaveletPacketTransform([1, 2], 'nope')).toThrow(/unsupported wavelet/);
-    expect(() => InverseWaveletPacketTransform(wrongType({}))).toThrow(TypeError);
   });
 });
 

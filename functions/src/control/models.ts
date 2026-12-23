@@ -79,18 +79,35 @@ import {
   dfreqrespTfRaw,
   dfreqrespZpkRaw,
   dimpulseRaw,
-  dlsimRaw,
   dstepRaw,
-  freqRespToBode,
   freqrespSsRaw,
   freqrespZpkRaw,
   freqsRaw,
   impulseContinuousRaw,
   initialRaw,
   controlLinspace,
-  lsimContinuousRaw,
   stepContinuousRaw,
 } from './kernels-response.js';
+import {
+  absorbSampleDelays,
+  assertSameDt,
+  channelDelays,
+  delayFrequencyResponse,
+  delayTransferMatrix,
+  delayedBode,
+  delayedDlsim,
+  delayedImpulse,
+  delayedInitial,
+  delayedLsim,
+  delayedStep,
+  delaysInSamples,
+  hasDelay,
+  internalDelayError,
+  parallelDelays,
+  separateDelays,
+  seriesDelays,
+  zohWithDelay,
+} from './system-kernels/delay-channels.js';
 
 /** Continuous-time LTI model union (`dt === 0`). */
 export type LtiSystem = TransferFunctionModel | StateSpaceModel | ZerosPolesGainModel;
@@ -231,14 +248,6 @@ function parseMetadata(
     outputDelay,
     ioDelay,
   };
-}
-
-function assertCompatibleDt(dt1: number, dt2: number, op: string): number {
-  if (dt1 === dt2) return dt1;
-  if (dt1 > 0 && dt2 > 0 && Math.abs(dt1 - dt2) <= 1e-12 * Math.max(dt1, dt2)) {
-    return dt1;
-  }
-  throw new RangeError(`${op}: incompatible sample times (${dt1} vs ${dt2})`);
 }
 
 function normalizeSisoPolyPair(
@@ -468,6 +477,9 @@ export class TransferFunctionModel {
         dt: this.dt,
         inputName: [this.inputName[inputIdx]],
         outputName: [this.outputName[outputIdx]],
+        inputDelay: [this.inputDelay[inputIdx]],
+        outputDelay: [this.outputDelay[outputIdx]],
+        ioDelay: this.ioDelay && [[this.ioDelay[outputIdx][inputIdx]]],
       }
     );
   }
@@ -545,17 +557,17 @@ export class TransferFunctionModel {
     return this.toSs().norm(p, tol);
   }
 
-  /** Evaluate the transfer function at a complex point `s` (or `z`). */
+  /** Evaluate the transfer function at a complex point `s` (or `z`), delays included. */
   evalfr(s: ControlComplexInput): ComplexPoint | ComplexPoint[][] {
     const pt = toComplexPoint(s, 'evalfr');
-    if (this.isSiso) {
-      return evalRationalComplex(this.num, this.den, pt);
-    }
-    return Array.from({ length: this.outputs }, (_, i) =>
-      Array.from({ length: this.inputs }, (_, j) =>
-        evalRationalComplex(this.numMatrix[i][j], this.denMatrix[i][j], pt)
-      )
+    const H = delayTransferMatrix(
+      this,
+      this.numMatrix.map((row, i) =>
+        row.map((num, j) => evalRationalComplex(num, this.denMatrix[i][j], pt))
+      ),
+      pt
     );
+    return this.isSiso ? H[0][0] : H;
   }
 
   /** Negate the model (`-sys`). */
@@ -604,17 +616,19 @@ export class TransferFunctionModel {
   /** Series interconnection (`other * this`). */
   series(other: LtiModel | number): TransferFunctionModel {
     if (typeof other === 'number') return this.scale(other);
-    const dt = assertCompatibleDt(this.dt, other.dt, 'series');
+    const dt = assertSameDt(this.dt, other.dt, 'series');
+    const delays = seriesDelays(this, other);
+    if (delays === undefined) return absorbed(this, 'series').series(absorbed(other, 'series'));
     if (this.isSiso && other.isSiso) {
       const oTf = other.toTf();
       return new TransferFunctionModel(
         ctrlPolyMul(this.num, oTf.num),
         ctrlPolyMul(this.den, oTf.den),
-        { dt }
+        { dt, ...delays }
       );
     }
     const ssRes = seriesSsRaw(this.toSs(), other.toSs());
-    return new StateSpaceModel(ssRes.A, ssRes.B, ssRes.C, ssRes.D, { dt }).toTf();
+    return new StateSpaceModel(ssRes.A, ssRes.B, ssRes.C, ssRes.D, { dt, ...delays }).toTf();
   }
 
   /** Parallel interconnection (`this + other`). */
@@ -626,29 +640,38 @@ export class TransferFunctionModel {
       if (!this.isSiso) {
         throw new RangeError('parallel: scalar addition is only supported for SISO models');
       }
+      if (hasDelay(this)) return absorbed(this, 'parallel').parallel(other);
       return new TransferFunctionModel(
         ctrlPolyAdd(this.num, ctrlPolyScale(this.den, other)),
         this.den.slice(),
         { dt: this.dt }
       );
     }
-    const dt = assertCompatibleDt(this.dt, other.dt, 'parallel');
+    const dt = assertSameDt(this.dt, other.dt, 'parallel');
+    const delays = parallelDelays(this, other);
+    if (delays === undefined) {
+      return absorbed(this, 'parallel').parallel(absorbed(other, 'parallel'));
+    }
     if (this.isSiso && other.isSiso) {
       const oTf = other.toTf();
       return new TransferFunctionModel(
         ctrlPolyAdd(ctrlPolyMul(this.num, oTf.den), ctrlPolyMul(oTf.num, this.den)),
         ctrlPolyMul(this.den, oTf.den),
-        { dt }
+        { dt, ...delays }
       );
     }
     const ssRes = parallelSsRaw(this.toSs(), other.toSs());
-    return new StateSpaceModel(ssRes.A, ssRes.B, ssRes.C, ssRes.D, { dt }).toTf();
+    return new StateSpaceModel(ssRes.A, ssRes.B, ssRes.C, ssRes.D, { dt, ...delays }).toTf();
   }
 
   /** Feedback interconnection `this / (1 - sign * this * other)` (default negative unity feedback). */
   feedback(other?: LtiModel | number, sign: 1 | -1 = -1): TransferFunctionModel {
     if (sign !== 1 && sign !== -1) {
       throw new RangeError(`feedback: sign must be -1 or 1, got ${String(sign)}`);
+    }
+    if (hasDelay(this) || (isLtiModel(other) && hasDelay(other))) {
+      const path = isLtiModel(other) ? absorbed(other, 'feedback') : other;
+      return absorbed(this, 'feedback').feedback(path, sign);
     }
     if (this.isSiso && (other === undefined || typeof other === 'number' || other.isSiso)) {
       const oTf =
@@ -657,7 +680,7 @@ export class TransferFunctionModel {
           : typeof other === 'number'
             ? new TransferFunctionModel([other], [1], { dt: this.dt })
             : other.toTf();
-      const dt = assertCompatibleDt(this.dt, oTf.dt, 'feedback');
+      const dt = assertSameDt(this.dt, oTf.dt, 'feedback');
       const num = ctrlPolyMul(this.num, oTf.den);
       const den = ctrlPolySub(
         ctrlPolyMul(this.den, oTf.den),
@@ -677,9 +700,12 @@ export class TransferFunctionModel {
       throw new RangeError('freqresp: only SISO systems are supported');
     }
     if (this.isDiscrete) {
-      return dfreqrespTfRaw(this.num, this.den, w, n, false);
+      return delayFrequencyResponse(this, dfreqrespTfRaw(this.num, this.den, w, n, false));
     }
-    return freqsRaw(this.num, this.den, w ?? n, this.zeros(), this.poles());
+    return delayFrequencyResponse(
+      this,
+      freqsRaw(this.num, this.den, w ?? n, this.zeros(), this.poles())
+    );
   }
 
   /** Compute Bode magnitude (dB) and unwrapped phase (deg) over frequency vector `w` (rad/s). */
@@ -691,11 +717,14 @@ export class TransferFunctionModel {
       const wSample =
         w !== undefined ? toFiniteVector(w, 'bode').map((om) => om * this.dt) : undefined;
       const fr = dfreqrespTfRaw(this.num, this.den, wSample, n, false);
-      const wRadPerSec = fr.w.map((om) => om / this.dt);
-      return freqRespToBode(wRadPerSec, fr.H);
+      return delayedBode(
+        this,
+        fr,
+        fr.w.map((om) => om / this.dt)
+      );
     }
     const fr = freqsRaw(this.num, this.den, w ?? n, this.zeros(), this.poles());
-    return freqRespToBode(fr.w, fr.H);
+    return delayedBode(this, fr, fr.w.slice());
   }
 
   /** Compute step response. */
@@ -901,15 +930,28 @@ export class StateSpaceModel implements StateSpace {
     return new ZerosPolesGainModel(z, p, k, this.ioOptions());
   }
 
-  /** Discretize a continuous-time state-space model with sample period `dt`. */
+  /**
+   * Discretize a continuous-time state-space model with sample period `dt`. The delays become
+   * whole samples; `'zoh'` on a SISO model also handles a fractional delay exactly.
+   */
   toDiscrete(dt: number, method: DiscretizeMethod = 'zoh'): StateSpaceModel {
     if (this.isDiscrete) {
       throw new RangeError('StateSpaceModel.toDiscrete: system is already discrete-time');
+    }
+    const tau = channelDelays(this);
+    if (this.isSiso && method === 'zoh' && tau[0][0] > 0) {
+      const { r, k } = zohWithDelay(this, dt, tau[0][0]);
+      const { name, inputName, outputName } = this;
+      const meta = { dt, name, inputName, outputName, inputDelay: [k] };
+      return new StateSpaceModel(r.A, r.B, r.C, r.D, meta);
     }
     const disc = discretizeSsRaw(this, dt, method);
     return new StateSpaceModel(disc.A, disc.B, disc.C, disc.D, {
       ...this.copyOptions(),
       dt,
+      inputDelay: delaysInSamples(this.inputDelay, dt, 'toDiscrete'),
+      outputDelay: delaysInSamples(this.outputDelay, dt, 'toDiscrete'),
+      ioDelay: this.ioDelay?.map((row) => delaysInSamples(row, dt, 'toDiscrete')),
     });
   }
 
@@ -927,6 +969,9 @@ export class StateSpaceModel implements StateSpace {
       throw new RangeError(
         `StateSpaceModel.zeros: non-square MIMO transmission zeros (${this.outputs}x${this.inputs}) are not defined`
       );
+    }
+    if (separateDelays(channelDelays(this)) === undefined) {
+      return absorbed(this, 'StateSpaceModel.zeros').zeros();
     }
     if (this.states === 0) return [];
     try {
@@ -963,13 +1008,15 @@ export class StateSpaceModel implements StateSpace {
 
   /** Compute the H2 (`p = 2`) or H-infinity (`p = Infinity`) system norm. */
   norm(p: LtiNormType = 2, tol = 1e-9): number {
-    return ltiNormRaw(this, this.dt, p, tol);
+    // No delay changes the H2 norm; delays of single channels change the infinity norm.
+    const model = p === 2 || p === 'H2' ? this : withSeparableDelays(this, 'ltiNorm');
+    return ltiNormRaw(model, this.dt, p, tol);
   }
 
-  /** Evaluate the transfer matrix `C (s I - A)^{-1} B + D` at complex `s` (or `z`). */
+  /** Evaluate the transfer matrix `C (s I - A)^{-1} B + D` at complex `s` (or `z`), delays included. */
   evalfr(s: ControlComplexInput): ComplexPoint | ComplexPoint[][] {
     const pt = toComplexPoint(s, 'evalfr');
-    const mat = evalfrSsRaw(this, pt);
+    const mat = delayTransferMatrix(this, evalfrSsRaw(this, pt), pt);
     return this.isSiso ? mat[0][0] : mat;
   }
 
@@ -1012,9 +1059,11 @@ export class StateSpaceModel implements StateSpace {
   /** Series interconnection (`other * this`). */
   series(other: LtiModel | number): StateSpaceModel {
     if (typeof other === 'number') return this.scale(other);
-    const dt = assertCompatibleDt(this.dt, other.dt, 'series');
+    const dt = assertSameDt(this.dt, other.dt, 'series');
+    const delays = seriesDelays(this, other);
+    if (delays === undefined) return absorbed(this, 'series').series(absorbed(other, 'series'));
     const res = seriesSsRaw(this, other.toSs());
-    return new StateSpaceModel(res.A, res.B, res.C, res.D, { dt });
+    return new StateSpaceModel(res.A, res.B, res.C, res.D, { dt, ...delays });
   }
 
   /** Parallel interconnection (`this + other`). */
@@ -1023,18 +1072,27 @@ export class StateSpaceModel implements StateSpace {
       if (!Number.isFinite(other)) {
         throw new RangeError(`parallel: scalar must be finite, got ${other}`);
       }
+      if (hasDelay(this)) return absorbed(this, 'parallel').parallel(other);
       const D = this.D.map((r) => r.map((v) => v + other));
       return new StateSpaceModel(this.A, this.B, this.C, D, this.copyOptions());
     }
-    const dt = assertCompatibleDt(this.dt, other.dt, 'parallel');
+    const dt = assertSameDt(this.dt, other.dt, 'parallel');
+    const delays = parallelDelays(this, other);
+    if (delays === undefined) {
+      return absorbed(this, 'parallel').parallel(absorbed(other, 'parallel'));
+    }
     const res = parallelSsRaw(this, other.toSs());
-    return new StateSpaceModel(res.A, res.B, res.C, res.D, { dt });
+    return new StateSpaceModel(res.A, res.B, res.C, res.D, { dt, ...delays });
   }
 
   /** Feedback interconnection with `other` (defaults to unity identity gain, negative sign `-1`). */
   feedback(other?: LtiModel | number, sign: 1 | -1 = -1): StateSpaceModel {
     if (sign !== 1 && sign !== -1) {
       throw new RangeError(`feedback: sign must be -1 or 1, got ${String(sign)}`);
+    }
+    if (hasDelay(this) || (isLtiModel(other) && hasDelay(other))) {
+      const path = isLtiModel(other) ? absorbed(other, 'feedback') : other;
+      return absorbed(this, 'feedback').feedback(path, sign);
     }
     let fbSs: StateSpaceModel;
     if (other === undefined) {
@@ -1061,7 +1119,7 @@ export class StateSpaceModel implements StateSpace {
       );
       fbSs = new StateSpaceModel([], [], [], K, { dt: this.dt });
     } else {
-      assertCompatibleDt(this.dt, other.dt, 'feedback');
+      assertSameDt(this.dt, other.dt, 'feedback');
       fbSs = other.toSs();
     }
     const res = feedbackSsRaw(this, fbSs, sign);
@@ -1074,9 +1132,9 @@ export class StateSpaceModel implements StateSpace {
       throw new RangeError('freqresp: only SISO systems are supported');
     }
     if (this.isDiscrete) {
-      return dfreqrespSsRaw(this, w, n, false);
+      return delayFrequencyResponse(this, dfreqrespSsRaw(this, w, n, false));
     }
-    return freqrespSsRaw(this, w, n);
+    return delayFrequencyResponse(this, freqrespSsRaw(this, w, n));
   }
 
   /** Compute Bode response (magnitude in dB, unwrapped phase in degrees) for SISO models. */
@@ -1088,19 +1146,21 @@ export class StateSpaceModel implements StateSpace {
       const wSample =
         w !== undefined ? toFiniteVector(w, 'bode').map((om) => om * this.dt) : undefined;
       const fr = dfreqrespSsRaw(this, wSample, n, false);
-      return freqRespToBode(
-        fr.w.map((om) => om / this.dt),
-        fr.H
+      return delayedBode(
+        this,
+        fr,
+        fr.w.map((om) => om / this.dt)
       );
     }
     const fr = freqrespSsRaw(this, w, n);
-    return freqRespToBode(fr.w, fr.H);
+    return delayedBode(this, fr, fr.w.slice());
   }
 
   /** Compute step response. */
   step(opts: TimeResponseOptions = {}): ControlTimeResponseResult {
     const n = opts.n ?? 100;
     const inputIdx = opts.input ?? 0;
+    if (hasDelay(this)) return delayedStep(this, opts.t, n, opts.x0, inputIdx);
     if (this.isDiscrete) {
       return dstepRaw(this, this.dt, opts.t, n, opts.x0, inputIdx);
     }
@@ -1111,6 +1171,7 @@ export class StateSpaceModel implements StateSpace {
   impulse(opts: TimeResponseOptions = {}): ControlTimeResponseResult {
     const n = opts.n ?? 100;
     const inputIdx = opts.input ?? 0;
+    if (hasDelay(this)) return delayedImpulse(this, opts.t, n, opts.x0, inputIdx);
     if (this.isDiscrete) {
       return dimpulseRaw(this, this.dt, opts.t, n, opts.x0, inputIdx);
     }
@@ -1122,6 +1183,7 @@ export class StateSpaceModel implements StateSpace {
     x0: ControlVectorInput,
     opts: Omit<TimeResponseOptions, 'x0' | 'input'> = {}
   ): ControlTimeResponseResult {
+    if (hasDelay(this)) return delayedInitial(this, x0, opts.t, opts.n ?? 100);
     return initialRaw(this, this.dt, x0, opts.t, opts.n ?? 100);
   }
 
@@ -1133,12 +1195,12 @@ export class StateSpaceModel implements StateSpace {
     opts?: LsimOptions
   ): ControlTimeResponseResult {
     if (this.isDiscrete) {
-      return dlsimRaw(this, this.dt, u, t, x0);
+      return delayedDlsim(this, this.dt, u, t, x0);
     }
     if (t === undefined) {
       throw new RangeError('lsim: time vector t is required for continuous-time systems');
     }
-    return lsimContinuousRaw(this, u, t, x0, opts?.interp ?? true);
+    return delayedLsim(this, u, t, x0, opts?.interp ?? true);
   }
 
   /** Human-readable summary of the state-space model. */
@@ -1368,9 +1430,11 @@ export class ZerosPolesGainModel {
     return this.toSs().norm(p, tol);
   }
 
-  /** Evaluate `H(s)` (or `H(z)`) at a complex point. */
+  /** Evaluate `H(s)` (or `H(z)`) at a complex point, delays included. */
   evalfr(s: ControlComplexInput): ComplexPoint {
-    return evalZpkComplex(this.zerosList, this.polesList, this.gain, toComplexPoint(s, 'evalfr'));
+    const pt = toComplexPoint(s, 'evalfr');
+    const h = evalZpkComplex(this.zerosList, this.polesList, this.gain, pt);
+    return delayTransferMatrix(this, [[h]], pt)[0][0];
   }
 
   /** Negate the model (`-sys`). */
@@ -1410,13 +1474,13 @@ export class ZerosPolesGainModel {
   /** Series interconnection (`other * this`). */
   series(other: LtiModel | number): ZerosPolesGainModel | TransferFunctionModel {
     if (typeof other === 'number') return this.scale(other);
-    const dt = assertCompatibleDt(this.dt, other.dt, 'series');
+    const dt = assertSameDt(this.dt, other.dt, 'series');
     if (other instanceof ZerosPolesGainModel) {
       return new ZerosPolesGainModel(
         [...this.zerosList, ...other.zerosList],
         [...this.polesList, ...other.polesList],
         this.gain * other.gain,
-        { dt }
+        { dt, ...seriesDelays(this, other) }
       );
     }
     return this.toTf().series(other);
@@ -1435,9 +1499,15 @@ export class ZerosPolesGainModel {
   /** Compute complex frequency response. */
   freqresp(w?: ControlVectorInput, n = 10000): FreqRespResult {
     if (this.isDiscrete) {
-      return dfreqrespZpkRaw(this.zerosList, this.polesList, this.gain, w, n, false);
+      return delayFrequencyResponse(
+        this,
+        dfreqrespZpkRaw(this.zerosList, this.polesList, this.gain, w, n, false)
+      );
     }
-    return freqrespZpkRaw(this.zerosList, this.polesList, this.gain, w, n);
+    return delayFrequencyResponse(
+      this,
+      freqrespZpkRaw(this.zerosList, this.polesList, this.gain, w, n)
+    );
   }
 
   /** Compute Bode magnitude (dB) and unwrapped phase (deg). */
@@ -1446,13 +1516,14 @@ export class ZerosPolesGainModel {
       const wSample =
         w !== undefined ? toFiniteVector(w, 'bode').map((om) => om * this.dt) : undefined;
       const fr = dfreqrespZpkRaw(this.zerosList, this.polesList, this.gain, wSample, n, false);
-      return freqRespToBode(
-        fr.w.map((om) => om / this.dt),
-        fr.H
+      return delayedBode(
+        this,
+        fr,
+        fr.w.map((om) => om / this.dt)
       );
     }
     const fr = freqrespZpkRaw(this.zerosList, this.polesList, this.gain, w, n);
-    return freqRespToBode(fr.w, fr.H);
+    return delayedBode(this, fr, fr.w.slice());
   }
 
   /** Compute step response. */
@@ -1492,6 +1563,50 @@ export class ZerosPolesGainModel {
       ioDelay: this.ioDelay,
     };
   }
+}
+
+/**
+ * Delay-free form of a discrete-time model: its delays become poles at `z = 0`.
+ *
+ * Interconnections use it when the result cannot carry the delays of its parts. A model
+ * without delays comes back unchanged; continuous delays throw.
+ */
+export function absorbed<M extends LtiModel>(model: M, name: string): M;
+/** Implementation of the `absorbed` overload. */
+export function absorbed(model: LtiModel, name: string): LtiModel {
+  if (!hasDelay(model)) return model;
+  if (model.isContinuous) throw internalDelayError(name);
+  const tau = channelDelays(model);
+  if (tau.some((row) => row.some((d) => !Number.isInteger(d)))) {
+    throw new RangeError(`${name}: delays must be whole samples`);
+  }
+  const meta: LtiSystemOptions = {
+    dt: model.dt,
+    name: model.name,
+    inputName: model.inputName,
+    outputName: model.outputName,
+  };
+  const zeros = (count: number): number[] => new Array<number>(count).fill(0);
+  if (model instanceof ZerosPolesGainModel) {
+    const poles = [...model.polesList, ...zeros(tau[0][0]).map(() => ({ re: 0, im: 0 }))];
+    return new ZerosPolesGainModel(model.zerosList, poles, model.gain, meta);
+  }
+  if (model instanceof TransferFunctionModel) {
+    const den = model.denMatrix.map((row, i) => row.map((d, j) => [...d, ...zeros(tau[i][j])]));
+    return model.isSiso
+      ? new TransferFunctionModel(model.num, den[0][0], meta)
+      : new TransferFunctionModel(model.numMatrix, den, meta);
+  }
+  const free = absorbSampleDelays(model);
+  return new StateSpaceModel(free.A, free.B, free.C, free.D, meta);
+}
+
+/**
+ * The model itself when its delays act on whole inputs and outputs, which leaves norms and
+ * transmission zeros unchanged; else its delay-free form (see {@link absorbed}).
+ */
+export function withSeparableDelays<M extends LtiModel>(model: M, name: string): M {
+  return separateDelays(channelDelays(model)) === undefined ? absorbed(model, name) : model;
 }
 
 /** SciPy-named alias of {@link ZerosPolesGainModel} (`scipy.signal.ZerosPolesGain`). */

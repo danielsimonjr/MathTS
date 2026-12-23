@@ -23,6 +23,10 @@ export interface FEMeshBoundaryEdge {
   readonly mid?: number;
   /** 1-based geometric edge ID. */
   readonly edgeID: number;
+  /** Parameter of `n1` on the geometric edge, from `0` at its start to `1` at its end. */
+  readonly s1?: number;
+  /** Parameter of `n2` on the geometric edge. */
+  readonly s2?: number;
   /** 1-based face/subdomain ID on the left side (`0` if exterior). */
   readonly leftFace: number;
   /** 1-based face/subdomain ID on the right side (`0` if exterior). */
@@ -321,8 +325,8 @@ export class FEMesh {
       const be = this.BoundaryEdges[i];
       e[0][i] = be.n1;
       e[1][i] = be.n2;
-      e[2][i] = 0;
-      e[3][i] = 1;
+      e[2][i] = be.s1 ?? 0;
+      e[3][i] = be.s2 ?? 1;
       e[4][i] = be.edgeID;
       e[5][i] = be.leftFace;
       e[6][i] = be.rightFace;

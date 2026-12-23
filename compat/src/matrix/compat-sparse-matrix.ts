@@ -134,8 +134,7 @@ function normalizeSparseArrayCells(data: unknown[], datatype?: string): unknown[
   );
   const rows: unknown[][] = Array.from(data, () => []);
   for (let column = 0; column < width; column++) {
-    for (let i = 0; i < data.length; i++) {
-      const row = data[i];
+    for (const [i, row] of data.entries()) {
       if (Array.isArray(row) && column >= row.length) continue;
       const cell = Array.isArray(row) ? row[column] : row;
       if (datatype === undefined) {

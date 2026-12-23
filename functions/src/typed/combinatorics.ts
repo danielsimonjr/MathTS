@@ -200,3 +200,59 @@ export {
   type SymmetricKeyOptions,
   type SymmetricKeyResult,
 } from '../combinatorics/discrete-algorithms.js';
+
+// Discrete math part 2: permutation tools, SAT counts, sets, Turing machines, proofs, groups (#1664)
+export {
+  permutationCyclesQ,
+  permutationGroup,
+  permutationLength,
+  permutationList,
+  permutationListQ,
+  permutationMax,
+  permutationMin,
+  permutationOrder,
+  permutationPower,
+  permutationProduct,
+  permutationReplace,
+  permutationSupport,
+  rightCosetRepresentative,
+  symmetricGroup,
+  type PointExpression,
+} from '../combinatorics/permutation-tools.js';
+export {
+  majority,
+  satisfiabilityCount,
+  satisfiabilityInstances,
+  unateQ,
+} from '../combinatorics/boolean-satisfiability.js';
+export { subsetQ, symmetricDifference, uniqueElements } from '../combinatorics/list-sets.js';
+export {
+  turingMachine,
+  turingMachineRules,
+  type TuringMachineInitial,
+  type TuringMachineRule,
+  type TuringMachineRuleNumber,
+  type TuringMachineState,
+  type TuringMachineTape,
+} from '../combinatorics/turing-machine.js';
+export {
+  proofObject,
+  type ProofGraph,
+  type ProofObjectView,
+} from '../combinatorics/proof-object.js';
+export {
+  lyonsGroupLy,
+  mathieuGroupM11,
+  mathieuGroupM12,
+  mathieuGroupM22,
+  mathieuGroupM23,
+  mathieuGroupM24,
+  mcLaughlinGroupMcL,
+  monsterGroupM,
+  oNanGroupON,
+  rudvalisGroupRu,
+  suzukiGroupSuz,
+  thompsonGroupTh,
+  titsGroupT,
+} from '../combinatorics/mathieu-and-pariah-groups.js';
+export type { SporadicGeneration } from '../combinatorics/sporadic-groups.js';
