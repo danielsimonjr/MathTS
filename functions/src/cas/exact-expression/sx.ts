@@ -91,15 +91,15 @@ export function sxSym(name: string, positive = false): SxSym {
   return { kind: 'sym', key: positive ? `${name}+` : name, name, positive };
 }
 
-export const SX_ZERO = sxNum(0);
-export const SX_ONE = sxNum(1);
-export const SX_TWO = sxNum(2);
-export const SX_NEG_ONE = sxNum(-1);
-export const SX_HALF = sxNum(1, 2);
+export const SX_ZERO = /* @__PURE__ */ sxNum(0);
+export const SX_ONE = /* @__PURE__ */ sxNum(1);
+export const SX_TWO = /* @__PURE__ */ sxNum(2);
+export const SX_NEG_ONE = /* @__PURE__ */ sxNum(-1);
+export const SX_HALF = /* @__PURE__ */ sxNum(1, 2);
 /** The constant pi. */
-export const SX_PI = sxSym('pi', true);
+export const SX_PI = /* @__PURE__ */ sxSym('pi', true);
 /** The imaginary unit. */
-export const SX_I = sxSym('i');
+export const SX_I = /* @__PURE__ */ sxSym('i');
 
 /** True when `e` is the rational number 0. */
 export function sxIsZeroNum(e: Sx): boolean {

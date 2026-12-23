@@ -9,8 +9,6 @@ export {
   xcov,
   AbsoluteCorrelation,
   BlomqvistBeta,
-  mldivide,
-  mrdivide,
   type CorrCovResult,
   type CholCovResult,
   type NearCorrOptions,

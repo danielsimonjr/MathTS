@@ -152,6 +152,8 @@ export {
   colon,
   ldivide,
   unifiedMpower as mpower,
+  unifiedMldivide as mldivide,
+  unifiedMrdivide as mrdivide,
   mtimes,
   symMax,
   symMin,

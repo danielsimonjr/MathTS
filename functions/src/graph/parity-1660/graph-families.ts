@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import {
   isConstantNode,
   isFunctionNode,
@@ -436,7 +437,7 @@ export function kirchhoffGraph(matrix: NativeMatrixInput<number[][]>): Graph {
   const fn = 'kirchhoffGraph';
   const rows = finiteMatrixRows(fn, matrix);
   const n = rows.length;
-  if (n > 0 && rows[0].length !== n) throw new RangeError(`${fn}: the matrix must be square`);
+  if (n > 0 && rows[0].length !== n) throw notSquareError(`${fn}: the matrix must be square`);
   const directed = !isSymmetricMatrix(rows);
   const edges: GraphEdge[] = [];
   rows.forEach((row, i) => {

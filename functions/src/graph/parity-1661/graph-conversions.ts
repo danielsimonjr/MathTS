@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 import {
   nativeMatrixRows,
   type NativeMatrixInput,
@@ -211,7 +212,7 @@ export function weightedAdjacencyGraph(
   }
   const n = rows.length;
   for (const row of rows) {
-    if (row.length !== n) throw new RangeError(`${fn}: the matrix must be square`);
+    if (row.length !== n) throw notSquareError(`${fn}: the matrix must be square`);
     for (const w of row) {
       if (typeof w !== 'number') throw new TypeError(`${fn}: weights must be numbers`);
       if (Number.isNaN(w) || w === -Infinity) {

@@ -525,7 +525,7 @@ export function sxConstantSign(e: Sx): -1 | 0 | 1 | null {
 // Derivatives
 // ---------------------------------------------------------------------------
 
-const TWO_OVER_ROOT_PI = sxMul(SX_TWO, sxPow(SX_PI, sxNum(-1, 2)));
+const twoOverRootPi = (): Sx => sxMul(SX_TWO, sxPow(SX_PI, sxNum(-1, 2)));
 
 /** The derivative of a one-argument call with respect to its argument, or null. */
 function outerDerivative(fn: string, u: Sx): Sx | null {
@@ -583,11 +583,11 @@ function outerDerivative(fn: string, u: Sx): Sx | null {
     case 'round':
       return SX_ZERO;
     case 'erf':
-      return sxMul(TWO_OVER_ROOT_PI, sxCall('exp', sxNeg(square)));
+      return sxMul(twoOverRootPi(), sxCall('exp', sxNeg(square)));
     case 'erfc':
-      return sxNeg(sxMul(TWO_OVER_ROOT_PI, sxCall('exp', sxNeg(square))));
+      return sxNeg(sxMul(twoOverRootPi(), sxCall('exp', sxNeg(square))));
     case 'erfi':
-      return sxMul(TWO_OVER_ROOT_PI, sxCall('exp', square));
+      return sxMul(twoOverRootPi(), sxCall('exp', square));
     case 'gamma':
       return sxMul(call('gamma'), call('digamma'));
     case 'factorial':

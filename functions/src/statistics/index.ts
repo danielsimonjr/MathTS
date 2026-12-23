@@ -470,8 +470,6 @@ export {
   xcov,
   AbsoluteCorrelation,
   BlomqvistBeta,
-  mldivide,
-  mrdivide,
 } from './association/correlation-extra.js';
 export type {
   CorrCovResult,

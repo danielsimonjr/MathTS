@@ -81,7 +81,7 @@ const minOrder = (a: BigRat | null, b: BigRat | null): BigRat | null =>
 
 /** The logarithm of the expansion symbol, as a symbol of its own inside the coefficients. */
 const LOG_T = 'log_t_';
-const LOG_SYMBOL = sxSym(LOG_T);
+const LOG_SYMBOL = /* @__PURE__ */ sxSym(LOG_T);
 
 /** Settings of one expansion. */
 interface Context {

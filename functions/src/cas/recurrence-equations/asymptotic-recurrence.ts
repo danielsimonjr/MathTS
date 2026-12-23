@@ -137,7 +137,13 @@ function extend(
   return extend(coefficients, slope, p, [...head, SX_ZERO], length, mult);
 }
 
-const B2 = [sxNum(1, 12), sxNum(-1, 720), sxNum(1, 30240), sxNum(-1, 1209600), sxNum(1, 47900160)];
+const B2 = [
+  /* @__PURE__ */ sxNum(1, 12),
+  /* @__PURE__ */ sxNum(-1, 720),
+  /* @__PURE__ */ sxNum(1, 30240),
+  /* @__PURE__ */ sxNum(-1, 1209600),
+  /* @__PURE__ */ sxNum(1, 47900160),
+];
 
 /**
  * The sequence with a given ratio: `gamma(n)^slope*L^n*exp(...)*n^theta*(1 + ...)`, with terms to

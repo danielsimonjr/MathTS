@@ -63,8 +63,8 @@ export interface SeriesOptions {
 
 const STEP = 't_series_';
 const PLACE = 'u_series_';
-const STEP_SYMBOL = sxSym(STEP, true);
-const PLACE_SYMBOL = sxSym(PLACE, true);
+const STEP_SYMBOL = /* @__PURE__ */ sxSym(STEP, true);
+const PLACE_SYMBOL = /* @__PURE__ */ sxSym(PLACE, true);
 const ONE: BigRat = { num: 1n, den: 1n };
 const intRat = (n: number): BigRat => ({ num: BigInt(n), den: 1n });
 

@@ -69,8 +69,8 @@ export class UndecidedLimitError extends RangeError {
 const Z = 'z_inf_';
 const W = 'w_small_';
 /** The symbol that tends to infinity. */
-export const LIMIT_SYMBOL = sxSym(Z, true);
-const W_SYMBOL = sxSym(W, true);
+export const LIMIT_SYMBOL = /* @__PURE__ */ sxSym(Z, true);
+const W_SYMBOL = /* @__PURE__ */ sxSym(W, true);
 
 const finite = (value: Sx): LimitValue => ({ kind: 'finite', value });
 const infinite = (sign: 1 | -1): LimitValue => ({ kind: 'infinite', sign });

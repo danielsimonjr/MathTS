@@ -98,8 +98,16 @@ function realCubeRoot(a: Sx): Sx {
   return sxConstantSign(a) === -1 ? sxNeg(sxPow(tidy(sxNeg(a)), third)) : sxPow(a, third);
 }
 
-const OMEGA = sxExpand(sxAdd(sxNum(-1, 2), sxMul(SX_HALF, sxSqrt(sxNum(3)), SX_I)));
-const OMEGA2 = sxExpand(sxSub(sxNum(-1, 2), sxMul(SX_HALF, sxSqrt(sxNum(3)), SX_I)));
+let cubeRootsOfUnity: readonly [Sx, Sx] | undefined;
+
+/** The two complex cube roots of 1. Built on first use, so that a bundle can drop this module. */
+function omegas(): readonly [Sx, Sx] {
+  if (cubeRootsOfUnity) return cubeRootsOfUnity;
+  const half = sxNum(-1, 2);
+  const imaginary = sxMul(SX_HALF, sxSqrt(sxNum(3)), SX_I);
+  cubeRootsOfUnity = [sxExpand(sxAdd(half, imaginary)), sxExpand(sxSub(half, imaginary))];
+  return cubeRootsOfUnity;
+}
 
 /** The roots of `t^3 + p*t + q`; the first one is real when `p` and `q` are real constants. */
 function depressedCubic(p: Sx, q: Sx, form: CubicForm): Sx[] {
@@ -132,10 +140,11 @@ function depressedCubic(p: Sx, q: Sx, form: CubicForm): Sx[] {
   }
   const u = sxPow(tidy(sxSub(sxSqrt(disc), sxMul(SX_HALF, q))), sxNum(1, 3));
   const v = sxMul(sxNum(-1, 3), p, sxPow(u, SX_NEG_ONE));
+  const [omega, omega2] = omegas();
   return [
     sxAdd(u, v),
-    sxAdd(sxMul(OMEGA, u), sxMul(OMEGA2, v)),
-    sxAdd(sxMul(OMEGA2, u), sxMul(OMEGA, v)),
+    sxAdd(sxMul(omega, u), sxMul(omega2, v)),
+    sxAdd(sxMul(omega2, u), sxMul(omega, v)),
   ];
 }
 
