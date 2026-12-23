@@ -301,7 +301,7 @@ export class BatchExecutor {
         await this.context.getDevice().queue.onSubmittedWorkDone();
         this.releasePendingUniforms();
       } else {
-        this.releasePendingUniformsWhenIdle();
+        this.releasePendingUniforms(true);
       }
 
       return {
@@ -337,30 +337,24 @@ export class BatchExecutor {
       this.context.submitCommands([commandBuffer]);
 
       this.operations = [];
-      this.releasePendingUniformsWhenIdle();
+      this.releasePendingUniforms(true);
     } catch {
       this.releasePendingUniforms();
       // Fire and forget - errors are ignored
     }
   }
 
-  /** Return uniform buffers acquired while encoding the last batch to the pool. */
-  private releasePendingUniforms(): void {
-    for (const buffer of this.pendingUniformBuffers) {
-      this.bufferPool.release(buffer);
-    }
-    this.pendingUniformBuffers = [];
-  }
-
-  /** Release this batch's uniforms after the GPU finishes the submitted work. */
-  private releasePendingUniformsWhenIdle(): void {
+  /** Return this batch's uniform buffers now, or after the submitted work finishes. */
+  private releasePendingUniforms(whenIdle = false): void {
     const pending = this.pendingUniformBuffers;
     this.pendingUniformBuffers = [];
     const release = (): void => {
-      for (const buffer of pending) {
-        this.bufferPool.release(buffer);
-      }
+      for (const buffer of pending) this.bufferPool.release(buffer);
     };
+    if (!whenIdle) {
+      release();
+      return;
+    }
     try {
       void this.context.getDevice().queue.onSubmittedWorkDone().then(release, release);
     } catch {
