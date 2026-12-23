@@ -300,7 +300,23 @@ interface DmsIndex {
   readonly secEndAt: Int32Array;
 }
 
-/** Precompute whitespace skips and `\d+(?:\.\d+)?` ends so each later check is constant time. */
+/**
+ * Precompute the pieces the previous symbol pattern matched by backtracking.
+ *
+ * - `nextNonSpace[i]` is the first index `>= i` that is not DMS whitespace, which is the `\s*`
+ *   the pattern allowed before a mark or the next field.
+ * - `numberEnd[i]` is the end of `\d+(?:\.\d+)?` starting at `i`, or `-1` when `i` is not a digit.
+ *   That is one captured degrees, minutes, or seconds field.
+ * - `integerEnd[i]` is the end of the leading digit run, so a degree field can stop before the
+ *   fraction and leave those digits for the next field, matching the pattern's backtracking.
+ * - `secStartAt[i]` / `secEndAt[i]` are the seconds field that can finish the string from `i`:
+ *   a number, then an optional seconds mark, then the end.
+ * - `prevMinuteEnd[i]` is the latest index `<= i` where a minutes field may end because the rest
+ *   of the string is either empty, a seconds field, or a minute mark followed by one of those.
+ *
+ * The colon pattern does not use these tables. `readDmsBody` reads its three fields from
+ * `numberEnd` directly.
+ */
 function indexDms(body: string): DmsIndex {
   const n = body.length;
   const nextNonSpace = new Int32Array(n + 1);
