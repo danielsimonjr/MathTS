@@ -146,17 +146,13 @@ function planChunks(
 function normalizeChunkOptions(options: ChunkOptions): Required<ChunkOptions> {
   const merged = { ...DEFAULT_CHUNK_OPTIONS, ...options };
   if (!Number.isFinite(merged.minChunkSize) || merged.minChunkSize <= 0) {
-    throw new RangeError(
-      `minChunkSize must be a positive finite number (got ${merged.minChunkSize})`
-    );
+    throw new RangeError('minChunkSize');
   }
   if (!Number.isInteger(merged.maxChunks) || merged.maxChunks < 1) {
-    throw new RangeError(`maxChunks must be a positive integer (got ${merged.maxChunks})`);
+    throw new RangeError('maxChunks');
   }
   if (!Number.isFinite(merged.targetChunkSize) || merged.targetChunkSize < 0) {
-    throw new RangeError(
-      `targetChunkSize must be a non-negative finite number (got ${merged.targetChunkSize})`
-    );
+    throw new RangeError('targetChunkSize');
   }
   return merged;
 }

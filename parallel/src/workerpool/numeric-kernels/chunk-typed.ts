@@ -13,7 +13,7 @@
  */
 function assertChunkSize(chunkSize: number): void {
   if (!Number.isInteger(chunkSize) || chunkSize < 1) {
-    throw new RangeError(`chunkSize must be a positive integer (got ${chunkSize})`);
+    throw new RangeError('chunkSize');
   }
 }
 

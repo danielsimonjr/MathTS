@@ -58,8 +58,8 @@
     "statistics/dist/analysis.js": 3473408,
     "signal/dist/index.js": 7424,
     "signal/package.json": 2304,
-    "parallel/dist/index.js": 129024,
-    "parallel/dist/worker.js": 35840,
+    "parallel/dist/index.js": 122880,
+    "parallel/dist/worker.js": 35328,
     "parallel/package.json": 2816,
     "workbook/dist/index.js": 51200,
     "workbook/package.json": 2304,
@@ -282,7 +282,7 @@
       "label": "functions barrel evaluate",
       "import": "import { evaluate } from '@danielsimonjr/mathts-functions';",
       "platform": "node",
-      "maxBytes": 3407872
+      "maxBytes": 3342336
     },
     {
       "label": "expression evaluate",

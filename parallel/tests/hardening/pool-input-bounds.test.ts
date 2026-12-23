@@ -6,6 +6,11 @@ import { MathWorkerPool } from '../../src/workerpool/pool.js';
 import { chunkTyped, chunkPairTyped } from '../../src/workerpool/numeric-kernels/chunk-typed.js';
 import { calculateOptimalChunks, chunkFloat64Array } from '../../src/strategies/chunk.js';
 import { sampleChunk } from '../../src/workerpool/chunks/distribution.js';
+import { checkedShapeProduct } from '../../src/validate.js';
+import {
+  assertMatmulBuffers,
+  matmulSequential,
+} from '../../src/workerpool/numeric-kernels/matmul-sequential.js';
 
 const require = createRequire(import.meta.url);
 
@@ -47,9 +52,9 @@ describe('vendored workerpool integer and method lookup', () => {
 describe('chunkTyped and chunk planning bounds', () => {
   it('rejects a non-positive chunk size instead of looping', () => {
     const data = Float64Array.from([1, 2, 3]);
-    expect(() => chunkTyped(data, 0)).toThrow(/positive integer/);
-    expect(() => chunkTyped(data, -2)).toThrow(/positive integer/);
-    expect(() => chunkPairTyped(data, data, 0)).toThrow(/positive integer/);
+    expect(() => chunkTyped(data, 0)).toThrow(/chunkSize/);
+    expect(() => chunkTyped(data, -2)).toThrow(/chunkSize/);
+    expect(() => chunkPairTyped(data, data, 0)).toThrow(/chunkSize/);
   });
 
   it('rejects unbounded chunk options', () => {
@@ -60,6 +65,12 @@ describe('chunkTyped and chunk planning bounds', () => {
       calculateOptimalChunks(10, { targetChunkSize: 1e-9, maxChunks: Infinity })
     ).toThrow(/maxChunks/);
     expect(() => calculateOptimalChunks(10, { targetChunkSize: -1, maxChunks: 4 })).toThrow(
+      /targetChunkSize/
+    );
+    expect(() => calculateOptimalChunks(10, { targetChunkSize: Infinity, maxChunks: 4 })).toThrow(
+      /targetChunkSize/
+    );
+    expect(() => calculateOptimalChunks(10, { targetChunkSize: Number.NaN, maxChunks: 4 })).toThrow(
       /targetChunkSize/
     );
   });
@@ -79,11 +90,20 @@ function sampleValues(result: ReturnType<typeof sampleChunk>): Float64Array {
 describe('sampleChunk distribution parameters', () => {
   it('rejects a non-positive gamma shape instead of recursing', () => {
     expect(() => sampleChunk('gamma', [-1e6, 1], 1, 1)).toThrow(/positive finite/);
+    expect(() => sampleChunk('gamma', [0, 1], 1, 1)).toThrow(/positive finite/);
+    expect(() => sampleChunk('gamma', [Infinity, 1], 1, 1)).toThrow(/positive finite/);
+    expect(() => sampleChunk('gamma', [Number.NaN, 1], 1, 1)).toThrow(/positive finite/);
   });
 
   it('rejects a non-integer sample count', () => {
     expect(() => sampleChunk('normal', [0, 1], 1, -1)).toThrow(/non-negative integer/);
     expect(() => sampleChunk('normal', [0, 1], 1, 1.5)).toThrow(/non-negative integer/);
+    expect(() => sampleChunk('normal', [0, 1], 1, Number.NaN)).toThrow(/non-negative integer/);
+    expect(() => sampleChunk('normal', [0, 1], 1, Infinity)).toThrow(/non-negative integer/);
+  });
+
+  it('returns an empty buffer for a zero sample count', () => {
+    expect(sampleValues(sampleChunk('normal', [0, 1], 1, 0)).length).toBe(0);
   });
 
   it('draws finite samples from each supported distribution', () => {
@@ -187,6 +207,30 @@ describe('ComputePool input bounds', () => {
   });
 });
 
+describe('shape product and sequential matmul bounds', () => {
+  it('rejects a shape product that is not a safe integer', () => {
+    expect(checkedShapeProduct('tensordot', [2, 3])).toBe(6);
+    expect(() => checkedShapeProduct('tensordot', [Number.MAX_SAFE_INTEGER, 2])).toThrow(
+      /shape product/
+    );
+    expect(() => checkedShapeProduct('tensordot', [-1])).toThrow(/shape/);
+    expect(() => checkedShapeProduct('tensordot', [1.5])).toThrow(/shape/);
+  });
+
+  it('rejects non-integer or negative sequential matmul dimensions', () => {
+    const a = new Float64Array(6);
+    const b = new Float64Array(6);
+    expect(() => assertMatmulBuffers(6, -2, 3, 6, 2)).toThrow(/dimensions/);
+    expect(() => assertMatmulBuffers(6, 2, -3, 6, 2)).toThrow(/dimensions/);
+    expect(() => assertMatmulBuffers(6, 2.5, 3, 6, 2)).toThrow(/dimensions/);
+    expect(() => assertMatmulBuffers(6, 2, 3, 6, -2)).toThrow(/dimensions/);
+    expect(() => assertMatmulBuffers(6, 2, 3, 6, 2.5)).toThrow(/dimensions/);
+    expect(() => matmulSequential(a, -2, 3, b, 2)).toThrow(/dimensions/);
+    expect(() => matmulSequential(a, 2, 3, b, Number.NaN)).toThrow(/dimensions/);
+    expect(() => matmulSequential(a, Infinity, 3, b, 2)).toThrow(/dimensions/);
+  });
+});
+
 describe('WorkerPool message handling', () => {
   class FakeWorker {
     public posted: { id: string }[] = [];
@@ -216,6 +260,21 @@ describe('WorkerPool message handling', () => {
     const pool = new FakePool('/* fake */', 1);
     await tick();
     expect(() => pool['handleWorkerMessage'](pool['workers'][0], null)).not.toThrow();
+    pool.terminate();
+  });
+
+  it('ignores a worker message whose id is not a string', async () => {
+    spawned = [];
+    const pool = new FakePool('/* fake */', 1);
+    await tick();
+    const pending = pool.execute({ n: 1 });
+    await tick();
+    const id = pool.created[0].posted[0].id;
+    pool['handleWorkerMessage'](pool.created[0], { id: 1, type: 'result', data: 'SPOOFED' });
+    const raced = await Promise.race([pending.then((v) => v), tick().then(() => 'pending')]);
+    expect(raced).toBe('pending');
+    pool['handleWorkerMessage'](pool.created[0], { id, type: 'result', data: 'ok' });
+    expect(await pending).toBe('ok');
     pool.terminate();
   });
 

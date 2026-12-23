@@ -19,15 +19,14 @@ export function assertSameLength(op: string, a: number, b: number): void {
  * Reject a dimension, count, or worker fan-out that is not a finite integer in range.
  * @internal
  */
-export function assertIntegerInRange(
-  op: string,
+export function boundInt(
   name: string,
   value: number,
   min: number,
   max: number = Number.MAX_SAFE_INTEGER
 ): void {
   if (!Number.isInteger(value) || value < min || value > max) {
-    throw new RangeError(`${op}: ${name} must be an integer in [${min}, ${max}] (got ${value})`);
+    throw new RangeError(name);
   }
 }
 
@@ -36,15 +35,12 @@ export function assertIntegerInRange(
  * or the product is not a safe integer.
  * @internal
  */
-export function checkedShapeSize(op: string, shape: readonly number[]): number {
+export function checkedShapeProduct(op: string, shape: readonly number[]): number {
   let size = 1;
-  for (let i = 0; i < shape.length; i++) {
-    const dim = shape[i];
-    assertIntegerInRange(op, `shape[${i}]`, dim, 0);
+  for (const dim of shape) {
+    boundInt('shape', dim, 0);
     size *= dim;
-    if (!Number.isSafeInteger(size)) {
-      throw new RangeError(`${op}: shape product exceeds Number.MAX_SAFE_INTEGER`);
-    }
+    if (!Number.isSafeInteger(size)) throw new RangeError(`${op}: shape product`);
   }
   return size;
 }

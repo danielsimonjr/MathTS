@@ -22,7 +22,7 @@ import { toArrayData, toFloat64Data, toInt32Data } from './data-guards.js';
 import { chunkPairTyped, chunkTyped } from './numeric-kernels/chunk-typed.js';
 import { fftFrameInPlace } from './numeric-kernels/fft-core.js';
 import { assertMatmulBuffers, matmulSequential } from './numeric-kernels/matmul-sequential.js';
-import { assertIntegerInRange, assertSameLength } from '../validate.js';
+import { boundInt, assertSameLength } from '../validate.js';
 import { applyUnary, UNARY_KERNELS, type UnaryFn } from './numeric-kernels/unary-kernels.js';
 import {
   _workerPairwiseSum,
@@ -474,6 +474,25 @@ export interface ParallelResult<T> {
   workersUsed: number;
 }
 
+function seqDone<T>(result: T, start: number): ParallelResult<T> {
+  return {
+    result,
+    duration: performance.now() - start,
+    chunks: 1,
+    parallelized: false,
+    workersUsed: 0,
+  };
+}
+
+function parDone<T>(
+  result: T,
+  start: number,
+  chunks: number,
+  workersUsed: number
+): ParallelResult<T> {
+  return { result, duration: performance.now() - start, chunks, parallelized: true, workersUsed };
+}
+
 /**
  * Performance metrics collected by the pool
  */
@@ -572,9 +591,9 @@ export class MathWorkerPool {
 
   constructor(config: Partial<WorkerPoolConfig> = {}) {
     this.config = { ...DEFAULT_WORKER_CONFIG, ...config };
-    assertIntegerInRange('MathWorkerPool', 'maxWorkers', this.config.maxWorkers, 1);
-    assertIntegerInRange('MathWorkerPool', 'minWorkers', this.config.minWorkers, 0);
-    assertIntegerInRange('MathWorkerPool', 'chunkSize', this.config.chunkSize, 1);
+    boundInt('maxWorkers', this.config.maxWorkers, 1);
+    boundInt('minWorkers', this.config.minWorkers, 0);
+    boundInt('chunkSize', this.config.chunkSize, 1);
   }
 
   /**
@@ -689,9 +708,9 @@ export class MathWorkerPool {
    */
   updateConfig(config: Partial<WorkerPoolConfig>): void {
     this.config = { ...this.config, ...config };
-    assertIntegerInRange('MathWorkerPool', 'maxWorkers', this.config.maxWorkers, 1);
-    assertIntegerInRange('MathWorkerPool', 'minWorkers', this.config.minWorkers, 0);
-    assertIntegerInRange('MathWorkerPool', 'chunkSize', this.config.chunkSize, 1);
+    boundInt('maxWorkers', this.config.maxWorkers, 1);
+    boundInt('minWorkers', this.config.minWorkers, 0);
+    boundInt('chunkSize', this.config.chunkSize, 1);
   }
 
   /**
@@ -942,13 +961,7 @@ export class MathWorkerPool {
 
     if (!this.shouldParallelize(a.length, options)) {
       const result = _workerPairwiseDot(a, b);
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const chunkPairs = this.chunkPairFloat64Array(a, b, options);
@@ -966,13 +979,12 @@ export class MathWorkerPool {
 
     const result = _workerPairwiseSum(partialDots);
 
-    return {
+    return parDone(
       result,
-      duration: performance.now() - start,
-      chunks: chunkPairs.length,
-      parallelized: true,
-      workersUsed: Math.min(chunkPairs.length, stats.totalWorkers),
-    };
+      start,
+      chunkPairs.length,
+      Math.min(chunkPairs.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -1008,13 +1020,7 @@ export class MathWorkerPool {
             break;
         }
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const chunkPairs = this.chunkPairFloat64Array(a, b, options);
@@ -1032,13 +1038,12 @@ export class MathWorkerPool {
 
     const combined = this.combineArrayBuffers(results, a.length);
 
-    return {
-      result: combined,
-      duration: performance.now() - start,
-      chunks: chunkPairs.length,
-      parallelized: true,
-      workersUsed: Math.min(chunkPairs.length, stats.totalWorkers),
-    };
+    return parDone(
+      combined,
+      start,
+      chunkPairs.length,
+      Math.min(chunkPairs.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -1057,13 +1062,7 @@ export class MathWorkerPool {
       for (let i = 0; i < data.length; i++) {
         result[i] = data[i] * scalar;
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const chunks = this.chunkFloat64Array(data, options);
@@ -1081,13 +1080,7 @@ export class MathWorkerPool {
 
     const combined = this.combineArrayBuffers(results, data.length);
 
-    return {
-      result: combined,
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, stats.totalWorkers),
-    };
+    return parDone(combined, start, chunks.length, Math.min(chunks.length, stats.totalWorkers));
   }
 
   // =========================================================================
@@ -1140,13 +1133,7 @@ export class MathWorkerPool {
           for (let i = 0; i < a.length; i++) result[i] = a[i] >>> b[i];
           break;
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const chunkPairs = this.chunkPairInt32Array(a, b, options);
@@ -1164,13 +1151,12 @@ export class MathWorkerPool {
 
     const combined = this.combineInt32Buffers(results, a.length);
 
-    return {
-      result: combined,
-      duration: performance.now() - start,
-      chunks: chunkPairs.length,
-      parallelized: true,
-      workersUsed: Math.min(chunkPairs.length, stats.totalWorkers),
-    };
+    return parDone(
+      combined,
+      start,
+      chunkPairs.length,
+      Math.min(chunkPairs.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -1210,13 +1196,7 @@ export class MathWorkerPool {
           for (let i = 0; i < a.length; i++) result[i] = a[i] >>> scalar;
           break;
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const chunks = this.chunkInt32Array(a, options);
@@ -1234,13 +1214,7 @@ export class MathWorkerPool {
 
     const combined = this.combineInt32Buffers(results, a.length);
 
-    return {
-      result: combined,
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, stats.totalWorkers),
-    };
+    return parDone(combined, start, chunks.length, Math.min(chunks.length, stats.totalWorkers));
   }
 
   /**
@@ -1255,13 +1229,7 @@ export class MathWorkerPool {
       for (let i = 0; i < a.length; i++) {
         result[i] = ~a[i];
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const chunks = this.chunkInt32Array(a, options);
@@ -1279,13 +1247,7 @@ export class MathWorkerPool {
 
     const combined = this.combineInt32Buffers(results, a.length);
 
-    return {
-      result: combined,
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, stats.totalWorkers),
-    };
+    return parDone(combined, start, chunks.length, Math.min(chunks.length, stats.totalWorkers));
   }
 
   // =========================================================================
@@ -1311,22 +1273,13 @@ export class MathWorkerPool {
   ): Promise<ParallelResult<Float64Array>> {
     a = toFloat64Data('matmul', a);
     b = toFloat64Data('matmul', b);
-    assertIntegerInRange('matmul', 'aRows', aRows, 0);
-    assertIntegerInRange('matmul', 'aCols', aCols, 0);
-    assertIntegerInRange('matmul', 'bCols', bCols, 0);
     assertMatmulBuffers(a.length, aRows, aCols, b.length, bCols);
     const resultSize = aRows * bCols;
     const start = performance.now();
 
     if (!this.shouldParallelize(resultSize, options)) {
       const result = matmulSequential(a, aRows, aCols, b, bCols);
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     // Distribute rows across workers. Each task gets only its own block of A's rows (a slice
@@ -1364,13 +1317,7 @@ export class MathWorkerPool {
       offset += chunk.length;
     }
 
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: tasks.length,
-      parallelized: true,
-      workersUsed: tasks.length,
-    };
+    return parDone(result, start, tasks.length, tasks.length);
   }
 
   /**
@@ -1383,8 +1330,8 @@ export class MathWorkerPool {
     options?: TaskOptions
   ): Promise<ParallelResult<Float64Array>> {
     data = toFloat64Data('transpose', data);
-    assertIntegerInRange('transpose', 'rows', rows, 0);
-    assertIntegerInRange('transpose', 'cols', cols, 0);
+    boundInt('rows', rows, 0);
+    boundInt('cols', cols, 0);
     if (data.length !== rows * cols) {
       throw new Error(`transpose: data length ${data.length} !== rows*cols (${rows * cols})`);
     }
@@ -1397,13 +1344,7 @@ export class MathWorkerPool {
           result[j * rows + i] = data[i * cols + j];
         }
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const stats = this.stats();
@@ -1450,13 +1391,7 @@ export class MathWorkerPool {
       workerIdx++;
     }
 
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: tasks.length,
-      parallelized: true,
-      workersUsed: tasks.length,
-    };
+    return parDone(result, start, tasks.length, tasks.length);
   }
 
   // =========================================================================
@@ -1474,13 +1409,7 @@ export class MathWorkerPool {
     const start = performance.now();
 
     if (!this.shouldParallelize(data.length, options)) {
-      return {
-        result: _workerExtrema(data),
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(_workerExtrema(data), start);
     }
 
     const chunks = this.chunkFloat64Array(data, options);
@@ -1503,13 +1432,12 @@ export class MathWorkerPool {
       })
     );
 
-    return {
-      result: _workerCombineExtrema(results),
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, stats.totalWorkers),
-    };
+    return parDone(
+      _workerCombineExtrema(results),
+      start,
+      chunks.length,
+      Math.min(chunks.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -1525,13 +1453,7 @@ export class MathWorkerPool {
     if (!this.shouldParallelize(data.length, options)) {
       const { mean, m2 } = welford(data, 1);
       const variance = m2 / data.length;
-      return {
-        result: { mean, variance, std: stdOfSquaredDeviations(data, m2, data.length) },
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone({ mean, variance, std: stdOfSquaredDeviations(data, m2, data.length) }, start);
     }
 
     const chunks = this.chunkFloat64Array(data, options);
@@ -1562,17 +1484,12 @@ export class MathWorkerPool {
 
     const variance = totalM2 / totalCount;
 
-    return {
-      result: {
-        mean: totalMean,
-        variance,
-        std: stdOfSquaredDeviations(data, totalM2, totalCount),
-      },
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, stats.totalWorkers),
-    };
+    return parDone(
+      { mean: totalMean, variance, std: stdOfSquaredDeviations(data, totalM2, totalCount) },
+      start,
+      chunks.length,
+      Math.min(chunks.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -1604,13 +1521,7 @@ export class MathWorkerPool {
     const start = performance.now();
 
     if (!this.shouldParallelize(a.length, options)) {
-      return {
-        result: _workerCombineScaledSsq([_workerScaledSsqDiff(a, b)]),
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(_workerCombineScaledSsq([_workerScaledSsqDiff(a, b)]), start);
     }
 
     const chunkPairs = this.chunkPairFloat64Array(a, b, options);
@@ -1626,13 +1537,12 @@ export class MathWorkerPool {
       )
     );
 
-    return {
-      result: _workerCombineScaledSsq(partialDistances),
-      duration: performance.now() - start,
-      chunks: chunkPairs.length,
-      parallelized: true,
-      workersUsed: Math.min(chunkPairs.length, stats.totalWorkers),
-    };
+    return parDone(
+      _workerCombineScaledSsq(partialDistances),
+      start,
+      chunkPairs.length,
+      Math.min(chunkPairs.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -1651,13 +1561,7 @@ export class MathWorkerPool {
 
     if (!this.shouldParallelize(data.length, options)) {
       const result = applyUnary(fn, data);
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const chunks = this.chunkFloat64Array(data, options);
@@ -1675,13 +1579,7 @@ export class MathWorkerPool {
 
     const combined = this.combineArrayBuffers(results, data.length);
 
-    return {
-      result: combined,
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, stats.totalWorkers),
-    };
+    return parDone(combined, start, chunks.length, Math.min(chunks.length, stats.totalWorkers));
   }
 
   /**
@@ -1706,13 +1604,7 @@ export class MathWorkerPool {
       for (let i = 0; i < data.length; i++) {
         result[i] = fn(data[i]);
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const chunks = this.chunkFloat64Array(data, options);
@@ -1730,13 +1622,7 @@ export class MathWorkerPool {
 
     const combined = this.combineArrayBuffers(results, data.length);
 
-    return {
-      result: combined,
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, stats.totalWorkers),
-    };
+    return parDone(combined, start, chunks.length, Math.min(chunks.length, stats.totalWorkers));
   }
 
   /**
@@ -1765,13 +1651,7 @@ export class MathWorkerPool {
       for (let i = 0; i < a.length; i++) {
         result[i] = fn(a[i], b[i]);
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const chunkPairs = this.chunkPairFloat64Array(a, b, options);
@@ -1789,13 +1669,12 @@ export class MathWorkerPool {
 
     const combined = this.combineArrayBuffers(results, a.length);
 
-    return {
-      result: combined,
-      duration: performance.now() - start,
-      chunks: chunkPairs.length,
-      parallelized: true,
-      workersUsed: Math.min(chunkPairs.length, stats.totalWorkers),
-    };
+    return parDone(
+      combined,
+      start,
+      chunkPairs.length,
+      Math.min(chunkPairs.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -1828,10 +1707,10 @@ export class MathWorkerPool {
   ): Promise<ParallelResult<{ real: Float64Array; imag: Float64Array }>> {
     real = toFloat64Data('fftBatch', real);
     imag = toFloat64Data('fftBatch', imag);
-    assertIntegerInRange('fftBatch', 'frameCount', frameCount, 0);
-    assertIntegerInRange('fftBatch', 'frameLength', frameLength, 1);
+    boundInt('frameCount', frameCount, 0);
+    boundInt('frameLength', frameLength, 1);
     if ((frameLength & (frameLength - 1)) !== 0) {
-      throw new RangeError(`fftBatch: frameLength must be a power of two (got ${frameLength})`);
+      throw new RangeError('power of two');
     }
     const start = performance.now();
     const total = frameCount * frameLength;
@@ -1851,13 +1730,7 @@ export class MathWorkerPool {
       for (let f = 0; f < frameCount; f++) {
         fftFrameInPlace(r, im, f * frameLength, frameLength, inverse);
       }
-      return {
-        result: { real: r, imag: im },
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone({ real: r, imag: im }, start);
     }
 
     // Distribute whole frames across workers as contiguous groups.
@@ -1894,13 +1767,12 @@ export class MathWorkerPool {
       outImag.set(flat.subarray(elemCount, elemCount * 2), frameStart * frameLength);
     }
 
-    return {
-      result: { real: outReal, imag: outImag },
-      duration: performance.now() - start,
-      chunks: tasks.length,
-      parallelized: true,
-      workersUsed: Math.min(tasks.length, stats.totalWorkers),
-    };
+    return parDone(
+      { real: outReal, imag: outImag },
+      start,
+      tasks.length,
+      Math.min(tasks.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -1921,10 +1793,10 @@ export class MathWorkerPool {
     options?: TaskOptions
   ): Promise<ParallelResult<Float64Array>> {
     points = toFloat64Data('distanceMatrix', points);
-    assertIntegerInRange('distanceMatrix', 'n', n, 0);
-    assertIntegerInRange('distanceMatrix', 'dim', dim, 0);
+    boundInt('n', n, 0);
+    boundInt('dim', dim, 0);
     if (points.length !== n * dim) {
-      throw new Error(`distanceMatrix: points length ${points.length} !== n*dim (${n * dim})`);
+      throw new Error('points length');
     }
     const start = performance.now();
     const resultSize = n * n;
@@ -1941,13 +1813,7 @@ export class MathWorkerPool {
           result[i * n + j] = Math.sqrt(sum);
         }
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const stats = this.stats();
@@ -1979,13 +1845,7 @@ export class MathWorkerPool {
       offset += chunk.length;
     }
 
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: tasks.length,
-      parallelized: true,
-      workersUsed: tasks.length,
-    };
+    return parDone(result, start, tasks.length, tasks.length);
   }
 
   /**
@@ -2048,13 +1908,7 @@ export class MathWorkerPool {
           else if (s < 0) Q++;
         }
       }
-      return {
-        result: { P, Q },
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone({ P, Q }, start);
     }
 
     const numWorkers = Math.max(1, this.config.maxWorkers);
@@ -2077,13 +1931,7 @@ export class MathWorkerPool {
       Q += q;
     }
 
-    return {
-      result: { P, Q },
-      duration: performance.now() - start,
-      chunks: tasks.length,
-      parallelized: true,
-      workersUsed: tasks.length,
-    };
+    return parDone({ P, Q }, start, tasks.length, tasks.length);
   }
 
   /**
@@ -2121,13 +1969,7 @@ export class MathWorkerPool {
           }
         }
       }
-      return {
-        result: k === maxPairs ? out : out.slice(0, k),
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(k === maxPairs ? out : out.slice(0, k), start);
     }
 
     const numWorkers = Math.max(1, this.config.maxWorkers);
@@ -2149,13 +1991,7 @@ export class MathWorkerPool {
       offset += c.length;
     }
 
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: tasks.length,
-      parallelized: true,
-      workersUsed: tasks.length,
-    };
+    return parDone(result, start, tasks.length, tasks.length);
   }
 
   /**
@@ -2202,13 +2038,7 @@ export class MathWorkerPool {
           histogram[binIdx]++;
         }
       }
-      return {
-        result: histogram,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(histogram, start);
     }
 
     const chunks = this.chunkFloat64Array(data, options);
@@ -2232,13 +2062,12 @@ export class MathWorkerPool {
       }
     }
 
-    return {
-      result: histogram,
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, statsInfo.totalWorkers),
-    };
+    return parDone(
+      histogram,
+      start,
+      chunks.length,
+      Math.min(chunks.length, statsInfo.totalWorkers)
+    );
   }
 
   /**
@@ -2253,8 +2082,8 @@ export class MathWorkerPool {
   ): Promise<ParallelResult<Float64Array>> {
     matrix = toFloat64Data('matvec', matrix);
     vector = toFloat64Data('matvec', vector);
-    assertIntegerInRange('matvec', 'rows', rows, 0);
-    assertIntegerInRange('matvec', 'cols', cols, 0);
+    boundInt('rows', rows, 0);
+    boundInt('cols', cols, 0);
     if (cols !== vector.length) {
       throw new Error(`Matrix columns (${cols}) must match vector length (${vector.length})`);
     }
@@ -2273,13 +2102,7 @@ export class MathWorkerPool {
         }
         result[i] = sum;
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const stats = this.stats();
@@ -2312,13 +2135,7 @@ export class MathWorkerPool {
       offset += chunk.length;
     }
 
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: tasks.length,
-      parallelized: true,
-      workersUsed: tasks.length,
-    };
+    return parDone(result, start, tasks.length, tasks.length);
   }
 
   /**
@@ -2341,13 +2158,7 @@ export class MathWorkerPool {
           result[i * b.length + j] = a[i] * b[j];
         }
       }
-      return {
-        result,
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(result, start);
     }
 
     const stats = this.stats();
@@ -2380,13 +2191,7 @@ export class MathWorkerPool {
       offset += chunk.length;
     }
 
-    return {
-      result,
-      duration: performance.now() - start,
-      chunks: tasks.length,
-      parallelized: true,
-      workersUsed: tasks.length,
-    };
+    return parDone(result, start, tasks.length, tasks.length);
   }
 
   /**
@@ -2402,13 +2207,10 @@ export class MathWorkerPool {
 
     if (!this.shouldParallelize(data.length, options)) {
       const index = data.findIndex(predicate);
-      return {
-        result: index === -1 ? { found: false } : { found: true, value: data[index], index },
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(
+        index === -1 ? { found: false } : { found: true, value: data[index], index },
+        start
+      );
     }
 
     const chunkSize = this.workerChunkSize(data.length, options);
@@ -2429,23 +2231,16 @@ export class MathWorkerPool {
     // Find the first match across all chunks
     for (const result of results) {
       if (result.found) {
-        return {
-          result,
-          duration: performance.now() - start,
-          chunks: chunks.length,
-          parallelized: true,
-          workersUsed: Math.min(chunks.length, stats.totalWorkers),
-        };
+        return parDone(result, start, chunks.length, Math.min(chunks.length, stats.totalWorkers));
       }
     }
 
-    return {
-      result: { found: false },
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, stats.totalWorkers),
-    };
+    return parDone(
+      { found: false },
+      start,
+      chunks.length,
+      Math.min(chunks.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -2512,26 +2307,19 @@ export class MathWorkerPool {
     const start = performance.now();
 
     if (!this.shouldParallelize(length, options)) {
-      return {
-        result: spec.sequential(),
-        duration: performance.now() - start,
-        chunks: 1,
-        parallelized: false,
-        workersUsed: 0,
-      };
+      return seqDone(spec.sequential(), start);
     }
 
     const chunks = spec.chunks();
     const stats = this.stats();
     const parts = await Promise.all(chunks.map((chunk) => spec.send(chunk)));
 
-    return {
-      result: spec.combine(parts),
-      duration: performance.now() - start,
-      chunks: chunks.length,
-      parallelized: true,
-      workersUsed: Math.min(chunks.length, stats.totalWorkers),
-    };
+    return parDone(
+      spec.combine(parts),
+      start,
+      chunks.length,
+      Math.min(chunks.length, stats.totalWorkers)
+    );
   }
 
   /**
@@ -2639,7 +2427,7 @@ export class MathWorkerPool {
    */
   private workerChunkSize(dataLength: number, options?: TaskOptions): number {
     if (options?.chunkSize !== undefined) {
-      assertIntegerInRange('chunkSize', 'chunkSize', options.chunkSize, 1);
+      boundInt('chunkSize', options.chunkSize, 1);
       return options.chunkSize;
     }
     if (dataLength <= 0) return 1;
@@ -2694,7 +2482,7 @@ export class MathWorkerPool {
 
   private chunkArray<T>(arr: T[], chunkSize?: number): T[][] {
     const size = chunkSize ?? this.config.chunkSize;
-    assertIntegerInRange('chunkArray', 'chunkSize', size, 1);
+    boundInt('chunkSize', size, 1);
     const chunks: T[][] = [];
     for (let i = 0; i < arr.length; i += size) {
       chunks.push(arr.slice(i, i + size));

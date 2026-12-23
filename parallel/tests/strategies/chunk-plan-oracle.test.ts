@@ -245,7 +245,7 @@ describe('chunk planning oracle (pre-merge pin)', () => {
 
   it('rejects a zero minChunkSize and non-integer maxChunks', () => {
     expect(() => chunkArray([7], { minChunkSize: 0, maxChunks: 4, balanced: false })).toThrow(
-      /minChunkSize must be a positive finite number/
+      /minChunkSize/
     );
     expect(() =>
       chunkFloat64Array(new Float64Array(10), {
@@ -254,7 +254,7 @@ describe('chunk planning oracle (pre-merge pin)', () => {
         targetChunkSize: 0.5,
         balanced: true,
       })
-    ).toThrow(/maxChunks must be a positive integer/);
+    ).toThrow(/maxChunks/);
   });
 
   it('fractional targetChunkSize still plans an integer chunk count', () => {

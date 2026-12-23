@@ -225,13 +225,9 @@ export class WorkerPool {
   private handleWorkerMessage(worker: PoolWorker, raw: unknown): void {
     this.readyWorkers.add(worker);
     this.startupFailures = 0;
-    if (raw === null || typeof raw !== 'object') {
-      return;
-    }
+    if (raw === null || typeof raw !== 'object') return;
     const message = raw as WorkerMessage;
-    if (typeof message.id !== 'string') {
-      return;
-    }
+    if (typeof message.id !== 'string') return;
     const task = this.activeTasks.get(message.id);
     if (!task) {
       // The task is gone (timed out or rejected) but the worker is still a member of the
@@ -264,9 +260,7 @@ export class WorkerPool {
     } else if (message.type === 'error') {
       task.reject(new Error(message.error || 'Worker error'));
     } else {
-      task.reject(
-        new Error(`Worker message type must be 'result' or 'error' (got ${String(message.type)})`)
-      );
+      task.reject(new Error('message type'));
     }
 
     // Return worker to pool and process next task
@@ -364,23 +358,18 @@ export class WorkerPool {
     };
 
     try {
-      if (task.transferables && task.transferables.length > 0) {
-        worker.postMessage(message, task.transferables);
-      } else {
-        worker.postMessage(message);
-      }
+      if (task.transferables?.length) worker.postMessage(message, task.transferables);
+      else worker.postMessage(message);
     } catch (err) {
       this.activeTasks.delete(task.id);
       this.clearTaskTimer(task);
-      const reason = err instanceof Error ? err : new Error(String(err));
-      task.reject(reason);
+      task.reject(err instanceof Error ? err : new Error(String(err)));
       if (
         this.workers.includes(worker) &&
         !this.availableWorkers.includes(worker) &&
         !this.isBusy(worker)
-      ) {
+      )
         this.availableWorkers.push(worker);
-      }
       this.processQueue();
     }
   }
