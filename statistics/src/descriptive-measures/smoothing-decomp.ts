@@ -81,7 +81,7 @@ function parseSmoothOmitNaN(
     if (opts.nanFlag === 'includenan' || opts.nanFlag === 'includemissing') return false;
     throw new TypeError(`${fnName}: invalid nanFlag "${String(opts.nanFlag)}"`);
   }
-  const skip = readSkip(opts);
+  const skip = readSkip({ skipNaN: opts.skipNaN, skipna: opts.skipna });
   return skip ?? true;
 }
 

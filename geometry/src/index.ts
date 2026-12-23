@@ -80,6 +80,267 @@ export {
 
 export * from './shapes.js';
 
+export type {
+  BallRegion,
+  BoundaryMeshRegionObject,
+  CSGOperation,
+  CSGRegionObject,
+  CSGTreeNode,
+  CircleRegion,
+  DiscreteMeshRegionObject,
+  GeometricRegionSpec,
+  LinearFractionalTransformObject,
+  MeshCells,
+  PlanarPolygonRegionObject,
+  RegionKind,
+  SolidPolyhedronRegionObject,
+  SphereRegion,
+  TriangleRegion,
+} from './regions/region-types.js';
+
+export {
+  affineHalfSpace,
+  affineSpace,
+  annulus,
+  boundaryMeshRegionQ,
+  boundedRegionQ,
+  canonicalizeRegion,
+  cone,
+  conicHullRegion,
+  constantRegionQ,
+  convexRegionQ,
+  csgRegion,
+  csgRegionQ,
+  csgRegionTree,
+  cuboid,
+  cylinder,
+  diskSegment,
+  ellipsoid,
+  emptyRegion,
+  filledTorus,
+  fullRegion,
+  halfPlane,
+  hyperplane,
+  infinitePlane,
+  inverseTransformedRegion,
+} from './regions/region-primitives.js';
+export type {
+  AffineHalfSpaceRegion,
+  AffineSpaceRegion,
+  AnnulusRegion,
+  ConeRegion,
+  ConicHullRegionObject,
+  CuboidRegion,
+  CylinderRegion,
+  DiskSegmentRegion,
+  EllipsoidRegion,
+  EmptyRegionObject,
+  FilledTorusRegion,
+  FullRegionObject,
+  HalfPlaneRegion,
+  HyperplaneRegion,
+  InfinitePlaneRegion,
+  InverseTransformedRegionObject,
+} from './regions/region-primitives.js';
+
+export {
+  aasTriangle,
+  asaTriangle,
+  canonicalizePolygon,
+  circleThrough,
+  circumscribedBall,
+  circumsphere,
+  collinearPoints,
+  coplanarPoints,
+  crossingCount,
+  crossingPolygon,
+  eulerAngles,
+  innerPolygon,
+  inscribedBall,
+  insphere,
+} from './regions/triangles-spheres-predicates.js';
+export type {
+  CrossingCountOptions,
+  EulerOrderSpec,
+} from './regions/triangles-spheres-predicates.js';
+
+export {
+  adjacentMeshCells,
+  arrayMesh,
+  augmentedPolyhedron,
+  beveledPolyhedron,
+  boundaryDiscretizeRegion,
+  boundaryMesh,
+  canonicalizePolyhedron,
+  concaveHullMesh,
+  connectedMeshComponents,
+  convexPolyhedronQ,
+  dimensionalMeshComponents,
+  discretizeRegion,
+  dualPolyhedron,
+  eulerCharacteristic,
+  findMeshDefects,
+  gradientFittedMesh,
+  innerPolyhedron,
+} from './regions/meshes-polyhedra.js';
+export type {
+  AdjacentMeshCellsOptions,
+  DualPolyhedronOptions,
+  GradientFittedMeshOptions,
+  MeshCellSpec,
+  MeshDefectsResult,
+  RegionDiscretizeOptions,
+} from './regions/meshes-polyhedra.js';
+
+export { cantorMesh, findCurvePath, hilbertCurve, kochCurve } from './regions/fractals-curves.js';
+export type { FindCurvePathOptions } from './regions/fractals-curves.js';
+
+export {
+  binaryDistance,
+  canonicalWarpingDistance,
+  damerauLevenshteinDistance,
+  diceDissimilarity,
+  distanceTransform,
+  featureDistance,
+  geodesicClosing,
+  geodesicDilation,
+  geodesicErosion,
+  geodesicOpening,
+  geometricMeanFilter,
+  jaccardDissimilarity,
+} from './regions/distances-morphology.js';
+export type {
+  CanonicalWarpingOptions,
+  DistanceTransformMetric,
+  FeatureDistanceOptions,
+  GeodesicMorphologyOptions,
+} from './regions/distances-morphology.js';
+
+export {
+  astroAngularSeparation,
+  astroPosition,
+  geoBoundingBox,
+  geoBounds,
+  geoDestination,
+  geoDirection,
+  geoDisplacement,
+  geoPosition,
+  latitude,
+  latitudeLongitude,
+  longitude,
+} from './regions/geodesy-astro.js';
+export type {
+  AstroFrame,
+  AstroPositionObject,
+  AstroPositionOptions,
+  AstroSeparationOptions,
+  GeoBoundingBoxResult,
+  GeoDisplacementObject,
+  GeoModel,
+  GeoOptions,
+  GeoPositionInput,
+  GeoPositionObject,
+} from './regions/geodesy-astro.js';
+
+export {
+  annotation,
+  geometricAssertion,
+  geometricSolveValues,
+  geometricStep,
+  geometricTest,
+  geometricTransformation,
+  inverseFunction,
+  linearFractionalTransform,
+} from './regions/scene-transforms.js';
+export type {
+  AffineTransformSpec,
+  AnnotationObject,
+  GeometricAssertionObject,
+  GeometricAssertionOptions,
+  GeometricConstructionSpec,
+  GeometricPropertyName,
+  GeometricSceneState,
+  GeometricSolveOptions,
+  GeometricSolveScene,
+  GeometricStepObject,
+  GeometricTransformInput,
+  InverseFunctionOptions,
+  InvertibleTransformSpec,
+  LinearFractionalBlocks,
+  TransformedRegionObject,
+} from './regions/scene-transforms.js';
+
+export {
+  solidRegionQ,
+  spatialObservationRegionQ,
+  sphere,
+  sphericalShell,
+  sssTriangle,
+  tetrahedron,
+  torus,
+  triangleCenter,
+  tube,
+  windingCount,
+  windingPolygon,
+} from './regions/p4-shapes-winding.js';
+export type {
+  SpatialRegionObject,
+  SphereSurfaceRegion,
+  SphericalShellRegion,
+  TetrahedronRegion,
+  TorusSurfaceRegion,
+  TriangleCenterName,
+  TriangleGeometry,
+  TriangleVertexCenterSpec,
+  TubeRegion,
+  WindingCountOptions,
+  WindingPolygonRegion,
+  WindingPolygonRule,
+} from './regions/p4-shapes-winding.js';
+
+export {
+  smoothMesh,
+  subdivisionRegion,
+  triangulateMesh,
+  truncatedPolyhedron,
+  uniformPolyhedron,
+} from './regions/p4-meshes-polyhedra.js';
+export type {
+  SmoothMeshOptions,
+  SpatialMeshCells,
+  SpatialMeshObject,
+  SpatialPolyhedronObject,
+  SubdivisionRegionObject,
+  SubdivisionScheme,
+  TriangulateMeshOptions,
+  UniformPolyhedronName,
+  UniformPolyhedronOptions,
+} from './regions/p4-meshes-polyhedra.js';
+
+export {
+  sokalSneathDissimilarity,
+  spatialBoundaryCorrection,
+  spatialPointSelect,
+  squaredEuclideanDistance,
+  transformationFunction,
+  transformationMatrix,
+  travelDistance,
+  travelTime,
+  unconstrainedParameters,
+  yuleDissimilarity,
+} from './regions/p4-spatial-distances-transforms.js';
+export type {
+  NamedTransformSpec,
+  SpatialBoundaryCorrectionMethod,
+  SpatialBoundaryCorrectionResult,
+  SpatialPointCollection,
+  TransformationFunctionObject,
+  TravelDistanceOptions,
+  TravelMode,
+  TravelTimeOptions,
+  TravelWaypoint,
+  UnconstrainedParametersObject,
+} from './regions/p4-spatial-distances-transforms.js';
 export * from './spatial/index.js';
 export * from './triangulation/index.js';
 export {

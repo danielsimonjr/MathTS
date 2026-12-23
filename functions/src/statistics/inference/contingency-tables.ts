@@ -8,6 +8,7 @@ export {
   type CrosstabValue,
   type CrosstabOptions,
   type CrosstabResult,
+  type TwoWayCrosstabResult,
   type ContingencyAssociationMethod,
   type ContingencyAssociationOptions,
   type OddsRatioOptions,

@@ -20,6 +20,7 @@ import { chiSquaredSF, fCDF, fSF } from '../distribution-functions/cdf-quantile.
 import { normalCDF as _normalCDF, normalPDF as _normalPDF } from '../api-bindings/densities.js';
 import { lgamma as _lgamma } from '../probability-laws/error-beta-gamma.js';
 import { assertLoopOrder } from '@danielsimonjr/mathts-core/internal';
+import { tieTerm, tiecorrect } from '../descriptive-measures/trimmed-and-winsorized.js';
 
 type Vec = readonly number[] | Float64Array;
 const sampleVar = (x: number[]): number => _variance(x) as number; // default: unbiased (n−1)
@@ -36,19 +37,6 @@ function simpson(f: (x: number) => number, a: number, b: number, n = 512): numbe
   let s = f(a) + f(b);
   for (let i = 1; i < m; i++) s += (i % 2 === 0 ? 2 : 4) * f(a + i * h);
   return (s * h) / 3;
-}
-/** Σ(t³−t) over tie groups — the tie-correction term shared by rank tests. */
-function tieTerm(values: number[]): number {
-  const sorted = [...values].sort((a, b) => a - b);
-  let term = 0;
-  for (let i = 0; i < sorted.length;) {
-    let j = i + 1; // `NaN === NaN` is false: start past `i` so the scan always advances
-    while (j < sorted.length && sorted[j] === sorted[i]) j++;
-    const t = j - i;
-    term += t * t * t - t;
-    i = j;
-  }
-  return term;
 }
 
 /**
@@ -147,7 +135,7 @@ export function kruskalWallis(...groups: (Vec | VectorMatrix)[]): KruskalResult 
     offset += g.length;
   }
   let H = (12 / (N * (N + 1))) * sumRanksSq - 3 * (N + 1);
-  const correction = 1 - tieTerm(pooled) / (N * N * N - N);
+  const correction = tiecorrect(pooled);
   if (correction !== 0) H /= correction;
   const df = arrs.length - 1;
   return { statistic: H, pValue: chiSquaredSF(H, df), df };

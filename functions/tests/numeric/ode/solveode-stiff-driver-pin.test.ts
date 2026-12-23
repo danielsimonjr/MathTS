@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { rosenbrockSolve, rodasSolve } from '../../../src/numeric/ode/solveODE.js';
+import { rosenbrockSolve, rodasSolve, stiffbSolve } from '../../../src/numeric/ode/solveODE.js';
 
 const golden = JSON.parse(
   readFileSync(
@@ -76,5 +76,25 @@ describe('rodasSolve driver pins', () => {
     };
     rodasSolve(f, [0, 0.001], [1], { tol: 1e-6, firstStep: 1e-4 });
     expect(calls).toBe(80);
+  });
+});
+
+describe('stiffbSolve driver pins (#1635)', () => {
+  it('requires numeric tspan', () => {
+    expect(() => stiffbSolve(stiffScalar, ['a', 1], [1])).toThrow(
+      'The "Stiffb" stiff method requires numeric tspan'
+    );
+  });
+
+  it('requires plain-number y0', () => {
+    expect(() => stiffbSolve(stiffScalar, [0, 1], [1, 'x'])).toThrow(
+      'The "Stiffb" stiff method requires plain-number state (y0)'
+    );
+  });
+
+  it('integrates stiffScalar over [0, 0.001] to exact exp(-1)', () => {
+    const sol = stiffbSolve(stiffScalar, [0, 0.001], [1], { tol: 1e-9, firstStep: 1e-4 });
+    expect(sol.t[sol.t.length - 1]).toBeCloseTo(0.001, 15);
+    expect(Math.abs(sol.y[sol.y.length - 1][0] - Math.exp(-1))).toBeLessThan(1e-9);
   });
 });

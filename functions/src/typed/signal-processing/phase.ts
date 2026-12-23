@@ -128,7 +128,7 @@ function floatMod(a: f64, b: f64): f64 {
 }
 
 /**
- * Options for `unwrapPhase` matching `numpy.unwrap`.
+ * Options for `unwrapPhase` matching `numpy.unwrap` and MATLAB `unwrap`.
  */
 export interface UnwrapPhaseOptions {
   /**
@@ -137,10 +137,20 @@ export interface UnwrapPhaseOptions {
    */
   discont?: number;
   /**
+   * MATLAB spelling of `discont`: jump tolerance in radians (or period units).
+   * Takes effect when `discont` is omitted.
+   */
+  tol?: number;
+  /**
    * Axis along which to unwrap (`0` or `-1` for 1-D inputs; `0`, `1`, `-1`, or `-2` for 2-D inputs).
    * Defaults to `-1` (the last axis) when options are provided.
    */
   axis?: number;
+  /**
+   * MATLAB 1-based dimension along which to unwrap (`1` for columns, `2` for rows).
+   * Takes effect when `axis` is omitted.
+   */
+  dim?: number;
   /**
    * Range period over which the phase wraps (default `2 * Math.PI`).
    */
@@ -169,13 +179,13 @@ export interface UnwrapPhaseCallable {
  *
  * When called with one argument (`unwrapPhase(phase)`), input validation is unchanged: nested
  * arrays and non-vector matrices are rejected. Pass an options object (for example `{ axis: 1 }`
- * or `{ period: 360 }`) to unwrap 2-D arrays or matrices along axis `0` (columns) or `1` (rows).
+ * or `{ period: 360 }` or MATLAB `{ tol: Math.PI, dim: 1 }`) to unwrap 2-D arrays or matrices.
  *
  * @param phase - Phase values (1-D array, typed array, vector Matrix, or 2-D array/Matrix with options)
- * @param options - Optional `{ discont, axis, period }` settings matching `numpy.unwrap`
+ * @param options - Optional `{ discont, tol, axis, dim, period }` settings matching `numpy.unwrap` / MATLAB `unwrap`
  * @returns Unwrapped phase values preserving array shape or matrix storage class
  * @throws TypeError for invalid input or option types, or a nested Array without options
- * @throws RangeError for invalid `period`, `discont`, out-of-bounds `axis`, or ragged 2-D input
+ * @throws RangeError for invalid `period`, `discont`/`tol`, out-of-bounds `axis`/`dim`, or ragged 2-D input
  */
 export const unwrapPhase: UnwrapPhaseCallable = /* @__PURE__ */ mathTyped('unwrapPhase', {
   any: (phase: unknown) => unwrapPhaseImpl(phase, undefined),
@@ -208,14 +218,15 @@ function parseUnwrapOptions(options: UnwrapPhaseOptions | undefined): {
 
   const half: f64 = period / 2;
   let threshold: f64 = half;
-  if (options.discont !== undefined) {
-    if (typeof options.discont !== 'number') {
-      throw new TypeError('unwrapPhase: discont must be a number');
+  const discontRaw = options.discont !== undefined ? options.discont : options.tol;
+  if (discontRaw !== undefined) {
+    if (typeof discontRaw !== 'number') {
+      throw new TypeError('unwrapPhase: discont/tol must be a number');
     }
-    if (Number.isNaN(options.discont)) {
-      throw new RangeError('unwrapPhase: discont must not be NaN');
+    if (Number.isNaN(discontRaw)) {
+      throw new RangeError('unwrapPhase: discont/tol must not be NaN');
     }
-    threshold = Math.max(options.discont, half);
+    threshold = Math.max(discontRaw, half);
   }
 
   let axis: number | undefined = undefined;
@@ -227,6 +238,14 @@ function parseUnwrapOptions(options: UnwrapPhaseOptions | undefined): {
       throw new RangeError('unwrapPhase: axis must be an integer');
     }
     axis = options.axis;
+  } else if (options.dim !== undefined) {
+    if (typeof options.dim !== 'number') {
+      throw new TypeError('unwrapPhase: dim must be a positive integer');
+    }
+    if (!Number.isInteger(options.dim) || options.dim < 1) {
+      throw new RangeError('unwrapPhase: dim must be a positive integer (1-based)');
+    }
+    axis = options.dim - 1;
   }
 
   return { period, threshold, axis };

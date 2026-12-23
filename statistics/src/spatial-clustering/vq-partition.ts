@@ -19,6 +19,17 @@ import {
   validateNumericVector,
   type SpatialSeed,
 } from './validation.js';
+import { assertAllocSize } from '@danielsimonjr/mathts-matrix/internal';
+
+/** Options for uniform white-noise generation via {@link whiten}(n, opts). */
+export interface WhitenNoiseOptions {
+  /** Deterministic integer seed for Mulberry32 PRNG. */
+  seed?: number;
+  /** Lower bound (default `-1`). */
+  min?: number;
+  /** Upper bound (default `1`). */
+  max?: number;
+}
 
 /** Result of vector quantization ({@link vq} / {@link pyVq}). */
 export interface VqResult {
@@ -197,18 +208,73 @@ function sqDistRow(a: readonly number[], b: readonly number[]): number {
   return s;
 }
 
+function makeWhitenNoiseRng(seed: number | undefined): () => number {
+  if (seed === undefined) {
+    return () => {
+      const u = Math.random();
+      return u === 0 ? 1e-16 : u;
+    };
+  }
+  if (typeof seed !== 'number' || !Number.isFinite(seed)) {
+    throw new TypeError(`whiten: seed must be a finite number`);
+  }
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    const u = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    return u === 0 ? 1e-16 : u;
+  };
+}
+
 /**
- * Normalizes each feature column of an `n × d` observation matrix by its population standard
- * deviation (`ddof = 0`), leaving zero-variance columns unchanged.
+ * Overloaded `whiten`:
+ * - **Noise form (`whiten(n, opts?)`, Mathcad parity):** generates a length-`n` uniform
+ *   white-noise vector in `[min, max]` (default `[-1, 1]`).
+ * - **Matrix form (`whiten(obs, checkFinite?)`, SciPy `scipy.cluster.vq.whiten` parity):**
+ *   normalizes each feature column of an `n × d` observation matrix by its population
+ *   standard deviation (`ddof = 0`), leaving zero-variance columns unchanged.
  *
- * Matches `scipy.cluster.vq.whiten(obs, check_finite=True)`.
- *
- * @param obs - Observation matrix (`n × d`)
- * @param checkFinite - Whether to reject NaN/Infinity entries (default `true`)
- * @returns Whitened `n × d` matrix whose non-constant columns have unit standard deviation
+ * @param obsOrN - Observation matrix (`n × d`) or noise vector length `n`
+ * @param checkFiniteOrOpts - `checkFinite` boolean (matrix form) or `{ seed?, min?, max? }` (noise form)
+ * @returns Whitened `n × d` matrix or length-`n` uniform white-noise vector
  */
-export function whiten(obs: readonly (readonly number[])[], checkFinite = true): number[][] {
-  const rows = validateSpatialMatrix(obs, 'whiten', 'obs');
+export function whiten(n: number, opts?: WhitenNoiseOptions): number[];
+export function whiten(obs: readonly (readonly number[])[], checkFinite?: boolean): number[][];
+export function whiten(
+  obsOrN: number | readonly (readonly number[])[],
+  checkFiniteOrOpts?: boolean | WhitenNoiseOptions
+): number[] | number[][] {
+  if (typeof obsOrN === 'number') {
+    const n = obsOrN;
+    if (!Number.isInteger(n) || n < 0) {
+      throw new RangeError(`whiten: length n must be a non-negative integer, got ${n}`);
+    }
+    assertAllocSize('whiten', [n]);
+    const opts =
+      checkFiniteOrOpts !== undefined && typeof checkFiniteOrOpts === 'object'
+        ? checkFiniteOrOpts
+        : undefined;
+    const min = opts?.min ?? -1;
+    const max = opts?.max ?? 1;
+    if (typeof min !== 'number' || !Number.isFinite(min)) {
+      throw new TypeError('whiten: min must be a finite number');
+    }
+    if (typeof max !== 'number' || !Number.isFinite(max)) {
+      throw new TypeError('whiten: max must be a finite number');
+    }
+    if (min > max) throw new RangeError(`whiten: min (${min}) must be <= max (${max})`);
+    if (n === 0) return [];
+    const rng = makeWhitenNoiseRng(opts?.seed);
+    const span = max - min;
+    const out = new Array<number>(n);
+    for (let i = 0; i < n; i++) out[i] = min + span * rng();
+    return out;
+  }
+
+  const checkFinite = typeof checkFiniteOrOpts === 'boolean' ? checkFiniteOrOpts : true;
+  const rows = validateSpatialMatrix(obsOrN, 'whiten', 'obs');
   if (checkFinite) assertFiniteMatrix(rows, 'whiten', 'obs');
   const n = rows.length;
   const d = rows[0].length;

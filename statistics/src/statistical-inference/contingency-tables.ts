@@ -17,6 +17,11 @@ import {
   _assertAlternative,
   type TestAlternative,
 } from '../tests-of-significance/shared.js';
+import {
+  crosstabTwoWay,
+  type TwoWayCrosstabResult,
+} from '../descriptive-measures/descriptive-extra.js';
+export type { TwoWayCrosstabResult };
 
 // =============================================================================
 // Shared table helpers
@@ -200,14 +205,30 @@ function _compareLabels(a: CrosstabValue, b: CrosstabValue): number {
  * Return table of counts for each unique combination of elements across input sequences
  * (`scipy.stats.contingency.crosstab`).
  *
- * @param sequences - Array of 1D equal-length sequences of labels/numbers
- * @param opts      - Optional `{ levels }` specifying explicit category levels per axis
- * @returns `{ elements, count }`
+ * @param sequencesOrX - Array of 1D equal-length sequences (N-way) or row labels `x` (2-way)
+ * @param optsOrY      - Optional `{ levels }` (N-way) or column labels `y` (2-way)
+ * @returns `{ elements, count }` (N-way) or {@link TwoWayCrosstabResult} (2-way)
  */
+export function crosstab<TR extends number | string, TC extends number | string>(
+  x: readonly TR[] | Float64Array,
+  y: readonly TC[] | Float64Array
+): TwoWayCrosstabResult<TR, TC>;
 export function crosstab(
   sequences: readonly (readonly CrosstabValue[])[],
   opts?: CrosstabOptions
-): CrosstabResult {
+): CrosstabResult;
+export function crosstab(
+  sequencesOrX: readonly (readonly CrosstabValue[])[] | readonly (number | string)[] | Float64Array,
+  optsOrY?: CrosstabOptions | readonly (number | string)[] | Float64Array
+): CrosstabResult | TwoWayCrosstabResult {
+  if (Array.isArray(optsOrY) || ArrayBuffer.isView(optsOrY)) {
+    return crosstabTwoWay(
+      sequencesOrX as readonly (number | string)[] | Float64Array,
+      optsOrY as readonly (number | string)[] | Float64Array
+    );
+  }
+  const sequences = sequencesOrX as readonly (readonly CrosstabValue[])[];
+  const opts = optsOrY as CrosstabOptions | undefined;
   _assertAllowedOptionKeys('crosstab', opts, CROSSTAB_ALLOWED_KEYS);
   if (!Array.isArray(sequences) || sequences.length === 0) {
     throw new RangeError('crosstab: must provide at least one sequence');

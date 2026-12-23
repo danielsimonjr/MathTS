@@ -66,6 +66,13 @@ export * from './counting/integers.js';
 export * from './counting/rounded-loop.js';
 export * from './counting/bigint-binomial.js';
 export * from './statistical-models/ols.js';
+export * from './statistical-models/glm.js';
+export * from './statistical-models/regularized-regression.js';
+export * from './statistical-models/multivariate-decomposition.js';
+export * from './statistical-models/regression-inference.js';
+export * from './statistical-models/mixed-models.js';
+export * from './statistical-models/regression-fitting.js';
+export * from './statistical-models/mathematica-models.js';
 export * from './statistical-models/clustering-extra.js';
 export {
   pdist,
@@ -166,6 +173,7 @@ export {
   type FitGmDistOptions,
   type GmmClusterResult,
   type GaussianMixtureModel,
+  type WhitenNoiseOptions,
 } from './spatial-clustering/vq-partition.js';
 export {
   ExhaustiveSearcher,
@@ -226,6 +234,23 @@ export {
   argsortF64JS,
   cmpNanLast,
 } from './api-bindings/acceleration.js';
+export * from './descriptive-measures/quantile-extra.js';
+export type { NumpyQuantileMethod } from './quantile-numpy-methods.js';
+export type { RankDataMethod } from './descriptive-measures/moments.js';
+export * from './descriptive-measures/boxcox.js';
+export * from './descriptive-measures/binned-statistic.js';
+export * from './descriptive-measures/descriptive-extra.js';
+export * from './descriptive-measures/reduction-extensions.js';
+export * from './correlation-measures/correlation-extra.js';
+export * from './distribution-functions/fit-generic.js';
+export * from './statistical-models/spatial-and-clustering.js';
+export * from './statistical-models/timeseries-and-wolfram.js';
+export * from './descriptive-measures/descriptive-p2-moments.js';
+export * from './correlation-measures/descriptive-p2-association.js';
+export * from './distribution-functions/descriptive-p2-distributions.js';
+export * from './statistical-models/descriptive-p2-smoothing.js';
+export * from './statistical-models/descriptive-p2-wolfram-utils.js';
+export * from './statistical-models/descriptive-p2-descriptors.js';
 export {
   mean,
   variance,
@@ -238,9 +263,77 @@ export {
   nanstd,
 } from '@danielsimonjr/mathts-arithmetic/internal';
 export {
+  tiecorrect,
+  tmean,
+  tmin,
+  tmax,
+  tvar,
+  tstd,
+  tsem,
+  trim1,
+  trimboth,
+  TrimmedVariance,
+  WinsorizedMean,
+  WinsorizedVariance,
+  zmap,
+  type DescriptiveVector,
+  type NanPolicy,
+  type TrimLimits,
+  type TrimInclusive,
+  type TrimmedLimitOptions,
+  type LimitExtremumOptions,
+  type TrimTail,
+  type TailProportion,
+  type RobustVarianceOptions,
+  type ZMapOptions,
+} from './descriptive-measures/trimmed-and-winsorized.js';
+export {
+  yeojohnson,
+  yeojohnson_llf,
+  yeojohnson_normmax,
+  yeojohnson_normplot,
+  type YeoJohnsonOptions,
+  type YeoJohnsonResult,
+  type YeoJohnsonNormplotResult,
+  type YeoJohnsonBracket,
+} from './descriptive-measures/yeojohnson.js';
+export {
+  wasserstein_distance_nd,
+  type PointCloudInput,
+  type WeightVectorInput,
+} from './correlation-measures/wasserstein-nd.js';
+export { truncate, type TruncatedDistribution } from './distribution-functions/truncate-dist.js';
+export {
+  TakeLargestBy,
+  TakeSmallest,
+  TakeSmallestBy,
+  TimeObject,
+  VarianceEstimatorFunction,
+  VariogramFunction,
+  VSmooth,
+  WatershedComponents,
+  Weights,
+  WilksW,
+  type TimeObjectInput,
+  type TimeObjectOptions,
+  type TimeObjectValue,
+  type VarianceEstimatorName,
+  type VarianceEstimatorCallback,
+  type VarianceEstimatorOptions,
+  type VarianceEstimatorSpec,
+  type VariogramModelFamily,
+  type VariogramParameters,
+  type VariogramFunctionModel,
+  type VSmoothOptions,
+  type WatershedMethod,
+  type WatershedMarkers,
+  type WatershedOptions,
+  type WeightsSpec,
+  type WilksInput,
+} from './descriptive-measures/wolfram-and-mathcad-1685.js';
+export {
   histcounts,
   histcounts2,
-  rms,
   type HistBinMethod,
   type HistNormalization,
   type HistCountsOptions,
@@ -410,7 +503,7 @@ export {
   type VariateDistribution,
 } from './random-generators/index.js';
 export {
-  LinearModel,
+  type LinearModelClass,
   fitlm,
   linhyptest,
   type LinHypTestResult,

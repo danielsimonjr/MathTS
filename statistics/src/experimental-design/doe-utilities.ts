@@ -6,7 +6,7 @@
  */
 import { studentTQuantile } from '../distribution-functions/cdf-quantile.js';
 import { _normalQuantileStd } from '../families/scalars.js';
-import { LinearModel } from '../statistical-models/linear-model.js';
+import { LinearModelClass } from '../statistical-models/linear-model.js';
 import type { OlsResult } from '../statistical-models/ols.js';
 import {
   assertFiniteMatrix2D,
@@ -716,7 +716,7 @@ function isNumericSeq(v: unknown): v is readonly number[] | Float64Array {
  * @returns Array of `[lower, upper]` confidence interval pairs
  */
 export function coefci(
-  model: LinearModel | CoefCiModelLike,
+  model: LinearModelClass | CoefCiModelLike,
   alpha?: number
 ): Array<[number, number]>;
 export function coefci(
@@ -726,12 +726,12 @@ export function coefci(
   alpha?: number
 ): Array<[number, number]>;
 export function coefci(
-  modelOrEstimates: LinearModel | CoefCiModelLike | readonly number[] | Float64Array,
+  modelOrEstimates: LinearModelClass | CoefCiModelLike | readonly number[] | Float64Array,
   alphaOrSe?: number | readonly number[] | Float64Array,
   df: number = Infinity,
   alpha = 0.05
 ): Array<[number, number]> {
-  if (modelOrEstimates instanceof LinearModel) {
+  if (modelOrEstimates instanceof LinearModelClass) {
     const a = alphaOrSe === undefined ? 0.05 : assertDoeFiniteNumber('coefci', 'alpha', alphaOrSe);
     return modelOrEstimates.coefCI(a);
   }
@@ -811,14 +811,18 @@ export function Residual(
   y: readonly number[] | Float64Array,
   beta: readonly number[] | Float64Array
 ): number[];
-export function Residual(model: LinearModel | OlsResult, type?: ResidualType): number[];
+export function Residual(model: LinearModelClass | OlsResult, type?: ResidualType): number[];
 export function Residual(
   first:
-    readonly number[] | Float64Array | readonly (readonly number[])[] | LinearModel | OlsResult,
+    | readonly number[]
+    | Float64Array
+    | readonly (readonly number[])[]
+    | LinearModelClass
+    | OlsResult,
   second?: readonly number[] | Float64Array | ResidualType,
   third?: readonly number[] | Float64Array
 ): number[] {
-  if (first instanceof LinearModel) {
+  if (first instanceof LinearModelClass) {
     const kind = second === undefined ? 'raw' : second;
     if (kind !== 'raw' && kind !== 'pearson' && kind !== 'standardized' && kind !== 'studentized') {
       throw new TypeError(

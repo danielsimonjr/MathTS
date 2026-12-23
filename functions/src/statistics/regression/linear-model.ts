@@ -1,5 +1,4 @@
 export {
-  LinearModel,
   fitlm,
   linhyptest,
   type LinHypTestResult,
@@ -13,5 +12,6 @@ export {
   type LinearModelPredictionInterval,
   type LinearModelPredictOptions,
   type LinearModelTabularData,
+  type LinearModelClass,
   type FitLmOptions,
 } from '@danielsimonjr/mathts-statistics/internal/analysis';

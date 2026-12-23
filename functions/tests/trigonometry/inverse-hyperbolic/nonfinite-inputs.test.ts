@@ -244,6 +244,7 @@ function allNumberJobs(values: string[]): Job[] {
  */
 const PLAIN_NOT_SCALAR: Record<string, string> = {
   arrayLength: 'MATLAB length returns array extent (1 for any scalar, including NaN)',
+  binaryDistance: 'discrete indicator distance (0 if equal, 1 otherwise) over arbitrary values',
   divergence: 'takes a vector field callback and a point',
   emptyLike: 'reads prototype shape only (NumPy empty_like); a 0-D scalar prototype yields 0',
   fmax: 'NumPy fmax ignores a single NaN operand (fmax(NaN, 2) === 2)',
@@ -272,9 +273,12 @@ const PLAIN_THROWS_ON_NAN: Record<string, string[]> = {
   circshift: ['RangeError'],
   ErlangB: ['RangeError'],
   clebschGordan: ['RangeError'],
+  diric: ['RangeError'],
   integerSqrt: ['RangeError'],
   shiftdim: ['RangeError'],
   truncatedNormalMean: ['RangeError'],
+  udecode: ['RangeError'],
+  uencode: ['RangeError'],
   wigner3j: ['RangeError'],
   wigner6j: ['RangeError'],
 };

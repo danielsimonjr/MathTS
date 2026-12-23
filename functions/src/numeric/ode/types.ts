@@ -2,7 +2,7 @@
  * Shared ODE solver option, forcing-function, and solution types.
  */
 
-import type { MathNumericType, MathArray, Unit } from '../../shared/types.js';
+import type { MathNumericType, MathArray, Unit, BigNumber } from '../../shared/types.js';
 
 /**
  * An event function `g(t, y)` whose zero crossings `solveODE` locates. May carry scipy-style
@@ -44,6 +44,56 @@ export interface DenseSolutionEvaluator {
 }
 
 /**
+ * Callback invoked after each accepted ODE integration step (Mathematica `StepMonitor` semantics).
+ */
+export type StepMonitorCallback = (t: unknown, y: unknown, step: number) => void;
+
+/**
+ * Validated step-monitor option wrapper created by {@link StepMonitor}.
+ */
+export interface StepMonitorSpec {
+  /** Discriminant tag identifying a step-monitor descriptor. */
+  readonly kind: 'StepMonitor';
+  /** Callback invoked on every accepted integration step. */
+  readonly callback: StepMonitorCallback;
+}
+
+/**
+ * Step record captured by a collecting {@link StepMonitor} instance.
+ */
+export interface StepMonitorEntry {
+  /** Independent variable at the accepted step. */
+  readonly t: unknown;
+  /** State copy at the accepted step. */
+  readonly y: unknown;
+  /** 1-based index of the accepted step. */
+  readonly step: number;
+}
+
+/**
+ * Collecting step-monitor descriptor returned by `StepMonitor()` or `StepMonitor.collect()`.
+ */
+export interface StepMonitorRecorder extends StepMonitorSpec {
+  /** Recorded accepted steps in chronological order. */
+  readonly steps: StepMonitorEntry[];
+  /** Clear all recorded entries. */
+  clear: () => void;
+}
+
+/** Allowed precision value for {@link WorkingPrecision}. */
+export type WorkingPrecisionValue = number | 'MachinePrecision';
+
+/**
+ * Validated working-precision option wrapper created by {@link WorkingPrecision}.
+ */
+export interface WorkingPrecisionSpec {
+  /** Discriminant tag identifying a working-precision descriptor. */
+  readonly kind: 'WorkingPrecision';
+  /** Requested decimal precision (`'MachinePrecision'` or positive integer digits). */
+  readonly precision: WorkingPrecisionValue;
+}
+
+/**
  * Options for ODE solver
  */
 export interface ODEOptions {
@@ -55,6 +105,8 @@ export interface ODEOptions {
     | 'RODAS'
     | 'BDF'
     | 'Radau'
+    | 'Stiffb'
+    | 'Stiffr'
     | 'LSODA'
     | 'Adams'
     | 'AdamsBDF'
@@ -73,9 +125,9 @@ export interface ODEOptions {
   rtol?: number;
   /** Absolute error tolerance, scalar or per-component vector (scipy `solve_ivp` parity). */
   atol?: number | number[];
-  firstStep?: number | Unit;
-  minStep?: number | Unit;
-  maxStep?: number | Unit;
+  firstStep?: number | BigNumber | Unit;
+  minStep?: number | BigNumber | Unit;
+  maxStep?: number | BigNumber | Unit;
   minDelta?: number;
   maxDelta?: number;
   maxIter?: number;
@@ -87,7 +139,8 @@ export interface ODEOptions {
   vectorized?: boolean;
   /**
    * Analytic Jacobian ∂fᵢ/∂yⱼ of the forcing function, used by the stiff methods (`Rosenbrock`,
-   * `RODAS`, `BDF`, `Radau`, `LSODA`, `TR`, `TRBDF2`) in place of finite differences.
+   * `RODAS`, `BDF`, `Radau`, `Stiffb`, `Stiffr`, `LSODA`, `TR`, `TRBDF2`) in place of finite differences.
+   * Must return an n×n matrix (n = state dimension). Ignored by explicit RK methods.
    */
   jac?:
     | ((t: number, y: number[]) => number[][])
@@ -120,6 +173,22 @@ export interface ODEOptions {
    * crossing sign. Requires plain-number state (throws otherwise). See {@link EventFunction}.
    */
   events?: ODEEvents;
+  /**
+   * Callback invoked after each accepted integration step (Mathematica `StepMonitor` semantics),
+   * or a descriptor created by {@link StepMonitor}.
+   */
+  stepMonitor?: StepMonitorCallback | StepMonitorSpec;
+  /** Mathematica-style alias for {@link stepMonitor}. */
+  StepMonitor?: StepMonitorCallback | StepMonitorSpec;
+  /**
+   * Working decimal precision (Mathematica `WorkingPrecision` semantics): `'MachinePrecision'`
+   * (default IEEE-754 double) or a positive integer number of decimal digits (promotes RK23/RK45
+   * numeric inputs onto the arbitrary-precision BigNumber path), or a descriptor created by
+   * {@link WorkingPrecision}.
+   */
+  workingPrecision?: WorkingPrecisionValue | WorkingPrecisionSpec;
+  /** Mathematica-style alias for {@link workingPrecision}. */
+  WorkingPrecision?: WorkingPrecisionValue | WorkingPrecisionSpec;
 }
 
 /**

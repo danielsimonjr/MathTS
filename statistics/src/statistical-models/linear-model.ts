@@ -822,7 +822,7 @@ interface LinearModelInit {
  * Fitted ordinary or weighted linear regression model returned by {@link fitlm},
  * modeled after MATLAB's `LinearModel` class.
  */
-export class LinearModel {
+export class LinearModelClass {
   /** Normalized Wilkinson formula describing the fitted model. */
   readonly formula: string;
   /** Name of the response variable. */
@@ -1220,18 +1220,18 @@ export function fitlm(
   xOrTable: readonly (readonly number[])[] | readonly number[] | Float64Array,
   yOrFormula: readonly number[] | Float64Array,
   opts?: FitLmOptions
-): LinearModel;
+): LinearModelClass;
 export function fitlm(
   data: LinearModelTabularData,
   formula: string,
   opts?: FitLmOptions
-): LinearModel;
+): LinearModelClass;
 export function fitlm(
   xOrTable:
     readonly (readonly number[])[] | readonly number[] | Float64Array | LinearModelTabularData,
   yOrFormula: readonly number[] | Float64Array | string,
   opts?: FitLmOptions
-): LinearModel {
+): LinearModelClass {
   let columns: Map<string, number[]>;
   let yAll: number[];
   let nAll: number;
@@ -1565,7 +1565,7 @@ export function fitlm(
       : '1';
   const normalizedFormula = `${responseName} ~ ${rhsStr}`;
 
-  return new LinearModel({
+  return new LinearModelClass({
     formula: normalizedFormula,
     responseName,
     predictorNames: parsed.predictors,

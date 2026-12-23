@@ -8,7 +8,7 @@ import { matrixResult, matrixVector, type OutputMatrix } from '../../shared/vect
 type f64 = number;
 type i32 = number;
 import { linsolve } from './root-finding.js';
-import { pchipEndSlope as endSlope } from './pchip-end-slope.js';
+import { pchipEvaluate } from './pchip-end-slope.js';
 import {
   buildCubicSplinePPoly,
   type CubicSplineBC,
@@ -145,7 +145,7 @@ export const cspline = /* @__PURE__ */ mathTyped('cspline', {
 }) as (xs: ScientificVector, ys: ScientificVector, bcType?: CubicSplineBC) => (x: f64) => f64;
 
 /**
- * PCHIP interpolation (alias wrapping the value-returning function).
+ * PCHIP interpolation (delegates to the shared Fritsch-Carlson `pchipEvaluate` kernel).
  */
 export const pchip = /* @__PURE__ */ mathTyped('pchip', {
   'any, any, number': pchipValue,
@@ -154,56 +154,8 @@ export const pchip = /* @__PURE__ */ mathTyped('pchip', {
 function pchipValue(xData: ScientificVector, yData: ScientificVector, x: f64): f64 {
   const xs = vectorCoordinates('pchip', xData);
   const ys = vectorCoordinates('pchip', yData);
-  // Re-implement inline to avoid circular import
-  const n = xs.length;
-  if (n < 2) throw new Error('pchip: need at least 2 points');
-
-  const delta: number[] = [];
-  for (let i = 0; i < n - 1; i++) delta[i] = (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]);
-
-  const m: number[] = new Array(n);
-  if (n === 2) {
-    m[0] = delta[0];
-    m[1] = delta[0];
-  } else {
-    for (let i = 1; i < n - 1; i++) {
-      if (delta[i - 1] * delta[i] <= 0) {
-        m[i] = 0;
-        continue;
-      }
-      const h1 = xs[i] - xs[i - 1];
-      const h2 = xs[i + 1] - xs[i];
-      const w1 = 2 * h2 + h1;
-      const w2 = h2 + 2 * h1;
-      m[i] = (w1 + w2) / (w1 / delta[i - 1] + w2 / delta[i]);
-    }
-    // Shape-preserving three-point end slopes (Fritsch-Carlson), as SciPy's
-    // PchipInterpolator and pchipInterp use; the one-sided secant was wrong (#1599).
-    m[0] = endSlope(xs[0], xs[1], xs[2], ys[0], ys[1], ys[2], delta[0], delta[1]);
-    m[n - 1] = endSlope(
-      xs[n - 1],
-      xs[n - 2],
-      xs[n - 3],
-      ys[n - 2],
-      ys[n - 1],
-      ys[n - 3],
-      delta[n - 2],
-      delta[n - 3]
-    );
-  }
-
-  const idx = bracket(xs, x, n - 1);
-
-  const h = xs[idx + 1] - xs[idx];
-  const t = (x - xs[idx]) / h;
-  const t2 = t * t;
-  const t3 = t2 * t;
-  return (
-    (2 * t3 - 3 * t2 + 1) * ys[idx] +
-    (t3 - 2 * t2 + t) * h * m[idx] +
-    (-2 * t3 + 3 * t2) * ys[idx + 1] +
-    (t3 - t2) * h * m[idx + 1]
-  );
+  if (xs.length < 2) throw new Error('pchip: need at least 2 points');
+  return pchipEvaluate(xs, ys, x);
 }
 
 /**

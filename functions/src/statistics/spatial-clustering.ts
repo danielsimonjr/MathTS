@@ -83,6 +83,7 @@ export {
   type DendrogramSortOrder,
   type DendrogramOptions,
   type DendrogramResult,
+  type WhitenNoiseOptions,
   type VqResult,
   type KMeans2Init,
   type KMeans2Missing,

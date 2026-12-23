@@ -41,7 +41,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { repoRoot, workspaceDirs } from './workspaces.mjs';
 import { browserBundleProblems, loadProblems } from './consumer-checks.mjs';
@@ -111,21 +111,27 @@ const WORKER_ENTRIES = new Set(Object.keys(readEntryPolicy().workerScripts));
  * @returns {Record<string, string[]>} specifier -> export names
  */
 function runtimeFunctionExports(consumerDir, specifiers) {
+  const outFile = join(consumerDir, '.runtime-functions.json');
   const script = [
+    'import { writeFileSync } from "node:fs";',
     'const out = {};',
     'for (const s of JSON.parse(process.argv[1])) {',
     '  const m = await import(s);',
     "  out[s] = Object.keys(m).filter((k) => typeof m[k] === 'function');",
     '}',
-    'console.log(JSON.stringify(out));',
+    'writeFileSync(process.argv[2], JSON.stringify(out));',
     'process.exit(0);',
   ].join('\n');
-  const json = execFileSync(
-    process.execPath,
-    ['--input-type=module', '-e', script, JSON.stringify(specifiers)],
-    { cwd: consumerDir, encoding: 'utf8' }
-  );
-  return JSON.parse(json.trim().split(/\r?\n/).pop());
+  try {
+    execFileSync(
+      process.execPath,
+      ['--input-type=module', '-e', script, JSON.stringify(specifiers), outFile],
+      { cwd: consumerDir, stdio: 'inherit' }
+    );
+    return JSON.parse(readFileSync(outFile, 'utf8'));
+  } finally {
+    rmSync(outFile, { force: true });
+  }
 }
 
 /**

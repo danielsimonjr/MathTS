@@ -313,29 +313,96 @@ export const bernoulliPMF = mathTyped('bernoulliPMF', {
 // Shannon Entropy
 // =============================================================================
 
-/**
- * Shannon entropy of a discrete probability distribution.
- *
- * H(P) = -sum(p_i * log2(p_i)) for all p_i > 0.
- *
- * @param probs - Array of probabilities (should sum to 1)
- * @returns Entropy in bits
- *
- * @example
- * entropy([0.5, 0.5])               // 1.0 (maximum for 2 outcomes)
- * entropy([0.25, 0.25, 0.25, 0.25]) // 2.0
- */
-export const entropy = mathTyped('entropy', {
-  Array: (probs: f64[]): f64 => {
-    let h = 0;
-    for (const p of probs) {
-      if (p < 0) return NaN;
-      if (p > 0) {
-        h -= (p * Math.log(p)) / LN2;
+/** Options for {@link entropy} (`scipy.stats.entropy` parity). */
+export interface EntropyOptions {
+  /** Logarithm base (default `2` for single-arg compatibility; pass `Math.E` for nats). */
+  base?: number;
+  /** Optional reference distribution `qk` for relative entropy (KL divergence `D_KL(pk || qk)`). */
+  qk?: readonly number[] | Float64Array;
+  /** Normalize `pk` (and `qk`) to sum to 1 before computing entropy (default `false` when `qk` is absent, `true` when `qk` is given). */
+  normalize?: boolean;
+}
+
+const ENTROPY_OPTION_KEYS: ReadonlySet<string> = new Set(['base', 'qk', 'normalize']);
+
+function computeEntropy(
+  pk: ArrayLike<number>,
+  qk?: ArrayLike<number>,
+  base?: number,
+  normalize?: boolean
+): f64 {
+  const n = pk.length;
+  if (n === 0) return NaN;
+  const logBase = base === undefined ? LN2 : Math.log(base);
+  if (base !== undefined && !(base > 0 && base !== 1 && Number.isFinite(base))) {
+    throw new RangeError(
+      `entropy: base must be a positive finite number != 1 (got ${String(base)})`
+    );
+  }
+  const doNormalize = normalize ?? qk !== undefined;
+  let sumP = 0;
+  for (let i = 0; i < n; i++) {
+    const p = pk[i];
+    if (Number.isNaN(p) || p < 0) return NaN;
+    sumP += p;
+  }
+  if (doNormalize && sumP <= 0) return NaN;
+  if (qk !== undefined) {
+    if (qk.length !== n) {
+      throw new RangeError(`entropy: pk and qk must have equal length (${n} vs ${qk.length})`);
+    }
+    let sumQ = 0;
+    for (let i = 0; i < n; i++) {
+      const q = qk[i];
+      if (Number.isNaN(q) || q < 0) return NaN;
+      sumQ += q;
+    }
+    if (doNormalize && sumQ <= 0) return NaN;
+    let kl = 0;
+    for (let i = 0; i < n; i++) {
+      const pi = doNormalize ? pk[i] / sumP : pk[i];
+      const qi = doNormalize ? qk[i] / sumQ : qk[i];
+      if (pi > 0) {
+        if (qi === 0) return Infinity;
+        kl += pi * Math.log(pi / qi);
       }
     }
-    return h;
+    return kl / logBase;
+  }
+  let h = 0;
+  for (let i = 0; i < n; i++) {
+    const pi = doNormalize ? pk[i] / sumP : pk[i];
+    if (pi > 0) {
+      h -= pi * Math.log(pi);
+    }
+  }
+  return h / logBase;
+}
+
+/**
+ * Shannon entropy (or relative entropy / KL divergence when `qk` is supplied).
+ *
+ * Single-argument `entropy(pk)` preserves MathTS's default (base 2, unnormalized).
+ * Pass `{ base, qk, normalize }` or positional `(pk, qk, base?)` for SciPy `scipy.stats.entropy` parity.
+ */
+export const entropy = mathTyped('entropy', {
+  'Array | Float64Array': (probs: f64[] | Float64Array): f64 =>
+    computeEntropy(probs, undefined, 2, false),
+  'Array | Float64Array, Object': (probs: f64[] | Float64Array, opts: EntropyOptions): f64 => {
+    for (const key of Object.keys(opts)) {
+      if (!ENTROPY_OPTION_KEYS.has(key)) throw new TypeError(`entropy: unknown option "${key}"`);
+    }
+    return computeEntropy(probs, opts.qk, opts.base, opts.normalize);
   },
+  'Array | Float64Array, Array | Float64Array': (
+    pk: f64[] | Float64Array,
+    qk: f64[] | Float64Array
+  ): f64 => computeEntropy(pk, qk, Math.E, true),
+  'Array | Float64Array, Array | Float64Array, number': (
+    pk: f64[] | Float64Array,
+    qk: f64[] | Float64Array,
+    base: f64
+  ): f64 => computeEntropy(pk, qk, base, true),
 });
 
 // =============================================================================

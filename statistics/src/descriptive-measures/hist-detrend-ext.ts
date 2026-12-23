@@ -5,13 +5,13 @@
  * Implements MATLAB R2026b / NumPy / SciPy conventions while preserving full
  * backward compatibility with existing MathTS `histogram`, `detrend`, and `zscore`.
  */
-import { divideByScale, powerOfTwoScaleOf, SQUARES_SAFE_MIN } from '@danielsimonjr/mathts-core';
 import {
   assertAllocSize,
   numberVector,
   readSkip,
   type VectorMatrix,
 } from '@danielsimonjr/mathts-matrix/internal';
+import type { StatsNanPolicy } from './moments.js';
 
 type Vec = readonly number[] | Float64Array;
 
@@ -108,6 +108,10 @@ export interface ZScoreOptions {
   skipna?: boolean;
   /** Delta degrees of freedom for standard deviation divisor `n - ddof` (default `0`). */
   ddof?: number;
+  /** SciPy NaN policy: `'propagate'` (default), `'omit'`, or `'raise'`. */
+  nanPolicy?: StatsNanPolicy;
+  /** SciPy snake_case alias of {@link nanPolicy}. */
+  nan_policy?: StatsNanPolicy;
 }
 
 // ============================================================================
@@ -1053,118 +1057,4 @@ export function detrendExtended(
     out[validIdx[rowIdx]] = rhs[rowIdx] - fit;
   }
   return out;
-}
-
-// ============================================================================
-// Extended zscore (ddof + skipNaN) & rms
-// ============================================================================
-
-/**
- * Compute z-scores `(x_i - mean) / std` with configurable `ddof` (default `0`,
- * population std) and optional `skipNaN`.
- *
- * @param x - Input numeric vector.
- * @param opts - `{ ddof?: number; skipNaN?: boolean; skipna?: boolean }`.
- * @returns Z-score array of the same length as `x`.
- * @throws RangeError if `ddof` is not a non-negative integer.
- * @throws Error if standard deviation is zero on non-empty constant input when `ddof === 0` and `!skipNaN`.
- */
-export function zscoreExtended(x: Vec, opts?: ZScoreOptions): number[] {
-  const a = numberVector('zscore', x);
-  if (a.length === 0) return [];
-  const ddof = opts?.ddof ?? 0;
-  if (!Number.isInteger(ddof) || ddof < 0) {
-    throw new RangeError('zscore: ddof must be a non-negative integer');
-  }
-  const skipNaN = opts !== undefined ? (readSkip(opts) ?? false) : false;
-
-  const valid = skipNaN ? a.filter((v) => !Number.isNaN(v)) : a;
-  if (!skipNaN && a.some((v) => Number.isNaN(v))) {
-    return new Array<number>(a.length).fill(NaN);
-  }
-  const n = valid.length;
-  if (n === 0 || n <= ddof) {
-    return new Array<number>(a.length).fill(NaN);
-  }
-
-  let m = 0;
-  for (let i = 0; i < n; i++) m += valid[i];
-  m /= n;
-
-  let m2 = 0;
-  let hasDiff = false;
-  for (let i = 0; i < n; i++) {
-    const d = valid[i] - m;
-    if (d !== 0) hasDiff = true;
-    m2 += d * d;
-  }
-  let s: number;
-  if (hasDiff && !(m2 >= SQUARES_SAFE_MIN && m2 < Infinity)) {
-    const scale = powerOfTwoScaleOf(valid);
-    const scaled = divideByScale(valid, scale);
-    let sm = 0;
-    for (let i = 0; i < n; i++) sm += scaled[i];
-    sm /= n;
-    let sm2 = 0;
-    for (let i = 0; i < n; i++) {
-      const d = scaled[i] - sm;
-      sm2 += d * d;
-    }
-    s = Math.sqrt(sm2 / (n - ddof)) * scale;
-  } else {
-    s = Math.sqrt(m2 / (n - ddof));
-  }
-
-  if (s === 0) {
-    throw new Error('zscore: standard deviation is zero (constant input)');
-  }
-  return a.map((v) => (Number.isNaN(v) ? NaN : (v - m) / s));
-}
-
-/**
- * Root-mean-square (RMS) level of `x`: `sqrt(mean(x_i^2))`.
- *
- * Uses power-of-two rescaling to prevent intermediate overflow/underflow on
- * extreme magnitudes. Returns `NaN` for empty input; propagates `NaN` unless
- * `{ skipNaN: true }` (or `{ skipna: true }`) is passed.
- *
- * @param x - Input numeric vector or matrix vector.
- * @param opts - Optional NaN policy (`{ skipNaN?: boolean; skipna?: boolean }`).
- * @returns The root-mean-square value of `x`.
- */
-export function rms(x: Vec | VectorMatrix, opts?: { skipNaN?: boolean; skipna?: boolean }): number {
-  const skipNaN =
-    opts !== undefined && opts !== null && typeof opts === 'object'
-      ? (readSkip(opts) ?? false)
-      : false;
-  const raw = numberVector('rms', x);
-  if (raw.length === 0) return NaN;
-
-  const vals: number[] = [];
-  for (let i = 0; i < raw.length; i++) {
-    const v = raw[i];
-    if (Number.isNaN(v)) {
-      if (skipNaN) continue;
-      return NaN;
-    }
-    if (!Number.isFinite(v)) return Infinity;
-    vals.push(v);
-  }
-  const n = vals.length;
-  if (n === 0) return NaN;
-
-  let sumSq = 0;
-  let anyNonZero = false;
-  for (let i = 0; i < n; i++) {
-    if (vals[i] !== 0) anyNonZero = true;
-    sumSq += vals[i] * vals[i];
-  }
-  if (anyNonZero && !(sumSq >= SQUARES_SAFE_MIN && sumSq < Infinity)) {
-    const scale = powerOfTwoScaleOf(vals);
-    const scaled = divideByScale(vals, scale);
-    let ss = 0;
-    for (let i = 0; i < n; i++) ss += scaled[i] * scaled[i];
-    return Math.sqrt(ss / n) * scale;
-  }
-  return Math.sqrt(sumSq / n);
 }

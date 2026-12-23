@@ -37,6 +37,7 @@ export {
   type SingularityKind,
 } from './symbolic-core/singularities.js';
 
+export { Wronskian, type WronskianOptions } from './symbolic-core/wronskian.js';
 export { RSolve, type RSolveResult } from './equation-solving/rsolve.js';
 // Symbolic polynomial algebra, extraction, extended factorization, Groebner/Eliminate, Convergents
 export {
@@ -150,8 +151,6 @@ export {
   unifiedHorzcat as horzcat,
   colon,
   ldivide,
-  mldivide,
-  mrdivide,
   unifiedMpower as mpower,
   mtimes,
   symMax,

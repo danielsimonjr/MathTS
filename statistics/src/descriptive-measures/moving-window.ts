@@ -86,7 +86,7 @@ function parseMovOptions(
   ) {
     throw new TypeError(`${fnName}: endpoints must be "shrink", "discard", "fill", or a number`);
   }
-  const skip = readSkip(arg);
+  const skip = readSkip({ skipNaN: arg.skipNaN, skipna: arg.skipna });
   let omitNaN = defaultOmitNaN;
   if (arg.nanFlag !== undefined) {
     omitNaN = parseNanFlag(arg.nanFlag, fnName);

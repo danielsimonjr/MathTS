@@ -22,7 +22,7 @@ import {
 import { isDenseMatrix, mpower as matrixMpower } from '@danielsimonjr/mathts-matrix';
 import { isSymMatrixValue, isSymValue, type SymValue } from '../../shared/sym-brand.js';
 import { evaluate } from '../../support/evaluate.js';
-import { symbolicEqual, lusolve } from '../../factories/index.js';
+import { symbolicEqual } from '../../factories/index.js';
 import { max as numericMax, min as numericMin } from '../../typed/index.js';
 import {
   cat as arrayCat,
@@ -40,7 +40,7 @@ import {
 import { arrayIsequaln } from '../../typed/array-ops/comparisons.js';
 import { arrayIsinf } from '../../typed/array-ops/predicates-shape.js';
 import type { ArrayOpsInput, NestedValues } from '../../typed/array-ops/helpers.js';
-import { mldivideNumeric, type DenseOrSparseMatrix } from '../../numeric/optimize/least-squares.js';
+import { _registerDivideHandlers } from '@danielsimonjr/mathts-statistics/internal/analysis';
 import { getAssumptionBounds } from '../symbolic-core/assumptions.js';
 import {
   isSymbolicMatrixInput,
@@ -772,12 +772,6 @@ function numMatMul(A: number[][], B: number[][]): number[][] {
   return out;
 }
 
-function numTranspose(A: number[][]): number[][] {
-  const m = A.length;
-  const n = A[0]?.length ?? 0;
-  return Array.from({ length: n }, (_, j) => Array.from({ length: m }, (_, i) => A[i][j]));
-}
-
 /**
  * MATLAB `mtimes(A, B)` (`A * B`): matrix or scalar multiplication supporting
  * numeric scalars/matrices and symbolic scalars/matrices.
@@ -861,48 +855,7 @@ export function unifiedMpower(a: unknown, p: unknown): unknown {
   return matrixMpower(a as Parameters<typeof matrixMpower>[0], p);
 }
 
-/** Solve square linear system `A * X = B` for numeric `number[][]` RHS `B`. */
-function solveNumericLeft(A: number[][], B: number[][]): number[][] {
-  const m = A.length;
-  const n = A[0].length;
-  if (B.length !== m) {
-    throw new RangeError(`mldivide: row dimensions must match (${m} vs ${B.length})`);
-  }
-  const k = B[0].length;
-  if (m === n) {
-    const cols: number[][] = [];
-    for (let j = 0; j < k; j++) {
-      const rhs = B.map((r) => [r[j]]);
-      const solRaw = (lusolve as (a: number[][], b: number[][]) => number[][])(A, rhs);
-      cols.push(solRaw.map((r) => (Array.isArray(r) ? r[0] : Number(r))));
-    }
-    return Array.from({ length: n }, (_, i) => Array.from({ length: k }, (_, j) => cols[j][i]));
-  }
-  // Overdetermined/rectangular least-squares via normal equations (A^T A) X = A^T B
-  const At = numTranspose(A);
-  const AtA = numMatMul(At, A);
-  const AtB = numMatMul(At, B);
-  return solveNumericLeft(AtA, AtB);
-}
-
-/**
- * MATLAB `mldivide(A, B)` (`A \ B`): matrix left division solving `A * X = B`.
- *
- * - Symbolic matrices/expressions: exact symbolic solve via `symInv(A) * B` or
- *   symbolic scalar quotient `B / A`.
- * - Square non-singular numeric `A`: LU with partial pivoting.
- * - Overdetermined / underdetermined / rank-deficient numeric `A`: QR / minimum-norm
- *   least-squares solution (supports 1-D vector RHS, 2-D multi-RHS, `DenseMatrix`,
- *   and `SparseMatrix`).
- *
- * @param a - Coefficient matrix or scalar `A`
- * @param b - Right-hand side vector, matrix, or scalar `B`
- * @returns Solution `X` satisfying `A * X = B`
- */
-export function mldivide(AInput: DenseOrSparseMatrix, BInput: readonly number[]): number[];
-export function mldivide(AInput: DenseOrSparseMatrix, BInput: DenseOrSparseMatrix): number[][];
-export function mldivide(a: unknown, b: unknown): unknown;
-export function mldivide(a: unknown, b: unknown): unknown {
+function symbolicMldivideHook(a: unknown, b: unknown): { handled: true; value: unknown } | null {
   const aIsSymMat = isSymbolicMatrixInput(a);
   const bIsSymMat = isSymbolicMatrixInput(b);
   if (aIsSymMat || bIsSymMat) {
@@ -913,30 +866,29 @@ export function mldivide(a: unknown, b: unknown): unknown {
       : (to2DArray(b) as string[][]);
     const invA = symInv(matA);
     const sol = new SymbolicMatrix(invA).mul(new SymbolicMatrix(matB)).toArray();
-    if (bIs1D) return sol.map((r) => r[0]);
-    return isSymMatrixValue(a) || isSymMatrixValue(b) ? new SymbolicMatrix(sol) : sol;
+    if (bIs1D) return { handled: true, value: sol.map((r) => r[0]) };
+    return {
+      handled: true,
+      value: isSymMatrixValue(a) || isSymMatrixValue(b) ? new SymbolicMatrix(sol) : sol,
+    };
   }
   if (isSymbolicOperand(a) || isSymbolicOperand(b)) {
-    return new SymExpr(
-      symScalarSimplify(`(${toExprString(b as SymInput)}) / (${toExprString(a as SymInput)})`)
-    );
+    return {
+      handled: true,
+      value: new SymExpr(
+        symScalarSimplify(`(${toExprString(b as SymInput)}) / (${toExprString(a as SymInput)})`)
+      ),
+    };
   }
-  const sa = toNumericScalar(a);
-  const sb = toNumericScalar(b);
-  if (sa !== null && sb !== null) return sb / sa;
-  return mldivideNumeric(a, b);
+  if (typeof a !== 'number' || typeof b !== 'number') {
+    const sa = toNumericScalar(a);
+    const sb = toNumericScalar(b);
+    if (sa !== null && sb !== null) return { handled: true, value: sb / sa };
+  }
+  return null;
 }
 
-/**
- * MATLAB `mrdivide(A, B)` (`A / B`): matrix right division solving `X * B = A`,
- * computed as `(B^T \ A^T)^T` for numeric matrices and `A * symInv(B)` for
- * symbolic matrices.
- *
- * @param a - Left matrix or scalar `A`
- * @param b - Right divisor matrix or scalar `B`
- * @returns Solution `X` satisfying `X * B = A`
- */
-export function mrdivide(a: unknown, b: unknown): unknown {
+function symbolicMrdivideHook(a: unknown, b: unknown): { handled: true; value: unknown } | null {
   const aIsSymMat = isSymbolicMatrixInput(a);
   const bIsSymMat = isSymbolicMatrixInput(b);
   if (aIsSymMat || bIsSymMat) {
@@ -944,32 +896,36 @@ export function mrdivide(a: unknown, b: unknown): unknown {
       const s = toExprString(b as SymInput);
       const rows = to2DArray(a) as string[][];
       const out = rows.map((r) => r.map((c) => symScalarSimplify(`(${c}) / (${s})`)));
-      return isSymMatrixValue(a) ? new SymbolicMatrix(out) : out;
+      return { handled: true, value: isSymMatrixValue(a) ? new SymbolicMatrix(out) : out };
     }
     const matA = new SymbolicMatrix(to2DArray(a) as string[][]);
     const invB = new SymbolicMatrix(symInv(to2DArray(b) as string[][]));
     const sol = matA.mul(invB);
-    return isSymMatrixValue(a) || isSymMatrixValue(b) ? sol : sol.toArray();
+    return {
+      handled: true,
+      value: isSymMatrixValue(a) || isSymMatrixValue(b) ? sol : sol.toArray(),
+    };
   }
   if (isSymbolicOperand(a) || isSymbolicOperand(b)) {
-    return new SymExpr(
-      symScalarSimplify(`(${toExprString(a as SymInput)}) / (${toExprString(b as SymInput)})`)
-    );
+    return {
+      handled: true,
+      value: new SymExpr(
+        symScalarSimplify(`(${toExprString(a as SymInput)}) / (${toExprString(b as SymInput)})`)
+      ),
+    };
   }
-  const numA = isDenseMatrix(a) ? a.toArray() : a;
-  const numB = isDenseMatrix(b) ? b.toArray() : b;
-  if (isNumeric2D(numA) && typeof numB === 'number') {
-    return numA.map((r) => r.map((v) => v / numB));
+  if (typeof a !== 'number' || typeof b !== 'number') {
+    const sa = toNumericScalar(a);
+    const sb = toNumericScalar(b);
+    if (sa !== null && sb !== null) return { handled: true, value: sa / sb };
   }
-  if (isNumeric2D(numA) && isNumeric2D(numB)) {
-    // X * B = A <=> B^T * X^T = A^T
-    return numTranspose(solveNumericLeft(numTranspose(numB), numTranspose(numA)));
-  }
-  const sa = toNumericScalar(numA);
-  const sb = toNumericScalar(numB);
-  if (sa !== null && sb !== null) return sa / sb;
-  throw new TypeError('mrdivide: incompatible operands');
+  return null;
 }
+
+_registerDivideHandlers({
+  mldivide: symbolicMldivideHook,
+  mrdivide: symbolicMrdivideHook,
+});
 
 // =============================================================================
 // Symbolic-aware max / min (honoring assume bounds when provable)

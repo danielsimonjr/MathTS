@@ -6,12 +6,7 @@
  * Parks-McClellan / Remez exchange — see `./remez-exchange.ts`).
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
-import {
-  unaryVectorTransform,
-  matrixVector,
-  vectorResult,
-  type OutputMatrix,
-} from '../../shared/vector-transform.js';
+import { matrixVector, vectorResult, type OutputMatrix } from '../../shared/vector-transform.js';
 import {
   assertAllocSize,
   numberVector,
@@ -22,6 +17,7 @@ import { NumericError } from '@danielsimonjr/mathts-core/internal';
 import { sincScalar as sinc } from './filter-design.js';
 import { convDirect } from '../correlation/conv.js';
 import { remezExchange, type RemezType } from './remez-exchange.js';
+import { savgolFilter, type SavgolFilterOptions } from './smoothing-extra.js';
 import { assertLoopOrder } from '../../shared/limits.js';
 
 type Vec = readonly number[] | Float64Array;
@@ -138,23 +134,53 @@ function evalPoly(c: readonly number[], t: number): number {
 }
 
 /**
- * Savitzky-Golay smoothing (`scipy.signal.savgol_filter`, default `mode='interp'`).
- * For each interior position, fits a degree-`polyorder` polynomial (via the
- * normal equations over a Vandermonde of the window offsets) to the centered
- * `windowLength`-point window and takes the fitted value at the center. Edge
- * points reuse the nearest full boundary window's fit, evaluated at the edge
- * point's actual offset from that window's center (scipy's boundary handling).
- * Exact on polynomials of degree <= `polyorder`.
+ * Savitzky-Golay smoothing (`scipy.signal.savgol_filter`, default `mode = 'interp'`).
+ *
+ * Accepts optional `{ deriv?, delta?, mode?, cval? }` (matching {@link savgolFilter}).
+ * Defaults (`deriv = 0`, `delta = 1`, `mode = 'interp'`) preserve exact existing behaviour.
  */
-export const savgol = /* @__PURE__ */ unaryVectorTransform(
-  'savgol',
-  savgolValue,
-  'number',
-  'number'
-);
+export const savgol = /* @__PURE__ */ mathTyped('savgol', {
+  'any, number, number': (x: Vec | VectorMatrix, windowLength: number, polyorder: number) =>
+    savgolDispatch(x, windowLength, polyorder, undefined),
+  'any, number, number, Object | undefined': (
+    x: Vec | VectorMatrix,
+    windowLength: number,
+    polyorder: number,
+    opts?: SavgolFilterOptions
+  ) => savgolDispatch(x, windowLength, polyorder, opts),
+}) as {
+  (x: Vec, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[];
+  (
+    x: VectorMatrix,
+    windowLength: number,
+    polyorder: number,
+    opts?: SavgolFilterOptions
+  ): OutputMatrix;
+};
 
-function savgolValue(x: Vec, windowLength: number, polyorder: number): number[] {
+function savgolDispatch(
+  x: Vec | VectorMatrix,
+  windowLength: number,
+  polyorder: number,
+  opts?: SavgolFilterOptions
+): number[] | OutputMatrix {
+  if (matrixVector(x)) {
+    const samples = vectorMatrixEntries('savgol', x) as number[];
+    return vectorResult(x, savgolValue(samples, windowLength, polyorder, opts));
+  }
+  return savgolValue(x, windowLength, polyorder, opts);
+}
+
+function savgolValue(
+  x: Vec,
+  windowLength: number,
+  polyorder: number,
+  opts?: SavgolFilterOptions
+): number[] {
   const xx = numberVector('savgol', x);
+  if (opts !== undefined) {
+    return savgolFilter(xx, windowLength, polyorder, opts);
+  }
   const n = xx.length;
   if (!Number.isInteger(windowLength) || windowLength < 1 || windowLength % 2 === 0)
     throw new Error('savgol: windowLength must be a positive odd integer');

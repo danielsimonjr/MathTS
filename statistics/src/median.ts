@@ -13,7 +13,10 @@ import {
   hasNaN,
   isFloatTyped,
   numberGrid,
+  parseReductionFlag,
+  parseStatOptions,
   reduceNumericMatrix,
+  reduceVecdimNumeric,
   type FloatTyped,
   type StatReduceOptions,
   reductionError as improveErrorMessage,
@@ -220,6 +223,53 @@ export const createMedian = /* #__PURE__ */ factory(
         },
     }) as (left: unknown, right: unknown) => unknown;
 
+    function medianWithOpts(
+      array: unknown[] | MatrixType | FloatTyped,
+      dim: number | { valueOf(): number } | undefined,
+      opts: StatReduceOptions
+    ): number | number[] {
+      const parsed = Object.keys(opts).length === 0 ? {} : parseStatOptions(opts);
+      const skip = parsed.skipNaN === true;
+      if (parsed.vecdim !== undefined) {
+        return reduceVecdimNumeric(
+          array,
+          parsed.vecdim,
+          skip,
+          (xs) => medianOfNumbers(xs, skip) as number
+        );
+      }
+      if (dim !== undefined && !parsed.all) {
+        return medianAlong(array as unknown[] | MatrixType, dim, skip) as number | number[];
+      }
+      if (skip) {
+        const finite = finiteNumbers(
+          isFloatTyped(array) ? array : (flattenForStatistics(array) as number[]),
+          true
+        );
+        return finite.length === 0 ? NaN : (_median(finite) as number);
+      }
+      return _median(array) as number;
+    }
+
+    function medianWithFlag(
+      array: unknown[] | MatrixType | FloatTyped,
+      dim: number | { valueOf(): number } | undefined,
+      flag: string
+    ): number | number[] {
+      const { skipNaN, all } = parseReductionFlag(flag);
+      if (dim !== undefined && !all) {
+        return medianAlong(array as unknown[] | MatrixType, dim, skipNaN) as number | number[];
+      }
+      if (skipNaN) {
+        const finite = finiteNumbers(
+          isFloatTyped(array) ? array : (flattenForStatistics(array) as number[]),
+          true
+        );
+        return finite.length === 0 ? NaN : (_median(finite) as number);
+      }
+      return _median(array) as number;
+    }
+
     /**
      * Compute the median of a matrix or a list with values. The values are
      * sorted and the middle value is returned. In case of an even number of
@@ -247,47 +297,29 @@ export const createMedian = /* #__PURE__ */ factory(
      * @return {*} The median
      */
     return typed(name, {
-      // median([a, b, c, d, ...])
-      // The return annotations are the public contract: `gen-public-overloads` copies them into
-      // the published `.d.ts`. They hold for the types that the overloads name: `number[]`,
-      // `number[][]`, `Float64Array` and the public `Matrix` (a `DenseMatrix` or `SparseMatrix`
-      // from the matrix package, which store numbers only). At run time these signatures also
-      // take BigNumber and Unit elements, and a compat matrix (the `matrix()` result, typed
-      // `unknown`), and then return a BigNumber or a Unit. The public types send those inputs
-      // to the `unknown` rest overload, so the `as number` casts make no claim about them.
       'Array | Matrix': (array: unknown[] | MatrixType): number => _median(array) as number,
       'Float64Array | Float32Array': (array: FloatTyped): number => _median(array) as number,
-      'Array | Matrix, Object': (
+      'Array | Matrix, string': (array: unknown[] | MatrixType, flag: string): number =>
+        medianWithFlag(array, undefined, flag) as number,
+      'Array | Matrix, string, string': (
         array: unknown[] | MatrixType,
-        opts: StatReduceOptions
+        first: string,
+        second: string
       ): number => {
-        if (opts.skipNaN === true || opts.skipna === true) {
-          if (opts.skipNaN === true && opts.skipna === false) {
-            throw new TypeError('skipNaN and skipna disagree');
-          }
-          if (opts.skipNaN === false && opts.skipna === true) {
-            throw new TypeError('skipNaN and skipna disagree');
-          }
-          const finite = finiteNumbers(
-            isFloatTyped(array) ? array : (flattenForStatistics(array) as number[]),
-            true
-          );
-          if (finite.length === 0) return NaN;
-          return _median(finite) as number;
-        }
-        return _median(array) as number;
+        const f1 = parseReductionFlag(first);
+        const f2 = parseReductionFlag(second);
+        return medianWithFlag(
+          array,
+          undefined,
+          f1.skipNaN || f2.skipNaN ? 'omitnan' : 'all'
+        ) as number;
       },
-      'Float64Array | Float32Array, Object': (
-        array: FloatTyped,
-        opts: StatReduceOptions
-      ): number => {
-        if (opts.skipNaN === true || opts.skipna === true) {
-          const finite = finiteNumbers(array, true);
-          if (finite.length === 0) return NaN;
-          return _median(finite) as number;
-        }
-        return _median(array) as number;
-      },
+      'Float64Array | Float32Array, string': (array: FloatTyped, flag: string): number =>
+        medianWithFlag(array, undefined, flag) as number,
+      'Array | Matrix, Object': (array: unknown[] | MatrixType, opts: StatReduceOptions): number =>
+        medianWithOpts(array, undefined, opts) as number,
+      'Float64Array | Float32Array, Object': (array: FloatTyped, opts: StatReduceOptions): number =>
+        medianWithOpts(array, undefined, opts) as number,
 
       // median([a, b, c, d, ...], dim)
       'Array | Matrix, number | BigNumber': (
@@ -295,21 +327,18 @@ export const createMedian = /* #__PURE__ */ factory(
         _dim: number | { valueOf(): number }
       ): number | number[] => medianAlong(_array, _dim, false) as number | number[],
 
+      'Array | Matrix, number | BigNumber, string': (
+        _array: unknown[] | MatrixType,
+        _dim: number | { valueOf(): number },
+        flag: string
+      ): number | number[] => medianWithFlag(_array, _dim, flag),
+
       // median(A, dim, { skipNaN }) — NaNs omitted per slice (NumPy nanmedian axis)
       'Array | Matrix, number | BigNumber, Object': (
         _array: unknown[] | MatrixType,
         _dim: number | { valueOf(): number },
         opts: StatReduceOptions
-      ): number | number[] => {
-        const skip = opts.skipNaN === true || opts.skipna === true;
-        if (
-          (opts.skipNaN === true && opts.skipna === false) ||
-          (opts.skipNaN === false && opts.skipna === true)
-        ) {
-          throw new TypeError('skipNaN and skipna disagree');
-        }
-        return medianAlong(_array, _dim, skip) as number | number[];
-      },
+      ): number | number[] => medianWithOpts(_array, _dim, opts),
 
       // median(a, b, c, d, ...)
       '...': function (args: unknown[]): unknown {

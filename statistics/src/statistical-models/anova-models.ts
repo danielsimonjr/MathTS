@@ -584,7 +584,7 @@ export function anovan(
 // =============================================================================
 
 /** Linear model input accepted by {@link coeftest}. */
-export interface CoefTestModelInput {
+export interface AnovaCoefTestModelInput {
   /** Fitted coefficient vector β̂ (length `p`). */
   coefficients: readonly number[];
   /** Residual vector `y - Xβ̂` (length `n`). */
@@ -594,7 +594,7 @@ export interface CoefTestModelInput {
 }
 
 /** Result of {@link coeftest}. */
-export interface CoefTestResult {
+export interface AnovaCoefTestResult {
   fStatistic: number;
   pValue: number;
   df1: number;
@@ -609,10 +609,10 @@ export interface CoefTestResult {
  * (overall model F-test). When `c` is omitted, defaults to the zero vector.
  */
 export function coeftest(
-  model: CoefTestModelInput,
+  model: AnovaCoefTestModelInput,
   H?: readonly (readonly number[])[],
   c?: readonly number[]
-): CoefTestResult {
+): AnovaCoefTestResult {
   const beta = model.coefficients;
   const resid = model.residuals;
   const X = model.designMatrix;

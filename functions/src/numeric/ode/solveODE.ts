@@ -5,6 +5,7 @@ import {
   odeMaxAttempts,
   odeMaxStepsError,
 } from './step-limit.js';
+import { BigNumber as BigNumberClass } from '@danielsimonjr/mathts-core';
 import { factory } from '@danielsimonjr/mathts-core/internal';
 import {
   factoryIsUnit as isUnit,
@@ -17,6 +18,8 @@ import { _fArr, _notFiniteError, _underflowError, rosenbrockSolve, rodasSolve } 
 import { _applyEvents, _normalizeEvents } from './events.js';
 import { bdfSolve } from './bdf.js';
 import { radauSolve } from './radau.js';
+import { stiffbSolve } from './stiffb.js';
+import { _resolveStepMonitor, _resolveWorkingPrecision } from './ode-options.js';
 import { solveIvp, solveUnitAwareIvp } from '../ode-1634/solve-ivp.js';
 import type { OdeMethod, SolveIvpOptions } from '../ode-1634/types.js';
 
@@ -27,12 +30,18 @@ import type {
   ODEOptions,
   SolveODESolution,
 } from './types.js';
-export { rosenbrockSolve, rodasSolve, bdfSolve, radauSolve };
+export { rosenbrockSolve, rodasSolve, bdfSolve, radauSolve, stiffbSolve };
 export type {
   DenseSolutionEvaluator,
   ForcingFunction,
   ODEOptions,
   SolveODESolution,
+  StepMonitorCallback,
+  StepMonitorEntry,
+  StepMonitorRecorder,
+  StepMonitorSpec,
+  WorkingPrecisionSpec,
+  WorkingPrecisionValue,
 } from './types.js';
 
 type OdeBigNumber = import('@danielsimonjr/mathts-core').BigNumber & {
@@ -404,6 +413,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
           const span = subtract(tf, t0);
           h = unitState ? span : divide(span, 100);
         }
+        const onStep = _resolveStepMonitor(options);
         const t: unknown[] = [t0]; // start the time array
         const y: unknown[] = [y0]; // start the solution array
 
@@ -550,9 +560,12 @@ export const createSolveODE = /* #__PURE__ */ factory(
           }
 
           if (error < 1) {
-            t.push(hasBigNumbers ? _roundBig(add(t[n], h)) : add(t[n], h));
-            y.push(hasBigNumbers ? _roundBig(yNext) : yNext);
+            const tAcc = hasBigNumbers ? _roundBig(add(t[n], h)) : add(t[n], h);
+            const yAcc = hasBigNumbers ? _roundBig(yNext) : yNext;
+            t.push(tAcc);
+            y.push(yAcc);
             n++;
+            onStep?.(tAcc, Array.isArray(yAcc) ? yAcc.slice() : yAcc, n);
             lastRejectedRatio = undefined;
           } else {
             lastRejectedRatio = error;
@@ -640,6 +653,10 @@ export const createSolveODE = /* #__PURE__ */ factory(
       'vectorized',
       'massMatrix',
       'evaluationMonitor',
+      'stepMonitor',
+      'StepMonitor',
+      'workingPrecision',
+      'WorkingPrecision',
     ]);
 
     const _EXTENDED_METHODS = new Set<string>([
@@ -680,6 +697,7 @@ export const createSolveODE = /* #__PURE__ */ factory(
         | typeof rodasSolve
         | typeof bdfSolve
         | typeof radauSolve
+        | typeof stiffbSolve
       > = {
         RK23: _rk23,
         RK45: _rk45,
@@ -687,6 +705,8 @@ export const createSolveODE = /* #__PURE__ */ factory(
         RODAS: rodasSolve,
         BDF: bdfSolve,
         RADAU: radauSolve,
+        STIFFB: stiffbSolve,
+        STIFFR: rosenbrockSolve,
       };
       const isLegacyMethod = methodKey in methods;
       const isExtendedMethod = _EXTENDED_METHODS.has(methodKey);
@@ -700,6 +720,8 @@ export const createSolveODE = /* #__PURE__ */ factory(
           }
         }
         if (opt.events !== undefined) _normalizeEvents(opt.events);
+        _resolveStepMonitor(opt);
+        const wp = _resolveWorkingPrecision(opt);
         const y0NonFinite = y0.some(_isNonFinite);
         if (y0NonFinite) {
           throw new RangeError(
@@ -722,7 +744,45 @@ export const createSolveODE = /* #__PURE__ */ factory(
         const unitStiffOrExtended =
           hasUnits && (isExtendedMethod || (methodKey !== 'RK23' && methodKey !== 'RK45'));
 
-        if (usesExtendedFeature || unitStiffOrExtended) {
+        let sol: SolveODESolution;
+        if (typeof wp === 'number') {
+          if (methodKey !== 'RK23' && methodKey !== 'RK45') {
+            throw new RangeError(
+              `solveODE: numeric WorkingPrecision (${wp}) requires an arbitrary-precision method ("RK23" or "RK45"); got "${method}"`
+            );
+          }
+          const methodOptions: ODEOptions = { ...opt };
+          delete methodOptions.method;
+          const prevPrecision = BigNumberClass.precision;
+          BigNumberClass.config({ precision: wp });
+          try {
+            const toBig = (v: unknown): unknown => {
+              if (typeof v === 'number') return bignumber(v);
+              if (isBigNumber(v)) return bignumber(v.toString());
+              return v;
+            };
+            const bigTspan = tspan.map(toBig);
+            const bigY0 = y0.map(toBig);
+            if (typeof opt.firstStep === 'number' || isBigNumber(opt.firstStep)) {
+              methodOptions.firstStep = bignumber(
+                isBigNumber(opt.firstStep) ? opt.firstStep.toString() : opt.firstStep
+              );
+            }
+            if (typeof opt.minStep === 'number' || isBigNumber(opt.minStep)) {
+              methodOptions.minStep = bignumber(
+                isBigNumber(opt.minStep) ? opt.minStep.toString() : opt.minStep
+              );
+            }
+            if (typeof opt.maxStep === 'number' || isBigNumber(opt.maxStep)) {
+              methodOptions.maxStep = bignumber(
+                isBigNumber(opt.maxStep) ? opt.maxStep.toString() : opt.maxStep
+              );
+            }
+            sol = methods[methodKey](f, bigTspan, bigY0, methodOptions);
+          } finally {
+            BigNumberClass.config({ precision: prevPrecision });
+          }
+        } else if (usesExtendedFeature || unitStiffOrExtended) {
           const ivpOpts: SolveIvpOptions = {
             method: method as OdeMethod,
             tol: opt.tol ?? (opt.rtol === undefined ? 1e-4 : undefined),
@@ -732,19 +792,19 @@ export const createSolveODE = /* #__PURE__ */ factory(
               typeof opt.firstStep === 'number'
                 ? opt.firstStep
                 : isUnit(opt.firstStep)
-                  ? (opt.firstStep.value as number)
+                  ? ((opt.firstStep as Unit).value as number)
                   : undefined,
             maxStep:
               typeof opt.maxStep === 'number'
                 ? opt.maxStep
                 : isUnit(opt.maxStep)
-                  ? (opt.maxStep.value as number)
+                  ? ((opt.maxStep as Unit).value as number)
                   : undefined,
             minStep:
               typeof opt.minStep === 'number'
                 ? opt.minStep
                 : isUnit(opt.minStep)
-                  ? (opt.minStep.value as number)
+                  ? ((opt.minStep as Unit).value as number)
                   : undefined,
             maxIter: opt.maxIter,
             tEval: opt.tEval,
@@ -812,11 +872,11 @@ export const createSolveODE = /* #__PURE__ */ factory(
             out.yEvents = res.yEvents;
           }
           return out;
+        } else {
+          const methodOptions = { ...opt }; // clone the options object
+          delete methodOptions.method; // delete the method as it won't be needed
+          sol = methods[methodKey as keyof typeof methods](f, tspan, y0, methodOptions);
         }
-
-        const methodOptions = { ...opt }; // clone the options object
-        delete methodOptions.method; // delete the method as it won't be needed
-        const sol = methods[methodKey as keyof typeof methods](f, tspan, y0, methodOptions);
         // Event detection runs as a post-pass over the accepted-step trajectory, so it is
         // method-agnostic (explicit RK and stiff paths alike). Only engaged when requested.
         if (opt.events !== undefined) {

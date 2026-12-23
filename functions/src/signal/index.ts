@@ -174,7 +174,47 @@ export {
   exponentialWindow,
   getWindow,
 } from './windows-waveforms/windows.js';
-export type { ExtraWindowName, WindowOptions } from './windows-waveforms/windows.js';
+export type {
+  ClassicWindowName,
+  ExtraWindowName,
+  GetWindowOptions,
+  WindowName,
+  WindowOptions,
+  WindowSpec,
+} from './windows-waveforms/windows.js';
+
+export {
+  barthann,
+  barthannwin,
+  bartlettHannWindow,
+  blackmanNuttallWindow,
+  cauchyWindow,
+  chebwin,
+  connesWindow,
+  costaper,
+  dirichletWindow,
+  dpss,
+  gausswin,
+  generalCosine,
+  generalGaussian,
+  generalHamming,
+  hannPoissonWindow,
+  kaiserBesselDerived,
+  lanczos,
+  lanczosWindow,
+  poissonWindow,
+  taprect,
+  taylorWindow,
+  taylorwin,
+  triang,
+  welchWindow,
+} from './windows-waveforms/windows-extra-families.js';
+export type {
+  DpssNorm,
+  DpssOptions,
+  DpssResult,
+  TaylorWindowOptions,
+} from './windows-waveforms/windows-extra-families.js';
 
 export {
   chirp,
@@ -185,6 +225,127 @@ export {
   sweepPoly,
 } from './windows-waveforms/waveforms.js';
 export type { ChirpMethod, ChirpOptions } from './windows-waveforms/waveforms.js';
+
+export {
+  gauspuls,
+  gmonopuls,
+  diric,
+  marcumq,
+  rectpuls,
+  tripuls,
+  pulstran,
+  sawtoothWave,
+  triangleWave,
+  modulate,
+  demod,
+  vco,
+} from './windows-waveforms/modulation-pulses.js';
+export type {
+  GauspulsOptions,
+  GauspulsResult,
+  ModulationMethod,
+  PeriodicWaveOptions,
+  PulseName,
+  PulsePrototype,
+  PulstranDelays,
+  QamDemodResult,
+} from './windows-waveforms/modulation-pulses.js';
+
+export {
+  savgolCoeffs,
+  savgolFilter,
+  sgolay,
+  hampel,
+  medfilt1,
+  medfilt2d,
+  symiirorder1,
+  symiirorder2,
+  resamplePoly,
+  upsample,
+  multirate,
+  unwrap,
+  phase,
+  phasecor,
+} from './filters/smoothing-extra.js';
+export type {
+  PhaseValue,
+  HampelResult,
+  Medfilt1Options,
+  ResamplePadType,
+  ResamplePolyOptions,
+  SavgolCoeffsOptions,
+  SavgolFilterOptions,
+  SavgolMode,
+  SgolayResult,
+  UpsampleOptions,
+} from './filters/smoothing-extra.js';
+
+export {
+  buffer,
+  framesig,
+  shiftdata,
+  unshiftdata,
+  uencode,
+  udecode,
+  quantize,
+  gaussn,
+  onefn,
+  walsh,
+  lcorr,
+  plcorr,
+  timecorr,
+  standardize,
+} from './windows-waveforms/framing-quantize.js';
+export type {
+  BufferResult,
+  SignalNestedNumberArray,
+  NoiseGeneratorOptions,
+  ShiftDataResult,
+  TimecorrType,
+  UdecodeOptions,
+} from './windows-waveforms/framing-quantize.js';
+
+export {
+  binaryReadList,
+  contourDetect,
+  crossingDetect,
+  deleteAnomalies,
+  deleteMissing,
+  findAnomalies,
+  findFaces,
+  maxDetect,
+  minDetect,
+  missing,
+  padding,
+  pitchRecognize,
+  resourceSearch,
+  synthesizeMissingValues,
+  transferFunctionTransform,
+} from './windows-waveforms/mathematica-signal-helpers.js';
+export type {
+  AnomalyMethod,
+  AnomalyOptions,
+  AnomalyResult,
+  BinaryDataType,
+  BinaryReadOptions,
+  CrossingDetectOptions,
+  DeleteMissingOptions,
+  ExtremaDetectOptions,
+  FaceBoundingBox,
+  FindFacesOptions,
+  ImputeMethod,
+  MissingValue,
+  PaddingMode,
+  PitchRecognizeOptions,
+  PitchRecognizeResult,
+  RationalTransferFunction,
+  ResourceEntry,
+  ResourceSearchOptions,
+  ResourceSearchResult,
+  SynthesizeMissingOptions,
+  TransferTransformParams,
+  TransferTransformType,
+} from './windows-waveforms/mathematica-signal-helpers.js';
 
 export { lombScargle } from './spectral/lomb-scargle.js';
 export type { LombScargleOptions } from './spectral/lomb-scargle.js';
@@ -308,8 +469,16 @@ export {
 } from './transforms-extra.js';
 export type { DhtOptions, FwhtOrdering } from './transforms-extra.js';
 
-export { rceps, cceps, icceps, cepstrumArray } from './cepstrum.js';
-export type { CcepsResult, CepstrumKind, RcepsResult } from './cepstrum.js';
+export {
+  rceps,
+  cceps,
+  icceps,
+  cepstrumArray,
+  cepstrum,
+  ccepstrum,
+  cepstrogramArray,
+} from './cepstrum.js';
+export type { CcepsResult, CepstrogramOptions, CepstrumKind, RcepsResult } from './cepstrum.js';
 
 export {
   wvd,

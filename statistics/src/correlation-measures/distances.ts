@@ -4,6 +4,7 @@
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
+import { normalQuantile } from '../distribution-functions/cdf-quantile.js';
 type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 /**
@@ -123,13 +124,72 @@ function mutualInformationValue(xLabels: Vec | VectorMatrix, yLabels: Vec | Vect
   return mi;
 }
 
+/** Confidence interval bounds returned by `ecdf(x).confidenceInterval(...)` (`scipy.stats.ecdf`). */
+export interface ECDFConfidenceInterval {
+  low: { quantiles: number[]; probabilities: number[]; evaluate: (t: number) => number };
+  high: { quantiles: number[]; probabilities: number[]; evaluate: (t: number) => number };
+}
+
+/** Empirical CDF/SF function object matching `scipy.stats.ecdf`'s `EmpiricalDistributionFunction`. */
+export interface EmpiricalDistributionFunction {
+  quantiles: number[];
+  probabilities: number[];
+  evaluate: (t: number) => number;
+  confidenceInterval: (
+    confidenceLevel?: number,
+    method?: 'linear' | 'log-log'
+  ) => ECDFConfidenceInterval;
+  confidence_interval: (
+    confidenceLevel?: number,
+    method?: 'linear' | 'log-log'
+  ) => ECDFConfidenceInterval;
+}
+
+/** Result of {@link ecdf}: step points `{ x, y, evaluate }` plus SciPy `cdf`, `sf`, and `confidenceInterval`. */
+export interface ECDFResult {
+  x: number[];
+  y: number[];
+  nobs: number;
+  evaluate: (t: number) => number;
+  cdf: EmpiricalDistributionFunction;
+  sf: EmpiricalDistributionFunction;
+  confidenceInterval: (
+    confidenceLevel?: number,
+    method?: 'linear' | 'log-log'
+  ) => ECDFConfidenceInterval;
+  confidence_interval: (
+    confidenceLevel?: number,
+    method?: 'linear' | 'log-log'
+  ) => ECDFConfidenceInterval;
+}
+
+function makeStepEvaluator(ux: number[], vals: number[], leftVal: number): (t: number) => number {
+  return (t: number): number => {
+    if (Number.isNaN(t)) return NaN;
+    let lo = 0;
+    let hi = ux.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (ux[mid] <= t) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo === 0 ? leftVal : vals[lo - 1];
+  };
+}
+
+function clipUnit(v: number): number {
+  if (Number.isNaN(v)) return NaN;
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+
 /**
- * Empirical CDF: step points and an `evaluate(t)` function (fraction of values ≤ t).
+ * Empirical CDF: step points `{ x, y, evaluate }` plus SciPy `cdf`, `sf`, and Greenwood
+ * `confidenceInterval(confidenceLevel, method)` (`'linear'` or `'log-log'`).
  *
  * @throws A `RangeError` for an empty sample or a sample that holds a NaN (`scipy.stats.ecdf`
  *   raises for a NaN: a NaN has no place in the order).
  */
-export function ecdf(x: Vec): { x: number[]; y: number[]; evaluate: (t: number) => number } {
+export function ecdf(x: Vec): ECDFResult {
   const raw = numberVector('ecdf', x);
   if (hasNaN(raw)) throw new RangeError('ecdf: sample must not contain NaN');
   const xs = raw.slice().sort((a, b) => a - b);
@@ -137,12 +197,82 @@ export function ecdf(x: Vec): { x: number[]; y: number[]; evaluate: (t: number) 
   if (n === 0) throw new RangeError('ecdf: empty sample');
   const ux: number[] = [];
   const uy: number[] = [];
+  const counts: number[] = [];
+  let start = 0;
   for (let i = 0; i < n; i++) {
     if (i === n - 1 || xs[i + 1] !== xs[i]) {
       ux.push(xs[i]);
       uy.push((i + 1) / n);
+      counts.push(i - start + 1);
+      start = i + 1;
     }
   }
+  const sfProbs = uy.map((p) => 1 - p);
+  const atRisk: number[] = new Array<number>(ux.length);
+  let remaining = n;
+  for (let i = 0; i < ux.length; i++) {
+    atRisk[i] = remaining;
+    remaining -= counts[i];
+  }
+
+  const buildCI = (
+    kind: 'cdf' | 'sf',
+    confidenceLevel = 0.95,
+    method: 'linear' | 'log-log' = 'linear'
+  ): ECDFConfidenceInterval => {
+    if (typeof confidenceLevel !== 'number' || !(confidenceLevel >= 0 && confidenceLevel <= 1)) {
+      throw new RangeError('ecdf.confidenceInterval: confidenceLevel must be in [0, 1]');
+    }
+    if (method !== 'linear' && method !== 'log-log') {
+      throw new TypeError(
+        `ecdf.confidenceInterval: unknown method "${String(method)}"; expected 'linear' or 'log-log'`
+      );
+    }
+    const z = normalQuantile(0.5 + confidenceLevel / 2);
+    const probs = kind === 'cdf' ? uy : sfProbs;
+    const lowArr = new Array<number>(ux.length);
+    const highArr = new Array<number>(ux.length);
+    let cumGreenwood = 0;
+    for (let i = 0; i < ux.length; i++) {
+      const d = counts[i];
+      const nr = atRisk[i];
+      const sf = sfProbs[i];
+      cumGreenwood += d / (nr * (nr - d));
+      if (method === 'linear') {
+        const se = Math.sqrt(sf * sf * cumGreenwood);
+        const half = z * se;
+        lowArr[i] = clipUnit(probs[i] - half);
+        highArr[i] = clipUnit(probs[i] + half);
+      } else {
+        const logSf = Math.log(sf);
+        const se = Math.sqrt(cumGreenwood / (logSf * logSf));
+        const lnl = Math.log(-logSf);
+        const loSf = Math.exp(-Math.exp(lnl + z * se));
+        const hiSf = Math.exp(-Math.exp(lnl - z * se));
+        if (kind === 'cdf') {
+          lowArr[i] = clipUnit(1 - hiSf);
+          highArr[i] = clipUnit(1 - loSf);
+        } else {
+          lowArr[i] = clipUnit(loSf);
+          highArr[i] = clipUnit(hiSf);
+        }
+      }
+    }
+    const leftBound = kind === 'cdf' ? 0 : 1;
+    return {
+      low: {
+        quantiles: ux.slice(),
+        probabilities: lowArr,
+        evaluate: makeStepEvaluator(ux, lowArr, leftBound),
+      },
+      high: {
+        quantiles: ux.slice(),
+        probabilities: highArr,
+        evaluate: makeStepEvaluator(ux, highArr, leftBound),
+      },
+    };
+  };
+
   const evaluate = (t: number): number => {
     let lo = 0;
     let hi = xs.length;
@@ -153,5 +283,35 @@ export function ecdf(x: Vec): { x: number[]; y: number[]; evaluate: (t: number) 
     }
     return lo / n;
   };
-  return { x: ux, y: uy, evaluate };
+  const evaluateSf = (t: number): number => 1 - evaluate(t);
+  const cdfCI = (confidenceLevel = 0.95, method: 'linear' | 'log-log' = 'linear') =>
+    buildCI('cdf', confidenceLevel, method);
+  const sfCI = (confidenceLevel = 0.95, method: 'linear' | 'log-log' = 'linear') =>
+    buildCI('sf', confidenceLevel, method);
+
+  const cdfObj: EmpiricalDistributionFunction = {
+    quantiles: ux,
+    probabilities: uy,
+    evaluate,
+    confidenceInterval: cdfCI,
+    confidence_interval: cdfCI,
+  };
+  const sfObj: EmpiricalDistributionFunction = {
+    quantiles: ux,
+    probabilities: sfProbs,
+    evaluate: evaluateSf,
+    confidenceInterval: sfCI,
+    confidence_interval: sfCI,
+  };
+
+  return {
+    x: ux,
+    y: uy,
+    nobs: n,
+    evaluate,
+    cdf: cdfObj,
+    sf: sfObj,
+    confidenceInterval: cdfCI,
+    confidence_interval: cdfCI,
+  };
 }
