@@ -78,7 +78,7 @@ it('uses one matrix as a contingency table and two vectors as goodness-of-fit co
     { x: [12, 8], y: [10, 10] },
     { x, y },
   ]) {
-    expect(() => math.evaluate('chiSquareTest(x,y)', scope)).toThrow(/cannot return a host object/);
+    expect(() => math.evaluate('chiSquareTest(x,y)', scope)).toThrow(/asynchronous/);
     expect(await math.evaluate('chiSquareTest(x,y)', scope, { unsafe: true })).toEqual(result);
   }
   const options = { bootstrap: 10, bootstrapSeed: 27 };
