@@ -8253,6 +8253,9 @@
       "ChatterjeeXiOptions": {
         "kind": "type"
       },
+      "Chebyshev": {
+        "kind": "function"
+      },
       "ChebyshevU": {
         "kind": "function"
       },
@@ -11028,7 +11031,13 @@
       "Help": {
         "kind": "function"
       },
+      "Hermite": {
+        "kind": "function"
+      },
       "HermiteDenseOutput": {
+        "kind": "function"
+      },
+      "HermiteE": {
         "kind": "function"
       },
       "HermitianMatrix": {
@@ -11730,6 +11739,9 @@
       "LagrangeMultipliers": {
         "kind": "type"
       },
+      "Laguerre": {
+        "kind": "function"
+      },
       "LaguerreRootsOptions": {
         "kind": "type"
       },
@@ -11786,6 +11798,9 @@
       },
       "LebedevRuleResult": {
         "kind": "type"
+      },
+      "Legendre": {
+        "kind": "function"
       },
       "LegendreNorm": {
         "kind": "type"
@@ -13974,6 +13989,9 @@
       "PolyhedronRegion": {
         "kind": "type"
       },
+      "Polynomial": {
+        "kind": "function"
+      },
       "PolynomialDegreeError": {
         "kind": "function"
       },
@@ -13993,6 +14011,21 @@
         "kind": "type"
       },
       "PolynomialScalar": {
+        "kind": "type"
+      },
+      "PolynomialSeries": {
+        "kind": "function"
+      },
+      "PolynomialSeriesClass": {
+        "kind": "type"
+      },
+      "PolynomialSeriesFitOptions": {
+        "kind": "type"
+      },
+      "PolynomialSeriesFitResult": {
+        "kind": "type"
+      },
+      "PolynomialSeriesOperand": {
         "kind": "type"
       },
       "PolynomialSizeError": {
@@ -14587,6 +14620,9 @@
         "kind": "function"
       },
       "RealDigitsResult": {
+        "kind": "type"
+      },
+      "RealSeriesOperand": {
         "kind": "type"
       },
       "RealTrigCallable": {
@@ -15270,7 +15306,40 @@
       "SerializedSymbolicRegressor": {
         "kind": "type"
       },
+      "SeriesDerivativeOptions": {
+        "kind": "type"
+      },
+      "SeriesDivisionResult": {
+        "kind": "type"
+      },
+      "SeriesDomain": {
+        "kind": "type"
+      },
+      "SeriesEvalOptions": {
+        "kind": "type"
+      },
+      "SeriesFitOptions": {
+        "kind": "type"
+      },
+      "SeriesFitResult": {
+        "kind": "type"
+      },
       "SeriesInput": {
+        "kind": "type"
+      },
+      "SeriesIntegralOptions": {
+        "kind": "type"
+      },
+      "SeriesMapOptions": {
+        "kind": "type"
+      },
+      "SeriesOperand": {
+        "kind": "type"
+      },
+      "SeriesValue": {
+        "kind": "type"
+      },
+      "SeriesVector": {
         "kind": "type"
       },
       "ServiceExecute": {
@@ -18355,6 +18424,90 @@
         "kind": "function"
       },
       "cheb2ord": {
+        "kind": "function"
+      },
+      "cheb2poly": {
+        "kind": "function"
+      },
+      "chebadd": {
+        "kind": "function"
+      },
+      "chebcompanion": {
+        "kind": "function"
+      },
+      "chebder": {
+        "kind": "function"
+      },
+      "chebdiv": {
+        "kind": "function"
+      },
+      "chebfit": {
+        "kind": "function"
+      },
+      "chebfromroots": {
+        "kind": "function"
+      },
+      "chebgrid2d": {
+        "kind": "function"
+      },
+      "chebgrid3d": {
+        "kind": "function"
+      },
+      "chebint": {
+        "kind": "function"
+      },
+      "chebinterpolate": {
+        "kind": "function"
+      },
+      "chebline": {
+        "kind": "function"
+      },
+      "chebmul": {
+        "kind": "function"
+      },
+      "chebmulx": {
+        "kind": "function"
+      },
+      "chebpow": {
+        "kind": "function"
+      },
+      "chebpts1": {
+        "kind": "function"
+      },
+      "chebpts2": {
+        "kind": "function"
+      },
+      "chebroots": {
+        "kind": "function"
+      },
+      "chebsub": {
+        "kind": "function"
+      },
+      "chebtrim": {
+        "kind": "function"
+      },
+      "chebval": {
+        "kind": "function"
+      },
+      "chebval2d": {
+        "kind": "function"
+      },
+      "chebval3d": {
+        "kind": "function"
+      },
+      "chebvalnd": {
+        "kind": "function"
+      },
+      "chebvander": {
+        "kind": "function"
+      },
+      "chebvander2d": {
+        "kind": "function"
+      },
+      "chebvander3d": {
+        "kind": "function"
+      },
+      "chebweight": {
         "kind": "function"
       },
       "chebwin": {
@@ -21474,6 +21627,9 @@
       "getWindow": {
         "kind": "function"
       },
+      "getdomain": {
+        "kind": "function"
+      },
       "gevCDF": {
         "kind": "function"
       },
@@ -21807,6 +21963,114 @@
       "help": {
         "kind": "function"
       },
+      "herm2poly": {
+        "kind": "function"
+      },
+      "hermadd": {
+        "kind": "function"
+      },
+      "hermcompanion": {
+        "kind": "function"
+      },
+      "hermder": {
+        "kind": "function"
+      },
+      "hermdiv": {
+        "kind": "function"
+      },
+      "herme2poly": {
+        "kind": "function"
+      },
+      "hermeadd": {
+        "kind": "function"
+      },
+      "hermecompanion": {
+        "kind": "function"
+      },
+      "hermeder": {
+        "kind": "function"
+      },
+      "hermediv": {
+        "kind": "function"
+      },
+      "hermefit": {
+        "kind": "function"
+      },
+      "hermefromroots": {
+        "kind": "function"
+      },
+      "hermegauss": {
+        "kind": "function"
+      },
+      "hermegrid2d": {
+        "kind": "function"
+      },
+      "hermegrid3d": {
+        "kind": "function"
+      },
+      "hermeint": {
+        "kind": "function"
+      },
+      "hermeline": {
+        "kind": "function"
+      },
+      "hermemul": {
+        "kind": "function"
+      },
+      "hermemulx": {
+        "kind": "function"
+      },
+      "hermepow": {
+        "kind": "function"
+      },
+      "hermeroots": {
+        "kind": "function"
+      },
+      "hermesub": {
+        "kind": "function"
+      },
+      "hermetrim": {
+        "kind": "function"
+      },
+      "hermeval": {
+        "kind": "function"
+      },
+      "hermeval2d": {
+        "kind": "function"
+      },
+      "hermeval3d": {
+        "kind": "function"
+      },
+      "hermevalnd": {
+        "kind": "function"
+      },
+      "hermevander": {
+        "kind": "function"
+      },
+      "hermevander2d": {
+        "kind": "function"
+      },
+      "hermevander3d": {
+        "kind": "function"
+      },
+      "hermeweight": {
+        "kind": "function"
+      },
+      "hermfit": {
+        "kind": "function"
+      },
+      "hermfromroots": {
+        "kind": "function"
+      },
+      "hermgrid2d": {
+        "kind": "function"
+      },
+      "hermgrid3d": {
+        "kind": "function"
+      },
+      "hermint": {
+        "kind": "function"
+      },
       "hermiteH": {
         "kind": "function"
       },
@@ -21814,6 +22078,51 @@
         "kind": "function"
       },
       "hermiteNormalForm": {
+        "kind": "function"
+      },
+      "hermline": {
+        "kind": "function"
+      },
+      "hermmul": {
+        "kind": "function"
+      },
+      "hermmulx": {
+        "kind": "function"
+      },
+      "hermpow": {
+        "kind": "function"
+      },
+      "hermroots": {
+        "kind": "function"
+      },
+      "hermsub": {
+        "kind": "function"
+      },
+      "hermtrim": {
+        "kind": "function"
+      },
+      "hermval": {
+        "kind": "function"
+      },
+      "hermval2d": {
+        "kind": "function"
+      },
+      "hermval3d": {
+        "kind": "function"
+      },
+      "hermvalnd": {
+        "kind": "function"
+      },
+      "hermvander": {
+        "kind": "function"
+      },
+      "hermvander2d": {
+        "kind": "function"
+      },
+      "hermvander3d": {
+        "kind": "function"
+      },
+      "hermweight": {
         "kind": "function"
       },
       "hessenbergForm": {
@@ -23226,13 +23535,88 @@
       "l2MarginLoss": {
         "kind": "function"
       },
+      "lag2poly": {
+        "kind": "function"
+      },
+      "lagadd": {
+        "kind": "function"
+      },
+      "lagcompanion": {
+        "kind": "function"
+      },
+      "lagder": {
+        "kind": "function"
+      },
+      "lagdiv": {
+        "kind": "function"
+      },
+      "lagfit": {
+        "kind": "function"
+      },
+      "lagfromroots": {
+        "kind": "function"
+      },
+      "laggrid2d": {
+        "kind": "function"
+      },
+      "laggrid3d": {
+        "kind": "function"
+      },
+      "lagint": {
+        "kind": "function"
+      },
+      "lagline": {
+        "kind": "function"
+      },
+      "lagmul": {
+        "kind": "function"
+      },
+      "lagmulx": {
+        "kind": "function"
+      },
+      "lagpow": {
+        "kind": "function"
+      },
       "lagrangeInterp": {
+        "kind": "function"
+      },
+      "lagroots": {
+        "kind": "function"
+      },
+      "lagsub": {
+        "kind": "function"
+      },
+      "lagtrim": {
         "kind": "function"
       },
       "laguerreL": {
         "kind": "function"
       },
       "laguerreRoots": {
+        "kind": "function"
+      },
+      "lagval": {
+        "kind": "function"
+      },
+      "lagval2d": {
+        "kind": "function"
+      },
+      "lagval3d": {
+        "kind": "function"
+      },
+      "lagvalnd": {
+        "kind": "function"
+      },
+      "lagvander": {
+        "kind": "function"
+      },
+      "lagvander2d": {
+        "kind": "function"
+      },
+      "lagvander3d": {
+        "kind": "function"
+      },
+      "lagweight": {
         "kind": "function"
       },
       "lahNumber": {
@@ -23337,6 +23721,21 @@
       "leftShift": {
         "kind": "function"
       },
+      "leg2poly": {
+        "kind": "function"
+      },
+      "legadd": {
+        "kind": "function"
+      },
+      "legcompanion": {
+        "kind": "function"
+      },
+      "legder": {
+        "kind": "function"
+      },
+      "legdiv": {
+        "kind": "function"
+      },
       "legendre": {
         "kind": "function"
       },
@@ -23347,6 +23746,66 @@
         "kind": "function"
       },
       "legendreSymbol": {
+        "kind": "function"
+      },
+      "legfit": {
+        "kind": "function"
+      },
+      "legfromroots": {
+        "kind": "function"
+      },
+      "leggrid2d": {
+        "kind": "function"
+      },
+      "leggrid3d": {
+        "kind": "function"
+      },
+      "legint": {
+        "kind": "function"
+      },
+      "legline": {
+        "kind": "function"
+      },
+      "legmul": {
+        "kind": "function"
+      },
+      "legmulx": {
+        "kind": "function"
+      },
+      "legpow": {
+        "kind": "function"
+      },
+      "legroots": {
+        "kind": "function"
+      },
+      "legsub": {
+        "kind": "function"
+      },
+      "legtrim": {
+        "kind": "function"
+      },
+      "legval": {
+        "kind": "function"
+      },
+      "legval2d": {
+        "kind": "function"
+      },
+      "legval3d": {
+        "kind": "function"
+      },
+      "legvalnd": {
+        "kind": "function"
+      },
+      "legvander": {
+        "kind": "function"
+      },
+      "legvander2d": {
+        "kind": "function"
+      },
+      "legvander3d": {
+        "kind": "function"
+      },
+      "legweight": {
         "kind": "function"
       },
       "length": {
@@ -23817,7 +24276,13 @@
       "mapThread": {
         "kind": "function"
       },
+      "mapdomain": {
+        "kind": "function"
+      },
       "mape": {
+        "kind": "function"
+      },
+      "mapparms": {
         "kind": "function"
       },
       "marcumq": {
@@ -25354,6 +25819,21 @@
         "kind": "function"
       },
       "poly1d": {
+        "kind": "function"
+      },
+      "poly2cheb": {
+        "kind": "function"
+      },
+      "poly2herm": {
+        "kind": "function"
+      },
+      "poly2herme": {
+        "kind": "function"
+      },
+      "poly2lag": {
+        "kind": "function"
+      },
+      "poly2leg": {
         "kind": "function"
       },
       "polyFit": {
