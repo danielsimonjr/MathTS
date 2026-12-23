@@ -625,3 +625,27 @@ export type {
   WaveletFilterType,
   WaveletSpec,
 } from './wavelets/wavelet-filter-coefficients.js';
+// Transform matrices, chirp spirals, wavelet packets and the cepstrogram (#1620)
+export {
+  FourierDCTMatrix,
+  FourierDSTMatrix,
+  DiscreteHadamardTransform,
+  type HadamardTransformOptions,
+  type TrigTransformType,
+} from './transforms/orthogonal-matrices.js';
+export {
+  DiscreteChirpZTransform,
+  type ChirpSpiralOptions,
+  type SpiralNumber,
+} from './transforms/chirp-spiral.js';
+export {
+  DiscreteWaveletPacketTransform,
+  InverseWaveletPacketTransform,
+  type WaveletPacketNode,
+  type WaveletPacketTransform,
+} from './wavelets/wavelet-packets.js';
+export {
+  Cepstrogram,
+  type CepstrogramPlotOptions,
+  type CepstrogramResult,
+} from './spectral/cepstrogram.js';

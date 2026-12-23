@@ -15,6 +15,12 @@ import { toSiDimensions, type SiDimensionVector } from './si-dimension-vector.js
 import type { Dimensions } from './unit-definitions.js';
 import { toUnitSystem } from './unit-systems.js';
 import type { Numeric, UnitInstance } from './unit-types.js';
+import type { AroundValue } from './around-value.js';
+import {
+  isVectorAround,
+  propagateCovariance,
+  type VectorAroundValue,
+} from './covariance-propagation.js';
 
 // =============================================================================
 // MixedMagnitude
@@ -1720,27 +1726,7 @@ export function NondimensionalizationTransform(
 // Around, AroundReplace, MeanAround
 // =============================================================================
 
-/** Value with symmetric or asymmetric uncertainty (Wolfram `Around`). */
-export interface AroundValue<T extends number | UnitInstance = number | UnitInstance> {
-  /** Brand tag for {@link isAround}. */
-  readonly isAround: true;
-  /** Nominal value (number or `Unit`). */
-  readonly value: T;
-  /** Symmetric standard uncertainty (half-width; for asymmetric bounds, mean of `[minus, plus]`). */
-  readonly uncertainty: number;
-  /** Lower uncertainty delta (`>= 0`). */
-  readonly lowerUncertainty: number;
-  /** Upper uncertainty delta (`>= 0`). */
-  readonly upperUncertainty: number;
-  /** Unit string (`''` for bare numbers). */
-  readonly unit: string;
-  /** Whether lower and upper uncertainties are equal. */
-  readonly symmetric: boolean;
-  /** Human-readable representation `x ± dx`. */
-  toString(): string;
-  /** Nominal numeric value (in display unit when carrying a unit). */
-  valueOf(): number;
-}
+export type { AroundValue } from './around-value.js';
 
 /**
  * Type guard for {@link AroundValue}.
@@ -1999,7 +1985,10 @@ function extractNominalAndUnc(entry: AroundBinding, caller: string): { nom: numb
  * $$\sigma_f = \sqrt{\sum_i \left(\frac{\partial f}{\partial x_i}\,\sigma_i\right)^2}$$
  *
  * @param target - Expression string (e.g. `'x^2 * sin(y)'`), callback accepting a variable map, or positional numeric callback
- * @param replacements - Variable map (`Record<string, number | Around | Unit>`) or positional argument array
+ * @param replacements - Variable map (`Record<string, number | Around | Unit>`), positional argument
+ *   array, or a `VectorAround`, whose correlations then count: $\sigma_f^2 = g^T C g$ with $g$ the
+ *   gradient. A `VectorAround` binds the arguments of a function in order, or `names` of a string.
+ * @param names - Variable names of the components of a `VectorAround` for an expression string
  * @returns Resulting {@link AroundValue} with propagated uncertainty
  * @throws TypeError on invalid target or replacement types
  */
@@ -2012,9 +2001,26 @@ export function AroundReplace(
   replacements: readonly AroundBinding[]
 ): AroundValue<number>;
 export function AroundReplace(
+  target: (...args: number[]) => number,
+  replacements: VectorAroundValue
+): AroundValue<number>;
+export function AroundReplace(
+  target: string,
+  replacements: VectorAroundValue,
+  names: readonly string[]
+): AroundValue<number>;
+export function AroundReplace(
   target: string | ((...args: never[]) => number),
-  replacements: Readonly<Record<string, AroundBinding>> | readonly AroundBinding[]
+  replacements:
+    Readonly<Record<string, AroundBinding>> | readonly AroundBinding[] | VectorAroundValue,
+  names?: readonly string[]
 ): AroundValue<number> {
+  if (isVectorAround(replacements)) {
+    return aroundReplaceVector(target, replacements, names);
+  }
+  if (names !== undefined) {
+    throw new TypeError('AroundReplace: names apply to a VectorAround only');
+  }
   if (isReadonlyArray(replacements)) {
     if (typeof target !== 'function') {
       throw new TypeError('AroundReplace: array replacements require a function target');
@@ -2077,6 +2083,30 @@ export function AroundReplace(
     sumSq += (df * sigma) ** 2;
   }
   return Around(f0, Math.sqrt(sumSq));
+}
+
+/** {@link AroundReplace} of correlated values. */
+function aroundReplaceVector(
+  target: string | ((...args: never[]) => number),
+  v: VectorAroundValue,
+  names: readonly string[] | undefined
+): AroundValue<number> {
+  let f = target as (...args: number[]) => number;
+  if (typeof target === 'string') {
+    if (names?.length !== v.value.length || new Set(names).size !== names.length) {
+      throw new TypeError(
+        'AroundReplace: an expression needs one distinct name per component of the VectorAround'
+      );
+    }
+    f = (...args) =>
+      evalNumericExpression(target, Object.fromEntries(names.map((k, i) => [k, args[i]!])));
+  } else if (typeof target !== 'function') {
+    throw new TypeError('AroundReplace: target must be an expression string or function');
+  } else if (names !== undefined) {
+    throw new TypeError('AroundReplace: names apply to an expression string only');
+  }
+  const { value, uncertainty } = propagateCovariance(f, v);
+  return Around(value, uncertainty);
 }
 
 /**

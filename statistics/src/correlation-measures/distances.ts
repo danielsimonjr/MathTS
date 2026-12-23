@@ -5,6 +5,11 @@
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { hasNaN, numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { normalQuantile } from '../distribution-functions/cdf-quantile.js';
+import {
+  productLimitEstimate,
+  type EcdfEstimate,
+  type EcdfOptions,
+} from '../matlab-procedures/resampling.js';
 type Vec = readonly number[] | Float64Array | VectorMatrix;
 
 /**
@@ -188,8 +193,18 @@ function clipUnit(v: number): number {
  *
  * @throws A `RangeError` for an empty sample or a sample that holds a NaN (`scipy.stats.ecdf`
  *   raises for a NaN: a NaN has no place in the order).
+ *
+ * With options (`censoring`, `frequency`, `function`, `alpha`; MATLAB `ecdf`) the result is the
+ * Kaplan-Meier estimate {@link EcdfEstimate} `{ x, y, lower, upper, evaluate }`, or the Nelson-Aalen
+ * cumulative hazard. There, NaN observations are left out, as in MATLAB.
+ *
+ * @example
+ * ecdf([1, 2, 3, 4], { censoring: [0, 1, 0, 0] }).y; // [0, 0.25, 0.625, 1]
  */
-export function ecdf(x: Vec): ECDFResult {
+export function ecdf(x: Vec): ECDFResult;
+export function ecdf(x: Vec, options: EcdfOptions): EcdfEstimate;
+export function ecdf(x: Vec, options?: EcdfOptions): ECDFResult | EcdfEstimate {
+  if (options !== undefined) return productLimitEstimate(x, options, normalQuantile);
   const raw = numberVector('ecdf', x);
   if (hasNaN(raw)) throw new RangeError('ecdf: sample must not contain NaN');
   const xs = raw.slice().sort((a, b) => a - b);

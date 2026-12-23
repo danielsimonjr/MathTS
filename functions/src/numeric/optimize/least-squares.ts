@@ -22,6 +22,7 @@ import {
 } from '../../typed/array-ops/reductions-selection.js';
 import type { ArrayOpsInput } from '../../typed/array-ops/helpers.js';
 import { numericJacobian } from '../root-finding/numeric-jacobian.js';
+import { getSolveBlockTolerances } from './solve-block-tolerances.js';
 import { fmincon } from './constrained-solvers.js';
 import { solveConvexQp } from './qp-solver.js';
 import { OptimizeResult } from './results.js';
@@ -1181,7 +1182,7 @@ export interface SolveBlockOptions {
   ineq?: ReadonlyArray<(x: number[]) => number>;
   /** Box constraints `[lo, hi][]` or `{ lb, ub }`. */
   bounds?: BoxBoundsInput;
-  /** Residual/constraint tolerance (default `1e-8`). */
+  /** Residual/constraint tolerance (default: see {@link setSolveBlockTolerances}, `1e-8`). */
   tol?: number;
   /** Maximum iterations (default `200`). */
   maxIter?: number;
@@ -1229,7 +1230,7 @@ export function minerr(
         return equations as (x: number[]) => number[];
       })();
 
-  const tol = opts.tol ?? 1e-8;
+  const tol = opts.tol ?? getSolveBlockTolerances().TOL;
   const maxIter = opts.maxIter ?? 200;
   const ineq = opts.ineq ?? [];
 
@@ -1364,7 +1365,7 @@ export function unifiedFind(
   }
   if (isSolveBlockCall(first, second)) {
     const opts = (third ?? {}) as SolveBlockOptions;
-    const tol = opts.tol ?? 1e-8;
+    const tol = opts.tol ?? getSolveBlockTolerances().CTOL;
     const res = minerr(first, second as readonly number[], opts);
     if (res.err > tol) {
       throw convergenceError(

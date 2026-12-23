@@ -11,6 +11,7 @@ import {
 } from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { Complex } from '@danielsimonjr/mathts-core';
 import { assertAllocSize, assertLoopOrder } from '../shared/limits.js';
+import { bitReverse } from '../signal/transforms/fft-core-f64.js';
 
 type Vec = readonly number[] | Float64Array;
 
@@ -49,12 +50,62 @@ export function invHilbertMatrix(n: number): number[][] {
   );
 }
 
+/** Options of {@link hadamardMatrix}. */
+export interface HadamardMatrixOptions {
+  /** Divide by `sqrt(n)`, so that the matrix is orthogonal (default `false`). */
+  normalized?: boolean;
+  /**
+   * Order of the rows: `'natural'` (Sylvester, the default), `'sequency'` or its alias `'walsh'`
+   * (rows sorted by their number of sign changes), or `'dyadic'` (Paley).
+   */
+  order?: 'natural' | 'sequency' | 'walsh' | 'dyadic';
+}
+
 /**
  * Hadamard matrix of order n by the Sylvester construction. n must be a power of 2.
  *
+ * @param n - Order, a power of 2
+ * @param options - Scale and order of the rows
  * @throws RangeError if n is not a positive power of 2, or if n by n exceeds the element limit
  */
-export function hadamardMatrix(n: number): number[][] {
+export function hadamardMatrix(n: number, options: HadamardMatrixOptions = {}): number[][] {
+  const H = sylvesterMatrix(n);
+  const { normalized = false, order = 'natural' } = options;
+  const bits = Math.round(Math.log2(n));
+  const row = {
+    natural: (k: number): number => k,
+    dyadic: (k: number): number => bitReverse(k, bits),
+    sequency: (k: number): number => bitReverse(k ^ (k >>> 1), bits),
+    walsh: (k: number): number => bitReverse(k ^ (k >>> 1), bits),
+  };
+  if (!Object.hasOwn(row, order)) {
+    throw new RangeError(`hadamardMatrix: unknown order '${String(order)}'`);
+  }
+  const c = Math.sqrt(n);
+  return H.map((_, k) => {
+    const v = H[row[order](k)];
+    return normalized ? v.map((x) => x / c) : v;
+  });
+}
+
+/**
+ * The orthogonal Hadamard matrix with its rows in sequency (Walsh) order, as Wolfram's
+ * `HadamardMatrix`. The matrix is symmetric and its own inverse.
+ *
+ * @param n - Order, a power of 2
+ * @param options - Another order of the rows
+ *
+ * @example
+ * HadamardMatrix(4)[1]; // => [0.5, 0.5, -0.5, -0.5]
+ */
+export function HadamardMatrix(
+  n: number,
+  options: Pick<HadamardMatrixOptions, 'order'> = {}
+): number[][] {
+  return hadamardMatrix(n, { normalized: true, order: options.order ?? 'sequency' });
+}
+
+function sylvesterMatrix(n: number): number[][] {
   if (!Number.isSafeInteger(n) || n < 1 || 2 ** Math.round(Math.log2(n)) !== n) {
     throw new RangeError(`hadamardMatrix: n must be a power of 2, got ${n}`);
   }

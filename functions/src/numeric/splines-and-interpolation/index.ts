@@ -20,6 +20,7 @@ export type {
   CubicSplineBC,
   CubicSplineOptions,
   MathcadSplineEvaluator,
+  UnitSplineEvaluator,
   CsapeCondition,
 } from './cubic-splines.js';
 
@@ -29,6 +30,9 @@ export type { Akima1DOptions } from './shape-preserving.js';
 export { interp, linterp, interp1, interp1d, interpft } from './interp1d.js';
 export type {
   InterpOptions,
+  UnitInterpOptions,
+  UnitInterp1dOptions,
+  UnitInterp1dCallable,
   Interp1Method,
   Interp1dKind,
   Interp1dOptions,

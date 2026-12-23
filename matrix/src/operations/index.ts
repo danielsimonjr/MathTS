@@ -52,7 +52,7 @@ export {
 } from './qr/qr.js';
 
 // Linear least squares (column-pivoted Householder QR, minimum-norm for rank-deficient input)
-export { lstsq, type LstsqOptions, type LstsqResult } from './svd/lstsq.js';
+export { lstsq, type LstsqOptions, type LstsqResult, type UnitLstsqResult } from './svd/lstsq.js';
 
 // Densify a sparse matrix for the dense solvers, with one configurable size limit
 export { densifyForSolver, DEFAULT_SOLVER_MAX_ELEMENTS, type DensifyOptions } from './densify.js';

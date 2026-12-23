@@ -16,6 +16,7 @@ import { mathTyped } from '@danielsimonjr/mathts-core';
 import { WASM_SPECIAL_THRESHOLD, acceleration, lgammaJS } from './acceleration.js';
 import { _lgamma, erfcSelfContained, normalCDFScalar } from '@danielsimonjr/mathts-core/special';
 import { gammaDist, type GammaDistOptions } from '../families/gamma.js';
+import { geometricFailuresOption } from '../families/parametric-families/counting-families.js';
 import { f64Unary } from '@danielsimonjr/mathts-matrix/internal';
 import {
   kernelSource,
@@ -115,7 +116,8 @@ function binomialPMFScalar(k: i32, n: i32, p: f64): f64 {
 
 /** Geometric PMF: probability the first success occurs on trial k. */
 function geometricPMFScalar(k: i32, p: f64): f64 {
-  if (!Number.isInteger(k) || k < 1 || p <= 0 || p > 1) return NaN;
+  if (!Number.isInteger(k) || p <= 0 || p > 1) return NaN;
+  if (k < 1) return 0;
   return Math.pow(1 - p, k - 1) * p;
 }
 
@@ -272,19 +274,29 @@ export const binomialPMF = mathTyped('binomialPMF', {
 /**
  * Geometric probability mass function.
  *
- * PMF(k; p) = (1-p)^(k-1) * p for k = 1, 2, 3, ...
+ * PMF(k; p) = (1-p)^(k-1) * p for k = 1, 2, 3, ... and 0 for an integer k below 1. With
+ * `{ failures: true }` k is the number of failures before the first success, the convention of
+ * Wolfram and MATLAB: PMF(k; p) = (1-p)^k * p for k = 0, 1, 2, ...
  *
  * @param k - Trial number of first success (or Float64Array of counts)
  * @param p - Probability of success (0 < p <= 1)
+ * @param options - `failures`: count the failures (default `false`)
  * @returns Probability that first success occurs on trial k
  *
  * @example
  * geometricPMF(3, 0.5) // 0.125
+ * geometricPMF(3, 0.5, { failures: true }) // 0.0625
  */
 export const geometricPMF = mathTyped('geometricPMF', {
   'number, number': (k: i32, p: f64): f64 => geometricPMFScalar(k, p),
   'Float64Array, number': (k: Float64Array, p: f64): Float64Array =>
     f64Unary(k, (v) => geometricPMFScalar(v, p)),
+  'number, number, Object': (k: i32, p: f64, options: object): f64 =>
+    geometricPMFScalar(geometricFailuresOption('geometricPMF', options) ? k + 1 : k, p),
+  'Float64Array, number, Object': (k: Float64Array, p: f64, options: object): Float64Array => {
+    const shift = geometricFailuresOption('geometricPMF', options) ? 1 : 0;
+    return f64Unary(k, (v) => geometricPMFScalar(v + shift, p));
+  },
 });
 
 // =============================================================================

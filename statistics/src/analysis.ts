@@ -698,4 +698,175 @@ export {
 } from './survival-analysis/accelerated-life.js';
 export type { QuantileParams } from './quantile-numpy-methods.js';
 
+// --- #1677: distribution families and MATLAB procedures ---
+export {
+  extremeValueDist,
+  gevDist,
+  gevQuantile,
+  generalizedParetoDist,
+} from './families/parametric-families/extreme-value-families.js';
+export {
+  birnbaumSaundersDist,
+  burrDist,
+  inverseGammaDist,
+  erlangDist,
+  gompertzMakehamDist,
+} from './families/parametric-families/lifetime-families.js';
+export { cauchyDist, halfNormalDist } from './families/parametric-families/symmetric-families.js';
+export {
+  bernoulliDist,
+  geometricDist,
+  betaBinomialDist,
+  type GeometricDistOptions,
+} from './families/parametric-families/counting-families.js';
+export { hypoexponentialDist } from './families/parametric-families/phase-type.js';
+export {
+  empiricalDist,
+  kernelMixtureDist,
+  kernelDist,
+  type EmpiricalDistOptions,
+  type KernelMixtureKernel,
+  type KernelMixtureOptions,
+  type KernelDistOptions,
+  type KernelDistribution,
+} from './families/parametric-families/data-families.js';
+export {
+  failureDist,
+  type FailureGate,
+  type FailurePredicate,
+} from './families/parametric-families/failure-tree.js';
+export {
+  graphPropertyDist,
+  type SampledGraph,
+  type GraphSampler,
+  type RandomGraphModel,
+  type GraphPropertyName,
+  type GraphPropertyOptions,
+  type GraphPropertyDistribution,
+} from './families/parametric-families/graph-property.js';
+export {
+  fitMultivariateNormal,
+  type FitMultivariateNormalOptions,
+  type MultivariateNormalDistribution,
+} from './families/multivariate-normal.js';
+export { type MvnCdfOptions } from './families/multivariate-families/normal-orthant.js';
+export {
+  dirichletDist,
+  type DirichletDistribution,
+} from './families/multivariate-families/dirichlet.js';
+export { type NumericArg, type NumericResult } from './named-distributions/broadcasting.js';
+export {
+  type FamilyStatistics,
+  type RandomFunctionArg,
+} from './named-distributions/family-functions.js';
+export {
+  distributionNames,
+  distributionByName,
+  icdf,
+  randomFromDist,
+} from './named-distributions/by-name.js';
+export {
+  normrnd,
+  unifrnd,
+  betarnd,
+  binornd,
+  chi2rnd,
+  evrnd,
+  exprnd,
+  frnd,
+  gamrnd,
+  geornd,
+  gevrnd,
+  gprnd,
+  hygernd,
+  chi2inv,
+  geocdf,
+  geoinv,
+  geostat,
+  gevinv,
+  gevstat,
+  gpcdf,
+  gpinv,
+  gppdf,
+  gpstat,
+} from './named-distributions/matlab-functions.js';
+export {
+  fitdist,
+  type FitdistOptions,
+  type FittedDistribution,
+  type ParamciOptions,
+} from './named-distributions/fitdist.js';
+export {
+  ttest,
+  ttest2,
+  ansaribradley,
+  barttest,
+  type TestTail,
+  type TestDecision,
+  type MatlabTTestResult,
+  type MatlabTTestOptions,
+  type MatlabTTest2Options,
+  type AnsariBradleyOptions,
+  type AnsariBradleyResult,
+  type BarttestResult,
+} from './matlab-procedures/location-scale-tests.js';
+export {
+  chi2gof,
+  jbtest,
+  type Chi2GofOptions,
+  type Chi2GofResult,
+  type JbtestOptions,
+  type JbtestResult,
+} from './matlab-procedures/goodness-of-fit.js';
+export {
+  dwtest,
+  type DwtestOptions,
+  type DwtestResult,
+} from './matlab-procedures/durbin-watson-test.js';
+export {
+  bootstrp,
+  datasample,
+  type BootstrpOptions,
+  type BootstrpResult,
+  type DatasampleOptions,
+  type DatasampleResult,
+  type EcdfEstimate,
+  type EcdfFunction,
+  type EcdfOptions,
+} from './matlab-procedures/resampling.js';
+export { type StreamOptions } from './matlab-procedures/random-stream.js';
+export {
+  gmdistribution,
+  cluster,
+  type GaussianMixtureDistribution,
+  type GmmCovariance,
+  type GmmRandomOptions,
+  type ClusterTreeOptions,
+} from './matlab-procedures/mixture-and-clusters.js';
+export {
+  haltonset,
+  type HaltonSet,
+  type HaltonSetOptions,
+} from './matlab-procedures/halton-set.js';
+export {
+  iwishrnd,
+  johnsrnd,
+  type JohnsonType,
+  type JohnsonRandomResult,
+} from './matlab-procedures/matrix-and-johnson-draws.js';
+export {
+  HamiltonianSampler,
+  hmcSampler,
+  type HmcSamplerOptions,
+  type HmcJitter,
+  type HmcDraws,
+  type LogDensity,
+  type LogDensityWithGradient,
+  type EstimateMapOptions,
+  type MapEstimate,
+  type TuneSamplerOptions,
+  type DrawSamplesOptions,
+} from './matlab-procedures/hamiltonian-sampler.js';
+export { type ChainDiagnostics } from './matlab-procedures/chain-diagnostics.js';
+
 export { rescale } from '@danielsimonjr/mathts-arithmetic';

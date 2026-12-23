@@ -1,5 +1,6 @@
 export {
   type LinRegressResult,
+  type UnitLinRegressResult,
   linregress,
   type CorrelationTestResult,
   pearsonr,

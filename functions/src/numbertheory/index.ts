@@ -65,3 +65,15 @@ export {
 export { hermiteNormalForm, smithNormalForm, lll } from './integer-matrices.js';
 
 export * from './parity-1662/index.js';
+
+// Integer programs (#1621)
+export { FrobeniusSolve, KnapsackSolve, type KnapsackItem } from './integer-programs.js';
+
+// Harmonic numbers, alternating factorials and Fibonorials (#1620)
+export {
+  AlternatingFactorial,
+  AlternatingHarmonicNumber,
+  HyperHarmonicNumber,
+  MultipleHarmonicNumber,
+  Fibonorial,
+} from './harmonic-numbers.js';

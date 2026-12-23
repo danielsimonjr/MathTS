@@ -16,12 +16,28 @@ import {
   numericalDerivative,
 } from './helpers.js';
 import { partialDerivative, unwrapParens } from './calculus.js';
+import {
+  exactExpansion,
+  exactSeriesText,
+  type SeriesCenter,
+  SeriesCoefficient,
+} from '../series/series-data.js';
 /** Double-precision numeric value used by the CAS. */
 type f64 = number;
 
 // =============================================================================
 // SERIES (4 functions)
 // =============================================================================
+
+/** Options of {@link taylor}, {@link series} and {@link seriesCoefficient}. */
+export interface SeriesTextOptions {
+  /**
+   * Give exact coefficients: rational numbers and constants such as `sqrt(2)` or `exp(1)`. The
+   * center can then be a text such as `'pi'`, and {@link series} also expands at an infinite
+   * center and in fractional powers. Default false.
+   */
+  exact?: boolean;
+}
 
 /**
  * The center of an expansion as a finite real number: a BigNumber or a Fraction is its value,
@@ -55,14 +71,31 @@ function realCenter(fnName: string, x0: unknown): f64 {
  * @param varName - Variable name
  * @param x0 - Center of expansion (default 0, i.e., Maclaurin series)
  * @param n - Order of expansion (default 5)
+ * @param options - `{ exact: true }` gives exact coefficients in place of 10-digit decimals
  * @returns Taylor polynomial as an expression string
  * @throws TypeError when `x0` is not a finite real number (a BigNumber or Fraction is accepted)
+ * @throws RangeError for `exact` when the expression has no Taylor series at `x0`
  *
  * @example
+ * taylor('sin(x)', 'x', 0, 5, { exact: true })  // => 'x - x^3/6 + x^5/120'
  * taylor('sin(x)', 'x', 0, 5)  // => 'x - 0.1666666667*x^3 + 0.008333333333*x^5'
  * taylor('exp(x)', 'x', 0, 4)  // => '1 + x + 0.5*x^2 + 0.1666666667*x^3 + 0.04166666667*x^4'
  */
-export function taylor(expr: string, varName: string, x0: f64 = 0, n: number = 5): string {
+export function taylor(
+  expr: string,
+  varName: string,
+  x0: f64 | SeriesCenter = 0,
+  n: number = 5,
+  options: SeriesTextOptions = {}
+): string {
+  if (options.exact === true) {
+    const at = typeof x0 === 'string' ? x0 : realCenter('taylor', x0);
+    const { terms } = exactExpansion(expr, varName, at, n, 'taylor');
+    if (terms.some(({ e }) => e.num < 0n || e.den !== 1n)) {
+      throw new RangeError('taylor: the expression has no Taylor series at the center');
+    }
+    return exactSeriesText(expr, varName, at, n, 'taylor');
+  }
   x0 = realCenter('taylor', x0);
   const coeffs = taylorCoefficients(expr, varName, x0, n);
 
@@ -212,7 +245,11 @@ function expansion(
       t.args?.some(singular)
     );
   };
-  if (singular(tree)) throw new RangeError('series: unsupported singularity at expansion point');
+  if (singular(tree)) {
+    throw new RangeError(
+      'series: unsupported singularity at expansion point (use { exact: true } for a Puiseux series)'
+    );
+  }
   return { order: 0, coeffs: taylorCoefficients(tree.toString(), variable, center, n) };
 }
 
@@ -224,9 +261,22 @@ function expansion(
  * @param varName - Variable name
  * @param x0 - Center of expansion (default 0)
  * @param n - Order (default 5)
+ * @param options - `{ exact: true }` gives exact coefficients, Puiseux series and expansions at
+ *   an infinite center; see {@link SeriesTextOptions}
  * @returns Power series as expression string
+ *
+ * @example
+ * series('1/sin(x)', 'x', 0, 3)                          // => '1/x + x/6 + 7*x^3/360'
+ * series('sqrt(x)*exp(x)', 'x', 0, 2, { exact: true })   // => 'sqrt(x) + x^(3/2)'
  */
-export function series(expr: string, varName: string, x0: f64 = 0, n: number = 5): string {
+export function series(
+  expr: string,
+  varName: string,
+  x0: f64 | SeriesCenter = 0,
+  n: number = 5,
+  options: SeriesTextOptions = {}
+): string {
+  if (options.exact === true) return exactSeriesText(expr, varName, x0, n, 'series');
   x0 = realCenter('series', x0);
   const parsed = parseTree(expr);
   if (!parsed) throw new TypeError('series: invalid expression');
@@ -252,14 +302,31 @@ export function series(expr: string, varName: string, x0: f64 = 0, n: number = 5
  * @param expr - Expression string
  * @param varName - Variable name
  * @param x0 - Center of expansion
- * @param k - Index of coefficient to extract
+ * @param k - Index of coefficient to extract (it can be negative or fractional with `exact`)
+ * @param options - `{ exact: true }` returns the exact coefficient as text (`'1/6'`)
  * @returns The kth Taylor coefficient
  *
  * @example
  * seriesCoefficient('exp(x)', 'x', 0, 3) // => 1/6 = 0.1667
  * seriesCoefficient('sin(x)', 'x', 0, 1) // => 1
  */
-export function seriesCoefficient(expr: string, varName: string, x0: f64, k: number): f64 {
+export function seriesCoefficient(expr: string, varName: string, x0: f64, k: number): f64;
+export function seriesCoefficient(
+  expr: string,
+  varName: string,
+  x0: f64 | SeriesCenter,
+  k: number | string,
+  options: SeriesTextOptions & { exact: true }
+): string;
+export function seriesCoefficient(
+  expr: string,
+  varName: string,
+  x0: f64 | SeriesCenter,
+  k: number | string,
+  options: SeriesTextOptions = {}
+): f64 | string {
+  if (options.exact === true) return SeriesCoefficient(expr, [varName, x0, k]);
+  if (typeof k !== 'number') throw new TypeError('seriesCoefficient: k must be a number');
   x0 = realCenter('seriesCoefficient', x0);
   return taylorCoefficients(expr, varName, x0, k)[k];
 }

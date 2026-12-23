@@ -15,6 +15,16 @@ import { readRightHandSide } from '../right-hand-side.js';
 import { decompositionInputToNestedArray, type DecompositionMatrixInput } from '../as-packed.js';
 import { applyReflector, columnPivotedQr, columnReflector } from '../qr/householder-kernels.js';
 import { SQUARED } from '../common.js';
+import {
+  attachUnitScale,
+  combineUnitScales,
+  holdsUnits,
+  reduceUnitSystem,
+  unitMatrixRows,
+  unitRhsColumns,
+  type NumericOrUnitMatrix,
+} from '../unit-linear-system.js';
+import type { NumericOrUnit } from '../unit-scales.js';
 import { svd } from './svd.js';
 
 /** Machine epsilon for double precision (2^-52). */
@@ -54,6 +64,64 @@ export interface LstsqResult<T extends number[] | number[][] = number[] | number
   rank: number;
   /** Singular values of `A` in descending order. */
   singularValues: number[];
+}
+
+/** Result of {@link lstsq} with `{ fullOutput: true }` for a system with Unit entries. */
+export interface UnitLstsqResult {
+  /** Least-squares solution, each entry with its derived unit. */
+  x: NumericOrUnit[] | NumericOrUnit[][];
+  /** Sum of squared residuals per column, with the square of the unit of that column of `b`. */
+  residuals: NumericOrUnit[];
+  /** Effective numerical rank of `A`. */
+  rank: number;
+  /**
+   * Singular values of `A`, with the unit of its entries. When the entries of `A` have different
+   * dimensions, the numbers are the singular values of the reduced matrix.
+   */
+  singularValues: NumericOrUnit[];
+}
+
+/** {@link lstsq} with Unit entries: one reduced numeric solve per right-hand side column. */
+function lstsqWithUnits(
+  A: unknown,
+  b: unknown,
+  options: LstsqOptions | undefined
+): NumericOrUnit[] | NumericOrUnit[][] | UnitLstsqResult {
+  const rows = unitMatrixRows('lstsq', A);
+  const { columns, isVector } = unitRhsColumns('lstsq', b);
+  const solved = columns.map((col) => {
+    const system = reduceUnitSystem('lstsq', rows, col, true);
+    const res = lstsq(system.A, system.b, { ...options, fullOutput: true });
+    // Plain QR (the default of lstsq) and the SVD of `fullOutput` agree only in full rank.
+    const values =
+      options?.fullOutput === true ? res.x : (lstsq(system.A, system.b, options) as number[]);
+    return { system, res, x: values.map((v, j) => attachUnitScale(v, system.xScales[j]!)) };
+  });
+  const n = rows.length === 0 ? 0 : rows[0]!.length;
+  const x = isVector
+    ? solved[0]!.x
+    : Array.from({ length: n }, (_, j) => solved.map((s) => s.x[j]!));
+  if (options?.fullOutput !== true) return x;
+  const { system, res } = solved[0]!;
+  const entryScale = combineUnitScales(system.rowScales[0] ?? 1, system.xScales[0] ?? 1, 'divide');
+  const sameScale = system.xScales.every((s) =>
+    typeof s === 'number'
+      ? s === system.xScales[0]
+      : typeof system.xScales[0] !== 'number' && s.equals(system.xScales[0]!)
+  );
+  return {
+    x,
+    residuals: solved.flatMap((s) =>
+      s.res.residuals.map((r) => {
+        const row = s.system.rowScales[0] ?? 1;
+        return attachUnitScale(r, combineUnitScales(row, row, 'multiply'));
+      })
+    ),
+    rank: res.rank,
+    singularValues: sameScale
+      ? res.singularValues.map((v) => attachUnitScale(v, entryScale))
+      : res.singularValues,
+  };
 }
 
 /** Solve least-squares using SVD with an explicit singular-value cutoff (NumPy/SciPy `gelsd` semantics). */
@@ -131,6 +199,9 @@ function lstsqSvdCore(
  * is requested). A rank-deficient or wide system returns the minimum-norm solution, matching
  * NumPy's `numpy.linalg.lstsq`.
  *
+ * `A` and `b` may hold Units. The unit of `x_j` is then the unit of `b` over the unit of
+ * column `j` of `A`; every entry of one column of `b` must have the same dimension.
+ *
  * @param A - `DenseMatrix`, `SparseMatrix`, nested `number[][]`, square `Float64Array`, or `{ data, rows, cols }`.
  * @param b - Right-hand side vector or matrix.
  * @param options - Optional `{ rcond?, cond?, fullOutput? }`.
@@ -175,17 +246,48 @@ export function lstsq(
   options?: LstsqOptions
 ): number[] | number[][] | LstsqResult<number[] | number[][]>;
 export function lstsq(
-  A: DecompositionMatrixInput,
-  b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix | SparseMatrix,
+  A: DecompositionMatrixInput | NumericOrUnitMatrix,
+  b: readonly NumericOrUnit[],
+  options?: LstsqOptions & { fullOutput?: false }
+): NumericOrUnit[];
+export function lstsq(
+  A: DecompositionMatrixInput | NumericOrUnitMatrix,
+  b: readonly NumericOrUnit[] | NumericOrUnitMatrix,
+  options: LstsqOptions & { fullOutput: true }
+): UnitLstsqResult;
+export function lstsq(
+  A: DecompositionMatrixInput | NumericOrUnitMatrix,
+  b: NumericOrUnitMatrix,
+  options?: LstsqOptions & { fullOutput?: false }
+): NumericOrUnit[] | NumericOrUnit[][];
+export function lstsq(
+  A: DecompositionMatrixInput | NumericOrUnitMatrix,
+  b:
+    | readonly number[]
+    | Float64Array
+    | readonly (readonly number[])[]
+    | DenseMatrix
+    | SparseMatrix
+    | readonly NumericOrUnit[]
+    | NumericOrUnitMatrix,
   options?: LstsqOptions
-): number[] | number[][] | LstsqResult<number[] | number[][]> {
-  const rows = decompositionInputToNestedArray(A);
+):
+  | number[]
+  | number[][]
+  | LstsqResult<number[] | number[][]>
+  | NumericOrUnit[]
+  | NumericOrUnit[][]
+  | UnitLstsqResult {
+  if (holdsUnits(b) || holdsUnits(A)) return lstsqWithUnits(A, b, options);
+  const matrix = A as DecompositionMatrixInput;
+  const side = b as number[] | Float64Array | number[][] | DenseMatrix | SparseMatrix;
+  const rows = decompositionInputToNestedArray(matrix);
   const m = rows.length;
   // The nested data of a matrix with no rows is `[]`, so the column count of such a matrix
   // comes from the size that it reports.
-  const sizeA = m === 0 && !Array.isArray(A) ? matrixSize(A) : undefined;
+  const sizeA = m === 0 && !Array.isArray(matrix) ? matrixSize(matrix) : undefined;
   const n = m === 0 ? (sizeA?.length === 2 ? sizeA[1] : 0) : rows[0].length;
-  const rhs = readRightHandSide('lstsq', b, m);
+  const rhs = readRightHandSide('lstsq', side, m);
   if (rhs.typedEntry !== undefined) {
     // lstsq solves in floating point. mathjs has no lstsq, so no typed result exists to match,
     // and a conversion to number would drop the precision that the caller chose.

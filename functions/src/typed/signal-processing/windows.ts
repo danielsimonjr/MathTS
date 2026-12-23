@@ -25,7 +25,7 @@ export interface WindowFunctionOptions {
  * (period `n`).
  *
  * @param n - Window length (or window type string in SciPy argument order)
- * @param type - Window type: `'hamming' | 'hann' | 'blackman' | 'rectangular' | 'bartlett'` (or length when `n` is a string)
+ * @param type - Window type: `'hamming' | 'hann' | 'blackman' | 'rectangular' | 'boxcar' | 'bartlett'` (or length when `n` is a string)
  * @param opts - Optional `{ periodic?, sym? }` window symmetry configuration
  * @returns Window coefficients
  */

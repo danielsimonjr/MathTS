@@ -272,7 +272,7 @@ function dmpEmbedBiconnected(
 }
 
 /** Build a simple undirected graph representation for planarity checking. */
-function buildSimpleUndirected(adj: readonly (readonly number[])[]): Graph {
+export function buildSimpleUndirected(adj: readonly (readonly number[])[]): Graph {
   const n = adj.length;
   const nodes: GraphNode[] = Array.from({ length: n }, (_, id) => ({ id }));
   const edges: GraphEdge[] = [];
@@ -290,7 +290,7 @@ function buildSimpleUndirected(adj: readonly (readonly number[])[]): Graph {
  * Compute a planar combinatorial rotation system (cyclic neighbor list around
  * every vertex) for a simple undirected graph, or return `null` if non-planar.
  */
-function computePlanarRotationSystem(simple: Graph): number[][] | null {
+export function computePlanarRotationSystem(simple: Graph): number[][] | null {
   const n = simple.nodes.length;
   const rotation: number[][] = Array.from({ length: n }, () => []);
   if (simple.edges.length === 0) return rotation;

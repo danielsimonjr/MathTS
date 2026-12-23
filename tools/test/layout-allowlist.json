@@ -319,7 +319,8 @@
         "compat/scripts",
         "functions/scripts",
         "matrix/scripts",
-        "parallel/scripts"
+        "parallel/scripts",
+        "statistics/scripts"
       ]
     },
     "security": {

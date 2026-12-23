@@ -16,6 +16,7 @@ import {
 import { jetValueIsZero, jetCoefficients } from '../series/taylor-jet.js';
 import { powerRuleText } from '../equation-solving/exact-roots.js';
 import { _casDerivativeOne } from './helpers.js';
+import { exactLimitNumber } from '../limits/exact-limit.js';
 
 /** Double-precision numeric value used by the CAS. */
 type f64 = number;
@@ -391,12 +392,13 @@ function infinityLimit(tree: AstNode, variable: string, x: number): number | und
  *
  * Check jumps and symbolic tails before direct evaluation. A quotient `N/D` that is 0/0 or c/0 at the point then takes
  * L'Hopital's rule with symbolic derivatives (see {@link quotientLimit}): up to 8 steps, with a
- * check of a finite result against a sample, and `+-Infinity` for a pole. Every other
- * expression (and the inf/inf form) is sampled at distances 1e-4 to 1e-10 from the point: the
+ * check of a finite result against a sample, and `+-Infinity` for a pole. Every other form, and
+ * every other limit at infinity, goes to the exact method of {@link Limit}. An expression that the
+ * exact method cannot decide is sampled at distances 1e-4 to 1e-10 from the point: the
  * sample sequence gives `+-Infinity` when its values grow without bound, 0 when they fall in size
  * by 2 times or more at each step (`x*log(x)` at 0+), `NaN` when they change sign twice or more
  * without falling in size (`sin(1/x)` at 0+), otherwise the value at which two successive samples
- * differ least. For other limits at infinity, sample at the signed value of 1e8.
+ * differ least. The last resort at infinity is a sample at the signed value of 1e8.
  *
  * @param expr - Expression string
  * @param varName - Variable approaching the limit
@@ -425,6 +427,8 @@ export function limit(expr: string, varName: string, value: f64, dir?: 'left' | 
         // A polynomial above the degree limit or an unsupported derivative falls back to sampling.
       }
     }
+    const exact = exactLimitNumber(expr, varName, value);
+    if (exact !== null) return exact;
     const sample = evalAt(expr, varName, Math.sign(value) * 1e8);
     return Math.abs(sample) > 1e100 ? Math.sign(sample) * Infinity : sample;
   }
@@ -444,6 +448,12 @@ export function limit(expr: string, varName: string, value: f64, dir?: 'left' | 
   // L'Hopital's rule for a 0/0 or c/0 quotient
   const byRule = quotientLimit(expr, varName, value, dir);
   if (byRule !== undefined) return byRule;
+
+  // The exact method (Gruntz's algorithm over series) decides most other forms.
+  if (typeof expr === 'string') {
+    const exact = exactLimitNumber(expr, varName, value, dir);
+    if (exact !== null) return exact;
+  }
 
   // Numerical approach from the specified direction
   const approach = (direction: number): f64 => {

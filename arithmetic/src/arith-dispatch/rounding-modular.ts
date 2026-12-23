@@ -71,6 +71,30 @@ import {
 // Rounding Operations
 // =============================================================================
 
+/** `u` without its value: the unit in which a one-argument rounding of `u` works. */
+function unitAsWritten(u: Unit, fn: string): Unit {
+  if (u.value == null) throw new TypeError(`${fn}: the unit has no value`);
+  const target = u.clone();
+  target.value = null;
+  target.clearExactSI();
+  return target;
+}
+
+/**
+ * The one-argument row of a rounding function for a Unit (Mathcad): round the number that the
+ * unit is written with, so `floor(5.7 m)` is `5 m` and `floor(570 cm)` is `570 cm`. mathjs has no
+ * such row; compat builds its rounding functions from the factories, which do not have it.
+ */
+function roundUnitAsWritten(fn: string): Record<string, unknown> {
+  return {
+    Unit: mathTyped.referToSelf(
+      (self) =>
+        (u: Unit): unknown =>
+          (self as (x: Unit, target: Unit) => unknown)(u, unitAsWritten(u, fn))
+    ),
+  };
+}
+
 /**
  * Round to a decimal count (default 0), with the tie rule of mathjs 15.2.0 for each type (#996):
  * a number and a BigNumber round a tie away from zero, after a snap to the live `relTol`
@@ -78,6 +102,7 @@ import {
  * (fraction.js); a Complex rounds each part toward +Infinity (complex.js).
  */
 export const round = mathTyped('round', {
+  ...roundUnitAsWritten('round'),
   bigint: (a: bigint): bigint => a,
   'bigint, number | BigNumber | bigint': (a: bigint): bigint => a,
   number: (a: f64): f64 => roundNumberLive(a, 0),
@@ -161,6 +186,7 @@ export const floor = mathTyped('floor', {
     realOfCall: () => snappedNumbersOfCall('floor'),
   }),
   ...directedDecimalRows('floor'),
+  ...roundUnitAsWritten('floor'),
   ...factorySignatures('floor', DIRECTED_FACTORY_KEYS),
 });
 
@@ -180,6 +206,7 @@ export const ceil = mathTyped('ceil', {
     realOfCall: () => snappedNumbersOfCall('ceil'),
   }),
   ...directedDecimalRows('ceil'),
+  ...roundUnitAsWritten('ceil'),
   ...factorySignatures('ceil', DIRECTED_FACTORY_KEYS),
 });
 
@@ -203,6 +230,7 @@ export const fix = mathTyped('fix', {
     realOfCall: () => snappedNumbersOfCall('fix'),
   }),
   ...directedDecimalRows('fix'),
+  ...roundUnitAsWritten('fix'),
   ...factorySignatures('fix', FIX_FACTORY_KEYS),
 });
 
@@ -221,6 +249,9 @@ const MOD_SCALAR_TYPES = ['number', 'bigint', 'Fraction', 'BigNumber'] as const;
  * operands are two collections of the same shape, or a collection and a scalar in either order
  * (`mod([10, 20], 0)` is `[10, 20]`). A matrix operand gives a matrix: dense unless an operand is
  * sparse. The operands do not broadcast: arrays of different lengths throw a `RangeError`.
+ *
+ * Two Units of one dimension give a Unit in the unit of the dividend (Mathcad `mod`):
+ * `mod(5 m, 300 cm)` is `2 m`. mathjs has no Unit row, and compat (built from the factory) has none.
  */
 function modBigintCanonical(x: i64, y: i64): i64 {
   if (y === 0n) return x;
@@ -246,6 +277,17 @@ export const mod = mathTyped('mod', {
   'BigNumber, BigNumber': (a: BigNumber, b: BigNumber): BigNumber =>
     flooredModSnappedBigNumber(a, b, floorBigNumberSnapped),
 
+  'Unit, Unit': mathTyped.referToSelf((self) => (a: Unit, b: Unit): Unit => {
+    const unit = unitAsWritten(a, 'mod');
+    unitAsWritten(b, 'mod');
+    if (!a.equalBase(b)) {
+      throw new DimensionError(
+        `mod: incompatible units (${a.formatUnits()} vs ${b.formatUnits()})`
+      );
+    }
+    const rest = (self as ScalarOp)(a.toNumeric(unit), b.toNumeric(unit));
+    return new CoreUnit(rest as number | BigNumber | Fraction, unit);
+  }),
   'Array, Array': modKernels.array,
   'DenseMatrix, DenseMatrix': modKernels.matrix,
   'SparseMatrix, SparseMatrix': modKernels.matrix,

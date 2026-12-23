@@ -31,6 +31,8 @@ import { lemireBoundedUint32 } from './ziggurat.js';
 export interface MatlabRandOptions {
   /** Explicit {@link RandStream} or {@link Generator} to draw from instead of the global MATLAB stream. */
   stream?: RandStream | Generator;
+  /** Seed of a new `'twister'` stream for this call only; the global stream does not move. */
+  seed?: number;
   /** Output numeric precision (`'double' | 'float64'` default, or `'single' | 'float32'`). */
   dtype?: 'double' | 'single' | 'float64' | 'float32';
   /** Prototype array whose precision (`Float32Array` vs `Float64Array`) is matched. */
@@ -122,7 +124,7 @@ function buildEmptyBitGenerator(type: RandStreamType): BitGenerator {
  * Fill a nested JavaScript array of shape `dims` in **column-major** (Fortran / MATLAB) order,
  * so `rand(2, 3)` matches MATLAB / GNU Octave entry-by-entry.
  */
-function fillColumnMajor(dims: readonly number[], draw: () => number): NestedArray<number> {
+export function fillColumnMajor(dims: readonly number[], draw: () => number): NestedArray<number> {
   if (dims.length === 0) return draw();
   const total = productOfDims(dims);
   if (dims.length === 1) {
@@ -163,10 +165,14 @@ function isMatlabRandOptions(value: unknown): value is MatlabRandOptions {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
   if (value instanceof RandStream || value instanceof Generator) return false;
   const obj: Record<string, unknown> = Object(value);
-  return 'stream' in obj || 'dtype' in obj || 'like' in obj;
+  return 'stream' in obj || 'seed' in obj || 'dtype' in obj || 'like' in obj;
 }
 
-function parseMatlabCallArgs(
+/**
+ * Read the trailing arguments of a MATLAB-style random function: an optional leading stream, the
+ * dimensions (`n` alone is `n x n`) and an optional class name or {@link MatlabRandOptions}.
+ */
+export function parseMatlabCallArgs(
   fn: string,
   args: readonly unknown[]
 ): { gen: Generator; dims: number[] | null; singlePrecision: boolean } {
@@ -199,6 +205,12 @@ function parseMatlabCallArgs(
         throw new TypeError(`${fn}: unsupported typename '${last}'`);
       }
     } else if (isMatlabRandOptions(last)) {
+      if (last.stream !== undefined && last.seed !== undefined) {
+        throw new TypeError(`${fn}: give stream or seed, not both`);
+      }
+      if (last.seed !== undefined) {
+        explicitGen = new RandStream('twister', { seed: last.seed }).generator;
+      }
       if (last.stream !== undefined) {
         explicitGen = last.stream instanceof RandStream ? last.stream.generator : last.stream;
       }

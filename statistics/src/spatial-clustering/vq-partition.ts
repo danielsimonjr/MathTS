@@ -1044,6 +1044,69 @@ function diagToMatrix(diag: readonly number[], reg: number): number[][] {
 }
 
 /**
+ * The evaluation methods of a Gaussian mixture with the given parameters. {@link fitgmdist} and
+ * `gmdistribution` share them.
+ */
+export function gaussianMixtureMethods(
+  fittedWeights: readonly number[],
+  fittedMeans: readonly (readonly number[])[],
+  fittedCovs: readonly (readonly (readonly number[])[])[],
+  covarianceType: GmmCovarianceType
+): Pick<GaussianMixtureModel, 'pdf' | 'posterior' | 'mahalanobis' | 'cluster'> {
+  const k = fittedWeights.length;
+  const d = fittedMeans[0].length;
+  const validateQuery = (points: readonly (readonly number[])[], method: string): number[][] => {
+    const q = validateSpatialMatrix(points, `GaussianMixtureModel.${method}`, 'points');
+    assertFiniteMatrix(q, `GaussianMixtureModel.${method}`, 'points');
+    if (q[0].length !== d) {
+      throw new RangeError(
+        `GaussianMixtureModel.${method}: points must have ${d} columns (got ${q[0].length})`
+      );
+    }
+    return q;
+  };
+
+  return {
+    pdf(points: readonly (readonly number[])[]): number[] {
+      const q = validateQuery(points, 'pdf');
+      return evaluateGmm(q, fittedWeights, fittedMeans, fittedCovs, covarianceType).logPdf.map(
+        (lp) => Math.exp(lp)
+      );
+    },
+    posterior(points: readonly (readonly number[])[]): number[][] {
+      const q = validateQuery(points, 'posterior');
+      return evaluateGmm(q, fittedWeights, fittedMeans, fittedCovs, covarianceType).posterior;
+    },
+    mahalanobis(points: readonly (readonly number[])[]): number[][] {
+      const q = validateQuery(points, 'mahalanobis');
+      return evaluateGmm(q, fittedWeights, fittedMeans, fittedCovs, covarianceType).mahalanobis;
+    },
+    cluster(points: readonly (readonly number[])[]): GmmClusterResult {
+      const q = validateQuery(points, 'cluster');
+      const res = evaluateGmm(q, fittedWeights, fittedMeans, fittedCovs, covarianceType);
+      const labels = res.posterior.map((row) => {
+        let bestC = 0;
+        let bestP = row[0];
+        for (let c = 1; c < k; c++) {
+          if (row[c] > bestP) {
+            bestP = row[c];
+            bestC = c;
+          }
+        }
+        return bestC;
+      });
+      return {
+        labels,
+        negativeLogLikelihood: -res.logLikelihood,
+        posterior: res.posterior,
+        logPdf: res.logPdf,
+        mahalanobis: res.mahalanobis,
+      };
+    },
+  };
+}
+
+/**
  * Fits a `k`-component Gaussian Mixture Model to observation matrix `X` using the
  * Expectation-Maximization (EM) algorithm.
  *
@@ -1363,17 +1426,6 @@ export function fitgmdist(
   const fittedMeans = best.means;
   const fittedCovs = best.covariances;
 
-  const validateQuery = (points: readonly (readonly number[])[], method: string): number[][] => {
-    const q = validateSpatialMatrix(points, `GaussianMixtureModel.${method}`, 'points');
-    assertFiniteMatrix(q, `GaussianMixtureModel.${method}`, 'points');
-    if (q[0].length !== d) {
-      throw new RangeError(
-        `GaussianMixtureModel.${method}: points must have ${d} columns (got ${q[0].length})`
-      );
-    }
-    return q;
-  };
-
   return {
     k,
     d,
@@ -1389,41 +1441,6 @@ export function fitgmdist(
     numParameters,
     iterations: best.iterations,
     converged: best.converged,
-    pdf(points: readonly (readonly number[])[]): number[] {
-      const q = validateQuery(points, 'pdf');
-      return evaluateGmm(q, fittedWeights, fittedMeans, fittedCovs, covarianceType).logPdf.map(
-        (lp) => Math.exp(lp)
-      );
-    },
-    posterior(points: readonly (readonly number[])[]): number[][] {
-      const q = validateQuery(points, 'posterior');
-      return evaluateGmm(q, fittedWeights, fittedMeans, fittedCovs, covarianceType).posterior;
-    },
-    mahalanobis(points: readonly (readonly number[])[]): number[][] {
-      const q = validateQuery(points, 'mahalanobis');
-      return evaluateGmm(q, fittedWeights, fittedMeans, fittedCovs, covarianceType).mahalanobis;
-    },
-    cluster(points: readonly (readonly number[])[]): GmmClusterResult {
-      const q = validateQuery(points, 'cluster');
-      const res = evaluateGmm(q, fittedWeights, fittedMeans, fittedCovs, covarianceType);
-      const labels = res.posterior.map((row) => {
-        let bestC = 0;
-        let bestP = row[0];
-        for (let c = 1; c < k; c++) {
-          if (row[c] > bestP) {
-            bestP = row[c];
-            bestC = c;
-          }
-        }
-        return bestC;
-      });
-      return {
-        labels,
-        negativeLogLikelihood: -res.logLikelihood,
-        posterior: res.posterior,
-        logPdf: res.logPdf,
-        mahalanobis: res.mahalanobis,
-      };
-    },
+    ...gaussianMixtureMethods(fittedWeights, fittedMeans, fittedCovs, covarianceType),
   };
 }

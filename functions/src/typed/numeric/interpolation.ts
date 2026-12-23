@@ -17,7 +17,15 @@ import {
   interp1d,
   type Interp1dKind,
   type Interp1dOptions,
+  type UnitInterp1dOptions,
 } from '../../numeric/splines-and-interpolation/interp1d.js';
+import {
+  fillOptionInYUnit,
+  readUnitSamples,
+  unitInterpolant,
+  type NumericOrUnit,
+  type NumericOrUnitVector,
+} from '../../numeric/splines-and-interpolation/unit-samples.js';
 import {
   griddata2DMethod,
   type Griddata2DMethod,
@@ -27,14 +35,6 @@ import {
 // Interpolation
 // =============================================================================
 
-/**
- * Unified interpolation API.
- *
- * @param xs - Sorted x-coordinates
- * @param ys - Corresponding y-values
- * @param method - 'linear' | 'lagrange' | 'spline' (default 'linear')
- * @returns Interpolation function
- */
 /**
  * Index of the interval `[xs[i], xs[i + 1]]` containing `x`, for nodes `xs[0..last]`.
  * `x` at or left of `xs[0]` gives 0 and `x` at or right of `xs[last]` gives `last - 1`;
@@ -49,27 +49,98 @@ function bracket(xs: readonly number[], x: number, last: number): number {
   return last;
 }
 
+/** Method names of {@link interpolate}. */
+type InterpolateMethod =
+  | 'linear'
+  | 'lagrange'
+  | 'spline'
+  | 'nearest'
+  | 'previous'
+  | 'next'
+  | 'pchip'
+  | 'makima'
+  | 'akima'
+  | 'cubic'
+  | 'quadratic';
+
+/**
+ * Unified interpolation API.
+ *
+ * The samples may be Units: the returned function then takes queries with the dimension of `xs` and
+ * returns values in the unit of `ys`, and a numeric fill value of `options` is a Unit of `ys`.
+ *
+ * @param xs - Sorted x-coordinates
+ * @param ys - Corresponding y-values
+ * @param method - 'linear' | 'lagrange' | 'spline' | ... (default 'linear')
+ * @returns Interpolation function
+ */
 export const interpolate = /* @__PURE__ */ mathTyped('interpolate', {
   'any, any': interpolateValue,
   'any, any, string': interpolateValue,
   'any, any, string, any': interpolateValue,
-}) as typeof interpolateValue;
+}) as InterpolateFn;
+
+/** Samples of an interpolation: numbers, or numbers and Units. */
+type SampleVector = ScientificVector | NumericOrUnitVector;
+
+/** `Plain` when both sample vectors hold numbers only, `WithUnits` otherwise. */
+type ForSamples<X, Y, Plain, WithUnits> = [X, Y] extends [ScientificVector, ScientificVector]
+  ? Plain
+  : WithUnits;
+
+/** The interpolant of plain samples takes and returns numbers; that of Unit samples, Units. */
+type InterpolantOf<X, Y> = ForSamples<X, Y, (x: f64) => f64, (x: NumericOrUnit) => NumericOrUnit>;
+
+/**
+ * Call signature of {@link interpolate}. It and {@link CsplineFn} are single signatures with the
+ * same type parameters, so that a value that is one or the other stays callable.
+ */
+type InterpolateFn = <X extends SampleVector, Y extends SampleVector>(
+  xs: X,
+  ys: Y,
+  method?: InterpolateMethod,
+  options?: ForSamples<X, Y, Interp1dOptions, UnitInterp1dOptions>
+) => InterpolantOf<X, Y>;
 
 function interpolateValue(
+  xData: ScientificVector | NumericOrUnitVector,
+  yData: ScientificVector | NumericOrUnitVector,
+  method: InterpolateMethod = 'linear',
+  options?: Interp1dOptions | UnitInterp1dOptions
+): ((x: f64) => f64) | ((x: NumericOrUnit) => NumericOrUnit) {
+  const samples = readUnitSamples('interpolate', xData, yData);
+  if (samples === null) {
+    return interpolateNumbers(
+      xData as ScientificVector,
+      yData as ScientificVector,
+      method,
+      options as Interp1dOptions | undefined
+    );
+  }
+  const numeric =
+    options === undefined
+      ? undefined
+      : {
+          ...options,
+          fill_value: undefined,
+          fillValue: fillOptionInYUnit(
+            'interpolate',
+            options.fillValue ?? options.fill_value,
+            samples
+          ),
+        };
+  return unitInterpolant(
+    'interpolate',
+    samples,
+    interpolateNumbers(samples.xs, samples.ys, method, numeric)
+  );
+}
+
+/** {@link interpolate} of plain numbers. */
+function interpolateNumbers(
   xData: ScientificVector,
   yData: ScientificVector,
-  method:
-    | 'linear'
-    | 'lagrange'
-    | 'spline'
-    | 'nearest'
-    | 'previous'
-    | 'next'
-    | 'pchip'
-    | 'makima'
-    | 'akima'
-    | 'cubic'
-    | 'quadratic' = 'linear',
+  method: InterpolateMethod,
   options?: Interp1dOptions
 ): (x: f64) => f64 {
   const xs = vectorCoordinates('interpolate', xData);
@@ -132,26 +203,62 @@ function interpolateValue(
 /**
  * Cubic spline interpolation (defaults to natural boundary conditions for backward
  * compatibility; accepts an optional `bcType` such as `'cubic'` / `'not-a-knot'`,
- * `'parabolic'`, `'clamped'`, `'periodic'`, or `'natural'`).
+ * `'parabolic'`, `'clamped'`, `'periodic'`, or `'natural'`). The samples may be Units, as for
+ * {@link interpolate}.
  */
 export const cspline = /* @__PURE__ */ mathTyped('cspline', {
   'any, any': (xs: ScientificVector, ys: ScientificVector) => interpolateValue(xs, ys, 'spline'),
   'any, any, any': (xs: ScientificVector, ys: ScientificVector, bcType: CubicSplineBC) => {
+    const samples = readUnitSamples('cspline', xs, ys);
+    if (samples !== null) {
+      const unitPp = buildCubicSplinePPoly(samples.xs, samples.ys, bcType, undefined, 'cspline');
+      return unitInterpolant('cspline', samples, (x) => unitPp.evaluate(x));
+    }
     const xArr = vectorCoordinates('cspline', xs);
     const yArr = vectorCoordinates('cspline', ys);
     const pp = buildCubicSplinePPoly(xArr, yArr, bcType, undefined, 'cspline');
     return (x: f64) => pp.evaluate(x);
   },
-}) as (xs: ScientificVector, ys: ScientificVector, bcType?: CubicSplineBC) => (x: f64) => f64;
+}) as CsplineFn;
+
+/** Call signature of {@link cspline}. */
+type CsplineFn = <X extends SampleVector, Y extends SampleVector>(
+  xs: X,
+  ys: Y,
+  bcType?: CubicSplineBC
+) => InterpolantOf<X, Y>;
 
 /**
  * PCHIP interpolation (delegates to the shared Fritsch-Carlson `pchipEvaluate` kernel).
+ * The samples may be Units: `x` then has the dimension of the x-coordinates, and the result has the
+ * unit of the y-values.
  */
 export const pchip = /* @__PURE__ */ mathTyped('pchip', {
-  'any, any, number': pchipValue,
+  'any, any, number | Unit': pchipValue,
 }) as typeof pchipValue;
 
-function pchipValue(xData: ScientificVector, yData: ScientificVector, x: f64): f64 {
+function pchipValue(xData: ScientificVector, yData: ScientificVector, x: f64): f64;
+function pchipValue(
+  xData: NumericOrUnitVector,
+  yData: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit;
+function pchipValue(
+  xData: NumericOrUnitVector,
+  yData: NumericOrUnitVector,
+  x: NumericOrUnit
+): NumericOrUnit {
+  const samples = readUnitSamples('pchip', xData, yData);
+  if (samples !== null) {
+    return unitInterpolant('pchip', samples, (q) => pchipNumbers(samples.xs, samples.ys, q))(x);
+  }
+  if (typeof x !== 'number') {
+    throw new TypeError('pchip: x is a Unit but the samples are plain numbers');
+  }
+  return pchipNumbers(xData as ScientificVector, yData as ScientificVector, x);
+}
+
+function pchipNumbers(xData: ScientificVector, yData: ScientificVector, x: f64): f64 {
   const xs = vectorCoordinates('pchip', xData);
   const ys = vectorCoordinates('pchip', yData);
   if (xs.length < 2) throw new Error('pchip: need at least 2 points');

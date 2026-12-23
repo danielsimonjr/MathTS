@@ -33,7 +33,8 @@ import {
 } from '@danielsimonjr/mathts-geometry/internal';
 import { createRng } from '../probability-laws/seeded.js';
 import { gammaSampleRng, normalSampleRng } from '../probability-laws/gamma-sample.js';
-import { lgammaNumber, notSquareError } from '@danielsimonjr/mathts-core/internal';
+import { dirichletLogDensity } from '../families/multivariate-families/dirichlet.js';
+import { notSquareError } from '@danielsimonjr/mathts-core/internal';
 
 /** Options for the multivariate samplers (shared shape with mvnSample). */
 export interface SampleSeedOptions {
@@ -121,38 +122,7 @@ function dirichletPdfValue(
   const alpha =
     'toArray' in parameters ? vectorCoordinates('dirichletPdf', parameters) : parameters;
   validateAlpha(alpha, 'dirichletPdf');
-  if (x.length !== alpha.length) {
-    throw new Error(`dirichletPdf: x length ${x.length} must match alpha length ${alpha.length}`);
-  }
-  let sum = 0;
-  for (const xi of x) {
-    if (!(xi >= 0) || !(xi <= 1)) {
-      throw new Error('dirichletPdf: x must lie on the simplex (each component in [0, 1])');
-    }
-    sum += xi;
-  }
-  if (Math.abs(sum - 1) > 1e-8) {
-    throw new Error('dirichletPdf: x components must sum to 1');
-  }
-  // log B(α) = Σ lnΓ(αᵢ) − lnΓ(Σαᵢ)
-  let a0 = 0;
-  let logB = 0;
-  for (const a of alpha) {
-    logB += lgammaNumber(a);
-    a0 += a;
-  }
-  logB -= lgammaNumber(a0);
-  // log pdf = Σ (αᵢ−1) ln xᵢ − log B(α)
-  let logpdf = -logB;
-  for (let i = 0; i < x.length; i++) {
-    const xi = x[i];
-    const p = alpha[i] - 1;
-    if (p !== 0) {
-      // 0^0 → 1 (contributes 0); a boundary xᵢ=0 with αᵢ>1 → density 0.
-      logpdf += p * Math.log(xi);
-    }
-  }
-  return Math.exp(logpdf);
+  return Math.exp(dirichletLogDensity('dirichletPdf', x, alpha));
 }
 
 function validateScale(scale: readonly (readonly number[])[], fn: string): number {

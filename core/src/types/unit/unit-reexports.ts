@@ -245,6 +245,8 @@ export type {
   AroundValue,
   AroundBinding,
 } from './quantities.js';
+export { VectorAround, type VectorAroundUncertainty } from './vector-around.js';
+export { isVectorAround, type VectorAroundValue } from './covariance-propagation.js';
 
 // Money dimension, currency conversion, and inflation adjustment.
 export {

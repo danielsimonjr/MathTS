@@ -32,7 +32,7 @@ export interface ExtendedFitResult {
 /**
  * Nelder-Mead simplex minimization in unconstrained `R^d` for multi-parameter MLEs.
  */
-function fitNelderMead(
+export function fitNelderMead(
   f: (x: readonly number[]) => number,
   x0: readonly number[],
   stepScale = 0.2,

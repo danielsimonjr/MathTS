@@ -29,6 +29,7 @@ export { surface } from './three/surface.js';
 export { scatter3d, curve3d } from './three/points3d.js';
 export { polar } from './charts/polar.js';
 export type { PolarData, PolarFunction, PolarOptions, PolarSeries } from './charts/polar.js';
+export { graphPlot, type GraphPlotOptions } from './charts/graph-plot.js';
 export {
   createMesh,
   createSpace,
