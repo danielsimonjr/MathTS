@@ -53,7 +53,7 @@ cd functions && bunx tsc --noEmit
 bun run test:coverage
 
 # Pre-push gate (required before every push; runs lint + format:check + code-docs +
-# bundle-budget — run `bun run build` first, the bundle gate reads dist/):
+# the bundle size report — run `bun run build` first, the report reads dist/):
 bun run prepush
 ```
 

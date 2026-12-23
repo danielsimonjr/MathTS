@@ -6,6 +6,7 @@ import { keywords } from '../parsing/keywords.js';
 import { toSymbol } from './serialization/latex.js';
 import { getPrecedence } from './operators.js';
 import { factory } from '../factory/factory.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { toMathMLSymbol } from './serialization/mathml.js';
 import type { MathNode, StringOptions } from './Node.js';
 import {
@@ -329,6 +330,7 @@ export const createFunctionAssignmentNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(FunctionAssignmentNode);
     return FunctionAssignmentNode;
   },
   { isClass: true, isNode: true },

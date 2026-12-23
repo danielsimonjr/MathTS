@@ -1,5 +1,6 @@
 import { nodeDefaults } from './default-node.js';
 import { customsFor } from '../sandbox/customs.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { factory } from '../factory/factory.js';
 import {
   isArray,
@@ -313,6 +314,7 @@ export const createIndexNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(IndexNode);
     return IndexNode;
   },
   { isClass: true, isNode: true },
