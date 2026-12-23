@@ -37,8 +37,10 @@ on:
 env:
   # Public base URL of the site. The post-deploy check reads it. Change it here when the site moves.
   SITE_URL: https://danielsimonjr.com/MathTS
-  # Bounded waits: WAIT_ATTEMPTS tries, WAIT_SECONDS apart. They apply to the npm check
-  # (registry lag after a publish) and to the post-deploy poll (Pages build time).
+  # Bounded waits, WAIT_SECONDS apart. NPM_WAIT_ATTEMPTS bounds the npm check: npm can
+  # take over 8 minutes to serve a new version after a publish. WAIT_ATTEMPTS bounds the
+  # post-deploy poll (Pages build time).
+  NPM_WAIT_ATTEMPTS: '40'
   WAIT_ATTEMPTS: '10'
   WAIT_SECONDS: '30'
 
@@ -118,7 +120,8 @@ jobs:
     needs: build
     if: github.event_name != 'workflow_dispatch' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Covers both bounded waits of this job.
+    timeout-minutes: 40
     permissions:
       contents: write
     env:
@@ -167,14 +170,14 @@ jobs:
           [[ $SITE_PACKAGE =~ ^(@[a-z0-9._-]+/)?[a-z0-9._-]+$ ]] || { echo "::error::bad package name from the build: '$SITE_PACKAGE'"; exit 1; }
           grep -qF ">v${SITE_VERSION}<" site-out/index.html || { echo "::error::site-out/index.html does not show v${SITE_VERSION}"; exit 1; }
           latest=''
-          for attempt in $(seq 1 "$WAIT_ATTEMPTS"); do
+          for attempt in $(seq 1 "$NPM_WAIT_ATTEMPTS"); do
             latest=$(npm view "$SITE_PACKAGE" version --prefer-online 2>/dev/null || true)
             if [[ $latest == "$SITE_VERSION" ]]; then
               echo "The site version $SITE_VERSION is the latest version of $SITE_PACKAGE on npm."
               exit 0
             fi
-            echo "Attempt $attempt of $WAIT_ATTEMPTS: npm has '${latest:-nothing readable}', the site shows $SITE_VERSION."
-            if [[ $attempt -lt $WAIT_ATTEMPTS ]]; then sleep "$WAIT_SECONDS"; fi
+            echo "Attempt $attempt of $NPM_WAIT_ATTEMPTS: npm has '${latest:-nothing readable}', the site shows $SITE_VERSION."
+            if [[ $attempt -lt $NPM_WAIT_ATTEMPTS ]]; then sleep "$WAIT_SECONDS"; fi
           done
           echo "::error::The site shows $SITE_VERSION, but the latest version of $SITE_PACKAGE on npm is '${latest:-unreadable}'. Publish that version first, or build the site from the commit that npm has."
           exit 1
