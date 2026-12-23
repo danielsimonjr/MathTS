@@ -374,19 +374,65 @@ export function cplxpair(x: readonly ComplexRootInput[], tol?: number): Complex[
 // Analog band transformations (ZPK & TF forms)
 // ---------------------------------------------------------------------------
 
+/** Coerce the `(z, p, k)` arguments of a ZPK routine, with a clear error for a wrong type. */
+export function coerceZpk(
+  fn: string,
+  z: readonly ComplexRootInput[],
+  p: readonly ComplexRootInput[],
+  k: number
+): ZpkFilter {
+  if (typeof k !== 'number') {
+    throw new TypeError(`${fn}: gain k must be a number (got ${typeof k})`);
+  }
+  if (!Number.isFinite(k)) {
+    throw new RangeError(`${fn}: gain k must be finite (got ${k})`);
+  }
+  const roots = (which: string, list: unknown): Complex[] => {
+    if (!Array.isArray(list) && !(list instanceof Float64Array)) {
+      throw new TypeError(`${fn}: ${which} must be an array of real or complex numbers`);
+    }
+    return Array.from(list as ArrayLike<unknown>, (v) => {
+      const root = toComplexRoot(v, fn);
+      if (!Number.isFinite(root.re) || !Number.isFinite(root.im)) {
+        throw new RangeError(`${fn}: ${which} must contain finite values`);
+      }
+      return root;
+    });
+  };
+  return { z: roots('zeros z', z), p: roots('poles p', p), k };
+}
+
+/** Reject a frequency argument that is not a number before the range check. */
+function checkFrequencyType(fn: string, name: string, v: unknown): void {
+  if (typeof v !== 'number') {
+    throw new TypeError(`${fn}: ${name} must be a number (got ${typeof v})`);
+  }
+}
+
 function relativeDegree(z: readonly Complex[], p: readonly Complex[]): number {
   const degree = p.length - z.length;
   if (degree < 0) throw new RangeError('Improper transfer function: fewer poles than zeros');
   return degree;
 }
 
-/** `s -> s / wo` on zero-pole-gain representation (`scipy.signal.lp2lp_zpk`). */
+/**
+ * Move an analog lowpass prototype to cutoff `wo` (`s -> s / wo`) in zero-pole-gain form,
+ * matching `scipy.signal.lp2lp_zpk(z, p, k, wo=1.0)`.
+ *
+ * @param zIn - Zeros of the prototype (numbers, `Complex`, or `{ re, im }`)
+ * @param pIn - Poles of the prototype
+ * @param kIn - Gain of the prototype
+ * @param wo - Desired cutoff (rad/s, default `1`)
+ * @returns Transformed `{ z, p, k }`
+ */
 export function lp2lpZpk(
-  z: readonly Complex[],
-  p: readonly Complex[],
-  k: number,
+  zIn: readonly ComplexRootInput[],
+  pIn: readonly ComplexRootInput[],
+  kIn: number,
   wo = 1
 ): AnalogProto {
+  const { z, p, k } = coerceZpk('lp2lpZpk', zIn, pIn, kIn);
+  checkFrequencyType('lp2lpZpk', 'wo', wo);
   if (!(wo > 0) || !Number.isFinite(wo)) {
     throw new RangeError(`lp2lp: cutoff frequency wo must be positive and finite (got ${wo})`);
   }
@@ -398,13 +444,24 @@ export function lp2lpZpk(
   };
 }
 
-/** `s -> wo / s` on zero-pole-gain representation (`scipy.signal.lp2hp_zpk`). */
+/**
+ * Transform an analog lowpass prototype to a highpass filter (`s -> wo / s`) in
+ * zero-pole-gain form, matching `scipy.signal.lp2hp_zpk(z, p, k, wo=1.0)`.
+ *
+ * @param zIn - Zeros of the prototype (numbers, `Complex`, or `{ re, im }`)
+ * @param pIn - Poles of the prototype
+ * @param kIn - Gain of the prototype
+ * @param wo - Desired cutoff (rad/s, default `1`)
+ * @returns Transformed `{ z, p, k }`; zeros at infinity move to `s = 0`
+ */
 export function lp2hpZpk(
-  z: readonly Complex[],
-  p: readonly Complex[],
-  k: number,
+  zIn: readonly ComplexRootInput[],
+  pIn: readonly ComplexRootInput[],
+  kIn: number,
   wo = 1
 ): AnalogProto {
+  const { z, p, k } = coerceZpk('lp2hpZpk', zIn, pIn, kIn);
+  checkFrequencyType('lp2hpZpk', 'wo', wo);
   if (!(wo > 0) || !Number.isFinite(wo)) {
     throw new RangeError(`lp2hp: cutoff frequency wo must be positive and finite (got ${wo})`);
   }
@@ -424,14 +481,27 @@ function bandQuadraticRoots(mapped: readonly Complex[], wo2: Complex): Complex[]
   return plus.concat(minus);
 }
 
-/** `s -> (s^2 + wo^2) / (s * bw)` on ZPK representation (`scipy.signal.lp2bp_zpk`). */
+/**
+ * Transform an analog lowpass prototype to a bandpass filter (`s -> (s^2 + wo^2) / (s * bw)`)
+ * in zero-pole-gain form, matching `scipy.signal.lp2bp_zpk(z, p, k, wo=1.0, bw=1.0)`.
+ *
+ * @param zIn - Zeros of the prototype (numbers, `Complex`, or `{ re, im }`)
+ * @param pIn - Poles of the prototype
+ * @param kIn - Gain of the prototype
+ * @param wo - Desired center frequency (rad/s, default `1`)
+ * @param bw - Desired bandwidth (rad/s, default `1`)
+ * @returns Transformed `{ z, p, k }` of twice the order
+ */
 export function lp2bpZpk(
-  z: readonly Complex[],
-  p: readonly Complex[],
-  k: number,
+  zIn: readonly ComplexRootInput[],
+  pIn: readonly ComplexRootInput[],
+  kIn: number,
   wo = 1,
   bw = 1
 ): AnalogProto {
+  const { z, p, k } = coerceZpk('lp2bpZpk', zIn, pIn, kIn);
+  checkFrequencyType('lp2bpZpk', 'wo', wo);
+  checkFrequencyType('lp2bpZpk', 'bw', bw);
   if (!(wo > 0) || !Number.isFinite(wo)) {
     throw new RangeError(`lp2bp: center frequency wo must be positive and finite (got ${wo})`);
   }
@@ -450,14 +520,27 @@ export function lp2bpZpk(
   return { z: zBp, p: shift(p), k: k * Math.pow(bw, degree) };
 }
 
-/** `s -> (s * bw) / (s^2 + wo^2)` on ZPK representation (`scipy.signal.lp2bs_zpk`). */
+/**
+ * Transform an analog lowpass prototype to a bandstop filter (`s -> (s * bw) / (s^2 + wo^2)`)
+ * in zero-pole-gain form, matching `scipy.signal.lp2bs_zpk(z, p, k, wo=1.0, bw=1.0)`.
+ *
+ * @param zIn - Zeros of the prototype (numbers, `Complex`, or `{ re, im }`)
+ * @param pIn - Poles of the prototype
+ * @param kIn - Gain of the prototype
+ * @param wo - Desired center frequency (rad/s, default `1`)
+ * @param bw - Desired bandwidth (rad/s, default `1`)
+ * @returns Transformed `{ z, p, k }` of twice the order
+ */
 export function lp2bsZpk(
-  z: readonly Complex[],
-  p: readonly Complex[],
-  k: number,
+  zIn: readonly ComplexRootInput[],
+  pIn: readonly ComplexRootInput[],
+  kIn: number,
   wo = 1,
   bw = 1
 ): AnalogProto {
+  const { z, p, k } = coerceZpk('lp2bsZpk', zIn, pIn, kIn);
+  checkFrequencyType('lp2bsZpk', 'wo', wo);
+  checkFrequencyType('lp2bsZpk', 'bw', bw);
   if (!(wo > 0) || !Number.isFinite(wo)) {
     throw new RangeError(`lp2bs: center frequency wo must be positive and finite (got ${wo})`);
   }
@@ -484,20 +567,22 @@ export function lp2bsZpk(
  * Tustin bilinear transform of a ZPK analog filter (`scipy.signal.bilinear_zpk`),
  * with optional MATLAB frequency prewarping `fp`.
  *
- * @param z - Analog zeros
- * @param p - Analog poles
- * @param k - Analog gain
+ * @param zIn - Analog zeros (numbers, `Complex`, or `{ re, im }`)
+ * @param pIn - Analog poles
+ * @param kIn - Analog gain
  * @param fs - Sampling rate (Hz)
  * @param fp - Optional prewarping frequency (Hz, `0 < fp < fs / 2`)
  * @returns Digital `{ z, p, k }`
  */
 export function bilinearZpk(
-  z: readonly Complex[],
-  p: readonly Complex[],
-  k: number,
+  zIn: readonly ComplexRootInput[],
+  pIn: readonly ComplexRootInput[],
+  kIn: number,
   fs: number,
   fp?: number
 ): AnalogProto {
+  const { z, p, k } = coerceZpk('bilinearZpk', zIn, pIn, kIn);
+  checkFrequencyType('bilinearZpk', 'fs', fs);
   if (!(fs > 0) || !Number.isFinite(fs)) {
     throw new RangeError(`bilinear: fs must be positive and finite (got ${fs})`);
   }
@@ -508,8 +593,18 @@ export function bilinearZpk(
     }
     fs2Val = (2 * Math.PI * fp) / Math.tan((Math.PI * fp) / fs);
   }
+  return bilinearRoots(z, p, k, fs2Val);
+}
+
+/** The bilinear map `z = (c + s) / (c - s)`; an infinite root gives `NaN`, as in SciPy. */
+function bilinearRoots(
+  z: readonly Complex[],
+  p: readonly Complex[],
+  k: number,
+  c: number
+): AnalogProto {
   const degree = relativeDegree(z, p);
-  const fs2 = new Complex(fs2Val, 0);
+  const fs2 = new Complex(c, 0);
   const zZ = z.map((zv) => cDiv(cAdd(fs2, zv), cSub(fs2, zv)));
   for (let i = 0; i < degree; i++) zZ.push(new Complex(-1, 0));
   const prodZ = productOf(z, (zv) => cSub(fs2, zv));
@@ -1287,7 +1382,8 @@ export function designFromAnalogProto(
   }
 
   if (!analog) {
-    ({ z, p, k } = bilinearZpk(z, p, k, internalFs));
+    // A bandstop design maps a prototype zero at the origin to infinity, which bilinearZpk rejects.
+    ({ z, p, k } = bilinearRoots(z, p, k, 2 * internalFs));
   }
 
   if (output === 'zpk') return { z, p, k };

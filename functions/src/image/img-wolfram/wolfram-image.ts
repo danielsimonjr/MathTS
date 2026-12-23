@@ -75,7 +75,7 @@ export interface ImagePeriodogramOptions {
 }
 
 /** Computes Otsu's optimal global threshold over finite values in a flat buffer. */
-function computeOtsuThreshold(data: Float64Array): number {
+export function computeOtsuThreshold(data: Float64Array): number {
   let lo = Infinity;
   let hi = -Infinity;
   let count = 0;
@@ -124,7 +124,7 @@ function computeOtsuThreshold(data: Float64Array): number {
 }
 
 /** Computes Kapur's maximum-entropy threshold over finite values in a flat buffer. */
-function computeKapurThreshold(data: Float64Array): number {
+export function computeKapurThreshold(data: Float64Array): number {
   let lo = Infinity;
   let hi = -Infinity;
   let count = 0;
