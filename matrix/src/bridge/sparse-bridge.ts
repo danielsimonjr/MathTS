@@ -18,7 +18,8 @@ import {
   factoryIsUnit as isUnit,
   factoryTypeOf as typeOf,
 } from '@danielsimonjr/mathts-core/factory-substrate';
-import { assertAllocSize, MAX_ALLOC_ELEMENTS } from './allocation.js';
+import { assertAllocSize } from './allocation.js';
+import { assertSparseExtent } from '../types/sparse-formats/format-types.js';
 import { BigNumber, Complex, Fraction } from '@danielsimonjr/mathts-core';
 import {
   validateRowSwap,
@@ -284,14 +285,8 @@ export class BridgeSparseMatrix {
     this._index = index ?? [];
     this._ptr = ptr ?? [0];
     this._size = size ?? [0, 0];
-    if (
-      typeof this._size[0] === 'number' &&
-      typeof this._size[1] === 'number' &&
-      (this._size[0] > MAX_ALLOC_ELEMENTS || this._size[1] > MAX_ALLOC_ELEMENTS)
-    ) {
-      throw new RangeError(
-        `SparseMatrix: dimensions must be at most ${MAX_ALLOC_ELEMENTS}, got (${this._size[0]}, ${this._size[1]})`
-      );
+    if (typeof this._size[0] === 'number' && typeof this._size[1] === 'number') {
+      assertSparseExtent('SparseMatrix', this._size[0], this._size[1]);
     }
     this._datatype = data.datatype ?? data._datatype;
   }
@@ -304,11 +299,7 @@ export class BridgeSparseMatrix {
   private _fromSizedDense(nested: unknown[][], size: unknown, datatype?: string): void {
     if (Array.isArray(size) && isEmpty2DSize(size)) {
       const [rows, cols] = size as [number, number];
-      if (rows > MAX_ALLOC_ELEMENTS || cols > MAX_ALLOC_ELEMENTS) {
-        throw new RangeError(
-          `SparseMatrix: dimensions must be at most ${MAX_ALLOC_ELEMENTS}, got (${rows}, ${cols})`
-        );
-      }
+      assertSparseExtent('SparseMatrix', rows, cols);
       this._values = [];
       this._index = [];
       this._ptr = new Array<number>(cols + 1).fill(0);
@@ -855,11 +846,7 @@ export class BridgeSparseMatrix {
     const value = defaultValue || 0;
     const fill = !isStructuralZero(value);
     // CSC stores a pointer per column, so a wide resize allocates even when the fill is zero.
-    if (rows > MAX_ALLOC_ELEMENTS || cols > MAX_ALLOC_ELEMENTS) {
-      throw new RangeError(
-        `resize: dimensions must be at most ${MAX_ALLOC_ELEMENTS}, got (${rows}, ${cols})`
-      );
-    }
+    assertSparseExtent('resize', rows, cols);
     if (fill) assertAllocSize('resize', newSize);
     // A pattern matrix (no values) gets values when a nonzero entry is added: its entries are 1.
     const hasValues = this._values !== null || fill;
@@ -1014,11 +1001,7 @@ export class BridgeSparseMatrix {
     datatype?: string
   ): BridgeSparseMatrix {
     const [rows, cols] = size;
-    if (rows > MAX_ALLOC_ELEMENTS || cols > MAX_ALLOC_ELEMENTS) {
-      throw new RangeError(
-        `SparseMatrix.diagonal: dimensions must be at most ${MAX_ALLOC_ELEMENTS}, got (${rows}, ${cols})`
-      );
-    }
+    assertSparseExtent('SparseMatrix.diagonal', rows, cols);
     // A matrix of diagonal values gives its entries, as in mathjs.
     if (isBridgeMatrix(value)) value = value.valueOf();
     const kRow = k < 0 ? -k : 0;

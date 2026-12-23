@@ -39,7 +39,6 @@ import {
 } from '../system-kernels/model-access.js';
 import { blockDiagonalSchur, normalizeModalBasis } from './block-schur.js';
 import { transposeRealization } from './reduction.js';
-import { assertAllocSize } from '../../shared/limits.js';
 
 /**
  * Largest state count `rss` and `drss` accept.
@@ -482,10 +481,6 @@ function randomModel(
       );
     }
   }
-  assertAllocSize(name, [n, n]);
-  assertAllocSize(name, [n, m]);
-  assertAllocSize(name, [p, n]);
-  assertAllocSize(name, [p, m]);
   const seed = options.seed;
   if (seed !== undefined && typeof seed !== 'number' && typeof seed !== 'string') {
     throw new TypeError(`${name}: seed must be a number or a string`);
