@@ -30,7 +30,7 @@ export function stirlingError(n: f64): f64 {
 }
 
 /** `x ln(x / m) + m - x` without cancellation for `x` near `m`. */
-function devianceHalf(x: f64, m: f64): f64 {
+export function devianceHalf(x: f64, m: f64): f64 {
   if (m === Infinity) return Infinity;
   const v = (x - m) / (x + m);
   if (!(Math.abs(v) < 0.1)) return x * Math.log(x / m) + m - x;

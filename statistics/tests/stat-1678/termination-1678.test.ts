@@ -33,7 +33,7 @@ describe('termination of the noncentral series', () => {
       [1500, 1600, 4, -6.647961844671832],
     ];
     for (const [x, df, nc, expected] of cases) {
-      expect(Math.abs(logNoncentralChi2Density(x, df, nc) / expected - 1)).toBeLessThan(1e-12);
+      expect(Math.abs(logNoncentralChi2Density(x, df, nc) / expected - 1)).toBeLessThan(1e-13);
     }
   });
 

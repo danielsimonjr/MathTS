@@ -1,7 +1,7 @@
 import { _lgamma } from '@danielsimonjr/mathts-core/special';
 import { normalLogCdfStd } from '../family-core/tail-math.js';
 import { type f64 } from '../types.js';
-import { logBetaKernel, logPoissonMass, stirlingError } from './saddle-point.js';
+import { devianceHalf, logBetaKernel, logPoissonMass, stirlingError } from './saddle-point.js';
 import { logUnimodalIntegral } from './unimodal-integral.js';
 
 /** Largest index of a series term: above it `j + 1` is not exact. */
@@ -94,16 +94,11 @@ export function logNoncentralChi2Density(x: f64, df: f64, nc: f64): f64 {
   const nu = a - 1;
   const R = Math.hypot(nu, z);
   if (R > 500 && z > 0) {
-    // f = exp(-(x + nc) / 2) (x / nc)^(nu / 2) I_nu(z) / 2, with I_nu in the logarithm.
-    const root = Math.sqrt(x) - Math.sqrt(nc);
-    return (
-      -Math.LN2 +
-      (nu / 2) * Math.log(x / nc) -
-      0.5 * root * root +
-      (nu * nu) / (R + z) -
-      nu * Math.asinh(nu / z) +
-      logBesselRest(nu, R)
-    );
+    // f = exp(-(x + nc) / 2) (x / nc)^(nu / 2) I_nu(z) / 2 with the uniform expansion of I_nu. The
+    // exponents sum to -nu (d - ln(1 + d)) - nc d^2 / 2, where no large terms cancel.
+    const w = nu + R;
+    const d = (x - w) / w;
+    return logBesselRest(nu, R) - Math.LN2 - (nu / w) * devianceHalf(w, x) - 0.5 * nc * d * d;
   }
   return logPeakedSeries(
     (j) => logPoissonMass(h, j) - Math.LN2 - y + (a + j - 1) * Math.log(y) - _lgamma(a + j),
