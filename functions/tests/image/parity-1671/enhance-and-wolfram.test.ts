@@ -194,6 +194,7 @@ describe('img-enhance/contrast & histogram: stretchlim, imadjust, histeq, adapth
       Array.from({ length: 16 }, (_, c) => 0.1 + 0.2 * ((r * 16 + c) / 255))
     );
     const eq = histeq(dark, 64);
+    expect(() => histeq(dark, 100000001)).toThrow(RangeError);
     const eqMin = Math.min(...eq.flat());
     const eqMax = Math.max(...eq.flat());
     expect(eqMax - eqMin).toBeGreaterThan(0.8);

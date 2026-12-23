@@ -475,6 +475,9 @@ describe('modal and canonical forms (rows 7, 9, 11, 22, 25, 42, 58, 59, 61, 32, 
     }
     expect(rss(3, 1, 1, { seed: 4 }).A).toEqual(rss(3, 1, 1, { seed: 4 }).A);
     expect(() => rss(-1)).toThrow(RangeError);
+    expect(() => rss(1025)).toThrow(RangeError);
+    expect(() => drss(2, 1000001, 1)).toThrow(RangeError);
+    expect(rss(3, 1, 1, { seed: 4 }).states).toBe(3);
   });
 });
 

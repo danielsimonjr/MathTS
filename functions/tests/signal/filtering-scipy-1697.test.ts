@@ -397,6 +397,7 @@ describe('correlation and 2-D filters (rows 11, 12, 25, 48, 49, 51)', () => {
     expectClose(hilbert2(ref.x2d, 8), ref.hilbert2.n8);
     expectClose(hilbert2(ref.x2d, { N: [3, 9], axes: [1, 0] }), ref.hilbert2.axes);
     expectRangeError(hilbert2, ref.x2d, 0);
+    expect(() => hilbert2(ref.x2d, 10001)).toThrow(RangeError);
     expectRangeError(hilbert2, ref.x2d, { axes: [1, -1] });
     expectRangeError(hilbert2, []);
     expectTypeError(hilbert2, [['a']]);

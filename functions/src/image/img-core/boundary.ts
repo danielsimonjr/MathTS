@@ -20,6 +20,7 @@ import {
   flattenND,
   unflattenND,
 } from './types.js';
+import { assertAllocSize } from '../../shared/limits.js';
 
 /** Padding direction for {@link padarray}. */
 export type PadDirection = 'both' | 'pre' | 'post';
@@ -176,6 +177,7 @@ export function padarray(
     outShape[d] = shape[d]! + pPre + pPost;
     outTotal *= outShape[d]!;
   }
+  assertAllocSize('padarray', outShape);
 
   // Handle empty input arrays cleanly
   const inEmpty = data.length === 0;

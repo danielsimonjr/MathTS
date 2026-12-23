@@ -12,6 +12,7 @@ import {
   unwrapRealND,
   type NdComplexBuffer,
 } from '../nd-fft-core.js';
+import { assertAllocSize } from '../../shared/limits.js';
 
 /** Options for {@link hilbert2}. */
 export interface Hilbert2Options {
@@ -91,6 +92,10 @@ export function hilbert2(
       throw new RangeError(`hilbert2: N must be positive (got ${n})`);
     }
   }
+  const outShape = shape.slice();
+  outShape[ax[0]] = lengths[0];
+  outShape[ax[1]] = lengths[1];
+  assertAllocSize('hilbert2', outShape);
 
   let buf: NdComplexBuffer = { shape, re: real.data, im: new Float64Array(real.data.length) };
   for (let i = 0; i < 2; i++) buf = transformAxisComplex(buf, ax[i], lengths[i], false, 'backward');
