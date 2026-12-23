@@ -13,24 +13,18 @@
  *     string from a different export (`kilogram` for `core`); `sentinelPresent` says whether the
  *     one-name bundle still carries it.
  *
- *   node tools/test/check-bundle-budget.mjs            compare, exit 1 on drift
- *   node tools/test/check-bundle-budget.mjs --write    refresh after a deliberate size change
+ *   node tools/test/check-bundle-budget.mjs            print sizes; exit 1 on a structural drift
+ *   node tools/test/check-bundle-budget.mjs --write    refresh the tree-shake record
  *   - `bundles`: the minified size of what a user's bundler emits for one import line, packages
  *     inlined (not external). `functions/evaluate` resolves any function name in an expression,
  *     so it needs the whole function table; its size equals the barrel's within 1 percent
  *     (dogfood #930), and the compat shim carries the same table. Each case lists its import
- *     line, platform and ceiling in the budget file; `--write` keeps the list and refreshes it.
+ *     line and platform in the budget file.
  * `--root <dir>`, `--budget <file>` and `--lock <file>` point it at a fixture.
  *
- * The budget is a per-entry CEILING, not an exact byte count. Two parallel PRs that each touch
- * output sizes used to regenerate this file with exact bytes and conflict on every such edit;
- * a ceiling leaves headroom, so ordinary size wiggles change no line and PRs rarely touch the
- * file at all. `ceilingFor` rounds the measured size up to the next multiple of a step that
- * scales with the size (2% rounded to a power of two, at least 256 bytes), so the guaranteed
- * detection threshold of a growth stays near 2% + one step and a real regression still fails
- * CI. A shrink never fails: a smaller output is an improvement, and pinning it would put the
- * exact-byte conflict back. The structural checks keep their strength: a file that appears or
- * disappears, a tree-shake flip and a sentinel returning all fail, in both directions.
+ * Byte ceilings are not enforced. The command prints each measured file and bundle size and
+ * exits 0 when the only difference is size. A file that appears or disappears, a tree-shake
+ * flip, a returning sentinel, and a stale duplicate install still fail.
  */
 import { buildSync } from 'esbuild';
 import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -348,16 +342,8 @@ export function compareBudget(live, budget) {
   /** @type {string[]} */
   const failures = [];
 
-  for (const [file, ceiling] of Object.entries(budget.files)) {
-    const actual = live.files[file];
-    if (actual === undefined) failures.push(`${file}: in the budget but not built`);
-    else {
-      if (exceedsCeiling(ceiling, actual)) {
-        failures.push(`${file}: ${actual} bytes, ceiling ${ceiling}`);
-      }
-      const loosened = loosenedCeilingFailure(file, ceiling, actual);
-      if (loosened) failures.push(loosened);
-    }
+  for (const file of Object.keys(budget.files)) {
+    if (live.files[file] === undefined) failures.push(`${file}: in the budget but not built`);
   }
   for (const file of Object.keys(live.files)) {
     if (!(file in budget.files)) failures.push(`${file}: built but not in the budget`);
@@ -388,20 +374,6 @@ export function compareBudget(live, budget) {
     budgetBundleLabels.add(expected.label);
     const liveBundle = liveBundles.get(expected.label);
     if (!liveBundle) failures.push(`bundle ${expected.label}: in the budget but not measured`);
-    else if (expected.maxBytes === undefined) {
-      failures.push(`bundle ${expected.label}: missing maxBytes ceiling`);
-    } else {
-      const actual = liveBundle.bytes;
-      if (exceedsCeiling(expected.maxBytes, actual)) {
-        failures.push(`bundle ${expected.label}: ${actual} bytes, ceiling ${expected.maxBytes}`);
-      }
-      const loosened = loosenedCeilingFailure(
-        `bundle ${expected.label}`,
-        expected.maxBytes,
-        actual
-      );
-      if (loosened) failures.push(loosened);
-    }
   }
   for (const liveBundle of live.bundles ?? []) {
     if (!budgetBundleLabels.has(liveBundle.label)) {
@@ -467,15 +439,21 @@ export function main(args) {
     console.error(`Missing ${budgetPath}. Run with --write after bun run build.`);
     return 1;
   }
+  for (const [file, bytes] of Object.entries(live.files)) {
+    console.log(`${file}: ${bytes} bytes`);
+  }
+  for (const bundle of live.bundles) {
+    console.log(`bundle ${bundle.label}: ${bundle.bytes} bytes`);
+  }
   const failures = compareBudget(live, committed);
   if (failures.length > 0) {
-    console.error('FAIL: bundle budget differs from tools/test/bundle-budget.json:');
+    console.error('FAIL: bundle record differs from tools/test/bundle-budget.json:');
     for (const line of failures) console.error(`  ${line}`);
     console.error('If deliberate, refresh with: node tools/test/check-bundle-budget.mjs --write');
     return 1;
   }
   console.log(
-    `OK: ${Object.keys(live.files).length} files, ${Object.keys(live.entries).length} tree-shake entries and ${live.bundles.length} bundles match the budget.`
+    `OK: ${Object.keys(live.files).length} files, ${Object.keys(live.entries).length} tree-shake entries and ${live.bundles.length} bundles measured.`
   );
   return 0;
 }

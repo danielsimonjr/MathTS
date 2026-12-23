@@ -419,7 +419,7 @@ function parseNumericToken(token: string, kind: 'Number' | 'Real' | 'Integer'): 
     }
     return n;
   }
-  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized)) {
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized)) {
     throw new RangeError(`readList: invalid ${kind} token "${token}"`);
   }
   const n = Number(normalized);

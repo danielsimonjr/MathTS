@@ -128,15 +128,28 @@ export function jacobiSymbol(a: f64, n: f64): f64 {
 /** n-th harmonic number H(n). */
 export function harmonicNumber(n: f64): f64 {
   if (!isInt(n) || n < 1.0) return NaN;
-  const nn: i64 = <i64>n;
+  if (n >= 10000.0) {
+    // Euler-Maclaurin expansion — accurate to full f64 precision in O(1) time.
+    const inv: f64 = 1.0 / n;
+    const inv2: f64 = inv * inv;
+    return (
+      Math.log(n) +
+      0.5772156649015329 +
+      0.5 * inv -
+      inv2 * (1.0 / 12.0 - inv2 * (1.0 / 120.0 - inv2 / 252.0))
+    );
+  }
+  const nn: i32 = <i32>n;
   let sum: f64 = 0.0;
-  for (let i: i64 = 1; i <= nn; i++) sum += 1.0 / <f64>i;
+  for (let i: i32 = 1; i <= nn; i++) sum += 1.0 / <f64>i;
   return sum;
 }
 
 /** Integer partition count p(n). */
 export function partitions(n: f64): f64 {
   if (!isInt(n) || n < 0.0) return NaN;
+  // p(n) exceeds f64.MAX_VALUE (~1.7977e308) for all n >= 76700.
+  if (n >= 76700.0) return Infinity;
   const nn: i32 = <i32>n;
   const dp = new Float64Array(nn + 1);
   dp[0] = 1.0;
@@ -246,8 +259,10 @@ export function chineseRemainder(rem: Float64Array, mods: Float64Array): f64 {
   let bigM: i64 = 1;
   for (let i: i32 = 0; i < n; i++) {
     const mi: f64 = mods[i];
-    if (mi < 1.0 || Math.floor(mi) != mi) return NaN;
-    bigM *= <i64>mi;
+    if (!isInt(mi) || mi < 1.0) return NaN;
+    const modi: i64 = <i64>mi;
+    if (bigM > i64.MAX_VALUE / modi) return NaN;
+    bigM *= modi;
   }
   let x: i64 = 0;
   for (let i: i32 = 0; i < n; i++) {
@@ -256,7 +271,12 @@ export function chineseRemainder(rem: Float64Array, mods: Float64Array): f64 {
     const mi: i64 = bigM / modi;
     const yi: i64 = modInverse(((mi % modi) + modi) % modi, modi);
     if (yi == -1) return NaN;
-    x += <i64>rem[i] * mi * yi;
+    const ri: i64 = (((<i64>rem[i]) % modi) + modi) % modi;
+    // Compute (ri * yi % modi) * mi % bigM safely without intermediate overflow.
+    const termMod: i64 = (ri * yi) % modi;
+    if (termMod > 0 && mi > i64.MAX_VALUE / termMod) return NaN;
+    const term: i64 = termMod * mi;
+    x = (x + term) % bigM;
   }
   return <f64>(((x % bigM) + bigM) % bigM);
 }

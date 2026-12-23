@@ -1,6 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { getPrecedence } from './operators.js';
 import { customsFor } from '../sandbox/customs.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { latexOperators } from './serialization/latex.js';
 import { escapeMathML, inlineOperator } from './serialization/mathml.js';
 import { factory } from '../factory/factory.js';
@@ -287,6 +288,7 @@ export const createRelationalNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(RelationalNode);
     return RelationalNode;
   },
   { isClass: true, isNode: true },

@@ -180,7 +180,7 @@ jobs:
         run: node --test tools/test/workflow-policy.test.mjs
 
       # challenger-pr1753 fails on any runtime import cycle in compat/src (and pins the
-      # docs-only manifest guard and three bundle-budget checks). It reads source files only.
+      # docs-only manifest guard and the bundle-record checks). It reads source files only.
       - name: Tracked directory layout
         run: |
           node --test tools/test/check-layout.test.mjs
@@ -262,7 +262,7 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: node --test tools/test/generate-functions-reference.test.mjs
 
-      - name: Bundle size and tree-shake record
+      - name: Bundle size report and tree-shake record
         id: bundle_budget
         if: steps.changes.outputs.non_code != 'true'
         run: |

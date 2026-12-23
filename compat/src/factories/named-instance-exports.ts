@@ -56,15 +56,41 @@ let defaultInstance: Record<string, unknown> | undefined;
 const namedClassOwners = new Map<string, unknown>();
 const defaultClassTargets: Record<string, unknown> = Object.create(null);
 
+/** Read the configuration for MathJS-compatible named imports. */
+const defaultConfigReader = /* #__PURE__ */ Object.assign(
+  function config(settings?: Partial<BoundInstanceConfig>) {
+    if (settings) {
+      throw new Error(
+        'The global config is readonly. \n' +
+          'Please create a mathjs instance if you want to change the default configuration. \n' +
+          'Example:\n\n' +
+          "  import { create, all } from 'mathjs';\n" +
+          '  const mathjs = create(all);\n' +
+          "  mathjs.config({ number: 'BigNumber' });\n"
+      );
+    }
+    return moduleDefaults;
+  },
+  moduleDefaults,
+  {
+    MATRIX_OPTIONS: ['Matrix', 'Array'],
+    NUMBER_OPTIONS: ['number', 'BigNumber', 'bigint', 'Fraction'],
+  }
+);
+
 function getDefaultInstance(): Record<string, unknown> {
   if (defaultInstance) return defaultInstance;
+  // Every caller of the named exports shares this instance. Its `config` is the read-only
+  // reader, as in the MathJS default namespace, so that an expression evaluated here cannot
+  // change the settings of every later caller.
   defaultInstance = createCompatInstance(
     all,
     moduleDefaults,
     false,
     namedMatrixOwners as Pick<CompatMatrixCtors, 'DenseMatrix' | 'SparseMatrix'>,
     instanceSymbols.ResultSet,
-    instanceSymbols.BigNumber
+    instanceSymbols.BigNumber,
+    defaultConfigReader
   ) as Record<string, unknown>;
   // The reviver reads Chain from its instance. Use the same owner as the named exports.
   defaultInstance.Chain = defaultChainConstructor;
@@ -186,28 +212,6 @@ export {
   defaultParse as parse,
   parser,
 };
-
-/** Read the configuration for MathJS-compatible named imports. */
-const defaultConfigReader = /* #__PURE__ */ Object.assign(
-  function config(settings?: Partial<BoundInstanceConfig>) {
-    if (settings) {
-      throw new Error(
-        'The global config is readonly. \n' +
-          'Please create a mathjs instance if you want to change the default configuration. \n' +
-          'Example:\n\n' +
-          "  import { create, all } from 'mathjs';\n" +
-          '  const mathjs = create(all);\n' +
-          "  mathjs.config({ number: 'BigNumber' });\n"
-      );
-    }
-    return moduleDefaults;
-  },
-  moduleDefaults,
-  {
-    MATRIX_OPTIONS: ['Matrix', 'Array'],
-    NUMBER_OPTIONS: ['number', 'BigNumber', 'bigint', 'Fraction'],
-  }
-);
 
 const namedRandomSources = /* #__PURE__ */ createCompatRandomSources(moduleDefaults, undefined);
 type NamedRandomSources = ReturnType<

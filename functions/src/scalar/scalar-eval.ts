@@ -54,7 +54,7 @@ export class ScalarEvalError extends Error {
  * bound only when `Number(name)` is finite (`'1e309'` matches and is rejected).
  * Internal: not re-exported from `index.ts`.
  */
-export const NUMERIC_LITERAL = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
+export const NUMERIC_LITERAL = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
 
 /** Plain numeric spellings for error messages (never a Complex or other typed wrapper). */
 function nonFiniteDetail(value: unknown, inputsFinite: boolean): string {
