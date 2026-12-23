@@ -157,9 +157,16 @@ function _fftInterleavedJS(data: Float64Array, n: number, inverse: boolean): voi
   }
 }
 
+const MAX_POW2_I32 = 0x40000000;
+
 function _nextPow2(n: number): number {
+  if (!Number.isInteger(n) || n <= 0 || n > MAX_POW2_I32) {
+    throw new RangeError(
+      `signal: FFT size ${n} is outside the supported range [1, ${MAX_POW2_I32}]`
+    );
+  }
   let p = 1;
-  while (p < n) p <<= 1;
+  while (p < n) p *= 2;
   return p;
 }
 
@@ -169,7 +176,7 @@ function _nextPow2(n: number): number {
  * Only a power-of-two frame goes to the binary; any other frame takes the JS path (exact length).
  */
 function _isPow2(n: number): boolean {
-  return n > 0 && Number.isInteger(n) && (n & (n - 1)) === 0;
+  return n > 0 && n <= MAX_POW2_I32 && Number.isInteger(n) && (n & (n - 1)) === 0;
 }
 
 /** JS fallback: Welch's PSD. */
@@ -181,7 +188,16 @@ export function welchPSDJS(
   options?: { coefficients: number[]; detrend: 'constant' | false }
 ): Float64Array {
   const n = samples.length;
-  if (n < frameLength || frameLength < 2 || overlap >= frameLength) return new Float64Array(0);
+  if (
+    !Number.isInteger(frameLength) ||
+    !Number.isInteger(overlap) ||
+    n < frameLength ||
+    frameLength < 2 ||
+    overlap < 0 ||
+    overlap >= frameLength
+  ) {
+    return new Float64Array(0);
+  }
 
   const psdLen = Math.floor(frameLength / 2) + 1;
   const psd = new Float64Array(psdLen);
@@ -261,6 +277,11 @@ export function chirpZTransformJS(
   phiStepIm: number
 ): { re: Float64Array; im: Float64Array } {
   const n = samples.length;
+  if (!Number.isInteger(m) || m < 0) {
+    throw new RangeError(
+      `chirpZTransform: output length m must be a non-negative integer (got ${m})`
+    );
+  }
   if (n === 0 || m === 0) {
     return { re: new Float64Array(0), im: new Float64Array(0) };
   }
@@ -379,6 +400,10 @@ export function welchPSDDispatch(
   if (
     options === undefined &&
     n >= WASM_SIGNAL_THRESHOLD &&
+    Number.isInteger(frameLength) &&
+    Number.isInteger(overlap) &&
+    overlap >= 0 &&
+    overlap < frameLength &&
     n >= frameLength &&
     _isPow2(frameLength) &&
     wasmPolicyAllows('welch_psd_f64', n)
@@ -483,6 +508,10 @@ export function chirpZTransformDispatch(
   const n = samples.length;
 
   if (
+    Number.isInteger(m) &&
+    m > 0 &&
+    n > 0 &&
+    n + m - 1 <= MAX_POW2_I32 / 2 &&
     Math.max(n, m) >= WASM_SIGNAL_THRESHOLD &&
     wasmPolicyAllows('chirp_z_transform_f64', Math.max(n, m))
   ) {

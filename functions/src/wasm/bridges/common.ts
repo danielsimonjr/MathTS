@@ -11,7 +11,11 @@
  * `makeDispatch` factory — in migration Phases 3b/3c.
  */
 
-import { allocAsHeader } from '@danielsimonjr/mathts-core/internal';
+import {
+  allocAsHeader,
+  ensureWasmScratch,
+  resetElementwiseScratch,
+} from '@danielsimonjr/mathts-core/internal';
 import { wasmLoader, type WasmModule } from '../WasmLoader.js';
 import { wasmPolicyAllows } from '../policy.js';
 
@@ -56,22 +60,10 @@ export type PtrUnaryKernel = (inPtr: number, outPtr: number, n: number) => void;
 // ---------------------------------------------------------------------------
 // Self-managed scratch region (pointer-ABI elementwise + fusion path).
 //
-// The pointer kernels never grow the module heap, so a reused scratch base —
-// captured once past all static data + heap on first use — is safe for these
-// synchronous, non-reentrant calls. This is the zero-per-call-alloc path that
-// the dup-audit explicitly flags as *distinct* from the other bridges'
-// allocate/release marshalling, so it lives here as its own primitive.
+// Delegates to core's `ensureWasmScratch` so all pointer-ABI callers share
+// one WeakMap-keyed, allocator-aware scratch manager and never reuse a stale
+// base across `wasmLoader.reset()` or collide with managed `__new` pools.
 // ---------------------------------------------------------------------------
-
-let scratchBase = -1;
-
-function ensureScratch(mem: WebAssembly.Memory, need: number): number {
-  if (scratchBase < 0) scratchBase = mem.buffer.byteLength; // past static data + heap
-  if (scratchBase + need > mem.buffer.byteLength) {
-    mem.grow(Math.ceil((scratchBase + need - mem.buffer.byteLength) / 65536));
-  }
-  return scratchBase;
-}
 
 /**
  * Reset the cached scratch base. Call after `wasmLoader.reset()` (e.g. in
@@ -79,7 +71,7 @@ function ensureScratch(mem: WebAssembly.Memory, need: number): number {
  * memory rather than a detached buffer's stale length.
  */
 export function resetScratch(): void {
-  scratchBase = -1;
+  resetElementwiseScratch();
 }
 
 /**
@@ -110,7 +102,7 @@ export function runChainPtr(
   const n = xs.length;
   try {
     const need = 2 * n * 8; // two ping-pong buffers
-    const base = ensureScratch(mem, need);
+    const base = ensureWasmScratch(mem, need);
     const bufA = base;
     const bufB = base + n * 8;
     new Float64Array(mem.buffer, bufA, n).set(xs);

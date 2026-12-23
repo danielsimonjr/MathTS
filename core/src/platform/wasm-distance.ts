@@ -40,6 +40,9 @@ function getMemory(wasm: Record<string, unknown>): WebAssembly.Memory | null {
   return mem;
 }
 
+/** Maximum byte budget for one WASM32 scratch dispatch (fits within signed i32 offsets). */
+const MAX_SCRATCH_BYTES = 0x7fffffff;
+
 /**
  * Compute `nA × nB` row-major squared Euclidean distance matrix between `aFlat` (`nA × d`)
  * and `bFlat` (`nB × d`) via `pairwise_sq_dist_ptr`. Returns `null` to fall back to JS.
@@ -51,7 +54,24 @@ export function pairwiseSqDistWasm(
   nB: number,
   d: number
 ): Float64Array | null {
-  if (nA <= 0 || nB <= 0 || d < WASM_PAIRWISE_MIN_DIM) return null;
+  if (
+    !Number.isInteger(nA) ||
+    !Number.isInteger(nB) ||
+    !Number.isInteger(d) ||
+    nA <= 0 ||
+    nB <= 0 ||
+    d < WASM_PAIRWISE_MIN_DIM
+  ) {
+    return null;
+  }
+  const aElems = nA * d;
+  const bElems = nB * d;
+  const outElems = nA * nB;
+  if (aFlat.length !== aElems || bFlat.length !== bElems) return null;
+  const aBytes = aElems * 8;
+  const bBytes = bElems * 8;
+  const outBytes = outElems * 8;
+  if (aBytes + bBytes + outBytes > MAX_SCRATCH_BYTES) return null;
   if (!wasmPolicyAllows('pairwise_sq_dist_ptr', nA * nB * d)) return null;
   const wasm = getLoadedWasmModule();
   if (!wasm) return null;
@@ -59,18 +79,15 @@ export function pairwiseSqDistWasm(
   const mem = getMemory(wasm);
   if (typeof fn !== 'function' || !mem) return null;
   try {
-    const aBytes = nA * d * 8;
-    const bBytes = nB * d * 8;
-    const outBytes = nA * nB * 8;
     const base = ensureWasmScratch(mem, aBytes + bBytes + outBytes);
     const aPtr = base;
     const bPtr = aPtr + aBytes;
     const outPtr = bPtr + bBytes;
-    new Float64Array(mem.buffer, aPtr, nA * d).set(aFlat);
-    new Float64Array(mem.buffer, bPtr, nB * d).set(bFlat);
+    new Float64Array(mem.buffer, aPtr, aElems).set(aFlat);
+    new Float64Array(mem.buffer, bPtr, bElems).set(bFlat);
     (fn as PairwiseSqDistKernel)(aPtr, bPtr, outPtr, nA, nB, d);
-    const out = new Float64Array(nA * nB);
-    out.set(new Float64Array(mem.buffer, outPtr, nA * nB));
+    const out = new Float64Array(outElems);
+    out.set(new Float64Array(mem.buffer, outPtr, outElems));
     return out;
   } catch {
     return null;
@@ -86,7 +103,15 @@ export function pairwiseSqDistSelfWasm(
   n: number,
   d: number
 ): Float64Array | null {
-  if (n <= 0 || d < WASM_PAIRWISE_MIN_DIM) return null;
+  if (!Number.isInteger(n) || !Number.isInteger(d) || n <= 0 || d < WASM_PAIRWISE_MIN_DIM) {
+    return null;
+  }
+  const aElems = n * d;
+  const outElems = n * n;
+  if (aFlat.length !== aElems) return null;
+  const aBytes = aElems * 8;
+  const outBytes = outElems * 8;
+  if (aBytes + outBytes > MAX_SCRATCH_BYTES) return null;
   if (!wasmPolicyAllows('pairwise_sq_dist_ptr', n * n * d)) return null;
   const wasm = getLoadedWasmModule();
   if (!wasm) return null;
@@ -94,15 +119,13 @@ export function pairwiseSqDistSelfWasm(
   const mem = getMemory(wasm);
   if (typeof fn !== 'function' || !mem) return null;
   try {
-    const aBytes = n * d * 8;
-    const outBytes = n * n * 8;
     const base = ensureWasmScratch(mem, aBytes + outBytes);
     const aPtr = base;
     const outPtr = aPtr + aBytes;
-    new Float64Array(mem.buffer, aPtr, n * d).set(aFlat);
+    new Float64Array(mem.buffer, aPtr, aElems).set(aFlat);
     (fn as PairwiseSqDistSelfKernel)(aPtr, outPtr, n, d);
-    const out = new Float64Array(n * n);
-    out.set(new Float64Array(mem.buffer, outPtr, n * n));
+    const out = new Float64Array(outElems);
+    out.set(new Float64Array(mem.buffer, outPtr, outElems));
     return out;
   } catch {
     return null;
@@ -120,7 +143,23 @@ export function kmeansAssignWasm(
   k: number,
   d: number
 ): { labels: Int32Array; inertia: number } | null {
-  if (n <= 0 || k <= 0 || d <= 0) return null;
+  if (
+    !Number.isInteger(n) ||
+    !Number.isInteger(k) ||
+    !Number.isInteger(d) ||
+    n <= 0 ||
+    k <= 0 ||
+    d <= 0
+  ) {
+    return null;
+  }
+  const xElems = n * d;
+  const cElems = k * d;
+  if (xFlat.length !== xElems || cFlat.length !== cElems) return null;
+  const xBytes = xElems * 8;
+  const cBytes = cElems * 8;
+  const lBytes = n * 4;
+  if (xBytes + cBytes + lBytes > MAX_SCRATCH_BYTES) return null;
   if (!wasmPolicyAllows('kmeans_assign_ptr', n * k * d)) return null;
   const wasm = getLoadedWasmModule();
   if (!wasm) return null;
@@ -128,15 +167,12 @@ export function kmeansAssignWasm(
   const mem = getMemory(wasm);
   if (typeof fn !== 'function' || !mem) return null;
   try {
-    const xBytes = n * d * 8;
-    const cBytes = k * d * 8;
-    const lBytes = n * 4;
     const base = ensureWasmScratch(mem, xBytes + cBytes + lBytes);
     const xPtr = base;
     const cPtr = xPtr + xBytes;
     const lPtr = cPtr + cBytes;
-    new Float64Array(mem.buffer, xPtr, n * d).set(xFlat);
-    new Float64Array(mem.buffer, cPtr, k * d).set(cFlat);
+    new Float64Array(mem.buffer, xPtr, xElems).set(xFlat);
+    new Float64Array(mem.buffer, cPtr, cElems).set(cFlat);
     const inertia = (fn as KmeansAssignKernel)(xPtr, cPtr, lPtr, n, k, d);
     const labels = new Int32Array(n);
     labels.set(new Int32Array(mem.buffer, lPtr, n));
