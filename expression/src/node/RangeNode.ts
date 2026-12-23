@@ -1,6 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { isNode, isSymbolNode } from '../guards/is.js';
 import { factory } from '../factory/factory.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { getPrecedence } from './operators.js';
 import type { MathNode } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
@@ -336,6 +337,7 @@ export const createRangeNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(RangeNode);
     return RangeNode;
   },
   { isClass: true, isNode: true },

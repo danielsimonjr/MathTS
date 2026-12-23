@@ -1,6 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { isNode } from '../guards/is.js';
 import { factory } from '../factory/factory.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import type { MathNode } from './Node.js';
 import { jsonTagged, type JsonTagged } from '@danielsimonjr/mathts-core/internal';
 
@@ -185,6 +186,7 @@ export const createParenthesisNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(ParenthesisNode);
     return ParenthesisNode;
   },
   { isClass: true, isNode: true },

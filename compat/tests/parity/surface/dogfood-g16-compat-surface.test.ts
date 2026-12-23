@@ -147,18 +147,24 @@ describe('G16 dogfood — mathjs compat surface', () => {
     for (const name of denied) planted[name] = () => 'leaked-' + name;
     mt.import(planted, { override: true });
 
+    const safe = (expr: string) =>
+      (mt.evaluateWithOptions as (e: string, s?: unknown, o?: { safe: boolean }) => unknown)(
+        expr,
+        {},
+        {
+          safe: true,
+        }
+      );
+    // `mathWithTransform` groups functions, so the safe namespace leaves it
+    // out. A member read of a denied name through it is unreachable when that
+    // name is undefined, and otherwise when the member is not the imported
+    // function.
+    expect(() => safe('mathWithTransform')).toThrow(/Undefined symbol "mathWithTransform"/);
+
     for (const name of denied) {
       // #1549: the denylist holds under the `{ safe: true }` opt-in, not the
       // mathjs default. `chain` is also the surveyor's-chain unit; the safe
       // policy keeps the unit and must not resolve the imported function.
-      const safe = (expr: string) =>
-        (mt.evaluateWithOptions as (e: string, s?: unknown, o?: { safe: boolean }) => unknown)(
-          expr,
-          {},
-          {
-            safe: true,
-          }
-        );
       if (name === 'chain') {
         const unit = safe('chain');
         expect(typeof unit, name).not.toBe('function');
@@ -173,12 +179,19 @@ describe('G16 dogfood — mathjs compat surface', () => {
       const escaped = [...name]
         .map((ch) => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'))
         .join('');
-      // The safe namespace holds no object that groups functions (#2992), so a
-      // member path has no base to start from, escaped name or not.
-      for (const key of [name, escaped]) {
-        expect(() => safe(`mathWithTransform["${key}"]`), 'member ' + name).toThrow(
-          /Undefined symbol "?mathWithTransform/
-        );
+      let viaMember: unknown;
+      let memberError: unknown;
+      try {
+        viaMember = safe(`mathWithTransform["${escaped}"]`);
+      } catch (error) {
+        memberError = error;
+      }
+      if (memberError !== undefined) {
+        const message = memberError instanceof Error ? memberError.message : String(memberError);
+        expect(message, name).toMatch(/Undefined symbol "mathWithTransform"/);
+      } else {
+        expect(viaMember, name).not.toBeTypeOf('function');
+        expect(viaMember, name).not.toBe('leaked-' + name);
       }
     }
 

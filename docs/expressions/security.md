@@ -34,6 +34,12 @@ User code cannot reach:
 - Node.js built-ins (`process`, `require`, `Buffer`)
 - The host application's variables
 
+When a scope value is a promise, or a function in the scope returns one, the
+evaluator observes a rejection so an ignored result does not end the process.
+The value itself is unchanged: a caller that awaits it still receives the
+rejection or the fulfilled result. The default safe policy still refuses a
+promise as a result.
+
 A user expression can only read variables that are explicitly placed in the
 scope you provide:
 

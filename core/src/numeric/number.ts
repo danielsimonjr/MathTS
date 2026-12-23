@@ -1,4 +1,5 @@
 import { isBigNumber, isNumber, isObject } from '../type-guards/is.js';
+import { stripAutoFractionZeros, trimTrailingZeros } from '../text-format/decimal-text.js';
 
 /**
  * Split value representation with sign, coefficients, and exponent
@@ -337,12 +338,7 @@ export function format(
 
     case 'auto':
       // remove trailing zeros after the decimal point
-      return toPrecision(value, precision, options as FormatOptions).replace(
-        /((\.\d*?)(0+))($|e)/,
-        function (_match: string, _all: string, digits: string, _zeros: string, e: string) {
-          return digits !== '.' ? digits + e : e;
-        }
-      );
+      return stripAutoFractionZeros(toPrecision(value, precision, options as FormatOptions));
 
     default:
       throw new Error(
@@ -408,7 +404,7 @@ export function splitNumber(value: number | string): SplitValue {
   // parse the input value
   const match = String(value)
     .toLowerCase()
-    .match(/^(-?)(\d+\.?\d*)(e([+-]?\d+))?$/);
+    .match(/^(-?)(\d+(?:\.\d*)?)(e([+-]?\d+))?$/);
   if (!match) {
     throw new SyntaxError('Invalid number ' + value);
   }
@@ -420,14 +416,15 @@ export function splitNumber(value: number | string): SplitValue {
   const dot = digits.indexOf('.');
   exponent += dot !== -1 ? dot - 1 : digits.length - 1;
 
-  const coefficients = digits
-    .replace('.', '') // remove the dot (must be removed before removing leading zeros)
-    .replace(/^0*/, function (zeros) {
-      // remove leading zeros, add their count to the exponent
-      exponent -= zeros.length;
-      return '';
-    })
-    .replace(/0*$/, '') // remove trailing zeros
+  const coefficients = trimTrailingZeros(
+    digits
+      .replace('.', '') // remove the dot (must be removed before removing leading zeros)
+      .replace(/^0*/, function (zeros) {
+        // remove leading zeros, add their count to the exponent
+        exponent -= zeros.length;
+        return '';
+      })
+  )
     .split('')
     .map(function (d) {
       return parseInt(d);

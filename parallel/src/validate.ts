@@ -15,6 +15,39 @@ export function assertSameLength(op: string, a: number, b: number): void {
   if (a !== b) throw new Error(`${op}: lengths must match (${a} vs ${b})`);
 }
 
+/**
+ * Reject a dimension, count, or worker fan-out that is not a finite integer in range.
+ * @internal
+ */
+export function boundInt(
+  name: string,
+  value: number,
+  min: number,
+  max: number = Number.MAX_SAFE_INTEGER
+): void {
+  if (!Number.isInteger(value) || value < min || value > max) {
+    throw new RangeError(name);
+  }
+}
+
+/**
+ * Product of shape dimensions. Throws when a dimension is not a non-negative integer
+ * or the product is not a safe integer.
+ * @internal
+ */
+export function checkedShapeProduct(op: string, shape: readonly number[]): number {
+  let size = 1;
+  for (const dim of shape) {
+    boundInt('shape', dim, 0);
+    size *= dim;
+    if (!Number.isSafeInteger(size)) throw new RangeError(`${op}: shape product`);
+  }
+  return size;
+}
+
+/** Largest worker fan-out accepted by integrate / sample helpers. */
+export const MAX_FANOUT_WORKERS = 1024;
+
 function formatArgType(value: unknown): string {
   if (value instanceof Float64Array) return 'Float64Array';
   if (typeof value === 'number' && Number.isFinite(value)) return String(value);
@@ -36,14 +69,14 @@ export function assertMatmulArgs(
     !(a instanceof Float64Array) ||
     !(b instanceof Float64Array) ||
     typeof aRows !== 'number' ||
-    !Number.isFinite(aRows) ||
     !Number.isInteger(aRows) ||
+    aRows < 0 ||
     typeof aCols !== 'number' ||
-    !Number.isFinite(aCols) ||
     !Number.isInteger(aCols) ||
+    aCols < 0 ||
     typeof bCols !== 'number' ||
-    !Number.isFinite(bCols) ||
-    !Number.isInteger(bCols);
+    !Number.isInteger(bCols) ||
+    bCols < 0;
 
   if (bad) {
     const aLen = a instanceof Float64Array ? a.length : '?';
