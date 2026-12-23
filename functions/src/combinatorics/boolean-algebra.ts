@@ -1874,6 +1874,67 @@ function isComparisonAtom(v: unknown): v is ComparisonAtom {
   );
 }
 
+function isTextSpace(ch: string): boolean {
+  return /\s/.test(ch);
+}
+
+/** Split on `tokens`, dropping the whitespace that touches each token. */
+function splitSpacedTokens(text: string, tokens: readonly string[]): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  let i = 0;
+  while (i < text.length) {
+    let matched = 0;
+    for (const token of tokens) {
+      if (text.startsWith(token, i)) {
+        matched = token.length;
+        break;
+      }
+    }
+    if (matched === 0) {
+      i++;
+      continue;
+    }
+    let left = i;
+    while (left > start && isTextSpace(text[left - 1]!)) left--;
+    let right = i + matched;
+    while (right < text.length && isTextSpace(text[right]!)) right++;
+    parts.push(text.slice(start, left));
+    start = right;
+    i = right;
+  }
+  parts.push(text.slice(start));
+  return parts;
+}
+
+/** First comparison operator, with the whitespace beside it left out of both sides. */
+function splitComparison(
+  text: string,
+  ops: readonly string[]
+): { lhs: string; op: string; rhs: string } | null {
+  for (let i = 0; i < text.length; i++) {
+    let op = '';
+    for (const candidate of ops) {
+      if (text.startsWith(candidate, i)) {
+        op = candidate;
+        break;
+      }
+    }
+    if (op === '') continue;
+    let left = i;
+    while (left > 0 && isTextSpace(text[left - 1]!)) left--;
+    let right = i + op.length;
+    while (right < text.length && isTextSpace(text[right]!)) right++;
+    // Each side needs one character. When a side is only the spaces beside the
+    // operator, that side keeps its first or last space and the caller trims it.
+    if (i === 0 || i + op.length === text.length) return null;
+    const lhs = left === 0 ? text.slice(0, 1) : text.slice(0, left);
+    const rhs = right === text.length ? text.slice(text.length - 1) : text.slice(right);
+    return { lhs, op, rhs };
+  }
+  return null;
+}
+
 /** Parse a condition string like `'x >= 0 && x < 2'` into conjunction of atoms (or `false`). */
 function parseConditionToAtoms(cond: PiecewiseCondition): ComparisonAtom[] | false {
   if (typeof cond === 'boolean') return cond ? [] : false;
@@ -1895,17 +1956,17 @@ function parseConditionToAtoms(cond: PiecewiseCondition): ComparisonAtom[] | fal
   if (trimmed === '' || trimmed.toLowerCase() === 'true') return [];
   if (trimmed.toLowerCase() === 'false') return false;
 
-  const parts = trimmed.split(/\s*(?:&&|\/\\)\s*/);
+  const parts = splitSpacedTokens(trimmed, ['&&', '/\\']);
   const atoms: ComparisonAtom[] = [];
   for (const part of parts) {
-    const m = /^(.+?)\s*(<=|>=|==|!=|<|>)\s*(.+)$/.exec(part.trim());
+    const m = splitComparison(part.trim(), ['<=', '>=', '==', '!=', '<', '>']);
     if (!m) {
       throw new SyntaxError(`piecewiseExpand: cannot parse condition '${part}'`);
     }
     atoms.push({
-      lhs: (m[1] as string).trim(),
-      op: m[2] as ComparisonAtom['op'],
-      rhs: (m[3] as string).trim(),
+      lhs: m.lhs.trim(),
+      op: m.op as ComparisonAtom['op'],
+      rhs: m.rhs.trim(),
     });
   }
   return atoms;
@@ -1951,12 +2012,12 @@ function isAtomsSatisfiable(atoms: readonly ComparisonAtom[]): boolean {
       a.lhs.length > 0 &&
       Number.isFinite(lNum) &&
       !Number.isNaN(lNum) &&
-      /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(a.lhs);
+      /^[+-]?(\d+(?:\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(a.lhs);
     const rIsNum =
       a.rhs.length > 0 &&
       Number.isFinite(rNum) &&
       !Number.isNaN(rNum) &&
-      /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(a.rhs);
+      /^[+-]?(\d+(?:\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(a.rhs);
 
     if (lIsNum && rIsNum) {
       const ok =
@@ -2177,8 +2238,8 @@ interface InternalBranch {
 function combineScalarExpr(op: 'add' | 'sub' | 'mul' | 'div', a: string, b: string): string {
   const numA = Number(a);
   const numB = Number(b);
-  const isNumA = /^[+-]?(\d+\.?\d*|\.\d+)$/.test(a);
-  const isNumB = /^[+-]?(\d+\.?\d*|\.\d+)$/.test(b);
+  const isNumA = /^[+-]?(\d+(?:\.\d*)?|\.\d+)$/.test(a);
+  const isNumB = /^[+-]?(\d+(?:\.\d*)?|\.\d+)$/.test(b);
   if (isNumA && isNumB) {
     if (op === 'add') return String(numA + numB);
     if (op === 'sub') return String(numA - numB);
