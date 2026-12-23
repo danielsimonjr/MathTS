@@ -97,6 +97,9 @@ const BINARY_EXPR: Record<WebGL2BinaryOp, string> = {
 
 /** Fragment shader for a unary element-wise op over a flat array. */
 export function unaryShader(op: WebGL2ElementwiseOp): string {
+  if (!isWebGL2ElementwiseOp(op)) {
+    throw new TypeError(`unaryShader: unsupported WebGL2 element-wise op "${String(op)}"`);
+  }
   return (
     HEADER +
     FLAT_HELPERS +
@@ -119,6 +122,9 @@ void main() {
 
 /** Fragment shader for a binary element-wise op over two flat arrays. */
 export function binaryShader(op: WebGL2BinaryOp): string {
+  if (!Object.prototype.hasOwnProperty.call(BINARY_EXPR, op)) {
+    throw new TypeError(`binaryShader: unsupported WebGL2 binary op "${String(op)}"`);
+  }
   return (
     HEADER +
     FLAT_HELPERS +
@@ -222,6 +228,9 @@ const REDUCE_COMBINE: Record<WebGL2ReduceOp, string> = {
  * Summation is pairwise (a tree), like the WebGPU workgroup reduction.
  */
 export function reduceShader(op: WebGL2ReduceOp): string {
+  if (!Object.prototype.hasOwnProperty.call(REDUCE_COMBINE, op)) {
+    throw new TypeError(`reduceShader: unsupported WebGL2 reduce op "${String(op)}"`);
+  }
   const identity = op === 'sum' ? '0.0' : op === 'max' ? 'neg_inf()' : 'pos_inf()';
   return (
     HEADER +
