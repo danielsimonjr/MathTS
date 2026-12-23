@@ -44,7 +44,7 @@ name: Release
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   # Manual dispatch backfills tags and GitHub Releases only when
   # RELEASES_ENABLED is true. It does not publish: there is no push, so no
   # version diff. Use the Publish workflow's workflow_dispatch to publish
@@ -65,6 +65,8 @@ permissions:
 jobs:
   release:
     name: Version
+    # A dispatch can name any branch. The version job runs only on the default branch.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     outputs:
       versions_bumped: ${{ steps.tags.outputs.versions_bumped }}
@@ -74,11 +76,15 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          # The install below runs before any push. The tag step adds the credential it needs.
+          persist-credentials: false
 
+      # `no-cache`: this job holds a token that can push, so Bun comes from the release download.
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
+          no-cache: true
 
       - name: Check Bun matches the packageManager pin
         run: node tools/test/check-bun-version.mjs
@@ -92,10 +98,22 @@ jobs:
           node-version: 22.x
           # No `registry-url:` on this job. Publish is a separate workflow and
           # that is where setup-node writes the npmrc for NODE_AUTH_TOKEN.
-          # No `cache: npm` — the lockfile is bun.lock now.
+          # No package-manager cache — the lockfile is bun.lock now.
+          package-manager-cache: false
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
+
+      # The checkout saved no credential. The tag script pushes with git, so this step
+      # writes the job token into the git config after the install has finished.
+      - name: Allow the tag push
+        if: vars.RELEASES_ENABLED == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          basic=$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w 0)
+          git config "http.https://github.com/.extraheader" "AUTHORIZATION: basic ${basic}"
 
       # No build step here: `changeset version` only rewrites package.json,
       # CHANGELOG.md, and (via version-packages) bun.lock. Publish builds.
@@ -114,6 +132,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: bash .github/scripts/ensure-package-releases.sh
+
+      # The changesets action pushes through the API with its own token. The git credential
+      # from the tag step is removed before that action runs the version script.
+      - name: Drop the tag push credential
+        if: vars.RELEASES_ENABLED == 'true'
+        run: git config --unset-all "http.https://github.com/.extraheader" || true
 
       - name: Create Release Pull Request
         id: changesets
@@ -137,7 +161,7 @@ jobs:
   publish:
     name: Publish
     needs: release
-    if: vars.RELEASES_ENABLED == 'true' && needs.release.outputs.versions_bumped == 'true'
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.RELEASES_ENABLED == 'true' && needs.release.outputs.versions_bumped == 'true'
     # A called workflow cannot exceed the caller's permissions; publish.yml's site job pushes gh-pages.
     permissions:
       contents: write
