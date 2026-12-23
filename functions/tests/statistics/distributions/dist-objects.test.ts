@@ -2,7 +2,7 @@
  * Distribution Objects Tests
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   chiSquaredQuantile,
@@ -617,15 +617,31 @@ describe('#1592 BUG-04 chi-square sampler', () => {
   });
 
   it('sample() draws are non-negative and average to k for fractional k', () => {
-    const d = chiSquaredDist(1.5);
-    const n = 100000;
-    let s = 0;
-    for (let i = 0; i < n; i++) {
-      const x = d.sample() as number;
-      expect(x).toBeGreaterThanOrEqual(0);
-      s += x;
+    // sample() reads Math.random. A fixed stream makes the 4-sigma bound a fact of the sampler
+    // and not of the run.
+    let state = 1592;
+    const random = vi.spyOn(Math, 'random').mockImplementation(() => {
+      state = (state + 0x6d2b79f5) | 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    });
+    try {
+      const d = chiSquaredDist(1.5);
+      const n = 100000;
+      let s = 0;
+      let min = Infinity;
+      for (let i = 0; i < n; i++) {
+        const x = d.sample() as number;
+        min = Math.min(min, x);
+        s += x;
+      }
+      expect(random.mock.calls.length).toBeGreaterThan(n);
+      expect(min).toBeGreaterThanOrEqual(0);
+      expect(Math.abs(s / n - 1.5)).toBeLessThan(4 * Math.sqrt(3 / n));
+    } finally {
+      random.mockRestore();
     }
-    expect(Math.abs(s / n - 1.5)).toBeLessThan(4 * Math.sqrt(3 / n));
   });
 
   it('seeded sampleN is deterministic', async () => {
