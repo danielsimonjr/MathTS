@@ -147,13 +147,6 @@ export function formatFeetInches(length: UnitInstance, options: FeetInchesOption
   return `${sign}${Math.floor(inches / 12)}' ${shown}"`;
 }
 
-/**
- * Read a length from feet, inches and a fraction: `6' 4-1/2"`, `6' 4 1/2"`, `4.5"` or `6'`.
- *
- * @param text - The length; a sign in front makes the whole length negative
- * @returns The length in inches, as a quantity
- * @throws RangeError when the text is no such length
- */
 function isFeetSpace(ch: string): boolean {
   return /\s/.test(ch);
 }
@@ -308,6 +301,13 @@ function matchFeetInches(text: string): FeetParts | null {
   return finish(undefined, afterSign);
 }
 
+/**
+ * Read a length from feet, inches and a fraction: `6' 4-1/2"`, `6' 4 1/2"`, `4.5"` or `6'`.
+ *
+ * @param text - The length; a sign in front makes the whole length negative
+ * @returns The length in inches, as a quantity
+ * @throws RangeError when the text is no such length
+ */
 export function parseFeetInches(text: string): UnitInstance {
   if (typeof text !== 'string') throw new TypeError('parseFeetInches: expected a text');
   const match = matchFeetInches(text);

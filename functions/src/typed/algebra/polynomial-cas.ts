@@ -1199,40 +1199,6 @@ function factorMultivariate(expr: string, vars: string[]): { text: string; count
   return { text: parts.join('*'), count };
 }
 
-/**
- * Factor an expression string.
- *
- * **Univariate polynomials** (a single variable, integer coefficients,
- * degree ≥ 2) are factored **completely over ℤ/ℚ** into irreducible factors
- * with multiplicity. Rational linear roots are extracted first (rational-root
- * theorem); any higher-degree remainder — and any polynomial with no rational
- * root — is routed through the Zassenhaus engine
- * ({@link factorPolynomialUnivariate}): `factor('x^2-1')` → `'(x - 1)*(x + 1)'`,
- * `factor('x^4-1')` → `'(x - 1)*(x + 1)*(x^2 + 1)'`,
- * `factor('x^4+3*x^2+2')` → `'(x^2 + 1)*(x^2 + 2)'`. Polynomials irreducible
- * over ℚ (`x^4 + 1`, `x^2 + x + 1`) are returned unchanged.
- *
- * **Multivariate polynomials** (`n ≥ 2` variables, integer coefficients) are
- * factored **completely over ℤ/ℚ** into irreducible factors. A fast path (see
- * {@link factorMultivariate}) handles the common cases byte-for-byte — integer
- * content, common-monomial extraction, monomial difference-of-squares
- * (`x^2*y + x*y^2 → 'x*y*(x + y)'`, `4*x^2 - 9*y^2 → '(2*x - 3*y)*(2*x + 3*y)'`).
- * Anything the fast path leaves whole or only partially factored is routed
- * through the Kronecker-substitution engine ({@link factorMultivariateString}),
- * which reduces to the univariate ℤ engine and recombines by exact division
- * (`x^2 + 3*x*y + 4*x + 2*y^2 + 5*y + 3 → (x + y + 1)*(x + 2*y + 3)`). The
- * engine declines (and the caller keeps the fast-path/legacy output) beyond a
- * substituted-degree cap; irreducible multivariate polynomials (`x^2 + y^2`) are
- * returned unchanged. Wang/EEZ is a future performance upgrade, not a
- * capability gap. Because the engine confirms every factor by division, it never
- * emits a wrong factorization.
- *
- * Everything else (no rational root, no common factor) falls back to the
- * original common-integer-factor extraction below.
- *
- * @param expr - Expression string
- * @returns Factored expression string
- */
 /** Replace each `-` and the whitespace around it with ` + -`. */
 function replaceSpacedMinus(text: string): string {
   let out = '';
@@ -1268,6 +1234,40 @@ function splitOnPlus(text: string): string[] {
   return parts;
 }
 
+/**
+ * Factor an expression string.
+ *
+ * **Univariate polynomials** (a single variable, integer coefficients,
+ * degree ≥ 2) are factored **completely over ℤ/ℚ** into irreducible factors
+ * with multiplicity. Rational linear roots are extracted first (rational-root
+ * theorem); any higher-degree remainder — and any polynomial with no rational
+ * root — is routed through the Zassenhaus engine
+ * ({@link factorPolynomialUnivariate}): `factor('x^2-1')` → `'(x - 1)*(x + 1)'`,
+ * `factor('x^4-1')` → `'(x - 1)*(x + 1)*(x^2 + 1)'`,
+ * `factor('x^4+3*x^2+2')` → `'(x^2 + 1)*(x^2 + 2)'`. Polynomials irreducible
+ * over ℚ (`x^4 + 1`, `x^2 + x + 1`) are returned unchanged.
+ *
+ * **Multivariate polynomials** (`n ≥ 2` variables, integer coefficients) are
+ * factored **completely over ℤ/ℚ** into irreducible factors. A fast path (see
+ * {@link factorMultivariate}) handles the common cases byte-for-byte — integer
+ * content, common-monomial extraction, monomial difference-of-squares
+ * (`x^2*y + x*y^2 → 'x*y*(x + y)'`, `4*x^2 - 9*y^2 → '(2*x - 3*y)*(2*x + 3*y)'`).
+ * Anything the fast path leaves whole or only partially factored is routed
+ * through the Kronecker-substitution engine ({@link factorMultivariateString}),
+ * which reduces to the univariate ℤ engine and recombines by exact division
+ * (`x^2 + 3*x*y + 4*x + 2*y^2 + 5*y + 3 → (x + y + 1)*(x + 2*y + 3)`). The
+ * engine declines (and the caller keeps the fast-path/legacy output) beyond a
+ * substituted-degree cap; irreducible multivariate polynomials (`x^2 + y^2`) are
+ * returned unchanged. Wang/EEZ is a future performance upgrade, not a
+ * capability gap. Because the engine confirms every factor by division, it never
+ * emits a wrong factorization.
+ *
+ * Everything else (no rational root, no common factor) falls back to the
+ * original common-integer-factor extraction below.
+ *
+ * @param expr - Expression string
+ * @returns Factored expression string
+ */
 export function factor(expr: string): string {
   const univariateVars = variables(expr);
   if (univariateVars.length >= 2) {

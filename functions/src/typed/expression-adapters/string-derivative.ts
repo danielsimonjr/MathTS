@@ -1,20 +1,3 @@
-/**
- * Symbolic derivative of a sum of additive terms (split on `' + '`).
- *
- * Shared by {@link symbolicPartialDerivative} and the CAS derivative kernel.
- * Does not apply the “no variable in whole expression → `'0'`” shortcut; callers
- * handle that when needed.
- *
- * Power/linear {@link RegExp}s are built per term, and only after that term
- * contains {@code variable}. Hoisting them (as `_casDerivativeOne` used to)
- * throws `SyntaxError` for a regex-metacharacter variable even when no term
- * contains it — `symbolicPartialDerivative('1 + 2', '*')` must stay `'0 + 0'`.
- * {@code variable} is still interpolated raw, matching both callers.
- *
- * @param expr - Expression treated as a sum of terms
- * @param variable - Differentiation variable (interpolated raw into RegExp)
- * @returns Derivative string with terms joined by `' + '`
- */
 /** Split on `+`, dropping the whitespace that touches each plus. */
 function splitOnPlus(text: string): string[] {
   const parts: string[] = [];
@@ -33,6 +16,23 @@ function splitOnPlus(text: string): string[] {
   return parts;
 }
 
+/**
+ * Symbolic derivative of a sum of additive terms (split on `' + '`).
+ *
+ * Shared by {@link symbolicPartialDerivative} and the CAS derivative kernel.
+ * Does not apply the “no variable in whole expression → `'0'`” shortcut; callers
+ * handle that when needed.
+ *
+ * Power/linear {@link RegExp}s are built per term, and only after that term
+ * contains {@code variable}. Hoisting them (as `_casDerivativeOne` used to)
+ * throws `SyntaxError` for a regex-metacharacter variable even when no term
+ * contains it — `symbolicPartialDerivative('1 + 2', '*')` must stay `'0 + 0'`.
+ * {@code variable} is still interpolated raw, matching both callers.
+ *
+ * @param expr - Expression treated as a sum of terms
+ * @param variable - Differentiation variable (interpolated raw into RegExp)
+ * @returns Derivative string with terms joined by `' + '`
+ */
 export function derivativeOfAdditiveTerms(expr: string, variable: string): string {
   const terms = splitOnPlus(expr);
   const derivedTerms: string[] = [];
