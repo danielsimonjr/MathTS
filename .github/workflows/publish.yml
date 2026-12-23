@@ -1,10 +1,22 @@
 name: Publish
 
 # Publishes every non-private workspace package whose package.json version is
-# not on npm yet. `changeset publish` skips versions the registry already has,
-# publishes dependencies before dependents, and passes `--access public`
-# (from `.changeset/config.json` `"access": "public"` and each package's
-# `publishConfig.access`). It does not pass `--provenance`.
+# not on npm yet. Two jobs do it, so that the npm token never sits in a job that
+# runs the build:
+#
+# - `pack` (Build and pack) runs the repository code: install, build and
+#   `changeset pack`. `changeset pack` asks the registry which versions it does
+#   not have, packs those into tarballs and writes `publish-plan.json` (the
+#   tarballs in publish order, dependencies before dependents, with the access
+#   and the dist-tag of each). The job has no secret. It uploads the folder as
+#   the artifact `release-pack`.
+# - `publish` (Publish to npm) holds the token and runs no repository code and
+#   no dependency code: no checkout, no Bun, no install. It downloads the
+#   artifact, accepts only the plan and the tarballs the plan names, and runs
+#   `npm publish <tarball>` for each one, in plan order, with the access from
+#   the plan (`public`, from `.changeset/config.json` and each package's
+#   `publishConfig.access`). A version that npm already has is skipped, so a
+#   re-run after a partial publish ships the rest.
 #
 # Provenance is omitted on purpose. `npm publish --provenance` needs an OIDC
 # token (`id-token: write`) so npm can ask Sigstore for a statement. That
@@ -26,7 +38,12 @@ name: Publish
 # - workflow_dispatch — catch-up and retry. This is how to publish versions
 #   already on main when releases are enabled.
 #
-# Auth is the repository secret NPM, passed to npm as NODE_AUTH_TOKEN.
+# A dispatch and a release can name any ref. The `pack` job therefore stops
+# unless the commit it checked out is on the default branch: only a commit that
+# went through the checks of that branch is built and published.
+#
+# Auth is the repository secret NPM, passed to npm as NODE_AUTH_TOKEN. Only the
+# three steps of the `publish` job that call the registry get it.
 # The old workflow read NPM_TOKEN; that name is not used.
 
 on:
@@ -47,9 +64,15 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # The folder that `changeset pack` writes and the `publish` job reads, and its artifact name.
+  PACK_DIR: release-pack
+  # The packages this workflow may publish. A tarball with another name stops the job.
+  PACKAGE_NAME_PATTERN: '^@danielsimonjr/mathts-[a-z0-9-]+$'
+
 jobs:
-  publish:
-    name: Publish to npm
+  pack:
+    name: Build and pack
     if: vars.RELEASES_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -59,46 +82,53 @@ jobs:
       contents: read
     env:
       TURBO_TELEMETRY_DISABLED: '1'
-      NODE_AUTH_TOKEN: ${{ secrets.NPM }}
 
     steps:
-      - name: Require the NPM secret
-        run: |
-          if [ -z "${NODE_AUTH_TOKEN}" ]; then
-            echo "::error title=NPM secret missing::The repository secret NPM is empty or not set. Add an npm granular access token (read and write, Bypass 2FA) as the secret NPM on danielsimonjr/MathTS, then re-run this job."
-            exit 1
-          fi
-
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Existing name@version tags, so changeset publish does not try to
-          # recreate a tag that is already on the remote.
-          fetch-tags: true
+          # The full history, with the default branch: the next step compares against it.
+          fetch-depth: 0
 
+      # Before any step runs code of the checkout. The steps below run its scripts.
+      - name: Build only a commit of the default branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          [[ -n $DEFAULT_BRANCH ]] || { echo "::error::The event names no default branch."; exit 1; }
+          # A tag checkout does not always leave origin/<default> in place. The repository is
+          # public, so the fetch needs no credential. A failed fetch stops the job.
+          git fetch --no-tags origin "${DEFAULT_BRANCH}"
+          head=$(git rev-parse HEAD)
+          if ! git merge-base --is-ancestor "$head" "refs/remotes/origin/${DEFAULT_BRANCH}"; then
+            echo "::error::Commit ${head} is not on ${DEFAULT_BRANCH}. Publish builds only a commit of the default branch. Run it on ${DEFAULT_BRANCH}, or on a tag of one of its commits."
+            exit 1
+          fi
+          echo "Commit ${head} is on ${DEFAULT_BRANCH}."
+
+      # `no-cache`: a job whose output goes to npm takes Bun from the release download, never
+      # from the Actions cache, which any job of the default branch can write.
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
+          no-cache: true
 
       - name: Check Bun matches the packageManager pin
         run: node tools/test/check-bun-version.mjs
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           # 22.x, not 20.x: @changesets/cli v3 declares
           # engines.node '^22.11 || ^24 || >=26'. On Node 20 its bin.js dies with
           # `TypeError: enableCompileCache is not a function` before doing any work.
           node-version: 22.x
-          registry-url: https://registry.npmjs.org
-          # No `cache: npm` — the lockfile is bun.lock.
-
-      - name: Confirm the npm token
-        run: |
-          echo "npm=$(command -v npm) $(npm --version); node=$(node --version)"
-          npm whoami
+          # No `registry-url:` on this job: it has no token, and `changeset pack` only reads
+          # the public registry. No cache either — the lockfile is bun.lock.
+          package-manager-cache: false
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -106,10 +136,149 @@ jobs:
       - name: Build
         run: bun run build
 
-      - name: Publish unpublished versions
+      # Packs every version that npm does not have. With nothing to publish it still writes
+      # the plan, with an empty list.
+      - name: Pack unpublished versions
+        run: bunx changeset pack --out-dir "$PACK_DIR"
+
+      - name: Upload the packed packages
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.PACK_DIR }}
+          path: ${{ env.PACK_DIR }}
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    name: Publish to npm
+    needs: pack
+    if: vars.RELEASES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Explicit read, as in `pack`. This job needs the token only to download the artifact.
+    permissions:
+      contents: read
+
+    steps:
+      - name: Require the NPM secret
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM }}
         run: |
-          echo "changeset publish skips versions already on npm and passes --access public. Provenance is not requested."
-          bunx changeset publish
+          if [ -z "${NODE_AUTH_TOKEN}" ]; then
+            echo "::error title=NPM secret missing::The repository secret NPM is empty or not set. Add an npm granular access token (read and write, Bypass 2FA) as the secret NPM on danielsimonjr/MathTS, then re-run this job."
+            exit 1
+          fi
+
+      # No checkout and no Bun: this job runs npm and the steps of this file, nothing else.
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.x
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - name: Confirm the npm token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM }}
+        run: |
+          echo "npm=$(command -v npm) $(npm --version); node=$(node --version)"
+          npm whoami
+
+      - name: Download the packed packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.PACK_DIR }}
+          path: ${{ env.PACK_DIR }}
+
+      # The `pack` job runs the build, so its artifact is not trusted beyond what it is for.
+      # Only the plan and the tarballs it names pass. Each tarball must hold the package and
+      # the version the plan states, under a name this workflow may publish, and must have
+      # the digest the plan recorded. Any other file, any directory and any link fails the run.
+      - name: Accept only the plan and its tarballs
+        run: |
+          set -euo pipefail
+          cd "$PACK_DIR"
+          plan=publish-plan.json
+          [[ -f $plan && ! -L $plan ]] || { echo "::error::$plan is missing"; exit 1; }
+          [[ $(jq -r '.version' "$plan") == 1 ]] || { echo "::error::unknown publish plan version: $(jq -c '.version' "$plan")"; exit 1; }
+          jq -e '.plan | type == "array" and all(.[]; type == "array")' "$plan" > /dev/null \
+            || { echo "::error::the publish plan has no list of release groups"; exit 1; }
+          # One line for each package to publish: six fields, each a string that is not empty,
+          # so that no field is lost when the line is split at the tabs.
+          fields='[.name, .version, .access, .tag, .tarball.path, .tarball.integrity]'
+          jq -e "[.plan[][] | select(.kind == \"publish\") | $fields] | all(.[]; all(.[]; type == \"string\" and length > 0))" "$plan" > /dev/null \
+            || { echo "::error::a release of the plan lacks its name, version, access, dist-tag, tarball path or digest"; exit 1; }
+          jq -r ".plan[][] | select(.kind == \"publish\") | $fields | @tsv" "$plan" > "$RUNNER_TEMP/releases.tsv"
+
+          bad=0
+          fail() { echo "::error::$1"; bad=1; }
+          declare -A named=()
+          while IFS=$'\t' read -r -u 3 name version access tag path integrity; do
+            [[ $name =~ $PACKAGE_NAME_PATTERN ]] || { fail "the plan names a package this workflow does not publish: '$name'"; continue; }
+            [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { fail "$name: bad version '$version'"; continue; }
+            [[ $access == public || $access == restricted ]] || { fail "$name: bad access '$access'"; continue; }
+            [[ $tag =~ ^[a-z][a-z0-9._-]*$ ]] || { fail "$name: bad dist-tag '$tag'"; continue; }
+            [[ $path =~ ^packages/[A-Za-z0-9._-]+\.tgz$ ]] || { fail "$name: bad tarball path '$path'"; continue; }
+            [[ -z ${named[$path]:-} ]] || { fail "$name: the plan names $path twice"; continue; }
+            named[$path]=1
+            [[ -f $path && ! -L $path ]] || { fail "$name: $path is missing"; continue; }
+            actual="sha256-$(openssl dgst -sha256 -binary "$path" | base64)"
+            [[ $actual == "$integrity" ]] || { fail "$name: $path has digest $actual, the plan recorded '$integrity'"; continue; }
+            manifest=$(tar -xzOf "$path" package/package.json) || { fail "$name: $path holds no package/package.json"; continue; }
+            held=$(jq -r '"\(.name)@\(.version)"' <<< "$manifest")
+            [[ $held == "${name}@${version}" ]] || { fail "$path holds $held, the plan states ${name}@${version}"; continue; }
+          done 3< "$RUNNER_TEMP/releases.tsv"
+
+          while IFS= read -r -d '' entry; do
+            rel=${entry#./}
+            if [[ -L $entry ]]; then
+              fail "link in the artifact: $rel"
+            elif [[ -d $entry ]]; then
+              [[ $rel == packages ]] || fail "unexpected directory: $rel"
+            elif [[ -f $entry ]]; then
+              [[ $rel == "$plan" || -n ${named[$rel]:-} ]] || fail "unexpected file: $rel"
+            else
+              fail "unexpected entry: $rel"
+            fi
+          done < <(find . -mindepth 1 -print0)
+          [[ $bad -eq 0 ]] || exit 1
+          echo "The plan holds $(wc -l < "$RUNNER_TEMP/releases.tsv" | tr -d ' ') package(s) to publish."
+
+      # One `npm publish` for each tarball, in plan order, so a package goes out after the
+      # packages it depends on. The plan was made before this job started: a version that npm
+      # has by now (a re-run after a partial publish) is skipped. The first failure stops the
+      # job, and a re-run continues from there.
+      - name: Publish unpublished versions
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM }}
+        run: |
+          set -euo pipefail
+          echo "Publishing with the access and the dist-tag of the plan. Provenance is not requested."
+          published=0
+          skipped=0
+          # The list comes in on descriptor 3, so that npm cannot read it as its input.
+          while IFS=$'\t' read -r -u 3 name version access tag path integrity; do
+            if [[ $(npm view "${name}@${version}" version 2> /dev/null || true) == "$version" ]]; then
+              echo "${name}@${version} is already on npm."
+              skipped=$((skipped + 1))
+              continue
+            fi
+            echo "::group::npm publish ${name}@${version}"
+            status=0
+            npm publish "${PACK_DIR}/${path}" --access "$access" --tag "$tag" 2>&1 | tee "$RUNNER_TEMP/npm-publish.log" || status=$?
+            echo "::endgroup::"
+            if [[ $status -eq 0 ]]; then
+              published=$((published + 1))
+            elif grep -qF 'cannot publish over the previously published' "$RUNNER_TEMP/npm-publish.log"; then
+              # The registry did not show the version a moment ago, and has it now.
+              echo "${name}@${version} is already on npm."
+              skipped=$((skipped + 1))
+            else
+              echo "::error::npm publish failed for ${name}@${version} (exit ${status}). Published before this failure: ${published}."
+              exit 1
+            fi
+          done 3< "$RUNNER_TEMP/releases.tsv"
+          echo "Published ${published} package(s); ${skipped} already on npm."
 
   # Deploys the site after a successful publish. Permission is granted to this job only;
   # the caller (release.yml) must grant contents: write to this call. See site.yml.

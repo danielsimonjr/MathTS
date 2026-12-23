@@ -244,11 +244,12 @@ jobs:
         if: steps.changes.outputs.non_code != 'true'
         run: node --test tools/test/sync-readme-functions-stats.test.mjs
 
-      # The generators, and the Site workflow: its deploy steps run in bash against a local
-      # bare gh-pages repository and stub npm and curl programs.
+      # The generators, the Site workflow, and the Publish workflow. The deploy and publish
+      # steps run in bash against stub programs, so a bad artifact or a ref that is not on
+      # the default branch is shown to stop the job.
       - name: Site generators and Site workflow
         if: steps.changes.outputs.non_code != 'true'
-        run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs
+        run: node --test tools/test/site-generators.test.mjs tools/test/site-workflow.test.mjs tools/test/publish-workflow.test.mjs
 
       # Domain derivation of the generated functions export index: a name the curated
       # reference text lists in two sections needs an explicit DOMAIN_SUPPLEMENT home.

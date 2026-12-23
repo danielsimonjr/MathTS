@@ -70,9 +70,9 @@ Per-phase (or per coherent change): changeset (`functions` minor for additive, p
 commit + push → the Release workflow opens the version PR → merge it. Tagging, GitHub Releases, and
 npm publish run only when `RELEASES_ENABLED` is exactly `true` (unset is off); leave the version PR
 unmerged; do not set `RELEASES_ENABLED` as part of this work; do not tag or publish by hand. When releases are on, that merge tags the bumped
-packages, opens GitHub Releases, and calls the Publish workflow (`bun run build` then
-`changeset publish`) in the same run. Auth is the repository secret `NPM`, passed as `NODE_AUTH_TOKEN` (not a secret named
-`NPM_TOKEN`). Do not `npm publish` from a workstation. Versions already on `main` are published
+packages, opens GitHub Releases, and calls the Publish workflow (`bun run build`, then
+`changeset pack`, then `npm publish` of those tarballs) in the same run. Auth is the repository secret `NPM`, passed as `NODE_AUTH_TOKEN` (not a secret named
+`NPM_TOKEN`) only to the publish job. Do not `npm publish` from a workstation. Versions already on `main` are published
 by running Publish via `workflow_dispatch`. **Verify the published tarball**
 (`npm view … version` + clean install in a temp dir + probe). npm can lag ~30–60s after publish
 before `npm view` reflects it.
