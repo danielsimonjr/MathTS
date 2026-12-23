@@ -102,21 +102,146 @@ function rewriteToSqrt(expr: string): string {
   });
 
   // Rewrite `base^(1/2)`, `base^(0.5)`, `base^(-1/2)`, `base^(-0.5)`, `base^(n/2)` for odd n
-  out = out.replace(
-    /(\([^()]+\)|[A-Za-z_]\w*(?:\([^()]*\))?|\d+(?:\.\d+)?)\s*\^\s*\(\s*([+-]?\d+)\s*\/\s*2\s*\)/g,
-    (_m, base: string, numStr: string) => {
-      const n = Number(numStr);
-      if (n === 1) return `sqrt(${base})`;
-      if (n === -1) return `(1/sqrt(${base}))`;
-      if (n > 0) return `(sqrt(${base})^${n})`;
-      return `(1/(sqrt(${base})^${-n}))`;
+  out = rewriteHalfPowers(out, 'ratio');
+  out = rewriteHalfPowers(out, 'decimal');
+  return out;
+}
+
+function isRewriteSpace(ch: string): boolean {
+  return /\s/.test(ch);
+}
+
+function isIdentStart(text: string, i: number): boolean {
+  const c = text.charCodeAt(i);
+  return (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95;
+}
+
+function isIdentPart(text: string, i: number): boolean {
+  const c = text.charCodeAt(i);
+  return isIdentStart(text, i) || (c >= 48 && c <= 57);
+}
+
+function isDigitChar(text: string, i: number): boolean {
+  const c = text.charCodeAt(i);
+  return c >= 48 && c <= 57;
+}
+
+/** Base ending at `end`: a parenthesized group, a name, a call, or a decimal number. */
+function readRewriteBase(text: string, end: number): { start: number; base: string } | null {
+  if (end <= 0) return null;
+  if (text[end - 1] === ')') {
+    const open = text.lastIndexOf('(', end - 1);
+    if (open >= 0 && !text.slice(open + 1, end - 1).includes(')') && end - 1 > open + 1) {
+      // Prefer `name(...)` when an identifier sits immediately before the parenthesis.
+      let nameStart = open;
+      while (nameStart > 0 && isIdentPart(text, nameStart - 1)) nameStart--;
+      if (nameStart < open && isIdentStart(text, nameStart)) {
+        return { start: nameStart, base: text.slice(nameStart, end) };
+      }
+      return { start: open, base: text.slice(open, end) };
     }
-  );
-  out = out.replace(
-    /(\([^()]+\)|[A-Za-z_]\w*(?:\([^()]*\))?|\d+(?:\.\d+)?)\s*\^\s*\(?\s*([+-]?0?\.5)\s*\)?/g,
-    (_m, base: string, expStr: string) =>
-      expStr.startsWith('-') ? `(1/sqrt(${base}))` : `sqrt(${base})`
-  );
+  }
+  // Number `\d+(?:\.\d+)?` ending at `end`.
+  let i = end;
+  let sawDigit = false;
+  while (i > 0 && isDigitChar(text, i - 1)) {
+    i--;
+    sawDigit = true;
+  }
+  if (sawDigit && i > 0 && text[i - 1] === '.' && i - 1 > 0 && isDigitChar(text, i - 2)) {
+    i -= 2;
+    while (i > 0 && isDigitChar(text, i - 1)) i--;
+    return { start: i, base: text.slice(i, end) };
+  }
+  if (sawDigit) return { start: i, base: text.slice(i, end) };
+
+  // Identifier, optionally followed by `(...)`. Already handled the call form above when the
+  // base ends in `)`. A bare identifier ends here.
+  let j = end;
+  while (j > 0 && isIdentPart(text, j - 1)) j--;
+  if (j < end && isIdentStart(text, j)) return { start: j, base: text.slice(j, end) };
+  return null;
+}
+
+function skipRewriteSpace(text: string, i: number): number {
+  while (i < text.length && isRewriteSpace(text[i]!)) i++;
+  return i;
+}
+
+/** Read a parenthesized half-power exponent such as `(1/2)` starting at `i`. */
+function readRatioHalf(text: string, i: number): { next: number; num: string } | null {
+  let p = skipRewriteSpace(text, i);
+  if (text[p] !== '(') return null;
+  p = skipRewriteSpace(text, p + 1);
+  let sign = '';
+  if (text[p] === '+' || text[p] === '-') {
+    sign = text[p]!;
+    p++;
+  }
+  const digits = p;
+  while (p < text.length && isDigitChar(text, p)) p++;
+  if (p === digits) return null;
+  const num = sign + text.slice(digits, p);
+  p = skipRewriteSpace(text, p);
+  if (text[p] !== '/') return null;
+  p = skipRewriteSpace(text, p + 1);
+  if (text[p] !== '2') return null;
+  p = skipRewriteSpace(text, p + 1);
+  if (text[p] !== ')') return null;
+  return { next: p + 1, num };
+}
+
+/** Read a decimal half exponent such as `0.5` or `(0.5)` starting at `i`. */
+function readDecimalHalf(text: string, i: number): { next: number; exp: string } | null {
+  let p = skipRewriteSpace(text, i);
+  if (text[p] === '(') p = skipRewriteSpace(text, p + 1);
+  const expStart = p;
+  if (text[p] === '+' || text[p] === '-') p++;
+  if (text[p] === '0') p++;
+  if (text[p] !== '.' || text[p + 1] !== '5') return null;
+  p += 2;
+  const exp = text.slice(expStart, p);
+  p = skipRewriteSpace(text, p);
+  if (text[p] === ')') p++;
+  return { next: p, exp };
+}
+
+function rewriteHalfPowers(text: string, kind: 'ratio' | 'decimal'): string {
+  let out = '';
+  let i = 0;
+  while (i < text.length) {
+    const caret = text.indexOf('^', i);
+    if (caret < 0) {
+      out += text.slice(i);
+      break;
+    }
+    let baseEnd = caret;
+    while (baseEnd > i && isRewriteSpace(text[baseEnd - 1]!)) baseEnd--;
+    const base = readRewriteBase(text, baseEnd);
+    const exp =
+      base === null
+        ? null
+        : kind === 'ratio'
+          ? readRatioHalf(text, caret + 1)
+          : readDecimalHalf(text, caret + 1);
+    if (base === null || exp === null || base.start < i) {
+      out += text.slice(i, caret + 1);
+      i = caret + 1;
+      continue;
+    }
+    out += text.slice(i, base.start);
+    if (kind === 'ratio') {
+      const n = Number((exp as { num: string }).num);
+      if (n === 1) out += `sqrt(${base.base})`;
+      else if (n === -1) out += `(1/sqrt(${base.base}))`;
+      else if (n > 0) out += `(sqrt(${base.base})^${n})`;
+      else out += `(1/(sqrt(${base.base})^${-n}))`;
+    } else {
+      const expStr = (exp as { exp: string }).exp;
+      out += expStr.startsWith('-') ? `(1/sqrt(${base.base}))` : `sqrt(${base.base})`;
+    }
+    i = exp.next;
+  }
   return out;
 }
 

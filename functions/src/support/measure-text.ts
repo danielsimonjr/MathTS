@@ -154,13 +154,168 @@ export function formatFeetInches(length: UnitInstance, options: FeetInchesOption
  * @returns The length in inches, as a quantity
  * @throws RangeError when the text is no such length
  */
+function isFeetSpace(ch: string): boolean {
+  return /\s/.test(ch);
+}
+
+function isFeetDigit(text: string, i: number): boolean {
+  const c = text.charCodeAt(i);
+  return c >= 48 && c <= 57;
+}
+
+function skipFeetSpace(text: string, i: number): number {
+  while (i < text.length && isFeetSpace(text[i]!)) i++;
+  return i;
+}
+
+/** `\d+(?:\.\d+)?` at `i`, or null. */
+function readFeetNumber(text: string, i: number): { text: string; next: number } | null {
+  if (!isFeetDigit(text, i)) return null;
+  let j = i + 1;
+  while (j < text.length && isFeetDigit(text, j)) j++;
+  if (text.charCodeAt(j) === 46 && isFeetDigit(text, j + 1)) {
+    j += 2;
+    while (j < text.length && isFeetDigit(text, j)) j++;
+  }
+  return { text: text.slice(i, j), next: j };
+}
+
+function readFeetInt(text: string, i: number): { text: string; next: number } | null {
+  if (!isFeetDigit(text, i)) return null;
+  let j = i + 1;
+  while (j < text.length && isFeetDigit(text, j)) j++;
+  return { text: text.slice(i, j), next: j };
+}
+
+function feetMarkAt(text: string, i: number): boolean {
+  return text[i] === "'" || text[i] === '\u2032';
+}
+
+function inchMarkEnd(text: string, i: number): number {
+  if (text[i] === '"' || text[i] === '\u2033') return i + 1;
+  if (text[i] === "'" && text[i + 1] === "'") return i + 2;
+  return -1;
+}
+
+interface FeetParts {
+  readonly sign: string;
+  readonly feet: string | undefined;
+  readonly inches: string | undefined;
+  readonly top: string | undefined;
+  readonly bottom: string | undefined;
+}
+
+/** Optional inch group: inches, a fraction, and a closing inch mark, through the end of the text. */
+function matchInchGroup(
+  text: string,
+  i: number
+): { inches: string | undefined; top: string | undefined; bottom: string | undefined } | null {
+  const start = i;
+  let inches: string | undefined;
+  const inchNum = readFeetNumber(text, i);
+  if (inchNum !== null) {
+    const look = skipFeetSpace(text, inchNum.next);
+    // The previous pattern refused inches when a slash follows, so `1/2"` stays a fraction.
+    if (text[look] !== '/') {
+      inches = inchNum.text;
+      i = inchNum.next;
+    }
+  }
+
+  const finish = (
+    from: number,
+    inchesText: string | undefined
+  ): { inches: string | undefined; top: string | undefined; bottom: string | undefined } | null => {
+    let p = from;
+    let top: string | undefined;
+    let bottom: string | undefined;
+    const beforeFrac = p;
+    let q = skipFeetSpace(text, p);
+    if (text[q] === '-') q++;
+    q = skipFeetSpace(text, q);
+    const num = readFeetInt(text, q);
+    if (num !== null && text[num.next] === '/') {
+      const den = readFeetInt(text, num.next + 1);
+      if (den !== null) {
+        top = num.text;
+        bottom = den.text;
+        p = den.next;
+      } else {
+        p = beforeFrac;
+      }
+    } else {
+      p = beforeFrac;
+    }
+    p = skipFeetSpace(text, p);
+    const afterMark = inchMarkEnd(text, p);
+    if (afterMark < 0) return null;
+    p = skipFeetSpace(text, afterMark);
+    if (p !== text.length) return null;
+    return { inches: inchesText, top, bottom };
+  };
+
+  if (inches !== undefined) {
+    const withInches = finish(i, inches);
+    if (withInches !== null) return withInches;
+  }
+  return finish(start, undefined);
+}
+
+/**
+ * Read a feet-inches length in linear time. The optional groups follow the previous pattern:
+ * feet are tried first, then dropped when the rest of the text does not match.
+ */
+function matchFeetInches(text: string): FeetParts | null {
+  let i = skipFeetSpace(text, 0);
+  let sign = '';
+  if (text[i] === '+' || text[i] === '-') {
+    sign = text[i]!;
+    i++;
+  }
+  i = skipFeetSpace(text, i);
+  const afterSign = i;
+
+  let feet: string | undefined;
+  let afterFeet = i;
+  const feetNum = readFeetNumber(text, i);
+  if (feetNum !== null) {
+    const mark = skipFeetSpace(text, feetNum.next);
+    if (feetMarkAt(text, mark)) {
+      feet = feetNum.text;
+      afterFeet = mark + 1;
+    }
+  }
+
+  const finish = (feetText: string | undefined, from: number): FeetParts | null => {
+    let p = skipFeetSpace(text, from);
+    if (text[p] === '-') p++;
+    p = skipFeetSpace(text, p);
+    const inch = matchInchGroup(text, p);
+    if (inch !== null) {
+      return { sign, feet: feetText, inches: inch.inches, top: inch.top, bottom: inch.bottom };
+    }
+    p = skipFeetSpace(text, p);
+    if (p === text.length) {
+      return { sign, feet: feetText, inches: undefined, top: undefined, bottom: undefined };
+    }
+    return null;
+  };
+
+  if (feet !== undefined) {
+    const withFeet = finish(feet, afterFeet);
+    if (withFeet !== null) return withFeet;
+  }
+  return finish(undefined, afterSign);
+}
+
 export function parseFeetInches(text: string): UnitInstance {
   if (typeof text !== 'string') throw new TypeError('parseFeetInches: expected a text');
-  const match =
-    /^\s*([+-]?)\s*(?:(\d+(?:\.\d+)?)\s*['\u2032])?\s*-?\s*(?:(?:(\d+(?:\.\d+)?)(?!\s*\/|\d))?(?:\s*-?\s*(\d+)\/(\d+))?\s*(?:"|''|\u2033))?\s*$/.exec(
-      text
-    );
-  const [, sign, feet, inches, top, bottom] = match ?? [];
+  const match = matchFeetInches(text);
+  const sign = match?.sign;
+  const feet = match?.feet;
+  const inches = match?.inches;
+  const top = match?.top;
+  const bottom = match?.bottom;
   if (match === null || (feet === undefined && inches === undefined && top === undefined)) {
     throw new RangeError(`parseFeetInches: "${text}" is not a length such as 6' 4-1/2"`);
   }
