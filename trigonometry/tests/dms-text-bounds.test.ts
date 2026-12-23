@@ -24,6 +24,7 @@ describe('fromDMS text bounds', () => {
       '1'.repeat(100_000) + '°"',
       '1'.repeat(100_000) + '\'"',
       '1'.repeat(100_000) + '"',
+      '1'.repeat(50_000) + '.' + '1'.repeat(50_000) + 'x',
     ];
     for (const text of cases) {
       const t0 = performance.now();

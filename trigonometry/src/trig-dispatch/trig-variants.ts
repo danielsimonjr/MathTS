@@ -315,6 +315,11 @@ function indexDms(body: string): DmsIndex {
   for (let i = n - 1; i >= 0; i--) {
     if (!isAsciiDigit(body, i)) continue;
     integerEnd[i] = i + 1 < n && isAsciiDigit(body, i + 1) ? integerEnd[i + 1]! : i + 1;
+    // A later digit of the same number already knows where that number ends.
+    if (i + 1 < n && isAsciiDigit(body, i + 1)) {
+      numberEnd[i] = numberEnd[i + 1]!;
+      continue;
+    }
     const intEnd = integerEnd[i]!;
     if (body.charCodeAt(intEnd) === 46 && isAsciiDigit(body, intEnd + 1)) {
       let j = intEnd + 2;
