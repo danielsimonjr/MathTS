@@ -175,6 +175,24 @@ cells:
         true
       );
     });
+
+    it('importWorkbook reports a long dependency ring without overflowing the stack', () => {
+      const n = 8000;
+      const cells = [];
+      for (let i = 0; i < n; i++) {
+        cells.push({
+          id: `c${i}`,
+          type: 'code',
+          content: '1',
+          dependsOn: [`c${(i + 1) % n}`],
+        });
+      }
+      const started = Date.now();
+      const result = importWorkbook(JSON.stringify({ cells }));
+      expect(Date.now() - started).toBeLessThan(5000);
+      expect(result.success).toBe(false);
+      expect(result.errors!.some((e) => e.startsWith('Dependency cycle:'))).toBe(true);
+    });
   });
 });
 
