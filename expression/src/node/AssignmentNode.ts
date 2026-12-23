@@ -1,6 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { isIndexNode, isNode, isSymbolNode } from '../guards/is.js';
 import { customsFor } from '../sandbox/customs.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { factory } from '../factory/factory.js';
 import { accessFactory } from './subset/access.js';
 import { assignFactory } from './subset/assign.js';
@@ -395,6 +396,7 @@ export const createAssignmentNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(AssignmentNode);
     return AssignmentNode;
   },
   { isClass: true, isNode: true },

@@ -1,5 +1,6 @@
 import { nodeDefaults } from './default-node.js';
 import { customsFor } from '../sandbox/customs.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { factory } from '../factory/factory.js';
 import { isNode } from '../guards/is.js';
 import { escapeMathML } from './serialization/mathml.js';
@@ -267,6 +268,7 @@ export const createObjectNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(ObjectNode);
     return ObjectNode;
   },
   { isClass: true, isNode: true },
