@@ -11,6 +11,29 @@
 
 import type { DenseMatrix } from '../DenseMatrix.js';
 import type { MatrixEntry } from '../Matrix.js';
+import { DENSE_MATRIX_MAX_ELEMENTS } from '../dense/limits.js';
+
+/**
+ * Largest row or column count a sparse matrix accepts.
+ *
+ * CSR and CSC store a pointer array of length `rows + 1` or `cols + 1`, so one huge
+ * dimension allocates even when the matrix holds no stored entries. The cap matches
+ * {@link DENSE_MATRIX_MAX_ELEMENTS}. A product such as `1e6 × 1e6` stays valid.
+ */
+export const SPARSE_MATRIX_MAX_DIMENSION = DENSE_MATRIX_MAX_ELEMENTS;
+
+/**
+ * Throw a RangeError when `rows` or `cols` exceeds {@link SPARSE_MATRIX_MAX_DIMENSION}.
+ *
+ * Call this before allocating pointer arrays. Integer and sign checks stay with the caller.
+ */
+export function assertSparseExtent(name: string, rows: number, cols: number): void {
+  if (rows > SPARSE_MATRIX_MAX_DIMENSION || cols > SPARSE_MATRIX_MAX_DIMENSION) {
+    throw new RangeError(
+      `${name}: dimensions must be at most ${SPARSE_MATRIX_MAX_DIMENSION}, got (${rows}, ${cols})`
+    );
+  }
+}
 
 /** Canonical sparse storage format identifiers (SciPy naming). */
 export type SparseFormat = 'csr' | 'csc' | 'coo' | 'dok' | 'lil' | 'dia' | 'bsr';
@@ -170,7 +193,7 @@ export function getSparseFormatConverters(): SparseFormatConverterRegistry {
  * @param rows - Row count.
  * @param cols - Column count.
  * @throws TypeError when `rows` or `cols` is not an integer.
- * @throws RangeError when `rows` or `cols` is negative.
+ * @throws RangeError when `rows` or `cols` is negative or above {@link SPARSE_MATRIX_MAX_DIMENSION}.
  */
 export function assertSparseShape(name: string, rows: number, cols: number): void {
   if (
@@ -186,6 +209,7 @@ export function assertSparseShape(name: string, rows: number, cols: number): voi
   if (rows < 0 || cols < 0) {
     throw new RangeError(`${name}: dimensions must be non-negative, got (${rows}, ${cols})`);
   }
+  assertSparseExtent(name, rows, cols);
 }
 
 /**

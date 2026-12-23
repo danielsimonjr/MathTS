@@ -31,8 +31,10 @@ describe('dogfood #990 allocation cap', () => {
     expect(() => identity(1e6)).toThrow(RangeError);
   });
 
-  it('a sparse result is not limited', () => {
+  it('a sparse result keeps a large product and rejects one huge dimension', () => {
     expect((zeros(1e6, 1e6, 'sparse') as { size(): number[] }).size()).toEqual([1000000, 1000000]);
+    expect(() => zeros(1, 100000001, 'sparse')).toThrow(RangeError);
+    expect(() => identity(100000001, 'sparse')).toThrow(RangeError);
   });
 
   it('small results are unchanged', () => {
