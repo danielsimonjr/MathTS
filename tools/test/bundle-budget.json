@@ -46,7 +46,7 @@
     "arithmetic/dist/internal.js": 303104,
     "arithmetic/package.json": 2304,
     "trigonometry/dist/index.js": 512,
-    "trigonometry/dist/internal.js": 47104,
+    "trigonometry/dist/internal.js": 51200,
     "trigonometry/package.json": 2048,
     "geometry/dist/index.js": 917504,
     "geometry/dist/internal.js": 27648,
