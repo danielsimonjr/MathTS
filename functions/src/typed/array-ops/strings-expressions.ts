@@ -124,7 +124,8 @@ export function num2str(x: Num2StrInput, precision?: number): string {
   throw new TypeError(`num2str: expected a numeric scalar, got ${describeValueType(x)}`);
 }
 
-const STRICT_NUMERIC_LITERAL = /^[+-]?(?:(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|infinity|inf|nan)$/i;
+const STRICT_NUMERIC_LITERAL =
+  /^[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|infinity|inf|nan)$/i;
 
 /**
  * Convert a numeric string to a JavaScript `number`, matching PTC Mathcad `str2num`.
@@ -310,7 +311,7 @@ function extractStringVariables(expr: string): string[] {
   // Blank string literals and numeric literals (including scientific notation like 1e-3).
   const stripped = expr
     .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ' ')
-    .replace(/(?<![A-Za-z_\d.])(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g, ' ');
+    .replace(/(?<![A-Za-z_\d.])(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/g, ' ');
   const vars = new Set<string>();
   const identRe = /[A-Za-z_]\w*/g;
   let match: RegExpExecArray | null;
