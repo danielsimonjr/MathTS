@@ -86,17 +86,29 @@ describe('decimal text stays bounded on long inputs', () => {
     expect(stripAutoFractionZeros('1.20E50')).toBe('1.20E50');
   });
 
-  it('matches the previous zero strip on random decimal text', () => {
-    const alphabet = '0123456789.eE+-';
+  it('matches the previous zero strip on formatted decimal text', () => {
     const next = mulberry32(0xdec1a1);
     for (let n = 0; n < 400; n++) {
+      const text = formattedDecimal(next);
+      expect(stripAutoFractionZeros(text), text).toBe(legacyStripAutoFractionZeros(text));
+    }
+  });
+
+  it('matches the previous zero strip on random text with at most one point', () => {
+    const alphabet = '0123456789.eE+-';
+    const next = mulberry32(0x51a7e);
+    let kept = 0;
+    for (let n = 0; n < 800 && kept < 400; n++) {
       const length = 1 + Math.floor(next() * 24);
       let text = '';
       for (let i = 0; i < length; i++) {
         text += alphabet[Math.floor(next() * alphabet.length)]!;
       }
+      if (countDots(text) > 1) continue;
+      kept++;
       expect(stripAutoFractionZeros(text), text).toBe(legacyStripAutoFractionZeros(text));
     }
+    expect(kept).toBe(400);
   });
 });
 
@@ -107,6 +119,45 @@ function legacyStripAutoFractionZeros(str: string): string {
     (_match: string, _all: string, digits: string, _zeros: string, e: string) =>
       digits !== '.' ? digits + e : e
   );
+}
+
+/** Count `'.'` characters. The formatter output this scan receives has at most one. */
+function countDots(text: string): number {
+  let count = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text.charCodeAt(i) === 46) count++;
+  }
+  return count;
+}
+
+/**
+ * One string in the domain `stripAutoFractionZeros` receives: an optional sign,
+ * digits, an optional fraction, and an optional exponent. Trailing zeros are common.
+ */
+function formattedDecimal(next: () => number): string {
+  const digit = () => String(Math.floor(next() * 10));
+  const digits = (count: number) => {
+    let text = '';
+    for (let i = 0; i < count; i++) text += digit();
+    return text;
+  };
+  let text = next() < 0.5 ? '-' : '';
+  text += digits(1 + Math.floor(next() * 6));
+  if (next() < 0.75) {
+    const fractionLength = 1 + Math.floor(next() * 6);
+    let fraction = digits(fractionLength);
+    if (next() < 0.6) {
+      const zeros = 1 + Math.floor(next() * 4);
+      fraction += '0'.repeat(zeros);
+    }
+    text += '.' + fraction;
+  }
+  if (next() < 0.5) {
+    text += next() < 0.5 ? 'e' : 'E';
+    if (next() < 0.5) text += next() < 0.5 ? '+' : '-';
+    text += digits(1 + Math.floor(next() * 3));
+  }
+  return text;
 }
 
 /** Fixed-seed generator so the differential cases stay the same on every run. */

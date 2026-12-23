@@ -22,6 +22,10 @@ export function trimRadixFractionZeros(text: string): string {
 /**
  * mathjs `notation: 'auto'`: drop trailing zeros after the decimal point, and
  * drop the point when the fraction becomes empty. An exponent suffix is kept.
+ *
+ * `str` is the text from `toPrecision`, `toFixed`, or BigNumber formatting, so it
+ * contains at most one `'.'`. A second point is outside that domain: the previous
+ * pattern could match at a later point, and this scan looks only at the first.
  */
 export function stripAutoFractionZeros(str: string): string {
   // The previous pattern ended at `$` or a lowercase `e` after the point, so an
