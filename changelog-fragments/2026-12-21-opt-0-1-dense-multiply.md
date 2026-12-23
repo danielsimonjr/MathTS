@@ -1,3 +1,0 @@
-### Changed
-
-- **Public `DenseMatrix.multiply` and `matrix.multiply` WASM SIMD routing (#1803 Wave 0.1):** Route dense matrix products with `rows(A) * cols(A) * cols(B) >= 13,824` flops through `wasmBackend.multiply` (`matrix_multiply_simd_ptr`) when the AssemblyScript WASM backend is ready and deterministic mode (`isDeterministic()`) is off, via an internal registration seam (`matrix/src/types/dense/multiply-hook.ts`) that avoids a `DenseMatrix` ↔ `BackendManager` import cycle; below `13,824` flops, when WASM is unloaded/disabled, or in deterministic mode, execution stays on raw `Float64Array` `gemmF64` with zero extra `DenseMatrix` wrapper allocations. Also read contiguous `DenseMatrix` backing buffers directly in `WASMBackend.multiply` via `denseContiguousData`.

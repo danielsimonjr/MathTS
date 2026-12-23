@@ -1,5 +1,49 @@
 # @danielsimonjr/mathts-linalg
 
+## 0.4.0
+
+### Minor Changes
+
+- 8086028: Implement linear algebra options, batched/page operations, and missing decompositions parity part 1 (#1703): Cholesky/LU/QR/Schur/SVD/structured decompositions (`chol`, `cholFlag`, `choFactor`/`cho_factor`, `choSolve`/`cho_solve`, `choleskyBanded`/`cholesky_banded`, `choSolveBanded`/`cho_solve_banded`, `luFactor`/`lu_factor`, `planerot`, `qrUpdate`/`qrInsert`/`qrDelete` + aliases, `ordschur`, `ordqz`, `ordeig`, `rsf2csf`, `cdf2rdf`, `eigh`, `eigvalsh`, `svdvals`, `eigsK`, `gsvd`, `condeig`, `svdappend`, `svdsketch`, `balance`, `bunchKaufman`, `coreNilpotentDecomposition`, `clarksonWoodruffTransform`), extended options on `cholesky`, `qr`, `svd`, `cond`, `lstsq`, `eig`, `eigvals`, `schur`, `ldl`, `linsolve`, `funm`, `norm`, and `outer`, matrix utilities (`adjugate`, `minors`, `permanent`, `bandwidth`, `rcond`, `normest`, `vecnorm`, `expmv`, `lscov`, `decomposition`, `mpower`, `innerProduct`, `traceOffset`, `Band`, `CenterArray`, `ComponentExpand`), and MATLAB/NumPy/Wolfram page and batched linear algebra operations (`page*`, `*Batched`, `Array*`).
+- 903097d: Add MATLAB/SciPy special matrix constructors (`magic`, `rosser`, `wilkinson`, `gallery` with 47 named families plus `gallery(3)`/`gallery(5)`, `invpascal`, `fiedler_companion` / `fiedlerCompanion`, `convolution_matrix` / `convolutionMatrix`, and complex/Hermitian 1-argument `toeplitz`), Mathematica image-kernel builders (`BoxMatrix`, `CrossMatrix`, `DiamondMatrix`, `DiskMatrix`, `GaussianMatrix`, `GaborMatrix`, `ShenCastanMatrix`), Mathematica special matrix builders (`CauchyMatrix`, `JordanMatrix`, `PermutationMatrix`, `ReflectionMatrix`, `ScalingMatrix`, `ShearingMatrix`, `SymmetricMatrix`, `HermitianMatrix`, `LowerTriangularMatrix`, `UpperTriangularMatrix`, `OrthogonalMatrix`, `BlockLowerTriangularMatrix`, `BlockUpperTriangularMatrix`), and MATLAB/Mathematica matrix structure predicates (`issymmetric`, `ishermitian`, `isdiag`, `istril`, `istriu`, `isbanded`, `SquareMatrixQ`, `VectorQ`, `SymmetricMatrixQ`, `AntisymmetricMatrixQ`, `HermitianMatrixQ`, `AntihermitianMatrixQ`, `DiagonalMatrixQ`, `LowerTriangularMatrixQ`, `UpperTriangularMatrixQ`, `OrthogonalMatrixQ`, `NormalMatrixQ`, `PositiveDefiniteMatrixQ`, `PositiveSemidefiniteMatrixQ`, `NegativeDefiniteMatrixQ`, `NegativeSemidefiniteMatrixQ`, `IndefiniteMatrixQ`, `DiagonalizableMatrixQ`) (#1705).
+- 23e73b6: Add SciPy/MATLAB sparse storage formats (`CsrMatrix`, `CscMatrix`, `CooMatrix`, `DokMatrix`, `LilMatrix`, `DiaMatrix`, `BsrMatrix`, `tocsr`..`tobsr`, `issparse`, `isspmatrix`), sparse constructors (`diags`, `spdiags`, `spones`, `spalloc`, `sprand`, `sprandn`, `sprandsym`, `nonzeros`, `spfun`, `sparseEye`, `sparseBlockDiag`, `sparseKron`, `sparseKronsum`, `sparseHstack`, `sparseVstack`, `sparseBmat`, `sparseFind`, `nnz`, `density`), structural ordering/analysis (`symrcm`, `symamd`, `colamd`, `colperm`, `dissect`, `etree`, `symbfact`, `sprank`, `dmperm`, `spbandwidth`, `isSptriangular`, `equilibrate`, `spaugment`, `unmesh`, `sparseConnectedComponents`), direct sparse solvers (`SuperLU`, `splu`, `spilu`, `spsolve`, `spsolveTriangular`, `factorized`, `spnorm`, `sparseInv`, `sparseMatrixPower`, `sparseExpm`), matrix-free operators (`LinearOperator`, `aslinearoperator`, `LaplacianNd`), iterative Krylov / least-squares solvers (`bicg`, `bicgstabl`, `cgs`, `qmr`, `tfqmr`, `symmlq`, `lgmres`, `gcrotmk`, `pcg`, `lsqr`, `lsmr`), and sparse actions/eigensolvers (`onenormest`, `expmMultiply`, `funmMultiplyKrylov`, `lobpcg`, `eigsSparse`) (#1706).
+- 9956377: Add the second part of the linear algebra parity work (#1704):
+  
+  - Exact and canonical forms: `HermiteReduce`, `HermiteDecomposition`, `SmithReduce`, `SmithDecomposition`, `PolynomialHermiteReduce`, `PolynomialHermiteDecomposition`, `PolynomialSmithReduce`, `PolynomialSmithDecomposition`, `PopovDecomposition`, `JordanReduce`, `FrobeniusReduce`, `FrobeniusDecomposition`, `RankDecomposition`, `RangeSpace`, `DrazinInverse`, `LDLDecomposition`, `PfaffianDet`, `EigenvalueDecomposition` and `OrderedSchurDecomposition`.
+  - Banded, circulant and Toeplitz problems and orthogonal factors: `eigBanded`, `eigvalsBanded`, `eighTridiagonal`, `eigvalshTridiagonal`, `solvehBanded`, `solveCirculant`, `matmulToeplitz`, `pinvh`, `cossin`, `diagsvd`, `qrMultiply`, `orthogonalProcrustes` and `matrixBalance`.
+  - Matrix functions: `coshm`, `sinhm`, `tanhm`, `tanm`, `expmFrechet` and `expmCond`.
+  - Stacks of arrays: `matvec` (the flat form stays), `vecmat`, `vecdot`, `multiDot`, `tensorinv`, `tensorsolve`, `matrixTranspose`, `pagepinv`, `pagelsqminnorm`, and the offset and axes of `diagonal`.
+  - Symbolic and structured arrays, cones, padding and lookups: `Vectors`, `Matrices`, `VectorSymbol`, `MatrixSymbol`, the four `Symbolic*Array` constructors, `Indexed`, `SymmetrizedArray`, `Symmetrize`, `TensorWedge`, `VectorGreater`, `VectorGreaterEqual`, `VectorLess`, `VectorLessEqual`, `PadLeft`, `PadRight`, `UnitVector`, `TargetStructure`, `Span`, `NonThreadable`, `vec` and `vhlookup`.
+  - `NMaxValue` and `NArgMax`, the option `normalized` of `OrthogonalMatrixQ` and `UnitaryMatrixQ`, and the name `LinAlgError` for `NumericError`.
+
+### Patch Changes
+
+- Updated dependencies [3ba73ff]
+- Updated dependencies [7e29a12]
+- Updated dependencies [7e29a12]
+- Updated dependencies [b6c1673]
+- Updated dependencies [8086028]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [0e06193]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [23e73b6]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [cd764a6]
+- Updated dependencies [7655496]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [b6c1673]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-matrix@0.16.0
+  - @danielsimonjr/mathts-core@0.33.0
+
 ## 0.3.4
 
 ### Patch Changes

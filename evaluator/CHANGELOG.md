@@ -1,5 +1,33 @@
 # @danielsimonjr/mathts-evaluator
 
+## 0.3.2
+
+### Patch Changes
+
+- Updated dependencies [134ff20]
+- Updated dependencies [7e29a12]
+- Updated dependencies [7e29a12]
+- Updated dependencies [b6c1673]
+- Updated dependencies [e4f4f4e]
+- Updated dependencies [134ff20]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [8334a0a]
+- Updated dependencies [cd764a6]
+- Updated dependencies [a18eac6]
+- Updated dependencies [134ff20]
+- Updated dependencies [9956377]
+- Updated dependencies [134ff20]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-expression@0.16.0
+  - @danielsimonjr/mathts-core@0.33.0
+
 ## 0.3.1
 
 ### Patch Changes

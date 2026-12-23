@@ -1,1 +1,0 @@
-- **Parallel optimization (Wave 4.2, #1803):** Added worker-pool accelerated `parallelKendallTau` and `parallelTheilSen` async siblings (backed by balanced upper-triangular pair-band `ComputePool.kendallTauPairs` and `ComputePool.theilSenSlopes`, thresholds `kendallTau: 2000` and `theilSen: 1000`, keeping synchronous `kendallTau` and `theilSen` untouched).

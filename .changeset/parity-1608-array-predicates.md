@@ -1,5 +1,0 @@
----
-'@danielsimonjr/mathts-functions': minor
----
-
-Add NumPy, MATLAB, Mathcad, and Wolfram elementwise selection, predicate, comparison, rounding-option, left-division, and string/variable helpers (`all`, `any`, `nonzero`, `where`, `select`, `choose`, `find`, `findSubscripts`, `clip`, `maximum`, `minimum`, `fmax`, `fmin`, `roundOptions`, `roundSignificant`, `nanToNum`, `dotLeftDivide`, `leftDivide`, `isclose`, `allclose`, `isapprox`, `arrayEqual`, `arrayEquiv`, `isequaln`, `greater`, `greaterEqual`, `less`, `lessEqual`, `shortCircuitOr`, `length`, `ndims`, `isempty`, `isscalar`, `isvector`, `isrow`, `iscolumn`, `ismatrix` / `isMatlabMatrix`, `isinf`, `isposinf`, `isneginf`, `iscomplex`, `iscomplexobj`, `isreal`, `isrealobj`, `allunique`, `numunique`, `swapbytes`, `strConcat`, `num2str`, `str2num`, `strlen`, `substr`, `search` / `strSearch`, `str2vec`, `vec2str`, `getVariables`, `hasVariables`) while leaving existing mathjs-compatible `round`, `clamp`, `deepEqual`, `isMatrix`, `isComplex`, `concat`, `variables`, and `scalarSymbols` untouched (#1608).

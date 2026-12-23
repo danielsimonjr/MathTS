@@ -1,3 +1,0 @@
-### Performance
-
-- **Route `Tensor` elementwise unary operations through measured WASM policy bands (#1803 Wave 1.1b):** Add `tensor/src/elementwise-wasm.ts` and wire contiguous `'float64'` `Tensor` unary operations (`abs`, `log10`, `log1p`, `sin`, `cos`, `atanh`, `log`, `sec`, plus `Tensor.map(Math.*)` for matching built-in unary references) through `@danielsimonjr/mathts-core/internal`'s `wasmPolicyAllows` + `elementwiseUnaryDispatch` inside the existing `WASM_DISPATCH_POLICY` bands only. No new policy keys or package dependencies are added; nothing auto-loads `mathts-as.wasm` until a host explicitly calls `loadWasm()`; non-`'float64'` dtypes, strided/offset views, out-of-band sizes, and deterministic-mode non-bit-identical kernels stay on JS with exact fallback.

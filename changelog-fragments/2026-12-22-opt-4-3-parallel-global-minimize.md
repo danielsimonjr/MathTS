@@ -1,1 +1,0 @@
-- Add `parallelGlobalMinimize` (opt-in `{ workerCount }`, optional `seed`) backed by `ComputePool.multiStartMinimizeFanOut` and `multiStartNelderMeadChunk`, reusing `validateClosureSource` and falling back to serial Nelder-Mead when `workerCount <= 1`, deterministic mode is enabled, or the pool is not ready (`#1803` Wave 4.3).

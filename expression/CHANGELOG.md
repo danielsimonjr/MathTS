@@ -1,5 +1,37 @@
 # @danielsimonjr/mathts-expression
 
+## 0.16.0
+
+### Minor Changes
+
+- 134ff20: Implement parity issue #1651: evolution controls of symbolic regression. Add mutation objects (`AbstractMutation`, `OperatorMutation`, `ConstantMutation`, `SimplifyMutation`, `OptimizeMutation`, `BacksolveMutation`, `builtInMutation`), plugins (`AbstractPlugin`, `AdaptiveParsimonyPlugin`, `SimulatedAnnealingPlugin`, `AdaptiveMutationWeightsPlugin`, `MutationBurstPlugin`), `evolution: 'regularized'`, mutation weights, and front and seed migration.
+- e4f4f4e: Add constant `parsimony`, custom `complexityOf` hook, `iterations` (`'max-iterations'` stop reason), `cyclesPerGeneration`, `warmupMaxSize` (with optional `effectiveMaxSize` parameter on `scalarGrammarAccepts`), and `(loss, complexity) => boolean` `earlyStop.when` predicate to `searchScalars` / `runScalarSearch` (#1650).
+- 134ff20: Implement parity issue #1646: 19 operators for scalar trees and symbolic regression (`ceil`, `floor`, `round`, `sign`, `relu`, `atanh_clip`, `max`, `min`, `mod`, `cond`, `greater`, `greater_equal`, `less`, `less_equal`, `logical_and`, `logical_or`, `clamp`, `fma`, `muladd`), with the new `nary` field of a `ScalarGrammar` and the lookups `getScalarNaryOperator` and `hasScalarNaryOperator`.
+- 829878a: Unify the scalar operator registry (`SCALAR_OPERATORS`, `getScalarOperator`, `getScalarUnaryOperator`, `getScalarBinaryOperator`, `hasScalarUnaryOperator`, `hasScalarBinaryOperator`), add `cube`/`erf`/`erfc`/`gamma` rules to `DUAL_UNARY_RULES`, and add 20 smooth/safe unary operators (`inv`, `square`, `cube`, `cbrt`, `neg`, `asin`, `acos`, `asinh`, `acosh`, `atanh`, `erf`, `erfc`, `gamma`, `log1p`, `sqrt_abs`, `log_abs`, `log2_abs`, `log10_abs`, `log1p_abs`, `acosh_abs`) plus binary `pow_abs` for symbolic regression (#1645).
+- 134ff20: Implement parity issue #1654: expression specifications and value types for symbolic regression. Add `AbstractExpressionSpec`, `StandardExpressionSpec`, `ComposableExpression`, `TemplateExpression`, `TemplateExpressionSpec`, `templateSpec`, `GraphExpressionSpec`, `scalarDerivative`, `ScalarTypeSpec`, `complexScalarType`, `compileScalarTyped` and `searchTypedScalars`, the option `precision` (16, 32 or 64), and unit strings (`xUnits`, `yUnits`).
+- 134ff20: Implement parity issue #1647: user-defined operators for symbolic regression. `defineScalarOperator` registers functions of any number of arguments, `defineScalarOperatorFromFormula('inv(x) = 1/x')` reads a formula, and `scalarOperatorSet` takes operators keyed by arity, as the `operators` option of `SymbolicRegressor` does.
+- 9956377: Mathcad worksheets: `parse(text, { worksheet: true })`, `createWorksheet` and `worksheet()`, numeric and symbolic operators, feet-inch, DMS and clock formats, CSV/PRN text and tables with units. A unit name now wins over the scipy constant of the same name in `evaluate`, `5 min` and `1 degree` are units although functions have these names, `2 dBm` is a level of 2 dBm, and compat reads these names as mathjs does (#1711).
+
+### Patch Changes
+
+- 8334a0a: Inline `escapeLatex` in `@danielsimonjr/mathts-expression` (matching `escape-latex@1.2.0` with `preserveFormatting: true`) and remove the `escape-latex` runtime dependency from `@danielsimonjr/mathts-functions` (DR-1, Refs #1804).
+- Updated dependencies [7e29a12]
+- Updated dependencies [7e29a12]
+- Updated dependencies [b6c1673]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [cd764a6]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-core@0.33.0
+
 ## 0.15.1
 
 ### Patch Changes

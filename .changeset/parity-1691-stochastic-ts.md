@@ -1,6 +1,0 @@
----
-'@danielsimonjr/mathts-statistics': minor
-'@danielsimonjr/mathts-functions': minor
----
-
-Add 90 random process, HMM, queueing, spatial point process, and time-series / event-series data operations (`ARProcess`, `MAProcess`, `ARMAProcess`, `ARIMAProcess`, `SARMAProcess`, `SARIMAProcess`, `FARIMAProcess`, `ARCHProcess`, `GARCHProcess`, `WienerProcess`, `GeometricBrownianMotionProcess`, `OrnsteinUhlenbeckProcess`, `CoxIngersollRossProcess`, `BrownianBridgeProcess`, `ItoProcess`, `StratonovichProcess`, `FractionalBrownianMotionProcess`, `FractionalGaussianNoiseProcess`, `TelegraphProcess`, `RandomWalkProcess`, `PoissonProcess`, `CompoundPoissonProcess`, `InhomogeneousPoissonProcess`, `RenewalProcess`, `CompoundRenewalProcess`, `BernoulliProcess`, `BinomialProcess`, `DiscreteMarkovProcess`, `ContinuousMarkovProcess`, `MarkovProcessProperties`, `TransformedProcess`, `RandomFunction`, `KalmanFilter`, `EstimatedProcess`, `FindProcessParameters`, `ProcessParameterQ`, `ProcessParameterAssumptions`, `HiddenMarkovProcess`, `FindHiddenMarkovStates`, `hmmdecode`, `hmmestimate`, `hmmgenerate`, `hmmtrain`, `hmmviterbi`, `ErlangB`, `ErlangC`, `QueueingProcess`, `QueueingNetworkProcess`, `QueueProperties`, all 20 spatial point process constructors/estimators/tests, and all 20 time/event-series/tabular/calendar/astro operations) (#1691).

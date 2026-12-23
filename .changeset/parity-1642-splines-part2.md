@@ -1,7 +1,0 @@
----
-'@danielsimonjr/mathts-functions': minor
----
-
-Implement interpolation and splines parity #1642 (part 2/2): FITPACK-style smoothing and least-squares splines (`make_splrep`, `make_splprep`, `make_lsq_spline`, `make_smoothing_spline`, `generate_knots`, `splprep`, `LSQUnivariateSpline`, `InterpolatedUnivariateSpline`), bivariate and spherical splines (`SmoothBivariateSpline`, `LSQBivariateSpline`, `SmoothSphereBivariateSpline`, `LSQSphereBivariateSpline`, `RectSphereBivariateSpline`), spline calculus (`splder`, `splantider`, `splint`, `sproot`, `spalde`, `splinsert`), N-dimensional and node interpolants (`NdBSpline`, `NdPPoly`, `NearestNDInterpolator`, `KroghInterpolator`, `krogh_interpolate`, `FloaterHormannInterpolator`, `Thiele`, `Thielecoeff`, `rationalint`), `Spline2` and the Wolfram descriptors `BSplineFunction`, `SplineClosed`, `SplineDegree`, `SplineKnots`, `SplineWeights`. `Binterp(x, b)` evaluates a fitted spline.
-
-Fix smoothing with `s > 0` in `splrep`, `UnivariateSpline`, `bisplrep` and `RectBivariateSpline`: they use the FITPACK algorithms and return the knots and coefficients of SciPy. `splrep` honours `per` for every degree, and `RectBivariateSpline` honours `bbox` for `s = 0`. `spaps` returns the variational smoothing spline with the matching `rho`, and its default weights are those of the trapezoidal rule. The weights of `spap2` multiply the squared residuals.

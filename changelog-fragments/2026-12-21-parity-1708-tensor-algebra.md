@@ -1,7 +1,0 @@
-### Added
-
-- **NumPy ndarray methods, einsum subscript strings & path planning, and Wolfram tensor algebra/symmetry (#1708):**
-  - Added `.T` and `.mT` zero-copy view getters plus multi-dtype `Tensor` methods and free functions: `all`, `any`, `argmax`, `argmin`, `argsort`, `sort`, `argpartition`, `partition`, `searchsorted`, `nonzero`, `clip`, `round` (IEEE-754 half-to-even), `conj`, `conjugate`, `cumsum`, `cumprod`, `var`, `std`, `choose`, `compress`, `put`, `ravel`, `repeat`, `resize`, `squeeze`, `swapaxes`, and `take`.
-  - Extended `Tensor.einsum` and exported `einsum` and `einsumPath` with full NumPy 2.5.5 subscript string parsing (explicit & implicit outputs, ellipsis broadcasting, repeated-index diagonals/traces, hyperedges, size-1 broadcasting, multi-dtype support) and greedy/optimal contraction path planning.
-  - Added Wolfram Language tensor symmetry descriptors (`Symmetric`/`symmetric`, `Antisymmetric`/`antisymmetric`, `Hermitian`/`hermitian`, `Antihermitian`/`antihermitian`, `ZeroSymmetric`/`zeroSymmetric`) and operations (`tensorSymmetry`, `symmetrizedIndependentComponents`, `symmetrizedDependentComponents`, `symmetrizedArrayRules`, `symmetrizedReplacePart`).
-  - Added Wolfram tensor algebra functions (`leviCivitaTensor`, `hodgeDual`, `arrayReduce`, `arrayDepth`, `inner`, `tensorDimensions`, `tensorRank`, `tensorTranspose`, `tensorContract`) and symbolic expression expansion/reduction (`tensorSymbol`, `tensorAdd`, `tensorScale`, `tensorProduct`, `tensorExpand`, `tensorReduce`, `evaluateTensorExpr`).

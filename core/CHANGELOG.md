@@ -1,5 +1,37 @@
 # @danielsimonjr/mathts-core
 
+## 0.33.0
+
+### Minor Changes
+
+- 7e29a12: Extend special functions to complex and extended domains (Faddeeva `wofz`, complex `erf`/`erfc`/`erfi`/`erfcx`/`dawson`, complex/scaled Bessel and Airy families, negative-`m` and complex elliptic integrals, complete `ellipticPi`, complex Lambert W and Fresnel, analytic continuation for `hyp0f1`/`hyp1f1`/`hyp2f1`/`pFq`/`polylog`/`lerchPhi`, arbitrary-order Kelvin/Mathieu/parabolic-cylinder/spheroidal/Legendre families, SciPy aliases, ND weighted `logsumexp`, `bernoulliNumbers`, `combinations` options, and CAS special-function rules) (#1627).
+- 7e29a12: Expand unit systems, unit registry breadth, CODATA 2022 `physical_constants`, Wolfram quantity/uncertainty APIs, currency/inflation helpers, unitary matrix operations, unit-aware plot axes, symbolic `rewrite`, and Pythagorean trig simplification (#1709).
+- b6c1673: `VectorAround` for correlated uncertain quantities, propagation of its covariance through `AroundReplace`, and `year` and `Julian_year` in `scipyConstants` (#1710).
+- 903097d: Add `SeededRng` state serialization (`getState`, `serialize`, `restore`, `createSeededRngFromState`), analytical variable gradients (`compileScalarVariableGradient`, `evalDiffTreeArray`), checkpointed `searchScalars` resume (`SearchCheckpoint`, `resumeFrom`), `SymbolicRegressor` / `MultitargetSymbolicRegressor`, browser-safe loggers and tracing (`AbstractLoggerSpec`, `StructuredLoggerSpec`, `TensorBoardLoggerSpec`), operator extension and graph-mutation helpers, and JS/SymPy/JAX/PyTorch/TF.js/ONNX/CSV exports (#1653).
+- 829878a: Unify the scalar operator registry (`SCALAR_OPERATORS`, `getScalarOperator`, `getScalarUnaryOperator`, `getScalarBinaryOperator`, `hasScalarUnaryOperator`, `hasScalarBinaryOperator`), add `cube`/`erf`/`erfc`/`gamma` rules to `DUAL_UNARY_RULES`, and add 20 smooth/safe unary operators (`inv`, `square`, `cube`, `cbrt`, `neg`, `asin`, `acos`, `asinh`, `acosh`, `atanh`, `erf`, `erfc`, `gamma`, `log1p`, `sqrt_abs`, `log_abs`, `log2_abs`, `log10_abs`, `log1p_abs`, `acosh_abs`) plus binary `pow_abs` for symbolic regression (#1645).
+- a18eac6: Add import-free AssemblyScript WASM kernels for pairwise squared distances / k-means assignment (`distance.ts`), CSR sparse matrix-vector multiply / PageRank / eigenvector centrality (`spmv.ts`), and N-D multilinear interpolation gather (`interpn.ts`), wired behind measured Node 22 size bands (`#1803` Waves 3.1–3.3).
+- 9956377: Add the second part of the linear algebra parity work (#1704):
+  
+  - Exact and canonical forms: `HermiteReduce`, `HermiteDecomposition`, `SmithReduce`, `SmithDecomposition`, `PolynomialHermiteReduce`, `PolynomialHermiteDecomposition`, `PolynomialSmithReduce`, `PolynomialSmithDecomposition`, `PopovDecomposition`, `JordanReduce`, `FrobeniusReduce`, `FrobeniusDecomposition`, `RankDecomposition`, `RangeSpace`, `DrazinInverse`, `LDLDecomposition`, `PfaffianDet`, `EigenvalueDecomposition` and `OrderedSchurDecomposition`.
+  - Banded, circulant and Toeplitz problems and orthogonal factors: `eigBanded`, `eigvalsBanded`, `eighTridiagonal`, `eigvalshTridiagonal`, `solvehBanded`, `solveCirculant`, `matmulToeplitz`, `pinvh`, `cossin`, `diagsvd`, `qrMultiply`, `orthogonalProcrustes` and `matrixBalance`.
+  - Matrix functions: `coshm`, `sinhm`, `tanhm`, `tanm`, `expmFrechet` and `expmCond`.
+  - Stacks of arrays: `matvec` (the flat form stays), `vecmat`, `vecdot`, `multiDot`, `tensorinv`, `tensorsolve`, `matrixTranspose`, `pagepinv`, `pagelsqminnorm`, and the offset and axes of `diagonal`.
+  - Symbolic and structured arrays, cones, padding and lookups: `Vectors`, `Matrices`, `VectorSymbol`, `MatrixSymbol`, the four `Symbolic*Array` constructors, `Indexed`, `SymmetrizedArray`, `Symmetrize`, `TensorWedge`, `VectorGreater`, `VectorGreaterEqual`, `VectorLess`, `VectorLessEqual`, `PadLeft`, `PadRight`, `UnitVector`, `TargetStructure`, `Span`, `NonThreadable`, `vec` and `vhlookup`.
+  - `NMaxValue` and `NArgMax`, the option `normalized` of `OrthogonalMatrixQ` and `UnitaryMatrixQ`, and the name `LinAlgError` for `NumericError`.
+- cf3396a: Add Wolfram/MATLAB numeric precision, machine-limit constants (`MACHINE_EPSILON`, `machineEpsilon`, `machinePrecision`, `maxMachineNumber`, `minMachineNumber`, `maxNumber`, `minNumber`, `minPrecision`, `maxPrecision`, `maxExtraPrecision`), precision/accuracy queries & setters (`precision`, `accuracy`, `setPrecision`, `setAccuracy`, `digits`), numeric predicates & helpers (`inexactNumberQ`, `realValuedNumberQ`, `realExponent`, `numeratorDenominator`, `chop`), interval set operations (`intervalUnion`, `intervalIntersection`, `intervalMemberQ`), `CenteredInterval` / `centeredInterval`, and `computeUncertainty` (#1607, #1605).
+- 9956377: Mathcad worksheets: `parse(text, { worksheet: true })`, `createWorksheet` and `worksheet()`, numeric and symbolic operators, feet-inch, DMS and clock formats, CSV/PRN text and tables with units. A unit name now wins over the scipy constant of the same name in `evaluate`, `5 min` and `1 degree` are units although functions have these names, `2 dBm` is a level of 2 dBm, and compat reads these names as mathjs does (#1711).
+
+### Patch Changes
+
+- 903097d: Carry physical Units through scalar numeric calculus, root-finding, optimization, and PDE solvers via shared strip/re-attach Unit adapters (`cumtrapz`, `trapz`, `simpson`/`simpsons`, `tanhSinh`, definite `integrate`, `derivativeAt`/`valueAndDerivativeAt`, `newton`, `secant`, `halley`, `fsolve`/`root`, `minimizeScalar`, `minimize`/`maximize`, `minimizeConstrained`, `solvePDE`, and `solveParabolicPDE`), converting compatible inputs to a common scale, attaching derived output units (or returning plain numbers when dimensions cancel), and throwing clear `DimensionError`/`TypeError`/`RangeError` on mismatched dimensions, mixed Unit/number inputs, or non-finite/valueless Units (#1638).
+- 9956377: Correct the regularized incomplete gamma and beta functions, and the distribution functions on them, for large parameters. The iterations stopped at a fixed count without a sign: `gammainc(1e4, 9900)` was 0.15729 and is now 0.158651192193565.
+- 9956377: Fix special functions that returned a wrong value without a message where a series, a continued fraction or a quadrature stopped at a fixed number of terms, and numeric `limit` where its samples had not converged.
+- 3daae79: Vendor `@danielsimonjr/typed-function@5.0.0-alpha.4` (MIT) into `@danielsimonjr/mathts-typed-function` and remove the external `typed-function` npm alias from all workspace manifests (DR-9).
+- cd764a6: Move the measured WASM dispatch policy (`wasm-policy.ts`) and elementwise WASM bridge (`wasm-elementwise.ts`, including `WASM_ELEMENTWISE_OPS` / `WasmElementwiseOp`) into `@danielsimonjr/mathts-core/internal` beside `WasmModuleLoader`, with thin re-exports in `functions` and `matrix` so both `functions` and `tensor` share one policy, deterministic-mode gate, and loaded WASM singleton with zero behavior change (Refs #1803 Wave 1.1a).
+- a18eac6: Add pointer-ABI AssemblyScript array drivers (`chebyshev_t_ptr`, `legendre_p_ptr`) and measured `WASM_DISPATCH_POLICY` bands (`min: 1024`) for `chebyshevT` and `legendreP` on `Float64Array` inputs when WASM is loaded (Refs #1803).
+- Updated dependencies [3daae79]
+  - @danielsimonjr/mathts-typed-function@0.3.1
+
 ## 0.32.0
 
 ### Minor Changes

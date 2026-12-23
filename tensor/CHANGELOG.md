@@ -1,5 +1,44 @@
 # @danielsimonjr/mathts-tensor
 
+## 0.6.0
+
+### Minor Changes
+
+- 76f1abe: Add NumPy 2.5.5 ndarray getters and methods (`.T`, `.mT`, `all`, `any`, `argmax`, `argmin`, `argsort`, `sort`, `argpartition`, `partition`, `searchsorted`, `nonzero`, `clip`, `round`, `conj`, `conjugate`, `cumsum`, `cumprod`, `var`, `std`, `choose`, `compress`, `put`, `ravel`, `repeat`, `resize`, `squeeze`, `swapaxes`, `take`), full string-subscript `einsum` and `einsumPath` optimization, and Wolfram Language tensor symmetry and algebra primitives (`leviCivitaTensor`, `hodgeDual`, `arrayReduce`, `arrayDepth`, `inner`, `tensorDimensions`, `tensorRank`, `tensorTranspose`, `tensorContract`, `Symmetric`, `Antisymmetric`, `Hermitian`, `Antihermitian`, `ZeroSymmetric`, `tensorSymmetry`, `symmetrizedIndependentComponents`, `symmetrizedDependentComponents`, `symmetrizedArrayRules`, `symmetrizedReplacePart`, `tensorExpand`, `tensorReduce`, and symbolic `TensorExpr` builders/evaluator) (#1708).
+- 3a30ee9: Add full NumPy 2.5.5 and MATLAB-aligned tensor dtype system (`bool`, `int8`..`int64`, `uint8`..`uint64`, `float16`, `float32`, `float64`, `complex64`, `complex128`, plus `single`, `double`, `intp`, `uintp`, `longdouble`, `clongdouble`), promotion/casting rules (`promoteTypes`, `resultType`, `canCast`, `commonType`), machine limits (`finfo`, `iinfo`, `eps`, `realmax`, `realmin`, `flintmax`, `intmax`, `intmin`), casting/division (`cast`, `typecast`, `idivide`), and predicates/structural helpers (`isinf`, `allfinite`, `anynan`, `isfloat`, `isinteger`, `isreal`, `isscalar`, `shape`, `ndim`), plus `Tensor.astype`, `Tensor.ndim`, `Tensor.size`, `Tensor.itemsize`, `Tensor.nbytes`, `Tensor.fromArray`, `Tensor.eye`, `Tensor.linspace`, `Tensor.get`/`set`/`item`/`toArray`/`toTypedArray`/`real`/`imag` (#1707).
+- 8086028: Implement linear algebra options, batched/page operations, and missing decompositions parity part 1 (#1703): Cholesky/LU/QR/Schur/SVD/structured decompositions (`chol`, `cholFlag`, `choFactor`/`cho_factor`, `choSolve`/`cho_solve`, `choleskyBanded`/`cholesky_banded`, `choSolveBanded`/`cho_solve_banded`, `luFactor`/`lu_factor`, `planerot`, `qrUpdate`/`qrInsert`/`qrDelete` + aliases, `ordschur`, `ordqz`, `ordeig`, `rsf2csf`, `cdf2rdf`, `eigh`, `eigvalsh`, `svdvals`, `eigsK`, `gsvd`, `condeig`, `svdappend`, `svdsketch`, `balance`, `bunchKaufman`, `coreNilpotentDecomposition`, `clarksonWoodruffTransform`), extended options on `cholesky`, `qr`, `svd`, `cond`, `lstsq`, `eig`, `eigvals`, `schur`, `ldl`, `linsolve`, `funm`, `norm`, and `outer`, matrix utilities (`adjugate`, `minors`, `permanent`, `bandwidth`, `rcond`, `normest`, `vecnorm`, `expmv`, `lscov`, `decomposition`, `mpower`, `innerProduct`, `traceOffset`, `Band`, `CenterArray`, `ComponentExpand`), and MATLAB/NumPy/Wolfram page and batched linear algebra operations (`page*`, `*Batched`, `Array*`).
+
+### Patch Changes
+
+- f24baca: Lower eligible 2-operand `float64` `Tensor.einsum` contractions (string subscripts, transposed/batched/ellipsis/higher-rank patterns, pairwise multi-operand steps, and structured `EinsumSpec` / `tensordot` / `contract`) to `backendManager.multiply` (AssemblyScript WASM SIMD GEMM) at per-GEMM flops `M * K * N >= 13,824` when WASM is initialized and deterministic mode is off, keeping smaller, non-GEMM, non-`float64`, and deterministic contractions on pure TypeScript (Refs #1803 Wave 2.1).
+- e38a8f7: Route contiguous `'float64'` `Tensor` elementwise unary operations (`abs`, `log10`, `log1p`, `sin`, `cos`, `atanh`, `log`, `sec`, and matching built-in `Math.*` callbacks in `Tensor.map`) through `@danielsimonjr/mathts-core/internal`'s measured `WASM_DISPATCH_POLICY` bands (`array_<op>_ptr`) when WASM is already loaded, with exact JS fallback for unloaded WASM, out-of-band sizes, deterministic mode, non-`'float64'` dtypes, and strided views (Refs #1803 Wave 1.1b).
+- d496cf8: Update JSDoc on `tensorEigWasm` and `tensorSvdWasm` (emitted into `.d.ts`) to accurately describe them as async JS compatibility shims delegating to pure-JS `eig` / `svd` after removal of the slower AssemblyScript eig/svd kernels (#1803 Wave 0.5).
+- Updated dependencies [3ba73ff]
+- Updated dependencies [7e29a12]
+- Updated dependencies [7e29a12]
+- Updated dependencies [b6c1673]
+- Updated dependencies [8086028]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [0e06193]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [23e73b6]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [cd764a6]
+- Updated dependencies [7655496]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [b6c1673]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-matrix@0.16.0
+  - @danielsimonjr/mathts-core@0.33.0
+
 ## 0.5.5
 
 ### Patch Changes

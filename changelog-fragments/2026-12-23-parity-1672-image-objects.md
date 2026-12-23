@@ -1,3 +1,0 @@
-### Added
-
-- **Image processing, part 2 (#1672):** `@danielsimonjr/mathts-functions` has the SciPy filters `convolve1d`, `correlate1d`, `genericFilter`, `gaussianLaplace`, `labeledExtrema` and their relatives, the Mathcad functions `canny`, `compgrad`, `freichen`, `hist2d`, `equalize`, `funconv`, `hsvToRgb` and others, the MATLAB filters `bwpropfilt3` and `bwvolumefilt`, and the Wolfram image functions from `arrayComponents` to `imageSubtract`, among them morphology, `findThreshold`, `imageResize`, `imageSegmentationComponents`, `imageKeypoints`, `imageAlign`, `imageStitch` and `barcodeRecognize` (linear codes).

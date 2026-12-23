@@ -1,5 +1,30 @@
 # @danielsimonjr/mathts-numbers
 
+## 0.4.0
+
+### Minor Changes
+
+- cf3396a: Add Wolfram/MATLAB numeric precision, machine-limit constants (`MACHINE_EPSILON`, `machineEpsilon`, `machinePrecision`, `maxMachineNumber`, `minMachineNumber`, `maxNumber`, `minNumber`, `minPrecision`, `maxPrecision`, `maxExtraPrecision`), precision/accuracy queries & setters (`precision`, `accuracy`, `setPrecision`, `setAccuracy`, `digits`), numeric predicates & helpers (`inexactNumberQ`, `realValuedNumberQ`, `realExponent`, `numeratorDenominator`, `chop`), interval set operations (`intervalUnion`, `intervalIntersection`, `intervalMemberQ`), `CenteredInterval` / `centeredInterval`, and `computeUncertainty` (#1607, #1605).
+
+### Patch Changes
+
+- Updated dependencies [7e29a12]
+- Updated dependencies [7e29a12]
+- Updated dependencies [b6c1673]
+- Updated dependencies [903097d]
+- Updated dependencies [903097d]
+- Updated dependencies [9956377]
+- Updated dependencies [829878a]
+- Updated dependencies [9956377]
+- Updated dependencies [a18eac6]
+- Updated dependencies [3daae79]
+- Updated dependencies [cd764a6]
+- Updated dependencies [a18eac6]
+- Updated dependencies [9956377]
+- Updated dependencies [cf3396a]
+- Updated dependencies [9956377]
+  - @danielsimonjr/mathts-core@0.33.0
+
 ## 0.3.1
 
 ### Patch Changes

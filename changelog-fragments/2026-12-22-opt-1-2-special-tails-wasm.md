@@ -1,1 +1,0 @@
-- perf(assembly,core,functions): add pointer-ABI WASM array drivers for `chebyshevT` and `legendreP` at n >= 1024 (Refs #1803)

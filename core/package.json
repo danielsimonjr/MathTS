@@ -1,6 +1,6 @@
 {
   "name": "@danielsimonjr/mathts-core",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "description": "MathTS numeric core",
   "author": "Daniel Simon Jr.",
   "license": "MIT",
@@ -55,7 +55,7 @@
     "dts": "tsc -p tsconfig.dts.json && node ../tools/ensure-js-sourcemaps.mjs"
   },
   "dependencies": {
-    "@danielsimonjr/mathts-typed-function": "^0.3.0"
+    "@danielsimonjr/mathts-typed-function": "^0.3.1"
   },
   "devDependencies": {
     "tsdown": "^0.23.0"

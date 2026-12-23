@@ -1,3 +1,0 @@
-### Added
-
-- **Plot data helpers from Mathcad graphing (#1713):** added `polar` plots (data series, function sampling `r = f(theta)`, multi-series overlays, negative-`r` reflection, degree/radian spoke labels, `Unit` inputs, and SVG/TikZ rendering) in `@danielsimonjr/mathts-plot`, `createMesh` / `createSpace` 3-D mesh and parametric space-curve generators (with `Unit` bounds/outputs and direct `surface`/`curve3d`/`scatter3d` support), and the six Mathcad coordinate converters (`pol2xy`, `xy2pol`, `cyl2xyz`, `xyz2cyl`, `sph2xyz`, `xyz2sph`) in `@danielsimonjr/mathts-geometry`, `@danielsimonjr/mathts-functions`, and `@danielsimonjr/mathts-plot`.
