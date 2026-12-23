@@ -18,6 +18,7 @@ import { mulberry32, boxMuller } from '@danielsimonjr/mathts-core';
 import { Tensor } from '../Tensor.js';
 import { Index } from '../named-index.js';
 import { DenseMatrix, qr as matrixQr } from '@danielsimonjr/mathts-matrix';
+import { assertTensorAllocSize } from '../alloc-limit.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -100,6 +101,7 @@ export function randomTensor(shape: ReadonlyArray<number>, opts?: RandomTensorOp
   const distribution = opts?.distribution ?? 'uniform';
   const axisLabels = opts?.axisLabels;
 
+  assertTensorAllocSize('randomTensor', shape);
   const size = shape.reduce((acc, d) => acc * d, 1);
 
   // Build the raw RNG - either seeded Mulberry32 or Math.random.

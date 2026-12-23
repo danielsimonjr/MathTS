@@ -290,6 +290,11 @@ export class WebGL2Backend {
 
   /** Reduce a flat array on the device. */
   reduce(xs: Float32Array | Float64Array, reduce: WebGL2ReduceOp): number {
+    if (reduce !== 'sum' && reduce !== 'max' && reduce !== 'min') {
+      throw new TypeError(
+        `WebGL2Backend.reduce: expected 'sum', 'max', or 'min' (got ${String(reduce)})`
+      );
+    }
     return this.reduceFlat(toF32(xs), reduce);
   }
 
@@ -353,7 +358,7 @@ export class WebGL2Backend {
     inverse = false
   ): WebGL2FftResult | null {
     const n = real.length;
-    if (imag.length !== n || n === 0 || (n & (n - 1)) !== 0) return null;
+    if (imag.length !== n || n === 0 || n > 0x40000000 || (n & (n - 1)) !== 0) return null;
     const packed = new Float32Array(n * 2);
     for (let i = 0; i < n; i++) {
       packed[i * 2] = real[i];

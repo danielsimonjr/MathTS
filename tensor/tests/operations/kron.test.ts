@@ -197,6 +197,13 @@ describe('tensorKron', () => {
     expect(K.axisLabels![1].name).toBe('y@q');
   });
 
+  it('rejects a Kronecker product whose result exceeds the dense cap', () => {
+    const side = new Tensor([10_001], new Float64Array(10_001));
+    expect(() => tensorKron(side, side)).toThrow(
+      new RangeError('kron: result too large (100020001 exceeds limit of 100000000 elements)')
+    );
+  });
+
   it('16. non-commutativity: kron(A, B) ≠ kron(B, A) in general', () => {
     const K1 = tensorKron(A, B);
     const K2 = tensorKron(B, A);

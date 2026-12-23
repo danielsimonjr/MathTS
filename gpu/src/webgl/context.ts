@@ -35,6 +35,17 @@ export interface WebGL2ContextOptions {
   canvas?: WebGL2Canvas;
   /** Label for debugging messages. */
   label?: string;
+  /** Maximum number of unused pooled float render targets retained (default: 64). */
+  maxPooledTargets?: number;
+  /** Maximum total bytes of unused pooled float render targets retained (default: 256 MiB). */
+  maxPooledBytes?: number;
+}
+
+const DEFAULT_MAX_POOLED_TARGETS = 64;
+const DEFAULT_MAX_POOLED_BYTES = 256 * 1024 * 1024;
+
+function targetByteSize(target: FloatTarget): number {
+  return target.width * target.height * (target.format === 'RG32F' ? 8 : 4);
 }
 
 /** Float texture formats the runtime uses. */
@@ -90,6 +101,9 @@ export class WebGL2Context {
   private readonly programs = new Map<string, WebGLProgram>();
   private readonly free: FloatTarget[] = [];
   private readonly live = new Set<FloatTarget>();
+  private readonly maxPooledTargets: number;
+  private readonly maxPooledBytes: number;
+  private pooledBytes = 0;
   private vertexShader: WebGLShader | null = null;
   private vao: WebGLVertexArrayObject | null = null;
   private lostListeners: Array<() => void> = [];
@@ -125,6 +139,20 @@ export class WebGL2Context {
     this.label = options.label ?? 'MathTS-WebGL2Context';
     this.canvas = options.canvas ?? null;
     this.ownsCanvas = options.canvas === undefined;
+    const maxTargets = options.maxPooledTargets ?? DEFAULT_MAX_POOLED_TARGETS;
+    const maxBytes = options.maxPooledBytes ?? DEFAULT_MAX_POOLED_BYTES;
+    if (!Number.isInteger(maxTargets) || maxTargets < 0) {
+      throw new RangeError(
+        `WebGL2Context: maxPooledTargets must be a non-negative integer (got ${maxTargets})`
+      );
+    }
+    if (typeof maxBytes !== 'number' || Number.isNaN(maxBytes) || maxBytes < 0) {
+      throw new RangeError(
+        `WebGL2Context: maxPooledBytes must be a non-negative number (got ${maxBytes})`
+      );
+    }
+    this.maxPooledTargets = maxTargets;
+    this.maxPooledBytes = maxBytes;
   }
 
   get status(): WebGL2ContextStatus {
@@ -215,6 +243,7 @@ export class WebGL2Context {
     const gl = this.gl!;
     this.programs.clear();
     this.free.length = 0;
+    this.pooledBytes = 0;
     this.live.clear();
     this.vertexShader = this.compile(gl.VERTEX_SHADER, VERTEX_SHADER);
     this.vao = gl.createVertexArray();
@@ -228,6 +257,7 @@ export class WebGL2Context {
   private dropHandles(): void {
     this.programs.clear();
     this.free.length = 0;
+    this.pooledBytes = 0;
     this.live.clear();
     this.vertexShader = null;
     this.vao = null;
@@ -283,7 +313,14 @@ export class WebGL2Context {
 
   /** Lay out n flat elements in a 2D texture no wider or taller than MAX_TEXTURE_SIZE. */
   layoutFlat(n: number): FlatLayout {
+    if (!Number.isInteger(n) || n < 0) {
+      throw new RangeError('layoutFlat: element count must be a non-negative integer, got ' + n);
+    }
+    // n === 0 keeps the historical 1×1 layout used by empty-array callers.
     const max = this.maxTextureSize;
+    if (!Number.isInteger(max) || max < 1) {
+      throw new WebGL2UnsupportedError('WebGL2 MAX_TEXTURE_SIZE is unavailable');
+    }
     const count = Math.max(1, n);
     const width = Math.min(count, max);
     const height = Math.ceil(count / width);
@@ -299,7 +336,14 @@ export class WebGL2Context {
   acquire(width: number, height: number, format: FloatTextureFormat = 'R32F'): FloatTarget {
     const gl = this.getGL();
     const max = this.maxTextureSize;
-    if (width < 1 || height < 1 || width > max || height > max) {
+    if (
+      !Number.isInteger(width) ||
+      !Number.isInteger(height) ||
+      width < 1 ||
+      height < 1 ||
+      width > max ||
+      height > max
+    ) {
       throw new WebGL2UnsupportedError('texture ' + width + 'x' + height + ' is outside 1..' + max);
     }
     const idx = this.free.findIndex(
@@ -307,6 +351,7 @@ export class WebGL2Context {
     );
     if (idx >= 0) {
       const t = this.free.splice(idx, 1)[0];
+      this.pooledBytes -= targetByteSize(t);
       this.live.add(t);
       return t;
     }
@@ -331,11 +376,28 @@ export class WebGL2Context {
     return target;
   }
 
-  /** Return a target to the pool. */
+  /** Return a target to the pool, evicting oldest entries when pool limits are exceeded. */
   release(target: FloatTarget): void {
     if (!this.live.delete(target)) return;
     if (!this.isReady) return;
+    const gl = this.gl!;
+    const bytes = targetByteSize(target);
+    if (this.maxPooledTargets === 0 || bytes > this.maxPooledBytes) {
+      gl.deleteFramebuffer(target.framebuffer);
+      gl.deleteTexture(target.texture);
+      return;
+    }
     this.free.push(target);
+    this.pooledBytes += bytes;
+    while (
+      this.free.length > this.maxPooledTargets ||
+      (this.pooledBytes > this.maxPooledBytes && this.free.length > 0)
+    ) {
+      const oldest = this.free.shift()!;
+      this.pooledBytes -= targetByteSize(oldest);
+      gl.deleteFramebuffer(oldest.framebuffer);
+      gl.deleteTexture(oldest.texture);
+    }
   }
 
   /** Upload float data into a target. R32F expects width*height values, RG32F twice that. */

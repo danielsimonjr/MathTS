@@ -2,6 +2,7 @@ import {
   clone,
   validateDimension,
   arraySize,
+  matrixSize,
   concat as _concat,
   DimensionError,
   factory,
@@ -11,7 +12,34 @@ import {
   type TypedFunction,
 } from '@danielsimonjr/mathts-core/factory-substrate';
 import { isMatrix, isNumber } from '../../shared/is.js';
+import { assertAllocSize } from '../../shared/limits.js';
 import type { Matrix } from '../../shared/types.js';
+
+/** Shape used only for the allocation precheck. Unknown shapes fall through to the existing errors. */
+function concatOperandShape(arg: unknown): number[] | undefined {
+  if (isMatrix(arg)) return matrixSize(arg);
+  if (Array.isArray(arg)) return arraySize(arg);
+  return undefined;
+}
+
+/**
+ * Result shape of a concatenation, or `undefined` when the operands are not a
+ * compatible set. Incompatible shapes keep the existing DimensionError path.
+ */
+function concatResultShape(shapes: number[][], dim: number): number[] | undefined {
+  const rank = shapes[0]?.length;
+  if (rank === undefined || dim < 0 || dim >= rank) return undefined;
+  const out = shapes[0]!.slice();
+  for (let i = 1; i < shapes.length; i++) {
+    const shape = shapes[i]!;
+    if (shape.length !== rank) return undefined;
+    for (let k = 0; k < rank; k++) {
+      if (k === dim) out[k] = (out[k] ?? 0) + (shape[k] ?? 0);
+      else if (shape[k] !== out[k]) return undefined;
+    }
+  }
+  return out;
+}
 
 interface ConcatDependencies {
   typed: TypedFunction;
@@ -80,6 +108,22 @@ function createConcatFactory(validateAfterOperands: boolean) {
         let asMatrix = false;
         let prevDim = -1;
         const matrices: unknown[][] = []; // contains multi dimensional arrays
+
+        // Reject an oversized result before cloning the operands into nested arrays.
+        const previewShapes: number[][] = [];
+        let previewKnown = dimIndex > 0;
+        for (let i = 0; i < dimIndex && previewKnown; i++) {
+          const shape = concatOperandShape(args[i]);
+          if (!shape) previewKnown = false;
+          else previewShapes.push(shape);
+        }
+        if (previewKnown) {
+          const previewDim = hasDim ? dim : (previewShapes[0]?.length ?? 1) - 1;
+          if (Number.isInteger(previewDim)) {
+            const resultShape = concatResultShape(previewShapes, previewDim);
+            if (resultShape) assertAllocSize('concat', resultShape);
+          }
+        }
 
         for (let i = 0; i < dimIndex; i++) {
           const arg = args[i];

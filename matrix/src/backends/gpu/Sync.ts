@@ -374,14 +374,17 @@ export class SyncManager {
    * Round up to next power of 2
    */
   private roundToPowerOf2(n: number): number {
-    if (n <= 0) return 256;
-    n--;
-    n |= n >> 1;
-    n |= n >> 2;
-    n |= n >> 4;
-    n |= n >> 8;
-    n |= n >> 16;
-    return n + 1;
+    if (!Number.isFinite(n) || n <= 0) return 256;
+    // 32-bit bit smearing wraps at 2^31, so sizes above that use a 64-bit double loop.
+    const MAX_STAGING_BYTES = 0x100000000;
+    if (n > MAX_STAGING_BYTES) {
+      throw new RangeError(`SyncManager: staging size ${n} exceeds ${MAX_STAGING_BYTES} bytes`);
+    }
+    let power = 1;
+    while (power < n && power < MAX_STAGING_BYTES) {
+      power *= 2;
+    }
+    return power;
   }
 
   /**
