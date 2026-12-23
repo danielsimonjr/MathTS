@@ -173,6 +173,16 @@ describe('an expression and the state of the process', () => {
     expect(hostState()).toBe(before);
   });
 
+  it('refuses a revived parser function that names a held-back alias', () => {
+    const revived = F.Parser.fromJSON({
+      variables: {},
+      functions: { f: 'f() = factory_createUnit({inch: "1 m"}, {override: true})' },
+    });
+    expect(() => revived.evaluate('f()')).toThrow(/Undefined function/);
+    expect(hostState()).toBe(before);
+    expect(String(F.evaluate('2 inch to cm'))).toBe('5.08 cm');
+  });
+
   it('no function of the namespace changes it', () => {
     const args = [
       '',
