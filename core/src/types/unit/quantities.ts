@@ -1924,7 +1924,7 @@ function evalNumericExpression(expr: string, scope: Readonly<Record<string, numb
       pos++;
       return v;
     }
-    const numMatch = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(src.slice(pos));
+    const numMatch = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(src.slice(pos));
     if (numMatch) {
       pos += numMatch[0].length;
       return Number(numMatch[0]);

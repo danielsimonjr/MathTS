@@ -439,7 +439,7 @@ export class Fraction implements IFraction {
     }
 
     // Exponent format: "1e-3", "2.5E2". The mantissa is exact; the power of ten scales the mantissa.
-    const exp = str.match(/^([+-]?(?:\d+\.?\d*|\.\d+))[eE]([+-]?\d+)$/);
+    const exp = str.match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))[eE]([+-]?\d+)$/);
     if (exp) {
       const mantissa = Fraction.parse(exp[1]);
       const e = Number(exp[2]);

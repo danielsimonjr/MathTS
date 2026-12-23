@@ -16,6 +16,8 @@
  * the count of truncating operations (below 2^16 at every supported precision).
  */
 
+import { trimTrailingZeros } from '../text-format/decimal-text.js';
+
 /** Highest precision at which Decimal's `pow` cannot reach its ln(10) table limit (1025 digits). */
 const PRECISION_LIMIT = 991;
 
@@ -44,7 +46,7 @@ function parseDecimal(text: string): ParsedDecimal | undefined {
   const fraction = match[3] ?? '';
   const digits = (match[2] + fraction).replace(/^0+/, '');
   if (digits === '' || digits.length > MAX_COEFFICIENT_DIGITS) return undefined;
-  const trimmed = digits.replace(/0+$/, '');
+  const trimmed = trimTrailingZeros(digits);
   const scale = Number(match[4] ?? 0) - fraction.length + digits.length - trimmed.length;
   if (!Number.isSafeInteger(scale)) return undefined;
   return {

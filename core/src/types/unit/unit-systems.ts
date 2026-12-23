@@ -922,7 +922,7 @@ function inferExpressionUnit(
       skipWs();
       const sign = src[pos] === '-' ? (pos++, -1) : src[pos] === '+' ? (pos++, 1) : 1;
       skipWs();
-      const numMatch = /^(?:\d+\.?\d*|\.\d+)/.exec(src.slice(pos));
+      const numMatch = /^(?:\d+(?:\.\d*)?|\.\d+)/.exec(src.slice(pos));
       if (!numMatch) {
         throw new UnitParseError(`checkUnits: expected numeric exponent at position ${pos}`);
       }
@@ -951,7 +951,7 @@ function inferExpressionUnit(
       return inner;
     }
     // Try numeric literal optionally followed by a unit token (e.g. `5 m`, `200 cm`)
-    const numMatch = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(src.slice(pos));
+    const numMatch = /^(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(src.slice(pos));
     if (numMatch) {
       pos += numMatch[0].length;
       skipWs();
