@@ -100,6 +100,14 @@ describe('#1627 complex & scaled Bessel functions (SciPy 1.18.1 / mpmath 1.3.0)'
     expect(typeof besselI(new BigNumber(1), new BigNumber(2))).toBe('number');
     expect(typeof besselK(new Fraction(1, 2), new Fraction(3, 2))).toBe('number');
   });
+
+  it('refuses a scaled Bessel order whose upward recurrence would not finish', () => {
+    expect(Number.isFinite(besselJe(20, 5) as number)).toBe(true);
+    const started = performance.now();
+    expect(() => besselJe(2 ** 53, 2 ** 52)).toThrow(RangeError);
+    expect(() => besselYe(2 ** 53, 2 ** 52)).toThrow(RangeError);
+    expect(performance.now() - started).toBeLessThan(5_000);
+  });
 });
 
 describe('#1627 Airy functions, derivatives, and complex/scaled 4-tuples (SciPy 1.18.1)', () => {

@@ -48,6 +48,13 @@ describe('GPU chain support set', () => {
     expect(isGpuChainSupported(['sin', 'erfc'])).toBe(false);
     expect(GPU_ELEMENTWISE_OPS).not.toContain('erfc');
   });
+
+  it('rejects Object.prototype names that are not GPU kernels', () => {
+    expect(isGpuChainSupported(['toString'])).toBe(false);
+    expect(isGpuChainSupported(['constructor'])).toBe(false);
+    expect(isGpuChainSupported(['hasOwnProperty'])).toBe(false);
+    expect(isGpuChainSupported(['sin', 'valueOf'])).toBe(false);
+  });
 });
 
 describe('elementwiseChainGpuDispatch gating (never throws, returns null to fall back)', () => {

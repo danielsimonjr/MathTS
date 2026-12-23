@@ -12,7 +12,7 @@
  * @packageDocumentation
  */
 import { logGammaComplexScalar } from '../probability/lgamma.js';
-import { assertAllocSize } from '../shared/limits.js';
+import { assertAllocSize, MAX_FAST_LEN_TARGET } from '../shared/limits.js';
 import { bitReverse, fftExactFloat64 } from './transforms/fft-core-f64.js';
 import {
   checkNonNegInt,
@@ -516,7 +516,7 @@ export function ifwht(
  * Uses 5-smooth numbers (`2^a * 3^b * 5^c`) when `real = true` and 11-smooth numbers
  * (`2^a * 3^b * 5^c * 7^d * 11^e`) when `real = false` (default), matching pocketfft.
  *
- * @param target - Minimum desired length (non-negative integer)
+ * @param target - Minimum desired length (non-negative integer, at most `MAX_FAST_LEN_TARGET`)
  * @param real - If `true`, restrict to 5-smooth real-FFT lengths (default `false`)
  * @returns Smallest fast length `>= target`
  */
@@ -526,6 +526,11 @@ export function nextFastLen(target: number, real: boolean = false): number {
   }
   if (!Number.isInteger(target) || target < 0) {
     throw new RangeError(`nextFastLen: target must be a non-negative integer (got ${target})`);
+  }
+  if (target > MAX_FAST_LEN_TARGET) {
+    throw new RangeError(
+      `nextFastLen: target must be at most ${MAX_FAST_LEN_TARGET} (got ${target})`
+    );
   }
   if (target <= 6) return target;
   if (!real && target <= 11) return target;
@@ -557,7 +562,7 @@ export function nextFastLen(target: number, real: boolean = false): number {
  *
  * Uses 5-smooth numbers when `real = true` and 11-smooth numbers when `real = false` (default).
  *
- * @param target - Maximum desired length (non-negative integer)
+ * @param target - Maximum desired length (non-negative integer, at most `MAX_FAST_LEN_TARGET`)
  * @param real - If `true`, restrict to 5-smooth real-FFT lengths (default `false`)
  * @returns Largest fast length `<= target`
  */
@@ -567,6 +572,11 @@ export function prevFastLen(target: number, real: boolean = false): number {
   }
   if (!Number.isInteger(target) || target < 0) {
     throw new RangeError(`prevFastLen: target must be a non-negative integer (got ${target})`);
+  }
+  if (target > MAX_FAST_LEN_TARGET) {
+    throw new RangeError(
+      `prevFastLen: target must be at most ${MAX_FAST_LEN_TARGET} (got ${target})`
+    );
   }
   if (target <= 6) return target;
   if (!real && target <= 11) return target;

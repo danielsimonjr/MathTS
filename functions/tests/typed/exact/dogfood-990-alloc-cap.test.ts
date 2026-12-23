@@ -15,6 +15,8 @@ import {
   resize,
   matrix,
   bignumber,
+  concat,
+  kron,
 } from '../../../src/index.js';
 
 describe('dogfood #990 allocation cap', () => {
@@ -95,6 +97,27 @@ describe('dogfood #990 allocation cap', () => {
   it('dense and BigNumber sizes throw before they allocate', () => {
     expect(() => zeros(1e5, 1e5, 'dense')).toThrow(RangeError);
     expect(() => zeros(bignumber(1e5), bignumber(1e5))).toThrow(RangeError);
+  });
+
+  it('concat and kron throw before they allocate a result past the cap', () => {
+    const wide: number[] = [];
+    wide.length = 50_000_001;
+    expect(() => concat(wide, wide)).toThrow(
+      new RangeError('concat: result too large (100000002 exceeds limit of 100000000 elements)')
+    );
+    const side: number[] = [];
+    side.length = 10_001;
+    expect(() => kron(side, side)).toThrow(
+      new RangeError('kron: result too large (100020001 exceeds limit of 100000000 elements)')
+    );
+    expect(() =>
+      kron(
+        ones(10_001, 1) as Parameters<typeof kron>[0],
+        ones(1, 10_001) as Parameters<typeof kron>[1]
+      )
+    ).toThrow(RangeError);
+    expect(concat([1, 2], [3, 4])).toEqual([1, 2, 3, 4]);
+    expect(kron([1, 1], [2, 3])).toEqual([2, 3, 2, 3]);
   });
 
   it('resize throws before it allocates', () => {

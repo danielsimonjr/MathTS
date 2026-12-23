@@ -15,6 +15,7 @@ export {
   radixLiteralDecimalText,
   readRadixLiteral,
 } from '@danielsimonjr/mathts-core/internal';
+export { readDecimal } from '@danielsimonjr/mathts-core/internal/decimal-fields';
 export {
   runWithBigNumberConfig,
   sumDecimal,

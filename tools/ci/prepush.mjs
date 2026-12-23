@@ -10,7 +10,7 @@
  *   2. bun run format:check                    prettier
  *   3. node tools/test/check-code-docs.mjs     MUST doc-comment gate (build-free)
  *   4. node tools/test/check-cast-budget.mjs   source and test cast limits
- *   5. node tools/test/check-bundle-budget.mjs bundle sizes + tree-shake record
+ *   5. node tools/test/check-bundle-budget.mjs bundle size report + tree-shake record
  *   6. node tools/test/check-compat-clones.mjs renamed copies of native logic in compat/src
  *
  * The heavy gates (typecheck, tests, coverage) still run only in CI. check-bundle-budget
@@ -61,7 +61,7 @@ if (binaryAvailable('repo-tools')) {
     : undefined;
   console.log(
     'prepush: skipping the code-docs check — the `repo-tools` global binary is not installed.\n' +
-      `  CI runs it (Architecture docs job); to run it locally: npm install --global @danielsimonjr/repo-tools@${pin ?? '<version pinned in .github/workflows/ci.yml>'}`
+      `  CI runs it (Architecture docs job); to run it locally: npm install --global --ignore-scripts @danielsimonjr/repo-tools@${pin ?? '<version pinned in .github/workflows/ci.yml>'}`
   );
 }
 
@@ -74,7 +74,7 @@ if (!existsSync(distMarker)) {
   process.exit(1);
 }
 steps.push({ name: 'cast budget', args: ['node', 'tools/test/check-cast-budget.mjs'] });
-steps.push({ name: 'bundle budget', args: ['node', 'tools/test/check-bundle-budget.mjs'] });
+steps.push({ name: 'bundle size report', args: ['node', 'tools/test/check-bundle-budget.mjs'] });
 steps.push({ name: 'compat clones', args: ['node', 'tools/test/check-compat-clones.mjs'] });
 
 let failed = false;

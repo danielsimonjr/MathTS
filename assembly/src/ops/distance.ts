@@ -5,6 +5,8 @@
  * allocations occur during execution.
  */
 
+import { checkedMul, checkMemRange } from './bounds';
+
 /**
  * Compute squared Euclidean distance between two `d`-element f64 vectors at
  * byte pointers `aRow` and `bRow` using f64x2 SIMD.
@@ -40,6 +42,9 @@ export function pairwise_sq_dist_ptr(
   nB: i32,
   d: i32
 ): void {
+  checkMemRange(aPtr, checkedMul(nA, d), 3);
+  checkMemRange(bPtr, checkedMul(nB, d), 3);
+  checkMemRange(outPtr, checkedMul(nA, nB), 3);
   const rowStride = (<usize>d) << 3;
   for (let i = 0; i < nA; i++) {
     const aRow = aPtr + (<usize>i) * rowStride;
@@ -56,6 +61,8 @@ export function pairwise_sq_dist_ptr(
  * Computes only the upper triangle and mirrors into the lower triangle, with 0 on the diagonal.
  */
 export function pairwise_sq_dist_self_ptr(aPtr: usize, outPtr: usize, n: i32, d: i32): void {
+  checkMemRange(aPtr, checkedMul(n, d), 3);
+  checkMemRange(outPtr, checkedMul(n, n), 3);
   const rowStride = (<usize>d) << 3;
   for (let i = 0; i < n; i++) {
     const aRow = aPtr + (<usize>i) * rowStride;
@@ -83,6 +90,9 @@ export function kmeans_assign_ptr(
   k: i32,
   d: i32
 ): f64 {
+  checkMemRange(xPtr, checkedMul(n, d), 3);
+  checkMemRange(cPtr, checkedMul(k, d), 3);
+  checkMemRange(labelsPtr, n, 2);
   const rowStride = (<usize>d) << 3;
   let inertia: f64 = 0.0;
   for (let i = 0; i < n; i++) {

@@ -11,6 +11,7 @@ import {
   isSymbolNode,
 } from '../guards/is.js';
 import { customsFor } from '../sandbox/customs.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import { factory } from '../factory/factory.js';
 import { accessFactory } from './subset/access.js';
 import type { MathNode, StringOptions } from './Node.js';
@@ -306,6 +307,7 @@ export const createAccessorNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(AccessorNode);
     return AccessorNode;
   },
   { isClass: true, isNode: true },
