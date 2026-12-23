@@ -262,28 +262,219 @@ function parseDMSString(raw: string): number {
     body = body.slice(1).trim();
   }
 
-  // Colon-separated form: D:M or D:M:S
-  const colonMatch = /^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)(?::(\d+(?:\.\d+)?))?$/.exec(body);
-  if (colonMatch !== null) {
-    const d = Number(colonMatch[1]);
-    const m = Number(colonMatch[2]);
-    const s = colonMatch[3] !== undefined ? Number(colonMatch[3]) : 0;
-    return sign * (d + m / 60 + s / 3600);
-  }
-
-  // Symbol-delimited form: D° M' S" or Dd Mm Ss (minutes and seconds optional)
-  const symMatch =
-    /^(\d+(?:\.\d+)?)\s*(?:°|[dD])?(?:\s*(\d+(?:\.\d+)?)\s*(?:['\u2032]|[mM])?)?(?:\s*(\d+(?:\.\d+)?)\s*(?:["\u2033]|[sS])?)?$/.exec(
-      body
-    );
-  if (symMatch !== null && symMatch[1] !== undefined) {
-    const d = Number(symMatch[1]);
-    const m = symMatch[2] !== undefined ? Number(symMatch[2]) : 0;
-    const s = symMatch[3] !== undefined ? Number(symMatch[3]) : 0;
-    return sign * (d + m / 60 + s / 3600);
-  }
+  const parsed = readDmsBody(body);
+  if (parsed !== null) return sign * parsed;
 
   throw new RangeError(`fromDMS: invalid DMS string "${raw}"`);
+}
+
+function isAsciiDigit(text: string, i: number): boolean {
+  const c = text.charCodeAt(i);
+  return c >= 48 && c <= 57;
+}
+
+function isDmsSpace(ch: string): boolean {
+  return /\s/.test(ch);
+}
+
+function isDegreeMark(ch: string | undefined): boolean {
+  return ch === '°' || ch === 'd' || ch === 'D';
+}
+
+function isMinuteMark(ch: string | undefined): boolean {
+  return ch === "'" || ch === '\u2032' || ch === 'm' || ch === 'M';
+}
+
+function isSecondMark(ch: string | undefined): boolean {
+  return ch === '"' || ch === '\u2033' || ch === 's' || ch === 'S';
+}
+
+interface DmsIndex {
+  readonly nextNonSpace: Int32Array;
+  readonly numberEnd: Int32Array;
+  /** End of the leading digit run at `i`, or `-1` when `i` is not a digit. */
+  readonly integerEnd: Int32Array;
+  /** Largest index `<= i` at which a minutes field can end and the rest of the string still matches. */
+  readonly prevMinuteEnd: Int32Array;
+  readonly secStartAt: Int32Array;
+  readonly secEndAt: Int32Array;
+}
+
+/** Precompute whitespace skips and `\d+(?:\.\d+)?` ends so each later check is constant time. */
+function indexDms(body: string): DmsIndex {
+  const n = body.length;
+  const nextNonSpace = new Int32Array(n + 1);
+  nextNonSpace[n] = n;
+  for (let i = n - 1; i >= 0; i--) {
+    nextNonSpace[i] = isDmsSpace(body[i]!) ? nextNonSpace[i + 1]! : i;
+  }
+  const numberEnd = new Int32Array(n);
+  const integerEnd = new Int32Array(n);
+  numberEnd.fill(-1);
+  integerEnd.fill(-1);
+  for (let i = n - 1; i >= 0; i--) {
+    if (!isAsciiDigit(body, i)) continue;
+    integerEnd[i] = i + 1 < n && isAsciiDigit(body, i + 1) ? integerEnd[i + 1]! : i + 1;
+    const intEnd = integerEnd[i]!;
+    if (body.charCodeAt(intEnd) === 46 && isAsciiDigit(body, intEnd + 1)) {
+      let j = intEnd + 2;
+      while (j < n && isAsciiDigit(body, j)) j++;
+      numberEnd[i] = j;
+    } else {
+      numberEnd[i] = intEnd;
+    }
+  }
+  const secStartAt = new Int32Array(n + 1);
+  const secEndAt = new Int32Array(n + 1);
+  secStartAt.fill(-1);
+  secEndAt.fill(-1);
+  for (let i = 0; i <= n; i++) {
+    const start = nextNonSpace[i]!;
+    if (start >= n) continue;
+    const end = numberEnd[start] ?? -1;
+    if (end < 0) continue;
+    const after = nextNonSpace[end]!;
+    if (after === n || (isSecondMark(body[after]) && nextNonSpace[after + 1] === n)) {
+      secStartAt[i] = start;
+      secEndAt[i] = end;
+    }
+  }
+  const minuteEndOk = new Uint8Array(n + 1);
+  for (let end = 1; end <= n; end++) {
+    const after = nextNonSpace[end]!;
+    const markFinishes =
+      isMinuteMark(body[after]) && (secStartAt[after + 1]! >= 0 || after + 1 === n);
+    if (markFinishes || secStartAt[after]! >= 0 || after === n) minuteEndOk[end] = 1;
+  }
+  const prevMinuteEnd = new Int32Array(n + 1);
+  let prev = -1;
+  for (let i = 0; i <= n; i++) {
+    if (minuteEndOk[i] === 1) prev = i;
+    prevMinuteEnd[i] = prev;
+  }
+  return { nextNonSpace, numberEnd, integerEnd, prevMinuteEnd, secStartAt, secEndAt };
+}
+
+/** Longest valid `\d+(?:\.\d+)?` end at `start` that is `<= limit` and accepted by `prevOk`. */
+function longestAcceptedEnd(index: DmsIndex, start: number, prevOk: Int32Array): number {
+  const maxEnd = index.numberEnd[start] ?? -1;
+  if (maxEnd < 0) return -1;
+  const intEnd = index.integerEnd[start]!;
+  if (maxEnd > intEnd) {
+    const frac = prevOk[maxEnd]!;
+    if (frac >= intEnd + 2) return frac;
+  }
+  const whole = prevOk[intEnd]!;
+  return whole > start ? whole : -1;
+}
+
+/** Seconds field through the end of `body`. The number is never shortened: leftover digits cannot finish the string. */
+function secondsToEnd(index: DmsIndex, i: number): { start: number; end: number } | null {
+  const start = index.secStartAt[i]!;
+  if (start < 0) return null;
+  return { start, end: index.secEndAt[i]! };
+}
+
+interface DmsTail {
+  readonly minStart: number;
+  readonly minEnd: number;
+  readonly secStart: number;
+  readonly secEnd: number;
+}
+
+/**
+ * Optional minutes and seconds from `i` through the end, in the same order as the
+ * previous pattern: minutes first, then seconds, then either field alone.
+ */
+function matchDmsTail(body: string, index: DmsIndex, i: number): DmsTail | null {
+  const minStart = index.nextNonSpace[i]!;
+  if (minStart < body.length && (index.numberEnd[minStart] ?? -1) >= 0) {
+    const minEnd = longestAcceptedEnd(index, minStart, index.prevMinuteEnd);
+    if (minEnd > minStart) {
+      const afterMin = index.nextNonSpace[minEnd]!;
+      const finish = (rest: number): DmsTail | null => {
+        const sec = secondsToEnd(index, rest);
+        if (sec !== null) return { minStart, minEnd, secStart: sec.start, secEnd: sec.end };
+        if (rest === body.length) return { minStart, minEnd, secStart: -1, secEnd: -1 };
+        return null;
+      };
+      if (isMinuteMark(body[afterMin])) {
+        const withMark = finish(afterMin + 1);
+        if (withMark !== null) return withMark;
+      }
+      const withoutMark = finish(afterMin);
+      if (withoutMark !== null) return withoutMark;
+    }
+  }
+
+  const sec = secondsToEnd(index, i);
+  if (sec !== null) return { minStart: -1, minEnd: -1, secStart: sec.start, secEnd: sec.end };
+  if (i === body.length) return { minStart: -1, minEnd: -1, secStart: -1, secEnd: -1 };
+  return null;
+}
+
+function dmsValue(body: string, degEnd: number, tail: DmsTail): number {
+  const deg = Number(body.slice(0, degEnd));
+  const min = tail.minStart < 0 ? 0 : Number(body.slice(tail.minStart, tail.minEnd));
+  const sec = tail.secStart < 0 ? 0 : Number(body.slice(tail.secStart, tail.secEnd));
+  return deg + min / 60 + sec / 3600;
+}
+
+/**
+ * Colon form `D:M` / `D:M:S`, otherwise the symbol form `D° M' S"` / `Dd Mm Ss`.
+ * Each field is optional after the degrees, matching the previous patterns.
+ */
+function readDmsBody(body: string): number | null {
+  const index = indexDms(body);
+  const degMax = index.numberEnd[0] ?? -1;
+  if (degMax < 0) return null;
+
+  if (body.charCodeAt(degMax) === 58) {
+    const minStart = degMax + 1;
+    const minEnd = index.numberEnd[minStart] ?? -1;
+    if (minEnd < 0) return null;
+    let sec = 0;
+    let next = minEnd;
+    if (body.charCodeAt(next) === 58) {
+      const secStart = next + 1;
+      const secEnd = index.numberEnd[secStart] ?? -1;
+      if (secEnd < 0) return null;
+      sec = Number(body.slice(secStart, secEnd));
+      next = secEnd;
+    }
+    if (next !== body.length) return null;
+    return Number(body.slice(0, degMax)) + Number(body.slice(minStart, minEnd)) / 60 + sec / 3600;
+  }
+
+  // Degree length is tried longest first, and for each length the degree mark is tried before it is dropped.
+  let matched: number | null = null;
+  const maxEnd = index.numberEnd[0]!;
+  const intEnd = index.integerEnd[0]!;
+  const tryDeg = (degEnd: number): boolean => {
+    const afterDeg = index.nextNonSpace[degEnd]!;
+    if (isDegreeMark(body[afterDeg])) {
+      const tail = matchDmsTail(body, index, afterDeg + 1);
+      if (tail !== null) {
+        matched = dmsValue(body, degEnd, tail);
+        return true;
+      }
+    }
+    const tail = matchDmsTail(body, index, afterDeg);
+    if (tail !== null) {
+      matched = dmsValue(body, degEnd, tail);
+      return true;
+    }
+    return false;
+  };
+  if (maxEnd > intEnd) {
+    for (let end = maxEnd; end > intEnd + 1; end--) {
+      if (tryDeg(end)) return matched;
+    }
+  }
+  for (let end = intEnd; end > 0; end--) {
+    if (tryDeg(end)) return matched;
+  }
+  return null;
 }
 
 /**
