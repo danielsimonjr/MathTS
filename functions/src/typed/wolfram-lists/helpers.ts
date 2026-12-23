@@ -185,7 +185,7 @@ export function extractNumericalValue(value: unknown): number | null {
     if (trimmed.length === 0) return null;
     if (trimmed === 'Infinity' || trimmed === '+Infinity') return Number.POSITIVE_INFINITY;
     if (trimmed === '-Infinity') return Number.NEGATIVE_INFINITY;
-    if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(trimmed)) {
+    if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(trimmed)) {
       const parsed = Number(trimmed);
       if (!Number.isNaN(parsed)) return parsed;
     }
