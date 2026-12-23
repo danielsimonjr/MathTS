@@ -1,6 +1,7 @@
 import { nodeDefaults } from './default-node.js';
 import { isNode } from '../guards/is.js';
 import { factory } from '../factory/factory.js';
+import { installObservedCompile } from '../sandbox/observe-promise.js';
 import type { MathNode, StringOptions } from './Node.js';
 import { jsonTagged, type JsonTagged, forEach, map } from '@danielsimonjr/mathts-core/internal';
 
@@ -217,6 +218,7 @@ export const createBlockNode = /* #__PURE__ */ factory(
       }
     }
 
+    installObservedCompile(BlockNode);
     return BlockNode;
   },
   { isClass: true, isNode: true },
