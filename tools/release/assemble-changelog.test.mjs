@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeFragments, pendingFragments, splitUnreleased } from './assemble-changelog.mjs';
+import {
+  mergeFragments,
+  pendingFragments,
+  readFragment,
+  splitUnreleased,
+} from './assemble-changelog.mjs';
 
 const CHANGELOG = [
   '# Changelog',
@@ -103,6 +108,35 @@ test('the CLI merges a fixture changelog, deletes the fragments, and --check rep
       'consumed fragments are deleted'
     );
     assert.equal(run('--check').status, 0, 'no pending fragments after the merge');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('a fragment that is a link is refused and CHANGELOG.md is left unchanged', async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync, readFileSync, symlinkSync, rmSync } =
+    await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { spawnSync } = await import('node:child_process');
+  const script = new URL('./assemble-changelog.mjs', import.meta.url).pathname;
+  const root = mkdtempSync(join(tmpdir(), 'assemble-link-'));
+  try {
+    const fragments = join(root, 'fragments');
+    mkdirSync(fragments);
+    writeFileSync(join(root, 'CHANGELOG.md'), CHANGELOG);
+    const target = join(root, 'secret.txt');
+    writeFileSync(target, 'poc-fragment-secret\n');
+    symlinkSync(target, join(fragments, '2026-12-23-link.md'));
+    assert.throws(() => readFragment(fragments, '2026-12-23-link.md'), /not a regular file/);
+    const result = spawnSync(process.execPath, [script, '--root', root, '--fragments', fragments], {
+      encoding: 'utf8',
+    });
+    assert.equal(result.status, 1, result.stdout + result.stderr);
+    assert.match(result.stderr, /not a regular file/);
+    const text = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
+    assert.equal(text, CHANGELOG);
+    assert.equal(text.includes('poc-fragment-secret'), false);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
