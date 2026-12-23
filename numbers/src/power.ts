@@ -148,7 +148,9 @@ function parseDecimalText(
   const digits = (match[2] + fraction).replace(/^0+/, '');
   if (digits === '') return undefined;
   let scale = Number(match[4] ?? 0) - fraction.length;
-  const trimmed = digits.replace(/0+$/, '');
+  let trimEnd = digits.length;
+  while (trimEnd > 0 && digits.charCodeAt(trimEnd - 1) === 48) trimEnd--;
+  const trimmed = trimEnd === digits.length ? digits : digits.slice(0, trimEnd);
   scale += digits.length - trimmed.length;
   if (!Number.isSafeInteger(scale)) return undefined;
   return { negative: match[1] === '-', coefficient: BigInt(trimmed), scale };
