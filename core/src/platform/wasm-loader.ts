@@ -79,6 +79,21 @@ export async function sha384OfBuffer(buffer: ArrayBuffer | Uint8Array): Promise<
   return `sha384-${b64}`;
 }
 
+/** Replace the last path segment with `wasm-manifest.json`. A trailing slash is left unchanged. */
+function wasmManifestBeside(wasmPath: string): string {
+  const last = wasmPath.length - 1;
+  if (last < 0) return wasmPath;
+  const tail = wasmPath.charCodeAt(last);
+  if (tail === 47 || tail === 92) return wasmPath;
+  let i = last;
+  while (i >= 0) {
+    const c = wasmPath.charCodeAt(i);
+    if (c === 47 || c === 92) break;
+    i--;
+  }
+  return wasmPath.slice(0, i + 1) + 'wasm-manifest.json';
+}
+
 /**
  * Load the manifest sitting next to the .wasm artefact.
  *
@@ -88,7 +103,7 @@ export async function sha384OfBuffer(buffer: ArrayBuffer | Uint8Array): Promise<
 export async function loadWasmManifest(wasmPath: string): Promise<WasmManifest | null> {
   const isNode = typeof process !== 'undefined' && process.versions?.node !== undefined;
   const cleanPath = wasmPath.replace(/[?#].*$/, '');
-  const manifestPath = cleanPath.replace(/[^/\\]+$/, 'wasm-manifest.json');
+  const manifestPath = wasmManifestBeside(cleanPath);
 
   try {
     if (isNode) {
@@ -254,17 +269,21 @@ interface WasmAbortExports {
 export interface AsScratchAllocator {
   __new: (size: number, id: number) => number;
   __pin?: (ptr: number) => number;
+  /** Releases a pin taken by {@link AsScratchAllocator.__pin} when a scratch region is replaced. */
+  __unpin?: (ptr: number) => void;
 }
 
 const wasmScratchAllocators = new WeakMap<object, AsScratchAllocator>();
 
 /** Record an AssemblyScript module's `__new` allocator for its linear memory. */
 export function registerWasmScratchAllocator(exports: object): void {
-  const rec = exports as { memory?: unknown; __new?: unknown; __pin?: unknown };
+  const rec = exports as { memory?: unknown; __new?: unknown; __pin?: unknown; __unpin?: unknown };
   if (typeof rec.memory === 'object' && rec.memory !== null && typeof rec.__new === 'function') {
     wasmScratchAllocators.set(rec.memory, {
       __new: rec.__new as (size: number, id: number) => number,
       __pin: typeof rec.__pin === 'function' ? (rec.__pin as (ptr: number) => number) : undefined,
+      __unpin:
+        typeof rec.__unpin === 'function' ? (rec.__unpin as (ptr: number) => void) : undefined,
     });
   }
 }

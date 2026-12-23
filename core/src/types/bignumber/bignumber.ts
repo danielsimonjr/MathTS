@@ -8,6 +8,7 @@ import { BIGNUMBER_BRAND, defineTypeMarkers } from '../type-marker.js';
 import { gcdBigInt } from '../bigint-gcd.js';
 import { isFraction } from '../fraction/fraction.js';
 import { jsonTagged, type JsonTagged } from '../json-tag.js';
+import { trimTrailingZeros } from '../../text-format/decimal-text.js';
 
 /**
  * Check if a value is a BigNumber.
@@ -35,7 +36,7 @@ function fixedPointDigits(
   const integer = point <= 0 ? '0' : digits.slice(0, point).padEnd(point, '0');
   let fraction = point < 0 ? '0'.repeat(-point) + digits : digits.slice(point);
   if (places >= 0) fraction = fraction.padEnd(places, '0').slice(0, places);
-  else if (trimFraction) fraction = fraction.replace(/0+$/, '');
+  else if (trimFraction) fraction = trimTrailingZeros(fraction);
   return fraction ? integer + '.' + fraction : integer;
 }
 
@@ -617,7 +618,7 @@ export class BigNumber implements MathTSValue {
       return BigNumber.#allocate(-1, 0n, 0, false, true);
     }
 
-    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/.test(str)) {
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/.test(str)) {
       throw new SyntaxError(`BigNumber cannot parse '${original}'`);
     }
 
@@ -1180,7 +1181,7 @@ export class BigNumber implements MathTSValue {
         scaled >>= 1n;
         exponent++;
       }
-      const tail = scaled.toString(radix).slice(1).replace(/0+$/, '');
+      const tail = trimTrailingZeros(scaled.toString(radix).slice(1));
       return (
         (this._sign < 0 ? '-' : '') +
         prefix +

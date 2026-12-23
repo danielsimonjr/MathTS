@@ -18,6 +18,7 @@
  */
 import { isBigNumber, isNumber } from '../type-guards/is.js';
 import { isInteger, normalizeFormatOptions, type FormatOptions } from '../numeric/number.js';
+import { stripAutoFractionZeros } from './decimal-text.js';
 
 /**
  * Structural contract for the BigNumber values handled by this formatter.
@@ -261,12 +262,7 @@ export function format(value: unknown, options?: unknown): string {
       }
 
       // remove trailing zeros after the decimal point
-      return str.replace(
-        /((\.\d*?)(0+))($|e)/,
-        function (_match: string, _g1: string, digits: string, _g3: string, e: string): string {
-          return digits !== '.' ? digits + e : e;
-        }
-      );
+      return stripAutoFractionZeros(str);
     }
     default:
       throw new Error(
