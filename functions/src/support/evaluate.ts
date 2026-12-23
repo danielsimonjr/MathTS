@@ -59,6 +59,7 @@ import * as activatedFactories from '../factories/index.js';
 import { expressionTransforms as transforms } from '../factories/transform-registry.js';
 import * as typedFns from '../typed/expression-eval-barrel.js';
 import { runWithConfig } from './config-api.js';
+import { expressionBindings, isNamespaceObject } from './expression-capabilities.js';
 
 /**
  * Symbols that build or evaluate other expressions, or that are the typed-function
@@ -175,6 +176,8 @@ const evaluateConstantsAndOverrides: Record<string, unknown> = {
   mwt.amin = transforms.amin = transforms.min;
   // Same object Node.compile and inline map/filter callbacks close over.
   for (const key of EVALUATE_SCOPE_OMIT) delete mwt[key];
+  // A namespace in it would hand the deleted names back (`math.parse`).
+  for (const key of Object.keys(mwt)) if (isNamespaceObject(mwt[key])) delete mwt[key];
 }
 
 /**
@@ -317,7 +320,10 @@ type EvaluateRunner = ReturnType<typeof createEvaluate>;
 
 /** The merged expression namespaces and their evaluators, built on first use (#2682 PR 13). */
 interface ExpressionScopes {
-  /** The sandboxed namespace: every scope layer minus `EVALUATE_SCOPE_OMIT`. */
+  /**
+   * The sandboxed namespace: every scope layer minus `EVALUATE_SCOPE_OMIT`, and minus the
+   * bindings that reach past math values and stateless functions (`expressionBindings`).
+   */
   readonly safe: Record<string, unknown>;
   /** The namespace of the `{ unsafe: true }` paths: every scope layer. */
   readonly unsafe: Record<string, unknown>;
@@ -326,6 +332,18 @@ interface ExpressionScopes {
 }
 
 let expressionScopesCache: ExpressionScopes | undefined;
+
+/** The functions that the denylist holds back, from every layer. No getter of a layer runs. */
+function deniedFunctions(layers: ReadonlyArray<Record<string, unknown>>): Set<unknown> {
+  const denied = new Set<unknown>();
+  for (const layer of layers) {
+    for (const key of EVALUATE_SCOPE_OMIT) {
+      const value: unknown = Object.getOwnPropertyDescriptor(layer, key)?.value;
+      if (typeof value === 'function') denied.add(value);
+    }
+  }
+  return denied;
+}
 
 /**
  * Merge `scopeLayers` (later layers win) into the safe and unsafe namespaces, bind the live
@@ -354,7 +372,10 @@ function expressionScopes(): ExpressionScopes {
     if (typeof value !== 'function' && isUnitName(key)) continue;
     unsafeMathScope[key] = value;
   }
-  const mathScope = omitEvaluateInternals(unsafeMathScope);
+  const mathScope = expressionBindings(
+    omitEvaluateInternals(unsafeMathScope),
+    deniedFunctions(scopeLayers)
+  );
   bindNumericConstants(mathScope);
   bindNumericConstants(unsafeMathScope);
   for (const scope of [mathScope, unsafeMathScope]) {
