@@ -35,6 +35,7 @@ export const COMPAT_INTERNAL_NAMES = [
   "PCG64",
   "PCG64DXSM",
   "SFC64",
+  "SHAPE_FEATURE_COLUMNS",
   "WASM_INTERP_THRESHOLD",
 ] as const;
 

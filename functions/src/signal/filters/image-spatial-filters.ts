@@ -51,7 +51,8 @@ export interface TotalVariationFilterOptions {
   method?: 'isotropic' | 'anisotropic';
 }
 
-interface ParsedSpatial {
+/** A 1-D or 2-D input as flat row-major data (internal, shared by the Wolfram filters). */
+export interface ParsedSpatial {
   is2D: boolean;
   rows: number;
   cols: number;
@@ -83,7 +84,8 @@ function isNumericTypedArray(x: unknown): x is NumericTypedArray {
   );
 }
 
-function parseSpatialData(fn: string, data: unknown): ParsedSpatial {
+/** Read 1-D or 2-D numeric data into a flat buffer (internal). */
+export function parseSpatialData(fn: string, data: unknown): ParsedSpatial {
   if (isNumericTypedArray(data)) {
     const n = data.length;
     assertAllocSize(fn, [n]);
@@ -136,7 +138,11 @@ function parseSpatialData(fn: string, data: unknown): ParsedSpatial {
   return { is2D: false, rows: 1, cols: n, flat };
 }
 
-function formatSpatialOutput(parsed: ParsedSpatial, out: Float64Array): number[] | number[][] {
+/** Give a flat result the 1-D or 2-D shape of its input (internal). */
+export function formatSpatialOutput(
+  parsed: ParsedSpatial,
+  out: Float64Array
+): number[] | number[][] {
   if (!parsed.is2D) return Array.from(out);
   const { rows, cols } = parsed;
   const mat = new Array<number[]>(rows);
@@ -153,7 +159,8 @@ function clampIdx(i: number, n: number): number {
   return i < 0 ? 0 : i >= n ? n - 1 : i;
 }
 
-function parseGaussianScale(
+/** Read a radius or a `[radius, sigma]` pair (internal). */
+export function parseGaussianScale(
   fn: string,
   scale: GaussianScaleSpec
 ): { radius: number; sigma: number } {
@@ -180,7 +187,8 @@ function parseGaussianScale(
   throw new TypeError(`${fn}: radius must be a positive number or [radius, sigma] pair`);
 }
 
-function gaussianKernels(
+/** Sampled Gaussian and its first and second derivative kernels (internal). */
+export function gaussianKernels(
   radius: number,
   sigma: number
 ): { g0: Float64Array; g1: Float64Array; g2: Float64Array } {
@@ -229,7 +237,7 @@ function gaussianKernels(
 }
 
 /** 1-D convolution with replicate ("Fixed") padding using symmetric kernel centered at `radius`. */
-function convolve1DReplicate(
+export function convolve1DReplicate(
   src: Float64Array,
   n: number,
   kernel: Float64Array,
@@ -247,7 +255,7 @@ function convolve1DReplicate(
 }
 
 /** Separable 2-D convolution (`rowKernel` along columns, `colKernel` along rows) with replicate padding. */
-function convolve2DSeparable(
+export function convolve2DSeparable(
   flat: Float64Array,
   rows: number,
   cols: number,

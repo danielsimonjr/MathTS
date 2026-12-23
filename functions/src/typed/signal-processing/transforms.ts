@@ -189,6 +189,9 @@ function dwtValue(x: ScientificVector, wavelet?: string) {
 
 function dwtArray(x: number[], wavelet: string = 'haar'): { approx: number[]; detail: number[] } {
   const n: i32 = x.length;
+  if (x.some((v) => typeof v !== 'number')) {
+    throw new TypeError('dwt: expected a 1-D numeric signal (use wave2d for an image)');
+  }
   if (n < 2) throw new Error('dwt: signal must have at least 2 samples');
 
   const half: i32 = Math.floor(n / 2);

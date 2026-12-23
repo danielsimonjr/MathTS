@@ -1,0 +1,3 @@
+### Added
+
+- **Image processing, part 3 (#1673):** `@danielsimonjr/mathts-functions` has the SciPy functions `rankFilter`, `percentileFilter`, `vectorizedFilter`, `prewitt`, `whiteTophat`, `iterateStructure` and the labelled reductions (`labeledSum`, `labeledMean`, ...), the Mathcad functions `kirsch`, `roberts`, `robinson3`, `robinson5`, `rgbToHsv`, `rgbToYcbcr`, `quantfilt`, `matdeconv` and others, and the Wolfram image functions `morphologicalComponents`, `skeletonTransform`, `pruning`, `selectComponents`, `localAdaptiveBinarize`, `nonlocalMeansFilter`, `inpaint`, `removeBackground`, `randomImage` and others.

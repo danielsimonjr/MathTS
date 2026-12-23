@@ -18,7 +18,7 @@
     "tensor/package.json": 2304,
     "autograd/dist/index.js": 75776,
     "autograd/package.json": 2304,
-    "functions/dist/index.js": 5767168,
+    "functions/dist/index.js": 6160384,
     "functions/dist/subpath-evaluate.js": 2686976,
     "functions/dist/dot.js": 256,
     "functions/dist/factories/internal.js": 983040,
@@ -56,7 +56,7 @@
     "statistics/dist/internal.js": 25088,
     "statistics/dist/native.js": 129024,
     "statistics/dist/analysis.js": 2555904,
-    "signal/dist/index.js": 3584,
+    "signal/dist/index.js": 4352,
     "signal/package.json": 2304,
     "parallel/dist/index.js": 122880,
     "parallel/dist/worker.js": 35328,
@@ -294,13 +294,13 @@
       "label": "compat create(all)",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "node",
-      "maxBytes": 7208960
+      "maxBytes": 7471104
     },
     {
       "label": "compat create(all) browser",
       "import": "import { create, all } from '@danielsimonjr/mathts-compat';",
       "platform": "browser",
-      "maxBytes": 7208960
+      "maxBytes": 7471104
     }
   ]
 }

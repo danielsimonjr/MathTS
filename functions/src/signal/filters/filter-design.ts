@@ -132,13 +132,45 @@ export function sinc(x: unknown): unknown {
 export type FirWindowSpec =
   string | readonly [string, ...number[]] | readonly number[] | Float64Array;
 
-/** SciPy `kaiser_atten(numtaps, width)`: approximate stopband attenuation in dB. */
+function assertKaiserNumber(fn: string, name: string, v: unknown): void {
+  if (typeof v !== 'number') {
+    throw new TypeError(`${fn}: ${name} must be a number (got ${typeof v})`);
+  }
+  if (!Number.isFinite(v)) {
+    throw new RangeError(`${fn}: ${name} must be finite (got ${v})`);
+  }
+}
+
+/**
+ * Attenuation in dB of a Kaiser-window FIR filter with `numtaps` taps and transition width
+ * `width`, matching `scipy.signal.kaiser_atten(numtaps, width)` (Kaiser's formula
+ * `2.285 (numtaps - 1) pi width + 7.95`).
+ *
+ * @param numtaps - Number of FIR taps
+ * @param width - Transition width as a fraction of the Nyquist frequency
+ * @returns Attenuation of the ripple (dB)
+ * @example
+ * kaiserAtten(211, 0.0375); // 64.48099630593983
+ */
 export function kaiserAtten(numtaps: number, width: number): number {
+  if (Number.isNaN(numtaps) || Number.isNaN(width)) return NaN;
+  assertKaiserNumber('kaiserAtten', 'numtaps', numtaps);
+  assertKaiserNumber('kaiserAtten', 'width', width);
   return 2.285 * (numtaps - 1) * Math.PI * width + 7.95;
 }
 
-/** SciPy `kaiser_beta(a)`: Kaiser shape parameter `beta` for stopband attenuation `a` (dB). */
+/**
+ * Kaiser window shape parameter `beta` for the stopband attenuation `a` (positive, dB),
+ * matching `scipy.signal.kaiser_beta(a)`. The result is `0` (a rectangular window) for `a <= 21`.
+ *
+ * @param a - Desired attenuation in the stopband and maximum ripple in the passband (dB)
+ * @returns Shape parameter for a Kaiser window; `NaN` for a `NaN` argument
+ * @example
+ * kaiserBeta(65); // 6.20426
+ */
 export function kaiserBeta(a: number): number {
+  if (Number.isNaN(a)) return NaN;
+  assertKaiserNumber('kaiserBeta', 'a', a);
   if (a > 50) return 0.1102 * (a - 8.7);
   if (a > 21) return 0.5842 * Math.pow(a - 21, 0.4) + 0.07886 * (a - 21);
   return 0;
@@ -498,6 +530,14 @@ export function filtic(b: Vec, a: Vec, y: Vec, x?: Vec): number[] {
   }
   return zi;
 }
+
+/**
+ * SciPy name of {@link filtic}: initial conditions for {@link lfilter} from past outputs `y` and
+ * past inputs `x`, most recent first (`scipy.signal.lfiltic(b, a, y, x=None)`).
+ *
+ * This is not {@link lfilterZi}, which gives the steady state of a unit step.
+ */
+export const lfiltic = filtic;
 
 /** Result of {@link lfilter} when initial filter state `zi` is supplied. */
 export interface LfilterStateResult {

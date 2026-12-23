@@ -74,7 +74,7 @@ export interface BurstinterpolantOptions {
 }
 
 /** Draws a Poisson-distributed integer with mean `lambda >= 0` (Knuth + normal approx for large lambda). */
-function drawPoisson(lambda: number, rng: () => number): number {
+export function drawPoisson(lambda: number, rng: () => number): number {
   if (lambda <= 0) return 0;
   if (lambda < 30) {
     const L = Math.exp(-lambda);

@@ -139,7 +139,8 @@ export interface ScaledSosResult {
 // Internal helpers
 // ---------------------------------------------------------------------------
 
-function readVec(fn: string, x: RealVec | VectorMatrix): number[] {
+/** Read a vector or a single row/column matrix as numbers (internal). */
+export function readVec(fn: string, x: RealVec | VectorMatrix): number[] {
   return numberVector(fn, matrixVector(x) ? vectorMatrixEntries(fn, x) : x);
 }
 
@@ -150,7 +151,7 @@ function stripTrailingZeros(arr: readonly number[], tol = 0): number[] {
 }
 
 /** Evaluate real polynomial `c[0] + c[1] z^{-1} + ...` at `z = e^{jw}` -> `{ re, im }`. */
-function evalDigitalPoly(c: readonly number[], w: number): { re: number; im: number } {
+export function evalDigitalPoly(c: readonly number[], w: number): { re: number; im: number } {
   let re = 0;
   let im = 0;
   for (let k = 0; k < c.length; k++) {
@@ -170,7 +171,8 @@ function evalDigitalH(b: readonly number[], a: readonly number[], w: number): Co
   return cDiv(new Complex(num.re, num.im), new Complex(den.re, den.im));
 }
 
-function resolveDigitalFreqGrid(
+/** Resolve the `worN`, `whole` and `fs` arguments of a digital response (internal). */
+export function resolveDigitalFreqGrid(
   fn: string,
   worN: number | RealVec | undefined,
   opts: DigitalResponseOptions | undefined
@@ -260,6 +262,35 @@ function roundHalfToEven(x: number): number {
 }
 
 /**
+ * The logarithmic grid of `scipy.signal.findfreqs` that spans the zeros `tz` and poles `ep` of
+ * an analog system (internal: {@link freqs}, `findfreqs` and `freqsZpk` share it).
+ */
+export function logFrequencyGrid(
+  tz: readonly Complex[],
+  ep: readonly Complex[],
+  n: number
+): number[] {
+  const poles = ep.length === 0 ? [new Complex(-1000, 0)] : ep;
+  const ez = poles
+    .filter((p) => p.im >= 0)
+    .concat(tz.filter((z) => Math.hypot(z.re, z.im) < 1e5 && z.im >= 0));
+  if (ez.length === 0) {
+    throw new RangeError('findfreqs: the system has no pole or zero in the upper half-plane');
+  }
+  let maxVal = -Infinity;
+  let minVal = Infinity;
+  for (const r of ez) {
+    const integ = Math.hypot(r.re, r.im) < 1e-10 ? 1 : 0;
+    maxVal = Math.max(maxVal, 3 * Math.abs(r.re + integ) + 1.5 * r.im);
+    minVal = Math.min(minVal, Math.abs(r.re + integ) + 2 * r.im);
+  }
+  const hfreq = roundHalfToEven(Math.log10(maxVal) + 0.5);
+  const lfreq = roundHalfToEven(Math.log10(0.1 * minVal) - 0.5);
+  if (n === 1) return [Math.pow(10, lfreq)];
+  return Array.from({ length: n }, (_, i) => Math.pow(10, lfreq + ((hfreq - lfreq) * i) / (n - 1)));
+}
+
+/**
  * Analog filter frequency response `H(jw) = B(jw) / A(jw)`, matching
  * `scipy.signal.freqs(b, a, worN=200)` and MATLAB `freqs`.
  *
@@ -291,34 +322,7 @@ export function freqs(
     }
     assertAllocSize('freqs', [worN]);
     if (worN === 0) return { w: [], h: [], H: [] };
-    // Exact scipy.signal.findfreqs algorithm.
-    let ep = polyRootsAberth(av);
-    const tz = polyRootsAberth(bv);
-    if (ep.length === 0) ep = [new Complex(-1000, 0)];
-    const ez: Complex[] = [];
-    for (const p of ep) {
-      if (p.im >= 0) ez.push(p);
-    }
-    for (const z of tz) {
-      if (Math.hypot(z.re, z.im) < 1e5 && z.im >= 0) ez.push(z);
-    }
-    let maxVal = -Infinity;
-    let minVal = Infinity;
-    for (const r of ez) {
-      const integ = Math.hypot(r.re, r.im) < 1e-10 ? 1 : 0;
-      const hi = 3 * Math.abs(r.re + integ) + 1.5 * r.im;
-      const lo = Math.abs(r.re + integ) + 2 * r.im;
-      if (hi > maxVal) maxVal = hi;
-      if (lo < minVal) minVal = lo;
-    }
-    const hfreq = roundHalfToEven(Math.log10(maxVal) + 0.5);
-    const lfreq = roundHalfToEven(Math.log10(0.1 * minVal) - 0.5);
-    w =
-      worN === 1
-        ? [Math.pow(10, lfreq)]
-        : Array.from({ length: worN }, (_, i) =>
-            Math.pow(10, lfreq + ((hfreq - lfreq) * i) / (worN - 1))
-          );
+    w = logFrequencyGrid(polyRootsAberth(bv), polyRootsAberth(av), worN);
   } else {
     w = numberVector('freqs', worN);
   }
@@ -371,6 +375,11 @@ export function freqz_sos(
   });
   return { w: wOut, h };
 }
+
+/**
+ * Legacy SciPy name of {@link freqz_sos} (`scipy.signal.sosfreqz`); both names are one function.
+ */
+export const sosfreqz = freqz_sos;
 
 // ---------------------------------------------------------------------------
 // Time responses & effective length: `impzlength`, `impz`, `stepz`

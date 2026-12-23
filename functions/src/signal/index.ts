@@ -513,3 +513,115 @@ export type {
   XspectrogramResult,
   XwvdResult,
 } from './time-frequency.js';
+
+// #1697: filtering API and filter design, part 2.
+export { kaiserAtten, kaiserBeta, lfiltic } from './filters/filter-design.js';
+export {
+  bilinearZpk,
+  lp2bpZpk,
+  lp2bsZpk,
+  lp2hpZpk,
+  lp2lpZpk,
+} from './filters/filter-transforms.js';
+export { sosfiltZi } from './filters/iir-design.js';
+export { bandStopObj, gammatone, iircomb } from './filters/iir-comb-gammatone.js';
+export type {
+  BandStopFamily,
+  GammatoneOptions,
+  IircombOptions,
+} from './filters/iir-comb-gammatone.js';
+export { firwin2d, minimumPhase } from './filters/fir-2d-minimum-phase.js';
+export type { Firwin2dOptions, MinimumPhaseOptions } from './filters/fir-2d-minimum-phase.js';
+export { whittakerHenderson } from './filters/whittaker-henderson.js';
+export type {
+  WhittakerHendersonOptions,
+  WhittakerHendersonResult,
+} from './filters/whittaker-henderson.js';
+export { cheby, iirhigh, iirlow, iirpass, iirstop } from './filters/mathcad-iir.js';
+export type {
+  MathcadChebyOptions,
+  MathcadIirOptions,
+  MathcadIirOutput,
+  MathcadIirResult,
+  MathcadPrototype,
+} from './filters/mathcad-iir.js';
+export {
+  BiquadraticFilterModel,
+  DifferentiatorFilter,
+  EquirippleFilterKernel,
+  FrequencySamplingFilterKernel,
+  HilbertFilter,
+} from './filters/wolfram-filter-design.js';
+export type {
+  BiquadraticFilterModelResult,
+  BiquadraticGainType,
+  BiquadraticType,
+  EquirippleSpec,
+  EquirippleType,
+  FilterWindow,
+} from './filters/wolfram-filter-design.js';
+export {
+  CornerFilter,
+  EntropyFilter,
+  KuwaharaFilter,
+  MaxFilter,
+  MinFilter,
+  RidgeFilter,
+} from './filters/wolfram-neighborhood-filters.js';
+export type {
+  CornerFilterOptions,
+  CornerMethod,
+  NeighborhoodRadius,
+} from './filters/wolfram-neighborhood-filters.js';
+export { sosfreqz } from './systems/system-analysis.js';
+export { findfreqs, freqsZpk, freqzZpk, sos2zpk } from './systems/zpk-responses.js';
+export type { FindfreqsKind } from './systems/zpk-responses.js';
+export {
+  invres,
+  invresz,
+  normalizeTransferFunction,
+  uniqueRoots,
+} from './systems/partial-fractions.js';
+export type {
+  InvresResult,
+  NormalizedTransferFunction,
+  RootGroupOptions,
+  RootReduction,
+  UniqueRootsResult,
+} from './systems/partial-fractions.js';
+export { zp2ss } from './systems/zp2ss.js';
+export { cascade, ctf, ctf2zp, ctffilt, sos2ctf, zp2ctf } from './systems/ctf.js';
+export type {
+  CascadeOptions,
+  CtfInput,
+  CtfOptions,
+  CtfScale,
+  CtfSections,
+  CtffiltOptions,
+  CtffiltStateResult,
+  ScaledCtfSections,
+  Zp2CtfOptions,
+} from './systems/ctf.js';
+export { zerophase } from './systems/zerophase.js';
+export type { ZerophaseResult } from './systems/zerophase.js';
+export { correlate2d, correlationLags, orderFilter, sepfir2d } from './correlation/correlate-2d.js';
+export type { Correlate2dBoundary, Correlate2dOptions } from './correlation/correlate-2d.js';
+export { hilbert2 } from './transforms/hilbert-2d.js';
+export type { Hilbert2Options } from './transforms/hilbert-2d.js';
+export {
+  checkCOLA,
+  checkNOLA,
+  KaiserBesselWindow,
+  maxLenSeq,
+} from './windows-waveforms/overlap-mls.js';
+export type {
+  MaxLenSeqOptions,
+  MaxLenSeqResult,
+  OverlapWindow,
+} from './windows-waveforms/overlap-mls.js';
+export { WaveletFilterCoefficients } from './wavelets/wavelet-filter-coefficients.js';
+export type {
+  WaveletFamily,
+  WaveletFilterType,
+  WaveletSpec,
+} from './wavelets/wavelet-filter-coefficients.js';
