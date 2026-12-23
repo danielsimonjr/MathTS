@@ -254,17 +254,20 @@ interface WasmAbortExports {
 export interface AsScratchAllocator {
   __new: (size: number, id: number) => number;
   __pin?: (ptr: number) => number;
+  __unpin?: (ptr: number) => void;
 }
 
 const wasmScratchAllocators = new WeakMap<object, AsScratchAllocator>();
 
 /** Record an AssemblyScript module's `__new` allocator for its linear memory. */
 export function registerWasmScratchAllocator(exports: object): void {
-  const rec = exports as { memory?: unknown; __new?: unknown; __pin?: unknown };
+  const rec = exports as { memory?: unknown; __new?: unknown; __pin?: unknown; __unpin?: unknown };
   if (typeof rec.memory === 'object' && rec.memory !== null && typeof rec.__new === 'function') {
     wasmScratchAllocators.set(rec.memory, {
       __new: rec.__new as (size: number, id: number) => number,
       __pin: typeof rec.__pin === 'function' ? (rec.__pin as (ptr: number) => number) : undefined,
+      __unpin:
+        typeof rec.__unpin === 'function' ? (rec.__unpin as (ptr: number) => void) : undefined,
     });
   }
 }

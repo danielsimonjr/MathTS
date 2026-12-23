@@ -82,9 +82,19 @@ interface ScratchRegion {
   ptr: number;
   capacity: number;
   managed: boolean;
+  release?: () => void;
 }
 
 let scratchRegions = new WeakMap<WebAssembly.Memory, ScratchRegion>();
+const scratchReleases = new Set<() => void>();
+
+function releaseScratchRegion(region: ScratchRegion | undefined): void {
+  if (!region?.release) return;
+  const release = region.release;
+  region.release = undefined;
+  scratchReleases.delete(release);
+  release();
+}
 
 function ensureScratch(mem: WebAssembly.Memory, need: number): number {
   if (!Number.isInteger(need) || need < 0 || need > MAX_WASM_SCRATCH_BYTES) {
@@ -111,9 +121,17 @@ function ensureScratch(mem: WebAssembly.Memory, need: number): number {
     const rawPtr = alloc.__new(allocBytes, 1) >>> 0;
     const ptr = alloc.__pin ? alloc.__pin(rawPtr) >>> 0 : rawPtr;
     if (ptr + need > mem.buffer.byteLength) {
+      if (alloc.__unpin) alloc.__unpin(ptr);
       throw new RangeError('ensureWasmScratch: allocated scratch exceeds linear memory');
     }
-    scratchRegions.set(mem, { ptr, capacity: allocBytes, managed: true });
+    releaseScratchRegion(existing);
+    const release = alloc.__unpin
+      ? () => {
+          alloc.__unpin?.(ptr);
+        }
+      : undefined;
+    if (release) scratchReleases.add(release);
+    scratchRegions.set(mem, { ptr, capacity: allocBytes, managed: true, release });
     return ptr;
   }
 
@@ -151,6 +169,8 @@ export function ensureWasmScratch(mem: WasmMemoryHandle, need: number): number {
  * automatically.
  */
 export function resetElementwiseScratch(): void {
+  for (const release of scratchReleases) release();
+  scratchReleases.clear();
   scratchRegions = new WeakMap();
 }
 
