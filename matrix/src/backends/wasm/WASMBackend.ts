@@ -276,12 +276,20 @@ class AsAllocCache {
   }
 }
 
+const MAX_AS_BYTE_LENGTH = 0x7fffffff;
+
 function allocHeader<T extends Float64Array | Int32Array>(
   module: AsModule,
   length: number,
   opts: { shift: number; typeId: number; Ctor: new (b: ArrayBuffer, o: number, l: number) => T }
 ): { headerPtr: number; bufferPtr: number; view: T; length: number } {
-  const byteLength = length << opts.shift;
+  const elementBytes = 1 << opts.shift;
+  const byteLength = length * elementBytes;
+  if (!Number.isInteger(length) || length < 0 || byteLength > MAX_AS_BYTE_LENGTH) {
+    throw new RangeError(
+      `allocHeader: buffer length ${length} (${byteLength} bytes) exceeds WASM32 limit`
+    );
+  }
   const { headerPtr, bufferPtr, view } = allocAsTypedView(
     module,
     byteLength,
@@ -584,14 +592,21 @@ export class WASMBackend implements MatrixBackend {
   // =========================================================================
 
   multiply(a: DenseMatrix, b: DenseMatrix): DenseMatrix {
+    if (a.cols !== b.rows) {
+      throw new Error(`Cannot multiply ${a.rows}×${a.cols} matrix with ${b.rows}×${b.cols} matrix`);
+    }
     // Same metric and threshold as BackendManager.multiply: flops = rows(A)·cols(A)·cols(B)
     // against the live backends.wasm.operationThresholds.multiply (13,824 by default), or the
     // WASM element threshold when that table omits it, as the manager does (#2677).
     // matmul is the one op where the SIMD kernel wins (9–12×); opt into WASM explicitly.
     const { wasm } = getConfig().backends;
+    const outElems = a.rows * b.cols;
     if (
       !this.isReady() ||
-      a.rows * a.cols * b.cols < (wasm.operationThresholds?.multiply ?? wasm.threshold)
+      a.rows * a.cols * b.cols < (wasm.operationThresholds?.multiply ?? wasm.threshold) ||
+      a.rows * a.cols * 8 > MAX_AS_BYTE_LENGTH ||
+      b.rows * b.cols * 8 > MAX_AS_BYTE_LENGTH ||
+      outElems * 8 > MAX_AS_BYTE_LENGTH
     ) {
       return jsBackend.multiply(a, b);
     }
@@ -599,7 +614,7 @@ export class WASMBackend implements MatrixBackend {
     const mod = this.wasmModule!;
     const aAlloc = writeAsFloat64Array(this.allocCache, mod, denseContiguousData(a));
     const bAlloc = writeAsFloat64Array(this.allocCache, mod, denseContiguousData(b));
-    const rAlloc = allocAsFloat64Array(this.allocCache, mod, a.rows * b.cols);
+    const rAlloc = allocAsFloat64Array(this.allocCache, mod, outElems);
     try {
       // Use the SIMD (f64x2) ptr kernel — ~4-5x the scalar matrix_multiply and the JS
       // backend at 256²+. Pointer ABI takes raw data pointers (bufferPtr), not headers.

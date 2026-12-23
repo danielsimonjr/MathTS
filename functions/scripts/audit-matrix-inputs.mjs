@@ -171,7 +171,7 @@ async function check({ name, fixtureIndex, tableStorage }) {
       const scope = Object.fromEntries(boxed().map((v, i) => [names[i], v]));
       const source = name + '(' + names.join(',') + ')';
       if (name === 'chiSquareTest' || name === 'shapiroWilkTest') {
-        // The default evaluator rejects Promise results for arrays and matrices.
+        // The default evaluator refuses an asynchronous function in the call.
         // Trusted expressions return the Promise, whose numerical value is compared below.
         for (const operands of [args, directArgs]) {
           const input = Object.fromEntries(operands.map((v, i) => [names[i], v]));
@@ -179,10 +179,10 @@ async function check({ name, fixtureIndex, tableStorage }) {
           try {
             math.evaluate(source, input);
           } catch (error) {
-            if (!String(error?.message).includes('cannot return a host object')) throw error;
+            if (!String(error?.message).includes('asynchronous')) throw error;
             refused = true;
           }
-          if (!refused) throw new Error('Expected the sandbox to reject the Promise result');
+          if (!refused) throw new Error('Expected the sandbox to refuse the asynchronous call');
         }
         return math.evaluate(source, scope, { unsafe: true });
       }

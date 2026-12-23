@@ -1,4 +1,5 @@
 import { scaledDiagonalProduct } from '../matrix-kernels/diagonal-product';
+import { checkedMul } from '../ops/bounds';
 
 /**
  * Polynomial hot-loop kernels — AssemblyScript parity port.
@@ -292,14 +293,15 @@ function householderQRSolve(a: Float64Array, n: i32, k: i32, b: Float64Array): b
  * or a length-1 array containing NaN on rank-deficient input.
  */
 export function poly_fit_f64(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array {
-  const n: i32 = xs.length;
-  const k: i32 = degree + 1;
   const nanResult = new Float64Array(1);
   nanResult[0] = NaN;
+  if (degree < 0 || degree >= 0x7fffffff) return nanResult;
+  const n: i32 = xs.length;
+  const k: i32 = degree + 1;
   if (n < k || k <= 0 || n != ys.length) return nanResult;
 
   // Build Vandermonde matrix (n × k), row-major.
-  const a = new Float64Array(n * k);
+  const a = new Float64Array(checkedMul(n, k));
   for (let i: i32 = 0; i < n; i++) {
     const x: f64 = xs[i];
     let xpow: f64 = 1.0;
@@ -330,14 +332,15 @@ export function poly_fit_f64(xs: Float64Array, ys: Float64Array, degree: i32): F
  * or a length-1 NaN array on rank-deficient input.
  */
 export function cheb_fit_f64(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array {
-  const n: i32 = xs.length;
-  const k: i32 = degree + 1;
   const nanResult = new Float64Array(1);
   nanResult[0] = NaN;
+  if (degree < 0 || degree >= 0x7fffffff) return nanResult;
+  const n: i32 = xs.length;
+  const k: i32 = degree + 1;
   if (n < k || k <= 0 || n != ys.length) return nanResult;
 
   // Build Chebyshev Vandermonde (n × k), row-major.
-  const a = new Float64Array(n * k);
+  const a = new Float64Array(checkedMul(n, k));
   for (let i: i32 = 0; i < n; i++) {
     const x: f64 = xs[i];
     let tPrev: f64 = 1.0;
@@ -372,14 +375,15 @@ export function cheb_fit_f64(xs: Float64Array, ys: Float64Array, degree: i32): F
  * or a length-1 NaN array on rank-deficient input.
  */
 export function legendre_fit_f64(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array {
-  const n: i32 = xs.length;
-  const k: i32 = degree + 1;
   const nanResult = new Float64Array(1);
   nanResult[0] = NaN;
+  if (degree < 0 || degree >= 0x7fffffff) return nanResult;
+  const n: i32 = xs.length;
+  const k: i32 = degree + 1;
   if (n < k || k <= 0 || n != ys.length) return nanResult;
 
   // Build Legendre Vandermonde (n × k), row-major.
-  const a = new Float64Array(n * k);
+  const a = new Float64Array(checkedMul(n, k));
   for (let i: i32 = 0; i < n; i++) {
     const x: f64 = xs[i];
     let pPrev: f64 = 1.0;
