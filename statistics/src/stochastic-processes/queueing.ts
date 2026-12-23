@@ -98,14 +98,6 @@ export interface NetworkQueuePropertiesResult {
 // ---------------------------------------------------------------------------
 
 /**
- * Compute the Erlang B blocking (loss) probability for an `M/M/c/c` loss system
- * with `c` servers and offered traffic intensity `a = lambda / mu >= 0`.
- *
- * Uses the exact overflow-free recursion `B(0, a) = 1`,
- * `B(k, a) = a * B(k - 1, a) / (k + a * B(k - 1, a))` for non-negative integers `c`,
- * and the exact incomplete-gamma continuation for non-integer real `c > 0`.
- */
-/**
  * Largest integer server count that `ErlangB` evaluates with the stepwise recurrence.
  * `ErlangB(1e7, 3)` took about 70 ms. Above this count, and for any count that is not a
  * safe integer, the recurrence cannot finish: once the index reaches `2^53`, `k++` no
@@ -122,6 +114,14 @@ function erlangBFromGamma(servers: number, traffic: number): number {
   return Math.exp(logNum) / q;
 }
 
+/**
+ * Compute the Erlang B blocking (loss) probability for an `M/M/c/c` loss system
+ * with `c` servers and offered traffic intensity `a = lambda / mu >= 0`.
+ *
+ * Uses the exact overflow-free recursion `B(0, a) = 1`,
+ * `B(k, a) = a * B(k - 1, a) / (k + a * B(k - 1, a))` for non-negative integers `c`,
+ * and the exact incomplete-gamma continuation for non-integer real `c > 0`.
+ */
 export function ErlangB(c: number, a: number): number {
   const servers = assertNonNegativeFinite(c, 'c', 'ErlangB');
   const traffic = assertNonNegativeFinite(a, 'a', 'ErlangB');
