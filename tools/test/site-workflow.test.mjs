@@ -124,11 +124,21 @@ test('the deploy checks come in order: allowlist, npm version, push, live site',
 
 test('the wait bounds and the site URL are workflow settings, not literals in the steps', () => {
   assert.match(site.env.SITE_URL, /^https:\/\//);
+  assert.match(site.env.NPM_WAIT_ATTEMPTS, /^\d+$/);
   assert.match(site.env.WAIT_ATTEMPTS, /^\d+$/);
   assert.match(site.env.WAIT_SECONDS, /^\d+$/);
   for (const s of site.jobs.deploy.steps) {
     assert.doesNotMatch(s.run ?? '', /danielsimonjr\.com/, `"${s.name}" holds the site URL`);
   }
+});
+
+test('the npm wait outlasts registry lag and both waits fit the deploy timeout', () => {
+  const seconds = Number(site.env.WAIT_SECONDS);
+  const npmWait = Number(site.env.NPM_WAIT_ATTEMPTS) * seconds;
+  const liveWait = Number(site.env.WAIT_ATTEMPTS) * seconds;
+  // functions@0.92.0 took over 8 minutes to appear on npm, and a 5 minute wait failed.
+  assert.ok(npmWait >= 15 * 60, `npm wait is ${npmWait} s`);
+  assert.ok(site.jobs.deploy['timeout-minutes'] * 60 >= npmWait + liveWait + 5 * 60);
 });
 
 test('release.yml grants the write that publish.yml passes to the site job', () => {
@@ -182,6 +192,7 @@ function runStep(sb, text, env = {}) {
     env: {
       ...process.env,
       [PATH_KEY]: `${sb.bin}${delimiter}${process.env[PATH_KEY]}`,
+      NPM_WAIT_ATTEMPTS: '3',
       WAIT_ATTEMPTS: '3',
       WAIT_SECONDS: '0',
       GITHUB_SHA: '0123456789abcdef0123456789abcdef01234567',
@@ -334,7 +345,7 @@ bashTest('npm check: fails after the bounded tries when the site is ahead of npm
     writeSite(sb.dir);
     const r = runStep(sb, runOf('deploy', NPM), { ...ID, ...stubNpm(sb, ['1.2.2']) });
     assert.notEqual(r.status, 0);
-    assert.equal(calls(sb), 3, 'exactly WAIT_ATTEMPTS tries');
+    assert.equal(calls(sb), 3, 'exactly NPM_WAIT_ATTEMPTS tries');
     assert.match(r.stdout + r.stderr, /latest version of @scope\/pkg on npm is '1\.2\.2'/);
   } finally {
     sb.done();
