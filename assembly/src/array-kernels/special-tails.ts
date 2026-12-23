@@ -11,9 +11,11 @@
  * remain the default.
  */
 
+import { checkPairPtr } from '../ops/bounds';
 import { chebyshevT, legendreP } from '../ops/special';
 
 export function chebyshev_t_ptr(order: f64, inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, chebyshevT(order, load<f64>(inPtr + off)));
@@ -21,6 +23,7 @@ export function chebyshev_t_ptr(order: f64, inPtr: usize, outPtr: usize, n: i32)
 }
 
 export function legendre_p_ptr(order: f64, inPtr: usize, outPtr: usize, n: i32): void {
+  checkPairPtr(inPtr, outPtr, n);
   for (let i = 0; i < n; i++) {
     const off = (<usize>i) << 3;
     store<f64>(outPtr + off, legendreP(order, load<f64>(inPtr + off)));

@@ -4,6 +4,8 @@
  * Pointer ABI over linear memory; caller owns all buffers.
  */
 
+import { checkMemRange, failBounds } from './bounds';
+
 /**
  * CSR sparse matrix-vector multiply: `y = A * x`.
  * - `valPtr`: `nnz` f64 non-zero values
@@ -20,12 +22,23 @@ export function csr_matvec_ptr(
   yPtr: usize,
   rows: i32
 ): void {
+  if (rows <= 0) return;
+  checkMemRange(rowPtr, rows + 1, 2);
+  checkMemRange(yPtr, rows, 3);
+  const nnz = load<i32>(rowPtr + ((<usize>rows) << 2));
+  if (nnz < 0) failBounds();
+  checkMemRange(valPtr, nnz, 3);
+  checkMemRange(colPtr, nnz, 2);
+  const memLimit: u64 = (<u64>memory.size()) << 16;
+  const xBase: u64 = <u64>xPtr;
   for (let i = 0; i < rows; i++) {
     const start = load<i32>(rowPtr + ((<usize>i) << 2));
     const end = load<i32>(rowPtr + ((<usize>(i + 1)) << 2));
+    if (start < 0 || end < start || end > nnz) failBounds();
     let sum: f64 = 0.0;
     for (let k = start; k < end; k++) {
       const col = load<i32>(colPtr + ((<usize>k) << 2));
+      if (col < 0 || xBase + ((<u64>col) << 3) + 8 > memLimit) failBounds();
       sum += load<f64>(valPtr + ((<usize>k) << 3)) * load<f64>(xPtr + ((<usize>col) << 3));
     }
     store<f64>(yPtr + ((<usize>i) << 3), sum);
@@ -52,7 +65,15 @@ export function csr_pagerank_ptr(
   maxIter: i32,
   tol: f64
 ): i32 {
-  if (n <= 0) return 0;
+  if (n <= 0 || maxIter <= 0) return 0;
+  checkMemRange(rowPtr, n + 1, 2);
+  checkMemRange(outDegPtr, n, 3);
+  checkMemRange(rankPtr, n, 3);
+  checkMemRange(nextPtr, n, 3);
+  const nnz = load<i32>(rowPtr + ((<usize>n) << 2));
+  if (nnz < 0) failBounds();
+  checkMemRange(valPtr, nnz, 3);
+  checkMemRange(colPtr, nnz, 2);
   const invN: f64 = 1.0 / <f64>n;
   const teleport: f64 = (1.0 - d) * invN;
   let iters: i32 = 0;
@@ -76,8 +97,10 @@ export function csr_pagerank_ptr(
         const scale = (d * load<f64>(rankPtr + ((<usize>i) << 3))) / deg;
         const start = load<i32>(rowPtr + ((<usize>i) << 2));
         const end = load<i32>(rowPtr + ((<usize>(i + 1)) << 2));
+        if (start < 0 || end < start || end > nnz) failBounds();
         for (let k = start; k < end; k++) {
           const col = load<i32>(colPtr + ((<usize>k) << 2));
+          if (col < 0 || col >= n) failBounds();
           const colOff = (<usize>col) << 3;
           store<f64>(
             nextPtr + colOff,
@@ -117,7 +140,14 @@ export function csr_eigenvector_centrality_ptr(
   maxIter: i32,
   tol: f64
 ): i32 {
-  if (n <= 0) return 0;
+  if (n <= 0 || maxIter <= 0) return 0;
+  checkMemRange(rowPtr, n + 1, 2);
+  checkMemRange(vecPtr, n, 3);
+  checkMemRange(nextPtr, n, 3);
+  const nnz = load<i32>(rowPtr + ((<usize>n) << 2));
+  if (nnz < 0) failBounds();
+  checkMemRange(valPtr, nnz, 3);
+  checkMemRange(colPtr, nnz, 2);
   let iters: i32 = 0;
 
   for (let iter = 0; iter < maxIter; iter++) {
@@ -129,8 +159,10 @@ export function csr_eigenvector_centrality_ptr(
       const xj = load<f64>(vecPtr + ((<usize>j) << 3));
       const start = load<i32>(rowPtr + ((<usize>j) << 2));
       const end = load<i32>(rowPtr + ((<usize>(j + 1)) << 2));
+      if (start < 0 || end < start || end > nnz) failBounds();
       for (let k = start; k < end; k++) {
         const col = load<i32>(colPtr + ((<usize>k) << 2));
+        if (col < 0 || col >= n) failBounds();
         const colOff = (<usize>col) << 3;
         store<f64>(
           nextPtr + colOff,

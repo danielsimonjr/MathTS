@@ -8,6 +8,7 @@
 
 import { Complex } from '../types/complex';
 import { f64Add, f64Sub } from './f64-buffer';
+import { checkedMul, checkIdx } from './bounds';
 
 // =============================================================================
 // Array Creation
@@ -18,14 +19,14 @@ import { f64Add, f64Sub } from './f64-buffer';
  * Returns array of length 2*n (interleaved)
  */
 export function complex_array_zeros(n: i32): Float64Array {
-  return new Float64Array(n * 2);
+  return new Float64Array(checkedMul(n, 2));
 }
 
 /**
  * Create complex array of ones (1 + 0i)
  */
 export function complex_array_ones(n: i32): Float64Array {
-  const data = new Float64Array(n * 2);
+  const data = new Float64Array(checkedMul(n, 2));
   for (let i = 0; i < n; i++) {
     unchecked((data[i * 2] = 1.0)); // real part
     // imaginary part is already 0
@@ -37,7 +38,7 @@ export function complex_array_ones(n: i32): Float64Array {
  * Create complex array with value (re + im*i)
  */
 export function complex_array_fill(n: i32, re: f64, im: f64): Float64Array {
-  const data = new Float64Array(n * 2);
+  const data = new Float64Array(checkedMul(n, 2));
   for (let i = 0; i < n; i++) {
     unchecked((data[i * 2] = re));
     unchecked((data[i * 2 + 1] = im));
@@ -53,8 +54,9 @@ export function complex_array_fill(n: i32, re: f64, im: f64): Float64Array {
  * Get complex number at index (returns new Complex)
  */
 export function complex_array_get(data: Float64Array, index: i32): Complex {
-  const re = unchecked(data[index * 2]);
-  const im = unchecked(data[index * 2 + 1]);
+  const base = checkIdx((<i64>index) * 2 + 1, data.length) - 1;
+  const re = unchecked(data[base]);
+  const im = unchecked(data[base + 1]);
   return new Complex(re, im);
 }
 
@@ -62,30 +64,34 @@ export function complex_array_get(data: Float64Array, index: i32): Complex {
  * Set complex number at index
  */
 export function complex_array_set(data: Float64Array, index: i32, value: Complex): void {
-  unchecked((data[index * 2] = value.re));
-  unchecked((data[index * 2 + 1] = value.im));
+  const base = checkIdx((<i64>index) * 2 + 1, data.length) - 1;
+  unchecked((data[base] = value.re));
+  unchecked((data[base + 1] = value.im));
 }
 
 /**
  * Set complex number at index from components
  */
 export function complex_array_set_parts(data: Float64Array, index: i32, re: f64, im: f64): void {
-  unchecked((data[index * 2] = re));
-  unchecked((data[index * 2 + 1] = im));
+  const base = checkIdx((<i64>index) * 2 + 1, data.length) - 1;
+  unchecked((data[base] = re));
+  unchecked((data[base + 1] = im));
 }
 
 /**
  * Get real part at index
  */
 export function complex_array_get_re(data: Float64Array, index: i32): f64 {
-  return unchecked(data[index * 2]);
+  const base = checkIdx((<i64>index) * 2 + 1, data.length) - 1;
+  return unchecked(data[base]);
 }
 
 /**
  * Get imaginary part at index
  */
 export function complex_array_get_im(data: Float64Array, index: i32): f64 {
-  return unchecked(data[index * 2 + 1]);
+  const base = checkIdx((<i64>index) * 2 + 1, data.length) - 1;
+  return unchecked(data[base + 1]);
 }
 
 /**
@@ -209,7 +215,7 @@ export function complex_array_conj(a: Float64Array, result: Float64Array): void 
  * Magnitude (absolute value) of each element: result[i] = |a[i]|
  */
 export function complex_array_abs(a: Float64Array, result: Float64Array): void {
-  const n = a.length / 2;
+  const n = min(a.length / 2, result.length);
   for (let i = 0; i < n; i++) {
     const re = unchecked(a[i * 2]);
     const im = unchecked(a[i * 2 + 1]);
@@ -221,7 +227,7 @@ export function complex_array_abs(a: Float64Array, result: Float64Array): void {
  * Phase (argument) of each element: result[i] = arg(a[i])
  */
 export function complex_array_arg(a: Float64Array, result: Float64Array): void {
-  const n = a.length / 2;
+  const n = min(a.length / 2, result.length);
   for (let i = 0; i < n; i++) {
     const re = unchecked(a[i * 2]);
     const im = unchecked(a[i * 2 + 1]);
@@ -233,7 +239,7 @@ export function complex_array_arg(a: Float64Array, result: Float64Array): void {
  * Square of magnitude: result[i] = |a[i]|^2
  */
 export function complex_array_abs_squared(a: Float64Array, result: Float64Array): void {
-  const n = a.length / 2;
+  const n = min(a.length / 2, result.length);
   for (let i = 0; i < n; i++) {
     const re = unchecked(a[i * 2]);
     const im = unchecked(a[i * 2 + 1]);

@@ -9,6 +9,13 @@
  */
 
 import { f64Add, f64Div, f64Max, f64Min, f64Mul, f64Sub } from './f64-buffer';
+import {
+  checkedMul,
+  checkIdx,
+  checkLen,
+  checkMemRange,
+  failBounds,
+} from './bounds';
 
 // =============================================================================
 // Matrix Creation
@@ -18,15 +25,15 @@ import { f64Add, f64Div, f64Max, f64Min, f64Mul, f64Sub } from './f64-buffer';
  * Create a matrix filled with zeros
  */
 export function matrix_zeros(rows: i32, cols: i32): Float64Array {
-  return new Float64Array(rows * cols);
+  return new Float64Array(checkedMul(rows, cols));
 }
 
 /**
  * Create a matrix filled with ones
  */
 export function matrix_ones(rows: i32, cols: i32): Float64Array {
-  const data = new Float64Array(rows * cols);
-  const len = rows * cols;
+  const len = checkedMul(rows, cols);
+  const data = new Float64Array(len);
   for (let i = 0; i < len; i++) {
     unchecked((data[i] = 1.0));
   }
@@ -37,8 +44,8 @@ export function matrix_ones(rows: i32, cols: i32): Float64Array {
  * Create a matrix filled with a specific value
  */
 export function matrix_fill(rows: i32, cols: i32, value: f64): Float64Array {
-  const data = new Float64Array(rows * cols);
-  const len = rows * cols;
+  const len = checkedMul(rows, cols);
+  const data = new Float64Array(len);
   for (let i = 0; i < len; i++) {
     unchecked((data[i] = value));
   }
@@ -49,7 +56,8 @@ export function matrix_fill(rows: i32, cols: i32, value: f64): Float64Array {
  * Create an identity matrix
  */
 export function matrix_identity(n: i32): Float64Array {
-  const data = new Float64Array(n * n);
+  const len = checkedMul(n, n);
+  const data = new Float64Array(len);
   for (let i = 0; i < n; i++) {
     unchecked((data[i * n + i] = 1.0));
   }
@@ -61,7 +69,7 @@ export function matrix_identity(n: i32): Float64Array {
  */
 export function matrix_diag(values: Float64Array): Float64Array {
   const n = values.length;
-  const data = new Float64Array(n * n);
+  const data = new Float64Array(checkedMul(n, n));
   for (let i = 0; i < n; i++) {
     unchecked((data[i * n + i] = unchecked(values[i])));
   }
@@ -76,24 +84,30 @@ export function matrix_diag(values: Float64Array): Float64Array {
  * Get element at (row, col)
  */
 export function matrix_get(data: Float64Array, cols: i32, row: i32, col: i32): f64 {
-  return unchecked(data[row * cols + col]);
+  if (cols <= 0 || row < 0 || col < 0 || col >= cols) failBounds();
+  const idx = checkIdx((<i64>row) * (<i64>cols) + (<i64>col), data.length);
+  return unchecked(data[idx]);
 }
 
 /**
  * Set element at (row, col)
  */
 export function matrix_set(data: Float64Array, cols: i32, row: i32, col: i32, value: f64): void {
-  unchecked((data[row * cols + col] = value));
+  if (cols <= 0 || row < 0 || col < 0 || col >= cols) failBounds();
+  const idx = checkIdx((<i64>row) * (<i64>cols) + (<i64>col), data.length);
+  unchecked((data[idx] = value));
 }
 
 /**
  * Get a row as a new array
  */
 export function matrix_get_row(data: Float64Array, cols: i32, row: i32): Float64Array {
+  if (row < 0 || cols < 0) failBounds();
+  const start = checkedMul(row, cols);
+  if ((<i64>start) + (<i64>cols) > (<i64>data.length)) failBounds();
   const result = new Float64Array(cols);
-  const offset = row * cols;
   for (let j = 0; j < cols; j++) {
-    unchecked((result[j] = unchecked(data[offset + j])));
+    unchecked((result[j] = unchecked(data[start + j])));
   }
   return result;
 }
@@ -102,6 +116,8 @@ export function matrix_get_row(data: Float64Array, cols: i32, row: i32): Float64
  * Get a column as a new array
  */
 export function matrix_get_col(data: Float64Array, rows: i32, cols: i32, col: i32): Float64Array {
+  checkLen(data.length, checkedMul(rows, cols));
+  if (rows > 0 && (col < 0 || col >= cols)) failBounds();
   const result = new Float64Array(rows);
   for (let i = 0; i < rows; i++) {
     unchecked((result[i] = unchecked(data[i * cols + col])));
@@ -113,6 +129,7 @@ export function matrix_get_col(data: Float64Array, rows: i32, cols: i32, col: i3
  * Get diagonal elements
  */
 export function matrix_get_diag(data: Float64Array, rows: i32, cols: i32): Float64Array {
+  checkLen(data.length, checkedMul(rows, cols));
   const n = min(rows, cols);
   const result = new Float64Array(n);
   for (let i = 0; i < n; i++) {
@@ -209,8 +226,10 @@ export function matrix_multiply(
   bCols: i32,
   result: Float64Array
 ): void {
-  // Clear result
-  const resultLen = aRows * bCols;
+  checkLen(a.length, checkedMul(aRows, aCols));
+  checkLen(b.length, checkedMul(aCols, bCols));
+  const resultLen = checkedMul(aRows, bCols);
+  checkLen(result.length, resultLen);
   for (let i = 0; i < resultLen; i++) {
     unchecked((result[i] = 0.0));
   }
@@ -240,8 +259,17 @@ export function matrix_multiply_simd_ptr(
   bCols: i32,
   cPtr: usize
 ): void {
+  const aLen = checkedMul(aRows, aCols);
+  const bLen = checkedMul(aCols, bCols);
+  const clen = checkedMul(aRows, bCols);
+  checkMemRange(aPtr, aLen, 3);
+  checkMemRange(bPtr, bLen, 3);
+  checkMemRange(cPtr, clen, 3);
+  const c0: u64 = <u64>cPtr;
+  const c1: u64 = c0 + ((<u64>clen) << 3);
+  if (c0 < (<u64>aPtr) + ((<u64>aLen) << 3) && (<u64>aPtr) < c1 && aLen > 0 && clen > 0) failBounds();
+  if (c0 < (<u64>bPtr) + ((<u64>bLen) << 3) && (<u64>bPtr) < c1 && bLen > 0 && clen > 0) failBounds();
   // Zero C.
-  const clen = aRows * bCols;
   for (let t = 0; t < clen; t++) {
     store<f64>(cPtr + ((<usize>t) << 3), 0.0);
   }
@@ -280,6 +308,9 @@ export function matrix_vector_multiply(
   x: Float64Array,
   result: Float64Array
 ): void {
+  checkLen(a.length, checkedMul(rows, cols));
+  checkLen(x.length, cols);
+  checkLen(result.length, rows);
   for (let i = 0; i < rows; i++) {
     let sum: f64 = 0.0;
     const offset = i * cols;
@@ -301,6 +332,9 @@ export function vector_matrix_multiply(
   cols: i32,
   result: Float64Array
 ): void {
+  checkLen(a.length, checkedMul(rows, cols));
+  checkLen(x.length, rows);
+  checkLen(result.length, cols);
   // Clear result
   for (let j = 0; j < cols; j++) {
     unchecked((result[j] = 0.0));
@@ -322,6 +356,7 @@ export function vector_matrix_multiply(
 export function matrix_outer(x: Float64Array, y: Float64Array, result: Float64Array): void {
   const m = x.length;
   const n = y.length;
+  checkLen(result.length, checkedMul(m, n));
   for (let i = 0; i < m; i++) {
     const xi = unchecked(x[i]);
     const offset = i * n;
@@ -345,6 +380,9 @@ export function matrix_transpose(
   cols: i32,
   result: Float64Array
 ): void {
+  const len = checkedMul(rows, cols);
+  checkLen(a.length, len);
+  checkLen(result.length, len);
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
       unchecked((result[j * rows + i] = unchecked(a[i * cols + j])));
@@ -408,6 +446,7 @@ export function matrix_norm_frobenius(data: Float64Array): f64 {
  * Trace (sum of diagonal elements)
  */
 export function matrix_trace(data: Float64Array, rows: i32, cols: i32): f64 {
+  checkLen(data.length, checkedMul(rows, cols));
   const n = min(rows, cols);
   let sum: f64 = 0.0;
   for (let i = 0; i < n; i++) {
@@ -425,6 +464,8 @@ export function matrix_sum_rows(
   cols: i32,
   result: Float64Array
 ): void {
+  checkLen(data.length, checkedMul(rows, cols));
+  checkLen(result.length, rows);
   for (let i = 0; i < rows; i++) {
     let sum: f64 = 0.0;
     const offset = i * cols;
@@ -444,6 +485,8 @@ export function matrix_sum_cols(
   cols: i32,
   result: Float64Array
 ): void {
+  checkLen(data.length, checkedMul(rows, cols));
+  checkLen(result.length, cols);
   // Clear result
   for (let j = 0; j < cols; j++) {
     unchecked((result[j] = 0.0));
@@ -478,6 +521,7 @@ export function matrix_is_symmetric(
   tolerance: f64
 ): bool {
   if (rows != cols) return false;
+  checkLen(data.length, checkedMul(rows, cols));
 
   for (let i = 0; i < rows; i++) {
     for (let j = i + 1; j < cols; j++) {
@@ -493,6 +537,7 @@ export function matrix_is_symmetric(
  * Check if matrix is diagonal (within tolerance)
  */
 export function matrix_is_diagonal(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool {
+  checkLen(data.length, checkedMul(rows, cols));
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
       if (i != j) {
@@ -508,6 +553,7 @@ export function matrix_is_diagonal(data: Float64Array, rows: i32, cols: i32, tol
  */
 export function matrix_is_identity(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool {
   if (rows != cols) return false;
+  checkLen(data.length, checkedMul(rows, cols));
 
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < cols; j++) {
@@ -590,8 +636,11 @@ export function matrix_gemm(
   beta: f64,
   c: Float64Array
 ): void {
+  checkLen(a.length, checkedMul(m, k));
+  checkLen(b.length, checkedMul(k, n));
+  const cLen = checkedMul(m, n);
+  checkLen(c.length, cLen);
   // Scale C by beta
-  const cLen = m * n;
   for (let i = 0; i < cLen; i++) {
     unchecked((c[i] = beta * unchecked(c[i])));
   }
@@ -620,6 +669,9 @@ export function matrix_gemv(
   beta: f64,
   y: Float64Array
 ): void {
+  checkLen(a.length, checkedMul(m, n));
+  checkLen(x.length, n);
+  checkLen(y.length, m);
   for (let i = 0; i < m; i++) {
     let dot: f64 = 0.0;
     const offset = i * n;
