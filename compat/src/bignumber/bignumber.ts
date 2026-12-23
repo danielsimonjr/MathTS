@@ -39,7 +39,9 @@ function holeDigits(w: number[]): string | undefined {
     }
     d += String(v).padStart(7, '0');
   }
-  return d.replace(/0+$/, '');
+  let end = d.length;
+  while (end > 0 && d.charCodeAt(end - 1) === 48) end--;
+  return end === d.length ? d : d.slice(0, end);
 }
 
 function holeText(w: number[], e: number, neg: number, pos: number, dp?: number) {
