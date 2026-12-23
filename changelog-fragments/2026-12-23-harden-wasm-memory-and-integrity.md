@@ -1,0 +1,3 @@
+### Fixed
+
+- **WASM scratch isolation and bridge bounds checks:** allocate pointer-ABI scratch through AssemblyScript's `__new` allocator when available so scratch writes stay disjoint from `WASMBackend` pooled typed-array headers, validate `WASMBackend.multiply` matrix dimensions before entering SIMD matmul, validate CSR indices in `spmv-wasm`, validate array lengths and strides in `wasm-distance` and `interpn-wasm`, bound `_nextPow2` and overlap parameters in the signal WASM bridge, and strip query/fragment suffixes during WASM manifest lookup in `verifyWasmIntegrity` and `loadWasmManifest`.

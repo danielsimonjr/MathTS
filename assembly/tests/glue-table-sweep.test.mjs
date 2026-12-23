@@ -64,6 +64,10 @@ const f64 = (...values) => Float64Array.from(values);
 const HAND = {
   // The result holds x.length * y.length values; the generic arrays of 64 would run out of it.
   matrix_outer: () => glue.matrix_outer(f64(1, 2, 3), f64(4, 5, 6, 7), new Float64Array(12)),
+  // Element/column indices must be strictly less than the column count.
+  matrix_get: () => glue.matrix_get(f64(1, 2, 3, 4), 2, 1, 1),
+  matrix_set: () => glue.matrix_set(f64(1, 2, 3, 4), 2, 1, 1, 9),
+  matrix_get_col: () => glue.matrix_get_col(f64(1, 2, 3, 4), 2, 2, 1),
 };
 
 const wroteInput = (error) => /wrote its input parameter/.test(String(error?.message));

@@ -19,7 +19,7 @@
  *
  * `--changelog <file>` and `--fragments <dir>` point it at a fixture.
  */
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { repoRoot } from '../test/workspaces.mjs';
@@ -83,6 +83,21 @@ function flagValue(args, flag) {
 }
 
 /**
+ * Read one fragment. The name must be a regular file in the fragments directory.
+ * @param {string} dir
+ * @param {string} name
+ * @returns {string}
+ */
+export function readFragment(dir, name) {
+  const path = join(dir, name);
+  const stat = lstatSync(path);
+  if (!stat.isFile()) {
+    throw new Error(`${name} is not a regular file`);
+  }
+  return readFileSync(path, 'utf8');
+}
+
+/**
  * Merge pending fragments into CHANGELOG.md, or report them, and return the exit code.
  * @param {string[]} args
  */
@@ -95,16 +110,20 @@ export function main(args) {
     console.log('No changelog fragments pending; CHANGELOG.md is current.');
     return 0;
   }
+  let bodies;
+  try {
+    bodies = fragments.map((name) => readFragment(fragmentsDir, name));
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    return 1;
+  }
   if (args.includes('--check')) {
     console.error(`${fragments.length} changelog fragment(s) pending in ${fragmentsDir}:`);
     for (const name of fragments) console.error(`  ${name}`);
     return 1;
   }
   const changelog = readFileSync(changelogPath, 'utf8');
-  const merged = mergeFragments(
-    changelog,
-    fragments.map((name) => readFileSync(join(fragmentsDir, name), 'utf8'))
-  );
+  const merged = mergeFragments(changelog, bodies);
   if (args.includes('--dry-run')) {
     process.stdout.write(merged);
     return 0;
