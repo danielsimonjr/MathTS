@@ -79,6 +79,21 @@ export async function sha384OfBuffer(buffer: ArrayBuffer | Uint8Array): Promise<
   return `sha384-${b64}`;
 }
 
+/** Replace the last path segment with `wasm-manifest.json`. A trailing slash is left unchanged. */
+function wasmManifestBeside(wasmPath: string): string {
+  const last = wasmPath.length - 1;
+  if (last < 0) return wasmPath;
+  const tail = wasmPath.charCodeAt(last);
+  if (tail === 47 || tail === 92) return wasmPath;
+  let i = last;
+  while (i >= 0) {
+    const c = wasmPath.charCodeAt(i);
+    if (c === 47 || c === 92) break;
+    i--;
+  }
+  return wasmPath.slice(0, i + 1) + 'wasm-manifest.json';
+}
+
 /**
  * Load the manifest sitting next to the .wasm artefact.
  *
@@ -87,7 +102,7 @@ export async function sha384OfBuffer(buffer: ArrayBuffer | Uint8Array): Promise<
  */
 export async function loadWasmManifest(wasmPath: string): Promise<WasmManifest | null> {
   const isNode = typeof process !== 'undefined' && process.versions?.node !== undefined;
-  const manifestPath = wasmPath.replace(/[^/\\]+$/, 'wasm-manifest.json');
+  const manifestPath = wasmManifestBeside(wasmPath);
 
   try {
     if (isNode) {
