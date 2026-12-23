@@ -16,6 +16,27 @@ import {
   guardTransform,
   requireTransformVariable,
 } from '../integral-transforms/transform-input.js';
+
+/** Names written as `name(` or `name[`, with optional space before the opener. */
+function calledNames(text: string): string[] {
+  const names: string[] = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    const identStart = (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95;
+    if (!identStart) continue;
+    let j = i + 1;
+    while (j < text.length) {
+      const d = text.charCodeAt(j);
+      if ((d >= 65 && d <= 90) || (d >= 97 && d <= 122) || (d >= 48 && d <= 57) || d === 95) j++;
+      else break;
+    }
+    let k = j;
+    while (k < text.length && /\s/.test(text[k]!)) k++;
+    if (text[k] === '(' || text[k] === '[') names.push(text.slice(i, j));
+    i = j - 1;
+  }
+  return names;
+}
 import {
   type Kx,
   SX_ONE as ONE,
@@ -275,7 +296,7 @@ export function RSolveValue(
     throw new TypeError(`${caller}: the equations must be strings`);
   }
   const text = list.join(' ');
-  const calls = [...value.matchAll(/([A-Za-z_]\w*)\s*[([]/g)].map((m) => m[1]);
+  const calls = calledNames(value);
   // The sequence is the called name that the equations call at the index.
   const name = calls.find((c) => new RegExp(`\\b${c}\\s*[([][^)\\]]*\\b${index}\\b`).test(text));
   if (name === undefined) {

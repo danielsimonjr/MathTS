@@ -135,6 +135,7 @@ describe('image-core: padarray, psf2otf/otf2psf, integral images, centerOfMass, 
       [3, 3, 3, 4, 4, 4],
     ]);
     expect(padarray([], 2, 5)).toEqual([5, 5, 5, 5]);
+    expect(() => padarray([1, 2, 3], 50000000)).toThrow(RangeError);
   });
 
   it('psf2otf and otf2psf match NumPy FFT oracle to 1e-12 and round-trip cleanly', () => {

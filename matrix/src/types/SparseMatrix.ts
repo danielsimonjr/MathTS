@@ -26,6 +26,7 @@ import {
   type SparseMatrixJSON,
 } from './matrix-json.js';
 import {
+  assertSparseExtent,
   getSparseFormatConverters,
   type BsrMatrixLike,
   type CooMatrixLike,
@@ -90,6 +91,7 @@ export class SparseMatrix extends Matrix<number> {
     if (rows < 0 || cols < 0) {
       throw new Error('Matrix dimensions must be non-negative');
     }
+    assertSparseExtent('SparseMatrix', rows, cols);
 
     this.rows = rows;
     this.cols = cols;
@@ -210,6 +212,7 @@ export class SparseMatrix extends Matrix<number> {
     if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 0 || cols < 0) {
       throw new Error(`Invalid matrix dimensions ${String(rows)}×${String(cols)}`);
     }
+    assertSparseExtent('SparseMatrix.fromCOO', rows, cols);
     for (const e of entries) {
       if (!Number.isInteger(e.row) || e.row < 0 || e.row >= rows) {
         throw new RangeError(`COO row index ${e.row} out of range for ${rows} rows`);
@@ -264,6 +267,7 @@ export class SparseMatrix extends Matrix<number> {
    * Create a zero sparse matrix
    */
   static zeros(rows: number, cols: number): SparseMatrix {
+    assertSparseExtent('SparseMatrix.zeros', rows, cols);
     return new SparseMatrix(
       rows,
       cols,
@@ -277,6 +281,7 @@ export class SparseMatrix extends Matrix<number> {
    * Create a sparse identity matrix
    */
   static identity(n: number): SparseMatrix {
+    assertSparseExtent('SparseMatrix.identity', n, n);
     const values = new Float64Array(n).fill(1);
     const colIndices = new Int32Array(n);
     const rowPointers = new Int32Array(n + 1);
@@ -331,6 +336,7 @@ export class SparseMatrix extends Matrix<number> {
   ): SparseMatrix {
     const values = value instanceof DenseMatrix ? value.toFlatArray() : value;
     const d = diagonalLayout('SparseMatrix', size, values, k);
+    assertSparseExtent('SparseMatrix.diagonal', d.rows, d.cols);
     const entries: Array<{ row: number; col: number; value: number }> = [];
     for (let row = 0; row < d.rows; row++) {
       const i = row - d.rowStart;

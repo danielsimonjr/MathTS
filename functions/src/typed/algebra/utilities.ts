@@ -58,13 +58,55 @@ function flipComparisonOp(op: '<' | '<=' | '>' | '>='): '<' | '<=' | '>' | '>=' 
   return '<=';
 }
 
+/** First inequality operator. Whitespace beside it is not part of either side. */
+function splitInequality(text: string): { lhs: string; op: string; rhs: string } | null {
+  const ops = ['<=', '>=', '<', '>'] as const;
+  for (let i = 0; i < text.length; i++) {
+    let op = '';
+    for (const candidate of ops) {
+      if (text.startsWith(candidate, i)) {
+        op = candidate;
+        break;
+      }
+    }
+    if (op === '') continue;
+    let left = i;
+    while (left > 0 && /\s/.test(text[left - 1]!)) left--;
+    let right = i + op.length;
+    while (right < text.length && /\s/.test(text[right]!)) right++;
+    if (i === 0 || i + op.length === text.length) return null;
+    const lhs = left === 0 ? text.slice(0, 1) : text.slice(0, left);
+    const rhs = right === text.length ? text.slice(text.length - 1) : text.slice(right);
+    return { lhs, op, rhs };
+  }
+  return null;
+}
+
+/** Split on `+`, dropping the whitespace that touches each plus. */
+function splitOnPlus(text: string): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] !== '+') continue;
+    let left = i;
+    while (left > start && /\s/.test(text[left - 1]!)) left--;
+    let right = i + 1;
+    while (right < text.length && /\s/.test(text[right]!)) right++;
+    parts.push(text.slice(start, left));
+    start = right;
+    i = right - 1;
+  }
+  parts.push(text.slice(start));
+  return parts;
+}
+
 /** Try to reduce a 1-variable linear or quadratic polynomial inequality (`lhs < rhs`, etc.). */
 function tryReduceInequality(trimmed: string): string | null {
-  const match = trimmed.match(/^(.+?)\s*(<=|>=|<|>)\s*(.+)$/);
+  const match = splitInequality(trimmed);
   if (!match) return null;
-  const lhs = match[1].trim();
-  const rawOp = match[2];
-  const rhs = match[3].trim();
+  const lhs = match.lhs.trim();
+  const rawOp = match.op;
+  const rhs = match.rhs.trim();
   if (rawOp !== '<' && rawOp !== '<=' && rawOp !== '>' && rawOp !== '>=') return null;
   // Reject chained inequalities (e.g. a < b < c) or non-single comparisons
   if (/[<>]/.test(lhs) || /[<>]/.test(rhs)) return null;
@@ -254,8 +296,7 @@ export function complexExpand(expr: string, complexVars?: readonly string[]): st
  * @returns Normal form expression
  */
 export function normalForm(expr: string): string {
-  const terms = expr
-    .split(/\s*\+\s*/)
+  const terms = splitOnPlus(expr)
     .map((t) => t.trim())
     .filter((t) => t.length > 0);
   terms.sort();

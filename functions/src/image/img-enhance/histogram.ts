@@ -23,6 +23,7 @@ import {
   stackChannels,
   unflattenND,
 } from '../img-core/types.js';
+import { assertAllocSize } from '../../shared/limits.js';
 
 /** Desired tile histogram shape for {@link adapthisteq}. */
 export type ClaheDistribution = 'uniform' | 'rayleigh' | 'exponential';
@@ -111,9 +112,11 @@ export function histeq(image: Image2D, nOrHgram: number | readonly number[] = 64
   let targetHist: Float64Array;
   if (typeof nOrHgram === 'number') {
     const nLevels = assertImagePositiveInt('histeq', 'n', nOrHgram);
+    assertAllocSize('histeq', [nLevels]);
     targetHist = new Float64Array(nLevels);
     targetHist.fill(1);
   } else if (Array.isArray(nOrHgram) && nOrHgram.length > 0) {
+    assertAllocSize('histeq', [nOrHgram.length]);
     targetHist = new Float64Array(nOrHgram.length);
     for (let i = 0; i < nOrHgram.length; i++) {
       const v = assertImageFiniteNumber('histeq', `hgram[${i}]`, nOrHgram[i]);

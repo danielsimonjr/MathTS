@@ -719,6 +719,20 @@ describe('Group D — DOE utilities, effects/effectsgraph, coefci, Residual, LHS
 
     const Xcorr = lhsdesign(30, 3, { criterion: 'correlation', iterations: 10, seed: 99 });
     expect(Xcorr.length).toBe(30);
+    expect(() => lhsdesign(4000, 3000, { criterion: 'none' })).toThrow(RangeError);
+    expect(() => lhsdesign(3000, 3000, { criterion: 'maximin', iterations: 5 })).toThrow(
+      RangeError
+    );
+    expect(() =>
+      lhsnorm(
+        [0, 0],
+        [
+          [1, 0],
+          [0, 1],
+        ],
+        6000000
+      )
+    ).toThrow(RangeError);
 
     // Multivariate normal LHS matching target correlation
     const mu = [10, -5];
