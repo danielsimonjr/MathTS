@@ -66,7 +66,11 @@ function ewmaValue(x: Vec, alpha: number): number[] {
  * Defaults to `'linear'` (degree 1). Accepts `'constant'` (degree 0), `'linear'`
  * (degree 1), any non-negative integer polynomial order `n`, optional `breakpoints`,
  * and {@link DetrendOptions} (`continuous`, `samplePoints`, `skipNaN`). Matches
- * `scipy.signal.detrend` and MATLAB `detrend`.
+ * `scipy.signal.detrend` and MATLAB `detrend`; SciPy fits the parts between breakpoints
+ * independently (`continuous: false`), MATLAB joins them (default).
+ *
+ * A matrix (nested arrays) is detrended along the option `axis`: the rows (`-1`, default, as
+ * SciPy) or the columns (`0`, as MATLAB).
  */
 export const detrend = /* @__PURE__ */ signalVectorFunction<
   Vec,
@@ -88,8 +92,81 @@ export const detrend = /* @__PURE__ */ signalVectorFunction<
     'any, string, any, Object',
     'any, number, any, Object',
   ],
-  detrendValue
-);
+  detrendInput
+) as DetrendVector & DetrendMatrix;
+
+type DetrendArguments = [
+  typeOrOrder?: 'linear' | 'constant' | number | DetrendOptions,
+  breakpointsOrOpts?: readonly number[] | DetrendOptions,
+  opts?: DetrendOptions,
+];
+
+type DetrendVector = ReturnType<typeof signalVectorFunction<Vec, DetrendArguments, number[]>>;
+
+/** Detrend of nested arrays along one axis. */
+type DetrendMatrix = (x: readonly (readonly number[])[], ...args: DetrendArguments) => number[][];
+
+const isRowList = (x: unknown): x is readonly (readonly number[])[] =>
+  Array.isArray(x) && x.length > 0 && x.every((row) => Array.isArray(row));
+
+const DETREND_KEYS: ReadonlySet<string> = new Set<keyof DetrendOptions>([
+  'skipNaN',
+  'skipna',
+  'breakpoints',
+  'samplePoints',
+  'continuous',
+  'axis',
+]);
+
+/** Separate the `axis` option from the arguments of the vector form. */
+function takeAxis(args: DetrendArguments): { axis: number | undefined; rest: DetrendArguments } {
+  let axis: number | undefined;
+  const strip = <T>(arg: T): T => {
+    if (typeof arg !== 'object' || arg === null || Array.isArray(arg)) return arg;
+    const unknown = Object.keys(arg).find((key) => !DETREND_KEYS.has(key));
+    if (unknown !== undefined) throw new TypeError(`detrend: unknown option '${unknown}'`);
+    const { axis: own, ...others } = arg as T & { axis?: unknown };
+    if (own !== undefined && typeof own !== 'number') {
+      throw new TypeError(`detrend: axis must be a number (got ${typeof own})`);
+    }
+    axis = own ?? axis;
+    return others as T;
+  };
+  const [first, second, third] = args;
+  return { rest: [strip(first), strip(second), strip(third)], axis };
+}
+
+/** Kernel of {@link detrend}: a vector, or a matrix line by line. */
+function detrendInput(x: Vec, ...args: DetrendArguments): number[] {
+  const { axis, rest } = takeAxis(args);
+  const input: unknown = x;
+  const source: unknown =
+    typeof input === 'object' &&
+    input !== null &&
+    'toArray' in input &&
+    typeof input.toArray === 'function'
+      ? input.toArray()
+      : input;
+  const rank = isRowList(source) ? 2 : 1;
+  if (axis !== undefined && !(Number.isInteger(axis) && axis >= -rank && axis < rank)) {
+    throw new RangeError(
+      `detrend: axis ${axis} is out of range for data with ${rank} dimension(s)`
+    );
+  }
+  if (!isRowList(source)) return detrendValue(x, ...rest);
+  const columns = source[0].length;
+  if (source.some((row) => row.length !== columns)) {
+    throw new RangeError('detrend: every row must have the same length');
+  }
+  const alongRows = axis === undefined || axis === -1 || axis === 1;
+  const byLine = (rows: readonly (readonly number[])[]): number[][] =>
+    rows.map((row) => detrendValue(row, ...rest));
+  const flip = (rows: readonly (readonly number[])[]): number[][] =>
+    Array.from({ length: rows[0]?.length ?? 0 }, (_, c) => rows.map((row) => row[c]));
+  const result = alongRows ? byLine(source) : flip(byLine(flip(source)));
+  // The public type of the matrix form is `DetrendMatrix`; the kernel type names the vector form.
+  return result as (number | number[])[] as number[];
+}
 
 function detrendValue(
   x: Vec,

@@ -8,6 +8,7 @@
 import type {
   AllMarginResult,
   BodeResult,
+  ComplexPoint,
   ControlVectorInput,
   FreqRespResult,
   MarginResult,
@@ -15,6 +16,7 @@ import type {
 import {
   cAbs,
   cArg,
+  ctrlCMul,
   ctrlPolyAdd,
   ctrlPolyMul,
   polyRootsReal,
@@ -24,16 +26,9 @@ import {
   trimPoly,
 } from './linalg-helpers.js';
 import { evalRationalComplex } from './kernels-analysis.js';
+import { dfreqrespSsRaw, dfreqrespTfRaw, dfreqrespZpkRaw, freqsRaw } from './kernels-response.js';
 import {
-  dfreqrespSsRaw,
-  dfreqrespTfRaw,
-  dfreqrespZpkRaw,
-  freqRespToBode,
-  freqrespSsRaw,
-  freqrespZpkRaw,
-  freqsRaw,
-} from './kernels-response.js';
-import {
+  type LtiModel,
   type LtiModelInput,
   StateSpaceModel,
   TransferFunctionModel,
@@ -41,6 +36,21 @@ import {
   toLtiModel,
 } from './models.js';
 import { feedback } from './interconnect.js';
+import {
+  channelDelays,
+  delayFrequencyResponse,
+  delayedBode,
+} from './system-kernels/delay-channels.js';
+import {
+  isDelayedLoopStable,
+  isShiftedLoopStable,
+  laggedPhaseCrossovers,
+  splitEvenOddInW2,
+  squaredMagnitude,
+} from './system-kernels/delay-crossovers.js';
+import { boundaryPoint } from './system-kernels/model-access.js';
+import { DelayStateSpaceModel } from './model-data/delays.js';
+import { delayLoopResponse, traceDelayLoop } from './frequency-analysis/internal-delay-margins.js';
 
 /**
  * Evaluate the continuous-time frequency response `H(jw) = B(jw) / A(jw)` of an
@@ -91,12 +101,26 @@ export function freqresp(system: LtiModelInput, w?: ControlVectorInput, n = 1000
     throw new RangeError('freqresp: requires a SISO (single-input, single-output) system');
   }
   if (model instanceof TransferFunctionModel) {
-    return freqsRaw(model.num, model.den, w ?? n, model.zeros(), model.poles());
+    const fr = freqsRaw(model.num, model.den, w ?? n, model.zeros(), model.poles());
+    return delayFrequencyResponse(model, fr);
+  }
+  return model.freqresp(w, n);
+}
+
+/** Discrete response of a SISO model without its transport delay. */
+function undelayedDfreqresp(
+  model: LtiModel,
+  w: ControlVectorInput | undefined,
+  n: number,
+  whole: boolean
+): FreqRespResult {
+  if (model instanceof TransferFunctionModel) {
+    return dfreqrespTfRaw(model.num, model.den, w, n, whole);
   }
   if (model instanceof ZerosPolesGainModel) {
-    return freqrespZpkRaw(model.zerosList, model.polesList, model.gain, w, n);
+    return dfreqrespZpkRaw(model.zerosList, model.polesList, model.gain, w, n, whole);
   }
-  return freqrespSsRaw(model, w, n);
+  return dfreqrespSsRaw(model, w, n, whole);
 }
 
 /**
@@ -125,13 +149,7 @@ export function dfreqresp(
   if (!model.isSiso) {
     throw new RangeError('dfreqresp: requires a SISO (single-input, single-output) system');
   }
-  if (model instanceof TransferFunctionModel) {
-    return dfreqrespTfRaw(model.num, model.den, w, n, whole);
-  }
-  if (model instanceof ZerosPolesGainModel) {
-    return dfreqrespZpkRaw(model.zerosList, model.polesList, model.gain, w, n, whole);
-  }
-  return dfreqrespSsRaw(model, w, n, whole);
+  return delayFrequencyResponse(model, undelayedDfreqresp(model, w, n, whole));
 }
 
 /**
@@ -178,50 +196,20 @@ export function dbode(system: LtiModelInput, w?: ControlVectorInput, n = 100): B
   if (!model.isSiso) {
     throw new RangeError('dbode: requires a SISO (single-input, single-output) system');
   }
-  const fr = dfreqresp(model, w, n, false);
-  const wRadPerSec = fr.w.map((omega) => omega / model.dt);
-  return freqRespToBode(wRadPerSec, fr.H);
+  const fr = undelayedDfreqresp(model, w, n, false);
+  return delayedBode(
+    model,
+    fr,
+    fr.w.map((omega) => omega / model.dt)
+  );
 }
 
 // ---------------------------------------------------------------------------
 // Stability margins: allmargin and margin (exact polynomial crossover solver)
 // ---------------------------------------------------------------------------
 
-/**
- * Split a descending-power real polynomial `P(s)` evaluated at `s = j w` into
- * `P(j w) = R(u) + j w I(u)` where `u = w^2`, returning descending-power polynomials `R(u)` and `I(u)`.
- */
-function splitEvenOddInW2(p: readonly number[]): { realPart: number[]; imagOverW: number[] } {
-  const deg = p.length - 1;
-  const maxEven = Math.floor(deg / 2);
-  const maxOdd = deg >= 1 ? Math.floor((deg - 1) / 2) : -1;
-  const reDesc = new Array<number>(maxEven + 1).fill(0);
-  const imDesc = maxOdd >= 0 ? new Array<number>(maxOdd + 1).fill(0) : [0];
-
-  for (let i = 0; i < p.length; i++) {
-    const power = deg - i;
-    const c = p[i];
-    if (power % 2 === 0) {
-      const k = power / 2; // s^(2k) = (-1)^k u^k
-      const sign = k % 2 === 0 ? 1 : -1;
-      reDesc[maxEven - k] = sign * c;
-    } else {
-      const k = (power - 1) / 2; // s^(2k+1) = j w (-1)^k u^k
-      const sign = k % 2 === 0 ? 1 : -1;
-      imDesc[maxOdd - k] = sign * c;
-    }
-  }
-  return { realPart: trimPoly(reDesc), imagOverW: trimPoly(imDesc) };
-}
-
-/** Multiply polynomial `p(u)` by `u` (shift left by one power). */
-function polyMulByU(p: readonly number[]): number[] {
-  if (p.length === 1 && p[0] === 0) return [0];
-  return [...p, 0];
-}
-
 /** Extract positive real roots `w = sqrt(u)` from a real polynomial in `u = w^2`. */
-function positiveSqrtRoots(polyInU: readonly number[]): number[] {
+export function positiveSqrtRoots(polyInU: readonly number[]): number[] {
   const trimmed = trimPoly(polyInU);
   if (trimmed.length <= 1) return [];
   const roots = polyRootsReal(trimmed);
@@ -242,7 +230,7 @@ function positiveSqrtRoots(polyInU: readonly number[]): number[] {
 }
 
 /** Transform discrete `N(z)/D(z)` into continuous `w`-plane `Nw(s)/Dw(s)` via `z = (1 + s)/(1 - s)`. */
-function bilinearToWPlane(
+export function bilinearToWPlane(
   num: readonly number[],
   den: readonly number[]
 ): { numW: number[]; denW: number[] } {
@@ -295,6 +283,55 @@ function phaseMarginFromResponse(re: number, im: number): number {
   return pm === 0 ? 0 : pm;
 }
 
+/** Margins at the given crossovers; `response` is the open loop at a frequency in rad/s. */
+function marginsAt(
+  response: (w: number) => ComplexPoint,
+  gainFrequencies: readonly number[],
+  phaseFrequencies: readonly number[],
+  dt: number,
+  stable: boolean
+): AllMarginResult {
+  const phaseMargin = gainFrequencies.map((w) => {
+    const h = response(w);
+    return phaseMarginFromResponse(h.re, h.im);
+  });
+  const delayMargin = phaseMargin.map((pm, i) => {
+    const angle = ((pm >= 0 ? pm : pm + 360) * Math.PI) / 180;
+    return angle / (gainFrequencies[i] * (dt > 0 ? dt : 1));
+  });
+  return {
+    gainMargin: phaseFrequencies.map((w) => 1 / cAbs(response(w))),
+    gmFrequency: phaseFrequencies.slice(),
+    phaseMargin,
+    pmFrequency: gainFrequencies.slice(),
+    delayMargin,
+    dmFrequency: gainFrequencies.slice(),
+    stable,
+  };
+}
+
+/** Whether a real endpoint response (zero or Nyquist frequency) is a phase crossover. */
+function isEndpointCrossover(h: ComplexPoint): boolean {
+  return Number.isFinite(h.re) && h.re < 0 && Math.abs(h.im) <= 1e-9 * Math.max(1, -h.re);
+}
+
+/** Margins of a loop with internal delays. */
+function internalDelayMargins(sys: DelayStateSpaceModel): AllMarginResult {
+  if (sys.inputs !== 1 || sys.outputs !== 1) {
+    throw new RangeError('allmargin: requires a SISO (single-input, single-output) system');
+  }
+  const response = (w: number): ComplexPoint => delayLoopResponse(sys, w);
+  const { gain, phase, stable } = traceDelayLoop(sys);
+  if (isEndpointCrossover(response(0))) phase.unshift(0);
+  if (sys.dt > 0) {
+    const nyquist = Math.PI / sys.dt;
+    const h = response(nyquist);
+    if (isEndpointCrossover(h)) phase.push(nyquist);
+    if (Math.abs(cAbs(h) - 1) <= 1e-8) gain.push(nyquist);
+  }
+  return marginsAt(response, gain, phase, sys.dt, stable);
+}
+
 /**
  * Compute all gain margins, phase margins, delay margins, and crossover frequencies
  * of a SISO open-loop LTI system, matching MATLAB `allmargin(sys)`.
@@ -303,107 +340,78 @@ function phaseMarginFromResponse(re: number, im: number): number {
  * `w`-plane `v^2 = tan^2(w dt / 2)` (discrete) so all crossover frequencies are found
  * to near machine precision without coarse frequency-grid bias.
  *
- * @param system - SISO continuous or discrete LTI model
+ * Transport delays are exact. They leave the gain crossovers in place and lower the phase by
+ * `w * delay`, so the phase crossovers come from a search between the stationary points of the
+ * phase. A continuous-time delay gives infinitely many phase crossovers; the list ends with
+ * the first one beyond the last gain crossover and the last extremum of the gain, because the
+ * later gain margins only move away from one. A {@link DelayStateSpaceModel} is traced
+ * numerically up to a bound on its gain crossovers.
+ *
+ * @param system - SISO continuous or discrete LTI model, or a delay state-space model
  * @returns Stability margins ({@link AllMarginResult}) with linear `gainMargin`, `gmFrequency`, `phaseMargin` (deg),
  *   `pmFrequency`, `delayMargin`, `dmFrequency`, and `stable`
  *
  * @example
  * allmargin(tf([1], [1, 3, 3, 1])); // gainMargin = [8], gmFrequency = [sqrt(3)]
  */
-export function allmargin(system: LtiModelInput): AllMarginResult {
+export function allmargin(system: LtiModelInput | DelayStateSpaceModel): AllMarginResult {
+  if (system instanceof DelayStateSpaceModel) return internalDelayMargins(system);
   const model = toLtiModel(system, 'any', 'allmargin');
   if (!model.isSiso) {
     throw new RangeError('allmargin: requires a SISO (single-input, single-output) system');
   }
   const tfModel = model.toTf();
-  const isDiscrete = tfModel.isDiscrete;
-  const dt = tfModel.dt;
-  const stable = isUnityClosedLoopStable(tfModel);
+  const { isDiscrete, dt, num } = tfModel;
+  let den = tfModel.den;
+  let delay = channelDelays(tfModel)[0][0];
+  if (isDiscrete && !Number.isInteger(delay)) {
+    throw new RangeError(`allmargin: discrete-time delays must be whole samples, got ${delay}`);
+  }
+  // Poles at z = 0 are sample delays: as roots of a high multiplicity they would hide crossovers.
+  for (let k = den.length - num.length; isDiscrete && k > 0 && den[den.length - 1] === 0; k--) {
+    den = den.slice(0, -1);
+    delay++;
+  }
 
   const { numW, denW } = isDiscrete
-    ? bilinearToWPlane(tfModel.num, tfModel.den)
-    : { numW: tfModel.num.slice(), denW: tfModel.den.slice() };
+    ? bilinearToWPlane(num, den)
+    : { numW: num.slice(), denW: den.slice() };
 
-  const evalL = (wRadPerSec: number) => {
-    if (!isDiscrete) {
-      return evalRationalComplex(tfModel.num, tfModel.den, { re: 0, im: wRadPerSec });
-    }
-    const theta = wRadPerSec * dt;
-    return evalRationalComplex(tfModel.num, tfModel.den, {
-      re: Math.cos(theta),
-      im: Math.sin(theta),
-    });
+  const evalL = (wRadPerSec: number): ComplexPoint => {
+    const h = evalRationalComplex(num, den, boundaryPoint(wRadPerSec, dt));
+    const lag = wRadPerSec * delay * (isDiscrete ? dt : 1);
+    return lag === 0 ? h : ctrlCMul(h, { re: Math.cos(lag), im: -Math.sin(lag) });
   };
 
-  const nSplit = splitEvenOddInW2(numW);
-  const dSplit = splitEvenOddInW2(denW);
-
   // 1. Gain crossovers: |N(jv)|^2 - |D(jv)|^2 = 0
-  const nMag2 = ctrlPolyAdd(
-    ctrlPolyMul(nSplit.realPart, nSplit.realPart),
-    polyMulByU(ctrlPolyMul(nSplit.imagOverW, nSplit.imagOverW))
-  );
-  const dMag2 = ctrlPolyAdd(
-    ctrlPolyMul(dSplit.realPart, dSplit.realPart),
-    polyMulByU(ctrlPolyMul(dSplit.imagOverW, dSplit.imagOverW))
-  );
-  const gainPoly = ctrlPolySub(nMag2, dMag2);
-  const vGainRoots = positiveSqrtRoots(gainPoly);
-
   const pmFrequency: number[] = [];
-  const phaseMargin: number[] = [];
-  const delayMargin: number[] = [];
-  const dmFrequency: number[] = [];
-
-  for (const v of vGainRoots) {
+  const nyquist = isDiscrete ? Math.PI / dt : Number.POSITIVE_INFINITY;
+  for (const v of positiveSqrtRoots(ctrlPolySub(squaredMagnitude(numW), squaredMagnitude(denW)))) {
     const w = isDiscrete ? (2 * Math.atan(v)) / dt : v;
-    const h = evalL(w);
-    const mag = cAbs(h);
-    if (!Number.isFinite(mag) || Math.abs(mag - 1) > 1e-5) continue;
-    const pm = phaseMarginFromResponse(h.re, h.im);
-    pmFrequency.push(w);
-    phaseMargin.push(pm);
-    const pmRad = (pm * Math.PI) / 180;
-    const posPhaseRad = pmRad >= 0 ? pmRad : pmRad + 2 * Math.PI;
-    const dm = isDiscrete ? posPhaseRad / (w * dt) : posPhaseRad / w;
-    delayMargin.push(dm);
-    dmFrequency.push(w);
+    const mag = cAbs(evalL(w));
+    if (Number.isFinite(mag) && Math.abs(mag - 1) <= 1e-5) pmFrequency.push(w);
   }
-
   // Also check discrete Nyquist endpoint w = pi / dt for gain crossover.
-  if (isDiscrete) {
-    const wNyq = Math.PI / dt;
-    const hNyq = evalL(wNyq);
-    if (Math.abs(cAbs(hNyq) - 1) <= 1e-8) {
-      const pm = phaseMarginFromResponse(hNyq.re, hNyq.im);
-      pmFrequency.push(wNyq);
-      phaseMargin.push(pm);
-      const pmRad = (pm * Math.PI) / 180;
-      const posPhaseRad = pmRad >= 0 ? pmRad : pmRad + 2 * Math.PI;
-      delayMargin.push(posPhaseRad / Math.PI);
-      dmFrequency.push(wNyq);
-    }
-  }
+  if (isDiscrete && Math.abs(cAbs(evalL(nyquist)) - 1) <= 1e-8) pmFrequency.push(nyquist);
 
-  // 2. Phase crossovers: Im(N(jv) * conj(D(jv))) / v = I_N*R_D - R_N*I_D = 0 with Re < 0
-  const phasePoly = ctrlPolySub(
-    ctrlPolyMul(nSplit.imagOverW, dSplit.realPart),
-    ctrlPolyMul(nSplit.realPart, dSplit.imagOverW)
-  );
-  const vPhaseRoots = positiveSqrtRoots(phasePoly);
-
+  // 2. Phase crossovers: L(jv) real and negative.
   const gmFrequency: number[] = [];
-  const gainMargin: number[] = [];
-
-  // Constant negative real gain (phasePoly === 0 everywhere, L(0) < 0): crossover at w = 0.
-  if (phasePoly.length === 1 && phasePoly[0] === 0) {
-    const h0 = evalL(0);
-    if (Number.isFinite(h0.re) && h0.re < 0 && Math.abs(h0.im) < 1e-12) {
-      gmFrequency.push(0);
-      gainMargin.push(-1 / h0.re);
+  if (isEndpointCrossover(evalL(0))) gmFrequency.push(0);
+  if (delay > 0) {
+    if (num.some((c) => c !== 0)) {
+      const loop = { num: numW, den: denW, delay, discrete: isDiscrete };
+      const found = laggedPhaseCrossovers(loop, pmFrequency);
+      gmFrequency.push(...found.map((x) => (isDiscrete ? x / dt : x)));
     }
   } else {
-    for (const v of vPhaseRoots) {
+    // Im(N(jv) * conj(D(jv))) / v = I_N*R_D - R_N*I_D = 0
+    const n = splitEvenOddInW2(numW);
+    const d = splitEvenOddInW2(denW);
+    const phasePoly = ctrlPolySub(
+      ctrlPolyMul(n.imagOverW, d.realPart),
+      ctrlPolyMul(n.realPart, d.imagOverW)
+    );
+    for (const v of positiveSqrtRoots(phasePoly)) {
       const w = isDiscrete ? (2 * Math.atan(v)) / dt : v;
       const h = evalL(w);
       if (
@@ -412,33 +420,18 @@ export function allmargin(system: LtiModelInput): AllMarginResult {
         Math.abs(h.im) <= 1e-6 * Math.max(1, Math.abs(h.re))
       ) {
         gmFrequency.push(w);
-        gainMargin.push(-1 / h.re);
-      }
-    }
-    // Check discrete Nyquist endpoint z = -1 (w = pi / dt) where Im(L(-1)) = 0 automatically.
-    if (isDiscrete) {
-      const wNyq = Math.PI / dt;
-      const hNyq = evalL(wNyq);
-      if (
-        Number.isFinite(hNyq.re) &&
-        hNyq.re < 0 &&
-        Math.abs(hNyq.im) <= 1e-9 * Math.max(1, Math.abs(hNyq.re))
-      ) {
-        gmFrequency.push(wNyq);
-        gainMargin.push(-1 / hNyq.re);
       }
     }
   }
+  // L(-1) is real at the discrete Nyquist endpoint; a constant loop already has its margin at 0.
+  const constant = num.length === 1 && den.length === 1 && delay === 0;
+  if (isDiscrete && !constant && isEndpointCrossover(evalL(nyquist))) gmFrequency.push(nyquist);
 
-  return {
-    gainMargin,
-    gmFrequency,
-    phaseMargin,
-    pmFrequency,
-    delayMargin,
-    dmFrequency,
-    stable,
-  };
+  let stable: boolean;
+  if (delay === 0) stable = isUnityClosedLoopStable(tfModel);
+  else if (isDiscrete) stable = isShiftedLoopStable(num, den, delay);
+  else stable = isDelayedLoopStable(num, den, delay, pmFrequency);
+  return marginsAt(evalL, pmFrequency, gmFrequency, dt, stable);
 }
 
 /**
@@ -446,15 +439,16 @@ export function allmargin(system: LtiModelInput): AllMarginResult {
  * open-loop LTI system, matching MATLAB `margin(sys)`.
  *
  * When no phase crossover exists, `gm = Infinity`, `gmDb = Infinity`, `wcg = NaN`.
- * When no gain crossover exists, `pm = Infinity`, `wcp = NaN`.
+ * When no gain crossover exists, `pm = Infinity`, `wcp = NaN`. Transport delays are exact;
+ * see {@link allmargin}.
  *
- * @param system - SISO continuous or discrete LTI model
+ * @param system - SISO continuous or discrete LTI model, or a delay state-space model
  * @returns Minimum stability margins ({@link MarginResult}): `{ gm, gmDb, pm, wcg, wcp, stable }`
  *
  * @example
  * margin(tf([1], [1, 3, 3, 1])); // gm = 8, gmDb ≈ 18.06 dB, wcg = sqrt(3)
  */
-export function margin(system: LtiModelInput): MarginResult {
+export function margin(system: LtiModelInput | DelayStateSpaceModel): MarginResult {
   const all = allmargin(system);
 
   let gm = Number.POSITIVE_INFINITY;

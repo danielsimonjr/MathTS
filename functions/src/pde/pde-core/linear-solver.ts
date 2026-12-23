@@ -14,6 +14,7 @@ import type { SparseMatrix } from '@danielsimonjr/mathts-matrix';
 import { solvePivoted } from '../../numeric/matrix-numerics/solve-pivoted.js';
 import { cg, bicgstab } from '../../numeric/matrix-numerics/krylov.js';
 import {
+  SparseAccumulator,
   isSparseSymmetric,
   sparseDiagonal,
   sparseMatvec,
@@ -225,6 +226,19 @@ export function symmetricJacobiEig(
   const values = order.map((idx) => A[idx][idx]);
   const vectors = order.map((col) => Array.from({ length: n }, (_, row) => V[row][col]));
   return { values, vectors };
+}
+
+/** {@link solveGeneralizedSymEig} for dense matrices, with all eigenpairs. */
+export function solveDenseGeneralizedSymEig(
+  K: readonly (readonly number[])[],
+  M: readonly (readonly number[])[]
+): { eigenvalues: number[]; eigenvectors: number[][] } {
+  const sparse = (A: readonly (readonly number[])[]): SparseMatrix => {
+    const acc = new SparseAccumulator(A.length, A.length);
+    A.forEach((row, i) => row.forEach((x, j) => acc.add(i, j, x)));
+    return acc.toSparseMatrix();
+  };
+  return solveGeneralizedSymEig(sparse(K), sparse(M), [-Infinity, Infinity]);
 }
 
 /**

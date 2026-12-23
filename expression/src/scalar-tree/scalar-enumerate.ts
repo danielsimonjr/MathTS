@@ -17,7 +17,12 @@ import {
   type ScalarNode,
   type ScalarOperator,
 } from './scalar-builder.js';
-import { hasScalarBinaryOperator, hasScalarUnaryOperator } from './scalar-operators.js';
+import {
+  getScalarOperator,
+  hasScalarUnaryOperator,
+  type CustomScalarOperatorName,
+  type ScalarNaryOperatorName,
+} from './scalar-operators.js';
 import { forEachScalar, scalarCanonicalKey, scalarDepth, scalarSize } from './scalar-structure.js';
 import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
 
@@ -26,8 +31,11 @@ export interface ScalarGrammar {
   readonly variables: readonly string[];
   readonly parameters?: readonly string[];
   readonly literals?: readonly number[];
+  /** Operators with two arguments. An operator with another arity is a `RangeError` at run time. */
   readonly binary: readonly ScalarOperator[];
   readonly unary: readonly LoweredScalarFn[];
+  /** Operators with three or more arguments (`clamp`, `fma`, `muladd`, custom). Default none. */
+  readonly nary?: readonly (ScalarNaryOperatorName | CustomScalarOperatorName)[];
   readonly maxSize: number;
   readonly maxDepth?: number;
   readonly argumentLimits?: Readonly<Record<string, readonly number[]>>;
@@ -143,14 +151,17 @@ function nodeStructureOk(grammar: ScalarGrammar, node: ScalarNode): boolean {
         return false;
       }
       return nodeStructureOk(grammar, node.arg);
-    case 'op':
-      if (!hasScalarBinaryOperator(node.op) || !grammar.binary.includes(node.op)) {
+    case 'op': {
+      const arity = getScalarOperator(node.op)?.arity;
+      if (arity === undefined || arity === 1 || node.args.length !== arity) {
         return false;
       }
-      if (node.args.length !== 2) {
+      const allowed: readonly string[] = arity === 2 ? grammar.binary : (grammar.nary ?? []);
+      if (!allowed.includes(node.op)) {
         return false;
       }
-      return nodeStructureOk(grammar, node.args[0]!) && nodeStructureOk(grammar, node.args[1]!);
+      return node.args.every((arg) => nodeStructureOk(grammar, arg));
+    }
   }
 }
 
@@ -206,6 +217,17 @@ interface PooledNode {
 /** Read the abort signal and the clock once per this many candidates between yields. */
 const INTERRUPT_CHECK_INTERVAL = 128;
 
+function assertArity(field: string, names: readonly string[], ok: (arity: number) => boolean) {
+  for (const name of names) {
+    const arity = getScalarOperator(name)?.arity;
+    if (arity !== undefined && !ok(arity)) {
+      throw new RangeError(
+        `enumerateScalars: grammar.${field} has '${name}', an operator with ${arity} argument${arity === 1 ? '' : 's'}`
+      );
+    }
+  }
+}
+
 function assertEnumerationInputs(grammar: ScalarGrammar, budget: EnumerationBudget): void {
   if (Number.isNaN(grammar.maxSize)) {
     throw new RangeError('enumerateScalars: grammar.maxSize must not be NaN');
@@ -213,6 +235,9 @@ function assertEnumerationInputs(grammar: ScalarGrammar, budget: EnumerationBudg
   if (grammar.maxDepth !== undefined && Number.isNaN(grammar.maxDepth)) {
     throw new RangeError('enumerateScalars: grammar.maxDepth must not be NaN');
   }
+  assertArity('binary', grammar.binary, (arity) => arity === 2);
+  assertArity('unary', grammar.unary, (arity) => arity === 1);
+  assertArity('nary', grammar.nary ?? [], (arity) => arity >= 3);
   if (Number.isNaN(budget.maxCandidates) || budget.maxCandidates < 0) {
     throw new RangeError('enumerateScalars: budget.maxCandidates must be a number >= 0');
   }
@@ -305,6 +330,21 @@ export function* enumerateScalars(
     return 'ok';
   };
 
+  /** Every list of `count` pooled trees whose sizes add up to `total`. */
+  const argumentLists = function* (count: number, total: number): Generator<ScalarNode[]> {
+    if (count === 0) {
+      if (total === 0) yield [];
+      return;
+    }
+    for (let first = 1; first <= total - (count - 1); first += 1) {
+      for (const head of bySize[first] ?? []) {
+        for (const tail of argumentLists(count - 1, total - first)) {
+          yield [head.node, ...tail];
+        }
+      }
+    }
+  };
+
   for (let size = 1; size <= grammar.maxSize; size += 1) {
     if (size === 1) {
       const leaves: ScalarNode[] = [];
@@ -349,6 +389,15 @@ export function* enumerateScalars(
     for (const fn of grammar.unary) {
       for (const arg of bySize[size - 1] ?? []) {
         const stop = yield* consider({ kind: 'call', fn, arg: arg.node }, size);
+        if (stop !== 'ok') {
+          return stop;
+        }
+      }
+    }
+
+    for (const op of grammar.nary ?? []) {
+      for (const args of argumentLists(getScalarOperator(op)?.arity ?? 0, size - 1)) {
+        const stop = yield* consider(b.op(op, args), size);
         if (stop !== 'ok') {
           return stop;
         }

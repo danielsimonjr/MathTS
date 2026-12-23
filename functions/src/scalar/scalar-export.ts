@@ -20,6 +20,7 @@ import {
 } from '@danielsimonjr/mathts-expression';
 import type { ScoredCandidate } from './pareto-front.js';
 import { NUMERIC_LITERAL } from './scalar-eval.js';
+import { operatorSource, type OperatorSourceTarget } from './scalar-export-operators.js';
 
 const exportBuilder = createScalarBuilder();
 
@@ -98,6 +99,9 @@ const TF_BINARY_OP: Readonly<Partial<Record<ScalarOperator, string>>> = {
   '*': 'Mul',
   '/': 'RealDiv',
   '^': 'Pow',
+  max: 'Maximum',
+  min: 'Minimum',
+  mod: 'FloorMod',
 };
 
 const TF_UNARY_OP: Readonly<Partial<Record<Exclude<LoweredScalarFn, 'log10' | 'log2'>, string>>> = {
@@ -112,6 +116,22 @@ const TF_UNARY_OP: Readonly<Partial<Record<Exclude<LoweredScalarFn, 'log10' | 'l
   abs: 'Abs',
   sqrt: 'Sqrt',
   atan: 'Atan',
+  inv: 'Reciprocal',
+  square: 'Square',
+  neg: 'Neg',
+  asin: 'Asin',
+  acos: 'Acos',
+  asinh: 'Asinh',
+  acosh: 'Acosh',
+  atanh: 'Atanh',
+  erf: 'Erf',
+  erfc: 'Erfc',
+  log1p: 'Log1p',
+  ceil: 'Ceil',
+  floor: 'Floor',
+  round: 'Rint',
+  sign: 'Sign',
+  relu: 'Relu',
 };
 
 const ONNX_BINARY_OP: Readonly<Partial<Record<ScalarOperator, string>>> = {
@@ -120,6 +140,8 @@ const ONNX_BINARY_OP: Readonly<Partial<Record<ScalarOperator, string>>> = {
   '*': 'Mul',
   '/': 'Div',
   '^': 'Pow',
+  max: 'Max',
+  min: 'Min',
 };
 
 const ONNX_UNARY_OP: Readonly<Partial<Record<Exclude<LoweredScalarFn, 'log10' | 'log2'>, string>>> =
@@ -135,6 +157,19 @@ const ONNX_UNARY_OP: Readonly<Partial<Record<Exclude<LoweredScalarFn, 'log10' | 
     abs: 'Abs',
     sqrt: 'Sqrt',
     atan: 'Atan',
+    inv: 'Reciprocal',
+    neg: 'Neg',
+    asin: 'Asin',
+    acos: 'Acos',
+    asinh: 'Asinh',
+    acosh: 'Acosh',
+    atanh: 'Atanh',
+    erf: 'Erf',
+    ceil: 'Ceil',
+    floor: 'Floor',
+    round: 'Round',
+    sign: 'Sign',
+    relu: 'Relu',
   };
 
 /** Options for human-readable equation formatting. */
@@ -353,7 +388,11 @@ export function bindScalarParameters(
   });
 }
 
+const INFIX_OPERATORS: ReadonlySet<string> = new Set(['+', '-', '*', '/', '^']);
+
 interface EmitConfig {
+  /** Target of the operator templates; `'plain'` writes `name(a, b)`. */
+  readonly target: OperatorSourceTarget | 'plain';
   readonly fnName: string;
   readonly precision: number | undefined;
   readonly fnMap: Readonly<Partial<Record<LoweredScalarFn, string>>>;
@@ -361,6 +400,24 @@ interface EmitConfig {
   readonly identPattern: RegExp | null;
   readonly powerEmit: (base: string, exp: string) => string;
   readonly callEmit?: (fn: LoweredScalarFn, mapped: string, arg: string) => string;
+}
+
+/** `name(args)` for an operator that is not infix: a mapping, else a template, else an error. */
+function emitNamed(
+  kind: 'function' | 'operator',
+  name: string,
+  args: readonly string[],
+  cfg: EmitConfig
+): string {
+  if (Object.prototype.hasOwnProperty.call(cfg.extraMappings, name)) {
+    return `${cfg.extraMappings[name]}(${args.join(', ')})`;
+  }
+  const text =
+    cfg.target === 'plain' ? `${name}(${args.join(', ')})` : operatorSource(cfg.target, name, args);
+  if (text === undefined) {
+    throw new RangeError(`${cfg.fnName}: unsupported scalar ${kind} "${name}"`);
+  }
+  return text;
 }
 
 function emitTree(node: ScalarNode, cfg: EmitConfig): string {
@@ -381,15 +438,12 @@ function emitTree(node: ScalarNode, cfg: EmitConfig): string {
     }
     case 'call': {
       const arg = emitTree(node.arg, cfg);
-      const custom = Object.prototype.hasOwnProperty.call(cfg.extraMappings, node.fn)
-        ? cfg.extraMappings[node.fn]
-        : undefined;
-      if (custom !== undefined) {
-        return `${custom}(${arg})`;
-      }
       const mapped = cfg.fnMap[node.fn];
-      if (mapped === undefined) {
-        throw new RangeError(`${cfg.fnName}: unsupported scalar function "${node.fn}"`);
+      if (
+        mapped === undefined ||
+        Object.prototype.hasOwnProperty.call(cfg.extraMappings, node.fn)
+      ) {
+        return emitNamed('function', node.fn, [arg], cfg);
       }
       if (cfg.callEmit !== undefined) {
         return cfg.callEmit(node.fn, mapped, arg);
@@ -398,6 +452,14 @@ function emitTree(node: ScalarNode, cfg: EmitConfig): string {
     }
     case 'op': {
       const { op, args } = node;
+      if (!INFIX_OPERATORS.has(op)) {
+        return emitNamed(
+          'operator',
+          op,
+          args.map((arg) => emitTree(arg, cfg)),
+          cfg
+        );
+      }
       if (args.length === 0) {
         return op === '*' || op === '/' ? '1' : '0';
       }
@@ -449,6 +511,7 @@ export function scalarToEquationString(node: ScalarNode, options?: ScalarFormatO
   const bound = bindScalarParameters(node, options?.parameterNames, options?.parameters);
   return emitTree(bound, {
     fnName: 'scalarToEquationString',
+    target: 'plain',
     precision,
     fnMap: PLAIN_FN_MAP,
     extraMappings,
@@ -474,6 +537,7 @@ export function toJsSource(node: ScalarNode, options?: ScalarCodeExportOptions):
   const bound = bindScalarParameters(node, options?.parameterNames, options?.parameters);
   const expr = emitTree(bound, {
     fnName: 'toJsSource',
+    target: 'js',
     precision,
     fnMap: JS_FN_MAP,
     extraMappings,
@@ -511,6 +575,7 @@ export function toSympySource(node: ScalarNode, options?: ScalarCodeExportOption
   const bound = bindScalarParameters(node, options?.parameterNames, options?.parameters);
   return emitTree(bound, {
     fnName: 'toSympySource',
+    target: 'sympy',
     precision,
     fnMap: SYMPY_FN_MAP,
     extraMappings,
@@ -538,6 +603,7 @@ export function toJaxSource(node: ScalarNode, options?: ScalarCodeExportOptions)
   const bound = bindScalarParameters(node, options?.parameterNames, options?.parameters);
   const expr = emitTree(bound, {
     fnName: 'toJaxSource',
+    target: 'jax',
     precision,
     fnMap: JAX_FN_MAP,
     extraMappings,
@@ -557,6 +623,7 @@ export function toJaxSource(node: ScalarNode, options?: ScalarCodeExportOptions)
   );
   const unpack = vars.map((v, idx) => `    ${v} = X[:, ${idx}]`).join('\n');
   return [
+    ...(expr.includes('jax.scipy.') ? ['import jax'] : []),
     'import jax.numpy as jnp',
     '',
     `def ${fnName}(X):`,
@@ -599,6 +666,7 @@ export function toTorchSource(node: ScalarNode, options?: ScalarCodeExportOption
   const bound = bindScalarParameters(node, options?.parameterNames, options?.parameters);
   const expr = emitTree(bound, {
     fnName: 'toTorchSource',
+    target: 'torch',
     precision,
     fnMap: TORCH_FN_MAP,
     extraMappings,

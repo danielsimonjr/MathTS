@@ -98,6 +98,11 @@ export interface DetrendOptions {
   samplePoints?: readonly number[];
   /** Enforce continuity at breakpoints (default `true` for order >= 1, `false` for constant). */
   continuous?: boolean;
+  /**
+   * Axis of a matrix input: `-1` or `1` (default) detrends each row, `0` or `-2` each column. A
+   * vector accepts `0` and `-1`.
+   */
+  axis?: number;
 }
 
 /** Options for extended {@link zscore}. */
@@ -953,7 +958,9 @@ export function detrendExtended(
     return new Array<number>(n).fill(NaN);
   }
 
-  // Filter valid breakpoints strictly inside (t[0], t[n-1])
+  const continuous = options.continuous ?? degree >= 1;
+
+  // Breakpoints inside (t[0], t[n-1]); a last part of one sample exists only without continuity.
   const rawBp = options.breakpoints ?? [];
   const knots: number[] = [];
   for (let i = 0; i < rawBp.length; i++) {
@@ -961,7 +968,7 @@ export function detrendExtended(
     if (typeof bp !== 'number' || Number.isNaN(bp)) {
       throw new TypeError('detrend: breakpoints must be numeric');
     }
-    if (bp > t[0] && bp < t[n - 1]) knots.push(bp);
+    if (bp > t[0] && (bp < t[n - 1] || (bp === t[n - 1] && !continuous))) knots.push(bp);
   }
   knots.sort((p, q) => p - q);
   // Deduplicate knots
@@ -971,8 +978,6 @@ export function detrendExtended(
       uniqueKnots.push(k);
     }
   }
-
-  const continuous = options.continuous ?? degree >= 1;
 
   // Single-segment polynomial fit (no breakpoints)
   if (uniqueKnots.length === 0) {

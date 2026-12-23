@@ -115,39 +115,40 @@ export interface FamilyStatistics {
 /** `fn(x, ...params)`: the density or mass. */
 export function densityFunction(
   fn: string,
-  family: NamedFamily
+  family: () => NamedFamily
 ): (x: NumericArg, ...params: NumericArg[]) => NumericResult {
-  return (x, ...params) => evaluateFamily(fn, family, 'pdf', x, params);
+  return (x, ...params) => evaluateFamily(fn, family(), 'pdf', x, params);
 }
 
 /** `fn(x, ...params)` or `fn(x, ...params, 'upper')`: the distribution or the survival function. */
 export function distributionFunction(
   fn: string,
-  family: NamedFamily
+  family: () => NamedFamily
 ): (x: NumericArg, ...params: (NumericArg | 'upper')[]) => NumericResult {
   return (x, ...args) => {
     const [params, upper] = splitUpper(fn, args);
-    return evaluateFamily(fn, family, upper ? 'sf' : 'cdf', x, params);
+    return evaluateFamily(fn, family(), upper ? 'sf' : 'cdf', x, params);
   };
 }
 
 /** `fn(p, ...params)`: the inverse distribution function. */
 export function quantileFunction(
   fn: string,
-  family: NamedFamily
+  family: () => NamedFamily
 ): (p: NumericArg, ...params: NumericArg[]) => NumericResult {
-  return (p, ...params) => evaluateFamily(fn, family, 'quantile', p, params);
+  return (p, ...params) => evaluateFamily(fn, family(), 'quantile', p, params);
 }
 
 /** `fn(...params)`: mean and variance. */
 export function statisticsFunction(
   fn: string,
-  family: NamedFamily
+  family: () => NamedFamily
 ): (...params: NumericArg[]) => FamilyStatistics {
   return (...params) => {
-    const names = parameterNames(family);
-    const all = fillParameters(fn, family, params);
-    const make = cachedMaker(family);
+    const law = family();
+    const names = parameterNames(law);
+    const all = fillParameters(fn, law, params);
+    const make = cachedMaker(law);
     return {
       mean: mapBroadcast(fn, names, all, (...v) => make(v)?.mean ?? NaN),
       variance: mapBroadcast(fn, names, all, (...v) => make(v)?.variance ?? NaN),
@@ -165,8 +166,11 @@ export type RandomFunctionArg = NumericArg | MatlabRandOptions | string;
  */
 export function randomFunction(
   fn: string,
-  family: NamedFamily
+  family: () => NamedFamily
 ): (...args: RandomFunctionArg[]) => NumericResult {
-  const n = family.parameters.length;
-  return (...args) => drawFamily(fn, family, args.slice(0, n), args.slice(n));
+  return (...args) => {
+    const law = family();
+    const n = law.parameters.length;
+    return drawFamily(fn, law, args.slice(0, n), args.slice(n));
+  };
 }

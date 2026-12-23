@@ -22,8 +22,8 @@ export interface PDEDecsgResult {
   bt: number[][];
 }
 
-/** Internal 2-D primitive curve (line segment, circle arc, or ellipse arc). */
-interface AtomicEdge {
+/** 2-D primitive curve of the CSG code (line segment, circle arc, or ellipse arc). */
+export interface AtomicEdge {
   type: 1 | 2 | 4;
   x1: number;
   y1: number;
@@ -204,7 +204,7 @@ function parsePrimitive(col: number[], index: number, name: string): CSGPrimitiv
 }
 
 /** Evaluate a point and outward-left unit normal on an atomic curve at parameter `u ∈ [0, 1]`. */
-function evalAtomicCurve(
+export function evalAtomicCurve(
   edge: AtomicEdge,
   u: number
 ): { x: number; y: number; leftNx: number; leftNy: number; length: number } {
@@ -242,9 +242,100 @@ function evalAtomicCurve(
   return { x, y, leftNx, leftNy, length };
 }
 
-/** Find parameter splits `u ∈ (0, 1)` where curve `e1` intersects curve `e2`. */
-function curveIntersectionParams(e1: AtomicEdge, e2: AtomicEdge): number[] {
+function areConcentricCircles(e1: AtomicEdge, e2: AtomicEdge): boolean {
+  if (e1.type !== 1 || e2.type !== 1) return false;
+  return Math.hypot((e1.xc ?? 0) - (e2.xc ?? 0), (e1.yc ?? 0) - (e2.yc ?? 0)) <= 1e-12;
+}
+
+/** Signed residual of a point with respect to the line or conic that carries a curve. */
+function implicitCurve(edge: AtomicEdge): (x: number, y: number) => number {
+  if (edge.type === 2) {
+    const dx = edge.x2 - edge.x1;
+    const dy = edge.y2 - edge.y1;
+    const len = Math.hypot(dx, dy);
+    return (x, y) => ((x - edge.x1) * dy - (y - edge.y1) * dx) / len;
+  }
+  const a = edge.r ?? 1;
+  const b = edge.type === 4 ? (edge.rb ?? a) : a;
+  const cosR = Math.cos(edge.rot ?? 0);
+  const sinR = Math.sin(edge.rot ?? 0);
+  return (x, y) => {
+    const dx = x - (edge.xc ?? 0);
+    const dy = y - (edge.yc ?? 0);
+    return ((dx * cosR + dy * sinR) / a) ** 2 + ((dy * cosR - dx * sinR) / b) ** 2 - 1;
+  };
+}
+
+/** Parameter of a point on the line or conic that carries `edge`; in `[0, 1]` on the edge itself. */
+export function curveParameter(edge: AtomicEdge, x: number, y: number): number {
+  if (edge.type === 2) {
+    const dx = edge.x2 - edge.x1;
+    const dy = edge.y2 - edge.y1;
+    return ((x - edge.x1) * dx + (y - edge.y1) * dy) / (dx * dx + dy * dy);
+  }
+  const a = edge.r ?? 1;
+  const b = edge.type === 4 ? (edge.rb ?? a) : a;
+  const cosR = Math.cos(edge.rot ?? 0);
+  const sinR = Math.sin(edge.rot ?? 0);
+  const dx = x - (edge.xc ?? 0);
+  const dy = y - (edge.yc ?? 0);
+  const t0 = edge.tStart ?? 0;
+  const span = (edge.tEnd ?? 0.5 * Math.PI) - t0;
+  const turn = 2 * Math.PI;
+  const angle = Math.atan2((dy * cosR - dx * sinR) / b, (dx * cosR + dy * sinR) / a);
+  const offset = (((angle - t0) % turn) + turn) % turn;
+  // A point just before the start of the arc has an offset just below a full turn
+  return (offset > turn - 1e-7 ? offset - turn : offset) / span;
+}
+
+/**
+ * Intersection parameters of `e1` for a pair of curves with an ellipse, or for two
+ * circles with one center. The residual of `e2` along `e1` is a trigonometric or
+ * algebraic polynomial of degree two, so 128 samples separate its simple roots.
+ */
+function conicIntersectionParams(e1: AtomicEdge, e2: AtomicEdge): number[] {
+  const residual = implicitCurve(e2);
+  const at = (u: number): number => {
+    const p = evalAtomicCurve(e1, u);
+    return residual(p.x, p.y);
+  };
+  const n = 128;
+  const values = Array.from({ length: n + 1 }, (_, i) => at(i / n));
+  const interior = (u: number): boolean => u > 1e-9 && u < 1 - 1e-9;
+  if (values.every((v) => Math.abs(v) < 1e-9)) {
+    // The curves coincide: split where e2 ends
+    return [curveParameter(e1, e2.x1, e2.y1), curveParameter(e1, e2.x2, e2.y2)].filter(interior);
+  }
   const params: number[] = [];
+  for (let i = 0; i < n; i++) {
+    let lo = i / n;
+    let hi = (i + 1) / n;
+    let fLo = values[i];
+    if (fLo === 0) params.push(lo);
+    if (fLo === 0 || fLo * values[i + 1] >= 0) continue;
+    for (let k = 0; k < 60; k++) {
+      const mid = 0.5 * (lo + hi);
+      const fMid = at(mid);
+      if (fMid * fLo > 0) {
+        lo = mid;
+        fLo = fMid;
+      } else hi = mid;
+    }
+    params.push(0.5 * (lo + hi));
+  }
+  return params.filter((u) => {
+    const p = evalAtomicCurve(e1, u);
+    const w = curveParameter(e2, p.x, p.y);
+    return interior(u) && w >= -1e-9 && w <= 1 + 1e-9;
+  });
+}
+
+/** Find parameter splits `u ∈ (0, 1)` where curve `e1` intersects curve `e2`. */
+export function curveIntersectionParams(e1: AtomicEdge, e2: AtomicEdge): number[] {
+  const params: number[] = [];
+  if (e1.type === 4 || e2.type === 4 || areConcentricCircles(e1, e2)) {
+    return conicIntersectionParams(e1, e2);
+  }
   if (e1.type === 2 && e2.type === 2) {
     const dx1 = e1.x2 - e1.x1;
     const dy1 = e1.y2 - e1.y1;
@@ -366,7 +457,7 @@ function curveIntersectionParams(e1: AtomicEdge, e2: AtomicEdge): number[] {
 }
 
 /** Split an atomic curve at sorted interior parameters `u ∈ (0, 1)`. */
-function splitAtomicCurve(edge: AtomicEdge, cuts: number[]): AtomicEdge[] {
+export function splitAtomicCurve(edge: AtomicEdge, cuts: number[]): AtomicEdge[] {
   const breaks = [0];
   for (const c of cuts.sort((a, b) => a - b)) {
     if (c > breaks[breaks.length - 1] + 1e-7 && c < 1 - 1e-7) {
@@ -503,6 +594,38 @@ function parseSolidNames(nCols: number, ns?: string[] | number[][]): string[] {
   return names;
 }
 
+/** Write curves with their left and right subdomain IDs as a decomposed geometry matrix. */
+export function curvesToDL(
+  kept: ReadonlyArray<{ edge: AtomicEdge; left: number; right: number }>
+): number[][] {
+  const hasEllipses = kept.some((k) => k.edge.type === 4);
+  const hasCircles = kept.some((k) => k.edge.type === 1);
+  const nRows = hasEllipses ? 12 : hasCircles ? 10 : 7;
+  const nEdges = kept.length;
+  const dl: number[][] = Array.from({ length: nRows }, () => new Array<number>(nEdges).fill(0));
+
+  for (let i = 0; i < nEdges; i++) {
+    const { edge, left, right } = kept[i];
+    dl[0][i] = edge.type;
+    dl[1][i] = edge.x1;
+    dl[2][i] = edge.x2;
+    dl[3][i] = edge.y1;
+    dl[4][i] = edge.y2;
+    dl[5][i] = left;
+    dl[6][i] = right;
+    if (nRows >= 10 && (edge.type === 1 || edge.type === 4)) {
+      dl[7][i] = edge.xc ?? 0;
+      dl[8][i] = edge.yc ?? 0;
+      dl[9][i] = edge.r ?? 0;
+    }
+    if (nRows >= 12 && edge.type === 4) {
+      dl[10][i] = edge.rb ?? edge.r ?? 0;
+      dl[11][i] = edge.rot ?? 0;
+    }
+  }
+  return dl;
+}
+
 /**
  * Decompose a 2-D Constructive Solid Geometry (CSG) matrix `gd` into minimal
  * regions and boundary segments (`dl`, `bt`), matching MATLAB's `decsg`.
@@ -611,31 +734,7 @@ export function decsg(
     return { dl: [], bt: [] };
   }
 
-  const hasEllipses = kept.some((k) => k.edge.type === 4);
-  const hasCircles = kept.some((k) => k.edge.type === 1);
-  const nRows = hasEllipses ? 12 : hasCircles ? 10 : 7;
-  const nEdges = kept.length;
-  const dl: number[][] = Array.from({ length: nRows }, () => new Array<number>(nEdges).fill(0));
-
-  for (let i = 0; i < nEdges; i++) {
-    const { edge, left, right } = kept[i];
-    dl[0][i] = edge.type;
-    dl[1][i] = edge.x1;
-    dl[2][i] = edge.x2;
-    dl[3][i] = edge.y1;
-    dl[4][i] = edge.y2;
-    dl[5][i] = left;
-    dl[6][i] = right;
-    if (nRows >= 10 && (edge.type === 1 || edge.type === 4)) {
-      dl[7][i] = edge.xc ?? 0;
-      dl[8][i] = edge.yc ?? 0;
-      dl[9][i] = edge.r ?? 0;
-    }
-    if (nRows >= 12 && edge.type === 4) {
-      dl[10][i] = edge.rb ?? edge.r ?? 0;
-      dl[11][i] = edge.rot ?? 0;
-    }
-  }
+  const dl = curvesToDL(kept);
 
   const nSub = regionMasks.length;
   const bt: number[][] = Array.from({ length: primitives.length }, (_, pIdx) =>

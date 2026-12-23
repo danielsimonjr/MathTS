@@ -35,6 +35,8 @@ export interface PDEGeometryEdge {
   readonly radiusB?: number;
   /** Optional ellipse rotation angle in radians. */
   readonly rotation?: number;
+  /** Exact shape of a curved edge in 3-D. */
+  readonly arc?: PDEConicArc;
 }
 
 /** Topological face entry in a {@link PDEGeometry}. */
@@ -55,7 +57,82 @@ export interface PDEGeometryFace {
   readonly faceArea: number;
   /** Optional unit outward normal for planar 3-D faces. */
   readonly normal?: [number, number, number];
+  /** Optional exact shape of a curved 3-D face. */
+  readonly surface?: PDECurvedSurface;
 }
+
+/** Affine map `x -> matrix x + offset` of 3-D space. */
+export interface PDEAffineMap {
+  /** Invertible `3 × 3` matrix, by rows. */
+  readonly matrix: number[][];
+  /** Translation, applied after the matrix. */
+  readonly offset: number[];
+}
+
+/** Part of an ellipse: `center + u cos(t) + v sin(t)` for `from <= t <= to`, in 2-D or 3-D. */
+export interface PDEConicArc {
+  /** Center. */
+  readonly center: number[];
+  /** Semi-diameter at `t = 0`. */
+  readonly u: number[];
+  /** Semi-diameter at `t = π/2`. */
+  readonly v: number[];
+  /** First parameter value in radians. */
+  readonly from: number;
+  /** Last parameter value in radians. */
+  readonly to: number;
+}
+
+/** Exact shape of a curved 3-D face: a plane curve `(r, z)` turned about the z-axis. */
+export interface PDECurvedSurface {
+  /** Curve in the half-plane `r >= 0`: a segment, given by its ends, or a conic arc. */
+  readonly curve: readonly [start: readonly number[], end: readonly number[]] | PDEConicArc;
+  /** Angle of rotation in radians, from the plane `y = 0`. */
+  readonly angle: number;
+  /** Affine map that puts the surface in place (the identity by default). */
+  readonly frame?: PDEAffineMap;
+}
+
+/** Analytical description of a 3-D cell. */
+export type PDECellPrimitive =
+  | { kind: 'cuboid'; x: [number, number]; y: [number, number]; z: [number, number] }
+  | {
+      kind: 'cylinder';
+      center: [number, number];
+      radius: number;
+      /** Radius of a coaxial hole. */
+      innerRadius?: number;
+      z: [number, number];
+    }
+  | {
+      kind: 'sphere';
+      center: [number, number, number];
+      radius: number;
+      /** Radius of a concentric cavity. */
+      innerRadius?: number;
+    }
+  | {
+      kind: 'extrusion';
+      polygon: Array<[number, number]>;
+      holes?: Array<Array<[number, number]>>;
+      z: [number, number];
+    }
+  | { kind: 'polyhedron'; triangles: Array<[number, number, number]> }
+  | {
+      /** Profile in the half-plane `(r, z)`, `r >= 0`, turned about the z-axis from `y = 0`. */
+      kind: 'revolution';
+      polygon: Array<[number, number]>;
+      holes?: Array<Array<[number, number]>>;
+      /** Angle of rotation in radians, in `(0, 2π]`. */
+      angle: number;
+      /** Exact volume (Pappus) of the profile with its curved edges. */
+      volume: number;
+      /** Decomposed geometry matrix of the profile of all cells. */
+      profile: number[][];
+      /** Face of `profile` that gives this cell. */
+      face: number;
+    }
+  | { kind: 'affine'; base: PDECellPrimitive; map: PDEAffineMap };
 
 /** Topological 3-D cell entry in a {@link PDEGeometry}. */
 export interface PDEGeometryCell {
@@ -68,17 +145,7 @@ export interface PDEGeometryCell {
   /** Axis-aligned bounding box `[[xmin, xmax], [ymin, ymax], [zmin, zmax]]`. */
   readonly bbox: [[number, number], [number, number], [number, number]];
   /** Optional analytical primitive description for exact meshing and containment. */
-  readonly primitive?:
-    | { kind: 'cuboid'; x: [number, number]; y: [number, number]; z: [number, number] }
-    | { kind: 'cylinder'; center: [number, number]; radius: number; z: [number, number] }
-    | { kind: 'sphere'; center: [number, number, number]; radius: number }
-    | {
-        kind: 'extrusion';
-        polygon: Array<[number, number]>;
-        holes?: Array<Array<[number, number]>>;
-        z: [number, number];
-      }
-    | { kind: 'polyhedron'; triangles: Array<[number, number, number]> };
+  readonly primitive?: PDECellPrimitive;
   /** Whether this cell represents an interior void cavity. */
   readonly isVoid?: boolean;
 }
@@ -182,6 +249,149 @@ export function pointInClosedSurface3D(
   return (hits & 1) === 1;
 }
 
+/** Points of a counterclockwise circle or ellipse arc where `x` or `y` is stationary. */
+function conicArcExtremes(
+  edge: PDEGeometryEdge,
+  start: readonly number[],
+  end: readonly number[]
+): Array<[number, number]> {
+  if (!edge.center || !edge.radius) return [];
+  const [xc, yc] = edge.center;
+  const a = edge.radius;
+  const isEllipse = edge.curveType === 'ellipse';
+  const b = isEllipse ? (edge.radiusB ?? a) : a;
+  const cosR = Math.cos(isEllipse ? (edge.rotation ?? 0) : 0);
+  const sinR = Math.sin(isEllipse ? (edge.rotation ?? 0) : 0);
+  const angleOf = (p: readonly number[]): number => {
+    const dx = p[0] - xc;
+    const dy = p[1] - yc;
+    return Math.atan2((dy * cosR - dx * sinR) / b, (dx * cosR + dy * sinR) / a);
+  };
+  const turn = 2 * Math.PI;
+  const t0 = angleOf(start);
+  let span = angleOf(end) - t0;
+  if (span <= 1e-10) span += turn;
+  const tx = Math.atan2(-b * sinR, a * cosR);
+  const ty = Math.atan2(b * cosR, a * sinR);
+  return [tx, tx + Math.PI, ty, ty + Math.PI]
+    .filter((t) => (((t - t0) % turn) + turn) % turn < span)
+    .map((t) => {
+      const u = a * Math.cos(t);
+      const v = b * Math.sin(t);
+      return [xc + u * cosR - v * sinR, yc + u * sinR + v * cosR];
+    });
+}
+
+/** Area of a polygon minus its holes. */
+export function polygonWithHolesArea(
+  polygon: ReadonlyArray<readonly [number, number]>,
+  holes: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = []
+): number {
+  const holeArea = holes.reduce((sum, h) => sum + Math.abs(polygonSignedArea(h)), 0);
+  return Math.max(0, Math.abs(polygonSignedArea(polygon)) - holeArea);
+}
+
+/** Test whether `(x, y)` lies in a closed polygon and not in the interior of a hole. */
+export function pointInPolygonWithHoles(
+  x: number,
+  y: number,
+  polygon: ReadonlyArray<readonly [number, number]>,
+  holes: ReadonlyArray<ReadonlyArray<readonly [number, number]>> = []
+): boolean {
+  if (!pointInPolygon2D(x, y, polygon) && !pointOnPolygonBoundary(x, y, polygon)) return false;
+  return !holes.some((h) => pointInPolygon2D(x, y, h) && !pointOnPolygonBoundary(x, y, h));
+}
+
+/** Determinant of a `3 × 3` matrix. */
+export function determinant3(m: readonly (readonly number[])[]): number {
+  return (
+    m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) -
+    m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) +
+    m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])
+  );
+}
+
+/** Image of a point under an affine map. */
+export function applyAffine(map: PDEAffineMap, p: readonly number[]): number[] {
+  return map.matrix.map((row, i) => row.reduce((s, m, j) => s + m * p[j], map.offset[i]));
+}
+
+/** Inverse image of a point under an affine map (Cramer's rule). */
+export function applyAffineInverse(map: PDEAffineMap, p: readonly number[]): number[] {
+  const rhs = p.map((x, i) => x - map.offset[i]);
+  const det = determinant3(map.matrix);
+  return [0, 1, 2].map(
+    (col) =>
+      determinant3(
+        map.matrix.map((row, i) => row.map((value, j) => (j === col ? rhs[i] : value)))
+      ) / det
+  );
+}
+
+/** Exact volume of a cell primitive. */
+export function primitiveVolume(
+  prim: PDECellPrimitive,
+  vertices: ReadonlyArray<ReadonlyArray<number>>
+): number {
+  switch (prim.kind) {
+    case 'cuboid':
+      return (prim.x[1] - prim.x[0]) * (prim.y[1] - prim.y[0]) * (prim.z[1] - prim.z[0]);
+    case 'cylinder': {
+      const inner = prim.innerRadius ?? 0;
+      return Math.PI * (prim.radius * prim.radius - inner * inner) * (prim.z[1] - prim.z[0]);
+    }
+    case 'sphere':
+      return (4 / 3) * Math.PI * (prim.radius ** 3 - (prim.innerRadius ?? 0) ** 3);
+    case 'extrusion':
+      return polygonWithHolesArea(prim.polygon, prim.holes) * (prim.z[1] - prim.z[0]);
+    case 'polyhedron':
+      return closedSurfaceVolume(vertices, prim.triangles);
+    case 'revolution':
+      return prim.volume;
+    case 'affine':
+      return Math.abs(determinant3(prim.map.matrix)) * primitiveVolume(prim.base, vertices);
+  }
+}
+
+/** Test whether a point lies in a closed cell primitive. */
+export function primitiveContains(
+  prim: PDECellPrimitive,
+  p: readonly number[],
+  vertices: ReadonlyArray<ReadonlyArray<number>>
+): boolean {
+  const eps = 1e-10;
+  const [x, y, z] = p;
+  const within = (v: number, [lo, hi]: readonly [number, number]): boolean =>
+    v >= lo - eps && v <= hi + eps;
+  switch (prim.kind) {
+    case 'cuboid':
+      return within(x, prim.x) && within(y, prim.y) && within(z, prim.z);
+    case 'cylinder': {
+      const r = Math.hypot(x - prim.center[0], y - prim.center[1]);
+      return r <= prim.radius + eps && r >= (prim.innerRadius ?? 0) - eps && within(z, prim.z);
+    }
+    case 'sphere': {
+      const r = Math.hypot(x - prim.center[0], y - prim.center[1], z - prim.center[2]);
+      return r <= prim.radius + eps && r >= (prim.innerRadius ?? 0) - eps;
+    }
+    case 'extrusion':
+      return within(z, prim.z) && pointInPolygonWithHoles(x, y, prim.polygon, prim.holes);
+    case 'polyhedron':
+      return pointInClosedSurface3D(p, vertices, prim.triangles);
+    case 'revolution': {
+      let theta = Math.atan2(y, x);
+      if (theta < -eps) theta += 2 * Math.PI;
+      const r = Math.hypot(x, y);
+      return (
+        (theta <= prim.angle + eps || r <= eps) &&
+        pointInPolygonWithHoles(r, z, prim.polygon, prim.holes)
+      );
+    }
+    case 'affine':
+      return primitiveContains(prim.base, applyAffineInverse(prim.map, p), vertices);
+  }
+}
+
 /**
  * Abstract base geometry representation for 2-D and 3-D finite-element domains
  * (mirrors MATLAB `fegeometry` / `AnalyticGeometry` / `DiscreteGeometry`).
@@ -273,22 +483,16 @@ export class PDEGeometry {
         if (v[d] > maxs[d]) maxs[d] = v[d];
       }
     }
-    // Include curved edge extrema (circles/ellipses)
-    for (const e of this.Edges) {
-      if (e.curveType === 'arc' && e.center && e.radius) {
-        const [cx, cy] = e.center;
-        const r = e.radius;
-        if (cx - r < mins[0]) mins[0] = cx - r;
-        if (cx + r > maxs[0]) maxs[0] = cx + r;
-        if (cy - r < mins[1]) mins[1] = cy - r;
-        if (cy + r > maxs[1]) maxs[1] = cy + r;
-      } else if (e.curveType === 'ellipse' && e.center && e.radius) {
-        const [cx, cy] = e.center;
-        const rMax = Math.max(e.radius, e.radiusB ?? e.radius);
-        if (cx - rMax < mins[0]) mins[0] = cx - rMax;
-        if (cx + rMax > maxs[0]) maxs[0] = cx + rMax;
-        if (cy - rMax < mins[1]) mins[1] = cy - rMax;
-        if (cy + rMax > maxs[1]) maxs[1] = cy + rMax;
+    // Include the extreme points that curved edges have between their end points
+    for (const e of dim === 2 ? this.Edges : []) {
+      const start = this.Vertices[e.startVertex - 1];
+      const end = this.Vertices[e.endVertex - 1];
+      if (e.curveType === 'line' || !start || !end) continue;
+      for (const p of conicArcExtremes(e, start, end)) {
+        for (let d = 0; d < 2; d++) {
+          if (p[d] < mins[d]) mins[d] = p[d];
+          if (p[d] > maxs[d]) maxs[d] = p[d];
+        }
       }
     }
     for (const c of this.Cells) {
@@ -334,31 +538,7 @@ export class PDEGeometry {
     let total = 0;
     for (const c of cells) {
       const sign = c.isVoid ? -1 : 1;
-      const prim = c.primitive;
-      if (prim?.kind === 'cuboid') {
-        total += sign * (prim.x[1] - prim.x[0]) * (prim.y[1] - prim.y[0]) * (prim.z[1] - prim.z[0]);
-      } else if (prim?.kind === 'cylinder') {
-        total += sign * Math.PI * prim.radius * prim.radius * (prim.z[1] - prim.z[0]);
-      } else if (prim?.kind === 'sphere') {
-        total += sign * (4 / 3) * Math.PI * prim.radius * prim.radius * prim.radius;
-      } else if (prim?.kind === 'extrusion') {
-        let baseArea = Math.abs(polygonSignedArea(prim.polygon));
-        if (prim.holes) {
-          for (const h of prim.holes) baseArea -= Math.abs(polygonSignedArea(h));
-        }
-        total += sign * Math.max(0, baseArea) * (prim.z[1] - prim.z[0]);
-      } else if (prim?.kind === 'polyhedron') {
-        total += sign * closedSurfaceVolume(this.Vertices, prim.triangles);
-      } else {
-        const tris: Array<[number, number, number]> = [];
-        for (const fid of c.faces) {
-          const face = this.Faces.find((f) => f.id === fid);
-          if (face?.triangles) {
-            for (const t of face.triangles) tris.push(t);
-          }
-        }
-        total += sign * closedSurfaceVolume(this.Vertices, tris);
-      }
+      total += sign * primitiveVolume(c.primitive ?? this.facetedCell(c), this.Vertices);
     }
     return Math.max(0, total);
   }
@@ -480,55 +660,15 @@ export class PDEGeometry {
     ) {
       return false;
     }
-    const prim = c.primitive;
-    if (prim?.kind === 'cuboid') {
-      return (
-        x >= prim.x[0] - eps &&
-        x <= prim.x[1] + eps &&
-        y >= prim.y[0] - eps &&
-        y <= prim.y[1] + eps &&
-        z >= prim.z[0] - eps &&
-        z <= prim.z[1] + eps
-      );
-    }
-    if (prim?.kind === 'cylinder') {
-      const dx = x - prim.center[0];
-      const dy = y - prim.center[1];
-      return (
-        dx * dx + dy * dy <= (prim.radius + eps) * (prim.radius + eps) &&
-        z >= prim.z[0] - eps &&
-        z <= prim.z[1] + eps
-      );
-    }
-    if (prim?.kind === 'sphere') {
-      const dx = x - prim.center[0];
-      const dy = y - prim.center[1];
-      const dz = z - prim.center[2];
-      return dx * dx + dy * dy + dz * dz <= (prim.radius + eps) * (prim.radius + eps);
-    }
-    if (prim?.kind === 'extrusion') {
-      if (z < prim.z[0] - eps || z > prim.z[1] + eps) return false;
-      const inOuter =
-        pointInPolygon2D(x, y, prim.polygon) || pointOnPolygonBoundary(x, y, prim.polygon);
-      if (!inOuter) return false;
-      if (prim.holes) {
-        for (const h of prim.holes) {
-          if (pointInPolygon2D(x, y, h) && !pointOnPolygonBoundary(x, y, h)) return false;
-        }
-      }
-      return true;
-    }
-    if (prim?.kind === 'polyhedron') {
-      return pointInClosedSurface3D(p, this.Vertices, prim.triangles);
-    }
-    const tris: Array<[number, number, number]> = [];
-    for (const fid of c.faces) {
-      const face = this.Faces.find((f) => f.id === fid);
-      if (face?.triangles) {
-        for (const t of face.triangles) tris.push(t);
-      }
-    }
-    return tris.length > 0 ? pointInClosedSurface3D(p, this.Vertices, tris) : true;
+    const prim = c.primitive ?? this.facetedCell(c);
+    if (prim.kind === 'polyhedron' && prim.triangles.length === 0) return true;
+    return primitiveContains(prim, p, this.Vertices);
+  }
+
+  /** The surface triangles of all faces of a cell that has no primitive. */
+  private facetedCell(c: PDEGeometryCell): PDECellPrimitive {
+    const faces = this.Faces.filter((f) => c.faces.includes(f.id));
+    return { kind: 'polyhedron', triangles: faces.flatMap((f) => f.triangles ?? []) };
   }
 
   /** Create a shallow-immutable data snapshot for functional geometry transformations. */

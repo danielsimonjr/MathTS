@@ -1144,12 +1144,12 @@ export interface EquationalProofResult {
 }
 
 /** First-order term AST node (`var` = universally quantified variable, `app` = function/constant application). */
-type FoTerm =
+export type FoTerm =
   | { readonly kind: 'var'; readonly name: string }
   | { readonly kind: 'app'; readonly name: string; readonly args: readonly FoTerm[] };
 
 /** Parse a first-order prefix term like `mul(inv(a), mul(a, b))` or constant `e`. */
-function parseFoTerm(
+export function parseFoTerm(
   src: string,
   constantNames: ReadonlySet<string>,
   allAsConstants: boolean
@@ -1214,7 +1214,8 @@ function parseFoTerm(
   return result;
 }
 
-function formatFoTerm(t: FoTerm): string {
+/** Text of a term, in the syntax that {@link parseFoTerm} reads. */
+export function formatFoTerm(t: FoTerm): string {
   if (t.kind === 'var') return t.name;
   if (t.args.length === 0) return t.name;
   return `${t.name}(${t.args.map(formatFoTerm).join(', ')})`;
@@ -1227,7 +1228,8 @@ function foTermSize(t: FoTerm): number {
   return s;
 }
 
-function foTermEqual(a: FoTerm, b: FoTerm): boolean {
+/** Whether two terms are the same. */
+export function foTermEqual(a: FoTerm, b: FoTerm): boolean {
   if (a.kind !== b.kind || a.name !== b.name) return false;
   if (a.kind === 'var' || b.kind === 'var') return true;
   if (a.args.length !== b.args.length) return false;
@@ -1259,7 +1261,7 @@ function matchFoTerm(pattern: FoTerm, target: FoTerm, subst: Map<string, FoTerm>
 }
 
 /** Instantiate `template` using `subst` (and any fresh constant binding if needed). */
-function applyFoSubst(template: FoTerm, subst: ReadonlyMap<string, FoTerm>): FoTerm | null {
+export function applyFoSubst(template: FoTerm, subst: ReadonlyMap<string, FoTerm>): FoTerm | null {
   if (template.kind === 'var') {
     return subst.get(template.name) ?? null;
   }
@@ -1378,7 +1380,7 @@ function collectSubterms(t: FoTerm, map: Map<string, FoTerm>): void {
 }
 
 /** Parse an equation string `lhs == rhs` (or `{ lhs, rhs }`). */
-function splitEquation(
+export function splitEquation(
   eq: string | { lhs: string; rhs: string },
   fnName: string
 ): { lhs: string; rhs: string } {

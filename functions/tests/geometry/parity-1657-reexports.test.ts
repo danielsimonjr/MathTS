@@ -1,0 +1,113 @@
+import { describe, it, expect } from 'vitest';
+import * as F from '../../src/index.js';
+import * as G from '@danielsimonjr/mathts-geometry';
+import * as S from '@danielsimonjr/mathts-statistics';
+
+const GEOMETRY_NAMES = [
+  'maxCellMeasure',
+  'mengerMesh',
+  'meshCellCentroid',
+  'meshCellCount',
+  'meshCellHighlight',
+  'meshCellIndex',
+  'meshCellLabel',
+  'meshCellMarker',
+  'meshCellMeasure',
+  'meshCellQuality',
+  'meshCells',
+  'meshCellShapeFunction',
+  'meshCellStyle',
+  'meshCoordinates',
+  'meshPrimitives',
+  'meshQualityGoal',
+  'meshRefinementFunction',
+  'meshRegionQ',
+  'midpoint',
+  'momentOfInertia',
+  'nearestFunction',
+  'nearestMeshCells',
+  'negativelyOrientedPoints',
+  'normalizedSquaredEuclideanDistance',
+  'octahedron',
+  'outerPolygon',
+  'outerPolyhedron',
+  'parallelepiped',
+  'parallelogram',
+  'parametricRegion',
+  'peanoCurve',
+  'perpendicularBisector',
+  'polygonCoordinates',
+  'polyhedronCoordinates',
+  'polyhedronDecomposition',
+  'polyhedronGenus',
+  'positivelyOrientedPoints',
+  'prism',
+  'pyramid',
+  'randomPolygon',
+  'randomPolyhedron',
+  'reconstructionMesh',
+  'rectangle',
+  'refineMesh',
+  'ReflectionTransform',
+  'regionBoundary',
+  'regionBounds',
+  'regionCongruent',
+  'regionConvert',
+  'regionDilation',
+  'regionDisjoint',
+  'regionDistanceFunction',
+  'regionEmbeddingDimension',
+  'regionEqual',
+  'regionErosion',
+  'regionFarthestDistance',
+  'regionFit',
+  'regionGaussianCurvature',
+  'regionHausdorffDistance',
+  'regionMaxCurvature',
+  'regionMeanCurvature',
+  'regionMemberFunction',
+  'regionMinCurvature',
+  'regionMoment',
+  'regionNearestFunction',
+  'regionProduct',
+  'regionQ',
+  'regionResize',
+  'regionSimilar',
+  'regionSymmetricDifference',
+  'regionWithin',
+  'remesh',
+  'repairMesh',
+  'RescalingTransform',
+  'ripleyRassonRegion',
+  'rollPitchYawAngles',
+  'RotationSpline',
+  'ShearingTransform',
+  'shellRegion',
+  'shortestCurveDistance',
+  'sierpinskiCurve',
+  'sierpinskiMesh',
+  'simplePolygonQ',
+  'simplePolyhedronQ',
+  'simplifyMesh',
+] as const;
+
+const STATISTICS_NAMES = [
+  'NeedlemanWunschSimilarity',
+  'PointDensityFunction',
+  'PointStatisticFunction',
+  'rogersTanimotoDissimilarity',
+  'russellRaoDissimilarity',
+] as const;
+
+describe('Parity #1657: functions re-exports', () => {
+  const own: Record<string, unknown> = F;
+  it.each([
+    ['geometry', GEOMETRY_NAMES, G as Record<string, unknown>],
+    ['statistics', STATISTICS_NAMES, S as Record<string, unknown>],
+  ] as const)('exports the same functions as %s', (_, names, owner) => {
+    for (const name of names) {
+      expect(typeof owner[name], name).toBe('function');
+      expect(own[name] === owner[name], name).toBe(true);
+    }
+  });
+});

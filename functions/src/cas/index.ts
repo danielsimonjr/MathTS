@@ -170,6 +170,7 @@ export {
   type SymbolicDomain,
   type DomainName,
 } from './symbolic-logic/domains.js';
+export { notElement } from './symbolic-logic/not-element.js';
 
 export {
   LogicalExpand,
@@ -328,3 +329,30 @@ export {
   FindTransientRepeat,
   FindSequenceFunction,
 } from './discrete-calculus/find-patterns.js';
+export { ResidueSum, type ResidueSumOptions } from './symbolic-toolbox/residue-sum.js';
+// #1666, #1667: nonlinear and input-affine control systems
+export {
+  AffineStateSpaceModel,
+  NonlinearStateSpaceModel,
+  affineStateSpaceModel,
+  nonlinearStateSpaceModel,
+  stateSpaceTransform,
+  systemsModelLinearity,
+  systemsModelVectorRelativeOrders,
+  type AffineEquations,
+  type ModelLinearity,
+  type NonlinearEquations,
+  type NonlinearModelOptions,
+  type NonlinearTransformation,
+  type ControlModelInput,
+} from './control-symbolic/nonlinear-models.js';
+export {
+  asymptoticOutputTracker,
+  carlemanLinearize,
+  feedbackLinearize,
+  stateTransformationLinearize,
+  type CarlemanLinearization,
+  type FeedbackLinearization,
+  type OutputTracker,
+  type StateTransformationLinearization,
+} from './control-symbolic/exact-linearization.js';

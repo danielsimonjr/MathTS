@@ -9,14 +9,13 @@ import json
 from pathlib import Path
 
 import numpy as np
-import pywt
 import scipy
 import scipy.fft as fft
 import scipy.linalg as la
 import scipy.signal as sg
 
 rng = np.random.default_rng(1620)
-out = {'scipy': scipy.__version__, 'numpy': np.__version__, 'pywt': pywt.__version__}
+out = {'scipy': scipy.__version__, 'numpy': np.__version__}
 
 x = rng.standard_normal(20).round(4)
 f, p = sg.periodogram(x, window='boxcar', detrend=False, scaling='density', return_onesided=False, nfft=32)
@@ -56,15 +55,8 @@ for n, m, w, a in [(7, None, None, 1), (7, 12, None, 1), (9, 5, 0.97 * np.exp(-0
     out['czt'].append({'x': split(z), 'points': m, 'ratio': None if w is None else one(w), 'start': one(a),
                        'y': split(y)})
 
-out['packets'] = []
-for name, n, levels in [('haar', 8, 3), ('db2', 16, 3), ('sym4', 32, 2), ('coif1', 24, 3)]:
-    z = rng.standard_normal(n).round(4)
-    wp = pywt.WaveletPacket(z, name, mode='periodization', maxlevel=levels)
-    nodes = []
-    for level in range(1, levels + 1):
-        for node in wp.get_level(level, 'natural'):
-            nodes.append({'path': node.path, 'values': node.data.tolist()})
-    out['packets'].append({'wavelet': name, 'levels': levels, 'x': z.tolist(), 'nodes': nodes})
+for n in (8, 16, 32, 24):
+    rng.standard_normal(n)  # keep the random stream of the committed reference
 
 # Real cepstrum of the frames: irfft(log|fft|).
 z = rng.standard_normal(40).round(4)

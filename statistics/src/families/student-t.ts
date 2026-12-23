@@ -14,6 +14,7 @@ import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom, _normalRandom, _gammaRandomRng } from './random.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
 import { logBetaincScalar } from './family-core/tail-math.js';
+import { SADDLE_POINT_FROM, logStudentTNorm } from './shape-families/saddle-point.js';
 
 const HALF_LOG_PI = 0.5 * Math.log(Math.PI);
 
@@ -39,7 +40,10 @@ export function tDist(nu: f64): Distribution {
   const halfNuPlus1 = (nu + 1) / 2;
   const lgHalfNu = _lgamma(halfNu);
   const lgHalfNuPlus1 = _lgamma(halfNuPlus1);
-  const logCoeff = lgHalfNuPlus1 - lgHalfNu - 0.5 * Math.log(nu * Math.PI);
+  const largeNu = nu >= SADDLE_POINT_FROM && nu < Infinity;
+  const logCoeff = largeNu
+    ? logStudentTNorm(nu)
+    : lgHalfNuPlus1 - lgHalfNu - 0.5 * Math.log(nu * Math.PI);
   const coeff = Math.exp(logCoeff);
 
   const tail = (x: f64): f64 => 0.5 * betaincClosedScalar(nu / (nu + x * x), halfNu, 0.5);
@@ -76,6 +80,8 @@ export function tDist(nu: f64): Distribution {
     support: [-Infinity, Infinity],
     pdf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
+      // The rounding of 1 + x^2 / nu grows with the power.
+      if (largeNu) return Math.exp(logCoeff - halfNuPlus1 * Math.log1p((x * x) / nu));
       return coeff * Math.pow(1 + (x * x) / nu, -halfNuPlus1);
     },
     logpdf: (x: f64) => {

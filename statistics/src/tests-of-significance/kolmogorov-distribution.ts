@@ -46,7 +46,7 @@ function matmul(a: Mat, b: Mat, m: number): Mat {
 }
 
 /** Durbin matrix method with Marsaglia-Tsang-Wang scaling. Returns the CDF. */
-function kolmognDMTW(n: number, d: number): number {
+export function kolmognDMTW(n: number, d: number): number {
   if (d >= 1) return 1;
   const nd = n * d;
   if (nd <= 0.5) return 0;

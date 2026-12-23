@@ -16,6 +16,7 @@ export * from './statistical-models/manova-and-canonical.js';
 export * from './statistical-models/repeated-measures.js';
 export * from './distribution-functions/cdf-quantile.js';
 export * from './distribution-functions/scipy-special-aliases.js';
+export * from './distribution-functions/noncentral-discrete-inverses.js';
 export * from './distribution-functions/fit-distribution.js';
 export * from './distribution-functions/multivariate-sampling.js';
 export * from './distribution-functions/mvn.js';
@@ -103,6 +104,8 @@ export {
   type DirectedHausdorffResult,
   type SquareformForce,
 } from './spatial-clustering/distance-metrics.js';
+export * from './spatial-clustering/sequence-alignment.js';
+export * from './spatial-statistics/point-functions.js';
 export {
   ClusterNode,
   DisjointSet,
@@ -870,3 +873,13 @@ export {
 export { type ChainDiagnostics } from './matlab-procedures/chain-diagnostics.js';
 
 export { rescale } from '@danielsimonjr/mathts-arithmetic';
+
+// --- #1678: distribution families, part 2, and MATLAB estimators and tests ---
+export * from './api-bindings/distribution-families-1678.js';
+// --- end #1678 ---
+// --- #1679: distribution families, part 3, copulas and random objects ---
+export * from './api-bindings/distribution-families-1679.js';
+// --- end #1679 ---
+// --- #1680, #1681: distribution families, parts 4 and 5 ---
+export * from './api-bindings/distribution-families-1680.js';
+// --- end #1680, #1681 ---

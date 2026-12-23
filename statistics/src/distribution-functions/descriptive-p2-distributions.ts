@@ -1392,7 +1392,8 @@ function resolveReliabilities(
   return probs;
 }
 
-function buildStructureEvaluator(
+/** State function of a coherent system: whether it works for the component states 0 and 1. */
+export function buildStructureEvaluator(
   fn: string,
   system: CoherentSystemSpec,
   n: number

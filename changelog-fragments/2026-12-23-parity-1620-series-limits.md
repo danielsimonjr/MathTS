@@ -4,7 +4,7 @@
   - **Series and limits:** `Series`, `SeriesData`, `SeriesCoefficient`, `SeriesNormal`, `BigO`, `ComposeSeries`, `InverseSeries`, an `exact` option for `series`, `taylor` and `seriesCoefficient`, `Limit`, `DiscreteLimit`, `DiscreteMaxLimit`, `DiscreteMinLimit`.
   - **Function analysis:** `D`, `localExtrema`, `localMaxima`, `localMinima`, `globalExtrema`, `globalMaxima`, `globalMinima`, `discontPoints`, `isContinuous`, `functionAnalysis`, `FunctionMonotonicity`, `FunctionPeriod`, `Reduce`.
   - **Discrete calculus:** `UnitStep`, `DiscreteDelta`, `DiscreteConvolve`, `UnilateralDiscreteConvolve`, `BilateralZTransform`, `InverseBilateralZTransform`, `InverseFourierSequenceTransform`, `ListZTransform`, `DirichletConvolve`, `DirichletTransform`, `DiscreteShift`, `DiscreteRatio`, `Casoratian`, `ContinuedFractionK`, `RFixedPoints`, `RStabilityConditions`, `FindRepeat`, `FindTransientRepeat`, `FindSequenceFunction`, `NorlundB`, and five harmonic and factorial sequences.
-  - **Signal:** `HadamardMatrix`, `FourierDCTMatrix`, `FourierDSTMatrix`, `DiscreteHadamardTransform`, `DiscreteChirpZTransform`, `DiscreteWaveletPacketTransform`, `InverseWaveletPacketTransform`, `Cepstrogram`, and the window name `boxcar`.
+  - **Signal:** `HadamardMatrix`, `FourierDCTMatrix`, `FourierDSTMatrix`, `DiscreteHadamardTransform`, `DiscreteChirpZTransform`, `Cepstrogram`, and the window name `boxcar`.
 
 ### Fixed
 

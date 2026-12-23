@@ -1,0 +1,6 @@
+---
+'@danielsimonjr/mathts-statistics': minor
+'@danielsimonjr/mathts-functions': minor
+---
+
+Add distribution objects (Laplace, logistic, log-logistic, log-uniform, Nakagami, Rice, skew normal, von Mises, stable, truncated normal, t location-scale, noncentral chi-square, F and t, Pearson system, piecewise linear, multinomial, multivariate t), `paretotails`, `reliabilityDist`, `sliceDist` and `stationaryDist`, and the MATLAB functions `makedist`, `mle`, `mlecov`, `negloglik`, `proflik`, `ksdensity`, `mvksdensity`, `mvncdf`, `mvtcdf`, `mvtpdf`, `mvtrnd`, `mnpdf`, `mnrnd`, `ncf*`, `nct*`, `ncx2*`, `pears*`, `kstest`, `lillietest`, `ztest`, `vartest`, `ranksum`, `multcompare`, `meanEffectSize`, `sampsizepwr`, `mhsample`, `slicesample`, `posterior`, `randsample`, `sobolset`, `qrandstream` and seven random functions (#1678). `negativeBinomialDist` takes any positive real `r`. Fix `noncentralTCDF`, `noncentralChi2CDF`, `noncentralFCDF`, `noncentralChi2PDF`, `vonMisesPDF`, `skellamPMF`, `skewNormalCDF`, the truncated normal, inverse gamma, GEV, Nakagami, Cauchy and logistic functions, `tTestPower`, and the central densities with large parameters: they overflowed, cancelled or stopped a sum too early.

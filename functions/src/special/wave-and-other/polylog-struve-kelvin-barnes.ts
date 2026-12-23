@@ -31,6 +31,7 @@ import {
   isNearInt,
   lgammaScalar as _lgamma,
 } from '@danielsimonjr/mathts-core/special';
+import { eulergamma } from '../gamma-zeta/everyday-scalars.js';
 
 /** 64-bit float (default for decimals) */
 type f64 = number;
@@ -541,11 +542,34 @@ export function kelvinKerp(a: f64, b?: f64): f64 {
   return b === undefined ? kelvinKepCx(0, a).re : kelvinKepCx(a, b).re;
 }
 
+/**
+ * `kei'(x)` for `0 < x <= 1` from the ascending series (derivative of DLMF 10.65.5). In
+ * `Im(-e^{iπ/4} K_1(x e^{iπ/4}))` the term of order `1/x` cancels and takes the digits with it.
+ */
+function kelvinKeipSmall(x: f64): f64 {
+  const q = (x * x) / 4;
+  const logHalf = Math.log(x / 2);
+  let sum = 0;
+  // term = q^j / (j!)²; the odd j make bei and its companion, the even j make ber.
+  let term = 1;
+  let digamma = -eulergamma;
+  for (let j = 1; j < 16; j++) {
+    term *= q / (j * j);
+    digamma += 1 / j;
+    const sign = j % 4 === 1 || j % 4 === 0 ? 1 : -1;
+    const rate = (2 * j * term) / x;
+    if (j % 2 === 1) sum += sign * (rate * (digamma - logHalf) - term / x);
+    else sum -= sign * (Math.PI / 4) * rate;
+  }
+  return sum;
+}
+
 /** Derivative of Kelvin `kei`: `kei'(x)` (1-arg) or `kei'_nu(x)` (2-arg). */
 export function kelvinKeip(x: f64): f64;
 export function kelvinKeip(nu: f64, x: f64): f64;
 export function kelvinKeip(a: f64, b?: f64): f64 {
-  return b === undefined ? kelvinKepCx(0, a).im : kelvinKepCx(a, b).im;
+  if (b !== undefined) return kelvinKepCx(a, b).im;
+  return a > 0 && a <= 1 ? kelvinKeipSmall(a) : kelvinKepCx(0, a).im;
 }
 
 /**

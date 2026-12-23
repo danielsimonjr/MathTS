@@ -8,7 +8,13 @@
 
 import {
   SCALAR_FUNCTION_LOWERING,
+  getScalarOperator,
+  hasScalarBinaryOperator,
+  hasScalarUnaryOperator,
+  isCustomScalarOperator,
+  type CustomScalarOperatorName,
   type ScalarFunctionName,
+  type ScalarNaryOperatorName,
   type ScalarOperator,
 } from '@danielsimonjr/mathts-expression';
 
@@ -28,7 +34,6 @@ export const DEFAULT_UNARY_OPERATORS: readonly ScalarFunctionName[] = Object.fre
   'ln',
 ]);
 
-const VALID_BINARY_OPS: ReadonlySet<string> = new Set(['+', '-', '*', '/', '^']);
 const VALID_UNARY_OPS: ReadonlySet<string> = new Set(Object.keys(SCALAR_FUNCTION_LOWERING));
 
 /**
@@ -36,8 +41,8 @@ const VALID_UNARY_OPS: ReadonlySet<string> = new Set(Object.keys(SCALAR_FUNCTION
  * (mirroring PySR's `expression_spec_`).
  */
 export interface ExpressionSpec {
-  /** Expression family: standard scalar tree, template, parametric, or shared-node graph. */
-  readonly kind: 'standard' | 'template' | 'parametric' | 'graph';
+  /** Expression family: `'standard'`, `'template'`, `'graph'`, or the `kind` of a custom one. */
+  readonly kind: string;
   /** Active input feature names. */
   readonly variables: readonly string[];
   /** Fitted parameter names. */
@@ -45,7 +50,9 @@ export interface ExpressionSpec {
   /** Allowed binary operators. */
   readonly binaryOperators: readonly ScalarOperator[];
   /** Allowed unary functions. */
-  readonly unaryOperators: readonly ScalarFunctionName[];
+  readonly unaryOperators: readonly (ScalarFunctionName | CustomScalarOperatorName)[];
+  /** Allowed operators with three or more arguments; omitted when there are none. */
+  readonly naryOperators?: readonly ScalarOperator[];
   /** Maximum raw tree size (`grammar.maxSize`). */
   readonly maxSize: number;
   /** Optional maximum tree depth (`grammar.maxDepth`). */
@@ -63,8 +70,8 @@ export interface ExpressionSpec {
 export interface OperatorDescriptor {
   /** Operator or function name (e.g. `'^'`, `'sqrt'`, `'atan'`, `'sinh'`). */
   readonly name: string;
-  /** Operator arity: `1` for unary functions, `2` for binary operators. */
-  readonly arity: 1 | 2;
+  /** Number of arguments, an integer `>= 1`. */
+  readonly arity: number;
   /** Optional complexity weight (`>= 0`, finite). Default `1`. */
   readonly complexity?: number;
   /** Optional SymPy function name override (`extraSympyMappings`). */
@@ -80,14 +87,18 @@ export interface OperatorDescriptor {
 /** Input base operator set accepted by {@link extendOperators}. */
 export interface OperatorExtensionBase {
   readonly binary?: readonly ScalarOperator[];
-  readonly unary?: readonly ScalarFunctionName[];
+  readonly unary?: readonly (ScalarFunctionName | CustomScalarOperatorName)[];
+  /** Operators with three or more arguments. */
+  readonly nary?: readonly (ScalarNaryOperatorName | CustomScalarOperatorName)[];
   readonly descriptors?: readonly OperatorDescriptor[];
 }
 
 /** Immutable extended operator catalog returned by {@link extendOperators}. */
 export interface OperatorExtensionResult {
   readonly binary: readonly ScalarOperator[];
-  readonly unary: readonly ScalarFunctionName[];
+  readonly unary: readonly (ScalarFunctionName | CustomScalarOperatorName)[];
+  /** Operators with three or more arguments. */
+  readonly nary: readonly (ScalarNaryOperatorName | CustomScalarOperatorName)[];
   readonly descriptors: readonly OperatorDescriptor[];
 }
 
@@ -99,12 +110,20 @@ export interface OperatorExtraMappings {
   readonly extraJsMappings: Readonly<Record<string, string>>;
 }
 
-function isBinaryOp(name: string): name is ScalarOperator {
-  return VALID_BINARY_OPS.has(name);
+function isNaryOp(
+  name: string,
+  arity: number
+): name is ScalarNaryOperatorName | CustomScalarOperatorName {
+  return arity >= 3 && getScalarOperator(name)?.arity === arity;
 }
 
 function isUnaryFn(name: string): name is ScalarFunctionName {
   return VALID_UNARY_OPS.has(name);
+}
+
+/** An input name, or a custom operator with one argument. */
+function isUnaryOperatorName(name: string): name is ScalarFunctionName | CustomScalarOperatorName {
+  return isUnaryFn(name) || (isCustomScalarOperator(name) && hasScalarUnaryOperator(name));
 }
 
 function validateDescriptor(desc: OperatorDescriptor, index: number): OperatorDescriptor {
@@ -114,9 +133,9 @@ function validateDescriptor(desc: OperatorDescriptor, index: number): OperatorDe
   if (typeof desc.name !== 'string' || desc.name.length === 0) {
     throw new TypeError(`extendOperators: addition[${index}].name must be a non-empty string`);
   }
-  if (desc.arity !== 1 && desc.arity !== 2) {
+  if (!Number.isInteger(desc.arity) || desc.arity < 1) {
     throw new RangeError(
-      `extendOperators: addition[${index}].arity must be 1 or 2, got ${String(desc.arity)}`
+      `extendOperators: addition[${index}].arity must be an integer >= 1, got ${String(desc.arity)}`
     );
   }
   if (desc.complexity !== undefined) {
@@ -143,8 +162,8 @@ function validateDescriptor(desc: OperatorDescriptor, index: number): OperatorDe
  * {@link DEFAULT_BINARY_OPERATORS} / {@link DEFAULT_UNARY_OPERATORS}
  * (SymbolicRegression.jl `@extend_operators` analogue).
  *
- * Built-in scalar operators (`+ - * / ^` and `SCALAR_FUNCTIONS`) are merged
- * into `binary` / `unary` without duplicates; all descriptors (including custom
+ * Built-in scalar operators and the custom ones of `defineScalarOperator` are
+ * merged into `unary` / `binary` / `nary` by arity, without duplicates; all descriptors (including custom
  * export-mapping descriptors) are preserved in `descriptors`.
  *
  * @param base - Starting operator set (defaults to {@link DEFAULT_BINARY_OPERATORS} and {@link DEFAULT_UNARY_OPERATORS}).
@@ -161,12 +180,16 @@ export function extendOperators(
     throw new TypeError('extendOperators: additions must be an array of OperatorDescriptor');
   }
   const binary: ScalarOperator[] = [...(base?.binary ?? DEFAULT_BINARY_OPERATORS)];
-  const unary: ScalarFunctionName[] = [...(base?.unary ?? DEFAULT_UNARY_OPERATORS)];
+  const unary: (ScalarFunctionName | CustomScalarOperatorName)[] = [
+    ...(base?.unary ?? DEFAULT_UNARY_OPERATORS),
+  ];
+  const nary: (ScalarNaryOperatorName | CustomScalarOperatorName)[] = [...(base?.nary ?? [])];
   const descriptors: OperatorDescriptor[] = [...(base?.descriptors ?? [])];
 
   const seenAdditionKeys = new Set<string>();
   const binarySet = new Set<string>(binary);
   const unarySet = new Set<string>(unary);
+  const narySet = new Set<string>(nary);
 
   for (let i = 0; i < additions.length; i += 1) {
     const valid = validateDescriptor(additions[i]!, i);
@@ -178,19 +201,24 @@ export function extendOperators(
     }
     seenAdditionKeys.add(key);
     descriptors.push(valid);
-    if (valid.arity === 2 && isBinaryOp(valid.name) && !binarySet.has(valid.name)) {
+    if (valid.arity === 2 && hasScalarBinaryOperator(valid.name) && !binarySet.has(valid.name)) {
       binary.push(valid.name);
       binarySet.add(valid.name);
     }
-    if (valid.arity === 1 && isUnaryFn(valid.name) && !unarySet.has(valid.name)) {
+    if (valid.arity === 1 && isUnaryOperatorName(valid.name) && !unarySet.has(valid.name)) {
       unary.push(valid.name);
       unarySet.add(valid.name);
+    }
+    if (isNaryOp(valid.name, valid.arity) && !narySet.has(valid.name)) {
+      nary.push(valid.name);
+      narySet.add(valid.name);
     }
   }
 
   return Object.freeze({
     binary: Object.freeze(binary),
     unary: Object.freeze(unary),
+    nary: Object.freeze(nary),
     descriptors: Object.freeze(descriptors),
   });
 }
@@ -231,8 +259,7 @@ export function extractExtraMappings(
  * Graph-mutation specification descriptor for breaking a shared-subexpression
  * edge in DAG/graph symbolic regression (SymbolicRegression.jl `BreakConnectionMutation`).
  *
- * Current scalar search operates on expression trees; this descriptor captures
- * validated graph-mutation metadata for expression specs and future DAG search.
+ * {@link GraphExpressionSpec} takes it to change how a search breaks or forms connections.
  */
 export interface BreakConnectionMutation {
   readonly kind: 'break-connection';
@@ -246,8 +273,7 @@ export interface BreakConnectionMutation {
  * Graph-mutation specification descriptor for forming a shared-subexpression
  * edge in DAG/graph symbolic regression (SymbolicRegression.jl `FormConnectionMutation`).
  *
- * Current scalar search operates on expression trees; this descriptor captures
- * validated graph-mutation metadata for expression specs and future DAG search.
+ * {@link GraphExpressionSpec} takes it to change how a search breaks or forms connections.
  */
 export interface FormConnectionMutation {
   readonly kind: 'form-connection';

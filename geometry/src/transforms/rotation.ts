@@ -18,6 +18,12 @@
 import { createSeededRng, type SeededRng } from '@danielsimonjr/mathts-core';
 import { matMul, svd } from '@danielsimonjr/mathts-matrix';
 import { detSquareMatrix } from '../spatial/quickhull-nd.js';
+import {
+  dualPart,
+  screwCoordinates,
+  screwTranslation,
+  splitDualQuaternion,
+} from './screw-motions.js';
 
 type QuatWXYZ = [number, number, number, number];
 type Vec3 = [number, number, number];
@@ -210,6 +216,16 @@ function isVec3Batch(
   v: readonly number[] | readonly (readonly number[])[]
 ): v is readonly (readonly number[])[] {
   return v.length > 0 && Array.isArray(v[0]);
+}
+
+/** Copies a finite vector of a fixed length. */
+function finiteVector(v: readonly number[], n: number, fn: string): number[] {
+  if (!Array.isArray(v) || !v.every((x) => typeof x === 'number')) {
+    throw new TypeError(`${fn}: expected an array of ${n} numbers`);
+  }
+  if (v.length !== n) throw new RangeError(`${fn}: expected ${n} numbers, got ${v.length}`);
+  if (!v.every(Number.isFinite)) throw new RangeError(`${fn}: the numbers must be finite`);
+  return v.slice();
 }
 
 function resolveRng(seed?: number | string | SeededRng): SeededRng {
@@ -887,6 +903,10 @@ export class RigidTransform {
     ) {
       throw new TypeError('RigidTransform.from_matrix: expected a 4x4 matrix');
     }
+    const last = matrix[3]!;
+    if (last[0] !== 0 || last[1] !== 0 || last[2] !== 0 || last[3] !== 1) {
+      throw new RangeError('RigidTransform.from_matrix: the last row must be [0, 0, 0, 1]');
+    }
     const R = [
       [matrix[0]![0]!, matrix[0]![1]!, matrix[0]![2]!],
       [matrix[1]![0]!, matrix[1]![1]!, matrix[1]![2]!],
@@ -894,6 +914,140 @@ export class RigidTransform {
     ];
     const t: Vec3 = [matrix[0]![3]!, matrix[1]![3]!, matrix[2]![3]!];
     return new RigidTransform(Rotation.from_matrix(R), t);
+  }
+
+  /** Pure translation (SciPy `RigidTransform.from_translation`). */
+  public static from_translation(translation: readonly number[]): RigidTransform {
+    return new RigidTransform(Rotation.identity(), translation);
+  }
+
+  /** Pure rotation (SciPy `RigidTransform.from_rotation`). */
+  public static from_rotation(rotation: Rotation): RigidTransform {
+    return new RigidTransform(rotation);
+  }
+
+  /**
+   * Rotation followed by a translation (SciPy `RigidTransform.from_components`).
+   *
+   * @param translation - Translation vector `[tx, ty, tz]`
+   * @param rotation - Rotation applied first
+   */
+  public static from_components(
+    translation: readonly number[],
+    rotation: Rotation
+  ): RigidTransform {
+    return new RigidTransform(rotation, translation);
+  }
+
+  /**
+   * Transform from exponential coordinates `[wx, wy, wz, vx, vy, vz]` (SciPy
+   * `RigidTransform.from_exp_coords`): `w` is the rotation vector and the translation is
+   * `(I + (1 - cos t) / t^2 [w] + (t - sin t) / t^3 [w]^2) v` with `t = |w|`.
+   */
+  public static from_exp_coords(coords: readonly number[]): RigidTransform {
+    const c = finiteVector(coords, 6, 'RigidTransform.from_exp_coords');
+    const w = c.slice(0, 3);
+    return new RigidTransform(Rotation.from_rotvec(w), screwTranslation(w, c.slice(3)));
+  }
+
+  /**
+   * Transform from a dual quaternion `[real, dual]` (SciPy `RigidTransform.from_dual_quat`).
+   * Both halves are scalar-last unless `scalar_first` is set; the input is normalized.
+   */
+  public static from_dual_quat(
+    dualQuat: readonly number[],
+    options: RotationQuatOptions = {}
+  ): RigidTransform {
+    const q = finiteVector(dualQuat, 8, 'RigidTransform.from_dual_quat');
+    const half = (k: number): number[] =>
+      options.scalar_first === true ? q.slice(k, k + 4) : [q[k + 3]!, q[k]!, q[k + 1]!, q[k + 2]!];
+    const { real, translation } = splitDualQuaternion(half(0), half(4));
+    return new RigidTransform(Rotation.from_quat(real, { scalar_first: true }), translation);
+  }
+
+  /** Flattens transforms and lists of transforms into one list (SciPy `RigidTransform.concatenate`). */
+  public static concatenate(
+    transforms: RigidTransform | readonly (RigidTransform | readonly RigidTransform[])[]
+  ): RigidTransform[] {
+    const out = [transforms].flat(2) as RigidTransform[];
+    if (!out.every((t) => t instanceof RigidTransform)) {
+      throw new TypeError('RigidTransform.concatenate: expected RigidTransform objects');
+    }
+    return out;
+  }
+
+  /**
+   * Mean of transforms (SciPy `RigidTransform.mean`): the chordal mean of the rotations and
+   * the weighted mean of the translations.
+   *
+   * @param transforms - At least one transform
+   * @param weights - Non-negative weights (default equal)
+   */
+  public static mean(
+    transforms: readonly RigidTransform[],
+    weights?: readonly number[]
+  ): RigidTransform {
+    const fn = 'RigidTransform.mean';
+    if (!Array.isArray(transforms) || !transforms.every((t) => t instanceof RigidTransform)) {
+      throw new TypeError(`${fn}: expected an array of RigidTransform objects`);
+    }
+    if (transforms.length === 0) throw new RangeError(`${fn}: expected at least one transform`);
+    const w =
+      weights === undefined
+        ? transforms.map(() => 1)
+        : finiteVector(weights, transforms.length, fn);
+    const total = w.reduce((a, b) => a + b, 0);
+    if (w.some((x) => x < 0) || !(total > 0)) {
+      throw new RangeError(`${fn}: weights must be non-negative with a positive sum`);
+    }
+    const t = [0, 1, 2].map(
+      (k) => transforms.reduce((s, x, i) => s + w[i]! * x.translation[k]!, 0) / total
+    );
+    return new RigidTransform(
+      Rotation.mean(
+        transforms.map((x) => x.rotation),
+        w
+      ),
+      t
+    );
+  }
+
+  /** Translation and rotation (SciPy `RigidTransform.as_components`). */
+  public as_components(): [Vec3, Rotation] {
+    return [[...this.translation], this.rotation];
+  }
+
+  /** Exponential coordinates; the inverse of {@link RigidTransform.from_exp_coords}. */
+  public as_exp_coords(): number[] {
+    const w = this.rotation.as_rotvec();
+    return [...w, ...screwCoordinates(w, this.translation)];
+  }
+
+  /** Unit dual quaternion `[real, dual]`; the inverse of {@link RigidTransform.from_dual_quat}. */
+  public as_dual_quat(options: RotationQuatOptions = {}): number[] {
+    const real = this.rotation.as_quat({ canonical: options.canonical, scalar_first: true });
+    const dual = dualPart(real, this.translation);
+    const order = (q: readonly number[]): number[] =>
+      options.scalar_first === true ? q.slice() : [q[1]!, q[2]!, q[3]!, q[0]!];
+    return [...order(real), ...order(dual)];
+  }
+
+  /**
+   * Composition with itself `n` times, for real `n` along the screw motion (SciPy
+   * `tf ** n`): `exp(n log(tf))`.
+   */
+  public pow(n: number): RigidTransform {
+    if (typeof n !== 'number') throw new TypeError('RigidTransform.pow: n must be a number');
+    if (!Number.isFinite(n)) throw new RangeError('RigidTransform.pow: n must be finite');
+    if (n === 0) return RigidTransform.identity();
+    if (n === 1) return this;
+    if (n === -1) return this.inv();
+    return RigidTransform.from_exp_coords(this.as_exp_coords().map((x) => n * x));
+  }
+
+  /** Alias for {@link compose} matching SciPy `tf1 * tf2`. */
+  public mul(other: RigidTransform): RigidTransform {
+    return this.compose(other);
   }
 
   /** Returns the 4x4 row-major homogeneous transformation matrix. */

@@ -50,6 +50,10 @@ const LEGACY_SCALAR_FUNCTIONS = [
   'atan',
 ] as const;
 
+const NONSMOOTH_UNARY_OPERATORS_1646 = [
+  ...['ceil', 'floor', 'round', 'sign', 'relu', 'atanh_clip'],
+] as const;
+
 const NEW_UNARY_OPERATORS = [
   'inv',
   'square',
@@ -94,8 +98,13 @@ describe('unified scalar operator registry', () => {
     ]);
     expect(SCALAR_FUNCTIONS.slice(LEGACY_SCALAR_FUNCTIONS.length)).toEqual([
       ...NEW_UNARY_OPERATORS,
+      ...NONSMOOTH_UNARY_OPERATORS_1646,
     ]);
-    expect(SCALAR_BINARY_OPERATOR_NAMES).toEqual(['+', '-', '*', '/', '^', 'pow_abs']);
+    expect(SCALAR_BINARY_OPERATOR_NAMES.slice(0, 6)).toEqual(['+', '-', '*', '/', '^', 'pow_abs']);
+    expect(SCALAR_BINARY_OPERATOR_NAMES.slice(6)).toEqual([
+      ...['max', 'min', 'mod', 'greater', 'greater_equal', 'less', 'less_equal'],
+      ...['logical_and', 'logical_or', 'cond'],
+    ]);
     const loweredFromMap = new Set<string>(Object.values(SCALAR_FUNCTION_LOWERING));
     const loweredFromRegistry = new Set<string>(SCALAR_UNARY_OPERATOR_NAMES);
     expect(loweredFromMap).toEqual(loweredFromRegistry);

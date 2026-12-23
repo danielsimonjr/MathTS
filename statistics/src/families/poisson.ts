@@ -6,6 +6,7 @@ import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
 import { stirlingSecondTable } from './family-core/moments-engine.js';
+import { SADDLE_POINT_FROM, logPoissonMass } from './shape-families/saddle-point.js';
 import {
   invertDiscreteIsf,
   invertDiscreteQuantile,
@@ -15,6 +16,19 @@ import {
 
 // ======================================================================// poissonDist
 // ======================================================================
+/** Largest mean of one run of Knuth's algorithm; `exp(-mean)` underflows above 745. */
+const MAX_KNUTH_MEAN = 500;
+
+/** One draw: Knuth's algorithm, for a large mean as a sum of independent parts. */
+function drawPoisson(lambda: f64, rng: () => number): number {
+  let count = 0;
+  for (let rest = lambda; rest > 0; rest -= MAX_KNUTH_MEAN) {
+    const limit = Math.exp(-Math.min(rest, MAX_KNUTH_MEAN));
+    for (let product = rng(); product > limit; product *= rng()) count++;
+  }
+  return count;
+}
+
 /**
  * Create a Poisson distribution object.
  *
@@ -34,22 +48,14 @@ export function poissonDist(lambda: f64): Distribution {
   const logLambda = Math.log(lambda);
   const drawBatch = (count: number, rng: () => number): Float64Array => {
     const out = new Float64Array(count);
-    const L = Math.exp(-lambda);
-    for (let j = 0; j < count; j++) {
-      let kk = 0;
-      let pp = 1;
-      do {
-        kk++;
-        pp *= rng();
-      } while (pp > L);
-      out[j] = kk - 1;
-    }
+    for (let j = 0; j < count; j++) out[j] = drawPoisson(lambda, rng);
     return out;
   };
 
   const logpmfFn = (k: f64): f64 => {
     if (Number.isNaN(k)) return NaN;
     if (!Number.isInteger(k) || k < 0) return -Infinity;
+    if (k >= SADDLE_POINT_FROM) return logPoissonMass(lambda, k);
     return k * logLambda - lambda - _lgamma(k + 1);
   };
   const pmfFn = (k: f64): f64 => {
@@ -130,17 +136,7 @@ export function poissonDist(lambda: f64): Distribution {
       }
       return lambda;
     },
-    sample: () => {
-      // Knuth's algorithm
-      const L = Math.exp(-lambda);
-      let k = 0;
-      let p = 1;
-      do {
-        k++;
-        p *= Math.random();
-      } while (p > L);
-      return k - 1;
-    },
+    sample: () => drawPoisson(lambda, Math.random),
     drawBatch,
     sampleN: (n: number, opts?: SampleNOptions) => _sampleNDispatch(null, [], n, opts, drawBatch),
   });

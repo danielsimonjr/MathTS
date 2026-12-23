@@ -336,7 +336,7 @@ export interface FaceMesh {
 }
 
 /** Meshes that {@link meshConnectivityGraph} and {@link vertexNormals} read. */
-export type MeshInput = DiscreteMeshRegionObject | MeshRegionObject | FaceMesh;
+export type GraphMeshInput = DiscreteMeshRegionObject | MeshRegionObject | FaceMesh;
 
 /** Points and cells by dimension. */
 interface MeshCells {
@@ -348,7 +348,7 @@ interface MeshCells {
   };
 }
 
-function readMesh(fn: string, mesh: MeshInput): MeshCells {
+function readMesh(fn: string, mesh: GraphMeshInput): MeshCells {
   if (typeof mesh === 'object' && mesh !== null) {
     if ('faces' in mesh && Array.isArray(mesh.faces) && Array.isArray(mesh.vertices)) {
       return { points: mesh.vertices, cells: { 2: mesh.faces } };
@@ -420,7 +420,7 @@ function cellsOfDimension(
  * @param dimension - Dimension of the cells: 0 (default), 1, 2 or 3
  * @returns The undirected graph. The attribute `cell` of a vertex has the point indices of its cell.
  */
-export function meshConnectivityGraph(mesh: MeshInput, dimension: 0 | 1 | 2 | 3 = 0): Graph {
+export function meshConnectivityGraph(mesh: GraphMeshInput, dimension: 0 | 1 | 2 | 3 = 0): Graph {
   const fn = 'meshConnectivityGraph';
   if (![0, 1, 2, 3].includes(dimension)) {
     throw new RangeError(`${fn}: dimension must be 0, 1, 2 or 3`);
@@ -477,7 +477,7 @@ export interface VertexNormalsOptions {
  *   cancel
  */
 export function vertexNormals(
-  mesh: MeshInput,
+  mesh: GraphMeshInput,
   options: VertexNormalsOptions = {}
 ): [number, number, number][] {
   const fn = 'vertexNormals';

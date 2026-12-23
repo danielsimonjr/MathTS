@@ -15,12 +15,15 @@ import type {
   StringOptions,
 } from '@danielsimonjr/mathts-expression';
 import {
-  SCALAR_BINARY_OPERATORS,
-  SCALAR_UNARY_OPERATORS,
+  SCALAR_OPERATORS,
   ScalarBuildError,
   getScalarBinaryOperator,
+  getScalarNaryOperator,
+  getScalarOperator,
   getScalarOperatorByBridgeFn,
   getScalarUnaryOperator,
+  listCustomScalarOperators,
+  type ScalarOperatorSpec,
 } from '@danielsimonjr/mathts-expression';
 import type { SimplifyOptions } from '../../types/index.js';
 import {
@@ -81,28 +84,42 @@ interface FunctionFields {
 
 type TexHandlerFn = (node: MathNode, options?: StringOptions) => string | undefined;
 
-const REGISTRY_TEX_HANDLERS: Readonly<Record<string, TexHandlerFn>> = (() => {
-  const handlers: Record<string, TexHandlerFn> = {};
-  for (const spec of Object.values(SCALAR_UNARY_OPERATORS)) {
-    if (spec.customTex) {
-      handlers[spec.bridge.fn] = (fnNode, options) => {
-        const { args } = fnNode as MathNode & FunctionFields;
-        if (args.length !== 1) return undefined;
-        return spec.tex(args[0].toTex(options));
-      };
-    }
+/** LaTeX of one registry entry for already rendered arguments. */
+function specTex(spec: ScalarOperatorSpec, argTex: readonly string[]): string {
+  return (spec.tex as (...args: readonly string[]) => string)(...argTex);
+}
+
+function texHandler(spec: ScalarOperatorSpec): TexHandlerFn {
+  return (fnNode, options) => {
+    const { args } = fnNode as MathNode & FunctionFields;
+    if (args.length !== spec.arity) return undefined;
+    return specTex(
+      spec,
+      args.map((arg) => arg.toTex(options))
+    );
+  };
+}
+
+const REGISTRY_TEX_HANDLERS: Readonly<Record<string, TexHandlerFn>> = /* @__PURE__ */ (() =>
+  Object.freeze(
+    Object.fromEntries(
+      Object.values(SCALAR_OPERATORS)
+        .filter((spec) => spec.customTex)
+        .map((spec) => [spec.bridge.fn, texHandler(spec)])
+    )
+  ))();
+
+/** The built-in handlers plus one for each operator registered at run time. */
+function texHandlers(): Readonly<Record<string, TexHandlerFn>> {
+  const custom = listCustomScalarOperators();
+  if (custom.length === 0) return REGISTRY_TEX_HANDLERS;
+  const handlers: Record<string, TexHandlerFn> = { ...REGISTRY_TEX_HANDLERS };
+  for (const name of custom) {
+    const spec = getScalarOperator(name)!;
+    handlers[spec.bridge.fn] = texHandler(spec);
   }
-  for (const spec of Object.values(SCALAR_BINARY_OPERATORS)) {
-    if (spec.customTex) {
-      handlers[spec.bridge.fn] = (fnNode, options) => {
-        const { args } = fnNode as MathNode & FunctionFields;
-        if (args.length !== 2) return undefined;
-        return spec.tex(args[0].toTex(options), args[1].toTex(options));
-      };
-    }
-  }
-  return Object.freeze(handlers);
-})();
+  return handlers;
+}
 
 function nodeType(node: MathNode): string {
   return (node as { type?: string }).type ?? 'Node';
@@ -115,13 +132,13 @@ function scalarToNodeImpl(node: ScalarNode, deps: ScalarNodeBridgeDeps): MathNod
     case 'symbol':
       return new deps.SymbolNode(node.name);
     case 'op': {
-      const spec = getScalarBinaryOperator(node.op);
+      const spec = getScalarBinaryOperator(node.op) ?? getScalarNaryOperator(node.op);
       if (spec === undefined) {
         throw new ScalarBuildError(`${PREFIX}operator '${node.op}' is outside the scalar subset`);
       }
-      if (spec.exactArity && node.args.length !== 2) {
+      if (spec.exactArity && node.args.length !== spec.arity) {
         throw new ScalarBuildError(
-          `${PREFIX}'${node.op}' needs exactly 2 args, got ${node.args.length}`
+          `${PREFIX}'${node.op}' needs exactly ${spec.arity} args, got ${node.args.length}`
         );
       }
       const args = node.args.map((child) => scalarToNodeImpl(child, deps));
@@ -172,10 +189,28 @@ function leftFoldNonAssoc(node: ScalarNode): ScalarNode {
   }
 }
 
-function nodeToScalarImpl(node: MathNode): ScalarNode {
+/** Finds the operator for a function name of the expression language. */
+type OperatorLookup = (name: string) => ScalarOperatorSpec | undefined;
+
+/**
+ * Reads a node that is not part of the scalar language (a template call, `p[1]`), or
+ * returns `undefined` to leave it to the bridge. `convert` reads a child.
+ */
+export type ScalarNodeIntercept = (
+  node: MathNode,
+  convert: (child: MathNode) => ScalarNode
+) => ScalarNode | undefined;
+
+function nodeToScalarImpl(
+  node: MathNode,
+  lookup: OperatorLookup = getScalarOperatorByBridgeFn,
+  intercept?: ScalarNodeIntercept
+): ScalarNode {
+  const own = intercept?.(node, (child) => nodeToScalarImpl(child, lookup, intercept));
+  if (own !== undefined) return own;
   if (isParenthesisNode(node)) {
     const { content } = node as typeof node & ParenthesisFields;
-    return nodeToScalarImpl(content);
+    return nodeToScalarImpl(content, lookup, intercept);
   }
   if (isConstantNode(node)) {
     const { value } = node as typeof node & ConstantFields;
@@ -210,7 +245,7 @@ function nodeToScalarImpl(node: MathNode): ScalarNode {
       return {
         kind: 'op',
         op: '*',
-        args: [{ kind: 'number', value: -1 }, nodeToScalarImpl(fnNode.args[0])],
+        args: [{ kind: 'number', value: -1 }, nodeToScalarImpl(fnNode.args[0], lookup, intercept)],
       };
     }
     if (fnName === 'unaryPlus') {
@@ -219,20 +254,20 @@ function nodeToScalarImpl(node: MathNode): ScalarNode {
           `${PREFIX}unaryPlus needs exactly 1 arg, got ${fnNode.args.length}`
         );
       }
-      return nodeToScalarImpl(fnNode.args[0]);
+      return nodeToScalarImpl(fnNode.args[0], lookup, intercept);
     }
-    const spec = getScalarOperatorByBridgeFn(fnName);
+    const spec = lookup(fnName);
     if (spec !== undefined) {
-      if (spec.arity === 2) {
-        if (spec.exactArity && fnNode.args.length !== 2) {
+      if (spec.arity !== 1) {
+        if ('exactArity' in spec && spec.exactArity && fnNode.args.length !== spec.arity) {
           throw new ScalarBuildError(
-            `${PREFIX}'${spec.name}' needs exactly 2 args, got ${fnNode.args.length}`
+            `${PREFIX}'${spec.name}' needs exactly ${spec.arity} args, got ${fnNode.args.length}`
           );
         }
         return {
           kind: 'op',
           op: spec.name as ScalarOperator,
-          args: fnNode.args.map((child) => nodeToScalarImpl(child)),
+          args: fnNode.args.map((child) => nodeToScalarImpl(child, lookup, intercept)),
         };
       }
       if (fnNode.args.length !== 1) {
@@ -243,14 +278,14 @@ function nodeToScalarImpl(node: MathNode): ScalarNode {
       return {
         kind: 'call',
         fn: spec.name as LoweredScalarFn,
-        arg: nodeToScalarImpl(fnNode.args[0]),
+        arg: nodeToScalarImpl(fnNode.args[0], lookup, intercept),
       };
     }
     throw new ScalarBuildError(`${PREFIX}function '${fnName}' is outside the scalar subset`);
   }
   if (isOperatorNode(node)) {
     const { fn, op, args } = node as OperatorFields & typeof node;
-    const converted = args.map((child) => nodeToScalarImpl(child));
+    const converted = args.map((child) => nodeToScalarImpl(child, lookup, intercept));
     if (fn === 'unaryMinus') {
       if (converted.length !== 1) {
         throw new ScalarBuildError(
@@ -271,8 +306,9 @@ function nodeToScalarImpl(node: MathNode): ScalarNode {
       }
       return converted[0];
     }
-    const spec = getScalarOperatorByBridgeFn(fn);
-    if (spec !== undefined && spec.arity === 2 && spec.bridge.nodeType === 'OperatorNode') {
+    const spec = lookup(fn);
+    // `x > y` and `x % y` are operator nodes for scalar calls (`greater`, `mod`).
+    if (spec !== undefined && 'exactArity' in spec && spec.arity === 2) {
       if (spec.exactArity && converted.length !== 2) {
         throw new ScalarBuildError(
           `${PREFIX}'${spec.name}' needs exactly 2 args, got ${converted.length}`
@@ -283,6 +319,19 @@ function nodeToScalarImpl(node: MathNode): ScalarNode {
     throw new ScalarBuildError(`${PREFIX}operator '${op}' is outside the scalar subset`);
   }
   throw new ScalarBuildError(`${PREFIX}node type '${nodeType(node)}' is outside the scalar subset`);
+}
+
+/**
+ * Converts an expression node to a scalar tree. A function name is a scalar
+ * operator name first (`cond`, `round`), then an expression-language name.
+ * Internal: used for formula operators.
+ */
+export function formulaNodeToScalar(node: MathNode, intercept?: ScalarNodeIntercept): ScalarNode {
+  return nodeToScalarImpl(
+    node,
+    (name) => getScalarOperator(name) ?? getScalarOperatorByBridgeFn(name),
+    intercept
+  );
 }
 
 /**
@@ -376,16 +425,17 @@ export function createScalarNodeBridge(deps: ScalarNodeBridgeDeps) {
    */
   function scalarToTex(node: ScalarNode, options?: StringOptions): string {
     const mathNode = scalarToNode(node);
+    const registryHandlers = texHandlers();
     if (options === undefined) {
-      return mathNode.toTex({ handler: REGISTRY_TEX_HANDLERS });
+      return mathNode.toTex({ handler: registryHandlers });
     }
     if (options.handler === undefined) {
-      return mathNode.toTex({ ...options, handler: REGISTRY_TEX_HANDLERS });
+      return mathNode.toTex({ ...options, handler: registryHandlers });
     }
     if (typeof options.handler === 'object' && options.handler !== null) {
       return mathNode.toTex({
         ...options,
-        handler: { ...REGISTRY_TEX_HANDLERS, ...options.handler },
+        handler: { ...registryHandlers, ...options.handler },
       });
     }
     if (typeof options.handler === 'function') {
@@ -399,9 +449,9 @@ export function createScalarNodeBridge(deps: ScalarNodeBridgeDeps) {
             const name = (n as { readonly name?: unknown }).name;
             if (
               typeof name === 'string' &&
-              Object.prototype.hasOwnProperty.call(REGISTRY_TEX_HANDLERS, name)
+              Object.prototype.hasOwnProperty.call(registryHandlers, name)
             ) {
-              return REGISTRY_TEX_HANDLERS[name](n, opts);
+              return registryHandlers[name](n, opts);
             }
           }
           return undefined;

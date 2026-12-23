@@ -25,7 +25,7 @@ import { ellipticKScalar } from '@danielsimonjr/mathts-core/special';
  *
  * so that `am(u|m) = phi_0`, `sn(u,m) = sin(phi_0)`, `cn(u,m) = cos(phi_0)`,
  * `dn(u,m) = sqrt(1 - m * sn^2(u,m))`, and `Z(u|m) = sum_{i=1}^N c_i * sin(phi_i)`
- * (DLMF §22.16.33).
+ * (DLMF §22.16.33). A real `m` outside `[0, 1]` is reduced by the transformations of DLMF §22.17.
  *
  * @packageDocumentation
  */
@@ -45,19 +45,44 @@ interface JacobiEllipticFull {
 }
 
 /**
- * Compute `am`, `sn`, `cn`, `dn`, and `Z` simultaneously via the AGM/descending-Landen method
- * for `m in [0, 1]`.
+ * Compute `am`, `sn`, `cn`, `dn`, and `Z` for any real `m`. Outside `[0, 1]` the imaginary-modulus
+ * and reciprocal-modulus transformations (DLMF §22.17) reduce to a parameter in `(0, 1)`. For
+ * `m > 1` the complete integral `K(m)` is complex, so `zeta` is NaN; `am` is NaN outside `[0, 1]`,
+ * where {@link jacobiAM} has its own transformation.
  */
 function jacobiEllipticCore(u: number, m: number, fnName: string): JacobiEllipticFull {
   if (typeof u !== 'number' || typeof m !== 'number') {
     throw new TypeError(`${fnName}: expected numeric arguments (u, m)`);
   }
+  if (!Number.isFinite(m) || (m >= 0 && m <= 1)) return jacobiEllipticUnit(u, m, fnName);
+  if (m < 0) {
+    const scale = Math.sqrt(1 - m);
+    const mu = -m / (1 - m);
+    const r = jacobiEllipticUnit(u * scale, mu, fnName);
+    return {
+      am: NaN,
+      sn: r.sn / (r.dn * scale),
+      cn: r.cn / r.dn,
+      dn: 1 / r.dn,
+      zeta: scale * (r.zeta - (mu * r.sn * r.cn) / r.dn),
+    };
+  }
+  const k = Math.sqrt(m);
+  const r = jacobiEllipticUnit(u * k, 1 / m, fnName);
+  return { am: NaN, sn: r.sn / k, cn: r.dn, dn: r.cn, zeta: NaN };
+}
+
+/**
+ * Compute `am`, `sn`, `cn`, `dn`, and `Z` simultaneously via the AGM/descending-Landen method
+ * for `m in [0, 1]`.
+ */
+function jacobiEllipticUnit(u: number, m: number, fnName: string): JacobiEllipticFull {
   // When m is NaN, both m < 0 and m > 1 are false. Test NaN first.
   if (Number.isNaN(u) || Number.isNaN(m)) {
     return { am: NaN, sn: NaN, cn: NaN, dn: NaN, zeta: NaN };
   }
   if (m < 0 || m > 1) {
-    throw prefixedDomainError(fnName, 'm (=k^2) must be in [0, 1]');
+    throw prefixedDomainError(fnName, 'm (=k^2) must be finite');
   }
   if (m === 0) {
     return { am: u, sn: Math.sin(u), cn: Math.cos(u), dn: 1, zeta: 0 };
@@ -101,7 +126,8 @@ function jacobiEllipticCore(u: number, m: number, fnName: string): JacobiEllipti
 
   const sn = Math.sin(phi);
   const cn = Math.cos(phi);
-  const dn = Math.sqrt(Math.max(0, 1 - m * sn * sn));
+  // cn^2 + (1 - m) sn^2 = 1 - m sn^2 without the cancellation near m = 1.
+  const dn = Math.sqrt(cn * cn + (1 - m) * sn * sn);
   return { am: phi, sn, cn, dn, zeta };
 }
 
@@ -109,7 +135,7 @@ function jacobiEllipticCore(u: number, m: number, fnName: string): JacobiEllipti
  * Jacobi elliptic function `sn(u, m)`, parameter convention `m = k^2`.
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2`, must be in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `sn(u, m)`
  *
  * @example
@@ -123,7 +149,7 @@ export function jacobiSN(u: number, m: number): number {
  * Jacobi elliptic function `cn(u, m)`, parameter convention `m = k^2`.
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2`, must be in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `cn(u, m)`
  *
  * @example
@@ -137,7 +163,7 @@ export function jacobiCN(u: number, m: number): number {
  * Jacobi elliptic function `dn(u, m)`, parameter convention `m = k^2`.
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2`, must be in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `dn(u, m)`
  *
  * @example
@@ -194,7 +220,7 @@ export const JacobiAmplitude = jacobiAM;
  * Jacobi elliptic function `cd(u, m) = cn(u, m) / dn(u, m)` (MATLAB `jacobiCD`).
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `cd(u, m)`
  */
 export function jacobiCD(u: number, m: number): number {
@@ -206,7 +232,7 @@ export function jacobiCD(u: number, m: number): number {
  * Jacobi elliptic function `cs(u, m) = cn(u, m) / sn(u, m)` (MATLAB `jacobiCS`).
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `cs(u, m)` (returns `±Infinity` at poles where `sn(u, m) = 0`)
  */
 export function jacobiCS(u: number, m: number): number {
@@ -218,7 +244,7 @@ export function jacobiCS(u: number, m: number): number {
  * Jacobi elliptic function `dc(u, m) = dn(u, m) / cn(u, m)` (MATLAB `jacobiDC`).
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `dc(u, m)` (returns `±Infinity` at poles where `cn(u, m) = 0`)
  */
 export function jacobiDC(u: number, m: number): number {
@@ -230,7 +256,7 @@ export function jacobiDC(u: number, m: number): number {
  * Jacobi elliptic function `ds(u, m) = dn(u, m) / sn(u, m)` (MATLAB `jacobiDS`).
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `ds(u, m)` (returns `±Infinity` at poles where `sn(u, m) = 0`)
  */
 export function jacobiDS(u: number, m: number): number {
@@ -242,7 +268,7 @@ export function jacobiDS(u: number, m: number): number {
  * Jacobi elliptic function `nc(u, m) = 1 / cn(u, m)` (MATLAB `jacobiNC`).
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `nc(u, m)` (returns `±Infinity` at poles where `cn(u, m) = 0`)
  */
 export function jacobiNC(u: number, m: number): number {
@@ -254,7 +280,7 @@ export function jacobiNC(u: number, m: number): number {
  * Jacobi elliptic function `nd(u, m) = 1 / dn(u, m)` (MATLAB `jacobiND`).
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `nd(u, m)`
  */
 export function jacobiND(u: number, m: number): number {
@@ -266,7 +292,7 @@ export function jacobiND(u: number, m: number): number {
  * Jacobi elliptic function `ns(u, m) = 1 / sn(u, m)` (MATLAB `jacobiNS`).
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `ns(u, m)` (returns `±Infinity` at poles where `sn(u, m) = 0`)
  */
 export function jacobiNS(u: number, m: number): number {
@@ -278,7 +304,7 @@ export function jacobiNS(u: number, m: number): number {
  * Jacobi elliptic function `sc(u, m) = sn(u, m) / cn(u, m)` (MATLAB `jacobiSC`).
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `sc(u, m)` (returns `±Infinity` at poles where `cn(u, m) = 0`)
  */
 export function jacobiSC(u: number, m: number): number {
@@ -290,7 +316,7 @@ export function jacobiSC(u: number, m: number): number {
  * Jacobi elliptic function `sd(u, m) = sn(u, m) / dn(u, m)` (MATLAB `jacobiSD`).
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, any real number
  * @returns `sd(u, m)`
  */
 export function jacobiSD(u: number, m: number): number {
@@ -305,12 +331,13 @@ export function jacobiSD(u: number, m: number): number {
  * (DLMF §22.16.33), which preserves full double precision even for large `|u|`.
  *
  * @param u - Argument
- * @param m - Parameter `m = k^2` in `[0, 1]`
+ * @param m - Parameter `m = k^2`, at most 1
  * @returns `Z(u | m)`
  *
  * @example
  * jacobiZeta(0.5, 0.3) // 0.0666080512158658
  */
 export function jacobiZeta(u: number, m: number): number {
+  if (m > 1) throw prefixedDomainError('jacobiZeta', 'm (=k^2) must be at most 1');
   return jacobiEllipticCore(u, m, 'jacobiZeta').zeta;
 }

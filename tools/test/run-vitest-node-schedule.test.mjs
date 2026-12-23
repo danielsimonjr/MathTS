@@ -220,7 +220,7 @@ test('--changed without a base, or an unknown argument, fails the run', async ()
   }
 });
 
-test('split changed runs execute the same commands in the same workspaces exactly once', async () => {
+test('split runs execute the same commands in the same workspaces exactly once', async () => {
   const { root, argvLog, cleanup } = makeFixture(['core', 'compat', 'functions', 'assembly']);
   try {
     rmSync(join(root, 'assembly', 'vitest.config.ts'));
@@ -239,10 +239,10 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), 'assem
       `import { appendFileSync } from 'node:fs';
 appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...process.argv.slice(2)]) + '\\n');`
     );
-    async function commands(lane) {
+    async function commands(lane, args = ['--changed', 'same-base']) {
       writeFileSync(argvLog, '');
       assert.equal(
-        await runRunnerWith(root, ['--changed', 'same-base'], {
+        await runRunnerWith(root, args, {
           RUN_VITEST_NODE_LANE: lane,
         }),
         0
@@ -265,7 +265,15 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
     assert.equal(last.length, 2);
     assert.ok([...first, ...last].every((cmd) => JSON.parse(cmd)[0] === join(root, 'compat')));
     assert.deepEqual([...remaining, ...first, ...last].sort(), expected);
-    assert.equal(await runRunnerWith(root, [], { RUN_VITEST_NODE_LANE: 'rest' }), 1);
+    // The full tier splits the same way, without the flags of the changed-files mode.
+    const wholeSuite = await commands('all', []);
+    const lanes = [];
+    for (const lane of ['others', 'functions', 'compat-first', 'compat-last']) {
+      const own = await commands(lane, []);
+      assert.ok(own.length > 0, lane);
+      lanes.push(...own);
+    }
+    assert.deepEqual(lanes.sort(), wholeSuite);
     assert.equal(
       await runRunnerWith(root, ['--changed', 'same-base'], {
         RUN_VITEST_NODE_LANE: 'misspelled',
@@ -277,28 +285,29 @@ appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify([process.cwd(), ...pro
   }
 });
 
-test('changed PRs split compat or functions and keep the functions split for mixed changes', () => {
+test('the plan splits the full tier on both Node versions and changed PRs by package', () => {
   const root = mkdtempSync(join(tmpdir(), 'node-test-lanes-'));
   const git = (...args) =>
     execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.com', ...args], {
       cwd: root,
       encoding: 'utf8',
     }).trim();
-  const plan = (changed, base, head) =>
-    JSON.parse(
+  const plans = (env) =>
+    Object.fromEntries(
       execFileSync(process.execPath, [join(HERE, 'plan-node-test-lanes.mjs')], {
         cwd: root,
         encoding: 'utf8',
-        env: {
-          ...process.env,
-          CHANGED_PR: String(changed),
-          BASE_SHA: base,
-          HEAD_SHA: head,
-        },
+        env: { ...process.env, FULL_SUITE: 'false', CHANGED_PR: 'false', ...env },
       })
         .trim()
-        .slice('matrix='.length)
-    ).include;
+        .split('\n')
+        .map((line) => {
+          const at = line.indexOf('=');
+          return [line.slice(0, at), JSON.parse(line.slice(at + 1)).include];
+        })
+    );
+  const plan = (changed, base, head) =>
+    plans({ CHANGED_PR: String(changed), BASE_SHA: base, HEAD_SHA: head }).matrix;
   try {
     git('init', '-q');
     git('commit', '--allow-empty', '-qm', 'base');
@@ -331,6 +340,22 @@ test('changed PRs split compat or functions and keep the functions split for mix
       ['all']
     );
     assert.throws(() => plan(true, 'missing-base', 'HEAD'));
+    assert.deepEqual(
+      plans({ CHANGED_PR: 'true', BASE_SHA: base, HEAD_SHA: native }).matrix24.map((i) => i.lane),
+      ['all']
+    );
+    const full = plans({ FULL_SUITE: 'true' });
+    for (const [key, node] of [
+      ['matrix', '22.x'],
+      ['matrix24', '24.x'],
+    ]) {
+      assert.deepEqual(
+        full[key].map((item) => item.lane),
+        ['others', 'functions', 'compat-first', 'compat-last']
+      );
+      assert.ok(full[key].every((item) => item['node-version'] === node));
+      assert.equal(new Set(full[key].map((item) => item.check)).size, 4);
+    }
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

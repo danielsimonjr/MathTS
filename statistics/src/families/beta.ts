@@ -7,6 +7,7 @@ import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom, _gammaRandomRng } from './random.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
+import { SADDLE_POINT_FROM, logBetaKernel } from './shape-families/saddle-point.js';
 import { quadGK } from './family-core/quadrature.js';
 import { invertContinuousSf, logBetaincScalar } from './family-core/tail-math.js';
 
@@ -74,6 +75,12 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
     (6 * ((alpha - beta_) ** 2 * (ab + 1) - alpha * beta_ * (ab + 2))) /
     (alpha * beta_ * (ab + 2) * (ab + 3));
 
+  /** Log density inside `(0, 1)`; the saddle-point form does not cancel for large parameters. */
+  const interiorLogPdf = (x: f64): f64 =>
+    alpha + beta_ >= SADDLE_POINT_FROM
+      ? logBetaKernel(x, 1 - x, alpha, beta_) - Math.log(x) - Math.log1p(-x)
+      : (alpha - 1) * Math.log(x) + (beta_ - 1) * Math.log1p(-x) - lnB;
+
   return buildDistribution({
     kind: 'continuous',
     loc: 0,
@@ -84,14 +91,14 @@ export function betaDist(alpha: f64, beta_: f64): Distribution {
       if (x < 0 || x > 1) return 0;
       if (x === 0) return alpha < 1 ? Infinity : alpha === 1 ? Math.exp(-lnB) : 0;
       if (x === 1) return beta_ < 1 ? Infinity : beta_ === 1 ? Math.exp(-lnB) : 0;
-      return Math.exp((alpha - 1) * Math.log(x) + (beta_ - 1) * Math.log1p(-x) - lnB);
+      return Math.exp(interiorLogPdf(x));
     },
     logpdf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
       if (x < 0 || x > 1) return -Infinity;
       if (x === 0) return alpha < 1 ? Infinity : alpha === 1 ? -lnB : -Infinity;
       if (x === 1) return beta_ < 1 ? Infinity : beta_ === 1 ? -lnB : -Infinity;
-      return (alpha - 1) * Math.log(x) + (beta_ - 1) * Math.log1p(-x) - lnB;
+      return interiorLogPdf(x);
     },
     cdf: cdfFn,
     logcdf: (x: f64) => {

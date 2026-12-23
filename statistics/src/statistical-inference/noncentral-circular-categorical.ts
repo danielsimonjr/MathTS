@@ -2,128 +2,95 @@
  * Noncentral distribution CDFs, circular statistics, and paired-categorical
  * tests (Phase 4 Task 4).
  *
- * The noncentral CDFs reuse the existing central-distribution CDFs
- * (`chiSquaredCDF`/`fCDF` — `distributions/cdf-quantile.ts`) as Poisson-mixture
- * building blocks, mirroring the pattern already established by
- * `noncentralChi2PDF` (`typed/distributions.ts`). No distribution math is
- * duplicated: only the mixture weighting is new.
+ * The noncentral CDFs use the kernels of the distribution objects in
+ * `families/shape-families`; no distribution math is duplicated here.
  */
 import { mathTyped } from '@danielsimonjr/mathts-core';
 import { numberVector, type VectorMatrix } from '@danielsimonjr/mathts-matrix/internal';
 import { prefixedDomainError } from '@danielsimonjr/mathts-core/factory-substrate';
 import { nativeMatrixRows, type NativeMatrixInput } from '@danielsimonjr/mathts-geometry/internal';
 import { chiSquaredCDF, chiSquaredSF, fCDF } from '../distribution-functions/cdf-quantile.js';
-import { chiSquaredDist } from '../families/chi-squared.js';
-import { normalDist } from '../families/normal.js';
-import { besselIScalar } from '@danielsimonjr/mathts-core/special';
+import {
+  logNoncentralChi2Tail,
+  logNoncentralFTail,
+  noncentralTTail,
+  probabilityOf,
+} from '../families/shape-families/noncentral-kernels.js';
+import { besselIScaled } from '../families/shape-families/scaled-bessel.js';
 
 const TWO_PI = 2 * Math.PI;
 
-/**
- * Poisson-weighted mixture over index `j` with rate `nc/2` (log-domain weights).
- * Used by the noncentral chi-square and F CDFs; `term(j)` supplies each component.
- */
-function poissonMixture(nc: number, term: (j: number) => number): number {
-  const halfNc = nc / 2;
-  let sum = 0;
-  let poissonCum = 0;
-  let logWeight = -halfNc;
-  for (let j = 0; j < 2000; j++) {
-    const weight = Math.exp(logWeight);
-    sum += weight * term(j);
-    poissonCum += weight;
-    if (j > halfNc && 1 - poissonCum < 1e-12) break;
-    logWeight += Math.log(halfNc) - Math.log(j + 1);
+/** Throw a TypeError when an argument is not a number. */
+function assertNumbers(fn: string, ...values: unknown[]): void {
+  if (values.some((v) => typeof v !== 'number')) {
+    throw new TypeError(`${fn}: expected numeric scalars`);
   }
-  return sum;
 }
 
 /**
- * Noncentral chi-squared CDF via the Poisson-mixture representation:
- *
- *   F(x; k, λ) = Σ_{j=0}^∞ Pois(j; λ/2) · chiSquaredCDF(x, k + 2j)
- *
- * Truncated once the cumulative Poisson mass covers `1 − 1e-12` of the total
- * (past the Poisson mode, so truncation never fires during the rising phase).
+ * Noncentral chi-squared CDF, by quadrature of the density on the side of `x` where the
+ * probability is smaller. Both tails keep about 13 digits for any noncentrality.
+ * `noncentralChiSquaredDist` has the other functions of the law.
  *
  * @example
  * noncentralChi2CDF(10, 3, 2); // ~0.89856 (scipy ncx2.cdf)
  */
 export function noncentralChi2CDF(x: number, df: number, nc: number): number {
-  if (df <= 0) throw prefixedDomainError('noncentralChi2CDF', 'df must be positive');
-  if (nc < 0) throw prefixedDomainError('noncentralChi2CDF', 'nc must be non-negative');
+  const fn = 'noncentralChi2CDF';
+  assertNumbers(fn, x, df, nc);
+  if (df <= 0) throw prefixedDomainError(fn, 'df must be positive');
+  if (nc < 0) throw prefixedDomainError(fn, 'nc must be non-negative');
+  if (Number.isNaN(x) || !Number.isFinite(df) || !Number.isFinite(nc)) return NaN;
   if (x <= 0) return 0;
-
-  return poissonMixture(nc, (j) => chiSquaredCDF(x, df + 2 * j));
+  if (x === Infinity) return 1;
+  if (nc === 0) return chiSquaredCDF(x, df);
+  return probabilityOf(
+    () => logNoncentralChi2Tail(x, df, nc, false),
+    () => logNoncentralChi2Tail(x, df, nc, true)
+  );
 }
 
 /**
- * Noncentral F CDF via the Poisson-mixture representation over the numerator
- * degrees of freedom:
- *
- *   F(x; d1, d2, λ) = Σ_{j=0}^∞ Pois(j; λ/2) · fCDF(x·d1/(d1+2j), d1+2j, d2)
- *
- * Truncated the same way as {@link noncentralChi2CDF}.
+ * Noncentral F CDF, by quadrature of the density on the side of `x` where the probability is
+ * smaller. An infinite `dfd` gives the law of a noncentral chi-squared variable over `dfn`.
+ * `noncentralFDist` has the other functions of the law.
  *
  * @example
  * noncentralFCDF(2, 3, 10, 4); // ~0.46636 (scipy ncf.cdf)
  */
 export function noncentralFCDF(x: number, dfn: number, dfd: number, nc: number): number {
-  if (
-    typeof x !== 'number' ||
-    typeof dfn !== 'number' ||
-    typeof dfd !== 'number' ||
-    typeof nc !== 'number'
-  ) {
-    throw new TypeError('noncentralFCDF: expected numeric scalars');
-  }
-  if (dfn <= 0 || dfd <= 0)
-    throw prefixedDomainError('noncentralFCDF', 'dfn and dfd must be positive');
-  if (nc < 0) throw prefixedDomainError('noncentralFCDF', 'nc must be non-negative');
+  const fn = 'noncentralFCDF';
+  assertNumbers(fn, x, dfn, dfd, nc);
+  if (dfn <= 0 || dfd <= 0) throw prefixedDomainError(fn, 'dfn and dfd must be positive');
+  if (nc < 0) throw prefixedDomainError(fn, 'nc must be non-negative');
+  if ([x, dfd].some(Number.isNaN) || !Number.isFinite(dfn) || !Number.isFinite(nc)) return NaN;
   if (x <= 0) return 0;
-
-  return poissonMixture(nc, (j) => {
-    const dfnj = dfn + 2 * j;
-    return fCDF((x * dfn) / dfnj, dfnj, dfd);
-  });
+  if (x === Infinity) return 1;
+  if (dfd === Infinity) return noncentralChi2CDF(x * dfn, dfn, nc);
+  if (nc === 0) return fCDF(x, dfn, dfd);
+  return probabilityOf(
+    () => logNoncentralFTail(x, dfn, dfd, nc, false),
+    () => logNoncentralFTail(x, dfn, dfd, nc, true)
+  );
 }
 
 /**
  * Noncentral Student-t CDF via the mixture representation
- * `T = (Z + δ) / sqrt(V/ν)`, `Z ~ N(0,1)`, `V ~ χ²_ν` independent:
+ * `T = (Z + δ) / S`, `S = sqrt(V/ν)`, `Z ~ N(0,1)`, `V ~ χ²_ν` independent:
  *
- *   F(t; ν, δ) = E_V[ Φ(t·sqrt(V/ν) − δ) ] = ∫₀^∞ Φ(t·sqrt(v/ν) − δ) · χ²_ν(v) dv
+ *   F(t; ν, δ) = E[ Φ(t·S − δ) ]
  *
- * Evaluated by composite Simpson's rule over `v` (central-χ² density; `δ`
- * only enters the normal-CDF term). The upper integration bound is set
- * generously past the χ²_ν tail so the truncation error is negligible
- * relative to the ~1e-4 Simpson discretization error at the panel count used.
+ * The expectation is an adaptive quadrature in `ln S`, scaled by the peak of the integrand, so
+ * both tails keep about 13 digits for any `df > 0`. `noncentralTDist` has the other functions of
+ * the law.
  *
  * @example
  * noncentralTCDF(1.5, 10, 2); // ~0.30479 (scipy nct.cdf)
  */
 export function noncentralTCDF(t: number, df: number, nc: number): number {
+  assertNumbers('noncentralTCDF', t, df, nc);
   if (df <= 0) throw prefixedDomainError('noncentralTCDF', 'df must be positive');
-
-  const chi2 = chiSquaredDist(df);
-  const std = normalDist();
-  const upper = df + 40 * Math.sqrt(2 * Math.max(df, 1)) + 100;
-  const panels = 20000; // even panel count for Simpson's rule
-  const a = 1e-10;
-  const h = (upper - a) / panels;
-
-  const integrand = (v: number): number => {
-    if (v <= 0) return 0;
-    const z = t * Math.sqrt(v / df) - nc;
-    return std.cdf(z) * chi2.pdf(v);
-  };
-
-  let sum = integrand(a) + integrand(upper);
-  for (let i = 1; i < panels; i++) {
-    const v = a + i * h;
-    sum += (i % 2 === 0 ? 2 : 4) * integrand(v);
-  }
-  return (h / 3) * sum;
+  return noncentralTTail('cdf', t, df, nc);
 }
 
 /** Options shared by the circular-statistics functions. */
@@ -213,16 +180,18 @@ export const circstd = /* @__PURE__ */ circularStatistic('circstd', (angles, opt
  *
  *   f(θ; μ, κ) = exp(κ·cos(θ − μ)) / (2π·I₀(κ))
  *
- * `I₀` is the modified Bessel function of the first kind, order 0
- * (`besselIScalar` — the shared special-function scalar backing the public
- * `besselI`).
+ * `I₀` is the modified Bessel function of the first kind, order 0. The density is evaluated as
+ * `exp(−2κ·sin²((θ − μ)/2)) / (2π·e^(−κ)·I₀(κ))`, which neither overflows for a large κ nor
+ * loses digits near the mode.
  *
  * @example
  * vonMisesPDF(0, 0, 2); // ~0.51589 (scipy vonmises.pdf(0, 2))
  */
 export function vonMisesPDF(theta: number, mu: number, kappa: number): number {
+  assertNumbers('vonMisesPDF', theta, mu, kappa);
   if (kappa < 0) throw prefixedDomainError('vonMisesPDF', 'kappa must be non-negative');
-  return Math.exp(kappa * Math.cos(theta - mu)) / (TWO_PI * besselIScalar(0, kappa));
+  const s = Math.sin((theta - mu) / 2);
+  return Math.exp(-2 * kappa * s * s) / (TWO_PI * besselIScaled(0, kappa));
 }
 
 /** Options for {@link mcnemar}. */

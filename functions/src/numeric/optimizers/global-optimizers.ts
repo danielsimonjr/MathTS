@@ -1,9 +1,7 @@
 /**
  * Global, derivative-free optimizers.
  *
- * - {@link differentialEvolution}: Storn & Price DE with the `rand/1/bin`
- *   mutation/crossover scheme (defaults `F = 0.8`, `CR = 0.9`,
- *   population `15 · dim`). Population members are kept inside `bounds`.
+ * - {@link differentialEvolution}: Storn & Price DE, in `global-search/evolution-strategies.ts`.
  * - {@link simulatedAnnealing}: Metropolis random walk with a geometric
  *   cooling schedule. Proposal width shrinks with the temperature.
  *
@@ -19,40 +17,28 @@ import {
   type OptimizerBounds,
   type OptimizerPoint,
 } from './inputs.js';
+import {
+  differentialEvolution,
+  globalResult,
+  type GlobalOptimizeOptions,
+  type GlobalOptimizeResult,
+} from '../global-search/evolution-strategies.js';
+import { assertKnownOptions } from '../optimize/validation.js';
 import { createRng } from '../../probability/rng/seeded.js';
 
-/** Options shared by the global optimizers. */
-export interface GlobalOptimizeOptions {
-  /** Seed for the deterministic RNG (default `0`). */
-  seed?: number;
-  /** Maximum number of generations / iterations (default 1000 for DE, 10000 for SA). */
-  maxIter?: number;
-  /** Differential-evolution population size (default `15 · dim`). */
-  popSize?: number;
-  /** Convergence tolerance (DE: population fitness spread; SA: final temperature). */
-  tol?: number;
-  /** Differential weight `F` (default 0.8). */
-  F?: number;
-  /** Crossover probability `CR` (default 0.9). */
-  CR?: number;
-}
-
-/** Result of the global optimizers. */
-export interface GlobalOptimizeResult {
-  /** Best point found. */
-  x: number[];
-  /** Objective value at `x`. */
-  fx: number;
-  /** Generations (DE) or iterations (SA) performed. */
-  iterations: number;
-  /** Number of objective evaluations. */
-  evaluations: number;
-  /** Whether the convergence test was met before the iteration budget ran out. */
-  converged: boolean;
-}
+export { differentialEvolution };
+export type {
+  DifferentialEvolutionOptions,
+  EvolutionStrategy,
+  GlobalOptimizeOptions,
+  GlobalOptimizeResult,
+} from '../global-search/evolution-strategies.js';
 
 /** Options for {@link simulatedAnnealing}. */
-export interface SimulatedAnnealingOptions extends GlobalOptimizeOptions {
+export interface SimulatedAnnealingOptions extends Pick<
+  GlobalOptimizeOptions,
+  'seed' | 'maxIter' | 'tol'
+> {
   /** Initial temperature (default 1). */
   T0?: number;
   /** Geometric cooling factor applied per iteration, in (0, 1) (default 0.995). */
@@ -62,6 +48,8 @@ export interface SimulatedAnnealingOptions extends GlobalOptimizeOptions {
   /** Finish with a Nelder-Mead local polish from the best point (default `true`). */
   polish?: boolean;
 }
+
+const ANNEALING_ALLOWED = new Set(['seed', 'maxIter', 'tol', 'T0', 'cooling', 'bounds', 'polish']);
 
 type Bounds = ReadonlyArray<readonly [number, number]>;
 
@@ -79,88 +67,6 @@ function validateBounds(bounds: Bounds): void {
 function safeEval(f: (x: number[]) => number, x: number[]): number {
   const v = f(x);
   return Number.isFinite(v) ? v : Number.POSITIVE_INFINITY;
-}
-
-/**
- * Minimize `f` over the box `bounds` with differential evolution (`rand/1/bin`).
- *
- * @example
- * differentialEvolution((x) => x[0] ** 2 + x[1] ** 2, [[-5, 5], [-5, 5]], { seed: 1 }).fx
- * // ~0
- */
-export function differentialEvolution(
-  f: (x: number[]) => number,
-  box: OptimizerBounds,
-  opts: GlobalOptimizeOptions = {}
-): GlobalOptimizeResult {
-  const bounds = optimizerBounds(box);
-  validateBounds(bounds);
-  const dim = bounds.length;
-  const maxIter = opts.maxIter ?? 1000;
-  const tol = opts.tol ?? 1e-12;
-  const F = opts.F ?? 0.8;
-  const CR = opts.CR ?? 0.9;
-  const np = Math.max(4, opts.popSize ?? 15 * dim);
-  const rng = createRng(opts.seed ?? 0);
-
-  let evaluations = 0;
-  const evalAt = (x: number[]): number => {
-    evaluations++;
-    return safeEval(f, x);
-  };
-
-  const pop: number[][] = [];
-  const fit: number[] = [];
-  for (let i = 0; i < np; i++) {
-    const x = bounds.map(([lo, hi]) => lo + rng() * (hi - lo));
-    pop.push(x);
-    fit.push(evalAt(x));
-  }
-
-  const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
-  const pickOther = (exclude: number[]): number => {
-    let r: number;
-    do {
-      r = Math.floor(rng() * np);
-    } while (exclude.includes(r));
-    return r;
-  };
-
-  let iterations = 0;
-  let converged = false;
-  for (let gen = 0; gen < maxIter; gen++) {
-    for (let i = 0; i < np; i++) {
-      const r1 = pickOther([i]);
-      const r2 = pickOther([i, r1]);
-      const r3 = pickOther([i, r1, r2]);
-      const jRand = Math.floor(rng() * dim);
-      const trial = pop[i].slice();
-      for (let j = 0; j < dim; j++) {
-        if (j === jRand || rng() < CR) {
-          const [lo, hi] = bounds[j];
-          trial[j] = clamp(pop[r1][j] + F * (pop[r2][j] - pop[r3][j]), lo, hi);
-        }
-      }
-      const ft = evalAt(trial);
-      if (ft <= fit[i]) {
-        pop[i] = trial;
-        fit[i] = ft;
-      }
-    }
-    iterations = gen + 1;
-    const fMin = Math.min(...fit);
-    const fMax = Math.max(...fit);
-    if (fMax - fMin <= tol * (1 + Math.abs(fMin))) {
-      converged = true;
-      break;
-    }
-  }
-
-  let best = 0;
-  for (let i = 1; i < np; i++) {
-    if (fit[i] < fit[best]) best = i;
-  }
-  return { x: pop[best].slice(), fx: fit[best], iterations, evaluations, converged };
 }
 
 /**
@@ -183,6 +89,7 @@ export function simulatedAnnealing(
   initial: OptimizerPoint,
   opts: SimulatedAnnealingOptions = {}
 ): GlobalOptimizeResult {
+  assertKnownOptions('simulatedAnnealing', opts, ANNEALING_ALLOWED);
   const x0 = optimizerPoint('simulatedAnnealing', initial);
   if (x0.length === 0) {
     throw new RangeError('x0 must contain at least one coordinate');
@@ -258,7 +165,10 @@ export function simulatedAnnealing(
     polishConverged = r.converged;
   }
 
-  return { x: best, fx: fBest, iterations, evaluations, converged: converged && polishConverged };
+  const done = converged && polishConverged;
+  return globalResult(best, fBest, iterations, evaluations, done, {
+    message: done ? 'Cooling schedule finished' : 'Stopped before the schedule or polish finished',
+  });
 }
 
 /** Bounded Nelder-Mead with restarts; used as the final local polish of annealing. */

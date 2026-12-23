@@ -16,10 +16,18 @@ import {
   splitUpper,
   type RandomFunctionArg,
 } from './family-functions.js';
+import { EXTENDED_FAMILIES } from './extended-family-names.js';
+import { LATER_FAMILIES } from './family-names-1680.js';
 import { MATLAB_FAMILIES } from './matlab-families.js';
+import { SHAPE_FAMILIES } from './shape-family-names.js';
 
 /** Every group of named families. A module with new families adds its record here. */
-const FAMILY_GROUPS: readonly Readonly<Record<string, NamedFamily>>[] = [MATLAB_FAMILIES];
+const FAMILY_GROUPS: readonly Readonly<Record<string, NamedFamily>>[] = [
+  MATLAB_FAMILIES,
+  SHAPE_FAMILIES,
+  EXTENDED_FAMILIES,
+  LATER_FAMILIES,
+];
 
 let familyIndex: Map<string, NamedFamily> | undefined;
 

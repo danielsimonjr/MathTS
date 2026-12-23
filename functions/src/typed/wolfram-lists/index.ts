@@ -114,6 +114,29 @@ export {
 } from './searching.js';
 
 export {
+  blank,
+  blankSequence,
+  blankNullSequence,
+  isPatternWildcard,
+  memberQ,
+  noneMatch,
+  replaceList,
+  type ListPattern,
+  type PatternBindings,
+  type PatternRule,
+  type PatternWildcard,
+  type WildcardTest,
+} from './pattern-matching.js';
+
+export {
+  subsetCases,
+  subsetCount,
+  subsetPosition,
+  subsetReplace,
+  type SubsetSearchOptions,
+} from './subset-patterns.js';
+
+export {
   reverseSort,
   reverseSortBy,
   numericalSort,

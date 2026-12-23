@@ -31,6 +31,12 @@ import {
   type UnitOptimizerPoint,
 } from './inputs.js';
 import { bfgs } from './bfgs.js';
+import {
+  Bounds,
+  LinearConstraint,
+  NonlinearConstraint,
+  scalarConstraints,
+} from '../optimize/constraint-objects.js';
 import { fmincon } from '../optimize/constrained-solvers.js';
 import type { LagrangeMultipliers } from '../optimize/results.js';
 import { assertKnownOptions } from '../optimize/validation.js';
@@ -41,13 +47,23 @@ export interface ConstrainedOptions<X extends NumericOrUnit = number> {
   eq?: ReadonlyArray<(x: X[]) => NumericOrUnit>;
   /** Inequality constraints `g(x) ≤ 0`. */
   ineq?: ReadonlyArray<(x: X[]) => NumericOrUnit>;
-  /** Box constraints `[lo, hi]` per coordinate (numbers or compatible Units). */
-  bounds?: UnitOptimizerBounds;
+  /**
+   * `LinearConstraint` and `NonlinearConstraint` objects (`lb ≤ c(x) ≤ ub`) in the numeric
+   * values of the coordinates. Their Jacobian and Hessian functions are used by the methods
+   * `'sqp'` (the default when this option is set) and `'interior-point'`.
+   */
+  constraints?:
+    LinearConstraint | NonlinearConstraint | ReadonlyArray<LinearConstraint | NonlinearConstraint>;
+  /** Box constraints: `[lo, hi]` per coordinate (numbers or compatible Units) or a `Bounds` object. */
+  bounds?: UnitOptimizerBounds | Bounds;
   /** Analytic objective gradient `(x) => number[]`. */
   grad?: (x: number[]) => number[];
   /** Analytic objective Hessian `(x) => number[][]`. */
   hess?: (x: number[]) => number[][];
-  /** Algorithm: `'augmented-lagrangian'` (default), `'sqp'`, or `'interior-point'`. */
+  /**
+   * Algorithm: `'augmented-lagrangian'` (default without `constraints`), `'sqp'`, or
+   * `'interior-point'`.
+   */
   method?: 'augmented-lagrangian' | 'sqp' | 'interior-point';
   /** Feasibility tolerance on the maximum constraint violation (default 1e-8). */
   tol?: number;
@@ -101,6 +117,7 @@ export interface UnitConstrainedResult {
 const CONSTRAINED_ALLOWED = new Set([
   'eq',
   'ineq',
+  'constraints',
   'bounds',
   'grad',
   'hess',
@@ -188,8 +205,20 @@ export function minimizeConstrained(
   const bounds =
     opts.bounds === undefined
       ? undefined
-      : normalizeUnitBounds('minimizeConstrained', opts.bounds, xUnits);
-  const method = opts.method ?? 'augmented-lagrangian';
+      : normalizeUnitBounds(
+          'minimizeConstrained',
+          opts.bounds instanceof Bounds ? opts.bounds.toPairs(x0.length) : opts.bounds,
+          xUnits
+        );
+  const objects = opts.constraints === undefined ? [] : [opts.constraints].flat(1);
+  for (const c of objects) {
+    if (!(c instanceof LinearConstraint) && !(c instanceof NonlinearConstraint)) {
+      throw new TypeError(
+        'minimizeConstrained: constraints must be LinearConstraint or NonlinearConstraint objects'
+      );
+    }
+  }
+  const method = opts.method ?? (objects.length > 0 ? 'sqp' : 'augmented-lagrangian');
 
   if (method !== 'augmented-lagrangian' && method !== 'sqp' && method !== 'interior-point') {
     throw new TypeError(`minimizeConstrained: unknown method "${String(method)}"`);
@@ -232,6 +261,7 @@ export function minimizeConstrained(
     const res = fmincon(fAdapter.call, x0, {
       eq,
       ineq,
+      constraints: objects,
       bounds,
       grad: opts.grad,
       hess: opts.hess,
@@ -250,6 +280,11 @@ export function minimizeConstrained(
       conv ? 'optimal' : viol > tol ? 'infeasible' : 'max-iterations',
       res.lagrangeMultipliers
     );
+  }
+
+  for (const part of objects.flatMap((c) => scalarConstraints(c, x0))) {
+    if (part.type === 'eq') eq.push(part.fun);
+    else ineq.push((x) => -part.fun(x));
   }
 
   const innerOpts = {

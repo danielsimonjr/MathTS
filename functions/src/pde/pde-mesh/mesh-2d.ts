@@ -14,6 +14,8 @@
 
 import type { PDEMeshOptions } from '../pde-core/types.js';
 import type { PDEGeometry, PDEGeometryEdge } from '../pde-geometry/geometry-base.js';
+import { curveParameter } from '../pde-geometry/csg.js';
+import { planarCurvesOf } from '../pde-geometry/planar-boolean.js';
 import { FEMesh, triSignedArea2D, type FEMeshBoundaryEdge } from './fe-mesh.js';
 
 /**
@@ -391,20 +393,46 @@ export function generateMesh2D(geom: PDEGeometry, options?: PDEMeshOptions): FEM
 
   // If geometry came directly from a 2-D mesh (`geometryFromMesh`) and no Hmax override forces remeshing
   if (geom.SourceElements && geom.SourceElements.length > 0 && options?.Hmax === undefined) {
-    const mesh = buildMesh2DFromSource(geom, hMax, hMin);
+    const mesh = withEdgeParameters(geom, buildMesh2DFromSource(geom, hMax, hMin));
     return order === 'quadratic' ? elevateMesh2DToQuadratic(mesh, geom) : mesh;
   }
 
   // Fast structured-diagonal triangulation for axis-aligned rectangles (high accuracy, clean symmetry)
   const rect = detectAxisAlignedRectangle(geom);
   if (rect) {
-    const mesh = generateStructuredRectMesh2D(geom, rect, hMax, hMin);
+    const mesh = withEdgeParameters(geom, generateStructuredRectMesh2D(geom, rect, hMax, hMin));
     return order === 'quadratic' ? elevateMesh2DToQuadratic(mesh, geom) : mesh;
   }
 
   // General unstructured 2-D triangulation (polygons, circles, ellipses, holes, multi-subdomain CSG)
-  const mesh = generateUnstructuredMesh2D(geom, hMax, hMin, options);
+  const mesh = withEdgeParameters(geom, generateUnstructuredMesh2D(geom, hMax, hMin, options));
   return order === 'quadratic' ? elevateMesh2DToQuadratic(mesh, geom) : mesh;
+}
+
+/** Add to each boundary segment the parameters of its ends on the geometric edge. */
+function withEdgeParameters(geom: PDEGeometry, mesh: FEMesh): FEMesh {
+  const curves = new Map(planarCurvesOf(geom).map((c, i) => [geom.Edges[i].id, c.edge]));
+  const boundaryEdges = mesh.BoundaryEdges.map((segment): FEMeshBoundaryEdge => {
+    const curve = curves.get(segment.edgeID);
+    if (!curve) return segment;
+    const at = (node: number): number => {
+      const [x, y] = mesh.nodeCoords(node);
+      const s = Math.min(1, Math.max(0, curveParameter(curve, x, y)));
+      return Math.abs(s - Math.round(s)) < 1e-9 ? Math.round(s) : s;
+    };
+    return { ...segment, s1: at(segment.n1), s2: at(segment.n2) };
+  });
+  return new FEMesh({
+    dimension: 2,
+    nodes: mesh.Nodes,
+    elements: mesh.Elements,
+    geometricOrder: mesh.GeometricOrder,
+    maxElementSize: mesh.MaxElementSize,
+    minElementSize: mesh.MinElementSize,
+    elementRegions: mesh.ElementRegions,
+    boundaryEdges,
+    vertexNodes: mesh.VertexNodes,
+  });
 }
 
 /** Build an `FEMesh` directly from a 2-D `DiscreteGeometry`'s embedded triangles. */

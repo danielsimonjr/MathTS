@@ -6,6 +6,7 @@ import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom, _gammaRandomRng } from './random.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
+import { SADDLE_POINT_FROM, logBetaKernel } from './shape-families/saddle-point.js';
 import { invertContinuousSf, logBetaincScalar } from './family-core/tail-math.js';
 
 // ======================================================================// fDist
@@ -37,16 +38,26 @@ export function fDist(d1: f64, d2: f64): Distribution {
   const lnB = lg1 + lg2 - lg12;
   const logConst = h1 * Math.log(d1) + h2 * Math.log(d2) - lnB;
 
+  // A ratio that rounds to 1 has lost x, so a tail whose ratio is above 1/2 comes from the
+  // complement of the other tail, as long as that keeps its digits.
   const cdfFn = (x: f64): f64 => {
     if (Number.isNaN(x)) return NaN;
     if (x <= 0) return 0;
     if (x === Infinity) return 1;
+    if (d1 * x > d2) {
+      const upper = betaincClosedScalar(d2 / (d1 * x + d2), h2, h1);
+      if (upper < 0.9) return 1 - upper;
+    }
     return betaincClosedScalar((d1 * x) / (d1 * x + d2), h1, h2);
   };
   const sfFn = (x: f64): f64 => {
     if (Number.isNaN(x)) return NaN;
     if (x <= 0) return 1;
     if (x === Infinity) return 0;
+    if (d1 * x < d2) {
+      const lower = betaincClosedScalar((d1 * x) / (d1 * x + d2), h1, h2);
+      if (lower < 0.9) return 1 - lower;
+    }
     return betaincClosedScalar(d2 / (d1 * x + d2), h2, h1);
   };
   const tails = { cdf: cdfFn, sf: sfFn };
@@ -72,6 +83,11 @@ export function fDist(d1: f64, d2: f64): Distribution {
       return -Infinity;
     }
     if (x === Infinity) return -Infinity;
+    const r = (d1 * x) / d2;
+    if (h12 >= SADDLE_POINT_FROM && r > 0 && r < Infinity) {
+      // Saddle-point form: no cancellation for large degrees of freedom.
+      return logBetaKernel(r / (1 + r), 1 / (1 + r), h1, h12 - h1) - Math.log(x);
+    }
     return logConst + (h1 - 1) * Math.log(x) - h12 * Math.log(d1 * x + d2);
   };
 

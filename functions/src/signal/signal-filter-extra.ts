@@ -28,8 +28,10 @@ import {
   type NativeMatrixInput,
 } from '../matrix-functions/acceleration/native-matrix-rows.js';
 import { companion } from '../numeric/linalg-extra.js';
-import { butter, lfilterState, padCoeffs, type Vec } from './filters/filter-design.js';
-import { sosfiltState, sosfiltZi } from './filters/iir-design.js';
+import { butter, firwin, lfilterState, padCoeffs, type Vec } from './filters/filter-design.js';
+import { cheby1, sosfiltState, sosfiltZi } from './filters/iir-design.js';
+import { resamplePoly } from './filters/smoothing-extra.js';
+import { checkOptions, integerInRange, oneOf } from './spectral/spectral-options.js';
 import { axisStrides, normalizeSignalAxis, reshapeToNested, unwrapRealND } from './nd-fft-core.js';
 import { fftExactFloat64 } from './transforms/fft-core-f64.js';
 
@@ -77,7 +79,7 @@ export type FiltfiltPadType = 'odd' | 'even' | 'constant' | null;
 /** Boundary-condition method for {@link filtfilt}. */
 export type FiltfiltMethod = 'pad' | 'gust';
 
-/** Options for {@link filtfilt} and {@link decimate}. */
+/** Options for {@link filtfilt}. */
 export interface PadlenOptions {
   /**
    * Boundary extension type (`'odd'` default, `'even'`, `'constant'`, or `null` for no padding),
@@ -599,14 +601,30 @@ export function hilbert(x: unknown, nOrOpts?: number | HilbertOptions, axis?: nu
 // Decimation (anti-aliased downsampling)
 // =============================================================================
 
+/** Options for {@link decimate}. */
+export interface DecimateOptions extends PadlenOptions {
+  /**
+   * Anti-alias filter: `'butter'` (default), a Butterworth lowpass of order 4; `'iir'`, the
+   * Chebyshev type I lowpass of SciPy and MATLAB (order 8, 0.05 dB ripple, cutoff `0.8 / q`);
+   * `'fir'`, a Hamming-windowed FIR filter with cutoff `1 / q`.
+   */
+  ftype?: 'butter' | 'iir' | 'fir';
+  /** Filter order (default 4, 8 and `20 q` for the three types, as SciPy). */
+  n?: number;
+  /** Filter without a phase shift (default `true`); `false` filters forward only. */
+  zeroPhase?: boolean;
+}
+
 /**
- * Downsample `x` by an integer factor `q`: apply a Butterworth anti-alias lowpass
- * (order 4, cutoff `min(0.8/q, 0.99)` of Nyquist) with zero-phase `filtfilt`, then
- * take every `q`-th sample.
+ * Downsample `x` by an integer factor `q`: apply an anti-alias lowpass, then take every `q`-th
+ * sample.
+ *
+ * The default filter is a Butterworth lowpass (order 4, cutoff `min(0.8/q, 0.99)` of Nyquist).
+ * `{ ftype: 'iir' }` is the default of `scipy.signal.decimate` and MATLAB `decimate`.
  *
  * @param x - Input signal
  * @param q - Downsampling factor (positive integer)
- * @param opts - `{ padlen? }`, passed to `filtfilt`
+ * @param opts - {@link DecimateOptions}; the padding options apply to a zero-phase IIR filter
  * @returns Downsampled signal, length `ceil(x.length / q)`
  */
 export const decimate = /* @__PURE__ */ signalVectorFunction(
@@ -615,16 +633,62 @@ export const decimate = /* @__PURE__ */ signalVectorFunction(
   decimateValue
 );
 
-function decimateValue(x: readonly number[], q: number, opts?: PadlenOptions): number[] {
+function decimateValue(x: readonly number[], q: number, options?: DecimateOptions): number[] {
   if (!Number.isInteger(q) || q < 1) {
     throw new RangeError('decimate: q must be a positive integer');
   }
-  if (q === 1) return x.slice();
+  const {
+    ftype: filterType = 'butter',
+    n: requested,
+    zeroPhase = true,
+    ...padding
+  } = checkOptions('decimate', options, [
+    'ftype',
+    'n',
+    'zeroPhase',
+    'padtype',
+    'padlen',
+    'method',
+    'irlen',
+    'axis',
+  ]);
+  const ftype = oneOf('decimate', 'ftype', filterType, ['butter', 'iir', 'fir']);
+  if (q === 1 && options?.ftype === undefined) return x.slice();
+  const samples = numberVector('decimate', x);
+  const order = integerInRange(
+    'decimate',
+    'n',
+    requested ?? { butter: 4, iir: 8, fir: 20 * q }[ftype],
+    1
+  );
+  const paddingKeys = Object.keys(padding);
+  if ((ftype === 'fir' || !zeroPhase) && paddingKeys.length > 0) {
+    throw new RangeError(`decimate: ${paddingKeys[0]} applies to a zero-phase IIR filter only`);
+  }
 
-  const order = 4;
-  const wn = Math.min(0.8 / q, 0.99);
-  const { b, a } = butter(order, wn);
-  const filtered = filtfilt1D(b, a, numberVector('decimate', x), opts);
+  if (ftype === 'fir') {
+    const h = firwin(order + 1, 1 / q, { window: 'hamming' });
+    if (zeroPhase) return resamplePoly(samples, 1, q, { window: h });
+    return Array.from({ length: Math.ceil(samples.length / q) }, (_, k) => {
+      let s = 0;
+      for (let i = 0; i < h.length && i <= k * q; i++) s += h[i] * samples[k * q - i];
+      return s;
+    });
+  }
 
+  let filtered: number[];
+  if (ftype === 'iir') {
+    const sos = cheby1(order, 0.05, 0.8 / q, { output: 'sos' });
+    const { padtype, padlen, method, irlen } = padding;
+    if (method === 'gust' || irlen !== undefined) {
+      throw new RangeError("decimate: method 'gust' and irlen need ftype 'butter'");
+    }
+    filtered = zeroPhase
+      ? sosfiltfilt(sos, samples, { padtype, padlen })
+      : sosfiltState(sos, samples).y;
+  } else {
+    const { b, a } = butter(order, Math.min(0.8 / q, 0.99));
+    filtered = zeroPhase ? filtfilt1D(b, a, samples, padding) : lfilterState(b, a, samples).y;
+  }
   return filtered.filter((_, i) => i % q === 0);
 }

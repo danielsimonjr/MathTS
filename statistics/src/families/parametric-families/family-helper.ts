@@ -298,7 +298,7 @@ export function defineDiscreteFamily(spec: DiscreteFamilySpec, loc: number = 0):
     (fn: (k: number) => f64, left: f64, right: f64) =>
     (x: f64): f64 => {
       if (Number.isNaN(x)) return NaN;
-      if (x < lo) return left;
+      if (x < lo || x === -Infinity) return left;
       if (x >= hi) return right;
       return fn(Math.floor(x));
     };

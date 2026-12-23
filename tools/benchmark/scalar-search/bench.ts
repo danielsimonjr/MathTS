@@ -15,6 +15,12 @@
  *      default `parallel: {}` path inside `searchScalars`. A `null` result or a throw
  *      fails the case.
  *
+ *   5. `compileScalarGradient` with `autodiff: 'forward'` and `'reverse'`, on a sum of
+ *      `p` products with one parameter each,
+ *   6. a search with refits over 1e4 rows: serial, against worker threads that score,
+ *      threads that also refit (`parallel.refits`), and processes that do both. Every
+ *      variant must give the serial front.
+ *
  * Plus an A/A control: two distinct but identical serial closures (same as the A/B
  * harness). Its ratio is printed every run; over five runs report the band you
  * observe — do not tighten it by deleting the control.
@@ -34,7 +40,9 @@ import {
 } from '@danielsimonjr/mathts-expression';
 import {
   compileScalar,
+  compileScalarGradient,
   searchScalars,
+  type ScalarSearchOptions,
   type ScalarSearchResult,
 } from '@danielsimonjr/mathts-functions';
 import { WorkerPool } from '@danielsimonjr/mathts-parallel';
@@ -464,6 +472,82 @@ async function main(): Promise<void> {
     `        named MSE ${cosQuadNamedMse.toFixed(6)}   all MSE ${cosQuadAllMse.toFixed(6)}`
   );
 
+  console.log('\ncase 5  compileScalarGradient, reverse / forward (interleaved)');
+  console.log('        parameters     rows   ratio');
+  const case5: Array<{ parameters: number; rows: number; ratio: number }> = [];
+  for (const parameters of [1, 2, 3, 4, 8]) {
+    const names = Array.from({ length: parameters }, (_, i) => `p${i}`);
+    const node = b.op(
+      '+',
+      names.map((name, i) => b.op('*', [b.symbol(name), i % 2 === 0 ? X : b.call('sin', X)]))
+    );
+    const options = { variables: ['x'], parameters: names };
+    const forward = compileScalarGradient(node, { ...options, autodiff: 'forward' });
+    const reverse = compileScalarGradient(node, { ...options, autodiff: 'reverse' });
+    const values = names.map((_, i) => 0.3 + 0.2 * i);
+    for (const rows of [100, 1_000, 10_000]) {
+      const columns = [uniformColumn(rows, 0.15, 0.85, 1)];
+      const calls = Math.ceil(100_000 / rows);
+      const run = (compiled: typeof forward) => (): number => {
+        let sum = 0;
+        for (let i = 0; i < calls; i++) sum += compiled.evaluate(columns, values).grad[0]!;
+        return sum;
+      };
+      const pair = await measurePair(run(forward), run(reverse), Math.max(minReps, 15), timed);
+      const ratio = pair.bMs / pair.aMs;
+      case5.push({ parameters, rows, ratio });
+      console.log(
+        `        ${String(parameters).padStart(10)}   ${String(rows).padStart(6)}   ${ratio.toFixed(2)}`
+      );
+    }
+  }
+
+  console.log('\ncase 6  search with refits, 1e4 rows, against the serial search (interleaved)');
+  const large = cosQuadNoisyDataset({ rows: 10_000, seed: 0, noiseStd: 0.1 });
+  const runLarge = async (parallel?: ScalarSearchOptions['parallel']) => {
+    const gen = searchScalars(
+      { variables: large.variables, columns: large.columns, observed: large.observed },
+      {
+        grammar: large.grammar,
+        seeds: [cosQuadSeed],
+        rng: createSeededRng(7),
+        populationSize: 16,
+        tournamentSize: 4,
+        maxEvaluations: 80,
+        optimizeProbability: 0.5,
+        fit: { constants: 'all', restarts: 1, maxIterations: 8 },
+        ...(parallel === undefined ? {} : { parallel }),
+      }
+    );
+    for (;;) {
+      const step = await gen.next();
+      if (step.done) return step.value;
+    }
+  };
+  const serialFront = JSON.stringify((await runLarge()).front);
+  const case6: Array<{ variant: string; ratio: number }> = [];
+  for (const [variant, parallel] of [
+    ['threads, scoring', {}],
+    ['threads, scoring + refits', { refits: true }],
+    ['processes, scoring + refits', { refits: true, parallelism: 'multiprocessing' }],
+  ] as const) {
+    if (JSON.stringify((await runLarge(parallel)).front) !== serialFront) {
+      throw new Error(`scalar-search bench: '${variant}' does not give the serial front`);
+    }
+    const pair = await measurePair(
+      () => runLarge(),
+      () => runLarge(parallel),
+      minReps,
+      timed,
+      1
+    );
+    const ratio = pair.bMs / pair.aMs;
+    case6.push({ variant, ratio });
+    console.log(
+      `        ${variant.padEnd(28)} serial ${pair.aMs.toFixed(0)} ms   ratio ${ratio.toFixed(2)}`
+    );
+  }
+
   console.log(
     `\nSCALAR_SEARCH_BENCH_JSON ${JSON.stringify({
       engine: process.versions.bun ? 'bun' : 'node',
@@ -471,6 +555,8 @@ async function main(): Promise<void> {
       case2Ms,
       case3,
       case4: { cosQuadNamedMse, cosQuadAllMse },
+      case5,
+      case6,
       controlRatio,
     })}`
   );

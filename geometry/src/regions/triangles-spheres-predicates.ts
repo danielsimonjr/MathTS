@@ -164,7 +164,8 @@ export function asaTriangle(alpha: number, c: number, beta: number): TriangleReg
 // CircleThrough, CircumscribedBall, Circumsphere, InscribedBall, Insphere
 // =============================================================================
 
-function makeCircleRegion(cx: number, cy: number, radius: number): CircleRegion {
+/** Build a circle region (`Circle[{cx, cy}, radius]`). */
+export function makeCircleRegion(cx: number, cy: number, radius: number): CircleRegion {
   return {
     _type: 'Region',
     kind: 'circle',

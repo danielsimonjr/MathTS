@@ -590,9 +590,6 @@ describe('#1799 compat error class boundaries', () => {
       ['rayleighDist', [0]],
       ['gumbelDist', [0, 0]],
       ['invGaussDist', [0, 1]],
-      ['jacobiSN', [1, 2]],
-      ['jacobiCN', [1, 2]],
-      ['jacobiDN', [1, 2]],
     ];
     const surfaces = [compat.default, compat.create(compat.all)].map((value) =>
       requireMembers<Surface>(value, 'add')
@@ -606,6 +603,18 @@ describe('#1799 compat error class boundaries', () => {
         expect(error.message, name).toBe(native.message);
         expect(error.ownNames, name).toEqual([]);
       }
+    }
+  });
+
+  it('returns the Jacobi functions for a parameter above 1 (mpmath ellipfun, m = 2)', () => {
+    for (const value of [compat.default, compat.create(compat.all)]) {
+      const surface = requireMembers<Record<string, (u: number, m: number) => number>>(
+        value,
+        'add'
+      );
+      expect(surface.jacobiSN(1, 2)).toBeCloseTo(0.6721019039743272, 13);
+      expect(surface.jacobiCN(1, 2)).toBeCloseTo(0.7404586623668361, 13);
+      expect(surface.jacobiDN(1, 2)).toBeCloseTo(0.3107379303338561, 13);
     }
   });
 

@@ -58,3 +58,18 @@ export type {
   SpaceResult,
 } from '@danielsimonjr/mathts-functions';
 export { viridis } from './render/palette.js';
+
+// #1667: control-system charts
+export { bodePlot, nicholsPlot, nyquistPlot, poleZeroPlot } from './charts/control-plots.js';
+export type {
+  BodePlotLayout,
+  BodePlotOptions,
+  ChartGridChoice,
+  ControlLayerStyle,
+  FeedbackSectorStyle,
+  FrequencyPlotOptions,
+  NicholsPlotOptions,
+  NyquistPlotOptions,
+  PoleZeroMarker,
+  PoleZeroPlotOptions,
+} from './charts/control-plots.js';

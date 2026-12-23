@@ -388,6 +388,15 @@ describe('LTI/DLTI models & factories: tf, ss, zpk, lti, dlti', () => {
     });
     const Gss = Gtf.toSs();
     const Gzpk = Gtf.toZpk();
+    // A delay inside a loop or next to an undelayed branch has no LTI form (it used to be
+    // dropped); the interconnections below use the delay-free plant.
+    const Hss = ss(Gss.A, Gss.B, Gss.C, Gss.D);
+    const Htf = tf([1], [1, 3, 2]);
+    const Hzpk = Htf.toZpk();
+    for (const G of [Gtf, Gss, Gzpk]) {
+      expect(() => G.parallel(1)).toThrow(RangeError);
+      expect(() => G.feedback()).toThrow(RangeError);
+    }
 
     // Common methods on TF
     expect(Gtf.toTf().den).toEqual(Gtf.den);
@@ -402,9 +411,9 @@ describe('LTI/DLTI models & factories: tf, ss, zpk, lti, dlti', () => {
     expect(Gtf.lsim([1, 1, 1], [0, 1, 2]).t.length).toBe(3);
     expect(Gtf.toDiscrete(0.1).isDiscrete).toBe(true);
     expect(Gtf.negate().dcgain()).toBeCloseTo(-0.5, 12);
-    expect(Gtf.parallel(1).dcgain()).toBeCloseTo(1.5, 12);
-    expect(Gtf.feedback().dcgain()).toBeCloseTo(1 / 3, 12);
-    expect(Gtf.feedback(2, -1).dcgain()).toBeCloseTo(0.25, 12);
+    expect(Htf.parallel(1).dcgain()).toBeCloseTo(1.5, 12);
+    expect(Htf.feedback().dcgain()).toBeCloseTo(1 / 3, 12);
+    expect(Htf.feedback(2, -1).dcgain()).toBeCloseTo(0.25, 12);
     expect(Gtf.series(2).dcgain()).toBeCloseTo(1, 12);
 
     // Common methods on SS
@@ -421,11 +430,11 @@ describe('LTI/DLTI models & factories: tf, ss, zpk, lti, dlti', () => {
     expect(Gss.lsim([1, 1, 1], [0, 1, 2]).t.length).toBe(3);
     expect(Gss.negate().dcgain()).toBeCloseTo(-0.5, 12);
     expect(Gss.scale(2).dcgain()).toBeCloseTo(1, 12);
-    expect(Gss.parallel(1).dcgain()).toBeCloseTo(1.5, 12);
+    expect(Hss.parallel(1).dcgain()).toBeCloseTo(1.5, 12);
     expect(Gss.series(2).dcgain()).toBeCloseTo(1, 12);
-    expect(Gss.feedback().dcgain()).toBeCloseTo(1 / 3, 12);
-    expect(Gss.feedback(2, -1).dcgain()).toBeCloseTo(0.25, 12);
-    expect(Gss.feedback(tf(2)).dcgain()).toBeCloseTo(0.25, 12);
+    expect(Hss.feedback().dcgain()).toBeCloseTo(1 / 3, 12);
+    expect(Hss.feedback(2, -1).dcgain()).toBeCloseTo(0.25, 12);
+    expect(Hss.feedback(tf(2)).dcgain()).toBeCloseTo(0.25, 12);
 
     // Common methods on ZPK
     expect(Gzpk.toZpk().k).toBeCloseTo(1, 12);
@@ -440,12 +449,12 @@ describe('LTI/DLTI models & factories: tf, ss, zpk, lti, dlti', () => {
     expect(Gzpk.damp().wn.length).toBe(2);
     expect(Gzpk.norm(2)).toBeCloseTo(Gtf.norm(2), 10);
     expect(Gzpk.evalfr({ re: 0, im: 0 }).re).toBeCloseTo(0.5, 12);
-    expect(Gzpk.add(1).dcgain()).toBeCloseTo(1.5, 12);
-    expect(Gzpk.sub(1).dcgain()).toBeCloseTo(-0.5, 12);
+    expect(Hzpk.add(1).dcgain()).toBeCloseTo(1.5, 12);
+    expect(Hzpk.sub(1).dcgain()).toBeCloseTo(-0.5, 12);
     expect(Gzpk.mul(2).dcgain()).toBeCloseTo(1, 12);
     expect(Gzpk.mul(Gzpk).dcgain()).toBeCloseTo(0.25, 12);
     expect(Gzpk.parallel(Gtf).dcgain()).toBeCloseTo(1, 12);
-    expect(Gzpk.feedback().dcgain()).toBeCloseTo(1 / 3, 12);
+    expect(Hzpk.feedback().dcgain()).toBeCloseTo(1 / 3, 12);
     expect(Gzpk.freqresp([1, 2]).H.length).toBe(2);
     expect(Gzpk.bode([1, 2]).mag.length).toBe(2);
     expect(Gzpk.step({ n: 10 }).t.length).toBe(10);

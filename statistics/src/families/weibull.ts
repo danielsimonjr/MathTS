@@ -49,14 +49,14 @@ export function weibullDist(k: f64, lambda: f64 = 1): Distribution {
     support: [0, Infinity],
     pdf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
-      if (x < 0) return 0;
+      if (x < 0 || x === Infinity) return 0;
       if (x === 0) return k === 1 ? 1 / lambda : k < 1 ? Infinity : 0;
       const z = x / lambda;
       return (k / lambda) * Math.pow(z, k - 1) * Math.exp(-Math.pow(z, k));
     },
     logpdf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
-      if (x < 0) return -Infinity;
+      if (x < 0 || x === Infinity) return -Infinity;
       if (x === 0) return k === 1 ? -logLambda : k < 1 ? Infinity : -Infinity;
       const z = x / lambda;
       return logK - logLambda + (k - 1) * Math.log(z) - Math.pow(z, k);

@@ -15,7 +15,20 @@ export {
 export type { BellmanFordResult } from './traversal-centrality.js';
 
 export { maxFlow, minCut, astar, hungarian } from './optimization.js';
-export type { MaxFlowResult, MinCutResult, AStarResult, HungarianResult } from './optimization.js';
+export type {
+  MaxFlowResult,
+  MinCutResult,
+  AStarResult,
+  HungarianOptions,
+  HungarianResult,
+} from './optimization.js';
+
+export { linearSumAssignment, quadraticAssignment } from './assignment.js';
+export type {
+  LinearSumAssignmentResult,
+  QuadraticAssignmentOptions,
+  QuadraticAssignmentResult,
+} from './assignment.js';
 
 export {
   graphColoring,

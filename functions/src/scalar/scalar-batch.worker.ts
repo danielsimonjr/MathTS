@@ -4,6 +4,7 @@
  */
 
 import { runScalarBatchTask, type ScalarBatchTask } from './scalar-batch-task.js';
+import { runRefitTask, type ScalarRefitTask } from './worker-tasks/refit-task.js';
 import { importModule } from '@danielsimonjr/mathts-core/internal';
 
 interface WorkerMessage<T = unknown> {
@@ -27,7 +28,8 @@ function sendMessage(message: WorkerMessage): void {
 
 function handleMessage(message: WorkerMessage): void {
   try {
-    const result = runScalarBatchTask(message.data as ScalarBatchTask);
+    const task = message.data as ScalarBatchTask | ScalarRefitTask;
+    const result = 'items' in task ? runScalarBatchTask(task) : runRefitTask(task);
     sendMessage({ id: message.id, type: 'result', data: result });
   } catch (error) {
     sendMessage({
@@ -41,11 +43,17 @@ function handleMessage(message: WorkerMessage): void {
 if (isNode) {
   void importModule('node:worker_threads').then((mod) => {
     const { parentPort } = mod as typeof import('node:worker_threads');
-    if (!parentPort) {
+    if (parentPort) {
+      nodeParentPort = parentPort;
+      parentPort.on('message', handleMessage);
+    } else if (typeof process.send === 'function') {
+      // A child process of `parallelism: 'multiprocessing'`.
+      nodeParentPort = { postMessage: (value) => void process.send!(value) };
+      process.on('message', handleMessage as (message: unknown) => void);
+      process.on('disconnect', () => process.exit());
+    } else {
       throw new Error('scalar-batch.worker: missing parentPort');
     }
-    nodeParentPort = parentPort;
-    parentPort.on('message', handleMessage);
   });
 } else {
   addEventListener('message', (event: MessageEvent<WorkerMessage>) => {

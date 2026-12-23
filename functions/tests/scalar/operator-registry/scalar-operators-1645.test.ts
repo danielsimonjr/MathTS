@@ -117,8 +117,8 @@ describe('single operator registry source-of-truth invariants (#1645)', () => {
     expect(getScalarBinaryOperator('pow_abs')?.name).toBe('pow_abs');
     expect(hasScalarUnaryOperator('acosh_abs')).toBe(true);
     expect(hasScalarBinaryOperator('pow_abs')).toBe(true);
-    expect(SCALAR_UNARY_OPERATOR_NAMES.length).toBe(33);
-    expect(SCALAR_BINARY_OPERATOR_NAMES.length).toBe(6);
+    expect(SCALAR_UNARY_OPERATOR_NAMES.length).toBe(39);
+    expect(SCALAR_BINARY_OPERATOR_NAMES.length).toBe(16);
   });
 
   it('eliminates the legacy duplicated operator tables across scalar-eval, compile, dimension, and bridge', () => {

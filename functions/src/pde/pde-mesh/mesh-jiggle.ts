@@ -7,6 +7,9 @@
 
 import type { PDEJiggleOptions } from '../pde-core/types.js';
 import { assertPositiveInt } from '../pde-core/validation.js';
+import { evalAtomicCurve } from '../pde-geometry/csg.js';
+import type { PDEGeometry } from '../pde-geometry/geometry-base.js';
+import { planarCurvesOf } from '../pde-geometry/planar-boolean.js';
 import {
   FEMesh,
   tetrahedronQuality3D,
@@ -309,6 +312,27 @@ function jiggle3DMesh(mesh: FEMesh, optMode: 'off' | 'mean' | 'minimum', maxIter
  * while preserving all boundary edge IDs and subdomain labels.
  */
 export function refineMesh2D(mesh: FEMesh, markedElements: ReadonlySet<number>): FEMesh {
+  return refineTriangleMesh(mesh, markedElements).mesh;
+}
+
+/** Method and boundary of {@link refineTriangleMesh}. */
+export interface TriangleRefinement {
+  /** Division of marked triangles: into four, or by bisection of the longest edge. */
+  method?: 'regular' | 'longest';
+  /** Geometry of the mesh; new boundary nodes then lie on its curved edges. */
+  geometry?: PDEGeometry;
+}
+
+/**
+ * Refine marked triangles of a linear mesh without hanging nodes.
+ *
+ * @returns The mesh, and for each new node, in order, the two nodes it lies between
+ */
+export function refineTriangleMesh(
+  mesh: FEMesh,
+  markedElements: ReadonlySet<number>,
+  { method = 'regular', geometry }: TriangleRefinement = {}
+): { mesh: FEMesh; parents: Array<[number, number]> } {
   if (mesh.Dimension !== 2) {
     throw new TypeError('refineMesh2D: only 2-D meshes are supported');
   }
@@ -329,14 +353,42 @@ export function refineMesh2D(mesh: FEMesh, markedElements: ReadonlySet<number>):
   const edgeLenSq = (a: number, b: number) =>
     (xs[a - 1] - xs[b - 1]) ** 2 + (ys[a - 1] - ys[b - 1]) ** 2;
 
-  // Map undirected edge -> incident triangles
+  const longestEdge = (a: number, b: number, c: number): [number, number] => {
+    const lengths = [edgeLenSq(a, b), edgeLenSq(b, c), edgeLenSq(c, a)];
+    const top = Math.max(...lengths);
+    // Rounding must not make neighbours choose differently: take the smallest edge key
+    const edges: Array<[number, number]> = [
+      [a, b],
+      [b, c],
+      [c, a],
+    ];
+    return edges
+      .filter((_, i) => lengths[i] >= top * (1 - 1e-12))
+      .sort((p, q) => Math.min(...p) - Math.min(...q) || Math.max(...p) - Math.max(...q))[0];
+  };
+
+  // Midpoints on the boundary have a position on the geometric edge
+  const curves = new Map(
+    geometry ? planarCurvesOf(geometry).map((c, i) => [geometry.Edges[i].id, c.edge]) : []
+  );
+  const onBoundary = new Map(mesh.BoundaryEdges.map((be) => [edgeKey(be.n1, be.n2), be]));
+  const parents: Array<[number, number]> = [];
   const edgeMid = new Map<string, number>();
   const getOrCreateMid = (a: number, b: number): number => {
     const k = edgeKey(a, b);
     const existing = edgeMid.get(k);
     if (existing !== undefined) return existing;
-    xs.push(0.5 * (xs[a - 1] + xs[b - 1]));
-    ys.push(0.5 * (ys[a - 1] + ys[b - 1]));
+    const segment = onBoundary.get(k);
+    const curve = segment && curves.get(segment.edgeID);
+    if (curve && curve.type !== 2) {
+      const point = evalAtomicCurve(curve, 0.5 * ((segment.s1 ?? 0) + (segment.s2 ?? 1)));
+      xs.push(point.x);
+      ys.push(point.y);
+    } else {
+      xs.push(0.5 * (xs[a - 1] + xs[b - 1]));
+      ys.push(0.5 * (ys[a - 1] + ys[b - 1]));
+    }
+    parents.push([a, b]);
     const id = xs.length;
     edgeMid.set(k, id);
     return id;
@@ -346,6 +398,10 @@ export function refineMesh2D(mesh: FEMesh, markedElements: ReadonlySet<number>):
   for (const idx of markedElements) {
     if (idx < 0 || idx >= nt) continue;
     const [a, b, c] = tris[idx];
+    if (method === 'longest') {
+      getOrCreateMid(...longestEdge(a, b, c));
+      continue;
+    }
     getOrCreateMid(a, b);
     getOrCreateMid(b, c);
     getOrCreateMid(c, a);
@@ -362,7 +418,13 @@ export function refineMesh2D(mesh: FEMesh, markedElements: ReadonlySet<number>):
       const m1 = edgeMid.has(edgeKey(b, c));
       const m2 = edgeMid.has(edgeKey(c, a));
       const cnt = (m0 ? 1 : 0) + (m1 ? 1 : 0) + (m2 ? 1 : 0);
-      if (cnt === 2) {
+      if (method === 'longest') {
+        const longest = longestEdge(a, b, c);
+        if (cnt > 0 && !edgeMid.has(edgeKey(...longest))) {
+          getOrCreateMid(...longest);
+          changed = true;
+        }
+      } else if (cnt === 2) {
         if (!m0) getOrCreateMid(a, b);
         if (!m1) getOrCreateMid(b, c);
         if (!m2) getOrCreateMid(c, a);
@@ -388,8 +450,30 @@ export function refineMesh2D(mesh: FEMesh, markedElements: ReadonlySet<number>):
     newReg.push(reg);
   };
 
+  /** Halve a triangle at `mid` on the edge from `a` to `b`, then halve parts with a split edge. */
+  const bisect = (a: number, b: number, c: number, mid: number, reg: number): void => {
+    for (const [p, q] of [
+      [c, a],
+      [b, c],
+    ]) {
+      const inner = edgeMid.get(edgeKey(p, q));
+      if (inner === undefined) pushTri(p, q, mid, reg);
+      else {
+        pushTri(p, inner, mid, reg);
+        pushTri(inner, q, mid, reg);
+      }
+    }
+  };
+
   for (let t = 0; t < nt; t++) {
     const [a, b, c, reg] = tris[t];
+    if (method === 'longest') {
+      const [p, q] = longestEdge(a, b, c);
+      const mid = edgeMid.get(edgeKey(p, q));
+      if (mid === undefined) pushTri(a, b, c, reg);
+      else bisect(p, q, a + b + c - p - q, mid, reg);
+      continue;
+    }
     const mab = edgeMid.get(edgeKey(a, b));
     const mbc = edgeMid.get(edgeKey(b, c));
     const mca = edgeMid.get(edgeKey(c, a));
@@ -420,9 +504,12 @@ export function refineMesh2D(mesh: FEMesh, markedElements: ReadonlySet<number>):
   for (const be of mesh.BoundaryEdges) {
     const m = edgeMid.get(edgeKey(be.n1, be.n2));
     if (m !== undefined) {
+      const { s1, s2 } = be;
+      const s = s1 === undefined || s2 === undefined ? undefined : 0.5 * (s1 + s2);
+      const common = { edgeID: be.edgeID, leftFace: be.leftFace, rightFace: be.rightFace };
       newBEdges.push(
-        { n1: be.n1, n2: m, edgeID: be.edgeID, leftFace: be.leftFace, rightFace: be.rightFace },
-        { n1: m, n2: be.n2, edgeID: be.edgeID, leftFace: be.leftFace, rightFace: be.rightFace }
+        { ...common, n1: be.n1, n2: m, s1, s2: s },
+        { ...common, n1: m, n2: be.n2, s1: s, s2 }
       );
     } else {
       newBEdges.push({ ...be });
@@ -439,7 +526,7 @@ export function refineMesh2D(mesh: FEMesh, markedElements: ReadonlySet<number>):
     minH = Math.min(minH, l1, l2, l3);
   }
 
-  return new FEMesh({
+  const refined = new FEMesh({
     dimension: 2,
     nodes: [xs, ys],
     elements: [newE0, newE1, newE2],
@@ -450,4 +537,5 @@ export function refineMesh2D(mesh: FEMesh, markedElements: ReadonlySet<number>):
     boundaryEdges: newBEdges,
     vertexNodes: mesh.VertexNodes,
   });
+  return { mesh: refined, parents };
 }

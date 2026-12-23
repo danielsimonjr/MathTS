@@ -510,3 +510,89 @@ Patch changeset on `@danielsimonjr/mathts-functions`. Bun started `worker_thread
 normally in all four runs. The seed-7 pin matched `pinned-rows.json` with `Object.is`
 before timing in all four runs. This measures case (3) only; **no speedup is claimed for
 `searchScalars` as a whole** from this constant alone.
+
+## Column-wise tape, reverse mode and worker refits (#1649)
+
+Measured 2026-12-23 on a 4-core Linux x64 VM that ran other jobs at the same time (load
+average 18 to 63; Node 22.24.0, Bun 1.4.5). Absolute times mean nothing on such a machine, so
+this section gives ratios only, each from interleaved calls.
+
+### Column-wise tape against the row-wise tape
+
+The two versions of the code (commit `765549674` and this change) in one process, median
+of the per-round ratios **new / old**, 21 rounds (9 for a search). The mid tree is
+`sin(x) * exp(x) + ln(x + 3)`, the quadratic `a*x*x + b*x + c`. A search has the seed 7,
+one population of 27 and 1,200 evaluations (300 at 10,000 rows); "refits" fits all
+constants with probability 0.14. Both versions gave the same loss in every search.
+
+| case                                   | Node run 1 | Node run 2 | Bun run 1 | Bun run 2 |
+| -------------------------------------- | ---------- | ---------- | --------- | --------- |
+| evaluate mid tree, 20 rows             | 0.29       | 0.33       | 0.32      | 0.45      |
+| compile + evaluate mid tree, 20 rows   | 1.35       | 0.83       | 0.93      | 1.37      |
+| evaluate quadratic, 20 rows            | 0.22       | 0.17       | 0.14      | 0.13      |
+| compile + evaluate quadratic, 20 rows  | 0.65       | 0.85       | 0.83      | 0.88      |
+| gradient quadratic, 20 rows            | 0.19       | 0.21       | 0.34      | 0.39      |
+| evaluate mid tree, 100 rows            | 0.26       | 0.21       | 0.29      | 0.27      |
+| compile + evaluate mid tree, 100 rows  | 0.32       | 0.39       | 0.56      | 0.59      |
+| evaluate quadratic, 100 rows           | 0.11       | 0.08       | 0.12      | 0.10      |
+| compile + evaluate quadratic, 100 rows | 0.30       | 0.35       | 0.27      | 0.47      |
+| gradient quadratic, 100 rows           | 0.13       | 0.13       | 0.17      | 0.20      |
+| evaluate mid tree, 1,000 rows          | 0.19       | 0.25       | 0.24      | 0.27      |
+| evaluate quadratic, 1,000 rows         | 0.08       | 0.06       | 0.06      | 0.10      |
+| gradient quadratic, 1,000 rows         | 0.12       | 0.09       | 0.14      | 0.19      |
+| evaluate mid tree, 10,000 rows         | 0.20       | 0.15       | 0.28      | 0.28      |
+| evaluate quadratic, 10,000 rows        | 0.07       | 0.06       | 0.11      | 0.12      |
+| gradient quadratic, 10,000 rows        | 0.11       | 0.11       | 0.18      | 0.20      |
+| search no refit, 20 rows               | 0.74       | 0.76       | 1.16      | 0.90      |
+| search refits, 20 rows                 | 0.70       | 0.72       | 0.85      | 0.82      |
+| search no refit, 1,000 rows            | 0.39       | 0.33       | 0.45      | 0.44      |
+| search refits, 1,000 rows              | 0.46       | 0.51       | 0.50      | 0.54      |
+| search no refit, 10,000 rows           | 0.24       | 0.25       | 0.28      | 0.24      |
+| search refits, 10,000 rows             | 0.53       | 0.52       | 0.52      | 0.56      |
+
+Evaluation, gradients and searches from 1,000 rows are faster in all four runs. At 20 rows
+the compilation of a tree is a large part of the work: compile + evaluate of the mid tree and
+the search without refits show no gain that holds in every run.
+
+### Reverse mode against forward mode (harness case 5)
+
+`node tools/benchmark/scalar-search/run.mjs --engine node|bun`, ratio **reverse / forward**
+of `compileScalarGradient(...).evaluate`:
+
+| parameters | rows   | Node run 1 | Node run 2 | Bun run 1 | Bun run 2 |
+| ---------- | ------ | ---------- | ---------- | --------- | --------- |
+| 1          | 100    | 1.53       | 1.11       | 0.63      | 4.02      |
+| 1          | 1,000  | 3.81       | 0.37       | 1.72      | 1.12      |
+| 1          | 10,000 | 7.14       | 11.96      | 1.12      | 1.17      |
+| 2          | 100    | 0.92       | 1.12       | 1.23      | 0.45      |
+| 2          | 1,000  | 1.21       | 0.98       | 2.99      | 1.45      |
+| 2          | 10,000 | 1.41       | 0.92       | 0.82      | 0.98      |
+| 3          | 100    | 0.97       | 1.01       | 0.64      | 0.87      |
+| 3          | 1,000  | 0.70       | 1.05       | 0.99      | 0.46      |
+| 3          | 10,000 | 0.81       | 0.98       | 1.28      | 1.12      |
+| 4          | 100    | 0.91       | 0.89       | 0.95      | 0.83      |
+| 4          | 1,000  | 0.81       | 0.86       | 0.79      | 0.82      |
+| 4          | 10,000 | 1.00       | 0.84       | 0.83      | 0.71      |
+| 8          | 100    | 0.64       | 0.69       | 0.53      | 0.49      |
+| 8          | 1,000  | 0.60       | 0.63       | 0.52      | 0.47      |
+| 8          | 10,000 | 0.61       | 0.63       | 0.58      | 0.61      |
+
+With 8 parameters reverse mode takes 0.47 to 0.69 of the time in all twelve cells, with 4
+parameters 0.71 to 1.00. With 1 to 3 parameters the results scatter around 1 and above, so
+`'forward'` stays the default.
+
+### Refits on workers (harness case 6)
+
+A search over 10,000 rows with refits, ratio **parallel / serial**; every variant gave the
+serial front:
+
+| variant                     | Node run 1 | Node run 2 | Bun run 1 | Bun run 2 |
+| --------------------------- | ---------- | ---------- | --------- | --------- |
+| threads, scoring            | 3.48       | 3.48       | 4.34      | 4.17      |
+| threads, scoring + refits   | 3.76       | 3.88       | 7.41      | 5.39      |
+| processes, scoring + refits | 4.38       | 3.62       | 6.72      | 6.76      |
+
+**No speedup is claimed for `parallel`, `parallel.refits` or `'multiprocessing'`.** All
+cores were busy, a short search pays for the start of its pool, and serial scoring is now
+several times faster than in SR-14. For the same reason `SCALAR_PARALLEL_MIN_ROWS` was not
+changed: measure SR-14 again on an idle machine before you rely on it.

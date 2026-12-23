@@ -266,6 +266,23 @@ export function rootsChebyshevT(n: number): GaussRule {
 }
 
 /**
+ * Gauss rule of the Chebyshev polynomials `C_n(x) = 2 T_n(x/2)` for the weight `1/√(1−x²/4)` on
+ * `[−2, 2]` (`scipy.special.roots_chebyc`): nodes `2 cos((2i−1)π/(2n))` and equal weights `2π/n`.
+ *
+ * @example
+ * rootsChebyshevC(3).nodes // [-1.7320508075688774, 0, 1.7320508075688774]
+ */
+export function rootsChebyshevC(n: number): GaussRule {
+  checkDegree(n, 'rootsChebyshevC');
+  assertAllocSize('rootsChebyshevC', [n, 2]);
+  // cos((2i−1)π/(2n)) as a sine of the angle from the middle, exact in symmetry and at 0.
+  const nodes = Array.from({ length: n }, (_, i) =>
+    i * 2 === n - 1 ? 0 : 2 * Math.sin(((2 * i + 1 - n) * Math.PI) / (2 * n))
+  );
+  return { nodes, weights: new Array<number>(n).fill((2 * Math.PI) / n) };
+}
+
+/**
  * Chebyshev second-kind Gauss rule for weight `√(1−x²)`: nodes `cos(iπ/(n+1))`
  * and weights `π/(n+1) · sin²(iπ/(n+1))`.
  *

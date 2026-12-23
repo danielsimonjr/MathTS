@@ -249,6 +249,15 @@ export function specifyCoefficients(
     regionID = normalizeRegionIDs('specifyCoefficients', options.Cell);
   }
 
+  if (options.Elasticity !== undefined) {
+    if (regionType !== 'All') {
+      throw new RangeError(
+        'specifyCoefficients: Elasticity applies to the whole model; omit Face and Cell'
+      );
+    }
+    m.Elasticity = { ...options.Elasticity };
+  }
+
   const assignment: PDECoefficientAssignment = {
     m: options.m ?? 0,
     d: options.d ?? 0,

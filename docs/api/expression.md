@@ -308,9 +308,9 @@ compiled.evaluate({ x: 2 }); // 4
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-expression` (114 exports).
+> `@danielsimonjr/mathts-expression` (124 exports).
 
-### Functions (83)
+### Functions (91)
 
 `compile`
 `compileExpression`
@@ -363,6 +363,7 @@ compiled.evaluate({ x: 2 }); // 4
 `createSumTransform`
 `createSymbolNode`
 `createVarianceTransform`
+`defineScalarOperator`
 `enumerateScalars`
 `escapeMathML`
 `evaluate`
@@ -371,17 +372,22 @@ compiled.evaluate({ x: 2 }); // 4
 `getOperator`
 `getPrecedence`
 `getScalarBinaryOperator`
+`getScalarNaryOperator`
 `getScalarOperator`
 `getScalarOperatorByBridgeFn`
 `getScalarUnaryOperator`
 `getStringSubset`
 `hasScalarBinaryOperator`
+`hasScalarNaryOperator`
 `hasScalarUnaryOperator`
 `isAssociativeWith`
+`isCustomScalarOperator`
+`listCustomScalarOperators`
 `mapScalar`
 `mathMLDocument`
 `mathMLError`
 `parse`
+`removeScalarOperator`
 `resolveMode`
 `reviveFunctionDefinition`
 `ScalarBuildError`
@@ -393,10 +399,12 @@ compiled.evaluate({ x: 2 }); // 4
 `scalarGrammarAccepts`
 `scalarSize`
 `scalarSymbols`
+`scalarTuple`
+`scalarTupleParts`
 `setStringSubset`
 `toMathMLSymbol`
 
-### Constants & values (13)
+### Constants & values (15)
 
 `defaultMathScope`
 `docs`
@@ -408,6 +416,8 @@ compiled.evaluate({ x: 2 }); // 4
 `SCALAR_BINARY_OPERATORS`
 `SCALAR_FUNCTION_LOWERING`
 `SCALAR_FUNCTIONS`
+`SCALAR_NARY_OPERATOR_NAMES`
+`SCALAR_NARY_OPERATORS`
 `SCALAR_OPERATORS`
 `SCALAR_UNARY_OPERATOR_NAMES`
 `SCALAR_UNARY_OPERATORS`

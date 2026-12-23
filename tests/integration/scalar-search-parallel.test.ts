@@ -106,6 +106,23 @@ describe('searchScalars parallel vs serial (built packages, real workers)', () =
     expectSameRun(parallel.progress, serial.progress);
   }, 120_000);
 
+  it('threads and processes that also refit give the serial run (#1649)', async () => {
+    const refitting = {
+      maxEvaluations: 48,
+      optimizeProbability: 0.5,
+      fit: { constants: 'all', restarts: 0, maxIterations: 3 },
+    } as const;
+    const serial = await drain(refitting);
+    for (const parallelism of ['multithreading', 'multiprocessing'] as const) {
+      const parallel = await drain({
+        ...refitting,
+        parallel: { parallelism, procs: 2, refits: true },
+      });
+      expectSameRun(parallel.progress, serial.progress);
+      expect(parallel.result.checkpoint).toEqual(serial.result.checkpoint);
+    }
+  }, 120_000);
+
   it('a call that outlives its timeout rejects, even while no worker is up yet', async () => {
     // One millisecond is shorter than starting a worker thread, so the first call is
     // still queued when it expires and must be rejected by the timeout, not left hanging.

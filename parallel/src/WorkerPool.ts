@@ -37,6 +37,18 @@ interface WorkerMessage<T = unknown> {
   error?: string;
 }
 
+/** Options of {@link WorkerPool}. */
+export interface WorkerPoolOptions {
+  /**
+   * `'thread'` (default): `worker_threads` in Node, Web Workers in a browser. `'process'`:
+   * one child process per worker, in Node and Bun only. A process has its own heap and
+   * survives a crash of its siblings, but messages are copied through a pipe, so
+   * `transferables` do not apply. Its script gets messages from `process.on('message')`
+   * and answers with `process.send`.
+   */
+  readonly workerType?: 'thread' | 'process';
+}
+
 /** Monotonic task id source, shared by all pools so ids are unique per process. */
 let taskCounter = 0;
 
@@ -44,7 +56,7 @@ let taskCounter = 0;
  * Runs tasks on a set of workers and queues tasks when no worker is free.
  *
  * The pool uses `worker_threads` when `process.versions.node` is defined, and
- * module Web Workers otherwise. When the caller gives no worker count, the
+ * module Web Workers otherwise; `{ workerType: 'process' }` starts child processes. When the caller gives no worker count, the
  * count is `navigator.hardwareConcurrency - 1` (minimum 2), or 4 when that
  * value is not available. A worker error rejects only the tasks that worker was
  * running; the crashed worker is terminated, evicted and replaced so the pool keeps
@@ -67,7 +79,9 @@ export class WorkerPool {
   /** Consecutive crashes of workers that never became ready. */
   private startupFailures = 0;
 
-  constructor(workerScript: string, maxWorkers?: number) {
+  private readonly workerType: 'thread' | 'process';
+
+  constructor(workerScript: string, maxWorkers?: number, options: WorkerPoolOptions = {}) {
     if (typeof workerScript !== 'string' || workerScript.length === 0) {
       throw new TypeError('WorkerPool requires a workerScript URL or path');
     }
@@ -80,6 +94,16 @@ export class WorkerPool {
     this.workerScript = workerScript;
     this.maxWorkers = maxWorkers || this.getOptimalWorkerCount();
     this.isNode = typeof process !== 'undefined' && process.versions?.node !== undefined;
+    const { workerType = 'thread' } = options;
+    if (workerType !== 'thread' && workerType !== 'process') {
+      throw new RangeError(
+        `WorkerPool: workerType must be 'thread' or 'process' (got ${String(workerType)})`
+      );
+    }
+    if (workerType === 'process' && !this.isNode) {
+      throw new RangeError("WorkerPool: workerType 'process' needs Node or Bun");
+    }
+    this.workerType = workerType;
     // initialize() is async. A rejection here (invalid file:// URL, worker_threads
     // import failure) must not surface as an unhandled rejection from the constructor.
     void this.initialize().catch((err: unknown) => {
@@ -125,7 +149,40 @@ export class WorkerPool {
     return this.workerThreadsModule;
   }
 
+  /** Starts one child process; `advanced` serialization keeps typed arrays. */
+  private async createProcess(): Promise<PoolWorker> {
+    const { fork } = (await importModule(
+      'node:child_process'
+    )) as typeof import('node:child_process');
+    const child = fork(
+      this.workerScript.startsWith('file://') ? new URL(this.workerScript) : this.workerScript,
+      { serialization: 'advanced' }
+    );
+    let isStopped = false;
+    const worker: PoolWorker = {
+      postMessage(message) {
+        child.send(message as object);
+      },
+      terminate() {
+        isStopped = true;
+        return child.kill('SIGKILL');
+      },
+    };
+    const fail = (message: string): void => {
+      if (isStopped) return;
+      isStopped = true;
+      this.handleWorkerError(worker, { message });
+    };
+    child.on('message', (data: unknown) => {
+      this.handleWorkerMessage(worker, data as WorkerMessage);
+    });
+    child.on('error', (error) => fail(error.message));
+    child.on('exit', (code, signal) => fail(`process ended with ${signal ?? `code ${code}`}`));
+    return worker;
+  }
+
   protected async createWorker(): Promise<PoolWorker> {
+    if (this.workerType === 'process') return this.createProcess();
     if (this.isNode) {
       // Node.js worker_threads
       const { Worker: NodeWorker } = await this.nodeWorkerThreads();

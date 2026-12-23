@@ -5,13 +5,13 @@
  * variance) is noncentral-t distributed with `df = 2(nobs−1)` and
  * noncentrality `δ = effectSize·sqrt(nobs/2)`. Power is `P(|T| > t_crit)`
  * evaluated against that noncentral distribution — reusing the existing
- * `noncentralTCDF` (`./noncentral-circular-categorical.ts`, Phase 4) and `studentTQuantile`
+ * noncentral t kernel (`../families/shape-families/noncentral-kernels.ts`) and `studentTQuantile`
  * (`../distribution-functions/cdf-quantile.ts`) building blocks; no distribution math is
  * duplicated. Matches `statsmodels.stats.power.tt_ind_solve_power` (equal
  * group sizes, `ratio=1`).
  */
 import { studentTQuantile } from '../distribution-functions/cdf-quantile.js';
-import { noncentralTCDF } from './noncentral-circular-categorical.js';
+import { noncentralTTail } from '../families/shape-families/noncentral-kernels.js';
 
 /** Alternative hypothesis direction. */
 export type TTestPowerAlternative = 'two-sided' | 'larger' | 'smaller';
@@ -42,15 +42,14 @@ function powerAt(
   const nc = effectSize * Math.sqrt(nobs / 2);
 
   if (alt === 'larger') {
-    const tCrit = studentTQuantile(1 - alpha, df);
-    return 1 - noncentralTCDF(tCrit, df, nc);
+    return noncentralTTail('sf', -studentTQuantile(alpha, df), df, nc);
   }
   if (alt === 'smaller') {
-    const tCrit = studentTQuantile(alpha, df);
-    return noncentralTCDF(tCrit, df, nc);
+    return noncentralTTail('cdf', studentTQuantile(alpha, df), df, nc);
   }
-  const tCrit = studentTQuantile(1 - alpha / 2, df);
-  return 1 - noncentralTCDF(tCrit, df, nc) + noncentralTCDF(-tCrit, df, nc);
+  // The lower quantile and the upper tail are computed directly: 1 - p loses the small ones.
+  const low = studentTQuantile(alpha / 2, df);
+  return noncentralTTail('sf', -low, df, nc) + noncentralTTail('cdf', low, df, nc);
 }
 
 /**

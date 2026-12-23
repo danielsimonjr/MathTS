@@ -7,7 +7,7 @@
 import { Solve, type SolveValue } from '../symbolic-solve/parametric-system-solve.js';
 import { compileExpr, evaluate } from '../../support/evaluate.js';
 import { simplifyExprAst } from '../../typed/algebra/symbolic-simplify.js';
-import type { CompiledConstraint, ConstraintRelation } from './relations.js';
+import type { CompiledConstraint, SolveBlockRelation } from './relations.js';
 
 /** One symbolic solution: a number, an expression or a complex number for each unknown. */
 export type SymbolicSolution = Record<string, SolveValue>;
@@ -19,7 +19,7 @@ export function solveSymbolically(
   constraints: readonly CompiledConstraint[],
   constants: Readonly<Record<string, unknown>>
 ): SymbolicSolution[] {
-  const relations = constraints.map((c): ConstraintRelation => {
+  const relations = constraints.map((c): SolveBlockRelation => {
     if (c.relation === undefined) throw new TypeError(`${fn}: every constraint must be text`);
     return c.relation;
   });

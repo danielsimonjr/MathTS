@@ -1,0 +1,5 @@
+---
+'@danielsimonjr/mathts-functions': minor
+---
+
+Add the second part of the SciPy and Wolfram special-function long tail (#1630): exponentially scaled Bessel and Hankel functions and derivatives (`jve`, `ive`, `kve`, `i0e`, `i1e`, `k0e`, `k1e`, `hankel1e`, `hankel2e`, `jvp`, `ivp`, `kvp`, `h2vp`), Bessel and Kelvin zeros (`jnpZeros`, `jnynZeros`, `jnjnpZeros`, `kerZeros`, `keiZeros`, `kerpZeros`, `keipZeros`, `kelvinZeros`), `ker`, `kei`, `kerp`, `keip`, integrals of Bessel, Airy and Struve functions (`itj0y0`, `iti0k0`, `it2j0y0`, `it2i0k0`, `itairy`, `itstruve0`, `it2struve0`, `itmodstruve0`), `invBoxcox`, `invBoxcox1p`, `huber`, `kolmogorov`, `kolmogi`, the twelve `InverseJacobi*` functions, `JacobiEpsilon`, `JacobiZN`, `JacobiZeta`, `KleinInvariantJ`, the Heun functions `HeunB`/`C`/`D`/`G`/`T` with their derivatives, the Lamé functions and eigenvalues, `HypergeometricPFQRegularized`, `hyperu`, `HurwitzLerchPhi`, `Hyperfactorial`, `HarmonicPolyLog`, and the polynomial objects `hermite`, `hermitenorm`, `laguerre`, `jacobi`. The Jacobi elliptic functions accept every real parameter `m`.

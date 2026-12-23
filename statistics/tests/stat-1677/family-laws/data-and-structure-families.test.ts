@@ -371,6 +371,8 @@ describe('geometric conventions', () => {
     expect(
       Array.from(geometricPMF(new Float64Array([0, 1]), 0.25, { failures: true }) as Float64Array)
     ).toEqual([0.25, 0.1875]);
+    // mpmath: 1e-17 * (1 - 1e-17)^1e17. `1 - p` rounds to 1 here.
+    expectNear(geometricPMF(1e17, 1e-17) as number, 3.678794411714423e-18, 1e-14);
     expect(geometricPMF(1, 0)).toBeNaN();
     expect(() => geometricPMF(1, 0.5, { failure: true })).toThrow(TypeError);
   });

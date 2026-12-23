@@ -173,12 +173,13 @@ await renderToFile(svg, 'chart.png');
 
 > **Generated** — do not edit by hand. Run `bun run docs:functions` after
 > adding or removing a public export. Complete index of every public name in
-> `@danielsimonjr/mathts-plot` (29 exports).
+> `@danielsimonjr/mathts-plot` (33 exports).
 
-### Functions (28)
+### Functions (32)
 
 `area`
 `bar`
+`bodePlot`
 `contour`
 `createMesh`
 `createSpace`
@@ -189,10 +190,13 @@ await renderToFile(svg, 'chart.png');
 `heatmap`
 `histogram`
 `line`
+`nicholsPlot`
+`nyquistPlot`
 `overlay`
 `plot`
 `pol2xy`
 `polar`
+`poleZeroPlot`
 `quiver`
 `scatter`
 `scatter3d`

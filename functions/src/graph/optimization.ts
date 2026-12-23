@@ -17,7 +17,7 @@ import { notSquareError } from '@danielsimonjr/mathts-core/internal';
  * - `astar`: heuristic-guided shortest path on a weighted adjacency matrix;
  *   reduces to Dijkstra when the heuristic is the zero function.
  * - `hungarian`: Kuhn-Munkres optimal assignment minimizing total cost on a
- *   square cost matrix.
+ *   square or rectangular cost matrix.
  *
  * Input format: adjacency/capacity/cost matrices as `number[][]`, matching
  * the convention used elsewhere in this directory.
@@ -321,16 +321,25 @@ export interface HungarianResult {
  * `assignment`. Matches `scipy.optimize.linear_sum_assignment`.
  *
  * @param costInput - Rectangular or square cost matrix (`cost[i][j]` = cost of
- *   assigning row i to column j)
+ *   assigning row i to column j). `Infinity` forbids a pair (`-Infinity` when maximizing).
+ * @param opts - `{ maximize: true }` finds the assignment with the largest total.
  * @returns `{ assignment, cost }`
+ * @throws {RangeError} For a `NaN` entry, or when every complete assignment uses a forbidden pair.
  *
  * @example
  * hungarian([[4,1,3],[2,0,5],[3,2,2]])
  * // => { assignment: [1, 0, 2], cost: 5 } (scipy linear_sum_assignment)
  */
 export const hungarian = /* @__PURE__ */ mathTyped('hungarian', {
-  any: hungarianValue,
+  any: (cost: NativeMatrixInput<number[][]>) => hungarianValue(cost),
+  'any, Object': hungarianValue,
 }) as typeof hungarianValue;
+
+/** Options of {@link hungarian}. */
+export interface HungarianOptions {
+  /** Find the largest total instead of the smallest (default `false`). */
+  maximize?: boolean;
+}
 
 function solveRectangularHungarian(
   cost: readonly (readonly number[])[],
@@ -367,6 +376,7 @@ function solveRectangularHungarian(
           j1 = j;
         }
       }
+      if (j1 < 0) throw new RangeError('hungarian: no assignment avoids the forbidden pairs');
       for (let j = 0; j <= cols; j++) {
         if (used[j]) {
           u[a[j]] += delta;
@@ -399,7 +409,19 @@ function solveRectangularHungarian(
   return { assignment, cost: totalCost };
 }
 
-function hungarianValue(costInput: NativeMatrixInput<number[][]>): HungarianResult {
+function hungarianValue(
+  costInput: NativeMatrixInput<number[][]>,
+  opts: HungarianOptions = {}
+): HungarianResult {
+  for (const key of Object.keys(opts)) {
+    if (key !== 'maximize') throw new TypeError(`hungarian: unknown option "${key}"`);
+  }
+  if (opts.maximize) {
+    const { assignment, cost } = hungarianValue(
+      nativeMatrixRows(costInput).map((row) => row.map((v) => 0 - v))
+    );
+    return { assignment, cost: 0 - cost };
+  }
   const cost: number[][] = nativeMatrixRows(costInput);
   const rows = cost.length;
   if (rows === 0) {
@@ -409,6 +431,9 @@ function hungarianValue(costInput: NativeMatrixInput<number[][]>): HungarianResu
   for (const row of cost) {
     if (row.length !== cols) {
       throw notSquareError('hungarian: cost matrix must be rectangular');
+    }
+    if (row.some((v) => Number.isNaN(v) || v === -Infinity)) {
+      throw new RangeError('hungarian: the cost matrix has a NaN or an unbounded entry');
     }
   }
   if (cols === 0) {

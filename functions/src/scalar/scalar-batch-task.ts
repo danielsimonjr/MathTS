@@ -7,6 +7,7 @@
  */
 
 import { evaluateScalarTape, type buildTape } from './scalar-compile.js';
+import type { ScalarPrecision } from './tape-engine/scalar-precision.js';
 
 /** Prefix of every error the tape evaluator throws for a batch task. */
 export const SCALAR_BATCH_MESSAGE_PREFIX = 'compileScalar:';
@@ -29,6 +30,8 @@ export interface ScalarBatchTask {
   readonly items: readonly ScalarBatchTaskItem[];
   readonly columns: readonly Float64Array[];
   readonly variables: readonly string[];
+  /** Width in bits of the numbers to calculate with. */
+  readonly precision?: ScalarPrecision;
 }
 
 /** Defines one worker batch task row: candidate index, evaluated values, validity flags and the all-valid flag. */
@@ -56,7 +59,10 @@ export function runScalarBatchTask(task: ScalarBatchTask): ScalarBatchTaskResult
       task.variables,
       item.params,
       item.parameters,
-      SCALAR_BATCH_MESSAGE_PREFIX
+      SCALAR_BATCH_MESSAGE_PREFIX,
+      undefined,
+      undefined,
+      task.precision
     );
     rows.push({
       candidateIndex: item.candidateIndex,

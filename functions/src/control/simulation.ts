@@ -20,15 +20,21 @@ import { toFiniteVector } from './linalg-helpers.js';
 import {
   defaultContinuousTimeGrid,
   dimpulseRaw,
-  dlsimRaw,
   dstepRaw,
   impulseContinuousRaw,
-  initialRaw,
   controlLinspace,
-  lsimContinuousRaw,
   stepContinuousRaw,
 } from './kernels-response.js';
 import { type LtiModelInput, isLtiModel, toLtiModel } from './models.js';
+import {
+  delayedDlsim,
+  delayedImpulse,
+  delayedLsim,
+  delayedStep,
+  delayedTimeGrid,
+  hasDelay,
+  longestDelay,
+} from './system-kernels/delay-channels.js';
 
 /** Input signal callback for {@link stateResponse} (evaluates `u(t)` at each sample time). */
 export type InputSignalFunction = (t: number) => number | readonly number[];
@@ -36,6 +42,8 @@ export type InputSignalFunction = (t: number) => number | readonly number[];
 /**
  * Simulate the linear time-domain response of a continuous- or discrete-time LTI system
  * to an arbitrary input trajectory `u`, matching `scipy.signal.lsim` and MATLAB `lsim`.
+ *
+ * Transport delays are exact: the input is zero and the state is held at `x0` before `t[0]`.
  *
  * Continuous-time simulation uses exact first-order hold (`interp: true`, default) or
  * exact zero-order hold (`interp: false`) via Padé-13 matrix exponentials.
@@ -63,12 +71,12 @@ export function lsim(
   }
   const ssModel = model.toSs();
   if (ssModel.isDiscrete) {
-    return dlsimRaw(ssModel, ssModel.dt, u, t, x0);
+    return delayedDlsim(ssModel, ssModel.dt, u, t, x0);
   }
   if (t === undefined) {
     throw new RangeError('lsim: time vector t is required for continuous-time systems');
   }
-  return lsimContinuousRaw(ssModel, u, t, x0, opts?.interp ?? true);
+  return delayedLsim(ssModel, u, t, x0, opts?.interp ?? true);
 }
 
 /**
@@ -94,7 +102,7 @@ export function dlsim(
     throw new RangeError('dlsim: transfer function must be proper');
   }
   const ssModel = model.toSs();
-  return dlsimRaw(ssModel, ssModel.dt, u, t, x0);
+  return delayedDlsim(ssModel, ssModel.dt, u, t, x0);
 }
 
 /**
@@ -119,6 +127,7 @@ export function step(
   const ssModel = model.toSs();
   const n = opts.n ?? 100;
   const inputIdx = opts.input ?? 0;
+  if (hasDelay(ssModel)) return delayedStep(ssModel, opts.t, n, opts.x0, inputIdx);
   if (ssModel.isDiscrete) {
     return dstepRaw(ssModel, ssModel.dt, opts.t, n, opts.x0, inputIdx);
   }
@@ -143,6 +152,7 @@ export function dstep(
     throw new RangeError('dstep: transfer function must be proper');
   }
   const ssModel = model.toSs();
+  if (hasDelay(ssModel)) return ssModel.step(opts);
   return dstepRaw(ssModel, ssModel.dt, opts.t, opts.n ?? 100, opts.x0, opts.input ?? 0);
 }
 
@@ -168,6 +178,7 @@ export function impulse(
   const ssModel = model.toSs();
   const n = opts.n ?? 100;
   const inputIdx = opts.input ?? 0;
+  if (hasDelay(ssModel)) return delayedImpulse(ssModel, opts.t, n, opts.x0, inputIdx);
   if (ssModel.isDiscrete) {
     return dimpulseRaw(ssModel, ssModel.dt, opts.t, n, opts.x0, inputIdx);
   }
@@ -193,6 +204,7 @@ export function dimpulse(
     throw new RangeError('dimpulse: transfer function must be proper');
   }
   const ssModel = model.toSs();
+  if (hasDelay(ssModel)) return ssModel.impulse(opts);
   return dimpulseRaw(ssModel, ssModel.dt, opts.t, opts.n ?? 100, opts.x0, opts.input ?? 0);
 }
 
@@ -222,13 +234,9 @@ export function initial(
     throw new RangeError('initial: transfer function must be proper');
   }
   const ssModel = model.toSs();
-  if (optsOrT === undefined) {
-    return initialRaw(ssModel, ssModel.dt, x0, undefined, 100);
-  }
-  if (isControlVectorInput(optsOrT)) {
-    return initialRaw(ssModel, ssModel.dt, x0, optsOrT, 100);
-  }
-  return initialRaw(ssModel, ssModel.dt, x0, optsOrT.t, optsOrT.n ?? 100);
+  const opts =
+    optsOrT === undefined ? {} : isControlVectorInput(optsOrT) ? { t: optsOrT } : optsOrT;
+  return ssModel.initial(x0, opts);
 }
 
 /**
@@ -266,7 +274,7 @@ export function stateResponse(
         ? toFiniteVector(t, 'stateResponse')
         : ssModel.isDiscrete
           ? controlLinspace(0, 100 * ssModel.dt, 100, false)
-          : defaultContinuousTimeGrid(ssModel.A, 100);
+          : delayedTimeGrid(ssModel, 100);
     const sampled: number[][] = tVec.map((tk) => {
       const val = u(tk);
       if (typeof val === 'number') {
@@ -396,14 +404,15 @@ export function stepinfo(
     const ssModel = model.toSs();
     let tGrid: number[];
     if (ssModel.isDiscrete) {
-      const base = dstepRaw(ssModel, ssModel.dt, undefined, 500, undefined, 0);
+      const horizon = 500 + Math.ceil(longestDelay(ssModel) / ssModel.dt);
+      const base = ssModel.step({ n: horizon });
       tGrid = base.t;
       y = base.y as number[];
     } else {
       const def = defaultContinuousTimeGrid(ssModel.A, 100);
-      const tEnd = (def[def.length - 1] ?? 7) * 2;
+      const tEnd = (def[def.length - 1] ?? 7) * 2 + longestDelay(ssModel);
       tGrid = controlLinspace(0, tEnd, 2001, true);
-      const sim = stepContinuousRaw(ssModel, tGrid, 2001, undefined, 0);
+      const sim = ssModel.step({ t: tGrid });
       y = sim.y as number[];
     }
     t = tGrid;

@@ -69,11 +69,13 @@ export function normalizePDEVariables(fn: string, vars: PDEVariablesInput): PDEV
   );
 }
 
-function formatVarName(dep: string | string[]): string {
+/** Render the dependent variable(s) in Wolfram notation. */
+export function formatVarName(dep: string | string[]): string {
   return Array.isArray(dep) ? `{${dep.join(', ')}}` : dep;
 }
 
-function formatCoeff(c: unknown): string {
+/** Render a coefficient for a symbolic form. */
+export function formatPDECoeff(c: unknown): string {
   if (typeof c === 'number') return String(c);
   if (typeof c === 'function') return '<fn>';
   return JSON.stringify(c);
@@ -221,7 +223,7 @@ export function Inactive(
           'toString' in a &&
           a.toString !== Object.prototype.toString
             ? String(a)
-            : formatCoeff(a)
+            : formatPDECoeff(a)
         )
         .join(', ');
       return `Inactive[${headName}][${rendered}]`;
@@ -244,7 +246,7 @@ export function DiffusionPDETerm(
     kind: 'DiffusionPDETerm',
     variables: v,
     coefficient: diffusionCoeff,
-    symbolicForm: `Inactive[Div][-${formatCoeff(diffusionCoeff)} * Inactive[Grad][${dep}, ${coords}], ${coords}]`,
+    symbolicForm: `Inactive[Div][-${formatPDECoeff(diffusionCoeff)} * Inactive[Grad][${dep}, ${coords}], ${coords}]`,
   };
 }
 
@@ -266,7 +268,7 @@ export function ConvectionPDETerm(
     kind: 'ConvectionPDETerm',
     variables: v,
     coefficient: velocity,
-    symbolicForm: `${formatCoeff(velocity)} . Inactive[Grad][${dep}, ${coords}]`,
+    symbolicForm: `${formatPDECoeff(velocity)} . Inactive[Grad][${dep}, ${coords}]`,
   };
 }
 
@@ -288,7 +290,7 @@ export function ConservativeConvectionPDETerm(
     kind: 'ConservativeConvectionPDETerm',
     variables: v,
     coefficient: velocity,
-    symbolicForm: `Inactive[Div][${formatCoeff(velocity)} * ${dep}, ${coords}]`,
+    symbolicForm: `Inactive[Div][${formatPDECoeff(velocity)} * ${dep}, ${coords}]`,
   };
 }
 
@@ -324,6 +326,6 @@ export function DerivativePDETerm(
     variables: v,
     coefficient: coeff,
     orders: cleanOrders,
-    symbolicForm: `${formatCoeff(coeff)} * D[${dep}, {${derivSpec}}]`,
+    symbolicForm: `${formatPDECoeff(coeff)} * D[${dep}, {${derivSpec}}]`,
   };
 }

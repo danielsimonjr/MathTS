@@ -935,7 +935,27 @@ export type ResamplePadType =
   | 'minimum'
   | 'edge'
   | 'reflect'
-  | 'symmetric';
+  | 'symmetric'
+  | 'wrap'
+  | 'smooth'
+  | 'antisymmetric'
+  | 'antireflect';
+
+const RESAMPLE_PAD_TYPES: readonly ResamplePadType[] = [
+  'constant',
+  'line',
+  'mean',
+  'median',
+  'maximum',
+  'minimum',
+  'edge',
+  'reflect',
+  'symmetric',
+  'wrap',
+  'smooth',
+  'antisymmetric',
+  'antireflect',
+];
 
 /** Options for {@link resamplePoly}. */
 export interface ResamplePolyOptions {
@@ -991,8 +1011,36 @@ function extendSample(
     case 'minimum':
       return cval;
     case 'edge':
-    case 'line':
       return idx < 0 ? x[0] : x[n - 1];
+    case 'line': {
+      // The line through the first and the last sample goes on beyond both ends.
+      const slope = n === 1 ? 0 : (x[n - 1] - x[0]) / (n - 1);
+      return idx < 0 ? x[0] + idx * slope : x[n - 1] + (idx - n + 1) * slope;
+    }
+    case 'smooth':
+      // The slope of the two samples at each end goes on.
+      if (n === 1) return x[0];
+      return idx < 0
+        ? x[0] + idx * (x[1] - x[0])
+        : x[n - 1] + (idx - n + 1) * (x[n - 1] - x[n - 2]);
+    case 'wrap':
+      return x[((idx % n) + n) % n];
+    case 'antisymmetric': {
+      const block = Math.floor(idx / n);
+      const m = idx - block * n;
+      return block % 2 === 0 ? x[m] : -x[n - 1 - m];
+    }
+    case 'antireflect': {
+      if (n === 1) return x[0];
+      // Each reflection about an end sample is odd, so every second block is the signal again,
+      // moved by twice the difference of the end samples.
+      const block = Math.floor(idx / (n - 1));
+      const m = idx - block * (n - 1);
+      const [first, last] = [x[0], x[n - 1]];
+      return block % 2 === 0
+        ? x[m] + block * (last - first)
+        : (block + 1) * last - (block - 1) * first - x[n - 1 - m];
+    }
     case 'reflect': {
       if (n === 1) return x[0];
       const period = 2 * (n - 1);
@@ -1035,6 +1083,11 @@ export function resamplePoly(
     throw new RangeError(`resamplePoly: down must be a positive integer, got ${String(down)}`);
   }
   const padtype: ResamplePadType = opts?.padtype ?? 'constant';
+  if (!RESAMPLE_PAD_TYPES.includes(padtype)) {
+    throw new RangeError(
+      `resamplePoly: padtype must be one of ${RESAMPLE_PAD_TYPES.join(', ')} (got ${String(padtype)})`
+    );
+  }
   const cval = opts?.cval ?? 0;
   assertFinite('resamplePoly', 'cval', cval);
 

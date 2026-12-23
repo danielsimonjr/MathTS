@@ -361,3 +361,148 @@ export {
 export * from './polyshape/index.js';
 export * from './regions/index.js';
 export { circumcircle } from './polygons-predicates/circumcircle.js';
+
+// Mesh, polygon and region queries, offsets and transforms (#1657)
+export {
+  maxCellMeasure,
+  meshCellCentroid,
+  meshCellCount,
+  meshCellIndex,
+  meshCellMeasure,
+  meshCellQuality,
+  meshCells,
+  meshCoordinates,
+  meshPrimitives,
+  meshRegionQ,
+  nearestMeshCells,
+  type MeshPrimitiveSpec,
+} from './regions/region-queries/mesh-cells.js';
+export {
+  meshCellHighlight,
+  meshCellLabel,
+  meshCellMarker,
+  meshCellShapeFunction,
+  meshCellStyle,
+  type MeshCellContext,
+  type MeshAnnotationRule,
+  type MeshCellAnnotation,
+  type MeshCellStyleSpec,
+  type MeshCellLabelSpec,
+  type MeshCellShape,
+} from './regions/region-queries/mesh-annotations.js';
+export {
+  meshQualityGoal,
+  meshRefinementFunction,
+  refineMesh,
+  type MeshRefinementOptions,
+} from './regions/region-queries/mesh-refinement.js';
+export {
+  reconstructionMesh,
+  remesh,
+  repairMesh,
+  simplifyMesh,
+  type SimplifyMeshOptions,
+  type RepairMeshOptions,
+} from './regions/region-queries/mesh-surgery.js';
+export {
+  midpoint,
+  nearestFunction,
+  negativelyOrientedPoints,
+  perpendicularBisector,
+  positivelyOrientedPoints,
+  type NearestFunctionOptions,
+  type NearestQuery,
+} from './regions/region-queries/point-constructions.js';
+export {
+  outerPolygon,
+  outerPolyhedron,
+  polygonCoordinates,
+  polyhedronCoordinates,
+  polyhedronDecomposition,
+  polyhedronGenus,
+  ripleyRassonRegion,
+  simplePolygonQ,
+  simplePolyhedronQ,
+  type PolygonInput,
+  type PolyhedronInput,
+  type PolyhedronDecompositionOptions,
+} from './regions/region-queries/polygon-polyhedron.js';
+export {
+  randomPolygon,
+  randomPolyhedron,
+  type RandomPolygonOptions,
+  type RandomPolyhedronOptions,
+} from './regions/region-queries/random-shapes.js';
+export {
+  octahedron,
+  parallelepiped,
+  parallelogram,
+  parametricRegion,
+  prism,
+  pyramid,
+  rectangle,
+  regionProduct,
+  type RectangleRegion,
+  type OctahedronOptions,
+  type ParametricRegionObject,
+} from './regions/region-queries/region-constructors.js';
+export {
+  regionConvert,
+  regionResize,
+  regionSymmetricDifference,
+  type ImplicitFormRegion,
+  type ParametricFormRegion,
+} from './regions/region-queries/region-convert.js';
+export {
+  regionGaussianCurvature,
+  regionMaxCurvature,
+  regionMeanCurvature,
+  regionMinCurvature,
+} from './regions/region-queries/region-curvature.js';
+export {
+  regionFit,
+  type RegionFitShape,
+  type RegionFitResult,
+} from './regions/region-queries/region-fit.js';
+export {
+  momentOfInertia,
+  regionBounds,
+  regionDistanceFunction,
+  regionEmbeddingDimension,
+  regionFarthestDistance,
+  regionMemberFunction,
+  regionMoment,
+  regionNearestFunction,
+  regionQ,
+  type PointQuery,
+} from './regions/region-queries/region-measures.js';
+export {
+  regionDisjoint,
+  regionEqual,
+  regionHausdorffDistance,
+  regionWithin,
+} from './regions/region-queries/region-relations.js';
+export { regionCongruent, regionSimilar } from './regions/region-queries/region-similarity.js';
+export {
+  regionBoundary,
+  regionDilation,
+  regionErosion,
+  shellRegion,
+} from './regions/region-offsets/region-offsets.js';
+export { shortestCurveDistance } from './regions/region-offsets/shortest-curve.js';
+export {
+  mengerMesh,
+  peanoCurve,
+  sierpinskiCurve,
+  sierpinskiMesh,
+} from './regions/space-filling.js';
+export { normalizedSquaredEuclideanDistance } from './spatial/normalized-distance.js';
+export {
+  ReflectionTransform,
+  RescalingTransform,
+  ShearingTransform,
+  rollPitchYawAngles,
+} from './transforms/mirror-shear-rescale.js';
+export { RotationSpline } from './transforms/rotation-spline.js';
+export type { MeshCellSelector, MeshInput } from './regions/region-queries/mesh-complex.js';
+export type { RegionInput } from './regions/region-queries/region-model.js';

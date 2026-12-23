@@ -71,7 +71,7 @@ export {
   vertexNormals,
   type FaceMesh,
   type GeneratedGraphOptions,
-  type MeshInput,
+  type GraphMeshInput,
   type NearestNeighborGraphOptions,
   type PointMetric,
   type ShortestPathFunction,

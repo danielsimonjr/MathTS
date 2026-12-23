@@ -448,7 +448,8 @@ export function EllipticTheta(a: number, u: number, q: number): number {
 // Weierstrass Elliptic Function P(z; g2, g3) and InverseWeierstrassP
 // =============================================================================
 
-type CubicRoots =
+/** Roots of the Weierstrass cubic `4 e^3 - g2 e - g3`, by the sign of its discriminant. */
+export type CubicRoots =
   | { kind: 'three-real'; e1: number; e2: number; e3: number }
   | { kind: 'one-real'; e2: number; alpha: number; beta: number }
   | { kind: 'degenerate'; c: number; sign: 0 | 1 | -1 };
@@ -457,7 +458,7 @@ type CubicRoots =
  * Solve the depressed cubic `4 e^3 - g2 e - g3 = 0` (DLMF §23.3).
  * Discriminant `Delta = g2^3 - 27 g3^2`.
  */
-function solveWeierstrassCubic(g2: number, g3: number): CubicRoots {
+export function solveWeierstrassCubic(g2: number, g3: number): CubicRoots {
   const delta = g2 * g2 * g2 - 27 * g3 * g3;
   if (g2 === 0 && g3 === 0) {
     return { kind: 'degenerate', c: 0, sign: 0 };

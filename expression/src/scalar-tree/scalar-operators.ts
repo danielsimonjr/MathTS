@@ -14,124 +14,23 @@
 
 import { DUAL_UNARY_RULES } from '@danielsimonjr/mathts-core';
 import { hasOwnProperty } from '@danielsimonjr/mathts-core/internal';
-
-/** Dimension propagation rule for a unary scalar operator. */
-export type ScalarUnaryDimensionRule =
-  | { readonly kind: 'dimensionless' }
-  | { readonly kind: 'preserve' }
-  | { readonly kind: 'scale'; readonly numerator: bigint; readonly denominator: bigint };
-
-/** Dimension propagation rule for a binary scalar operator. */
-export type ScalarBinaryDimensionRule =
-  | { readonly kind: 'same' }
-  | { readonly kind: 'add' }
-  | { readonly kind: 'subtract' }
-  | { readonly kind: 'power' };
-
-/** Mapping from a scalar operator to its expression AST node representation. */
-export type ScalarBridgeTarget =
-  | { readonly nodeType: 'OperatorNode'; readonly fn: string }
-  | { readonly nodeType: 'FunctionNode'; readonly fn: string };
-
-/** Specification of one unary operator in the scalar operator registry. */
-export interface ScalarUnaryOperatorSpec<Name extends string = string> {
-  /** Lowered canonical name stored on `{ kind: 'call', fn }`. */
-  readonly name: Name;
-  /** Fixed arity (1 for unary calls). */
-  readonly arity: 1;
-  /** Primal evaluation `f(x)`; returns `NaN` or `±Infinity` outside the real domain without throwing. */
-  readonly evaluate: (x: number) => number;
-  /** Exact first derivative `f'(x)` given `x` and `y = evaluate(x)`. */
-  readonly gradient: (x: number, y: number) => number;
-  /** LaTeX formatter taking the rendered argument string. */
-  readonly tex: (argTex: string) => string;
-  /** True when `scalarToTex` supplies a custom handler rather than delegating to `latexFunctions`. */
-  readonly customTex: boolean;
-  /** SI dimension propagation rule. */
-  readonly dimension: ScalarUnaryDimensionRule;
-  /** Expression AST node target for `scalarToNode` / `nodeToScalar`. */
-  readonly bridge: ScalarBridgeTarget;
-  /** Default node complexity weight (1 for all built-in operators). */
-  readonly complexity: number;
-}
-
-/** Specification of one binary (or n-ary fold) operator in the scalar operator registry. */
-export interface ScalarBinaryOperatorSpec<Name extends string = string> {
-  /** Operator name stored on `{ kind: 'op', op }`. */
-  readonly name: Name;
-  /** Arity of the binary kernel (2). */
-  readonly arity: 2;
-  /** True when the operator requires strictly two arguments (`^`, `pow_abs`). */
-  readonly exactArity: boolean;
-  /** Identity returned for an empty n-ary fold (`0` for `+`/`-`, `1` for `*`/`/`). */
-  readonly emptyIdentity?: number;
-  /** Primal binary evaluation `f(left, right)` without throwing. */
-  readonly evaluate: (left: number, right: number) => number;
-  /** Exact partial derivative `∂f/∂left` given `(left, right, value = evaluate(left, right))`. */
-  readonly gradientLeft: (left: number, right: number, value: number) => number;
-  /** Exact partial derivative `∂f/∂right` given `(left, right, value = evaluate(left, right))`. */
-  readonly gradientRight: (left: number, right: number, value: number) => number;
-  /** LaTeX formatter taking the rendered left and right operand strings. */
-  readonly tex: (leftTex: string, rightTex: string) => string;
-  /** True when `scalarToTex` supplies a custom handler rather than delegating to `latexFunctions`. */
-  readonly customTex: boolean;
-  /** SI dimension propagation rule. */
-  readonly dimension: ScalarBinaryDimensionRule;
-  /** Expression AST node target for `scalarToNode` / `nodeToScalar`. */
-  readonly bridge: ScalarBridgeTarget;
-  /** Default node complexity weight (1 for all built-in operators). */
-  readonly complexity: number;
-}
-
-/** Entry in the unified scalar operator registry (unary or binary). */
-export type ScalarOperatorSpec = ScalarUnaryOperatorSpec | ScalarBinaryOperatorSpec;
-
-const DIMENSIONLESS: ScalarUnaryDimensionRule = Object.freeze({ kind: 'dimensionless' });
-const PRESERVE: ScalarUnaryDimensionRule = Object.freeze({ kind: 'preserve' });
-
-function scaleRule(numerator: bigint, denominator: bigint = 1n): ScalarUnaryDimensionRule {
-  return Object.freeze({ kind: 'scale', numerator, denominator });
-}
-
-function defineUnaryOperator<const Name extends string>(
-  spec: Omit<ScalarUnaryOperatorSpec<Name>, 'arity' | 'bridge' | 'complexity'> & {
-    readonly bridge?: ScalarBridgeTarget;
-    readonly complexity?: number;
-  }
-): ScalarUnaryOperatorSpec<Name> {
-  return Object.freeze({
-    name: spec.name,
-    arity: 1 as const,
-    evaluate: spec.evaluate,
-    gradient: spec.gradient,
-    tex: spec.tex,
-    customTex: spec.customTex,
-    dimension: spec.dimension,
-    bridge: spec.bridge ?? Object.freeze({ nodeType: 'FunctionNode' as const, fn: spec.name }),
-    complexity: spec.complexity ?? 1,
-  });
-}
-
-function defineBinaryOperator<const Name extends string>(
-  spec: Omit<ScalarBinaryOperatorSpec<Name>, 'arity' | 'complexity'> & {
-    readonly complexity?: number;
-  }
-): ScalarBinaryOperatorSpec<Name> {
-  return Object.freeze({
-    name: spec.name,
-    arity: 2 as const,
-    exactArity: spec.exactArity,
-    ...(spec.emptyIdentity !== undefined ? { emptyIdentity: spec.emptyIdentity } : {}),
-    evaluate: spec.evaluate,
-    gradientLeft: spec.gradientLeft,
-    gradientRight: spec.gradientRight,
-    tex: spec.tex,
-    customTex: spec.customTex,
-    dimension: spec.dimension,
-    bridge: spec.bridge,
-    complexity: spec.complexity ?? 1,
-  });
-}
+import {
+  DIMENSIONLESS_RULE,
+  PRESERVE,
+  defineBinaryOperator,
+  defineUnaryOperator,
+  scaleRule,
+  type ScalarBinaryOperatorSpec,
+  type ScalarNaryOperatorSpec,
+  type ScalarOperatorSpec,
+  type ScalarUnaryOperatorSpec,
+} from './scalar-operator-spec.js';
+import {
+  NONSMOOTH_BINARY_OPERATORS,
+  NONSMOOTH_NARY_OPERATORS,
+  NONSMOOTH_UNARY_OPERATORS,
+} from './scalar-nonsmooth-operators.js';
+import { tupleOperatorSpec } from './scalar-tuple-operator.js';
 
 /** Built-in binary (and n-ary fold) scalar operators, keyed by `op` name. */
 export const SCALAR_BINARY_OPERATORS = Object.freeze({
@@ -205,6 +104,8 @@ export const SCALAR_BINARY_OPERATORS = Object.freeze({
     dimension: Object.freeze({ kind: 'power' as const }),
     bridge: Object.freeze({ nodeType: 'FunctionNode' as const, fn: 'pow_abs' }),
   }),
+  // --- Extrema, remainder, comparisons, logicals and `cond` (#1646) ---
+  ...NONSMOOTH_BINARY_OPERATORS,
 });
 
 /** Built-in unary scalar operators, keyed by lowered MathTS call name. */
@@ -216,7 +117,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.exp.deriv,
     tex: (a) => `\\exp\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   log: defineUnaryOperator({
     name: 'log',
@@ -224,7 +125,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.log.deriv,
     tex: (a) => `\\ln\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   log2: defineUnaryOperator({
     name: 'log2',
@@ -232,7 +133,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.log2.deriv,
     tex: (a) => `\\log_{2}\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   log10: defineUnaryOperator({
     name: 'log10',
@@ -240,7 +141,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.log10.deriv,
     tex: (a) => `\\log_{10}\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   sin: defineUnaryOperator({
     name: 'sin',
@@ -248,7 +149,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.sin.deriv,
     tex: (a) => `\\sin\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   cos: defineUnaryOperator({
     name: 'cos',
@@ -256,7 +157,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.cos.deriv,
     tex: (a) => `\\cos\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   tan: defineUnaryOperator({
     name: 'tan',
@@ -264,7 +165,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.tan.deriv,
     tex: (a) => `\\tan\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   sinh: defineUnaryOperator({
     name: 'sinh',
@@ -272,7 +173,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.sinh.deriv,
     tex: (a) => `\\sinh\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   cosh: defineUnaryOperator({
     name: 'cosh',
@@ -280,7 +181,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.cosh.deriv,
     tex: (a) => `\\cosh\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   tanh: defineUnaryOperator({
     name: 'tanh',
@@ -288,7 +189,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.tanh.deriv,
     tex: (a) => `\\tanh\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   abs: defineUnaryOperator({
     name: 'abs',
@@ -312,7 +213,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.atan.deriv,
     tex: (a) => `\\tan^{-1}\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   // --- Smooth & algebraic unary operators (#1645) ---
   inv: defineUnaryOperator({
@@ -361,7 +262,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.asin.deriv,
     tex: (a) => `\\sin^{-1}\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   acos: defineUnaryOperator({
     name: 'acos',
@@ -369,7 +270,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.acos.deriv,
     tex: (a) => `\\cos^{-1}\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   asinh: defineUnaryOperator({
     name: 'asinh',
@@ -377,7 +278,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.asinh.deriv,
     tex: (a) => `\\sinh^{-1}\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   acosh: defineUnaryOperator({
     name: 'acosh',
@@ -385,7 +286,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.acosh.deriv,
     tex: (a) => `\\cosh^{-1}\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   atanh: defineUnaryOperator({
     name: 'atanh',
@@ -393,7 +294,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.atanh.deriv,
     tex: (a) => `\\tanh^{-1}\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   erf: defineUnaryOperator({
     name: 'erf',
@@ -401,7 +302,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.erf.deriv,
     tex: (a) => `erf\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   erfc: defineUnaryOperator({
     name: 'erfc',
@@ -409,7 +310,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.erfc.deriv,
     tex: (a) => `\\mathrm{erfc}\\left(${a}\\right)`,
     customTex: true,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   gamma: defineUnaryOperator({
     name: 'gamma',
@@ -417,7 +318,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.gamma.deriv,
     tex: (a) => `\\Gamma\\left(${a}\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   log1p: defineUnaryOperator({
     name: 'log1p',
@@ -425,7 +326,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: DUAL_UNARY_RULES.log1p.deriv,
     tex: (a) => `\\ln\\left(${a}+1\\right)`,
     customTex: false,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   // --- Safe *_abs variants (PySR 2.7.3 / SymbolicRegression.jl) ---
   sqrt_abs: defineUnaryOperator({
@@ -442,7 +343,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: (x) => 1 / x,
     tex: (a) => `\\ln\\left(\\left|${a}\\right|\\right)`,
     customTex: true,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   log2_abs: defineUnaryOperator({
     name: 'log2_abs',
@@ -450,7 +351,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: (x) => 1 / (x * Math.LN2),
     tex: (a) => `\\log_{2}\\left(\\left|${a}\\right|\\right)`,
     customTex: true,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   log10_abs: defineUnaryOperator({
     name: 'log10_abs',
@@ -458,7 +359,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: (x) => 1 / (x * Math.LN10),
     tex: (a) => `\\log_{10}\\left(\\left|${a}\\right|\\right)`,
     customTex: true,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   log1p_abs: defineUnaryOperator({
     name: 'log1p_abs',
@@ -466,7 +367,7 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     gradient: (x) => Math.sign(x) / (Math.abs(x) + 1),
     tex: (a) => `\\ln\\left(\\left|${a}\\right|+1\\right)`,
     customTex: true,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
   acosh_abs: defineUnaryOperator({
     name: 'acosh_abs',
@@ -477,19 +378,37 @@ export const SCALAR_UNARY_OPERATORS = Object.freeze({
     },
     tex: (a) => `\\cosh^{-1}\\left(\\left|${a}\\right|+1\\right)`,
     customTex: true,
-    dimension: DIMENSIONLESS,
+    dimension: DIMENSIONLESS_RULE,
   }),
+  // --- Steps, `relu` and `atanh_clip` (#1646) ---
+  ...NONSMOOTH_UNARY_OPERATORS,
 });
 
-/** All built-in scalar binary operator names (`+ - * / ^ pow_abs`). */
+/** Built-in scalar operators with exactly three arguments, keyed by `op` name. */
+export const SCALAR_NARY_OPERATORS = NONSMOOTH_NARY_OPERATORS;
+
+/** All built-in scalar binary operator names (`+ - * / ^ pow_abs max min mod ...`). */
 export type ScalarBinaryOperatorName = keyof typeof SCALAR_BINARY_OPERATORS;
 
 /** All built-in lowered unary scalar function names. */
 export type ScalarUnaryOperatorName = keyof typeof SCALAR_UNARY_OPERATORS;
 
-/** Combined map of all built-in scalar operators (binary + unary), keyed by canonical name. */
+/** All built-in names of operators with three arguments (`clamp fma muladd`). */
+export type ScalarNaryOperatorName = keyof typeof SCALAR_NARY_OPERATORS;
+
+declare const CUSTOM_OPERATOR_NAME: unique symbol;
+
+/**
+ * Name of an operator registered with `defineScalarOperator`. The brand is a
+ * type only: at run time the name is a plain string. Take it from
+ * `descriptor.name`.
+ */
+export type CustomScalarOperatorName = string & { readonly [CUSTOM_OPERATOR_NAME]: true };
+
+/** Combined map of all built-in scalar operators, keyed by canonical name. */
 export const SCALAR_OPERATORS: Readonly<Record<string, ScalarOperatorSpec>> = Object.freeze({
   ...SCALAR_BINARY_OPERATORS,
+  ...SCALAR_NARY_OPERATORS,
   ...SCALAR_UNARY_OPERATORS,
 });
 
@@ -503,21 +422,85 @@ export const SCALAR_UNARY_OPERATOR_NAMES: readonly ScalarUnaryOperatorName[] = O
   Object.keys(SCALAR_UNARY_OPERATORS) as ScalarUnaryOperatorName[]
 );
 
+/** Ordered list of all built-in names of operators with three arguments. */
+export const SCALAR_NARY_OPERATOR_NAMES: readonly ScalarNaryOperatorName[] = Object.freeze(
+  Object.keys(SCALAR_NARY_OPERATORS) as ScalarNaryOperatorName[]
+);
+
 const BRIDGE_FN_INDEX: ReadonlyMap<string, ScalarOperatorSpec> = (() => {
   const map = new Map<string, ScalarOperatorSpec>();
-  for (const spec of Object.values(SCALAR_BINARY_OPERATORS)) {
-    map.set(spec.bridge.fn, spec);
-  }
-  for (const spec of Object.values(SCALAR_UNARY_OPERATORS)) {
+  for (const spec of Object.values(SCALAR_OPERATORS)) {
     map.set(spec.bridge.fn, spec);
   }
   // Expression `parse('ln(x)')` yields FunctionNode('ln', [x]), which maps to natural `log`.
   map.set('ln', SCALAR_UNARY_OPERATORS.log);
+  // `x > y` in the expression language is the operator node `larger`.
+  map.set('larger', SCALAR_BINARY_OPERATORS.greater);
+  map.set('largerEq', SCALAR_BINARY_OPERATORS.greater_equal);
+  map.set('smaller', SCALAR_BINARY_OPERATORS.less);
+  map.set('smallerEq', SCALAR_BINARY_OPERATORS.less_equal);
   return map;
 })();
 
+/** Operators registered at run time by `defineScalarOperator`, keyed by name. */
+const customOperators = new Map<string, ScalarOperatorSpec>();
+
 /**
- * Type guard checking whether `name` is a registered scalar binary operator.
+ * Adds a run-time entry. The caller (`defineScalarOperator`) has validated it.
+ * @internal
+ */
+export function addCustomOperatorSpec(spec: ScalarOperatorSpec): void {
+  customOperators.set(spec.name, spec);
+}
+
+/**
+ * Removes a run-time entry; `false` when the name is not a custom operator.
+ * @internal
+ */
+export function deleteCustomOperatorSpec(name: string): boolean {
+  return customOperators.delete(name);
+}
+
+/**
+ * The run-time entry called `name`. A built-in is never returned.
+ * @internal
+ */
+export function customOperatorSpec(name: string): ScalarOperatorSpec | undefined {
+  return customOperators.get(name);
+}
+
+/**
+ * Names of the operators registered at run time, in registration order.
+ * @internal
+ */
+export function customOperatorNames(): readonly string[] {
+  return [...customOperators.keys()];
+}
+
+/**
+ * Whether `name` is taken by a built-in, by an expression-AST bridge name of a
+ * built-in (`add`, `ln`), or by a custom operator.
+ * @internal
+ */
+export function scalarOperatorNameTaken(name: string): boolean {
+  return hasOwnProperty(SCALAR_OPERATORS, name) || BRIDGE_FN_INDEX.has(name);
+}
+
+function isBinarySpec(spec: ScalarOperatorSpec): spec is ScalarBinaryOperatorSpec {
+  return spec.arity === 2;
+}
+
+function isUnarySpec(spec: ScalarOperatorSpec): spec is ScalarUnaryOperatorSpec {
+  return spec.arity === 1;
+}
+
+function isNarySpec(spec: ScalarOperatorSpec): spec is ScalarNaryOperatorSpec {
+  return spec.arity >= 3;
+}
+
+/**
+ * Type guard checking whether `name` is a registered scalar binary operator
+ * (built-in, or custom with arity 2).
  *
  * @example
  * ```ts
@@ -526,12 +509,15 @@ const BRIDGE_FN_INDEX: ReadonlyMap<string, ScalarOperatorSpec> = (() => {
  * hasScalarBinaryOperator('unknown'); // false
  * ```
  */
-export function hasScalarBinaryOperator(name: string): name is ScalarBinaryOperatorName {
-  return typeof name === 'string' && hasOwnProperty(SCALAR_BINARY_OPERATORS, name);
+export function hasScalarBinaryOperator(
+  name: string
+): name is ScalarBinaryOperatorName | CustomScalarOperatorName {
+  return getScalarBinaryOperator(name) !== undefined;
 }
 
 /**
- * Type guard checking whether `name` is a registered lowered scalar unary operator.
+ * Type guard checking whether `name` is a registered lowered scalar unary operator
+ * (built-in, or custom with arity 1).
  *
  * @example
  * ```ts
@@ -540,8 +526,27 @@ export function hasScalarBinaryOperator(name: string): name is ScalarBinaryOpera
  * hasScalarUnaryOperator('ln'); // false (lowered name is 'log')
  * ```
  */
-export function hasScalarUnaryOperator(name: string): name is ScalarUnaryOperatorName {
-  return typeof name === 'string' && hasOwnProperty(SCALAR_UNARY_OPERATORS, name);
+export function hasScalarUnaryOperator(
+  name: string
+): name is ScalarUnaryOperatorName | CustomScalarOperatorName {
+  return getScalarUnaryOperator(name) !== undefined;
+}
+
+/**
+ * Type guard checking whether `name` is a registered operator with three or more
+ * arguments (built-in, or custom).
+ *
+ * @example
+ * ```ts
+ * import { hasScalarNaryOperator } from '@danielsimonjr/mathts-expression';
+ * hasScalarNaryOperator('clamp'); // true
+ * hasScalarNaryOperator('max'); // false (binary)
+ * ```
+ */
+export function hasScalarNaryOperator(
+  name: string
+): name is ScalarNaryOperatorName | CustomScalarOperatorName {
+  return getScalarNaryOperator(name) !== undefined;
 }
 
 /**
@@ -554,7 +559,12 @@ export function hasScalarUnaryOperator(name: string): name is ScalarUnaryOperato
  * ```
  */
 export function getScalarBinaryOperator(name: string): ScalarBinaryOperatorSpec | undefined {
-  return hasScalarBinaryOperator(name) ? SCALAR_BINARY_OPERATORS[name] : undefined;
+  if (typeof name !== 'string') return undefined;
+  if (hasOwnProperty(SCALAR_BINARY_OPERATORS, name)) {
+    return SCALAR_BINARY_OPERATORS[name as ScalarBinaryOperatorName];
+  }
+  const custom = customOperators.get(name);
+  return custom !== undefined && isBinarySpec(custom) ? custom : undefined;
 }
 
 /**
@@ -567,23 +577,49 @@ export function getScalarBinaryOperator(name: string): ScalarBinaryOperatorSpec 
  * ```
  */
 export function getScalarUnaryOperator(name: string): ScalarUnaryOperatorSpec | undefined {
-  return hasScalarUnaryOperator(name) ? SCALAR_UNARY_OPERATORS[name] : undefined;
+  if (typeof name !== 'string') return undefined;
+  if (hasOwnProperty(SCALAR_UNARY_OPERATORS, name)) {
+    return SCALAR_UNARY_OPERATORS[name as ScalarUnaryOperatorName];
+  }
+  const custom = customOperators.get(name);
+  return custom !== undefined && isUnarySpec(custom) ? custom : undefined;
 }
 
 /**
- * Look up any registered scalar operator (unary or binary) by canonical name.
+ * Look up a registered operator with three or more arguments by canonical name.
+ *
+ * @example
+ * ```ts
+ * import { getScalarNaryOperator } from '@danielsimonjr/mathts-expression';
+ * getScalarNaryOperator('clamp')?.evaluate(5, 0, 3); // 3
+ * ```
+ */
+export function getScalarNaryOperator(name: string): ScalarNaryOperatorSpec | undefined {
+  if (typeof name !== 'string') return undefined;
+  if (hasOwnProperty(SCALAR_NARY_OPERATORS, name)) {
+    return SCALAR_NARY_OPERATORS[name as ScalarNaryOperatorName];
+  }
+  const custom = customOperators.get(name);
+  if (custom !== undefined) return isNarySpec(custom) ? custom : undefined;
+  return tupleOperatorSpec(name);
+}
+
+/**
+ * Look up any registered scalar operator (built-in or custom) by canonical name.
  *
  * @example
  * ```ts
  * import { getScalarOperator } from '@danielsimonjr/mathts-expression';
  * getScalarOperator('inv')?.arity; // 1
  * getScalarOperator('pow_abs')?.arity; // 2
+ * getScalarOperator('fma')?.arity; // 3
  * ```
  */
 export function getScalarOperator(name: string): ScalarOperatorSpec | undefined {
-  return typeof name === 'string' && hasOwnProperty(SCALAR_OPERATORS, name)
+  if (typeof name !== 'string') return undefined;
+  return hasOwnProperty(SCALAR_OPERATORS, name)
     ? SCALAR_OPERATORS[name]
-    : undefined;
+    : (customOperators.get(name) ?? tupleOperatorSpec(name));
 }
 
 /**
@@ -598,5 +634,7 @@ export function getScalarOperator(name: string): ScalarOperatorSpec | undefined 
  * ```
  */
 export function getScalarOperatorByBridgeFn(fnName: string): ScalarOperatorSpec | undefined {
-  return typeof fnName === 'string' ? BRIDGE_FN_INDEX.get(fnName) : undefined;
+  return typeof fnName === 'string'
+    ? (BRIDGE_FN_INDEX.get(fnName) ?? customOperators.get(fnName))
+    : undefined;
 }

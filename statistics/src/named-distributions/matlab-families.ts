@@ -51,46 +51,54 @@ const NON_NEGATIVE = (v: number): boolean => v >= 0 && v < Infinity;
 export const MATLAB_FAMILIES = {
   bernoulli: {
     name: 'Bernoulli',
-    parameters: [probabilityParameter('p')],
+    parameters: [/* @__PURE__ */ probabilityParameter('p')],
     make: bernoulliDist,
   },
   beta: {
     name: 'Beta',
-    parameters: [above0('a'), above0('b')],
+    parameters: [/* @__PURE__ */ above0('a'), /* @__PURE__ */ above0('b')],
     make: betaDist,
   },
   betaBinomial: {
     name: 'BetaBinomial',
-    parameters: [countParameter('N'), above0('alpha'), above0('beta')],
+    parameters: [
+      /* @__PURE__ */ countParameter('N'),
+      /* @__PURE__ */ above0('alpha'),
+      /* @__PURE__ */ above0('beta'),
+    ],
     make: betaBinomialDist,
   },
   binomial: {
     name: 'Binomial',
     aliases: ['bino', 'binom'],
-    parameters: [countParameter('N'), probabilityParameter('p')],
+    parameters: [/* @__PURE__ */ countParameter('N'), /* @__PURE__ */ probabilityParameter('p')],
     make: binomialDist,
   },
   birnbaumSaunders: {
     name: 'BirnbaumSaunders',
     aliases: ['bisa', 'fatiguelife'],
-    parameters: [above0('beta'), above0('gamma')],
+    parameters: [/* @__PURE__ */ above0('beta'), /* @__PURE__ */ above0('gamma')],
     make: birnbaumSaundersDist,
   },
   burr: {
     name: 'Burr',
     aliases: ['burr12'],
-    parameters: [above0('alpha'), above0('c'), above0('k')],
+    parameters: [
+      /* @__PURE__ */ above0('alpha'),
+      /* @__PURE__ */ above0('c'),
+      /* @__PURE__ */ above0('k'),
+    ],
     make: burrDist,
   },
   cauchy: {
     name: 'Cauchy',
-    parameters: [real('x0', 0), above0('gamma', 1)],
+    parameters: [/* @__PURE__ */ real('x0', 0), /* @__PURE__ */ above0('gamma', 1)],
     make: cauchyDist,
   },
   chiSquare: {
     name: 'Chisquare',
     aliases: ['chi2', 'chisquared'],
-    parameters: [above0('nu')],
+    parameters: [/* @__PURE__ */ above0('nu')],
     make: chiSquaredDist,
   },
   discreteUniform: {
@@ -101,42 +109,53 @@ export const MATLAB_FAMILIES = {
   },
   erlang: {
     name: 'Erlang',
-    parameters: [{ name: 'k', valid: (v) => Number.isInteger(v) && v >= 1 }, above0('rate', 1)],
+    parameters: [
+      { name: 'k', valid: (v) => Number.isInteger(v) && v >= 1 },
+      /* @__PURE__ */ above0('rate', 1),
+    ],
     make: erlangDist,
   },
   exponential: {
     name: 'Exponential',
     aliases: ['exp', 'expon'],
-    parameters: [above0('mu', 1)],
+    parameters: [/* @__PURE__ */ above0('mu', 1)],
     make: (mu) => exponentialDist(1 / mu),
   },
   extremeValue: {
     name: 'ExtremeValue',
     aliases: ['ev', 'gumbel_l'],
-    parameters: [real('mu', 0), above0('sigma', 1)],
+    parameters: [/* @__PURE__ */ real('mu', 0), /* @__PURE__ */ above0('sigma', 1)],
     make: extremeValueDist,
   },
   f: {
     name: 'F',
-    parameters: [above0('nu1'), above0('nu2')],
+    parameters: [/* @__PURE__ */ above0('nu1'), /* @__PURE__ */ above0('nu2')],
     make: fDist,
   },
   gamma: {
     name: 'Gamma',
     aliases: ['gam'],
-    parameters: [above0('a'), above0('b', 1)],
+    parameters: [/* @__PURE__ */ above0('a'), /* @__PURE__ */ above0('b', 1)],
     make: (a, b) => gammaDist(a, { scale: b }),
   },
   generalizedExtremeValue: {
     name: 'GeneralizedExtremeValue',
     aliases: ['gev'],
-    parameters: [real('k', 0), above0('sigma', 1), real('mu', 0)],
+    parameters: [
+      /* @__PURE__ */ real('k', 0),
+      /* @__PURE__ */ above0('sigma', 1),
+      /* @__PURE__ */ real('mu', 0),
+    ],
     make: (k, sigma, mu) => gevDist(k, mu, sigma),
   },
   generalizedPareto: {
     name: 'GeneralizedPareto',
     aliases: ['gp', 'genpareto'],
-    parameters: [real('k', 0), above0('sigma', 1), real('theta', 0)],
+    parameters: [
+      /* @__PURE__ */ real('k', 0),
+      /* @__PURE__ */ above0('sigma', 1),
+      /* @__PURE__ */ real('theta', 0),
+    ],
     make: (k, sigma, theta) => generalizedParetoDist(k, theta, sigma),
   },
   geometric: {
@@ -149,8 +168,8 @@ export const MATLAB_FAMILIES = {
     name: 'GompertzMakeham',
     aliases: ['gompertz'],
     parameters: [
-      above0('lambda'),
-      above0('xi'),
+      /* @__PURE__ */ above0('lambda'),
+      /* @__PURE__ */ above0('xi'),
       { name: 'makeham', default: 0, valid: NON_NEGATIVE },
       { name: 'slope', default: 0, valid: NON_NEGATIVE },
     ],
@@ -159,45 +178,49 @@ export const MATLAB_FAMILIES = {
   gumbel: {
     name: 'Gumbel',
     aliases: ['gumbel_r'],
-    parameters: [real('mu', 0), above0('beta', 1)],
+    parameters: [/* @__PURE__ */ real('mu', 0), /* @__PURE__ */ above0('beta', 1)],
     make: gumbelDist,
   },
   halfNormal: {
     name: 'HalfNormal',
     aliases: ['hn', 'halfnorm'],
-    parameters: [real('mu', 0), above0('sigma', 1)],
+    parameters: [/* @__PURE__ */ real('mu', 0), /* @__PURE__ */ above0('sigma', 1)],
     make: (mu, sigma) => halfNormalDist(sigma, mu),
   },
   hypergeometric: {
     name: 'Hypergeometric',
     aliases: ['hyge', 'hypergeom'],
-    parameters: [countParameter('M'), countParameter('K'), countParameter('N')],
+    parameters: [
+      /* @__PURE__ */ countParameter('M'),
+      /* @__PURE__ */ countParameter('K'),
+      /* @__PURE__ */ countParameter('N'),
+    ],
     jointlyValid: (m, k, n) => m >= 1 && k <= m && n <= m,
     make: hypergeometricDist,
   },
   inverseGamma: {
     name: 'InverseGamma',
     aliases: ['invgamma'],
-    parameters: [above0('alpha'), above0('beta', 1)],
+    parameters: [/* @__PURE__ */ above0('alpha'), /* @__PURE__ */ above0('beta', 1)],
     make: inverseGammaDist,
   },
   inverseGaussian: {
     name: 'InverseGaussian',
     aliases: ['invg'],
-    parameters: [above0('mu', 1), above0('lambda', 1)],
+    parameters: [/* @__PURE__ */ above0('mu', 1), /* @__PURE__ */ above0('lambda', 1)],
     make: invGaussDist,
   },
   lognormal: {
     name: 'Lognormal',
     aliases: ['logn', 'lognorm'],
-    parameters: [real('mu', 0), above0('sigma', 1)],
+    parameters: [/* @__PURE__ */ real('mu', 0), /* @__PURE__ */ above0('sigma', 1)],
     make: logNormalDist,
   },
   negativeBinomial: {
     name: 'NegativeBinomial',
     aliases: ['nbin', 'nbinom'],
     parameters: [
-      { name: 'R', valid: (v) => Number.isInteger(v) && v >= 1 },
+      { name: 'R', valid: (v) => v > 0 && v < Infinity },
       { name: 'p', valid: (v) => v > 0 && v <= 1 },
     ],
     make: negativeBinomialDist,
@@ -205,7 +228,7 @@ export const MATLAB_FAMILIES = {
   normal: {
     name: 'Normal',
     aliases: ['norm', 'gaussian'],
-    parameters: [real('mu', 0), above0('sigma', 1)],
+    parameters: [/* @__PURE__ */ real('mu', 0), /* @__PURE__ */ above0('sigma', 1)],
     make: normalDist,
     draw: (gen, [mu, sigma]) =>
       Number.isFinite(mu) && NON_NEGATIVE(sigma)
@@ -214,38 +237,42 @@ export const MATLAB_FAMILIES = {
   },
   pareto: {
     name: 'Pareto',
-    parameters: [above0('shape'), above0('scale', 1)],
+    parameters: [/* @__PURE__ */ above0('shape'), /* @__PURE__ */ above0('scale', 1)],
     make: paretoDist,
   },
   poisson: {
     name: 'Poisson',
     aliases: ['poiss'],
-    parameters: [above0('lambda', 1)],
+    parameters: [/* @__PURE__ */ above0('lambda', 1)],
     make: poissonDist,
     draw: (gen, [lambda]) => (NON_NEGATIVE(lambda) ? samplePoisson(gen.bitGenerator, lambda) : NaN),
   },
   rayleigh: {
     name: 'Rayleigh',
     aliases: ['rayl'],
-    parameters: [above0('B', 1)],
+    parameters: [/* @__PURE__ */ above0('B', 1)],
     make: rayleighDist,
   },
   studentT: {
     name: 'T',
     aliases: ['studentt'],
-    parameters: [above0('nu')],
+    parameters: [/* @__PURE__ */ above0('nu')],
     make: tDist,
   },
   triangular: {
     name: 'Triangular',
-    parameters: [real('a', 0), real('b', 0.5), real('c', 1)],
+    parameters: [
+      /* @__PURE__ */ real('a', 0),
+      /* @__PURE__ */ real('b', 0.5),
+      /* @__PURE__ */ real('c', 1),
+    ],
     jointlyValid: (a, b, c) => a <= b && b <= c && a < c,
     make: triangularDist,
   },
   uniform: {
     name: 'Uniform',
     aliases: ['unif'],
-    parameters: [real('lower', 0), real('upper', 1)],
+    parameters: [/* @__PURE__ */ real('lower', 0), /* @__PURE__ */ real('upper', 1)],
     jointlyValid: (lower, upper) => lower < upper,
     make: uniformDist,
     draw: (gen, [lower, upper]) =>
@@ -256,7 +283,7 @@ export const MATLAB_FAMILIES = {
   weibull: {
     name: 'Weibull',
     aliases: ['wbl'],
-    parameters: [above0('A', 1), above0('B', 1)],
+    parameters: [/* @__PURE__ */ above0('A', 1), /* @__PURE__ */ above0('B', 1)],
     make: (a, b) => weibullDist(b, a),
   },
 } satisfies Record<string, NamedFamily>;

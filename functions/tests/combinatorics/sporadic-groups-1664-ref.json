@@ -1,0 +1,799 @@
+{
+  "engine": "GAP 4.12.1, PrimGrp 3.4.4, CTblLib 1.3.7",
+  "groups": {
+    "mathieuGroupM11": {
+      "order": "7920",
+      "factorization": [
+        [2, 4],
+        [3, 2],
+        [5, 1],
+        [11, 1]
+      ],
+      "degrees": [
+        [0, 10],
+        [2, 10],
+        [3, 5],
+        [5, 10],
+        [11, 9]
+      ],
+      "degree": 11,
+      "classes": ["2A", "4A", 11],
+      "feasible": true,
+      "generatedOrder": "7920",
+      "bCycles": [
+        [1, 3],
+        [4, 2]
+      ],
+      "a": "DIJEHGK",
+      "words": [
+        { "word": [1, 2], "order": 11, "image0": 4, "image1": 9, "fixed": 0 },
+        { "word": [1, 2, 2], "order": 6, "image0": 5, "image1": 10, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 2], "order": 6, "image0": 6, "image1": 2, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 1, 2, 2], "order": 11, "image0": 9, "image1": 7, "fixed": 0 },
+        { "word": [2, 1, 2, 2, 1, 2, 2, 2, 1], "order": 5, "image0": 10, "image1": 2, "fixed": 1 },
+        {
+          "word": [1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          "order": 8,
+          "image0": 7,
+          "image1": 5,
+          "fixed": 1
+        }
+      ]
+    },
+    "mathieuGroupM12": {
+      "order": "95040",
+      "factorization": [
+        [2, 6],
+        [3, 3],
+        [5, 1],
+        [11, 1]
+      ],
+      "degrees": [
+        [0, 11],
+        [2, 10],
+        [3, 10],
+        [5, 11],
+        [11, 11]
+      ],
+      "degree": 12,
+      "classes": ["2B", "3B", 11],
+      "feasible": true,
+      "generatedOrder": "95040",
+      "bCycles": [[3, 4]],
+      "a": "AFIELHJK",
+      "words": [
+        { "word": [1, 2], "order": 11, "image0": 1, "image1": 3, "fixed": 1 },
+        { "word": [1, 2, 2], "order": 11, "image0": 2, "image1": 4, "fixed": 1 },
+        { "word": [1, 2, 1, 2, 2], "order": 6, "image0": 4, "image1": 3, "fixed": 1 },
+        { "word": [1, 2, 1, 2, 1, 2, 2], "order": 6, "image0": 3, "image1": 0, "fixed": 0 },
+        { "word": [2, 1, 2, 2, 1, 2, 2, 2, 1], "order": 2, "image0": 4, "image1": 7, "fixed": 4 },
+        {
+          "word": [1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          "order": 6,
+          "image0": 7,
+          "image1": 2,
+          "fixed": 1
+        }
+      ]
+    },
+    "mathieuGroupM22": {
+      "order": "443520",
+      "factorization": [
+        [2, 7],
+        [3, 2],
+        [5, 1],
+        [7, 1],
+        [11, 1]
+      ],
+      "degrees": [
+        [0, 21],
+        [2, 10],
+        [3, 21],
+        [5, 21],
+        [7, 21],
+        [11, 20]
+      ],
+      "degree": 22,
+      "classes": ["2A", "4A", 11],
+      "feasible": true,
+      "generatedOrder": "443520",
+      "bCycles": [
+        [1, 2],
+        [2, 2],
+        [4, 4]
+      ],
+      "a": "JSKFOGHLQTPRUV",
+      "words": [
+        { "word": [1, 2], "order": 11, "image0": 6, "image1": 19, "fixed": 0 },
+        { "word": [1, 2, 2], "order": 6, "image0": 7, "image1": 20, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 2], "order": 8, "image0": 8, "image1": 11, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 1, 2, 2], "order": 8, "image0": 9, "image1": 2, "fixed": 0 },
+        { "word": [2, 1, 2, 2, 1, 2, 2, 2, 1], "order": 5, "image0": 6, "image1": 13, "fixed": 2 },
+        {
+          "word": [1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          "order": 11,
+          "image0": 5,
+          "image1": 19,
+          "fixed": 0
+        }
+      ]
+    },
+    "mathieuGroupM23": {
+      "order": "10200960",
+      "factorization": [
+        [2, 7],
+        [3, 2],
+        [5, 1],
+        [7, 1],
+        [11, 1],
+        [23, 1]
+      ],
+      "degrees": [
+        [0, 22],
+        [2, 11],
+        [3, 22],
+        [5, 22],
+        [7, 22],
+        [11, 22],
+        [23, 21]
+      ],
+      "degree": 23,
+      "classes": ["2A", "4A", 23],
+      "feasible": true,
+      "generatedOrder": "10200960",
+      "bCycles": [
+        [1, 3],
+        [2, 2],
+        [4, 4]
+      ],
+      "a": "JRUFESPVOLMNQTW",
+      "words": [
+        { "word": [1, 2], "order": 23, "image0": 10, "image1": 18, "fixed": 0 },
+        { "word": [1, 2, 2], "order": 6, "image0": 7, "image1": 15, "fixed": 1 },
+        { "word": [1, 2, 1, 2, 2], "order": 14, "image0": 12, "image1": 6, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 1, 2, 2], "order": 7, "image0": 13, "image1": 3, "fixed": 2 },
+        { "word": [2, 1, 2, 2, 1, 2, 2, 2, 1], "order": 5, "image0": 6, "image1": 14, "fixed": 3 },
+        {
+          "word": [1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          "order": 14,
+          "image0": 18,
+          "image1": 2,
+          "fixed": 0
+        }
+      ]
+    },
+    "mathieuGroupM24": {
+      "order": "244823040",
+      "factorization": [
+        [2, 10],
+        [3, 3],
+        [5, 1],
+        [7, 1],
+        [11, 1],
+        [23, 1]
+      ],
+      "degrees": [
+        [0, 23],
+        [2, 11],
+        [3, 22],
+        [5, 23],
+        [7, 23],
+        [11, 23],
+        [23, 23]
+      ],
+      "degree": 24,
+      "classes": ["2B", "3A", 23],
+      "feasible": true,
+      "generatedOrder": "244823040",
+      "bCycles": [
+        [1, 6],
+        [3, 6]
+      ],
+      "a": "ILJQXRMUWOTV",
+      "words": [
+        { "word": [1, 2], "order": 23, "image0": 6, "image1": 9, "fixed": 1 },
+        { "word": [1, 2, 2], "order": 23, "image0": 7, "image1": 10, "fixed": 1 },
+        { "word": [1, 2, 1, 2, 2], "order": 12, "image0": 14, "image1": 2, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 1, 2, 2], "order": 12, "image0": 13, "image1": 11, "fixed": 0 },
+        { "word": [2, 1, 2, 2, 1, 2, 2, 2, 1], "order": 2, "image0": 7, "image1": 10, "fixed": 0 },
+        {
+          "word": [1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          "order": 10,
+          "image0": 2,
+          "image1": 11,
+          "fixed": 0
+        }
+      ]
+    },
+    "mcLaughlinGroupMcL": {
+      "order": "898128000",
+      "factorization": [
+        [2, 7],
+        [3, 6],
+        [5, 3],
+        [7, 1],
+        [11, 1]
+      ],
+      "degrees": [
+        [0, 22],
+        [2, 22],
+        [3, 21],
+        [5, 21],
+        [7, 22],
+        [11, 22]
+      ],
+      "degree": 275,
+      "classes": ["2A", "5A", 11],
+      "feasible": true,
+      "generatedOrder": "898128000",
+      "bCycles": [[5, 55]],
+      "a": "DHAtEFAoCtDmEAANAqCSB3ALDNDfD4AQBuB0AbDGDBDEDbDrBIC5CdAdAeBxClBfDTBcBUAlA7D3D8CnCNDPBiESDvBmBoCUDRCyCxA4B2BdBkA9B5BBBDEHB9DnCaBPCqCOBlBMDoBnDFBRCJC6CWDUBgB1D5BaCzBzDeCvD2BqCFC0B8B7CZEQCoB6CsB/CXDLDdCKDVEGDWC8EODlCPCQCREIDDCYDYERCpCfDwDMCiC+CkC2DtCuCwC1C3DsD/C/DAENEJDQDXDODuDZDaDqDjDkEDD1EEDyDzEBD6D7EKECELEMEP",
+      "words": [
+        { "word": [1, 2], "order": 11, "image0": 195, "image1": 46, "fixed": 0 },
+        { "word": [1, 2, 2], "order": 12, "image0": 196, "image1": 47, "fixed": 1 },
+        { "word": [1, 2, 1, 2, 2], "order": 14, "image0": 146, "image1": 209, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 1, 2, 2], "order": 9, "image0": 147, "image1": 203, "fixed": 2 },
+        {
+          "word": [2, 1, 2, 2, 1, 2, 2, 2, 1],
+          "order": 8,
+          "image0": 87,
+          "image1": 231,
+          "fixed": 1
+        },
+        {
+          "word": [1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          "order": 7,
+          "image0": 162,
+          "image1": 50,
+          "fixed": 2
+        }
+      ]
+    },
+    "titsGroupT": {
+      "order": "17971200",
+      "factorization": [
+        [2, 11],
+        [3, 3],
+        [5, 2],
+        [13, 1]
+      ],
+      "degrees": [
+        [0, 26],
+        [2, 26],
+        [3, 26],
+        [5, 26],
+        [13, 26]
+      ],
+      "degree": 1600,
+      "classes": ["2A", "3A", 13],
+      "feasible": true,
+      "generatedOrder": "17971200",
+      "bCycles": [
+        [1, 7],
+        [3, 531]
+      ],
+      "a": "MLJ7QOIoJ8XPLWUqVGQPToDeVBY7ChFuJYBzSuBgRkFBWqVeEyO3DJKrV0GZFyFGJfWOREBYTaCLBQRLOHIxYKIWQgERGrUxYaKELAG7EjOXGbIgU4ORUUTqGnRWJAUmXKSeUuE9TNHbBODINeGaKjTQWcK/WeDZS8EcQSDXVbS+LoWRXUGGVrPpMlR1WWX8VJN/VnEbX2LhMVLySZVcUsStGxWDXkCbV2XxCESWRyCtP0N0OcUiGeH2HOO8GfDCLTNJWFMmKAC6JjIRDaKNPXSlVjO2IHOFPQM6DSLsJ9KgW2G1MhDGICTiLJSBU6HGUyRND3E8WrDyXgVaSUWdEkRIMEXnJgQtKXG3D2XIJOFPYVIORaNxSEKoU9Q1LjRvX0Q7JVNTW4XON8UIKfSkGWS0GRW6YeY2Y9P2L6KSLnIVEEQjWkJSSDK3LULYPnYpRmJhKRMREGElFxUzPUWMFbY1XLIyPZViPJXrN5OMTXN6J0GsG5SxNLNnJZUdMUPeOBLqPaFXRKPGYkFwGHMcFnHtGoUWNGYsKuIjJtYjOCGCRcYMINHXUSMBSTRiWLJ4O0IeWGLtQKWhYCXzWAGuUoF0IIP+OQP6LdV9WtN4OlYTNrYdM4MpT6TcXTX5OOM8WuQTXiO6VRNOKtJTHxSQJeRFSbGPR7IJPVVuXbVWUKSfMeKWNSRAKqL/NBYNYgO4OSTwXyRTK7UrO5SyN9SHU3SGX9X7NINqU5SJIXS5TPQITZKPHIOuXHYiXjYrMQOqQ5MsT1U+YWMJLrY8VkQ/IfQyMYYyNFTUWJH+TxWPUaTLHyX3ImXBHwYRRoTONhWHW7T+UTP9UERQVsJkR5ReSYXQYZJvYvRMSqPPJEY0QvMCXSJNYnP8JFKeI2UPUNYuKkYJNMKJOTL1VCLRL7PfVER+VYQZItQARxRXYOSIUlWgYXS6OIVVTCJ1T2P1OmRPVvK5RrQkThVpMuQBS3OzY3PcLSM7VFMTWNLaQzOgV/VDOwOAPDWzL3M5OeNsPzNVV+QeYAYPMXKvOfK9MDMAWjNRMjWaMZTzRZNjSwP3PyK4MMXsYYOkR9RjY+U/W3YzTjQ9QQVMPuR4LHL5RVMKVIOoP4PST0QqSoXYUBSSQsP7WbU8XJOnQDSzOWODVONmTfXZNlXCMoO+SXXDN1WnQ3SONCNfX4QxU7SdR3TsRHVhMdShONNNPHXdQ2S7WxXvTANuUDVTPRXpSLWSTmRtVUTuQaW+QHUeUwNvWmNcYSV1PmR6YLXuX6WpWKUnUAW8Q4RGYcWwOhXVQpXmO7TrPLPwSRTYOZWVPjQmT9Y5WfVZUcScSFWXU2VHQEUQY/UhQdXfR0UVYETDSgQCRuPFYfRJX/TgVmXcSCXWVyTSQ6SVQlVNQuROR8TETHRwR2SiWEULYtTMVtQhR/T7YhWZS9XtYQRlUtXFVQYwXESnW0XeW5TpTJVKU0RpUCT8VdTVUgWUYGT/TRUHYbWCTeS4UZTBYlUpUfSsVgVoXRVwUvTTWyV5W/TkVlXlXMVSVPXXVAUXXaXAUkX1YmUOVXYUW9V4V3YIYoXoXqWoWvWsWBY4W1YqXhXNXwWlX+YxY6YH",
+      "words": [
+        { "word": [1, 2], "order": 13, "image0": 780, "image1": 636, "fixed": 1 },
+        { "word": [1, 2, 2], "order": 13, "image0": 778, "image1": 634, "fixed": 1 },
+        { "word": [1, 2, 1, 2, 2], "order": 5, "image0": 666, "image1": 4, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 1, 2, 2], "order": 12, "image0": 1518, "image1": 635, "fixed": 1 },
+        {
+          "word": [2, 1, 2, 2, 1, 2, 2, 2, 1],
+          "order": 2,
+          "image0": 778,
+          "image1": 634,
+          "fixed": 0
+        },
+        {
+          "word": [1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          "order": 8,
+          "image0": 6,
+          "image1": 322,
+          "fixed": 2
+        }
+      ]
+    },
+    "suzukiGroupSuz": {
+      "order": "448345497600",
+      "factorization": [
+        [2, 13],
+        [3, 7],
+        [5, 2],
+        [7, 1],
+        [11, 1],
+        [13, 1]
+      ],
+      "degrees": [
+        [0, 143],
+        [2, 110],
+        [3, 64],
+        [5, 143],
+        [7, 143],
+        [11, 143],
+        [13, 143]
+      ],
+      "degree": 1782,
+      "classes": ["2B", "3B", 13],
+      "feasible": true,
+      "generatedOrder": "448345497600",
+      "bCycles": [[3, 594]],
+      "a": "FgYaZQC/N0ZaQzOlX+YgQuJ1EmA0HaNvHGCvNmG+WKWaAWKXG1aeK6KAJMXrDWZsAgMwMdKZEAWzMyRvYLB1UIXcBmREBJGXDvCfXoLnHWNwHjA4ZgSETvX8LrQ7F7VWRLGGDBU7TGVoMOYFJiBzZbPBaFR1F0QiXABtDbDyXKalD3KELpRbatT/IhHICTRxFKKDJUZGJYMtSIL+bOTsN8IfFNWEZCPkJWIYLgazI8R7B8GiB+IVMRUzFGHMN1bPUSXOLsKFHrFjTUaETfFCbJUwEyZVMxNiLIEnLYCaRuGPL2W9Q5SCX/EhGSaxLhKuUgXLJhTaLNH9XtOKK1C7VzWYEiUFYNUqEDZybgRDRRNcFYIiX4L/anKbOramZKPSECWyQ+V6bSGNDUE9MZXCKaJkKOKgHAIxKWJ0Y6JTIsTuOBIlXYMmZ3DqGUGtJnMiGdRgVsD0TXVKPVQqNZSOEPQLUjRhRFYeJ2Kva/ZnYEMLU0EMY3ESTYQbPPXgKNQlbmYbSwa0VHKwHoK9F+bAF4QDJCRVJ6TebEPAPXJGR+ZUMgYubUSNIQIWMuWPLwaOJJFdaoQpKKZXFaH7Z/bIWrUoOtHZK0PpL6XELBZuMWQMP1RrZTI9NVRyV2OTG2NIbbbXaiJ4H+NgP6LUYYYGO2HKUVajWMWhJEQgSVacJeIRURPmYMQdROM2YOX1JbMeKRUdYwV0YsIjaPYDO1WdQQVgMqW5M1PIWGQYZOP+SWPfNLVGM0JRQ2QfN+T8HkVIUpWuQvH6U3aXING8ZIXxNdVTHiOuSRUGKkWpbaNEWVOfV1HVUEUaR4blHbWqW1NrSGMhHhXIPFUAICQxJfJ3XUN3HwYtTZLRInOFOjTIZwONXSIwKTLENKVePRLLSaLFLkOvSDKUaJPTVSTxToJjReLSaYKeJaLzKzQGQnKsN6b1OMSTYQRMU2YWSlQyUPMpVZahI6YSVLNaRqVhUcSAUBZZU6bFJNMcOWZzU1JVQSNSXkWxKnNUboKHLoM/LjK7SYWSSjbWaNPyRzRYPaMvPnSZOnL7OSXWLPZpTAP7Y7O9NAZ7VdWfL5Z6LMTkYUPuabL1OkWkSybeXpTROPK3WwMAYkZhQXMfZebubHVcYHN/P9OzXZNyXiXaR3S/aDSSUYWeS7RwPvXeQwa8PxSxWtNfMBTqVPT4L9MCa+QNX2a1VbWDTdSrZmMNO5MQTMTEMUXRXMPNW4Z9asYcbkOhSnZoNpNeM3YCM+Y4PGUybNS2ZJY9VYVVSQTONWQ9PWPlPsSeTTPUWXQANhbdQCYxOpTKVXZRQ1OEOUTnbVSJTwaBQRYBRaO+W2WOR9aaSqOOR5OZQTaSW0RdOmUWYISpVjX9YobnRnSbT+auT5R0WHZ4VwUXP0YyUOa9V3TgPKVfThQFYiadULQWP2PtXuWLaZVuZFSPUUYAXyV5RoSKWNR8WlQBWjbTaLZfaQaqVvRIWQWBTiUrZtSLbZSUS3bvW/TBS1WsX3RWYmWZV9XVXhUkbsbqXPW7ZMS9UnRSakZYUbZAZrRfYpYKT7aWa3VRVDbcTzTpTLawW6TcVlSXTDY0VAZPbCSvYXTNYjZEUiY2UlUNS4aKbyT6TbUvX0UtUTZHWnaCbpbRX7TlWUV+T9aTU5T1T2YPUCZLbfbMaIXTXDXqZ1XFU/YJVpVmXGaAX5YzZSXHZ8bwW+XvVka6YRXmVUXbbGXzZWZ5biXBXwV4aHa5aRYvWcZjbhWWbKZdZqZcXsZvayYZZ0XNXfbQYhaVXnZxaMY+YVafYrbrYqa7Y8Y/apbtbYbDb0a2bjagaGaUbzavbBbx",
+      "words": [
+        { "word": [1, 2], "order": 13, "image0": 353, "image1": 1560, "fixed": 1 },
+        { "word": [1, 2, 2], "order": 13, "image0": 351, "image1": 1561, "fixed": 1 },
+        { "word": [1, 2, 1, 2, 2], "order": 21, "image0": 1400, "image1": 368, "fixed": 1 },
+        { "word": [1, 2, 1, 2, 1, 2, 2], "order": 18, "image0": 966, "image1": 1544, "fixed": 0 },
+        {
+          "word": [2, 1, 2, 2, 1, 2, 2, 2, 1],
+          "order": 2,
+          "image0": 1561,
+          "image1": 1615,
+          "fixed": 42
+        },
+        {
+          "word": [1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          "order": 12,
+          "image0": 660,
+          "image1": 768,
+          "fixed": 0
+        }
+      ]
+    },
+    "rudvalisGroupRu": {
+      "order": "145926144000",
+      "factorization": [
+        [2, 14],
+        [3, 3],
+        [5, 3],
+        [7, 1],
+        [13, 1],
+        [29, 1]
+      ],
+      "degrees": [
+        [0, 378],
+        [2, 28],
+        [3, 378],
+        [5, 133],
+        [7, 378],
+        [13, 378],
+        [29, 378]
+      ],
+      "degree": 4060,
+      "classes": ["2B", "4A", 13],
+      "feasible": true,
+      "generatedOrder": "145926144000",
+      "bCycles": [
+        [1, 32],
+        [2, 30],
+        [4, 992]
+      ],
+      "a": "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",
+      "words": [
+        { "word": [1, 2], "order": 13, "image0": 2293, "image1": 2515, "fixed": 4 },
+        { "word": [1, 2, 2], "order": 14, "image0": 2294, "image1": 2512, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 2], "order": 29, "image0": 1203, "image1": 375, "fixed": 0 },
+        { "word": [1, 2, 1, 2, 1, 2, 2], "order": 10, "image0": 2122, "image1": 423, "fixed": 2 },
+        {
+          "word": [2, 1, 2, 2, 1, 2, 2, 2, 1],
+          "order": 26,
+          "image0": 3746,
+          "image1": 1076,
+          "fixed": 0
+        },
+        {
+          "word": [1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2],
+          "order": 15,
+          "image0": 2725,
+          "image1": 2049,
+          "fixed": 0
+        }
+      ]
+    },
+    "lyonsGroupLy": {
+      "order": "51765179004000000",
+      "factorization": [
+        [2, 8],
+        [3, 7],
+        [5, 6],
+        [7, 1],
+        [11, 1],
+        [31, 1],
+        [37, 1],
+        [67, 1]
+      ],
+      "degrees": [
+        [0, 2480],
+        [7, 2480],
+        [11, 2480],
+        [31, 2480],
+        [37, 2480],
+        [67, 2480]
+      ],
+      "classes": ["2A", "5A", 14],
+      "feasible": true
+    },
+    "monsterGroupM": {
+      "order": "808017424794512875886459904961710757005754368000000000",
+      "factorization": [
+        [2, 46],
+        [3, 20],
+        [5, 9],
+        [7, 6],
+        [11, 2],
+        [13, 3],
+        [17, 1],
+        [19, 1],
+        [23, 1],
+        [29, 1],
+        [31, 1],
+        [41, 1],
+        [47, 1],
+        [59, 1],
+        [71, 1]
+      ],
+      "degrees": [
+        [0, 196883],
+        [17, 196883],
+        [19, 196883],
+        [23, 196883],
+        [31, 196883]
+      ],
+      "classes": ["2A", "3B", 29],
+      "feasible": true
+    },
+    "oNanGroupON": {
+      "order": "460815505920",
+      "factorization": [
+        [2, 9],
+        [3, 4],
+        [5, 1],
+        [7, 3],
+        [11, 1],
+        [19, 1],
+        [31, 1]
+      ],
+      "degrees": [
+        [0, 10944],
+        [2, 10944],
+        [3, 154],
+        [5, 10943],
+        [7, 406],
+        [11, 10787],
+        [19, 10944],
+        [31, 1869]
+      ],
+      "classes": ["2A", "4A", 11],
+      "feasible": true
+    },
+    "thompsonGroupTh": {
+      "order": "90745943887872000",
+      "factorization": [
+        [2, 15],
+        [3, 10],
+        [5, 3],
+        [7, 2],
+        [13, 1],
+        [19, 1],
+        [31, 1]
+      ],
+      "degrees": [
+        [0, 248],
+        [13, 248],
+        [19, 248],
+        [31, 248]
+      ],
+      "classes": ["2A", "3A", 19],
+      "feasible": true
+    }
+  },
+  "part1": {
+    "babyMonsterGroupB": {
+      "order": "4154781481226426191177580544000000",
+      "factorization": [
+        [2, 41],
+        [3, 13],
+        [5, 6],
+        [7, 2],
+        [11, 1],
+        [13, 1],
+        [17, 1],
+        [19, 1],
+        [23, 1],
+        [31, 1],
+        [47, 1]
+      ],
+      "degrees": [
+        [0, 4371],
+        [11, 4371],
+        [13, 4371],
+        [17, 4371],
+        [23, 4371],
+        [31, 4371]
+      ],
+      "classes": ["2C", "3A", 55],
+      "feasible": true
+    },
+    "conwayGroupCo1": {
+      "order": "4157776806543360000",
+      "factorization": [
+        [2, 21],
+        [3, 9],
+        [5, 4],
+        [7, 2],
+        [11, 1],
+        [13, 1],
+        [23, 1]
+      ],
+      "degrees": [
+        [0, 276],
+        [7, 276],
+        [11, 276],
+        [13, 276],
+        [23, 276]
+      ],
+      "classes": ["2B", "3C", 40],
+      "feasible": true
+    },
+    "conwayGroupCo2": {
+      "order": "42305421312000",
+      "factorization": [
+        [2, 18],
+        [3, 6],
+        [5, 3],
+        [7, 1],
+        [11, 1],
+        [23, 1]
+      ],
+      "degrees": [
+        [0, 23],
+        [2, 22],
+        [3, 23],
+        [5, 23],
+        [7, 23],
+        [11, 23],
+        [23, 23]
+      ],
+      "classes": ["2A", "5A", 28],
+      "feasible": true
+    },
+    "conwayGroupCo3": {
+      "order": "495766656000",
+      "factorization": [
+        [2, 10],
+        [3, 7],
+        [5, 3],
+        [7, 1],
+        [11, 1],
+        [23, 1]
+      ],
+      "degrees": [
+        [0, 23],
+        [2, 22],
+        [3, 22],
+        [5, 23],
+        [7, 23],
+        [11, 23],
+        [23, 23]
+      ],
+      "classes": ["3A", "4A", 14],
+      "feasible": true
+    },
+    "fischerGroupFi22": {
+      "order": "64561751654400",
+      "factorization": [
+        [2, 17],
+        [3, 9],
+        [5, 2],
+        [7, 1],
+        [11, 1],
+        [13, 1]
+      ],
+      "degrees": [
+        [0, 78],
+        [2, 78],
+        [3, 77],
+        [5, 78],
+        [7, 78],
+        [11, 78],
+        [13, 78]
+      ],
+      "classes": ["2A", "13A", 11],
+      "feasible": true
+    },
+    "fischerGroupFi23": {
+      "order": "4089470473293004800",
+      "factorization": [
+        [2, 18],
+        [3, 13],
+        [5, 2],
+        [7, 1],
+        [11, 1],
+        [13, 1],
+        [17, 1],
+        [23, 1]
+      ],
+      "degrees": [
+        [0, 782],
+        [2, 782],
+        [3, 253],
+        [5, 782],
+        [7, 782],
+        [11, 782],
+        [13, 782],
+        [17, 782],
+        [23, 782]
+      ],
+      "classes": ["2B", "3D", 28],
+      "feasible": true
+    },
+    "fischerGroupFi24Prime": {
+      "order": "1255205709190661721292800",
+      "factorization": [
+        [2, 21],
+        [3, 16],
+        [5, 2],
+        [7, 3],
+        [11, 1],
+        [13, 1],
+        [17, 1],
+        [23, 1],
+        [29, 1]
+      ],
+      "degrees": [
+        [0, 8671],
+        [11, 8671],
+        [17, 8671],
+        [23, 8671],
+        [29, 8671]
+      ],
+      "classes": ["2A", "3E", 29],
+      "feasible": true
+    },
+    "haradaNortonGroupHN": {
+      "order": "273030912000000",
+      "factorization": [
+        [2, 14],
+        [3, 6],
+        [5, 6],
+        [7, 1],
+        [11, 1],
+        [19, 1]
+      ],
+      "degrees": [
+        [0, 133],
+        [2, 132],
+        [3, 133],
+        [5, 133],
+        [7, 133],
+        [11, 133],
+        [19, 133]
+      ],
+      "classes": ["2A", "3B", 22],
+      "feasible": true
+    },
+    "heldGroupHe": {
+      "order": "4030387200",
+      "factorization": [
+        [2, 10],
+        [3, 3],
+        [5, 2],
+        [7, 3],
+        [17, 1]
+      ],
+      "degrees": [
+        [0, 51],
+        [2, 51],
+        [3, 51],
+        [5, 51],
+        [7, 50],
+        [17, 51]
+      ],
+      "classes": ["2A", "7C", 17],
+      "feasible": true
+    },
+    "higmanSimsGroupHS": {
+      "order": "44352000",
+      "factorization": [
+        [2, 9],
+        [3, 2],
+        [5, 3],
+        [7, 1],
+        [11, 1]
+      ],
+      "degrees": [
+        [0, 22],
+        [2, 20],
+        [3, 22],
+        [5, 21],
+        [7, 22],
+        [11, 22]
+      ],
+      "classes": ["2A", "5A", 11],
+      "feasible": true
+    },
+    "jankoGroupJ1": {
+      "order": "175560",
+      "factorization": [
+        [2, 3],
+        [3, 1],
+        [5, 1],
+        [7, 1],
+        [11, 1],
+        [19, 1]
+      ],
+      "degrees": [
+        [0, 56],
+        [2, 20],
+        [3, 56],
+        [5, 56],
+        [7, 31],
+        [11, 7],
+        [19, 22]
+      ],
+      "classes": ["2A", "3A", 7],
+      "feasible": true
+    },
+    "jankoGroupJ2": {
+      "order": "604800",
+      "factorization": [
+        [2, 7],
+        [3, 3],
+        [5, 2],
+        [7, 1]
+      ],
+      "degrees": [
+        [0, 14],
+        [2, 6],
+        [3, 13],
+        [5, 14],
+        [7, 14]
+      ],
+      "classes": ["2B", "3B", 7],
+      "feasible": true
+    },
+    "jankoGroupJ3": {
+      "order": "50232960",
+      "factorization": [
+        [2, 7],
+        [3, 5],
+        [5, 1],
+        [17, 1],
+        [19, 1]
+      ],
+      "degrees": [
+        [0, 85],
+        [2, 78],
+        [3, 18],
+        [5, 85],
+        [17, 85],
+        [19, 85]
+      ],
+      "classes": ["2A", "3A", 19],
+      "feasible": true
+    },
+    "jankoGroupJ4": {
+      "order": "86775571046077562880",
+      "factorization": [
+        [2, 21],
+        [3, 3],
+        [5, 1],
+        [7, 1],
+        [11, 3],
+        [23, 1],
+        [29, 1],
+        [31, 1],
+        [37, 1],
+        [43, 1]
+      ],
+      "degrees": [
+        [0, 1333],
+        [5, 1333],
+        [7, 1333],
+        [37, 1333]
+      ],
+      "classes": ["2A", "4A", 37],
+      "feasible": true
+    }
+  }
+}

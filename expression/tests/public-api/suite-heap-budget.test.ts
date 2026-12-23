@@ -25,33 +25,45 @@ import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'node:child_process';
 
 /**
- * Heap growth after bootstrap + 64 parses.
- * Originally (when functions was much smaller): Bun isolate ~63 MiB, Node vitest ~148 MiB,
- * budget 256 MiB (~1.73x). After expanding the parity surface in batch 1 (605 -> 688 typed fns,
- * 3,238 -> 4,777 signatures, 2,229 exports), standalone Node 22 retains 154.0 MiB after GC
- * (vs 119.3 MiB on pre-batch main) and warm Node 24 Vitest measures ~263 MiB without --expose-gc.
- * 384 MiB preserves ~1.46x headroom while keeping the #878 no-WASM-instantiation guard intact.
+ * Retained heap after bootstrap and 64 parses, read in a child process after a forced collection.
+ * With 6,300 exports in the functions package, Node 22 retains 178 MiB and Bun retains 122 MiB.
+ * A reading in the test process itself also counts the module copies of vitest (388 MiB for the
+ * same graph) and the garbage of the loader.
  */
-const BOOTSTRAP_HEAP_BUDGET_BYTES = 384 * 1024 * 1024;
+const BOOTSTRAP_HEAP_BUDGET_MIB = 256;
 
 describe('expression suite heap budget (#878)', () => {
-  it('bootstrap graph stays under the documented heap budget', async () => {
-    const gc = (globalThis as { gc?: () => void }).gc;
-    if (gc) gc();
-    const before = process.memoryUsage().heapUsed;
+  it('bootstrap graph stays under the documented heap budget', () => {
     // Measure the evaluator users import. The source coverage bootstrap
     // also transforms the full TypeScript factory graph inside this test's
     // timeout, even though that compilation is absent from the shipped entry.
-    const { parse, evaluate } = await import('@danielsimonjr/mathts-functions/evaluate');
-    expect(() => evaluate('enableGpu')).toThrow(/Undefined symbol/);
-    expect(() => evaluate('gpuMatmul')).toThrow(/Undefined symbol/);
-    for (let i = 0; i < 64; i++) {
-      evaluate(`${i} + ${i + 1}`);
-      parse(`sin(${i})`);
-    }
-    if (gc) gc();
-    const delta = process.memoryUsage().heapUsed - before;
-    expect(delta).toBeLessThan(BOOTSTRAP_HEAP_BUDGET_BYTES);
+    const script = `
+      const collect = () => (globalThis.Bun ? Bun.gc(true) : gc());
+      collect();
+      const before = process.memoryUsage().heapUsed;
+      import('@danielsimonjr/mathts-functions/evaluate').then(({ parse, evaluate }) => {
+        for (const name of ['enableGpu', 'gpuMatmul']) {
+          let message = '';
+          try { evaluate(name); } catch (error) { message = String(error); }
+          if (!message.includes('Undefined symbol')) throw new Error(name + ' is in the scope');
+        }
+        for (let i = 0; i < 64; i++) {
+          evaluate(i + ' + ' + (i + 1));
+          parse('sin(' + i + ')');
+        }
+        collect();
+        console.log((process.memoryUsage().heapUsed - before) / 2 ** 20);
+      });
+    `;
+    const flags = 'Bun' in globalThis ? [] : ['--expose-gc'];
+    const mebibytes = Number(
+      execFileSync(process.execPath, [...flags, '-e', script], {
+        cwd: import.meta.dirname,
+        encoding: 'utf8',
+      })
+    );
+    expect(mebibytes).toBeGreaterThan(20);
+    expect(mebibytes).toBeLessThan(BOOTSTRAP_HEAP_BUDGET_MIB);
   });
 
   it('importing the functions bundle does not instantiate WASM', () => {

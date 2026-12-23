@@ -36,6 +36,7 @@ import {
   zerosMat,
 } from './linalg-helpers.js';
 import { nativeMatrixRows } from '../matrix-functions/acceleration/native-matrix-rows.js';
+import { cont2discrete } from '../signal/systems/system-response.js';
 
 /** Input accepted by {@link abcdNormalize}: scalar, 1D vector, 2D matrix, MathTS matrix, or null/undefined. */
 export type AbcdMatrixInput = number | ControlVectorInput | ControlMatrixInput | null | undefined;
@@ -502,7 +503,7 @@ export function zpk2ss(
   return tfToSsSisoRaw(num, den);
 }
 
-/** Discretize a continuous state-space realization using `zoh`, `bilinear`, or `euler` (handling `n = 0`). */
+/** Discretize a continuous state-space realization with any {@link DiscretizeMethod} (handling `n = 0`). */
 export function discretizeSsRaw(
   sys: NormalizedStateSpace,
   dt: number,
@@ -546,5 +547,6 @@ export function discretizeSsRaw(
       D: cloneMat(sys.D),
     };
   }
+  if (method === 'foh' || method === 'impulse') return cont2discrete(sys, dt, method);
   throw new RangeError(`toDiscrete: unknown method '${String(method)}'`);
 }

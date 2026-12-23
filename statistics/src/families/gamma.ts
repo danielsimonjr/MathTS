@@ -13,6 +13,7 @@ import { _sampleNDispatch } from './sampling.js';
 import { _noIgnoredOptions, _numberArg } from './arguments.js';
 import { _gammaRandom, _gammaRandomRng } from './random.js';
 import { buildDistribution } from './family-core/distribution-builder.js';
+import { SADDLE_POINT_FROM, logPoissonMass } from './shape-families/saddle-point.js';
 import {
   invertContinuousSf,
   logGammaincScalar,
@@ -132,14 +133,21 @@ export function gammaDist(
   const cdfFn = (x: f64): f64 => {
     if (Number.isNaN(x)) return NaN;
     if (x <= 0) return 0;
+    if (x === Infinity) return 1;
     return gammaincScalar(shape, x * rate);
   };
   const sfFn = (x: f64): f64 => {
     if (Number.isNaN(x)) return NaN;
     if (x <= 0) return 1;
+    if (x === Infinity) return 0;
     return gammaincpScalar(shape, x * rate);
   };
   const tails = { cdf: cdfFn, sf: sfFn };
+  /** Log density at a finite `x > 0`; the saddle-point form does not cancel for a large shape. */
+  const interiorLogPdf = (x: f64): f64 =>
+    shape >= SADDLE_POINT_FROM
+      ? Math.log(shape / x) + logPoissonMass(x * rate, shape)
+      : (shape - 1) * Math.log(x) - x * rate + logNormalizer;
 
   return buildDistribution({
     kind: 'continuous',
@@ -148,34 +156,36 @@ export function gammaDist(
     support: [0, Infinity],
     pdf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
-      if (x < 0) return 0;
+      if (x < 0 || x === Infinity) return 0;
       if (x === 0) {
         if (shape < 1) return Infinity;
         if (shape === 1) return rate;
         return 0;
       }
-      return Math.exp((shape - 1) * Math.log(x) - x * rate + logNormalizer);
+      return Math.exp(interiorLogPdf(x));
     },
     logpdf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
-      if (x < 0) return -Infinity;
+      if (x < 0 || x === Infinity) return -Infinity;
       if (x === 0) {
         if (shape < 1) return Infinity;
         if (shape === 1) return logRate;
         return -Infinity;
       }
-      return (shape - 1) * Math.log(x) - x * rate + logNormalizer;
+      return interiorLogPdf(x);
     },
     cdf: cdfFn,
     logcdf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
       if (x <= 0) return -Infinity;
+      if (x === Infinity) return 0;
       return logGammaincScalar(shape, x * rate);
     },
     sf: sfFn,
     logsf: (x: f64) => {
       if (Number.isNaN(x)) return NaN;
       if (x <= 0) return 0;
+      if (x === Infinity) return -Infinity;
       return logGammaincpScalar(shape, x * rate);
     },
     quantile: (p: f64) => {

@@ -24,13 +24,20 @@ interface PhaseState {
   absorbed: f64;
 }
 
+/** `exp(Q t)` of a chain, row by row with the absorbing state last. */
+interface PhaseTransitions {
+  /** The matrix; its transient block is scaled by `exp(-logScale)`. */
+  matrix: Float64Array;
+  logScale: f64;
+}
+
 /**
  * Build the evaluator of `exp(Q t)` for a phase-type chain. Every product and sum in it has
  * non-negative terms (uniformization, Taylor series, repeated squaring), so each entry keeps its
  * relative accuracy: also the far tails, and also for equal or nearly equal rates, where the
  * partial-fraction formula cancels.
  */
-function phaseStateEvaluator(chain: PhaseTypeChain): (t: f64) => PhaseState {
+function transitionEvaluator(chain: PhaseTypeChain): (t: f64) => PhaseTransitions {
   const n = chain.initial.length;
   const size = n + 1;
   const total = chain.exit.map((e, i) =>
@@ -98,51 +105,81 @@ function phaseStateEvaluator(chain: PhaseTypeChain): (t: f64) => PhaseState {
       }
       step = next;
     }
-    const transient = new Float64Array(n);
-    let absorbed = 0;
-    for (let i = 0; i < n; i++) {
-      const p = chain.initial[i];
-      if (p === 0) continue;
-      for (let j = 0; j < n; j++) transient[j] += p * step[i * size + j];
-      absorbed += p * step[i * size + n];
-    }
-    return { transient, logScale, absorbed };
+    return { matrix: step, logScale };
   };
 }
 
-/** Raw moments 1 to 4 of the absorption time, from `T m_k = -k m_(k-1)` by back substitution. */
-function acyclicMoments(chain: PhaseTypeChain): f64[] {
-  const n = chain.initial.length;
-  let previous: f64[] = new Array<f64>(n).fill(1);
-  const raw: f64[] = [];
-  for (let k = 1; k <= 4; k++) {
-    const m = new Array<f64>(n).fill(0);
-    for (let i = n - 1; i >= 0; i--) {
-      let out = chain.exit[i];
-      let sum = k * previous[i];
-      for (let j = i + 1; j < n; j++) {
-        out += chain.rates[i][j];
-        sum += chain.rates[i][j] * m[j];
-      }
-      m[i] = sum / out;
-    }
-    raw.push(m.reduce((acc, v, i) => acc + v * chain.initial[i], 0));
-    previous = m;
+/** The state probabilities after a row vector of phase probabilities went through `transitions`. */
+function propagate(from: ArrayLike<f64>, { matrix, logScale }: PhaseTransitions): PhaseState {
+  const n = from.length;
+  const transient = new Float64Array(n);
+  let absorbed = 0;
+  for (let i = 0; i < n; i++) {
+    const p = from[i];
+    if (p === 0) continue;
+    for (let j = 0; j < n; j++) transient[j] += p * matrix[i * (n + 1) + j];
+    absorbed += p * matrix[i * (n + 1) + n];
   }
-  return raw;
+  return { transient, logScale, absorbed };
 }
 
 /**
- * Create the distribution of the time to absorption of an acyclic Markov chain (an acyclic
- * phase-type distribution): `rates[i][j]` may be positive only for `j > i`. The Erlang,
- * hypoexponential, hyperexponential and Coxian laws are all of this form.
+ * Solve `(D - R) m = b` for several right-hand sides, where `R` holds the jump rates of a chain, `D`
+ * the total rate out of each phase and `b >= 0`: expected values up to absorption. The elimination
+ * takes each diagonal entry as a sum of rates (Grassmann, Taksar and Heyman), so nothing cancels.
+ */
+export function solveBeforeAbsorption(
+  chain: Pick<PhaseTypeChain, 'rates' | 'exit'>
+): (b: readonly f64[]) => f64[] {
+  const n = chain.exit.length;
+  const r = chain.rates.map((row) => Float64Array.from(row));
+  const exit = Float64Array.from(chain.exit);
+  const out = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    let total = exit[i];
+    for (let j = i + 1; j < n; j++) total += r[i][j];
+    out[i] = total;
+    for (let j = i + 1; j < n; j++) {
+      const factor = r[j][i] / total;
+      if (factor === 0) continue;
+      for (let k = i + 1; k < n; k++) if (k !== j) r[j][k] += factor * r[i][k];
+      exit[j] += factor * exit[i];
+    }
+  }
+  return (b) => {
+    const m = [...b];
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) m[j] += (r[j][i] / out[i]) * m[i];
+    }
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = i + 1; j < n; j++) m[i] += r[i][j] * m[j];
+      m[i] /= out[i];
+    }
+    return m;
+  };
+}
+
+/** Raw moments 1 to 4 of the absorption time, from `-T m_k = k m_(k-1)`. */
+function absorptionMoments(chain: PhaseTypeChain): f64[] {
+  const solve = solveBeforeAbsorption(chain);
+  let previous: f64[] = chain.initial.map(() => 1);
+  return [1, 2, 3, 4].map((k) => {
+    previous = solve(previous.map((v) => k * v));
+    return previous.reduce((acc, v, i) => acc + v * chain.initial[i], 0);
+  });
+}
+
+/**
+ * Create the distribution of the time to absorption of a Markov chain (a phase-type distribution). The
+ * Erlang, hypoexponential and Coxian laws and the first-passage times are all of this form.
+ * Absorption must be certain from every phase.
  *
  * @param fn - Name for the error messages
  * @param chain - Initial probabilities, jump rates and absorption rates
  * @param moments - Closed-form mean, variance, skewness and excess kurtosis, when known
  * @param draw - One draw from a uniform source (default: a walk through the chain)
  */
-export function acyclicPhaseTypeDist(
+export function phaseTypeDist(
   fn: string,
   chain: PhaseTypeChain,
   moments?: { mean: f64; variance: f64; skewness: f64; kurtosis: f64 },
@@ -152,7 +189,8 @@ export function acyclicPhaseTypeDist(
   if (n < 1 || n > MAX_PHASES) {
     throw new RangeError(`${fn}: the number of phases must be from 1 to ${MAX_PHASES}`);
   }
-  const state = phaseStateEvaluator(chain);
+  const transitions = transitionEvaluator(chain);
+  const state = (t: f64): PhaseState => propagate(chain.initial, transitions(t));
   const sum = (v: ArrayLike<f64>, w?: readonly f64[]): f64 => {
     let acc = 0;
     for (let i = 0; i < v.length; i++) acc += w ? v[i] * w[i] : v[i];
@@ -164,7 +202,7 @@ export function acyclicPhaseTypeDist(
   };
   let shape = moments;
   if (!shape) {
-    const [m1, m2, m3, m4] = acyclicMoments(chain);
+    const [m1, m2, m3, m4] = absorptionMoments(chain);
     const variance = m2 - m1 * m1;
     shape = {
       mean: m1,
@@ -185,11 +223,27 @@ export function acyclicPhaseTypeDist(
     return gain - out * e;
   });
   const slope = (t: f64): f64 => sum(state(t).transient, slopes);
+  // Scan the density on a grid, then bisect the slope next to the best node.
+  const end = shape.mean + 3 * Math.sqrt(shape.variance);
+  const cell = end / 512;
+  const oneCell = transitions(cell);
+  let current: PhaseState = {
+    transient: Float64Array.from(chain.initial),
+    logScale: 0,
+    absorbed: 0,
+  };
+  let top = 0;
+  let topValue = sum(chain.initial, chain.exit);
+  for (let i = 1; i <= 512; i++) {
+    const next = propagate(current.transient, oneCell);
+    current = { ...next, logScale: next.logScale + current.logScale };
+    const value = sum(current.transient, chain.exit) * Math.exp(current.logScale);
+    if (value > topValue) [top, topValue] = [i, value];
+  }
   let mode = 0;
-  if (slope(shape.mean * 1e-9) > 0) {
-    let lo = 0;
-    let hi = shape.mean;
-    while (slope(hi) > 0) hi *= 2;
+  if (top > 0 || slope(cell * 1e-6) > 0) {
+    let lo = Math.max(0, top - 1) * cell;
+    let hi = (top + 1) * cell;
     for (let i = 0; i < 100 && hi - lo > 1e-15 * hi; i++) {
       const mid = (lo + hi) / 2;
       if (slope(mid) > 0) lo = mid;
@@ -267,7 +321,7 @@ export function hypoexponentialDist(rates: ArrayLike<number>): Distribution {
   const n = lambda.length;
   const power = (k: number): f64 => lambda.reduce((acc, r) => acc + r ** -k, 0);
   const variance = power(2);
-  return acyclicPhaseTypeDist(
+  return phaseTypeDist(
     fn,
     {
       initial: lambda.map((_, i) => (i === 0 ? 1 : 0)),

@@ -476,8 +476,8 @@ function lerchNearOneCx(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
 }
 
 /**
- * Rotated exponential-sinh contour integral for `Phi(z, s, a)` when `Im(a) != 0`, `|z| > 1.05`,
- * `Re(s) > 0`, `Re(a) > 0`:
+ * Rotated exponential-sinh contour integral for `Phi(z, s, a)` with `|z| > 1.05`, `Re(s) > 0` and
+ * `Re(a) > 0`, when `Im(a) != 0` or `Re(z) < 0`:
  *   `Phi(z, s, a) = (1 / Gamma(s)) * int_0^inf t^(s - 1) * e^(-a*t) / (1 - z*e^(-t)) dt`
  */
 function lerchIntegralComplexA(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
@@ -491,7 +491,8 @@ function lerchIntegralComplexA(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
   for (let k = -140; k <= 140; k++) {
     const y = k * h;
     const arg = 0.5 * Math.PI * Math.sinh(y);
-    if (arg > 60 || arg < -60) continue;
+    // The factor t^s of the lower end still counts at exp(-60) for a small s.
+    if (arg > 60) continue;
     const u = Math.exp(arg);
     const du = u * 0.5 * Math.PI * Math.cosh(y);
     const t = cxScale(rot, u);
@@ -625,6 +626,9 @@ function lerchPhiCx(z: CoreCx, s: CoreCx, a: CoreCx): CoreCx {
   if (az <= 1.05) {
     return lerchLevinCx(z, s, a);
   }
+  // Left of the origin the integrand has no pole near the path and does not cancel. The inversion
+  // formula and its recurrences in `a` lose all digits there for a large |z|.
+  if (z.re < 0 && a.re > 0 && s.re > 0.2) return lerchIntegralComplexA(z, s, a);
   return lerchInversionCx(z, s, a);
 }
 

@@ -6,11 +6,13 @@
 
 import {
   createScalarBuilder,
+  getScalarOperator,
   mapScalar,
   scalarGrammarAccepts,
   type LoweredScalarFn,
   type ScalarGrammar,
   type ScalarNode,
+  type ScalarOperator,
 } from '@danielsimonjr/mathts-expression';
 import type { SeededRng } from '@danielsimonjr/mathts-core';
 import { evaluateScalar } from './scalar-eval.js';
@@ -55,6 +57,30 @@ export interface ScalarMutationContext {
   readonly grammar: ScalarGrammar;
   readonly perturbationFactor: number;
   readonly temperature: number;
+  /** Chance that a changed constant changes sign. Default {@link MUTATE_CONSTANT_NEGATE_PROBABILITY}. */
+  readonly negateProbability?: number;
+  /** The running search. Present when a search calls the mutation. */
+  readonly search?: MutationSearchAccess;
+}
+
+/** What a mutation can read from the running search. */
+export interface MutationSearchAccess {
+  readonly variables: readonly string[];
+  /** Data columns in the order of `variables`. */
+  readonly columns: readonly Float64Array[];
+  readonly observed: Float64Array;
+  readonly parameterNames: readonly string[];
+  /** Parameter values of the parent, in the order of `parameterNames`. */
+  readonly parameters: Float64Array;
+  /** The evolved trees of the island, with the loss of each. */
+  readonly population: readonly { readonly node: ScalarNode; readonly loss: number }[];
+  /** Loss of a tree plus the constant parsimony. */
+  costOf(node: ScalarNode, parameters: Float64Array): number;
+  /** Refits the constants of an evolved tree; `null` when it has none that the search fits. */
+  refit(
+    node: ScalarNode,
+    rng: SeededRng
+  ): { readonly node: ScalarNode; readonly parameters: Float64Array } | null;
 }
 
 /** Defines one scalar mutation that returns a new node, or null when it does not apply. */
@@ -186,11 +212,49 @@ export function mutateConstant(
   let value = target.value;
   const factor = 1 + (2 * rng.next() - 1) * (ctx.perturbationFactor * ctx.temperature);
   value *= factor;
-  if (rng.next() < MUTATE_CONSTANT_NEGATE_PROBABILITY) {
+  if (rng.next() < (ctx.negateProbability ?? MUTATE_CONSTANT_NEGATE_PROBABILITY)) {
     value = -value;
   }
   const next = replaceAt(node, path, builder.number(value));
   return accepts(ctx.grammar, next) ? next : null;
+}
+
+/** Operators of the grammar that build an `op` node: two arguments, then three or more. */
+function multiArgumentOperators(grammar: ScalarGrammar): readonly ScalarOperator[] {
+  return grammar.nary === undefined || grammar.nary.length === 0
+    ? grammar.binary
+    : [...grammar.binary, ...grammar.nary];
+}
+
+function arityOf(op: ScalarOperator): number {
+  return getScalarOperator(op)?.arity ?? 2;
+}
+
+/** The other operators of the grammar with the same number of arguments. */
+function operatorAlternatives(grammar: ScalarGrammar, op: ScalarOperator): ScalarOperator[] {
+  const arity = arityOf(op);
+  return arity === 2
+    ? grammar.binary.filter((other) => other !== op)
+    : (grammar.nary ?? []).filter((other) => other !== op && arityOf(other) === arity);
+}
+
+/** `op` over `subtree` and new leaves; `subtree` goes to a random argument position. */
+function wrapInOperator(
+  op: ScalarOperator,
+  subtree: ScalarNode,
+  grammar: ScalarGrammar,
+  rng: SeededRng
+): ScalarNode {
+  const arity = arityOf(op);
+  if (arity === 2) {
+    const leaf = drawLeaf(grammar, rng);
+    return rng.next() < 0.5 ? builder.op(op, [subtree, leaf]) : builder.op(op, [leaf, subtree]);
+  }
+  const position = rng.nextInt(arity);
+  const args = Array.from({ length: arity }, (_, i) =>
+    i === position ? subtree : drawLeaf(grammar, rng)
+  );
+  return builder.op(op, args);
 }
 
 /** Replace one operator or call name; `null` on failure. */
@@ -201,7 +265,7 @@ export function mutateOperator(
 ): ScalarNode | null {
   const opPaths = collectPaths(
     node,
-    (n) => n.kind === 'op' && ctx.grammar.binary.some((op) => op !== n.op)
+    (n) => n.kind === 'op' && operatorAlternatives(ctx.grammar, n.op).length > 0
   );
   const callPaths = collectPaths(
     node,
@@ -217,7 +281,7 @@ export function mutateOperator(
   const pick = choices[rng.nextInt(choices.length)];
   const current = nodeAt(node, pick.path);
   if (pick.kind === 'op' && current.kind === 'op') {
-    const alts = ctx.grammar.binary.filter((op) => op !== current.op);
+    const alts = operatorAlternatives(ctx.grammar, current.op);
     const op = alts[rng.nextInt(alts.length)];
     const next = replaceAt(node, pick.path, { kind: 'op', op, args: current.args });
     return accepts(ctx.grammar, next) ? next : null;
@@ -261,39 +325,42 @@ export function mutateFeature(
 
 type OpNode = Extract<ScalarNode, { kind: 'op' }>;
 
-function replaceBinaryOp(
+/** Rewrites one operator node with two or more arguments. */
+function replaceMultiArgumentOp(
   node: ScalarNode,
   rng: SeededRng,
   ctx: ScalarMutationContext,
   replacement: (current: OpNode) => ScalarNode
 ): ScalarNode | null {
-  const paths = collectPaths(node, (n) => n.kind === 'op' && n.args.length === 2);
+  const paths = collectPaths(node, (n) => n.kind === 'op' && n.args.length >= 2);
   if (paths.length === 0) {
     return null;
   }
   const path = paths[rng.nextInt(paths.length)];
   const current = nodeAt(node, path);
-  if (current.kind !== 'op' || current.args.length !== 2) {
+  if (current.kind !== 'op' || current.args.length < 2) {
     return null;
   }
   const next = replaceAt(node, path, replacement(current));
   return accepts(ctx.grammar, next) ? next : null;
 }
 
-/** Swap the two operands of one binary operator. */
+/** Swap two operands of one operator (the two operands when it is binary). */
 export function swapOperands(
   node: ScalarNode,
   rng: SeededRng,
   ctx: ScalarMutationContext
 ): ScalarNode | null {
-  return replaceBinaryOp(node, rng, ctx, (c) => ({
-    kind: 'op',
-    op: c.op,
-    args: [c.args[1], c.args[0]],
-  }));
+  return replaceMultiArgumentOp(node, rng, ctx, (c) => {
+    const args = [...c.args];
+    const first = args.length === 2 ? 0 : rng.nextInt(args.length);
+    const second = args.length === 2 ? 1 : (first + 1 + rng.nextInt(args.length - 1)) % args.length;
+    [args[first], args[second]] = [args[second]!, args[first]!];
+    return { kind: 'op', op: c.op, args };
+  });
 }
 
-/** Replace a subtree with a binary op or unary call over it and a new leaf. */
+/** Replace a subtree with an operator over it and new leaves, or with a unary call over it. */
 export function addNode(
   node: ScalarNode,
   rng: SeededRng,
@@ -305,27 +372,25 @@ export function addNode(
   }
   const path = paths[rng.nextInt(paths.length)];
   const subtree = nodeAt(node, path);
-  const useCall =
-    ctx.grammar.unary.length > 0 && (ctx.grammar.binary.length === 0 || rng.next() < 0.5);
+  const operators = multiArgumentOperators(ctx.grammar);
+  const useCall = ctx.grammar.unary.length > 0 && (operators.length === 0 || rng.next() < 0.5);
   let replacement: ScalarNode;
   if (useCall) {
     const fn = ctx.grammar.unary[rng.nextInt(ctx.grammar.unary.length)];
     replacement = callNode(fn, subtree);
   } else {
-    if (ctx.grammar.binary.length === 0) {
+    if (operators.length === 0) {
       return null;
     }
-    const op = ctx.grammar.binary[rng.nextInt(ctx.grammar.binary.length)];
-    const leaf = drawLeaf(ctx.grammar, rng);
-    const leftFirst = rng.next() < 0.5;
-    replacement = leftFirst ? builder.op(op, [subtree, leaf]) : builder.op(op, [leaf, subtree]);
+    const op = operators[rng.nextInt(operators.length)]!;
+    replacement = wrapInOperator(op, subtree, ctx.grammar, rng);
   }
   const next = replaceAt(node, path, replacement);
   return accepts(ctx.grammar, next) ? next : null;
 }
 
 /**
- * Insert a binary operator between a parent (an operator or a call) and one of
+ * Insert an operator between a parent (an operator or a call) and one of
  * its children. A single-node tree has no parent edge and returns `null`.
  */
 export function insertNode(
@@ -333,7 +398,8 @@ export function insertNode(
   rng: SeededRng,
   ctx: ScalarMutationContext
 ): ScalarNode | null {
-  if (ctx.grammar.binary.length === 0) {
+  const operators = multiArgumentOperators(ctx.grammar);
+  if (operators.length === 0) {
     return null;
   }
   const edges: { parentPath: Path; childIndex: number }[] = [];
@@ -347,15 +413,14 @@ export function insertNode(
   const edge = edges[rng.nextInt(edges.length)];
   const childPath = [...edge.parentPath, edge.childIndex];
   const child = nodeAt(node, childPath);
-  const op = ctx.grammar.binary[rng.nextInt(ctx.grammar.binary.length)];
-  const leaf = drawLeaf(ctx.grammar, rng);
-  const inner = rng.next() < 0.5 ? builder.op(op, [child, leaf]) : builder.op(op, [leaf, child]);
+  const op = operators[rng.nextInt(operators.length)]!;
+  const inner = wrapInOperator(op, child, ctx.grammar, rng);
   const next = replaceAt(node, childPath, inner);
   return accepts(ctx.grammar, next) ? next : null;
 }
 
 /**
- * Replace a binary operator with one of its children. A tree that is a single
+ * Replace an operator (two or more arguments) with one of its children. A tree that is a single
  * node has no operator to delete and returns `null`.
  */
 export function deleteNode(
@@ -363,7 +428,7 @@ export function deleteNode(
   rng: SeededRng,
   ctx: ScalarMutationContext
 ): ScalarNode | null {
-  return replaceBinaryOp(node, rng, ctx, (c) => c.args[rng.nextInt(2)]);
+  return replaceMultiArgumentOp(node, rng, ctx, (c) => c.args[rng.nextInt(c.args.length)]!);
 }
 
 function rotateAt(opNode: ScalarNode, side: 0 | 1): ScalarNode | null {
@@ -417,23 +482,32 @@ export function rotateTree(
 }
 
 function growRandomTree(grammar: ScalarGrammar, rng: SeededRng, maxSize: number): ScalarNode {
+  const operators = multiArgumentOperators(grammar);
   function grow(remaining: number): ScalarNode {
     if (remaining <= 1) {
       return drawLeaf(grammar, rng);
     }
     const canUnary = grammar.unary.length > 0 && remaining >= 2;
-    const canBinary = grammar.binary.length > 0 && remaining >= 3;
-    if (!canUnary && !canBinary) {
+    // An operator with k arguments needs at least k + 1 nodes.
+    const fitting = operators.filter((op) => remaining > arityOf(op));
+    const canOperator = fitting.length > 0;
+    if (!canUnary && !canOperator) {
       return drawLeaf(grammar, rng);
     }
-    if (canUnary && (!canBinary || rng.next() < 0.35)) {
+    if (canUnary && (!canOperator || rng.next() < 0.35)) {
       const fn = grammar.unary[rng.nextInt(grammar.unary.length)];
       return callNode(fn, grow(remaining - 1));
     }
-    const op = grammar.binary[rng.nextInt(grammar.binary.length)];
-    const leftSize = 1 + rng.nextInt(remaining - 2);
-    const rightSize = remaining - 1 - leftSize;
-    return builder.op(op, [grow(leftSize), grow(rightSize)]);
+    const op = fitting[rng.nextInt(fitting.length)]!;
+    const args: ScalarNode[] = [];
+    let left = remaining - 1;
+    for (let others = arityOf(op) - 1; others > 0; others--) {
+      const size = 1 + rng.nextInt(left - others);
+      args.push(grow(size));
+      left -= size;
+    }
+    args.push(grow(left));
+    return builder.op(op, args);
   }
   const target = 1 + rng.nextInt(maxSize);
   let tree = grow(target);
@@ -567,7 +641,8 @@ function totalMutationWeight(weights: Readonly<Record<MutationWeightKey, number>
   return sum;
 }
 
-const OPERATOR_BY_KEY: Record<MutationWeightKey, ScalarMutationOperator> = {
+/** The built-in mutation operators in draw order. */
+export const MUTATION_OPERATORS: Readonly<Record<MutationWeightKey, ScalarMutationOperator>> = {
   rotateTree,
   addNode,
   deleteNode,
@@ -588,6 +663,6 @@ export function weightedMutation(
   totalMutationWeight(weights);
   return (node, rng, ctx) => {
     const key = drawMutationOperator(rng, weights);
-    return OPERATOR_BY_KEY[key](node, rng, ctx);
+    return MUTATION_OPERATORS[key](node, rng, ctx);
   };
 }
