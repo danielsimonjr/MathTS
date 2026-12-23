@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The site deploy waits up to 20 minutes (was 5) for npm to serve a newly published version.
+
+### Changed
+
+- **compareNatural tokenizer performance:** long strings now tokenize in linear time, and natural-sort order is unchanged.
+
 ### Added
 
 - **Conventions of the reference systems (#1712):** `atan2xy(x, y)` (Mathcad order), `gammaincc`, `factorInteger`, `DivisorSigma(k, n)`, `dhypergeom`, `phypergeom`, `qhypergeom` and `rhypergeom`; the option `normalized` of `sinc`; the types 1 to 9 as `method` of `quantile`, `prctile`, `Quartiles` and `InterquartileRange`; the options `unbiased` and `parameterization` of `fitDistribution`. The defaults do not change.

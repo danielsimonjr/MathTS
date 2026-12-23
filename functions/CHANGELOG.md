@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-functions
 
+## 0.92.1
+
+### Patch Changes
+
+- 26457a2: Improve compareNatural tokenizer performance on long inputs.
+
 ## 0.92.0
 
 ### Minor Changes
