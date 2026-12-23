@@ -272,6 +272,29 @@ export function normalizeAssumptionTarget(target: string): string {
 export const assumptions: Map<string, Set<string>> = new Map();
 
 /**
+ * `target in Domain` / `target ∈ Domain`. The keyword needs whitespace on both sides,
+ * and the domain is an identifier at the end of the text.
+ */
+function splitMembership(text: string): { target: string; domain: string } | null {
+  const n = text.length;
+  let end = n;
+  while (end > 0 && /[A-Za-z0-9_]/.test(text[end - 1]!)) end--;
+  if (end === n || !/[A-Za-z_]/.test(text[end]!)) return null;
+  const domain = text.slice(end);
+  let i = end;
+  while (i > 0 && /\s/.test(text[i - 1]!)) i--;
+  if (i === end) return null;
+  const keyword =
+    text[i - 1] === '∈' ? '∈' : text.slice(Math.max(0, i - 2), i) === 'in' ? 'in' : '';
+  if (keyword === '') return null;
+  i -= keyword.length;
+  const beforeKeyword = i;
+  while (i > 0 && /\s/.test(text[i - 1]!)) i--;
+  if (i === beforeKeyword || i === 0) return null;
+  return { target: text.slice(0, i), domain };
+}
+
+/**
  * Parse a single relational or membership assumption string into `(target, property)` pairs.
  *
  * Supports: `'x > 0'`, `'x >= 0'`, `'x < 0'`, `'x <= 0'`, `'x != 0'`,
@@ -293,9 +316,11 @@ export function parseAssumptionStatement(statement: string): Array<[string, stri
   }
 
   // `target in Domain` or `target ∈ Domain`
-  const inMatch = /^(.+?)\s+(?:in|∈)\s+([A-Za-z_]\w*)$/.exec(trimmed);
+  const inMatch = splitMembership(trimmed);
   if (inMatch) {
-    return [[normalizeAssumptionTarget(inMatch[1]), normalizeAssumptionProperty(inMatch[2])]];
+    return [
+      [normalizeAssumptionTarget(inMatch.target), normalizeAssumptionProperty(inMatch.domain)],
+    ];
   }
 
   // Relational form: `target > 0`, `0 < target`, etc.

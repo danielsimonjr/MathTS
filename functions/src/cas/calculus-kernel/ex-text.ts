@@ -65,14 +65,64 @@ const FUNCTION_ALIASES: Record<string, string> = {
 
 /** Rewrite `y''(x)` and `y''` as `diff(y(x), x, 2)`; `variable` names the argument of a bare `y'`. */
 export function primesToDiff(text: string, variable?: string): string {
-  return text.replace(
-    /([A-Za-z_]\w*)\s*('+)(?:\s*\(\s*([A-Za-z_]\w*)\s*\))?/g,
-    (whole: string, name: string, primes: string, arg: string | undefined) => {
-      const v = arg ?? variable;
-      if (v === undefined) return whole;
-      return `diff(${name}(${v}), ${v}, ${primes.length})`;
+  let out = '';
+  let i = 0;
+  while (i < text.length) {
+    const c = text.charCodeAt(i);
+    const identStart = (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95;
+    if (!identStart) {
+      out += text[i];
+      i++;
+      continue;
     }
-  );
+    let j = i + 1;
+    while (j < text.length) {
+      const d = text.charCodeAt(j);
+      if ((d >= 65 && d <= 90) || (d >= 97 && d <= 122) || (d >= 48 && d <= 57) || d === 95) j++;
+      else break;
+    }
+    let k = j;
+    while (k < text.length && /\s/.test(text[k]!)) k++;
+    const primeStart = k;
+    while (k < text.length && text[k] === "'") k++;
+    if (k === primeStart) {
+      out += text.slice(i, j);
+      i = j;
+      continue;
+    }
+    const name = text.slice(i, j);
+    const primes = k - primeStart;
+    let arg: string | undefined;
+    let end = k;
+    let p = k;
+    while (p < text.length && /\s/.test(text[p]!)) p++;
+    if (text[p] === '(') {
+      let q = p + 1;
+      while (q < text.length && /\s/.test(text[q]!)) q++;
+      const argStart = q;
+      const ac = text.charCodeAt(q);
+      if ((ac >= 65 && ac <= 90) || (ac >= 97 && ac <= 122) || ac === 95) {
+        q++;
+        while (q < text.length) {
+          const d = text.charCodeAt(q);
+          if ((d >= 65 && d <= 90) || (d >= 97 && d <= 122) || (d >= 48 && d <= 57) || d === 95)
+            q++;
+          else break;
+        }
+        let r = q;
+        while (r < text.length && /\s/.test(text[r]!)) r++;
+        if (text[r] === ')') {
+          arg = text.slice(argStart, q);
+          end = r + 1;
+        }
+      }
+    }
+    const v = arg ?? variable;
+    const whole = text.slice(i, end);
+    out += v === undefined ? whole : `diff(${name}(${v}), ${v}, ${primes})`;
+    i = end;
+  }
+  return out;
 }
 
 /** Read `input` (text, number, `SymExpr`, ...) as a kernel expression. */

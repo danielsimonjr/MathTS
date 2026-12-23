@@ -1,3 +1,21 @@
+/** Split on `+`, dropping the whitespace that touches each plus. */
+function splitOnPlus(text: string): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] !== '+') continue;
+    let left = i;
+    while (left > start && /\s/.test(text[left - 1]!)) left--;
+    let right = i + 1;
+    while (right < text.length && /\s/.test(text[right]!)) right++;
+    parts.push(text.slice(start, left));
+    start = right;
+    i = right - 1;
+  }
+  parts.push(text.slice(start));
+  return parts;
+}
+
 /**
  * Symbolic derivative of a sum of additive terms (split on `' + '`).
  *
@@ -16,7 +34,7 @@
  * @returns Derivative string with terms joined by `' + '`
  */
 export function derivativeOfAdditiveTerms(expr: string, variable: string): string {
-  const terms = expr.split(/\s*\+\s*/);
+  const terms = splitOnPlus(expr);
   const derivedTerms: string[] = [];
 
   for (const term of terms) {
