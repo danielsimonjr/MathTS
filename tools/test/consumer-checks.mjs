@@ -10,7 +10,7 @@
  * repository dependencies.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { builtinModules } from 'node:module';
 import { join } from 'node:path';
 import { staticImports } from './dist-node-imports.mjs';
@@ -38,7 +38,9 @@ export function isBuiltin(specifier) {
  */
 export function loadProblems(consumer, specifiers, policy) {
   const specs = specifiers.filter((s) => !(s in policy.workerScripts));
+  const outFile = join(consumer, '.load-problems.json');
   const script = [
+    'import { writeFileSync } from "node:fs";',
     'import { createRequire } from "node:module";',
     'const require = createRequire(process.cwd() + "/x.cjs");',
     'const out = [];',
@@ -48,15 +50,20 @@ export function loadProblems(consumer, specifiers, policy) {
     '    catch (e) { out.push([s, mode, e.code ?? "ERROR", String(e.message).split("\\n")[0].slice(0, 160)]); }',
     '  }',
     '}',
-    'console.log(JSON.stringify(out));',
+    'writeFileSync(process.argv[2], JSON.stringify(out));',
     'process.exit(0);',
   ].join('\n');
-  const stdout = execFileSync(
-    process.execPath,
-    ['--input-type=module', '-e', script, JSON.stringify(specs)],
-    { cwd: consumer, encoding: 'utf8' }
-  );
-  const rows = JSON.parse(stdout.trim().split(/\r?\n/).pop());
+  let rows;
+  try {
+    execFileSync(
+      process.execPath,
+      ['--input-type=module', '-e', script, JSON.stringify(specs), outFile],
+      { cwd: consumer, stdio: 'inherit' }
+    );
+    rows = JSON.parse(readFileSync(outFile, 'utf8'));
+  } finally {
+    rmSync(outFile, { force: true });
+  }
   const problems = [];
   for (const [spec, mode, code, message] of rows) {
     if (mode === 'require' && spec in policy.requireExempt) {
