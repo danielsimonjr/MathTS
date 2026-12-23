@@ -316,7 +316,13 @@ function formatCoeffDigits(c: f64): string {
   // Show up to 10 significant digits. Only the mantissa loses its trailing zeros: the exponent
   // of `1.605904384e-10` ends in 0 too, and `e-1` is a different number.
   const [mantissa, exponent] = c.toPrecision(10).split('e');
-  const digits = mantissa.includes('.') ? mantissa.replace(/\.?0+$/, '') : mantissa;
+  let digits = mantissa;
+  if (mantissa.includes('.')) {
+    let end = mantissa.length;
+    while (end > 0 && mantissa.charCodeAt(end - 1) === 48) end--;
+    if (end > 0 && mantissa.charCodeAt(end - 1) === 46) end--;
+    digits = end === mantissa.length ? mantissa : mantissa.slice(0, end);
+  }
   return exponent === undefined ? digits : `${digits}e${exponent}`;
 }
 

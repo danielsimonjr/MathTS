@@ -192,7 +192,38 @@ function subtractFrom(whole: number, f: Fraction): Fraction {
 }
 
 /** The tokens of an exact constant text: numbers, `pi`, `sqrt`, `+ - * / ^` and brackets. */
-const EXACT_TEXT_TOKENS = /^(?:\d+(?:\.\d+)?|pi|sqrt|[()+\-*/^])+$/;
+function isExactTextTokens(text: string): boolean {
+  if (text.length === 0) return false;
+  let i = 0;
+  while (i < text.length) {
+    const c = text.charCodeAt(i);
+    if (c >= 48 && c <= 57) {
+      i++;
+      while (i < text.length && text.charCodeAt(i) >= 48 && text.charCodeAt(i) <= 57) i++;
+      if (text.charCodeAt(i) === 46) {
+        i++;
+        const frac = i;
+        while (i < text.length && text.charCodeAt(i) >= 48 && text.charCodeAt(i) <= 57) i++;
+        if (i === frac) return false;
+      }
+      continue;
+    }
+    if (text.startsWith('sqrt', i)) {
+      i += 4;
+      continue;
+    }
+    if (text.startsWith('pi', i)) {
+      i += 2;
+      continue;
+    }
+    if (c === 40 || c === 41 || c === 43 || c === 45 || c === 42 || c === 47 || c === 94) {
+      i++;
+      continue;
+    }
+    return false;
+  }
+  return true;
+}
 
 /** True when `text` contains one of `operators` outside brackets, apart from a leading sign. */
 function hasTopLevelOperator(text: string, operators: string): boolean {
@@ -263,7 +294,7 @@ function numbersAreShort(text: string): boolean {
 /** The exact text of the constant subtree `node` of the value `value`, or null. */
 function constantText(node: AstNode, value: number): string | null {
   const raw = node.toString().replace(/\s+/g, '');
-  if (!EXACT_TEXT_TOKENS.test(raw) || !numbersAreShort(raw)) return null;
+  if (!isExactTextTokens(raw) || !numbersAreShort(raw)) return null;
   const text = spaceSums(stripOuterBrackets(raw));
   return readsAs(text, value) ? text : null;
 }
