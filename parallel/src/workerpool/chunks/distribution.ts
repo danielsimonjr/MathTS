@@ -19,6 +19,9 @@ function _workerNormalRandom(rng: () => number): number {
  * Marsaglia & Tsang gamma variate using a provided PRNG.
  */
 function _workerGammaRandom(alpha: number, rng: () => number): number {
+  if (!Number.isFinite(alpha) || alpha <= 0) {
+    throw new RangeError(`gamma shape must be a positive finite number (got ${alpha})`);
+  }
   if (alpha < 1) {
     return _workerGammaRandom(alpha + 1, rng) * Math.pow(rng(), 1 / alpha);
   }
@@ -61,6 +64,9 @@ export function sampleChunk(
   seed: number,
   count: number
 ): ArrayBuffer | TransferDescriptor<ArrayBuffer> {
+  if (!Number.isInteger(count) || count < 0) {
+    throw new RangeError(`sampleChunk: count must be a non-negative integer (got ${count})`);
+  }
   const rng = _workerMulberry32(seed);
   const out = new Float64Array(count);
 

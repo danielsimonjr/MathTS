@@ -18,6 +18,14 @@ export function assertMatmulBuffers(
   bLength: number,
   bCols: number
 ): void {
+  if (!Number.isInteger(aRows) || aRows < 0 || !Number.isInteger(aCols) || aCols < 0) {
+    throw new RangeError(
+      `matmul: dimensions must be non-negative integers (got ${aRows}x${aCols})`
+    );
+  }
+  if (!Number.isInteger(bCols) || bCols < 0) {
+    throw new RangeError(`matmul: bCols must be a non-negative integer (got ${bCols})`);
+  }
   if (aLength !== aRows * aCols) {
     throw new Error(`matmul: a has ${aLength} elements, expected ${aRows}x${aCols}`);
   }

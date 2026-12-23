@@ -22,6 +22,7 @@ import { toArrayData, toFloat64Data, toInt32Data } from './data-guards.js';
 import { chunkPairTyped, chunkTyped } from './numeric-kernels/chunk-typed.js';
 import { fftFrameInPlace } from './numeric-kernels/fft-core.js';
 import { assertMatmulBuffers, matmulSequential } from './numeric-kernels/matmul-sequential.js';
+import { assertIntegerInRange, assertSameLength } from '../validate.js';
 import { applyUnary, UNARY_KERNELS, type UnaryFn } from './numeric-kernels/unary-kernels.js';
 import {
   _workerPairwiseSum,
@@ -571,6 +572,9 @@ export class MathWorkerPool {
 
   constructor(config: Partial<WorkerPoolConfig> = {}) {
     this.config = { ...DEFAULT_WORKER_CONFIG, ...config };
+    assertIntegerInRange('MathWorkerPool', 'maxWorkers', this.config.maxWorkers, 1);
+    assertIntegerInRange('MathWorkerPool', 'minWorkers', this.config.minWorkers, 0);
+    assertIntegerInRange('MathWorkerPool', 'chunkSize', this.config.chunkSize, 1);
   }
 
   /**
@@ -685,6 +689,9 @@ export class MathWorkerPool {
    */
   updateConfig(config: Partial<WorkerPoolConfig>): void {
     this.config = { ...this.config, ...config };
+    assertIntegerInRange('MathWorkerPool', 'maxWorkers', this.config.maxWorkers, 1);
+    assertIntegerInRange('MathWorkerPool', 'minWorkers', this.config.minWorkers, 0);
+    assertIntegerInRange('MathWorkerPool', 'chunkSize', this.config.chunkSize, 1);
   }
 
   /**
@@ -839,6 +846,9 @@ export class MathWorkerPool {
    * Execute a method in the worker pool
    */
   async exec<T>(method: string, params: unknown[], options?: TaskOptions): Promise<T> {
+    if (method === 'run' || method === 'methods') {
+      throw new Error(`Unknown method "${method}"`);
+    }
     return this._timedExec<T>(
       method,
       params,
@@ -1301,6 +1311,9 @@ export class MathWorkerPool {
   ): Promise<ParallelResult<Float64Array>> {
     a = toFloat64Data('matmul', a);
     b = toFloat64Data('matmul', b);
+    assertIntegerInRange('matmul', 'aRows', aRows, 0);
+    assertIntegerInRange('matmul', 'aCols', aCols, 0);
+    assertIntegerInRange('matmul', 'bCols', bCols, 0);
     assertMatmulBuffers(a.length, aRows, aCols, b.length, bCols);
     const resultSize = aRows * bCols;
     const start = performance.now();
@@ -1370,6 +1383,8 @@ export class MathWorkerPool {
     options?: TaskOptions
   ): Promise<ParallelResult<Float64Array>> {
     data = toFloat64Data('transpose', data);
+    assertIntegerInRange('transpose', 'rows', rows, 0);
+    assertIntegerInRange('transpose', 'cols', cols, 0);
     if (data.length !== rows * cols) {
       throw new Error(`transpose: data length ${data.length} !== rows*cols (${rows * cols})`);
     }
@@ -1813,6 +1828,11 @@ export class MathWorkerPool {
   ): Promise<ParallelResult<{ real: Float64Array; imag: Float64Array }>> {
     real = toFloat64Data('fftBatch', real);
     imag = toFloat64Data('fftBatch', imag);
+    assertIntegerInRange('fftBatch', 'frameCount', frameCount, 0);
+    assertIntegerInRange('fftBatch', 'frameLength', frameLength, 1);
+    if ((frameLength & (frameLength - 1)) !== 0) {
+      throw new RangeError(`fftBatch: frameLength must be a power of two (got ${frameLength})`);
+    }
     const start = performance.now();
     const total = frameCount * frameLength;
 
@@ -1901,6 +1921,11 @@ export class MathWorkerPool {
     options?: TaskOptions
   ): Promise<ParallelResult<Float64Array>> {
     points = toFloat64Data('distanceMatrix', points);
+    assertIntegerInRange('distanceMatrix', 'n', n, 0);
+    assertIntegerInRange('distanceMatrix', 'dim', dim, 0);
+    if (points.length !== n * dim) {
+      throw new Error(`distanceMatrix: points length ${points.length} !== n*dim (${n * dim})`);
+    }
     const start = performance.now();
     const resultSize = n * n;
 
@@ -2007,6 +2032,7 @@ export class MathWorkerPool {
   ): Promise<ParallelResult<{ P: number; Q: number }>> {
     x = toFloat64Data('kendallTauPairs', x);
     y = toFloat64Data('kendallTauPairs', y);
+    assertSameLength('kendallTauPairs', x.length, y.length);
     const n = x.length;
     const start = performance.now();
 
@@ -2077,6 +2103,7 @@ export class MathWorkerPool {
   ): Promise<ParallelResult<Float64Array>> {
     x = toFloat64Data('theilSenSlopes', x);
     y = toFloat64Data('theilSenSlopes', y);
+    assertSameLength('theilSenSlopes', x.length, y.length);
     const n = x.length;
     const start = performance.now();
 
@@ -2226,6 +2253,8 @@ export class MathWorkerPool {
   ): Promise<ParallelResult<Float64Array>> {
     matrix = toFloat64Data('matvec', matrix);
     vector = toFloat64Data('matvec', vector);
+    assertIntegerInRange('matvec', 'rows', rows, 0);
+    assertIntegerInRange('matvec', 'cols', cols, 0);
     if (cols !== vector.length) {
       throw new Error(`Matrix columns (${cols}) must match vector length (${vector.length})`);
     }
@@ -2609,7 +2638,10 @@ export class MathWorkerPool {
    * (fixes 100-chunk `sin` at n=1e6 with chunkSize 10_000).
    */
   private workerChunkSize(dataLength: number, options?: TaskOptions): number {
-    if (options?.chunkSize !== undefined) return options.chunkSize;
+    if (options?.chunkSize !== undefined) {
+      assertIntegerInRange('chunkSize', 'chunkSize', options.chunkSize, 1);
+      return options.chunkSize;
+    }
     if (dataLength <= 0) return 1;
     const workers = Math.max(1, this.config.maxWorkers);
     const configChunks = Math.ceil(dataLength / this.config.chunkSize);
@@ -2662,6 +2694,7 @@ export class MathWorkerPool {
 
   private chunkArray<T>(arr: T[], chunkSize?: number): T[][] {
     const size = chunkSize ?? this.config.chunkSize;
+    assertIntegerInRange('chunkArray', 'chunkSize', size, 1);
     const chunks: T[][] = [];
     for (let i = 0; i < arr.length; i += size) {
       chunks.push(arr.slice(i, i + size));

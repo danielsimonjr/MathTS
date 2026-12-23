@@ -30,7 +30,14 @@ import {
   type PoolStats,
 } from './workerpool/index.js';
 
-import { assertSameLength, assertMatmulShape, assertMatmulArgs } from './validate.js';
+import {
+  assertSameLength,
+  assertMatmulShape,
+  assertMatmulArgs,
+  assertIntegerInRange,
+  shapeSize,
+  MAX_FANOUT_WORKERS,
+} from './validate.js';
 import {
   bitAnd as bitAndOp,
   bitOr as bitOrOp,
@@ -568,6 +575,8 @@ export class ComputePool {
       ...config,
       thresholdByOp: mergeThresholds(DEFAULT_POOL_CONFIG.thresholdByOp, config.thresholdByOp),
     };
+    assertIntegerInRange('ComputePool', 'maxWorkers', this.config.maxWorkers, 1);
+    assertIntegerInRange('ComputePool', 'minWorkers', this.config.minWorkers, 0);
     this.workerPool = new MathWorkerPool(toWorkerConfig(this.config));
   }
 
@@ -960,6 +969,8 @@ export class ComputePool {
   ): Promise<ParallelResult<Float64Array>> {
     this.assertActive();
     data = toFloat64Data('transpose', data);
+    assertIntegerInRange('transpose', 'rows', rows, 0);
+    assertIntegerInRange('transpose', 'cols', cols, 0);
     if (data.length !== rows * cols) {
       throw new Error(`transpose: data length ${data.length} !== rows*cols (${rows * cols})`);
     }
@@ -1263,6 +1274,7 @@ export class ComputePool {
     force?: DispatchOptions
   ): Promise<number> {
     this.assertActive();
+    assertIntegerInRange('integrateFanOut', 'workerCount', workerCount, 1, MAX_FANOUT_WORKERS);
     const h = (b - a) / workerCount;
     const tasks: Promise<number>[] = [];
     for (let k = 0; k < workerCount; k++) {
@@ -1368,6 +1380,14 @@ export class ComputePool {
     force?: DispatchOptions
   ): Promise<Float64Array> {
     this.assertActive();
+    assertIntegerInRange(
+      'distributionSampleFanOut',
+      'workerCount',
+      workerCount,
+      1,
+      MAX_FANOUT_WORKERS
+    );
+    assertIntegerInRange('distributionSampleFanOut', 'n', n, 0);
     // SplitMix64-style seed derivation constant (Fibonacci hashing).
     // Low 32 bits of the golden-ratio fractional part × 2^64.
     const SPLIT_MIX_CONST = 0x9e3779b9; // truncated to 32-bit safe range for JS
@@ -1429,6 +1449,11 @@ export class ComputePool {
     this.assertActive();
     real = toFloat64Data('fftBatch', real);
     imag = toFloat64Data('fftBatch', imag);
+    assertIntegerInRange('fftBatch', 'frameCount', frameCount, 0);
+    assertIntegerInRange('fftBatch', 'frameLength', frameLength, 1);
+    if ((frameLength & (frameLength - 1)) !== 0) {
+      throw new RangeError(`fftBatch: frameLength must be a power of two (got ${frameLength})`);
+    }
     const result = await this.workerPool.fftBatch(
       real,
       imag,
@@ -1456,6 +1481,11 @@ export class ComputePool {
   ): Promise<ParallelResult<Float64Array>> {
     this.assertActive();
     points = toFloat64Data('distanceMatrix', points);
+    assertIntegerInRange('distanceMatrix', 'n', n, 0);
+    assertIntegerInRange('distanceMatrix', 'dim', dim, 0);
+    if (points.length !== n * dim) {
+      throw new Error(`distanceMatrix: points length ${points.length} !== n*dim (${n * dim})`);
+    }
     const resultSize = n * n;
     // `distanceMatrix` does not start the workers itself: it runs on the workers only when the
     // pool is already running. `forceParallel` starts an idle pool, as on the other methods.
@@ -1492,6 +1522,7 @@ export class ComputePool {
     this.assertActive();
     x = toFloat64Data('kendallTauPairs', x);
     y = toFloat64Data('kendallTauPairs', y);
+    assertSameLength('kendallTauPairs', x.length, y.length);
     const shouldPar = this.shouldParallelize(x.length, 'kendallTau', force);
     if (shouldPar) {
       await this.ensureInitializedForParallel(x.length, 'kendallTau', force);
@@ -1519,6 +1550,7 @@ export class ComputePool {
     this.assertActive();
     x = toFloat64Data('theilSenSlopes', x);
     y = toFloat64Data('theilSenSlopes', y);
+    assertSameLength('theilSenSlopes', x.length, y.length);
     const shouldPar = this.shouldParallelize(x.length, 'theilSen', force);
     if (shouldPar) {
       await this.ensureInitializedForParallel(x.length, 'theilSen', force);
@@ -1611,6 +1643,8 @@ export class ComputePool {
     this.assertActive();
     matrix = toFloat64Data('matvec', matrix);
     vector = toFloat64Data('matvec', vector);
+    assertIntegerInRange('matvec', 'rows', rows, 0);
+    assertIntegerInRange('matvec', 'cols', cols, 0);
     if (matrix.length !== rows * cols) {
       throw new Error(`matvec: matrix length ${matrix.length} !== rows*cols (${rows * cols})`);
     }
@@ -1837,6 +1871,14 @@ export class ComputePool {
 
     const aRank = aShape.length;
     const bRank = bShape.length;
+    const aSize = shapeSize('tensordot', aShape);
+    const bSize = shapeSize('tensordot', bShape);
+    if (a.length !== aSize) {
+      throw new Error(`tensordot: a has ${a.length} elements, expected ${aSize}`);
+    }
+    if (b.length !== bSize) {
+      throw new Error(`tensordot: b has ${b.length} elements, expected ${bSize}`);
+    }
     const aContracted = new Set<number>();
     const bContracted = new Set<number>();
 
@@ -2108,6 +2150,8 @@ export class ComputePool {
       ...config,
       thresholdByOp: mergeThresholds(this.config.thresholdByOp, config.thresholdByOp),
     };
+    assertIntegerInRange('ComputePool', 'maxWorkers', this.config.maxWorkers, 1);
+    assertIntegerInRange('ComputePool', 'minWorkers', this.config.minWorkers, 0);
     this.workerPool.updateConfig(toWorkerConfig(this.config));
   }
 

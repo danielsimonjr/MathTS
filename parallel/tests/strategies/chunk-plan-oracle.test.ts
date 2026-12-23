@@ -229,20 +229,39 @@ describe('chunk planning oracle (pre-merge pin)', () => {
   });
 
   it('collapsed unbalanced array range uses slice copy, not identity', () => {
-    // minChunkSize 0 → floor(1/0)=Infinity → planned min(4, Infinity)=4; one slice.
     const data = [7];
-    const result = chunkArray(data, { minChunkSize: 0, maxChunks: 4, balanced: false });
+    // planned count is 2, then the unbalanced walk emits a single slice of the one element.
+    const result = chunkArray(data, {
+      minChunkSize: 1,
+      maxChunks: 4,
+      targetChunkSize: 0.5,
+      balanced: false,
+    });
     expect(result.numChunks).toBe(1);
     expect(result.chunkInfo).toEqual([{ startIndex: 0, endIndex: 1, length: 1, chunkIndex: 0 }]);
     expect(result.chunks[0]).not.toBe(data);
     expect(result.chunks[0]).toEqual([7]);
   });
 
-  it('non-integer options keep main-era boundaries', () => {
+  it('rejects a zero minChunkSize and non-integer maxChunks', () => {
+    expect(() => chunkArray([7], { minChunkSize: 0, maxChunks: 4, balanced: false })).toThrow(
+      /minChunkSize must be a positive finite number/
+    );
+    expect(() =>
+      chunkFloat64Array(new Float64Array(10), {
+        minChunkSize: 25,
+        maxChunks: 3.7,
+        targetChunkSize: 0.5,
+        balanced: true,
+      })
+    ).toThrow(/maxChunks must be a positive integer/);
+  });
+
+  it('fractional targetChunkSize still plans an integer chunk count', () => {
     const n = 10;
     const opts: ChunkOptions = {
       minChunkSize: 25,
-      maxChunks: 3.7,
+      maxChunks: 4,
       targetChunkSize: 0.5,
       balanced: true,
     };
@@ -252,8 +271,8 @@ describe('chunk planning oracle (pre-merge pin)', () => {
     const expected = [
       { startIndex: 0, endIndex: 3, length: 3, chunkIndex: 0 },
       { startIndex: 3, endIndex: 6, length: 3, chunkIndex: 1 },
-      { startIndex: 6, endIndex: 9, length: 3, chunkIndex: 2 },
-      { startIndex: 9, endIndex: 11, length: 2, chunkIndex: 3 },
+      { startIndex: 6, endIndex: 8, length: 2, chunkIndex: 2 },
+      { startIndex: 8, endIndex: 10, length: 2, chunkIndex: 3 },
     ];
     expect(chunkFloat64Array(f64, opts).chunkInfo).toEqual(expected);
     expect(chunkArray(arr, opts).chunkInfo).toEqual(expected);
