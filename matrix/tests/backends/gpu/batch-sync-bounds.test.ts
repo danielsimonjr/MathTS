@@ -115,6 +115,39 @@ describe('SyncManager staging size rounding', () => {
     expect(created[0]?.size).toBe(0x100000000);
   });
 
+  it('matches the staging round-up loop for small and 32-bit boundary sizes', async () => {
+    const created: number[] = [];
+    const context = {
+      createStagingBuffer(size: number) {
+        created.push(size);
+        return {
+          size,
+          mapAsync: () => Promise.resolve(),
+          getMappedRange: () => new ArrayBuffer(4),
+          unmap() {},
+        };
+      },
+      createCommandEncoder: () => ({ copyBufferToBuffer() {}, finish: () => ({}) }),
+      submitCommands() {},
+    };
+    const cases: Array<[number, number]> = [
+      [0, 256],
+      [1, 1],
+      [2, 2],
+      [3, 4],
+      [2 ** 31, 2 ** 31],
+      [2 ** 31 + 1, 2 ** 32],
+      [2 ** 32 - 1, 2 ** 32],
+      [2 ** 32, 2 ** 32],
+    ];
+    for (const [size, aligned] of cases) {
+      created.length = 0;
+      const sync = new SyncManager(context as never, {} as never);
+      await sync.downloadDoubleBuffered({ size } as never, size);
+      expect(created[0], String(size)).toBe(aligned);
+    }
+  });
+
   it('rejects staging sizes above 4 GiB', async () => {
     const context = {
       createStagingBuffer(size: number) {

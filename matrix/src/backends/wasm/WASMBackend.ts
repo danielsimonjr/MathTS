@@ -604,9 +604,9 @@ export class WASMBackend implements MatrixBackend {
     if (
       !this.isReady() ||
       a.rows * a.cols * b.cols < (wasm.operationThresholds?.multiply ?? wasm.threshold) ||
-      a.rows * a.cols * 8 > MAX_AS_BYTE_LENGTH ||
-      b.rows * b.cols * 8 > MAX_AS_BYTE_LENGTH ||
-      outElems * 8 > MAX_AS_BYTE_LENGTH
+      a.rows * a.cols > MAX_AS_BYTE_LENGTH >> 3 ||
+      b.rows * b.cols > MAX_AS_BYTE_LENGTH >> 3 ||
+      outElems > MAX_AS_BYTE_LENGTH >> 3
     ) {
       return jsBackend.multiply(a, b);
     }

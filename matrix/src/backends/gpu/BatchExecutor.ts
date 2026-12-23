@@ -351,10 +351,7 @@ export class BatchExecutor {
     const release = (): void => {
       for (const buffer of pending) this.bufferPool.release(buffer);
     };
-    if (!whenIdle) {
-      release();
-      return;
-    }
+    if (!whenIdle) return release();
     try {
       void this.context.getDevice().queue.onSubmittedWorkDone().then(release, release);
     } catch {

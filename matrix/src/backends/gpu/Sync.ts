@@ -375,11 +375,16 @@ export class SyncManager {
    */
   private roundToPowerOf2(n: number): number {
     if (!Number.isFinite(n) || n <= 0) return 256;
-    // 32-bit bit smearing wraps at 2^31. Doubles represent every integer through 2^32.
-    if (n > 0x100000000) {
+    // 32-bit bit smearing wraps at 2^31, so sizes above that use a 64-bit double loop.
+    const MAX_STAGING_BYTES = 0x100000000;
+    if (n > MAX_STAGING_BYTES) {
       throw new RangeError(`SyncManager: staging size ${n} exceeds 4294967296 bytes`);
     }
-    return 2 ** Math.ceil(Math.log2(n));
+    let power = 1;
+    while (power < n && power < MAX_STAGING_BYTES) {
+      power *= 2;
+    }
+    return power;
   }
 
   /**

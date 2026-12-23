@@ -72,14 +72,8 @@ function getMemory(wasm: Record<string, unknown>): WebAssembly.Memory | null {
   return mem;
 }
 
-/**
- * Scratch bytes for one CSR dispatch: `nnz` float64 values, `f64Slots` further
- * float64 entries, `nnz` column indices, and `rows + 1` row pointers, plus the
- * 16-byte alignment pad. `ensureWasmScratch` rejects a total above the WASM32 limit.
- */
-function csrScratchBytes(nnz: number, f64Slots: number, rows: number): number {
-  return nnz * 12 + f64Slots * 8 + (rows + 1) * 4 + 16;
-}
+/** Maximum byte budget for one WASM32 scratch dispatch (fits within signed i32 offsets). */
+const MAX_CSR_SCRATCH_BYTES = 0x7fffffff;
 
 /**
  * Validate CSR index arrays so the pointer-ABI WASM kernels never read or write outside
@@ -133,7 +127,8 @@ export function csrMatvecWasm(
   const xBytes = x.length * 8;
   const yBytes = rows * 8;
   const colBytes = nnz * 4;
-  const totalBytes = csrScratchBytes(nnz, x.length + rows, rows);
+  const totalBytes = valBytes + xBytes + yBytes + colBytes + (rows + 1) * 4 + 16;
+  if (totalBytes > MAX_CSR_SCRATCH_BYTES) return null;
   const wasm = getActiveWasmModule();
   if (!wasm) return null;
   const fn = wasm.csr_matvec_ptr;
@@ -190,7 +185,8 @@ export function csrPageRankWasm(
   const valBytes = nnz * 8;
   const vecBytes = n * 8;
   const colBytes = nnz * 4;
-  const totalBytes = csrScratchBytes(nnz, n * 3, n);
+  const totalBytes = valBytes + vecBytes * 3 + colBytes + (n + 1) * 4 + 16;
+  if (totalBytes > MAX_CSR_SCRATCH_BYTES) return null;
   const wasm = getActiveWasmModule();
   if (!wasm) return null;
   const fn = wasm.csr_pagerank_ptr;
@@ -259,7 +255,8 @@ export function csrEigenvectorCentralityWasm(
   const valBytes = nnz * 8;
   const vecBytes = n * 8;
   const colBytes = nnz * 4;
-  const totalBytes = csrScratchBytes(nnz, n * 2, n);
+  const totalBytes = valBytes + vecBytes * 2 + colBytes + (n + 1) * 4 + 16;
+  if (totalBytes > MAX_CSR_SCRATCH_BYTES) return null;
   const wasm = getActiveWasmModule();
   if (!wasm) return null;
   const fn = wasm.csr_eigenvector_centrality_ptr;
