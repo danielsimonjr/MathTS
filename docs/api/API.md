@@ -9478,7 +9478,7 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`isString`](../reference/functions/core/type-guards/i-2/isString.md) · type-guard · `(x: unknown): x is string`
 - [`isUndefined`](../reference/functions/core/type-guards/i-2/isUndefined.md) · type-guard · `(x: unknown): x is undefined`
 
-## @danielsimonjr/mathts-parallel//worker
+## @danielsimonjr/mathts-parallel/worker
 
 MathWorkerPool and worker helpers
 
@@ -11933,7 +11933,7 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 
 - [`rescale`](../reference/functions/arithmetic/ufuncs/p-s/rescale.md) · function · `(args_0: Float64Array<ArrayBufferLike>): unknown`
 
-## @danielsimonjr/mathts-statistics//kernels
+## @danielsimonjr/mathts-statistics/kernels
 
 Native statistics kernels (subpath of statistics)
 

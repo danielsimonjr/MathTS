@@ -521,7 +521,7 @@ export function renderMarkdown(data) {
   );
   lines.push('');
   for (const pkg of packages) {
-    const heading = pkg.subpath ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '/')}` : pkg.npmName;
+    const heading = pkg.subpath ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '')}` : pkg.npmName;
     lines.push(`## ${heading}`);
     lines.push('');
     if (pkg.description) {
@@ -559,7 +559,7 @@ export function renderHtml(data, { themeCss }) {
   const sections = packages
     .map((pkg) => {
       const heading = pkg.subpath
-        ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '/')}`
+        ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '')}`
         : pkg.npmName;
       const sectionId = `pkg-${heading.replace(/[^A-Za-z0-9]/g, '-')}`;
       const catBlocks = pkg.categories

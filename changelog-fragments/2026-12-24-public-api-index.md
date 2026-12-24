@@ -10,3 +10,9 @@
   docs navigation now link `API.html` / `API.md` instead of the maintainer
   function inventory, which stays generated and reachable as
   `docs/reference/functions.md`.
+
+### Fixed
+
+- The subpath headings of the index (`@danielsimonjr/mathts-parallel/worker`,
+  `@danielsimonjr/mathts-statistics/kernels`) no longer carry a doubled slash:
+  the exports key keeps its own slash, so the dot strip must not add one.
