@@ -141,8 +141,8 @@
       ]
     },
     "functions": {
-      "reason": "Benchmarks are grouped by the functions package they measure.",
-      "paths": ["functions", "tools/benchmark/functions"]
+      "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages (#3020).",
+      "paths": ["functions", "tools/benchmark/functions", "docs/reference/functions"]
     },
     "geometry": {
       "reason": "Tests and embedded help mirror the geometry implementation, and compat's mathjs geometry adapters group under the same domain name; compat/tests/geometry mirrors compat/src/geometry and holds its tests.",
@@ -405,11 +405,20 @@
       ]
     },
     "trigonometry": {
-      "reason": "Functions tests and embedded help mirror the trigonometry package.",
+      "reason": "Functions tests and embedded help mirror the trigonometry package. docs/reference/functions/trigonometry holds that package's reference pages.",
       "paths": [
         "expression/src/embeddedDocs/function/trigonometry",
         "functions/tests/trigonometry",
-        "trigonometry"
+        "trigonometry",
+        "docs/reference/functions/trigonometry"
+      ]
+    },
+    "trig-dispatch": {
+      "reason": "docs/reference/functions/trigonometry/trig-dispatch holds the reference pages for the trig-dispatch category, mirroring trigonometry/src/trig-dispatch and its tests (#3020).",
+      "paths": [
+        "docs/reference/functions/trigonometry/trig-dispatch",
+        "trigonometry/src/trig-dispatch",
+        "trigonometry/tests/trig-dispatch"
       ]
     },
     "typed-function": {

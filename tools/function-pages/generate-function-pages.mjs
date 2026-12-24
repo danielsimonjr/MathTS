@@ -55,7 +55,7 @@ const INDEX_NAME = 'index.md';
 /**
  * Reads and parses the committed function inventory.
  *
- * @returns The parsed `docs/Architecture/function-inventory.json` document.
+ * @returns {object} The parsed `docs/Architecture/function-inventory.json` document.
  */
 export function loadInventory() {
   return JSON.parse(readFileSync(INVENTORY, 'utf8'));
