@@ -12,3 +12,5 @@
   widening the public `geometry` export. Each page carries the generated facts block with
   hand-written Details, Options and Examples outside it, every example verified by the doc-test
   at 1e-12 tolerance.
+
+- **Function pages show a Promise-returning Usage line as a declaration (#3020):** the generator writes`n  `function name(...): Promise<T>;` so the Usage fence does not read as an unawaited call to an async`n export, which `tests/docs/async-samples.test.ts` rejects. A unit test pins the rule.

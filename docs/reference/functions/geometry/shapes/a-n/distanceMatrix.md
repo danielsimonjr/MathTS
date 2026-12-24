@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-distanceMatrix(pointsInput: NativeMatrixInput<number[][]>): Promise<number[][]>
+function distanceMatrix(pointsInput: NativeMatrixInput<number[][]>): Promise<number[][]>;
 ```
 
 <!-- END GENERATED -->
