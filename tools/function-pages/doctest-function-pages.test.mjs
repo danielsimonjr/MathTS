@@ -1,0 +1,199 @@
+/**
+ * Doc-test for the per-function reference pages.
+ *
+ * Runs every `ts` fenced example under `docs/reference/functions/` against the built
+ * packages and checks each `// =>` expected value. Float comparisons use a tolerance of
+ * {@link TOL} (1e-12) so `sin(Math.PI) === 1.22e-16` still counts as `0`.
+ *
+ * An example block is a sequence of single-line statements. A line ending in
+ * `// => <value>` checks the value of the expression before the semicolon; any other line
+ * is a setup statement (for example `const p = cart2sph(1, 2, 3);`).
+ *
+ * Run with `node --test tools/function-pages/doctest-function-pages.test.mjs` after
+ * `bun run build`.
+ */
+import { readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import * as trig from '@danielsimonjr/mathts-trigonometry';
+import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
+
+/** The directory that holds this test file. */
+const HERE = dirname(fileURLToPath(import.meta.url));
+/** Repository root (two levels above this test file). */
+const REPO = resolve(HERE, '..', '..');
+/** Root under which every per-function page lives. */
+const PAGES_ROOT = join(REPO, 'docs', 'reference', 'functions');
+
+/** Absolute tolerance for float comparisons. */
+const TOL = 1e-12;
+
+/** The category index file name, skipped by page discovery. */
+const INDEX_NAME = 'index.md';
+
+/** The generated-block markers; usage signatures between them are not runnable examples. */
+const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->';
+const END = '<!-- END GENERATED -->';
+
+/**
+ * Names available to every example block: every trigonometry export plus `Complex` and
+ * `BigNumber`. `Math`, `Number`, `NaN` and `Infinity` are already globals of the function body.
+ */
+const scope = { ...trig, Complex, BigNumber };
+
+/** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
+const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
+
+/** Sorted scope names, injected as function parameters in that order. */
+const NAMES = Object.keys(scope)
+  .filter((n) => IDENTIFIER.test(n))
+  .sort();
+
+/**
+ * Recursively lists every page `.md` file under a directory, skipping index files.
+ *
+ * @param {string} dir - Directory to walk.
+ * @returns {string[]} Absolute paths of page files.
+ */
+function discoverPages(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const abs = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...discoverPages(abs));
+    else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
+      out.push(abs);
+    }
+  }
+  return out;
+}
+
+/**
+ * Extracts every `ts` fenced code block from a markdown document.
+ *
+ * @param {string} md - Markdown source.
+ * @returns {string[]} The code of each ```ts block.
+ */
+function extractTsBlocks(md) {
+  const start = md.indexOf(BEGIN);
+  const end = start === -1 ? -1 : md.indexOf(END, start + BEGIN.length);
+  // Strip the generated facts block (usage signatures are not runnable) before scanning.
+  const prose = start === -1 || end === -1 ? md : md.slice(0, start) + md.slice(end + END.length);
+  const blocks = [];
+  const re = /```ts\n([\s\S]*?)```/g;
+  let match;
+  while ((match = re.exec(prose)) !== null) blocks.push(match[1]);
+  return blocks;
+}
+
+/**
+ * Parses an expected `// =>` literal into a value. Supports numbers, `NaN`, `Infinity`,
+ * `-Infinity`, `-0`, strings, booleans, arrays and plain object literals.
+ *
+ * @param {string} literal - The text after `// =>`.
+ * @returns {*} The parsed value.
+ */
+function parseExpected(literal) {
+  return new Function(`return (${literal});`)();
+}
+
+/**
+ * Compares two values with a relative float tolerance of {@link TOL}.
+ *
+ * @param {*} a - The actual value produced by an example.
+ * @param {*} b - The expected value parsed from the `// =>` literal.
+ * @returns {boolean} True when the values agree within tolerance.
+ */
+function approxEqual(a, b) {
+  if (typeof a === 'number' && typeof b === 'number') {
+    if (Number.isNaN(a) && Number.isNaN(b)) return true;
+    if (a === b) return true;
+    if (a === 0 && b === 0) return true;
+    const scale = Math.max(1, Math.abs(a), Math.abs(b));
+    return Math.abs(a - b) <= TOL * scale;
+  }
+  if (Array.isArray(a) && Array.isArray(b)) {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) if (!approxEqual(a[i], b[i])) return false;
+    return true;
+  }
+  if (ArrayBuffer.isView(a) && ArrayBuffer.isView(b)) {
+    const A = Array.from(a);
+    const B = Array.from(b);
+    if (A.length !== B.length) return false;
+    for (let i = 0; i < A.length; i++) if (!approxEqual(A[i], B[i])) return false;
+    return true;
+  }
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    const ka = Object.keys(a).sort();
+    const kb = Object.keys(b).sort();
+    if (ka.join() !== kb.join()) return false;
+    for (const k of ka) if (!approxEqual(a[k], b[k])) return false;
+    return true;
+  }
+  return a === b;
+}
+
+/**
+ * Renders a value for a failure message, unwrapping `Complex` into `Complex(re, im)`.
+ *
+ * @param {*} value - Any value.
+ * @returns {string} A compact representation.
+ */
+function format(value) {
+  if (value && typeof value === 'object' && value.type === 'Complex') {
+    return `Complex(${value.re}, ${value.im})`;
+  }
+  if (typeof value === 'number') return String(value);
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return String(value);
+  }
+}
+
+/**
+ * Runs one example block, recording every `// =>` mismatch into `failures`.
+ *
+ * @param {string} block - The example block code.
+ * @param {string} label - The page path for error messages.
+ * @param {string[]} failures - Accumulated failure strings.
+ */
+function runBlock(block, label, failures) {
+  const lines = block.split('\n');
+  const body = [];
+  lines.forEach((line, index) => {
+    const check = /^(.*?);\s*\/\/\s*=>\s*(.*)$/.exec(line);
+    if (check) {
+      const expr = check[1];
+      const expected = JSON.stringify(check[2]);
+      body.push(`__check((${expr}), ${expected}, ${JSON.stringify(`${label}:${index + 1}`)});`);
+    } else if (line.trim() !== '') {
+      body.push(line);
+    }
+  });
+
+  const runner = new Function(...NAMES, '__check', body.join('\n'));
+  runner(...NAMES.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
+    const expected = parseExpected(expectedLiteral);
+    if (!approxEqual(actual, expected)) {
+      failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
+    }
+  });
+}
+
+test('every function-page example matches its // => value', () => {
+  const pages = discoverPages(PAGES_ROOT);
+  assert.ok(pages.length > 0, 'no function pages found under docs/reference/functions');
+
+  const failures = [];
+  for (const page of pages) {
+    const md = readFileSync(page, 'utf8');
+    const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
+    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures);
+  }
+
+  assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
+});

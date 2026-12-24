@@ -1,0 +1,456 @@
+#!/usr/bin/env node
+/**
+ * Generate (and CI-check) Mathematica-style per-function reference pages.
+ *
+ *   node tools/function-pages/generate-function-pages.mjs          # (re)write the pages
+ *   node tools/function-pages/generate-function-pages.mjs --check  # fail if any is stale (CI)
+ *
+ * For each record in `docs/Architecture/function-inventory.json` whose classification is
+ * `function`, whose `surfaces.functionsExport` is true, and whose `package/category` pair is
+ * listed in {@link CATEGORIES}, the generator writes
+ * `docs/reference/functions/<package>/<category>/<name>.md`. Only the block between the
+ * BEGIN/END GENERATED markers is generated; hand-written prose outside the markers survives
+ * regeneration.
+ *
+ * A category with more than {@link MAX_DIRECT_FILES} (25) functions splits into first-letter
+ * sub-folders (for example `a`, `c-s`, `t`) so no directory holds more than 25 direct files.
+ * Each category folder also gets a generated `index.md`.
+ *
+ * Facts come only from the inventory and the package manifests; the generator writes no prose.
+ */
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** Directory that holds this script. */
+const HERE = dirname(fileURLToPath(import.meta.url));
+/** Repository root (two levels above this script). */
+const REPO = resolve(HERE, '..', '..');
+/** Committed inventory emitted by `bun run docs:deps`. */
+const INVENTORY = join(REPO, 'docs', 'Architecture', 'function-inventory.json');
+/** Root under which every per-function page lives. */
+const PAGES_ROOT = join(REPO, 'docs', 'reference', 'functions');
+/** Base URL for links to source files on the default branch. */
+const SOURCE_BASE = 'https://github.com/danielsimonjr/MathTS/blob/main';
+/** Base URL for links to an npm package. */
+const NPM_BASE = 'https://www.npmjs.com/package';
+
+/** First generated marker; the text between it and {@link END} is rewritten every run. */
+const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->';
+/** Closing generated marker. */
+const END = '<!-- END GENERATED -->';
+
+/**
+ * The `package/category` pairs the generator covers. Wave 1 covers only the trigonometry
+ * dispatch family. Add a new pair to extend the pages to another category.
+ */
+export const CATEGORIES = ['trigonometry/trig-dispatch'];
+
+/** The most direct files (pages) a single directory may hold before it must split. */
+export const MAX_DIRECT_FILES = 25;
+
+/** The file name of a category index. */
+const INDEX_NAME = 'index.md';
+
+/**
+ * Reads and parses the committed function inventory.
+ *
+ * @returns The parsed `docs/Architecture/function-inventory.json` document.
+ */
+export function loadInventory() {
+  return JSON.parse(readFileSync(INVENTORY, 'utf8'));
+}
+
+/**
+ * Returns the inventory records that the generator writes pages for: classification
+ * `function`, `surfaces.functionsExport` true, and a `package/category` pair listed in
+ * {@link CATEGORIES}.
+ *
+ * @param {object} inventory - The parsed inventory document.
+ * @returns {object[]} The selected records, one per public function.
+ */
+export function selectedFunctions(inventory) {
+  const wanted = new Set(CATEGORIES);
+  return inventory.records.filter(
+    (r) =>
+      r.classification === 'function' &&
+      r.surfaces?.functionsExport === true &&
+      wanted.has(`${r.package}/${r.category}`)
+  );
+}
+
+/**
+ * Groups names into first-letter sub-folder buckets, each holding at most `maxFiles` names.
+ *
+ * Names are bucketed by their lower-cased first character, greedily packing consecutive
+ * letters until the next letter would exceed the limit. A bucket whose first and last letter
+ * are equal uses that single letter as its folder name; otherwise it uses `first-last`.
+ *
+ * @param {string[]} names - The function names to bucket.
+ * @param {number} maxFiles - The maximum number of names one bucket may hold.
+ * @returns {{dir: string, names: string[]}[]} The buckets, in alphabetical order.
+ */
+export function bucketFunctions(names, maxFiles) {
+  const byLetter = new Map();
+  for (const name of names) {
+    const letter = name[0].toLowerCase();
+    if (!byLetter.has(letter)) byLetter.set(letter, []);
+    byLetter.get(letter).push(name);
+  }
+  const letters = [...byLetter.keys()].sort();
+  const buckets = [];
+  let current = null;
+  for (const letter of letters) {
+    const group = byLetter.get(letter);
+    if (current === null || current.count + group.length > maxFiles) {
+      current = { first: letter, last: letter, count: 0, names: [] };
+      buckets.push(current);
+    }
+    current.last = letter;
+    current.count += group.length;
+    current.names.push(...group.slice().sort());
+  }
+  return buckets.map((b) => ({
+    dir: b.first === b.last ? b.first : `${b.first}-${b.last}`,
+    names: b.names,
+  }));
+}
+
+/**
+ * Strips the `import("...").` qualification from a rendered type so a signature reads as
+ * `(a: Complex): Complex` instead of `(a: import("@danielsimonjr/mathts-core").Complex): ...`.
+ *
+ * @param {string} text - A rendered type (or full signature) from the inventory.
+ * @returns {string} The text with every `import("...").` prefix removed.
+ */
+export function simplifyType(text) {
+  return text.replace(/import\([^)]*\)\./g, '');
+}
+
+/**
+ * Renders one usage line per signature, prefixed with the function name.
+ *
+ * @param {object} record - A selected function record.
+ * @returns {string[]} Usage lines such as `sin(a: number): number`.
+ */
+export function usageLines(record) {
+  const signatures = Array.isArray(record.signatures) ? record.signatures : [];
+  return signatures.map((sig) => `${record.name}${simplifyType(sig)}`);
+}
+
+/**
+ * Resolves the npm package name for a package directory by reading its manifest `name`.
+ *
+ * @param {string} pkg - A package directory name under the repository root.
+ * @returns {string} The package name, or the directory name when the manifest is absent.
+ */
+export function packageNpmName(pkg) {
+  const manifest = join(REPO, pkg, 'package.json');
+  if (existsSync(manifest)) {
+    try {
+      const { name } = JSON.parse(readFileSync(manifest, 'utf8'));
+      if (typeof name === 'string') return name;
+    } catch {
+      // Fall through to the directory name on a malformed manifest.
+    }
+  }
+  return pkg;
+}
+
+/**
+ * Renders the `Surfaces` line from a record's surface flags.
+ *
+ * @param {object} record - A selected function record.
+ * @returns {string} A ` · `-joined list of the true surface names.
+ */
+export function surfacesLine(record) {
+  const names = [];
+  if (record.surfaces?.functionsExport) names.push('functions export');
+  if (record.surfaces?.expressionScope) names.push('expression scope');
+  if (record.surfaces?.compatAll) names.push('compat `create(all)`');
+  return names.length === 0 ? 'none' : names.join(' · ');
+}
+
+/**
+ * Returns the alias records whose `aliasOf` equals the given function's name.
+ *
+ * @param {object} inventory - The parsed inventory document.
+ * @param {object} record - A selected function record.
+ * @returns {object[]} Alias entries that point at this function (usually empty).
+ */
+export function aliasesFor(inventory, record) {
+  return (inventory.aliases ?? []).filter((a) => a.aliasOf === record.name);
+}
+
+/**
+ * Picks the generated "See Also" sibling names for a record: the other functions in the same
+ * category that share the record's source file, capped at `limit`.
+ *
+ * @param {object} record - A selected function record.
+ * @param {object[]} categoryFunctions - All selected records in the same category.
+ * @param {number} limit - The maximum number of siblings to return.
+ * @returns {string[]} Sibling function names, sorted, excluding the record itself.
+ */
+export function seeAlsoNames(record, categoryFunctions, limit = 8) {
+  return categoryFunctions
+    .filter((r) => r.name !== record.name && r.sourceFile === record.sourceFile)
+    .map((r) => r.name)
+    .sort()
+    .slice(0, limit);
+}
+
+/**
+ * Computes the path of a page relative to the pages root, including its bucket sub-folder.
+ *
+ * @param {object} record - A selected function record.
+ * @param {Map<string, string>} nameToDir - A map from function name to bucket directory.
+ * @returns {string} The path such as `trigonometry/trig-dispatch/a/sin.md`.
+ */
+export function pagePath(record, nameToDir) {
+  return join(record.package, record.category, nameToDir.get(record.name), `${record.name}.md`);
+}
+
+/**
+ * Renders a relative markdown link from one page directory to another page's path.
+ *
+ * @param {string} fromDir - The directory (relative to the pages root) of the linking page.
+ * @param {string} toPath - The target path (relative to the pages root).
+ * @returns {string} A relative link such as `../t/tan.md`.
+ */
+export function relativeLink(fromDir, toPath) {
+  return relative(fromDir, toPath).replace(/\\/g, '/');
+}
+
+/**
+ * Renders the generated facts block for a record, between the BEGIN/END markers.
+ *
+ * @param {object} record - A selected function record.
+ * @param {object} ctx - Context produced by {@link buildContext}.
+ * @returns {string} The markdown block, excluding the surrounding markers.
+ */
+export function renderFactsBlock(record, ctx) {
+  const npmName = packageNpmName(record.package);
+  const sourceUrl = record.sourceFile ? `${SOURCE_BASE}/${record.sourceFile}` : SOURCE_BASE;
+  const sourceLabel = record.sourceFile ?? '(unresolved)';
+  const aliases = aliasesFor(ctx.inventory, record);
+
+  const lines = [];
+  lines.push(`**Package:** [\`${npmName}\`](${NPM_BASE}/${npmName})`);
+  lines.push('');
+  lines.push(`**Source:** [\`${sourceLabel}\`](${sourceUrl})`);
+  lines.push('');
+  lines.push(`**Surfaces:** ${surfacesLine(record)}`);
+  lines.push('');
+  lines.push('**Usage**');
+  lines.push('');
+  lines.push('```ts');
+  lines.push(...usageLines(record));
+  lines.push('```');
+  if (aliases.length > 0) {
+    lines.push('');
+    lines.push(`**Aliases:** ${aliases.map((a) => `\`${a.name}\``).join(', ')}`);
+  }
+  const seeAlso = seeAlsoNames(record, ctx.categoryFunctions);
+  if (seeAlso.length > 0) {
+    const fromDir = dirname(pagePath(record, ctx.nameToDir));
+    const links = seeAlso.map((name) => {
+      const target = pagePath(ctx.byName.get(name), ctx.nameToDir);
+      return `[\`${name}\`](${relativeLink(fromDir, target)})`;
+    });
+    lines.push('');
+    lines.push(`**See Also:** ${links.join(' · ')}`);
+  }
+  return lines.join('\n');
+}
+
+/**
+ * Renders the category `index.md` content, listing every function grouped by bucket folder.
+ *
+ * @param {object} ctx - Context produced by {@link buildContext}.
+ * @returns {string} The index markdown.
+ */
+export function renderIndex(ctx) {
+  const overview = join(PAGES_ROOT, '..', 'functions.md');
+  const overviewRel = relative(join(PAGES_ROOT, ctx.category), overview).replace(/\\/g, '/');
+  const lines = [`# ${ctx.category.split('/').pop()}`, ''];
+  lines.push('Generated index of every function in this category. See');
+  lines.push(`[Function Reference](${overviewRel}) for the overview.`);
+  lines.push('');
+  for (const bucket of ctx.buckets) {
+    lines.push(`## ${bucket.dir}`);
+    lines.push('');
+    for (const name of bucket.names) {
+      const target = `${bucket.dir}/${name}.md`;
+      lines.push(`- [\`${name}\`](${target})`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n').trimEnd() + '\n';
+}
+
+/**
+ * Builds the shared context that drives both generation and checking.
+ *
+ * @param {object} inventory - The parsed inventory document.
+ * @returns {object} The context: the category label, the function records, the name-to-record
+ *   map, the name-to-bucket-dir map, and the buckets.
+ */
+export function buildContext(inventory) {
+  const functions = selectedFunctions(inventory);
+  const buckets = bucketFunctions(
+    functions.map((r) => r.name),
+    MAX_DIRECT_FILES
+  );
+  const nameToDir = new Map();
+  for (const bucket of buckets) {
+    for (const name of bucket.names) nameToDir.set(name, bucket.dir);
+  }
+  const byName = new Map(functions.map((r) => [r.name, r]));
+  return { inventory, functions, buckets, nameToDir, byName, categoryFunctions: functions };
+}
+
+/**
+ * Format generated Markdown with the repository's Prettier configuration, so a
+ * regeneration leaves every page exactly as lint-staged's `prettier --write` does.
+ *
+ * @param {string} content - Markdown text.
+ * @param {string} path - Absolute path of the file, used to resolve the config.
+ * @returns {Promise<string>} The formatted Markdown.
+ */
+async function formatMarkdown(content, path) {
+  const prettier = await import('prettier');
+  const config = (await prettier.resolveConfig(path)) ?? {};
+  return prettier.format(content, { ...config, filepath: path });
+}
+
+/**
+ * Writes (or rewrites) the generated block inside a page, preserving hand-written prose.
+ *
+ * @param {object} record - A selected function record.
+ * @param {object} ctx - Context produced by {@link buildContext}.
+ */
+export async function writePage(record, ctx) {
+  const path = join(PAGES_ROOT, pagePath(record, ctx.nameToDir));
+  const block = renderFactsBlock(record, ctx);
+  // Prettier puts a blank line after an HTML comment, so the block opens with one;
+  // otherwise lint-staged's prettier and this generator would rewrite each other.
+  const body = `${BEGIN}\n\n${block}\n${END}`;
+  let content;
+  if (existsSync(path)) {
+    const current = readFileSync(path, 'utf8');
+    const start = current.indexOf(BEGIN);
+    const end = current.indexOf(END);
+    if (start === -1 || end === -1) {
+      // A page without markers is treated as hand-written-only; place the block at the top.
+      content = `# ${record.name}\n\n${body}\n\n${current.trim()}\n`;
+    } else {
+      content = current.slice(0, start) + body + current.slice(end + END.length);
+    }
+  } else {
+    content = `# ${record.name}\n\n${body}\n`;
+  }
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, await formatMarkdown(content, path));
+}
+
+/**
+ * Reads the generated block currently present in a page, or `null` when it is absent.
+ *
+ * @param {string} path - Absolute path to a page.
+ * @returns {string | null} The block text between the markers, without them.
+ */
+export function readGeneratedBlock(path) {
+  const current = readFileSync(path, 'utf8');
+  const start = current.indexOf(BEGIN);
+  const end = current.indexOf(END);
+  if (start === -1 || end === -1) return null;
+  return current
+    .slice(start + BEGIN.length, end)
+    .replace(/^\n+/, '')
+    .replace(/\n+$/, '');
+}
+
+/**
+ * Lists every page file under the pages root, mapped to its path relative to that root.
+ *
+ * @returns {string[]} Relative page paths, excluding `index.md` files.
+ */
+export function listPages() {
+  const out = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const abs = join(dir, entry.name);
+      if (entry.isDirectory()) walk(abs);
+      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
+        out.push(relative(PAGES_ROOT, abs).replace(/\\/g, '/'));
+      }
+    }
+  };
+  if (existsSync(PAGES_ROOT)) walk(PAGES_ROOT);
+  return out;
+}
+
+/**
+ * Runs generation: rewrites every page's generated block and every category index.
+ */
+async function generate() {
+  const ctx = buildContext(loadInventory());
+  for (const record of ctx.functions) await writePage(record, ctx);
+  // Write the category index (one per covered category).
+  const categories = [...new Set(ctx.functions.map((r) => `${r.package}/${r.category}`))];
+  for (const category of categories) {
+    const catCtx = { ...ctx, category, categoryFunctions: ctx.functions, buckets: ctx.buckets };
+    const dir = join(PAGES_ROOT, category);
+    mkdirSync(dir, { recursive: true });
+    const indexPath = join(dir, INDEX_NAME);
+    writeFileSync(indexPath, await formatMarkdown(renderIndex(catCtx), indexPath));
+  }
+}
+
+/**
+ * Runs the check: fails when a generated block is stale, an expected page is missing, or a
+ * page exists for a name that is no longer a covered function.
+ *
+ * @returns {string[]} The list of stale/missing/orphan problems (empty means clean).
+ */
+export function checkPages() {
+  const ctx = buildContext(loadInventory());
+  const problems = [];
+  const expected = new Map();
+  for (const record of ctx.functions) {
+    const rel = pagePath(record, ctx.nameToDir).replace(/\\/g, '/');
+    expected.set(rel, record);
+    const abs = join(PAGES_ROOT, rel);
+    if (!existsSync(abs)) {
+      problems.push(`missing page: ${rel}`);
+      continue;
+    }
+    const current = readGeneratedBlock(abs);
+    const want = renderFactsBlock(record, ctx);
+    if (current !== want) problems.push(`stale block: ${rel}`);
+  }
+  for (const rel of listPages()) {
+    if (!expected.has(rel)) problems.push(`orphan page: ${rel}`);
+  }
+  return problems;
+}
+
+/** Parses the process arguments for a `--check` flag. */
+function isCheckMode(argv) {
+  return argv.includes('--check');
+}
+
+// Command entry point.
+if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
+  if (isCheckMode(process.argv.slice(2))) {
+    const problems = checkPages();
+    if (problems.length > 0) {
+      process.stderr.write(problems.join('\n') + '\n');
+      process.exit(1);
+    }
+    process.stdout.write('function pages up to date\n');
+  } else {
+    await generate();
+    process.stdout.write('function pages generated\n');
+  }
+}
