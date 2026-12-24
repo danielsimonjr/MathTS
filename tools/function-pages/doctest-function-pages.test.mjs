@@ -20,6 +20,9 @@ import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as geo from '@danielsimonjr/mathts-geometry';
+import * as funcs from '@danielsimonjr/mathts-functions';
+import * as mx from '@danielsimonjr/mathts-matrix';
+import * as expr from '@danielsimonjr/mathts-expression';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 
 /** The directory that holds this test file. */
@@ -40,19 +43,13 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: every trigonometry and geometry export plus
- * `Complex` and `BigNumber`. `Math`, `Number`, `NaN` and `Infinity` are already globals of
- * the function body.
+ * Names available to every example block: every trigonometry, geometry, functions, matrix
+ * and expression export plus `Complex` and `BigNumber`. The body runs inside a `with` scope,
+ * so a local `const`/`let` in an example (for instance `const hull = ...`) shadows a
+ * same-named export instead of colliding with an injected parameter. `Math`, `Number`, `NaN`
+ * and `Infinity` remain the function body's globals (the scope holds none of those names).
  */
-const scope = { ...trig, ...geo, Complex, BigNumber };
-
-/** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
-const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
-
-/** Sorted scope names, injected as function parameters in that order. */
-const NAMES = Object.keys(scope)
-  .filter((n) => IDENTIFIER.test(n))
-  .sort();
+const scope = { ...trig, ...geo, ...mx, ...expr, ...funcs, Complex, BigNumber };
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.
@@ -226,8 +223,8 @@ function runBlock(block, label, failures) {
     throw new SyntaxError(`${label}: example statement starting at line ${startLine} is left open`);
   }
 
-  const runner = new Function(...NAMES, '__check', body.join('\n'));
-  runner(...NAMES.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
+  const runner = new Function('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
+  runner(scope, (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);

@@ -51,6 +51,17 @@
         "functions/src/wasm/bitwise"
       ]
     },
+    "bridge": {
+      "reason": "matrix/src/bridge holds the matrix factory bridges, and docs/reference/functions/matrix/bridge holds their reference pages (#3020 wave 3).",
+      "paths": ["docs/reference/functions/matrix/bridge", "matrix/src/bridge"]
+    },
+    "c": {
+      "reason": "The generated reference pages bucket a category's functions by first letter, so the single-letter bucket \"c\" recurs under two categories: geometry/regions/c and matrix/bridge/c (#3020).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/c",
+        "docs/reference/functions/matrix/bridge/c"
+      ]
+    },
     "chain": {
       "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
       "paths": ["compat/tests/instance/chain", "core/src/factory-substrate/chain"]
@@ -82,6 +93,14 @@
         "functions/src/complex"
       ]
     },
+    "composite": {
+      "reason": "functions/src/composite holds the composite matrix factories and functions/tests/composite mirrors it; docs/reference/functions/functions/composite holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/functions/composite",
+        "functions/src/composite",
+        "functions/tests/composite"
+      ]
+    },
     "core": {
       "reason": "Documentation, embedded help and benchmarks mirror the core package.",
       "paths": ["core", "docs/core", "expression/src/embeddedDocs/core", "tools/benchmark/core"]
@@ -106,12 +125,13 @@
       "paths": ["docs/migration/examples", "examples"]
     },
     "expression": {
-      "reason": "Embedded help mirrors the expression package, and compat's mathjs expression adapters (parse, nodes, transforms, symbolic algebra) group under the same domain name; compat/tests/expression mirrors compat/src/expression and holds its tests.",
+      "reason": "Embedded help mirrors the expression package, and compat's mathjs expression adapters (parse, nodes, transforms, symbolic algebra) group under the same domain name; compat/tests/expression mirrors compat/src/expression and holds its tests. docs/reference/functions/expression holds the expression package's reference pages (#3020).",
       "paths": [
         "compat/src/expression",
         "compat/tests/expression",
         "expression",
-        "expression/src/embeddedDocs/function/expression"
+        "expression/src/embeddedDocs/function/expression",
+        "docs/reference/functions/expression"
       ]
     },
     "factories": {
@@ -125,6 +145,14 @@
         "functions/tests/fixtures",
         "parallel/tests/workerpool/fixtures",
         "trigonometry/tests/fixtures"
+      ]
+    },
+    "finance": {
+      "reason": "functions/src/finance holds the finance implementations and functions/tests/finance mirrors it; docs/reference/functions/functions/finance holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/functions/finance",
+        "functions/src/finance",
+        "functions/tests/finance"
       ]
     },
     "format": {
@@ -141,8 +169,13 @@
       ]
     },
     "functions": {
-      "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages (#3020).",
-      "paths": ["functions", "tools/benchmark/functions", "docs/reference/functions"]
+      "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages, and docs/reference/functions/functions holds that package's own reference pages (#3020).",
+      "paths": [
+        "functions",
+        "tools/benchmark/functions",
+        "docs/reference/functions",
+        "docs/reference/functions/functions"
+      ]
     },
     "geometry": {
       "reason": "Tests and embedded help mirror the geometry implementation, and compat's mathjs geometry adapters group under the same domain name; compat/tests/geometry mirrors compat/src/geometry and holds its tests. docs/reference/functions/geometry holds that package's reference pages (#3020).",
@@ -230,14 +263,15 @@
       "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
     },
     "matrix": {
-      "reason": "The matrix package and embedded help share the domain name with core Range types and their tests, and compat's mathjs DenseMatrix/SparseMatrix adapters group under the same domain name; compat/tests/matrix mirrors compat/src/matrix and holds its tests.",
+      "reason": "The matrix package and embedded help share the domain name with core Range types and their tests, and compat's mathjs DenseMatrix/SparseMatrix adapters group under the same domain name; compat/tests/matrix mirrors compat/src/matrix and holds its tests. docs/reference/functions/matrix holds the matrix package's reference pages (#3020).",
       "paths": [
         "compat/src/matrix",
         "compat/tests/matrix",
         "core/src/types/matrix",
         "core/tests/types/matrix",
         "expression/src/embeddedDocs/function/matrix",
-        "matrix"
+        "matrix",
+        "docs/reference/functions/matrix"
       ]
     },
     "numeric": {
@@ -316,6 +350,14 @@
       "reason": "The functions tests mirror the arithmetic factory folder for rounding.",
       "paths": ["arithmetic/src/arith-factories/rounding", "functions/tests/arithmetic/rounding"]
     },
+    "scalar-tree": {
+      "reason": "expression/src/scalar-tree holds the scalar operator registry and expression/tests/scalar-tree mirrors it; docs/reference/functions/expression/scalar-tree holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/expression/scalar-tree",
+        "expression/src/scalar-tree",
+        "expression/tests/scalar-tree"
+      ]
+    },
     "scripts": {
       "reason": "Workflow and package scripts are local to their owners.",
       "paths": [
@@ -389,6 +431,14 @@
         "statistics"
       ]
     },
+    "support": {
+      "reason": "functions/src/support holds the support utilities (evaluate, parse, unit table, delimited text) and functions/tests/support mirrors it; docs/reference/functions/functions/support holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/functions/support",
+        "functions/src/support",
+        "functions/tests/support"
+      ]
+    },
     "symbolic": {
       "reason": "compat/tests/expression/symbolic holds the tests of compat's mathjs symbolic algebra adapters (compat/src/expression/symbolic-algebra.ts: simplify, rationalize, derivative parity); functions/src/algebra/symbolic holds the native symbolic manipulation factories of the functions algebra (derivative, simplify, simplifyCore, simplifyConstant, simplifyUtil and the simplify rule wildcards, rationalize, resolve, substitute, leafCount, polynomialRoot, symbolicEqual) and the MathNode types they share (#2757 PR #35, PR #39).; arithmetic/src/arith-factories/symbolic holds the nodeOperations factory, through which the arithmetic operator factories (subtract, divide) accept expression-tree Node operands and return an OperatorNode instead of a number (#2757 PR #40). Same domain name (symbolic expression trees), one per package: symbolic algebra parity tests, symbolic algebra transforms, and operator-node construction for arithmetic share no code.",
       "paths": [
@@ -431,7 +481,7 @@
       "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
     },
     "types": {
-      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests.",
+      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests. docs/reference/functions/matrix/types holds the matrix package's types reference pages (#3020).",
       "paths": [
         "assembly/src/types",
         "compat/src/types",
@@ -440,7 +490,8 @@
         "core/tests/types",
         "functions/types",
         "matrix/src/types",
-        "matrix/tests/types"
+        "matrix/tests/types",
+        "docs/reference/functions/matrix/types"
       ]
     },
     "units": {

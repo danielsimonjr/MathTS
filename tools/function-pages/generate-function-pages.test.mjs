@@ -13,6 +13,7 @@ import {
   buildContext,
   bucketFunctions,
   checkPages,
+  fileStems,
   loadInventory,
   renderFactsBlock,
   selectedFunctions,
@@ -49,16 +50,35 @@ function twoCategoryInventory() {
   };
 }
 
-test('selectedFunctions covers both categories, 46 trig + 225 regions', () => {
+test('selectedFunctions covers every category, 46 trig + 225 regions + 98 wave-3', () => {
   const inventory = loadInventory();
   const functions = selectedFunctions(inventory);
-  equal(functions.length, 271);
+  equal(functions.length, 369);
   ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
   ok(
     functions.every((r) =>
-      ['trigonometry/trig-dispatch', 'geometry/regions'].includes(`${r.package}/${r.category}`)
+      [
+        'trigonometry/trig-dispatch',
+        'geometry/regions',
+        'functions/finance',
+        'functions/composite',
+        'functions/support',
+        'matrix/types',
+        'matrix/bridge',
+        'matrix/(root)',
+        'expression/scalar-tree',
+      ].includes(`${r.package}/${r.category}`)
     )
   );
+});
+
+test('fileStems disambiguates names that differ only by case', () => {
+  const stems = fileStems(['HadamardMatrix', 'hadamardMatrix', 'blockDiag']);
+  equal(stems.get('HadamardMatrix'), 'HadamardMatrix');
+  equal(stems.get('hadamardMatrix'), 'hadamardMatrix-2');
+  equal(stems.get('blockDiag'), 'blockDiag');
+  // No collision: the stem is the name itself.
+  deepEqual([...fileStems(['a', 'b', 'c']).values()], ['a', 'b', 'c']);
 });
 
 test('bucketFunctions keeps every trig bucket within the direct-file limit', () => {
