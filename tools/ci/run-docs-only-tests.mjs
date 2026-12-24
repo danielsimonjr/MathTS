@@ -12,6 +12,11 @@
  *   `node --test`;
  * - for every other changed tool module (a `tools/`-relative `.mjs`), the node test beside it
  *   when one exists in the same folder or in `tools/test/`;
+ * - for every changed NON-`.mjs` tool file (a JSON config, baseline or `.ts` benchmark under
+ *   `tools/` except `tools/ci/`), the node test of its pinned checker when one exists (the
+ *   layout allowlist: `tools/test/check-layout.test.mjs` plus the CLI
+ *   `node tools/test/check-layout.mjs`), else every `tools/test/*.test.mjs` whose source
+ *   names the file's basename, else — fail-closed — every `tools/test/*.test.mjs`;
  * - scoped prettier --check and oxlint passes over the changed `tools/**` files (the
  *   repo-wide Lint step is skipped on non-code pull requests).
  *
@@ -50,19 +55,104 @@ export function candidateTestFiles(toolFile) {
 }
 
 /**
- * Node:test files to run for a tools-only pull request: the changed test files themselves,
- * plus, for every other changed tool module, a sibling test when one exists.
+ * Non-`.mjs` tool files with a pinned node:test gate, keyed by basename. These JSON files are
+ * consumed by a specific checker whose node:test file does not (or not only) name the file in
+ * its source, so the mention scan would miss them.
+ */
+export const pinnedToolDataTests = new Map([
+  ['layout-allowlist.json', ['tools/test/check-layout.test.mjs']],
+]);
+
+/**
+ * Commands the runner must run beside the selected tests for a changed non-`.mjs` tool file,
+ * keyed by the same basenames. The layout allowlist needs its CLI pass: the unit test pins the
+ * report logic and the CLI checks the committed file itself.
+ */
+export const pinnedToolDataCommands = new Map([
+  ['layout-allowlist.json', ['node tools/test/check-layout.mjs']],
+]);
+
+/**
+ * Whether the runner selects anything (tests or commands) for this changed non-`.mjs` tool
+ * path. Paths under `tools/ci/` remain code and take the full suite upstream.
+ */
+function isGatedNonMjsToolFile(path) {
+  return path.startsWith('tools/') && !path.startsWith('tools/ci/') && !path.endsWith('.mjs');
+}
+
+/**
+ * Node:test files for a changed non-`.mjs` tool file: its pinned gate when the basename has
+ * one, else the `tools/test/*.test.mjs` files whose source names the basename, else —
+ * fail-closed — every `tools/test/*.test.mjs`. An uncovered file must never select fewer
+ * checks than the fallback.
+ * @param {string} toolPath normalized repo-relative path
+ * @param {() => {file: string, source: string}[]} [scanToolsTests]
+ */
+export function nonMjsToolTests(toolPath, scanToolsTests = defaultToolsTestScan) {
+  const basename = toolPath.slice(toolPath.lastIndexOf('/') + 1);
+  const pinned = pinnedToolDataTests.get(basename);
+  if (pinned) return pinned;
+  const scanned = scanToolsTests();
+  const mentioning = scanned.filter((entry) => entry.source.includes(basename)).map((e) => e.file);
+  if (mentioning.length > 0) return mentioning;
+  return scanned.map((entry) => entry.file);
+}
+
+/** All `tools/test/*.test.mjs` with their source text, sorted, for the mention scan. */
+function defaultToolsTestScan() {
+  const dir = join(repoRoot, 'tools/test');
+  return readdirSync(dir)
+    .filter((file) => file.endsWith('.test.mjs'))
+    .sort()
+    .map((file) => ({
+      file: `tools/test/${file}`,
+      source: readFileSync(join(dir, file), 'utf8'),
+    }));
+}
+
+/**
+ * Commands to run for the changed non-`.mjs` tool files, repo-relative, sorted and unique.
  * @param {string[]} changedPaths
- * @param {(absolutePath: string) => boolean} pathExists existsSync of the repo-rooted path
+ */
+export function selectToolCommands(changedPaths) {
+  const selected = new Set();
+  for (const raw of changedPaths) {
+    const path = raw.replace(/\\/g, '/').trim();
+    if (!isGatedNonMjsToolFile(path)) continue;
+    for (const command of pinnedToolDataCommands.get(path.slice(path.lastIndexOf('/') + 1)) ?? []) {
+      selected.add(command);
+    }
+  }
+  return [...selected].sort();
+}
+
+/**
+ * Node:test files to run for a tools-only pull request: the changed test files themselves;
+ * for every other changed tool module, a sibling test when one exists; and for every changed
+ * non-`.mjs` tool file (JSON config, baseline, `.ts` benchmark), the tests that read it
+ * (see `nonMjsToolTests`; the scan reads repo files, so inject `scanToolsTests` in tests).
+ * @param {string[]} changedPaths
+ * @param {(absolutePath: string) => boolean} [pathExists] existsSync of the repo-rooted path
+ * @param {() => {file: string, source: string}[]} [scanToolsTests]
  * @returns {string[]} repo-relative test paths, sorted and unique
  */
-export function selectToolTests(changedPaths, pathExists = existsSync) {
+export function selectToolTests(
+  changedPaths,
+  pathExists = existsSync,
+  scanToolsTests = defaultToolsTestScan
+) {
   const selected = new Set();
   for (const raw of changedPaths) {
     const path = raw.replace(/\\/g, '/').trim();
     if (!path.startsWith('tools/')) continue;
     if (path.endsWith('.test.mjs')) {
       selected.add(path);
+      continue;
+    }
+    if (!path.endsWith('.mjs')) {
+      if (isGatedNonMjsToolFile(path)) {
+        for (const test of nonMjsToolTests(path, scanToolsTests)) selected.add(test);
+      }
       continue;
     }
     for (const candidate of candidateTestFiles(path)) {
@@ -80,6 +170,24 @@ export function toolsLintTargets(changedPaths) {
   return [...new Set(changedPaths.map((p) => p.replace(/\\/g, '/').trim()))]
     .filter((path) => path.startsWith('tools/'))
     .sort();
+}
+
+/** Extensions oxlint lints. JSON baselines and data files have no lint: the scoped oxlint
+ * pass covers code files only, else it exits 1 ("No files found to lint") with nothing to
+ * report. Those files still get prettier and their test/CLI selection. */
+const LINTABLE_EXTENSIONS = new Set(['.js', '.mjs', '.cjs', '.ts', '.mts', '.cts', '.jsx', '.tsx']);
+
+/**
+ * The subset of `toolsLintTargets` that the scoped oxlint pass can lint, sorted and unique.
+ * Empty when oxlint has nothing to check.
+ * @param {string[]} changedPaths
+ */
+export function oxlintTargets(changedPaths) {
+  return toolsLintTargets(changedPaths).filter((path) => {
+    const file = path.slice(path.lastIndexOf('/') + 1);
+    const dot = file.lastIndexOf('.');
+    return dot > -1 && LINTABLE_EXTENSIONS.has(file.slice(dot));
+  });
 }
 
 /** Every node:test file under tools/test/, the fail-closed fallback selection. */
@@ -202,8 +310,10 @@ async function main() {
   }
 
   // Tooling under tools/ (except tools/ci/) ships through this track: every changed tool's
-  // own node test runs here — fail-closed over all of tools/test/ when the changed-file
-  // list is unreadable — beside the manifest gates, then the scoped passes below.
+  // own node test runs here — non-`.mjs` files (JSON configs, baselines, `.ts` benchmarks)
+  // select the tests that read them, fail-closed to all of tools/test/ when none does, and
+  // an unreadable changed-file list runs every node:test file under tools/test/ — beside the
+  // manifest gates, then the pinned data-file commands and the scoped passes below.
   const changed = await readChangedFiles();
   const selected =
     changed === null
@@ -212,14 +322,25 @@ async function main() {
   for (const rel of selected) {
     run(`node --test ${rel}`, ['--test', rel], repoRoot);
   }
+  for (const command of changed === null ? [] : selectToolCommands(changed)) {
+    runCommand(command, command);
+  }
 
   const lintTargets = changed === null ? ['tools'] : toolsLintTargets(changed);
   if (lintTargets.length > 0) {
-    const list = lintTargets.map((file) => `'${file}'`).join(' ');
+    const list = lintTargets.map((file) => `"${file}"`).join(' ');
     const scope =
       changed === null ? 'tools (fallback)' : `${lintTargets.length} changed tool files`;
     runCommand(`prettier --check ${scope}`, `bunx prettier --check ${list}`);
-    runCommand(`oxlint ${scope}`, `bunx oxlint --deny-warnings ${list}`);
+    // JSON data files and baselines have no lint; their content is gated by the selection
+    // above instead. An oxlint pass over a bare JSON path exits 1 with no report.
+    const oxlintList = changed === null ? list : oxlintTargets(changed);
+    if (oxlintList.length > 0) {
+      const oxlintScope =
+        changed === null ? 'tools (fallback)' : `${oxlintList.length} changed code files`;
+      const files = oxlintList.map((file) => `"${file}"`).join(' ');
+      runCommand(`oxlint ${oxlintScope}`, `bunx oxlint --deny-warnings ${files}`);
+    }
   }
 
   for (const cmd of manifest.commands ?? []) {
