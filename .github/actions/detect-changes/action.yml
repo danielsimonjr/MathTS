@@ -101,10 +101,18 @@ runs:
         compat_bundle_budget_only=false
         if [ "$EVENT_NAME" = "pull_request" ] && [ "$HEAD_REF" != "$RELEASE_BRANCH" ]; then
           if changed_output=$(git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA") && [ -n "$changed_output" ]; then
-            if printf '%s\n' "$changed_output" | grep -Fxq 'tools/test/bundle-budget.json'; then
-              if [ "$(printf '%s\n' "$changed_output" | node tools/ci/classify-pr-changes.mjs --compat-bundle-budget "$BASE_SHA" "$HEAD_SHA")" = "true" ]; then
-                compat_bundle_budget_only=true
-                changed_output=$(printf '%s\n' "$changed_output" | grep -Fxv 'tools/test/bundle-budget.json')
+            # Function-page tooling counts as documentation for the classifier (see
+            # FUNCTION_PAGES_DIRS and FUNCTION_PAGES_FILES in
+            # tools/ci/classify-pr-changes.mjs). When the whole
+            # pull request is non-code, those paths must not trigger the full suite here
+            # either: their gates run on the docs-only track (run-docs-only-tests.mjs). A
+            # pull request that changes other code keeps every tools/ line below, so the
+            # regex still forces the full suite for it. The classifier can fail only
+            # closed here: a non_code=false or an unreachable classifier leaves the lines
+            # in place and the full suite runs.
+            if printf '%s\n' "$changed_output" | grep -E -q '^(tools/function-pages/|tools/test/layout-allowlist[.]json)'; then
+              if [ "$(printf '%s\n' "$changed_output" | GITHUB_EVENT_NAME=pull_request node tools/ci/classify-pr-changes.mjs | sed -n 's/^non_code=//p')" = "true" ]; then
+                changed_output=$(printf '%s\n' "$changed_output" | grep -E -v '^(tools/function-pages/|tools/test/layout-allowlist[.]json)')
               fi
             fi
             if ! printf '%s\n' "$changed_output" | grep -E -q -- "$FULL_SUITE_PATHS"; then

@@ -1,14 +1,26 @@
 #!/usr/bin/env node
 /**
  * Classify documentation, non-code and compatibility-test-only pull requests. Used by .github/workflows/ci.yml.
- * Docs-only means every changed path is an allowlisted documentation path; anything else
- * (src, tests, tools, .github, lockfiles, tsconfig, bundle locks, assembly, etc.) is code.
+ * Docs-only means every changed path is an allowlisted documentation path (including the
+ * function-page tooling of `FUNCTION_PAGES_TOOL_PATHS`, which the docs-only CI gates cover);
+ * anything else (src, tests, other tools, .github, lockfiles, tsconfig, bundle locks,
+ * assembly, etc.) is code.
  */
 import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 
 /** Non-Markdown documentation file types under docs/ that no build, test or gate reads. */
 const DOCS_ASSET_EXTENSIONS = ['.html', '.mermaid', '.mtsw', '.csv', '.tsv', '.txt'];
+
+/**
+ * Function-page tooling that counts as documentation for `pull_request` events: the
+ * generator and its tests under `tools/function-pages/`, plus the layout allowlist that
+ * `tools/test/check-layout.mjs` reads. Each is covered by a gate that the docs-only
+ * track runs (see `tools/ci/docs-only-manifest.json`), so a pull request that changes
+ * nothing else is non-code.
+ */
+const FUNCTION_PAGES_DIRS = ['tools/function-pages/'];
+const FUNCTION_PAGES_FILES = ['tools/test/layout-allowlist.json'];
 
 /** Return whether a changed path counts as documentation-only for CI skipping. */
 export function isDocsOnlyPath(filePath) {
@@ -24,6 +36,22 @@ export function isDocsOnlyPath(filePath) {
   }
 
   if (path.endsWith('.md')) return true;
+
+  // Function-page tooling carries its own gates on the docs-only track: the manifest of
+  // tools/ci/docs-only-manifest.json runs the generator check, its tests and the doc-test
+  // when documentation gates run, and tools/test/check-layout.mjs covers the layout
+  // allowlist in Compile & Lint. A pull request whose only non-documentation changes are
+  // these paths is therefore non-code.
+  if (
+    FUNCTION_PAGES_DIRS.some((prefix) => path.startsWith(prefix)) ||
+    FUNCTION_PAGES_FILES.includes(path)
+  ) {
+    return true;
+  }
+
+  // Documentation assets under docs/: rendered pages, diagrams, workbook examples and
+  // report data tables. Code (.mjs, .ts), configuration and data that a gate or test
+  // reads (.json baselines, benchmark records, inventories) stay outside this list.
 
   // Documentation assets under docs/: rendered pages, diagrams, workbook examples and
   // report data tables. Code (.mjs, .ts), configuration and data that a gate or test

@@ -264,6 +264,81 @@ test('the docs gates run only for non-code diffs that change test-read Markdown'
   assert.equal(needsDocsGates(['README.md', 'core/src/index.ts']), false);
 });
 
+test('the function-pages tooling counts as documentation', () => {
+  for (const path of [
+    'tools/function-pages/generate-function-pages.mjs',
+    'tools/function-pages/generate-function-pages.test.mjs',
+    'tools/function-pages/doctest-function-pages.test.mjs',
+    'tools/test/layout-allowlist.json',
+  ]) {
+    assert.equal(isDocsOnlyPath(path), true, path);
+  }
+  assert.equal(
+    isDocsOnlyChange([
+      'docs/api/functions.md',
+      'tools/function-pages/generate-function-pages.mjs',
+      'tools/function-pages/doctest-function-pages.test.mjs',
+      'tools/test/layout-allowlist.json',
+      'changelog-fragments/ci.md',
+    ]),
+    true
+  );
+  assert.equal(isNonCodeChange(['tools/function-pages/generate-function-pages.mjs']), true);
+  assert.equal(
+    needsDocsGates(['tools/function-pages/generate-function-pages.mjs', '.gitignore']),
+    true
+  );
+});
+
+test('one code path beside the function-pages tooling makes the pull request code', () => {
+  const docs = [
+    'docs/api/functions.md',
+    'tools/function-pages/generate-function-pages.mjs',
+    'tools/test/layout-allowlist.json',
+    'changelog-fragments/ci.md',
+  ];
+  for (const extra of [
+    'tools/test/other.mjs',
+    'tools/ci/x.mjs',
+    '.github/workflows/ci.yml',
+    'package.json',
+    'bun.lock',
+    'functions/src/x.ts',
+  ]) {
+    assert.equal(isNonCodeChange([...docs, extra]), false, `${extra} must keep the full suite`);
+    assert.equal(isDocsOnlyChange([...docs, extra]), false, extra);
+  }
+  // The allowlist is matched as an exact file, not a prefix under tools/test/.
+  assert.equal(
+    isNonCodeChange([...docs, 'tools/test/layout-allowlist.json.bak']),
+    false,
+    'paths past the allowlist file stay code'
+  );
+});
+
+test('a non-pull_request event never classifies as non-code', async () => {
+  const script = fileURLToPath(new URL('../ci/classify-pr-changes.mjs', import.meta.url));
+  const result = await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [script], {
+      env: { ...process.env, GITHUB_EVENT_NAME: 'push', CHANGED_FILES: '' },
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.setEncoding('utf8').on('data', (chunk) => (stdout += chunk));
+    child.stderr.setEncoding('utf8').on('data', (chunk) => (stderr += chunk));
+    child.on('error', reject);
+    child.on('close', (code) => resolve({ code, stdout, stderr }));
+    child.stdin.end(
+      ['docs/api/functions.md', 'tools/function-pages/generate-function-pages.mjs'].join('\n')
+    );
+  });
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(
+    result.stdout,
+    'docs_only=false\nnon_code=false\ndocs_gates=false\ncompat_test_only=false\ncompat_source_only=false\n'
+  );
+});
 
 test('a changed-path list larger than the pipe buffer is read from stdin without EAGAIN', async () => {
   const script = fileURLToPath(new URL('../ci/classify-pr-changes.mjs', import.meta.url));
