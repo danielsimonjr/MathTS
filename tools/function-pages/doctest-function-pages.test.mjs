@@ -74,6 +74,8 @@ const scope = {
   ...coreFactorySubstrate,
   ...coreSpecial,
   ...core,
+  ...expr,
+  ...functions,
   ...trig,
   ...geo,
   ...statistics,
@@ -256,7 +258,17 @@ function endsIncomplete(text) {
  * @param {string[]} failures - Accumulated failure strings.
  */
 export function runBlock(block, label, failures) {
-  const lines = block.split('\n');
+  // Prettier wraps a method chain with the `.` on the next line. Join that continuation to
+  // the statement before it, as with a bracket-wrapped call.
+  const lines = [];
+  for (const line of block.split('\n')) {
+    const previous = lines[lines.length - 1];
+    if (/^\s*\./.test(line) && previous !== undefined && !previous.includes('// =>')) {
+      lines[lines.length - 1] = `${previous}\n${line}`;
+    } else {
+      lines.push(line);
+    }
+  }
   const body = [];
   let pending = null;
   let startLine = 0;

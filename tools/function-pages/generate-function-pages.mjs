@@ -81,6 +81,10 @@ export const CATEGORIES = [
   'statistics/families',
   'statistics/descriptive-measures',
   'statistics/distribution-functions',
+  'functions/numbertheory',
+  'functions/combinatorics',
+  'functions/scalar',
+  'functions/pde',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -114,35 +118,6 @@ export function selectedFunctions(inventory) {
       r.surfaces?.functionsExport === true &&
       wanted.has(`${r.package}/${r.category}`)
   );
-}
-
-/**
- * Maps each function name of one category to the file stem of its page.
- *
- * On a case-insensitive file system (Windows, macOS default) two names such as
- * `isInterior` and `isinterior` (or `HadamardMatrix` and `hadamardMatrix`) would otherwise
- * write to the same path. Each group of
- * names that fold to the same lower-cased key is sorted, the first keeps its name, and each
- * later one gets a `-2`, `-3`, ... suffix. A `-` is never valid in a function name, so the
- * suffix can never collide with a real name.
- *
- * @param {string[]} names - The function names of one category.
- * @returns {Map<string, string>} A map from each name to its file stem (name, unless a
- *   case-collision appends a numeric suffix).
- */
-export function fileStems(names) {
-  const byFold = new Map();
-  for (const name of names) {
-    const fold = name.toLowerCase();
-    if (!byFold.has(fold)) byFold.set(fold, []);
-    byFold.get(fold).push(name);
-  }
-  const stems = new Map();
-  for (const group of byFold.values()) {
-    group.sort();
-    group.forEach((name, index) => stems.set(name, index === 0 ? name : `${name}-${index + 1}`));
-  }
-  return stems;
 }
 
 /**
@@ -218,8 +193,14 @@ export function simplifyType(text) {
 /**
  * Renders one usage line per signature, prefixed with the function name.
  *
+ * A Promise-returning signature is written as a declaration, `function name(...): Promise<T>;`:
+ * the declaration form is read as a definition of the fence itself by the async-sample scanner
+ * (tests/docs/async-samples.test.ts), which otherwise flags the usage fence of every
+ * Promise-returning function as an unawaited call.
+ *
  * @param {object} record - A selected function record.
- * @returns {string[]} Usage lines such as `sin(a: number): number`.
+ * @returns {string[]} Usage lines such as `sin(a: number): number` or
+ *   `function runScalarSearch(problem: ScalarSearchRunProblem, options: ScalarSearchRunOptions): Promise<ScalarSearchResult>;`.
  */
 export function usageLines(record) {
   const signatures = Array.isArray(record.signatures) ? record.signatures : [];
@@ -290,6 +271,34 @@ export function seeAlsoNames(record, categoryFunctions, limit = 8) {
     .map((r) => r.name)
     .sort()
     .slice(0, limit);
+}
+
+/**
+ * Assigns a unique file stem to each name, disambiguating names that differ only by case.
+ *
+ * On a case-insensitive file system (Windows, macOS default) two names such as
+ * `HadamardMatrix` and `hadamardMatrix` would otherwise write to the same path. Each group of
+ * names that fold to the same lower-cased key is sorted, the first keeps its name, and each
+ * later one gets a `-2`, `-3`, ... suffix. A `-` is never valid in a function name, so the
+ * suffix can never collide with a real name.
+ *
+ * @param {string[]} names - The function names of one category.
+ * @returns {Map<string, string>} A map from each name to its file stem (name, unless a
+ *   case-collision appends a numeric suffix).
+ */
+export function fileStems(names) {
+  const byFold = new Map();
+  for (const name of names) {
+    const fold = name.toLowerCase();
+    if (!byFold.has(fold)) byFold.set(fold, []);
+    byFold.get(fold).push(name);
+  }
+  const stems = new Map();
+  for (const group of byFold.values()) {
+    group.sort();
+    group.forEach((name, index) => stems.set(name, index === 0 ? name : `${name}-${index + 1}`));
+  }
+  return stems;
 }
 
 /**
@@ -525,12 +534,33 @@ async function generate() {
 }
 
 /**
+ * Renders the facts block a page must hold, exactly as {@link writePage} writes it:
+ * the raw render run through the same Prettier pass, so a usage line Prettier wraps
+ * compares byte-equal against the committed page. Comparison stays strict.
+ *
+ * @param {string} path - Absolute path of the page, used to resolve the Prettier config.
+ * @param {object} record - A selected function record.
+ * @param {object} ctx - The context of the record's category, from {@link buildContext}.
+ * @returns {Promise<string>} The formatted facts block, without its markers.
+ */
+async function renderedPageBlock(path, record, ctx) {
+  const body = `${BEGIN}\n\n${renderFactsBlock(record, ctx)}\n${END}`;
+  const formatted = await formatMarkdown(body, path);
+  const start = formatted.indexOf(BEGIN);
+  const end = formatted.indexOf(END);
+  return formatted
+    .slice(start + BEGIN.length, end)
+    .replace(/^\n+/, '')
+    .replace(/\n+$/, '');
+}
+
+/**
  * Runs the check: fails when a generated block is stale, an expected page is missing, or a
  * page exists for a name that is no longer a covered function.
  *
- * @returns {string[]} The list of stale/missing/orphan problems (empty means clean).
+ * @returns {Promise<string[]>} The list of stale/missing/orphan problems (empty means clean).
  */
-export function checkPages() {
+export async function checkPages() {
   const ctx = buildContext(loadInventory());
   const problems = [];
   const expected = new Map();
@@ -545,7 +575,7 @@ export function checkPages() {
         continue;
       }
       const current = readGeneratedBlock(abs);
-      const want = renderFactsBlock(record, catCtx);
+      const want = await renderedPageBlock(abs, record, catCtx);
       if (current !== want) problems.push(`stale block: ${rel}`);
     }
   }
@@ -563,7 +593,7 @@ function isCheckMode(argv) {
 // Command entry point.
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
   if (isCheckMode(process.argv.slice(2))) {
-    const problems = checkPages();
+    const problems = await checkPages();
     if (problems.length > 0) {
       process.stderr.write(problems.join('\n') + '\n');
       process.exit(1);

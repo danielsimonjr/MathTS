@@ -21,7 +21,15 @@ import {
   usageLines,
 } from './generate-function-pages.mjs';
 
-/** Builds one minimal selected-function record. */
+/**
+ * Builds one minimal selected-function record.
+ *
+ * @param name - The function name.
+ * @param pkg - The package directory name.
+ * @param cat - The category.
+ * @param file - The source file, relative to the repo root.
+ * @returns {object} A minimal record shaped like an inventory record.
+ */
 function makeRecord({ name, pkg, cat, file }) {
   return {
     classification: 'function',
@@ -69,6 +77,8 @@ const EXPECTED_PER_CATEGORY = {
   'core/special-functions': 1,
   'core/decimal': 1,
   'core/collections': 1,
+  'functions/numbertheory': 144,
+  'functions/combinatorics': 128,
   'statistics/families': 241,
   'functions/finance': 28,
   'functions/composite': 17,
@@ -83,6 +93,8 @@ const EXPECTED_PER_CATEGORY = {
   'trigonometry/trig-factories': 19,
   'statistics/descriptive-measures': 148,
   'statistics/distribution-functions': 120,
+  'functions/scalar': 81,
+  'functions/pde': 114,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -211,6 +223,53 @@ test('Two categories get independent buckets and a per-category See Also scope',
   ok(block.includes('[`gamma`]'));
 });
 
+test('fileStems keeps both pages for names that differ only by case', () => {
+  deepEqual(
+    fileStems(['HadamardMatrix', 'hadamardMatrix', 'hadamard', 'alpha']),
+    new Map([
+      ['HadamardMatrix', 'HadamardMatrix'],
+      ['hadamardMatrix', 'hadamardMatrix-2'],
+      ['hadamard', 'hadamard'],
+      ['alpha', 'alpha'],
+    ])
+  );
+});
+
+test('fileStems is the identity map for names without a case collision', () => {
+  const names = ['sin', 'cos', 'tan'];
+  deepEqual(
+    fileStems(names),
+    new Map([
+      ['sin', 'sin'],
+      ['cos', 'cos'],
+      ['tan', 'tan'],
+    ])
+  );
+});
+
+test('usageLines writes a Promise-returning signature as a function declaration', () => {
+  const record = {
+    name: 'runScalarSearch',
+    signatures: [
+      '(problem: ScalarSearchRunProblem, options: ScalarSearchRunOptions): Promise<never>',
+    ],
+  };
+  deepEqual(usageLines(record), [
+    'function runScalarSearch(problem: ScalarSearchRunProblem, options: ScalarSearchRunOptions): Promise<never>;',
+  ]);
+});
+
+test('checkPages accepts a wrapped Promise-returning usage line as current', async () => {
+  // The declaration form is longer than Prettier's print width, so the committed block
+  // wraps the line; the expected block goes through the same Prettier pass, so the
+  // byte-equal comparison reads the wrapped line as current.
+  const ctx = buildContext(loadInventory());
+  const runScalarSearch = ctx.contexts.get('functions/scalar').byName.get('runScalarSearch');
+  const problems = (await checkPages()).filter((p) => p.includes('runScalarSearch'));
+  ok(runScalarSearch !== undefined);
+  deepEqual(problems, []);
+});
+
 test('simplifyType strips import(...) qualification', () => {
   equal(
     simplifyType('(a: import("@pkg").Complex): import("@pkg").Complex'),
@@ -227,6 +286,11 @@ test('usageLines writes a Promise-returning signature as a declaration', () => {
 test('usageLines prefixes the function name to each signature', () => {
   const record = { name: 'sin', signatures: ['(a: number): number'] };
   deepEqual(usageLines(record), ['sin(a: number): number']);
+  const async = {
+    name: 'encrypt',
+    signatures: ['(key: string, data: string): Promise<string>'],
+  };
+  deepEqual(usageLines(async), ['function encrypt(key: string, data: string): Promise<string>;']);
 });
 
 test('renderFactsBlock emits package, source, usage and a same-category see-also', () => {
@@ -241,6 +305,6 @@ test('renderFactsBlock emits package, source, usage and a same-category see-also
   ok(block.includes('**See Also:**'));
 });
 
-test('checkPages reports nothing when the committed pages are in sync', () => {
-  deepEqual(checkPages(), []);
+test('checkPages reports nothing when the committed pages are in sync', async () => {
+  deepEqual(await checkPages(), []);
 });
