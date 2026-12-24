@@ -4,6 +4,14 @@
     "functions/src/native": "active"
   },
   "accepted": {
+    "a-b": {
+      "reason": "First-letter buckets of the per-function reference pages (#3020): geometry/regions and the two functions categories share the bucket name.",
+      "paths": [
+        "docs/reference/functions/functions/combinatorics/a-b",
+        "docs/reference/functions/functions/numbertheory/a-b",
+        "docs/reference/functions/geometry/regions/a-b"
+      ]
+    },
     "algebra": {
       "reason": "Embedded help mirrors the algebra functions. Typed polynomial and symbolic operations sit apart from the algebra factories.",
       "paths": [
@@ -51,6 +59,13 @@
         "functions/src/wasm/bitwise"
       ]
     },
+    "c-e": {
+      "reason": "First-letter buckets of the functions/numbertheory and functions/combinatorics reference pages (#3020).",
+      "paths": [
+        "docs/reference/functions/functions/combinatorics/c-e",
+        "docs/reference/functions/functions/numbertheory/c-e"
+      ]
+    },
     "chain": {
       "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
       "paths": ["compat/tests/instance/chain", "core/src/factory-substrate/chain"]
@@ -69,8 +84,12 @@
       ]
     },
     "combinatorics": {
-      "reason": "Embedded help mirrors the combinatorics factories.",
-      "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
+      "reason": "Embedded help mirrors the combinatorics factories, and docs/reference/functions/functions/combinatorics holds their reference pages (#3020 wave 4).",
+      "paths": [
+        "expression/src/embeddedDocs/function/combinatorics",
+        "functions/src/combinatorics",
+        "docs/reference/functions/functions/combinatorics"
+      ]
     },
     "complex": {
       "reason": "Embedded help mirrors the complex factories, and compat's mathjs Complex adapters group under the same domain name; compat/tests/complex mirrors compat/src/complex and holds its tests. core/src/types/complex holds core's native Complex class and its kernels, and core/tests/types/complex mirrors it (#2757 PR #26).",
@@ -148,8 +167,13 @@
       ]
     },
     "functions": {
-      "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages (#3020).",
-      "paths": ["functions", "tools/benchmark/functions", "docs/reference/functions"]
+      "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages (#3020), and docs/reference/functions/functions holds the pages of the functions package categories.",
+      "paths": [
+        "functions",
+        "tools/benchmark/functions",
+        "docs/reference/functions",
+        "docs/reference/functions/functions"
+      ]
     },
     "geometry": {
       "reason": "Tests and embedded help mirror the geometry implementation, and compat's mathjs geometry adapters group under the same domain name; compat/tests/geometry mirrors compat/src/geometry and holds its tests. docs/reference/functions/geometry holds that package's reference pages (#3020).",
@@ -261,6 +285,14 @@
         "core/tests/types/matrix",
         "expression/src/embeddedDocs/function/matrix",
         "matrix"
+      ]
+    },
+    "numbertheory": {
+      "reason": "Number-theory reference pages share the category name with the functions source and tests (#3020 wave 4).",
+      "paths": [
+        "docs/reference/functions/functions/numbertheory",
+        "functions/src/numbertheory",
+        "functions/tests/numbertheory"
       ]
     },
     "numeric": {
@@ -473,6 +505,13 @@
       "paths": [
         "docs/reference/functions/core/collections/i",
         "docs/reference/functions/core/decimal/i"
+      ]
+    },
+    "i-l": {
+      "reason": "First-letter buckets of the per-function reference pages (#3020): geometry/regions and functions/numbertheory share the bucket name.",
+      "paths": [
+        "docs/reference/functions/functions/numbertheory/i-l",
+        "docs/reference/functions/geometry/regions/i-l"
       ]
     },
     "units": {

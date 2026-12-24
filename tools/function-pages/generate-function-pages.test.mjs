@@ -59,6 +59,8 @@ const EXPECTED_PER_CATEGORY = {
   'core/special-functions': 1,
   'core/decimal': 1,
   'core/collections': 1,
+  'functions/numbertheory': 144,
+  'functions/combinatorics': 128,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -144,6 +146,11 @@ test('simplifyType strips import(...) qualification', () => {
 test('usageLines prefixes the function name to each signature', () => {
   const record = { name: 'sin', signatures: ['(a: number): number'] };
   deepEqual(usageLines(record), ['sin(a: number): number']);
+  const async = {
+    name: 'encrypt',
+    signatures: ['(key: string, data: string): Promise<string>'],
+  };
+  deepEqual(usageLines(async), ['function encrypt(key: string, data: string): Promise<string>;']);
 });
 
 test('renderFactsBlock emits package, source, usage and a same-category see-also', () => {

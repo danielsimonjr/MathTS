@@ -20,6 +20,7 @@ import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as geo from '@danielsimonjr/mathts-geometry';
+import * as fns from '@danielsimonjr/mathts-functions';
 import * as core from '@danielsimonjr/mathts-core';
 import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
@@ -44,11 +45,13 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: the trigonometry, geometry and core (root,
- * `/internal`, `/factory-substrate` and `/special`) exports plus `Complex` and `BigNumber`.
- * `Math`, `Number`, `NaN` and `Infinity` are already globals of the function body. When the
- * root core surface and a subpath surface export the same name, the root surface wins: every
- * core-category example is written against the root surface.
+ * Names available to every example block: the functions, trigonometry, geometry and core
+ * (root, `/internal`, `/factory-substrate` and `/special`) exports plus `Complex` and
+ * `BigNumber`. `Math`, `Number`, `NaN` and `Infinity` are already globals of the function
+ * body. When the root core surface and a subpath surface export the same name, the root
+ * surface wins: every core-category example is written against the root surface. The
+ * functions surface is spread last, so a future name shared with a core surface resolves to
+ * the functions export.
  */
 const scope = {
   ...coreInternal,
@@ -57,6 +60,7 @@ const scope = {
   ...core,
   ...trig,
   ...geo,
+  ...fns,
   Complex,
   BigNumber,
 };
@@ -212,7 +216,17 @@ function bracketDepth(text) {
  * @param {string[]} failures - Accumulated failure strings.
  */
 function runBlock(block, label, failures) {
-  const lines = block.split('\n');
+  // Prettier wraps a method chain with the `.` on the next line. Join that continuation to
+  // the statement before it, as with a bracket-wrapped call.
+  const lines = [];
+  for (const line of block.split('\n')) {
+    const previous = lines[lines.length - 1];
+    if (/^\s*\./.test(line) && previous !== undefined && !previous.includes('// =>')) {
+      lines[lines.length - 1] = `${previous}\n${line}`;
+    } else {
+      lines.push(line);
+    }
+  }
   const body = [];
   let pending = null;
   let startLine = 0;
@@ -241,8 +255,23 @@ function runBlock(block, label, failures) {
     throw new SyntaxError(`${label}: example statement starting at line ${startLine} is left open`);
   }
 
-  const runner = new Function(...NAMES, '__check', body.join('\n'));
-  runner(...NAMES.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
+  // A page may name a local after a newly injected export (`const hull = ...` while the
+  // functions surface exports `hull`). The local shadows the export inside this block, so
+  // leave that name out of the parameter list instead of redeclaring it.
+  const local = new Set();
+  for (const match of body
+    .join('\n')
+    .matchAll(/\b(?:const|let|var|function|class)\s+([A-Za-z_$][\w$]*)/g)) {
+    local.add(match[1]);
+  }
+  const names = NAMES.filter((n) => !local.has(n));
+  let runner;
+  try {
+    runner = new Function(...names, '__check', body.join('\n'));
+  } catch (error) {
+    throw new SyntaxError(`${label}: ${error.message}`);
+  }
+  runner(...names.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);

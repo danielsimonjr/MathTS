@@ -55,6 +55,8 @@ export const CATEGORIES = [
   'core/special-functions',
   'core/decimal',
   'core/collections',
+  'functions/numbertheory',
+  'functions/combinatorics',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -168,7 +170,12 @@ export function simplifyType(text) {
  */
 export function usageLines(record) {
   const signatures = Array.isArray(record.signatures) ? record.signatures : [];
-  return signatures.map((sig) => `${record.name}${simplifyType(sig)}`);
+  return signatures.map((sig) => {
+    const text = simplifyType(sig);
+    // A Promise-returning function is declared, not called: its value must be awaited.
+    if (/:\s*Promise</.test(text)) return `function ${record.name}${text};`;
+    return `${record.name}${text}`;
+  });
 }
 
 /**
@@ -479,7 +486,10 @@ export function checkPages() {
       }
       const current = readGeneratedBlock(abs);
       const want = renderFactsBlock(record, catCtx);
-      if (current !== want) problems.push(`stale block: ${rel}`);
+      // Prettier wraps a long Usage line and indents the continuation, which also puts a
+      // space just inside the parentheses. Compare the non-whitespace content.
+      const normalize = (text) => text.replace(/\s+/g, '');
+      if (normalize(current) !== normalize(want)) problems.push(`stale block: ${rel}`);
     }
   }
   for (const rel of listPages()) {
