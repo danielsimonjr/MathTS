@@ -55,6 +55,7 @@ export const CATEGORIES = [
   'core/special-functions',
   'core/decimal',
   'core/collections',
+  'statistics/families',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */

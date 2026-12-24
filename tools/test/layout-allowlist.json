@@ -403,14 +403,40 @@
       "paths": ["functions/src/matrix-functions/spectral", "functions/src/signal/spectral"]
     },
     "statistics": {
-      "reason": "The statistics package owns the implementations. The functions statistics barrel re-exports the same bindings. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests.",
+      "reason": "The statistics package owns the implementations. The functions statistics barrel re-exports the same bindings. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests. docs/reference/functions/statistics holds that package's reference pages (#3020).",
       "paths": [
         "compat/src/statistics",
         "compat/tests/statistics",
         "expression/src/embeddedDocs/function/statistics",
         "functions/src/statistics",
         "functions/tests/statistics",
-        "statistics"
+        "statistics",
+        "docs/reference/functions/statistics"
+      ]
+    },
+    "families": {
+      "reason": "statistics/src/families holds the distribution-family implementations, and docs/reference/functions/statistics/families holds their reference pages (#3020 wave 4).",
+      "paths": ["statistics/src/families", "docs/reference/functions/statistics/families"]
+    },
+    "a-b": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/geometry/regions/a-b and docs/reference/functions/statistics/families/a-b each bucket the `a`-`b` function pages of one category (#3020 wave 4).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/a-b",
+        "docs/reference/functions/statistics/families/a-b"
+      ]
+    },
+    "s": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/geometry/regions/s and docs/reference/functions/statistics/families/s each bucket the `s` function pages of one category (#3020 wave 4).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/s",
+        "docs/reference/functions/statistics/families/s"
+      ]
+    },
+    "t-v": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/core/types/t-v and docs/reference/functions/statistics/families/t-v each bucket the `t`-`v` function pages of one category (#3020 wave 4).",
+      "paths": [
+        "docs/reference/functions/core/types/t-v",
+        "docs/reference/functions/statistics/families/t-v"
       ]
     },
     "symbolic": {

@@ -24,6 +24,7 @@ import * as core from '@danielsimonjr/mathts-core';
 import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
+import * as statistics from '@danielsimonjr/mathts-statistics';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 
 /** The directory that holds this test file. */
@@ -57,6 +58,7 @@ const scope = {
   ...core,
   ...trig,
   ...geo,
+  ...statistics,
   Complex,
   BigNumber,
 };

@@ -59,6 +59,7 @@ const EXPECTED_PER_CATEGORY = {
   'core/special-functions': 1,
   'core/decimal': 1,
   'core/collections': 1,
+  'statistics/families': 241,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
