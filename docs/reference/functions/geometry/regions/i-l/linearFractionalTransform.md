@@ -30,12 +30,12 @@ Linear fractional (projective) transform (Mathematica `LinearFractionalTransform
 ### Basic Examples
 
 ```ts
-const lft = linearFractionalTransform([
+const lftX = linearFractionalTransform([
   [2, 0, 1],
   [0, 2, 0],
   [0, 0, 1],
 ]);
-lft.apply([1, 1]); // => [3, 2]
+lftX.apply([1, 1]); // => [3, 2]
 ```
 
 ## See Also

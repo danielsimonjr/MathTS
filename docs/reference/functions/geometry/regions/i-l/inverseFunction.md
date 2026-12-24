@@ -31,12 +31,12 @@ Inverse of an LFT or a numeric function (Mathematica `InverseFunction` parity).
 ### Basic Examples
 
 ```ts
-const lft = linearFractionalTransform([
+const lftX = linearFractionalTransform([
   [2, 0, 1],
   [0, 2, 0],
   [0, 0, 1],
 ]);
-inverseFunction(lft).apply([3, 3]); // => [1, 1.5]
+inverseFunction(lftX).apply([3, 3]); // => [1, 1.5]
 ```
 
 ### Scope

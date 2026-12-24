@@ -29,12 +29,12 @@ Reusable affine transformation (Mathematica `TransformationFunction` parity).
 ### Basic Examples
 
 ```ts
-const tf = transformationFunction([
+const tfX = transformationFunction([
   [1, 0, 2],
   [0, 1, 0],
   [0, 0, 1],
 ]);
-tf.apply([1, 1]); // => [3, 1]
+tfX.apply([1, 1]); // => [3, 1]
 ```
 
 ## See Also

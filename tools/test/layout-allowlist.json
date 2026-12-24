@@ -149,7 +149,12 @@
     },
     "functions": {
       "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages (#3020).",
-      "paths": ["functions", "tools/benchmark/functions", "docs/reference/functions"]
+      "paths": [
+        "functions",
+        "tools/benchmark/functions",
+        "docs/reference/functions",
+        "docs/reference/functions/functions"
+      ]
     },
     "geometry": {
       "reason": "Tests and embedded help mirror the geometry implementation, and compat's mathjs geometry adapters group under the same domain name; compat/tests/geometry mirrors compat/src/geometry and holds its tests. docs/reference/functions/geometry holds that package's reference pages (#3020).",
@@ -252,6 +257,13 @@
       "reason": "Embedded help mirrors the logical factories.",
       "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
     },
+    "m-n": {
+      "reason": "Each documentation bucket directory holds one letter range of the per-function reference pages; the m-n buckets of the geometry regions category and the PDE category hold disjoint page sets (#3020).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/m-n",
+        "docs/reference/functions/functions/pde/m-n"
+      ]
+    },
     "matrix": {
       "reason": "The matrix package and embedded help share the domain name with core Range types and their tests, and compat's mathjs DenseMatrix/SparseMatrix adapters group under the same domain name; compat/tests/matrix mirrors compat/src/matrix and holds its tests.",
       "paths": [
@@ -277,6 +289,14 @@
     "ode": {
       "reason": "compat/src/ode holds compat's mathjs-compatible solveODE adapter (solveode.ts) and compat/tests/ode its tests; functions/src/numeric/ode holds the native ODE, DAE, DDE and parabolic PDE solvers and their shared step helpers (#2757 PR #37). Same domain name, one per package.",
       "paths": ["compat/src/ode", "compat/tests/ode", "functions/src/numeric/ode"]
+    },
+    "pde": {
+      "reason": "functions/src/pde holds the PDE model, finite-element and component implementations, functions/tests/pde their tests, and docs/reference/functions/functions/pde the per-function reference pages (#3020 wave 4).",
+      "paths": [
+        "functions/src/pde",
+        "functions/tests/pde",
+        "docs/reference/functions/functions/pde"
+      ]
     },
     "operations": {
       "reason": "Package-specific operations and their corresponding tests.",
@@ -350,6 +370,14 @@
         "matrix/scripts",
         "parallel/scripts",
         "statistics/scripts"
+      ]
+    },
+    "scalar": {
+      "reason": "functions/src/scalar holds the scalar-equation learning, compilation and differentiation stack, functions/tests/scalar their tests, and docs/reference/functions/functions/scalar the per-function reference pages (#3020 wave 4).",
+      "paths": [
+        "functions/src/scalar",
+        "functions/tests/scalar",
+        "docs/reference/functions/functions/scalar"
       ]
     },
     "security": {
