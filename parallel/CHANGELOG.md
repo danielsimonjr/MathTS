@@ -1,5 +1,17 @@
 # @danielsimonjr/mathts-parallel
 
+## 0.14.1
+
+### Patch Changes
+
+- 0f4f8ba: Bound worker-pool sizes, chunk loops, and matrix/FFT fan-out inputs, and reject unknown worker method names.
+- Updated dependencies [ddceace]
+- Updated dependencies [6818948]
+- Updated dependencies [ebbc3bb]
+- Updated dependencies [4eb63b5]
+- Updated dependencies [127063e]
+  - @danielsimonjr/mathts-core@0.33.1
+
 ## 0.14.0
 
 ### Minor Changes

@@ -1,5 +1,43 @@
 # @danielsimonjr/mathts-functions
 
+## 0.92.2
+
+### Patch Changes
+
+- dc30724: Classify long numeric and relation text in linear time.
+- 412a217: Harden GPU buffer-pool eviction, WebGL2 resource limits, shader op lookup, and matrix GPU batch/sync size handling.
+- 67906e4: Read long feet-inches, rewrite, and relation text in linear time.
+- 4eb63b5: Bound nextFastLen, prevFastLen, Erlang B/C, scaled Bessel recurrences, and sparse matrix exponential on inputs that previously ran without a finite limit.
+- f9c36c7: Use the shared sparse extent check in the sparse bridge, and keep the stricter random-model size check.
+- 2a004fc: Bound concat, kron, and dense tensor constructors by the existing allocation cap.
+- fa9883a: The namespace of a default `evaluate`, `compileExpr`, `parser` and `worksheet` holds math values and functions that are synchronous and stateless. The internal `factory_*` names, the objects that group functions (`math`, `scipyConstants`, `$UnitSystem`, the `typed*` groups) and the functions that change process-wide settings (`setUnitSystem`, `newUnitSystem`, `removeUnit`, `setExchangeRates`, `seedProbabilityRng`, `setRandomGeneratorState`, the pool functions, ...) are undefined names there. The host calls them directly, as before. An asynchronous function (`chiSquareTest`, `pageRank`, ...) throws a `TypeError` in the call instead of giving a promise that the expression cannot wait for. `{ unsafe: true }` is unchanged.
+- 6b248ff: When an expression reads a promise from the scope, or calls a function that returns one, the evaluator observes a rejection. A caller that ignores the result no longer ends the process. A caller that awaits the same promise still receives the rejection or the fulfilled value.
+- 0e77453: Check the linear text scanners against the patterns they replaced.
+- 127063e: Harden WASM scratch memory allocation, bridge input validation, and manifest filename lookup.
+- dc30724: Reject size arguments that would allocate or search past the documented matrix and sample limits.
+- d4b43d5: Compute large binomial coefficients with a split product, and run the compatibility decimal loop on native decimals so combinations and multinomial stay practical at the existing loop cap.
+- Updated dependencies [dc30724]
+- Updated dependencies [0f4f8ba]
+- Updated dependencies [ddceace]
+- Updated dependencies [412a217]
+- Updated dependencies [9dcac43]
+- Updated dependencies [6818948]
+- Updated dependencies [ebbc3bb]
+- Updated dependencies [4eb63b5]
+- Updated dependencies [f9c36c7]
+- Updated dependencies [d01d759]
+- Updated dependencies [6b248ff]
+- Updated dependencies [127063e]
+- Updated dependencies [dc30724]
+- Updated dependencies [d4b43d5]
+  - @danielsimonjr/mathts-matrix@0.16.1
+  - @danielsimonjr/mathts-statistics@0.8.1
+  - @danielsimonjr/mathts-parallel@0.14.1
+  - @danielsimonjr/mathts-core@0.33.1
+  - @danielsimonjr/mathts-gpu@0.5.1
+  - @danielsimonjr/mathts-trigonometry@0.3.1
+  - @danielsimonjr/mathts-expression@0.16.1
+
 ## 0.92.1
 
 ### Patch Changes

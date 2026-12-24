@@ -1,5 +1,17 @@
 # @danielsimonjr/mathts-expression
 
+## 0.16.1
+
+### Patch Changes
+
+- 6b248ff: When an expression reads a promise from the scope, or calls a function that returns one, the evaluator observes a rejection. A caller that ignores the result no longer ends the process. A caller that awaits the same promise still receives the rejection or the fulfilled value.
+- Updated dependencies [ddceace]
+- Updated dependencies [6818948]
+- Updated dependencies [ebbc3bb]
+- Updated dependencies [4eb63b5]
+- Updated dependencies [127063e]
+  - @danielsimonjr/mathts-core@0.33.1
+
 ## 0.16.0
 
 ### Minor Changes

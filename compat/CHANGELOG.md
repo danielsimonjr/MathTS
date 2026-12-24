@@ -1,5 +1,38 @@
 # @danielsimonjr/mathts-compat
 
+## 0.8.3
+
+### Patch Changes
+
+- 2a004fc: Bound concat, kron, and dense tensor constructors by the existing allocation cap.
+- e568224: Read long digit strings in the compatibility Complex constructor in linear time.
+- a962527: Keep the named compatibility evaluate, compile, and parser config read-only, matching MathJS.
+- 6b248ff: When an expression reads a promise from the scope, or calls a function that returns one, the evaluator observes a rejection. A caller that ignores the result no longer ends the process. A caller that awaits the same promise still receives the rejection or the fulfilled value.
+- d4b43d5: Compute large binomial coefficients with a split product, and run the compatibility decimal loop on native decimals so combinations and multinomial stay practical at the existing loop cap.
+- Updated dependencies [dc30724]
+- Updated dependencies [0f4f8ba]
+- Updated dependencies [ddceace]
+- Updated dependencies [412a217]
+- Updated dependencies [6818948]
+- Updated dependencies [ebbc3bb]
+- Updated dependencies [67906e4]
+- Updated dependencies [4eb63b5]
+- Updated dependencies [f9c36c7]
+- Updated dependencies [2a004fc]
+- Updated dependencies [fa9883a]
+- Updated dependencies [6b248ff]
+- Updated dependencies [0e77453]
+- Updated dependencies [127063e]
+- Updated dependencies [dc30724]
+- Updated dependencies [d4b43d5]
+  - @danielsimonjr/mathts-functions@0.92.2
+  - @danielsimonjr/mathts-matrix@0.16.1
+  - @danielsimonjr/mathts-numbers@0.4.1
+  - @danielsimonjr/mathts-statistics@0.8.1
+  - @danielsimonjr/mathts-parallel@0.14.1
+  - @danielsimonjr/mathts-core@0.33.1
+  - @danielsimonjr/mathts-expression@0.16.1
+
 ## 0.8.2
 
 ### Patch Changes

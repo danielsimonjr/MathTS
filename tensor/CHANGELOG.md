@@ -1,5 +1,22 @@
 # @danielsimonjr/mathts-tensor
 
+## 0.6.1
+
+### Patch Changes
+
+- 2a004fc: Bound concat, kron, and dense tensor constructors by the existing allocation cap.
+- Updated dependencies [dc30724]
+- Updated dependencies [ddceace]
+- Updated dependencies [412a217]
+- Updated dependencies [6818948]
+- Updated dependencies [ebbc3bb]
+- Updated dependencies [4eb63b5]
+- Updated dependencies [f9c36c7]
+- Updated dependencies [127063e]
+- Updated dependencies [dc30724]
+  - @danielsimonjr/mathts-matrix@0.16.1
+  - @danielsimonjr/mathts-core@0.33.1
+
 ## 0.6.0
 
 ### Minor Changes

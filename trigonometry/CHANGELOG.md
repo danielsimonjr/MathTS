@@ -1,5 +1,23 @@
 # @danielsimonjr/mathts-trigonometry
 
+## 0.3.1
+
+### Patch Changes
+
+- 9dcac43: Read fromDMS degree text in linear time.
+- d01d759: Check the linear fromDMS scan against the previous DMS patterns.
+- Updated dependencies [dc30724]
+- Updated dependencies [ddceace]
+- Updated dependencies [412a217]
+- Updated dependencies [6818948]
+- Updated dependencies [ebbc3bb]
+- Updated dependencies [4eb63b5]
+- Updated dependencies [f9c36c7]
+- Updated dependencies [127063e]
+- Updated dependencies [dc30724]
+  - @danielsimonjr/mathts-matrix@0.16.1
+  - @danielsimonjr/mathts-core@0.33.1
+
 ## 0.3.0
 
 ### Minor Changes

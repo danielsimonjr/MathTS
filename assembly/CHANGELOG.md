@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-wasm
 
+## 0.6.1
+
+### Patch Changes
+
+- 8ce9107: Add bounds, integer overflow, aliasing, and termination guards across AssemblyScript kernels.
+
 ## 0.6.0
 
 ### Minor Changes
