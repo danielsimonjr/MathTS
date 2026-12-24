@@ -55,7 +55,6 @@ test('documentation assets outside docs/, and code or data under docs/, are not 
   for (const path of [
     'examples/lightspeed.html',
     'examples/lightspeed.mtsw',
-    'tools/benchmark/gpu/bench-3way.html',
     'docs/Architecture/duplicate-baseline.json',
     'docs/Architecture/functions-layers-baseline.json',
     'docs/Architecture/Workbook/tsconfig.json',
@@ -66,10 +65,6 @@ test('documentation assets outside docs/, and code or data under docs/, are not 
     assert.equal(isDocsOnlyPath(path), false, path);
   }
   assert.equal(isDocsOnlyChange(['docs/reference/functions.html', 'functions/src/a.ts']), false);
-  assert.equal(
-    isDocsOnlyChange(['docs/reference/functions.html', 'tools/generate-functions-reference.mjs']),
-    false
-  );
   assert.equal(isDocsOnlyChange(['docs/reference/functions.html', '.changeset/patch.md']), false);
 });
 
@@ -84,17 +79,15 @@ test('code and workflow paths are not documentation', () => {
     '',
     'core/src/index.ts',
     'functions/tests/foo.test.ts',
-    'tools/test/ci-step.mjs',
     'tools/ci/classify-pr-changes.mjs',
     'tools/ci/README.md',
+    'tools/ci/run-docs-only-tests.mjs',
     '.github/workflows/ci.yml',
     '.github/workflows/README.md',
     'package.json',
     'bun.lock',
     'tsconfig.base.json',
     'assembly/src/index.ts',
-    'tools/test/export-lock.json',
-    'tools/test/bundle-budget.json',
     'vitest.config.ts',
   ]) {
     assert.equal(isDocsOnlyPath(path), false, path);
@@ -264,6 +257,82 @@ test('the docs gates run only for non-code diffs that change test-read Markdown'
   assert.equal(needsDocsGates(['README.md', 'core/src/index.ts']), false);
 });
 
+test('tooling under tools/ counts as documentation', () => {
+  for (const path of [
+    'tools/function-pages/generate-function-pages.mjs',
+    'tools/function-pages/generate-function-pages.test.mjs',
+    'tools/function-pages/doctest-function-pages.test.mjs',
+    'tools/generate-landing-site.mjs',
+    'tools/sync-readme-functions-stats.mjs',
+    'tools/test/foo.mjs',
+    'tools/test/foo.test.mjs',
+    'tools/test/layout-allowlist.json',
+    'tools/test/bundle-budget.json',
+    'tools/test/ci-step.mjs',
+  ]) {
+    assert.equal(isDocsOnlyPath(path), true, path);
+  }
+  const toolPr = [
+    'docs/api/functions.md',
+    'tools/function-pages/generate-function-pages.mjs',
+    'tools/test/foo.mjs',
+    'tools/generate-landing-site.mjs',
+    'changelog-fragments/ci.md',
+  ];
+  assert.equal(isDocsOnlyChange(toolPr), true);
+  assert.equal(isNonCodeChange(toolPr), true);
+  assert.equal(needsDocsGates(toolPr), true);
+  assert.equal(isNonCodeChange(['tools/generate-landing-site.mjs']), true);
+  assert.equal(isNonCodeChange(['tools/generate-landing-site.mjs', '.gitignore']), true);
+});
+
+test('one code path beside the tooling makes the pull request code', () => {
+  const toolPr = [
+    'docs/api/functions.md',
+    'tools/function-pages/generate-function-pages.mjs',
+    'tools/test/foo.mjs',
+    'tools/generate-landing-site.mjs',
+    'changelog-fragments/ci.md',
+  ];
+  for (const extra of [
+    'tools/ci/x.mjs',
+    '.github/workflows/ci.yml',
+    'package.json',
+    'bun.lock',
+    'functions/src/x.ts',
+  ]) {
+    assert.equal(isNonCodeChange([...toolPr, extra]), false, `${extra} must keep the full suite`);
+    assert.equal(isDocsOnlyChange([...toolPr, extra]), false, extra);
+  }
+  // tools/ci/ stays code as a directory; the rule is not a list of allowlisted files.
+  assert.equal(
+    isNonCodeChange([...toolPr, 'tools/ci/classify-pr-changes.mjs']),
+    false,
+    'tools/ci/ files keep the full suite'
+  );
+});
+
+test('a non-pull_request event never classifies as non-code', async () => {
+  const script = fileURLToPath(new URL('../ci/classify-pr-changes.mjs', import.meta.url));
+  const result = await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [script], {
+      env: { ...process.env, GITHUB_EVENT_NAME: 'push', CHANGED_FILES: '' },
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.setEncoding('utf8').on('data', (chunk) => (stdout += chunk));
+    child.stderr.setEncoding('utf8').on('data', (chunk) => (stderr += chunk));
+    child.on('error', reject);
+    child.on('close', (code) => resolve({ code, stdout, stderr }));
+    child.stdin.end(['docs/api/functions.md', 'tools/generate-landing-site.mjs'].join('\n'));
+  });
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(
+    result.stdout,
+    'docs_only=false\nnon_code=false\ndocs_gates=false\ncompat_test_only=false\ncompat_source_only=false\n'
+  );
+});
 
 test('a changed-path list larger than the pipe buffer is read from stdin without EAGAIN', async () => {
   const script = fileURLToPath(new URL('../ci/classify-pr-changes.mjs', import.meta.url));

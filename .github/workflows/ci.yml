@@ -706,8 +706,14 @@ jobs:
         run: bun run build
 
       # Documentation and README samples are not inert: run the pinned docs gate subset.
+      # The runner reads the changed-file list from this diff, so a tools-only pull request
+      # gets its own node test and a scoped prettier and oxlint pass beside the manifest
+      # gates (fail-closed: an unreadable diff runs every tools/test node test instead).
       - name: Documentation gates (non-code pull requests that change documentation)
         if: steps.changes.outputs.docs_gates == 'true' && matrix.node-version == '22.x'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node tools/ci/run-docs-only-tests.mjs
 
       # Every package's tests under vitest on the matrix Node, plus the root suites
