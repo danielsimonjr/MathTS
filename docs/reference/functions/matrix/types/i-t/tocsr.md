@@ -1,0 +1,55 @@
+# tocsr
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-matrix`](https://www.npmjs.com/package/@danielsimonjr/mathts-matrix)
+
+**Source:** [`matrix/src/types/sparse-formats/formats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/matrix/src/types/sparse-formats/formats.ts)
+
+**Surfaces:** functions export
+
+**Usage**
+
+```ts
+tocsr(input: SparseMatrixInput): CsrMatrix
+```
+
+**See Also:** [`issparse`](issparse.md) · [`isspmatrix`](isspmatrix.md) · [`tobsr`](tobsr.md) · [`tocoo`](tocoo.md) · [`tocsc`](tocsc.md) · [`todia`](todia.md) · [`todok`](todok.md) · [`tolil`](tolil.md)
+<!-- END GENERATED -->
+
+Convert a sparse matrix, dense matrix, or 2-D array to Compressed Sparse Row (CSR).
+
+## Details
+
+- Accepts any sparse format class, a `DenseMatrix`, or a nested `number[][]`.
+- Returns a `CsrMatrix` (also a `SparseMatrix`) with `format` `'csr'`; explicit zeros are dropped.
+
+## Examples
+
+### Basic Examples
+
+```ts
+tocsr([
+  [0, 1],
+  [2, 0],
+]).format; // => 'csr'
+tocsr([
+  [0, 1],
+  [2, 0],
+]).toArray(); // => [[0, 1], [2, 0]]
+```
+
+### Scope
+
+```ts
+tocsr(
+  todia([
+    [4, 0],
+    [0, 3],
+  ])
+).toArray(); // => [[4, 0], [0, 3]]
+```
+
+## See Also
+
+`tocsc`, `tocoo`, `todok`, `tolil`, `todia`, and `tobsr`.

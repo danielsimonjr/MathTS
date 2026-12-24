@@ -42,8 +42,11 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * The `package/category` pairs the generator covers. Wave 1 covers the trigonometry
- * dispatch family, wave 2 the geometry regions, wave 3 the core categories. Add a new
- * pair to extend the pages to another category.
+ * dispatch family; wave 2 the geometry `regions` category; wave 3 the core, functions,
+ * matrix, expression and remaining geometry categories (including the `(root)`
+ * pseudo-category of a package's top-level exports); waves 3 and later also add the
+ * arithmetic families and the trigonometry factories. Add a new pair to extend the pages
+ * to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -55,6 +58,29 @@ export const CATEGORIES = [
   'core/special-functions',
   'core/decimal',
   'core/collections',
+  'functions/finance',
+  'functions/composite',
+  'functions/support',
+  'matrix/types',
+  'matrix/bridge',
+  'matrix/(root)',
+  'expression/scalar-tree',
+  'arithmetic/ufuncs',
+  'arithmetic/arith-dispatch',
+  'arithmetic/arith-factories',
+  'trigonometry/trig-factories',
+  'geometry/(root)',
+  'geometry/hulls-tessellation',
+  'geometry/intersections',
+  'geometry/polygons-predicates',
+  'geometry/polyshape',
+  'geometry/shapes',
+  'geometry/spatial',
+  'geometry/transforms',
+  'geometry/triangulation',
+  'statistics/families',
+  'statistics/descriptive-measures',
+  'statistics/distribution-functions',
   'functions/numbertheory',
   'functions/combinatorics',
 ];
@@ -90,6 +116,35 @@ export function selectedFunctions(inventory) {
       r.surfaces?.functionsExport === true &&
       wanted.has(`${r.package}/${r.category}`)
   );
+}
+
+/**
+ * Maps each function name of one category to the file stem of its page.
+ *
+ * On a case-insensitive file system (Windows, macOS default) two names such as
+ * `isInterior` and `isinterior` (or `HadamardMatrix` and `hadamardMatrix`) would otherwise
+ * write to the same path. Each group of
+ * names that fold to the same lower-cased key is sorted, the first keeps its name, and each
+ * later one gets a `-2`, `-3`, ... suffix. A `-` is never valid in a function name, so the
+ * suffix can never collide with a real name.
+ *
+ * @param {string[]} names - The function names of one category.
+ * @returns {Map<string, string>} A map from each name to its file stem (name, unless a
+ *   case-collision appends a numeric suffix).
+ */
+export function fileStems(names) {
+  const byFold = new Map();
+  for (const name of names) {
+    const fold = name.toLowerCase();
+    if (!byFold.has(fold)) byFold.set(fold, []);
+    byFold.get(fold).push(name);
+  }
+  const stems = new Map();
+  for (const group of byFold.values()) {
+    group.sort();
+    group.forEach((name, index) => stems.set(name, index === 0 ? name : `${name}-${index + 1}`));
+  }
+  return stems;
 }
 
 /**
@@ -171,10 +226,10 @@ export function simplifyType(text) {
 export function usageLines(record) {
   const signatures = Array.isArray(record.signatures) ? record.signatures : [];
   return signatures.map((sig) => {
-    const text = simplifyType(sig);
-    // A Promise-returning function is declared, not called: its value must be awaited.
-    if (/:\s*Promise</.test(text)) return `function ${record.name}${text};`;
-    return `${record.name}${text}`;
+    const line = `${record.name}${simplifyType(sig)}`;
+    // A Promise-returning signature is written as a declaration, `function name(...): Promise<T>`,
+    // so the Usage fence does not read as an unawaited call (tests/docs/async-samples.test.ts).
+    return /\):\s*Promise</.test(line) ? `function ${line};` : line;
   });
 }
 
@@ -243,11 +298,16 @@ export function seeAlsoNames(record, categoryFunctions, limit = 8) {
  * Computes the path of a page relative to the pages root, including its bucket sub-folder.
  *
  * @param {object} record - A selected function record.
- * @param {Map<string, string>} nameToDir - A map from function name to bucket directory.
+ * @param {object} ctx - The context of the record's category, from {@link buildContext}.
  * @returns {string} The path such as `trigonometry/trig-dispatch/a/sin.md`.
  */
-export function pagePath(record, nameToDir) {
-  return join(record.package, record.category, nameToDir.get(record.name), `${record.name}.md`);
+export function pagePath(record, ctx) {
+  return join(
+    record.package,
+    record.category,
+    ctx.nameToDir.get(record.name),
+    `${ctx.stemBy.get(record.name)}.md`
+  );
 }
 
 /**
@@ -294,9 +354,9 @@ export function renderFactsBlock(record, ctx) {
   }
   const seeAlso = seeAlsoNames(record, ctx.functions);
   if (seeAlso.length > 0) {
-    const fromDir = dirname(pagePath(record, ctx.nameToDir));
+    const fromDir = dirname(pagePath(record, ctx));
     const links = seeAlso.map((name) => {
-      const target = pagePath(ctx.byName.get(name), ctx.nameToDir);
+      const target = pagePath(ctx.byName.get(name), ctx);
       return `[\`${name}\`](${relativeLink(fromDir, target)})`;
     });
     lines.push('');
@@ -322,7 +382,7 @@ export function renderIndex(ctx) {
     lines.push(`## ${bucket.dir}`);
     lines.push('');
     for (const name of bucket.names) {
-      const target = `${bucket.dir}/${name}.md`;
+      const target = `${bucket.dir}/${ctx.stemBy.get(name)}.md`;
       lines.push(`- [\`${name}\`](${target})`);
     }
     lines.push('');
@@ -356,6 +416,7 @@ export function buildContext(inventory) {
       for (const name of bucket.names) nameToDir.set(name, bucket.dir);
     }
     const byName = new Map(categoryFunctions.map((r) => [r.name, r]));
+    const stemBy = fileStems(categoryFunctions.map((r) => r.name));
     categoryContexts.set(category, {
       inventory,
       category,
@@ -363,6 +424,7 @@ export function buildContext(inventory) {
       buckets,
       nameToDir,
       byName,
+      stemBy,
     });
   }
   return { inventory, functions, categories, contexts: categoryContexts };
@@ -389,7 +451,7 @@ async function formatMarkdown(content, path) {
  * @param {object} ctx - The context of the record's category, from {@link buildContext}.
  */
 export async function writePage(record, ctx) {
-  const path = join(PAGES_ROOT, pagePath(record, ctx.nameToDir));
+  const path = join(PAGES_ROOT, pagePath(record, ctx));
   const block = renderFactsBlock(record, ctx);
   // Prettier puts a blank line after an HTML comment, so the block opens with one;
   // otherwise lint-staged's prettier and this generator would rewrite each other.
@@ -465,19 +527,40 @@ async function generate() {
 }
 
 /**
+ * Renders the facts block a page must hold, exactly as {@link writePage} writes it:
+ * the raw render run through the same Prettier pass, so a usage line Prettier wraps
+ * compares byte-equal against the committed page. Comparison stays strict.
+ *
+ * @param {string} path - Absolute path of the page, used to resolve the Prettier config.
+ * @param {object} record - A selected function record.
+ * @param {object} ctx - The context of the record's category, from {@link buildContext}.
+ * @returns {Promise<string>} The formatted facts block, without its markers.
+ */
+async function renderedPageBlock(path, record, ctx) {
+  const body = `${BEGIN}\n\n${renderFactsBlock(record, ctx)}\n${END}`;
+  const formatted = await formatMarkdown(body, path);
+  const start = formatted.indexOf(BEGIN);
+  const end = formatted.indexOf(END);
+  return formatted
+    .slice(start + BEGIN.length, end)
+    .replace(/^\n+/, '')
+    .replace(/\n+$/, '');
+}
+
+/**
  * Runs the check: fails when a generated block is stale, an expected page is missing, or a
  * page exists for a name that is no longer a covered function.
  *
- * @returns {string[]} The list of stale/missing/orphan problems (empty means clean).
+ * @returns {Promise<string[]>} The list of stale/missing/orphan problems (empty means clean).
  */
-export function checkPages() {
+export async function checkPages() {
   const ctx = buildContext(loadInventory());
   const problems = [];
   const expected = new Map();
   for (const category of ctx.categories) {
     const catCtx = ctx.contexts.get(category);
     for (const record of catCtx.functions) {
-      const rel = pagePath(record, catCtx.nameToDir).replace(/\\/g, '/');
+      const rel = pagePath(record, catCtx).replace(/\\/g, '/');
       expected.set(rel, record);
       const abs = join(PAGES_ROOT, rel);
       if (!existsSync(abs)) {
@@ -485,11 +568,8 @@ export function checkPages() {
         continue;
       }
       const current = readGeneratedBlock(abs);
-      const want = renderFactsBlock(record, catCtx);
-      // Prettier wraps a long Usage line and indents the continuation, which also puts a
-      // space just inside the parentheses. Compare the non-whitespace content.
-      const normalize = (text) => text.replace(/\s+/g, '');
-      if (normalize(current) !== normalize(want)) problems.push(`stale block: ${rel}`);
+      const want = await renderedPageBlock(abs, record, catCtx);
+      if (current !== want) problems.push(`stale block: ${rel}`);
     }
   }
   for (const rel of listPages()) {
@@ -506,7 +586,7 @@ function isCheckMode(argv) {
 // Command entry point.
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
   if (isCheckMode(process.argv.slice(2))) {
-    const problems = checkPages();
+    const problems = await checkPages();
     if (problems.length > 0) {
       process.stderr.write(problems.join('\n') + '\n');
       process.exit(1);

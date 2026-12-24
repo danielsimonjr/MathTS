@@ -4,12 +4,18 @@
     "functions/src/native": "active"
   },
   "accepted": {
-    "a-b": {
-      "reason": "First-letter buckets of the per-function reference pages (#3020): geometry/regions and the two functions categories share the bucket name.",
+    "(root)": {
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under two packages: docs/reference/functions/geometry/(root) and docs/reference/functions/matrix/(root) (#3020 wave 3).",
       "paths": [
-        "docs/reference/functions/functions/combinatorics/a-b",
-        "docs/reference/functions/functions/numbertheory/a-b",
-        "docs/reference/functions/geometry/regions/a-b"
+        "docs/reference/functions/geometry/(root)",
+        "docs/reference/functions/matrix/(root)"
+      ]
+    },
+    "a-n": {
+      "reason": "The generated reference pages bucket a category's functions by first letter, so the `a-n` bucket recurs under two categories: geometry/shapes/a-n and functions/finance/a-n (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/geometry/shapes/a-n",
+        "docs/reference/functions/functions/finance/a-n"
       ]
     },
     "algebra": {
@@ -21,11 +27,26 @@
       ]
     },
     "arithmetic": {
-      "reason": "The embedded help and functions tests follow the arithmetic package categories.",
+      "reason": "The embedded help, functions tests, and reference pages follow the arithmetic package categories.",
       "paths": [
         "arithmetic",
         "expression/src/embeddedDocs/function/arithmetic",
-        "functions/tests/arithmetic"
+        "functions/tests/arithmetic",
+        "docs/reference/functions/arithmetic"
+      ]
+    },
+    "arith-dispatch": {
+      "reason": "arithmetic/src/arith-dispatch holds the typed arithmetic dispatch, and docs/reference/functions/arithmetic/arith-dispatch holds its reference pages (#3020 wave 3).",
+      "paths": [
+        "arithmetic/src/arith-dispatch",
+        "docs/reference/functions/arithmetic/arith-dispatch"
+      ]
+    },
+    "arith-factories": {
+      "reason": "arithmetic/src/arith-factories holds the arithmetic factory creators, and docs/reference/functions/arithmetic/arith-factories holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "arithmetic/src/arith-factories",
+        "docs/reference/functions/arithmetic/arith-factories"
       ]
     },
     "arithmetic-and-rounding": {
@@ -59,11 +80,38 @@
         "functions/src/wasm/bitwise"
       ]
     },
+    "bridge": {
+      "reason": "matrix/src/bridge holds the matrix factory bridges, and docs/reference/functions/matrix/bridge holds their reference pages (#3020 wave 3).",
+      "paths": ["docs/reference/functions/matrix/bridge", "matrix/src/bridge"]
+    },
+    "c": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under several categories: geometry/regions/c, trigonometry/trig-factories/c and matrix/bridge/c (#3020 waves 2 and 3).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/c",
+        "docs/reference/functions/trigonometry/trig-factories/c",
+        "docs/reference/functions/matrix/bridge/c"
+      ]
+    },
     "c-e": {
-      "reason": "First-letter buckets of the functions/numbertheory and functions/combinatorics reference pages (#3020).",
+      "reason": "The reference-page letter buckets hold one folder per category, so the `c-e` bucket recurs across categories (#3020): docs/reference/functions/functions/combinatorics/c-e and docs/reference/functions/functions/numbertheory/c-e (from this branch) plus docs/reference/functions/statistics/distribution-functions/c-e (from origin/main).",
       "paths": [
         "docs/reference/functions/functions/combinatorics/c-e",
-        "docs/reference/functions/functions/numbertheory/c-e"
+        "docs/reference/functions/functions/numbertheory/c-e",
+        "docs/reference/functions/statistics/distribution-functions/c-e"
+      ]
+    },
+    "m-o": {
+      "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/functions/numbertheory/m-o and docs/reference/functions/statistics/descriptive-measures/m-o hold the same letter range of different categories (#3020; numbertheory from this branch, descriptive-measures from origin/main).",
+      "paths": [
+        "docs/reference/functions/functions/numbertheory/m-o",
+        "docs/reference/functions/statistics/descriptive-measures/m-o"
+      ]
+    },
+    "p-q": {
+      "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/functions/numbertheory/p-q and docs/reference/functions/statistics/families/p-q hold the same letter range of different categories (#3020; numbertheory from this branch, families from origin/main).",
+      "paths": [
+        "docs/reference/functions/functions/numbertheory/p-q",
+        "docs/reference/functions/statistics/families/p-q"
       ]
     },
     "chain": {
@@ -102,6 +150,14 @@
         "functions/src/complex"
       ]
     },
+    "composite": {
+      "reason": "functions/src/composite holds the composite matrix factories and functions/tests/composite mirrors it; docs/reference/functions/functions/composite holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/functions/composite",
+        "functions/src/composite",
+        "functions/tests/composite"
+      ]
+    },
     "core": {
       "reason": "Documentation, embedded help and benchmarks mirror the core package, and docs/reference/functions/core holds the core reference pages (#3020 wave 3).",
       "paths": [
@@ -132,12 +188,13 @@
       "paths": ["docs/migration/examples", "examples"]
     },
     "expression": {
-      "reason": "Embedded help mirrors the expression package, and compat's mathjs expression adapters (parse, nodes, transforms, symbolic algebra) group under the same domain name; compat/tests/expression mirrors compat/src/expression and holds its tests.",
+      "reason": "Embedded help mirrors the expression package, and compat's mathjs expression adapters (parse, nodes, transforms, symbolic algebra) group under the same domain name; compat/tests/expression mirrors compat/src/expression and holds its tests. docs/reference/functions/expression holds the expression package's reference pages (#3020).",
       "paths": [
         "compat/src/expression",
         "compat/tests/expression",
         "expression",
-        "expression/src/embeddedDocs/function/expression"
+        "expression/src/embeddedDocs/function/expression",
+        "docs/reference/functions/expression"
       ]
     },
     "factories": {
@@ -151,6 +208,14 @@
         "functions/tests/fixtures",
         "parallel/tests/workerpool/fixtures",
         "trigonometry/tests/fixtures"
+      ]
+    },
+    "finance": {
+      "reason": "functions/src/finance holds the finance implementations and functions/tests/finance mirrors it; docs/reference/functions/functions/finance holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/functions/finance",
+        "functions/src/finance",
+        "functions/tests/finance"
       ]
     },
     "format": {
@@ -167,7 +232,7 @@
       ]
     },
     "functions": {
-      "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages (#3020), and docs/reference/functions/functions holds the pages of the functions package categories.",
+      "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages, and docs/reference/functions/functions holds that package's own reference pages (#3020; wave 3 from origin/main, wave 4 from this branch).",
       "paths": [
         "functions",
         "tools/benchmark/functions",
@@ -277,14 +342,15 @@
       "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
     },
     "matrix": {
-      "reason": "The matrix package and embedded help share the domain name with core Range types and their tests, and compat's mathjs DenseMatrix/SparseMatrix adapters group under the same domain name; compat/tests/matrix mirrors compat/src/matrix and holds its tests.",
+      "reason": "The matrix package and embedded help share the domain name with core Range types and their tests, and compat's mathjs DenseMatrix/SparseMatrix adapters group under the same domain name; compat/tests/matrix mirrors compat/src/matrix and holds its tests. docs/reference/functions/matrix holds the matrix package's reference pages (#3020).",
       "paths": [
         "compat/src/matrix",
         "compat/tests/matrix",
         "core/src/types/matrix",
         "core/tests/types/matrix",
         "expression/src/embeddedDocs/function/matrix",
-        "matrix"
+        "matrix",
+        "docs/reference/functions/matrix"
       ]
     },
     "numbertheory": {
@@ -338,6 +404,13 @@
         "functions/tests/parity"
       ]
     },
+    "p-t": {
+      "reason": "The generated reference pages bucket a category's functions by first letter, so the `p-t` bucket recurs under two categories: geometry/polyshape/p-t and functions/finance/p-t (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/geometry/polyshape/p-t",
+        "docs/reference/functions/functions/finance/p-t"
+      ]
+    },
     "powers-roots": {
       "reason": "The functions tests mirror the arithmetic factory folder for powers and roots.",
       "paths": [
@@ -371,6 +444,14 @@
     "rounding": {
       "reason": "The functions tests mirror the arithmetic factory folder for rounding.",
       "paths": ["arithmetic/src/arith-factories/rounding", "functions/tests/arithmetic/rounding"]
+    },
+    "scalar-tree": {
+      "reason": "expression/src/scalar-tree holds the scalar operator registry and expression/tests/scalar-tree mirrors it; docs/reference/functions/expression/scalar-tree holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/expression/scalar-tree",
+        "expression/src/scalar-tree",
+        "expression/tests/scalar-tree"
+      ]
     },
     "scripts": {
       "reason": "Workflow and package scripts are local to their owners.",
@@ -435,14 +516,62 @@
       "paths": ["functions/src/matrix-functions/spectral", "functions/src/signal/spectral"]
     },
     "statistics": {
-      "reason": "The statistics package owns the implementations. The functions statistics barrel re-exports the same bindings. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests.",
+      "reason": "The statistics package owns the implementations. The functions statistics barrel re-exports the same bindings. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests. docs/reference/functions/statistics holds those packages' reference pages (#3020; wave 3 from origin/main, wave 4 statistics categories from this branch).",
       "paths": [
         "compat/src/statistics",
         "compat/tests/statistics",
         "expression/src/embeddedDocs/function/statistics",
         "functions/src/statistics",
         "functions/tests/statistics",
-        "statistics"
+        "statistics",
+        "docs/reference/functions/statistics"
+      ]
+    },
+    "families": {
+      "reason": "statistics/src/families holds the distribution-family implementations, and docs/reference/functions/statistics/families holds their reference pages (#3020 wave 4).",
+      "paths": ["statistics/src/families", "docs/reference/functions/statistics/families"]
+    },
+    "a-b": {
+      "reason": "First-letter bucket folders for four reference categories: docs/reference/functions/geometry/regions/a-b, docs/reference/functions/functions/combinatorics/a-b, docs/reference/functions/functions/numbertheory/a-b and docs/reference/functions/statistics/families/a-b bucket the same letter range of different categories (#3020; combinatorics and numbertheory from this branch, families from origin/main).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/a-b",
+        "docs/reference/functions/functions/combinatorics/a-b",
+        "docs/reference/functions/functions/numbertheory/a-b",
+        "docs/reference/functions/statistics/families/a-b",
+        "docs/reference/functions/statistics/distribution-functions/a-b"
+      ]
+    },
+    "s": {
+      "reason": "First-letter bucket folders for three reference categories: docs/reference/functions/geometry/regions/s, docs/reference/functions/statistics/families/s and docs/reference/functions/statistics/descriptive-measures/s bucket the same letter of different categories (#3020).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/s",
+        "docs/reference/functions/statistics/families/s",
+        "docs/reference/functions/statistics/descriptive-measures/s"
+      ]
+    },
+    "t-v": {
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs, core types and the statistics families and descriptive-measures categories all have a `t-v` bucket (#3020 waves 3 and 4).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-dispatch/t-v",
+        "docs/reference/functions/arithmetic/ufuncs/t-v",
+        "docs/reference/functions/core/types/t-v",
+        "docs/reference/functions/statistics/families/t-v",
+        "docs/reference/functions/statistics/descriptive-measures/t-v"
+      ]
+    },
+    "w-z": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/statistics/descriptive-measures/w-z and docs/reference/functions/statistics/families/w-z bucket the same letter range of different categories (#3020 wave 4; descriptive-measures from this branch, families from origin/main).",
+      "paths": [
+        "docs/reference/functions/statistics/descriptive-measures/w-z",
+        "docs/reference/functions/statistics/families/w-z"
+      ]
+    },
+    "support": {
+      "reason": "functions/src/support holds the support utilities (evaluate, parse, unit table, delimited text) and functions/tests/support mirrors it; docs/reference/functions/functions/support holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/functions/support",
+        "functions/src/support",
+        "functions/tests/support"
       ]
     },
     "symbolic": {
@@ -453,16 +582,79 @@
         "functions/src/algebra/symbolic"
       ]
     },
+    "a-l": {
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `a-l` bucket (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-dispatch/a-l",
+        "docs/reference/functions/core/types/a-l"
+      ]
+    },
+    "m-s": {
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `m-s` bucket (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-dispatch/m-s",
+        "docs/reference/functions/core/types/m-s"
+      ]
+    },
     "tensor": {
       "reason": "Benchmarks are grouped by the tensor package they measure.",
       "paths": ["tensor", "tools/benchmark/tensor"]
     },
     "transforms": {
-      "reason": "The CAS tests cover symbolic transforms (#2757 PR #45). The other folders cover geometry and signals: geometry/src/transforms holds geometric transformations (quaternions, the 4x4 matrix kernels, the symmetric 3x3 eigen-decomposition and inertia-tensor rotation, geodesy); functions/src/signal/transforms holds the FFT of signal processing (the internal Complex-object FFT toolkit and the Float64 FFT core). Coordinate transforms of space and frequency transforms of signals share no code or concern (#2757 PR #39).",
+      "reason": "The CAS tests cover symbolic transforms (#2757 PR #45). The other folders cover geometry and signals: geometry/src/transforms holds geometric transformations (quaternions, the 4x4 matrix kernels, the symmetric 3x3 eigen-decomposition and inertia-tensor rotation, geodesy), and docs/reference/functions/geometry/transforms holds their reference pages (#3020 wave 3); functions/src/signal/transforms holds the FFT of signal processing (the internal Complex-object FFT toolkit and the Float64 FFT core). Coordinate transforms of space and frequency transforms of signals share no code or concern (#2757 PR #39).",
       "paths": [
+        "docs/reference/functions/geometry/transforms",
         "geometry/src/transforms",
         "functions/src/signal/transforms",
         "functions/tests/cas/transforms"
+      ]
+    },
+    "triangulation": {
+      "reason": "geometry/src/triangulation holds the triangulation queries, and docs/reference/functions/geometry/triangulation holds their reference pages (#3020 wave 3).",
+      "paths": ["docs/reference/functions/geometry/triangulation", "geometry/src/triangulation"]
+    },
+    "spatial": {
+      "reason": "geometry/src/spatial holds the MATLAB-parity spatial wrappers, and docs/reference/functions/geometry/spatial holds their reference pages (#3020 wave 3).",
+      "paths": ["docs/reference/functions/geometry/spatial", "geometry/src/spatial"]
+    },
+    "a-p": {
+      "reason": "First-letter page buckets generated by tools/function-pages/generate-function-pages.mjs: the same alphabetical range can recur in more than one category directory (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/geometry/polygons-predicates/a-p",
+        "docs/reference/functions/geometry/transforms/a-p"
+      ]
+    },
+    "a-v": {
+      "reason": "First-letter page buckets generated by tools/function-pages/generate-function-pages.mjs: the same alphabetical range can recur in more than one category directory (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/geometry/hulls-tessellation/a-v",
+        "docs/reference/functions/geometry/triangulation/a-v"
+      ]
+    },
+    "shapes": {
+      "reason": "geometry/src/shapes holds the elementary shape helpers, and docs/reference/functions/geometry/shapes holds their reference pages (#3020 wave 3).",
+      "paths": ["docs/reference/functions/geometry/shapes", "geometry/src/shapes"]
+    },
+    "polyshape": {
+      "reason": "geometry/src/polyshape holds the polyshape surface, and docs/reference/functions/geometry/polyshape holds its reference pages (#3020 wave 3).",
+      "paths": ["docs/reference/functions/geometry/polyshape", "geometry/src/polyshape"]
+    },
+    "polygons-predicates": {
+      "reason": "geometry/src/polygons-predicates holds the polygon predicates and curve algorithms, and docs/reference/functions/geometry/polygons-predicates holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/geometry/polygons-predicates",
+        "geometry/src/polygons-predicates"
+      ]
+    },
+    "intersections": {
+      "reason": "geometry/src/intersections holds the ray, frustum and halfspace intersection queries, and docs/reference/functions/geometry/intersections holds their reference pages (#3020 wave 3).",
+      "paths": ["docs/reference/functions/geometry/intersections", "geometry/src/intersections"]
+    },
+    "hulls-tessellation": {
+      "reason": "geometry/src/hulls-tessellation holds the hull and tessellation algorithms, and docs/reference/functions/geometry/hulls-tessellation holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/geometry/hulls-tessellation",
+        "geometry/src/hulls-tessellation"
       ]
     },
     "trigonometry": {
@@ -482,12 +674,19 @@
         "trigonometry/tests/trig-dispatch"
       ]
     },
+    "trig-factories": {
+      "reason": "trigonometry/src/trig-factories holds the trigonometry factory creators, and docs/reference/functions/trigonometry/trig-factories holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/trigonometry/trig-factories",
+        "trigonometry/src/trig-factories"
+      ]
+    },
     "typed-function": {
       "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests.",
       "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
     },
     "types": {
-      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests. docs/reference/functions/core/types holds the core types reference pages (#3020 wave 3).",
+      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests. docs/reference/functions/core/types and docs/reference/functions/matrix/types hold the core and matrix types reference pages (#3020 wave 3).",
       "paths": [
         "assembly/src/types",
         "compat/src/types",
@@ -497,7 +696,8 @@
         "docs/reference/functions/core/types",
         "functions/types",
         "matrix/src/types",
-        "matrix/tests/types"
+        "matrix/tests/types",
+        "docs/reference/functions/matrix/types"
       ]
     },
     "i": {
@@ -507,12 +707,9 @@
         "docs/reference/functions/core/decimal/i"
       ]
     },
-    "i-l": {
-      "reason": "First-letter buckets of the per-function reference pages (#3020): geometry/regions and functions/numbertheory share the bucket name.",
-      "paths": [
-        "docs/reference/functions/functions/numbertheory/i-l",
-        "docs/reference/functions/geometry/regions/i-l"
-      ]
+    "ufuncs": {
+      "reason": "arithmetic/src/ufuncs holds the elementwise ufuncs, and docs/reference/functions/arithmetic/ufuncs holds their reference pages (#3020 wave 3).",
+      "paths": ["arithmetic/src/ufuncs", "docs/reference/functions/arithmetic/ufuncs"]
     },
     "units": {
       "reason": "The public units facade exports core Unit and embedded help mirrors its domain, and compat's mathjs Unit adapters (parse, conversion, generated unit names and physical constants) group under the same domain name; compat/tests/units mirrors compat/src/units and holds its tests.",
@@ -539,6 +736,29 @@
         "parallel/src/workerpool",
         "parallel/tests/workerpool",
         "tools/benchmark/workerpool"
+      ]
+    },
+    "descriptive-measures": {
+      "reason": "statistics/src/descriptive-measures holds the descriptive-measures implementations, statistics/tests/descriptive-measures its tests, and docs/reference/functions/statistics/descriptive-measures their reference pages (#3020 wave 4).",
+      "paths": [
+        "statistics/src/descriptive-measures",
+        "statistics/tests/descriptive-measures",
+        "docs/reference/functions/statistics/descriptive-measures"
+      ]
+    },
+    "distribution-functions": {
+      "reason": "statistics/src/distribution-functions holds the distribution-function implementations, and docs/reference/functions/statistics/distribution-functions their reference pages (#3020 wave 4).",
+      "paths": [
+        "statistics/src/distribution-functions",
+        "docs/reference/functions/statistics/distribution-functions"
+      ]
+    },
+    "i-l": {
+      "reason": "First-letter range bucket folder shared by the function-page categories: docs/reference/functions/geometry/regions/i-l, docs/reference/functions/functions/numbertheory/i-l and docs/reference/functions/statistics/descriptive-measures/i-l hold the same letter range of different categories (#3020; numbertheory from this branch, descriptive-measures from origin/main).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/i-l",
+        "docs/reference/functions/functions/numbertheory/i-l",
+        "docs/reference/functions/statistics/descriptive-measures/i-l"
       ]
     }
   },

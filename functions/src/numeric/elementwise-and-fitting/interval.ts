@@ -13,6 +13,10 @@
  * MATLAB's INTLAB — a verified-bounds numeric type, the first in this
  * library.
  *
+ * An infinite endpoint means that the interval has no bound on that side. When
+ * an endpoint overflows, the finite side stays finite: `[1e308, 1e308]` added to
+ * itself is `[MAX_VALUE, Infinity]` up to the widening, which contains `2e308`.
+ *
  * {@link CenteredInterval} (constructed via {@link centeredInterval}) represents
  * the closed interval `[center - radius, center + radius]` directly in
  * center-radius form (Wolfram `CenteredInterval`). {@link intervalUnion},
@@ -25,11 +29,51 @@
 /** Relative widening applied to outward-rounded endpoints (one ULP-ish margin). */
 const EPS = Number.EPSILON;
 
-/** Widen `[lo, hi]` outward by a relative epsilon plus one ULP, then build an `Interval`. */
+/** One step below `x` or lower: a relative epsilon plus one ULP. */
+function stepDown(x: number): number {
+  return x - Math.abs(x) * EPS - Number.MIN_VALUE;
+}
+
+/** One step above `x` or higher: a relative epsilon plus one ULP. */
+function stepUp(x: number): number {
+  return x + Math.abs(x) * EPS + Number.MIN_VALUE;
+}
+
+/**
+ * Widen `[lo, hi]` outward by a relative epsilon plus one ULP, then build an `Interval`.
+ *
+ * A lower endpoint of `Infinity` is an overflow: the true value is a real number above
+ * `MAX_VALUE`, and no real number is in `[Infinity, Infinity]`. The endpoint goes back to
+ * `MAX_VALUE`, and an upper endpoint of `-Infinity` to `-MAX_VALUE`. A `NaN` endpoint
+ * (`Infinity - Infinity`) gives no bound on its side.
+ */
 function outward(lo: number, hi: number): Interval {
-  const loOut = Number.isFinite(lo) ? lo - Math.abs(lo) * EPS - Number.MIN_VALUE : lo;
-  const hiOut = Number.isFinite(hi) ? hi + Math.abs(hi) * EPS + Number.MIN_VALUE : hi;
+  const loOut = Number.isNaN(lo) ? -Infinity : stepDown(Math.min(lo, Number.MAX_VALUE));
+  const hiOut = Number.isNaN(hi) ? Infinity : stepUp(Math.max(hi, -Number.MAX_VALUE));
   return new Interval(loOut, hiOut);
+}
+
+/** Endpoint product. `0 * Infinity` is 0: every real number times 0 is 0. */
+function endpointProduct(a: number, b: number): number {
+  return a === 0 || b === 0 ? 0 : a * b;
+}
+
+/**
+ * Endpoint quotient. `Infinity / Infinity` is 0: the quotients of the other endpoints hold the
+ * large values, and the quotient by an unbounded divisor comes arbitrarily close to 0.
+ */
+function endpointQuotient(a: number, b: number): number {
+  return Number.isFinite(b) ? a / b : 0;
+}
+
+/** The least radius, rounded up, for which `[center - radius, center + radius]` has `end` in it. */
+function radiusTo(center: number, end: number): number {
+  const d = center - end;
+  // The rounding error of the subtraction (Knuth's TwoSum); exact for finite operands.
+  const t = d - center;
+  const error = center - (d - t) - (end + t);
+  const short = d >= 0 ? error > 0 : error < 0;
+  return short ? stepUp(Math.abs(d)) : Math.abs(d);
 }
 
 /**
@@ -83,10 +127,10 @@ export class Interval {
    * combination of signs.
    */
   mul(b: Interval): Interval {
-    const p1 = this.lo * b.lo;
-    const p2 = this.lo * b.hi;
-    const p3 = this.hi * b.lo;
-    const p4 = this.hi * b.hi;
+    const p1 = endpointProduct(this.lo, b.lo);
+    const p2 = endpointProduct(this.lo, b.hi);
+    const p3 = endpointProduct(this.hi, b.lo);
+    const p4 = endpointProduct(this.hi, b.hi);
     return outward(Math.min(p1, p2, p3, p4), Math.max(p1, p2, p3, p4));
   }
 
@@ -99,10 +143,10 @@ export class Interval {
     if (b.contains(0)) {
       throw new Error('Interval.div: divisor interval contains zero');
     }
-    const q1 = this.lo / b.lo;
-    const q2 = this.lo / b.hi;
-    const q3 = this.hi / b.lo;
-    const q4 = this.hi / b.hi;
+    const q1 = endpointQuotient(this.lo, b.lo);
+    const q2 = endpointQuotient(this.lo, b.hi);
+    const q3 = endpointQuotient(this.hi, b.lo);
+    const q4 = endpointQuotient(this.hi, b.hi);
     return outward(Math.min(q1, q2, q3, q4), Math.max(q1, q2, q3, q4));
   }
 
@@ -116,9 +160,10 @@ export class Interval {
     return this.hi - this.lo;
   }
 
-  /** `(lo + hi) / 2`. */
+  /** `(lo + hi) / 2`, also when `lo + hi` overflows. */
   mid(): number {
-    return (this.lo + this.hi) / 2;
+    const mid = (this.lo + this.hi) / 2;
+    return Number.isFinite(mid) ? mid : this.lo / 2 + this.hi / 2;
   }
 
   /** Whether the closed interval `[lo, hi]` contains the real number `x`. */
@@ -224,7 +269,8 @@ export function isInterval(value: unknown): value is Interval {
  *
  * Mirrors Wolfram Language `CenteredInterval[center, radius]`. Arithmetic methods
  * delegate through outward-rounded {@link Interval} bounds so the resulting
- * centered interval rigorously contains the exact mathematical range.
+ * centered interval rigorously contains the exact mathematical range. An operation whose
+ * result has a bound on one side only, such as one that overflows, throws a `RangeError`.
  */
 export class CenteredInterval {
   /** Midpoint (center) of the interval. */
@@ -262,8 +308,8 @@ export class CenteredInterval {
   /**
    * Convert an endpoint {@link Interval} into a rigorously enclosing {@link CenteredInterval}.
    *
-   * Uses `radius = max(center - lo, hi - center)` so floating-point rounding of
-   * the midpoint never shrinks the enclosure below `[lo, hi]`.
+   * Uses `radius = max(center - lo, hi - center)`, rounded up, so floating-point rounding
+   * of the midpoint and of the radius never shrinks the enclosure below `[lo, hi]`.
    *
    * @param iv - Endpoint interval to enclose
    * @returns Enclosing `CenteredInterval`
@@ -286,7 +332,7 @@ export class CenteredInterval {
       );
     }
     const center = iv.lo / 2 + iv.hi / 2;
-    const radius = Math.max(center - iv.lo, iv.hi - center);
+    const radius = Math.max(radiusTo(center, iv.lo), radiusTo(center, iv.hi));
     return new CenteredInterval(center, radius);
   }
 
