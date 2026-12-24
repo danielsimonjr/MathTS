@@ -21,6 +21,7 @@ import assert from 'node:assert/strict';
 import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
 import * as geo from '@danielsimonjr/mathts-geometry';
+import * as geoInternal from '@danielsimonjr/mathts-geometry/internal';
 import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
 import * as functions from '@danielsimonjr/mathts-functions';
 import * as core from '@danielsimonjr/mathts-core';
@@ -60,6 +61,7 @@ const END = '<!-- END GENERATED -->';
  * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
  * and `Infinity` remain the function body's globals (the scope holds none of those names).
  */
+/** `laplacianMatrix` is exported from geometry's internal entry only. */
 const trigFactories = Object.fromEntries(
   Object.entries(trigInternal).filter(([name]) => name.startsWith('create'))
 );
@@ -70,9 +72,10 @@ const scope = {
   ...coreSpecial,
   ...core,
   ...trig,
+  ...geo,
   ...trigFactories,
   ...arithmetic,
-  ...geo,
+  ...geoInternal,
   ...mx,
   ...expr,
   ...functions,

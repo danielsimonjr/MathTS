@@ -53,6 +53,15 @@ function twoCategoryInventory() {
 const EXPECTED_PER_CATEGORY = {
   'trigonometry/trig-dispatch': 46,
   'geometry/regions': 225,
+  'geometry/(root)': 25,
+  'geometry/hulls-tessellation': 9,
+  'geometry/intersections': 8,
+  'geometry/polygons-predicates': 19,
+  'geometry/polyshape': 38,
+  'geometry/shapes': 38,
+  'geometry/spatial': 8,
+  'geometry/transforms': 36,
+  'geometry/triangulation': 20,
   'core/types': 57,
   'core/type-guards': 32,
   'core/numeric': 10,
@@ -88,6 +97,27 @@ test('selectedFunctions covers every category with the committed inventory count
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
   ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+});
+
+test('fileStems gives each case-only spelling its own page', () => {
+  const stems = fileStems(['isInterior', 'isinterior', 'holes']);
+  equal(stems.get('isInterior'), 'isInterior');
+  equal(stems.get('isinterior'), 'isinterior-2');
+  equal(stems.get('holes'), 'holes');
+  // No collision: the stem is the name itself.
+  deepEqual([...fileStems(['a', 'b', 'c']).values()], ['a', 'b', 'c']);
+  const inventory = loadInventory();
+  const selected = selectedFunctions(inventory);
+  ok(selected.some((r) => r.name === 'isInterior'));
+  ok(selected.some((r) => r.name === 'isinterior'));
+  const polyCtx = buildContext(inventory).contexts.get('geometry/polyshape');
+  equal(polyCtx.stemBy.get('isInterior'), 'isInterior');
+  equal(polyCtx.stemBy.get('isinterior'), 'isinterior-2');
+  ok(
+    !renderFactsBlock(polyCtx.byName.get('isInterior'), polyCtx).includes(
+      '**Aliases:** `isinterior`'
+    )
+  );
 });
 
 test('fileStems disambiguates names that differ only by case', () => {
@@ -141,7 +171,7 @@ test('bucketFunctions chunks a single letter that alone exceeds the limit', () =
   // The 41 `region*` names of geometry/regions exceed 25 with one more r name.
   const inventory = loadInventory();
   const names = selectedFunctions(inventory)
-    .filter((r) => r.package === 'geometry' && /^r/i.test(r.name))
+    .filter((r) => r.package === 'geometry' && r.category === 'regions' && /^r/i.test(r.name))
     .map((r) => r.name);
   equal(names.length, 41);
   const buckets = bucketFunctions(names, MAX_DIRECT_FILES);

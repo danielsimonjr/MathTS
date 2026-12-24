@@ -42,10 +42,11 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * The `package/category` pairs the generator covers. Wave 1 covers the trigonometry
- * dispatch family, wave 2 the geometry regions, wave 3 the core categories, the finance,
- * composite and support functions, the matrix categories and the expression scalar tree.
- * Waves 3 and later add the arithmetic families and the trigonometry factories. Add a new
- * pair to extend the pages to another category.
+ * dispatch family; wave 2 the geometry `regions` category; wave 3 the core, functions,
+ * matrix, expression and remaining geometry categories (including the `(root)`
+ * pseudo-category of a package's top-level exports); waves 3 and later also add the
+ * arithmetic families and the trigonometry factories. Add a new pair to extend the pages
+ * to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -68,6 +69,15 @@ export const CATEGORIES = [
   'arithmetic/arith-dispatch',
   'arithmetic/arith-factories',
   'trigonometry/trig-factories',
+  'geometry/(root)',
+  'geometry/hulls-tessellation',
+  'geometry/intersections',
+  'geometry/polygons-predicates',
+  'geometry/polyshape',
+  'geometry/shapes',
+  'geometry/spatial',
+  'geometry/transforms',
+  'geometry/triangulation',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -101,6 +111,35 @@ export function selectedFunctions(inventory) {
       r.surfaces?.functionsExport === true &&
       wanted.has(`${r.package}/${r.category}`)
   );
+}
+
+/**
+ * Maps each function name of one category to the file stem of its page.
+ *
+ * On a case-insensitive file system (Windows, macOS default) two names such as
+ * `isInterior` and `isinterior` (or `HadamardMatrix` and `hadamardMatrix`) would otherwise
+ * write to the same path. Each group of
+ * names that fold to the same lower-cased key is sorted, the first keeps its name, and each
+ * later one gets a `-2`, `-3`, ... suffix. A `-` is never valid in a function name, so the
+ * suffix can never collide with a real name.
+ *
+ * @param {string[]} names - The function names of one category.
+ * @returns {Map<string, string>} A map from each name to its file stem (name, unless a
+ *   case-collision appends a numeric suffix).
+ */
+export function fileStems(names) {
+  const byFold = new Map();
+  for (const name of names) {
+    const fold = name.toLowerCase();
+    if (!byFold.has(fold)) byFold.set(fold, []);
+    byFold.get(fold).push(name);
+  }
+  const stems = new Map();
+  for (const group of byFold.values()) {
+    group.sort();
+    group.forEach((name, index) => stems.set(name, index === 0 ? name : `${name}-${index + 1}`));
+  }
+  return stems;
 }
 
 /**
@@ -251,34 +290,6 @@ export function seeAlsoNames(record, categoryFunctions, limit = 8) {
 }
 
 /**
- * Assigns a unique file stem to each name, disambiguating names that differ only by case.
- *
- * On a case-insensitive file system (Windows, macOS default) two names such as
- * `HadamardMatrix` and `hadamardMatrix` would otherwise write to the same path. Each group of
- * names that fold to the same lower-cased key is sorted, the first keeps its name, and each
- * later one gets a `-2`, `-3`, ... suffix. A `-` is never valid in a function name, so the
- * suffix can never collide with a real name.
- *
- * @param {string[]} names - The function names of one category.
- * @returns {Map<string, string>} A map from each name to its file stem (name, unless a
- *   case-collision appends a numeric suffix).
- */
-export function fileStems(names) {
-  const byFold = new Map();
-  for (const name of names) {
-    const fold = name.toLowerCase();
-    if (!byFold.has(fold)) byFold.set(fold, []);
-    byFold.get(fold).push(name);
-  }
-  const stems = new Map();
-  for (const group of byFold.values()) {
-    group.sort();
-    group.forEach((name, index) => stems.set(name, index === 0 ? name : `${name}-${index + 1}`));
-  }
-  return stems;
-}
-
-/**
  * Computes the path of a page relative to the pages root, including its bucket sub-folder.
  *
  * @param {object} record - A selected function record.
@@ -400,6 +411,7 @@ export function buildContext(inventory) {
       for (const name of bucket.names) nameToDir.set(name, bucket.dir);
     }
     const byName = new Map(categoryFunctions.map((r) => [r.name, r]));
+    const stemBy = fileStems(categoryFunctions.map((r) => r.name));
     categoryContexts.set(category, {
       inventory,
       category,
@@ -407,7 +419,7 @@ export function buildContext(inventory) {
       buckets,
       nameToDir,
       byName,
-      stemBy: fileStems(categoryFunctions.map((r) => r.name)),
+      stemBy,
     });
   }
   return { inventory, functions, categories, contexts: categoryContexts };
