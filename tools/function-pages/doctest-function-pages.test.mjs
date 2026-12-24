@@ -12,21 +12,29 @@
  * Run with `node --test tools/function-pages/doctest-function-pages.test.mjs` after
  * `bun run build`.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
+import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
 import * as geo from '@danielsimonjr/mathts-geometry';
+import * as geoInternal from '@danielsimonjr/mathts-geometry/internal';
+import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
+import * as functions from '@danielsimonjr/mathts-functions';
 import * as core from '@danielsimonjr/mathts-core';
 import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
+import * as statistics from '@danielsimonjr/mathts-statistics';
+import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
-import * as functions from '@danielsimonjr/mathts-functions';
-import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
+import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+
+import { CATEGORIES, loadInventory, selectedFunctions } from './generate-function-pages.mjs';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -46,12 +54,21 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: the trigonometry, geometry and core (root,
- * `/internal`, `/factory-substrate` and `/special`) exports plus `Complex` and `BigNumber`.
- * `Math`, `Number`, `NaN` and `Infinity` are already globals of the function body. When the
- * root core surface and a subpath surface export the same name, the root surface wins: every
- * core-category example is written against the root surface.
+ * Names available to every example block: the trigonometry (root and the `create*`
+ * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
+ * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
+ * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
+ * and `typed` (the shared typed-function instance). When the root core surface and a core
+ * subpath export the same name, the root surface wins: every core-category example is
+ * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
+ * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
+ * and `Infinity` remain the function body's globals (the scope holds none of those names).
  */
+/** `laplacianMatrix` is exported from geometry's internal entry only. */
+const trigFactories = Object.fromEntries(
+  Object.entries(trigInternal).filter(([name]) => name.startsWith('create'))
+);
+
 const scope = {
   ...coreInternal,
   ...coreFactorySubstrate,
@@ -61,17 +78,25 @@ const scope = {
   ...functions,
   ...trig,
   ...geo,
-  Complex,
+  ...statistics,
+  ...trigFactories,
+  ...arithmetic,
+  ...geoInternal,
+  ...mx,
+  ...expr,
+  ...functions,
+  DenseMatrix,
+  SparseMatrix,
   BigNumber,
+  Complex,
+  Fraction,
+  typed,
 };
 
-/** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
-const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
-
-/** Sorted scope names, injected as function parameters in that order. */
-const NAMES = Object.keys(scope)
-  .filter((n) => IDENTIFIER.test(n))
-  .sort();
+const wanted = new Set(CATEGORIES);
+const documentedNames = selectedFunctions(loadInventory())
+  .filter((r) => wanted.has(`${r.package}/${r.category}`))
+  .map((r) => r.name);
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.
@@ -205,24 +230,51 @@ function bracketDepth(text) {
 }
 
 /**
+ * A line that Prettier broke after an operator. The statement continues on the next line,
+ * even though the bracket depth is already zero.
+ */
+const INCOMPLETE_END = /(?:===|!==|==|!=|=>|<=|>=|&&|\|\||\?\?|[-+*/%<>=?:,])$/;
+
+/**
+ * Returns true when a line ends with an operator that continues on the next line.
+ *
+ * @param {string} text - The accumulated statement text.
+ * @returns {boolean} True when the next line belongs to this statement.
+ */
+function endsIncomplete(text) {
+  return INCOMPLETE_END.test(text.trim());
+}
+
+/**
  * Runs one example block, recording every `// =>` mismatch into `failures`.
  *
  * An example line is a single-line statement. A statement that Prettier wrapped across
  * several lines is joined back: lines accumulate while the bracket depth of the pending
- * text is non-zero, and the complete statement is then parsed as before.
+ * text is non-zero or the line ends with a continuing operator, and the complete
+ * statement is then parsed as before.
  *
  * @param {string} block - The example block code.
  * @param {string} label - The page path for error messages.
  * @param {string[]} failures - Accumulated failure strings.
  */
-function runBlock(block, label, failures) {
-  const lines = block.split('\n');
+export function runBlock(block, label, failures) {
+  // Prettier wraps a method chain with the `.` on the next line. Join that continuation to
+  // the statement before it, as with a bracket-wrapped call.
+  const lines = [];
+  for (const line of block.split('\n')) {
+    const previous = lines[lines.length - 1];
+    if (/^\s*\./.test(line) && previous !== undefined && !previous.includes('// =>')) {
+      lines[lines.length - 1] = `${previous}\n${line}`;
+    } else {
+      lines.push(line);
+    }
+  }
   const body = [];
   let pending = null;
   let startLine = 0;
   lines.forEach((line, index) => {
     const text = pending === null ? line : `${pending}\n${line}`;
-    if (bracketDepth(text) > 0) {
+    if (bracketDepth(text) > 0 || endsIncomplete(text)) {
       if (pending === null) startLine = index + 1;
       pending = text;
       return;
@@ -245,8 +297,8 @@ function runBlock(block, label, failures) {
     throw new SyntaxError(`${label}: example statement starting at line ${startLine} is left open`);
   }
 
-  const runner = new Function(...NAMES, '__check', body.join('\n'));
-  runner(...NAMES.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
+  const runner = new Function('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
+  runner(scope, (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
@@ -266,4 +318,32 @@ test('every function-page example matches its // => value', () => {
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
+});
+
+test('every documented function name resolves in the doc-test scope', () => {
+  for (const name of documentedNames) {
+    assert.ok(
+      scope[name] !== undefined,
+      `${name} is documented but missing from the doc-test scope`
+    );
+  }
+});
+
+test('every relative Markdown link inside a page resolves to a page file', () => {
+  const failures = [];
+  for (const page of discoverPages(PAGES_ROOT)) {
+    const md = readFileSync(page, 'utf8');
+    const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
+    for (const match of md.matchAll(/\]\(([^)#]+\.md)\)/g)) {
+      const target = join(dirname(page), decodeURIComponent(match[1]));
+      if (!existsSync(target)) failures.push(`${rel} -> ${match[1]}`);
+    }
+  }
+  assert.deepEqual(failures, [], `${failures.length} broken page link(s)`);
+});
+
+test('a Prettier-wrapped operator continues on the next line', () => {
+  const failures = [];
+  runBlock('const x = [1, 2];\nx[0] + x[1] ===\n  3; // => true', 'wrap-test', failures);
+  assert.deepEqual(failures, []);
 });

@@ -42,8 +42,11 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * The `package/category` pairs the generator covers. Wave 1 covers the trigonometry
- * dispatch family, wave 2 the geometry regions, wave 3 the core categories. Add a new
- * pair to extend the pages to another category.
+ * dispatch family; wave 2 the geometry `regions` category; wave 3 the core, functions,
+ * matrix, expression and remaining geometry categories (including the `(root)`
+ * pseudo-category of a package's top-level exports); waves 3 and later also add the
+ * arithmetic families and the trigonometry factories. Add a new pair to extend the pages
+ * to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -55,6 +58,31 @@ export const CATEGORIES = [
   'core/special-functions',
   'core/decimal',
   'core/collections',
+  'functions/finance',
+  'functions/composite',
+  'functions/support',
+  'matrix/types',
+  'matrix/bridge',
+  'matrix/(root)',
+  'expression/scalar-tree',
+  'arithmetic/ufuncs',
+  'arithmetic/arith-dispatch',
+  'arithmetic/arith-factories',
+  'trigonometry/trig-factories',
+  'geometry/(root)',
+  'geometry/hulls-tessellation',
+  'geometry/intersections',
+  'geometry/polygons-predicates',
+  'geometry/polyshape',
+  'geometry/shapes',
+  'geometry/spatial',
+  'geometry/transforms',
+  'geometry/triangulation',
+  'statistics/families',
+  'statistics/descriptive-measures',
+  'statistics/distribution-functions',
+  'functions/numbertheory',
+  'functions/combinatorics',
   'functions/scalar',
   'functions/pde',
 ];
@@ -178,7 +206,9 @@ export function usageLines(record) {
   const signatures = Array.isArray(record.signatures) ? record.signatures : [];
   return signatures.map((sig) => {
     const line = `${record.name}${simplifyType(sig)}`;
-    return /Promise\s*</.test(sig) ? `function ${line};` : line;
+    // A Promise-returning signature is written as a declaration, `function name(...): Promise<T>`,
+    // so the Usage fence does not read as an unawaited call (tests/docs/async-samples.test.ts).
+    return /\):\s*Promise</.test(line) ? `function ${line};` : line;
   });
 }
 
@@ -393,6 +423,7 @@ export function buildContext(inventory) {
       for (const name of bucket.names) nameToDir.set(name, bucket.dir);
     }
     const byName = new Map(categoryFunctions.map((r) => [r.name, r]));
+    const stemBy = fileStems(categoryFunctions.map((r) => r.name));
     categoryContexts.set(category, {
       inventory,
       category,
@@ -400,7 +431,7 @@ export function buildContext(inventory) {
       buckets,
       nameToDir,
       byName,
-      stemBy: fileStems(categoryFunctions.map((r) => r.name)),
+      stemBy,
     });
   }
   return { inventory, functions, categories, contexts: categoryContexts };
@@ -503,26 +534,33 @@ async function generate() {
 }
 
 /**
- * Normalizes the whitespace of a generated block for comparison. Prettier wraps a long
- * `function name(...): Promise<T>;` usage line, so the committed block can differ from the
- * rendered one in line breaks and the spaces they turn into; a wrapped declaration must not
- * read as stale. Removing every whitespace byte is safe here: a real content change can no
- * longer be whitespace-only.
+ * Renders the facts block a page must hold, exactly as {@link writePage} writes it:
+ * the raw render run through the same Prettier pass, so a usage line Prettier wraps
+ * compares byte-equal against the committed page. Comparison stays strict.
  *
- * @param {string} block - A generated block (rendered or read from disk).
- * @returns {string} The block with every whitespace run removed.
+ * @param {string} path - Absolute path of the page, used to resolve the Prettier config.
+ * @param {object} record - A selected function record.
+ * @param {object} ctx - The context of the record's category, from {@link buildContext}.
+ * @returns {Promise<string>} The formatted facts block, without its markers.
  */
-export function normalizeBlock(block) {
-  return block.replace(/\s+/g, '');
+async function renderedPageBlock(path, record, ctx) {
+  const body = `${BEGIN}\n\n${renderFactsBlock(record, ctx)}\n${END}`;
+  const formatted = await formatMarkdown(body, path);
+  const start = formatted.indexOf(BEGIN);
+  const end = formatted.indexOf(END);
+  return formatted
+    .slice(start + BEGIN.length, end)
+    .replace(/^\n+/, '')
+    .replace(/\n+$/, '');
 }
 
 /**
  * Runs the check: fails when a generated block is stale, an expected page is missing, or a
  * page exists for a name that is no longer a covered function.
  *
- * @returns {string[]} The list of stale/missing/orphan problems (empty means clean).
+ * @returns {Promise<string[]>} The list of stale/missing/orphan problems (empty means clean).
  */
-export function checkPages() {
+export async function checkPages() {
   const ctx = buildContext(loadInventory());
   const problems = [];
   const expected = new Map();
@@ -537,8 +575,8 @@ export function checkPages() {
         continue;
       }
       const current = readGeneratedBlock(abs);
-      const want = renderFactsBlock(record, catCtx);
-      if (normalizeBlock(current) !== normalizeBlock(want)) problems.push(`stale block: ${rel}`);
+      const want = await renderedPageBlock(abs, record, catCtx);
+      if (current !== want) problems.push(`stale block: ${rel}`);
     }
   }
   for (const rel of listPages()) {
@@ -555,7 +593,7 @@ function isCheckMode(argv) {
 // Command entry point.
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
   if (isCheckMode(process.argv.slice(2))) {
-    const problems = checkPages();
+    const problems = await checkPages();
     if (problems.length > 0) {
       process.stderr.write(problems.join('\n') + '\n');
       process.exit(1);

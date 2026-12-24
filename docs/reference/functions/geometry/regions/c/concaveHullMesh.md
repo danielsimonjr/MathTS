@@ -30,7 +30,7 @@ concaveHullMesh(points: readonly (readonly number[])[], alpha?: number): Discret
 ### Basic Examples
 
 ```ts
-const mesh = concaveHullMesh(
+const hull = concaveHullMesh(
   [
     [0, 0],
     [2, 0],
@@ -41,8 +41,8 @@ const mesh = concaveHullMesh(
   ],
   1.5
 );
-mesh.kind; // => "mesh"
-meshCellCount(mesh); // => [6, 3, 1]
+hull.kind; // => "mesh"
+meshCellCount(hull); // => [6, 3, 1]
 ```
 
 ## See Also
