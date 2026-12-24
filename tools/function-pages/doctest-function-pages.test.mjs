@@ -19,6 +19,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
+import * as geo from '@danielsimonjr/mathts-geometry';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 
 /** The directory that holds this test file. */
@@ -39,10 +40,11 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: every trigonometry export plus `Complex` and
- * `BigNumber`. `Math`, `Number`, `NaN` and `Infinity` are already globals of the function body.
+ * Names available to every example block: every trigonometry and geometry export plus
+ * `Complex` and `BigNumber`. `Math`, `Number`, `NaN` and `Infinity` are already globals of
+ * the function body.
  */
-const scope = { ...trig, Complex, BigNumber };
+const scope = { ...trig, ...geo, Complex, BigNumber };
 
 /** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
 const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
@@ -155,7 +157,40 @@ function format(value) {
 }
 
 /**
+ * Counts the bracket depth of `text` outside string literals, so a statement that Prettier
+ * wrapped across several lines can be joined back. Tracks single, double and template
+ * quotes; escapes and `//` line comments inside code are left alone.
+ *
+ * @param {string} text - The accumulated statement text.
+ * @returns {number} Net depth (0 when the braces, brackets and parentheses are balanced).
+ */
+function bracketDepth(text) {
+  let depth = 0;
+  let quote = null;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quote !== null) {
+      if (ch === '\\') i++;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === '`') {
+      quote = ch;
+    } else if (ch === '(' || ch === '[' || ch === '{') {
+      depth++;
+    } else if (ch === ')' || ch === ']' || ch === '}') {
+      depth--;
+    }
+  }
+  return depth;
+}
+
+/**
  * Runs one example block, recording every `// =>` mismatch into `failures`.
+ *
+ * An example line is a single-line statement. A statement that Prettier wrapped across
+ * several lines is joined back: lines accumulate while the bracket depth of the pending
+ * text is non-zero, and the complete statement is then parsed as before.
  *
  * @param {string} block - The example block code.
  * @param {string} label - The page path for error messages.
@@ -164,16 +199,32 @@ function format(value) {
 function runBlock(block, label, failures) {
   const lines = block.split('\n');
   const body = [];
+  let pending = null;
+  let startLine = 0;
   lines.forEach((line, index) => {
-    const check = /^(.*?);\s*\/\/\s*=>\s*(.*)$/.exec(line);
+    const text = pending === null ? line : `${pending}\n${line}`;
+    if (bracketDepth(text) > 0) {
+      if (pending === null) startLine = index + 1;
+      pending = text;
+      return;
+    }
+    pending = null;
+    const lineNo = startLine || index + 1;
+    startLine = 0;
+    if (text.trim() === '') return;
+
+    const check = /^([\s\S]*);\s*\/\/\s*=>\s*(.*)$/.exec(text);
     if (check) {
       const expr = check[1];
       const expected = JSON.stringify(check[2]);
-      body.push(`__check((${expr}), ${expected}, ${JSON.stringify(`${label}:${index + 1}`)});`);
-    } else if (line.trim() !== '') {
-      body.push(line);
+      body.push(`__check((${expr}), ${expected}, ${JSON.stringify(`${label}:${lineNo}`)});`);
+    } else {
+      body.push(text);
     }
   });
+  if (pending !== null) {
+    throw new SyntaxError(`${label}: example statement starting at line ${startLine} is left open`);
+  }
 
   const runner = new Function(...NAMES, '__check', body.join('\n'));
   runner(...NAMES.map((n) => scope[n]), (actual, expectedLiteral, loc) => {

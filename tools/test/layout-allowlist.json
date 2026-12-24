@@ -145,14 +145,19 @@
       "paths": ["functions", "tools/benchmark/functions", "docs/reference/functions"]
     },
     "geometry": {
-      "reason": "Tests and embedded help mirror the geometry implementation, and compat's mathjs geometry adapters group under the same domain name; compat/tests/geometry mirrors compat/src/geometry and holds its tests.",
+      "reason": "Tests and embedded help mirror the geometry implementation, and compat's mathjs geometry adapters group under the same domain name; compat/tests/geometry mirrors compat/src/geometry and holds its tests. docs/reference/functions/geometry holds that package's reference pages (#3020).",
       "paths": [
         "compat/src/geometry",
         "compat/tests/geometry",
         "expression/src/embeddedDocs/function/geometry",
         "geometry",
-        "functions/tests/geometry"
+        "functions/tests/geometry",
+        "docs/reference/functions/geometry"
       ]
+    },
+    "regions": {
+      "reason": "geometry/src/regions holds the region implementations, and docs/reference/functions/geometry/regions holds their reference pages (#3020 wave 2).",
+      "paths": ["docs/reference/functions/geometry/regions", "geometry/src/regions"]
     },
     "golden": {
       "reason": "Assembly and functions keep separate golden test cases.",
