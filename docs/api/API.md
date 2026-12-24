@@ -11,7 +11,7 @@
 > under docs/reference/functions when one exists, otherwise to the package docs
 > page.
 
-Totals: **12,404** entries across 26 indexed surfaces. Excluded: 527 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
+Totals: **12,435** entries across 26 indexed surfaces. Excluded: 546 `create*` DI factories, 24 namespace aggregates, 1 `default` re-exports.
 
 ## @danielsimonjr/mathts-core
 
@@ -11937,9 +11937,39 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 
 Native statistics kernels (subpath of statistics)
 
-Documented worker surface: the names the row's docs page lists, read against the package namespace. Excluded here: 0 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
+Root exports: 51. Excluded here: 19 `create*` DI factories, 0 namespace aggregates, 0 `default` re-exports.
 
-### descriptive-measures (20)
+### (root) (27)
+
+- [`_kendallTauCore`](statistics-kernels.md) · function
+- [`assertNumpyQuantileMethod`](statistics-kernels.md) · function
+- [`assertQuantileParams`](statistics-kernels.md) · function
+- [`blendNumber`](statistics-kernels.md) · function
+- [`centralMoment`](statistics-kernels.md) · function
+- [`countNumberLeaves`](statistics-kernels.md) · function
+- [`exactOrder`](statistics-kernels.md) · function
+- [`flattenForStatistics`](statistics-kernels.md) · function
+- [`foldNumberLeaves`](statistics-kernels.md) · function
+- [`harrellDavisQuantile`](statistics-kernels.md) · function
+- [`isConstantArrayLike`](statistics-kernels.md) · function
+- [`kendallPExact`](statistics-kernels.md) · function
+- [`kendallShouldUseExact`](statistics-kernels.md) · function
+- [`NUMBER_ARITH`](statistics-kernels.md) · constant
+- [`orderedSquaredDeviations`](statistics-kernels.md) · function
+- [`orderStatistics`](statistics-kernels.md) · function
+- [`parseQuantileThirdArg`](statistics-kernels.md) · function
+- [`partitionSelectInPlace`](statistics-kernels.md) · function
+- [`productNumberLeaves`](statistics-kernels.md) · function
+- [`quantileOfSorted`](statistics-kernels.md) · function
+- [`quantileOfUnsorted`](statistics-kernels.md) · function
+- [`quantilePlan`](statistics-kernels.md) · function
+- [`quantilePlanFromParams`](statistics-kernels.md) · function
+- [`reduceExtreme`](statistics-kernels.md) · function
+- [`rejectMisusedIndexedSum`](statistics-kernels.md) · function
+- [`sumNumberLeaves`](statistics-kernels.md) · function
+- [`typedArrayPairToNumbers`](statistics-kernels.md) · function
+
+### descriptive-measures (24)
 
 - [`acf`](../reference/functions/statistics/descriptive-measures/a-c/acf.md) · function · `(x: Vec, nlags: number): number[]`
 - [`describe`](../reference/functions/statistics/descriptive-measures/d-h/describe.md) · function · `(x: Vec | VectorMatrix, opts?: { skipNaN?: boolean; skipna?: boolean; }): DescribeResult`
@@ -11960,6 +11990,10 @@ Documented worker surface: the names the row's docs page lists, read against the
 - [`spearman`](../reference/functions/statistics/descriptive-measures/s/spearman.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): number`
 - [`trimmedMean`](../reference/functions/statistics/descriptive-measures/t-v/trimmedMean.md) · function · `(x: Vec | VectorMatrix, proportion: number, opts?: TrimmedMeanOptions): number`
 - [`variation`](../reference/functions/statistics/descriptive-measures/t-v/variation.md) · function · `(x: Vec | VectorMatrix): number`
+- [`weightedMean`](../reference/functions/statistics/descriptive-measures/w-z/weightedMean.md) · function · `(x: object, w: object | null | undefined, options: WeightedMeanOptions & { returned: true; }): [average: unknown, sumOfWeights: unknown]`
+- [`weightedMedian`](../reference/functions/statistics/descriptive-measures/w-z/weightedMedian.md) · function · `(x: Vec, w: Vec): number`
+- [`weightedQuantile`](../reference/functions/statistics/descriptive-measures/w-z/weightedQuantile.md) · function · `(x: Vec, w: Vec, p: number): number`
+- [`weightedVariance`](../reference/functions/statistics/descriptive-measures/w-z/weightedVariance.md) · function · `(x: Vec, w: Vec, opts?: { ddof?: 0 | 1; }): number`
 - [`zscore`](../reference/functions/statistics/descriptive-measures/w-z/zscore.md) · function · `(x: Vec, opts?: ZScoreOptions): number[]`
 
 ## @danielsimonjr/mathts-numbers

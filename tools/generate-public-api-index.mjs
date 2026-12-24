@@ -188,6 +188,7 @@ export function classifyKind(value) {
 function kindOf(record, value) {
   if (record?.classification === 'alias') return 'alias';
   if (record?.kind) return record.kind;
+  if (value === undefined) return 'export';
   return classifyKind(value);
 }
 
@@ -467,7 +468,8 @@ async function loadRowMods(rows, npmNameToKey, apiDir) {
     if (!row.subpath) {
       entry = await import(row.base);
     } else {
-      const spec = `${row.base}${row.subpath}`;
+      // The exports key keeps its own leading '/': strip only its dot.
+      const spec = `${row.base}${row.subpath.slice(1)}`;
       try {
         entry = await import(spec);
       } catch (err) {
@@ -482,7 +484,16 @@ async function loadRowMods(rows, npmNameToKey, apiDir) {
         const docText = readFileSync(join(apiDir, row.docPage), 'utf8');
         const base = await import(row.base);
         const baseKeys = new Set(Object.keys(base));
-        const plain = docPageFallbackNames(docText).filter((n) => baseKeys.has(n));
+        // The docs page is the authority for the documented subpath surface. Names that
+        // run in the base root namespace get their runtime value; the rest (documented
+        // subpath-only names) are indexed with the `export` kind and no signature.
+        const plain = docPageFallbackNames(docText);
+        const missing = plain.filter((n) => !baseKeys.has(n));
+        if (missing.length) {
+          console.warn(
+            `api index: ${missing.length} documented ${row.docPage} name(s) are not on the base package namespace: ${missing.join(', ')}`
+          );
+        }
         names = plain.map((n) => ({ name: n, kind: undefined }));
         entry = Object.fromEntries(plain.map((n) => [n, base[n]]));
         method = 'doc-page';
@@ -558,9 +569,7 @@ export function renderHtml(data, { themeCss }) {
   const githubApi = `${repoUrl}/blob/${ref}/docs/api/API.md`;
   const sections = packages
     .map((pkg) => {
-      const heading = pkg.subpath
-        ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '')}`
-        : pkg.npmName;
+      const heading = pkg.subpath ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '')}` : pkg.npmName;
       const sectionId = `pkg-${heading.replace(/[^A-Za-z0-9]/g, '-')}`;
       const catBlocks = pkg.categories
         .map(
