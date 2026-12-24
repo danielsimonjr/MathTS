@@ -11,7 +11,7 @@
 **Usage**
 
 ```ts
-terminatePool(): Promise<void>
+function terminatePool(): Promise<void>;
 ```
 
 **See Also:** [`getComputePool`](../a-l/getComputePool.md) · [`initializePool`](../a-l/initializePool.md) · [`shouldParallelize`](../m-s/shouldParallelize.md)

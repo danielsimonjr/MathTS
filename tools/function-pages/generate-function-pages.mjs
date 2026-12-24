@@ -165,7 +165,12 @@ export function simplifyType(text) {
  */
 export function usageLines(record) {
   const signatures = Array.isArray(record.signatures) ? record.signatures : [];
-  return signatures.map((sig) => `${record.name}${simplifyType(sig)}`);
+  return signatures.map((sig) => {
+    const line = `${record.name}${simplifyType(sig)}`;
+    // A Promise-returning signature is written as a declaration, `function name(...): Promise<T>`,
+    // so the Usage fence does not read as an unawaited call (tests/docs/async-samples.test.ts).
+    return /\):\s*Promise</.test(line) ? `function ${line};` : line;
+  });
 }
 
 /**

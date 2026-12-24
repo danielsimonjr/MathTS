@@ -155,6 +155,11 @@ test('simplifyType strips import(...) qualification', () => {
   equal(simplifyType('(a: number): number'), '(a: number): number');
 });
 
+test('usageLines writes a Promise-returning signature as a declaration', () => {
+  const record = { name: 'wait', signatures: ['(ms: number): Promise<void>', '(): number'] };
+  deepEqual(usageLines(record), ['function wait(ms: number): Promise<void>;', 'wait(): number']);
+});
+
 test('usageLines prefixes the function name to each signature', () => {
   const record = { name: 'sin', signatures: ['(a: number): number'] };
   deepEqual(usageLines(record), ['sin(a: number): number']);

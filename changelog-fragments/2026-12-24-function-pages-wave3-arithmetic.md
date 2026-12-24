@@ -1,3 +1,5 @@
 ### Added
 
 - **Mathematica-style per-function reference pages (#3020, wave 3):** extended `tools/function-pages/generate-function-pages.mjs` to `arithmetic/ufuncs` (73), `arithmetic/arith-dispatch` (55), `arithmetic/arith-factories` (29) and `trigonometry/trig-factories` (19), so the reference now covers 447 functions across six categories. Each new page carries hand-written Details and `// =>` examples verified against the built packages at 1e-12 tolerance, including factory pages that instantiate a function from its dependency scope. The doc-test now selects each page's package scope, so a shared name (`sin`, `sum`, `matrix`) comes from the page's own package, and it joins a statement Prettier broke after an operator, with a regression test. The layout allowlist gains the arithmetic reference-page paths.
+
+- **Function pages show a Promise-returning Usage line as a declaration (#3020):** the generator writes`n  `function name(...): Promise<T>;` so the Usage fence does not read as an unawaited call to an async`n export, which `tests/docs/async-samples.test.ts` rejects. A unit test pins the rule.
