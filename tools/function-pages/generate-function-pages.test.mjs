@@ -69,6 +69,8 @@ const EXPECTED_PER_CATEGORY = {
   'core/special-functions': 1,
   'core/decimal': 1,
   'core/collections': 1,
+  'functions/numbertheory': 144,
+  'functions/combinatorics': 128,
   'statistics/families': 241,
   'functions/finance': 28,
   'functions/composite': 17,
@@ -227,6 +229,11 @@ test('usageLines writes a Promise-returning signature as a declaration', () => {
 test('usageLines prefixes the function name to each signature', () => {
   const record = { name: 'sin', signatures: ['(a: number): number'] };
   deepEqual(usageLines(record), ['sin(a: number): number']);
+  const async = {
+    name: 'encrypt',
+    signatures: ['(key: string, data: string): Promise<string>'],
+  };
+  deepEqual(usageLines(async), ['function encrypt(key: string, data: string): Promise<string>;']);
 });
 
 test('renderFactsBlock emits package, source, usage and a same-category see-also', () => {
@@ -241,6 +248,6 @@ test('renderFactsBlock emits package, source, usage and a same-category see-also
   ok(block.includes('**See Also:**'));
 });
 
-test('checkPages reports nothing when the committed pages are in sync', () => {
-  deepEqual(checkPages(), []);
+test('checkPages reports nothing when the committed pages are in sync', async () => {
+  deepEqual(await checkPages(), []);
 });
