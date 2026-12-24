@@ -15,6 +15,7 @@
  * file has no https repository URL.
  */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { THEME_CSS } from './site-theme.mjs';
 import { dirname, basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, repositoryUrl } from './site-config.mjs';
@@ -108,22 +109,17 @@ const html = `<!DOCTYPE html>
 <title>MathTS API Index</title>
 <meta name="description" content="Index of the per-package API reference for MathTS.">
 <style>
-:root { --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff; }
-:root[data-theme="light"] { --bg: #ffffff; --surface: #f6f8fa; --border: #d0d7de; --text: #1f2328; --text2: #59636e; --accent: #0969da; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #ffffff; --surface: #f6f8fa; --border: #d0d7de; --text: #1f2328; --text2: #59636e; --accent: #0969da; } }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+${THEME_CSS}
 .container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
 h1 { font-size: 1.75rem; font-weight: 600; }
 a { color: var(--accent); }
 .nav { font-size: 0.9rem; margin-top: 0.5rem; }
 .intro { color: var(--text2); margin: 1rem 0 1.5rem; }
 ul { list-style: none; }
-.entry { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+.entry { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
 .title { font-weight: 600; font-size: 1.05rem; }
 .summary { color: var(--text); font-size: 0.92rem; margin-top: 0.25rem; }
-.file { color: var(--text2); font-family: monospace; font-size: 0.8rem; }
-footer { margin-top: 2rem; color: var(--text2); font-size: 0.85rem; }
+.file { color: var(--text2); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.8rem; }
 </style>
 </head>
 <body>
