@@ -41,10 +41,21 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * The `package/category` pairs the generator covers. Wave 1 covers only the trigonometry
- * dispatch family. Add a new pair to extend the pages to another category.
+ * The `package/category` pairs the generator covers. Wave 1 covers the trigonometry
+ * dispatch family, wave 2 the geometry regions, wave 3 the core categories. Add a new
+ * pair to extend the pages to another category.
  */
-export const CATEGORIES = ['trigonometry/trig-dispatch'];
+export const CATEGORIES = [
+  'trigonometry/trig-dispatch',
+  'geometry/regions',
+  'core/types',
+  'core/type-guards',
+  'core/numeric',
+  'core/factory-substrate',
+  'core/special-functions',
+  'core/decimal',
+  'core/collections',
+];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
 export const MAX_DIRECT_FILES = 25;
@@ -85,6 +96,10 @@ export function selectedFunctions(inventory) {
  * Names are bucketed by their lower-cased first character, greedily packing consecutive
  * letters until the next letter would exceed the limit. A bucket whose first and last letter
  * are equal uses that single letter as its folder name; otherwise it uses `first-last`.
+ * A single letter that alone holds more than `maxFiles` names (for example the 41
+ * `r` names of `geometry/regions`) is chunked into consecutive runs capped at `maxFiles`,
+ * named `r-1`, `r-2`, ... — a digit suffix can never collide with a `first-last` letter
+ * range.
  *
  * @param {string[]} names - The function names to bucket.
  * @param {number} maxFiles - The maximum number of names one bucket may hold.
@@ -99,19 +114,37 @@ export function bucketFunctions(names, maxFiles) {
   }
   const letters = [...byLetter.keys()].sort();
   const buckets = [];
-  let current = null;
   for (const letter of letters) {
-    const group = byLetter.get(letter);
-    if (current === null || current.count + group.length > maxFiles) {
-      current = { first: letter, last: letter, count: 0, names: [] };
-      buckets.push(current);
+    const group = byLetter.get(letter).slice().sort();
+    if (group.length > maxFiles) {
+      // One letter alone over the cap (41 `r` names in geometry/regions): chunk it into
+      // runs capped at maxFiles. The digit suffix can never collide with a first-last
+      // letter range.
+      for (let i = 0; i < group.length; i += maxFiles) {
+        buckets.push({
+          dir: `${letter}-${i / maxFiles + 1}`,
+          count: 0,
+          chunked: true,
+          names: group.slice(i, i + maxFiles),
+        });
+      }
+      continue;
     }
-    current.last = letter;
-    current.count += group.length;
-    current.names.push(...group.slice().sort());
+    const current = buckets[buckets.length - 1];
+    if (
+      current === undefined ||
+      current.count + group.length > maxFiles ||
+      current.chunked === true
+    ) {
+      buckets.push({ first: letter, last: letter, count: 0, chunked: false, names: [] });
+    }
+    const bucket = buckets[buckets.length - 1];
+    bucket.last = letter;
+    bucket.count += group.length;
+    bucket.names.push(...group);
   }
   return buckets.map((b) => ({
-    dir: b.first === b.last ? b.first : `${b.first}-${b.last}`,
+    dir: b.chunked === true ? b.dir : b.first === b.last ? b.first : `${b.first}-${b.last}`,
     names: b.names,
   }));
 }
@@ -222,10 +255,12 @@ export function relativeLink(fromDir, toPath) {
 }
 
 /**
- * Renders the generated facts block for a record, between the BEGIN/END markers.
+ * Renders the generated facts block for a record, between the BEGIN/END markers. The
+ * See Also links list only functions of the same category: functions of other categories
+ * are not pages of this category's index.
  *
  * @param {object} record - A selected function record.
- * @param {object} ctx - Context produced by {@link buildContext}.
+ * @param {object} ctx - The context of the record's category, from {@link buildContext}.
  * @returns {string} The markdown block, excluding the surrounding markers.
  */
 export function renderFactsBlock(record, ctx) {
@@ -250,7 +285,7 @@ export function renderFactsBlock(record, ctx) {
     lines.push('');
     lines.push(`**Aliases:** ${aliases.map((a) => `\`${a.name}\``).join(', ')}`);
   }
-  const seeAlso = seeAlsoNames(record, ctx.categoryFunctions);
+  const seeAlso = seeAlsoNames(record, ctx.functions);
   if (seeAlso.length > 0) {
     const fromDir = dirname(pagePath(record, ctx.nameToDir));
     const links = seeAlso.map((name) => {
@@ -266,7 +301,7 @@ export function renderFactsBlock(record, ctx) {
 /**
  * Renders the category `index.md` content, listing every function grouped by bucket folder.
  *
- * @param {object} ctx - Context produced by {@link buildContext}.
+ * @param {object} ctx - The context of one category, produced by {@link buildContext} for it.
  * @returns {string} The index markdown.
  */
 export function renderIndex(ctx) {
@@ -289,24 +324,41 @@ export function renderIndex(ctx) {
 }
 
 /**
- * Builds the shared context that drives both generation and checking.
+ * Builds the shared context that drives both generation and checking: one independent
+ * context per covered category. Every category gets its own buckets (so a large category
+ * splits by first letter without counting the other categories' names) and its own
+ * See-Also set (a page never cites a function from another category).
  *
  * @param {object} inventory - The parsed inventory document.
- * @returns {object} The context: the category label, the function records, the name-to-record
- *   map, the name-to-bucket-dir map, and the buckets.
+ * @returns {object} The context: the selected function records, the `package/category`
+ *   labels, and one per-category context `{ category, functions, buckets, nameToDir,
+ *   byName }`.
  */
 export function buildContext(inventory) {
   const functions = selectedFunctions(inventory);
-  const buckets = bucketFunctions(
-    functions.map((r) => r.name),
-    MAX_DIRECT_FILES
-  );
-  const nameToDir = new Map();
-  for (const bucket of buckets) {
-    for (const name of bucket.names) nameToDir.set(name, bucket.dir);
+  const categories = [...new Set(functions.map((r) => `${r.package}/${r.category}`))];
+  const categoryContexts = new Map();
+  for (const category of categories) {
+    const categoryFunctions = functions.filter((r) => `${r.package}/${r.category}` === category);
+    const buckets = bucketFunctions(
+      categoryFunctions.map((r) => r.name),
+      MAX_DIRECT_FILES
+    );
+    const nameToDir = new Map();
+    for (const bucket of buckets) {
+      for (const name of bucket.names) nameToDir.set(name, bucket.dir);
+    }
+    const byName = new Map(categoryFunctions.map((r) => [r.name, r]));
+    categoryContexts.set(category, {
+      inventory,
+      category,
+      functions: categoryFunctions,
+      buckets,
+      nameToDir,
+      byName,
+    });
   }
-  const byName = new Map(functions.map((r) => [r.name, r]));
-  return { inventory, functions, buckets, nameToDir, byName, categoryFunctions: functions };
+  return { inventory, functions, categories, contexts: categoryContexts };
 }
 
 /**
@@ -327,7 +379,7 @@ async function formatMarkdown(content, path) {
  * Writes (or rewrites) the generated block inside a page, preserving hand-written prose.
  *
  * @param {object} record - A selected function record.
- * @param {object} ctx - Context produced by {@link buildContext}.
+ * @param {object} ctx - The context of the record's category, from {@link buildContext}.
  */
 export async function writePage(record, ctx) {
   const path = join(PAGES_ROOT, pagePath(record, ctx.nameToDir));
@@ -395,11 +447,9 @@ export function listPages() {
  */
 async function generate() {
   const ctx = buildContext(loadInventory());
-  for (const record of ctx.functions) await writePage(record, ctx);
-  // Write the category index (one per covered category).
-  const categories = [...new Set(ctx.functions.map((r) => `${r.package}/${r.category}`))];
-  for (const category of categories) {
-    const catCtx = { ...ctx, category, categoryFunctions: ctx.functions, buckets: ctx.buckets };
+  for (const category of ctx.categories) {
+    const catCtx = ctx.contexts.get(category);
+    for (const record of catCtx.functions) await writePage(record, catCtx);
     const dir = join(PAGES_ROOT, category);
     mkdirSync(dir, { recursive: true });
     const indexPath = join(dir, INDEX_NAME);
@@ -417,17 +467,20 @@ export function checkPages() {
   const ctx = buildContext(loadInventory());
   const problems = [];
   const expected = new Map();
-  for (const record of ctx.functions) {
-    const rel = pagePath(record, ctx.nameToDir).replace(/\\/g, '/');
-    expected.set(rel, record);
-    const abs = join(PAGES_ROOT, rel);
-    if (!existsSync(abs)) {
-      problems.push(`missing page: ${rel}`);
-      continue;
+  for (const category of ctx.categories) {
+    const catCtx = ctx.contexts.get(category);
+    for (const record of catCtx.functions) {
+      const rel = pagePath(record, catCtx.nameToDir).replace(/\\/g, '/');
+      expected.set(rel, record);
+      const abs = join(PAGES_ROOT, rel);
+      if (!existsSync(abs)) {
+        problems.push(`missing page: ${rel}`);
+        continue;
+      }
+      const current = readGeneratedBlock(abs);
+      const want = renderFactsBlock(record, catCtx);
+      if (current !== want) problems.push(`stale block: ${rel}`);
     }
-    const current = readGeneratedBlock(abs);
-    const want = renderFactsBlock(record, ctx);
-    if (current !== want) problems.push(`stale block: ${rel}`);
   }
   for (const rel of listPages()) {
     if (!expected.has(rel)) problems.push(`orphan page: ${rel}`);

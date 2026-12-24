@@ -34,6 +34,8 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseReferenceIndex } from './reference-index.mjs';
+import { renderFunctionPages } from './site-function-pages.mjs';
+import { THEME_CSS } from './site-theme.mjs';
 import {
   DEFAULT_REF,
   DEFAULT_REPO_FILE,
@@ -201,61 +203,50 @@ const slug = (s) =>
     .replace(/^-|-$/g, '');
 const fmtInt = (n) => n.toLocaleString('en-US');
 
-const CSS_VARS = `:root {
-  --bg: #0d1117; --surface: #161b22; --border: #30363d;
-  --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff;
-  --green: #3fb950; --purple: #bc8cff; --orange: #d29922;
-  --pink: #f778ba; --red: #f85149; --code-bg: #1c2128;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-a { color: var(--accent); }
-code { background: var(--code-bg); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9rem; }
-.search-box { width: 100%; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
-.search-box:focus { outline: none; border-color: var(--accent); }
-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }`;
+const CSS_VARS = THEME_CSS;
 
 const INDEX_CSS = `${CSS_VARS}
 .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
-header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+header { padding-bottom: 1.5rem; margin-bottom: 2rem; }
 h1 { font-size: 2rem; font-weight: 600; }
 h1 span { color: var(--accent); }
 .subtitle { color: var(--text2); margin-top: 0.5rem; }
 .stats { display: flex; gap: 2rem; margin-top: 1rem; flex-wrap: wrap; }
-.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.5rem; }
+.stat { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1rem 1.5rem; }
 .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
 .stat-label { font-size: 0.85rem; color: var(--text2); }
 .install { margin-top: 1.25rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .install code { font-size: 0.95rem; padding: 0.5rem 0.9rem; border: 1px solid var(--border); }
 .install a { font-size: 0.9rem; }
 .categories { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1rem; }
-.cat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; transition: border-color 0.2s; }
-.cat-card:hover { border-color: var(--accent); }
+.cat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; transition: border-color 0.2s; }
+.cat-card:hover { border-color: var(--accent); background: var(--surface); }
 .cat-card a { color: var(--text); text-decoration: none; }
 .cat-title { font-size: 1.1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-.cat-count { background: var(--accent); color: var(--bg); font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 12px; font-weight: 700; white-space: nowrap; }
+.cat-count { background: var(--surface-active); color: var(--text-strong); font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 12px; font-weight: 700; white-space: nowrap; }
 .cat-desc { color: var(--text2); font-size: 0.85rem; margin-top: 0.5rem; }
-.cat-funcs { color: var(--text2); font-size: 0.8rem; margin-top: 0.75rem; font-family: monospace; }`;
+.cat-funcs { color: var(--text2); font-size: 0.8rem; margin-top: 0.75rem; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }`;
 
 const PAGE_CSS = `${CSS_VARS}
 .container { max-width: 960px; margin: 0 auto; padding: 2rem; }
-header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
 h1 { font-size: 1.75rem; font-weight: 600; }
 h1 span { color: var(--accent); }
 .breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
 .breadcrumb a { color: var(--accent); text-decoration: none; }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
-.func-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
 .func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.func-name { font-size: 1.15rem; font-weight: 700; color: var(--accent); font-family: monospace; }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
-.example { background: var(--code-bg); padding: 0.5rem 0.75rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; margin-top: 0.25rem; color: var(--green); white-space: pre-wrap; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
 .meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
 .meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
-.types { color: var(--purple); font-family: monospace; }
-.accel { color: var(--orange); font-family: monospace; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .undocumented { color: var(--text2); font-style: italic; }
 .prose { color: var(--text2); }`;
 
@@ -272,6 +263,11 @@ const footer = `<footer>
 rmSync(resolve(OUT, 'index.html'), { force: true });
 rmSync(resolve(OUT, 'functions'), { recursive: true, force: true });
 mkdirSync(resolve(OUT, 'functions'), { recursive: true });
+
+// Per-function reference pages (docs/reference/functions/). Rendered first so the category
+// pages below can link a function name to its page. The map keys function names to their
+// page path relative to <out>.
+const { nameToHtml: functionPages } = renderFunctionPages(OUT);
 
 const categories = [];
 let documentedFns = 0;
@@ -299,8 +295,10 @@ for (const [domain, names] of domains) {
         meta.push(
           `<span><span class="k">Accel</span><span class="accel">${md(f.extra.accel)}</span></span>`
         );
+      const pageHref = functionPages.get(name);
+      const funcName = pageHref ? `<a href="../${pageHref}">${esc(name)}</a>` : esc(name);
       return `<div class="func-card" id="${esc(name)}" data-name="${esc(name.toLowerCase())}">
-  <div class="func-name">${esc(name)}</div>
+  <div class="func-name">${funcName}</div>
   <div class="func-desc">${desc}</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
