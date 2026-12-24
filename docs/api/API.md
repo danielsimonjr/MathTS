@@ -969,134 +969,134 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### combinatorics (128)
 
-- [`abelianGroup`](functions.md) · function · `(orders: readonly number[]): PermutationGroup`
-- [`allMatch`](functions.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), pattern: PatternMatcher<T>): boolean`
-- [`allTrue`](functions.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), predicate: (item: T, index: number) => boolean): boolean`
-- [`alternatingGroup`](functions.md) · function · `(n: number): PermutationGroup`
-- [`anyMatch`](functions.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), pattern: PatternMatcher<T>): boolean`
-- [`anyTrue`](functions.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), predicate: (item: T, index: number) => boolean): boolean`
-- [`axiomaticTheory`](functions.md) · function · `(name: string, symbols?: Readonly<Record<string, string>>): AxiomaticTheoryResult`
-- [`babyMonsterGroupB`](functions.md) · function · `(): SporadicGroupObject`
-- [`bellY`](functions.md) · function · `(n: number, k: number, x: readonly bigint[]): bigint`
-- [`booleanConsecutiveFunction`](functions.md) · function · `(spec: number | readonly number[] | readonly (readonly number[])[], n: number): BooleanFunctionObject`
-- [`booleanConvert`](functions.md) · function · `(expr: BooleanExprInput, form: BooleanNormalForm = 'DNF', vars?: readonly string[]): BooleanExprNode`
-- [`booleanCountingFunction`](functions.md) · function · `(spec: number | readonly number[] | readonly (readonly number[])[], n: number): BooleanFunctionObject`
-- [`booleanFunction`](functions.md) · function · `(spec: number | bigint | readonly boolean[] | readonly (readonly [readonly boolean[], boolean])[], arity?: number): BooleanFunctionObject`
-- [`booleanMaxterms`](functions.md) · function · `(indices: readonly (number | readonly (0 | 1 | boolean)[])[], vars: readonly string[]): BooleanExprNode`
-- [`booleanMinimize`](functions.md) · function · `(expr: BooleanExprInput, form: 'DNF' | 'CNF' | 'ANF' | 'NAND' | 'NOR' = 'DNF', vars?: readonly string[]): BooleanExprNode`
-- [`booleanMinterms`](functions.md) · function · `(indices: readonly (number | readonly (0 | 1 | boolean)[])[], vars: readonly string[]): BooleanExprNode`
-- [`booleanTable`](functions.md) · function · `(expr: BooleanExprInput, vars?: readonly string[], options?: BooleanTableOptions): boolean[]`
-- [`booleanVariables`](functions.md) · function · `(expr: BooleanExprInput): string[]`
-- [`clusteringTree`](functions.md) · function · `(data: readonly number[] | readonly (readonly number[])[], options?: ClusteringTreeOptions): ClusteringTreeResult`
-- [`combinationTable`](functions.md) · function · `(...arrays: readonly (readonly unknown[] | (ArrayLike<unknown> & ArrayBufferView))[]): unknown[][]`
-- [`conjunction`](functions.md) · function · `(...args: readonly unknown[]): boolean`
-- [`containsAll`](functions.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
-- [`containsAny`](functions.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
-- [`containsExactly`](functions.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
-- [`containsNone`](functions.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
-- [`containsOnly`](functions.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
-- [`conwayGroupCo1`](functions.md) · function · `(): SporadicGroupObject`
-- [`conwayGroupCo2`](functions.md) · function · `(): SporadicGroupObject`
-- [`conwayGroupCo3`](functions.md) · function · `(): SporadicGroupObject`
-- [`cycleIndexPolynomial`](functions.md) · function · `(group: GroupInput, vars?: readonly string[]): CycleIndexPolynomialResult`
-- [`cycles`](functions.md) · function · `(cycleList: readonly (readonly number[])[]): CyclesObject`
-- [`cyclicGroup`](functions.md) · function · `(n: number): PermutationGroup`
-- [`deBruijnSequence`](functions.md) · function · `(k: number, n: number): number[]`
-- [`deleteAdjacentDuplicates`](functions.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): T[]`
-- [`deleteDuplicates`](functions.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): T[]`
-- [`dihedralGroup`](functions.md) · function · `(n: number): PermutationGroup`
-- [`disjointQ`](functions.md) · function · `<T>(...lists: readonly (readonly T[] | (ArrayLike<T> & ArrayBufferView))[]): boolean`
-- [`disjunction`](functions.md) · function · `(...args: readonly unknown[]): boolean`
-- [`duplicateFreeQ`](functions.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
-- [`equivalent`](functions.md) · function · `(...args: readonly unknown[]): boolean`
-- [`findEquationalProof`](functions.md) · function · `(theorem: string | { readonly lhs: string; readonly rhs: string }, axioms: AxiomaticTheoryResult | readonly (string | EquationalAxiom)[], options?: EquationalProofOptions): EquationalProofResult`
-- [`findPermutation`](functions.md) · function · `<T>(expr1: readonly T[], expr2?: readonly T[]): CyclesObject`
-- [`findShortestTour`](functions.md) · function · `(input: readonly number[] | readonly (readonly number[])[], options?: ShortestTourOptions): ShortestTourResult`
-- [`finiteAbelianGroupCount`](functions.md) · function · `(n: number | bigint): bigint`
-- [`finiteGroupCount`](functions.md) · function · `(n: number | bigint): bigint`
-- [`fischerGroupFi22`](functions.md) · function · `(): SporadicGroupObject`
-- [`fischerGroupFi23`](functions.md) · function · `(): SporadicGroupObject`
-- [`fischerGroupFi24Prime`](functions.md) · function · `(): SporadicGroupObject`
-- [`freeQ`](functions.md) · function · `(expr: unknown, pattern: PatternMatcher<unknown>, options?: FreeQOptions): boolean`
-- [`generateSymmetricKey`](functions.md) · function · `(options?: SymmetricKeyOptions): SymmetricKeyResult`
-- [`groupActionBase`](functions.md) · function · `(group: GroupInput): number[]`
-- [`groupCentralizer`](functions.md) · function · `(group: GroupInput, target: PermutationInput | PermutationGroup): PermutationGroup`
-- [`groupElementFromWord`](functions.md) · function · `(group: GroupInput, word: readonly number[]): CyclesObject`
-- [`groupElementPosition`](functions.md) · function · `(group: GroupInput, perm: PermutationInput): bigint`
-- [`groupElementQ`](functions.md) · function · `(group: GroupInput, perm: PermutationInput): boolean`
-- [`groupElements`](functions.md) · function · `(group: GroupInput): CyclesObject[]`
-- [`groupElementToWord`](functions.md) · function · `(group: GroupInput, perm: PermutationInput): number[]`
-- [`groupGenerators`](functions.md) · function · `(group: GroupInput): CyclesObject[]`
-- [`groupings`](functions.md) · function · `<T>(list: readonly T[], aritySpec?: number | readonly number[]): GroupingNode<T>[]`
-- [`groupMultiplicationTable`](functions.md) · function · `(group: GroupInput): number[][]`
-- [`groupOrbits`](functions.md) · function · `(group: GroupInput, points?: readonly number[]): number[][]`
-- [`groupOrder`](functions.md) · function · `(group: GroupInput): bigint`
-- [`groupSetwiseStabilizer`](functions.md) · function · `(group: GroupInput, subset: readonly number[]): PermutationGroup`
-- [`groupStabilizer`](functions.md) · function · `(group: GroupInput, points: number | readonly number[]): PermutationGroup`
-- [`groupStabilizerChain`](functions.md) · function · `(group: GroupInput, base?: readonly number[]): StabilizerChainLevel[]`
-- [`hammingDistance`](functions.md) · function · `(u: string | readonly unknown[], v: string | readonly unknown[]): number`
-- [`haradaNortonGroupHN`](functions.md) · function · `(): SporadicGroupObject`
-- [`heldGroupHe`](functions.md) · function · `(): SporadicGroupObject`
-- [`higmanSimsGroupHS`](functions.md) · function · `(): SporadicGroupObject`
-- [`implies`](functions.md) · function · `(p: unknown, q: unknown): boolean`
-- [`intersectingQ`](functions.md) · function · `<T>(...lists: readonly (readonly T[] | (ArrayLike<T> & ArrayBufferView))[]): boolean`
-- [`inversePermutation`](functions.md) · function · `(perm: readonly number[]): number[]`
-- [`isZeroExact`](functions.md) · function · `(value: unknown, options?: PossibleZeroOptions): boolean`
-- [`jankoGroupJ1`](functions.md) · function · `(): SporadicGroupObject`
-- [`jankoGroupJ2`](functions.md) · function · `(): SporadicGroupObject`
-- [`jankoGroupJ3`](functions.md) · function · `(): SporadicGroupObject`
-- [`jankoGroupJ4`](functions.md) · function · `(): SporadicGroupObject`
-- [`karyTree`](functions.md) · function · `(n: number, k = 2): KaryTreeResult`
-- [`lyonsGroupLy`](functions.md) · function · `(): SporadicGroupObject`
-- [`majority`](functions.md) · function · `(...args: readonly unknown[]): boolean`
-- [`matchingDissimilarity`](functions.md) · function · `(u: string | readonly unknown[], v: string | readonly unknown[]): number`
-- [`mathieuGroupM11`](functions.md) · function · `(): SporadicGroupObject`
-- [`mathieuGroupM12`](functions.md) · function · `(): SporadicGroupObject`
-- [`mathieuGroupM22`](functions.md) · function · `(): SporadicGroupObject`
-- [`mathieuGroupM23`](functions.md) · function · `(): SporadicGroupObject`
-- [`mathieuGroupM24`](functions.md) · function · `(): SporadicGroupObject`
-- [`mcLaughlinGroupMcL`](functions.md) · function · `(): SporadicGroupObject`
-- [`monsterGroupM`](functions.md) · function · `(): SporadicGroupObject`
-- [`nand`](functions.md) · function · `(...args: readonly unknown[]): boolean`
-- [`noneTrue`](functions.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), predicate: (item: T, index: number) => boolean): boolean`
-- [`nor`](functions.md) · function · `(...args: readonly unknown[]): boolean`
-- [`oNanGroupON`](functions.md) · function · `(): SporadicGroupObject`
-- [`ordering`](functions.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), n?: number, comparator?: (a: T, b: T) => number): number[]`
-- [`permutationCycles`](functions.md) · function · `(perm: PermutationInput): CyclesObject`
-- [`permutationCyclesQ`](functions.md) · type-guard · `(expr: unknown): expr is CyclesObject`
-- [`permutationGroup`](functions.md) · function · `(generators: readonly PermutationInput[], degree?: number): PermutationGroup`
-- [`permutationLength`](functions.md) · function · `(perm: PermutationInput): number`
-- [`permutationList`](functions.md) · function · `(perm: PermutationInput, length?: number): number[]`
-- [`permutationListQ`](functions.md) · type-guard · `(expr: unknown): expr is number[]`
-- [`permutationMax`](functions.md) · function · `(perm: PermutationInput): number`
-- [`permutationMin`](functions.md) · function · `(perm: PermutationInput): number`
-- [`permutationOrder`](functions.md) · function · `(perm: PermutationInput): bigint`
-- [`permutationPower`](functions.md) · function · `(perm: readonly number[], n: number | bigint): number[]`
-- [`permutationProduct`](functions.md) · function · `(...perms: readonly [readonly number[], ...(readonly number[])[]]): number[]`
-- [`permutationReplace`](functions.md) · function · `(expr: number, perm: PermutationInput): number`
-- [`permutationSupport`](functions.md) · function · `(perm: PermutationInput): number[]`
-- [`permuteList`](functions.md) · function · `<T>(list: readonly T[], perm: PermutationInput): T[]`
-- [`piecewiseExpand`](functions.md) · function · `(expr: PiecewiseExpr, options?: PiecewiseExpandOptions): PiecewiseExpandResult`
-- [`possibleZeroQ`](functions.md) · function · `(value: unknown, options?: PossibleZeroOptions): boolean`
-- [`proofObject`](functions.md) · function · `(proof: Pick<EquationalProofResult, 'theorem' | 'axioms' | 'steps'> & Partial<Pick<EquationalProofResult, 'proved'>>): ProofObjectView`
-- [`rightCosetRepresentative`](functions.md) · function · `(group: GroupInput, perm: PermutationInput): CyclesObject`
-- [`rudvalisGroupRu`](functions.md) · function · `(): SporadicGroupObject`
-- [`satisfiabilityCount`](functions.md) · function · `(expr: BooleanExprInput, vars?: readonly string[]): number`
-- [`satisfiabilityInstances`](functions.md) · function · `(expr: BooleanExprInput, vars?: readonly string[], maxInstances: number | 'all' = 1): boolean[][]`
-- [`satisfiableQ`](functions.md) · function · `(expr: BooleanExprInput, vars?: readonly string[]): boolean`
-- [`signature`](functions.md) · function · `(input: readonly unknown[] | CyclesObject): -1 | 0 | 1`
-- [`subsetQ`](functions.md) · function · `<T>(list1: readonly T[], list2: readonly T[], test?: (a: T, b: T) => boolean): boolean`
-- [`substitutionSystem`](functions.md) · function · `(rules: Readonly<Record<string, string>> | ((ch: string) => string), init: string, steps?: number): string[]`
-- [`suzukiGroupSuz`](functions.md) · function · `(): SporadicGroupObject`
-- [`symmetricDifference`](functions.md) · function · `<T>(...lists: readonly (readonly T[])[]): T[]`
-- [`symmetricGroup`](functions.md) · function · `(n: number): PermutationGroup`
-- [`tautologyQ`](functions.md) · function · `(expr: BooleanExprInput, vars?: readonly string[]): boolean`
-- [`thompsonGroupTh`](functions.md) · function · `(): SporadicGroupObject`
-- [`titsGroupT`](functions.md) · function · `(): SporadicGroupObject`
-- [`turingMachine`](functions.md) · function · `(rule: TuringMachineRuleNumber | readonly TuringMachineRule[], init: TuringMachineInitial, steps = 1): TuringMachineState[]`
-- [`turingMachineRules`](functions.md) · function · `(rule: TuringMachineRuleNumber): TuringMachineRule[]`
-- [`unateQ`](functions.md) · function · `(expr: BooleanExprInput, literals?: readonly string[]): boolean`
-- [`uniqueElements`](functions.md) · function · `<T>(lists: readonly (readonly T[])[], test?: (a: T, b: T) => boolean): T[][]`
+- [`abelianGroup`](../reference/functions/functions/combinatorics/a-b/abelianGroup.md) · function · `(orders: readonly number[]): PermutationGroup`
+- [`allMatch`](../reference/functions/functions/combinatorics/a-b/allMatch.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), pattern: PatternMatcher<T>): boolean`
+- [`allTrue`](../reference/functions/functions/combinatorics/a-b/allTrue.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), predicate: (item: T, index: number) => boolean): boolean`
+- [`alternatingGroup`](../reference/functions/functions/combinatorics/a-b/alternatingGroup.md) · function · `(n: number): PermutationGroup`
+- [`anyMatch`](../reference/functions/functions/combinatorics/a-b/anyMatch.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), pattern: PatternMatcher<T>): boolean`
+- [`anyTrue`](../reference/functions/functions/combinatorics/a-b/anyTrue.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), predicate: (item: T, index: number) => boolean): boolean`
+- [`axiomaticTheory`](../reference/functions/functions/combinatorics/a-b/axiomaticTheory.md) · function · `(name: string, symbols?: Readonly<Record<string, string>>): AxiomaticTheoryResult`
+- [`babyMonsterGroupB`](../reference/functions/functions/combinatorics/a-b/babyMonsterGroupB.md) · function · `(): SporadicGroupObject`
+- [`bellY`](../reference/functions/functions/combinatorics/a-b/bellY.md) · function · `(n: number, k: number, x: readonly bigint[]): bigint`
+- [`booleanConsecutiveFunction`](../reference/functions/functions/combinatorics/a-b/booleanConsecutiveFunction.md) · function · `(spec: number | readonly number[] | readonly (readonly number[])[], n: number): BooleanFunctionObject`
+- [`booleanConvert`](../reference/functions/functions/combinatorics/a-b/booleanConvert.md) · function · `(expr: BooleanExprInput, form: BooleanNormalForm = 'DNF', vars?: readonly string[]): BooleanExprNode`
+- [`booleanCountingFunction`](../reference/functions/functions/combinatorics/a-b/booleanCountingFunction.md) · function · `(spec: number | readonly number[] | readonly (readonly number[])[], n: number): BooleanFunctionObject`
+- [`booleanFunction`](../reference/functions/functions/combinatorics/a-b/booleanFunction.md) · function · `(spec: number | bigint | readonly boolean[] | readonly (readonly [readonly boolean[], boolean])[], arity?: number): BooleanFunctionObject`
+- [`booleanMaxterms`](../reference/functions/functions/combinatorics/a-b/booleanMaxterms.md) · function · `(indices: readonly (number | readonly (0 | 1 | boolean)[])[], vars: readonly string[]): BooleanExprNode`
+- [`booleanMinimize`](../reference/functions/functions/combinatorics/a-b/booleanMinimize.md) · function · `(expr: BooleanExprInput, form: 'DNF' | 'CNF' | 'ANF' | 'NAND' | 'NOR' = 'DNF', vars?: readonly string[]): BooleanExprNode`
+- [`booleanMinterms`](../reference/functions/functions/combinatorics/a-b/booleanMinterms.md) · function · `(indices: readonly (number | readonly (0 | 1 | boolean)[])[], vars: readonly string[]): BooleanExprNode`
+- [`booleanTable`](../reference/functions/functions/combinatorics/a-b/booleanTable.md) · function · `(expr: BooleanExprInput, vars?: readonly string[], options?: BooleanTableOptions): boolean[]`
+- [`booleanVariables`](../reference/functions/functions/combinatorics/a-b/booleanVariables.md) · function · `(expr: BooleanExprInput): string[]`
+- [`clusteringTree`](../reference/functions/functions/combinatorics/c-e/clusteringTree.md) · function · `(data: readonly number[] | readonly (readonly number[])[], options?: ClusteringTreeOptions): ClusteringTreeResult`
+- [`combinationTable`](../reference/functions/functions/combinatorics/c-e/combinationTable.md) · function · `(...arrays: readonly (readonly unknown[] | (ArrayLike<unknown> & ArrayBufferView))[]): unknown[][]`
+- [`conjunction`](../reference/functions/functions/combinatorics/c-e/conjunction.md) · function · `(...args: readonly unknown[]): boolean`
+- [`containsAll`](../reference/functions/functions/combinatorics/c-e/containsAll.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
+- [`containsAny`](../reference/functions/functions/combinatorics/c-e/containsAny.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
+- [`containsExactly`](../reference/functions/functions/combinatorics/c-e/containsExactly.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
+- [`containsNone`](../reference/functions/functions/combinatorics/c-e/containsNone.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
+- [`containsOnly`](../reference/functions/functions/combinatorics/c-e/containsOnly.md) · function · `<T>(list1: readonly T[] | (ArrayLike<T> & ArrayBufferView), list2: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
+- [`conwayGroupCo1`](../reference/functions/functions/combinatorics/c-e/conwayGroupCo1.md) · function · `(): SporadicGroupObject`
+- [`conwayGroupCo2`](../reference/functions/functions/combinatorics/c-e/conwayGroupCo2.md) · function · `(): SporadicGroupObject`
+- [`conwayGroupCo3`](../reference/functions/functions/combinatorics/c-e/conwayGroupCo3.md) · function · `(): SporadicGroupObject`
+- [`cycleIndexPolynomial`](../reference/functions/functions/combinatorics/c-e/cycleIndexPolynomial.md) · function · `(group: GroupInput, vars?: readonly string[]): CycleIndexPolynomialResult`
+- [`cycles`](../reference/functions/functions/combinatorics/c-e/cycles.md) · function · `(cycleList: readonly (readonly number[])[]): CyclesObject`
+- [`cyclicGroup`](../reference/functions/functions/combinatorics/c-e/cyclicGroup.md) · function · `(n: number): PermutationGroup`
+- [`deBruijnSequence`](../reference/functions/functions/combinatorics/c-e/deBruijnSequence.md) · function · `(k: number, n: number): number[]`
+- [`deleteAdjacentDuplicates`](../reference/functions/functions/combinatorics/c-e/deleteAdjacentDuplicates.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): T[]`
+- [`deleteDuplicates`](../reference/functions/functions/combinatorics/c-e/deleteDuplicates.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): T[]`
+- [`dihedralGroup`](../reference/functions/functions/combinatorics/c-e/dihedralGroup.md) · function · `(n: number): PermutationGroup`
+- [`disjointQ`](../reference/functions/functions/combinatorics/c-e/disjointQ.md) · function · `<T>(...lists: readonly (readonly T[] | (ArrayLike<T> & ArrayBufferView))[]): boolean`
+- [`disjunction`](../reference/functions/functions/combinatorics/c-e/disjunction.md) · function · `(...args: readonly unknown[]): boolean`
+- [`duplicateFreeQ`](../reference/functions/functions/combinatorics/c-e/duplicateFreeQ.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), test?: (a: T, b: T) => boolean): boolean`
+- [`equivalent`](../reference/functions/functions/combinatorics/c-e/equivalent.md) · function · `(...args: readonly unknown[]): boolean`
+- [`findEquationalProof`](../reference/functions/functions/combinatorics/f-g/findEquationalProof.md) · function · `(theorem: string | { readonly lhs: string; readonly rhs: string }, axioms: AxiomaticTheoryResult | readonly (string | EquationalAxiom)[], options?: EquationalProofOptions): EquationalProofResult`
+- [`findPermutation`](../reference/functions/functions/combinatorics/f-g/findPermutation.md) · function · `<T>(expr1: readonly T[], expr2?: readonly T[]): CyclesObject`
+- [`findShortestTour`](../reference/functions/functions/combinatorics/f-g/findShortestTour.md) · function · `(input: readonly number[] | readonly (readonly number[])[], options?: ShortestTourOptions): ShortestTourResult`
+- [`finiteAbelianGroupCount`](../reference/functions/functions/combinatorics/f-g/finiteAbelianGroupCount.md) · function · `(n: number | bigint): bigint`
+- [`finiteGroupCount`](../reference/functions/functions/combinatorics/f-g/finiteGroupCount.md) · function · `(n: number | bigint): bigint`
+- [`fischerGroupFi22`](../reference/functions/functions/combinatorics/f-g/fischerGroupFi22.md) · function · `(): SporadicGroupObject`
+- [`fischerGroupFi23`](../reference/functions/functions/combinatorics/f-g/fischerGroupFi23.md) · function · `(): SporadicGroupObject`
+- [`fischerGroupFi24Prime`](../reference/functions/functions/combinatorics/f-g/fischerGroupFi24Prime.md) · function · `(): SporadicGroupObject`
+- [`freeQ`](../reference/functions/functions/combinatorics/f-g/freeQ.md) · function · `(expr: unknown, pattern: PatternMatcher<unknown>, options?: FreeQOptions): boolean`
+- [`generateSymmetricKey`](../reference/functions/functions/combinatorics/f-g/generateSymmetricKey.md) · function · `(options?: SymmetricKeyOptions): SymmetricKeyResult`
+- [`groupActionBase`](../reference/functions/functions/combinatorics/f-g/groupActionBase.md) · function · `(group: GroupInput): number[]`
+- [`groupCentralizer`](../reference/functions/functions/combinatorics/f-g/groupCentralizer.md) · function · `(group: GroupInput, target: PermutationInput | PermutationGroup): PermutationGroup`
+- [`groupElementFromWord`](../reference/functions/functions/combinatorics/f-g/groupElementFromWord.md) · function · `(group: GroupInput, word: readonly number[]): CyclesObject`
+- [`groupElementPosition`](../reference/functions/functions/combinatorics/f-g/groupElementPosition.md) · function · `(group: GroupInput, perm: PermutationInput): bigint`
+- [`groupElementQ`](../reference/functions/functions/combinatorics/f-g/groupElementQ.md) · function · `(group: GroupInput, perm: PermutationInput): boolean`
+- [`groupElements`](../reference/functions/functions/combinatorics/f-g/groupElements.md) · function · `(group: GroupInput): CyclesObject[]`
+- [`groupElementToWord`](../reference/functions/functions/combinatorics/f-g/groupElementToWord.md) · function · `(group: GroupInput, perm: PermutationInput): number[]`
+- [`groupGenerators`](../reference/functions/functions/combinatorics/f-g/groupGenerators.md) · function · `(group: GroupInput): CyclesObject[]`
+- [`groupings`](../reference/functions/functions/combinatorics/f-g/groupings.md) · function · `<T>(list: readonly T[], aritySpec?: number | readonly number[]): GroupingNode<T>[]`
+- [`groupMultiplicationTable`](../reference/functions/functions/combinatorics/f-g/groupMultiplicationTable.md) · function · `(group: GroupInput): number[][]`
+- [`groupOrbits`](../reference/functions/functions/combinatorics/f-g/groupOrbits.md) · function · `(group: GroupInput, points?: readonly number[]): number[][]`
+- [`groupOrder`](../reference/functions/functions/combinatorics/f-g/groupOrder.md) · function · `(group: GroupInput): bigint`
+- [`groupSetwiseStabilizer`](../reference/functions/functions/combinatorics/f-g/groupSetwiseStabilizer.md) · function · `(group: GroupInput, subset: readonly number[]): PermutationGroup`
+- [`groupStabilizer`](../reference/functions/functions/combinatorics/f-g/groupStabilizer.md) · function · `(group: GroupInput, points: number | readonly number[]): PermutationGroup`
+- [`groupStabilizerChain`](../reference/functions/functions/combinatorics/f-g/groupStabilizerChain.md) · function · `(group: GroupInput, base?: readonly number[]): StabilizerChainLevel[]`
+- [`hammingDistance`](../reference/functions/functions/combinatorics/h-m/hammingDistance.md) · function · `(u: string | readonly unknown[], v: string | readonly unknown[]): number`
+- [`haradaNortonGroupHN`](../reference/functions/functions/combinatorics/h-m/haradaNortonGroupHN.md) · function · `(): SporadicGroupObject`
+- [`heldGroupHe`](../reference/functions/functions/combinatorics/h-m/heldGroupHe.md) · function · `(): SporadicGroupObject`
+- [`higmanSimsGroupHS`](../reference/functions/functions/combinatorics/h-m/higmanSimsGroupHS.md) · function · `(): SporadicGroupObject`
+- [`implies`](../reference/functions/functions/combinatorics/h-m/implies.md) · function · `(p: unknown, q: unknown): boolean`
+- [`intersectingQ`](../reference/functions/functions/combinatorics/h-m/intersectingQ.md) · function · `<T>(...lists: readonly (readonly T[] | (ArrayLike<T> & ArrayBufferView))[]): boolean`
+- [`inversePermutation`](../reference/functions/functions/combinatorics/h-m/inversePermutation.md) · function · `(perm: readonly number[]): number[]`
+- [`isZeroExact`](../reference/functions/functions/combinatorics/h-m/isZeroExact.md) · function · `(value: unknown, options?: PossibleZeroOptions): boolean`
+- [`jankoGroupJ1`](../reference/functions/functions/combinatorics/h-m/jankoGroupJ1.md) · function · `(): SporadicGroupObject`
+- [`jankoGroupJ2`](../reference/functions/functions/combinatorics/h-m/jankoGroupJ2.md) · function · `(): SporadicGroupObject`
+- [`jankoGroupJ3`](../reference/functions/functions/combinatorics/h-m/jankoGroupJ3.md) · function · `(): SporadicGroupObject`
+- [`jankoGroupJ4`](../reference/functions/functions/combinatorics/h-m/jankoGroupJ4.md) · function · `(): SporadicGroupObject`
+- [`karyTree`](../reference/functions/functions/combinatorics/h-m/karyTree.md) · function · `(n: number, k = 2): KaryTreeResult`
+- [`lyonsGroupLy`](../reference/functions/functions/combinatorics/h-m/lyonsGroupLy.md) · function · `(): SporadicGroupObject`
+- [`majority`](../reference/functions/functions/combinatorics/h-m/majority.md) · function · `(...args: readonly unknown[]): boolean`
+- [`matchingDissimilarity`](../reference/functions/functions/combinatorics/h-m/matchingDissimilarity.md) · function · `(u: string | readonly unknown[], v: string | readonly unknown[]): number`
+- [`mathieuGroupM11`](../reference/functions/functions/combinatorics/h-m/mathieuGroupM11.md) · function · `(): SporadicGroupObject`
+- [`mathieuGroupM12`](../reference/functions/functions/combinatorics/h-m/mathieuGroupM12.md) · function · `(): SporadicGroupObject`
+- [`mathieuGroupM22`](../reference/functions/functions/combinatorics/h-m/mathieuGroupM22.md) · function · `(): SporadicGroupObject`
+- [`mathieuGroupM23`](../reference/functions/functions/combinatorics/h-m/mathieuGroupM23.md) · function · `(): SporadicGroupObject`
+- [`mathieuGroupM24`](../reference/functions/functions/combinatorics/h-m/mathieuGroupM24.md) · function · `(): SporadicGroupObject`
+- [`mcLaughlinGroupMcL`](../reference/functions/functions/combinatorics/h-m/mcLaughlinGroupMcL.md) · function · `(): SporadicGroupObject`
+- [`monsterGroupM`](../reference/functions/functions/combinatorics/h-m/monsterGroupM.md) · function · `(): SporadicGroupObject`
+- [`nand`](../reference/functions/functions/combinatorics/n-r/nand.md) · function · `(...args: readonly unknown[]): boolean`
+- [`noneTrue`](../reference/functions/functions/combinatorics/n-r/noneTrue.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), predicate: (item: T, index: number) => boolean): boolean`
+- [`nor`](../reference/functions/functions/combinatorics/n-r/nor.md) · function · `(...args: readonly unknown[]): boolean`
+- [`oNanGroupON`](../reference/functions/functions/combinatorics/n-r/oNanGroupON.md) · function · `(): SporadicGroupObject`
+- [`ordering`](../reference/functions/functions/combinatorics/n-r/ordering.md) · function · `<T>(list: readonly T[] | (ArrayLike<T> & ArrayBufferView), n?: number, comparator?: (a: T, b: T) => number): number[]`
+- [`permutationCycles`](../reference/functions/functions/combinatorics/n-r/permutationCycles.md) · function · `(perm: PermutationInput): CyclesObject`
+- [`permutationCyclesQ`](../reference/functions/functions/combinatorics/n-r/permutationCyclesQ.md) · type-guard · `(expr: unknown): expr is CyclesObject`
+- [`permutationGroup`](../reference/functions/functions/combinatorics/n-r/permutationGroup.md) · function · `(generators: readonly PermutationInput[], degree?: number): PermutationGroup`
+- [`permutationLength`](../reference/functions/functions/combinatorics/n-r/permutationLength.md) · function · `(perm: PermutationInput): number`
+- [`permutationList`](../reference/functions/functions/combinatorics/n-r/permutationList.md) · function · `(perm: PermutationInput, length?: number): number[]`
+- [`permutationListQ`](../reference/functions/functions/combinatorics/n-r/permutationListQ.md) · type-guard · `(expr: unknown): expr is number[]`
+- [`permutationMax`](../reference/functions/functions/combinatorics/n-r/permutationMax.md) · function · `(perm: PermutationInput): number`
+- [`permutationMin`](../reference/functions/functions/combinatorics/n-r/permutationMin.md) · function · `(perm: PermutationInput): number`
+- [`permutationOrder`](../reference/functions/functions/combinatorics/n-r/permutationOrder.md) · function · `(perm: PermutationInput): bigint`
+- [`permutationPower`](../reference/functions/functions/combinatorics/n-r/permutationPower.md) · function · `(perm: readonly number[], n: number | bigint): number[]`
+- [`permutationProduct`](../reference/functions/functions/combinatorics/n-r/permutationProduct.md) · function · `(...perms: readonly [readonly number[], ...(readonly number[])[]]): number[]`
+- [`permutationReplace`](../reference/functions/functions/combinatorics/n-r/permutationReplace.md) · function · `(expr: number, perm: PermutationInput): number`
+- [`permutationSupport`](../reference/functions/functions/combinatorics/n-r/permutationSupport.md) · function · `(perm: PermutationInput): number[]`
+- [`permuteList`](../reference/functions/functions/combinatorics/n-r/permuteList.md) · function · `<T>(list: readonly T[], perm: PermutationInput): T[]`
+- [`piecewiseExpand`](../reference/functions/functions/combinatorics/n-r/piecewiseExpand.md) · function · `(expr: PiecewiseExpr, options?: PiecewiseExpandOptions): PiecewiseExpandResult`
+- [`possibleZeroQ`](../reference/functions/functions/combinatorics/n-r/possibleZeroQ.md) · function · `(value: unknown, options?: PossibleZeroOptions): boolean`
+- [`proofObject`](../reference/functions/functions/combinatorics/n-r/proofObject.md) · function · `(proof: Pick<EquationalProofResult, 'theorem' | 'axioms' | 'steps'> & Partial<Pick<EquationalProofResult, 'proved'>>): ProofObjectView`
+- [`rightCosetRepresentative`](../reference/functions/functions/combinatorics/n-r/rightCosetRepresentative.md) · function · `(group: GroupInput, perm: PermutationInput): CyclesObject`
+- [`rudvalisGroupRu`](../reference/functions/functions/combinatorics/n-r/rudvalisGroupRu.md) · function · `(): SporadicGroupObject`
+- [`satisfiabilityCount`](../reference/functions/functions/combinatorics/s-u/satisfiabilityCount.md) · function · `(expr: BooleanExprInput, vars?: readonly string[]): number`
+- [`satisfiabilityInstances`](../reference/functions/functions/combinatorics/s-u/satisfiabilityInstances.md) · function · `(expr: BooleanExprInput, vars?: readonly string[], maxInstances: number | 'all' = 1): boolean[][]`
+- [`satisfiableQ`](../reference/functions/functions/combinatorics/s-u/satisfiableQ.md) · function · `(expr: BooleanExprInput, vars?: readonly string[]): boolean`
+- [`signature`](../reference/functions/functions/combinatorics/s-u/signature.md) · function · `(input: readonly unknown[] | CyclesObject): -1 | 0 | 1`
+- [`subsetQ`](../reference/functions/functions/combinatorics/s-u/subsetQ.md) · function · `<T>(list1: readonly T[], list2: readonly T[], test?: (a: T, b: T) => boolean): boolean`
+- [`substitutionSystem`](../reference/functions/functions/combinatorics/s-u/substitutionSystem.md) · function · `(rules: Readonly<Record<string, string>> | ((ch: string) => string), init: string, steps?: number): string[]`
+- [`suzukiGroupSuz`](../reference/functions/functions/combinatorics/s-u/suzukiGroupSuz.md) · function · `(): SporadicGroupObject`
+- [`symmetricDifference`](../reference/functions/functions/combinatorics/s-u/symmetricDifference.md) · function · `<T>(...lists: readonly (readonly T[])[]): T[]`
+- [`symmetricGroup`](../reference/functions/functions/combinatorics/s-u/symmetricGroup.md) · function · `(n: number): PermutationGroup`
+- [`tautologyQ`](../reference/functions/functions/combinatorics/s-u/tautologyQ.md) · function · `(expr: BooleanExprInput, vars?: readonly string[]): boolean`
+- [`thompsonGroupTh`](../reference/functions/functions/combinatorics/s-u/thompsonGroupTh.md) · function · `(): SporadicGroupObject`
+- [`titsGroupT`](../reference/functions/functions/combinatorics/s-u/titsGroupT.md) · function · `(): SporadicGroupObject`
+- [`turingMachine`](../reference/functions/functions/combinatorics/s-u/turingMachine.md) · function · `(rule: TuringMachineRuleNumber | readonly TuringMachineRule[], init: TuringMachineInitial, steps = 1): TuringMachineState[]`
+- [`turingMachineRules`](../reference/functions/functions/combinatorics/s-u/turingMachineRules.md) · function · `(rule: TuringMachineRuleNumber): TuringMachineRule[]`
+- [`unateQ`](../reference/functions/functions/combinatorics/s-u/unateQ.md) · function · `(expr: BooleanExprInput, literals?: readonly string[]): boolean`
+- [`uniqueElements`](../reference/functions/functions/combinatorics/s-u/uniqueElements.md) · function · `<T>(lists: readonly (readonly T[])[], test?: (a: T, b: T) => boolean): T[][]`
 
 ### composite (18)
 
@@ -3091,152 +3091,152 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### numbertheory (146)
 
-- [`algebraicIntegerQ`](functions.md) · function · `(x: unknown): boolean`
-- [`algebraicNumber`](functions.md) · function · `(minPoly: readonly RationalCoeff[], coeffs?: readonly RationalCoeff[]): AlgebraicNumber`
-- [`algebraicNumberDenominator`](functions.md) · function · `(x: AlgebraicInput): bigint`
-- [`algebraicNumberNorm`](functions.md) · function · `(x: AlgebraicInput): Fraction`
-- [`algebraicNumberPolynomial`](functions.md) · function · `(x: AlgebraicInput): Fraction[]`
-- [`algebraicNumberTrace`](functions.md) · function · `(x: AlgebraicInput): Fraction`
-- [`algebraicUnitQ`](functions.md) · function · `(x: unknown): boolean`
-- [`AlternatingFactorial`](functions.md) · function · `(n: number): number`
-- [`AlternatingHarmonicNumber`](functions.md) · function · `(n: number, r = 1): number`
-- [`baseDecode`](functions.md) · function · `(str: string, encoding: BaseEncoding = 'Base64'): Uint8Array`
-- [`baseEncode`](functions.md) · function · `(data: Uint8Array | readonly number[] | string, encoding: BaseEncoding = 'Base64'): string`
-- [`bigOmega`](functions.md) · function · `(n: number): number`
-- [`binomialMod`](functions.md) · function · `(n: bigint, k: bigint, p: bigint): bigint`
-- [`bitClear`](functions.md) · function · `(n: number, k: number): number`
-- [`bitFlip`](functions.md) · function · `(n: number, k: number): number`
-- [`bitGet`](functions.md) · function · `(n: number | bigint, k: number | bigint): 0 | 1`
-- [`bitLength`](functions.md) · function · `(n: number | bigint): number`
-- [`bitSet`](functions.md) · function · `(n: number, k: number): number`
-- [`byteArray`](functions.md) · function · `(input: readonly number[] | Uint8Array | string): Uint8Array`
-- [`cellularAutomaton`](functions.md) · function · `(rule: CellularAutomatonRule, init: readonly number[] | CellularAutomatonBackgroundInit, steps = 1): number[][]`
-- [`characterCounts`](functions.md) · function · `(str: string, n = 1): Record<string, number>`
-- [`collatzSteps`](functions.md) · function · `(n: number): number`
-- [`combinationsGen`](functions.md) · function · `<T>(arr: readonly T[], k: number): T[][]`
-- [`compositeQ`](functions.md) · function · `(x: unknown): boolean`
-- [`compositionsGen`](functions.md) · function · `(n: number): number[][]`
-- [`continuedFraction`](functions.md) · function · `(x: number, maxTerms = 20): number[]`
-- [`coprimeQ`](functions.md) · function · `(...values: readonly (number | bigint)[]): boolean`
+- [`algebraicIntegerQ`](../reference/functions/functions/numbertheory/a-b/algebraicIntegerQ.md) · function · `(x: unknown): boolean`
+- [`algebraicNumber`](../reference/functions/functions/numbertheory/a-b/algebraicNumber.md) · function · `(minPoly: readonly RationalCoeff[], coeffs?: readonly RationalCoeff[]): AlgebraicNumber`
+- [`algebraicNumberDenominator`](../reference/functions/functions/numbertheory/a-b/algebraicNumberDenominator.md) · function · `(x: AlgebraicInput): bigint`
+- [`algebraicNumberNorm`](../reference/functions/functions/numbertheory/a-b/algebraicNumberNorm.md) · function · `(x: AlgebraicInput): Fraction`
+- [`algebraicNumberPolynomial`](../reference/functions/functions/numbertheory/a-b/algebraicNumberPolynomial.md) · function · `(x: AlgebraicInput): Fraction[]`
+- [`algebraicNumberTrace`](../reference/functions/functions/numbertheory/a-b/algebraicNumberTrace.md) · function · `(x: AlgebraicInput): Fraction`
+- [`algebraicUnitQ`](../reference/functions/functions/numbertheory/a-b/algebraicUnitQ.md) · function · `(x: unknown): boolean`
+- [`AlternatingFactorial`](../reference/functions/functions/numbertheory/a-b/AlternatingFactorial.md) · function · `(n: number): number`
+- [`AlternatingHarmonicNumber`](../reference/functions/functions/numbertheory/a-b/AlternatingHarmonicNumber.md) · function · `(n: number, r = 1): number`
+- [`baseDecode`](../reference/functions/functions/numbertheory/a-b/baseDecode.md) · function · `(str: string, encoding: BaseEncoding = 'Base64'): Uint8Array`
+- [`baseEncode`](../reference/functions/functions/numbertheory/a-b/baseEncode.md) · function · `(data: Uint8Array | readonly number[] | string, encoding: BaseEncoding = 'Base64'): string`
+- [`bigOmega`](../reference/functions/functions/numbertheory/a-b/bigOmega.md) · function · `(n: number): number`
+- [`binomialMod`](../reference/functions/functions/numbertheory/a-b/binomialMod.md) · function · `(n: bigint, k: bigint, p: bigint): bigint`
+- [`bitClear`](../reference/functions/functions/numbertheory/a-b/bitClear.md) · function · `(n: number, k: number): number`
+- [`bitFlip`](../reference/functions/functions/numbertheory/a-b/bitFlip.md) · function · `(n: number, k: number): number`
+- [`bitGet`](../reference/functions/functions/numbertheory/a-b/bitGet.md) · function · `(n: number | bigint, k: number | bigint): 0 | 1`
+- [`bitLength`](../reference/functions/functions/numbertheory/a-b/bitLength.md) · function · `(n: number | bigint): number`
+- [`bitSet`](../reference/functions/functions/numbertheory/a-b/bitSet.md) · function · `(n: number, k: number): number`
+- [`byteArray`](../reference/functions/functions/numbertheory/a-b/byteArray.md) · function · `(input: readonly number[] | Uint8Array | string): Uint8Array`
+- [`cellularAutomaton`](../reference/functions/functions/numbertheory/c-e/cellularAutomaton.md) · function · `(rule: CellularAutomatonRule, init: readonly number[] | CellularAutomatonBackgroundInit, steps = 1): number[][]`
+- [`characterCounts`](../reference/functions/functions/numbertheory/c-e/characterCounts.md) · function · `(str: string, n = 1): Record<string, number>`
+- [`collatzSteps`](../reference/functions/functions/numbertheory/c-e/collatzSteps.md) · function · `(n: number): number`
+- [`combinationsGen`](../reference/functions/functions/numbertheory/c-e/combinationsGen.md) · function · `<T>(arr: readonly T[], k: number): T[][]`
+- [`compositeQ`](../reference/functions/functions/numbertheory/c-e/compositeQ.md) · function · `(x: unknown): boolean`
+- [`compositionsGen`](../reference/functions/functions/numbertheory/c-e/compositionsGen.md) · function · `(n: number): number[][]`
+- [`continuedFraction`](../reference/functions/functions/numbertheory/c-e/continuedFraction.md) · function · `(x: number, maxTerms = 20): number[]`
+- [`coprimeQ`](../reference/functions/functions/numbertheory/c-e/coprimeQ.md) · function · `(...values: readonly (number | bigint)[]): boolean`
 - [`cryptographicEllipticCurveNames`](functions.md) · constant
-- [`decrypt`](functions.md) · function · `(key: string | Uint8Array | PrivateKeyObject, encrypted: EncryptedObject): Promise<string | Uint8Array>`
-- [`delannoy`](functions.md) · function · `(m: number, n: number): number`
-- [`digitalRoot`](functions.md) · function · `(n: number): number`
-- [`digitalSignature`](functions.md) · function · `(privKey: PrivateKeyObject, data: string | Uint8Array, options?: DigitalSignatureOptions): Promise<DigitalSignatureObject>`
-- [`digitCount`](functions.md) · function · `(n: number | bigint, base?: number): number[]`
-- [`digitSum`](functions.md) · function · `(n: number, base?: number): number`
-- [`dirichletCharacter`](functions.md) · function · `(k: number, j: number, n: number | bigint): Complex`
-- [`dirichletL`](functions.md) · function · `(k: number, j: number, s: number | Complex): Complex`
-- [`discreteLog`](functions.md) · function · `(g: number, h: number, p: number): number`
-- [`divisible`](functions.md) · function · `(n: number | bigint | Fraction, m: number | bigint | Fraction): boolean`
-- [`DivisorSigma`](functions.md) · function · `(k: number, n: number): number`
-- [`divisorSum`](functions.md) · function · `(n: number, form?: (d: number) => number, condition?: (d: number) => boolean): number`
-- [`egyptianFraction`](functions.md) · function · `(p: number, q: number): number[]`
-- [`encrypt`](functions.md) · function · `(key: string | Uint8Array | PublicKeyObject, data: string | Uint8Array, options?: EncryptOptions): Promise<EncryptedObject>`
-- [`eulerianNumber`](functions.md) · function · `(n: number, kIn: number): number`
-- [`eulerNumbers`](functions.md) · function · `(n: number): number[]`
-- [`evenQ`](functions.md) · function · `(x: unknown): boolean`
-- [`factorInteger`](functions.md) · function · `(n: number): Array<[number, number]>`
-- [`factorIntegerPower`](functions.md) · function · `(n: number): IntegerPowerFactor<number>`
-- [`fareySequence`](functions.md) · function · `(n: number): Array<[number, number]>`
-- [`Fibonorial`](functions.md) · function · `(n: number): number`
-- [`frobeniusNumber`](functions.md) · function · `(input: readonly number[] | VectorMatrix): number`
-- [`FrobeniusSolve`](functions.md) · function · `(coefficients: readonly number[], target: number, count?: number): number[][]`
-- [`fromCharacterCode`](functions.md) · function · `(codes: number | readonly number[], encoding: CharacterEncoding = 'Unicode'): string`
-- [`fromContinuedFraction`](functions.md) · function · `(terms: readonly ContinuedFractionTerm[]): Fraction`
-- [`fromDigits`](functions.md) · function · `(input: readonly bigint[], base?: number | bigint): bigint`
-- [`fromRomanNumeral`](functions.md) · function · `(str: string): number`
-- [`gcdExtended`](functions.md) · function · `(a: number, b: number): GcdExtendedResult<number>`
-- [`generateAsymmetricKeyPair`](functions.md) · function · `(options?: GenerateAsymmetricKeyPairOptions): Promise<AsymmetricKeyPair>`
-- [`grayCode`](functions.md) · function · `(bits: number): number[]`
-- [`hermiteNormalForm`](functions.md) · function · `(A: ReadonlyArray<readonly (number | bigint)[]>): bigint[][]`
-- [`HyperHarmonicNumber`](functions.md) · function · `(n: number, r = 1): number`
-- [`integerExponent`](functions.md) · function · `(n: number | bigint, base = 10): number`
-- [`integerLength`](functions.md) · function · `(n: number | bigint, base = 10): number`
-- [`integerName`](functions.md) · function · `(n: number | bigint, format: IntegerNameFormat = 'Words'): string`
-- [`integerNthRoot`](functions.md) · function · `(n: bigint, k: number): bigint`
-- [`integerPartitionsGen`](functions.md) · function · `(n: number): number[][]`
-- [`integerReverse`](functions.md) · function · `(n: number, base?: number): number`
-- [`isAlgebraicNumber`](functions.md) · type-guard · `(value: unknown): value is AlgebraicNumber`
-- [`isCarmichael`](functions.md) · function · `(n: number): boolean`
-- [`isElementOf`](functions.md) · function · `(x: unknown, domain: NumberDomainDescriptor | NumberDomainName): boolean`
-- [`isPerfect`](functions.md) · function · `(n: number | bigint): boolean`
-- [`isPerfectPower`](functions.md) · function · `(n: number): { base: number; exp: number } | null`
-- [`isPrimePower`](functions.md) · function · `(n: number): { p: number; k: number } | null`
-- [`isPrimitiveRoot`](functions.md) · function · `(a: number | bigint, n: number | bigint): boolean`
-- [`isSquarefree`](functions.md) · function · `(n: number): boolean`
-- [`KnapsackSolve`](functions.md) · function · `(items: ReadonlyArray<number | KnapsackItem>, capacity: number | readonly number[]): number[]`
-- [`kroneckerSymbol`](functions.md) · function · `(a: number, n: number): number`
-- [`lahNumber`](functions.md) · function · `(n: number, k: number): number`
-- [`legendreSymbol`](functions.md) · function · `(a: number, p: number): -1 | 0 | 1`
-- [`linearDiophantine`](functions.md) · function · `(a: number, b: number, c: number): { x: number; y: number; stepX: number; stepY: number } | null`
-- [`liouvilleLambda`](functions.md) · function · `(n: number): -1 | 1`
-- [`lll`](functions.md) · function · `(basis: ReadonlyArray<readonly number[]>, delta = 0.75): number[][]`
-- [`mantissaExponent`](functions.md) · function · `(x: number, base = 10): MantissaExponentResult`
-- [`mersennePrimeExponent`](functions.md) · function · `(n: number | bigint): number`
-- [`mersennePrimeExponentQ`](functions.md) · function · `(p: unknown): boolean`
-- [`mertens`](functions.md) · function · `(n: number): number`
-- [`mixedRadix`](functions.md) · function · `(bases: readonly number[]): MixedRadixBase`
-- [`modPow`](functions.md) · function · `(base: number, exp: number, mod_: number): number`
-- [`motzkin`](functions.md) · function · `(n: number): number`
-- [`MultipleHarmonicNumber`](functions.md) · function · `(n: number, s: readonly number[]): number`
-- [`multiplicativeOrder`](functions.md) · function · `(a: number, n: number): number`
-- [`narayana`](functions.md) · function · `(n: number, k: number): number`
-- [`numberCompose`](functions.md) · function · `(coeffs: readonly number[], basis: readonly number[]): number`
-- [`numberDecompose`](functions.md) · function · `(x: number, basis: readonly number[]): number[]`
-- [`numberDigit`](functions.md) · function · `(x: number | bigint | Fraction, n: number, base = 10): number`
-- [`numberExpand`](functions.md) · function · `(x: bigint, base?: number): bigint[]`
-- [`numberFieldClassNumber`](functions.md) · function · `(field: NumberFieldSpec): number`
-- [`numberFieldDiscriminant`](functions.md) · function · `(field: NumberFieldSpec): bigint`
-- [`numberFieldFundamentalUnits`](functions.md) · function · `(field: NumberFieldSpec): AlgebraicNumber[]`
-- [`numberFieldIntegralBasis`](functions.md) · function · `(field: NumberFieldSpec): AlgebraicNumber[]`
-- [`numberFieldNormRepresentatives`](functions.md) · function · `(field: NumberFieldSpec, m: number | bigint): AlgebraicNumber[]`
-- [`numberFieldRegulator`](functions.md) · function · `(field: NumberFieldSpec): number`
-- [`numberFieldRootsOfUnity`](functions.md) · function · `(field: NumberFieldSpec): AlgebraicNumber[]`
-- [`numberFieldSignature`](functions.md) · function · `(field: NumberFieldSpec): [number, number]`
-- [`oddQ`](functions.md) · function · `(x: unknown): boolean`
-- [`partitionsQ`](functions.md) · function · `(n: number): number`
-- [`pell`](functions.md) · function · `(n: number): number`
-- [`pellSolve`](functions.md) · function · `(d: number): { x: bigint; y: bigint } | null`
-- [`perfectNumber`](functions.md) · function · `(n: number | bigint): bigint`
-- [`permutationsGen`](functions.md) · function · `<T>(arr: readonly T[], k: number = arr.length): T[][]`
-- [`polygonalNumber`](functions.md) · function · `(n: number): number`
-- [`prevPrime`](functions.md) · function · `(n: number): number`
-- [`primes`](functions.md) · function · `(n: number): number[]`
-- [`primitiveRoot`](functions.md) · function · `(n: number): number`
-- [`primorial`](functions.md) · function · `(n: number): bigint`
-- [`privateKey`](functions.md) · function · `(spec: | PrivateKeyObject | { readonly algorithm: AsymmetricAlgorithm; readonly jwk: JsonWebKeyData; readonly curve?: string; readonly hash?: CryptoHashAlgorithm; }): PrivateKeyObject`
-- [`publicKey`](functions.md) · function · `(spec: | PublicKeyObject | PrivateKeyObject | { readonly algorithm: AsymmetricAlgorithm; readonly jwk: JsonWebKeyData; readonly curve?: string; readonly hash?: CryptoHashAlgorithm; }): PublicKeyObject`
-- [`quotientRemainder`](functions.md) · function · `(m: number, n: number): [number, number]`
-- [`radical`](functions.md) · function · `(n: number): number`
-- [`ramanujanTau`](functions.md) · function · `(n: number): number`
-- [`ramanujanTauL`](functions.md) · function · `(s: number): number`
-- [`ramanujanTauTheta`](functions.md) · function · `(t: number): number`
-- [`ramanujanTauZ`](functions.md) · function · `(t: number): number`
-- [`randomPrime`](functions.md) · function · `(range: number | readonly [number, number], options?: Omit<RandomPrimeOptions, 'count'>): number`
-- [`rat`](functions.md) · function · `(x: number, tol?: number): RatResult`
-- [`rationalApproximation`](functions.md) · function · `(x: number | bigint | Fraction, dx = 1e-4): Fraction`
+- [`decrypt`](../reference/functions/functions/numbertheory/c-e/decrypt.md) · function · `(key: string | Uint8Array | PrivateKeyObject, encrypted: EncryptedObject): Promise<string | Uint8Array>`
+- [`delannoy`](../reference/functions/functions/numbertheory/c-e/delannoy.md) · function · `(m: number, n: number): number`
+- [`digitalRoot`](../reference/functions/functions/numbertheory/c-e/digitalRoot.md) · function · `(n: number): number`
+- [`digitalSignature`](../reference/functions/functions/numbertheory/c-e/digitalSignature.md) · function · `(privKey: PrivateKeyObject, data: string | Uint8Array, options?: DigitalSignatureOptions): Promise<DigitalSignatureObject>`
+- [`digitCount`](../reference/functions/functions/numbertheory/c-e/digitCount.md) · function · `(n: number | bigint, base?: number): number[]`
+- [`digitSum`](../reference/functions/functions/numbertheory/c-e/digitSum.md) · function · `(n: number, base?: number): number`
+- [`dirichletCharacter`](../reference/functions/functions/numbertheory/c-e/dirichletCharacter.md) · function · `(k: number, j: number, n: number | bigint): Complex`
+- [`dirichletL`](../reference/functions/functions/numbertheory/c-e/dirichletL.md) · function · `(k: number, j: number, s: number | Complex): Complex`
+- [`discreteLog`](../reference/functions/functions/numbertheory/c-e/discreteLog.md) · function · `(g: number, h: number, p: number): number`
+- [`divisible`](../reference/functions/functions/numbertheory/c-e/divisible.md) · function · `(n: number | bigint | Fraction, m: number | bigint | Fraction): boolean`
+- [`DivisorSigma`](../reference/functions/functions/numbertheory/c-e/DivisorSigma.md) · function · `(k: number, n: number): number`
+- [`divisorSum`](../reference/functions/functions/numbertheory/c-e/divisorSum.md) · function · `(n: number, form?: (d: number) => number, condition?: (d: number) => boolean): number`
+- [`egyptianFraction`](../reference/functions/functions/numbertheory/c-e/egyptianFraction.md) · function · `(p: number, q: number): number[]`
+- [`encrypt`](../reference/functions/functions/numbertheory/c-e/encrypt.md) · function · `(key: string | Uint8Array | PublicKeyObject, data: string | Uint8Array, options?: EncryptOptions): Promise<EncryptedObject>`
+- [`eulerianNumber`](../reference/functions/functions/numbertheory/c-e/eulerianNumber.md) · function · `(n: number, kIn: number): number`
+- [`eulerNumbers`](../reference/functions/functions/numbertheory/c-e/eulerNumbers.md) · function · `(n: number): number[]`
+- [`evenQ`](../reference/functions/functions/numbertheory/c-e/evenQ.md) · function · `(x: unknown): boolean`
+- [`factorInteger`](../reference/functions/functions/numbertheory/f-h/factorInteger.md) · function · `(n: number): Array<[number, number]>`
+- [`factorIntegerPower`](../reference/functions/functions/numbertheory/f-h/factorIntegerPower.md) · function · `(n: number): IntegerPowerFactor<number>`
+- [`fareySequence`](../reference/functions/functions/numbertheory/f-h/fareySequence.md) · function · `(n: number): Array<[number, number]>`
+- [`Fibonorial`](../reference/functions/functions/numbertheory/f-h/Fibonorial.md) · function · `(n: number): number`
+- [`frobeniusNumber`](../reference/functions/functions/numbertheory/f-h/frobeniusNumber.md) · function · `(input: readonly number[] | VectorMatrix): number`
+- [`FrobeniusSolve`](../reference/functions/functions/numbertheory/f-h/FrobeniusSolve.md) · function · `(coefficients: readonly number[], target: number, count?: number): number[][]`
+- [`fromCharacterCode`](../reference/functions/functions/numbertheory/f-h/fromCharacterCode.md) · function · `(codes: number | readonly number[], encoding: CharacterEncoding = 'Unicode'): string`
+- [`fromContinuedFraction`](../reference/functions/functions/numbertheory/f-h/fromContinuedFraction.md) · function · `(terms: readonly ContinuedFractionTerm[]): Fraction`
+- [`fromDigits`](../reference/functions/functions/numbertheory/f-h/fromDigits.md) · function · `(input: readonly bigint[], base?: number | bigint): bigint`
+- [`fromRomanNumeral`](../reference/functions/functions/numbertheory/f-h/fromRomanNumeral.md) · function · `(str: string): number`
+- [`gcdExtended`](../reference/functions/functions/numbertheory/f-h/gcdExtended.md) · function · `(a: number, b: number): GcdExtendedResult<number>`
+- [`generateAsymmetricKeyPair`](../reference/functions/functions/numbertheory/f-h/generateAsymmetricKeyPair.md) · function · `(options?: GenerateAsymmetricKeyPairOptions): Promise<AsymmetricKeyPair>`
+- [`grayCode`](../reference/functions/functions/numbertheory/f-h/grayCode.md) · function · `(bits: number): number[]`
+- [`hermiteNormalForm`](../reference/functions/functions/numbertheory/f-h/hermiteNormalForm.md) · function · `(A: ReadonlyArray<readonly (number | bigint)[]>): bigint[][]`
+- [`HyperHarmonicNumber`](../reference/functions/functions/numbertheory/f-h/HyperHarmonicNumber.md) · function · `(n: number, r = 1): number`
+- [`integerExponent`](../reference/functions/functions/numbertheory/i-l/integerExponent.md) · function · `(n: number | bigint, base = 10): number`
+- [`integerLength`](../reference/functions/functions/numbertheory/i-l/integerLength.md) · function · `(n: number | bigint, base = 10): number`
+- [`integerName`](../reference/functions/functions/numbertheory/i-l/integerName.md) · function · `(n: number | bigint, format: IntegerNameFormat = 'Words'): string`
+- [`integerNthRoot`](../reference/functions/functions/numbertheory/i-l/integerNthRoot.md) · function · `(n: bigint, k: number): bigint`
+- [`integerPartitionsGen`](../reference/functions/functions/numbertheory/i-l/integerPartitionsGen.md) · function · `(n: number): number[][]`
+- [`integerReverse`](../reference/functions/functions/numbertheory/i-l/integerReverse.md) · function · `(n: number, base?: number): number`
+- [`isAlgebraicNumber`](../reference/functions/functions/numbertheory/i-l/isAlgebraicNumber.md) · type-guard · `(value: unknown): value is AlgebraicNumber`
+- [`isCarmichael`](../reference/functions/functions/numbertheory/i-l/isCarmichael.md) · function · `(n: number): boolean`
+- [`isElementOf`](../reference/functions/functions/numbertheory/i-l/isElementOf.md) · function · `(x: unknown, domain: NumberDomainDescriptor | NumberDomainName): boolean`
+- [`isPerfect`](../reference/functions/functions/numbertheory/i-l/isPerfect.md) · function · `(n: number | bigint): boolean`
+- [`isPerfectPower`](../reference/functions/functions/numbertheory/i-l/isPerfectPower.md) · function · `(n: number): { base: number; exp: number } | null`
+- [`isPrimePower`](../reference/functions/functions/numbertheory/i-l/isPrimePower.md) · function · `(n: number): { p: number; k: number } | null`
+- [`isPrimitiveRoot`](../reference/functions/functions/numbertheory/i-l/isPrimitiveRoot.md) · function · `(a: number | bigint, n: number | bigint): boolean`
+- [`isSquarefree`](../reference/functions/functions/numbertheory/i-l/isSquarefree.md) · function · `(n: number): boolean`
+- [`KnapsackSolve`](../reference/functions/functions/numbertheory/i-l/KnapsackSolve.md) · function · `(items: ReadonlyArray<number | KnapsackItem>, capacity: number | readonly number[]): number[]`
+- [`kroneckerSymbol`](../reference/functions/functions/numbertheory/i-l/kroneckerSymbol.md) · function · `(a: number, n: number): number`
+- [`lahNumber`](../reference/functions/functions/numbertheory/i-l/lahNumber.md) · function · `(n: number, k: number): number`
+- [`legendreSymbol`](../reference/functions/functions/numbertheory/i-l/legendreSymbol.md) · function · `(a: number, p: number): -1 | 0 | 1`
+- [`linearDiophantine`](../reference/functions/functions/numbertheory/i-l/linearDiophantine.md) · function · `(a: number, b: number, c: number): { x: number; y: number; stepX: number; stepY: number } | null`
+- [`liouvilleLambda`](../reference/functions/functions/numbertheory/i-l/liouvilleLambda.md) · function · `(n: number): -1 | 1`
+- [`lll`](../reference/functions/functions/numbertheory/i-l/lll.md) · function · `(basis: ReadonlyArray<readonly number[]>, delta = 0.75): number[][]`
+- [`mantissaExponent`](../reference/functions/functions/numbertheory/m-o/mantissaExponent.md) · function · `(x: number, base = 10): MantissaExponentResult`
+- [`mersennePrimeExponent`](../reference/functions/functions/numbertheory/m-o/mersennePrimeExponent.md) · function · `(n: number | bigint): number`
+- [`mersennePrimeExponentQ`](../reference/functions/functions/numbertheory/m-o/mersennePrimeExponentQ.md) · function · `(p: unknown): boolean`
+- [`mertens`](../reference/functions/functions/numbertheory/m-o/mertens.md) · function · `(n: number): number`
+- [`mixedRadix`](../reference/functions/functions/numbertheory/m-o/mixedRadix.md) · function · `(bases: readonly number[]): MixedRadixBase`
+- [`modPow`](../reference/functions/functions/numbertheory/m-o/modPow.md) · function · `(base: number, exp: number, mod_: number): number`
+- [`motzkin`](../reference/functions/functions/numbertheory/m-o/motzkin.md) · function · `(n: number): number`
+- [`MultipleHarmonicNumber`](../reference/functions/functions/numbertheory/m-o/MultipleHarmonicNumber.md) · function · `(n: number, s: readonly number[]): number`
+- [`multiplicativeOrder`](../reference/functions/functions/numbertheory/m-o/multiplicativeOrder.md) · function · `(a: number, n: number): number`
+- [`narayana`](../reference/functions/functions/numbertheory/m-o/narayana.md) · function · `(n: number, k: number): number`
+- [`numberCompose`](../reference/functions/functions/numbertheory/m-o/numberCompose.md) · function · `(coeffs: readonly number[], basis: readonly number[]): number`
+- [`numberDecompose`](../reference/functions/functions/numbertheory/m-o/numberDecompose.md) · function · `(x: number, basis: readonly number[]): number[]`
+- [`numberDigit`](../reference/functions/functions/numbertheory/m-o/numberDigit.md) · function · `(x: number | bigint | Fraction, n: number, base = 10): number`
+- [`numberExpand`](../reference/functions/functions/numbertheory/m-o/numberExpand.md) · function · `(x: bigint, base?: number): bigint[]`
+- [`numberFieldClassNumber`](../reference/functions/functions/numbertheory/m-o/numberFieldClassNumber.md) · function · `(field: NumberFieldSpec): number`
+- [`numberFieldDiscriminant`](../reference/functions/functions/numbertheory/m-o/numberFieldDiscriminant.md) · function · `(field: NumberFieldSpec): bigint`
+- [`numberFieldFundamentalUnits`](../reference/functions/functions/numbertheory/m-o/numberFieldFundamentalUnits.md) · function · `(field: NumberFieldSpec): AlgebraicNumber[]`
+- [`numberFieldIntegralBasis`](../reference/functions/functions/numbertheory/m-o/numberFieldIntegralBasis.md) · function · `(field: NumberFieldSpec): AlgebraicNumber[]`
+- [`numberFieldNormRepresentatives`](../reference/functions/functions/numbertheory/m-o/numberFieldNormRepresentatives.md) · function · `(field: NumberFieldSpec, m: number | bigint): AlgebraicNumber[]`
+- [`numberFieldRegulator`](../reference/functions/functions/numbertheory/m-o/numberFieldRegulator.md) · function · `(field: NumberFieldSpec): number`
+- [`numberFieldRootsOfUnity`](../reference/functions/functions/numbertheory/m-o/numberFieldRootsOfUnity.md) · function · `(field: NumberFieldSpec): AlgebraicNumber[]`
+- [`numberFieldSignature`](../reference/functions/functions/numbertheory/m-o/numberFieldSignature.md) · function · `(field: NumberFieldSpec): [number, number]`
+- [`oddQ`](../reference/functions/functions/numbertheory/m-o/oddQ.md) · function · `(x: unknown): boolean`
+- [`partitionsQ`](../reference/functions/functions/numbertheory/p-q/partitionsQ.md) · function · `(n: number): number`
+- [`pell`](../reference/functions/functions/numbertheory/p-q/pell.md) · function · `(n: number): number`
+- [`pellSolve`](../reference/functions/functions/numbertheory/p-q/pellSolve.md) · function · `(d: number): { x: bigint; y: bigint } | null`
+- [`perfectNumber`](../reference/functions/functions/numbertheory/p-q/perfectNumber.md) · function · `(n: number | bigint): bigint`
+- [`permutationsGen`](../reference/functions/functions/numbertheory/p-q/permutationsGen.md) · function · `<T>(arr: readonly T[], k: number = arr.length): T[][]`
+- [`polygonalNumber`](../reference/functions/functions/numbertheory/p-q/polygonalNumber.md) · function · `(n: number): number`
+- [`prevPrime`](../reference/functions/functions/numbertheory/p-q/prevPrime.md) · function · `(n: number): number`
+- [`primes`](../reference/functions/functions/numbertheory/p-q/primes.md) · function · `(n: number): number[]`
+- [`primitiveRoot`](../reference/functions/functions/numbertheory/p-q/primitiveRoot.md) · function · `(n: number): number`
+- [`primorial`](../reference/functions/functions/numbertheory/p-q/primorial.md) · function · `(n: number): bigint`
+- [`privateKey`](../reference/functions/functions/numbertheory/p-q/privateKey.md) · function · `(spec: | PrivateKeyObject | { readonly algorithm: AsymmetricAlgorithm; readonly jwk: JsonWebKeyData; readonly curve?: string; readonly hash?: CryptoHashAlgorithm; }): PrivateKeyObject`
+- [`publicKey`](../reference/functions/functions/numbertheory/p-q/publicKey.md) · function · `(spec: | PublicKeyObject | PrivateKeyObject | { readonly algorithm: AsymmetricAlgorithm; readonly jwk: JsonWebKeyData; readonly curve?: string; readonly hash?: CryptoHashAlgorithm; }): PublicKeyObject`
+- [`quotientRemainder`](../reference/functions/functions/numbertheory/p-q/quotientRemainder.md) · function · `(m: number, n: number): [number, number]`
+- [`radical`](../reference/functions/functions/numbertheory/r-t/radical.md) · function · `(n: number): number`
+- [`ramanujanTau`](../reference/functions/functions/numbertheory/r-t/ramanujanTau.md) · function · `(n: number): number`
+- [`ramanujanTauL`](../reference/functions/functions/numbertheory/r-t/ramanujanTauL.md) · function · `(s: number): number`
+- [`ramanujanTauTheta`](../reference/functions/functions/numbertheory/r-t/ramanujanTauTheta.md) · function · `(t: number): number`
+- [`ramanujanTauZ`](../reference/functions/functions/numbertheory/r-t/ramanujanTauZ.md) · function · `(t: number): number`
+- [`randomPrime`](../reference/functions/functions/numbertheory/r-t/randomPrime.md) · function · `(range: number | readonly [number, number], options?: Omit<RandomPrimeOptions, 'count'>): number`
+- [`rat`](../reference/functions/functions/numbertheory/r-t/rat.md) · function · `(x: number, tol?: number): RatResult`
+- [`rationalApproximation`](../reference/functions/functions/numbertheory/r-t/rationalApproximation.md) · function · `(x: number | bigint | Fraction, dx = 1e-4): Fraction`
 - [`Rationals`](functions.md) · constant
-- [`rats`](functions.md) · function · `(x: number | readonly number[] | readonly (readonly number[])[], strlen = 13): string`
-- [`realDigits`](functions.md) · function · `(x: number | bigint | Fraction, base = 10, len?: number, startPos?: number): RealDigitsResult`
-- [`riemannR`](functions.md) · function · `(x: number): number`
-- [`romanNumeral`](functions.md) · function · `(n: number | bigint): string`
-- [`rootOfUnityQ`](functions.md) · function · `(z: unknown, tol = 1e-12): boolean`
-- [`rudinShapiro`](functions.md) · function · `(n: number | bigint): -1 | 1`
-- [`schroder`](functions.md) · function · `(n: number): number`
-- [`shiftRegisterSequence`](functions.md) · function · `(n: number, length?: number): number[]`
-- [`smallOmega`](functions.md) · function · `(n: number): number`
-- [`smithNormalForm`](functions.md) · function · `(A: ReadonlyArray<readonly (number | bigint)[]>): { D: bigint[][]; invariants: bigint[]; }`
-- [`sqrtMod`](functions.md) · function · `(a: number, p: number): number | null`
-- [`squaresR`](functions.md) · function · `(d: number, n: number): number`
-- [`stirlingS1`](functions.md) · function · `(n: number, k: number): number`
-- [`sumOfTwoSquares`](functions.md) · function · `(n: number): Array<[number, number]>`
-- [`thueMorse`](functions.md) · function · `(n: number | bigint): 0 | 1`
-- [`toCharacterCode`](functions.md) · function · `(str: string, encoding: CharacterEncoding = 'Unicode'): number[]`
-- [`tribonacci`](functions.md) · function · `(n: number): number`
-- [`verifyDigitalSignature`](functions.md) · function · `(pubKey: PublicKeyObject, data: string | Uint8Array, sig: DigitalSignatureObject, options?: DigitalSignatureOptions): Promise<boolean>`
-- [`vonMangoldt`](functions.md) · function · `(n: number): number`
-- [`zeckendorf`](functions.md) · function · `(n: number): number[]`
+- [`rats`](../reference/functions/functions/numbertheory/r-t/rats.md) · function · `(x: number | readonly number[] | readonly (readonly number[])[], strlen = 13): string`
+- [`realDigits`](../reference/functions/functions/numbertheory/r-t/realDigits.md) · function · `(x: number | bigint | Fraction, base = 10, len?: number, startPos?: number): RealDigitsResult`
+- [`riemannR`](../reference/functions/functions/numbertheory/r-t/riemannR.md) · function · `(x: number): number`
+- [`romanNumeral`](../reference/functions/functions/numbertheory/r-t/romanNumeral.md) · function · `(n: number | bigint): string`
+- [`rootOfUnityQ`](../reference/functions/functions/numbertheory/r-t/rootOfUnityQ.md) · function · `(z: unknown, tol = 1e-12): boolean`
+- [`rudinShapiro`](../reference/functions/functions/numbertheory/r-t/rudinShapiro.md) · function · `(n: number | bigint): -1 | 1`
+- [`schroder`](../reference/functions/functions/numbertheory/r-t/schroder.md) · function · `(n: number): number`
+- [`shiftRegisterSequence`](../reference/functions/functions/numbertheory/r-t/shiftRegisterSequence.md) · function · `(n: number, length?: number): number[]`
+- [`smallOmega`](../reference/functions/functions/numbertheory/r-t/smallOmega.md) · function · `(n: number): number`
+- [`smithNormalForm`](../reference/functions/functions/numbertheory/r-t/smithNormalForm.md) · function · `(A: ReadonlyArray<readonly (number | bigint)[]>): { D: bigint[][]; invariants: bigint[]; }`
+- [`sqrtMod`](../reference/functions/functions/numbertheory/r-t/sqrtMod.md) · function · `(a: number, p: number): number | null`
+- [`squaresR`](../reference/functions/functions/numbertheory/r-t/squaresR.md) · function · `(d: number, n: number): number`
+- [`stirlingS1`](../reference/functions/functions/numbertheory/r-t/stirlingS1.md) · function · `(n: number, k: number): number`
+- [`sumOfTwoSquares`](../reference/functions/functions/numbertheory/r-t/sumOfTwoSquares.md) · function · `(n: number): Array<[number, number]>`
+- [`thueMorse`](../reference/functions/functions/numbertheory/r-t/thueMorse.md) · function · `(n: number | bigint): 0 | 1`
+- [`toCharacterCode`](../reference/functions/functions/numbertheory/r-t/toCharacterCode.md) · function · `(str: string, encoding: CharacterEncoding = 'Unicode'): number[]`
+- [`tribonacci`](../reference/functions/functions/numbertheory/r-t/tribonacci.md) · function · `(n: number): number`
+- [`verifyDigitalSignature`](../reference/functions/functions/numbertheory/v-z/verifyDigitalSignature.md) · function · `(pubKey: PublicKeyObject, data: string | Uint8Array, sig: DigitalSignatureObject, options?: DigitalSignatureOptions): Promise<boolean>`
+- [`vonMangoldt`](../reference/functions/functions/numbertheory/v-z/vonMangoldt.md) · function · `(n: number): number`
+- [`zeckendorf`](../reference/functions/functions/numbertheory/v-z/zeckendorf.md) · function · `(n: number): number[]`
 
 ### numeric (529)
 
@@ -4096,133 +4096,133 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### pde (127)
 
-- [`AcousticPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars?: PDEAcousticParams): PDEComponentDescriptor`
-- [`adaptmesh`](functions.md) · function · `(modelOrGeom: PDEModel | PDEGeometry | number[][], coeffsOrOpts?: PDECoefficientsOptions | PDEAdaptOptions, optionsArg?: PDEAdaptOptions): AdaptMeshResult`
+- [`AcousticPDEComponent`](../reference/functions/functions/pde/a-d/AcousticPDEComponent.md) · function · `(vars: PDEVariablesInput, pars?: PDEAcousticParams): PDEComponentDescriptor`
+- [`adaptmesh`](../reference/functions/functions/pde/a-d/adaptmesh.md) · function · `(modelOrGeom: PDEModel | PDEGeometry | number[][], coeffsOrOpts?: PDECoefficientsOptions | PDEAdaptOptions, optionsArg?: PDEAdaptOptions): AdaptMeshResult`
 - [`addCell`](functions.md) · alias · `(gm: PDEGeometry, cellOrGeom: PDEGeometry | { x: [number, number]; y: [number, number]; z?: [number, number] }): DiscreteGeometry`
-- [`addFace`](functions.md) · function · `(gm: PDEGeometry, faceSpec: | ReadonlyArray<readonly number[]> | { vertices: ReadonlyArray<readonly number[]>; cells?: number[] }): DiscreteGeometry`
-- [`addGeometryCell`](functions.md) · function · `(gm: PDEGeometry, cellOrGeom: PDEGeometry | { x: [number, number]; y: [number, number]; z?: [number, number] }): DiscreteGeometry`
-- [`addGeometryVertex`](functions.md) · function · `(gm: PDEGeometry, coordinates: readonly number[] | ReadonlyArray<readonly number[]>): DiscreteGeometry`
-- [`addVoid`](functions.md) · function · `(gm: PDEGeometry, voidGeom: PDEGeometry | ReadonlyArray<readonly [number, number]>): DiscreteGeometry`
+- [`addFace`](../reference/functions/functions/pde/a-d/addFace.md) · function · `(gm: PDEGeometry, faceSpec: | ReadonlyArray<readonly number[]> | { vertices: ReadonlyArray<readonly number[]>; cells?: number[] }): DiscreteGeometry`
+- [`addGeometryCell`](../reference/functions/functions/pde/a-d/addGeometryCell.md) · function · `(gm: PDEGeometry, cellOrGeom: PDEGeometry | { x: [number, number]; y: [number, number]; z?: [number, number] }): DiscreteGeometry`
+- [`addGeometryVertex`](../reference/functions/functions/pde/a-d/addGeometryVertex.md) · function · `(gm: PDEGeometry, coordinates: readonly number[] | ReadonlyArray<readonly number[]>): DiscreteGeometry`
+- [`addVoid`](../reference/functions/functions/pde/a-d/addVoid.md) · function · `(gm: PDEGeometry, voidGeom: PDEGeometry | ReadonlyArray<readonly [number, number]>): DiscreteGeometry`
 - [`AnalyticGeometry`](functions.md) · class · `new (data: PDEGeometryData)`
-- [`applyBoundaryCondition`](functions.md) · function · `(model: PDEModel, type: PDEBoundaryConditionType, regionType: PDERegionTypeInput, regionID: number | number[], options?: PDEBoundaryConditionOptions): PDEBoundaryCondition`
-- [`assembleFEMatrices`](functions.md) · function · `(model: PDEModelView | FEModelView, nullspaceOrOpts: 'none' | 'nullspace' | 'stiff-spring' | PDEAssembleInternalOptions = 'nullspace'): PDEFEMatrices`
+- [`applyBoundaryCondition`](../reference/functions/functions/pde/a-d/applyBoundaryCondition.md) · function · `(model: PDEModel, type: PDEBoundaryConditionType, regionType: PDERegionTypeInput, regionID: number | number[], options?: PDEBoundaryConditionOptions): PDEBoundaryCondition`
+- [`assembleFEMatrices`](../reference/functions/functions/pde/a-d/assembleFEMatrices.md) · function · `(model: PDEModelView | FEModelView, nullspaceOrOpts: 'none' | 'nullspace' | 'stiff-spring' | PDEAssembleInternalOptions = 'nullspace'): PDEFEMatrices`
 - [`BoundaryMeshRegion`](functions.md) · class · `new (coordinates: ReadonlyArray<ReadonlyArray<number>>, cells: ReadonlyArray<ReadonlyArray<number>>, options?: PDEBoundaryMeshRegionOptions)`
-- [`cellEdges`](functions.md) · function · `(gm: PDEGeometry, cellID: number | number[]): number[]`
-- [`cellFaces`](functions.md) · function · `(gm: PDEGeometry, cellID: number | number[]): number[]`
-- [`cellIC`](functions.md) · function · `(options: PDEICInput | number | number[]): PDEICDescriptor`
-- [`cellLoad`](functions.md) · function · `(options: PDELoadInput): PDELoadDescriptor`
-- [`ConservativeConvectionPDETerm`](functions.md) · function · `(vars: PDEVariablesInput, velocity: PDECoeffValue): PDETermDescriptor`
-- [`ConvectionPDETerm`](functions.md) · function · `(vars: PDEVariablesInput, velocity: PDECoeffValue): PDETermDescriptor`
-- [`createpde`](functions.md) · function · `(N = 1): PDEModel`
-- [`csgdel`](functions.md) · function · `(dl: number[][], bt?: number[][], bl?: number[]): PDEDecsgResult`
-- [`decsg`](functions.md) · function · `(gd: number[][] | number[], sf?: string, ns?: string[] | number[][]): PDEDecsgResult`
-- [`deleteCell`](functions.md) · function · `(gm: PDEGeometry, cellID: number | number[]): DiscreteGeometry`
-- [`DerivativePDETerm`](functions.md) · function · `(vars: PDEVariablesInput, orders: number[], coeff: PDECoeffValue = 1): PDETermDescriptor`
-- [`DiffusionPDETerm`](functions.md) · function · `(vars: PDEVariablesInput, diffusionCoeff: PDECoeffValue = 1): PDETermDescriptor`
-- [`DirichletCondition`](functions.md) · function · `(value: PDECoeffValue, predicate: 'all' | boolean | ((x: number, y: number, z?: number) => boolean) = 'all', equationIndex?: number): PDEDirichletDescriptor`
+- [`cellEdges`](../reference/functions/functions/pde/a-d/cellEdges.md) · function · `(gm: PDEGeometry, cellID: number | number[]): number[]`
+- [`cellFaces`](../reference/functions/functions/pde/a-d/cellFaces.md) · function · `(gm: PDEGeometry, cellID: number | number[]): number[]`
+- [`cellIC`](../reference/functions/functions/pde/a-d/cellIC.md) · function · `(options: PDEICInput | number | number[]): PDEICDescriptor`
+- [`cellLoad`](../reference/functions/functions/pde/a-d/cellLoad.md) · function · `(options: PDELoadInput): PDELoadDescriptor`
+- [`ConservativeConvectionPDETerm`](../reference/functions/functions/pde/a-d/ConservativeConvectionPDETerm.md) · function · `(vars: PDEVariablesInput, velocity: PDECoeffValue): PDETermDescriptor`
+- [`ConvectionPDETerm`](../reference/functions/functions/pde/a-d/ConvectionPDETerm.md) · function · `(vars: PDEVariablesInput, velocity: PDECoeffValue): PDETermDescriptor`
+- [`createpde`](../reference/functions/functions/pde/a-d/createpde.md) · function · `(N = 1): PDEModel`
+- [`csgdel`](../reference/functions/functions/pde/a-d/csgdel.md) · function · `(dl: number[][], bt?: number[][], bl?: number[]): PDEDecsgResult`
+- [`decsg`](../reference/functions/functions/pde/a-d/decsg.md) · function · `(gd: number[][] | number[], sf?: string, ns?: string[] | number[][]): PDEDecsgResult`
+- [`deleteCell`](../reference/functions/functions/pde/a-d/deleteCell.md) · function · `(gm: PDEGeometry, cellID: number | number[]): DiscreteGeometry`
+- [`DerivativePDETerm`](../reference/functions/functions/pde/a-d/DerivativePDETerm.md) · function · `(vars: PDEVariablesInput, orders: number[], coeff: PDECoeffValue = 1): PDETermDescriptor`
+- [`DiffusionPDETerm`](../reference/functions/functions/pde/a-d/DiffusionPDETerm.md) · function · `(vars: PDEVariablesInput, diffusionCoeff: PDECoeffValue = 1): PDETermDescriptor`
+- [`DirichletCondition`](../reference/functions/functions/pde/a-d/DirichletCondition.md) · function · `(value: PDECoeffValue, predicate: 'all' | boolean | ((x: number, y: number, z?: number) => boolean) = 'all', equationIndex?: number): PDEDirichletDescriptor`
 - [`DiscreteGeometry`](functions.md) · class · `new (data: PDEGeometryData)`
-- [`edgeBC`](functions.md) · function · `(options: PDEBCInput): PDEBCDescriptor`
-- [`edgeIC`](functions.md) · function · `(options: PDEICInput | number | number[]): PDEICDescriptor`
-- [`edgeLoad`](functions.md) · function · `(options: PDELoadInput): PDELoadDescriptor`
+- [`edgeBC`](../reference/functions/functions/pde/e-f/edgeBC.md) · function · `(options: PDEBCInput): PDEBCDescriptor`
+- [`edgeIC`](../reference/functions/functions/pde/e-f/edgeIC.md) · function · `(options: PDEICInput | number | number[]): PDEICDescriptor`
+- [`edgeLoad`](../reference/functions/functions/pde/e-f/edgeLoad.md) · function · `(options: PDELoadInput): PDELoadDescriptor`
 - [`EigenResults`](functions.md) · class · `new (mesh: FEMesh, eigenvalues: readonly number[], eigenvectors: ReadonlyArray<readonly number[]>, numEquations = 1, coeffC?: PDECoeffValue)`
-- [`ElectricCurrentPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars?: PDEElectricCurrentParams): PDEComponentDescriptor`
-- [`ElectrostaticPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars?: PDEElectrostaticParams): PDEComponentDescriptor`
-- [`evaluateCGradient`](functions.md) · function · `(results: GradientPDEResult, xq?: number | number[], yq?: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): PDEGradientResult`
-- [`evaluateGradient`](functions.md) · function · `(results: GradientPDEResult, xq?: number | number[], yq?: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): PDEGradientResult`
-- [`evaluateSolution`](functions.md) · function · `(target: PDEInterpolant | InterpolatablePDEResult, xq: number | number[], yq: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): number | number[] | number[][]`
-- [`extrude`](functions.md) · function · `(gm: PDEGeometry, height: number | readonly [number, number]): DiscreteGeometry`
-- [`faceBC`](functions.md) · function · `(options: PDEBCInput): PDEBCDescriptor`
-- [`faceEdges`](functions.md) · function · `(gm: PDEGeometry, faceID: number | number[]): number[]`
-- [`faceIC`](functions.md) · function · `(options: PDEICInput | number | number[]): PDEICDescriptor`
-- [`faceLoad`](functions.md) · function · `(options: PDELoadInput): PDELoadDescriptor`
-- [`facesAttachedToEdges`](functions.md) · function · `(gm: PDEGeometry, edgeID: number | number[]): number[]`
-- [`farFieldBC`](functions.md) · function · `(options?: PDEFarFieldBCInput): PDEBCDescriptor`
-- [`fegeometry`](functions.md) · function · `(source: PDEGeometryInput, elements?: number[][]): PDEGeometry`
+- [`ElectricCurrentPDEComponent`](../reference/functions/functions/pde/e-f/ElectricCurrentPDEComponent.md) · function · `(vars: PDEVariablesInput, pars?: PDEElectricCurrentParams): PDEComponentDescriptor`
+- [`ElectrostaticPDEComponent`](../reference/functions/functions/pde/e-f/ElectrostaticPDEComponent.md) · function · `(vars: PDEVariablesInput, pars?: PDEElectrostaticParams): PDEComponentDescriptor`
+- [`evaluateCGradient`](../reference/functions/functions/pde/e-f/evaluateCGradient.md) · function · `(results: GradientPDEResult, xq?: number | number[], yq?: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): PDEGradientResult`
+- [`evaluateGradient`](../reference/functions/functions/pde/e-f/evaluateGradient.md) · function · `(results: GradientPDEResult, xq?: number | number[], yq?: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): PDEGradientResult`
+- [`evaluateSolution`](../reference/functions/functions/pde/e-f/evaluateSolution.md) · function · `(target: PDEInterpolant | InterpolatablePDEResult, xq: number | number[], yq: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): number | number[] | number[][]`
+- [`extrude`](../reference/functions/functions/pde/e-f/extrude.md) · function · `(gm: PDEGeometry, height: number | readonly [number, number]): DiscreteGeometry`
+- [`faceBC`](../reference/functions/functions/pde/e-f/faceBC.md) · function · `(options: PDEBCInput): PDEBCDescriptor`
+- [`faceEdges`](../reference/functions/functions/pde/e-f/faceEdges.md) · function · `(gm: PDEGeometry, faceID: number | number[]): number[]`
+- [`faceIC`](../reference/functions/functions/pde/e-f/faceIC.md) · function · `(options: PDEICInput | number | number[]): PDEICDescriptor`
+- [`faceLoad`](../reference/functions/functions/pde/e-f/faceLoad.md) · function · `(options: PDELoadInput): PDELoadDescriptor`
+- [`facesAttachedToEdges`](../reference/functions/functions/pde/e-f/facesAttachedToEdges.md) · function · `(gm: PDEGeometry, edgeID: number | number[]): number[]`
+- [`farFieldBC`](../reference/functions/functions/pde/e-f/farFieldBC.md) · function · `(options?: PDEFarFieldBCInput): PDEBCDescriptor`
+- [`fegeometry`](../reference/functions/functions/pde/e-f/fegeometry.md) · function · `(source: PDEGeometryInput, elements?: number[][]): PDEGeometry`
 - [`FEMesh`](functions.md) · class · `new (data: FEMeshData)`
-- [`femodel`](functions.md) · function · `(options?: FEModelOptions): FEModel`
+- [`femodel`](../reference/functions/functions/pde/e-f/femodel.md) · function · `(options?: FEModelOptions): FEModel`
 - [`FEModel`](functions.md) · class · `new (options?: FEModelOptions)`
-- [`findBoundaryConditions`](functions.md) · function · `(modelOrList: PDEModelView | readonly PDEBoundaryCondition[], regionType: PDERegionTypeInput, regionID: number | number[]): PDEBoundaryCondition[]`
-- [`findCell`](functions.md) · function · `(gm: PDEGeometry, coordinates: readonly number[] | ReadonlyArray<readonly number[]>): number | number[]`
-- [`findCoefficients`](functions.md) · function · `(modelOrList: PDEModelView | readonly PDECoefficientAssignment[], regionType?: 'Face' | 'Cell' | 'face' | 'cell', regionID?: number | number[]): PDECoefficientAssignment | undefined`
-- [`findElements`](functions.md) · function · `(mesh: FEMesh, queryType: 'box' | 'radius' | 'region' | 'attached', ...args: unknown[]): number[]`
-- [`findInitialConditions`](functions.md) · function · `(modelOrList: PDEModelView | readonly PDEInitialCondition[], regionType?: PDERegionTypeInput, regionID?: number | number[]): PDEInitialCondition | undefined`
-- [`findNodes`](functions.md) · function · `(mesh: FEMesh, queryType: 'box' | 'radius' | 'nearest' | 'region', ...args: unknown[]): number[]`
-- [`FluidFlowPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars?: PDEFluidFlowParams): PDEComponentDescriptor`
-- [`generateMesh`](functions.md) · function · `(modelOrGeom: MeshableModel | PDEGeometry | BoundaryMeshRegionView, options?: PDEMeshOptions): FEMesh`
-- [`geometryArea`](functions.md) · function · `(gm: PDEGeometry, faceID?: number | number[]): number`
-- [`geometryFromEdges`](functions.md) · function · `(modelOrDl: GeometryAttachableModel | number[][], dlArg?: number[][]): AnalyticGeometry`
-- [`geometryFromMesh`](functions.md) · function · `(modelOrNodes: GeometryAttachableModel | number[][], nodesOrElements: number[][], elementsArg?: number[][]): DiscreteGeometry`
-- [`geometryIntersect`](functions.md) · function · `(gm1: PDEGeometry, gm2: PDEGeometry, options: Pick<PDEBooleanOptions, 'Segments'> = {}): DiscreteGeometry`
-- [`geometryRotate`](functions.md) · function · `(gm: PDEGeometry, degrees: number, point1?: readonly number[], point2?: readonly number[]): PDEGeometry`
-- [`geometryScale`](functions.md) · function · `(gm: PDEGeometry, factors: number | readonly number[], refPoint?: readonly number[]): PDEGeometry`
-- [`geometrySubtract`](functions.md) · function · `(gm1: PDEGeometry, gm2: PDEGeometry, options: Pick<PDEBooleanOptions, 'Segments'> = {}): PDEGeometry`
-- [`geometryTranslate`](functions.md) · function · `(gm: PDEGeometry, displacement: readonly number[]): PDEGeometry`
-- [`geometryUnion`](functions.md) · function · `(gm1: PDEGeometry, gm2: PDEGeometry, options: PDEBooleanOptions = {}): PDEGeometry`
-- [`geometryVolume`](functions.md) · function · `(source: PDEGeometry | FEMesh, ids?: number | readonly number[]): number`
-- [`HeatTransferPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars?: PDEHeatTransferParams): PDEComponentDescriptor`
-- [`HelmholtzPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars?: PDEHelmholtzParams): PDEComponentDescriptor`
-- [`hull`](functions.md) · function · `(gmOrPoints: PDEGeometry | ReadonlyArray<readonly number[]>): DiscreteGeometry`
-- [`importGeometry`](functions.md) · function · `(modelOrSource: | GeometryAttachableModel | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Array<[number, number, number]> }, sourceArg?: | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Ar...`
-- [`Inactive`](functions.md) · function · `(head: string | ((...args: unknown[]) => unknown), ...args: unknown[]): PDEInactiveDescriptor`
-- [`initmesh`](functions.md) · function · `(g: number[][] | PDEGeometry, options?: PDEMeshOptions): PDEInitMeshResult`
-- [`interpolateSolution`](functions.md) · function · `(results: InterpolatablePDEResult, xq: number | number[], yq: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): number | number[]`
-- [`jigglemesh`](functions.md) · function · `(mesh: FEMesh, options?: PDEJiggleOptions): FEMesh`
-- [`LaplacianPDETerm`](functions.md) · function · `(vars: PDEVariablesInput): PDETermDescriptor`
-- [`MagneticPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars: PDEMagneticParams = {}): PDEComponentDescriptor`
-- [`MagnetostaticPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars: PDEMagnetostaticParams = {}): PDEComponentDescriptor`
-- [`MassImpermeableBoundaryValue`](functions.md) · function · `(predicate: PDEBoundaryPredicate, vars: PDEVariablesInput, pars: PDEMassImpermeableParams = {}): PDENeumannDescriptor`
-- [`MassTransportPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars: PDEMassTransportParams = {}): PDEComponentDescriptor`
-- [`materialProperties`](functions.md) · function · `(options: PDEMaterialPropertiesInput): PDEMaterialProperties`
-- [`mergeCells`](functions.md) · function · `(gm: PDEGeometry, cellIDs?: readonly number[]): PDEGeometry`
-- [`meshQuality`](functions.md) · function · `(mesh: FEMesh, elemIDs?: readonly number[] | PDEMeshQualityMeasure, measure: PDEMeshQualityMeasure = 'shape'): number[]`
-- [`meshToPet`](functions.md) · function · `(mesh: FEMesh): [p: number[][], e: number[][], t: number[][]]`
-- [`multicuboid`](functions.md) · function · `(width: number | readonly number[], depth: number | readonly number[], height: number | readonly number[], options: PDEMultiSolidOptions = {}): AnalyticGeometry`
-- [`multicylinder`](functions.md) · function · `(radius: number | readonly number[], height: number | readonly number[], options: PDEMultiSolidOptions = {}): AnalyticGeometry`
-- [`multisphere`](functions.md) · function · `(radius: number | readonly number[], options: PDEMultisphereOptions = {}): AnalyticGeometry`
-- [`nearestEdge`](functions.md) · function · `(gm: PDEGeometry, points: readonly number[]): number`
-- [`nearestFace`](functions.md) · function · `(gm: PDEGeometry, points: readonly number[]): number`
-- [`NeumannBoundaryUnitNormal`](functions.md) · function · `(coordinates: readonly string[]): PDEBoundaryNormalDescriptor`
-- [`NeumannValue`](functions.md) · function · `(value: PDECoeffValue, predicate: 'all' | boolean | ((x: number, y: number, z?: number) => boolean) = 'all', robinCoeff?: PDECoeffValue, equationIndex?: number): PDENeumannDescriptor`
-- [`numol`](functions.md) · function · `(options: NumolOptions): NumolResult`
-- [`pdearcl`](functions.md) · function · `(p: readonly number[], xy: ReadonlyArray<readonly number[]>, s: readonly number[], s0: number, s1: number): number[]`
-- [`pdecirc`](functions.md) · function · `(xc: number, yc: number, radius: number, label = 'C1'): PDEShape`
-- [`pdeellip`](functions.md) · function · `(xc: number, yc: number, a: number, b: number, phi = 0, label = 'E1'): PDEShape`
+- [`findBoundaryConditions`](../reference/functions/functions/pde/e-f/findBoundaryConditions.md) · function · `(modelOrList: PDEModelView | readonly PDEBoundaryCondition[], regionType: PDERegionTypeInput, regionID: number | number[]): PDEBoundaryCondition[]`
+- [`findCell`](../reference/functions/functions/pde/e-f/findCell.md) · function · `(gm: PDEGeometry, coordinates: readonly number[] | ReadonlyArray<readonly number[]>): number | number[]`
+- [`findCoefficients`](../reference/functions/functions/pde/e-f/findCoefficients.md) · function · `(modelOrList: PDEModelView | readonly PDECoefficientAssignment[], regionType?: 'Face' | 'Cell' | 'face' | 'cell', regionID?: number | number[]): PDECoefficientAssignment | undefined`
+- [`findElements`](../reference/functions/functions/pde/e-f/findElements.md) · function · `(mesh: FEMesh, queryType: 'box' | 'radius' | 'region' | 'attached', ...args: unknown[]): number[]`
+- [`findInitialConditions`](../reference/functions/functions/pde/e-f/findInitialConditions.md) · function · `(modelOrList: PDEModelView | readonly PDEInitialCondition[], regionType?: PDERegionTypeInput, regionID?: number | number[]): PDEInitialCondition | undefined`
+- [`findNodes`](../reference/functions/functions/pde/e-f/findNodes.md) · function · `(mesh: FEMesh, queryType: 'box' | 'radius' | 'nearest' | 'region', ...args: unknown[]): number[]`
+- [`FluidFlowPDEComponent`](../reference/functions/functions/pde/e-f/FluidFlowPDEComponent.md) · function · `(vars: PDEVariablesInput, pars?: PDEFluidFlowParams): PDEComponentDescriptor`
+- [`generateMesh`](../reference/functions/functions/pde/g-l/generateMesh.md) · function · `(modelOrGeom: MeshableModel | PDEGeometry | BoundaryMeshRegionView, options?: PDEMeshOptions): FEMesh`
+- [`geometryArea`](../reference/functions/functions/pde/g-l/geometryArea.md) · function · `(gm: PDEGeometry, faceID?: number | number[]): number`
+- [`geometryFromEdges`](../reference/functions/functions/pde/g-l/geometryFromEdges.md) · function · `(modelOrDl: GeometryAttachableModel | number[][], dlArg?: number[][]): AnalyticGeometry`
+- [`geometryFromMesh`](../reference/functions/functions/pde/g-l/geometryFromMesh.md) · function · `(modelOrNodes: GeometryAttachableModel | number[][], nodesOrElements: number[][], elementsArg?: number[][]): DiscreteGeometry`
+- [`geometryIntersect`](../reference/functions/functions/pde/g-l/geometryIntersect.md) · function · `(gm1: PDEGeometry, gm2: PDEGeometry, options: Pick<PDEBooleanOptions, 'Segments'> = {}): DiscreteGeometry`
+- [`geometryRotate`](../reference/functions/functions/pde/g-l/geometryRotate.md) · function · `(gm: PDEGeometry, degrees: number, point1?: readonly number[], point2?: readonly number[]): PDEGeometry`
+- [`geometryScale`](../reference/functions/functions/pde/g-l/geometryScale.md) · function · `(gm: PDEGeometry, factors: number | readonly number[], refPoint?: readonly number[]): PDEGeometry`
+- [`geometrySubtract`](../reference/functions/functions/pde/g-l/geometrySubtract.md) · function · `(gm1: PDEGeometry, gm2: PDEGeometry, options: Pick<PDEBooleanOptions, 'Segments'> = {}): PDEGeometry`
+- [`geometryTranslate`](../reference/functions/functions/pde/g-l/geometryTranslate.md) · function · `(gm: PDEGeometry, displacement: readonly number[]): PDEGeometry`
+- [`geometryUnion`](../reference/functions/functions/pde/g-l/geometryUnion.md) · function · `(gm1: PDEGeometry, gm2: PDEGeometry, options: PDEBooleanOptions = {}): PDEGeometry`
+- [`geometryVolume`](../reference/functions/functions/pde/g-l/geometryVolume.md) · function · `(source: PDEGeometry | FEMesh, ids?: number | readonly number[]): number`
+- [`HeatTransferPDEComponent`](../reference/functions/functions/pde/g-l/HeatTransferPDEComponent.md) · function · `(vars: PDEVariablesInput, pars?: PDEHeatTransferParams): PDEComponentDescriptor`
+- [`HelmholtzPDEComponent`](../reference/functions/functions/pde/g-l/HelmholtzPDEComponent.md) · function · `(vars: PDEVariablesInput, pars?: PDEHelmholtzParams): PDEComponentDescriptor`
+- [`hull`](../reference/functions/functions/pde/g-l/hull.md) · function · `(gmOrPoints: PDEGeometry | ReadonlyArray<readonly number[]>): DiscreteGeometry`
+- [`importGeometry`](../reference/functions/functions/pde/g-l/importGeometry.md) · function · `(modelOrSource: | GeometryAttachableModel | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Array<[number, number, number]> }, sourceArg?: | string | Uint8Array | ArrayBuffer | { vertices: number[][]; triangles: Ar...`
+- [`Inactive`](../reference/functions/functions/pde/g-l/Inactive.md) · function · `(head: string | ((...args: unknown[]) => unknown), ...args: unknown[]): PDEInactiveDescriptor`
+- [`initmesh`](../reference/functions/functions/pde/g-l/initmesh.md) · function · `(g: number[][] | PDEGeometry, options?: PDEMeshOptions): PDEInitMeshResult`
+- [`interpolateSolution`](../reference/functions/functions/pde/g-l/interpolateSolution.md) · function · `(results: InterpolatablePDEResult, xq: number | number[], yq: number | number[], zqOrEq?: number | number[], eqOrStep?: number, stepIdx?: number): number | number[]`
+- [`jigglemesh`](../reference/functions/functions/pde/g-l/jigglemesh.md) · function · `(mesh: FEMesh, options?: PDEJiggleOptions): FEMesh`
+- [`LaplacianPDETerm`](../reference/functions/functions/pde/g-l/LaplacianPDETerm.md) · function · `(vars: PDEVariablesInput): PDETermDescriptor`
+- [`MagneticPDEComponent`](../reference/functions/functions/pde/m-n/MagneticPDEComponent.md) · function · `(vars: PDEVariablesInput, pars: PDEMagneticParams = {}): PDEComponentDescriptor`
+- [`MagnetostaticPDEComponent`](../reference/functions/functions/pde/m-n/MagnetostaticPDEComponent.md) · function · `(vars: PDEVariablesInput, pars: PDEMagnetostaticParams = {}): PDEComponentDescriptor`
+- [`MassImpermeableBoundaryValue`](../reference/functions/functions/pde/m-n/MassImpermeableBoundaryValue.md) · function · `(predicate: PDEBoundaryPredicate, vars: PDEVariablesInput, pars: PDEMassImpermeableParams = {}): PDENeumannDescriptor`
+- [`MassTransportPDEComponent`](../reference/functions/functions/pde/m-n/MassTransportPDEComponent.md) · function · `(vars: PDEVariablesInput, pars: PDEMassTransportParams = {}): PDEComponentDescriptor`
+- [`materialProperties`](../reference/functions/functions/pde/m-n/materialProperties.md) · function · `(options: PDEMaterialPropertiesInput): PDEMaterialProperties`
+- [`mergeCells`](../reference/functions/functions/pde/m-n/mergeCells.md) · function · `(gm: PDEGeometry, cellIDs?: readonly number[]): PDEGeometry`
+- [`meshQuality`](../reference/functions/functions/pde/m-n/meshQuality.md) · function · `(mesh: FEMesh, elemIDs?: readonly number[] | PDEMeshQualityMeasure, measure: PDEMeshQualityMeasure = 'shape'): number[]`
+- [`meshToPet`](../reference/functions/functions/pde/m-n/meshToPet.md) · function · `(mesh: FEMesh): [p: number[][], e: number[][], t: number[][]]`
+- [`multicuboid`](../reference/functions/functions/pde/m-n/multicuboid.md) · function · `(width: number | readonly number[], depth: number | readonly number[], height: number | readonly number[], options: PDEMultiSolidOptions = {}): AnalyticGeometry`
+- [`multicylinder`](../reference/functions/functions/pde/m-n/multicylinder.md) · function · `(radius: number | readonly number[], height: number | readonly number[], options: PDEMultiSolidOptions = {}): AnalyticGeometry`
+- [`multisphere`](../reference/functions/functions/pde/m-n/multisphere.md) · function · `(radius: number | readonly number[], options: PDEMultisphereOptions = {}): AnalyticGeometry`
+- [`nearestEdge`](../reference/functions/functions/pde/m-n/nearestEdge.md) · function · `(gm: PDEGeometry, points: readonly number[]): number`
+- [`nearestFace`](../reference/functions/functions/pde/m-n/nearestFace.md) · function · `(gm: PDEGeometry, points: readonly number[]): number`
+- [`NeumannBoundaryUnitNormal`](../reference/functions/functions/pde/m-n/NeumannBoundaryUnitNormal.md) · function · `(coordinates: readonly string[]): PDEBoundaryNormalDescriptor`
+- [`NeumannValue`](../reference/functions/functions/pde/m-n/NeumannValue.md) · function · `(value: PDECoeffValue, predicate: 'all' | boolean | ((x: number, y: number, z?: number) => boolean) = 'all', robinCoeff?: PDECoeffValue, equationIndex?: number): PDENeumannDescriptor`
+- [`numol`](../reference/functions/functions/pde/m-n/numol.md) · function · `(options: NumolOptions): NumolResult`
+- [`pdearcl`](../reference/functions/functions/pde/p-r/pdearcl.md) · function · `(p: readonly number[], xy: ReadonlyArray<readonly number[]>, s: readonly number[], s0: number, s1: number): number[]`
+- [`pdecirc`](../reference/functions/functions/pde/p-r/pdecirc.md) · function · `(xc: number, yc: number, radius: number, label = 'C1'): PDEShape`
+- [`pdeellip`](../reference/functions/functions/pde/p-r/pdeellip.md) · function · `(xc: number, yc: number, a: number, b: number, phi = 0, label = 'E1'): PDEShape`
 - [`PDEGeometry`](functions.md) · class · `new (data: PDEGeometryData)`
-- [`pdeInterpolant`](functions.md) · function · `(meshOrP: FEMesh | number[][], uOrT: number[] | number[][], uArg?: number[] | number[][]): PDEInterpolant`
+- [`pdeInterpolant`](../reference/functions/functions/pde/p-r/pdeInterpolant.md) · function · `(meshOrP: FEMesh | number[][], uOrT: number[] | number[][], uArg?: number[] | number[][]): PDEInterpolant`
 - [`PDEInterpolant`](functions.md) · class · `new (mesh: FEMesh, u: number[] | number[][])`
 - [`PDEModel`](functions.md) · class · `new (N = 1)`
-- [`pdepe`](functions.md) · function · `(m: 0 | 1 | 2, pdefun: PDEPeFun, icfun: PDEPeICFun, bcfun: PDEPeBCFun, xmesh: number[], tspan: number[], options?: PDEPeOptions): PDEPeResult`
-- [`pdepoly`](functions.md) · function · `(x: readonly number[], y: readonly number[], label = 'P1'): PDEShape`
-- [`pderect`](functions.md) · function · `(xy: readonly number[], label = 'R1'): PDEShape`
-- [`pdesolve`](functions.md) · function · `(options: PDESolveOptions): PDESolveResult`
-- [`pdeval`](functions.md) · function · `(m: 0 | 1 | 2, x: readonly number[], ui: readonly number[], xout: number | readonly number[]): PDEValResult`
-- [`PeriodicBoundaryCondition`](functions.md) · function · `(relation: number | ((u: number) => number), predicate: (x: number, y: number, z?: number) => boolean, mapping: (point: number[]) => number[], offset = 0): PDEPeriodicDescriptor`
-- [`PoissonPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars: PDEPoissonParams = {}): PDEComponentDescriptor`
-- [`ReactionPDETerm`](functions.md) · function · `(vars: PDEVariablesInput, reactionCoeff: PDECoeffValue): PDETermDescriptor`
+- [`pdepe`](../reference/functions/functions/pde/p-r/pdepe.md) · function · `(m: 0 | 1 | 2, pdefun: PDEPeFun, icfun: PDEPeICFun, bcfun: PDEPeBCFun, xmesh: number[], tspan: number[], options?: PDEPeOptions): PDEPeResult`
+- [`pdepoly`](../reference/functions/functions/pde/p-r/pdepoly.md) · function · `(x: readonly number[], y: readonly number[], label = 'P1'): PDEShape`
+- [`pderect`](../reference/functions/functions/pde/p-r/pderect.md) · function · `(xy: readonly number[], label = 'R1'): PDEShape`
+- [`pdesolve`](../reference/functions/functions/pde/p-r/pdesolve.md) · function · `(options: PDESolveOptions): PDESolveResult`
+- [`pdeval`](../reference/functions/functions/pde/p-r/pdeval.md) · function · `(m: 0 | 1 | 2, x: readonly number[], ui: readonly number[], xout: number | readonly number[]): PDEValResult`
+- [`PeriodicBoundaryCondition`](../reference/functions/functions/pde/p-r/PeriodicBoundaryCondition.md) · function · `(relation: number | ((u: number) => number), predicate: (x: number, y: number, z?: number) => boolean, mapping: (point: number[]) => number[], offset = 0): PDEPeriodicDescriptor`
+- [`PoissonPDEComponent`](../reference/functions/functions/pde/p-r/PoissonPDEComponent.md) · function · `(vars: PDEVariablesInput, pars: PDEPoissonParams = {}): PDEComponentDescriptor`
+- [`ReactionPDETerm`](../reference/functions/functions/pde/p-r/ReactionPDETerm.md) · function · `(vars: PDEVariablesInput, reactionCoeff: PDECoeffValue): PDETermDescriptor`
 - [`ReducedStructuralModel`](functions.md) · class · `new (params: { K: number[][]; M: number[][]; C: number[][]; F: number[]; Basis: number[][]; DirichletLift: number[]; NaturalFrequencies: number[]; Mesh: FEMesh; NumEquations: number; })`
 - [`ReducedThermalModel`](functions.md) · class · `new (params: { K: number[][]; M: number[][]; F: number[]; Basis: number[][]; DirichletLift: number[]; Eigenvalues: number[]; Mesh: FEMesh; })`
-- [`reducePDEModel`](functions.md) · function · `(model: FEModelView | PDEModelView, options?: PDEReduceOptions): ReducedStructuralModel | ReducedThermalModel`
-- [`refinemesh`](functions.md) · function · `(mesh: FEMesh, options?: PDERefineOptions): FEMesh`
-- [`revolve`](functions.md) · function · `(gm: PDEGeometry, degrees = 360, axis: ReadonlyArray<readonly number[]> = [ [0, 0], [0, 1], ]): PDEGeometry`
-- [`romInterface`](functions.md) · function · `(model: unknown, regionType: PDERegionTypeInput, regionID: number | readonly number[]): PDEROMInterface`
-- [`SchrodingerPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars: PDESchrodingerParams = {}): PDEComponentDescriptor`
-- [`setInitialConditions`](functions.md) · function · `(model: PDEModel, u0: PDEInitialValue | StationaryResults | TimeDependentResults, ut0OrOptions?: PDEInitialValue | PDEInitialConditionOptions, regionTypeArg?: PDERegionTypeInput, regionIDArg?: number | number[]): PDEInitialCondition`
-- [`setupRadiation`](functions.md) · function · `(model: RadiationAttachableModel, options: PDERadiationInput): PDERadiationSettings`
-- [`SolidBoundaryLoadValue`](functions.md) · function · `(predicate: PDEBoundaryPredicate, vars: PDEVariablesInput, pars: PDESolidBoundaryLoadParams): PDENeumannDescriptor`
-- [`SolidMechanicsPDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars: PDESolidMechanicsParams): PDEComponentDescriptor`
-- [`solveFEModel`](functions.md) · function · `(model: FEModelView | PDEModelView, tlistOrRange?: number[] | [number, number]): StationaryResults | TimeDependentResults | EigenResults`
-- [`solvepde`](functions.md) · function · `(model: PDEModelView, tlist?: number[]): StationaryResults | TimeDependentResults`
-- [`solvepdeeig`](functions.md) · function · `(model: PDEModelView | FEModelView, range: readonly [number, number]): EigenResults`
-- [`SourcePDETerm`](functions.md) · function · `(vars: PDEVariablesInput, source: PDECoeffValue): PDETermDescriptor`
-- [`specifyCoefficients`](functions.md) · function · `(model: PDEModel, options: PDECoefficientsOptions): PDECoefficientAssignment`
+- [`reducePDEModel`](../reference/functions/functions/pde/p-r/reducePDEModel.md) · function · `(model: FEModelView | PDEModelView, options?: PDEReduceOptions): ReducedStructuralModel | ReducedThermalModel`
+- [`refinemesh`](../reference/functions/functions/pde/p-r/refinemesh.md) · function · `(mesh: FEMesh, options?: PDERefineOptions): FEMesh`
+- [`revolve`](../reference/functions/functions/pde/p-r/revolve.md) · function · `(gm: PDEGeometry, degrees = 360, axis: ReadonlyArray<readonly number[]> = [ [0, 0], [0, 1], ]): PDEGeometry`
+- [`romInterface`](../reference/functions/functions/pde/p-r/romInterface.md) · function · `(model: unknown, regionType: PDERegionTypeInput, regionID: number | readonly number[]): PDEROMInterface`
+- [`SchrodingerPDEComponent`](../reference/functions/functions/pde/s-w/SchrodingerPDEComponent.md) · function · `(vars: PDEVariablesInput, pars: PDESchrodingerParams = {}): PDEComponentDescriptor`
+- [`setInitialConditions`](../reference/functions/functions/pde/s-w/setInitialConditions.md) · function · `(model: PDEModel, u0: PDEInitialValue | StationaryResults | TimeDependentResults, ut0OrOptions?: PDEInitialValue | PDEInitialConditionOptions, regionTypeArg?: PDERegionTypeInput, regionIDArg?: number | number[]): PDEInitialCondition`
+- [`setupRadiation`](../reference/functions/functions/pde/s-w/setupRadiation.md) · function · `(model: RadiationAttachableModel, options: PDERadiationInput): PDERadiationSettings`
+- [`SolidBoundaryLoadValue`](../reference/functions/functions/pde/s-w/SolidBoundaryLoadValue.md) · function · `(predicate: PDEBoundaryPredicate, vars: PDEVariablesInput, pars: PDESolidBoundaryLoadParams): PDENeumannDescriptor`
+- [`SolidMechanicsPDEComponent`](../reference/functions/functions/pde/s-w/SolidMechanicsPDEComponent.md) · function · `(vars: PDEVariablesInput, pars: PDESolidMechanicsParams): PDEComponentDescriptor`
+- [`solveFEModel`](../reference/functions/functions/pde/s-w/solveFEModel.md) · function · `(model: FEModelView | PDEModelView, tlistOrRange?: number[] | [number, number]): StationaryResults | TimeDependentResults | EigenResults`
+- [`solvepde`](../reference/functions/functions/pde/s-w/solvepde.md) · function · `(model: PDEModelView, tlist?: number[]): StationaryResults | TimeDependentResults`
+- [`solvepdeeig`](../reference/functions/functions/pde/s-w/solvepdeeig.md) · function · `(model: PDEModelView | FEModelView, range: readonly [number, number]): EigenResults`
+- [`SourcePDETerm`](../reference/functions/functions/pde/s-w/SourcePDETerm.md) · function · `(vars: PDEVariablesInput, source: PDECoeffValue): PDETermDescriptor`
+- [`specifyCoefficients`](../reference/functions/functions/pde/s-w/specifyCoefficients.md) · function · `(model: PDEModel, options: PDECoefficientsOptions): PDECoefficientAssignment`
 - [`StationaryResults`](functions.md) · class · `new (mesh: FEMesh, uFull: readonly number[], numEquations = 1, coeffC?: PDECoeffValue)`
-- [`surfaceToSurfaceSettings`](functions.md) · function · `(options?: PDESurfaceToSurfaceInput): PDESurfaceToSurfaceSettings`
+- [`surfaceToSurfaceSettings`](../reference/functions/functions/pde/s-w/surfaceToSurfaceSettings.md) · function · `(options?: PDESurfaceToSurfaceInput): PDESurfaceToSurfaceSettings`
 - [`TimeDependentResults`](functions.md) · class · `new (mesh: FEMesh, uSteps: ReadonlyArray<readonly number[]>, tlist: readonly number[], numEquations = 1, coeffC?: PDECoeffValue)`
-- [`vertexBC`](functions.md) · function · `(options: PDEBCInput): PDEBCDescriptor`
-- [`vertexIC`](functions.md) · function · `(options: PDEICInput | number | number[]): PDEICDescriptor`
-- [`vertexLoad`](functions.md) · function · `(options: PDELoadInput): PDELoadDescriptor`
-- [`WavePDEComponent`](functions.md) · function · `(vars: PDEVariablesInput, pars: PDEWaveParams = {}): PDEComponentDescriptor`
-- [`wgeom`](functions.md) · function · `(dl: number[][] | PDEGeometry, name = 'geom2d'): string`
+- [`vertexBC`](../reference/functions/functions/pde/s-w/vertexBC.md) · function · `(options: PDEBCInput): PDEBCDescriptor`
+- [`vertexIC`](../reference/functions/functions/pde/s-w/vertexIC.md) · function · `(options: PDEICInput | number | number[]): PDEICDescriptor`
+- [`vertexLoad`](../reference/functions/functions/pde/s-w/vertexLoad.md) · function · `(options: PDELoadInput): PDELoadDescriptor`
+- [`WavePDEComponent`](../reference/functions/functions/pde/s-w/WavePDEComponent.md) · function · `(vars: PDEVariablesInput, pars: PDEWaveParams = {}): PDEComponentDescriptor`
+- [`wgeom`](../reference/functions/functions/pde/s-w/wgeom.md) · function · `(dl: number[][] | PDEGeometry, name = 'geom2d'): string`
 
 ### polygons-predicates (20)
 
@@ -4608,110 +4608,110 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`AbstractPlugin`](functions.md) · class · `new (): AbstractPlugin`
 - [`AdaptiveMutationWeightsPlugin`](functions.md) · class · `new (options: { /** Share of the new rate in the moving average. Default 0.02. */ readonly smoothing?: number; /** Smallest multiplier target; the largest is its inverse. Default 0.05. */ readonly floor?: number; /** What must fall for a...`
 - [`AdaptiveParsimonyPlugin`](functions.md) · class · `new (options: { /** Strength of the tournament factor. Default 1040. */ readonly scaling?: number; readonly tournament?: boolean; readonly mutationAcceptance?: boolean; } = {})`
-- [`addNode`](functions.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`addNode`](../reference/functions/functions/scalar/a-f/addNode.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
 - [`BacksolveMutation`](functions.md) · class · `new (options: BacksolveOptions & { readonly weight?: number } = {})`
-- [`bindScalarParameters`](functions.md) · function · `(node: ScalarNode, parameterNames?: readonly string[], parameters?: ArrayLike<number>): ScalarNode`
-- [`builtInMutation`](functions.md) · function · `(name: MutationWeightKey, weight: number = DEFAULT_MUTATION_WEIGHTS[name]): AbstractMutation`
-- [`compileScalar`](functions.md) · function · `(node: ScalarNode, options: CompileScalarOptions): CompiledScalar`
-- [`compileScalarGradient`](functions.md) · function · `(node: ScalarNode, options: CompileScalarGradientOptions): CompiledScalarGradient`
-- [`compileScalarTyped`](functions.md) · function · `<T>(node: ScalarNode, options: CompileScalarTypedOptions<T>): CompiledTypedScalar<T>`
-- [`compileScalarVariableGradient`](functions.md) · function · `(node: ScalarNode, options: CompileScalarGradientOptions): CompiledScalarVariableGradient`
-- [`complexScalarType`](functions.md) · function · `(options: ComplexScalarTypeOptions = {}): ScalarTypeSpec<Complex>`
+- [`bindScalarParameters`](../reference/functions/functions/scalar/a-f/bindScalarParameters.md) · function · `(node: ScalarNode, parameterNames?: readonly string[], parameters?: ArrayLike<number>): ScalarNode`
+- [`builtInMutation`](../reference/functions/functions/scalar/a-f/builtInMutation.md) · function · `(name: MutationWeightKey, weight: number = DEFAULT_MUTATION_WEIGHTS[name]): AbstractMutation`
+- [`compileScalar`](../reference/functions/functions/scalar/a-f/compileScalar.md) · function · `(node: ScalarNode, options: CompileScalarOptions): CompiledScalar`
+- [`compileScalarGradient`](../reference/functions/functions/scalar/a-f/compileScalarGradient.md) · function · `(node: ScalarNode, options: CompileScalarGradientOptions): CompiledScalarGradient`
+- [`compileScalarTyped`](../reference/functions/functions/scalar/a-f/compileScalarTyped.md) · function · `<T>(node: ScalarNode, options: CompileScalarTypedOptions<T>): CompiledTypedScalar<T>`
+- [`compileScalarVariableGradient`](../reference/functions/functions/scalar/a-f/compileScalarVariableGradient.md) · function · `(node: ScalarNode, options: CompileScalarGradientOptions): CompiledScalarVariableGradient`
+- [`complexScalarType`](../reference/functions/functions/scalar/a-f/complexScalarType.md) · function · `(options: ComplexScalarTypeOptions = {}): ScalarTypeSpec<Complex>`
 - [`ComposableExpression`](functions.md) · class · `new (expression: ScalarNode | string, variables?: readonly string[])`
 - [`ConstantMutation`](functions.md) · class · `new (options: ConstantMutationOptions = {})`
-- [`crossoverSubtrees`](functions.md) · function · `(left: ScalarNode, right: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`crossoverSubtrees`](../reference/functions/functions/scalar/a-f/crossoverSubtrees.md) · function · `(left: ScalarNode, right: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
 - [`DEFAULT_BINARY_OPERATORS`](functions.md) · constant
 - [`DEFAULT_MUTATION_WEIGHTS`](functions.md) · constant
 - [`DEFAULT_UNARY_OPERATORS`](functions.md) · constant
-- [`defineScalarOperatorFromFormula`](functions.md) · function · `(source: string, options?: FormulaOperatorOptions): ScalarOperatorHandle`
-- [`deleteNode`](functions.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
-- [`denoiseTarget`](functions.md) · function · `(columns: readonly Float64Array[], observed: Float64Array, options: DenoiseTargetOptions = {}): DenoisedTarget`
-- [`derivativeAt`](functions.md) · function · `(fn: DualFn, x0: number): number`
-- [`dwdMarginLoss`](functions.md) · function · `(q = 1): ScalarLossDescriptor`
-- [`epsilonInsLoss`](functions.md) · function · `(eps = 1): ScalarLossDescriptor`
-- [`evalDiffTreeArray`](functions.md) · function · `(node: ScalarNode, columns: readonly Float64Array[], options: EvalDiffTreeArrayOptions): ScalarBatchResult & { readonly grad: Float64Array }`
-- [`evaluateScalar`](functions.md) · function · `(node: unknown, scope: ScalarScope = {}): number`
-- [`expLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`extendOperators`](functions.md) · function · `(base?: OperatorExtensionBase, additions: readonly OperatorDescriptor[] = []): OperatorExtensionResult`
-- [`extractExtraMappings`](functions.md) · function · `(source: OperatorExtensionResult | readonly OperatorDescriptor[]): OperatorExtraMappings`
-- [`fitScalarParameters`](functions.md) · function · `(node: ScalarNode, columns: readonly Float64Array[], observed: Float64Array, variables: readonly string[], options: FitScalarOptions): FitScalarResult`
-- [`forestFeatureImportances`](functions.md) · function · `(columns: readonly Float64Array[], observed: Float64Array, options: FeatureForestOptions = {}): Float64Array`
-- [`frontToCsv`](functions.md) · function · `(scored: readonly ScoredCandidate<ScalarNode>[], options?: FrontCsvOptions): string`
-- [`gradientAt`](functions.md) · function · `(fn: (x: Dual[]) => Dual, point: readonly number[]): number[]`
+- [`defineScalarOperatorFromFormula`](../reference/functions/functions/scalar/a-f/defineScalarOperatorFromFormula.md) · function · `(source: string, options?: FormulaOperatorOptions): ScalarOperatorHandle`
+- [`deleteNode`](../reference/functions/functions/scalar/a-f/deleteNode.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`denoiseTarget`](../reference/functions/functions/scalar/a-f/denoiseTarget.md) · function · `(columns: readonly Float64Array[], observed: Float64Array, options: DenoiseTargetOptions = {}): DenoisedTarget`
+- [`derivativeAt`](../reference/functions/functions/scalar/a-f/derivativeAt.md) · function · `(fn: DualFn, x0: number): number`
+- [`dwdMarginLoss`](../reference/functions/functions/scalar/a-f/dwdMarginLoss.md) · function · `(q = 1): ScalarLossDescriptor`
+- [`epsilonInsLoss`](../reference/functions/functions/scalar/a-f/epsilonInsLoss.md) · function · `(eps = 1): ScalarLossDescriptor`
+- [`evalDiffTreeArray`](../reference/functions/functions/scalar/a-f/evalDiffTreeArray.md) · function · `(node: ScalarNode, columns: readonly Float64Array[], options: EvalDiffTreeArrayOptions): ScalarBatchResult & { readonly grad: Float64Array }`
+- [`evaluateScalar`](../reference/functions/functions/scalar/a-f/evaluateScalar.md) · function · `(node: unknown, scope: ScalarScope = {}): number`
+- [`expLoss`](../reference/functions/functions/scalar/a-f/expLoss.md) · function · `(): ScalarLossDescriptor`
+- [`extendOperators`](../reference/functions/functions/scalar/a-f/extendOperators.md) · function · `(base?: OperatorExtensionBase, additions: readonly OperatorDescriptor[] = []): OperatorExtensionResult`
+- [`extractExtraMappings`](../reference/functions/functions/scalar/a-f/extractExtraMappings.md) · function · `(source: OperatorExtensionResult | readonly OperatorDescriptor[]): OperatorExtraMappings`
+- [`fitScalarParameters`](../reference/functions/functions/scalar/a-f/fitScalarParameters.md) · function · `(node: ScalarNode, columns: readonly Float64Array[], observed: Float64Array, variables: readonly string[], options: FitScalarOptions): FitScalarResult`
+- [`forestFeatureImportances`](../reference/functions/functions/scalar/a-f/forestFeatureImportances.md) · function · `(columns: readonly Float64Array[], observed: Float64Array, options: FeatureForestOptions = {}): Float64Array`
+- [`frontToCsv`](../reference/functions/functions/scalar/a-f/frontToCsv.md) · function · `(scored: readonly ScoredCandidate<ScalarNode>[], options?: FrontCsvOptions): string`
+- [`gradientAt`](../reference/functions/functions/scalar/g-n/gradientAt.md) · function · `(fn: (x: Dual[]) => Dual, point: readonly number[]): number[]`
 - [`GraphExpressionSpec`](functions.md) · class · `new (options: GraphExpressionOptions = {})`
-- [`hingeLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`huberLoss`](functions.md) · function · `(delta = HUBER_DELTA): ScalarLossDescriptor`
-- [`identityMutation`](functions.md) · function · `(node: ScalarNode, _rng?: SeededRng, _ctx?: ScalarMutationContext): ScalarNode | null`
-- [`inferScalarDimension`](functions.md) · function · `(node: ScalarNode, dims: Readonly<Record<string, RationalDimension>>): DimensionInference`
-- [`insertNode`](functions.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
-- [`l1DistLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`l1EpsilonInsLoss`](functions.md) · function · `(eps = 1): ScalarLossDescriptor`
-- [`l1HingeLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`l2DistLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`l2EpsilonInsLoss`](functions.md) · function · `(eps = 1): ScalarLossDescriptor`
-- [`l2HingeLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`l2MarginLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`logCoshLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`logitDistLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`logitMarginLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`lpDistLoss`](functions.md) · function · `(p = 2): ScalarLossDescriptor`
-- [`modifiedHuberLoss`](functions.md) · function · `(): ScalarLossDescriptor`
+- [`hingeLoss`](../reference/functions/functions/scalar/g-n/hingeLoss.md) · function · `(): ScalarLossDescriptor`
+- [`huberLoss`](../reference/functions/functions/scalar/g-n/huberLoss.md) · function · `(delta = HUBER_DELTA): ScalarLossDescriptor`
+- [`identityMutation`](../reference/functions/functions/scalar/g-n/identityMutation.md) · function · `(node: ScalarNode, _rng?: SeededRng, _ctx?: ScalarMutationContext): ScalarNode | null`
+- [`inferScalarDimension`](../reference/functions/functions/scalar/g-n/inferScalarDimension.md) · function · `(node: ScalarNode, dims: Readonly<Record<string, RationalDimension>>): DimensionInference`
+- [`insertNode`](../reference/functions/functions/scalar/g-n/insertNode.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`l1DistLoss`](../reference/functions/functions/scalar/g-n/l1DistLoss.md) · function · `(): ScalarLossDescriptor`
+- [`l1EpsilonInsLoss`](../reference/functions/functions/scalar/g-n/l1EpsilonInsLoss.md) · function · `(eps = 1): ScalarLossDescriptor`
+- [`l1HingeLoss`](../reference/functions/functions/scalar/g-n/l1HingeLoss.md) · function · `(): ScalarLossDescriptor`
+- [`l2DistLoss`](../reference/functions/functions/scalar/g-n/l2DistLoss.md) · function · `(): ScalarLossDescriptor`
+- [`l2EpsilonInsLoss`](../reference/functions/functions/scalar/g-n/l2EpsilonInsLoss.md) · function · `(eps = 1): ScalarLossDescriptor`
+- [`l2HingeLoss`](../reference/functions/functions/scalar/g-n/l2HingeLoss.md) · function · `(): ScalarLossDescriptor`
+- [`l2MarginLoss`](../reference/functions/functions/scalar/g-n/l2MarginLoss.md) · function · `(): ScalarLossDescriptor`
+- [`logCoshLoss`](../reference/functions/functions/scalar/g-n/logCoshLoss.md) · function · `(): ScalarLossDescriptor`
+- [`logitDistLoss`](../reference/functions/functions/scalar/g-n/logitDistLoss.md) · function · `(): ScalarLossDescriptor`
+- [`logitMarginLoss`](../reference/functions/functions/scalar/g-n/logitMarginLoss.md) · function · `(): ScalarLossDescriptor`
+- [`lpDistLoss`](../reference/functions/functions/scalar/g-n/lpDistLoss.md) · function · `(p = 2): ScalarLossDescriptor`
+- [`modifiedHuberLoss`](../reference/functions/functions/scalar/g-n/modifiedHuberLoss.md) · function · `(): ScalarLossDescriptor`
 - [`MultitargetSymbolicRegressor`](functions.md) · class · `new (options: SymbolicRegressorOptions = {})`
 - [`MUTATE_CONSTANT_NEGATE_PROBABILITY`](functions.md) · constant
-- [`mutateConstant`](functions.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
-- [`mutateFeature`](functions.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
-- [`mutateOperator`](functions.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`mutateConstant`](../reference/functions/functions/scalar/g-n/mutateConstant.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`mutateFeature`](../reference/functions/functions/scalar/g-n/mutateFeature.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`mutateOperator`](../reference/functions/functions/scalar/g-n/mutateOperator.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
 - [`MutationBurstPlugin`](functions.md) · class · `new (options: { /** Largest number of tries for one parent. Default 4. */ readonly retryAttempts?: number; /** Chance of another mutation after an accepted one. Default 0.25. */ readonly compoundProbability?: number; /** Largest number o...`
-- [`numericallyEquivalent`](functions.md) · function · `(a: ScalarNode, b: ScalarNode, options: NumericEquivalenceOptions): NumericEquivalence`
+- [`numericallyEquivalent`](../reference/functions/functions/scalar/g-n/numericallyEquivalent.md) · function · `(a: ScalarNode, b: ScalarNode, options: NumericEquivalenceOptions): NumericEquivalence`
 - [`NumericEquivalenceError`](functions.md) · class · `new (message: string)`
 - [`OperatorMutation`](functions.md) · class · `new (name: string, operator: ScalarMutationOperator, weight = 1, options: { readonly wholeGenotype?: boolean; readonly alwaysAccepted?: boolean } = {})`
 - [`OptimizeMutation`](functions.md) · class · `new (weight?: number): OptimizeMutation`
-- [`paretoFront`](functions.md) · function · `<T>(candidates: readonly FrontCandidate<T>[]): FrontCandidate<T>[]`
+- [`paretoFront`](../reference/functions/functions/scalar/p-s/paretoFront.md) · function · `<T>(candidates: readonly FrontCandidate<T>[]): FrontCandidate<T>[]`
 - [`ParetoFrontError`](functions.md) · class · `new (message: string)`
-- [`parseEquationCsv`](functions.md) · function · `(csv: string): EquationCsvRow[]`
-- [`perceptronLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`periodicLoss`](functions.md) · function · `(c = 1): ScalarLossDescriptor`
-- [`quantileLoss`](functions.md) · function · `(tau = 0.5): ScalarLossDescriptor`
-- [`randomizeTree`](functions.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
-- [`rotateTree`](functions.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
-- [`runScalarSearch`](functions.md) · function · `(problem: ScalarSearchRunProblem, options: ScalarSearchRunOptions): Promise<ScalarSearchResult>`
+- [`parseEquationCsv`](../reference/functions/functions/scalar/p-s/parseEquationCsv.md) · function · `(csv: string): EquationCsvRow[]`
+- [`perceptronLoss`](../reference/functions/functions/scalar/p-s/perceptronLoss.md) · function · `(): ScalarLossDescriptor`
+- [`periodicLoss`](../reference/functions/functions/scalar/p-s/periodicLoss.md) · function · `(c = 1): ScalarLossDescriptor`
+- [`quantileLoss`](../reference/functions/functions/scalar/p-s/quantileLoss.md) · function · `(tau = 0.5): ScalarLossDescriptor`
+- [`randomizeTree`](../reference/functions/functions/scalar/p-s/randomizeTree.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`rotateTree`](../reference/functions/functions/scalar/p-s/rotateTree.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`runScalarSearch`](../reference/functions/functions/scalar/p-s/runScalarSearch.md) · function · `(problem: ScalarSearchRunProblem, options: ScalarSearchRunOptions): Promise<ScalarSearchResult>`
 - [`scalar`](functions.md) · constant
-- [`scalarDerivative`](functions.md) · function · `(node: ScalarNode, name: string): ScalarNode`
+- [`scalarDerivative`](../reference/functions/functions/scalar/p-s/scalarDerivative.md) · function · `(node: ScalarNode, name: string): ScalarNode`
 - [`ScalarEvalError`](functions.md) · class · `new (message: string)`
-- [`scalarOperatorSet`](functions.md) · function · `(operators: ScalarOperatorsByArity): Required<Pick<ScalarGrammar, 'unary' | 'binary' | 'nary'>>`
-- [`scalarToEquationString`](functions.md) · function · `(node: ScalarNode, options?: ScalarFormatOptions): string`
+- [`scalarOperatorSet`](../reference/functions/functions/scalar/p-s/scalarOperatorSet.md) · function · `(operators: ScalarOperatorsByArity): Required<Pick<ScalarGrammar, 'unary' | 'binary' | 'nary'>>`
+- [`scalarToEquationString`](../reference/functions/functions/scalar/p-s/scalarToEquationString.md) · function · `(node: ScalarNode, options?: ScalarFormatOptions): string`
 - [`ScalarTypeSpec`](functions.md) · class · `new (definition: ScalarTypeDefinition<T>)`
-- [`scoreFront`](functions.md) · function · `<T>(front: readonly FrontCandidate<T>[], options?: { lossScale?: 'log' | 'linear' }): ScoredCandidate<T>[]`
-- [`searchScalars`](functions.md) · function · `(problem: ScalarSearchProblem, options: ScalarSearchOptions): AsyncGenerator<SearchProgress, ScalarSearchResult>`
-- [`searchTypedScalars`](functions.md) · function · `<T>(problem: TypedSearchProblem<T>, options: TypedSearchOptions<T>): Promise<TypedSearchResult<T>>`
-- [`selectFrontModel`](functions.md) · function · `<T>(scored: readonly ScoredCandidate<T>[], mode?: 'accuracy' | 'score' | 'best', options?: { bestLossFactor?: number }): ScoredCandidate<T>`
-- [`selectKFeatures`](functions.md) · function · `(columns: readonly Float64Array[], observed: Float64Array, k: number, options: FeatureForestOptions = {}): number[]`
-- [`sigmoidLoss`](functions.md) · function · `(): ScalarLossDescriptor`
-- [`simplifyConstants`](functions.md) · function · `(node: ScalarNode): ScalarNode`
+- [`scoreFront`](../reference/functions/functions/scalar/p-s/scoreFront.md) · function · `<T>(front: readonly FrontCandidate<T>[], options?: { lossScale?: 'log' | 'linear' }): ScoredCandidate<T>[]`
+- [`searchScalars`](../reference/functions/functions/scalar/p-s/searchScalars.md) · function · `(problem: ScalarSearchProblem, options: ScalarSearchOptions): AsyncGenerator<SearchProgress, ScalarSearchResult>`
+- [`searchTypedScalars`](../reference/functions/functions/scalar/p-s/searchTypedScalars.md) · function · `<T>(problem: TypedSearchProblem<T>, options: TypedSearchOptions<T>): Promise<TypedSearchResult<T>>`
+- [`selectFrontModel`](../reference/functions/functions/scalar/p-s/selectFrontModel.md) · function · `<T>(scored: readonly ScoredCandidate<T>[], mode?: 'accuracy' | 'score' | 'best', options?: { bestLossFactor?: number }): ScoredCandidate<T>`
+- [`selectKFeatures`](../reference/functions/functions/scalar/p-s/selectKFeatures.md) · function · `(columns: readonly Float64Array[], observed: Float64Array, k: number, options: FeatureForestOptions = {}): number[]`
+- [`sigmoidLoss`](../reference/functions/functions/scalar/p-s/sigmoidLoss.md) · function · `(): ScalarLossDescriptor`
+- [`simplifyConstants`](../reference/functions/functions/scalar/p-s/simplifyConstants.md) · function · `(node: ScalarNode): ScalarNode`
 - [`SimplifyMutation`](functions.md) · class · `new (options: { readonly weight?: number; readonly mode?: SimplifyMutationMode } = {})`
 - [`SimulatedAnnealingPlugin`](functions.md) · class · `new (options: { readonly alpha?: number } = {})`
-- [`smoothedL1HingeLoss`](functions.md) · function · `(gamma = 1): ScalarLossDescriptor`
-- [`solveParameterDimensions`](functions.md) · function · `(node: ScalarNode, dims: Readonly<Record<string, RationalDimension>>, target: RationalDimension, parameters: readonly string[], options?: { readonly dimensionlessOnly?: boolean }): ParameterDimensionResult`
+- [`smoothedL1HingeLoss`](../reference/functions/functions/scalar/p-s/smoothedL1HingeLoss.md) · function · `(gamma = 1): ScalarLossDescriptor`
+- [`solveParameterDimensions`](../reference/functions/functions/scalar/p-s/solveParameterDimensions.md) · function · `(node: ScalarNode, dims: Readonly<Record<string, RationalDimension>>, target: RationalDimension, parameters: readonly string[], options?: { readonly dimensionlessOnly?: boolean }): ParameterDimensionResult`
 - [`StandardExpressionSpec`](functions.md) · class · `new (): StandardExpressionSpec`
 - [`StructuredLoggerSpec`](functions.md) · class · `new (options?: StructuredLoggerOptions)`
-- [`swapOperands`](functions.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
+- [`swapOperands`](../reference/functions/functions/scalar/p-s/swapOperands.md) · function · `(node: ScalarNode, rng: SeededRng, ctx: ScalarMutationContext): ScalarNode | null`
 - [`SymbolicRegressor`](functions.md) · class · `new (options: SymbolicRegressorOptions = {})`
-- [`sympy2jax`](functions.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): JaxExport`
-- [`sympy2torch`](functions.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): TorchExport`
+- [`sympy2jax`](../reference/functions/functions/scalar/p-s/sympy2jax.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): JaxExport`
+- [`sympy2torch`](../reference/functions/functions/scalar/p-s/sympy2torch.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): TorchExport`
 - [`TemplateExpression`](functions.md) · class · `new (spec: TemplateExpressionSpec, components: Readonly<Record<string, ScalarNode | ComposableExpression>>, parameters: Readonly<Record<string, readonly number[]>> = {})`
 - [`TemplateExpressionSpec`](functions.md) · class · `new (definition: TemplateExpressionDefinition)`
-- [`templateSpec`](functions.md) · function · `(options: Pick<TemplateExpressionDefinition, 'expressions' | 'parameters'> & { readonly variables?: readonly string[]; }, combine: string | TemplateCombiner): TemplateExpressionSpec`
+- [`templateSpec`](../reference/functions/functions/scalar/t-z/templateSpec.md) · function · `(options: Pick<TemplateExpressionDefinition, 'expressions' | 'parameters'> & { readonly variables?: readonly string[]; }, combine: string | TemplateCombiner): TemplateExpressionSpec`
 - [`TensorBoardLoggerSpec`](functions.md) · class · `new (options?: TensorBoardLoggerOptions)`
-- [`toJaxSource`](functions.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): string`
-- [`toJsSource`](functions.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): string`
-- [`toOnnxGraph`](functions.md) · function · `(node: ScalarNode, options?: ScalarGraphExportOptions): OnnxGraphDescriptor`
-- [`toSympySource`](functions.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): string`
-- [`toTensorFlowGraph`](functions.md) · function · `(node: ScalarNode, options?: ScalarGraphExportOptions): TensorFlowGraphDescriptor`
-- [`toTorchSource`](functions.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): string`
-- [`unitToRationalDimension`](functions.md) · function · `(unitName: string, options?: UnitDimensionOptions): RationalDimension`
-- [`valueAndDerivativeAt`](functions.md) · function · `(fn: DualFn, x0: number): { value: number; deriv: number }`
-- [`weightedMutation`](functions.md) · function · `(weights: Readonly<Record<MutationWeightKey, number>> = DEFAULT_MUTATION_WEIGHTS): ScalarMutationOperator`
-- [`zeroOneLoss`](functions.md) · function · `(): ScalarLossDescriptor`
+- [`toJaxSource`](../reference/functions/functions/scalar/t-z/toJaxSource.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): string`
+- [`toJsSource`](../reference/functions/functions/scalar/t-z/toJsSource.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): string`
+- [`toOnnxGraph`](../reference/functions/functions/scalar/t-z/toOnnxGraph.md) · function · `(node: ScalarNode, options?: ScalarGraphExportOptions): OnnxGraphDescriptor`
+- [`toSympySource`](../reference/functions/functions/scalar/t-z/toSympySource.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): string`
+- [`toTensorFlowGraph`](../reference/functions/functions/scalar/t-z/toTensorFlowGraph.md) · function · `(node: ScalarNode, options?: ScalarGraphExportOptions): TensorFlowGraphDescriptor`
+- [`toTorchSource`](../reference/functions/functions/scalar/t-z/toTorchSource.md) · function · `(node: ScalarNode, options?: ScalarCodeExportOptions): string`
+- [`unitToRationalDimension`](../reference/functions/functions/scalar/t-z/unitToRationalDimension.md) · function · `(unitName: string, options?: UnitDimensionOptions): RationalDimension`
+- [`valueAndDerivativeAt`](../reference/functions/functions/scalar/t-z/valueAndDerivativeAt.md) · function · `(fn: DualFn, x0: number): { value: number; deriv: number }`
+- [`weightedMutation`](../reference/functions/functions/scalar/t-z/weightedMutation.md) · function · `(weights: Readonly<Record<MutationWeightKey, number>> = DEFAULT_MUTATION_WEIGHTS): ScalarMutationOperator`
+- [`zeroOneLoss`](../reference/functions/functions/scalar/t-z/zeroOneLoss.md) · function · `(): ScalarLossDescriptor`
 
 ### scalar-tree (11)
 
