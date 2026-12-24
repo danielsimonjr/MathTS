@@ -69,6 +69,7 @@ const EXPECTED_PER_CATEGORY = {
   'core/special-functions': 1,
   'core/decimal': 1,
   'core/collections': 1,
+  'statistics/families': 241,
   'functions/finance': 28,
   'functions/composite': 17,
   'functions/support': 24,
