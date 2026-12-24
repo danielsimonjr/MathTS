@@ -1,0 +1,36 @@
+# variation
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-statistics`](https://www.npmjs.com/package/@danielsimonjr/mathts-statistics)
+
+**Source:** [`statistics/src/descriptive-measures/descriptive-stats.ts`](https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/descriptive-measures/descriptive-stats.ts)
+
+**Surfaces:** functions export
+
+**Usage**
+
+```ts
+variation(x: Vec | VectorMatrix): number
+```
+
+**See Also:** [`describe`](../d-h/describe.md) · [`gmean`](../d-h/gmean.md) · [`histogram`](../d-h/histogram.md) · [`hmean`](../d-h/hmean.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md)
+<!-- END GENERATED -->
+
+Coefficient of variation of a sample: population standard deviation over the mean.
+
+## Details
+
+- It follows SciPy `stats.variation` with `ddof = 0`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+variation([1, 2, 3, 4]); // => 0.447213595499958
+```
+
+## See Also
+
+[`sem`](../s/sem.md) and [`zscore`](../w-z/zscore.md).

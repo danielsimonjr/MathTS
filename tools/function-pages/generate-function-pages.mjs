@@ -79,6 +79,8 @@ export const CATEGORIES = [
   'geometry/transforms',
   'geometry/triangulation',
   'statistics/families',
+  'statistics/descriptive-measures',
+  'statistics/distribution-functions',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */

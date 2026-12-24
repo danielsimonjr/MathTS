@@ -81,6 +81,8 @@ const EXPECTED_PER_CATEGORY = {
   'arithmetic/arith-dispatch': 55,
   'arithmetic/arith-factories': 29,
   'trigonometry/trig-factories': 19,
+  'statistics/descriptive-measures': 148,
+  'statistics/distribution-functions': 120,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {

@@ -482,7 +482,7 @@
       "paths": ["functions/src/matrix-functions/spectral", "functions/src/signal/spectral"]
     },
     "statistics": {
-      "reason": "The statistics package owns the implementations. The functions statistics barrel re-exports the same bindings. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests. docs/reference/functions/statistics holds that package's reference pages (#3020).",
+      "reason": "The statistics package owns the implementations. The functions statistics barrel re-exports the same bindings. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests. docs/reference/functions/statistics holds those packages' reference pages (#3020; wave 3 from origin/main, wave 4 statistics categories from this branch).",
       "paths": [
         "compat/src/statistics",
         "compat/tests/statistics",
@@ -498,26 +498,36 @@
       "paths": ["statistics/src/families", "docs/reference/functions/statistics/families"]
     },
     "a-b": {
-      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/geometry/regions/a-b and docs/reference/functions/statistics/families/a-b each bucket the `a`-`b` function pages of one category (#3020 wave 4).",
+      "reason": "First-letter bucket folders for three reference categories: docs/reference/functions/geometry/regions/a-b, docs/reference/functions/statistics/families/a-b and docs/reference/functions/statistics/distribution-functions/a-b bucket the same letter range of different categories (#3020).",
       "paths": [
         "docs/reference/functions/geometry/regions/a-b",
-        "docs/reference/functions/statistics/families/a-b"
+        "docs/reference/functions/statistics/families/a-b",
+        "docs/reference/functions/statistics/distribution-functions/a-b"
       ]
     },
     "s": {
-      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/geometry/regions/s and docs/reference/functions/statistics/families/s each bucket the `s` function pages of one category (#3020 wave 4).",
+      "reason": "First-letter bucket folders for three reference categories: docs/reference/functions/geometry/regions/s, docs/reference/functions/statistics/families/s and docs/reference/functions/statistics/descriptive-measures/s bucket the same letter of different categories (#3020).",
       "paths": [
         "docs/reference/functions/geometry/regions/s",
-        "docs/reference/functions/statistics/families/s"
+        "docs/reference/functions/statistics/families/s",
+        "docs/reference/functions/statistics/descriptive-measures/s"
       ]
     },
     "t-v": {
-      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs and core types all have a `t-v` bucket (#3020 waves 3 and 4: the last also holds statistics/families/t-v).",
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs, core types and the statistics families and descriptive-measures categories all have a `t-v` bucket (#3020 waves 3 and 4).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/t-v",
         "docs/reference/functions/arithmetic/ufuncs/t-v",
         "docs/reference/functions/core/types/t-v",
-        "docs/reference/functions/statistics/families/t-v"
+        "docs/reference/functions/statistics/families/t-v",
+        "docs/reference/functions/statistics/descriptive-measures/t-v"
+      ]
+    },
+    "w-z": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/statistics/descriptive-measures/w-z and docs/reference/functions/statistics/families/w-z bucket the same letter range of different categories (#3020 wave 4; descriptive-measures from this branch, families from origin/main).",
+      "paths": [
+        "docs/reference/functions/statistics/descriptive-measures/w-z",
+        "docs/reference/functions/statistics/families/w-z"
       ]
     },
     "support": {
@@ -690,6 +700,28 @@
         "parallel/src/workerpool",
         "parallel/tests/workerpool",
         "tools/benchmark/workerpool"
+      ]
+    },
+    "descriptive-measures": {
+      "reason": "statistics/src/descriptive-measures holds the descriptive-measures implementations, statistics/tests/descriptive-measures its tests, and docs/reference/functions/statistics/descriptive-measures their reference pages (#3020 wave 4).",
+      "paths": [
+        "statistics/src/descriptive-measures",
+        "statistics/tests/descriptive-measures",
+        "docs/reference/functions/statistics/descriptive-measures"
+      ]
+    },
+    "distribution-functions": {
+      "reason": "statistics/src/distribution-functions holds the distribution-function implementations, and docs/reference/functions/statistics/distribution-functions their reference pages (#3020 wave 4).",
+      "paths": [
+        "statistics/src/distribution-functions",
+        "docs/reference/functions/statistics/distribution-functions"
+      ]
+    },
+    "i-l": {
+      "reason": "First-letter range bucket folder shared by the function-page categories: docs/reference/functions/geometry/regions/i-l and docs/reference/functions/statistics/descriptive-measures/i-l hold the same letter range of different categories (#3020 wave 4).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/i-l",
+        "docs/reference/functions/statistics/descriptive-measures/i-l"
       ]
     }
   },
