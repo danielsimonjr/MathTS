@@ -39,8 +39,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+/** What a surface name refers to at runtime. */
 export type FunctionKind = 'function' | 'class' | 'constant' | 'type-guard';
+/** How a record is treated in the reference: a full page (function) or a short entry (alias, helper). */
 export type Classification = 'function' | 'alias' | 'helper';
+/** The user-facing surfaces the inventory enumerates. */
 export type SurfaceName = 'functionsExport' | 'expressionScope' | 'compatAll';
 
 /** A record is rendered for every distinct (name, declaration) pair on any surface. */
@@ -64,12 +67,14 @@ export interface FunctionRecord {
   classification: Classification;
 }
 
+/** Number of runtime names on each surface. */
 export interface SurfaceCounts {
   functionsExport: number;
   expressionScope: number;
   compatAll: number;
 }
 
+/** Record counts for one package and source category. */
 export interface CategoryCount {
   package: string;
   category: string;
@@ -77,6 +82,7 @@ export interface CategoryCount {
   byClassification: Record<Classification, number>;
 }
 
+/** Aggregate counts across the whole inventory. */
 export interface InventorySummary {
   records: number;
   surfaces: SurfaceCounts;
@@ -86,6 +92,7 @@ export interface InventorySummary {
   byPackageAndCategory: CategoryCount[];
 }
 
+/** A surface name that re-exports a differently named declaration. */
 export interface AliasRow {
   name: string;
   aliasOf: string;
@@ -94,11 +101,13 @@ export interface AliasRow {
   surfaces: SurfaceName[];
 }
 
+/** A name present on some surfaces but missing from an expected one. */
 export interface GapRow {
   name: string;
   surfaces: SurfaceName[];
 }
 
+/** The complete inventory written to `docs/Architecture/function-inventory.json`. */
 export interface FunctionInventory {
   schemaVersion: 1;
   note: string;
@@ -573,7 +582,8 @@ function exportMap(
   if (!sourceFile) return map;
   const moduleSymbol =
     checker.getSymbolAtLocation(sourceFile) ??
-    (sourceFile as unknown as { symbol?: ts.Symbol }).symbol;
+    // A module's symbol is an internal SourceFile field the public API does not type.
+    (Reflect.get(sourceFile, 'symbol') as ts.Symbol | undefined);
   if (!moduleSymbol) return map;
   for (const symbol of checker.getExportsOfModule(moduleSymbol)) {
     if (symbol.name === 'default') continue;
@@ -793,6 +803,7 @@ function resolveAllSurfaces(
 // Assembly
 // ---------------------------------------------------------------------------
 
+/** The runtime names collected from each surface before records are assembled. */
 export interface SurfaceSets {
   functionsExport: string[];
   expressionScope: string[];
@@ -822,9 +833,9 @@ export async function loadSurfaceNames(rootDir: string): Promise<SurfaceSets> {
       );
     }
   }
-  const runtimeGlobals = globalThis as unknown as { __PKG_VERSION__?: string };
-  if (typeof runtimeGlobals.__PKG_VERSION__ !== 'string') {
-    runtimeGlobals.__PKG_VERSION__ = '0.0.0-source';
+  // The built bundles read a build-time `__PKG_VERSION__` global; supply a placeholder.
+  if (typeof Reflect.get(globalThis, '__PKG_VERSION__') !== 'string') {
+    Reflect.set(globalThis, '__PKG_VERSION__', '0.0.0-source');
   }
   const functionsModule = (await import('@danielsimonjr/mathts-functions')) as Record<
     string,
