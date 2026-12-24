@@ -459,8 +459,21 @@ test('a category page links a function that has a reference page', () => {
       html,
       /href="\.\.\/reference\/functions\/trigonometry\/trig-dispatch\/a\/acos\.html"/
     );
-    // A function without a page stays an unlinked name (cosh has no page; acosh does).
-    assert.match(html, /<div class="func-name">cosh<\/div>/);
+    // A function with a reference page is linked; one without stays an unlinked
+    // `<div class="func-name">NAME</div>`. Take the names from the rendered page and
+    // cross-check them against the page inventory, so a page added by a later wave cannot
+    // break this assertion (cosh used to be the unpaged example, until wave 3 paged it).
+    const { nameToHtml } = renderFunctionPages(out);
+    for (const [, href, name] of html.matchAll(
+      /<div class="func-name"><a href="\.\.\/([^"]+)">([^<]+)<\/a><\/div>/g
+    )) {
+      assert.equal(nameToHtml.get(name), href, `${name} links its reference page`);
+    }
+    const names = [...html.matchAll(/<div class="func-name">([^<]+)<\/div>/g)].map((m) => m[1]);
+    assert.ok(names.length, 'the category page lists function names');
+    const unpaged = names.find((name) => !nameToHtml.has(name));
+    assert.ok(unpaged, 'a function without a reference page stays an unlinked name');
+    assert.match(html, new RegExp(`<div class="func-name">${unpaged}</div>`));
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

@@ -2,7 +2,7 @@
  * Unit tests for the per-function page generator.
  *
  * Covers the pure helpers (`bucketFunctions`, `simplifyType`, `usageLines`,
- * `renderFactsBlock`), the two-category `buildContext`, and the invariant that the
+ * `renderFactsBlock`), the multi-category `buildContext`, and the invariant that the
  * committed pages are in sync with the inventory (`checkPages` returns nothing to fix).
  */
 import { deepEqual, equal, ok } from 'node:assert/strict';
@@ -53,6 +53,15 @@ function twoCategoryInventory() {
 const EXPECTED_PER_CATEGORY = {
   'trigonometry/trig-dispatch': 46,
   'geometry/regions': 225,
+  'geometry/(root)': 25,
+  'geometry/hulls-tessellation': 9,
+  'geometry/intersections': 8,
+  'geometry/polygons-predicates': 19,
+  'geometry/polyshape': 38,
+  'geometry/shapes': 38,
+  'geometry/spatial': 8,
+  'geometry/transforms': 36,
+  'geometry/triangulation': 20,
   'core/types': 57,
   'core/type-guards': 32,
   'core/numeric': 10,
@@ -60,6 +69,18 @@ const EXPECTED_PER_CATEGORY = {
   'core/special-functions': 1,
   'core/decimal': 1,
   'core/collections': 1,
+  'statistics/families': 241,
+  'functions/finance': 28,
+  'functions/composite': 17,
+  'functions/support': 24,
+  'matrix/types': 9,
+  'matrix/bridge': 8,
+  'matrix/(root)': 1,
+  'expression/scalar-tree': 11,
+  'arithmetic/ufuncs': 73,
+  'arithmetic/arith-dispatch': 55,
+  'arithmetic/arith-factories': 29,
+  'trigonometry/trig-factories': 19,
   'statistics/descriptive-measures': 148,
   'statistics/distribution-functions': 120,
 };
@@ -81,18 +102,64 @@ test('selectedFunctions covers every category with the committed inventory count
   ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
 });
 
+test('fileStems gives each case-only spelling its own page', () => {
+  const stems = fileStems(['isInterior', 'isinterior', 'holes']);
+  equal(stems.get('isInterior'), 'isInterior');
+  equal(stems.get('isinterior'), 'isinterior-2');
+  equal(stems.get('holes'), 'holes');
+  // No collision: the stem is the name itself.
+  deepEqual([...fileStems(['a', 'b', 'c']).values()], ['a', 'b', 'c']);
+  const inventory = loadInventory();
+  const selected = selectedFunctions(inventory);
+  ok(selected.some((r) => r.name === 'isInterior'));
+  ok(selected.some((r) => r.name === 'isinterior'));
+  const polyCtx = buildContext(inventory).contexts.get('geometry/polyshape');
+  equal(polyCtx.stemBy.get('isInterior'), 'isInterior');
+  equal(polyCtx.stemBy.get('isinterior'), 'isinterior-2');
+  ok(
+    !renderFactsBlock(polyCtx.byName.get('isInterior'), polyCtx).includes(
+      '**Aliases:** `isinterior`'
+    )
+  );
+});
+
 test('fileStems disambiguates names that differ only by case', () => {
   const stems = fileStems(['HadamardMatrix', 'hadamardMatrix', 'blockDiag']);
   equal(stems.get('HadamardMatrix'), 'HadamardMatrix');
   equal(stems.get('hadamardMatrix'), 'hadamardMatrix-2');
   equal(stems.get('blockDiag'), 'blockDiag');
+  // No collision: the stem is the name itself.
   deepEqual([...fileStems(['a', 'b', 'c']).values()], ['a', 'b', 'c']);
+});
+
+test('every category buckets its functions within the direct-file limit', () => {
+  const inventory = loadInventory();
+  const ctx = buildContext(inventory);
+  const counts = new Map([
+    ['trigonometry/trig-dispatch', 46],
+    ['geometry/regions', 225],
+    ['arithmetic/ufuncs', 73],
+    ['arithmetic/arith-dispatch', 55],
+    ['arithmetic/arith-factories', 29],
+    ['trigonometry/trig-factories', 19],
+  ]);
+  for (const [category, count] of counts) {
+    const categoryCtx = ctx.contexts.get(category);
+    equal(categoryCtx.functions.length, count);
+    ok(categoryCtx.buckets.every((b) => b.names.length <= MAX_DIRECT_FILES));
+    const total = categoryCtx.buckets.reduce((sum, b) => sum + b.names.length, 0);
+    equal(total, count);
+    const flat = categoryCtx.buckets.flatMap((b) => b.names);
+    // Buckets group by lower-cased first letter, so uppercase names sit inside their
+    // lower-case letter bucket rather than in the global code-point order.
+    deepEqual(flat.slice().sort(), categoryCtx.functions.map((r) => r.name).sort());
+  }
 });
 
 test('bucketFunctions keeps every trig bucket within the direct-file limit', () => {
   const inventory = loadInventory();
   const names = selectedFunctions(inventory)
-    .filter((r) => r.package === 'trigonometry')
+    .filter((r) => r.package === 'trigonometry' && r.category === 'trig-dispatch')
     .map((r) => r.name);
   const buckets = bucketFunctions(names, MAX_DIRECT_FILES);
   const total = buckets.reduce((sum, b) => sum + b.names.length, 0);
@@ -107,7 +174,7 @@ test('bucketFunctions chunks a single letter that alone exceeds the limit', () =
   // The 41 `region*` names of geometry/regions exceed 25 with one more r name.
   const inventory = loadInventory();
   const names = selectedFunctions(inventory)
-    .filter((r) => r.package === 'geometry' && /^r/i.test(r.name))
+    .filter((r) => r.package === 'geometry' && r.category === 'regions' && /^r/i.test(r.name))
     .map((r) => r.name);
   equal(names.length, 41);
   const buckets = bucketFunctions(names, MAX_DIRECT_FILES);
@@ -150,6 +217,11 @@ test('simplifyType strips import(...) qualification', () => {
     '(a: Complex): Complex'
   );
   equal(simplifyType('(a: number): number'), '(a: number): number');
+});
+
+test('usageLines writes a Promise-returning signature as a declaration', () => {
+  const record = { name: 'wait', signatures: ['(ms: number): Promise<void>', '(): number'] };
+  deepEqual(usageLines(record), ['function wait(ms: number): Promise<void>;', 'wait(): number']);
 });
 
 test('usageLines prefixes the function name to each signature', () => {

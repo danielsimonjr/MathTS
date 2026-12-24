@@ -19,14 +19,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
+import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
 import * as geo from '@danielsimonjr/mathts-geometry';
+import * as geoInternal from '@danielsimonjr/mathts-geometry/internal';
+import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
+import * as functions from '@danielsimonjr/mathts-functions';
 import * as core from '@danielsimonjr/mathts-core';
 import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
-import * as stats from '@danielsimonjr/mathts-statistics';
-import * as functions from '@danielsimonjr/mathts-functions';
-import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
+import * as statistics from '@danielsimonjr/mathts-statistics';
+import * as mx from '@danielsimonjr/mathts-matrix';
+import * as expr from '@danielsimonjr/mathts-expression';
+import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 
 import { CATEGORIES, loadInventory, selectedFunctions } from './generate-function-pages.mjs';
 
@@ -48,12 +54,21 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: the trigonometry, geometry and core (root,
- * `/internal`, `/factory-substrate` and `/special`) exports plus `Complex` and `BigNumber`.
- * `Math`, `Number`, `NaN` and `Infinity` are already globals of the function body. When the
- * root core surface and a subpath surface export the same name, the root surface wins: every
- * core-category example is written against the root surface.
+ * Names available to every example block: the trigonometry (root and the `create*`
+ * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
+ * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
+ * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
+ * and `typed` (the shared typed-function instance). When the root core surface and a core
+ * subpath export the same name, the root surface wins: every core-category example is
+ * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
+ * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
+ * and `Infinity` remain the function body's globals (the scope holds none of those names).
  */
+/** `laplacianMatrix` is exported from geometry's internal entry only. */
+const trigFactories = Object.fromEntries(
+  Object.entries(trigInternal).filter(([name]) => name.startsWith('create'))
+);
+
 const scope = {
   ...coreInternal,
   ...coreFactorySubstrate,
@@ -61,43 +76,25 @@ const scope = {
   ...core,
   ...trig,
   ...geo,
-  Complex,
+  ...statistics,
+  ...trigFactories,
+  ...arithmetic,
+  ...geoInternal,
+  ...mx,
+  ...expr,
+  ...functions,
+  DenseMatrix,
+  SparseMatrix,
   BigNumber,
+  Complex,
+  Fraction,
+  typed,
 };
 
-/**
- * Every documented function name must resolve in the doc-test scope. The statistics
- * categories export from the statistics package root, except the CDF-lib and scipy-family
- * inverses that only the functions package surfaces; those fall back to it. Names already
- * in the scope above (the trigonometry, geometry and core surfaces) are left alone so the
- * existing pages keep running against the surface they document.
- */
 const wanted = new Set(CATEGORIES);
 const documentedNames = selectedFunctions(loadInventory())
   .filter((r) => wanted.has(`${r.package}/${r.category}`))
   .map((r) => r.name);
-for (const name of documentedNames) {
-  if (!(name in scope)) {
-    scope[name] = stats[name] ?? functions[name];
-  }
-}
-
-// The distribution objects (`normalDist(0, 1)`, `gammaDist(2)`, ...) that the
-// distribution-transform and factory pages demonstrate alongside. No existing
-// scope key ends in `Dist`, so the statistics package's object wins cleanly.
-for (const name of Object.keys(stats)) {
-  if (name.endsWith('Dist') && !(name in scope)) {
-    scope[name] = stats[name];
-  }
-}
-
-/** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
-const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
-
-/** Sorted scope names, injected as function parameters in that order. */
-const NAMES = Object.keys(scope)
-  .filter((n) => IDENTIFIER.test(n))
-  .sort();
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.
@@ -231,24 +228,41 @@ function bracketDepth(text) {
 }
 
 /**
+ * A line that Prettier broke after an operator. The statement continues on the next line,
+ * even though the bracket depth is already zero.
+ */
+const INCOMPLETE_END = /(?:===|!==|==|!=|=>|<=|>=|&&|\|\||\?\?|[-+*/%<>=?:,])$/;
+
+/**
+ * Returns true when a line ends with an operator that continues on the next line.
+ *
+ * @param {string} text - The accumulated statement text.
+ * @returns {boolean} True when the next line belongs to this statement.
+ */
+function endsIncomplete(text) {
+  return INCOMPLETE_END.test(text.trim());
+}
+
+/**
  * Runs one example block, recording every `// =>` mismatch into `failures`.
  *
  * An example line is a single-line statement. A statement that Prettier wrapped across
  * several lines is joined back: lines accumulate while the bracket depth of the pending
- * text is non-zero, and the complete statement is then parsed as before.
+ * text is non-zero or the line ends with a continuing operator, and the complete
+ * statement is then parsed as before.
  *
  * @param {string} block - The example block code.
  * @param {string} label - The page path for error messages.
  * @param {string[]} failures - Accumulated failure strings.
  */
-function runBlock(block, label, failures) {
+export function runBlock(block, label, failures) {
   const lines = block.split('\n');
   const body = [];
   let pending = null;
   let startLine = 0;
   lines.forEach((line, index) => {
     const text = pending === null ? line : `${pending}\n${line}`;
-    if (bracketDepth(text) > 0) {
+    if (bracketDepth(text) > 0 || endsIncomplete(text)) {
       if (pending === null) startLine = index + 1;
       pending = text;
       return;
@@ -271,8 +285,8 @@ function runBlock(block, label, failures) {
     throw new SyntaxError(`${label}: example statement starting at line ${startLine} is left open`);
   }
 
-  const runner = new Function(...NAMES, '__check', body.join('\n'));
-  runner(...NAMES.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
+  const runner = new Function('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
+  runner(scope, (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
@@ -314,4 +328,10 @@ test('every relative Markdown link inside a page resolves to a page file', () =>
     }
   }
   assert.deepEqual(failures, [], `${failures.length} broken page link(s)`);
+});
+
+test('a Prettier-wrapped operator continues on the next line', () => {
+  const failures = [];
+  runBlock('const x = [1, 2];\nx[0] + x[1] ===\n  3; // => true', 'wrap-test', failures);
+  assert.deepEqual(failures, []);
 });
