@@ -293,8 +293,9 @@ amortises the upload more slowly). A shared threshold is convenient and wrong.
   "chore: release packages" PR → merge it. That merge bumps versions. The same workflow then
   tags each bumped package (`name@version`), opens a GitHub Release, and calls the Publish
   workflow in that run. Publish
-  (`.github/workflows/publish.yml`) runs `bun run build` and then `changeset publish`, which
-  skips versions already on npm and passes `--access public`. Auth is
+  (`.github/workflows/publish.yml`) builds and packs with `changeset pack`, then a second
+  job publishes those tarballs with `npm publish`. Versions already on npm are skipped, and
+  each publish uses the access from the plan (`public`). Auth is
   the repository secret `NPM` (`NODE_AUTH_TOKEN`) — no `id-token: write`, and no provenance,
   because provenance needs that OIDC token. The secret is not named `NPM_TOKEN`. Releases
   created with `GITHUB_TOKEN` do not fire `release` for other workflows, which is why Publish

@@ -25,8 +25,8 @@ name: Release
 # 2. changesets/action opens or updates the "chore: release packages" PR when
 #    `.changeset/*.md` files are pending. With none pending, that step is a no-op.
 # 3. If RELEASES_ENABLED is true and this push changed a package.json
-#    "version" field, this run calls Publish. `changeset publish` then ships
-#    every workspace version that is not on npm yet.
+#    "version" field, this run calls Publish. Publish packs the versions that
+#    npm does not have, then publishes those tarballs.
 #
 # GITHUB_TOKEN-created releases do not fire the `release` event, so other
 # workflows never see them. Publish is therefore invoked here with
