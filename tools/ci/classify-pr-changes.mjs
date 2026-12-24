@@ -1,14 +1,31 @@
 #!/usr/bin/env node
 /**
  * Classify documentation, non-code and compatibility-test-only pull requests. Used by .github/workflows/ci.yml.
- * Docs-only means every changed path is an allowlisted documentation path; anything else
- * (src, tests, tools, .github, lockfiles, tsconfig, bundle locks, assembly, etc.) is code.
+ * Docs-only means every changed path is an allowlisted documentation path, or tooling under
+ * `tools/` except `tools/ci/` (which the docs-only CI gates cover, see `isToolsTrackPath`);
+ * anything else (src, tests, tools/ci, .github, lockfiles, tsconfig, bundle locks, assembly,
+ * etc.) is code.
  */
 import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
 
 /** Non-Markdown documentation file types under docs/ that no build, test or gate reads. */
 const DOCS_ASSET_EXTENSIONS = ['.html', '.mermaid', '.mtsw', '.csv', '.tsv', '.txt'];
+
+/**
+ * Tooling under `tools/` counts as documentation for `pull_request` events when the whole
+ * pull request is non-code: the docs-only track gates changed tool files itself. For every
+ * changed tool file, `tools/ci/run-docs-only-tests.mjs` runs its own node test and a scoped
+ * prettier + oxlint pass beside the manifest gates of `tools/ci/docs-only-manifest.json`,
+ * and `tools/test/bundle-budget.json` keeps its compat-bundle-budget tier in the Detect
+ * changes action. `tools/ci/**` itself stays code: the full suite remains its gate.
+ */
+
+/** Return whether a path is tooling the docs-only track gates (under tools/, not tools/ci/). */
+export function isToolsTrackPath(filePath) {
+  const path = filePath.replace(/\\/g, '/').trim();
+  return path.startsWith('tools/') && !path.startsWith('tools/ci/');
+}
 
 /** Return whether a changed path counts as documentation-only for CI skipping. */
 export function isDocsOnlyPath(filePath) {
@@ -24,6 +41,11 @@ export function isDocsOnlyPath(filePath) {
   }
 
   if (path.endsWith('.md')) return true;
+
+  // Tooling under tools/ except tools/ci/ is gated on the docs-only track (see
+  // isToolsTrackPath), so a pull request whose only non-documentation changes are these
+  // paths is non-code.
+  if (isToolsTrackPath(path)) return true;
 
   // Documentation assets under docs/: rendered pages, diagrams, workbook examples and
   // report data tables. Code (.mjs, .ts), configuration and data that a gate or test
@@ -147,7 +169,12 @@ export function isCompatBundleBudgetFollowup(paths, before, after) {
     paths.includes(bundleBudgetPath) &&
     paths.some((path) => compatCode.test(path)) &&
     paths.every(
-      (path) => path === bundleBudgetPath || compatCode.test(path) || isDocsOnlyPath(path)
+      (path) =>
+        path === bundleBudgetPath ||
+        compatCode.test(path) ||
+        //Documentation qualifies; tooling under tools/ does not (isToolsTrackPath, which
+        //isDocsOnlyPath now accepts). A tool change riding a budget change keeps the full suite.
+        (isDocsOnlyPath(path) && !isToolsTrackPath(path))
     ) &&
     changesOnlyCompatBundleBudget(before, after)
   );

@@ -14,6 +14,8 @@ inputs:
     description: >-
       Extended regular expression. A pull request that changes a matching path runs the full
       suite, because the changed-files selection of vitest cannot see what such a path affects.
+      Tooling under `tools/` (except `tools/ci/`) is dropped from this test when the classifier
+      calls the whole pull request non-code; the docs-only track then gates those files.
     default: '^(bun[.]lock|turbo[.]json|[.]github/|tools/|assembly/|(.*/)?(package[.]json|bunfig[.]toml|tsconfig[^/]*[.]json|vitest[.]config[^/]*[.]ts|tsdown[^/]*[.]config[.]ts)$)'
 
 outputs:
@@ -101,10 +103,35 @@ runs:
         compat_bundle_budget_only=false
         if [ "$EVENT_NAME" = "pull_request" ] && [ "$HEAD_REF" != "$RELEASE_BRANCH" ]; then
           if changed_output=$(git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA") && [ -n "$changed_output" ]; then
+            # A compat change that only moves the published compat bundle's byte ceiling keeps
+            # its focused CI lane (tools/test/bundle-budget.json): the classifier verifies that
+            # this is the only budget change, the line is dropped from the full-suite-path test
+            # below, and compat_bundle_budget_only selects the compat bundle lane in the test
+            # plan. Anything but a true verdict there leaves the line in place (fail-closed).
             if printf '%s\n' "$changed_output" | grep -Fxq 'tools/test/bundle-budget.json'; then
               if [ "$(printf '%s\n' "$changed_output" | node tools/ci/classify-pr-changes.mjs --compat-bundle-budget "$BASE_SHA" "$HEAD_SHA")" = "true" ]; then
                 compat_bundle_budget_only=true
                 changed_output=$(printf '%s\n' "$changed_output" | grep -Fxv 'tools/test/bundle-budget.json')
+              fi
+            fi
+            # Tooling under tools/ except tools/ci/ counts as documentation for the classifier
+            # (isDocsOnlyPath / isToolsTrackPath in tools/ci/classify-pr-changes.mjs), and the
+            # docs-only track gates it: run-docs-only-tests.mjs runs the node test of every
+            # changed tool file plus scoped prettier and oxlint passes beside the manifest
+            # gates. When the classifier calls the whole pull request non_code, drop the
+            # tools/ lines except tools/ci/ from the full-suite-path test (tools/ci/ stays
+            # code, and every code path it carries still matches the regex). Fail-closed: a
+            # non_code=false verdict or an unreachable classifier keeps the lines in place and
+            # the full suite runs.
+            tool_lines=$(printf '%s\n' "$changed_output" | grep -E '^tools/' | grep -E -v '^tools/ci/' || true)
+            if [ -n "$tool_lines" ]; then
+              if [ "$(printf '%s\n' "$changed_output" | GITHUB_EVENT_NAME=pull_request node tools/ci/classify-pr-changes.mjs | sed -n 's/^non_code=//p')" = "true" ]; then
+                changed_output=$(
+                  {
+                    printf '%s\n' "$changed_output" | grep -E -v '^tools/'
+                    printf '%s\n' "$changed_output" | grep -E '^tools/ci/'
+                  } || true
+                )
               fi
             fi
             if ! printf '%s\n' "$changed_output" | grep -E -q -- "$FULL_SUITE_PATHS"; then

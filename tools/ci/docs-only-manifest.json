@@ -26,13 +26,19 @@
     }
   ],
   "nodeTest": [
+    "tools/function-pages/doctest-function-pages.test.mjs",
+    "tools/function-pages/generate-function-pages.test.mjs",
+    "tools/test/detect-changes-full-suite.test.mjs",
     "tools/test/generate-functions-reference.test.mjs",
+    "tools/test/site-generators.test.mjs",
     "tools/test/sync-readme-functions-stats.test.mjs"
   ],
   "commands": [
     "node tools/sync-readme-functions-stats.mjs --check",
     "bun run docs:deps",
-    "bun run docs:functions:check"
+    "bun run docs:functions:check",
+    "node tools/function-pages/generate-function-pages.mjs --check",
+    "bunx oxlint --deny-warnings tools/function-pages"
   ],
   "excludedConsumers": [
     {
