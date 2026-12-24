@@ -44,7 +44,8 @@ const END = '<!-- END GENERATED -->';
  * The `package/category` pairs the generator covers. Wave 1 covers the trigonometry
  * dispatch family; wave 2 the geometry `regions` category; wave 3 the core, functions,
  * matrix, expression and remaining geometry categories (including the `(root)`
- * pseudo-category of a package's top-level exports). Add a new pair to extend the pages
+ * pseudo-category of a package's top-level exports); waves 3 and later also add the
+ * arithmetic families and the trigonometry factories. Add a new pair to extend the pages
  * to another category.
  */
 export const CATEGORIES = [
@@ -64,6 +65,10 @@ export const CATEGORIES = [
   'matrix/bridge',
   'matrix/(root)',
   'expression/scalar-tree',
+  'arithmetic/ufuncs',
+  'arithmetic/arith-dispatch',
+  'arithmetic/arith-factories',
+  'trigonometry/trig-factories',
   'geometry/(root)',
   'geometry/hulls-tessellation',
   'geometry/intersections',

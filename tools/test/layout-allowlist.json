@@ -27,11 +27,26 @@
       ]
     },
     "arithmetic": {
-      "reason": "The embedded help and functions tests follow the arithmetic package categories.",
+      "reason": "The embedded help, functions tests, and reference pages follow the arithmetic package categories.",
       "paths": [
         "arithmetic",
         "expression/src/embeddedDocs/function/arithmetic",
-        "functions/tests/arithmetic"
+        "functions/tests/arithmetic",
+        "docs/reference/functions/arithmetic"
+      ]
+    },
+    "arith-dispatch": {
+      "reason": "arithmetic/src/arith-dispatch holds the typed arithmetic dispatch, and docs/reference/functions/arithmetic/arith-dispatch holds its reference pages (#3020 wave 3).",
+      "paths": [
+        "arithmetic/src/arith-dispatch",
+        "docs/reference/functions/arithmetic/arith-dispatch"
+      ]
+    },
+    "arith-factories": {
+      "reason": "arithmetic/src/arith-factories holds the arithmetic factory creators, and docs/reference/functions/arithmetic/arith-factories holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "arithmetic/src/arith-factories",
+        "docs/reference/functions/arithmetic/arith-factories"
       ]
     },
     "arithmetic-and-rounding": {
@@ -70,9 +85,10 @@
       "paths": ["docs/reference/functions/matrix/bridge", "matrix/src/bridge"]
     },
     "c": {
-      "reason": "The generated reference pages bucket a category's functions by first letter, so the single-letter bucket \"c\" recurs under two categories: geometry/regions/c and matrix/bridge/c (#3020).",
+      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under several categories: geometry/regions/c, trigonometry/trig-factories/c and matrix/bridge/c (#3020 waves 2 and 3).",
       "paths": [
         "docs/reference/functions/geometry/regions/c",
+        "docs/reference/functions/trigonometry/trig-factories/c",
         "docs/reference/functions/matrix/bridge/c"
       ]
     },
@@ -492,6 +508,28 @@
         "functions/src/algebra/symbolic"
       ]
     },
+    "t-v": {
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs and core types all have a `t-v` bucket (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-dispatch/t-v",
+        "docs/reference/functions/arithmetic/ufuncs/t-v",
+        "docs/reference/functions/core/types/t-v"
+      ]
+    },
+    "a-l": {
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `a-l` bucket (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-dispatch/a-l",
+        "docs/reference/functions/core/types/a-l"
+      ]
+    },
+    "m-s": {
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `m-s` bucket (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-dispatch/m-s",
+        "docs/reference/functions/core/types/m-s"
+      ]
+    },
     "tensor": {
       "reason": "Benchmarks are grouped by the tensor package they measure.",
       "paths": ["tensor", "tools/benchmark/tensor"]
@@ -570,6 +608,13 @@
         "trigonometry/tests/trig-dispatch"
       ]
     },
+    "trig-factories": {
+      "reason": "trigonometry/src/trig-factories holds the trigonometry factory creators, and docs/reference/functions/trigonometry/trig-factories holds their reference pages (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/trigonometry/trig-factories",
+        "trigonometry/src/trig-factories"
+      ]
+    },
     "typed-function": {
       "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests.",
       "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
@@ -595,6 +640,10 @@
         "docs/reference/functions/core/collections/i",
         "docs/reference/functions/core/decimal/i"
       ]
+    },
+    "ufuncs": {
+      "reason": "arithmetic/src/ufuncs holds the elementwise ufuncs, and docs/reference/functions/arithmetic/ufuncs holds their reference pages (#3020 wave 3).",
+      "paths": ["arithmetic/src/ufuncs", "docs/reference/functions/arithmetic/ufuncs"]
     },
     "units": {
       "reason": "The public units facade exports core Unit and embedded help mirrors its domain, and compat's mathjs Unit adapters (parse, conversion, generated unit names and physical constants) group under the same domain name; compat/tests/units mirrors compat/src/units and holds its tests.",
