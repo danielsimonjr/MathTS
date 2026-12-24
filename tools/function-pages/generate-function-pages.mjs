@@ -41,10 +41,21 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * The `package/category` pairs the generator covers. Wave 1 covers only the trigonometry
- * dispatch family. Add a new pair to extend the pages to another category.
+ * The `package/category` pairs the generator covers. Wave 1 covers the trigonometry
+ * dispatch family, wave 2 the geometry regions, wave 3 the core categories. Add a new
+ * pair to extend the pages to another category.
  */
-export const CATEGORIES = ['trigonometry/trig-dispatch', 'geometry/regions'];
+export const CATEGORIES = [
+  'trigonometry/trig-dispatch',
+  'geometry/regions',
+  'core/types',
+  'core/type-guards',
+  'core/numeric',
+  'core/factory-substrate',
+  'core/special-functions',
+  'core/decimal',
+  'core/collections',
+];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
 export const MAX_DIRECT_FILES = 25;

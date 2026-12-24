@@ -20,6 +20,10 @@ import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as geo from '@danielsimonjr/mathts-geometry';
+import * as core from '@danielsimonjr/mathts-core';
+import * as coreInternal from '@danielsimonjr/mathts-core/internal';
+import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
+import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 
 /** The directory that holds this test file. */
@@ -40,11 +44,22 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: every trigonometry and geometry export plus
- * `Complex` and `BigNumber`. `Math`, `Number`, `NaN` and `Infinity` are already globals of
- * the function body.
+ * Names available to every example block: the trigonometry, geometry and core (root,
+ * `/internal`, `/factory-substrate` and `/special`) exports plus `Complex` and `BigNumber`.
+ * `Math`, `Number`, `NaN` and `Infinity` are already globals of the function body. When the
+ * root core surface and a subpath surface export the same name, the root surface wins: every
+ * core-category example is written against the root surface.
  */
-const scope = { ...trig, ...geo, Complex, BigNumber };
+const scope = {
+  ...coreInternal,
+  ...coreFactorySubstrate,
+  ...coreSpecial,
+  ...core,
+  ...trig,
+  ...geo,
+  Complex,
+  BigNumber,
+};
 
 /** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
 const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;

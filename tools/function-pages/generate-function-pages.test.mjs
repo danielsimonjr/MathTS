@@ -49,16 +49,33 @@ function twoCategoryInventory() {
   };
 }
 
-test('selectedFunctions covers both categories, 46 trig + 225 regions', () => {
+const EXPECTED_PER_CATEGORY = {
+  'trigonometry/trig-dispatch': 46,
+  'geometry/regions': 225,
+  'core/types': 57,
+  'core/type-guards': 32,
+  'core/numeric': 10,
+  'core/factory-substrate': 7,
+  'core/special-functions': 1,
+  'core/decimal': 1,
+  'core/collections': 1,
+};
+
+test('selectedFunctions covers every category with the committed inventory counts', () => {
   const inventory = loadInventory();
   const functions = selectedFunctions(inventory);
-  equal(functions.length, 271);
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
-  ok(
-    functions.every((r) =>
-      ['trigonometry/trig-dispatch', 'geometry/regions'].includes(`${r.package}/${r.category}`)
-    )
+  const counts = {};
+  for (const r of functions) {
+    const key = `${r.package}/${r.category}`;
+    ok(key in EXPECTED_PER_CATEGORY, `unexpected category ${key}`);
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  deepEqual(counts, EXPECTED_PER_CATEGORY);
+  equal(
+    functions.length,
+    Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
+  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
 });
 
 test('bucketFunctions keeps every trig bucket within the direct-file limit', () => {
