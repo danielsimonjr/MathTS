@@ -162,10 +162,34 @@ describe('Fraction (coverage supplement)', () => {
       const cf = f.toContinuedFraction();
       expect(Fraction.fromContinuedFraction(cf).equals(f)).toBe(true);
     });
-    it('handles negative fractions (negates the first term)', () => {
-      const f = new Fraction(-7n, 3n);
-      const cf = f.toContinuedFraction();
-      expect(cf[0]).toBeLessThan(0n);
+    it.each<[bigint, bigint, bigint[]]>([
+      [-3n, 2n, [-2n, 2n]],
+      [-7n, 3n, [-3n, 1n, 2n]],
+      [-1n, 2n, [-1n, 2n]],
+      [-5n, 1n, [-5n]],
+      [0n, 1n, [0n]],
+      [415n, 93n, [4n, 2n, 6n, 7n]],
+    ])('expands %s/%s with the floor first (#3062)', (n, d, terms) => {
+      const f = new Fraction(n, d);
+      expect(f.toContinuedFraction()).toEqual(terms);
+      expect(Fraction.fromContinuedFraction(terms).equals(f)).toBe(true);
+    });
+    it('round-trips seeded fractions of both signs and any size (#3062)', () => {
+      let state = 3062n;
+      const next = (limit: bigint): bigint => {
+        state = (state * 6364136223846793005n + 1442695040888963407n) % (1n << 64n);
+        return (state * state) % limit;
+      };
+      for (let i = 0; i < 500; i++) {
+        const limit = 10n ** BigInt(1 + (i % 30));
+        const f = new Fraction(next(2n * limit) - limit, 1n + next(limit));
+        const terms = f.toContinuedFraction();
+        expect(terms.slice(1).every((t) => t > 0n)).toBe(true);
+        expect(Fraction.fromContinuedFraction(terms).equals(f)).toBe(true);
+      }
+    });
+    it('toContinued keeps the expansion of the absolute value', () => {
+      expect(new Fraction(-7n, 3n).toContinued()).toEqual([2n, 3n]);
     });
     it('fromContinuedFraction of an empty list is zero', () => {
       expect(Fraction.fromContinuedFraction([]).equals(new Fraction(0n, 1n))).toBe(true);

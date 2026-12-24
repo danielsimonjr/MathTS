@@ -5,8 +5,10 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  chunkFloat64Array,
+  calculateOptimalChunks,
   chunkArray,
+  chunkFloat64Array,
+  partitionRange,
   type ChunkInfo,
   type ChunkOptions,
 } from '../../src/strategies/chunk.js';
@@ -21,10 +23,10 @@ function refCalculateOptimalChunks(totalElements: number, options: ChunkOptions 
 
   if (totalElements === 0) return 0;
   if (targetChunkSize > 0) {
-    return Math.min(maxChunks, Math.ceil(totalElements / targetChunkSize));
+    return Math.min(maxChunks, totalElements, Math.ceil(totalElements / targetChunkSize));
   }
   const maxPossibleChunks = Math.floor(totalElements / minChunkSize);
-  return Math.max(1, Math.min(maxChunks, maxPossibleChunks));
+  return Math.max(1, Math.min(maxChunks, totalElements, maxPossibleChunks));
 }
 
 /** Reference chunk-info planner for Float64Array (unbalanced uses minChunkSize floor). */
@@ -228,9 +230,9 @@ describe('chunk planning oracle (pre-merge pin)', () => {
     expect(Array.from(result.chunks[0])).toEqual(Array.from(data));
   });
 
-  it('collapsed unbalanced array range uses slice copy, not identity', () => {
+  it('one element gives one planned chunk, which is the input itself (#3063)', () => {
     const data = [7];
-    // planned count is 2, then the unbalanced walk emits a single slice of the one element.
+    // The target asks for 2 chunks, and there is only one element.
     const result = chunkArray(data, {
       minChunkSize: 1,
       maxChunks: 4,
@@ -239,8 +241,7 @@ describe('chunk planning oracle (pre-merge pin)', () => {
     });
     expect(result.numChunks).toBe(1);
     expect(result.chunkInfo).toEqual([{ startIndex: 0, endIndex: 1, length: 1, chunkIndex: 0 }]);
-    expect(result.chunks[0]).not.toBe(data);
-    expect(result.chunks[0]).toEqual([7]);
+    expect(result.chunks[0]).toBe(data);
   });
 
   it('rejects a zero minChunkSize and non-integer maxChunks', () => {
@@ -288,5 +289,71 @@ describe('chunk planning oracle (pre-merge pin)', () => {
       { startIndex: 6, endIndex: 9, length: 3, chunkIndex: 2 },
       { startIndex: 9, endIndex: 10, length: 1, chunkIndex: 3 },
     ]);
+  });
+});
+
+describe('chunks cover the input with whole, non-empty ranges (#3063)', () => {
+  it('a target size below 1 gives one chunk for each element', () => {
+    const result = chunkArray([0, 1, 2], { targetChunkSize: 0.5, maxChunks: 8 });
+    expect(result.chunks).toEqual([[0], [1], [2]]);
+    expect(calculateOptimalChunks(3, { minChunkSize: 0.5, maxChunks: 8 })).toBe(3);
+    expect(partitionRange(5, 7, { targetChunkSize: 0.5, maxChunks: 8 })).toEqual([
+      [5, 6],
+      [6, 7],
+    ]);
+  });
+
+  it('a fractional minimum size is rounded up to whole elements', () => {
+    const result = chunkFloat64Array(new Float64Array(10), {
+      minChunkSize: 2.5,
+      targetChunkSize: 1,
+      maxChunks: 10,
+      balanced: false,
+    });
+    expect(result.chunkInfo.map((c) => [c.startIndex, c.endIndex])).toEqual([
+      [0, 3],
+      [3, 6],
+      [6, 9],
+      [9, 10],
+    ]);
+  });
+
+  it('holds for a grid of lengths and options', () => {
+    const sizes = [0.3, 0.5, 1, 1.5, 2.5, 7, 1000];
+    const bad: string[] = [];
+    for (const n of [1, 2, 3, 7, 8, 9, 10, 64, 100, 257]) {
+      const values = Array.from({ length: n }, (_, i) => i);
+      for (const minChunkSize of sizes) {
+        for (const targetChunkSize of [0, ...sizes]) {
+          for (const maxChunks of [1, 2, 3, 8, 300]) {
+            for (const balanced of [true, false]) {
+              const options = { minChunkSize, targetChunkSize, maxChunks, balanced };
+              for (const result of [
+                chunkArray(values, options),
+                chunkFloat64Array(Float64Array.from(values), options),
+              ]) {
+                let next = 0;
+                const ranges = result.chunkInfo.every((c, i) => {
+                  const ok =
+                    c.startIndex === next &&
+                    Number.isInteger(c.endIndex) &&
+                    c.length === c.endIndex - c.startIndex &&
+                    c.length > 0 &&
+                    result.chunks[i].length === c.length;
+                  next = c.endIndex;
+                  return ok;
+                });
+                const joined = result.chunks.flatMap((c) => Array.from(c));
+                const same = joined.length === n && joined.every((v, i) => v === i);
+                if (!ranges || next !== n || !same || result.numChunks > maxChunks) {
+                  bad.push(JSON.stringify({ n, ...options }));
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
   });
 });

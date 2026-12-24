@@ -583,7 +583,10 @@ export class Fraction implements IFraction {
     return `${this.numerator}/${this.denominator}`;
   }
 
-  /** Continued-fraction coefficients of the absolute value. */
+  /**
+   * Continued-fraction coefficients of the absolute value, as in fraction.js. The sign is lost:
+   * use {@link toContinuedFraction} for an expansion that gives the fraction back.
+   */
   toContinued(): bigint[] {
     let numerator = this.numerator < 0n ? -this.numerator : this.numerator;
     let denominator = this.denominator;
@@ -1056,15 +1059,20 @@ export class Fraction implements IFraction {
   }
 
   /**
-   * Get continued fraction representation
+   * The continued fraction `[a0; a1, a2, ...]` with `a0` the floor and every later term positive.
+   * {@link fromContinuedFraction} gives the same fraction back, also for a negative one:
+   * `-7/3` is `[-3; 1, 2]`.
    */
   toContinuedFraction(): bigint[] {
-    const result = this.toContinued();
-    if (this.numerator < 0n && result.length > 0) {
-      result[0] = -result[0];
+    let numerator = this.numerator;
+    let denominator = this.denominator;
+    const terms: bigint[] = [];
+    while (denominator !== 0n) {
+      const remainder = ((numerator % denominator) + denominator) % denominator;
+      terms.push((numerator - remainder) / denominator);
+      [numerator, denominator] = [denominator, remainder];
     }
-
-    return result;
+    return terms;
   }
 
   /**

@@ -39,7 +39,7 @@ export interface ChunkInfo {
  * Options for chunking operations
  */
 export interface ChunkOptions {
-  /** Minimum elements per chunk (default: 1000) */
+  /** Minimum elements per chunk (default: 1000). A fraction is rounded up to whole elements. */
   minChunkSize?: number;
   /** Maximum number of chunks (default: number of CPUs) */
   maxChunks?: number;
@@ -65,7 +65,7 @@ const DEFAULT_CHUNK_OPTIONS: Required<ChunkOptions> = {
  * @param totalElements - Length of the source collection
  * @param options - Chunking options (balanced, min/max chunk counts, etc.)
  * @param unbalancedChunkMin - Minimum fixed chunk size in the unbalanced path
- *   (`Math.max(unbalancedChunkMin, ceil(n / numChunks))`). Pass `minChunkSize`
+ *   (`Math.max(ceil(unbalancedChunkMin), ceil(n / numChunks))`). Pass `minChunkSize`
  *   for {@link chunkFloat64Array} and `0` for {@link chunkArray}.
  * @returns Metadata for each chunk; empty when `totalElements === 0`
  */
@@ -114,7 +114,7 @@ function planChunks(
       currentIndex = endIndex;
     }
   } else {
-    const chunkSize = Math.max(unbalancedChunkMin, Math.ceil(totalElements / numChunks));
+    const chunkSize = Math.max(Math.ceil(unbalancedChunkMin), Math.ceil(totalElements / numChunks));
 
     let currentIndex = 0;
     let chunkIndex = 0;
@@ -162,21 +162,20 @@ function normalizeChunkOptions(options: ChunkOptions): Required<ChunkOptions> {
  *
  * @param totalElements - Total number of elements
  * @param options - Chunking options
- * @returns Optimal number of chunks
+ * @returns Optimal number of chunks, at most one for each element
  */
 export function calculateOptimalChunks(totalElements: number, options: ChunkOptions = {}): number {
   const { minChunkSize, maxChunks, targetChunkSize } = normalizeChunkOptions(options);
 
   if (totalElements === 0) return 0;
 
-  // If target chunk size is specified, use it
-  if (targetChunkSize > 0) {
-    return Math.min(maxChunks, Math.ceil(totalElements / targetChunkSize));
-  }
-
-  // Calculate based on min chunk size
-  const maxPossibleChunks = Math.floor(totalElements / minChunkSize);
-  return Math.max(1, Math.min(maxChunks, maxPossibleChunks));
+  // Use the target chunk size if there is one, otherwise the minimum chunk size
+  const wanted =
+    targetChunkSize > 0
+      ? Math.ceil(totalElements / targetChunkSize)
+      : Math.floor(totalElements / minChunkSize);
+  // A size below 1 asks for more chunks than elements; the rest would be empty.
+  return Math.max(1, Math.min(maxChunks, wanted, totalElements));
 }
 
 /**
