@@ -20,6 +20,7 @@ import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as geo from '@danielsimonjr/mathts-geometry';
+import * as geoInternal from '@danielsimonjr/mathts-geometry/internal';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 
 /** The directory that holds this test file. */
@@ -44,7 +45,8 @@ const END = '<!-- END GENERATED -->';
  * `Complex` and `BigNumber`. `Math`, `Number`, `NaN` and `Infinity` are already globals of
  * the function body.
  */
-const scope = { ...trig, ...geo, Complex, BigNumber };
+// `laplacianMatrix` is exported from geometry's internal entry only.
+const scope = { ...trig, ...geoInternal, ...geo, Complex, BigNumber };
 
 /** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
 const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;

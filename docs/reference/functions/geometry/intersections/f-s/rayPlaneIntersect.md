@@ -1,0 +1,47 @@
+# rayPlaneIntersect
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-geometry`](https://www.npmjs.com/package/@danielsimonjr/mathts-geometry)
+
+**Source:** [`geometry/src/intersections/intersect3d.ts`](https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/intersections/intersect3d.ts)
+
+**Surfaces:** functions export · expression scope
+
+**Usage**
+
+```ts
+rayPlaneIntersect(originInput: PointInput, dirInput: PointInput, planePointInput: PointInput, planeNormalInput: PointInput): RayHit | null
+```
+
+**See Also:** [`rayTriangleIntersect`](rayTriangleIntersect.md) · [`segmentSegmentClosest`](segmentSegmentClosest.md)
+<!-- END GENERATED -->
+
+Ray↔plane intersection: hit point and ray parameter, or `null`.
+
+## Details
+
+- `rayPlaneIntersect(origin, dir, planePoint, planeNormal)` solves `t = (planePoint − origin)·n / (dir·n)`; the result is `{ point, t }` with `point = origin + t·dir`.
+- A ray parallel to the plane (`|dir·n| < 1e-12`) returns `null`.
+- No near/far clipping: a hit behind the origin (negative `t`) is still reported.
+- Points and vectors are length-3 number arrays; a matrix-shaped input gets a matrix-shaped result back.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rayPlaneIntersect([0, 0, -1], [0, 0, 1], [0, 0, 0], [0, 0, 1]); // => { point: [0, 0, 0], t: 1 }
+```
+
+### Possible Issues
+
+- A parallel ray returns `null` rather than a point at infinity:
+
+```ts
+rayPlaneIntersect([0, 0, -1], [1, 0, 0], [0, 0, 0], [0, 0, 1]); // => null
+```
+
+## See Also
+
+`rayTriangleIntersect` adds the triangle bounds; `frustumFromMatrix` extracts the six planes at once.

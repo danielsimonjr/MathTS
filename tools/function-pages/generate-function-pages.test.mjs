@@ -12,6 +12,7 @@ import {
   MAX_DIRECT_FILES,
   buildContext,
   bucketFunctions,
+  fileStems,
   checkPages,
   loadInventory,
   renderFactsBlock,
@@ -49,14 +50,46 @@ function twoCategoryInventory() {
   };
 }
 
-test('selectedFunctions covers both categories, 46 trig + 225 regions', () => {
+test('selectedFunctions covers every category of wave 1-3', () => {
   const inventory = loadInventory();
   const functions = selectedFunctions(inventory);
-  equal(functions.length, 271);
+  // 46 trig + 225 regions + 201 wave-3 pages: the polyshape pair `isInterior` and
+  // `isinterior` differ only by case and each keeps its own page.
+  equal(functions.length, 472);
   ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  const categories = [
+    'trigonometry/trig-dispatch',
+    'geometry/regions',
+    'geometry/(root)',
+    'geometry/hulls-tessellation',
+    'geometry/intersections',
+    'geometry/polygons-predicates',
+    'geometry/polyshape',
+    'geometry/shapes',
+    'geometry/spatial',
+    'geometry/transforms',
+    'geometry/triangulation',
+  ];
+  ok(functions.every((r) => categories.includes(`${r.package}/${r.category}`)));
+});
+
+test('fileStems gives each case-only spelling its own page', () => {
+  const stems = fileStems(['isInterior', 'isinterior', 'holes']);
+  equal(stems.get('isInterior'), 'isInterior');
+  equal(stems.get('isinterior'), 'isinterior-2');
+  equal(stems.get('holes'), 'holes');
+  // No collision: the stem is the name itself.
+  deepEqual([...fileStems(['a', 'b', 'c']).values()], ['a', 'b', 'c']);
+  const inventory = loadInventory();
+  const selected = selectedFunctions(inventory);
+  ok(selected.some((r) => r.name === 'isInterior'));
+  ok(selected.some((r) => r.name === 'isinterior'));
+  const polyCtx = buildContext(inventory).contexts.get('geometry/polyshape');
+  equal(polyCtx.stemBy.get('isInterior'), 'isInterior');
+  equal(polyCtx.stemBy.get('isinterior'), 'isinterior-2');
   ok(
-    functions.every((r) =>
-      ['trigonometry/trig-dispatch', 'geometry/regions'].includes(`${r.package}/${r.category}`)
+    !renderFactsBlock(polyCtx.byName.get('isInterior'), polyCtx).includes(
+      '**Aliases:** `isinterior`'
     )
   );
 });
@@ -79,7 +112,7 @@ test('bucketFunctions chunks a single letter that alone exceeds the limit', () =
   // The 41 `region*` names of geometry/regions exceed 25 with one more r name.
   const inventory = loadInventory();
   const names = selectedFunctions(inventory)
-    .filter((r) => r.package === 'geometry' && /^r/i.test(r.name))
+    .filter((r) => r.package === 'geometry' && r.category === 'regions' && /^r/i.test(r.name))
     .map((r) => r.name);
   equal(names.length, 41);
   const buckets = bucketFunctions(names, MAX_DIRECT_FILES);

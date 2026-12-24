@@ -1,0 +1,14 @@
+### Added
+
+- **Mathematica-style per-function reference pages (#3020, wave 3):** extended the generator's
+  `CATEGORIES` from 2 to 11 `package/category` pairs, adding the nine remaining geometry
+  categories — `(root)` (25), `hulls-tessellation` (9), `intersections` (8),
+  `polygons-predicates` (19), `polyshape` (38), `shapes` (38), `spatial` (8), `transforms` (36)
+  and `triangulation` (20 — 201 pages total). The case-only pair (`geometry`'s `isInterior` and `isinterior`) keeps both
+  pages: `fileStems` stores the second spelling as `isinterior-2.md`, so both pages exist on
+  Windows and macOS file systems; `fileStems` is pinned by unit tests. The layout allowlist gains the nine reference-page
+  directory names (and the `transforms` entry grows the docs path). `laplacianMatrix` is exported from
+  `geometry/internal` only, so the doc-test loads geometry's internal entry instead of
+  widening the public `geometry` export. Each page carries the generated facts block with
+  hand-written Details, Options and Examples outside it, every example verified by the doc-test
+  at 1e-12 tolerance.
