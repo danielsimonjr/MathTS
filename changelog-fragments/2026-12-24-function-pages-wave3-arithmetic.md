@@ -6,6 +6,4 @@
 
 - **Merged origin/main** into the wave-3 arithmetic branch: the generator now covers the seven core categories, the finance/composite/support functions, the matrix categories and the expression scalar tree beside the arithmetic and trig-factory categories; the doc-test runs every example in one shared `with` scope; and the layout allowlist documents the now-shared letter buckets (`a-l`, `c`, `m-s`, `t-v`) across the merged reference tree.
 
-- **Merged origin/main again** into the wave-3 arithmetic branch to bring in #3060 (the arithmetic/ufuncs, arithmetic/arith-dispatch, arithmetic/arith-factories and trigonometry/trig-factories pages): the generator's `CATEGORIES` now holds both sides (main's categories first, then the nine geometry categories).
-
 - **Site test reads the unlinked-name example from the page inventory (#3020):** the category-page test picked `cosh` as its unpaged example, which wave 3 paged, so the test failed. It now takes the unlinked name from the rendered page and cross-checks every linked name against the page inventory, so a page a later wave adds cannot break the assertion.
