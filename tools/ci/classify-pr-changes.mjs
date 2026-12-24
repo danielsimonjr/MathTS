@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * Classify documentation, non-code and compatibility-test-only pull requests. Used by .github/workflows/ci.yml.
- * Docs-only means every changed path is an allowlisted documentation path (including the
- * function-page tooling of `FUNCTION_PAGES_TOOL_PATHS`, which the docs-only CI gates cover);
- * anything else (src, tests, other tools, .github, lockfiles, tsconfig, bundle locks,
- * assembly, etc.) is code.
+ * Docs-only means every changed path is an allowlisted documentation path, or tooling under
+ * `tools/` except `tools/ci/` (which the docs-only CI gates cover, see `isToolsTrackPath`);
+ * anything else (src, tests, tools/ci, .github, lockfiles, tsconfig, bundle locks, assembly,
+ * etc.) is code.
  */
 import { execFileSync } from 'node:child_process';
 import { isDeepStrictEqual } from 'node:util';
@@ -13,14 +13,19 @@ import { isDeepStrictEqual } from 'node:util';
 const DOCS_ASSET_EXTENSIONS = ['.html', '.mermaid', '.mtsw', '.csv', '.tsv', '.txt'];
 
 /**
- * Function-page tooling that counts as documentation for `pull_request` events: the
- * generator and its tests under `tools/function-pages/`, plus the layout allowlist that
- * `tools/test/check-layout.mjs` reads. Each is covered by a gate that the docs-only
- * track runs (see `tools/ci/docs-only-manifest.json`), so a pull request that changes
- * nothing else is non-code.
+ * Tooling under `tools/` counts as documentation for `pull_request` events when the whole
+ * pull request is non-code: the docs-only track gates changed tool files itself. For every
+ * changed tool file, `tools/ci/run-docs-only-tests.mjs` runs its own node test and a scoped
+ * prettier + oxlint pass beside the manifest gates of `tools/ci/docs-only-manifest.json`,
+ * and `tools/test/bundle-budget.json` keeps its compat-bundle-budget tier in the Detect
+ * changes action. `tools/ci/**` itself stays code: the full suite remains its gate.
  */
-const FUNCTION_PAGES_DIRS = ['tools/function-pages/'];
-const FUNCTION_PAGES_FILES = ['tools/test/layout-allowlist.json'];
+
+/** Return whether a path is tooling the docs-only track gates (under tools/, not tools/ci/). */
+export function isToolsTrackPath(filePath) {
+  const path = filePath.replace(/\\/g, '/').trim();
+  return path.startsWith('tools/') && !path.startsWith('tools/ci/');
+}
 
 /** Return whether a changed path counts as documentation-only for CI skipping. */
 export function isDocsOnlyPath(filePath) {
@@ -37,21 +42,10 @@ export function isDocsOnlyPath(filePath) {
 
   if (path.endsWith('.md')) return true;
 
-  // Function-page tooling carries its own gates on the docs-only track: the manifest of
-  // tools/ci/docs-only-manifest.json runs the generator check, its tests and the doc-test
-  // when documentation gates run, and tools/test/check-layout.mjs covers the layout
-  // allowlist in Compile & Lint. A pull request whose only non-documentation changes are
-  // these paths is therefore non-code.
-  if (
-    FUNCTION_PAGES_DIRS.some((prefix) => path.startsWith(prefix)) ||
-    FUNCTION_PAGES_FILES.includes(path)
-  ) {
-    return true;
-  }
-
-  // Documentation assets under docs/: rendered pages, diagrams, workbook examples and
-  // report data tables. Code (.mjs, .ts), configuration and data that a gate or test
-  // reads (.json baselines, benchmark records, inventories) stay outside this list.
+  // Tooling under tools/ except tools/ci/ is gated on the docs-only track (see
+  // isToolsTrackPath), so a pull request whose only non-documentation changes are these
+  // paths is non-code.
+  if (isToolsTrackPath(path)) return true;
 
   // Documentation assets under docs/: rendered pages, diagrams, workbook examples and
   // report data tables. Code (.mjs, .ts), configuration and data that a gate or test
@@ -175,7 +169,12 @@ export function isCompatBundleBudgetFollowup(paths, before, after) {
     paths.includes(bundleBudgetPath) &&
     paths.some((path) => compatCode.test(path)) &&
     paths.every(
-      (path) => path === bundleBudgetPath || compatCode.test(path) || isDocsOnlyPath(path)
+      (path) =>
+        path === bundleBudgetPath ||
+        compatCode.test(path) ||
+        //Documentation qualifies; tooling under tools/ does not (isToolsTrackPath, which
+        //isDocsOnlyPath now accepts). A tool change riding a budget change keeps the full suite.
+        (isDocsOnlyPath(path) && !isToolsTrackPath(path))
     ) &&
     changesOnlyCompatBundleBudget(before, after)
   );
