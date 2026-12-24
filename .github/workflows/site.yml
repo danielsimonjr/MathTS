@@ -136,13 +136,14 @@ jobs:
           path: site-out
 
       # The build job runs dependency code, so its artifact is not trusted. Only the named
-      # paths pass: index.html, api/index.html and functions/<slug>.html. Any other file,
+      # paths pass: index.html, api/index.html, functions/<slug>.html and the per-function
+      # reference under reference/functions/<package>/<category>/[<bucket>/]<name>.html. Any other file,
       # any other directory and any link fails the run.
       - name: Accept only the allowed files
         run: |
           set -euo pipefail
-          allowed_file='^\./(index\.html|api/index\.html|functions/[a-z0-9-]+\.html)$'
-          allowed_dir='^\./(api|functions)$'
+          allowed_file='^\./(index\.html|api/index\.html|functions/[a-z0-9-]+\.html|reference/functions/[A-Za-z0-9_()/-]+\.html)$'
+          allowed_dir='^\./(api|functions|reference|reference/functions(/[A-Za-z0-9_()-]+){0,3})$'
           cd site-out
           bad=0
           while IFS= read -r -d '' path; do
@@ -195,12 +196,14 @@ jobs:
         run: |
           set -euo pipefail
           cd pages
-          rm -rf index.html functions api
+          rm -rf index.html functions api reference
           mkdir functions api
           cp ../site-out/index.html index.html
           cp ../site-out/api/index.html api/index.html
           cp ../site-out/functions/*.html functions/
+          if [[ -d ../site-out/reference ]]; then cp -R ../site-out/reference reference; fi
           git add --all -- index.html functions api
+          if [[ -d reference ]]; then git add --all -- reference; fi
           if git diff --cached --quiet; then
             echo "gh-pages already has this site; nothing to push."
             exit 0
