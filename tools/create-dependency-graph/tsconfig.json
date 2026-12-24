@@ -16,6 +16,10 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "noEmit": true,
+    // The generator and its sibling modules are run directly from source by `bun`
+    // (and imported by the `.test.mjs` files via node's type stripping), so sibling
+    // imports use a `.ts` extension.
+    "allowImportingTsExtensions": true,
     "lib": ["ES2022"],
     "strict": true,
     "esModuleInterop": true,

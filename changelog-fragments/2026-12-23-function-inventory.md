@@ -1,0 +1,3 @@
+### Added
+
+- **Per-function inventory in the dependency-graph tool (#3020, phase 1):** extended `tools/create-dependency-graph/` with `function-inventory.ts` to emit committed `docs/Architecture/function-inventory.json` and `docs/Architecture/FUNCTION_INVENTORY.md` covering every runtime name on `functionsExport`, `expressionScope` (`sandboxedNamespace()`), and `compatAll` (`create(all)`), resolved sequentially per surface layer with bounded memory (using prebuilt `dist/*.d.ts` declarations mapped back to `src/*.ts`, AST-first signatures, and capped `TypeFormatFlags.None` fallbacks). Includes per-package/category and classification counts, alias table, and surface/reference-doc gap lists, with unit tests in `tools/create-dependency-graph/function-inventory.test.mjs`.

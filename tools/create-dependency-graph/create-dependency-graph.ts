@@ -38,6 +38,7 @@ import {
 } from 'fs';
 import { stringify as yamlStringify } from 'yaml';
 import { basename, dirname, join, relative } from 'path';
+import { buildFunctionInventory, renderFunctionInventoryMarkdown } from './function-inventory.ts';
 
 /**
  * Banner prepended to every generated Markdown report in docs/Architecture/.
@@ -5277,6 +5278,28 @@ async function main(): Promise<void> {
     console.log(
       `Written: ${join(OUTPUT_DIR, 'webgpu-pairing.md')} ` +
         `(${webgpuPairing.standaloneAcceleratedCount} standalone + ${webgpuPairing.gpuAcceleratedCount}/${webgpuPairing.total} typed WebGPU-accelerated)`
+    );
+  }
+
+  // Per-function inventory (issue #3020 phase 1): committed artifacts covering
+  // functionsExport, expressionScope, and compatAll with checker-resolved metadata.
+  // Skipped when the built packages are absent (e.g. a unit-test fixture that runs the
+  // generator without a full `bun run build`); the runtime surfaces come from `dist/`.
+  if (isMonorepo && existsSync(join(ROOT_DIR, 'functions', 'dist', 'index.js'))) {
+    const functionInventory = await buildFunctionInventory(ROOT_DIR);
+    writeFileSync(
+      join(OUTPUT_DIR, 'function-inventory.json'),
+      JSON.stringify(functionInventory, null, 2)
+    );
+    writeGeneratedMarkdown(
+      join(OUTPUT_DIR, 'FUNCTION_INVENTORY.md'),
+      renderFunctionInventoryMarkdown(functionInventory)
+    );
+    const { byClassification, records } = functionInventory.summary;
+    console.log(
+      `Written: ${join(OUTPUT_DIR, 'FUNCTION_INVENTORY.md')} ` +
+        `(${records} records: ${byClassification.function} function, ` +
+        `${byClassification.alias} alias, ${byClassification.helper} helper)`
     );
   }
 
