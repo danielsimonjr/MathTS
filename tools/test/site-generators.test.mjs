@@ -6,6 +6,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { UNCATEGORIZED, parseReferenceIndex } from '../reference-index.mjs';
+import {
+  listFunctionPages,
+  pageHtmlPath,
+  renderInline,
+  renderMarkdown,
+  renderFunctionPages,
+  rewriteLink,
+} from '../site-function-pages.mjs';
 import { packageIdentity, repositoryUrl } from '../site-config.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -366,4 +374,94 @@ test('site-config prints the package name and version for a workflow step output
   assert.equal(r.status, 0, r.stderr);
   const { name, version } = packageIdentity(join(REPO, 'functions', 'package.json'));
   assert.equal(r.stdout, `package=${name}\nversion=${version}\n`);
+});
+
+test('rewriteLink turns a relative .md link into .html and leaves others alone', () => {
+  assert.equal(rewriteLink('acosh.md'), 'acosh.html');
+  assert.equal(rewriteLink('../t/tan.md#usage'), '../t/tan.html#usage');
+  assert.equal(rewriteLink('https://www.npmjs.com/package/x'), 'https://www.npmjs.com/package/x');
+  assert.equal(rewriteLink('source.ts'), 'source.ts');
+});
+
+test('renderInline escapes HTML and renders code, links, bold and italic', () => {
+  assert.equal(renderInline('a < b & c'), 'a &lt; b &amp; c');
+  assert.equal(renderInline('`x < y`'), '<code>x &lt; y</code>');
+  assert.equal(renderInline('[`acos`](acos.md)'), '<a href="acos.html"><code>acos</code></a>');
+  assert.equal(renderInline('**Package:**'), '<strong>Package:</strong>');
+});
+
+test('renderMarkdown renders headings, lists, code fences and paragraphs', () => {
+  const md = [
+    '# acos',
+    '',
+    'A paragraph.',
+    '',
+    '- one',
+    '- two',
+    '',
+    '```ts',
+    'acos(1);',
+    '```',
+  ].join('\n');
+  const html = renderMarkdown(md);
+  assert.match(html, /<h1>acos<\/h1>/);
+  assert.match(html, /<p>A paragraph\.<\/p>/);
+  assert.match(html, /<ul><li>one<\/li><li>two<\/li><\/ul>/);
+  assert.match(html, /<pre><code class="language-ts">acos\(1\);/);
+  assert.doesNotMatch(html, /<!--/, 'HTML comments are dropped');
+});
+
+test('pageHtmlPath maps a page file to its .html path under reference/functions/', () => {
+  assert.equal(
+    pageHtmlPath('trigonometry/trig-dispatch/a/acos.md'),
+    'reference/functions/trigonometry/trig-dispatch/a/acos.html'
+  );
+  assert.equal(
+    pageHtmlPath('trigonometry/trig-dispatch/index.md'),
+    'reference/functions/trigonometry/trig-dispatch/index.html'
+  );
+});
+
+test('renderFunctionPages writes one page per source file and maps names to paths', () => {
+  const out = scratch();
+  try {
+    const { nameToHtml, pages } = renderFunctionPages(out);
+    const sources = listFunctionPages();
+    assert.equal(pages, sources.length);
+    for (const rel of sources) {
+      assert.ok(
+        readFileSync(join(out, 'reference', 'functions', rel.replace(/\.md$/, '.html')), 'utf8')
+      );
+    }
+    assert.equal(
+      nameToHtml.get('acos'),
+      'reference/functions/trigonometry/trig-dispatch/a/acos.html'
+    );
+    assert.equal(nameToHtml.has('index'), false, 'the category index is not a function');
+    // A rendered page links home and its category index.
+    const acos = readFileSync(
+      join(out, 'reference', 'functions', 'trigonometry', 'trig-dispatch', 'a', 'acos.html'),
+      'utf8'
+    );
+    assert.match(acos, /href="\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/index\.html"/, 'links the site home');
+    assert.match(acos, /href="\.\.\/index\.html"/, 'links the category index');
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('a category page links a function that has a reference page', () => {
+  const out = scratch();
+  try {
+    assert.equal(run(LANDING, [`--out=${out}`]).status, 0);
+    const html = readFileSync(join(out, 'functions', 'trigonometry.html'), 'utf8');
+    assert.match(
+      html,
+      /href="\.\.\/reference\/functions\/trigonometry\/trig-dispatch\/a\/acos\.html"/
+    );
+    // A function without a page stays an unlinked name (cosh has no page; acosh does).
+    assert.match(html, /<div class="func-name">cosh<\/div>/);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });
