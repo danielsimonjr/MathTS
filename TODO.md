@@ -9,6 +9,7 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
+- [x] 2026-12-24 · #3020 phase 2. `tools/generate-functions-reference.mjs` reads the committed function inventory to render classification, surfaces and the first signature of each export in `docs/reference/functions.md` and its `.html` mirror, with inventory counts and the 59-name non-functions gap section. A missing or stale inventory fails `docs:functions:check` with the `bun run docs:deps` instruction. Verified: `node tools/generate-functions-reference.mjs --check` (10 blocks, 6998 exports reconcile), 53 targeted tests, `docs:code-check` 0 MUST issues, cast budget root source=0, prettier clean.
 - [x] 2026-12-19 · #2691 Lane A (`99ef3f3a7`). Core source and tests each have zero forced casts. CI and prepush check separate budgets for each package. All 3,146 core tests and both packed consumer checks passed.
 - [x] 2026-12-19 #2669 Part 2b. Extract native statistics and delegate MathJS reductions through the 32-line compat shim. All 213 targeted compat tests passed. Functions uses the statistics kernels workspace to avoid a dependency cycle with the statistics facade.
 - [x] 2026-12-19 · #1855 Slice 4. Compat matches mathjs 15.3.0 for sparse storage, statistics, diagnostics, ODE results, ranges, unit products and zeta. Large numeric Bernoulli indices use native overflow handling to prevent hangs. All 26 pins and 603 related tests passed.
