@@ -19,6 +19,7 @@ import {
   rmSync,
   symlinkSync,
   writeFileSync,
+  existsSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
@@ -500,6 +501,26 @@ bashTest('push: fails when gh-pages moved (the push is not forced)', () => {
   }
 });
 
+/**
+ * Every file under `reference/` of a generated site, relative to the site root:
+ * the per-function reference pages (#3020), in git ls-tree order.
+ */
+function referenceTree(root) {
+  const out = [];
+  const walk = (rel) => {
+    for (const entry of readdirSync(join(root, rel), { withFileTypes: true })) {
+      const child = `${rel}/${entry.name}`;
+      if (entry.isDirectory()) walk(child);
+      else out.push(child);
+    }
+  };
+  if (existsSync(join(root, 'reference'))) {
+    walk('reference');
+  }
+  // git ls-tree orders paths by byte value, which puts upper-case names first.
+  return out.sort((x, y) => (x < y ? -1 : x > y ? 1 : 0));
+}
+
 bashTest('the deploy steps accept the output of the real generators', () => {
   const sb = sandbox();
   try {
@@ -531,6 +552,7 @@ bashTest('the deploy steps accept the output of the real generators', () => {
       'api/index.html',
       ...pages.map((p) => `functions/${p}`),
       'index.html',
+      ...referenceTree(root),
     ]);
   } finally {
     sb.done();

@@ -34,6 +34,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseReferenceIndex } from './reference-index.mjs';
+import { renderFunctionPages } from './site-function-pages.mjs';
 import { THEME_CSS } from './site-theme.mjs';
 import {
   DEFAULT_REF,
@@ -237,6 +238,7 @@ h1 span { color: var(--accent); }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
 .func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
@@ -261,6 +263,11 @@ const footer = `<footer>
 rmSync(resolve(OUT, 'index.html'), { force: true });
 rmSync(resolve(OUT, 'functions'), { recursive: true, force: true });
 mkdirSync(resolve(OUT, 'functions'), { recursive: true });
+
+// Per-function reference pages (docs/reference/functions/). Rendered first so the category
+// pages below can link a function name to its page. The map keys function names to their
+// page path relative to <out>.
+const { nameToHtml: functionPages } = renderFunctionPages(OUT);
 
 const categories = [];
 let documentedFns = 0;
@@ -288,8 +295,10 @@ for (const [domain, names] of domains) {
         meta.push(
           `<span><span class="k">Accel</span><span class="accel">${md(f.extra.accel)}</span></span>`
         );
+      const pageHref = functionPages.get(name);
+      const funcName = pageHref ? `<a href="../${pageHref}">${esc(name)}</a>` : esc(name);
       return `<div class="func-card" id="${esc(name)}" data-name="${esc(name.toLowerCase())}">
-  <div class="func-name">${esc(name)}</div>
+  <div class="func-name">${funcName}</div>
   <div class="func-desc">${desc}</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>

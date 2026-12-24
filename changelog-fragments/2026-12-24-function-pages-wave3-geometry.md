@@ -14,3 +14,5 @@
   at 1e-12 tolerance.
 
 - **Function pages show a Promise-returning Usage line as a declaration (#3020):** the generator writes`n  `function name(...): Promise<T>;` so the Usage fence does not read as an unawaited call to an async`n export, which `tests/docs/async-samples.test.ts` rejects. A unit test pins the rule.
+
+- **Merge of main (#3020):** the branch carries main's core, finance, support, matrix and expression reference pages beside this branch's geometry pages. The generator keeps main's case-collision `fileStems` and this branch's Promise-declaration `usageLines`; the unit and doc-tests hold both sides' tests and scopes; the layout allowlist gains the three cross-wave directory-name collisions the union creates (`(root)`, `a-n`, `p-t`).

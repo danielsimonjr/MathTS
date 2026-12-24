@@ -12,8 +12,8 @@ import {
   MAX_DIRECT_FILES,
   buildContext,
   bucketFunctions,
-  fileStems,
   checkPages,
+  fileStems,
   loadInventory,
   renderFactsBlock,
   selectedFunctions,
@@ -50,27 +50,49 @@ function twoCategoryInventory() {
   };
 }
 
-test('selectedFunctions covers every category of wave 1-3', () => {
+const EXPECTED_PER_CATEGORY = {
+  'trigonometry/trig-dispatch': 46,
+  'geometry/regions': 225,
+  'geometry/(root)': 25,
+  'geometry/hulls-tessellation': 9,
+  'geometry/intersections': 8,
+  'geometry/polygons-predicates': 19,
+  'geometry/polyshape': 38,
+  'geometry/shapes': 38,
+  'geometry/spatial': 8,
+  'geometry/transforms': 36,
+  'geometry/triangulation': 20,
+  'core/types': 57,
+  'core/type-guards': 32,
+  'core/numeric': 10,
+  'core/factory-substrate': 7,
+  'core/special-functions': 1,
+  'core/decimal': 1,
+  'core/collections': 1,
+  'functions/finance': 28,
+  'functions/composite': 17,
+  'functions/support': 24,
+  'matrix/types': 9,
+  'matrix/bridge': 8,
+  'matrix/(root)': 1,
+  'expression/scalar-tree': 11,
+};
+
+test('selectedFunctions covers every category with the committed inventory counts', () => {
   const inventory = loadInventory();
   const functions = selectedFunctions(inventory);
-  // 46 trig + 225 regions + 201 wave-3 pages: the polyshape pair `isInterior` and
-  // `isinterior` differ only by case and each keeps its own page.
-  equal(functions.length, 472);
+  const counts = {};
+  for (const r of functions) {
+    const key = `${r.package}/${r.category}`;
+    ok(key in EXPECTED_PER_CATEGORY, `unexpected category ${key}`);
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  deepEqual(counts, EXPECTED_PER_CATEGORY);
+  equal(
+    functions.length,
+    Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
+  );
   ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
-  const categories = [
-    'trigonometry/trig-dispatch',
-    'geometry/regions',
-    'geometry/(root)',
-    'geometry/hulls-tessellation',
-    'geometry/intersections',
-    'geometry/polygons-predicates',
-    'geometry/polyshape',
-    'geometry/shapes',
-    'geometry/spatial',
-    'geometry/transforms',
-    'geometry/triangulation',
-  ];
-  ok(functions.every((r) => categories.includes(`${r.package}/${r.category}`)));
 });
 
 test('fileStems gives each case-only spelling its own page', () => {
@@ -92,6 +114,15 @@ test('fileStems gives each case-only spelling its own page', () => {
       '**Aliases:** `isinterior`'
     )
   );
+});
+
+test('fileStems disambiguates names that differ only by case', () => {
+  const stems = fileStems(['HadamardMatrix', 'hadamardMatrix', 'blockDiag']);
+  equal(stems.get('HadamardMatrix'), 'HadamardMatrix');
+  equal(stems.get('hadamardMatrix'), 'hadamardMatrix-2');
+  equal(stems.get('blockDiag'), 'blockDiag');
+  // No collision: the stem is the name itself.
+  deepEqual([...fileStems(['a', 'b', 'c']).values()], ['a', 'b', 'c']);
 });
 
 test('bucketFunctions keeps every trig bucket within the direct-file limit', () => {

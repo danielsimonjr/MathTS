@@ -42,13 +42,28 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * The `package/category` pairs the generator covers. Wave 1 covers the trigonometry
- * dispatch family; wave 2 the geometry `regions` category; wave 3 the remaining
- * geometry categories (including the `(root)` pseudo-category of the package's top-level
- * exports). Add a new pair to extend the pages to another category.
+ * dispatch family; wave 2 the geometry `regions` category; wave 3 the core, functions,
+ * matrix, expression and remaining geometry categories (including the `(root)`
+ * pseudo-category of a package's top-level exports). Add a new pair to extend the pages
+ * to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
   'geometry/regions',
+  'core/types',
+  'core/type-guards',
+  'core/numeric',
+  'core/factory-substrate',
+  'core/special-functions',
+  'core/decimal',
+  'core/collections',
+  'functions/finance',
+  'functions/composite',
+  'functions/support',
+  'matrix/types',
+  'matrix/bridge',
+  'matrix/(root)',
+  'expression/scalar-tree',
   'geometry/(root)',
   'geometry/hulls-tessellation',
   'geometry/intersections',
@@ -97,7 +112,8 @@ export function selectedFunctions(inventory) {
  * Maps each function name of one category to the file stem of its page.
  *
  * On a case-insensitive file system (Windows, macOS default) two names such as
- * `isInterior` and `isinterior` would otherwise write to the same path. Each group of
+ * `isInterior` and `isinterior` (or `HadamardMatrix` and `hadamardMatrix`) would otherwise
+ * write to the same path. Each group of
  * names that fold to the same lower-cased key is sorted, the first keeps its name, and each
  * later one gets a `-2`, `-3`, ... suffix. A `-` is never valid in a function name, so the
  * suffix can never collide with a real name.
