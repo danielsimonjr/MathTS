@@ -18,8 +18,11 @@ name: Dependabot bun.lock
 # carry an inconsistent pair and ITS next frozen check would fail — a bypass that greens the PR
 # and turns master red. The cause survives and the damage moves somewhere more expensive.
 #
-# HOW IT WORKS. Dependabot PRs only, same-repo only: run `bun install` WITHOUT --frozen-lockfile,
-# commit bun.lock if it changed, push. The push uses GITHUB_TOKEN rather than a human identity.
+# HOW IT WORKS. Dependabot PRs only, same-repo only. Two jobs:
+# - `regenerate` checks out the PR head with no saved credential, installs Bun from the release
+#   download, and runs `bun install`. When only `bun.lock` changed, it uploads that file.
+# - `commit` downloads that file, checks out the PR head, and pushes `bun.lock` when it is the
+#   only change. This job runs no install and no Bun. The push uses GITHUB_TOKEN.
 #
 # THE HELD RUNS, AND WHY THE LAST STEP IS NOT OPTIONAL. The lockfile push uses GITHUB_TOKEN.
 # GitHub DOES create pull_request runs for that push, but it holds each one at
@@ -53,15 +56,80 @@ concurrency:
   # it approves the CI runs.
   cancel-in-progress: ${{ github.actor == 'dependabot[bot]' }}
 
+permissions:
+  contents: read
+
 jobs:
-  regenerate-lockfile:
+  regenerate:
     name: Regenerate bun.lock
     if: >-
       (github.actor == 'dependabot[bot]'
         || github.event.pull_request.user.login == 'dependabot[bot]')
       && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    # Sized to the WORK — one `bun install` and a push, not a test tier.
+    # Sized to the WORK — one `bun install`, not a test tier.
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: false
+
+      # Same Bun as CI and local installs (package.json packageManager), so the lockfile is written by
+      # the Bun that will read it under --frozen-lockfile. Bump the pin in package.json, not here.
+      # `no-cache`: this job runs install scripts, so Bun comes from the release download.
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+          no-cache: true
+
+      - name: Check Bun matches the packageManager pin
+        run: node tools/test/check-bun-version.mjs
+
+      - name: Regenerate bun.lock
+        run: bun install
+
+      # TOUCH ONLY bun.lock. If anything else moved, stop rather than guess — a workflow that
+      # commits whatever it happens to find is how an unrelated change rides in under a trusted name.
+      - name: Keep bun.lock only when it is the only change
+        id: check
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain bun.lock)" ]; then
+            echo "bun.lock unchanged — nothing to push"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          OTHER=$(git status --porcelain | grep -v ' bun.lock$' || true)
+          if [ -n "$OTHER" ]; then
+            echo "::error::Refusing to commit — files other than bun.lock changed:"
+            echo "$OTHER"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/lock"
+          cp bun.lock "$RUNNER_TEMP/lock/bun.lock"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload bun.lock
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependabot-bun-lock
+          path: ${{ runner.temp }}/lock/bun.lock
+          retention-days: 1
+          if-no-files-found: error
+
+  commit:
+    name: Commit bun.lock
+    needs: regenerate
+    if: needs.regenerate.outputs.changed == 'true'
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     # contents:write to push bun.lock; actions:write to approve the pull_request runs that
     # GitHub holds after that push (see THE HELD RUNS above).
@@ -75,21 +143,25 @@ jobs:
           ref: ${{ github.head_ref }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      # Same Bun as CI and local installs (package.json packageManager), so the lockfile is written by
-      # the Bun that will read it under --frozen-lockfile. Bump the pin in package.json, not here.
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Download bun.lock
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          bun-version-file: package.json
+          name: dependabot-bun-lock
+          path: ${{ runner.temp }}/lock
 
-      - name: Check Bun matches the packageManager pin
-        run: node tools/test/check-bun-version.mjs
+      # The regenerate job ran the install, so its artifact is one file. A link, a directory,
+      # or any other name stops the job.
+      - name: Accept only bun.lock
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/lock"
+          [[ -d $dir && ! -L $dir ]] || { echo "::error::the lock artifact is missing"; exit 1; }
+          mapfile -d '' entries < <(find "$dir" -mindepth 1 -print0)
+          [[ ${#entries[@]} -eq 1 ]] || { echo "::error::the lock artifact must hold only bun.lock"; exit 1; }
+          [[ ${entries[0]} == "$dir/bun.lock" && -f $dir/bun.lock && ! -L $dir/bun.lock ]] \
+            || { echo "::error::the lock artifact must hold only bun.lock"; exit 1; }
+          cp "$dir/bun.lock" bun.lock
 
-      - name: Regenerate bun.lock
-        run: bun install
-
-      # TOUCH ONLY bun.lock. If anything else moved, stop rather than guess — a workflow that
-      # commits whatever it happens to find is how an unrelated change rides in under a trusted name.
       - name: Commit and push bun.lock if it changed
         id: commit
         env:
