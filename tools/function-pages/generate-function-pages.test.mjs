@@ -2,7 +2,7 @@
  * Unit tests for the per-function page generator.
  *
  * Covers the pure helpers (`bucketFunctions`, `simplifyType`, `usageLines`,
- * `renderFactsBlock`), the two-category `buildContext`, and the invariant that the
+ * `renderFactsBlock`), the multi-category `buildContext`, and the invariant that the
  * committed pages are in sync with the inventory (`checkPages` returns nothing to fix).
  */
 import { deepEqual, equal, ok } from 'node:assert/strict';
@@ -49,22 +49,53 @@ function twoCategoryInventory() {
   };
 }
 
-test('selectedFunctions covers both categories, 46 trig + 225 regions', () => {
+test('selectedFunctions covers all six categories, 447 functions', () => {
   const inventory = loadInventory();
   const functions = selectedFunctions(inventory);
-  equal(functions.length, 271);
+  equal(functions.length, 447);
   ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
   ok(
     functions.every((r) =>
-      ['trigonometry/trig-dispatch', 'geometry/regions'].includes(`${r.package}/${r.category}`)
+      [
+        'trigonometry/trig-dispatch',
+        'geometry/regions',
+        'arithmetic/ufuncs',
+        'arithmetic/arith-dispatch',
+        'arithmetic/arith-factories',
+        'trigonometry/trig-factories',
+      ].includes(`${r.package}/${r.category}`)
     )
   );
+});
+
+test('every category buckets its functions within the direct-file limit', () => {
+  const inventory = loadInventory();
+  const ctx = buildContext(inventory);
+  const counts = new Map([
+    ['trigonometry/trig-dispatch', 46],
+    ['geometry/regions', 225],
+    ['arithmetic/ufuncs', 73],
+    ['arithmetic/arith-dispatch', 55],
+    ['arithmetic/arith-factories', 29],
+    ['trigonometry/trig-factories', 19],
+  ]);
+  for (const [category, count] of counts) {
+    const categoryCtx = ctx.contexts.get(category);
+    equal(categoryCtx.functions.length, count);
+    ok(categoryCtx.buckets.every((b) => b.names.length <= MAX_DIRECT_FILES));
+    const total = categoryCtx.buckets.reduce((sum, b) => sum + b.names.length, 0);
+    equal(total, count);
+    const flat = categoryCtx.buckets.flatMap((b) => b.names);
+    // Buckets group by lower-cased first letter, so uppercase names sit inside their
+    // lower-case letter bucket rather than in the global code-point order.
+    deepEqual(flat.slice().sort(), categoryCtx.functions.map((r) => r.name).sort());
+  }
 });
 
 test('bucketFunctions keeps every trig bucket within the direct-file limit', () => {
   const inventory = loadInventory();
   const names = selectedFunctions(inventory)
-    .filter((r) => r.package === 'trigonometry')
+    .filter((r) => r.package === 'trigonometry' && r.category === 'trig-dispatch')
     .map((r) => r.name);
   const buckets = bucketFunctions(names, MAX_DIRECT_FILES);
   const total = buckets.reduce((sum, b) => sum + b.names.length, 0);

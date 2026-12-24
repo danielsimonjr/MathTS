@@ -19,8 +19,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
+import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
 import * as geo from '@danielsimonjr/mathts-geometry';
-import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
+import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
+import * as functions from '@danielsimonjr/mathts-functions';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -40,19 +44,73 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: every trigonometry and geometry export plus
- * `Complex` and `BigNumber`. `Math`, `Number`, `NaN` and `Infinity` are already globals of
- * the function body.
+ * Shared names available to every example block: the factory dependencies exported by
+ * `functions`, the core numeric types, and `typed` (the shared typed-function instance).
+ * `Math`, `Number`, `NaN` and `Infinity` are already globals of the function body.
  */
-const scope = { ...trig, ...geo, Complex, BigNumber };
+const trigFactories = Object.fromEntries(
+  Object.entries(trigInternal).filter(([name]) => name.startsWith('create'))
+);
+
+const shared = {
+  ...functions,
+  ...trigFactories,
+  DenseMatrix,
+  SparseMatrix,
+  BigNumber,
+  Complex,
+  Fraction,
+  typed,
+};
+
+/**
+ * Per-package scope overlays. A category's own package wins the names it shares with
+ * `functions` (for example `sin` comes from trigonometry on a trigonometry page, and
+ * `sum` comes from arithmetic on an arithmetic page), while the `create*` factories
+ * stay available from `functions` everywhere.
+ */
+const PACKAGE_SCOPES = {
+  arithmetic: {
+    ...shared,
+    ...trig,
+    ...geo,
+    ...arithmetic,
+    matrix: functions.matrix,
+    DenseMatrix,
+    SparseMatrix,
+  },
+  trigonometry: {
+    ...shared,
+    ...arithmetic,
+    ...geo,
+    ...trig,
+    matrix: functions.matrix,
+    DenseMatrix,
+    SparseMatrix,
+  },
+  geometry: {
+    ...shared,
+    ...arithmetic,
+    ...trig,
+    ...geo,
+    matrix: functions.matrix,
+    DenseMatrix,
+    SparseMatrix,
+  },
+};
 
 /** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
 const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 
-/** Sorted scope names, injected as function parameters in that order. */
-const NAMES = Object.keys(scope)
-  .filter((n) => IDENTIFIER.test(n))
-  .sort();
+/** Scope names per package, injected as function parameters in that order. */
+const NAMES = new Map(
+  Object.entries(PACKAGE_SCOPES).map(([pkg, scope]) => [
+    pkg,
+    Object.keys(scope)
+      .filter((n) => IDENTIFIER.test(n))
+      .sort(),
+  ])
+);
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.
@@ -186,24 +244,43 @@ function bracketDepth(text) {
 }
 
 /**
+ * A line that Prettier broke after an operator. The statement continues on the next line,
+ * even though the bracket depth is already zero.
+ */
+const INCOMPLETE_END = /(?:===|!==|==|!=|=>|<=|>=|&&|\|\||\?\?|[-+*/%<>=?:,])$/;
+
+/**
+ * Returns true when a line ends with an operator that continues on the next line.
+ *
+ * @param {string} text - The accumulated statement text.
+ * @returns {boolean} True when the next line belongs to this statement.
+ */
+function endsIncomplete(text) {
+  return INCOMPLETE_END.test(text.trim());
+}
+
+/**
  * Runs one example block, recording every `// =>` mismatch into `failures`.
  *
  * An example line is a single-line statement. A statement that Prettier wrapped across
  * several lines is joined back: lines accumulate while the bracket depth of the pending
- * text is non-zero, and the complete statement is then parsed as before.
+ * text is non-zero or the line ends with a continuing operator, and the complete
+ * statement is then parsed as before.
  *
  * @param {string} block - The example block code.
  * @param {string} label - The page path for error messages.
  * @param {string[]} failures - Accumulated failure strings.
+ * @param {string} pkg - The package directory of the page (`arithmetic`, `trigonometry`,
+ *   `geometry`), which selects the scope overlay.
  */
-function runBlock(block, label, failures) {
+export function runBlock(block, label, failures, pkg) {
   const lines = block.split('\n');
   const body = [];
   let pending = null;
   let startLine = 0;
   lines.forEach((line, index) => {
     const text = pending === null ? line : `${pending}\n${line}`;
-    if (bracketDepth(text) > 0) {
+    if (bracketDepth(text) > 0 || endsIncomplete(text)) {
       if (pending === null) startLine = index + 1;
       pending = text;
       return;
@@ -226,8 +303,12 @@ function runBlock(block, label, failures) {
     throw new SyntaxError(`${label}: example statement starting at line ${startLine} is left open`);
   }
 
-  const runner = new Function(...NAMES, '__check', body.join('\n'));
-  runner(...NAMES.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
+  const names = NAMES.get(pkg) ?? NAMES.get('geometry');
+  const scope = PACKAGE_SCOPES[pkg] ?? PACKAGE_SCOPES.geometry;
+  // A block keeps an example's own `const`/`let` declarations from colliding with a
+  // scope parameter of the same name (for example `const hull = ...`).
+  const runner = new Function(...names, '__check', `{\n${body.join('\n')}\n}`);
+  runner(...names.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
@@ -243,8 +324,20 @@ test('every function-page example matches its // => value', () => {
   for (const page of pages) {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
-    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures);
+    const pkg = rel.split('/')[0];
+    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures, pkg);
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
+});
+
+test('a Prettier-wrapped operator continues on the next line', () => {
+  const failures = [];
+  runBlock(
+    'const x = [1, 2];\nx[0] + x[1] ===\n  3; // => true',
+    'wrap-test',
+    failures,
+    'arithmetic'
+  );
+  assert.deepEqual(failures, []);
 });
