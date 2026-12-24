@@ -1,5 +1,11 @@
 # @danielsimonjr/mathts-gpu
 
+## 0.5.1
+
+### Patch Changes
+
+- 412a217: Harden GPU buffer-pool eviction, WebGL2 resource limits, shader op lookup, and matrix GPU batch/sync size handling.
+
 ## 0.5.0
 
 ### Minor Changes

@@ -1,5 +1,15 @@
 # @danielsimonjr/mathts-core
 
+## 0.33.1
+
+### Patch Changes
+
+- ddceace: Keep auto-notation text unchanged when an uppercase exponent follows the fraction.
+- 6818948: Read long decimal text in linear time for BigNumber, Fraction, number formatting, and radix output.
+- ebbc3bb: Release the previous pointer-ABI scratch buffer when a larger scratch region replaces it.
+- 4eb63b5: Bound nextFastLen, prevFastLen, Erlang B/C, scaled Bessel recurrences, and sparse matrix exponential on inputs that previously ran without a finite limit.
+- 127063e: Harden WASM scratch memory allocation, bridge input validation, and manifest filename lookup.
+
 ## 0.33.0
 
 ### Minor Changes

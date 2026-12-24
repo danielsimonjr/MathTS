@@ -1,5 +1,17 @@
 # @danielsimonjr/mathts-numbers
 
+## 0.4.1
+
+### Patch Changes
+
+- dc30724: Classify long numeric and relation text in linear time.
+- Updated dependencies [ddceace]
+- Updated dependencies [6818948]
+- Updated dependencies [ebbc3bb]
+- Updated dependencies [4eb63b5]
+- Updated dependencies [127063e]
+  - @danielsimonjr/mathts-core@0.33.1
+
 ## 0.4.0
 
 ### Minor Changes

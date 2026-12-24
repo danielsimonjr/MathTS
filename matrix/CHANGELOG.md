@@ -1,5 +1,26 @@
 # @danielsimonjr/mathts-matrix
 
+## 0.16.1
+
+### Patch Changes
+
+- dc30724: Classify long numeric and relation text in linear time.
+- 412a217: Harden GPU buffer-pool eviction, WebGL2 resource limits, shader op lookup, and matrix GPU batch/sync size handling.
+- 4eb63b5: Bound nextFastLen, prevFastLen, Erlang B/C, scaled Bessel recurrences, and sparse matrix exponential on inputs that previously ran without a finite limit.
+- f9c36c7: Use the shared sparse extent check in the sparse bridge, and keep the stricter random-model size check.
+- 127063e: Harden WASM scratch memory allocation, bridge input validation, and manifest filename lookup.
+- dc30724: Reject size arguments that would allocate or search past the documented matrix and sample limits.
+- Updated dependencies [0f4f8ba]
+- Updated dependencies [ddceace]
+- Updated dependencies [412a217]
+- Updated dependencies [6818948]
+- Updated dependencies [ebbc3bb]
+- Updated dependencies [4eb63b5]
+- Updated dependencies [127063e]
+  - @danielsimonjr/mathts-parallel@0.14.1
+  - @danielsimonjr/mathts-core@0.33.1
+  - @danielsimonjr/mathts-gpu@0.5.1
+
 ## 0.16.0
 
 ### Minor Changes

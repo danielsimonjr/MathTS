@@ -1,5 +1,27 @@
 # @danielsimonjr/mathts-statistics
 
+## 0.8.1
+
+### Patch Changes
+
+- dc30724: Classify long numeric and relation text in linear time.
+- 4eb63b5: Bound nextFastLen, prevFastLen, Erlang B/C, scaled Bessel recurrences, and sparse matrix exponential on inputs that previously ran without a finite limit.
+- dc30724: Reject size arguments that would allocate or search past the documented matrix and sample limits.
+- d4b43d5: Compute large binomial coefficients with a split product, and run the compatibility decimal loop on native decimals so combinations and multinomial stay practical at the existing loop cap.
+- Updated dependencies [dc30724]
+- Updated dependencies [0f4f8ba]
+- Updated dependencies [ddceace]
+- Updated dependencies [412a217]
+- Updated dependencies [6818948]
+- Updated dependencies [ebbc3bb]
+- Updated dependencies [4eb63b5]
+- Updated dependencies [f9c36c7]
+- Updated dependencies [127063e]
+- Updated dependencies [dc30724]
+  - @danielsimonjr/mathts-matrix@0.16.1
+  - @danielsimonjr/mathts-parallel@0.14.1
+  - @danielsimonjr/mathts-core@0.33.1
+
 ## 0.8.0
 
 ### Minor Changes

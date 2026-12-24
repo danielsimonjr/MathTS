@@ -7,6 +7,133 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Workflow rules:** the mathjs oracle workflow names its actions by commit SHA and reads step outputs from the environment, and its issue text no longer ends its own template literal, so the drift issue can open. The Architecture docs job installs `repo-tools` with `--ignore-scripts`, Dependabot proposes an action release once it is a week old, and `tools/test/workflow-policy.test.mjs` holds these rules for every file under `.github`.
+
+### Fixed
+
+- **Workbook cycle detection:** `detectCycles`, `importWorkbook`, and `runReport` walk dependency rings with an explicit stack, so a long cycle is reported instead of overflowing the call stack.
+
+### Changed
+
+- **Sparse and random-model size checks:** the sparse bridge uses `assertSparseExtent` for the constructor, resize, and diagonal paths. `rss` and `drss` keep the 2000000-entry limit and drop the looser generic allocation check.
+
+### Fixed
+
+- **The chi-square `sample()` test uses a fixed random stream (#1592)**: it compared the mean of
+  100,000 `Math.random` draws with a 4-sigma bound, so a correct sampler could fail the run.
+
+### Changed
+
+- **Bundle size ceilings are no longer enforced:** `check-bundle-budget.mjs` prints each measured file and bundle size. A size past a recorded ceiling does not fail Compile & Lint or the pre-push gate. Tree-shake, sentinel, and duplicate-install checks still fail.
+
+### Fixed
+
+- **WASM scratch reuse:** when pointer-ABI scratch grows, the previous managed buffer is unpinned and released so repeated growth keeps a single live scratch pin.
+
+### Changed
+
+- **Release workflow:** the version job runs only on the default branch. The checkout keeps no credential during install, Bun comes from the release download, and the git push credential is present only for the tag step.
+
+### Changed
+
+- **Publish workflow:** the build and the npm publish run in separate jobs. The pack job builds only a commit of the default branch and takes Bun from the release download. The publish job holds the npm token and runs no repository install. A version that is already on npm is skipped.
+
+### Fixed
+
+- **WASM scratch isolation and bridge bounds checks:** allocate pointer-ABI scratch through AssemblyScript's `__new` allocator when available so scratch writes stay disjoint from `WASMBackend` pooled typed-array headers, validate `WASMBackend.multiply` matrix dimensions before entering SIMD matmul, validate CSR indices in `spmv-wasm`, validate array lengths and strides in `wasm-distance` and `interpn-wasm`, bound `_nextPow2` and overlap parameters in the signal WASM bridge, and strip query/fragment suffixes during WASM manifest lookup in `verifyWasmIntegrity` and `loadWasmManifest`.
+
+### Fixed
+
+- **parallel:** worker pools, chunk helpers, and ComputePool matrix/FFT/fan-out entries now reject non-finite sizes, prototype method names, and mismatched buffer lengths instead of hanging, allocating from a wrapped size, or returning a silent wrong result.
+
+### Fixed
+
+- **GPU buffer pool, WebGL2 resource limits, and matrix GPU batch/sync guards:** `BufferPool.evictToSize` now removes buffers by identity so a later `acquire` cannot return a destroyed handle, `acquire` enforces `maxCacheSize` and rejects non-finite or oversized requests, `GPUContext.readBuffer` validates offset and length, WebGL2 shader builders accept only own-property op names, `WebGL2Context` caps unused pooled targets and rejects non-integer texture layouts, `isGpuChainSupported` uses an own-property lookup, `BatchExecutor` releases per-operation uniform buffers after the submitted GPU work completes, and `SyncManager` rounds staging sizes above 2^31 without 32-bit wraparound.
+
+### Fixed
+
+- **AssemblyScript kernel bounds and termination guards:** add checked dimension products and buffer bounds checks across `matrix`, `complex-array`, `decomposition`, `poly`, `tensor`, `distance`, `spmv`, `interpn`, `elementwise`, and `special-tails` kernels; bound `_nextPow2`, `overlap`, `resample`, `medfilt`, and `windowFunction` in the signal kernels; and add O(1) Euler-Maclaurin evaluation for large `harmonicNumber`, overflow bounds for `partitions`, and checked `i64` multiplication in `chineseRemainder`.
+
+### Fixed
+
+- **Compat G22:** a safe `evaluate` treats an undefined `mathWithTransform` as unreachable, matching the namespace that leaves out objects that group functions. Denied names still throw and are not own properties of the host `mathWithTransform` object.
+- **Matrix bundle ceiling:** `matrix/dist/index.js` is 852149 bytes, above the previous 851968 ceiling. The recorded ceiling is now 868352.
+
+### Fixed
+
+- **The #3006 text scanners stay aligned with the patterns they replaced:** differential tests compare prime rewriting, called-name collection, and feet-inches parsing with those patterns.
+
+### Fixed
+
+- **Long numeric text is classified in linear time:** numeric-literal checks, `RootApproximant`, and `readList` no longer slow down on a long digit run that is not a number.
+- **`piecewiseExpand` and `expand` read long condition and term text in linear time.**
+
+### Fixed
+
+- **Long feet-inches, rewrite, and relation text is read in linear time:** `parseFeetInches`, `rewrite`, `reduce`, and membership statements no longer slow down on a long space or letter run.
+
+### Fixed
+
+- **Observe a rejected promise produced by an expression:** reading a promise from the scope, or calling a function that returns one, no longer ends the process when the caller ignores the result. Awaiting the same promise still receives the rejection or the fulfilled value.
+
+### Fixed
+
+- **Expression namespace:** a default `evaluate`, `compileExpr`, `parser` and `worksheet` resolve math values and synchronous, stateless functions only. The internal `factory_*` names, objects that group functions (`math`, `scipyConstants`, `$UnitSystem`, the `typed*` groups) and functions that change process-wide settings (`setUnitSystem`, `setExchangeRates`, `seedProbabilityRng`, the pool functions, ...) are undefined names in an expression; call them from the host. An asynchronous function throws a `TypeError` in the call. `{ unsafe: true }` is unchanged.
+
+### Fixed
+
+- **`fromDMS` reads long degree text in linear time:** a long digit run that is not a DMS value is rejected without rescanning the fraction digits for every integer digit.
+
+### Fixed
+
+- **`fromDMS` string parsing stays aligned with the previous patterns:** a differential test checks the linear scan against the earlier colon and symbol patterns on short DMS text.
+
+### Changed
+
+- **Dependabot bun.lock workflow:** the install and the lockfile push run in separate jobs. The install job has a read-only token and keeps no checkout credential. The commit job pushes `bun.lock` and runs no install.
+
+### Fixed
+
+- **Long decimal text is read in linear time:** `BigNumber.parse`, `Fraction.parse`, number splitting, radix formatting, and auto-notation trailing-zero stripping no longer slow down on long digit or zero runs.
+
+### Fixed
+
+- **Named compatibility `config` inside expressions:** `evaluate`, `compile`, and `parser` on the shared default instance now refuse `config({...})` with the MathJS read-only message, so a later caller keeps the same settings. `create(all)` instances still accept `config` updates from an expression.
+
+### Fixed
+
+- **Compatibility `Complex` reads long digit strings in linear time:** the constructor tokenizer no longer slows down on a long run of digits.
+
+### Fixed
+
+- **Changelog assembler:** a fragment must be a regular file. A link is refused, and `CHANGELOG.md` stays unchanged.
+
+### Changed
+
+- **Size limits on constructors and sample generators:** sparse matrices reject a row or column count above 100000000, `rss`/`drss` reject more than 1024 states or a nested matrix above 2000000 entries, `lhsdesign`/`lhsnorm` reject a sample above 10000000 entries, and `padarray`, `ArrayResample`, `hilbert2`, `histeq`, and `diags` throw a RangeError before they allocate from a huge size argument.
+
+### Changed
+
+- **FFT length helpers:** `nextFastLen` and `prevFastLen` accept a target up to `1e12`. A larger integer throws a `RangeError` instead of searching 11-smooth candidates for a long time.
+- **Erlang B and C:** an integer server count above `1e7`, or a count that is not a safe integer, uses the incomplete-gamma continuation. Ordinary server counts keep the stepwise recurrence.
+- **Scaled Bessel functions:** the upward K recurrence refuses an order above `1e8`. The Hankel expansion still runs when the argument is large enough.
+- **Sparse matrix exponential:** a non-finite entry throws before the scaling-and-squaring solve.
+
+### Fixed
+
+- **Allocation cap for growing results:** `concat`, `kron`, and dense tensor constructors (`zeros`, `ones`, `full`, `empty`, `eye`, `arange`, `linspace`) now throw the same `RangeError` as `zeros` when the result would exceed 100,000,000 elements. Results at or under that size are unchanged.
+
+### Changed
+
+- **Large binomial coefficients:** `combinations`, `combinationsWithRep`, and `multinomial` compute the exact coefficient with a split product. The value is unchanged, and a coefficient near the existing loop cap returns in seconds instead of minutes.
+- **Compatibility BigNumber combinations:** the decimal loop keeps the mathjs order and per-step rounding, and builds the compatibility result once at the end.
+
+### Fixed
+
+- **Auto notation leaves an uppercase exponent unchanged:** trailing fraction zeros are stripped only when every character after the point, up to a lowercase `e` or the end, is a digit. `1.20E50` stays `1.20E50`.
+
 ### Fixed
 
 - The site deploy waits up to 20 minutes (was 5) for npm to serve a newly published version.
