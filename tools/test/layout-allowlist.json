@@ -100,6 +100,27 @@
         "docs/reference/functions/statistics/distribution-functions/c-e"
       ]
     },
+    "e-f": {
+      "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/functions/pde/e-f and docs/reference/functions/statistics/families/e-f hold the same letter range of different categories (#3020 wave 4; pde and families on opposite sides of the #3070 merge).",
+      "paths": [
+        "docs/reference/functions/functions/pde/e-f",
+        "docs/reference/functions/statistics/families/e-f"
+      ]
+    },
+    "p-r": {
+      "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/functions/pde/p-r and docs/reference/functions/statistics/descriptive-measures/p-r hold the same letter range of different categories (#3020 wave 4; pde and descriptive-measures on opposite sides of the #3070 merge).",
+      "paths": [
+        "docs/reference/functions/functions/pde/p-r",
+        "docs/reference/functions/statistics/descriptive-measures/p-r"
+      ]
+    },
+    "p-s": {
+      "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/arithmetic/ufuncs/p-s and docs/reference/functions/functions/scalar/p-s hold the same letter range of different categories (#3020 wave 4; ufuncs and scalar on opposite sides of the #3070 merge).",
+      "paths": [
+        "docs/reference/functions/arithmetic/ufuncs/p-s",
+        "docs/reference/functions/functions/scalar/p-s"
+      ]
+    },
     "m-o": {
       "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/functions/numbertheory/m-o and docs/reference/functions/statistics/descriptive-measures/m-o hold the same letter range of different categories (#3020; numbertheory from this branch, descriptive-measures from origin/main).",
       "paths": [
@@ -341,6 +362,13 @@
       "reason": "Embedded help mirrors the logical factories.",
       "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
     },
+    "m-n": {
+      "reason": "Each documentation bucket directory holds one letter range of the per-function reference pages; the m-n buckets of the geometry regions category and the PDE category hold disjoint page sets (#3020).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/m-n",
+        "docs/reference/functions/functions/pde/m-n"
+      ]
+    },
     "matrix": {
       "reason": "The matrix package and embedded help share the domain name with core Range types and their tests, and compat's mathjs DenseMatrix/SparseMatrix adapters group under the same domain name; compat/tests/matrix mirrors compat/src/matrix and holds its tests. docs/reference/functions/matrix holds the matrix package's reference pages (#3020).",
       "paths": [
@@ -375,6 +403,14 @@
     "ode": {
       "reason": "compat/src/ode holds compat's mathjs-compatible solveODE adapter (solveode.ts) and compat/tests/ode its tests; functions/src/numeric/ode holds the native ODE, DAE, DDE and parabolic PDE solvers and their shared step helpers (#2757 PR #37). Same domain name, one per package.",
       "paths": ["compat/src/ode", "compat/tests/ode", "functions/src/numeric/ode"]
+    },
+    "pde": {
+      "reason": "functions/src/pde holds the PDE model, finite-element and component implementations, functions/tests/pde their tests, and docs/reference/functions/functions/pde the per-function reference pages (#3020 wave 4).",
+      "paths": [
+        "functions/src/pde",
+        "functions/tests/pde",
+        "docs/reference/functions/functions/pde"
+      ]
     },
     "operations": {
       "reason": "Package-specific operations and their corresponding tests.",
@@ -463,6 +499,14 @@
         "matrix/scripts",
         "parallel/scripts",
         "statistics/scripts"
+      ]
+    },
+    "scalar": {
+      "reason": "functions/src/scalar holds the scalar-equation learning, compilation and differentiation stack, functions/tests/scalar their tests, and docs/reference/functions/functions/scalar the per-function reference pages (#3020 wave 4).",
+      "paths": [
+        "functions/src/scalar",
+        "functions/tests/scalar",
+        "docs/reference/functions/functions/scalar"
       ]
     },
     "security": {

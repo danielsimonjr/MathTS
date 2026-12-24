@@ -74,6 +74,8 @@ const scope = {
   ...coreFactorySubstrate,
   ...coreSpecial,
   ...core,
+  ...expr,
+  ...functions,
   ...trig,
   ...geo,
   ...statistics,
