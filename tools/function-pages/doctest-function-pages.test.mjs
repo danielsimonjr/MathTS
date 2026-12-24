@@ -23,8 +23,20 @@ import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
 import * as geo from '@danielsimonjr/mathts-geometry';
 import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
 import * as functions from '@danielsimonjr/mathts-functions';
-import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
-import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
+import * as core from '@danielsimonjr/mathts-core';
+import * as coreInternal from '@danielsimonjr/mathts-core/internal';
+import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
+import * as coreSpecial from '@danielsimonjr/mathts-core/special';
+import * as mx from '@danielsimonjr/mathts-matrix';
+import * as expr from '@danielsimonjr/mathts-expression';
+import {
+  BigNumber,
+  Complex,
+  Fraction,
+  DenseMatrix,
+  SparseMatrix,
+  mathTyped as typed,
+} from '@danielsimonjr/mathts-core';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -44,17 +56,32 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Shared names available to every example block: the factory dependencies exported by
- * `functions`, the core numeric types, and `typed` (the shared typed-function instance).
- * `Math`, `Number`, `NaN` and `Infinity` are already globals of the function body.
+ * Names available to every example block: the trigonometry (root and the `create*`
+ * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
+ * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
+ * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
+ * and `typed` (the shared typed-function instance). When the root core surface and a core
+ * subpath export the same name, the root surface wins: every core-category example is
+ * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
+ * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
+ * and `Infinity` remain the function body's globals (the scope holds none of those names).
  */
 const trigFactories = Object.fromEntries(
   Object.entries(trigInternal).filter(([name]) => name.startsWith('create'))
 );
 
-const shared = {
-  ...functions,
+const scope = {
+  ...coreInternal,
+  ...coreFactorySubstrate,
+  ...coreSpecial,
+  ...core,
+  ...trig,
   ...trigFactories,
+  ...arithmetic,
+  ...geo,
+  ...mx,
+  ...expr,
+  ...functions,
   DenseMatrix,
   SparseMatrix,
   BigNumber,
@@ -62,55 +89,6 @@ const shared = {
   Fraction,
   typed,
 };
-
-/**
- * Per-package scope overlays. A category's own package wins the names it shares with
- * `functions` (for example `sin` comes from trigonometry on a trigonometry page, and
- * `sum` comes from arithmetic on an arithmetic page), while the `create*` factories
- * stay available from `functions` everywhere.
- */
-const PACKAGE_SCOPES = {
-  arithmetic: {
-    ...shared,
-    ...trig,
-    ...geo,
-    ...arithmetic,
-    matrix: functions.matrix,
-    DenseMatrix,
-    SparseMatrix,
-  },
-  trigonometry: {
-    ...shared,
-    ...arithmetic,
-    ...geo,
-    ...trig,
-    matrix: functions.matrix,
-    DenseMatrix,
-    SparseMatrix,
-  },
-  geometry: {
-    ...shared,
-    ...arithmetic,
-    ...trig,
-    ...geo,
-    matrix: functions.matrix,
-    DenseMatrix,
-    SparseMatrix,
-  },
-};
-
-/** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
-const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
-
-/** Scope names per package, injected as function parameters in that order. */
-const NAMES = new Map(
-  Object.entries(PACKAGE_SCOPES).map(([pkg, scope]) => [
-    pkg,
-    Object.keys(scope)
-      .filter((n) => IDENTIFIER.test(n))
-      .sort(),
-  ])
-);
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.
@@ -270,10 +248,8 @@ function endsIncomplete(text) {
  * @param {string} block - The example block code.
  * @param {string} label - The page path for error messages.
  * @param {string[]} failures - Accumulated failure strings.
- * @param {string} pkg - The package directory of the page (`arithmetic`, `trigonometry`,
- *   `geometry`), which selects the scope overlay.
  */
-export function runBlock(block, label, failures, pkg) {
+export function runBlock(block, label, failures) {
   const lines = block.split('\n');
   const body = [];
   let pending = null;
@@ -303,12 +279,8 @@ export function runBlock(block, label, failures, pkg) {
     throw new SyntaxError(`${label}: example statement starting at line ${startLine} is left open`);
   }
 
-  const names = NAMES.get(pkg) ?? NAMES.get('geometry');
-  const scope = PACKAGE_SCOPES[pkg] ?? PACKAGE_SCOPES.geometry;
-  // A block keeps an example's own `const`/`let` declarations from colliding with a
-  // scope parameter of the same name (for example `const hull = ...`).
-  const runner = new Function(...names, '__check', `{\n${body.join('\n')}\n}`);
-  runner(...names.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
+  const runner = new Function('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
+  runner(scope, (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
@@ -324,8 +296,7 @@ test('every function-page example matches its // => value', () => {
   for (const page of pages) {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
-    const pkg = rel.split('/')[0];
-    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures, pkg);
+    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures);
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
@@ -333,11 +304,6 @@ test('every function-page example matches its // => value', () => {
 
 test('a Prettier-wrapped operator continues on the next line', () => {
   const failures = [];
-  runBlock(
-    'const x = [1, 2];\nx[0] + x[1] ===\n  3; // => true',
-    'wrap-test',
-    failures,
-    'arithmetic'
-  );
+  runBlock('const x = [1, 2];\nx[0] + x[1] ===\n  3; // => true', 'wrap-test', failures);
   assert.deepEqual(failures, []);
 });

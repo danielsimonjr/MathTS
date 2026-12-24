@@ -41,13 +41,29 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * The `package/category` pairs the generator covers. Waves 1 and 2 cover the trigonometry
- * dispatch family and the geometry regions. Wave 3 adds the arithmetic families and the
- * trigonometry factories. Add a new pair to extend the pages to another category.
+ * The `package/category` pairs the generator covers. Wave 1 covers the trigonometry
+ * dispatch family, wave 2 the geometry regions, wave 3 the core categories, the finance,
+ * composite and support functions, the matrix categories and the expression scalar tree.
+ * Waves 3 and later add the arithmetic families and the trigonometry factories. Add a new
+ * pair to extend the pages to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
   'geometry/regions',
+  'core/types',
+  'core/type-guards',
+  'core/numeric',
+  'core/factory-substrate',
+  'core/special-functions',
+  'core/decimal',
+  'core/collections',
+  'functions/finance',
+  'functions/composite',
+  'functions/support',
+  'matrix/types',
+  'matrix/bridge',
+  'matrix/(root)',
+  'expression/scalar-tree',
   'arithmetic/ufuncs',
   'arithmetic/arith-dispatch',
   'arithmetic/arith-factories',
@@ -235,14 +251,47 @@ export function seeAlsoNames(record, categoryFunctions, limit = 8) {
 }
 
 /**
+ * Assigns a unique file stem to each name, disambiguating names that differ only by case.
+ *
+ * On a case-insensitive file system (Windows, macOS default) two names such as
+ * `HadamardMatrix` and `hadamardMatrix` would otherwise write to the same path. Each group of
+ * names that fold to the same lower-cased key is sorted, the first keeps its name, and each
+ * later one gets a `-2`, `-3`, ... suffix. A `-` is never valid in a function name, so the
+ * suffix can never collide with a real name.
+ *
+ * @param {string[]} names - The function names of one category.
+ * @returns {Map<string, string>} A map from each name to its file stem (name, unless a
+ *   case-collision appends a numeric suffix).
+ */
+export function fileStems(names) {
+  const byFold = new Map();
+  for (const name of names) {
+    const fold = name.toLowerCase();
+    if (!byFold.has(fold)) byFold.set(fold, []);
+    byFold.get(fold).push(name);
+  }
+  const stems = new Map();
+  for (const group of byFold.values()) {
+    group.sort();
+    group.forEach((name, index) => stems.set(name, index === 0 ? name : `${name}-${index + 1}`));
+  }
+  return stems;
+}
+
+/**
  * Computes the path of a page relative to the pages root, including its bucket sub-folder.
  *
  * @param {object} record - A selected function record.
- * @param {Map<string, string>} nameToDir - A map from function name to bucket directory.
+ * @param {object} ctx - The context of the record's category, from {@link buildContext}.
  * @returns {string} The path such as `trigonometry/trig-dispatch/a/sin.md`.
  */
-export function pagePath(record, nameToDir) {
-  return join(record.package, record.category, nameToDir.get(record.name), `${record.name}.md`);
+export function pagePath(record, ctx) {
+  return join(
+    record.package,
+    record.category,
+    ctx.nameToDir.get(record.name),
+    `${ctx.stemBy.get(record.name)}.md`
+  );
 }
 
 /**
@@ -289,9 +338,9 @@ export function renderFactsBlock(record, ctx) {
   }
   const seeAlso = seeAlsoNames(record, ctx.functions);
   if (seeAlso.length > 0) {
-    const fromDir = dirname(pagePath(record, ctx.nameToDir));
+    const fromDir = dirname(pagePath(record, ctx));
     const links = seeAlso.map((name) => {
-      const target = pagePath(ctx.byName.get(name), ctx.nameToDir);
+      const target = pagePath(ctx.byName.get(name), ctx);
       return `[\`${name}\`](${relativeLink(fromDir, target)})`;
     });
     lines.push('');
@@ -317,7 +366,7 @@ export function renderIndex(ctx) {
     lines.push(`## ${bucket.dir}`);
     lines.push('');
     for (const name of bucket.names) {
-      const target = `${bucket.dir}/${name}.md`;
+      const target = `${bucket.dir}/${ctx.stemBy.get(name)}.md`;
       lines.push(`- [\`${name}\`](${target})`);
     }
     lines.push('');
@@ -358,6 +407,7 @@ export function buildContext(inventory) {
       buckets,
       nameToDir,
       byName,
+      stemBy: fileStems(categoryFunctions.map((r) => r.name)),
     });
   }
   return { inventory, functions, categories, contexts: categoryContexts };
@@ -384,7 +434,7 @@ async function formatMarkdown(content, path) {
  * @param {object} ctx - The context of the record's category, from {@link buildContext}.
  */
 export async function writePage(record, ctx) {
-  const path = join(PAGES_ROOT, pagePath(record, ctx.nameToDir));
+  const path = join(PAGES_ROOT, pagePath(record, ctx));
   const block = renderFactsBlock(record, ctx);
   // Prettier puts a blank line after an HTML comment, so the block opens with one;
   // otherwise lint-staged's prettier and this generator would rewrite each other.
@@ -472,7 +522,7 @@ export function checkPages() {
   for (const category of ctx.categories) {
     const catCtx = ctx.contexts.get(category);
     for (const record of catCtx.functions) {
-      const rel = pagePath(record, catCtx.nameToDir).replace(/\\/g, '/');
+      const rel = pagePath(record, catCtx).replace(/\\/g, '/');
       expected.set(rel, record);
       const abs = join(PAGES_ROOT, rel);
       if (!existsSync(abs)) {

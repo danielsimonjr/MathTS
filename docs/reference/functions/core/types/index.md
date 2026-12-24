@@ -1,0 +1,70 @@
+# types
+
+Generated index of every function in this category. See
+[Function Reference](../../../functions.md) for the overview.
+
+## a-l
+
+- [`Around`](a-l/Around.md)
+- [`AroundReplace`](a-l/AroundReplace.md)
+- [`CurrencyConvert`](a-l/CurrencyConvert.md)
+- [`checkUnits`](a-l/checkUnits.md)
+- [`constantPrecision`](a-l/constantPrecision.md)
+- [`constantUnit`](a-l/constantUnit.md)
+- [`convert_temperature`](a-l/convert_temperature.md)
+- [`evaluateWithUnits`](a-l/evaluateWithUnits.md)
+- [`findConstant`](a-l/findConstant.md)
+- [`findUnits`](a-l/findUnits.md)
+- [`getExchangeRates`](a-l/getExchangeRates.md)
+- [`getUnitDef`](a-l/getUnitDef.md)
+- [`getUnitSystem`](a-l/getUnitSystem.md)
+- [`IndependentPhysicalQuantity`](a-l/IndependentPhysicalQuantity.md)
+- [`IndependentUnitDimension`](a-l/IndependentUnitDimension.md)
+- [`InflationAdjust`](a-l/InflationAdjust.md)
+- [`isAround`](a-l/isAround.md)
+- [`isCurrencyAmount`](a-l/isCurrencyAmount.md)
+- [`isIndependentPhysicalQuantity`](a-l/isIndependentPhysicalQuantity.md)
+- [`isIndependentUnitDimension`](a-l/isIndependentUnitDimension.md)
+- [`isMixedMagnitude`](a-l/isMixedMagnitude.md)
+- [`isQuantityArray`](a-l/isQuantityArray.md)
+- [`isQuantityVariable`](a-l/isQuantityVariable.md)
+- [`isVectorAround`](a-l/isVectorAround.md)
+- [`lambda2nu`](a-l/lambda2nu.md)
+
+## m-s
+
+- [`MeanAround`](m-s/MeanAround.md)
+- [`MixedMagnitude`](m-s/MixedMagnitude.md)
+- [`money`](m-s/money.md)
+- [`NondimensionalizationTransform`](m-s/NondimensionalizationTransform.md)
+- [`newUnitSystem`](m-s/newUnitSystem.md)
+- [`nu2lambda`](m-s/nu2lambda.md)
+- [`prepareUnitAxis`](m-s/prepareUnitAxis.md)
+- [`Quantity`](m-s/Quantity.md)
+- [`QuantityArray`](m-s/QuantityArray.md)
+- [`QuantityMagnitude`](m-s/QuantityMagnitude.md)
+- [`QuantityUnit`](m-s/QuantityUnit.md)
+- [`QuantityVariable`](m-s/QuantityVariable.md)
+- [`QuantityVariableCanonicalUnit`](m-s/QuantityVariableCanonicalUnit.md)
+- [`QuantityVariableDimensions`](m-s/QuantityVariableDimensions.md)
+- [`QuantityVariableIdentifier`](m-s/QuantityVariableIdentifier.md)
+- [`QuantityVariablePhysicalQuantity`](m-s/QuantityVariablePhysicalQuantity.md)
+- [`removeUnit`](m-s/removeUnit.md)
+- [`removeUnitSystem`](m-s/removeUnitSystem.md)
+- [`resetExchangeRates`](m-s/resetExchangeRates.md)
+- [`separateUnits`](m-s/separateUnits.md)
+- [`setExchangeRates`](m-s/setExchangeRates.md)
+- [`setUnitSystem`](m-s/setUnitSystem.md)
+- [`symbolicUnits`](m-s/symbolicUnits.md)
+
+## t-v
+
+- [`TargetUnits`](t-v/TargetUnits.md)
+- [`toSI`](t-v/toSI.md)
+- [`toUnitSystem`](t-v/toUnitSystem.md)
+- [`UnitaryMatrix`](t-v/UnitaryMatrix.md)
+- [`UnitaryMatrixQ`](t-v/UnitaryMatrixQ.md)
+- [`unitInfo`](t-v/unitInfo.md)
+- [`unitSystems`](t-v/unitSystems.md)
+- [`VectorAround`](t-v/VectorAround.md)
+- [`value`](t-v/value.md)
