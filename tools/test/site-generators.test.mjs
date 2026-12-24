@@ -241,6 +241,32 @@ test('reference-index reads one backtick-name per line after the group heading',
   assert.deepEqual(parsed.domains.get('B'), ['mean']);
 });
 
+test('reference-index reads inventory table rows after the group heading', () => {
+  const text = [
+    '## Complete export index',
+    '(2 exports)',
+    '### Functions by category',
+    '**Arithmetic** (2):',
+    '',
+    '| Name | Layer | Classification | Surfaces | First signature |',
+    '| --- | --- | --- | --- | --- |',
+    '| `add` | typed | function | functions, expression | (a: number, b: number): number |',
+    '| `sub` | typed | function | functions, expression | (a: number, b: number): number |',
+    '',
+    '**Other** (1):',
+    '',
+    '| Name | Classification | Surfaces | First signature |',
+    '| --- | --- | --- | --- |',
+    '| `PI` | helper | functions |  |',
+    '### Constants & values (1)',
+  ].join('\n');
+  const parsed = parseReferenceIndex(text);
+  assert.equal(parsed.exportTotal, 2);
+  assert.equal(parsed.categoryCount, 2);
+  assert.deepEqual(parsed.domains.get('Arithmetic'), ['add', 'sub']);
+  assert.deepEqual(parsed.domains.get('Other'), ['PI']);
+});
+
 test('the generated reference writes the catch-all label that the readers match', () => {
   const generator = readFileSync(join(REPO, 'tools', 'generate-functions-reference.mjs'), 'utf8');
   assert.match(generator, /import \{ UNCATEGORIZED as OTHER \} from '\.\/reference-index\.mjs'/);

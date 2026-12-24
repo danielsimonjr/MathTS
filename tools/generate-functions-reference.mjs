@@ -61,6 +61,12 @@ const TARGETS = [
 
 const norm = (s) => s.replace(/\r\n/g, '\n');
 const fmt = (arr) => arr.slice().sort((a, b) => a.localeCompare(b));
+const INVENTORY_PATH = join(REPO, 'docs', 'Architecture', 'function-inventory.json');
+const SURFACE_LABELS = {
+  functionsExport: 'functions',
+  expressionScope: 'expression',
+  compatAll: 'compat',
+};
 /** One backtick-name per line so parallel PRs that add different exports land
  *  in separate hunks. A comma-joined line made `docs/api/compat.md` conflict.
  *  `docs:functions:check` still requires a byte-equal regeneration. */
@@ -68,6 +74,133 @@ const code = (arr) =>
   fmt(arr)
     .map((n) => `\`${n}\``)
     .join('\n');
+
+/**
+ * Escape one value for a Markdown table cell. Escapes HTML and pipes, flattens
+ * newlines and keeps backticks out so index readers see only export-name code
+ * spans.
+ *
+ * @param {unknown} value raw cell text
+ * @returns {string} the escaped cell text
+ */
+export function escapeMarkdownTableCell(value) {
+  return String(value ?? '')
+    .replace(/\\/g, '\\\\')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/`/g, '&#96;')
+    .replace(/\*/g, '\\*')
+    .replace(/\|/g, '\\|')
+    .replace(/\r?\n/g, ' ')
+    .trim();
+}
+
+/**
+ * Render a GitHub-flavored Markdown table with columns padded to the widest
+ * cell, the same layout Prettier writes. The generated reference must be
+ * prettier-clean, so the generator owns this formatting.
+ *
+ * @param {string[]} headers column labels
+ * @param {string[][]} rows cell text per row
+ * @returns {string} the table
+ */
+export function renderMarkdownTable(headers, rows) {
+  const widths = headers.map((header, column) =>
+    Math.max(header.length, ...rows.map((row) => (row[column] ?? '').length))
+  );
+  const line = (cells) =>
+    `| ${cells.map((cell, column) => (cell ?? '').padEnd(widths[column])).join(' | ')} |`;
+  const separator = `| ${widths.map((width) => '-'.repeat(Math.max(3, width))).join(' | ')} |`;
+  return [line(headers), separator, ...rows.map(line)].join('\n');
+}
+
+/**
+ * Format an inventory record's classification: a real function, an alias of its
+ * canonical declaration, or a helper (class/constant/unresolved).
+ *
+ * @param {{classification?: string, aliasOf?: string|null, canonicalName?: string}|null} record
+ * @returns {string} the classification cell text
+ */
+export function formatInventoryClassification(record) {
+  if (record?.classification === 'alias') {
+    const canonical = record.aliasOf ?? record.canonicalName;
+    return canonical ? `alias of ${escapeMarkdownTableCell(canonical)}` : 'alias';
+  }
+  return record?.classification === 'function' ? 'function' : 'helper';
+}
+
+/**
+ * Format the surfaces of an inventory record (or a gap row's surface-name
+ * array) as the short user-facing labels.
+ *
+ * @param {Record<string, boolean>|string[]|null|undefined} surfaces
+ * @returns {string} comma-separated surface labels
+ */
+export function formatInventorySurfaces(surfaces) {
+  const names = Array.isArray(surfaces)
+    ? surfaces
+    : Object.keys(SURFACE_LABELS).filter((key) => surfaces?.[key]);
+  return names.map((name) => SURFACE_LABELS[name] ?? name).join(', ') || 'none';
+}
+
+/**
+ * Format an inventory record's first signature for a Markdown table cell.
+ * Constants and unresolved names have no signature.
+ *
+ * @param {{signatures?: string[]}|null} record
+ * @returns {string} the escaped first signature, or an empty string
+ */
+export function formatInventorySignature(record) {
+  const first = Array.isArray(record?.signatures) ? record.signatures[0] : '';
+  return escapeMarkdownTableCell(first ?? '');
+}
+
+/**
+ * Format the inventory counts that sit in the generated banner.
+ *
+ * @param {{records?: number, byClassification?: Record<string, number>}|null} summary
+ * @returns {string} the one-line summary sentence
+ */
+export function formatInventorySummary(summary) {
+  const by = summary?.byClassification ?? {};
+  return `${summary?.records ?? 0} records: ${by.function ?? 0} function, ${
+    by.alias ?? 0
+  } alias, ${by.helper ?? 0} helper.`;
+}
+
+/**
+ * Build the generated section for expression-scope/compat names that are not
+ * functions exports. One table row per name; empty when there is no gap.
+ *
+ * @param {{notFunctionsExports?: Array<{name: string, surfaces: string[]}>}|null} gaps
+ * @returns {string} the Markdown section, or an empty string
+ */
+export function buildInventoryGapSection(gaps) {
+  const rows = gaps?.notFunctionsExports ?? [];
+  if (!rows.length) return '';
+  const out = `### Expression/compat names that are not functions exports (${rows.length})\n\n`;
+  const table = renderMarkdownTable(
+    ['Name', 'Surfaces'],
+    rows.map((row) => [`\`${row.name}\``, formatInventorySurfaces(row.surfaces)])
+  );
+  return `${out}${table}\n\n`;
+}
+
+/**
+ * Names on the runtime functions surface that the inventory does not carry.
+ * A non-empty result means the committed inventory is stale.
+ *
+ * @param {{records?: Array<{name: string, surfaces?: Record<string, boolean>}>}|null} inventory
+ * @param {string[]} surfaceNames runtime `Object.keys` of the functions package
+ * @returns {string[]} the missing names, sorted
+ */
+export function missingInventoryExports(inventory, surfaceNames) {
+  const known = new Set(
+    (inventory?.records ?? []).filter((r) => r.surfaces?.functionsExport).map((r) => r.name)
+  );
+  return surfaceNames.filter((name) => !known.has(name)).sort((a, b) => a.localeCompare(b));
+}
 /** Follow local star exports. Explicit root selections take precedence over stars. */
 function functionLayers() {
   const layers = new Map();
@@ -3572,10 +3705,49 @@ export function deriveDomains(docText, exportSet, supplement = DOMAIN_SUPPLEMENT
 }
 
 /** Build the generated BEGIN..END export-index block for one package's module object.
- *  `domains` (optional) = {order, map} to group callable functions by domain. */
-function buildIndexBlock(mod, pkg, domains) {
+ *  `domains` (optional) = {order, map} to group callable functions by domain.
+ *  `inventory` (functions reference doc only) adds the per-export classification,
+ *  surface and signature columns, the inventory summary and the gap section. */
+function buildIndexBlock(mod, pkg, domains, inventory = null) {
   const layers = pkg === 'functions' ? functionLayers() : null;
+  const inventoryByName = inventory
+    ? new Map(
+        (inventory.records ?? []).filter((r) => r.surfaces?.functionsExport).map((r) => [r.name, r])
+      )
+    : null;
+  const recordFor = (name) => {
+    const record = inventoryByName?.get(name);
+    if (inventory && !record) {
+      throw new Error(
+        `function-inventory.json has no functions export \`${name}\`; run \`bun run docs:deps\`.`
+      );
+    }
+    return record;
+  };
+  /** Render names as a Markdown table when the inventory is supplied. */
+  const inventoryTable = (names, withLayer) => {
+    const headers = withLayer
+      ? ['Name', 'Layer', 'Classification', 'Surfaces', 'First signature']
+      : ['Name', 'Classification', 'Surfaces', 'First signature'];
+    const rows = fmt(names).map((name) => {
+      const record = recordFor(name);
+      const cells = [`\`${name}\``];
+      if (withLayer) {
+        const layer = layers?.get(name);
+        if (layers && !layer) throw new Error('No functions barrel for ' + name);
+        cells.push(escapeMarkdownTableCell(layer ?? ''));
+      }
+      cells.push(
+        formatInventoryClassification(record),
+        formatInventorySurfaces(record?.surfaces),
+        formatInventorySignature(record)
+      );
+      return cells;
+    });
+    return renderMarkdownTable(headers, rows);
+  };
   const functions = (names) => {
+    if (inventory) return inventoryTable(names, true);
     if (!layers) return code(names);
     return fmt(names)
       .map((name) => {
@@ -3637,7 +3809,11 @@ function buildIndexBlock(mod, pkg, domains) {
   let out = `${BEGIN}\n\n`;
   out += `> **Generated** — do not edit by hand. Run \`bun run docs:functions\` after\n`;
   out += `> adding or removing a public export. Complete index of every public name in\n`;
-  out += `> \`@danielsimonjr/mathts-${pkg}\` (${total} exports).\n\n`;
+  out += `> \`@danielsimonjr/mathts-${pkg}\` (${total} exports).\n`;
+  if (inventory) {
+    out += `> Inventory: ${formatInventorySummary(inventory.summary)}\n`;
+  }
+  out += '\n';
 
   if (byCategory.size) {
     out += `### Functions by category\n\n`;
@@ -3647,21 +3823,39 @@ function buildIndexBlock(mod, pkg, domains) {
       ? [...domains.order, OTHER].filter((c) => byCategory.has(c))
       : [...byCategory.keys()].sort();
     for (const cat of cats) {
-      out += `**${cat}** (${byCategory.get(cat).length}):\n${functions(byCategory.get(cat))}\n\n`;
+      const body = functions(byCategory.get(cat));
+      out += inventory
+        ? `**${cat}** (${byCategory.get(cat).length}):\n\n${body}\n\n`
+        : `**${cat}** (${byCategory.get(cat).length}):\n${body}\n\n`;
     }
     if (uncategorizedFns.length) {
-      out += `**Factory / uncategorized** (${uncategorizedFns.length}):\n${code(uncategorizedFns)}\n\n`;
+      const body = inventory ? inventoryTable(uncategorizedFns, true) : code(uncategorizedFns);
+      out += inventory
+        ? `**Factory / uncategorized** (${uncategorizedFns.length}):\n\n${body}\n\n`
+        : `**Factory / uncategorized** (${uncategorizedFns.length}):\n${body}\n\n`;
     }
   } else if (uncategorizedFns.length) {
-    out += `### Functions (${uncategorizedFns.length})\n\n${code(uncategorizedFns)}\n\n`;
+    out += `### Functions (${uncategorizedFns.length})\n\n${
+      inventory ? inventoryTable(uncategorizedFns, true) : code(uncategorizedFns)
+    }\n\n`;
   }
-  if (constants.length)
-    out += `### Constants & values (${constants.length})\n\n${code(constants)}\n\n`;
-  if (classes.length) out += `### Classes & types (${classes.length})\n\n${code(classes)}\n\n`;
+  if (constants.length) {
+    out += `### Constants & values (${constants.length})\n\n${
+      inventory ? inventoryTable(constants, false) : code(constants)
+    }\n\n`;
+  }
+  if (classes.length) {
+    out += `### Classes & types (${classes.length})\n\n${
+      inventory ? inventoryTable(classes, false) : code(classes)
+    }\n\n`;
+  }
   if (CATEGORY_NS.length) {
     out += `### Namespace aggregates (${CATEGORY_NS.length})\n\n`;
-    out += `Per-category objects bundling the functions above.\n\n${code(CATEGORY_NS)}\n\n`;
+    out += `Per-category objects bundling the functions above.\n\n${
+      inventory ? inventoryTable(CATEGORY_NS, false) : code(CATEGORY_NS)
+    }\n\n`;
   }
+  if (inventory) out += buildInventoryGapSection(inventory.gaps);
   out += `${END}`;
   return { block: out, total };
 }
@@ -3935,6 +4129,19 @@ async function runMain() {
   }
 
   // --- Build the desired content for every tracked doc file ------------------------
+  // The per-function inventory is committed, so a missing or stale one is a real
+  // error: the functions reference must not silently lose its classification,
+  // surface and signature columns. Regenerate it with `bun run docs:deps`.
+  let functionInventory;
+  try {
+    functionInventory = JSON.parse(readFileSync(INVENTORY_PATH, 'utf8'));
+  } catch (err) {
+    console.error(
+      `Cannot read ${INVENTORY_PATH}: ${err.message}\n` +
+        'Run `bun run docs:deps` to regenerate the function inventory.'
+    );
+    process.exit(1);
+  }
   const jobs = []; // { file, prev, next, label, isMd }
   let functionsSurface = null; // runtime dist Object.keys of the functions package
   /** @type {Map<string, Record<string, unknown>>} */
@@ -3951,7 +4158,19 @@ async function runMain() {
     // pre-commit hook for every source change.
     const mod = await import(`@danielsimonjr/mathts-${t.pkg}`);
     modsByPkg.set(t.pkg, mod);
-    if (t.pkg === 'functions') functionsSurface = Object.keys(mod);
+    if (t.pkg === 'functions') {
+      functionsSurface = Object.keys(mod);
+      const missing = missingInventoryExports(functionInventory, functionsSurface);
+      if (missing.length) {
+        const shown = missing.slice(0, 30).join(', ');
+        console.error(
+          `docs/Architecture/function-inventory.json is STALE: ${missing.length} functions ` +
+            `export(s) are missing: ${shown}${missing.length > 30 ? ', ...' : ''}\n` +
+            'Run `bun run docs:deps` to regenerate the function inventory.'
+        );
+        process.exit(1);
+      }
+    }
     // Packages with a curated reference doc (functions) group their index by
     // mathematical domain, derived from that doc's `##` sections + DOMAIN_SUPPLEMENT.
     const domains = t.refDoc
@@ -3972,6 +4191,11 @@ async function runMain() {
       process.exit(1);
     }
     const { block, total } = buildIndexBlock(mod, t.pkg, domains);
+    // Only the canonical functions reference carries the inventory columns. The
+    // API mirror stays a compact name list.
+    const refBlock = t.refDoc
+      ? buildIndexBlock(mod, t.pkg, domains, t.pkg === 'functions' ? functionInventory : null).block
+      : null;
     const docPaths = [t.refDoc, t.apiDoc].filter(Boolean);
     let mdForHtml = null;
     for (const rel of docPaths) {
@@ -3979,7 +4203,7 @@ async function runMain() {
       const prev = readFileSync(file, 'utf8');
       // The curated "Coverage" paragraph of the reference doc quotes the export
       // count in prose; rewrite it from `total` so it cannot drift from the index.
-      const next = spliceIndex(prev, block).replace(
+      const next = spliceIndex(prev, rel === t.refDoc && refBlock ? refBlock : block).replace(
         /(\[export index\]\(#complete-export-index\) below lists \*\*)\d+(\*\* exports)/,
         `$1${total}$2`
       );

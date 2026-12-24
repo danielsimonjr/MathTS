@@ -11,7 +11,8 @@
  * as a card, under its own label.
  *
  * Each group is a `**Name** (n):` heading. Names may sit on that heading line
- * (legacy comma-joined form) or one backtick-name per following line.
+ * (legacy comma-joined form), one backtick-name per following line, or one per
+ * table row (the functions reference renders its inventory as a table).
  */
 
 /** Label of the catch-all group. The reference generator writes it; readers match it. */
@@ -43,14 +44,17 @@ export function parseReferenceIndex(referenceText, source = 'reference') {
     const head = line.match(/^\*\*(.+?)\*\* \((\d+)\):(.*)$/);
     if (head) {
       current = head[1];
-      domains.set(current, [...head[3].matchAll(/`([^`]+)`/g)].map((x) => x[1]));
+      domains.set(
+        current,
+        [...head[3].matchAll(/`([^`]+)`/g)].map((x) => x[1])
+      );
       continue;
     }
     if (current === null) continue;
-    if (line.trim() === '') {
-      current = null;
-      continue;
-    }
+    // Blank lines separate a table from its category heading and categories from
+    // each other; they do not end the group. A new heading or the next `###`
+    // section does.
+    if (line.trim() === '') continue;
     domains.get(current).push(...[...line.matchAll(/`([^`]+)`/g)].map((x) => x[1]));
   }
 
