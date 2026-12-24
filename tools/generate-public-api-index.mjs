@@ -38,7 +38,8 @@
  * committed file is `format:check`-clean and `--check` is a byte-equal comparison.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, NPM_PACKAGE_PAGE, repositoryUrl } from './site-config.mjs';
 import { simplifyType } from './function-pages/generate-function-pages.mjs';
@@ -400,6 +401,35 @@ function loadInventory(inventoryPath) {
 }
 
 /**
+ * The absolute path of a package row's BUILT entry, read from its manifest `exports`:
+ * the `import` key, or `default` when only that exists. The index must read the built
+ * namespaces, never the sources — a script run through `bun run` (bunfig `[run]
+ * bun = true`) applies the root tsconfig `paths`, which would silently resolve
+ * `@danielsimonjr/mathts-core`, `matrix` and `workbook` to `src`, where the
+ * `__PKG_VERSION__` define does not exist. The build must have run first.
+ *
+ * @param {string} base npm package name
+ * @param {string|null} subpath exports key (`./kernels`), or null for the root entry
+ * @param {string[]} wsDirs workspace directories (from root package.json workspaces)
+ * @returns {string} absolute file path
+ */
+function builtEntryFile(base, subpath, wsDirs) {
+  const dir = resolve(REPO, dirForBase(wsDirs, base));
+  const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+  const mapping = manifest.exports?.[subpath ?? '.'];
+  if (!mapping) {
+    throw new Error(`api index: ${base}${subpath ?? ''} has no exports key to import`);
+  }
+  const target = typeof mapping === 'string' ? mapping : (mapping.import ?? mapping.default);
+  if (!target) throw new Error(`api index: ${base} has no runtime entry to import`);
+  const file = resolve(dir, target);
+  if (!existsSync(file)) {
+    throw new Error(`api index: ${file.split(sep).join('/')} is not built; run \`bun run build\``);
+  }
+  return file;
+}
+
+/**
  * Build the assembled data object both renderers consume. Deterministic: every list is
  * sorted and every fact comes from the built namespaces, the manifests, the committed
  * inventory or the committed function pages.
@@ -457,32 +487,35 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
 }
 
 /** Import every resolved row and collect its raw indexable names. */
-async function loadRowMods(rows, npmNameToKey, apiDir) {
+async function loadRowMods(rows, npmNameToKey, wsDirs, apiDir) {
   const mods = new Map();
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
-    let entry;
-    let method = 'import';
-    let names;
-    let excluded;
+    const mods_i = { entry: null, method: 'import', names: null, excluded: null };
     if (!row.subpath) {
-      entry = await import(row.base);
+      mods_i.entry = await import(pathToFileURL(builtEntryFile(row.base, null, wsDirs)).href);
     } else {
       // The exports key keeps its own leading '/': strip only its dot.
-      const spec = `${row.base}${row.subpath.slice(1)}`;
       try {
-        entry = await import(spec);
+        const file = builtEntryFile(row.base, row.subpath, wsDirs);
+        const imported = await import(pathToFileURL(file).href);
+        if (Object.keys(imported).length === 0 && row.docPage) {
+          // Some runtimes load a subpath bundle they cannot run (the worker script)
+          // without error but expose nothing: treat that like the import failure below.
+          throw new Error('imported without exports');
+        }
+        mods_i.entry = imported;
       } catch (err) {
         // A subpath bundle the host cannot run (the worker script): the names its docs
-        // page documents, intersected with the base package's `.` namespace.
+        // page documents, intersected with the base package's built `.` namespace.
         if (!row.docPage) {
           throw new Error(
-            `api index: cannot import ${spec} and the row names no docs page for a fallback` +
+            `api index: cannot import ${row.subpath} of ${row.base} and the row names no docs page for a fallback` +
               ` (${String(err?.message ?? err)})`
           );
         }
         const docText = readFileSync(join(apiDir, row.docPage), 'utf8');
-        const base = await import(row.base);
+        const base = await import(pathToFileURL(builtEntryFile(row.base, null, wsDirs)).href);
         const baseKeys = new Set(Object.keys(base));
         // The docs page is the authority for the documented subpath surface. Names that
         // run in the base root namespace get their runtime value; the rest (documented
@@ -494,18 +527,18 @@ async function loadRowMods(rows, npmNameToKey, apiDir) {
             `api index: ${missing.length} documented ${row.docPage} name(s) are not on the base package namespace: ${missing.join(', ')}`
           );
         }
-        names = plain.map((n) => ({ name: n, kind: undefined }));
-        entry = Object.fromEntries(plain.map((n) => [n, base[n]]));
-        method = 'doc-page';
-        excluded = { createDiFactories: 0, defaults: 0, namespaces: 0 };
+        mods_i.names = plain.map((n) => ({ name: n, kind: undefined }));
+        mods_i.entry = Object.fromEntries(plain.map((n) => [n, base[n]]));
+        mods_i.method = 'doc-page';
+        mods_i.excluded = { createDiFactories: 0, defaults: 0, namespaces: 0 };
       }
     }
-    if (method === 'import') {
-      const collected = collectEntry(npmNameToKey.get(row.base), entry);
-      names = collected.names;
-      excluded = collected.excluded;
+    if (mods_i.method === 'import') {
+      const collected = collectEntry(npmNameToKey.get(row.base), mods_i.entry);
+      mods_i.names = collected.names;
+      mods_i.excluded = collected.excluded;
     }
-    mods.set(i, { entry, method, names, excluded });
+    mods.set(i, mods_i);
   }
   return mods;
 }
@@ -671,11 +704,15 @@ function filterRows() {
 }
 
 /**
- * Assemble the data object from the repository files and the built packages.
+ * Assemble the data object from the repository files and the built packages. Exported for
+ * `tools/generate-landing-site.mjs`, which renders the site's landing and package pages
+ * from the same data as this index, so the site carries no second export-list source.
  *
- * @param {Record<string, string|boolean>} flags parsed CLI flags
+ * @param {Record<string, string|boolean>} flags parsed CLI flags (`api-dir`, `pages-root`,
+ *   `inventory`, `repo-package`, `ref`)
+ * @returns {Promise<object>} `{ totals, packages, ref, repoUrl }`
  */
-async function assembleData(flags) {
+export async function assembleData(flags) {
   const apiDir = resolve(REPO, flags['api-dir'] ?? DEFAULT_API_DIR);
   const pagesRoot = resolve(REPO, flags['pages-root'] ?? DEFAULT_PAGES_ROOT);
   const inventoryPath = resolve(REPO, flags.inventory ?? DEFAULT_INVENTORY);
@@ -693,7 +730,7 @@ async function assembleData(flags) {
 
   const pageIndex = buildPageIndexMap(pagesRoot);
   const inventory = loadInventory(inventoryPath);
-  const mods = await loadRowMods(rows, npmNameToKey, apiDir);
+  const mods = await loadRowMods(rows, npmNameToKey, wsDirs, apiDir);
   const data = await buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl });
 
   // Attach the site-relative hrefs the HTML renderer needs alongside the md ones.
@@ -762,8 +799,14 @@ export function parseFlags(argv) {
 const isMain =
   process.argv[1] && resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
 if (isMain) {
-  runMain().catch((err) => {
-    console.error(err);
-    process.exit(1);
-  });
+  runMain()
+    .then(() => {
+      // One-shot CLI: exit explicitly, whatever pending handles the runtime holds (a
+      // Windows Bun run of this script otherwise stays alive after the work is done).
+      process.exit(0);
+    })
+    .catch((err) => {
+      console.error(err);
+      process.exit(1);
+    });
 }

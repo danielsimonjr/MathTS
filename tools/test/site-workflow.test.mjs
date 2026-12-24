@@ -214,6 +214,7 @@ function writeSite(dir, { version = '1.2.3', extra = {} } = {}) {
   mkdirSync(join(root, 'api'));
   writeFileSync(join(root, 'index.html'), PAGE(version));
   writeFileSync(join(root, 'api', 'index.html'), API);
+  writeFileSync(join(root, 'API.html'), '<html><body>the public API page</body></html>\n');
   writeFileSync(join(root, 'functions', 'algebra.html'), '<html></html>\n');
   writeFileSync(join(root, 'functions', 'type-checking-and-utilities.html'), '<html></html>\n');
   for (const [rel, body] of Object.entries(extra)) {
@@ -442,6 +443,7 @@ bashTest('push: replaces the generated paths, keeps .nojekyll, copies only the n
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.deepEqual(repo.tree(), [
       '.nojekyll',
+      'API.html',
       'api/index.html',
       'functions/algebra.html',
       'functions/type-checking-and-utilities.html',
@@ -526,13 +528,16 @@ bashTest('the deploy steps accept the output of the real generators', () => {
   try {
     // The workflow regex and the generators' slug rule are two places. This ties them.
     const root = join(sb.dir, 'site-out');
-    const gen = (script, out) =>
-      spawnSync(process.execPath, [join(REPO, 'tools', script), `--out=${out}`], {
+    const gen = (script, args) =>
+      spawnSync(process.execPath, [join(REPO, 'tools', script), ...args], {
         cwd: REPO,
         encoding: 'utf8',
       });
-    assert.equal(gen('generate-landing-site.mjs', root).status, 0);
-    assert.equal(gen('generate-api-index.mjs', join(root, 'api')).status, 0);
+    // The docs:site order: the landing site (reference + package pages), then the API
+    // index, then the public API page. The artifact must carry all three outputs.
+    assert.equal(gen('generate-landing-site.mjs', [`--out=${root}`]).status, 0);
+    assert.equal(gen('generate-api-index.mjs', [`--out=${join(root, 'api')}`]).status, 0);
+    assert.equal(gen('generate-public-api-index.mjs', [`--out=${root}`, '--html-only']).status, 0);
     const pages = readdirSync(join(root, 'functions')).sort();
     assert.ok(pages.length > 20, `only ${pages.length} function pages`);
 
@@ -549,6 +554,7 @@ bashTest('the deploy steps accept the output of the real generators', () => {
     assert.equal(push.status, 0, push.stdout + push.stderr);
     assert.deepEqual(repo.tree(), [
       '.nojekyll',
+      'API.html',
       'api/index.html',
       ...pages.map((p) => `functions/${p}`),
       'index.html',

@@ -1,40 +1,49 @@
 #!/usr/bin/env node
 /**
  * Generate the static MathTS function-reference landing site (the sibling of
- * https://danielsimonjr.com/mathjs/) from the curated reference document.
+ * https://danielsimonjr.com/mathjs/) from the generated public API index.
  *
- *   node tools/generate-landing-site.mjs [--out=site] [--reference=PATH] [--version-file=PATH]
- *                                        [--repo-package=PATH] [--ref=BRANCH]
+ *   node tools/generate-landing-site.mjs [--out=site]
+ *        [--api-dir=DIR] [--pages-root=DIR] [--inventory=PATH]
+ *        [--version-file=PATH] [--repo-package=PATH] [--ref=BRANCH]
+ *
+ * The LISTING is the public API index (`tools/generate-public-api-index.mjs`
+ * `assembleData`, the same data `docs/api/API.md` and `site/API.html` render): every
+ * export a user can import from the root entry of the public packages, grouped by
+ * package and category. Nothing on the site lists a name the index excludes — no
+ * `create*` dependency-injection factory, no internal-only export.
+ *
+ * The curated reference (`docs/reference/functions.md`, the COMPLETE maintainer
+ * inventory) still contributes the per-name descriptions, signatures, types and
+ * acceleration tier when it carries a name, read through the same table walk as before.
+ * It contributes NAMES to nothing on the site. A file without its import block still
+ * renders (descriptions alone are optional).
  *
  * Inputs (read-only):
- *   docs/reference/functions.md   curated `## <Domain>` tables (signature, description,
- *                                 types, acceleration) + the generated export index block,
- *                                 read through tools/reference-index.mjs: its
- *                                 "**Domain** (n):" groups (one name per line) are the
- *                                 category membership, its "(n exports)" header is the export
- *                                 count, and the category count is derived there once
- *                                 (the README sync tool reads the same module).
- *   functions/package.json        package name and version shown in the hero.
- *   package.json                  repository URL for the GitHub links (--repo-package).
+ *   assembleData()                 the public API index data (imports the built packages)
+ *   docs/reference/functions.md    curated per-function tables (description, types, accel)
+ *   functions/package.json         package name and version shown in the hero
+ *   package.json                   repository URL for the GitHub links (--repo-package)
  *
  * The site shows no literal version, count or repository URL: all of them come from the
- * inputs above, which `bun run docs:functions` regenerates from the built packages. A
- * test count is not shown, because no step that builds the site runs the tests.
+ * inputs above. Counts come from the public API index, the version from the functions
+ * package, via `tools/site-config.mjs` (the workflow identity step reads the same file).
  *
  * Outputs (default folder `site/`, which git ignores):
- *   <out>/index.html                 hero stats, search box, one card per category
- *   <out>/functions/<slug>.html      one card per function in that category
+ *   <out>/index.html                 hero stats, search box, one card per indexed surface
+ *   <out>/functions/<slug>.html      one page per indexed surface, its entries by category
+ *   <out>/reference/functions/…      public per-function pages only (see site-function-pages)
  *
- * The pages are single self-contained HTML files (inline CSS, no CDN) so the
- * folder can be copied verbatim to a static host, e.g. danielsimonjr.com/mathts/.
- * Re-run after `bun run docs:functions`. The run replaces <out>/index.html and <out>/functions
- * and leaves every other file of <out> alone.
+ * The pages are single self-contained HTML files (inline CSS, no CDN) so the folder can
+ * be copied verbatim to a static host. Re-run after `bun run build` and
+ * `bun run docs:functions`. The run replaces <out>/index.html, <out>/functions and
+ * <out>/reference/functions, and leaves every other file of <out> alone.
  */
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseReferenceIndex } from './reference-index.mjs';
-import { renderFunctionPages } from './site-function-pages.mjs';
+import { assembleData } from './generate-public-api-index.mjs';
+import { renderFunctionPages, listFunctionPages } from './site-function-pages.mjs';
 import { THEME_CSS } from './site-theme.mjs';
 import {
   DEFAULT_REF,
@@ -62,149 +71,176 @@ const { name: packageName, version } = packageIdentity(VERSION_FILE);
 const GITHUB = repositoryUrl(REPO_PACKAGE);
 const NPM = `${NPM_PACKAGE_PAGE}${packageName}`;
 
-// ---------------------------------------------------------------------------
-// 1. Category membership from the generated index block.
-// ---------------------------------------------------------------------------
-const {
-  curatedText,
-  exportTotal,
-  domains, // domain -> names (index order); the catch-all group is included
-  categoryCount,
-} = parseReferenceIndex(readFileSync(REFERENCE, 'utf8'), `landing: ${REFERENCE}`);
+async function runMain() {
+  // ---------------------------------------------------------------------------
+  // 1. The public API index data: one entry per importable export.
+  // ---------------------------------------------------------------------------
+  const data = await assembleData({
+    'api-dir': args['api-dir'],
+    'pages-root': args['pages-root'],
+    inventory: args.inventory,
+    'repo-package': args['repo-package'],
+    ref: args.ref,
+  });
 
-// ---------------------------------------------------------------------------
-// 2. Signatures / descriptions / columns from the curated tables.
-// ---------------------------------------------------------------------------
-/** @type {Map<string, {sigs: string[], desc: string, extra: Record<string,string>, domain: string}>} */
-const info = new Map();
-/** @type {Map<string, string>} domain -> intro paragraph */
-const intros = new Map();
+  // ---------------------------------------------------------------------------
+  // 2. Curated signatures / descriptions / columns (names only; no listing source).
+  // ---------------------------------------------------------------------------
+  /** @type {Map<string, {sigs: string[], desc: string, extra: Record<string,string>, domain: string}>} */
+  const info = new Map();
 
-const splitRow = (line) =>
-  line
-    .trim()
-    .replace(/^\||\|$/g, '')
-    .split(/(?<!\\)\|/)
-    .map((c) => c.trim().replace(/\\\|/g, '|'));
+  const curatedText = readFileSync(REFERENCE, 'utf8');
+  const splitRow = (line) =>
+    line
+      .trim()
+      .replace(/^\||\|$/g, '')
+      .split(/(?<!\\)\|/)
+      .map((c) => c.trim().replace(/\\\|/g, '|'));
 
-let section = null;
-let header = null;
-let introBuf = [];
-let introDone = false;
-let inCode = false;
-for (const line of curatedText.split('\n')) {
-  if (line.trimStart().startsWith('```')) {
-    inCode = !inCode;
-    continue;
-  }
-  if (inCode) continue;
-  const h2 = line.match(/^## (.+)/);
-  if (h2) {
-    section = h2[1].trim();
-    header = null;
-    introBuf = [];
-    introDone = false;
-    continue;
-  }
-  if (!section) continue;
-  if (line.startsWith('### ')) {
-    header = null;
-    continue;
-  }
-  if (line.startsWith('|')) {
-    const cells = splitRow(line);
-    if (/^-+$/.test(cells[0].replace(/\s/g, '').replace(/:/g, '-'))) continue; // separator
-    if (!header) {
-      header = cells.map((c) => c.toLowerCase());
-      introDone = true;
-      continue;
-    }
-    const sigs = [...cells[0].matchAll(/`([^`]+)`/g)].map((m) => m[1]);
-    if (!sigs.length) continue;
-    const extra = {};
-    header.forEach((h, i) => {
-      if (i >= 2 && cells[i]) extra[h] = cells[i];
-    });
-    const desc = cells[1] ?? '';
-    for (const sig of sigs) {
-      const name = sig.match(/^([A-Za-z_$][\w$]*)/)?.[1];
-      if (!name) continue;
-      const cur = info.get(name);
-      if (cur) {
-        if (!cur.sigs.includes(sig)) cur.sigs.push(sig);
-      } else info.set(name, { sigs: [sig], desc, extra, domain: section });
-    }
-    continue;
-  }
-  if (!introDone) {
-    if (line.trim() === '' && introBuf.length) introDone = true;
-    else if (line.trim() && !line.startsWith('>') && !line.startsWith('<!--'))
-      introBuf.push(line.trim());
-    if (introDone || introBuf.length) intros.set(section, introBuf.join(' '));
-  }
-}
-
-// 2b. Prose fallback: for a name with no table row, the first paragraph of the
-// curated text that mentions it in backticks (outside code fences and tables).
-/** @type {Map<string, string>} */
-const prose = new Map();
-{
-  const paras = [];
-  let buf = [];
-  let fence = false;
+  let section = null;
+  let header = null;
+  let inCode = false;
   for (const line of curatedText.split('\n')) {
     if (line.trimStart().startsWith('```')) {
-      fence = !fence;
+      inCode = !inCode;
       continue;
     }
-    if (fence || line.startsWith('|') || line.startsWith('#') || line.startsWith('<!--')) {
-      if (buf.length) paras.push(buf.join(' '));
-      buf = [];
+    if (inCode) continue;
+    const h2 = line.match(/^## (.+)/);
+    if (h2) {
+      section = h2[1].trim();
+      header = null;
       continue;
     }
-    if (line.trim() === '') {
-      if (buf.length) paras.push(buf.join(' '));
-      buf = [];
-    } else buf.push(line.trim().replace(/^[-*]\s+/, ''));
-  }
-  if (buf.length) paras.push(buf.join(' '));
-  for (const para of paras) {
-    for (const m of para.matchAll(/`([A-Za-z_$][\w$]*)(?:\([^`]*\))?`/g)) {
-      if (!prose.has(m[1]))
-        prose.set(m[1], para.length > 320 ? para.slice(0, 317).replace(/\s+\S*$/, '') + '…' : para);
+    if (!section) continue;
+    if (line.startsWith('### ')) {
+      header = null;
+      continue;
+    }
+    if (line.startsWith('|')) {
+      const cells = splitRow(line);
+      if (/^-+$/.test(cells[0].replace(/\s/g, '').replace(/:/g, '-'))) continue; // separator
+      if (!header) {
+        header = cells.map((c) => c.toLowerCase());
+        continue;
+      }
+      const sigs = [...cells[0].matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+      if (!sigs.length) continue;
+      const extra = {};
+      header.forEach((h, i) => {
+        if (i >= 2 && cells[i]) extra[h] = cells[i];
+      });
+      const desc = cells[1] ?? '';
+      for (const sig of sigs) {
+        const name = sig.match(/^([A-Za-z_$][\w$]*)/)?.[1];
+        if (!name) continue;
+        const cur = info.get(name);
+        if (cur) {
+          if (!cur.sigs.includes(sig)) cur.sigs.push(sig);
+        } else info.set(name, { sigs: [sig], desc, extra, domain: section });
+      }
+      continue;
     }
   }
-}
 
-// ---------------------------------------------------------------------------
-// 3. HTML helpers.
-// ---------------------------------------------------------------------------
-const esc = (s) =>
-  String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-/** Minimal inline markdown: `code`, **bold**, [text](url), and HTML-escape the rest. */
-const md = (s) =>
-  esc(s)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[\s(])[_*]([^_*`<>]+)[_*](?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) =>
-      /^https?:/.test(u) ? `<a href="${u}">${t}</a>` : t
-    );
-const slug = (s) =>
-  s
-    .toLowerCase()
-    .replace(/&/g, 'and')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-const fmtInt = (n) => n.toLocaleString('en-US');
+  // 2b. Prose fallback: for a name with no table row, the first paragraph of the
+  // curated text that mentions it in backticks (outside code fences and tables).
+  /** @type {Map<string, string>} */
+  const prose = new Map();
+  {
+    const paras = [];
+    let buf = [];
+    let fence = false;
+    for (const line of curatedText.split('\n')) {
+      if (line.trimStart().startsWith('```')) {
+        fence = !fence;
+        continue;
+      }
+      if (fence || line.startsWith('|') || line.startsWith('#') || line.startsWith('<!--')) {
+        if (buf.length) paras.push(buf.join(' '));
+        buf = [];
+        continue;
+      }
+      if (line.trim() === '') {
+        if (buf.length) paras.push(buf.join(' '));
+        buf = [];
+      } else buf.push(line.trim().replace(/^[-*]\s+/, ''));
+    }
+    if (buf.length) paras.push(buf.join(' '));
+    for (const para of paras) {
+      for (const m of para.matchAll(/`([A-Za-z_$][\w$]*)(?:\([^`]*\))?`/g)) {
+        if (!prose.has(m[1]))
+          prose.set(
+            m[1],
+            para.length > 320 ? para.slice(0, 317).replace(/\s+\S*$/, '') + '…' : para
+          );
+      }
+    }
+  }
 
-const CSS_VARS = THEME_CSS;
+  // ---------------------------------------------------------------------------
+  // 3. HTML helpers.
+  // ---------------------------------------------------------------------------
+  const esc = (s) =>
+    String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  /** Minimal inline markdown: `code`, **bold**, [text](url), and HTML-escape the rest. */
+  const md = (s) =>
+    esc(s)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[\s(])[_*]([^_*`<>]+)[_*](?=[\s).,;:!?]|$)/g, '$1<em>$2</em>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) =>
+        /^https?:/.test(u) ? `<a href="${u}">${t}</a>` : t
+      );
+  /** The URL slug of an indexed surface (workspace key + subpath leaf; lowercase). */
+  const slug = (pkgKey, subpath) =>
+    pkgKey.toLowerCase() + (subpath ? `-${subpath.replace(/^\.\//, '')}` : '');
 
-const INDEX_CSS = `${CSS_VARS}
+  const today = new Date().toISOString().slice(0, 10);
+  /** The footer HTML for a page `depth` directory levels under the site root. */
+  const footer = (depth) => {
+    const up = '../'.repeat(depth);
+    return `<footer>
+  <p>Generated ${today} from <a href="${up}API.html">the MathTS API index</a> · <a href="${GITHUB}">GitHub</a> · <a href="${NPM}">npm</a></p>
+</footer>`;
+  };
+
+  // ---------------------------------------------------------------------------
+  // 4. The public pages of docs/reference/functions/ — only what the index links.
+  // ---------------------------------------------------------------------------
+  const FUNCTION_PAGE_PREFIX = '../reference/functions/';
+  const allPages = new Set(listFunctionPages());
+  const publicPages = new Set();
+  for (const pkg of data.packages) {
+    for (const cat of pkg.categories) {
+      for (const n of cat.names) {
+        if (!n.href.startsWith(FUNCTION_PAGE_PREFIX)) continue;
+        const rel = n.href.slice(FUNCTION_PAGE_PREFIX.length);
+        if (!allPages.has(rel)) {
+          throw new Error(
+            `landing: the API index links "docs/reference/functions/${rel}", which the pages root does not carry`
+          );
+        }
+        publicPages.add(rel);
+      }
+    }
+  }
+
+  // Replace only what this generator writes. Anything else in the folder (the API index)
+  // stays, and a wrong --out cannot delete a whole folder.
+  rmSync(resolve(OUT, 'index.html'), { force: true });
+  rmSync(resolve(OUT, 'functions'), { recursive: true, force: true });
+  mkdirSync(resolve(OUT, 'functions'), { recursive: true });
+
+  // The public reference pages, rendered first: the package pages below link names to
+  // them through the API index data.
+  const { pages: renderedPages } = renderFunctionPages(OUT, publicPages);
+
+  const INDEX_CSS = `${THEME_CSS}
 .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
 header { padding-bottom: 1.5rem; margin-bottom: 2rem; }
 h1 { font-size: 2rem; font-weight: 600; }
@@ -224,9 +260,11 @@ h1 span { color: var(--accent); }
 .cat-title { font-size: 1.1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 .cat-count { background: var(--surface-active); color: var(--text-strong); font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 12px; font-weight: 700; white-space: nowrap; }
 .cat-desc { color: var(--text2); font-size: 0.85rem; margin-top: 0.5rem; }
-.cat-funcs { color: var(--text2); font-size: 0.8rem; margin-top: 0.75rem; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }`;
+.cat-funcs { color: var(--text2); font-size: 0.8rem; margin-top: 0.75rem; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.search-box { width: 100%; padding: 0.75rem 1rem; font-size: 1rem; margin-bottom: 1.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); }
+.search-box:focus { outline: 1px solid var(--accent); border-color: var(--accent); }`;
 
-const PAGE_CSS = `${CSS_VARS}
+  const PAGE_CSS = `${THEME_CSS}
 .container { max-width: 960px; margin: 0 auto; padding: 2rem; }
 header { padding-bottom: 1rem; margin-bottom: 2rem; }
 h1 { font-size: 1.75rem; font-weight: 600; }
@@ -234,6 +272,7 @@ h1 span { color: var(--accent); }
 .breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
 .breadcrumb a { color: var(--accent); text-decoration: none; }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
 .func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
 .func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
@@ -247,56 +286,53 @@ h1 span { color: var(--accent); }
 .types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .undocumented { color: var(--text2); font-style: italic; }
-.prose { color: var(--text2); }`;
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }`;
 
-const today = new Date().toISOString().slice(0, 10);
-const footer = `<footer>
-  <p>Generated ${today} from <a href="API.html">the MathTS API index</a> · <a href="${GITHUB}">GitHub</a> · <a href="${NPM}">npm</a></p>
-</footer>`;
-
-// ---------------------------------------------------------------------------
-// 4. Category pages.
-// ---------------------------------------------------------------------------
-// Replace only what this generator writes. Anything else in the folder (the API index) stays,
-// and a wrong --out cannot delete a whole folder.
-rmSync(resolve(OUT, 'index.html'), { force: true });
-rmSync(resolve(OUT, 'functions'), { recursive: true, force: true });
-mkdirSync(resolve(OUT, 'functions'), { recursive: true });
-
-// Per-function reference pages (docs/reference/functions/). Rendered first so the category
-// pages below can link a function name to its page. The map keys function names to their
-// page path relative to <out>.
-const { nameToHtml: functionPages } = renderFunctionPages(OUT);
-
-const categories = [];
-let documentedFns = 0;
-for (const [domain, names] of domains) {
-  if (!names.length) continue;
-  const file = `${slug(domain)}.html`;
-  const intro = intros.get(domain) ?? '';
-  const cards = names
-    .map((name) => {
-      const f = info.get(name);
-      if (f || prose.has(name)) documentedFns++;
-      const sigs = f?.sigs ?? [`${name}(…)`];
-      const fromProse = !f && prose.get(name);
-      const desc = f
-        ? md(f.desc)
-        : fromProse
-          ? `<span class="prose">${md(fromProse)}</span>`
-          : '<span class="undocumented">Listed in the export index; see the source for details.</span>';
-      const meta = [];
-      if (f?.extra.types)
-        meta.push(
-          `<span><span class="k">Types</span><span class="types">${md(f.extra.types)}</span></span>`
-        );
-      if (f?.extra.accel && f.extra.accel !== '—')
-        meta.push(
-          `<span><span class="k">Accel</span><span class="accel">${md(f.extra.accel)}</span></span>`
-        );
-      const pageHref = functionPages.get(name);
-      const funcName = pageHref ? `<a href="../${pageHref}">${esc(name)}</a>` : esc(name);
-      return `<div class="func-card" id="${esc(name)}" data-name="${esc(name.toLowerCase())}">
+  // ---------------------------------------------------------------------------
+  // 5. Package pages: one page per indexed surface, entries grouped by category.
+  // ---------------------------------------------------------------------------
+  const surfaces = [];
+  let documentedFns = 0;
+  const curatedCounted = new Set(); // count curated coverage once per (surface, name)
+  for (const pkg of data.packages) {
+    const heading = pkg.subpath ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '')}` : pkg.npmName;
+    const file = `${slug(pkg.key, pkg.subpath)}.html`;
+    const catBlocks = pkg.categories
+      .map((cat) => {
+        const catCards = cat.names
+          .map((n) => {
+            const dedupeKey = `${pkg.key}|${n.name}`;
+            if (!curatedCounted.has(dedupeKey)) {
+              curatedCounted.add(dedupeKey);
+              if (info.get(n.name) || prose.has(n.name)) documentedFns++;
+            }
+            const f = info.get(n.name);
+            const fromProse = !f && prose.get(n.name);
+            const desc = f
+              ? md(f.desc)
+              : fromProse
+                ? `<span class="prose">${md(fromProse)}</span>`
+                : '<span class="undocumented">See the API index and the package docs for details.</span>';
+            const sigs = f?.sigs ?? [n.summary || `${n.name}(…)`];
+            const meta = [];
+            if (f?.extra.types)
+              meta.push(
+                `<span><span class="k">Types</span><span class="types">${md(f.extra.types)}</span></span>`
+              );
+            if (f?.extra.accel && f.extra.accel !== '—')
+              meta.push(
+                `<span><span class="k">Accel</span><span class="accel">${md(f.extra.accel)}</span></span>`
+              );
+            // The index href (docs/api-relative, `../reference/functions/…`) resolves the
+            // same from site/functions/, one level under the site root.
+            const pageHref = n.href.startsWith(FUNCTION_PAGE_PREFIX)
+              ? n.href.replace(/\.md$/, '.html')
+              : null;
+            const funcName = pageHref
+              ? `<a href="${esc(pageHref)}">${esc(n.name)}</a>`
+              : esc(n.name);
+            return `<div class="func-card" id="${esc(n.name)}" data-name="${esc(n.name.toLowerCase())}">
   <div class="func-name">${funcName}</div>
   <div class="func-desc">${desc}</div>
   <div class="func-section">
@@ -304,15 +340,21 @@ for (const [domain, names] of domains) {
     <div class="example">${sigs.map(esc).join('\n')}</div>
   </div>${meta.length ? `\n  <div class="meta">${meta.join('')}</div>` : ''}
 </div>`;
-    })
-    .join('\n');
+          })
+          .join('\n');
+        return `<h2 class="cat-heading" id="cat-${esc(cat.label.replace(/[^A-Za-z0-9]+/g, '-'))}">${esc(cat.label)} <span class="cat-count">${cat.names.length}</span></h2>\n${catCards}`;
+      })
+      .join('\n');
+    const bodyCards = pkg.categories.length
+      ? catBlocks
+      : '<p class="undocumented">No root exports indexed for this surface.</p>';
 
-  const html = `<!DOCTYPE html>
+    const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(domain)} — MathTS Reference</title>
+<title>${esc(heading)} — MathTS Reference</title>
 <style>
 ${PAGE_CSS}
 </style>
@@ -320,15 +362,15 @@ ${PAGE_CSS}
 <body>
 <div class="container">
 <header>
-  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; ${esc(domain)}</div>
-  <h1><span>${esc(domain)}</span> (${names.length})</h1>
-  ${intro ? `<p class="cat-desc">${md(intro)}</p>` : ''}
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; ${esc(heading)}</div>
+  <h1><span>${esc(pkg.npmName)}</span>${pkg.subpath ? `<code>${esc(pkg.subpath)}</code>` : ''} (${pkg.entryCount})</h1>
+  ${pkg.description ? `<p class="cat-desc">${esc(pkg.description)}</p>` : ''}
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter ${esc(domain)}..." oninput="filterFuncs()">
-${cards}
+<input type="text" class="search-box" id="search" placeholder="Filter ${esc(heading)}..." oninput="filterFuncs()">
+${bodyCards}
 
-${footer}
+${footer(1)}
 </div>
 <script>
 function filterFuncs() {
@@ -341,41 +383,46 @@ function filterFuncs() {
 </body>
 </html>
 `;
-  writeFileSync(resolve(OUT, 'functions', file), html);
-  categories.push({ domain, names, file, intro });
-}
+    writeFileSync(resolve(OUT, 'functions', file), html);
+    surfaces.push({
+      heading,
+      pkg,
+      file,
+      names: pkg.categories.flatMap((c) => c.names.map((n) => n.name)),
+    });
+  }
 
-// ---------------------------------------------------------------------------
-// 5. Index page.
-// ---------------------------------------------------------------------------
-const totalFns = categories.reduce((s, c) => s + c.names.length, 0);
-const stats = [
-  [fmtInt(exportTotal), 'Exports'],
-  [String(categoryCount), 'Categories'],
-  [`v${version}`, 'functions Version'],
-];
-const cardsHtml = categories
-  .map(({ domain, names, file, intro }) => {
-    const sample =
-      names.slice(0, 12).join(', ') +
-      (names.length > 12 ? `, ... (+${names.length - 12} more)` : '');
-    return `  <div class="cat-card" data-names="${esc(names.join(' '))}">
+  // ---------------------------------------------------------------------------
+  // 6. Index page.
+  // ---------------------------------------------------------------------------
+  const { totals } = data;
+  const stats = [
+    [totals.entries.toLocaleString('en-US'), 'Exports'],
+    [String(totals.packages), 'Packages'],
+    [`v${version}`, 'functions Version'],
+  ];
+  const cardsHtml = surfaces
+    .map(({ heading, pkg, file, names }) => {
+      const sample =
+        names.slice(0, 12).join(', ') +
+        (names.length > 12 ? `, ... (+${names.length - 12} more)` : '');
+      return `  <div class="cat-card" data-names="${esc(names.join(' '))}">
     <a href="functions/${file}">
-      <div class="cat-title">${esc(domain)} <span class="cat-count">${names.length}</span></div>
-      <div class="cat-desc">${intro ? md(intro.length > 160 ? intro.slice(0, 157).replace(/\s+\S*$/, '') + '…' : intro) : ''}</div>
+      <div class="cat-title">${esc(heading)} <span class="cat-count">${pkg.entryCount}</span></div>
+      <div class="cat-desc">${esc(pkg.description)}</div>
       <div class="cat-funcs">${esc(sample)}</div>
     </a>
   </div>`;
-  })
-  .join('\n');
+    })
+    .join('\n');
 
-const index = `<!DOCTYPE html>
+  const index = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MathTS Function Reference</title>
-<meta name="description" content="Complete API reference for every mathematical function in MathTS, the TypeScript rewrite of mathjs with WASM, WebWorker and WebGPU acceleration.">
+<meta name="description" content="The public API of MathTS, the TypeScript rewrite of mathjs with WASM, WebWorker and WebGPU acceleration: every importable export, grouped by package.">
 <style>
 ${INDEX_CSS}
 </style>
@@ -384,7 +431,7 @@ ${INDEX_CSS}
 <div class="container">
 <header>
   <h1><span>MathTS</span> Function Reference</h1>
-  <p class="subtitle">Complete API reference for all mathematical functions in the TypeScript rewrite of mathjs — signatures, accepted types, and the acceleration tier (WASM, WebWorker, WebGPU) each one uses.</p>
+  <p class="subtitle">Every export the public packages put at their root entry — grouped by package and category, linked to the per-function reference pages.</p>
   <div class="stats">
 ${stats.map(([v, l]) => `    <div class="stat"><div class="stat-value">${esc(v)}</div><div class="stat-label">${esc(l)}</div></div>`).join('\n')}
   </div>
@@ -395,13 +442,13 @@ ${stats.map(([v, l]) => `    <div class="stat"><div class="stat-value">${esc(v)}
   </div>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Search functions... (e.g. besselJ, tanhSinh, lombScargle)" oninput="filterCards()">
+<input type="text" class="search-box" id="search" placeholder="Search exports... (e.g. DenseMatrix, fft, quartiles)" oninput="filterCards()">
 
 <div class="categories" id="categories">
 ${cardsHtml}
 </div>
 
-${footer}
+${footer(0)}
 </div>
 
 <script>
@@ -416,8 +463,21 @@ function filterCards() {
 </body>
 </html>
 `;
-writeFileSync(resolve(OUT, 'index.html'), index);
+  writeFileSync(resolve(OUT, 'index.html'), index);
 
-console.log(
-  `landing site: ${categoryCount} categories (${categories.length} groups), ${totalFns} functions (${documentedFns} with curated rows, ${totalFns - documentedFns} index-only), ${exportTotal} exports in the barrel → ${OUT}`
-);
+  console.log(
+    `landing site: ${totals.packages} indexed surfaces, ${totals.entries} public exports (${documentedFns} with curated reference rows), ` +
+      `${renderedPages} public reference pages (${publicPages.size} index-linked) → ${OUT}`
+  );
+}
+
+runMain()
+  .then(() => {
+    // One-shot CLI: exit explicitly, whatever pending handles the runtime holds (a
+    // Windows Bun run of this script otherwise stays alive after the work is done).
+    process.exit(0);
+  })
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });

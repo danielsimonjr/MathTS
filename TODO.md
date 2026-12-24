@@ -9,6 +9,21 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
+- [x] 2026-12-24 · #3020 follow-up. The site is sourced from the public API index: the landing
+      site (`site/index.html` + `site/functions/*.html`) renders from `assembleData()` of
+      `tools/generate-public-api-index.mjs` (one card and page per indexed surface, entries by
+      package and category, counts from the index totals), and `tools/site-function-pages.mjs`
+      publishes only the 1,308 pages the index links (+31 ancestor category indexes) of the
+      1,396 pages — internal pages stay in the repo undeployed; a published category index drops
+      its entries for unpublished pages and a published page strips anchors into the unpublished
+      set, so every site link resolves. Fixed the three Site-workflow tests the `API.html` copy
+      step broke, and made the index generators import the BUILT entry by explicit dist path so
+      `bun run docs:site` (bunfig `[run] bun=true` applies root tsconfig `paths` — `core`, `matrix`
+      and `workbook` resolve to src, where `__PKG_VERSION__` does not exist) passes on both
+      runtimes. `docs/reference/index.md` duplicate Functions row fixed and labelled maintainer
+      inventory. Gates: index `--check`, site-generators 23/23, site-workflow 34/34, both
+      generator `--check`s, `docs:code-check` 0 MUST, layout 0, prettier + oxlint clean, site
+      link integrity 0 broken / 1,368 files, 0 `create*`/internal-only names on the landing pages.
 - [x] 2026-12-24 · #3020. Public API index: `docs/api/API.md` + `API.html` on the site — GENERATED, `--check`-gated, linked from the site nav; per-function pages stay linked from it. ✅ Done — commits `bc3fc96df`…`37fc05f0c` on `docs/api-public-index`, pushed (no PR per brief; PR/merge is the separate step). API.md: 12,435 entries / 26 surfaces, 527 `create*` DI + 24 namespace aggregates + 1 `default` excluded with counted reasons; 1,282 unique page links verified. Gates: generator `--check` byte-equal, 10/10 unit tests, site-generators 21/21, docs-only guard 2/2, function-pages 16/16 + `--check`, `docs:code-check` 0 MUST, cast budget 0, layout 0, prettier + oxlint clean.
 - [x] 2026-12-24 · #3020 phase 3 wave 4. Mathematica-style reference pages for the two statistics categories (`statistics/descriptive-measures` 148, `statistics/distribution-functions` 120; 268 new pages, 648 total) under `docs/reference/functions/statistics/`. Every page is grounded in the real implementation and every `// =>` value was computed against the built packages. The generator gained `fileStems` case-collision suffixes, and the doc-test scope covers every documented statistics name (falling back from the statistics package root to the functions package for the cdflib/scipy aliases), validates every relative page link, and injects the `*Dist` distribution objects. Gates: generator tests 9/9, doc-test pass, layout 0 errors, prettier and oxlint clean.
 - [x] 2026-12-24 · #3020 phase 3 wave 4. Mathematica-style reference pages for the `statistics/families` category (241 new pages, 621 total) under `docs/reference/functions/statistics/families/`. Every page's Details is grounded in the real implementation, and every `// =>` value was computed against the built packages. The doc-test scope now covers the statistics package (root export, including `Unit` and the stochastic-process helpers), so every families example runs against the built `@danielsimonjr/mathts-statistics`. Gates: generator tests 9/9, doc-test pass, `docs:code-check` 0 MUST, cast budget 0, layout 0 errors (allowlist gained the statistics reference path, the `families` path and the shared `a-b`, `s` and `t-v` buckets), prettier and oxlint clean.
