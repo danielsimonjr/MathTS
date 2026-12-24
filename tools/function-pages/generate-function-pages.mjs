@@ -42,7 +42,9 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * The `package/category` pairs the generator covers. Wave 1 covers the trigonometry
- * dispatch family, wave 2 the geometry regions, wave 3 the core categories. Add a new
+ * dispatch family, wave 2 the geometry regions, wave 3 the core categories, the finance,
+ * composite and support functions, the matrix categories and the expression scalar tree.
+ * Waves 3 and later add the arithmetic families and the trigonometry factories. Add a new
  * pair to extend the pages to another category.
  */
 export const CATEGORIES = [
@@ -62,6 +64,10 @@ export const CATEGORIES = [
   'matrix/bridge',
   'matrix/(root)',
   'expression/scalar-tree',
+  'arithmetic/ufuncs',
+  'arithmetic/arith-dispatch',
+  'arithmetic/arith-factories',
+  'trigonometry/trig-factories',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -175,7 +181,12 @@ export function simplifyType(text) {
  */
 export function usageLines(record) {
   const signatures = Array.isArray(record.signatures) ? record.signatures : [];
-  return signatures.map((sig) => `${record.name}${simplifyType(sig)}`);
+  return signatures.map((sig) => {
+    const line = `${record.name}${simplifyType(sig)}`;
+    // A Promise-returning signature is written as a declaration, `function name(...): Promise<T>`,
+    // so the Usage fence does not read as an unawaited call (tests/docs/async-samples.test.ts).
+    return /\):\s*Promise</.test(line) ? `function ${line};` : line;
+  });
 }
 
 /**

@@ -19,15 +19,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
+import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
 import * as geo from '@danielsimonjr/mathts-geometry';
+import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
+import * as functions from '@danielsimonjr/mathts-functions';
 import * as core from '@danielsimonjr/mathts-core';
 import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
-import * as funcs from '@danielsimonjr/mathts-functions';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
-import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
+import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -47,26 +50,38 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: the trigonometry, geometry, functions, matrix and
- * expression exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`),
- * plus `Complex` and `BigNumber`. When the root core surface and a core subpath export the same
- * name, the root surface wins: every core-category example is written against it. The body runs
- * inside a `with` scope, so a local `const`/`let` in an example shadows a same-named export
- * instead of colliding with it. `Math`, `Number`, `NaN` and `Infinity` remain the function
- * body's globals (the scope holds none of those names).
+ * Names available to every example block: the trigonometry (root and the `create*`
+ * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
+ * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
+ * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
+ * and `typed` (the shared typed-function instance). When the root core surface and a core
+ * subpath export the same name, the root surface wins: every core-category example is
+ * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
+ * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
+ * and `Infinity` remain the function body's globals (the scope holds none of those names).
  */
+const trigFactories = Object.fromEntries(
+  Object.entries(trigInternal).filter(([name]) => name.startsWith('create'))
+);
+
 const scope = {
   ...coreInternal,
   ...coreFactorySubstrate,
   ...coreSpecial,
   ...core,
   ...trig,
+  ...trigFactories,
+  ...arithmetic,
   ...geo,
   ...mx,
   ...expr,
-  ...funcs,
-  Complex,
+  ...functions,
+  DenseMatrix,
+  SparseMatrix,
   BigNumber,
+  Complex,
+  Fraction,
+  typed,
 };
 
 /**
@@ -201,24 +216,41 @@ function bracketDepth(text) {
 }
 
 /**
+ * A line that Prettier broke after an operator. The statement continues on the next line,
+ * even though the bracket depth is already zero.
+ */
+const INCOMPLETE_END = /(?:===|!==|==|!=|=>|<=|>=|&&|\|\||\?\?|[-+*/%<>=?:,])$/;
+
+/**
+ * Returns true when a line ends with an operator that continues on the next line.
+ *
+ * @param {string} text - The accumulated statement text.
+ * @returns {boolean} True when the next line belongs to this statement.
+ */
+function endsIncomplete(text) {
+  return INCOMPLETE_END.test(text.trim());
+}
+
+/**
  * Runs one example block, recording every `// =>` mismatch into `failures`.
  *
  * An example line is a single-line statement. A statement that Prettier wrapped across
  * several lines is joined back: lines accumulate while the bracket depth of the pending
- * text is non-zero, and the complete statement is then parsed as before.
+ * text is non-zero or the line ends with a continuing operator, and the complete
+ * statement is then parsed as before.
  *
  * @param {string} block - The example block code.
  * @param {string} label - The page path for error messages.
  * @param {string[]} failures - Accumulated failure strings.
  */
-function runBlock(block, label, failures) {
+export function runBlock(block, label, failures) {
   const lines = block.split('\n');
   const body = [];
   let pending = null;
   let startLine = 0;
   lines.forEach((line, index) => {
     const text = pending === null ? line : `${pending}\n${line}`;
-    if (bracketDepth(text) > 0) {
+    if (bracketDepth(text) > 0 || endsIncomplete(text)) {
       if (pending === null) startLine = index + 1;
       pending = text;
       return;
@@ -262,4 +294,10 @@ test('every function-page example matches its // => value', () => {
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
+});
+
+test('a Prettier-wrapped operator continues on the next line', () => {
+  const failures = [];
+  runBlock('const x = [1, 2];\nx[0] + x[1] ===\n  3; // => true', 'wrap-test', failures);
+  assert.deepEqual(failures, []);
 });

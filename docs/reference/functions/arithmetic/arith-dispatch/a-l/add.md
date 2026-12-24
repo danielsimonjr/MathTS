@@ -1,0 +1,59 @@
+# add
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-arithmetic`](https://www.npmjs.com/package/@danielsimonjr/mathts-arithmetic)
+
+**Source:** [`arithmetic/src/arith-dispatch/add-subtract.ts`](https://github.com/danielsimonjr/MathTS/blob/main/arithmetic/src/arith-dispatch/add-subtract.ts)
+
+**Surfaces:** functions export · expression scope
+
+**Usage**
+
+```ts
+add(a: number, b: number): number
+add(a: bigint, b: bigint): bigint
+add(a: bigint, b: number): number
+add(a: number, b: bigint): number
+add(a: Complex, b: Complex): Complex
+add(a: Fraction, b: Fraction): Fraction
+add(a: BigNumber, b: BigNumber): BigNumber
+add(a: UnitInstance, b: UnitInstance): UnitInstance
+```
+
+**See Also:** [`subtract`](../m-s/subtract.md)
+<!-- END GENERATED -->
+
+Polymorphic addition for numbers, exact types, matrices, and collections.
+
+## Details
+
+- `add(a, b)` returns `a + b` for numbers, `bigint`, `Complex`, `Fraction`, `BigNumber`, `Unit`, and `Dual` operands.
+- Mixed numeric types coerce through the active number configuration; two arrays or matrices add element-wise.
+- More than two arguments fold pairwise through the binary `add`.
+- Invalid scalar operands throw `TypeError: add: unexpected type …`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+add(1, 2); // => 3
+add(0.1, 0.2); // => 0.30000000000000004
+```
+
+### Scope
+
+```ts
+add([1, 2], [3, 4]); // => [4, 6]
+```
+
+### Properties & Relations
+
+```ts
+add(1, 2, 3, 4); // => 10
+```
+
+## See Also
+
+`subtract`, `sum`, `multiply`, and `unaryPlus`.
