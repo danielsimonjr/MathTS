@@ -12,7 +12,7 @@
  * Run with `node --test tools/function-pages/doctest-function-pages.test.mjs` after
  * `bun run build`.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -33,6 +33,8 @@ import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+
+import { CATEGORIES, loadInventory, selectedFunctions } from './generate-function-pages.mjs';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -88,6 +90,11 @@ const scope = {
   Fraction,
   typed,
 };
+
+const wanted = new Set(CATEGORIES);
+const documentedNames = selectedFunctions(loadInventory())
+  .filter((r) => wanted.has(`${r.package}/${r.category}`))
+  .map((r) => r.name);
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.
@@ -249,7 +256,17 @@ function endsIncomplete(text) {
  * @param {string[]} failures - Accumulated failure strings.
  */
 export function runBlock(block, label, failures) {
-  const lines = block.split('\n');
+  // Prettier wraps a method chain with the `.` on the next line. Join that continuation to
+  // the statement before it, as with a bracket-wrapped call.
+  const lines = [];
+  for (const line of block.split('\n')) {
+    const previous = lines[lines.length - 1];
+    if (/^\s*\./.test(line) && previous !== undefined && !previous.includes('// =>')) {
+      lines[lines.length - 1] = `${previous}\n${line}`;
+    } else {
+      lines.push(line);
+    }
+  }
   const body = [];
   let pending = null;
   let startLine = 0;
@@ -299,6 +316,28 @@ test('every function-page example matches its // => value', () => {
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
+});
+
+test('every documented function name resolves in the doc-test scope', () => {
+  for (const name of documentedNames) {
+    assert.ok(
+      scope[name] !== undefined,
+      `${name} is documented but missing from the doc-test scope`
+    );
+  }
+});
+
+test('every relative Markdown link inside a page resolves to a page file', () => {
+  const failures = [];
+  for (const page of discoverPages(PAGES_ROOT)) {
+    const md = readFileSync(page, 'utf8');
+    const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
+    for (const match of md.matchAll(/\]\(([^)#]+\.md)\)/g)) {
+      const target = join(dirname(page), decodeURIComponent(match[1]));
+      if (!existsSync(target)) failures.push(`${rel} -> ${match[1]}`);
+    }
+  }
+  assert.deepEqual(failures, [], `${failures.length} broken page link(s)`);
 });
 
 test('a Prettier-wrapped operator continues on the next line', () => {

@@ -92,6 +92,28 @@
         "docs/reference/functions/matrix/bridge/c"
       ]
     },
+    "c-e": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the `c-e` bucket recurs across categories (#3020): docs/reference/functions/functions/combinatorics/c-e and docs/reference/functions/functions/numbertheory/c-e (from this branch) plus docs/reference/functions/statistics/distribution-functions/c-e (from origin/main).",
+      "paths": [
+        "docs/reference/functions/functions/combinatorics/c-e",
+        "docs/reference/functions/functions/numbertheory/c-e",
+        "docs/reference/functions/statistics/distribution-functions/c-e"
+      ]
+    },
+    "m-o": {
+      "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/functions/numbertheory/m-o and docs/reference/functions/statistics/descriptive-measures/m-o hold the same letter range of different categories (#3020; numbertheory from this branch, descriptive-measures from origin/main).",
+      "paths": [
+        "docs/reference/functions/functions/numbertheory/m-o",
+        "docs/reference/functions/statistics/descriptive-measures/m-o"
+      ]
+    },
+    "p-q": {
+      "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/functions/numbertheory/p-q and docs/reference/functions/statistics/families/p-q hold the same letter range of different categories (#3020; numbertheory from this branch, families from origin/main).",
+      "paths": [
+        "docs/reference/functions/functions/numbertheory/p-q",
+        "docs/reference/functions/statistics/families/p-q"
+      ]
+    },
     "chain": {
       "reason": "compat/tests/instance/chain holds the tests of compat's mathjs Chain (compat/src/instance/chain-create.ts, chain-methods.ts); core/src/factory-substrate/chain holds the mathjs Chain factory and class of the shared factory substrate (#2757 PR #27). Same domain name, one per package.",
       "paths": ["compat/tests/instance/chain", "core/src/factory-substrate/chain"]
@@ -110,8 +132,12 @@
       ]
     },
     "combinatorics": {
-      "reason": "Embedded help mirrors the combinatorics factories.",
-      "paths": ["expression/src/embeddedDocs/function/combinatorics", "functions/src/combinatorics"]
+      "reason": "Embedded help mirrors the combinatorics factories, and docs/reference/functions/functions/combinatorics holds their reference pages (#3020 wave 4).",
+      "paths": [
+        "expression/src/embeddedDocs/function/combinatorics",
+        "functions/src/combinatorics",
+        "docs/reference/functions/functions/combinatorics"
+      ]
     },
     "complex": {
       "reason": "Embedded help mirrors the complex factories, and compat's mathjs Complex adapters group under the same domain name; compat/tests/complex mirrors compat/src/complex and holds its tests. core/src/types/complex holds core's native Complex class and its kernels, and core/tests/types/complex mirrors it (#2757 PR #26).",
@@ -206,7 +232,7 @@
       ]
     },
     "functions": {
-      "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages, and docs/reference/functions/functions holds that package's own reference pages (#3020).",
+      "reason": "Benchmarks are grouped by the functions package they measure. docs/reference/functions holds the generated per-function reference pages, and docs/reference/functions/functions holds that package's own reference pages (#3020; wave 3 from origin/main, wave 4 from this branch).",
       "paths": [
         "functions",
         "tools/benchmark/functions",
@@ -325,6 +351,14 @@
         "expression/src/embeddedDocs/function/matrix",
         "matrix",
         "docs/reference/functions/matrix"
+      ]
+    },
+    "numbertheory": {
+      "reason": "Number-theory reference pages share the category name with the functions source and tests (#3020 wave 4).",
+      "paths": [
+        "docs/reference/functions/functions/numbertheory",
+        "functions/src/numbertheory",
+        "functions/tests/numbertheory"
       ]
     },
     "numeric": {
@@ -482,7 +516,7 @@
       "paths": ["functions/src/matrix-functions/spectral", "functions/src/signal/spectral"]
     },
     "statistics": {
-      "reason": "The statistics package owns the implementations. The functions statistics barrel re-exports the same bindings. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests. docs/reference/functions/statistics holds that package's reference pages (#3020).",
+      "reason": "The statistics package owns the implementations. The functions statistics barrel re-exports the same bindings. Tests and embedded help mirror the domain, and compat's mathjs statistics and gamma adapters group under the same domain name; compat/tests/statistics mirrors compat/src/statistics and holds its tests. docs/reference/functions/statistics holds those packages' reference pages (#3020; wave 3 from origin/main, wave 4 statistics categories from this branch).",
       "paths": [
         "compat/src/statistics",
         "compat/tests/statistics",
@@ -498,26 +532,38 @@
       "paths": ["statistics/src/families", "docs/reference/functions/statistics/families"]
     },
     "a-b": {
-      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/geometry/regions/a-b and docs/reference/functions/statistics/families/a-b each bucket the `a`-`b` function pages of one category (#3020 wave 4).",
+      "reason": "First-letter bucket folders for four reference categories: docs/reference/functions/geometry/regions/a-b, docs/reference/functions/functions/combinatorics/a-b, docs/reference/functions/functions/numbertheory/a-b and docs/reference/functions/statistics/families/a-b bucket the same letter range of different categories (#3020; combinatorics and numbertheory from this branch, families from origin/main).",
       "paths": [
         "docs/reference/functions/geometry/regions/a-b",
-        "docs/reference/functions/statistics/families/a-b"
+        "docs/reference/functions/functions/combinatorics/a-b",
+        "docs/reference/functions/functions/numbertheory/a-b",
+        "docs/reference/functions/statistics/families/a-b",
+        "docs/reference/functions/statistics/distribution-functions/a-b"
       ]
     },
     "s": {
-      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/geometry/regions/s and docs/reference/functions/statistics/families/s each bucket the `s` function pages of one category (#3020 wave 4).",
+      "reason": "First-letter bucket folders for three reference categories: docs/reference/functions/geometry/regions/s, docs/reference/functions/statistics/families/s and docs/reference/functions/statistics/descriptive-measures/s bucket the same letter of different categories (#3020).",
       "paths": [
         "docs/reference/functions/geometry/regions/s",
-        "docs/reference/functions/statistics/families/s"
+        "docs/reference/functions/statistics/families/s",
+        "docs/reference/functions/statistics/descriptive-measures/s"
       ]
     },
     "t-v": {
-      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs and core types all have a `t-v` bucket (#3020 waves 3 and 4: the last also holds statistics/families/t-v).",
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs, core types and the statistics families and descriptive-measures categories all have a `t-v` bucket (#3020 waves 3 and 4).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/t-v",
         "docs/reference/functions/arithmetic/ufuncs/t-v",
         "docs/reference/functions/core/types/t-v",
-        "docs/reference/functions/statistics/families/t-v"
+        "docs/reference/functions/statistics/families/t-v",
+        "docs/reference/functions/statistics/descriptive-measures/t-v"
+      ]
+    },
+    "w-z": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/statistics/descriptive-measures/w-z and docs/reference/functions/statistics/families/w-z bucket the same letter range of different categories (#3020 wave 4; descriptive-measures from this branch, families from origin/main).",
+      "paths": [
+        "docs/reference/functions/statistics/descriptive-measures/w-z",
+        "docs/reference/functions/statistics/families/w-z"
       ]
     },
     "support": {
@@ -690,6 +736,29 @@
         "parallel/src/workerpool",
         "parallel/tests/workerpool",
         "tools/benchmark/workerpool"
+      ]
+    },
+    "descriptive-measures": {
+      "reason": "statistics/src/descriptive-measures holds the descriptive-measures implementations, statistics/tests/descriptive-measures its tests, and docs/reference/functions/statistics/descriptive-measures their reference pages (#3020 wave 4).",
+      "paths": [
+        "statistics/src/descriptive-measures",
+        "statistics/tests/descriptive-measures",
+        "docs/reference/functions/statistics/descriptive-measures"
+      ]
+    },
+    "distribution-functions": {
+      "reason": "statistics/src/distribution-functions holds the distribution-function implementations, and docs/reference/functions/statistics/distribution-functions their reference pages (#3020 wave 4).",
+      "paths": [
+        "statistics/src/distribution-functions",
+        "docs/reference/functions/statistics/distribution-functions"
+      ]
+    },
+    "i-l": {
+      "reason": "First-letter range bucket folder shared by the function-page categories: docs/reference/functions/geometry/regions/i-l, docs/reference/functions/functions/numbertheory/i-l and docs/reference/functions/statistics/descriptive-measures/i-l hold the same letter range of different categories (#3020; numbertheory from this branch, descriptive-measures from origin/main).",
+      "paths": [
+        "docs/reference/functions/geometry/regions/i-l",
+        "docs/reference/functions/functions/numbertheory/i-l",
+        "docs/reference/functions/statistics/descriptive-measures/i-l"
       ]
     }
   },

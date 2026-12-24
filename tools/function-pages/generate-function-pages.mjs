@@ -79,6 +79,10 @@ export const CATEGORIES = [
   'geometry/transforms',
   'geometry/triangulation',
   'statistics/families',
+  'statistics/descriptive-measures',
+  'statistics/distribution-functions',
+  'functions/numbertheory',
+  'functions/combinatorics',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -523,12 +527,33 @@ async function generate() {
 }
 
 /**
+ * Renders the facts block a page must hold, exactly as {@link writePage} writes it:
+ * the raw render run through the same Prettier pass, so a usage line Prettier wraps
+ * compares byte-equal against the committed page. Comparison stays strict.
+ *
+ * @param {string} path - Absolute path of the page, used to resolve the Prettier config.
+ * @param {object} record - A selected function record.
+ * @param {object} ctx - The context of the record's category, from {@link buildContext}.
+ * @returns {Promise<string>} The formatted facts block, without its markers.
+ */
+async function renderedPageBlock(path, record, ctx) {
+  const body = `${BEGIN}\n\n${renderFactsBlock(record, ctx)}\n${END}`;
+  const formatted = await formatMarkdown(body, path);
+  const start = formatted.indexOf(BEGIN);
+  const end = formatted.indexOf(END);
+  return formatted
+    .slice(start + BEGIN.length, end)
+    .replace(/^\n+/, '')
+    .replace(/\n+$/, '');
+}
+
+/**
  * Runs the check: fails when a generated block is stale, an expected page is missing, or a
  * page exists for a name that is no longer a covered function.
  *
- * @returns {string[]} The list of stale/missing/orphan problems (empty means clean).
+ * @returns {Promise<string[]>} The list of stale/missing/orphan problems (empty means clean).
  */
-export function checkPages() {
+export async function checkPages() {
   const ctx = buildContext(loadInventory());
   const problems = [];
   const expected = new Map();
@@ -543,7 +568,7 @@ export function checkPages() {
         continue;
       }
       const current = readGeneratedBlock(abs);
-      const want = renderFactsBlock(record, catCtx);
+      const want = await renderedPageBlock(abs, record, catCtx);
       if (current !== want) problems.push(`stale block: ${rel}`);
     }
   }
@@ -561,7 +586,7 @@ function isCheckMode(argv) {
 // Command entry point.
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
   if (isCheckMode(process.argv.slice(2))) {
-    const problems = checkPages();
+    const problems = await checkPages();
     if (problems.length > 0) {
       process.stderr.write(problems.join('\n') + '\n');
       process.exit(1);
