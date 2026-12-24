@@ -29,14 +29,8 @@ import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substr
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
-import {
-  BigNumber,
-  Complex,
-  Fraction,
-  DenseMatrix,
-  SparseMatrix,
-  mathTyped as typed,
-} from '@danielsimonjr/mathts-core';
+import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
+import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));

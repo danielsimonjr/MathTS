@@ -488,10 +488,25 @@
       ]
     },
     "t-v": {
-      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and ufuncs both have a `t-v` bucket (#3020 wave 3).",
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs and core types all have a `t-v` bucket (#3020 wave 3).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/t-v",
-        "docs/reference/functions/arithmetic/ufuncs/t-v"
+        "docs/reference/functions/arithmetic/ufuncs/t-v",
+        "docs/reference/functions/core/types/t-v"
+      ]
+    },
+    "a-l": {
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `a-l` bucket (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-dispatch/a-l",
+        "docs/reference/functions/core/types/a-l"
+      ]
+    },
+    "m-s": {
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `m-s` bucket (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-dispatch/m-s",
+        "docs/reference/functions/core/types/m-s"
       ]
     },
     "tensor": {
