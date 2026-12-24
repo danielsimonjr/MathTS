@@ -152,3 +152,8 @@ docs/Architecture/parallel-pairing.json
 docs/Architecture/parallel-pairing.md
 docs/Architecture/webgpu-pairing.json
 docs/Architecture/webgpu-pairing.md
+
+# Function inventory (issue #3020, phase 1): intentionally committed unlike the other
+# `bun run docs:deps` reports above.
+!docs/Architecture/function-inventory.json
+!docs/Architecture/FUNCTION_INVENTORY.md
