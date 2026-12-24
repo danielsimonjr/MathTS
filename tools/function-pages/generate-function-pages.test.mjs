@@ -50,26 +50,40 @@ function twoCategoryInventory() {
   };
 }
 
-test('selectedFunctions covers every category, 46 trig + 225 regions + 98 wave-3', () => {
+const EXPECTED_PER_CATEGORY = {
+  'trigonometry/trig-dispatch': 46,
+  'geometry/regions': 225,
+  'core/types': 57,
+  'core/type-guards': 32,
+  'core/numeric': 10,
+  'core/factory-substrate': 7,
+  'core/special-functions': 1,
+  'core/decimal': 1,
+  'core/collections': 1,
+  'functions/finance': 28,
+  'functions/composite': 17,
+  'functions/support': 24,
+  'matrix/types': 9,
+  'matrix/bridge': 8,
+  'matrix/(root)': 1,
+  'expression/scalar-tree': 11,
+};
+
+test('selectedFunctions covers every category with the committed inventory counts', () => {
   const inventory = loadInventory();
   const functions = selectedFunctions(inventory);
-  equal(functions.length, 369);
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
-  ok(
-    functions.every((r) =>
-      [
-        'trigonometry/trig-dispatch',
-        'geometry/regions',
-        'functions/finance',
-        'functions/composite',
-        'functions/support',
-        'matrix/types',
-        'matrix/bridge',
-        'matrix/(root)',
-        'expression/scalar-tree',
-      ].includes(`${r.package}/${r.category}`)
-    )
+  const counts = {};
+  for (const r of functions) {
+    const key = `${r.package}/${r.category}`;
+    ok(key in EXPECTED_PER_CATEGORY, `unexpected category ${key}`);
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
+  deepEqual(counts, EXPECTED_PER_CATEGORY);
+  equal(
+    functions.length,
+    Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
+  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
 });
 
 test('fileStems disambiguates names that differ only by case', () => {

@@ -20,6 +20,10 @@ import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as geo from '@danielsimonjr/mathts-geometry';
+import * as core from '@danielsimonjr/mathts-core';
+import * as coreInternal from '@danielsimonjr/mathts-core/internal';
+import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
+import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as funcs from '@danielsimonjr/mathts-functions';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
@@ -43,13 +47,27 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: every trigonometry, geometry, functions, matrix
- * and expression export plus `Complex` and `BigNumber`. The body runs inside a `with` scope,
- * so a local `const`/`let` in an example (for instance `const hull = ...`) shadows a
- * same-named export instead of colliding with an injected parameter. `Math`, `Number`, `NaN`
- * and `Infinity` remain the function body's globals (the scope holds none of those names).
+ * Names available to every example block: the trigonometry, geometry, functions, matrix and
+ * expression exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`),
+ * plus `Complex` and `BigNumber`. When the root core surface and a core subpath export the same
+ * name, the root surface wins: every core-category example is written against it. The body runs
+ * inside a `with` scope, so a local `const`/`let` in an example shadows a same-named export
+ * instead of colliding with it. `Math`, `Number`, `NaN` and `Infinity` remain the function
+ * body's globals (the scope holds none of those names).
  */
-const scope = { ...trig, ...geo, ...mx, ...expr, ...funcs, Complex, BigNumber };
+const scope = {
+  ...coreInternal,
+  ...coreFactorySubstrate,
+  ...coreSpecial,
+  ...core,
+  ...trig,
+  ...geo,
+  ...mx,
+  ...expr,
+  ...funcs,
+  Complex,
+  BigNumber,
+};
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.

@@ -71,10 +71,11 @@
       "paths": ["functions/tests/trigonometry/circular", "trigonometry/src/trig-factories/circular"]
     },
     "collections": {
-      "reason": "Core defines and tests collection utilities. Functions tests collection inputs to matrix operations.",
+      "reason": "Core defines and tests collection utilities. Functions tests collection inputs to matrix operations. docs/reference/functions/core/collections holds their reference pages (#3020 wave 3).",
       "paths": [
         "core/src/collections",
         "core/tests/collections",
+        "docs/reference/functions/core/collections",
         "functions/tests/matrix-functions/shape/collections"
       ]
     },
@@ -102,8 +103,14 @@
       ]
     },
     "core": {
-      "reason": "Documentation, embedded help and benchmarks mirror the core package.",
-      "paths": ["core", "docs/core", "expression/src/embeddedDocs/core", "tools/benchmark/core"]
+      "reason": "Documentation, embedded help and benchmarks mirror the core package, and docs/reference/functions/core holds the core reference pages (#3020 wave 3).",
+      "paths": [
+        "core",
+        "docs/core",
+        "expression/src/embeddedDocs/core",
+        "tools/benchmark/core",
+        "docs/reference/functions/core"
+      ]
     },
     "data": {
       "reason": "Each parity report keeps its own data.",
@@ -192,6 +199,22 @@
       "reason": "geometry/src/regions holds the region implementations, and docs/reference/functions/geometry/regions holds their reference pages (#3020 wave 2).",
       "paths": ["docs/reference/functions/geometry/regions", "geometry/src/regions"]
     },
+    "type-guards": {
+      "reason": "core/src/type-guards holds the duck-typing guards, and docs/reference/functions/core/type-guards holds their reference pages (#3020 wave 3).",
+      "paths": ["core/src/type-guards", "docs/reference/functions/core/type-guards"]
+    },
+    "factory-substrate": {
+      "reason": "core/src/factory-substrate holds the shared factory runtime, and docs/reference/functions/core/factory-substrate holds its reference pages (#3020 wave 3).",
+      "paths": ["core/src/factory-substrate", "docs/reference/functions/core/factory-substrate"]
+    },
+    "special-functions": {
+      "reason": "core/src/special-functions holds the self-contained special-function kernels, and docs/reference/functions/core/special-functions holds their reference pages (#3020 wave 3).",
+      "paths": ["core/src/special-functions", "docs/reference/functions/core/special-functions"]
+    },
+    "decimal": {
+      "reason": "core/src/decimal holds the native decimal engine, and docs/reference/functions/core/decimal holds its reference pages (#3020 wave 3).",
+      "paths": ["core/src/decimal", "docs/reference/functions/core/decimal"]
+    },
     "golden": {
       "reason": "Assembly and functions keep separate golden test cases.",
       "paths": ["assembly/tests/golden", "functions/tests/golden"]
@@ -275,10 +298,11 @@
       ]
     },
     "numeric": {
-      "reason": "Core owns numeric utilities and their tests. Functions owns numerical algorithms and their typed wrappers. Embedded help mirrors the algorithms.",
+      "reason": "Core owns numeric utilities and their tests. Functions owns numerical algorithms and their typed wrappers. Embedded help mirrors the algorithms, and docs/reference/functions/core/numeric holds the core reference pages (#3020 wave 3).",
       "paths": [
         "core/src/numeric",
         "core/tests/numeric",
+        "docs/reference/functions/core/numeric",
         "expression/src/embeddedDocs/function/numeric",
         "functions/src/numeric",
         "functions/src/typed/numeric"
@@ -481,17 +505,25 @@
       "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
     },
     "types": {
-      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests. docs/reference/functions/matrix/types holds the matrix package's types reference pages (#3020).",
+      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests. docs/reference/functions/core/types and docs/reference/functions/matrix/types hold the core and matrix types reference pages (#3020 wave 3).",
       "paths": [
         "assembly/src/types",
         "compat/src/types",
         "compat/tests/types",
         "core/src/types",
         "core/tests/types",
+        "docs/reference/functions/core/types",
         "functions/types",
         "matrix/src/types",
         "matrix/tests/types",
         "docs/reference/functions/matrix/types"
+      ]
+    },
+    "i": {
+      "reason": "First-letter bucket folders for the core reference categories: docs/reference/functions/core/collections/i and docs/reference/functions/core/decimal/i each hold the single `i` page of one category (#3020 wave 3).",
+      "paths": [
+        "docs/reference/functions/core/collections/i",
+        "docs/reference/functions/core/decimal/i"
       ]
     },
     "units": {
