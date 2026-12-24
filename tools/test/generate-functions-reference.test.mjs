@@ -6,7 +6,17 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deriveDomains } from '../generate-functions-reference.mjs';
+import {
+  deriveDomains,
+  escapeMarkdownTableCell,
+  renderMarkdownTable,
+  formatInventoryClassification,
+  formatInventorySurfaces,
+  formatInventorySignature,
+  formatInventorySummary,
+  buildInventoryGapSection,
+  missingInventoryExports,
+} from '../generate-functions-reference.mjs';
 
 const doc = [
   '## Statistics',
@@ -74,4 +84,113 @@ test('the committed reference doc leaves no multiply-claimed export without an e
   const text = readFileSync(new URL('../../docs/reference/functions.md', import.meta.url), 'utf8');
   const { ambiguous } = deriveDomains(text, new Set(Object.keys(functions)));
   assert.deepEqual(ambiguous, []);
+});
+
+test('renderMarkdownTable pads columns like Prettier', () => {
+  assert.equal(
+    renderMarkdownTable(
+      ['Name', 'Surfaces'],
+      [
+        ['`add`', 'functions, expression'],
+        ['`x`', 'compat'],
+      ]
+    ),
+    [
+      '| Name  | Surfaces              |',
+      '| ----- | --------------------- |',
+      '| `add` | functions, expression |',
+      '| `x`   | compat                |',
+    ].join('\n')
+  );
+});
+
+test('escapeMarkdownTableCell escapes pipes, HTML, backticks and newlines', () => {
+  assert.equal(
+    escapeMarkdownTableCell('(x: number | string): Array<number>'),
+    '(x: number \\| string): Array&lt;number&gt;'
+  );
+  assert.equal(escapeMarkdownTableCell('a & b'), 'a &amp; b');
+  assert.equal(escapeMarkdownTableCell('a`b'), 'a&#96;b');
+  assert.equal(escapeMarkdownTableCell('a * b'), 'a \\* b');
+  assert.equal(escapeMarkdownTableCell('a\r\nb'), 'a b');
+  assert.equal(escapeMarkdownTableCell(null), '');
+});
+
+test('formatInventoryClassification names functions, aliases and helpers', () => {
+  assert.equal(
+    formatInventoryClassification({ classification: 'function', canonicalName: 'add' }),
+    'function'
+  );
+  assert.equal(
+    formatInventoryClassification({
+      classification: 'alias',
+      aliasOf: 'max',
+      canonicalName: 'amax',
+    }),
+    'alias of max'
+  );
+  assert.equal(
+    formatInventoryClassification({ classification: 'helper', canonicalName: 'BigNumber' }),
+    'helper'
+  );
+  assert.equal(formatInventoryClassification(null), 'helper');
+});
+
+test('formatInventorySurfaces maps record objects and gap arrays to short labels', () => {
+  assert.equal(
+    formatInventorySurfaces({ functionsExport: true, expressionScope: true, compatAll: false }),
+    'functions, expression'
+  );
+  assert.equal(
+    formatInventorySurfaces({ functionsExport: true, expressionScope: false, compatAll: true }),
+    'functions, compat'
+  );
+  assert.equal(formatInventorySurfaces(['expressionScope', 'compatAll']), 'expression, compat');
+  assert.equal(formatInventorySurfaces({ functionsExport: false }), 'none');
+});
+
+test('formatInventorySignature uses only the first signature and escapes it', () => {
+  assert.equal(
+    formatInventorySignature({
+      signatures: ['(x: number | Complex): number | Complex', '(x: string): string'],
+    }),
+    '(x: number \\| Complex): number \\| Complex'
+  );
+  assert.equal(formatInventorySignature({ signatures: [] }), '');
+  assert.equal(formatInventorySignature(null), '');
+});
+
+test('formatInventorySummary reports records and classification counts', () => {
+  assert.equal(
+    formatInventorySummary({
+      records: 7472,
+      byClassification: { function: 6580, alias: 431, helper: 461 },
+    }),
+    '7472 records: 6580 function, 431 alias, 461 helper.'
+  );
+});
+
+test('buildInventoryGapSection renders one row per non-functions name', () => {
+  const section = buildInventoryGapSection({
+    notFunctionsExports: [
+      { name: 'BigNumber', surfaces: ['expressionScope', 'compatAll'] },
+      { name: 'AccessorNode', surfaces: ['compatAll'] },
+    ],
+  });
+  assert.match(section, /^### Expression\/compat names that are not functions exports \(2\)/);
+  assert.match(section, /\| `BigNumber`\s*\| expression, compat \|/);
+  assert.match(section, /\| `AccessorNode`\s*\| compat\s*\|/);
+  assert.equal(buildInventoryGapSection({ notFunctionsExports: [] }), '');
+});
+
+test('missingInventoryExports reports runtime names absent from the inventory', () => {
+  const inventory = {
+    records: [
+      { name: 'add', surfaces: { functionsExport: true } },
+      { name: 'pi', surfaces: { functionsExport: false } },
+    ],
+  };
+  assert.deepEqual(missingInventoryExports(inventory, ['add', 'sin']), ['sin']);
+  assert.deepEqual(missingInventoryExports(inventory, ['add']), []);
+  assert.deepEqual(missingInventoryExports(null, ['add']), ['add']);
 });
