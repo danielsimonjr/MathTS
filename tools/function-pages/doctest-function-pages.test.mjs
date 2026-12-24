@@ -24,6 +24,9 @@ import * as core from '@danielsimonjr/mathts-core';
 import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
+import * as funcs from '@danielsimonjr/mathts-functions';
+import * as mx from '@danielsimonjr/mathts-matrix';
+import * as expr from '@danielsimonjr/mathts-expression';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
 
 /** The directory that holds this test file. */
@@ -44,11 +47,13 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: the trigonometry, geometry and core (root,
- * `/internal`, `/factory-substrate` and `/special`) exports plus `Complex` and `BigNumber`.
- * `Math`, `Number`, `NaN` and `Infinity` are already globals of the function body. When the
- * root core surface and a subpath surface export the same name, the root surface wins: every
- * core-category example is written against the root surface.
+ * Names available to every example block: the trigonometry, geometry, functions, matrix and
+ * expression exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`),
+ * plus `Complex` and `BigNumber`. When the root core surface and a core subpath export the same
+ * name, the root surface wins: every core-category example is written against it. The body runs
+ * inside a `with` scope, so a local `const`/`let` in an example shadows a same-named export
+ * instead of colliding with it. `Math`, `Number`, `NaN` and `Infinity` remain the function
+ * body's globals (the scope holds none of those names).
  */
 const scope = {
   ...coreInternal,
@@ -57,17 +62,12 @@ const scope = {
   ...core,
   ...trig,
   ...geo,
+  ...mx,
+  ...expr,
+  ...funcs,
   Complex,
   BigNumber,
 };
-
-/** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
-const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
-
-/** Sorted scope names, injected as function parameters in that order. */
-const NAMES = Object.keys(scope)
-  .filter((n) => IDENTIFIER.test(n))
-  .sort();
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.
@@ -241,8 +241,8 @@ function runBlock(block, label, failures) {
     throw new SyntaxError(`${label}: example statement starting at line ${startLine} is left open`);
   }
 
-  const runner = new Function(...NAMES, '__check', body.join('\n'));
-  runner(...NAMES.map((n) => scope[n]), (actual, expectedLiteral, loc) => {
+  const runner = new Function('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
+  runner(scope, (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
