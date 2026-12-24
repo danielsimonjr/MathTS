@@ -13,6 +13,7 @@ import {
   buildContext,
   bucketFunctions,
   checkPages,
+  fileStems,
   loadInventory,
   renderFactsBlock,
   selectedFunctions,
@@ -59,6 +60,8 @@ const EXPECTED_PER_CATEGORY = {
   'core/special-functions': 1,
   'core/decimal': 1,
   'core/collections': 1,
+  'statistics/descriptive-measures': 148,
+  'statistics/distribution-functions': 120,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -76,6 +79,14 @@ test('selectedFunctions covers every category with the committed inventory count
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
   ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+});
+
+test('fileStems disambiguates names that differ only by case', () => {
+  const stems = fileStems(['HadamardMatrix', 'hadamardMatrix', 'blockDiag']);
+  equal(stems.get('HadamardMatrix'), 'HadamardMatrix');
+  equal(stems.get('hadamardMatrix'), 'hadamardMatrix-2');
+  equal(stems.get('blockDiag'), 'blockDiag');
+  deepEqual([...fileStems(['a', 'b', 'c']).values()], ['a', 'b', 'c']);
 });
 
 test('bucketFunctions keeps every trig bucket within the direct-file limit', () => {

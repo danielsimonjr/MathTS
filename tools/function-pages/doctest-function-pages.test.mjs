@@ -12,7 +12,7 @@
  * Run with `node --test tools/function-pages/doctest-function-pages.test.mjs` after
  * `bun run build`.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -24,7 +24,11 @@ import * as core from '@danielsimonjr/mathts-core';
 import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
+import * as stats from '@danielsimonjr/mathts-statistics';
+import * as functions from '@danielsimonjr/mathts-functions';
 import { BigNumber, Complex } from '@danielsimonjr/mathts-core';
+
+import { CATEGORIES, loadInventory, selectedFunctions } from './generate-function-pages.mjs';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -60,6 +64,32 @@ const scope = {
   Complex,
   BigNumber,
 };
+
+/**
+ * Every documented function name must resolve in the doc-test scope. The statistics
+ * categories export from the statistics package root, except the CDF-lib and scipy-family
+ * inverses that only the functions package surfaces; those fall back to it. Names already
+ * in the scope above (the trigonometry, geometry and core surfaces) are left alone so the
+ * existing pages keep running against the surface they document.
+ */
+const wanted = new Set(CATEGORIES);
+const documentedNames = selectedFunctions(loadInventory())
+  .filter((r) => wanted.has(`${r.package}/${r.category}`))
+  .map((r) => r.name);
+for (const name of documentedNames) {
+  if (!(name in scope)) {
+    scope[name] = stats[name] ?? functions[name];
+  }
+}
+
+// The distribution objects (`normalDist(0, 1)`, `gammaDist(2)`, ...) that the
+// distribution-transform and factory pages demonstrate alongside. No existing
+// scope key ends in `Dist`, so the statistics package's object wins cleanly.
+for (const name of Object.keys(stats)) {
+  if (name.endsWith('Dist') && !(name in scope)) {
+    scope[name] = stats[name];
+  }
+}
 
 /** The scope keys that are valid JavaScript identifiers and can be passed as parameters. */
 const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
@@ -262,4 +292,26 @@ test('every function-page example matches its // => value', () => {
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
+});
+
+test('every documented function name resolves in the doc-test scope', () => {
+  for (const name of documentedNames) {
+    assert.ok(
+      scope[name] !== undefined,
+      `${name} is documented but missing from the doc-test scope`
+    );
+  }
+});
+
+test('every relative Markdown link inside a page resolves to a page file', () => {
+  const failures = [];
+  for (const page of discoverPages(PAGES_ROOT)) {
+    const md = readFileSync(page, 'utf8');
+    const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
+    for (const match of md.matchAll(/\]\(([^)#]+\.md)\)/g)) {
+      const target = join(dirname(page), decodeURIComponent(match[1]));
+      if (!existsSync(target)) failures.push(`${rel} -> ${match[1]}`);
+    }
+  }
+  assert.deepEqual(failures, [], `${failures.length} broken page link(s)`);
 });
