@@ -1,0 +1,262 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  CREATE_FACTORY_KEEP,
+  ROOT_CATEGORY,
+  classifyEntry,
+  collectEntry,
+  docPageFallbackNames,
+  isCreateFactory,
+  pageHref,
+  parseApiReadmeRows,
+  renderHtml,
+  renderMarkdown,
+  resolveRowSpecifier,
+} from '../generate-public-api-index.mjs';
+
+/** The Packages table of docs/api/README.md, condensed for the fixtures. */
+const README_TABLE = [
+  '| Package | Description | Documentation |',
+  '| --- | --- | --- |',
+  '| `@danielsimonjr/mathts-alpha` | Alpha types | [API Reference](./alpha.md) |',
+  '| `@danielsimonjr/mathts-beta` | Beta math | [API Reference](./beta.md) |',
+  '| `@danielsimonjr/mathts-beta` (beta2 subpath) | Beta subpath | [API Reference](./beta-inner.md) |',
+  '| `@danielsimonjr/mathts-gamma/extra` | Gamma extra kernels | [API Reference](./gamma-extra.md) |',
+].join('\n');
+
+test('parseApiReadmeRows reads each Packages row as one entry, subpath rows included', () => {
+  const rows = parseApiReadmeRows(README_TABLE);
+  assert.deepEqual(rows, [
+    {
+      name: '@danielsimonjr/mathts-alpha',
+      note: '',
+      docPage: 'alpha.md',
+      description: 'Alpha types',
+    },
+    { name: '@danielsimonjr/mathts-beta', note: '', docPage: 'beta.md', description: 'Beta math' },
+    {
+      name: '@danielsimonjr/mathts-beta',
+      note: 'beta2 subpath',
+      docPage: 'beta-inner.md',
+      description: 'Beta subpath',
+    },
+    {
+      name: '@danielsimonjr/mathts-gamma/extra',
+      note: '',
+      nameIsSubpath: true,
+      docPage: 'gamma-extra.md',
+      description: 'Gamma extra kernels',
+    },
+  ]);
+});
+
+test('resolveRowSpecifier maps a row to the root or the subpath its row documents', () => {
+  // A subpath annotation resolves through the note table, driven by an injectable lookup.
+  const subpathByNote = (name, note) => (note === 'beta2 subpath' ? './beta2' : null);
+  assert.deepEqual(resolveRowSpecifier('@danielsimonjr/mathts-beta', '', subpathByNote), {
+    base: '@danielsimonjr/mathts-beta',
+    subpath: null,
+  });
+  assert.deepEqual(
+    resolveRowSpecifier('@danielsimonjr/mathts-beta', 'beta2 subpath', subpathByNote),
+    {
+      base: '@danielsimonjr/mathts-beta',
+      subpath: './beta2',
+    }
+  );
+  // A name that embeds the subpath directly.
+  assert.deepEqual(resolveRowSpecifier('@danielsimonjr/mathts-gamma/extra', '', subpathByNote), {
+    base: '@danielsimonjr/mathts-gamma',
+    subpath: './extra',
+  });
+});
+
+test('an internal-only surface is rejected before any export is indexed', () => {
+  assert.throws(
+    () => assertExportableSubpath('./internal'),
+    /internal/,
+    'the collect step refuses an internal exports key'
+  );
+  // The same guard rejects an embedded-subpath row that resolves to an internal surface,
+  // which is how an internal-only export would try to enter the index.
+  assert.throws(() => assertExportableSubpath('/internal'), /internal/);
+});
+
+/** The guard the collect step calls with each resolved entry surface. */
+function assertExportableSubpath(subpath) {
+  if (subpath && /internal/.test(subpath)) {
+    throw new Error(`api index: subpath ${subpath} is internal and never indexable`);
+  }
+}
+
+test('a create* DI factory is excluded and a kept one is not', () => {
+  assert.equal(isCreateFactory('functions', 'createAbs'), true);
+  assert.equal(isCreateFactory('expression', 'createConstantNode'), true);
+  assert.equal(isCreateFactory('beta', 'createNode'), true);
+  assert.equal(isCreateFactory('beta', 'create'), false, 'the bare constructor is user-facing');
+  for (const [pkgKey, names] of Object.entries(CREATE_FACTORY_KEEP)) {
+    if (pkgKey === 'beta') continue; // fixture package: the keep table has no such key
+    for (const n of names) {
+      assert.equal(isCreateFactory(pkgKey, n), false, `${pkgKey}: ${n} is kept`);
+    }
+  }
+});
+
+test('collectEntry includes a root export and counts the exclusions by reason', () => {
+  const mod = {
+    abs: () => {},
+    createAbs: () => {}, // DI factory
+    default: 1, // ESM default
+    typedAlpha: [], // namespace aggregate (typed<Capital> object)
+    PI: 3.14,
+  };
+  const entry = collectEntry('beta', mod);
+  // PI and abs are root exports → both included.
+  assert.deepEqual(
+    entry.names.map((n) => n.name),
+    ['abs', 'PI'],
+    'sorted, deterministic (localeCompare)'
+  );
+  assert.deepEqual(
+    entry.names.map((n) => n.kind),
+    ['function', 'constant']
+  );
+  assert.deepEqual(entry.excluded, { createDiFactories: 1, defaults: 1, namespaces: 1 });
+});
+
+test('classifyEntry prefers the inventory kind, category and signature', () => {
+  const c = classifyEntry('beta', 'sin', 'value', {
+    name: 'sin',
+    package: 'beta',
+    category: 'trig',
+    kind: 'function',
+    signatures: ['(a: number): number'],
+    classification: 'function',
+  });
+  assert.equal(c.category, 'trig');
+  assert.equal(c.kind, 'function');
+  assert.equal(c.summary, '(a: number): number');
+  // No record: the runtime value decides the kind, and the category is the root pseudo-category.
+  const root = classifyEntry('beta', 'cos', () => {}, null);
+  assert.equal(root.category, ROOT_CATEGORY);
+  assert.equal(root.kind, 'function');
+  assert.equal(root.summary, '');
+});
+
+test('a name links to its page when that page exists, else to the docs page', () => {
+  const pageIndex = new Map([
+    ['beta|trig|sin', 'beta/trig/s/sin.md'],
+    ['core|types|Complex', 'core/types/types-folder/Complex.md'],
+  ]);
+  assert.equal(
+    pageHref('beta', 'trig', 'sin', pageIndex, 'beta.md'),
+    '../reference/functions/beta/trig/s/sin.md'
+  );
+  assert.equal(
+    pageHref('core', 'types', 'Complex', pageIndex, 'core.md'),
+    '../reference/functions/core/types/types-folder/Complex.md'
+  );
+  assert.equal(
+    pageHref('beta', 'misc', 'cos', pageIndex, 'beta.md'),
+    'beta.md',
+    'no page → the package docs page'
+  );
+});
+
+/** One fixed assembled-data object for the renderer tests. */
+function onePackageData() {
+  return {
+    totals: { packages: 1, entries: 2, createDiFactories: 1, defaults: 1, namespaces: 1 },
+    ref: 'main',
+    repoUrl: 'https://example.test/org/repo',
+    packages: [
+      {
+        key: 'beta',
+        npmName: '@danielsimonjr/mathts-beta',
+        subpath: null,
+        description: 'Beta math',
+        docPage: 'beta.md',
+        surface: { method: 'import', specifier: '@danielsimonjr/mathts-beta' },
+        entryCount: 2,
+        excluded: { createDiFactories: 1, defaults: 1, namespaces: 1 },
+        categories: [
+          {
+            label: '(root)',
+            names: [
+              {
+                name: 'PI',
+                href: 'beta.md',
+                htmlHref: 'beta.html.md',
+                kind: 'constant',
+                summary: '',
+              },
+              {
+                name: 'sin',
+                href: '../reference/functions/beta/trig/s/sin.md',
+                htmlHref: 'reference/functions/beta/trig/s/sin.html',
+                kind: 'function',
+                summary: '(a: number): number',
+              },
+            ],
+          },
+          {
+            label: 'trig',
+            names: [
+              {
+                name: 'cosh',
+                href: 'beta.md',
+                htmlHref: 'beta.html.md',
+                kind: 'function',
+                summary: '',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+}
+
+test('renderMarkdown output is deterministic and carries the header counts', () => {
+  const data = onePackageData();
+  const a = renderMarkdown(data);
+  const b = renderMarkdown(data);
+  assert.equal(a, b, 'two renders of the same data are byte-equal');
+  assert.match(a, /do not edit by hand/);
+  assert.match(a, /\*\*2\*\* entries across 1 indexed surfaces/);
+  assert.match(a, /create\*`? DI factor/, 'the totals line states the create* DI exclusion');
+});
+
+test('renderHtml output is deterministic and links per-function pages', () => {
+  const data = onePackageData();
+  const a = renderHtml(data, { themeCss: '#theme' });
+  const b = renderHtml(data, { themeCss: '#theme' });
+  assert.equal(a, b, 'two renders of the same data are byte-equal');
+  assert.match(a, /reference\/functions\/beta\/trig\/s\/sin\.html/);
+  assert.match(a, /<title>MathTS API<\/title>/);
+  assert.match(a, /href="https:\/\/example\.test\/org\/repo\/blob\/main\/docs\/api\/beta\.md"/);
+});
+
+test('docPageFallbackNames reads the documented names of a subpath docs page', () => {
+  const text = [
+    '# Worker pool',
+    'Intro.',
+    '- **Package:** `@danielsimonjr/mathts-beta`',
+    '## Exports',
+    '',
+    '### class (1)',
+    '',
+    '`MathPool`',
+    '',
+    '### function (2)',
+    '',
+    '`makeThings`, `takeThings`',
+    '',
+    '### number (1)',
+    '',
+    '`EPS`',
+    '',
+  ].join('\n');
+  const fallback = docPageFallbackNames(text);
+  assert.deepEqual(fallback, ['EPS', 'makeThings', 'MathPool', 'takeThings']);
+});

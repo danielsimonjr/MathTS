@@ -1,0 +1,760 @@
+#!/usr/bin/env node
+/**
+ * Generate (and CI-check) the public API index: every export a user can import from the
+ * public packages, plus the site page that renders the same data.
+ *
+ *   node tools/generate-public-api-index.mjs            # (re)write docs/api/API.md
+ *   node tools/generate-public-api-index.mjs --check    # fail when docs/api/API.md is stale (CI)
+ *   node tools/generate-public-api-index.mjs --out=site [--html-only]
+ *                                                       # also/only write <out>/API.html (site build)
+ *
+ * The 26 indexed surfaces are the 24 public workspace packages that docs/api/README.md
+ * lists plus the two documented public subpath rows (the `./kernels` subpath of statistics
+ * and the worker-pool row of parallel). Each surface's export list is the runtime namespace
+ * of its built entry:
+ *
+ * - a package row imports the `.` entry;
+ * - a subpath row imports the subpath entry; when that entry cannot run on the host (the
+ *   `./worker` bundle runs only as a worker script), the row falls back to the names its
+ *   docs page documents, intersected with the base package's `.` namespace.
+ *
+ * Excluded from the index, each with a counted reason:
+ *
+ * - `create*` dependency-injection factories of the factory-injected (mathjs-style)
+ *   path. The user-facing constructors named in {@link CREATE_FACTORY_KEEP} are kept;
+ * - exports that only an internal surface (`./internal` or similar) exposes — the guard
+ *   {@link assertExportableSubpath} refuses to index one;
+ * - the ESM `default` re-exports;
+ * - `typed<Capital>` namespace aggregates (namespace objects whose members are already
+ *   listed as individual exports).
+ *
+ * Each export links to its per-function page under docs/reference/functions/ when the
+ * function-pages tooling generated one, otherwise to the package's docs/api page. A name's
+ * category, kind and first signature come from the committed inventory
+ * (docs/Architecture/function-inventory.json) when it holds the name, otherwise from the
+ * runtime value.
+ *
+ * The Markdown output is formatted with the repository Prettier configuration, so the
+ * committed file is `format:check`-clean and `--check` is a byte-equal comparison.
+ */
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DEFAULT_REF, DEFAULT_REPO_FILE, NPM_PACKAGE_PAGE, repositoryUrl } from './site-config.mjs';
+import { simplifyType } from './function-pages/generate-function-pages.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REPO = resolve(HERE, '..');
+
+/** Default repository-relative paths, each overridable by the CLI flag of the same stem. */
+const DEFAULT_API_DIR = 'docs/api';
+const DEFAULT_PAGES_ROOT = 'docs/reference/functions';
+const DEFAULT_INVENTORY = 'docs/Architecture/function-inventory.json';
+
+/** The npm package name of a row or manifest, without any subpath. */
+function baseNameOf(name) {
+  const m = name.match(/^(@[^/]+\/[^/]+)/);
+  return m ? m[1] : name;
+}
+
+/**
+ * `create*` exports that are genuine user-facing constructors or builders, documented as
+ * public API, and never receive an injected dependency scope. Key: the workspace directory
+ * basename; value: the exported names to keep. Every other name matching /^create[A-Z]/ is
+ * a factory-injection factory of the mathjs-style path and is excluded.
+ */
+export const CREATE_FACTORY_KEEP = {
+  core: [
+    'create', // the factory-substrate factory runner: create(factories, scope)
+    'createFactory', // documented factory-scope creator (factory pattern, repo CLAUDE.md)
+    'createIndexError', // plain constructor: (index, min?, max?)
+    'createMathTSTyped', // documented typed-function builder (repo CLAUDE.md, core docs)
+    'createRangeClass', // documented companion of the `Range` model (docs/api/core.md)
+    'createSeededRng', // documented RNG constructor with a usage example (docs/api/core.md)
+    'createSeededRngFromState', // the state-rehydrate companion of createSeededRng
+    'createTypedFunction', // isolated typed-function builder, the `core` shape of typed's create
+  ],
+  matrix: [
+    // Backend constructors taking options objects, not injected dependency scopes.
+    'createBackendManager',
+    'createGPUMatrixBackend',
+    'createParallelBackend',
+    'createSyncManager',
+    'createWASMBackend',
+  ],
+  parallel: [
+    // User-facing zero-copy helpers (documented in docs/api/parallel-workerpool.md).
+    'createSharedBuffer',
+    'createSharedFloat64Array',
+  ],
+  workbook: ['createExecutor'], // documented convenience constructor (docs/api/workbook.md)
+  plot: ['createMesh', 'createSpace'], // documented mesh/space builders (docs/api/plot.md)
+  evaluator: ['createEvaluate'], // documented standalone-evaluator builder (docs/api/evaluator.md)
+  'typed-function': [
+    'create', // isolated dispatcher instance (documented in the package header)
+    // Type-system helpers documented as public API (docs/Architecture/API.md).
+    'createRobustSubtypeTest',
+    'createRobustTypeDef',
+    'createRobustTypeTest',
+    'createSafeConversion',
+    'createSafeConversionDef',
+    'createSymbolTypeDef',
+    'createSymbolTypeTest',
+  ],
+  compat: ['create'], // the create(all) constructor of the mathjs compatibility surface
+};
+
+/** The pseudo-category of a package's top-level exports that no inventory record claims. */
+export const ROOT_CATEGORY = '(root)';
+
+/** Parse the Packages table of docs/api/README.md into indexable rows. */
+export function parseApiReadmeRows(text) {
+  const rows = [];
+  for (const line of text.split('\n')) {
+    const t = line.trim();
+    if (!t.startsWith('|') || /^[\s:|-]+$/.test(t)) continue;
+    const cells = t
+      .replace(/^\||\|$/g, '')
+      .split(/(?<!\\)\|/)
+      .map((c) => c.trim());
+    const nameMatch = cells[0]?.match(/`([^`]+)`/);
+    if (!nameMatch) continue;
+    const name = nameMatch[1];
+    if (!name.startsWith('@')) continue;
+    const docMatch = cells[2]?.match(/\]\(([^)]+)\)/);
+    const note = cells[0]
+      .replace(nameMatch[0], '')
+      .replace(/^[\s(]+|[\s)]+$/g, '')
+      .trim();
+    const row = {
+      name,
+      note,
+      docPage: docMatch ? docMatch[1].replace(/^\.\//, '') : null,
+      description: (cells[1] ?? '').trim(),
+    };
+    if (/^@[^/]+\/[^/]+\/[^/]+$/.test(name)) row.nameIsSubpath = true;
+    rows.push(row);
+  }
+  return rows;
+}
+
+/**
+ * Resolve a row to its import target. `subpathByNote` is the note→exports-key lookup the
+ * caller builds from the manifests (one place, driven by package.json).
+ */
+export function resolveRowSpecifier(name, note, subpathByNote) {
+  const split = name.match(/^(@[^/]+\/[^/]+)\/(.+)$/);
+  if (split) {
+    return { base: split[1], subpath: assertExportableSubpath(`./${split[2]}`) };
+  }
+  if (note) {
+    const subpath = subpathByNote?.(name, note);
+    if (subpath) return { base: name, subpath: assertExportableSubpath(subpath) };
+  }
+  return { base: baseNameOf(name), subpath: null };
+}
+
+/** Refuse to index an internal surface; `./package.json` and other non-code keys too. */
+export function assertExportableSubpath(subpath) {
+  if (/internal/.test(subpath) || subpath === './package.json') {
+    throw new Error(`api index: subpath "${subpath}" is internal and never indexable`);
+  }
+  return subpath;
+}
+
+/**
+ * Is this name a `create*` dependency-injection factory on the given package (excluded),
+ * or a kept user-facing constructor? `pkgKey` is the workspace directory basename.
+ */
+export function isCreateFactory(pkgKey, name) {
+  if (!/^create[A-Z]/.test(name)) return false;
+  if (name === 'create') return false;
+  return !CREATE_FACTORY_KEEP[pkgKey]?.includes(name);
+}
+
+/** Kind of an export from its runtime value when the inventory has no record for it. */
+export function classifyKind(value) {
+  if (typeof value === 'function') {
+    const proto = value.prototype;
+    if (proto && Object.getOwnPropertyNames(proto).filter((k) => k !== 'constructor').length > 0) {
+      return 'class';
+    }
+    return 'function';
+  }
+  return 'constant';
+}
+
+/** An export record's display kind, inventory first, runtime value second. */
+function kindOf(record, value) {
+  if (record?.classification === 'alias') return 'alias';
+  if (record?.kind) return record.kind;
+  return classifyKind(value);
+}
+
+/**
+ * Category, kind and summary for one export. The committed inventory has the category,
+ * the kind and the first signature; the runtime value fills in when it does not.
+ *
+ * @param {string} pkgKey workspace directory basename (carried for callers; the rules
+ *   below read only the record)
+ * @param {string} name export name
+ * @param {unknown} value the runtime value
+ * @param {object|null} record the inventory record, or null
+ * @returns {{category: string, kind: string, summary: string}}
+ */
+export function classifyEntry(pkgKey, name, value, record) {
+  void pkgKey;
+  void name;
+  const category = record?.category ?? ROOT_CATEGORY;
+  const kind = kindOf(record, value);
+  const signatures = Array.isArray(record?.signatures) ? record.signatures : [];
+  const summary = signatures[0] ? simplifyType(String(signatures[0])) : '';
+  return { category, kind, summary };
+}
+
+/**
+ * Collect the raw indexable names of one built entry namespace, with the exclusion counts.
+ * Sorted; deterministic.
+ */
+export function collectEntry(pkgKey, mod) {
+  const names = [];
+  const excluded = { createDiFactories: 0, defaults: 0, namespaces: 0 };
+  for (const name of Object.keys(mod)) {
+    const value = mod[name];
+    if (name === 'default') {
+      excluded.defaults++;
+      continue;
+    }
+    if (/^typed[A-Z]/.test(name) && value && typeof value === 'object') {
+      excluded.namespaces++;
+      continue;
+    }
+    if (isCreateFactory(pkgKey, name) && typeof value === 'function') {
+      excluded.createDiFactories++;
+      continue;
+    }
+    names.push({ name, kind: classifyKind(value) });
+  }
+  names.sort((a, b) => a.name.localeCompare(b.name));
+  return { names, excluded };
+}
+
+/** The documented export names of a subpath docs page (its `## Exports` section). */
+export function docPageFallbackNames(docText) {
+  const idx = docText.indexOf('## Exports');
+  const section = idx === -1 ? '' : docText.slice(idx);
+  const names = new Set();
+  for (const line of section.split('\n')) {
+    if (line.startsWith('#')) continue;
+    for (const m of line.matchAll(/`([A-Za-z_$][\w$]*)`/g)) names.add(m[1]);
+  }
+  return [...names].sort((a, b) => a.localeCompare(b));
+}
+
+/** Markdown link for the export name: its function page, or the package docs page. */
+export function pageHref(pkgKey, category, name, pageIndex, docPage) {
+  const rel = pageIndex.get(`${pkgKey}|${category}|${name}`) ?? pageIndex.get(name);
+  if (rel) return `../reference/functions/${rel}`;
+  return docPage ?? '';
+}
+
+/**
+ * Build the name→page map from the function-pages category indexes, keyed both by
+ * `<pkg>|<cat>|<name>` and, at the plain-name key, by a page whose name is unique across
+ * the whole pages root (an export name with a single page anywhere links it).
+ */
+export function buildPageIndexMap(pagesRoot) {
+  const map = new Map();
+  const counts = new Map(); // plain name → number of pages that carry it
+  const walk = (dir, rel) => {
+    for (const ent of readdirSync(dir, { withFileTypes: true })) {
+      const abs = join(dir, ent.name);
+      const relChild = rel ? `${rel}/${ent.name}` : ent.name;
+      if (ent.isDirectory()) walk(abs, relChild);
+      else if (ent.isFile() && ent.name === 'index.md') {
+        const parts = relChild.split('/');
+        if (parts.length !== 3 || parts[2] !== 'index.md') continue; // <pkg>/<cat>/index.md only
+        const pkg = parts[0];
+        const cat = parts[1];
+        for (const line of readFileSync(abs, 'utf8').split('\n')) {
+          const m = line.match(/^- \[`([^`]+)`\]\(([^)]+\.md)\)$/);
+          if (!m) continue;
+          const name = m[1];
+          const target = m[2];
+          map.set(`${pkg}|${cat}|${name}`, `${rel}/${target}`);
+          counts.set(name, (counts.get(name) ?? 0) + 1);
+        }
+      }
+    }
+  };
+  walk(pagesRoot, '');
+  for (const [name, count] of counts) {
+    if (count === 1) {
+      for (const [key, rel] of map) {
+        if (key.endsWith(`|${name}`)) map.set(name, rel);
+      }
+    }
+  }
+  return map;
+}
+
+/**
+ * Format generated Markdown with the repository Prettier configuration (the pattern the
+ * function-pages generator uses, so the result is `format:check`-clean).
+ */
+async function formatMarkdown(content, path) {
+  const prettier = await import('prettier');
+  const config = (await prettier.resolveConfig(path)) ?? {};
+  return prettier.format(content, { ...config, filepath: path });
+}
+
+const norm = (s) => s.replace(/\r\n/g, '\n');
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+/** Workspace directory basenames keyed by npm package name, read from the manifests. */
+function workspaceNameMap(wsDirs) {
+  const map = new Map();
+  for (const dir of wsDirs) {
+    const name = JSON.parse(readFileSync(join(REPO, dir, 'package.json'), 'utf8')).name;
+    map.set(name, basename(dir));
+  }
+  return map;
+}
+
+/** Expand the root package.json workspaces globs into directory names. */
+function expandWorkspaces(patterns) {
+  const dirs = [];
+  for (const pattern of patterns) {
+    if (pattern.endsWith('/*')) {
+      const parent = pattern.slice(0, -2);
+      for (const ent of readdirSync(join(REPO, parent), { withFileTypes: true })) {
+        if (ent.isDirectory() && existsSync(join(REPO, parent, ent.name, 'package.json'))) {
+          dirs.push(`${parent}/${ent.name}`);
+        }
+      }
+    } else if (existsSync(join(REPO, pattern, 'package.json'))) {
+      dirs.push(pattern);
+    }
+  }
+  return dirs;
+}
+
+/**
+ * Resolve every README row to `{ base, subpath, docPage, description }`. The subpath by
+ * note comes from the base manifest: a note row documents the base package's single
+ * non-"." code subpath whose docs page the row points at. Internal and `./package.json`
+ * keys never qualify, and the row's own doc page must match the subpath's docs page.
+ */
+function resolveRows(rawRows, wsDirs) {
+  const rows = [];
+  const seen = new Set();
+  for (const raw of rawRows) {
+    let subpathByNote = null;
+    if (raw.note) {
+      const baseDir = resolve(REPO, dirForBase(wsDirs, baseNameOf(raw.name)));
+      const manifest = JSON.parse(readFileSync(join(baseDir, 'package.json'), 'utf8'));
+      const codeKeys = Object.keys(manifest.exports ?? {})
+        .filter((k) => k !== '.' && k !== './package.json' && !/internal/i.test(k))
+        .sort();
+      subpathByNote = (_name, _note) => (codeKeys.length === 1 ? codeKeys[0] : null);
+    }
+    const { base, subpath } = resolveRowSpecifier(raw.name, raw.note, subpathByNote);
+    const id = `${base}${subpath ?? ''}`;
+    if (seen.has(id)) {
+      throw new Error(`api index: README resolves two rows to the same entry surface (${id})`);
+    }
+    seen.add(id);
+    rows.push({ ...raw, base, subpath });
+  }
+  return rows;
+}
+
+/** The workspace directory of a base npm package name. */
+function dirForBase(wsDirs, baseName) {
+  for (const dir of wsDirs) {
+    if (JSON.parse(readFileSync(join(REPO, dir, 'package.json'), 'utf8')).name === baseName) {
+      return dir;
+    }
+  }
+  throw new Error(`api index: no workspace directory for ${baseName}`);
+}
+
+/** Load the committed inventory, keyed for the per-export lookup. */
+function loadInventory(inventoryPath) {
+  const raw = JSON.parse(readFileSync(inventoryPath, 'utf8'));
+  const byKey = new Map(); // `<package>|<name>` → record
+  const fallback = new Map(); // name → records, for a name another package re-exports
+  for (const rec of raw.records) {
+    if (!rec.package || rec.package === '(unresolved)') continue;
+    if (!byKey.has(`${rec.package}|${rec.name}`)) byKey.set(`${rec.package}|${rec.name}`, rec);
+    if (!fallback.has(rec.name)) fallback.set(rec.name, []);
+    fallback.get(rec.name).push(rec);
+  }
+  return { byKey, fallback };
+}
+
+/**
+ * Build the assembled data object both renderers consume. Deterministic: every list is
+ * sorted and every fact comes from the built namespaces, the manifests, the committed
+ * inventory or the committed function pages.
+ */
+async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl }) {
+  const packages = [];
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const { entry, method, names, excluded } = mods.get(i);
+    const pkgKey = npmNameToKey.get(row.base);
+    const byCategory = new Map();
+    for (const { name } of names) {
+      const value = entry[name];
+      const direct = inventory.byKey.get(`${pkgKey}|${name}`);
+      const record =
+        direct ??
+        (inventory.fallback.get(name) ?? []).find((r) => r.surfaces?.functionsExport) ??
+        null;
+      const { category, kind, summary } = classifyEntry(pkgKey, name, value, record);
+      if (!byCategory.has(category)) byCategory.set(category, []);
+      byCategory.get(category).push({
+        name,
+        kind,
+        summary,
+        href: pageHref(pkgKey, category, name, pageIndex, row.docPage),
+      });
+    }
+    const categories = [...byCategory.entries()]
+      .sort(([a], [b]) => {
+        if (a === ROOT_CATEGORY) return -1;
+        if (b === ROOT_CATEGORY) return 1;
+        return a.localeCompare(b);
+      })
+      .map(([label, list]) => ({ label, names: list }));
+    packages.push({
+      key: pkgKey,
+      npmName: row.base,
+      subpath: row.subpath ?? null,
+      description: row.description,
+      docPage: row.docPage,
+      surface: { method, specifier: row.subpath ? `${row.base}${row.subpath}` : row.base },
+      entryCount: categories.reduce((s, c) => s + c.names.length, 0),
+      excluded,
+      categories,
+    });
+  }
+  const totals = {
+    packages: rows.length,
+    entries: packages.reduce((s, p) => s + p.entryCount, 0),
+    createDiFactories: packages.reduce((s, p) => s + p.excluded.createDiFactories, 0),
+    namespaces: packages.reduce((s, p) => s + p.excluded.namespaces, 0),
+    defaults: packages.reduce((s, p) => s + p.excluded.defaults, 0),
+  };
+  return { totals, packages, ref, repoUrl };
+}
+
+/** Import every resolved row and collect its raw indexable names. */
+async function loadRowMods(rows, npmNameToKey, apiDir) {
+  const mods = new Map();
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    let entry;
+    let method = 'import';
+    let names;
+    let excluded;
+    if (!row.subpath) {
+      entry = await import(row.base);
+    } else {
+      const spec = `${row.base}${row.subpath}`;
+      try {
+        entry = await import(spec);
+      } catch (err) {
+        // A subpath bundle the host cannot run (the worker script): the names its docs
+        // page documents, intersected with the base package's `.` namespace.
+        if (!row.docPage) {
+          throw new Error(
+            `api index: cannot import ${spec} and the row names no docs page for a fallback` +
+              ` (${String(err?.message ?? err)})`
+          );
+        }
+        const docText = readFileSync(join(apiDir, row.docPage), 'utf8');
+        const base = await import(row.base);
+        const baseKeys = new Set(Object.keys(base));
+        const plain = docPageFallbackNames(docText).filter((n) => baseKeys.has(n));
+        names = plain.map((n) => ({ name: n, kind: undefined }));
+        entry = Object.fromEntries(plain.map((n) => [n, base[n]]));
+        method = 'doc-page';
+        excluded = { createDiFactories: 0, defaults: 0, namespaces: 0 };
+      }
+    }
+    if (method === 'import') {
+      const collected = collectEntry(npmNameToKey.get(row.base), entry);
+      names = collected.names;
+      excluded = collected.excluded;
+    }
+    mods.set(i, { entry, method, names, excluded });
+  }
+  return mods;
+}
+
+/** Render the assembled data as the Markdown API index. */
+export function renderMarkdown(data) {
+  const { totals, packages, repoUrl, ref } = data;
+  const lines = [];
+  lines.push('# MathTS public API index');
+  lines.push('');
+  lines.push('> **Generated** — do not edit by hand. `bun run docs:api-index` regenerates this');
+  lines.push('> file and `node tools/generate-public-api-index.mjs --check` fails CI on drift.');
+  lines.push('> Every export reachable from the `.` entry point of each public package that');
+  lines.push('> [docs/api/README.md](./README.md) lists is here, with the two documented public');
+  lines.push('> subpath rows. Excluded, each with a counted reason: `create*` DI factories of');
+  lines.push('> the factory-injected (mathjs-style) path, exports that only an internal surface');
+  lines.push('> exposes, the ESM `default` re-exports, and `typed<Capital>` namespace aggregates');
+  lines.push('> whose members are listed individually. An export links to its per-function page');
+  lines.push('> under docs/reference/functions when one exists, otherwise to the package docs');
+  lines.push('> page.');
+  lines.push('');
+  lines.push(
+    `Totals: **${totals.entries.toLocaleString('en-US')}** entries across ${totals.packages} indexed surfaces. Excluded: ${totals.createDiFactories.toLocaleString('en-US')} \`create*\` DI factories, ${totals.namespaces} namespace aggregates, ${totals.defaults} \`default\` re-exports.`
+  );
+  lines.push('');
+  for (const pkg of packages) {
+    const heading = pkg.subpath ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '/')}` : pkg.npmName;
+    lines.push(`## ${heading}`);
+    lines.push('');
+    if (pkg.description) {
+      lines.push(pkg.description);
+      lines.push('');
+    }
+    const methodNote =
+      pkg.surface.method === 'doc-page'
+        ? `Documented worker surface: the names the row's docs page lists, read against the package namespace. Excluded here: ${pkg.excluded.createDiFactories} \`create*\` DI factories, ${pkg.excluded.namespaces} namespace aggregates, ${pkg.excluded.defaults} \`default\` re-exports.`
+        : `Root exports: ${pkg.entryCount.toLocaleString('en-US')}. Excluded here: ${pkg.excluded.createDiFactories} \`create*\` DI factories, ${pkg.excluded.namespaces} namespace aggregates, ${pkg.excluded.defaults} \`default\` re-exports.`;
+    lines.push(methodNote);
+    lines.push('');
+    for (const cat of pkg.categories) {
+      lines.push(`### ${cat.label} (${cat.names.length.toLocaleString('en-US')})`);
+      lines.push('');
+      for (const n of cat.names) {
+        const sig = n.summary ? ` · \`${n.summary}\`` : '';
+        lines.push(`- [\`${n.name}\`](${n.href}) · ${n.kind}${sig}`);
+      }
+      lines.push('');
+    }
+  }
+  lines.push(
+    `Generated from the built packages (repository [${repoUrl}](${repoUrl}), branch ${ref}); regenerate with \`bun run docs:api-index\`.`
+  );
+  lines.push('');
+  // Prettier normalizes the generated text; the lines above already read well unformatted.
+  return `${lines.join('\n').replace(/\s+$/, '')}\n`;
+}
+
+/** Render the assembled data as API.html with the shared site theme. */
+export function renderHtml(data, { themeCss }) {
+  const { totals, packages, repoUrl, ref } = data;
+  const githubApi = `${repoUrl}/blob/${ref}/docs/api/API.md`;
+  const sections = packages
+    .map((pkg) => {
+      const heading = pkg.subpath
+        ? `${pkg.npmName}${pkg.subpath.replace(/^\./, '/')}`
+        : pkg.npmName;
+      const sectionId = `pkg-${heading.replace(/[^A-Za-z0-9]/g, '-')}`;
+      const catBlocks = pkg.categories
+        .map(
+          (
+            cat
+          ) => `      <h3>${esc(cat.label)} <span class="cat-count">${cat.names.length}</span></h3>
+      <div class="cat-rows">
+${cat.names
+  .map(
+    (n) =>
+      `        <div class="entry-row" data-name="${esc(n.name.toLowerCase())}"><a href="${esc(
+        n.htmlHref
+      )}" class="entry-name"><code>${esc(n.name)}</code></a><span class="kind kind-${esc(
+        n.kind
+      )}">${esc(n.kind)}</span>${n.summary ? `<span class="sig">${esc(n.summary)}</span>` : ''}</div>`
+  )
+  .join('\n')}
+      </div>`
+        )
+        .join('\n\n');
+      return `  <section class="pkg" id="${sectionId}">
+    <h2>${esc(heading)} <span class="pkg-count">${pkg.entryCount}</span></h2>
+    ${pkg.description ? `<p class="pkg-desc">${esc(pkg.description)}</p>` : ''}
+    <p class="pkg-meta"><a href="${NPM_PACKAGE_PAGE}${esc(pkg.npmName)}">npm</a> · <a href="${esc(
+      repoUrl
+    )}/blob/${esc(ref)}/docs/api/${esc(pkg.docPage ?? '')}">docs page</a> · ${
+      pkg.surface.method === 'doc-page' ? 'documented worker surface' : 'runtime root namespace'
+    } · excluded: ${pkg.excluded.createDiFactories} create* DI, ${pkg.excluded.namespaces} namespace aggregates, ${pkg.excluded.defaults} default</p>
+${catBlocks
+  .split('\n')
+  .map((l) => (l === '' ? '' : '  ' + l))
+  .join('\n')}
+  </section>`;
+    })
+    .join('\n');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathTS API</title>
+<meta name="description" content="The public API of MathTS: every export the public packages put at their root entry, grouped by package and category.">
+<style>
+${themeCss}
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 1.5rem; }
+h1 { font-size: 1.9rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.subtitle { color: var(--text2); margin-top: 0.5rem; }
+.nav { font-size: 0.9rem; margin-top: 0.5rem; }
+.pkg { background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.pkg h2 { font-size: 1.25rem; font-weight: 600; }
+.pkg-count { background: var(--surface-active); color: var(--text-strong); font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 12px; font-weight: 700; }
+.pkg-desc { color: var(--text2); margin-top: 0.4rem; }
+.pkg-meta { color: var(--text2); font-size: 0.82rem; margin-top: 0.25rem; }
+.pkg h3 { font-size: 1rem; margin: 1rem 0 0.4rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.cat-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0.35rem 1rem; }
+.entry-row { font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.entry-row .kind { color: var(--text2); font-size: 0.72rem; margin-left: 0.4rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.entry-row .kind-class { color: var(--purple); }
+.entry-row .kind-function { color: var(--green); }
+.entry-row .kind-alias { color: var(--text2); font-style: italic; }
+.entry-row .sig { color: var(--text2); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; margin-left: 0.4rem; font-size: 0.76rem; }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1><span>MathTS</span> Public API</h1>
+  <p class="subtitle">${totals.entries.toLocaleString('en-US')} entries across ${totals.packages} indexed surfaces. Excluded: ${totals.createDiFactories.toLocaleString('en-US')} <code>create*</code> DI factories, ${totals.namespaces} namespace aggregates, ${totals.defaults} <code>default</code> re-exports. The maintainer copy is the <a href="${esc(
+    githubApi
+  )}">generated API.md</a> in the repository.</p>
+  <p class="nav"><a href="index.html">Function reference</a></p>
+</header>
+<input type="text" class="search-box" id="search" placeholder="Search exports... (e.g. DenseMatrix, fft, quartiles)" oninput="filterRows()">
+${sections}
+<footer>
+  <p>Generated from the built packages · <a href="${esc(repoUrl)}">GitHub</a></p>
+</footer>
+</div>
+<script>
+function filterRows() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.pkg').forEach((pkg) => {
+    let visible = 0;
+    pkg.querySelectorAll('.entry-row').forEach((row) => {
+      const show = !q || row.dataset.name.includes(q) || row.textContent.toLowerCase().includes(q);
+      row.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    pkg.style.display = (visible || !q) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
+`;
+}
+
+/**
+ * Assemble the data object from the repository files and the built packages.
+ *
+ * @param {Record<string, string|boolean>} flags parsed CLI flags
+ */
+async function assembleData(flags) {
+  const apiDir = resolve(REPO, flags['api-dir'] ?? DEFAULT_API_DIR);
+  const pagesRoot = resolve(REPO, flags['pages-root'] ?? DEFAULT_PAGES_ROOT);
+  const inventoryPath = resolve(REPO, flags.inventory ?? DEFAULT_INVENTORY);
+  const repoPackage = resolve(REPO, flags['repo-package'] ?? DEFAULT_REPO_FILE);
+  const ref = String(flags.ref ?? DEFAULT_REF);
+  const repoUrl = repositoryUrl(repoPackage);
+
+  const wsDirs = expandWorkspaces(
+    JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8')).workspaces
+  );
+  const npmNameToKey = workspaceNameMap(wsDirs);
+
+  const rawRows = parseApiReadmeRows(readFileSync(join(apiDir, 'README.md'), 'utf8'));
+  const rows = resolveRows(rawRows, wsDirs);
+
+  const pageIndex = buildPageIndexMap(pagesRoot);
+  const inventory = loadInventory(inventoryPath);
+  const mods = await loadRowMods(rows, npmNameToKey, apiDir);
+  const data = await buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl });
+
+  // Attach the site-relative hrefs the HTML renderer needs alongside the md ones.
+  for (const pkg of data.packages) {
+    for (const cat of pkg.categories) {
+      for (const n of cat.names) {
+        n.htmlHref = n.href.startsWith('../reference/functions/')
+          ? `reference/functions/${n.href.slice('../reference/functions/'.length).replace(/\.md$/, '.html')}`
+          : `${data.repoUrl}/blob/${data.ref}/docs/api/${pkg.docPage ?? ''}`;
+      }
+    }
+  }
+  return data;
+}
+
+async function runMain() {
+  const flags = parseFlags(process.argv.slice(2));
+  const check = flags.check === true;
+  const htmlOnly = flags['html-only'] === true;
+  const outDir = typeof flags.out === 'string' ? resolve(REPO, flags.out) : null;
+  if (check && !htmlOnly && outDir) {
+    throw new Error('--check with --out: check mode verifies the committed file only');
+  }
+  const apiDirName = String(flags['api-dir'] ?? DEFAULT_API_DIR);
+  const mdPath = join(REPO, apiDirName, 'API.md');
+
+  if (!htmlOnly) {
+    const data = await assembleData(flags);
+    const md = await formatMarkdown(renderMarkdown(data), mdPath);
+    if (check) {
+      const committed = existsSync(mdPath) ? norm(readFileSync(mdPath, 'utf8')) : '';
+      if (committed !== norm(md)) {
+        console.error('docs/api/API.md is STALE. Run `bun run docs:api-index`.');
+        process.exit(1);
+      }
+      console.log(
+        `docs/api/API.md is up to date (${data.totals.entries.toLocaleString('en-US')} entries across ${data.totals.packages} indexed surfaces).`
+      );
+    } else {
+      writeFileSync(mdPath, norm(md));
+      console.log(
+        `api index: ${data.totals.entries.toLocaleString('en-US')} entries across ${data.totals.packages} indexed surfaces → ${mdPath}`
+      );
+    }
+  }
+  if (outDir) {
+    if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
+    const data = await assembleData(flags);
+    const themeMod = await import('./site-theme.mjs');
+    const html = renderHtml(data, { themeCss: themeMod.THEME_CSS });
+    writeFileSync(join(outDir, 'API.html'), html);
+    console.log(`api index: wrote ${join(outDir, 'API.html').split('\\').join('/')}`);
+  }
+}
+
+/** Parse `--flag`, `--flag=value` and bare arguments. */
+export function parseFlags(argv) {
+  return Object.fromEntries(
+    argv.map((a) => {
+      const m = a.match(/^--([^=]+)(?:=(.*))?$/);
+      return m ? [m[1], m[2] ?? true] : [a, true];
+    })
+  );
+}
+
+const isMain =
+  process.argv[1] && resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1]);
+if (isMain) {
+  runMain().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

@@ -6,6 +6,10 @@ Per-package **markdown** API indexes for all 24 public MathTS packages (maintain
 pages and links each one to GitHub. Browse the `docs/api/*.md` files on GitHub or in a clone for
 package-level export lists and usage notes.
 
+**Developers start at [`API.md`](./API.md)** — the generated public API index: every export
+reachable from each package's `.` entry, grouped, linked, and kept in sync with the packages by
+CI (`--check`). This README stays the maintainer's package map.
+
 ## Packages
 
 | Package                                        | Description                                         | Documentation                             |

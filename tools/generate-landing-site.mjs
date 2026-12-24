@@ -61,7 +61,6 @@ const REF = String(args.ref ?? DEFAULT_REF);
 const { name: packageName, version } = packageIdentity(VERSION_FILE);
 const GITHUB = repositoryUrl(REPO_PACKAGE);
 const NPM = `${NPM_PACKAGE_PAGE}${packageName}`;
-const DOCS = `${GITHUB}/blob/${REF}/docs/reference/functions.md`;
 
 // ---------------------------------------------------------------------------
 // 1. Category membership from the generated index block.
@@ -252,7 +251,7 @@ h1 span { color: var(--accent); }
 
 const today = new Date().toISOString().slice(0, 10);
 const footer = `<footer>
-  <p>Generated ${today} from <a href="${DOCS}">docs/reference/functions.md</a> · <a href="${GITHUB}">GitHub</a> · <a href="${NPM}">npm</a></p>
+  <p>Generated ${today} from <a href="API.html">the MathTS API index</a> · <a href="${GITHUB}">GitHub</a> · <a href="${NPM}">npm</a></p>
 </footer>`;
 
 // ---------------------------------------------------------------------------

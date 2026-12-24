@@ -105,7 +105,7 @@ jobs:
         run: bun run docs:site
 
       - name: Check the site has both parts
-        run: test -f site/index.html && test -f site/api/index.html && test -d site/functions
+        run: test -f site/index.html && test -f site/api/index.html && test -f site/API.html && test -d site/functions
 
       - name: Upload the site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -142,7 +142,7 @@ jobs:
       - name: Accept only the allowed files
         run: |
           set -euo pipefail
-          allowed_file='^\./(index\.html|api/index\.html|functions/[a-z0-9-]+\.html|reference/functions/[A-Za-z0-9_()/-]+\.html)$'
+          allowed_file='^\./(index\.html|API\.html|api/index\.html|functions/[a-z0-9-]+\.html|reference/functions/[A-Za-z0-9_()/-]+\.html)$'
           allowed_dir='^\./(api|functions|reference|reference/functions(/[A-Za-z0-9_()-]+){0,3})$'
           cd site-out
           bad=0
@@ -199,10 +199,11 @@ jobs:
           rm -rf index.html functions api reference
           mkdir functions api
           cp ../site-out/index.html index.html
+          cp ../site-out/API.html API.html
           cp ../site-out/api/index.html api/index.html
           cp ../site-out/functions/*.html functions/
           if [[ -d ../site-out/reference ]]; then cp -R ../site-out/reference reference; fi
-          git add --all -- index.html functions api
+          git add --all -- index.html API.html functions api
           if [[ -d reference ]]; then git add --all -- reference; fi
           if git diff --cached --quiet; then
             echo "gh-pages already has this site; nothing to push."

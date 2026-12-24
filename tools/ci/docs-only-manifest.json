@@ -32,6 +32,7 @@
   "commands": [
     "node tools/sync-readme-functions-stats.mjs --check",
     "bun run docs:deps",
+    "node tools/generate-public-api-index.mjs --check",
     "bun run docs:functions:check"
   ],
   "excludedConsumers": [
