@@ -602,14 +602,9 @@ test('the wave-7 expression/node pair pages the parser re-exports', () => {
   // section by their unique name.
   const reExports = ['getAssociativity', 'getOperator', 'getPrecedence', 'isAssociativeWith'];
   const selected = selectedFunctions(loadInventory()).filter((r) => reExports.includes(r.name));
-  deepEqual(
-    selected.map((r) => r.name).sort(),
-    reExports.slice().sort()
-  );
+  deepEqual(selected.map((r) => r.name).sort(), reExports.slice().sort());
   ok(selected.every((r) => r.package === 'expression' && r.category === 'node'));
-  ok(
-    selected.every((r) => r.surfaces.packageRoot === true && r.surfaces.functionsExport !== true)
-  );
+  ok(selected.every((r) => r.surfaces.packageRoot === true && r.surfaces.functionsExport !== true));
 });
 
 test('surfacesLine states the package root only when it is the sole surface', () => {
