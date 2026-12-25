@@ -16,3 +16,23 @@ distributionByName(name: string, ...params: number[]): Distribution
 
 **See Also:** [`distributionNames`](distributionNames.md) · [`icdf`](../i-q/icdf.md) · [`randomFromDist`](../r-w/randomFromDist.md)
 <!-- END GENERATED -->
+
+Creates a distribution object from a family name and its MATLAB parameters.
+
+## Details
+
+- The case, spaces and dashes in the name do not matter, and the short MATLAB names work ('norm', 'gam', 'wbl'); absent parameters take the MATLAB defaults.
+- The parameters are those of MATLAB: the second parameter of 'Gamma' is the scale, 'Exponential' has its mean and 'Weibull' has the scale first.
+
+## Examples
+
+### Basic Examples
+
+```ts
+distributionByName('Gamma', 2, 3).mean; // => 6
+distributionByName('norm', 0, 1).cdf(0); // => 0.5
+```
+
+## See Also
+
+{distributionNames@named-distributions} lists the names; {makedist@likelihood-estimation} takes named parameter records.

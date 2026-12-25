@@ -16,3 +16,21 @@ rlogis(m: number, l: number, s: number, options?: StreamOptions): number[]
 
 **See Also:** [`pearsinv`](../i-q/pearsinv.md) · [`pgeom`](../i-q/pgeom.md) · [`qgeom`](../i-q/qgeom.md) · [`rcauchy`](rcauchy.md) · [`rgeom`](rgeom.md)
 <!-- END GENERATED -->
+
+Vector of logistic random numbers (Mathcad).
+
+## Details
+
+- `rlogis(m, l, s, options?)` draws `m` values at location `l` and scale `s > 0`; `seed` or `stream` fixes the run.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rlogis(3, 0, 1, { seed: 1 }).length; // => 3
+```
+
+## See Also
+
+{rcauchy@named-distributions} is the heavy-tailed neighbor.

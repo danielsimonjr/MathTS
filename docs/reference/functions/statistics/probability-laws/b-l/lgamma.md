@@ -22,3 +22,23 @@ lgamma(...args: unknown[]): number | BigNumber | Complex | Float64Array<ArrayBuf
 
 **See Also:** [`beta`](beta.md) · [`digamma`](digamma.md)
 <!-- END GENERATED -->
+
+`ln |Gamma(x)|`, within one ulp of a number.
+
+## Details
+
+- The number row uses double-double arithmetic rounded once; a bigint is read exactly also beyond 2^53, a Fraction gives the number of its value, and a BigNumber the value at the collection precision. A pole (0, -1, ...) gives `Infinity`, as `gammaln` does.
+- A Float64Array of at least `WASM_SPECIAL_THRESHOLD` values dispatches to the WASM tier.
+
+## Examples
+
+### Basic Examples
+
+```ts
+lgamma(2); // => 0
+lgamma(0.5); // => 0.5723649429247001
+```
+
+## See Also
+
+{digamma@probability-laws} differentiates it; {gamma@api-bindings} is the un-logged form.

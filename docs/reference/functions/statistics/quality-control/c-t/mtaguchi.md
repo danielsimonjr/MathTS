@@ -17,3 +17,21 @@ mtaguchi(innerSpec: TaguchiArrayName | number | readonly number[], outerSpec: Ta
 
 **See Also:** [`taguchi`](taguchi.md) · [`taguchiDOE`](taguchiDOE.md) · [`taguchiTypes`](taguchiTypes.md)
 <!-- END GENERATED -->
+
+Mixed-level or crossed (inner x outer) robust parameter design (the Mathcad name).
+
+## Details
+
+- `mtaguchi(factorLevels)` picks a mixed-level orthogonal array (for example L18 for `[2, 3, 3, 3]`); `mtaguchi(innerSpec, outerSpec)` crosses the control array with the noise array and returns `{ innerDesign, outerDesign, crossedDesign, analyzeSN }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+mtaguchi([2, 3, 3, 3]).length; // => 18
+```
+
+## See Also
+
+{taguchi@quality-control} is the single-array form.

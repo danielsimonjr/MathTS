@@ -19,3 +19,22 @@ copulastat(family: 'Gaussian', param: readonly (readonly number[])[], options?: 
 
 **See Also:** [`copulacdf`](copulacdf.md) · [`copulaparam`](copulaparam.md) · [`copulapdf`](copulapdf.md) · [`copularnd`](copularnd.md)
 <!-- END GENERATED -->
+
+Rank correlation (Kendall's tau or Spearman's rho) of a copula.
+
+## Details
+
+- `copulastat(family, param, ...)` reads the dependence parameter; `{ type: 'Spearman' }` switches the measure from the default Kendall's tau. Every value is exact up to rounding, where MATLAB approximates the Spearman rho of several families; a matrix parameter gives a matrix.
+- For the t copula `nu` comes before the options.
+
+## Examples
+
+### Basic Examples
+
+```ts
+copulastat('Clayton', 2); // => 0.5
+```
+
+## See Also
+
+[`copulaparam`](copulaparam.md) inverts it.

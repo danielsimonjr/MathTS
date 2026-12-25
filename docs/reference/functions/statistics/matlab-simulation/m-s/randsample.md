@@ -16,3 +16,22 @@ randsample<T>(population: ArrayLike<T>, k: number, options?: RandsampleOptions):
 ```
 
 <!-- END GENERATED -->
+
+Random sample of a population, with or without replacement and weights.
+
+## Details
+
+- `randsample(population, k, options?)` takes the items (or an integer `n` for `1..n`); `replacement` (default false) allows repeats and `weights` biases the draw.
+
+## Examples
+
+### Basic Examples
+
+```ts
+randsample(10, 3, { seed: 1 }).length; // => 3
+randsample(['a', 'b'], 5, { replacement: true, weights: [1, 9], seed: 1 }).join(''); // => 'bbabb'
+```
+
+## See Also
+
+{datasample@matlab-procedures} samples rows of a matrix; {pickRandom@random-variables} always repeats.

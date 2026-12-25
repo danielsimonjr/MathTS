@@ -16,3 +16,21 @@ gppdf(x: NumericArg, ...params: NumericArg[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md)
 <!-- END GENERATED -->
+
+Generalized Pareto density: `gppdf(x, k, sigma, theta)`.
+
+## Details
+
+- `x` below the threshold gives 0.
+
+## Examples
+
+### Basic Examples
+
+```ts
+gppdf(1, 0, 2, 0); // => 0.3032653298563167
+```
+
+## See Also
+
+{gpfit@matlab-fitting} fits the parameters.

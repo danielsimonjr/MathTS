@@ -16,3 +16,21 @@ taguchiDOE(spec: TaguchiArrayName | number | readonly number[], opts?: TaguchiDO
 
 **See Also:** [`mtaguchi`](mtaguchi.md) · [`taguchi`](taguchi.md) · [`taguchiTypes`](taguchiTypes.md)
 <!-- END GENERATED -->
+
+Structured Taguchi DOE object with built-in signal-to-noise analysis.
+
+## Details
+
+- `taguchiDOE(spec, opts?)` takes the array name, factor count or per-factor level counts, with `numFactors`, `levels`, `levelValues` and `factorNames`; the object carries the array metadata and the S/N analysis.
+
+## Examples
+
+### Basic Examples
+
+```ts
+taguchiDOE('L8').numRuns; // => 8
+```
+
+## See Also
+
+{taguchi@quality-control} is the matrix form.

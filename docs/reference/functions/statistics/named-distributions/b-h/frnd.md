@@ -16,3 +16,22 @@ frnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`gamrnd`](gamrnd.md) · [`geocdf`](geocdf.md)
 <!-- END GENERATED -->
+
+F random numbers: `frnd(nu1, nu2, ...size)`.
+
+## Details
+
+- `nu1` and `nu2` are the numerator and denominator degrees of freedom.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+frnd(5, 10); // => 1.8785851514050524
+```
+
+## See Also
+
+{ncfrnd@named-distributions} is the noncentral form; {vartest@matlab-inference} tests variance ratios.

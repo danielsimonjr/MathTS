@@ -16,3 +16,21 @@ geocdf(x: NumericArg, ...params: (NumericArg | 'upper')[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md)
 <!-- END GENERATED -->
+
+Geometric distribution function of the failures before a success: `geocdf(x, p)`.
+
+## Details
+
+- The last argument `'upper'` gives the upper tail `P(X > x)`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+geocdf(0, 0.25); // => 0.24999999999999997
+```
+
+## See Also
+
+{pgeom@named-distributions} is the Mathcad name; {geoinv@named-distributions} inverts it.

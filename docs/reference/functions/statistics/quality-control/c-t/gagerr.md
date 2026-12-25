@@ -17,3 +17,22 @@ gagerr(yCube: readonly (readonly (readonly number[])[])[], opts?: GageRROptions)
 
 **See Also:** [`capability`](capability.md) · [`controlrules`](controlrules.md)
 <!-- END GENERATED -->
+
+Gage repeatability and reproducibility study by ANOVA or the Xbar-R range method.
+
+## Details
+
+- `gagerr(y, [part, operator], opts?)` takes the measurements with their part and operator labels, and `gagerr(y3d, opts?)` the balanced `[part][operator][replicate]` cube; `model` ('random' default), `method` ('anova' or 'xbar'), `studyVarMultiplier` and `tolerance` shape the study.
+- The result carries the variance components, study variation, the percent study variation, `ndc` and the ANOVA table.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof gagerr; // => 'function'
+```
+
+## See Also
+
+{capability@quality-control} rates the process instead of the measurement system.

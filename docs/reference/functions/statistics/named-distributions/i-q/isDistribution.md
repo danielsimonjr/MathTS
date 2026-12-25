@@ -15,3 +15,21 @@ isDistribution(v: unknown): v is Distribution
 ```
 
 <!-- END GENERATED -->
+
+Type guard for a univariate distribution object.
+
+## Details
+
+- `isDistribution(v)` checks the `pdf`, `cdf` and `sf` functions; anything else is false.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isDistribution(fitdist([1, 2, 3, 4, 5], 'Normal')); // => true
+```
+
+## See Also
+
+{distributionByName@named-distributions} builds the objects it guards.

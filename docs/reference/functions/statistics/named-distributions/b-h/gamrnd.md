@@ -16,3 +16,22 @@ gamrnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`geocdf`](geocdf.md)
 <!-- END GENERATED -->
+
+Gamma random numbers with shape `a` and scale `b`: `gamrnd(a, b, ...size)`.
+
+## Details
+
+- `b` is the scale, as MATLAB's `gamrnd` takes it.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+gamrnd(2, 3); // => 7.352666973049332
+```
+
+## See Also
+
+{gamfit@matlab-fitting} fits the parameters; {gammaPDF@api-bindings} uses the rate.

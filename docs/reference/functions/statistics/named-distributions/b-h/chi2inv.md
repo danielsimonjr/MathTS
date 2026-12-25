@@ -16,3 +16,21 @@ chi2inv(p: NumericArg, ...params: NumericArg[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md) · [`geocdf`](geocdf.md)
 <!-- END GENERATED -->
+
+Chi-square quantile: `chi2inv(p, nu)`.
+
+## Details
+
+- `p` in [0, 1] gives the quantile of the law with `nu` degrees of freedom.
+
+## Examples
+
+### Basic Examples
+
+```ts
+chi2inv(0.95, 2); // => 5.991464547107982
+```
+
+## See Also
+
+{vartest@matlab-inference} reads the tail; {chi2gof@matlab-procedures} uses the law.

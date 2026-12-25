@@ -16,3 +16,22 @@ icdf(dist: Distribution | string, p: NumericArg, ...params: NumericArg[]): Numer
 
 **See Also:** [`distributionByName`](../b-h/distributionByName.md) · [`distributionNames`](../b-h/distributionNames.md) · [`randomFromDist`](../r-w/randomFromDist.md)
 <!-- END GENERATED -->
+
+Inverse cdf in the MATLAB name form: `icdf(name, p, ...params)`.
+
+## Details
+
+- `icdf(name, p, ...params)` reads the quantile through `distributionByName`; a distribution object works the same way, as `inverseCDF` reads it.
+
+## Examples
+
+### Basic Examples
+
+```ts
+icdf('Normal', 0.975, 0, 1); // => 1.9599639845400538
+icdf(normalDist(0, 1), 0.5); // => 0
+```
+
+## See Also
+
+{inverseCDF@distribution-api} is the Wolfram name; {distributionByName@named-distributions} resolves the family.

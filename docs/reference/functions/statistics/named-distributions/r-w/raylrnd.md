@@ -16,3 +16,22 @@ raylrnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`lognrnd`](../i-q/lognrnd.md) · [`nbinrnd`](../i-q/nbinrnd.md) · [`ncfinv`](../i-q/ncfinv.md) · [`ncfpdf`](../i-q/ncfpdf.md) · [`ncfrnd`](../i-q/ncfrnd.md) · [`ncfstat`](../i-q/ncfstat.md) · [`nctinv`](../i-q/nctinv.md) · [`nctpdf`](../i-q/nctpdf.md)
 <!-- END GENERATED -->
+
+Rayleigh random numbers: `raylrnd(b, ...size)`.
+
+## Details
+
+- `b` is the scale.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+raylrnd(1); // => 1.8362499727061583
+```
+
+## See Also
+
+{raylfit@matlab-fitting} fits the scale.

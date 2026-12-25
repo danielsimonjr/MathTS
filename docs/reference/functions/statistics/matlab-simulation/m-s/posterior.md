@@ -16,3 +16,22 @@ posterior(gm: Pick<GaussianMixtureModel, 'posterior'>, X: readonly (readonly num
 
 **See Also:** [`mhsample`](mhsample.md) · [`slicesample`](slicesample.md)
 <!-- END GENERATED -->
+
+Posterior component probabilities of a Gaussian mixture (MATLAB `posterior`).
+
+## Details
+
+- `posterior(gm, X)` reads the `posterior` of a `fitgmdist` mixture (or of a `gmdistribution` object) and gives one row of component probabilities per point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const gm = gmdistribution([[0], [4]], [[1]], [0.5, 0.5]);
+posterior(gm, [[0.1]]); // => [[0.9994997988929205, 0.0005002011070795641]]
+```
+
+## See Also
+
+{gmdistribution@matlab-procedures} builds the mixture; {cluster@matlab-procedures} labels with the same rule.

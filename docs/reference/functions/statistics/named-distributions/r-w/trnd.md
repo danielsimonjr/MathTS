@@ -16,3 +16,22 @@ trnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`lognrnd`](../i-q/lognrnd.md) · [`nbinrnd`](../i-q/nbinrnd.md) · [`ncfinv`](../i-q/ncfinv.md) · [`ncfpdf`](../i-q/ncfpdf.md) · [`ncfrnd`](../i-q/ncfrnd.md) · [`ncfstat`](../i-q/ncfstat.md) · [`nctinv`](../i-q/nctinv.md) · [`nctpdf`](../i-q/nctpdf.md)
 <!-- END GENERATED -->
+
+Student t random numbers: `trnd(nu, ...size)`.
+
+## Details
+
+- `nu` is the degrees of freedom.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+trnd(5); // => 0.9834422103976044
+```
+
+## See Also
+
+{studentTPDF@api-bindings} is the density; {nctrnd@named-distributions} is the noncentral form.

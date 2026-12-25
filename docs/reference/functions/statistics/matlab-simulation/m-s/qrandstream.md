@@ -16,3 +16,23 @@ qrandstream(source: 'sobol' | 'halton' | QuasiRandomPointSet, d?: number, option
 
 **See Also:** [`sobolset`](sobolset.md)
 <!-- END GENERATED -->
+
+Stream of quasi-random points that continues across reads (MATLAB `qrandstream`).
+
+## Details
+
+- `qrandstream(source, d?, options?)` takes 'sobol', 'halton' or a point set; `qrand(n)` returns the next `n` points and the stream keeps its position.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const q = qrandstream('halton', 2);
+q.qrand(2); // => [[0, 0], [0.5, 0.3333333333333333]]
+q.qrand(1); // => [[0.25, 0.6666666666666666]]
+```
+
+## See Also
+
+{haltonset@matlab-procedures} and {sobolset@matlab-simulation} are the point sets.

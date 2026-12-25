@@ -16,3 +16,21 @@ qgeom(p: NumericArg, ...params: NumericArg[]) => NumericResult
 
 **See Also:** [`pearsinv`](pearsinv.md) · [`pgeom`](pgeom.md) · [`rcauchy`](../r-w/rcauchy.md) · [`rgeom`](../r-w/rgeom.md) · [`rlogis`](../r-w/rlogis.md)
 <!-- END GENERATED -->
+
+Geometric quantile (Mathcad): the least failures `k` with `pgeom(k, q) >= p`.
+
+## Details
+
+- `qgeom(p, q)` takes the target probability `p` and the success probability `q`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+qgeom(0.8, 0.5); // => 2
+```
+
+## See Also
+
+{pgeom@named-distributions} is the forward form.

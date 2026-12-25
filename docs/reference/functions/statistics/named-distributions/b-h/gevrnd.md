@@ -16,3 +16,22 @@ gevrnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md)
 <!-- END GENERATED -->
+
+Generalized extreme value random numbers: `gevrnd(k, sigma, mu, ...size)`.
+
+## Details
+
+- `k` is the shape, `sigma` the scale and `mu` the location (defaults 0, 1, 0).
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+gevrnd(0, 1, 0); // => 1.585202680879849
+```
+
+## See Also
+
+{gevfit@matlab-fitting} fits the parameters; {gevinv@named-distributions} is the quantile.

@@ -16,3 +16,22 @@ taguchi(spec: TaguchiArrayName | number | readonly number[], opts?: TaguchiOptio
 
 **See Also:** [`mtaguchi`](mtaguchi.md) · [`taguchiDOE`](taguchiDOE.md) · [`taguchiTypes`](taguchiTypes.md)
 <!-- END GENERATED -->
+
+Taguchi orthogonal array design matrix (the Mathcad name).
+
+## Details
+
+- `taguchi(spec, opts?)` takes an array name ('L4' to 'L32'), a factor count (with `{ levels }`) or an explicit per-factor level count array such as `[2, 3, 3, 3]`; the runs carry 1-based levels.
+
+## Examples
+
+### Basic Examples
+
+```ts
+taguchi('L8').length; // => 8
+taguchi('L8')[0]; // => [1, 1, 1, 1, 1, 1, 1]
+```
+
+## See Also
+
+{taguchiDOE@quality-control} builds the labeled object.

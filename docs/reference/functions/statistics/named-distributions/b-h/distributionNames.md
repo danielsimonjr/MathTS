@@ -16,3 +16,21 @@ distributionNames(): string[]
 
 **See Also:** [`distributionByName`](distributionByName.md) · [`icdf`](../i-q/icdf.md) · [`randomFromDist`](../r-w/randomFromDist.md)
 <!-- END GENERATED -->
+
+Sorted names of every family that `cdf`, `pdf`, `icdf`, `randomFromDist` and `distributionByName` accept.
+
+## Details
+
+- `distributionNames()` takes no arguments; the list is sorted.
+
+## Examples
+
+### Basic Examples
+
+```ts
+distributionNames().includes('Normal'); // => true
+```
+
+## See Also
+
+{distributionByName@named-distributions} builds one of the families.

@@ -16,3 +16,22 @@ ncx2rnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`lognrnd`](lognrnd.md) · [`nbinrnd`](nbinrnd.md) · [`ncfinv`](ncfinv.md) · [`ncfpdf`](ncfpdf.md) · [`ncfrnd`](ncfrnd.md) · [`ncfstat`](ncfstat.md) · [`nctinv`](nctinv.md) · [`nctpdf`](nctpdf.md)
 <!-- END GENERATED -->
+
+Noncentral chi-square random numbers: `ncx2rnd(nu, delta, ...size)`.
+
+## Details
+
+- `delta` is the non-centrality.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+ncx2rnd(2, 1); // => 2.425241497679012
+```
+
+## See Also
+
+{chi2rnd@named-distributions} is the central form.

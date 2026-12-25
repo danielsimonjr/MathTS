@@ -19,3 +19,22 @@ copulaparam(family: 'Gaussian', r: readonly (readonly number[])[], options?: Cop
 
 **See Also:** [`copulacdf`](copulacdf.md) · [`copulapdf`](copulapdf.md) · [`copularnd`](copularnd.md) · [`copulastat`](copulastat.md)
 <!-- END GENERATED -->
+
+The copula parameter with a given rank correlation (the inverse of `copulastat`).
+
+## Details
+
+- `copulaparam(family, r, ...)` solves for the correlation or family parameter of the rank correlation `r` (Kendall's tau by default); `r` must lie in [-1, 1], and in [0, 1] for Clayton and Gumbel.
+- For the t copula `nu` comes before the options `{ type }` as in `copulastat`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+copulaparam('Gumbel', 0.5); // => 2
+```
+
+## See Also
+
+[`copulastat`](copulastat.md) is the forward form.

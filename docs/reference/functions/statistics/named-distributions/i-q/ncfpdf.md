@@ -16,3 +16,21 @@ ncfpdf(x: NumericArg, ...params: NumericArg[]) => NumericResult
 
 **See Also:** [`lognrnd`](lognrnd.md) · [`nbinrnd`](nbinrnd.md) · [`ncfinv`](ncfinv.md) · [`ncfrnd`](ncfrnd.md) · [`ncfstat`](ncfstat.md) · [`nctinv`](nctinv.md) · [`nctpdf`](nctpdf.md) · [`nctrnd`](nctrnd.md)
 <!-- END GENERATED -->
+
+Noncentral F density: `ncfpdf(x, nu1, nu2, delta)`.
+
+## Details
+
+- `delta` is the non-centrality; an array of `x` evaluates element-wise.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ncfpdf([0.5, 1], 5, 20, 10); // => [0.0458868921470611, 0.14331455379195382]
+```
+
+## See Also
+
+{ncfstat@named-distributions} gives the moments.

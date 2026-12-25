@@ -16,3 +16,22 @@ betarnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md) · [`geocdf`](geocdf.md)
 <!-- END GENERATED -->
+
+Beta random numbers: `betarnd(a, b, ...size)`.
+
+## Details
+
+- The shapes are `a` and `b`; both must be positive.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+betarnd(2, 3); // => 0.5241275180712083
+```
+
+## See Also
+
+{betaPDF@api-bindings} is the density; {betafit@matlab-fitting} fits the shapes.

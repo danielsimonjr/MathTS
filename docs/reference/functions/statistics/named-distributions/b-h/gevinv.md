@@ -16,3 +16,21 @@ gevinv(p: NumericArg, ...params: NumericArg[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md)
 <!-- END GENERATED -->
+
+Generalized extreme value quantile: `gevinv(p, k, sigma, mu)`.
+
+## Details
+
+- The parameters default to `k = 0, sigma = 1, mu = 0`, the Gumbel law.
+
+## Examples
+
+### Basic Examples
+
+```ts
+gevinv(0.5, 0, 1, 0); // => 0.36651292058166435
+```
+
+## See Also
+
+{gevstat@named-distributions} gives the moments.

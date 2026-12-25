@@ -16,3 +16,22 @@ controlrules(rules: ControlRuleSpec, x: readonly number[] | Float64Array, cl: nu
 
 **See Also:** [`capability`](capability.md) · [`gagerr`](gagerr.md)
 <!-- END GENERATED -->
+
+Western Electric and Nelson control-chart rules over a charted series.
+
+## Details
+
+- `controlrules(rules, x, cl, se)` evaluates `we1`..`we4` and `n1`..`n8` (or the 'we' / 'nelson' shorthands) against the centerline `cl` and standard error `se`; the result carries the per-point `violations`, `anyViolation`, the `rules` run and `violatedIndices`.
+- `we1` is one point beyond 3 sigma, `n2` nine on one side, `n3` six strictly running and `n4` fourteen alternating, among the others.
+
+## Examples
+
+### Basic Examples
+
+```ts
+controlrules('we1', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, 1).anyViolation; // => false
+```
+
+## See Also
+
+{capability@quality-control} rates the process these rules watch.

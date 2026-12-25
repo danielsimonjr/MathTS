@@ -16,3 +16,22 @@ chi2rnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md) · [`geocdf`](geocdf.md)
 <!-- END GENERATED -->
+
+Chi-square random numbers for any real `nu > 0`: `chi2rnd(nu, ...size)`.
+
+## Details
+
+- The degrees of freedom may be fractional.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+chi2rnd(2); // => 2.4026208607389266
+```
+
+## See Also
+
+{chi2inv@named-distributions} is the quantile; {vartest@matlab-inference} uses the law.

@@ -16,3 +16,21 @@ gpstat(...params: NumericArg[]) => FamilyStatistics
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md)
 <!-- END GENERATED -->
+
+Mean and variance of the generalized Pareto law: `gpstat(k, sigma, theta)`.
+
+## Details
+
+- `gpstat(k, sigma, theta)` returns `{ mean, variance }`; the moments exist only where the tail index allows them.
+
+## Examples
+
+### Basic Examples
+
+```ts
+gpstat(0, 2, 0).mean; // => 2
+```
+
+## See Also
+
+{gpcdf@named-distributions} is the distribution function.

@@ -16,3 +16,22 @@ gprnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`exprnd`](exprnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md)
 <!-- END GENERATED -->
+
+Generalized Pareto random numbers: `gprnd(k, sigma, theta, ...size)`.
+
+## Details
+
+- `theta` is the threshold; the draws sit at or above it.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+gprnd(0, 2, 0); // => 0.40981251665412266
+```
+
+## See Also
+
+{gpfit@matlab-fitting} fits the parameters.

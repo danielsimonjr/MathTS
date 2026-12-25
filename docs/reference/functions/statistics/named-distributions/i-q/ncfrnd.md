@@ -16,3 +16,22 @@ ncfrnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`lognrnd`](lognrnd.md) · [`nbinrnd`](nbinrnd.md) · [`ncfinv`](ncfinv.md) · [`ncfpdf`](ncfpdf.md) · [`ncfstat`](ncfstat.md) · [`nctinv`](nctinv.md) · [`nctpdf`](nctpdf.md) · [`nctrnd`](nctrnd.md)
 <!-- END GENERATED -->
+
+Noncentral F random numbers: `ncfrnd(nu1, nu2, delta, ...size)`.
+
+## Details
+
+- `delta` is the non-centrality.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+ncfrnd(5, 20, 10); // => 5.581409707728127
+```
+
+## See Also
+
+{ncfstat@named-distributions} gives the moments.

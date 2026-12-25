@@ -16,3 +16,21 @@ ncx2inv(p: NumericArg, ...params: NumericArg[]) => NumericResult
 
 **See Also:** [`lognrnd`](lognrnd.md) · [`nbinrnd`](nbinrnd.md) · [`ncfinv`](ncfinv.md) · [`ncfpdf`](ncfpdf.md) · [`ncfrnd`](ncfrnd.md) · [`ncfstat`](ncfstat.md) · [`nctinv`](nctinv.md) · [`nctpdf`](nctpdf.md)
 <!-- END GENERATED -->
+
+Noncentral chi-square quantile: `ncx2inv(p, nu, delta)`.
+
+## Details
+
+- `delta` is the non-centrality.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ncx2inv(0.9, 2, 1); // => 6.770130260953073
+```
+
+## See Also
+
+{ncx2stat@named-distributions} gives the moments.

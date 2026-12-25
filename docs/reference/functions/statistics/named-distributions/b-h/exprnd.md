@@ -16,3 +16,22 @@ exprnd(...args: RandomFunctionArg[]) => NumericResult
 
 **See Also:** [`betarnd`](betarnd.md) · [`binornd`](binornd.md) · [`chi2inv`](chi2inv.md) · [`chi2rnd`](chi2rnd.md) · [`evrnd`](evrnd.md) · [`frnd`](frnd.md) · [`gamrnd`](gamrnd.md) · [`geocdf`](geocdf.md)
 <!-- END GENERATED -->
+
+Exponential random numbers with the mean `mu`: `exprnd(mu, ...size)`.
+
+## Details
+
+- `mu` is the mean (not the rate).
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+exprnd(2); // => 3.371813962263367
+```
+
+## See Also
+
+{exponentialFit@matlab-fitting} fits the mean; {rng@random-generators} seeds the stream.
