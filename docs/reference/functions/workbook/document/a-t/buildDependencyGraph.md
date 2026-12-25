@@ -14,7 +14,7 @@
 buildDependencyGraph(cells: Cell[]): DependencyGraph
 ```
 
-**See Also:** [`detectCycles`](detectCycles.md) · [`getAncestors`](getAncestors.md) · [`getDependents`](getDependents.md) · [`toDOT`](toDOT.md) · [`toMermaid`](toMermaid.md) · [`topologicalSort`](topologicalSort.md)
+**See Also:** [`detectCycles`](detectCycles.md) · [`getAncestors`](getAncestors.md) · [`getDependents`](getDependents.md) · [`toDOT`](toDOT.md) · [`toMermaid`](toMermaid.md)
 <!-- END GENERATED -->
 
 Build the dependency graph of a cell list.
@@ -54,4 +54,4 @@ graph.nodes.get('a').dependencies; // => []
 
 ## See Also
 
-[`topologicalSort`](topologicalSort.md) computes the execution order of the nodes. [`getAncestors`](getAncestors.md) and [`getDependents`](getDependents.md) walk the graph. [`detectCycles`](detectCycles.md) checks it for rings. [`toMermaid`](toMermaid.md) and [`toDOT`](toDOT.md) render it.
+[`getAncestors`](getAncestors.md) and [`getDependents`](getDependents.md) walk the graph. [`detectCycles`](detectCycles.md) checks it for rings. [`toMermaid`](toMermaid.md) and [`toDOT`](toDOT.md) render it.

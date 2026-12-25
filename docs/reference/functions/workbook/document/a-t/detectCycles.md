@@ -14,7 +14,7 @@
 detectCycles(graph: DependencyGraph): string[][]
 ```
 
-**See Also:** [`buildDependencyGraph`](buildDependencyGraph.md) · [`getAncestors`](getAncestors.md) · [`getDependents`](getDependents.md) · [`toDOT`](toDOT.md) · [`toMermaid`](toMermaid.md) · [`topologicalSort`](topologicalSort.md)
+**See Also:** [`buildDependencyGraph`](buildDependencyGraph.md) · [`getAncestors`](getAncestors.md) · [`getDependents`](getDependents.md) · [`toDOT`](toDOT.md) · [`toMermaid`](toMermaid.md)
 <!-- END GENERATED -->
 
 Detect the circular dependencies of a dependency graph.

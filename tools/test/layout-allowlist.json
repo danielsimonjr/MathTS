@@ -55,7 +55,6 @@
       "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `a-l` bucket (#3020 wave 3) and the wave-6 statistics categories (#3020 wave 6).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/a-l",
-        "docs/reference/functions/core/types/a-l",
         "docs/reference/functions/statistics/statistical-inference/a-l"
       ]
     },
@@ -165,7 +164,8 @@
         "docs/reference/functions/matrix/bridge/c",
         "docs/reference/functions/trigonometry/trig-factories/c",
         "docs/reference/functions/functions/image/c",
-        "docs/reference/functions/statistics/copulas/c"
+        "docs/reference/functions/statistics/copulas/c",
+        "docs/reference/functions/core/function-registry/c"
       ]
     },
     "c-1": {
@@ -635,7 +635,6 @@
       "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `m-s` bucket (#3020 wave 3). Wave 6 adds `docs/reference/functions/statistics/matlab-simulation/m-s` (#3020).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/m-s",
-        "docs/reference/functions/core/types/m-s",
         "docs/reference/functions/statistics/matlab-simulation/m-s"
       ]
     },
@@ -889,7 +888,8 @@
         "docs/reference/functions/statistics/families/s",
         "docs/reference/functions/statistics/descriptive-measures/s",
         "docs/reference/functions/functions/graph/s",
-        "docs/reference/functions/statistics/statistical-models/s"
+        "docs/reference/functions/statistics/statistical-models/s",
+        "docs/reference/functions/core/numeric/s"
       ]
     },
     "s-1": {
@@ -1077,7 +1077,6 @@
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/t-v",
         "docs/reference/functions/arithmetic/ufuncs/t-v",
-        "docs/reference/functions/core/types/t-v",
         "docs/reference/functions/statistics/families/t-v",
         "docs/reference/functions/statistics/descriptive-measures/t-v",
         "docs/reference/functions/functions/special/t-v"
@@ -1143,7 +1142,12 @@
     },
     "typed-function": {
       "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests.",
-      "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
+      "paths": [
+        "core/src/typed-function",
+        "core/tests/typed-function",
+        "packages/typed-function",
+        "docs/reference/functions/core/typed-function"
+      ]
     },
     "types": {
       "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests. docs/reference/functions/core/types and docs/reference/functions/matrix/types hold the core and matrix types reference pages (#3020 wave 3).",
@@ -1585,13 +1589,6 @@
         "docs/reference/functions/statistics/experimental-design/a-e"
       ]
     },
-    "a-s": {
-      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/core/numeric/a-s`, `docs/reference/functions/statistics/survival-analysis/a-s` bucket the same letter range of different categories (#3020 wave 6).",
-      "paths": [
-        "docs/reference/functions/core/numeric/a-s",
-        "docs/reference/functions/statistics/survival-analysis/a-s"
-      ]
-    },
     "api-bindings": {
       "reason": "Reference category of the statistics package (#3020 wave 6): the reference pages at `docs/reference/functions/statistics/api-bindings` pair with the package source at `statistics/src/api-bindings`.",
       "paths": ["docs/reference/functions/statistics/api-bindings", "statistics/src/api-bindings"]
@@ -1804,6 +1801,50 @@
         "docs/reference/functions/statistics/tests-of-significance",
         "statistics/src/tests-of-significance",
         "statistics/tests/tests-of-significance"
+      ]
+    },
+    "a-f": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/core/types/a-f and docs/reference/functions/functions/scalar/a-f bucket the same letter range of different categories (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/core/types/a-f",
+        "docs/reference/functions/functions/scalar/a-f"
+      ]
+    },
+    "c-t": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/core/typed-function/c-t and docs/reference/functions/statistics/quality-control/c-t bucket the same letter range of different categories (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/core/typed-function/c-t",
+        "docs/reference/functions/statistics/quality-control/c-t"
+      ]
+    },
+    "config": {
+      "reason": "Core carries its deterministic-mode switch beside its pages: core/src/config, core/tests/config and docs/reference/functions/core/config (#3020 wave 7).",
+      "paths": ["core/src/config", "core/tests/config", "docs/reference/functions/core/config"]
+    },
+    "error": {
+      "reason": "Core carries its error framework beside its pages: core/src/error, core/tests/error and docs/reference/functions/core/error (#3020 wave 7).",
+      "paths": ["core/src/error", "core/tests/error", "docs/reference/functions/core/error"]
+    },
+    "function-registry": {
+      "reason": "Core carries its function registry beside its pages: core/src/function-registry, core/tests/function-registry and docs/reference/functions/core/function-registry (#3020 wave 7).",
+      "paths": [
+        "core/src/function-registry",
+        "core/tests/function-registry",
+        "docs/reference/functions/core/function-registry"
+      ]
+    },
+    "n-r": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/core/types/n-r and docs/reference/functions/functions/combinatorics/n-r bucket the same letter range of different categories (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/core/types/n-r",
+        "docs/reference/functions/functions/combinatorics/n-r"
+      ]
+    },
+    "s-v": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/core/types/s-v and docs/reference/functions/functions/image/s-v bucket the same letter range of different categories (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/core/types/s-v",
+        "docs/reference/functions/functions/image/s-v"
       ]
     }
   },

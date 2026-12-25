@@ -21,7 +21,7 @@ Format any value into a string, with number, `Complex`, and `Fraction` display o
 
 ## Details
 
-- [`value`](../../../core/types/t-v/value.md) — Any value.
+- [`value`](../../../core/types/s-v/value.md) — Any value.
 - `precisionOrOptions` — A positional number is shorthand for `{ precision: n }`; the options object carries `{ notation, precision, lowerExp, upperExp, fraction, truncate }` plus `Complex` (`complex: 'polar'`) and `imaginaryUnit` settings.
 
 ## Examples

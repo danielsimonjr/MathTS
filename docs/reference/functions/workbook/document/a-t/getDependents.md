@@ -14,7 +14,7 @@
 getDependents(graph: DependencyGraph, cellId: string): string[]
 ```
 
-**See Also:** [`buildDependencyGraph`](buildDependencyGraph.md) · [`detectCycles`](detectCycles.md) · [`getAncestors`](getAncestors.md) · [`toDOT`](toDOT.md) · [`toMermaid`](toMermaid.md) · [`topologicalSort`](topologicalSort.md)
+**See Also:** [`buildDependencyGraph`](buildDependencyGraph.md) · [`detectCycles`](detectCycles.md) · [`getAncestors`](getAncestors.md) · [`toDOT`](toDOT.md) · [`toMermaid`](toMermaid.md)
 <!-- END GENERATED -->
 
 Return every cell that transitively depends on a cell.

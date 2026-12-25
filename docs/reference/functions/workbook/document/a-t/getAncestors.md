@@ -14,7 +14,7 @@
 getAncestors(graph: DependencyGraph, id: string): string[]
 ```
 
-**See Also:** [`buildDependencyGraph`](buildDependencyGraph.md) · [`detectCycles`](detectCycles.md) · [`getDependents`](getDependents.md) · [`toDOT`](toDOT.md) · [`toMermaid`](toMermaid.md) · [`topologicalSort`](topologicalSort.md)
+**See Also:** [`buildDependencyGraph`](buildDependencyGraph.md) · [`detectCycles`](detectCycles.md) · [`getDependents`](getDependents.md) · [`toDOT`](toDOT.md) · [`toMermaid`](toMermaid.md)
 <!-- END GENERATED -->
 
 Return the ancestor closure of a cell: the cell and everything it depends on.
@@ -59,4 +59,4 @@ getAncestors(graph, 'z'); // => []
 
 ## See Also
 
-[`getDependents`](getDependents.md) walks the graph in the other direction. [`topologicalSort`](topologicalSort.md) orders every cell, not one closure. [`buildDependencyGraph`](buildDependencyGraph.md) builds the graph the walk reads.
+[`getDependents`](getDependents.md) walks the graph in the other direction. [`buildDependencyGraph`](buildDependencyGraph.md) builds the graph the walk reads.

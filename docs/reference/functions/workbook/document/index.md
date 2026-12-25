@@ -21,4 +21,3 @@ Generated index of every function in this category. See
 - [`stripOutputs`](a-t/stripOutputs.md)
 - [`toDOT`](a-t/toDOT.md)
 - [`toMermaid`](a-t/toMermaid.md)
-- [`topologicalSort`](a-t/topologicalSort.md)

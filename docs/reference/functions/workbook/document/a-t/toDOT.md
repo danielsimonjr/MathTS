@@ -14,7 +14,7 @@
 toDOT(graph: DependencyGraph): string
 ```
 
-**See Also:** [`buildDependencyGraph`](buildDependencyGraph.md) · [`detectCycles`](detectCycles.md) · [`getAncestors`](getAncestors.md) · [`getDependents`](getDependents.md) · [`toMermaid`](toMermaid.md) · [`topologicalSort`](topologicalSort.md)
+**See Also:** [`buildDependencyGraph`](buildDependencyGraph.md) · [`detectCycles`](detectCycles.md) · [`getAncestors`](getAncestors.md) · [`getDependents`](getDependents.md) · [`toMermaid`](toMermaid.md)
 <!-- END GENERATED -->
 
 Render a dependency graph as a Graphviz DOT source.
