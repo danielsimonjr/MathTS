@@ -158,6 +158,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 21,
+  'autograd/(root)': 5,
   'matrix/operations': 313,
   'statistics/statistical-models': 169,
   'statistics/stochastic-processes': 103,
@@ -639,7 +640,8 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
   // The set holds the 30 wave-6 statistics categories, the five wave-7 expression pairs,
-  // the gpu package root and the seven wave-7 core package-root pairs.
+  // the gpu package root, the seven wave-7 core package-root pairs, the four matrix pairs
+  // and the autograd package root.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
   deepEqual(
@@ -662,6 +664,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
       'core/numeric',
       'core/typed-function',
       'core/types',
+      'autograd/(root)',
     ]
   );
 });
@@ -920,8 +923,57 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // (366 pages) sit inside it, so they add nothing here; wave 7 adds the 32 package-root
   // pages of the expression pairs, gpu/(root)'s 18 package-root pages, core's 73 and the
   // matrix lane's 85 (42 `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations`
-  // + 2 `matrix/types`): 4486 + 767 + 286 + 143 + 32 + 18 + 73 + 85 = 5890.
-  equal(outside.length, 5890);
+  // + 2 `matrix/types`), and the autograd merge (#3090) adds the 5 `autograd/(root)` pages
+  // outside the public-only set (the two-pass skips the autograd `derivative` and
+  // `jacobian` names, which the functions pages already page): 4486 + 767 + 286 + 143 +
+  // 32 + 18 + 73 + 85 + 5 = 5895.
+  equal(outside.length, 5895);
+});
+
+test('the wave-7 autograd pair pages only the names its API.md section lists', () => {
+  const inventory = loadInventory();
+  const selected = selectedFunctions(inventory);
+  const autogradSelected = selected.filter((r) => r.package === 'autograd');
+  deepEqual(autogradSelected.map((r) => r.name).sort(), [
+    'forwardDiagonalGrad',
+    'forwardGrad',
+    'grad',
+    'reverseGrad',
+    'valueAndGrad',
+  ]);
+  ok(
+    autogradSelected.every((r) => r.category === '(root)' && r.surfaces.packageRoot === true),
+    'every autograd page comes from the package-root surface'
+  );
+  // The two-pass keeps the pages root name-unique: the `derivative` and `jacobian` AD entry
+  // points of autograd share their names with functions-export records, and those records
+  // (functions/factories' `derivative`, functions/cas' `jacobian`) hold the pages, so the
+  // autograd package-root records of both names page nothing and their API.md rows link the
+  // functions pages through the index's canonical-record fallback.
+  for (const shared of ['derivative', 'jacobian']) {
+    ok(
+      selected.some((r) => r.name === shared && r.package === 'functions'),
+      `${shared} paged`
+    );
+    ok(!autogradSelected.some((r) => r.name === shared), `autograd ${shared} skipped`);
+  }
+  // A package-root record whose name the autograd section does not list pages nothing:
+  // the listed-name gate binds the wave-7 pair as it binds the wave-6 ones.
+  const unlisted = packageRootRecord({
+    name: 'notAnAutogradExport',
+    pkg: 'autograd',
+    cat: '(root)',
+  });
+  const apiNames = loadPublicApiNames();
+  ok(!apiNames.get('@danielsimonjr/mathts-autograd')?.has('notAnAutogradExport'));
+  const withUnlisted = {
+    records: [...inventory.records, unlisted],
+    aliases: inventory.aliases ?? [],
+  };
+  deepEqual(
+    selectedFunctions(withUnlisted, apiNames).filter((r) => r.name === 'notAnAutogradExport'),
+    []
+  );
 });
 
 test('writePage carries hand-written prose when a page moves between buckets', async () => {
