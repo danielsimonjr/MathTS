@@ -53,16 +53,25 @@ const END = '<!-- END GENERATED -->';
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
  * `gpu` package root; wave 7 adds the four parallel pairs — `(root)`, `operations`,
- * `strategies` and `workerpool` — whose records carry the package-root surface only, and
- * pages the package-root surface of `matrix` — the four pairs `(root)`, `backends`,
- * `operations` and `types` — and pages the `gpu/(root)` package-root surface the gpu lane
- * left (all three lanes' pairs sit in {@link PACKAGE_ROOT_PAGED_CATEGORIES}).
+ * `strategies` and `workerpool` — whose records carry the package-root surface only, the
+ * plot categories `charts`, `three` and `render` through the package-root surface, and the
+ * package-root surface of `matrix` — the four pairs `(root)`, `backends`, `operations` and
+ * `types` — and pages the `gpu/(root)` package-root surface the gpu lane left (all
+ * lanes' pairs sit in {@link PACKAGE_ROOT_PAGED_CATEGORIES}).
  * Add a new pair to extend the pages to another category.
  *
- * Wave 7 also pages the package-root surface of pairs already listed here (see
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES}): the `gpu/(root)` records through the gpu rule, and
+ * Wave 7 pages the plot categories `charts`, `three` and `render` and the `core` pairs
+ * through the package-root surface: the pairs join {@link CATEGORIES} and
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES} together (a pair in that set pages a record's
+ * package-root surface). `functions/numeric` gains its two publicly re-exported
+ * `create*` names (`createMesh` / `createSpace`, see the listing exception on the
+ * {@link selectedFunctions} factory exclusion) without joining that set, because both
+ * names are public through a package root that re-exports them. Wave 7 also pages the
+ * package-root surface of pairs already listed here (see
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}): the `gpu/(root)` records through the gpu rule,
  * the seven `core` pairs with `core/config`, `core/error`, `core/function-registry` and
- * `core/typed-function` joining this list (#3020); `core/factory-substrate`, `core/numeric`
+ * `core/typed-function` joining this list (#3020), the four `matrix` pairs, and the
+ * three plot pairs through theirs; `core/factory-substrate`, `core/numeric`
  * and `core/types` already sat in it, and the wave-7 inventory adds the package-root surface
  * (see {@link PUBLIC_API_ONLY_CATEGORIES}). The `autograd/(root)` pair joins both
  * {@link CATEGORIES} and {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the AD entry points
@@ -165,6 +174,9 @@ export const CATEGORIES = [
   'core/error',
   'core/function-registry',
   'core/typed-function',
+  'plot/charts',
+  'plot/three',
+  'plot/render',
   'autograd/(root)',
 ];
 
@@ -253,14 +265,15 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
  * that page would have no link to it. Wave 7 pages the package-root surface of `matrix` —
- * its four pairs `(root)`, `backends`, `operations` and `types` — and, from the gpu lane's
- * merge (#3086), the `gpu` package root, whose 18 records are package-root-only (the gpu
- * package ships no `functions` export). Wave 7 also lists the four parallel pairs (#3020):
- * `(root)`, `operations`, `strategies` and `workerpool`, whose records carry the
- * package-root surface only (`functionsExport` is false), so they page nothing without an
- * entry here. Wave 7 further lists the seven `core` pairs that carry the package-root-only
- * surface of `@danielsimonjr/mathts-core` (#3020): `core/config`, `core/error`,
- * `core/function-registry` and `core/typed-function` join this list, and
+ * its four pairs `(root)`, `backends`, `operations` and `types` — the three plot pairs of
+ * `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES`, whose records carry only the package-root surface,
+ * and, from the gpu lane's merge (#3086), the `gpu` package root, whose 18 records are
+ * package-root-only (the gpu package ships no `functions` export). Wave 7 also lists the
+ * four parallel pairs (#3020): `(root)`, `operations`, `strategies` and `workerpool`, whose
+ * records carry the package-root surface only (`functionsExport` is false), so they page
+ * nothing without an entry here. Wave 7 further lists the seven `core` pairs that carry the
+ * package-root-only surface of `@danielsimonjr/mathts-core` (#3020): `core/config`,
+ * `core/error`, `core/function-registry` and `core/typed-function` join this list, and
  * `core/factory-substrate` already sat in it (the five unlisted `core/factory-substrate`
  * pages stayed selected). From the autograd merge (#3090) the `autograd` package root is
  * here too: its AD entry points `derivative`, `forwardDiagonalGrad`, `forwardGrad`,
@@ -288,6 +301,18 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * root stays name-unique — the invariant the public API index's plain-name fallback
  * (`buildPageIndexMap`) depends on.
  */
+/**
+ * The wave-7 plot pairs of {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the package-root surfaces
+ * this branch pages beyond `main`. The public API index guards its collision logic with these
+ * pairs only — a plain row keeps its plain link unless the colliding page belongs to one of
+ * these pairs, so the core package-root pages `main` already links are not taken away again.
+ */
+export const PLOT_PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'plot/charts',
+  'plot/three',
+  'plot/render',
+]);
+
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'matrix/(root)',
   'matrix/backends',
@@ -305,6 +330,7 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'core/numeric',
   'core/typed-function',
   'core/types',
+  ...PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
   'autograd/(root)',
 ]);
 
@@ -427,14 +453,18 @@ export function pagePairIndex(pagesRoot = PAGES_ROOT) {
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
- * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package
- * or for the functions-export set. For a `packageRoot`-only record of a
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES} pair, no pair other than the record's own may already
- * hold a page of the name ({@link pagePairIndex}); the name is then already detailed and a
- * second page would duplicate it.
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a package-root record of a pair in that
+ * set or for any record of a pair in {@link PUBLIC_API_ONLY_CATEGORIES}, a name
+ * `docs/api/API.md` lists for the record's package or for the functions-export set (see the
+ * listed-name gate below). For a `packageRoot`-only record of a pair in that set, no pair
+ * other than the record's own may already hold a page of the name ({@link pagePairIndex});
+ * the name is then already detailed and a second page would duplicate it.
  * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
- * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
+ * `create`-prefixed factory (`createX...`) is also excluded — unless the name is listed in
+ * the public API index for some package root: a package that re-exports a user-facing
+ * `create*` builder (plot's `createMesh` / `createSpace`) publishes it, and the declaring
+ * category gets the page (`createOptimProblem` and `createUnit`, which no package root
+ * lists, stay excluded).
  *
  * The listed-name rule binds both sets: the pages are for public API exports only, and the
  * committed `docs/api/API.md` is the generated index of exactly those names (see the
@@ -484,13 +514,25 @@ export function selectedFunctions(
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
+  // The public API index is the authority on what is public. One flat set of the listed
+  // names (every package section) decides the create* exception below: a create* name the
+  // index lists for ANY package is public API, whatever package declares it.
+  const listedAnywhere = new Set();
+  for (const names of publicApiNames.values()) {
+    for (const name of names) listedAnywhere.add(name);
+  }
+  // The wave-7 listed-name gate: a record whose public listing sits under the functions
+  // re-export (`@danielsimonjr/mathts-functions`) is public too, not only one its own
+  // package section lists.
   const reexportAuthority = packageNpmName('functions');
   const isListed = (r) =>
     publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true ||
     publicApiNames.get(reexportAuthority)?.has(r.name) === true;
   const pairOf = (r) => `${r.package}/${r.category}`;
   const isCreateFactoryExcluded = (r) =>
-    /^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pairOf(r));
+    /^create[A-Z]/.test(r.name) &&
+    CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pairOf(r)) &&
+    !listedAnywhere.has(r.name);
 
   // Pass 1: the functions-export coverage of every earlier wave, unchanged. The wave-6
   // statistics pairs keep their listed-name gate (the wave-7 fix: the listing gate reads the
