@@ -58,6 +58,9 @@ const END = '<!-- END GENERATED -->';
  * Wave 7 pages the package-root surface of `matrix/operations` (#3020): the listed public
  * exports of `@danielsimonjr/mathts-matrix` that only the package root exposes, among them
  * the names the `@danielsimonjr/mathts-linalg` re-export package carries to its root.
+ * Wave 7 pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
+ * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
+ * package-root surface of a pair already listed here (#3020).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -230,11 +233,13 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
  * that page would have no link to it. Wave 7 pages the package-root surface of
- * `matrix/operations`. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}, so only a name the public API index lists for
- * the package gets a page.
+ * `matrix/operations`. Wave 7 also adds the `gpu` package root (#3020): its
+ * records are package-root-only — the gpu package ships no `functions` export — so they
+ * paged nothing until the pair joined this set. A pair in this set also keeps the
+ * listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}, so only a name the public API index
+ * lists for the package gets a page.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['matrix/operations']);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['matrix/operations', 'gpu/(root)']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
