@@ -16,3 +16,40 @@ UpperTriangularMatrix(A: ComplexOrRealMatrixInput, k?: number): number[][] | Com
 
 **See Also:** [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) · [`BlockUpperTriangularMatrix`](../a-b/BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../g-i/HermitianMatrix.md) · [`JordanMatrix`](../j-l/JordanMatrix.md) · [`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../o/OrthogonalMatrix.md) · [`PermutationMatrix`](../p-1/PermutationMatrix.md)
 <!-- END GENERATED -->
+
+Build an upper-triangular matrix from one triangle of the input.
+
+## Details
+
+- `UpperTriangularMatrix(A, k?)` returns `A` with entries below the `k`-th subdiagonal zeroed (`k = 0` by default keeps the diagonal); a real input gives real entries, and a complex input promotes the whole result to `Complex` entries.
+
+## Options
+
+- `k` — keep entries from `k` subdiagonals below the diagonal (default `0`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+UpperTriangularMatrix([
+  [1, 2],
+  [3, 4],
+]); // => [[1, 2], [0, 4]]
+```
+
+### Scope
+
+```ts
+UpperTriangularMatrix(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  -1
+); // => [[1, 2], [3, 4]]
+```
+
+## See Also
+
+[`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) mirrors the other triangle and [`UpperTriangularMatrixQ`](UpperTriangularMatrixQ.md) tests the shape.

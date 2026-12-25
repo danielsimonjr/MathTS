@@ -18,3 +18,25 @@ UnitVector(n: number, k: number, options: UnitVectorOptions): number[] | ArrayRu
 
 **See Also:** [`TargetStructure`](TargetStructure.md)
 <!-- END GENERATED -->
+
+Build the canonical unit vector with a target structure.
+
+## Details
+
+- `UnitVector(k)` returns the length-2 vector with `1` at `k`; `UnitVector(n, k)` the length-`n` one. Passing options gives the result in the requested `targetStructure` (`'Sparse'` builds the `ArrayRules` form, `'Structured'` the structured one).
+
+## Options
+
+- `options.targetStructure` — `'Automatic'`, `'Dense'`, `'Sparse'`, or `'Structured'` (default `'Automatic'`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+UnitVector(3, 1); // => [0, 1, 0]
+```
+
+## See Also
+
+[`TargetStructure`](TargetStructure.md) converts arrays to a requested form, and `sparseEye`-style matrices stack unit columns.

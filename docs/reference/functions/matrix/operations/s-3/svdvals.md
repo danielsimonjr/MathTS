@@ -16,3 +16,28 @@ svdvals(A: LinalgMatrixInput | readonly unknown[]): number[] | unknown[]
 
 **See Also:** [`condeig`](../c-1/condeig.md) · [`eigh`](../e-f/eigh.md) · [`eigsK`](../e-f/eigsK.md) · [`eigvalsh`](../e-f/eigvalsh.md) · [`gsvd`](../g-i/gsvd.md) · [`svdappend`](../s-2/svdappend.md) · [`svdsketch`](../s-2/svdsketch.md)
 <!-- END GENERATED -->
+
+Singular values of a matrix or a batched stack.
+
+## Details
+
+- `svdvals(A)` returns the descending singular values of a 2-D matrix (length `min(m, n)`); a batched `(..., m, n)` nested input returns a `(..., min(m, n))` array of per-page lists.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+svdvals([
+  [3, 0],
+  [0, 4],
+]); // => [4, 3]
+```
+
+## See Also
+
+[`svd`](../s-2/svd.md) adds the factors, and `normest`-style estimators approximate the top one.

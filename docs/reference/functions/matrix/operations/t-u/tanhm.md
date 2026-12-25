@@ -17,3 +17,28 @@ tanhm(A: ComplexOrRealMatrixInput): number[][] | Complex[][]
 
 **See Also:** [`coshm`](../c-2/coshm.md) · [`sinhm`](../s-1/sinhm.md) · [`tanm`](tanm.md)
 <!-- END GENERATED -->
+
+Matrix hyperbolic tangent, `tanh(A)`.
+
+## Details
+
+- `tanhm(A)` computes `tanh(A) = (exp(A) - exp(-A)) / (exp(A) + exp(-A))` as the rational quotient of the two exponential means, through the real form (like `coshm`), real or complex.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+tanhm([
+  [2, 0],
+  [0, 3],
+])[0][0]; // => 0.964027580075817
+```
+
+## See Also
+
+[`coshm`](../c-2/coshm.md) and [`sinhm`](../s-1/sinhm.md) are the pieces of the same quotient.
