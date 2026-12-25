@@ -232,10 +232,7 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * that page would have no link to it. Wave 7 pages the `tensor` root (#3020). A pair in this
  * set also keeps the listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
-  'tensor/(root)',
-  'tensor/operations',
-]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['tensor/(root)', 'tensor/operations']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');

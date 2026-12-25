@@ -5,11 +5,12 @@
   },
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under three packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root) and docs/reference/functions/gpu/(root) (#3020 waves 3 and 6).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under four packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root) and docs/reference/functions/tensor/(root) (#3020 waves 3, 6 and 7).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
-        "docs/reference/functions/gpu/(root)"
+        "docs/reference/functions/gpu/(root)",
+        "docs/reference/functions/tensor/(root)"
       ]
     },
     "a": {
@@ -41,6 +42,13 @@
         "docs/reference/functions/statistics/descriptive-measures/a-c",
         "docs/reference/functions/functions/factories/a-c",
         "docs/reference/functions/statistics/statistical-models/a-c"
+      ]
+    },
+    "a-f": {
+      "reason": "Letter-range page buckets of two function-page categories: docs/reference/functions/functions/scalar/a-f and the wave-7 docs/reference/functions/tensor/(root)/a-f bucket the same letter range of different categories (#3020 waves 4 and 7).",
+      "paths": [
+        "docs/reference/functions/functions/scalar/a-f",
+        "docs/reference/functions/tensor/(root)/a-f"
       ]
     },
     "a-l": {
@@ -696,9 +704,10 @@
       ]
     },
     "operations": {
-      "reason": "Package-specific operations and their corresponding tests.",
+      "reason": "Package-specific operations and their corresponding tests. Wave 7 adds the wave-7 reference pages of the tensor operations at docs/reference/functions/tensor/operations (#3020).",
       "paths": [
         "docs/reference/functions/matrix/operations",
+        "docs/reference/functions/tensor/operations",
         "matrix/src/operations",
         "matrix/tests/operations",
         "parallel/src/operations",
@@ -1055,16 +1064,17 @@
       ]
     },
     "t-z": {
-      "reason": "First-letter bucket folder shared by three function-page categories: docs/reference/functions/functions/control/t-z, docs/reference/functions/functions/cas/t-z and docs/reference/functions/functions/scalar/t-z (#3020 waves 4 and 5).",
+      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/functions/control/t-z, docs/reference/functions/functions/cas/t-z and docs/reference/functions/functions/scalar/t-z (#3020 waves 4 and 5). Wave 7 adds docs/reference/functions/tensor/operations/t-z (#3020).",
       "paths": [
         "docs/reference/functions/functions/control/t-z",
         "docs/reference/functions/functions/cas/t-z",
-        "docs/reference/functions/functions/scalar/t-z"
+        "docs/reference/functions/functions/scalar/t-z",
+        "docs/reference/functions/tensor/operations/t-z"
       ]
     },
     "tensor": {
-      "reason": "Benchmarks are grouped by the tensor package they measure.",
-      "paths": ["tensor", "tools/benchmark/tensor"]
+      "reason": "Benchmarks are grouped by the tensor package they measure. Wave 7 adds the wave-7 reference pages of the tensor package root at docs/reference/functions/tensor (#3020).",
+      "paths": ["tensor", "tools/benchmark/tensor", "docs/reference/functions/tensor"]
     },
     "transforms": {
       "reason": "The CAS tests cover symbolic transforms (#2757 PR #45). The other folders cover geometry and signals: geometry/src/transforms holds geometric transformations (quaternions, the 4x4 matrix kernels, the symmetric 3x3 eigen-decomposition and inertia-tensor rotation, geodesy), and docs/reference/functions/geometry/transforms holds their reference pages (#3020 wave 3); functions/src/signal/transforms holds the FFT of signal processing (the internal Complex-object FFT toolkit and the Float64 FFT core). Coordinate transforms of space and frequency transforms of signals share no code or concern (#2757 PR #39). Wave 6 adds `functions/tests/signal/transforms` (#3020).",
@@ -1556,10 +1566,11 @@
       ]
     },
     "a-s": {
-      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/core/numeric/a-s`, `docs/reference/functions/statistics/survival-analysis/a-s` bucket the same letter range of different categories (#3020 wave 6).",
+      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/core/numeric/a-s`, `docs/reference/functions/statistics/survival-analysis/a-s` and the wave-7 `docs/reference/functions/tensor/operations/a-s` bucket the same letter range of different categories (#3020 waves 6 and 7).",
       "paths": [
         "docs/reference/functions/core/numeric/a-s",
-        "docs/reference/functions/statistics/survival-analysis/a-s"
+        "docs/reference/functions/statistics/survival-analysis/a-s",
+        "docs/reference/functions/tensor/operations/a-s"
       ]
     },
     "api-bindings": {

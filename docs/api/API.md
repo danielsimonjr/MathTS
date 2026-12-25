@@ -6469,8 +6469,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`arg`](../reference/functions/functions/typed/a-1/arg.md) · function · `(args_0: number): number`
 - [`argmax`](../reference/functions/functions/typed/a-1/argmax.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
 - [`argmin`](../reference/functions/functions/typed/a-1/argmin.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
-- [`argpartition`](functions.md) · alias · `(a: SortableInput, kth: number | readonly number[] | NumericTypedArray, axisOrOptions?: number | null | ArrayPartitionOptions, options?: ArrayPartitionOptions): NestedValues<number>`
-- [`argsort`](functions.md) · alias · `(a: SortableInput, axisOrOptions?: number | null | ArraySortKind | ArraySortDirection | ArraySortOptions, options?: ArraySortKind | ArraySortDirection | ArraySortOptions): NestedValues<number>`
+- [`argpartition`](../reference/functions/tensor/operations/a-s/argpartition.md) · alias · `(a: SortableInput, kth: number | readonly number[] | NumericTypedArray, axisOrOptions?: number | null | ArrayPartitionOptions, options?: ArrayPartitionOptions): NestedValues<number>`
+- [`argsort`](../reference/functions/tensor/operations/a-s/argsort.md) · alias · `(a: SortableInput, axisOrOptions?: number | null | ArraySortKind | ArraySortDirection | ArraySortOptions, options?: ArraySortKind | ArraySortDirection | ArraySortOptions): NestedValues<number>`
 - [`argwhere`](../reference/functions/functions/typed/a-1/argwhere.md) · function · `(a: ArrayOpsInput): number[][]`
 - [`array`](../reference/functions/functions/typed/a-1/array.md) · function · `(a: ArrayCreationInput, options?: ArrayCoercionOptions): unknown[]`
 - [`ARRAY_WORKER_THRESHOLD`](functions.md) · constant
@@ -6718,7 +6718,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`fuseUnaryChain`](../reference/functions/functions/typed/f-2/fuseUnaryChain.md) · function · `(ops: WasmElementwiseOp[], xs: Float64Array): Float64Array`
 - [`fuseUnaryChainAsync`](../reference/functions/functions/typed/f-2/fuseUnaryChainAsync.md) · function · `(ops: WasmElementwiseOp[], xs: Float64Array, options?: GpuChainOptions): Promise<Float64Array>`
 - [`fuseUnaryChainReduceAsync`](../reference/functions/functions/typed/f-2/fuseUnaryChainReduceAsync.md) · function · `(ops: WasmElementwiseOp[], xs: Float64Array, reduce: GpuReduceOp, options?: GpuChainOptions): Promise<number>`
-- [`gather`](functions.md) · alias · `<T>(list: readonly T[], sameTest?: (a: T, b: T) => boolean): T[][]`
+- [`gather`](../reference/functions/tensor/operations/a-s/gather.md) · alias · `<T>(list: readonly T[], sameTest?: (a: T, b: T) => boolean): T[][]`
 - [`gatherBy`](../reference/functions/functions/typed/g/gatherBy.md) · function · `<T>(list: readonly T[], keyFn: (value: T, index: number) => unknown): T[][]`
 - [`GAUSS_WORKER_THRESHOLD`](functions.md) · constant
 - [`gaussQuad`](../reference/functions/functions/typed/g/gaussQuad.md) · function · `(f: (x: number) => number, a: number, b: number, n: number = 5, order: number = 5, options: GaussQuadOptions = {}): number`
@@ -7049,7 +7049,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`parallelXCorr`](../reference/functions/functions/typed/p-1/parallelXCorr.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
 - [`partialCorrelation`](../reference/functions/statistics/statistical-models/p-r/partialCorrelation.md) · alias · `(...args: unknown[]): number`
 - [`partialFractions`](functions.md) · alias · `(expr: string, variable?: string): PartialFractionDecomposition`
-- [`partition`](functions.md) · alias · `<T, P = T>(list: readonly T[], n: UpToSpec, d?: number, options?: WolframPartitionOptions<P>): (T | P)[][]`
+- [`partition`](../reference/functions/tensor/operations/a-s/partition.md) · alias · `<T, P = T>(list: readonly T[], n: UpToSpec, d?: number, options?: WolframPartitionOptions<P>): (T | P)[][]`
 - [`partitionArray`](../reference/functions/functions/typed/p-1/partitionArray.md) · function · `(a: SortableInput, kth: number | readonly number[] | NumericTypedArray, axisOrOptions?: number | null | ArrayPartitionOptions, options?: ArrayPartitionOptions): NestedValues<unknown>`
 - [`partitions`](../reference/functions/functions/typed/p-1/partitions.md) · function · `(args_0: number): number`
 - [`pchip`](../reference/functions/functions/typed/p-1/pchip.md) · function · `(xData: ScientificVector, yData: ScientificVector, x: f64): f64`
@@ -7163,7 +7163,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`rsort`](../reference/functions/functions/typed/r-2/rsort.md) · function · `(a: SortableInput, n: number, options?: MathcadIndexOptions): unknown[][]`
 - [`scan`](../reference/functions/functions/typed/s-1/scan.md) · function · `<T = unknown>(fn: (value: T, index: number) => unknown, list: readonly T[]): void`
 - [`search`](../reference/functions/functions/typed/s-1/search.md) · function · `(str: string, sub: string, startIndex = 0): number`
-- [`searchsorted`](functions.md) · alias · `(a: SortableInput, v: unknown, sideOrOptions?: ArraySearchSortedSide | ArraySearchSortedOptions, sorter?: SortableInput): number | NestedValues<number>`
+- [`searchsorted`](../reference/functions/tensor/operations/a-s/searchsorted.md) · alias · `(a: SortableInput, v: unknown, sideOrOptions?: ArraySearchSortedSide | ArraySearchSortedOptions, sorter?: SortableInput): number | NestedValues<number>`
 - [`select`](../reference/functions/functions/typed/s-1/select.md) · function · `(condlist: readonly ArrayOpsInput[], choicelist: readonly ArrayOpsInput[], defaultValue: ArrayOpsInput = 0): NestedValues<unknown>`
 - [`selectFirst`](../reference/functions/functions/typed/s-1/selectFirst.md) · function · `<T, D = undefined>(list: readonly T[], pred: (value: T, index: number) => boolean, defaultValue?: D): T | D`
 - [`sem`](../reference/functions/statistics/descriptive-measures/s/sem.md) · alias · `(...args: unknown[]): number`
@@ -8057,72 +8057,72 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### (root) (48)
 
-- [`allfinite`](tensor.md) · function · `(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean`
-- [`anynan`](tensor.md) · function · `(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean`
-- [`bool`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`canCast`](tensor.md) · function · `(fromDtype: TensorDtypeInput | Tensor, toDtype: TensorDtypeInput, casting?: CastingRule): boolean`
-- [`cast`](tensor.md) · function · `(x: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue, newType: TensorDtypeInput, options?: CastOptions): Tensor`
-- [`clongdouble`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`commonType`](tensor.md) · function · `(...inputs: ReadonlyArray<Tensor | TensorDtypeInput | TensorTypedArray>): TensorDtype`
-- [`complex128`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`complex64`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`contractNetwork`](tensor.md) · function · `(tensors: ReadonlyArray<Tensor>, opts?: ContractNetworkOpts): ContractNetworkResult`
-- [`double`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`eps`](tensor.md) · function · `(): number`
-- [`finfo`](tensor.md) · function · `(dtype: TensorDtypeInput | Tensor): FloatInfo`
-- [`flintmax`](tensor.md) · function · `(dtype?: TensorDtypeInput | Tensor): number`
-- [`float16`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`float32`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`float64`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`allfinite`](<../reference/functions/tensor/(root)/a-f/allfinite.md>) · function · `(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean`
+- [`anynan`](<../reference/functions/tensor/(root)/a-f/anynan.md>) · function · `(x: Tensor | DenseMatrix | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): boolean`
+- [`bool`](<../reference/functions/tensor/(root)/a-f/bool.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`canCast`](<../reference/functions/tensor/(root)/a-f/canCast.md>) · function · `(fromDtype: TensorDtypeInput | Tensor, toDtype: TensorDtypeInput, casting?: CastingRule): boolean`
+- [`cast`](<../reference/functions/tensor/(root)/a-f/cast.md>) · function · `(x: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue, newType: TensorDtypeInput, options?: CastOptions): Tensor`
+- [`clongdouble`](<../reference/functions/tensor/(root)/a-f/clongdouble.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`commonType`](<../reference/functions/tensor/(root)/a-f/commonType.md>) · function · `(...inputs: ReadonlyArray<Tensor | TensorDtypeInput | TensorTypedArray>): TensorDtype`
+- [`complex128`](<../reference/functions/tensor/(root)/a-f/complex128.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`complex64`](<../reference/functions/tensor/(root)/a-f/complex64.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`contractNetwork`](<../reference/functions/tensor/(root)/a-f/contractNetwork.md>) · function · `(tensors: ReadonlyArray<Tensor>, opts?: ContractNetworkOpts): ContractNetworkResult`
+- [`double`](<../reference/functions/tensor/(root)/a-f/double.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`eps`](<../reference/functions/tensor/(root)/a-f/eps.md>) · function · `(): number`
+- [`finfo`](<../reference/functions/tensor/(root)/a-f/finfo.md>) · function · `(dtype: TensorDtypeInput | Tensor): FloatInfo`
+- [`flintmax`](<../reference/functions/tensor/(root)/a-f/flintmax.md>) · function · `(dtype?: TensorDtypeInput | Tensor): number`
+- [`float16`](<../reference/functions/tensor/(root)/a-f/float16.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`float32`](<../reference/functions/tensor/(root)/a-f/float32.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`float64`](<../reference/functions/tensor/(root)/a-f/float64.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
 - [`idivide`](../reference/functions/arithmetic/ufuncs/f-n/idivide.md) · function · `(a: Tensor | number | bigint, b: Tensor | number | bigint, opt?: IdivideRounding): Tensor`
-- [`idx`](tensor.md) · function · `(dim: number, name?: string, opts?: Omit<IndexOpts, 'name'>): Index`
-- [`iinfo`](tensor.md) · function · `(dtype: TensorDtypeInput | Tensor): IntInfo`
+- [`idx`](<../reference/functions/tensor/(root)/i-u/idx.md>) · function · `(dim: number, name?: string, opts?: Omit<IndexOpts, 'name'>): Index`
+- [`iinfo`](<../reference/functions/tensor/(root)/i-u/iinfo.md>) · function · `(dtype: TensorDtypeInput | Tensor): IntInfo`
 - [`Index`](tensor.md) · class · `new (dim: number, opts?: IndexOpts)`
-- [`int16`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`int32`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`int64`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`int8`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`intmax`](tensor.md) · function · `(dtype?: TensorDtypeInput | Tensor): number | bigint`
-- [`intmin`](tensor.md) · function · `(dtype?: TensorDtypeInput | Tensor): number | bigint`
-- [`intp`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`isfloat`](tensor.md) · function · `(x: unknown): boolean`
+- [`int16`](<../reference/functions/tensor/(root)/i-u/int16.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`int32`](<../reference/functions/tensor/(root)/i-u/int32.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`int64`](<../reference/functions/tensor/(root)/i-u/int64.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`int8`](<../reference/functions/tensor/(root)/i-u/int8.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`intmax`](<../reference/functions/tensor/(root)/i-u/intmax.md>) · function · `(dtype?: TensorDtypeInput | Tensor): number | bigint`
+- [`intmin`](<../reference/functions/tensor/(root)/i-u/intmin.md>) · function · `(dtype?: TensorDtypeInput | Tensor): number | bigint`
+- [`intp`](<../reference/functions/tensor/(root)/i-u/intp.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`isfloat`](<../reference/functions/tensor/(root)/i-u/isfloat.md>) · function · `(x: unknown): boolean`
 - [`isinf`](../reference/functions/functions/cas/i-2/isinf.md) · function · `(x: Tensor): Tensor`
-- [`isinteger`](tensor.md) · function · `(x: unknown): boolean`
+- [`isinteger`](<../reference/functions/tensor/(root)/i-u/isinteger.md>) · function · `(x: unknown): boolean`
 - [`isreal`](../reference/functions/functions/typed/i-2/isreal.md) · function · `(x: unknown): boolean`
 - [`isscalar`](../reference/functions/functions/typed/i-2/isscalar.md) · function · `(x: unknown): boolean`
-- [`longdouble`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`ndim`](tensor.md) · function · `(x: unknown): number`
-- [`promoteTypes`](tensor.md) · function · `(a: TensorDtypeInput, b: TensorDtypeInput): TensorDtype`
-- [`realmax`](tensor.md) · function · `(dtype?: TensorDtypeInput | Tensor): number`
-- [`realmin`](tensor.md) · function · `(dtype?: TensorDtypeInput | Tensor): number`
-- [`resultType`](tensor.md) · function · `(...inputs: ResultTypeInput[]): TensorDtype`
-- [`shape`](tensor.md) · function · `(x: unknown): number[]`
+- [`longdouble`](<../reference/functions/tensor/(root)/i-u/longdouble.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`ndim`](<../reference/functions/tensor/(root)/i-u/ndim.md>) · function · `(x: unknown): number`
+- [`promoteTypes`](<../reference/functions/tensor/(root)/i-u/promoteTypes.md>) · function · `(a: TensorDtypeInput, b: TensorDtypeInput): TensorDtype`
+- [`realmax`](<../reference/functions/tensor/(root)/i-u/realmax.md>) · function · `(dtype?: TensorDtypeInput | Tensor): number`
+- [`realmin`](<../reference/functions/tensor/(root)/i-u/realmin.md>) · function · `(dtype?: TensorDtypeInput | Tensor): number`
+- [`resultType`](<../reference/functions/tensor/(root)/i-u/resultType.md>) · function · `(...inputs: ResultTypeInput[]): TensorDtype`
+- [`shape`](<../reference/functions/tensor/(root)/i-u/shape.md>) · function · `(x: unknown): number[]`
 - [`single`](../reference/functions/statistics/spatial-clustering/r-y/single.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
 - [`Tensor`](tensor.md) · class · `new (shape: ReadonlyArray<number>, data: TensorTypedArray, axisLabels?: ReadonlyArray<Index>, storage?: TensorStorage)`
-- [`typecast`](tensor.md) · function · `(x: Tensor | TensorTypedArray | number | bigint, targetDtype: TensorDtypeInput): Tensor`
-- [`uint16`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`uint32`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`uint64`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`uint8`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
-- [`uintp`](tensor.md) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`typecast`](<../reference/functions/tensor/(root)/i-u/typecast.md>) · function · `(x: Tensor | TensorTypedArray | number | bigint, targetDtype: TensorDtypeInput): Tensor`
+- [`uint16`](<../reference/functions/tensor/(root)/i-u/uint16.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`uint32`](<../reference/functions/tensor/(root)/i-u/uint32.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`uint64`](<../reference/functions/tensor/(root)/i-u/uint64.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`uint8`](<../reference/functions/tensor/(root)/i-u/uint8.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
+- [`uintp`](<../reference/functions/tensor/(root)/i-u/uintp.md>) · function · `(value: Tensor | TensorTypedArray | Uint8ClampedArray | NestedTensorValue): Tensor`
 
 ### operations (95)
 
 - [`all`](../reference/functions/functions/cas/a-1/all.md) · function · `(t: Tensor, axis?: number | ReadonlyArray<number>, opts?: AxisReductionOptions): Tensor`
-- [`antihermitian`](tensor.md) · function · `(slots: ReadonlyArray<number>): Antihermitian`
+- [`antihermitian`](../reference/functions/tensor/operations/a-s/antihermitian.md) · function · `(slots: ReadonlyArray<number>): Antihermitian`
 - [`Antihermitian`](tensor.md) · class · `new (slots: ReadonlyArray<number>)`
-- [`antisymmetric`](tensor.md) · function · `(slots: ReadonlyArray<number>): Antisymmetric`
+- [`antisymmetric`](../reference/functions/tensor/operations/a-s/antisymmetric.md) · function · `(slots: ReadonlyArray<number>): Antisymmetric`
 - [`Antisymmetric`](tensor.md) · class · `new (slots: ReadonlyArray<number>)`
 - [`any`](../reference/functions/functions/cas/a-1/any.md) · function · `(t: Tensor, axis?: number | ReadonlyArray<number>, opts?: AxisReductionOptions): Tensor`
 - [`argmax`](../reference/functions/functions/typed/a-1/argmax.md) · function · `(t: Tensor, axis?: number, opts?: AxisReductionOptions): Tensor`
 - [`argmin`](../reference/functions/functions/typed/a-1/argmin.md) · function · `(t: Tensor, axis?: number, opts?: AxisReductionOptions): Tensor`
-- [`argpartition`](tensor.md) · function · `(t: Tensor, kth: number | ReadonlyArray<number>, axis?: number | null): Tensor`
-- [`argsort`](tensor.md) · function · `(t: Tensor, axis?: number | null, opts?: SortOptions): Tensor`
-- [`arrayDepth`](tensor.md) · function · `(input: unknown): number`
+- [`argpartition`](../reference/functions/tensor/operations/a-s/argpartition.md) · function · `(t: Tensor, kth: number | ReadonlyArray<number>, axis?: number | null): Tensor`
+- [`argsort`](../reference/functions/tensor/operations/a-s/argsort.md) · function · `(t: Tensor, axis?: number | null, opts?: SortOptions): Tensor`
+- [`arrayDepth`](../reference/functions/tensor/operations/a-s/arrayDepth.md) · function · `(input: unknown): number`
 - [`ArrayDot`](../reference/functions/matrix/operations/a-b/ArrayDot.md) · function · `(a: PageArrayInput, b: PageArrayInput, depth?: number): unknown`
 - [`ArrayExpand`](../reference/functions/matrix/operations/a-b/ArrayExpand.md) · function · `(expr: SymbolicArrayExpr): SymbolicArrayExpr`
 - [`ArrayFilter`](../reference/functions/matrix/operations/a-b/ArrayFilter.md) · function · `(f: (patch: unknown) => number, array: PageArrayInput, radius: number | readonly number[], options?: ArrayFilterOptions | ArrayFilterPadding): unknown`
-- [`arrayReduce`](tensor.md) · function · `(fn: ArrayReducer, input: Tensor | NestedTensorValue, axes: number | ReadonlyArray<number>, opts?: ArrayReduceOptions): Tensor`
+- [`arrayReduce`](../reference/functions/tensor/operations/a-s/arrayReduce.md) · function · `(fn: ArrayReducer, input: Tensor | NestedTensorValue, axes: number | ReadonlyArray<number>, opts?: ArrayReduceOptions): Tensor`
 - [`ArrayResample`](../reference/functions/matrix/operations/a-b/ArrayResample.md) · function · `(array: PageArrayInput, targetDims: number | readonly number[], options?: ArrayResampleOptions): unknown`
 - [`ArrayRules`](../reference/functions/matrix/operations/a-b/ArrayRules.md) · function · `<T = number>(array: PageArrayInput | readonly unknown[], defaultValue?: T, options?: ArrayRulesOptions): ArrayRulesResult<T>`
 - [`Arrays`](../reference/functions/matrix/operations/a-b/Arrays.md) · function · `(dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec`
@@ -8134,21 +8134,21 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`ComponentExpand`](../reference/functions/matrix/operations/c-1/ComponentExpand.md) · function · `(expr: SymbolicArrayExpr, bindings?: Readonly<Record<string, PageArrayInput>>): unknown`
 - [`compress`](../reference/functions/functions/typed/c-3/compress.md) · function · `(t: Tensor, condition: ReadonlyArray<boolean | number> | Tensor, axis?: number): Tensor`
 - [`concatenate`](../reference/functions/functions/typed/c-3/concatenate.md) · function · `(tensors: Tensor[], axis: number): Tensor`
-- [`conjugate`](tensor.md) · function · `(t: Tensor): Tensor`
+- [`conjugate`](../reference/functions/tensor/operations/a-s/conjugate.md) · function · `(t: Tensor): Tensor`
 - [`crossBatched`](../reference/functions/matrix/operations/c-2/crossBatched.md) · function · `(a: PageArrayInput, b: PageArrayInput, options?: CrossBatchedOptions): unknown`
 - [`detBatched`](../reference/functions/matrix/operations/d/detBatched.md) · function · `(A: PageArrayInput): unknown`
 - [`eigBatched`](../reference/functions/matrix/operations/e-f/eigBatched.md) · function · `(A: PageArrayInput, options?: PageEigOptions): PageEigResult`
-- [`einsum`](tensor.md) · function · `(spec: EinsumSpec, ...operands: Tensor[]): Tensor`
-- [`einsumPath`](tensor.md) · function · `(subscripts: string, operands: ReadonlyArray<Tensor | ReadonlyArray<number>>, opts?: EinsumPathOptions): EinsumPathResult`
-- [`evaluateTensorExpr`](tensor.md) · function · `(expr: TensorExpr, bindings: Readonly<Record<string, Tensor>>): Tensor`
+- [`einsum`](../reference/functions/tensor/operations/a-s/einsum.md) · function · `(spec: EinsumSpec, ...operands: Tensor[]): Tensor`
+- [`einsumPath`](../reference/functions/tensor/operations/a-s/einsumPath.md) · function · `(subscripts: string, operands: ReadonlyArray<Tensor | ReadonlyArray<number>>, opts?: EinsumPathOptions): EinsumPathResult`
+- [`evaluateTensorExpr`](../reference/functions/tensor/operations/a-s/evaluateTensorExpr.md) · function · `(expr: TensorExpr, bindings: Readonly<Record<string, Tensor>>): Tensor`
 - [`flip`](../reference/functions/functions/typed/f-1/flip.md) · function · `(t: Tensor, axes: number | readonly number[]): Tensor`
-- [`gather`](tensor.md) · function · `(t: Tensor, axis: number, indices: readonly number[]): Tensor`
-- [`hermitian`](tensor.md) · function · `(slots: ReadonlyArray<number>): Hermitian`
+- [`gather`](../reference/functions/tensor/operations/a-s/gather.md) · function · `(t: Tensor, axis: number, indices: readonly number[]): Tensor`
+- [`hermitian`](../reference/functions/tensor/operations/a-s/hermitian.md) · function · `(slots: ReadonlyArray<number>): Hermitian`
 - [`Hermitian`](tensor.md) · class · `new (slots: ReadonlyArray<number>)`
-- [`hodgeDual`](tensor.md) · function · `(tensor: Tensor, d?: number): Tensor`
-- [`inner`](tensor.md) · function · `(a: Tensor, b: Tensor): Tensor`
+- [`hodgeDual`](../reference/functions/tensor/operations/a-s/hodgeDual.md) · function · `(tensor: Tensor, d?: number): Tensor`
+- [`inner`](../reference/functions/tensor/operations/a-s/inner.md) · function · `(a: Tensor, b: Tensor): Tensor`
 - [`invBatched`](../reference/functions/matrix/operations/g-i/invBatched.md) · function · `<T extends TensorBoxLike>(A: T): T`
-- [`leviCivitaTensor`](tensor.md) · function · `(d: number, opts?: LeviCivitaOptions): Tensor`
+- [`leviCivitaTensor`](../reference/functions/tensor/operations/a-s/leviCivitaTensor.md) · function · `(d: number, opts?: LeviCivitaOptions): Tensor`
 - [`matmulBatched`](../reference/functions/matrix/operations/m-n/matmulBatched.md) · function · `<T extends TensorBoxLike>(a: T, b: PageArrayInput): T`
 - [`nonzero`](../reference/functions/functions/typed/n-1/nonzero.md) · function · `(t: Tensor): Tensor[]`
 - [`pad`](../reference/functions/functions/typed/p-1/pad.md) · function · `(t: Tensor, padWidths: readonly (readonly [number, number])[], opts?: PadOptions): Tensor`
@@ -8160,48 +8160,48 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`pagenorm`](../reference/functions/matrix/operations/p-1/pagenorm.md) · function · `(X: PageArrayInput, pOrOpts?: MatrixNormOptions['ord'] | PageNormOptions, opts?: PageOrderOptions): unknown`
 - [`pagesvd`](../reference/functions/matrix/operations/p-1/pagesvd.md) · function · `(X: PageArrayInput, opts: PageSvdOptions & ({ computeUv: false; } | { compute_uv: false; })): unknown`
 - [`pagetranspose`](../reference/functions/matrix/operations/p-1/pagetranspose.md) · function · `<T extends TensorBoxLike>(X: T, opts?: PageOrderOptions): T`
-- [`partition`](tensor.md) · function · `(t: Tensor, kth: number | ReadonlyArray<number>, axis?: number | null): Tensor`
+- [`partition`](../reference/functions/tensor/operations/a-s/partition.md) · function · `(t: Tensor, kth: number | ReadonlyArray<number>, axis?: number | null): Tensor`
 - [`put`](../reference/functions/functions/typed/p-4/put.md) · function · `(t: Tensor, indices: number | Tensor | NestedTensorValue, values: Tensor | NestedTensorValue, mode?: IndexMode): Tensor`
-- [`randomTensor`](tensor.md) · function · `(shape: ReadonlyArray<number>, opts?: RandomTensorOpts): Tensor`
+- [`randomTensor`](../reference/functions/tensor/operations/a-s/randomTensor.md) · function · `(shape: ReadonlyArray<number>, opts?: RandomTensorOpts): Tensor`
 - [`ravel`](../reference/functions/functions/typed/r-1/ravel.md) · function · `(t: Tensor): Tensor`
 - [`repeat`](../reference/functions/functions/typed/r-1/repeat.md) · function · `(t: Tensor, repeats: number | ReadonlyArray<number> | Tensor, axis?: number): Tensor`
 - [`roll`](../reference/functions/functions/typed/r-2/roll.md) · function · `(t: Tensor, shifts: number | readonly number[], axes?: number | readonly number[]): Tensor`
-- [`scatter`](tensor.md) · function · `(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor`
-- [`searchsorted`](tensor.md) · function · `(t: Tensor, v: Tensor | NestedTensorValue, side?: SearchSortedSide, sorter?: ReadonlyArray<number> | Tensor): Tensor`
-- [`slice`](tensor.md) · function · `(t: Tensor, ranges: (SliceRange | null)[]): Tensor`
+- [`scatter`](../reference/functions/tensor/operations/a-s/scatter.md) · function · `(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor`
+- [`searchsorted`](../reference/functions/tensor/operations/a-s/searchsorted.md) · function · `(t: Tensor, v: Tensor | NestedTensorValue, side?: SearchSortedSide, sorter?: ReadonlyArray<number> | Tensor): Tensor`
+- [`slice`](../reference/functions/tensor/operations/a-s/slice.md) · function · `(t: Tensor, ranges: (SliceRange | null)[]): Tensor`
 - [`solveBatched`](../reference/functions/matrix/operations/s-1/solveBatched.md) · function · `<T extends TensorBoxLike>(A: T, b: PageArrayInput): T`
 - [`stack`](../reference/functions/functions/typed/s-2/stack.md) · function · `(tensors: Tensor[], axis?: number, opts?: StackOpts): Tensor`
 - [`svdBatched`](../reference/functions/matrix/operations/s-2/svdBatched.md) · function · `(A: PageArrayInput, options: PageSvdOptions & ({ computeUv: false; } | { compute_uv: false; })): unknown`
 - [`swapaxes`](../reference/functions/functions/typed/s-3/swapaxes.md) · function · `(t: Tensor, axis1: number, axis2: number): Tensor`
-- [`symmetric`](tensor.md) · function · `(slots: ReadonlyArray<number>): Symmetric`
+- [`symmetric`](../reference/functions/tensor/operations/a-s/symmetric.md) · function · `(slots: ReadonlyArray<number>): Symmetric`
 - [`Symmetric`](tensor.md) · class · `new (slots: ReadonlyArray<number>)`
-- [`symmetrizedArrayRules`](tensor.md) · function · `(tensor: Tensor, sym?: TensorSymmetrySpec, opts?: TensorSymmetryOptions): SymmetrizedArrayRule[]`
-- [`symmetrizedDependentComponents`](tensor.md) · function · `(pos: ReadonlyArray<number>, sym: TensorSymmetrySpec, dims?: ReadonlyArray<number>): SymmetrizedDependentComponent[]`
-- [`symmetrizedIndependentComponents`](tensor.md) · function · `(dims: ReadonlyArray<number>, sym: TensorSymmetrySpec): number[][]`
-- [`symmetrizedReplacePart`](tensor.md) · function · `(tensor: Tensor, rules: SymmetrizedReplaceRule | ReadonlyArray<SymmetrizedReplaceRule>, sym?: TensorSymmetrySpec): Tensor`
+- [`symmetrizedArrayRules`](../reference/functions/tensor/operations/a-s/symmetrizedArrayRules.md) · function · `(tensor: Tensor, sym?: TensorSymmetrySpec, opts?: TensorSymmetryOptions): SymmetrizedArrayRule[]`
+- [`symmetrizedDependentComponents`](../reference/functions/tensor/operations/a-s/symmetrizedDependentComponents.md) · function · `(pos: ReadonlyArray<number>, sym: TensorSymmetrySpec, dims?: ReadonlyArray<number>): SymmetrizedDependentComponent[]`
+- [`symmetrizedIndependentComponents`](../reference/functions/tensor/operations/a-s/symmetrizedIndependentComponents.md) · function · `(dims: ReadonlyArray<number>, sym: TensorSymmetrySpec): number[][]`
+- [`symmetrizedReplacePart`](../reference/functions/tensor/operations/a-s/symmetrizedReplacePart.md) · function · `(tensor: Tensor, rules: SymmetrizedReplaceRule | ReadonlyArray<SymmetrizedReplaceRule>, sym?: TensorSymmetrySpec): Tensor`
 - [`take`](../reference/functions/functions/typed/t-1/take.md) · function · `(t: Tensor, indices: number | Tensor | NestedTensorValue, axis?: number, opts?: IndexModeOptions): Tensor`
-- [`tensorAdd`](tensor.md) · function · `(...terms: ReadonlyArray<TensorExpr>): TensorAddExpr`
-- [`tensorCholesky`](tensor.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorCholeskyOpts): TensorCholeskyResult`
-- [`tensorContract`](tensor.md) · function · `(input: Tensor, pairs: ReadonlyArray<readonly [number, number]>): Tensor`
-- [`tensorDimensions`](tensor.md) · function · `(input: unknown): number[]`
-- [`tensorEig`](tensor.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorEigOpts): TensorEigResult`
-- [`tensorEigWasm`](tensor.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorEigOpts): Promise<TensorEigResult>`
-- [`tensorExpand`](tensor.md) · function · `(expr: Tensor): Tensor`
-- [`tensorKron`](tensor.md) · function · `(a: Tensor, b: Tensor, opts?: TensorKronOpts): Tensor`
-- [`tensorLU`](tensor.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorLUOpts): TensorLUResult`
-- [`tensorPinv`](tensor.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number | Index>, opts?: TensorPinvOpts): Tensor`
-- [`tensorProduct`](tensor.md) · function · `(...factors: ReadonlyArray<TensorExpr>): TensorProductExpr`
-- [`tensorQr`](tensor.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorQrOpts): TensorQrResult`
-- [`tensorRank`](tensor.md) · function · `(input: unknown): number`
-- [`tensorReduce`](tensor.md) · function · `(expr: Tensor): Tensor`
-- [`tensorScale`](tensor.md) · function · `(factor: number, expr: TensorExpr): TensorScaleExpr`
-- [`tensorSolve`](tensor.md) · function · `(A: Tensor, b: Tensor, opts?: TensorSolveOpts): TensorSolveResult`
-- [`tensorSvd`](tensor.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorSvdOpts): TensorSvdResult`
-- [`tensorSvdWasm`](tensor.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorSvdOpts): Promise<TensorSvdResult>`
-- [`tensorSymbol`](tensor.md) · function · `(name: string, dims: ReadonlyArray<number>, symmetry?: TensorSymmetrySpec): TensorSymbolExpr`
-- [`tensorSymmetry`](tensor.md) · function · `(input: Tensor | { readonly symmetry?: TensorSymmetrySpec; readonly kind?: string; }, opts?: TensorSymmetryOptions): TensorSymmetrySpec`
-- [`tensorTranspose`](tensor.md) · function · `(input: Tensor, perm?: ReadonlyArray<number>, opts?: TensorTransposeOptions): Tensor`
-- [`zeroSymmetric`](tensor.md) · function · `(slots?: ReadonlyArray<number>): ZeroSymmetric`
+- [`tensorAdd`](../reference/functions/tensor/operations/t-z/tensorAdd.md) · function · `(...terms: ReadonlyArray<TensorExpr>): TensorAddExpr`
+- [`tensorCholesky`](../reference/functions/tensor/operations/t-z/tensorCholesky.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorCholeskyOpts): TensorCholeskyResult`
+- [`tensorContract`](../reference/functions/tensor/operations/t-z/tensorContract.md) · function · `(input: Tensor, pairs: ReadonlyArray<readonly [number, number]>): Tensor`
+- [`tensorDimensions`](../reference/functions/tensor/operations/t-z/tensorDimensions.md) · function · `(input: unknown): number[]`
+- [`tensorEig`](../reference/functions/tensor/operations/t-z/tensorEig.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorEigOpts): TensorEigResult`
+- [`tensorEigWasm`](../reference/functions/tensor/operations/t-z/tensorEigWasm.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorEigOpts): Promise<TensorEigResult>`
+- [`tensorExpand`](../reference/functions/tensor/operations/t-z/tensorExpand.md) · function · `(expr: Tensor): Tensor`
+- [`tensorKron`](../reference/functions/tensor/operations/t-z/tensorKron.md) · function · `(a: Tensor, b: Tensor, opts?: TensorKronOpts): Tensor`
+- [`tensorLU`](../reference/functions/tensor/operations/t-z/tensorLU.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorLUOpts): TensorLUResult`
+- [`tensorPinv`](../reference/functions/tensor/operations/t-z/tensorPinv.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number | Index>, opts?: TensorPinvOpts): Tensor`
+- [`tensorProduct`](../reference/functions/tensor/operations/t-z/tensorProduct.md) · function · `(...factors: ReadonlyArray<TensorExpr>): TensorProductExpr`
+- [`tensorQr`](../reference/functions/tensor/operations/t-z/tensorQr.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorQrOpts): TensorQrResult`
+- [`tensorRank`](../reference/functions/tensor/operations/t-z/tensorRank.md) · function · `(input: unknown): number`
+- [`tensorReduce`](../reference/functions/tensor/operations/t-z/tensorReduce.md) · function · `(expr: Tensor): Tensor`
+- [`tensorScale`](../reference/functions/tensor/operations/t-z/tensorScale.md) · function · `(factor: number, expr: TensorExpr): TensorScaleExpr`
+- [`tensorSolve`](../reference/functions/tensor/operations/t-z/tensorSolve.md) · function · `(A: Tensor, b: Tensor, opts?: TensorSolveOpts): TensorSolveResult`
+- [`tensorSvd`](../reference/functions/tensor/operations/t-z/tensorSvd.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorSvdOpts): TensorSvdResult`
+- [`tensorSvdWasm`](../reference/functions/tensor/operations/t-z/tensorSvdWasm.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorSvdOpts): Promise<TensorSvdResult>`
+- [`tensorSymbol`](../reference/functions/tensor/operations/t-z/tensorSymbol.md) · function · `(name: string, dims: ReadonlyArray<number>, symmetry?: TensorSymmetrySpec): TensorSymbolExpr`
+- [`tensorSymmetry`](../reference/functions/tensor/operations/t-z/tensorSymmetry.md) · function · `(input: Tensor | { readonly symmetry?: TensorSymmetrySpec; readonly kind?: string; }, opts?: TensorSymmetryOptions): TensorSymmetrySpec`
+- [`tensorTranspose`](../reference/functions/tensor/operations/t-z/tensorTranspose.md) · function · `(input: Tensor, perm?: ReadonlyArray<number>, opts?: TensorTransposeOptions): Tensor`
+- [`zeroSymmetric`](../reference/functions/tensor/operations/t-z/zeroSymmetric.md) · function · `(slots?: ReadonlyArray<number>): ZeroSymmetric`
 - [`ZeroSymmetric`](tensor.md) · class · `new (slots?: ReadonlyArray<number>)`
 
 ## @danielsimonjr/mathts-autograd
@@ -8529,7 +8529,7 @@ Root exports: 33. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`polar`](plot.md) · function · `(theta: PolarData, r: PolarData, opts?: PolarOptions): string`
 - [`poleZeroPlot`](plot.md) · function · `(sys: LtiModelInput, options?: PoleZeroPlotOptions): string`
 - [`quiver`](plot.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], u: Layer2D['u'], v: Layer2D['v'], opts?: PlotOptions): string`
-- [`scatter`](plot.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
+- [`scatter`](../reference/functions/tensor/operations/a-s/scatter.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
 - [`step`](../reference/functions/functions/control/s-1/step.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
 - [`toTikZ`](plot.md) · function · `(a: unknown, b?: unknown, c?: PlotOptions): string`
 - [`update`](plot.md) · function · `(el: PlotHostElement, y: Layer2D['y'], opts?: PlotOptions): void`
@@ -9843,7 +9843,7 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`sub_f64`](wasm.md) · function · `(a: f64, b: f64): f64`
 - [`tan_f64`](wasm.md) · function · `(a: f64): f64`
 - [`tanh_f64`](wasm.md) · function · `(a: f64): f64`
-- [`tensorTranspose`](wasm.md) · function · `(data: Float64Array, shape: Float64Array, perm: Float64Array): Float64Array`
+- [`tensorTranspose`](../reference/functions/tensor/operations/t-z/tensorTranspose.md) · function · `(data: Float64Array, shape: Float64Array, perm: Float64Array): Float64Array`
 - [`trunc_f64`](wasm.md) · function · `(a: f64): f64`
 - [`vector_matrix_multiply`](wasm.md) · function · `(x: Float64Array, a: Float64Array, rows: i32, cols: i32, result: Float64Array): void`
 - [`windowFunction`](../reference/functions/functions/typed/w-z/windowFunction.md) · function · `(n: i32, windowType: i32): Float64Array`

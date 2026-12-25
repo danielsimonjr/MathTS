@@ -22,6 +22,7 @@ import {
   checkPages,
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
+  indexListings,
   loadInventory,
   loadPublicApiNames,
   renderFactsBlock,
@@ -172,7 +173,17 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  // Every wave-7 page is a name the API index lists for its package; the page surface stays
+  // functionsExport for earlier waves and packageRoot-only for the wave-7 tensor pairs.
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport === true ||
+          (r.surfaces.packageRoot === true &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -587,6 +598,33 @@ test('a package-root record outside CATEGORIES is not paged', () => {
   }
 });
 
+test('indexListings counts index lines by own and outside package', () => {
+  // `all` is committed under functions/cas only, so a tensor record sees one outside listing.
+  deepEqual(indexListings('all', 'tensor'), { outside: 1, own: 0 });
+  // From its own package the same line is the own listing.
+  deepEqual(indexListings('all', 'functions'), { outside: 0, own: 1 });
+  // A wave-7 page of this lane is the own listing of the tensor package.
+  deepEqual(indexListings('allfinite', 'tensor'), { outside: 0, own: 1 });
+  deepEqual(indexListings('noSuchNameAnywhere', 'tensor'), { outside: 0, own: 0 });
+});
+
+test('a package-root record whose name one other index lists stays unlinked', () => {
+  // The unique functions/cas page already links the name through the API index plain-name
+  // fallback, so the tensor record pages nothing (the committed tree's own `cast` page is the
+  // own-package exception).
+  const allRecord = packageRootRecord({ name: 'all', pkg: 'tensor', cat: '(root)' });
+  const castRecord = packageRootRecord({ name: 'cast', pkg: 'tensor', cat: '(root)' });
+  const fresh = packageRootRecord({ name: 'zzzWave7Fresh', pkg: 'tensor', cat: '(root)' });
+  const inventory = { records: [allRecord, castRecord, fresh], aliases: [] };
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-tensor', new Set(['all', 'cast', 'zzzWave7Fresh'])],
+  ]);
+  const selected = selectedFunctions(inventory, apiNames).map((r) => r.name);
+  ok(!selected.includes('all'), 'a uniquely-elsewhere-listed name keeps its existing link');
+  ok(selected.includes('cast'), 'an own-package page keeps the record selected');
+  ok(selected.includes('zzzWave7Fresh'), 'a name with no page anywhere gets its page');
+});
+
 test('surfacesLine states the package root only when it is the sole surface', () => {
   equal(surfacesLine(packageRootRecord()), 'package root');
   equal(
@@ -742,6 +780,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // (366 pages) sit inside it, so they add nothing here, and the wave-7 tensor pairs (88)
+  // sit outside it in PACKAGE_ROOT_PAGED_CATEGORIES: 4486 + 767 + 286 + 143 + 88 = 5770.
+  equal(outside.length, 5770);
 });
