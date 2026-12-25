@@ -783,7 +783,6 @@ test('resolveUnresolvedRecord resolves exactly the unresolved runtime functions'
   );
 });
 
-
 test('the wave-7 assembly selection equals the committed package-root name list', () => {
   const selected = selectedFunctions(loadInventory())
     .filter((r) => r.package === 'assembly')

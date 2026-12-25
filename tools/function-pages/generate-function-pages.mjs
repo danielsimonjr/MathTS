@@ -379,7 +379,8 @@ export function workspaceDirByNpmName() {
           if (!existsSync(manifest)) continue;
           try {
             const name = JSON.parse(readFileSync(manifest, 'utf8')).name;
-            if (typeof name === 'string' && !map.has(name)) map.set(name, `${parent}/${entry.name}`);
+            if (typeof name === 'string' && !map.has(name))
+              map.set(name, `${parent}/${entry.name}`);
           } catch {
             // A malformed child manifest is not a workspace; skip it.
           }
@@ -477,27 +478,25 @@ export function selectedFunctions(
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
-  return (
-    inventory.records
-      .map((r) => resolveUnresolvedRecord(r, publicApiNames))
-      .filter((r) => {
-    const pair = `${r.package}/${r.category}`;
-    if (r.classification !== 'function' || !wanted.has(pair)) return false;
-    if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
-      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
-      if (!listed) return false;
-    }
-    if (packageRootPaged.has(pair)) {
-      const allow = packageRootPagedNames.get(r.package);
-      if (allow && !allow.has(r.name)) return false;
-    }
-    const paged =
-      r.surfaces?.functionsExport === true ||
-      (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
-    if (!paged) return false;
-    return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
-      })
-  );
+  return inventory.records
+    .map((r) => resolveUnresolvedRecord(r, publicApiNames))
+    .filter((r) => {
+      const pair = `${r.package}/${r.category}`;
+      if (r.classification !== 'function' || !wanted.has(pair)) return false;
+      if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
+        const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
+        if (!listed) return false;
+      }
+      if (packageRootPaged.has(pair)) {
+        const allow = packageRootPagedNames.get(r.package);
+        if (allow && !allow.has(r.name)) return false;
+      }
+      const paged =
+        r.surfaces?.functionsExport === true ||
+        (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
+      if (!paged) return false;
+      return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
+    });
 }
 
 /**
