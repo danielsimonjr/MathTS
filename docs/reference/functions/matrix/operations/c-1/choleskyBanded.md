@@ -14,7 +14,7 @@
 choleskyBanded(ab: LinalgMatrixInput, options?: ChoFactorOptions): number[][]
 ```
 
-**See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`cholFlag`](cholFlag.md) · [`cholesky_banded`](cholesky_banded.md)
+**See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`chol`](chol.md) · [`cholFlag`](cholFlag.md)
 <!-- END GENERATED -->
 
 Factor a banded Hermitian positive-definite matrix in band storage.

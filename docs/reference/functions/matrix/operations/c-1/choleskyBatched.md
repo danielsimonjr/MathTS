@@ -16,7 +16,7 @@ choleskyBatched(A: DenseMatrix, options?: CholeskyModeOption): DenseMatrix
 choleskyBatched(A: PageArrayInput, options?: CholeskyModeOption): unknown
 ```
 
-**See Also:** [`crossBatched`](../c-2/crossBatched.md) · [`detBatched`](../d/detBatched.md) · [`eigBatched`](../e-f/eigBatched.md) · [`invBatched`](../g-i/invBatched.md) · [`matmulBatched`](../m-n/matmulBatched.md) · [`solveBatched`](../s-1/solveBatched.md) · [`svdBatched`](../s-2/svdBatched.md)
+**See Also:** [`crossBatched`](../c-2/crossBatched.md) · [`detBatched`](../d/detBatched.md) · [`eigBatched`](../e/eigBatched.md) · [`invBatched`](../i-j/invBatched.md) · [`matmulBatched`](../m/matmulBatched.md) · [`solveBatched`](../s-1/solveBatched.md) · [`svdBatched`](../s-2/svdBatched.md)
 <!-- END GENERATED -->
 
 Factor a stack of Hermitian positive-definite matrices page by page.
@@ -46,4 +46,4 @@ choleskyBatched([
 
 ## See Also
 
-`chol` factors one dense matrix, and [`svdBatched`](../s-2/svdBatched.md), [`eigBatched`](../e-f/eigBatched.md), [`detBatched`](../d/detBatched.md) run batched variants of the other decompositions.
+`chol` factors one dense matrix, and [`svdBatched`](../s-2/svdBatched.md), [`eigBatched`](../e/eigBatched.md), [`detBatched`](../d/detBatched.md) run batched variants of the other decompositions.
