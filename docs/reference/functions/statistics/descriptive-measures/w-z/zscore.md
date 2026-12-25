@@ -15,7 +15,7 @@ zscore(x: Vec, opts?: ZScoreOptions): number[]
 zscore(x: VectorMatrix, opts?: ZScoreOptions): OutputMatrix
 ```
 
-**See Also:** [`describe`](../d-h/describe.md) · [`gmean`](../d-h/gmean.md) · [`histogram`](../d-h/histogram.md) · [`hmean`](../d-h/hmean.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md)
+**See Also:** [`_kendallTauCore`](../_-c/_kendallTauCore.md) · [`describe`](../d-h/describe.md) · [`gmean`](../d-h/gmean.md) · [`histogram`](../d-h/histogram.md) · [`hmean`](../d-h/hmean.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`ptp`](../p-r/ptp.md)
 <!-- END GENERATED -->
 
 Z-scores of a sample: `(x − mean) / std`, population std (`ddof = 0`) by default.

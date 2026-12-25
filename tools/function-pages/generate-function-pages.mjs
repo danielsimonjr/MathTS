@@ -56,7 +56,11 @@ const END = '<!-- END GENERATED -->';
  * to another category.
  *
  * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories. The
+ * `statistics` kernels lane pages the wave-7 inventory records in
+ * `statistics/(root)` and `statistics/descriptive-measures` through
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the `@danielsimonjr/mathts-statistics/kernels`
+ * subpath re-exports them while their records carry only the package-root surface.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -228,11 +232,20 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
+ * that page would have no link to it. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ *
+ * The `statistics` kernels lane (#3020) adds the two pairs whose records the
+ * `@danielsimonjr/mathts-statistics/kernels` subpath re-exports: the wave-7 inventory
+ * recorded the quantile/numeric kernels of `(root)` and the Kendall and moment cores of
+ * `descriptive-measures` with only the package-root surface, and the public listing of
+ * every name sits in the `kernels` section of `docs/api/API.md` rather than in the section
+ * of the base package.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'statistics/(root)',
+  'statistics/descriptive-measures',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -315,11 +328,37 @@ export function apiRootExportNames(npmName, sections) {
 }
 
 /**
+ * Is `doc/api/API.md` listing the name a public listing of the package? A name is public
+ * for the package when the section of the package itself lists it (`## <npm name>`) or when
+ * a documented subpath section of the same package lists it (`## <npm name>/<subpath>`, for
+ * example `## @danielsimonjr/mathts-statistics/kernels`). {@link loadPublicApiNames} keys
+ * each `##` heading separately, so a re-export a subpath surface adds is public exactly
+ * there — the base section holds only the names the base `.` entry exports, and the missing
+ * name there does not make the subpath listing private.
+ *
+ * @param {string} baseNpm - The package's npm name, without a subpath.
+ * @param {string} name - The export name.
+ * @param {Map<string, Set<string>>} publicApiNames - Per-heading name sets, from
+ *   {@link loadPublicApiNames}.
+ * @returns {boolean} True when the package itself or one of its documented subpaths lists it.
+ */
+export function listedForPackage(baseNpm, name, publicApiNames) {
+  if (publicApiNames.get(baseNpm)?.has(name) === true) return true;
+  const prefix = `${baseNpm}/`;
+  for (const [heading, names] of publicApiNames) {
+    if (heading !== baseNpm && heading.startsWith(prefix) && names.has(name)) return true;
+  }
+  return false;
+}
+
+/**
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
- * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
+ * {@link PUBLIC_API_ONLY_CATEGORIES}, a name that is a public listing of the record's
+ * package (the package's own section or one of its documented subpath sections, see
+ * {@link listedForPackage}).
  * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
  * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
  *
@@ -347,9 +386,20 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   return inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
     if (r.classification !== 'function' || !wanted.has(pair)) return false;
-    if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
-      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
-      if (!listed) return false;
+    const ownListed = listedForPackage(packageNpmName(r.package), r.name, publicApiNames);
+    if (packageRootPaged.has(pair)) {
+      // A record of a package-root-paged pair pages only when a section of the package
+      // lists it. A functionsExport record keeps its own surface's listing: that surface
+      // is the functions package root, so its section may hold the listing (the
+      // `clamp` / `sigmoid` / `weightedMean` family of descriptive-measures pages is the
+      // precedent — the statistics runtime re-exports them to functions, and only the
+      // functions section of API.md lists them).
+      const functionsRoot = packageNpmName('functions');
+      if (!ownListed && !(r.surfaces?.functionsExport === true && listedForPackage(functionsRoot, r.name, publicApiNames))) {
+        return false;
+      }
+    } else if (publicApiOnly.has(pair)) {
+      if (!ownListed) return false;
     }
     const paged =
       r.surfaces?.functionsExport === true ||

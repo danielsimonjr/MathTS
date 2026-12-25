@@ -14,7 +14,7 @@
 PowerSymmetricPolynomial(r: number | readonly number[], x: NumericSeq): number
 ```
 
-**See Also:** [`ContraharmonicMean`](../a-c/ContraharmonicMean.md) · [`FactorialMoment`](../d-h/FactorialMoment.md) · [`MomentEvaluate`](../m-o/MomentEvaluate.md) · [`QnDispersion`](QnDispersion.md) · [`QuartileDeviation`](QuartileDeviation.md) · [`QuartileSkewness`](QuartileSkewness.md) · [`SnDispersion`](../s/SnDispersion.md) · [`cumfreq`](../a-c/cumfreq.md)
+**See Also:** [`ContraharmonicMean`](../_-c/ContraharmonicMean.md) · [`FactorialMoment`](../d-h/FactorialMoment.md) · [`MomentEvaluate`](../m-o/MomentEvaluate.md) · [`QnDispersion`](QnDispersion.md) · [`QuartileDeviation`](QuartileDeviation.md) · [`QuartileSkewness`](QuartileSkewness.md) · [`SnDispersion`](../s/SnDispersion.md) · [`cumfreq`](../_-c/cumfreq.md)
 <!-- END GENERATED -->
 
 Power-sum symmetric polynomial of a data vector: `p_r(x) = Σ xᵢ^r` (Wolfram `PowerSymmetricPolynomial` parity).

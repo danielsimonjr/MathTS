@@ -29,6 +29,7 @@ import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
+import * as statisticsKernels from '@danielsimonjr/mathts-statistics/kernels';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
@@ -57,8 +58,9 @@ const END = '<!-- END GENERATED -->';
  * Names available to every example block: the trigonometry (root and the `create*`
  * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
  * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
- * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
- * and `typed` (the shared typed-function instance). When the root core surface and a core
+ * statistics exports (root and the `kernels` subpath), the core numeric types (`Complex`,
+ * `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`) and `typed` (the shared
+ * typed-function instance). When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
  * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
  * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
@@ -78,6 +80,7 @@ const scope = {
   ...functions,
   ...trig,
   ...geo,
+  ...statisticsKernels,
   ...statistics,
   ...trigFactories,
   ...arithmetic,

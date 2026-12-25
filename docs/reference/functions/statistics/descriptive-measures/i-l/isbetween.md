@@ -16,7 +16,7 @@ isbetween(x: NumericVec, lower: number | NumericVec, upper: number | NumericVec,
 isbetween(x: readonly (readonly number[])[], lower: number | readonly (readonly number[])[], upper: number | readonly (readonly number[])[], intervalType?: IntervalType): boolean[][]
 ```
 
-**See Also:** [`allbetween`](../a-c/allbetween.md) · [`anymissing`](../a-c/anymissing.md) · [`fillmissing`](../d-h/fillmissing.md) · [`fillmissing2`](../d-h/fillmissing2.md) · [`ismissing`](ismissing.md) · [`rmmissing`](../p-r/rmmissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
+**See Also:** [`allbetween`](../_-c/allbetween.md) · [`anymissing`](../_-c/anymissing.md) · [`fillmissing`](../d-h/fillmissing.md) · [`fillmissing2`](../d-h/fillmissing2.md) · [`ismissing`](ismissing.md) · [`rmmissing`](../p-r/rmmissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
 <!-- END GENERATED -->
 
 Per-element test of membership in an interval (`isbetween` parity).

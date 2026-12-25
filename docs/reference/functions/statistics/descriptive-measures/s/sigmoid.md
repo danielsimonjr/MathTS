@@ -16,7 +16,7 @@ sigmoid<T extends readonly NumericTree[]>(x: T): MappedNumbers<T>
 sigmoid(x: VectorMatrix): NumericMatrix
 ```
 
-**See Also:** [`clamp`](../a-c/clamp.md)
+**See Also:** [`clamp`](../_-c/clamp.md)
 <!-- END GENERATED -->
 
 Logistic sigmoid of a number or collection: `1 / (1 + exp(−x))`.

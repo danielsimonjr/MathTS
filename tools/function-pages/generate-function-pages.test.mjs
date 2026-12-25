@@ -104,7 +104,7 @@ const EXPECTED_PER_CATEGORY = {
   'arithmetic/arith-dispatch': 55,
   'arithmetic/arith-factories': 29,
   'trigonometry/trig-factories': 19,
-  'statistics/descriptive-measures': 148,
+  'statistics/descriptive-measures': 152,
   'statistics/distribution-functions': 120,
   'functions/scalar': 81,
   'functions/pde': 114,
@@ -149,6 +149,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 3,
+  'statistics/(root)': 22,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -170,7 +171,17 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  // A wave-3-to-6 page carried the functions-export surface; a wave-7 kernels page carries
+  // only the package-root surface of a pair in PACKAGE_ROOT_PAGED_CATEGORIES.
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport === true ||
+          (r.surfaces.packageRoot === true &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -215,11 +226,36 @@ test('selectedFunctions excludes every non-public name of a wave-6 statistics ca
       `${name} stays selected`
     );
   }
-  // The `(root)` pseudo-category selects nothing: every record of it is a create*
-  // DI factory that the api index excludes.
+  // The `(root)` pseudo-category selects nothing but the wave-7 kernels names: every other
+  // record of it is a `create*` DI factory that the api index excludes. The kernels names
+  // are the package-root records the `@danielsimonjr/mathts-statistics/kernels` subpath
+  // re-exports, listed in that section of API.md.
   deepEqual(
     statistics.filter((r) => r.category === '(root)').map((r) => r.name),
-    []
+    [
+      'assertNumpyQuantileMethod',
+      'assertQuantileParams',
+      'blendNumber',
+      'countNumberLeaves',
+      'exactOrder',
+      'flattenForStatistics',
+      'foldNumberLeaves',
+      'harrellDavisQuantile',
+      'isConstantArrayLike',
+      'orderedSquaredDeviations',
+      'orderStatistics',
+      'parseQuantileThirdArg',
+      'partitionSelectInPlace',
+      'productNumberLeaves',
+      'quantileOfSorted',
+      'quantileOfUnsorted',
+      'quantilePlan',
+      'quantilePlanFromParams',
+      'reduceExtreme',
+      'rejectMisusedIndexedSum',
+      'sumNumberLeaves',
+      'typedArrayPairToNumbers',
+    ].sort()
   );
 });
 
@@ -549,8 +585,8 @@ test('a package-root record is paged only through the public-API-only category r
 });
 
 test('a public-API-only category pages the functions-export surface only', () => {
-  // A wave-6 statistics pair keeps its authored functions-export catalog: a listed name that
-  // only the package root exports gets no page, and an unlisted functions export gets none.
+  // A pair outside the wave-7 package-root set keeps its authored functions-export catalog:
+  // a listed name that only the package root exports gets no page there.
   const rootOnly = makeRecord({
     name: 'cumsum',
     pkg: 'statistics',
@@ -565,12 +601,69 @@ test('a public-API-only category pages the functions-export surface only', () =>
     file: 's.ts',
   });
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
-  const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-statistics', new Set(['cumsum'])],
+    ['@danielsimonjr/mathts-statistics/kernels', new Set(['cumsum'])],
+  ]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  // The wave-7 kernels lane pages the package-root records of two listed pairs: their public
+  // listing sits in the `kernels` subpath section of API.md.
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'statistics/(root)',
+    'statistics/descriptive-measures',
+  ]);
+});
+
+test('a name a documented subpath section lists pages a package-root record', () => {
+  const record = packageRootRecord({ name: 'blendNumber', pkg: 'statistics', cat: '(root)' });
+  const inventory = { records: [record], aliases: [] };
+  // Only the `kernels` subpath section lists the name: the base section does not.
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-statistics', new Set()],
+    ['@danielsimonjr/mathts-statistics/kernels', new Set(['blendNumber'])],
+  ]);
+  PACKAGE_ROOT_PAGED_CATEGORIES.add('statistics/(root)');
+  try {
+    deepEqual(
+      selectedFunctions(inventory, apiNames).map((r) => r.name),
+      ['blendNumber'],
+      'the subpath listing is public API of the package'
+    );
+    // A name no section of the package lists stays out.
+    const other = apiNames.get('@danielsimonjr/mathts-statistics/kernels');
+    other.delete('blendNumber');
+    deepEqual(
+      selectedFunctions(inventory, apiNames).map((r) => r.name),
+      [],
+      'the kernels section does not list it, so it pages nothing'
+    );
+    // A subpath of a DIFFERENT base package is never consulted.
+    const crossPackage = new Map([
+      ['@danielsimonjr/mathts-statistics', new Set()],
+      ['@danielsimonjr/mathts-functions/kernels-suffix', new Set(['blendNumber'])],
+    ]);
+    deepEqual(selectedFunctions(inventory, crossPackage), []);
+  } finally {
+    PACKAGE_ROOT_PAGED_CATEGORIES.delete('statistics/(root)');
+  }
+});
+
+test('listedForPackage consults the base section first and then its subpath sections', async () => {
+  const { listedForPackage } = await import('./generate-function-pages.mjs');
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-statistics', new Set(['quantile'])],
+    ['@danielsimonjr/mathts-statistics/kernels', new Set(['blendNumber'])],
+    // A heading of a different package that happens to extend the base name with a slash
+    // is never consulted (`@a/b` vs `@a/bc/sub`).
+    ['@danielsimonjr/mathts-statistics-extra/kernels', new Set(['blendNumber'])],
+  ]);
+  equal(listedForPackage('@danielsimonjr/mathts-statistics', 'quantile', apiNames), true);
+  equal(listedForPackage('@danielsimonjr/mathts-statistics', 'blendNumber', apiNames), true);
+  equal(listedForPackage('@danielsimonjr/mathts-statistics', 'absent', apiNames), false);
+  equal(listedForPackage('@danielsimonjr/mathts-statistics-extra', 'blendNumber', apiNames), true);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -733,13 +826,15 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   for (const name of expectedExcluded) {
     equal(sectionNames.has(name), false, `${name} must not be listed in API.md's statistics root`);
   }
-  // The filter changes the selection only inside the public-only categories: a category
-  // outside the set keeps its wave-time coverage, so no page of an earlier wave turns stale.
+  // The filter changes the selection only inside the gate-bound categories: a category
+  // outside PUBLIC_API_ONLY_CATEGORIES keeps its wave-time coverage, so no page of an
+  // earlier wave turns stale. The four wave-7 kernels pages of descriptive-measures sit
+  // outside the set (the pair pages through PACKAGE_ROOT_PAGED_CATEGORIES only).
   const outside = selected.filter(
     (r) => !PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
-  // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // the leftovers categories (143) sit outside the public-only set, and the four wave-7
+  // kernels pages of descriptive-measures join them: 4486 + 767 + 286 + 143 + 4 = 5686.
+  equal(outside.length, 5686);
 });

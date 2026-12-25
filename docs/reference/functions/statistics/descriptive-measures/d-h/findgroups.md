@@ -14,7 +14,7 @@
 findgroups(...groupVars: readonly (readonly unknown[] | Float64Array)[]): number[]
 ```
 
-**See Also:** [`accumarray`](../a-c/accumarray.md) · [`discretize`](discretize.md) · [`groupcounts`](groupcounts.md) · [`groupfilter`](groupfilter.md) · [`groupsummary`](groupsummary.md) · [`grouptransform`](grouptransform.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
+**See Also:** [`accumarray`](../_-c/accumarray.md) · [`discretize`](discretize.md) · [`groupcounts`](groupcounts.md) · [`groupfilter`](groupfilter.md) · [`groupsummary`](groupsummary.md) · [`grouptransform`](grouptransform.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
 <!-- END GENERATED -->
 
 Assign 1-based sorted group numbers to observations from one or more grouping variables (`findgroups` parity).

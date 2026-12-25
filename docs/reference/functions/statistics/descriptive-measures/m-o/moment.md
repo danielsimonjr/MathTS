@@ -14,7 +14,7 @@
 moment(x: Vec | VectorMatrix, k: number, central?: boolean): number
 ```
 
-**See Also:** [`kurtosis`](../i-l/kurtosis.md) · [`rankdata`](../p-r/rankdata.md) · [`skewness`](../s/skewness.md)
+**See Also:** [`centralMoment`](../_-c/centralMoment.md) · [`kurtosis`](../i-l/kurtosis.md) · [`rankdata`](../p-r/rankdata.md) · [`skewness`](../s/skewness.md)
 <!-- END GENERATED -->
 
 The k-th raw or central moment of a sample.

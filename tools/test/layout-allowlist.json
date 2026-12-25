@@ -5,11 +5,12 @@
   },
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under three packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root) and docs/reference/functions/gpu/(root) (#3020 waves 3 and 6).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under four packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root) and docs/reference/functions/statistics/(root) (#3020 waves 3, 6 and the wave-7 statistics kernels lane).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
-        "docs/reference/functions/gpu/(root)"
+        "docs/reference/functions/gpu/(root)",
+        "docs/reference/functions/statistics/(root)"
       ]
     },
     "a": {
@@ -35,10 +36,9 @@
       ]
     },
     "a-c": {
-      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/functions/control/a-c and docs/reference/functions/statistics/descriptive-measures/a-c hold the same letter range of different categories (#3020 wave 5), joined by docs/reference/functions/functions/factories/a-c and docs/reference/functions/statistics/statistical-models/a-c with the wave-6 statistics categories (#3020 wave 6).",
+      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/functions/control/a-c and docs/reference/functions/functions/factories/a-c and docs/reference/functions/statistics/statistical-models/a-c hold the same letter range of different categories (#3020 wave 5, wave 6). The descriptive-measures bucket moved to `_-c` when the wave-7 kernels lane added names to that category.",
       "paths": [
         "docs/reference/functions/functions/control/a-c",
-        "docs/reference/functions/statistics/descriptive-measures/a-c",
         "docs/reference/functions/functions/factories/a-c",
         "docs/reference/functions/statistics/statistical-models/a-c"
       ]
@@ -1565,6 +1565,13 @@
     "api-bindings": {
       "reason": "Reference category of the statistics package (#3020 wave 6): the reference pages at `docs/reference/functions/statistics/api-bindings` pair with the package source at `statistics/src/api-bindings`.",
       "paths": ["docs/reference/functions/statistics/api-bindings", "statistics/src/api-bindings"]
+    },
+    "a-t": {
+      "reason": "Letter-range page buckets of two statistics reference categories: `docs/reference/functions/statistics/matlab-procedures/a-t` (#3020 wave 6) and `docs/reference/functions/statistics/(root)/a-t`, the wave-7 statistics kernels bucket (#3020).",
+      "paths": [
+        "docs/reference/functions/statistics/matlab-procedures/a-t",
+        "docs/reference/functions/statistics/(root)/a-t"
+      ]
     },
     "b-s": {
       "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/functions/composite/b-s`, `docs/reference/functions/statistics/api-bindings/b-s`, `docs/reference/functions/statistics/counting/b-s` bucket the same letter range of different categories (#3020 wave 6).",

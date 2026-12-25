@@ -14,7 +14,7 @@
 splitapply<R>(func: (...groupSlices: number[][]) => R, ...args: readonly (NumericVec | readonly number[])[]): R[]
 ```
 
-**See Also:** [`accumarray`](../a-c/accumarray.md) · [`discretize`](../d-h/discretize.md) · [`findgroups`](../d-h/findgroups.md) · [`groupcounts`](../d-h/groupcounts.md) · [`groupfilter`](../d-h/groupfilter.md) · [`groupsummary`](../d-h/groupsummary.md) · [`grouptransform`](../d-h/grouptransform.md) · [`normalize`](../m-o/normalize.md)
+**See Also:** [`accumarray`](../_-c/accumarray.md) · [`discretize`](../d-h/discretize.md) · [`findgroups`](../d-h/findgroups.md) · [`groupcounts`](../d-h/groupcounts.md) · [`groupfilter`](../d-h/groupfilter.md) · [`groupsummary`](../d-h/groupsummary.md) · [`grouptransform`](../d-h/grouptransform.md) · [`normalize`](../m-o/normalize.md)
 <!-- END GENERATED -->
 
 Apply a reduction per group to one or more data arrays (`splitapply` parity).
