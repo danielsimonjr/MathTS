@@ -55,15 +55,16 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories. The
- * `statistics` kernels lane pages the wave-7 inventory records in
+ * Wave 7 pages the package-root surface of pairs already listed here (see
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}) so a later wave can page newly inventoried
+ * categories. The `statistics` kernels lane pages the wave-7 inventory records in
  * `statistics/(root)` and `statistics/descriptive-measures` through
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the `@danielsimonjr/mathts-statistics/kernels`
  * subpath re-exports them while their records carry only the package-root surface. Wave 7
- * also pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
- * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
- * package-root surface of a pair already listed here (#3020)./main
+ * also pages the `gpu/(root)` records through the gpu rule (the `gpu/(root)` pair joined in
+ * wave 6) and the seven `core` pairs with `core/config`, `core/error`,
+ * `core/function-registry` and `core/typed-function` joining this list (#3020);
+ * `core/factory-substrate`, `core/numeric` and `core/types` already sat in it.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -149,6 +150,10 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'core/config',
+  'core/error',
+  'core/function-registry',
+  'core/typed-function',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -235,20 +240,41 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Wave 7 adds the `gpu` package root (#3020): its
- * records are package-root-only — the gpu package ships no `functions` export — so they
- * paged nothing until the pair joined this set.
+ * that page would have no link to it. Wave 7 lists the pairs whose records page
+ * through this set (#3020): the gpu package root, whose records are package-root-only —
+ * the gpu package ships no `functions` export — the seven `core` pairs that carry the
+ * package-root-only surface of `@danielsimonjr/mathts-core`, and the two `statistics`
+ * pairs that the `@danielsimonjr/mathts-statistics/kernels` subpath re-exports: the
+ * wave-7 inventory recorded the quantile/numeric kernels of `statistics/(root)` and the
+ * Kendall and moment cores of `statistics/descriptive-measures` with only the
+ * package-root surface (and their names sit in the `kernels` section of `docs/api/API.md`
+ * rather than in the section of the base package). A package-root-only record of
+ * one of the core/gpu pairs takes a page only when `docs/api/API.md` lists the name for the
+ * record's package root, because those pages are authored for the package-root export set.
+ * A pair in this set also keeps the listed-name gate of
+ * {@link PUBLIC_API_ONLY_CATEGORIES}, and a pair here keeps the functions-export coverage
+ * its earlier wave gave (the five unlisted `core/factory-substrate` pages stayed
+ * selected); a wave-6 statistics pair never enters the set, so
+ * {@link PUBLIC_API_ONLY_CATEGORIES}'s whole-record gate is
+ * unchanged.
  *
- * The `statistics` kernels lane (#3020) adds the two pairs whose records the
- * `@danielsimonjr/mathts-statistics/kernels` subpath re-exports: the wave-7 inventory
- * recorded the quantile/numeric kernels of `(root)` and the Kendall and moment cores of
- * `descriptive-measures` with only the package-root surface, and the public listing of
- * every name sits in the `kernels` section of `docs/api/API.md` rather than in the section
- * of the base package. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * A name already paged anywhere keeps its one page: a package-root record whose name
+ * another record of any package already pages (a wave's `functionsExport` selection, for
+ * example the type guards of `core/typed-function` that `core/type-guards` and other
+ * categories page, or a functions-export record of another package such as `norm2` of
+ * `functions/typed`) is skipped. {@link selectedFunctions} does the skip, and the pages
+ * root stays name-unique — the invariant the public API index's plain-name fallback
+ * (`buildPageIndexMap`) depends on.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'gpu/(root)',
+  'core/config',
+  'core/error',
+  'core/factory-substrate',
+  'core/function-registry',
+  'core/numeric',
+  'core/typed-function',
+  'core/types',
   'statistics/(root)',
   'statistics/descriptive-measures',
 ]);
@@ -372,9 +398,21 @@ export function listedForPackage(baseNpm, name, publicApiNames) {
  * committed `docs/api/API.md` is the generated index of exactly those names (see the
  * `api-bindings` wrapper `logSoftmax`, the `correlation-measures` measure `energyDistance`,
  * and the `statistics/(root)` DI factories for the shape of the excluded records). Inside
- * {@link PUBLIC_API_ONLY_CATEGORIES} the functions-export surface is the only one that pages,
- * because those pages document the functions-export set. A pair outside both sets keeps the
- * coverage its wave gave it.
+ * {@link PUBLIC_API_ONLY_CATEGORIES} the gate binds every record of the pair, whatever its
+ * surface, because those pages document the functions-export set; a functions-export record
+ * of a pair that instead joins {@link PACKAGE_ROOT_PAGED_CATEGORIES} keeps the coverage its
+ * earlier wave gave. Inside {@link PACKAGE_ROOT_PAGED_CATEGORIES} the package-root surface
+ * is the one that pages (wave 7 and later), and `docs/api/API.md` must list the name for the
+ * record's package root.
+ *
+ * The selection is two-pass, so a package-root record cannot take a page another record
+ * owns: the functions-export selection of every earlier wave first, exactly as it always
+ * selected; then the package-root records of the pairs in
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}, each gated on the same listed-name rule and skipped
+ * when its name is already selected. The pages root stays name-unique — one page per name
+ * across every package and category — which is the invariant the public API index's
+ * plain-name fallback (the `buildPageIndexMap` count of one) depends on: a second page for a
+ * name would silence that fallback and un-link the rows that fall back to it.
  *
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
@@ -389,30 +427,56 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
-  return inventory.records.filter((r) => {
-    const pair = `${r.package}/${r.category}`;
-    if (r.classification !== 'function' || !wanted.has(pair)) return false;
-    const ownListed = listedForPackage(packageNpmName(r.package), r.name, publicApiNames);
-    if (packageRootPaged.has(pair)) {
-      // A record of a package-root-paged pair pages only when a section of the package
-      // lists it. A functionsExport record keeps its own surface's listing: that surface
-      // is the functions package root, so its section may hold the listing (the
-      // `clamp` / `sigmoid` / `weightedMean` family of descriptive-measures pages is the
-      // precedent — the statistics runtime re-exports them to functions, and only the
-      // functions section of API.md lists them).
-      const functionsRoot = packageNpmName('functions');
-      if (!ownListed && !(r.surfaces?.functionsExport === true && listedForPackage(functionsRoot, r.name, publicApiNames))) {
-        return false;
-      }
-    } else if (publicApiOnly.has(pair)) {
-      if (!ownListed) return false;
+  const functionsRoot = packageNpmName('functions');
+  const pairOf = (r) => `${r.package}/${r.category}`;
+  const isCreateFactoryExcluded = (r) =>
+    /^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pairOf(r));
+
+  // Pass 1: the functions-export coverage of every earlier wave, unchanged. The wave-6
+  // statistics pairs keep their listed-name gate; a pair that joins
+  // PACKAGE_ROOT_PAGED_CATEGORIES later keeps the functions-export coverage its earlier
+  // wave gave (the five unlisted `core/factory-substrate` pages are the case this keeps).
+  // A functionsExport record of a package-root-paged pair keeps its own surface's
+  // listing route: that surface is the functions package root, so its section may hold
+  // the listing (the `clamp` / `sigmoid` / `weightedMean` family of descriptive-measures
+  // pages is the precedent — the statistics runtime re-exports them to functions, and
+  // only the functions section of API.md lists them).
+  const selected = inventory.records.filter((r) => {
+    if (r.classification !== 'function' || !wanted.has(pairOf(r))) return false;
+    if (r.surfaces?.functionsExport !== true) return false;
+    if (isCreateFactoryExcluded(r)) return false;
+    if (publicApiOnly.has(pairOf(r))) {
+      const listed = listedForPackage(packageNpmName(r.package), r.name, publicApiNames);
+      if (!listed && !(packageRootPaged.has(pairOf(r)) && listedForPackage(functionsRoot, r.name, publicApiNames))) return false;
     }
-    const paged =
-      r.surfaces?.functionsExport === true ||
-      (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
-    if (!paged) return false;
-    return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
+    return true;
   });
+  const paged = new Set(selected.map((r) => r.name));
+
+  // Pass 2: the package-root coverage of the pairs that page it. Each record must surface
+  // the package root, must be listed by `docs/api/API.md` for its package (the package's
+  // own section or one of its documented subpath sections — the `kernels` section holds the
+  // listing of the `statistics` kernels lane), must not be an excluded create* factory, and
+  // must take a name no page carries yet — the pages root stays name-unique across every
+  // package and category, which is the invariant the public API index's plain-name fallback
+  // (the `buildPageIndexMap` count of one) depends on: a second page for a name would
+  // silence that fallback and un-link the rows falling back to it.
+  for (const r of inventory.records) {
+    if (r.classification !== 'function' || !packageRootPaged.has(pairOf(r))) continue;
+    if (r.surfaces?.functionsExport !== true) {
+      if (
+        r.surfaces?.packageRoot === true &&
+        wanted.has(pairOf(r)) &&
+        listedForPackage(packageNpmName(r.package), r.name, publicApiNames) &&
+        !isCreateFactoryExcluded(r) &&
+        !paged.has(r.name)
+      ) {
+        paged.add(r.name);
+        selected.push(r);
+      }
+    }
+  }
+  return selected;
 }
 
 /**

@@ -25,7 +25,7 @@ Format an integer as octal with a `0o` prefix; negative values use sign-magnitud
 
 ## Details
 
-- [`value`](../../../core/types/t-v/value.md) — Integer number, bigint, or `BigNumber`.
+- [`value`](../../../core/types/s-v/value.md) — Integer number, bigint, or `BigNumber`.
 - `wordSize` — Optional bit width formatting as signed two's complement.
 
 ## Examples
