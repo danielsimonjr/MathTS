@@ -5,11 +5,12 @@
   },
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under four packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root) and docs/reference/functions/packages/typed-function/(root) (#3020 waves 3, 6 and 7).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under five packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root), docs/reference/functions/autograd/(root) and docs/reference/functions/packages/typed-function/(root) (#3020 waves 3, 6 and 7).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
         "docs/reference/functions/gpu/(root)",
+        "docs/reference/functions/autograd/(root)",
         "docs/reference/functions/packages/typed-function/(root)"
       ]
     },
@@ -87,6 +88,10 @@
         "docs/reference/functions/arithmetic/arith-dispatch",
         "arithmetic/tests/arith-dispatch"
       ]
+    },
+    "autograd": {
+      "reason": "The autograd package and the reference pages of its package-root exports share the name: docs/reference/functions/autograd holds the wave-7 AD entry-point pages (#3020 wave 7).",
+      "paths": ["autograd", "docs/reference/functions/autograd"]
     },
     "arith-factories": {
       "reason": "arithmetic/src/arith-factories holds the arithmetic factory creators, and docs/reference/functions/arithmetic/arith-factories holds their reference pages (#3020 wave 3).",
