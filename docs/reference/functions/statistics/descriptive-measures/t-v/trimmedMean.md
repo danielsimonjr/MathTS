@@ -38,4 +38,4 @@ trimmedMean([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.2, { flag: 'round' }); // => 5.5
 
 ## See Also
 
-[`trim1`](trim1.md), [`trimboth`](trimboth.md), and [`trimmedVariance`](trimmedVariance.md) trim with related policies.
+[`trim1`](trim1.md), [`trimboth`](trimboth.md), and [`TrimmedVariance`](TrimmedVariance.md) trim with related policies.
