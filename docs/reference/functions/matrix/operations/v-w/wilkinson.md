@@ -14,7 +14,7 @@
 wilkinson(n: number): number[][]
 ```
 
-**See Also:** [`convolutionMatrix`](../c-2/convolutionMatrix.md) · [`convolution_matrix`](../c-2/convolution_matrix.md) · [`fiedlerCompanion`](../e-f/fiedlerCompanion.md) · [`fiedler_companion`](../e-f/fiedler_companion.md) · [`invpascal`](../g-i/invpascal.md) · [`magic`](../m-n/magic.md) · [`rosser`](../q-r/rosser.md) · [`toeplitz`](../t-u/toeplitz.md)
+**See Also:** [`convolutionMatrix`](../c-2/convolutionMatrix.md) · [`convolution_matrix`](../c-2/convolution_matrix.md) · [`fiedlerCompanion`](../f-h/fiedlerCompanion.md) · [`fiedler_companion`](../f-h/fiedler_companion.md) · [`invpascal`](../i-j/invpascal.md) · [`magic`](../m/magic.md) · [`rosser`](../q-r/rosser.md) · [`toeplitz`](../t-u/toeplitz.md)
 <!-- END GENERATED -->
 
 Build the `n × n` Wilkinson W+ test matrix.
@@ -37,4 +37,4 @@ wilkinson(3); // => [[1, 1, 0], [1, 0, 1], [0, 1, 1]]
 
 ## See Also
 
-[`rosser`](../q-r/rosser.md) gives the 8 × 8 dense test matrix, and [`eigvalsh`](../e-f/eigvalsh.md)-style symmetric solvers read this one.
+[`rosser`](../q-r/rosser.md) gives the 8 × 8 dense test matrix, and [`eigvalsh`](../e/eigvalsh.md)-style symmetric solvers read this one.

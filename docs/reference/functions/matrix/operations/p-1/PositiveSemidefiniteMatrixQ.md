@@ -14,7 +14,7 @@
 PositiveSemidefiniteMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean
 ```
 
-**See Also:** [`AntihermitianMatrixQ`](../a-b/AntihermitianMatrixQ.md) · [`AntisymmetricMatrixQ`](../a-b/AntisymmetricMatrixQ.md) · [`DiagonalMatrixQ`](../d/DiagonalMatrixQ.md) · [`DiagonalizableMatrixQ`](../d/DiagonalizableMatrixQ.md) · [`HermitianMatrixQ`](../g-i/HermitianMatrixQ.md) · [`IndefiniteMatrixQ`](../g-i/IndefiniteMatrixQ.md) · [`LowerTriangularMatrixQ`](../j-l/LowerTriangularMatrixQ.md) · [`NegativeDefiniteMatrixQ`](../m-n/NegativeDefiniteMatrixQ.md)
+**See Also:** [`AntihermitianMatrixQ`](../a-b/AntihermitianMatrixQ.md) · [`AntisymmetricMatrixQ`](../a-b/AntisymmetricMatrixQ.md) · [`DiagonalMatrixQ`](../d/DiagonalMatrixQ.md) · [`DiagonalizableMatrixQ`](../d/DiagonalizableMatrixQ.md) · [`HermitianMatrixQ`](../f-h/HermitianMatrixQ.md) · [`IndefiniteMatrixQ`](../i-j/IndefiniteMatrixQ.md) · [`LowerTriangularMatrixQ`](../l/LowerTriangularMatrixQ.md) · [`NegativeDefiniteMatrixQ`](../n-o/NegativeDefiniteMatrixQ.md)
 <!-- END GENERATED -->
 
 Test whether a symmetric or Hermitian matrix has no negative eigenvalues.
@@ -45,4 +45,4 @@ PositiveSemidefiniteMatrixQ([
 
 ## See Also
 
-[`PositiveDefiniteMatrixQ`](PositiveDefiniteMatrixQ.md) is the strict variant, and [`IndefiniteMatrixQ`](../g-i/IndefiniteMatrixQ.md) in this category tests the mixed case.
+[`PositiveDefiniteMatrixQ`](PositiveDefiniteMatrixQ.md) is the strict variant, and [`IndefiniteMatrixQ`](../i-j/IndefiniteMatrixQ.md) in this category tests the mixed case.

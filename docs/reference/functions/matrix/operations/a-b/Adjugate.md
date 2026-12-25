@@ -14,7 +14,7 @@
 Adjugate(A: LinalgMatrixInput): number[][]
 ```
 
-**See Also:** [`Band`](Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m-n/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](adjugate-2.md) · [`bandwidth`](bandwidth.md) · [`cond1`](../c-1/cond1.md) · [`conde`](../c-1/conde.md)
+**See Also:** [`Band`](Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](adjugate-2.md) · [`bandwidth`](bandwidth.md) · [`cond1`](../c-1/cond1.md) · [`conde`](../c-1/conde.md)
 <!-- END GENERATED -->
 
 The transpose of the cofactor (classical adjoint) of a square numeric matrix.
@@ -52,4 +52,4 @@ Adjugate([
 
 ## See Also
 
-[`adjugate`](adjugate-2.md) is the lower-case spelling, [`Minors`](../m-n/Minors.md) lists the minors, and `det` in the `functions` package computes the determinant.
+[`adjugate`](adjugate-2.md) is the lower-case spelling, [`Minors`](../m/Minors.md) lists the minors, and `det` in the `functions` package computes the determinant.

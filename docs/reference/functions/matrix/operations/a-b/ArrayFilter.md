@@ -63,4 +63,4 @@ ArrayFilter((p) => p[0] + p[2], [1, 2, 3], 1, 0); // => [2, 4, 2]
 
 ## See Also
 
-[`ArrayResample`](ArrayResample.md) resizes arrays, and [`BoxMatrix`](BoxMatrix.md), [`GaussianMatrix`](../g-i/GaussianMatrix.md), and [`DiamondMatrix`](../d/DiamondMatrix.md) build filter kernels.
+[`ArrayResample`](ArrayResample.md) resizes arrays, and [`BoxMatrix`](BoxMatrix.md), [`GaussianMatrix`](../f-h/GaussianMatrix.md), and [`DiamondMatrix`](../d/DiamondMatrix.md) build filter kernels.

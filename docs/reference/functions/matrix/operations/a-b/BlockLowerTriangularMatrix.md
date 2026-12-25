@@ -14,7 +14,7 @@
 BlockLowerTriangularMatrix(blocks: ReadonlyArray<ReadonlyArray<ComplexOrRealMatrixInput>>): number[][] | Complex[][]
 ```
 
-**See Also:** [`BlockUpperTriangularMatrix`](BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../g-i/HermitianMatrix.md) · [`JordanMatrix`](../j-l/JordanMatrix.md) · [`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../o/OrthogonalMatrix.md) · [`PermutationMatrix`](../p-1/PermutationMatrix.md) · [`ReflectionMatrix`](../q-r/ReflectionMatrix.md)
+**See Also:** [`BlockUpperTriangularMatrix`](BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../f-h/HermitianMatrix.md) · [`JordanMatrix`](../i-j/JordanMatrix.md) · [`LowerTriangularMatrix`](../l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../n-o/OrthogonalMatrix.md) · [`PermutationMatrix`](../p-1/PermutationMatrix.md) · [`ReflectionMatrix`](../q-r/ReflectionMatrix.md)
 <!-- END GENERATED -->
 
 Assemble a block lower-triangular matrix from a grid of blocks.
@@ -56,4 +56,4 @@ BlockLowerTriangularMatrix([
 
 ## See Also
 
-[`BlockUpperTriangularMatrix`](BlockUpperTriangularMatrix.md) fills the upper triangle, and [`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) builds a filled single-block lower-triangular list.
+[`BlockUpperTriangularMatrix`](BlockUpperTriangularMatrix.md) fills the upper triangle, and [`LowerTriangularMatrix`](../l/LowerTriangularMatrix.md) builds a filled single-block lower-triangular list.

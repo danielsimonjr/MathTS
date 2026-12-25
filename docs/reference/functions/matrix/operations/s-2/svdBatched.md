@@ -15,7 +15,7 @@ svdBatched(A: PageArrayInput, options: PageSvdOptions & ({ computeUv: false; } |
 svdBatched(A: PageArrayInput, options?: PageSvdOptions | 'econ' | 'full'): PageSvdResult
 ```
 
-**See Also:** [`choleskyBatched`](../c-1/choleskyBatched.md) · [`crossBatched`](../c-2/crossBatched.md) · [`detBatched`](../d/detBatched.md) · [`eigBatched`](../e-f/eigBatched.md) · [`invBatched`](../g-i/invBatched.md) · [`matmulBatched`](../m-n/matmulBatched.md) · [`solveBatched`](../s-1/solveBatched.md)
+**See Also:** [`choleskyBatched`](../c-1/choleskyBatched.md) · [`crossBatched`](../c-2/crossBatched.md) · [`detBatched`](../d/detBatched.md) · [`eigBatched`](../e/eigBatched.md) · [`invBatched`](../i-j/invBatched.md) · [`matmulBatched`](../m/matmulBatched.md) · [`solveBatched`](../s-1/solveBatched.md)
 <!-- END GENERATED -->
 
 SVD of stacked matrix pages.
