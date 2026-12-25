@@ -16,3 +16,23 @@ randi(first: number | readonly [number, number] | RandStream | Generator, ...res
 
 **See Also:** [`rand`](rand.md) · [`randn`](randn.md) · [`randperm`](randperm.md) · [`rng`](rng.md)
 <!-- END GENERATED -->
+
+Uniform random integers in `imin...imax` inclusive, in the MATLAB `randi` shapes.
+
+## Details
+
+- `randi(imax, ...dims)` draws in [1, imax], `randi([imin, imax], ...dims)` in the given range, and a leading `RandStream` or `Generator` selects the stream; `imax` is a positive safe integer.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+randi(10); // => 9
+randi([3, 7]); // => 3
+```
+
+## See Also
+
+{rand@random-generators} draws real numbers; {randomInt@random-variables} draws on the mathjs stream.

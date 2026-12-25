@@ -16,3 +16,23 @@ hmcSampler(logpdf: LogDensity, startPoint: ArrayLike<number>, options: HmcSample
 ```
 
 <!-- END GENERATED -->
+
+Hamiltonian Monte Carlo sampler over a log density.
+
+## Details
+
+- `hmcSampler(logpdf, startPoint, options?)`: `logpdf` returns `[logpdf, gradient]`, or the density alone with `useNumericalGradient: true`; `stepSize`, `numSteps`, `massVector` and `jitterMethod` set the dynamics.
+- A usual run is the `estimateMAP` start point, `tuneSampler`, then one or more `drawSamples` chains checked with `diagnostics`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const sampler = hmcSampler((x) => [-(x[0] ** 2) / 2, [-x[0]]], [1]);
+sampler.drawSamples({ numSamples: 500, seed: 1 }).chain.length; // => 500
+```
+
+## See Also
+
+{bootstrp@matlab-procedures} resamples data instead of a density; {mhsample@matlab-simulation} is the Metropolis-Hastings form.

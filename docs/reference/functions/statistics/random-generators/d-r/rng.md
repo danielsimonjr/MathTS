@@ -16,3 +16,24 @@ rng(seedOrCommand?: number | 'default' | 'shuffle' | RngSettings, generatorType?
 
 **See Also:** [`rand`](rand.md) · [`randi`](randi.md) · [`randn`](randn.md) · [`randperm`](randperm.md)
 <!-- END GENERATED -->
+
+Controls the global MATLAB random stream used by `rand`, `randn`, `randi` and `randperm`.
+
+## Details
+
+- `rng()` reads the current `{ type, seed, state }` settings without changing them; `rng('default')` resets to Mersenne Twister seed 0, `rng('shuffle')` reseeds with OS entropy, `rng(seed, type?)` reseeds and optionally switches the generator type, and `rng(saved)` restores an earlier settings object.
+- It returns the previous settings on every change, and it does not touch the mathjs stream (`seedProbabilityRng` seeds that one separately).
+
+## Examples
+
+### Basic Examples
+
+```ts
+const prev = rng('default');
+rand(); // => 0.8147236863931789
+rng(prev);
+```
+
+## See Also
+
+{rand@random-generators} draws on the stream; {randperm@random-generators} permutates; {defaultRng@random-generators} is the NumPy surface with its own stream.

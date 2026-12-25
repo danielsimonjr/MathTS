@@ -17,3 +17,23 @@ bootstrp<S extends readonly (readonly unknown[])[]>(nboot: number, bootfun: (...
 
 **See Also:** [`datasample`](datasample.md)
 <!-- END GENERATED -->
+
+Bootstrap replicates of a statistic under resampling with replacement.
+
+## Details
+
+- `bootstrp(nboot, bootfun, data, options?)` draws `nboot` resamples and applies `bootfun` to each; an observation is an element of a vector or a row of a matrix, and `{ sets: [...] }` keeps several data sets that resample the same observations, so pairs stay together.
+- `weights` resamples unevenly, and `seed` or `stream` fixes the run; the result carries the statistic values in `bootstat`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const mean = (x) => x.reduce((a, b) => a + b, 0) / x.length;
+bootstrp(100, mean, [1, 2, 3, 4], { seed: 1 }).bootstat.length; // => 100
+```
+
+## See Also
+
+{bootstrapCI@tests-of-significance} gives the interval form; {datasample@matlab-procedures} shows the resamples themselves.

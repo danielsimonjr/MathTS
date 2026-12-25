@@ -16,3 +16,23 @@ randn(...args: unknown[]): number | NestedArray<number>
 
 **See Also:** [`rand`](rand.md) · [`randi`](randi.md) · [`randperm`](randperm.md) · [`rng`](rng.md)
 <!-- END GENERATED -->
+
+Standard normal draws in the MATLAB `randn` shapes.
+
+## Details
+
+- `randn()` is a scalar, `randn(n)` an n x n array, `randn(m, n, ...)` or `randn([m, n, ...])` a column-major array; a leading stream or a trailing `'single'` work as in `rand`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rng('default');
+randn(); // => 1.4985455959640672
+randn(2, 3).length; // => 2
+```
+
+## See Also
+
+{rand@random-generators} is the uniform form; {randomVariate@random-generators} draws from a full distribution.

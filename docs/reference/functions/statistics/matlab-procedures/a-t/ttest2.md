@@ -16,3 +16,23 @@ ttest2(x: Sample, y: Sample, options?: MatlabTTest2Options): MatlabTTestResult
 
 **See Also:** [`ansaribradley`](ansaribradley.md) · [`barttest`](barttest.md) · [`ttest`](ttest.md)
 <!-- END GENERATED -->
+
+Two-sample t test (the default pools the variances).
+
+## Details
+
+- `ttest2(x, y, options?)` pools the variances by default; `{ vartype: 'unequal' }` runs the Welch form, which is the default of the SciPy-form studentTTest.
+- `tail` and `alpha` work as in `ttest`, and NaN values are left out.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ttest2([1, 2, 3, 4, 5], [2, 3, 4, 5, 6]).statistic; // => -1
+ttest2([1, 2, 3, 4, 5], [2, 3, 4, 5, 6]).pValue; // => 0.34659350708733394
+```
+
+## See Also
+
+{ttest@matlab-procedures} is the one-sample form; {studentTTest@tests-of-significance} defaults to Welch; {mmdtest@matlab-two-sample} tests the full distribution instead.

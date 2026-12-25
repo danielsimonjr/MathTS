@@ -16,3 +16,24 @@ gmdistribution(mu: Rows, sigma: GmmCovariance | { components: readonly GmmCovari
 
 **See Also:** [`cluster`](cluster.md)
 <!-- END GENERATED -->
+
+Gaussian mixture distribution built from its parameters.
+
+## Details
+
+- `gmdistribution(mu, sigma, p?)`: `mu` holds one mean per row, `p` the mixing proportions (scaled to sum 1, default equal), and `sigma` is one shared covariance (a matrix or a variance vector) or `{ components: [...] }` with one per component.
+- To estimate a mixture from data use a `fitgmdist` fit.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const gm = gmdistribution([[0], [4]], [[1]], [0.5, 0.5]);
+gm.cdf([[2]]); // => [0.5]
+gm.pdf([[0]]); // => [0.19953805531359878]
+```
+
+## See Also
+
+{cluster@matlab-procedures} labels the data of a mixture; `fitgmdist` (not in the public index) estimates one from data.

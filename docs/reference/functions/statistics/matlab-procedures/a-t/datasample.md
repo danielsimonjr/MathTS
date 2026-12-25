@@ -16,3 +16,31 @@ datasample<T>(data: readonly T[], k: number, options?: DatasampleOptions): Datas
 
 **See Also:** [`bootstrp`](bootstrp.md)
 <!-- END GENERATED -->
+
+Draws `k` observations with or without replacement, optionally weighted.
+
+## Details
+
+- `datasample(data, k, options?)`: `replace: false` draws without replacement (each step proportional to the weights of the remaining observations), `weights` gives one weight per observation, and `dim` picks the axis of a matrix; `seed` or `stream` fixes the run.
+- `pickRandom` always draws with replacement.
+
+## Examples
+
+### Basic Examples
+
+```ts
+datasample([10, 20, 30], 3, { replace: false, seed: 1 }).sample.slice().sort(); // => [10, 20, 30]
+datasample(
+  [
+    [1, 2],
+    [3, 4],
+    [5, 6],
+  ],
+  2,
+  { replace: false, seed: 2 }
+).sample.length; // => 2
+```
+
+## See Also
+
+{pickRandom@random-variables} draws with replacement; {bootstrp@matlab-procedures} resamples a statistic.

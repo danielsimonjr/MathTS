@@ -16,3 +16,22 @@ randomComplex(range?: ComplexBound | readonly [ComplexBound, ComplexBound], size
 
 **See Also:** [`randomGeneratorState`](randomGeneratorState.md) · [`randomInstance`](randomInstance.md) · [`randomPermutation`](randomPermutation.md) · [`randomSeeding`](randomSeeding.md) · [`randomVariate`](randomVariate.md) · [`randomWord`](randomWord.md)
 <!-- END GENERATED -->
+
+Uniform pseudo-random complex numbers in a rectangle of the plane.
+
+## Details
+
+- `randomComplex()` draws in the unit square, `randomComplex(zMax)` in the rectangle to `zMax`, and `randomComplex([zMin, zMax])` in that rectangle; a `size` gives nested arrays and `options.rng` or `options.seed` the stream.
+
+## Examples
+
+### Basic Examples
+
+```ts
+randomSeeding(3);
+randomComplex().type; // => 'Complex'
+```
+
+## See Also
+
+{randomVariate@random-generators} draws real variates; {randomInstance@random-generators} constrains the draws.

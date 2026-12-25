@@ -16,3 +16,23 @@ randomVariate(dist: VariateDistribution, size?: RandomSize, options?: RandomVari
 
 **See Also:** [`randomComplex`](randomComplex.md) · [`randomGeneratorState`](randomGeneratorState.md) · [`randomInstance`](randomInstance.md) · [`randomPermutation`](randomPermutation.md) · [`randomSeeding`](randomSeeding.md) · [`randomWord`](randomWord.md)
 <!-- END GENERATED -->
+
+Random variates from any univariate or multivariate distribution (Wolfram `RandomVariate`).
+
+## Details
+
+- `randomVariate(dist)` is one variate, `randomVariate(dist, n)` a Float64Array of `n`, and a shape tuple gives nested arrays; multivariate distributions draw whole vectors.
+- `options.rng` (a `Generator` or `() => number`) or `options.seed` selects the stream; without them the active Wolfram stream is used.
+
+## Examples
+
+### Basic Examples
+
+```ts
+randomSeeding(42);
+Array.from(randomVariate(normalDist(5, 2), 4)); // => [3.672535370036153, 4.641408593852239, 9.296584430610839, 5.331979848195126]
+```
+
+## See Also
+
+{randomInstance@random-generators} samples under constraints; {rng@random-generators} and {defaultRng@random-generators} build the streams.

@@ -17,3 +17,23 @@ randomWord(count: number, options?: RandomWordOptions): string[]
 
 **See Also:** [`randomComplex`](randomComplex.md) · [`randomGeneratorState`](randomGeneratorState.md) · [`randomInstance`](randomInstance.md) · [`randomPermutation`](randomPermutation.md) · [`randomSeeding`](randomSeeding.md) · [`randomVariate`](randomVariate.md)
 <!-- END GENERATED -->
+
+Random words from a built-in lexicon or a custom dictionary.
+
+## Details
+
+- `randomWord()` is one word of the built-in lexicon, `randomWord(count)` an array of `count`, and `randomWord(options)` or `randomWord(count, options)` takes `{ dictionary }` for a caller-supplied word list.
+- Without a `rng` or `seed` option the active Wolfram stream is used, so `randomSeeding` fixes the result.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof randomWord(); // => 'string'
+randomWord(3).length; // => 3
+```
+
+## See Also
+
+{randomSeeding@random-generators} fixes the stream; {pickRandom@random-variables} draws from a caller's array.

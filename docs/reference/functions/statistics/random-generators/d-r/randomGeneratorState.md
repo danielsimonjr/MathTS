@@ -16,3 +16,22 @@ randomGeneratorState(target?: Generator | RandStream): RandomGeneratorStateSnaps
 
 **See Also:** [`randomComplex`](randomComplex.md) · [`randomInstance`](randomInstance.md) · [`randomPermutation`](randomPermutation.md) · [`randomSeeding`](randomSeeding.md) · [`randomVariate`](randomVariate.md) · [`randomWord`](randomWord.md)
 <!-- END GENERATED -->
+
+Immutable snapshot of a generator's state (Wolfram `RandomGeneratorState`).
+
+## Details
+
+- `randomGeneratorState()` snapshots the default Wolfram generator, or pass a `Generator` or `RandStream` to read its state; the snapshot carries `method` (the bit generator name) and `state`.
+- A snapshot passed to `randomSeeding` restores the exact state.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof randomGeneratorState().method; // => 'string'
+```
+
+## See Also
+
+{randomSeeding@random-generators} restores a snapshot; {defaultRng@random-generators} builds the generators it reads.
