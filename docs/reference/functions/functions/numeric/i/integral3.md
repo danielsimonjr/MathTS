@@ -36,4 +36,4 @@ integral3((x, y, z) => 1, 0, 1, 0, 1, 0, 1).value; // => 0.9999999999999909
 
 ## See Also
 
-[`integral2`](integral2.md) is the 2-D form, and [`cubature`](../c-1/cubature.md) splits the box directly for higher dimensions.
+[`integral2`](integral2.md) is the 2-D form, and [`cubature`](../c-2/cubature.md) splits the box directly for higher dimensions.
