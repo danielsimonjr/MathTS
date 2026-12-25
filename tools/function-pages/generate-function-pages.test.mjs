@@ -24,6 +24,7 @@ import {
   collectProse,
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
+  pagePairIndex,
   loadInventory,
   loadPackageRootPagedNames,
   loadPublicApiNames,
@@ -164,6 +165,7 @@ const EXPECTED_PER_CATEGORY = {
   'gpu/(root)': 21,
   'autograd/(root)': 5,
   'statistics/(root)': 22,
+  'parallel/workerpool': 24,
   'assembly/(root)': 10,
   'assembly/ops': 213,
   'assembly/array-kernels': 57,
@@ -174,6 +176,9 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 68,
   'statistics/spatial-clustering': 61,
+  'parallel/(root)': 1,
+  'parallel/operations': 40,
+  'parallel/strategies': 9,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -683,6 +688,14 @@ test('a package-root record is paged through the wave-7 package-root rule', () =
   const bridgeRecord = packageRootRecord({ name: 'bridgeOnly', pkg: 'matrix', cat: 'bridge' });
   deepEqual(selectedFunctions({ records: [bridgeRecord], aliases: [] }, apiNames, new Map()), []);
 
+  // A parallel package-root-only record with an unlisted name pages nothing, even inside a
+  // committed wave-7 parallel pair.
+  const parallelRecord = packageRootRecord({
+    name: 'parallelOnly',
+    pkg: 'parallel',
+    cat: 'workerpool',
+  });
+  deepEqual(selectedFunctions({ records: [parallelRecord], aliases: [] }, apiNames, new Map()), []);
   // `matrix/(root)` is a committed wave-7 pair: the listed and still-unlinked gates decide
   // inside it, without any set mutation.
   deepEqual(
@@ -742,9 +755,12 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // kernels pairs.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  // The wave-7 lanes page the package-root records of the listed pairs: the `kernels`
-  // subpath sections of API.md list the two statistics pairs, and the gpu package ships no
-  // functions export, so the gpu/(root) pages are the public listing for it.
+  // Wave 7 pages the package-root surface through the package-root pairs (#3020): the
+  // `kernels` subpath sections of API.md list the two statistics pairs, and the gpu package
+  // ships no functions export, so the gpu/(root) pages are the public listing for it; the
+  // four parallel pairs page the package-root surface of this lane, and the four core pairs
+  // joined in the core lane; core/factory-substrate, core/numeric and core/types already
+  // sat in the list from their earlier waves.
   deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
     'assembly/(root)',
     'assembly/array-kernels',
@@ -764,6 +780,10 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'matrix/backends',
     'matrix/operations',
     'matrix/types',
+    'parallel/(root)',
+    'parallel/operations',
+    'parallel/strategies',
+    'parallel/workerpool',
     'plot/charts',
     'plot/render',
     'plot/three',
@@ -1027,16 +1047,108 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here; the wave-7 gpu merge (#3086) adds
   // gpu/(root)'s 18 package-root pages and core's 73, the matrix lane adds 85 (42
-  // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`),
-  // the wave-7 plot pairs add 21, wave 7 adds the 5 `autograd/(root)` pages outside the
-  // public-only set (the two-pass skips the autograd `derivative` and `jacobian` names,
-  // which the functions pages already page), and the two re-exported create* builders sit
-  // outside it. The AS package-root wave adds the 286 package-root pages of assembly
-  // outside the set, and the statistics kernels lane adds the 4 kernels pages of
-  // `descriptive-measures` (the 22 `statistics/(root)` records sit inside the public-only
-  // set):
-  // 4486 + 767 + 286 + 143 + 18 + 73 + 85 + 21 + 5 + 2 + 286 + 4 = 6176.
-  equal(outside.length, 6176);
+  // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`), the
+  // parallel lane adds 74 (84 pages minus the 10 names an earlier selection already
+  // pages, the name-unique pass-2 skip), the wave-7 plot pairs add 21, wave 7 adds the 5
+  // `autograd/(root)` pages outside the public-only set (the two-pass skips the autograd
+  // `derivative` and `jacobian` names, which the functions pages already page), the two
+  // re-exported create* builders sit outside it, and the AS package-root wave adds the 286
+  // package-root pages of assembly outside the set, and the statistics kernels lane adds
+  // the 4 kernels pages of `descriptive-measures` (the 22 `statistics/(root)` records sit
+  // inside the public-only set):
+  // 4486 + 767 + 286 + 143 + 18 + 73 + 85 + 74 + 21 + 5 + 2 + 286 + 4 = 6250.
+  equal(outside.length, 6250);
+});
+
+test('selectedFunctions pages the 24 listed workerpool names and the two pool-lifecycle re-exports stay out', () => {
+  const inventory = loadInventory();
+  const all = selectedFunctions(inventory);
+  const workerpool = all.filter((r) => `${r.package}/${r.category}` === 'parallel/workerpool');
+  const names = workerpool.map((r) => r.name);
+  // The 24 function and type-guard names the wave-7 lane list records. The two
+  // pool-lifecycle names of the category have functions-export pages already (the
+  // arithmetic arith-dispatch records): the parallel package-root records page nothing.
+  const lane = [
+    'assertArrayData',
+    'canUseSharedMemory',
+    'canUseWasm',
+    'chunkPairTyped',
+    'chunkTyped',
+    'createSharedBuffer',
+    'createSharedFloat64Array',
+    'forEachMultiIndex',
+    'getCapabilities',
+    'getPoolStats',
+    'getWasmFeatures',
+    'initWorkerWasm',
+    'isSharedBuffer',
+    'isWorkerWasmAvailable',
+    'matmulSequential',
+    'resolveDefaultWorkerScript',
+    'tensordotRange',
+    'toArrayData',
+    'toFloat64Data',
+    'toInt32Data',
+    'transferArrayBuffer',
+    'transferFloat64',
+    'transferTypedArray',
+    'viteDepsWorkerFallback',
+  ];
+  deepEqual(names.slice().sort(), lane.slice().sort());
+});
+
+test('a package-root record whose name another covered package pages is skipped', () => {
+  // initializePool pages from arithmetic/arith-dispatch (functions export, covered wave 3),
+  // so the same-named parallel/workerpool package-root record adds no second page. The
+  // public name keeps linking the owner's page. The pair ships in
+  // PACKAGE_ROOT_PAGED_CATEGORIES, so this test mutates no set.
+  const owner = makeRecord({
+    name: 'initializePool',
+    pkg: 'arithmetic',
+    cat: 'arith-dispatch',
+    file: 'arithmetic/src/arith-dispatch/pool-lifecycle.ts',
+  });
+  const duplicate = {
+    ...packageRootRecord(),
+    name: 'initializePool',
+    package: 'parallel',
+    category: 'workerpool',
+  };
+  deepEqual(
+    selectedFunctions(
+      { records: [owner, duplicate], aliases: [] },
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]])
+    ).map((r) => `${r.package}/${r.name}`),
+    ['arithmetic/initializePool']
+  );
+  // The committed pages also gate the pair (main's pagePairIndex rule): the arithmetic
+  // arith-dispatch page of the name holds it without any owner record in the call.
+  const committedPairs = pagePairIndex();
+  ok(committedPairs.get('initializePool')?.has('arithmetic/arith-dispatch'), 'committed page');
+  deepEqual(
+    selectedFunctions({ records: [duplicate], aliases: [] }).map((r) => r.name),
+    []
+  );
+  // With no other pair holding the name, the functions-export owner decides, and without
+  // the owner the package-root record stays selected: the rule never removes the only
+  // page of a name.
+  const emptyPairs = new Map();
+  deepEqual(
+    selectedFunctions(
+      { records: [owner, duplicate], aliases: [] },
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]]),
+      emptyPairs
+    ).map((r) => `${r.package}/${r.name}`),
+    ['arithmetic/initializePool']
+  );
+  deepEqual(
+    selectedFunctions(
+      { records: [duplicate], aliases: [] },
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]]),
+      emptyPairs
+    ).map((r) => r.name),
+    ['initializePool']
+  );
 });
 
 test('resolveUnresolvedRecord resolves exactly the unresolved runtime functions', () => {
