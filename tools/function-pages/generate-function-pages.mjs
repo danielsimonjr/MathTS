@@ -62,8 +62,11 @@ const END = '<!-- END GENERATED -->';
  * the seven `core` pairs with `core/config`, `core/error`, `core/function-registry` and
  * `core/typed-function` joining this list (#3020); `core/factory-substrate`, `core/numeric`
  * and `core/types` already sat in it, and the wave-7 inventory adds the package-root surface
- * (see {@link PUBLIC_API_ONLY_CATEGORIES}). Wave 7 also fixes the listed-name gate of the
- * statistics categories: a wave-6 statistics record whose public listing sits under
+ * (see {@link PUBLIC_API_ONLY_CATEGORIES}). The `autograd/(root)` pair joins both
+ * {@link CATEGORIES} and {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the AD entry points
+ * `derivative`, `forwardDiagonalGrad`, `forwardGrad`, `grad`, `jacobian`, `reverseGrad` and
+ * `valueAndGrad` are exported only by the package root (#3020). Wave 7 also fixes the listed-name
+ * gate of the statistics categories: a wave-6 statistics record whose public listing sits under
  * `@danielsimonjr/mathts-functions` now pages through the functions-export set (see
  * {@link selectedFunctions}). Wave 7 also pages the four `workbook` categories joined to this
  * list, whose records carry the package-root surface only (#3020).
@@ -161,6 +164,7 @@ export const CATEGORIES = [
   'workbook/document',
   'workbook/execution',
   'workbook/render',
+  'autograd/(root)',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -251,7 +255,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * its four pairs `(root)`, `backends`, `operations` and `types` — and, from the gpu lane's
  * merge (#3086), the `gpu` package root, whose 18 records are package-root-only (the gpu
  * package ships no `functions` export). Wave 7 also lists the seven `core` pairs that carry
- * the package-root-only surface of `@danielsimonjr/mathts-core` (#3020), and the `(root)`,
+ * the package-root-only surface of `@danielsimonjr/mathts-core` (#3020), the `autograd`
+ * package root, whose AD entry points `derivative`, `forwardDiagonalGrad`, `forwardGrad`,
+ * `grad`, `jacobian`, `reverseGrad` and `valueAndGrad` are listed only under the
+ * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`, and the `(root)`,
  * `document`, `execution` and `render` categories of `@danielsimonjr/mathts-workbook`,
  * whose records carry the package-root surface only. A package-root-only record of one of
  * these pairs takes a page only when `docs/api/API.md` lists the name for the record's
@@ -293,6 +300,7 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'workbook/document',
   'workbook/execution',
   'workbook/render',
+  'autograd/(root)',
 ]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
