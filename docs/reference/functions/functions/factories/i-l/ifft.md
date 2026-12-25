@@ -19,3 +19,22 @@ ifft(values: unknown, length?: number): unknown[] | BridgeMatrix
 
 **See Also:** [`unit`](../u-z/unit.md)
 <!-- END GENERATED -->
+
+Inverse discrete Fourier transform of a complex sequence.
+
+## Details
+
+- `ifft(x)` inverts [`fft`](../d-h/fft.md) exactly up to floating-point error, returning an array of `Complex` of the same length.
+- The same kernel rules hold: a power-of-two length runs the radix-2 transform, other lengths go through the chirp-z path.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ifft(fft([1, 2, 3, 4])).map((z) => z.re); // => [1,2,3,4]
+```
+
+## See Also
+
+[`fft`](../d-h/fft.md) is the forward transform, and `fftGpuDispatch` under `functions/gpu-kernels` is the GPU opt-in for the forward transform.
