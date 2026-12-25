@@ -6,3 +6,4 @@
 ### Changed
 
 - **Merge of the wave 7 matrix lane** (branch merge, not a release): the branch merged `origin/main` and carries both lanes' pages. The merged tree pages the four `matrix` package-root pairs beside the `packages/typed-function` pair, and `docs/api/API.md` loses none of its 10,389 detail links to `reference/functions/` while adding 19 typed-function `b-p` links.
+- **Merge of the wave 7 autograd lane (`fcf714d29`, PR #3090)** (branch merge, not a release): the branch merged `origin/main` again and carries the matrix, autograd, functions, core and gpu pages beside the typed-function pages. Every conflict resolved as a union: the generator sets hold `packages/typed-function/(root)` and `autograd/(root)`, the layout allowlist documents five `(root)` packages, and the API index keeps every detail link of both parents — 0 of main's 10,394 `reference/functions/` link lines lost, 19 typed-function links added (10,413 total).
