@@ -31,7 +31,7 @@ Full symbolic simplification with exact rational arithmetic, polynomial canonica
 
 ```ts
 fullSimplify('(x^2 - 1)/(x - 1)'); // => 'x + 1'
-fullSimplify('sin(x)^2 + cos(x)^2'); // => 1
+fullSimplify('sin(x)^2 + cos(x)^2'); // => '1'
 ```
 
 ## See Also

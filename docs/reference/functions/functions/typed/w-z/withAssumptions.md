@@ -31,9 +31,9 @@ Run a callback with temporary local assumptions active, restoring the previous a
 ### Basic Examples
 
 ```ts
-const props = withAssumptions({ x: 'positive' }, () => assumptionsOf('x'));
+const props = withAssumptions({ u: 'positive' }, () => assumptionsOf('u'));
 props.has('real'); // => true
-assumptionsOf('x').has('real'); // => false
+assumptionsOf('u').has('real'); // => false
 ```
 
 ## See Also

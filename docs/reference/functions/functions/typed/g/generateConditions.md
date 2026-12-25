@@ -30,7 +30,7 @@ Simplify an expression and collect the algebraic and domain conditions under whi
 ### Basic Examples
 
 ```ts
-generateConditions('(x^2 - 1)/(x - 1)'); // => { expression: (x^2 - 1)/(x - 1), simplified: x + 1, conditions: [x - 1 != 0] }
+generateConditions('(x^2 - 1)/(x - 1)'); // => { expression: '(x^2 - 1)/(x - 1)', simplified: 'x + 1', conditions: ['x - 1 != 0'] }
 ```
 
 ## See Also
