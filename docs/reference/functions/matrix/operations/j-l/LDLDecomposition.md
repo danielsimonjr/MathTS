@@ -17,3 +17,31 @@ LDLDecomposition(A: ExactMatrixInput): LDLDecompositionResult<ExactMatrixEntry>
 
 **See Also:** [`PfaffianDet`](../p-1/PfaffianDet.md)
 <!-- END GENERATED -->
+
+Factor a symmetric or Hermitian matrix as `L·D·Lᵀ` with exact arithmetic.
+
+## Details
+
+- `LDLDecomposition(A)` returns `{ L, D }` with unit-diagonal lower triangular `L` and diagonal `D`, so `L·D·Lᵀ = A`; the arithmetic runs on exact rationals for integer/rational inputs and stays in floats otherwise.
+- A non-symmetric (or non-Hermitian) input throws.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = LDLDecomposition([
+  [4, 2],
+  [2, 3],
+]);
+r.L; // => [[1, 0], [0.5, 1]]
+r.D; // => [[4, 0], [0, 2]]
+```
+
+## See Also
+
+`chol` requires positive definiteness, and [`bunchKaufman`](../a-b/bunchKaufman.md) handles the indefinite case with 2 × 2 blocks.
