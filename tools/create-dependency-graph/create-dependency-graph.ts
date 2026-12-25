@@ -5335,8 +5335,16 @@ async function main(): Promise<void> {
 // compiled `dist/…js`). When imported by another module this guard keeps the
 // heavy codebase scan from running.
 if (require.main === module) {
-  main().catch((err) => {
-    console.error(err);
-    process.exit(1);
-  });
+  main()
+    .then(() => {
+      // One-shot CLI: exit explicitly, whatever pending handle the runtime holds (the
+      // function inventory reads every public package entry, and the worker-pool bundle it
+      // imports registers a handler that outlives the run; the `docs:deps:derive` step of
+      // `bun run docs:deps` then never starts while this process lives).
+      process.exit(0);
+    })
+    .catch((err) => {
+      console.error(err);
+      process.exit(1);
+    });
 }

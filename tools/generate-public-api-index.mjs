@@ -261,9 +261,17 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage) {
 }
 
 /**
- * Build the name→page map from the function-pages category indexes, keyed both by
- * `<pkg>|<cat>|<name>` and, at the plain-name key, by a page whose name is unique across
- * the whole pages root (an export name with a single page anywhere links it).
+ * Build the name→page map from the function-pages category indexes, keyed by
+ * `<pkg>|<cat>|<name>`, by the workspace-basename spelling of `<pkg>` and, at the plain-name
+ * key, by a page whose name is unique across the whole pages root (an export name with a
+ * single page anywhere links it).
+ *
+ * A page path is `<package>/<category>/index.md`. `<package>` is the record's workspace
+ * directory, which is two segments for the `packages/typed-function` workspace, so the
+ * category is read as the second-to-last segment and the package as everything before it.
+ *
+ * @param {string} pagesRoot absolute path of docs/reference/functions
+ * @returns {Map<string, string>} keys to page paths relative to `pagesRoot`
  */
 export function buildPageIndexMap(pagesRoot) {
   const map = new Map();
@@ -275,15 +283,17 @@ export function buildPageIndexMap(pagesRoot) {
       if (ent.isDirectory()) walk(abs, relChild);
       else if (ent.isFile() && ent.name === 'index.md') {
         const parts = relChild.split('/');
-        if (parts.length !== 3 || parts[2] !== 'index.md') continue; // <pkg>/<cat>/index.md only
-        const pkg = parts[0];
-        const cat = parts[1];
+        if (parts.length < 3 || parts[parts.length - 1] !== 'index.md') continue;
+        const pkg = parts.slice(0, -2).join('/');
+        const cat = parts[parts.length - 2];
         for (const line of readFileSync(abs, 'utf8').split('\n')) {
           const m = line.match(/^- \[`([^`]+)`\]\(([^)]+\.md)\)$/);
           if (!m) continue;
           const name = m[1];
           const target = m[2];
-          map.set(`${pkg}|${cat}|${name}`, `${rel}/${target}`);
+          for (const key of new Set([pkg, basename(pkg)])) {
+            map.set(`${key}|${cat}|${name}`, `${rel}/${target}`);
+          }
           counts.set(name, (counts.get(name) ?? 0) + 1);
         }
       }
@@ -393,7 +403,13 @@ function loadInventory(inventoryPath) {
   const fallback = new Map(); // name → records, for a name another package re-exports
   for (const rec of raw.records) {
     if (!rec.package || rec.package === '(unresolved)') continue;
-    if (!byKey.has(`${rec.package}|${rec.name}`)) byKey.set(`${rec.package}|${rec.name}`, rec);
+    // The inventory names a record's package by its workspace directory (`packages/x` for a
+    // nested workspace, `x` otherwise); an index row carries the directory basename only.
+    // Key both spellings so a nested workspace finds its records.
+    for (const key of new Set([rec.package, basename(rec.package)])) {
+      const id = `${key}|${rec.name}`;
+      if (!byKey.has(id)) byKey.set(id, rec);
+    }
     if (!fallback.has(rec.name)) fallback.set(rec.name, []);
     fallback.get(rec.name).push(rec);
   }
@@ -429,6 +445,17 @@ function builtEntryFile(base, subpath, wsDirs) {
   return file;
 }
 
+/** The inventory record that best explains an export of `pkgKey`. */
+function pickRecord(records, pkgKey) {
+  const samePackage = records.filter((r) => basename(r.package) === pkgKey);
+  return (
+    samePackage.find((r) => r.surfaces?.functionsExport) ??
+    samePackage.find((r) => r.surfaces?.packageRoot) ??
+    records.find((r) => r.surfaces?.functionsExport) ??
+    null
+  );
+}
+
 /**
  * Build the assembled data object both renderers consume. Deterministic: every list is
  * sorted and every fact comes from the built namespaces, the manifests, the committed
@@ -444,10 +471,7 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
     for (const { name } of names) {
       const value = entry[name];
       const direct = inventory.byKey.get(`${pkgKey}|${name}`);
-      const record =
-        direct ??
-        (inventory.fallback.get(name) ?? []).find((r) => r.surfaces?.functionsExport) ??
-        null;
+      const record = direct ?? pickRecord(inventory.fallback.get(name) ?? [], pkgKey);
       const { category, kind, summary } = classifyEntry(pkgKey, name, value, record);
       if (!byCategory.has(category)) byCategory.set(category, []);
       byCategory.get(category).push({
@@ -704,6 +728,56 @@ function filterRows() {
 }
 
 /**
+ * Resolve every public entry point docs/api/README.md lists, with the built names it
+ * exports. The API index and the function inventory both read the public surface through
+ * this one function, so a name the index prints and a name the inventory records come from
+ * the same read of the built packages and cannot drift.
+ *
+ * @param {{apiDir?: string}} [options] `apiDir` (repository-relative, default `docs/api`)
+ *   holds the `README.md` package map
+ * @returns {Promise<Array<{npmName: string, base: string, subpath: string|null,
+ *   docPage: string|null, description: string, note: string, packageKey: string,
+ *   packageDir: string, entryFile: string|null, method: string, names: string[],
+ *   values: Record<string, unknown>, excluded: object}>>} one item per documented row
+ */
+export async function resolvePublicEntryPoints(options = {}) {
+  const apiDir = resolve(REPO, options.apiDir ?? DEFAULT_API_DIR);
+  const wsDirs = expandWorkspaces(
+    JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8')).workspaces
+  );
+  const npmNameToKey = workspaceNameMap(wsDirs);
+  const rawRows = parseApiReadmeRows(readFileSync(join(apiDir, 'README.md'), 'utf8'));
+  const rows = resolveRows(rawRows, wsDirs);
+  const mods = await loadRowMods(rows, npmNameToKey, wsDirs, apiDir);
+
+  return rows.map((row, index) => {
+    const mod = mods.get(index);
+    let entryFile = null;
+    try {
+      entryFile = builtEntryFile(row.base, row.subpath, wsDirs);
+    } catch {
+      // A row whose entry is missing or unimportable is already handled by the fallback
+      // above; it simply has no built entry to name.
+    }
+    return {
+      npmName: row.name,
+      base: row.base,
+      subpath: row.subpath ?? null,
+      docPage: row.docPage,
+      description: row.description,
+      note: row.note,
+      packageKey: npmNameToKey.get(row.base),
+      packageDir: dirForBase(wsDirs, row.base),
+      entryFile,
+      method: mod.method,
+      names: mod.names.map((entry) => entry.name),
+      values: mod.entry,
+      excluded: mod.excluded,
+    };
+  });
+}
+
+/**
  * Assemble the data object from the repository files and the built packages. Exported for
  * `tools/generate-landing-site.mjs`, which renders the site's landing and package pages
  * from the same data as this index, so the site carries no second export-list source.
@@ -713,7 +787,6 @@ function filterRows() {
  * @returns {Promise<object>} `{ totals, packages, ref, repoUrl }`
  */
 export async function assembleData(flags) {
-  const apiDir = resolve(REPO, flags['api-dir'] ?? DEFAULT_API_DIR);
   const pagesRoot = resolve(REPO, flags['pages-root'] ?? DEFAULT_PAGES_ROOT);
   const inventoryPath = resolve(REPO, flags.inventory ?? DEFAULT_INVENTORY);
   const repoPackage = resolve(REPO, flags['repo-package'] ?? DEFAULT_REPO_FILE);
@@ -725,12 +798,31 @@ export async function assembleData(flags) {
   );
   const npmNameToKey = workspaceNameMap(wsDirs);
 
-  const rawRows = parseApiReadmeRows(readFileSync(join(apiDir, 'README.md'), 'utf8'));
-  const rows = resolveRows(rawRows, wsDirs);
+  const entries = await resolvePublicEntryPoints({
+    apiDir: flags['api-dir'] ?? DEFAULT_API_DIR,
+  });
+  const rows = entries.map((entry) => ({
+    name: entry.npmName,
+    note: entry.note,
+    docPage: entry.docPage,
+    description: entry.description,
+    base: entry.base,
+    subpath: entry.subpath,
+  }));
+  const mods = new Map(
+    entries.map((entry, index) => [
+      index,
+      {
+        entry: entry.values,
+        method: entry.method,
+        names: entry.names.map((name) => ({ name })),
+        excluded: entry.excluded,
+      },
+    ])
+  );
 
   const pageIndex = buildPageIndexMap(pagesRoot);
   const inventory = loadInventory(inventoryPath);
-  const mods = await loadRowMods(rows, npmNameToKey, wsDirs, apiDir);
   const data = await buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl });
 
   // Attach the site-relative hrefs the HTML renderer needs alongside the md ones.

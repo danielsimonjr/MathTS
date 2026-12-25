@@ -1,12 +1,20 @@
 /**
  * Per-function inventory of every user-accessible function (issue #3020, phase 1).
  *
- * Three surfaces are what a user can reach:
+ * These surfaces are what a user can reach:
  *   - `functionsExport`  — the runtime exports of `@danielsimonjr/mathts-functions`
  *                          (`Object.keys` of the built package).
  *   - `expressionScope`  — the names a sandboxed expression resolves, i.e.
  *                          `sandboxedNamespace()` from `functions/src/support/evaluate.ts`.
  *   - `compatAll`        — the keys of `create(all)` from `@danielsimonjr/mathts-compat`.
+ *   - `packageRoot`      — the exports of every public entry point that
+ *                          docs/api/README.md lists: the `.` entry of each public
+ *                          workspace package plus the documented public subpaths
+ *                          (`./kernels`, the worker pool). Wave 7 added this surface: the
+ *                          three surfaces above cover only the functions package, the
+ *                          expression scope and the compat instance, so a name exported
+ *                          only from another package's root had no record and could never
+ *                          get a reference page.
  *
  * The surfaces are read at RUNTIME (the source of truth: the expression scope is
  * assembled from live values, so a static approximation would drift). Record metadata
@@ -38,13 +46,34 @@ import ts from 'typescript-parser';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { resolvePublicEntryPoints } from '../generate-public-api-index.mjs';
 
 /** What a surface name refers to at runtime. */
 export type FunctionKind = 'function' | 'class' | 'constant' | 'type-guard';
 /** How a record is treated in the reference: a full page (function) or a short entry (alias, helper). */
 export type Classification = 'function' | 'alias' | 'helper';
-/** The user-facing surfaces the inventory enumerates. */
-export type SurfaceName = 'functionsExport' | 'expressionScope' | 'compatAll';
+/** The surfaces the inventory had before wave 7; the alias and gap tables cover these. */
+export type CoreSurfaceName = 'functionsExport' | 'expressionScope' | 'compatAll';
+/**
+ * The user-facing surfaces the inventory enumerates. `packageRoot` is true when a public
+ * entry point exports the name; the page generator reads it for the categories that no
+ * earlier surface reaches.
+ */
+export type SurfaceName = CoreSurfaceName | 'packageRoot';
+
+/** One public entry point that docs/api/README.md lists, with the names it exports. */
+export interface PackageRootEntry {
+  /** npm name of the row (`@danielsimonjr/mathts-tensor`). */
+  npmName: string;
+  /** Documented subpath (`./kernels`), or `null` for the package's `.` entry. */
+  subpath: string | null;
+  /** Workspace directory of the package (`tensor`, `packages/typed-function`). */
+  package: string;
+  /** Repo-relative declaration file the checker reads for this entry, or `null`. */
+  declarationFile: string | null;
+  /** Names the built entry exports. */
+  names: string[];
+}
 
 /** A record is rendered for every distinct (name, declaration) pair on any surface. */
 export interface FunctionRecord {
@@ -72,6 +101,8 @@ export interface SurfaceCounts {
   functionsExport: number;
   expressionScope: number;
   compatAll: number;
+  /** Distinct names the built public entry points export. */
+  packageRoot: number;
 }
 
 /** Record counts for one package and source category. */
@@ -98,6 +129,13 @@ export interface AliasRow {
   aliasOf: string;
   package: string;
   category: string;
+  /**
+   * Repo-relative declaring file of the canonical function, or `null` when the checker could
+   * not tie the name to one. Two records can carry the same name and `aliasOf` while naming
+   * different declarations (a package root and an internal barrel each re-export their own),
+   * so a page matches an alias by declaration, not by name alone.
+   */
+  sourceFile: string | null;
   surfaces: SurfaceName[];
 }
 
@@ -130,7 +168,14 @@ export const MAX_SIGNATURE_LENGTH = 240;
 
 const CLASSIFICATIONS: Classification[] = ['function', 'alias', 'helper'];
 const KINDS: FunctionKind[] = ['function', 'class', 'constant', 'type-guard'];
-const SURFACES: SurfaceName[] = ['functionsExport', 'expressionScope', 'compatAll'];
+const SURFACES: CoreSurfaceName[] = ['functionsExport', 'expressionScope', 'compatAll'];
+/** Every surface, in the order records are attached (the package roots last). */
+const ALL_SURFACES: SurfaceName[] = [...SURFACES, 'packageRoot'];
+
+/** Key of one public entry point in the per-entry resolution map. */
+export function packageRootEntryKey(entry: PackageRootEntry): string {
+  return `${entry.package}\u0000${entry.subpath ?? '.'}\u0000${entry.npmName}`;
+}
 
 /** Plain-data resolution extracted from a single `ts.Program` (holds no AST/checker refs). */
 export interface PlainResolution {
@@ -182,13 +227,13 @@ export function parseFunctionsReferenceNames(markdown: string): string[] {
 
 /** Gap lists: names a surface exposes but the functions package does not, and doc drift. */
 export function computeGapLists(
-  surfaces: Record<SurfaceName, string[]>,
+  surfaces: Record<CoreSurfaceName, string[]>,
   functionsReferenceNames: string[]
 ): { notFunctionsExports: GapRow[]; missingFromFunctionsReference: string[] } {
   const functionsExports = new Set(surfaces.functionsExport);
   const docNames = new Set(functionsReferenceNames);
   const byName = new Map<string, SurfaceName[]>();
-  for (const surface of ['expressionScope', 'compatAll'] as SurfaceName[]) {
+  for (const surface of ['expressionScope', 'compatAll'] as CoreSurfaceName[]) {
     for (const name of surfaces[surface]) {
       if (functionsExports.has(name)) continue;
       const list = byName.get(name) ?? [];
@@ -212,7 +257,7 @@ export function renderFunctionInventoryMarkdown(inv: FunctionInventory): string 
     '# Function Inventory',
     '',
     'Every name a user can reach, with the declaration the TypeScript checker resolves it to.',
-    'Surfaces: `functionsExport` (`@danielsimonjr/mathts-functions`), `expressionScope` (`sandboxedNamespace()`) and `compatAll` (`create(all)`).',
+    'Surfaces: `functionsExport` (`@danielsimonjr/mathts-functions`), `expressionScope` (`sandboxedNamespace()`), `compatAll` (`create(all)`) and `packageRoot` (every public entry point docs/api/README.md lists).',
     '',
     'Classification: **function** = a callable whose surface name is its own declaration name; **alias** = a re-export of a differently named declaration (e.g. `amax` → `max`); **helper** = a class, a constant, or a name the checker cannot tie to a declaration.',
     '',
@@ -223,6 +268,7 @@ export function renderFunctionInventoryMarkdown(inv: FunctionInventory): string 
     `| functionsExport | ${summary.surfaces.functionsExport} |`,
     `| expressionScope | ${summary.surfaces.expressionScope} |`,
     `| compatAll | ${summary.surfaces.compatAll} |`,
+    `| packageRoot | ${summary.surfaces.packageRoot} |`,
     `| **records** | **${summary.records}** |`,
     '',
     '## Counts by classification',
@@ -799,6 +845,31 @@ function resolveAllSurfaces(
   return resolved;
 }
 
+/**
+ * Resolve the exports of every public entry point, one `ts.Program` per entry, reading the
+ * entry's own declaration file. A package root re-exports across package boundaries, so
+ * each program is rooted at that entry alone; the maps stay keyed per entry because one
+ * name can name a different declaration in two packages.
+ */
+function resolvePackageRoots(
+  rootDir: string,
+  entries: PackageRootEntry[]
+): Map<string, Map<string, PlainResolution>> {
+  const out = new Map<string, Map<string, PlainResolution>>();
+  for (const entry of entries) {
+    if (!entry.declarationFile) continue;
+    const byName = new Map<string, PlainResolution>();
+    resolveLayer(
+      rootDir,
+      entry.declarationFile,
+      (program, checker, absEntry) => [exportMap(program, checker, absEntry)],
+      [{ surface: 'packageRoot', names: entry.names, out: byName }]
+    );
+    out.set(packageRootEntryKey(entry), byName);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // Assembly
 // ---------------------------------------------------------------------------
@@ -808,13 +879,129 @@ export interface SurfaceSets {
   functionsExport: string[];
   expressionScope: string[];
   compatAll: string[];
+  /** One item per public entry point that docs/api/README.md lists. */
+  packageRoot: PackageRootEntry[];
   /** `typeof` of each runtime value, for names the checker cannot resolve. */
   runtimeTypes: Map<string, string>;
   source: string;
 }
 
+/** The fields this module reads from one row of tools/generate-public-api-index.mjs. */
+interface ResolvedPublicEntryPoint {
+  npmName: string;
+  base: string;
+  subpath: string | null;
+  packageDir: string;
+  entryFile: string | null;
+  method: string;
+  names: string[];
+  values: Record<string, unknown>;
+}
+
+/** A repo-relative spelling of a path that may be absolute. */
+function relativeTo(rootDir: string, file: string): string {
+  return relative(rootDir, file).replaceAll('\\', '/');
+}
+
 /**
- * Read the three surfaces from the built packages and the source evaluator.
+ * The source file of one public entry point: the source counterpart of the built entry
+ * (`dist/index.js` → `src/index.ts`, `dist/native.js` → `src/native.ts`), or the package's
+ * `src/index.ts`. Returns `null` when neither exists.
+ */
+function sourceEntryFile(
+  rootDir: string,
+  packageDir: string,
+  builtEntry: string | null
+): string | null {
+  const dir = packageDir.replaceAll('\\', '/');
+  const candidates: string[] = [];
+  const stem = builtEntry
+    ? builtEntry
+        .replace(/^.*\/(?:dist|build)\//, '')
+        .replace(/\.[cm]?js$/, '')
+        .replace(/\.d\.[cm]?ts$/, '')
+    : '';
+  if (stem) candidates.push(`${dir}/src/${stem}.ts`);
+  candidates.push(`${dir}/src/index.ts`);
+  for (const candidate of candidates) {
+    if (existsSync(join(rootDir, candidate))) return candidate;
+  }
+  return null;
+}
+
+/** The repo-relative `.d.ts` of a package's `.` entry, read from its manifest exports map. */
+function rootDeclarationFile(rootDir: string, packageDir: string): string {
+  const manifestPath = join(rootDir, packageDir, 'package.json');
+  if (!existsSync(manifestPath)) return '';
+  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
+    exports?: Record<string, string | Record<string, string>>;
+  };
+  const mapping = manifest.exports?.['.'];
+  const target = typeof mapping === 'string' ? mapping : (mapping?.import ?? mapping?.default);
+  if (!target) return '';
+  return `${packageDir.replaceAll('\\', '/')}/${target.replace(/^\.\//, '').replace(/\.js$/, '.d.ts')}`;
+}
+
+/**
+ * The declaration file an entry point's names are read from.
+ *
+ * A built declaration under a `dist/` directory is read directly: the checker resolves every
+ * symbol into that tree, and `mapDeclarationPathToSource` reports the matching `src/*.ts`
+ * file. Any other build layout (the wasm package emits one bundled `build/mathts.d.ts`) maps
+ * nothing back, so such an entry is read from its source entry instead — otherwise every
+ * record of that package would name a build artifact as its source file.
+ *
+ * An entry whose built module the host cannot run (the worker-pool script, a row indexed
+ * from its docs page against the base package namespace) is read from the base package's
+ * source entry, which is the namespace its names came from.
+ */
+function declarationFileFor(rootDir: string, point: ResolvedPublicEntryPoint): string | null {
+  const importable = point.method === 'import' && point.entryFile ? point.entryFile : null;
+  const builtDts = importable ? relativeTo(rootDir, importable).replace(/\.js$/, '.d.ts') : '';
+  const builtDtsUsable = /\/dist\//.test(builtDts) && existsSync(join(rootDir, builtDts));
+  if (builtDtsUsable) return builtDts;
+
+  const source = sourceEntryFile(
+    rootDir,
+    point.packageDir,
+    importable ? relativeTo(rootDir, importable) : null
+  );
+  if (source) return source;
+
+  const rootDts = rootDeclarationFile(rootDir, point.packageDir);
+  if (rootDts && !rootDts.startsWith('..') && existsSync(join(rootDir, rootDts))) return rootDts;
+  return null;
+}
+
+/**
+ * Read the public entry points that docs/api/README.md lists, with the declaration file the
+ * checker reads for each. The names are the built module's own exports, so the inventory and
+ * docs/api/API.md cannot disagree about what a package root exposes.
+ */
+async function loadPackageRootEntries(rootDir: string): Promise<{
+  entries: PackageRootEntry[];
+  runtimeTypes: Map<string, string>;
+}> {
+  const points = (await resolvePublicEntryPoints()) as ResolvedPublicEntryPoint[];
+  const runtimeTypes = new Map<string, string>();
+  const entries = points.map((point) => {
+    for (const name of point.names) {
+      if (!runtimeTypes.has(name)) runtimeTypes.set(name, typeof point.values[name]);
+    }
+    return {
+      npmName: point.npmName,
+      subpath: point.subpath,
+      package: point.packageDir.replaceAll('\\', '/'),
+      declarationFile: declarationFileFor(rootDir, point),
+      names: point.names,
+    };
+  });
+  return { entries, runtimeTypes };
+}
+
+/**
+ * Read the three original surfaces from the built packages and the source evaluator, and
+ * the package-root surface from the public entry points docs/api/README.md lists.
  * Runtime, not static: `sandboxedNamespace()` merges live layers and filters by
  * value (async guards, denied functions, unit names), which no source read can
  * reproduce faithfully.
@@ -862,19 +1049,31 @@ export async function loadSurfaceNames(rootDir: string): Promise<SurfaceSets> {
       if (!runtimeTypes.has(key)) runtimeTypes.set(key, typeof container[key]);
     }
   }
+  const packageRoots = await loadPackageRootEntries(rootDir);
+  for (const [key, value] of packageRoots.runtimeTypes) {
+    if (!runtimeTypes.has(key)) runtimeTypes.set(key, value);
+  }
   return {
     functionsExport: Object.keys(functionsModule),
     expressionScope: Object.keys(scope),
     compatAll: Object.keys(instance),
+    packageRoot: packageRoots.entries,
     runtimeTypes,
     source: 'runtime',
   };
 }
 
-/** Assemble records from runtime surfaces and plain-data checker resolutions. */
+/**
+ * Assemble records from runtime surfaces and plain-data checker resolutions.
+ *
+ * `packageRootResolved` holds one name-keyed map per public entry point (keyed by
+ * {@link packageRootEntryKey}): the same name exported by two packages resolves to two different
+ * declarations, so a single surface-wide map would attribute both to the first package.
+ */
 export function assembleInventoryRecords(
   surfaces: SurfaceSets,
-  resolved: Record<SurfaceName, Map<string, PlainResolution>>
+  resolved: Record<CoreSurfaceName, Map<string, PlainResolution>>,
+  packageRootResolved: Map<string, Map<string, PlainResolution>> = new Map()
 ): FunctionRecord[] {
   // Keyed by (name, sourceFile, canonicalName): one declaration exported under two names
   // (`max` and `amax`) is two records, while the same name on several surfaces pointing
@@ -902,7 +1101,12 @@ export function assembleInventoryRecords(
         canonicalName: name,
         aliasOf: null,
         signatures: [],
-        surfaces: { functionsExport: false, expressionScope: false, compatAll: false },
+        surfaces: {
+          functionsExport: false,
+          expressionScope: false,
+          compatAll: false,
+          packageRoot: false,
+        },
         classification: classifyRecord(kind, null),
       };
       entry.surfaces[surface] = true;
@@ -923,7 +1127,12 @@ export function assembleInventoryRecords(
         canonicalName: plain.canonicalName,
         aliasOf: plain.aliasOf,
         signatures: plain.signatures,
-        surfaces: { functionsExport: false, expressionScope: false, compatAll: false },
+        surfaces: {
+          functionsExport: false,
+          expressionScope: false,
+          compatAll: false,
+          packageRoot: false,
+        },
         classification: classifyRecord(plain.kind, plain.aliasOf),
       };
       byKey.set(key, record);
@@ -934,6 +1143,12 @@ export function assembleInventoryRecords(
   for (const surface of SURFACES) {
     for (const name of surfaces[surface]) {
       attach(name, surface, resolved[surface].get(name));
+    }
+  }
+  for (const entry of surfaces.packageRoot) {
+    const byName = packageRootResolved.get(packageRootEntryKey(entry));
+    for (const name of entry.names) {
+      attach(name, 'packageRoot', byName?.get(name));
     }
   }
 
@@ -996,7 +1211,8 @@ export async function buildFunctionInventory(rootDir: string): Promise<FunctionI
     compatAll: surfaces.compatAll,
   };
   const resolved = resolveAllSurfaces(rootDir, surfaceNames);
-  const records = assembleInventoryRecords(surfaces, resolved);
+  const packageRootResolved = resolvePackageRoots(rootDir, surfaces.packageRoot);
+  const records = assembleInventoryRecords(surfaces, resolved, packageRootResolved);
 
   const referencePath = join(rootDir, 'docs/reference/functions.md');
   const referenceNames = existsSync(referencePath)
@@ -1011,9 +1227,15 @@ export async function buildFunctionInventory(rootDir: string): Promise<FunctionI
       aliasOf: record.aliasOf!,
       package: record.package,
       category: record.category,
-      surfaces: SURFACES.filter((s) => record.surfaces[s]),
+      sourceFile: record.sourceFile,
+      surfaces: ALL_SURFACES.filter((s) => record.surfaces[s]),
     }))
     .sort((a, b) => compareText(a.name, b.name) || compareText(a.aliasOf, b.aliasOf));
+
+  const packageRootNames = new Set<string>();
+  for (const entry of surfaces.packageRoot) {
+    for (const name of entry.names) packageRootNames.add(name);
+  }
 
   return {
     schemaVersion: 1,
@@ -1022,14 +1244,16 @@ export async function buildFunctionInventory(rootDir: string): Promise<FunctionI
       `at most ${MAX_SIGNATURES} rendered call/constructor signatures (each capped at ` +
       `${MAX_SIGNATURE_LENGTH} chars); a constant has none. sourceFile is null when the ` +
       'checker cannot tie a name to a declaration (the kind then comes from runtime typeof). ' +
-      'Classification: function = a callable whose surface name is its own declaration name; ' +
-      'alias = a re-export of a differently named declaration; helper = a class, constant or ' +
-      'unresolved name.',
+      'surfaces.packageRoot is true when a public entry point that docs/api/README.md lists ' +
+      'exports the name. Classification: function = a callable whose surface name is its own ' +
+      'declaration name; alias = a re-export of a differently named declaration; helper = a ' +
+      'class, constant or unresolved name.',
     summary: summarizeInventory(
       {
         functionsExport: surfaces.functionsExport.length,
         expressionScope: surfaces.expressionScope.length,
         compatAll: surfaces.compatAll.length,
+        packageRoot: packageRootNames.size,
       },
       records
     ),

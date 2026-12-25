@@ -5,7 +5,7 @@
 # Function Inventory
 
 Every name a user can reach, with the declaration the TypeScript checker resolves it to.
-Surfaces: `functionsExport` (`@danielsimonjr/mathts-functions`), `expressionScope` (`sandboxedNamespace()`) and `compatAll` (`create(all)`).
+Surfaces: `functionsExport` (`@danielsimonjr/mathts-functions`), `expressionScope` (`sandboxedNamespace()`), `compatAll` (`create(all)`) and `packageRoot` (every public entry point docs/api/README.md lists).
 
 Classification: **function** = a callable whose surface name is its own declaration name; **alias** = a re-export of a differently named declaration (e.g. `amax` → `max`); **helper** = a class, a constant, or a name the checker cannot tie to a declaration.
 
@@ -16,59 +16,78 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functionsExport | 6998 |
 | expressionScope | 1441 |
 | compatAll | 402 |
-| **records** | **7472** |
+| packageRoot | 8226 |
+| **records** | **8988** |
 
 ## Counts by classification
 
 | Classification | Records |
 | --- | ---: |
-| function | 6580 |
-| alias | 431 |
-| helper | 461 |
+| function | 7513 |
+| alias | 461 |
+| helper | 1014 |
 
 ## Counts by kind
 
 | Kind | Records |
 | --- | ---: |
-| function | 6856 |
-| class | 254 |
-| constant | 279 |
-| type-guard | 83 |
+| function | 7752 |
+| class | 334 |
+| constant | 770 |
+| type-guard | 132 |
 
 ## Counts by package and category
 
 | Package | Category | function | alias | helper | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
-| (unresolved) | (unresolved) | 9 | 0 | 12 | 21 |
+| (unresolved) | (unresolved) | 13 | 0 | 14 | 27 |
 | arithmetic | arith-dispatch | 55 | 3 | 1 | 59 |
 | arithmetic | arith-factories | 29 | 0 | 0 | 29 |
 | arithmetic | factory-scope | 0 | 3 | 0 | 3 |
 | arithmetic | ufuncs | 73 | 0 | 8 | 81 |
+| assembly | (root) | 6 | 0 | 0 | 6 |
+| assembly | array-kernels | 57 | 0 | 0 | 57 |
+| assembly | matrix-kernels | 5 | 0 | 0 | 5 |
+| assembly | ops | 255 | 0 | 10 | 265 |
+| assembly | types | 2 | 0 | 0 | 2 |
+| autograd | (root) | 7 | 0 | 1 | 8 |
+| autograd | tape | 0 | 0 | 2 | 2 |
 | compat | (root) | 2 | 5 | 0 | 7 |
 | compat | complex | 0 | 1 | 0 | 1 |
 | compat | dispatch | 0 | 4 | 0 | 4 |
 | compat | errors | 0 | 8 | 0 | 8 |
 | compat | expression | 0 | 8 | 0 | 8 |
-| compat | factories | 17 | 194 | 28 | 239 |
-| compat | fraction | 0 | 1 | 0 | 1 |
+| compat | factories | 27 | 213 | 402 | 642 |
+| compat | fraction | 1 | 2 | 0 | 3 |
 | compat | geometry | 0 | 2 | 0 | 2 |
 | compat | help | 1 | 0 | 0 | 1 |
-| compat | instance | 1 | 20 | 3 | 24 |
+| compat | instance | 1 | 20 | 5 | 26 |
 | compat | linear-algebra | 23 | 0 | 0 | 23 |
 | compat | matrix | 0 | 4 | 0 | 4 |
 | compat | parity | 0 | 10 | 0 | 10 |
 | compat | serialization | 1 | 0 | 0 | 1 |
 | compat | units | 0 | 52 | 0 | 52 |
-| core | collections | 1 | 0 | 0 | 1 |
+| core | (root) | 0 | 0 | 1 | 1 |
+| core | collections | 1 | 0 | 2 | 3 |
+| core | config | 2 | 0 | 0 | 2 |
 | core | decimal | 1 | 0 | 0 | 1 |
-| core | error | 0 | 0 | 1 | 1 |
-| core | factory-substrate | 7 | 2 | 0 | 9 |
-| core | numeric | 10 | 1 | 15 | 26 |
+| core | error | 4 | 0 | 8 | 12 |
+| core | factory-substrate | 8 | 2 | 0 | 10 |
+| core | function-registry | 1 | 0 | 4 | 5 |
+| core | numeric | 32 | 4 | 22 | 58 |
+| core | scalar-arithmetic | 11 | 0 | 0 | 11 |
 | core | special-functions | 1 | 0 | 0 | 1 |
-| core | type-guards | 32 | 0 | 0 | 32 |
-| core | typed-function | 1 | 0 | 0 | 1 |
-| core | types | 58 | 1 | 61 | 120 |
-| expression | scalar-tree | 11 | 0 | 0 | 11 |
+| core | type-guards | 32 | 1 | 0 | 33 |
+| core | typed-function | 21 | 0 | 3 | 24 |
+| core | types | 97 | 1 | 105 | 203 |
+| expression | compiler | 1 | 0 | 0 | 1 |
+| expression | embeddedDocs | 0 | 1 | 1 | 2 |
+| expression | evaluator | 7 | 0 | 2 | 9 |
+| expression | node | 12 | 0 | 17 | 29 |
+| expression | parsing | 0 | 0 | 2 | 2 |
+| expression | sandbox | 0 | 0 | 1 | 1 |
+| expression | scalar-tree | 25 | 0 | 10 | 35 |
+| expression | worksheet | 1 | 0 | 4 | 5 |
 | functions | cas | 418 | 8 | 17 | 443 |
 | functions | combinatorics | 128 | 0 | 0 | 128 |
 | functions | composite | 17 | 1 | 0 | 18 |
@@ -90,7 +109,7 @@ Classification: **function** = a callable whose surface name is its own declarat
 | functions | special | 390 | 2 | 3 | 395 |
 | functions | statistics | 2 | 0 | 0 | 2 |
 | functions | support | 24 | 2 | 4 | 30 |
-| functions | typed | 767 | 70 | 39 | 876 |
+| functions | typed | 767 | 72 | 39 | 878 |
 | functions | wasm | 2 | 0 | 1 | 3 |
 | geometry | (root) | 25 | 0 | 0 | 25 |
 | geometry | hulls-tessellation | 9 | 0 | 0 | 9 |
@@ -102,17 +121,27 @@ Classification: **function** = a callable whose surface name is its own declarat
 | geometry | spatial | 8 | 0 | 5 | 13 |
 | geometry | transforms | 36 | 0 | 4 | 40 |
 | geometry | triangulation | 20 | 0 | 3 | 23 |
-| gpu | (root) | 3 | 0 | 1 | 4 |
-| matrix | (root) | 1 | 0 | 0 | 1 |
+| gpu | (root) | 21 | 0 | 4 | 25 |
+| matrix | (root) | 71 | 0 | 1 | 72 |
+| matrix | backends | 14 | 0 | 18 | 32 |
 | matrix | bridge | 8 | 3 | 0 | 11 |
-| matrix | operations | 286 | 0 | 5 | 291 |
-| matrix | types | 9 | 0 | 7 | 16 |
-| statistics | (root) | 6 | 0 | 0 | 6 |
-| statistics | api-bindings | 24 | 7 | 1 | 32 |
+| matrix | operations | 326 | 2 | 6 | 334 |
+| matrix | types | 14 | 0 | 11 | 25 |
+| packages/typed-function | (root) | 32 | 0 | 3 | 35 |
+| parallel | (root) | 1 | 0 | 5 | 6 |
+| parallel | operations | 47 | 0 | 0 | 47 |
+| parallel | strategies | 10 | 1 | 3 | 14 |
+| parallel | workerpool | 26 | 0 | 5 | 31 |
+| plot | (root) | 0 | 0 | 1 | 1 |
+| plot | charts | 20 | 0 | 0 | 20 |
+| plot | render | 1 | 0 | 0 | 1 |
+| plot | three | 3 | 0 | 0 | 3 |
+| statistics | (root) | 28 | 0 | 1 | 29 |
+| statistics | api-bindings | 25 | 7 | 1 | 33 |
 | statistics | copulas | 7 | 0 | 0 | 7 |
-| statistics | correlation-measures | 46 | 0 | 0 | 46 |
+| statistics | correlation-measures | 48 | 0 | 0 | 48 |
 | statistics | counting | 11 | 0 | 0 | 11 |
-| statistics | descriptive-measures | 148 | 0 | 0 | 148 |
+| statistics | descriptive-measures | 152 | 0 | 0 | 152 |
 | statistics | distribution-api | 45 | 0 | 4 | 49 |
 | statistics | distribution-functions | 120 | 0 | 7 | 127 |
 | statistics | experimental-design | 44 | 0 | 0 | 44 |
@@ -136,448 +165,484 @@ Classification: **function** = a callable whose surface name is its own declarat
 | statistics | spatial-clustering | 61 | 0 | 4 | 65 |
 | statistics | spatial-statistics | 6 | 0 | 1 | 7 |
 | statistics | statistical-inference | 68 | 0 | 0 | 68 |
-| statistics | statistical-models | 169 | 0 | 1 | 170 |
+| statistics | statistical-models | 170 | 0 | 1 | 171 |
 | statistics | stochastic-processes | 103 | 0 | 0 | 103 |
 | statistics | survival-analysis | 10 | 0 | 3 | 13 |
 | statistics | tests-of-significance | 30 | 0 | 0 | 30 |
+| tensor | (root) | 46 | 0 | 2 | 48 |
+| tensor | operations | 65 | 0 | 5 | 70 |
 | trigonometry | trig-dispatch | 46 | 0 | 1 | 47 |
 | trigonometry | trig-factories | 19 | 0 | 0 | 19 |
+| workbook | (root) | 1 | 0 | 1 | 2 |
+| workbook | document | 17 | 0 | 2 | 19 |
+| workbook | execution | 2 | 0 | 2 | 4 |
+| workbook | render | 3 | 0 | 0 | 3 |
 
 ## Alias table
 
 | Name | Alias of | Package | Category | Surfaces |
 | --- | --- | --- | --- | --- |
 | `ArgumentsError` | `CompatArgumentsError` | compat | errors | compatAll |
+| `ArgumentsError` | `compatArgumentsError` | compat | factories | packageRoot |
 | `BigNumber` | `CompatBigNumber` | compat | instance | compatAll |
-| `Chain` | `defaultChainConstructor` | compat | factories | compatAll |
+| `BigNumber` | `compatBigNumber` | compat | factories | packageRoot |
+| `Chain` | `defaultChainConstructor` | compat | factories | compatAll, packageRoot |
 | `Complex` | `CompatComplex` | compat | instance | compatAll |
-| `ConicOptimization` | `conicOptimization` | functions | numeric | functionsExport |
-| `ConvexOptimization` | `convexOptimization` | functions | numeric | functionsExport |
+| `Complex` | `compatComplex` | compat | factories | packageRoot |
+| `ConicOptimization` | `conicOptimization` | functions | numeric | functionsExport, packageRoot |
+| `ConvexOptimization` | `convexOptimization` | functions | numeric | functionsExport, packageRoot |
 | `DenseMatrix` | `BridgeDenseMatrix` | matrix | bridge | expressionScope |
-| `DenseMatrix` | `CompatDenseMatrix` | compat | (root) | compatAll |
+| `DenseMatrix` | `CompatDenseMatrix` | compat | (root) | compatAll, packageRoot |
 | `DimensionError` | `CompatDimensionError` | compat | errors | compatAll |
-| `FibonacciHeap` | `_FibonacciHeap` | functions | factories | functionsExport, expressionScope |
-| `FibonacciHeap` | `compatFibonacciHeap` | compat | factories | compatAll |
-| `Fraction` | `compatFractionClass` | compat | fraction | compatAll |
-| `GeometricOptimization` | `geometricOptimization` | functions | numeric | functionsExport |
-| `HurwitzLerchPhi` | `lerchPhi` | functions | special | functionsExport |
-| `ImmutableDenseMatrix` | `_ImmutableDenseMatrix` | functions | factories | functionsExport, expressionScope |
-| `ImmutableDenseMatrix` | `compatImmutableDenseMatrix` | compat | factories | compatAll |
+| `DimensionError` | `compatDimensionError` | compat | factories | packageRoot |
+| `FibonacciHeap` | `_FibonacciHeap` | functions | factories | functionsExport, expressionScope, packageRoot |
+| `FibonacciHeap` | `compatFibonacciHeap` | compat | factories | compatAll, packageRoot |
+| `Fraction` | `compatFractionClass` | compat | fraction | compatAll, packageRoot |
+| `GeometricOptimization` | `geometricOptimization` | functions | numeric | functionsExport, packageRoot |
+| `Help` | `namedHelpClass` | compat | factories | packageRoot |
+| `HurwitzLerchPhi` | `lerchPhi` | functions | special | functionsExport, packageRoot |
+| `ImmutableDenseMatrix` | `_ImmutableDenseMatrix` | functions | factories | functionsExport, expressionScope, packageRoot |
+| `ImmutableDenseMatrix` | `compatImmutableDenseMatrix` | compat | factories | compatAll, packageRoot |
+| `Index` | `compatIndex` | compat | factories | packageRoot |
 | `IndexError` | `CompatIndexError` | compat | errors | compatAll |
-| `IsNaN` | `isNaN` | functions | factories | functionsExport |
-| `LinearFractionalOptimization` | `linearFractionalOptimization` | functions | numeric | functionsExport |
-| `ParametricConvexOptimization` | `parametricConvexOptimization` | functions | numeric | functionsExport |
+| `IndexError` | `compatIndexError` | compat | factories | packageRoot |
+| `IsNaN` | `isNaN` | functions | factories | functionsExport, packageRoot |
+| `LinearFractionalOptimization` | `linearFractionalOptimization` | functions | numeric | functionsExport, packageRoot |
+| `ParametricConvexOptimization` | `parametricConvexOptimization` | functions | numeric | functionsExport, packageRoot |
+| `Range` | `compatRange` | compat | factories | packageRoot |
 | `ResultSet` | `CompatResultSet` | compat | instance | compatAll |
-| `RobustConvexOptimization` | `robustConvexOptimization` | functions | numeric | functionsExport |
-| `SecondOrderConeOptimization` | `secondOrderConeOptimization` | functions | numeric | functionsExport |
-| `SemidefiniteOptimization` | `semidefiniteOptimization` | functions | numeric | functionsExport |
+| `ResultSet` | `compatResultSet` | compat | factories | packageRoot |
+| `RobustConvexOptimization` | `robustConvexOptimization` | functions | numeric | functionsExport, packageRoot |
+| `SecondOrderConeOptimization` | `secondOrderConeOptimization` | functions | numeric | functionsExport, packageRoot |
+| `SemidefiniteOptimization` | `semidefiniteOptimization` | functions | numeric | functionsExport, packageRoot |
 | `Spa` | `CompatSpa` | compat | instance | compatAll |
-| `Spa` | `_Spa` | functions | factories | functionsExport, expressionScope |
+| `Spa` | `_Spa` | functions | factories | functionsExport, expressionScope, packageRoot |
+| `Spa` | `compatSpa` | compat | factories | packageRoot |
 | `SparseMatrix` | `BridgeSparseMatrix` | matrix | bridge | expressionScope |
-| `SparseMatrix` | `CompatSparseMatrix` | compat | (root) | compatAll |
-| `Unit` | `compatUnit` | compat | factories | compatAll |
-| `ZerosPolesGain` | `ZerosPolesGainModel` | functions | control | functionsExport |
-| `abs` | `forwardedAbs` | compat | factories | compatAll |
-| `acos` | `namedAcos` | compat | factories | compatAll |
-| `acosh` | `namedAcosh` | compat | factories | compatAll |
-| `acot` | `namedAcot` | compat | factories | compatAll |
-| `acoth` | `namedAcoth` | compat | factories | compatAll |
-| `acsc` | `namedAcsc` | compat | factories | compatAll |
-| `acsch` | `namedAcsch` | compat | factories | compatAll |
-| `add` | `forwardedAdd` | compat | factories | compatAll |
-| `addCell` | `addGeometryCell` | functions | pde | functionsExport |
-| `addScalar` | `forwardedAddScalar` | compat | factories | compatAll |
-| `addVertex` | `unifiedAddVertex` | functions | composite | functionsExport |
-| `amax` | `max` | arithmetic | arith-dispatch | functionsExport, expressionScope |
-| `amin` | `min` | arithmetic | arith-dispatch | functionsExport, expressionScope |
-| `and` | `namedAnd` | compat | factories | compatAll |
-| `append` | `unifiedAppend` | functions | typed | functionsExport |
-| `apply` | `mapSlices` | functions | factories | functionsExport, expressionScope |
-| `apply` | `namedApply` | compat | factories | compatAll |
-| `arg` | `compatArgDefault` | compat | instance | compatAll |
-| `argpartition` | `argpartitionArray` | functions | typed | functionsExport |
-| `argsort` | `argsortArray` | functions | typed | functionsExport |
-| `arrayCat` | `cat` | functions | typed | functionsExport |
-| `arrayHorzcat` | `horzcat` | functions | typed | functionsExport |
-| `asec` | `namedAsec` | compat | factories | compatAll |
-| `asech` | `namedAsech` | compat | factories | compatAll |
-| `asin` | `namedAsin` | compat | factories | compatAll |
-| `asinh` | `namedAsinh` | compat | factories | compatAll |
-| `atan` | `namedAtan` | compat | factories | compatAll |
-| `atan2` | `namedAtan2` | compat | factories | compatAll |
-| `atanh` | `namedAtanh` | compat | factories | compatAll |
-| `atomicMass` | `compatAtomicMass` | compat | units | compatAll |
-| `avogadro` | `compatAvogadro` | compat | units | compatAll |
-| `bellNumbers` | `namedBellNumbers` | compat | factories | compatAll |
-| `bernoulli` | `namedBernoulli` | compat | factories | compatAll |
-| `bigint` | `namedBigint` | compat | factories | compatAll |
+| `SparseMatrix` | `CompatSparseMatrix` | compat | (root) | compatAll, packageRoot |
+| `Unit` | `compatUnit` | compat | factories | compatAll, packageRoot |
+| `ZerosPolesGain` | `ZerosPolesGainModel` | functions | control | functionsExport, packageRoot |
+| `_Infinity` | `Infinity_` | compat | factories | packageRoot |
+| `_NaN` | `NaN_` | compat | factories | packageRoot |
+| `_false` | `compatFalse` | compat | factories | packageRoot |
+| `_null` | `compatNull` | compat | factories | packageRoot |
+| `_true` | `compatTrue` | compat | factories | packageRoot |
+| `abs` | `forwardedAbs` | compat | factories | compatAll, packageRoot |
+| `acos` | `namedAcos` | compat | factories | compatAll, packageRoot |
+| `acosh` | `namedAcosh` | compat | factories | compatAll, packageRoot |
+| `acot` | `namedAcot` | compat | factories | compatAll, packageRoot |
+| `acoth` | `namedAcoth` | compat | factories | compatAll, packageRoot |
+| `acsc` | `namedAcsc` | compat | factories | compatAll, packageRoot |
+| `acsch` | `namedAcsch` | compat | factories | compatAll, packageRoot |
+| `add` | `forwardedAdd` | compat | factories | compatAll, packageRoot |
+| `addCell` | `addGeometryCell` | functions | pde | functionsExport, packageRoot |
+| `addScalar` | `forwardedAddScalar` | compat | factories | compatAll, packageRoot |
+| `addVertex` | `unifiedAddVertex` | functions | composite | functionsExport, packageRoot |
+| `amax` | `max` | arithmetic | arith-dispatch | functionsExport, expressionScope, packageRoot |
+| `amin` | `min` | arithmetic | arith-dispatch | functionsExport, expressionScope, packageRoot |
+| `and` | `namedAnd` | compat | factories | compatAll, packageRoot |
+| `append` | `unifiedAppend` | functions | typed | functionsExport, packageRoot |
+| `apply` | `mapSlices` | functions | factories | functionsExport, expressionScope, packageRoot |
+| `apply` | `namedApply` | compat | factories | compatAll, packageRoot |
+| `arg` | `compatArgDefault` | compat | instance | compatAll, packageRoot |
+| `argpartition` | `argpartitionArray` | functions | typed | functionsExport, packageRoot |
+| `argsort` | `argsortArray` | functions | typed | functionsExport, packageRoot |
+| `arrayCat` | `cat` | functions | typed | functionsExport, packageRoot |
+| `arrayHorzcat` | `horzcat` | functions | typed | functionsExport, packageRoot |
+| `asec` | `namedAsec` | compat | factories | compatAll, packageRoot |
+| `asech` | `namedAsech` | compat | factories | compatAll, packageRoot |
+| `asin` | `namedAsin` | compat | factories | compatAll, packageRoot |
+| `asinh` | `namedAsinh` | compat | factories | compatAll, packageRoot |
+| `atan` | `namedAtan` | compat | factories | compatAll, packageRoot |
+| `atan2` | `namedAtan2` | compat | factories | compatAll, packageRoot |
+| `atanh` | `namedAtanh` | compat | factories | compatAll, packageRoot |
+| `atomicMass` | `compatAtomicMass` | compat | units | compatAll, packageRoot |
+| `avogadro` | `compatAvogadro` | compat | units | compatAll, packageRoot |
+| `bellNumbers` | `namedBellNumbers` | compat | factories | compatAll, packageRoot |
+| `bernoulli` | `namedBernoulli` | compat | factories | compatAll, packageRoot |
+| `bigint` | `namedBigint` | compat | factories | compatAll, packageRoot |
 | `bignumber` | `bignumberFn` | arithmetic | factory-scope | expressionScope |
-| `bin` | `namedBin` | compat | instance | compatAll |
-| `bitAnd` | `forwardedBitAnd` | compat | factories | compatAll |
-| `bitNot` | `forwardedBitNot` | compat | factories | compatAll |
-| `bitOr` | `forwardedBitOr` | compat | factories | compatAll |
-| `bitXor` | `forwardedBitXor` | compat | factories | compatAll |
-| `bohrMagneton` | `compatBohrMagneton` | compat | units | compatAll |
-| `bohrRadius` | `compatBohrRadius` | compat | units | compatAll |
-| `boltzmann` | `compatBoltzmann` | compat | units | compatAll |
-| `boolean` | `namedBoolean` | compat | factories | compatAll |
-| `cat` | `unifiedCat` | functions | cas | functionsExport |
-| `catalan` | `namedCatalan` | compat | factories | compatAll |
-| `cbrt` | `forwardedCbrt` | compat | factories | compatAll |
-| `ceil` | `forwardedCeil` | compat | factories | compatAll |
-| `chain` | `defaultChain` | compat | factories | compatAll |
-| `chain` | `publicChain` | functions | support | functionsExport |
+| `bin` | `namedBin` | compat | instance | compatAll, packageRoot |
+| `bitAnd` | `forwardedBitAnd` | compat | factories | compatAll, packageRoot |
+| `bitNot` | `forwardedBitNot` | compat | factories | compatAll, packageRoot |
+| `bitOr` | `forwardedBitOr` | compat | factories | compatAll, packageRoot |
+| `bitXor` | `forwardedBitXor` | compat | factories | compatAll, packageRoot |
+| `bohrMagneton` | `compatBohrMagneton` | compat | units | compatAll, packageRoot |
+| `bohrRadius` | `compatBohrRadius` | compat | units | compatAll, packageRoot |
+| `boltzmann` | `compatBoltzmann` | compat | units | compatAll, packageRoot |
+| `boolean` | `namedBoolean` | compat | factories | compatAll, packageRoot |
+| `cat` | `unifiedCat` | functions | cas | functionsExport, packageRoot |
+| `catalan` | `namedCatalan` | compat | factories | compatAll, packageRoot |
+| `cbrt` | `forwardedCbrt` | compat | factories | compatAll, packageRoot |
+| `ceil` | `forwardedCeil` | compat | factories | compatAll, packageRoot |
+| `chain` | `defaultChain` | compat | factories | compatAll, packageRoot |
+| `chain` | `publicChain` | functions | support | functionsExport, packageRoot |
 | `chiSquareTest` | `expressionChiSquareTest` | functions | typed | expressionScope |
 | `chirpZTransform` | `chirpZExpression` | functions | typed | expressionScope |
-| `chol` | `unifiedChol` | functions | cas | functionsExport |
-| `classicalElectronRadius` | `compatClassicalElectronRadius` | compat | units | compatAll |
-| `clone` | `namedClone` | compat | factories | compatAll |
-| `column` | `columnBoundary` | compat | errors | compatAll |
-| `combinations` | `namedCombinations` | compat | instance | compatAll |
-| `combinationsWithRep` | `namedCombinationsWithRep` | compat | instance | compatAll |
-| `compare` | `forwardedCompare` | compat | factories | compatAll |
-| `compareNatural` | `namedCompareNatural` | compat | factories | compatAll |
-| `compareText` | `namedCompareText` | compat | instance | compatAll |
-| `compile` | `compileExpr` | functions | support | functionsExport |
+| `chol` | `unifiedChol` | functions | cas | functionsExport, packageRoot |
+| `classicalElectronRadius` | `compatClassicalElectronRadius` | compat | units | compatAll, packageRoot |
+| `clone` | `namedClone` | compat | factories | compatAll, packageRoot |
+| `column` | `columnBoundary` | compat | errors | compatAll, packageRoot |
+| `combinations` | `namedCombinations` | compat | instance | compatAll, packageRoot |
+| `combinationsWithRep` | `namedCombinationsWithRep` | compat | instance | compatAll, packageRoot |
+| `compare` | `forwardedCompare` | compat | factories | compatAll, packageRoot |
+| `compareNatural` | `namedCompareNatural` | compat | factories | compatAll, packageRoot |
+| `compareText` | `namedCompareText` | compat | instance | compatAll, packageRoot |
+| `compile` | `compileExpr` | functions | support | functionsExport, packageRoot |
+| `compileExpr` | `namedCompileExpr` | compat | factories | packageRoot |
 | `complex` | `complexFn` | arithmetic | factory-scope | expressionScope |
-| `composition` | `namedComposition` | compat | factories | compatAll |
-| `concat` | `namedConcat` | compat | factories | compatAll |
-| `conductanceQuantum` | `compatConductanceQuantum` | compat | units | compatAll |
+| `composition` | `namedComposition` | compat | factories | compatAll, packageRoot |
+| `concat` | `namedConcat` | compat | factories | compatAll, packageRoot |
+| `conductanceQuantum` | `compatConductanceQuantum` | compat | units | compatAll, packageRoot |
 | `config` | `configView` | core | factory-substrate | expressionScope |
-| `config` | `defaultConfigReader` | compat | factories | compatAll |
-| `copy` | `copyArray` | functions | typed | functionsExport |
-| `corr` | `forwardedCorr` | compat | factories | compatAll |
+| `config` | `defaultConfigReader` | compat | factories | compatAll, packageRoot |
+| `copy` | `copyArray` | functions | typed | functionsExport, packageRoot |
+| `corr` | `forwardedCorr` | compat | factories | compatAll, packageRoot |
 | `corrcoef` | `correlationMatrixExpression` | functions | typed | expressionScope |
-| `cos` | `namedCos` | compat | factories | compatAll |
-| `cosh` | `namedCosh` | compat | factories | compatAll |
-| `cot` | `namedCot` | compat | factories | compatAll |
-| `coth` | `namedCoth` | compat | factories | compatAll |
-| `coulomb` | `compatCoulomb` | compat | units | compatAll |
-| `coulombConstant` | `compatCoulombConstant` | compat | units | compatAll |
-| `count` | `namedCount` | compat | factories | compatAll |
+| `cos` | `namedCos` | compat | factories | compatAll, packageRoot |
+| `cosh` | `namedCosh` | compat | factories | compatAll, packageRoot |
+| `cot` | `namedCot` | compat | factories | compatAll, packageRoot |
+| `coth` | `namedCoth` | compat | factories | compatAll, packageRoot |
+| `coulomb` | `compatCoulomb` | compat | units | compatAll, packageRoot |
+| `coulombConstant` | `compatCoulombConstant` | compat | units | compatAll, packageRoot |
+| `count` | `namedCount` | compat | factories | compatAll, packageRoot |
 | `cov` | `covarianceExpression` | functions | typed | expressionScope |
 | `createUnit` | `namedCreateUnit` | compat | factories | compatAll |
-| `csc` | `namedCsc` | compat | factories | compatAll |
-| `csch` | `namedCsch` | compat | factories | compatAll |
-| `cube` | `forwardedCube` | compat | factories | compatAll |
-| `cummax` | `cumulativeMax` | statistics | api-bindings | functionsExport, expressionScope |
-| `cummin` | `cumulativeMin` | statistics | api-bindings | functionsExport, expressionScope |
-| `cumprod` | `cumulativeProduct` | statistics | api-bindings | functionsExport, expressionScope |
-| `cumsum` | `namedCumsum` | compat | factories | compatAll |
-| `cumtrapz` | `cumulativeIntegral` | statistics | api-bindings | functionsExport, expressionScope |
-| `deepEqual` | `forwardedDeepEqual` | compat | factories | compatAll |
+| `csc` | `namedCsc` | compat | factories | compatAll, packageRoot |
+| `csch` | `namedCsch` | compat | factories | compatAll, packageRoot |
+| `cube` | `forwardedCube` | compat | factories | compatAll, packageRoot |
+| `cummax` | `cumulativeMax` | statistics | api-bindings | functionsExport, expressionScope, packageRoot |
+| `cummin` | `cumulativeMin` | statistics | api-bindings | functionsExport, expressionScope, packageRoot |
+| `cumprod` | `cumulativeProduct` | statistics | api-bindings | functionsExport, expressionScope, packageRoot |
+| `cumsum` | `namedCumsum` | compat | factories | compatAll, packageRoot |
+| `cumtrapz` | `cumulativeIntegral` | statistics | api-bindings | functionsExport, expressionScope, packageRoot |
+| `deepEqual` | `forwardedDeepEqual` | compat | factories | compatAll, packageRoot |
 | `degree` | `degreeExpression` | functions | typed | expressionScope |
-| `deleteElements` | `unifiedDeleteElements` | functions | typed | functionsExport |
-| `den` | `forwardedDen` | compat | factories | compatAll |
-| `derivative` | `namedDerivative` | compat | expression | compatAll |
+| `deleteElements` | `unifiedDeleteElements` | functions | typed | functionsExport, packageRoot |
+| `den` | `forwardedDen` | compat | factories | compatAll, packageRoot |
+| `derivative` | `namedDerivative` | compat | expression | compatAll, packageRoot |
 | `descartesSignChanges` | `descartesSignChangesExpression` | functions | typed | expressionScope |
 | `describe` | `describeExpression` | functions | typed | expressionScope |
-| `deuteronMass` | `compatDeuteronMass` | compat | units | compatAll |
-| `diag` | `namedDiag` | compat | factories | compatAll |
-| `diff` | `namedDiff` | compat | factories | compatAll |
+| `deuteronMass` | `compatDeuteronMass` | compat | units | compatAll, packageRoot |
+| `diag` | `namedDiag` | compat | factories | compatAll, packageRoot |
+| `diff` | `namedDiff` | compat | factories | compatAll, packageRoot |
 | `dirichletSample` | `dirichletSampleExpression` | functions | typed | expressionScope |
 | `discriminant` | `discriminantExpression` | functions | typed | expressionScope |
-| `distance` | `namedDistance` | compat | geometry | compatAll |
-| `divide` | `forwardedDivide` | compat | factories | compatAll |
-| `divideScalar` | `forwardedDivideScalar` | compat | factories | compatAll |
-| `dotDivide` | `forwardedDotDivide` | compat | factories | compatAll |
-| `dotMultiply` | `forwardedDotMultiply` | compat | factories | compatAll |
-| `dotPow` | `forwardedDotPow` | compat | factories | compatAll |
+| `distance` | `namedDistance` | compat | geometry | compatAll, packageRoot |
+| `divide` | `forwardedDivide` | compat | factories | compatAll, packageRoot |
+| `divideScalar` | `forwardedDivideScalar` | compat | factories | compatAll, packageRoot |
+| `docs` | `embeddedDocs` | expression | embeddedDocs | packageRoot |
+| `dotDivide` | `forwardedDotDivide` | compat | factories | compatAll, packageRoot |
+| `dotMultiply` | `forwardedDotMultiply` | compat | factories | compatAll, packageRoot |
+| `dotPow` | `forwardedDotPow` | compat | factories | compatAll, packageRoot |
+| `e` | `E` | core | numeric | packageRoot |
 | `ecdf` | `ecdfExpression` | functions | typed | expressionScope |
-| `efimovFactor` | `compatEfimovFactor` | compat | units | compatAll |
-| `eig` | `unifiedEig` | functions | cas | functionsExport |
-| `electricConstant` | `compatElectricConstant` | compat | units | compatAll |
-| `electronMass` | `compatElectronMass` | compat | units | compatAll |
-| `elementaryCharge` | `compatElementaryCharge` | compat | units | compatAll |
-| `elementwise` | `listElementwise` | functions | typed | functionsExport |
+| `efimovFactor` | `compatEfimovFactor` | compat | units | compatAll, packageRoot |
+| `eig` | `unifiedEig` | functions | cas | functionsExport, packageRoot |
+| `electricConstant` | `compatElectricConstant` | compat | units | compatAll, packageRoot |
+| `electronMass` | `compatElectronMass` | compat | units | compatAll, packageRoot |
+| `elementaryCharge` | `compatElementaryCharge` | compat | units | compatAll, packageRoot |
+| `elementwise` | `listElementwise` | functions | typed | functionsExport, packageRoot |
 | `energyDistance` | `energyDistanceExpression` | functions | typed | expressionScope |
-| `equal` | `forwardedEqual` | compat | factories | compatAll |
-| `equalScalar` | `forwardedEqualScalar` | compat | factories | compatAll |
-| `equalText` | `namedEqualText` | compat | instance | compatAll |
-| `erf` | `namedErf` | compat | factories | compatAll |
-| `exp` | `forwardedExp` | compat | factories | compatAll |
-| `expm` | `matrixExpm` | functions | typed | functionsExport, expressionScope |
-| `expm1` | `forwardedExpm1` | compat | factories | compatAll |
-| `eye` | `eyeMatrix` | functions | typed | functionsExport |
+| `equal` | `forwardedEqual` | compat | factories | compatAll, packageRoot |
+| `equalScalar` | `forwardedEqualScalar` | compat | factories | compatAll, packageRoot |
+| `equalText` | `namedEqualText` | compat | instance | compatAll, packageRoot |
+| `erf` | `namedErf` | compat | factories | compatAll, packageRoot |
+| `exp` | `forwardedExp` | compat | factories | compatAll, packageRoot |
+| `expm` | `matrixExpm` | functions | typed | functionsExport, expressionScope, packageRoot |
+| `expm1` | `forwardedExpm1` | compat | factories | compatAll, packageRoot |
+| `eye` | `eyeMatrix` | functions | typed | functionsExport, packageRoot |
 | `fTest` | `fTestExpression` | functions | typed | expressionScope |
-| `factorial` | `factorialBoundary` | compat | errors | compatAll |
-| `faraday` | `compatFaraday` | compat | units | compatAll |
-| `fermiCoupling` | `compatFermiCoupling` | compat | units | compatAll |
-| `fft` | `forwardedFft` | compat | factories | compatAll |
-| `filter` | `namedFilter` | compat | factories | compatAll |
-| `find` | `unifiedFind` | functions | numeric | functionsExport |
-| `fineStructure` | `compatFineStructure` | compat | units | compatAll |
-| `firstRadiation` | `compatFirstRadiation` | compat | units | compatAll |
-| `fix` | `forwardedFix` | compat | factories | compatAll |
-| `flatten` | `compatFlatten` | compat | matrix | compatAll |
-| `floor` | `forwardedFloor` | compat | factories | compatAll |
-| `fold` | `unifiedFold` | functions | cas | functionsExport |
-| `forEach` | `namedForEach` | compat | factories | compatAll |
-| `format` | `namedFormat` | compat | factories | compatAll |
+| `factorial` | `factorialBoundary` | compat | errors | compatAll, packageRoot |
+| `factory` | `compatFactory` | compat | factories | packageRoot |
+| `faraday` | `compatFaraday` | compat | units | compatAll, packageRoot |
+| `fermiCoupling` | `compatFermiCoupling` | compat | units | compatAll, packageRoot |
+| `fft` | `forwardedFft` | compat | factories | compatAll, packageRoot |
+| `fft` | `parallelFFT` | functions | typed | packageRoot |
+| `filter` | `namedFilter` | compat | factories | compatAll, packageRoot |
+| `find` | `unifiedFind` | functions | numeric | functionsExport, packageRoot |
+| `fineStructure` | `compatFineStructure` | compat | units | compatAll, packageRoot |
+| `firstRadiation` | `compatFirstRadiation` | compat | units | compatAll, packageRoot |
+| `fix` | `forwardedFix` | compat | factories | compatAll, packageRoot |
+| `flatten` | `compatFlatten` | compat | matrix | compatAll, packageRoot |
+| `floor` | `forwardedFloor` | compat | factories | compatAll, packageRoot |
+| `fold` | `unifiedFold` | functions | cas | functionsExport, packageRoot |
+| `forEach` | `namedForEach` | compat | factories | compatAll, packageRoot |
+| `format` | `namedFormat` | compat | factories | compatAll, packageRoot |
 | `fraction` | `fractionFn` | arithmetic | factory-scope | expressionScope |
-| `freqz` | `namedFreqz` | compat | factories | compatAll |
-| `gamma` | `gammaBoundary` | compat | errors | compatAll |
-| `gasConstant` | `compatGasConstant` | compat | units | compatAll |
-| `gather` | `listGather` | functions | typed | functionsExport |
-| `gcd` | `forwardedGcd` | compat | factories | compatAll |
-| `getMatrixDataType` | `namedGetMatrixDataType` | compat | factories | compatAll |
+| `freqz` | `namedFreqz` | compat | factories | compatAll, packageRoot |
+| `gamma` | `gammaBoundary` | compat | errors | compatAll, packageRoot |
+| `gasConstant` | `compatGasConstant` | compat | units | compatAll, packageRoot |
+| `gather` | `listGather` | functions | typed | functionsExport, packageRoot |
+| `gcd` | `forwardedGcd` | compat | factories | compatAll, packageRoot |
+| `getMatrixDataType` | `namedGetMatrixDataType` | compat | factories | compatAll, packageRoot |
 | `glm` | `glmExpression` | functions | typed | expressionScope |
 | `gmean` | `gmeanExpression` | functions | typed | expressionScope |
-| `gradient` | `gradientOfSamples` | functions | typed | functionsExport, expressionScope |
+| `gradient` | `gradientOfSamples` | functions | typed | functionsExport, expressionScope, packageRoot |
 | `gradientAt` | `gradientAtExpression` | functions | scalar | expressionScope |
-| `gravitationConstant` | `compatGravitationConstant` | compat | units | compatAll |
-| `gravity` | `compatGravity` | compat | units | compatAll |
+| `gravitationConstant` | `compatGravitationConstant` | compat | units | compatAll, packageRoot |
+| `gravity` | `compatGravity` | compat | units | compatAll, packageRoot |
 | `gstd` | `gstdExpression` | functions | typed | expressionScope |
 | `gzscore` | `gzscoreExpression` | functions | typed | expressionScope |
-| `hartreeEnergy` | `compatHartreeEnergy` | compat | units | compatAll |
-| `hasNumericValue` | `namedHasNumericValue` | compat | dispatch | compatAll |
+| `hartreeEnergy` | `compatHartreeEnergy` | compat | units | compatAll, packageRoot |
+| `hasNumericValue` | `namedHasNumericValue` | compat | dispatch | compatAll, packageRoot |
 | `hessian` | `hessianAtPoint` | functions | typed | expressionScope |
-| `hex` | `namedHex` | compat | instance | compatAll |
+| `hex` | `namedHex` | compat | instance | compatAll, packageRoot |
 | `histogram` | `histogramExpression` | functions | typed | expressionScope |
 | `hmean` | `hmeanExpression` | functions | typed | expressionScope |
-| `horzcat` | `unifiedHorzcat` | functions | cas | functionsExport |
-| `hyperu` | `HypergeometricU` | functions | special | functionsExport |
-| `hypot` | `forwardedHypot` | compat | factories | compatAll |
-| `i` | `I` | core | types | expressionScope |
-| `identity` | `namedIdentity` | compat | factories | compatAll |
-| `ifft` | `forwardedIfft` | compat | factories | compatAll |
-| `importFactory` | `publicImportFactory` | core | factory-substrate | functionsExport |
-| `index` | `compatIndex` | compat | instance | compatAll |
-| `index` | `indexFn` | functions | factories | functionsExport, expressionScope |
-| `insert` | `unifiedInsert` | functions | typed | functionsExport |
-| `intersect` | `namedIntersect` | compat | geometry | compatAll |
-| `inverseConductanceQuantum` | `compatInverseConductanceQuantum` | compat | units | compatAll |
-| `invmod` | `forwardedInvmod` | compat | factories | compatAll |
-| `isAccessorNode` | `compatIsAccessorNode` | compat | factories | compatAll |
-| `isArray` | `compatIsArray` | compat | factories | compatAll |
-| `isArrayNode` | `compatIsArrayNode` | compat | factories | compatAll |
-| `isAssignmentNode` | `compatIsAssignmentNode` | compat | factories | compatAll |
-| `isBigInt` | `compatIsBigInt` | compat | factories | compatAll |
-| `isBlockNode` | `compatIsBlockNode` | compat | factories | compatAll |
-| `isBoolean` | `compatIsBoolean` | compat | factories | compatAll |
-| `isBounded` | `namedIsBounded` | compat | dispatch | compatAll |
-| `isChain` | `compatIsChain` | compat | factories | compatAll |
-| `isCollection` | `compatIsCollection` | compat | factories | compatAll |
-| `isComplex` | `isComplex_` | compat | factories | compatAll |
-| `isConditionalNode` | `compatIsConditionalNode` | compat | factories | compatAll |
-| `isConstantNode` | `compatIsConstantNode` | compat | factories | compatAll |
-| `isDate` | `compatIsDate` | compat | factories | compatAll |
-| `isDenseMatrix` | `compatIsDenseMatrix` | compat | factories | compatAll |
-| `isFinite` | `namedIsFinite` | compat | dispatch | compatAll |
-| `isFunction` | `compatIsFunction` | compat | factories | compatAll |
-| `isFunctionAssignmentNode` | `compatIsFunctionAssignmentNode` | compat | factories | compatAll |
-| `isFunctionNode` | `compatIsFunctionNode` | compat | factories | compatAll |
-| `isHelp` | `compatIsHelp` | compat | factories | compatAll |
-| `isIndex` | `compatIsIndex` | compat | factories | compatAll |
-| `isIndexNode` | `compatIsIndexNode` | compat | factories | compatAll |
-| `isMap` | `compatIsMap` | compat | factories | compatAll |
-| `isMatlabMatrix` | `ismatrix` | functions | typed | functionsExport |
-| `isNaN` | `namedIsNaN` | compat | factories | compatAll |
-| `isNode` | `compatIsNode` | compat | factories | compatAll |
-| `isNull` | `compatIsNull` | compat | factories | compatAll |
-| `isNumeric` | `namedIsNumeric` | compat | dispatch | compatAll |
-| `isObject` | `compatIsObject` | compat | factories | compatAll |
-| `isObjectNode` | `compatIsObjectNode` | compat | factories | compatAll |
-| `isOperatorNode` | `compatIsOperatorNode` | compat | factories | compatAll |
-| `isParenthesisNode` | `compatIsParenthesisNode` | compat | factories | compatAll |
-| `isPartitionedMap` | `compatIsPartitionedMap` | compat | factories | compatAll |
-| `isRange` | `compatIsRange` | compat | factories | compatAll |
-| `isRangeNode` | `compatIsRangeNode` | compat | factories | compatAll |
-| `isRegExp` | `compatIsRegExp` | compat | factories | compatAll |
-| `isRelationalNode` | `compatIsRelationalNode` | compat | factories | compatAll |
-| `isResultSet` | `compatIsResultSet` | compat | factories | compatAll |
-| `isSparseMatrix` | `compatIsSparseMatrix` | compat | factories | compatAll |
-| `isString` | `compatIsString` | compat | factories | compatAll |
-| `isSymbolNode` | `compatIsSymbolNode` | compat | factories | compatAll |
-| `isUndefined` | `compatIsUndefined` | compat | factories | compatAll |
-| `isUnit` | `compatIsUnit` | compat | factories | compatAll |
+| `horzcat` | `unifiedHorzcat` | functions | cas | functionsExport, packageRoot |
+| `hyperu` | `HypergeometricU` | functions | special | functionsExport, packageRoot |
+| `hypot` | `forwardedHypot` | compat | factories | compatAll, packageRoot |
+| `i` | `I` | core | types | expressionScope, packageRoot |
+| `identity` | `namedIdentity` | compat | factories | compatAll, packageRoot |
+| `ifft` | `forwardedIfft` | compat | factories | compatAll, packageRoot |
+| `ifft` | `parallelIFFT` | functions | typed | packageRoot |
+| `importFactory` | `publicImportFactory` | core | factory-substrate | functionsExport, packageRoot |
+| `index` | `compatIndex` | compat | instance | compatAll, packageRoot |
+| `index` | `indexFn` | functions | factories | functionsExport, expressionScope, packageRoot |
+| `insert` | `unifiedInsert` | functions | typed | functionsExport, packageRoot |
+| `intersect` | `namedIntersect` | compat | geometry | compatAll, packageRoot |
+| `inverseConductanceQuantum` | `compatInverseConductanceQuantum` | compat | units | compatAll, packageRoot |
+| `invmod` | `forwardedInvmod` | compat | factories | compatAll, packageRoot |
+| `isAccessorNode` | `compatIsAccessorNode` | compat | factories | compatAll, packageRoot |
+| `isArray` | `compatIsArray` | compat | factories | compatAll, packageRoot |
+| `isArrayNode` | `compatIsArrayNode` | compat | factories | compatAll, packageRoot |
+| `isAssignmentNode` | `compatIsAssignmentNode` | compat | factories | compatAll, packageRoot |
+| `isBigInt` | `compatIsBigInt` | compat | factories | compatAll, packageRoot |
+| `isBlockNode` | `compatIsBlockNode` | compat | factories | compatAll, packageRoot |
+| `isBoolean` | `compatIsBoolean` | compat | factories | compatAll, packageRoot |
+| `isBounded` | `namedIsBounded` | compat | dispatch | compatAll, packageRoot |
+| `isChain` | `compatIsChain` | compat | factories | compatAll, packageRoot |
+| `isCollection` | `compatIsCollection` | compat | factories | compatAll, packageRoot |
+| `isComplex` | `isComplex_` | compat | factories | compatAll, packageRoot |
+| `isConditionalNode` | `compatIsConditionalNode` | compat | factories | compatAll, packageRoot |
+| `isConstantNode` | `compatIsConstantNode` | compat | factories | compatAll, packageRoot |
+| `isDate` | `compatIsDate` | compat | factories | compatAll, packageRoot |
+| `isDenseMatrix` | `compatIsDenseMatrix` | compat | factories | compatAll, packageRoot |
+| `isFinite` | `namedIsFinite` | compat | dispatch | compatAll, packageRoot |
+| `isFunction` | `compatIsFunction` | compat | factories | compatAll, packageRoot |
+| `isFunctionAssignmentNode` | `compatIsFunctionAssignmentNode` | compat | factories | compatAll, packageRoot |
+| `isFunctionNode` | `compatIsFunctionNode` | compat | factories | compatAll, packageRoot |
+| `isHelp` | `compatIsHelp` | compat | factories | compatAll, packageRoot |
+| `isIndex` | `compatIsIndex` | compat | factories | compatAll, packageRoot |
+| `isIndexNode` | `compatIsIndexNode` | compat | factories | compatAll, packageRoot |
+| `isMap` | `compatIsMap` | compat | factories | compatAll, packageRoot |
+| `isMathjsFraction` | `isCompatFractionValue` | compat | fraction | packageRoot |
+| `isMatlabMatrix` | `ismatrix` | functions | typed | functionsExport, packageRoot |
+| `isNaN` | `namedIsNaN` | compat | factories | compatAll, packageRoot |
+| `isNode` | `compatIsNode` | compat | factories | compatAll, packageRoot |
+| `isNull` | `compatIsNull` | compat | factories | compatAll, packageRoot |
+| `isNumeric` | `namedIsNumeric` | compat | dispatch | compatAll, packageRoot |
+| `isObject` | `compatIsObject` | compat | factories | compatAll, packageRoot |
+| `isObjectNode` | `compatIsObjectNode` | compat | factories | compatAll, packageRoot |
+| `isObjectWrappingMap` | `compatIsObjectWrappingMap` | compat | factories | packageRoot |
+| `isOperatorNode` | `compatIsOperatorNode` | compat | factories | compatAll, packageRoot |
+| `isParenthesisNode` | `compatIsParenthesisNode` | compat | factories | compatAll, packageRoot |
+| `isPartitionedMap` | `compatIsPartitionedMap` | compat | factories | compatAll, packageRoot |
+| `isRange` | `compatIsRange` | compat | factories | compatAll, packageRoot |
+| `isRangeNode` | `compatIsRangeNode` | compat | factories | compatAll, packageRoot |
+| `isRegExp` | `compatIsRegExp` | compat | factories | compatAll, packageRoot |
+| `isRelationalNode` | `compatIsRelationalNode` | compat | factories | compatAll, packageRoot |
+| `isResultSet` | `compatIsResultSet` | compat | factories | compatAll, packageRoot |
+| `isSparseMatrix` | `compatIsSparseMatrix` | compat | factories | compatAll, packageRoot |
+| `isString` | `compatIsString` | compat | factories | compatAll, packageRoot |
+| `isSymbolNode` | `compatIsSymbolNode` | compat | factories | compatAll, packageRoot |
+| `isUndefined` | `compatIsUndefined` | compat | factories | compatAll, packageRoot |
+| `isUnit` | `compatIsUnit` | compat | factories | compatAll, packageRoot |
+| `isUnitValue` | `isUnit` | core | type-guards | packageRoot |
 | `isolateRealRoots` | `isolateRealRootsExpression` | functions | typed | expressionScope |
 | `jarqueBera` | `jarqueBeraExpression` | functions | typed | expressionScope |
-| `kldivergence` | `namedKldivergence` | compat | factories | compatAll |
-| `klitzing` | `compatKlitzing` | compat | units | compatAll |
+| `kldivergence` | `namedKldivergence` | compat | factories | compatAll, packageRoot |
+| `klitzing` | `compatKlitzing` | compat | units | compatAll, packageRoot |
 | `kruskalWallis` | `kruskalWallisExpression` | functions | typed | expressionScope |
 | `kurtosis` | `kurtosisExpression` | functions | typed | expressionScope |
-| `larger` | `forwardedLarger` | compat | factories | compatAll |
-| `largerEq` | `forwardedLargerEq` | compat | factories | compatAll |
-| `last` | `listLast` | functions | typed | functionsExport |
-| `lcm` | `forwardedLcm` | compat | factories | compatAll |
-| `leafCount` | `namedLeafCount` | compat | expression | compatAll |
-| `leftShift` | `forwardedLeftShift` | compat | factories | compatAll |
-| `length` | `listLength` | functions | typed | functionsExport |
-| `lgamma` | `namedLgamma` | compat | instance | compatAll |
-| `listFold` | `fold` | functions | typed | functionsExport |
-| `log` | `forwardedLog` | compat | factories | compatAll |
-| `log` | `publicLog` | arithmetic | arith-dispatch | functionsExport, expressionScope |
-| `log10` | `forwardedLog10` | compat | factories | compatAll |
-| `log1p` | `forwardedLog1p` | compat | factories | compatAll |
-| `log2` | `forwardedLog2` | compat | factories | compatAll |
-| `log_softmax` | `logNormalizedExponential` | statistics | api-bindings | functionsExport, expressionScope |
-| `logsumexp` | `logSumExp` | statistics | api-bindings | functionsExport, expressionScope |
-| `loschmidt` | `compatLoschmidt` | compat | units | compatAll |
-| `lyap` | `namedLyap` | compat | factories | compatAll |
-| `mad` | `forwardedMad` | compat | factories | compatAll |
-| `magneticConstant` | `compatMagneticConstant` | compat | units | compatAll |
-| `magneticFluxQuantum` | `compatMagneticFluxQuantum` | compat | units | compatAll |
-| `map` | `namedMap` | compat | factories | compatAll |
-| `mapSlices` | `namedMapSlices` | compat | factories | compatAll |
-| `matlabLength` | `arrayLength` | functions | typed | functionsExport |
+| `larger` | `forwardedLarger` | compat | factories | compatAll, packageRoot |
+| `largerEq` | `forwardedLargerEq` | compat | factories | compatAll, packageRoot |
+| `last` | `listLast` | functions | typed | functionsExport, packageRoot |
+| `lcm` | `forwardedLcm` | compat | factories | compatAll, packageRoot |
+| `leafCount` | `namedLeafCount` | compat | expression | compatAll, packageRoot |
+| `leftShift` | `forwardedLeftShift` | compat | factories | compatAll, packageRoot |
+| `length` | `listLength` | functions | typed | functionsExport, packageRoot |
+| `lgamma` | `namedLgamma` | compat | instance | compatAll, packageRoot |
+| `listFold` | `fold` | functions | typed | functionsExport, packageRoot |
+| `log` | `forwardedLog` | compat | factories | compatAll, packageRoot |
+| `log` | `publicLog` | arithmetic | arith-dispatch | functionsExport, expressionScope, packageRoot |
+| `log10` | `forwardedLog10` | compat | factories | compatAll, packageRoot |
+| `log1p` | `forwardedLog1p` | compat | factories | compatAll, packageRoot |
+| `log2` | `forwardedLog2` | compat | factories | compatAll, packageRoot |
+| `log_softmax` | `logNormalizedExponential` | statistics | api-bindings | functionsExport, expressionScope, packageRoot |
+| `logsumexp` | `logSumExp` | statistics | api-bindings | functionsExport, expressionScope, packageRoot |
+| `loschmidt` | `compatLoschmidt` | compat | units | compatAll, packageRoot |
+| `lyap` | `namedLyap` | compat | factories | compatAll, packageRoot |
+| `mad` | `forwardedMad` | compat | factories | compatAll, packageRoot |
+| `magneticConstant` | `compatMagneticConstant` | compat | units | compatAll, packageRoot |
+| `magneticFluxQuantum` | `compatMagneticFluxQuantum` | compat | units | compatAll, packageRoot |
+| `map` | `namedMap` | compat | factories | compatAll, packageRoot |
+| `mapSlices` | `namedMapSlices` | compat | factories | compatAll, packageRoot |
+| `matlabLength` | `arrayLength` | functions | typed | functionsExport, packageRoot |
 | `matrix` | `factoryMatrix` | matrix | bridge | expressionScope |
-| `matrix` | `namedMatrix` | compat | (root) | compatAll |
-| `matrixFromColumns` | `namedCompatMatrixFromColumns` | compat | matrix | compatAll |
-| `matrixFromFunction` | `namedMatrixFromFunction` | compat | factories | compatAll |
-| `matrixFromRows` | `namedCompatMatrixFromRows` | compat | matrix | compatAll |
-| `max` | `namedMax` | compat | factories | compatAll |
-| `mean` | `namedMean` | compat | factories | compatAll |
-| `median` | `namedMedian` | compat | factories | compatAll |
-| `min` | `namedMin` | compat | factories | compatAll |
-| `mldivide` | `unifiedMldivide` | functions | cas | functionsExport |
-| `mod` | `forwardedMod` | compat | factories | compatAll |
-| `mode` | `namedMode` | compat | factories | compatAll |
-| `molarMass` | `compatMolarMass` | compat | units | compatAll |
-| `molarMassC12` | `compatMolarMassC12` | compat | units | compatAll |
-| `molarPlanckConstant` | `compatMolarPlanckConstant` | compat | units | compatAll |
-| `molarVolume` | `compatMolarVolume` | compat | units | compatAll |
+| `matrix` | `namedMatrix` | compat | (root) | compatAll, packageRoot |
+| `matrixFromColumns` | `namedCompatMatrixFromColumns` | compat | matrix | compatAll, packageRoot |
+| `matrixFromFunction` | `namedMatrixFromFunction` | compat | factories | compatAll, packageRoot |
+| `matrixFromRows` | `namedCompatMatrixFromRows` | compat | matrix | compatAll, packageRoot |
+| `matrixPinv` | `pinv` | matrix | operations | packageRoot |
+| `max` | `namedMax` | compat | factories | compatAll, packageRoot |
+| `mean` | `namedMean` | compat | factories | compatAll, packageRoot |
+| `median` | `namedMedian` | compat | factories | compatAll, packageRoot |
+| `min` | `namedMin` | compat | factories | compatAll, packageRoot |
+| `mldivide` | `unifiedMldivide` | functions | cas | functionsExport, packageRoot |
+| `mod` | `forwardedMod` | compat | factories | compatAll, packageRoot |
+| `mode` | `namedMode` | compat | factories | compatAll, packageRoot |
+| `molarMass` | `compatMolarMass` | compat | units | compatAll, packageRoot |
+| `molarMassC12` | `compatMolarMassC12` | compat | units | compatAll, packageRoot |
+| `molarPlanckConstant` | `compatMolarPlanckConstant` | compat | units | compatAll, packageRoot |
+| `molarVolume` | `compatMolarVolume` | compat | units | compatAll, packageRoot |
 | `moment` | `momentExpression` | functions | typed | expressionScope |
-| `mpower` | `unifiedMpower` | functions | cas | functionsExport |
-| `mrdivide` | `unifiedMrdivide` | functions | cas | functionsExport |
-| `multinomial` | `namedMultinomial` | compat | factories | compatAll |
-| `multiply` | `forwardedMultiply` | compat | factories | compatAll |
-| `multiplyScalar` | `forwardedMultiplyScalar` | compat | factories | compatAll |
+| `mpower` | `unifiedMpower` | functions | cas | functionsExport, packageRoot |
+| `mrdivide` | `unifiedMrdivide` | functions | cas | functionsExport, packageRoot |
+| `multinomial` | `namedMultinomial` | compat | factories | compatAll, packageRoot |
+| `multiply` | `forwardedMultiply` | compat | factories | compatAll, packageRoot |
+| `multiplyScalar` | `forwardedMultiplyScalar` | compat | factories | compatAll, packageRoot |
 | `mvnSample` | `normalSampleExpression` | functions | typed | expressionScope |
-| `neutronMass` | `compatNeutronMass` | compat | units | compatAll |
-| `norm` | `forwardedNorm` | compat | factories | compatAll |
-| `not` | `namedNot` | compat | factories | compatAll |
-| `nthRoot` | `forwardedNthRoot` | compat | factories | compatAll |
-| `nthRoots` | `namedCompatNthRoots` | compat | complex | compatAll |
-| `nuclearMagneton` | `compatNuclearMagneton` | compat | units | compatAll |
-| `nullish` | `namedNullish` | compat | factories | compatAll |
-| `num` | `forwardedNum` | compat | factories | compatAll |
-| `number` | `namedNumber` | compat | factories | compatAll |
-| `numeric` | `namedNumeric` | compat | factories | compatAll |
-| `numericJacobian` | `jacobianAtPoint` | functions | typed | functionsExport, expressionScope |
-| `oct` | `namedOct` | compat | instance | compatAll |
-| `ones` | `namedOnes` | compat | factories | compatAll |
-| `or` | `namedOr` | compat | factories | compatAll |
+| `neutronMass` | `compatNeutronMass` | compat | units | compatAll, packageRoot |
+| `norm` | `forwardedNorm` | compat | factories | compatAll, packageRoot |
+| `not` | `namedNot` | compat | factories | compatAll, packageRoot |
+| `nthRoot` | `forwardedNthRoot` | compat | factories | compatAll, packageRoot |
+| `nthRoots` | `namedCompatNthRoots` | compat | complex | compatAll, packageRoot |
+| `nuclearMagneton` | `compatNuclearMagneton` | compat | units | compatAll, packageRoot |
+| `nullish` | `namedNullish` | compat | factories | compatAll, packageRoot |
+| `num` | `forwardedNum` | compat | factories | compatAll, packageRoot |
+| `number` | `namedNumber` | compat | factories | compatAll, packageRoot |
+| `numeric` | `namedNumeric` | compat | factories | compatAll, packageRoot |
+| `numericJacobian` | `jacobianAtPoint` | functions | typed | functionsExport, expressionScope, packageRoot |
+| `oct` | `namedOct` | compat | instance | compatAll, packageRoot |
+| `ones` | `namedOnes` | compat | factories | compatAll, packageRoot |
+| `or` | `namedOr` | compat | factories | compatAll, packageRoot |
 | `padeApproximant` | `padeApproximantExpression` | functions | typed | expressionScope |
-| `parse` | `defaultParse` | compat | factories | compatAll |
+| `parse` | `defaultParse` | compat | factories | compatAll, packageRoot |
 | `partialCorrelation` | `partialCorrelationExpression` | functions | typed | expressionScope |
-| `partialFractions` | `exactPartialFractions` | functions | typed | functionsExport |
-| `partition` | `unifiedPartition` | functions | typed | functionsExport |
-| `partitionSelect` | `compatPartitionSelect` | compat | matrix | compatAll |
-| `permutations` | `namedPermutations` | compat | instance | compatAll |
-| `permute` | `unifiedPermute` | functions | typed | functionsExport |
-| `phi` | `PHI` | core | numeric | expressionScope |
-| `pickRandom` | `defaultPickRandom` | compat | factories | compatAll |
-| `pinv` | `namedPinv` | compat | factories | compatAll |
-| `planckCharge` | `compatPlanckCharge` | compat | units | compatAll |
-| `planckConstant` | `compatPlanckConstant` | compat | units | compatAll |
-| `planckLength` | `compatPlanckLength` | compat | units | compatAll |
-| `planckMass` | `compatPlanckMass` | compat | units | compatAll |
-| `planckTemperature` | `compatPlanckTemperature` | compat | units | compatAll |
-| `planckTime` | `compatPlanckTime` | compat | units | compatAll |
+| `partialFractions` | `exactPartialFractions` | functions | typed | functionsExport, packageRoot |
+| `partition` | `unifiedPartition` | functions | typed | functionsExport, packageRoot |
+| `partitionSelect` | `compatPartitionSelect` | compat | matrix | compatAll, packageRoot |
+| `permutations` | `namedPermutations` | compat | instance | compatAll, packageRoot |
+| `permute` | `unifiedPermute` | functions | typed | functionsExport, packageRoot |
+| `phi` | `PHI` | core | numeric | expressionScope, packageRoot |
+| `pi` | `PI` | core | numeric | packageRoot |
+| `pickRandom` | `defaultPickRandom` | compat | factories | compatAll, packageRoot |
+| `pinv` | `namedPinv` | compat | factories | compatAll, packageRoot |
+| `planckCharge` | `compatPlanckCharge` | compat | units | compatAll, packageRoot |
+| `planckConstant` | `compatPlanckConstant` | compat | units | compatAll, packageRoot |
+| `planckLength` | `compatPlanckLength` | compat | units | compatAll, packageRoot |
+| `planckMass` | `compatPlanckMass` | compat | units | compatAll, packageRoot |
+| `planckTemperature` | `compatPlanckTemperature` | compat | units | compatAll, packageRoot |
+| `planckTime` | `compatPlanckTime` | compat | units | compatAll, packageRoot |
 | `pmean` | `pmeanExpression` | functions | typed | expressionScope |
-| `polynomialRoot` | `namedPolynomialRoot` | compat | factories | compatAll |
+| `polynomialRoot` | `namedPolynomialRoot` | compat | factories | compatAll, packageRoot |
 | `polyval` | `polyvalExpression` | functions | typed | expressionScope |
-| `pow` | `forwardedPow` | compat | factories | compatAll |
-| `print` | `namedPrint` | compat | instance | compatAll |
-| `prod` | `namedProd` | compat | factories | compatAll |
-| `protonMass` | `compatProtonMass` | compat | units | compatAll |
+| `pow` | `forwardedPow` | compat | factories | compatAll, packageRoot |
+| `print` | `namedPrint` | compat | instance | compatAll, packageRoot |
+| `prod` | `namedProd` | compat | factories | compatAll, packageRoot |
+| `protonMass` | `compatProtonMass` | compat | units | compatAll, packageRoot |
 | `ptp` | `ptpExpression` | functions | typed | expressionScope |
-| `quantileSeq` | `namedQuantileSeq` | compat | factories | compatAll |
-| `quantumOfCirculation` | `compatQuantumOfCirculation` | compat | units | compatAll |
-| `random` | `defaultRandom` | compat | factories | compatAll |
-| `randomInt` | `defaultRandomInt` | compat | factories | compatAll |
-| `range` | `namedRange` | compat | factories | compatAll |
-| `rationalize` | `namedRationalize` | compat | expression | compatAll |
+| `quantileSeq` | `namedQuantileSeq` | compat | factories | compatAll, packageRoot |
+| `quantumOfCirculation` | `compatQuantumOfCirculation` | compat | units | compatAll, packageRoot |
+| `random` | `defaultRandom` | compat | factories | compatAll, packageRoot |
+| `randomInt` | `defaultRandomInt` | compat | factories | compatAll, packageRoot |
+| `range` | `namedRange` | compat | factories | compatAll, packageRoot |
+| `rationalize` | `namedRationalize` | compat | expression | compatAll, packageRoot |
 | `realRoots` | `realRootsExpression` | functions | typed | expressionScope |
-| `reducedPlanckConstant` | `compatReducedPlanckConstant` | compat | units | compatAll |
-| `reshape` | `namedReshape` | compat | factories | compatAll |
+| `reducedPlanckConstant` | `compatReducedPlanckConstant` | compat | units | compatAll, packageRoot |
+| `reshape` | `namedReshape` | compat | factories | compatAll, packageRoot |
 | `residue` | `residueExpression` | functions | typed | expressionScope |
-| `resize` | `forwardedResize` | compat | factories | compatAll |
-| `resolve` | `namedResolve` | compat | expression | compatAll |
+| `resize` | `forwardedResize` | compat | factories | compatAll, packageRoot |
+| `resolve` | `namedResolve` | compat | expression | compatAll, packageRoot |
 | `resultant` | `resultantExpression` | functions | typed | expressionScope |
-| `rightArithShift` | `forwardedRightArithShift` | compat | factories | compatAll |
-| `rightLogShift` | `forwardedRightLogShift` | compat | factories | compatAll |
-| `round` | `forwardedRound` | compat | factories | compatAll |
-| `row` | `rowBoundary` | compat | errors | compatAll |
-| `rydberg` | `compatRydberg` | compat | units | compatAll |
-| `sackurTetrode` | `compatSackurTetrode` | compat | units | compatAll |
-| `searchsorted` | `searchsortedArray` | functions | typed | functionsExport |
-| `sec` | `namedSec` | compat | factories | compatAll |
-| `sech` | `namedSech` | compat | factories | compatAll |
-| `secondRadiation` | `compatSecondRadiation` | compat | units | compatAll |
+| `rightArithShift` | `forwardedRightArithShift` | compat | factories | compatAll, packageRoot |
+| `rightLogShift` | `forwardedRightLogShift` | compat | factories | compatAll, packageRoot |
+| `round` | `forwardedRound` | compat | factories | compatAll, packageRoot |
+| `row` | `rowBoundary` | compat | errors | compatAll, packageRoot |
+| `rydberg` | `compatRydberg` | compat | units | compatAll, packageRoot |
+| `sackurTetrode` | `compatSackurTetrode` | compat | units | compatAll, packageRoot |
+| `searchsorted` | `searchsortedArray` | functions | typed | functionsExport, packageRoot |
+| `sec` | `namedSec` | compat | factories | compatAll, packageRoot |
+| `sech` | `namedSech` | compat | factories | compatAll, packageRoot |
+| `secondRadiation` | `compatSecondRadiation` | compat | units | compatAll, packageRoot |
 | `sem` | `semExpression` | functions | typed | expressionScope |
-| `setCartesian` | `namedSetCartesian` | compat | parity | compatAll |
-| `setDifference` | `namedSetDifference` | compat | parity | compatAll |
-| `setDistinct` | `namedSetDistinct` | compat | parity | compatAll |
-| `setIntersect` | `namedSetIntersect` | compat | parity | compatAll |
-| `setIsSubset` | `namedSetIsSubset` | compat | parity | compatAll |
-| `setMultiplicity` | `namedSetMultiplicity` | compat | parity | compatAll |
-| `setPowerset` | `namedSetPowerset` | compat | parity | compatAll |
-| `setSize` | `namedSetSize` | compat | parity | compatAll |
-| `setSymDifference` | `namedSetSymDifference` | compat | parity | compatAll |
-| `setUnion` | `namedSetUnion` | compat | parity | compatAll |
+| `setCartesian` | `namedSetCartesian` | compat | parity | compatAll, packageRoot |
+| `setDifference` | `namedSetDifference` | compat | parity | compatAll, packageRoot |
+| `setDistinct` | `namedSetDistinct` | compat | parity | compatAll, packageRoot |
+| `setIntersect` | `namedSetIntersect` | compat | parity | compatAll, packageRoot |
+| `setIsSubset` | `namedSetIsSubset` | compat | parity | compatAll, packageRoot |
+| `setMultiplicity` | `namedSetMultiplicity` | compat | parity | compatAll, packageRoot |
+| `setPowerset` | `namedSetPowerset` | compat | parity | compatAll, packageRoot |
+| `setSize` | `namedSetSize` | compat | parity | compatAll, packageRoot |
+| `setSymDifference` | `namedSetSymDifference` | compat | parity | compatAll, packageRoot |
+| `setUnion` | `namedSetUnion` | compat | parity | compatAll, packageRoot |
+| `shouldChunkParallelize` | `shouldParallelize` | parallel | strategies | packageRoot |
 | `siegelSlopes` | `siegelSlopesExpression` | functions | typed | expressionScope |
-| `sign` | `forwardedSign` | compat | factories | compatAll |
-| `simplify` | `namedSimplify` | compat | expression | compatAll |
-| `simplifyConstant` | `namedSimplifyConstant` | compat | expression | compatAll |
-| `simplifyCore` | `namedSimplifyCore` | compat | expression | compatAll |
-| `simpsons` | `simpson` | functions | typed | functionsExport, expressionScope |
-| `sin` | `namedSin` | compat | factories | compatAll |
-| `sinh` | `namedSinh` | compat | factories | compatAll |
+| `sign` | `forwardedSign` | compat | factories | compatAll, packageRoot |
+| `simplify` | `namedSimplify` | compat | expression | compatAll, packageRoot |
+| `simplifyConstant` | `namedSimplifyConstant` | compat | expression | compatAll, packageRoot |
+| `simplifyCore` | `namedSimplifyCore` | compat | expression | compatAll, packageRoot |
+| `simpsons` | `simpson` | functions | typed | functionsExport, expressionScope, packageRoot |
+| `sin` | `namedSin` | compat | factories | compatAll, packageRoot |
+| `sinh` | `namedSinh` | compat | factories | compatAll, packageRoot |
 | `skewness` | `skewnessExpression` | functions | typed | expressionScope |
-| `smaller` | `forwardedSmaller` | compat | factories | compatAll |
-| `smallerEq` | `forwardedSmallerEq` | compat | factories | compatAll |
-| `softmax` | `normalizedExponential` | statistics | api-bindings | functionsExport, expressionScope |
-| `solveODE` | `namedSolveODE` | compat | (root) | compatAll |
-| `sort` | `namedSort` | compat | factories | compatAll |
-| `sparse` | `namedSparse` | compat | (root) | compatAll |
-| `speedOfLight` | `compatSpeedOfLight` | compat | units | compatAll |
-| `split` | `unifiedSplit` | functions | typed | functionsExport |
-| `splitUnit` | `namedSplitUnit` | compat | factories | compatAll |
-| `sqrt` | `forwardedSqrt` | compat | factories | compatAll |
-| `square` | `forwardedSquare` | compat | factories | compatAll |
-| `squeeze` | `namedSqueeze` | compat | factories | compatAll |
-| `std` | `namedStd` | compat | factories | compatAll |
-| `stefanBoltzmann` | `compatStefanBoltzmann` | compat | units | compatAll |
-| `stirlingS2` | `namedStirlingS2` | compat | factories | compatAll |
-| `strSearch` | `search` | functions | typed | functionsExport |
-| `string` | `namedCompatString` | compat | instance | compatAll |
+| `smaller` | `forwardedSmaller` | compat | factories | compatAll, packageRoot |
+| `smallerEq` | `forwardedSmallerEq` | compat | factories | compatAll, packageRoot |
+| `softmax` | `normalizedExponential` | statistics | api-bindings | functionsExport, expressionScope, packageRoot |
+| `solveODE` | `namedSolveODE` | compat | (root) | compatAll, packageRoot |
+| `sort` | `namedSort` | compat | factories | compatAll, packageRoot |
+| `sparse` | `namedSparse` | compat | (root) | compatAll, packageRoot |
+| `speedOfLight` | `compatSpeedOfLight` | compat | units | compatAll, packageRoot |
+| `split` | `unifiedSplit` | functions | typed | functionsExport, packageRoot |
+| `splitUnit` | `namedSplitUnit` | compat | factories | compatAll, packageRoot |
+| `sqrt` | `forwardedSqrt` | compat | factories | compatAll, packageRoot |
+| `square` | `forwardedSquare` | compat | factories | compatAll, packageRoot |
+| `squeeze` | `namedSqueeze` | compat | factories | compatAll, packageRoot |
+| `std` | `namedStd` | compat | factories | compatAll, packageRoot |
+| `stefanBoltzmann` | `compatStefanBoltzmann` | compat | units | compatAll, packageRoot |
+| `stirlingS2` | `namedStirlingS2` | compat | factories | compatAll, packageRoot |
+| `strSearch` | `search` | functions | typed | functionsExport, packageRoot |
+| `string` | `namedCompatString` | compat | instance | compatAll, packageRoot |
 | `sturmRootCount` | `sturmRootCountExpression` | functions | typed | expressionScope |
 | `sturmSequence` | `sturmSequenceExpression` | functions | typed | expressionScope |
-| `subset` | `subsetBoundary` | compat | errors | compatAll |
-| `subtract` | `forwardedSubtract` | compat | factories | compatAll |
-| `subtractScalar` | `forwardedSubtractScalar` | compat | factories | compatAll |
-| `sum` | `namedSum` | compat | factories | compatAll |
-| `symbolicEqual` | `namedSymbolicEqual` | compat | expression | compatAll |
-| `tan` | `namedTan` | compat | factories | compatAll |
-| `tanh` | `namedTanh` | compat | factories | compatAll |
+| `subset` | `subsetBoundary` | compat | errors | compatAll, packageRoot |
+| `subtract` | `forwardedSubtract` | compat | factories | compatAll, packageRoot |
+| `subtractScalar` | `forwardedSubtractScalar` | compat | factories | compatAll, packageRoot |
+| `sum` | `namedSum` | compat | factories | compatAll, packageRoot |
+| `symbolicEqual` | `namedSymbolicEqual` | compat | expression | compatAll, packageRoot |
+| `tan` | `namedTan` | compat | factories | compatAll, packageRoot |
+| `tanh` | `namedTanh` | compat | factories | compatAll, packageRoot |
+| `tau` | `TAU` | core | numeric | packageRoot |
 | `theilSen` | `theilSenExpression` | functions | typed | expressionScope |
-| `thomsonCrossSection` | `compatThomsonCrossSection` | compat | units | compatAll |
-| `to` | `compatTo` | compat | units | compatAll |
-| `toBest` | `namedToBest` | compat | instance | compatAll |
+| `thomsonCrossSection` | `compatThomsonCrossSection` | compat | units | compatAll, packageRoot |
+| `to` | `compatTo` | compat | units | compatAll, packageRoot |
+| `toBest` | `namedToBest` | compat | instance | compatAll, packageRoot |
+| `transposeNestedArray` | `transpose` | matrix | operations | packageRoot |
 | `trimmedMean` | `trimmedMeanExpression` | functions | typed | expressionScope |
-| `typeOf` | `namedTypeOf` | compat | factories | compatAll |
-| `typed` | `defaultTyped` | compat | factories | compatAll |
-| `unaryMinus` | `forwardedUnaryMinus` | compat | factories | compatAll |
-| `unaryPlus` | `forwardedUnaryPlus` | compat | factories | compatAll |
-| `unequal` | `forwardedUnequal` | compat | factories | compatAll |
-| `unit` | `namedUnit` | compat | factories | compatAll |
-| `vacuumImpedance` | `compatVacuumImpedance` | compat | units | compatAll |
-| `variance` | `namedVariance` | compat | factories | compatAll |
+| `typeOf` | `namedTypeOf` | compat | factories | compatAll, packageRoot |
+| `typed` | `defaultTyped` | compat | factories | compatAll, packageRoot |
+| `unaryMinus` | `forwardedUnaryMinus` | compat | factories | compatAll, packageRoot |
+| `unaryPlus` | `forwardedUnaryPlus` | compat | factories | compatAll, packageRoot |
+| `unequal` | `forwardedUnequal` | compat | factories | compatAll, packageRoot |
+| `unit` | `namedUnit` | compat | factories | compatAll, packageRoot |
+| `vacuumImpedance` | `compatVacuumImpedance` | compat | units | compatAll, packageRoot |
+| `variance` | `namedVariance` | compat | factories | compatAll, packageRoot |
 | `variation` | `variationExpression` | functions | typed | expressionScope |
 | `version` | `COMPAT_PARITY_VERSION` | compat | instance | compatAll |
+| `version` | `compatVersionExport` | compat | factories | packageRoot |
 | `wassersteinDistance` | `wassersteinDistanceExpression` | functions | typed | expressionScope |
-| `weakMixingAngle` | `compatWeakMixingAngle` | compat | units | compatAll |
-| `wienDisplacement` | `compatWienDisplacement` | compat | units | compatAll |
-| `wiener2d` | `wiener2` | functions | image | functionsExport |
+| `weakMixingAngle` | `compatWeakMixingAngle` | compat | units | compatAll, packageRoot |
+| `wienDisplacement` | `compatWienDisplacement` | compat | units | compatAll, packageRoot |
+| `wiener2d` | `wiener2` | functions | image | functionsExport, packageRoot |
 | `wilcoxon` | `wilcoxonExpression` | functions | typed | expressionScope |
 | `wishartSample` | `wishartSampleExpression` | functions | typed | expressionScope |
-| `xgcd` | `forwardedXgcd` | compat | factories | compatAll |
-| `xor` | `namedXor` | compat | factories | compatAll |
-| `zeros` | `namedZeros` | compat | factories | compatAll |
-| `zeta` | `namedZeta` | compat | instance | compatAll |
-| `zpk2tf` | `namedZpk2tf` | compat | factories | compatAll |
+| `xgcd` | `forwardedXgcd` | compat | factories | compatAll, packageRoot |
+| `xor` | `namedXor` | compat | factories | compatAll, packageRoot |
+| `zeros` | `namedZeros` | compat | factories | compatAll, packageRoot |
+| `zeta` | `namedZeta` | compat | instance | compatAll, packageRoot |
+| `zpk2tf` | `namedZpk2tf` | compat | factories | compatAll, packageRoot |
 
 ## Gaps
 

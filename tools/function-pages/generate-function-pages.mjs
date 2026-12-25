@@ -49,6 +49,9 @@ const END = '<!-- END GENERATED -->';
  * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
  * (with the alias re-export rule) and `functions/image`. Add a new pair to extend the pages
  * to another category.
+ *
+ * Wave 7 adds no pair: it inventories the package-root surface (see
+ * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -123,31 +126,74 @@ export function loadInventory() {
 export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set(['functions/numeric']);
 
 /**
+ * The `package/category` pairs whose pages come only from the package-root surface (wave 7
+ * and later): the inventory records them because a public entry point exports them, but no
+ * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
+ * so a category cannot page a name that `docs/api/API.md` does not list for its package —
+ * that page would have no link to it. Empty in wave 7, which adds the inventory records only.
+ */
+export const PUBLIC_API_ONLY_CATEGORIES = new Set([]);
+
+/** Path of the generated public API index, the authority for a package root's names. */
+const API_DOC = join(REPO, 'docs', 'api', 'API.md');
+
+/**
+ * Reads the names `docs/api/API.md` lists for each package, keyed by npm package name.
+ * Every section of a package counts: this change gives a package-root export its real
+ * category, so its name sits under that category heading rather than under `(root)`.
+ *
+ * @param {string} [apiPath] - Absolute path of the generated API index.
+ * @returns {Map<string, Set<string>>} package name → its listed export names.
+ */
+export function loadPublicApiNames(apiPath = API_DOC) {
+  const byPackage = new Map();
+  let pkg = null;
+  for (const line of readFileSync(apiPath, 'utf8').split('\n')) {
+    const heading = line.match(/^## (\S+)/);
+    if (heading) {
+      pkg = heading[1];
+      if (!byPackage.has(pkg)) byPackage.set(pkg, new Set());
+      continue;
+    }
+    if (!pkg) continue;
+    const entry = line.match(/^- \[`([^`]+)`\]\(/);
+    if (entry) byPackage.get(pkg).add(entry[1]);
+  }
+  return byPackage;
+}
+
+/**
  * Returns the inventory records that the generator writes pages for: classification
- * `function`, `surfaces.functionsExport` true, and a `package/category` pair listed in
- * {@link CATEGORIES}. A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES}
- * whose name is a `create`-prefixed factory (`createX...`) also excluded: the public API
- * index excludes it.
+ * `function`, a `package/category` pair listed in {@link CATEGORIES}, and a surface that
+ * can page it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
+ * {@link PUBLIC_API_ONLY_CATEGORIES} and `docs/api/API.md` lists the name for the record's
+ * package. A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name
+ * is a `create`-prefixed factory (`createX...`) is also excluded: the public API index
+ * excludes it.
  *
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
  * pair is the precedent).
  *
  * @param {object} inventory - The parsed inventory document.
+ * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
+ *   package, from {@link loadPublicApiNames}.
  * @returns {object[]} The selected records, one per public function.
  */
-export function selectedFunctions(inventory) {
+export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames()) {
   const wanted = new Set(CATEGORIES);
-  return inventory.records.filter(
-    (r) =>
-      r.classification === 'function' &&
-      r.surfaces?.functionsExport === true &&
-      wanted.has(`${r.package}/${r.category}`) &&
-      !(
-        /^create[A-Z]/.test(r.name) &&
-        CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`)
-      )
-  );
+  const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
+  return inventory.records.filter((r) => {
+    const pair = `${r.package}/${r.category}`;
+    if (r.classification !== 'function' || !wanted.has(pair)) return false;
+    const paged =
+      r.surfaces?.functionsExport === true ||
+      (r.surfaces?.packageRoot === true &&
+        publicApiOnly.has(pair) &&
+        publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true);
+    if (!paged) return false;
+    return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
+  });
 }
 
 /**
@@ -264,6 +310,10 @@ export function packageNpmName(pkg) {
 /**
  * Renders the `Surfaces` line from a record's surface flags.
  *
+ * The package-root surface is stated only when it is the record's only surface: the page
+ * already names the package on its `**Package:**` line, so listing the package root beside
+ * the other surfaces would restate it on every page of every package.
+ *
  * @param {object} record - A selected function record.
  * @returns {string} A ` · `-joined list of the true surface names.
  */
@@ -272,18 +322,25 @@ export function surfacesLine(record) {
   if (record.surfaces?.functionsExport) names.push('functions export');
   if (record.surfaces?.expressionScope) names.push('expression scope');
   if (record.surfaces?.compatAll) names.push('compat `create(all)`');
+  if (names.length === 0 && record.surfaces?.packageRoot) names.push('package root');
   return names.length === 0 ? 'none' : names.join(' · ');
 }
 
 /**
- * Returns the alias records whose `aliasOf` equals the given function's name.
+ * Returns the alias records that point at the given function's DECLARATION: the same
+ * `aliasOf` name and the same declaring file. A name alone is not enough — one function
+ * name can name different declarations in different packages (matrix's `transpose` and the
+ * arithmetic dispatch `transpose` are two functions), and a page must not claim the other
+ * one's alias.
  *
  * @param {object} inventory - The parsed inventory document.
  * @param {object} record - A selected function record.
- * @returns {object[]} Alias entries that point at this function (usually empty).
+ * @returns {object[]} Alias entries that point at this declaration (usually empty).
  */
 export function aliasesFor(inventory, record) {
-  return (inventory.aliases ?? []).filter((a) => a.aliasOf === record.name);
+  return (inventory.aliases ?? []).filter(
+    (a) => a.aliasOf === record.name && a.sourceFile === record.sourceFile
+  );
 }
 
 /**

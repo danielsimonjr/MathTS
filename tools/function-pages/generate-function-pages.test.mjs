@@ -6,19 +6,26 @@
  * committed pages are in sync with the inventory (`checkPages` returns nothing to fix).
  */
 import { deepEqual, equal, ok } from 'node:assert/strict';
+import { rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 
 import {
+  CATEGORIES,
   MAX_DIRECT_FILES,
+  PUBLIC_API_ONLY_CATEGORIES,
   buildContext,
   bucketFunctions,
   checkPages,
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
   loadInventory,
+  loadPublicApiNames,
   renderFactsBlock,
   selectedFunctions,
   simplifyType,
+  surfacesLine,
   usageLines,
 } from './generate-function-pages.mjs';
 
@@ -348,4 +355,122 @@ test('the factory exclusion stays scoped to its category', () => {
 
 test('checkPages reports nothing when the committed pages are in sync', async () => {
   deepEqual(await checkPages(), []);
+});
+
+/** One package-root-only record of a category this generator already covers. */
+function packageRootRecord({ name = 'matMul', pkg = 'matrix', cat = '(root)' } = {}) {
+  return {
+    classification: 'function',
+    surfaces: {
+      functionsExport: false,
+      expressionScope: false,
+      compatAll: false,
+      packageRoot: true,
+    },
+    name,
+    package: pkg,
+    category: cat,
+    sourceFile: `${pkg}/src/math/matmul.ts`,
+    signatures: ['(a: Matrix, b: Matrix): Matrix'],
+  };
+}
+
+test('a package-root record is paged only through the public-API-only category rule', () => {
+  const inventory = { records: [packageRootRecord()], aliases: [] };
+  const apiNames = new Map([['@danielsimonjr/mathts-matrix', new Set(['matMul'])]]);
+
+  // Wave 7 adds no pair: a package-root-only record stays out of the pages even though its
+  // package/category pair is already covered.
+  deepEqual(selectedFunctions(inventory, apiNames), []);
+
+  PUBLIC_API_ONLY_CATEGORIES.add('matrix/(root)');
+  try {
+    deepEqual(
+      selectedFunctions(inventory, apiNames).map((r) => r.name),
+      ['matMul'],
+      'a listed name of a public-API-only category gets its page'
+    );
+    deepEqual(
+      selectedFunctions(inventory, new Map([['@danielsimonjr/mathts-matrix', new Set()]])),
+      [],
+      'a name docs/api/API.md does not list for the package gets no page'
+    );
+    deepEqual(
+      selectedFunctions(inventory, new Map()),
+      [],
+      'an unreadable API index pages nothing from that category'
+    );
+  } finally {
+    PUBLIC_API_ONLY_CATEGORIES.delete('matrix/(root)');
+  }
+
+  // A record that carries the functions-export surface keeps its page whatever the rule
+  // says, so an earlier wave never loses a page.
+  const exported = { ...packageRootRecord(), surfaces: { functionsExport: true } };
+  deepEqual(
+    selectedFunctions({ records: [exported], aliases: [] }, new Map()).map((r) => r.name),
+    ['matMul']
+  );
+});
+
+test('a package-root record outside CATEGORIES is not paged', () => {
+  const record = packageRootRecord({ name: 'tensorContract', pkg: 'tensor', cat: 'math' });
+  const inventory = { records: [record], aliases: [] };
+  PUBLIC_API_ONLY_CATEGORIES.add('tensor/math');
+  try {
+    deepEqual(selectedFunctions(inventory, new Map()), [], 'tensor/math is in no wave yet');
+    ok(!CATEGORIES.includes('tensor/math'));
+  } finally {
+    PUBLIC_API_ONLY_CATEGORIES.delete('tensor/math');
+  }
+});
+
+test('surfacesLine states the package root only when it is the sole surface', () => {
+  equal(surfacesLine(packageRootRecord()), 'package root');
+  equal(
+    surfacesLine({
+      surfaces: { functionsExport: true, packageRoot: true },
+    }),
+    'functions export',
+    'the page already names the package on its Package line'
+  );
+  equal(
+    surfacesLine({ surfaces: { expressionScope: true, compatAll: true, packageRoot: true } }),
+    'expression scope · compat `create(all)`'
+  );
+  equal(surfacesLine({ surfaces: {} }), 'none');
+});
+
+test('loadPublicApiNames reads every section of a package, subpath rows included', () => {
+  const apiPath = join(tmpdir(), `w7-api-${process.pid}.md`);
+  writeFileSync(
+    apiPath,
+    [
+      '# API',
+      '',
+      '## @danielsimonjr/mathts-matrix',
+      '',
+      '### (root) (1)',
+      '',
+      '- [`matMul`](matrix.md) · function · `(a: Matrix): Matrix`',
+      '',
+      '### math (1)',
+      '',
+      '- [`tensorContract`](../reference/functions/matrix/math/t/tensorContract.md) · function',
+      '',
+      '## @danielsimonjr/mathts-parallel/worker (1)',
+      '',
+      '- [`chunkTyped`](parallel-workerpool.md) · function',
+    ].join('\n')
+  );
+  try {
+    const names = loadPublicApiNames(apiPath);
+    deepEqual([...names.get('@danielsimonjr/mathts-matrix')].sort(), ['matMul', 'tensorContract']);
+    // A subpath row documents names of the base package: the inventory records them under
+    // the base package, so the root section of that package is the lookup the gate needs.
+    deepEqual([...names.get('@danielsimonjr/mathts-parallel/worker')], ['chunkTyped']);
+    equal(names.get('@danielsimonjr/mathts-absent'), undefined);
+  } finally {
+    rmSync(apiPath, { force: true });
+  }
 });

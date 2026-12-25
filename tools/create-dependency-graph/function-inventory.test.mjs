@@ -9,6 +9,7 @@ import {
   parseFunctionsReferenceNames,
   mapDeclarationPathToSource,
   packageOfPath,
+  packageRootEntryKey,
   assembleInventoryRecords,
   summarizeInventory,
   renderFunctionInventoryMarkdown,
@@ -101,6 +102,7 @@ test('assembleInventoryRecords merges identical declarations across surfaces and
     functionsExport: ['max', 'amax', 'pi', 'ghost'],
     expressionScope: ['max', 'pi', 'ghost'],
     compatAll: ['max'],
+    packageRoot: [],
     runtimeTypes: new Map([
       ['max', 'function'],
       ['amax', 'function'],
@@ -152,6 +154,7 @@ test('assembleInventoryRecords merges identical declarations across surfaces and
     functionsExport: true,
     expressionScope: true,
     compatAll: true,
+    packageRoot: false,
   });
   assert.equal(byName.get('max').classification, 'function');
   assert.equal(byName.get('amax').classification, 'alias');
@@ -163,10 +166,11 @@ test('assembleInventoryRecords merges identical declarations across surfaces and
     functionsExport: true,
     expressionScope: true,
     compatAll: false,
+    packageRoot: false,
   });
 
   const summary = summarizeInventory(
-    { functionsExport: 4, expressionScope: 3, compatAll: 1 },
+    { functionsExport: 4, expressionScope: 3, compatAll: 1, packageRoot: 0 },
     records
   );
   assert.deepEqual(summary.byClassification, { function: 2, alias: 1, helper: 1 });
@@ -198,4 +202,139 @@ test('assembleInventoryRecords merges identical declarations across surfaces and
   assert.match(md, /- `ghost`/);
   assert.doesNotMatch(md, /\*\*Version\*\*/);
   assert.doesNotMatch(md, /\b\d{4}-\d{2}-\d{2}\b/);
+});
+
+test('a package-root record carries the new surface flag and its real package and category', () => {
+  const entry = {
+    npmName: '@danielsimonjr/mathts-tensor',
+    subpath: null,
+    package: 'tensor',
+    declarationFile: 'tensor/dist/index.d.ts',
+    names: ['matMul', 'einsum'],
+  };
+  const surfaces = {
+    functionsExport: ['matMul'],
+    expressionScope: [],
+    compatAll: [],
+    packageRoot: [entry],
+    runtimeTypes: new Map([
+      ['matMul', 'function'],
+      ['einsum', 'function'],
+    ]),
+    source: 'runtime',
+  };
+  const matMulRes = {
+    sourceFile: 'tensor/src/math/matmul.ts',
+    package: 'tensor',
+    category: 'math',
+    kind: 'function',
+    canonicalName: 'matMul',
+    aliasOf: null,
+    signatures: ['(a: Tensor, b: Tensor): Tensor'],
+  };
+  const resolved = {
+    functionsExport: new Map([
+      [
+        'matMul',
+        { ...matMulRes, sourceFile: 'functions/src/typed/matmul.ts', package: 'functions' },
+      ],
+    ]),
+    expressionScope: new Map(),
+    compatAll: new Map(),
+  };
+  const packageRootResolved = new Map([
+    [
+      packageRootEntryKey(entry),
+      new Map([
+        ['matMul', matMulRes],
+        [
+          'einsum',
+          { ...matMulRes, sourceFile: 'tensor/src/math/einsum.ts', canonicalName: 'einsum' },
+        ],
+      ]),
+    ],
+  ]);
+
+  const records = assembleInventoryRecords(surfaces, resolved, packageRootResolved);
+  const einsum = records.find((r) => r.name === 'einsum');
+  assert.equal(einsum.package, 'tensor');
+  assert.equal(einsum.category, 'math');
+  assert.equal(einsum.surfaces.packageRoot, true);
+  assert.equal(einsum.surfaces.functionsExport, false);
+  assert.deepEqual(einsum.signatures, ['(a: Tensor, b: Tensor): Tensor']);
+
+  // The same name on two declarations is two records: the functions-package export and the
+  // tensor package root's own export. Each carries the surface that found it.
+  const matMuls = records.filter((r) => r.name === 'matMul');
+  assert.equal(matMuls.length, 2);
+  assert.deepEqual(
+    matMuls.map((r) => [r.package, r.surfaces.functionsExport, r.surfaces.packageRoot]).sort(),
+    [
+      ['functions', true, false],
+      ['tensor', false, true],
+    ]
+  );
+});
+
+test('a package-root entry that shares a declaration adds the flag to the existing record', () => {
+  const entry = {
+    npmName: '@danielsimonjr/mathts-units',
+    subpath: null,
+    package: 'units',
+    declarationFile: 'units/dist/index.d.ts',
+    names: ['Unit'],
+  };
+  const surfaces = {
+    functionsExport: [],
+    expressionScope: [],
+    compatAll: ['Unit'],
+    packageRoot: [entry],
+    runtimeTypes: new Map([['Unit', 'function']]),
+    source: 'runtime',
+  };
+  const unitRes = {
+    sourceFile: 'core/src/types/unit.ts',
+    package: 'core',
+    category: 'types',
+    kind: 'class',
+    canonicalName: 'Unit',
+    aliasOf: null,
+    signatures: ['new (value: number, unitStr: string)'],
+  };
+  const resolved = {
+    functionsExport: new Map(),
+    expressionScope: new Map(),
+    compatAll: new Map([['Unit', unitRes]]),
+  };
+  const packageRootResolved = new Map([[packageRootEntryKey(entry), new Map([['Unit', unitRes]])]]);
+
+  const records = assembleInventoryRecords(surfaces, resolved, packageRootResolved);
+  assert.equal(records.length, 1, 'one declaration is one record, whatever reaches it');
+  assert.deepEqual(records[0].surfaces, {
+    functionsExport: false,
+    expressionScope: false,
+    compatAll: true,
+    packageRoot: true,
+  });
+  assert.equal(records[0].package, 'core');
+});
+
+test('packageRootEntryKey separates two entries of one package', () => {
+  const root = {
+    npmName: '@danielsimonjr/mathts-statistics',
+    subpath: null,
+    package: 'statistics',
+    declarationFile: 'statistics/dist/index.d.ts',
+    names: [],
+  };
+  const kernels = { ...root, subpath: './kernels', declarationFile: 'statistics/dist/native.d.ts' };
+  assert.notEqual(packageRootEntryKey(root), packageRootEntryKey(kernels));
+  assert.equal(
+    packageRootEntryKey(root),
+    ['statistics', '.', '@danielsimonjr/mathts-statistics'].join('\u0000')
+  );
+  assert.equal(
+    packageRootEntryKey(kernels),
+    ['statistics', './kernels', '@danielsimonjr/mathts-statistics'].join('\u0000')
+  );
 });
