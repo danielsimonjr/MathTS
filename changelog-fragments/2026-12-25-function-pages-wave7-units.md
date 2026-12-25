@@ -28,3 +28,18 @@
   fallbacks of `pageHref` compose: the branch's `recordSurfaces` surface filter (the units
   link fix) and main's canonical-package resolution (the autograd merge's alias fallback),
   so both parents' ambiguous rows keep their page links.
+
+- Wave 7 units lane merge 6 (`849be35fd`, the plot wave): the plot `charts`/`three`/`render`
+  pages, the `functions/numeric` `createMesh`/`createSpace` pages and the three plot pairs of
+  `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` join the units branch (which brings the matrix,
+  autograd, functions, core and gpu pages with them); `CATEGORIES` and
+  `PACKAGE_ROOT_PAGED_CATEGORIES` hold all seventeen wave-7 pairs, the two-pass selection,
+  the listed-name gate and the prose-carry `writePage` stay, and `pageHref` composes all
+  three guards (the `recordSurfaces` plain-name ambiguity filter, the plot package-root
+  guard of `isPlotPackageRootPage` and the canonical-package fallback, pinned by the
+  API-index suite at 18/18). `docs/api/API.md` keeps every detail link of origin/main
+  (6,561 of 6,561, 0 lost) and keeps the units links, gaining
+  `core/type-guards/i-2/isUnitValue.md`; the outside-pages count becomes 5,887 (main's 5,886
+  - the units `isUnitValue` page). No page lost its hand-written prose across the merge's
+    letter-bucket moves (`cubature`/`cumulativeSimpson` moved `c-1` → `c-2` with prose
+    verified).

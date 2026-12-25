@@ -16,7 +16,7 @@ simpsonSamples(y: NDNumericInput, xOrDxOrOpts?: NDNumericInput | number | Sample
 simpsonSamples(y: NDNumericInput, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): NDNumericArray
 ```
 
-**See Also:** [`cumulativeSimpson`](../c-1/cumulativeSimpson.md) · [`romb`](../r-1/romb.md) · [`trapezoid`](../t-w/trapezoid.md)
+**See Also:** [`cumulativeSimpson`](../c-2/cumulativeSimpson.md) · [`romb`](../r-1/romb.md) · [`trapezoid`](../t-w/trapezoid.md)
 <!-- END GENERATED -->
 
 Composite Simpson integral over samples.
@@ -38,4 +38,4 @@ simpsonSamples([0, 1, 4, 9], [0, 1, 2, 3]); // => 8.999999999999998
 
 ## See Also
 
-[`cumulativeSimpson`](../c-1/cumulativeSimpson.md) returns the running value, `romb` extrapolates, and `trapezoid` is the lower-order rule.
+[`cumulativeSimpson`](../c-2/cumulativeSimpson.md) returns the running value, `romb` extrapolates, and `trapezoid` is the lower-order rule.
