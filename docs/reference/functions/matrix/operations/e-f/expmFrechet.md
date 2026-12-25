@@ -16,3 +16,37 @@ expmFrechet(A: LinalgMatrixInput, E: LinalgMatrixInput, options?: ExpmFrechetOpt
 
 **See Also:** [`expmCond`](expmCond.md)
 <!-- END GENERATED -->
+
+Fréchet derivative of the matrix exponential in a given direction.
+
+## Details
+
+- `expmFrechet(A, E, options?)` returns `{ expm, frechet }`: the matrix exponential of `A` and the Fréchet derivative `L_expm(A, E) = d/dt expm(A + t·E) | _t=0`.
+- `method: 'SPS'` (default) runs scaling-and-squaring on the 2n × 2n block system, `'blockEnlarge'` the explicit 2n × 2n block exponential.
+- `A` and `E` must be square of one shape.
+
+## Options
+
+- `options.method` — `'SPS'` (default) or `'blockEnlarge'`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = expmFrechet(
+  [
+    [0, 0],
+    [0, 0],
+  ],
+  [
+    [1, 0],
+    [0, 0],
+  ]
+);
+r.expm; // => [[1, 0], [0, 1]]
+```
+
+## See Also
+
+`expm` in the bridge category gives the exponential alone; `expmCond` scales the Frechet with the input norm.

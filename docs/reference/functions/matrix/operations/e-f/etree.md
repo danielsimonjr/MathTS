@@ -16,3 +16,29 @@ etree(A: SparseMatrixInput, mode?: EtreeMode): number[]
 
 **See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dissect`](../d/dissect.md) · [`dmperm`](../d/dmperm.md) · [`equilibrate`](equilibrate.md) · [`isSptriangular`](../g-i/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md) · [`spaugment`](../s-2/spaugment.md)
 <!-- END GENERATED -->
+
+Elimination tree of a sparse matrix pattern.
+
+## Details
+
+- `etree(A, mode?)` returns the 0-based parent array of the elimination tree: parent `[i]` is the next column whose factor column reaches row `i`, or `-1` for a root.
+- `mode: 'sym'` (default) reads the symmetric pattern of `A`; `mode: 'col'` reads the column pattern of `AᵀA`.
+
+## Options
+
+- `mode` — `'sym'` (default) or `'col'`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+etree([
+  [2, 1],
+  [1, 3],
+]); // => [1, -1]
+```
+
+## See Also
+
+`symbfact` counts the symbolic factor nonzeros on this tree, and `dissect` orders the columns instead.
