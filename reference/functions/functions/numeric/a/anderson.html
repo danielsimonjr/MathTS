@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>anderson — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">numeric</a> &rsaquo; anderson</div>
+</header>
+<h1>anderson</h1>
+<p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/numeric/optimize/nonlinear-systems.ts"><code>functions/src/numeric/optimize/nonlinear-systems.ts</code></a></p>
+<p><strong>Surfaces:</strong> functions export</p>
+<p><strong>Usage</strong></p>
+<pre><code class="language-ts">anderson(F: (x: number[]) =&gt; number[], xin: readonly number[], opts?: AndersonOptions &amp; { fullOutput?: false }): number[]
+anderson(F: (x: number[]) =&gt; number[], xin: readonly number[], opts: AndersonOptions &amp; { fullOutput: true }): OptimizeResult
+anderson(F: (x: number[]) =&gt; number[], xin: readonly number[], opts: AndersonOptions = {}): number[] | OptimizeResult</code></pre>
+<p><strong>See Also:</strong> <a href="../b-1/broyden1.html"><code>broyden1</code></a> · <a href="../b-1/broyden2.html"><code>broyden2</code></a> · <a href="../d/diagbroyden.html"><code>diagbroyden</code></a> · <a href="../e/excitingmixing.html"><code>excitingmixing</code></a> · <a href="../l-1/linearmixing.html"><code>linearmixing</code></a> · <a href="../n/newtonKrylov.html"><code>newtonKrylov</code></a> · <a href="../r-1/rootResult.html"><code>rootResult</code></a></p>
+<p>Root of a nonlinear system by Anderson mixing (DIIS acceleration).</p>
+<h2>Details</h2>
+<ul><li><code>anderson(F, xin)</code> solves <code>F(x) = 0</code> for a vector <code>xin</code> of the same length as the residual, using fixed-point iteration accelerated by an Anderson (DIIS) least-squares mixing of the last <code>M</code> residuals.</li><li><code>options.M</code> (default <code>5</code>) sets the history size and <code>options.w0</code> (default <code>0.01</code>) regularizes the mixing weights.</li><li>Shared options match <code>scipy.optimize.anderson</code>: <code>fTol</code> or <code>tol</code> stops at <code>max |F(x)|</code> below the tolerance (default <code>6e-6</code>), <code>maxIter</code> (default <code>max(200, 100 n)</code>) bounds iterations, <code>alpha</code> scales the initial inverse Jacobian, <code>lineSearch</code> selects <code>'armijo'</code> (default) or <code>'none'</code>, and <code>fullOutput: true</code> returns an <code>{ x, fun, nit, success }</code> style result object instead of the solution vector.</li><li>Anderson mixing suits nonlinear systems where Jacobian evaluations are expensive but residual smoothing with a short memory works.</li></ul>
+<h2>Examples</h2>
+<h3>Basic Examples</h3>
+<p>Solve the system that has the solution <code>(2, 1)</code>:</p>
+<pre><code class="language-ts">const x = anderson((x) =&gt; [x[0] + x[1] - 3, x[0] * x[1] - 2], [1, 1], { fTol: 1e-12 });
+x; // =&gt; [2, 1]</code></pre>
+<p>With <code>fullOutput: true</code>, the run report carries the final residual, the iteration count and the success flag:</p>
+<pre><code class="language-ts">const r = anderson((x) =&gt; [x[0] + x[1] - 3, x[0] * x[1] - 2], [1, 1], {
+  fTol: 1e-12,
+  fullOutput: true,
+});
+r.success; // =&gt; true
+r.fun; // =&gt; 1.3766765505351941e-14
+r.nit &gt;= 1; // =&gt; true</code></pre>
+<h2>See Also</h2>
+<p><a href="../d/diagbroyden.html"><code>broyden1</code>(../b-1/broyden1.md) and [<code>broyden2</code>(../b-1/broyden2.md) are the rank-1 Broyden alternatives, [<code>diagbroyden</code></a>, <a href="../l-1/linearmixing.html"><code>linearmixing</code></a> and <a href="../e/excitingmixing.html"><code>excitingmixing</code></a> are cheaper diagonal mixings, and <a href="../n/newtonKrylov.html"><code>newtonKrylov</code></a> handles larger systems.</p>
+</div>
+</body>
+</html>

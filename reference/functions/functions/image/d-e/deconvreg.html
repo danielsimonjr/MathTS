@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>deconvreg — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">image</a> &rsaquo; deconvreg</div>
+</header>
+<h1>deconvreg</h1>
+<p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/image/img-deconv/wiener-reg.ts"><code>functions/src/image/img-deconv/wiener-reg.ts</code></a></p>
+<p><strong>Surfaces:</strong> functions export</p>
+<p><strong>Usage</strong></p>
+<pre><code class="language-ts">deconvreg(image: Image2D, psf: Image2D, options: DeconvregOptions = {}): DeconvregResult</code></pre>
+<p><strong>See Also:</strong> <a href="deconvwnr.html"><code>deconvwnr</code></a></p>
+<p>Constrained least-squares (Tikhonov) frequency-domain deconvolution with a searched regularization strength (MATLAB <code>deconvreg</code>).</p>
+<h2>Details</h2>
+<ul><li><code>deconvreg(image, psf, options?)</code> solves <code>min ||H*F - G|^2 + lagra*||L*F||^2</code> in the FFT domain, where <code>L</code> is the regularization operator (default: the 3x3 discrete Laplacian <code>[0,-1,0],[-1,4,-1],[0,-1,0]</code>).</li><li>With <code>noisePower &gt; 0</code>, the function finds the Lagrange multiplier <code>lagra</code> inside <code>lrRange</code> (default <code>[1e-9, 1e9]</code>) whose residual power <code>(1/N) * sum|H*F - G|^2</code> matches <code>noisePower</code>, by monotone log-space bisection (60 iterations).</li><li>With <code>noisePower</code> <code>0</code> (default) <code>lagra</code> stays at <code>lrRange[0]</code> (<code>1e-9</code>), which is effectively the pure inverse filter.</li><li><code>noisePower &gt;= the residual power at lrRange[1]</code> pins <code>lagra</code> to the upper end; <code>noisePower &lt;= the residual at lrRange[0]</code> pins it to the lower end.</li><li>Where the frequency denominator <code>|H|^2 + lagra*|L|^2</code> is zero the cell is set to <code>0</code>.</li><li>The result is <code>{ image, lagra }</code>, a fresh image plus the multiplier actually used; a PSF or <code>regOp</code> larger than the image throws.</li></ul>
+<h2>Examples</h2>
+<h3>Basic Examples</h3>
+<pre><code class="language-ts">deconvreg(
+  [
+    [2, 4, 6],
+    [8, 10, 12],
+    [14, 16, 18],
+  ],
+  [[2]]
+).image; // =&gt; [[1.0000000090000012,2.00000000675,3.000000004500001],[4.000000002250002,4.999999999999999,5.999999997750001],[6.999999995500002,7.99999999325,8.999999991000003]]
+deconvreg(
+  [
+    [2, 4, 6],
+    [8, 10, 12],
+    [14, 16, 18],
+  ],
+  [[2]]
+).lagra; // =&gt; 1e-9</code></pre>
+<h3>Options</h3>
+<p><code>noisePower</code> moves <code>lagra</code> up to match a target residual power.</p>
+<pre><code class="language-ts">deconvreg(
+  [
+    [2, 4, 6],
+    [8, 10, 12],
+    [14, 16, 18],
+  ],
+  [[2]],
+  { noisePower: 1 }
+).lagra; // =&gt; 0.030668402389269482</code></pre>
+<h3>Properties &amp; Relations</h3>
+<p>The default operator is the Laplacian; pass any kernel no larger than the image as <code>regOp</code>.</p>
+<pre><code class="language-ts">deconvreg(
+  [
+    [2, 4],
+    [6, 8],
+  ],
+  [[2]],
+  { regOp: [[1]], lrRange: [0, 0] }
+).image; // =&gt; [[1,2],[3,4]]</code></pre>
+<h2>See Also</h2>
+<p><a href="deconvwnr.html"><code>deconvwnr</code></a> fixes the regularization per frequency from an NSR instead of searching one global multiplier, and <a href="deconvlucy.html"><code>deconvlucy</code></a> iterates a likelihood update.</p>
+</div>
+</body>
+</html>
