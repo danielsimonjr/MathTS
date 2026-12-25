@@ -16,3 +16,25 @@ sparseKronsum(A: SparseMatrixInput, B: SparseMatrixInput): SparseMatrix
 
 **See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](../s-1/sparseEye.md)
 <!-- END GENERATED -->
+
+Sparse Kronecker sum `A ⊗ I + I ⊗ B`.
+
+## Details
+
+- `sparseKronsum(A, B)` returns `I_B ⊗ A + B ⊗ I_A` for square `A`, `B`; a non-square input throws.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sparseKronsum([[2]], [[3]]).toArray(); // => [[5]]
+```
+
+## See Also
+
+[`sparseKron`](sparseKron.md) is the product form.

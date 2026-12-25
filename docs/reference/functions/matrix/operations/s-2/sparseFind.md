@@ -16,3 +16,37 @@ sparseFind(A: SparseMatrixInput): SparseFindResult
 
 **See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](../s-1/sparseEye.md)
 <!-- END GENERATED -->
+
+List the stored nonzero triples of a sparse matrix.
+
+## Details
+
+- `sparseFind(A)` returns `{ rows, cols, values }` — parallel arrays of the stored nonzero entries in CSR row-major order (the MATLAB `find` triple form), with stored zeros dropped.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sparseFind([
+  [0, 5],
+  [0, 0],
+]).values; // => [5]
+```
+
+### Scope
+
+```ts
+sparseFind([
+  [0, 5],
+  [0, 0],
+]).rows; // => [0]
+```
+
+## See Also
+
+[`nonzeros`](../m-n/nonzeros.md) lists values only, and `ArrayRules` lists index-value rule pairs.

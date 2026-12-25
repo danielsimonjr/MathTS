@@ -16,3 +16,31 @@ sparseMatrixPower(A: SparseMatrixInput, power: number): SparseMatrix
 
 **See Also:** [`factorized`](../e-f/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](sparseInv.md) · [`spilu`](spilu.md) · [`splu`](splu.md) · [`spnorm`](spnorm.md) · [`spsolve`](spsolve.md) · [`spsolveTriangular`](spsolveTriangular.md)
 <!-- END GENERATED -->
+
+Integer power of a sparse square matrix.
+
+## Details
+
+- `sparseMatrixPower(A, power)` computes `A^power` by binary squaring over sparse products; `power = 0` gives the identity and a negative power inverts first through `sparseInv`. The power must be an integer.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sparseMatrixPower(
+  [
+    [2, 0],
+    [0, 3],
+  ],
+  3
+).toArray(); // => [[8, 0], [0, 27]]
+```
+
+## See Also
+
+[`sparseInv`](sparseInv.md) inverts the base, and `mpower`-style dense powers live in the bridge category.

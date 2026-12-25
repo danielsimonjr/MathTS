@@ -16,3 +16,25 @@ sparseHstack(blocks: readonly SparseMatrixInput[]): SparseMatrix
 
 **See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](../s-1/sparseEye.md)
 <!-- END GENERATED -->
+
+Concatenate sparse matrices row-wise (side by side).
+
+## Details
+
+- `sparseHstack(blocks)` builds the sparse horizontal concatenation of a non-empty list sharing one row count; the column offsets shift each block's indices.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sparseHstack([[[1]], [[2]]]).toArray(); // => [[1, 2]]
+```
+
+## See Also
+
+[`sparseVstack`](sparseVstack.md) stacks vertically, and [`sparseBmat`](../s-1/sparseBmat.md) lays out a 2-D grid.

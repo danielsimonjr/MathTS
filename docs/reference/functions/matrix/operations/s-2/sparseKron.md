@@ -16,3 +16,31 @@ sparseKron(A: SparseMatrixInput, B: SparseMatrixInput): SparseMatrix
 
 **See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](../s-1/sparseEye.md)
 <!-- END GENERATED -->
+
+Sparse Kronecker product of two matrices.
+
+## Details
+
+- `sparseKron(A, B)` builds the block matrix `A ⊗ B` (each entry of `A` times the whole `B`), keeping the nonzero structure only where both factors are nonzero; an empty factor gives the zero matrix of the product shape.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sparseKron(
+  [[2]],
+  [
+    [1, 0],
+    [0, 3],
+  ]
+).toArray(); // => [[2, 0], [0, 6]]
+```
+
+## See Also
+
+[`sparseKronsum`](sparseKronsum.md) adds the complementary term, and `kron` in the `functions` package is the dense entry.
