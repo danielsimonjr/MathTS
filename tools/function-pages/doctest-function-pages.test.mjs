@@ -38,6 +38,7 @@ import * as plot from '@danielsimonjr/mathts-plot';
 import * as gpu from '@danielsimonjr/mathts-gpu';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import * as wasm from '@danielsimonjr/mathts-wasm';
 
 import { CATEGORIES, loadInventory, selectedFunctions } from './generate-function-pages.mjs';
 
@@ -68,9 +69,17 @@ const END = '<!-- END GENERATED -->';
  * instance), plus the package exports the package-root paged set binds (gpu for
  * `gpu/(root)`, autograd for `autograd/(root)`). When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
- * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
- * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
- * and `Infinity` remain the function body's globals (the scope holds none of those names).
+ * written against it. The WASM module name space spreads in
+ * first — the assembly package-root kernels of the wave-7 `assembly/*` pages — so the
+ * later package spreads keep overriding every name a JS-side package also exports, and an
+ * assembly page that documents such a name (the `erfi`, `powerSpectrum` and
+ * `tensorTranspose` kernels) calls it as `wasm.<name>`. `wasm` stays in the scope as its
+ * own key for exactly that. The scope holds no `Math`/`Number` binding; `Math`, `Number`
+ * and the non-finite literals stay usable: `NaN`/`Infinity` resolve to the
+ * WebAssembly globals of the wasm entry, whose numeric value every example already reads
+ * as the non-finite primitive. The body runs inside a `with` scope, so a local
+ * `const`/`let` in an
+ * example shadows a same-named export instead of colliding with it.
  */
 /** `laplacianMatrix` is exported from geometry's internal entry only. */
 const trigFactories = Object.fromEntries(
@@ -78,6 +87,9 @@ const trigFactories = Object.fromEntries(
 );
 
 const scope = {
+  // Spread first: the later package spreads keep overriding every JS-side name, and the
+  // `wasm` key below keeps the name space addressable directly for the assembly pages.
+  ...wasm,
   // The autograd namespace object first, so a page example can write
   // `const { derivative } = autograd;` and disambiguate the functions-package
   // `derivative`/`jacobian` from its same-named autograd exports. The non-colliding
@@ -114,6 +126,7 @@ const scope = {
   Fraction,
   Tensor,
   typed,
+  wasm, // own key: the assembly pages call wasm.<name> for names a JS package exports too
 };
 // Wave 7: the @danielsimonjr/mathts-typed-function pages need their package's exports in the
 // scope. A name the earlier surfaces already bind keeps that binding (`typed` stays the
