@@ -28,7 +28,9 @@ Shape parameter that maximizes the probability plot correlation coefficient.
 ### Basic Examples
 
 ```ts
-ppcc_max([1, 2, 3, 4, 8]); // => -0.8498542647157987
+// The result rests on a golden-section search, so the last digits differ by platform:
+// the value is stable once rounded.
+Math.round(ppcc_max([1, 2, 3, 4, 8]) * 1e6) / 1e6; // => -0.849854
 ```
 
 ## See Also
