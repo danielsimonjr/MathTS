@@ -22,7 +22,7 @@ Relative frequency histogram of a sample (`scipy.stats.relfreq` parity).
 ## Details
 
 - Returns `{ frequency, lowerlimit, binsize, extrapoints }`; `frequency` divides each bin count by the total weight.
-- Shares the `numbins`, `defaultreallimits`, and `weights` options of [`cumfreq`](../a-c/cumfreq.md), with the same auto-expanded limits and `extrapoints` behavior.
+- Shares the `numbins`, `defaultreallimits`, and `weights` options of [`cumfreq`](../_-c/cumfreq.md), with the same auto-expanded limits and `extrapoints` behavior.
 
 ## Examples
 
@@ -36,4 +36,4 @@ r.lowerlimit; // => -0.5
 
 ## See Also
 
-[`cumfreq`](../a-c/cumfreq.md) cumulates the same counts.
+[`cumfreq`](../_-c/cumfreq.md) cumulates the same counts.

@@ -36,4 +36,4 @@ PowerSymmetricPolynomial([1, 2], [1, 2, 3]); // => 84
 
 ## See Also
 
-[`AugmentedSymmetricPolynomial`](../a-c/AugmentedSymmetricPolynomial.md) composes these power sums into the augmented polynomial.
+[`AugmentedSymmetricPolynomial`](../_-c/AugmentedSymmetricPolynomial.md) composes these power sums into the augmented polynomial.

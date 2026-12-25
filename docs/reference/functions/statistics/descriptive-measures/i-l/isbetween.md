@@ -36,4 +36,4 @@ isbetween([1, 2, 3], 2, 3); // => [false, true, true]
 
 ## See Also
 
-[`allbetween`](../a-c/allbetween.md) reduces the mask to one boolean.
+[`allbetween`](../_-c/allbetween.md) reduces the mask to one boolean.

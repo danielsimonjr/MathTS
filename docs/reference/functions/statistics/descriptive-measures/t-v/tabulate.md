@@ -38,4 +38,4 @@ t[0].percent; // => 33.333333333333336
 
 ## See Also
 
-[`Counts`](../a-c/Counts.md) returns a first-seen-order Map instead.
+[`Counts`](../_-c/Counts.md) returns a first-seen-order Map instead.

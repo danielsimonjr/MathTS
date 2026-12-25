@@ -36,4 +36,4 @@ MinMax([3, 1, 7], 0.5); // => [0.5, 7.5]
 
 ## See Also
 
-[`bounds`](../a-c/bounds.md) returns a `{ min, max }` object.
+[`bounds`](../_-c/bounds.md) returns a `{ min, max }` object.

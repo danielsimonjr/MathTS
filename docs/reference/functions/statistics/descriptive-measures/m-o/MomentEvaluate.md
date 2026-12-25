@@ -51,4 +51,4 @@ MomentEvaluate(
 
 ## See Also
 
-[`FactorialMoment`](../d-h/FactorialMoment.md), [`Cumulant`](../a-c/Cumulant.md), and [`kstat`](../i-l/kstat.md).
+[`FactorialMoment`](../d-h/FactorialMoment.md), [`Cumulant`](../_-c/Cumulant.md), and [`kstat`](../i-l/kstat.md).

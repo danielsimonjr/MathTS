@@ -44,4 +44,4 @@ ptp(
 
 ## See Also
 
-[`bounds`](../a-c/bounds.md) returns the pair `[min, max]`, and so does [`MinMax`](../m-o/MinMax.md).
+[`bounds`](../_-c/bounds.md) returns the pair `[min, max]`, and so does [`MinMax`](../m-o/MinMax.md).

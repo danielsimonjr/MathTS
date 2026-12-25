@@ -35,4 +35,4 @@ maxWithIndex([5, 9, 7]); // => {value: 9, index: 1}
 
 ## See Also
 
-[`minWithIndex`](minWithIndex.md), [`maxk`](maxk.md), and [`bounds`](../a-c/bounds.md).
+[`minWithIndex`](minWithIndex.md), [`maxk`](maxk.md), and [`bounds`](../_-c/bounds.md).

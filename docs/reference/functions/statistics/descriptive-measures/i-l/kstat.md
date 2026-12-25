@@ -37,4 +37,4 @@ kstat([1, 2, 3, 4, 5], 4); // => -7.5
 
 ## See Also
 
-[`kstatvar`](kstatvar.md) estimates the variance of a k-statistic, and [`Cumulant`](../a-c/Cumulant.md) the plain sample cumulants.
+[`kstatvar`](kstatvar.md) estimates the variance of a k-statistic, and [`Cumulant`](../_-c/Cumulant.md) the plain sample cumulants.
