@@ -36,4 +36,4 @@ wasm.__new(8, 1) > 0; // => true
 
 ## See Also
 
-[__pin](__pin.md) pins an allocation against the heap reset, and [heap_reset](../_-h/heap_reset.md) releases every allocation at once.
+[__pin](__pin.md) pins an allocation against the heap reset, and [heap_reset](heap_reset.md) releases every allocation at once.

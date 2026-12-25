@@ -36,4 +36,4 @@ wasm.array_sum(new Float64Array([1, 2, 3])); // => 6
 
 ## See Also
 
-[__new](../_-h/__new.md) allocates on the bump heap, and the `abort_*` accessors of the same module read a pending trap record.
+[__new](__new.md) allocates on the bump heap, and the `abort_*` accessors of the same module read a pending trap record.

@@ -38,4 +38,4 @@ wasm.__unpin(ptr);
 
 ## See Also
 
-[__unpin](__unpin.md) releases a pin, [__new](__new.md) allocates, and [heap_reset](../_-h/heap_reset.md) bounds the heap between calls.
+[__unpin](__unpin.md) releases a pin, [__new](__new.md) allocates, and [heap_reset](heap_reset.md) bounds the heap between calls.

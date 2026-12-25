@@ -38,4 +38,4 @@ wasm.__unpin(ptr);
 
 ## See Also
 
-[__pin](__pin.md) takes a pin, and [heap_reset](../_-h/heap_reset.md) releases every allocation of the bump heap.
+[__pin](__pin.md) takes a pin, and [heap_reset](heap_reset.md) releases every allocation of the bump heap.

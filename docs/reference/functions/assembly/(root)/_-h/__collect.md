@@ -36,4 +36,4 @@ wasm.abs_f64(-3.5); // => 3.5
 
 ## See Also
 
-[__new](__new.md) and [__pin](__pin.md) allocate on the managed heap, and [heap_reset](../_-h/heap_reset.md) releases every allocation at once.
+[__new](__new.md) and [__pin](__pin.md) allocate on the managed heap, and [heap_reset](heap_reset.md) releases every allocation at once.
