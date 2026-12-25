@@ -17,3 +17,23 @@ rotate(...args: unknown[]): unknown
 
 **See Also:** [`sylvester`](../s-t/sylvester.md)
 <!-- END GENERATED -->
+
+Rotate a two-dimensional point (or vector) by an angle.
+
+## Details
+
+- `rotate(v, theta)` applies the 2×2 rotation matrix of `theta` to the two entries of `v`; a third entry (a `z` coordinate) is passed through untouched.
+- The angle is in radians.
+- An array in gives an array out, a matrix in a matrix.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rotate([5, 6], Math.PI / 2); // => [-6,5]
+```
+
+## See Also
+
+[`rotationMatrix`](rotationMatrix.md) builds the matrix this function applies, and [`dotMultiply`](../d-h/dotMultiply.md) is the entry-wise product the rotation does not use.
