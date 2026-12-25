@@ -15,7 +15,7 @@ solveBatched<T extends TensorBoxLike>(A: T, b: PageArrayInput): T
 solveBatched(A: PageArrayInput, b: PageArrayInput): unknown
 ```
 
-**See Also:** [`choleskyBatched`](../c-1/choleskyBatched.md) · [`crossBatched`](../c-2/crossBatched.md) · [`detBatched`](../d/detBatched.md) · [`eigBatched`](../e-f/eigBatched.md) · [`invBatched`](../g-i/invBatched.md) · [`matmulBatched`](../m-n/matmulBatched.md) · [`svdBatched`](../s-2/svdBatched.md)
+**See Also:** [`choleskyBatched`](../c-1/choleskyBatched.md) · [`crossBatched`](../c-2/crossBatched.md) · [`detBatched`](../d/detBatched.md) · [`eigBatched`](../e/eigBatched.md) · [`invBatched`](../i-j/invBatched.md) · [`matmulBatched`](../m/matmulBatched.md) · [`svdBatched`](../s-2/svdBatched.md)
 <!-- END GENERATED -->
 
 Solve `A·x = b` for stacks of square matrices.
@@ -46,4 +46,4 @@ solveBatched(
 
 ## See Also
 
-[`invBatched`](../g-i/invBatched.md) inverts explicitly, and [`pagemldivide`](../p-1/pagemldivide.md) carries the page-axis options.
+[`invBatched`](../i-j/invBatched.md) inverts explicitly, and [`pagemldivide`](../p-1/pagemldivide.md) carries the page-axis options.

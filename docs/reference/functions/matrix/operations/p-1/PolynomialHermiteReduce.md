@@ -41,4 +41,4 @@ PolynomialHermiteReduce([
 
 ## See Also
 
-[`PolynomialHermiteDecomposition`](PolynomialHermiteDecomposition.md) adds the transformation, and [`HermiteReduce`](../g-i/HermiteReduce.md) handles the integer ring.
+[`PolynomialHermiteDecomposition`](PolynomialHermiteDecomposition.md) adds the transformation, and [`HermiteReduce`](../f-h/HermiteReduce.md) handles the integer ring.
