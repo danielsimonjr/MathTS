@@ -22,7 +22,7 @@ Alias for `meijerG` (Mathematica name).
 
 ## Details
 
-- Same function and conventions as [\`meijerG\`](meijerG.md).
+- Same function and conventions as [\`meijerG\`](meijerG-2.md).
 
 ## Examples
 
@@ -32,4 +32,4 @@ MeijerG([[], []], [[0], []], 2); // => 0.1353352832366128
 
 ## See Also
 
-[`meijerG`](meijerG.md).
+[`meijerG`](meijerG-2.md).

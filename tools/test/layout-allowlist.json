@@ -11,6 +11,55 @@
         "docs/reference/functions/matrix/(root)"
       ]
     },
+    "a": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/trigonometry/trig-dispatch/a and docs/reference/functions/functions/special/a bucket the same letter of different categories (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/trigonometry/trig-dispatch/a",
+        "docs/reference/functions/functions/special/a"
+      ]
+    },
+    "d": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/matrix/(root)/d and docs/reference/functions/functions/special/d bucket the same letter of different categories (#3020 waves 3 and 5).",
+      "paths": [
+        "docs/reference/functions/matrix/(root)/d",
+        "docs/reference/functions/functions/special/d"
+      ]
+    },
+    "e": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/core/special-functions/e and docs/reference/functions/functions/special/e bucket the same letter of different categories (#3020 waves 3 and 5).",
+      "paths": [
+        "docs/reference/functions/core/special-functions/e",
+        "docs/reference/functions/functions/special/e"
+      ]
+    },
+    "f-g": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/functions/combinatorics/f-g and docs/reference/functions/functions/special/f-g bucket the same letter range of different categories (#3020 waves 4 and 5).",
+      "paths": [
+        "docs/reference/functions/functions/combinatorics/f-g",
+        "docs/reference/functions/functions/special/f-g"
+      ]
+    },
+    "i-1": {
+      "reason": "Numbered first-letter bucket folders for two reference categories: docs/reference/functions/core/type-guards/i-1 and docs/reference/functions/functions/special/i-1 hold the first `i` page block of different categories (#3020 waves 3 and 5).",
+      "paths": [
+        "docs/reference/functions/core/type-guards/i-1",
+        "docs/reference/functions/functions/special/i-1"
+      ]
+    },
+    "i-2": {
+      "reason": "Numbered first-letter bucket folders for two reference categories: docs/reference/functions/core/type-guards/i-2 and docs/reference/functions/functions/special/i-2 hold the second `i` page block of different categories (#3020 waves 3 and 5).",
+      "paths": [
+        "docs/reference/functions/core/type-guards/i-2",
+        "docs/reference/functions/functions/special/i-2"
+      ]
+    },
+    "n-o": {
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/statistics/families/n-o and docs/reference/functions/functions/special/n-o bucket the same letter range of different categories (#3020 waves 4 and 5).",
+      "paths": [
+        "docs/reference/functions/statistics/families/n-o",
+        "docs/reference/functions/functions/special/n-o"
+      ]
+    },
     "a-n": {
       "reason": "The generated reference pages bucket a category's functions by first letter, so the `a-n` bucket recurs under two categories: geometry/shapes/a-n and functions/finance/a-n (#3020 wave 3).",
       "paths": [
@@ -85,11 +134,12 @@
       "paths": ["docs/reference/functions/matrix/bridge", "matrix/src/bridge"]
     },
     "c": {
-      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under several categories: geometry/regions/c, trigonometry/trig-factories/c and matrix/bridge/c (#3020 waves 2 and 3).",
+      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under several categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c and functions/special/c (#3020 waves 2, 3 and 5).",
       "paths": [
         "docs/reference/functions/geometry/regions/c",
         "docs/reference/functions/trigonometry/trig-factories/c",
-        "docs/reference/functions/matrix/bridge/c"
+        "docs/reference/functions/matrix/bridge/c",
+        "docs/reference/functions/functions/special/c"
       ]
     },
     "c-e": {
@@ -546,13 +596,14 @@
       ]
     },
     "special": {
-      "reason": "Typed modules implement special functions, embedded help documents them, and the WASM bridge adapts their operations.",
+      "reason": "Typed modules implement special functions, embedded help documents them, the WASM bridge adapts their operations, tests cover them, and docs/reference/functions/functions/special holds the special functions' reference pages (#3020 wave 5).",
       "paths": [
         "expression/src/embeddedDocs/function/special",
         "functions/src/special",
         "functions/src/typed/special",
         "functions/src/wasm/special",
-        "functions/tests/wasm/special"
+        "functions/tests/wasm/special",
+        "docs/reference/functions/functions/special"
       ]
     },
     "spectral": {
@@ -594,13 +645,14 @@
       ]
     },
     "t-v": {
-      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs, core types and the statistics families and descriptive-measures categories all have a `t-v` bucket (#3020 waves 3 and 4).",
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs, core types, the statistics families and descriptive-measures categories and the special-functions category all have a `t-v` bucket (#3020 waves 3, 4 and 5).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/t-v",
         "docs/reference/functions/arithmetic/ufuncs/t-v",
         "docs/reference/functions/core/types/t-v",
         "docs/reference/functions/statistics/families/t-v",
-        "docs/reference/functions/statistics/descriptive-measures/t-v"
+        "docs/reference/functions/statistics/descriptive-measures/t-v",
+        "docs/reference/functions/functions/special/t-v"
       ]
     },
     "w-z": {
