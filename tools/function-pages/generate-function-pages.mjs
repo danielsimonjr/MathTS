@@ -453,7 +453,11 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   // not block the core/types `find` page).
   const exporterName = new Map();
   for (const r of inventory.records) {
-    if (r.classification === 'function' && r.surfaces?.functionsExport === true && !exporterName.has(r.name)) {
+    if (
+      r.classification === 'function' &&
+      r.surfaces?.functionsExport === true &&
+      !exporterName.has(r.name)
+    ) {
       exporterName.set(r.name, r.package);
     }
   }
