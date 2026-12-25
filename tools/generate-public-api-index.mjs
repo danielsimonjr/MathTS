@@ -253,9 +253,22 @@ export function docPageFallbackNames(docText) {
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
-/** Markdown link for the export name: its function page, or the package docs page. */
-export function pageHref(pkgKey, category, name, pageIndex, docPage) {
-  const rel = pageIndex.get(`${pkgKey}|${category}|${name}`) ?? pageIndex.get(name);
+/**
+ * Markdown link for the export name: its function page, or the package docs page.
+ *
+ * The key for the row's own package is tried first, then the key for the record's package
+ * (a row that re-exports another package's function names its record's pages), then the
+ * plain name. A plain-name page is a fallback and only exists when the name is unambiguous
+ * across the pages root, or — when `nameRecords` indexed a unique functions-export record
+ * — the page of that record's package.
+ *
+ * @param {string|null} recordPackage workspace-directory basename of the row's record, or null
+ */
+export function pageHref(pkgKey, category, name, pageIndex, docPage, recordPackage = null) {
+  const rel =
+    pageIndex.get(`${pkgKey}|${category}|${name}`) ??
+    (recordPackage ? pageIndex.get(`${recordPackage}|${category}|${name}`) : undefined) ??
+    pageIndex.get(name);
   if (rel) return `../reference/functions/${rel}`;
   return docPage ?? '';
 }
@@ -266,16 +279,24 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage) {
  * key, by a page whose name is unique across the whole pages root (an export name with a
  * single page anywhere links it).
  *
+ * When `nameRecords` holds the inventory's per-name records and a name carries several
+ * pages, the plain-name key indexes the page of the one package whose record for that name
+ * has the functions-export surface — the page a cross-package re-export row names. When two
+ * or more candidates all carry that surface (or none does), the name keeps no plain key and
+ * such a row links the package docs page, as before.
+ *
  * A page path is `<package>/<category>/index.md`. `<package>` is the record's workspace
  * directory, which is two segments for the `packages/typed-function` workspace, so the
  * category is read as the second-to-last segment and the package as everything before it.
  *
  * @param {string} pagesRoot absolute path of docs/reference/functions
+ * @param {Map<string, object[]> | null} [nameRecords] inventory records by export name
  * @returns {Map<string, string>} keys to page paths relative to `pagesRoot`
  */
-export function buildPageIndexMap(pagesRoot) {
+export function buildPageIndexMap(pagesRoot, nameRecords = null) {
   const map = new Map();
   const counts = new Map(); // plain name → number of pages that carry it
+  const candidates = new Map(); // plain name → `{pkg, cat, rel}` of every page
   const walk = (dir, rel) => {
     for (const ent of readdirSync(dir, { withFileTypes: true })) {
       const abs = join(dir, ent.name);
@@ -291,8 +312,11 @@ export function buildPageIndexMap(pagesRoot) {
           if (!m) continue;
           const name = m[1];
           const target = m[2];
+          const relFull = `${rel}/${target}`;
+          if (!candidates.has(name)) candidates.set(name, []);
+          candidates.get(name).push({ pkg, cat, rel: relFull });
           for (const key of new Set([pkg, basename(pkg)])) {
-            map.set(`${key}|${cat}|${name}`, `${rel}/${target}`);
+            map.set(`${key}|${cat}|${name}`, relFull);
           }
           counts.set(name, (counts.get(name) ?? 0) + 1);
         }
@@ -304,6 +328,30 @@ export function buildPageIndexMap(pagesRoot) {
     if (count === 1) {
       for (const [key, rel] of map) {
         if (key.endsWith(`|${name}`)) map.set(name, rel);
+      }
+    } else if (nameRecords) {
+      // Several packages page this name. Index the page of the one package whose record
+      // for the name has the functions-export surface — the canonical page a re-export
+      // row of any other package names. A tie keeps no plain key, as before wave 7.
+      const records = nameRecords.get(name) ?? [];
+      const keyed = candidates.get(name) ?? [];
+      const primaries = keyed.filter((cand) => {
+        const pkgBasename = basename(cand.pkg);
+        return records.some(
+          (rec) =>
+            (rec.package === cand.pkg || basename(rec.package) === pkgBasename) &&
+            rec.surfaces?.functionsExport === true
+        );
+      });
+      const uniquePkgs = new Set(primaries.map((cand) => basename(cand.pkg)));
+      if (uniquePkgs.size === 1) {
+        const primary = primaries[0];
+        map.set(name, primary.rel);
+        // Also key the primary page for its own package so a row of that package hits by
+        // its key before the plain-name key does.
+        for (const key of new Set([primary.pkg, basename(primary.pkg)])) {
+          map.set(`${key}|${primary.cat}|${name}`, primary.rel);
+        }
       }
     }
   }
@@ -478,7 +526,14 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
         name,
         kind,
         summary,
-        href: pageHref(pkgKey, category, name, pageIndex, row.docPage),
+        href: pageHref(
+          pkgKey,
+          category,
+          name,
+          pageIndex,
+          row.docPage,
+          record ? basename(record.package) : null
+        ),
       });
     }
     const categories = [...byCategory.entries()]
@@ -821,8 +876,8 @@ export async function assembleData(flags) {
     ])
   );
 
-  const pageIndex = buildPageIndexMap(pagesRoot);
   const inventory = loadInventory(inventoryPath);
+  const pageIndex = buildPageIndexMap(pagesRoot, inventory.fallback);
   const data = await buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl });
 
   // Attach the site-relative hrefs the HTML renderer needs alongside the md ones.

@@ -467,7 +467,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`fsum`](../reference/functions/arithmetic/arith-dispatch/a-l/fsum.md) · function · `(args_0: Float64Array<ArrayBufferLike>): number`
 - [`gcd`](../reference/functions/arithmetic/arith-dispatch/a-l/gcd.md) · function · `(a: number, b: number, ...rest: number[]): number`
 - [`getComputePool`](../reference/functions/arithmetic/arith-dispatch/a-l/getComputePool.md) · function · `(): ComputePool`
-- [`initializePool`](functions.md) · function · `(): Promise<void>`
+- [`initializePool`](../reference/functions/arithmetic/arith-dispatch/a-l/initializePool.md) · function · `(): Promise<void>`
 - [`larger`](../reference/functions/arithmetic/arith-dispatch/a-l/larger.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`largerEq`](../reference/functions/arithmetic/arith-dispatch/a-l/largerEq.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`lcm`](../reference/functions/arithmetic/arith-dispatch/a-l/lcm.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
@@ -489,7 +489,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`outer`](../reference/functions/arithmetic/arith-dispatch/m-s/outer.md) · function · `(a: ArrayLike<number>, b: ArrayLike<number>, opts: { shape: '2d'; }): number[][]`
 - [`pow`](../reference/functions/arithmetic/arith-dispatch/m-s/pow.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber | Complex`
 - [`round`](../reference/functions/arithmetic/arith-dispatch/m-s/round.md) · function · `(args_0: BigNumber): BigNumber`
-- [`shouldParallelize`](functions.md) · function · `(elementCount: i32): boolean`
+- [`shouldParallelize`](../reference/functions/arithmetic/arith-dispatch/m-s/shouldParallelize.md) · function · `(elementCount: i32): boolean`
 - [`sign`](../reference/functions/arithmetic/arith-dispatch/m-s/sign.md) · function · `(args_0: BigNumber): BigNumber`
 - [`sinh`](../reference/functions/arithmetic/arith-dispatch/m-s/sinh.md) · function · `(a: number): number`
 - [`smaller`](../reference/functions/arithmetic/arith-dispatch/m-s/smaller.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
@@ -500,7 +500,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`subtract`](../reference/functions/arithmetic/arith-dispatch/m-s/subtract.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`sum`](../reference/functions/arithmetic/arith-dispatch/m-s/sum.md) · function · `(...args: unknown[]): unknown`
 - [`tanh`](../reference/functions/arithmetic/arith-dispatch/t-v/tanh.md) · function · `(a: number): number`
-- [`terminatePool`](functions.md) · function · `(): Promise<void>`
+- [`terminatePool`](../reference/functions/arithmetic/arith-dispatch/t-v/terminatePool.md) · function · `(): Promise<void>`
 - [`transpose`](../reference/functions/arithmetic/arith-dispatch/t-v/transpose.md) · function · `(data: Float64Array, rows: i32, cols: i32): Float64Array`
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · function · `(args_0: BigNumber): BigNumber`
 - [`unaryPlus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryPlus.md) · function · `(args_0: BigNumber): BigNumber`
@@ -8679,15 +8679,15 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`bignumberDependencies`](compat.md) · constant
 - [`BigNumberDependencies`](compat.md) · constant
 - [`binDependencies`](compat.md) · constant
-- [`bitAnd`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`bitAnd`](../reference/functions/functions/typed/b-1/bitAnd.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`bitAndDependencies`](compat.md) · constant
 - [`bitAndTransformDependencies`](compat.md) · constant
-- [`bitNot`](compat.md) · alias · `(args_0: BigNumber): BigNumber`
+- [`bitNot`](../reference/functions/functions/typed/b-2/bitNot.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`bitNotDependencies`](compat.md) · constant
-- [`bitOr`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`bitOr`](../reference/functions/functions/typed/b-2/bitOr.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`bitOrDependencies`](compat.md) · constant
 - [`bitOrTransformDependencies`](compat.md) · constant
-- [`bitXor`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`bitXor`](../reference/functions/functions/typed/b-2/bitXor.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`bitXorDependencies`](compat.md) · constant
 - [`BlockNode`](compat.md) · class · `new <T extends MathNode>(blocks: { node: T; visible?: boolean; }[]): CompatBlockNode<T>`
 - [`BlockNodeDependencies`](compat.md) · constant
@@ -8955,7 +8955,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`lcm`](../reference/functions/arithmetic/arith-dispatch/a-l/lcm.md) · alias · `(...args: unknown[]): unknown`
 - [`lcmDependencies`](compat.md) · constant
 - [`leafCountDependencies`](compat.md) · constant
-- [`leftShift`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`leftShift`](../reference/functions/functions/typed/l-2/leftShift.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`leftShiftDependencies`](compat.md) · constant
 - [`lgammaDependencies`](compat.md) · constant
 - [`LN10`](compat.md) · constant
@@ -9121,9 +9121,9 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`ResultSetDependencies`](compat.md) · constant
 - [`reviver`](../reference/functions/functions/support/c-w/reviver.md) · function · `(key: string, value: unknown): unknown`
 - [`reviverDependencies`](compat.md) · constant
-- [`rightArithShift`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`rightArithShift`](../reference/functions/functions/typed/r-1/rightArithShift.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`rightArithShiftDependencies`](compat.md) · constant
-- [`rightLogShift`](compat.md) · alias · `(args_0: Int32Array<ArrayBufferLike>, args_1: Int32Array<ArrayBufferLike>): Int32Array<ArrayBufferLike>`
+- [`rightLogShift`](../reference/functions/functions/typed/r-2/rightLogShift.md) · alias · `(args_0: Int32Array<ArrayBufferLike>, args_1: Int32Array<ArrayBufferLike>): Int32Array<ArrayBufferLike>`
 - [`rightLogShiftDependencies`](compat.md) · constant
 - [`rotateDependencies`](compat.md) · constant
 - [`rotationMatrixDependencies`](compat.md) · constant
