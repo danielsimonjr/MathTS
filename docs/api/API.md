@@ -1939,7 +1939,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 ### factory-substrate (7)
 
 - [`codataUncertainty`](../reference/functions/core/factory-substrate/c-r/codataUncertainty.md) · function · `(name: string): number | undefined`
-- [`importFactory`](functions.md) · alias · `(typed: TypedFunction, _load: (factory: FactoryFunction) => unknown, math: MathNamespace, importedFactories: Record<string, FactoryFunction>, instantiateFactory?: (resolve: () => unknown, factory?: FactoryFunction) => unknown, includeFac...`
+- [`importFactory`](../reference/functions/core/factory-substrate/c-r/importFactory.md) · alias · `(typed: TypedFunction, _load: (factory: FactoryFunction) => unknown, math: MathNamespace, importedFactories: Record<string, FactoryFunction>, instantiateFactory?: (resolve: () => unknown, factory?: FactoryFunction) => unknown, includeFac...`
 - [`isBigNumber`](../reference/functions/core/factory-substrate/c-r/isBigNumber.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
 - [`isIndex`](../reference/functions/core/factory-substrate/c-r/isIndex.md) · type-guard · `(x: unknown): x is Index`
 - [`isRange`](../reference/functions/core/factory-substrate/c-r/isRange.md) · type-guard · `(x: unknown): x is Range & RangeInterface`
