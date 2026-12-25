@@ -92,7 +92,7 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`mulberry32`](core.md) · function · `(seed: number): () => number`
 - [`neumaierCumsum`](core.md) · function · `(xs: ArrayLike<number>, out: { [index: number]: number; }): void`
 - [`neumaierSum`](core.md) · function · `(xs: ArrayLike<number>): number`
-- [`norm2`](core.md) · function · `(xs: ArrayLike<number>): number`
+- [`norm2`](../reference/functions/functions/typed/n-1/norm2.md) · function · `(xs: ArrayLike<number>): number`
 - [`numeratorDenominator`](../reference/functions/core/numeric/a-s/numeratorDenominator.md) · function · `(x: RationalInput): [bigint, bigint]`
 - [`pairwiseDot`](core.md) · function · `(a: ArrayLike<number>, b: ArrayLike<number>, start?: number, end?: number): number`
 - [`pairwiseDotChecked`](core.md) · function · `(a: ArrayLike<unknown>, b: ArrayLike<unknown>): number | undefined`
@@ -512,7 +512,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### bridge (1)
 
-- [`cholesky`](functions.md) · function · `(input: DecompositionMatrixInput, options?: 'lower' | { lower?: true; upper?: false; checkFinite?: boolean; }): CholeskyResult`
+- [`cholesky`](../reference/functions/matrix/bridge/c/cholesky.md) · function · `(input: DecompositionMatrixInput, options?: 'lower' | { lower?: true; upper?: false; checkFinite?: boolean; }): CholeskyResult`
 
 ### cas (443)
 
@@ -9074,7 +9074,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`pickRandomDependencies`](compat.md) · constant
 - [`piDependencies`](compat.md) · constant
 - [`PIDependencies`](compat.md) · constant
-- [`pinv`](compat.md) · alias · `(args_0: BigNumber): BigNumber`
+- [`pinv`](../reference/functions/functions/typed/p-1/pinv.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`pinvDependencies`](compat.md) · constant
 - [`planckChargeDependencies`](compat.md) · constant
 - [`planckConstantDependencies`](compat.md) · constant
@@ -9312,7 +9312,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`lsolveAll`](../reference/functions/functions/factories/i-l/lsolveAll.md) · function · `(...args: unknown[]): unknown[][][] | DenseMatrix[]`
 - [`lup`](../reference/functions/functions/factories/i-l/lup.md) · function · `(matrix: MathCollection): LUDecomposition`
 - [`lusolve`](../reference/functions/functions/factories/i-l/lusolve.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`qr`](compat.md) · function · `(matrix: MathCollection): QRDecomposition`
+- [`qr`](../reference/functions/functions/factories/m-r/qr.md) · function · `(matrix: MathCollection): QRDecomposition`
 - [`rotate`](../reference/functions/functions/factories/m-r/rotate.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`rotationMatrix`](../reference/functions/functions/factories/m-r/rotationMatrix.md) · function · `(): MathCollection`
 - [`schur`](../reference/functions/functions/factories/s-t/schur.md) · function · `(matrix: MathCollection): SchurDecomposition`
@@ -12097,18 +12097,18 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### bridge (1)
 
-- [`cholesky`](linalg.md) · function · `(input: DecompositionMatrixInput, options?: 'lower' | { lower?: true; upper?: false; checkFinite?: boolean; }): CholeskyResult`
+- [`cholesky`](../reference/functions/matrix/bridge/c/cholesky.md) · function · `(input: DecompositionMatrixInput, options?: 'lower' | { lower?: true; upper?: false; checkFinite?: boolean; }): CholeskyResult`
 
 ### cas (4)
 
 - [`chol`](../reference/functions/matrix/operations/c-1/chol.md) · alias · `(A: DenseMatrix, triangle?: 'upper' | 'lower'): DenseMatrix`
 - [`eig`](../reference/functions/matrix/operations/e/eig.md) · alias · `(A: readonly (readonly number[])[] | DenseMatrix, options?: Parameters<typeof matrixEig>[1]): ReturnType<typeof matrixEig>`
-- [`lu`](linalg.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): ReturnType<typeof matrixLu>`
+- [`lu`](../reference/functions/functions/cas/j-l/lu.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): ReturnType<typeof matrixLu>`
 - [`mpower`](../reference/functions/matrix/operations/m/mpower.md) · alias · `(a: unknown, p: unknown): unknown`
 
 ### factories (1)
 
-- [`qr`](linalg.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`qr`](../reference/functions/functions/factories/m-r/qr.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### matrix-functions (1)
 
@@ -12410,16 +12410,16 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### typed (10)
 
-- [`cond`](linalg.md) · function · `(...args: unknown[]): number`
-- [`lowRankApprox`](linalg.md) · function · `(...args: unknown[]): number[][]`
-- [`matrixExpm`](linalg.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixLogm`](linalg.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixSqrtm`](linalg.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixTranspose`](linalg.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
-- [`norm2`](linalg.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
-- [`normFro`](linalg.md) · function · `(...args: unknown[]): number`
-- [`pinv`](linalg.md) · function · `(args_0: number): number`
-- [`singularValues`](linalg.md) · function · `(...args: unknown[]): number[]`
+- [`cond`](../reference/functions/functions/typed/c-3/cond.md) · function · `(...args: unknown[]): number`
+- [`lowRankApprox`](../reference/functions/functions/typed/l-4/lowRankApprox.md) · function · `(...args: unknown[]): number[][]`
+- [`matrixExpm`](../reference/functions/functions/typed/m-1/matrixExpm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixLogm`](../reference/functions/functions/typed/m-1/matrixLogm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixSqrtm`](../reference/functions/functions/typed/m-1/matrixSqrtm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixTranspose`](../reference/functions/functions/typed/m-1/matrixTranspose.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
+- [`norm2`](../reference/functions/functions/typed/n-1/norm2.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
+- [`normFro`](../reference/functions/functions/typed/n-1/normFro.md) · function · `(...args: unknown[]): number`
+- [`pinv`](../reference/functions/functions/typed/p-1/pinv.md) · function · `(args_0: number): number`
+- [`singularValues`](../reference/functions/functions/typed/s-2/singularValues.md) · function · `(...args: unknown[]): number[]`
 
 ### types (16)
 
