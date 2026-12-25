@@ -50,4 +50,4 @@ tolil([
 
 ## See Also
 
-`tocsr`, `tocsc`, `tocoo`, `todok`, `todia`, and `tobsr`.
+[`tocsr`](tocsr.md), [`tocsc`](tocsc.md), [`tocoo`](tocoo.md), [`todok`](todok.md), [`todia`](todia.md), and [`tobsr`](tobsr.md).

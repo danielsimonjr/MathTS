@@ -47,9 +47,10 @@ const END = '<!-- END GENERATED -->';
  * pseudo-category of a package's top-level exports); waves 3 and later also add the
  * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
  * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
- * (with the alias re-export rule) and `functions/image`; wave 6 `functions/typed` — the
- * typed-dispatch function graph — and the 26 remaining `statistics` categories (#3020).
- * Add a new pair to extend the pages to another category.
+ * (with the alias re-export rule), `functions/image` and `functions/cas`; wave 6
+ * `functions/typed` — the typed-dispatch function graph — the 26 remaining `statistics`
+ * categories and `matrix/operations` (#3020). Add a new pair to extend the pages
+ * to another category.
  *
  * Wave 7 adds no pair: it inventories the package-root surface (see
  * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
@@ -98,6 +99,7 @@ export const CATEGORIES = [
   'functions/special',
   'functions/image',
   'functions/cas',
+  'matrix/operations',
   'functions/typed',
   'statistics/named-distributions',
   'statistics/correlation-measures',

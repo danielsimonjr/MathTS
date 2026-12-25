@@ -36,4 +36,4 @@ compare(7, 7); // => 0
 
 ## See Also
 
-`createLarger`, `createSmaller`, and `createSmallerEq`.
+[`createLarger`](createLarger.md), [`createSmaller`](createSmaller.md), and [`createSmallerEq`](createSmallerEq.md).
