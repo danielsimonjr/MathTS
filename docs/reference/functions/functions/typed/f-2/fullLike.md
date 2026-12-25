@@ -16,3 +16,22 @@ fullLike<T>(a: ArrayCreationInput, fillValue: T): NestedValues<T>
 
 **See Also:** [`empty`](../e-1/empty.md) · [`emptyLike`](../e-1/emptyLike.md) · [`full`](full.md) · [`onesLike`](../o/onesLike.md) · [`zerosLike`](../w-z/zerosLike.md)
 <!-- END GENERATED -->
+
+Full array with the shape of another array, filled with a value (`numpy.full_like`).
+
+## Details
+
+- `a` — Nested JS arrays, TypedArrays, MathTS matrices, tensors, or scalars.
+- `fillValue` — Filling value.
+
+## Examples
+
+### Basic Examples
+
+```ts
+fullLike([1, 2], 5); // => [5, 5]
+```
+
+## See Also
+
+`onesLike`, `zerosLike`, and `emptyLike` fix the fill value.

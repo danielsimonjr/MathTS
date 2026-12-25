@@ -16,3 +16,22 @@ empty(shape: number | readonly number[]): NestedValues<number>
 
 **See Also:** [`emptyLike`](emptyLike.md) · [`full`](../f-2/full.md) · [`fullLike`](../f-2/fullLike.md) · [`onesLike`](../o/onesLike.md) · [`zerosLike`](../w-z/zerosLike.md)
 <!-- END GENERATED -->
+
+New nested array of a given shape, deterministically zero-filled.
+
+## Details
+
+- `shape` — Rectangular shape list.
+- JavaScript exposes no uninitialized memory, so `numpy.empty` semantics become zeros.
+
+## Examples
+
+### Basic Examples
+
+```ts
+empty([1, 3]); // => [[0, 0, 0]]
+```
+
+## See Also
+
+[`full`](../f-2/full.md) fills a chosen value instead, `emptyLike` reads the shape from another array.

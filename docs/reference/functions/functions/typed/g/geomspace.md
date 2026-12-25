@@ -16,3 +16,22 @@ geomspace(start: number, stop: number, num = 50, options?: GeomspaceOptions): nu
 
 **See Also:** [`arange`](../a-1/arange.md) · [`freqspace`](../f-1/freqspace.md) · [`linspace`](../l-3/linspace.md) · [`logpts`](../l-4/logpts.md) · [`logspace`](../l-4/logspace.md)
 <!-- END GENERATED -->
+
+Numbers spaced evenly on a geometric progression from `start` to `stop` (`numpy.geomspace`).
+
+## Details
+
+- `start`, `stop` — Endpoints; both positive or both negative. Zero or mixed-sign endpoints throw `RangeError`.
+- [`num`](../n-2/num.md) — Sample count (default 50).
+
+## Examples
+
+### Basic Examples
+
+```ts
+geomspace(1, 8, 4); // => [1, 2, 4, 8]
+```
+
+## See Also
+
+[`logspace`](../l-4/logspace.md) spaces exponents, [`logpts`](../l-4/logpts.md) is the Mathcad form.

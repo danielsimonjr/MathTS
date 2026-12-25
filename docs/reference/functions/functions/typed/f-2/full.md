@@ -16,3 +16,22 @@ full<T>(shape: number | readonly number[], fillValue: T): NestedValues<T>
 
 **See Also:** [`empty`](../e-1/empty.md) · [`emptyLike`](../e-1/emptyLike.md) · [`fullLike`](fullLike.md) · [`onesLike`](../o/onesLike.md) · [`zerosLike`](../w-z/zerosLike.md)
 <!-- END GENERATED -->
+
+New nested array of a given shape filled with one value (`numpy.full`).
+
+## Details
+
+- `shape` — Rectangular shape list.
+- `fillValue` — Value for every entry, converted by value into typed views.
+
+## Examples
+
+### Basic Examples
+
+```ts
+full([2, 2], 7); // => [[7, 7], [7, 7]]
+```
+
+## See Also
+
+[`empty`](../e-1/empty.md) zero-fills the same shapes, `fullLike` reads the shape from another array.

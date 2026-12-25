@@ -22,3 +22,23 @@ freqspace(n: number | readonly [number, number], flag?: FreqspaceFlag): number[]
 
 **See Also:** [`arange`](../a-1/arange.md) · [`geomspace`](../g/geomspace.md) · [`linspace`](../l-3/linspace.md) · [`logpts`](../l-4/logpts.md) · [`logspace`](../l-4/logspace.md)
 <!-- END GENERATED -->
+
+Normalized frequency spacing vectors or 2-D grids (MATLAB [`freqspace`](freqspace.md)).
+
+## Details
+
+- `freqspace(n)` gives the 1-D vector `0 : 2/n : 1` of length `floor(n / 2) + 1`.
+- `freqspace(n, 'whole')` gives the full spacing of length `n`.
+- `freqspace([m, n])` gives the pair `[f1, f2]` of centered x and y frequency vectors.
+
+## Examples
+
+### Basic Examples
+
+```ts
+freqspace(5); // => [0, 0.4, 0.8]
+```
+
+## See Also
+
+[`linspace`](../l-3/linspace.md) and [`logspace`](../l-4/logspace.md) are the general range builders.

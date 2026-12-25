@@ -16,3 +16,23 @@ asarray(a: ArrayCreationInput, options?: ArrayCoercionOptions): unknown[]
 
 **See Also:** [`array`](../a-1/array.md) · [`asarrayChkfinite`](asarrayChkfinite.md) · [`ascontiguousarray`](ascontiguousarray.md) · [`copyArray`](../c-3/copyArray.md)
 <!-- END GENERATED -->
+
+Convert input to a plain nested JS array without copying an already-plain nested array.
+
+## Details
+
+- `a` — Scalar, nested array, TypedArray, matrix, or tensor.
+- When `a` is a plain nested JS array with no inner TypedArrays and `ndmin` is satisfied, the same reference returns.
+
+## Examples
+
+### Basic Examples
+
+```ts
+asarray(5); // => [5]
+asarray([[1, 2]]); // => [[1, 2]]
+```
+
+## See Also
+
+[`array`](../a-1/array.md) always copies by default, `asarrayChkfinite` also checks values.

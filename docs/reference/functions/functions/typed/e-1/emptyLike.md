@@ -16,3 +16,22 @@ emptyLike(a: ArrayCreationInput): NestedValues<number>
 
 **See Also:** [`empty`](empty.md) · [`full`](../f-2/full.md) · [`fullLike`](../f-2/fullLike.md) · [`onesLike`](../o/onesLike.md) · [`zerosLike`](../w-z/zerosLike.md)
 <!-- END GENERATED -->
+
+Zero-filled array with the shape of another array (`numpy.empty_like`).
+
+## Details
+
+- `a` — Nested arrays, TypedArrays, matrices, tensors, or scalars.
+- JavaScript exposes no uninitialized memory, so entries are deterministically `0`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+emptyLike([[1, 2]]); // => [[0, 0]]
+```
+
+## See Also
+
+`fullLike` fills a chosen value.
