@@ -96,6 +96,7 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/distribution-functions': 120,
   'functions/scalar': 81,
   'functions/pde': 114,
+  'functions/signal': 590,
   'functions/numeric': 417,
   'functions/graph': 291,
   'functions/control': 181,

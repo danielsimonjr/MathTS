@@ -1,0 +1,3 @@
+### Added
+
+- **PR prep for the signal branch (#3020):** the branch merges `origin/main` (the image pages, #3076) keeping both sides: `CATEGORIES` and the per-category counts hold every main category (`functions/image: 368`) beside the signal, graph, control and special counts; the layout allowlist is merged per key (149 keys, 446 paths, no duplicates) and documents the three shared buckets the merge itself introduced (`b-1`, `b-2`, `i-3`, shared by `functions/signal` and `functions/image`); every tracker row from both sides stands; and the branch carries no `bun.lock` change (0 diff vs main). The regenerated public API index links both page sets.

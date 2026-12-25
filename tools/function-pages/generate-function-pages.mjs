@@ -46,7 +46,8 @@ const END = '<!-- END GENERATED -->';
  * matrix, expression and remaining geometry categories (including the `(root)`
  * pseudo-category of a package's top-level exports); waves 3 and later also add the
  * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
- * wave 5 `functions/special` and `functions/image`. Add a new pair to extend the pages
+ * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
+ * (with the alias re-export rule) and `functions/image`. Add a new pair to extend the pages
  * to another category.
  */
 export const CATEGORIES = [
@@ -86,6 +87,7 @@ export const CATEGORIES = [
   'functions/combinatorics',
   'functions/scalar',
   'functions/pde',
+  'functions/signal',
   'functions/numeric',
   'functions/graph',
   'functions/control',
