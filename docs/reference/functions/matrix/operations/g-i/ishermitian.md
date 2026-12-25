@@ -16,3 +16,37 @@ ishermitian(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: nu
 
 **See Also:** [`AntihermitianMatrixQ`](../a-b/AntihermitianMatrixQ.md) · [`AntisymmetricMatrixQ`](../a-b/AntisymmetricMatrixQ.md) · [`DiagonalMatrixQ`](../d/DiagonalMatrixQ.md) · [`DiagonalizableMatrixQ`](../d/DiagonalizableMatrixQ.md) · [`HermitianMatrixQ`](HermitianMatrixQ.md) · [`IndefiniteMatrixQ`](IndefiniteMatrixQ.md) · [`LowerTriangularMatrixQ`](../j-l/LowerTriangularMatrixQ.md) · [`NegativeDefiniteMatrixQ`](../m-n/NegativeDefiniteMatrixQ.md)
 <!-- END GENERATED -->
+
+Test whether a matrix equals its conjugate transpose.
+
+## Details
+
+- `ishermitian(A, skewOrTol?, tol?)` returns `true` for `A = A†` within the tolerance; `skewOrTol: 'skew'` runs the skew-Hermitian check `A = -A†` instead.
+- The default tolerance `0` is exact; a number argument sets it absolutely.
+
+## Options
+
+- `skewOrTol` — `'skew'` flag or numeric tolerance.
+- `tol` — tolerance when the second argument carried the skew flag.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ishermitian([
+  [2, 2],
+  [2, 4],
+]); // => true
+ishermitian(
+  [
+    [0, 2],
+    [-2, 0],
+  ],
+  'skew'
+); // => true
+```
+
+## See Also
+
+[`HermitianMatrixQ`](HermitianMatrixQ.md) is the Mathematica spelling, and `issymmetric` drops the conjugation.

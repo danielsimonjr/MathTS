@@ -16,3 +16,25 @@ isNonThreadable(value: unknown): value is NonThreadableValue
 
 **See Also:** [`NonThreadable`](../m-n/NonThreadable.md) · [`Span`](../s-1/Span.md) · [`vec`](../v-w/vec.md) · [`vhlookup`](../v-w/vhlookup.md)
 <!-- END GENERATED -->
+
+Test whether a value is a `NonThreadable` wrapper.
+
+## Details
+
+- `isNonThreadable(value)` returns `true` for the frozen `{ kind: 'NonThreadable', value }` wrappers that protect a value from list threading in a function call.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isNonThreadable(NonThreadable([1, 2])); // => true
+```
+
+## See Also
+
+[`NonThreadable`](../m-n/NonThreadable.md) builds the wrapper.
