@@ -86,6 +86,8 @@ export const CATEGORIES = [
   'functions/combinatorics',
   'functions/scalar',
   'functions/pde',
+  'functions/graph',
+  'functions/control',
   'functions/special',
 ];
 
@@ -108,6 +110,10 @@ export function loadInventory() {
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, `surfaces.functionsExport` true, and a `package/category` pair listed in
  * {@link CATEGORIES}.
+ *
+ * A name that re-exports another function keeps its own page: it is a public name of the
+ * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
+ * pair is the precedent).
  *
  * @param {object} inventory - The parsed inventory document.
  * @returns {object[]} The selected records, one per public function.
