@@ -61,7 +61,14 @@ const END = '<!-- END GENERATED -->';
  *
  * Wave 7 also pages the package-root surface of pairs already listed here (see
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES}): the `gpu/(root)` records through the gpu rule, and
- * the seven `core` pairs with */
+ * the seven `core` pairs with `core/config`, `core/error`, `core/function-registry` and
+ * `core/typed-function` joining this list (#3020); `core/factory-substrate`, `core/numeric`
+ * and `core/types` already sat in it, and the wave-7 inventory adds the package-root surface
+ * (see {@link PUBLIC_API_ONLY_CATEGORIES}). Wave 7 also fixes the listed-name gate of the
+ * statistics categories: a wave-6 statistics record whose public listing sits under
+ * `@danielsimonjr/mathts-functions` now pages through the functions-export set (see
+ * {@link selectedFunctions}).
+ */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
   'geometry/regions',
@@ -256,7 +263,8 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * pages are authored for the package-root export set. A pair in this set also keeps the
  * listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}, the still-unlinked gate of
  * `{@link pagePairIndex}`, and a wave-6 statistics pair never enters the set, so
- * `{@link PUBLIC_API_ONLY_CATEGORIES}'s whole-record gate is * unchanged.
+ * `{@link PUBLIC_API_ONLY_CATEGORIES}'s whole-record gate is
+ * unchanged.
  *
  * The statistics categories stay out of this set: every listed name there pages through its
  * functions-export record instead, and adding the package-root pair that carries `erfi`
