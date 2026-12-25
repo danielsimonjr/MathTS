@@ -14,6 +14,7 @@
 partialCorrelation(x: Vec, y: Vec, z: Vec): number
 ```
 
+**See Also:** [`gstd`](../g-k/gstd.md) · [`gzscore`](../g-k/gzscore.md) · [`pmean`](pmean.md) · [`siegelSlopes`](../s/siegelSlopes.md) · [`theilSen`](../t-x/theilSen.md)
 <!-- END GENERATED -->
 
 Partial correlation of two vectors given a conditioning vector.
