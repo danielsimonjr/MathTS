@@ -15,10 +15,12 @@ Generated index of every function in this category. See
 - [`corrcov`](a-n/corrcov.md)
 - [`cov`](a-n/cov.md)
 - [`ecdf`](a-n/ecdf.md)
+- [`energyDistance`](a-n/energyDistance.md)
 - [`GoodmanKruskalGamma`](a-n/GoodmanKruskalGamma.md)
 - [`goodmanKruskalGammaTest`](a-n/goodmanKruskalGammaTest.md)
 - [`HoeffdingD`](a-n/HoeffdingD.md)
 - [`hoeffdingDTest`](a-n/hoeffdingDTest.md)
+- [`kendallTauTest`](a-n/kendallTauTest.md)
 - [`kendalltau`](a-n/kendalltau.md)
 - [`kendltau`](a-n/kendltau.md)
 - [`kendltau2`](a-n/kendltau2.md)
@@ -26,6 +28,7 @@ Generated index of every function in this category. See
 - [`kendtau2`](a-n/kendtau2.md)
 - [`linregress`](a-n/linregress.md)
 - [`multiscaleGraphcorr`](a-n/multiscaleGraphcorr.md)
+- [`mutualInformation`](a-n/mutualInformation.md)
 - [`nearcorr`](a-n/nearcorr.md)
 
 ## p-x
@@ -46,6 +49,7 @@ Generated index of every function in this category. See
 - [`spearmanRankTest`](p-x/spearmanRankTest.md)
 - [`spearmanr`](p-x/spearmanr.md)
 - [`spearmanrho`](p-x/spearmanrho.md)
+- [`wassersteinDistance`](p-x/wassersteinDistance.md)
 - [`wasserstein_distance_nd`](p-x/wasserstein_distance_nd.md)
 - [`weightedtau`](p-x/weightedtau.md)
 - [`xcorr`](p-x/xcorr.md)

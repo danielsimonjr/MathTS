@@ -119,18 +119,18 @@ const EXPECTED_PER_CATEGORY = {
   'functions/control': 181,
   'functions/special': 390,
   'statistics/named-distributions': 56,
-  'statistics/correlation-measures': 42,
+  'statistics/correlation-measures': 46,
   'statistics/distribution-api': 45,
   'statistics/experimental-design': 44,
   'statistics/tests-of-significance': 30,
-  'statistics/parallel-summaries': 25,
+  'statistics/parallel-summaries': 27,
   'statistics/matlab-fitting': 25,
-  'statistics/api-bindings': 23,
-  'statistics/probability-laws': 3,
+  'statistics/api-bindings': 24,
+  'statistics/probability-laws': 18,
   'statistics/matlab-procedures': 15,
   'statistics/random-generators': 13,
   'statistics/random-objects': 11,
-  'statistics/counting': 10,
+  'statistics/counting': 11,
   'statistics/survival-analysis': 10,
   'statistics/matlab-inference': 8,
   'statistics/quality-control': 7,
@@ -154,9 +154,9 @@ const EXPECTED_PER_CATEGORY = {
   'functions/wasm': 2,
   'gpu/(root)': 21,
   'matrix/operations': 286,
-  'statistics/statistical-models': 160,
+  'statistics/statistical-models': 169,
   'statistics/stochastic-processes': 103,
-  'statistics/statistical-inference': 42,
+  'statistics/statistical-inference': 68,
   'statistics/spatial-clustering': 61,
 };
 
@@ -231,12 +231,13 @@ test('an alias record is selected only inside a package-root-paged pair', () => 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
   const inventory = loadInventory();
   const statistics = selectedFunctions(inventory).filter((r) => r.package === 'statistics');
-  // Names docs/api/API.md does not list for the @danielsimonjr/mathts-statistics root:
-  // the DI factories of `(root)` (createMax, createMean, createMin, createStd,
-  // createSum, createVariance), the api-bindings wrapper logSoftmax, four correlation
-  // measures, two parallel-summary lifecycle helpers, counting's bernoulliNumbers,
-  // and the fifteen probability-laws specials that only the mathts-functions root
-  // exports (beta, digamma and lgamma stay).
+  // Names docs/api/API.md does not list for the @danielsimonjr/mathts-statistics root
+  // (nor, since wave 7, for the @danielsimonjr/mathts-functions re-export root): the DI
+  // factories of `(root)` (createMax, createMean, createMin, createStd, createSum,
+  // createVariance). The wrapper `logSoftmax`, the correlation measures `energyDistance`
+  // and `wassersteinDistance`, the parallel-summary lifecycle helpers, the counting
+  // helper `bernoulliNumbers` and the probability-laws specials that only the
+  // mathts-functions root exports all page since wave 7's listing-gate fix (#3020).
   const notPublic = [
     'createMax',
     'createMean',
@@ -244,26 +245,34 @@ test('selectedFunctions excludes every non-public name of a wave-6 statistics ca
     'createStd',
     'createSum',
     'createVariance',
+  ];
+  deepEqual(
+    statistics.filter((r) => notPublic.includes(r.name)).map((r) => r.name),
+    []
+  );
+  // A public name of each shape (DI factory drop-out, wrapper, special, helper) pages.
+  const public_ = [
+    'normrnd',
+    'corrcoef',
+    'copulafit',
+    'mle',
+    'ksdensity',
+    'beta',
+    'lgamma',
     'logSoftmax',
-    'energyDistance',
-    'kendallTauTest',
-    'mutualInformation',
-    'wassersteinDistance',
-    'initializeStatistics',
-    'terminateStatistics',
     'bernoulliNumbers',
     'betainc',
     'erfc',
     'erfinv',
     'gammainc',
     'wofz',
+    'initializeStatistics',
+    'terminateStatistics',
+    'kendallTauTest',
+    'mutualInformation',
+    'energyDistance',
+    'wassersteinDistance',
   ];
-  deepEqual(
-    statistics.filter((r) => notPublic.includes(r.name)).map((r) => r.name),
-    []
-  );
-  // A public name of each excluded shape (DI factory, wrapper, special, helper) stays.
-  const public_ = ['normrnd', 'corrcoef', 'copulafit', 'mle', 'ksdensity', 'beta', 'lgamma'];
   for (const name of public_) {
     ok(
       statistics.some((r) => r.name === name),
@@ -298,6 +307,49 @@ test('the public-only filter is scoped to the wave-6 statistics categories', () 
   const selected = selectedFunctions(inventory);
   ok(selected.includes(notListed), 'an earlier-wave category keeps its coverage');
   ok(!selected.includes(listedInPublicOnly), 'a wave-6 category drops the unlisted name');
+});
+
+test('a wave-6 statistics record the functions root re-exports pages through the functions listing', () => {
+  // The listed-name gate checks the functions-export set: a statistics record whose
+  // public listing sits under `@danielsimonjr/mathts-functions` — the api-bindings
+  // wrapper, the probability-laws specials, the scipy-style tests of
+  // `statistical-inference` — is public because that section lists it, so it pages even
+  // though the statistics root does not list it (#3020 wave 7).
+  const reexported = makeRecord({
+    name: 'logSoftmax',
+    pkg: 'statistics',
+    cat: 'api-bindings',
+    file: 'statistics/src/api-bindings/sample-reductions.ts',
+  });
+  const unlisted = makeRecord({
+    name: 'listedNowhere',
+    pkg: 'statistics',
+    cat: 'api-bindings',
+    file: 'statistics/src/api-bindings/sample-reductions.ts',
+  });
+  const rootless = makeRecord({
+    name: 'unrooted',
+    pkg: 'statistics',
+    cat: 'api-bindings',
+    file: 'statistics/src/api-bindings/sample-reductions.ts',
+  });
+  const inventory = { records: [reexported, unlisted, rootless], aliases: [] };
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-statistics', new Set(['unrooted'])],
+    ['@danielsimonjr/mathts-functions', new Set(['logSoftmax'])],
+  ]);
+  deepEqual(
+    selectedFunctions(inventory, apiNames).map((r) => r.name),
+    ['logSoftmax', 'unrooted'],
+    'a functions-listed name pages; a name listed by neither section does not'
+  );
+  // The gate still binds: a record listed by no section pages nothing, so the pages
+  // keep naming only the public API.
+  deepEqual(
+    selectedFunctions(inventory, new Map()).map((r) => r.name),
+    [],
+    'an unreadable API index still pages nothing from a public-API-only category'
+  );
 });
 
 test('fileStems gives each case-only spelling its own page', () => {
@@ -741,48 +793,55 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   const listed = apiRootExportNames('@danielsimonjr/mathts-statistics');
   ok(Array.isArray(listed) && listed.length > 0, 'API.md holds a statistics root section');
-  // No page for a name the runtime root namespace does not export: the 35 stale records
-  // the wave found must each be absent from both the selection and the API.md section.
-  const expectedExcluded = [
+  // No page for a name neither the runtime root namespace nor the functions-export set
+  // lists: the package-root-only records (wave-7 inventory additions) stay out until a
+  // wave adds their pair to PACKAGE_ROOT_PAGED_CATEGORIES. The 35 records the wave found
+  // stale (functions-listed, unlisted at the statistics root) now page through the
+  // functions-export set (#3020 wave 7), keyed by their own category.
+  const reexportPaged = {
     // statistical-models: mirrors of `functions`-package series and robust bindings.
-    'adfuller',
-    'durbinWatson',
-    'gstd',
-    'gzscore',
-    'ljungBox',
-    'pacf',
-    'pmean',
-    'siegelSlopes',
-    'theilSen',
+    'statistics/statistical-models': [
+      'adfuller',
+      'durbinWatson',
+      'gstd',
+      'gzscore',
+      'ljungBox',
+      'pacf',
+      'pmean',
+      'siegelSlopes',
+      'theilSen',
+    ],
     // statistical-inference: the scipy-style tests live on the `functions` root.
-    'chi2Contingency',
-    'circmean',
-    'circstd',
-    'circvar',
-    'cochranQ',
-    'cohensD',
-    'cohensKappa',
-    'etaSquared',
-    'glassDelta',
-    'gTest',
-    'hedgesG',
-    'jackknife',
-    'mcnemar',
-    'moodMedianTest',
-    'multipleTest',
-    'newcombePairedInterval',
-    'noncentralChi2CDF',
-    'noncentralFCDF',
-    'noncentralTCDF',
-    'powerDivergence',
-    'rankBiserial',
-    'runsTest',
-    'signTest',
-    'tTestPower',
-    'vonMisesPDF',
-    'wilsonInterval',
-  ];
-  // The exclusion shape is pinned per wave: this test scopes to the four categories of
+    'statistics/statistical-inference': [
+      'chi2Contingency',
+      'circmean',
+      'circstd',
+      'circvar',
+      'cochranQ',
+      'cohensD',
+      'cohensKappa',
+      'etaSquared',
+      'glassDelta',
+      'gTest',
+      'hedgesG',
+      'jackknife',
+      'mcnemar',
+      'moodMedianTest',
+      'multipleTest',
+      'newcombePairedInterval',
+      'noncentralChi2CDF',
+      'noncentralFCDF',
+      'noncentralTCDF',
+      'powerDivergence',
+      'rankBiserial',
+      'runsTest',
+      'signTest',
+      'tTestPower',
+      'vonMisesPDF',
+      'wilsonInterval',
+    ],
+  };
+  // The re-export shape is pinned per wave: this test scopes to the four categories of
   // the stats-a wave; main's further wave-6 statistics categories carry their own tests.
   for (const category of [
     'statistics/statistical-models',
@@ -794,11 +853,10 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     const inventoryCategory = inventory.records.filter(
       (r) => `${r.package}/${r.category}` === category && r.classification === 'function'
     );
-    for (const name of expectedExcluded) {
-      equal(
+    for (const name of reexportPaged[category] ?? []) {
+      ok(
         inCategory.some((r) => r.name === name),
-        false,
-        `${name} must not take a page in ${category}`
+        `${name} pages through the functions-export set in ${category}`
       );
     }
     // Only the records the built root does not export are dropped: every other function
@@ -808,7 +866,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     // record pages nothing outside them (the `polyFit` record of
     // `statistics/statistical-models`).
     for (const record of inventoryCategory) {
-      if (expectedExcluded.includes(record.name)) continue;
+      if ((reexportPaged[category] ?? []).includes(record.name)) continue;
       if (record.surfaces?.functionsExport !== true) continue;
       equal(
         inCategory.some((r) => r.name === record.name),
@@ -817,15 +875,15 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
       );
     }
   }
-  // The same names must be absent from API.md's statistics root section, so the exclusion
-
-  // agrees with the committed document rather than only with this filter.
+  // The same names must still be absent from API.md's statistics root section: the
+  // functions-export set is the only section that lists them, which is what the gate now
+  // reads instead of the record's own package alone.
   const sectionNames = new Set(
     parseApiSections(readFileSync(join(REPO, 'docs/api/API.md'), 'utf8')).get(
       '@danielsimonjr/mathts-statistics'
     ) ?? []
   );
-  for (const name of expectedExcluded) {
+  for (const name of Object.values(reexportPaged).flat()) {
     equal(sectionNames.has(name), false, `${name} must not be listed in API.md's statistics root`);
   }
   // The filter changes the selection only inside the public-only categories: a category
@@ -839,4 +897,73 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // package-root pages, core's and the units lane's 73 shared with `isUnitValue`: 4486 +
   // 767 + 286 + 143 + 18 + 73 + 1 = 5774.
   equal(outside.length, 5774);
+});
+
+test('writePage carries hand-written prose when a page moves between buckets', async () => {
+  const { existsSync, mkdirSync, rmSync } = await import('node:fs');
+  const {
+    writePage,
+    pagePath,
+    buildContext,
+    buildProseCarryIndex,
+    parsePageProse,
+    packageNpmName,
+  } = await import('./generate-function-pages.mjs');
+  const { join } = await import('node:path');
+  const rec = makeRecord({
+    name: 'maxSelect',
+    pkg: 'statistics',
+    cat: 'parallel-summaries',
+    file: 'p.ts',
+  });
+  const ctx = buildContext({ records: [rec], aliases: [] }).contexts.get(
+    'statistics/parallel-summaries'
+  );
+  const root = join(tmpdir(), `w7-prose-carry-${process.pid}`);
+  rmSync(root, { recursive: true, force: true });
+  const oldPath = join(root, 'statistics', 'parallel-summaries', 'old-bucket', 'maxSelect.md');
+  mkdirSync(dirname(oldPath), { recursive: true });
+  const npm = packageNpmName('statistics');
+  const prose =
+    '\nThe k largest elements, sorted descending.\n\n## Details\n\n- A detail.\n\n## Examples\n\n```ts\nmaxSelect([3, 1, 4], 2); // => [3, 1]\n```\n';
+  writeFileSync(
+    oldPath,
+    `# maxSelect\n\n<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->\n\n**Package:** [\`${npm}\`](https://www.npmjs.com/package/${npm})\n\n<!-- END GENERATED -->\n${prose}`
+  );
+  const index = buildProseCarryIndex(root);
+  const { carriedFrom } = await writePage(rec, ctx, { root, index });
+  equal(carriedFrom, oldPath);
+  const written = readFileSync(join(root, pagePath(rec, ctx)), 'utf8');
+  equal(parsePageProse(written).prose, prose);
+  equal(existsSync(oldPath), false);
+  // Control: a second write of the now-existing page keeps the prose in place.
+  await writePage(rec, ctx, { root, index: buildProseCarryIndex(root) });
+  equal(parsePageProse(readFileSync(join(root, pagePath(rec, ctx)), 'utf8')).prose, prose);
+  rmSync(root, { recursive: true, force: true });
+});
+
+test('writePage builds a fresh page without prose when no stale page carries one', async () => {
+  const { rmSync } = await import('node:fs');
+  const { writePage, pagePath, buildContext, parsePageProse } =
+    await import('./generate-function-pages.mjs');
+  const { join } = await import('node:path');
+  const rec = makeRecord({
+    name: 'quickSelect',
+    pkg: 'statistics',
+    cat: 'parallel-summaries',
+    file: 'p.ts',
+  });
+  const ctx = buildContext({
+    records: [
+      rec,
+      makeRecord({ name: 'ranksums', pkg: 'statistics', cat: 'parallel-summaries', file: 'p.ts' }),
+    ],
+    aliases: [],
+  }).contexts.get('statistics/parallel-summaries');
+  const root = join(tmpdir(), `w7-prose-fresh-${process.pid}`);
+  rmSync(root, { recursive: true, force: true });
+  const { carriedFrom } = await writePage(rec, ctx, { root });
+  equal(carriedFrom, null);
+  equal(parsePageProse(readFileSync(join(root, pagePath(rec, ctx)), 'utf8')).prose, '');
+  rmSync(root, { recursive: true, force: true });
 });
