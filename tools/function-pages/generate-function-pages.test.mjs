@@ -83,13 +83,17 @@ const EXPECTED_PER_CATEGORY = {
   'geometry/spatial': 8,
   'geometry/transforms': 36,
   'geometry/triangulation': 20,
-  'core/types': 57,
+  'core/types': 93,
   'core/type-guards': 32,
-  'core/numeric': 10,
-  'core/factory-substrate': 7,
+  'core/numeric': 31,
+  'core/factory-substrate': 8,
   'core/special-functions': 1,
   'core/decimal': 1,
   'core/collections': 1,
+  'core/config': 2,
+  'core/error': 4,
+  'core/function-registry': 1,
+  'core/typed-function': 8,
   'functions/numbertheory': 144,
   'functions/combinatorics': 128,
   'statistics/families': 241,
@@ -170,7 +174,14 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport === true ||
+          PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -567,10 +578,22 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories; wave 7 adds the seven package-root
+  // pairs of core.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  deepEqual(
+    [...PACKAGE_ROOT_PAGED_CATEGORIES].sort(),
+    [
+      'core/config',
+      'core/error',
+      'core/factory-substrate',
+      'core/function-registry',
+      'core/numeric',
+      'core/typed-function',
+      'core/types',
+    ]
+  );
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -583,6 +606,29 @@ test('a package-root record outside CATEGORIES is not paged', () => {
   } finally {
     PACKAGE_ROOT_PAGED_CATEGORIES.delete('tensor/math');
   }
+});
+
+test('a wave-7 package-root selection pages only the listed, unpaged names', () => {
+  const rootOnly = (name, cat) => {
+    const r = makeRecord({ name, pkg: 'core', cat, file: 'c.ts' });
+    r.surfaces = { functionsExport: false, packageRoot: true };
+    return r;
+  };
+  const listed = rootOnly('setDeterministic', 'config'); // core/config is wave 7
+  const unlisted = rootOnly('unlistedSecret', 'config');
+  const alreadyPaged = rootOnly('isNumber', 'typed-function'); // functions/shared pages it
+  const functionsRecord = makeRecord({ name: 'isNumber', pkg: 'functions', cat: 'shared', file: 'f.ts' });
+  const statisticsRootOnly = rootOnly('cumsum', 'api-bindings'); // PUBLIC_API_ONLY pair — no page
+  const inventory = {
+    records: [functionsRecord, listed, unlisted, alreadyPaged, statisticsRootOnly],
+    aliases: [],
+  };
+  const apiNames = new Map([['@danielsimonjr/mathts-core', new Set(['setDeterministic'])]]);
+  deepEqual(
+    selectedFunctions(inventory, apiNames).map((r) => r.name),
+    ['isNumber', 'setDeterministic'],
+    'a listed unpaged name pages; a paged, unlisted or publicly-gated name does not'
+  );
 });
 
 test('surfacesLine states the package root only when it is the sole surface', () => {
@@ -740,6 +786,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // (366 pages) sit inside it, so they add nothing here; the wave-7 package-root pages add
+  // 73: 4486 + 767 + 286 + 143 + 73 = 5755.
+  equal(outside.length, 5755);
 });
