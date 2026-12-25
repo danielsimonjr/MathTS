@@ -16,3 +16,23 @@ setMultiplicity(...args: unknown[]): number
 
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDisjoint`](setDisjoint.md) · [`setDistinct`](setDistinct.md) · [`setEqual`](setEqual.md) · [`setIntersect`](setIntersect.md) · [`setIsSubset`](setIsSubset.md) · [`setIsSuperset`](setIsSuperset.md)
 <!-- END GENERATED -->
+
+How many times a value appears in a multiset.
+
+## Details
+
+- [`value`](../../../core/types/t-v/value.md) — Value counted.
+- `multiset` — Array input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setMultiplicity(2, [1, 2, 2, 4]); // => 2
+setMultiplicity(5, [1, 2, 2, 4]); // => 0
+```
+
+## See Also
+
+`setSize` counts all elements.

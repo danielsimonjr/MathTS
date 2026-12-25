@@ -16,3 +16,21 @@ compareUnits(...args: unknown[]): number
 
 **See Also:** [`compareNatural`](compareNatural.md) · [`compareText`](compareText.md) · [`deepEqual`](../d-1/deepEqual.md) · [`equalScalar`](../e-1/equalScalar.md) · [`equalText`](../e-1/equalText.md) · [`unequal`](../u-v/unequal.md)
 <!-- END GENERATED -->
+
+Three-way comparison of compatible unit values.
+
+## Details
+
+- `a`, `b` — `Unit` values in compatible dimensions.
+
+## Examples
+
+### Basic Examples
+
+```ts
+compareUnits(to(2, 'm'), to(3, 'm')); // => -1
+```
+
+## See Also
+
+`compareNatural`.

@@ -23,3 +23,21 @@ equalScalar(...args: unknown[]): boolean
 
 **See Also:** [`compareNatural`](../c-3/compareNatural.md) · [`compareText`](../c-3/compareText.md) · [`compareUnits`](../c-3/compareUnits.md) · [`deepEqual`](../d-1/deepEqual.md) · [`equalText`](equalText.md) · [`unequal`](../u-v/unequal.md)
 <!-- END GENERATED -->
+
+Scalar equality of two values, over all numeric types.
+
+## Details
+
+- `a`, `b` — Two values; the typed dispatch matches numeric kinds.
+
+## Examples
+
+### Basic Examples
+
+```ts
+equalScalar(2, 2); // => true
+```
+
+## See Also
+
+[`unequal`](../u-v/unequal.md) is the negation, `deepEqual` compares arrays.

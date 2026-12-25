@@ -16,3 +16,21 @@ setDistinct(...args: unknown[]): unknown[] | OutputMatrix
 
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDisjoint`](setDisjoint.md) · [`setEqual`](setEqual.md) · [`setIntersect`](setIntersect.md) · [`setIsSubset`](setIsSubset.md) · [`setIsSuperset`](setIsSuperset.md) · [`setMultiplicity`](setMultiplicity.md)
 <!-- END GENERATED -->
+
+Distinct elements of the multiset, one copy each.
+
+## Details
+
+- `a` — Array input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setDistinct([1, 2, 2]); // => [1, 2]
+```
+
+## See Also
+
+`setPowerset`.

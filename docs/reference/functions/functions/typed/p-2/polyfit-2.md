@@ -22,3 +22,21 @@ polyfit(x: NumericOrUnitVector, y: NumericOrUnitVector, deg: number, options?: U
 ```
 
 <!-- END GENERATED -->
+
+Least-squares polynomial fit (MATLAB [`polyfit`](polyFit.md) spelling), ascending coefficients.
+
+## Details
+
+- `xs`, `ys`, [`degree`](../d-1/degree.md) — Samples and degree.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polyfit([0, 1, 2], [1, 3, 5], 1); // => [1.0000000000000002, 1.9999999999999991]
+```
+
+## See Also
+
+`polyFit` is the camelCase surface.

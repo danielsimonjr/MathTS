@@ -17,3 +17,22 @@ compareText(...args: unknown[]): unknown
 
 **See Also:** [`compareNatural`](compareNatural.md) · [`compareUnits`](compareUnits.md) · [`deepEqual`](../d-1/deepEqual.md) · [`equalScalar`](../e-1/equalScalar.md) · [`equalText`](../e-1/equalText.md) · [`unequal`](../u-v/unequal.md)
 <!-- END GENERATED -->
+
+Three-way comparison of string values.
+
+## Details
+
+- `a`, `b` — Strings; the result is `-1`, `0`, or `1`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+compareText('a', 'b'); // => -1
+compareText('a', 'a'); // => 0
+```
+
+## See Also
+
+`compareNatural`.

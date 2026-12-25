@@ -19,3 +19,21 @@ chebyshevU(...args: unknown[]): string | number | number[] | Float64Array<ArrayB
 
 **See Also:** [`assocLegendreP`](../a-2/assocLegendreP.md) · [`bernstein`](../b-1/bernstein.md) · [`bernsteinMatrix`](../b-1/bernsteinMatrix.md) · [`chebyshevT`](chebyshevT.md) · [`hermiteH`](../h-2/hermiteH.md) · [`laguerreL`](../l-1/laguerreL.md) · [`legendre`](../l-2/legendre.md) · [`legendreP`](../l-2/legendreP.md)
 <!-- END GENERATED -->
+
+Mathematica alias for `chebyshevU`, the second-kind Chebyshev polynomial.
+
+## Details
+
+- `n`, `x` — Degree and evaluation point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ChebyshevU(2, 0.5); // => 0
+```
+
+## See Also
+
+`chebyshevU`, [`eval_chebyu`](../e-1/eval_chebyu.md), and `Ucheb`.

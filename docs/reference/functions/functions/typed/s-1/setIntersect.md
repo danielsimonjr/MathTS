@@ -16,3 +16,21 @@ setIntersect(...args: unknown[]): unknown[] | OutputMatrix
 
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDisjoint`](setDisjoint.md) · [`setDistinct`](setDistinct.md) · [`setEqual`](setEqual.md) · [`setIsSubset`](setIsSubset.md) · [`setIsSuperset`](setIsSuperset.md) · [`setMultiplicity`](setMultiplicity.md)
 <!-- END GENERATED -->
+
+Multiset intersection: minimum multiplicity per value.
+
+## Details
+
+- `a`, `b` — Two arrays.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setIntersect([1, 2], [2, 3]); // => [2]
+```
+
+## See Also
+
+[`union`](../u-v/union.md).

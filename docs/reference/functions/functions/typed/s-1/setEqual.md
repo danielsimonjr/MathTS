@@ -16,3 +16,22 @@ setEqual(a: SetCollection, b: SetCollection): boolean
 
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDisjoint`](setDisjoint.md) · [`setDistinct`](setDistinct.md) · [`setIntersect`](setIntersect.md) · [`setIsSubset`](setIsSubset.md) · [`setIsSuperset`](setIsSuperset.md) · [`setMultiplicity`](setMultiplicity.md)
 <!-- END GENERATED -->
+
+Whether two multisets have equal length and mutual inclusion.
+
+## Details
+
+- `a`, `b` — Two arrays with equal length.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setEqual([1, 2, 2], [2, 1, 2]); // => true
+setEqual([1, 2], [1, 2, 2]); // => false
+```
+
+## See Also
+
+`setIsSubset`.

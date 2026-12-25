@@ -16,3 +16,21 @@ equalText(...args: unknown[]): unknown
 
 **See Also:** [`compareNatural`](../c-3/compareNatural.md) · [`compareText`](../c-3/compareText.md) · [`compareUnits`](../c-3/compareUnits.md) · [`deepEqual`](../d-1/deepEqual.md) · [`equalScalar`](equalScalar.md) · [`unequal`](../u-v/unequal.md)
 <!-- END GENERATED -->
+
+Exact string equality as a boolean.
+
+## Details
+
+- `a`, `b` — Two strings.
+
+## Examples
+
+### Basic Examples
+
+```ts
+equalText('a', 'a'); // => true
+```
+
+## See Also
+
+`compareText`.

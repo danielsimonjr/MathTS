@@ -16,3 +16,21 @@ setSize(...args: unknown[]): number
 
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDisjoint`](setDisjoint.md) · [`setDistinct`](setDistinct.md) · [`setEqual`](setEqual.md) · [`setIntersect`](setIntersect.md) · [`setIsSubset`](setIsSubset.md) · [`setIsSuperset`](setIsSuperset.md)
 <!-- END GENERATED -->
+
+Element count of the multiset.
+
+## Details
+
+- `a` — Array input (duplicates count).
+
+## Examples
+
+### Basic Examples
+
+```ts
+setSize([1, 2, 2]); // => 3
+```
+
+## See Also
+
+[`numunique`](../n-2/numunique.md) counts distinct values.

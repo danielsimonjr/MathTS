@@ -16,3 +16,21 @@ setPowerset(...args: unknown[]): unknown[][]
 
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDisjoint`](setDisjoint.md) · [`setDistinct`](setDistinct.md) · [`setEqual`](setEqual.md) · [`setIntersect`](setIntersect.md) · [`setIsSubset`](setIsSubset.md) · [`setIsSuperset`](setIsSuperset.md)
 <!-- END GENERATED -->
+
+Powerset of the multiset: all sub-multisets.
+
+## Details
+
+- `a` — Array input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setPowerset([1, 2]); // => [[], [1], [2], [1, 2]]
+```
+
+## See Also
+
+`setDistinct`.

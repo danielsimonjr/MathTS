@@ -16,3 +16,21 @@ setIsSuperset(a: SetCollection, b: SetCollection): boolean
 
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDisjoint`](setDisjoint.md) · [`setDistinct`](setDistinct.md) · [`setEqual`](setEqual.md) · [`setIntersect`](setIntersect.md) · [`setIsSubset`](setIsSubset.md) · [`setMultiplicity`](setMultiplicity.md)
 <!-- END GENERATED -->
+
+Whether `a` contains every multiplicity of `b`.
+
+## Details
+
+- `a`, `b` — Two arrays; the flip of `setIsSubset(b, a)`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setIsSuperset([1, 2], [1]); // => true
+```
+
+## See Also
+
+`setIsSubset`.

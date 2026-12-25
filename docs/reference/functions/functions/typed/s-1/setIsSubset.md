@@ -16,3 +16,21 @@ setIsSubset(...args: unknown[]): boolean
 
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDisjoint`](setDisjoint.md) · [`setDistinct`](setDistinct.md) · [`setEqual`](setEqual.md) · [`setIntersect`](setIntersect.md) · [`setIsSuperset`](setIsSuperset.md) · [`setMultiplicity`](setMultiplicity.md)
 <!-- END GENERATED -->
+
+Whether the multiplicities of `a` fit inside `b`.
+
+## Details
+
+- `a`, `b` — Two arrays.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setIsSubset([1], [1, 2]); // => true
+```
+
+## See Also
+
+`setIsSuperset` flips the operands.

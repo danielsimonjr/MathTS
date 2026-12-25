@@ -16,3 +16,22 @@ setDisjoint(a: SetCollection, b: SetCollection): boolean
 
 **See Also:** [`setCartesian`](setCartesian.md) · [`setDifference`](setDifference.md) · [`setDistinct`](setDistinct.md) · [`setEqual`](setEqual.md) · [`setIntersect`](setIntersect.md) · [`setIsSubset`](setIsSubset.md) · [`setIsSuperset`](setIsSuperset.md) · [`setMultiplicity`](setMultiplicity.md)
 <!-- END GENERATED -->
+
+Whether two multisets share no element.
+
+## Details
+
+- `a`, `b` — Two arrays.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setDisjoint([1, 2], [3]); // => true
+setDisjoint([1, 2], [2, 3]); // => false
+```
+
+## See Also
+
+`setIntersect`.
