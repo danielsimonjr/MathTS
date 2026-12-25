@@ -58,6 +58,12 @@ const END = '<!-- END GENERATED -->';
  * to another category. A pair of {@link PACKAGE_ROOT_PAGED_CATEGORIES} pages only the
  * names the matching list of {@link PACKAGE_ROOT_PAGED_NAMES_FILE} holds, so a wave pages
  * exactly the names its inventory recorded as unlinked.
+ *
+ * Wave 7 also pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
+ * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
+ * package-root surface of a pair already listed here (#3020). The `gpu` package holds no
+ * key in {@link PACKAGE_ROOT_PAGED_NAMES_FILE}, so its pair pages every listed record,
+ * which is what main's wave 7 gpu pages recorded.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -237,10 +243,13 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * that page would have no link to it. Wave 7 pages the AssemblyScript package-root
  * categories of `@danielsimonjr/mathts-wasm` (#3020): every record of these categories is
  * a package-root export and the public API index lists every paged name in the
- * `## @danielsimonjr/mathts-wasm` section. A pair in this set also keeps the listed-name
- * gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * `## @danielsimonjr/mathts-wasm` section. Wave 7 also adds the `gpu` package root
+ * (#3020): its records are package-root-only — the gpu package ships no `functions`
+ * export — so they paged nothing until the pair joined this set. A pair in this set also
+ * keeps the listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'gpu/(root)',
   'assembly/(root)',
   'assembly/ops',
   'assembly/array-kernels',
