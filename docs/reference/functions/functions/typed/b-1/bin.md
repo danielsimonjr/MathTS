@@ -25,7 +25,7 @@ Format an integer as binary with a `0b` prefix; negative values use sign-magnitu
 
 ## Details
 
-- [`value`](../../../core/types/t-v/value.md) — Integer number, bigint, or `BigNumber`.
+- [`value`](../../../core/types/s-v/value.md) — Integer number, bigint, or `BigNumber`.
 - Two's complement applies only with the optional `wordSize` argument.
 
 ## Examples
