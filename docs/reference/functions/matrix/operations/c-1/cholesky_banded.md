@@ -14,7 +14,7 @@
 cholesky_banded(ab: LinalgMatrixInput, options?: ChoFactorOptions): number[][]
 ```
 
-**See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md)
+**See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`chol`](chol.md) · [`cholFlag`](cholFlag.md)
 <!-- END GENERATED -->
 
 Snake-case spelling of `choleskyBanded`.

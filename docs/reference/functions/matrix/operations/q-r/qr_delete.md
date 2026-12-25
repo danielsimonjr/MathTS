@@ -14,7 +14,7 @@
 qr_delete(Q: LinalgMatrixInput, R: LinalgMatrixInput, k: number, p?: number, which?: QrWhich): QrUpdateResult
 ```
 
-**See Also:** [`luFactor`](../j-l/luFactor.md) · [`lu_factor`](../j-l/lu_factor.md) · [`planerot`](../p-2/planerot.md) · [`qrDelete`](qrDelete.md) · [`qrInsert`](qrInsert.md) · [`qrUpdate`](qrUpdate.md) · [`qr_insert`](qr_insert.md) · [`qr_update`](qr_update.md)
+**See Also:** [`luFactor`](../l/luFactor.md) · [`lu_factor`](../l/lu_factor.md) · [`planerot`](../p-2/planerot.md) · [`qrDelete`](qrDelete.md) · [`qrInsert`](qrInsert.md) · [`qrUpdate`](qrUpdate.md) · [`qr_insert`](qr_insert.md) · [`qr_update`](qr_update.md)
 <!-- END GENERATED -->
 
 Snake-case spelling of `qrDelete`.

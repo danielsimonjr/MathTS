@@ -14,7 +14,7 @@
 balance(A: LinalgMatrixInput, opts?: 'noperm' | BalanceOptions): BalanceResult
 ```
 
-**See Also:** [`BunchKaufmanDecomposition`](BunchKaufmanDecomposition.md) · [`CoreNilpotentDecomposition`](../c-1/CoreNilpotentDecomposition.md) · [`JordanDecomposition`](../j-l/JordanDecomposition.md) · [`bunchKaufman`](bunchKaufman.md) · [`clarksonWoodruffTransform`](../c-1/clarksonWoodruffTransform.md) · [`clarkson_woodruff_transform`](../c-1/clarkson_woodruff_transform.md) · [`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) · [`decomposition`](../d/decomposition.md)
+**See Also:** [`BunchKaufmanDecomposition`](BunchKaufmanDecomposition.md) · [`CoreNilpotentDecomposition`](../c-1/CoreNilpotentDecomposition.md) · [`JordanDecomposition`](../i-j/JordanDecomposition.md) · [`bunchKaufman`](bunchKaufman.md) · [`clarksonWoodruffTransform`](../c-1/clarksonWoodruffTransform.md) · [`clarkson_woodruff_transform`](../c-1/clarkson_woodruff_transform.md) · [`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) · [`decomposition`](../d/decomposition.md)
 <!-- END GENERATED -->
 
 Balance a square matrix by diagonal similarity and symmetric permutation.
@@ -55,4 +55,4 @@ balance([
 
 ## See Also
 
-[`eigvals`](../e-f/eigvals.md) balances before its QR iteration, and [`matrixBalance`](../m-n/matrixBalance.md) in this category balances for the Schur form.
+[`eigvals`](../e/eigvals.md) balances before its QR iteration, and [`matrixBalance`](../m/matrixBalance.md) in this category balances for the Schur form.
