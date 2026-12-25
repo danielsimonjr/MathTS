@@ -16,3 +16,21 @@ isposinf(x: ArrayOpsInput): NestedValues<boolean>
 
 **See Also:** [`allunique`](../a-1/allunique.md) · [`arrayLength`](../a-2/arrayLength.md) · [`iscolumn`](iscolumn.md) · [`iscomplex`](iscomplex.md) · [`iscomplexobj`](iscomplexobj.md) · [`isempty`](isempty.md) · [`ismatrix`](ismatrix.md) · [`isneginf`](isneginf.md)
 <!-- END GENERATED -->
+
+Element-wise test for `+Infinity` (`numpy.isposinf`).
+
+## Details
+
+- `x` — Real numbers, arrays, TypedArrays, matrices, tensors. `Complex` inputs throw `TypeError` (signed infinity is ambiguous).
+
+## Examples
+
+### Basic Examples
+
+```ts
+isposinf([Infinity, 1]); // => [true, false]
+```
+
+## See Also
+
+[`isneginf`](isneginf.md) tests `-Infinity`, `nanToNum` replaces non-finite values.

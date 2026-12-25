@@ -16,3 +16,21 @@ iscomplex(x: ArrayOpsInput): NestedValues<boolean>
 
 **See Also:** [`allunique`](../a-1/allunique.md) · [`arrayLength`](../a-2/arrayLength.md) · [`iscolumn`](iscolumn.md) · [`iscomplexobj`](iscomplexobj.md) · [`isempty`](isempty.md) · [`ismatrix`](ismatrix.md) · [`isneginf`](isneginf.md) · [`isposinf`](isposinf.md)
 <!-- END GENERATED -->
+
+Element-wise test for a non-zero imaginary part (`numpy.iscomplex`); the type guard `isComplex` only tests the type.
+
+## Details
+
+- `z` — Complex-capable input; a `Complex` with imaginary part `0` gives `false`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+iscomplex([new Complex(1, 1), 4]); // => [true, false]
+```
+
+## See Also
+
+[`isreal`](isreal.md) is the complement, [`iscomplexobj`](iscomplexobj.md) ignores the imaginary part.
