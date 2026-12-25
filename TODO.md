@@ -9,6 +9,20 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
+- [x] 2026-12-24 · #3020 phase 3 wave 5 See Also fix. Every `functions/cas` page (418)
+      now ends its See Also section like the earlier waves: `## See Also` on its own line,
+      a blank line, then the same links as real Markdown links (``[`name`](path)``) so
+      they render clickable; lists terminate with a period. 308 glued single-line
+      sections, 86 code-span-wrapped link-list lines and 20 heading level bumps are fixed;
+      4 malformed pages (duplicated heading and link list inside a stray fenced block) and
+      1 page with two stray EOF fences are repaired; on 4 pages (Collect, Limit, Solve,
+      symChol) a bare first entry (`Expand`, `limit`, `solve`, `chol`) stays a code-span
+      reference because no page exists to link. Confirmed: 0 pages match `^### See Also`,
+      0 code-span-wrapped links, blank line after the heading on every page, every link
+      target resolves with exact filename case. Gates: async-samples 28/28, doc-test 5/5,
+      generator tests 21/21, generator `--check`, API index `--check` (12,435 entries),
+      layout 0 errors, layout test 32/32, prettier clean. Commit `3f515bd23` pushed.
+
 - [x] 2026-12-24 · #3020 follow-up. The site is sourced from the public API index: the landing
       site (`site/index.html` + `site/functions/*.html`) renders from `assembleData()` of
       `tools/generate-public-api-index.mjs` (one card and page per indexed surface, entries by
