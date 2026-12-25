@@ -14,7 +14,7 @@
 getScalarNaryOperator(name: string): ScalarNaryOperatorSpec | undefined
 ```
 
-**See Also:** [`getScalarBinaryOperator`](getScalarBinaryOperator.md) · [`getScalarOperator`](getScalarOperator.md) · [`getScalarUnaryOperator`](getScalarUnaryOperator.md) · [`hasScalarBinaryOperator`](hasScalarBinaryOperator.md) · [`hasScalarNaryOperator`](hasScalarNaryOperator.md) · [`hasScalarUnaryOperator`](hasScalarUnaryOperator.md)
+**See Also:** [`getScalarBinaryOperator`](getScalarBinaryOperator.md) · [`getScalarOperator`](getScalarOperator.md) · [`getScalarOperatorByBridgeFn`](getScalarOperatorByBridgeFn.md) · [`getScalarUnaryOperator`](getScalarUnaryOperator.md) · [`hasScalarBinaryOperator`](hasScalarBinaryOperator.md) · [`hasScalarNaryOperator`](hasScalarNaryOperator.md) · [`hasScalarUnaryOperator`](hasScalarUnaryOperator.md)
 <!-- END GENERATED -->
 
 Look up a registered scalar operator with three or more arguments by canonical name.

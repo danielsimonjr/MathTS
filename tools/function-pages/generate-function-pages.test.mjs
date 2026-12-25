@@ -110,7 +110,11 @@ const EXPECTED_PER_CATEGORY = {
   'matrix/bridge': 8,
   'matrix/(root)': 43,
   'matrix/backends': 14,
-  'expression/scalar-tree': 11,
+  'expression/scalar-tree': 25,
+  'expression/compiler': 1,
+  'expression/evaluator': 4,
+  'expression/node': 12,
+  'expression/worksheet': 1,
   'arithmetic/ufuncs': 73,
   'arithmetic/arith-dispatch': 55,
   'arithmetic/arith-factories': 29,
@@ -751,8 +755,9 @@ test('a public-API-only category pages the functions-export surface only', () =>
   deepEqual(selectedFunctions(inventory, apiNames), []);
   // The set holds the 30 wave-6 statistics categories; the wave-7 package-root-only pairs
   // are the gpu package root, the five assembly pairs, the seven core pairs, the four
-  // matrix pairs, the three plot pairs, the autograd package root and the two statistics
-  // kernels pairs.
+  // matrix pairs, the four parallel pairs of the parallel lane, the five expression pairs
+  // of the expression lane, the three plot pairs, the autograd package root and the two
+  // statistics kernels pairs.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
   // Wave 7 pages the package-root surface through the package-root pairs (#3020): the
@@ -775,6 +780,11 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'core/numeric',
     'core/typed-function',
     'core/types',
+    'expression/compiler',
+    'expression/evaluator',
+    'expression/node',
+    'expression/scalar-tree',
+    'expression/worksheet',
     'gpu/(root)',
     'matrix/(root)',
     'matrix/backends',
@@ -839,6 +849,55 @@ test('listedForPackage consults the base section first and then its subpath sect
   equal(listedForPackage('@danielsimonjr/mathts-statistics', 'blendNumber', apiNames), true);
   equal(listedForPackage('@danielsimonjr/mathts-statistics', 'absent', apiNames), false);
   equal(listedForPackage('@danielsimonjr/mathts-statistics-extra', 'blendNumber', apiNames), true);
+});
+
+test('a package-root record is skipped when another package exports the same name', () => {
+  // The `evaluate` and `parse` shapes: the functions package exports both names with a
+  // functionsExport surface, so the public API index already links them; the
+  // expression/evaluator package-root records would be unlinked duplicates.
+  const rootOnly = (name, pkg, cat) => ({
+    ...makeRecord({ name, pkg, cat, file: `${pkg}/src/x.ts` }),
+    surfaces: { functionsExport: false, packageRoot: true },
+  });
+  const exported = makeRecord({ name: 'evaluate', pkg: 'functions', cat: 'support', file: 'f.ts' });
+  const inventory = {
+    records: [
+      rootOnly('evaluate', 'expression', 'evaluator'),
+      exported,
+      rootOnly('compile', 'expression', 'compiler'),
+    ],
+    aliases: [],
+  };
+  // The two pairs are committed members of the wave-7 set; the test needs no mutation.
+  ok(PACKAGE_ROOT_PAGED_CATEGORIES.has('expression/evaluator'));
+  ok(PACKAGE_ROOT_PAGED_CATEGORIES.has('expression/compiler'));
+  const selected = selectedFunctions(
+    inventory,
+    new Map([
+      ['@danielsimonjr/mathts-expression', new Set(['evaluate', 'compile'])],
+      ['@danielsimonjr/mathts-functions', new Set(['evaluate'])],
+    ])
+  );
+  // The functions-export record keeps its page; the package-root duplicate does not.
+  deepEqual(
+    selected.map((r) => `${r.package}/${r.name}`),
+    ['functions/evaluate', 'expression/compile']
+  );
+  // A functions-export record of a category no wave covers does not suppress the
+  // package-root record: only a covered (pageable) functions-export page does.
+  const uncovered = makeRecord({
+    name: 'compile',
+    pkg: 'uncovered',
+    cat: 'support',
+    file: 'u.ts',
+  });
+  deepEqual(
+    selectedFunctions(
+      { records: [rootOnly('compile', 'expression', 'compiler'), uncovered], aliases: [] },
+      new Map([['@danielsimonjr/mathts-expression', new Set(['compile'])]])
+    ).map((r) => `${r.package}/${r.name}`),
+    ['expression/compile']
+  );
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -1045,19 +1104,21 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here; the wave-7 gpu merge (#3086) adds
+  // (366 pages) sit inside it, so they add nothing here; wave 7 adds the 32 package-root
+  // pages of the expression pairs outside the set, the wave-7 gpu merge (#3086) adds
   // gpu/(root)'s 18 package-root pages and core's 73, the matrix lane adds 85 (42
-  // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`), the
-  // parallel lane adds 74 (84 pages minus the 10 names an earlier selection already
+  // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`),
+  // the parallel lane adds 74 (84 pages minus the 10 names an earlier selection already
   // pages, the name-unique pass-2 skip), the wave-7 plot pairs add 21, wave 7 adds the 5
   // `autograd/(root)` pages outside the public-only set (the two-pass skips the autograd
   // `derivative` and `jacobian` names, which the functions pages already page), the two
-  // re-exported create* builders sit outside it, and the AS package-root wave adds the 286
-  // package-root pages of assembly outside the set, and the statistics kernels lane adds
-  // the 4 kernels pages of `descriptive-measures` (the 22 `statistics/(root)` records sit
-  // inside the public-only set):
-  // 4486 + 767 + 286 + 143 + 18 + 73 + 85 + 74 + 21 + 5 + 2 + 286 + 4 = 6250.
-  equal(outside.length, 6250);
+  // re-exported create* builders sit outside it, the AS package-root wave adds the 286
+  // package-root pages of assembly outside the set, the expression lane adds the 32
+  // package-root pages of its five pairs outside the set, and the statistics kernels lane
+  // adds the 4 kernels pages of `descriptive-measures` (the 22 `statistics/(root)` records
+  // sit inside the public-only set):
+  // 4486 + 767 + 286 + 143 + 32 + 18 + 73 + 85 + 74 + 21 + 5 + 2 + 286 + 4 = 6282.
+  equal(outside.length, 6282);
 });
 
 test('selectedFunctions pages the 24 listed workerpool names and the two pool-lifecycle re-exports stay out', () => {
