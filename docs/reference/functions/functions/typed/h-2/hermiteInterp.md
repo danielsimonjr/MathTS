@@ -17,3 +17,21 @@ hermiteInterp(coordinates: NumericOrUnitVector, values: NumericOrUnitVector, der
 
 **See Also:** [`chebyshevFit`](../c-2/chebyshevFit.md) · [`cubicSpline`](../c-4/cubicSpline.md) · [`lagrangeInterp`](../l-1/lagrangeInterp.md) · [`legendreFit`](../l-2/legendreFit.md) · [`linearInterp`](../l-3/linearInterp.md) · [`newtonInterp`](../n-1/newtonInterp.md) · [`pchipInterp`](../p-1/pchipInterp.md) · [`polyFit`](../p-2/polyFit.md)
 <!-- END GENERATED -->
+
+Hermite interpolation matching values and first derivatives at each point.
+
+## Details
+
+- `xs`, `ys`, `derivatives` — Sample abscissae, values, and derivative values (Units supported).
+
+## Examples
+
+### Basic Examples
+
+```ts
+hermiteInterp([0, 1], [0, 1], [1, 1], 0.5); // => 0.5
+```
+
+## See Also
+
+[`pchip`](../p-1/pchip.md) derives the slopes instead of taking them.

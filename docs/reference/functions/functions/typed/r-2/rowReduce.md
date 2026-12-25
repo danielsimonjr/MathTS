@@ -18,3 +18,26 @@ rowReduce(AInput: NativeMatrixInput<number[][]> | ReadonlyArray<ReadonlyArray<nu
 
 **See Also:** [`characteristicPolynomial`](../c-1/characteristicPolynomial.md) · [`matrixRank`](../m-1/matrixRank.md)
 <!-- END GENERATED -->
+
+Reduced row echelon form over the rational numbers (exact `Fraction` arithmetic).
+
+## Details
+
+- `A` — Coordinate matrix.
+- The reduction is exact, so integer-valued results return as decimal doubles of exact rationals.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rowReduce([
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9],
+]); // => [[1, 0, -1], [0, 1, 2], [0, 0, 0]]
+```
+
+## See Also
+
+`matrixRank` counts the pivots.

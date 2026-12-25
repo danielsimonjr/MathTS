@@ -18,3 +18,22 @@ legendreFit(a: number[], b: VectorMatrix, degree: number): OutputMatrix
 
 **See Also:** [`chebyshevFit`](../c-2/chebyshevFit.md) · [`cubicSpline`](../c-4/cubicSpline.md) · [`hermiteInterp`](../h-2/hermiteInterp.md) · [`lagrangeInterp`](../l-1/lagrangeInterp.md) · [`linearInterp`](../l-3/linearInterp.md) · [`newtonInterp`](../n-1/newtonInterp.md) · [`pchipInterp`](../p-1/pchipInterp.md) · [`polyFit`](../p-2/polyFit.md)
 <!-- END GENERATED -->
+
+Least-squares Legendre-P series fit of a given degree to data.
+
+## Details
+
+- `xs`, `ys` — Sample abscissae and values.
+- [`degree`](../d-1/degree.md) — Series degree; the result is in the `P_k` basis.
+
+## Examples
+
+### Basic Examples
+
+```ts
+legendreFit([0, 0.5, 1], [1, 1.125, 2], 2); // => [1.5, -0.5, 1]
+```
+
+## See Also
+
+`chebyshevFit`.

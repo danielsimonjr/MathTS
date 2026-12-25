@@ -16,3 +16,25 @@ polarDecomposition(AInput: NativeMatrixInput<number[][]>): PolarResult
 
 **See Also:** [`hessenbergForm`](../h-3/hessenbergForm.md) · [`jordanForm`](../j/jordanForm.md)
 <!-- END GENERATED -->
+
+Polar decomposition `A = U * P` by SVD, with orthogonal `U` and symmetric positive semi-definite `P`.
+
+## Details
+
+- `A` — Matrix input.
+- Returns `{ U, P }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polarDecomposition([
+  [1, 0],
+  [0, 2],
+]).P; // => [[1, 0], [0, 2]]
+```
+
+## See Also
+
+`lowRankApprox` uses the same SVD.

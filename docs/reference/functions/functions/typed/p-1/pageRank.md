@@ -19,3 +19,23 @@ function pageRank(
 
 **See Also:** [`betweennessCentrality`](../b-1/betweennessCentrality.md) · [`eigenvectorCentrality`](../e-1/eigenvectorCentrality.md)
 <!-- END GENERATED -->
+
+PageRank scores per node.
+
+## Details
+
+- `adjInput` — Adjacency matrix input.
+- `opts` — Damping and restart options.
+- Returns a `Promise<PageRankResult>`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await pageRank([[0, 1], [1, 0]])` resolves to a score near 0.5 for each node.
+```
+
+## See Also
+
+`eigenvectorCentrality`.

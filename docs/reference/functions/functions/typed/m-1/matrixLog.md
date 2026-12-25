@@ -16,3 +16,24 @@ matrixLog(AInput: NativeMatrixInput<number[][]>): number[][]
 
 **See Also:** [`matrixPower`](matrixPower.md)
 <!-- END GENERATED -->
+
+Matrix logarithm over plain arrays.
+
+## Details
+
+- `A` — Square coordinate matrix.
+
+## Examples
+
+### Basic Examples
+
+```ts
+matrixLog([
+  [1, 1],
+  [0, 1],
+]); // => [[0, 1], [0, 0]]
+```
+
+## See Also
+
+`matrixLogm` keeps the matrix class.

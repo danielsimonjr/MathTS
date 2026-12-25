@@ -20,3 +20,22 @@ nintegrate(f: (x: never) => unknown, a: QuadScalar, b: QuadScalar, opts?: QuadOp
 ```
 
 <!-- END GENERATED -->
+
+Numerically integrate a callable over an interval.
+
+## Details
+
+- `f` — Integrand callable.
+- `a`, `b` — Integration bounds.
+
+## Examples
+
+### Basic Examples
+
+```ts
+nintegrate((x) => x * x, 0, 1); // => 0.3333333333333323
+```
+
+## See Also
+
+[`simpson`](../s-2/simpson.md) and `gaussQuad` pick the rule explicitly.

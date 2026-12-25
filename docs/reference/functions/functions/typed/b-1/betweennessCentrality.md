@@ -19,3 +19,23 @@ function betweennessCentrality(
 
 **See Also:** [`eigenvectorCentrality`](../e-1/eigenvectorCentrality.md) · [`pageRank`](../p-1/pageRank.md)
 <!-- END GENERATED -->
+
+Betweenness centrality per node, computed from shortest paths.
+
+## Details
+
+- `adjInput` — Adjacency matrix input.
+- `opts` — Centrality and restart options.
+- Returns a `Promise<BetweennessResult>`; the restart variant reports per-restart estimates.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await betweennessCentrality([[0, 1], [1, 0]])` resolves to the per-node betweenness scores.
+```
+
+## See Also
+
+`pageRank` and `eigenvectorCentrality` rank by flow.

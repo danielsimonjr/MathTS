@@ -16,3 +16,28 @@ matrixRank(AInput: NativeMatrixInput<number[][]>, tol?: f64): i32
 
 **See Also:** [`characteristicPolynomial`](../c-1/characteristicPolynomial.md) · [`rowReduce`](../r-2/rowReduce.md)
 <!-- END GENERATED -->
+
+Matrix rank by reduced row echelon form, or by singular values above `S.max() * max(m,n) * eps`.
+
+## Details
+
+- `A` — Coordinate matrix.
+
+## Examples
+
+### Basic Examples
+
+```ts
+matrixRank([
+  [1, 2],
+  [2, 4],
+]); // => 1
+matrixRank([
+  [1, 0],
+  [0, 1],
+]); // => 2
+```
+
+## See Also
+
+`rowReduce` shows the pivots.

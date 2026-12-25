@@ -17,3 +17,33 @@ griddata(points: NativeMatrixInput<number[][]>, values: ScientificVector, xi: Sc
 
 **See Also:** [`bezierCurve`](../b-1/bezierCurve.md) · [`bspline`](../b-2/bspline.md) · [`cspline`](../c-4/cspline.md) · [`interpolate`](../i-1/interpolate.md) · [`loess`](../l-3/loess.md) · [`pchip`](../p-1/pchip.md) · [`rbfInterpolate`](../r-1/rbfInterpolate.md)
 <!-- END GENERATED -->
+
+Scattered-data interpolation over tessellated points.
+
+## Details
+
+- `points` — Sample coordinate rows.
+- `values` — Sample values.
+- `query` — Query coordinate rows.
+- `k` — Interpolation degree or neighborhood size selector.
+
+## Examples
+
+### Basic Examples
+
+```ts
+griddata(
+  [
+    [0, 1],
+    [1, 0],
+    [2, 1],
+  ],
+  [10, 20, 30],
+  [[0.5, 1]],
+  2
+).length; // => 1
+```
+
+## See Also
+
+`rbfInterpolate` is the radial alternative.

@@ -23,3 +23,23 @@ polyFit(xs: NumericOrUnitVector, ys: NumericOrUnitVector, degree: number): Numer
 
 **See Also:** [`chebyshevFit`](../c-2/chebyshevFit.md) · [`cubicSpline`](../c-4/cubicSpline.md) · [`hermiteInterp`](../h-2/hermiteInterp.md) · [`lagrangeInterp`](../l-1/lagrangeInterp.md) · [`legendreFit`](../l-2/legendreFit.md) · [`linearInterp`](../l-3/linearInterp.md) · [`newtonInterp`](../n-1/newtonInterp.md) · [`pchipInterp`](../p-1/pchipInterp.md)
 <!-- END GENERATED -->
+
+Least-squares polynomial fit, returned as ascending-power coefficients.
+
+## Details
+
+- `xs`, `ys` — Sample abscissae and values.
+- [`degree`](../d-1/degree.md) — Polynomial degree.
+- The 3-argument form delegates to the WASM-accelerated fit kernel; options carry weights and fit controls.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polyFit([0, 1, 2], [1, 3, 5], 1); // => [1, 2]
+```
+
+## See Also
+
+`chebyshevFit` and `legendreFit` fit in orthogonal bases.

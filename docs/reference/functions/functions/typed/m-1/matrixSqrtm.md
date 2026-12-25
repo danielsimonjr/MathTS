@@ -16,3 +16,25 @@ matrixSqrtm(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | Bridg
 
 **See Also:** [`matrixExpm`](matrixExpm.md) · [`matrixLogm`](matrixLogm.md)
 <!-- END GENERATED -->
+
+Principal matrix square root by Newton iteration (with eigendecomposition fallback).
+
+## Details
+
+- `A` — `DenseMatrix` or coordinate matrix.
+- Throws for negative or complex eigenvalues.
+
+## Examples
+
+### Basic Examples
+
+```ts
+matrixSqrtm([
+  [4, 0],
+  [0, 9],
+]).toArray(); // => [[2, 0], [0, 3]]
+```
+
+## See Also
+
+`matrixPower` with 0.5.

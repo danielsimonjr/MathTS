@@ -16,3 +16,31 @@ shortestPath(adjInput: NativeMatrixInput<number[][]>, start: number, end: number
 
 **See Also:** [`adjacencyMatrix`](../a-1/adjacencyMatrix.md) · [`connectedComponents`](../c-3/connectedComponents.md) · [`graphDistance`](../g/graphDistance.md) · [`isConnected`](../i-1/isConnected.md) · [`minimumSpanningTree`](../m-1/minimumSpanningTree.md) · [`stronglyConnectedComponents`](../s-2/stronglyConnectedComponents.md) · [`topologicalSort`](../t-1/topologicalSort.md)
 <!-- END GENERATED -->
+
+Dijkstra shortest path from `start` to `end` over a non-negative adjacency matrix.
+
+## Details
+
+- `adj` — Adjacency matrix with positive entries as edge weights.
+- `start`, `end` — Node ids.
+- Only edges `adj[u][v] > 0` relax; the node sequence returns.
+
+## Examples
+
+### Basic Examples
+
+```ts
+shortestPath(
+  [
+    [0, 1, 0],
+    [1, 0, 1],
+    [0, 1, 0],
+  ],
+  0,
+  2
+); // => [0, 1, 2]
+```
+
+## See Also
+
+`graphDistance` gives the distance alone.

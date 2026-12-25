@@ -16,3 +16,25 @@ characteristicPolynomial(AInput: NativeMatrixInput<number[][]>): number[]
 
 **See Also:** [`matrixRank`](../m-1/matrixRank.md) · [`rowReduce`](../r-2/rowReduce.md)
 <!-- END GENERATED -->
+
+Characteristic polynomial coefficients of a square matrix (ascending power), by Faddeev-LeVerrier.
+
+## Details
+
+- `A` — Square matrix.
+- The result is `det(A - lambda*I)` written ascending: `[c0, c1, ..., cn]`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+characteristicPolynomial([
+  [2, 1],
+  [1, 2],
+]); // => [3, -4, 1]
+```
+
+## See Also
+
+`matrixRank` and `rowReduce` analyze the matrix.

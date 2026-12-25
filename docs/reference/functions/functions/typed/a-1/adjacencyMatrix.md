@@ -17,16 +17,28 @@ adjacencyMatrix(edgesInput: NativeMatrixInput<number[][]>, n: number, directed: 
 **See Also:** [`connectedComponents`](../c-3/connectedComponents.md) · [`graphDistance`](../g/graphDistance.md) · [`isConnected`](../i-1/isConnected.md) · [`minimumSpanningTree`](../m-1/minimumSpanningTree.md) · [`shortestPath`](../s-1/shortestPath.md) · [`stronglyConnectedComponents`](../s-2/stronglyConnectedComponents.md) · [`topologicalSort`](../t-1/topologicalSort.md)
 <!-- END GENERATED -->
 
-Test.
+Adjacency matrix from an edge list.
 
 ## Details
 
-- Bullet one.
+- [`edges`](../../../geometry/triangulation/a-v/edges.md) — One `[from, to]` pair per edge (integer node ids).
+- `n` — Node count.
+- `directed` — `true` keeps the orientation; the default is undirected and symmetric.
 
 ## Examples
 
-### Basic Examples`n`n``ts`nadjacencyMatrix([[0,1],[1,0]]); // => ?`n``
+### Basic Examples
+
+```ts
+adjacencyMatrix(
+  [
+    [0, 1],
+    [1, 2],
+  ],
+  3
+); // => [[0, 1, 0], [1, 0, 1], [0, 1, 0]]
+```
 
 ## See Also
 
-[`abs`](../../../arithmetic/arith-dispatch/a-l/abs.md) links.
+`shortestPath` and `topologicalSort` consume the matrix.

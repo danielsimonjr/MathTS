@@ -25,3 +25,23 @@ simpson(fOrY: ((x: never) => unknown) | NDNumericInput, aOrX?: NumericOrUnit | N
 
 **See Also:** [`gaussQuad`](../g/gaussQuad.md) · [`parallelGaussQuad`](../p-1/parallelGaussQuad.md) · [`parallelRomberg`](../p-1/parallelRomberg.md) · [`romberg`](../r-2/romberg.md) · [`simpsonF64`](simpsonF64.md) · [`trapz`](../t-1/trapz.md) · [`validateClosureSource`](../u-v/validateClosureSource.md)
 <!-- END GENERATED -->
+
+Simpson's 1/3-rule integration, over a callable or over sampled data (SciPy `integrate.simpson`).
+
+## Details
+
+- `f, a, b` — Callable form over `[a, b]` with `n` (default 100) samples.
+- `y, xOrDxOrOpts` — Sample-array form along `axis`, uniform or non-uniform, odd or even sample counts.
+
+## Examples
+
+### Basic Examples
+
+```ts
+simpson((x) => x * x, 0, 1); // => 0.3333333333333334
+simpson([0, 1, 4], [0, 1, 2]); // => 2.6666666666666665
+```
+
+## See Also
+
+[`trapz`](../t-1/trapz.md) is the lower-order rule.

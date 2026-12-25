@@ -19,3 +19,23 @@ function eigenvectorCentrality(
 
 **See Also:** [`betweennessCentrality`](../b-1/betweennessCentrality.md) · [`pageRank`](../p-1/pageRank.md)
 <!-- END GENERATED -->
+
+Eigenvector centrality scores per node.
+
+## Details
+
+- `adjInput` — Adjacency matrix input.
+- `opts` — Centrality options.
+- Returns a `Promise` of the per-node scores.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await eigenvectorCentrality([[0, 1], [1, 0]])` resolves to the dominant-eigenvector scores.
+```
+
+## See Also
+
+`pageRank`.

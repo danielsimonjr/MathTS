@@ -23,3 +23,23 @@ romberg(f: ((x: never) => unknown) | NDNumericInput, a?: NumericOrUnit | RombOpt
 
 **See Also:** [`gaussQuad`](../g/gaussQuad.md) · [`parallelGaussQuad`](../p-1/parallelGaussQuad.md) · [`parallelRomberg`](../p-1/parallelRomberg.md) · [`simpson`](../s-2/simpson.md) · [`simpsonF64`](../s-2/simpsonF64.md) · [`trapz`](../t-1/trapz.md) · [`validateClosureSource`](../u-v/validateClosureSource.md)
 <!-- END GENERATED -->
+
+Romberg integration by Richardson extrapolation on the trapezoidal rule.
+
+## Details
+
+- `f` — Integrand callable.
+- `a`, `b` — Integration bounds.
+- `tol` — Error tolerance (default 1e-10).
+
+## Examples
+
+### Basic Examples
+
+```ts
+romberg(Math.sin, 0, Math.PI); // => 1.9999999999999996
+```
+
+## See Also
+
+`gaussQuad` uses fixed nodes instead.
