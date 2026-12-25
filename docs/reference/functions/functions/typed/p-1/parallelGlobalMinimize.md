@@ -35,3 +35,23 @@ function parallelGlobalMinimize(
 
 **See Also:** [`globalMinimize`](../g/globalMinimize.md) · [`leastSquares`](../l-2/leastSquares.md) · [`maximize`](../m-1/maximize.md) · [`minimize`](../m-1/minimize.md)
 <!-- END GENERATED -->
+
+Global minimization with multi-start Nelder-Mead restarts fanned across workers.
+
+## Details
+
+- `f`, [`bounds`](../../../statistics/descriptive-measures/a-c/bounds.md) — Objective (self-contained closure) and box bounds.
+- `opts` — `{ nHops, workerCount, seed }` plus minimize options.
+- Returns a `Promise<number[]>` for the best point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await parallelGlobalMinimize((x) => (x[0] - 1) ** 2 + (x[1] + 2) ** 2, [[-5, 5], [-5, 5]], { nHops: 16, workerCount: 4, seed: 42 })` resolves near [1, -2].
+```
+
+## See Also
+
+`globalMinimize` runs serially.

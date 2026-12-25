@@ -16,3 +16,23 @@ chebyshevApprox(f: (x: f64) => f64, a: f64, b: f64, n: i32 = 10): (x: f64) => f6
 
 **See Also:** [`linprog`](../l-3/linprog.md) · [`nullspace`](../n-2/nullspace.md) · [`padeApproximant`](../p-1/padeApproximant.md) · [`quadprog`](../q/quadprog.md) · [`rank`](../r-1/rank.md) · [`residue`](../r-1/residue.md) · [`solvePDE`](../s-2/solvePDE.md)
 <!-- END GENERATED -->
+
+Chebyshev interpolant of a function on an interval, returned as an evaluator.
+
+## Details
+
+- `f` — Function to approximate.
+- `a`, `b` — Interval.
+- `n` — Degree (default 10).
+
+## Examples
+
+### Basic Examples
+
+```ts
+chebyshevApprox((x) => x * x, 0, 1, 5)(0.5); // => 0.25
+```
+
+## See Also
+
+`chebyshevFit` fits data instead of a function.

@@ -17,3 +17,29 @@ quadprog(H: unknown, f: unknown, opts?: QuadprogOptions): QuadprogResult
 
 **See Also:** [`chebyshevApprox`](../c-2/chebyshevApprox.md) · [`linprog`](../l-3/linprog.md) · [`nullspace`](../n-2/nullspace.md) · [`padeApproximant`](../p-1/padeApproximant.md) · [`rank`](../r-1/rank.md) · [`residue`](../r-1/residue.md) · [`solvePDE`](../s-2/solvePDE.md)
 <!-- END GENERATED -->
+
+Quadratic programming: minimize a convex quadratic under linear constraints.
+
+## Details
+
+- `H` — Quadratic (Hessian) matrix.
+- `objective` — Linear objective vector.
+- `A`, `b`, `Aeq`, `beq` — Inequality and equality constraints.
+
+## Examples
+
+### Basic Examples
+
+```ts
+quadprog(
+  [
+    [2, 0],
+    [0, 2],
+  ],
+  [0, 0]
+); // => [0, 0]
+```
+
+## See Also
+
+[`linprog`](../l-3/linprog.md).

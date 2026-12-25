@@ -22,3 +22,24 @@ curvefit(f: UnitCurveModel, xs: NumericOrUnitVector, ys: NumericOrUnitVector, p0
 
 **See Also:** [`expfit`](../e-1/expfit.md) · [`logfit`](../l-4/logfit.md) · [`powerfit`](../p-3/powerfit.md)
 <!-- END GENERATED -->
+
+Least-squares fit of a parametric model to data (SciPy `curve_fit` style).
+
+## Details
+
+- `f` — Model `(parameters, x) => y`.
+- `p0` — Parameter guess.
+- `xs`, `ys` — Sample data.
+- `options` — `{ sigma, bounds, fullOutput }` and Unit-aware forms.
+
+## Examples
+
+### Basic Examples
+
+```ts
+curvefit((a, x) => a[0] * Math.exp(a[1] * x), [1, 1], [0, 1], [1, 2]); // => [1, 2]
+```
+
+## See Also
+
+[`expfit`](../e-1/expfit.md), [`logfit`](../l-4/logfit.md), and [`powerfit`](../p-3/powerfit.md) are the fixed models.

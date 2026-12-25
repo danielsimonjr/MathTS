@@ -20,3 +20,23 @@ findRoot(f: (x: never) => unknown, a: NumericOrUnit, b: NumericOrUnit, opts?: Fi
 
 **See Also:** [`linsolve`](../l-3/linsolve.md)
 <!-- END GENERATED -->
+
+Root of a function within a bracket, by Brent-style bracketing with residual and width tolerances.
+
+## Details
+
+- `f` — Function of one argument.
+- `a`, `b` — Bracket with a sign change.
+- `options` — `{ tol, xTol, method }`; `tol` bounds the residual (default 1e-12), and `xTol` the bracket width.
+
+## Examples
+
+### Basic Examples
+
+```ts
+findRoot((x) => x * x - 2, 1, 2); // => 1.4142135623730951
+```
+
+## See Also
+
+`realRoots` handles polynomials, [`linsolve`](../l-3/linsolve.md) solves linear systems.

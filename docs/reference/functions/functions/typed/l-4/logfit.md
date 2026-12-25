@@ -19,3 +19,22 @@ logfit(xs: readonly number[], ys: readonly number[], options: readonly number[] 
 
 **See Also:** [`curvefit`](../c-4/curvefit.md) · [`expfit`](../e-1/expfit.md) · [`powerfit`](../p-3/powerfit.md)
 <!-- END GENERATED -->
+
+Logarithmic fit `y = a*ln(x) + b`, or with `{ shift: true }` the Mathcad `y = a*ln(x + b) + c`.
+
+## Details
+
+- `xs`, `ys` — Sample data.
+- `options` — `{ shift: true }` fits the shifted three-parameter form.
+
+## Examples
+
+### Basic Examples
+
+```ts
+logfit([0, 1, 3, 7], [1, 3, 5, 7], { shift: true }); // => [2.885390081777927, 1, 0.9999999999999999]
+```
+
+## See Also
+
+[`expfit`](../e-1/expfit.md).

@@ -16,3 +16,24 @@ eventDetection(f: (t: f64, y: number[]) => number[], y0Input: ScientificVector, 
 
 **See Also:** [`odeAdaptiveStep`](../o/odeAdaptiveStep.md) · [`solveBVP`](../s-2/solveBVP.md) · [`solveODESystem`](../s-2/solveODESystem.md) · [`stiffODESolver`](../s-2/stiffODESolver.md)
 <!-- END GENERATED -->
+
+Integrate an ODE and return the state at each crossing of an event function.
+
+## Details
+
+- `f` — Right-hand side `(t, y) => dy/dt`.
+- `y0` — Initial state.
+- `tspan` — Integration interval.
+- `event` — Event function of `(t, y)`; zero crossings report.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// eventDetection((t, y) => [-y[0]], [1], [0, 1], (t, y) => y[0] - 0.5) reports the crossing times.
+```
+
+## See Also
+
+`solveODESystem` integrates without events.

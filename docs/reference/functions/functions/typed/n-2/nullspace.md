@@ -16,3 +16,24 @@ nullspace(AInput: NativeMatrixInput<number[][]>): number[][]
 
 **See Also:** [`chebyshevApprox`](../c-2/chebyshevApprox.md) · [`linprog`](../l-3/linprog.md) · [`padeApproximant`](../p-1/padeApproximant.md) · [`quadprog`](../q/quadprog.md) · [`rank`](../r-1/rank.md) · [`residue`](../r-1/residue.md) · [`solvePDE`](../s-2/solvePDE.md)
 <!-- END GENERATED -->
+
+Basis of the null space of a matrix.
+
+## Details
+
+- `A` — Coordinate matrix; each returned vector satisfies `A*v = 0`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+nullspace([
+  [1, 0],
+  [0, 0],
+]); // => [[0, 1]]
+```
+
+## See Also
+
+[`rank`](../r-1/rank.md) and `matrixRank`.

@@ -16,3 +16,22 @@ residue(numerator: ScientificVector, denominator: ScientificVector): { residues:
 
 **See Also:** [`chebyshevApprox`](../c-2/chebyshevApprox.md) · [`linprog`](../l-3/linprog.md) · [`nullspace`](../n-2/nullspace.md) · [`padeApproximant`](../p-1/padeApproximant.md) · [`quadprog`](../q/quadprog.md) · [`rank`](rank.md) · [`solvePDE`](../s-2/solvePDE.md)
 <!-- END GENERATED -->
+
+Partial-fraction residues and poles of a rational function given by coefficient arrays.
+
+## Details
+
+- `numerator`, `denominator` — Coefficient arrays.
+- Returns `{ residues, poles }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+residue([2], [1, -1]); // => { residues: [-2], poles: [1] }
+```
+
+## See Also
+
+[`apart`](../a-1/apart.md) (symbolic form).

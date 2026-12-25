@@ -18,3 +18,30 @@ solvePDE(pde: { alpha: NumericOrUnit }, domain: { L: NumericOrUnit; nx: i32; nt:
 
 **See Also:** [`chebyshevApprox`](../c-2/chebyshevApprox.md) · [`linprog`](../l-3/linprog.md) · [`nullspace`](../n-2/nullspace.md) · [`padeApproximant`](../p-1/padeApproximant.md) · [`quadprog`](../q/quadprog.md) · [`rank`](../r-1/rank.md) · [`residue`](../r-1/residue.md)
 <!-- END GENERATED -->
+
+Solve the 1-D heat equation with an explicit scheme on a fixed grid.
+
+## Details
+
+- `pde` — `{ alpha }` diffusivity.
+- `domain` — `{ L, nx, nt, T }` geometry and time steps.
+- `bc` — `{ left, right, initial }` boundary data.
+- `options` — `{ allowUnstable }` guards the CFL condition.
+- Returns `{ x, u }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const s = solvePDE(
+  { alpha: 1 },
+  { L: 1, nx: 3, nt: 2, T: 0.1 },
+  { left: 0, right: 0, initial: (x) => 1 }
+);
+s.x.length; // => 3
+```
+
+## See Also
+
+`odeAdaptiveStep` for ODEs.
