@@ -33,6 +33,33 @@ import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
+import * as parallel from '@danielsimonjr/mathts-parallel';
+import {
+  assertArrayData,
+  canUseSharedMemory,
+  canUseWasm,
+  chunkPairTyped,
+  chunkTyped,
+  createSharedBuffer,
+  createSharedFloat64Array,
+  forEachMultiIndex,
+  getCapabilities,
+  getPoolStats,
+  getWasmFeatures,
+  initWorkerWasm,
+  isSharedBuffer,
+  isWorkerWasmAvailable,
+  matmulSequential,
+  resolveDefaultWorkerScript,
+  tensordotRange,
+  toArrayData,
+  toFloat64Data,
+  toInt32Data,
+  transferArrayBuffer,
+  transferFloat64,
+  transferTypedArray,
+  viteDepsWorkerFallback,
+} from '@danielsimonjr/mathts-parallel';
 import * as plot from '@danielsimonjr/mathts-plot';
 import * as gpu from '@danielsimonjr/mathts-gpu';
 import * as workbook from '@danielsimonjr/mathts-workbook';
@@ -61,13 +88,13 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * Names available to every example block: the trigonometry (root and the `create*`
- * Names available to every example block: the trigonometry (root and the `create*`
  * trig factories of `/internal`), geometry, arithmetic, functions, gpu, autograd, matrix,
- * expression and plot exports, the core exports (root, `/internal`, `/factory-substrate`
- * and `/special`), the core numeric types (`Complex`, `BigNumber`, `Fraction`,
- * `DenseMatrix`, `SparseMatrix`, `Tensor`) and `typed` (the shared typed-function
- * instance), plus the package exports the package-root paged set binds (gpu for
- * `gpu/(root)`, autograd for `autograd/(root)`). When the root core surface and a core
+ * parallel, expression and plot exports, the core exports (root, `/internal`,
+ * `/factory-substrate` and `/special`), the core numeric types (`Complex`, `BigNumber`,
+ * `Fraction`, `DenseMatrix`, `SparseMatrix`, `Tensor`) and `typed` (the shared
+ * typed-function instance), plus the package exports the package-root paged set binds (gpu
+ * for `gpu/(root)`, autograd for `autograd/(root)`, parallel for its four wave-7 pairs).
+ * When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
  * written against it. The WASM module name space spreads in
  * first — the assembly package-root kernels of the wave-7 `assembly/*` pages — so the
@@ -86,6 +113,42 @@ const trigFactories = Object.fromEntries(
   Object.entries(trigInternal).filter(([name]) => name.startsWith('create'))
 );
 
+/**
+ * The wave-7 worker-pool surface of `@danielsimonjr/mathts-parallel`, read as one object
+ * instead of spread into the scope: the base namespace also exports `bitAnd`, `bitOr`,
+ * `shouldParallelize` and friends, and a full spread would shadow the same-named functions
+ * the earlier-wave pages document.
+ *
+ * Only the names of the `parallel/workerpool` reference pages enter the scope; each example
+ * calls a function of this object by its own name.
+ */
+const parallelWorker = {
+  assertArrayData,
+  canUseSharedMemory,
+  canUseWasm,
+  chunkPairTyped,
+  chunkTyped,
+  createSharedBuffer,
+  createSharedFloat64Array,
+  forEachMultiIndex,
+  getCapabilities,
+  getPoolStats,
+  getWasmFeatures,
+  initWorkerWasm,
+  isSharedBuffer,
+  isWorkerWasmAvailable,
+  matmulSequential,
+  resolveDefaultWorkerScript,
+  tensordotRange,
+  toArrayData,
+  toFloat64Data,
+  toInt32Data,
+  transferArrayBuffer,
+  transferFloat64,
+  transferTypedArray,
+  viteDepsWorkerFallback,
+};
+
 const scope = {
   // Spread first: the later package spreads keep overriding every JS-side name, and the
   // `wasm` key below keeps the name space addressable directly for the assembly pages.
@@ -96,6 +159,11 @@ const scope = {
   // autograd exports spread as bare names; `derivative` and `jacobian` are NOT spread,
   // so the functions-package exports those two names resolve as before.
   autograd,
+  // The parallel surface joins first: the ten names it shares with the arithmetic
+  // pool-lifecycle and the typed bitwise dispatch (bitAnd, bitNot, bitOr, bitXor,
+  // leftShift, rightArithShift, rightLogShift, shouldParallelize, initializePool,
+  // terminatePool) keep the earlier binding, and examples are written against it.
+  ...parallel,
   ...coreInternal,
   ...coreFactorySubstrate,
   ...coreSpecial,
@@ -119,6 +187,7 @@ const scope = {
   ...Object.fromEntries(
     Object.entries(autograd).filter(([name]) => name !== 'derivative' && name !== 'jacobian')
   ),
+  ...parallelWorker,
   DenseMatrix,
   SparseMatrix,
   BigNumber,
@@ -126,6 +195,10 @@ const scope = {
   Fraction,
   Tensor,
   typed,
+  // The two package namespaces as objects: a page whose name another package exports
+  // under the same spelling (the `compile` / `parse` pair of expression and functions)
+  // qualifies through it, because a bare name in an example fence reads the last spread.
+  expr,
   wasm, // own key: the assembly pages call wasm.<name> for names a JS package exports too
 };
 

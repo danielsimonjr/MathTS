@@ -54,25 +54,30 @@ const END = '<!-- END GENERATED -->';
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
  * `gpu` package root; wave 7 the AssemblyScript package-root categories `assembly/(root)`,
  * `assembly/ops`, `assembly/array-kernels`, `assembly/matrix-kernels` and
- * `assembly/types` (#3020), the plot categories `charts`, `three` and `render` through the
- * package-root surface, and the `autograd` package root, whose AD entry points
+ * `assembly/types` (#3020), the four parallel pairs — `(root)`, `operations`,
+ * `strategies` and `workerpool` — whose records carry the package-root surface only, the
+ * plot categories `charts`, `three` and `render` through the package-root surface, and the
+ * `autograd` package root, whose AD entry points
  * `derivative`, `forwardDiagonalGrad`, `forwardGrad`, `grad`, `jacobian`, `reverseGrad` and
  * `valueAndGrad` are exported only by the package root (#3020). Wave 7 also pages the
  * package-root surface of `matrix` — the
  * four pairs `(root)`, `backends`, `operations` and `types` — and pages the `gpu/(root)`
- * package-root surface the gpu lane left (both lanes' pairs sit in
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES}). Add a new pair to extend the pages
+ * package-root surface the gpu lane left (all
+ * lanes' pairs sit in {@link PACKAGE_ROOT_PAGED_CATEGORIES}). Add a new pair to extend the pages
  * to another category. A pair of {@link PACKAGE_ROOT_PAGED_CATEGORIES} pages only the
  * names the matching list of {@link PACKAGE_ROOT_PAGED_NAMES_FILE} holds, so a wave pages
  * exactly the names its inventory recorded as unlinked.
  *
- * Wave 7 pages the plot categories `charts`, `three` and `render` and the `core` pairs
- * through the package-root surface: the pairs join {@link CATEGORIES} and
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES} together (a pair in that set pages a record's
- * package-root surface). `functions/numeric` gains its two publicly re-exported
- * `create*` names (`createMesh` / `createSpace`, see the listing exception on the
- * {@link selectedFunctions} factory exclusion) without joining that set, because both
- * names are public through a package root that re-exports them.
+ * Wave 7 adds the expression package root pairs: `expression/compiler`,
+ * `expression/evaluator`, `expression/node` and `expression/worksheet` (#3020); the
+ * `expression/scalar-tree` pair is already listed, and its package-root surface joins
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}. Wave 7 pages the plot categories `charts`,
+ * `three` and `render` and the `core` pairs through the package-root surface: the pairs
+ * join {@link CATEGORIES} and {@link PACKAGE_ROOT_PAGED_CATEGORIES} together (a pair in
+ * that set pages a record's package-root surface). `functions/numeric` gains its two
+ * publicly re-exported `create*` names (`createMesh` / `createSpace`, see the listing
+ * exception on the {@link selectedFunctions} factory exclusion) without joining that
+ * set, because both names are public through a package root that re-exports them.
  *
  * Wave 7 also pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
  * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
@@ -90,8 +95,11 @@ const END = '<!-- END GENERATED -->';
  * the listed-name gate of the
  * statistics categories: a wave-6 statistics record whose public listing sits under
  * `@danielsimonjr/mathts-functions` now pages through the functions-export set (see
- * {@link selectedFunctions}). Wave 7 also pages the four `workbook` categories joined to
- * this list, whose records carry the package-root surface only (#3020).
+ * {@link selectedFunctions}). That wave also pages the worker-pool surface
+ * of `@danielsimonjr/mathts-parallel` as `parallel/workerpool`, which joins {@link CATEGORIES}
+ * and {@link PACKAGE_ROOT_PAGED_CATEGORIES}, so the package-root-only records of the
+ * worker-pool surface take their pages. Wave 7 also pages the four `workbook` categories
+ * joined to this list, whose records carry the package-root surface only (#3020).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -177,6 +185,10 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'parallel/(root)',
+  'parallel/operations',
+  'parallel/strategies',
+  'parallel/workerpool',
   'matrix/backends',
   'assembly/(root)',
   'assembly/ops',
@@ -187,6 +199,10 @@ export const CATEGORIES = [
   'core/error',
   'core/function-registry',
   'core/typed-function',
+  'expression/compiler',
+  'expression/evaluator',
+  'expression/node',
+  'expression/worksheet',
   'workbook/(root)',
   'workbook/document',
   'workbook/execution',
@@ -195,6 +211,7 @@ export const CATEGORIES = [
   'plot/three',
   'plot/render',
   'autograd/(root)',
+  'parallel/workerpool',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -281,25 +298,33 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Wave 7 pages the AssemblyScript package-root
+ * that page would have no link to it. Wave 7 adds the five expression pairs of
+ * `@danielsimonjr/mathts-expression` (#3020), pages the AssemblyScript package-root
  * categories of `@danielsimonjr/mathts-wasm` (#3020): every record of these categories is
  * a package-root export and the public API index lists every paged name in the
  * `## @danielsimonjr/mathts-wasm` section, gated by the committed
- * {@link PACKAGE_ROOT_PAGED_NAMES_FILE} lists. Wave 7 also pages the package-root surface
- * of `matrix` — its four pairs `(root)`, `backends`, `operations` and `types` — the three
- * plot pairs of `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES`, whose records carry only the
- * package-root surface, and adds the `gpu` package root (#3020, gpu lane merge #3086),
- * whose 18 records are package-root-only (the gpu package ships no `functions` export).
- * Wave 7 lists the seven `core` pairs whose package-root-only surface of
- * `@danielsimonjr/mathts-core` pages through this set (#3020), and the `autograd` package
- * root, whose AD entry points `derivative`, `forwardDiagonalGrad`, `forwardGrad`, `grad`,
- * `jacobian`, `reverseGrad` and `valueAndGrad` are listed only under the
- * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`, and the `(root)`,
- * `document`, `execution` and `render` categories of `@danielsimonjr/mathts-workbook`,
- * whose records carry the package-root surface only. A package-root-only record of one of
- * these pairs takes a page only when `docs/api/API.md` lists the name for the record's
- * package root, because these pages are authored for the package-root export set. A pair
- * in this set also keeps the listed-name gate of
+ * {@link PACKAGE_ROOT_PAGED_NAMES_FILE} lists. Wave 7 also pages the package-root surface of
+ * `matrix` — its four pairs `(root)`, `backends`, `operations` and `types` — the three plot
+ * pairs of `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES`, whose records carry only the
+ * package-root surface, and adds the `gpu` package root (#3020, gpu lane merge #3086), whose
+ * 18 records are package-root-only (the gpu package ships no `functions` export). Wave 7
+ * also lists the four parallel pairs (#3020): `(root)`, `operations`, `strategies` and
+ * `workerpool`, whose records carry the package-root surface only (`functionsExport` is
+ * false), so they page nothing without an entry here. Wave 7 further lists the seven `core`
+ * pairs that carry the package-root-only surface of `@danielsimonjr/mathts-core` (#3020):
+ * `core/config`, `core/error`, `core/function-registry` and `core/typed-function` join this
+ * list, and `core/factory-substrate` already sat in it (the five unlisted
+ * `core/factory-substrate` pages stayed selected). From the autograd merge (#3090) the
+ * `autograd` package root is here too: its AD entry points `derivative`,
+ * `forwardDiagonalGrad`, `forwardGrad`, `grad`, `jacobian`, `reverseGrad` and
+ * `valueAndGrad` are listed only under the
+ * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`. Wave 7 also pages the
+ * `(root)`, `document`, `execution` and `render` categories of
+ * `@danielsimonjr/mathts-workbook`, whose records carry the package-root surface only. A
+ * package-root-only
+ * record of one of these pairs takes a page only when `docs/api/API.md` lists the name for
+ * the record's package root, because these pages are authored for the package-root export
+ * set. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES} and the still-unlinked gate of
  * {@link pagePairIndex}, and it keeps the functions-export coverage its earlier wave gave
  * (the five unlisted `core/factory-substrate` pages stayed selected). A wave-6 statistics
@@ -316,9 +341,11 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * another record of any package already pages (a wave's `functionsExport` selection, for
  * example the type guards of `core/typed-function` that `core/type-guards` and other
  * categories page, or a functions-export record of another package such as `norm2` of
- * `functions/typed`) is skipped. {@link selectedFunctions} does the skip, and the pages
- * root stays name-unique — the invariant the public API index's plain-name fallback
- * (`buildPageIndexMap`) depends on.
+ * `functions/typed`, or the `initializePool` / `terminatePool` of `arithmetic/arith-dispatch`,
+ * which page the same-named parallel `workerpool` records' names from there, so those two
+ * parallel records take no page) is skipped. {@link selectedFunctions} does the skip in its
+ * package-root pass, and the pages root stays name-unique — the invariant the public API
+ * index's plain-name fallback (`buildPageIndexMap`) depends on.
  */
 /**
  * The wave-7 plot pairs of {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the package-root surfaces
@@ -333,11 +360,20 @@ export const PLOT_PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
 ]);
 
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'expression/scalar-tree',
+  'expression/compiler',
+  'expression/evaluator',
+  'expression/node',
+  'expression/worksheet',
   'matrix/(root)',
   'matrix/backends',
   'matrix/operations',
   'matrix/types',
   'gpu/(root)',
+  'parallel/(root)',
+  'parallel/operations',
+  'parallel/strategies',
+  'parallel/workerpool',
   'assembly/(root)',
   'assembly/ops',
   'assembly/array-kernels',
@@ -356,6 +392,7 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'workbook/render',
   ...PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
   'autograd/(root)',
+  'parallel/workerpool',
 ]);
 
 /** File holding the package-root names each wave pages, keyed by workspace directory. */
@@ -632,10 +669,22 @@ export function pagePairIndex(pagesRoot = PAGES_ROOT) {
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
  * pair is the precedent).
  *
+ * A package-root-paged record whose name a functions-export record of another package already
+ * pages gets no page: the public API index already links that name to the functions-export
+ * page (the `evaluate` and `parse` rows of the `@danielsimonjr/mathts-expression` section),
+ * so a second page would be an unlinked duplicate. The other record must carry a
+ * `functionsExport` surface, so a record of a category no wave covers never suppresses one.
+ *
  * A record the inventory could not place (the AssemblyScript runtime functions of
  * `@danielsimonjr/mathts-wasm`) is resolved first, by {@link resolveUnresolvedRecord}: the
  * public API index lists the name under one package section, and the record pages as a
  * package-root export of that package.
+ *
+ * A package-root record of a pair in {@link PACKAGE_ROOT_PAGED_CATEGORIES} whose name another
+ * package already exposes through the functions export is skipped: that name pages from its
+ * owning package's record, the public name takes one page, and the API.md rows keep linking
+ * there (`initializePool` and `terminatePool` — the arithmetic `arith-dispatch` records page
+ * them; the same-named parallel `workerpool` records of a different pool add none).
  *
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
