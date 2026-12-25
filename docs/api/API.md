@@ -467,7 +467,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`fsum`](../reference/functions/arithmetic/arith-dispatch/a-l/fsum.md) · function · `(args_0: Float64Array<ArrayBufferLike>): number`
 - [`gcd`](../reference/functions/arithmetic/arith-dispatch/a-l/gcd.md) · function · `(a: number, b: number, ...rest: number[]): number`
 - [`getComputePool`](../reference/functions/arithmetic/arith-dispatch/a-l/getComputePool.md) · function · `(): ComputePool`
-- [`initializePool`](../reference/functions/arithmetic/arith-dispatch/a-l/initializePool.md) · function · `(): Promise<void>`
+- [`initializePool`](functions.md) · function · `(): Promise<void>`
 - [`larger`](../reference/functions/arithmetic/arith-dispatch/a-l/larger.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`largerEq`](../reference/functions/arithmetic/arith-dispatch/a-l/largerEq.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`lcm`](../reference/functions/arithmetic/arith-dispatch/a-l/lcm.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
@@ -489,7 +489,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`outer`](../reference/functions/arithmetic/arith-dispatch/m-s/outer.md) · function · `(a: ArrayLike<number>, b: ArrayLike<number>, opts: { shape: '2d'; }): number[][]`
 - [`pow`](../reference/functions/arithmetic/arith-dispatch/m-s/pow.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber | Complex`
 - [`round`](../reference/functions/arithmetic/arith-dispatch/m-s/round.md) · function · `(args_0: BigNumber): BigNumber`
-- [`shouldParallelize`](../reference/functions/arithmetic/arith-dispatch/m-s/shouldParallelize.md) · function · `(elementCount: i32): boolean`
+- [`shouldParallelize`](functions.md) · function · `(elementCount: i32): boolean`
 - [`sign`](../reference/functions/arithmetic/arith-dispatch/m-s/sign.md) · function · `(args_0: BigNumber): BigNumber`
 - [`sinh`](../reference/functions/arithmetic/arith-dispatch/m-s/sinh.md) · function · `(a: number): number`
 - [`smaller`](../reference/functions/arithmetic/arith-dispatch/m-s/smaller.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
@@ -500,7 +500,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`subtract`](../reference/functions/arithmetic/arith-dispatch/m-s/subtract.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`sum`](../reference/functions/arithmetic/arith-dispatch/m-s/sum.md) · function · `(...args: unknown[]): unknown`
 - [`tanh`](../reference/functions/arithmetic/arith-dispatch/t-v/tanh.md) · function · `(a: number): number`
-- [`terminatePool`](../reference/functions/arithmetic/arith-dispatch/t-v/terminatePool.md) · function · `(): Promise<void>`
+- [`terminatePool`](functions.md) · function · `(): Promise<void>`
 - [`transpose`](../reference/functions/arithmetic/arith-dispatch/t-v/transpose.md) · function · `(data: Float64Array, rows: i32, cols: i32): Float64Array`
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · function · `(args_0: BigNumber): BigNumber`
 - [`unaryPlus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryPlus.md) · function · `(args_0: BigNumber): BigNumber`
@@ -8238,109 +8238,109 @@ Root exports: 98. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`ComputePool`](parallel.md) · class · `new (config?: Partial<ComputePoolConfig>)`
 - [`DEFAULT_POOL_CONFIG`](parallel.md) · constant
 - [`DEFAULT_THRESHOLD_BY_OP`](parallel.md) · constant
-- [`resolveOpThreshold`](parallel.md) · function · `(t: OpThreshold): number`
+- [`resolveOpThreshold`](<../reference/functions/parallel/(root)/r/resolveOpThreshold.md>) · function · `(t: OpThreshold): number`
 - [`WorkerPool`](parallel.md) · class · `new (workerScript: string, maxWorkers?: number, options?: WorkerPoolOptions)`
 
 ### operations (47)
 
-- [`bitAnd`](../reference/functions/functions/typed/b-1/bitAnd.md) · function · `(a: Int32Array, b: Int32Array, options?: ChunkOptions): Int32Array`
-- [`bitNot`](../reference/functions/functions/typed/b-2/bitNot.md) · function · `(a: Int32Array, options?: ChunkOptions): Int32Array`
-- [`bitOr`](../reference/functions/functions/typed/b-2/bitOr.md) · function · `(a: Int32Array, b: Int32Array, options?: ChunkOptions): Int32Array`
-- [`bitXor`](../reference/functions/functions/typed/b-2/bitXor.md) · function · `(a: Int32Array, b: Int32Array, options?: ChunkOptions): Int32Array`
-- [`leftShift`](../reference/functions/functions/typed/l-2/leftShift.md) · function · `(a: Int32Array, b: Int32Array | number, options?: ChunkOptions): Int32Array`
-- [`parallelAbs`](parallel.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelAdd`](parallel.md) · function · `(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelCos`](parallel.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelCount`](parallel.md) · function · `<T>(data: T[], predicate?: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<number>>`
-- [`parallelDistance`](parallel.md) · function · `(a: Float64Array, b: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
-- [`parallelDivide`](parallel.md) · function · `(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelDot`](parallel.md) · function · `(a: Float64Array, b: Float64Array, options?: MatmulOptions): Promise<ParallelResult<number>>`
-- [`parallelElementwise`](parallel.md) · function · `(a: Float64Array, b: Float64Array, op: 'add' | 'subtract' | 'multiply' | 'divide', options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelEvery`](parallel.md) · function · `<T>(data: T[], predicate: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<boolean>>`
-- [`parallelExp`](parallel.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelFilter`](parallel.md) · function · `<T>(data: T[], predicate: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<T[]>>`
-- [`parallelFind`](parallel.md) · function · `<T>(data: T[], predicate: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<{ found: boolean; value?: T; index?: number; }>>`
-- [`parallelForEach`](parallel.md) · function · `<T>(data: T[], fn: (item: T) => void, options?: MapOptions): Promise<ParallelResult<void[]>>`
-- [`parallelHistogram`](parallel.md) · function · `(data: Float64Array, bins: number, min?: number, max?: number, options?: ReduceOptions): Promise<ParallelResult<number[]>>`
-- [`parallelLog`](parallel.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelMap`](parallel.md) · function · `<T, R>(data: T[], fn: (item: T) => R, options?: MapOptions): Promise<ParallelResult<R[]>>`
-- [`parallelMatmul`](parallel.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number, options?: MatmulOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelMatvec`](parallel.md) · function · `(matrix: Float64Array, rows: number, cols: number, vector: Float64Array, options?: MatmulOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelMax`](parallel.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
-- [`parallelMean`](parallel.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
-- [`parallelMin`](parallel.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
-- [`parallelMinMax`](parallel.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<{ min: number; max: number; minIdx: number; maxIdx: number; }>>`
-- [`parallelMultiply`](parallel.md) · function · `(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelNegate`](parallel.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelNorm`](parallel.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
-- [`parallelOuter`](parallel.md) · function · `(a: Float64Array, b: Float64Array, options?: MatmulOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelReduce`](parallel.md) · function · `<T, R>(data: T[], fn: (acc: R, item: T) => R, initial: R, options?: ReduceOptions): Promise<ParallelResult<R>>`
-- [`parallelScale`](parallel.md) · function · `(data: Float64Array, scalar: number, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelSin`](parallel.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelSome`](parallel.md) · function · `<T>(data: T[], predicate: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<boolean>>`
-- [`parallelSort`](parallel.md) · function · `<T>(data: T[], compare?: (a: T, b: T) => number, options?: MapOptions): Promise<ParallelResult<T[]>>`
-- [`parallelSqrt`](parallel.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelSquare`](parallel.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelStd`](parallel.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
-- [`parallelSubtract`](parallel.md) · function · `(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelSum`](parallel.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
-- [`parallelTan`](parallel.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelTranspose`](parallel.md) · function · `(data: Float64Array, rows: number, cols: number, options?: MatmulOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelUnary`](parallel.md) · function · `(data: Float64Array, fn: 'abs' | 'sqrt' | 'exp' | 'log' | 'sin' | 'cos' | 'tan' | 'negate' | 'square', options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
-- [`parallelVariance`](parallel.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<{ mean: number; variance: number; std: number; }>>`
-- [`rightArithShift`](../reference/functions/functions/typed/r-1/rightArithShift.md) · function · `(a: Int32Array, b: Int32Array | number, options?: ChunkOptions): Int32Array`
-- [`rightLogShift`](../reference/functions/functions/typed/r-2/rightLogShift.md) · function · `(a: Int32Array, b: Int32Array | number, options?: ChunkOptions): Int32Array`
+- [`bitAnd`](../reference/functions/parallel/operations/b-l/bitAnd.md) · function · `(a: Int32Array, b: Int32Array, options?: ChunkOptions): Int32Array`
+- [`bitNot`](../reference/functions/parallel/operations/b-l/bitNot.md) · function · `(a: Int32Array, options?: ChunkOptions): Int32Array`
+- [`bitOr`](../reference/functions/parallel/operations/b-l/bitOr.md) · function · `(a: Int32Array, b: Int32Array, options?: ChunkOptions): Int32Array`
+- [`bitXor`](../reference/functions/parallel/operations/b-l/bitXor.md) · function · `(a: Int32Array, b: Int32Array, options?: ChunkOptions): Int32Array`
+- [`leftShift`](../reference/functions/parallel/operations/b-l/leftShift.md) · function · `(a: Int32Array, b: Int32Array | number, options?: ChunkOptions): Int32Array`
+- [`parallelAbs`](../reference/functions/parallel/operations/p-1/parallelAbs.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelAdd`](../reference/functions/parallel/operations/p-1/parallelAdd.md) · function · `(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelCos`](../reference/functions/parallel/operations/p-1/parallelCos.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelCount`](../reference/functions/parallel/operations/p-1/parallelCount.md) · function · `<T>(data: T[], predicate?: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<number>>`
+- [`parallelDistance`](../reference/functions/parallel/operations/p-1/parallelDistance.md) · function · `(a: Float64Array, b: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
+- [`parallelDivide`](../reference/functions/parallel/operations/p-1/parallelDivide.md) · function · `(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelDot`](../reference/functions/parallel/operations/p-1/parallelDot.md) · function · `(a: Float64Array, b: Float64Array, options?: MatmulOptions): Promise<ParallelResult<number>>`
+- [`parallelElementwise`](../reference/functions/parallel/operations/p-1/parallelElementwise.md) · function · `(a: Float64Array, b: Float64Array, op: 'add' | 'subtract' | 'multiply' | 'divide', options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelEvery`](../reference/functions/parallel/operations/p-1/parallelEvery.md) · function · `<T>(data: T[], predicate: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<boolean>>`
+- [`parallelExp`](../reference/functions/parallel/operations/p-1/parallelExp.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelFilter`](../reference/functions/parallel/operations/p-1/parallelFilter.md) · function · `<T>(data: T[], predicate: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<T[]>>`
+- [`parallelFind`](../reference/functions/parallel/operations/p-1/parallelFind.md) · function · `<T>(data: T[], predicate: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<{ found: boolean; value?: T; index?: number; }>>`
+- [`parallelForEach`](../reference/functions/parallel/operations/p-1/parallelForEach.md) · function · `<T>(data: T[], fn: (item: T) => void, options?: MapOptions): Promise<ParallelResult<void[]>>`
+- [`parallelHistogram`](../reference/functions/parallel/operations/p-1/parallelHistogram.md) · function · `(data: Float64Array, bins: number, min?: number, max?: number, options?: ReduceOptions): Promise<ParallelResult<number[]>>`
+- [`parallelLog`](../reference/functions/parallel/operations/p-1/parallelLog.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelMap`](../reference/functions/parallel/operations/p-1/parallelMap.md) · function · `<T, R>(data: T[], fn: (item: T) => R, options?: MapOptions): Promise<ParallelResult<R[]>>`
+- [`parallelMatmul`](../reference/functions/parallel/operations/p-1/parallelMatmul.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number, options?: MatmulOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelMatvec`](../reference/functions/parallel/operations/p-1/parallelMatvec.md) · function · `(matrix: Float64Array, rows: number, cols: number, vector: Float64Array, options?: MatmulOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelMax`](../reference/functions/parallel/operations/p-1/parallelMax.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
+- [`parallelMean`](../reference/functions/parallel/operations/p-1/parallelMean.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
+- [`parallelMin`](../reference/functions/parallel/operations/p-1/parallelMin.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
+- [`parallelMinMax`](../reference/functions/parallel/operations/p-1/parallelMinMax.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<{ min: number; max: number; minIdx: number; maxIdx: number; }>>`
+- [`parallelMultiply`](../reference/functions/parallel/operations/p-1/parallelMultiply.md) · function · `(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelNegate`](../reference/functions/parallel/operations/p-1/parallelNegate.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelNorm`](../reference/functions/parallel/operations/p-1/parallelNorm.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
+- [`parallelOuter`](../reference/functions/parallel/operations/p-2/parallelOuter.md) · function · `(a: Float64Array, b: Float64Array, options?: MatmulOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelReduce`](../reference/functions/parallel/operations/p-2/parallelReduce.md) · function · `<T, R>(data: T[], fn: (acc: R, item: T) => R, initial: R, options?: ReduceOptions): Promise<ParallelResult<R>>`
+- [`parallelScale`](../reference/functions/parallel/operations/p-2/parallelScale.md) · function · `(data: Float64Array, scalar: number, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelSin`](../reference/functions/parallel/operations/p-2/parallelSin.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelSome`](../reference/functions/parallel/operations/p-2/parallelSome.md) · function · `<T>(data: T[], predicate: (item: T) => boolean, options?: MapOptions): Promise<ParallelResult<boolean>>`
+- [`parallelSort`](../reference/functions/parallel/operations/p-2/parallelSort.md) · function · `<T>(data: T[], compare?: (a: T, b: T) => number, options?: MapOptions): Promise<ParallelResult<T[]>>`
+- [`parallelSqrt`](../reference/functions/parallel/operations/p-2/parallelSqrt.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelSquare`](../reference/functions/parallel/operations/p-2/parallelSquare.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelStd`](../reference/functions/parallel/operations/p-2/parallelStd.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
+- [`parallelSubtract`](../reference/functions/parallel/operations/p-2/parallelSubtract.md) · function · `(a: Float64Array, b: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelSum`](../reference/functions/parallel/operations/p-2/parallelSum.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<number>>`
+- [`parallelTan`](../reference/functions/parallel/operations/p-2/parallelTan.md) · function · `(data: Float64Array, options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelTranspose`](../reference/functions/parallel/operations/p-2/parallelTranspose.md) · function · `(data: Float64Array, rows: number, cols: number, options?: MatmulOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelUnary`](../reference/functions/parallel/operations/p-2/parallelUnary.md) · function · `(data: Float64Array, fn: 'abs' | 'sqrt' | 'exp' | 'log' | 'sin' | 'cos' | 'tan' | 'negate' | 'square', options?: ElementwiseOptions): Promise<ParallelResult<Float64Array>>`
+- [`parallelVariance`](../reference/functions/parallel/operations/p-2/parallelVariance.md) · function · `(data: Float64Array, options?: ReduceOptions): Promise<ParallelResult<{ mean: number; variance: number; std: number; }>>`
+- [`rightArithShift`](../reference/functions/parallel/operations/r/rightArithShift.md) · function · `(a: Int32Array, b: Int32Array | number, options?: ChunkOptions): Int32Array`
+- [`rightLogShift`](../reference/functions/parallel/operations/r/rightLogShift.md) · function · `(a: Int32Array, b: Int32Array | number, options?: ChunkOptions): Int32Array`
 
 ### strategies (14)
 
-- [`calculateChunks`](parallel.md) · function · `(elementCount: number, category?: OperationCategory): number`
-- [`calculateOptimalChunks`](parallel.md) · function · `(totalElements: number, options?: ChunkOptions): number`
-- [`chunkArray`](parallel.md) · function · `<T>(data: T[], options?: ChunkOptions): ChunkResult<T[]>`
-- [`chunkFloat64Array`](parallel.md) · function · `(data: Float64Array, options?: ChunkOptions): ChunkResult<Float64Array>`
+- [`calculateChunks`](../reference/functions/parallel/strategies/c-s/calculateChunks.md) · function · `(elementCount: number, category?: OperationCategory): number`
+- [`calculateOptimalChunks`](../reference/functions/parallel/strategies/c-s/calculateOptimalChunks.md) · function · `(totalElements: number, options?: ChunkOptions): number`
+- [`chunkArray`](../reference/functions/parallel/strategies/c-s/chunkArray.md) · function · `<T>(data: T[], options?: ChunkOptions): ChunkResult<T[]>`
+- [`chunkFloat64Array`](../reference/functions/parallel/strategies/c-s/chunkFloat64Array.md) · function · `(data: Float64Array, options?: ChunkOptions): ChunkResult<Float64Array>`
 - [`DEFAULT_THRESHOLDS`](parallel.md) · constant
-- [`dispatch`](parallel.md) · function · `(elementCount: number, category?: OperationCategory): DispatchResult`
-- [`mergeArrayChunks`](parallel.md) · function · `<T>(chunks: T[][]): T[]`
-- [`mergeFloat64Chunks`](parallel.md) · function · `(chunks: Float64Array[]): Float64Array`
-- [`partition2D`](parallel.md) · function · `(rows: number, cols: number, options?: ChunkOptions): Array<[number, number, number, number]>`
-- [`partitionRange`](parallel.md) · function · `(start: number, end: number, options?: ChunkOptions): Array<[number, number]>`
+- [`dispatch`](../reference/functions/parallel/strategies/c-s/dispatch.md) · function · `(elementCount: number, category?: OperationCategory): DispatchResult`
+- [`mergeArrayChunks`](../reference/functions/parallel/strategies/c-s/mergeArrayChunks.md) · function · `<T>(chunks: T[][]): T[]`
+- [`mergeFloat64Chunks`](../reference/functions/parallel/strategies/c-s/mergeFloat64Chunks.md) · function · `(chunks: Float64Array[]): Float64Array`
+- [`partition2D`](../reference/functions/parallel/strategies/c-s/partition2D.md) · function · `(rows: number, cols: number, options?: ChunkOptions): Array<[number, number, number, number]>`
+- [`partitionRange`](../reference/functions/parallel/strategies/c-s/partitionRange.md) · function · `(start: number, end: number, options?: ChunkOptions): Array<[number, number]>`
 - [`shouldChunkParallelize`](parallel.md) · alias · `(elementCount: number, threshold?: number): boolean`
-- [`shouldParallelize`](../reference/functions/arithmetic/arith-dispatch/m-s/shouldParallelize.md) · function · `(elementCount: number, category?: OperationCategory): boolean`
+- [`shouldParallelize`](../reference/functions/parallel/strategies/c-s/shouldParallelize.md) · function · `(elementCount: number, category?: OperationCategory): boolean`
 - [`thresholdDispatcher`](parallel.md) · constant
 - [`ThresholdDispatcher`](parallel.md) · class · `new (thresholds?: Partial<ThresholdConfig>, pool?: ComputePool)`
 
 ### workerpool (31)
 
-- [`assertArrayData`](parallel.md) · function · `(op: string, x: unknown): void`
-- [`canUseSharedMemory`](parallel.md) · function · `(): boolean`
-- [`canUseWasm`](parallel.md) · function · `(): boolean`
-- [`chunkPairTyped`](parallel.md) · function · `<T extends Float64Array | Int32Array>(a: T, b: T, chunkSize: number): [T, T][]`
-- [`chunkTyped`](parallel.md) · function · `<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[]`
-- [`createSharedBuffer`](parallel.md) · function · `(byteLength: number): SharedArrayBuffer`
-- [`createSharedFloat64Array`](parallel.md) · function · `(length: number): Float64Array`
+- [`assertArrayData`](../reference/functions/parallel/workerpool/a-t/assertArrayData.md) · function · `(op: string, x: unknown): void`
+- [`canUseSharedMemory`](../reference/functions/parallel/workerpool/a-t/canUseSharedMemory.md) · function · `(): boolean`
+- [`canUseWasm`](../reference/functions/parallel/workerpool/a-t/canUseWasm.md) · function · `(): boolean`
+- [`chunkPairTyped`](../reference/functions/parallel/workerpool/a-t/chunkPairTyped.md) · function · `<T extends Float64Array | Int32Array>(a: T, b: T, chunkSize: number): [T, T][]`
+- [`chunkTyped`](../reference/functions/parallel/workerpool/a-t/chunkTyped.md) · function · `<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[]`
+- [`createSharedBuffer`](../reference/functions/parallel/workerpool/a-t/createSharedBuffer.md) · function · `(byteLength: number): SharedArrayBuffer`
+- [`createSharedFloat64Array`](../reference/functions/parallel/workerpool/a-t/createSharedFloat64Array.md) · function · `(length: number): Float64Array`
 - [`DEFAULT_WORKER_CONFIG`](parallel.md) · constant
-- [`forEachMultiIndex`](parallel.md) · function · `(sizes: readonly number[], cb: (idx: number[]) => void): void`
-- [`getCapabilities`](parallel.md) · function · `(): WorkerpoolCapabilities`
-- [`getPoolStats`](parallel.md) · function · `(): PoolStats`
-- [`getWasmFeatures`](parallel.md) · function · `(): WasmFeatureStatus | null`
-- [`initializePool`](../reference/functions/arithmetic/arith-dispatch/a-l/initializePool.md) · function · `(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>`
-- [`initWorkerWasm`](parallel.md) · function · `(): Promise<WasmFeatureStatus | null>`
-- [`isSharedBuffer`](parallel.md) · type-guard · `(value: unknown): value is SharedArrayBuffer | ArrayBufferView`
-- [`isWorkerWasmAvailable`](parallel.md) · function · `(): boolean`
+- [`forEachMultiIndex`](../reference/functions/parallel/workerpool/a-t/forEachMultiIndex.md) · function · `(sizes: readonly number[], cb: (idx: number[]) => void): void`
+- [`getCapabilities`](../reference/functions/parallel/workerpool/a-t/getCapabilities.md) · function · `(): WorkerpoolCapabilities`
+- [`getPoolStats`](../reference/functions/parallel/workerpool/a-t/getPoolStats.md) · function · `(): PoolStats`
+- [`getWasmFeatures`](../reference/functions/parallel/workerpool/a-t/getWasmFeatures.md) · function · `(): WasmFeatureStatus | null`
+- [`initializePool`](../reference/functions/parallel/workerpool/a-t/initializePool.md) · function · `(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>`
+- [`initWorkerWasm`](../reference/functions/parallel/workerpool/a-t/initWorkerWasm.md) · function · `(): Promise<WasmFeatureStatus | null>`
+- [`isSharedBuffer`](../reference/functions/parallel/workerpool/a-t/isSharedBuffer.md) · type-guard · `(value: unknown): value is SharedArrayBuffer | ArrayBufferView`
+- [`isWorkerWasmAvailable`](../reference/functions/parallel/workerpool/a-t/isWorkerWasmAvailable.md) · function · `(): boolean`
 - [`mathWorkerPool`](parallel.md) · constant
 - [`MathWorkerPool`](parallel.md) · class · `new (config?: Partial<WorkerPoolConfig>)`
-- [`matmulSequential`](parallel.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array`
+- [`matmulSequential`](../reference/functions/parallel/workerpool/a-t/matmulSequential.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array`
 - [`MIN_WORKER_CHUNK`](parallel.md) · constant
-- [`resolveDefaultWorkerScript`](parallel.md) · function · `(): Promise<string | undefined>`
-- [`tensordotRange`](parallel.md) · function · `(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array`
-- [`terminatePool`](../reference/functions/arithmetic/arith-dispatch/t-v/terminatePool.md) · function · `(force?: boolean): Promise<void>`
-- [`toArrayData`](parallel.md) · function · `<T = unknown>(op: string, x: unknown): T[]`
-- [`toFloat64Data`](parallel.md) · function · `(op: string, x: unknown): Float64Array`
-- [`toInt32Data`](parallel.md) · function · `(op: string, x: unknown): Int32Array`
+- [`resolveDefaultWorkerScript`](../reference/functions/parallel/workerpool/a-t/resolveDefaultWorkerScript.md) · function · `(): Promise<string | undefined>`
+- [`tensordotRange`](../reference/functions/parallel/workerpool/a-t/tensordotRange.md) · function · `(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array`
+- [`terminatePool`](../reference/functions/parallel/workerpool/a-t/terminatePool.md) · function · `(force?: boolean): Promise<void>`
+- [`toArrayData`](../reference/functions/parallel/workerpool/a-t/toArrayData.md) · function · `<T = unknown>(op: string, x: unknown): T[]`
+- [`toFloat64Data`](../reference/functions/parallel/workerpool/a-t/toFloat64Data.md) · function · `(op: string, x: unknown): Float64Array`
+- [`toInt32Data`](../reference/functions/parallel/workerpool/a-t/toInt32Data.md) · function · `(op: string, x: unknown): Int32Array`
 - [`Transfer`](parallel.md) · class · `new <T = unknown>(message: T, transfer: TransferableLike[]): TransferDescriptor<T>`
-- [`transferArrayBuffer`](parallel.md) · function · `(buffer: ArrayBuffer): Transfer`
-- [`transferFloat64`](parallel.md) · function · `(array: Float64Array): Transfer`
-- [`transferTypedArray`](parallel.md) · function · `(typedArray: ArrayBufferView & { buffer: ArrayBuffer; }): Transfer`
-- [`viteDepsWorkerFallback`](parallel.md) · function · `(sibling: { readonly href: string; }): string`
+- [`transferArrayBuffer`](../reference/functions/parallel/workerpool/a-t/transferArrayBuffer.md) · function · `(buffer: ArrayBuffer): Transfer`
+- [`transferFloat64`](../reference/functions/parallel/workerpool/a-t/transferFloat64.md) · function · `(array: Float64Array): Transfer`
+- [`transferTypedArray`](../reference/functions/parallel/workerpool/a-t/transferTypedArray.md) · function · `(typedArray: ArrayBufferView & { buffer: ArrayBuffer; }): Transfer`
+- [`viteDepsWorkerFallback`](../reference/functions/parallel/workerpool/v/viteDepsWorkerFallback.md) · function · `(sibling: { readonly href: string; }): string`
 
 ## @danielsimonjr/mathts-expression
 
@@ -8679,15 +8679,15 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`bignumberDependencies`](compat.md) · constant
 - [`BigNumberDependencies`](compat.md) · constant
 - [`binDependencies`](compat.md) · constant
-- [`bitAnd`](../reference/functions/functions/typed/b-1/bitAnd.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`bitAnd`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`bitAndDependencies`](compat.md) · constant
 - [`bitAndTransformDependencies`](compat.md) · constant
-- [`bitNot`](../reference/functions/functions/typed/b-2/bitNot.md) · alias · `(args_0: BigNumber): BigNumber`
+- [`bitNot`](compat.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`bitNotDependencies`](compat.md) · constant
-- [`bitOr`](../reference/functions/functions/typed/b-2/bitOr.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`bitOr`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`bitOrDependencies`](compat.md) · constant
 - [`bitOrTransformDependencies`](compat.md) · constant
-- [`bitXor`](../reference/functions/functions/typed/b-2/bitXor.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`bitXor`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`bitXorDependencies`](compat.md) · constant
 - [`BlockNode`](compat.md) · class · `new <T extends MathNode>(blocks: { node: T; visible?: boolean; }[]): CompatBlockNode<T>`
 - [`BlockNodeDependencies`](compat.md) · constant
@@ -8955,7 +8955,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`lcm`](../reference/functions/arithmetic/arith-dispatch/a-l/lcm.md) · alias · `(...args: unknown[]): unknown`
 - [`lcmDependencies`](compat.md) · constant
 - [`leafCountDependencies`](compat.md) · constant
-- [`leftShift`](../reference/functions/functions/typed/l-2/leftShift.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`leftShift`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`leftShiftDependencies`](compat.md) · constant
 - [`lgammaDependencies`](compat.md) · constant
 - [`LN10`](compat.md) · constant
@@ -9121,9 +9121,9 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`ResultSetDependencies`](compat.md) · constant
 - [`reviver`](../reference/functions/functions/support/c-w/reviver.md) · function · `(key: string, value: unknown): unknown`
 - [`reviverDependencies`](compat.md) · constant
-- [`rightArithShift`](../reference/functions/functions/typed/r-1/rightArithShift.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`rightArithShift`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`rightArithShiftDependencies`](compat.md) · constant
-- [`rightLogShift`](../reference/functions/functions/typed/r-2/rightLogShift.md) · alias · `(args_0: Int32Array<ArrayBufferLike>, args_1: Int32Array<ArrayBufferLike>): Int32Array<ArrayBufferLike>`
+- [`rightLogShift`](compat.md) · alias · `(args_0: Int32Array<ArrayBufferLike>, args_1: Int32Array<ArrayBufferLike>): Int32Array<ArrayBufferLike>`
 - [`rightLogShiftDependencies`](compat.md) · constant
 - [`rotateDependencies`](compat.md) · constant
 - [`rotationMatrixDependencies`](compat.md) · constant
@@ -9459,37 +9459,37 @@ Documented worker surface: the names the row's docs page lists, read against the
 
 ### workerpool (31)
 
-- [`assertArrayData`](parallel-workerpool.md) · function · `(op: string, x: unknown): void`
-- [`canUseSharedMemory`](parallel-workerpool.md) · function · `(): boolean`
-- [`canUseWasm`](parallel-workerpool.md) · function · `(): boolean`
-- [`chunkPairTyped`](parallel-workerpool.md) · function · `<T extends Float64Array | Int32Array>(a: T, b: T, chunkSize: number): [T, T][]`
-- [`chunkTyped`](parallel-workerpool.md) · function · `<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[]`
-- [`createSharedBuffer`](parallel-workerpool.md) · function · `(byteLength: number): SharedArrayBuffer`
-- [`createSharedFloat64Array`](parallel-workerpool.md) · function · `(length: number): Float64Array`
+- [`assertArrayData`](../reference/functions/parallel/workerpool/a-t/assertArrayData.md) · function · `(op: string, x: unknown): void`
+- [`canUseSharedMemory`](../reference/functions/parallel/workerpool/a-t/canUseSharedMemory.md) · function · `(): boolean`
+- [`canUseWasm`](../reference/functions/parallel/workerpool/a-t/canUseWasm.md) · function · `(): boolean`
+- [`chunkPairTyped`](../reference/functions/parallel/workerpool/a-t/chunkPairTyped.md) · function · `<T extends Float64Array | Int32Array>(a: T, b: T, chunkSize: number): [T, T][]`
+- [`chunkTyped`](../reference/functions/parallel/workerpool/a-t/chunkTyped.md) · function · `<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[]`
+- [`createSharedBuffer`](../reference/functions/parallel/workerpool/a-t/createSharedBuffer.md) · function · `(byteLength: number): SharedArrayBuffer`
+- [`createSharedFloat64Array`](../reference/functions/parallel/workerpool/a-t/createSharedFloat64Array.md) · function · `(length: number): Float64Array`
 - [`DEFAULT_WORKER_CONFIG`](parallel-workerpool.md) · constant
-- [`forEachMultiIndex`](parallel-workerpool.md) · function · `(sizes: readonly number[], cb: (idx: number[]) => void): void`
-- [`getCapabilities`](parallel-workerpool.md) · function · `(): WorkerpoolCapabilities`
-- [`getPoolStats`](parallel-workerpool.md) · function · `(): PoolStats`
-- [`getWasmFeatures`](parallel-workerpool.md) · function · `(): WasmFeatureStatus | null`
-- [`initializePool`](../reference/functions/arithmetic/arith-dispatch/a-l/initializePool.md) · function · `(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>`
-- [`initWorkerWasm`](parallel-workerpool.md) · function · `(): Promise<WasmFeatureStatus | null>`
-- [`isSharedBuffer`](parallel-workerpool.md) · type-guard · `(value: unknown): value is SharedArrayBuffer | ArrayBufferView`
-- [`isWorkerWasmAvailable`](parallel-workerpool.md) · function · `(): boolean`
+- [`forEachMultiIndex`](../reference/functions/parallel/workerpool/a-t/forEachMultiIndex.md) · function · `(sizes: readonly number[], cb: (idx: number[]) => void): void`
+- [`getCapabilities`](../reference/functions/parallel/workerpool/a-t/getCapabilities.md) · function · `(): WorkerpoolCapabilities`
+- [`getPoolStats`](../reference/functions/parallel/workerpool/a-t/getPoolStats.md) · function · `(): PoolStats`
+- [`getWasmFeatures`](../reference/functions/parallel/workerpool/a-t/getWasmFeatures.md) · function · `(): WasmFeatureStatus | null`
+- [`initializePool`](../reference/functions/parallel/workerpool/a-t/initializePool.md) · function · `(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>`
+- [`initWorkerWasm`](../reference/functions/parallel/workerpool/a-t/initWorkerWasm.md) · function · `(): Promise<WasmFeatureStatus | null>`
+- [`isSharedBuffer`](../reference/functions/parallel/workerpool/a-t/isSharedBuffer.md) · type-guard · `(value: unknown): value is SharedArrayBuffer | ArrayBufferView`
+- [`isWorkerWasmAvailable`](../reference/functions/parallel/workerpool/a-t/isWorkerWasmAvailable.md) · function · `(): boolean`
 - [`mathWorkerPool`](parallel-workerpool.md) · constant
 - [`MathWorkerPool`](parallel-workerpool.md) · class · `new (config?: Partial<WorkerPoolConfig>)`
-- [`matmulSequential`](parallel-workerpool.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array`
+- [`matmulSequential`](../reference/functions/parallel/workerpool/a-t/matmulSequential.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array`
 - [`MIN_WORKER_CHUNK`](parallel-workerpool.md) · constant
-- [`resolveDefaultWorkerScript`](parallel-workerpool.md) · function · `(): Promise<string | undefined>`
-- [`tensordotRange`](parallel-workerpool.md) · function · `(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array`
-- [`terminatePool`](../reference/functions/arithmetic/arith-dispatch/t-v/terminatePool.md) · function · `(force?: boolean): Promise<void>`
-- [`toArrayData`](parallel-workerpool.md) · function · `<T = unknown>(op: string, x: unknown): T[]`
-- [`toFloat64Data`](parallel-workerpool.md) · function · `(op: string, x: unknown): Float64Array`
-- [`toInt32Data`](parallel-workerpool.md) · function · `(op: string, x: unknown): Int32Array`
+- [`resolveDefaultWorkerScript`](../reference/functions/parallel/workerpool/a-t/resolveDefaultWorkerScript.md) · function · `(): Promise<string | undefined>`
+- [`tensordotRange`](../reference/functions/parallel/workerpool/a-t/tensordotRange.md) · function · `(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array`
+- [`terminatePool`](../reference/functions/parallel/workerpool/a-t/terminatePool.md) · function · `(force?: boolean): Promise<void>`
+- [`toArrayData`](../reference/functions/parallel/workerpool/a-t/toArrayData.md) · function · `<T = unknown>(op: string, x: unknown): T[]`
+- [`toFloat64Data`](../reference/functions/parallel/workerpool/a-t/toFloat64Data.md) · function · `(op: string, x: unknown): Float64Array`
+- [`toInt32Data`](../reference/functions/parallel/workerpool/a-t/toInt32Data.md) · function · `(op: string, x: unknown): Int32Array`
 - [`Transfer`](parallel-workerpool.md) · class · `new <T = unknown>(message: T, transfer: TransferableLike[]): TransferDescriptor<T>`
-- [`transferArrayBuffer`](parallel-workerpool.md) · function · `(buffer: ArrayBuffer): Transfer`
-- [`transferFloat64`](parallel-workerpool.md) · function · `(array: Float64Array): Transfer`
-- [`transferTypedArray`](parallel-workerpool.md) · function · `(typedArray: ArrayBufferView & { buffer: ArrayBuffer; }): Transfer`
-- [`viteDepsWorkerFallback`](parallel-workerpool.md) · function · `(sibling: { readonly href: string; }): string`
+- [`transferArrayBuffer`](../reference/functions/parallel/workerpool/a-t/transferArrayBuffer.md) · function · `(buffer: ArrayBuffer): Transfer`
+- [`transferFloat64`](../reference/functions/parallel/workerpool/a-t/transferFloat64.md) · function · `(array: Float64Array): Transfer`
+- [`transferTypedArray`](../reference/functions/parallel/workerpool/a-t/transferTypedArray.md) · function · `(typedArray: ArrayBufferView & { buffer: ArrayBuffer; }): Transfer`
+- [`viteDepsWorkerFallback`](../reference/functions/parallel/workerpool/v/viteDepsWorkerFallback.md) · function · `(sibling: { readonly href: string; }): string`
 
 ## @danielsimonjr/mathts-wasm
 

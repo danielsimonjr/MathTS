@@ -52,11 +52,10 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root. Add a new pair to extend the pages
+ * `gpu` package root. Wave 7 adds the four parallel pairs — `(root)`, `operations`,
+ * `strategies` and `workerpool` — whose records carry the package-root surface only.
+ * Add a new pair to extend the pages
  * to another category.
- *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +141,10 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'parallel/(root)',
+  'parallel/operations',
+  'parallel/strategies',
+  'parallel/workerpool',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -228,11 +231,19 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
+ * that page would have no link to it. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ *
+ * Wave 7 lists the four parallel pairs (#3020): `(root)`, `operations`, `strategies` and
+ * `workerpool`. Their records carry the package-root surface only (`functionsExport` is
+ * false), so they page nothing without an entry here.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'parallel/(root)',
+  'parallel/operations',
+  'parallel/strategies',
+  'parallel/workerpool',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');

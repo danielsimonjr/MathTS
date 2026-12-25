@@ -154,6 +154,10 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 42,
   'statistics/spatial-clustering': 61,
+  'parallel/(root)': 1,
+  'parallel/operations': 47,
+  'parallel/strategies': 10,
+  'parallel/workerpool': 26,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -170,7 +174,12 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' && (r.surfaces.functionsExport || r.surfaces.packageRoot)
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -514,8 +523,8 @@ test('a package-root record is paged only through the public-API-only category r
   const inventory = { records: [packageRootRecord()], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-matrix', new Set(['matMul'])]]);
 
-  // Wave 7 adds no pair: a package-root-only record stays out of the pages even though its
-  // package/category pair is already covered.
+  // A package-root-only record stays out of the pages until its wave adds the pair to
+  // PACKAGE_ROOT_PAGED_CATEGORIES: wave 7 lists the four parallel pairs, not matrix/(root).
   deepEqual(selectedFunctions(inventory, apiNames), []);
 
   PACKAGE_ROOT_PAGED_CATEGORIES.add('matrix/(root)');
@@ -567,10 +576,16 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories and no other pair.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  // Wave 7 pages the package-root surface through the four parallel pairs (#3020).
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'parallel/(root)',
+    'parallel/operations',
+    'parallel/strategies',
+    'parallel/workerpool',
+  ]);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -741,5 +756,6 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // Wave 7 adds the 84 parallel pages outside the set: 5682 + 84 = 5766.
+  equal(outside.length, 5766);
 });

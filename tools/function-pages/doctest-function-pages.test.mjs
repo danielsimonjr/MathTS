@@ -31,6 +31,7 @@ import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
+import * as parallel from '@danielsimonjr/mathts-parallel';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 
@@ -55,8 +56,8 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * Names available to every example block: the trigonometry (root and the `create*`
- * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
- * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
+ * trig factories of `/internal`), geometry, arithmetic, functions, matrix, expression and
+ * parallel exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
  * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
  * and `typed` (the shared typed-function instance). When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
@@ -70,6 +71,11 @@ const trigFactories = Object.fromEntries(
 );
 
 const scope = {
+  // The parallel surface joins first: the ten names it shares with the arithmetic
+  // pool-lifecycle and the typed bitwise dispatch (bitAnd, bitNot, bitOr, bitXor,
+  // leftShift, rightArithShift, rightLogShift, shouldParallelize, initializePool,
+  // terminatePool) keep the earlier binding, and examples are written against it.
+  ...parallel,
   ...coreInternal,
   ...coreFactorySubstrate,
   ...coreSpecial,
