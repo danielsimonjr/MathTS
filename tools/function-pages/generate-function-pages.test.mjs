@@ -119,7 +119,10 @@ const EXPECTED_PER_CATEGORY = {
   'functions/pde': 114,
   'functions/signal': 590,
   'functions/typed': 767,
-  'functions/numeric': 417,
+  'functions/numeric': 419,
+  'plot/charts': 17,
+  'plot/three': 3,
+  'plot/render': 1,
   'functions/graph': 291,
   'functions/control': 181,
   'functions/special': 390,
@@ -508,17 +511,23 @@ test('renderFactsBlock emits package, source, usage and a same-category see-also
   ok(block.includes('**See Also:**'));
 });
 
-test('selectedFunctions excludes the create* DI factories of a factory-excluded category', () => {
+test('selectedFunctions excludes the unmatched create* DI factories of a factory-excluded category', () => {
   const inventory = loadInventory();
   const numeric = selectedFunctions(inventory).filter(
     (r) => r.package === 'functions' && r.category === 'numeric'
   );
+  // createMesh and createSpace are public through the @danielsimonjr/mathts-plot root, which
+  // re-exports them, so the factory exclusion no longer drops them: their pages document the
+  // public builders.
   deepEqual(
-    numeric.filter((r) => /^create[A-Z]/.test(r.name)).map((r) => r.name),
-    []
+    numeric
+      .filter((r) => /^create[A-Z]/.test(r.name))
+      .map((r) => r.name)
+      .sort(),
+    ['createMesh', 'createSpace']
   );
-  // The excluded records are the three `create*` names of the category, and nothing else.
-  const excluded = ['createMesh', 'createOptimProblem', 'createSpace'];
+  // The one create* record the index never lists stays excluded.
+  const excluded = ['createOptimProblem'];
   deepEqual(numeric.filter((r) => excluded.includes(r.name)).length, 0);
   // Counts stay consistent with the pinned per-category expectation.
   equal(numeric.length, EXPECTED_PER_CATEGORY['functions/numeric']);
@@ -526,16 +535,16 @@ test('selectedFunctions excludes the create* DI factories of a factory-excluded 
 
 test('the factory exclusion stays scoped to its category', () => {
   // A same-named create* record of a category outside the exclusion set keeps coverage,
-  // so no committed page of an earlier wave turns into an orphan.
+  // so no committed page of an earlier wave turns into an orphan. Inside the set, the only
+  // kept create* records are the two names the public API index lists somewhere.
   const inventory = loadInventory();
   const kept = selectedFunctions(inventory).filter((r) => /^create[A-Z]/.test(r.name));
-  ok(
-    kept.every((r) => !CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`)),
-    `unexpected create* selection inside an excluded category: ${kept
-      .filter((r) => CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`))
-      .map((r) => `${r.package}/${r.name}`)
-      .join(', ')}`
+  const dropped = kept.filter(
+    (r) =>
+      CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`) &&
+      !['createMesh', 'createSpace'].includes(r.name)
   );
+  deepEqual(dropped, [], `unexpected create* selection inside an excluded category: ${dropped}`);
   ok(kept.length > 0, 'earlier waves cover create* factory pages; the filter must not remove them');
 });
 
@@ -556,6 +565,57 @@ test('selectedFunctions excludes createUnit, the create* factory of functions/fa
   ok(unit !== undefined && unit.surfaces?.functionsExport === true);
   // The category's public functions stay covered.
   equal(factories.length, EXPECTED_PER_CATEGORY['functions/factories']);
+});
+
+test('a create* record is paged exactly when some package root lists it', () => {
+  const inventory = loadInventory();
+  const paged = selectedFunctions(inventory)
+    .filter(
+      (r) =>
+        /^create[A-Z]/.test(r.name) &&
+        CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`)
+    )
+    .map((r) => r.name);
+  deepEqual(paged.sort(), ['createMesh', 'createSpace']);
+  // Both names are listed under the re-exporting @danielsimonjr/mathts-plot root.
+  const byPkg = loadPublicApiNames();
+  ok(byPkg.get('@danielsimonjr/mathts-plot')?.has('createMesh') === true);
+  ok(byPkg.get('@danielsimonjr/mathts-plot')?.has('createSpace') === true);
+  // A create* record of the same category that no package root lists stays out.
+  ok(inventory.records.some((r) => r.name === 'createOptimProblem' && r.package === 'functions'));
+  deepEqual(
+    selectedFunctions(inventory).filter((r) => r.name === 'createOptimProblem'),
+    []
+  );
+});
+
+test('a listed create* record of an excluded category gets its page from the declaring package', () => {
+  // The record stays under functions/numeric: the page documents the declaring package, and
+  // the package root that re-exports the name links it.
+  const listed = makeRecord({
+    name: 'createGauge',
+    pkg: 'functions',
+    cat: 'numeric',
+    file: 'f.ts',
+  });
+  const unlisted = makeRecord({
+    name: 'createOptimProblem',
+    pkg: 'functions',
+    cat: 'numeric',
+    file: 'g.ts',
+  });
+  const inventory = { records: [listed, unlisted], aliases: [] };
+  const apiNames = new Map([['@danielsimonjr/mathts-plot', new Set(['createGauge'])]]);
+  deepEqual(
+    selectedFunctions(inventory, apiNames).map((r) => r.name),
+    ['createGauge'],
+    'the listed re-export is paged'
+  );
+  deepEqual(
+    selectedFunctions(inventory, new Map()).map((r) => r.name),
+    [],
+    'an unlisted create* factory of the category pages nothing'
+  );
 });
 
 test('checkPages reports nothing when the committed pages are in sync', async () => {
@@ -639,34 +699,34 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories, the five wave-7 expression pairs,
-  // the gpu package root, the seven wave-7 core package-root pairs, the four matrix pairs
-  // and the autograd package root.
+  // The set holds the 30 wave-6 statistics categories; wave 7 adds the five expression
+  // pairs, the seven package-root pairs of core, the gpu package root, the four matrix
+  // pairs, the three plot pairs and the autograd package root.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual(
-    [...PACKAGE_ROOT_PAGED_CATEGORIES],
-    [
-      'expression/scalar-tree',
-      'expression/compiler',
-      'expression/evaluator',
-      'expression/node',
-      'expression/worksheet',
-      'matrix/(root)',
-      'matrix/backends',
-      'matrix/operations',
-      'matrix/types',
-      'gpu/(root)',
-      'core/config',
-      'core/error',
-      'core/factory-substrate',
-      'core/function-registry',
-      'core/numeric',
-      'core/typed-function',
-      'core/types',
-      'autograd/(root)',
-    ]
-  );
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'autograd/(root)',
+    'core/config',
+    'core/error',
+    'core/factory-substrate',
+    'core/function-registry',
+    'core/numeric',
+    'core/typed-function',
+    'core/types',
+    'expression/compiler',
+    'expression/evaluator',
+    'expression/node',
+    'expression/scalar-tree',
+    'expression/worksheet',
+    'gpu/(root)',
+    'matrix/(root)',
+    'matrix/backends',
+    'matrix/operations',
+    'matrix/types',
+    'plot/charts',
+    'plot/render',
+    'plot/three',
+  ]);
 });
 
 test('a package-root record is skipped when another package exports the same name', () => {
@@ -921,13 +981,14 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here; wave 7 adds the 32 package-root
-  // pages of the expression pairs, gpu/(root)'s 18 package-root pages, core's 73 and the
+  // pages of the expression pairs, gpu/(root)'s 18 package-root pages, core's 73, the
   // matrix lane's 85 (42 `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations`
-  // + 2 `matrix/types`), and the autograd merge (#3090) adds the 5 `autograd/(root)` pages
+  // + 2 `matrix/types`), the 21 wave-7 plot pages, the two re-exported create* builders,
+  // and the autograd merge (#3090) adds the 5 `autograd/(root)` pages
   // outside the public-only set (the two-pass skips the autograd `derivative` and
   // `jacobian` names, which the functions pages already page): 4486 + 767 + 286 + 143 +
-  // 32 + 18 + 73 + 85 + 5 = 5895.
-  equal(outside.length, 5895);
+  // 32 + 18 + 73 + 85 + 21 + 5 + 2 = 5918.
+  equal(outside.length, 5918);
 });
 
 test('the wave-7 autograd pair pages only the names its API.md section lists', () => {
