@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import {
   CREATE_FACTORY_KEEP,
   ROOT_CATEGORY,
+  buildPageIndexMap,
   classifyEntry,
   collectEntry,
   docPageFallbackNames,
@@ -161,6 +165,29 @@ test('a name links to its page when that page exists, else to the docs page', ()
     'beta.md',
     'no page → the package docs page'
   );
+});
+
+test('buildPageIndexMap indexes a nested workspace package and its basename', () => {
+  const root = mkdtempSync(join(tmpdir(), 'api-pages-'));
+  try {
+    // A page lives under the record's workspace directory, which is two segments for the
+    // `packages/typed-function` workspace; an index row knows only the basename.
+    mkdirSync(join(root, 'packages/typed-function/factories'), { recursive: true });
+    writeFileSync(
+      join(root, 'packages/typed-function/factories/index.md'),
+      '# factories\n\n- [`createTyped`](c/createTyped.md)\n'
+    );
+    const pageIndex = buildPageIndexMap(root);
+    const page = 'packages/typed-function/factories/c/createTyped.md';
+    assert.equal(pageIndex.get(`packages/typed-function|factories|createTyped`), page);
+    assert.equal(pageIndex.get(`typed-function|factories|createTyped`), page);
+    assert.equal(
+      pageHref('typed-function', 'factories', 'createTyped', pageIndex, 'typed-function.md'),
+      `../reference/functions/${page}`
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 /** One fixed assembled-data object for the renderer tests. */

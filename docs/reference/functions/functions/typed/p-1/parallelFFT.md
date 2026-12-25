@@ -15,6 +15,8 @@ parallelFFT(a: readonly number[]): { real: Float64Array; imag: Float64Array; ori
 function parallelFFT(a: NumberTypedArray): Promise<{ real: Float64Array; imag: Float64Array; originalLength: number; }>;
 ```
 
+**Aliases:** `fft`
+
 **See Also:** [`parallelFFTMagnitude`](parallelFFTMagnitude.md) · [`parallelFFTPower`](parallelFFTPower.md) · [`parallelIFFT`](parallelIFFT.md)
 <!-- END GENERATED -->
 

@@ -18,6 +18,8 @@ function parallelIFFT(
 function parallelIFFT(...args: unknown[]): Promise<GpuFftResult>;
 ```
 
+**Aliases:** `ifft`
+
 **See Also:** [`parallelFFT`](parallelFFT.md) · [`parallelFFTMagnitude`](parallelFFTMagnitude.md) · [`parallelFFTPower`](parallelFFTPower.md)
 <!-- END GENERATED -->
 

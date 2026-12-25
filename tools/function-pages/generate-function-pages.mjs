@@ -54,6 +54,9 @@ const END = '<!-- END GENERATED -->';
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
+ *
+ * Wave 7 adds no pair: it inventories the package-root surface (see
+ * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -175,13 +178,17 @@ export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set([
 ]);
 
 /**
- * The categories of wave 6 (#3020), whose pages are restricted to the names the public
- * API index lists for the package's root entry point. `docs/api/API.md` is generated from
- * the built entry namespaces and CI-checked (`node tools/generate-public-api-index.mjs
- * --check`), so it is the generated authority on which exports are public: a record of one
- * of these categories whose name no `## <npm package>` section of that file lists gets no
- * page. Earlier-wave categories are outside the set and keep the coverage their wave gave
- * them, so no committed page turns into an orphan when a later export is renamed.
+ * The `package/category` pairs whose pages are restricted to the names the public API index
+ * lists for the package's root entry point. `docs/api/API.md` is generated from the built
+ * entry namespaces and CI-checked (`node tools/generate-public-api-index.mjs --check`), so it
+ * is the generated authority on which exports are public: a record of one of these categories
+ * whose name no `## <npm package>` section of that file lists gets no page. Earlier-wave
+ * categories are outside the set and keep the coverage their wave gave them, so no committed
+ * page turns into an orphan when a later export is renamed.
+ *
+ * Wave 6 lists the 26 remaining `statistics` categories (#3020): a name that the functions
+ * entry point does not export pages nothing here, whatever surface it carries, because those
+ * pages were authored for the functions-export set.
  */
 export const PUBLIC_API_ONLY_CATEGORIES = new Set([
   'statistics/named-distributions',
@@ -217,50 +224,45 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
 ]);
 
 /**
- * The names the public API index lists for one npm package's root entry point, read from
- * the committed `docs/api/API.md`. The file is read at first use and cached for the
- * process; a missing file fails loudly.
- *
- * @param {string} npmName - The npm package name of the package root entry point.
- * @returns {Set<string>} The listed export names of the `## <npmName>` section (its
- *   subpath sections, `## <npmName>/<subpath>`, are not part of the root entry point and
- *   are not read).
+ * The `package/category` pairs whose pages come only from the package-root surface (wave 7
+ * and later): the inventory records them because a public entry point exports them, but no
+ * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
+ * so a category cannot page a name that `docs/api/API.md` does not list for its package —
+ * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
+ * so this wave adds no page. A pair in this set also keeps the listed-name gate of
+ * {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export function apiListedNames(npmName) {
-  let byPackage = apiListedNames.cache;
-  if (byPackage === undefined) {
-    byPackage = parseApiListedNames(readFileSync(join(REPO, 'docs', 'api', 'API.md'), 'utf8'));
-    apiListedNames.cache = byPackage;
-  }
-  const names = byPackage.get(npmName);
-  if (names === undefined) {
-    throw new Error(`function pages: docs/api/API.md has no section for ${npmName}`);
-  }
-  return names;
-}
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+
+/** Path of the generated public API index, the authority for a package root's names. */
+const API_DOC = join(REPO, 'docs', 'api', 'API.md');
 
 /**
- * Parses the committed public API index into a map from base package name to the set of
- * export names its root entry point (`## <npm package>` section) lists. Subpath sections
- * (`## <npm package>/<subpath>`) are skipped.
+ * Reads the names `docs/api/API.md` lists for each package, keyed by the exact package name of
+ * a section heading. Every section of a package counts: wave 7 gives a package-root export its
+ * real category, so its name sits under that category heading rather than under `(root)`.
  *
- * @param {string} text - The full text of `docs/api/API.md`.
- * @returns {Map<string, Set<string>>} One set of listed names per indexed package.
+ * A documented subpath surface (`## <npm package>/<subpath>`, for example
+ * `@danielsimonjr/mathts-statistics/kernels`) keeps its own key, so a name listed only there is
+ * never read as a root export of the base package. A package the index does not index has no
+ * key, and its records page nothing through {@link PUBLIC_API_ONLY_CATEGORIES}.
+ *
+ * @param {string} [apiPath] - Absolute path of the generated API index.
+ * @returns {Map<string, Set<string>>} package name → its listed export names.
  */
-export function parseApiListedNames(text) {
+export function loadPublicApiNames(apiPath = API_DOC) {
   const byPackage = new Map();
-  let current = null;
-  for (const line of text.split('\n')) {
-    const heading = line.match(/^## ([^\s]+)\s*$/);
+  let pkg = null;
+  for (const line of readFileSync(apiPath, 'utf8').split('\n')) {
+    const heading = line.match(/^## (\S+)/);
     if (heading) {
-      const name = heading[1];
-      // A documented subpath surface (for example ./kernels): not the root entry point.
-      current = /^@[^/]+\/[^/]+\/[^/]+$/.test(name) ? null : new Set();
-      if (current !== null) byPackage.set(name, current);
+      pkg = heading[1];
+      if (!byPackage.has(pkg)) byPackage.set(pkg, new Set());
       continue;
     }
-    const row = line.match(/^- \[`([^`]+)`\]/);
-    if (row && current !== null) current.add(row[1]);
+    if (!pkg) continue;
+    const entry = line.match(/^- \[`([^`]+)`\]\(/);
+    if (entry) byPackage.get(pkg).add(entry[1]);
   }
   return byPackage;
 }
@@ -314,41 +316,47 @@ export function apiRootExportNames(npmName, sections) {
 
 /**
  * Returns the inventory records that the generator writes pages for: classification
- * `function`, `surfaces.functionsExport` true, and a `package/category` pair listed in
- * {@link CATEGORIES}. A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES}
- * whose name is a `create`-prefixed factory (`createX...`) also excluded: the public API
- * index excludes it.
+ * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
+ * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
+ * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
+ * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
+ * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
  *
- * A record of a category in {@link PUBLIC_API_ONLY_CATEGORIES} whose name the public API
- * index does not list for the package's root entry point is also excluded: the pages are
- * for public API exports only, and the committed `docs/api/API.md` is the generated index
- * of exactly those names (see the `api-bindings` wrapper `logSoftmax`, the
- * `correlation-measures` measure `energyDistance`, and the `statistics/(root)` DI
- * factories for the shape of the excluded records).
+ * The listed-name rule binds both sets: the pages are for public API exports only, and the
+ * committed `docs/api/API.md` is the generated index of exactly those names (see the
+ * `api-bindings` wrapper `logSoftmax`, the `correlation-measures` measure `energyDistance`,
+ * and the `statistics/(root)` DI factories for the shape of the excluded records). Inside
+ * {@link PUBLIC_API_ONLY_CATEGORIES} the functions-export surface is the only one that pages,
+ * because those pages document the functions-export set. A pair outside both sets keeps the
+ * coverage its wave gave it.
  *
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
  * pair is the precedent).
  *
  * @param {object} inventory - The parsed inventory document.
+ * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
+ *   package, from {@link loadPublicApiNames}.
  * @returns {object[]} The selected records, one per public function.
  */
-export function selectedFunctions(inventory) {
+export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames()) {
   const wanted = new Set(CATEGORIES);
-  return inventory.records.filter(
-    (r) =>
-      r.classification === 'function' &&
-      r.surfaces?.functionsExport === true &&
-      wanted.has(`${r.package}/${r.category}`) &&
-      !(
-        /^create[A-Z]/.test(r.name) &&
-        CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`)
-      ) &&
-      !(
-        PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`) &&
-        !apiListedNames(packageNpmName(r.package)).has(r.name)
-      )
-  );
+  const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
+  const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
+  return inventory.records.filter((r) => {
+    const pair = `${r.package}/${r.category}`;
+    if (r.classification !== 'function' || !wanted.has(pair)) return false;
+    if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
+      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
+      if (!listed) return false;
+    }
+    const paged =
+      r.surfaces?.functionsExport === true ||
+      (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
+    if (!paged) return false;
+    return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
+  });
 }
 
 /**
@@ -465,6 +473,10 @@ export function packageNpmName(pkg) {
 /**
  * Renders the `Surfaces` line from a record's surface flags.
  *
+ * The package-root surface is stated only when it is the record's only surface: the page
+ * already names the package on its `**Package:**` line, so listing the package root beside
+ * the other surfaces would restate it on every page of every package.
+ *
  * @param {object} record - A selected function record.
  * @returns {string} A ` · `-joined list of the true surface names.
  */
@@ -473,18 +485,25 @@ export function surfacesLine(record) {
   if (record.surfaces?.functionsExport) names.push('functions export');
   if (record.surfaces?.expressionScope) names.push('expression scope');
   if (record.surfaces?.compatAll) names.push('compat `create(all)`');
+  if (names.length === 0 && record.surfaces?.packageRoot) names.push('package root');
   return names.length === 0 ? 'none' : names.join(' · ');
 }
 
 /**
- * Returns the alias records whose `aliasOf` equals the given function's name.
+ * Returns the alias records that point at the given function's DECLARATION: the same
+ * `aliasOf` name and the same declaring file. A name alone is not enough — one function
+ * name can name different declarations in different packages (matrix's `transpose` and the
+ * arithmetic dispatch `transpose` are two functions), and a page must not claim the other
+ * one's alias.
  *
  * @param {object} inventory - The parsed inventory document.
  * @param {object} record - A selected function record.
- * @returns {object[]} Alias entries that point at this function (usually empty).
+ * @returns {object[]} Alias entries that point at this declaration (usually empty).
  */
 export function aliasesFor(inventory, record) {
-  return (inventory.aliases ?? []).filter((a) => a.aliasOf === record.name);
+  return (inventory.aliases ?? []).filter(
+    (a) => a.aliasOf === record.name && a.sourceFile === record.sourceFile
+  );
 }
 
 /**
