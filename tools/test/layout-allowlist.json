@@ -831,12 +831,13 @@
       ]
     },
     "render": {
-      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43). Wave 6 adds `plot/tests/render`, `workbook/tests/render` (#3020).",
+      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43). Wave 6 adds `plot/tests/render`, `workbook/tests/render` (#3020); wave 7 adds the reference pages at `docs/reference/functions/plot/render` (#3020).",
       "paths": [
         "plot/src/render",
         "workbook/src/render",
         "plot/tests/render",
-        "workbook/tests/render"
+        "workbook/tests/render",
+        "docs/reference/functions/plot/render"
       ]
     },
     "rounding": {
@@ -1285,12 +1286,24 @@
         "functions/tests/cas"
       ]
     },
+    "charts": {
+      "reason": "The package source folders plot/src/charts and plot/tests/charts mirror each other, and the reference pages of the same category sit at docs/reference/functions/plot/charts (#3020 wave 7).",
+      "paths": ["docs/reference/functions/plot/charts", "plot/src/charts", "plot/tests/charts"]
+    },
     "j-l": {
       "reason": "First-letter bucket folder shared by two function-page categories: docs/reference/functions/functions/cas/j-l and docs/reference/functions/functions/graph/j-l hold the same letter range of different categories (#3020 wave 5).",
       "paths": [
         "docs/reference/functions/functions/cas/j-l",
         "docs/reference/functions/functions/graph/j-l"
       ]
+    },
+    "plot": {
+      "reason": "The workspace holds the plot package under plot, and the reference pages of its package-root surface sit at docs/reference/functions/plot (#3020 wave 7).",
+      "paths": ["docs/reference/functions/plot", "plot"]
+    },
+    "three": {
+      "reason": "The package source folder plot/src/three and its test mirror plot/tests/three, and the reference pages of the same category sit at docs/reference/functions/plot/three (#3020 wave 7).",
+      "paths": ["docs/reference/functions/plot/three", "plot/src/three", "plot/tests/three"]
     },
     "d-1": {
       "reason": "Chunked single-letter bucket of two function-page categories: docs/reference/functions/functions/cas/d-1 and docs/reference/functions/functions/signal/d-1 hold the first block of \"d\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/d-1.",
@@ -1575,10 +1588,11 @@
       ]
     },
     "c-s": {
-      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/statistics/spatial-statistics/c-s`, `docs/reference/functions/trigonometry/trig-dispatch/c-s` bucket the same letter range of different categories (#3020 wave 6).",
+      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/statistics/spatial-statistics/c-s`, `docs/reference/functions/trigonometry/trig-dispatch/c-s` and `docs/reference/functions/plot/three/c-s` bucket the same letter range of different categories (#3020 waves 6 and 7).",
       "paths": [
         "docs/reference/functions/statistics/spatial-statistics/c-s",
-        "docs/reference/functions/trigonometry/trig-dispatch/c-s"
+        "docs/reference/functions/trigonometry/trig-dispatch/c-s",
+        "docs/reference/functions/plot/three/c-s"
       ]
     },
     "copulas": {
