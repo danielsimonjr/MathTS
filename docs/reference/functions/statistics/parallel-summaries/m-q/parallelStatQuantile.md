@@ -35,4 +35,4 @@ parallelStatQuantile([1, 2, 3, 4], 0.5); // => 2.5
 
 ## See Also
 
-{parallelStatMedian@parallel-summaries} selects the 0.5 order statistic without a full sort; {parallelStatPercentile@parallel-summaries} takes the 0-100 scale.
+[`parallelStatMedian`](parallelStatMedian.md) selects the 0.5 order statistic without a full sort; [`parallelStatPercentile`](parallelStatPercentile.md) takes the 0-100 scale.

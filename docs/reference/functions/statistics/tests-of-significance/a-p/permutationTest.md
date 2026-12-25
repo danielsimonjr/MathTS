@@ -42,4 +42,4 @@ permutationTest(
 
 ## See Also
 
-{monteCarloTest@distribution-api} simulates from a law instead; {bootstrapCI@tests-of-significance} resamples.
+[`monteCarloTest`](../../distribution-api/l-t/monteCarloTest.md) simulates from a law instead; [`bootstrapCI`](bootstrapCI.md) resamples.

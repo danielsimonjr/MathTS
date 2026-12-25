@@ -34,4 +34,4 @@ BlomqvistBeta([1, 2, 3, 4, 5], [2, 4, 1, 5, 3]); // => 0.25
 
 ## See Also
 
-{blomqvistBetaTest@correlation-measures} adds the exact test.
+[`blomqvistBetaTest`](blomqvistBetaTest.md) adds the exact test.

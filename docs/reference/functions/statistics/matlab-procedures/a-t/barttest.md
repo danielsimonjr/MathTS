@@ -42,4 +42,4 @@ r.pValues.length; // => 1
 
 ## See Also
 
-{pca@tests-of-significance} gives the eigenvalues the test reads; {bartlettTest@tests-of-significance} is the group-variance test.
+[`pca`](../../tests-of-significance/a-p/pca.md) gives the eigenvalues the test reads; [`bartlettTest`](../../tests-of-significance/a-p/bartlettTest.md) is the group-variance test.

@@ -40,4 +40,4 @@ mahalanobis(
 
 ## See Also
 
-{hotellingT2@tests-of-significance} aggregates the same quadratic form.
+[`hotellingT2`](hotellingT2.md) aggregates the same quadratic form.

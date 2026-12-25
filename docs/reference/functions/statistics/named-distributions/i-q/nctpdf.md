@@ -33,4 +33,4 @@ nctpdf(0, 5, 2); // => 0.05137417888564016
 
 ## See Also
 
-{nctstat@named-distributions} gives the moments.
+[`nctstat`](nctstat.md) gives the moments.

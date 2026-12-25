@@ -41,4 +41,4 @@ That pair correlates with r = 1.
 
 ## See Also
 
-{corr@api-bindings} is the synchronous name; {parallelKendallTau@parallel-summaries} ranks the pairs instead.
+[`corr`](../../api-bindings/b-s/corr.md) is the synchronous name; [`parallelKendallTau`](parallelKendallTau.md) ranks the pairs instead.

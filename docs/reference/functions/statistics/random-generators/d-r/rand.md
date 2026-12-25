@@ -36,4 +36,4 @@ rand(2); // => [[0.9057919370756192, 0.9133758561390194], [0.12698681629350606, 
 
 ## See Also
 
-{randn@random-generators} draws normals; {randi@random-generators} draw integers; {rng@random-generators} seeds the stream.
+[`randn`](randn.md) draws normals; [`randi`](randi.md) draw integers; [`rng`](rng.md) seeds the stream.

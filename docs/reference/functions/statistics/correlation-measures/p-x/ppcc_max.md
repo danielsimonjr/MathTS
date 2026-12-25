@@ -33,4 +33,4 @@ ppcc_max([1, 2, 3, 4, 8]); // => -0.8498542647157987
 
 ## See Also
 
-{ppcc_plot@correlation-measures} sketches the coefficient curve; {johnsrnd@matlab-procedures} fits the Johnson quantiles instead.
+[`ppcc_plot`](ppcc_plot.md) sketches the coefficient curve; [`johnsrnd`](../../matlab-procedures/a-t/johnsrnd.md) fits the Johnson quantiles instead.

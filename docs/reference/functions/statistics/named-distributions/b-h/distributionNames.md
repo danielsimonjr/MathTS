@@ -33,4 +33,4 @@ distributionNames().includes('Normal'); // => true
 
 ## See Also
 
-{distributionByName@named-distributions} builds one of the families.
+[`distributionByName`](distributionByName.md) builds one of the families.

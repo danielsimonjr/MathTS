@@ -42,4 +42,4 @@ trainClassifier(
 
 ## See Also
 
-{ClassifierFunction@distribution-api} is the trained object.
+`ClassifierFunction` is the trained object.

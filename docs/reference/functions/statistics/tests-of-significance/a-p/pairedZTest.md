@@ -33,4 +33,4 @@ pairedZTest([1, 2], [0.5, 1.5], 1); // => { statistic: 0.7071067811865476, pValu
 
 ## See Also
 
-{studentTTestPaired@tests-of-significance} estimates the dispersion; {ztest@matlab-inference} is the one-sample MATLAB form.
+[`studentTTestPaired`](../s-t/studentTTestPaired.md) estimates the dispersion; [`ztest`](../../matlab-inference/k-z/ztest.md) is the one-sample MATLAB form.

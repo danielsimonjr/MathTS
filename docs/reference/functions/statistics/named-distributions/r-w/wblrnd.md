@@ -34,4 +34,4 @@ wblrnd(2, 1); // => 3.371813962263367
 
 ## See Also
 
-{wblfit@matlab-fitting} fits the parameters; {fitacclife@survival-analysis} adds the stress model.
+[`wblfit`](../../matlab-fitting/b-w/wblfit.md) fits the parameters; [`fitacclife`](../../survival-analysis/a-s/fitacclife.md) adds the stress model.

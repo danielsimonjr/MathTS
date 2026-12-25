@@ -43,4 +43,4 @@ r.comparisons[1].pValue; // => 0.0009749240378132522
 
 ## See Also
 
-{anova@tests-of-significance} runs the analysis of variance first; {meanEffectSize@matlab-inference} compares two samples directly.
+[`anova`](../../tests-of-significance/a-p/anova.md) runs the analysis of variance first; [`meanEffectSize`](meanEffectSize.md) compares two samples directly.

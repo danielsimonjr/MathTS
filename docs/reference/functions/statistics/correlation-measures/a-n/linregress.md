@@ -34,4 +34,4 @@ linregress([1, 2, 3, 4, 5], [2, 4, 6, 8, 10]); // => { slope: 2, intercept: 0, r
 
 ## See Also
 
-{pearsonr@correlation-measures} tests the correlation alone; {coefci@experimental-design} widens the standard errors.
+[`pearsonr`](../p-x/pearsonr.md) tests the correlation alone; [`coefci`](../../experimental-design/a-e/coefci.md) widens the standard errors.

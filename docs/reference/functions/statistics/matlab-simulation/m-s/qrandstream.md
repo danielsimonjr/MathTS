@@ -35,4 +35,4 @@ q.qrand(1); // => [[0.25, 0.6666666666666666]]
 
 ## See Also
 
-{haltonset@matlab-procedures} and {sobolset@matlab-simulation} are the point sets.
+[`haltonset`](../../matlab-procedures/a-t/haltonset.md) and [`sobolset`](sobolset.md) are the point sets.

@@ -38,4 +38,4 @@ The deviations from the mean of 2.5 average to 1.
 
 ## See Also
 
-{parallelStatMAD@parallel-summaries} takes the median of the deviations instead.
+[`parallelStatMAD`](parallelStatMAD.md) takes the median of the deviations instead.

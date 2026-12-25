@@ -33,4 +33,4 @@ typeof factorialMomentGeneratingFunction; // => 'function'
 
 ## See Also
 
-{momentGeneratingFunction@distribution-api} is the plain form.
+[`momentGeneratingFunction`](../l-t/momentGeneratingFunction.md) is the plain form.

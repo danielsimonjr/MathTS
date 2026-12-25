@@ -35,4 +35,4 @@ kstest([1, 2, 3, 4, 5]).pValue; // => 0.00020104917170277222
 
 ## See Also
 
-{lillietest@matlab-inference} estimates the parameters first; {rjtest@matlab-two-sample} correlates with normal scores; {kolmogorovSmirnovTest@tests-of-significance} is the SciPy form.
+[`lillietest`](lillietest.md) estimates the parameters first; [`rjtest`](../../matlab-two-sample/k-r/rjtest.md) correlates with normal scores; [`kolmogorovSmirnovTest`](../../tests-of-significance/a-p/kolmogorovSmirnovTest.md) is the SciPy form.

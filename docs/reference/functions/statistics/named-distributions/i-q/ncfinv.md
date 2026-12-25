@@ -33,4 +33,4 @@ ncfinv(0.9, 5, 10, 2); // => 3.495347889739011
 
 ## See Also
 
-{ncfpdf@named-distributions} is the density.
+[`ncfpdf`](ncfpdf.md) is the density.

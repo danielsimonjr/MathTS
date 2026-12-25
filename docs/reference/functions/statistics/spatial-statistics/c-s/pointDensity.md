@@ -68,4 +68,4 @@ pointDensity(
 
 ## See Also
 
-{PointDensityFunction@spatial-statistics} wraps the same estimates in a callable; {ripleyK@spatial-statistics} measures the spacing at several radii.
+[`PointDensityFunction`](PointDensityFunction.md) wraps the same estimates in a callable; [`ripleyK`](ripleyK.md) measures the spacing at several radii.

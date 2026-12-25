@@ -35,4 +35,4 @@ studentTTest([1, 2, 3], [4, 5, 6], { equalVar: true }); // => { statistic: -3.67
 
 ## See Also
 
-{ttest@matlab-procedures} is the MATLAB form; {studentTTestPaired@tests-of-significance} pairs the samples; {meanCI@tests-of-significance} gives the interval.
+[`ttest`](../../matlab-procedures/a-t/ttest.md) is the MATLAB form; [`studentTTestPaired`](studentTTestPaired.md) pairs the samples; [`meanCI`](../a-p/meanCI.md) gives the interval.

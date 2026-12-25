@@ -41,4 +41,4 @@ The median of that sample is 2.5, and a five-element odd sample gives its middle
 
 ## See Also
 
-{parallelStatQuantile@parallel-summaries} interpolates after a full sort; {medianSelect@parallel-summaries} is the synchronous selection.
+[`parallelStatQuantile`](parallelStatQuantile.md) interpolates after a full sort; [`medianSelect`](medianSelect.md) is the synchronous selection.

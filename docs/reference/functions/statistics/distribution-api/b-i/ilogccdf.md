@@ -34,4 +34,4 @@ ilogccdf(normalDist(0, 1), Math.log(0.025)); // => 1.959963984540054
 
 ## See Also
 
-{ilogcdf@distribution-api} is the cdf mirror.
+[`ilogcdf`](ilogcdf.md) is the cdf mirror.

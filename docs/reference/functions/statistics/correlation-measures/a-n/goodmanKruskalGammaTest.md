@@ -33,4 +33,4 @@ goodmanKruskalGammaTest([1, 2, 3, 4, 5], [2, 4, 1, 5, 3]); // => { statistic: 0.
 
 ## See Also
 
-{GoodmanKruskalGamma@correlation-measures} is the coefficient alone; {somersd@correlation-measures} is asymmetric.
+[`GoodmanKruskalGamma`](GoodmanKruskalGamma.md) is the coefficient alone; [`somersd`](../p-x/somersd.md) is asymmetric.

@@ -33,4 +33,4 @@ fractresol('a b c abc'); // => 4
 
 ## See Also
 
-{fractalias@experimental-design} gives the full chain; {fractruns@experimental-design} sizes the run count.
+[`fractalias`](fractalias.md) gives the full chain; [`fractruns`](fractruns.md) sizes the run count.

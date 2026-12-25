@@ -33,4 +33,4 @@ typeof dcovary; // => 'function'
 
 ## See Also
 
-{cordexch@experimental-design} is the covariate-free form.
+[`cordexch`](cordexch.md) is the covariate-free form.

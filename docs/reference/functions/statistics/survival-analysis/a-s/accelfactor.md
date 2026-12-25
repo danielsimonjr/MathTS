@@ -35,4 +35,4 @@ accelfactor(m, 40, 80); // => 9.999999999999998
 
 ## See Also
 
-{fitacclife@survival-analysis} fits the model; {meanfailtime@survival-analysis} gives the absolute times the factor scales.
+[`fitacclife`](fitacclife.md) fits the model; [`meanfailtime`](meanfailtime.md) gives the absolute times the factor scales.

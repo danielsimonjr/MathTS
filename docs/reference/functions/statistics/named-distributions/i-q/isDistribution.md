@@ -32,4 +32,4 @@ isDistribution(fitdist([1, 2, 3, 4, 5], 'Normal')); // => true
 
 ## See Also
 
-{distributionByName@named-distributions} builds the objects it guards.
+[`distributionByName`](../b-h/distributionByName.md) builds the objects it guards.

@@ -35,4 +35,4 @@ randn(2, 3).length; // => 2
 
 ## See Also
 
-{rand@random-generators} is the uniform form; {randomVariate@random-generators} draws from a full distribution.
+[`rand`](rand.md) is the uniform form; [`randomVariate`](randomVariate.md) draws from a full distribution.

@@ -41,4 +41,4 @@ r.runOrder; // => [1, 2]
 
 ## See Also
 
-{randomize@experimental-design} is the matrix-only form.
+[`randomize`](randomize.md) is the matrix-only form.

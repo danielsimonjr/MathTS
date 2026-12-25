@@ -34,4 +34,4 @@ randomStateDraw(); // => 0.09156953264027834
 
 ## See Also
 
-{getRandomGeneratorState@distribution-api} captures the state.
+[`getRandomGeneratorState`](../b-i/getRandomGeneratorState.md) captures the state.

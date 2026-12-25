@@ -40,4 +40,4 @@ r.pValue; // => 1
 
 ## See Also
 
-{chiSquareTest@tests-of-significance} tests counts that are already there; {lillietest@matlab-inference} is the continuous form; {chi2inv@named-distributions} reads the critical value.
+[`chiSquareTest`](../../tests-of-significance/a-p/chiSquareTest.md) tests counts that are already there; [`lillietest`](../../matlab-inference/k-z/lillietest.md) is the continuous form; [`chi2inv`](../../named-distributions/b-h/chi2inv.md) reads the critical value.

@@ -35,4 +35,4 @@ binomialPMF(3, 10, 0.5); // => 0.11718750000000035
 
 ## See Also
 
-{poissonPMF@api-bindings} is its limit; {binornd@named-distributions} draws.
+[`poissonPMF`](poissonPMF.md) is its limit; [`binornd`](../../named-distributions/b-h/binornd.md) draws.

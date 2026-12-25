@@ -37,4 +37,4 @@ montecarlo((x) => x[0] + x[1], 4, [Normal(1, 0.5), Normal(1, 0.5)], { seed: 1 })
 
 ## See Also
 
-{randn@random-generators} draws raw normals; {monteCarloTest@distribution-api} tests a statistic against the null.
+[`randn`](../../random-generators/d-r/randn.md) draws raw normals; [`monteCarloTest`](../../distribution-api/l-t/monteCarloTest.md) tests a statistic against the null.

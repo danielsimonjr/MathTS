@@ -37,4 +37,4 @@ m.bandwidth; // => [1, 1]
 
 ## See Also
 
-{ksdensity@smoothed-densities} is the univariate form; {ripleyK@spatial-statistics} measures the second-order structure of the same rows.
+[`ksdensity`](ksdensity.md) is the univariate form; [`ripleyK`](../../spatial-statistics/c-s/ripleyK.md) measures the second-order structure of the same rows.

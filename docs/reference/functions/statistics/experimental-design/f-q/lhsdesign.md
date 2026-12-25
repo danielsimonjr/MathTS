@@ -35,4 +35,4 @@ L.every((c) => c.every((v) => v > 0 && v < 1)); // => true
 
 ## See Also
 
-{lhsnorm@experimental-design} decorrelates against a normal law; {haltonset@matlab-procedures} is the deterministic quasi-random set.
+[`lhsnorm`](lhsnorm.md) decorrelates against a normal law; [`haltonset`](../../matlab-procedures/a-t/haltonset.md) is the deterministic quasi-random set.

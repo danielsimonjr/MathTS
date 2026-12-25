@@ -35,4 +35,4 @@ parallelStatCumsum([1, 2, 3]); // => [1, 3, 6]
 
 ## See Also
 
-{parallelStatSum@parallel-summaries} totals it; `cumsum` (a mathjs factory name without a page) is the un-compensated surface.
+[`parallelStatSum`](parallelStatSum.md) totals it; `cumsum` (a mathjs factory name without a page) is the un-compensated surface.

@@ -35,4 +35,4 @@ proflik(pd, 'mu', [2, 3, 4]).ll; // => [-9.841223387693638, -8.827560617423227, 
 
 ## See Also
 
-{mlecov@likelihood-estimation} gives a quadratic approximation of the same information; {negloglik@likelihood-estimation} reads the fit itself; {paramci@matlab-fitting} inverts it into intervals.
+[`mlecov`](mlecov.md) gives a quadratic approximation of the same information; [`negloglik`](negloglik.md) reads the fit itself; [`paramci`](../../matlab-fitting/b-w/paramci.md) inverts it into intervals.

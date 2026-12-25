@@ -33,4 +33,4 @@ boxbehnken(3).length; // => 15
 
 ## See Also
 
-{bbdesign@experimental-design} is the MATLAB form.
+[`bbdesign`](bbdesign.md) is the MATLAB form.

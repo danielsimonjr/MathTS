@@ -35,4 +35,4 @@ t.cramersV; // => 0.5773502691896257
 
 ## See Also
 
-{chi2gof@matlab-procedures} is the one-way form.
+[`chi2gof`](../../matlab-procedures/a-t/chi2gof.md) is the one-way form.

@@ -33,4 +33,4 @@ sobolset(2).net(4); // => [[0, 0], [0.5, 0.5], [0.25, 0.75], [0.75, 0.25]]
 
 ## See Also
 
-{qrandstream@matlab-simulation} streams it; {haltonset@matlab-procedures} is the other base family.
+[`qrandstream`](qrandstream.md) streams it; [`haltonset`](../../matlab-procedures/a-t/haltonset.md) is the other base family.

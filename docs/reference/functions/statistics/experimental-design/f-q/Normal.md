@@ -33,4 +33,4 @@ Normal(2, 1).mean; // => 2
 
 ## See Also
 
-{montecarlo@experimental-design} consumes the specifiers.
+[`montecarlo`](montecarlo.md) consumes the specifiers.

@@ -33,4 +33,4 @@ foldover([[1], [-1]]).length; // => 4
 
 ## See Also
 
-{fractalias@experimental-design} shows the confounding resolved.
+[`fractalias`](fractalias.md) shows the confounding resolved.

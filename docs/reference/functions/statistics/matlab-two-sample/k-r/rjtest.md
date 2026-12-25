@@ -36,4 +36,4 @@ rjtest([1, 2, 3, 4, 5, 6, 7, 8, 9, 30]).pValue; // => 0.0010000000000000002
 
 ## See Also
 
-{shapiroWilkTest@tests-of-significance} weighs the scores differently; {chi2gof@matlab-procedures} bins instead of correlating; {probplot@correlation-measures} plots the same comparison.
+[`shapiroWilkTest`](../../tests-of-significance/s-t/shapiroWilkTest.md) weighs the scores differently; [`chi2gof`](../../matlab-procedures/a-t/chi2gof.md) bins instead of correlating; [`probplot`](../../correlation-measures/p-x/probplot.md) plots the same comparison.

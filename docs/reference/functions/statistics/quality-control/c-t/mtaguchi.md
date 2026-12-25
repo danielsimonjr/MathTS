@@ -34,4 +34,4 @@ mtaguchi([2, 3, 3, 3]).length; // => 18
 
 ## See Also
 
-{taguchi@quality-control} is the single-array form.
+[`taguchi`](taguchi.md) is the single-array form.

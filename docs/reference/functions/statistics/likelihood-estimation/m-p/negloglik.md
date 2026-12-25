@@ -36,4 +36,4 @@ negloglik(normalDist(0, 1), [0]); // => 0.9189385332046727
 
 ## See Also
 
-[`mle`](mle.md) minimizes this quantity; {mlecov@likelihood-estimation} inverts its Hessian; {proflik@likelihood-estimation} plots it along one parameter.
+[`mle`](mle.md) minimizes this quantity; [`mlecov`](mlecov.md) inverts its Hessian; [`proflik`](proflik.md) plots it along one parameter.

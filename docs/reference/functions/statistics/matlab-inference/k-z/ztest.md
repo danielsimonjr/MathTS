@@ -34,4 +34,4 @@ ztest([1, 2, 3], 0, 1).statistic; // => 3.4641016151377544
 
 ## See Also
 
-{ttest2@matlab-procedures} estimates the standard deviation instead; {proportionZTest@tests-of-significance} tests a share; {sampsizepwr@matlab-inference} sizes the test.
+[`ttest2`](../../matlab-procedures/a-t/ttest2.md) estimates the standard deviation instead; [`proportionZTest`](../../tests-of-significance/a-p/proportionZTest.md) tests a share; [`sampsizepwr`](sampsizepwr.md) sizes the test.

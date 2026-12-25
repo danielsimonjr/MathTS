@@ -33,4 +33,4 @@ andersonDarlingTest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); // => { statistic: 0.14110
 
 ## See Also
 
-{lillietest@matlab-inference} and {jbtest@matlab-procedures} are the other normality tables; {dagostinoTest@tests-of-significance} sums the shape z-scores.
+[`lillietest`](../../matlab-inference/k-z/lillietest.md) and [`jbtest`](../../matlab-procedures/a-t/jbtest.md) are the other normality tables; [`dagostinoTest`](dagostinoTest.md) sums the shape z-scores.

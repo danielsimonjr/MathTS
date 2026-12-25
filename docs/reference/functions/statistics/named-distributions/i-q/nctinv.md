@@ -33,4 +33,4 @@ nctinv(0.9, 5, 2); // => 4.301284511277611
 
 ## See Also
 
-{nctpdf@named-distributions} is the density.
+[`nctpdf`](nctpdf.md) is the density.

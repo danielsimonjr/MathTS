@@ -34,4 +34,4 @@ mlecov([0.5], [1, 2, 3], { logpdf: (x, r) => Math.log(r) - r * x }); // => [[0.0
 
 ## See Also
 
-{mle@likelihood-estimation} estimates first; [`mlecov`](mlecov.md) needs the estimates that {mle@likelihood-estimation} returns.
+[`mle`](mle.md) estimates first; [`mlecov`](mlecov.md) needs the estimates that [`mle`](mle.md) returns.

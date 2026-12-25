@@ -37,4 +37,4 @@ sliceDist(WienerProcess(), [1, 2]).cov; // => [[1, 1], [1, 2]]
 
 ## See Also
 
-{stationaryDist@process-distributions} gives the long run; {reliabilityDist@process-distributions} builds a lifetime from component lifetimes; {makedist@likelihood-estimation} builds a plain distribution object.
+[`stationaryDist`](stationaryDist.md) gives the long run; [`reliabilityDist`](reliabilityDist.md) builds a lifetime from component lifetimes; [`makedist`](../../likelihood-estimation/m-p/makedist.md) builds a plain distribution object.

@@ -39,4 +39,4 @@ r0.xi.length; // => 100
 
 ## See Also
 
-{mvksdensity@smoothed-densities} is the multivariate form; {icdf@named-distributions} inverts a fitted distribution; {expectation@distribution-api} integrates one.
+[`mvksdensity`](mvksdensity.md) is the multivariate form; [`icdf`](../../named-distributions/i-q/icdf.md) inverts a fitted distribution; [`expectation`](../../distribution-api/b-i/expectation.md) integrates one.

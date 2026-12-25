@@ -34,4 +34,4 @@ isf(normalDist(0, 1), 0.025); // => 1.959963984540054
 
 ## See Also
 
-{inverseCDF@distribution-api} inverts the cdf.
+[`inverseCDF`](inverseCDF.md) inverts the cdf.

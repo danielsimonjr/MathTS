@@ -34,4 +34,4 @@ distributionParameterQ('Normal', [0, -1]); // => false
 
 ## See Also
 
-{distributionParameterAssumptions@distribution-api} lists the domains.
+[`distributionParameterAssumptions`](distributionParameterAssumptions.md) lists the domains.

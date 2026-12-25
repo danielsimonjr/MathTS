@@ -35,4 +35,4 @@ s.samples.length; // => 50
 
 ## See Also
 
-{mhsample@matlab-simulation} needs a proposal instead of the stepping rule.
+[`mhsample`](mhsample.md) needs a proposal instead of the stepping rule.

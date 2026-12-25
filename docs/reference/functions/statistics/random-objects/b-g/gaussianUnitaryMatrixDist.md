@@ -34,4 +34,4 @@ gaussianUnitaryMatrixDist(1).eigenvalueLogDensity([0]); // => -0.918938533204672
 
 ## See Also
 
-{gaussianOrthogonalMatrixDist@random-objects} is the real form; {gaussianSymplecticMatrixDist@random-objects} the quaternion one.
+[`gaussianOrthogonalMatrixDist`](gaussianOrthogonalMatrixDist.md) is the real form; [`gaussianSymplecticMatrixDist`](gaussianSymplecticMatrixDist.md) the quaternion one.

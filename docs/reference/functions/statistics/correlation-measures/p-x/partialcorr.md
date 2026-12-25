@@ -36,4 +36,4 @@ partialcorr([1, 2, 3, 4, 5], [2, 4, 6, 8, 10], [1, 3, 2, 5, 4]); // => { rho: 1,
 
 ## See Also
 
-{partialcorri@correlation-measures} selects the controlled indices.
+[`partialcorri`](partialcorri.md) selects the controlled indices.

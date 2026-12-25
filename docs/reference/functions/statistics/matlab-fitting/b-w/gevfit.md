@@ -33,4 +33,4 @@ gevfit([1, 2, 3, 4, 5, 9])[0].length; // => 3
 
 ## See Also
 
-{evfit@matlab-fitting} is the two-parameter form; {gpfit@matlab-fitting} tails the exceedances.
+[`evfit`](evfit.md) is the two-parameter form; [`gpfit`](gpfit.md) tails the exceedances.

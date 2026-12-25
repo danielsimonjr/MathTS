@@ -33,4 +33,4 @@ lognlike([0, 1], [1])[0]; // => 0.9189385332046727
 
 ## See Also
 
-{lognfit@matlab-fitting} estimates the parameters.
+[`lognfit`](lognfit.md) estimates the parameters.

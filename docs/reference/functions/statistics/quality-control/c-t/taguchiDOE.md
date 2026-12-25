@@ -33,4 +33,4 @@ taguchiDOE('L8').numRuns; // => 8
 
 ## See Also
 
-{taguchi@quality-control} is the matrix form.
+[`taguchi`](taguchi.md) is the matrix form.

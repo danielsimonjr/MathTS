@@ -38,4 +38,4 @@ gammaPDF(1, 2); // => 0.36787944117144233
 
 ## See Also
 
-{gamrnd@named-distributions} draws; {gppdf@named-distributions} tails it.
+[`gamrnd`](../../named-distributions/b-h/gamrnd.md) draws; [`gppdf`](../../named-distributions/b-h/gppdf.md) tails it.

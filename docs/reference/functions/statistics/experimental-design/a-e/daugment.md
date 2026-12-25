@@ -40,4 +40,4 @@ daugment(
 
 ## See Also
 
-{cordexch@experimental-design} starts from scratch.
+[`cordexch`](cordexch.md) starts from scratch.

@@ -35,4 +35,4 @@ binomialTest(4, 6, 0.5, { alternative: 'greater' }); // => { statistic: 0.666666
 
 ## See Also
 
-{proportionZTest@tests-of-significance} is the large-sample form; {binofit@matlab-fitting} gives exact limits.
+[`proportionZTest`](proportionZTest.md) is the large-sample form; [`binofit`](../../matlab-fitting/b-w/binofit.md) gives exact limits.

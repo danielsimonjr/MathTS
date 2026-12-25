@@ -33,4 +33,4 @@ gamlike([1, 2], [1, 2, 3])[0]; // => 5.0794415416798335
 
 ## See Also
 
-{gamfit@matlab-fitting} estimates the parameters; {gammaPDF@api-bindings} is the rate form.
+[`gamfit`](gamfit.md) estimates the parameters; [`gammaPDF`](../../api-bindings/b-s/gammaPDF.md) is the rate form.

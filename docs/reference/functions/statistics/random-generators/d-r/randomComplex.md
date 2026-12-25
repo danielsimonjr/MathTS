@@ -34,4 +34,4 @@ randomComplex().type; // => 'Complex'
 
 ## See Also
 
-{randomVariate@random-generators} draws real variates; {randomInstance@random-generators} constrains the draws.
+[`randomVariate`](randomVariate.md) draws real variates; [`randomInstance`](randomInstance.md) constrains the draws.

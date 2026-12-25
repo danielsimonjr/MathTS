@@ -33,4 +33,4 @@ logLikelihood(normalDist(0, 1), [0]); // => -0.9189385332046727
 
 ## See Also
 
-{nnlf@distribution-api} negates it; {negloglik@likelihood-estimation} reads a fit.
+[`nnlf`](nnlf.md) negates it; [`negloglik`](../../likelihood-estimation/m-p/negloglik.md) reads a fit.

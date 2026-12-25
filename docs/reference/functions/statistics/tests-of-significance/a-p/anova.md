@@ -39,4 +39,4 @@ r.pValue; // => 0.001000000000000001
 
 ## See Also
 
-{multcompare@matlab-inference} compares the means afterwards; {anova2@tests-of-significance} is the balanced two-way form.
+[`multcompare`](../../matlab-inference/k-z/multcompare.md) compares the means afterwards; [`anova2`](anova2.md) is the balanced two-way form.

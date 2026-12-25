@@ -33,4 +33,4 @@ probability((x) => x > 0, normalDist(0, 1)); // => 0.49999999999999994
 
 ## See Also
 
-{nProbability@distribution-api} is the Monte Carlo form.
+[`nProbability`](nProbability.md) is the Monte Carlo form.

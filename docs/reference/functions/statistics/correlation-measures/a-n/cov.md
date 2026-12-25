@@ -42,4 +42,4 @@ cov([
 
 ## See Also
 
-{corrcoef@correlation-measures} normalizes it; {corrcov@correlation-measures} converts a matrix back.
+[`corrcoef`](corrcoef.md) normalizes it; [`corrcov`](corrcov.md) converts a matrix back.

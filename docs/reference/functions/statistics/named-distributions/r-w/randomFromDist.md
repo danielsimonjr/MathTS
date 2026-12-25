@@ -34,4 +34,4 @@ randomFromDist(normalDist(10, 2), [2, 2]).length; // => 2
 
 ## See Also
 
-{distributionByName@named-distributions} builds the object; {rng@random-generators} seeds the stream.
+[`distributionByName`](../b-h/distributionByName.md) builds the object; [`rng`](../../random-generators/d-r/rng.md) seeds the stream.

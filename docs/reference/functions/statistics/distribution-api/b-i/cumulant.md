@@ -33,4 +33,4 @@ cumulant(normalDist(0, 1), 2); // => 1
 
 ## See Also
 
-{cumulantGeneratingFunction@distribution-api} generates the sequence.
+[`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) generates the sequence.

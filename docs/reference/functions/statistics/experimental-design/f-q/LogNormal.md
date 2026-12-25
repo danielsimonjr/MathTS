@@ -33,4 +33,4 @@ LogNormal(0, 1) instanceof Object; // => true
 
 ## See Also
 
-{Normal@experimental-design} is the plain form; {montecarlo@experimental-design} consumes the specifiers.
+[`Normal`](Normal.md) is the plain form; [`montecarlo`](montecarlo.md) consumes the specifiers.

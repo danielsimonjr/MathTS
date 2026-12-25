@@ -33,4 +33,4 @@ gppdf(1, 0, 2, 0); // => 0.3032653298563167
 
 ## See Also
 
-{gpfit@matlab-fitting} fits the parameters.
+[`gpfit`](../../matlab-fitting/b-w/gpfit.md) fits the parameters.

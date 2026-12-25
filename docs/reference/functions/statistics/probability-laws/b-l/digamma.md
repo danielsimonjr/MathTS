@@ -35,4 +35,4 @@ digamma(1); // => -0.5772156649015342
 
 ## See Also
 
-{lgamma@probability-laws} is the function it differentiates.
+[`lgamma`](lgamma.md) is the function it differentiates.

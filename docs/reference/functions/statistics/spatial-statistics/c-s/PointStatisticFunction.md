@@ -53,4 +53,4 @@ g(0.5); // => 0
 
 ## See Also
 
-{ripleyK@spatial-statistics} is the scalar Ripley K form; {PointDensityFunction@spatial-statistics} is the intensity view.
+[`ripleyK`](ripleyK.md) is the scalar Ripley K form; [`PointDensityFunction`](PointDensityFunction.md) is the intensity view.

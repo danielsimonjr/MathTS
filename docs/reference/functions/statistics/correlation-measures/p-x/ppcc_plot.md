@@ -33,4 +33,4 @@ ppcc_plot([1, 2, 3, 4, 8], -1, 1).shapes.length; // => 80
 
 ## See Also
 
-{ppcc_max@correlation-measures} finds the best shape; {probplot@correlation-measures} draws the fixed-shape plot.
+[`ppcc_max`](ppcc_max.md) finds the best shape; [`probplot`](probplot.md) draws the fixed-shape plot.

@@ -33,4 +33,4 @@ gevlike([0, 1, 0], [0])[0]; // => 1
 
 ## See Also
 
-{gevfit@matlab-fitting} estimates the parameters; {evlike@matlab-fitting} is the two-parameter form.
+[`gevfit`](gevfit.md) estimates the parameters; [`evlike`](evlike.md) is the two-parameter form.

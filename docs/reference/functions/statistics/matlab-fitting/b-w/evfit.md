@@ -33,4 +33,4 @@ evfit([1, 2, 3, 4, 5])[0]; // => [3.703392171131045, 1.2666532222367497]
 
 ## See Also
 
-{evlike@matlab-fitting} scores the fit; {gevfit@matlab-fitting} generalizes it.
+[`evlike`](evlike.md) scores the fit; [`gevfit`](gevfit.md) generalizes it.

@@ -34,4 +34,4 @@ geornd(0.5); // => 0
 
 ## See Also
 
-{rgeom@named-distributions} is the Mathcad vector form.
+[`rgeom`](../r-w/rgeom.md) is the Mathcad vector form.

@@ -42,4 +42,4 @@ The sample's minimum is 1.
 
 ## See Also
 
-{parallelStatMax@parallel-summaries} is the mirror; {parallelStatMinMax@parallel-summaries} gets both in one pass.
+[`parallelStatMax`](parallelStatMax.md) is the mirror; [`parallelStatMinMax`](parallelStatMinMax.md) gets both in one pass.

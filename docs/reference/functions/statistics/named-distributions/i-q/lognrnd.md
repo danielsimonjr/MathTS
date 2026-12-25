@@ -34,4 +34,4 @@ lognrnd(0, 1); // => 2.4484096418196604
 
 ## See Also
 
-{lognfit@matlab-fitting} fits the parameters; {normrnd@named-distributions} is the plain form.
+[`lognfit`](../../matlab-fitting/b-w/lognfit.md) fits the parameters; [`normrnd`](normrnd.md) is the plain form.

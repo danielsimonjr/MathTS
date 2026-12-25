@@ -33,4 +33,4 @@ fracfactgen(4); // => ['a', 'b', 'c', 'abc']
 
 ## See Also
 
-{fracfact@experimental-design} runs the generators; {fractionalFactorialDOE@experimental-design} labels the runs.
+[`fracfact`](fracfact.md) runs the generators; [`fractionalFactorialDOE`](fractionalFactorialDOE.md) labels the runs.

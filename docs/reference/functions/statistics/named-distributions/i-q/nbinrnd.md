@@ -34,4 +34,4 @@ nbinrnd(3, 0.5); // => 5
 
 ## See Also
 
-{nbinfit@matlab-fitting} fits the parameters; {binornd@named-distributions} counts successes.
+[`nbinfit`](../../matlab-fitting/b-w/nbinfit.md) fits the parameters; [`binornd`](../b-h/binornd.md) counts successes.

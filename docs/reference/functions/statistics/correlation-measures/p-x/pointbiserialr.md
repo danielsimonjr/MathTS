@@ -33,4 +33,4 @@ pointbiserialr([0, 1, 0, 1, 1], [1, 3, 2, 4, 5]); // => { statistic: 0.866025403
 
 ## See Also
 
-{pearsonr@correlation-measures} generalizes to numeric variables.
+[`pearsonr`](pearsonr.md) generalizes to numeric variables.

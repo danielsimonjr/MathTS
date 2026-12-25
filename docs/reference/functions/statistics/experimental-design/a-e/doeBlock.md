@@ -33,4 +33,4 @@ doeBlock(ff2n(3, { coded: true }), 2).blocks; // => [1, 2, 2, 1, 2, 1, 1, 2]
 
 ## See Also
 
-{randomizeRunOrder@experimental-design} shuffles within the blocks.
+[`randomizeRunOrder`](../r-w/randomizeRunOrder.md) shuffles within the blocks.

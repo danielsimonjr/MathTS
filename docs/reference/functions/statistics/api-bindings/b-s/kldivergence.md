@@ -34,4 +34,4 @@ kldivergence([0.5, 0.5], [0.9, 0.1]); // => 0.5108256237659907
 
 ## See Also
 
-{jsDivergence@api-bindings} is the symmetric form; {entropy@api-bindings} is the self-divergence.
+[`jsDivergence`](jsDivergence.md) is the symmetric form; [`entropy`](entropy.md) is the self-divergence.

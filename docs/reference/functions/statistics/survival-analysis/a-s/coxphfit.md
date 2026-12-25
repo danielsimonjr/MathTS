@@ -50,4 +50,4 @@ r.logL; // => -8.735448417085513
 
 ## See Also
 
-{fitcox@survival-analysis} returns the object form of the same fit; {coxModelFit@survival-analysis} is the Wolfram form; {hazardratio@survival-analysis} reads the coefficients.
+[`fitcox`](fitcox.md) returns the object form of the same fit; [`coxModelFit`](coxModelFit.md) is the Wolfram form; [`hazardratio`](hazardratio.md) reads the coefficients.

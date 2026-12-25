@@ -34,4 +34,4 @@ iccdf(normalDist(0, 1), 0.025); // => 1.959963984540054
 
 ## See Also
 
-{isf@distribution-api} is the Wolfram-flavored name.
+[`isf`](isf.md) is the Wolfram-flavored name.

@@ -33,4 +33,4 @@ dagostinoTest([1, 2, 3, 4, 5, 6, 7, 8]); // => { statistic: 1.7004056883060088, 
 
 ## See Also
 
-{skewtest@tests-of-significance} and {kurtosistest@tests-of-significance} are its parts.
+[`skewtest`](../s-t/skewtest.md) and [`kurtosistest`](kurtosistest.md) are its parts.

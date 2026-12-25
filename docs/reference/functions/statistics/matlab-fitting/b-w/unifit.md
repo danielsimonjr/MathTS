@@ -33,4 +33,4 @@ unifit([1, 2, 5], 0.125); // => [[1, 5], [[-3, 5], [1, 9]]]
 
 ## See Also
 
-{unifrnd@named-distributions} draws; {evfit@matlab-fitting} reads extremes the same way.
+[`unifrnd`](../../named-distributions/r-w/unifrnd.md) draws; [`evfit`](evfit.md) reads extremes the same way.

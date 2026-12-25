@@ -34,4 +34,4 @@ blockRandom((rng) => rng() < 1, { seed: 7 }); // => true
 
 ## See Also
 
-{randomSeeding@random-generators} is the Wolfram stream form.
+[`randomSeeding`](../../random-generators/d-r/randomSeeding.md) is the Wolfram stream form.

@@ -36,4 +36,4 @@ randperm(10, 3).length; // => 3
 
 ## See Also
 
-{rng@random-generators} seeds the stream; {randomPermutation@random-generators} adds the cycle form; {datasample@matlab-procedures} samples weighted data.
+[`rng`](rng.md) seeds the stream; [`randomPermutation`](randomPermutation.md) adds the cycle form; [`datasample`](../../matlab-procedures/a-t/datasample.md) samples weighted data.

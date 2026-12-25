@@ -33,4 +33,4 @@ parallelStatPercentile(new Float64Array([1, 2, 3, 4]), 50); // => 2.5
 
 ## See Also
 
-{parallelStatQuantile@parallel-summaries} is the 0-1 form.
+[`parallelStatQuantile`](parallelStatQuantile.md) is the 0-1 form.

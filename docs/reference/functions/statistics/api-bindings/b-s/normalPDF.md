@@ -39,4 +39,4 @@ normalPDF(1, 0, 2); // => 0.17603266338214976
 
 ## See Also
 
-{normalCDF@api-bindings} integrates it; {normrnd@named-distributions} draws from the law.
+[`normalCDF`](normalCDF.md) integrates it; [`normrnd`](../../named-distributions/i-q/normrnd.md) draws from the law.

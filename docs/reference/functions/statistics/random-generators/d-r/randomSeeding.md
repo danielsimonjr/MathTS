@@ -38,4 +38,4 @@ Array.from(randomVariate(normalDist(5, 2), 4)); // => [3.672535370036153, 4.6414
 
 ## See Also
 
-{randomGeneratorState@random-generators} captures the state; {randomVariate@random-generators} consumes the stream.
+[`randomGeneratorState`](randomGeneratorState.md) captures the state; [`randomVariate`](randomVariate.md) consumes the stream.

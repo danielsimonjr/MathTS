@@ -36,4 +36,4 @@ brownForsytheTest([
 
 ## See Also
 
-{leveneTest@tests-of-significance} carries the center option.
+[`leveneTest`](leveneTest.md) carries the center option.

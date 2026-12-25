@@ -36,4 +36,4 @@ cdf('Normal', 10, 0, 1, 'upper'); // => 7.619853024160581e-24
 
 ## See Also
 
-{sf@distribution-api} is the survival form; {inverseCDF@distribution-api} inverts it.
+[`sf`](../l-t/sf.md) is the survival form; [`inverseCDF`](inverseCDF.md) inverts it.

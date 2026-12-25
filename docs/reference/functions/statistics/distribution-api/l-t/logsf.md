@@ -34,4 +34,4 @@ logsf(normalDist(0, 1), 10); // => -53.23128515051247
 
 ## See Also
 
-{sf@distribution-api} exponentiates it; {logccdf@distribution-api} is the same quantity.
+[`sf`](sf.md) exponentiates it; [`logccdf`](logccdf.md) is the same quantity.

@@ -34,4 +34,4 @@ pmf(poissonDist(2), 1); // => 0.2706705664732254
 
 ## See Also
 
-{pdf@distribution-api} is the general form; {cdf@distribution-api} accumulates it.
+[`pdf`](pdf.md) is the general form; [`cdf`](../b-i/cdf.md) accumulates it.

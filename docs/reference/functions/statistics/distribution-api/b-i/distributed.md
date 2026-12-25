@@ -33,4 +33,4 @@ distributed('x', normalDist(0, 1)).variable; // => 'x'
 
 ## See Also
 
-{conditioned@distribution-api} adds a condition; {expectation@distribution-api} reads the binding.
+[`conditioned`](conditioned.md) adds a condition; [`expectation`](expectation.md) reads the binding.

@@ -33,4 +33,4 @@ pearsinv(0.975, 0, 1, 0, 3); // => 1.9599639845400538
 
 ## See Also
 
-{pearscdf@named-distributions} is the forward form.
+[`pearscdf`](pearscdf.md) is the forward form.

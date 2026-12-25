@@ -33,4 +33,4 @@ xcorr([1, 2, 1]); // => { values: [1, 4, 6, 4, 1], lags: [-2, -1, 0, 1, 2] }
 
 ## See Also
 
-{xcov@correlation-measures} removes the means first; {corrcoef@correlation-measures} summarizes the relation.
+[`xcov`](xcov.md) removes the means first; [`corrcoef`](../a-n/corrcoef.md) summarizes the relation.

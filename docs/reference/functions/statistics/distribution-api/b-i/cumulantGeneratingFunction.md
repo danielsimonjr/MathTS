@@ -33,4 +33,4 @@ cumulantGeneratingFunction(normalDist(1, 2), 3); // => 21
 
 ## See Also
 
-{cumulant@distribution-api} reads the derivatives directly.
+[`cumulant`](cumulant.md) reads the derivatives directly.

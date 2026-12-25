@@ -37,4 +37,4 @@ seedProbabilityRng(1);
 
 ## See Also
 
-{random@random-variables} draws with the seeded generator; {randomInt@random-variables} draws integers; {pickRandom@random-variables} samples array elements.
+[`random`](random.md) draws with the seeded generator; [`randomInt`](randomInt.md) draws integers; [`pickRandom`](pickRandom.md) samples array elements.

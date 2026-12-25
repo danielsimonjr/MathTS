@@ -33,4 +33,4 @@ xcov([1, 2, 1]).values; // => [0.11111111111111106, -0.4444444444444444, 0.66666
 
 ## See Also
 
-{xcorr@correlation-measures} keeps the raw products.
+[`xcorr`](xcorr.md) keeps the raw products.

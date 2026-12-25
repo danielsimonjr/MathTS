@@ -33,4 +33,4 @@ nExpectation((x) => x * x, normalDist(0, 1)); // => 1.0000000000000002
 
 ## See Also
 
-{expectation@distribution-api} is the exact-or-quadrature form.
+[`expectation`](../b-i/expectation.md) is the exact-or-quadrature form.

@@ -34,4 +34,4 @@ fracfact('a b c abc')[0]; // => [-1, -1, -1, -1]
 
 ## See Also
 
-{fracfactgen@experimental-design} finds the generators; {fractalias@experimental-design} lists the confounding.
+[`fracfactgen`](fracfactgen.md) finds the generators; [`fractalias`](fractalias.md) lists the confounding.

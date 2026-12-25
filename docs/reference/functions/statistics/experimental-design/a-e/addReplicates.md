@@ -33,4 +33,4 @@ addReplicates([[1], [2]], 1).length; // => 4
 
 ## See Also
 
-{addruns@experimental-design} appends new runs instead of copies.
+[`addruns`](addruns.md) appends new runs instead of copies.

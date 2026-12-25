@@ -36,4 +36,4 @@ randomWord(3).length; // => 3
 
 ## See Also
 
-{randomSeeding@random-generators} fixes the stream; {pickRandom@random-variables} draws from a caller's array.
+[`randomSeeding`](randomSeeding.md) fixes the stream; [`pickRandom`](../../random-variables/p-s/pickRandom.md) draws from a caller's array.

@@ -33,4 +33,4 @@ qgeom(0.8, 0.5); // => 2
 
 ## See Also
 
-{pgeom@named-distributions} is the forward form.
+[`pgeom`](pgeom.md) is the forward form.

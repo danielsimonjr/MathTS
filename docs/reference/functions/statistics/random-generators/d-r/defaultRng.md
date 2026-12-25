@@ -34,4 +34,4 @@ Array.from(g.random(3)); // => [0.6369616873214543, 0.2697867137638703, 0.040973
 
 ## See Also
 
-{randomGeneratorState@random-generators} snapshots its state; {rng@random-generators} is the MATLAB stream; {randomVariate@random-generators} accepts it through `options.rng`.
+[`randomGeneratorState`](randomGeneratorState.md) snapshots its state; [`rng`](rng.md) is the MATLAB stream; [`randomVariate`](randomVariate.md) accepts it through `options.rng`.

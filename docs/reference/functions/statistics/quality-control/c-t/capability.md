@@ -34,4 +34,4 @@ capability([9.9, 10.1, 10.0, 10.2, 9.8], [9.5, 10.5]).Cp; // => 1.05409255338946
 
 ## See Also
 
-{controlrules@quality-control} watches the chart of the same process.
+[`controlrules`](controlrules.md) watches the chart of the same process.

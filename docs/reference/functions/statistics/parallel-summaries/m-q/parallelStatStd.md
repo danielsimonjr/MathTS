@@ -40,4 +40,4 @@ The default gives the sample standard deviation about 1.29 of that sample.
 
 ## See Also
 
-{parallelStatVariance@parallel-summaries} is the square.
+[`parallelStatVariance`](parallelStatVariance.md) is the square.

@@ -33,4 +33,4 @@ ccdesign(2).length; // => 13
 
 ## See Also
 
-{boxwilson@experimental-design} is the Mathcad form; {bbdesign@experimental-design} is the spherical alternative.
+[`boxwilson`](boxwilson.md) is the Mathcad form; [`bbdesign`](bbdesign.md) is the spherical alternative.

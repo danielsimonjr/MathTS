@@ -35,4 +35,4 @@ exponentialPDF(1, 1); // => 0.36787944117144233
 
 ## See Also
 
-{exponentialCDF@api-bindings} integrates it; {exprnd@named-distributions} draws waits.
+[`exponentialCDF`](exponentialCDF.md) integrates it; [`exprnd`](../../named-distributions/b-h/exprnd.md) draws waits.

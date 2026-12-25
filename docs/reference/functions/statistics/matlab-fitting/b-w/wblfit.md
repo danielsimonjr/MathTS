@@ -33,4 +33,4 @@ wblfit([1, 2, 3, 4, 5])[0]; // => [3.3942907181094863, 2.293806670712317]
 
 ## See Also
 
-{wbllike@matlab-fitting} scores the fit; {fitacclife@survival-analysis} fits the stress form.
+[`wbllike`](wbllike.md) scores the fit; [`fitacclife`](../../survival-analysis/a-s/fitacclife.md) fits the stress form.

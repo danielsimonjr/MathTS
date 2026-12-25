@@ -38,4 +38,4 @@ That pair gives the perfect rank agreement tau = 1.
 
 ## See Also
 
-{kendalltau@correlation-measures} is the synchronous form; {parallelTheilSen@parallel-summaries} is the slope sibling.
+[`kendalltau`](../../correlation-measures/a-n/kendalltau.md) is the synchronous form; [`parallelTheilSen`](parallelTheilSen.md) is the slope sibling.

@@ -33,4 +33,4 @@ momentGeneratingFunction(normalDist(0, 1), 1); // => 1.6487212707001282
 
 ## See Also
 
-{cumulantGeneratingFunction@distribution-api} is its logarithm.
+[`cumulantGeneratingFunction`](../b-i/cumulantGeneratingFunction.md) is its logarithm.

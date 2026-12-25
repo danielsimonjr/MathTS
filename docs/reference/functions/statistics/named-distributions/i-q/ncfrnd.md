@@ -34,4 +34,4 @@ ncfrnd(5, 20, 10); // => 5.581409707728127
 
 ## See Also
 
-{ncfstat@named-distributions} gives the moments.
+[`ncfstat`](ncfstat.md) gives the moments.

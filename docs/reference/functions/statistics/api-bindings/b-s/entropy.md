@@ -37,4 +37,4 @@ entropy([0.25, 0.75]); // => 0.8112781244591328
 
 ## See Also
 
-{jsDivergence@api-bindings} symmetrizes it; {kldivergence@api-bindings} is the directed form.
+[`jsDivergence`](jsDivergence.md) symmetrizes it; [`kldivergence`](kldivergence.md) is the directed form.

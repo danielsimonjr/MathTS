@@ -33,4 +33,4 @@ quickscreen(3).length; // => 4
 
 ## See Also
 
-{plackettburman@experimental-design} is the plain form; {addReplicates@experimental-design} replicates any design.
+[`plackettburman`](plackettburman.md) is the plain form; [`addReplicates`](../a-e/addReplicates.md) replicates any design.

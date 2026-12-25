@@ -34,4 +34,4 @@ frnd(5, 10); // => 1.8785851514050524
 
 ## See Also
 
-{ncfrnd@named-distributions} is the noncentral form; {vartest@matlab-inference} tests variance ratios.
+[`ncfrnd`](../i-q/ncfrnd.md) is the noncentral form; [`vartest`](../../matlab-inference/k-z/vartest.md) tests variance ratios.

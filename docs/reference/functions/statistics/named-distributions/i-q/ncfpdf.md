@@ -33,4 +33,4 @@ ncfpdf([0.5, 1], 5, 20, 10); // => [0.0458868921470611, 0.14331455379195382]
 
 ## See Also
 
-{ncfstat@named-distributions} gives the moments.
+[`ncfstat`](ncfstat.md) gives the moments.

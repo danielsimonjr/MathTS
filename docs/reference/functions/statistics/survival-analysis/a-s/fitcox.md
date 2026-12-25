@@ -48,4 +48,4 @@ distfcn(m, 'cdf', 5, [1, 0]); // => 0.39315887098121216
 
 ## See Also
 
-{coxphfit@survival-analysis} is the list form; {hazardratio@survival-analysis} compares covariate profiles; {distfcn@survival-analysis} evaluates the model.
+[`coxphfit`](coxphfit.md) is the list form; [`hazardratio`](hazardratio.md) compares covariate profiles; [`distfcn`](distfcn.md) evaluates the model.

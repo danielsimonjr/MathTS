@@ -33,4 +33,4 @@ rarerProbability(normalDist(0, 1), 2); // => 0.02275013194817932
 
 ## See Also
 
-{learnDistribution@learned-distributions} estimates it from draws instead.
+[`learnDistribution`](../../learned-distributions/l/learnDistribution.md) estimates it from draws instead.

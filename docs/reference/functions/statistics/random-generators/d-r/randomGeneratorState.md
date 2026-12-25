@@ -34,4 +34,4 @@ typeof randomGeneratorState().method; // => 'string'
 
 ## See Also
 
-{randomSeeding@random-generators} restores a snapshot; {defaultRng@random-generators} builds the generators it reads.
+[`randomSeeding`](randomSeeding.md) restores a snapshot; [`defaultRng`](defaultRng.md) builds the generators it reads.

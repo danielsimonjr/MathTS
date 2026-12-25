@@ -33,4 +33,4 @@ gpstat(0, 2, 0).mean; // => 2
 
 ## See Also
 
-{gpcdf@named-distributions} is the distribution function.
+[`gpcdf`](gpcdf.md) is the distribution function.

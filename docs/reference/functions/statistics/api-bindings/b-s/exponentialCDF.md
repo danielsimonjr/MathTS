@@ -35,4 +35,4 @@ exponentialCDF(1, 1); // => 0.6321205588285577
 
 ## See Also
 
-{exponentialPDF@api-bindings} is the density; {reliabilityDist@process-distributions} builds systems of such lifetimes.
+[`exponentialPDF`](exponentialPDF.md) is the density; [`reliabilityDist`](../../process-distributions/r-s/reliabilityDist.md) builds systems of such lifetimes.

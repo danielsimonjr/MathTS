@@ -33,4 +33,4 @@ characteristicFunction(normalDist(0, 1), 1).type; // => 'Complex'
 
 ## See Also
 
-{momentGeneratingFunction@distribution-api} is the real-argument form.
+[`momentGeneratingFunction`](../l-t/momentGeneratingFunction.md) is the real-argument form.

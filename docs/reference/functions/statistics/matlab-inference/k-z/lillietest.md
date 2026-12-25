@@ -35,4 +35,4 @@ lillietest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).statistic; // => 0.09551932898156279
 
 ## See Also
 
-{kstest@matlab-inference} tests against a fixed law; {jbtest@matlab-procedures} weighs the skewness and kurtosis; {andersonDarlingTest@tests-of-significance} weighs the tails.
+[`kstest`](kstest.md) tests against a fixed law; [`jbtest`](../../matlab-procedures/a-t/jbtest.md) weighs the skewness and kurtosis; [`andersonDarlingTest`](../../tests-of-significance/a-p/andersonDarlingTest.md) weighs the tails.

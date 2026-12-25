@@ -40,4 +40,4 @@ mad([1, 2, 3, 4]); // => 1
 
 ## See Also
 
-{median@api-bindings} centers it; {ksdensity@smoothed-densities} uses the same scale rule.
+[`median`](median.md) centers it; [`ksdensity`](../../smoothed-densities/k-m/ksdensity.md) uses the same scale rule.

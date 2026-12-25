@@ -34,4 +34,4 @@ binofit(3, 10); // => [0.3, [0.06673951117773458, 0.6524528500599974]]
 
 ## See Also
 
-{proportionCI@tests-of-significance} gives the interval alone; {binomialPMF@api-bindings} is the mass.
+[`proportionCI`](../../tests-of-significance/a-p/proportionCI.md) gives the interval alone; [`binomialPMF`](../../api-bindings/b-s/binomialPMF.md) is the mass.

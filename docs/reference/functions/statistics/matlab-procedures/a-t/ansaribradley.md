@@ -35,4 +35,4 @@ ansaribradley([1, 2, 3, 4], [2.4, 2.5, 2.6]).pValue; // => 0.05714285714285714
 
 ## See Also
 
-{vartest@matlab-inference} tests variances parametrically; {ranksum@matlab-inference} tests location instead of dispersion.
+[`vartest`](../../matlab-inference/k-z/vartest.md) tests variances parametrically; [`ranksum`](../../matlab-inference/k-z/ranksum.md) tests location instead of dispersion.

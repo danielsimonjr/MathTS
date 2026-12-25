@@ -34,4 +34,4 @@ ecdf([1, 2, 3, 4]).y; // => [0.25, 0.5, 0.75, 1]
 
 ## See Also
 
-{survivalModelFit@survival-analysis} is the Kaplan-Meier object form.
+[`survivalModelFit`](../../survival-analysis/a-s/survivalModelFit.md) is the Kaplan-Meier object form.

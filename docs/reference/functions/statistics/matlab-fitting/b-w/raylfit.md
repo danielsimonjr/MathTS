@@ -33,4 +33,4 @@ raylfit([1, 1, 2, 4])[0]; // => 1.6583123951777
 
 ## See Also
 
-{raylrnd@named-distributions} draws; {wblfit@matlab-fitting} is the shape-carrying parent.
+[`raylrnd`](../../named-distributions/r-w/raylrnd.md) draws; [`wblfit`](wblfit.md) is the shape-carrying parent.

@@ -33,4 +33,4 @@ distributionParameterAssumptions('Normal').parameters[0].name; // => 'mu'
 
 ## See Also
 
-{distributionParameterQ@distribution-api} tests a parameter set against them.
+[`distributionParameterQ`](distributionParameterQ.md) tests a parameter set against them.

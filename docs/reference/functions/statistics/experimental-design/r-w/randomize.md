@@ -39,4 +39,4 @@ randomize(
 
 ## See Also
 
-{randomizeRunOrder@experimental-design} returns the index maps too.
+[`randomizeRunOrder`](randomizeRunOrder.md) returns the index maps too.

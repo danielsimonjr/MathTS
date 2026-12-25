@@ -33,4 +33,4 @@ conditioned(normalDist(0, 1), [0, 1]).kind; // => 'conditioned'
 
 ## See Also
 
-{expectation@distribution-api} evaluates under the condition.
+[`expectation`](expectation.md) evaluates under the condition.

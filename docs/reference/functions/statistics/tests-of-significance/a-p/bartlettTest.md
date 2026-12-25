@@ -37,4 +37,4 @@ bartlettTest([
 
 ## See Also
 
-{leveneTest@tests-of-significance} is the robust form; {barttest@matlab-procedures} is the dimensionality test of a different kind.
+[`leveneTest`](leveneTest.md) is the robust form; [`barttest`](../../matlab-procedures/a-t/barttest.md) is the dimensionality test of a different kind.

@@ -34,4 +34,4 @@ bbdesign(3)[0]; // => [-1, -1, 0]
 
 ## See Also
 
-{boxbehnken@experimental-design} is the Mathcad form with bounds; {ccdesign@experimental-design} is the axial design.
+[`boxbehnken`](boxbehnken.md) is the Mathcad form with bounds; [`ccdesign`](ccdesign.md) is the axial design.

@@ -34,4 +34,4 @@ minSelect([3, 1, 4, 1, 5, 9, 2, 6], 3); // => [1, 1, 2]
 
 ## See Also
 
-{maxSelect@parallel-summaries} is the mirror; {quickSelect@parallel-summaries} picks a single order statistic.
+[`maxSelect`](maxSelect.md) is the mirror; [`quickSelect`](quickSelect.md) picks a single order statistic.

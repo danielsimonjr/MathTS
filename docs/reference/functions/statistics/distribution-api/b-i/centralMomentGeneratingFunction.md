@@ -33,4 +33,4 @@ centralMomentGeneratingFunction(normalDist(1, 2), 3); // => 65659969.13733051
 
 ## See Also
 
-{momentGeneratingFunction@distribution-api} is the un-centered form.
+[`momentGeneratingFunction`](../l-t/momentGeneratingFunction.md) is the un-centered form.

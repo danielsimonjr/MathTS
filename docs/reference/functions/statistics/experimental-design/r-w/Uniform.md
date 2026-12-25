@@ -33,4 +33,4 @@ Uniform(0, 1) instanceof Object; // => true
 
 ## See Also
 
-{Normal@experimental-design} is the normal form; {montecarlo@experimental-design} consumes the specifiers.
+[`Normal`](../f-q/Normal.md) is the normal form; [`montecarlo`](../f-q/montecarlo.md) consumes the specifiers.

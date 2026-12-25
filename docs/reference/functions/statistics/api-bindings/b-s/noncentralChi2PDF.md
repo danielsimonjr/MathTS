@@ -36,4 +36,4 @@ noncentralChi2PDF(1, 2, 1); // => 0.23287980379682038
 
 ## See Also
 
-{ncx2inv@named-distributions} inverts the same law; {studentTPDF@api-bindings} is the t form.
+[`ncx2inv`](../../named-distributions/i-q/ncx2inv.md) inverts the same law; [`studentTPDF`](studentTPDF.md) is the t form.

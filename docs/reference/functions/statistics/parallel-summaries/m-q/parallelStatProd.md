@@ -42,4 +42,4 @@ The product of that sample is 24.
 
 ## See Also
 
-{parallelStatSum@parallel-summaries} adds instead; {prod@api-bindings} is the synchronous name.
+[`parallelStatSum`](parallelStatSum.md) adds instead; [`prod`](../../api-bindings/b-s/prod.md) is the synchronous name.

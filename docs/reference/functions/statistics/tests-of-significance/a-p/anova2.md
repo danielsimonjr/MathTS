@@ -46,4 +46,4 @@ r.interaction.F; // => 2.3665827156630354e-30
 
 ## See Also
 
-{anova@tests-of-significance} is the one-way and model form; {friedmanTest@tests-of-significance} is the rank alternative.
+[`anova`](anova.md) is the one-way and model form; [`friedmanTest`](friedmanTest.md) is the rank alternative.

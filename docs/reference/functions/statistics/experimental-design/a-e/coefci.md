@@ -35,4 +35,4 @@ coefci([2], [1], Infinity); // => [[0.04003601545994617, 3.959963984540054]]
 
 ## See Also
 
-{Residual@experimental-design} computes the residuals behind the interval.
+[`Residual`](../r-w/Residual.md) computes the residuals behind the interval.

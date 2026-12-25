@@ -37,4 +37,4 @@ p.cycles; // => [[2, 3]]
 
 ## See Also
 
-{randperm@random-generators} is the MATLAB form; {randomSeeding@random-generators} fixes the stream.
+[`randperm`](randperm.md) is the MATLAB form; [`randomSeeding`](randomSeeding.md) fixes the stream.

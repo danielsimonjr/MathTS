@@ -33,4 +33,4 @@ pgeom(2, 0.5); // => 0.875
 
 ## See Also
 
-{qgeom@named-distributions} inverts it; {geocdf@named-distributions} is the MATLAB name.
+[`qgeom`](qgeom.md) inverts it; [`geocdf`](../b-h/geocdf.md) is the MATLAB name.

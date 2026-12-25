@@ -40,4 +40,4 @@ The distance of that pair is 5.
 
 ## See Also
 
-{parallelStatNorm@parallel-summaries} is the one-vector form.
+[`parallelStatNorm`](parallelStatNorm.md) is the one-vector form.

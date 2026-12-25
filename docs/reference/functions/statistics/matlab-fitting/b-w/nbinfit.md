@@ -33,4 +33,4 @@ nbinfit([0, 1, 1, 2, 4, 7, 12])[0].length; // => 2
 
 ## See Also
 
-{poissfit@matlab-fitting} fits the Poisson limit; {nbinrnd@named-distributions} draws.
+[`poissfit`](poissfit.md) fits the Poisson limit; [`nbinrnd`](../../named-distributions/i-q/nbinrnd.md) draws.

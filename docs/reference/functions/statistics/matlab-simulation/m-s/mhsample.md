@@ -40,4 +40,4 @@ s.samples.length; // => 100
 
 ## See Also
 
-{slicesample@matlab-simulation} needs no proposal; {hmcSampler@matlab-procedures} uses Hamiltonian dynamics.
+[`slicesample`](slicesample.md) needs no proposal; [`hmcSampler`](../../matlab-procedures/a-t/hmcSampler.md) uses Hamiltonian dynamics.

@@ -40,4 +40,4 @@ The Euclidean norm of that vector is 5.
 
 ## See Also
 
-{parallelStatDistance@parallel-summaries} compares two vectors.
+[`parallelStatDistance`](parallelStatDistance.md) compares two vectors.

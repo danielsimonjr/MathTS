@@ -33,4 +33,4 @@ multipleComparison([0.01, 0.02, 0.3], 'bonferroni'); // => [0.03, 0.06, 0.899999
 
 ## See Also
 
-{multcompare@matlab-inference} compares means with simultaneous intervals instead of p-values.
+[`multcompare`](../../matlab-inference/k-z/multcompare.md) compares means with simultaneous intervals instead of p-values.

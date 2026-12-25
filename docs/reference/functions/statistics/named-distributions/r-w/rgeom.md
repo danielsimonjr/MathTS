@@ -33,4 +33,4 @@ rgeom(3, 0.5, { seed: 1 }).length; // => 3
 
 ## See Also
 
-{geornd@named-distributions} is the MATLAB size form.
+[`geornd`](../b-h/geornd.md) is the MATLAB size form.

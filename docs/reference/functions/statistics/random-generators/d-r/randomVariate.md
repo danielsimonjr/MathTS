@@ -35,4 +35,4 @@ Array.from(randomVariate(normalDist(5, 2), 4)); // => [3.672535370036153, 4.6414
 
 ## See Also
 
-{randomInstance@random-generators} samples under constraints; {rng@random-generators} and {defaultRng@random-generators} build the streams.
+[`randomInstance`](randomInstance.md) samples under constraints; [`rng`](rng.md) and [`defaultRng`](defaultRng.md) build the streams.

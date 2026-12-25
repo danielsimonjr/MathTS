@@ -33,4 +33,4 @@ typeof partialcorri; // => 'function'
 
 ## See Also
 
-{partialcorr@correlation-measures} takes the vectors directly.
+[`partialcorr`](partialcorr.md) takes the vectors directly.

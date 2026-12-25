@@ -33,4 +33,4 @@ chi2inv(0.95, 2); // => 5.991464547107982
 
 ## See Also
 
-{vartest@matlab-inference} reads the tail; {chi2gof@matlab-procedures} uses the law.
+[`vartest`](../../matlab-inference/k-z/vartest.md) reads the tail; [`chi2gof`](../../matlab-procedures/a-t/chi2gof.md) uses the law.

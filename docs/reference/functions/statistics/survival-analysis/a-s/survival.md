@@ -36,4 +36,4 @@ r.cumHazard; // => [0.2, 0.45, 0.7833333333333333, 1.2833333333333332, 2.2833333
 
 ## See Also
 
-The Wolfram object form is {survivalModelFit@survival-analysis}; {coxphfit@survival-analysis} fits a regression on the same times; {distfcn@survival-analysis} evaluates a fitted law.
+The Wolfram object form is [`survivalModelFit`](survivalModelFit.md); [`coxphfit`](coxphfit.md) fits a regression on the same times; [`distfcn`](distfcn.md) evaluates a fitted law.

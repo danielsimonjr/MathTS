@@ -33,4 +33,4 @@ circularUnitaryMatrixDist(3).shape; // => [3, 3]
 
 ## See Also
 
-{circularOrthogonalMatrixDist@random-objects} squares the draw; {gaussianUnitaryMatrixDist@random-objects} adds Gaussian entries.
+[`circularOrthogonalMatrixDist`](circularOrthogonalMatrixDist.md) squares the draw; [`gaussianUnitaryMatrixDist`](gaussianUnitaryMatrixDist.md) adds Gaussian entries.

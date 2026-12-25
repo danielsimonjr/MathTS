@@ -42,4 +42,4 @@ In a caller that awaits the promise:
 
 ## See Also
 
-{parallelStatMedian@parallel-summaries} selects an order statistic instead of summing.
+[`parallelStatMedian`](parallelStatMedian.md) selects an order statistic instead of summing.

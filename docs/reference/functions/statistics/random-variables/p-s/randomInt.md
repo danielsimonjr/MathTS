@@ -40,4 +40,4 @@ randomInt([2, 2], 10); // => [[2, 5], [5, 7]]
 
 ## See Also
 
-{random@random-variables} draws real numbers, {randperm@random-generators} permutates instead of drawing, and {seedProbabilityRng@random-variables} re-seeds.
+[`random`](random.md) draws real numbers, [`randperm`](../../random-generators/d-r/randperm.md) permutates instead of drawing, and [`seedProbabilityRng`](seedProbabilityRng.md) re-seeds.

@@ -34,4 +34,4 @@ taguchi('L8')[0]; // => [1, 1, 1, 1, 1, 1, 1]
 
 ## See Also
 
-{taguchiDOE@quality-control} builds the labeled object.
+[`taguchiDOE`](taguchiDOE.md) builds the labeled object.

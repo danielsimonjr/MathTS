@@ -42,4 +42,4 @@ The default gives the sample variance 1.6666666666666667 of that sample; `{ norm
 
 ## See Also
 
-{parallelStatStd@parallel-summaries} takes the root of the same quantity.
+[`parallelStatStd`](parallelStatStd.md) takes the root of the same quantity.

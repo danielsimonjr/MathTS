@@ -36,4 +36,4 @@ rng(prev);
 
 ## See Also
 
-{rand@random-generators} draws on the stream; {randperm@random-generators} permutates; {defaultRng@random-generators} is the NumPy surface with its own stream.
+[`rand`](rand.md) draws on the stream; [`randperm`](randperm.md) permutates; [`defaultRng`](defaultRng.md) is the NumPy surface with its own stream.

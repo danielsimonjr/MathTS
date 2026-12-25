@@ -33,4 +33,4 @@ weightedtau([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]).statistic; // => 1
 
 ## See Also
 
-{kendalltau@correlation-measures} is the unweighted form.
+[`kendalltau`](../a-n/kendalltau.md) is the unweighted form.

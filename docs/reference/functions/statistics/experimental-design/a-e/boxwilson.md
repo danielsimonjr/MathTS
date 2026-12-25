@@ -33,4 +33,4 @@ boxwilson(2).length; // => 13
 
 ## See Also
 
-{ccdesign@experimental-design} is the MATLAB form.
+[`ccdesign`](ccdesign.md) is the MATLAB form.

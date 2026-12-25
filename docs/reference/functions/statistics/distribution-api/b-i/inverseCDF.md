@@ -34,4 +34,4 @@ inverseCDF(normalDist(0, 1), 0.975); // => 1.959963984540054
 
 ## See Also
 
-{cdf@distribution-api} is the forward form; {isf@distribution-api} inverts the survival.
+[`cdf`](cdf.md) is the forward form; [`isf`](isf.md) inverts the survival.

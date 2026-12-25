@@ -34,4 +34,4 @@ binornd(10, 0.5); // => 3
 
 ## See Also
 
-{binomialPMF@api-bindings} is the mass; {nbinrnd@named-distributions} counts failures.
+[`binomialPMF`](../../api-bindings/b-s/binomialPMF.md) is the mass; [`nbinrnd`](../i-q/nbinrnd.md) counts failures.

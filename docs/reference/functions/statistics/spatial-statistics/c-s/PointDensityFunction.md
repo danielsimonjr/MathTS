@@ -40,4 +40,4 @@ PointDensityFunction([0, 1, 2, 3], { method: 'histogram', bins: 2 })(0.5); // =>
 
 ## See Also
 
-{pointDensity@spatial-statistics} is the scalar form; {PointStatisticFunction@spatial-statistics} is the distance view of the same pattern.
+[`pointDensity`](pointDensity.md) is the scalar form; [`PointStatisticFunction`](PointStatisticFunction.md) is the distance view of the same pattern.

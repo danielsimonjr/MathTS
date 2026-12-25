@@ -33,4 +33,4 @@ bootstrapCI([1, 2, 3, 4, 5], (x) => x[0] * x[1], { seed: 1, resamples: 100 }); /
 
 ## See Also
 
-{bootci@matlab-fitting} is the MATLAB form; {permutationTest@tests-of-significance} permutes instead of resampling.
+[`bootci`](../../matlab-fitting/b-w/bootci.md) is the MATLAB form; [`permutationTest`](permutationTest.md) permutes instead of resampling.

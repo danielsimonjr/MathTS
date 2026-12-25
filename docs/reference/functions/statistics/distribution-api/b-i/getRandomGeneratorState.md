@@ -33,4 +33,4 @@ getRandomGeneratorState().algorithm; // => 'xoshiro128**'
 
 ## See Also
 
-{setRandomGeneratorState@distribution-api} restores it.
+[`setRandomGeneratorState`](../l-t/setRandomGeneratorState.md) restores it.

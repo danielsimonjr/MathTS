@@ -33,4 +33,4 @@ geocdf(0, 0.25); // => 0.24999999999999997
 
 ## See Also
 
-{pgeom@named-distributions} is the Mathcad name; {geoinv@named-distributions} inverts it.
+[`pgeom`](../i-q/pgeom.md) is the Mathcad name; [`geoinv`](geoinv.md) inverts it.

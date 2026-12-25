@@ -35,4 +35,4 @@ gamma(5); // => 24
 
 ## See Also
 
-{gammaPDF@api-bindings} builds a density on it; [`factorial`](../../counting/b-s/factorial.md) is the integer lattice.
+[`gammaPDF`](gammaPDF.md) builds a density on it; [`factorial`](../../counting/b-s/factorial.md) is the integer lattice.

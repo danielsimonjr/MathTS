@@ -34,4 +34,4 @@ PillaiTrace([1, 2, 3], [2, 4, 6]); // => 1
 
 ## See Also
 
-{hotellingT2@tests-of-significance} is the mean-shift form.
+[`hotellingT2`](../../tests-of-significance/a-p/hotellingT2.md) is the mean-shift form.

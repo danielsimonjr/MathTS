@@ -33,4 +33,4 @@ fitLocScale('Normal', [1, 2, 3, 4, 5]); // => { loc: 3, scale: 1.414213562373095
 
 ## See Also
 
-{mle@likelihood-estimation} fits by likelihood instead of moments.
+[`mle`](../../likelihood-estimation/m-p/mle.md) fits by likelihood instead of moments.

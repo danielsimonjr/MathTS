@@ -34,4 +34,4 @@ plackettburman(3)[0]; // => [1, 1, -1]
 
 ## See Also
 
-{quickscreen@experimental-design} wraps it with replicates and center points; {foldover@experimental-design} de-aliases it.
+[`quickscreen`](quickscreen.md) wraps it with replicates and center points; [`foldover`](foldover.md) de-aliases it.

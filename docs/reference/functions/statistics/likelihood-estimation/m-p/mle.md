@@ -36,4 +36,4 @@ mle([1, 2, 6], { logpdf: (x, rate) => Math.log(rate) - rate * x, start: 1, lower
 
 ## See Also
 
-{mlecov@likelihood-estimation} gives the Hessian covariance, {negloglik@likelihood-estimation} the fitted nll, and {proflik@likelihood-estimation} the profile likelihood.
+[`mlecov`](mlecov.md) gives the Hessian covariance, [`negloglik`](negloglik.md) the fitted nll, and [`proflik`](proflik.md) the profile likelihood.

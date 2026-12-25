@@ -38,4 +38,4 @@ Object.keys(g).join(' '); // => 'mainEffects interactions pareto halfNormal gran
 
 ## See Also
 
-{effects@experimental-design} gives the numeric summary.
+[`effects`](effects.md) gives the numeric summary.

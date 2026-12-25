@@ -33,4 +33,4 @@ kendltau([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => 1
 
 ## See Also
 
-{kendtau@correlation-measures} is the alias; {kendltau2@correlation-measures} adds the z statistic.
+[`kendtau`](kendtau.md) is the alias; [`kendltau2`](kendltau2.md) adds the z statistic.

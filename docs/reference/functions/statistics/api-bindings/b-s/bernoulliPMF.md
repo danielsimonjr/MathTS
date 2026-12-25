@@ -35,4 +35,4 @@ bernoulliPMF(1, 0.7); // => 0.7
 
 ## See Also
 
-{geometricPMF@api-bindings} repeats the trials; [`bernoulli`](../../counting/b-s/bernoulli.md) gives the numbers of the family.
+[`geometricPMF`](geometricPMF.md) repeats the trials; [`bernoulli`](../../counting/b-s/bernoulli.md) gives the numbers of the family.

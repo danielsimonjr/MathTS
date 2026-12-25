@@ -43,4 +43,4 @@ w[0][1] === w[1][0]; // => true
 
 ## See Also
 
-{covarianceFunction@spatial-statistics} builds a covariance kernel instead of one draw.
+[`covarianceFunction`](../../spatial-statistics/c-s/covarianceFunction.md) builds a covariance kernel instead of one draw.

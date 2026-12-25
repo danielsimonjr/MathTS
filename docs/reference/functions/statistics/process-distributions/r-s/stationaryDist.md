@@ -44,4 +44,4 @@ stationaryDist(ou).std; // => 0.7071067811865476
 
 ## See Also
 
-{sliceDist@process-distributions} gives the distribution at a finite time; {reliabilityDist@process-distributions} builds a lifetime from component lifetimes.
+[`sliceDist`](sliceDist.md) gives the distribution at a finite time; [`reliabilityDist`](reliabilityDist.md) builds a lifetime from component lifetimes.

@@ -34,4 +34,4 @@ posterior(gm, [[0.1]]); // => [[0.9994997988929205, 0.0005002011070795641]]
 
 ## See Also
 
-{gmdistribution@matlab-procedures} builds the mixture; {cluster@matlab-procedures} labels with the same rule.
+[`gmdistribution`](../../matlab-procedures/a-t/gmdistribution.md) builds the mixture; [`cluster`](../../matlab-procedures/a-t/cluster.md) labels with the same rule.

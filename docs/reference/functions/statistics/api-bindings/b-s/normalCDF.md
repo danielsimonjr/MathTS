@@ -38,4 +38,4 @@ normalCDF(1.96); // => 0.9750021048517794
 
 ## See Also
 
-{normalPDF@api-bindings} is the density; {ztest@matlab-inference} uses the same law.
+[`normalPDF`](normalPDF.md) is the density; [`ztest`](../../matlab-inference/k-z/ztest.md) uses the same law.

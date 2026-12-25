@@ -37,4 +37,4 @@ friedmanTest([
 
 ## See Also
 
-{anova2@tests-of-significance} is the parametric form; {multcompare@matlab-inference} reads the mean ranks afterwards.
+[`anova2`](anova2.md) is the parametric form; [`multcompare`](../../matlab-inference/k-z/multcompare.md) reads the mean ranks afterwards.

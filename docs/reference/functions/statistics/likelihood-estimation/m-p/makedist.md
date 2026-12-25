@@ -24,7 +24,7 @@ Creates a distribution object from a family name and named parameters.
 
 - `makedist()` with no arguments lists the names (157 families).
 - The parameter names are those of MATLAB, and absent parameters take the MATLAB default; the name is case-insensitive (makedist('Weibull', 2, 1.5).parameterNames === ['A', 'B']).
-- 'Multinomial' ({ probabilities }, outcomes 1, 2, ...) and 'PiecewiseLinear' ({ x, Fx }) take vectors; {distributionByName@named-distributions} takes the parameters by position.
+- 'Multinomial' ({ probabilities }, outcomes 1, 2, ...) and 'PiecewiseLinear' ({ x, Fx }) take vectors; [`distributionByName`](../../named-distributions/b-h/distributionByName.md) takes the parameters by position.
 
 ## Examples
 
@@ -38,4 +38,4 @@ makedist('PiecewiseLinear', { x: [0, 1], Fx: [0, 1] }).mean; // => 0.5
 
 ## See Also
 
-{distributionByName@named-distributions} takes the parameters by position; {fitdist@named-distributions} fits from data; {mle@likelihood-estimation} estimates without a distribution object.
+[`distributionByName`](../../named-distributions/b-h/distributionByName.md) takes the parameters by position; [`fitdist`](../../named-distributions/b-h/fitdist.md) fits from data; [`mle`](mle.md) estimates without a distribution object.

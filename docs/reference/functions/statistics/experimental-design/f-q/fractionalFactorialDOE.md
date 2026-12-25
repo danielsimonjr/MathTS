@@ -34,4 +34,4 @@ r.design.length; // => 16
 
 ## See Also
 
-{fracfact@experimental-design} is the matrix form; {fractionalFactorialTypes@experimental-design} lists the catalog.
+[`fracfact`](fracfact.md) is the matrix form; [`fractionalFactorialTypes`](fractionalFactorialTypes.md) lists the catalog.

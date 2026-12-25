@@ -33,4 +33,4 @@ explike(2, [1, 2, 3])[0]; // => 5.079441541679836
 
 ## See Also
 
-{exponentialFit@matlab-fitting} estimates the mean.
+[`exponentialFit`](exponentialFit.md) estimates the mean.

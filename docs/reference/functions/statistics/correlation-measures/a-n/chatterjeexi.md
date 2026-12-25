@@ -33,4 +33,4 @@ chatterjeexi([1, 2, 3, 4, 5, 6, 7, 8], [1, 2, 4, 5, 7, 8, 9, 10]); // => { stati
 
 ## See Also
 
-{spearmanrho@correlation-measures} is the monotone alternative; {somersd@correlation-measures} measures one direction.
+[`spearmanrho`](../p-x/spearmanrho.md) is the monotone alternative; [`somersd`](../p-x/somersd.md) measures one direction.

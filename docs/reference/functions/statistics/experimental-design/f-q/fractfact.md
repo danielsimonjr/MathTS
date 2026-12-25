@@ -33,4 +33,4 @@ fractfact('a b c abc').length; // => 8
 
 ## See Also
 
-{fracfact@experimental-design} is the MATLAB name; {fractionalFactorialDOE@experimental-design} labels the object.
+[`fracfact`](fracfact.md) is the MATLAB name; [`fractionalFactorialDOE`](fractionalFactorialDOE.md) labels the object.

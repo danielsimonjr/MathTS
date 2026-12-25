@@ -35,4 +35,4 @@ typeof gagerr; // => 'function'
 
 ## See Also
 
-{capability@quality-control} rates the process instead of the measurement system.
+[`capability`](capability.md) rates the process instead of the measurement system.

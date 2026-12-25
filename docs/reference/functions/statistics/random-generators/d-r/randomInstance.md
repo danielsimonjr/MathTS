@@ -42,4 +42,4 @@ r.attempts <= 10000; // => true
 
 ## See Also
 
-{randomVariate@random-generators} draws without constraints; {randomComplex@random-generators} draws points of the plane.
+[`randomVariate`](randomVariate.md) draws without constraints; [`randomComplex`](randomComplex.md) draws points of the plane.

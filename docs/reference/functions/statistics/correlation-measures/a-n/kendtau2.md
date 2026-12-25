@@ -33,4 +33,4 @@ kendtau2([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]).tau; // => 1
 
 ## See Also
 
-{kendltau2@correlation-measures} is the primary spelling.
+[`kendltau2`](kendltau2.md) is the primary spelling.

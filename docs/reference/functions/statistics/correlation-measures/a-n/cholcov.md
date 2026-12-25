@@ -41,4 +41,4 @@ cholcov([
 
 ## See Also
 
-{corrcov@correlation-measures} reads the scales instead.
+[`corrcov`](corrcov.md) reads the scales instead.

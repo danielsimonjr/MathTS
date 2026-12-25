@@ -33,4 +33,4 @@ gamfit([1, 2, 3, 2])[0]; // => [7.114659249976668, 0.28110973832043445]
 
 ## See Also
 
-{gamlike@matlab-fitting} scores the fit; {gammaPDF@api-bindings} is the density in the rate form.
+[`gamlike`](gamlike.md) scores the fit; [`gammaPDF`](../../api-bindings/b-s/gammaPDF.md) is the density in the rate form.

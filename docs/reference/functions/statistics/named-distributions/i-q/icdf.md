@@ -34,4 +34,4 @@ icdf(normalDist(0, 1), 0.5); // => 0
 
 ## See Also
 
-{inverseCDF@distribution-api} is the Wolfram name; {distributionByName@named-distributions} resolves the family.
+[`inverseCDF`](../../distribution-api/b-i/inverseCDF.md) is the Wolfram name; [`distributionByName`](../b-h/distributionByName.md) resolves the family.

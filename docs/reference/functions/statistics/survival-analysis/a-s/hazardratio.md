@@ -52,4 +52,4 @@ hazardratio(m, [1, 0], [0, 0]).logRatio; // => 1.3818068264504617
 
 ## See Also
 
-{fitcox@survival-analysis} fits the model; {coxModelFit@survival-analysis} carries `hazardRatios` directly.
+[`fitcox`](fitcox.md) fits the model; [`coxModelFit`](coxModelFit.md) carries `hazardRatios` directly.

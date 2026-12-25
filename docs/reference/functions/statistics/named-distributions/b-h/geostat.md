@@ -33,4 +33,4 @@ geostat(0.25).mean; // => 3
 
 ## See Also
 
-{geocdf@named-distributions} is the distribution function.
+[`geocdf`](geocdf.md) is the distribution function.

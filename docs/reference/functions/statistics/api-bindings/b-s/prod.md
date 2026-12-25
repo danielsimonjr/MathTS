@@ -34,4 +34,4 @@ prod([1, 2, 3, 4]); // => 24
 
 ## See Also
 
-{cumprod@api-bindings} accumulates it along an axis; [`factorial`](../../counting/b-s/factorial.md) is the 1..n case.
+`cumprod` accumulates it along an axis; [`factorial`](../../counting/b-s/factorial.md) is the 1..n case.

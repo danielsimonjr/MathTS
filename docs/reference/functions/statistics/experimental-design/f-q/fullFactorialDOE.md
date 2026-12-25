@@ -34,4 +34,4 @@ f.numRuns; // => 6
 
 ## See Also
 
-{fullfact@experimental-design} is the matrix-only form; {fractionalFactorialDOE@experimental-design} is the fractional object.
+[`fullfact`](fullfact.md) is the matrix-only form; [`fractionalFactorialDOE`](fractionalFactorialDOE.md) is the fractional object.

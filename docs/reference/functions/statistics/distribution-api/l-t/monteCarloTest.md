@@ -34,4 +34,4 @@ monteCarloTest([1, 2, 3, 4], (x) => x[0] * x[1] - 4, normalDist(0, 1)).statistic
 
 ## See Also
 
-{montecarlo@experimental-design} propagates draws; {permutationTest@tests-of-significance} permutes instead.
+[`montecarlo`](../../experimental-design/f-q/montecarlo.md) propagates draws; [`permutationTest`](../../tests-of-significance/a-p/permutationTest.md) permutes instead.

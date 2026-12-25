@@ -34,4 +34,4 @@ normfit([2, 4, 4, 4, 5, 5, 7, 9])[0]; // => [5, 2.138089935299395]
 
 ## See Also
 
-{normlike@matlab-fitting} scores the fit; {paramci@matlab-fitting} re-reads the limits; {mle@likelihood-estimation} is the custom-model form.
+[`normlike`](normlike.md) scores the fit; [`paramci`](paramci.md) re-reads the limits; [`mle`](../../likelihood-estimation/m-p/mle.md) is the custom-model form.

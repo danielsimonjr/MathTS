@@ -34,4 +34,4 @@ hazardFunction(exponentialDist(1), 1); // => 1
 
 ## See Also
 
-{survivalFunction@distribution-api} is the denominator; {meanfailtime@survival-analysis} integrates the survival.
+[`survivalFunction`](../l-t/survivalFunction.md) is the denominator; [`meanfailtime`](../../survival-analysis/a-s/meanfailtime.md) integrates the survival.

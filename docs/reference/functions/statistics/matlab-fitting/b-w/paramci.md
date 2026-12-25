@@ -35,4 +35,4 @@ paramci(pd, { parameter: 'mu', type: 'lr' }); // => [[1.4794211542973588], [4.52
 
 ## See Also
 
-{proflik@likelihood-estimation} draws the same profile; {bootci@matlab-fitting} resamples instead.
+[`proflik`](../../likelihood-estimation/m-p/proflik.md) draws the same profile; [`bootci`](bootci.md) resamples instead.

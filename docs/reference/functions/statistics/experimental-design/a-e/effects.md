@@ -39,4 +39,4 @@ e.effects; // => [6, -4, 0]
 
 ## See Also
 
-{effectsgraph@experimental-design} gives the plot coordinates of the same analysis.
+[`effectsgraph`](effectsgraph.md) gives the plot coordinates of the same analysis.

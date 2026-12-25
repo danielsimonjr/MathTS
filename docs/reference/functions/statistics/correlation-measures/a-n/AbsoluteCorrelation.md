@@ -38,4 +38,4 @@ AbsoluteCorrelation([
 
 ## See Also
 
-{cov@correlation-measures} centers the same products.
+[`cov`](cov.md) centers the same products.

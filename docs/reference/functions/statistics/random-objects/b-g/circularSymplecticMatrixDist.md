@@ -34,4 +34,4 @@ circularSymplecticMatrixDist(2).shape; // => [4, 4]
 
 ## See Also
 
-{circularQuaternionMatrixDist@random-objects} is the Haar measure on the group; {circularOrthogonalMatrixDist@random-objects} is the orthogonal mirror.
+[`circularQuaternionMatrixDist`](circularQuaternionMatrixDist.md) is the Haar measure on the group; [`circularOrthogonalMatrixDist`](circularOrthogonalMatrixDist.md) is the orthogonal mirror.

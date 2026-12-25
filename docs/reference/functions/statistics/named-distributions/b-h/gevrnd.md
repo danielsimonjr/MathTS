@@ -34,4 +34,4 @@ gevrnd(0, 1, 0); // => 1.585202680879849
 
 ## See Also
 
-{gevfit@matlab-fitting} fits the parameters; {gevinv@named-distributions} is the quantile.
+[`gevfit`](../../matlab-fitting/b-w/gevfit.md) fits the parameters; [`gevinv`](gevinv.md) is the quantile.

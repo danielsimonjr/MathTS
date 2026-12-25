@@ -35,4 +35,4 @@ distributionByName('norm', 0, 1).cdf(0); // => 0.5
 
 ## See Also
 
-{distributionNames@named-distributions} lists the names; {makedist@likelihood-estimation} takes named parameter records.
+[`distributionNames`](distributionNames.md) lists the names; [`makedist`](../../likelihood-estimation/m-p/makedist.md) takes named parameter records.

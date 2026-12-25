@@ -36,4 +36,4 @@ leveneTest([
 
 ## See Also
 
-{bartlettTest@tests-of-significance} is the parametric form; {anova@tests-of-significance} is the F test it embeds.
+[`bartlettTest`](bartlettTest.md) is the parametric form; [`anova`](anova.md) is the F test it embeds.

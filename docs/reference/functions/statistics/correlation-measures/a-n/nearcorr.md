@@ -36,4 +36,4 @@ nearcorr([
 
 ## See Also
 
-{corrcov@correlation-measures} converts an exact covariance.
+[`corrcov`](corrcov.md) converts an exact covariance.

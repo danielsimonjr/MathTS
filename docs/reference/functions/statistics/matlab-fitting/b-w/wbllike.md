@@ -33,4 +33,4 @@ wbllike([2, 1], [1, 2, 3])[0]; // => 5.079441541679836
 
 ## See Also
 
-{wblfit@matlab-fitting} estimates the parameters; {fitacclife@survival-analysis} adds a stress model.
+[`wblfit`](wblfit.md) estimates the parameters; [`fitacclife`](../../survival-analysis/a-s/fitacclife.md) adds a stress model.

@@ -33,4 +33,4 @@ ncx2stat(2, 1); // => { mean: 3, variance: 8 }
 
 ## See Also
 
-{ncx2inv@named-distributions} is the quantile.
+[`ncx2inv`](ncx2inv.md) is the quantile.

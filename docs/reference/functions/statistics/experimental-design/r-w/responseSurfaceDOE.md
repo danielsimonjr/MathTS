@@ -34,4 +34,4 @@ r.numRuns; // => 15
 
 ## See Also
 
-{ccdesign@experimental-design} and {bbdesign@experimental-design} are the matrix forms.
+[`ccdesign`](../a-e/ccdesign.md) and [`bbdesign`](../a-e/bbdesign.md) are the matrix forms.

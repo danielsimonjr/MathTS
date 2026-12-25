@@ -34,4 +34,4 @@ sf(exponentialDist(1), 1); // => 0.36787944117144233
 
 ## See Also
 
-{survivalFunction@distribution-api} is the Wolfram name; {isf@distribution-api} inverts it.
+[`survivalFunction`](survivalFunction.md) is the Wolfram name; [`isf`](../b-i/isf.md) inverts it.

@@ -42,4 +42,4 @@ median([1, 3, 5]); // => 3
 
 ## See Also
 
-{nanmedian@api-bindings} drops NaN values; {mode@api-bindings} takes the most frequent ones.
+[`nanmedian`](nanmedian.md) drops NaN values; [`mode`](mode.md) takes the most frequent ones.

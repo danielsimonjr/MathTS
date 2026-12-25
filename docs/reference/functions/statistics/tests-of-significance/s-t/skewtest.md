@@ -33,4 +33,4 @@ skewtest([1, 2, 3, 4, 5, 6, 7, 8]); // => { statistic: 1.0108048609177787, pValu
 
 ## See Also
 
-{kurtosistest@tests-of-significance} is the kurtosis part; {dagostinoTest@tests-of-significance} combines both.
+[`kurtosistest`](../a-p/kurtosistest.md) is the kurtosis part; [`dagostinoTest`](../a-p/dagostinoTest.md) combines both.

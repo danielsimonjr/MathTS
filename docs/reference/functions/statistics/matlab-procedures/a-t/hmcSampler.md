@@ -35,4 +35,4 @@ sampler.drawSamples({ numSamples: 500, seed: 1 }).chain.length; // => 500
 
 ## See Also
 
-{bootstrp@matlab-procedures} resamples data instead of a density; {mhsample@matlab-simulation} is the Metropolis-Hastings form.
+[`bootstrp`](bootstrp.md) resamples data instead of a density; [`mhsample`](../../matlab-simulation/m-s/mhsample.md) is the Metropolis-Hastings form.

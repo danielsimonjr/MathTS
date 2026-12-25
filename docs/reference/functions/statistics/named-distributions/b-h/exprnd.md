@@ -34,4 +34,4 @@ exprnd(2); // => 3.371813962263367
 
 ## See Also
 
-{exponentialFit@matlab-fitting} fits the mean; {rng@random-generators} seeds the stream.
+[`exponentialFit`](../../matlab-fitting/b-w/exponentialFit.md) fits the mean; [`rng`](../../random-generators/d-r/rng.md) seeds the stream.

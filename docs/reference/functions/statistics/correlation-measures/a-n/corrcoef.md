@@ -42,4 +42,4 @@ corrcoef([
 
 ## See Also
 
-{cov@correlation-measures} is the un-normalized form.
+[`cov`](cov.md) is the un-normalized form.

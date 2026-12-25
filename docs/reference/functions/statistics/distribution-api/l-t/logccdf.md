@@ -34,4 +34,4 @@ logccdf(normalDist(0, 1), 10); // => -53.23128515051247
 
 ## See Also
 
-{logsf@distribution-api} is the Wolfram name.
+[`logsf`](logsf.md) is the Wolfram name.

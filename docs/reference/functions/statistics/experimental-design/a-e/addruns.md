@@ -33,4 +33,4 @@ addruns([[1], [2]], 2); // => [[1], [2], [0], [0]]
 
 ## See Also
 
-{addReplicates@experimental-design} copies existing runs.
+[`addReplicates`](addReplicates.md) copies existing runs.

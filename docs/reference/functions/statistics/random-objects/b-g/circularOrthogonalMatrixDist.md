@@ -34,4 +34,4 @@ circularOrthogonalMatrixDist(3).shape; // => [3, 3]
 
 ## See Also
 
-{circularRealMatrixDist@random-objects} is the Haar measure on the orthogonal group itself; {circularUnitaryMatrixDist@random-objects} is the unitary parent.
+[`circularRealMatrixDist`](circularRealMatrixDist.md) is the Haar measure on the orthogonal group itself; [`circularUnitaryMatrixDist`](circularUnitaryMatrixDist.md) is the unitary parent.

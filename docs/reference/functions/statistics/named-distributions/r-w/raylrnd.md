@@ -34,4 +34,4 @@ raylrnd(1); // => 1.8362499727061583
 
 ## See Also
 
-{raylfit@matlab-fitting} fits the scale.
+[`raylfit`](../../matlab-fitting/b-w/raylfit.md) fits the scale.

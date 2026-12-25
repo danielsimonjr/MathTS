@@ -34,4 +34,4 @@ controlrules('we1', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, 1).violations[0][0]; // =
 
 ## See Also
 
-{capability@quality-control} rates the process these rules watch.
+[`capability`](capability.md) rates the process these rules watch.

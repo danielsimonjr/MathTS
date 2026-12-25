@@ -33,4 +33,4 @@ geoinv(0.5, 0.25); // => 2
 
 ## See Also
 
-{qgeom@named-distributions} is the Mathcad name.
+[`qgeom`](../i-q/qgeom.md) is the Mathcad name.

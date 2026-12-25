@@ -33,4 +33,4 @@ fractruns(4, 3); // => 8
 
 ## See Also
 
-{fractfact@experimental-design} generates the design at that size.
+[`fractfact`](fractfact.md) generates the design at that size.

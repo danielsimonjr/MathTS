@@ -49,4 +49,4 @@ r.intensity; // => 0.75
 
 ## See Also
 
-{PointStatisticFunction@spatial-statistics} evaluates the same statistics through one callable; {spatialRandomnessTest@spatial-statistics} tests the pattern against the randomness null.
+[`PointStatisticFunction`](PointStatisticFunction.md) evaluates the same statistics through one callable; [`spatialRandomnessTest`](spatialRandomnessTest.md) tests the pattern against the randomness null.

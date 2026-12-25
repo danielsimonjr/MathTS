@@ -34,4 +34,4 @@ candexch(g.modelMatrix, 4).rowIndices.length; // => 4
 
 ## See Also
 
-{rowexch@experimental-design} chains candgen and candexch.
+[`rowexch`](../r-w/rowexch.md) chains candgen and candexch.

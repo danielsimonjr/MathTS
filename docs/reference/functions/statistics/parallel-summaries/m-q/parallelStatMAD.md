@@ -38,4 +38,4 @@ The deviations from the median 2.5 are 1.5, 0.5, 0.5, 1.5, so the MAD is 1.
 
 ## See Also
 
-{mad@api-bindings} is the synchronous name; {parallelStatMeanAD@parallel-summaries} averages instead of taking the median.
+[`mad`](../../api-bindings/b-s/mad.md) is the synchronous name; [`parallelStatMeanAD`](parallelStatMeanAD.md) averages instead of taking the median.

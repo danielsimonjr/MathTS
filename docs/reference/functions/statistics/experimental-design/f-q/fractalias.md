@@ -34,4 +34,4 @@ fractalias('a b c abc').definingRelations; // => ['ABCD']
 
 ## See Also
 
-{fractresol@experimental-design} reads the resolution alone; {fractruns@experimental-design} sizes the design.
+[`fractresol`](fractresol.md) reads the resolution alone; [`fractruns`](fractruns.md) sizes the design.

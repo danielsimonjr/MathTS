@@ -34,4 +34,4 @@ ff2n(2, { coded: true }); // => [[-1, -1], [-1, 1], [1, -1], [1, 1]]
 
 ## See Also
 
-{fullfact@experimental-design} takes more than two levels; {fracfact@experimental-design} cuts the run count.
+[`fullfact`](fullfact.md) takes more than two levels; [`fracfact`](fracfact.md) cuts the run count.

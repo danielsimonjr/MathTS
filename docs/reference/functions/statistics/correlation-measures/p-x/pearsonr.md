@@ -33,4 +33,4 @@ pearsonr([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => { coefficient: 0.990147542976
 
 ## See Also
 
-{pearsonCorrelationTest@correlation-measures} adds the Fisher-z interval.
+[`pearsonCorrelationTest`](pearsonCorrelationTest.md) adds the Fisher-z interval.

@@ -34,4 +34,4 @@ hygernd(50, 10, 5); // => 2
 
 ## See Also
 
-{binornd@named-distributions} is the with-replacement form.
+[`binornd`](binornd.md) is the with-replacement form.

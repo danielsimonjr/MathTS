@@ -35,4 +35,4 @@ g.modelMatrix[0]; // => [1, -1, -1]
 
 ## See Also
 
-{candexch@experimental-design} selects the D-optimal subset; {rowexch@experimental-design} chains the two.
+[`candexch`](candexch.md) selects the D-optimal subset; [`rowexch`](../r-w/rowexch.md) chains the two.

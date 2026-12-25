@@ -41,4 +41,4 @@ The total of that sample is 6.
 
 ## See Also
 
-{parallelStatProd@parallel-summaries} multiplies instead; {parallelStatCumsum@parallel-summaries} prefixes it.
+[`parallelStatProd`](parallelStatProd.md) multiplies instead; [`parallelStatCumsum`](parallelStatCumsum.md) prefixes it.

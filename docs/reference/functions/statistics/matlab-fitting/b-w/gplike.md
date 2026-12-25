@@ -33,4 +33,4 @@ gplike([0, 2], [1, 2, 3])[0]; // => 5.079441541679836
 
 ## See Also
 
-{gpfit@matlab-fitting} estimates the parameters.
+[`gpfit`](gpfit.md) estimates the parameters.

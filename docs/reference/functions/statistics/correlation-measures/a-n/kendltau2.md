@@ -33,4 +33,4 @@ kendltau2([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]).tau; // => 1
 
 ## See Also
 
-{kendtau2@correlation-measures} is the alias; {kendalltau@correlation-measures} is the SciPy form.
+[`kendtau2`](kendtau2.md) is the alias; [`kendalltau`](kendalltau.md) is the SciPy form.

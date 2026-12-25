@@ -33,4 +33,4 @@ Weibull(2, 1) instanceof Object; // => true
 
 ## See Also
 
-{LogNormal@experimental-design} and {Normal@experimental-design} are the other specifiers.
+[`LogNormal`](../f-q/LogNormal.md) and [`Normal`](../f-q/Normal.md) are the other specifiers.

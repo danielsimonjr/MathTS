@@ -34,4 +34,4 @@ HoeffdingD([1, 2, 3, 4, 5, 6, 7, 8], [1, 3, 2, 5, 4, 7, 6, 8]); // => 0.32142857
 
 ## See Also
 
-{hoeffdingDTest@correlation-measures} adds the p-value.
+[`hoeffdingDTest`](hoeffdingDTest.md) adds the p-value.

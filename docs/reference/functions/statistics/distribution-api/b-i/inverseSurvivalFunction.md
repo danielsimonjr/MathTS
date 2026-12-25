@@ -34,4 +34,4 @@ inverseSurvivalFunction(normalDist(0, 1), 0.025); // => 1.959963984540054
 
 ## See Also
 
-{inverseCDF@distribution-api} is the cdf inverse.
+[`inverseCDF`](inverseCDF.md) is the cdf inverse.

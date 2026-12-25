@@ -33,4 +33,4 @@ ttestIndFromStats(2, 1, 5, 4, 1, 5); // => { statistic: -3.162277660168379, pVal
 
 ## See Also
 
-{studentTTest@tests-of-significance} takes samples instead of statistics.
+[`studentTTest`](studentTTest.md) takes samples instead of statistics.

@@ -35,4 +35,4 @@ sampsizepwr('t', [0, 1], 2, 0.9, null); // => 5
 
 ## See Also
 
-{ztest@matlab-inference} runs the sized test; {vartest@matlab-inference} is the 'var' test; {bootstrapCI@tests-of-significance} resamples instead of sizing.
+[`ztest`](ztest.md) runs the sized test; [`vartest`](vartest.md) is the 'var' test; [`bootstrapCI`](../../tests-of-significance/a-p/bootstrapCI.md) resamples instead of sizing.

@@ -33,4 +33,4 @@ pareto([3, 1, 2]).labels; // => [0, 2, 1]
 
 ## See Also
 
-{contingtbl@correlation-measures} tables the categories instead.
+[`contingtbl`](../a-n/contingtbl.md) tables the categories instead.

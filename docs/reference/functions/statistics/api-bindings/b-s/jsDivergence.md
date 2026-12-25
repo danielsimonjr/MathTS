@@ -33,4 +33,4 @@ jsDivergence([0.5, 0.5], [0.9, 0.1]); // => 0.1467931024360521
 
 ## See Also
 
-{kldivergence@api-bindings} is the directed form; {mmdtest@matlab-two-sample} tests samples instead of laws.
+[`kldivergence`](kldivergence.md) is the directed form; [`mmdtest`](../../matlab-two-sample/k-r/mmdtest.md) tests samples instead of laws.

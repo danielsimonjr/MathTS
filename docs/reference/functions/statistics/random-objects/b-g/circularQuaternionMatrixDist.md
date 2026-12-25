@@ -34,4 +34,4 @@ circularQuaternionMatrixDist(2).shape; // => [4, 4]
 
 ## See Also
 
-{circularSymplecticMatrixDist@random-objects} is the self-dual image; {gaussianSymplecticMatrixDist@random-objects} the Gaussian form.
+[`circularSymplecticMatrixDist`](circularSymplecticMatrixDist.md) is the self-dual image; [`gaussianSymplecticMatrixDist`](gaussianSymplecticMatrixDist.md) the Gaussian form.

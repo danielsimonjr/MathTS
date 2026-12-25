@@ -34,4 +34,4 @@ chi2rnd(2); // => 2.4026208607389266
 
 ## See Also
 
-{chi2inv@named-distributions} is the quantile; {vartest@matlab-inference} uses the law.
+[`chi2inv`](chi2inv.md) is the quantile; [`vartest`](../../matlab-inference/k-z/vartest.md) uses the law.

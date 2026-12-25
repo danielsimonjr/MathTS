@@ -34,4 +34,4 @@ GoodmanKruskalGamma([1, 2, 3, 4, 5], [2, 4, 1, 5, 3]); // => 0.2
 
 ## See Also
 
-{goodmanKruskalGammaTest@correlation-measures} adds the significance.
+[`goodmanKruskalGammaTest`](goodmanKruskalGammaTest.md) adds the significance.

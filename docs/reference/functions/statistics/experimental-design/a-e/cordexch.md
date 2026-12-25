@@ -33,4 +33,4 @@ typeof cordexch; // => 'function'
 
 ## See Also
 
-{rowexch@experimental-design} exchanges whole rows; {optimalDOE@experimental-design} carries the other criteria.
+[`rowexch`](../r-w/rowexch.md) exchanges whole rows; [`optimalDOE`](../f-q/optimalDOE.md) carries the other criteria.

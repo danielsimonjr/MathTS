@@ -47,4 +47,4 @@ d1.rarerProbability([3], { samples: 100 }); // => 1
 
 ## See Also
 
-Cross-validated selection compares the same models {fitdist@named-distributions} fits. {rarerProbability@distribution-api} is the share-of-draws form of the same statistic; {ksdensity@smoothed-densities} smooths one variable.
+Cross-validated selection compares the same models [`fitdist`](../../named-distributions/b-h/fitdist.md) fits. [`rarerProbability`](../../distribution-api/l-t/rarerProbability.md) is the share-of-draws form of the same statistic; [`ksdensity`](../../smoothed-densities/k-m/ksdensity.md) smooths one variable.

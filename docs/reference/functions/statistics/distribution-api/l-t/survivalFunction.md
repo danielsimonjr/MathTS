@@ -34,4 +34,4 @@ survivalFunction(exponentialDist(1), 1); // => 0.36787944117144233
 
 ## See Also
 
-{sf@distribution-api} is the SciPy name; {survivalModelFit@survival-analysis} fits the model form.
+[`sf`](sf.md) is the SciPy name; [`survivalModelFit`](../../survival-analysis/a-s/survivalModelFit.md) fits the model form.

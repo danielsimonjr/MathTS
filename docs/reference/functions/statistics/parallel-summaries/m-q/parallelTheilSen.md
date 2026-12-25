@@ -42,4 +42,4 @@ All pairwise slopes of that line are 2, so the median slope is 2.
 
 ## See Also
 
-{parallelKendallTau@parallel-summaries} is the correlation sibling; {linregress@correlation-measures} is the least-squares alternative.
+[`parallelKendallTau`](parallelKendallTau.md) is the correlation sibling; [`linregress`](../../correlation-measures/a-n/linregress.md) is the least-squares alternative.

@@ -36,4 +36,4 @@ r.pValue; // => 0.013357849223589714
 
 ## See Also
 
-{mmdtest@matlab-two-sample} tests the same null with kernel mean discrepancy; {rjtest@matlab-two-sample} is one-sample; {somersd@correlation-measures} sorts paired rows instead.
+[`mmdtest`](mmdtest.md) tests the same null with kernel mean discrepancy; [`rjtest`](rjtest.md) is one-sample; [`somersd`](../../correlation-measures/p-x/somersd.md) sorts paired rows instead.

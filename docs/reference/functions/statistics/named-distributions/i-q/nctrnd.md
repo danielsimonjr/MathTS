@@ -34,4 +34,4 @@ nctrnd(5, 2); // => 1.6527566635267976
 
 ## See Also
 
-{trnd@named-distributions} is the central form.
+[`trnd`](../r-w/trnd.md) is the central form.

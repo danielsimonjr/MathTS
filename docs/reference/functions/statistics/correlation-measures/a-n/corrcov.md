@@ -38,4 +38,4 @@ r.R; // => [[1, 0.35355339059327373], [0.35355339059327373, 1]]
 
 ## See Also
 
-{cov@correlation-measures} builds the covariance; {nearcorr@correlation-measures} repairs a correlation matrix.
+[`cov`](cov.md) builds the covariance; [`nearcorr`](nearcorr.md) repairs a correlation matrix.

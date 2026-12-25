@@ -33,4 +33,4 @@ nnlf(normalDist(0, 1), [0]); // => 0.9189385332046727
 
 ## See Also
 
-{logLikelihood@distribution-api} is unsigned; {mle@likelihood-estimation} minimizes it over parameters.
+[`logLikelihood`](logLikelihood.md) is unsigned; [`mle`](../../likelihood-estimation/m-p/mle.md) minimizes it over parameters.

@@ -32,4 +32,4 @@ wasserstein_distance_nd([[0], [1]], [[3], [5]]); // => 3.5
 
 ## See Also
 
-{ecdf@correlation-measures} is the empirical law the distance compares.
+[`ecdf`](../a-n/ecdf.md) is the empirical law the distance compares.

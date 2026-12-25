@@ -34,4 +34,4 @@ somersd([1, 2, 3, 4, 5], [1, 3, 2, 5, 4]).pValue; // => 0.0007962301575908088
 
 ## See Also
 
-{goodmanKruskalGammaTest@correlation-measures} is the symmetric gamma; {spearmanrho@correlation-measures} is the rank form.
+[`goodmanKruskalGammaTest`](../a-n/goodmanKruskalGammaTest.md) is the symmetric gamma; [`spearmanrho`](spearmanrho.md) is the rank form.

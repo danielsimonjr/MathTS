@@ -48,4 +48,4 @@ The two bins above and below the middle count 2 each.
 
 ## See Also
 
-{parallelStatQuantile@parallel-summaries} ranks the same sample.
+[`parallelStatQuantile`](parallelStatQuantile.md) ranks the same sample.

@@ -39,4 +39,4 @@ d.pmf([
 
 ## See Also
 
-{bernoulliGraphDist@random-objects} draws the degrees from edges instead.
+[`bernoulliGraphDist`](bernoulliGraphDist.md) draws the degrees from edges instead.

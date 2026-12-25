@@ -36,4 +36,4 @@ bootstrp(100, mean, [1, 2, 3, 4], { seed: 1 }).bootstat.length; // => 100
 
 ## See Also
 
-{bootstrapCI@tests-of-significance} gives the interval form; {datasample@matlab-procedures} shows the resamples themselves.
+[`bootstrapCI`](../../tests-of-significance/a-p/bootstrapCI.md) gives the interval form; [`datasample`](datasample.md) shows the resamples themselves.

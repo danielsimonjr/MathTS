@@ -35,4 +35,4 @@ vartest([1, 2, 3, 4, 5], 2.5).confidenceInterval; // => [0.8974012960218245, 20.
 
 ## See Also
 
-`vartest2` is the two-sample name without a page; {sampsizepwr@matlab-inference} sizes the same test; {bartlettTest@tests-of-significance} compares k variances.
+`vartest2` is the two-sample name without a page; [`sampsizepwr`](sampsizepwr.md) sizes the same test; [`bartlettTest`](../../tests-of-significance/a-p/bartlettTest.md) compares k variances.

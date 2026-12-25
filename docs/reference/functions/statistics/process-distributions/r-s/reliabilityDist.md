@@ -38,4 +38,4 @@ reliabilityDist({ kind: 'kOfN', k: 2 }, parts3).mean; // => 0.45
 
 ## See Also
 
-{stationaryDist@process-distributions} gives the long run of a process; {hazardFunction@distribution-api} rates the fitted lifetime.
+[`stationaryDist`](stationaryDist.md) gives the long run of a process; [`hazardFunction`](../../distribution-api/b-i/hazardFunction.md) rates the fitted lifetime.

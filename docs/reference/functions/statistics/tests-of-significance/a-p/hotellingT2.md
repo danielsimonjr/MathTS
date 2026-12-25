@@ -43,4 +43,4 @@ hotellingT2(
 
 ## See Also
 
-{mahalanobis@tests-of-significance} is the distance form; {ttestIndFromStats@tests-of-significance} is the univariate case.
+[`mahalanobis`](mahalanobis.md) is the distance form; [`ttestIndFromStats`](../s-t/ttestIndFromStats.md) is the univariate case.

@@ -34,4 +34,4 @@ ncx2rnd(2, 1); // => 2.425241497679012
 
 ## See Also
 
-{chi2rnd@named-distributions} is the central form.
+[`chi2rnd`](../b-h/chi2rnd.md) is the central form.

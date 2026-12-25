@@ -34,4 +34,4 @@ logpmf(poissonDist(2), 1); // => -1.3068528194400546
 
 ## See Also
 
-{pmf@distribution-api} exponentiates it.
+[`pmf`](pmf.md) exponentiates it.

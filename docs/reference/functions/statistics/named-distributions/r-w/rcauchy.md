@@ -33,4 +33,4 @@ rcauchy(3, 0, 1, { seed: 1 }).length; // => 3
 
 ## See Also
 
-{rlogis@named-distributions} is the finite-variance neighbor.
+[`rlogis`](rlogis.md) is the finite-variance neighbor.

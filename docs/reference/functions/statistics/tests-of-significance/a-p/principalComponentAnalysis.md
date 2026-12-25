@@ -40,4 +40,4 @@ principalComponentAnalysis(
 
 ## See Also
 
-{pca@tests-of-significance} is the MATLAB form with percentages.
+[`pca`](pca.md) is the MATLAB form with percentages.

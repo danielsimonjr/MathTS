@@ -34,4 +34,4 @@ trnd(5); // => 0.9834422103976044
 
 ## See Also
 
-{studentTPDF@api-bindings} is the density; {nctrnd@named-distributions} is the noncentral form.
+[`studentTPDF`](../../api-bindings/b-s/studentTPDF.md) is the density; [`nctrnd`](../i-q/nctrnd.md) is the noncentral form.

@@ -35,4 +35,4 @@ r.r; // => 0.9983523729245841
 
 ## See Also
 
-{qqplot@correlation-measures} plots two samples; {ppcc_max@correlation-measures} fits the shape.
+[`qqplot`](qqplot.md) plots two samples; [`ppcc_max`](ppcc_max.md) fits the shape.

@@ -34,4 +34,4 @@ gaussianOrthogonalMatrixDist(1).pdf([[0]]); // => 0.28209479177387814
 
 ## See Also
 
-{gaussianUnitaryMatrixDist@random-objects} is the complex form; {circularOrthogonalMatrixDist@random-objects} the circular one.
+[`gaussianUnitaryMatrixDist`](gaussianUnitaryMatrixDist.md) is the complex form; [`circularOrthogonalMatrixDist`](circularOrthogonalMatrixDist.md) the circular one.

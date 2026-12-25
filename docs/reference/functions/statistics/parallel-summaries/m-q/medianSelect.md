@@ -34,4 +34,4 @@ medianSelect([1, 2, 3, 4, 5]); // => 3
 
 ## See Also
 
-{quickSelect@parallel-summaries} takes any order statistic; {median@api-bindings} sorts.
+[`quickSelect`](quickSelect.md) takes any order statistic; [`median`](../../api-bindings/b-s/median.md) sorts.

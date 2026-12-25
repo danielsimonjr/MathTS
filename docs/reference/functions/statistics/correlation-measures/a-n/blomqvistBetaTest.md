@@ -34,4 +34,4 @@ blomqvistBetaTest([1, 2, 3, 4, 5], [2, 4, 1, 5, 3]); // => { statistic: 0.333333
 
 ## See Also
 
-{BlomqvistBeta@correlation-measures} is the coefficient alone; {kendalltau@correlation-measures} counts every pair.
+[`BlomqvistBeta`](BlomqvistBeta.md) is the coefficient alone; [`kendalltau`](kendalltau.md) counts every pair.

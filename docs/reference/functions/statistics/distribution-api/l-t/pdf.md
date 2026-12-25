@@ -37,4 +37,4 @@ pdf('Normal', [0, 1], 0, 1); // => [0.3989422804014327, 0.24197072451914337]
 
 ## See Also
 
-{cdf@distribution-api} integrates it; {distributionByName@named-distributions} reads the name form.
+[`cdf`](../b-i/cdf.md) integrates it; [`distributionByName`](../../named-distributions/b-h/distributionByName.md) reads the name form.

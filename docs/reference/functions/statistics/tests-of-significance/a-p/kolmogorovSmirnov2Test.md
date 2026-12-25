@@ -32,4 +32,4 @@ kolmogorovSmirnov2Test([0.1, 0.4, 0.6], [0.3, 0.5, 0.9]); // => { statistic: 0.3
 
 ## See Also
 
-{mmdtest@matlab-two-sample} is a kernel alternative; {mannWhitneyTest@tests-of-significance} is the rank form.
+[`mmdtest`](../../matlab-two-sample/k-r/mmdtest.md) is a kernel alternative; [`mannWhitneyTest`](mannWhitneyTest.md) is the rank form.

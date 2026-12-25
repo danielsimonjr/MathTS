@@ -33,4 +33,4 @@ gpinv(0.5, 0, 2, 0); // => 1.3862943611198906
 
 ## See Also
 
-{gpcdf@named-distributions} is the forward form.
+[`gpcdf`](gpcdf.md) is the forward form.

@@ -35,4 +35,4 @@ randi([3, 7]); // => 3
 
 ## See Also
 
-{rand@random-generators} draws real numbers; {randomInt@random-variables} draws on the mathjs stream.
+[`rand`](rand.md) draws real numbers; [`randomInt`](../../random-variables/p-s/randomInt.md) draws on the mathjs stream.

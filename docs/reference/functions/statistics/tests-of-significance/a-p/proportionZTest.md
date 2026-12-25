@@ -35,4 +35,4 @@ proportionZTest([40, 30], [100, 100]); // => { statistic: 1.4824986333222028, pV
 
 ## See Also
 
-{binomialTest@tests-of-significance} is the exact form; {proportionCI@tests-of-significance} gives the interval.
+[`binomialTest`](binomialTest.md) is the exact form; [`proportionCI`](proportionCI.md) gives the interval.

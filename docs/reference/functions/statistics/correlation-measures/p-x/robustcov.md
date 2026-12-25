@@ -33,4 +33,4 @@ typeof robustcov; // => 'function'
 
 ## See Also
 
-{cov@correlation-measures} is the classical estimator; {mahalanobis@tests-of-significance} reads its distances.
+[`cov`](../a-n/cov.md) is the classical estimator; [`mahalanobis`](../../tests-of-significance/a-p/mahalanobis.md) reads its distances.

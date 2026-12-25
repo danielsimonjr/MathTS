@@ -38,4 +38,4 @@ The mode of that sample is 2.
 
 ## See Also
 
-{mode@api-bindings} is the synchronous name.
+[`mode`](../../api-bindings/b-s/mode.md) is the synchronous name.

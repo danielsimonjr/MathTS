@@ -33,4 +33,4 @@ exponentialFit([1, 2, 3, 4])[0]; // => 2.5
 
 ## See Also
 
-{explike@matlab-fitting} scores the fit; {reliabilityDist@process-distributions} builds systems of such lifetimes.
+[`explike`](explike.md) scores the fit; [`reliabilityDist`](../../process-distributions/r-s/reliabilityDist.md) builds systems of such lifetimes.

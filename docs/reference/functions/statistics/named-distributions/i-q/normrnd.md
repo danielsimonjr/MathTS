@@ -35,4 +35,4 @@ normrnd([0, 100], 1, { seed: 1 }); // => [0.8705532693399859, 100.88047909878149
 
 ## See Also
 
-{randn@random-generators} draws standard normals; {lognrnd@named-distributions} is the lognormal form.
+[`randn`](../../random-generators/d-r/randn.md) draws standard normals; [`lognrnd`](lognrnd.md) is the lognormal form.

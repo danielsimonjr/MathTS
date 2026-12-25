@@ -43,4 +43,4 @@ That sample gives the W statistic about 0.9868 with p about 0.967.
 
 ## See Also
 
-{rjtest@matlab-two-sample} correlates with the scores; {andersonDarlingTest@tests-of-significance} weighs the tails.
+[`rjtest`](../../matlab-two-sample/k-r/rjtest.md) correlates with the scores; [`andersonDarlingTest`](../a-p/andersonDarlingTest.md) weighs the tails.

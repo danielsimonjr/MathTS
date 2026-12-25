@@ -33,4 +33,4 @@ mixtureDOE(3, { type: 'simplex-centroid', degree: 2 }) instanceof Object; // => 
 
 ## See Also
 
-{responseSurfaceDOE@experimental-design} is the process-variables form.
+[`responseSurfaceDOE`](../r-w/responseSurfaceDOE.md) is the process-variables form.

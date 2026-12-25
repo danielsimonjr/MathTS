@@ -33,4 +33,4 @@ studentTTestPaired([1.2, 2.3, 3.1], [1.0, 2.0, 3.5]); // => { statistic: 0.15249
 
 ## See Also
 
-{pairedZTest@tests-of-significance} fixes the standard deviation; {studentTTest@tests-of-significance} is the independent form.
+[`pairedZTest`](../a-p/pairedZTest.md) fixes the standard deviation; [`studentTTest`](studentTTest.md) is the independent form.

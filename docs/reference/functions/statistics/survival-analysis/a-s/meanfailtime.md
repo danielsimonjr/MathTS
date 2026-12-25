@@ -35,4 +35,4 @@ meanfailtime(m, 80); // => 12.012467962095565
 
 ## See Also
 
-{accelfactor@survival-analysis} compares two stress levels; {fitacclife@survival-analysis} fits the model.
+[`accelfactor`](accelfactor.md) compares two stress levels; [`fitacclife`](fitacclife.md) fits the model.

@@ -33,4 +33,4 @@ spearmanr([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => { coefficient: 1, pValue: 0 
 
 ## See Also
 
-{spearmanrho@correlation-measures} carries the method option.
+[`spearmanrho`](spearmanrho.md) carries the method option.

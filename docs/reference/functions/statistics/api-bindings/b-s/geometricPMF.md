@@ -37,4 +37,4 @@ geometricPMF(3, 0.5, { failures: true }); // => 0.0625
 
 ## See Also
 
-{geornd@named-distributions} draws; {bernoulliPMF@api-bindings} is the single-trial form.
+[`geornd`](../../named-distributions/b-h/geornd.md) draws; [`bernoulliPMF`](bernoulliPMF.md) is the single-trial form.

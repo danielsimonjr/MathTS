@@ -39,4 +39,4 @@ km.median; // => 4
 
 ## See Also
 
-The MATLAB list form is {survival@survival-analysis}; {coxModelFit@survival-analysis} fits a model with covariates.
+The MATLAB list form is [`survival`](survival.md); [`coxModelFit`](coxModelFit.md) fits a model with covariates.

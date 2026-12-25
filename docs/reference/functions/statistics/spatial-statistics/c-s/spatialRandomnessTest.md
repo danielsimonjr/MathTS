@@ -62,4 +62,4 @@ q.pValue; // => 0.6790290570904151
 
 ## See Also
 
-{ripleyK@spatial-statistics} measures the spacing directly; {pointDensity@spatial-statistics} gives the intensity the tests scale by.
+[`ripleyK`](ripleyK.md) measures the spacing directly; [`pointDensity`](pointDensity.md) gives the intensity the tests scale by.

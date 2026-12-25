@@ -33,4 +33,4 @@ lognfit([1, Math.E, Math.E ** 2])[0]; // => [1, 1]
 
 ## See Also
 
-{lognlike@matlab-fitting} scores the fit; {normfit@matlab-fitting} is the plain form.
+[`lognlike`](lognlike.md) scores the fit; [`normfit`](normfit.md) is the plain form.

@@ -34,4 +34,4 @@ ccdf(normalDist(0, 1), 1.96); // => 0.02499789514822065
 
 ## See Also
 
-{sf@distribution-api} is the same quantity; {cdf@distribution-api} is the mirror.
+[`sf`](../l-t/sf.md) is the same quantity; [`cdf`](cdf.md) is the mirror.

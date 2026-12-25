@@ -33,4 +33,4 @@ ncx2inv(0.9, 2, 1); // => 6.770130260953073
 
 ## See Also
 
-{ncx2stat@named-distributions} gives the moments.
+[`ncx2stat`](ncx2stat.md) gives the moments.

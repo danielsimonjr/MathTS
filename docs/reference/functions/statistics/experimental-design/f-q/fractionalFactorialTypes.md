@@ -34,4 +34,4 @@ list.length; // => 35
 
 ## See Also
 
-{fractionalFactorialDOE@experimental-design} builds one of the listed designs.
+[`fractionalFactorialDOE`](fractionalFactorialDOE.md) builds one of the listed designs.

@@ -34,4 +34,4 @@ quickSelect([3, 1, 4, 1, 5, 9, 2, 6], 0); // => 1
 
 ## See Also
 
-{medianSelect@parallel-summaries} is the n/2 case; {parallelStatQuantile@parallel-summaries} adds interpolation.
+[`medianSelect`](medianSelect.md) is the n/2 case; [`parallelStatQuantile`](parallelStatQuantile.md) adds interpolation.

@@ -46,4 +46,4 @@ That tests the sample against the uniform (0, 1) law; the MATLAB name with exact
 
 ## See Also
 
-{kstest@matlab-inference} is the MATLAB form; {kolmogorovSmirnov2Test@tests-of-significance} compares two samples.
+[`kstest`](../../matlab-inference/k-z/kstest.md) is the MATLAB form; [`kolmogorovSmirnov2Test`](kolmogorovSmirnov2Test.md) compares two samples.

@@ -34,4 +34,4 @@ optimalDOE(2, 4, { model: 'linear' }).design.length; // => 4
 
 ## See Also
 
-{candexch@experimental-design} is the D-only row form; {cordexch@experimental-design} the D-only coordinate form.
+[`candexch`](../a-e/candexch.md) is the D-only row form; [`cordexch`](../a-e/cordexch.md) the D-only coordinate form.

@@ -33,4 +33,4 @@ gpfit([0.5, 1, 1.5, 3, 8])[0].length; // => 2
 
 ## See Also
 
-{gplike@matlab-fitting} scores the fit; {gprnd@named-distributions} draws.
+[`gplike`](gplike.md) scores the fit; [`gprnd`](../../named-distributions/b-h/gprnd.md) draws.

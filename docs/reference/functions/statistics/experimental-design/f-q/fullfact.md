@@ -33,4 +33,4 @@ fullfact([2, 3]); // => [[1, 1], [2, 1], [1, 2], [2, 2], [1, 3], [2, 3]]
 
 ## See Also
 
-{ff2n@experimental-design} is the 2-level case; {fullFactorialDOE@experimental-design} labels the runs.
+[`ff2n`](ff2n.md) is the 2-level case; [`fullFactorialDOE`](fullFactorialDOE.md) labels the runs.

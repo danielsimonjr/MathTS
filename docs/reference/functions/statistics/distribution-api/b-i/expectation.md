@@ -34,4 +34,4 @@ expectation((x) => x, normalDist(2, 1)); // => 2.0000000000000004
 
 ## See Also
 
-{nExpectation@distribution-api} is the numeric form; {probability@distribution-api} integrates an event.
+[`nExpectation`](../l-t/nExpectation.md) is the numeric form; [`probability`](../l-t/probability.md) integrates an event.

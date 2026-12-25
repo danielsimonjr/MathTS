@@ -33,4 +33,4 @@ gpcdf(1, 0, 2, 0); // => 0.3934693402873666
 
 ## See Also
 
-{gpinv@named-distributions} inverts it; {gpfit@matlab-fitting} fits the parameters.
+[`gpinv`](gpinv.md) inverts it; [`gpfit`](../../matlab-fitting/b-w/gpfit.md) fits the parameters.

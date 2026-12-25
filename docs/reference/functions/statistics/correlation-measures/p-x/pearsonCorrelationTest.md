@@ -33,4 +33,4 @@ pearsonCorrelationTest([1, 2, 3, 4, 5], [2, 4, 6, 8, 10]).statistic; // => 1
 
 ## See Also
 
-{pearsonr@correlation-measures} is the SciPy two-tailed form; {corrcoef@correlation-measures} is the matrix.
+[`pearsonr`](pearsonr.md) is the SciPy two-tailed form; [`corrcoef`](../a-n/corrcoef.md) is the matrix.

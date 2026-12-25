@@ -34,4 +34,4 @@ haltonset(2, { skip: 1 }).net(2); // => [[0.5, 0.3333333333333333], [0.25, 0.666
 
 ## See Also
 
-{sobolset@matlab-simulation} is the other low-discrepancy set; {qrandstream@matlab-simulation} streams it; {rand@random-generators} draws pseudo-randomly instead.
+[`sobolset`](../../matlab-simulation/m-s/sobolset.md) is the other low-discrepancy set; [`qrandstream`](../../matlab-simulation/m-s/qrandstream.md) streams it; [`rand`](../../random-generators/d-r/rand.md) draws pseudo-randomly instead.

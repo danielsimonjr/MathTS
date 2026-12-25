@@ -33,4 +33,4 @@ betafit([0.2, 0.4, 0.5, 0.7])[0]; // => [3.1707516451882234, 3.889249270600822]
 
 ## See Also
 
-{betalike@matlab-fitting} scores the fit; {betaPDF@api-bindings} is the density.
+[`betalike`](betalike.md) scores the fit; [`betaPDF`](../../api-bindings/b-s/betaPDF.md) is the density.

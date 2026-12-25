@@ -41,4 +41,4 @@ lgamma(0.5); // => 0.5723649429247001
 
 ## See Also
 
-{digamma@probability-laws} differentiates it; {gamma@api-bindings} is the un-logged form.
+[`digamma`](digamma.md) differentiates it; [`gamma`](../../api-bindings/b-s/gamma.md) is the un-logged form.

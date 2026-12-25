@@ -34,4 +34,4 @@ proportionCI(40, 100, 0.95, 'wilson'); // => { estimate: 0.4, lower: 0.309401286
 
 ## See Also
 
-{binomialTest@tests-of-significance} tests a value; {meanCI@tests-of-significance} is the mean form.
+[`binomialTest`](binomialTest.md) tests a value; [`meanCI`](meanCI.md) is the mean form.

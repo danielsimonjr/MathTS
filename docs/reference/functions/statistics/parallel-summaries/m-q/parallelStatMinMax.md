@@ -47,4 +47,4 @@ The promise carries the extrema and their indices in one pass.
 
 ## See Also
 
-{parallelStatMin@parallel-summaries} and {parallelStatMax@parallel-summaries} run one pass each.
+[`parallelStatMin`](parallelStatMin.md) and [`parallelStatMax`](parallelStatMax.md) run one pass each.

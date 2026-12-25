@@ -34,4 +34,4 @@ pearsrnd(0, 1, 0, 3); // => 0.5312527637338801
 
 ## See Also
 
-{pearspdf@named-distributions} is the density.
+[`pearspdf`](pearspdf.md) is the density.

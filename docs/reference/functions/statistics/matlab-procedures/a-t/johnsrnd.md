@@ -36,4 +36,4 @@ j.coefs; // => [0, 1, 0, 1]
 
 ## See Also
 
-{ppcc_plot@correlation-measures} screens a sample against a transformation family; {normrnd@named-distributions} draws plain normals.
+[`ppcc_plot`](../../correlation-measures/p-x/ppcc_plot.md) screens a sample against a transformation family; [`normrnd`](../../named-distributions/i-q/normrnd.md) draws plain normals.

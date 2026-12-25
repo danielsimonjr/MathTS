@@ -34,4 +34,4 @@ ilogcdf(normalDist(0, 1), Math.log(0.975)); // => 1.959963984540054
 
 ## See Also
 
-{inverseCDF@distribution-api} takes the plain probability.
+[`inverseCDF`](inverseCDF.md) takes the plain probability.

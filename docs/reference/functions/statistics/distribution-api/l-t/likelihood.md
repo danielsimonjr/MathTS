@@ -33,4 +33,4 @@ likelihood(normalDist(0, 1), [0]); // => 0.3989422804014327
 
 ## See Also
 
-{logLikelihood@distribution-api} sums the logs.
+[`logLikelihood`](logLikelihood.md) sums the logs.

@@ -33,4 +33,4 @@ spearmanrho([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => { statistic: 1, pValue: 1.
 
 ## See Also
 
-{spearmanr@correlation-measures} is the SciPy two-tailed name; {spearmanRankTest@correlation-measures} is the Wolfram name.
+[`spearmanr`](spearmanr.md) is the SciPy two-tailed name; [`spearmanRankTest`](spearmanRankTest.md) is the Wolfram name.

@@ -40,4 +40,4 @@ nanmedian(
 
 ## See Also
 
-{median@api-bindings} keeps the NaNs in the order statistic.
+[`median`](median.md) keeps the NaNs in the order statistic.

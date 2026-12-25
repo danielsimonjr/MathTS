@@ -35,4 +35,4 @@ birnbaumImportance({ type: 'series' }, [0.9, 0.8], 0); // => 0.8
 
 ## See Also
 
-{reliabilityDist@process-distributions} builds the lifetime distribution of the same structures.
+[`reliabilityDist`](../../process-distributions/r-s/reliabilityDist.md) builds the lifetime distribution of the same structures.

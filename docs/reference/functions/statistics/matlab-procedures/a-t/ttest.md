@@ -35,4 +35,4 @@ ttest([1, 2, 3, 4, 5], 2).pValue; // => 0.23019964108049917
 
 ## See Also
 
-{ztest@matlab-inference} fixes the standard deviation instead; {ttest2@matlab-procedures} compares two samples; {studentTTest@tests-of-significance} is the SciPy form.
+[`ztest`](../../matlab-inference/k-z/ztest.md) fixes the standard deviation instead; [`ttest2`](ttest2.md) compares two samples; [`studentTTest`](../../tests-of-significance/s-t/studentTTest.md) is the SciPy form.

@@ -36,4 +36,4 @@ ci[0][0] < 5 && 5 < ci[1][0]; // => true
 
 ## See Also
 
-{bootstrp@matlab-procedures} gives the replicates; {bootstrapCI@tests-of-significance} is the SciPy form.
+[`bootstrp`](../../matlab-procedures/a-t/bootstrp.md) gives the replicates; [`bootstrapCI`](../../tests-of-significance/a-p/bootstrapCI.md) is the SciPy form.

@@ -34,4 +34,4 @@ gamrnd(2, 3); // => 7.352666973049332
 
 ## See Also
 
-{gamfit@matlab-fitting} fits the parameters; {gammaPDF@api-bindings} uses the rate.
+[`gamfit`](../../matlab-fitting/b-w/gamfit.md) fits the parameters; [`gammaPDF`](../../api-bindings/b-s/gammaPDF.md) uses the rate.

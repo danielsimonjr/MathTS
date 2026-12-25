@@ -34,4 +34,4 @@ randsample(['a', 'b'], 5, { replacement: true, weights: [1, 9], seed: 1 }).join(
 
 ## See Also
 
-{datasample@matlab-procedures} samples rows of a matrix; {pickRandom@random-variables} always repeats.
+[`datasample`](../../matlab-procedures/a-t/datasample.md) samples rows of a matrix; [`pickRandom`](../../random-variables/p-s/pickRandom.md) always repeats.

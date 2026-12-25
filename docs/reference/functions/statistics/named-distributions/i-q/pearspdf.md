@@ -34,4 +34,4 @@ pearscdf(0, 0, 1, 0, 3); // => 0.5
 
 ## See Also
 
-{pearsinv@named-distributions} inverts it; {pearsrnd@named-distributions} draws.
+[`pearsinv`](pearsinv.md) inverts it; [`pearsrnd`](pearsrnd.md) draws.

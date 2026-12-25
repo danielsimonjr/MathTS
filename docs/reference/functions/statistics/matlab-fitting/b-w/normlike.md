@@ -33,4 +33,4 @@ normlike([0, 1], [0])[0]; // => 0.9189385332046727
 
 ## See Also
 
-{normfit@matlab-fitting} estimates the same parameters from data.
+[`normfit`](normfit.md) estimates the same parameters from data.

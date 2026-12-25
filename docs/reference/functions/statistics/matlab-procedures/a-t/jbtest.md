@@ -36,4 +36,4 @@ jbtest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).pValue; // => 0.5638442315307569
 
 ## See Also
 
-{lillietest@matlab-inference} tests the same null against a simulated table; {rjtest@matlab-two-sample} correlates with the scores; {kurtosistest@tests-of-significance} splits the statistic.
+[`lillietest`](../../matlab-inference/k-z/lillietest.md) tests the same null against a simulated table; [`rjtest`](../../matlab-two-sample/k-r/rjtest.md) correlates with the scores; [`kurtosistest`](../../tests-of-significance/a-p/kurtosistest.md) splits the statistic.

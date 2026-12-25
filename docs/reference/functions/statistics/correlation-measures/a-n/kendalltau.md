@@ -33,4 +33,4 @@ kendalltau([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => { coefficient: 1, pValue: 0
 
 ## See Also
 
-{parallelKendallTau@parallel-summaries} is the async sibling; {kendltau@correlation-measures} is the variant form.
+[`parallelKendallTau`](../../parallel-summaries/m-q/parallelKendallTau.md) is the async sibling; [`kendltau`](kendltau.md) is the variant form.

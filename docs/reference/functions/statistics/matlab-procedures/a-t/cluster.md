@@ -41,4 +41,4 @@ cluster(
 
 ## See Also
 
-{gmdistribution@matlab-procedures} builds the mixture form; `hierarchicalClustering` (not in the public index) builds the tree.
+[`gmdistribution`](gmdistribution.md) builds the mixture form; `hierarchicalClustering` (not in the public index) builds the tree.

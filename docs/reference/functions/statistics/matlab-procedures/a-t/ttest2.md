@@ -35,4 +35,4 @@ ttest2([1, 2, 3, 4, 5], [2, 3, 4, 5, 6]).pValue; // => 0.34659350708733394
 
 ## See Also
 
-{ttest@matlab-procedures} is the one-sample form; {studentTTest@tests-of-significance} defaults to Welch; {mmdtest@matlab-two-sample} tests the full distribution instead.
+[`ttest`](ttest.md) is the one-sample form; [`studentTTest`](../../tests-of-significance/s-t/studentTTest.md) defaults to Welch; [`mmdtest`](../../matlab-two-sample/k-r/mmdtest.md) tests the full distribution instead.

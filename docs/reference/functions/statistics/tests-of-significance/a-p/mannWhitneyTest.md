@@ -46,4 +46,4 @@ The MATLAB name with tie-exact subsets is `ranksum`.
 
 ## See Also
 
-{ranksum@matlab-inference} is the MATLAB form; {kolmogorovSmirnov2Test@tests-of-significance} compares the CDFs.
+[`ranksum`](../../matlab-inference/k-z/ranksum.md) is the MATLAB form; [`kolmogorovSmirnov2Test`](kolmogorovSmirnov2Test.md) compares the CDFs.

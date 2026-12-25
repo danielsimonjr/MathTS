@@ -34,4 +34,4 @@ betarnd(2, 3); // => 0.5241275180712083
 
 ## See Also
 
-{betaPDF@api-bindings} is the density; {betafit@matlab-fitting} fits the shapes.
+[`betaPDF`](../../api-bindings/b-s/betaPDF.md) is the density; [`betafit`](../../matlab-fitting/b-w/betafit.md) fits the shapes.

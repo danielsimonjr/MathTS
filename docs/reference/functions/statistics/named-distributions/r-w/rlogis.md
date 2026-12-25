@@ -33,4 +33,4 @@ rlogis(3, 0, 1, { seed: 1 }).length; // => 3
 
 ## See Also
 
-{rcauchy@named-distributions} is the heavy-tailed neighbor.
+[`rcauchy`](rcauchy.md) is the heavy-tailed neighbor.

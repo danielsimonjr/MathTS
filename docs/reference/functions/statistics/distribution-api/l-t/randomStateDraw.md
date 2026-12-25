@@ -36,4 +36,4 @@ randomStateDraw(); // => 0.09156953264027834
 
 ## See Also
 
-{blockRandom@distribution-api} isolates the stream around a callback.
+[`blockRandom`](../b-i/blockRandom.md) isolates the stream around a callback.

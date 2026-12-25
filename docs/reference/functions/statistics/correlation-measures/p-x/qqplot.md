@@ -33,4 +33,4 @@ qqplot([1, 2, 3, 4], [2, 3, 5, 6]).x.length; // => 4
 
 ## See Also
 
-{probplot@correlation-measures} uses Filliben's medians instead.
+[`probplot`](probplot.md) uses Filliben's medians instead.

@@ -33,4 +33,4 @@ taguchiTypes().length; // => 10
 
 ## See Also
 
-{taguchi@quality-control} builds one of the listed arrays.
+[`taguchi`](taguchi.md) builds one of the listed arrays.

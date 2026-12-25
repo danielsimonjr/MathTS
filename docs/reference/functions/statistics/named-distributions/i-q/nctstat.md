@@ -33,4 +33,4 @@ nctstat(5, 2).mean; // => 2.3788321548703575
 
 ## See Also
 
-{nctrnd@named-distributions} draws.
+[`nctrnd`](nctrnd.md) draws.

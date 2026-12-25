@@ -35,4 +35,4 @@ studentTPDF(0, 5); // => 0.3796066898224941
 
 ## See Also
 
-{studentTTest@tests-of-significance} tests with the same law; {noncentralChi2PDF@api-bindings} takes the Float64Array form.
+[`studentTTest`](../../tests-of-significance/s-t/studentTTest.md) tests with the same law; [`noncentralChi2PDF`](noncentralChi2PDF.md) takes the Float64Array form.

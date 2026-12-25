@@ -33,4 +33,4 @@ rowexch(2, 4, 'linear').settings.length; // => 4
 
 ## See Also
 
-{cordexch@experimental-design} exchanges coordinates instead of rows.
+[`cordexch`](../a-e/cordexch.md) exchanges coordinates instead of rows.

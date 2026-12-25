@@ -34,4 +34,4 @@ unidrnd(10); // => 9
 
 ## See Also
 
-{randi@random-generators} carries the general bounds.
+[`randi`](../../random-generators/d-r/randi.md) carries the general bounds.

@@ -34,4 +34,4 @@ gaussianSymplecticMatrixDist(2).shape; // => [4, 4]
 
 ## See Also
 
-{gaussianUnitaryMatrixDist@random-objects} has simple eigenvalues; {circularQuaternionMatrixDist@random-objects} is the circular form.
+[`gaussianUnitaryMatrixDist`](gaussianUnitaryMatrixDist.md) has simple eigenvalues; [`circularQuaternionMatrixDist`](circularQuaternionMatrixDist.md) is the circular form.

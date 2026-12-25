@@ -46,4 +46,4 @@ Object.keys(l).join(' '); // => 'factorNames runLabels codedDesign naturalDesign
 
 ## See Also
 
-{fullFactorialDOE@experimental-design} labels a fresh design instead of a given one.
+[`fullFactorialDOE`](../f-q/fullFactorialDOE.md) labels a fresh design instead of a given one.

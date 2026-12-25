@@ -33,4 +33,4 @@ gevstat(0, 1, 0).mean; // => 0.5772156649015329
 
 ## See Also
 
-{gevrnd@named-distributions} draws.
+[`gevrnd`](gevrnd.md) draws.

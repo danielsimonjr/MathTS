@@ -40,4 +40,4 @@ res.explained; // => [99.22799236939467, 0.7720076306053368]
 
 ## See Also
 
-{principalComponentAnalysis@tests-of-significance} is the SciPy-style form with fractions.
+[`principalComponentAnalysis`](principalComponentAnalysis.md) is the SciPy-style form with fractions.

@@ -46,4 +46,4 @@ That table gives `{ statistic: 10, pValue: 0.006737946999085475, degreesOfFreedo
 
 ## See Also
 
-{chi2gof@matlab-procedures} is the MATLAB form with automatic binning; {chi2inv@named-distributions} reads the critical value.
+[`chi2gof`](../../matlab-procedures/a-t/chi2gof.md) is the MATLAB form with automatic binning; [`chi2inv`](../../named-distributions/b-h/chi2inv.md) reads the critical value.

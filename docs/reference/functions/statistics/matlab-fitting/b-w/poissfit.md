@@ -33,4 +33,4 @@ poissfit([1, 2, 3, 4])[0]; // => 2.5
 
 ## See Also
 
-{nbinfit@matlab-fitting} fits the negative binomial form; {poissonPMF@api-bindings} is the mass.
+[`nbinfit`](nbinfit.md) fits the negative binomial form; [`poissonPMF`](../../api-bindings/b-s/poissonPMF.md) is the mass.

@@ -41,4 +41,4 @@ lhsnorm(
 
 ## See Also
 
-{lhsdesign@experimental-design} is the unit-cube form; {montecarlo@experimental-design} propagates the draws.
+[`lhsdesign`](lhsdesign.md) is the unit-cube form; [`montecarlo`](montecarlo.md) propagates the draws.

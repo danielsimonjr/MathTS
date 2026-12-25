@@ -33,4 +33,4 @@ hoeffdingDTest([1, 2, 3, 4, 5, 6, 7, 8], [1, 3, 2, 5, 4, 7, 6, 8]); // => { stat
 
 ## See Also
 
-{HoeffdingD@correlation-measures} is the statistic alone; {pearsonCorrelationTest@correlation-measures} is the linear form.
+[`HoeffdingD`](HoeffdingD.md) is the statistic alone; [`pearsonCorrelationTest`](../p-x/pearsonCorrelationTest.md) is the linear form.

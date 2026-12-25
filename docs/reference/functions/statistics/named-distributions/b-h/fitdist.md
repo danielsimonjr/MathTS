@@ -34,4 +34,4 @@ d.parameterValues; // => [3, 1.5811388300841898]
 
 ## See Also
 
-{paramci@matlab-fitting} widens the limits; {mle@likelihood-estimation} fits a custom model.
+[`paramci`](../../matlab-fitting/b-w/paramci.md) widens the limits; [`mle`](../../likelihood-estimation/m-p/mle.md) fits a custom model.

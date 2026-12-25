@@ -34,4 +34,4 @@ circularRealMatrixDist(2).shape; // => [2, 2]
 
 ## See Also
 
-{circularUnitaryMatrixDist@random-objects} is the complex form; {circularQuaternionMatrixDist@random-objects} the symplectic one.
+[`circularUnitaryMatrixDist`](circularUnitaryMatrixDist.md) is the complex form; [`circularQuaternionMatrixDist`](circularQuaternionMatrixDist.md) the symplectic one.

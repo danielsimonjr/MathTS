@@ -35,4 +35,4 @@ Residual([10, 12], [9, 11]); // => [1, 1]
 
 ## See Also
 
-{coefci@experimental-design} gives the coefficient limits.
+[`coefci`](../a-e/coefci.md) gives the coefficient limits.

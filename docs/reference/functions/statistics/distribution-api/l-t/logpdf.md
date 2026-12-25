@@ -35,4 +35,4 @@ logpdf(normalDist(0, 1), 0); // => -0.9189385332046727
 
 ## See Also
 
-{pdf@distribution-api} exponentiates it.
+[`pdf`](pdf.md) exponentiates it.

@@ -35,4 +35,4 @@ poissonPMF(3, 2.5); // => 0.21376301724973648
 
 ## See Also
 
-{binomialPMF@api-bindings} is the finite form; `PoissonProcess` (not a public export) is its process.
+[`binomialPMF`](binomialPMF.md) is the finite form; `PoissonProcess` (not a public export) is its process.

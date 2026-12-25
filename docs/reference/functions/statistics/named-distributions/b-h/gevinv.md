@@ -33,4 +33,4 @@ gevinv(0.5, 0, 1, 0); // => 0.36651292058166435
 
 ## See Also
 
-{gevstat@named-distributions} gives the moments.
+[`gevstat`](gevstat.md) gives the moments.

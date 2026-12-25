@@ -38,4 +38,4 @@ locationEquivalenceTest([
 
 ## See Also
 
-{anova@tests-of-significance} is the parametric pick; {mannWhitneyTest@tests-of-significance} the rank one.
+[`anova`](../../tests-of-significance/a-p/anova.md) is the parametric pick; [`mannWhitneyTest`](../../tests-of-significance/a-p/mannWhitneyTest.md) the rank one.

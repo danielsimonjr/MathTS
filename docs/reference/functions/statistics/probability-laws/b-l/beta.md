@@ -35,4 +35,4 @@ beta(2, 3); // => 0.08333333333333355
 
 ## See Also
 
-{betaPDF@api-bindings} normalizes with it; {gamma@api-bindings} is its factor form.
+[`betaPDF`](../../api-bindings/b-s/betaPDF.md) normalizes with it; [`gamma`](../../api-bindings/b-s/gamma.md) is its factor form.

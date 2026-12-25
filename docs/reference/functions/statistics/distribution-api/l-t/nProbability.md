@@ -33,4 +33,4 @@ nProbability((x) => x > 1, normalDist(0, 1)); // => 0.15865525393145707
 
 ## See Also
 
-{probability@distribution-api} is the exact form.
+[`probability`](probability.md) is the exact form.

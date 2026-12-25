@@ -33,4 +33,4 @@ meanCI([1, 2, 3, 4, 5]); // => { estimate: 3, lower: 1.0367568385224415, upper: 
 
 ## See Also
 
-{proportionCI@tests-of-significance} is the share form; {studentTTest@tests-of-significance} tests a value instead.
+[`proportionCI`](proportionCI.md) is the share form; [`studentTTest`](../s-t/studentTTest.md) tests a value instead.

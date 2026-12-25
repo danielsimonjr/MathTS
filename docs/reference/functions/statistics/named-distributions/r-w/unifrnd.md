@@ -34,4 +34,4 @@ unifrnd(2, 5); // => 4.444171059179537
 
 ## See Also
 
-{rand@random-generators} draws on (0, 1); {lhsdesign@experimental-design} stratifies the unit cube.
+[`rand`](../../random-generators/d-r/rand.md) draws on (0, 1); [`lhsdesign`](../../experimental-design/f-q/lhsdesign.md) stratifies the unit cube.

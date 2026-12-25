@@ -34,4 +34,4 @@ evrnd(0, 1); // => -1.585202680879849
 
 ## See Also
 
-{evfit@matlab-fitting} fits the parameters; {exprnd@named-distributions} is the exponential mirror.
+[`evfit`](../../matlab-fitting/b-w/evfit.md) fits the parameters; [`exprnd`](exprnd.md) is the exponential mirror.

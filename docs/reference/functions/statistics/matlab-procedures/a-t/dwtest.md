@@ -34,4 +34,4 @@ dwtest([1, -1, 1, -1, 1, -1], [[1], [1], [1], [1], [1], [1]], { tail: 'left' }).
 
 ## See Also
 
-{vartest@matlab-inference} is the variance test; {kstest@matlab-inference} tests a distribution instead.
+[`vartest`](../../matlab-inference/k-z/vartest.md) is the variance test; [`kstest`](../../matlab-inference/k-z/kstest.md) tests a distribution instead.

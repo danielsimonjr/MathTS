@@ -41,4 +41,4 @@ random([2, 2]); // => [[0.24815964810523447, 0.5475022964720837], [0.51865331770
 
 ## See Also
 
-{randomInt@random-variables} draws integers, {pickRandom@random-variables} samples from arrays, and {seedProbabilityRng@random-variables} re-seeds the process.
+[`randomInt`](randomInt.md) draws integers, [`pickRandom`](pickRandom.md) samples from arrays, and [`seedProbabilityRng`](seedProbabilityRng.md) re-seeds the process.

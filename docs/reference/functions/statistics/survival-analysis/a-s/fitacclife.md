@@ -36,4 +36,4 @@ meanfailtime(m, 40); // => 120.12467962095565
 
 ## See Also
 
-{accelfactor@survival-analysis} reads the fitted stress effect; {meanfailtime@survival-analysis} predicts its mean; {mle@likelihood-estimation} fits without a stress model.
+[`accelfactor`](accelfactor.md) reads the fitted stress effect; [`meanfailtime`](meanfailtime.md) predicts its mean; [`mle`](../../likelihood-estimation/m-p/mle.md) fits without a stress model.

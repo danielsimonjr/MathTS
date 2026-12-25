@@ -33,4 +33,4 @@ ncfstat(5, 20, 10).mean; // => 3.3333333333333335
 
 ## See Also
 
-`ncfint` beyond the inverse is a different name without a page; {ncfpdf@named-distributions} is the density.
+`ncfint` beyond the inverse is a different name without a page; [`ncfpdf`](ncfpdf.md) is the density.

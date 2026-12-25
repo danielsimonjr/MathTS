@@ -39,4 +39,4 @@ barabasiAlbertGraphDist(4, 1).pmf([
 
 ## See Also
 
-{bernoulliGraphDist@random-objects} draws edges independently; {degreeGraphDist@random-objects} fixes the degrees.
+[`bernoulliGraphDist`](bernoulliGraphDist.md) draws edges independently; [`degreeGraphDist`](degreeGraphDist.md) fixes the degrees.

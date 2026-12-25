@@ -35,4 +35,4 @@ bernoulliGraphDist(3, 0).pmf([]); // => 1
 
 ## See Also
 
-{degreeGraphDist@random-objects} fixes the degree sequence instead; {barabasiAlbertGraphDist@random-objects} grows preferentially.
+[`degreeGraphDist`](degreeGraphDist.md) fixes the degree sequence instead; [`barabasiAlbertGraphDist`](barabasiAlbertGraphDist.md) grows preferentially.

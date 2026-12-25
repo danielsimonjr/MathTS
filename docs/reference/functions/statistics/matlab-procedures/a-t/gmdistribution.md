@@ -36,4 +36,4 @@ gm.pdf([[0]]); // => [0.19953805531359878]
 
 ## See Also
 
-{cluster@matlab-procedures} labels the data of a mixture; `fitgmdist` (not in the public index) estimates one from data.
+[`cluster`](cluster.md) labels the data of a mixture; `fitgmdist` (not in the public index) estimates one from data.

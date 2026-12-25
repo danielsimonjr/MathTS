@@ -53,4 +53,4 @@ f.concordance; // => 0.8857142857142857
 
 ## See Also
 
-{fitcox@survival-analysis} is the MATLAB object form; {survivalModelFit@survival-analysis} fits without covariates.
+[`fitcox`](fitcox.md) is the MATLAB object form; [`survivalModelFit`](survivalModelFit.md) fits without covariates.

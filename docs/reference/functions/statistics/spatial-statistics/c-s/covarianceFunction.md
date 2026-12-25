@@ -38,4 +38,4 @@ covarianceFunction('brownian').evaluate(2, 3); // => 2
 
 ## See Also
 
-{covarianceFunction@spatial-statistics} builds the kernel that `matrix` evaluates; {pointDensity@spatial-statistics} estimates the intensity of the observations instead.
+`covarianceFunction` builds the kernel that `matrix` evaluates; [`pointDensity`](pointDensity.md) estimates the intensity of the observations instead.

@@ -45,4 +45,4 @@ pickRandom([1, 2, 3, 4], { number: 2, weights: [1, 1, 9, 1] }); // => [3, 3]
 
 ## See Also
 
-{random@random-variables} draws numbers instead of elements; {randsample@matlab-simulation} weights without replacement; {datasample@matlab-procedures} samples rows of a sample.
+[`random`](random.md) draws numbers instead of elements; [`randsample`](../../matlab-simulation/m-s/randsample.md) weights without replacement; [`datasample`](../../matlab-procedures/a-t/datasample.md) samples rows of a sample.

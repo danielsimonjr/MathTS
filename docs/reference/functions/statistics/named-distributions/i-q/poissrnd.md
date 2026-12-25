@@ -34,4 +34,4 @@ poissrnd(2); // => 2
 
 ## See Also
 
-{poissonPMF@api-bindings} is the mass; {poissfit@matlab-fitting} fits the mean.
+[`poissonPMF`](../../api-bindings/b-s/poissonPMF.md) is the mass; [`poissfit`](../../matlab-fitting/b-w/poissfit.md) fits the mean.

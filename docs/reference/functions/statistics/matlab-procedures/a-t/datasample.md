@@ -43,4 +43,4 @@ datasample(
 
 ## See Also
 
-{pickRandom@random-variables} draws with replacement; {bootstrp@matlab-procedures} resamples a statistic.
+[`pickRandom`](../../random-variables/p-s/pickRandom.md) draws with replacement; [`bootstrp`](bootstrp.md) resamples a statistic.
