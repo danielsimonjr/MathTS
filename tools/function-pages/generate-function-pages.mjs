@@ -48,9 +48,11 @@ const END = '<!-- END GENERATED -->';
  * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
  * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
  * (with the alias re-export rule), `functions/image` and `functions/cas`; wave 6
- * `functions/typed` — the typed-dispatch function graph — `matrix/operations` and the 30
- * wave-6 statistics categories (with the public-API-only rule of
- * {@link PUBLIC_API_ONLY_CATEGORIES}). Add a new pair to extend the pages
+ * `functions/typed` — the typed-dispatch function graph — the 26 remaining `statistics`
+ * categories and `matrix/operations` (#3020), then the remaining `functions` categories
+ * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
+ * with the `create*` factory exclusion now covering `functions/factories` too) and the
+ * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  */
 export const CATEGORIES = [
@@ -129,6 +131,14 @@ export const CATEGORIES = [
   'statistics/stochastic-processes',
   'statistics/statistical-inference',
   'statistics/spatial-clustering',
+  'functions/factories',
+  'functions/gpu-kernels',
+  'functions/matrix-functions',
+  'functions/ml',
+  'functions/statistics',
+  'functions/shared',
+  'functions/wasm',
+  'gpu/(root)',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -153,9 +163,16 @@ export function loadInventory() {
  * the public API index excludes. The `create*` records of these categories are not listed
  * in `docs/api/API.md` for their package, so they are not public API exports of the
  * package root entry points and get no page (a record of a category not in this set keeps
- * the coverage its wave gave it).
+ * the coverage its wave gave it). `functions/factories` joined with wave 6: its only
+ * `create*` record, `createUnit`, is a typed-function registration factory that
+ * `docs/api/API.md` does not list. Pages are only for the names the public API index
+ * lists, so the factory exclusion holds for every later-wave category too: a wave 7
+ * category joins the set together with its `CATEGORIES` entry.
  */
-export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set(['functions/numeric']);
+export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set([
+  'functions/numeric',
+  'functions/factories',
+]);
 
 /**
  * The categories of wave 6 (#3020), whose pages are restricted to the names the public
@@ -318,7 +335,7 @@ export function apiRootExportNames(npmName, sections) {
  */
 export function selectedFunctions(inventory) {
   const wanted = new Set(CATEGORIES);
-  const publicOnly = inventory.records.filter(
+  return inventory.records.filter(
     (r) =>
       r.classification === 'function' &&
       r.surfaces?.functionsExport === true &&
@@ -332,7 +349,6 @@ export function selectedFunctions(inventory) {
         !apiListedNames(packageNpmName(r.package)).has(r.name)
       )
   );
-  return publicOnly;
 }
 
 /**

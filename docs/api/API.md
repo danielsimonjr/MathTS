@@ -180,13 +180,13 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### factories (7)
 
-- [`addScalar`](core.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`bignumber`](core.md) · function · `(x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber`
-- [`divideScalar`](core.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isNumeric`](core.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`multiplyScalar`](core.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`number`](core.md) · function · `(x?: number | string | boolean | bigint | null | CoreBigNumber | CoreFraction): number`
-- [`subtractScalar`](core.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`addScalar`](../reference/functions/functions/factories/a-c/addScalar.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`bignumber`](../reference/functions/functions/factories/a-c/bignumber.md) · function · `(x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber`
+- [`divideScalar`](../reference/functions/functions/factories/d-h/divideScalar.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isNumeric`](../reference/functions/functions/factories/i-l/isNumeric.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`multiplyScalar`](../reference/functions/functions/factories/m-r/multiplyScalar.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`number`](../reference/functions/functions/factories/m-r/number.md) · function · `(x?: number | string | boolean | bigint | null | CoreBigNumber | CoreFraction): number`
+- [`subtractScalar`](../reference/functions/functions/factories/s-t/subtractScalar.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### factory-substrate (2)
 
@@ -195,9 +195,9 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### matrix-functions (3)
 
-- [`isDenseMatrix`](core.md) · type-guard · `(x: unknown): x is DenseMatrix | NativeDenseMatrix`
-- [`isMatrix`](core.md) · type-guard · `(x: unknown): x is Matrix | NativeMatrix<number>`
-- [`isSparseMatrix`](core.md) · type-guard · `(x: unknown): x is SparseMatrix | NativeSparseMatrix`
+- [`isDenseMatrix`](../reference/functions/functions/matrix-functions/i-t/isDenseMatrix.md) · type-guard · `(x: unknown): x is DenseMatrix | NativeDenseMatrix`
+- [`isMatrix`](../reference/functions/functions/matrix-functions/i-t/isMatrix.md) · type-guard · `(x: unknown): x is Matrix | NativeMatrix<number>`
+- [`isSparseMatrix`](../reference/functions/functions/matrix-functions/i-t/isSparseMatrix.md) · type-guard · `(x: unknown): x is SparseMatrix | NativeSparseMatrix`
 
 ### numeric (27)
 
@@ -231,7 +231,7 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### shared (1)
 
-- [`isComplex`](core.md) · type-guard · `(x: unknown): x is Complex`
+- [`isComplex`](../reference/functions/functions/shared/i/isComplex.md) · type-guard · `(x: unknown): x is Complex`
 
 ### type-guards (9)
 
@@ -251,7 +251,7 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### typed-function (1)
 
-- [`isNumber`](core.md) · type-guard · `(x: unknown) => x is number`
+- [`isNumber`](../reference/functions/functions/shared/i/isNumber.md) · type-guard · `(x: unknown) => x is number`
 
 ### types (119)
 
@@ -384,10 +384,10 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 ### (root) (30)
 
 - [`diagonal`](<../reference/functions/matrix/(root)/d/diagonal.md>) · function · `(...args: unknown[]): unknown`
-- [`disableGpu`](functions.md) · function · `(): void`
-- [`enableGpu`](functions.md) · function · `(): void`
+- [`disableGpu`](<../reference/functions/gpu/(root)/d-i/disableGpu.md>) · function · `(): void`
+- [`enableGpu`](<../reference/functions/gpu/(root)/d-i/enableGpu.md>) · function · `(): void`
 - [`GPU_MIN_ELEMENTS`](functions.md) · constant
-- [`isGpuEnabled`](functions.md) · function · `(): boolean`
+- [`isGpuEnabled`](<../reference/functions/gpu/(root)/d-i/isGpuEnabled.md>) · function · `(): boolean`
 - [`laplacianMatrix`](<../reference/functions/geometry/(root)/l-v/laplacianMatrix.md>) · function · `(adjacencyInput: NativeMatrixInput<readonly number[][]>, opts?: { normalized?: boolean; }): number[][]`
 - [`mat3Inverse`](<../reference/functions/geometry/(root)/l-v/mat3Inverse.md>) · function · `(out: Out, m: In, outOff?: number, mOff?: number): Out`
 - [`mat3Multiply`](<../reference/functions/geometry/(root)/l-v/mat3Multiply.md>) · function · `(out: Out, a: In, b: In, outOff?: number, aOff?: number, bOff?: number): Out`
@@ -1759,185 +1759,185 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### factories (179)
 
-- [`acoth`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`acsch`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`addScalar`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`acoth`](../reference/functions/functions/factories/a-c/acoth.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`acsch`](../reference/functions/functions/factories/a-c/acsch.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`addScalar`](../reference/functions/functions/factories/a-c/addScalar.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`apply`](functions.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`asech`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`asech`](../reference/functions/functions/factories/a-c/asech.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`atomicMass`](functions.md) · constant
 - [`avogadro`](functions.md) · constant
-- [`bigint`](functions.md) · function · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BigintMatrix`
-- [`bignumber`](functions.md) · function · `(x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber`
+- [`bigint`](../reference/functions/functions/factories/a-c/bigint.md) · function · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BigintMatrix`
+- [`bignumber`](../reference/functions/functions/factories/a-c/bignumber.md) · function · `(x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber`
 - [`bohrMagneton`](functions.md) · constant
 - [`bohrRadius`](functions.md) · constant
 - [`boltzmann`](functions.md) · constant
-- [`boolean`](functions.md) · function · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix`
+- [`boolean`](../reference/functions/functions/factories/a-c/boolean.md) · function · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix`
 - [`Chain`](functions.md) · class · `new (value?: unknown): ChainInstance`
 - [`classicalElectronRadius`](functions.md) · constant
-- [`clone`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`column`](functions.md) · function · `<T>(value: readonly (readonly T[])[], index: number): T[][]`
-- [`complex`](functions.md) · function · `(re?: number | string | bigint | boolean | null | ScalarValue, im?: number): CoreComplex`
-- [`concat`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`clone`](../reference/functions/functions/factories/a-c/clone.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`column`](../reference/functions/functions/factories/a-c/column.md) · function · `<T>(value: readonly (readonly T[])[], index: number): T[][]`
+- [`complex`](../reference/functions/functions/factories/a-c/complex.md) · function · `(re?: number | string | bigint | boolean | null | ScalarValue, im?: number): CoreComplex`
+- [`concat`](../reference/functions/functions/factories/a-c/concat.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`conductanceQuantum`](functions.md) · constant
-- [`coth`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`coth`](../reference/functions/functions/factories/a-c/coth.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`coulomb`](functions.md) · constant
 - [`coulombConstant`](functions.md) · constant
-- [`count`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`cross`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`csAmd`](functions.md) · function · `(order: number, a: SparseMatrixData | null): number[] | null`
-- [`csch`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`csChol`](functions.md) · function · `(m: SparseMatrixData | null, s: SymbolicAnalysis): CholResult | null`
-- [`csCounts`](functions.md) · function · `(a: SparseMatrixData | null, parent: number[] | null, post: number[] | null, ata: boolean): number[] | null`
-- [`csLu`](functions.md) · function · `(m: SparseMatrixData | null, s: SymbolicAnalysis | null, tol: number): LuResult | null`
-- [`csSpsolve`](functions.md) · function · `(g: SparseMatrixData, b: SparseMatrixData, k: number, xi: number[], x: unknown[], pinv: number[] | null, lo: boolean): number`
-- [`csSqr`](functions.md) · function · `(order: number, a: SparseMatrixData, qr: boolean): SymbolicAnalysis | null`
-- [`csSymperm`](functions.md) · function · `(a: SparseMatrixData, pinv: number[] | null, values: boolean): SparseMatrixData`
-- [`ctranspose`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`cumsum`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`derivative`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`det`](functions.md) · function · `(A: number[][]): number`
+- [`count`](../reference/functions/functions/factories/a-c/count.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`cross`](../reference/functions/functions/factories/a-c/cross.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`csAmd`](../reference/functions/functions/factories/a-c/csAmd.md) · function · `(order: number, a: SparseMatrixData | null): number[] | null`
+- [`csch`](../reference/functions/functions/factories/a-c/csch.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`csChol`](../reference/functions/functions/factories/a-c/csChol.md) · function · `(m: SparseMatrixData | null, s: SymbolicAnalysis): CholResult | null`
+- [`csCounts`](../reference/functions/functions/factories/a-c/csCounts.md) · function · `(a: SparseMatrixData | null, parent: number[] | null, post: number[] | null, ata: boolean): number[] | null`
+- [`csLu`](../reference/functions/functions/factories/a-c/csLu.md) · function · `(m: SparseMatrixData | null, s: SymbolicAnalysis | null, tol: number): LuResult | null`
+- [`csSpsolve`](../reference/functions/functions/factories/a-c/csSpsolve.md) · function · `(g: SparseMatrixData, b: SparseMatrixData, k: number, xi: number[], x: unknown[], pinv: number[] | null, lo: boolean): number`
+- [`csSqr`](../reference/functions/functions/factories/a-c/csSqr.md) · function · `(order: number, a: SparseMatrixData, qr: boolean): SymbolicAnalysis | null`
+- [`csSymperm`](../reference/functions/functions/factories/a-c/csSymperm.md) · function · `(a: SparseMatrixData, pinv: number[] | null, values: boolean): SparseMatrixData`
+- [`ctranspose`](../reference/functions/functions/factories/a-c/ctranspose.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`cumsum`](../reference/functions/functions/factories/a-c/cumsum.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`derivative`](../reference/functions/functions/factories/d-h/derivative.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`det`](../reference/functions/functions/factories/d-h/det.md) · function · `(A: number[][]): number`
 - [`deuteronMass`](functions.md) · constant
-- [`diag`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`diff`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`distance`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`divideScalar`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`dotDivide`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`dotMultiply`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`dotPow`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`diag`](../reference/functions/functions/factories/d-h/diag.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`diff`](../reference/functions/functions/factories/d-h/diff.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`distance`](../reference/functions/functions/factories/d-h/distance.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`divideScalar`](../reference/functions/functions/factories/d-h/divideScalar.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`dotDivide`](../reference/functions/functions/factories/d-h/dotDivide.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`dotMultiply`](../reference/functions/functions/factories/d-h/dotMultiply.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`dotPow`](../reference/functions/functions/factories/d-h/dotPow.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`efimovFactor`](functions.md) · constant
-- [`eigs`](functions.md) · function · `(value: readonly (readonly ScalarValue[])[], opts?: { eigenvectors?: boolean; matricize?: boolean; }): SpectralResult<ScalarValue[]>`
+- [`eigs`](../reference/functions/functions/factories/d-h/eigs.md) · function · `(value: readonly (readonly ScalarValue[])[], opts?: { eigenvectors?: boolean; matricize?: boolean; }): SpectralResult<ScalarValue[]>`
 - [`electricConstant`](functions.md) · constant
 - [`electronMass`](functions.md) · constant
 - [`elementaryCharge`](functions.md) · constant
-- [`erf`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`erf`](../reference/functions/functions/factories/d-h/erf.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`faraday`](functions.md) · constant
 - [`fermiCoupling`](functions.md) · constant
-- [`fft`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`fft`](../reference/functions/functions/factories/d-h/fft.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`FibonacciHeap`](functions.md) · alias · `new <T = unknown>(): { type: string; isFibonacciHeap: boolean; _minimum: FibonacciHeapNode<T> | null; _size: number; insert...`
-- [`filter`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`filter`](../reference/functions/functions/factories/d-h/filter.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`fineStructure`](functions.md) · constant
 - [`firstRadiation`](functions.md) · constant
-- [`flatten`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`forEach`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`fraction`](functions.md) · function · `(n: number | bigint | string | boolean | CoreBigNumber | CoreFraction, d?: number | bigint): CoreFraction`
-- [`freqz`](functions.md) · function · `(b: number[] | Float64Array<ArrayBufferLike> | Matrix<MathNumericType> | { ...; }, a?: number[] | ... 2 more ... | { ...; }): FrequencyResponse`
+- [`flatten`](../reference/functions/functions/factories/d-h/flatten.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`forEach`](../reference/functions/functions/factories/d-h/forEach.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`fraction`](../reference/functions/functions/factories/d-h/fraction.md) · function · `(n: number | bigint | string | boolean | CoreBigNumber | CoreFraction, d?: number | bigint): CoreFraction`
+- [`freqz`](../reference/functions/functions/factories/d-h/freqz.md) · function · `(b: number[] | Float64Array<ArrayBufferLike> | Matrix<MathNumericType> | { ...; }, a?: number[] | ... 2 more ... | { ...; }): FrequencyResponse`
 - [`gasConstant`](functions.md) · constant
-- [`getMatrixDataType`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`getMatrixDataType`](../reference/functions/functions/factories/d-h/getMatrixDataType.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`gravitationConstant`](functions.md) · constant
 - [`gravity`](functions.md) · constant
 - [`hartreeEnergy`](functions.md) · constant
-- [`hasNumericValue`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`identity`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`ifft`](functions.md) · function · `(values: readonly (number | CoreComplex)[] | Float64Array, length?: number): CoreComplex[]`
+- [`hasNumericValue`](../reference/functions/functions/factories/d-h/hasNumericValue.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`identity`](../reference/functions/functions/factories/i-l/identity.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`ifft`](../reference/functions/functions/factories/i-l/ifft.md) · function · `(values: readonly (number | CoreComplex)[] | Float64Array, length?: number): CoreComplex[]`
 - [`ImmutableDenseMatrix`](functions.md) · alias · `new (data?: DenseMatrixData | import("../../../../node_modules/@danielsimonjr/mathts-core/dist/factory-substrate/matrix-mod...`
 - [`index`](functions.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`indexFn`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`intersect`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`inv`](functions.md) · function · `(value: number): number`
+- [`indexFn`](../reference/functions/functions/factories/i-l/indexFn.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`intersect`](../reference/functions/functions/factories/i-l/intersect.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`inv`](../reference/functions/functions/factories/i-l/inv.md) · function · `(value: number): number`
 - [`inverseConductanceQuantum`](functions.md) · constant
-- [`isBounded`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isFinite`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isInteger`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isNaN`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isBounded`](../reference/functions/functions/factories/i-l/isBounded.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isFinite`](../reference/functions/functions/factories/i-l/isFinite.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isInteger`](../reference/functions/functions/factories/i-l/isInteger.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isNaN`](../reference/functions/functions/factories/i-l/isNaN.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`IsNaN`](functions.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isNegative`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isNumeric`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isPositive`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isZero`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isNegative`](../reference/functions/functions/factories/i-l/isNegative.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isNumeric`](../reference/functions/functions/factories/i-l/isNumeric.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isPositive`](../reference/functions/functions/factories/i-l/isPositive.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isZero`](../reference/functions/functions/factories/i-l/isZero.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`josephson`](functions.md) · constant
 - [`klitzing`](functions.md) · constant
-- [`kron`](functions.md) · function · `(left: readonly unknown[], right: readonly unknown[]): unknown[]`
-- [`leafCount`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`kron`](../reference/functions/functions/factories/i-l/kron.md) · function · `(left: readonly unknown[], right: readonly unknown[]): unknown[]`
+- [`leafCount`](../reference/functions/functions/factories/i-l/leafCount.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`loschmidt`](functions.md) · constant
-- [`lsolve`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`lsolveAll`](functions.md) · function · `(...args: unknown[]): DenseMatrix[] | unknown[][][]`
-- [`lup`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`lusolve`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`lyap`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`lsolve`](../reference/functions/functions/factories/i-l/lsolve.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`lsolveAll`](../reference/functions/functions/factories/i-l/lsolveAll.md) · function · `(...args: unknown[]): DenseMatrix[] | unknown[][][]`
+- [`lup`](../reference/functions/functions/factories/i-l/lup.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`lusolve`](../reference/functions/functions/factories/i-l/lusolve.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`lyap`](../reference/functions/functions/factories/i-l/lyap.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`magneticConstant`](functions.md) · constant
 - [`magneticFluxQuantum`](functions.md) · constant
-- [`map`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`mapSlices`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`matrix`](functions.md) · function · `(data?: unknown, format?: string, datatype?: string): BridgeMatrix`
-- [`matrixFromColumns`](functions.md) · function · `<T>(...vectors: readonly (readonly T[])[]): T[][]`
-- [`matrixFromFunction`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`matrixFromRows`](functions.md) · function · `<T>(...vectors: readonly (readonly T[])[]): T[][]`
+- [`map`](../reference/functions/functions/factories/m-r/map.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`mapSlices`](../reference/functions/functions/factories/m-r/mapSlices.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`matrix`](../reference/functions/functions/factories/m-r/matrix.md) · function · `(data?: unknown, format?: string, datatype?: string): BridgeMatrix`
+- [`matrixFromColumns`](../reference/functions/functions/factories/m-r/matrixFromColumns.md) · function · `<T>(...vectors: readonly (readonly T[])[]): T[][]`
+- [`matrixFromFunction`](../reference/functions/functions/factories/m-r/matrixFromFunction.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`matrixFromRows`](../reference/functions/functions/factories/m-r/matrixFromRows.md) · function · `<T>(...vectors: readonly (readonly T[])[]): T[][]`
 - [`molarMass`](functions.md) · constant
 - [`molarMassC12`](functions.md) · constant
 - [`molarPlanckConstant`](functions.md) · constant
 - [`molarVolume`](functions.md) · constant
-- [`multiplyScalar`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`multiplyScalar`](../reference/functions/functions/factories/m-r/multiplyScalar.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`neutronMass`](functions.md) · constant
 - [`nodeOperations`](functions.md) · constant
-- [`nodeToScalar`](functions.md) · function · `(node: MathNode): ScalarNode`
-- [`nthRoots`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`nodeToScalar`](../reference/functions/functions/factories/m-r/nodeToScalar.md) · function · `(node: MathNode): ScalarNode`
+- [`nthRoots`](../reference/functions/functions/factories/m-r/nthRoots.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`nuclearMagneton`](functions.md) · constant
-- [`number`](functions.md) · function · `(x?: number | string | boolean | bigint | null | CoreBigNumber | CoreFraction): number`
-- [`numeric`](functions.md) · function · `(value: unknown, outputType?: "number"): number`
-- [`ones`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`parseNumberWithConfig`](functions.md) · function · `(str: string): number | bigint | BigNumber | Fraction`
-- [`partitionSelect`](functions.md) · function · `<T>(values: T[], index: number, compare?: "asc" | "desc" | ((a: T, b: T) => number)): T`
+- [`number`](../reference/functions/functions/factories/m-r/number.md) · function · `(x?: number | string | boolean | bigint | null | CoreBigNumber | CoreFraction): number`
+- [`numeric`](../reference/functions/functions/factories/m-r/numeric.md) · function · `(value: unknown, outputType?: "number"): number`
+- [`ones`](../reference/functions/functions/factories/m-r/ones.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`parseNumberWithConfig`](../reference/functions/functions/factories/m-r/parseNumberWithConfig.md) · function · `(str: string): number | bigint | BigNumber | Fraction`
+- [`partitionSelect`](../reference/functions/functions/factories/m-r/partitionSelect.md) · function · `<T>(values: T[], index: number, compare?: "asc" | "desc" | ((a: T, b: T) => number)): T`
 - [`planckCharge`](functions.md) · constant
 - [`planckConstant`](functions.md) · constant
 - [`planckLength`](functions.md) · constant
 - [`planckMass`](functions.md) · constant
 - [`planckTemperature`](functions.md) · constant
 - [`planckTime`](functions.md) · constant
-- [`polynomialRoot`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`polynomialRoot`](../reference/functions/functions/factories/m-r/polynomialRoot.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`protonMass`](functions.md) · constant
-- [`qr`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`qr`](../reference/functions/functions/factories/m-r/qr.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`quantumOfCirculation`](functions.md) · constant
-- [`range`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`rationalize`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`range`](../reference/functions/functions/factories/m-r/range.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`rationalize`](../reference/functions/functions/factories/m-r/rationalize.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`reducedPlanckConstant`](functions.md) · constant
-- [`reshape`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`resize`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`resolve`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`rotate`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`rotationMatrix`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`row`](functions.md) · function · `<T>(value: readonly (readonly T[])[], index: number): T[][]`
+- [`reshape`](../reference/functions/functions/factories/m-r/reshape.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`resize`](../reference/functions/functions/factories/m-r/resize.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`resolve`](../reference/functions/functions/factories/m-r/resolve.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`rotate`](../reference/functions/functions/factories/m-r/rotate.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`rotationMatrix`](../reference/functions/functions/factories/m-r/rotationMatrix.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`row`](../reference/functions/functions/factories/m-r/row.md) · function · `<T>(value: readonly (readonly T[])[], index: number): T[][]`
 - [`rydberg`](functions.md) · constant
 - [`sackurTetrode`](functions.md) · constant
-- [`scalarToNode`](functions.md) · function · `(node: ScalarNode): MathNode`
-- [`scalarToTex`](functions.md) · function · `(node: ScalarNode, options?: StringOptions): string`
-- [`schur`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`sech`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`scalarToNode`](../reference/functions/functions/factories/s-t/scalarToNode.md) · function · `(node: ScalarNode): MathNode`
+- [`scalarToTex`](../reference/functions/functions/factories/s-t/scalarToTex.md) · function · `(node: ScalarNode, options?: StringOptions): string`
+- [`schur`](../reference/functions/functions/factories/s-t/schur.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`sech`](../reference/functions/functions/factories/s-t/sech.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`secondRadiation`](functions.md) · constant
-- [`simplify`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`simplifyConstant`](functions.md) · function · `(expr: unknown, options?: { context?: Record<string, Record<string, boolean>>; exactFractions?: boolean; fractionsLimit?: number; onRetainedRadical?: () => void; }): MathNode`
-- [`simplifyCore`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`simplifyScalar`](functions.md) · function · `(node: ScalarNode, options?: SimplifyOptions): ScalarNode`
+- [`simplify`](../reference/functions/functions/factories/s-t/simplify.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`simplifyConstant`](../reference/functions/functions/factories/s-t/simplifyConstant.md) · function · `(expr: unknown, options?: { context?: Record<string, Record<string, boolean>>; exactFractions?: boolean; fractionsLimit?: number; onRetainedRadical?: () => void; }): MathNode`
+- [`simplifyCore`](../reference/functions/functions/factories/s-t/simplifyCore.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`simplifyScalar`](../reference/functions/functions/factories/s-t/simplifyScalar.md) · function · `(node: ScalarNode, options?: SimplifyOptions): ScalarNode`
 - [`simplifyUtil`](functions.md) · constant
-- [`size`](functions.md) · function · `(x: unknown): number[]`
-- [`slu`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`solveODE`](functions.md) · function · `(f: ForcingFunction, tspan: unknown[], y0: unknown[] | number | BigNumber | Unit, options?: ODEOptions): import("../../inde...`
-- [`sort`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`size`](../reference/functions/functions/factories/s-t/size.md) · function · `(x: unknown): number[]`
+- [`slu`](../reference/functions/functions/factories/s-t/slu.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`solveODE`](../reference/functions/functions/factories/s-t/solveODE.md) · function · `(f: ForcingFunction, tspan: unknown[], y0: unknown[] | number | BigNumber | Unit, options?: ODEOptions): import("../../inde...`
+- [`sort`](../reference/functions/functions/factories/s-t/sort.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`Spa`](functions.md) · alias · `new (): { type: string; isSpa: boolean; _values: (FibonacciHeapNode<unknown> | undefined)[]; _heap: import("../../../../nod...`
-- [`sparse`](functions.md) · function · `(data: DenseMatrix | SparseMatrix, datatype?: undefined): SparseMatrix`
+- [`sparse`](../reference/functions/functions/factories/s-t/sparse.md) · function · `(data: DenseMatrix | SparseMatrix, datatype?: undefined): SparseMatrix`
 - [`spectralRadiance`](functions.md) · constant
 - [`speedOfLight`](functions.md) · constant
-- [`splitUnit`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`sqrtm`](functions.md) · function · `(values: readonly (readonly ScalarValue[])[]): ScalarValue[][]`
-- [`squeeze`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`splitUnit`](../reference/functions/functions/factories/s-t/splitUnit.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`sqrtm`](../reference/functions/functions/factories/s-t/sqrtm.md) · function · `(values: readonly (readonly ScalarValue[])[]): ScalarValue[][]`
+- [`squeeze`](../reference/functions/functions/factories/s-t/squeeze.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`stefanBoltzmann`](functions.md) · constant
-- [`string`](functions.md) · function · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix`
-- [`subset`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`substitute`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`subtractScalar`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`sylvester`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`symbolicEqual`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`string`](../reference/functions/functions/factories/s-t/string.md) · function · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix`
+- [`subset`](../reference/functions/functions/factories/s-t/subset.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`substitute`](../reference/functions/functions/factories/s-t/substitute.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`subtractScalar`](../reference/functions/functions/factories/s-t/subtractScalar.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`sylvester`](../reference/functions/functions/factories/s-t/sylvester.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`symbolicEqual`](../reference/functions/functions/factories/s-t/symbolicEqual.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`thomsonCrossSection`](functions.md) · constant
-- [`trace`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`typeOf`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`unit`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`usolve`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`usolveAll`](functions.md) · function · `(...args: unknown[]): unknown[][][] | DenseMatrix[]`
+- [`trace`](../reference/functions/functions/factories/s-t/trace.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`typeOf`](../reference/functions/functions/factories/s-t/typeOf.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`unit`](../reference/functions/functions/factories/u-z/unit.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`usolve`](../reference/functions/functions/factories/u-z/usolve.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`usolveAll`](../reference/functions/functions/factories/u-z/usolveAll.md) · function · `(...args: unknown[]): unknown[][][] | DenseMatrix[]`
 - [`vacuumImpedance`](functions.md) · constant
 - [`weakMixingAngle`](functions.md) · constant
 - [`wienDisplacement`](functions.md) · constant
-- [`zeros`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`zeta`](functions.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`zpk2tf`](functions.md) · function · `(z: bigint[], p: bigint[], k?: bigint | number): ExactTransferFunction<bigint>`
+- [`zeros`](../reference/functions/functions/factories/u-z/zeros.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`zeta`](../reference/functions/functions/factories/u-z/zeta.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`zpk2tf`](../reference/functions/functions/factories/u-z/zpk2tf.md) · function · `(z: bigint[], p: bigint[], k?: bigint | number): ExactTransferFunction<bigint>`
 
 ### factory-substrate (7)
 
@@ -2227,14 +2227,14 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### gpu-kernels (8)
 
-- [`elementwiseChainGpuDispatch`](functions.md) · function · `(ops: readonly string[], xs: Float64Array | Float32Array, options?: GpuChainOptions): Promise<Float32Array | null>`
-- [`elementwiseChainReduceGpuDispatch`](functions.md) · function · `(ops: readonly string[], xs: Float64Array | Float32Array, reduce: GpuReduceOp, options?: GpuChainOptions): Promise<number | null>`
-- [`fftGpuDispatch`](functions.md) · function · `(real: Float64Array, imag: Float64Array, inverse = false, options?: GpuFftOptions): Promise<GpuFftResult | null>`
+- [`elementwiseChainGpuDispatch`](../reference/functions/functions/gpu-kernels/e-r/elementwiseChainGpuDispatch.md) · function · `(ops: readonly string[], xs: Float64Array | Float32Array, options?: GpuChainOptions): Promise<Float32Array | null>`
+- [`elementwiseChainReduceGpuDispatch`](../reference/functions/functions/gpu-kernels/e-r/elementwiseChainReduceGpuDispatch.md) · function · `(ops: readonly string[], xs: Float64Array | Float32Array, reduce: GpuReduceOp, options?: GpuChainOptions): Promise<number | null>`
+- [`fftGpuDispatch`](../reference/functions/functions/gpu-kernels/e-r/fftGpuDispatch.md) · function · `(real: Float64Array, imag: Float64Array, inverse = false, options?: GpuFftOptions): Promise<GpuFftResult | null>`
 - [`GPU_ELEMENTWISE_OPS`](functions.md) · constant
 - [`GPU_REDUCE_OPS`](functions.md) · constant
-- [`isGpuChainSupported`](functions.md) · type-guard · `(ops: readonly string[]): ops is readonly GpuElementwiseOp[]`
-- [`resetGpuElementwise`](functions.md) · function · `(): void`
-- [`resetGpuFft`](functions.md) · function · `(): void`
+- [`isGpuChainSupported`](../reference/functions/functions/gpu-kernels/e-r/isGpuChainSupported.md) · type-guard · `(ops: readonly string[]): ops is readonly GpuElementwiseOp[]`
+- [`resetGpuElementwise`](../reference/functions/functions/gpu-kernels/e-r/resetGpuElementwise.md) · function · `(): void`
+- [`resetGpuFft`](../reference/functions/functions/gpu-kernels/e-r/resetGpuFft.md) · function · `(): void`
 
 ### graph (293)
 
@@ -3015,20 +3015,20 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### matrix-functions (6)
 
-- [`isCollection`](functions.md) · type-guard · `(x: unknown): x is unknown[] | Matrix | NativeMatrix<number>`
-- [`isDenseMatrix`](functions.md) · type-guard · `(x: unknown): x is DenseMatrix | NativeDenseMatrix`
-- [`isMatrix`](functions.md) · type-guard · `(x: unknown): x is Matrix | NativeMatrix<number>`
-- [`isSparseMatrix`](functions.md) · type-guard · `(x: unknown): x is SparseMatrix | NativeSparseMatrix`
-- [`tril`](functions.md) · function · `(a: Rows, k?: number): number[][]`
-- [`triu`](functions.md) · function · `(a: Rows, k?: number): number[][]`
+- [`isCollection`](../reference/functions/functions/matrix-functions/i-t/isCollection.md) · type-guard · `(x: unknown): x is unknown[] | Matrix | NativeMatrix<number>`
+- [`isDenseMatrix`](../reference/functions/functions/matrix-functions/i-t/isDenseMatrix.md) · type-guard · `(x: unknown): x is DenseMatrix | NativeDenseMatrix`
+- [`isMatrix`](../reference/functions/functions/matrix-functions/i-t/isMatrix.md) · type-guard · `(x: unknown): x is Matrix | NativeMatrix<number>`
+- [`isSparseMatrix`](../reference/functions/functions/matrix-functions/i-t/isSparseMatrix.md) · type-guard · `(x: unknown): x is SparseMatrix | NativeSparseMatrix`
+- [`tril`](../reference/functions/functions/matrix-functions/i-t/tril.md) · function · `(a: Rows, k?: number): number[][]`
+- [`triu`](../reference/functions/functions/matrix-functions/i-t/triu.md) · function · `(a: Rows, k?: number): number[][]`
 
 ### ml (5)
 
-- [`dbscan`](functions.md) · function · `(input: number[][], eps: number, minPts: number): number[]`
-- [`gaussianKDE`](functions.md) · function · `(input: ScientificVector, opts?: GaussianKDEOptions): GaussianKDEResult`
-- [`knnClassify`](functions.md) · function · `(train: number[][], labels: (string | number)[], query: number[][], k: number): (string | number)[]`
-- [`knnRegress`](functions.md) · function · `(train: number[][], labels: number[], query: number[][], k: number): number[]`
-- [`logisticRegression`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts?: LogisticRegressionOptions): LogisticRegressionResult`
+- [`dbscan`](../reference/functions/functions/ml/d-l/dbscan.md) · function · `(input: number[][], eps: number, minPts: number): number[]`
+- [`gaussianKDE`](../reference/functions/functions/ml/d-l/gaussianKDE.md) · function · `(input: ScientificVector, opts?: GaussianKDEOptions): GaussianKDEResult`
+- [`knnClassify`](../reference/functions/functions/ml/d-l/knnClassify.md) · function · `(train: number[][], labels: (string | number)[], query: number[][], k: number): (string | number)[]`
+- [`knnRegress`](../reference/functions/functions/ml/d-l/knnRegress.md) · function · `(train: number[][], labels: number[], query: number[][], k: number): number[]`
+- [`logisticRegression`](../reference/functions/functions/ml/d-l/logisticRegression.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts?: LogisticRegressionOptions): LogisticRegressionResult`
 
 ### named-distributions (56)
 
@@ -4770,8 +4770,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### shared (2)
 
-- [`isComplex`](functions.md) · type-guard · `(x: unknown): x is Complex`
-- [`isNumber`](functions.md) · type-guard · `(x: unknown): x is number`
+- [`isComplex`](../reference/functions/functions/shared/i/isComplex.md) · type-guard · `(x: unknown): x is Complex`
+- [`isNumber`](../reference/functions/functions/shared/i/isNumber.md) · type-guard · `(x: unknown): x is number`
 
 ### signal (594)
 
@@ -6106,8 +6106,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### statistics (2)
 
-- [`RankedMax`](functions.md) · function · `(list: readonly number[] | Float64Array, n: number): number`
-- [`RankedMin`](functions.md) · function · `(list: readonly number[] | Float64Array, n: number): number`
+- [`RankedMax`](../reference/functions/functions/statistics/r/RankedMax.md) · function · `(list: readonly number[] | Float64Array, n: number): number`
+- [`RankedMin`](../reference/functions/functions/statistics/r/RankedMin.md) · function · `(list: readonly number[] | Float64Array, n: number): number`
 
 ### stochastic-processes (103)
 
@@ -7522,8 +7522,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### wasm (3)
 
-- [`isWasmLoaded`](functions.md) · function · `(): boolean`
-- [`loadWasm`](functions.md) · function · `(wasmPath?: string): Promise<boolean>`
+- [`isWasmLoaded`](../reference/functions/functions/wasm/i-l/isWasmLoaded.md) · function · `(): boolean`
+- [`loadWasm`](../reference/functions/functions/wasm/i-l/loadWasm.md) · function · `(wasmPath?: string): Promise<boolean>`
 - [`WASM_INTERP_THRESHOLD`](functions.md) · constant
 
 ## @danielsimonjr/mathts-matrix
@@ -7673,7 +7673,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 - [`cholesky`](../reference/functions/matrix/bridge/c/cholesky.md) · function · `(input: DecompositionMatrixInput, options?: 'lower' | { lower?: true; upper?: false; checkFinite?: boolean; }): CholeskyResult`
 - [`DenseMatrix`](matrix.md) · alias · `new (data?: number[][] | { data: number[][]; size: number[]; datatype?: string; })`
-- [`matrix`](matrix.md) · alias · `(data?: unknown[][] | BridgeDenseMatrix | BridgeSparseMatrix | string, storageType?: string, datatype?: string) => BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrix`](../reference/functions/functions/factories/m-r/matrix.md) · alias · `(data?: unknown[][] | BridgeDenseMatrix | BridgeSparseMatrix | string, storageType?: string, datatype?: string) => BridgeDenseMatrix | BridgeSparseMatrix`
 - [`SparseMatrix`](matrix.md) · alias · `new (data?: unknown[][] | BridgeDenseMatrix | { values?: unknown[] | null; index?: number[]; ptr?: number[]; _values?: unknown[] | null; _index?: number[]; _ptr?: number[]; size?: number[]; _size?: number[]; data?: unknown[][]; datatype?...`
 
 ### cas (4)
@@ -7685,23 +7685,23 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 ### factories (11)
 
-- [`column`](matrix.md) · function · `<T>(value: readonly (readonly T[])[], index: number): T[][]`
-- [`diag`](matrix.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`dotMultiply`](matrix.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`identity`](matrix.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`ones`](matrix.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`qr`](matrix.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`row`](matrix.md) · function · `<T>(value: readonly (readonly T[])[], index: number): T[][]`
-- [`size`](matrix.md) · function · `(x: unknown): number[]`
-- [`subset`](matrix.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`trace`](matrix.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`zeros`](matrix.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`column`](../reference/functions/functions/factories/a-c/column.md) · function · `<T>(value: readonly (readonly T[])[], index: number): T[][]`
+- [`diag`](../reference/functions/functions/factories/d-h/diag.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`dotMultiply`](../reference/functions/functions/factories/d-h/dotMultiply.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`identity`](../reference/functions/functions/factories/i-l/identity.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`ones`](../reference/functions/functions/factories/m-r/ones.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`qr`](../reference/functions/functions/factories/m-r/qr.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`row`](../reference/functions/functions/factories/m-r/row.md) · function · `<T>(value: readonly (readonly T[])[], index: number): T[][]`
+- [`size`](../reference/functions/functions/factories/s-t/size.md) · function · `(x: unknown): number[]`
+- [`subset`](../reference/functions/functions/factories/s-t/subset.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`trace`](../reference/functions/functions/factories/s-t/trace.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`zeros`](../reference/functions/functions/factories/u-z/zeros.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### matrix-functions (3)
 
-- [`isDenseMatrix`](matrix.md) · type-guard · `(x: unknown): x is DenseMatrix | NativeDenseMatrix`
-- [`isMatrix`](matrix.md) · type-guard · `(x: unknown): x is Matrix | NativeMatrix<number>`
-- [`isSparseMatrix`](matrix.md) · type-guard · `(x: unknown): x is SparseMatrix | NativeSparseMatrix`
+- [`isDenseMatrix`](../reference/functions/functions/matrix-functions/i-t/isDenseMatrix.md) · type-guard · `(x: unknown): x is DenseMatrix | NativeDenseMatrix`
+- [`isMatrix`](../reference/functions/functions/matrix-functions/i-t/isMatrix.md) · type-guard · `(x: unknown): x is Matrix | NativeMatrix<number>`
+- [`isSparseMatrix`](../reference/functions/functions/matrix-functions/i-t/isSparseMatrix.md) · type-guard · `(x: unknown): x is SparseMatrix | NativeSparseMatrix`
 
 ### operations (291)
 
@@ -8044,9 +8044,9 @@ Root exports: 25. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`BufferPool`](gpu.md) · class
 - [`destroyGlobalGPU`](gpu.md) · function
 - [`detectGPUCapabilities`](gpu.md) · function
-- [`disableGpu`](gpu.md) · function · `(): void`
+- [`disableGpu`](<../reference/functions/gpu/(root)/d-i/disableGpu.md>) · function · `(): void`
 - [`disableGpuUnavailableWarnings`](gpu.md) · function
-- [`enableGpu`](gpu.md) · function · `(): void`
+- [`enableGpu`](<../reference/functions/gpu/(root)/d-i/enableGpu.md>) · function · `(): void`
 - [`enableGpuUnavailableWarnings`](gpu.md) · function
 - [`getGlobalGPUContext`](gpu.md) · function
 - [`getGPUAdapter`](gpu.md) · function
@@ -8060,7 +8060,7 @@ Root exports: 25. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`initializeGlobalGPU`](gpu.md) · function
 - [`initializeGlobalGPUWithReason`](gpu.md) · function
 - [`isBrowser`](gpu.md) · function
-- [`isGpuEnabled`](gpu.md) · function · `(): boolean`
+- [`isGpuEnabled`](<../reference/functions/gpu/(root)/d-i/isGpuEnabled.md>) · function · `(): boolean`
 - [`isGPUSuitableForMatrixOps`](gpu.md) · function
 - [`resetGpuDevice`](gpu.md) · function
 - [`resetWebGPUAvailabilityCache`](gpu.md) · function
@@ -8257,7 +8257,7 @@ Root exports: 10. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### factories (1)
 
-- [`derivative`](autograd.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`derivative`](../reference/functions/functions/factories/d-h/derivative.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ## @danielsimonjr/mathts-parallel
 
@@ -8805,7 +8805,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`mapSlicesTransformDependencies`](compat.md) · constant
 - [`mapTransformDependencies`](compat.md) · constant
 - [`mathjsToCoreFraction`](compat.md) · function
-- [`matrix`](compat.md) · alias · `(format?: MatrixStorageFormat): CollectionMatrix`
+- [`matrix`](../reference/functions/functions/factories/m-r/matrix.md) · alias · `(format?: MatrixStorageFormat): CollectionMatrix`
 - [`matrixDependencies`](compat.md) · constant
 - [`MatrixDependencies`](compat.md) · constant
 - [`matrixFromColumnsDependencies`](compat.md) · constant
@@ -8926,11 +8926,11 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`sluDependencies`](compat.md) · constant
 - [`smallerDependencies`](compat.md) · constant
 - [`smallerEqDependencies`](compat.md) · constant
-- [`solveODE`](compat.md) · alias · `(...args: unknown[]): unknown`
+- [`solveODE`](../reference/functions/functions/factories/s-t/solveODE.md) · alias · `(...args: unknown[]): unknown`
 - [`solveODEDependencies`](compat.md) · constant
 - [`sortDependencies`](compat.md) · constant
 - [`SpaDependencies`](compat.md) · constant
-- [`sparse`](compat.md) · alias · `(data: DenseMatrix | SparseMatrix, datatype?: undefined): SparseMatrix`
+- [`sparse`](../reference/functions/functions/factories/s-t/sparse.md) · alias · `(data: DenseMatrix | SparseMatrix, datatype?: undefined): SparseMatrix`
 - [`sparseDependencies`](compat.md) · constant
 - [`SparseMatrix`](compat.md) · alias · `new (rows: number, cols: number, values: Float64Array | number[], colIndices: Int32Array | number[], rowPointers: Int32Array | number[]): SparseMatrix`
 - [`SparseMatrixDependencies`](compat.md) · constant
@@ -8995,36 +8995,36 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### complex (1)
 
-- [`nthRoots`](compat.md) · alias · `(value: number | string | BigNumber | compatFractionClass | CoreComplex, root?: number): CoreComplex[]`
+- [`nthRoots`](../reference/functions/functions/factories/m-r/nthRoots.md) · alias · `(value: number | string | BigNumber | compatFractionClass | CoreComplex, root?: number): CoreComplex[]`
 
 ### dispatch (4)
 
-- [`hasNumericValue`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isBounded`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isFinite`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isNumeric`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`hasNumericValue`](../reference/functions/functions/factories/d-h/hasNumericValue.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isBounded`](../reference/functions/functions/factories/i-l/isBounded.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isFinite`](../reference/functions/functions/factories/i-l/isFinite.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isNumeric`](../reference/functions/functions/factories/i-l/isNumeric.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### errors (8)
 
 - [`ArgumentsError`](compat.md) · alias · `(fn: string, count: number, min: number, max?: number): Error`
-- [`column`](compat.md) · alias · `<T>(data: CollectionMatrix<T>, index: number): CollectionMatrix<T>`
+- [`column`](../reference/functions/functions/factories/a-c/column.md) · alias · `<T>(data: CollectionMatrix<T>, index: number): CollectionMatrix<T>`
 - [`DimensionError`](compat.md) · alias · `(actual: string | number | number[], expected?: number | number[], relation?: string): Error`
 - [`factorial`](../reference/functions/statistics/counting/b-s/factorial.md) · alias · `(args_0: bigint): bigint`
 - [`gamma`](../reference/functions/statistics/api-bindings/b-s/gamma.md) · alias · `(args_0: number): number`
 - [`IndexError`](compat.md) · alias · `(index: number, min?: number, max?: number): Error`
-- [`row`](compat.md) · alias · `<T>(data: CollectionMatrix<T>, index: number): CollectionMatrix<T>`
-- [`subset`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`row`](../reference/functions/functions/factories/m-r/row.md) · alias · `<T>(data: CollectionMatrix<T>, index: number): CollectionMatrix<T>`
+- [`subset`](../reference/functions/functions/factories/s-t/subset.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### expression (8)
 
-- [`derivative`](compat.md) · alias · `(expression: string | MathNode, variable: string | MathNode, options?: { simplify: boolean; }): MathNode`
-- [`leafCount`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`rationalize`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`resolve`](compat.md) · alias · `(expressions: mathFunctions.BridgeMatrix, scope?: MathScope): CollectionMatrix`
-- [`simplify`](compat.md) · alias · `(expr: MathNode | string): MathNode`
-- [`simplifyConstant`](compat.md) · alias · `(expr: unknown, options?: { context?: Record<string, Record<string, boolean>>; exactFractions?: boolean; fractionsLimit?: number; onRetainedRadical?: () => void; }): import("../../../node_modules/@danielsimonjr/mathts-functions/types/ind...`
-- [`simplifyCore`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`symbolicEqual`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`derivative`](../reference/functions/functions/factories/d-h/derivative.md) · alias · `(expression: string | MathNode, variable: string | MathNode, options?: { simplify: boolean; }): MathNode`
+- [`leafCount`](../reference/functions/functions/factories/i-l/leafCount.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`rationalize`](../reference/functions/functions/factories/m-r/rationalize.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`resolve`](../reference/functions/functions/factories/m-r/resolve.md) · alias · `(expressions: mathFunctions.BridgeMatrix, scope?: MathScope): CollectionMatrix`
+- [`simplify`](../reference/functions/functions/factories/s-t/simplify.md) · alias · `(expr: MathNode | string): MathNode`
+- [`simplifyConstant`](../reference/functions/functions/factories/s-t/simplifyConstant.md) · alias · `(expr: unknown, options?: { context?: Record<string, Record<string, boolean>>; exactFractions?: boolean; fractionsLimit?: number; onRetainedRadical?: () => void; }): import("../../../node_modules/@danielsimonjr/mathts-functions/types/ind...`
+- [`simplifyCore`](../reference/functions/functions/factories/s-t/simplifyCore.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`symbolicEqual`](../reference/functions/functions/factories/s-t/symbolicEqual.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### factories (238)
 
@@ -9033,16 +9033,16 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`acos`](../reference/functions/trigonometry/trig-dispatch/a/acos.md) · alias · `(...args: unknown[]): unknown`
 - [`acosh`](../reference/functions/trigonometry/trig-dispatch/a/acosh.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`acot`](../reference/functions/trigonometry/trig-dispatch/a/acot.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`acoth`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`acoth`](../reference/functions/functions/factories/a-c/acoth.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`acsc`](../reference/functions/trigonometry/trig-dispatch/a/acsc.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`acsch`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`acsch`](../reference/functions/functions/factories/a-c/acsch.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`add`](../reference/functions/arithmetic/arith-dispatch/a-l/add.md) · alias · `(left: CollectionMatrix<number>, right: CollectionMatrix<number>): CollectionMatrix<number>`
-- [`addScalar`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`addScalar`](../reference/functions/functions/factories/a-c/addScalar.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`and`](../reference/functions/functions/typed/a-1/and.md) · alias · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`apply`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`ArrayNode`](compat.md) · class · `new <TItems extends MathNode[]>(items: [...TItems]): CompatArrayNode<TItems>`
 - [`asec`](../reference/functions/trigonometry/trig-dispatch/a/asec.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`asech`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`asech`](../reference/functions/functions/factories/a-c/asech.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`asin`](../reference/functions/trigonometry/trig-dispatch/a/asin.md) · alias · `(...args: unknown[]): unknown`
 - [`asinh`](../reference/functions/trigonometry/trig-dispatch/a/asinh.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`AssignmentNode`](compat.md) · class · `new <T extends MathNode>(object: CompatSymbolNode, value: T): CompatAssignmentNode<T>`
@@ -9051,26 +9051,26 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`atanh`](../reference/functions/trigonometry/trig-dispatch/a/atanh.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`bellNumbers`](../reference/functions/functions/typed/b-1/bellNumbers.md) · alias · `(args_0: Fraction): Fraction`
 - [`bernoulli`](../reference/functions/statistics/counting/b-s/bernoulli.md) · alias · `(index: number): number`
-- [`bigint`](compat.md) · alias · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BigintMatrix`
-- [`bignumber`](compat.md) · function · `(value: readonly unknown[]): MathArray<CompatBigNumberInstance>`
+- [`bigint`](../reference/functions/functions/factories/a-c/bigint.md) · alias · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BigintMatrix`
+- [`bignumber`](../reference/functions/functions/factories/a-c/bignumber.md) · function · `(value: readonly unknown[]): MathArray<CompatBigNumberInstance>`
 - [`bitAnd`](../reference/functions/functions/typed/b-1/bitAnd.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`bitNot`](../reference/functions/functions/typed/b-2/bitNot.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`bitOr`](../reference/functions/functions/typed/b-2/bitOr.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`bitXor`](../reference/functions/functions/typed/b-2/bitXor.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`BlockNode`](compat.md) · class · `new <T extends MathNode>(blocks: { node: T; visible?: boolean; }[]): CompatBlockNode<T>`
-- [`boolean`](compat.md) · alias · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix`
+- [`boolean`](../reference/functions/functions/factories/a-c/boolean.md) · alias · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix`
 - [`catalan`](../reference/functions/functions/typed/c-1/catalan.md) · alias · `(args_0: number): number`
 - [`cbrt`](../reference/functions/arithmetic/arith-dispatch/a-l/cbrt.md) · alias · `(value: BigNumber): BigNumber`
 - [`ceil`](../reference/functions/arithmetic/arith-dispatch/a-l/ceil.md) · alias · `(value: BigNumber, decimals?: number | BigNumber): BigNumber`
 - [`chain`](compat.md) · alias
 - [`Chain`](compat.md) · alias · `new (value?: unknown): CompatChainInstance & Chain`
-- [`clone`](compat.md) · alias · `<T extends MathNode>(node: T): ReturnType<T["clone"]>`
+- [`clone`](../reference/functions/functions/factories/a-c/clone.md) · alias · `<T extends MathNode>(node: T): ReturnType<T["clone"]>`
 - [`compare`](../reference/functions/arithmetic/arith-dispatch/a-l/compare.md) · alias · `(...args: unknown[]): unknown`
 - [`compareNatural`](../reference/functions/functions/typed/c-3/compareNatural.md) · alias · `(...args: unknown[]): number`
 - [`compile`](compat.md) · function · `(expression: string): CompiledExpressionResult`
-- [`complex`](compat.md) · function · `(coordinates: CompatPolarCoordinates): CompatComplexValue`
+- [`complex`](../reference/functions/functions/factories/a-c/complex.md) · function · `(coordinates: CompatPolarCoordinates): CompatComplexValue`
 - [`composition`](../reference/functions/functions/typed/c-3/composition.md) · alias · `(args_0: BigNumber, args_1: Fraction): never`
-- [`concat`](compat.md) · alias · `<T extends MathNumericType>(...values: [T[], ...T[][]] | [T[], ...T[][], number | BigNumber]): T[]`
+- [`concat`](../reference/functions/functions/factories/a-c/concat.md) · alias · `<T extends MathNumericType>(...values: [T[], ...T[][]] | [T[], ...T[][], number | BigNumber]): T[]`
 - [`ConditionalNode`](compat.md) · class · `new <C extends MathNode, Y extends MathNode, N extends MathNode>(condition: C, trueExpr: Y, falseExpr: N): CompatConditionalNode<C, Y, N>`
 - [`config`](../reference/functions/functions/support/c-w/config.md) · alias · `(settings?: Partial<BoundInstanceConfig>): Readonly<{ readonly relTol: 1e-12; readonly absTol: 1e-15; readonly matrix: "Matrix"; readonly number: "number"; readonly numberFallback: "number"; readonly precision: 64; readonly predictable: ...`
 - [`conj`](../reference/functions/functions/typed/c-3/conj.md) · function · `(value: Complex): Complex`
@@ -9079,45 +9079,45 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`cos`](../reference/functions/trigonometry/trig-dispatch/c-s/cos.md) · alias · `(a: number): number`
 - [`cosh`](../reference/functions/arithmetic/arith-dispatch/a-l/cosh.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`cot`](../reference/functions/trigonometry/trig-dispatch/c-s/cot.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`coth`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`count`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`coth`](../reference/functions/functions/factories/a-c/coth.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`count`](../reference/functions/functions/factories/a-c/count.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`csc`](../reference/functions/trigonometry/trig-dispatch/c-s/csc.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`csch`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`csch`](../reference/functions/functions/factories/a-c/csch.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`cube`](../reference/functions/arithmetic/arith-dispatch/a-l/cube.md) · alias · `(value: BigNumber): BigNumber`
-- [`cumsum`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`cumsum`](../reference/functions/functions/factories/a-c/cumsum.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`deepEqual`](../reference/functions/functions/typed/d-1/deepEqual.md) · alias · `(...args: unknown[]): unknown`
 - [`den`](../reference/functions/functions/typed/d-1/den.md) · alias · `(value: number | BigNumber | bigint | Fraction): bigint`
-- [`diag`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`diff`](compat.md) · alias · `(values: number[], dimension?: number | BigNumber): number[]`
+- [`diag`](../reference/functions/functions/factories/d-h/diag.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`diff`](../reference/functions/functions/factories/d-h/diff.md) · alias · `(values: number[], dimension?: number | BigNumber): number[]`
 - [`divide`](../reference/functions/arithmetic/arith-dispatch/a-l/divide.md) · alias · `(left: UnitInstance, right: UnitInstance): UnitInstance | number`
-- [`divideScalar`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`dotDivide`](compat.md) · alias · `(left: number, right: number): number`
-- [`dotMultiply`](compat.md) · alias · `(left: number, right: number): number`
-- [`dotPow`](compat.md) · alias · `(left: number, right: number): number | Complex`
+- [`divideScalar`](../reference/functions/functions/factories/d-h/divideScalar.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`dotDivide`](../reference/functions/functions/factories/d-h/dotDivide.md) · alias · `(left: number, right: number): number`
+- [`dotMultiply`](../reference/functions/functions/factories/d-h/dotMultiply.md) · alias · `(left: number, right: number): number`
+- [`dotPow`](../reference/functions/functions/factories/d-h/dotPow.md) · alias · `(left: number, right: number): number | Complex`
 - [`e`](compat.md) · constant
 - [`equal`](../reference/functions/arithmetic/arith-dispatch/a-l/equal.md) · alias · `(...args: unknown[]): unknown`
 - [`equalScalar`](../reference/functions/functions/typed/e-1/equalScalar.md) · alias · `(...args: unknown[]): unknown`
-- [`erf`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`erf`](../reference/functions/functions/factories/d-h/erf.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`evaluate`](../reference/functions/functions/support/c-w/evaluate.md) · function · `<const S extends string>(expression: S & (S extends `${string};${string}`|`${string} ${string}`|`${string}\r${string}`? never : S extends`${infer Name}(${infer Args}) = ${string}` ? Name extends "" ? never : (Name extends `${infer ...`
 - [`exp`](../reference/functions/arithmetic/arith-dispatch/a-l/exp.md) · alias · `(value: BigNumber): BigNumber`
 - [`expm1`](../reference/functions/arithmetic/arith-dispatch/a-l/expm1.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`fft`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`fft`](../reference/functions/functions/factories/d-h/fft.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`FibonacciHeap`](compat.md) · alias · `new <T = unknown>(): { type: string; isFibonacciHeap: boolean; _minimum: FibonacciHeapNode<T> | null; _size: number; insert(ke...`
-- [`filter`](compat.md) · alias · `<T extends MathNumericType>(vector: T[], predicate: VectorCallback<T, boolean>): T[]`
+- [`filter`](../reference/functions/functions/factories/d-h/filter.md) · alias · `<T extends MathNumericType>(vector: T[], predicate: VectorCallback<T, boolean>): T[]`
 - [`fix`](../reference/functions/arithmetic/arith-dispatch/a-l/fix.md) · alias · `(value: BigNumber, decimals?: number | BigNumber): BigNumber`
 - [`floor`](../reference/functions/arithmetic/arith-dispatch/a-l/floor.md) · alias · `(value: BigNumber, decimals?: number | BigNumber): BigNumber`
-- [`forEach`](compat.md) · alias · `<T extends MathNumericType>(vector: T[], visit: VectorCallback<T, void>): void`
+- [`forEach`](../reference/functions/functions/factories/d-h/forEach.md) · alias · `<T extends MathNumericType>(vector: T[], visit: VectorCallback<T, void>): void`
 - [`format`](../reference/functions/functions/typed/f-1/format.md) · alias · `(value: unknown, options?: unknown): string`
-- [`fraction`](compat.md) · function · `(value: Fraction): Fraction`
-- [`freqz`](compat.md) · alias · `(b: number[] | Float64Array<ArrayBufferLike> | Matrix<MathNumericType> | { ...;...`
+- [`fraction`](../reference/functions/functions/factories/d-h/fraction.md) · function · `(value: Fraction): Fraction`
+- [`freqz`](../reference/functions/functions/factories/d-h/freqz.md) · alias · `(b: number[] | Float64Array<ArrayBufferLike> | Matrix<MathNumericType> | { ...;...`
 - [`FunctionAssignmentNode`](compat.md) · class · `new <T extends MathNode>(name: string, params: (string | { name: string; type: string; })[], expr: T): CompatFunctionAssignmentNode<T>`
 - [`FunctionNode`](compat.md) · class · `new <TFn extends MathNode | string, TArgs extends MathNode[]>(fn: TFn, args: [...TArgs]): CompatFunctionNode<TFn extends string ? CompatSymbolNode : TFn, TArgs>`
 - [`gcd`](../reference/functions/arithmetic/arith-dispatch/a-l/gcd.md) · alias · `(values: readonly number[]): number`
-- [`getMatrixDataType`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`getMatrixDataType`](../reference/functions/functions/factories/d-h/getMatrixDataType.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`hypot`](../reference/functions/trigonometry/trig-dispatch/c-s/hypot.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`i`](compat.md) · constant
-- [`identity`](compat.md) · alias · `(...args: unknown[]): unknown`
-- [`ifft`](compat.md) · alias · `(values: readonly (number | Complex)[] | Float64Array, length?: number): Complex[]`
+- [`identity`](../reference/functions/functions/factories/i-l/identity.md) · alias · `(...args: unknown[]): unknown`
+- [`ifft`](../reference/functions/functions/factories/i-l/ifft.md) · alias · `(values: readonly (number | Complex)[] | Float64Array, length?: number): Complex[]`
 - [`im`](../reference/functions/functions/typed/i-1/im.md) · function · `(value: Complex | number): number`
 - [`ImmutableDenseMatrix`](compat.md) · alias · `new (data?: DenseMatrixData | import("../../../node_modules/@danielsimonjr/mathts-core/dist/factory-substrate/matrix-model/mat...`
 - [`IndexNode`](compat.md) · class · `new <T extends MathNode[]>(dimensions: [...T], dotNotation?: boolean): CompatIndexNode<T>`
@@ -9130,23 +9130,23 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`isBlockNode`](../reference/functions/core/type-guards/i-1/isBlockNode.md) · alias · `(value: unknown): value is CompatBlockNode<MathNode>`
 - [`isBoolean`](../reference/functions/core/type-guards/i-1/isBoolean.md) · alias · `(x: unknown): x is boolean`
 - [`isChain`](../reference/functions/core/type-guards/i-1/isChain.md) · alias · `(x: unknown): x is Chain`
-- [`isCollection`](compat.md) · alias · `(value: unknown): boolean`
-- [`isComplex`](compat.md) · alias · `(x: unknown): x is Complex`
+- [`isCollection`](../reference/functions/functions/matrix-functions/i-t/isCollection.md) · alias · `(value: unknown): boolean`
+- [`isComplex`](../reference/functions/functions/shared/i/isComplex.md) · alias · `(x: unknown): x is Complex`
 - [`isConditionalNode`](../reference/functions/core/type-guards/i-1/isConditionalNode.md) · alias · `(value: unknown): value is CompatConditionalNode<MathNode, MathNode, MathNode>`
 - [`isConstantNode`](../reference/functions/core/type-guards/i-1/isConstantNode.md) · alias · `(x: unknown): x is ConstantNode`
 - [`isDate`](../reference/functions/core/type-guards/i-1/isDate.md) · alias · `(x: unknown): x is Date`
-- [`isDenseMatrix`](compat.md) · alias · `(value: unknown): boolean`
+- [`isDenseMatrix`](../reference/functions/functions/matrix-functions/i-t/isDenseMatrix.md) · alias · `(value: unknown): boolean`
 - [`isFunction`](../reference/functions/core/type-guards/i-1/isFunction.md) · alias · `(x: unknown): x is (...args: unknown[]) => unknown`
 - [`isFunctionAssignmentNode`](../reference/functions/core/type-guards/i-1/isFunctionAssignmentNode.md) · alias · `(value: unknown): value is CompatFunctionAssignmentNode<MathNode>`
 - [`isFunctionNode`](../reference/functions/core/type-guards/i-1/isFunctionNode.md) · alias · `(value: unknown): value is CompatFunctionNode`
 - [`isHelp`](../reference/functions/core/type-guards/i-1/isHelp.md) · alias · `(value: unknown): value is InstanceType<typeof Help>`
 - [`isIndex`](../reference/functions/core/factory-substrate/c-r/isIndex.md) · alias · `(x: unknown): x is Index`
 - [`isIndexNode`](../reference/functions/core/type-guards/i-1/isIndexNode.md) · alias · `(value: unknown): value is CompatIndexNode<MathNode[]>`
-- [`isInteger`](compat.md) · function · `(...args: unknown[]): unknown`
+- [`isInteger`](../reference/functions/functions/factories/i-l/isInteger.md) · function · `(...args: unknown[]): unknown`
 - [`isMap`](../reference/functions/core/type-guards/i-1/isMap.md) · alias · `(object: unknown): object is Map<unknown, unknown>`
-- [`isMatrix`](compat.md) · type-guard · `(x: unknown): x is DenseMatrix | SparseMatrix`
-- [`isNaN`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isNegative`](compat.md) · function · `(...args: unknown[]): unknown`
+- [`isMatrix`](../reference/functions/functions/matrix-functions/i-t/isMatrix.md) · type-guard · `(x: unknown): x is DenseMatrix | SparseMatrix`
+- [`isNaN`](../reference/functions/functions/factories/i-l/isNaN.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isNegative`](../reference/functions/functions/factories/i-l/isNegative.md) · function · `(...args: unknown[]): unknown`
 - [`isNode`](../reference/functions/core/type-guards/i-1/isNode.md) · alias · `(value: unknown): value is MathNode`
 - [`isNull`](../reference/functions/core/type-guards/i-1/isNull.md) · alias · `(x: unknown): x is null`
 - [`isObject`](../reference/functions/core/type-guards/i-1/isObject.md) · alias · `(x: unknown): x is Record<string, unknown>`
@@ -9154,19 +9154,19 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`isOperatorNode`](../reference/functions/core/type-guards/i-1/isOperatorNode.md) · alias · `(x: unknown): x is OperatorNode`
 - [`isParenthesisNode`](../reference/functions/core/type-guards/i-1/isParenthesisNode.md) · alias · `(value: unknown): value is CompatParenthesisNode`
 - [`isPartitionedMap`](../reference/functions/core/type-guards/i-1/isPartitionedMap.md) · alias · `(object: unknown): object is PartitionedMap`
-- [`isPositive`](compat.md) · function · `(...args: unknown[]): unknown`
+- [`isPositive`](../reference/functions/functions/factories/i-l/isPositive.md) · function · `(...args: unknown[]): unknown`
 - [`isPrime`](../reference/functions/functions/typed/i-1/isPrime.md) · function · `(...args: unknown[]): unknown`
 - [`isRange`](../reference/functions/core/factory-substrate/c-r/isRange.md) · alias · `(x: unknown): x is Range & RangeInterface`
 - [`isRangeNode`](../reference/functions/core/type-guards/i-2/isRangeNode.md) · alias · `(value: unknown): value is CompatRangeNode`
 - [`isRegExp`](../reference/functions/core/type-guards/i-2/isRegExp.md) · alias · `(x: unknown): x is RegExp`
 - [`isRelationalNode`](../reference/functions/core/type-guards/i-2/isRelationalNode.md) · alias · `(value: unknown): value is CompatRelationalNode`
 - [`isResultSet`](../reference/functions/core/type-guards/i-2/isResultSet.md) · alias · `(value: unknown): value is { entries: unknown[]; valueOf(): unknown[]; }`
-- [`isSparseMatrix`](compat.md) · alias · `(value: unknown): boolean`
+- [`isSparseMatrix`](../reference/functions/functions/matrix-functions/i-t/isSparseMatrix.md) · alias · `(value: unknown): boolean`
 - [`isString`](../reference/functions/core/type-guards/i-2/isString.md) · alias · `(x: unknown): x is string`
 - [`isSymbolNode`](../reference/functions/core/type-guards/i-2/isSymbolNode.md) · alias · `(value: unknown): value is CompatSymbolNode`
 - [`isUndefined`](../reference/functions/core/type-guards/i-2/isUndefined.md) · alias · `(x: unknown): x is undefined`
 - [`isUnit`](../reference/functions/core/factory-substrate/c-r/isUnit.md) · alias · `(value: unknown)`
-- [`isZero`](compat.md) · function · `(...args: unknown[]): unknown`
+- [`isZero`](../reference/functions/functions/factories/i-l/isZero.md) · function · `(...args: unknown[]): unknown`
 - [`kldivergence`](../reference/functions/statistics/api-bindings/b-s/kldivergence.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`larger`](../reference/functions/arithmetic/arith-dispatch/a-l/larger.md) · alias · `(...args: unknown[]): unknown`
 - [`largerEq`](../reference/functions/arithmetic/arith-dispatch/a-l/largerEq.md) · alias · `(...args: unknown[]): unknown`
@@ -9180,11 +9180,11 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`log1p`](../reference/functions/arithmetic/arith-dispatch/a-l/log1p.md) · alias · `(args_0: BigNumber): BigNumber | Complex`
 - [`log2`](../reference/functions/arithmetic/arith-dispatch/a-l/log2.md) · alias · `(args_0: BigNumber): BigNumber | Complex`
 - [`LOG2E`](compat.md) · constant
-- [`lyap`](compat.md) · alias · `(this: unknown, ...args: unknown[]): unknown`
+- [`lyap`](../reference/functions/functions/factories/i-l/lyap.md) · alias · `(this: unknown, ...args: unknown[]): unknown`
 - [`mad`](../reference/functions/statistics/api-bindings/b-s/mad.md) · alias · `(...args: unknown[]): unknown`
-- [`map`](compat.md) · alias · `<T extends MathNumericType, R extends MathType | string>(vector: T[], callback: VectorCallback<T, R>): R[]`
-- [`mapSlices`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`matrixFromFunction`](compat.md) · alias · `(size: [number], generate: MatrixFromFunctionCallback<number>): number[]`
+- [`map`](../reference/functions/functions/factories/m-r/map.md) · alias · `<T extends MathNumericType, R extends MathType | string>(vector: T[], callback: VectorCallback<T, R>): R[]`
+- [`mapSlices`](../reference/functions/functions/factories/m-r/mapSlices.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`matrixFromFunction`](../reference/functions/functions/factories/m-r/matrixFromFunction.md) · alias · `(size: [number], generate: MatrixFromFunctionCallback<number>): number[]`
 - [`max`](../reference/functions/arithmetic/arith-dispatch/m-s/max.md) · alias · `<T extends MathScalarType>(first: T, ...rest: T[]): T`
 - [`mean`](../reference/functions/arithmetic/arith-dispatch/m-s/mean.md) · alias · `<T extends MathScalarType>(first: T, ...rest: T[]): T extends number | bigint ? number : T extends CompatBigNumber ? CompatBigNumber : T extends UnitInstance ? import("@danielsim...`
 - [`median`](../reference/functions/statistics/api-bindings/b-s/median.md) · alias · `(first: UnitInstance, ...rest: UnitInstance[]): UnitInstance`
@@ -9193,17 +9193,17 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`mode`](../reference/functions/statistics/api-bindings/b-s/mode.md) · alias · `<T extends MathScalarType>(values: MathArray<T>): T[]`
 - [`multinomial`](../reference/functions/statistics/counting/b-s/multinomial.md) · alias · `(args_0: bigint | BigNumber | Fraction): number | bigint | BigNumber | Fraction`
 - [`multiply`](../reference/functions/arithmetic/arith-dispatch/m-s/multiply.md) · alias · `(left: number[][], right: number[][]): number[][]`
-- [`multiplyScalar`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`multiplyScalar`](../reference/functions/functions/factories/m-r/multiplyScalar.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`Node`](compat.md) · class · `new (): { get type(): string; get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _compile(_math: Re...`
 - [`norm`](../reference/functions/arithmetic/arith-dispatch/m-s/norm.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`not`](../reference/functions/functions/typed/n-1/not.md) · alias · `(args_0: BigNumber): boolean`
 - [`nthRoot`](../reference/functions/arithmetic/arith-dispatch/m-s/nthRoot.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`nullish`](../reference/functions/functions/typed/n-1/nullish.md) · alias · `<Left, Right>(left: Left, right: Right): Left extends null | undefined ? Right : Left`
 - [`num`](../reference/functions/functions/typed/n-2/num.md) · alias · `(value: number | BigNumber | bigint | Fraction): bigint`
-- [`number`](compat.md) · alias · `(x?: number | string | boolean | bigint | null | BigNumber | Fraction): number`
-- [`numeric`](compat.md) · alias · `(value: unknown, outputType?: "number"): number`
+- [`number`](../reference/functions/functions/factories/m-r/number.md) · alias · `(x?: number | string | boolean | bigint | null | BigNumber | Fraction): number`
+- [`numeric`](../reference/functions/functions/factories/m-r/numeric.md) · alias · `(value: unknown, outputType?: "number"): number`
 - [`ObjectNode`](compat.md) · class · `new (): CompatObjectNode`
-- [`ones`](compat.md) · alias · `(...args: unknown[]): unknown`
+- [`ones`](../reference/functions/functions/factories/m-r/ones.md) · alias · `(...args: unknown[]): unknown`
 - [`OperatorNode`](compat.md) · class · `new <TOp extends OperatorNodeMap[TFn], TFn extends OperatorNodeFn, TArgs extends MathNode[]>(op: TOp, fn: TFn, args: [...TArgs], implicit?: boolean): CompatOperatorNode<TOp, TFn, TArgs>`
 - [`or`](../reference/functions/functions/typed/o/or.md) · alias · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`ParenthesisNode`](compat.md) · class · `new <TContent extends MathNode>(content: TContent): CompatParenthesisNode<TContent>`
@@ -9214,58 +9214,58 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`pi`](compat.md) · constant
 - [`pickRandom`](../reference/functions/statistics/random-variables/p-s/pickRandom.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`pinv`](../reference/functions/functions/typed/p-1/pinv.md) · alias · `(args_0: BigNumber): BigNumber`
-- [`polynomialRoot`](compat.md) · alias · `(constantCoeff: number | Complex, linearCoeff: number | Complex, quadraticCoeff?: number | Complex, cubicCoeff?: number | impo...`
+- [`polynomialRoot`](../reference/functions/functions/factories/m-r/polynomialRoot.md) · alias · `(constantCoeff: number | Complex, linearCoeff: number | Complex, quadraticCoeff?: number | Complex, cubicCoeff?: number | impo...`
 - [`pow`](../reference/functions/arithmetic/arith-dispatch/m-s/pow.md) · alias · `(...args: unknown[]): unknown`
 - [`prod`](../reference/functions/statistics/api-bindings/b-s/prod.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`quantileSeq`](../reference/functions/statistics/api-bindings/b-s/quantileSeq.md) · alias · `(data: number[], probabilities: number[], sorted?: boolean): number[]`
 - [`random`](../reference/functions/statistics/random-variables/p-s/random.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`randomInt`](../reference/functions/statistics/random-variables/p-s/randomInt.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`range`](compat.md) · alias · `(...args: unknown[]) => unknown`
+- [`range`](../reference/functions/functions/factories/m-r/range.md) · alias · `(...args: unknown[]) => unknown`
 - [`RangeNode`](compat.md) · class · `new <TStart extends MathNode, TEnd extends MathNode, TStep extends MathNode = MathNode>(start: TStart, end: TEnd, step?: TStep): CompatRangeNode<TStart, TEnd, TStep>`
 - [`re`](../reference/functions/functions/typed/r-1/re.md) · function · `(value: Complex | number): number`
 - [`RelationalNode`](compat.md) · class · `new <TParams extends MathNode[]>(conditionals: string[], params: [...TParams]): CompatRelationalNode<TParams>`
-- [`reshape`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`resize`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`reshape`](../reference/functions/functions/factories/m-r/reshape.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`resize`](../reference/functions/functions/factories/m-r/resize.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`reviver`](../reference/functions/functions/support/c-w/reviver.md) · function · `(key: string, value: unknown): unknown`
 - [`rightArithShift`](../reference/functions/functions/typed/r-1/rightArithShift.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`rightLogShift`](../reference/functions/functions/typed/r-2/rightLogShift.md) · alias · `(args_0: Int32Array<ArrayBufferLike>, args_1: Int32Array<ArrayBufferLike>): Int32Array<ArrayBufferLike>`
 - [`round`](../reference/functions/arithmetic/arith-dispatch/m-s/round.md) · alias · `(value: BigNumber, decimals?: number | BigNumber): BigNumber`
 - [`sec`](../reference/functions/trigonometry/trig-dispatch/c-s/sec.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`sech`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`sech`](../reference/functions/functions/factories/s-t/sech.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`sign`](../reference/functions/arithmetic/arith-dispatch/m-s/sign.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`sin`](../reference/functions/trigonometry/trig-dispatch/c-s/sin.md) · alias · `(a: number): number`
 - [`sinh`](../reference/functions/arithmetic/arith-dispatch/m-s/sinh.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`size`](compat.md) · function · `(value: unknown): unknown`
+- [`size`](../reference/functions/functions/factories/s-t/size.md) · function · `(value: unknown): unknown`
 - [`smaller`](../reference/functions/arithmetic/arith-dispatch/m-s/smaller.md) · alias · `(...args: unknown[]): unknown`
 - [`smallerEq`](../reference/functions/arithmetic/arith-dispatch/m-s/smallerEq.md) · alias · `(...args: unknown[]): unknown`
-- [`sort`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`splitUnit`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`sort`](../reference/functions/functions/factories/s-t/sort.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`splitUnit`](../reference/functions/functions/factories/s-t/splitUnit.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`sqrt`](../reference/functions/arithmetic/arith-dispatch/m-s/sqrt.md) · alias · `(value: BigNumber): BigNumber | CompatComplexValue`
 - [`SQRT1_2`](compat.md) · constant
 - [`SQRT2`](compat.md) · constant
 - [`square`](../reference/functions/arithmetic/arith-dispatch/m-s/square.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`squeeze`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`squeeze`](../reference/functions/functions/factories/s-t/squeeze.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`std`](../reference/functions/arithmetic/arith-dispatch/m-s/std.md) · alias · `<T extends MathScalarType>(first: T, ...rest: T[]): T extends number | bigint ? number : T extends CompatBigNumber ? CompatBigNumber : T extends UnitInstance ? import("@danielsim...`
 - [`stirlingS2`](../reference/functions/functions/typed/s-2/stirlingS2.md) · alias · `(args_0: BigNumber, args_1: Fraction): never`
 - [`subtract`](../reference/functions/arithmetic/arith-dispatch/m-s/subtract.md) · alias · `(left: CollectionMatrix<number>, right: CollectionMatrix<number>): CollectionMatrix<number>`
-- [`subtractScalar`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`subtractScalar`](../reference/functions/functions/factories/s-t/subtractScalar.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`sum`](../reference/functions/arithmetic/arith-dispatch/m-s/sum.md) · alias · `(first: number, ...rest: number[]): number`
 - [`SymbolNode`](compat.md) · class · `new (name: string): CompatSymbolNode`
 - [`tan`](../reference/functions/trigonometry/trig-dispatch/t/tan.md) · alias · `(a: number): number`
 - [`tanh`](../reference/functions/arithmetic/arith-dispatch/t-v/tanh.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`tau`](compat.md) · constant
 - [`typed`](compat.md) · alias · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[k...`
-- [`typeOf`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`typeOf`](../reference/functions/functions/factories/s-t/typeOf.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`unaryPlus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryPlus.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`unequal`](../reference/functions/functions/typed/u-v/unequal.md) · alias · `(...args: unknown[]): unknown`
-- [`unit`](compat.md) · alias · `(value: (string | bigint | UnitInstance | (number | CompatFractionValue | BigNumber))[]): UnitI...`
+- [`unit`](../reference/functions/functions/factories/u-z/unit.md) · alias · `(value: (string | bigint | UnitInstance | (number | CompatFractionValue | BigNumber))[]): UnitI...`
 - [`Unit`](compat.md) · alias · `new (value?: Numeric | null, valuelessUnit?: string | UnitInstance): UnitInstance`
 - [`variance`](../reference/functions/arithmetic/arith-dispatch/t-v/variance.md) · alias · `<T extends MathScalarType>(first: T, ...rest: T[]): T extends number | bigint ? number : T extends CompatBigNumber ? CompatBigNumber : T extends UnitInstance ? import("@danielsim...`
 - [`xgcd`](../reference/functions/arithmetic/arith-factories/x/xgcd.md) · alias · `(a: unknown, b: unknown): unknown[] | BridgeMatrix`
 - [`xor`](../reference/functions/functions/typed/w-z/xor.md) · alias · `(args_0: BigNumber, args_1: BigNumber): boolean`
-- [`zeros`](compat.md) · alias · `(...args: unknown[]): unknown`
-- [`zpk2tf`](compat.md) · alias · `(zeros: (number | BigNumber)[], poles: (number | BigNumber)[], gain?: number): [Complex[], import("@danielsimonjr/mathts-core"...`
+- [`zeros`](../reference/functions/functions/factories/u-z/zeros.md) · alias · `(...args: unknown[]): unknown`
+- [`zpk2tf`](../reference/functions/functions/factories/u-z/zpk2tf.md) · alias · `(zeros: (number | BigNumber)[], poles: (number | BigNumber)[], gain?: number): [Complex[], import("@danielsimonjr/mathts-core"...`
 
 ### factory-substrate (1)
 
@@ -9277,8 +9277,8 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### geometry (2)
 
-- [`distance`](compat.md) · alias · `(...args: unknown[]): unknown`
-- [`intersect`](compat.md) · alias · `(...args: unknown[]): unknown`
+- [`distance`](../reference/functions/functions/factories/d-h/distance.md) · alias · `(...args: unknown[]): unknown`
+- [`intersect`](../reference/functions/functions/factories/i-l/intersect.md) · alias · `(...args: unknown[]): unknown`
 
 ### help (1)
 
@@ -9306,43 +9306,43 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`Range`](compat.md) · class · `new (start?: number | bigint | BigNumber | null, end?: number | bigint | BigNumber | null, step?: number | bigint | BigNumber | null): { readonly type: string; get isRange(): true; start: number; end: number; step: number; _cache: number...`
 - [`ResultSet`](compat.md) · alias · `new (entries?: unknown[]): CompatResultSet`
 - [`Spa`](compat.md) · alias · `new (): { type: string; isSpa: boolean; _values: (FibonacciHeapNode<unknown> | undefined)[]; _heap: import("../../../node_modu...`
-- [`string`](compat.md) · alias · `(value: unknown): unknown`
+- [`string`](../reference/functions/functions/factories/s-t/string.md) · alias · `(value: unknown): unknown`
 - [`toBest`](../reference/functions/functions/typed/t-1/toBest.md) · alias · `(...args: unknown[]): ReturnType<typeof mathFunctions.toBest>`
 - [`version`](compat.md) · alias
-- [`zeta`](compat.md) · alias · `(...args: unknown[]): unknown`
+- [`zeta`](../reference/functions/functions/factories/u-z/zeta.md) · alias · `(...args: unknown[]): unknown`
 
 ### linear-algebra (23)
 
-- [`cross`](compat.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`ctranspose`](compat.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`det`](compat.md) · function · `(m: DenseMatrix | number[][]): number`
+- [`cross`](../reference/functions/functions/factories/a-c/cross.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`ctranspose`](../reference/functions/functions/factories/a-c/ctranspose.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`det`](../reference/functions/functions/factories/d-h/det.md) · function · `(m: DenseMatrix | number[][]): number`
 - [`dot`](../reference/functions/arithmetic/arith-dispatch/a-l/dot.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): number`
-- [`eigs`](compat.md) · function · `<Input, const Options extends EigenOptions | EigenPrecision = number>(matrix: Input, options?: Options): EigenResult<EigenStorage<Input, Options>, Options>`
+- [`eigs`](../reference/functions/functions/factories/d-h/eigs.md) · function · `<Input, const Options extends EigenOptions | EigenPrecision = number>(matrix: Input, options?: Options): EigenResult<EigenStorage<Input, Options>, Options>`
 - [`expm`](compat.md) · function · `(...args: unknown[]): unknown`
-- [`inv`](compat.md) · function · `(value: number): number`
-- [`kron`](compat.md) · function · `(left: readonly unknown[], right: readonly unknown[]): unknown[]`
-- [`lsolve`](compat.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`lsolveAll`](compat.md) · function · `(...args: unknown[]): unknown[][][] | DenseMatrix[]`
-- [`lup`](compat.md) · function · `(matrix: MathCollection): LUDecomposition`
-- [`lusolve`](compat.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`qr`](compat.md) · function · `(matrix: MathCollection): QRDecomposition`
-- [`rotate`](compat.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`rotationMatrix`](compat.md) · function · `(): MathCollection`
-- [`schur`](compat.md) · function · `(matrix: MathCollection): SchurDecomposition`
-- [`slu`](compat.md) · function · `(matrix: mathFunctions.BridgeMatrix, order: 0, threshold: number): SLUDecomposition<null>`
-- [`sqrtm`](compat.md) · function · `(values: readonly (readonly ScalarValue[])[]): import("../../../node_modules/@danielsimonjr/mathts-functions/dist/factories/tiers/tier-01.js"...`
-- [`sylvester`](compat.md) · function · `(...args: unknown[]): unknown`
-- [`trace`](compat.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`inv`](../reference/functions/functions/factories/i-l/inv.md) · function · `(value: number): number`
+- [`kron`](../reference/functions/functions/factories/i-l/kron.md) · function · `(left: readonly unknown[], right: readonly unknown[]): unknown[]`
+- [`lsolve`](../reference/functions/functions/factories/i-l/lsolve.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`lsolveAll`](../reference/functions/functions/factories/i-l/lsolveAll.md) · function · `(...args: unknown[]): unknown[][][] | DenseMatrix[]`
+- [`lup`](../reference/functions/functions/factories/i-l/lup.md) · function · `(matrix: MathCollection): LUDecomposition`
+- [`lusolve`](../reference/functions/functions/factories/i-l/lusolve.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`qr`](../reference/functions/functions/factories/m-r/qr.md) · function · `(matrix: MathCollection): QRDecomposition`
+- [`rotate`](../reference/functions/functions/factories/m-r/rotate.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`rotationMatrix`](../reference/functions/functions/factories/m-r/rotationMatrix.md) · function · `(): MathCollection`
+- [`schur`](../reference/functions/functions/factories/s-t/schur.md) · function · `(matrix: MathCollection): SchurDecomposition`
+- [`slu`](../reference/functions/functions/factories/s-t/slu.md) · function · `(matrix: mathFunctions.BridgeMatrix, order: 0, threshold: number): SLUDecomposition<null>`
+- [`sqrtm`](../reference/functions/functions/factories/s-t/sqrtm.md) · function · `(values: readonly (readonly ScalarValue[])[]): import("../../../node_modules/@danielsimonjr/mathts-functions/dist/factories/tiers/tier-01.js"...`
+- [`sylvester`](../reference/functions/functions/factories/s-t/sylvester.md) · function · `(...args: unknown[]): unknown`
+- [`trace`](../reference/functions/functions/factories/s-t/trace.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`transpose`](../reference/functions/arithmetic/arith-dispatch/t-v/transpose.md) · function · `<T extends string | number | bigint | boolean | BigNumber | Complex | Fraction>(m: T): T`
-- [`usolve`](compat.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`usolveAll`](compat.md) · function · `(...args: unknown[]): unknown[][][] | DenseMatrix[]`
+- [`usolve`](../reference/functions/functions/factories/u-z/usolve.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`usolveAll`](../reference/functions/functions/factories/u-z/usolveAll.md) · function · `(...args: unknown[]): unknown[][][] | DenseMatrix[]`
 
 ### matrix (4)
 
-- [`flatten`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`matrixFromColumns`](compat.md) · alias · `<V extends [unknown[] | CollectionMatrix<unknown>, ...(unknown[] | CollectionMatrix<unknown>)[]]>(...vectors: V): V extends import("../types/collection-types.j...`
-- [`matrixFromRows`](compat.md) · alias · `<V extends [unknown[] | CollectionMatrix<unknown>, ...(unknown[] | CollectionMatrix<unknown>)[]]>(...vectors: V): V extends import("../types/collection-types.j...`
-- [`partitionSelect`](compat.md) · alias · `<T>(values: T[], index: number, compare?: "asc" | "desc" | ((a: T, b: T) => number)): T`
+- [`flatten`](../reference/functions/functions/factories/d-h/flatten.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`matrixFromColumns`](../reference/functions/functions/factories/m-r/matrixFromColumns.md) · alias · `<V extends [unknown[] | CollectionMatrix<unknown>, ...(unknown[] | CollectionMatrix<unknown>)[]]>(...vectors: V): V extends import("../types/collection-types.j...`
+- [`matrixFromRows`](../reference/functions/functions/factories/m-r/matrixFromRows.md) · alias · `<V extends [unknown[] | CollectionMatrix<unknown>, ...(unknown[] | CollectionMatrix<unknown>)[]]>(...vectors: V): V extends import("../types/collection-types.j...`
+- [`partitionSelect`](../reference/functions/functions/factories/m-r/partitionSelect.md) · alias · `<T>(values: T[], index: number, compare?: "asc" | "desc" | ((a: T, b: T) => number)): T`
 
 ### parity (10)
 
@@ -9363,7 +9363,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### shared (1)
 
-- [`isNumber`](compat.md) · type-guard · `(x: unknown): x is number`
+- [`isNumber`](../reference/functions/functions/shared/i/isNumber.md) · type-guard · `(x: unknown): x is number`
 
 ### support (2)
 
@@ -9460,12 +9460,12 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### factories (2)
 
-- [`isInteger`](typed-function.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`isNaN`](typed-function.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isInteger`](../reference/functions/functions/factories/i-l/isInteger.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`isNaN`](../reference/functions/functions/factories/i-l/isNaN.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### shared (1)
 
-- [`isNumber`](typed-function.md) · type-guard · `(x: unknown): x is number`
+- [`isNumber`](../reference/functions/functions/shared/i/isNumber.md) · type-guard · `(x: unknown): x is number`
 
 ### type-guards (8)
 
@@ -9830,8 +9830,8 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### factories (2)
 
-- [`complex`](wasm.md) · function · `(re?: number | string | bigint | boolean | null | ScalarValue, im?: number): CoreComplex`
-- [`fft`](wasm.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`complex`](../reference/functions/functions/factories/a-c/complex.md) · function · `(re?: number | string | bigint | boolean | null | ScalarValue, im?: number): CoreComplex`
+- [`fft`](../reference/functions/functions/factories/d-h/fft.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### probability-laws (1)
 
@@ -10990,7 +10990,7 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 
 ### factories (1)
 
-- [`cumsum`](statistics.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`cumsum`](../reference/functions/functions/factories/a-c/cumsum.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### families (242)
 
@@ -12029,7 +12029,7 @@ Root exports: 45. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### factories (1)
 
-- [`bignumber`](numbers.md) · function · `(x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber`
+- [`bignumber`](../reference/functions/functions/factories/a-c/bignumber.md) · function · `(x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber`
 
 ### factory-substrate (1)
 
@@ -12059,7 +12059,7 @@ Root exports: 45. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### shared (1)
 
-- [`isComplex`](numbers.md) · type-guard · `(x: unknown): x is Complex`
+- [`isComplex`](../reference/functions/functions/shared/i/isComplex.md) · type-guard · `(x: unknown): x is Complex`
 
 ### type-guards (1)
 
@@ -12147,11 +12147,11 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### factories (1)
 
-- [`qr`](linalg.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`qr`](../reference/functions/functions/factories/m-r/qr.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 
 ### matrix-functions (1)
 
-- [`isSparseMatrix`](linalg.md) · type-guard · `(x: unknown): x is SparseMatrix | NativeSparseMatrix`
+- [`isSparseMatrix`](../reference/functions/functions/matrix-functions/i-t/isSparseMatrix.md) · type-guard · `(x: unknown): x is SparseMatrix | NativeSparseMatrix`
 
 ### operations (291)
 
@@ -12487,10 +12487,10 @@ Root exports: 622. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 ### factories (4)
 
-- [`fft`](signal.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`freqz`](signal.md) · function · `(b: number[] | Float64Array<ArrayBufferLike> | Matrix<MathNumericType> | { ...; }, a?: number[] | ... 2 more ... | { ...; }): FrequencyResponse`
-- [`ifft`](signal.md) · function · `(values: readonly (number | CoreComplex)[] | Float64Array, length?: number): CoreComplex[]`
-- [`zpk2tf`](signal.md) · function · `(z: bigint[], p: bigint[], k?: bigint | number): ExactTransferFunction<bigint>`
+- [`fft`](../reference/functions/functions/factories/d-h/fft.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
+- [`freqz`](../reference/functions/functions/factories/d-h/freqz.md) · function · `(b: number[] | Float64Array<ArrayBufferLike> | Matrix<MathNumericType> | { ...; }, a?: number[] | ... 2 more ... | { ...; }): FrequencyResponse`
+- [`ifft`](../reference/functions/functions/factories/i-l/ifft.md) · function · `(values: readonly (number | CoreComplex)[] | Float64Array, length?: number): CoreComplex[]`
+- [`zpk2tf`](../reference/functions/functions/factories/u-z/zpk2tf.md) · function · `(z: bigint[], p: bigint[], k?: bigint | number): ExactTransferFunction<bigint>`
 
 ### signal (579)
 
