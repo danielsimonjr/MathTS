@@ -1,0 +1,32 @@
+Drop the memo table of rounded exact scales.
+
+## Details
+
+- `clearExactScaleNumberCache()` empties the memo that `exactScaleToNumber` keeps — at most 4096 results, the entry used longest ago leaving first.
+- The per-object cache (`roundExactScale`) is untouched: a scale object whose rounded value was already computed keeps it.
+- The table is for the repeated unit readings of the unit table; a test calls this to count roundings from a clean state.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+clearExactScaleNumberCache();
+exactScaleNumberCacheSize(); // => 0
+```
+
+### Properties & Relations
+
+```ts
+clearExactScaleNumberCache();
+exactScaleToNumber(ratioExactScale(3));
+exactScaleNumberCacheSize(); // => 1
+```
+
+## See Also
+
+[`exactScaleNumberCacheSize`](exactScaleNumberCacheSize.md) reports the memo size, and [`exactScaleToNumber`](exactScaleToNumber.md) fills it.

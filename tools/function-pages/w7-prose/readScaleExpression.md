@@ -1,0 +1,30 @@
+Parse a scale expression exactly.
+
+## Details
+
+- `readScaleExpression(text, resolve?)` parses a product-of-factors expression — decimal literals, `pi`, `ln2`, named scales, parentheses and integer powers `^n`, joined by `*` and one single solidus `/` — into an exact scale.
+- Under the ISO 80000-1 single-solidus reading everything after the first `/` at one level is the denominator: `'lbf/inch^2'` divides by `inch²`.
+- Names resolve through `resolve`; the default resolver accepts none, so an unknown name throws — `readUnitScale` supplies the `NAMED_SCALES` resolver.
+- Whitespace between tokens is ignored, and an unparseable expression throws a `RangeError` naming the text.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+formatExactScale(readScaleExpression('22/7')); // => '22/7'
+```
+
+### With a Resolver
+
+```ts
+formatExactScale(readScaleExpression('lbf/inch^2', (name) => namedExactScale(name))); // => '8896443230521/1290320000'
+```
+
+## See Also
+
+[`readUnitScale`](readUnitScale.md) is the form with the `NAMED_SCALES` resolver, and [`decimalExactScale`](decimalExactScale.md) parses a single literal.
