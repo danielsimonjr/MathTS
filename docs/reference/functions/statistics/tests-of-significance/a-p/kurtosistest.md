@@ -16,3 +16,21 @@ kurtosistest(sample: ScientificVector | Float64Array, opts?: ShapeTestOptions): 
 
 **See Also:** [`andersonDarlingTest`](andersonDarlingTest.md) · [`dagostinoTest`](dagostinoTest.md) · [`skewtest`](../s-t/skewtest.md)
 <!-- END GENERATED -->
+
+Anscombe-Glynn kurtosis test of normality (the SciPy form).
+
+## Details
+
+- `kurtosistest(x, opts?)` returns the z-score of the sample kurtosis against that of the normal law, with the same `alternative` values as the skew test; at least 5 observations (20 recommended).
+
+## Examples
+
+### Basic Examples
+
+```ts
+kurtosistest([1, 2, 3, 4, 5, 6, 7, 8]); // => { statistic: -0.8238198962461388, pValue: 0.41004190075894487 }
+```
+
+## See Also
+
+{skewtest@tests-of-significance} is the skewness part; {dagostinoTest@tests-of-significance} combines both.

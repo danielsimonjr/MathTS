@@ -24,3 +24,26 @@ function kolmogorovSmirnovTest(
 ```
 
 <!-- END GENERATED -->
+
+One-sample Kolmogorov-Smirnov test against a CDF function (the SciPy form).
+
+## Details
+
+- `kolmogorovSmirnovTest(sample, cdfFn?, opts?)` tests the sample against the standard normal by default, or against a given CDF function; from 4,096 values the CDF evaluation dispatches through the pool (a custom closure stays on the main thread).
+- `opts.bootstrap > 0` resamples the empirical distribution and reports the share of resampled statistics at least as large. The call is asynchronous.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const r = await kolmogorovSmirnovTest([0.1, 0.5, 0.9], (x) => x);
+```
+
+That tests the sample against the uniform (0, 1) law; the MATLAB name with exact critical values is `kstest`.
+
+## See Also
+
+{kstest@matlab-inference} is the MATLAB form; {kolmogorovSmirnov2Test@tests-of-significance} compares two samples.

@@ -16,3 +16,28 @@ mahalanobis(uInput: ScientificVector, vInput: ScientificVector, covInput: Native
 
 **See Also:** [`hotellingT2`](hotellingT2.md)
 <!-- END GENERATED -->
+
+Mahalanobis distance `sqrt((u - v)^T Sigma^-1 (u - v))` under a given covariance.
+
+## Details
+
+- `mahalanobis(u, v, cov)` takes the covariance directly and inverts it internally; the dimensions of `u`, `v` and `cov` must match.
+
+## Examples
+
+### Basic Examples
+
+```ts
+mahalanobis(
+  [1, 2],
+  [2.5, 1],
+  [
+    [2, 0.5],
+    [0.5, 1],
+  ]
+); // => 1.8126539343499315
+```
+
+## See Also
+
+{hotellingT2@tests-of-significance} aggregates the same quadratic form.

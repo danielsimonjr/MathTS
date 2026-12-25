@@ -16,3 +16,27 @@ anova(y: readonly number[] | Float64Array, factors: readonly FactorLabel[] | rea
 ```
 
 <!-- END GENERATED -->
+
+Analysis of variance: the groups form, or a multi-factor model form.
+
+## Details
+
+- `anova(groups)` is the classic one-way form and returns `{ fStatistic, pValue, dfBetween, dfWithin }`; `anova(y, factors, opts?)` fits the MATLAB multi-factor model with Type I, II or III sums of squares (`ssType`, default 3) and a `table`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = anova([
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9],
+]);
+r.fStatistic; // => 27
+r.pValue; // => 0.001000000000000001
+```
+
+## See Also
+
+{multcompare@matlab-inference} compares the means afterwards; {anova2@tests-of-significance} is the balanced two-way form.

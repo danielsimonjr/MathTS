@@ -16,3 +16,21 @@ pairedZTest(sample1: ScientificVector | Float64Array, sample2: ScientificVector 
 
 **See Also:** [`binomialTest`](binomialTest.md) · [`proportionZTest`](proportionZTest.md) · [`studentTTestPaired`](../s-t/studentTTestPaired.md)
 <!-- END GENERATED -->
+
+Paired z test of the differences with a known standard deviation.
+
+## Details
+
+- `pairedZTest(x, y, sigma, opts?)` computes `z = (mean(x - y) - mu0) / (sigma / sqrt(n))`; `mu0` (default 0) and `alternative` ('two-sided' default, 'less' or 'greater') shape the null.
+
+## Examples
+
+### Basic Examples
+
+```ts
+pairedZTest([1, 2], [0.5, 1.5], 1); // => { statistic: 0.7071067811865476, pValue: 0.4795001221869535 }
+```
+
+## See Also
+
+{studentTTestPaired@tests-of-significance} estimates the dispersion; {ztest@matlab-inference} is the one-sample MATLAB form.

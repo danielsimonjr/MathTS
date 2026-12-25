@@ -15,3 +15,22 @@ multipleComparison(pValues: f64[], method?: 'bonferroni' | 'holm' | 'bh' | 'by')
 ```
 
 <!-- END GENERATED -->
+
+Multiple-comparison p-value correction: Bonferroni, Holm, Benjamini-Hochberg or Benjamini-Yekutieli.
+
+## Details
+
+- `multipleComparison(pValues, method?)` corrects the p-values with 'bonferroni', 'holm' (step-down), 'bh' (the default) or 'by'; the result is one corrected p-value per input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+multipleComparison([0.01, 0.02, 0.3]); // => [0.03, 0.03, 0.3]
+multipleComparison([0.01, 0.02, 0.3], 'bonferroni'); // => [0.03, 0.06, 0.8999999999999999]
+```
+
+## See Also
+
+{multcompare@matlab-inference} compares means with simultaneous intervals instead of p-values.

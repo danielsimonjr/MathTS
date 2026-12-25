@@ -22,3 +22,25 @@ function shapiroWilkTest(
 ```
 
 <!-- END GENERATED -->
+
+Shapiro-Wilk test of normality with the simplified W statistic (sizes 3 to 5,000).
+
+## Details
+
+- From 4,096 values the coefficient dot product dispatches through the pool; the call is asynchronous and returns `{ statistic, pValue }`.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const r = await shapiroWilkTest([1, 2, 3, 4, 5]);
+```
+
+That sample gives the W statistic about 0.9868 with p about 0.967.
+
+## See Also
+
+{rjtest@matlab-two-sample} correlates with the scores; {andersonDarlingTest@tests-of-significance} weighs the tails.

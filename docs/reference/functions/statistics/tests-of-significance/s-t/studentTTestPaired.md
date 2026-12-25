@@ -16,3 +16,21 @@ studentTTestPaired(first: ScientificVector, second: ScientificVector): TTestResu
 
 **See Also:** [`binomialTest`](../a-p/binomialTest.md) · [`pairedZTest`](../a-p/pairedZTest.md) · [`proportionZTest`](../a-p/proportionZTest.md)
 <!-- END GENERATED -->
+
+Paired (dependent-samples) t test of the mean of the differences.
+
+## Details
+
+- `studentTTestPaired(x, y)` requires the same length (at least 2) and tests the differences `x_i - y_i` against 0; the statistic is rescaled by an exact power of 2 when the variance of the differences leaves [2^-400, 2^400].
+
+## Examples
+
+### Basic Examples
+
+```ts
+studentTTestPaired([1.2, 2.3, 3.1], [1.0, 2.0, 3.5]); // => { statistic: 0.1524985703326045, pValue: 0.8927887465162205, degreesOfFreedom: 2 }
+```
+
+## See Also
+
+{pairedZTest@tests-of-significance} fixes the standard deviation; {studentTTest@tests-of-significance} is the independent form.
