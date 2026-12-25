@@ -1,0 +1,70 @@
+# array-kernels
+
+Generated index of every function in this category. See
+[Function Reference](../../../functions.md) for the overview.
+
+## a
+
+- [`airy_ai_f64`](a/airy_ai_f64.md)
+- [`airy_bi_f64`](a/airy_bi_f64.md)
+- [`apply_window_f64`](a/apply_window_f64.md)
+- [`argsort_f64`](a/argsort_f64.md)
+- [`array_abs_ptr`](a/array_abs_ptr.md)
+- [`array_atan_ptr`](a/array_atan_ptr.md)
+- [`array_atanh_ptr`](a/array_atanh_ptr.md)
+- [`array_cos_ptr`](a/array_cos_ptr.md)
+- [`array_cot_ptr`](a/array_cot_ptr.md)
+- [`array_csc_ptr`](a/array_csc_ptr.md)
+- [`array_erfc_ptr`](a/array_erfc_ptr.md)
+- [`array_exp_ptr`](a/array_exp_ptr.md)
+- [`array_expm1_ptr`](a/array_expm1_ptr.md)
+- [`array_log10_ptr`](a/array_log10_ptr.md)
+- [`array_log1p_ptr`](a/array_log1p_ptr.md)
+- [`array_log2_ptr`](a/array_log2_ptr.md)
+- [`array_log_ptr`](a/array_log_ptr.md)
+- [`array_sec_ptr`](a/array_sec_ptr.md)
+- [`array_sin_ptr`](a/array_sin_ptr.md)
+- [`array_sinh_ptr`](a/array_sinh_ptr.md)
+- [`array_tan_ptr`](a/array_tan_ptr.md)
+- [`array_tanh_ptr`](a/array_tanh_ptr.md)
+
+## b-g
+
+- [`bartlett_psd_f64`](b-g/bartlett_psd_f64.md)
+- [`bessel_j0_f64`](b-g/bessel_j0_f64.md)
+- [`bessel_j1_f64`](b-g/bessel_j1_f64.md)
+- [`bessel_j_f64`](b-g/bessel_j_f64.md)
+- [`bessel_jn_f64`](b-g/bessel_jn_f64.md)
+- [`bessel_y0_f64`](b-g/bessel_y0_f64.md)
+- [`bessel_y1_f64`](b-g/bessel_y1_f64.md)
+- [`bessel_y_f64`](b-g/bessel_y_f64.md)
+- [`bessel_yn_f64`](b-g/bessel_yn_f64.md)
+- [`carlson_rc_f64`](b-g/carlson_rc_f64.md)
+- [`carlson_rd_f64`](b-g/carlson_rd_f64.md)
+- [`carlson_rf_f64`](b-g/carlson_rf_f64.md)
+- [`carlson_rj_f64`](b-g/carlson_rj_f64.md)
+- [`cheb_fit_f64`](b-g/cheb_fit_f64.md)
+- [`chebyshev_t_ptr`](b-g/chebyshev_t_ptr.md)
+- [`chirp_z_transform_f64`](b-g/chirp_z_transform_f64.md)
+- [`divided_difference_f64`](b-g/divided_difference_f64.md)
+- [`elliptic_e_f64`](b-g/elliptic_e_f64.md)
+- [`elliptic_e_incomplete_f64`](b-g/elliptic_e_incomplete_f64.md)
+- [`elliptic_f_incomplete_f64`](b-g/elliptic_f_incomplete_f64.md)
+- [`elliptic_k_f64`](b-g/elliptic_k_f64.md)
+- [`elliptic_pi_incomplete_f64`](b-g/elliptic_pi_incomplete_f64.md)
+- [`goertzel_f64`](b-g/goertzel_f64.md)
+
+## l-w
+
+- [`legendre_fit_f64`](l-w/legendre_fit_f64.md)
+- [`legendre_p_ptr`](l-w/legendre_p_ptr.md)
+- [`lgamma_f64`](l-w/lgamma_f64.md)
+- [`poly_discriminant_f64`](l-w/poly_discriminant_f64.md)
+- [`poly_div_mod_f64`](l-w/poly_div_mod_f64.md)
+- [`poly_fit_f64`](l-w/poly_fit_f64.md)
+- [`poly_mul_f64`](l-w/poly_mul_f64.md)
+- [`poly_resultant_f64`](l-w/poly_resultant_f64.md)
+- [`rank_f64`](l-w/rank_f64.md)
+- [`sort_f64`](l-w/sort_f64.md)
+- [`tridiag_solve_f64`](l-w/tridiag_solve_f64.md)
+- [`welch_psd_f64`](l-w/welch_psd_f64.md)
