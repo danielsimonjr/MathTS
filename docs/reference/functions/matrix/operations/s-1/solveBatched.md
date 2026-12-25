@@ -46,4 +46,4 @@ solveBatched(
 
 ## See Also
 
-[`invBatched`](../g-i/invBatched.md) inverts explicitly, and [`pagemldivide`](../p-1/pagemldivide.md) carries the page-axis options.
+[`invBatched`](../i-j/invBatched.md) inverts explicitly, and [`pagemldivide`](../p-1/pagemldivide.md) carries the page-axis options.

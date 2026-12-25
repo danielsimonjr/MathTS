@@ -40,4 +40,4 @@ adjugate([
 
 ## See Also
 
-[`Adjugate`](Adjugate.md) is the capitalized spelling and [`Minors`](../m-n/Minors.md) lists the minors.
+[`Adjugate`](Adjugate.md) is the capitalized spelling and [`Minors`](../m/Minors.md) lists the minors.

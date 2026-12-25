@@ -42,4 +42,4 @@ PfaffianDet([
 
 ## See Also
 
-[`LDLDecomposition`](../j-l/LDLDecomposition.md) factors symmetric matrices in the same exact-arithmetic family.
+[`LDLDecomposition`](../l/LDLDecomposition.md) factors symmetric matrices in the same exact-arithmetic family.

@@ -54,4 +54,4 @@ AntihermitianMatrixQ([
 
 ## See Also
 
-[`HermitianMatrixQ`](../g-i/HermitianMatrixQ.md) tests `A = A†`, and [`AntisymmetricMatrixQ`](AntisymmetricMatrixQ.md) tests the non-conjugate form.
+[`HermitianMatrixQ`](../f-h/HermitianMatrixQ.md) tests `A = A†`, and [`AntisymmetricMatrixQ`](AntisymmetricMatrixQ.md) tests the non-conjugate form.

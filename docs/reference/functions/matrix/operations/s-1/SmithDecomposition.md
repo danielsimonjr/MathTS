@@ -41,4 +41,4 @@ SmithDecomposition([
 
 ## See Also
 
-[`SmithReduce`](SmithReduce.md) returns only the diagonal, and [`HermiteDecomposition`](../g-i/HermiteDecomposition.md) gives the one-sided form.
+[`SmithReduce`](SmithReduce.md) returns only the diagonal, and [`HermiteDecomposition`](../f-h/HermiteDecomposition.md) gives the one-sided form.

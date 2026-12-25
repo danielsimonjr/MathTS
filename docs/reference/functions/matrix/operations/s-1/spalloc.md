@@ -38,4 +38,4 @@ typeof s; // => 'object'
 
 ## See Also
 
-[`sparseEye`](sparseEye.md) and [`diags`](../d/diags.md) build populated sparse matrices directly.
+[`sparseEye`](../s-2/sparseEye.md) and [`diags`](../d/diags.md) build populated sparse matrices directly.

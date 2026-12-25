@@ -44,4 +44,4 @@ Span(2, 'All', -1).take([1, 2, 3]); // => [3, 2, 1]
 
 ## See Also
 
-[`vec`](../v-w/vec.md) builds number ranges, and [`Indexed`](../g-i/Indexed.md) reads single entries.
+[`vec`](../v-w/vec.md) builds number ranges, and [`Indexed`](../i-j/Indexed.md) reads single entries.

@@ -46,4 +46,4 @@ pagelsqminnorm(
 
 ## See Also
 
-[`pagepinv`](pagepinv.md) exposes the pseudoinverse, and [`lsqminnorm`](../j-l/lsqminnorm.md) is the single-page entry.
+[`pagepinv`](pagepinv.md) exposes the pseudoinverse, and [`lsqminnorm`](../l/lsqminnorm.md) is the single-page entry.

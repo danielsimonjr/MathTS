@@ -39,4 +39,4 @@ typeof ShenCastanMatrix([1, 1]); // => 'object'
 
 ## See Also
 
-[`GaussianMatrix`](../g-i/GaussianMatrix.md) is the FIR alternative and [`GaborMatrix`](../g-i/GaborMatrix.md) multiplies in a plane wave.
+[`GaussianMatrix`](../f-h/GaussianMatrix.md) is the FIR alternative and [`GaborMatrix`](../f-h/GaborMatrix.md) multiplies in a plane wave.

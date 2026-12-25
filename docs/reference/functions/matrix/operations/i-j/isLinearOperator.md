@@ -16,3 +16,30 @@ isLinearOperator(value: unknown): value is LinearOperator
 
 **See Also:** [`aslinearoperator`](../a-b/aslinearoperator.md)
 <!-- END GENERATED -->
+
+Test whether a value carries the `LinearOperator` brand.
+
+## Details
+
+- `isLinearOperator(value)` returns `true` for objects created by the `LinearOperator` class (a `matvec` plus brand marker), `false` for plain matrices and callback objects.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isLinearOperator(
+  aslinearoperator([
+    [2, 0],
+    [0, 3],
+  ])
+); // => true
+```
+
+## See Also
+
+[`aslinearoperator`](../a-b/aslinearoperator.md) builds the branded object.

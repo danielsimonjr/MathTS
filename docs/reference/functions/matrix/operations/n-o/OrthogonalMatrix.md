@@ -16,3 +16,35 @@ OrthogonalMatrix(input: number | ComplexOrRealMatrixInput, seed?: number): numbe
 
 **See Also:** [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) · [`BlockUpperTriangularMatrix`](../a-b/BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../f-h/HermitianMatrix.md) · [`JordanMatrix`](../i-j/JordanMatrix.md) · [`LowerTriangularMatrix`](../l/LowerTriangularMatrix.md) · [`PermutationMatrix`](../p-1/PermutationMatrix.md) · [`ReflectionMatrix`](../q-r/ReflectionMatrix.md)
 <!-- END GENERATED -->
+
+Build a random orthogonal matrix or the orthogonal factor of one.
+
+## Details
+
+- `OrthogonalMatrix(n, seed?)` returns a random `n × n` orthogonal matrix from a seeded Gaussian generator and QR (a fixed default seed makes runs reproducible); `OrthogonalMatrix(A)` returns the nearest orthogonal matrix of `A` in the Frobenius norm for a square input, or the reduced-QR orthonormal columns for a tall input.
+- Complex inputs are rejected; a `rows < cols` input throws.
+
+## Options
+
+- `seed` — seed for the random construction (default a fixed function of `n`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+OrthogonalMatrix(0, 1); // => []
+```
+
+### Scope
+
+```ts
+OrthogonalMatrix([
+  [3, 0],
+  [0, 4],
+]); // => [[1, 0], [0, 1]]
+```
+
+## See Also
+
+[`OrthogonalMatrixQ`](OrthogonalMatrixQ.md) tests the property, and `qr` exposes the factorization itself.

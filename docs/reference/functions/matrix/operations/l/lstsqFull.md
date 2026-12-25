@@ -18,3 +18,32 @@ lstsqFull(A: LinalgMatrixInput, b: readonly number[] | Float64Array | readonly (
 
 **See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`cond1`](../c-1/cond1.md)
 <!-- END GENERATED -->
+
+Structured least-squares solver always returning the full result object.
+
+## Details
+
+- `lstsqFull(A, b, options?)` is `lstsq` with `fullOutput: true` fixed: the return is always `{ x, residuals, rank, singularValues }`, with `residuals` the per-column sums of squared residuals when `m > n` and full rank (empty otherwise).
+- The cutoff options match [`lstsq`](lstsq.md).
+
+## Options
+
+- `options.rcond` / `options.cond` — singular-value cutoff.
+
+## Examples
+
+### Basic Examples
+
+```ts
+lstsqFull(
+  [
+    [2, 0],
+    [0, 3],
+  ],
+  [4, 6]
+).x; // => [2, 2]
+```
+
+## See Also
+
+[`lstsq`](lstsq.md) is the default-solution entry.

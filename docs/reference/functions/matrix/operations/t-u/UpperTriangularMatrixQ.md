@@ -46,4 +46,4 @@ UpperTriangularMatrixQ([
 
 ## See Also
 
-[`istriu`](../g-i/istriu.md) is the SciPy spelling, and [`UpperTriangularMatrix`](UpperTriangularMatrix.md) builds the shape.
+[`istriu`](../i-j/istriu.md) is the SciPy spelling, and [`UpperTriangularMatrix`](UpperTriangularMatrix.md) builds the shape.

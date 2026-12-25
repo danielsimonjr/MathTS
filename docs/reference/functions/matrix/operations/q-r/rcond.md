@@ -40,4 +40,4 @@ rcond([
 
 ## See Also
 
-[`cond1`](../c-1/cond1.md) gives the condition number itself, and [`lstsq`](../j-l/lstsq.md)-style solvers consume the cutoff.
+[`cond1`](../c-1/cond1.md) gives the condition number itself, and [`lstsq`](../l/lstsq.md)-style solvers consume the cutoff.

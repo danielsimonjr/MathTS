@@ -48,4 +48,4 @@ toeplitz([1, 2], [1, 0]); // => [[1, 0], [2, 1]]
 
 ## See Also
 
-[`matmulToeplitz`](../m-n/matmulToeplitz.md) multiplies without building, and [`magic`](../m-n/magic.md) and [`wilkinson`](../v-w/wilkinson.md) build other named matrices.
+[`matmulToeplitz`](../m/matmulToeplitz.md) multiplies without building, and [`magic`](../m/magic.md) and [`wilkinson`](../v-w/wilkinson.md) build other named matrices.

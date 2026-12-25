@@ -38,4 +38,4 @@ v.dims; // => [3]
 
 ## See Also
 
-[`MatrixSymbol`](../m-n/MatrixSymbol.md) gives the 2-D variant, and [`Vectors`](Vectors.md) the domain descriptor.
+[`MatrixSymbol`](../m/MatrixSymbol.md) gives the 2-D variant, and [`Vectors`](Vectors.md) the domain descriptor.

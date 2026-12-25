@@ -41,4 +41,4 @@ typeof dissect([
 
 ## See Also
 
-[`symrcm`](../s-3/symrcm.md) runs the reverse Cuthill-McKee ordering, and [`etree`](../e-f/etree.md) builds the elimination tree.
+[`symrcm`](../s-3/symrcm.md) runs the reverse Cuthill-McKee ordering, and [`etree`](../e/etree.md) builds the elimination tree.

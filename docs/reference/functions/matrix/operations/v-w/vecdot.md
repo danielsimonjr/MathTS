@@ -51,4 +51,4 @@ vecdot(
 
 ## See Also
 
-[`vecmat`](vecmat.md) applies the vector to a matrix, and [`innerProduct`](../g-i/innerProduct.md) contracts the last axes of higher-rank inputs.
+[`vecmat`](vecmat.md) applies the vector to a matrix, and [`innerProduct`](../i-j/innerProduct.md) contracts the last axes of higher-rank inputs.

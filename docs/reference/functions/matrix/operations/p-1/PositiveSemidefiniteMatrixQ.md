@@ -45,4 +45,4 @@ PositiveSemidefiniteMatrixQ([
 
 ## See Also
 
-[`PositiveDefiniteMatrixQ`](PositiveDefiniteMatrixQ.md) is the strict variant, and [`IndefiniteMatrixQ`](../g-i/IndefiniteMatrixQ.md) in this category tests the mixed case.
+[`PositiveDefiniteMatrixQ`](PositiveDefiniteMatrixQ.md) is the strict variant, and [`IndefiniteMatrixQ`](../i-j/IndefiniteMatrixQ.md) in this category tests the mixed case.

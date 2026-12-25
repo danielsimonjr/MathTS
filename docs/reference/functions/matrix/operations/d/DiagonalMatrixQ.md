@@ -59,4 +59,4 @@ DiagonalMatrixQ(
 
 ## See Also
 
-[`isdiag`](../g-i/isdiag.md) is the SciPy spelling, and [`SquareMatrixQ`](../s-1/SquareMatrixQ.md) tests the shape alone.
+[`isdiag`](../i-j/isdiag.md) is the SciPy spelling, and [`SquareMatrixQ`](../s-1/SquareMatrixQ.md) tests the shape alone.

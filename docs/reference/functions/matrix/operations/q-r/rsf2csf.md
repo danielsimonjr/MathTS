@@ -48,4 +48,4 @@ r.T[0][0]; // => 1
 
 ## See Also
 
-[`cdf2rdf`](../c-1/cdf2rdf.md) is the inverse conversion, and [`ordschur`](../o/ordschur.md) reorders the real form.
+[`cdf2rdf`](../c-1/cdf2rdf.md) is the inverse conversion, and [`ordschur`](../n-o/ordschur.md) reorders the real form.

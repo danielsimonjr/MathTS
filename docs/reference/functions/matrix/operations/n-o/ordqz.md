@@ -16,3 +16,44 @@ ordqz(AA: LinalgMatrixInput, BB: LinalgMatrixInput, Q: LinalgMatrixInput, Z: Lin
 
 **See Also:** [`cdf2rdf`](../c-1/cdf2rdf.md) · [`ordeig`](ordeig.md) · [`ordschur`](ordschur.md) · [`rsf2csf`](../q-r/rsf2csf.md)
 <!-- END GENERATED -->
+
+Reorder a generalized Schur (QZ) decomposition by an eigenvalue rule.
+
+## Details
+
+- `ordqz(AA, BB, Q, Z, select)` swaps the diagonal blocks of the QZ pair until the selected generalized eigenvalues sit in the leading blocks; `select` is `'lhp'`, `'rhp'`, `'udi'`, `'udo'`, a boolean test, or a `0/1` list per eigenvalue.
+- Returns `{ AA, BB, Q, Z }` — all four inputs permuted consistently, so the transformed pair still satisfies its QZ relations.
+
+## Options
+
+- `select` — `'lhp'` (left half plane), `'rhp'`, `'udi'` (inside unit disk), `'udo'` (outside), a test function, or a per-eigenvalue `0/1` list.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof ordqz(
+  [
+    [2, 1],
+    [0, 3],
+  ],
+  [
+    [1, 0],
+    [0, 1],
+  ],
+  [
+    [1, 0],
+    [0, 1],
+  ],
+  [
+    [1, 0],
+    [0, 1],
+  ],
+  'rhp'
+).AA; // => 'object'
+```
+
+## See Also
+
+[`ordschur`](ordschur.md) is the single-matrix variant and [`gsvd`](../f-h/gsvd.md) another matrix-pair factorization.

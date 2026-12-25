@@ -45,4 +45,4 @@ BoxMatrix(1, 5); // => [[0, 0, 0, 0, 0], [0, 1, 1, 1, 0], [0, 1, 1, 1, 0], [0, 1
 
 ## See Also
 
-[`DiskMatrix`](../d/DiskMatrix.md), [`DiamondMatrix`](../d/DiamondMatrix.md), and [`GaussianMatrix`](../g-i/GaussianMatrix.md) build related neighborhood kernels.
+[`DiskMatrix`](../d/DiskMatrix.md), [`DiamondMatrix`](../d/DiamondMatrix.md), and [`GaussianMatrix`](../f-h/GaussianMatrix.md) build related neighborhood kernels.

@@ -50,4 +50,4 @@ typeof BunchKaufmanDecomposition([
 
 ## See Also
 
-[`bunchKaufman`](bunchKaufman.md) is the lower-case spelling, [`LDLDecomposition`](../j-l/LDLDecomposition.md) gives plain 1 × 1 blocks, and `cholFactor` factors a positive-definite matrix.
+[`bunchKaufman`](bunchKaufman.md) is the lower-case spelling, [`LDLDecomposition`](../l/LDLDecomposition.md) gives plain 1 × 1 blocks, and `cholFactor` factors a positive-definite matrix.

@@ -56,4 +56,4 @@ BlockLowerTriangularMatrix([
 
 ## See Also
 
-[`BlockUpperTriangularMatrix`](BlockUpperTriangularMatrix.md) fills the upper triangle, and [`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) builds a filled single-block lower-triangular list.
+[`BlockUpperTriangularMatrix`](BlockUpperTriangularMatrix.md) fills the upper triangle, and [`LowerTriangularMatrix`](../l/LowerTriangularMatrix.md) builds a filled single-block lower-triangular list.

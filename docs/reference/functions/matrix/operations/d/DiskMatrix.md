@@ -44,4 +44,4 @@ DiskMatrix(2)[0]; // => [0, 1, 1, 1, 0]
 
 ## See Also
 
-[`DiamondMatrix`](DiamondMatrix.md), [`BoxMatrix`](../a-b/BoxMatrix.md), and [`GaussianMatrix`](../g-i/GaussianMatrix.md) build the other neighborhood kernels.
+[`DiamondMatrix`](DiamondMatrix.md), [`BoxMatrix`](../a-b/BoxMatrix.md), and [`GaussianMatrix`](../f-h/GaussianMatrix.md) build the other neighborhood kernels.

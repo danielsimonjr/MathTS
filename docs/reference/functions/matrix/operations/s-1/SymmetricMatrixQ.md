@@ -45,4 +45,4 @@ SymmetricMatrixQ([
 
 ## See Also
 
-[`issymmetric`](../g-i/issymmetric.md) is the SciPy spelling, and [`HermitianMatrixQ`](../g-i/HermitianMatrixQ.md) conjugates.
+[`issymmetric`](../i-j/issymmetric.md) is the SciPy spelling, and [`HermitianMatrixQ`](../f-h/HermitianMatrixQ.md) conjugates.

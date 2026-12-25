@@ -37,4 +37,4 @@ Vectors(2).contains([1, 2]); // => true
 
 ## See Also
 
-[`VectorSymbol`](VectorSymbol.md) builds the symbolic leaf and [`Matrices`](../m-n/Matrices.md) the 2-D one.
+[`VectorSymbol`](VectorSymbol.md) builds the symbolic leaf and [`Matrices`](../m/Matrices.md) the 2-D one.

@@ -52,4 +52,4 @@ typeof bunchKaufman([
 
 ## See Also
 
-[`BunchKaufmanDecomposition`](BunchKaufmanDecomposition.md) is the capitalized spelling, [`LDLDecomposition`](../j-l/LDLDecomposition.md) uses 1 × 1 blocks only, and `cholFactor` requires positive definiteness.
+[`BunchKaufmanDecomposition`](BunchKaufmanDecomposition.md) is the capitalized spelling, [`LDLDecomposition`](../l/LDLDecomposition.md) uses 1 × 1 blocks only, and `cholFactor` requires positive definiteness.

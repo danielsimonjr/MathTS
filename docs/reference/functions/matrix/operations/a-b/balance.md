@@ -55,4 +55,4 @@ balance([
 
 ## See Also
 
-[`eigvals`](../e-f/eigvals.md) balances before its QR iteration, and [`matrixBalance`](../m-n/matrixBalance.md) in this category balances for the Schur form.
+[`eigvals`](../e/eigvals.md) balances before its QR iteration, and [`matrixBalance`](../m/matrixBalance.md) in this category balances for the Schur form.

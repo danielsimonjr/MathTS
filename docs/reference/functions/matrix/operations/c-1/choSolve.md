@@ -45,4 +45,4 @@ choSolve(f, [1, 2]); // => [-0.125, 0.75]
 
 ## See Also
 
-[`choFactor`](choFactor.md) builds the factor, [`cho_solve`](cho_solve.md) is the snake-case spelling, and [`lstsq`](../j-l/lstsq.md) handles rectangular systems.
+[`choFactor`](choFactor.md) builds the factor, [`cho_solve`](cho_solve.md) is the snake-case spelling, and [`lstsq`](../l/lstsq.md) handles rectangular systems.

@@ -40,4 +40,4 @@ SmithReduce([
 
 ## See Also
 
-[`SmithDecomposition`](SmithDecomposition.md) adds the transformations, and [`HermiteReduce`](../g-i/HermiteReduce.md) gives the one-sided form.
+[`SmithDecomposition`](SmithDecomposition.md) adds the transformations, and [`HermiteReduce`](../f-h/HermiteReduce.md) gives the one-sided form.

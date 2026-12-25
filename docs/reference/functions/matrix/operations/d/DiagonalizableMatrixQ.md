@@ -45,4 +45,4 @@ DiagonalizableMatrixQ([
 
 ## See Also
 
-[`JordanDecomposition`](../j-l/JordanDecomposition.md) produces the Jordan form that makes the defect visible, and [`eigvals`](../e-f/eigvals.md) lists the eigenvalues.
+[`JordanDecomposition`](../i-j/JordanDecomposition.md) produces the Jordan form that makes the defect visible, and [`eigvals`](../e/eigvals.md) lists the eigenvalues.

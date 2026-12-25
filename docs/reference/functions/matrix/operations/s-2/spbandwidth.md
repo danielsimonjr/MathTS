@@ -41,4 +41,4 @@ spbandwidth([
 
 ## See Also
 
-[`bandwidth`](../a-b/bandwidth.md) takes the dense route, and [`isSptriangular`](../g-i/isSptriangular.md) checks one corner.
+[`bandwidth`](../a-b/bandwidth.md) takes the dense route, and [`isSptriangular`](../i-j/isSptriangular.md) checks one corner.

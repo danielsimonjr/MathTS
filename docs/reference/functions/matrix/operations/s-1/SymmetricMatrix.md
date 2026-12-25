@@ -41,4 +41,4 @@ SymmetricMatrix([
 
 ## See Also
 
-[`SymmetricMatrixQ`](SymmetricMatrixQ.md) tests the property, and [`HermitianMatrix`](../g-i/HermitianMatrix.md) conjugates.
+[`SymmetricMatrixQ`](SymmetricMatrixQ.md) tests the property, and [`HermitianMatrix`](../f-h/HermitianMatrix.md) conjugates.

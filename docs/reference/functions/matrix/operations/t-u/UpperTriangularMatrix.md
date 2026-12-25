@@ -52,4 +52,4 @@ UpperTriangularMatrix(
 
 ## See Also
 
-[`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) mirrors the other triangle and [`UpperTriangularMatrixQ`](UpperTriangularMatrixQ.md) tests the shape.
+[`LowerTriangularMatrix`](../l/LowerTriangularMatrix.md) mirrors the other triangle and [`UpperTriangularMatrixQ`](UpperTriangularMatrixQ.md) tests the shape.

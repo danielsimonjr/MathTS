@@ -46,4 +46,4 @@ vecnorm([
 
 ## See Also
 
-[`vectorNorm`](vectorNorm.md) takes arbitrary axes and [`norme`](../m-n/norme.md) the whole-flat view.
+[`vectorNorm`](vectorNorm.md) takes arbitrary axes and [`norme`](../n-o/norme.md) the whole-flat view.

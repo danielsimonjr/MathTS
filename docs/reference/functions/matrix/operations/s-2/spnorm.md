@@ -52,4 +52,4 @@ spnorm(
 
 ## See Also
 
-[`matrixNorm`](../m-n/matrixNorm.md) is the dense entry, and [`onenormest`](../o/onenormest.md) estimates without exact counts.
+[`matrixNorm`](../m/matrixNorm.md) is the dense entry, and [`onenormest`](../n-o/onenormest.md) estimates without exact counts.

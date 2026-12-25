@@ -41,4 +41,4 @@ cond1([
 
 ## See Also
 
-[`conde`](conde.md) uses the Frobenius norm and [`condi`](condi.md) the infinity norm.
+[`conde`](../c-2/conde.md) uses the Frobenius norm and [`condi`](../c-2/condi.md) the infinity norm.
