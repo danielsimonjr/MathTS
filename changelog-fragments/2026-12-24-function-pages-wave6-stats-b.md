@@ -5,3 +5,4 @@
 ### Fixed
 
 - The 665 `{name@category}` placeholders of the wave-6 statistics pages are real Markdown now: 661 resolve to exact-case relative links to the paged function, and 4 stay inline code because no page exists (`ClassifierFunction`, `betainc`, `cumprod`) or the reference is the page itself (`covarianceFunction`).
+- The `ppcc_max` reference example is platform-stable: it prints the golden-section search result rounded (`Math.round(... * 1e6) / 1e6`), because the last digits of the raw value differ between Linux and Windows beyond the 1e-12 doc-test tolerance.
