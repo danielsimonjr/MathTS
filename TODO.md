@@ -9,19 +9,24 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
-- [x] 2026-12-25 · #3020 wave 6 stats-b. The Linux doc-test failed the `ppcc_max` page example
-      (`-0.8498542461409537` on the runner against `-0.8498542647157987` on Windows): the value
-      rests on a golden-section search stopped at a `1e-11` interval width with a flat objective,
-      so its output noise (about 2e-8) exceeds the 1e-12 doc-test tolerance, while every other
-      example on the branch holds (CI run 51733308176 reported exactly one failure). The
-      implementation supports no tolerance option (`PpccMaxOptions` holds only `brack` and
-      `dist`), so the example now prints the value rounded: `Math.round(ppcc_max([1, 2, 3, 4, 8])
-  - 1e6) / 1e6; // => -0.849854`— the rounded result is the same for both platform readings.
-Scanned all 429 statistics pages on the branch for the same defect shape (search-function
-examples printed at full precision:`mle`, `betafit`, `gamfit`, `wblfit`, `gevfit`,
-`copulafit`, `johnsrnd`, `fitdist`); none needs the same fix, because their optimizers
-converge to machine precision. Gates: doctest 5/5, generate-function-pages `--check`, API
-index `--check`(12,435 entries), prettier clean. Commit`ddca6c78c` pushed.
+- [x] 2026-12-25 · #3020 wave 6 stats-b. The Linux doc-test failed the `ppcc_max` page example:
+      the runner read `-0.8498542461409537` against the `-0.8498542647157987` this Windows host
+      had computed. The value rests on a golden-section search stopped at a `1e-11` interval
+      width with a flat objective, so its output noise (about 2e-8) exceeds the 1e-12 doc-test
+      tolerance, while every other example on the branch holds (CI run 51733308176 reported
+      exactly one failure). The implementation supports no tolerance option (`PpccMaxOptions`
+      holds only `brack` and `dist`), so the example now prints the value rounded to 6 decimals
+      with `Math.round(v * 1e6) / 1e6` and expects `-0.849854`: the rounded result of
+      `ppcc_max([1, 2, 3, 4, 8])` is the same for both platform readings. Scanned all 429
+      statistics pages on the branch for the same defect shape (search-function examples printed
+      at full precision: `mle`, `betafit`, `gamfit`, `wblfit`, `gevfit`, `copulafit`, `johnsrnd`,
+      `fitdist`); none needs the same fix, because their optimizers converge to machine
+      precision. Gates: doctest 5/5, generate-function-pages `--check`, API index `--check`
+      (12,435 entries), prettier clean. Commits: the page fix `ddca6c78c`, the tracker row and
+      fragment bullet `9f714f9a5` + `43990bd13`, and the CI follow-up `e1c89e691` — the
+      docs-only runner's scoped prettier gate exposed an unformatted
+      `tools/function-pages/generate-function-pages.test.mjs` once the doc-test failure before
+      it was fixed; formatting only, generator test 20/20, CI green (run 51738733661).
 
 - [x] 2026-12-24 · #3020 phase 3 wave 6 (stats-b). Mathematica-style reference pages for the 26 remaining `statistics` categories (404 pages; 5,294 total under `docs/reference/functions/`) under `docs/reference/functions/statistics/`. `CATEGORIES` gained the 26 pairs, and every wave-6 page is restricted to the names `docs/api/API.md` lists for the package root entry point: the new `PUBLIC_API_ONLY_CATEGORIES` mechanism drops the six `statistics/(root)` `create*` DI factories, the api-bindings wrapper `logSoftmax`, four correlation measures, two parallel-summary lifecycle helpers, `bernoulliNumbers` and fifteen probability-laws specials at selection time, pinned by unit tests (counts from 404 to the per-category sums of the pinned test). Every page's Details is grounded in the real implementation, every `// =>` value was computed against the built packages in the exact doc-test scope (promise-returning functions keep their example values in prose), See Also uses exact-case relative links computed from the directory listing, and `docs/api/API.md` links the statistics sections to the pages. The layout allowlist gained the 25 category paths and the new bucket names (`a-e`, `a-s`, `b-s`, `c-s`, `d-r`, `p-x`, `r-w`) with wave-6 reasons and the extended `a-n`, `a-p`, `c`, `l`, `m-s`, `p-s` paths. Pre-existing section gaps in three earlier-wave statistics pages (`descriptive-measures` TimeObject and VariogramFunction, `distribution-functions` directional_stats and zipfPMF, `families` paretotails) are outside this task and stand recorded. Gates on the staged tree: async-samples 28/28, doc-test 5/5 (all `// =>` green), generator suite 25/25, `--check` clean, API index `--check` (12,435 entries), layout CLI 0 errors, layout pin 32/32, `docs:code-check` 0 MUST, cast budget 0, prettier clean, oxlint 0, exactcase bad links 0, allowpaths dropped 0.
 
