@@ -25,7 +25,7 @@ Format an integer as hexadecimal with a `0x` prefix; negative values use sign-ma
 
 ## Details
 
-- [`value`](../../../core/types/t-v/value.md) — Integer number, bigint, or `BigNumber`.
+- [`value`](../../../core/types/s-v/value.md) — Integer number, bigint, or `BigNumber`.
 - `wordSize` — Optional bit width formatting as signed two's complement.
 
 ## Examples
