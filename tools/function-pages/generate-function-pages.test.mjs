@@ -149,6 +149,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 3,
+  'autograd/(root)': 7,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -170,7 +171,14 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport ||
+          PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -570,7 +578,8 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  // Wave 7 pages the autograd package root: its sole pair here.
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], ['autograd/(root)']);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -741,5 +750,45 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // Wave 7 adds the 7 autograd/(root) pages outside the public-only set: 5682 + 7 = 5689.
+  equal(outside.length, 5689);
+});
+
+test('the wave-7 autograd pair pages only the names its API.md section lists', () => {
+  const inventory = loadInventory();
+  const selected = selectedFunctions(inventory);
+  const autogradSelected = selected.filter((r) => r.package === 'autograd');
+  deepEqual(
+    autogradSelected.map((r) => r.name),
+    [
+      'derivative',
+      'forwardDiagonalGrad',
+      'forwardGrad',
+      'grad',
+      'jacobian',
+      'reverseGrad',
+      'valueAndGrad',
+    ]
+  );
+  ok(
+    autogradSelected.every((r) => r.category === '(root)' && r.surfaces.packageRoot === true),
+    'every autograd page comes from the package-root surface'
+  );
+  // A package-root record whose name the autograd section does not list pages nothing:
+  // the listed-name gate binds the wave-7 pair as it binds the wave-6 ones.
+  const unlisted = packageRootRecord({
+    name: 'notAnAutogradExport',
+    pkg: 'autograd',
+    cat: '(root)',
+  });
+  const apiNames = loadPublicApiNames();
+  ok(!apiNames.get('@danielsimonjr/mathts-autograd')?.has('notAnAutogradExport'));
+  const withUnlisted = {
+    records: [...inventory.records, unlisted],
+    aliases: inventory.aliases ?? [],
+  };
+  deepEqual(
+    selectedFunctions(withUnlisted, apiNames).filter((r) => r.name === 'notAnAutogradExport'),
+    []
+  );
 });

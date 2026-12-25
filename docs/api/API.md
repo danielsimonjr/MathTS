@@ -8212,14 +8212,14 @@ Root exports: 10. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### (root) (8)
 
-- [`derivative`](../reference/functions/functions/factories/d-h/derivative.md) · function · `(fn: ScalarFn, x0: number): number`
+- [`derivative`](<../reference/functions/autograd/(root)/d-v/derivative.md>) · function · `(fn: ScalarFn, x0: number): number`
 - [`DualTensor`](autograd.md) · class · `new (shape: ReadonlyArray<number>, primal: Float64Array, tangent: Float64Array)`
-- [`forwardDiagonalGrad`](autograd.md) · function · `(fn: (x: DualTensor) => DualTensor, x: Tensor): { value: Tensor; diagonal: Tensor; }`
-- [`forwardGrad`](autograd.md) · function · `(fn: (x: Tensor) => Tensor, x: Tensor): { value: Tensor; jacobian: Tensor; }`
-- [`grad`](autograd.md) · function · `(fn: ScalarFn): (x: NumericInput) => Float64Array`
-- [`jacobian`](../reference/functions/functions/cas/j-l/jacobian.md) · function · `(fn: ScalarFn, x: NumericInput): number[][]`
-- [`reverseGrad`](autograd.md) · function · `(fn: (x: Tensor) => Tensor, x: Tensor, cotangent?: Tensor): { value: Tensor; gradient: Tensor; }`
-- [`valueAndGrad`](autograd.md) · function · `(fn: ScalarFn, x: NumericInput): { value: number; grad: Float64Array; }`
+- [`forwardDiagonalGrad`](<../reference/functions/autograd/(root)/d-v/forwardDiagonalGrad.md>) · function · `(fn: (x: DualTensor) => DualTensor, x: Tensor): { value: Tensor; diagonal: Tensor; }`
+- [`forwardGrad`](<../reference/functions/autograd/(root)/d-v/forwardGrad.md>) · function · `(fn: (x: Tensor) => Tensor, x: Tensor): { value: Tensor; jacobian: Tensor; }`
+- [`grad`](<../reference/functions/autograd/(root)/d-v/grad.md>) · function · `(fn: ScalarFn): (x: NumericInput) => Float64Array`
+- [`jacobian`](<../reference/functions/autograd/(root)/d-v/jacobian.md>) · function · `(fn: ScalarFn, x: NumericInput): number[][]`
+- [`reverseGrad`](<../reference/functions/autograd/(root)/d-v/reverseGrad.md>) · function · `(fn: (x: Tensor) => Tensor, x: Tensor, cotangent?: Tensor): { value: Tensor; gradient: Tensor; }`
+- [`valueAndGrad`](<../reference/functions/autograd/(root)/d-v/valueAndGrad.md>) · function · `(fn: ScalarFn, x: NumericInput): { value: number; grad: Float64Array; }`
 
 ### tape (2)
 
@@ -8608,7 +8608,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### expression (8)
 
-- [`derivative`](../reference/functions/functions/factories/d-h/derivative.md) · alias · `(expression: string | MathNode, variable: string | MathNode, options?: { simplify: boolean; }): MathNode`
+- [`derivative`](compat.md) · alias · `(expression: string | MathNode, variable: string | MathNode, options?: { simplify: boolean; }): MathNode`
 - [`leafCount`](../reference/functions/functions/factories/i-l/leafCount.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`rationalize`](../reference/functions/functions/factories/m-r/rationalize.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`resolve`](../reference/functions/functions/factories/m-r/resolve.md) · alias · `(expressions: mathFunctions.BridgeMatrix, scope?: MathScope): CollectionMatrix`

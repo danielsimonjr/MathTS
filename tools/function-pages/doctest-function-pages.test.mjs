@@ -23,6 +23,8 @@ import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
 import * as geo from '@danielsimonjr/mathts-geometry';
 import * as geoInternal from '@danielsimonjr/mathts-geometry/internal';
 import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
+import * as autograd from '@danielsimonjr/mathts-autograd';
+import { Tensor } from '@danielsimonjr/mathts-tensor';
 import * as functions from '@danielsimonjr/mathts-functions';
 import * as core from '@danielsimonjr/mathts-core';
 import * as coreInternal from '@danielsimonjr/mathts-core/internal';
@@ -55,10 +57,12 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * Names available to every example block: the trigonometry (root and the `create*`
- * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
+ * trig factories of `/internal`), geometry, arithmetic, autograd, functions, matrix and
+ * expression
  * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
- * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
- * and `typed` (the shared typed-function instance). When the root core surface and a core
+ * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`,
+ * `Tensor`) and `typed` (the shared typed-function instance). When the root core surface
+ * and a core
  * subpath export the same name, the root surface wins: every core-category example is
  * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
  * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
@@ -70,6 +74,12 @@ const trigFactories = Object.fromEntries(
 );
 
 const scope = {
+  // The autograd namespace object first, so a page example can write
+  // `const { derivative } = autograd;` and disambiguate the functions-package
+  // `derivative`/`jacobian` from its same-named autograd exports. The non-colliding
+  // autograd exports spread as bare names; `derivative` and `jacobian` are NOT spread,
+  // so the functions-package exports those two names resolve as before.
+  autograd,
   ...coreInternal,
   ...coreFactorySubstrate,
   ...coreSpecial,
@@ -85,11 +95,18 @@ const scope = {
   ...mx,
   ...expr,
   ...functions,
+  // Wave 7: the autograd exports with no scope-name collision spread as bare names.
+  // `derivative` and `jacobian` stay bound to the functions package (see above);
+  // their autograd pages disambiguate through the `autograd` namespace object.
+  ...Object.fromEntries(
+    Object.entries(autograd).filter(([name]) => name !== 'derivative' && name !== 'jacobian')
+  ),
   DenseMatrix,
   SparseMatrix,
   BigNumber,
   Complex,
   Fraction,
+  Tensor,
   typed,
 };
 
