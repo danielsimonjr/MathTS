@@ -16,3 +16,23 @@ function terminateStatistics(): Promise<void>;
 
 **See Also:** [`initializeStatistics`](../i-p/initializeStatistics.md)
 <!-- END GENERATED -->
+
+Terminates the worker pool the parallel statistics functions run on.
+
+## Details
+
+- Waiting on `terminateStatistics()` stops the pool workers and frees their resources; the functions re-create the pool transparently on the next call.
+- It returns `Promise<void>`.
+- The matching setup is [`initializeStatistics`](../i-p/initializeStatistics.md).
+
+## Examples
+
+### Basic Examples
+
+```ts
+initializeStatistics().then(() => terminateStatistics());
+```
+
+## See Also
+
+[`initializeStatistics`](../i-p/initializeStatistics.md) brings the pool up.
