@@ -17,3 +17,30 @@ PolynomialHermiteDecomposition(A: PolynomialMatrixInput, options?: PolynomialMat
 
 **See Also:** [`PolynomialHermiteReduce`](PolynomialHermiteReduce.md) · [`PolynomialSmithDecomposition`](PolynomialSmithDecomposition.md) · [`PolynomialSmithReduce`](PolynomialSmithReduce.md) · [`PopovDecomposition`](PopovDecomposition.md)
 <!-- END GENERATED -->
+
+Column (Hermite) form of a polynomial matrix with its transformation.
+
+## Details
+
+- `PolynomialHermiteDecomposition(A, options?)` returns `{ U, H }` for a matrix of polynomials in the chosen variable: `U` is a unimodular polynomial transformation and `H` the column Hermite form, so `U·A = H`.
+- `options.variable` names the polynomial variable (default `'x'`), and a coefficient-output option returns numeric coefficient lists instead of strings.
+
+## Options
+
+- `options.variable` — the polynomial variable (default `'x'`).
+- Coefficient-output options — return coefficient arrays in place of strings (see the source type `CoefficientOutputOptions`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+PolynomialHermiteDecomposition([
+  ['x', 0],
+  [0, 'x'],
+]).H;
+```
+
+## See Also
+
+[`PolynomialHermiteReduce`](PolynomialHermiteReduce.md) returns only the form, and [`HermiteDecomposition`](../g-i/HermiteDecomposition.md) handles the integer ring.

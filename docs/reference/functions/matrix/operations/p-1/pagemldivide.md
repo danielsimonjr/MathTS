@@ -17,3 +17,34 @@ pagemldivide(A: PageArrayInput, B: PageArrayInput, opts?: PageOrderOptions): unk
 
 **See Also:** [`pagectranspose`](pagectranspose.md) · [`pageeig`](pageeig.md) · [`pageinv`](pageinv.md) · [`pagemrdivide`](pagemrdivide.md) · [`pagenorm`](pagenorm.md) · [`pagesvd`](pagesvd.md) · [`pagetranspose`](pagetranspose.md)
 <!-- END GENERATED -->
+
+Solve `A·X = B` page by page (left division).
+
+## Details
+
+- `pagemldivide(A, B, opts?)` solves the linear system of each page pair (the pages of `A` square) with a broadcast of the batch axes like MATLAB's `pagemldivide`.
+- The output page has the shape `A`-columns × `B`-columns.
+
+## Options
+
+- `opts.pageOrder` — page-axis selection.
+
+## Examples
+
+### Basic Examples
+
+```ts
+pagemldivide(
+  [
+    [
+      [2, 0],
+      [0, 4],
+    ],
+  ],
+  [[[2], [8]]]
+); // => [[[1], [2]]]
+```
+
+## See Also
+
+[`pagemrdivide`](pagemrdivide.md) solves from the right, and `pageinv` inverts the pages.

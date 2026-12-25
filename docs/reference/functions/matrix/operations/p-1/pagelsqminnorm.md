@@ -16,3 +16,34 @@ pagelsqminnorm(A: PageArrayInput, B: PageArrayInput, options?: PageToleranceOpti
 
 **See Also:** [`matvec`](../m-n/matvec.md) · [`multiDot`](../m-n/multiDot.md) · [`pagepinv`](pagepinv.md) · [`tensorinv`](../t-u/tensorinv.md) · [`tensorsolve`](../t-u/tensorsolve.md) · [`vecdot`](../v-w/vecdot.md) · [`vecmat`](../v-w/vecmat.md)
 <!-- END GENERATED -->
+
+Minimum-norm least-squares solve per page.
+
+## Details
+
+- `pagelsqminnorm(A, B, options?)` solves the minimum-norm least-squares page `A[p]·x = B[p]` through the pseudoinverse of each page, with the batch broadcast like the other page functions and an optional singular-value `tolerance`.
+
+## Options
+
+- `options.tolerance` — pseudoinverse singular-value cutoff.
+- `options.pageOrder` — page-axis selection.
+
+## Examples
+
+### Basic Examples
+
+```ts
+pagelsqminnorm(
+  [
+    [
+      [2, 0],
+      [0, 4],
+    ],
+  ],
+  [[[2], [8]]]
+); // => [[[1], [2]]]
+```
+
+## See Also
+
+[`pagepinv`](pagepinv.md) exposes the pseudoinverse, and `lsqminnorm` is the single-page entry.

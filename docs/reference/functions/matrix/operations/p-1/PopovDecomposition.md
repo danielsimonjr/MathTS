@@ -17,3 +17,28 @@ PopovDecomposition(A: PolynomialMatrixInput, options?: PolynomialMatrixOptions):
 
 **See Also:** [`PolynomialHermiteDecomposition`](PolynomialHermiteDecomposition.md) · [`PolynomialHermiteReduce`](PolynomialHermiteReduce.md) · [`PolynomialSmithDecomposition`](PolynomialSmithDecomposition.md) · [`PolynomialSmithReduce`](PolynomialSmithReduce.md)
 <!-- END GENERATED -->
+
+Popov (row-reduced) form of a polynomial matrix.
+
+## Details
+
+- `PopovDecomposition(A, options?)` returns `{ U, P }` with `U` unimodular and `P` the Popov form — the row-reduced form with maximal degree separation — of the polynomial matrix `A` over the chosen variable.
+
+## Options
+
+- `options.variable` — the polynomial variable (default `'x'`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof PopovDecomposition([
+  ['x', 0],
+  [0, 'x'],
+]).P; // => 'object'
+```
+
+## See Also
+
+[`PolynomialSmithDecomposition`](PolynomialSmithDecomposition.md) diagonalizes instead, and `PolynomialHermiteReduce` gives the column form.

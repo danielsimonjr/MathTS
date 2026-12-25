@@ -17,3 +17,28 @@ PolynomialSmithDecomposition(A: PolynomialMatrixInput, options?: PolynomialMatri
 
 **See Also:** [`PolynomialHermiteDecomposition`](PolynomialHermiteDecomposition.md) · [`PolynomialHermiteReduce`](PolynomialHermiteReduce.md) · [`PolynomialSmithReduce`](PolynomialSmithReduce.md) · [`PopovDecomposition`](PopovDecomposition.md)
 <!-- END GENERATED -->
+
+Diagonal (Smith) form of a polynomial matrix with both transformations.
+
+## Details
+
+- `PolynomialSmithDecomposition(A, options?)` returns `{ U, S, V }` with `U·A·V = S` diagonal, over the polynomial ring of the chosen variable; the diagonal entries are the invariant polynomial factors.
+
+## Options
+
+- `options.variable` — the polynomial variable (default `'x'`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+PolynomialSmithDecomposition([
+  ['x', 0],
+  [0, 'x'],
+]).S;
+```
+
+## See Also
+
+[`PolynomialSmithReduce`](PolynomialSmithReduce.md) returns only the diagonal, and [`SmithDecomposition`](../s-1/SmithDecomposition.md) handles the integer ring.

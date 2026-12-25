@@ -17,3 +17,35 @@ pagesvd(X: PageArrayInput, opts?: PageSvdOptions | 'econ' | 'full'): PageSvdResu
 
 **See Also:** [`pagectranspose`](pagectranspose.md) · [`pageeig`](pageeig.md) · [`pageinv`](pageinv.md) · [`pagemldivide`](pagemldivide.md) · [`pagemrdivide`](pagemrdivide.md) · [`pagenorm`](pagenorm.md) · [`pagetranspose`](pagetranspose.md)
 <!-- END GENERATED -->
+
+SVD of each 2-D page.
+
+## Details
+
+- `pagesvd(X, opts?)` returns `{ U, S, V }` per page (the economy sizes by default, `fullMatrices: true` for the full ones) and drops the factor sets with `computeUv: false` to return only the singular values.
+
+## Options
+
+- `opts.computeUv` / `opts.compute_uv` — return only `S` when `false`.
+- `opts.fullMatrices` — full-size `U` and `V` when `true`.
+- `opts.pageOrder` — page-axis selection.
+
+## Examples
+
+### Basic Examples
+
+```ts
+pagesvd(
+  [
+    [
+      [3, 0],
+      [0, 4],
+    ],
+  ],
+  { computeUv: false }
+); // => [[4, 3]]
+```
+
+## See Also
+
+[`pageeig`](pageeig.md) is the eigenvalue family member, and `svdBatched` the batched alias.

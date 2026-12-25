@@ -18,3 +18,30 @@ pagectranspose(X: PageArrayInput, opts?: PageOrderOptions): unknown
 
 **See Also:** [`pageeig`](pageeig.md) · [`pageinv`](pageinv.md) · [`pagemldivide`](pagemldivide.md) · [`pagemrdivide`](pagemrdivide.md) · [`pagenorm`](pagenorm.md) · [`pagesvd`](pagesvd.md) · [`pagetranspose`](pagetranspose.md)
 <!-- END GENERATED -->
+
+Conjugate-transpose the 2-D pages of a stacked array.
+
+## Details
+
+- `pagectranspose(X, opts?)` conjugates and transposes each `m × n` page of the last two axes, with the page-order option of the other page functions.
+
+## Options
+
+- `opts.pageOrder` — which trailing axes count as pages (see the source type `PageOrderOptions`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+pagectranspose([
+  [
+    [1, 2],
+    [3, 4],
+  ],
+]); // => [[[1, 3], [2, 4]]]
+```
+
+## See Also
+
+[`pagetranspose`](pagetranspose.md) drops the conjugation, and `pageinv` in the same family inverts pages.

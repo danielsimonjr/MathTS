@@ -16,3 +16,31 @@ pagepinv(X: PageArrayInput, options?: PageToleranceOptions): unknown
 
 **See Also:** [`matvec`](../m-n/matvec.md) · [`multiDot`](../m-n/multiDot.md) · [`pagelsqminnorm`](pagelsqminnorm.md) · [`tensorinv`](../t-u/tensorinv.md) · [`tensorsolve`](../t-u/tensorsolve.md) · [`vecdot`](../v-w/vecdot.md) · [`vecmat`](../v-w/vecmat.md)
 <!-- END GENERATED -->
+
+Pseudoinverse of each 2-D page.
+
+## Details
+
+- `pagepinv(X, options?)` computes the Moore-Penrose pseudoinverse of each page of the last two axes; `tolerance` cuts the singular values per page.
+
+## Options
+
+- `options.tolerance` — per-page singular-value cutoff.
+- `options.pageOrder` — page-axis selection.
+
+## Examples
+
+### Basic Examples
+
+```ts
+pagepinv([
+  [
+    [2, 0],
+    [0, 4],
+  ],
+])[0]; // => [[0.5, 0], [0, 0.25]]
+```
+
+## See Also
+
+[`pagelsqminnorm`](pagelsqminnorm.md) solves with it, and `pinvh` specializes to Hermitian pages.

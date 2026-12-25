@@ -17,3 +17,32 @@ pinvh(A: ComplexOrRealMatrixInput, options?: PinvhOptions & { returnRank?: false
 
 **See Also:** [`eigBanded`](../e-f/eigBanded.md) · [`eighTridiagonal`](../e-f/eighTridiagonal.md) · [`eigvalsBanded`](../e-f/eigvalsBanded.md) · [`eigvalshTridiagonal`](../e-f/eigvalshTridiagonal.md)
 <!-- END GENERATED -->
+
+Moore-Penrose pseudoinverse of a symmetric or Hermitian matrix.
+
+## Details
+
+- `pinvh(A, options?)` inverts the nonzero eigenvalues of the (one-triangle-read) Hermitian matrix: an eigenvalue counts as zero when its magnitude is at most `atol + rtol · max|λ|` (`atol` default `0`, `rtol` default `n·eps`).
+- `returnRank: true` returns `{ B, rank }` with the count of kept eigenvalues.
+
+## Options
+
+- `options.atol` — absolute threshold (default `0`).
+- `options.rtol` — relative threshold (default `n·eps`).
+- `options.lower` — read the lower triangle (default `true`).
+- `options.returnRank` — add the rank to the result.
+
+## Examples
+
+### Basic Examples
+
+```ts
+pinvh([
+  [2, 0],
+  [0, 0],
+]); // => [[0.5, 0], [0, 0]]
+```
+
+## See Also
+
+[`pagepinv`](pagepinv.md) runs per page, and `pinv` is the general entry.

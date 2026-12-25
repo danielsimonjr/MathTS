@@ -16,3 +16,28 @@ permanent(A: LinalgMatrixInput): number
 
 **See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m-n/Minors.md) · [`Permanent`](Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`cond1`](../c-1/cond1.md)
 <!-- END GENERATED -->
+
+Compute the permanent of a square matrix.
+
+## Details
+
+- `permanent(A)` computes the matrix permanent (the determinant with the sign pattern removed) by Ryser's Gray-code formula in `O(n·2ⁿ)`; the exact routine handles orders up to `24` and throws beyond.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+permanent([
+  [1, 2],
+  [3, 4],
+]); // => 10
+```
+
+## See Also
+
+[`Permanent`](Permanent.md) is the capitalized spelling, and `det` in the bridge category carries the sign pattern.

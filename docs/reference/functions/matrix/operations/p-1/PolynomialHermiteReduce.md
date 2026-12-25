@@ -17,3 +17,28 @@ PolynomialHermiteReduce(A: PolynomialMatrixInput, options?: PolynomialMatrixOpti
 
 **See Also:** [`PolynomialHermiteDecomposition`](PolynomialHermiteDecomposition.md) · [`PolynomialSmithDecomposition`](PolynomialSmithDecomposition.md) · [`PolynomialSmithReduce`](PolynomialSmithReduce.md) · [`PopovDecomposition`](PopovDecomposition.md)
 <!-- END GENERATED -->
+
+Hermite column form of a polynomial matrix.
+
+## Details
+
+- `PolynomialHermiteReduce(A, options?)` returns the column Hermite form `H` of the polynomial matrix `A` over the polynomial ring (see [`PolynomialHermiteDecomposition`](PolynomialHermiteDecomposition.md) for the transformation and options).
+
+## Options
+
+- `options.variable` — the polynomial variable (default `'x'`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+PolynomialHermiteReduce([
+  ['x', 0],
+  [0, 'x'],
+])[0][0]; // => 'x'
+```
+
+## See Also
+
+[`PolynomialHermiteDecomposition`](PolynomialHermiteDecomposition.md) adds the transformation, and [`HermiteReduce`](../g-i/HermiteReduce.md) handles the integer ring.
