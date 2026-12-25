@@ -16,3 +16,22 @@ trigFactor(expr: string): string
 
 **See Also:** [`expToTrig`](../e-1/expToTrig.md) · [`trigExpand`](trigExpand.md) · [`trigReduce`](trigReduce.md) · [`trigToExp`](trigToExp.md)
 <!-- END GENERATED -->
+
+Factor trigonometric and hyperbolic expressions with sum-to-product identities and polynomial factorization over trigonometric atoms (Mathematica `TrigFactor`).
+
+## Details
+
+- `expr` — Expression string.
+- An expression with no applicable identity returns unchanged.
+
+## Examples
+
+### Basic Examples
+
+```ts
+trigFactor('sin(x) + cos(x)'); // => 'sin(x) + cos(x)'
+```
+
+## See Also
+
+`trigReduce` reduces products, `trigExpand` expands angles.

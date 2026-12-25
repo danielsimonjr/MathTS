@@ -18,3 +18,22 @@ polynomialQuotient(a: number[], b: VectorMatrix): OutputMatrix
 
 **See Also:** [`apart`](../a-1/apart.md) · [`cancel`](../c-1/cancel.md) · [`coefficientList`](../c-3/coefficientList.md) · [`degree`](../d-1/degree.md) · [`discriminant`](../d-1/discriminant.md) · [`factor`](../f-1/factor.md) · [`polyadd`](polyadd.md) · [`polyder`](polyder.md)
 <!-- END GENERATED -->
+
+Quotient of polynomial long division, as `[q]` where `a = q*b + r`.
+
+## Details
+
+- `a`, `b` — Dividend and divisor coefficient arrays (index = power).
+- A zero divisor throws.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polynomialQuotient([-1, 0, 1], [-1, 1]); // => [1, 1]
+```
+
+## See Also
+
+`polynomialRemainder` gives the remainder of the same division.

@@ -16,3 +16,23 @@ trigReduce(expr: string): string
 
 **See Also:** [`expToTrig`](../e-1/expToTrig.md) · [`trigExpand`](trigExpand.md) · [`trigFactor`](trigFactor.md) · [`trigToExp`](trigToExp.md)
 <!-- END GENERATED -->
+
+Reduce trigonometric and hyperbolic products and integer powers into linear combinations of multiple-angle expressions (Mathematica `TrigReduce`).
+
+## Details
+
+- `expr` — Expression string.
+- `2*sin(x)*cos(x)` reduces to the multiple-angle form `sin(2*x)`, and `sin(x)^2` becomes the first-power form `(1 - cos(2*x))/2`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+trigReduce('2*sin(x)*cos(x)'); // => 'sin(2*x)'
+trigReduce('sin(x)^2'); // => '(1 - cos(2*x))/2'
+```
+
+## See Also
+
+`trigExpand` is the reverse direction, `trigFactor` factors instead.

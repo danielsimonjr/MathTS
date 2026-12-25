@@ -23,3 +23,26 @@ polyder(a: VectorMatrix, b: readonly number[] | Float64Array | VectorMatrix, opt
 
 **See Also:** [`apart`](../a-1/apart.md) · [`cancel`](../c-1/cancel.md) · [`coefficientList`](../c-3/coefficientList.md) · [`degree`](../d-1/degree.md) · [`discriminant`](../d-1/discriminant.md) · [`factor`](../f-1/factor.md) · [`polyadd`](polyadd.md) · [`polymul`](polymul.md)
 <!-- END GENERATED -->
+
+Derivative of a polynomial in ascending power order, with optional order, scale, and product/quotient derivative forms.
+
+## Details
+
+- `c` — Coefficient array in ascending order, as `numpy.polynomial.polynomial.polyder`.
+- `m`, `scl` — Differentiate `m` times (default 1) and scale each step by `scl`: `polyder(c, m, scl)`.
+- `options` — `{ m, scl, axis, order }`; `order: 'descending'` reads the legacy `numpy.polyder` / MATLAB [`polyder`](polyder.md) convention.
+- Two polynomial arguments give the derivative of the product; `{ quotient: true }` returns `{ numerator, denominator }` for the quotient rule.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polyder([1, 2, 3]); // => [2, 6]
+polyder([1, 2, 3, 4], 2, 3); // => [54, 216]
+polyder([1, 1], [2, 3]); // => [5, 6]
+```
+
+## See Also
+
+[`polyval`](../p-3/polyval.md) evaluates, [`polymul`](polymul.md) multiplies, [`polyder`](polyder.md) with two arguments differentiates a product.
