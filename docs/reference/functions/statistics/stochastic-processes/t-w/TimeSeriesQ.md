@@ -16,3 +16,23 @@ TimeSeriesQ(x: unknown): x is TimeSeriesData<unknown>
 
 **See Also:** [`TimeSeriesMap`](TimeSeriesMap.md) · [`TimeSeriesMapThread`](TimeSeriesMapThread.md) · [`TimeSeriesRescale`](TimeSeriesRescale.md) · [`TimeSeriesShift`](TimeSeriesShift.md) · [`TimeSeriesThread`](TimeSeriesThread.md) · [`TimeSeriesWindow`](TimeSeriesWindow.md)
 <!-- END GENERATED -->
+
+Tests whether a value is a valid time series object.
+
+## Details
+
+- `TimeSeriesQ(x)` returns `true` exactly when `x` is a `TimeSeries` object whose `values` array matches a `timestamps` array of finite, non-decreasing numbers, one value per time.
+- Event series, ensembles, plain arrays and all other values are `false`; the function never throws.
+
+## Examples
+
+### Basic Examples
+
+```ts
+TimeSeriesQ(TimeSeries([1, 2])); // => true
+TimeSeriesQ([1, 2]); // => false
+```
+
+## See Also
+
+`TimeSeries` builds the objects this predicate accepts.
