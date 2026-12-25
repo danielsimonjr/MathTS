@@ -92,7 +92,10 @@ const END = '<!-- END GENERATED -->';
  * the listed-name gate of the
  * statistics categories: a wave-6 statistics record whose public listing sits under
  * `@danielsimonjr/mathts-functions` now pages through the functions-export set (see
- * {@link selectedFunctions}).
+ * {@link selectedFunctions}). That wave also pages the worker-pool surface
+ * of `@danielsimonjr/mathts-parallel` as `parallel/workerpool`, which joins {@link CATEGORIES}
+ * and {@link PACKAGE_ROOT_PAGED_CATEGORIES}, so the package-root-only records of the
+ * worker-pool surface take their pages.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -196,6 +199,7 @@ export const CATEGORIES = [
   'plot/three',
   'plot/render',
   'autograd/(root)',
+  'parallel/workerpool',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -321,8 +325,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * another record of any package already pages (a wave's `functionsExport` selection, for
  * example the type guards of `core/typed-function` that `core/type-guards` and other
  * categories page, or a functions-export record of another package such as `norm2` of
- * `functions/typed`) is skipped. {@link selectedFunctions} does the skip, and the pages
- * root stays name-unique — the invariant the public API index's plain-name fallback
+ * `functions/typed`, or the `initializePool` / `terminatePool` of `arithmetic/arith-dispatch`,
+ * which page the same-named parallel `workerpool` records' names from there, so those two
+ * parallel records take no page) is skipped. {@link selectedFunctions} does the skip, and the
+ * pages root stays name-unique — the invariant the public API index's plain-name fallback
  * (`buildPageIndexMap`) depends on.
  */
 /**
@@ -361,6 +367,7 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'core/types',
   ...PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
   'autograd/(root)',
+  'parallel/workerpool',
 ]);
 
 /** File holding the package-root names each wave pages, keyed by workspace directory. */
@@ -641,6 +648,12 @@ export function pagePairIndex(pagesRoot = PAGES_ROOT) {
  * `@danielsimonjr/mathts-wasm`) is resolved first, by {@link resolveUnresolvedRecord}: the
  * public API index lists the name under one package section, and the record pages as a
  * package-root export of that package.
+ *
+ * A package-root record of a pair in {@link PACKAGE_ROOT_PAGED_CATEGORIES} whose name another
+ * package already exposes through the functions export is skipped: that name pages from its
+ * owning package's record, the public name takes one page, and the API.md rows keep linking
+ * there (`initializePool` and `terminatePool` — the arithmetic `arith-dispatch` records page
+ * them; the same-named parallel `workerpool` records of a different pool add none).
  *
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per

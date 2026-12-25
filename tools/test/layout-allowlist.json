@@ -1909,7 +1909,7 @@
       ]
     },
     "workerpool": {
-      "reason": "Sources, tests, benchmarks and the wave-7 reference pages of the worker pool (formerly the workerpool package) share the name (#3020 wave 7).",
+      "reason": "Sources, tests, benchmarks and the wave-7 reference pages of the worker pool (formerly the workerpool package): docs/reference/functions/parallel/workerpool holds the pages (#3020 wave 7).",
       "paths": [
         "docs/reference/functions/parallel/workerpool",
         "parallel/src/workerpool",
