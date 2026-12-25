@@ -14,7 +14,7 @@
 spearmanr(x: Vec | VectorMatrix, y: Vec | VectorMatrix): CorrelationTestResult
 ```
 
-**See Also:** [`kendalltau`](../a-n/kendalltau.md) · [`linregress`](../a-n/linregress.md) · [`pearsonr`](pearsonr.md)
+**See Also:** [`kendallTauTest`](../a-n/kendallTauTest.md) · [`kendalltau`](../a-n/kendalltau.md) · [`linregress`](../a-n/linregress.md) · [`pearsonr`](pearsonr.md)
 <!-- END GENERATED -->
 
 Spearman rank correlation with a two-tailed t-test p-value (the SciPy name).
