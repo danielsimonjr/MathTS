@@ -23,6 +23,7 @@ import {
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
   loadInventory,
+  loadPublicApiEntries,
   loadPublicApiNames,
   renderFactsBlock,
   selectedFunctions,
@@ -154,6 +155,10 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 42,
   'statistics/spatial-clustering': 61,
+  'compat/(root)': 1,
+  'compat/factories': 12,
+  'compat/fraction': 1,
+  'compat/linear-algebra': 1,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -496,6 +501,7 @@ test('checkPages reports nothing when the committed pages are in sync', async ()
 function packageRootRecord({ name = 'matMul', pkg = 'matrix', cat = '(root)' } = {}) {
   return {
     classification: 'function',
+    kind: 'function',
     surfaces: {
       functionsExport: false,
       expressionScope: false,
@@ -513,25 +519,32 @@ function packageRootRecord({ name = 'matMul', pkg = 'matrix', cat = '(root)' } =
 test('a package-root record is paged only through the public-API-only category rule', () => {
   const inventory = { records: [packageRootRecord()], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-matrix', new Set(['matMul'])]]);
+  const apiEntries = new Map([
+    ['@danielsimonjr/mathts-matrix', new Map([['matMul', 'function']])],
+  ]);
 
-  // Wave 7 adds no pair: a package-root-only record stays out of the pages even though its
-  // package/category pair is already covered.
-  deepEqual(selectedFunctions(inventory, apiNames), []);
+  // Wave 7 adds no pair outside the compat set: a package-root-only record pages only when
+  // its pair joins the wave-7 set.
+  deepEqual(selectedFunctions(inventory, apiNames, apiEntries), []);
 
   PACKAGE_ROOT_PAGED_CATEGORIES.add('matrix/(root)');
   try {
     deepEqual(
-      selectedFunctions(inventory, apiNames).map((r) => r.name),
+      selectedFunctions(inventory, apiNames, apiEntries).map((r) => r.name),
       ['matMul'],
       'a listed name of a public-API-only category gets its page'
     );
     deepEqual(
-      selectedFunctions(inventory, new Map([['@danielsimonjr/mathts-matrix', new Set()]])),
+      selectedFunctions(
+        inventory,
+        new Map([['@danielsimonjr/mathts-matrix', new Set()]]),
+        apiEntries
+      ),
       [],
       'a name docs/api/API.md does not list for the package gets no page'
     );
     deepEqual(
-      selectedFunctions(inventory, new Map()),
+      selectedFunctions(inventory, new Map(), new Map()),
       [],
       'an unreadable API index pages nothing from that category'
     );
@@ -543,7 +556,7 @@ test('a package-root record is paged only through the public-API-only category r
   // says, so an earlier wave never loses a page.
   const exported = { ...packageRootRecord(), surfaces: { functionsExport: true } };
   deepEqual(
-    selectedFunctions({ records: [exported], aliases: [] }, new Map()).map((r) => r.name),
+    selectedFunctions({ records: [exported], aliases: [] }, new Map(), new Map()).map((r) => r.name),
     ['matMul']
   );
 });
@@ -570,7 +583,14 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  // The wave-7 package-root set holds the four compat pairs, every pair also in CATEGORIES.
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'compat/(root)',
+    'compat/factories',
+    'compat/fraction',
+    'compat/linear-algebra',
+  ]);
+  for (const pair of PACKAGE_ROOT_PAGED_CATEGORIES) ok(CATEGORIES.includes(pair), pair);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -740,6 +760,151 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // (366 pages) sit inside it, so they add nothing here; wave 7 adds the 15 compat
+  // package-root pages: 4486 + 767 + 286 + 143 + 15 = 5697.
+  equal(outside.length, 5697);
+});
+
+// ---------------------------------------------------------------------------
+// Wave 7: the compat package-root pages (#3020).
+// ---------------------------------------------------------------------------
+
+/** A compat package-root record shaped like the committed inventory's. */
+function compatRootRecord({
+  name,
+  cat = 'factories',
+  classification = 'function',
+  kind = 'function',
+  functionsExport = false,
+  ...rest
+}) {
+  return {
+    classification,
+    kind,
+    name,
+    package: 'compat',
+    category: cat,
+    sourceFile: `compat/src/${cat}.ts`,
+    signatures: ['(x: unknown): unknown'],
+    surfaces: { functionsExport, expressionScope: false, compatAll: false, packageRoot: true },
+    ...rest,
+  };
+}
+
+/** The name→kind map `loadPublicApiEntries` builds, shaped for one compat section. */
+function compatApiEntries(rows) {
+  return new Map([['@danielsimonjr/mathts-compat', new Map(Object.entries(rows))]]);
+}
+
+test('selectedFunctions pages the 15 listed compat names, and no other compat record', () => {
+  const inventory = loadInventory();
+  const compat = selectedFunctions(inventory).filter((r) => r.package === 'compat');
+  deepEqual(
+    compat.map((r) => `${r.category}/${r.name}`).sort(),
+    [
+      '(root)/create',
+      'factories/compatFractionToCoreFraction',
+      'factories/compile',
+      'factories/coreFractionToCompatFraction',
+      'factories/coreFractionToMathjs',
+      'factories/evaluateWithOptions',
+      'factories/factory',
+      'factories/isBigNumber_',
+      'factories/isComplex_',
+      'factories/isFraction_',
+      'factories/isNumber_',
+      'factories/mathjsToCoreFraction',
+      'factories/parserWithOptions',
+      'fraction/isCompatFractionValue',
+      'linear-algebra/expm',
+    ]
+  );
+});
+
+test('a package-root alias record pages only when the index lists the name as callable', () => {
+  // compat's `factory` export is classified `alias` (its declared name is `compatFactory`),
+  // and its page comes from that record. compat's `BigNumber` class alias carries the same
+  // record shape, but the index lists the name as `alias`, so it pages nothing.
+  const inventory = {
+    records: [
+      compatRootRecord({
+        name: 'factory',
+        classification: 'alias',
+        aliasOf: 'compatFactory',
+        canonicalName: 'compatFactory',
+      }),
+      compatRootRecord({
+        name: 'BigNumber',
+        classification: 'alias',
+        aliasOf: 'compatBigNumber',
+        canonicalName: 'compatBigNumber',
+      }),
+    ],
+    aliases: [],
+  };
+  const apiEntries = compatApiEntries({
+    factory: 'function',
+    BigNumber: 'alias',
+  });
+  deepEqual(
+    selectedFunctions(inventory, loadPublicApiNames(), apiEntries).map((r) => r.name),
+    ['factory']
+  );
+});
+
+test('a name an earlier wave paged never takes a second package-root page', () => {
+  // compat re-exports `evaluate` under its package root, but the functions export of the
+  // same name holds the committed page, so the compat record pages nothing.
+  const inventory = {
+    records: [
+      compatRootRecord({ name: 'evaluate' }),
+      makeRecord({
+        name: 'evaluate',
+        pkg: 'functions',
+        cat: 'support',
+        file: 'f.ts',
+      }),
+    ],
+    aliases: [],
+  };
+  const apiEntries = compatApiEntries({ evaluate: 'function' });
+  const apiNames = new Map([['@danielsimonjr/mathts-compat', new Set(['evaluate'])]]);
+  deepEqual(
+    selectedFunctions(inventory, apiNames, apiEntries).map((r) => `${r.package}/${r.name}`),
+    ['functions/evaluate']
+  );
+});
+
+test('loadPublicApiEntries reads the kind column of every listed name', () => {
+  const apiPath = join(tmpdir(), `w7-entries-${process.pid}.md`);
+  writeFileSync(
+    apiPath,
+    [
+      '# API',
+      '',
+      '## @danielsimonjr/mathts-compat',
+      '',
+      '### (root) (2)',
+      '',
+      '- [`create`](compat.md) · function · `(factories?: CompatFactoryInput): DefaultInstance`',
+      '- [`BIGNUMBER_E`](compat.md) · constant',
+      '',
+      '### dispatch (1)',
+      '',
+      '- [`DenseMatrix`](compat.md) · alias · `new (rows: number): DenseMatrix`',
+    ].join('\n')
+  );
+  try {
+    const entries = loadPublicApiEntries(apiPath);
+    deepEqual(
+      [...entries.get('@danielsimonjr/mathts-compat').entries()],
+      [
+        ['create', 'function'],
+        ['BIGNUMBER_E', 'constant'],
+        ['DenseMatrix', 'alias'],
+      ]
+    );
+  } finally {
+    rmSync(apiPath, { force: true });
+  }
 });

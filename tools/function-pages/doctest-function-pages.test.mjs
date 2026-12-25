@@ -29,6 +29,7 @@ import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
+import * as compat from '@danielsimonjr/mathts-compat';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
@@ -70,6 +71,11 @@ const trigFactories = Object.fromEntries(
 );
 
 const scope = {
+  // compat first: the compat namespace adds its mathjs-shaped exports to the scope, but the
+  // native surfaces spread after it keep every earlier-wave example bound to the value the
+  // page documents (an example that needs the compat value destructures it from `compat`).
+  compat,
+  ...compat,
   ...coreInternal,
   ...coreFactorySubstrate,
   ...coreSpecial,

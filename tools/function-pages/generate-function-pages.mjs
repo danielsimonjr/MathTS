@@ -142,6 +142,10 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'compat/(root)',
+  'compat/factories',
+  'compat/fraction',
+  'compat/linear-algebra',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -231,8 +235,16 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
  * so this wave adds no page. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ *
+ * Wave 7 lists the four compat pairs: `compat/(root)`, `compat/factories`,
+ * `compat/fraction` and `compat/linear-algebra`.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'compat/(root)',
+  'compat/factories',
+  'compat/fraction',
+  'compat/linear-algebra',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -252,20 +264,44 @@ const API_DOC = join(REPO, 'docs', 'api', 'API.md');
  */
 export function loadPublicApiNames(apiPath = API_DOC) {
   const byPackage = new Map();
+  for (const [pkg, entries] of loadPublicApiEntries(apiPath)) {
+    byPackage.set(pkg, new Set(entries.keys()));
+  }
+  return byPackage;
+}
+
+/**
+ * Reads the kind `docs/api/API.md` prints for each listed name of a package.
+ *
+ * The entry line's kind column is the display kind of the record the index read for that
+ * package: `function`, `type-guard`, `alias`, `constant` and so on. A wave-7 package-root
+ * record pages only when the index lists its name with the callable kinds, because an
+ * `alias` row is a re-export of a value another package's page already documents (compat's
+ * `BigNumber`, `apply`, `log`, `typed`), and a `constant` or a class row is not a function
+ * page.
+ *
+ * @param {string} [apiPath] - Absolute path of the generated API index.
+ * @returns {Map<string, Map<string, string>>} package name → listed name → kind.
+ */
+export function loadPublicApiEntries(apiPath = API_DOC) {
+  const byPackage = new Map();
   let pkg = null;
   for (const line of readFileSync(apiPath, 'utf8').split('\n')) {
     const heading = line.match(/^## (\S+)/);
     if (heading) {
       pkg = heading[1];
-      if (!byPackage.has(pkg)) byPackage.set(pkg, new Set());
+      if (!byPackage.has(pkg)) byPackage.set(pkg, new Map());
       continue;
     }
     if (!pkg) continue;
-    const entry = line.match(/^- \[`([^`]+)`\]\(/);
-    if (entry) byPackage.get(pkg).add(entry[1]);
+    const entry = line.match(/^- \[`([^`]+)`\]\(([^)]*)\)[^·]*·\s*(\S+)/);
+    if (entry) byPackage.get(pkg).set(entry[1], entry[3]);
   }
   return byPackage;
 }
+
+/** The kinds of a listed name that put it on a function page. */
+const PAGED_KINDS = new Set(['function', 'type-guard']);
 
 /** Committed output document of `tools/generate-public-api-index.mjs`, parsed at runtime. */
 const API_MD = join(REPO, 'docs', 'api', 'API.md');
@@ -335,6 +371,15 @@ export function apiRootExportNames(npmName, sections) {
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
  * pair is the precedent).
  *
+ * A wave-7 package-root pair selects the records of its package-root surface that no earlier
+ * wave put on a page: the names of the functions-export records that {@link CATEGORIES}
+ * covers are already paged from their own package, and a same-named package-root record adds
+ * nothing. The `publicApiNames` look-up binds the choice, as for every wave-6 pair. The
+ * compat categories also accept an alias-classified record whose {@link kind} is `function`
+ * or `type-guard` (compat's `factory` is the compat-named re-export of the factory helper
+ * `compatFactory`, classified `alias` because its declared name differs from the export), the
+ * only alias surface a package-root pair pages.
+ *
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
  *   package, from {@link loadPublicApiNames}.
@@ -344,19 +389,38 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
-  return inventory.records.filter((r) => {
+  const entries = loadPublicApiEntries();
+  const listedIn = (record) =>
+    publicApiNames.get(packageNpmName(record.package))?.has(record.name) === true;
+  const listedCallable = (record) => {
+    if (!listedIn(record)) return false;
+    const kind = entries.get(packageNpmName(record.package))?.get(record.name);
+    return PAGED_KINDS.has(kind);
+  };
+
+  // The functions-export selection, exactly as every earlier wave built it.
+  const normal = inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
     if (r.classification !== 'function' || !wanted.has(pair)) return false;
-    if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
-      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
-      if (!listed) return false;
+    if (publicApiOnly.has(pair)) {
+      if (!listedIn(r)) return false;
     }
-    const paged =
-      r.surfaces?.functionsExport === true ||
-      (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
-    if (!paged) return false;
+    if (!r.surfaces?.functionsExport) return false;
     return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
   });
+  const normalNames = new Set(normal.map((r) => r.name));
+
+  // The wave-7 package-root selection: a record of the package-root surface that carries no
+  // name an earlier wave already paged, and whose name the index lists as callable.
+  const rootPaged = inventory.records.filter((r) => {
+    const pair = `${r.package}/${r.category}`;
+    if (!wanted.has(pair) || !packageRootPaged.has(pair)) return false;
+    if (r.surfaces?.packageRoot !== true) return false;
+    if (r.kind !== 'function' && r.kind !== 'type-guard') return false;
+    if (normalNames.has(r.name)) return false;
+    return listedCallable(r);
+  });
+  return [...normal, ...rootPaged];
 }
 
 /**
