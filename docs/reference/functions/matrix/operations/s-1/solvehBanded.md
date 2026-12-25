@@ -16,7 +16,7 @@ solvehBanded(ab: readonly (readonly number[])[], b: readonly (readonly number[])
 solvehBanded(ab: ComplexOrRealMatrixInput, b: NestedScalars, options?: SolvehBandedOptions): NestedRealOrComplex
 ```
 
-**See Also:** [`matmulToeplitz`](../m-n/matmulToeplitz.md) · [`solveCirculant`](solveCirculant.md)
+**See Also:** [`matmulToeplitz`](../m/matmulToeplitz.md) · [`solveCirculant`](solveCirculant.md)
 <!-- END GENERATED -->
 
 Solve a Hermitian positive-definite banded system (upper-stored bands).

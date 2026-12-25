@@ -12,3 +12,10 @@
   records page only as type-guards, and `create*` factories never page in these pairs;
   every `// =>` value computed against the built packages; layout allowlist updated for the
   new bucket names.
+
+- Wave 7 units lane merge 4 (`d8acc34fa`, the matrix wave): the four matrix pairs join
+  `PACKAGE_ROOT_PAGED_CATEGORIES` beside the units pairs, the two-pass selection keeps the
+  `pagePairIndex` still-unlinked gate and the units alias-type-guard filter, `writePage`
+  keeps the prose-carry path, `docs/api/API.md` keeps all 6,627 of origin/main's
+  `reference/functions/` detail links beside the units links, and the outside-pages count
+  becomes 5,859 (main's 5,858 + `isUnitValue`).

@@ -15,7 +15,7 @@ vecmat(x: readonly number[] | Float64Array, A: readonly (readonly number[])[]): 
 vecmat(x: PageArrayInput | Float64Array, A: PageArrayInput): unknown
 ```
 
-**See Also:** [`matvec`](../m-n/matvec.md) · [`multiDot`](../m-n/multiDot.md) · [`pagelsqminnorm`](../p-1/pagelsqminnorm.md) · [`pagepinv`](../p-1/pagepinv.md) · [`tensorinv`](../t-u/tensorinv.md) · [`tensorsolve`](../t-u/tensorsolve.md) · [`vecdot`](vecdot.md)
+**See Also:** [`matvec`](../m/matvec.md) · [`multiDot`](../m/multiDot.md) · [`pagelsqminnorm`](../p-1/pagelsqminnorm.md) · [`pagepinv`](../p-1/pagepinv.md) · [`tensorinv`](../t-u/tensorinv.md) · [`tensorsolve`](../t-u/tensorsolve.md) · [`vecdot`](vecdot.md)
 <!-- END GENERATED -->
 
 Vector-matrix product `xᴴ·A` (conjugating the vector).
@@ -44,4 +44,4 @@ vecmat(
 
 ## See Also
 
-[`vecdot`](vecdot.md) is the vector-vector case, and [`matvec`](../m-n/matvec.md) in this category applies from the left.
+[`vecdot`](vecdot.md) is the vector-vector case, and [`matvec`](../m/matvec.md) in this category applies from the left.

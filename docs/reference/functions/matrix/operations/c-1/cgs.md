@@ -14,7 +14,7 @@
 cgs(A: SparseOperatorInput, b: readonly number[], opts?: SparseKrylovOptions): SparseKrylovResult
 ```
 
-**See Also:** [`bicg`](../a-b/bicg.md) · [`bicgstabl`](../a-b/bicgstabl.md) · [`gcrotmk`](../g-i/gcrotmk.md) · [`lgmres`](../j-l/lgmres.md) · [`lsmr`](../j-l/lsmr.md) · [`lsqr`](../j-l/lsqr.md) · [`pcg`](../p-1/pcg.md) · [`qmr`](../q-r/qmr.md)
+**See Also:** [`bicg`](../a-b/bicg.md) · [`bicgstabl`](../a-b/bicgstabl.md) · [`gcrotmk`](../f-h/gcrotmk.md) · [`lgmres`](../l/lgmres.md) · [`lsmr`](../l/lsmr.md) · [`lsqr`](../l/lsqr.md) · [`pcg`](../p-1/pcg.md) · [`qmr`](../q-r/qmr.md)
 <!-- END GENERATED -->
 
 Solve a linear system with the conjugate-gradient-squared method.

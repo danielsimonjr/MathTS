@@ -15,7 +15,7 @@ pinvh(A: ComplexOrRealMatrixInput, options: PinvhOptions & { returnRank: true; }
 pinvh(A: ComplexOrRealMatrixInput, options?: PinvhOptions & { returnRank?: false; }): number[][] | Complex[][]
 ```
 
-**See Also:** [`eigBanded`](../e-f/eigBanded.md) · [`eighTridiagonal`](../e-f/eighTridiagonal.md) · [`eigvalsBanded`](../e-f/eigvalsBanded.md) · [`eigvalshTridiagonal`](../e-f/eigvalshTridiagonal.md)
+**See Also:** [`eigBanded`](../e/eigBanded.md) · [`eighTridiagonal`](../e/eighTridiagonal.md) · [`eigvalsBanded`](../e/eigvalsBanded.md) · [`eigvalshTridiagonal`](../e/eigvalshTridiagonal.md)
 <!-- END GENERATED -->
 
 Moore-Penrose pseudoinverse of a symmetric or Hermitian matrix.
