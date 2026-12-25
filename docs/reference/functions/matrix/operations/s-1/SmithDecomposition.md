@@ -16,3 +16,29 @@ SmithDecomposition(A: IntegerMatrixInput): SmithDecompositionResult
 
 **See Also:** [`HermiteDecomposition`](../g-i/HermiteDecomposition.md) · [`HermiteReduce`](../g-i/HermiteReduce.md) · [`SmithReduce`](SmithReduce.md)
 <!-- END GENERATED -->
+
+Two-sided diagonal (Smith) form of an integer matrix.
+
+## Details
+
+- `SmithDecomposition(A)` returns `{ U, S, V }` with `U·A·V = S` diagonal over the integers: `U` and `V` unimodular and `S` holding the invariant factors (each dividing the next) with big-int entries.
+- Integer input required; the exact big-int arithmetic never rounds.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+SmithDecomposition([
+  [4, 0],
+  [0, 6],
+]).S; // => [[2n, 0n], [0n, 12n]]
+```
+
+## See Also
+
+[`SmithReduce`](SmithReduce.md) returns only the diagonal, and [`HermiteDecomposition`](../g-i/HermiteDecomposition.md) gives the one-sided form.

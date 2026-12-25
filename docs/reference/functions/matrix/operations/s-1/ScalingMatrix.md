@@ -16,3 +16,26 @@ ScalingMatrix(s: SpecialMatrixVectorInput | number, v?: SpecialMatrixVectorInput
 
 **See Also:** [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) · [`BlockUpperTriangularMatrix`](../a-b/BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../g-i/HermitianMatrix.md) · [`JordanMatrix`](../j-l/JordanMatrix.md) · [`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../o/OrthogonalMatrix.md) · [`PermutationMatrix`](../p-1/PermutationMatrix.md)
 <!-- END GENERATED -->
+
+Build the diagonal scaling matrix of a vector of factors.
+
+## Details
+
+- `ScalingMatrix([s1, ..., sn])` returns the diagonal matrix `diag(s1, ..., sn)`; `ScalingMatrix(s, v)` scales by the factor `s` along the nonzero direction `v` and fixes its orthogonal complement, as `I + (s-1)·v·vᵀ / (vᵀ·v)`.
+- A scalar `s` without `v` throws (the single-argument form requires the factor list).
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ScalingMatrix([2, 3]); // => [[2, 0], [0, 3]]
+```
+
+## See Also
+
+[`ShearingMatrix`](ShearingMatrix.md) and [`ReflectionMatrix`](../q-r/ReflectionMatrix.md) build the other elementary transforms.

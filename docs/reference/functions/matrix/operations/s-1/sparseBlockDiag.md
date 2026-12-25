@@ -16,3 +16,32 @@ sparseBlockDiag(matrices: readonly SparseMatrixInput[]): SparseMatrix
 
 **See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](spalloc.md) · [`sparseBmat`](sparseBmat.md) · [`sparseEye`](sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
 <!-- END GENERATED -->
+
+Stack matrices into one sparse block-diagonal matrix.
+
+## Details
+
+- `sparseBlockDiag(matrices)` builds the sparse block-diagonal matrix with each input along the diagonal in order; `null` and empty inputs are not allowed here (unlike `sparseBmat`), and an empty list gives a 0 × 0 matrix.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const s = sparseBlockDiag([
+  [
+    [1, 0],
+    [0, 2],
+  ],
+  [[3]],
+]);
+s.toArray(); // => [[1, 0, 0], [0, 2, 0], [0, 0, 3]]
+```
+
+## See Also
+
+[`sparseBmat`](sparseBmat.md) lays out a full block grid, and `BlockLowerTriangularMatrix` builds dense block triangles.

@@ -16,3 +16,26 @@ spalloc(m: number, n: number, nzmax?: number): SparseMatrix
 
 **See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`sparseBlockDiag`](sparseBlockDiag.md) · [`sparseBmat`](sparseBmat.md) · [`sparseEye`](sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
 <!-- END GENERATED -->
+
+Allocate an empty sparse matrix of given shape.
+
+## Details
+
+- `spalloc(m, n, nzmax?)` returns an `m × n` zero `SparseMatrix`, reserving `nzmax` slots logically; the shape must be nonnegative and `nzmax` a nonnegative integer.
+
+## Options
+
+- `nzmax` — reserved nonzero capacity (default `0`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+const s = spalloc(3, 4, 5);
+typeof s; // => 'object'
+```
+
+## See Also
+
+`sparseEye` and `diags` build populated sparse matrices directly.
