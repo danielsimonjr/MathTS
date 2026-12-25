@@ -17,6 +17,7 @@ Generated index of every function in this category. See
 - [`geometricPMF`](b-s/geometricPMF.md)
 - [`jsDivergence`](b-s/jsDivergence.md)
 - [`kldivergence`](b-s/kldivergence.md)
+- [`logSoftmax`](b-s/logSoftmax.md)
 - [`mad`](b-s/mad.md)
 - [`median`](b-s/median.md)
 - [`mode`](b-s/mode.md)

@@ -162,7 +162,6 @@ Generated index of every function in this category. See
 ## d-l
 
 - [`div_f64`](d-l/div_f64.md)
-- [`erfi`](d-l/erfi.md)
 - [`exp_f64`](d-l/exp_f64.md)
 - [`expm1_f64`](d-l/expm1_f64.md)
 - [`floor_f64`](d-l/floor_f64.md)

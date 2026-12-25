@@ -190,7 +190,6 @@
     "elliptic_f_incomplete_f64",
     "elliptic_k_f64",
     "elliptic_pi_incomplete_f64",
-    "erfi",
     "exp_f64",
     "expm1_f64",
     "floor_f64",
