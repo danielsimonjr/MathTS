@@ -5471,401 +5471,401 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### special (395)
 
-- [`agm`](functions.md) · function · `(a: number, b: number): number`
-- [`AiryAiZero`](functions.md) · function · `(k: number, x0?: number): number`
-- [`AiryBiZero`](functions.md) · function · `(k: number, x0?: number): number`
-- [`aiZeros`](functions.md) · function · `(nt: number): AiZeros`
-- [`AngerJ`](functions.md) · function · `(nu: number, z: number): number`
-- [`AppellF1`](functions.md) · function · `(a: number, b1: number, b2: number, c: number, x: Scalar, y: Scalar): Scalar`
-- [`AppellF2`](functions.md) · function · `(a: number, b1: number, b2: number, c1: number, c2: number, x: Scalar, y: Scalar): Scalar`
-- [`AppellF3`](functions.md) · function · `(a1: number, a2: number, b1: number, b2: number, c: number, x: Scalar, y: Scalar): Scalar`
-- [`AppellF4`](functions.md) · function · `(a: number, b: number, c1: number, c2: number, x: Scalar, y: Scalar): Scalar`
-- [`ArithmeticGeometricMean`](functions.md) · function · `(a: number, b: number): number`
-- [`assocLaguerre`](functions.md) · function · `(x: number, n: number, k?: number): number`
-- [`assocLegendrePAll`](functions.md) · function · `(n: number, m: number, z: number, options?: AssocLegendrePAllOptions): number[][][]`
-- [`barnesG`](functions.md) · function · `(z: f64): f64`
-- [`beip`](functions.md) · function · `(x: number): number`
-- [`beipZeros`](functions.md) · function · `(nt: number): number[]`
-- [`beiZeros`](functions.md) · function · `(nt: number): number[]`
-- [`bernoulliPolynomial`](functions.md) · function · `(n: number, x: number): number`
-- [`berp`](functions.md) · function · `(x: number): number`
-- [`berpZeros`](functions.md) · function · `(nt: number): number[]`
-- [`berZeros`](functions.md) · function · `(nt: number): number[]`
-- [`besselJZeros`](functions.md) · function · `(nu: number, k: number): number[]`
-- [`besselpoly`](functions.md) · function · `(a: number, lmb: number, nu: number): number`
-- [`BesselYZero`](functions.md) · function · `(nu: number, k: number): number`
-- [`BilateralHypergeometricPFQ`](functions.md) · function · `(a: readonly number[], b: readonly number[], z: number): number`
-- [`biZeros`](functions.md) · function · `(nt: number): BiZeros`
-- [`boxcox1p`](functions.md) · function · `(x: number, lmbda: number): number`
-- [`boxcoxTransform`](functions.md) · function · `(x: number, lmbda: number): number`
-- [`carlsonRE`](functions.md) · function · `(x: number, y: number): number`
-- [`carlsonRG`](functions.md) · function · `(x: number, y: number, z: number): number`
-- [`carlsonRK`](functions.md) · function · `(x: number, y: number): number`
-- [`carlsonRM`](functions.md) · function · `(x: number, y: number, rho: number): number`
+- [`agm`](../reference/functions/functions/special/a/agm.md) · function · `(a: number, b: number): number`
+- [`AiryAiZero`](../reference/functions/functions/special/a/AiryAiZero.md) · function · `(k: number, x0?: number): number`
+- [`AiryBiZero`](../reference/functions/functions/special/a/AiryBiZero.md) · function · `(k: number, x0?: number): number`
+- [`aiZeros`](../reference/functions/functions/special/a/aiZeros.md) · function · `(nt: number): AiZeros`
+- [`AngerJ`](../reference/functions/functions/special/a/AngerJ.md) · function · `(nu: number, z: number): number`
+- [`AppellF1`](../reference/functions/functions/special/a/AppellF1.md) · function · `(a: number, b1: number, b2: number, c: number, x: Scalar, y: Scalar): Scalar`
+- [`AppellF2`](../reference/functions/functions/special/a/AppellF2.md) · function · `(a: number, b1: number, b2: number, c1: number, c2: number, x: Scalar, y: Scalar): Scalar`
+- [`AppellF3`](../reference/functions/functions/special/a/AppellF3.md) · function · `(a1: number, a2: number, b1: number, b2: number, c: number, x: Scalar, y: Scalar): Scalar`
+- [`AppellF4`](../reference/functions/functions/special/a/AppellF4.md) · function · `(a: number, b: number, c1: number, c2: number, x: Scalar, y: Scalar): Scalar`
+- [`ArithmeticGeometricMean`](../reference/functions/functions/special/a/ArithmeticGeometricMean.md) · function · `(a: number, b: number): number`
+- [`assocLaguerre`](../reference/functions/functions/special/a/assocLaguerre.md) · function · `(x: number, n: number, k?: number): number`
+- [`assocLegendrePAll`](../reference/functions/functions/special/a/assocLegendrePAll.md) · function · `(n: number, m: number, z: number, options?: AssocLegendrePAllOptions): number[][][]`
+- [`barnesG`](../reference/functions/functions/special/b/barnesG.md) · function · `(z: f64): f64`
+- [`beip`](../reference/functions/functions/special/b/beip.md) · function · `(x: number): number`
+- [`beipZeros`](../reference/functions/functions/special/b/beipZeros.md) · function · `(nt: number): number[]`
+- [`beiZeros`](../reference/functions/functions/special/b/beiZeros.md) · function · `(nt: number): number[]`
+- [`bernoulliPolynomial`](../reference/functions/functions/special/b/bernoulliPolynomial.md) · function · `(n: number, x: number): number`
+- [`berp`](../reference/functions/functions/special/b/berp.md) · function · `(x: number): number`
+- [`berpZeros`](../reference/functions/functions/special/b/berpZeros.md) · function · `(nt: number): number[]`
+- [`berZeros`](../reference/functions/functions/special/b/berZeros.md) · function · `(nt: number): number[]`
+- [`besselJZeros`](../reference/functions/functions/special/b/besselJZeros.md) · function · `(nu: number, k: number): number[]`
+- [`besselpoly`](../reference/functions/functions/special/b/besselpoly.md) · function · `(a: number, lmb: number, nu: number): number`
+- [`BesselYZero`](../reference/functions/functions/special/b/BesselYZero.md) · function · `(nu: number, k: number): number`
+- [`BilateralHypergeometricPFQ`](../reference/functions/functions/special/b/BilateralHypergeometricPFQ.md) · function · `(a: readonly number[], b: readonly number[], z: number): number`
+- [`biZeros`](../reference/functions/functions/special/b/biZeros.md) · function · `(nt: number): BiZeros`
+- [`boxcox1p`](../reference/functions/functions/special/b/boxcox1p.md) · function · `(x: number, lmbda: number): number`
+- [`boxcoxTransform`](../reference/functions/functions/special/b/boxcoxTransform.md) · function · `(x: number, lmbda: number): number`
+- [`carlsonRE`](../reference/functions/functions/special/c/carlsonRE.md) · function · `(x: number, y: number): number`
+- [`carlsonRG`](../reference/functions/functions/special/c/carlsonRG.md) · function · `(x: number, y: number, z: number): number`
+- [`carlsonRK`](../reference/functions/functions/special/c/carlsonRK.md) · function · `(x: number, y: number): number`
+- [`carlsonRM`](../reference/functions/functions/special/c/carlsonRM.md) · function · `(x: number, y: number, rho: number): number`
 - [`CATALAN`](functions.md) · constant
 - [`catalanConstant`](functions.md) · constant
-- [`chebyc`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`chebys`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`chebyt`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`chebyu`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`clebschGordan`](functions.md) · function · `(j1: number, m1: number, j2: number, m2: number, J: number, M: number): number`
-- [`cosdg`](functions.md) · function · `(x: number): number`
-- [`coshIntegral`](functions.md) · function · `(x: number): number`
-- [`cosm1`](functions.md) · function · `(x: number): number`
-- [`cotdg`](functions.md) · function · `(x: number): number`
-- [`coulombF`](functions.md) · function · `(L: f64, eta: f64, rho: f64): f64`
-- [`coulombFG`](functions.md) · function · `(L: f64, eta: f64, rho: f64): CoulombFG`
-- [`coulombG`](functions.md) · function · `(L: f64, eta: f64, rho: f64): f64`
-- [`CoulombH2`](functions.md) · function · `(L: number, eta: number, rho: number): Complex`
-- [`DedekindEta`](functions.md) · function · `(tau: Complex): Complex`
-- [`DifferenceRoot`](functions.md) · function · `(spec: DifferenceRootSpec): DifferenceRootObject`
-- [`DifferentialRoot`](functions.md) · function · `(spec: DifferentialRootSpec): DifferentialRootObject`
-- [`dilog`](functions.md) · function · `(x: number): number | Complex`
-- [`dirac`](functions.md) · function · `(args_0: number): number`
-- [`diracComb`](functions.md) · function · `(args_0: number): number`
-- [`diracDelta`](functions.md) · function · `(args_0: number): number`
-- [`DirichletBeta`](functions.md) · function · `(s: number): number`
-- [`dirichletEta`](functions.md) · function · `(s: number): number`
-- [`DirichletLambda`](functions.md) · function · `(s: number): number`
-- [`discreteIndicator`](functions.md) · function · `(x: number | bigint | string | boolean, at: number | bigint | string | boolean, domain: readonly (number | bigint | string | boolean)[]): number`
-- [`ellipHarm`](functions.md) · function · `(h2: number, k2: number, n: number, p: number, s: number, signm = 1, signn = 1): number`
-- [`ellipHarm2`](functions.md) · function · `(h2: number, k2: number, n: number, p: number, s: number): number`
-- [`ellipkm1`](functions.md) · function · `(p: number): number`
-- [`ellipNormal`](functions.md) · function · `(h2: number, k2: number, n: number, p: number): number`
-- [`elliprg`](functions.md) · function · `(x: number, y: number, z: number): number`
-- [`EllipticExp`](functions.md) · function · `(u: number, coefficients: readonly [number, number]): [number, number]`
-- [`EllipticExpPrime`](functions.md) · function · `(u: number, coefficients: readonly [number, number]): [number, number]`
-- [`EllipticLog`](functions.md) · function · `(point: readonly [Scalar, Scalar], coefficients: readonly [Scalar, Scalar]): Scalar`
-- [`EllipticNomeQ`](functions.md) · function · `(m: number | Complex): number | Complex`
-- [`EllipticTheta`](functions.md) · function · `(a: number, u: number, q: number): number`
-- [`EllipticThetaPrime`](functions.md) · function · `(a: number, q: number): number`
-- [`erfZeros`](functions.md) · function · `(nt: number): Complex[]`
+- [`chebyc`](../reference/functions/functions/special/c/chebyc.md) · function · `(n: number, monic = false): Poly1d`
+- [`chebys`](../reference/functions/functions/special/c/chebys.md) · function · `(n: number, monic = false): Poly1d`
+- [`chebyt`](../reference/functions/functions/special/c/chebyt.md) · function · `(n: number, monic = false): Poly1d`
+- [`chebyu`](../reference/functions/functions/special/c/chebyu.md) · function · `(n: number, monic = false): Poly1d`
+- [`clebschGordan`](../reference/functions/functions/special/c/clebschGordan.md) · function · `(j1: number, m1: number, j2: number, m2: number, J: number, M: number): number`
+- [`cosdg`](../reference/functions/functions/special/c/cosdg.md) · function · `(x: number): number`
+- [`coshIntegral`](../reference/functions/functions/special/c/coshIntegral.md) · function · `(x: number): number`
+- [`cosm1`](../reference/functions/functions/special/c/cosm1.md) · function · `(x: number): number`
+- [`cotdg`](../reference/functions/functions/special/c/cotdg.md) · function · `(x: number): number`
+- [`coulombF`](../reference/functions/functions/special/c/coulombF.md) · function · `(L: f64, eta: f64, rho: f64): f64`
+- [`coulombFG`](../reference/functions/functions/special/c/coulombFG.md) · function · `(L: f64, eta: f64, rho: f64): CoulombFG`
+- [`coulombG`](../reference/functions/functions/special/c/coulombG.md) · function · `(L: f64, eta: f64, rho: f64): f64`
+- [`CoulombH2`](../reference/functions/functions/special/c/CoulombH2.md) · function · `(L: number, eta: number, rho: number): Complex`
+- [`DedekindEta`](../reference/functions/functions/special/d/DedekindEta.md) · function · `(tau: Complex): Complex`
+- [`DifferenceRoot`](../reference/functions/functions/special/d/DifferenceRoot.md) · function · `(spec: DifferenceRootSpec): DifferenceRootObject`
+- [`DifferentialRoot`](../reference/functions/functions/special/d/DifferentialRoot.md) · function · `(spec: DifferentialRootSpec): DifferentialRootObject`
+- [`dilog`](../reference/functions/functions/special/d/dilog.md) · function · `(x: number): number | Complex`
+- [`dirac`](../reference/functions/functions/special/d/dirac.md) · function · `(args_0: number): number`
+- [`diracComb`](../reference/functions/functions/special/d/diracComb.md) · function · `(args_0: number): number`
+- [`diracDelta`](../reference/functions/functions/special/d/diracDelta.md) · function · `(args_0: number): number`
+- [`DirichletBeta`](../reference/functions/functions/special/d/DirichletBeta.md) · function · `(s: number): number`
+- [`dirichletEta`](../reference/functions/functions/special/d/dirichletEta.md) · function · `(s: number): number`
+- [`DirichletLambda`](../reference/functions/functions/special/d/DirichletLambda.md) · function · `(s: number): number`
+- [`discreteIndicator`](../reference/functions/functions/special/d/discreteIndicator.md) · function · `(x: number | bigint | string | boolean, at: number | bigint | string | boolean, domain: readonly (number | bigint | string | boolean)[]): number`
+- [`ellipHarm`](../reference/functions/functions/special/e/ellipHarm.md) · function · `(h2: number, k2: number, n: number, p: number, s: number, signm = 1, signn = 1): number`
+- [`ellipHarm2`](../reference/functions/functions/special/e/ellipHarm2.md) · function · `(h2: number, k2: number, n: number, p: number, s: number): number`
+- [`ellipkm1`](../reference/functions/functions/special/e/ellipkm1.md) · function · `(p: number): number`
+- [`ellipNormal`](../reference/functions/functions/special/e/ellipNormal.md) · function · `(h2: number, k2: number, n: number, p: number): number`
+- [`elliprg`](../reference/functions/functions/special/e/elliprg.md) · function · `(x: number, y: number, z: number): number`
+- [`EllipticExp`](../reference/functions/functions/special/e/EllipticExp.md) · function · `(u: number, coefficients: readonly [number, number]): [number, number]`
+- [`EllipticExpPrime`](../reference/functions/functions/special/e/EllipticExpPrime.md) · function · `(u: number, coefficients: readonly [number, number]): [number, number]`
+- [`EllipticLog`](../reference/functions/functions/special/e/EllipticLog.md) · function · `(point: readonly [Scalar, Scalar], coefficients: readonly [Scalar, Scalar]): Scalar`
+- [`EllipticNomeQ`](../reference/functions/functions/special/e/EllipticNomeQ.md) · function · `(m: number | Complex): number | Complex`
+- [`EllipticTheta`](../reference/functions/functions/special/e/EllipticTheta.md) · function · `(a: number, u: number, q: number): number`
+- [`EllipticThetaPrime`](../reference/functions/functions/special/e/EllipticThetaPrime.md) · function · `(a: number, q: number): number`
+- [`erfZeros`](../reference/functions/functions/special/e/erfZeros.md) · function · `(nt: number): Complex[]`
 - [`eulergamma`](functions.md) · constant
-- [`eulerPolynomial`](functions.md) · function · `(n: number, x: number): number`
-- [`evalChebyc`](functions.md) · function · `(n: number, x: number): number`
-- [`evalChebys`](functions.md) · function · `(n: number, x: number): number`
-- [`evalGenlaguerre`](functions.md) · function · `(n: number, alpha: number, x: number): number`
-- [`evalHermitenorm`](functions.md) · function · `(n: number, x: number): number`
-- [`evalShChebyt`](functions.md) · function · `(n: number, x: number): number`
-- [`evalShChebyu`](functions.md) · function · `(n: number, x: number): number`
-- [`evalShJacobi`](functions.md) · function · `(n: number, p: number, q: number, x: number): number`
-- [`evalShLegendre`](functions.md) · function · `(n: number, x: number): number`
-- [`exp10`](functions.md) · function · `(x: number): number`
-- [`expIntegralE1`](functions.md) · function · `(x: number): number`
-- [`expn`](functions.md) · function · `(n: number, x: number): number`
-- [`exprel`](functions.md) · function · `(x: number): number`
-- [`factorialk`](functions.md) · function · `(n: number, k: number, options?: FactorialkOptions & { exact?: false }): number`
-- [`ferrersP`](functions.md) · function · `(n: number, m: number, x: f64): f64`
-- [`FoxH`](functions.md) · function · `(aPairs: FoxHParamPair, bPairs: FoxHParamPair, z: number): number`
-- [`fresnelcZeros`](functions.md) · function · `(nt: number): Complex[]`
-- [`FresnelF`](functions.md) · function · `(z: number): number`
-- [`FresnelG`](functions.md) · function · `(z: number): number`
-- [`fresnelsZeros`](functions.md) · function · `(nt: number): Complex[]`
-- [`fresnelZeros`](functions.md) · function · `(nt: number): FresnelZeros`
-- [`gammasgn`](functions.md) · function · `(x: number): number`
-- [`gegenbauer`](functions.md) · function · `(n: number, alpha: number, monic = false): Poly1d`
-- [`gegenbauerC`](functions.md) · function · `(n: number, alpha: number, x: number): number`
-- [`GeneralizedPolyLog`](functions.md) · function · `(letters: readonly (number | Complex)[], z: number | Complex): number | Complex`
-- [`genlaguerre`](functions.md) · function · `(n: number, alpha: number, monic = false): Poly1d`
-- [`h1vp`](functions.md) · function · `(nu: number, z: number | Complex, n = 1): Complex`
-- [`h2vp`](functions.md) · function · `(nu: number, z: number | Complex, n?: number): Complex`
-- [`hankel1e`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T): AlwaysComplexResult<T>`
-- [`hankel2e`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T): AlwaysComplexResult<T>`
-- [`hankelH1`](functions.md) · function · `(nu: number, x: number): Complex`
-- [`hankelH2`](functions.md) · function · `(nu: number, x: number): Complex`
-- [`HarmonicPolyLog`](functions.md) · function · `(letters: readonly number[], x: ScalarOrComplex, x0?: ScalarOrComplex): number | Complex`
-- [`heavisideLambda`](functions.md) · function · `(args_0: number): number`
-- [`heavisidePi`](functions.md) · function · `(args_0: number): number`
-- [`heavisideTheta`](functions.md) · function · `(args_0: number): number`
-- [`hermite`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`hermitenorm`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`HeunB`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunBPrime`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunC`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunCPrime`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunD`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunDPrime`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunG`](functions.md) · function · `(a: ScalarOrComplex, q: ScalarOrComplex, alpha: ScalarOrComplex, beta: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunGPrime`](functions.md) · function · `(a: ScalarOrComplex, q: ScalarOrComplex, alpha: ScalarOrComplex, beta: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunT`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunTPrime`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`huber`](functions.md) · function · `<T extends RealInput>(delta: number, r: T): RealResult<T>`
+- [`eulerPolynomial`](../reference/functions/functions/special/e/eulerPolynomial.md) · function · `(n: number, x: number): number`
+- [`evalChebyc`](../reference/functions/functions/special/e/evalChebyc.md) · function · `(n: number, x: number): number`
+- [`evalChebys`](../reference/functions/functions/special/e/evalChebys.md) · function · `(n: number, x: number): number`
+- [`evalGenlaguerre`](../reference/functions/functions/special/e/evalGenlaguerre.md) · function · `(n: number, alpha: number, x: number): number`
+- [`evalHermitenorm`](../reference/functions/functions/special/e/evalHermitenorm.md) · function · `(n: number, x: number): number`
+- [`evalShChebyt`](../reference/functions/functions/special/e/evalShChebyt.md) · function · `(n: number, x: number): number`
+- [`evalShChebyu`](../reference/functions/functions/special/e/evalShChebyu.md) · function · `(n: number, x: number): number`
+- [`evalShJacobi`](../reference/functions/functions/special/e/evalShJacobi.md) · function · `(n: number, p: number, q: number, x: number): number`
+- [`evalShLegendre`](../reference/functions/functions/special/e/evalShLegendre.md) · function · `(n: number, x: number): number`
+- [`exp10`](../reference/functions/functions/special/e/exp10.md) · function · `(x: number): number`
+- [`expIntegralE1`](../reference/functions/functions/special/e/expIntegralE1.md) · function · `(x: number): number`
+- [`expn`](../reference/functions/functions/special/e/expn.md) · function · `(n: number, x: number): number`
+- [`exprel`](../reference/functions/functions/special/e/exprel.md) · function · `(x: number): number`
+- [`factorialk`](../reference/functions/functions/special/f-g/factorialk.md) · function · `(n: number, k: number, options?: FactorialkOptions & { exact?: false }): number`
+- [`ferrersP`](../reference/functions/functions/special/f-g/ferrersP.md) · function · `(n: number, m: number, x: f64): f64`
+- [`FoxH`](../reference/functions/functions/special/f-g/FoxH.md) · function · `(aPairs: FoxHParamPair, bPairs: FoxHParamPair, z: number): number`
+- [`fresnelcZeros`](../reference/functions/functions/special/f-g/fresnelcZeros.md) · function · `(nt: number): Complex[]`
+- [`FresnelF`](../reference/functions/functions/special/f-g/FresnelF.md) · function · `(z: number): number`
+- [`FresnelG`](../reference/functions/functions/special/f-g/FresnelG.md) · function · `(z: number): number`
+- [`fresnelsZeros`](../reference/functions/functions/special/f-g/fresnelsZeros.md) · function · `(nt: number): Complex[]`
+- [`fresnelZeros`](../reference/functions/functions/special/f-g/fresnelZeros.md) · function · `(nt: number): FresnelZeros`
+- [`gammasgn`](../reference/functions/functions/special/f-g/gammasgn.md) · function · `(x: number): number`
+- [`gegenbauer`](../reference/functions/functions/special/f-g/gegenbauer.md) · function · `(n: number, alpha: number, monic = false): Poly1d`
+- [`gegenbauerC`](../reference/functions/functions/special/f-g/gegenbauerC.md) · function · `(n: number, alpha: number, x: number): number`
+- [`GeneralizedPolyLog`](../reference/functions/functions/special/f-g/GeneralizedPolyLog.md) · function · `(letters: readonly (number | Complex)[], z: number | Complex): number | Complex`
+- [`genlaguerre`](../reference/functions/functions/special/f-g/genlaguerre.md) · function · `(n: number, alpha: number, monic = false): Poly1d`
+- [`h1vp`](../reference/functions/functions/special/h-1/h1vp.md) · function · `(nu: number, z: number | Complex, n = 1): Complex`
+- [`h2vp`](../reference/functions/functions/special/h-1/h2vp.md) · function · `(nu: number, z: number | Complex, n?: number): Complex`
+- [`hankel1e`](../reference/functions/functions/special/h-1/hankel1e.md) · function · `<T extends ComplexInput>(nu: number, z: T): AlwaysComplexResult<T>`
+- [`hankel2e`](../reference/functions/functions/special/h-1/hankel2e.md) · function · `<T extends ComplexInput>(nu: number, z: T): AlwaysComplexResult<T>`
+- [`hankelH1`](../reference/functions/functions/special/h-1/hankelH1.md) · function · `(nu: number, x: number): Complex`
+- [`hankelH2`](../reference/functions/functions/special/h-1/hankelH2.md) · function · `(nu: number, x: number): Complex`
+- [`HarmonicPolyLog`](../reference/functions/functions/special/h-1/HarmonicPolyLog.md) · function · `(letters: readonly number[], x: ScalarOrComplex, x0?: ScalarOrComplex): number | Complex`
+- [`heavisideLambda`](../reference/functions/functions/special/h-1/heavisideLambda.md) · function · `(args_0: number): number`
+- [`heavisidePi`](../reference/functions/functions/special/h-1/heavisidePi.md) · function · `(args_0: number): number`
+- [`heavisideTheta`](../reference/functions/functions/special/h-1/heavisideTheta.md) · function · `(args_0: number): number`
+- [`hermite`](../reference/functions/functions/special/h-1/hermite.md) · function · `(n: number, monic = false): Poly1d`
+- [`hermitenorm`](../reference/functions/functions/special/h-1/hermitenorm.md) · function · `(n: number, monic = false): Poly1d`
+- [`HeunB`](../reference/functions/functions/special/h-1/HeunB.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunBPrime`](../reference/functions/functions/special/h-1/HeunBPrime.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunC`](../reference/functions/functions/special/h-1/HeunC.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunCPrime`](../reference/functions/functions/special/h-1/HeunCPrime.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunD`](../reference/functions/functions/special/h-1/HeunD.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunDPrime`](../reference/functions/functions/special/h-1/HeunDPrime.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunG`](../reference/functions/functions/special/h-1/HeunG.md) · function · `(a: ScalarOrComplex, q: ScalarOrComplex, alpha: ScalarOrComplex, beta: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunGPrime`](../reference/functions/functions/special/h-1/HeunGPrime.md) · function · `(a: ScalarOrComplex, q: ScalarOrComplex, alpha: ScalarOrComplex, beta: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunT`](../reference/functions/functions/special/h-1/HeunT.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunTPrime`](../reference/functions/functions/special/h-1/HeunTPrime.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`huber`](../reference/functions/functions/special/h-2/huber.md) · function · `<T extends RealInput>(delta: number, r: T): RealResult<T>`
 - [`HurwitzLerchPhi`](functions.md) · alias · `(z: f64, s: f64, a: f64): f64 | Complex`
-- [`hurwitzZeta`](functions.md) · function · `(s: number, a: number): number`
-- [`hyp0f1`](functions.md) · function · `(b: number, z: number): number`
-- [`hyp1f1`](functions.md) · function · `(a: number, b: number, z: number): number`
-- [`hyp2f1`](functions.md) · function · `(a: number, b: number, c: number, z: number): number | Complex`
-- [`Hyperfactorial`](functions.md) · function · `(z: ScalarOrComplex): number | Complex`
-- [`HypergeometricPFQRegularized`](functions.md) · function · `(a: readonly ScalarOrComplex[], b: readonly ScalarOrComplex[], z: ScalarOrComplex): number | Complex`
-- [`HypergeometricU`](functions.md) · function · `(a: number, b: number, z: number): number`
+- [`hurwitzZeta`](../reference/functions/functions/special/h-2/hurwitzZeta.md) · function · `(s: number, a: number): number`
+- [`hyp0f1`](../reference/functions/functions/special/h-2/hyp0f1.md) · function · `(b: number, z: number): number`
+- [`hyp1f1`](../reference/functions/functions/special/h-2/hyp1f1.md) · function · `(a: number, b: number, z: number): number`
+- [`hyp2f1`](../reference/functions/functions/special/h-2/hyp2f1.md) · function · `(a: number, b: number, c: number, z: number): number | Complex`
+- [`Hyperfactorial`](../reference/functions/functions/special/h-1/Hyperfactorial.md) · function · `(z: ScalarOrComplex): number | Complex`
+- [`HypergeometricPFQRegularized`](../reference/functions/functions/special/h-1/HypergeometricPFQRegularized.md) · function · `(a: readonly ScalarOrComplex[], b: readonly ScalarOrComplex[], z: ScalarOrComplex): number | Complex`
+- [`HypergeometricU`](../reference/functions/functions/special/h-1/HypergeometricU.md) · function · `(a: number, b: number, z: number): number`
 - [`hyperu`](functions.md) · alias · `(a: number, b: number, z: number): number`
-- [`i0e`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`i1e`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`invBoxcox`](functions.md) · function · `<T extends RealInput>(y: T, lmbda: number): RealResult<T>`
-- [`invBoxcox1p`](functions.md) · function · `<T extends RealInput>(y: T, lmbda: number): RealResult<T>`
-- [`InverseBetaRegularized`](functions.md) · function · `(s: number, a: number, b: number): number`
-- [`InverseGammaRegularized`](functions.md) · function · `(a: number, s: number): number`
-- [`InverseJacobiCD`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiCN`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiCS`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiDC`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiDN`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiDS`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiNC`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiND`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiNS`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiSC`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiSD`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiSN`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseWeierstrassP`](functions.md) · function · `(p: number | Complex, invariants: readonly [number, number]): number | Complex`
-- [`it2i0k0`](functions.md) · function · `(x: number): [number, number]`
-- [`it2j0y0`](functions.md) · function · `(x: number): [number, number]`
-- [`it2struve0`](functions.md) · function · `(x: number): number`
-- [`itairy`](functions.md) · function · `(x: number): [number, number, number, number]`
-- [`iti0k0`](functions.md) · function · `(x: number): [number, number]`
-- [`itj0y0`](functions.md) · function · `(x: number): [number, number]`
-- [`itmodstruve0`](functions.md) · function · `(x: number): number`
-- [`itstruve0`](functions.md) · function · `(x: number): number`
-- [`ive`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`ivp`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
-- [`jacobi`](functions.md) · function · `(n: number, alpha: number, beta: number, monic = false): Poly1d`
-- [`jacobiAM`](functions.md) · function · `(u: number, m: number): number`
-- [`JacobiAmplitude`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiCD`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiCN`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiCS`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiDC`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiDN`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiDS`](functions.md) · function · `(u: number, m: number): number`
-- [`JacobiEpsilon`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiNC`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiND`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiNS`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiP`](functions.md) · function · `(n: number, alpha: number, beta: number, x: number): number`
-- [`jacobiSC`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiSD`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiSN`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiZeta`](functions.md) · function · `(u: number, m: number): number`
-- [`JacobiZeta`](functions.md) · function · `(phi: number, m: number): number`
-- [`JacobiZN`](functions.md) · function · `(u: number, m: number): number | Complex`
-- [`jnjnpZeros`](functions.md) · function · `(nt: number): JnjnpZeros`
-- [`jnpZeros`](functions.md) · function · `(n: number, nt: number): number[]`
-- [`jnynZeros`](functions.md) · function · `(n: number, nt: number): JnynZeros`
-- [`jve`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`jvp`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
-- [`k0e`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`k1e`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`kei`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`keip`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`keipZeros`](functions.md) · function · `(nt: number): number[]`
-- [`keiZeros`](functions.md) · function · `(nt: number): number[]`
-- [`kelvin`](functions.md) · function · `(x: f64): [Complex, Complex, Complex, Complex]`
-- [`kelvinBei`](functions.md) · function · `(x: f64): f64`
-- [`kelvinBeip`](functions.md) · function · `(x: f64): f64`
-- [`kelvinBer`](functions.md) · function · `(x: f64): f64`
-- [`kelvinBerp`](functions.md) · function · `(x: f64): f64`
-- [`kelvinKei`](functions.md) · function · `(x: f64): f64`
-- [`kelvinKeip`](functions.md) · function · `(x: f64): f64`
-- [`kelvinKer`](functions.md) · function · `(x: f64): f64`
-- [`kelvinKerp`](functions.md) · function · `(x: f64): f64`
-- [`kelvinZeros`](functions.md) · function · `(nt: number): KelvinZeros`
-- [`ker`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`kerp`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`kerpZeros`](functions.md) · function · `(nt: number): number[]`
-- [`kerZeros`](functions.md) · function · `(nt: number): number[]`
-- [`KleinInvariantJ`](functions.md) · function · `(tau: Complex): Complex`
-- [`kolmogi`](functions.md) · function · `<T extends RealInput>(p: T): RealResult<T>`
-- [`kolmogorov`](functions.md) · function · `<T extends RealInput>(y: T): RealResult<T>`
-- [`kroneckerDelta`](functions.md) · function · `(...args: Array<number | bigint>): number`
-- [`kummerU`](functions.md) · function · `(a: number, b: number, z: number): number`
-- [`kve`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`kvp`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
-- [`laguerre`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`LameC`](functions.md) · function · `(nu: number, j: number, z: number, m: number): number`
-- [`LameCPrime`](functions.md) · function · `(nu: number, j: number, z: number, m: number): number`
-- [`LameEigenvalueA`](functions.md) · function · `(nu: number, j: number, m: number): number`
-- [`LameEigenvalueB`](functions.md) · function · `(nu: number, j: number, m: number): number`
-- [`LameS`](functions.md) · function · `(nu: number, j: number, z: number, m: number): number`
-- [`LameSPrime`](functions.md) · function · `(nu: number, j: number, z: number, m: number): number`
-- [`legendrePAll`](functions.md) · function · `(n: number, z: number, options?: LegendrePAllOptions): number[][]`
-- [`legendrePolynomial`](functions.md) · function · `(n: number, options: LegendrePolynomialOptions = {}): Poly1d`
-- [`lerchPhi`](functions.md) · function · `(z: f64, s: f64, a: f64): f64 | Complex`
-- [`leviCivita`](functions.md) · function · `(first: number | readonly number[], ...rest: number[]): number`
-- [`Li`](functions.md) · function · `(x: number): number`
-- [`lmbda`](functions.md) · function · `(v: number, x: number): ValueDerivativeSequence`
-- [`logBarnesG`](functions.md) · function · `(z: number | Complex): number | Complex`
-- [`logExpit`](functions.md) · function · `(x: number): number`
-- [`logWrightBessel`](functions.md) · function · `(a: number, b: number, x: number): number`
-- [`LommelS1`](functions.md) · function · `(mu: number, nu: number, z: number): number`
-- [`LommelS2`](functions.md) · function · `(mu: number, nu: number, z: number): number`
-- [`LommelT1`](functions.md) · function · `(mu: number, nu: number, z: number): number`
-- [`LommelT2`](functions.md) · function · `(mu: number, nu: number, z: number): number`
-- [`lqmn`](functions.md) · function · `(m: number, n: number, z: number): Sequence<number[]>`
-- [`lqn`](functions.md) · function · `(n: number, z: number): Sequence<number>`
-- [`MarcumQ`](functions.md) · function · `(m: number, a: number, b: number, c?: number): number`
-- [`mathieuA`](functions.md) · function · `(n: number, q: f64): f64`
-- [`mathieuB`](functions.md) · function · `(n: number, q: f64): f64`
-- [`mathieuCe`](functions.md) · function · `(n: number, q: f64, x: f64): f64`
-- [`mathieuCem`](functions.md) · function · `(n: number, q: f64, x: f64): [f64, f64]`
-- [`mathieuCePrime`](functions.md) · function · `(n: number, q: f64, x: f64): f64`
-- [`mathieuCharacteristicExponent`](functions.md) · function · `(a: number, q: number): number | Complex`
-- [`mathieuCPrime`](functions.md) · function · `(a: number, q: number, z: number | Complex): number | Complex`
-- [`mathieuEvenCoef`](functions.md) · function · `(m: number, q: number): number[]`
-- [`mathieuModcem1`](functions.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
-- [`mathieuModcem2`](functions.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
-- [`mathieuModsem1`](functions.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
-- [`mathieuModsem2`](functions.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
-- [`mathieuOddCoef`](functions.md) · function · `(m: number, q: number): number[]`
-- [`mathieuSe`](functions.md) · function · `(n: number, q: f64, x: f64): f64`
-- [`mathieuSem`](functions.md) · function · `(n: number, q: f64, x: f64): [f64, f64]`
-- [`mathieuSePrime`](functions.md) · function · `(n: number, q: f64, x: f64): f64`
-- [`mathieuSPrime`](functions.md) · function · `(a: number, q: number, z: number | Complex): number | Complex`
-- [`meijerG`](functions.md) · function · `(aPair: MeijerGParamPair, bPair: MeijerGParamPair, z: number): number`
-- [`MeijerG`](functions.md) · function · `(aPair: MeijerGParamPair, bPair: MeijerGParamPair, z: number): number`
-- [`MittagLefflerE`](functions.md) · function · `(alpha: number, z: number): number`
-- [`modfresnelm`](functions.md) · function · `(x: number): [Complex, Complex]`
-- [`modfresnelp`](functions.md) · function · `(x: number): [Complex, Complex]`
-- [`ModularLambda`](functions.md) · function · `(tau: number | Complex): Complex`
-- [`multigammaln`](functions.md) · function · `(a: number, d: number): number`
-- [`MultiplePolyLog`](functions.md) · function · `(s: readonly number[], z: readonly number[]): number`
-- [`MultipleZeta`](functions.md) · function · `(s: readonly number[]): number`
-- [`ndtriExp`](functions.md) · function · `(x: number): number`
-- [`NevilleThetaC`](functions.md) · function · `(z: number, m: number): number`
-- [`NevilleThetaD`](functions.md) · function · `(z: number, m: number): number`
-- [`NevilleThetaN`](functions.md) · function · `(z: number, m: number): number`
-- [`NevilleThetaS`](functions.md) · function · `(z: number, m: number): number`
-- [`oblAng1`](functions.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
-- [`oblAng1Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`oblCv`](functions.md) · function · `(m: number, n: number, c: number): number`
-- [`oblCvSeq`](functions.md) · function · `(m: number, n: number, c: number): number[]`
-- [`oblRad1`](functions.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
-- [`oblRad1Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`oblRad2`](functions.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
-- [`oblRad2Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`parabolicCylinderD`](functions.md) · function · `(nu: f64, x: f64): f64`
-- [`parabolicCylinderDPrime`](functions.md) · function · `(nu: f64, x: f64): f64`
-- [`PauliMatrix`](functions.md) · function · `(k: number): Complex[][]`
-- [`pbdnSeq`](functions.md) · function · `(n: number, z: number | Complex): [Complex[], Complex[]]`
-- [`pbdv`](functions.md) · function · `(nu: f64, x: f64): [f64, f64]`
-- [`pbdvSeq`](functions.md) · function · `(v: number, x: number): [number[], number[]]`
-- [`pbvv`](functions.md) · function · `(v: number, x: number): ValueAndSlope`
-- [`pbvvSeq`](functions.md) · function · `(v: number, x: number): [number[], number[]]`
-- [`pbwa`](functions.md) · function · `(a: number, x: number): ValueAndSlope`
-- [`pFq`](functions.md) · function · `(a: ScientificVector, b: ScientificVector, z: number): number | Complex`
-- [`polygamma`](functions.md) · function · `(n: number, x: number): number`
-- [`polylog`](functions.md) · function · `(s: number, z: number): number | Complex`
-- [`powm1`](functions.md) · function · `(x: number, y: number): number`
-- [`PrimeZetaP`](functions.md) · function · `(s: number): number`
-- [`proAng1Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`proCvSeq`](functions.md) · function · `(m: number, n: number, c: number): number[]`
-- [`proRad1`](functions.md) · function · `(m: number, n: number, c: f64, xi: f64): [f64, f64]`
-- [`proRad1Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`proRad2`](functions.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
-- [`proRad2Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`pseudoHuber`](functions.md) · function · `(x: number, y: number): number`
-- [`QBinomial`](functions.md) · function · `(n: number, m: number, q: number): number`
-- [`QFactorial`](functions.md) · function · `(n: number, q: number): number`
-- [`QGamma`](functions.md) · function · `(z: number, q: number): number`
-- [`QHypergeometricPFQ`](functions.md) · function · `(a: readonly number[], b: readonly number[], q: number, z: number): number`
-- [`QPochhammer`](functions.md) · function · `(a: number, q?: number, n?: number): number`
-- [`QPolyGamma`](functions.md) · function · `(z: number, q: number): number`
-- [`radian`](functions.md) · function · `(d: number, m = 0, s = 0): number`
-- [`ramp`](functions.md) · function · `(args_0: number): number`
-- [`rectangularPulse`](functions.md) · function · `(args_0: number): number`
-- [`relEntr`](functions.md) · function · `(x: number, y: number): number`
-- [`rgamma`](functions.md) · function · `(z: number): number`
-- [`riccatiJn`](functions.md) · function · `(n: number, x: number): ValueDerivativeSequence`
-- [`riccatiYn`](functions.md) · function · `(n: number, x: number): ValueDerivativeSequence`
-- [`riemannSiegelTheta`](functions.md) · function · `(t: number): number`
-- [`riemannSiegelZ`](functions.md) · function · `(t: f64): f64`
-- [`riemannXi`](functions.md) · function · `(s: number): number`
-- [`Root`](functions.md) · function · `(poly: readonly number[] | string, index: number): AlgebraicRoot`
-- [`ScorerGi`](functions.md) · function · `(z: number): number`
-- [`ScorerGiPrime`](functions.md) · function · `(z: number): number`
-- [`ScorerHi`](functions.md) · function · `(z: number): number`
-- [`ScorerHiPrime`](functions.md) · function · `(z: number): number`
-- [`shChebyt`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`shChebyu`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`shJacobi`](functions.md) · function · `(n: number, p: number, q: number, monic = false): Poly1d`
-- [`shLegendre`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`SiegelTheta`](functions.md) · function · `(omega: ThetaMatrix, s: ThetaVector): Complex`
-- [`siegelZ`](functions.md) · function · `(t: f64): f64`
-- [`sindg`](functions.md) · function · `(x: number): number`
-- [`sinhIntegral`](functions.md) · function · `(x: number): number`
-- [`smirnov`](functions.md) · function · `(n: number, d: number): number`
-- [`smirnovi`](functions.md) · function · `(n: number, p: number): number`
-- [`softplus`](functions.md) · function · `(x: number): number`
-- [`sphericalBesselI`](functions.md) · function · `(n: number, x: number): number`
-- [`sphericalBesselJ`](functions.md) · function · `(n: number, x: number): number`
-- [`sphericalBesselK`](functions.md) · function · `(n: number, x: number): number`
-- [`sphericalBesselY`](functions.md) · function · `(n: number, x: number): number`
-- [`SphericalHankelH1`](functions.md) · function · `(n: number, z: number | Complex): Complex`
-- [`SphericalHankelH2`](functions.md) · function · `(n: number, z: number | Complex): Complex`
-- [`sphericalHarmonic`](functions.md) · function · `(l: number, m: number, theta: number, phi: number): Complex`
-- [`spheroidalAngular`](functions.md) · function · `(m: number, n: number, c: f64, eta: f64): f64`
-- [`spheroidalCharacteristic`](functions.md) · function · `(m: number, n: number, c: f64): f64`
-- [`SpheroidalJoiningFactor`](functions.md) · function · `(n: number, m: number, gamma: number): number`
-- [`spheroidalLambda`](functions.md) · function · `(m: number, n: number, c: f64): f64`
-- [`SpheroidalPS`](functions.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
-- [`SpheroidalPSPrime`](functions.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
-- [`SpheroidalQS`](functions.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
-- [`SpheroidalQSPrime`](functions.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
-- [`spheroidalRadial`](functions.md) · function · `(m: number, n: number, c: f64, xi: f64): f64`
-- [`SpheroidalRadialFactor`](functions.md) · function · `(n: number, m: number, gamma: number | Complex): number`
-- [`spheroidalRadialPrime`](functions.md) · function · `(m: number, n: number, c: f64, xi: f64): f64`
-- [`SpheroidalS1`](functions.md) · function · `(n: number, m: number, gamma: number, z: number): number`
-- [`SpheroidalS1Prime`](functions.md) · function · `(n: number, m: number, gamma: number, z: number): number`
-- [`SpheroidalS2`](functions.md) · function · `(n: number, m: number, gamma: number, z: number): number`
-- [`SpheroidalS2Prime`](functions.md) · function · `(n: number, m: number, gamma: number, z: number): number`
-- [`sphHarmYAll`](functions.md) · function · `(n: number, m: number, theta: number, phi: number, diffN?: 0): Complex[][]`
-- [`sphLegendreP`](functions.md) · function · `(n: number, m: number, theta: number, diffN?: 0): number`
-- [`sphLegendrePAll`](functions.md) · function · `(n: number, m: number, theta: number, diffN?: 0): number[][]`
-- [`stdtridf`](functions.md) · function · `(p: number, t: number): number`
-- [`StieltjesGamma`](functions.md) · function · `(n: number, a: number = 1): number`
-- [`struveH`](functions.md) · function · `(v: f64, z: f64): f64`
-- [`struveL`](functions.md) · function · `(v: f64, z: f64): f64`
-- [`tandg`](functions.md) · function · `(x: number): number`
-- [`tklmbda`](functions.md) · function · `(x: number, lambda: number): number`
-- [`triangularPulse`](functions.md) · function · `(args_0: number): number`
-- [`trigamma`](functions.md) · function · `(x: number): number`
-- [`unitBox`](functions.md) · function · `(args_0: number): number`
-- [`unitStep`](functions.md) · function · `(args_0: number): number`
-- [`unitTriangle`](functions.md) · function · `(args_0: number): number`
-- [`voigtProfile`](functions.md) · function · `(x: number, sigma: number, gamma: number): number`
-- [`WeberE`](functions.md) · function · `(v: number, z: number): number`
-- [`WeierstrassE1`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassE2`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassE3`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassEta1`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassEta2`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassEta3`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassHalfPeriods`](functions.md) · function · `(g2OrPair: WeierstrassPair | WeierstrassScalar, g3?: WeierstrassScalar): [WeierstrassScalar, WeierstrassScalar]`
-- [`WeierstrassHalfPeriodW1`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassHalfPeriodW2`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassHalfPeriodW3`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassInvariantG2`](functions.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): WeierstrassScalar`
-- [`WeierstrassInvariantG3`](functions.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): WeierstrassScalar`
-- [`WeierstrassInvariants`](functions.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): [WeierstrassScalar, WeierstrassScalar]`
-- [`WeierstrassP`](functions.md) · function · `(z: number, invariants: readonly [number, number]): number`
-- [`WeierstrassPPrime`](functions.md) · function · `(z: number, invariants: readonly [number, number]): number`
-- [`WeierstrassSigma`](functions.md) · function · `(z: number, invariants: readonly [number, number]): number`
-- [`WeierstrassZeta`](functions.md) · function · `(z: number, invariants: readonly [number, number]): number`
-- [`whittakerM`](functions.md) · function · `(kappa: number, mu: number, z: number): number`
-- [`whittakerW`](functions.md) · function · `(kappa: number, mu: number, z: number): number`
-- [`wigner3j`](functions.md) · function · `(j1: number, j2: number, j3: number, m1: number, m2: number, m3: number): number`
-- [`wigner6j`](functions.md) · function · `(j1: number, j2: number, j3: number, j4: number, j5: number, j6: number): number`
-- [`WignerD`](functions.md) · function · `(indices: readonly [number, number, number], theta: number): number`
-- [`wrightBessel`](functions.md) · function · `(a: number, b: number, x: number): number`
-- [`wrightOmega`](functions.md) · function · `(z: number): number`
-- [`y0Zeros`](functions.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
-- [`y1pZeros`](functions.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
-- [`y1Zeros`](functions.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
-- [`ynpZeros`](functions.md) · function · `(n: number, nt: number): number[]`
-- [`ynZeros`](functions.md) · function · `(n: number, nt: number): number[]`
-- [`yvp`](functions.md) · function · `(v: number, z: number, n?: number): number`
-- [`ZernikeR`](functions.md) · function · `(n: number, m: number, r: number): number`
-- [`zetac`](functions.md) · function · `(x: number): number`
-- [`ZetaZero`](functions.md) · function · `(k: number): Complex`
+- [`i0e`](../reference/functions/functions/special/i-1/i0e.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`i1e`](../reference/functions/functions/special/i-1/i1e.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`invBoxcox`](../reference/functions/functions/special/i-1/invBoxcox.md) · function · `<T extends RealInput>(y: T, lmbda: number): RealResult<T>`
+- [`invBoxcox1p`](../reference/functions/functions/special/i-1/invBoxcox1p.md) · function · `<T extends RealInput>(y: T, lmbda: number): RealResult<T>`
+- [`InverseBetaRegularized`](../reference/functions/functions/special/i-1/InverseBetaRegularized.md) · function · `(s: number, a: number, b: number): number`
+- [`InverseGammaRegularized`](../reference/functions/functions/special/i-1/InverseGammaRegularized.md) · function · `(a: number, s: number): number`
+- [`InverseJacobiCD`](../reference/functions/functions/special/i-1/InverseJacobiCD.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiCN`](../reference/functions/functions/special/i-1/InverseJacobiCN.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiCS`](../reference/functions/functions/special/i-1/InverseJacobiCS.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiDC`](../reference/functions/functions/special/i-1/InverseJacobiDC.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiDN`](../reference/functions/functions/special/i-1/InverseJacobiDN.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiDS`](../reference/functions/functions/special/i-1/InverseJacobiDS.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiNC`](../reference/functions/functions/special/i-1/InverseJacobiNC.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiND`](../reference/functions/functions/special/i-1/InverseJacobiND.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiNS`](../reference/functions/functions/special/i-1/InverseJacobiNS.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiSC`](../reference/functions/functions/special/i-1/InverseJacobiSC.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiSD`](../reference/functions/functions/special/i-1/InverseJacobiSD.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiSN`](../reference/functions/functions/special/i-1/InverseJacobiSN.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseWeierstrassP`](../reference/functions/functions/special/i-1/InverseWeierstrassP.md) · function · `(p: number | Complex, invariants: readonly [number, number]): number | Complex`
+- [`it2i0k0`](../reference/functions/functions/special/i-1/it2i0k0.md) · function · `(x: number): [number, number]`
+- [`it2j0y0`](../reference/functions/functions/special/i-1/it2j0y0.md) · function · `(x: number): [number, number]`
+- [`it2struve0`](../reference/functions/functions/special/i-1/it2struve0.md) · function · `(x: number): number`
+- [`itairy`](../reference/functions/functions/special/i-1/itairy.md) · function · `(x: number): [number, number, number, number]`
+- [`iti0k0`](../reference/functions/functions/special/i-1/iti0k0.md) · function · `(x: number): [number, number]`
+- [`itj0y0`](../reference/functions/functions/special/i-1/itj0y0.md) · function · `(x: number): [number, number]`
+- [`itmodstruve0`](../reference/functions/functions/special/i-2/itmodstruve0.md) · function · `(x: number): number`
+- [`itstruve0`](../reference/functions/functions/special/i-2/itstruve0.md) · function · `(x: number): number`
+- [`ive`](../reference/functions/functions/special/i-2/ive.md) · function · `(args_0: number, args_1: number): number`
+- [`ivp`](../reference/functions/functions/special/i-2/ivp.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
+- [`jacobi`](../reference/functions/functions/special/j/jacobi.md) · function · `(n: number, alpha: number, beta: number, monic = false): Poly1d`
+- [`jacobiAM`](../reference/functions/functions/special/j/jacobiAM.md) · function · `(u: number, m: number): number`
+- [`JacobiAmplitude`](../reference/functions/functions/special/j/JacobiAmplitude.md) · function · `(u: number, m: number): number`
+- [`jacobiCD`](../reference/functions/functions/special/j/jacobiCD.md) · function · `(u: number, m: number): number`
+- [`jacobiCN`](../reference/functions/functions/special/j/jacobiCN.md) · function · `(u: number, m: number): number`
+- [`jacobiCS`](../reference/functions/functions/special/j/jacobiCS.md) · function · `(u: number, m: number): number`
+- [`jacobiDC`](../reference/functions/functions/special/j/jacobiDC.md) · function · `(u: number, m: number): number`
+- [`jacobiDN`](../reference/functions/functions/special/j/jacobiDN.md) · function · `(u: number, m: number): number`
+- [`jacobiDS`](../reference/functions/functions/special/j/jacobiDS.md) · function · `(u: number, m: number): number`
+- [`JacobiEpsilon`](../reference/functions/functions/special/j/JacobiEpsilon.md) · function · `(u: number, m: number): number`
+- [`jacobiNC`](../reference/functions/functions/special/j/jacobiNC.md) · function · `(u: number, m: number): number`
+- [`jacobiND`](../reference/functions/functions/special/j/jacobiND.md) · function · `(u: number, m: number): number`
+- [`jacobiNS`](../reference/functions/functions/special/j/jacobiNS.md) · function · `(u: number, m: number): number`
+- [`jacobiP`](../reference/functions/functions/special/j/jacobiP.md) · function · `(n: number, alpha: number, beta: number, x: number): number`
+- [`jacobiSC`](../reference/functions/functions/special/j/jacobiSC.md) · function · `(u: number, m: number): number`
+- [`jacobiSD`](../reference/functions/functions/special/j/jacobiSD.md) · function · `(u: number, m: number): number`
+- [`jacobiSN`](../reference/functions/functions/special/j/jacobiSN.md) · function · `(u: number, m: number): number`
+- [`jacobiZeta`](../reference/functions/functions/special/j/jacobiZeta-2.md) · function · `(u: number, m: number): number`
+- [`JacobiZeta`](../reference/functions/functions/special/j/JacobiZeta.md) · function · `(phi: number, m: number): number`
+- [`JacobiZN`](../reference/functions/functions/special/j/JacobiZN.md) · function · `(u: number, m: number): number | Complex`
+- [`jnjnpZeros`](../reference/functions/functions/special/j/jnjnpZeros.md) · function · `(nt: number): JnjnpZeros`
+- [`jnpZeros`](../reference/functions/functions/special/j/jnpZeros.md) · function · `(n: number, nt: number): number[]`
+- [`jnynZeros`](../reference/functions/functions/special/j/jnynZeros.md) · function · `(n: number, nt: number): JnynZeros`
+- [`jve`](../reference/functions/functions/special/j/jve.md) · function · `(args_0: number, args_1: number): number`
+- [`jvp`](../reference/functions/functions/special/j/jvp.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
+- [`k0e`](../reference/functions/functions/special/k-1/k0e.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`k1e`](../reference/functions/functions/special/k-1/k1e.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`kei`](../reference/functions/functions/special/k-1/kei.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`keip`](../reference/functions/functions/special/k-1/keip.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`keipZeros`](../reference/functions/functions/special/k-1/keipZeros.md) · function · `(nt: number): number[]`
+- [`keiZeros`](../reference/functions/functions/special/k-1/keiZeros.md) · function · `(nt: number): number[]`
+- [`kelvin`](../reference/functions/functions/special/k-1/kelvin.md) · function · `(x: f64): [Complex, Complex, Complex, Complex]`
+- [`kelvinBei`](../reference/functions/functions/special/k-1/kelvinBei.md) · function · `(x: f64): f64`
+- [`kelvinBeip`](../reference/functions/functions/special/k-1/kelvinBeip.md) · function · `(x: f64): f64`
+- [`kelvinBer`](../reference/functions/functions/special/k-1/kelvinBer.md) · function · `(x: f64): f64`
+- [`kelvinBerp`](../reference/functions/functions/special/k-1/kelvinBerp.md) · function · `(x: f64): f64`
+- [`kelvinKei`](../reference/functions/functions/special/k-1/kelvinKei.md) · function · `(x: f64): f64`
+- [`kelvinKeip`](../reference/functions/functions/special/k-1/kelvinKeip.md) · function · `(x: f64): f64`
+- [`kelvinKer`](../reference/functions/functions/special/k-1/kelvinKer.md) · function · `(x: f64): f64`
+- [`kelvinKerp`](../reference/functions/functions/special/k-1/kelvinKerp.md) · function · `(x: f64): f64`
+- [`kelvinZeros`](../reference/functions/functions/special/k-1/kelvinZeros.md) · function · `(nt: number): KelvinZeros`
+- [`ker`](../reference/functions/functions/special/k-1/ker.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`kerp`](../reference/functions/functions/special/k-1/kerp.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`kerpZeros`](../reference/functions/functions/special/k-1/kerpZeros.md) · function · `(nt: number): number[]`
+- [`kerZeros`](../reference/functions/functions/special/k-1/kerZeros.md) · function · `(nt: number): number[]`
+- [`KleinInvariantJ`](../reference/functions/functions/special/k-1/KleinInvariantJ.md) · function · `(tau: Complex): Complex`
+- [`kolmogi`](../reference/functions/functions/special/k-1/kolmogi.md) · function · `<T extends RealInput>(p: T): RealResult<T>`
+- [`kolmogorov`](../reference/functions/functions/special/k-1/kolmogorov.md) · function · `<T extends RealInput>(y: T): RealResult<T>`
+- [`kroneckerDelta`](../reference/functions/functions/special/k-1/kroneckerDelta.md) · function · `(...args: Array<number | bigint>): number`
+- [`kummerU`](../reference/functions/functions/special/k-1/kummerU.md) · function · `(a: number, b: number, z: number): number`
+- [`kve`](../reference/functions/functions/special/k-2/kve.md) · function · `(args_0: number, args_1: number): number`
+- [`kvp`](../reference/functions/functions/special/k-2/kvp.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
+- [`laguerre`](../reference/functions/functions/special/l/laguerre.md) · function · `(n: number, monic = false): Poly1d`
+- [`LameC`](../reference/functions/functions/special/l/LameC.md) · function · `(nu: number, j: number, z: number, m: number): number`
+- [`LameCPrime`](../reference/functions/functions/special/l/LameCPrime.md) · function · `(nu: number, j: number, z: number, m: number): number`
+- [`LameEigenvalueA`](../reference/functions/functions/special/l/LameEigenvalueA.md) · function · `(nu: number, j: number, m: number): number`
+- [`LameEigenvalueB`](../reference/functions/functions/special/l/LameEigenvalueB.md) · function · `(nu: number, j: number, m: number): number`
+- [`LameS`](../reference/functions/functions/special/l/LameS.md) · function · `(nu: number, j: number, z: number, m: number): number`
+- [`LameSPrime`](../reference/functions/functions/special/l/LameSPrime.md) · function · `(nu: number, j: number, z: number, m: number): number`
+- [`legendrePAll`](../reference/functions/functions/special/l/legendrePAll.md) · function · `(n: number, z: number, options?: LegendrePAllOptions): number[][]`
+- [`legendrePolynomial`](../reference/functions/functions/special/l/legendrePolynomial.md) · function · `(n: number, options: LegendrePolynomialOptions = {}): Poly1d`
+- [`lerchPhi`](../reference/functions/functions/special/l/lerchPhi.md) · function · `(z: f64, s: f64, a: f64): f64 | Complex`
+- [`leviCivita`](../reference/functions/functions/special/l/leviCivita.md) · function · `(first: number | readonly number[], ...rest: number[]): number`
+- [`Li`](../reference/functions/functions/special/l/Li.md) · function · `(x: number): number`
+- [`lmbda`](../reference/functions/functions/special/l/lmbda.md) · function · `(v: number, x: number): ValueDerivativeSequence`
+- [`logBarnesG`](../reference/functions/functions/special/l/logBarnesG.md) · function · `(z: number | Complex): number | Complex`
+- [`logExpit`](../reference/functions/functions/special/l/logExpit.md) · function · `(x: number): number`
+- [`logWrightBessel`](../reference/functions/functions/special/l/logWrightBessel.md) · function · `(a: number, b: number, x: number): number`
+- [`LommelS1`](../reference/functions/functions/special/l/LommelS1.md) · function · `(mu: number, nu: number, z: number): number`
+- [`LommelS2`](../reference/functions/functions/special/l/LommelS2.md) · function · `(mu: number, nu: number, z: number): number`
+- [`LommelT1`](../reference/functions/functions/special/l/LommelT1.md) · function · `(mu: number, nu: number, z: number): number`
+- [`LommelT2`](../reference/functions/functions/special/l/LommelT2.md) · function · `(mu: number, nu: number, z: number): number`
+- [`lqmn`](../reference/functions/functions/special/l/lqmn.md) · function · `(m: number, n: number, z: number): Sequence<number[]>`
+- [`lqn`](../reference/functions/functions/special/l/lqn.md) · function · `(n: number, z: number): Sequence<number>`
+- [`MarcumQ`](../reference/functions/functions/special/m-1/MarcumQ.md) · function · `(m: number, a: number, b: number, c?: number): number`
+- [`mathieuA`](../reference/functions/functions/special/m-1/mathieuA.md) · function · `(n: number, q: f64): f64`
+- [`mathieuB`](../reference/functions/functions/special/m-1/mathieuB.md) · function · `(n: number, q: f64): f64`
+- [`mathieuCe`](../reference/functions/functions/special/m-1/mathieuCe.md) · function · `(n: number, q: f64, x: f64): f64`
+- [`mathieuCem`](../reference/functions/functions/special/m-1/mathieuCem.md) · function · `(n: number, q: f64, x: f64): [f64, f64]`
+- [`mathieuCePrime`](../reference/functions/functions/special/m-1/mathieuCePrime.md) · function · `(n: number, q: f64, x: f64): f64`
+- [`mathieuCharacteristicExponent`](../reference/functions/functions/special/m-1/mathieuCharacteristicExponent.md) · function · `(a: number, q: number): number | Complex`
+- [`mathieuCPrime`](../reference/functions/functions/special/m-1/mathieuCPrime.md) · function · `(a: number, q: number, z: number | Complex): number | Complex`
+- [`mathieuEvenCoef`](../reference/functions/functions/special/m-1/mathieuEvenCoef.md) · function · `(m: number, q: number): number[]`
+- [`mathieuModcem1`](../reference/functions/functions/special/m-1/mathieuModcem1.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
+- [`mathieuModcem2`](../reference/functions/functions/special/m-1/mathieuModcem2.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
+- [`mathieuModsem1`](../reference/functions/functions/special/m-1/mathieuModsem1.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
+- [`mathieuModsem2`](../reference/functions/functions/special/m-1/mathieuModsem2.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
+- [`mathieuOddCoef`](../reference/functions/functions/special/m-1/mathieuOddCoef.md) · function · `(m: number, q: number): number[]`
+- [`mathieuSe`](../reference/functions/functions/special/m-1/mathieuSe.md) · function · `(n: number, q: f64, x: f64): f64`
+- [`mathieuSem`](../reference/functions/functions/special/m-1/mathieuSem.md) · function · `(n: number, q: f64, x: f64): [f64, f64]`
+- [`mathieuSePrime`](../reference/functions/functions/special/m-1/mathieuSePrime.md) · function · `(n: number, q: f64, x: f64): f64`
+- [`mathieuSPrime`](../reference/functions/functions/special/m-1/mathieuSPrime.md) · function · `(a: number, q: number, z: number | Complex): number | Complex`
+- [`meijerG`](../reference/functions/functions/special/m-1/meijerG-2.md) · function · `(aPair: MeijerGParamPair, bPair: MeijerGParamPair, z: number): number`
+- [`MeijerG`](../reference/functions/functions/special/m-1/MeijerG.md) · function · `(aPair: MeijerGParamPair, bPair: MeijerGParamPair, z: number): number`
+- [`MittagLefflerE`](../reference/functions/functions/special/m-1/MittagLefflerE.md) · function · `(alpha: number, z: number): number`
+- [`modfresnelm`](../reference/functions/functions/special/m-1/modfresnelm.md) · function · `(x: number): [Complex, Complex]`
+- [`modfresnelp`](../reference/functions/functions/special/m-2/modfresnelp.md) · function · `(x: number): [Complex, Complex]`
+- [`ModularLambda`](../reference/functions/functions/special/m-1/ModularLambda.md) · function · `(tau: number | Complex): Complex`
+- [`multigammaln`](../reference/functions/functions/special/m-2/multigammaln.md) · function · `(a: number, d: number): number`
+- [`MultiplePolyLog`](../reference/functions/functions/special/m-1/MultiplePolyLog.md) · function · `(s: readonly number[], z: readonly number[]): number`
+- [`MultipleZeta`](../reference/functions/functions/special/m-1/MultipleZeta.md) · function · `(s: readonly number[]): number`
+- [`ndtriExp`](../reference/functions/functions/special/n-o/ndtriExp.md) · function · `(x: number): number`
+- [`NevilleThetaC`](../reference/functions/functions/special/n-o/NevilleThetaC.md) · function · `(z: number, m: number): number`
+- [`NevilleThetaD`](../reference/functions/functions/special/n-o/NevilleThetaD.md) · function · `(z: number, m: number): number`
+- [`NevilleThetaN`](../reference/functions/functions/special/n-o/NevilleThetaN.md) · function · `(z: number, m: number): number`
+- [`NevilleThetaS`](../reference/functions/functions/special/n-o/NevilleThetaS.md) · function · `(z: number, m: number): number`
+- [`oblAng1`](../reference/functions/functions/special/n-o/oblAng1.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
+- [`oblAng1Cv`](../reference/functions/functions/special/n-o/oblAng1Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`oblCv`](../reference/functions/functions/special/n-o/oblCv.md) · function · `(m: number, n: number, c: number): number`
+- [`oblCvSeq`](../reference/functions/functions/special/n-o/oblCvSeq.md) · function · `(m: number, n: number, c: number): number[]`
+- [`oblRad1`](../reference/functions/functions/special/n-o/oblRad1.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
+- [`oblRad1Cv`](../reference/functions/functions/special/n-o/oblRad1Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`oblRad2`](../reference/functions/functions/special/n-o/oblRad2.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
+- [`oblRad2Cv`](../reference/functions/functions/special/n-o/oblRad2Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`parabolicCylinderD`](../reference/functions/functions/special/p/parabolicCylinderD.md) · function · `(nu: f64, x: f64): f64`
+- [`parabolicCylinderDPrime`](../reference/functions/functions/special/p/parabolicCylinderDPrime.md) · function · `(nu: f64, x: f64): f64`
+- [`PauliMatrix`](../reference/functions/functions/special/p/PauliMatrix.md) · function · `(k: number): Complex[][]`
+- [`pbdnSeq`](../reference/functions/functions/special/p/pbdnSeq.md) · function · `(n: number, z: number | Complex): [Complex[], Complex[]]`
+- [`pbdv`](../reference/functions/functions/special/p/pbdv.md) · function · `(nu: f64, x: f64): [f64, f64]`
+- [`pbdvSeq`](../reference/functions/functions/special/p/pbdvSeq.md) · function · `(v: number, x: number): [number[], number[]]`
+- [`pbvv`](../reference/functions/functions/special/p/pbvv.md) · function · `(v: number, x: number): ValueAndSlope`
+- [`pbvvSeq`](../reference/functions/functions/special/p/pbvvSeq.md) · function · `(v: number, x: number): [number[], number[]]`
+- [`pbwa`](../reference/functions/functions/special/p/pbwa.md) · function · `(a: number, x: number): ValueAndSlope`
+- [`pFq`](../reference/functions/functions/special/p/pFq.md) · function · `(a: ScientificVector, b: ScientificVector, z: number): number | Complex`
+- [`polygamma`](../reference/functions/functions/special/p/polygamma.md) · function · `(n: number, x: number): number`
+- [`polylog`](../reference/functions/functions/special/p/polylog.md) · function · `(s: number, z: number): number | Complex`
+- [`powm1`](../reference/functions/functions/special/p/powm1.md) · function · `(x: number, y: number): number`
+- [`PrimeZetaP`](../reference/functions/functions/special/p/PrimeZetaP.md) · function · `(s: number): number`
+- [`proAng1Cv`](../reference/functions/functions/special/p/proAng1Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`proCvSeq`](../reference/functions/functions/special/p/proCvSeq.md) · function · `(m: number, n: number, c: number): number[]`
+- [`proRad1`](../reference/functions/functions/special/p/proRad1.md) · function · `(m: number, n: number, c: f64, xi: f64): [f64, f64]`
+- [`proRad1Cv`](../reference/functions/functions/special/p/proRad1Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`proRad2`](../reference/functions/functions/special/p/proRad2.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
+- [`proRad2Cv`](../reference/functions/functions/special/p/proRad2Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`pseudoHuber`](../reference/functions/functions/special/p/pseudoHuber.md) · function · `(x: number, y: number): number`
+- [`QBinomial`](../reference/functions/functions/special/q-r/QBinomial.md) · function · `(n: number, m: number, q: number): number`
+- [`QFactorial`](../reference/functions/functions/special/q-r/QFactorial.md) · function · `(n: number, q: number): number`
+- [`QGamma`](../reference/functions/functions/special/q-r/QGamma.md) · function · `(z: number, q: number): number`
+- [`QHypergeometricPFQ`](../reference/functions/functions/special/q-r/QHypergeometricPFQ.md) · function · `(a: readonly number[], b: readonly number[], q: number, z: number): number`
+- [`QPochhammer`](../reference/functions/functions/special/q-r/QPochhammer.md) · function · `(a: number, q?: number, n?: number): number`
+- [`QPolyGamma`](../reference/functions/functions/special/q-r/QPolyGamma.md) · function · `(z: number, q: number): number`
+- [`radian`](../reference/functions/functions/special/q-r/radian.md) · function · `(d: number, m = 0, s = 0): number`
+- [`ramp`](../reference/functions/functions/special/q-r/ramp.md) · function · `(args_0: number): number`
+- [`rectangularPulse`](../reference/functions/functions/special/q-r/rectangularPulse.md) · function · `(args_0: number): number`
+- [`relEntr`](../reference/functions/functions/special/q-r/relEntr.md) · function · `(x: number, y: number): number`
+- [`rgamma`](../reference/functions/functions/special/q-r/rgamma.md) · function · `(z: number): number`
+- [`riccatiJn`](../reference/functions/functions/special/q-r/riccatiJn.md) · function · `(n: number, x: number): ValueDerivativeSequence`
+- [`riccatiYn`](../reference/functions/functions/special/q-r/riccatiYn.md) · function · `(n: number, x: number): ValueDerivativeSequence`
+- [`riemannSiegelTheta`](../reference/functions/functions/special/q-r/riemannSiegelTheta.md) · function · `(t: number): number`
+- [`riemannSiegelZ`](../reference/functions/functions/special/q-r/riemannSiegelZ.md) · function · `(t: f64): f64`
+- [`riemannXi`](../reference/functions/functions/special/q-r/riemannXi.md) · function · `(s: number): number`
+- [`Root`](../reference/functions/functions/special/q-r/Root.md) · function · `(poly: readonly number[] | string, index: number): AlgebraicRoot`
+- [`ScorerGi`](../reference/functions/functions/special/s-1/ScorerGi.md) · function · `(z: number): number`
+- [`ScorerGiPrime`](../reference/functions/functions/special/s-1/ScorerGiPrime.md) · function · `(z: number): number`
+- [`ScorerHi`](../reference/functions/functions/special/s-1/ScorerHi.md) · function · `(z: number): number`
+- [`ScorerHiPrime`](../reference/functions/functions/special/s-1/ScorerHiPrime.md) · function · `(z: number): number`
+- [`shChebyt`](../reference/functions/functions/special/s-1/shChebyt.md) · function · `(n: number, monic = false): Poly1d`
+- [`shChebyu`](../reference/functions/functions/special/s-1/shChebyu.md) · function · `(n: number, monic = false): Poly1d`
+- [`shJacobi`](../reference/functions/functions/special/s-1/shJacobi.md) · function · `(n: number, p: number, q: number, monic = false): Poly1d`
+- [`shLegendre`](../reference/functions/functions/special/s-1/shLegendre.md) · function · `(n: number, monic = false): Poly1d`
+- [`SiegelTheta`](../reference/functions/functions/special/s-1/SiegelTheta.md) · function · `(omega: ThetaMatrix, s: ThetaVector): Complex`
+- [`siegelZ`](../reference/functions/functions/special/s-1/siegelZ.md) · function · `(t: f64): f64`
+- [`sindg`](../reference/functions/functions/special/s-1/sindg.md) · function · `(x: number): number`
+- [`sinhIntegral`](../reference/functions/functions/special/s-1/sinhIntegral.md) · function · `(x: number): number`
+- [`smirnov`](../reference/functions/functions/special/s-2/smirnov.md) · function · `(n: number, d: number): number`
+- [`smirnovi`](../reference/functions/functions/special/s-2/smirnovi.md) · function · `(n: number, p: number): number`
+- [`softplus`](../reference/functions/functions/special/s-2/softplus.md) · function · `(x: number): number`
+- [`sphericalBesselI`](../reference/functions/functions/special/s-2/sphericalBesselI.md) · function · `(n: number, x: number): number`
+- [`sphericalBesselJ`](../reference/functions/functions/special/s-2/sphericalBesselJ.md) · function · `(n: number, x: number): number`
+- [`sphericalBesselK`](../reference/functions/functions/special/s-2/sphericalBesselK.md) · function · `(n: number, x: number): number`
+- [`sphericalBesselY`](../reference/functions/functions/special/s-2/sphericalBesselY.md) · function · `(n: number, x: number): number`
+- [`SphericalHankelH1`](../reference/functions/functions/special/s-1/SphericalHankelH1.md) · function · `(n: number, z: number | Complex): Complex`
+- [`SphericalHankelH2`](../reference/functions/functions/special/s-1/SphericalHankelH2.md) · function · `(n: number, z: number | Complex): Complex`
+- [`sphericalHarmonic`](../reference/functions/functions/special/s-2/sphericalHarmonic.md) · function · `(l: number, m: number, theta: number, phi: number): Complex`
+- [`spheroidalAngular`](../reference/functions/functions/special/s-2/spheroidalAngular.md) · function · `(m: number, n: number, c: f64, eta: f64): f64`
+- [`spheroidalCharacteristic`](../reference/functions/functions/special/s-2/spheroidalCharacteristic.md) · function · `(m: number, n: number, c: f64): f64`
+- [`SpheroidalJoiningFactor`](../reference/functions/functions/special/s-1/SpheroidalJoiningFactor.md) · function · `(n: number, m: number, gamma: number): number`
+- [`spheroidalLambda`](../reference/functions/functions/special/s-2/spheroidalLambda.md) · function · `(m: number, n: number, c: f64): f64`
+- [`SpheroidalPS`](../reference/functions/functions/special/s-1/SpheroidalPS.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
+- [`SpheroidalPSPrime`](../reference/functions/functions/special/s-1/SpheroidalPSPrime.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
+- [`SpheroidalQS`](../reference/functions/functions/special/s-1/SpheroidalQS.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
+- [`SpheroidalQSPrime`](../reference/functions/functions/special/s-1/SpheroidalQSPrime.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
+- [`spheroidalRadial`](../reference/functions/functions/special/s-2/spheroidalRadial.md) · function · `(m: number, n: number, c: f64, xi: f64): f64`
+- [`SpheroidalRadialFactor`](../reference/functions/functions/special/s-1/SpheroidalRadialFactor.md) · function · `(n: number, m: number, gamma: number | Complex): number`
+- [`spheroidalRadialPrime`](../reference/functions/functions/special/s-2/spheroidalRadialPrime.md) · function · `(m: number, n: number, c: f64, xi: f64): f64`
+- [`SpheroidalS1`](../reference/functions/functions/special/s-1/SpheroidalS1.md) · function · `(n: number, m: number, gamma: number, z: number): number`
+- [`SpheroidalS1Prime`](../reference/functions/functions/special/s-1/SpheroidalS1Prime.md) · function · `(n: number, m: number, gamma: number, z: number): number`
+- [`SpheroidalS2`](../reference/functions/functions/special/s-1/SpheroidalS2.md) · function · `(n: number, m: number, gamma: number, z: number): number`
+- [`SpheroidalS2Prime`](../reference/functions/functions/special/s-1/SpheroidalS2Prime.md) · function · `(n: number, m: number, gamma: number, z: number): number`
+- [`sphHarmYAll`](../reference/functions/functions/special/s-2/sphHarmYAll.md) · function · `(n: number, m: number, theta: number, phi: number, diffN?: 0): Complex[][]`
+- [`sphLegendreP`](../reference/functions/functions/special/s-2/sphLegendreP.md) · function · `(n: number, m: number, theta: number, diffN?: 0): number`
+- [`sphLegendrePAll`](../reference/functions/functions/special/s-2/sphLegendrePAll.md) · function · `(n: number, m: number, theta: number, diffN?: 0): number[][]`
+- [`stdtridf`](../reference/functions/functions/special/s-2/stdtridf.md) · function · `(p: number, t: number): number`
+- [`StieltjesGamma`](../reference/functions/functions/special/s-1/StieltjesGamma.md) · function · `(n: number, a: number = 1): number`
+- [`struveH`](../reference/functions/functions/special/s-2/struveH.md) · function · `(v: f64, z: f64): f64`
+- [`struveL`](../reference/functions/functions/special/s-2/struveL.md) · function · `(v: f64, z: f64): f64`
+- [`tandg`](../reference/functions/functions/special/t-v/tandg.md) · function · `(x: number): number`
+- [`tklmbda`](../reference/functions/functions/special/t-v/tklmbda.md) · function · `(x: number, lambda: number): number`
+- [`triangularPulse`](../reference/functions/functions/special/t-v/triangularPulse.md) · function · `(args_0: number): number`
+- [`trigamma`](../reference/functions/functions/special/t-v/trigamma.md) · function · `(x: number): number`
+- [`unitBox`](../reference/functions/functions/special/t-v/unitBox.md) · function · `(args_0: number): number`
+- [`unitStep`](../reference/functions/functions/special/t-v/unitStep.md) · function · `(args_0: number): number`
+- [`unitTriangle`](../reference/functions/functions/special/t-v/unitTriangle.md) · function · `(args_0: number): number`
+- [`voigtProfile`](../reference/functions/functions/special/t-v/voigtProfile.md) · function · `(x: number, sigma: number, gamma: number): number`
+- [`WeberE`](../reference/functions/functions/special/w/WeberE.md) · function · `(v: number, z: number): number`
+- [`WeierstrassE1`](../reference/functions/functions/special/w/WeierstrassE1.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassE2`](../reference/functions/functions/special/w/WeierstrassE2.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassE3`](../reference/functions/functions/special/w/WeierstrassE3.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassEta1`](../reference/functions/functions/special/w/WeierstrassEta1.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassEta2`](../reference/functions/functions/special/w/WeierstrassEta2.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassEta3`](../reference/functions/functions/special/w/WeierstrassEta3.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassHalfPeriods`](../reference/functions/functions/special/w/WeierstrassHalfPeriods.md) · function · `(g2OrPair: WeierstrassPair | WeierstrassScalar, g3?: WeierstrassScalar): [WeierstrassScalar, WeierstrassScalar]`
+- [`WeierstrassHalfPeriodW1`](../reference/functions/functions/special/w/WeierstrassHalfPeriodW1.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassHalfPeriodW2`](../reference/functions/functions/special/w/WeierstrassHalfPeriodW2.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassHalfPeriodW3`](../reference/functions/functions/special/w/WeierstrassHalfPeriodW3.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassInvariantG2`](../reference/functions/functions/special/w/WeierstrassInvariantG2.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): WeierstrassScalar`
+- [`WeierstrassInvariantG3`](../reference/functions/functions/special/w/WeierstrassInvariantG3.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): WeierstrassScalar`
+- [`WeierstrassInvariants`](../reference/functions/functions/special/w/WeierstrassInvariants.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): [WeierstrassScalar, WeierstrassScalar]`
+- [`WeierstrassP`](../reference/functions/functions/special/w/WeierstrassP.md) · function · `(z: number, invariants: readonly [number, number]): number`
+- [`WeierstrassPPrime`](../reference/functions/functions/special/w/WeierstrassPPrime.md) · function · `(z: number, invariants: readonly [number, number]): number`
+- [`WeierstrassSigma`](../reference/functions/functions/special/w/WeierstrassSigma.md) · function · `(z: number, invariants: readonly [number, number]): number`
+- [`WeierstrassZeta`](../reference/functions/functions/special/w/WeierstrassZeta.md) · function · `(z: number, invariants: readonly [number, number]): number`
+- [`whittakerM`](../reference/functions/functions/special/w/whittakerM.md) · function · `(kappa: number, mu: number, z: number): number`
+- [`whittakerW`](../reference/functions/functions/special/w/whittakerW.md) · function · `(kappa: number, mu: number, z: number): number`
+- [`wigner3j`](../reference/functions/functions/special/w/wigner3j.md) · function · `(j1: number, j2: number, j3: number, m1: number, m2: number, m3: number): number`
+- [`wigner6j`](../reference/functions/functions/special/w/wigner6j.md) · function · `(j1: number, j2: number, j3: number, j4: number, j5: number, j6: number): number`
+- [`WignerD`](../reference/functions/functions/special/w/WignerD.md) · function · `(indices: readonly [number, number, number], theta: number): number`
+- [`wrightBessel`](../reference/functions/functions/special/w/wrightBessel.md) · function · `(a: number, b: number, x: number): number`
+- [`wrightOmega`](../reference/functions/functions/special/w/wrightOmega.md) · function · `(z: number): number`
+- [`y0Zeros`](../reference/functions/functions/special/y-z/y0Zeros.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
+- [`y1pZeros`](../reference/functions/functions/special/y-z/y1pZeros.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
+- [`y1Zeros`](../reference/functions/functions/special/y-z/y1Zeros.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
+- [`ynpZeros`](../reference/functions/functions/special/y-z/ynpZeros.md) · function · `(n: number, nt: number): number[]`
+- [`ynZeros`](../reference/functions/functions/special/y-z/ynZeros.md) · function · `(n: number, nt: number): number[]`
+- [`yvp`](../reference/functions/functions/special/y-z/yvp.md) · function · `(v: number, z: number, n?: number): number`
+- [`ZernikeR`](../reference/functions/functions/special/y-z/ZernikeR.md) · function · `(n: number, m: number, r: number): number`
+- [`zetac`](../reference/functions/functions/special/y-z/zetac.md) · function · `(x: number): number`
+- [`ZetaZero`](../reference/functions/functions/special/y-z/ZetaZero.md) · function · `(k: number): Complex`
 
 ### special-functions (1)
 
