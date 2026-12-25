@@ -55,8 +55,10 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * Wave 7 adds the expression package root pairs: `expression/compiler`,
+ * `expression/evaluator`, `expression/node` and `expression/worksheet` (#3020); the
+ * `expression/scalar-tree` pair is already listed, and its package-root surface joins
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +144,10 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'expression/compiler',
+  'expression/evaluator',
+  'expression/node',
+  'expression/worksheet',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -228,11 +234,17 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 adds the five expression pairs (#3020). A pair
+ * in this set also keeps the listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES} and the
+ * duplicate-name rule of {@link selectedFunctions}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'expression/scalar-tree',
+  'expression/compiler',
+  'expression/evaluator',
+  'expression/node',
+  'expression/worksheet',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -335,6 +347,12 @@ export function apiRootExportNames(npmName, sections) {
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
  * pair is the precedent).
  *
+ * A package-root-paged record whose name a functions-export record of another package already
+ * pages gets no page: the public API index already links that name to the functions-export
+ * page (the `evaluate` and `parse` rows of the `@danielsimonjr/mathts-expression` section),
+ * so a second page would be an unlinked duplicate. The other record must carry a
+ * `functionsExport` surface, so a record of a category no wave covers never suppresses one.
+ *
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
  *   package, from {@link loadPublicApiNames}.
@@ -344,19 +362,30 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
-  return inventory.records.filter((r) => {
+  const selected = inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
     if (r.classification !== 'function' || !wanted.has(pair)) return false;
-    if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
-      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
-      if (!listed) return false;
-    }
     const paged =
       r.surfaces?.functionsExport === true ||
       (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
     if (!paged) return false;
+    if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
+      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
+      if (!listed) return false;
+    }
     return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
   });
+  // A package-root-only page whose name a functions-export page of another package already
+  // documents would be an unlinked duplicate of that page.
+  const exportedNames = new Set(
+    selected.filter((r) => r.surfaces?.functionsExport === true).map((r) => r.name)
+  );
+  return selected.filter(
+    (r) =>
+      r.surfaces?.functionsExport === true ||
+      !packageRootPaged.has(`${r.package}/${r.category}`) ||
+      !exportedNames.has(r.name)
+  );
 }
 
 /**
