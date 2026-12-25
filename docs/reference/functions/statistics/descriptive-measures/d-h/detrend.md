@@ -16,7 +16,7 @@ detrend(samples: VectorMatrix, typeOrOrder?: number | "linear" | "constant" | De
 detrend(x: readonly (readonly number[])[], typeOrOrder?: number | "linear" | "constant" | DetrendOptions, breakpointsOrOpts?: readonly number[] | DetrendOptions, opts?: DetrendOptions): number[][]
 ```
 
-**See Also:** [`acf`](../a-c/acf.md) · [`ewma`](ewma.md) · [`movingAverage`](../m-o/movingAverage.md)
+**See Also:** [`acf`](../_-c/acf.md) · [`ewma`](ewma.md) · [`movingAverage`](../m-o/movingAverage.md)
 <!-- END GENERATED -->
 
 Remove a polynomial or piecewise trend from a series (`detrend` parity).

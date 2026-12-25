@@ -35,4 +35,4 @@ p.ppcc; // => [0.9531470183320522, 0.9871157771822954, 0.9983523729245841]
 
 ## See Also
 
-[`yeojohnson_normmax`](yeojohnson_normmax.md) locates the peak, and [`boxcox_normplot`](../a-c/boxcox_normplot.md) the positive-data version.
+[`yeojohnson_normmax`](yeojohnson_normmax.md) locates the peak, and [`boxcox_normplot`](../_-c/boxcox_normplot.md) the positive-data version.

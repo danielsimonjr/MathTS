@@ -34,4 +34,4 @@ trapzF64(new Float64Array([1, 2, 3])); // => 4
 
 ## See Also
 
-[`cumfreq`](../a-c/cumfreq.md) accumulates counts instead of areas.
+[`cumfreq`](../_-c/cumfreq.md) accumulates counts instead of areas.

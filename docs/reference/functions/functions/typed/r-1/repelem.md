@@ -22,7 +22,7 @@ Repeat each element of an array a per-element count of times (MATLAB [`repelem`]
 ## Details
 
 - `a` — Array to expand.
-- [`counts`](../../../statistics/descriptive-measures/a-c/Counts.md) — One non-negative count per element, or a single count applied to every element; a per-axis spec must match the axis length.
+- [`counts`](../../../statistics/descriptive-measures/_-c/Counts.md) — One non-negative count per element, or a single count applied to every element; a per-axis spec must match the axis length.
 
 ## Examples
 

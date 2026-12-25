@@ -22,7 +22,7 @@ Clip array values into `[min, max]` with NumPy broadcasting (`numpy.clip`).
 ## Details
 
 - `a` — Array-like input.
-- [`min`](../../../arithmetic/arith-dispatch/m-s/min.md), [`max`](../../../arithmetic/arith-dispatch/m-s/max.md) — Lower and upper bounds, broadcast against `a`; mathjs [`clamp`](../../../statistics/descriptive-measures/a-c/clamp.md) stays untouched.
+- [`min`](../../../arithmetic/arith-dispatch/m-s/min.md), [`max`](../../../arithmetic/arith-dispatch/m-s/max.md) — Lower and upper bounds, broadcast against `a`; mathjs [`clamp`](../../../statistics/descriptive-measures/_-c/clamp.md) stays untouched.
 
 ## Examples
 

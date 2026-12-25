@@ -14,7 +14,7 @@
 groupfilter(data: NumericVec, groups: readonly unknown[] | Float64Array | readonly (readonly unknown[] | Float64Array)[], predicate: (groupVals: number[]) => boolean | boolean[]): number[]
 ```
 
-**See Also:** [`accumarray`](../a-c/accumarray.md) · [`discretize`](discretize.md) · [`findgroups`](findgroups.md) · [`groupcounts`](groupcounts.md) · [`groupsummary`](groupsummary.md) · [`grouptransform`](grouptransform.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
+**See Also:** [`accumarray`](../_-c/accumarray.md) · [`discretize`](discretize.md) · [`findgroups`](findgroups.md) · [`groupcounts`](groupcounts.md) · [`groupsummary`](groupsummary.md) · [`grouptransform`](grouptransform.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
 <!-- END GENERATED -->
 
 Keep the elements of groups that satisfy a group-level predicate (`groupfilter` parity).

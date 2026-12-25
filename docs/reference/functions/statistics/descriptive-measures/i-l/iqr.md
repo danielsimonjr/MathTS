@@ -14,7 +14,7 @@
 iqr(x: Vec | VectorMatrix, opts?: IqrOptions): number
 ```
 
-**See Also:** [`describe`](../d-h/describe.md) · [`gmean`](../d-h/gmean.md) · [`histogram`](../d-h/histogram.md) · [`hmean`](../d-h/hmean.md) · [`kendallTau`](kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md) · [`spearman`](../s/spearman.md)
+**See Also:** [`_kendallTauCore`](../_-c/_kendallTauCore.md) · [`describe`](../d-h/describe.md) · [`gmean`](../d-h/gmean.md) · [`histogram`](../d-h/histogram.md) · [`hmean`](../d-h/hmean.md) · [`kendallTau`](kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md)
 <!-- END GENERATED -->
 
 Interquartile range of a sample (`scipy.stats.iqr` parity): the `rng` quantile difference, optionally scaled.

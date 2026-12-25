@@ -14,7 +14,7 @@
 describe(x: Vec | VectorMatrix, opts?: { skipNaN?: boolean; skipna?: boolean; }): DescribeResult
 ```
 
-**See Also:** [`gmean`](gmean.md) · [`histogram`](histogram.md) · [`hmean`](hmean.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md) · [`spearman`](../s/spearman.md)
+**See Also:** [`_kendallTauCore`](../_-c/_kendallTauCore.md) · [`gmean`](gmean.md) · [`histogram`](histogram.md) · [`hmean`](hmean.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md)
 <!-- END GENERATED -->
 
 Summary statistics bundle of a sample (`scipy.stats.describe` parity).

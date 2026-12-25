@@ -14,7 +14,7 @@
 hmean(x: Vec | VectorMatrix): number
 ```
 
-**See Also:** [`describe`](describe.md) · [`gmean`](gmean.md) · [`histogram`](histogram.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md) · [`spearman`](../s/spearman.md)
+**See Also:** [`_kendallTauCore`](../_-c/_kendallTauCore.md) · [`describe`](describe.md) · [`gmean`](gmean.md) · [`histogram`](histogram.md) · [`iqr`](../i-l/iqr.md) · [`kendallTau`](../i-l/kendallTau.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md)
 <!-- END GENERATED -->
 
 Harmonic mean of a sample: `n / Σ(1/xᵢ)`.

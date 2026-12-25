@@ -31,6 +31,7 @@ import * as coreInternal from '@danielsimonjr/mathts-core/internal';
 import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substrate';
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
+import * as statisticsKernels from '@danielsimonjr/mathts-statistics/kernels';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
 import * as parallel from '@danielsimonjr/mathts-parallel';
@@ -90,11 +91,12 @@ const END = '<!-- END GENERATED -->';
  * Names available to every example block: the trigonometry (root and the `create*`
  * trig factories of `/internal`), geometry, arithmetic, functions, gpu, autograd, matrix,
  * parallel, expression and plot exports, the core exports (root, `/internal`,
- * `/factory-substrate` and `/special`), the core numeric types (`Complex`, `BigNumber`,
+ * `/factory-substrate` and `/special`), the statistics exports (root and the `kernels`
+ * subpath), the core numeric types (`Complex`, `BigNumber`,
  * `Fraction`, `DenseMatrix`, `SparseMatrix`, `Tensor`) and `typed` (the shared
  * typed-function instance), plus the package exports the package-root paged set binds (gpu
- * for `gpu/(root)`, autograd for `autograd/(root)`, parallel for its four wave-7 pairs).
- * When the root core surface and a core
+ * for `gpu/(root)`, autograd for `autograd/(root)`, parallel for its four wave-7 pairs,
+ * and the statistics `kernels` subpath for `statistics/(root)`). When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
  * written against it. The WASM module name space spreads in
  * first — the assembly package-root kernels of the wave-7 `assembly/*` pages — so the
@@ -172,6 +174,7 @@ const scope = {
   ...functions,
   ...trig,
   ...geo,
+  ...statisticsKernels,
   ...statistics,
   ...trigFactories,
   ...arithmetic,

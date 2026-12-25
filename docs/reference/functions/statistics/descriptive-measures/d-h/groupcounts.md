@@ -14,7 +14,7 @@
 groupcounts(groups: readonly unknown[] | Float64Array | readonly (readonly unknown[] | Float64Array)[], opts?: GroupCountsOptions): GroupCountsResult
 ```
 
-**See Also:** [`accumarray`](../a-c/accumarray.md) · [`discretize`](discretize.md) · [`findgroups`](findgroups.md) · [`groupfilter`](groupfilter.md) · [`groupsummary`](groupsummary.md) · [`grouptransform`](grouptransform.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
+**See Also:** [`accumarray`](../_-c/accumarray.md) · [`discretize`](discretize.md) · [`findgroups`](findgroups.md) · [`groupfilter`](groupfilter.md) · [`groupsummary`](groupsummary.md) · [`grouptransform`](grouptransform.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
 <!-- END GENERATED -->
 
 Occurrences and percentages of each unique group (`groupcounts` parity).
