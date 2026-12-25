@@ -12,11 +12,12 @@
       ]
     },
     "a": {
-      "reason": "First-letter bucket folder shared by the reference categories: docs/reference/functions/trigonometry/trig-dispatch/a, docs/reference/functions/functions/special/a and docs/reference/functions/functions/numeric/a bucket the same letter of different categories (#3020 wave 5).",
+      "reason": "First-letter bucket folders for four reference categories: docs/reference/functions/trigonometry/trig-dispatch/a, docs/reference/functions/functions/special/a, docs/reference/functions/functions/numeric/a and docs/reference/functions/functions/image/a bucket the same letter of different categories (#3020 wave 5).",
       "paths": [
         "docs/reference/functions/functions/numeric/a",
         "docs/reference/functions/functions/special/a",
-        "docs/reference/functions/trigonometry/trig-dispatch/a"
+        "docs/reference/functions/trigonometry/trig-dispatch/a",
+        "docs/reference/functions/functions/image/a"
       ]
     },
     "a-b": {
@@ -132,13 +133,14 @@
       "paths": ["docs/reference/functions/matrix/bridge", "matrix/src/bridge"]
     },
     "c": {
-      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under several categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c, functions/graph/c, functions/numeric/c and functions/special/c (#3020 waves 2, 3 and 5).",
+      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under several categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c, functions/graph/c, functions/numeric/c, functions/special/c and functions/image/c (#3020 waves 2, 3, 4 and 5).",
       "paths": [
         "docs/reference/functions/functions/graph/c",
         "docs/reference/functions/functions/special/c",
         "docs/reference/functions/geometry/regions/c",
         "docs/reference/functions/matrix/bridge/c",
-        "docs/reference/functions/trigonometry/trig-factories/c"
+        "docs/reference/functions/trigonometry/trig-factories/c",
+        "docs/reference/functions/functions/image/c"
       ]
     },
     "c-1": {
@@ -420,19 +422,21 @@
       ]
     },
     "i-1": {
-      "reason": "Chunked single-letter bucket of three function-page categories: docs/reference/functions/core/type-guards/i-1, docs/reference/functions/functions/graph/i-1 and docs/reference/functions/functions/special/i-1 hold the first 25 \"i\" names of different categories (#3020 wave 5).",
+      "reason": "Chunked single-letter bucket of four function-page categories: docs/reference/functions/core/type-guards/i-1, docs/reference/functions/functions/graph/i-1, docs/reference/functions/functions/special/i-1 and docs/reference/functions/functions/image/i-1 hold the first 25 \"i\" names of different categories (#3020 wave 5).",
       "paths": [
         "docs/reference/functions/core/type-guards/i-1",
         "docs/reference/functions/functions/graph/i-1",
-        "docs/reference/functions/functions/special/i-1"
+        "docs/reference/functions/functions/special/i-1",
+        "docs/reference/functions/functions/image/i-1"
       ]
     },
     "i-2": {
-      "reason": "Chunked single-letter bucket of three function-page categories: docs/reference/functions/core/type-guards/i-2, docs/reference/functions/functions/graph/i-2 and docs/reference/functions/functions/special/i-2 hold the remaining \"i\" names of different categories (#3020 wave 5).",
+      "reason": "Chunked single-letter bucket of four function-page categories: docs/reference/functions/core/type-guards/i-2, docs/reference/functions/functions/graph/i-2, docs/reference/functions/functions/special/i-2 and docs/reference/functions/functions/image/i-2 hold the remaining \"i\" names of different categories (#3020 wave 5).",
       "paths": [
         "docs/reference/functions/core/type-guards/i-2",
         "docs/reference/functions/functions/graph/i-2",
-        "docs/reference/functions/functions/special/i-2"
+        "docs/reference/functions/functions/special/i-2",
+        "docs/reference/functions/functions/image/i-2"
       ]
     },
     "i-l": {
@@ -496,10 +500,11 @@
       "paths": ["expression/src/embeddedDocs/function/logical", "functions/src/logical"]
     },
     "m": {
-      "reason": "First-letter bucket folder shared by the reference categories: docs/reference/functions/statistics/families/m and docs/reference/functions/functions/numeric/m bucket the same letter of different categories (#3020; numeric from wave 5).",
+      "reason": "First-letter bucket folder shared by the reference categories: docs/reference/functions/statistics/families/m, docs/reference/functions/functions/numeric/m and docs/reference/functions/functions/image/m bucket the same letter of different categories (#3020; numeric and image from wave 5).",
       "paths": [
         "docs/reference/functions/functions/numeric/m",
-        "docs/reference/functions/statistics/families/m"
+        "docs/reference/functions/statistics/families/m",
+        "docs/reference/functions/functions/image/m"
       ]
     },
     "m-n": {
@@ -698,12 +703,12 @@
       "paths": ["arithmetic/src/arith-factories/rounding", "functions/tests/arithmetic/rounding"]
     },
     "s": {
-      "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/geometry/regions/s, docs/reference/functions/statistics/families/s, docs/reference/functions/statistics/descriptive-measures/s, docs/reference/functions/functions/graph/s and docs/reference/functions/functions/numeric/s bucket the same letter of different categories (#3020 waves 4 and 5).",
+      "reason": "First-letter bucket folders for four reference categories: docs/reference/functions/geometry/regions/s, docs/reference/functions/statistics/families/s, docs/reference/functions/statistics/descriptive-measures/s and docs/reference/functions/functions/graph/s bucket the same letter of different categories (#3020).",
       "paths": [
-        "docs/reference/functions/functions/graph/s",
         "docs/reference/functions/geometry/regions/s",
+        "docs/reference/functions/statistics/families/s",
         "docs/reference/functions/statistics/descriptive-measures/s",
-        "docs/reference/functions/statistics/families/s"
+        "docs/reference/functions/functions/graph/s"
       ]
     },
     "s-1": {
@@ -842,14 +847,14 @@
       ]
     },
     "t-v": {
-      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs, core types, the statistics families and descriptive-measures categories, the special-functions category and the numeric category all have a `t-v` bucket (#3020 waves 3, 4 and 5).",
+      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch, ufuncs, core types, the statistics families and descriptive-measures categories and the special-functions category all have a `t-v` bucket (#3020 waves 3, 4 and 5).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/t-v",
         "docs/reference/functions/arithmetic/ufuncs/t-v",
         "docs/reference/functions/core/types/t-v",
-        "docs/reference/functions/functions/special/t-v",
+        "docs/reference/functions/statistics/families/t-v",
         "docs/reference/functions/statistics/descriptive-measures/t-v",
-        "docs/reference/functions/statistics/families/t-v"
+        "docs/reference/functions/functions/special/t-v"
       ]
     },
     "t-z": {
@@ -980,6 +985,70 @@
       "paths": [
         "docs/reference/functions/functions/numeric/p",
         "docs/reference/functions/functions/special/p"
+      ]
+    },
+    "g": {
+      "reason": "First-letter reference buckets are category-local, so the bucket \"g\" is the mirror of statistics/src/families/g (#3020 wave 3) and the functions/image letter bucket (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/g",
+        "docs/reference/functions/statistics/families/g"
+      ]
+    },
+    "h": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the bucket \"h\" recurs under two categories: functions/graph/h and functions/image/h (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/graph/h",
+        "docs/reference/functions/functions/image/h"
+      ]
+    },
+    "image": {
+      "reason": "The image area: functions/src/image holds the implementations, functions/tests/image its tests, and docs/reference/functions/functions/image its reference pages (#3020 wave 5).",
+      "paths": [
+        "functions/src/image",
+        "functions/tests/image",
+        "docs/reference/functions/functions/image"
+      ]
+    },
+    "k-l": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the bucket \"k-l\" recurs under two categories: statistics/families/k-l (#3020 wave 3) and functions/image/k-l (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/k-l",
+        "docs/reference/functions/statistics/families/k-l"
+      ]
+    },
+    "n-q": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the bucket \"n-q\" recurs under several categories: functions/numbertheory/n-q and statistics/distribution-functions/n-q (#3020 wave 3) and functions/image/n-q (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/n-q",
+        "docs/reference/functions/statistics/distribution-functions/n-q"
+      ]
+    },
+    "r": {
+      "reason": "First-letter reference buckets are category-local, so the bucket \"r\" is the mirror of statistics/src/families/r (#3020 wave 3) and the functions/image letter bucket (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/r",
+        "docs/reference/functions/statistics/families/r"
+      ]
+    },
+    "w-y": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the bucket \"w-y\" recurs under two categories: functions/graph/w-y and functions/image/w-y (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/graph/w-y",
+        "docs/reference/functions/functions/image/w-y"
+      ]
+    },
+    "b-1": {
+      "reason": "The single-letter chunked bucket folders repeat across categories: docs/reference/functions/functions/image/b-1 and docs/reference/functions/functions/numeric/b-1 chunk the letter b of different categories (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/b-1",
+        "docs/reference/functions/functions/numeric/b-1"
+      ]
+    },
+    "b-2": {
+      "reason": "The single-letter chunked bucket folders repeat across categories: docs/reference/functions/functions/image/b-2 and docs/reference/functions/functions/numeric/b-2 chunk the letter b of different categories (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/b-2",
+        "docs/reference/functions/functions/numeric/b-2"
       ]
     }
   },
