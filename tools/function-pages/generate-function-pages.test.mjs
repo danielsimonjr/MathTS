@@ -23,8 +23,10 @@ import {
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
   loadInventory,
+  loadPackageRootPagedNames,
   loadPublicApiNames,
   renderFactsBlock,
+  resolveUnresolvedRecord,
   selectedFunctions,
   simplifyType,
   surfacesLine,
@@ -158,6 +160,11 @@ const EXPECTED_PER_CATEGORY = {
   'functions/wasm': 2,
   'gpu/(root)': 21,
   'autograd/(root)': 5,
+  'assembly/(root)': 10,
+  'assembly/ops': 213,
+  'assembly/array-kernels': 57,
+  'assembly/matrix-kernels': 5,
+  'assembly/types': 1,
   'matrix/operations': 313,
   'workbook/(root)': 1,
   'workbook/document': 16, // `topologicalSort` is paged by `functions/typed`; the root stays name-unique
@@ -699,12 +706,18 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories; wave 7 adds the seven package-root
-  // pairs of core, the gpu package root, the four matrix pairs, the three plot pairs, the
-  // autograd package root and the four workbook pairs, which page the package-root surface only.
+  // The set holds the 30 wave-6 statistics categories; the wave-7 package-root-only pairs
+  // are the gpu package root, the five assembly pairs, the seven core pairs, the four
+  // matrix pairs, the three plot pairs, the autograd package root and the four workbook
+  // pairs, which page the package-root surface only.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
   deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'assembly/(root)',
+    'assembly/array-kernels',
+    'assembly/matrix-kernels',
+    'assembly/ops',
+    'assembly/types',
     'autograd/(root)',
     'core/config',
     'core/error',
@@ -935,10 +948,40 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`),
   // the wave-7 plot pairs add 21, wave 7 adds the 5 `autograd/(root)` pages outside the
   // public-only set (the two-pass skips the autograd `derivative` and `jacobian` names,
-  // which the functions pages already page), the workbook lane adds the 22 pages of the four
-  // wave-7 workbook categories, and the two re-exported create* builders sit outside it:
-  // 4486 + 767 + 286 + 143 + 18 + 73 + 85 + 21 + 5 + 22 + 2 = 5908.
-  equal(outside.length, 5908);
+  // which the functions pages already page), the workbook lane adds the 22 pages of the
+  // four wave-7 workbook categories, the two re-exported create* builders sit outside it,
+  // and the AS package-root wave adds the 286 package-root pages of assembly outside the
+  // set: 4486 + 767 + 286 + 143 + 18 + 73 + 85 + 21 + 5 + 22 + 2 + 286 = 6194.
+  equal(outside.length, 6194);
+});
+
+test('resolveUnresolvedRecord resolves exactly the unresolved runtime functions', () => {
+  const pan = loadPublicApiNames();
+  const inv = loadInventory();
+  const resolved = inv.records
+    .filter((r) => r.package === '(unresolved)')
+    .map((r) => resolveUnresolvedRecord(r, pan))
+    .filter((r) => r.package === 'assembly')
+    .map((r) => r.name)
+    .sort();
+  deepEqual(
+    resolved,
+    ['__collect', '__new', '__pin', '__rtti_base', '__unpin', 'memory'],
+    'only the single-section-listed unresolved records resolve'
+  );
+});
+
+test('the wave-7 assembly selection equals the committed package-root name list', () => {
+  const selected = selectedFunctions(loadInventory())
+    .filter((r) => r.package === 'assembly')
+    .map((r) => r.name)
+    .sort();
+  const allow = [...(loadPackageRootPagedNames().get('assembly') ?? [])].sort();
+  deepEqual(selected, allow, 'assembly selection must equal the committed list');
+  // The package-root re-exports other packages already page page nothing here.
+  ok(!selected.includes('fft'));
+  ok(!selected.includes('carmichaelLambda'));
+  ok(!selected.includes('complex'));
 });
 
 test('the wave-7 autograd pair pages only the names its API.md section lists', () => {
