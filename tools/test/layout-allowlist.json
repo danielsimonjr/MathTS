@@ -5,21 +5,23 @@
   },
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under three packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root) and docs/reference/functions/gpu/(root) (#3020 waves 3 and 6).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under three packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root) and docs/reference/functions/gpu/(root) (#3020 waves 3 and 6). Wave 7 adds docs/reference/functions/assembly/(root) (#3020).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
-        "docs/reference/functions/gpu/(root)"
+        "docs/reference/functions/gpu/(root)",
+        "docs/reference/functions/assembly/(root)"
       ]
     },
     "a": {
-      "reason": "First-letter bucket folders for five reference categories: docs/reference/functions/trigonometry/trig-dispatch/a, docs/reference/functions/functions/special/a, docs/reference/functions/functions/numeric/a, docs/reference/functions/functions/image/a and docs/reference/functions/functions/signal/a bucket the same letter of different categories (#3020 wave 5).",
+      "reason": "First-letter bucket folders for five reference categories: docs/reference/functions/trigonometry/trig-dispatch/a, docs/reference/functions/functions/special/a, docs/reference/functions/functions/numeric/a, docs/reference/functions/functions/image/a and docs/reference/functions/functions/signal/a bucket the same letter of different categories (#3020 wave 5). Wave 7 adds docs/reference/functions/assembly/array-kernels/a (#3020).",
       "paths": [
         "docs/reference/functions/functions/numeric/a",
         "docs/reference/functions/functions/special/a",
         "docs/reference/functions/trigonometry/trig-dispatch/a",
         "docs/reference/functions/functions/image/a",
-        "docs/reference/functions/functions/signal/a"
+        "docs/reference/functions/functions/signal/a",
+        "docs/reference/functions/assembly/array-kernels/a"
       ]
     },
     "a-b": {
@@ -149,7 +151,7 @@
       "paths": ["docs/reference/functions/matrix/bridge", "matrix/src/bridge"]
     },
     "c": {
-      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under eight categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c, functions/graph/c, functions/numeric/c, functions/special/c, functions/image/c and functions/signal/c (#3020 waves 2, 3, 4 and 5). Wave 6 adds `docs/reference/functions/statistics/copulas/c` (#3020).",
+      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under eight categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c, functions/graph/c, functions/numeric/c, functions/special/c, functions/image/c and functions/signal/c (#3020 waves 2, 3, 4 and 5). Wave 6 adds `docs/reference/functions/statistics/copulas/c` (#3020). Wave 7 adds docs/reference/functions/assembly/types/c (#3020).",
       "paths": [
         "docs/reference/functions/functions/graph/c",
         "docs/reference/functions/functions/special/c",
@@ -157,29 +159,32 @@
         "docs/reference/functions/matrix/bridge/c",
         "docs/reference/functions/trigonometry/trig-factories/c",
         "docs/reference/functions/functions/image/c",
-        "docs/reference/functions/statistics/copulas/c"
+        "docs/reference/functions/statistics/copulas/c",
+        "docs/reference/functions/assembly/types/c"
       ]
     },
     "c-1": {
-      "reason": "Chunked single-letter bucket of six function-page categories: docs/reference/functions/arithmetic/arith-factories/c-1, docs/reference/functions/functions/cas/c-1, docs/reference/functions/functions/numeric/c-1 and docs/reference/functions/functions/signal/c-1 hold the first block of \"c\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/c-1 and docs/reference/functions/matrix/operations/c-1.",
+      "reason": "Chunked single-letter bucket of six function-page categories: docs/reference/functions/arithmetic/arith-factories/c-1, docs/reference/functions/functions/cas/c-1, docs/reference/functions/functions/numeric/c-1 and docs/reference/functions/functions/signal/c-1 hold the first block of \"c\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/c-1 and docs/reference/functions/matrix/operations/c-1. Wave 7 adds docs/reference/functions/assembly/ops/c-1 (#3020).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-factories/c-1",
         "docs/reference/functions/functions/cas/c-1",
         "docs/reference/functions/functions/numeric/c-1",
         "docs/reference/functions/functions/signal/c-1",
         "docs/reference/functions/functions/typed/c-1",
-        "docs/reference/functions/matrix/operations/c-1"
+        "docs/reference/functions/matrix/operations/c-1",
+        "docs/reference/functions/assembly/ops/c-1"
       ]
     },
     "c-2": {
-      "reason": "Chunked single-letter bucket of six function-page categories: docs/reference/functions/arithmetic/arith-factories/c-2, docs/reference/functions/functions/cas/c-2, docs/reference/functions/functions/numeric/c-2 and docs/reference/functions/functions/signal/c-2 hold the remaining \"c\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/c-2 and docs/reference/functions/matrix/operations/c-2.",
+      "reason": "Chunked single-letter bucket of six function-page categories: docs/reference/functions/arithmetic/arith-factories/c-2, docs/reference/functions/functions/cas/c-2, docs/reference/functions/functions/numeric/c-2 and docs/reference/functions/functions/signal/c-2 hold the remaining \"c\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/c-2 and docs/reference/functions/matrix/operations/c-2. Wave 7 adds docs/reference/functions/assembly/ops/c-2 (#3020).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-factories/c-2",
         "docs/reference/functions/functions/cas/c-2",
         "docs/reference/functions/functions/numeric/c-2",
         "docs/reference/functions/functions/signal/c-2",
         "docs/reference/functions/functions/typed/c-2",
-        "docs/reference/functions/matrix/operations/c-2"
+        "docs/reference/functions/matrix/operations/c-2",
+        "docs/reference/functions/assembly/ops/c-2"
       ]
     },
     "c-e": {
@@ -598,12 +603,13 @@
       ]
     },
     "m": {
-      "reason": "First-letter bucket folder shared by four reference categories: docs/reference/functions/functions/cas/m, docs/reference/functions/functions/image/m, docs/reference/functions/functions/numeric/m and docs/reference/functions/statistics/families/m bucket the same letter of different categories (#3020 wave 5).",
+      "reason": "First-letter bucket folder shared by four reference categories: docs/reference/functions/functions/cas/m, docs/reference/functions/functions/image/m, docs/reference/functions/functions/numeric/m and docs/reference/functions/statistics/families/m bucket the same letter of different categories (#3020 wave 5). Wave 7 adds docs/reference/functions/assembly/matrix-kernels/m (#3020).",
       "paths": [
         "docs/reference/functions/functions/numeric/m",
         "docs/reference/functions/statistics/families/m",
         "docs/reference/functions/functions/image/m",
-        "docs/reference/functions/functions/cas/m"
+        "docs/reference/functions/functions/cas/m",
+        "docs/reference/functions/assembly/matrix-kernels/m"
       ]
     },
     "m-n": {
@@ -1117,7 +1123,7 @@
       "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
     },
     "types": {
-      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests. docs/reference/functions/core/types and docs/reference/functions/matrix/types hold the core and matrix types reference pages (#3020 wave 3).",
+      "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests. docs/reference/functions/core/types and docs/reference/functions/matrix/types hold the core and matrix types reference pages (#3020 wave 3). Wave 7 adds docs/reference/functions/assembly/types (#3020).",
       "paths": [
         "assembly/src/types",
         "compat/src/types",
@@ -1128,7 +1134,8 @@
         "docs/reference/functions/matrix/types",
         "functions/types",
         "matrix/src/types",
-        "matrix/tests/types"
+        "matrix/tests/types",
+        "docs/reference/functions/assembly/types"
       ]
     },
     "ufuncs": {
@@ -1276,10 +1283,11 @@
       ]
     },
     "b": {
-      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/functions/cas/b and docs/reference/functions/functions/special/b bucket the same letter of different categories (#3020 wave 5).",
+      "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/functions/cas/b and docs/reference/functions/functions/special/b bucket the same letter of different categories (#3020 wave 5). Wave 7 adds docs/reference/functions/assembly/ops/b (#3020).",
       "paths": [
         "docs/reference/functions/functions/cas/b",
-        "docs/reference/functions/functions/special/b"
+        "docs/reference/functions/functions/special/b",
+        "docs/reference/functions/assembly/ops/b"
       ]
     },
     "cas": {
@@ -1338,19 +1346,21 @@
       ]
     },
     "m-1": {
-      "reason": "Chunked single-letter bucket of two function-page categories: docs/reference/functions/functions/signal/m-1 and docs/reference/functions/functions/special/m-1 hold the first 25 \"m\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/m-1.",
+      "reason": "Chunked single-letter bucket of two function-page categories: docs/reference/functions/functions/signal/m-1 and docs/reference/functions/functions/special/m-1 hold the first 25 \"m\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/m-1. Wave 7 adds docs/reference/functions/assembly/ops/m-1 (#3020).",
       "paths": [
         "docs/reference/functions/functions/signal/m-1",
         "docs/reference/functions/functions/special/m-1",
-        "docs/reference/functions/functions/typed/m-1"
+        "docs/reference/functions/functions/typed/m-1",
+        "docs/reference/functions/assembly/ops/m-1"
       ]
     },
     "m-2": {
-      "reason": "Chunked single-letter bucket of two function-page categories: docs/reference/functions/functions/signal/m-2 and docs/reference/functions/functions/special/m-2 hold the remaining \"m\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/m-2.",
+      "reason": "Chunked single-letter bucket of two function-page categories: docs/reference/functions/functions/signal/m-2 and docs/reference/functions/functions/special/m-2 hold the remaining \"m\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/m-2. Wave 7 adds docs/reference/functions/assembly/ops/m-2 (#3020).",
       "paths": [
         "docs/reference/functions/functions/signal/m-2",
         "docs/reference/functions/functions/special/m-2",
-        "docs/reference/functions/functions/typed/m-2"
+        "docs/reference/functions/functions/typed/m-2",
+        "docs/reference/functions/assembly/ops/m-2"
       ]
     },
     "t": {
@@ -1478,24 +1488,27 @@
       ]
     },
     "a-1": {
-      "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key.",
+      "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key. Wave 7 adds docs/reference/functions/assembly/ops/a-1 (#3020).",
       "paths": [
         "docs/reference/functions/functions/typed/a-1",
-        "docs/reference/functions/functions/cas/a-1"
+        "docs/reference/functions/functions/cas/a-1",
+        "docs/reference/functions/assembly/ops/a-1"
       ]
     },
     "a-2": {
-      "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key.",
+      "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key. Wave 7 adds docs/reference/functions/assembly/ops/a-2 (#3020).",
       "paths": [
         "docs/reference/functions/functions/typed/a-2",
-        "docs/reference/functions/functions/cas/a-2"
+        "docs/reference/functions/functions/cas/a-2",
+        "docs/reference/functions/assembly/ops/a-2"
       ]
     },
     "c-3": {
-      "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key.",
+      "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key. Wave 7 adds docs/reference/functions/assembly/ops/c-3 (#3020).",
       "paths": [
         "docs/reference/functions/functions/typed/c-3",
-        "docs/reference/functions/functions/signal/c-3"
+        "docs/reference/functions/functions/signal/c-3",
+        "docs/reference/functions/assembly/ops/c-3"
       ]
     },
     "h-1": {
@@ -1775,6 +1788,46 @@
         "statistics/src/tests-of-significance",
         "statistics/tests/tests-of-significance"
       ]
+    },
+    "assembly": {
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of @danielsimonjr/mathts-wasm, so the category root docs/reference/functions/assembly joins the accepted keys.",
+      "paths": ["docs/reference/functions/assembly"]
+    },
+    "_-h": {
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the (root) category reuse the _-h folder name.",
+      "paths": ["docs/reference/functions/assembly/(root)/_-h"]
+    },
+    "array-kernels": {
+      "reason": "Wave 7 of the function reference (#3020) pages the the array-kernels category of the AssemblyScript package: array-kernels sits under docs/reference/functions/assembly.",
+      "paths": ["docs/reference/functions/assembly/array-kernels"]
+    },
+    "b-g": {
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the b-g category reuse the b-g folder name.",
+      "paths": ["docs/reference/functions/assembly/array-kernels/b-g"]
+    },
+    "l-w": {
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the l-w category reuse the l-w folder name.",
+      "paths": ["docs/reference/functions/assembly/array-kernels/l-w"]
+    },
+    "matrix-kernels": {
+      "reason": "Wave 7 of the function reference (#3020) pages the the matrix-kernels category of the AssemblyScript package: matrix-kernels sits under docs/reference/functions/assembly.",
+      "paths": ["docs/reference/functions/assembly/matrix-kernels"]
+    },
+    "ops": {
+      "reason": "Wave 7 of the function reference (#3020) pages the the ops category of the AssemblyScript package: ops sits under docs/reference/functions/assembly.",
+      "paths": ["docs/reference/functions/assembly/ops"]
+    },
+    "c-4": {
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the c-4 category reuse the c-4 folder name.",
+      "paths": ["docs/reference/functions/assembly/ops/c-4"]
+    },
+    "d-l": {
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the d-l category reuse the d-l folder name.",
+      "paths": ["docs/reference/functions/assembly/ops/d-l"]
+    },
+    "n-v": {
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the n-v category reuse the n-v folder name.",
+      "paths": ["docs/reference/functions/assembly/ops/n-v"]
     }
   },
   "baseline": {},
