@@ -16,3 +16,27 @@ vsplit(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[
 
 **See Also:** [`arraySplit`](../a-2/arraySplit.md) · [`dsplit`](../d-1/dsplit.md) · [`hsplit`](../h-3/hsplit.md) · [`splitArray`](../s-2/splitArray.md) · [`unstack`](unstack.md)
 <!-- END GENERATED -->
+
+Split vertically along axis 0 (`numpy.vsplit`); rank-2+ input required.
+
+## Details
+
+- `ary` — At-least-2-D array to split.
+
+## Examples
+
+### Basic Examples
+
+```ts
+vsplit(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  2
+); // => [[[1, 2]], [[3, 4]]]
+```
+
+## See Also
+
+[`hsplit`](../h-3/hsplit.md) splits columns, [`dsplit`](../d-1/dsplit.md) splits depth.

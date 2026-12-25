@@ -16,3 +16,21 @@ vertcat(...arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput
 
 **See Also:** [`columnStack`](../c-3/columnStack.md) · [`concatenate`](../c-3/concatenate.md) · [`dstack`](../d-1/dstack.md) · [`hstack`](../h-3/hstack.md) · [`stack`](../s-2/stack.md) · [`vstack`](vstack.md)
 <!-- END GENERATED -->
+
+Concatenate vertically with variadic arguments (MATLAB [`vertcat`](vertcat.md)).
+
+## Details
+
+- `...args` — Arrays; 0-D and 1-D inputs promote to rows and join along axis 0.
+
+## Examples
+
+### Basic Examples
+
+```ts
+vertcat([1, 2], [3, 4]); // => [[1, 2], [3, 4]]
+```
+
+## See Also
+
+`horzcat` joins horizontally.

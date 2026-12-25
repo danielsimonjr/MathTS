@@ -16,3 +16,21 @@ hsplit(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[
 
 **See Also:** [`arraySplit`](../a-2/arraySplit.md) · [`dsplit`](../d-1/dsplit.md) · [`splitArray`](../s-2/splitArray.md) · [`unstack`](../u-v/unstack.md) · [`vsplit`](../u-v/vsplit.md)
 <!-- END GENERATED -->
+
+Split horizontally, column-wise (`numpy.hsplit`).
+
+## Details
+
+- `ary` — 1-D input splits along axis 0; rank-2+ input splits along axis 1.
+
+## Examples
+
+### Basic Examples
+
+```ts
+hsplit([[1, 2, 3, 4]], 2); // => [[[1, 2]], [[3, 4]]]
+```
+
+## See Also
+
+[`vsplit`](../u-v/vsplit.md) splits rows, [`dsplit`](../d-1/dsplit.md) splits depth.

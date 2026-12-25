@@ -19,3 +19,23 @@ shiftdim(a: ArrayManipulationInput, n?: number): ShiftdimResult | ArrayManipulat
 
 **See Also:** [`atleast1d`](../a-2/atleast1d.md) · [`atleast2d`](../a-2/atleast2d.md) · [`atleast3d`](../a-2/atleast3d.md) · [`expandDims`](../e-1/expandDims.md) · [`ipermute`](../i-1/ipermute.md) · [`matrixTranspose`](../m-1/matrixTranspose.md) · [`moveaxis`](../m-1/moveaxis.md) · [`permuteArray`](../p-1/permuteArray.md)
 <!-- END GENERATED -->
+
+Shift dimensions left, prepend singleton axes, or strip leading singleton axes (MATLAB [`shiftdim`](shiftdim.md)).
+
+## Details
+
+- `a` — Array input.
+- With no `n`, returns `{ result, nshifts }` after stripping leading length-1 axes; `shiftdim(result, -nshifts)` restores the shape.
+- `n > 0` circularly shifts dimensions left by `n`; `n < 0` prepends `-n` singleton axes; `n = 0` copies.
+
+## Examples
+
+### Basic Examples
+
+```ts
+shiftdim([1, 2, 3]); // => { result: [1, 2, 3], nshifts: 0 }
+```
+
+## See Also
+
+`expandDims` adds an axis, `squeezeAxis` removes one.

@@ -16,3 +16,23 @@ splitArray(ary: ArrayManipulationInput, indicesOrSections: number | readonly num
 
 **See Also:** [`arraySplit`](../a-2/arraySplit.md) · [`dsplit`](../d-1/dsplit.md) · [`hsplit`](../h-3/hsplit.md) · [`unstack`](../u-v/unstack.md) · [`vsplit`](../u-v/vsplit.md)
 <!-- END GENERATED -->
+
+Split an array into equal sub-arrays along an axis (`numpy.split`).
+
+## Details
+
+- `ary` — Array to split.
+- `indicesOrSections` — Section count (must divide the axis evenly or `RangeError`) or index list.
+- `axis` — Working axis (default 0).
+
+## Examples
+
+### Basic Examples
+
+```ts
+splitArray([1, 2, 3, 4], 2); // => [[1, 2], [3, 4]]
+```
+
+## See Also
+
+`arraySplit` allows uneven splits.

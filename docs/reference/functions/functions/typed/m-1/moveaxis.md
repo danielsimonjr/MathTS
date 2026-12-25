@@ -16,3 +16,22 @@ moveaxis(a: ArrayManipulationInput, source: number | readonly number[] | Numeric
 
 **See Also:** [`atleast1d`](../a-2/atleast1d.md) · [`atleast2d`](../a-2/atleast2d.md) · [`atleast3d`](../a-2/atleast3d.md) · [`expandDims`](../e-1/expandDims.md) · [`ipermute`](../i-1/ipermute.md) · [`matrixTranspose`](matrixTranspose.md) · [`permuteArray`](../p-1/permuteArray.md) · [`permuteDims`](../p-1/permuteDims.md)
 <!-- END GENERATED -->
+
+Move axes to new positions, keeping the relative order of the remaining axes (`numpy.moveaxis`).
+
+## Details
+
+- `a` — Array input.
+- `source`, `destination` — Axis positions (or lists) to move and their destinations.
+
+## Examples
+
+### Basic Examples
+
+```ts
+moveaxis([[1, 2, 3]], [0], [1]); // => [[1], [2], [3]]
+```
+
+## See Also
+
+[`swapaxes`](../s-3/swapaxes.md) exchanges two axes, [`rollaxis`](../r-2/rollaxis.md) rolls one axis back.
