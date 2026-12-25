@@ -31,10 +31,11 @@ import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
+import * as workbook from '@danielsimonjr/mathts-workbook';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 
-import { CATEGORIES, loadInventory, selectedFunctions } from './generate-function-pages.mjs';
+import { loadInventory, selectedFunctions } from './generate-function-pages.mjs';
 
 /** The directory that holds this test file. */
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -93,10 +94,26 @@ const scope = {
   typed,
 };
 
-const wanted = new Set(CATEGORIES);
-const documentedNames = selectedFunctions(loadInventory())
-  .filter((r) => wanted.has(`${r.package}/${r.category}`))
-  .map((r) => r.name);
+/**
+ * The workbook page scope: the base scope extended with the workbook package's exports.
+ * The workbook functions sit on the package-root surface only, so the base scope has none
+ * of them — except `addCell`, which the functions/pde page documents the functions
+ * declaration of. A workbook page resolves each name through {@link workbookScope}, so its
+ * examples run the workbook declaration; a page of any other package keeps the base scope,
+ * so the functions/pde `addCell` example keeps running the functions declaration.
+ */
+const workbookScope = {
+  ...scope,
+  ...workbook,
+};
+
+/** Page-relative paths under the workbook package resolve their names through the workbook scope. */
+const WORKBOOK_PAGE_PREFIX = 'workbook/';
+
+/** A scope for the pages whose path is under a package: base scope plus the workbook exports. */
+function pageScopeFor(rel) {
+  return rel.startsWith(WORKBOOK_PAGE_PREFIX) ? workbookScope : scope;
+}
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.
@@ -257,7 +274,7 @@ function endsIncomplete(text) {
  * @param {string} label - The page path for error messages.
  * @param {string[]} failures - Accumulated failure strings.
  */
-export function runBlock(block, label, failures) {
+export function runBlock(block, label, failures, pageScope = scope) {
   // Prettier wraps a method chain with the `.` on the next line. Join that continuation to
   // the statement before it, as with a bracket-wrapped call.
   const lines = [];
@@ -298,7 +315,7 @@ export function runBlock(block, label, failures) {
   }
 
   const runner = new Function('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
-  runner(scope, (actual, expectedLiteral, loc) => {
+  runner(pageScope, (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
@@ -314,19 +331,26 @@ test('every function-page example matches its // => value', () => {
   for (const page of pages) {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
-    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures);
+    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures, pageScopeFor(rel));
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
 });
 
 test('every documented function name resolves in the doc-test scope', () => {
-  for (const name of documentedNames) {
+  for (const { name, package: pkg } of selectedFunctions(loadInventory())) {
+    const pageScope = pageScopeFor(`${pkg}/category/name.md`);
     assert.ok(
-      scope[name] !== undefined,
+      pageScope[name] !== undefined,
       `${name} is documented but missing from the doc-test scope`
     );
   }
+});
+
+test('a workbook page and a functions page resolve addCell to different declarations', () => {
+  assert.notStrictEqual(workbookScope.addCell, scope.addCell);
+  assert.strictEqual(workbookScope.addCell, workbook.addCell);
+  assert.strictEqual(scope.addCell, functions.addCell);
 });
 
 /**

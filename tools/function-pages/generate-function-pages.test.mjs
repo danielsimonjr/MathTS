@@ -150,6 +150,10 @@ const EXPECTED_PER_CATEGORY = {
   'functions/wasm': 2,
   'gpu/(root)': 3,
   'matrix/operations': 286,
+  'workbook/(root)': 1,
+  'workbook/document': 17,
+  'workbook/execution': 2,
+  'workbook/render': 3,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 42,
@@ -170,7 +174,15 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport ||
+          (r.surfaces.packageRoot === true &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -567,10 +579,16 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories and no package-root-only pair;
+  // wave 7 adds the four workbook pairs, which page the package-root surface only.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'workbook/(root)',
+    'workbook/document',
+    'workbook/execution',
+    'workbook/render',
+  ]);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -738,8 +756,9 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   const outside = selected.filter(
     (r) => !PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)
   );
-  // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
-  // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286), the
+  // leftovers categories (143) and the four wave-7 workbook categories (23) sit outside the
+  // public-only set. The stats-a categories (366 pages) sit inside it, so they add nothing
+  // here: 4486 + 767 + 286 + 143 + 23 = 5705.
+  equal(outside.length, 5705);
 });

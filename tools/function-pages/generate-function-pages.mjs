@@ -52,11 +52,9 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root. Add a new pair to extend the pages
- * to another category.
- *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * `gpu` package root. Wave 7 pages the four `workbook` categories, whose records carry the
+ * package-root surface only (see {@link PACKAGE_ROOT_PAGED_CATEGORIES}). Add a new pair to
+ * extend the pages to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +140,10 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'workbook/(root)',
+  'workbook/document',
+  'workbook/execution',
+  'workbook/render',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -228,11 +230,18 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. A pair in this set also keeps the listed-name gate of
+ * {@link PUBLIC_API_ONLY_CATEGORIES}: the pages are for public API exports only. Wave 7
+ * pages the public workbook surface of #3020: the `(root)`, `document`, `execution` and
+ * `render` categories of `@danielsimonjr/mathts-workbook`, whose records carry the
+ * package-root surface only.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'workbook/(root)',
+  'workbook/document',
+  'workbook/execution',
+  'workbook/render',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
