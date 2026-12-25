@@ -1,0 +1,3 @@
+### Added
+
+- Mathematica-style reference pages for the 18 package-root functions of `@danielsimonjr/mathts-gpu` (`gpu/(root)`, 21 pages total) under `docs/reference/functions/gpu/(root)/`. The generator gained the `PACKAGE_ROOT_PAGED_CATEGORIES` wave-7 entry `gpu/(root)`: its records are package-root-only — the gpu package ships no `functions` export — so they paged nothing before. The doc-test scope gained the gpu package exports. Every `// =>` value was computed against the built packages and checked by the doc-test at 1e-12 tolerance; the three wave-6 pages (disableGpu, enableGpu, isGpuEnabled) moved from `d-i` to the new single `d-s` bucket with their prose intact.

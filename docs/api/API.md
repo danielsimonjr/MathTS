@@ -381,10 +381,10 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 ### (root) (30)
 
 - [`diagonal`](<../reference/functions/matrix/(root)/d/diagonal.md>) · function · `(...args: unknown[]): unknown`
-- [`disableGpu`](<../reference/functions/gpu/(root)/d-i/disableGpu.md>) · function · `(): void`
-- [`enableGpu`](<../reference/functions/gpu/(root)/d-i/enableGpu.md>) · function · `(): void`
+- [`disableGpu`](<../reference/functions/gpu/(root)/d-s/disableGpu.md>) · function · `(): void`
+- [`enableGpu`](<../reference/functions/gpu/(root)/d-s/enableGpu.md>) · function · `(): void`
 - [`GPU_MIN_ELEMENTS`](functions.md) · constant
-- [`isGpuEnabled`](<../reference/functions/gpu/(root)/d-i/isGpuEnabled.md>) · function · `(): boolean`
+- [`isGpuEnabled`](<../reference/functions/gpu/(root)/d-s/isGpuEnabled.md>) · function · `(): boolean`
 - [`laplacianMatrix`](<../reference/functions/geometry/(root)/l-v/laplacianMatrix.md>) · function · `(adjacencyInput: NativeMatrixInput<readonly number[][]>, opts?: { normalized?: boolean; }): number[][]`
 - [`mat3Inverse`](<../reference/functions/geometry/(root)/l-v/mat3Inverse.md>) · function · `(out: Out, m: In, outOff?: number, mOff?: number): Out`
 - [`mat3Multiply`](<../reference/functions/geometry/(root)/l-v/mat3Multiply.md>) · function · `(out: Out, a: In, b: In, outOff?: number, aOff?: number, bOff?: number): Out`
@@ -7535,17 +7535,17 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`add`](../reference/functions/arithmetic/arith-dispatch/a-l/add.md) · function · `(...args: unknown[]): unknown`
 - [`BufferPool`](matrix.md) · class
 - [`column`](../reference/functions/functions/factories/a-c/column.md) · function · `(...args: unknown[]): unknown`
-- [`destroyGlobalGPU`](matrix.md) · function
-- [`detectGPUCapabilities`](matrix.md) · function
+- [`destroyGlobalGPU`](<../reference/functions/gpu/(root)/d-s/destroyGlobalGPU.md>) · function
+- [`detectGPUCapabilities`](<../reference/functions/gpu/(root)/d-s/detectGPUCapabilities.md>) · function
 - [`diag`](../reference/functions/functions/factories/d-h/diag.md) · function · `(...args: unknown[]): unknown`
 - [`diagonal`](<../reference/functions/matrix/(root)/d/diagonal.md>) · function · `(...args: unknown[]): unknown`
 - [`divide`](../reference/functions/arithmetic/arith-dispatch/a-l/divide.md) · function · `(...args: unknown[]): unknown`
 - [`dotMultiply`](../reference/functions/functions/factories/d-h/dotMultiply.md) · function · `(...args: unknown[]): unknown`
 - [`exp`](../reference/functions/arithmetic/arith-dispatch/a-l/exp.md) · function · `(...args: unknown[]): unknown`
-- [`getGlobalGPUContext`](matrix.md) · function
-- [`getRecommendedWorkgroupSize`](matrix.md) · function
+- [`getGlobalGPUContext`](<../reference/functions/gpu/(root)/d-s/getGlobalGPUContext.md>) · function
+- [`getRecommendedWorkgroupSize`](<../reference/functions/gpu/(root)/d-s/getRecommendedWorkgroupSize.md>) · function
 - [`GPUContext`](matrix.md) · class
-- [`hasWebGPU`](matrix.md) · function
+- [`hasWebGPU`](<../reference/functions/gpu/(root)/d-s/hasWebGPU.md>) · function
 - [`identity`](../reference/functions/functions/factories/i-l/identity.md) · function · `(...args: unknown[]): unknown`
 - [`initializeParallelMatrix`](matrix.md) · function · `(): Promise<void>`
 - [`log`](matrix.md) · function · `(...args: unknown[]): unknown`
@@ -8024,29 +8024,29 @@ Root exports: 25. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 ### (root) (25)
 
 - [`BufferPool`](gpu.md) · class · `new (context: GPUContext, options?: BufferPoolOptions)`
-- [`destroyGlobalGPU`](gpu.md) · function · `(): void`
-- [`detectGPUCapabilities`](gpu.md) · function · `(preferHighPerformance?: boolean): Promise<GPUCapabilities>`
-- [`disableGpu`](<../reference/functions/gpu/(root)/d-i/disableGpu.md>) · function · `(): void`
-- [`disableGpuUnavailableWarnings`](gpu.md) · function · `(): void`
-- [`enableGpu`](<../reference/functions/gpu/(root)/d-i/enableGpu.md>) · function · `(): void`
-- [`enableGpuUnavailableWarnings`](gpu.md) · function · `(): void`
-- [`getGlobalGPUContext`](gpu.md) · function · `(): GPUContext`
-- [`getGPUAdapter`](gpu.md) · function · `(options?: GPURequestAdapterOptions): Promise<GPUAdapter | null>`
-- [`getGpuDevice`](gpu.md) · function · `(options?: GPUContextOptions): Promise<GPUDevice | null>`
-- [`getMaxMatrixSize`](gpu.md) · function · `(capabilities: GPUCapabilities, bytesPerElement?: number): number`
-- [`getRecommendedWorkgroupSize`](gpu.md) · function · `(capabilities: GPUCapabilities): [number, number, number]`
+- [`destroyGlobalGPU`](<../reference/functions/gpu/(root)/d-s/destroyGlobalGPU.md>) · function · `(): void`
+- [`detectGPUCapabilities`](<../reference/functions/gpu/(root)/d-s/detectGPUCapabilities.md>) · function · `(preferHighPerformance?: boolean): Promise<GPUCapabilities>`
+- [`disableGpu`](<../reference/functions/gpu/(root)/d-s/disableGpu.md>) · function · `(): void`
+- [`disableGpuUnavailableWarnings`](<../reference/functions/gpu/(root)/d-s/disableGpuUnavailableWarnings.md>) · function · `(): void`
+- [`enableGpu`](<../reference/functions/gpu/(root)/d-s/enableGpu.md>) · function · `(): void`
+- [`enableGpuUnavailableWarnings`](<../reference/functions/gpu/(root)/d-s/enableGpuUnavailableWarnings.md>) · function · `(): void`
+- [`getGlobalGPUContext`](<../reference/functions/gpu/(root)/d-s/getGlobalGPUContext.md>) · function · `(): GPUContext`
+- [`getGPUAdapter`](<../reference/functions/gpu/(root)/d-s/getGPUAdapter.md>) · function · `(options?: GPURequestAdapterOptions): Promise<GPUAdapter | null>`
+- [`getGpuDevice`](<../reference/functions/gpu/(root)/d-s/getGpuDevice.md>) · function · `(options?: GPUContextOptions): Promise<GPUDevice | null>`
+- [`getMaxMatrixSize`](<../reference/functions/gpu/(root)/d-s/getMaxMatrixSize.md>) · function · `(capabilities: GPUCapabilities, bytesPerElement?: number): number`
+- [`getRecommendedWorkgroupSize`](<../reference/functions/gpu/(root)/d-s/getRecommendedWorkgroupSize.md>) · function · `(capabilities: GPUCapabilities): [number, number, number]`
 - [`GPU_MIN_ELEMENTS`](gpu.md) · constant
 - [`GPUContext`](gpu.md) · class · `new (options?: GPUContextOptions)`
-- [`hasWebGPU`](gpu.md) · function · `(): boolean`
-- [`hasWebGPUSurface`](gpu.md) · function · `(): boolean`
-- [`initializeGlobalGPU`](gpu.md) · function · `(options?: GPUContextOptions): Promise<boolean>`
-- [`initializeGlobalGPUWithReason`](gpu.md) · function · `(options?: GPUContextOptions): Promise<GlobalGPUInitResult>`
-- [`isBrowser`](gpu.md) · function · `(): boolean`
-- [`isGpuEnabled`](<../reference/functions/gpu/(root)/d-i/isGpuEnabled.md>) · function · `(): boolean`
-- [`isGPUSuitableForMatrixOps`](gpu.md) · function · `(capabilities?: GPUCapabilities, minBufferSize?: number): boolean`
-- [`resetGpuDevice`](gpu.md) · function · `(): void`
-- [`resetWebGPUAvailabilityCache`](gpu.md) · function · `(): void`
-- [`serializeGpu`](gpu.md) · function · `<T>(task: () => Promise<T>): Promise<T>`
+- [`hasWebGPU`](<../reference/functions/gpu/(root)/d-s/hasWebGPU.md>) · function · `(): boolean`
+- [`hasWebGPUSurface`](<../reference/functions/gpu/(root)/d-s/hasWebGPUSurface.md>) · function · `(): boolean`
+- [`initializeGlobalGPU`](<../reference/functions/gpu/(root)/d-s/initializeGlobalGPU.md>) · function · `(options?: GPUContextOptions): Promise<boolean>`
+- [`initializeGlobalGPUWithReason`](<../reference/functions/gpu/(root)/d-s/initializeGlobalGPUWithReason.md>) · function · `(options?: GPUContextOptions): Promise<GlobalGPUInitResult>`
+- [`isBrowser`](<../reference/functions/gpu/(root)/d-s/isBrowser.md>) · function · `(): boolean`
+- [`isGpuEnabled`](<../reference/functions/gpu/(root)/d-s/isGpuEnabled.md>) · function · `(): boolean`
+- [`isGPUSuitableForMatrixOps`](<../reference/functions/gpu/(root)/d-s/isGPUSuitableForMatrixOps.md>) · function · `(capabilities?: GPUCapabilities, minBufferSize?: number): boolean`
+- [`resetGpuDevice`](<../reference/functions/gpu/(root)/d-s/resetGpuDevice.md>) · function · `(): void`
+- [`resetWebGPUAvailabilityCache`](<../reference/functions/gpu/(root)/d-s/resetWebGPUAvailabilityCache.md>) · function · `(): void`
+- [`serializeGpu`](<../reference/functions/gpu/(root)/d-s/serializeGpu.md>) · function · `<T>(task: () => Promise<T>): Promise<T>`
 - [`ShaderManager`](gpu.md) · class · `new (context: GPUContext)`
 
 ## @danielsimonjr/mathts-tensor
