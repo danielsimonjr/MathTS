@@ -18,3 +18,21 @@ digamma(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`beta`](beta.md) · [`betainc`](betainc.md) · [`betaincc`](betaincc.md) · [`erfc`](erfc.md) · [`erfi`](erfi.md) · [`gammaUpper`](gammaUpper.md) · [`gammainc`](gammainc.md) · [`gammaincc`](gammaincc.md)
 <!-- END GENERATED -->
+
+Digamma function `psi(x) = d/dx ln Gamma(x)`.
+
+## Details
+
+- `digamma(x)` evaluates the derivative of the log gamma; a Float64Array maps element-wise.
+
+## Examples
+
+### Basic Examples
+
+```ts
+digamma(1); // => -0.5772156649015342
+```
+
+## See Also
+
+[`lgamma`](lgamma.md) is the function it differentiates.

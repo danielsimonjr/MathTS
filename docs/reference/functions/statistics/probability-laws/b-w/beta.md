@@ -18,3 +18,21 @@ beta(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`betainc`](betainc.md) · [`betaincc`](betaincc.md) · [`digamma`](digamma.md) · [`erfc`](erfc.md) · [`erfi`](erfi.md) · [`gammaUpper`](gammaUpper.md) · [`gammainc`](gammainc.md) · [`gammaincc`](gammaincc.md)
 <!-- END GENERATED -->
+
+Beta function `B(a, b) = Gamma(a) Gamma(b) / Gamma(a + b)`.
+
+## Details
+
+- `beta(a, b)` takes two positive parameters; a Float64Array of first parameters maps element-wise.
+
+## Examples
+
+### Basic Examples
+
+```ts
+beta(2, 3); // => 0.08333333333333355
+```
+
+## See Also
+
+[`betaPDF`](../../api-bindings/b-s/betaPDF.md) normalizes with it; [`gamma`](../../api-bindings/b-s/gamma.md) is its factor form.

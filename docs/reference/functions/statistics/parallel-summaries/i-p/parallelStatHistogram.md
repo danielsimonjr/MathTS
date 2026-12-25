@@ -26,3 +26,26 @@ function parallelStatHistogram(...args: unknown[]): Promise<number[]>;
 
 **See Also:** [`parallelStatCumsum`](parallelStatCumsum.md) · [`parallelStatPercentile`](parallelStatPercentile.md) · [`parallelStatQuantile`](parallelStatQuantile.md)
 <!-- END GENERATED -->
+
+Parallel histogram: promise for the counts of `bins` equal-width bins.
+
+## Details
+
+- `parallelStatHistogram(data, bins)` allocates the counts through the pool after an allocation-size check.
+- The result is a promise for an array of counts.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const counts = await parallelStatHistogram(new Float64Array([1, 2, 3, 4]), 2);
+```
+
+The two bins above and below the middle count 2 each.
+
+## See Also
+
+[`parallelStatQuantile`](parallelStatQuantile.md) ranks the same sample.

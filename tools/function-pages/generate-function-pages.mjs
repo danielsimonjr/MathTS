@@ -18,7 +18,7 @@
  *
  * Facts come only from the inventory and the package manifests; the generator writes no prose.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -717,18 +717,95 @@ async function formatMarkdown(content, path) {
 }
 
 /**
+ * Splits a page's text into its key (`<npm package>#<name>`) and its hand-written prose
+ * (the text after the {@link END} marker line, empty when the page carries no prose).
+ * A page without markers has no key: only a generated block identifies the function.
+ *
+ * @param {string} text - A page file's full text.
+ * @returns {{key: string | null, prose: string}} The key and the hand-written prose.
+ */
+export function parsePageProse(text) {
+  const endI = text.indexOf(END);
+  if (endI === -1) return { key: null, prose: '' };
+  const endL = text.indexOf('\n', endI);
+  const marker = endL === -1 ? text.length : endL + 1;
+  const prose = text.slice(marker);
+  const h1 = text.match(/^# (.+)$/m)?.[1]?.trim();
+  const pkg = text.match(/\*\*Package:\*\* \[`([^`]+)`\]\(/)?.[1];
+  if (!h1 || !pkg) return { key: null, prose: '' };
+  return { key: `${pkg}#${h1}`, prose };
+}
+
+/**
+ * Indexes every page under `root` by its {@link parsePageProse} key, for the prose-carry
+ * path of {@link writePage}.
+ *
+ * @param {string} root - Absolute pages root to index.
+ * @returns {Map<string, {path: string, prose: string}>} Key to page file and prose.
+ */
+export function buildProseCarryIndex(root) {
+  const index = new Map();
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const abs = join(dir, entry.name);
+      if (entry.isDirectory()) walk(abs);
+      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
+        const { key, prose } = parsePageProse(readFileSync(abs, 'utf8'));
+        if (key) index.set(key, { path: abs, prose });
+      }
+    }
+  };
+  if (existsSync(root)) walk(root);
+  return index;
+}
+
+/** The carry index of the repository's pages root, built on first use. */
+let repositoryCarryIndex = null;
+
+/** Drops the cached {@link repositoryCarryIndex}, for tests after a tree changed. */
+export function resetProseCarryIndex() {
+  repositoryCarryIndex = null;
+}
+
+/**
+ * Reads the hand-written prose a record's page can carry from a stale page of the same
+ * function elsewhere under `root`, and the path of that stale page.
+ *
+ * @param {object} record - A selected function record.
+ * @param {string} root - Absolute pages root to search.
+ * @param {Map<string, {path: string, prose: string}> | null} index - A pre-built carry
+ *   index, or `null` to use (and cache) the generated-root index.
+ * @returns {{path: string | null, prose: string | null}} The source and its prose.
+ */
+export function proseCarry(record, index) {
+  const key = `${packageNpmName(record.package)}#${record.name}`;
+  const hit = (index ?? (repositoryCarryIndex ??= buildProseCarryIndex(PAGES_ROOT)))?.get(key);
+  return hit ? { path: hit.path, prose: hit.prose } : { path: null, prose: null };
+}
+
+/**
  * Writes (or rewrites) the generated block inside a page, preserving hand-written prose.
+ *
+ * When the page does not exist yet but a stale page of the same function does (a bucket
+ * split or rename moved the function's page between letter folders), the hand-written
+ * prose moves with the function: the new page carries that prose and the stale page is
+ * removed, so a regeneration never drops hand-written writing on a page move.
  *
  * @param {object} record - A selected function record.
  * @param {object} ctx - The context of the record's category, from {@link buildContext}.
+ * @param {object} [opts] - Overrides for tests.
+ * @param {string} [opts.root] - Pages root to write into (default: the repository's).
+ * @param {Map<string, {path: string, prose: string}>} [opts.index] - Pre-built carry index.
+ * @returns {Promise<{carriedFrom: string | null}>} The carried page's old path, if any.
  */
-export async function writePage(record, ctx) {
-  const path = join(PAGES_ROOT, pagePath(record, ctx));
+export async function writePage(record, ctx, { root = PAGES_ROOT, index = null } = {}) {
+  const path = join(root, pagePath(record, ctx));
   const block = renderFactsBlock(record, ctx);
   // Prettier puts a blank line after an HTML comment, so the block opens with one;
   // otherwise lint-staged's prettier and this generator would rewrite each other.
   const body = `${BEGIN}\n\n${block}\n${END}`;
   let content;
+  let carriedFrom = null;
   if (existsSync(path)) {
     const current = readFileSync(path, 'utf8');
     const start = current.indexOf(BEGIN);
@@ -740,10 +817,20 @@ export async function writePage(record, ctx) {
       content = current.slice(0, start) + body + current.slice(end + END.length);
     }
   } else {
-    content = `# ${record.name}\n\n${body}\n`;
+    // A missing page can still have hand-written prose: a stale page of the same
+    // function elsewhere under the pages root holds it, and the move carries it.
+    const carry = proseCarry(record, index ?? (root === PAGES_ROOT ? null : buildProseCarryIndex(root)));
+    if (carry.prose) {
+      content = `# ${record.name}\n\n${body}\n${carry.prose}`;
+      carriedFrom = carry.path;
+    } else {
+      content = `# ${record.name}\n\n${body}\n`;
+    }
   }
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, await formatMarkdown(content, path));
+  if (carriedFrom !== null) rmSync(carriedFrom, { force: true });
+  return { carriedFrom };
 }
 
 /**

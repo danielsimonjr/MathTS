@@ -812,3 +812,54 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // package-root pages: 4486 + 767 + 286 + 143 + 18 = 5700.
   equal(outside.length, 5700);
 });
+
+test('writePage carries hand-written prose when a page moves between buckets', async () => {
+  const { existsSync, mkdirSync, rmSync } = await import('node:fs');
+  const { writePage, pagePath, buildContext, buildProseCarryIndex, parsePageProse, packageNpmName } =
+    await import('./generate-function-pages.mjs');
+  const { join } = await import('node:path');
+  const rec = makeRecord({ name: 'maxSelect', pkg: 'statistics', cat: 'parallel-summaries', file: 'p.ts' });
+  const ctx = buildContext({ records: [rec], aliases: [] }).contexts.get(
+    'statistics/parallel-summaries'
+  );
+  const root = join(tmpdir(), `w7-prose-carry-${process.pid}`);
+  rmSync(root, { recursive: true, force: true });
+  const oldPath = join(root, 'statistics', 'parallel-summaries', 'old-bucket', 'maxSelect.md');
+  mkdirSync(dirname(oldPath), { recursive: true });
+  const npm = packageNpmName('statistics');
+  const prose =
+    '\nThe k largest elements, sorted descending.\n\n## Details\n\n- A detail.\n\n## Examples\n\n```ts\nmaxSelect([3, 1, 4], 2); // => [3, 1]\n```\n';
+  writeFileSync(
+    oldPath,
+    `# maxSelect\n\n<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->\n\n**Package:** [\`${npm}\`](https://www.npmjs.com/package/${npm})\n\n<!-- END GENERATED -->\n${prose}`
+  );
+  const index = buildProseCarryIndex(root);
+  const { carriedFrom } = await writePage(rec, ctx, { root, index });
+  equal(carriedFrom, oldPath);
+  const written = readFileSync(join(root, pagePath(rec, ctx)), 'utf8');
+  equal(parsePageProse(written).prose, prose);
+  equal(existsSync(oldPath), false);
+  // Control: a second write of the now-existing page keeps the prose in place.
+  await writePage(rec, ctx, { root, index: buildProseCarryIndex(root) });
+  equal(parsePageProse(readFileSync(join(root, pagePath(rec, ctx)), 'utf8')).prose, prose);
+  rmSync(root, { recursive: true, force: true });
+});
+
+test('writePage builds a fresh page without prose when no stale page carries one', async () => {
+  const { rmSync } = await import('node:fs');
+  const { writePage, pagePath, buildContext, parsePageProse } = await import(
+    './generate-function-pages.mjs'
+  );
+  const { join } = await import('node:path');
+  const rec = makeRecord({ name: 'quickSelect', pkg: 'statistics', cat: 'parallel-summaries', file: 'p.ts' });
+  const ctx = buildContext({
+    records: [rec, makeRecord({ name: 'ranksums', pkg: 'statistics', cat: 'parallel-summaries', file: 'p.ts' })],
+    aliases: [],
+  }).contexts.get('statistics/parallel-summaries');
+  const root = join(tmpdir(), `w7-prose-fresh-${process.pid}`);
+  rmSync(root, { recursive: true, force: true });
+  const { carriedFrom } = await writePage(rec, ctx, { root });
+  equal(carriedFrom, null);
+  equal(parsePageProse(readFileSync(join(root, pagePath(rec, ctx)), 'utf8')).prose, '');
+  rmSync(root, { recursive: true, force: true });
+});

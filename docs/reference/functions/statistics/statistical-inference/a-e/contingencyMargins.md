@@ -16,3 +16,25 @@ contingencyMargins(observed: readonly NestedNumbers[]): NestedNumbers[]
 
 **See Also:** [`contingencyAssociation`](contingencyAssociation.md) · [`crosstab`](crosstab.md) · [`expectedFreq`](expectedFreq.md) · [`oddsRatio`](../f-q/oddsRatio.md) · [`relativeRisk`](../r-w/relativeRisk.md)
 <!-- END GENERATED -->
+
+Marginal sums of a contingency table along every axis.
+
+## Details
+
+- `contingencyMargins(observed)` matches `scipy.stats.contingency.margins`: for an R x C 2-D table it returns `[rowSums, colSums]`, where the row-sum array has shape `[R, 1]` and the column-sum array shape `[1, C]` (SciPy's broadcasting-ready marginal shapes).
+- N-D tables are supported: the result holds one marginal array per axis, each reshaped to keep its axis and shrink the others to length `1`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+contingencyMargins([
+  [1, 2],
+  [3, 4],
+]); // => [[[3], [7]], [[4, 6]]]
+```
+
+## See Also
+
+[`expectedFreq`](expectedFreq.md) multiplies these marginals out under independence.

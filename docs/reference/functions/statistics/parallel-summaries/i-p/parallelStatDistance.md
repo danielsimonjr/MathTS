@@ -18,3 +18,26 @@ parallelStatDistance(...args: unknown[]): number | Promise<number>
 
 **See Also:** [`parallelStatCorr`](parallelStatCorr.md) · [`parallelStatMAD`](parallelStatMAD.md) · [`parallelStatMeanAD`](parallelStatMeanAD.md) · [`parallelStatNorm`](parallelStatNorm.md)
 <!-- END GENERATED -->
+
+Parallel Euclidean distance between two vectors, or of two 2-D points.
+
+## Details
+
+- The promise resolves with the pool's distance for two Float64Array or array inputs; four numbers take the sqrt form of the plane inline.
+- The vectors must have the same length.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const d = await parallelStatDistance([0, 0], [3, 4]);
+```
+
+The distance of that pair is 5.
+
+## See Also
+
+[`parallelStatNorm`](parallelStatNorm.md) is the one-vector form.

@@ -17,3 +17,22 @@ parallelStatCumsum(...args: unknown[]): number[] | Float64Array<ArrayBufferLike>
 
 **See Also:** [`parallelStatHistogram`](parallelStatHistogram.md) · [`parallelStatPercentile`](parallelStatPercentile.md) · [`parallelStatQuantile`](parallelStatQuantile.md)
 <!-- END GENERATED -->
+
+Cumulative sum with a Neumaier-compensated prefix scan.
+
+## Details
+
+- This one is synchronous: a Float64Array returns a Float64Array and an array an array, each of prefix sums, exact where an ordinary prefix scan drifts by `O(n) epsilon`.
+- No worker runs.
+
+## Examples
+
+### Basic Examples
+
+```ts
+parallelStatCumsum([1, 2, 3]); // => [1, 3, 6]
+```
+
+## See Also
+
+[`parallelStatSum`](parallelStatSum.md) totals it; `cumsum` (a mathjs factory name without a page) is the un-compensated surface.
