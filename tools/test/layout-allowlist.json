@@ -83,13 +83,6 @@
         "docs/reference/functions/functions/scalar/a-f"
       ]
     },
-    "a-l": {
-      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `a-l` bucket (#3020 wave 3) and the wave-6 statistics categories (#3020 wave 6).",
-      "paths": [
-        "docs/reference/functions/arithmetic/arith-dispatch/a-l",
-        "docs/reference/functions/statistics/statistical-inference/a-l"
-      ]
-    },
     "a-n": {
       "reason": "The generated reference pages bucket a category's functions by first letter, so the `a-n` bucket recurs under two categories: geometry/shapes/a-n and functions/finance/a-n (#3020 wave 3). Wave 6 adds `docs/reference/functions/statistics/correlation-measures/a-n` (#3020).",
       "paths": [
