@@ -14,7 +14,7 @@
 svdappend(U: LinalgMatrixInput, S: readonly number[] | Float64Array, V: LinalgMatrixInput, B: LinalgMatrixInput, options?: SvdAppendOptions): SvdAppendResult
 ```
 
-**See Also:** [`condeig`](../c-2/condeig.md) · [`eigh`](../e/eigh.md) · [`eigsK`](../e/eigsK.md) · [`eigvalsh`](../e/eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdsketch`](svdsketch.md) · [`svdvals`](svdvals.md)
+**See Also:** [`condeig`](../c-1/condeig.md) · [`eigh`](../e/eigh.md) · [`eigsK`](../e/eigsK.md) · [`eigvalsh`](../e/eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdsketch`](svdsketch.md) · [`svdvals`](svdvals.md)
 <!-- END GENERATED -->
 
 Incremental SVD update when appending rows or columns.

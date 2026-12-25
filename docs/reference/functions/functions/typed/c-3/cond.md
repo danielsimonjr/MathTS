@@ -17,11 +17,20 @@ cond(...args: unknown[]): number
 **See Also:** [`lowRankApprox`](../l-4/lowRankApprox.md) · [`norm2`](../n-1/norm2.md) · [`normFro`](../n-1/normFro.md) · [`pinv`](../p-1/pinv.md) · [`singularValues`](../s-2/singularValues.md)
 <!-- END GENERATED -->
 
-Condition number of a matrix (`1`-norm, or the default 2-norm).
+The condition number of a matrix in a requested norm.
 
 ## Details
 
-- `A` — Square matrix; `p` selects the norm (default 2).
+- `cond(A)` with no second argument returns the spectral condition number `σ₁ / σₙᵢₙ` computed from the singular values.
+- `p` accepts `1`, `-1`, `Infinity`, `-Infinity` (or `'inf'` / `'-inf'`), `'fro'` and `-2`. Values outside this set throw a `TypeError`.
+- The reciprocal norms `p = -1` and `p = -2` return `1 / cond(A, 1)` and `σₙᵢₙ / σ₁`.
+- The norms `p = 1`, `±Infinity` and `'fro'` need a square matrix: they invert `A` through its LU factors. The SVD norms `2` and `-2` accept any shape.
+- A singular or numerically singular matrix gives `Infinity`; the condition number does not change when the matrix is scaled.
+
+## Options
+
+- `p` — the norm order: `2` (default), `-2`, `1`, `-1`, `±Infinity` (`'inf'` / `'-inf'`) or `'fro'`.
+- An options object may carry `p` beside the SVD options `tolerance` and `maxIterations`.
 
 ## Examples
 
@@ -29,15 +38,25 @@ Condition number of a matrix (`1`-norm, or the default 2-norm).
 
 ```ts
 cond([
-  [1, 0],
-  [0, 2],
-]); // => 2
-cond([
-  [1, 2],
-  [2, 4],
-]); // => Infinity
+  [4, 2],
+  [2, 3],
+]); // => 3.8663587112077265
+cond(
+  [
+    [2, 0],
+    [0, 1],
+  ],
+  'fro'
+); // => 2.5
+cond(
+  [
+    [1, 0],
+    [0, 0.2],
+  ],
+  1
+); // => 5
 ```
 
 ## See Also
 
-[`singularValues`](../s-2/singularValues.md) gives the parts of the ratio.
+[`condest`](../../../matrix/operations/c-2/condest.md) estimates the 1-norm condition number cheaply, and [`norm2`](../n-1/norm2.md) is the spectral norm alone.

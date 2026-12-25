@@ -14,7 +14,7 @@
 gsvd(A: LinalgMatrixInput, B: LinalgMatrixInput): GsvdResult
 ```
 
-**See Also:** [`condeig`](../c-2/condeig.md) · [`eigh`](../e/eigh.md) · [`eigsK`](../e/eigsK.md) · [`eigvalsh`](../e/eigvalsh.md) · [`svdappend`](../s-3/svdappend.md) · [`svdsketch`](../s-3/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
+**See Also:** [`condeig`](../c-1/condeig.md) · [`eigh`](../e/eigh.md) · [`eigsK`](../e/eigsK.md) · [`eigvalsh`](../e/eigvalsh.md) · [`svdappend`](../s-3/svdappend.md) · [`svdsketch`](../s-3/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
 <!-- END GENERATED -->
 
 Generalized singular value decomposition of a matrix pair.

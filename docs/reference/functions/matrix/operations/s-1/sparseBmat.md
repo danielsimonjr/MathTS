@@ -14,7 +14,7 @@
 sparseBmat(blocks: ReadonlyArray<readonly SparseBlockEntry[]>): SparseMatrix
 ```
 
-**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../n-o/nnz.md) · [`nonzeros`](../n-o/nonzeros.md) · [`spalloc`](spalloc.md) · [`sparseBlockDiag`](sparseBlockDiag.md) · [`sparseEye`](../s-2/sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
+**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../n-o/nnz.md) · [`nonzeros`](../n-o/nonzeros.md) · [`spalloc`](spalloc.md) · [`sparseBlockDiag`](sparseBlockDiag.md) · [`sparseEye`](sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
 <!-- END GENERATED -->
 
 Assemble a sparse matrix from a 2-D grid of blocks.

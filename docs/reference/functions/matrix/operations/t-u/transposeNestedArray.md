@@ -39,4 +39,4 @@ transposeNestedArray([
 
 ## See Also
 
-[`matMul`](../m/matMul.md) contracts two nested matrices, and [`matrixTranspose`](../m/matrixTranspose.md) transposes the last two axes of a stack.
+[`matMul`](../m/matMul.md) contracts two nested matrices, and [`matrixTranspose`](../../../functions/typed/m-1/matrixTranspose.md) transposes the last two axes of a stack.

@@ -18,13 +18,22 @@ qr(...args: unknown[]): unknown
 **See Also:** [`distance`](../d-h/distance.md) · [`dotPow`](../d-h/dotPow.md) · [`partitionSelect`](partitionSelect.md) · [`range`](range.md)
 <!-- END GENERATED -->
 
-QR decomposition of a matrix.
+The QR decomposition `A = Q · R` of a matrix.
 
 ## Details
 
-- The result is `{ Q, R }` with the orthonormal `Q` and the upper triangular `R`; the product `Q·R` is the input.
-- An array input returns plain array factors, a matrix input matrix factors with `.toArray()`; the storage of the input carries over.
-- Large numeric square matrices take the accelerated native path; small and typed inputs run the pure factory path.
+- `qr(A)` returns `{ Q, R }` in reduced (thin) form: `Q` is `m × k` with orthonormal columns, `R` is `k × n` upper-triangular, and `k = min(m, n)`; `A = Q · R` holds to `1e-12`.
+- Gram-Schmidt with one re-orthogonalization pass builds the factors; a rank-deficient column falls back to an orthonormal vector, so `R`'s diagonal then reads `0`.
+- For `min(m, n) >= 256` with the WASM multiply backend active, a blocked variant runs the trailing projections through the synchronous WASM SIMD GEMM.
+- The factors scale to the entry window `[2^-1023, 2^1023]` before the Gram-Schmidt steps, so extreme inputs do not overflow the squared norms.
+- `A` may be a `DenseMatrix`, a `SparseMatrix`, a nested array, a square `Float64Array` or a `{ data, rows, cols }` descriptor.
+
+## Options
+
+- `mode: 'reduced'` (default) — thin factors `(m × k, k × n)`.
+- `mode: 'full'` or `'complete'` — square `Q` `(m × m)` and `(m × n)` `R`.
+- `mode: 'r'` — return `{ R }` alone.
+- `mode: 'raw'` — return the packed Householder factors `{ h, tau }` of LAPACK `dgeqrf` / NumPy `mode='raw'`.
 
 ## Examples
 
@@ -32,13 +41,15 @@ QR decomposition of a matrix.
 
 ```ts
 const { Q, R } = qr([
-  [1, 2],
-  [3, 4],
+  [12, -51, 4],
+  [6, 167, -68],
+  [-4, 24, -41],
 ]);
-Q; // => [[0.316227766016838,0.9486832980505138],[0.9486832980505138,-0.316227766016838]]
-R; // => [[3.162277660168379,4.427188724235731],[0,0.6324555320336751]]
+R[0]; // => [14, 21, -14.000000000000002]
+R[1]; // => [0, 174.99999999999997, -70.00000000000001]
+R[2]; // => [0, 0, 35]
 ```
 
 ## See Also
 
-[`lup`](../i-l/lup.md) is the pivoted LU of the same tier, and [`schur`](../s-t/schur.md) carries the orthonormal decomposition further.
+[`qrPivoted`](../../../matrix/operations/q-r/qrPivoted.md) reveals the numerical rank, and the `lq`, `rq` and `ql` reductions reuse this primitive.

@@ -21,7 +21,7 @@ The RQ decomposition `A = R · Q` derived from the QR decomposition.
 
 ## Details
 
-- `rq(A)` reverses the rows of `A`, transposes, runs the reduced Gram-Schmidt [`qr`](qr.md), and flips the two factors back.
+- `rq(A)` reverses the rows of `A`, transposes, runs the reduced Gram-Schmidt [`qr`](../../../functions/factories/m-r/qr.md), and flips the two factors back.
 - `R` is `m × k` upper-triangular, `Q` is `k × n` with orthonormal rows (`Q · Qᵀ = I`), and `k = min(m, n)`.
 - The factors are `DenseMatrix` for every accepted input shape: `DenseMatrix`, `SparseMatrix`, nested arrays, a square `Float64Array` or a `{ data, rows, cols }` descriptor.
 
@@ -39,4 +39,4 @@ rq([
 
 ## See Also
 
-[`lq`](../l/lq.md) and [`ql`](ql.md) are the sibling reductions, and [`qr`](qr.md) is the primitive all three reuse.
+[`lq`](../l/lq.md) and [`ql`](ql.md) are the sibling reductions, and [`qr`](../../../functions/factories/m-r/qr.md) is the primitive all three reuse.

@@ -52,4 +52,4 @@ mpower(2, 10); // => 1024
 
 ## See Also
 
-[`matrixExpm`](matrixExpm.md) and [`matrixLogm`](matrixLogm.md) are the paths the fractional exponent walks through.
+[`matrixExpm`](../../../functions/typed/m-1/matrixExpm.md) and [`matrixLogm`](../../../functions/typed/m-1/matrixLogm.md) are the paths the fractional exponent walks through.

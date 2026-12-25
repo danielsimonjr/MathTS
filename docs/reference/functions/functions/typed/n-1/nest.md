@@ -22,7 +22,7 @@ Apply a function `n` times to a value.
 ## Details
 
 - `fn` — Function to iterate.
-- [`value`](../../../core/types/t-v/value.md) — Initial value.
+- [`value`](../../../core/types/v/value.md) — Initial value.
 - `n` — Iteration count.
 
 ## Examples

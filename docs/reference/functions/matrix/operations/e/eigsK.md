@@ -14,7 +14,7 @@
 eigsK(A: LinalgMatrixInput, k?: number, sigma?: EigsSigma, options?: EigsKOptions): EigsKResult
 ```
 
-**See Also:** [`condeig`](../c-2/condeig.md) · [`eigh`](eigh.md) · [`eigvalsh`](eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](../s-3/svdappend.md) · [`svdsketch`](../s-3/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
+**See Also:** [`condeig`](../c-1/condeig.md) · [`eigh`](eigh.md) · [`eigvalsh`](eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](../s-3/svdappend.md) · [`svdsketch`](../s-3/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
 <!-- END GENERATED -->
 
 Select `k` eigenvalues and eigenvectors of a square matrix by a criterion or shift.

@@ -15,7 +15,7 @@ bandwidth(A: LinalgMatrixInput | SparseMatrix, type: 'lower' | 'upper'): number
 bandwidth(A: LinalgMatrixInput | SparseMatrix): BandwidthResult
 ```
 
-**See Also:** [`Adjugate`](Adjugate.md) · [`Band`](Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](adjugate-2.md) · [`cond1`](../c-1/cond1.md) · [`conde`](../c-2/conde.md)
+**See Also:** [`Adjugate`](Adjugate.md) · [`Band`](Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](adjugate-2.md) · [`cond1`](../c-1/cond1.md) · [`conde`](../c-1/conde.md)
 <!-- END GENERATED -->
 
 Measure the lower and upper half-bandwidth of a matrix.

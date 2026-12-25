@@ -14,7 +14,7 @@
 eigvalsh(A: LinalgMatrixInput, options?: Omit<EighOptions, 'eigvalsOnly' | 'eigvals_only'>): number[]
 ```
 
-**See Also:** [`condeig`](../c-2/condeig.md) · [`eigh`](eigh.md) · [`eigsK`](eigsK.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](../s-3/svdappend.md) · [`svdsketch`](../s-3/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
+**See Also:** [`condeig`](../c-1/condeig.md) · [`eigh`](eigh.md) · [`eigsK`](eigsK.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](../s-3/svdappend.md) · [`svdsketch`](../s-3/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
 <!-- END GENERATED -->
 
 Eigenvalues of a symmetric or Hermitian matrix in ascending order.

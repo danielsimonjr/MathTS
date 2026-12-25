@@ -14,7 +14,7 @@
 diags(diagonals: number | readonly number[] | ReadonlyArray<number | readonly number[]>, offsets?: number | readonly number[], shape?: readonly [number, number]): SparseMatrix
 ```
 
-**See Also:** [`density`](density.md) · [`nnz`](../n-o/nnz.md) · [`nonzeros`](../n-o/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](../s-2/sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
+**See Also:** [`density`](density.md) · [`nnz`](../n-o/nnz.md) · [`nonzeros`](../n-o/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](../s-1/sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
 <!-- END GENERATED -->
 
 Build a sparse matrix from diagonals.
@@ -46,4 +46,4 @@ diags([[1, 2], 5], [0, 1], [2, 2]).toArray(); // => [[1, 5], [0, 2]]
 
 ## See Also
 
-[`spdiags`](../s-2/spdiags.md) reads existing diagonals, and [`sparseEye`](../s-2/sparseEye.md) builds the identity.
+[`spdiags`](../s-2/spdiags.md) reads existing diagonals, and [`sparseEye`](../s-1/sparseEye.md) builds the identity.

@@ -18,13 +18,21 @@ cholesky(input: DecompositionMatrixInput, options?: CholeskyModeOption): Cholesk
 
 <!-- END GENERATED -->
 
-Cholesky decomposition of a symmetric positive-definite matrix into `L * Lᵀ` or `Uᵀ * U`.
+The Cholesky factorization `A = L · Lᵀ` of a symmetric positive-definite matrix.
 
 ## Details
 
-- Default (`'lower'`) returns `{ L }` with a positive diagonal; `'upper'` returns `{ U }`.
-- `checkFinite` (default `false`) throws a `RangeError` when any entry is not finite.
-- Throws when the matrix is not symmetric or not positive definite.
+- `cholesky(A)` returns `{ L }`: the lower-triangular factor with `L · Lᵀ = A`. Return `DenseMatrix` factors in every accepted input shape.
+- `cholesky(A, 'upper')` returns `{ U }` with `Uᵀ · U = A`; `{ lower: true, upper: true }` returns `{ L, U }`.
+- `A` may be a `DenseMatrix`, a `SparseMatrix`, a nested array, a square `Float64Array` or a `{ data, rows, cols }` descriptor.
+- The factorization throws a `NumericError` when `A` is not positive definite or is not square.
+
+## Options
+
+- `'lower'` (default) — compute the lower factor `L`.
+- `'upper'` or `{ upper: true }` — compute the upper factor `U`.
+- `{ lower: true, upper: true }` — compute both factors in one pass.
+- `{ checkFinite: true }` — throw a `RangeError` on a `NaN` or `±Infinity` entry before factoring.
 
 ## Examples
 
@@ -32,23 +40,18 @@ Cholesky decomposition of a symmetric positive-definite matrix into `L * Lᵀ` o
 
 ```ts
 cholesky([
-  [4, 2],
-  [2, 3],
-]); // => { L: [[2, 0], [1, 1.4142135623730951]] }
-```
-
-### Scope
-
-```ts
+  [25, 15],
+  [15, 18],
+]).L; // => [[5, 0], [3, 3]]
 cholesky(
   [
-    [4, 2],
-    [2, 3],
+    [25, 15],
+    [15, 18],
   ],
   'upper'
-); // => { U: [[2, 1], [0, 1.4142135623730951]] }
+).U; // => [[5, 3], [0, 3]]
 ```
 
 ## See Also
 
-[`lu`](../../../functions/cas/j-l/lu.md), `qr`, and [`solve`](../../../functions/cas/s-1/solve-2.md).
+[`chol`](../../operations/c-1/chol.md) returns one triangle, and [`choleskyBanded`](../../operations/c-1/choleskyBanded.md) factors a banded matrix.

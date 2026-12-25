@@ -16,7 +16,7 @@ eigh(A: LinalgMatrixInput, options?: EighOptions & { eigvalsOnly?: false; eigval
 eigh(A: LinalgMatrixInput, options?: EighOptions): EighResult | number[]
 ```
 
-**See Also:** [`condeig`](../c-2/condeig.md) · [`eigsK`](eigsK.md) · [`eigvalsh`](eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](../s-3/svdappend.md) · [`svdsketch`](../s-3/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
+**See Also:** [`condeig`](../c-1/condeig.md) · [`eigsK`](eigsK.md) · [`eigvalsh`](eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](../s-3/svdappend.md) · [`svdsketch`](../s-3/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
 <!-- END GENERATED -->
 
 Eigenvalues and orthonormal eigenvectors of a symmetric or Hermitian matrix.

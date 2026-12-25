@@ -24,7 +24,7 @@ The one-triangle Cholesky factor of a symmetric positive-definite matrix.
 
 - `chol(A, triangle)` returns the upper factor `U` by default: `Uᵀ · U = A`. Pass `'lower'` to get the lower factor `L` with `L · Lᵀ = A`.
 - `chol(A)` returns a plain nested array; it returns a `DenseMatrix` when `A` is a `DenseMatrix`.
-- `chol` factors through [`cholesky`](cholesky.md) and throws when `A` is not symmetric positive definite.
+- `chol` factors through [`cholesky`](../../bridge/c/cholesky.md) and throws when `A` is not symmetric positive definite.
 
 ## Examples
 
@@ -47,4 +47,4 @@ chol(
 
 ## See Also
 
-[`cholesky`](cholesky.md) returns both factors, and [`choleskyBanded`](choleskyBanded.md) factors a banded matrix.
+[`cholesky`](../../bridge/c/cholesky.md) returns both factors, and [`choleskyBanded`](choleskyBanded.md) factors a banded matrix.

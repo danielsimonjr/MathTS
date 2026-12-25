@@ -21,7 +21,7 @@ Search the first column of a matrix and return another column in the same rows (
 
 ## Details
 
-- [`value`](../../../core/types/t-v/value.md) — Value to find.
+- [`value`](../../../core/types/v/value.md) — Value to find.
 - `table` — 2-D matrix.
 - `col` — 0-based column whose entries return.
 

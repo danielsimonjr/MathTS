@@ -21,7 +21,7 @@ Search the first row of a matrix and return another row in the same columns (Mat
 
 ## Details
 
-- [`value`](../../../core/types/t-v/value.md) — Value to find; comparison is exact unless `tol` is given.
+- [`value`](../../../core/types/v/value.md) — Value to find; comparison is exact unless `tol` is given.
 - `table` — 2-D matrix.
 - `row` — 0-based row whose entries return.
 - Returns the array of all matches; a missing value reports an error.

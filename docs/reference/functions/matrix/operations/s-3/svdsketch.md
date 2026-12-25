@@ -14,7 +14,7 @@
 svdsketch(A: LinalgMatrixInput, tol?: number, options?: SvdSketchOptions): SvdSketchResult
 ```
 
-**See Also:** [`condeig`](../c-2/condeig.md) · [`eigh`](../e/eigh.md) · [`eigsK`](../e/eigsK.md) · [`eigvalsh`](../e/eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](svdappend.md) · [`svdvals`](svdvals.md)
+**See Also:** [`condeig`](../c-1/condeig.md) · [`eigh`](../e/eigh.md) · [`eigsK`](../e/eigsK.md) · [`eigvalsh`](../e/eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](svdappend.md) · [`svdvals`](svdvals.md)
 <!-- END GENERATED -->
 
 Tolerance-driven adaptive randomized SVD sketch.

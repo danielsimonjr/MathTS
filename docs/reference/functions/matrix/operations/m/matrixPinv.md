@@ -20,7 +20,7 @@ The Moore-Penrose pseudoinverse of a matrix as a `DenseMatrix`.
 
 ## Details
 
-- `matrixPinv(A)` returns `A⁺` of shape `n × m` for an `m × n` input `A`: the factor [`pinv`](../p-1/pinv.md) is the same computation returned as a nested array.
+- `matrixPinv(A)` returns `A⁺` of shape `n × m` for an `m × n` input `A`: the factor [`pinv`](../../../functions/typed/p-1/pinv.md) is the same computation returned as a nested array.
 - A singular value `s` is inverted when `s > rcond · max(S)` and set to `0` otherwise, so `rcond` controls the effective rank (default `1e-10`).
 - `A` may be a `DenseMatrix`, a `SparseMatrix`, a nested array, a square `Float64Array` or a `{ data, rows, cols }` descriptor. The result satisfies the four Moore-Penrose identities to numerical precision.
 
@@ -46,4 +46,4 @@ matrixPinv([
 
 ## See Also
 
-[`pinv`](../p-1/pinv.md) is the nested-array form of the same pseudoinverse, and [`lowRankApprox`](../l/lowRankApprox.md) truncates instead of inverting.
+[`pinv`](../../../functions/typed/p-1/pinv.md) is the nested-array form of the same pseudoinverse, and [`lowRankApprox`](../../../functions/typed/l-4/lowRankApprox.md) truncates instead of inverting.

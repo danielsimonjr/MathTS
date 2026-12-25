@@ -22,7 +22,7 @@ Convert a numeric scalar to its string representation (PTC Mathcad / MATLAB [`nu
 ## Details
 
 - `x` — `number`, bigint, `BigNumber`, `Fraction`, or `Complex`.
-- [`precision`](../../../core/numeric/a-s/precision.md) — Optional significant-digit precision.
+- [`precision`](../../../core/numeric/a-p/precision.md) — Optional significant-digit precision.
 
 ## Examples
 

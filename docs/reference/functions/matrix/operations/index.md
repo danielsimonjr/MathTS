@@ -47,7 +47,6 @@ Generated index of every function in this category. See
 - [`cho_solve_banded`](c-1/cho_solve_banded.md)
 - [`chol`](c-1/chol.md)
 - [`cholFlag`](c-1/cholFlag.md)
-- [`cholesky`](c-1/cholesky.md)
 - [`choleskyBanded`](c-1/choleskyBanded.md)
 - [`choleskyBatched`](c-1/choleskyBatched.md)
 - [`cholesky_banded`](c-1/cholesky_banded.md)
@@ -55,13 +54,12 @@ Generated index of every function in this category. See
 - [`clarkson_woodruff_transform`](c-1/clarkson_woodruff_transform.md)
 - [`colamd`](c-1/colamd.md)
 - [`colperm`](c-1/colperm.md)
-- [`cond`](c-1/cond.md)
 - [`cond1`](c-1/cond1.md)
+- [`conde`](c-1/conde.md)
+- [`condeig`](c-1/condeig.md)
 
 ## c-2
 
-- [`conde`](c-2/conde.md)
-- [`condeig`](c-2/condeig.md)
 - [`condest`](c-2/condest.md)
 - [`condi`](c-2/condi.md)
 - [`convolutionMatrix`](c-2/convolutionMatrix.md)
@@ -162,7 +160,6 @@ Generated index of every function in this category. See
 - [`LowerTriangularMatrixQ`](l/LowerTriangularMatrixQ.md)
 - [`lgmres`](l/lgmres.md)
 - [`lobpcg`](l/lobpcg.md)
-- [`lowRankApprox`](l/lowRankApprox.md)
 - [`lq`](l/lq.md)
 - [`lscov`](l/lscov.md)
 - [`lsmr`](l/lsmr.md)
@@ -170,7 +167,6 @@ Generated index of every function in this category. See
 - [`lsqr`](l/lsqr.md)
 - [`lstsq`](l/lstsq.md)
 - [`lstsqFull`](l/lstsqFull.md)
-- [`lu`](l/lu.md)
 - [`luFactor`](l/luFactor.md)
 - [`luSolve`](l/luSolve.md)
 - [`lu_factor`](l/lu_factor.md)
@@ -185,13 +181,9 @@ Generated index of every function in this category. See
 - [`matmulBatched`](m/matmulBatched.md)
 - [`matmulToeplitz`](m/matmulToeplitz.md)
 - [`matrixBalance`](m/matrixBalance.md)
-- [`matrixExpm`](m/matrixExpm.md)
-- [`matrixLogm`](m/matrixLogm.md)
 - [`matrixNorm`](m/matrixNorm.md)
 - [`matrixPinv`](m/matrixPinv.md)
 - [`matrixSchur`](m/matrixSchur.md)
-- [`matrixSqrtm`](m/matrixSqrtm.md)
-- [`matrixTranspose`](m/matrixTranspose.md)
 - [`matrix_norm`](m/matrix_norm.md)
 - [`matvec`](m/matvec.md)
 - [`minors`](m/minors-2.md)
@@ -208,8 +200,6 @@ Generated index of every function in this category. See
 - [`nnz`](n-o/nnz.md)
 - [`nonzeros`](n-o/nonzeros.md)
 - [`norm1`](n-o/norm1.md)
-- [`norm2`](n-o/norm2.md)
-- [`normFro`](n-o/normFro.md)
 - [`norme`](n-o/norme.md)
 - [`normest`](n-o/normest.md)
 - [`normi`](n-o/normi.md)
@@ -249,11 +239,10 @@ Generated index of every function in this category. See
 - [`pagetranspose`](p-1/pagetranspose.md)
 - [`pcg`](p-1/pcg.md)
 - [`permanent`](p-1/permanent-2.md)
-- [`pinv`](p-1/pinv.md)
+- [`pinvh`](p-1/pinvh.md)
 
 ## p-2
 
-- [`pinvh`](p-2/pinvh.md)
 - [`planerot`](p-2/planerot.md)
 - [`powerIteration`](p-2/powerIteration.md)
 
@@ -261,7 +250,6 @@ Generated index of every function in this category. See
 
 - [`ql`](q-r/ql.md)
 - [`qmr`](q-r/qmr.md)
-- [`qr`](q-r/qr.md)
 - [`qrDelete`](q-r/qrDelete.md)
 - [`qrInsert`](q-r/qrInsert.md)
 - [`qrMultiply`](q-r/qrMultiply.md)
@@ -300,7 +288,6 @@ Generated index of every function in this category. See
 - [`SymmetricMatrixQ`](s-1/SymmetricMatrixQ.md)
 - [`Symmetrize`](s-1/Symmetrize.md)
 - [`SymmetrizedArray`](s-1/SymmetrizedArray.md)
-- [`singularValues`](s-1/singularValues.md)
 - [`sinhm`](s-1/sinhm.md)
 - [`solveBatched`](s-1/solveBatched.md)
 - [`solveCirculant`](s-1/solveCirculant.md)
@@ -310,10 +297,10 @@ Generated index of every function in this category. See
 - [`sparseBmat`](s-1/sparseBmat.md)
 - [`sparseConnectedComponents`](s-1/sparseConnectedComponents.md)
 - [`sparseExpm`](s-1/sparseExpm.md)
+- [`sparseEye`](s-1/sparseEye.md)
 
 ## s-2
 
-- [`sparseEye`](s-2/sparseEye.md)
 - [`sparseFind`](s-2/sparseFind.md)
 - [`sparseHstack`](s-2/sparseHstack.md)
 - [`sparseInv`](s-2/sparseInv.md)
@@ -338,10 +325,10 @@ Generated index of every function in this category. See
 - [`spsolveTriangular`](s-2/spsolveTriangular.md)
 - [`svd`](s-2/svd.md)
 - [`svdBatched`](s-2/svdBatched.md)
+- [`svdWasm`](s-2/svdWasm.md)
 
 ## s-3
 
-- [`svdWasm`](s-3/svdWasm.md)
 - [`svdappend`](s-3/svdappend.md)
 - [`svdsketch`](s-3/svdsketch.md)
 - [`svdvals`](s-3/svdvals.md)

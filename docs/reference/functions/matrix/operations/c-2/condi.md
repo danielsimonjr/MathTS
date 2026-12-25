@@ -41,4 +41,4 @@ condi([
 
 ## See Also
 
-[`cond1`](../c-1/cond1.md) uses the 1-norm and [`conde`](conde.md) the Frobenius norm.
+[`cond1`](../c-1/cond1.md) uses the 1-norm and [`conde`](../c-1/conde.md) the Frobenius norm.

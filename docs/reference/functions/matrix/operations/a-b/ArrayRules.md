@@ -55,4 +55,4 @@ ArrayRules(
 
 ## See Also
 
-[`sparseEye`](../s-2/sparseEye.md), [`spdiags`](../s-2/spdiags.md), and the `SparseMatrix` constructor build sparse structures from positions and values.
+[`sparseEye`](../s-1/sparseEye.md), [`spdiags`](../s-2/spdiags.md), and the `SparseMatrix` constructor build sparse structures from positions and values.

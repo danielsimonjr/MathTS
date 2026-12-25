@@ -30,33 +30,33 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### config (2)
 
-- [`isDeterministic`](core.md) · function · `(): boolean`
-- [`setDeterministic`](core.md) · function · `(on: boolean): void`
+- [`isDeterministic`](../reference/functions/core/config/i-s/isDeterministic.md) · function · `(): boolean`
+- [`setDeterministic`](../reference/functions/core/config/i-s/setDeterministic.md) · function · `(on: boolean): void`
 
 ### error (12)
 
 - [`ArgumentsError`](core.md) · class · `new (fn: string, count: number, min: number, max?: number)`
-- [`createIndexError`](core.md) · function · `(index: number, min?: number, max?: number): IndexError`
+- [`createIndexError`](../reference/functions/core/error/c-i/createIndexError.md) · function · `(index: number, min?: number, max?: number): IndexError`
 - [`DimensionError`](core.md) · class · `new (actual: number | number[] | string, expected?: number | number[], relation?: string)`
 - [`DomainError`](core.md) · class · `new (messageOrParams: string | DomainErrorParams, options?: { cause?: unknown; })`
 - [`ERROR_CODES`](core.md) · constant
-- [`formatErrorMessage`](core.md) · function · `<C extends ErrorCode>(code: C, params: ErrorMessageParams[C]): string`
+- [`formatErrorMessage`](../reference/functions/core/error/c-i/formatErrorMessage.md) · function · `<C extends ErrorCode>(code: C, params: ErrorMessageParams[C]): string`
 - [`IndexError`](core.md) · class · `new (index: number, min?: number, max?: number)`
-- [`isErrorCode`](core.md) · type-guard · `(value: unknown): value is ErrorCode`
-- [`isMathError`](core.md) · type-guard · `(value: unknown): value is MathErrorLike`
+- [`isErrorCode`](../reference/functions/core/error/c-i/isErrorCode.md) · type-guard · `(value: unknown): value is ErrorCode`
+- [`isMathError`](../reference/functions/core/error/c-i/isMathError.md) · type-guard · `(value: unknown): value is MathErrorLike`
 - [`MathError`](core.md) · class · `new (message: string, options?: MathErrorOptions)`
 - [`NumericError`](core.md) · class · `new (messageOrParams: string | NumericErrorParams, options?: { cause?: unknown; })`
 - [`ParseError`](core.md) · class · `new (message: string, options?: ParseErrorOptions)`
 
 ### factory-substrate (3)
 
-- [`factory`](core.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: CreateFunction<TDeps, TResult>, meta?: FactoryMeta): FactoryFunction<TResult>`
+- [`factory`](../reference/functions/core/factory-substrate/c-r/factory.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: CreateFunction<TDeps, TResult>, meta?: FactoryMeta): FactoryFunction<TResult>`
 - [`isBigNumber`](../reference/functions/core/factory-substrate/c-r/isBigNumber.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
 - [`isUnit`](../reference/functions/core/factory-substrate/c-r/isUnit.md) · type-guard · `(x: unknown): x is Unit`
 
 ### function-registry (5)
 
-- [`createFactory`](core.md) · function · `<T = TypedFunction>(name: string, dependencies: string[], factory: (deps: FactoryDependencies) => T): FactoryFunction<T>`
+- [`createFactory`](../reference/functions/core/function-registry/c/createFactory.md) · function · `<T = TypedFunction>(name: string, dependencies: string[], factory: (deps: FactoryDependencies) => T): FactoryFunction<T>`
 - [`DEFAULT_CONFIG`](core.md) · constant
 - [`FunctionRegistry`](core.md) · class · `new (config?: Partial<MathTSConfig>, typed?: TypedInstance)`
 - [`math`](core.md) · constant
@@ -64,17 +64,17 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### numeric (58)
 
-- [`accuracy`](../reference/functions/core/numeric/a-s/accuracy.md) · function · `(x: PrecisionInput): number`
-- [`boxMuller`](core.md) · function · `(u1: number, u2: number): [number, number]`
-- [`chop`](../reference/functions/core/numeric/a-s/chop.md) · function · `(x: number, delta?: number): number`
-- [`createSeededRng`](core.md) · function · `(seed: number | string): SeededRng`
-- [`createSeededRngFromState`](core.md) · function · `(state: SeededRngState): SeededRng`
-- [`digits`](../reference/functions/core/numeric/a-s/digits.md) · function · `(n?: number): number`
-- [`divideByScale`](core.md) · function · `(xs: ArrayLike<number>, scale: number): number[]`
-- [`e`](core.md) · alias
+- [`accuracy`](../reference/functions/core/numeric/a-p/accuracy.md) · function · `(x: PrecisionInput): number`
+- [`boxMuller`](../reference/functions/core/numeric/a-p/boxMuller.md) · function · `(u1: number, u2: number): [number, number]`
+- [`chop`](../reference/functions/core/numeric/a-p/chop.md) · function · `(x: number, delta?: number): number`
+- [`createSeededRng`](../reference/functions/core/numeric/a-p/createSeededRng.md) · function · `(seed: number | string): SeededRng`
+- [`createSeededRngFromState`](../reference/functions/core/numeric/a-p/createSeededRngFromState.md) · function · `(state: SeededRngState): SeededRng`
+- [`digits`](../reference/functions/core/numeric/a-p/digits.md) · function · `(n?: number): number`
+- [`divideByScale`](../reference/functions/core/numeric/a-p/divideByScale.md) · function · `(xs: ArrayLike<number>, scale: number): number[]`
+- [`e`](../reference/functions/core/numeric/a-p/e.md) · alias
 - [`E`](core.md) · constant
-- [`extrema`](core.md) · function · `(xs: ArrayLike<number>, start?: number, end?: number): Extrema`
-- [`inexactNumberQ`](../reference/functions/core/numeric/a-s/inexactNumberQ.md) · function · `(x: unknown): boolean`
+- [`extrema`](../reference/functions/core/numeric/a-p/extrema.md) · function · `(xs: ArrayLike<number>, start?: number, end?: number): Extrema`
+- [`inexactNumberQ`](../reference/functions/core/numeric/a-p/inexactNumberQ.md) · function · `(x: unknown): boolean`
 - [`LN10`](core.md) · constant
 - [`LN2`](core.md) · constant
 - [`LOG10E`](core.md) · constant
@@ -89,38 +89,38 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`minMachineNumber`](core.md) · constant
 - [`minNumber`](core.md) · constant
 - [`minPrecision`](core.md) · constant
-- [`mulberry32`](core.md) · function · `(seed: number): () => number`
-- [`neumaierCumsum`](core.md) · function · `(xs: ArrayLike<number>, out: { [index: number]: number; }): void`
-- [`neumaierSum`](core.md) · function · `(xs: ArrayLike<number>): number`
+- [`mulberry32`](../reference/functions/core/numeric/a-p/mulberry32.md) · function · `(seed: number): () => number`
+- [`neumaierCumsum`](../reference/functions/core/numeric/a-p/neumaierCumsum.md) · function · `(xs: ArrayLike<number>, out: { [index: number]: number; }): void`
+- [`neumaierSum`](../reference/functions/core/numeric/a-p/neumaierSum.md) · function · `(xs: ArrayLike<number>): number`
 - [`norm2`](../reference/functions/functions/typed/n-1/norm2.md) · function · `(xs: ArrayLike<number>): number`
-- [`numeratorDenominator`](../reference/functions/core/numeric/a-s/numeratorDenominator.md) · function · `(x: RationalInput): [bigint, bigint]`
-- [`pairwiseDot`](core.md) · function · `(a: ArrayLike<number>, b: ArrayLike<number>, start?: number, end?: number): number`
-- [`pairwiseDotChecked`](core.md) · function · `(a: ArrayLike<unknown>, b: ArrayLike<unknown>): number | undefined`
-- [`pairwiseSum`](core.md) · function · `(xs: ArrayLike<number>, start?: number, end?: number, shift?: number): number`
-- [`pairwiseSumChecked`](core.md) · function · `(xs: ArrayLike<unknown>): number | undefined`
-- [`phi`](core.md) · alias
+- [`numeratorDenominator`](../reference/functions/core/numeric/a-p/numeratorDenominator.md) · function · `(x: RationalInput): [bigint, bigint]`
+- [`pairwiseDot`](../reference/functions/core/numeric/a-p/pairwiseDot.md) · function · `(a: ArrayLike<number>, b: ArrayLike<number>, start?: number, end?: number): number`
+- [`pairwiseDotChecked`](../reference/functions/core/numeric/a-p/pairwiseDotChecked.md) · function · `(a: ArrayLike<unknown>, b: ArrayLike<unknown>): number | undefined`
+- [`pairwiseSum`](../reference/functions/core/numeric/a-p/pairwiseSum.md) · function · `(xs: ArrayLike<number>, start?: number, end?: number, shift?: number): number`
+- [`pairwiseSumChecked`](../reference/functions/core/numeric/a-p/pairwiseSumChecked.md) · function · `(xs: ArrayLike<unknown>): number | undefined`
+- [`phi`](../reference/functions/core/numeric/a-p/phi.md) · alias
 - [`PHI`](core.md) · constant
-- [`pi`](core.md) · alias
+- [`pi`](../reference/functions/core/numeric/a-p/pi.md) · alias
 - [`PI`](core.md) · constant
-- [`powerOfTwoBelow`](core.md) · function · `(max: number): number`
-- [`powerOfTwoScaleOf`](core.md) · function · `(...arrays: ArrayLike<number>[]): number`
-- [`precision`](../reference/functions/core/numeric/a-s/precision.md) · function · `(x: PrecisionInput): number`
-- [`realExponent`](../reference/functions/core/numeric/a-s/realExponent.md) · function · `(x: PrecisionScalar, base?: number): number`
-- [`realValuedNumberQ`](../reference/functions/core/numeric/a-s/realValuedNumberQ.md) · function · `(x: unknown): boolean`
+- [`powerOfTwoBelow`](../reference/functions/core/numeric/a-p/powerOfTwoBelow.md) · function · `(max: number): number`
+- [`powerOfTwoScaleOf`](../reference/functions/core/numeric/a-p/powerOfTwoScaleOf.md) · function · `(...arrays: ArrayLike<number>[]): number`
+- [`precision`](../reference/functions/core/numeric/a-p/precision.md) · function · `(x: PrecisionInput): number`
+- [`realExponent`](../reference/functions/core/numeric/r-t/realExponent.md) · function · `(x: PrecisionScalar, base?: number): number`
+- [`realValuedNumberQ`](../reference/functions/core/numeric/r-t/realValuedNumberQ.md) · function · `(x: unknown): boolean`
 - [`ROOT_SAFE_MIN`](core.md) · constant
-- [`rowMajorStrides`](core.md) · function · `(shape: readonly number[]): number[]`
-- [`scaledDistance`](core.md) · function · `(a: ArrayLike<number>, b: ArrayLike<number>): number`
-- [`scaleForVariance`](core.md) · function · `(variance: number, ...arrays: ArrayLike<number>[]): number`
-- [`setAccuracy`](../reference/functions/core/numeric/a-s/setAccuracy.md) · function · `(x: PrecisionInput, a: number): PrecisionResult`
-- [`setPrecision`](../reference/functions/core/numeric/a-s/setPrecision.md) · function · `(x: PrecisionInput, p: number): PrecisionResult`
+- [`rowMajorStrides`](../reference/functions/core/numeric/r-t/rowMajorStrides.md) · function · `(shape: readonly number[]): number[]`
+- [`scaledDistance`](../reference/functions/core/numeric/r-t/scaledDistance.md) · function · `(a: ArrayLike<number>, b: ArrayLike<number>): number`
+- [`scaleForVariance`](../reference/functions/core/numeric/r-t/scaleForVariance.md) · function · `(variance: number, ...arrays: ArrayLike<number>[]): number`
+- [`setAccuracy`](../reference/functions/core/numeric/r-t/setAccuracy.md) · function · `(x: PrecisionInput, a: number): PrecisionResult`
+- [`setPrecision`](../reference/functions/core/numeric/r-t/setPrecision.md) · function · `(x: PrecisionInput, p: number): PrecisionResult`
 - [`SQRT1_2`](core.md) · constant
 - [`SQRT2`](core.md) · constant
 - [`SQUARES_SAFE_MIN`](core.md) · constant
-- [`squareSumsKeepDigits`](core.md) · function · `(saa: number, sbb: number): boolean`
-- [`stdFromSquaredDeviations`](core.md) · function · `(xs: ArrayLike<number>, m2: number, divisor: number): number`
-- [`sumSquaredDeviations`](core.md) · function · `(xs: ArrayLike<number>): number`
-- [`sumSquaredDeviationsChecked`](core.md) · function · `(xs: ArrayLike<unknown>): number | undefined`
-- [`tau`](core.md) · alias
+- [`squareSumsKeepDigits`](../reference/functions/core/numeric/r-t/squareSumsKeepDigits.md) · function · `(saa: number, sbb: number): boolean`
+- [`stdFromSquaredDeviations`](../reference/functions/core/numeric/r-t/stdFromSquaredDeviations.md) · function · `(xs: ArrayLike<number>, m2: number, divisor: number): number`
+- [`sumSquaredDeviations`](../reference/functions/core/numeric/r-t/sumSquaredDeviations.md) · function · `(xs: ArrayLike<number>): number`
+- [`sumSquaredDeviationsChecked`](../reference/functions/core/numeric/r-t/sumSquaredDeviationsChecked.md) · function · `(xs: ArrayLike<unknown>): number | undefined`
+- [`tau`](../reference/functions/core/numeric/r-t/tau.md) · alias
 - [`TAU`](core.md) · constant
 
 ### scalar-arithmetic (11)
@@ -152,31 +152,31 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### typed-function (15)
 
-- [`create`](core.md) · function · `() => TypedInstance`
-- [`createMathTSTyped`](core.md) · function · `(): TypedInstance`
-- [`createTypedFunction`](core.md) · function · `<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: TypedInstance): (...args: unknown[]) => T`
-- [`initTypedWasm`](core.md) · function · `(options?: { preferWasm?: boolean; }): Promise<boolean>`
+- [`create`](../reference/functions/core/typed-function/c-t/create.md) · function · `() => TypedInstance`
+- [`createMathTSTyped`](../reference/functions/core/typed-function/c-t/createMathTSTyped.md) · function · `(): TypedInstance`
+- [`createTypedFunction`](../reference/functions/core/typed-function/c-t/createTypedFunction.md) · function · `<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: TypedInstance): (...args: unknown[]) => T`
+- [`initTypedWasm`](../reference/functions/core/typed-function/c-t/initTypedWasm.md) · function · `(options?: { preferWasm?: boolean; }): Promise<boolean>`
 - [`isDenseMatrix`](../reference/functions/functions/matrix-functions/i-t/isDenseMatrix.md) · function · `(x: unknown) => boolean`
 - [`isMatrix`](../reference/functions/functions/matrix-functions/i-t/isMatrix.md) · function · `(x: unknown) => boolean`
 - [`isNumber`](../reference/functions/functions/shared/i/isNumber.md) · type-guard · `(x: unknown) => x is number`
 - [`isSparseMatrix`](../reference/functions/functions/matrix-functions/i-t/isSparseMatrix.md) · function · `(x: unknown) => boolean`
-- [`isTypedWasmAvailable`](core.md) · function · `(): boolean`
+- [`isTypedWasmAvailable`](../reference/functions/core/typed-function/c-t/isTypedWasmAvailable.md) · function · `(): boolean`
 - [`MATHTS_CONVERSIONS`](core.md) · constant
 - [`MATHTS_TYPES`](core.md) · constant
-- [`mathTyped`](core.md) · function · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): TypedResult<Signatures>`
-- [`registerNativeTypes`](core.md) · function · `(): void`
-- [`typed`](core.md) · function · `(name: string, signatures: Record<string, SignatureImpl | ReferTo | ReferToSelf>): TypedFunction`
+- [`mathTyped`](../reference/functions/core/typed-function/c-t/mathTyped.md) · function · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): TypedResult<Signatures>`
+- [`registerNativeTypes`](../reference/functions/core/typed-function/c-t/registerNativeTypes.md) · function · `(): void`
+- [`typed`](../reference/functions/core/typed-function/c-t/typed.md) · function · `(name: string, signatures: Record<string, SignatureImpl | ReferTo | ReferToSelf>): TypedFunction`
 - [`TypeRegistry`](core.md) · class · `new (): TypeRegistry`
 
 ### types (201)
 
 - [`$UnitSystem`](core.md) · constant
-- [`addExactScales`](core.md) · function · `(a: ExactScale, b: ExactScale): ExactScale | null`
+- [`addExactScales`](../reference/functions/core/types/a-f/addExactScales.md) · function · `(a: ExactScale, b: ExactScale): ExactScale | null`
 - [`ALL_UNITS`](core.md) · constant
 - [`AMBIGUOUS_UNIT_SPELLINGS`](core.md) · constant
 - [`AmbiguousUnitError`](core.md) · class · `new (token: string, readings: readonly string[], hint?: string)`
-- [`Around`](../reference/functions/core/types/a-l/Around.md) · function · `(val: number, unc: number | readonly [number, number]): AroundValue<number>`
-- [`AroundReplace`](../reference/functions/core/types/a-l/AroundReplace.md) · function · `(target: string | ((vars: Record<string, number>) => number), replacements: Readonly<Record<string, AroundBinding>>): AroundValue<number>`
+- [`Around`](../reference/functions/core/types/a-f/Around.md) · function · `(val: number, unc: number | readonly [number, number]): AroundValue<number>`
+- [`AroundReplace`](../reference/functions/core/types/a-f/AroundReplace.md) · function · `(target: string | ((vars: Record<string, number>) => number), replacements: Readonly<Record<string, AroundBinding>>): AroundValue<number>`
 - [`atto`](core.md) · constant
 - [`barrel`](core.md) · constant
 - [`BASE_UNITS`](core.md) · constant
@@ -192,50 +192,50 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`BIGNUMBER_PI`](core.md) · constant
 - [`BIGNUMBER_TEN`](core.md) · constant
 - [`BIGNUMBER_ZERO`](core.md) · constant
-- [`binaryExactScale`](core.md) · function · `(x: number): ExactScale`
+- [`binaryExactScale`](../reference/functions/core/types/a-f/binaryExactScale.md) · function · `(x: number): ExactScale`
 - [`blob`](core.md) · constant
 - [`Btu_th`](core.md) · constant
 - [`BUILTIN_UNIT_SYSTEMS`](core.md) · constant
 - [`calorie_IT`](core.md) · constant
 - [`carat`](core.md) · constant
 - [`centi`](core.md) · constant
-- [`checkUnits`](../reference/functions/core/types/a-l/checkUnits.md) · function · `(first: UnitInstance | string | readonly (UnitInstance | string)[], second?: UnitInstance | string | Readonly<Record<string, UnitInstance | string>>): CheckUnitsResult`
-- [`clearExactScaleNumberCache`](core.md) · function · `(): void`
+- [`checkUnits`](../reference/functions/core/types/a-f/checkUnits.md) · function · `(first: UnitInstance | string | readonly (UnitInstance | string)[], second?: UnitInstance | string | Readonly<Record<string, UnitInstance | string>>): CheckUnitsResult`
+- [`clearExactScaleNumberCache`](../reference/functions/core/types/a-f/clearExactScaleNumberCache.md) · function · `(): void`
 - [`Complex`](core.md) · class · `new (re: number, im?: number)`
 - [`COMPLEX_NEG_ONE`](core.md) · constant
 - [`COMPLEX_ONE`](core.md) · constant
 - [`COMPLEX_ZERO`](core.md) · constant
-- [`constantPrecision`](../reference/functions/core/types/a-l/constantPrecision.md) · function · `(key: string): number`
-- [`constantUnit`](../reference/functions/core/types/a-l/constantUnit.md) · function · `(key: string): string`
-- [`convert_temperature`](../reference/functions/core/types/a-l/convert_temperature.md) · function · `(val: number, old_scale: string, new_scale: string): number`
-- [`createRangeClass`](core.md) · function · `(scope: Record<string, unknown>): { new (start?: number | bigint | BigNumber | null, end?: number | bigint | BigNumber | null, step?: number | bigint | BigNumber | null): { readonly type: string; get isRange(): true; start: number; end: ...`
+- [`constantPrecision`](../reference/functions/core/types/a-f/constantPrecision.md) · function · `(key: string): number`
+- [`constantUnit`](../reference/functions/core/types/a-f/constantUnit.md) · function · `(key: string): string`
+- [`convert_temperature`](../reference/functions/core/types/a-f/convert_temperature.md) · function · `(val: number, old_scale: string, new_scale: string): number`
+- [`createRangeClass`](../reference/functions/core/types/a-f/createRangeClass.md) · function · `(scope: Record<string, unknown>): { new (start?: number | bigint | BigNumber | null, end?: number | bigint | BigNumber | null, step?: number | bigint | BigNumber | null): { readonly type: string; get isRange(): true; start: number; end: ...`
 - [`CURRENCY_DIMENSION`](core.md) · constant
 - [`CURRENCY_META`](core.md) · constant
-- [`CurrencyConvert`](../reference/functions/core/types/a-l/CurrencyConvert.md) · function · `(value: CurrencyAmount, toCurrency: string, options?: CurrencyConvertOptions): CurrencyAmount`
+- [`CurrencyConvert`](../reference/functions/core/types/a-f/CurrencyConvert.md) · function · `(value: CurrencyAmount, toCurrency: string, options?: CurrencyConvertOptions): CurrencyAmount`
 - [`deci`](core.md) · constant
-- [`decimalExactScale`](core.md) · function · `(text: string): ExactScale | null`
+- [`decimalExactScale`](../reference/functions/core/types/a-f/decimalExactScale.md) · function · `(text: string): ExactScale | null`
 - [`deka`](core.md) · constant
 - [`DERIVED_UNITS`](core.md) · constant
-- [`dim`](core.md) · function · `(partial: Partial<Dimensions>): Dimensions`
+- [`dim`](../reference/functions/core/types/a-f/dim.md) · function · `(partial: Partial<Dimensions>): Dimensions`
 - [`DIMENSIONLESS`](core.md) · constant
 - [`DimensionMismatchError`](core.md) · class · `new (message: string)`
-- [`divideExactScales`](core.md) · function · `(a: ExactScale, b: ExactScale): ExactScale`
+- [`divideExactScales`](../reference/functions/core/types/a-f/divideExactScales.md) · function · `(a: ExactScale, b: ExactScale): ExactScale`
 - [`Dual`](core.md) · class · `new (value: number, deriv?: number)`
 - [`DUAL_UNARY_RULES`](core.md) · constant
-- [`evaluateWithUnits`](../reference/functions/core/types/a-l/evaluateWithUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, UnitInstance | number | string>>, options?: EvaluateWithUnitsOptions): UnitInstance | number`
+- [`evaluateWithUnits`](../reference/functions/core/types/a-f/evaluateWithUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, UnitInstance | number | string>>, options?: EvaluateWithUnitsOptions): UnitInstance | number`
 - [`exa`](core.md) · constant
-- [`exactScaleNumberCacheSize`](core.md) · function · `(): number`
-- [`exactScaleOf`](core.md) · function · `(x: number): ExactScale`
-- [`exactScalesEqual`](core.md) · function · `(a: ExactScale, b: ExactScale): boolean`
-- [`exactScaleToNumber`](core.md) · function · `(s: ExactScale): number`
+- [`exactScaleNumberCacheSize`](../reference/functions/core/types/a-f/exactScaleNumberCacheSize.md) · function · `(): number`
+- [`exactScaleOf`](../reference/functions/core/types/a-f/exactScaleOf.md) · function · `(x: number): ExactScale`
+- [`exactScalesEqual`](../reference/functions/core/types/a-f/exactScalesEqual.md) · function · `(a: ExactScale, b: ExactScale): boolean`
+- [`exactScaleToNumber`](../reference/functions/core/types/a-f/exactScaleToNumber.md) · function · `(s: ExactScale): number`
 - [`exbi`](core.md) · constant
 - [`femto`](core.md) · constant
 - [`fermi`](core.md) · constant
-- [`find`](core.md) · function · `(sub?: string | null): string[]`
-- [`findConstant`](../reference/functions/core/types/a-l/findConstant.md) · function · `(sub?: string | null): string[]`
-- [`findUnits`](../reference/functions/core/types/a-l/findUnits.md) · function · `(query?: string | UnitInstance | Dimensions | SiDimensionVector, options?: FindUnitsOptions): string[]`
+- [`find`](../reference/functions/core/types/a-f/find.md) · function · `(sub?: string | null): string[]`
+- [`findConstant`](../reference/functions/core/types/a-f/findConstant.md) · function · `(sub?: string | null): string[]`
+- [`findUnits`](../reference/functions/core/types/a-f/findUnits.md) · function · `(query?: string | UnitInstance | Dimensions | SiDimensionVector, options?: FindUnitsOptions): string[]`
 - [`fluid_ounce_imp`](core.md) · constant
-- [`formatExactScale`](core.md) · function · `(s: ExactScale): string`
+- [`formatExactScale`](../reference/functions/core/types/a-f/formatExactScale.md) · function · `(s: ExactScale): string`
 - [`Fraction`](core.md) · class · `new (numerator: bigint | number | string | Fraction | BigNumberLike, denominator?: bigint | number | string | Fraction | BigNumberLike)`
 - [`FRACTION_HALF`](core.md) · constant
 - [`FRACTION_NEG_ONE`](core.md) · constant
@@ -243,107 +243,107 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`FRACTION_QUARTER`](core.md) · constant
 - [`FRACTION_THIRD`](core.md) · constant
 - [`FRACTION_ZERO`](core.md) · constant
-- [`fromSiDimensions`](core.md) · function · `(dimensions: Dimensions): number[]`
-- [`fromSiDimensionVector`](core.md) · function · `(vector: readonly SiDimensionExponent[]): number[]`
+- [`fromSiDimensions`](../reference/functions/core/types/a-f/fromSiDimensions.md) · function · `(dimensions: Dimensions): number[]`
+- [`fromSiDimensionVector`](../reference/functions/core/types/a-f/fromSiDimensionVector.md) · function · `(vector: readonly SiDimensionExponent[]): number[]`
 - [`gallon_imp`](core.md) · constant
-- [`getExchangeRates`](../reference/functions/core/types/a-l/getExchangeRates.md) · function · `(): Readonly<Record<string, number>>`
-- [`getPrefix`](core.md) · function · `(name: string): number | undefined`
-- [`getUnitDef`](../reference/functions/core/types/a-l/getUnitDef.md) · function · `(name: string): UnitDef | undefined`
-- [`getUnitPrefix`](core.md) · function · `(unit: string, name: string): UnitPrefix | undefined`
-- [`getUnitRow`](core.md) · function · `(name: string): UnitRow | undefined`
-- [`getUnitSystem`](../reference/functions/core/types/a-l/getUnitSystem.md) · function · `(): string`
+- [`getExchangeRates`](../reference/functions/core/types/g-l/getExchangeRates.md) · function · `(): Readonly<Record<string, number>>`
+- [`getPrefix`](../reference/functions/core/types/g-l/getPrefix.md) · function · `(name: string): number | undefined`
+- [`getUnitDef`](../reference/functions/core/types/g-l/getUnitDef.md) · function · `(name: string): UnitDef | undefined`
+- [`getUnitPrefix`](../reference/functions/core/types/g-l/getUnitPrefix.md) · function · `(unit: string, name: string): UnitPrefix | undefined`
+- [`getUnitRow`](../reference/functions/core/types/g-l/getUnitRow.md) · function · `(name: string): UnitRow | undefined`
+- [`getUnitSystem`](../reference/functions/core/types/g-l/getUnitSystem.md) · function · `(): string`
 - [`gibi`](core.md) · constant
 - [`giga`](core.md) · constant
 - [`hecto`](core.md) · constant
-- [`i`](core.md) · alias
+- [`i`](../reference/functions/core/types/g-l/i.md) · alias
 - [`I`](core.md) · constant
-- [`IndependentPhysicalQuantity`](../reference/functions/core/types/a-l/IndependentPhysicalQuantity.md) · function · `(name: string, dimension?: IndependentUnitDimensionValue | string | readonly DimensionPowerPair[], canonicalUnit?: string): IndependentPhysicalQuantityValue`
-- [`IndependentUnitDimension`](../reference/functions/core/types/a-l/IndependentUnitDimension.md) · function · `(name: string): IndependentUnitDimensionValue`
-- [`InflationAdjust`](../reference/functions/core/types/a-l/InflationAdjust.md) · function · `(amount: number, fromYear: number, toYear: number, options?: InflationAdjustOptions): number`
-- [`irrationalPower`](core.md) · function · `(s: ExactScale, name: IrrationalName): number`
-- [`isAround`](../reference/functions/core/types/a-l/isAround.md) · type-guard · `(value: unknown): value is AroundValue`
+- [`IndependentPhysicalQuantity`](../reference/functions/core/types/g-l/IndependentPhysicalQuantity.md) · function · `(name: string, dimension?: IndependentUnitDimensionValue | string | readonly DimensionPowerPair[], canonicalUnit?: string): IndependentPhysicalQuantityValue`
+- [`IndependentUnitDimension`](../reference/functions/core/types/g-l/IndependentUnitDimension.md) · function · `(name: string): IndependentUnitDimensionValue`
+- [`InflationAdjust`](../reference/functions/core/types/g-l/InflationAdjust.md) · function · `(amount: number, fromYear: number, toYear: number, options?: InflationAdjustOptions): number`
+- [`irrationalPower`](../reference/functions/core/types/g-l/irrationalPower.md) · function · `(s: ExactScale, name: IrrationalName): number`
+- [`isAround`](../reference/functions/core/types/g-l/isAround.md) · type-guard · `(value: unknown): value is AroundValue`
 - [`isComplex`](../reference/functions/functions/shared/i/isComplex.md) · type-guard · `(value: unknown): value is Complex`
-- [`isCurrencyAmount`](../reference/functions/core/types/a-l/isCurrencyAmount.md) · type-guard · `(value: unknown): value is CurrencyAmount`
-- [`isDual`](core.md) · type-guard · `(x: unknown): x is Dual`
-- [`isIndependentPhysicalQuantity`](../reference/functions/core/types/a-l/isIndependentPhysicalQuantity.md) · type-guard · `(value: unknown): value is IndependentPhysicalQuantityValue`
-- [`isIndependentUnitDimension`](../reference/functions/core/types/a-l/isIndependentUnitDimension.md) · type-guard · `(value: unknown): value is IndependentUnitDimensionValue`
-- [`isMixedMagnitude`](../reference/functions/core/types/a-l/isMixedMagnitude.md) · type-guard · `(value: unknown): value is MixedMagnitudeValue`
-- [`isQuantityArray`](../reference/functions/core/types/a-l/isQuantityArray.md) · type-guard · `(value: unknown): value is QuantityArrayValue`
-- [`isQuantityVariable`](../reference/functions/core/types/a-l/isQuantityVariable.md) · type-guard · `(value: unknown): value is QuantityVariableValue`
-- [`isRationalScale`](core.md) · function · `(s: ExactScale): boolean`
-- [`isVectorAround`](../reference/functions/core/types/a-l/isVectorAround.md) · type-guard · `(value: unknown): value is VectorAroundValue`
+- [`isCurrencyAmount`](../reference/functions/core/types/g-l/isCurrencyAmount.md) · type-guard · `(value: unknown): value is CurrencyAmount`
+- [`isDual`](../reference/functions/core/types/g-l/isDual.md) · type-guard · `(x: unknown): x is Dual`
+- [`isIndependentPhysicalQuantity`](../reference/functions/core/types/g-l/isIndependentPhysicalQuantity.md) · type-guard · `(value: unknown): value is IndependentPhysicalQuantityValue`
+- [`isIndependentUnitDimension`](../reference/functions/core/types/g-l/isIndependentUnitDimension.md) · type-guard · `(value: unknown): value is IndependentUnitDimensionValue`
+- [`isMixedMagnitude`](../reference/functions/core/types/g-l/isMixedMagnitude.md) · type-guard · `(value: unknown): value is MixedMagnitudeValue`
+- [`isQuantityArray`](../reference/functions/core/types/g-l/isQuantityArray.md) · type-guard · `(value: unknown): value is QuantityArrayValue`
+- [`isQuantityVariable`](../reference/functions/core/types/g-l/isQuantityVariable.md) · type-guard · `(value: unknown): value is QuantityVariableValue`
+- [`isRationalScale`](../reference/functions/core/types/g-l/isRationalScale.md) · function · `(s: ExactScale): boolean`
+- [`isVectorAround`](../reference/functions/core/types/g-l/isVectorAround.md) · type-guard · `(value: unknown): value is VectorAroundValue`
 - [`kibi`](core.md) · constant
 - [`kilo`](core.md) · constant
-- [`lambda2nu`](../reference/functions/core/types/a-l/lambda2nu.md) · function · `(lambda_: number): number`
+- [`lambda2nu`](../reference/functions/core/types/g-l/lambda2nu.md) · function · `(lambda_: number): number`
 - [`LN2_EXACT_SCALE`](core.md) · constant
 - [`mach`](core.md) · constant
 - [`MAX_UNIT_STRING_LENGTH`](core.md) · constant
-- [`MeanAround`](../reference/functions/core/types/m-s/MeanAround.md) · function · `(data: readonly number[] | Float64Array): AroundValue<number>`
+- [`MeanAround`](../reference/functions/core/types/m-q/MeanAround.md) · function · `(data: readonly number[] | Float64Array): AroundValue<number>`
 - [`mebi`](core.md) · constant
 - [`mega`](core.md) · constant
 - [`micro`](core.md) · constant
 - [`micron`](core.md) · constant
 - [`milli`](core.md) · constant
-- [`MixedMagnitude`](../reference/functions/core/types/m-s/MixedMagnitude.md) · function · `(values: readonly number[]): MixedMagnitudeValue`
+- [`MixedMagnitude`](../reference/functions/core/types/m-q/MixedMagnitude.md) · function · `(values: readonly number[]): MixedMagnitudeValue`
 - [`mmHg`](core.md) · constant
-- [`money`](../reference/functions/core/types/m-s/money.md) · function · `(amount: number, currency: string, perUnit?: string | null): CurrencyAmount`
-- [`multiplyExactScales`](core.md) · function · `(...factors: readonly ExactScale[]): ExactScale`
+- [`money`](../reference/functions/core/types/m-q/money.md) · function · `(amount: number, currency: string, perUnit?: string | null): CurrencyAmount`
+- [`multiplyExactScales`](../reference/functions/core/types/m-q/multiplyExactScales.md) · function · `(...factors: readonly ExactScale[]): ExactScale`
 - [`NAMED_IRRATIONALS`](core.md) · constant
 - [`NAMED_SCALES`](core.md) · constant
-- [`namedExactScale`](core.md) · function · `(name: string): ExactScale | undefined`
-- [`namedIrrationalScale`](core.md) · function · `(name: IrrationalName): ExactScale`
+- [`namedExactScale`](../reference/functions/core/types/m-q/namedExactScale.md) · function · `(name: string): ExactScale | undefined`
+- [`namedIrrationalScale`](../reference/functions/core/types/m-q/namedIrrationalScale.md) · function · `(name: IrrationalName): ExactScale`
 - [`nano`](core.md) · constant
 - [`nautical_mile`](core.md) · constant
-- [`newUnitSystem`](../reference/functions/core/types/m-s/newUnitSystem.md) · function · `(name: string, spec: readonly string[] | Readonly<Record<string, string>>, options?: NewUnitSystemOptions): UnitSystemSummary`
-- [`NondimensionalizationTransform`](../reference/functions/core/types/m-s/NondimensionalizationTransform.md) · function · `(variables: readonly NondimensionalVariableInput[], options?: NondimensionalizationOptions): NondimensionalizationResult`
-- [`nu2lambda`](../reference/functions/core/types/m-s/nu2lambda.md) · function · `(nu: number): number`
+- [`newUnitSystem`](../reference/functions/core/types/m-q/newUnitSystem.md) · function · `(name: string, spec: readonly string[] | Readonly<Record<string, string>>, options?: NewUnitSystemOptions): UnitSystemSummary`
+- [`NondimensionalizationTransform`](../reference/functions/core/types/m-q/NondimensionalizationTransform.md) · function · `(variables: readonly NondimensionalVariableInput[], options?: NondimensionalizationOptions): NondimensionalizationResult`
+- [`nu2lambda`](../reference/functions/core/types/m-q/nu2lambda.md) · function · `(nu: number): number`
 - [`pebi`](core.md) · constant
 - [`peta`](core.md) · constant
 - [`physical_constants`](core.md) · constant
 - [`PI_EXACT_SCALE`](core.md) · constant
 - [`pico`](core.md) · constant
-- [`powerExactScale`](core.md) · function · `(a: ExactScale, n: number): ExactScale`
-- [`prepareUnitAxis`](../reference/functions/core/types/m-s/prepareUnitAxis.md) · function · `(values: readonly (number | UnitInstance)[] | Float64Array | QuantitySeriesLike, targetUnit?: string): PreparedUnitAxis`
-- [`Quantity`](../reference/functions/core/types/m-s/Quantity.md) · function · `(expr: string): UnitInstance`
-- [`QuantityArray`](../reference/functions/core/types/m-s/QuantityArray.md) · function · `(magnitudes: readonly number[] | readonly (readonly number[])[] | Float64Array, unit: string | UnitInstance): QuantityArrayValue`
-- [`QuantityMagnitude`](../reference/functions/core/types/m-s/QuantityMagnitude.md) · function · `(quantity: UnitInstance, targetUnit?: string | UnitInstance): Numeric | null`
-- [`QuantityUnit`](../reference/functions/core/types/m-s/QuantityUnit.md) · function · `(quantity: UnitInstance | QuantityArrayValue | QuantityVariableValue | number): string`
-- [`QuantityVariable`](../reference/functions/core/types/m-s/QuantityVariable.md) · function · `(identifier: string, physicalQuantity: string | IndependentPhysicalQuantityValue): QuantityVariableValue`
-- [`QuantityVariableCanonicalUnit`](../reference/functions/core/types/m-s/QuantityVariableCanonicalUnit.md) · function · `(qv: QuantityVariableValue): string`
-- [`QuantityVariableDimensions`](../reference/functions/core/types/m-s/QuantityVariableDimensions.md) · function · `(qv: QuantityVariableValue): readonly DimensionPowerPair[]`
-- [`QuantityVariableIdentifier`](../reference/functions/core/types/m-s/QuantityVariableIdentifier.md) · function · `(qv: QuantityVariableValue): string`
-- [`QuantityVariablePhysicalQuantity`](../reference/functions/core/types/m-s/QuantityVariablePhysicalQuantity.md) · function · `(qv: QuantityVariableValue): string`
+- [`powerExactScale`](../reference/functions/core/types/m-q/powerExactScale.md) · function · `(a: ExactScale, n: number): ExactScale`
+- [`prepareUnitAxis`](../reference/functions/core/types/m-q/prepareUnitAxis.md) · function · `(values: readonly (number | UnitInstance)[] | Float64Array | QuantitySeriesLike, targetUnit?: string): PreparedUnitAxis`
+- [`Quantity`](../reference/functions/core/types/m-q/Quantity.md) · function · `(expr: string): UnitInstance`
+- [`QuantityArray`](../reference/functions/core/types/m-q/QuantityArray.md) · function · `(magnitudes: readonly number[] | readonly (readonly number[])[] | Float64Array, unit: string | UnitInstance): QuantityArrayValue`
+- [`QuantityMagnitude`](../reference/functions/core/types/m-q/QuantityMagnitude.md) · function · `(quantity: UnitInstance, targetUnit?: string | UnitInstance): Numeric | null`
+- [`QuantityUnit`](../reference/functions/core/types/m-q/QuantityUnit.md) · function · `(quantity: UnitInstance | QuantityArrayValue | QuantityVariableValue | number): string`
+- [`QuantityVariable`](../reference/functions/core/types/m-q/QuantityVariable.md) · function · `(identifier: string, physicalQuantity: string | IndependentPhysicalQuantityValue): QuantityVariableValue`
+- [`QuantityVariableCanonicalUnit`](../reference/functions/core/types/m-q/QuantityVariableCanonicalUnit.md) · function · `(qv: QuantityVariableValue): string`
+- [`QuantityVariableDimensions`](../reference/functions/core/types/m-q/QuantityVariableDimensions.md) · function · `(qv: QuantityVariableValue): readonly DimensionPowerPair[]`
+- [`QuantityVariableIdentifier`](../reference/functions/core/types/m-q/QuantityVariableIdentifier.md) · function · `(qv: QuantityVariableValue): string`
+- [`QuantityVariablePhysicalQuantity`](../reference/functions/core/types/m-q/QuantityVariablePhysicalQuantity.md) · function · `(qv: QuantityVariableValue): string`
 - [`quecto`](core.md) · constant
 - [`quetta`](core.md) · constant
 - [`Range`](core.md) · class · `new (start?: number | bigint | BigNumber | null, end?: number | bigint | BigNumber | null, step?: number | bigint | BigNumber | null): { readonly type: string; get isRange(): true; start: number; end: number; step: number; _cache: number...`
-- [`ratioExactScale`](core.md) · function · `(num: number | bigint, den?: number | bigint): ExactScale`
-- [`rationalPow`](core.md) · function · `(base: Fraction, exp: Fraction): Fraction | null`
-- [`readScaleExpression`](core.md) · function · `(text: string, resolve?: (name: string) => ExactScale | undefined): ExactScale`
-- [`readUnitScale`](core.md) · function · `(expression: string): ExactScale`
+- [`ratioExactScale`](../reference/functions/core/types/r-u/ratioExactScale.md) · function · `(num: number | bigint, den?: number | bigint): ExactScale`
+- [`rationalPow`](../reference/functions/core/types/r-u/rationalPow.md) · function · `(base: Fraction, exp: Fraction): Fraction | null`
+- [`readScaleExpression`](../reference/functions/core/types/r-u/readScaleExpression.md) · function · `(text: string, resolve?: (name: string) => ExactScale | undefined): ExactScale`
+- [`readUnitScale`](../reference/functions/core/types/r-u/readUnitScale.md) · function · `(expression: string): ExactScale`
 - [`REFUSED_UNIT_SPELLINGS`](core.md) · constant
-- [`removeUnit`](../reference/functions/core/types/m-s/removeUnit.md) · function · `(name: string, options?: RemoveUnitOptions): void`
-- [`removeUnitSystem`](../reference/functions/core/types/m-s/removeUnitSystem.md) · function · `(name: string): void`
-- [`resetExchangeRates`](../reference/functions/core/types/m-s/resetExchangeRates.md) · function · `(): void`
+- [`removeUnit`](../reference/functions/core/types/r-u/removeUnit.md) · function · `(name: string, options?: RemoveUnitOptions): void`
+- [`removeUnitSystem`](../reference/functions/core/types/r-u/removeUnitSystem.md) · function · `(name: string): void`
+- [`resetExchangeRates`](../reference/functions/core/types/r-u/resetExchangeRates.md) · function · `(): void`
 - [`ronna`](core.md) · constant
 - [`ronto`](core.md) · constant
 - [`scipyConstants`](core.md) · constant
-- [`separateUnits`](../reference/functions/core/types/m-s/separateUnits.md) · function · `(input: UnitInstance | string | number): SeparatedUnits`
-- [`setExchangeRates`](../reference/functions/core/types/m-s/setExchangeRates.md) · function · `(rates: Readonly<Record<string, number>>, base?: string): void`
-- [`setUnitSystem`](../reference/functions/core/types/m-s/setUnitSystem.md) · function · `(name: string): void`
+- [`separateUnits`](../reference/functions/core/types/r-u/separateUnits.md) · function · `(input: UnitInstance | string | number): SeparatedUnits`
+- [`setExchangeRates`](../reference/functions/core/types/r-u/setExchangeRates.md) · function · `(rates: Readonly<Record<string, number>>, base?: string): void`
+- [`setUnitSystem`](../reference/functions/core/types/r-u/setUnitSystem.md) · function · `(name: string): void`
 - [`SI_DIMENSION_LENGTH`](core.md) · constant
 - [`SI_PREFIXES`](core.md) · constant
 - [`slug`](core.md) · constant
 - [`survey_foot`](core.md) · constant
 - [`survey_mile`](core.md) · constant
-- [`symbolicUnits`](../reference/functions/core/types/m-s/symbolicUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, string | UnitInstance | QuantityVariableValue>>): SymbolicUnitsResult`
-- [`TargetUnits`](../reference/functions/core/types/t-v/TargetUnits.md) · function · `(spec: string | UnitInstance): TargetUnitsSpec`
+- [`symbolicUnits`](../reference/functions/core/types/r-u/symbolicUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, string | UnitInstance | QuantityVariableValue>>): SymbolicUnitsResult`
+- [`TargetUnits`](../reference/functions/core/types/r-u/TargetUnits.md) · function · `(spec: string | UnitInstance): TargetUnitsSpec`
 - [`tebi`](core.md) · constant
 - [`tera`](core.md) · constant
 - [`ton_TNT`](core.md) · constant
-- [`toSI`](../reference/functions/core/types/t-v/toSI.md) · function · `(value: UnitInstance | string): UnitInstance`
-- [`toSiDimensions`](core.md) · function · `(vector: readonly number[], options?: SiDimensionOptions): Dimensions`
-- [`toSiDimensionVector`](core.md) · function · `(vector: readonly number[], options?: SiDimensionOptions): SiDimensionVector`
-- [`toUnitSystem`](../reference/functions/core/types/t-v/toUnitSystem.md) · function · `(value: UnitInstance | string, systemName: string): UnitInstance`
+- [`toSI`](../reference/functions/core/types/r-u/toSI.md) · function · `(value: UnitInstance | string): UnitInstance`
+- [`toSiDimensions`](../reference/functions/core/types/r-u/toSiDimensions.md) · function · `(vector: readonly number[], options?: SiDimensionOptions): Dimensions`
+- [`toSiDimensionVector`](../reference/functions/core/types/r-u/toSiDimensionVector.md) · function · `(vector: readonly number[], options?: SiDimensionOptions): SiDimensionVector`
+- [`toUnitSystem`](../reference/functions/core/types/r-u/toUnitSystem.md) · function · `(value: UnitInstance | string, systemName: string): UnitInstance`
 - [`troy_ounce`](core.md) · constant
 - [`troy_pound`](core.md) · constant
 - [`Unit`](core.md) · class · `new (value?: Numeric | null, valuelessUnit?: string | UnitInstance): UnitInstance`
@@ -353,18 +353,18 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`UNIT_PREFIX_SETS`](core.md) · constant
 - [`UNIT_ROW_ALIASES`](core.md) · constant
 - [`UNIT_ROWS`](core.md) · constant
-- [`UnitaryMatrix`](../reference/functions/core/types/t-v/UnitaryMatrix.md) · function · `(n: number, options: UnitaryMatrixOptions & { readonly real: true; }): number[][]`
-- [`UnitaryMatrixQ`](../reference/functions/core/types/t-v/UnitaryMatrixQ.md) · function · `(matrix: UnitaryMatrixInput, tolOrOptions?: number | { readonly tolerance?: number; readonly normalized?: boolean; }): boolean`
-- [`unitInfo`](../reference/functions/core/types/t-v/unitInfo.md) · function · `(name: string): UnitInfoResult`
+- [`UnitaryMatrix`](../reference/functions/core/types/r-u/UnitaryMatrix.md) · function · `(n: number, options: UnitaryMatrixOptions & { readonly real: true; }): number[][]`
+- [`UnitaryMatrixQ`](../reference/functions/core/types/r-u/UnitaryMatrixQ.md) · function · `(matrix: UnitaryMatrixInput, tolOrOptions?: number | { readonly tolerance?: number; readonly normalized?: boolean; }): boolean`
+- [`unitInfo`](../reference/functions/core/types/r-u/unitInfo.md) · function · `(name: string): UnitInfoResult`
 - [`UnitParseError`](core.md) · class · `new (message: string)`
-- [`unitPrefixExactScale`](core.md) · function · `(prefix: UnitPrefix): ExactScale`
-- [`unitReadingSearchSteps`](core.md) · function · `(): number`
-- [`unitRowExactOffset`](core.md) · function · `(name: string): ExactScale | undefined`
-- [`unitRowExactScale`](core.md) · function · `(name: string): ExactScale | undefined`
-- [`unitRowValue`](core.md) · function · `(name: string): number | undefined`
-- [`unitSystems`](../reference/functions/core/types/t-v/unitSystems.md) · function · `(): string[]`
-- [`value`](../reference/functions/core/types/t-v/value.md) · function · `(key: string): number`
-- [`VectorAround`](../reference/functions/core/types/t-v/VectorAround.md) · function · `(values: readonly (number | UnitInstance)[], uncertainty: VectorAroundUncertainty): VectorAroundValue`
+- [`unitPrefixExactScale`](../reference/functions/core/types/r-u/unitPrefixExactScale.md) · function · `(prefix: UnitPrefix): ExactScale`
+- [`unitReadingSearchSteps`](../reference/functions/core/types/r-u/unitReadingSearchSteps.md) · function · `(): number`
+- [`unitRowExactOffset`](../reference/functions/core/types/r-u/unitRowExactOffset.md) · function · `(name: string): ExactScale | undefined`
+- [`unitRowExactScale`](../reference/functions/core/types/r-u/unitRowExactScale.md) · function · `(name: string): ExactScale | undefined`
+- [`unitRowValue`](../reference/functions/core/types/r-u/unitRowValue.md) · function · `(name: string): number | undefined`
+- [`unitSystems`](../reference/functions/core/types/r-u/unitSystems.md) · function · `(): string[]`
+- [`value`](../reference/functions/core/types/v/value.md) · function · `(key: string): number`
+- [`VectorAround`](../reference/functions/core/types/v/VectorAround.md) · function · `(values: readonly (number | UnitInstance)[], uncertainty: VectorAroundUncertainty): VectorAroundValue`
 - [`yobi`](core.md) · constant
 - [`yocto`](core.md) · constant
 - [`yotta`](core.md) · constant
@@ -3238,7 +3238,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 ### numeric (529)
 
 - [`AAA`](functions.md) · class · `new (z: SplineVectorInput, values: SplineVectorInput, options: AAAOptions = {})`
-- [`accuracy`](../reference/functions/core/numeric/a-s/accuracy.md) · function · `(x: PrecisionInput): number`
+- [`accuracy`](../reference/functions/core/numeric/a-p/accuracy.md) · function · `(x: PrecisionInput): number`
 - [`Adams`](../reference/functions/functions/numeric/a/Adams.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number } = {}): MathcadOdeResult`
 - [`AdamsBDF`](../reference/functions/functions/numeric/a/AdamsBDF.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number; jac?: SolveIvpOptions['jac']; } = {}): MathcadOdeResult`
 - [`Akima1DInterpolator`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, options: Akima1DOptions | 'akima' | 'makima' = {})`
@@ -3297,7 +3297,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`chbpnt`](../reference/functions/functions/numeric/c-1/chbpnt.md) · function · `(t: SplineVectorInput, k: number, tol = 1e-10): number[]`
 - [`checkGrad`](../reference/functions/functions/numeric/c-1/checkGrad.md) · function · `(func: (x: number[]) => number, grad: (x: number[]) => number[], x0: readonly number[], opts: CheckGradOptions = {}): number`
 - [`checkGradients`](../reference/functions/functions/numeric/c-1/checkGradients.md) · function · `(f: (x: number[]) => number | number[], grad: (x: number[]) => number[] | number[][], x0: readonly number[], opts: CheckGradientsOptions = {}): CheckGradientsResult`
-- [`chop`](../reference/functions/core/numeric/a-s/chop.md) · function · `(x: number, delta?: number): number`
+- [`chop`](../reference/functions/core/numeric/a-p/chop.md) · function · `(x: number, delta?: number): number`
 - [`circulant`](../reference/functions/functions/numeric/c-1/circulant.md) · function · `(c: Vec): number[][]`
 - [`clenshawCurtis`](../reference/functions/functions/numeric/c-1/clenshawCurtis.md) · function · `(f: (x: number) => number, a: number, b: number, n: number): number`
 - [`CloughTocher2DInterpolator`](functions.md) · class · `new (points: readonly (readonly number[])[], values: SplineVectorInput, options: CloughTocher2DOptions = {})`
@@ -3340,7 +3340,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`differentiate`](../reference/functions/functions/numeric/d/differentiate.md) · function · `(f: (x: number) => number, x: number, opts?: DifferentiateOptions): DifferentiateResult<number>`
 - [`differentiateHessian`](../reference/functions/functions/numeric/d/differentiateHessian.md) · function · `(f: (x: number[]) => number, x: readonly number[], opts: DifferentiateOptions = {}): DifferentiateMatrixResult`
 - [`differentiateJacobian`](../reference/functions/functions/numeric/d/differentiateJacobian.md) · function · `(f: (x: number[]) => readonly number[], x: readonly number[], opts: DifferentiateOptions = {}): DifferentiateMatrixResult`
-- [`digits`](../reference/functions/core/numeric/a-s/digits.md) · function · `(n?: number): number`
+- [`digits`](../reference/functions/core/numeric/a-p/digits.md) · function · `(n?: number): number`
 - [`direct`](../reference/functions/functions/numeric/d/direct.md) · function · `(f: (x: number[]) => number, bounds: SearchBounds, opts: DirectOptions = {}): OptimizeResult`
 - [`dlyap`](../reference/functions/functions/numeric/d/dlyap.md) · function · `<Values extends [AInput: EquationInput, QInput: EquationInput, CInput?: OptionalInput, EInput?: OptionalInput]>(...args: Values): Extract<Values[number], VectorMatrix> extends never ? number[][] : OutputMatrix`
 - [`dop853`](../reference/functions/functions/numeric/d/dop853.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
@@ -3359,7 +3359,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`fcn2optimexpr`](../reference/functions/functions/numeric/f-1/fcn2optimexpr.md) · function · `(fcn: (...args: never[]) => NestedNumbers, inputs: readonly ExpressionOperand[], options: Fcn2optimexprOptions = {}): OptimizationExpression`
 - [`fgoalattain`](../reference/functions/functions/numeric/f-1/fgoalattain.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], goal: ProgramVector, weight: ProgramVector | number, opts: FgoalattainOptions = {}): FgoalattainResult`
 - [`filterNaN`](../reference/functions/functions/numeric/f-1/filterNaN.md) · function · `(M: readonly (readonly number[])[]): number[][]`
-- [`find`](functions.md) · alias · `(sub?: string): string[]`
+- [`find`](../reference/functions/core/types/a-f/find.md) · alias · `(sub?: string): string[]`
 - [`findiis`](../reference/functions/functions/numeric/f-1/findiis.md) · function · `(target: OptimizationProblem | EquationProblem | FindiisFields): InfeasibleSubset`
 - [`findindex`](../reference/functions/functions/numeric/f-1/findindex.md) · function · `(array: OptimizationExpression | OptimizationConstraint, ...indices: ArrayIndex[]): number | number[] | (number | number[])[]`
 - [`findMinimum`](../reference/functions/functions/numeric/f-1/findMinimum.md) · function · `(f: (x: number, index: number) => number, brackets: | readonly [readonly number[], readonly number[]] | readonly [readonly number[], readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts: ElementwiseSolveOp...`
@@ -3437,7 +3437,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`HessianUpdateStrategy`](functions.md) · class · `new (initScale: 'auto' | number = 'auto')`
 - [`incompleteCholesky`](../reference/functions/functions/numeric/i/incompleteCholesky.md) · function · `(aInput: NativeMatrixInput<readonly number[][]>): { L: number[][]; }`
 - [`incompleteLU`](../reference/functions/functions/numeric/i/incompleteLU.md) · function · `(aInput: NativeMatrixInput<readonly number[][]>): { L: number[][]; U: number[][]; }`
-- [`inexactNumberQ`](../reference/functions/core/numeric/a-s/inexactNumberQ.md) · function · `(x: unknown): boolean`
+- [`inexactNumberQ`](../reference/functions/core/numeric/a-p/inexactNumberQ.md) · function · `(x: unknown): boolean`
 - [`infeasibility`](../reference/functions/functions/numeric/i/infeasibility.md) · function · `(constraint: OptimizationConstraint, point: OptimPoint): NestedNumbers`
 - [`InfeasibleSubset`](functions.md) · class · `new (infeasible: boolean, members: readonly InfeasibleMember[], irreducible = true)`
 - [`integerConstraint`](../reference/functions/functions/numeric/i/integerConstraint.md) · function · `(fields: IntegerConstraintFields = {}): IntegerConstraint`
@@ -3565,7 +3565,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`NonLinearModel`](functions.md) · class · `new (x: PredictorInput, y: SplineVectorInput, model: AnyRegressionModel | string, beta0: SplineVectorInput, options: FitnlmOptions = {})`
 - [`nquad`](../reference/functions/functions/numeric/n/nquad.md) · function · `(f: (...coords: number[]) => number, ranges: readonly NQuadRange[], opts?: NQuadOptionsInput): QuadResult`
 - [`nsum`](../reference/functions/functions/numeric/n/nsum.md) · function · `(f: (x: number) => number, a: number, b: number, opts: NsumOptions = {}): NsumResult`
-- [`numeratorDenominator`](../reference/functions/core/numeric/a-s/numeratorDenominator.md) · function · `(x: RationalInput): [bigint, bigint]`
+- [`numeratorDenominator`](../reference/functions/core/numeric/a-p/numeratorDenominator.md) · function · `(x: RationalInput): [bigint, bigint]`
 - [`ode`](../reference/functions/functions/numeric/o/ode.md) · function · `(spec: OdeObjectOptions): MatlabOdeProblem`
 - [`ode113`](../reference/functions/functions/numeric/o/ode113.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
 - [`ode15i`](../reference/functions/functions/numeric/o/ode15i.md) · function · `(odefun: (t: number, y: number[], yp: number[]) => number[] | number, tspan: readonly number[], y0: number | readonly number[], yp0: number | readonly number[], options: Ode15iOptions = {}): Ode15iResult`
@@ -3621,7 +3621,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`ppmak`](../reference/functions/functions/numeric/p/ppmak.md) · function · `(breaks: SplineVectorInput, coefs: readonly (readonly number[])[] | readonly number[], d?: number): PPForm`
 - [`PPoly`](functions.md) · class · `new (c: readonly (readonly number[])[], x: SplineVectorInput, extrapolate: ExtrapolateMode = true)`
 - [`ppval`](../reference/functions/functions/numeric/p/ppval.md) · function · `(pp: PPForm | PPoly, xx: number): number | number[]`
-- [`precision`](../reference/functions/core/numeric/a-s/precision.md) · function · `(x: PrecisionInput): number`
+- [`precision`](../reference/functions/core/numeric/a-p/precision.md) · function · `(x: PrecisionInput): number`
 - [`predint`](../reference/functions/functions/numeric/p/predint.md) · function · `(fitobject: CurveFitObject | SurfaceFitObject, x: SplineVectorInput | readonly (readonly [number, number])[], options: PredintOptions = {}): [number, number][]`
 - [`prepareCurveData`](../reference/functions/functions/numeric/p/prepareCurveData.md) · function · `(xin: ScreeningData, yin: ScreeningData): { x: number[]; y: number[] }`
 - [`prepareSurfaceData`](../reference/functions/functions/numeric/p/prepareSurfaceData.md) · function · `(xin: ScreeningData, yin: ScreeningData, zin: ScreeningData): { x: number[]; y: number[]; z: number[] }`
@@ -3641,8 +3641,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`rationalfitnp`](../reference/functions/functions/numeric/r-1/rationalfitnp.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, conf = 0.95, m?: number, n?: number, options: RationalFitOptions = {}): CoefficientRow[]`
 - [`rationalint`](../reference/functions/functions/numeric/r-1/rationalint.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, x: number): [number, number]`
 - [`rationalNullspace`](../reference/functions/functions/numeric/r-1/rationalNullspace.md) · function · `(matrix: ReadonlyArray<ReadonlyArray<number | bigint | Fraction>>, options?: RationalNullspaceOptions): RationalNullspaceResult`
-- [`realExponent`](../reference/functions/core/numeric/a-s/realExponent.md) · function · `(x: PrecisionScalar, base?: number): number`
-- [`realValuedNumberQ`](../reference/functions/core/numeric/a-s/realValuedNumberQ.md) · function · `(x: unknown): boolean`
+- [`realExponent`](../reference/functions/core/numeric/r-t/realExponent.md) · function · `(x: PrecisionScalar, base?: number): number`
+- [`realValuedNumberQ`](../reference/functions/core/numeric/r-t/realValuedNumberQ.md) · function · `(x: unknown): boolean`
 - [`RectBivariateSpline`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, z: readonly (readonly number[])[], options: RectBivariateSplineOptions = {})`
 - [`RectSphereBivariateSpline`](functions.md) · class · `new (u: SplineVectorInput, v: SplineVectorInput, r: readonly (readonly number[])[], options: RectSphereBivariateSplineOptions = {})`
 - [`RegularGridInterpolator`](functions.md) · class · `new (points: readonly SplineVectorInput[], values: GridNDArray, options: RegularGridInterpolatorOptions = {})`
@@ -3691,8 +3691,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`semidefiniteOptimization`](../reference/functions/functions/numeric/s-1/semidefiniteOptimization.md) · function · `(c: ProgramVector, matrices: readonly ProgramMatrix[], equality?: AffineEquality, opts: ConicSolverOptions = {}): ConicOptimizationResult`
 - [`SemidefiniteOptimization`](functions.md) · alias · `(c: ProgramVector, matrices: readonly ProgramMatrix[], equality?: AffineEquality, opts: ConicSolverOptions = {}): ConicOptimizationResult`
 - [`SensitivityAnalysis`](functions.md) · class · `new (f: ProgramVector, constraints: LinearConstraintFields = {})`
-- [`setAccuracy`](../reference/functions/core/numeric/a-s/setAccuracy.md) · function · `(x: PrecisionInput, a: number): PrecisionResult`
-- [`setPrecision`](../reference/functions/core/numeric/a-s/setPrecision.md) · function · `(x: PrecisionInput, p: number): PrecisionResult`
+- [`setAccuracy`](../reference/functions/core/numeric/r-t/setAccuracy.md) · function · `(x: PrecisionInput, a: number): PrecisionResult`
+- [`setPrecision`](../reference/functions/core/numeric/r-t/setPrecision.md) · function · `(x: PrecisionInput, p: number): PrecisionResult`
 - [`setSolveBlockTolerances`](../reference/functions/functions/numeric/s-1/setSolveBlockTolerances.md) · function · `(tolerances?: Partial<SolveBlockTolerances>): SolveBlockTolerances`
 - [`sfit`](../reference/functions/functions/numeric/s-1/sfit.md) · function · `(type: FitType | string, coefficients: SplineVectorInput, problem: SplineVectorInput = []): SurfaceFitObject`
 - [`shgo`](../reference/functions/functions/numeric/s-1/shgo.md) · function · `(f: (x: number[]) => number, bounds: SearchBounds, opts: ShgoOptions = {}): ShgoResult`
@@ -3812,8 +3812,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`colperm`](../reference/functions/matrix/operations/c-1/colperm.md) · function · `(A: SparseMatrixInput): number[]`
 - [`ComponentExpand`](../reference/functions/matrix/operations/c-1/ComponentExpand.md) · function · `(expr: SymbolicArrayExpr, bindings?: Readonly<Record<string, PageArrayInput>>): unknown`
 - [`cond1`](../reference/functions/matrix/operations/c-1/cond1.md) · function · `(A: LinalgMatrixInput): number`
-- [`conde`](../reference/functions/matrix/operations/c-2/conde.md) · function · `(A: LinalgMatrixInput): number`
-- [`condeig`](../reference/functions/matrix/operations/c-2/condeig.md) · function · `(A: LinalgMatrixInput, options: CondeigOptions & { fullOutput: true; }): CondeigFullResult`
+- [`conde`](../reference/functions/matrix/operations/c-1/conde.md) · function · `(A: LinalgMatrixInput): number`
+- [`condeig`](../reference/functions/matrix/operations/c-1/condeig.md) · function · `(A: LinalgMatrixInput, options: CondeigOptions & { fullOutput: true; }): CondeigFullResult`
 - [`condi`](../reference/functions/matrix/operations/c-2/condi.md) · function · `(A: LinalgMatrixInput): number`
 - [`convolution_matrix`](../reference/functions/matrix/operations/c-2/convolution_matrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
 - [`convolutionMatrix`](../reference/functions/matrix/operations/c-2/convolutionMatrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
@@ -3950,7 +3950,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`Permanent`](../reference/functions/matrix/operations/p-1/Permanent.md) · function · `(A: LinalgMatrixInput): number`
 - [`PermutationMatrix`](../reference/functions/matrix/operations/p-1/PermutationMatrix.md) · function · `(perm: SpecialMatrixVectorInput): number[][]`
 - [`PfaffianDet`](../reference/functions/matrix/operations/p-1/PfaffianDet.md) · function · `(A: readonly (readonly number[])[]): number`
-- [`pinvh`](../reference/functions/matrix/operations/p-2/pinvh.md) · function · `(A: ComplexOrRealMatrixInput, options: PinvhOptions & { returnRank: true; }): PinvhRankResult`
+- [`pinvh`](../reference/functions/matrix/operations/p-1/pinvh.md) · function · `(A: ComplexOrRealMatrixInput, options: PinvhOptions & { returnRank: true; }): PinvhRankResult`
 - [`planerot`](../reference/functions/matrix/operations/p-2/planerot.md) · function · `(x: readonly number[] | Float64Array): PlanerotResult`
 - [`PolynomialHermiteDecomposition`](../reference/functions/matrix/operations/p-1/PolynomialHermiteDecomposition.md) · function · `(A: PolynomialMatrixInput, options: CoefficientOutputOptions): PolynomialHermiteResult<Fraction[]>`
 - [`PolynomialHermiteReduce`](../reference/functions/matrix/operations/p-1/PolynomialHermiteReduce.md) · function · `(A: PolynomialMatrixInput, options: CoefficientOutputOptions): Fraction[][][]`
@@ -3991,7 +3991,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`sparseBmat`](../reference/functions/matrix/operations/s-1/sparseBmat.md) · function · `(blocks: ReadonlyArray<readonly SparseBlockEntry[]>): SparseMatrix`
 - [`sparseConnectedComponents`](../reference/functions/matrix/operations/s-1/sparseConnectedComponents.md) · function · `(A: SparseMatrixInput, opts?: ConnectedComponentsOptions): ConnectedComponentsResult`
 - [`sparseExpm`](../reference/functions/matrix/operations/s-1/sparseExpm.md) · function · `(A: SparseMatrixInput): SparseMatrix`
-- [`sparseEye`](../reference/functions/matrix/operations/s-2/sparseEye.md) · function · `(m: number, n?: number, k?: number): SparseMatrix`
+- [`sparseEye`](../reference/functions/matrix/operations/s-1/sparseEye.md) · function · `(m: number, n?: number, k?: number): SparseMatrix`
 - [`sparseFind`](../reference/functions/matrix/operations/s-2/sparseFind.md) · function · `(A: SparseMatrixInput): SparseFindResult`
 - [`sparseHstack`](../reference/functions/matrix/operations/s-2/sparseHstack.md) · function · `(blocks: readonly SparseMatrixInput[]): SparseMatrix`
 - [`sparseInv`](../reference/functions/matrix/operations/s-2/sparseInv.md) · function · `(A: SparseMatrixInput): SparseMatrix`
@@ -7303,8 +7303,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 ### types (130)
 
 - [`$UnitSystem`](functions.md) · constant
-- [`Around`](../reference/functions/core/types/a-l/Around.md) · function · `(val: number, unc: number | readonly [number, number]): AroundValue<number>`
-- [`AroundReplace`](../reference/functions/core/types/a-l/AroundReplace.md) · function · `(target: string | ((vars: Record<string, number>) => number), replacements: Readonly<Record<string, AroundBinding>>): AroundValue<number>`
+- [`Around`](../reference/functions/core/types/a-f/Around.md) · function · `(val: number, unc: number | readonly [number, number]): AroundValue<number>`
+- [`AroundReplace`](../reference/functions/core/types/a-f/AroundReplace.md) · function · `(target: string | ((vars: Record<string, number>) => number), replacements: Readonly<Record<string, AroundBinding>>): AroundValue<number>`
 - [`atto`](functions.md) · constant
 - [`barrel`](functions.md) · constant
 - [`bbl`](functions.md) · constant
@@ -7315,97 +7315,97 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`calorie_IT`](functions.md) · constant
 - [`carat`](functions.md) · constant
 - [`centi`](functions.md) · constant
-- [`checkUnits`](../reference/functions/core/types/a-l/checkUnits.md) · function · `(first: UnitInstance | string | readonly (UnitInstance | string)[], second?: UnitInstance | string | Readonly<Record<string, UnitInstance | string>>): CheckUnitsResult`
-- [`constantPrecision`](../reference/functions/core/types/a-l/constantPrecision.md) · function · `(key: string): number`
-- [`constantUnit`](../reference/functions/core/types/a-l/constantUnit.md) · function · `(key: string): string`
-- [`convert_temperature`](../reference/functions/core/types/a-l/convert_temperature.md) · function · `(val: number, old_scale: string, new_scale: string): number`
+- [`checkUnits`](../reference/functions/core/types/a-f/checkUnits.md) · function · `(first: UnitInstance | string | readonly (UnitInstance | string)[], second?: UnitInstance | string | Readonly<Record<string, UnitInstance | string>>): CheckUnitsResult`
+- [`constantPrecision`](../reference/functions/core/types/a-f/constantPrecision.md) · function · `(key: string): number`
+- [`constantUnit`](../reference/functions/core/types/a-f/constantUnit.md) · function · `(key: string): string`
+- [`convert_temperature`](../reference/functions/core/types/a-f/convert_temperature.md) · function · `(val: number, old_scale: string, new_scale: string): number`
 - [`CooMatrix`](functions.md) · class · `new (rows: number, cols: number, row: Int32Array | number[], col: Int32Array | number[], data: Float64Array | number[])`
 - [`CscMatrix`](functions.md) · class · `new (rows: number, cols: number, data: Float64Array | number[], indices: Int32Array | number[], indptr: Int32Array | number[])`
 - [`CsrMatrix`](functions.md) · class · `new (rows: number, cols: number, data: Float64Array | number[], indices: Int32Array | number[], indptr: Int32Array | number[])`
 - [`CURRENCY_DIMENSION`](functions.md) · constant
 - [`CURRENCY_META`](functions.md) · constant
-- [`CurrencyConvert`](../reference/functions/core/types/a-l/CurrencyConvert.md) · function · `(value: CurrencyAmount, toCurrency: string, options?: CurrencyConvertOptions): CurrencyAmount`
+- [`CurrencyConvert`](../reference/functions/core/types/a-f/CurrencyConvert.md) · function · `(value: CurrencyAmount, toCurrency: string, options?: CurrencyConvertOptions): CurrencyAmount`
 - [`deci`](functions.md) · constant
 - [`deka`](functions.md) · constant
 - [`DiaMatrix`](functions.md) · class · `new (rows: number, cols: number, data: ReadonlyArray<Float64Array | readonly number[]>, offsets: Int32Array | readonly number[])`
 - [`DokMatrix`](functions.md) · class · `new (rows: number, cols: number, entries?: Iterable<{ row: number; col: number; value: number; }>)`
-- [`evaluateWithUnits`](../reference/functions/core/types/a-l/evaluateWithUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, UnitInstance | number | string>>, options?: EvaluateWithUnitsOptions): UnitInstance | number`
+- [`evaluateWithUnits`](../reference/functions/core/types/a-f/evaluateWithUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, UnitInstance | number | string>>, options?: EvaluateWithUnitsOptions): UnitInstance | number`
 - [`exa`](functions.md) · constant
 - [`exbi`](functions.md) · constant
 - [`femto`](functions.md) · constant
 - [`fermi`](functions.md) · constant
-- [`findConstant`](../reference/functions/core/types/a-l/findConstant.md) · function · `(sub?: string | null): string[]`
-- [`findUnits`](../reference/functions/core/types/a-l/findUnits.md) · function · `(query?: string | UnitInstance | Dimensions | SiDimensionVector, options?: FindUnitsOptions): string[]`
+- [`findConstant`](../reference/functions/core/types/a-f/findConstant.md) · function · `(sub?: string | null): string[]`
+- [`findUnits`](../reference/functions/core/types/a-f/findUnits.md) · function · `(query?: string | UnitInstance | Dimensions | SiDimensionVector, options?: FindUnitsOptions): string[]`
 - [`fluid_ounce_imp`](functions.md) · constant
 - [`gallon_imp`](functions.md) · constant
-- [`getExchangeRates`](../reference/functions/core/types/a-l/getExchangeRates.md) · function · `(): Readonly<Record<string, number>>`
-- [`getUnitDef`](../reference/functions/core/types/a-l/getUnitDef.md) · function · `(name: string): UnitDef | undefined`
-- [`getUnitSystem`](../reference/functions/core/types/a-l/getUnitSystem.md) · function · `(): string`
+- [`getExchangeRates`](../reference/functions/core/types/g-l/getExchangeRates.md) · function · `(): Readonly<Record<string, number>>`
+- [`getUnitDef`](../reference/functions/core/types/g-l/getUnitDef.md) · function · `(name: string): UnitDef | undefined`
+- [`getUnitSystem`](../reference/functions/core/types/g-l/getUnitSystem.md) · function · `(): string`
 - [`gibi`](functions.md) · constant
 - [`giga`](functions.md) · constant
 - [`hecto`](functions.md) · constant
-- [`IndependentPhysicalQuantity`](../reference/functions/core/types/a-l/IndependentPhysicalQuantity.md) · function · `(name: string, dimension?: IndependentUnitDimensionValue | string | readonly DimensionPowerPair[], canonicalUnit?: string): IndependentPhysicalQuantityValue`
-- [`IndependentUnitDimension`](../reference/functions/core/types/a-l/IndependentUnitDimension.md) · function · `(name: string): IndependentUnitDimensionValue`
-- [`InflationAdjust`](../reference/functions/core/types/a-l/InflationAdjust.md) · function · `(amount: number, fromYear: number, toYear: number, options?: InflationAdjustOptions): number`
-- [`isAround`](../reference/functions/core/types/a-l/isAround.md) · type-guard · `(value: unknown): value is AroundValue`
-- [`isCurrencyAmount`](../reference/functions/core/types/a-l/isCurrencyAmount.md) · type-guard · `(value: unknown): value is CurrencyAmount`
-- [`isIndependentPhysicalQuantity`](../reference/functions/core/types/a-l/isIndependentPhysicalQuantity.md) · type-guard · `(value: unknown): value is IndependentPhysicalQuantityValue`
-- [`isIndependentUnitDimension`](../reference/functions/core/types/a-l/isIndependentUnitDimension.md) · type-guard · `(value: unknown): value is IndependentUnitDimensionValue`
-- [`isMixedMagnitude`](../reference/functions/core/types/a-l/isMixedMagnitude.md) · type-guard · `(value: unknown): value is MixedMagnitudeValue`
-- [`isQuantityArray`](../reference/functions/core/types/a-l/isQuantityArray.md) · type-guard · `(value: unknown): value is QuantityArrayValue`
-- [`isQuantityVariable`](../reference/functions/core/types/a-l/isQuantityVariable.md) · type-guard · `(value: unknown): value is QuantityVariableValue`
+- [`IndependentPhysicalQuantity`](../reference/functions/core/types/g-l/IndependentPhysicalQuantity.md) · function · `(name: string, dimension?: IndependentUnitDimensionValue | string | readonly DimensionPowerPair[], canonicalUnit?: string): IndependentPhysicalQuantityValue`
+- [`IndependentUnitDimension`](../reference/functions/core/types/g-l/IndependentUnitDimension.md) · function · `(name: string): IndependentUnitDimensionValue`
+- [`InflationAdjust`](../reference/functions/core/types/g-l/InflationAdjust.md) · function · `(amount: number, fromYear: number, toYear: number, options?: InflationAdjustOptions): number`
+- [`isAround`](../reference/functions/core/types/g-l/isAround.md) · type-guard · `(value: unknown): value is AroundValue`
+- [`isCurrencyAmount`](../reference/functions/core/types/g-l/isCurrencyAmount.md) · type-guard · `(value: unknown): value is CurrencyAmount`
+- [`isIndependentPhysicalQuantity`](../reference/functions/core/types/g-l/isIndependentPhysicalQuantity.md) · type-guard · `(value: unknown): value is IndependentPhysicalQuantityValue`
+- [`isIndependentUnitDimension`](../reference/functions/core/types/g-l/isIndependentUnitDimension.md) · type-guard · `(value: unknown): value is IndependentUnitDimensionValue`
+- [`isMixedMagnitude`](../reference/functions/core/types/g-l/isMixedMagnitude.md) · type-guard · `(value: unknown): value is MixedMagnitudeValue`
+- [`isQuantityArray`](../reference/functions/core/types/g-l/isQuantityArray.md) · type-guard · `(value: unknown): value is QuantityArrayValue`
+- [`isQuantityVariable`](../reference/functions/core/types/g-l/isQuantityVariable.md) · type-guard · `(value: unknown): value is QuantityVariableValue`
 - [`issparse`](../reference/functions/matrix/types/i-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
 - [`isspmatrix`](../reference/functions/matrix/types/i-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
-- [`isVectorAround`](../reference/functions/core/types/a-l/isVectorAround.md) · type-guard · `(value: unknown): value is VectorAroundValue`
+- [`isVectorAround`](../reference/functions/core/types/g-l/isVectorAround.md) · type-guard · `(value: unknown): value is VectorAroundValue`
 - [`kibi`](functions.md) · constant
 - [`kilo`](functions.md) · constant
-- [`lambda2nu`](../reference/functions/core/types/a-l/lambda2nu.md) · function · `(lambda_: number): number`
+- [`lambda2nu`](../reference/functions/core/types/g-l/lambda2nu.md) · function · `(lambda_: number): number`
 - [`LilMatrix`](functions.md) · class · `new (rows: number, cols: number)`
 - [`mach`](functions.md) · constant
-- [`MeanAround`](../reference/functions/core/types/m-s/MeanAround.md) · function · `(data: readonly number[] | Float64Array): AroundValue<number>`
+- [`MeanAround`](../reference/functions/core/types/m-q/MeanAround.md) · function · `(data: readonly number[] | Float64Array): AroundValue<number>`
 - [`mebi`](functions.md) · constant
 - [`mega`](functions.md) · constant
 - [`micro`](functions.md) · constant
 - [`micron`](functions.md) · constant
 - [`milli`](functions.md) · constant
-- [`MixedMagnitude`](../reference/functions/core/types/m-s/MixedMagnitude.md) · function · `(values: readonly number[]): MixedMagnitudeValue`
+- [`MixedMagnitude`](../reference/functions/core/types/m-q/MixedMagnitude.md) · function · `(values: readonly number[]): MixedMagnitudeValue`
 - [`mmHg`](functions.md) · constant
-- [`money`](../reference/functions/core/types/m-s/money.md) · function · `(amount: number, currency: string, perUnit?: string | null): CurrencyAmount`
+- [`money`](../reference/functions/core/types/m-q/money.md) · function · `(amount: number, currency: string, perUnit?: string | null): CurrencyAmount`
 - [`nano`](functions.md) · constant
 - [`nautical_mile`](functions.md) · constant
-- [`newUnitSystem`](../reference/functions/core/types/m-s/newUnitSystem.md) · function · `(name: string, spec: readonly string[] | Readonly<Record<string, string>>, options?: NewUnitSystemOptions): UnitSystemSummary`
-- [`NondimensionalizationTransform`](../reference/functions/core/types/m-s/NondimensionalizationTransform.md) · function · `(variables: readonly NondimensionalVariableInput[], options?: NondimensionalizationOptions): NondimensionalizationResult`
-- [`nu2lambda`](../reference/functions/core/types/m-s/nu2lambda.md) · function · `(nu: number): number`
+- [`newUnitSystem`](../reference/functions/core/types/m-q/newUnitSystem.md) · function · `(name: string, spec: readonly string[] | Readonly<Record<string, string>>, options?: NewUnitSystemOptions): UnitSystemSummary`
+- [`NondimensionalizationTransform`](../reference/functions/core/types/m-q/NondimensionalizationTransform.md) · function · `(variables: readonly NondimensionalVariableInput[], options?: NondimensionalizationOptions): NondimensionalizationResult`
+- [`nu2lambda`](../reference/functions/core/types/m-q/nu2lambda.md) · function · `(nu: number): number`
 - [`pebi`](functions.md) · constant
 - [`peta`](functions.md) · constant
 - [`physical_constants`](functions.md) · constant
 - [`pico`](functions.md) · constant
-- [`prepareUnitAxis`](../reference/functions/core/types/m-s/prepareUnitAxis.md) · function · `(values: readonly (number | UnitInstance)[] | Float64Array | QuantitySeriesLike, targetUnit?: string): PreparedUnitAxis`
-- [`Quantity`](../reference/functions/core/types/m-s/Quantity.md) · function · `(expr: string): UnitInstance`
-- [`QuantityArray`](../reference/functions/core/types/m-s/QuantityArray.md) · function · `(magnitudes: readonly number[] | readonly (readonly number[])[] | Float64Array, unit: string | UnitInstance): QuantityArrayValue`
-- [`QuantityMagnitude`](../reference/functions/core/types/m-s/QuantityMagnitude.md) · function · `(quantity: UnitInstance, targetUnit?: string | UnitInstance): Numeric | null`
-- [`QuantityUnit`](../reference/functions/core/types/m-s/QuantityUnit.md) · function · `(quantity: UnitInstance | QuantityArrayValue | QuantityVariableValue | number): string`
-- [`QuantityVariable`](../reference/functions/core/types/m-s/QuantityVariable.md) · function · `(identifier: string, physicalQuantity: string | IndependentPhysicalQuantityValue): QuantityVariableValue`
-- [`QuantityVariableCanonicalUnit`](../reference/functions/core/types/m-s/QuantityVariableCanonicalUnit.md) · function · `(qv: QuantityVariableValue): string`
-- [`QuantityVariableDimensions`](../reference/functions/core/types/m-s/QuantityVariableDimensions.md) · function · `(qv: QuantityVariableValue): readonly DimensionPowerPair[]`
-- [`QuantityVariableIdentifier`](../reference/functions/core/types/m-s/QuantityVariableIdentifier.md) · function · `(qv: QuantityVariableValue): string`
-- [`QuantityVariablePhysicalQuantity`](../reference/functions/core/types/m-s/QuantityVariablePhysicalQuantity.md) · function · `(qv: QuantityVariableValue): string`
+- [`prepareUnitAxis`](../reference/functions/core/types/m-q/prepareUnitAxis.md) · function · `(values: readonly (number | UnitInstance)[] | Float64Array | QuantitySeriesLike, targetUnit?: string): PreparedUnitAxis`
+- [`Quantity`](../reference/functions/core/types/m-q/Quantity.md) · function · `(expr: string): UnitInstance`
+- [`QuantityArray`](../reference/functions/core/types/m-q/QuantityArray.md) · function · `(magnitudes: readonly number[] | readonly (readonly number[])[] | Float64Array, unit: string | UnitInstance): QuantityArrayValue`
+- [`QuantityMagnitude`](../reference/functions/core/types/m-q/QuantityMagnitude.md) · function · `(quantity: UnitInstance, targetUnit?: string | UnitInstance): Numeric | null`
+- [`QuantityUnit`](../reference/functions/core/types/m-q/QuantityUnit.md) · function · `(quantity: UnitInstance | QuantityArrayValue | QuantityVariableValue | number): string`
+- [`QuantityVariable`](../reference/functions/core/types/m-q/QuantityVariable.md) · function · `(identifier: string, physicalQuantity: string | IndependentPhysicalQuantityValue): QuantityVariableValue`
+- [`QuantityVariableCanonicalUnit`](../reference/functions/core/types/m-q/QuantityVariableCanonicalUnit.md) · function · `(qv: QuantityVariableValue): string`
+- [`QuantityVariableDimensions`](../reference/functions/core/types/m-q/QuantityVariableDimensions.md) · function · `(qv: QuantityVariableValue): readonly DimensionPowerPair[]`
+- [`QuantityVariableIdentifier`](../reference/functions/core/types/m-q/QuantityVariableIdentifier.md) · function · `(qv: QuantityVariableValue): string`
+- [`QuantityVariablePhysicalQuantity`](../reference/functions/core/types/m-q/QuantityVariablePhysicalQuantity.md) · function · `(qv: QuantityVariableValue): string`
 - [`quecto`](functions.md) · constant
 - [`quetta`](functions.md) · constant
-- [`removeUnit`](../reference/functions/core/types/m-s/removeUnit.md) · function · `(name: string, options?: RemoveUnitOptions): void`
-- [`removeUnitSystem`](../reference/functions/core/types/m-s/removeUnitSystem.md) · function · `(name: string): void`
-- [`resetExchangeRates`](../reference/functions/core/types/m-s/resetExchangeRates.md) · function · `(): void`
+- [`removeUnit`](../reference/functions/core/types/r-u/removeUnit.md) · function · `(name: string, options?: RemoveUnitOptions): void`
+- [`removeUnitSystem`](../reference/functions/core/types/r-u/removeUnitSystem.md) · function · `(name: string): void`
+- [`resetExchangeRates`](../reference/functions/core/types/r-u/resetExchangeRates.md) · function · `(): void`
 - [`ronna`](functions.md) · constant
 - [`ronto`](functions.md) · constant
 - [`scipyConstants`](functions.md) · constant
-- [`separateUnits`](../reference/functions/core/types/m-s/separateUnits.md) · function · `(input: UnitInstance | string | number): SeparatedUnits`
-- [`setExchangeRates`](../reference/functions/core/types/m-s/setExchangeRates.md) · function · `(rates: Readonly<Record<string, number>>, base?: string): void`
-- [`setUnitSystem`](../reference/functions/core/types/m-s/setUnitSystem.md) · function · `(name: string): void`
+- [`separateUnits`](../reference/functions/core/types/r-u/separateUnits.md) · function · `(input: UnitInstance | string | number): SeparatedUnits`
+- [`setExchangeRates`](../reference/functions/core/types/r-u/setExchangeRates.md) · function · `(rates: Readonly<Record<string, number>>, base?: string): void`
+- [`setUnitSystem`](../reference/functions/core/types/r-u/setUnitSystem.md) · function · `(name: string): void`
 - [`slug`](functions.md) · constant
 - [`survey_foot`](functions.md) · constant
 - [`survey_mile`](functions.md) · constant
-- [`symbolicUnits`](../reference/functions/core/types/m-s/symbolicUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, string | UnitInstance | QuantityVariableValue>>): SymbolicUnitsResult`
-- [`TargetUnits`](../reference/functions/core/types/t-v/TargetUnits.md) · function · `(spec: string | UnitInstance): TargetUnitsSpec`
+- [`symbolicUnits`](../reference/functions/core/types/r-u/symbolicUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, string | UnitInstance | QuantityVariableValue>>): SymbolicUnitsResult`
+- [`TargetUnits`](../reference/functions/core/types/r-u/TargetUnits.md) · function · `(spec: string | UnitInstance): TargetUnitsSpec`
 - [`tebi`](functions.md) · constant
 - [`tera`](functions.md) · constant
 - [`tobsr`](../reference/functions/matrix/types/i-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
@@ -7416,16 +7416,16 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`todok`](../reference/functions/matrix/types/i-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
 - [`tolil`](../reference/functions/matrix/types/i-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
 - [`ton_TNT`](functions.md) · constant
-- [`toSI`](../reference/functions/core/types/t-v/toSI.md) · function · `(value: UnitInstance | string): UnitInstance`
-- [`toUnitSystem`](../reference/functions/core/types/t-v/toUnitSystem.md) · function · `(value: UnitInstance | string, systemName: string): UnitInstance`
+- [`toSI`](../reference/functions/core/types/r-u/toSI.md) · function · `(value: UnitInstance | string): UnitInstance`
+- [`toUnitSystem`](../reference/functions/core/types/r-u/toUnitSystem.md) · function · `(value: UnitInstance | string, systemName: string): UnitInstance`
 - [`troy_ounce`](functions.md) · constant
 - [`troy_pound`](functions.md) · constant
-- [`UnitaryMatrix`](../reference/functions/core/types/t-v/UnitaryMatrix.md) · function · `(n: number, options: UnitaryMatrixOptions & { readonly real: true; }): number[][]`
-- [`UnitaryMatrixQ`](../reference/functions/core/types/t-v/UnitaryMatrixQ.md) · function · `(matrix: UnitaryMatrixInput, tolOrOptions?: number | { readonly tolerance?: number; readonly normalized?: boolean; }): boolean`
-- [`unitInfo`](../reference/functions/core/types/t-v/unitInfo.md) · function · `(name: string): UnitInfoResult`
-- [`unitSystems`](../reference/functions/core/types/t-v/unitSystems.md) · function · `(): string[]`
-- [`value`](../reference/functions/core/types/t-v/value.md) · function · `(key: string): number`
-- [`VectorAround`](../reference/functions/core/types/t-v/VectorAround.md) · function · `(values: readonly (number | UnitInstance)[], uncertainty: VectorAroundUncertainty): VectorAroundValue`
+- [`UnitaryMatrix`](../reference/functions/core/types/r-u/UnitaryMatrix.md) · function · `(n: number, options: UnitaryMatrixOptions & { readonly real: true; }): number[][]`
+- [`UnitaryMatrixQ`](../reference/functions/core/types/r-u/UnitaryMatrixQ.md) · function · `(matrix: UnitaryMatrixInput, tolOrOptions?: number | { readonly tolerance?: number; readonly normalized?: boolean; }): boolean`
+- [`unitInfo`](../reference/functions/core/types/r-u/unitInfo.md) · function · `(name: string): UnitInfoResult`
+- [`unitSystems`](../reference/functions/core/types/r-u/unitSystems.md) · function · `(): string[]`
+- [`value`](../reference/functions/core/types/v/value.md) · function · `(key: string): number`
+- [`VectorAround`](../reference/functions/core/types/v/VectorAround.md) · function · `(values: readonly (number | UnitInstance)[], uncertainty: VectorAroundUncertainty): VectorAroundValue`
 - [`yobi`](functions.md) · constant
 - [`yocto`](functions.md) · constant
 - [`yotta`](functions.md) · constant
@@ -7699,10 +7699,10 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`colamd`](../reference/functions/matrix/operations/c-1/colamd.md) · function · `(A: SparseMatrixInput): number[]`
 - [`colperm`](../reference/functions/matrix/operations/c-1/colperm.md) · function · `(A: SparseMatrixInput): number[]`
 - [`ComponentExpand`](../reference/functions/matrix/operations/c-1/ComponentExpand.md) · function · `(expr: SymbolicArrayExpr, bindings?: Readonly<Record<string, PageArrayInput>>): unknown`
-- [`cond`](../reference/functions/matrix/operations/c-1/cond.md) · function · `(matrix: DecompositionMatrixInput, pOrOptions?: CondNorm | (SVDOptions & { p?: CondNorm; })): number`
+- [`cond`](../reference/functions/functions/typed/c-3/cond.md) · function · `(matrix: DecompositionMatrixInput, pOrOptions?: CondNorm | (SVDOptions & { p?: CondNorm; })): number`
 - [`cond1`](../reference/functions/matrix/operations/c-1/cond1.md) · function · `(A: LinalgMatrixInput): number`
-- [`conde`](../reference/functions/matrix/operations/c-2/conde.md) · function · `(A: LinalgMatrixInput): number`
-- [`condeig`](../reference/functions/matrix/operations/c-2/condeig.md) · function · `(A: LinalgMatrixInput, options: CondeigOptions & { fullOutput: true; }): CondeigFullResult`
+- [`conde`](../reference/functions/matrix/operations/c-1/conde.md) · function · `(A: LinalgMatrixInput): number`
+- [`condeig`](../reference/functions/matrix/operations/c-1/condeig.md) · function · `(A: LinalgMatrixInput, options: CondeigOptions & { fullOutput: true; }): CondeigFullResult`
 - [`condest`](../reference/functions/matrix/operations/c-2/condest.md) · function · `(input: DenseMatrix | SparseMatrix, p?: number): number`
 - [`condi`](../reference/functions/matrix/operations/c-2/condi.md) · function · `(A: LinalgMatrixInput): number`
 - [`convolution_matrix`](../reference/functions/matrix/operations/c-2/convolution_matrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
@@ -7794,7 +7794,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`lobpcg`](../reference/functions/matrix/operations/l/lobpcg.md) · function · `(A: LinearOperatorLike, X: ReadonlyArray<readonly number[]> | DenseMatrix, opts?: LobpcgOptions): LobpcgResult`
 - [`LowerTriangularMatrix`](../reference/functions/matrix/operations/l/LowerTriangularMatrix.md) · function · `(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]`
 - [`LowerTriangularMatrixQ`](../reference/functions/matrix/operations/l/LowerTriangularMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean`
-- [`lowRankApprox`](../reference/functions/matrix/operations/l/lowRankApprox.md) · function · `(matrix: DecompositionMatrixInput, r: number, options?: SVDOptions): number[][]`
+- [`lowRankApprox`](../reference/functions/functions/typed/l-4/lowRankApprox.md) · function · `(matrix: DecompositionMatrixInput, r: number, options?: SVDOptions): number[][]`
 - [`lq`](../reference/functions/matrix/operations/l/lq.md) · function · `(A: DecompositionMatrixInput): LQResult`
 - [`lscov`](../reference/functions/matrix/operations/l/lscov.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, V?: readonly number[] | Float64Array | LinalgMatrixInput, alg?: LscovAlgorithm): LscovResult`
 - [`lsmr`](../reference/functions/matrix/operations/l/lsmr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsmrOptions): LsmrResult`
@@ -7802,7 +7802,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`lsqr`](../reference/functions/matrix/operations/l/lsqr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsqrOptions): LsqrResult`
 - [`lstsq`](../reference/functions/matrix/operations/l/lstsq.md) · function · `(A: DecompositionMatrixInput, b: readonly number[] | Float64Array, options: LstsqOptions & { fullOutput: true; }): LstsqResult<number[]>`
 - [`lstsqFull`](../reference/functions/matrix/operations/l/lstsqFull.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, options?: Omit<LstsqOptions, 'fullOutput'>): LstsqResult<number[]>`
-- [`lu`](../reference/functions/matrix/operations/l/lu.md) · function · `(A: DecompositionMatrixInput): LUResult`
+- [`lu`](../reference/functions/functions/cas/j-l/lu.md) · function · `(A: DecompositionMatrixInput): LUResult`
 - [`lu_factor`](../reference/functions/matrix/operations/l/lu_factor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
 - [`luFactor`](../reference/functions/matrix/operations/l/luFactor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
 - [`luSolve`](../reference/functions/matrix/operations/l/luSolve.md) · function · `(fac: LUResult, b: ArrayLike<number>): number[]`
@@ -7814,14 +7814,14 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`matrix_norm`](../reference/functions/matrix/operations/m/matrix_norm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
 - [`matrixBalance`](../reference/functions/matrix/operations/m/matrixBalance.md) · function · `(A: ComplexOrRealMatrixInput, options: MatrixBalanceOptions & { separate: true; }): MatrixBalanceSeparateResult`
 - [`MatrixDecomposition`](matrix.md) · class · `new (A: LinalgMatrixInput, type?: DecompositionType, options?: DecompositionOptions)`
-- [`matrixExpm`](../reference/functions/matrix/operations/m/matrixExpm.md) · function · `(input: SquareFunctionInput): DenseMatrix`
-- [`matrixLogm`](../reference/functions/matrix/operations/m/matrixLogm.md) · function · `(input: SquareFunctionInput, opts?: LogmOptions): DenseMatrix`
+- [`matrixExpm`](../reference/functions/functions/typed/m-1/matrixExpm.md) · function · `(input: SquareFunctionInput): DenseMatrix`
+- [`matrixLogm`](../reference/functions/functions/typed/m-1/matrixLogm.md) · function · `(input: SquareFunctionInput, opts?: LogmOptions): DenseMatrix`
 - [`matrixNorm`](../reference/functions/matrix/operations/m/matrixNorm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
 - [`matrixPinv`](../reference/functions/matrix/operations/m/matrixPinv.md) · alias · `(A: DecompositionMatrixInput, opts?: PinvOptions): DenseMatrix`
 - [`matrixSchur`](../reference/functions/matrix/operations/m/matrixSchur.md) · function · `(A: DecompositionMatrixInput, opts?: 'real' | (SchurOptions & { output?: 'real'; })): SchurResult`
-- [`matrixSqrtm`](../reference/functions/matrix/operations/m/matrixSqrtm.md) · function · `(input: SquareFunctionInput, opts?: SqrtmOptions): DenseMatrix`
+- [`matrixSqrtm`](../reference/functions/functions/typed/m-1/matrixSqrtm.md) · function · `(input: SquareFunctionInput, opts?: SqrtmOptions): DenseMatrix`
 - [`MatrixSymbol`](../reference/functions/matrix/operations/m/MatrixSymbol.md) · function · `(name: string, dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr`
-- [`matrixTranspose`](../reference/functions/matrix/operations/m/matrixTranspose.md) · function · `(a: StackInput): unknown[]`
+- [`matrixTranspose`](../reference/functions/functions/typed/m-1/matrixTranspose.md) · function · `(a: StackInput): unknown[]`
 - [`matvec`](../reference/functions/matrix/operations/m/matvec.md) · function · `(matrix: Float64Array, rows: number, cols: number, vector: Float64Array): Float64Array`
 - [`minors`](../reference/functions/matrix/operations/m/minors-2.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
 - [`Minors`](../reference/functions/matrix/operations/m/Minors.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
@@ -7834,11 +7834,11 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`NonThreadable`](../reference/functions/matrix/operations/n-o/NonThreadable.md) · function · `<T>(value: T): NonThreadableValue<T>`
 - [`nonzeros`](../reference/functions/matrix/operations/n-o/nonzeros.md) · function · `(A: SparseMatrixInput): number[]`
 - [`norm1`](../reference/functions/matrix/operations/n-o/norm1.md) · function · `(x: unknown): number | Unit`
-- [`norm2`](../reference/functions/matrix/operations/n-o/norm2.md) · function · `(matrix: DecompositionMatrixInput, options?: SVDOptions): number`
+- [`norm2`](../reference/functions/functions/typed/n-1/norm2.md) · function · `(matrix: DecompositionMatrixInput, options?: SVDOptions): number`
 - [`NormalMatrixQ`](../reference/functions/matrix/operations/n-o/NormalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
 - [`norme`](../reference/functions/matrix/operations/n-o/norme.md) · function · `(x: unknown): number | Unit`
 - [`normest`](../reference/functions/matrix/operations/n-o/normest.md) · function · `(A: LinalgMatrixInput | SparseMatrix, tol?: number, maxIter?: number): number`
-- [`normFro`](../reference/functions/matrix/operations/n-o/normFro.md) · function · `(matrix: DecompositionMatrixInput): number`
+- [`normFro`](../reference/functions/functions/typed/n-1/normFro.md) · function · `(matrix: DecompositionMatrixInput): number`
 - [`normi`](../reference/functions/matrix/operations/n-o/normi.md) · function · `(x: unknown): number | Unit`
 - [`onenormest`](../reference/functions/matrix/operations/n-o/onenormest.md) · function · `(A: LinearOperatorLike, opts?: { t?: number; itmax?: number; computeVectors?: false; }): number`
 - [`ordeig`](../reference/functions/matrix/operations/n-o/ordeig.md) · function · `(T: LinalgMatrixInput, BB?: LinalgMatrixInput): SchurEigenvalue[]`
@@ -7866,8 +7866,8 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`Permanent`](../reference/functions/matrix/operations/p-1/Permanent.md) · function · `(A: LinalgMatrixInput): number`
 - [`PermutationMatrix`](../reference/functions/matrix/operations/p-1/PermutationMatrix.md) · function · `(perm: SpecialMatrixVectorInput): number[][]`
 - [`PfaffianDet`](../reference/functions/matrix/operations/p-1/PfaffianDet.md) · function · `(A: readonly (readonly number[])[]): number`
-- [`pinv`](../reference/functions/matrix/operations/p-1/pinv.md) · function · `(matrix: DecompositionMatrixInput, options?: SVDOptions): number[][]`
-- [`pinvh`](../reference/functions/matrix/operations/p-2/pinvh.md) · function · `(A: ComplexOrRealMatrixInput, options: PinvhOptions & { returnRank: true; }): PinvhRankResult`
+- [`pinv`](../reference/functions/functions/typed/p-1/pinv.md) · function · `(matrix: DecompositionMatrixInput, options?: SVDOptions): number[][]`
+- [`pinvh`](../reference/functions/matrix/operations/p-1/pinvh.md) · function · `(A: ComplexOrRealMatrixInput, options: PinvhOptions & { returnRank: true; }): PinvhRankResult`
 - [`planerot`](../reference/functions/matrix/operations/p-2/planerot.md) · function · `(x: readonly number[] | Float64Array): PlanerotResult`
 - [`PolynomialHermiteDecomposition`](../reference/functions/matrix/operations/p-1/PolynomialHermiteDecomposition.md) · function · `(A: PolynomialMatrixInput, options: CoefficientOutputOptions): PolynomialHermiteResult<Fraction[]>`
 - [`PolynomialHermiteReduce`](../reference/functions/matrix/operations/p-1/PolynomialHermiteReduce.md) · function · `(A: PolynomialMatrixInput, options: CoefficientOutputOptions): Fraction[][][]`
@@ -7879,7 +7879,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`powerIteration`](../reference/functions/matrix/operations/p-2/powerIteration.md) · function · `(matrix: DecompositionMatrixInput, options?: { maxIterations?: number; tolerance?: number; }): { value: number; vector: number[]; }`
 - [`ql`](../reference/functions/matrix/operations/q-r/ql.md) · function · `(A: DecompositionMatrixInput): QLResult`
 - [`qmr`](../reference/functions/matrix/operations/q-r/qmr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: QmrOptions): SparseKrylovResult`
-- [`qr`](../reference/functions/matrix/operations/q-r/qr.md) · function · `(A: DecompositionMatrixInput, opts?: { mode?: 'reduced' | 'full' | 'complete'; }): QRResult`
+- [`qr`](../reference/functions/functions/factories/m-r/qr.md) · function · `(A: DecompositionMatrixInput, opts?: { mode?: 'reduced' | 'full' | 'complete'; }): QRResult`
 - [`qr_delete`](../reference/functions/matrix/operations/q-r/qr_delete.md) · function · `(Q: LinalgMatrixInput, R: LinalgMatrixInput, k: number, p?: number, which?: QrWhich): QrUpdateResult`
 - [`qr_insert`](../reference/functions/matrix/operations/q-r/qr_insert.md) · function · `(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], k: number, which?: QrWhich): QrUpdateResult`
 - [`qr_update`](../reference/functions/matrix/operations/q-r/qr_update.md) · function · `(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], v: readonly number[] | Float64Array | readonly (readonly number[])[]): QrUpdateResult`
@@ -7903,7 +7903,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`ScalingMatrix`](../reference/functions/matrix/operations/s-1/ScalingMatrix.md) · function · `(s: SpecialMatrixVectorInput | number, v?: SpecialMatrixVectorInput): number[][]`
 - [`ShearingMatrix`](../reference/functions/matrix/operations/s-1/ShearingMatrix.md) · function · `(theta: number, v: SpecialMatrixVectorInput, n: SpecialMatrixVectorInput): number[][]`
 - [`ShenCastanMatrix`](../reference/functions/matrix/operations/s-1/ShenCastanMatrix.md) · function · `(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: ShenCastanMatrixOptions): number[][]`
-- [`singularValues`](../reference/functions/matrix/operations/s-1/singularValues.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<SVDOptions, 'fullMatrices'>): number[]`
+- [`singularValues`](../reference/functions/functions/typed/s-2/singularValues.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<SVDOptions, 'fullMatrices'>): number[]`
 - [`sinhm`](../reference/functions/matrix/operations/s-1/sinhm.md) · function · `(A: readonly (readonly number[])[]): number[][]`
 - [`SmithDecomposition`](../reference/functions/matrix/operations/s-1/SmithDecomposition.md) · function · `(A: IntegerMatrixInput): SmithDecompositionResult`
 - [`SmithReduce`](../reference/functions/matrix/operations/s-1/SmithReduce.md) · function · `(A: IntegerMatrixInput): bigint[][]`
@@ -7916,7 +7916,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`sparseBmat`](../reference/functions/matrix/operations/s-1/sparseBmat.md) · function · `(blocks: ReadonlyArray<readonly SparseBlockEntry[]>): SparseMatrix`
 - [`sparseConnectedComponents`](../reference/functions/matrix/operations/s-1/sparseConnectedComponents.md) · function · `(A: SparseMatrixInput, opts?: ConnectedComponentsOptions): ConnectedComponentsResult`
 - [`sparseExpm`](../reference/functions/matrix/operations/s-1/sparseExpm.md) · function · `(A: SparseMatrixInput): SparseMatrix`
-- [`sparseEye`](../reference/functions/matrix/operations/s-2/sparseEye.md) · function · `(m: number, n?: number, k?: number): SparseMatrix`
+- [`sparseEye`](../reference/functions/matrix/operations/s-1/sparseEye.md) · function · `(m: number, n?: number, k?: number): SparseMatrix`
 - [`sparseFind`](../reference/functions/matrix/operations/s-2/sparseFind.md) · function · `(A: SparseMatrixInput): SparseFindResult`
 - [`sparseHstack`](../reference/functions/matrix/operations/s-2/sparseHstack.md) · function · `(blocks: readonly SparseMatrixInput[]): SparseMatrix`
 - [`sparseInv`](../reference/functions/matrix/operations/s-2/sparseInv.md) · function · `(A: SparseMatrixInput): SparseMatrix`
@@ -7946,7 +7946,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`svdBatched`](../reference/functions/matrix/operations/s-2/svdBatched.md) · function · `(A: PageArrayInput, options: PageSvdOptions & ({ computeUv: false; } | { compute_uv: false; })): unknown`
 - [`svdsketch`](../reference/functions/matrix/operations/s-3/svdsketch.md) · function · `(A: LinalgMatrixInput, tol?: number, options?: SvdSketchOptions): SvdSketchResult`
 - [`svdvals`](../reference/functions/matrix/operations/s-3/svdvals.md) · function · `(A: LinalgMatrixInput | readonly unknown[]): number[] | unknown[]`
-- [`svdWasm`](../reference/functions/matrix/operations/s-3/svdWasm.md) · function · `(matrix: DecompositionMatrixInput, options?: SVDOptions): Promise<SVDResult>`
+- [`svdWasm`](../reference/functions/matrix/operations/s-2/svdWasm.md) · function · `(matrix: DecompositionMatrixInput, options?: SVDOptions): Promise<SVDResult>`
 - [`symamd`](../reference/functions/matrix/operations/s-3/symamd.md) · function · `(A: SparseMatrixInput): number[]`
 - [`symbfact`](../reference/functions/matrix/operations/s-3/symbfact.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): SymbfactResult`
 - [`SymbolicDeltaProductArray`](../reference/functions/matrix/operations/s-1/SymbolicDeltaProductArray.md) · function · `(dims: readonly number[], groups: readonly (readonly number[])[]): ArrayDeltaExpr`
@@ -8573,7 +8573,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`COMPLEX_ONE`](compat.md) · constant
 - [`COMPLEX_ZERO`](compat.md) · constant
 - [`computePool`](compat.md) · constant
-- [`create`](compat.md) · function · `(factories?: CompatFactoryInput, config?: Partial<CompatConfig> & { number?: 'number'; matrix?: 'Matrix' }): DefaultInstance`
+- [`create`](../reference/functions/core/typed-function/c-t/create.md) · function · `(factories?: CompatFactoryInput, config?: Partial<CompatConfig> & { number?: 'number'; matrix?: 'Matrix' }): DefaultInstance`
 - [`DenseMatrix`](compat.md) · alias · `new (data?: unknown[] | BridgeDenseMatrix | DenseMatrix | { data: unknown[]; size: number[]; datatype?: string; } | null, datatype?: string): import("...`
 - [`FRACTION_ONE`](compat.md) · constant
 - [`FRACTION_ZERO`](compat.md) · constant
@@ -8792,7 +8792,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`dotMultiplyDependencies`](compat.md) · constant
 - [`dotPow`](../reference/functions/functions/factories/d-h/dotPow.md) · alias · `(left: number, right: number): number | Complex`
 - [`dotPowDependencies`](compat.md) · constant
-- [`e`](compat.md) · constant
+- [`e`](../reference/functions/core/numeric/a-p/e.md) · constant
 - [`eDependencies`](compat.md) · constant
 - [`EDependencies`](compat.md) · constant
 - [`efimovFactorDependencies`](compat.md) · constant
@@ -8863,7 +8863,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`hexDependencies`](compat.md) · constant
 - [`hypot`](../reference/functions/trigonometry/trig-dispatch/c-s/hypot.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`hypotDependencies`](compat.md) · constant
-- [`i`](compat.md) · constant
+- [`i`](../reference/functions/core/types/g-l/i.md) · constant
 - [`identity`](../reference/functions/functions/factories/i-l/identity.md) · alias · `(...args: unknown[]): unknown`
 - [`identityDependencies`](compat.md) · constant
 - [`iDependencies`](compat.md) · constant
@@ -9067,9 +9067,9 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`parserWithOptions`](compat.md) · function · `(options: CompatEvaluateOptions): CompatParser`
 - [`partitionSelectDependencies`](compat.md) · constant
 - [`permutationsDependencies`](compat.md) · constant
-- [`phi`](compat.md) · constant
+- [`phi`](../reference/functions/core/numeric/a-p/phi.md) · constant
 - [`phiDependencies`](compat.md) · constant
-- [`pi`](compat.md) · constant
+- [`pi`](../reference/functions/core/numeric/a-p/pi.md) · constant
 - [`pickRandom`](../reference/functions/statistics/random-variables/p-s/pickRandom.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`pickRandomDependencies`](compat.md) · constant
 - [`piDependencies`](compat.md) · constant
@@ -9210,7 +9210,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`tanDependencies`](compat.md) · constant
 - [`tanh`](../reference/functions/arithmetic/arith-dispatch/t-v/tanh.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`tanhDependencies`](compat.md) · constant
-- [`tau`](compat.md) · constant
+- [`tau`](../reference/functions/core/numeric/r-t/tau.md) · constant
 - [`tauDependencies`](compat.md) · constant
 - [`thomsonCrossSectionDependencies`](compat.md) · constant
 - [`toBestDependencies`](compat.md) · constant
@@ -9218,7 +9218,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`traceDependencies`](compat.md) · constant
 - [`transposeDependencies`](compat.md) · constant
 - [`trueDependencies`](compat.md) · constant
-- [`typed`](compat.md) · alias · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[k...`
+- [`typed`](../reference/functions/core/typed-function/c-t/typed.md) · alias · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[k...`
 - [`typeOf`](../reference/functions/functions/factories/s-t/typeOf.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`typeOfDependencies`](compat.md) · constant
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · alias · `(args_0: BigNumber): BigNumber`
@@ -9281,7 +9281,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`compatVersion`](compat.md) · constant
 - [`Complex`](compat.md) · alias · `(value?: unknown, imaginary?: number): CompatComplexValue`
 - [`equalText`](../reference/functions/functions/typed/e-1/equalText.md) · alias · `(left: string, right: string): boolean`
-- [`factory`](compat.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: import("@danielsimonjr/mathts-core/internal...`
+- [`factory`](../reference/functions/core/factory-substrate/c-r/factory.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: import("@danielsimonjr/mathts-core/internal...`
 - [`hex`](../reference/functions/functions/typed/h-3/hex.md) · alias · `(args_0: BigNumber): string`
 - [`index`](compat.md) · alias · `(...ranges: unknown[]): CompatIndexToken`
 - [`Index`](compat.md) · class · `new (...ranges: unknown[]): { readonly type: string; readonly isIndex: boolean; _dimensions: IndexDimension[]; _sourceSize: (n...`
@@ -9416,7 +9416,7 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 ### (root) (35)
 
 - [`buildSignature`](typed-function.md) · function · `(...types: string[]): string`
-- [`create`](typed-function.md) · function · `() => VendorTypedInstance`
+- [`create`](../reference/functions/core/typed-function/c-t/create.md) · function · `() => VendorTypedInstance`
 - [`createRobustSubtypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, parentProp: string): (x: unknown) => boolean`
 - [`createRobustTypeDef`](typed-function.md) · function · `(name: string, instanceProp: string, protoProp?: string): TypeDef`
 - [`createRobustTypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, protoProp?: string): (x: unknown) => boolean`
@@ -9448,7 +9448,7 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`NoMatchingSignatureError`](typed-function.md) · class · `new (functionName: string, actualTypes: string[], availableSignatures: string[])`
 - [`parseSignature`](typed-function.md) · function · `(signature: string): string[]`
 - [`TypeConversionError`](typed-function.md) · class · `new (fromType: string, toType: string, originalError?: Error | undefined)`
-- [`typed`](typed-function.md) · function · `(name: string, signatures: Record<string, ((...args: never[]) => unknown) | { referTo: { references: string[]; callback: (...fns: Array<(...args: unknown[]) => unknown>) => (...args: unknown[]) => unknown; }; } | { referToSelf: { callbac...`
+- [`typed`](../reference/functions/core/typed-function/c-t/typed.md) · function · `(name: string, signatures: Record<string, ((...args: never[]) => unknown) | { referTo: { references: string[]; callback: (...fns: Array<(...args: unknown[]) => unknown>) => (...args: unknown[]) => unknown; }; } | { referToSelf: { callbac...`
 - [`TYPED_FUNCTION_TYPE`](typed-function.md) · constant
 
 ## @danielsimonjr/mathts-parallel/worker
@@ -11998,10 +11998,10 @@ Root exports: 45. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### numeric (19)
 
-- [`accuracy`](../reference/functions/core/numeric/a-s/accuracy.md) · function · `(x: PrecisionInput): number`
-- [`chop`](../reference/functions/core/numeric/a-s/chop.md) · function · `(x: number, delta?: number): number`
-- [`digits`](../reference/functions/core/numeric/a-s/digits.md) · function · `(n?: number): number`
-- [`inexactNumberQ`](../reference/functions/core/numeric/a-s/inexactNumberQ.md) · function · `(x: unknown): boolean`
+- [`accuracy`](../reference/functions/core/numeric/a-p/accuracy.md) · function · `(x: PrecisionInput): number`
+- [`chop`](../reference/functions/core/numeric/a-p/chop.md) · function · `(x: number, delta?: number): number`
+- [`digits`](../reference/functions/core/numeric/a-p/digits.md) · function · `(n?: number): number`
+- [`inexactNumberQ`](../reference/functions/core/numeric/a-p/inexactNumberQ.md) · function · `(x: unknown): boolean`
 - [`machineEpsilon`](numbers.md) · constant
 - [`machinePrecision`](numbers.md) · constant
 - [`maxExtraPrecision`](numbers.md) · constant
@@ -12011,12 +12011,12 @@ Root exports: 45. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`minMachineNumber`](numbers.md) · constant
 - [`minNumber`](numbers.md) · constant
 - [`minPrecision`](numbers.md) · constant
-- [`numeratorDenominator`](../reference/functions/core/numeric/a-s/numeratorDenominator.md) · function · `(x: RationalInput): [bigint, bigint]`
-- [`precision`](../reference/functions/core/numeric/a-s/precision.md) · function · `(x: PrecisionInput): number`
-- [`realExponent`](../reference/functions/core/numeric/a-s/realExponent.md) · function · `(x: PrecisionScalar, base?: number): number`
-- [`realValuedNumberQ`](../reference/functions/core/numeric/a-s/realValuedNumberQ.md) · function · `(x: unknown): boolean`
-- [`setAccuracy`](../reference/functions/core/numeric/a-s/setAccuracy.md) · function · `(x: PrecisionInput, a: number): PrecisionResult`
-- [`setPrecision`](../reference/functions/core/numeric/a-s/setPrecision.md) · function · `(x: PrecisionInput, p: number): PrecisionResult`
+- [`numeratorDenominator`](../reference/functions/core/numeric/a-p/numeratorDenominator.md) · function · `(x: RationalInput): [bigint, bigint]`
+- [`precision`](../reference/functions/core/numeric/a-p/precision.md) · function · `(x: PrecisionInput): number`
+- [`realExponent`](../reference/functions/core/numeric/r-t/realExponent.md) · function · `(x: PrecisionScalar, base?: number): number`
+- [`realValuedNumberQ`](../reference/functions/core/numeric/r-t/realValuedNumberQ.md) · function · `(x: unknown): boolean`
+- [`setAccuracy`](../reference/functions/core/numeric/r-t/setAccuracy.md) · function · `(x: PrecisionInput, a: number): PrecisionResult`
+- [`setPrecision`](../reference/functions/core/numeric/r-t/setPrecision.md) · function · `(x: PrecisionInput, p: number): PrecisionResult`
 
 ### shared (1)
 
@@ -12092,7 +12092,7 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`rq`](../reference/functions/matrix/operations/q-r/rq.md) · function
 - [`SparseMatrix`](linalg.md) · class
 - [`spectralRadiusWasm`](../reference/functions/matrix/operations/s-2/spectralRadiusWasm.md) · function
-- [`svdWasm`](../reference/functions/matrix/operations/s-3/svdWasm.md) · function
+- [`svdWasm`](../reference/functions/matrix/operations/s-2/svdWasm.md) · function
 - [`transposeNestedArray`](../reference/functions/matrix/operations/t-u/transposeNestedArray.md) · function
 
 ### bridge (1)
@@ -12159,8 +12159,8 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`colperm`](../reference/functions/matrix/operations/c-1/colperm.md) · function · `(A: SparseMatrixInput): number[]`
 - [`ComponentExpand`](../reference/functions/matrix/operations/c-1/ComponentExpand.md) · function · `(expr: SymbolicArrayExpr, bindings?: Readonly<Record<string, PageArrayInput>>): unknown`
 - [`cond1`](../reference/functions/matrix/operations/c-1/cond1.md) · function · `(A: LinalgMatrixInput): number`
-- [`conde`](../reference/functions/matrix/operations/c-2/conde.md) · function · `(A: LinalgMatrixInput): number`
-- [`condeig`](../reference/functions/matrix/operations/c-2/condeig.md) · function · `(A: LinalgMatrixInput, options: CondeigOptions & { fullOutput: true; }): CondeigFullResult`
+- [`conde`](../reference/functions/matrix/operations/c-1/conde.md) · function · `(A: LinalgMatrixInput): number`
+- [`condeig`](../reference/functions/matrix/operations/c-1/condeig.md) · function · `(A: LinalgMatrixInput, options: CondeigOptions & { fullOutput: true; }): CondeigFullResult`
 - [`condi`](../reference/functions/matrix/operations/c-2/condi.md) · function · `(A: LinalgMatrixInput): number`
 - [`convolution_matrix`](../reference/functions/matrix/operations/c-2/convolution_matrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
 - [`convolutionMatrix`](../reference/functions/matrix/operations/c-2/convolutionMatrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
@@ -12297,7 +12297,7 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`Permanent`](../reference/functions/matrix/operations/p-1/Permanent.md) · function · `(A: LinalgMatrixInput): number`
 - [`PermutationMatrix`](../reference/functions/matrix/operations/p-1/PermutationMatrix.md) · function · `(perm: SpecialMatrixVectorInput): number[][]`
 - [`PfaffianDet`](../reference/functions/matrix/operations/p-1/PfaffianDet.md) · function · `(A: readonly (readonly number[])[]): number`
-- [`pinvh`](../reference/functions/matrix/operations/p-2/pinvh.md) · function · `(A: ComplexOrRealMatrixInput, options: PinvhOptions & { returnRank: true; }): PinvhRankResult`
+- [`pinvh`](../reference/functions/matrix/operations/p-1/pinvh.md) · function · `(A: ComplexOrRealMatrixInput, options: PinvhOptions & { returnRank: true; }): PinvhRankResult`
 - [`planerot`](../reference/functions/matrix/operations/p-2/planerot.md) · function · `(x: readonly number[] | Float64Array): PlanerotResult`
 - [`PolynomialHermiteDecomposition`](../reference/functions/matrix/operations/p-1/PolynomialHermiteDecomposition.md) · function · `(A: PolynomialMatrixInput, options: CoefficientOutputOptions): PolynomialHermiteResult<Fraction[]>`
 - [`PolynomialHermiteReduce`](../reference/functions/matrix/operations/p-1/PolynomialHermiteReduce.md) · function · `(A: PolynomialMatrixInput, options: CoefficientOutputOptions): Fraction[][][]`
@@ -12338,7 +12338,7 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`sparseBmat`](../reference/functions/matrix/operations/s-1/sparseBmat.md) · function · `(blocks: ReadonlyArray<readonly SparseBlockEntry[]>): SparseMatrix`
 - [`sparseConnectedComponents`](../reference/functions/matrix/operations/s-1/sparseConnectedComponents.md) · function · `(A: SparseMatrixInput, opts?: ConnectedComponentsOptions): ConnectedComponentsResult`
 - [`sparseExpm`](../reference/functions/matrix/operations/s-1/sparseExpm.md) · function · `(A: SparseMatrixInput): SparseMatrix`
-- [`sparseEye`](../reference/functions/matrix/operations/s-2/sparseEye.md) · function · `(m: number, n?: number, k?: number): SparseMatrix`
+- [`sparseEye`](../reference/functions/matrix/operations/s-1/sparseEye.md) · function · `(m: number, n?: number, k?: number): SparseMatrix`
 - [`sparseFind`](../reference/functions/matrix/operations/s-2/sparseFind.md) · function · `(A: SparseMatrixInput): SparseFindResult`
 - [`sparseHstack`](../reference/functions/matrix/operations/s-2/sparseHstack.md) · function · `(blocks: readonly SparseMatrixInput[]): SparseMatrix`
 - [`sparseInv`](../reference/functions/matrix/operations/s-2/sparseInv.md) · function · `(A: SparseMatrixInput): SparseMatrix`
@@ -13088,47 +13088,47 @@ Root exports: 169. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### (root) (53)
 
-- [`addExactScales`](units.md) · function
+- [`addExactScales`](../reference/functions/core/types/a-f/addExactScales.md) · function
 - [`ALL_UNITS`](units.md) · constant
 - [`BASE_UNITS`](units.md) · constant
 - [`BEST_PREFIXES`](units.md) · constant
-- [`binaryExactScale`](units.md) · function
-- [`clearExactScaleNumberCache`](units.md) · function
-- [`decimalExactScale`](units.md) · function
+- [`binaryExactScale`](../reference/functions/core/types/a-f/binaryExactScale.md) · function
+- [`clearExactScaleNumberCache`](../reference/functions/core/types/a-f/clearExactScaleNumberCache.md) · function
+- [`decimalExactScale`](../reference/functions/core/types/a-f/decimalExactScale.md) · function
 - [`DERIVED_UNITS`](units.md) · constant
-- [`dim`](units.md) · function
+- [`dim`](../reference/functions/core/types/a-f/dim.md) · function
 - [`DIMENSIONLESS`](units.md) · constant
 - [`DimensionMismatchError`](units.md) · class
-- [`divideExactScales`](units.md) · function
-- [`exactScaleNumberCacheSize`](units.md) · function
-- [`exactScaleOf`](units.md) · function
-- [`exactScalesEqual`](units.md) · function
-- [`exactScaleToNumber`](units.md) · function
-- [`formatExactScale`](units.md) · function
-- [`fromSiDimensions`](units.md) · function
-- [`fromSiDimensionVector`](units.md) · function
-- [`getPrefix`](units.md) · function
-- [`getUnitPrefix`](units.md) · function
-- [`getUnitRow`](units.md) · function
-- [`irrationalPower`](units.md) · function
-- [`isRationalScale`](units.md) · function
+- [`divideExactScales`](../reference/functions/core/types/a-f/divideExactScales.md) · function
+- [`exactScaleNumberCacheSize`](../reference/functions/core/types/a-f/exactScaleNumberCacheSize.md) · function
+- [`exactScaleOf`](../reference/functions/core/types/a-f/exactScaleOf.md) · function
+- [`exactScalesEqual`](../reference/functions/core/types/a-f/exactScalesEqual.md) · function
+- [`exactScaleToNumber`](../reference/functions/core/types/a-f/exactScaleToNumber.md) · function
+- [`formatExactScale`](../reference/functions/core/types/a-f/formatExactScale.md) · function
+- [`fromSiDimensions`](../reference/functions/core/types/a-f/fromSiDimensions.md) · function
+- [`fromSiDimensionVector`](../reference/functions/core/types/a-f/fromSiDimensionVector.md) · function
+- [`getPrefix`](../reference/functions/core/types/g-l/getPrefix.md) · function
+- [`getUnitPrefix`](../reference/functions/core/types/g-l/getUnitPrefix.md) · function
+- [`getUnitRow`](../reference/functions/core/types/g-l/getUnitRow.md) · function
+- [`irrationalPower`](../reference/functions/core/types/g-l/irrationalPower.md) · function
+- [`isRationalScale`](../reference/functions/core/types/g-l/isRationalScale.md) · function
 - [`isUnitValue`](units.md) · function
 - [`LN2_EXACT_SCALE`](units.md) · constant
-- [`multiplyExactScales`](units.md) · function
+- [`multiplyExactScales`](../reference/functions/core/types/m-q/multiplyExactScales.md) · function
 - [`NAMED_IRRATIONALS`](units.md) · constant
 - [`NAMED_SCALES`](units.md) · constant
-- [`namedExactScale`](units.md) · function
-- [`namedIrrationalScale`](units.md) · function
+- [`namedExactScale`](../reference/functions/core/types/m-q/namedExactScale.md) · function
+- [`namedIrrationalScale`](../reference/functions/core/types/m-q/namedIrrationalScale.md) · function
 - [`PI_EXACT_SCALE`](units.md) · constant
-- [`powerExactScale`](units.md) · function
-- [`ratioExactScale`](units.md) · function
-- [`readScaleExpression`](units.md) · function
-- [`readUnitScale`](units.md) · function
+- [`powerExactScale`](../reference/functions/core/types/m-q/powerExactScale.md) · function
+- [`ratioExactScale`](../reference/functions/core/types/r-u/ratioExactScale.md) · function
+- [`readScaleExpression`](../reference/functions/core/types/r-u/readScaleExpression.md) · function
+- [`readUnitScale`](../reference/functions/core/types/r-u/readUnitScale.md) · function
 - [`REFUSED_UNIT_SPELLINGS`](units.md) · constant
 - [`SI_DIMENSION_LENGTH`](units.md) · constant
 - [`SI_PREFIXES`](units.md) · constant
-- [`toSiDimensions`](units.md) · function
-- [`toSiDimensionVector`](units.md) · function
+- [`toSiDimensions`](../reference/functions/core/types/r-u/toSiDimensions.md) · function
+- [`toSiDimensionVector`](../reference/functions/core/types/r-u/toSiDimensionVector.md) · function
 - [`Unit`](units.md) · class
 - [`UNIT_ALIASES`](units.md) · constant
 - [`UNIT_DIMENSION_LENGTH`](units.md) · constant
@@ -13137,10 +13137,10 @@ Root exports: 169. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`UNIT_ROW_ALIASES`](units.md) · constant
 - [`UNIT_ROWS`](units.md) · constant
 - [`UnitParseError`](units.md) · class
-- [`unitPrefixExactScale`](units.md) · function
-- [`unitRowExactOffset`](units.md) · function
-- [`unitRowExactScale`](units.md) · function
-- [`unitRowValue`](units.md) · function
+- [`unitPrefixExactScale`](../reference/functions/core/types/r-u/unitPrefixExactScale.md) · function
+- [`unitRowExactOffset`](../reference/functions/core/types/r-u/unitRowExactOffset.md) · function
+- [`unitRowExactScale`](../reference/functions/core/types/r-u/unitRowExactScale.md) · function
+- [`unitRowValue`](../reference/functions/core/types/r-u/unitRowValue.md) · function
 
 ### factory-substrate (1)
 
@@ -13148,13 +13148,13 @@ Root exports: 169. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### numeric (1)
 
-- [`find`](units.md) · alias · `(sub?: string): string[]`
+- [`find`](../reference/functions/core/types/a-f/find.md) · alias · `(sub?: string): string[]`
 
 ### types (114)
 
 - [`$UnitSystem`](units.md) · constant
-- [`Around`](../reference/functions/core/types/a-l/Around.md) · function · `(val: number, unc: number | readonly [number, number]): AroundValue<number>`
-- [`AroundReplace`](../reference/functions/core/types/a-l/AroundReplace.md) · function · `(target: string | ((vars: Record<string, number>) => number), replacements: Readonly<Record<string, AroundBinding>>): AroundValue<number>`
+- [`Around`](../reference/functions/core/types/a-f/Around.md) · function · `(val: number, unc: number | readonly [number, number]): AroundValue<number>`
+- [`AroundReplace`](../reference/functions/core/types/a-f/AroundReplace.md) · function · `(target: string | ((vars: Record<string, number>) => number), replacements: Readonly<Record<string, AroundBinding>>): AroundValue<number>`
 - [`atto`](units.md) · constant
 - [`barrel`](units.md) · constant
 - [`bbl`](units.md) · constant
@@ -13164,102 +13164,102 @@ Root exports: 169. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`calorie_IT`](units.md) · constant
 - [`carat`](units.md) · constant
 - [`centi`](units.md) · constant
-- [`checkUnits`](../reference/functions/core/types/a-l/checkUnits.md) · function · `(first: UnitInstance | string | readonly (UnitInstance | string)[], second?: UnitInstance | string | Readonly<Record<string, UnitInstance | string>>): CheckUnitsResult`
-- [`constantPrecision`](../reference/functions/core/types/a-l/constantPrecision.md) · function · `(key: string): number`
-- [`constantUnit`](../reference/functions/core/types/a-l/constantUnit.md) · function · `(key: string): string`
-- [`convert_temperature`](../reference/functions/core/types/a-l/convert_temperature.md) · function · `(val: number, old_scale: string, new_scale: string): number`
+- [`checkUnits`](../reference/functions/core/types/a-f/checkUnits.md) · function · `(first: UnitInstance | string | readonly (UnitInstance | string)[], second?: UnitInstance | string | Readonly<Record<string, UnitInstance | string>>): CheckUnitsResult`
+- [`constantPrecision`](../reference/functions/core/types/a-f/constantPrecision.md) · function · `(key: string): number`
+- [`constantUnit`](../reference/functions/core/types/a-f/constantUnit.md) · function · `(key: string): string`
+- [`convert_temperature`](../reference/functions/core/types/a-f/convert_temperature.md) · function · `(val: number, old_scale: string, new_scale: string): number`
 - [`CURRENCY_DIMENSION`](units.md) · constant
 - [`CURRENCY_META`](units.md) · constant
-- [`CurrencyConvert`](../reference/functions/core/types/a-l/CurrencyConvert.md) · function · `(value: CurrencyAmount, toCurrency: string, options?: CurrencyConvertOptions): CurrencyAmount`
+- [`CurrencyConvert`](../reference/functions/core/types/a-f/CurrencyConvert.md) · function · `(value: CurrencyAmount, toCurrency: string, options?: CurrencyConvertOptions): CurrencyAmount`
 - [`deci`](units.md) · constant
 - [`deka`](units.md) · constant
-- [`evaluateWithUnits`](../reference/functions/core/types/a-l/evaluateWithUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, UnitInstance | number | string>>, options?: EvaluateWithUnitsOptions): UnitInstance | number`
+- [`evaluateWithUnits`](../reference/functions/core/types/a-f/evaluateWithUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, UnitInstance | number | string>>, options?: EvaluateWithUnitsOptions): UnitInstance | number`
 - [`exa`](units.md) · constant
 - [`exbi`](units.md) · constant
 - [`femto`](units.md) · constant
 - [`fermi`](units.md) · constant
-- [`findConstant`](../reference/functions/core/types/a-l/findConstant.md) · function · `(sub?: string | null): string[]`
-- [`findUnits`](../reference/functions/core/types/a-l/findUnits.md) · function · `(query?: string | UnitInstance | Dimensions | SiDimensionVector, options?: FindUnitsOptions): string[]`
+- [`findConstant`](../reference/functions/core/types/a-f/findConstant.md) · function · `(sub?: string | null): string[]`
+- [`findUnits`](../reference/functions/core/types/a-f/findUnits.md) · function · `(query?: string | UnitInstance | Dimensions | SiDimensionVector, options?: FindUnitsOptions): string[]`
 - [`fluid_ounce_imp`](units.md) · constant
 - [`gallon_imp`](units.md) · constant
-- [`getExchangeRates`](../reference/functions/core/types/a-l/getExchangeRates.md) · function · `(): Readonly<Record<string, number>>`
-- [`getUnitDef`](../reference/functions/core/types/a-l/getUnitDef.md) · function · `(name: string): UnitDef | undefined`
-- [`getUnitSystem`](../reference/functions/core/types/a-l/getUnitSystem.md) · function · `(): string`
+- [`getExchangeRates`](../reference/functions/core/types/g-l/getExchangeRates.md) · function · `(): Readonly<Record<string, number>>`
+- [`getUnitDef`](../reference/functions/core/types/g-l/getUnitDef.md) · function · `(name: string): UnitDef | undefined`
+- [`getUnitSystem`](../reference/functions/core/types/g-l/getUnitSystem.md) · function · `(): string`
 - [`gibi`](units.md) · constant
 - [`giga`](units.md) · constant
 - [`hecto`](units.md) · constant
-- [`IndependentPhysicalQuantity`](../reference/functions/core/types/a-l/IndependentPhysicalQuantity.md) · function · `(name: string, dimension?: IndependentUnitDimensionValue | string | readonly DimensionPowerPair[], canonicalUnit?: string): IndependentPhysicalQuantityValue`
-- [`IndependentUnitDimension`](../reference/functions/core/types/a-l/IndependentUnitDimension.md) · function · `(name: string): IndependentUnitDimensionValue`
-- [`InflationAdjust`](../reference/functions/core/types/a-l/InflationAdjust.md) · function · `(amount: number, fromYear: number, toYear: number, options?: InflationAdjustOptions): number`
-- [`isAround`](../reference/functions/core/types/a-l/isAround.md) · type-guard · `(value: unknown): value is AroundValue`
-- [`isCurrencyAmount`](../reference/functions/core/types/a-l/isCurrencyAmount.md) · type-guard · `(value: unknown): value is CurrencyAmount`
-- [`isIndependentPhysicalQuantity`](../reference/functions/core/types/a-l/isIndependentPhysicalQuantity.md) · type-guard · `(value: unknown): value is IndependentPhysicalQuantityValue`
-- [`isIndependentUnitDimension`](../reference/functions/core/types/a-l/isIndependentUnitDimension.md) · type-guard · `(value: unknown): value is IndependentUnitDimensionValue`
-- [`isMixedMagnitude`](../reference/functions/core/types/a-l/isMixedMagnitude.md) · type-guard · `(value: unknown): value is MixedMagnitudeValue`
-- [`isQuantityArray`](../reference/functions/core/types/a-l/isQuantityArray.md) · type-guard · `(value: unknown): value is QuantityArrayValue`
-- [`isQuantityVariable`](../reference/functions/core/types/a-l/isQuantityVariable.md) · type-guard · `(value: unknown): value is QuantityVariableValue`
-- [`isVectorAround`](../reference/functions/core/types/a-l/isVectorAround.md) · type-guard · `(value: unknown): value is VectorAroundValue`
+- [`IndependentPhysicalQuantity`](../reference/functions/core/types/g-l/IndependentPhysicalQuantity.md) · function · `(name: string, dimension?: IndependentUnitDimensionValue | string | readonly DimensionPowerPair[], canonicalUnit?: string): IndependentPhysicalQuantityValue`
+- [`IndependentUnitDimension`](../reference/functions/core/types/g-l/IndependentUnitDimension.md) · function · `(name: string): IndependentUnitDimensionValue`
+- [`InflationAdjust`](../reference/functions/core/types/g-l/InflationAdjust.md) · function · `(amount: number, fromYear: number, toYear: number, options?: InflationAdjustOptions): number`
+- [`isAround`](../reference/functions/core/types/g-l/isAround.md) · type-guard · `(value: unknown): value is AroundValue`
+- [`isCurrencyAmount`](../reference/functions/core/types/g-l/isCurrencyAmount.md) · type-guard · `(value: unknown): value is CurrencyAmount`
+- [`isIndependentPhysicalQuantity`](../reference/functions/core/types/g-l/isIndependentPhysicalQuantity.md) · type-guard · `(value: unknown): value is IndependentPhysicalQuantityValue`
+- [`isIndependentUnitDimension`](../reference/functions/core/types/g-l/isIndependentUnitDimension.md) · type-guard · `(value: unknown): value is IndependentUnitDimensionValue`
+- [`isMixedMagnitude`](../reference/functions/core/types/g-l/isMixedMagnitude.md) · type-guard · `(value: unknown): value is MixedMagnitudeValue`
+- [`isQuantityArray`](../reference/functions/core/types/g-l/isQuantityArray.md) · type-guard · `(value: unknown): value is QuantityArrayValue`
+- [`isQuantityVariable`](../reference/functions/core/types/g-l/isQuantityVariable.md) · type-guard · `(value: unknown): value is QuantityVariableValue`
+- [`isVectorAround`](../reference/functions/core/types/g-l/isVectorAround.md) · type-guard · `(value: unknown): value is VectorAroundValue`
 - [`kibi`](units.md) · constant
 - [`kilo`](units.md) · constant
-- [`lambda2nu`](../reference/functions/core/types/a-l/lambda2nu.md) · function · `(lambda_: number): number`
+- [`lambda2nu`](../reference/functions/core/types/g-l/lambda2nu.md) · function · `(lambda_: number): number`
 - [`mach`](units.md) · constant
-- [`MeanAround`](../reference/functions/core/types/m-s/MeanAround.md) · function · `(data: readonly number[] | Float64Array): AroundValue<number>`
+- [`MeanAround`](../reference/functions/core/types/m-q/MeanAround.md) · function · `(data: readonly number[] | Float64Array): AroundValue<number>`
 - [`mebi`](units.md) · constant
 - [`mega`](units.md) · constant
 - [`micro`](units.md) · constant
 - [`micron`](units.md) · constant
 - [`milli`](units.md) · constant
-- [`MixedMagnitude`](../reference/functions/core/types/m-s/MixedMagnitude.md) · function · `(values: readonly number[]): MixedMagnitudeValue`
+- [`MixedMagnitude`](../reference/functions/core/types/m-q/MixedMagnitude.md) · function · `(values: readonly number[]): MixedMagnitudeValue`
 - [`mmHg`](units.md) · constant
-- [`money`](../reference/functions/core/types/m-s/money.md) · function · `(amount: number, currency: string, perUnit?: string | null): CurrencyAmount`
+- [`money`](../reference/functions/core/types/m-q/money.md) · function · `(amount: number, currency: string, perUnit?: string | null): CurrencyAmount`
 - [`nano`](units.md) · constant
 - [`nautical_mile`](units.md) · constant
-- [`newUnitSystem`](../reference/functions/core/types/m-s/newUnitSystem.md) · function · `(name: string, spec: readonly string[] | Readonly<Record<string, string>>, options?: NewUnitSystemOptions): UnitSystemSummary`
-- [`NondimensionalizationTransform`](../reference/functions/core/types/m-s/NondimensionalizationTransform.md) · function · `(variables: readonly NondimensionalVariableInput[], options?: NondimensionalizationOptions): NondimensionalizationResult`
-- [`nu2lambda`](../reference/functions/core/types/m-s/nu2lambda.md) · function · `(nu: number): number`
+- [`newUnitSystem`](../reference/functions/core/types/m-q/newUnitSystem.md) · function · `(name: string, spec: readonly string[] | Readonly<Record<string, string>>, options?: NewUnitSystemOptions): UnitSystemSummary`
+- [`NondimensionalizationTransform`](../reference/functions/core/types/m-q/NondimensionalizationTransform.md) · function · `(variables: readonly NondimensionalVariableInput[], options?: NondimensionalizationOptions): NondimensionalizationResult`
+- [`nu2lambda`](../reference/functions/core/types/m-q/nu2lambda.md) · function · `(nu: number): number`
 - [`pebi`](units.md) · constant
 - [`peta`](units.md) · constant
 - [`physical_constants`](units.md) · constant
 - [`pico`](units.md) · constant
-- [`prepareUnitAxis`](../reference/functions/core/types/m-s/prepareUnitAxis.md) · function · `(values: readonly (number | UnitInstance)[] | Float64Array | QuantitySeriesLike, targetUnit?: string): PreparedUnitAxis`
-- [`Quantity`](../reference/functions/core/types/m-s/Quantity.md) · function · `(expr: string): UnitInstance`
-- [`QuantityArray`](../reference/functions/core/types/m-s/QuantityArray.md) · function · `(magnitudes: readonly number[] | readonly (readonly number[])[] | Float64Array, unit: string | UnitInstance): QuantityArrayValue`
-- [`QuantityMagnitude`](../reference/functions/core/types/m-s/QuantityMagnitude.md) · function · `(quantity: UnitInstance, targetUnit?: string | UnitInstance): Numeric | null`
-- [`QuantityUnit`](../reference/functions/core/types/m-s/QuantityUnit.md) · function · `(quantity: UnitInstance | QuantityArrayValue | QuantityVariableValue | number): string`
-- [`QuantityVariable`](../reference/functions/core/types/m-s/QuantityVariable.md) · function · `(identifier: string, physicalQuantity: string | IndependentPhysicalQuantityValue): QuantityVariableValue`
-- [`QuantityVariableCanonicalUnit`](../reference/functions/core/types/m-s/QuantityVariableCanonicalUnit.md) · function · `(qv: QuantityVariableValue): string`
-- [`QuantityVariableDimensions`](../reference/functions/core/types/m-s/QuantityVariableDimensions.md) · function · `(qv: QuantityVariableValue): readonly DimensionPowerPair[]`
-- [`QuantityVariableIdentifier`](../reference/functions/core/types/m-s/QuantityVariableIdentifier.md) · function · `(qv: QuantityVariableValue): string`
-- [`QuantityVariablePhysicalQuantity`](../reference/functions/core/types/m-s/QuantityVariablePhysicalQuantity.md) · function · `(qv: QuantityVariableValue): string`
+- [`prepareUnitAxis`](../reference/functions/core/types/m-q/prepareUnitAxis.md) · function · `(values: readonly (number | UnitInstance)[] | Float64Array | QuantitySeriesLike, targetUnit?: string): PreparedUnitAxis`
+- [`Quantity`](../reference/functions/core/types/m-q/Quantity.md) · function · `(expr: string): UnitInstance`
+- [`QuantityArray`](../reference/functions/core/types/m-q/QuantityArray.md) · function · `(magnitudes: readonly number[] | readonly (readonly number[])[] | Float64Array, unit: string | UnitInstance): QuantityArrayValue`
+- [`QuantityMagnitude`](../reference/functions/core/types/m-q/QuantityMagnitude.md) · function · `(quantity: UnitInstance, targetUnit?: string | UnitInstance): Numeric | null`
+- [`QuantityUnit`](../reference/functions/core/types/m-q/QuantityUnit.md) · function · `(quantity: UnitInstance | QuantityArrayValue | QuantityVariableValue | number): string`
+- [`QuantityVariable`](../reference/functions/core/types/m-q/QuantityVariable.md) · function · `(identifier: string, physicalQuantity: string | IndependentPhysicalQuantityValue): QuantityVariableValue`
+- [`QuantityVariableCanonicalUnit`](../reference/functions/core/types/m-q/QuantityVariableCanonicalUnit.md) · function · `(qv: QuantityVariableValue): string`
+- [`QuantityVariableDimensions`](../reference/functions/core/types/m-q/QuantityVariableDimensions.md) · function · `(qv: QuantityVariableValue): readonly DimensionPowerPair[]`
+- [`QuantityVariableIdentifier`](../reference/functions/core/types/m-q/QuantityVariableIdentifier.md) · function · `(qv: QuantityVariableValue): string`
+- [`QuantityVariablePhysicalQuantity`](../reference/functions/core/types/m-q/QuantityVariablePhysicalQuantity.md) · function · `(qv: QuantityVariableValue): string`
 - [`quecto`](units.md) · constant
 - [`quetta`](units.md) · constant
-- [`removeUnit`](../reference/functions/core/types/m-s/removeUnit.md) · function · `(name: string, options?: RemoveUnitOptions): void`
-- [`removeUnitSystem`](../reference/functions/core/types/m-s/removeUnitSystem.md) · function · `(name: string): void`
-- [`resetExchangeRates`](../reference/functions/core/types/m-s/resetExchangeRates.md) · function · `(): void`
+- [`removeUnit`](../reference/functions/core/types/r-u/removeUnit.md) · function · `(name: string, options?: RemoveUnitOptions): void`
+- [`removeUnitSystem`](../reference/functions/core/types/r-u/removeUnitSystem.md) · function · `(name: string): void`
+- [`resetExchangeRates`](../reference/functions/core/types/r-u/resetExchangeRates.md) · function · `(): void`
 - [`ronna`](units.md) · constant
 - [`ronto`](units.md) · constant
 - [`scipyConstants`](units.md) · constant
-- [`separateUnits`](../reference/functions/core/types/m-s/separateUnits.md) · function · `(input: UnitInstance | string | number): SeparatedUnits`
-- [`setExchangeRates`](../reference/functions/core/types/m-s/setExchangeRates.md) · function · `(rates: Readonly<Record<string, number>>, base?: string): void`
-- [`setUnitSystem`](../reference/functions/core/types/m-s/setUnitSystem.md) · function · `(name: string): void`
+- [`separateUnits`](../reference/functions/core/types/r-u/separateUnits.md) · function · `(input: UnitInstance | string | number): SeparatedUnits`
+- [`setExchangeRates`](../reference/functions/core/types/r-u/setExchangeRates.md) · function · `(rates: Readonly<Record<string, number>>, base?: string): void`
+- [`setUnitSystem`](../reference/functions/core/types/r-u/setUnitSystem.md) · function · `(name: string): void`
 - [`slug`](units.md) · constant
 - [`survey_foot`](units.md) · constant
 - [`survey_mile`](units.md) · constant
-- [`symbolicUnits`](../reference/functions/core/types/m-s/symbolicUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, string | UnitInstance | QuantityVariableValue>>): SymbolicUnitsResult`
-- [`TargetUnits`](../reference/functions/core/types/t-v/TargetUnits.md) · function · `(spec: string | UnitInstance): TargetUnitsSpec`
+- [`symbolicUnits`](../reference/functions/core/types/r-u/symbolicUnits.md) · function · `(expr: string, bindings?: Readonly<Record<string, string | UnitInstance | QuantityVariableValue>>): SymbolicUnitsResult`
+- [`TargetUnits`](../reference/functions/core/types/r-u/TargetUnits.md) · function · `(spec: string | UnitInstance): TargetUnitsSpec`
 - [`tebi`](units.md) · constant
 - [`tera`](units.md) · constant
 - [`ton_TNT`](units.md) · constant
-- [`toSI`](../reference/functions/core/types/t-v/toSI.md) · function · `(value: UnitInstance | string): UnitInstance`
-- [`toUnitSystem`](../reference/functions/core/types/t-v/toUnitSystem.md) · function · `(value: UnitInstance | string, systemName: string): UnitInstance`
+- [`toSI`](../reference/functions/core/types/r-u/toSI.md) · function · `(value: UnitInstance | string): UnitInstance`
+- [`toUnitSystem`](../reference/functions/core/types/r-u/toUnitSystem.md) · function · `(value: UnitInstance | string, systemName: string): UnitInstance`
 - [`troy_ounce`](units.md) · constant
 - [`troy_pound`](units.md) · constant
-- [`UnitaryMatrix`](../reference/functions/core/types/t-v/UnitaryMatrix.md) · function · `(n: number, options: UnitaryMatrixOptions & { readonly real: true; }): number[][]`
-- [`UnitaryMatrixQ`](../reference/functions/core/types/t-v/UnitaryMatrixQ.md) · function · `(matrix: UnitaryMatrixInput, tolOrOptions?: number | { readonly tolerance?: number; readonly normalized?: boolean; }): boolean`
-- [`unitInfo`](../reference/functions/core/types/t-v/unitInfo.md) · function · `(name: string): UnitInfoResult`
-- [`unitSystems`](../reference/functions/core/types/t-v/unitSystems.md) · function · `(): string[]`
-- [`value`](../reference/functions/core/types/t-v/value.md) · function · `(key: string): number`
-- [`VectorAround`](../reference/functions/core/types/t-v/VectorAround.md) · function · `(values: readonly (number | UnitInstance)[], uncertainty: VectorAroundUncertainty): VectorAroundValue`
+- [`UnitaryMatrix`](../reference/functions/core/types/r-u/UnitaryMatrix.md) · function · `(n: number, options: UnitaryMatrixOptions & { readonly real: true; }): number[][]`
+- [`UnitaryMatrixQ`](../reference/functions/core/types/r-u/UnitaryMatrixQ.md) · function · `(matrix: UnitaryMatrixInput, tolOrOptions?: number | { readonly tolerance?: number; readonly normalized?: boolean; }): boolean`
+- [`unitInfo`](../reference/functions/core/types/r-u/unitInfo.md) · function · `(name: string): UnitInfoResult`
+- [`unitSystems`](../reference/functions/core/types/r-u/unitSystems.md) · function · `(): string[]`
+- [`value`](../reference/functions/core/types/v/value.md) · function · `(key: string): number`
+- [`VectorAround`](../reference/functions/core/types/v/VectorAround.md) · function · `(values: readonly (number | UnitInstance)[], uncertainty: VectorAroundUncertainty): VectorAroundValue`
 - [`yobi`](units.md) · constant
 - [`yocto`](units.md) · constant
 - [`yotta`](units.md) · constant

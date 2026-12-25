@@ -14,7 +14,7 @@
 CenterArray<T = number>(arr: T | unknown[], dims: number | readonly number[], pad?: T): unknown[]
 ```
 
-**See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`cond1`](cond1.md) · [`conde`](../c-2/conde.md)
+**See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`cond1`](cond1.md) · [`conde`](conde.md)
 <!-- END GENERATED -->
 
 Center an array inside a larger or smaller target shape, padding or cropping.

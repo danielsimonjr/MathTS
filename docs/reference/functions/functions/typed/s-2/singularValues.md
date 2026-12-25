@@ -17,11 +17,17 @@ singularValues(...args: unknown[]): number[]
 **See Also:** [`cond`](../c-3/cond.md) · [`lowRankApprox`](../l-4/lowRankApprox.md) · [`norm2`](../n-1/norm2.md) · [`normFro`](../n-1/normFro.md) · [`pinv`](../p-1/pinv.md)
 <!-- END GENERATED -->
 
-Singular values of a matrix, in descending order, length `min(m, n)`, all non-negative.
+The singular values of a matrix, in descending order.
 
 ## Details
 
-- `A` — Matrix input.
+- `singularValues(A)` returns the `min(m, n)` singular values of an `m × n` input `A`, with no vectors computed.
+- The values come from the same bidiagonal QR kernel that [`svdWasm`](../../../matrix/operations/s-2/svdWasm.md) and [`pinv`](../p-1/pinv.md) use, and they scale to the entry window before the iteration, so extreme inputs do not overflow.
+- `A` may be a `DenseMatrix`, a `SparseMatrix`, a nested array, a square `Float64Array` or a `{ data, rows, cols }` descriptor.
+
+## Options
+
+- `options.tolerance`, `options.maxIterations` — convergence options of the SVD kernel.
 
 ## Examples
 
@@ -29,11 +35,16 @@ Singular values of a matrix, in descending order, length `min(m, n)`, all non-ne
 
 ```ts
 singularValues([
-  [3, 0],
-  [0, 2],
-]); // => [3, 2]
+  [4, 0],
+  [0, 9],
+]); // => [9, 4]
+singularValues([
+  [1, 2],
+  [2, 4],
+  [3, 6],
+]); // => [8.366600265340756, 0]
 ```
 
 ## See Also
 
-[`cond`](../c-3/cond.md) and [`norm2`](../n-1/norm2.md) build on them.
+[`pinv`](../p-1/pinv.md) inverts the values above the rank tolerance, and [`cond`](../c-3/cond.md) is their ratio.

@@ -14,7 +14,7 @@
 cond1(A: LinalgMatrixInput): number
 ```
 
-**See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`CenterArray`](CenterArray.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`conde`](../c-2/conde.md)
+**See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`CenterArray`](CenterArray.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`conde`](conde.md)
 <!-- END GENERATED -->
 
 Condition number of a matrix in the 1-norm (largest and smallest column-sum ratio).
@@ -41,4 +41,4 @@ cond1([
 
 ## See Also
 
-[`conde`](../c-2/conde.md) uses the Frobenius norm and [`condi`](../c-2/condi.md) the infinity norm.
+[`conde`](conde.md) uses the Frobenius norm and [`condi`](../c-2/condi.md) the infinity norm.

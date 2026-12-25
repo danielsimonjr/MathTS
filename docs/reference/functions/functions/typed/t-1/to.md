@@ -22,7 +22,7 @@ Convert a value to a target unit, constructing a `Unit` from a `(value, notation
 
 ## Details
 
-- [`value`](../../../core/types/t-v/value.md) — A `Unit` instance, or a plain value paired with a notation string.
+- [`value`](../../../core/types/v/value.md) — A `Unit` instance, or a plain value paired with a notation string.
 - `target` — Target unit notation; a dimension mismatch throws.
 - Arrays and matrices convert element-wise.
 

@@ -14,7 +14,7 @@
 eigvalshTridiagonal(d: ArrayLike<number>, e: ArrayLike<number>, options?: EigenSelection): number[]
 ```
 
-**See Also:** [`eigBanded`](eigBanded.md) · [`eighTridiagonal`](eighTridiagonal.md) · [`eigvalsBanded`](eigvalsBanded.md) · [`pinvh`](../p-2/pinvh.md)
+**See Also:** [`eigBanded`](eigBanded.md) · [`eighTridiagonal`](eighTridiagonal.md) · [`eigvalsBanded`](eigvalsBanded.md) · [`pinvh`](../p-1/pinvh.md)
 <!-- END GENERATED -->
 
 Eigenvalues of a symmetric tridiagonal matrix from its two diagonals.

@@ -15,7 +15,7 @@ eighTridiagonal(d: ArrayLike<number>, e: ArrayLike<number>, options: EighTridiag
 eighTridiagonal(d: ArrayLike<number>, e: ArrayLike<number>, options?: EighTridiagonalOptions & { eigvalsOnly?: false; }): TridiagonalEigenResult
 ```
 
-**See Also:** [`eigBanded`](eigBanded.md) · [`eigvalsBanded`](eigvalsBanded.md) · [`eigvalshTridiagonal`](eigvalshTridiagonal.md) · [`pinvh`](../p-2/pinvh.md)
+**See Also:** [`eigBanded`](eigBanded.md) · [`eigvalsBanded`](eigvalsBanded.md) · [`eigvalshTridiagonal`](eigvalshTridiagonal.md) · [`pinvh`](../p-1/pinvh.md)
 <!-- END GENERATED -->
 
 Eigenpairs of a symmetric tridiagonal matrix from its two diagonals.

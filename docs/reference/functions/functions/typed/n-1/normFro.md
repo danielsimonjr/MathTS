@@ -17,11 +17,13 @@ normFro(...args: unknown[]): number
 **See Also:** [`cond`](../c-3/cond.md) · [`lowRankApprox`](../l-4/lowRankApprox.md) · [`norm2`](norm2.md) · [`pinv`](../p-1/pinv.md) · [`singularValues`](../s-2/singularValues.md)
 <!-- END GENERATED -->
 
-Frobenius norm of an array (root of the sum of squares of the entries).
+The Frobenius norm of a matrix: the square root of its summed squares.
 
 ## Details
 
-- `A` — 1-D or 2-D coordinate array with plain numbers or compatible `Unit` entries.
+- `normFro(A)` returns `sqrt(sum of A[i][j]²)` over the `m × n` input `A`; this equals `sqrt(sum of S[k]²)` over its singular values.
+- The sum accumulates in row-major order over the source, so no intermediate array is allocated, and extreme entries stay in range on the squared sum's window.
+- `A` may be a `DenseMatrix`, a `SparseMatrix`, a nested array, a square `Float64Array` or a `{ data, rows, cols }` descriptor.
 
 ## Examples
 
@@ -29,11 +31,12 @@ Frobenius norm of an array (root of the sum of squares of the entries).
 
 ```ts
 normFro([
-  [1, 0],
-  [0, 1],
-]); // => 1.4142135623730951
+  [1, 2],
+  [3, 4],
+]); // => 5.477225575051661
+normFro([[3, 4]]); // => 5
 ```
 
 ## See Also
 
-[`norm2`](norm2.md).
+[`norm2`](norm2.md) is the spectral norm, and [`cond`](../c-3/cond.md) pairs it with the inverse for its `'fro'` order.

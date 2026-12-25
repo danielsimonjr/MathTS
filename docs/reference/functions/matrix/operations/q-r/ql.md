@@ -21,7 +21,7 @@ The QL decomposition `A = Q · L` derived from the QR decomposition.
 
 ## Details
 
-- `ql(A)` reverses the columns of `A`, runs the reduced Gram-Schmidt [`qr`](qr.md), and flips the factors back, so `Q`'s last column aligns with `A`'s last column.
+- `ql(A)` reverses the columns of `A`, runs the reduced Gram-Schmidt [`qr`](../../../functions/factories/m-r/qr.md), and flips the factors back, so `Q`'s last column aligns with `A`'s last column.
 - `Q` is `m × k` with orthonormal columns (`Qᵀ · Q = I`), `L` is `k × n` lower-triangular, and `k = min(m, n)`.
 - The result holds `DenseMatrix` factors for every accepted input shape: `DenseMatrix`, `SparseMatrix`, nested arrays, a square `Float64Array` or a `{ data, rows, cols }` descriptor.
 
@@ -42,4 +42,4 @@ ql([
 
 ## See Also
 
-[`lq`](../l/lq.md) and [`rq`](rq.md) are the sibling reductions, and [`qr`](qr.md) is the primitive all three reuse.
+[`lq`](../l/lq.md) and [`rq`](rq.md) are the sibling reductions, and [`qr`](../../../functions/factories/m-r/qr.md) is the primitive all three reuse.

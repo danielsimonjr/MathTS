@@ -15,7 +15,7 @@ eigBanded(aBand: ComplexOrRealMatrixInput, options: EigBandedOptions & { eigvals
 eigBanded(aBand: ComplexOrRealMatrixInput, options?: EigBandedOptions & { eigvalsOnly?: false; }): BandedEigenResult
 ```
 
-**See Also:** [`eighTridiagonal`](eighTridiagonal.md) · [`eigvalsBanded`](eigvalsBanded.md) · [`eigvalshTridiagonal`](eigvalshTridiagonal.md) · [`pinvh`](../p-2/pinvh.md)
+**See Also:** [`eighTridiagonal`](eighTridiagonal.md) · [`eigvalsBanded`](eigvalsBanded.md) · [`eigvalshTridiagonal`](eigvalshTridiagonal.md) · [`pinvh`](../p-1/pinvh.md)
 <!-- END GENERATED -->
 
 Eigenvalues and eigenvectors of a symmetric or Hermitian band matrix.

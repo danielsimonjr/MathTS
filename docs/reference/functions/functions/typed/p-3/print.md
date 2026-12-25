@@ -23,7 +23,7 @@ Interpolate values into a string template.
 
 - `template` — String with `$key` (or `$0`, `$1`, ...) placeholders.
 - `values` — Object or array of values; non-strings convert through [`format`](../f-1/format.md).
-- [`precision`](../../../core/numeric/a-s/precision.md) — Optional precision passed to [`format`](../f-1/format.md).
+- [`precision`](../../../core/numeric/a-p/precision.md) — Optional precision passed to [`format`](../f-1/format.md).
 
 ## Examples
 

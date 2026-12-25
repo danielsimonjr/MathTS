@@ -21,12 +21,18 @@ pinv(...args: unknown[]): unknown
 **See Also:** [`cond`](../c-3/cond.md) · [`lowRankApprox`](../l-4/lowRankApprox.md) · [`norm2`](../n-1/norm2.md) · [`normFro`](../n-1/normFro.md) · [`singularValues`](../s-2/singularValues.md)
 <!-- END GENERATED -->
 
-Moore-Penrose pseudoinverse by full SVD with `rcond * max(S)` thresholding.
+The Moore-Penrose pseudoinverse of a matrix as a nested array.
 
 ## Details
 
-- `A` — Coordinate or `DenseMatrix` input.
-- `options` — `{ rcond }` (default 1e-15); the result is the best least-squares left inverse.
+- `pinv(A)` returns `A⁺` of shape `n × m` for an `m × n` input `A`, computed from the full singular value decomposition.
+- A singular value `s` is inverted when `s > rankTolerance · max(S)` and set to `0` otherwise (default `rankTolerance` `1e-10`).
+- `A` may be a `DenseMatrix`, a `SparseMatrix`, a nested array, a square `Float64Array` or a `{ data, rows, cols }` descriptor. [`matrixPinv`](../../../matrix/operations/m/matrixPinv.md) is the same computation returned as a `DenseMatrix`.
+
+## Options
+
+- `options.rankTolerance` — relative singular-value cutoff (default `1e-10`).
+- `options.tolerance`, `options.maxIterations` — SVD convergence options, passed through to the decomposition.
 
 ## Examples
 
@@ -36,10 +42,9 @@ Moore-Penrose pseudoinverse by full SVD with `rcond * max(S)` thresholding.
 pinv([
   [1, 2],
   [3, 4],
-  [5, 6],
-]); // => [[-1.333333333333334, -0.3333333333333346, 0.666666666666667], [1.0833333333333335, 0.33333333333333426, -0.41666666666666674]]
+]); // => [[-1.9999999999999993, 1.000000000000004], [1.4999999999999993, -0.5000000000000028]]
 ```
 
 ## See Also
 
-[`leftDivide`](../l-2/leftDivide.md) solves full-rank systems directly.
+[`matrixPinv`](../../../matrix/operations/m/matrixPinv.md) is the `DenseMatrix` form, and [`svdWasm`](../../../matrix/operations/s-2/svdWasm.md) is the wrapper the tensor and linalg packages call.

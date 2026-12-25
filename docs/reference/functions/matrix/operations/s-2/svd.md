@@ -14,7 +14,6 @@
 svd<const TOpts extends SVDOptions | 'econ' | 'full' | undefined = undefined>(matrix: DecompositionMatrixInput, options?: TOpts): SVDReturn<TOpts>
 ```
 
-**See Also:** [`cond`](../c-1/cond.md) · [`lowRankApprox`](../l/lowRankApprox.md) · [`norm2`](../n-o/norm2.md) · [`normFro`](../n-o/normFro.md) · [`pinv`](../p-1/pinv.md) · [`singularValues`](../s-1/singularValues.md)
 <!-- END GENERATED -->
 
 Singular value decomposition `A = U·diag(S)·Vᵀ`.

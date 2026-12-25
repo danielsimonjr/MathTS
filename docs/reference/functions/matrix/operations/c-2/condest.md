@@ -20,7 +20,7 @@ A 1-norm condition-number estimate of a square matrix that never forms the inver
 
 ## Details
 
-- `condest(A)` returns an estimate of `‖A‖₁ · ‖A⁻¹‖₁` by Hager's power iteration (the Higham refinement): it applies `A⁻¹` and `A⁻ᵀ` to vectors through the LU factors of [`lu`](../l/lu.md), so each application costs O(n²) instead of an O(n³) inverse or SVD.
+- `condest(A)` returns an estimate of `‖A‖₁ · ‖A⁻¹‖₁` by Hager's power iteration (the Higham refinement): it applies `A⁻¹` and `A⁻ᵀ` to vectors through the LU factors of [`lu`](../../../functions/cas/j-l/lu.md), so each application costs O(n²) instead of an O(n³) inverse or SVD.
 - The result is a lower-bound estimate, typically within a small factor of the true 1-norm condition number, not the exact value.
 - `p` must be `1` (the default); any other value throws.
 - `A` may be a `DenseMatrix` or a `SparseMatrix`; a sparse input is densified first and must stay within the solver's element limit. `condest` throws for a non-square matrix and returns `0` for an empty one.
@@ -42,4 +42,4 @@ condest([
 
 ## See Also
 
-[`cond`](../c-1/cond.md) computes the exact condition number, and [`lu`](../l/lu.md) gives the factors the estimator reuses.
+[`cond`](../../../functions/typed/c-3/cond.md) computes the exact condition number, and [`lu`](../../../functions/cas/j-l/lu.md) gives the factors the estimator reuses.
