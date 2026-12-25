@@ -61,6 +61,12 @@ export function candidateTestFiles(toolFile) {
  */
 export const pinnedToolDataTests = new Map([
   ['layout-allowlist.json', ['tools/test/check-layout.test.mjs']],
+  // The function-pages generator reads this committed name list through
+  // loadPackageRootPagedNames; no tools/test node:test source names the file, so the
+  // mention scan would miss it and the fail-closed fallback would run every
+  // tools/test/*.test.mjs — including the repo-tools test gate the Node 22 job does
+  // not install (spawnSync repo-tools ENOENT).
+  ['package-root-paged-names.json', ['tools/function-pages/generate-function-pages.test.mjs']],
 ]);
 
 /**
