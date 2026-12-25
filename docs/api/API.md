@@ -8200,7 +8200,7 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`tensorSvdWasm`](../reference/functions/tensor/operations/t-z/tensorSvdWasm.md) · function · `(t: Tensor, rowAxes: ReadonlyArray<number>, opts?: TensorSvdOpts): Promise<TensorSvdResult>`
 - [`tensorSymbol`](../reference/functions/tensor/operations/t-z/tensorSymbol.md) · function · `(name: string, dims: ReadonlyArray<number>, symmetry?: TensorSymmetrySpec): TensorSymbolExpr`
 - [`tensorSymmetry`](../reference/functions/tensor/operations/t-z/tensorSymmetry.md) · function · `(input: Tensor | { readonly symmetry?: TensorSymmetrySpec; readonly kind?: string; }, opts?: TensorSymmetryOptions): TensorSymmetrySpec`
-- [`tensorTranspose`](../reference/functions/tensor/operations/t-z/tensorTranspose.md) · function · `(input: Tensor, perm?: ReadonlyArray<number>, opts?: TensorTransposeOptions): Tensor`
+- [`tensorTranspose`](../reference/functions/assembly/ops/n-v/tensorTranspose.md) · function · `(input: Tensor, perm?: ReadonlyArray<number>, opts?: TensorTransposeOptions): Tensor`
 - [`zeroSymmetric`](../reference/functions/tensor/operations/t-z/zeroSymmetric.md) · function · `(slots?: ReadonlyArray<number>): ZeroSymmetric`
 - [`ZeroSymmetric`](tensor.md) · class · `new (slots?: ReadonlyArray<number>)`
 
@@ -9499,318 +9499,318 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### (root) (12)
 
-- [`__collect`](wasm.md) · function
-- [`__new`](wasm.md) · function
-- [`__pin`](wasm.md) · function
+- [`__collect`](<../reference/functions/assembly/(root)/_-h/__collect.md>) · function
+- [`__new`](<../reference/functions/assembly/(root)/_-h/__new.md>) · function
+- [`__pin`](<../reference/functions/assembly/(root)/_-h/__pin.md>) · function
 - [`__rtti_base`](wasm.md) · constant
-- [`__unpin`](wasm.md) · function
-- [`abort_column`](wasm.md) · function · `(): u32`
-- [`abort_file`](wasm.md) · function · `(): usize`
-- [`abort_line`](wasm.md) · function · `(): u32`
-- [`abort_message`](wasm.md) · function · `(): usize`
-- [`abort_take`](wasm.md) · function · `(): bool`
-- [`heap_reset`](wasm.md) · function · `(): void`
+- [`__unpin`](<../reference/functions/assembly/(root)/_-h/__unpin.md>) · function
+- [`abort_column`](<../reference/functions/assembly/(root)/_-h/abort_column.md>) · function · `(): u32`
+- [`abort_file`](<../reference/functions/assembly/(root)/_-h/abort_file.md>) · function · `(): usize`
+- [`abort_line`](<../reference/functions/assembly/(root)/_-h/abort_line.md>) · function · `(): u32`
+- [`abort_message`](<../reference/functions/assembly/(root)/_-h/abort_message.md>) · function · `(): usize`
+- [`abort_take`](<../reference/functions/assembly/(root)/_-h/abort_take.md>) · function · `(): bool`
+- [`heap_reset`](<../reference/functions/assembly/(root)/_-h/heap_reset.md>) · function · `(): void`
 - [`memory`](wasm.md) · constant
 
 ### array-kernels (57)
 
-- [`airy_ai_f64`](wasm.md) · function · `(xs: Float64Array): Float64Array`
-- [`airy_bi_f64`](wasm.md) · function · `(xs: Float64Array): Float64Array`
-- [`apply_window_f64`](wasm.md) · function · `(samples: Float64Array, windowType: i32): i32`
-- [`argsort_f64`](wasm.md) · function · `(data: Float64Array): Int32Array`
-- [`array_abs_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_atan_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_atanh_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_cos_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_cot_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_csc_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_erfc_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_exp_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_expm1_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_log_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_log10_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_log1p_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_log2_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_sec_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_sin_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_sinh_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_tan_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`array_tanh_ptr`](wasm.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
-- [`bartlett_psd_f64`](wasm.md) · function · `(samples: Float64Array, frameLength: i32): Float64Array`
-- [`bessel_j_f64`](wasm.md) · function · `(order: i32, xs: Float64Array): Float64Array`
-- [`bessel_j0_f64`](wasm.md) · function · `(xs: Float64Array): Float64Array`
-- [`bessel_j1_f64`](wasm.md) · function · `(xs: Float64Array): Float64Array`
-- [`bessel_jn_f64`](wasm.md) · function · `(n: i32, xs: Float64Array): Float64Array`
-- [`bessel_y_f64`](wasm.md) · function · `(order: i32, xs: Float64Array): Float64Array`
-- [`bessel_y0_f64`](wasm.md) · function · `(xs: Float64Array): Float64Array`
-- [`bessel_y1_f64`](wasm.md) · function · `(xs: Float64Array): Float64Array`
-- [`bessel_yn_f64`](wasm.md) · function · `(n: i32, xs: Float64Array): Float64Array`
-- [`carlson_rc_f64`](wasm.md) · function · `(xs: Float64Array, ys: Float64Array): Float64Array`
-- [`carlson_rd_f64`](wasm.md) · function · `(xs: Float64Array, ys: Float64Array, zs: Float64Array): Float64Array`
-- [`carlson_rf_f64`](wasm.md) · function · `(xs: Float64Array, ys: Float64Array, zs: Float64Array): Float64Array`
-- [`carlson_rj_f64`](wasm.md) · function · `(xs: Float64Array, ys: Float64Array, zs: Float64Array, ps: Float64Array): Float64Array`
-- [`cheb_fit_f64`](wasm.md) · function · `(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array`
-- [`chebyshev_t_ptr`](wasm.md) · function · `(order: f64, inPtr: usize, outPtr: usize, n: i32): void`
-- [`chirp_z_transform_f64`](wasm.md) · function · `(samples: Float64Array, m: i32, phiStartRe: f64, phiStartIm: f64, phiStepRe: f64, phiStepIm: f64): Float64Array`
-- [`divided_difference_f64`](wasm.md) · function · `(xs: Float64Array, ys: Float64Array): Float64Array`
-- [`elliptic_e_f64`](wasm.md) · function · `(ms: Float64Array): Float64Array`
-- [`elliptic_e_incomplete_f64`](wasm.md) · function · `(phis: Float64Array, ms: Float64Array): Float64Array`
-- [`elliptic_f_incomplete_f64`](wasm.md) · function · `(phis: Float64Array, ms: Float64Array): Float64Array`
-- [`elliptic_k_f64`](wasm.md) · function · `(ms: Float64Array): Float64Array`
-- [`elliptic_pi_incomplete_f64`](wasm.md) · function · `(ns: Float64Array, phis: Float64Array, ms: Float64Array): Float64Array`
-- [`goertzel_f64`](wasm.md) · function · `(samples: Float64Array, targetFreq: f64, sampleRate: f64): f64`
-- [`legendre_fit_f64`](wasm.md) · function · `(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array`
-- [`legendre_p_ptr`](wasm.md) · function · `(order: f64, inPtr: usize, outPtr: usize, n: i32): void`
-- [`lgamma_f64`](wasm.md) · function · `(xs: Float64Array): Float64Array`
-- [`poly_discriminant_f64`](wasm.md) · function · `(p: Float64Array): f64`
-- [`poly_div_mod_f64`](wasm.md) · function · `(num: Float64Array, den: Float64Array): Float64Array`
-- [`poly_fit_f64`](wasm.md) · function · `(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array`
-- [`poly_mul_f64`](wasm.md) · function · `(a: Float64Array, b: Float64Array): Float64Array`
-- [`poly_resultant_f64`](wasm.md) · function · `(p: Float64Array, q: Float64Array): f64`
-- [`rank_f64`](wasm.md) · function · `(data: Float64Array): Int32Array`
-- [`sort_f64`](wasm.md) · function · `(data: Float64Array): Float64Array`
-- [`tridiag_solve_f64`](wasm.md) · function · `(diag: Float64Array, lower: Float64Array, upper: Float64Array, rhs: Float64Array): Float64Array`
-- [`welch_psd_f64`](wasm.md) · function · `(samples: Float64Array, frameLength: i32, overlap: i32, windowType: i32): Float64Array`
+- [`airy_ai_f64`](../reference/functions/assembly/array-kernels/a/airy_ai_f64.md) · function · `(xs: Float64Array): Float64Array`
+- [`airy_bi_f64`](../reference/functions/assembly/array-kernels/a/airy_bi_f64.md) · function · `(xs: Float64Array): Float64Array`
+- [`apply_window_f64`](../reference/functions/assembly/array-kernels/a/apply_window_f64.md) · function · `(samples: Float64Array, windowType: i32): i32`
+- [`argsort_f64`](../reference/functions/assembly/array-kernels/a/argsort_f64.md) · function · `(data: Float64Array): Int32Array`
+- [`array_abs_ptr`](../reference/functions/assembly/array-kernels/a/array_abs_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_atan_ptr`](../reference/functions/assembly/array-kernels/a/array_atan_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_atanh_ptr`](../reference/functions/assembly/array-kernels/a/array_atanh_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_cos_ptr`](../reference/functions/assembly/array-kernels/a/array_cos_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_cot_ptr`](../reference/functions/assembly/array-kernels/a/array_cot_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_csc_ptr`](../reference/functions/assembly/array-kernels/a/array_csc_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_erfc_ptr`](../reference/functions/assembly/array-kernels/a/array_erfc_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_exp_ptr`](../reference/functions/assembly/array-kernels/a/array_exp_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_expm1_ptr`](../reference/functions/assembly/array-kernels/a/array_expm1_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_log_ptr`](../reference/functions/assembly/array-kernels/a/array_log_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_log10_ptr`](../reference/functions/assembly/array-kernels/a/array_log10_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_log1p_ptr`](../reference/functions/assembly/array-kernels/a/array_log1p_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_log2_ptr`](../reference/functions/assembly/array-kernels/a/array_log2_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_sec_ptr`](../reference/functions/assembly/array-kernels/a/array_sec_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_sin_ptr`](../reference/functions/assembly/array-kernels/a/array_sin_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_sinh_ptr`](../reference/functions/assembly/array-kernels/a/array_sinh_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_tan_ptr`](../reference/functions/assembly/array-kernels/a/array_tan_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`array_tanh_ptr`](../reference/functions/assembly/array-kernels/a/array_tanh_ptr.md) · function · `(inPtr: usize, outPtr: usize, n: i32): void`
+- [`bartlett_psd_f64`](../reference/functions/assembly/array-kernels/b-g/bartlett_psd_f64.md) · function · `(samples: Float64Array, frameLength: i32): Float64Array`
+- [`bessel_j_f64`](../reference/functions/assembly/array-kernels/b-g/bessel_j_f64.md) · function · `(order: i32, xs: Float64Array): Float64Array`
+- [`bessel_j0_f64`](../reference/functions/assembly/array-kernels/b-g/bessel_j0_f64.md) · function · `(xs: Float64Array): Float64Array`
+- [`bessel_j1_f64`](../reference/functions/assembly/array-kernels/b-g/bessel_j1_f64.md) · function · `(xs: Float64Array): Float64Array`
+- [`bessel_jn_f64`](../reference/functions/assembly/array-kernels/b-g/bessel_jn_f64.md) · function · `(n: i32, xs: Float64Array): Float64Array`
+- [`bessel_y_f64`](../reference/functions/assembly/array-kernels/b-g/bessel_y_f64.md) · function · `(order: i32, xs: Float64Array): Float64Array`
+- [`bessel_y0_f64`](../reference/functions/assembly/array-kernels/b-g/bessel_y0_f64.md) · function · `(xs: Float64Array): Float64Array`
+- [`bessel_y1_f64`](../reference/functions/assembly/array-kernels/b-g/bessel_y1_f64.md) · function · `(xs: Float64Array): Float64Array`
+- [`bessel_yn_f64`](../reference/functions/assembly/array-kernels/b-g/bessel_yn_f64.md) · function · `(n: i32, xs: Float64Array): Float64Array`
+- [`carlson_rc_f64`](../reference/functions/assembly/array-kernels/b-g/carlson_rc_f64.md) · function · `(xs: Float64Array, ys: Float64Array): Float64Array`
+- [`carlson_rd_f64`](../reference/functions/assembly/array-kernels/b-g/carlson_rd_f64.md) · function · `(xs: Float64Array, ys: Float64Array, zs: Float64Array): Float64Array`
+- [`carlson_rf_f64`](../reference/functions/assembly/array-kernels/b-g/carlson_rf_f64.md) · function · `(xs: Float64Array, ys: Float64Array, zs: Float64Array): Float64Array`
+- [`carlson_rj_f64`](../reference/functions/assembly/array-kernels/b-g/carlson_rj_f64.md) · function · `(xs: Float64Array, ys: Float64Array, zs: Float64Array, ps: Float64Array): Float64Array`
+- [`cheb_fit_f64`](../reference/functions/assembly/array-kernels/b-g/cheb_fit_f64.md) · function · `(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array`
+- [`chebyshev_t_ptr`](../reference/functions/assembly/array-kernels/b-g/chebyshev_t_ptr.md) · function · `(order: f64, inPtr: usize, outPtr: usize, n: i32): void`
+- [`chirp_z_transform_f64`](../reference/functions/assembly/array-kernels/b-g/chirp_z_transform_f64.md) · function · `(samples: Float64Array, m: i32, phiStartRe: f64, phiStartIm: f64, phiStepRe: f64, phiStepIm: f64): Float64Array`
+- [`divided_difference_f64`](../reference/functions/assembly/array-kernels/b-g/divided_difference_f64.md) · function · `(xs: Float64Array, ys: Float64Array): Float64Array`
+- [`elliptic_e_f64`](../reference/functions/assembly/array-kernels/b-g/elliptic_e_f64.md) · function · `(ms: Float64Array): Float64Array`
+- [`elliptic_e_incomplete_f64`](../reference/functions/assembly/array-kernels/b-g/elliptic_e_incomplete_f64.md) · function · `(phis: Float64Array, ms: Float64Array): Float64Array`
+- [`elliptic_f_incomplete_f64`](../reference/functions/assembly/array-kernels/b-g/elliptic_f_incomplete_f64.md) · function · `(phis: Float64Array, ms: Float64Array): Float64Array`
+- [`elliptic_k_f64`](../reference/functions/assembly/array-kernels/b-g/elliptic_k_f64.md) · function · `(ms: Float64Array): Float64Array`
+- [`elliptic_pi_incomplete_f64`](../reference/functions/assembly/array-kernels/b-g/elliptic_pi_incomplete_f64.md) · function · `(ns: Float64Array, phis: Float64Array, ms: Float64Array): Float64Array`
+- [`goertzel_f64`](../reference/functions/assembly/array-kernels/b-g/goertzel_f64.md) · function · `(samples: Float64Array, targetFreq: f64, sampleRate: f64): f64`
+- [`legendre_fit_f64`](../reference/functions/assembly/array-kernels/l-w/legendre_fit_f64.md) · function · `(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array`
+- [`legendre_p_ptr`](../reference/functions/assembly/array-kernels/l-w/legendre_p_ptr.md) · function · `(order: f64, inPtr: usize, outPtr: usize, n: i32): void`
+- [`lgamma_f64`](../reference/functions/assembly/array-kernels/l-w/lgamma_f64.md) · function · `(xs: Float64Array): Float64Array`
+- [`poly_discriminant_f64`](../reference/functions/assembly/array-kernels/l-w/poly_discriminant_f64.md) · function · `(p: Float64Array): f64`
+- [`poly_div_mod_f64`](../reference/functions/assembly/array-kernels/l-w/poly_div_mod_f64.md) · function · `(num: Float64Array, den: Float64Array): Float64Array`
+- [`poly_fit_f64`](../reference/functions/assembly/array-kernels/l-w/poly_fit_f64.md) · function · `(xs: Float64Array, ys: Float64Array, degree: i32): Float64Array`
+- [`poly_mul_f64`](../reference/functions/assembly/array-kernels/l-w/poly_mul_f64.md) · function · `(a: Float64Array, b: Float64Array): Float64Array`
+- [`poly_resultant_f64`](../reference/functions/assembly/array-kernels/l-w/poly_resultant_f64.md) · function · `(p: Float64Array, q: Float64Array): f64`
+- [`rank_f64`](../reference/functions/assembly/array-kernels/l-w/rank_f64.md) · function · `(data: Float64Array): Int32Array`
+- [`sort_f64`](../reference/functions/assembly/array-kernels/l-w/sort_f64.md) · function · `(data: Float64Array): Float64Array`
+- [`tridiag_solve_f64`](../reference/functions/assembly/array-kernels/l-w/tridiag_solve_f64.md) · function · `(diag: Float64Array, lower: Float64Array, upper: Float64Array, rhs: Float64Array): Float64Array`
+- [`welch_psd_f64`](../reference/functions/assembly/array-kernels/l-w/welch_psd_f64.md) · function · `(samples: Float64Array, frameLength: i32, overlap: i32, windowType: i32): Float64Array`
 
 ### matrix-kernels (5)
 
-- [`matrix_cholesky`](wasm.md) · function · `(a: Float64Array, n: i32, l_out: Float64Array): i32`
-- [`matrix_determinant`](wasm.md) · function · `(a: Float64Array, n: i32, work: Float64Array): f64`
-- [`matrix_inverse`](wasm.md) · function · `(a: Float64Array, n: i32, result: Float64Array, work: Float64Array): i32`
-- [`matrix_lu_decompose`](wasm.md) · function · `(a: Float64Array, n: i32, l_out: Float64Array, u_out: Float64Array, perm_out: Int32Array): i32`
-- [`matrix_qr_decompose`](wasm.md) · function · `(a: Float64Array, m: i32, n: i32, q_out: Float64Array, r_out: Float64Array, v_work: Float64Array | null): i32`
+- [`matrix_cholesky`](../reference/functions/assembly/matrix-kernels/m/matrix_cholesky.md) · function · `(a: Float64Array, n: i32, l_out: Float64Array): i32`
+- [`matrix_determinant`](../reference/functions/assembly/matrix-kernels/m/matrix_determinant.md) · function · `(a: Float64Array, n: i32, work: Float64Array): f64`
+- [`matrix_inverse`](../reference/functions/assembly/matrix-kernels/m/matrix_inverse.md) · function · `(a: Float64Array, n: i32, result: Float64Array, work: Float64Array): i32`
+- [`matrix_lu_decompose`](../reference/functions/assembly/matrix-kernels/m/matrix_lu_decompose.md) · function · `(a: Float64Array, n: i32, l_out: Float64Array, u_out: Float64Array, perm_out: Int32Array): i32`
+- [`matrix_qr_decompose`](../reference/functions/assembly/matrix-kernels/m/matrix_qr_decompose.md) · function · `(a: Float64Array, m: i32, n: i32, q_out: Float64Array, r_out: Float64Array, v_work: Float64Array | null): i32`
 
 ### ops (265)
 
-- [`abs_f64`](wasm.md) · function · `(a: f64): f64`
-- [`acos_f64`](wasm.md) · function · `(a: f64): f64`
-- [`acosh_f64`](wasm.md) · function · `(a: f64): f64`
-- [`add_f64`](wasm.md) · function · `(a: f64, b: f64): f64`
-- [`array_abs`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`array_add`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`array_add_inplace`](wasm.md) · function · `(a: Float64Array, b: Float64Array): void`
-- [`array_add_scalar`](wasm.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
-- [`array_add_scalar_inplace`](wasm.md) · function · `(a: Float64Array, scalar: f64): void`
-- [`array_argmax`](wasm.md) · function · `(data: Float64Array): i32`
-- [`array_argmin`](wasm.md) · function · `(data: Float64Array): i32`
-- [`array_axpby`](wasm.md) · function · `(alpha: f64, a: Float64Array, beta: f64, b: Float64Array, result: Float64Array): void`
-- [`array_clamp_inplace`](wasm.md) · function · `(a: Float64Array, lo: f64, hi: f64): void`
-- [`array_copy`](wasm.md) · function · `(src: Float64Array, dst: Float64Array): void`
-- [`array_cos`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`array_cosine_similarity`](wasm.md) · function · `(a: Float64Array, b: Float64Array): f64`
-- [`array_distance`](wasm.md) · function · `(a: Float64Array, b: Float64Array): f64`
-- [`array_div`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`array_dot`](wasm.md) · function · `(a: Float64Array, b: Float64Array): f64`
-- [`array_exp`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`array_fill`](wasm.md) · function · `(a: Float64Array, value: f64): void`
-- [`array_log`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`array_max`](wasm.md) · function · `(data: Float64Array): f64`
-- [`array_mean`](wasm.md) · function · `(data: Float64Array): f64`
-- [`array_min`](wasm.md) · function · `(data: Float64Array): f64`
-- [`array_mul`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`array_neg`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`array_norm`](wasm.md) · function · `(data: Float64Array): f64`
-- [`array_norm_l1`](wasm.md) · function · `(data: Float64Array): f64`
-- [`array_norm_linf`](wasm.md) · function · `(data: Float64Array): f64`
-- [`array_product`](wasm.md) · function · `(data: Float64Array): f64`
-- [`array_scale`](wasm.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
-- [`array_scale_inplace`](wasm.md) · function · `(a: Float64Array, scalar: f64): void`
-- [`array_sin`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`array_sqrt`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`array_square`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`array_stddev`](wasm.md) · function · `(data: Float64Array): f64`
-- [`array_sub`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`array_sum`](wasm.md) · function · `(data: Float64Array): f64`
-- [`array_variance`](wasm.md) · function · `(data: Float64Array): f64`
-- [`asin_f64`](wasm.md) · function · `(a: f64): f64`
-- [`asinh_f64`](wasm.md) · function · `(a: f64): f64`
-- [`atan_f64`](wasm.md) · function · `(a: f64): f64`
-- [`atan2_f64`](wasm.md) · function · `(y: f64, x: f64): f64`
-- [`atanh_f64`](wasm.md) · function · `(a: f64): f64`
-- [`bitAnd_i32_array`](wasm.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
-- [`bitNot_i32_array`](wasm.md) · function · `(a: Int32Array, result: Int32Array): void`
-- [`bitOr_i32_array`](wasm.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
-- [`bitXor_i32_array`](wasm.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
+- [`abs_f64`](../reference/functions/assembly/ops/a-1/abs_f64.md) · function · `(a: f64): f64`
+- [`acos_f64`](../reference/functions/assembly/ops/a-1/acos_f64.md) · function · `(a: f64): f64`
+- [`acosh_f64`](../reference/functions/assembly/ops/a-1/acosh_f64.md) · function · `(a: f64): f64`
+- [`add_f64`](../reference/functions/assembly/ops/a-1/add_f64.md) · function · `(a: f64, b: f64): f64`
+- [`array_abs`](../reference/functions/assembly/ops/a-1/array_abs.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`array_add`](../reference/functions/assembly/ops/a-1/array_add.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`array_add_inplace`](../reference/functions/assembly/ops/a-1/array_add_inplace.md) · function · `(a: Float64Array, b: Float64Array): void`
+- [`array_add_scalar`](../reference/functions/assembly/ops/a-1/array_add_scalar.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
+- [`array_add_scalar_inplace`](../reference/functions/assembly/ops/a-1/array_add_scalar_inplace.md) · function · `(a: Float64Array, scalar: f64): void`
+- [`array_argmax`](../reference/functions/assembly/ops/a-1/array_argmax.md) · function · `(data: Float64Array): i32`
+- [`array_argmin`](../reference/functions/assembly/ops/a-1/array_argmin.md) · function · `(data: Float64Array): i32`
+- [`array_axpby`](../reference/functions/assembly/ops/a-1/array_axpby.md) · function · `(alpha: f64, a: Float64Array, beta: f64, b: Float64Array, result: Float64Array): void`
+- [`array_clamp_inplace`](../reference/functions/assembly/ops/a-1/array_clamp_inplace.md) · function · `(a: Float64Array, lo: f64, hi: f64): void`
+- [`array_copy`](../reference/functions/assembly/ops/a-1/array_copy.md) · function · `(src: Float64Array, dst: Float64Array): void`
+- [`array_cos`](../reference/functions/assembly/ops/a-1/array_cos.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`array_cosine_similarity`](../reference/functions/assembly/ops/a-1/array_cosine_similarity.md) · function · `(a: Float64Array, b: Float64Array): f64`
+- [`array_distance`](../reference/functions/assembly/ops/a-1/array_distance.md) · function · `(a: Float64Array, b: Float64Array): f64`
+- [`array_div`](../reference/functions/assembly/ops/a-1/array_div.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`array_dot`](../reference/functions/assembly/ops/a-1/array_dot.md) · function · `(a: Float64Array, b: Float64Array): f64`
+- [`array_exp`](../reference/functions/assembly/ops/a-1/array_exp.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`array_fill`](../reference/functions/assembly/ops/a-1/array_fill.md) · function · `(a: Float64Array, value: f64): void`
+- [`array_log`](../reference/functions/assembly/ops/a-1/array_log.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`array_max`](../reference/functions/assembly/ops/a-1/array_max.md) · function · `(data: Float64Array): f64`
+- [`array_mean`](../reference/functions/assembly/ops/a-1/array_mean.md) · function · `(data: Float64Array): f64`
+- [`array_min`](../reference/functions/assembly/ops/a-1/array_min.md) · function · `(data: Float64Array): f64`
+- [`array_mul`](../reference/functions/assembly/ops/a-2/array_mul.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`array_neg`](../reference/functions/assembly/ops/a-2/array_neg.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`array_norm`](../reference/functions/assembly/ops/a-2/array_norm.md) · function · `(data: Float64Array): f64`
+- [`array_norm_l1`](../reference/functions/assembly/ops/a-2/array_norm_l1.md) · function · `(data: Float64Array): f64`
+- [`array_norm_linf`](../reference/functions/assembly/ops/a-2/array_norm_linf.md) · function · `(data: Float64Array): f64`
+- [`array_product`](../reference/functions/assembly/ops/a-2/array_product.md) · function · `(data: Float64Array): f64`
+- [`array_scale`](../reference/functions/assembly/ops/a-2/array_scale.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
+- [`array_scale_inplace`](../reference/functions/assembly/ops/a-2/array_scale_inplace.md) · function · `(a: Float64Array, scalar: f64): void`
+- [`array_sin`](../reference/functions/assembly/ops/a-2/array_sin.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`array_sqrt`](../reference/functions/assembly/ops/a-2/array_sqrt.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`array_square`](../reference/functions/assembly/ops/a-2/array_square.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`array_stddev`](../reference/functions/assembly/ops/a-2/array_stddev.md) · function · `(data: Float64Array): f64`
+- [`array_sub`](../reference/functions/assembly/ops/a-2/array_sub.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`array_sum`](../reference/functions/assembly/ops/a-2/array_sum.md) · function · `(data: Float64Array): f64`
+- [`array_variance`](../reference/functions/assembly/ops/a-2/array_variance.md) · function · `(data: Float64Array): f64`
+- [`asin_f64`](../reference/functions/assembly/ops/a-2/asin_f64.md) · function · `(a: f64): f64`
+- [`asinh_f64`](../reference/functions/assembly/ops/a-2/asinh_f64.md) · function · `(a: f64): f64`
+- [`atan_f64`](../reference/functions/assembly/ops/a-2/atan_f64.md) · function · `(a: f64): f64`
+- [`atan2_f64`](../reference/functions/assembly/ops/a-2/atan2_f64.md) · function · `(y: f64, x: f64): f64`
+- [`atanh_f64`](../reference/functions/assembly/ops/a-2/atanh_f64.md) · function · `(a: f64): f64`
+- [`bitAnd_i32_array`](../reference/functions/assembly/ops/b/bitAnd_i32_array.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
+- [`bitNot_i32_array`](../reference/functions/assembly/ops/b/bitNot_i32_array.md) · function · `(a: Int32Array, result: Int32Array): void`
+- [`bitOr_i32_array`](../reference/functions/assembly/ops/b/bitOr_i32_array.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
+- [`bitXor_i32_array`](../reference/functions/assembly/ops/b/bitXor_i32_array.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
 - [`carmichaelLambda`](../reference/functions/functions/typed/c-1/carmichaelLambda.md) · function · `(n: f64): f64`
-- [`cbrt_f64`](wasm.md) · function · `(a: f64): f64`
-- [`ceil_f64`](wasm.md) · function · `(a: f64): f64`
+- [`cbrt_f64`](../reference/functions/assembly/ops/c-1/cbrt_f64.md) · function · `(a: f64): f64`
+- [`ceil_f64`](../reference/functions/assembly/ops/c-1/ceil_f64.md) · function · `(a: f64): f64`
 - [`characteristicPolynomial`](../reference/functions/functions/typed/c-1/characteristicPolynomial.md) · function · `(a: Float64Array, n: i32): Float64Array`
 - [`chebyshevT`](../reference/functions/functions/typed/c-2/chebyshevT.md) · function · `(n: f64, x: f64): f64`
 - [`chineseRemainder`](../reference/functions/functions/typed/c-2/chineseRemainder.md) · function · `(rem: Float64Array, mods: Float64Array): f64`
-- [`clamp_f64`](wasm.md) · function · `(value: f64, lo: f64, hi: f64): f64`
-- [`complex_abs`](wasm.md) · function · `(a: Complex): f64`
-- [`complex_abs_squared`](wasm.md) · function · `(a: Complex): f64`
-- [`complex_acos`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_acosh`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_add`](wasm.md) · function · `(a: Complex, b: Complex): Complex`
-- [`complex_approx_equals`](wasm.md) · function · `(a: Complex, b: Complex, tolerance: f64): bool`
-- [`complex_arg`](wasm.md) · function · `(a: Complex): f64`
-- [`complex_array_abs`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_abs_squared`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_add`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`complex_array_add_inplace`](wasm.md) · function · `(a: Float64Array, b: Float64Array): void`
-- [`complex_array_arg`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_conj`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_conj_inplace`](wasm.md) · function · `(a: Float64Array): void`
-- [`complex_array_copy`](wasm.md) · function · `(src: Float64Array, dst: Float64Array): void`
-- [`complex_array_div`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`complex_array_dot`](wasm.md) · function · `(a: Float64Array, b: Float64Array): Complex`
-- [`complex_array_exp`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_fill`](wasm.md) · function · `(n: i32, re: f64, im: f64): Float64Array`
-- [`complex_array_get`](wasm.md) · function · `(data: Float64Array, index: i32): Complex`
-- [`complex_array_get_im`](wasm.md) · function · `(data: Float64Array, index: i32): f64`
-- [`complex_array_get_re`](wasm.md) · function · `(data: Float64Array, index: i32): f64`
-- [`complex_array_imag`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_length`](wasm.md) · function · `(data: Float64Array): i32`
-- [`complex_array_log`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_mean`](wasm.md) · function · `(a: Float64Array): Complex`
-- [`complex_array_mul`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`complex_array_neg`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_norm`](wasm.md) · function · `(a: Float64Array): f64`
-- [`complex_array_ones`](wasm.md) · function · `(n: i32): Float64Array`
-- [`complex_array_real`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_scale_complex`](wasm.md) · function · `(a: Float64Array, re: f64, im: f64, result: Float64Array): void`
-- [`complex_array_scale_inplace`](wasm.md) · function · `(a: Float64Array, scalar: f64): void`
-- [`complex_array_scale_real`](wasm.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
-- [`complex_array_set`](wasm.md) · function · `(data: Float64Array, index: i32, value: Complex): void`
-- [`complex_array_set_parts`](wasm.md) · function · `(data: Float64Array, index: i32, re: f64, im: f64): void`
-- [`complex_array_sqrt`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`complex_array_sub`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`complex_array_sum`](wasm.md) · function · `(a: Float64Array): Complex`
-- [`complex_array_zeros`](wasm.md) · function · `(n: i32): Float64Array`
-- [`complex_asin`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_asinh`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_atan`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_atanh`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_axpby`](wasm.md) · function · `(alpha: Complex, a: Complex, beta: Complex, b: Complex): Complex`
-- [`complex_conj`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_cos`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_cosh`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_cpow`](wasm.md) · function · `(a: Complex, b: Complex): Complex`
-- [`complex_cube`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_distance`](wasm.md) · function · `(a: Complex, b: Complex): f64`
-- [`complex_div`](wasm.md) · function · `(a: Complex, b: Complex): Complex`
-- [`complex_equals`](wasm.md) · function · `(a: Complex, b: Complex): bool`
-- [`complex_exp`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_from_imag`](wasm.md) · function · `(im: f64): Complex`
-- [`complex_from_polar`](wasm.md) · function · `(r: f64, theta: f64): Complex`
-- [`complex_from_real`](wasm.md) · function · `(re: f64): Complex`
-- [`complex_is_finite`](wasm.md) · function · `(a: Complex): bool`
-- [`complex_is_imaginary`](wasm.md) · function · `(a: Complex): bool`
-- [`complex_is_nan`](wasm.md) · function · `(a: Complex): bool`
-- [`complex_is_real`](wasm.md) · function · `(a: Complex): bool`
-- [`complex_is_zero`](wasm.md) · function · `(a: Complex): bool`
-- [`complex_log`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_log10`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_log2`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_mul`](wasm.md) · function · `(a: Complex, b: Complex): Complex`
-- [`complex_neg`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_pow`](wasm.md) · function · `(a: Complex, n: f64): Complex`
-- [`complex_reciprocal`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_sin`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_sinh`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_sqrt`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_square`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_sub`](wasm.md) · function · `(a: Complex, b: Complex): Complex`
-- [`complex_tan`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_tanh`](wasm.md) · function · `(a: Complex): Complex`
-- [`complex_to_polar`](wasm.md) · function · `(a: Complex): Float64Array`
-- [`cos_f64`](wasm.md) · function · `(a: f64): f64`
-- [`cosh_f64`](wasm.md) · function · `(a: f64): f64`
+- [`clamp_f64`](../reference/functions/assembly/ops/c-1/clamp_f64.md) · function · `(value: f64, lo: f64, hi: f64): f64`
+- [`complex_abs`](../reference/functions/assembly/ops/c-1/complex_abs.md) · function · `(a: Complex): f64`
+- [`complex_abs_squared`](../reference/functions/assembly/ops/c-1/complex_abs_squared.md) · function · `(a: Complex): f64`
+- [`complex_acos`](../reference/functions/assembly/ops/c-1/complex_acos.md) · function · `(a: Complex): Complex`
+- [`complex_acosh`](../reference/functions/assembly/ops/c-1/complex_acosh.md) · function · `(a: Complex): Complex`
+- [`complex_add`](../reference/functions/assembly/ops/c-1/complex_add.md) · function · `(a: Complex, b: Complex): Complex`
+- [`complex_approx_equals`](../reference/functions/assembly/ops/c-1/complex_approx_equals.md) · function · `(a: Complex, b: Complex, tolerance: f64): bool`
+- [`complex_arg`](../reference/functions/assembly/ops/c-1/complex_arg.md) · function · `(a: Complex): f64`
+- [`complex_array_abs`](../reference/functions/assembly/ops/c-1/complex_array_abs.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_abs_squared`](../reference/functions/assembly/ops/c-1/complex_array_abs_squared.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_add`](../reference/functions/assembly/ops/c-1/complex_array_add.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`complex_array_add_inplace`](../reference/functions/assembly/ops/c-1/complex_array_add_inplace.md) · function · `(a: Float64Array, b: Float64Array): void`
+- [`complex_array_arg`](../reference/functions/assembly/ops/c-1/complex_array_arg.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_conj`](../reference/functions/assembly/ops/c-1/complex_array_conj.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_conj_inplace`](../reference/functions/assembly/ops/c-1/complex_array_conj_inplace.md) · function · `(a: Float64Array): void`
+- [`complex_array_copy`](../reference/functions/assembly/ops/c-1/complex_array_copy.md) · function · `(src: Float64Array, dst: Float64Array): void`
+- [`complex_array_div`](../reference/functions/assembly/ops/c-1/complex_array_div.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`complex_array_dot`](../reference/functions/assembly/ops/c-1/complex_array_dot.md) · function · `(a: Float64Array, b: Float64Array): Complex`
+- [`complex_array_exp`](../reference/functions/assembly/ops/c-1/complex_array_exp.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_fill`](../reference/functions/assembly/ops/c-1/complex_array_fill.md) · function · `(n: i32, re: f64, im: f64): Float64Array`
+- [`complex_array_get`](../reference/functions/assembly/ops/c-1/complex_array_get.md) · function · `(data: Float64Array, index: i32): Complex`
+- [`complex_array_get_im`](../reference/functions/assembly/ops/c-1/complex_array_get_im.md) · function · `(data: Float64Array, index: i32): f64`
+- [`complex_array_get_re`](../reference/functions/assembly/ops/c-1/complex_array_get_re.md) · function · `(data: Float64Array, index: i32): f64`
+- [`complex_array_imag`](../reference/functions/assembly/ops/c-2/complex_array_imag.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_length`](../reference/functions/assembly/ops/c-2/complex_array_length.md) · function · `(data: Float64Array): i32`
+- [`complex_array_log`](../reference/functions/assembly/ops/c-2/complex_array_log.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_mean`](../reference/functions/assembly/ops/c-2/complex_array_mean.md) · function · `(a: Float64Array): Complex`
+- [`complex_array_mul`](../reference/functions/assembly/ops/c-2/complex_array_mul.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`complex_array_neg`](../reference/functions/assembly/ops/c-2/complex_array_neg.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_norm`](../reference/functions/assembly/ops/c-2/complex_array_norm.md) · function · `(a: Float64Array): f64`
+- [`complex_array_ones`](../reference/functions/assembly/ops/c-2/complex_array_ones.md) · function · `(n: i32): Float64Array`
+- [`complex_array_real`](../reference/functions/assembly/ops/c-2/complex_array_real.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_scale_complex`](../reference/functions/assembly/ops/c-2/complex_array_scale_complex.md) · function · `(a: Float64Array, re: f64, im: f64, result: Float64Array): void`
+- [`complex_array_scale_inplace`](../reference/functions/assembly/ops/c-2/complex_array_scale_inplace.md) · function · `(a: Float64Array, scalar: f64): void`
+- [`complex_array_scale_real`](../reference/functions/assembly/ops/c-2/complex_array_scale_real.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
+- [`complex_array_set`](../reference/functions/assembly/ops/c-2/complex_array_set.md) · function · `(data: Float64Array, index: i32, value: Complex): void`
+- [`complex_array_set_parts`](../reference/functions/assembly/ops/c-2/complex_array_set_parts.md) · function · `(data: Float64Array, index: i32, re: f64, im: f64): void`
+- [`complex_array_sqrt`](../reference/functions/assembly/ops/c-2/complex_array_sqrt.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`complex_array_sub`](../reference/functions/assembly/ops/c-2/complex_array_sub.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`complex_array_sum`](../reference/functions/assembly/ops/c-2/complex_array_sum.md) · function · `(a: Float64Array): Complex`
+- [`complex_array_zeros`](../reference/functions/assembly/ops/c-2/complex_array_zeros.md) · function · `(n: i32): Float64Array`
+- [`complex_asin`](../reference/functions/assembly/ops/c-2/complex_asin.md) · function · `(a: Complex): Complex`
+- [`complex_asinh`](../reference/functions/assembly/ops/c-2/complex_asinh.md) · function · `(a: Complex): Complex`
+- [`complex_atan`](../reference/functions/assembly/ops/c-2/complex_atan.md) · function · `(a: Complex): Complex`
+- [`complex_atanh`](../reference/functions/assembly/ops/c-2/complex_atanh.md) · function · `(a: Complex): Complex`
+- [`complex_axpby`](../reference/functions/assembly/ops/c-2/complex_axpby.md) · function · `(alpha: Complex, a: Complex, beta: Complex, b: Complex): Complex`
+- [`complex_conj`](../reference/functions/assembly/ops/c-2/complex_conj.md) · function · `(a: Complex): Complex`
+- [`complex_cos`](../reference/functions/assembly/ops/c-2/complex_cos.md) · function · `(a: Complex): Complex`
+- [`complex_cosh`](../reference/functions/assembly/ops/c-3/complex_cosh.md) · function · `(a: Complex): Complex`
+- [`complex_cpow`](../reference/functions/assembly/ops/c-3/complex_cpow.md) · function · `(a: Complex, b: Complex): Complex`
+- [`complex_cube`](../reference/functions/assembly/ops/c-3/complex_cube.md) · function · `(a: Complex): Complex`
+- [`complex_distance`](../reference/functions/assembly/ops/c-3/complex_distance.md) · function · `(a: Complex, b: Complex): f64`
+- [`complex_div`](../reference/functions/assembly/ops/c-3/complex_div.md) · function · `(a: Complex, b: Complex): Complex`
+- [`complex_equals`](../reference/functions/assembly/ops/c-3/complex_equals.md) · function · `(a: Complex, b: Complex): bool`
+- [`complex_exp`](../reference/functions/assembly/ops/c-3/complex_exp.md) · function · `(a: Complex): Complex`
+- [`complex_from_imag`](../reference/functions/assembly/ops/c-3/complex_from_imag.md) · function · `(im: f64): Complex`
+- [`complex_from_polar`](../reference/functions/assembly/ops/c-3/complex_from_polar.md) · function · `(r: f64, theta: f64): Complex`
+- [`complex_from_real`](../reference/functions/assembly/ops/c-3/complex_from_real.md) · function · `(re: f64): Complex`
+- [`complex_is_finite`](../reference/functions/assembly/ops/c-3/complex_is_finite.md) · function · `(a: Complex): bool`
+- [`complex_is_imaginary`](../reference/functions/assembly/ops/c-3/complex_is_imaginary.md) · function · `(a: Complex): bool`
+- [`complex_is_nan`](../reference/functions/assembly/ops/c-3/complex_is_nan.md) · function · `(a: Complex): bool`
+- [`complex_is_real`](../reference/functions/assembly/ops/c-3/complex_is_real.md) · function · `(a: Complex): bool`
+- [`complex_is_zero`](../reference/functions/assembly/ops/c-3/complex_is_zero.md) · function · `(a: Complex): bool`
+- [`complex_log`](../reference/functions/assembly/ops/c-3/complex_log.md) · function · `(a: Complex): Complex`
+- [`complex_log10`](../reference/functions/assembly/ops/c-3/complex_log10.md) · function · `(a: Complex): Complex`
+- [`complex_log2`](../reference/functions/assembly/ops/c-3/complex_log2.md) · function · `(a: Complex): Complex`
+- [`complex_mul`](../reference/functions/assembly/ops/c-3/complex_mul.md) · function · `(a: Complex, b: Complex): Complex`
+- [`complex_neg`](../reference/functions/assembly/ops/c-3/complex_neg.md) · function · `(a: Complex): Complex`
+- [`complex_pow`](../reference/functions/assembly/ops/c-3/complex_pow.md) · function · `(a: Complex, n: f64): Complex`
+- [`complex_reciprocal`](../reference/functions/assembly/ops/c-3/complex_reciprocal.md) · function · `(a: Complex): Complex`
+- [`complex_sin`](../reference/functions/assembly/ops/c-3/complex_sin.md) · function · `(a: Complex): Complex`
+- [`complex_sinh`](../reference/functions/assembly/ops/c-3/complex_sinh.md) · function · `(a: Complex): Complex`
+- [`complex_sqrt`](../reference/functions/assembly/ops/c-3/complex_sqrt.md) · function · `(a: Complex): Complex`
+- [`complex_square`](../reference/functions/assembly/ops/c-4/complex_square.md) · function · `(a: Complex): Complex`
+- [`complex_sub`](../reference/functions/assembly/ops/c-4/complex_sub.md) · function · `(a: Complex, b: Complex): Complex`
+- [`complex_tan`](../reference/functions/assembly/ops/c-4/complex_tan.md) · function · `(a: Complex): Complex`
+- [`complex_tanh`](../reference/functions/assembly/ops/c-4/complex_tanh.md) · function · `(a: Complex): Complex`
+- [`complex_to_polar`](../reference/functions/assembly/ops/c-4/complex_to_polar.md) · function · `(a: Complex): Float64Array`
+- [`cos_f64`](../reference/functions/assembly/ops/c-4/cos_f64.md) · function · `(a: f64): f64`
+- [`cosh_f64`](../reference/functions/assembly/ops/c-4/cosh_f64.md) · function · `(a: f64): f64`
 - [`cosIntegral`](../reference/functions/functions/typed/c-4/cosIntegral.md) · function · `(x: f64): f64`
-- [`csr_eigenvector_centrality_ptr`](wasm.md) · function · `(valPtr: usize, colPtr: usize, rowPtr: usize, vecPtr: usize, nextPtr: usize, n: i32, maxIter: i32, tol: f64): i32`
-- [`csr_matvec_ptr`](wasm.md) · function · `(valPtr: usize, colPtr: usize, rowPtr: usize, xPtr: usize, yPtr: usize, rows: i32): void`
-- [`csr_pagerank_ptr`](wasm.md) · function · `(valPtr: usize, colPtr: usize, rowPtr: usize, outDegPtr: usize, rankPtr: usize, nextPtr: usize, n: i32, d: f64, maxIter: i32, tol: f64): i32`
-- [`cube_f64`](wasm.md) · function · `(a: f64): f64`
+- [`csr_eigenvector_centrality_ptr`](../reference/functions/assembly/ops/c-4/csr_eigenvector_centrality_ptr.md) · function · `(valPtr: usize, colPtr: usize, rowPtr: usize, vecPtr: usize, nextPtr: usize, n: i32, maxIter: i32, tol: f64): i32`
+- [`csr_matvec_ptr`](../reference/functions/assembly/ops/c-4/csr_matvec_ptr.md) · function · `(valPtr: usize, colPtr: usize, rowPtr: usize, xPtr: usize, yPtr: usize, rows: i32): void`
+- [`csr_pagerank_ptr`](../reference/functions/assembly/ops/c-4/csr_pagerank_ptr.md) · function · `(valPtr: usize, colPtr: usize, rowPtr: usize, outDegPtr: usize, rankPtr: usize, nextPtr: usize, n: i32, d: f64, maxIter: i32, tol: f64): i32`
+- [`cube_f64`](../reference/functions/assembly/ops/c-4/cube_f64.md) · function · `(a: f64): f64`
 - [`discriminant`](../reference/functions/functions/typed/d-1/discriminant.md) · function · `(coeffs: Float64Array): f64`
-- [`div_f64`](wasm.md) · function · `(a: f64, b: f64): f64`
+- [`div_f64`](../reference/functions/assembly/ops/d-l/div_f64.md) · function · `(a: f64, b: f64): f64`
 - [`divisors`](../reference/functions/functions/typed/d-1/divisors.md) · function · `(n: f64): Float64Array`
 - [`divisorSigma`](../reference/functions/functions/typed/d-1/divisorSigma.md) · function · `(n: f64, k: f64): f64`
 - [`E`](wasm.md) · constant
 - [`EPSILON`](wasm.md) · constant
 - [`erfi`](../reference/functions/statistics/probability-laws/b-w/erfi.md) · function · `(x: f64): f64`
 - [`eulerPhi`](../reference/functions/functions/typed/e-1/eulerPhi.md) · function · `(n: f64): f64`
-- [`exp_f64`](wasm.md) · function · `(a: f64): f64`
+- [`exp_f64`](../reference/functions/assembly/ops/d-l/exp_f64.md) · function · `(a: f64): f64`
 - [`expfit`](../reference/functions/functions/typed/e-1/expfit.md) · function · `(xs: Float64Array, ys: Float64Array): Float64Array`
 - [`expIntegralEi`](../reference/functions/functions/typed/e-1/expIntegralEi.md) · function · `(x: f64): f64`
-- [`expm1_f64`](wasm.md) · function · `(a: f64): f64`
+- [`expm1_f64`](../reference/functions/assembly/ops/d-l/expm1_f64.md) · function · `(a: f64): f64`
 - [`fft`](../reference/functions/functions/factories/d-h/fft.md) · function · `(data: Float64Array, n: i32, inverse: i32): void`
-- [`floor_f64`](wasm.md) · function · `(a: f64): f64`
+- [`floor_f64`](../reference/functions/assembly/ops/d-l/floor_f64.md) · function · `(a: f64): f64`
 - [`harmonicNumber`](../reference/functions/functions/typed/h-1/harmonicNumber.md) · function · `(n: f64): f64`
 - [`hermiteH`](../reference/functions/functions/typed/h-2/hermiteH.md) · function · `(n: f64, x: f64): f64`
 - [`integerDigits`](../reference/functions/functions/typed/i-1/integerDigits.md) · function · `(n: f64, base: f64): Float64Array`
-- [`interpn_linear_ptr`](wasm.md) · function · `(gridsPtr: usize, gridOffsetsPtr: usize, gridLensPtr: usize, stridesPtr: usize, valsPtr: usize, queryPtr: usize, outPtr: usize, dims: i32, nQueries: i32, locIdxPtr: usize, locFracPtr: usize): i32`
-- [`isFinite_f64`](wasm.md) · function · `(a: f64): bool`
-- [`isNaN_f64`](wasm.md) · function · `(a: f64): bool`
+- [`interpn_linear_ptr`](../reference/functions/assembly/ops/d-l/interpn_linear_ptr.md) · function · `(gridsPtr: usize, gridOffsetsPtr: usize, gridLensPtr: usize, stridesPtr: usize, valsPtr: usize, queryPtr: usize, outPtr: usize, dims: i32, nQueries: i32, locIdxPtr: usize, locFracPtr: usize): i32`
+- [`isFinite_f64`](../reference/functions/assembly/ops/d-l/isFinite_f64.md) · function · `(a: f64): bool`
+- [`isNaN_f64`](../reference/functions/assembly/ops/d-l/isNaN_f64.md) · function · `(a: f64): bool`
 - [`jacobiSymbol`](../reference/functions/functions/typed/j/jacobiSymbol.md) · function · `(a: f64, n: f64): f64`
-- [`kmeans_assign_ptr`](wasm.md) · function · `(xPtr: usize, cPtr: usize, labelsPtr: usize, n: i32, k: i32, d: i32): f64`
+- [`kmeans_assign_ptr`](../reference/functions/assembly/ops/d-l/kmeans_assign_ptr.md) · function · `(xPtr: usize, cPtr: usize, labelsPtr: usize, n: i32, k: i32, d: i32): f64`
 - [`laguerreL`](../reference/functions/functions/typed/l-1/laguerreL.md) · function · `(n: f64, x: f64): f64`
-- [`leftShift_i32_array`](wasm.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
+- [`leftShift_i32_array`](../reference/functions/assembly/ops/d-l/leftShift_i32_array.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
 - [`legendreP`](../reference/functions/functions/typed/l-2/legendreP.md) · function · `(n: f64, x: f64): f64`
 - [`linprog`](../reference/functions/functions/typed/l-3/linprog.md) · function · `(c: Float64Array, n: i32, a: Float64Array, b: Float64Array, m: i32): Float64Array`
 - [`LN10`](wasm.md) · constant
 - [`LN2`](wasm.md) · constant
-- [`log_f64`](wasm.md) · function · `(a: f64): f64`
-- [`log10_f64`](wasm.md) · function · `(a: f64): f64`
+- [`log_f64`](../reference/functions/assembly/ops/d-l/log_f64.md) · function · `(a: f64): f64`
+- [`log10_f64`](../reference/functions/assembly/ops/d-l/log10_f64.md) · function · `(a: f64): f64`
 - [`LOG10E`](wasm.md) · constant
-- [`log1p_f64`](wasm.md) · function · `(a: f64): f64`
-- [`log2_f64`](wasm.md) · function · `(a: f64): f64`
+- [`log1p_f64`](../reference/functions/assembly/ops/d-l/log1p_f64.md) · function · `(a: f64): f64`
+- [`log2_f64`](../reference/functions/assembly/ops/d-l/log2_f64.md) · function · `(a: f64): f64`
 - [`LOG2E`](wasm.md) · constant
 - [`logfit`](../reference/functions/functions/typed/l-4/logfit.md) · function · `(xs: Float64Array, ys: Float64Array): Float64Array`
 - [`logIntegral`](../reference/functions/functions/typed/l-4/logIntegral.md) · function · `(x: f64): f64`
-- [`matrix_add`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`matrix_add_inplace`](wasm.md) · function · `(a: Float64Array, b: Float64Array): void`
-- [`matrix_add_scalar`](wasm.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
-- [`matrix_add_scalar_inplace`](wasm.md) · function · `(data: Float64Array, scalar: f64): void`
-- [`matrix_axpy`](wasm.md) · function · `(alpha: f64, x: Float64Array, y: Float64Array): void`
-- [`matrix_copy`](wasm.md) · function · `(src: Float64Array, dst: Float64Array): void`
-- [`matrix_diag`](wasm.md) · function · `(values: Float64Array): Float64Array`
-- [`matrix_div_elementwise`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`matrix_fill`](wasm.md) · function · `(rows: i32, cols: i32, value: f64): Float64Array`
-- [`matrix_gemm`](wasm.md) · function · `(alpha: f64, a: Float64Array, m: i32, k: i32, b: Float64Array, n: i32, beta: f64, c: Float64Array): void`
-- [`matrix_gemv`](wasm.md) · function · `(alpha: f64, a: Float64Array, m: i32, n: i32, x: Float64Array, beta: f64, y: Float64Array): void`
-- [`matrix_get`](wasm.md) · function · `(data: Float64Array, cols: i32, row: i32, col: i32): f64`
-- [`matrix_get_col`](wasm.md) · function · `(data: Float64Array, rows: i32, cols: i32, col: i32): Float64Array`
-- [`matrix_get_diag`](wasm.md) · function · `(data: Float64Array, rows: i32, cols: i32): Float64Array`
-- [`matrix_get_row`](wasm.md) · function · `(data: Float64Array, cols: i32, row: i32): Float64Array`
-- [`matrix_identity`](wasm.md) · function · `(n: i32): Float64Array`
-- [`matrix_is_diagonal`](wasm.md) · function · `(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool`
-- [`matrix_is_identity`](wasm.md) · function · `(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool`
-- [`matrix_is_square`](wasm.md) · function · `(rows: i32, cols: i32): bool`
-- [`matrix_is_symmetric`](wasm.md) · function · `(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool`
-- [`matrix_max`](wasm.md) · function · `(data: Float64Array): f64`
-- [`matrix_mean`](wasm.md) · function · `(data: Float64Array): f64`
-- [`matrix_min`](wasm.md) · function · `(data: Float64Array): f64`
-- [`matrix_mul_elementwise`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`matrix_multiply`](wasm.md) · function · `(a: Float64Array, aRows: i32, aCols: i32, b: Float64Array, bCols: i32, result: Float64Array): void`
-- [`matrix_multiply_simd_ptr`](wasm.md) · function · `(aPtr: usize, aRows: i32, aCols: i32, bPtr: usize, bCols: i32, cPtr: usize): void`
-- [`matrix_neg`](wasm.md) · function · `(a: Float64Array, result: Float64Array): void`
-- [`matrix_norm_frobenius`](wasm.md) · function · `(data: Float64Array): f64`
-- [`matrix_ones`](wasm.md) · function · `(rows: i32, cols: i32): Float64Array`
-- [`matrix_outer`](wasm.md) · function · `(x: Float64Array, y: Float64Array, result: Float64Array): void`
-- [`matrix_scale`](wasm.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
-- [`matrix_scale_inplace`](wasm.md) · function · `(data: Float64Array, scalar: f64): void`
-- [`matrix_set`](wasm.md) · function · `(data: Float64Array, cols: i32, row: i32, col: i32, value: f64): void`
-- [`matrix_sub`](wasm.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
-- [`matrix_sum`](wasm.md) · function · `(data: Float64Array): f64`
-- [`matrix_sum_cols`](wasm.md) · function · `(data: Float64Array, rows: i32, cols: i32, result: Float64Array): void`
-- [`matrix_sum_rows`](wasm.md) · function · `(data: Float64Array, rows: i32, cols: i32, result: Float64Array): void`
-- [`matrix_trace`](wasm.md) · function · `(data: Float64Array, rows: i32, cols: i32): f64`
-- [`matrix_transpose`](wasm.md) · function · `(a: Float64Array, rows: i32, cols: i32, result: Float64Array): void`
-- [`matrix_vector_multiply`](wasm.md) · function · `(a: Float64Array, rows: i32, cols: i32, x: Float64Array, result: Float64Array): void`
-- [`matrix_zeros`](wasm.md) · function · `(rows: i32, cols: i32): Float64Array`
-- [`max_f64`](wasm.md) · function · `(a: f64, b: f64): f64`
+- [`matrix_add`](../reference/functions/assembly/ops/m-1/matrix_add.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`matrix_add_inplace`](../reference/functions/assembly/ops/m-1/matrix_add_inplace.md) · function · `(a: Float64Array, b: Float64Array): void`
+- [`matrix_add_scalar`](../reference/functions/assembly/ops/m-1/matrix_add_scalar.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
+- [`matrix_add_scalar_inplace`](../reference/functions/assembly/ops/m-1/matrix_add_scalar_inplace.md) · function · `(data: Float64Array, scalar: f64): void`
+- [`matrix_axpy`](../reference/functions/assembly/ops/m-1/matrix_axpy.md) · function · `(alpha: f64, x: Float64Array, y: Float64Array): void`
+- [`matrix_copy`](../reference/functions/assembly/ops/m-1/matrix_copy.md) · function · `(src: Float64Array, dst: Float64Array): void`
+- [`matrix_diag`](../reference/functions/assembly/ops/m-1/matrix_diag.md) · function · `(values: Float64Array): Float64Array`
+- [`matrix_div_elementwise`](../reference/functions/assembly/ops/m-1/matrix_div_elementwise.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`matrix_fill`](../reference/functions/assembly/ops/m-1/matrix_fill.md) · function · `(rows: i32, cols: i32, value: f64): Float64Array`
+- [`matrix_gemm`](../reference/functions/assembly/ops/m-1/matrix_gemm.md) · function · `(alpha: f64, a: Float64Array, m: i32, k: i32, b: Float64Array, n: i32, beta: f64, c: Float64Array): void`
+- [`matrix_gemv`](../reference/functions/assembly/ops/m-1/matrix_gemv.md) · function · `(alpha: f64, a: Float64Array, m: i32, n: i32, x: Float64Array, beta: f64, y: Float64Array): void`
+- [`matrix_get`](../reference/functions/assembly/ops/m-1/matrix_get.md) · function · `(data: Float64Array, cols: i32, row: i32, col: i32): f64`
+- [`matrix_get_col`](../reference/functions/assembly/ops/m-1/matrix_get_col.md) · function · `(data: Float64Array, rows: i32, cols: i32, col: i32): Float64Array`
+- [`matrix_get_diag`](../reference/functions/assembly/ops/m-1/matrix_get_diag.md) · function · `(data: Float64Array, rows: i32, cols: i32): Float64Array`
+- [`matrix_get_row`](../reference/functions/assembly/ops/m-1/matrix_get_row.md) · function · `(data: Float64Array, cols: i32, row: i32): Float64Array`
+- [`matrix_identity`](../reference/functions/assembly/ops/m-1/matrix_identity.md) · function · `(n: i32): Float64Array`
+- [`matrix_is_diagonal`](../reference/functions/assembly/ops/m-1/matrix_is_diagonal.md) · function · `(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool`
+- [`matrix_is_identity`](../reference/functions/assembly/ops/m-1/matrix_is_identity.md) · function · `(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool`
+- [`matrix_is_square`](../reference/functions/assembly/ops/m-1/matrix_is_square.md) · function · `(rows: i32, cols: i32): bool`
+- [`matrix_is_symmetric`](../reference/functions/assembly/ops/m-1/matrix_is_symmetric.md) · function · `(data: Float64Array, rows: i32, cols: i32, tolerance: f64): bool`
+- [`matrix_max`](../reference/functions/assembly/ops/m-1/matrix_max.md) · function · `(data: Float64Array): f64`
+- [`matrix_mean`](../reference/functions/assembly/ops/m-1/matrix_mean.md) · function · `(data: Float64Array): f64`
+- [`matrix_min`](../reference/functions/assembly/ops/m-1/matrix_min.md) · function · `(data: Float64Array): f64`
+- [`matrix_mul_elementwise`](../reference/functions/assembly/ops/m-1/matrix_mul_elementwise.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`matrix_multiply`](../reference/functions/assembly/ops/m-1/matrix_multiply.md) · function · `(a: Float64Array, aRows: i32, aCols: i32, b: Float64Array, bCols: i32, result: Float64Array): void`
+- [`matrix_multiply_simd_ptr`](../reference/functions/assembly/ops/m-2/matrix_multiply_simd_ptr.md) · function · `(aPtr: usize, aRows: i32, aCols: i32, bPtr: usize, bCols: i32, cPtr: usize): void`
+- [`matrix_neg`](../reference/functions/assembly/ops/m-2/matrix_neg.md) · function · `(a: Float64Array, result: Float64Array): void`
+- [`matrix_norm_frobenius`](../reference/functions/assembly/ops/m-2/matrix_norm_frobenius.md) · function · `(data: Float64Array): f64`
+- [`matrix_ones`](../reference/functions/assembly/ops/m-2/matrix_ones.md) · function · `(rows: i32, cols: i32): Float64Array`
+- [`matrix_outer`](../reference/functions/assembly/ops/m-2/matrix_outer.md) · function · `(x: Float64Array, y: Float64Array, result: Float64Array): void`
+- [`matrix_scale`](../reference/functions/assembly/ops/m-2/matrix_scale.md) · function · `(a: Float64Array, scalar: f64, result: Float64Array): void`
+- [`matrix_scale_inplace`](../reference/functions/assembly/ops/m-2/matrix_scale_inplace.md) · function · `(data: Float64Array, scalar: f64): void`
+- [`matrix_set`](../reference/functions/assembly/ops/m-2/matrix_set.md) · function · `(data: Float64Array, cols: i32, row: i32, col: i32, value: f64): void`
+- [`matrix_sub`](../reference/functions/assembly/ops/m-2/matrix_sub.md) · function · `(a: Float64Array, b: Float64Array, result: Float64Array): void`
+- [`matrix_sum`](../reference/functions/assembly/ops/m-2/matrix_sum.md) · function · `(data: Float64Array): f64`
+- [`matrix_sum_cols`](../reference/functions/assembly/ops/m-2/matrix_sum_cols.md) · function · `(data: Float64Array, rows: i32, cols: i32, result: Float64Array): void`
+- [`matrix_sum_rows`](../reference/functions/assembly/ops/m-2/matrix_sum_rows.md) · function · `(data: Float64Array, rows: i32, cols: i32, result: Float64Array): void`
+- [`matrix_trace`](../reference/functions/assembly/ops/m-2/matrix_trace.md) · function · `(data: Float64Array, rows: i32, cols: i32): f64`
+- [`matrix_transpose`](../reference/functions/assembly/ops/m-2/matrix_transpose.md) · function · `(a: Float64Array, rows: i32, cols: i32, result: Float64Array): void`
+- [`matrix_vector_multiply`](../reference/functions/assembly/ops/m-2/matrix_vector_multiply.md) · function · `(a: Float64Array, rows: i32, cols: i32, x: Float64Array, result: Float64Array): void`
+- [`matrix_zeros`](../reference/functions/assembly/ops/m-2/matrix_zeros.md) · function · `(rows: i32, cols: i32): Float64Array`
+- [`max_f64`](../reference/functions/assembly/ops/m-2/max_f64.md) · function · `(a: f64, b: f64): f64`
 - [`medfilt`](../reference/functions/functions/typed/m-1/medfilt.md) · function · `(x: Float64Array, n: i32): Float64Array`
-- [`min_f64`](wasm.md) · function · `(a: f64, b: f64): f64`
-- [`mod_f64`](wasm.md) · function · `(a: f64, b: f64): f64`
+- [`min_f64`](../reference/functions/assembly/ops/m-2/min_f64.md) · function · `(a: f64, b: f64): f64`
+- [`mod_f64`](../reference/functions/assembly/ops/m-2/mod_f64.md) · function · `(a: f64, b: f64): f64`
 - [`moebiusMu`](../reference/functions/functions/typed/m-1/moebiusMu.md) · function · `(n: f64): f64`
-- [`mul_f64`](wasm.md) · function · `(a: f64, b: f64): f64`
-- [`neg_f64`](wasm.md) · function · `(a: f64): f64`
-- [`nthRoot_f64`](wasm.md) · function · `(a: f64, n: f64): f64`
+- [`mul_f64`](../reference/functions/assembly/ops/m-2/mul_f64.md) · function · `(a: f64, b: f64): f64`
+- [`neg_f64`](../reference/functions/assembly/ops/n-v/neg_f64.md) · function · `(a: f64): f64`
+- [`nthRoot_f64`](../reference/functions/assembly/ops/n-v/nthRoot_f64.md) · function · `(a: f64, n: f64): f64`
 - [`nullspace`](../reference/functions/functions/typed/n-2/nullspace.md) · function · `(a: Float64Array, m: i32, n: i32): Float64Array`
 - [`padeApproximant`](../reference/functions/functions/typed/p-1/padeApproximant.md) · function · `(coeffs: Float64Array, m: i32, n: i32): Float64Array`
-- [`pairwise_sq_dist_ptr`](wasm.md) · function · `(aPtr: usize, bPtr: usize, outPtr: usize, nA: i32, nB: i32, d: i32): void`
-- [`pairwise_sq_dist_self_ptr`](wasm.md) · function · `(aPtr: usize, outPtr: usize, n: i32, d: i32): void`
+- [`pairwise_sq_dist_ptr`](../reference/functions/assembly/ops/n-v/pairwise_sq_dist_ptr.md) · function · `(aPtr: usize, bPtr: usize, outPtr: usize, nA: i32, nB: i32, d: i32): void`
+- [`pairwise_sq_dist_self_ptr`](../reference/functions/assembly/ops/n-v/pairwise_sq_dist_self_ptr.md) · function · `(aPtr: usize, outPtr: usize, n: i32, d: i32): void`
 - [`partitions`](../reference/functions/functions/typed/p-1/partitions.md) · function · `(n: f64): f64`
 - [`PHI`](wasm.md) · constant
 - [`PI`](wasm.md) · constant
@@ -9819,39 +9819,39 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`polynomialLCM`](../reference/functions/functions/typed/p-2/polynomialLCM.md) · function · `(a: Float64Array, b: Float64Array): Float64Array`
 - [`polynomialQuotient`](../reference/functions/functions/typed/p-2/polynomialQuotient.md) · function · `(a: Float64Array, b: Float64Array): Float64Array`
 - [`polynomialRemainder`](../reference/functions/functions/typed/p-2/polynomialRemainder.md) · function · `(a: Float64Array, b: Float64Array): Float64Array`
-- [`pow_f64`](wasm.md) · function · `(a: f64, b: f64): f64`
+- [`pow_f64`](../reference/functions/assembly/ops/n-v/pow_f64.md) · function · `(a: f64, b: f64): f64`
 - [`powerfit`](../reference/functions/functions/typed/p-3/powerfit.md) · function · `(xs: Float64Array, ys: Float64Array): Float64Array`
-- [`powerSpectrum`](wasm.md) · function · `(data: Float64Array, n: i32, result: Float64Array): void`
+- [`powerSpectrum`](../reference/functions/assembly/ops/n-v/powerSpectrum.md) · function · `(data: Float64Array, n: i32, result: Float64Array): void`
 - [`primeFactors`](../reference/functions/functions/typed/p-3/primeFactors.md) · function · `(n: f64): Float64Array`
 - [`quadprog`](../reference/functions/functions/typed/q/quadprog.md) · function · `(h: Float64Array, n: i32, f: Float64Array, a: Float64Array, m: i32, b: Float64Array): Float64Array`
 - [`resample`](../reference/functions/functions/typed/r-1/resample.md) · function · `(x: Float64Array, newRate: f64, oldRate: f64): Float64Array`
 - [`residue`](../reference/functions/functions/typed/r-1/residue.md) · function · `(p: Float64Array, q: Float64Array): Float64Array`
 - [`resultant`](../reference/functions/functions/typed/r-1/resultant.md) · function · `(p: Float64Array, q: Float64Array): f64`
 - [`rfft`](../reference/functions/functions/signal/r-1/rfft.md) · function · `(data: Float64Array, n: i32, result: Float64Array): void`
-- [`rightArithShift_i32_array`](wasm.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
-- [`rightLogShift_i32_array`](wasm.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
-- [`round_f64`](wasm.md) · function · `(a: f64): f64`
+- [`rightArithShift_i32_array`](../reference/functions/assembly/ops/n-v/rightArithShift_i32_array.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
+- [`rightLogShift_i32_array`](../reference/functions/assembly/ops/n-v/rightLogShift_i32_array.md) · function · `(a: Int32Array, b: Int32Array, result: Int32Array): void`
+- [`round_f64`](../reference/functions/assembly/ops/n-v/round_f64.md) · function · `(a: f64): f64`
 - [`rowReduce`](../reference/functions/functions/typed/r-2/rowReduce.md) · function · `(a: Float64Array, m: i32, n: i32, tol: f64): Float64Array`
-- [`sign_f64`](wasm.md) · function · `(a: f64): f64`
-- [`sin_f64`](wasm.md) · function · `(a: f64): f64`
-- [`sinh_f64`](wasm.md) · function · `(a: f64): f64`
+- [`sign_f64`](../reference/functions/assembly/ops/n-v/sign_f64.md) · function · `(a: f64): f64`
+- [`sin_f64`](../reference/functions/assembly/ops/n-v/sin_f64.md) · function · `(a: f64): f64`
+- [`sinh_f64`](../reference/functions/assembly/ops/n-v/sinh_f64.md) · function · `(a: f64): f64`
 - [`sinIntegral`](../reference/functions/functions/typed/s-2/sinIntegral.md) · function · `(x: f64): f64`
-- [`sqrt_f64`](wasm.md) · function · `(a: f64): f64`
+- [`sqrt_f64`](../reference/functions/assembly/ops/n-v/sqrt_f64.md) · function · `(a: f64): f64`
 - [`SQRT1_2`](wasm.md) · constant
 - [`SQRT2`](wasm.md) · constant
-- [`square_f64`](wasm.md) · function · `(a: f64): f64`
-- [`sub_f64`](wasm.md) · function · `(a: f64, b: f64): f64`
-- [`tan_f64`](wasm.md) · function · `(a: f64): f64`
-- [`tanh_f64`](wasm.md) · function · `(a: f64): f64`
-- [`tensorTranspose`](../reference/functions/tensor/operations/t-z/tensorTranspose.md) · function · `(data: Float64Array, shape: Float64Array, perm: Float64Array): Float64Array`
-- [`trunc_f64`](wasm.md) · function · `(a: f64): f64`
-- [`vector_matrix_multiply`](wasm.md) · function · `(x: Float64Array, a: Float64Array, rows: i32, cols: i32, result: Float64Array): void`
+- [`square_f64`](../reference/functions/assembly/ops/n-v/square_f64.md) · function · `(a: f64): f64`
+- [`sub_f64`](../reference/functions/assembly/ops/n-v/sub_f64.md) · function · `(a: f64, b: f64): f64`
+- [`tan_f64`](../reference/functions/assembly/ops/n-v/tan_f64.md) · function · `(a: f64): f64`
+- [`tanh_f64`](../reference/functions/assembly/ops/n-v/tanh_f64.md) · function · `(a: f64): f64`
+- [`tensorTranspose`](../reference/functions/assembly/ops/n-v/tensorTranspose.md) · function · `(data: Float64Array, shape: Float64Array, perm: Float64Array): Float64Array`
+- [`trunc_f64`](../reference/functions/assembly/ops/n-v/trunc_f64.md) · function · `(a: f64): f64`
+- [`vector_matrix_multiply`](../reference/functions/assembly/ops/n-v/vector_matrix_multiply.md) · function · `(x: Float64Array, a: Float64Array, rows: i32, cols: i32, result: Float64Array): void`
 - [`windowFunction`](../reference/functions/functions/typed/w-z/windowFunction.md) · function · `(n: i32, windowType: i32): Float64Array`
 
 ### types (2)
 
 - [`complex`](../reference/functions/functions/factories/a-c/complex.md) · function · `(re: f64, im: f64): Complex`
-- [`complexFromPolar`](wasm.md) · function · `(r: f64, theta: f64): Complex`
+- [`complexFromPolar`](../reference/functions/assembly/types/c/complexFromPolar.md) · function · `(r: f64, theta: f64): Complex`
 
 ## @danielsimonjr/mathts-arithmetic
 

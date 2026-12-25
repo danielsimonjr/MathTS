@@ -45,4 +45,4 @@ Array.from(tensor.evaluateTensorExpr(scaled, bindings).data); // => [2, 4, 6, 8]
 
 ## See Also
 
-[`tensorSymbol`](../t-z/tensorSymbol.md) builds the symbols, [`tensorExpand`](../t-z/tensorExpand.md) and [`tensorReduce`](../t-z/tensorReduce.md) simplify symbolically, and [`tensorTranspose`](../t-z/tensorTranspose.md) documents the permutation convention.
+[`tensorSymbol`](../t-z/tensorSymbol.md) builds the symbols, [`tensorExpand`](../t-z/tensorExpand.md) and [`tensorReduce`](../t-z/tensorReduce.md) simplify symbolically, and `tensorTranspose` documents the permutation convention.

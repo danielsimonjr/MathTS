@@ -38,6 +38,7 @@ import * as plot from '@danielsimonjr/mathts-plot';
 import * as gpu from '@danielsimonjr/mathts-gpu';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
+import * as wasm from '@danielsimonjr/mathts-wasm';
 
 import { CATEGORIES, loadInventory, selectedFunctions } from './generate-function-pages.mjs';
 
@@ -59,7 +60,8 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: the tensor package root (spread first, so a name
+ * Names available to every example block: the WASM module name space and the tensor
+ * package root (spread first, so a name
  * that another package also exports keeps that other package's meaning in the `with` scope),
  * the autograd namespace (bound for namespace-object disambiguation, with its non-colliding
  * exports spread as bare names), trigonometry (root and the `create*` trig factories of
@@ -70,9 +72,17 @@ const END = '<!-- END GENERATED -->';
  * package-root paged set binds (gpu for `gpu/(root)`, autograd for `autograd/(root)`).
  * When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
- * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
- * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
- * and `Infinity` remain the function body's globals (the scope holds none of those names).
+ * written against it. The WASM module name space spreads in
+ * first — the assembly package-root kernels of the wave-7 `assembly/*` pages — so the
+ * later package spreads keep overriding every name a JS-side package also exports, and an
+ * assembly page that documents such a name (the `erfi`, `powerSpectrum` and
+ * `tensorTranspose` kernels) calls it as `wasm.<name>`. `wasm` stays in the scope as its
+ * own key for exactly that. The scope holds no `Math`/`Number` binding; `Math`, `Number`
+ * and the non-finite literals stay usable: `NaN`/`Infinity` resolve to the
+ * WebAssembly globals of the wasm entry, whose numeric value every example already reads
+ * as the non-finite primitive. The body runs inside a `with` scope, so a local
+ * `const`/`let` in an
+ * example shadows a same-named export instead of colliding with it.
  */
 /** `laplacianMatrix` is exported from geometry's internal entry only. */
 const trigFactories = Object.fromEntries(
@@ -80,8 +90,12 @@ const trigFactories = Object.fromEntries(
 );
 
 const scope = {
-  // The tensor package root spread first, so a name that an earlier-wave page uses as a bare
-  // export of another package keeps that meaning; only names unique to tensor resolve to it.
+  // Spread first: the later package spreads keep overriding every JS-side name, and the
+  // `wasm` key below keeps the name space addressable directly for the assembly pages.
+  ...wasm,
+  // The tensor package root spread before the later package spreads, so a name that an
+  // earlier-wave page uses as a bare export of another package keeps that meaning; only
+  // names unique to tensor resolve to it.
   // `tensor` itself is also bound, so wave-7 examples can name the namespace explicitly.
   tensor,
   ...tensor,
@@ -121,6 +135,7 @@ const scope = {
   Fraction,
   Tensor,
   typed,
+  wasm, // own key: the assembly pages call wasm.<name> for names a JS package exports too
 };
 
 const wanted = new Set(CATEGORIES);

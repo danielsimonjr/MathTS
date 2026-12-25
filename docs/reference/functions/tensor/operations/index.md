@@ -52,5 +52,4 @@ Generated index of every function in this category. See
 - [`tensorSvdWasm`](t-z/tensorSvdWasm.md)
 - [`tensorSymbol`](t-z/tensorSymbol.md)
 - [`tensorSymmetry`](t-z/tensorSymmetry.md)
-- [`tensorTranspose`](t-z/tensorTranspose.md)
 - [`zeroSymmetric`](t-z/zeroSymmetric.md)

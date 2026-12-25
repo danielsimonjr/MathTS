@@ -57,4 +57,4 @@ tensor.tensorDimensions(tensor.tensorContract(a, [[0, 1]])); // => []
 
 ## See Also
 
-[`einsum`](../a-s/einsum.md) contracts several operands in one subscript, [`contractNetwork`](<../../(root)/a-f/contractNetwork.md>) finds the order for a labelled network, and [`tensorTranspose`](tensorTranspose.md) moves the axes first.
+[`einsum`](../a-s/einsum.md) contracts several operands in one subscript, [`contractNetwork`](<../../(root)/a-f/contractNetwork.md>) finds the order for a labelled network, and `tensorTranspose` moves the axes first.
