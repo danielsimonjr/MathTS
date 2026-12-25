@@ -253,10 +253,42 @@ export function docPageFallbackNames(docText) {
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
-/** Markdown link for the export name: its function page, or the package docs page. */
-export function pageHref(pkgKey, category, name, pageIndex, docPage) {
+/**
+ * Markdown link for the export name: its function page, or the package docs page.
+ *
+ * The plain-name key exists only when the name has a single page across the whole pages
+ * root. When a name is paged under more than one package (wave 7 paged `derivative` in
+ * both `functions` and `autograd`), the plain-name lookup misses and the row would fall
+ * back to the package docs page — it would silently drop a detail link. The final
+ * fallback therefore picks the candidate page of the record that carries the name's
+ * canonical functions export (the `functionsExport` surface), which is where an alias or
+ * re-export of another package binds. The resolution context is optional so callers
+ * without the inventory keep the earlier behavior.
+ *
+ * @param {string} pkgKey workspace directory basename of the listing section
+ * @param {string} category the record's category in the listing section
+ * @param {string} name export name
+ * @param {Map<string, string>} pageIndex name → page path, from {@link buildPageIndexMap}
+ * @param {string} [docPage] relative docs page of the listing package
+ * @param {{pagesByName?: Map<string, Set<string>>, canonicalPackage?: string|null}} [resolution]
+ *   `pagesByName` maps a name to every page path that carries it; `canonicalPackage` is
+ *   the workspace directory of the name's canonical functions-export record
+ * @returns {string} a `docs/api/API.md`-relative link
+ */
+export function pageHref(pkgKey, category, name, pageIndex, docPage, resolution) {
   const rel = pageIndex.get(`${pkgKey}|${category}|${name}`) ?? pageIndex.get(name);
   if (rel) return `../reference/functions/${rel}`;
+  if (resolution?.pagesByName && resolution.canonicalPackage) {
+    const candidates = [...(resolution.pagesByName.get(name) ?? [])].sort();
+    for (const candidate of candidates) {
+      if (
+        candidate.startsWith(`${resolution.canonicalPackage}/`) ||
+        candidate === resolution.canonicalPackage
+      ) {
+        return `../reference/functions/${candidate}`;
+      }
+    }
+  }
   return docPage ?? '';
 }
 
@@ -462,6 +494,23 @@ function pickRecord(records, pkgKey) {
  * inventory or the committed function pages.
  */
 async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl }) {
+  // Every page path that carries a name, keyed by name: a name paged under more than one
+  // package has no plain-name index entry, so an alias row of a third package (compat's
+  // `derivative`) cannot resolve by itself and needs the canonical package to pick.
+  const pagesByName = new Map();
+  for (const [key, rel] of pageIndex) {
+    const name = key.slice(key.lastIndexOf('|') + 1);
+    let rels = pagesByName.get(name);
+    if (!rels) pagesByName.set(name, (rels = new Set()));
+    rels.add(rel);
+  }
+  // name → workspace directory of the record carrying the name's canonical functions
+  // export; the page under it is the detail page for an alias or re-export elsewhere.
+  const canonicalPackage = new Map();
+  for (const records of inventory.fallback.values()) {
+    const canonical = records.find((r) => r.surfaces?.functionsExport);
+    if (canonical) canonicalPackage.set(canonical.name, canonical.package);
+  }
   const packages = [];
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
@@ -478,7 +527,10 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
         name,
         kind,
         summary,
-        href: pageHref(pkgKey, category, name, pageIndex, row.docPage),
+        href: pageHref(pkgKey, category, name, pageIndex, row.docPage, {
+          pagesByName,
+          canonicalPackage: canonicalPackage.get(name) ?? null,
+        }),
       });
     }
     const categories = [...byCategory.entries()]
