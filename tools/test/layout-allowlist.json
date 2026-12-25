@@ -47,7 +47,6 @@
       "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `a-l` bucket (#3020 wave 3) and the wave-6 statistics categories (#3020 wave 6).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/a-l",
-        "docs/reference/functions/core/types/a-l",
         "docs/reference/functions/statistics/statistical-inference/a-l"
       ]
     },
@@ -627,7 +626,6 @@
       "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `m-s` bucket (#3020 wave 3). Wave 6 adds `docs/reference/functions/statistics/matlab-simulation/m-s` (#3020).",
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/m-s",
-        "docs/reference/functions/core/types/m-s",
         "docs/reference/functions/statistics/matlab-simulation/m-s"
       ]
     },
@@ -1048,7 +1046,6 @@
       "paths": [
         "docs/reference/functions/arithmetic/arith-dispatch/t-v",
         "docs/reference/functions/arithmetic/ufuncs/t-v",
-        "docs/reference/functions/core/types/t-v",
         "docs/reference/functions/statistics/families/t-v",
         "docs/reference/functions/statistics/descriptive-measures/t-v",
         "docs/reference/functions/functions/special/t-v"
@@ -1774,6 +1771,27 @@
         "docs/reference/functions/statistics/tests-of-significance",
         "statistics/src/tests-of-significance",
         "statistics/tests/tests-of-significance"
+      ]
+    },
+    "a-f": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/functions/scalar/a-f and docs/reference/functions/core/types/a-f bucket the same letter range of different categories (#3020 waves 4 and 7).",
+      "paths": [
+        "docs/reference/functions/core/types/a-f",
+        "docs/reference/functions/functions/scalar/a-f"
+      ]
+    },
+    "g-l": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/functions/pde/g-l and docs/reference/functions/core/types/g-l bucket the same letter range of different categories (#3020 waves 4 and 7).",
+      "paths": [
+        "docs/reference/functions/core/types/g-l",
+        "docs/reference/functions/functions/pde/g-l"
+      ]
+    },
+    "m-q": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/statistics/parallel-summaries/m-q and docs/reference/functions/core/types/m-q bucket the same letter range of different categories (#3020 waves 6 and 7).",
+      "paths": [
+        "docs/reference/functions/core/types/m-q",
+        "docs/reference/functions/statistics/parallel-summaries/m-q"
       ]
     }
   },

@@ -52,11 +52,9 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root. Add a new pair to extend the pages
- * to another category.
- *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * `gpu` package root. Wave 7 pages the unit-system categories of `core` (`types` and
+ * `type-guards`) through the package-root surface (#3020). Add a new pair to extend the
+ * pages to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -228,11 +226,17 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
+ * that page would have no link to it. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ *
+ * Wave 7 adds the unit-system categories of `core` (#3020): the 31 exact-scale, SI-dimension
+ * and unit-table functions of `core/types` and the `isUnitValue` alias of `core/type-guards`
+ * sit only on the package roots of `@danielsimonjr/mathts-core` and `@danielsimonjr/mathts-units`,
+ * so their records carry `surfaces.packageRoot` and nothing else. The gate reads the names
+ * `docs/api/API.md` lists under the record's own package; each of these names is listed there
+ * for `@danielsimonjr/mathts-core`, which the `/units` entry re-exports.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['core/types', 'core/type-guards']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -318,14 +322,15 @@ export function apiRootExportNames(npmName, sections) {
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
- * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in {@link PUBLIC_API_ONLY_CATEGORIES}
+ * or for a package-root-paged record whose only paged surface is the package root, a name
+ * `docs/api/API.md` lists for the record's package.
  * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
  * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
  *
- * The listed-name rule binds both sets: the pages are for public API exports only, and the
- * committed `docs/api/API.md` is the generated index of exactly those names (see the
- * `api-bindings` wrapper `logSoftmax`, the `correlation-measures` measure `energyDistance`,
+ * The listed-name rule binds the public-API-only records: the pages are for public API exports
+ * only, and the committed `docs/api/API.md` is the generated index of exactly those names (see
+ * the `api-bindings` wrapper `logSoftmax`, the `correlation-measures` measure `energyDistance`,
  * and the `statistics/(root)` DI factories for the shape of the excluded records). Inside
  * {@link PUBLIC_API_ONLY_CATEGORIES} the functions-export surface is the only one that pages,
  * because those pages document the functions-export set. A pair outside both sets keeps the
@@ -333,7 +338,10 @@ export function apiRootExportNames(npmName, sections) {
  *
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
- * pair is the precedent).
+ * pair is the precedent). An alias-classified record gets that page only through
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — its `isUnitValue` record of `core/type-guards`
+ * carries the `aliasOf` name and the alias relation is the page's subject — never through
+ * the functions-export surface, whose catalog names real functions.
  *
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
@@ -346,15 +354,38 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
   return inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
-    if (r.classification !== 'function' || !wanted.has(pair)) return false;
-    if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
-      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
-      if (!listed) return false;
+    if (!wanted.has(pair)) return false;
+    // Wave-7 package-root categories page alias records only when the record is a
+    // type-guard: `isUnitValue` is an alias of `isUnit`, its record is classified `alias`
+    // with `kind` `type-guard`, and the name is a public export of the package root whose
+    // page states the alias relation in prose. An alias record of another kind — the
+    // `i` constant alias of `I` in `core/types` — has a type or value as its subject, not
+    // a function, and gets no page.
+    if (
+      r.classification !== 'function' &&
+      !(r.classification === 'alias' && packageRootPaged.has(pair) && r.kind === 'type-guard')
+    ) {
+      return false;
     }
+    // The pages of a package-root-paged pair are functions and type-guards: a `create*`
+    // factory record of such a pair gets no page (the same rule the factory-excluded
+    // categories apply).
+    if (packageRootPaged.has(pair) && /^create[A-Z]/.test(r.name)) return false;
     const paged =
       r.surfaces?.functionsExport === true ||
       (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
     if (!paged) return false;
+    // The listed-name gate binds a record whose ONLY paged surface is the package root:
+    // such a record has no earlier-wave catalog to protect (a wave-3 `functionsExport`
+    // record of the same category keeps the coverage its wave gave it, so no committed
+    // page turns into an orphan when the pair later joins the set), and the pages are
+    // for the public API exports only. A `publicApiOnly` pair keeps the gate for every
+    // record, as its waves authored them.
+    const gated = publicApiOnly.has(pair) || (packageRootPaged.has(pair) && r.surfaces?.functionsExport !== true);
+    if (gated) {
+      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
+      if (!listed) return false;
+    }
     return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
   });
 }

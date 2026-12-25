@@ -40,3 +40,4 @@ Generated index of every function in this category. See
 - [`isString`](i-2/isString.md)
 - [`isSymbolNode`](i-2/isSymbolNode.md)
 - [`isUndefined`](i-2/isUndefined.md)
+- [`isUnitValue`](i-2/isUnitValue.md)

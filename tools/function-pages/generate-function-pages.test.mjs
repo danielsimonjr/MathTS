@@ -83,8 +83,8 @@ const EXPECTED_PER_CATEGORY = {
   'geometry/spatial': 8,
   'geometry/transforms': 36,
   'geometry/triangulation': 20,
-  'core/types': 57,
-  'core/type-guards': 32,
+  'core/types': 96,
+  'core/type-guards': 33,
   'core/numeric': 10,
   'core/factory-substrate': 7,
   'core/special-functions': 1,
@@ -170,7 +170,54 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' ||
+        (r.classification === 'alias' && PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))
+    )
+  );
+});
+
+test('a wave-7 package-root category pages an earlier-wave functions-export record even when API.md does not list it', () => {
+  // The 22 wave-3 type-guard records whose names only the `/internal` entry (or an
+  // expression scope) exports are not in docs/api/API.md for the mathts-core root. Their
+  // pages are committed; the listed-name gate binds a wave-7 category's records only when
+  // the package root is their only paged surface.
+  const inventory = loadInventory();
+  const guards = selectedFunctions(inventory).filter(
+    (r) => r.package === 'core' && r.category === 'type-guards'
+  );
+  ok(
+    guards.some((r) => r.name === 'isAccessorNode'),
+    'the unlisted wave-3 record keeps its page'
+  );
+  ok(guards.some((r) => r.name === 'isUnitValue'), 'the alias record takes its page');
+  equal(guards.length, 33);
+  const types = selectedFunctions(inventory).filter(
+    (r) => r.package === 'core' && r.category === 'types'
+  );
+  ok(
+    types.some((r) => r.name === 'Around'),
+    'the unlisted wave-3 record keeps its page in core/types'
+  );
+  equal(types.length, 96);
+});
+
+test('an alias record is selected only inside a package-root-paged pair', () => {
+  // The alias acceptance is scoped to PACKAGE_ROOT_PAGED_CATEGORIES: a namesake alias
+  // record of a non-package-root category stays unselected (the functions-export catalog
+  // documents real functions).
+  const inventory = loadInventory();
+  const aliases = selectedFunctions(inventory).filter((r) => r.classification === 'alias');
+  ok(
+    aliases.every((r) => PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)),
+    'every selected alias record sits in a package-root-paged pair'
+  );
+  deepEqual(
+    aliases.map((r) => r.name).sort(),
+    ['isUnitValue']
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -567,10 +614,11 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories; the wave-7 set holds the two core
+  // unit-system categories.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), ['core/type-guards', 'core/types']);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -741,5 +789,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // Wave 7 adds the 39 package-root paged
+  // records of core/types and the isUnitValue alias record of core/type-guards, outside the public-only set: 5682 + 39 + 1 = 5722.
+  equal(outside.length, 5722);
 });
