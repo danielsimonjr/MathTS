@@ -55,8 +55,11 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * Wave 7 adds the `expression/evaluator` category as the first package-root-paged
+ * pair (see {@link PACKAGE_ROOT_PAGED_CATEGORIES}): the three public functions of the
+ * focused re-export package `@danielsimonjr/mathts-evaluator` — `compileExpression`,
+ * `compileExpressionWithDeps` and `createEvaluate` — whose inventory records live under
+ * `expression/src/evaluator` and whose only surface is the package root.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +145,7 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'expression/evaluator',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -228,11 +232,30 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
+ * that page would have no link to it. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ *
+ * Wave 7 lists the `expression/evaluator` category (#3020): the records of the
+ * `expression/src/evaluator` functions that the focused re-export package
+ * `@danielsimonjr/mathts-evaluator` publishes at its root. Its listed-name gate reads the
+ * package named in {@link PACKAGE_ROOT_EXPORTERS}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['expression/evaluator']);
+
+/**
+ * The `package/category` pair → npm package name map for the package-root-paged pairs whose
+ * public listing sits on ANOTHER package's root entry: the record's inventory package holds
+ * the declaration, while the index (docs/api/API.md) lists the name under the re-export
+ * package's section. `@danielsimonjr/mathts-evaluator` is a focused re-export of the
+ * expression package: its `(root)` rows are `compileExpression`, `compileExpressionWithDeps`
+ * and `createEvaluate`, but the inventory records all three under `expression`. The listed
+ * check below reads the exporter's section, so a name that only the record's own package
+ * lists (`resolveMode`, `reviveFunctionDefinition`) pages nothing, and a name another
+ * package's functions-export record already pages (`evaluate`, `parse`) pages nothing either.
+ */
+export const PACKAGE_ROOT_EXPORTERS = new Map([
+  ['expression/evaluator', '@danielsimonjr/mathts-evaluator'],
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -320,7 +343,13 @@ export function apiRootExportNames(npmName, sections) {
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
  * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
- * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
+ * For a package-root-paged pair with an entry in {@link PACKAGE_ROOT_EXPORTERS}, the listed
+ * check reads the exporter's section instead: the record's declaration lives in its own
+ * package, while the public listing is the re-export package's root entry. A package-root
+ * record whose name another package's functions-export record already pages is also dropped —
+ * that name has (or gets) its page there, and a second page would break the one page per
+ * name across the pages tree that the api index's plain-name lookup rests on. A record of a
+ * category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
  * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
  *
  * The listed-name rule binds both sets: the pages are for public API exports only, and the
@@ -344,12 +373,29 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
+  // One functions-export record per name, wherever it lives: its page covers the name, so a
+  // package-root record of the same name in another package pages nothing.
+  const exporterName = new Map();
+  for (const r of inventory.records) {
+    if (r.surfaces?.functionsExport === true && !exporterName.has(r.name)) {
+      exporterName.set(r.name, r.package);
+    }
+  }
   return inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
     if (r.classification !== 'function' || !wanted.has(pair)) return false;
     if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
-      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
+      const exporter = PACKAGE_ROOT_EXPORTERS.get(pair);
+      const listedPackage = exporter ?? packageNpmName(r.package);
+      const listed = publicApiNames.get(listedPackage)?.has(r.name) === true;
       if (!listed) return false;
+    }
+    if (
+      packageRootPaged.has(pair) &&
+      exporterName.has(r.name) &&
+      exporterName.get(r.name) !== r.package
+    ) {
+      return false;
     }
     const paged =
       r.surfaces?.functionsExport === true ||

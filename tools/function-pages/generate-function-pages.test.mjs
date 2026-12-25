@@ -17,6 +17,7 @@ import {
   MAX_DIRECT_FILES,
   PUBLIC_API_ONLY_CATEGORIES,
   PACKAGE_ROOT_PAGED_CATEGORIES,
+  PACKAGE_ROOT_EXPORTERS,
   buildContext,
   bucketFunctions,
   checkPages,
@@ -149,6 +150,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 3,
+  'expression/evaluator': 3,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -170,7 +172,75 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) => r.classification === 'function' && (r.surfaces.functionsExport || r.surfaces.packageRoot)
+    )
+  );
+});
+
+test('selectedFunctions pages the three package-root exports of the evaluator re-export', () => {
+  // Wave 7 (#3020): the records of `expression/evaluator` carry the package-root surface
+  // only, while the public listing sits in the `@danielsimonjr/mathts-evaluator` section of
+  // docs/api/API.md. The exporter gate pages exactly its three unlinked root functions.
+  const inventory = loadInventory();
+  const selected = selectedFunctions(inventory);
+  const inCategory = selected.filter(
+    (r) => r.package === 'expression' && r.category === 'evaluator'
+  );
+  deepEqual(
+    inCategory.map((r) => r.name),
+    ['compileExpression', 'compileExpressionWithDeps', 'createEvaluate']
+  );
+  // A name the exporter's section does not list (`resolveMode`, `reviveFunctionDefinition`)
+  // and a name whose functions-export record another package already pages (`evaluate`,
+  // `parse`) get no page: one record per name keeps the api index's plain-name lookup unique.
+  const notPaged = ['resolveMode', 'reviveFunctionDefinition', 'evaluate', 'parse'];
+  deepEqual(
+    inCategory.filter((r) => notPaged.includes(r.name)).map((r) => r.name),
+    []
+  );
+  // The synthetic gate: an exporter-listed name of the pair pages; the same name listed
+  // only under the record's own package does not; a functions-export record elsewhere
+  // blocks the package-root page.
+  const record = (name, file) => ({
+    classification: 'function',
+    surfaces: { functionsExport: false, expressionScope: false, compatAll: false, packageRoot: true },
+    name,
+    package: 'expression',
+    category: 'evaluator',
+    sourceFile: file,
+    signatures: ['(a: number): number'],
+  });
+  const listed = record('listedAtRoot', 'a.ts');
+  const ownPackageOnly = record('ownPackageOnly', 'b.ts');
+  const alreadyPaged = record('evaluate', 'c.ts');
+  const functionsRecord = {
+    ...record('evaluate', 'functions.ts'),
+    package: 'functions',
+    surfaces: {
+      functionsExport: true,
+      expressionScope: false,
+      compatAll: false,
+      packageRoot: true,
+    },
+  };
+  const synthInventory = {
+    records: [listed, ownPackageOnly, alreadyPaged, functionsRecord],
+    aliases: [],
+  };
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-evaluator', new Set(['listedAtRoot', 'evaluate'])],
+    ['@danielsimonjr/mathts-expression', new Set(['listedAtRoot', 'ownPackageOnly', 'evaluate'])],
+  ]);
+  deepEqual(
+    selectedFunctions(synthInventory, apiNames).map((r) => `${r.package}/${r.name}`),
+    ['expression/listedAtRoot'],
+    'the exporter listing pages the name, the own-package listing and the elsewhere-paged name do not'
+  );
+  // The exporter map names the re-export package of the one package-root-paged pair.
+  deepEqual([...PACKAGE_ROOT_EXPORTERS.keys()], ['expression/evaluator']);
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], ['expression/evaluator']);
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -567,10 +637,10 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories and the wave-7 evaluator pair.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], ['expression/evaluator']);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -741,5 +811,6 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // Wave 7 adds expression/evaluator (3 package-root pages) outside the set: 5685.
+  equal(outside.length, 5685);
 });
