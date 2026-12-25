@@ -22,7 +22,7 @@ Build an expression node from a scalar tree.
 ## Details
 
 - `scalarToNode(node)` converts a well-formed `ScalarNode` of the scalar subset (`symbol`, `number`, `op`, `call`, `from`) into the matching expression node (`ConstantNode`, `SymbolNode`, `OperatorNode` or `FunctionNode`); a malformed tree throws `ScalarBuildError`.
-- [`scalar`](scalar) — no direct page — builds the trees: `scalar.symbol('a')`, `scalar.number(1)` and `scalar.op('/', [...])` are the constructors.
+- `scalar` — no direct page — builds the trees: `scalar.symbol('a')`, `scalar.number(1)` and `scalar.op('/', [...])` are the constructors.
 
 ## Examples
 
