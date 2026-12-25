@@ -51,10 +51,9 @@
       ]
     },
     "a-c": {
-      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/functions/control/a-c and docs/reference/functions/statistics/descriptive-measures/a-c hold the same letter range of different categories (#3020 wave 5), joined by docs/reference/functions/functions/factories/a-c and docs/reference/functions/statistics/statistical-models/a-c with the wave-6 statistics categories (#3020 wave 6).",
+      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/functions/control/a-c holds the same letter range of a different category (#3020 wave 5), joined by docs/reference/functions/functions/factories/a-c and docs/reference/functions/statistics/statistical-models/a-c with the wave-6 statistics categories (#3020 wave 6).",
       "paths": [
         "docs/reference/functions/functions/control/a-c",
-        "docs/reference/functions/statistics/descriptive-measures/a-c",
         "docs/reference/functions/functions/factories/a-c",
         "docs/reference/functions/statistics/statistical-models/a-c"
       ]
