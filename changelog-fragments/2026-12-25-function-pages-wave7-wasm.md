@@ -16,3 +16,17 @@
   10,394 detail rows lost) and keeps the 287 assembly detail rows this branch added; the
   layout allowlist is the union of both sides' entries with the `(root)` reason naming all
   five `(root)` directories.
+- The merge with the plot wave (`849be35fd`) is the same union: the generator keeps the
+  assembly pairs, the committed name-list gate, the unresolved-record resolver and the
+  `listedAnywhere` create* exception of the plot lane, adds the three plot pairs to
+  `CATEGORIES` and the exported `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` guard to
+  `PACKAGE_ROOT_PAGED_CATEGORIES`, and the two-pass `selectedFunctions` now walks the
+  resolved records so the assembly runtime names keep their pages. The layout-allowlist
+  merge had produced 95 duplicate JSON keys whose last-wins parse silently dropped the
+  assembly bucket paths (7 layout errors); the file is de-duplicated to one entry per key,
+  the `c-s` key keeps the plot/three path, and the `flatDirectoryExceptions` duplicate pair
+  the autograd merge had introduced is removed, so the layout pin passes again.
+  `docs/api/API.md` keeps every detail link of both parents (0 of main's 6,565
+  reference/functions links lost, 277 assembly links gained) with the two `numeric` pages
+  main moved between letter buckets carrying their hand-written prose; the outside-count pin
+  is 6,172 (5,886 + the 286 assembly pages).

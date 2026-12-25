@@ -321,10 +321,11 @@
       ]
     },
     "c-s": {
-      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/statistics/spatial-statistics/c-s`, `docs/reference/functions/trigonometry/trig-dispatch/c-s` bucket the same letter range of different categories (#3020 wave 6).",
+      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/statistics/spatial-statistics/c-s`, `docs/reference/functions/trigonometry/trig-dispatch/c-s` and `docs/reference/functions/plot/three/c-s` bucket the same letter range of different categories (#3020 waves 6 and 7).",
       "paths": [
         "docs/reference/functions/statistics/spatial-statistics/c-s",
-        "docs/reference/functions/trigonometry/trig-dispatch/c-s"
+        "docs/reference/functions/trigonometry/trig-dispatch/c-s",
+        "docs/reference/functions/plot/three/c-s"
       ]
     },
     "c-t": {
@@ -1440,12 +1441,13 @@
       ]
     },
     "render": {
-      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43). Wave 6 adds `plot/tests/render`, `workbook/tests/render` (#3020).",
+      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43). Wave 6 adds `plot/tests/render`, `workbook/tests/render` (#3020); wave 7 adds the reference pages at `docs/reference/functions/plot/render` (#3020).",
       "paths": [
         "plot/src/render",
         "workbook/src/render",
         "plot/tests/render",
-        "workbook/tests/render"
+        "workbook/tests/render",
+        "docs/reference/functions/plot/render"
       ]
     },
     "rounding": {
@@ -1899,6 +1901,18 @@
         "tools/benchmark/workerpool"
       ]
     },
+    "charts": {
+      "reason": "The package source folders plot/src/charts and plot/tests/charts mirror each other, and the reference pages of the same category sit at docs/reference/functions/plot/charts (#3020 wave 7).",
+      "paths": ["docs/reference/functions/plot/charts", "plot/src/charts", "plot/tests/charts"]
+    },
+    "plot": {
+      "reason": "The workspace holds the plot package under plot, and the reference pages of its package-root surface sit at docs/reference/functions/plot (#3020 wave 7).",
+      "paths": ["docs/reference/functions/plot", "plot"]
+    },
+    "three": {
+      "reason": "The package source folder plot/src/three and its test mirror plot/tests/three, and the reference pages of the same category sit at docs/reference/functions/plot/three (#3020 wave 7).",
+      "paths": ["docs/reference/functions/plot/three", "plot/src/three", "plot/tests/three"]
+    },
     "z": {
       "reason": "The generated reference pages bucket a category's functions by first letter, so the `z` bucket recurs under two categories: statistics/distribution-functions and functions/signal (#3020 wave 5).",
       "paths": [
@@ -1913,15 +1927,6 @@
   },
   "baseline": {},
   "flatDirectoryExceptions": [
-    {
-      "path": "expression/src/transform",
-      "reason": "One file per mathjs transform plus index.ts: a uniform registry (27 files)."
-    },
-    {
-      "path": "expression/src/embeddedDocs",
-      "recursive": true,
-      "reason": "Embedded help is documentation data (one file per documented function or constant), and its paths are never renamed."
-    },
     {
       "path": "expression/src/transform",
       "reason": "One file per mathjs transform plus index.ts: a uniform registry (27 files)."
