@@ -17,3 +17,21 @@ autoCorrelation(a: VectorMatrix): OutputMatrix
 
 **See Also:** [`crossCorrelation`](../c-4/crossCorrelation.md) · [`parallelAutoCorr`](../p-1/parallelAutoCorr.md) · [`parallelConv`](../p-1/parallelConv.md) · [`parallelXCorr`](../p-1/parallelXCorr.md)
 <!-- END GENERATED -->
+
+Auto-correlation of a signal (cross-correlation with itself).
+
+## Details
+
+- `a` — Signal; the result is symmetric, length `2n - 1`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+autoCorrelation([1, 2, 3]); // => [3, 8, 14, 8, 3]
+```
+
+## See Also
+
+`crossCorrelation`.

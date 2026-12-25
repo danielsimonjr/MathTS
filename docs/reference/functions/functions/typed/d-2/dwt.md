@@ -17,3 +17,23 @@ dwt(x: VectorMatrix, wavelet?: string): { approx: OutputMatrix; detail: OutputMa
 
 **See Also:** [`dct`](../d-1/dct.md) · [`dst`](../d-1/dst.md) · [`idct`](../i-1/idct.md) · [`idst`](../i-1/idst.md)
 <!-- END GENERATED -->
+
+Single-level discrete wavelet transform with periodization boundary.
+
+## Details
+
+- `x` — Signal of even length for periodization.
+- `wavelet` — Family name (`'haar'`/`'db1'` has a closed form; db2-4, sym2-4, coif1-2 route through the filter bank).
+- Returns `{ approx, detail }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+dwt([1, 2, 3, 4], 'haar'); // => { approx: [2.1213203435596424, 4.949747468305832], detail: [-0.7071067811865475, -0.7071067811865475] }
+```
+
+## See Also
+
+`windowFunction` builds the analysis windows.

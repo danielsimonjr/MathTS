@@ -17,3 +17,22 @@ function parallelFFT(a: NumberTypedArray): Promise<{ real: Float64Array; imag: F
 
 **See Also:** [`parallelFFTMagnitude`](parallelFFTMagnitude.md) · [`parallelFFTPower`](parallelFFTPower.md) · [`parallelIFFT`](parallelIFFT.md)
 <!-- END GENERATED -->
+
+FFT with typed dispatch: synchronous for plain arrays, worker-parallel for `NumberTypedArray`.
+
+## Details
+
+- `a` — Plain array (synchronous `{ real, imag, originalLength }`) or typed array (`Promise`).
+- The transform is zero-padded to a power of two; `originalLength` reports the input length.
+
+## Examples
+
+### Basic Examples
+
+```ts
+parallelFFT([1, 2, 3, 4]).originalLength; // => 4
+```
+
+## See Also
+
+`parallelIFFT` is the inverse, `parallelFFTMagnitude` and `parallelFFTPower` reduce.

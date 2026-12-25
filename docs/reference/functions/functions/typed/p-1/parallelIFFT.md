@@ -20,3 +20,22 @@ function parallelIFFT(...args: unknown[]): Promise<GpuFftResult>;
 
 **See Also:** [`parallelFFT`](parallelFFT.md) · [`parallelFFTMagnitude`](parallelFFTMagnitude.md) · [`parallelFFTPower`](parallelFFTPower.md)
 <!-- END GENERATED -->
+
+Parallel inverse FFT; async with worker and GPU tiers.
+
+## Details
+
+- [`re`](../r-1/re.md), [`im`](../i-1/im.md) — `Float64Array` spectrum parts.
+- Returns a `Promise` of the result.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await parallelIFFT(real, imag)` inverts a spectrum computed by parallelFFT.
+```
+
+## See Also
+
+`parallelFFT`.

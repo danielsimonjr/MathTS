@@ -16,3 +16,21 @@ function initializeSignal(): Promise<void>;
 
 **See Also:** [`terminateSignal`](../t-1/terminateSignal.md)
 <!-- END GENERATED -->
+
+Initialize the signal-processing worker pool.
+
+## Details
+
+- Returns a `Promise<void>`; call it before parallel signal functions for explicit warm-up.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await initializeSignal()` warms the pool; terminateSignal() releases it.
+```
+
+## See Also
+
+`terminateSignal`.

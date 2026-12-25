@@ -16,3 +16,23 @@ groupDelay(numerator: ScientificVector, denominator: ScientificVector, frequenci
 
 **See Also:** [`unwrapPhase`](../u-v/unwrapPhase.md)
 <!-- END GENERATED -->
+
+Group delay of a digital filter, the negative derivative of its phase response.
+
+## Details
+
+- `numerator`, `denominator` — Filter coefficient arrays.
+- `frequencies` — Evaluation frequencies (default grid).
+- Returns `{ w, delay }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+groupDelay([1], [1], [0.1, 0.2]).w.length; // => 2
+```
+
+## See Also
+
+`unwrapPhase`.

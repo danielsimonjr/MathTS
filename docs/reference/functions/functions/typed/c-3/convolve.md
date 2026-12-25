@@ -18,3 +18,23 @@ convolve(a: readonly number[] | Float64Array, b: VectorMatrix, mode?: ConvMode):
 
 **See Also:** [`convolveAsync`](convolveAsync.md) · [`correlate`](correlate.md) · [`correlateAsync`](correlateAsync.md)
 <!-- END GENERATED -->
+
+1-D convolution (or correlation when inputs swap) with [`full`](../f-2/full.md), `same`, or `valid` slicing.
+
+## Details
+
+- `a`, `b` — Input signals.
+- `mode` — `'full'` (default), `'same'` (length `max(na, nb)`), or `'valid'` (length `max - min + 1`), sliced relative to the longer input as `numpy.convolve` does.
+
+## Examples
+
+### Basic Examples
+
+```ts
+convolve([1, 2, 3, 4, 5], [1, 1, 1], 'same'); // => [3, 6, 9, 12, 9]
+convolve([1, 2], [1, 1]); // => [1, 3, 2]
+```
+
+## See Also
+
+[`correlate`](correlate.md), `crossCorrelation`, and the async GPU path `convolveAsync`.

@@ -20,3 +20,21 @@ idst(x: unknown, typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOption
 
 **See Also:** [`dct`](../d-1/dct.md) · [`dst`](../d-1/dst.md) · [`dwt`](../d-2/dwt.md) · [`idct`](idct.md)
 <!-- END GENERATED -->
+
+Inverse DST, default orthonormal Type III.
+
+## Details
+
+- `x` — Spectrum input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+idst([1, 2, 3]); // => [3.5545126604058357, -0.9155542266411508, 0.7260855356596456]
+```
+
+## See Also
+
+[`dst`](../d-1/dst.md).

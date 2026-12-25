@@ -17,3 +17,21 @@ highpassFilter(samples: VectorMatrix, cutoff: number, order?: number): OutputMat
 
 **See Also:** [`bandpassFilter`](../b-1/bandpassFilter.md) · [`lowpassFilter`](../l-4/lowpassFilter.md)
 <!-- END GENERATED -->
+
+Highpass FIR filter by windowed sinc.
+
+## Details
+
+- `samples`, `cutoff`, [`order`](../o/order.md) — As `lowpassFilter`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+highpassFilter([1, 2, 3], 0.2, 3).length; // => 3
+```
+
+## See Also
+
+`lowpassFilter`.

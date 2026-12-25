@@ -39,3 +39,22 @@ function convolveAsync(
 
 **See Also:** [`convolve`](convolve.md) · [`correlate`](correlate.md) · [`correlateAsync`](correlateAsync.md)
 <!-- END GENERATED -->
+
+Asynchronous 1-D convolution with opt-in WebGPU FFT acceleration for large inputs.
+
+## Details
+
+- `a`, `b`, `mode`, `options` — As [`convolve`](convolve.md), plus GPU options.
+- Returns a `Promise<number[]>` (or matrix). Falls back transparently to exact f64 CPU execution below the GPU threshold.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await convolveAsync([1, 2], [1, 1])` gives [1, 3, 2], equal to the synchronous result.
+```
+
+## See Also
+
+[`convolve`](convolve.md) stays synchronous.

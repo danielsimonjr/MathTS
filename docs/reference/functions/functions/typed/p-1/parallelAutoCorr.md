@@ -19,3 +19,22 @@ function parallelAutoCorr(...args: unknown[]): Promise<Float64Array<ArrayBufferL
 
 **See Also:** [`autoCorrelation`](../a-2/autoCorrelation.md) · [`crossCorrelation`](../c-4/crossCorrelation.md) · [`parallelConv`](parallelConv.md) · [`parallelXCorr`](parallelXCorr.md)
 <!-- END GENERATED -->
+
+Parallel auto-correlation of a `Float64Array` signal.
+
+## Details
+
+- `x` — `Float64Array` input.
+- Returns a `Promise<Float64Array>`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await parallelAutoCorr(Float64Array.of(1, 2, 3))` gives [3, 8, 14, 8, 3].
+```
+
+## See Also
+
+`autoCorrelation`.

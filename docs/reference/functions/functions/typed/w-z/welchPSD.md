@@ -17,3 +17,23 @@ welchPSD(samples: VectorMatrix, options?: WelchPsdOptions): { psd: number[]; fre
 
 **See Also:** [`bartlettPSD`](../b-1/bartlettPSD.md) · [`chirpZTransform`](../c-2/chirpZTransform.md) · [`goertzel`](../g/goertzel.md) · [`multiTaperPSD`](../m-2/multiTaperPSD.md)
 <!-- END GENERATED -->
+
+Welch power spectral density over overlapping windowed segments.
+
+## Details
+
+- `samples` — Signal.
+- `options` — `{ frameLength, overlap, window }`; the default frame is 256 clamped to the signal, overlap half of it.
+- Returns `{ psd, frequencies, frameLength }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+welchPSD([1, 2, 3]).psd.length; // => 2
+```
+
+## See Also
+
+`bartlettPSD` is the non-overlapping form.

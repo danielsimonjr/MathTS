@@ -17,3 +17,24 @@ chirpZTransform(samples: VectorMatrix, m: number, phiStart?: number, phiStep?: n
 
 **See Also:** [`bartlettPSD`](../b-1/bartlettPSD.md) · [`goertzel`](../g/goertzel.md) · [`multiTaperPSD`](../m-2/multiTaperPSD.md) · [`welchPSD`](../w-z/welchPSD.md)
 <!-- END GENERATED -->
+
+Chirp-Z (Bluestein) transform: M points of the z-transform along a chirp contour.
+
+## Details
+
+- `samples` — Signal.
+- `m` — Output point count.
+- `phiStart`, `phiStep` — Contour start angle and step (radians).
+- Returns `{ re, im }` as `Float64Array`s.
+
+## Examples
+
+### Basic Examples
+
+```ts
+chirpZTransform([1, 2, 3], 4).re.length; // => 4
+```
+
+## See Also
+
+[`goertzel`](../g/goertzel.md) is the single-bin form.

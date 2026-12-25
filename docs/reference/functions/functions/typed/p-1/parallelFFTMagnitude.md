@@ -20,3 +20,22 @@ function parallelFFTMagnitude(...args: unknown[]): Promise<Float64Array<ArrayBuf
 
 **See Also:** [`parallelFFT`](parallelFFT.md) · [`parallelFFTPower`](parallelFFTPower.md) · [`parallelIFFT`](parallelIFFT.md)
 <!-- END GENERATED -->
+
+FFT magnitude spectrum computed across workers.
+
+## Details
+
+- [`re`](../r-1/re.md), [`im`](../i-1/im.md) — Spectrum parts as `Float64Array`.
+- Returns a `Promise<Float64Array>` of magnitudes.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await parallelFFTMagnitude(re, im)` gives the magnitude of each bin.
+```
+
+## See Also
+
+`parallelFFTPower`.

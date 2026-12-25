@@ -17,3 +17,23 @@ periodogram(samples: VectorMatrix, options?: PeriodogramOptions): { psd: number[
 
 **See Also:** [`fft2d`](../f-1/fft2d.md) · [`fft2dAsync`](../f-1/fft2dAsync.md) · [`fourier`](../f-1/fourier.md) · [`hilbertTransform`](../h-3/hilbertTransform.md) · [`invFourier`](../i-1/invFourier.md) · [`spectrogram`](../s-2/spectrogram.md)
 <!-- END GENERATED -->
+
+Power spectral density by the periodogram of the whole signal.
+
+## Details
+
+- `samples` — Signal.
+- `options` — Window, `nfft`, and scaling options.
+- Returns `{ psd, frequencies }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+periodogram([1, 2, 3]).psd.length; // => 3
+```
+
+## See Also
+
+`welchPSD` averages segments.

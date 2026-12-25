@@ -16,3 +16,23 @@ resample(samples: VectorMatrix, newRate: number, oldRate?: number, opts?: Resamp
 ```
 
 <!-- END GENERATED -->
+
+Resample a signal to a new rate, by Fourier resampling or anti-aliased polyphase FIR.
+
+## Details
+
+- `samples` — Signal.
+- `newRate` — Target rate (or length in the 2-arg form).
+- `oldRate`, `opts` — source rate and `{ method: 'linear' | 'poly' }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+resample([1, 2, 3, 4], 2).length; // => 2
+```
+
+## See Also
+
+`hilbertTransform`.

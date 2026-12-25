@@ -17,3 +17,22 @@ goertzel(samples: VectorMatrix, targetFreq: number, sampleRate: number): number
 
 **See Also:** [`bartlettPSD`](../b-1/bartlettPSD.md) · [`chirpZTransform`](../c-2/chirpZTransform.md) · [`multiTaperPSD`](../m-2/multiTaperPSD.md) · [`welchPSD`](../w-z/welchPSD.md)
 <!-- END GENERATED -->
+
+Goertzel power `|X[k]|^2` at a single frequency.
+
+## Details
+
+- `samples` — Signal.
+- `targetFreq`, `sampleRate` — Frequency and rate defining the bin.
+
+## Examples
+
+### Basic Examples
+
+```ts
+goertzel([1, 2, 3], 1, 2); // => 36
+```
+
+## See Also
+
+`chirpZTransform` evaluates many bins.

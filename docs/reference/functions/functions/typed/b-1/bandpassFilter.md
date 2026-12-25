@@ -17,3 +17,23 @@ bandpassFilter(samples: VectorMatrix, low: number, high: number, order?: number)
 
 **See Also:** [`highpassFilter`](../h-3/highpassFilter.md) · [`lowpassFilter`](../l-4/lowpassFilter.md)
 <!-- END GENERATED -->
+
+Bandpass FIR filter between two cutoffs.
+
+## Details
+
+- `samples` — Signal.
+- `low`, `high` — Normalized band edges.
+- [`order`](../o/order.md) — Filter order.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bandpassFilter([1, 2, 3], 0.1, 0.4, 2).length; // => 3
+```
+
+## See Also
+
+`lowpassFilter`.

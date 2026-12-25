@@ -17,3 +17,23 @@ lowpassFilter(samples: VectorMatrix, cutoff: number, order?: number): OutputMatr
 
 **See Also:** [`bandpassFilter`](../b-1/bandpassFilter.md) · [`highpassFilter`](../h-3/highpassFilter.md)
 <!-- END GENERATED -->
+
+Lowpass FIR filter by windowed sinc.
+
+## Details
+
+- `samples` — Signal.
+- `cutoff` — Normalized cutoff in `(0, 1)` of the Nyquist interval.
+- [`order`](../o/order.md) — Filter order (taps).
+
+## Examples
+
+### Basic Examples
+
+```ts
+lowpassFilter([1, 2, 3], 0.2, 3).length; // => 3
+```
+
+## See Also
+
+`highpassFilter` and `bandpassFilter`.

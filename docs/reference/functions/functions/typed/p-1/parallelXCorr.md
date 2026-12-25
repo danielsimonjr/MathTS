@@ -20,3 +20,22 @@ function parallelXCorr(...args: unknown[]): Promise<Float64Array<ArrayBufferLike
 
 **See Also:** [`autoCorrelation`](../a-2/autoCorrelation.md) · [`crossCorrelation`](../c-4/crossCorrelation.md) · [`parallelAutoCorr`](parallelAutoCorr.md) · [`parallelConv`](parallelConv.md)
 <!-- END GENERATED -->
+
+Parallel cross-correlation of two `Float64Array` signals.
+
+## Details
+
+- `x`, `h` — `Float64Array` inputs.
+- Returns a `Promise<Float64Array>`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await parallelXCorr(Float64Array.of(1, 2), Float64Array.of(1, 0))` gives [0, 1, 2].
+```
+
+## See Also
+
+`crossCorrelation`.

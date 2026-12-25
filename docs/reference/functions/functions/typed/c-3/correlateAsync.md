@@ -39,3 +39,22 @@ function correlateAsync(
 
 **See Also:** [`convolve`](convolve.md) · [`convolveAsync`](convolveAsync.md) · [`correlate`](correlate.md)
 <!-- END GENERATED -->
+
+Asynchronous cross-correlation with opt-in WebGPU FFT acceleration.
+
+## Details
+
+- `a`, `b`, `mode`, `options` — As [`correlate`](correlate.md).
+- Returns a `Promise`; equals the synchronous [`correlate`](correlate.md) result.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await correlateAsync([1, 2], [1, 1])` gives [1, 3, 2].
+```
+
+## See Also
+
+[`correlate`](correlate.md) stays synchronous.

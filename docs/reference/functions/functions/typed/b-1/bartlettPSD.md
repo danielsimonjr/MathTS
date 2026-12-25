@@ -17,3 +17,23 @@ bartlettPSD(samples: VectorMatrix, opts?: { frameLength?: i32; }): { psd: number
 
 **See Also:** [`chirpZTransform`](../c-2/chirpZTransform.md) · [`goertzel`](../g/goertzel.md) · [`multiTaperPSD`](../m-2/multiTaperPSD.md) · [`welchPSD`](../w-z/welchPSD.md)
 <!-- END GENERATED -->
+
+Bartlett (non-overlapping) power spectral density by averaged periodograms.
+
+## Details
+
+- `samples` — Signal.
+- `opts` — `{ frameLength }`.
+- Returns `{ psd, frequencies, frameLength }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bartlettPSD([1, 2, 3]).psd.length; // => 2
+```
+
+## See Also
+
+`welchPSD`.

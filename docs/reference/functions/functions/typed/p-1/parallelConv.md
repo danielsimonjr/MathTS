@@ -20,3 +20,22 @@ function parallelConv(...args: unknown[]): Promise<Float64Array<ArrayBufferLike>
 
 **See Also:** [`autoCorrelation`](../a-2/autoCorrelation.md) · [`crossCorrelation`](../c-4/crossCorrelation.md) · [`parallelAutoCorr`](parallelAutoCorr.md) · [`parallelXCorr`](parallelXCorr.md)
 <!-- END GENERATED -->
+
+Parallel 1-D convolution by the convolution theorem: `conv(x, h) = IFFT(FFT(x) * FFT(h))`.
+
+## Details
+
+- `x`, `h` — `Float64Array` inputs.
+- Returns a `Promise<Float64Array>`; the worker path runs for large inputs.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await parallelConv(Float64Array.of(1, 2), Float64Array.of(1, 1))` gives [1, 3, 2].
+```
+
+## See Also
+
+[`convolve`](../c-3/convolve.md).
