@@ -66,9 +66,13 @@ const END = '<!-- END GENERATED -->';
  * `core/error`, `core/function-registry` and `core/typed-function` joining this list
  * (#3020); `core/factory-substrate`, `core/numeric` and `core/types` already sat in it, and
  * the wave-7 inventory adds the package-root surface (see {@link PUBLIC_API_ONLY_CATEGORIES}).
- * Wave 7 also fixes the listed-name gate of the statistics categories: a wave-6 statistics
- * record whose public listing sits under `@danielsimonjr/mathts-functions` now pages through
- * the functions-export set (see {@link selectedFunctions}).
+ * The `autograd/(root)` pair joins both {@link CATEGORIES} and
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the AD entry points `derivative`,
+ * `forwardDiagonalGrad`, `forwardGrad`, `grad`, `jacobian`, `reverseGrad` and `valueAndGrad`
+ * are exported only by the package root (#3020). Wave 7 also fixes the listed-name gate of
+ * the statistics categories: a wave-6 statistics record whose public listing sits under
+ * `@danielsimonjr/mathts-functions` now pages through the functions-export set (see
+ * {@link selectedFunctions}).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -159,6 +163,7 @@ export const CATEGORIES = [
   'core/error',
   'core/function-registry',
   'core/typed-function',
+  'autograd/(root)',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -249,14 +254,17 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * its four pairs `(root)`, `backends`, `operations` and `types` — and, from the gpu lane's
  * merge (#3086), the `gpu` package root, whose 18 records are package-root-only (the gpu
  * package ships no `functions` export). Wave 7 also lists the seven `core` pairs that carry
- * the package-root-only surface of `@danielsimonjr/mathts-core` (#3020), and the two
- * `statistics` pairs that the `@danielsimonjr/mathts-statistics/kernels` subpath re-exports:
- * the wave-7 inventory recorded the quantile/numeric kernels of `statistics/(root)` and the
- * Kendall and moment cores of `statistics/descriptive-measures` with only the package-root
- * surface (their names sit in the `kernels` section of `docs/api/API.md` rather than in the
- * section of the base package). A package-root-only record of one of these pairs takes a
- * page only when `docs/api/API.md` lists the name for the record's package root (see
- * {@link selectedFunctions}), because these pages are authored for the package-root export
+ * the package-root-only surface of `@danielsimonjr/mathts-core` (#3020), the `autograd`
+ * package root, whose AD entry points `derivative`, `forwardDiagonalGrad`, `forwardGrad`,
+ * `grad`, `jacobian`, `reverseGrad` and `valueAndGrad` are listed only under the
+ * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`, and the two `statistics`
+ * pairs that the `@danielsimonjr/mathts-statistics/kernels` subpath re-exports: the wave-7
+ * inventory recorded the quantile/numeric kernels of `statistics/(root)` and the Kendall and
+ * moment cores of `statistics/descriptive-measures` with only the package-root surface
+ * (their names sit in the `kernels` section of `docs/api/API.md` rather than in the section
+ * of the base package). A package-root-only record of one of these pairs takes a page only
+ * when `docs/api/API.md` lists the name for the record's package root, because these pages
+ * are authored for the package-root export
  * set. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES} and the still-unlinked gate of
  * {@link pagePairIndex}, and it keeps the functions-export coverage its earlier wave gave
@@ -290,6 +298,7 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'core/numeric',
   'core/typed-function',
   'core/types',
+  'autograd/(root)',
   'statistics/(root)',
   'statistics/descriptive-measures',
 ]);
