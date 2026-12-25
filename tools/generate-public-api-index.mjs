@@ -256,8 +256,16 @@ export function docPageFallbackNames(docText) {
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
-/** Page-path prefixes of the package-root-paged surfaces (see PACKAGE_ROOT_PAGED_CATEGORIES). */
-const PACKAGE_ROOT_PAGE_PREFIXES = [...PACKAGE_ROOT_PAGED_CATEGORIES].map((pair) => `${pair}/`);
+/**
+ * Page-path prefixes of the wave-7 plot package-root surface (the plot pairs of
+ * PACKAGE_ROOT_PAGED_CATEGORIES). These are the newest pages: the guard below stops their
+ * rows' names from claiming existing detail links of other packages. The `gpu/(root)` pages
+ * stay outside the guard — they landed on `main` with their own verified link behavior.
+ */
+const PACKAGE_ROOT_PAGE_PREFIXES = [...PACKAGE_ROOT_PAGED_CATEGORIES]
+  // (root) is the record's pseudo-category — its pages are the wave-6/7 gpu root pages.
+  .filter((pair) => pair !== 'gpu/(root)')
+  .map((pair) => `${pair}/`);
 
 /** Does a page path (page-index relative) sit under a package-root-paged surface? */
 function isPackageRootPage(rel) {
