@@ -52,9 +52,12 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root. Wave 7 pages the unit-system categories of `core` (`types` and
- * `type-guards`) through the package-root surface (#3020). Add a new pair to extend the
- * pages to another category.
+ * `gpu` package root. Add a new pair to extend the pages to another category.
+ *
+ * Wave 7 pages the package-root surface (#3020): the unit-system categories of `core`
+ * (`types` and `type-guards`) join {@link PACKAGE_ROOT_PAGED_CATEGORIES}, and the
+ * `gpu/(root)` pair, which wave 6 added to the list, now pages its package-root records
+ * through the same set. Add a new pair to extend the pages to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -226,17 +229,18 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
- *
- * Wave 7 adds the unit-system categories of `core` (#3020): the 31 exact-scale, SI-dimension
- * and unit-table functions of `core/types` and the `isUnitValue` alias of `core/type-guards`
- * sit only on the package roots of `@danielsimonjr/mathts-core` and `@danielsimonjr/mathts-units`,
- * so their records carry `surfaces.packageRoot` and nothing else. The gate reads the names
- * `docs/api/API.md` lists under the record's own package; each of these names is listed there
- * for `@danielsimonjr/mathts-core`, which the `/units` entry re-exports.
+ * that page would have no link to it. Wave 7 adds the unit-system categories of `core` and
+ * the `gpu` package root (#3020): the 31 exact-scale, SI-dimension and unit-table functions
+ * of `core/types` and the `isUnitValue` alias of `core/type-guards` sit only on the package
+ * roots of `@danielsimonjr/mathts-core` and `@danielsimonjr/mathts-units`, and the `gpu`
+ * records — the gpu package ships no `functions` export — sat only on its package root. A
+ * pair in this set also keeps the listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['core/types', 'core/type-guards']);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'core/type-guards',
+  'core/types',
+  'gpu/(root)',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
