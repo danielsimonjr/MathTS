@@ -22,7 +22,7 @@ The list of values produced by applying a function `n` times, starting with the 
 ## Details
 
 - `fn` — Function to iterate.
-- [`value`](../../../core/types/t-v/value.md) — Initial value.
+- [`value`](../../../core/types/s-v/value.md) — Initial value.
 - `n` — Iteration count.
 
 ## Examples
