@@ -90,6 +90,7 @@ export const CATEGORIES = [
   'functions/control',
   'functions/special',
   'functions/image',
+  'functions/cas',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */

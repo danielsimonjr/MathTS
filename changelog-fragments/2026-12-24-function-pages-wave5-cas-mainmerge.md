@@ -1,0 +1,3 @@
+### Changed
+
+- **Merge the wave 5 image pages into the wave 5 cas branch (#3020):** `docs/function-pages-wave5-cas` merged `origin/main` (`99332837`, #3076) — 368 image pages under `docs/reference/functions/functions/image/` — keeping both categories in the generator category list and its per-category count test (`functions/image` 368, `functions/cas` 418). The layout allowlist was merged per key with no path from main dropped: the duplicate `"m"` and `"r"` baseline keys became single entries covering `functions/cas`, `functions/image` and `statistics/families`, and the `i-1`/`i-2` reasons name all five categories. `docs/api/API.md` regenerated (12,435 entries). No page content changed.
