@@ -16,3 +16,29 @@ histogramdd(sample: ArrayOpsInput, bins: number | readonly AxisBins[] = 10, opti
 
 **See Also:** [`BinLists`](../b-1/BinLists.md) · [`bincount`](../b-1/bincount.md) · [`digitize`](../d-1/digitize.md) · [`histogram2d`](histogram2d.md) · [`histogramBinEdges`](histogramBinEdges.md)
 <!-- END GENERATED -->
+
+N-D histogram of paired samples (`numpy.histogramdd`).
+
+## Details
+
+- `sample` — N rows of one N-D coordinate each.
+- `bins` — Bin count or per-axis spec list.
+- Returns the counts and the edges of every axis.
+
+## Examples
+
+### Basic Examples
+
+```ts
+histogramdd(
+  [
+    [0, 0],
+    [1, 1],
+  ],
+  1
+).counts; // => [[1]]
+```
+
+## See Also
+
+[`histogram2d`](histogram2d.md) is the 2-D special case.

@@ -16,3 +16,24 @@ diagIndicesFrom(a: ArrayOpsInput): number[][]
 
 **See Also:** [`diagIndices`](diagIndices.md) · [`ind2sub`](../i-1/ind2sub.md) · [`ix`](../i-2/ix.md) · [`maskIndices`](../m-1/maskIndices.md) · [`ravelMultiIndex`](../r-1/ravelMultiIndex.md) · [`sub2ind`](../s-3/sub2ind.md) · [`trilIndices`](../t-1/trilIndices.md) · [`trilIndicesFrom`](../t-1/trilIndicesFrom.md)
 <!-- END GENERATED -->
+
+Main-diagonal indices from the shape of an array (`numpy.diag_indices_from`).
+
+## Details
+
+- `a` — 2-D square array.
+
+## Examples
+
+### Basic Examples
+
+```ts
+diagIndicesFrom([
+  [1, 0],
+  [0, 4],
+]); // => [[0, 1], [0, 1]]
+```
+
+## See Also
+
+`diagIndices` takes the size directly.

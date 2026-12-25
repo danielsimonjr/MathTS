@@ -16,3 +16,22 @@ digitize(x: ArrayOpsInput, bins: readonly number[] | Float64Array, options: bool
 
 **See Also:** [`BinLists`](../b-1/BinLists.md) · [`bincount`](../b-1/bincount.md) · [`histogram2d`](../h-3/histogram2d.md) · [`histogramBinEdges`](../h-3/histogramBinEdges.md) · [`histogramdd`](../h-3/histogramdd.md)
 <!-- END GENERATED -->
+
+Bin index of each element against an edge list (`numpy.digitize`).
+
+## Details
+
+- `x` — Data values.
+- `bins` — Sorted 1-D edge array; the result counts the edges a value exceeds.
+
+## Examples
+
+### Basic Examples
+
+```ts
+digitize([0.5, 2.5], [1, 2]); // => [0, 2]
+```
+
+## See Also
+
+`BinLists` groups, `histogramBinEdges` gives edges.

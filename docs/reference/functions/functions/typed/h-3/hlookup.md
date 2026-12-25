@@ -16,3 +16,32 @@ hlookup(z: LookupKey, a: ArrayOpsInput, row: number, options?: LookupOptions): u
 
 **See Also:** [`lookup`](../l-4/lookup.md) · [`match`](../m-1/match.md) · [`vlookup`](../u-v/vlookup.md)
 <!-- END GENERATED -->
+
+Search the first row of a matrix and return another row in the same columns (Mathcad [`hlookup`](hlookup.md)).
+
+## Details
+
+- [`value`](../../../core/types/t-v/value.md) — Value to find; comparison is exact unless `tol` is given.
+- `table` — 2-D matrix.
+- `row` — 0-based row whose entries return.
+- Returns the array of all matches; a missing value reports an error.
+
+## Examples
+
+### Basic Examples
+
+```ts
+hlookup(
+  1,
+  [
+    [1, 10],
+    [5, 8],
+    [3, 6],
+  ],
+  2
+); // => [3]
+```
+
+## See Also
+
+[`vlookup`](../u-v/vlookup.md) searches the first column.

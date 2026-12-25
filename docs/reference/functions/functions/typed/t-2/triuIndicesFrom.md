@@ -16,3 +16,24 @@ triuIndicesFrom(a: ArrayOpsInput, k = 0): [rows: number[], columns: number[]]
 
 **See Also:** [`diagIndices`](../d-1/diagIndices.md) · [`diagIndicesFrom`](../d-1/diagIndicesFrom.md) · [`ind2sub`](../i-1/ind2sub.md) · [`ix`](../i-2/ix.md) · [`maskIndices`](../m-1/maskIndices.md) · [`ravelMultiIndex`](../r-1/ravelMultiIndex.md) · [`sub2ind`](../s-3/sub2ind.md) · [`trilIndices`](../t-1/trilIndices.md)
 <!-- END GENERATED -->
+
+Upper-triangle indices from the shape of an array (`numpy.triu_indices_from`).
+
+## Details
+
+- `a` — 2-D array.
+
+## Examples
+
+### Basic Examples
+
+```ts
+triuIndicesFrom([
+  [1, 2],
+  [3, 4],
+]); // => [[0, 1], [1, 1]]
+```
+
+## See Also
+
+`triuIndices` takes the sizes directly.

@@ -16,3 +16,31 @@ vlookup(z: LookupKey, a: ArrayOpsInput, column: number, options?: LookupOptions)
 
 **See Also:** [`hlookup`](../h-3/hlookup.md) · [`lookup`](../l-4/lookup.md) · [`match`](../m-1/match.md)
 <!-- END GENERATED -->
+
+Search the first column of a matrix and return another column in the same rows (Mathcad [`vlookup`](vlookup.md)).
+
+## Details
+
+- [`value`](../../../core/types/t-v/value.md) — Value to find.
+- `table` — 2-D matrix.
+- `col` — 0-based column whose entries return.
+
+## Examples
+
+### Basic Examples
+
+```ts
+vlookup(
+  1,
+  [
+    [1, 10],
+    [5, 8],
+    [3, 6],
+  ],
+  1
+); // => [10]
+```
+
+## See Also
+
+[`hlookup`](../h-3/hlookup.md) searches the first row.

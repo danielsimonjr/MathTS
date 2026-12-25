@@ -16,3 +16,21 @@ ravelMultiIndex(multiIndex: readonly ArrayOpsInput[], dims: number | readonly nu
 
 **See Also:** [`diagIndices`](../d-1/diagIndices.md) · [`diagIndicesFrom`](../d-1/diagIndicesFrom.md) · [`ind2sub`](../i-1/ind2sub.md) · [`ix`](../i-2/ix.md) · [`maskIndices`](../m-1/maskIndices.md) · [`sub2ind`](../s-3/sub2ind.md) · [`trilIndices`](../t-1/trilIndices.md) · [`trilIndicesFrom`](../t-1/trilIndicesFrom.md)
 <!-- END GENERATED -->
+
+Multi-index tuple to flat index (`numpy.ravel_multi_index`).
+
+## Details
+
+- `multiIndex` — One index array per axis (NumPy 0-based).
+
+## Examples
+
+### Basic Examples
+
+```ts
+ravelMultiIndex([0, 1], [2, 2]); // => 1
+```
+
+## See Also
+
+`unravelIndex` inverts it.

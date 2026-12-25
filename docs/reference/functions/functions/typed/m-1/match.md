@@ -16,3 +16,22 @@ match(z: LookupKey, a: ArrayOpsInput, options?: LookupOptions): number[] | [row:
 
 **See Also:** [`hlookup`](../h-3/hlookup.md) · [`lookup`](../l-4/lookup.md) · [`vlookup`](../u-v/vlookup.md)
 <!-- END GENERATED -->
+
+Positions of a value in a vector or matrix (Mathcad [`match`](match.md)).
+
+## Details
+
+- [`value`](../../../core/types/t-v/value.md) — Value to find.
+- `data` — Vector or matrix searched in full.
+
+## Examples
+
+### Basic Examples
+
+```ts
+match(5, [1, 5, 3]); // => [1]
+```
+
+## See Also
+
+[`lookup`](../l-4/lookup.md) returns the mapped values.
