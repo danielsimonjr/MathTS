@@ -16,3 +16,22 @@ complexityFunction(expr: string): number
 
 **See Also:** [`excludedForms`](../e-1/excludedForms.md) · [`generateConditions`](../g/generateConditions.md) · [`timeConstraint`](../t-1/timeConstraint.md) · [`transformationFunctions`](../t-1/transformationFunctions.md)
 <!-- END GENERATED -->
+
+Numeric complexity measure of an expression, used to decide which simplification form is simplest.
+
+## Details
+
+- `expr` — Expression string.
+- Lower values mean simpler forms; the value counts expression size, nesting and call factors.
+
+## Examples
+
+### Basic Examples
+
+```ts
+complexityFunction('x^2 + sin(x)*y'); // => 21
+```
+
+## See Also
+
+`fullSimplify` uses this measure to pick its result.

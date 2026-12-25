@@ -16,3 +16,26 @@ withAssumptions<T>(local: AssumptionInput, fn: () => T): T
 
 **See Also:** [`assumptionsOf`](../a-2/assumptionsOf.md)
 <!-- END GENERATED -->
+
+Run a callback with temporary local assumptions active, restoring the previous assumption state afterwards.
+
+## Details
+
+- `local` — Temporary assumptions, as a string, an array of strings, or a record of target to property or domain.
+- `fn` — Callback to execute under those assumptions.
+- The assumptions are added on top of the current store; when `fn` returns (or throws), the previous state is restored, so nothing leaks after the call.
+- Returns the value `fn` returned.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const props = withAssumptions({ x: 'positive' }, () => assumptionsOf('x'));
+props.has('real'); // => true
+assumptionsOf('x').has('real'); // => false
+```
+
+## See Also
+
+`assumptionsOf` gives the effective set under the same input form.

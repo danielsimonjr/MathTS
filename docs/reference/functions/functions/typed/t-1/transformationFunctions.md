@@ -16,3 +16,22 @@ transformationFunctions(...fns: TransformationStep[]): TransformationFunctionsSp
 
 **See Also:** [`complexityFunction`](../c-3/complexityFunction.md) · [`excludedForms`](../e-1/excludedForms.md) · [`generateConditions`](../g/generateConditions.md) · [`timeConstraint`](timeConstraint.md)
 <!-- END GENERATED -->
+
+Control the candidate rewrites tried by `casSimplify` and `fullSimplify` (Mathematica `TransformationFunctions` option).
+
+## Details
+
+- `functions` — `'automatic'` (keeps the built-in rules alongside the custom ones) or custom rewriter functions; a value that is neither throws a `TypeError`.
+- Returns a `TransformationFunctions` specification to pass as an option.
+
+## Examples
+
+### Basic Examples
+
+```ts
+transformationFunctions('automatic'); // => { kind: 'TransformationFunctions', functions: ['automatic'] }
+```
+
+## See Also
+
+`excludedForms` protects subexpressions instead.
