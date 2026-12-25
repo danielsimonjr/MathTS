@@ -149,6 +149,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 3,
+  'expression/node': 12,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -170,7 +171,15 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport ||
+          (r.surfaces.packageRoot === true &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -567,10 +576,10 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories and the wave-7 package-root pair.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  ok(PACKAGE_ROOT_PAGED_CATEGORIES.has('expression/node'));
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -583,6 +592,24 @@ test('a package-root record outside CATEGORIES is not paged', () => {
   } finally {
     PACKAGE_ROOT_PAGED_CATEGORIES.delete('tensor/math');
   }
+});
+
+test('the wave-7 expression/node pair pages the parser re-exports', () => {
+  // The four parser-re-exported operator helpers carry the package-root surface only, and
+  // docs/api/API.md lists them under the record's own @danielsimonjr/mathts-expression
+  // section as well as under @danielsimonjr/mathts-parser, so the listed-name gate of the
+  // record's own package selects them and the page index links them from the parser
+  // section by their unique name.
+  const reExports = ['getAssociativity', 'getOperator', 'getPrecedence', 'isAssociativeWith'];
+  const selected = selectedFunctions(loadInventory()).filter((r) => reExports.includes(r.name));
+  deepEqual(
+    selected.map((r) => r.name).sort(),
+    reExports.slice().sort()
+  );
+  ok(selected.every((r) => r.package === 'expression' && r.category === 'node'));
+  ok(
+    selected.every((r) => r.surfaces.packageRoot === true && r.surfaces.functionsExport !== true)
+  );
 });
 
 test('surfacesLine states the package root only when it is the sole surface', () => {
@@ -739,7 +766,8 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     (r) => !PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
-  // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // the leftovers categories (143) sit outside the public-only set, and the wave-7
+  // expression/node pair is outside it too (12 pages). The stats-a categories
+  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 + 12 = 5694.
+  equal(outside.length, 5694);
 });
