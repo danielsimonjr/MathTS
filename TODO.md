@@ -9,6 +9,7 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
+- [x] 2026-12-24 · #3020 phase 3 wave 5. Mathematica-style reference pages for `functions/numeric` (417 pages; 1,867 total under `docs/reference/functions/`) under `docs/reference/functions/functions/numeric/`. The generator now covers `functions/numeric` and excludes its three `create*` DI-factory records (`createMesh`, `createOptimProblem`, `createSpace`) at selection time, pinned by unit tests. Every page's Details is grounded in the real implementation, and every `// =>` value was computed against the built packages and checked by the doc-test at 1e-12 tolerance; the layout allowlist gained the numeric `i` bucket path. Gates: generator tests 18/18, doc-test pass, async-samples 28/28, `docs:code-check` 0 MUST, cast budget 0, layout 0 errors, generator `--check`, API index `--check`, prettier and oxlint clean.
 - [x] 2026-12-24 · #3020 phase 3 wave 5 See Also fix. Every `functions/cas` page (418)
       now ends its See Also section like the earlier waves: `## See Also` on its own line,
       a blank line, then the same links as real Markdown links (``[`name`](path)``) so

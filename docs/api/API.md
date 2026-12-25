@@ -3242,355 +3242,355 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 - [`AAA`](functions.md) · class · `new (z: SplineVectorInput, values: SplineVectorInput, options: AAAOptions = {})`
 - [`accuracy`](../reference/functions/core/numeric/a-s/accuracy.md) · function · `(x: PrecisionInput): number`
-- [`Adams`](functions.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number } = {}): MathcadOdeResult`
-- [`AdamsBDF`](functions.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number; jac?: SolveIvpOptions['jac']; } = {}): MathcadOdeResult`
+- [`Adams`](../reference/functions/functions/numeric/a/Adams.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number } = {}): MathcadOdeResult`
+- [`AdamsBDF`](../reference/functions/functions/numeric/a/AdamsBDF.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number; jac?: SolveIvpOptions['jac']; } = {}): MathcadOdeResult`
 - [`Akima1DInterpolator`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, options: Akima1DOptions | 'akima' | 'makima' = {})`
-- [`anderson`](functions.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: AndersonOptions & { fullOutput?: false }): number[]`
-- [`aptknt`](functions.md) · function · `(tau: SplineVectorInput, k: number): number[]`
-- [`augknt`](functions.md) · function · `(breaks: SplineVectorInput, k: number, mults: number | SplineVectorInput = 1): number[]`
-- [`aveknt`](functions.md) · function · `(t: SplineVectorInput, k: number): number[]`
-- [`barycentric_interpolate`](functions.md) · function · `(xi: SplineVectorInput, yi: SplineVectorInput, x: number, options?: BarycentricOptions): number`
+- [`anderson`](../reference/functions/functions/numeric/a/anderson.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: AndersonOptions & { fullOutput?: false }): number[]`
+- [`aptknt`](../reference/functions/functions/numeric/a/aptknt.md) · function · `(tau: SplineVectorInput, k: number): number[]`
+- [`augknt`](../reference/functions/functions/numeric/a/augknt.md) · function · `(breaks: SplineVectorInput, k: number, mults: number | SplineVectorInput = 1): number[]`
+- [`aveknt`](../reference/functions/functions/numeric/a/aveknt.md) · function · `(t: SplineVectorInput, k: number): number[]`
+- [`barycentric_interpolate`](../reference/functions/functions/numeric/b-1/barycentric_interpolate.md) · function · `(xi: SplineVectorInput, yi: SplineVectorInput, x: number, options?: BarycentricOptions): number`
 - [`BarycentricInterpolator`](functions.md) · class · `new (xi: SplineVectorInput, yi?: SplineVectorInput)`
-- [`basinhopping`](functions.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: BasinhoppingOptions = {}): OptimizeResult`
-- [`bayesianMaximization`](functions.md) · function · `(f: (x: number[]) => number, boundsInput: BoxBoundsInput, opts: BayesianOptOptions = {}): BayesianMaximizationObject`
-- [`BayesianMaximization`](functions.md) · function · `(f: (x: number[]) => number, boundsInput: BoxBoundsInput, opts?: BayesianOptOptions): BayesianMaximizationObject`
+- [`basinhopping`](../reference/functions/functions/numeric/b-1/basinhopping.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: BasinhoppingOptions = {}): OptimizeResult`
+- [`bayesianMaximization`](../reference/functions/functions/numeric/b-1/bayesianMaximization-2.md) · function · `(f: (x: number[]) => number, boundsInput: BoxBoundsInput, opts: BayesianOptOptions = {}): BayesianMaximizationObject`
+- [`BayesianMaximization`](../reference/functions/functions/numeric/b-1/BayesianMaximization.md) · function · `(f: (x: number[]) => number, boundsInput: BoxBoundsInput, opts?: BayesianOptOptions): BayesianMaximizationObject`
 - [`BayesianMaximizationObject`](functions.md) · class · `new (init: { maximumPoint: number[]; maximumValue: number; configurations: number[][]; evaluationValues: number[]; iterations: number; predictor: (x: readonly number[]) => GpPrediction; })`
-- [`bayesianMinimization`](functions.md) · function · `(f: (x: number[]) => number, boundsInput: BoxBoundsInput, opts: BayesianOptOptions = {}): BayesianMinimizationObject`
-- [`BayesianMinimization`](functions.md) · function · `(f: (x: number[]) => number, boundsInput: BoxBoundsInput, opts?: BayesianOptOptions): BayesianMinimizationObject`
+- [`bayesianMinimization`](../reference/functions/functions/numeric/b-1/bayesianMinimization-2.md) · function · `(f: (x: number[]) => number, boundsInput: BoxBoundsInput, opts: BayesianOptOptions = {}): BayesianMinimizationObject`
+- [`BayesianMinimization`](../reference/functions/functions/numeric/b-1/BayesianMinimization.md) · function · `(f: (x: number[]) => number, boundsInput: BoxBoundsInput, opts?: BayesianOptOptions): BayesianMinimizationObject`
 - [`BayesianMinimizationObject`](functions.md) · class · `new (init: { minimumPoint: number[]; minimumValue: number; configurations: number[][]; evaluationValues: number[]; iterations: number; predictor: (x: readonly number[]) => GpPrediction; })`
-- [`BernsteinBasis`](functions.md) · function · `(d: number, n: number, x: number): number`
+- [`BernsteinBasis`](../reference/functions/functions/numeric/b-1/BernsteinBasis.md) · function · `(d: number, n: number, x: number): number`
 - [`BezierSurface`](functions.md) · class · `new (controlPoints: readonly (readonly (readonly number[])[])[], options: BezierSurfaceOptions = {})`
-- [`bfgs`](functions.md) · function · `(f: (x: number[]) => number, initial: ScientificVector, opts: BfgsOptions = {}): BfgsResult`
+- [`bfgs`](../reference/functions/functions/numeric/b-1/bfgs.md) · function · `(f: (x: number[]) => number, initial: ScientificVector, opts: BfgsOptions = {}): BfgsResult`
 - [`BFGS`](functions.md) · class · `new (opts: BfgsStrategyOptions = {})`
-- [`bicgstab`](functions.md) · function · `(input: LinearOperatorInput, rhs: ScientificVector, opts?: KrylovOptions): KrylovResult`
-- [`Bicubic2D`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, M: readonly (readonly number[])[]): RectBivariateSpline`
-- [`Binterp`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, options?: BinterpOptions): BinterpResult`
-- [`bisect`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: BracketRootFinderOptions & { fullOutput?: false }): number`
-- [`bisplev`](functions.md) · function · `(x: number, y: number, tck: BivariateTckInput, dx?: number, dy?: number): number`
-- [`bisplrep`](functions.md) · function · `(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], z: SplineVectorInput | readonly (readonly number[])[], options: BisplrepOptions = {}): BivariateBSplineTuple`
+- [`bicgstab`](../reference/functions/functions/numeric/b-1/bicgstab.md) · function · `(input: LinearOperatorInput, rhs: ScientificVector, opts?: KrylovOptions): KrylovResult`
+- [`Bicubic2D`](../reference/functions/functions/numeric/b-1/Bicubic2D.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, M: readonly (readonly number[])[]): RectBivariateSpline`
+- [`Binterp`](../reference/functions/functions/numeric/b-1/Binterp.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, options?: BinterpOptions): BinterpResult`
+- [`bisect`](../reference/functions/functions/numeric/b-1/bisect.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: BracketRootFinderOptions & { fullOutput?: false }): number`
+- [`bisplev`](../reference/functions/functions/numeric/b-1/bisplev.md) · function · `(x: number, y: number, tck: BivariateTckInput, dx?: number, dy?: number): number`
+- [`bisplrep`](../reference/functions/functions/numeric/b-1/bisplrep.md) · function · `(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], z: SplineVectorInput | readonly (readonly number[])[], options: BisplrepOptions = {}): BivariateBSplineTuple`
 - [`BivariateSpline`](functions.md) · class · `new (tx: SplineVectorInput, ty: SplineVectorInput, c: SplineVectorInput, kx: number, ky: number, residual = 0)`
 - [`Bounds`](functions.md) · class · `new (lb: LimitInput = -Infinity, ub: LimitInput = Infinity, keepFeasible = false)`
 - [`BPoly`](functions.md) · class · `new (c: readonly (readonly number[])[], x: SplineVectorInput, extrapolate: ExtrapolateMode = true)`
-- [`bracket`](functions.md) · function · `(f: (x: number) => number, xa = 0.0, xb = 1.0, opts: BracketOptions = {}): BracketResult`
-- [`bracketMinimum`](functions.md) · function · `(f: (x: number, index: number) => number, xm0Input: number | readonly number[], opts: BracketMinimumOptions = {}): BracketMinimumResult`
-- [`bracketRoot`](functions.md) · function · `(f: (x: number, index: number) => number, xl0Input: number | readonly number[], opts: BracketRootOptions = {}): BracketRootResult`
-- [`brenth`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: BracketRootFinderOptions & { fullOutput?: false }): number`
-- [`brk2knt`](functions.md) · function · `(breaks: SplineVectorInput, mults: number | SplineVectorInput): number[]`
-- [`broyden1`](functions.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NonlinSolverOptions & { fullOutput?: false }): number[]`
-- [`broyden2`](functions.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NonlinSolverOptions & { fullOutput?: false }): number[]`
+- [`bracket`](../reference/functions/functions/numeric/b-1/bracket.md) · function · `(f: (x: number) => number, xa = 0.0, xb = 1.0, opts: BracketOptions = {}): BracketResult`
+- [`bracketMinimum`](../reference/functions/functions/numeric/b-1/bracketMinimum.md) · function · `(f: (x: number, index: number) => number, xm0Input: number | readonly number[], opts: BracketMinimumOptions = {}): BracketMinimumResult`
+- [`bracketRoot`](../reference/functions/functions/numeric/b-1/bracketRoot.md) · function · `(f: (x: number, index: number) => number, xl0Input: number | readonly number[], opts: BracketRootOptions = {}): BracketRootResult`
+- [`brenth`](../reference/functions/functions/numeric/b-1/brenth.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: BracketRootFinderOptions & { fullOutput?: false }): number`
+- [`brk2knt`](../reference/functions/functions/numeric/b-1/brk2knt.md) · function · `(breaks: SplineVectorInput, mults: number | SplineVectorInput): number[]`
+- [`broyden1`](../reference/functions/functions/numeric/b-1/broyden1.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NonlinSolverOptions & { fullOutput?: false }): number[]`
+- [`broyden2`](../reference/functions/functions/numeric/b-1/broyden2.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NonlinSolverOptions & { fullOutput?: false }): number[]`
 - [`BroydenFirst`](functions.md) · class · `new (opts: BroydenFirstOptions = {})`
-- [`brute`](functions.md) · function · `(f: (x: number[]) => number, ranges: readonly GridRange[], opts: BruteOptions = {}): BruteResult`
+- [`brute`](../reference/functions/functions/numeric/b-1/brute.md) · function · `(f: (x: number[]) => number, ranges: readonly GridRange[], opts: BruteOptions = {}): BruteResult`
 - [`BSpline`](functions.md) · class · `new (t: SplineVectorInput, c: SplineVectorInput, k: number, extrapolate: ExtrapolateMode = true)`
 - [`BSplineCurve`](functions.md) · class · `new (t: SplineVectorInput, c: readonly SplineVectorInput[], k: number, periodic = false)`
-- [`bsplineEval`](functions.md) · function · `(spline: SplineInput, xnew: number): number`
-- [`bsplineFit`](functions.md) · function · `(coordinates: SplineVector, samples: SplineVector, opts?: BSplineFitOptions): BSplineTuple`
+- [`bsplineEval`](../reference/functions/functions/numeric/b-1/bsplineEval.md) · function · `(spline: SplineInput, xnew: number): number`
+- [`bsplineFit`](../reference/functions/functions/numeric/b-1/bsplineFit.md) · function · `(coordinates: SplineVector, samples: SplineVector, opts?: BSplineFitOptions): BSplineTuple`
 - [`BSplineFunction`](functions.md) · class · `new (points: readonly (readonly number[])[], options: BSplineFunctionOptions = {})`
 - [`BSplineSurface`](functions.md) · class · `new (controlPoints: readonly (readonly (readonly number[])[])[], options: BSplineSurfaceOptions = {})`
-- [`Bulstoer`](functions.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number } = {}): MathcadOdeResult`
-- [`bvalfit`](functions.md) · function · `(v1: readonly number[], v2: readonly number[], x1: number, x2: number, xf: number, D: OdeRhs, load1: (x1: number, v1: number[]) => number[], load2: (x2: number, v2: number[]) => number[], score?: (xf: number, yLeft: number[], yRight: num...`
-- [`bvp4c`](functions.md) · function · `(odefun: (x: number, y: number[], p: number[]) => number[] | number, bcfun: (ya: number[], yb: number[], p: number[]) => number[] | number, solinit: BvpInitGuess, options: BvpOptions = {}): BvpSolution`
-- [`bvp5c`](functions.md) · function · `(odefun: (x: number, y: number[], p: number[]) => number[] | number, bcfun: (ya: number[], yb: number[], p: number[]) => number[] | number, solinit: BvpInitGuess, options: BvpOptions = {}): BvpSolution`
-- [`bvpinit`](functions.md) · function · `(x: readonly number[], yinit: number | readonly number[] | ((xi: number) => number[] | number), parameters?: readonly number[]): BvpInitGuess`
-- [`bvpxtend`](functions.md) · function · `(sol: BvpSolution | BvpInitGuess, xnew: number, extrap: 'constant' | 'linear' | 'solution' | readonly number[] | ((x: number) => number[]) = 'constant', pnew?: readonly number[]): BvpInitGuess`
-- [`care`](functions.md) · function · `<Values extends [AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, QInput: NativeMatrixInput<number[][]>, RInput: NativeMatrixInput<number[][]>, SInput?: OptionalInput, EInput?: OptionalInput]>(...args: Values...`
-- [`centeredInterval`](functions.md) · function · `(center: number, radius: number = 0): CenteredInterval`
+- [`Bulstoer`](../reference/functions/functions/numeric/b-1/Bulstoer.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs, options: { rtol?: number; atol?: number | number[]; tol?: number; maxIter?: number } = {}): MathcadOdeResult`
+- [`bvalfit`](../reference/functions/functions/numeric/b-2/bvalfit.md) · function · `(v1: readonly number[], v2: readonly number[], x1: number, x2: number, xf: number, D: OdeRhs, load1: (x1: number, v1: number[]) => number[], load2: (x2: number, v2: number[]) => number[], score?: (xf: number, yLeft: number[], yRight: num...`
+- [`bvp4c`](../reference/functions/functions/numeric/b-2/bvp4c.md) · function · `(odefun: (x: number, y: number[], p: number[]) => number[] | number, bcfun: (ya: number[], yb: number[], p: number[]) => number[] | number, solinit: BvpInitGuess, options: BvpOptions = {}): BvpSolution`
+- [`bvp5c`](../reference/functions/functions/numeric/b-2/bvp5c.md) · function · `(odefun: (x: number, y: number[], p: number[]) => number[] | number, bcfun: (ya: number[], yb: number[], p: number[]) => number[] | number, solinit: BvpInitGuess, options: BvpOptions = {}): BvpSolution`
+- [`bvpinit`](../reference/functions/functions/numeric/b-2/bvpinit.md) · function · `(x: readonly number[], yinit: number | readonly number[] | ((xi: number) => number[] | number), parameters?: readonly number[]): BvpInitGuess`
+- [`bvpxtend`](../reference/functions/functions/numeric/b-2/bvpxtend.md) · function · `(sol: BvpSolution | BvpInitGuess, xnew: number, extrap: 'constant' | 'linear' | 'solution' | readonly number[] | ((x: number) => number[]) = 'constant', pnew?: readonly number[]): BvpInitGuess`
+- [`care`](../reference/functions/functions/numeric/c-1/care.md) · function · `<Values extends [AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, QInput: NativeMatrixInput<number[][]>, RInput: NativeMatrixInput<number[][]>, SInput?: OptionalInput, EInput?: OptionalInput]>(...args: Values...`
+- [`centeredInterval`](../reference/functions/functions/numeric/c-1/centeredInterval.md) · function · `(center: number, radius: number = 0): CenteredInterval`
 - [`CenteredInterval`](functions.md) · class · `new (center: number, radius: number = 0)`
-- [`cfit`](functions.md) · function · `(type: FitType | string, coefficients: SplineVectorInput, problem: SplineVectorInput = []): CurveFitObject`
-- [`cg`](functions.md) · function · `(input: LinearOperatorInput, rhs: ScientificVector, opts?: KrylovOptions): KrylovResult`
-- [`chbpnt`](functions.md) · function · `(t: SplineVectorInput, k: number, tol = 1e-10): number[]`
-- [`checkGrad`](functions.md) · function · `(func: (x: number[]) => number, grad: (x: number[]) => number[], x0: readonly number[], opts: CheckGradOptions = {}): number`
-- [`checkGradients`](functions.md) · function · `(f: (x: number[]) => number | number[], grad: (x: number[]) => number[] | number[][], x0: readonly number[], opts: CheckGradientsOptions = {}): CheckGradientsResult`
+- [`cfit`](../reference/functions/functions/numeric/c-1/cfit.md) · function · `(type: FitType | string, coefficients: SplineVectorInput, problem: SplineVectorInput = []): CurveFitObject`
+- [`cg`](../reference/functions/functions/numeric/c-1/cg.md) · function · `(input: LinearOperatorInput, rhs: ScientificVector, opts?: KrylovOptions): KrylovResult`
+- [`chbpnt`](../reference/functions/functions/numeric/c-1/chbpnt.md) · function · `(t: SplineVectorInput, k: number, tol = 1e-10): number[]`
+- [`checkGrad`](../reference/functions/functions/numeric/c-1/checkGrad.md) · function · `(func: (x: number[]) => number, grad: (x: number[]) => number[], x0: readonly number[], opts: CheckGradOptions = {}): number`
+- [`checkGradients`](../reference/functions/functions/numeric/c-1/checkGradients.md) · function · `(f: (x: number[]) => number | number[], grad: (x: number[]) => number[] | number[][], x0: readonly number[], opts: CheckGradientsOptions = {}): CheckGradientsResult`
 - [`chop`](../reference/functions/core/numeric/a-s/chop.md) · function · `(x: number, delta?: number): number`
-- [`circulant`](functions.md) · function · `(c: Vec): number[][]`
-- [`clenshawCurtis`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, n: number): number`
+- [`circulant`](../reference/functions/functions/numeric/c-1/circulant.md) · function · `(c: Vec): number[][]`
+- [`clenshawCurtis`](../reference/functions/functions/numeric/c-1/clenshawCurtis.md) · function · `(f: (x: number) => number, a: number, b: number, n: number): number`
 - [`CloughTocher2DInterpolator`](functions.md) · class · `new (points: readonly (readonly number[])[], values: SplineVectorInput, options: CloughTocher2DOptions = {})`
-- [`companion`](functions.md) · function · `(coeffs: Vec): number[][]`
-- [`complexCos`](functions.md) · function · `(z: ComplexValue): ComplexValue`
-- [`complexOde`](functions.md) · function · `(fun: (t: number, z: Complex[], ...args: unknown[]) => OdeComplexInput[] | OdeComplexInput): ComplexOdeIntegrator`
-- [`complexSin`](functions.md) · function · `(z: ComplexValue): ComplexValue`
-- [`coneprog`](functions.md) · function · `(f: ProgramVector, cones: SecondOrderConeConstraint | readonly SecondOrderConeConstraint[], opts: ConeprogOptions = {}): ConeprogResult`
-- [`confidence`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, F: (x: number, b: number[]) => number, b: SplineVectorInput, conf = 0.95): [number, number][]`
-- [`confint`](functions.md) · function · `(fitobject: CurveFitObject | SurfaceFitObject, level = 0.95): [number[], number[]]`
-- [`conicOptimization`](functions.md) · function · `(c: ProgramVector, constraints: readonly ConicConstraint[], opts: ConicSolverOptions = {}): ConicOptimizationResult`
+- [`companion`](../reference/functions/functions/numeric/c-1/companion.md) · function · `(coeffs: Vec): number[][]`
+- [`complexCos`](../reference/functions/functions/numeric/c-1/complexCos.md) · function · `(z: ComplexValue): ComplexValue`
+- [`complexOde`](../reference/functions/functions/numeric/c-1/complexOde.md) · function · `(fun: (t: number, z: Complex[], ...args: unknown[]) => OdeComplexInput[] | OdeComplexInput): ComplexOdeIntegrator`
+- [`complexSin`](../reference/functions/functions/numeric/c-1/complexSin.md) · function · `(z: ComplexValue): ComplexValue`
+- [`coneprog`](../reference/functions/functions/numeric/c-1/coneprog.md) · function · `(f: ProgramVector, cones: SecondOrderConeConstraint | readonly SecondOrderConeConstraint[], opts: ConeprogOptions = {}): ConeprogResult`
+- [`confidence`](../reference/functions/functions/numeric/c-1/confidence.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, F: (x: number, b: number[]) => number, b: SplineVectorInput, conf = 0.95): [number, number][]`
+- [`confint`](../reference/functions/functions/numeric/c-1/confint.md) · function · `(fitobject: CurveFitObject | SurfaceFitObject, level = 0.95): [number[], number[]]`
+- [`conicOptimization`](../reference/functions/functions/numeric/c-1/conicOptimization.md) · function · `(c: ProgramVector, constraints: readonly ConicConstraint[], opts: ConicSolverOptions = {}): ConicOptimizationResult`
 - [`ConicOptimization`](functions.md) · alias · `(c: ProgramVector, constraints: readonly ConicConstraint[], opts: ConicSolverOptions = {}): ConicOptimizationResult`
-- [`convexOptimization`](functions.md) · function · `(f: SmoothInput, opts: ConvexOptimizationOptions): ConvexOptimizationResult`
+- [`convexOptimization`](../reference/functions/functions/numeric/c-1/convexOptimization.md) · function · `(f: SmoothInput, opts: ConvexOptimizationOptions): ConvexOptimizationResult`
 - [`ConvexOptimization`](functions.md) · alias · `(f: SmoothInput, opts: ConvexOptimizationOptions): ConvexOptimizationResult`
-- [`cosm`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>): ComplexMatrix`
-- [`csape`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, conds: CsapeCondition = 'complete', valconds?: readonly [number, number]): PPForm`
-- [`csapi`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): PPForm`
-- [`csaps`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, p?: number): CsapsPPForm`
-- [`cscvn`](functions.md) · function · `(points: readonly (readonly number[])[]): PPForm`
-- [`cubature`](functions.md) · function · `(f: (x: number[]) => number, a: readonly number[], b: readonly number[], opts?: CubatureOptions & { vectorized?: false }): CubatureResult<number>`
+- [`cosm`](../reference/functions/functions/numeric/c-1/cosm.md) · function · `(AInput: NativeMatrixInput<number[][]>): ComplexMatrix`
+- [`csape`](../reference/functions/functions/numeric/c-1/csape.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, conds: CsapeCondition = 'complete', valconds?: readonly [number, number]): PPForm`
+- [`csapi`](../reference/functions/functions/numeric/c-1/csapi.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): PPForm`
+- [`csaps`](../reference/functions/functions/numeric/c-1/csaps.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, p?: number): CsapsPPForm`
+- [`cscvn`](../reference/functions/functions/numeric/c-1/cscvn.md) · function · `(points: readonly (readonly number[])[]): PPForm`
+- [`cubature`](../reference/functions/functions/numeric/c-1/cubature.md) · function · `(f: (x: number[]) => number, a: readonly number[], b: readonly number[], opts?: CubatureOptions & { vectorized?: false }): CubatureResult<number>`
 - [`CubicSpline`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, options: CubicSplineOptions | CubicSplineBC = {})`
-- [`cumulativeSimpson`](functions.md) · function · `(y: readonly number[] | Float64Array, opts?: CumulativeSimpsonOptions | NDNumericInput): number[]`
-- [`curveFit`](functions.md) · function · `(f: (x: number, params: number[]) => number, xdata: readonly number[], ydata: readonly number[], p0: readonly number[], opts: CurveFitOptions = {}): CurveFitResult`
+- [`cumulativeSimpson`](../reference/functions/functions/numeric/c-1/cumulativeSimpson.md) · function · `(y: readonly number[] | Float64Array, opts?: CumulativeSimpsonOptions | NDNumericInput): number[]`
+- [`curveFit`](../reference/functions/functions/numeric/c-2/curveFit.md) · function · `(f: (x: number, params: number[]) => number, xdata: readonly number[], ydata: readonly number[], p0: readonly number[], opts: CurveFitOptions = {}): CurveFitResult`
 - [`CurveFitObject`](functions.md) · class · `new (type: FitType, coefficients: SplineVectorInput, problem: SplineVectorInput = [], statistics: FitStatistics | null = null)`
 - [`CustomStartPointSet`](functions.md) · class · `new (points: readonly (readonly number[])[])`
-- [`dare`](functions.md) · function · `<Values extends [AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, QInput: NativeMatrixInput<number[][]>, RInput: NativeMatrixInput<number[][]>, SInput?: OptionalInput, EInput?: OptionalInput]>(...args: Values...`
-- [`datastats`](functions.md) · function · `(x: SplineVectorInput): DataStatsSummary`
-- [`dblquad`](functions.md) · function · `(f: (y: number, x: number) => number, ax: number, bx: number, gy: Limit1, hy: Limit1, opts?: QuadOptions): QuadResult`
-- [`ddensd`](functions.md) · function · `(ddefun: (t: number, y: number[], ydel: number[][], ypdel: number[][]) => number[] | number, dely: ((t: number, y: number[]) => number[] | number) | readonly number[] | number | null, delyp: ((t: number, y: number[]) => number[] | number...`
-- [`ddesd`](functions.md) · function · `(ddefun: (t: number, y: number[], Z: number[][]) => number[] | number, delay: DdesdDelayInput, history: DdeHistoryInput, tspan: readonly number[], options: DdeAdvancedOptions = {}): DdeAdvancedSolution`
-- [`decic`](functions.md) · function · `(odefun: (t: number, y: number[], yp: number[]) => number[] | number, t0: number, y0: number | readonly number[], fixedY0: readonly (number | boolean)[], yp0: number | readonly number[], fixedYp0: readonly (number | boolean)[], options: ...`
-- [`definiteIntegral`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, options?: DefiniteIntegralOptions): number`
-- [`del2`](functions.md) · function · `(u: readonly number[] | Float64Array, spacing?: AxisSpacing): number[]`
+- [`dare`](../reference/functions/functions/numeric/d/dare.md) · function · `<Values extends [AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, QInput: NativeMatrixInput<number[][]>, RInput: NativeMatrixInput<number[][]>, SInput?: OptionalInput, EInput?: OptionalInput]>(...args: Values...`
+- [`datastats`](../reference/functions/functions/numeric/d/datastats.md) · function · `(x: SplineVectorInput): DataStatsSummary`
+- [`dblquad`](../reference/functions/functions/numeric/d/dblquad.md) · function · `(f: (y: number, x: number) => number, ax: number, bx: number, gy: Limit1, hy: Limit1, opts?: QuadOptions): QuadResult`
+- [`ddensd`](../reference/functions/functions/numeric/d/ddensd.md) · function · `(ddefun: (t: number, y: number[], ydel: number[][], ypdel: number[][]) => number[] | number, dely: ((t: number, y: number[]) => number[] | number) | readonly number[] | number | null, delyp: ((t: number, y: number[]) => number[] | number...`
+- [`ddesd`](../reference/functions/functions/numeric/d/ddesd.md) · function · `(ddefun: (t: number, y: number[], Z: number[][]) => number[] | number, delay: DdesdDelayInput, history: DdeHistoryInput, tspan: readonly number[], options: DdeAdvancedOptions = {}): DdeAdvancedSolution`
+- [`decic`](../reference/functions/functions/numeric/d/decic.md) · function · `(odefun: (t: number, y: number[], yp: number[]) => number[] | number, t0: number, y0: number | readonly number[], fixedY0: readonly (number | boolean)[], yp0: number | readonly number[], fixedYp0: readonly (number | boolean)[], options: ...`
+- [`definiteIntegral`](../reference/functions/functions/numeric/d/definiteIntegral.md) · function · `(f: (x: number) => number, a: number, b: number, options?: DefiniteIntegralOptions): number`
+- [`del2`](../reference/functions/functions/numeric/d/del2.md) · function · `(u: readonly number[] | Float64Array, spacing?: AxisSpacing): number[]`
 - [`DenseOutput`](functions.md) · class · `new (tOld: number, t: number)`
-- [`derivativeNumeric`](functions.md) · function · `(f: (x: number) => number, x: number, order?: number, options?: Omit<RiddersDerivativeOptions, 'order'>): number`
-- [`deval`](functions.md) · function · `(sol: DevalSource, xint: number | readonly number[], idxOrOptions?: number | readonly number[] | { returnDerivative?: boolean; allowExtrapolation?: boolean }, optionsArg?: { returnDerivative?: boolean; allowExtrapolation?: boolean }): nu...`
-- [`dFixedPoints`](functions.md) · function · `(f: ((x: number) => number) | ((x: number[]) => number[]), domainOrGuesses: readonly [number, number] | readonly number[] | readonly (readonly number[])[], options: DFixedPointsOptions = {}): number[] | number[][]`
-- [`diagbroyden`](functions.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NonlinSolverOptions & { fullOutput?: false }): number[]`
-- [`differentialEvolution`](functions.md) · function · `(f: (x: number[]) => number, bounds: OptimizerBounds | SearchBounds, opts: DifferentialEvolutionOptions = {}): GlobalOptimizeResult`
-- [`differentiate`](functions.md) · function · `(f: (x: number) => number, x: number, opts?: DifferentiateOptions): DifferentiateResult<number>`
-- [`differentiateHessian`](functions.md) · function · `(f: (x: number[]) => number, x: readonly number[], opts: DifferentiateOptions = {}): DifferentiateMatrixResult`
-- [`differentiateJacobian`](functions.md) · function · `(f: (x: number[]) => readonly number[], x: readonly number[], opts: DifferentiateOptions = {}): DifferentiateMatrixResult`
+- [`derivativeNumeric`](../reference/functions/functions/numeric/d/derivativeNumeric.md) · function · `(f: (x: number) => number, x: number, order?: number, options?: Omit<RiddersDerivativeOptions, 'order'>): number`
+- [`deval`](../reference/functions/functions/numeric/d/deval.md) · function · `(sol: DevalSource, xint: number | readonly number[], idxOrOptions?: number | readonly number[] | { returnDerivative?: boolean; allowExtrapolation?: boolean }, optionsArg?: { returnDerivative?: boolean; allowExtrapolation?: boolean }): nu...`
+- [`dFixedPoints`](../reference/functions/functions/numeric/d/dFixedPoints.md) · function · `(f: ((x: number) => number) | ((x: number[]) => number[]), domainOrGuesses: readonly [number, number] | readonly number[] | readonly (readonly number[])[], options: DFixedPointsOptions = {}): number[] | number[][]`
+- [`diagbroyden`](../reference/functions/functions/numeric/d/diagbroyden.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NonlinSolverOptions & { fullOutput?: false }): number[]`
+- [`differentialEvolution`](../reference/functions/functions/numeric/d/differentialEvolution.md) · function · `(f: (x: number[]) => number, bounds: OptimizerBounds | SearchBounds, opts: DifferentialEvolutionOptions = {}): GlobalOptimizeResult`
+- [`differentiate`](../reference/functions/functions/numeric/d/differentiate.md) · function · `(f: (x: number) => number, x: number, opts?: DifferentiateOptions): DifferentiateResult<number>`
+- [`differentiateHessian`](../reference/functions/functions/numeric/d/differentiateHessian.md) · function · `(f: (x: number[]) => number, x: readonly number[], opts: DifferentiateOptions = {}): DifferentiateMatrixResult`
+- [`differentiateJacobian`](../reference/functions/functions/numeric/d/differentiateJacobian.md) · function · `(f: (x: number[]) => readonly number[], x: readonly number[], opts: DifferentiateOptions = {}): DifferentiateMatrixResult`
 - [`digits`](../reference/functions/core/numeric/a-s/digits.md) · function · `(n?: number): number`
-- [`direct`](functions.md) · function · `(f: (x: number[]) => number, bounds: SearchBounds, opts: DirectOptions = {}): OptimizeResult`
-- [`dlyap`](functions.md) · function · `<Values extends [AInput: EquationInput, QInput: EquationInput, CInput?: OptionalInput, EInput?: OptionalInput]>(...args: Values): Extract<Values[number], VectorMatrix> extends never ? number[][] : OutputMatrix`
-- [`dop853`](functions.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
-- [`dStabilityConditions`](functions.md) · function · `(f: ((x: number) => number) | ((x: number[]) => number[]), fixedPoint: number | readonly number[], options: { tol?: number; jacobian?: (x: number[]) => number[][] } = {}): DiscreteStabilityResult`
-- [`dualAnnealing`](functions.md) · function · `(f: (x: number[]) => number, bounds: SearchBounds, opts: DualAnnealingOptions = {}): OptimizeResult`
-- [`DWS`](functions.md) · function · `(b: BinterpResult | SplineVectorInput): number`
-- [`ediff1d`](functions.md) · function · `(ary: NDNumericInput, toEndOrOpts?: number | NDNumericInput | Ediff1dOptions | null, toBeginArg?: number | NDNumericInput | null): number[]`
-- [`eigsh`](functions.md) · function · `(a: EigshOperatorInput, k?: number, opts?: EigshOptions): EigshResult`
-- [`eqnproblem`](functions.md) · function · `(fields: EqnproblemFields = {}): EquationProblem`
+- [`direct`](../reference/functions/functions/numeric/d/direct.md) · function · `(f: (x: number[]) => number, bounds: SearchBounds, opts: DirectOptions = {}): OptimizeResult`
+- [`dlyap`](../reference/functions/functions/numeric/d/dlyap.md) · function · `<Values extends [AInput: EquationInput, QInput: EquationInput, CInput?: OptionalInput, EInput?: OptionalInput]>(...args: Values): Extract<Values[number], VectorMatrix> extends never ? number[][] : OutputMatrix`
+- [`dop853`](../reference/functions/functions/numeric/d/dop853.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
+- [`dStabilityConditions`](../reference/functions/functions/numeric/d/dStabilityConditions.md) · function · `(f: ((x: number) => number) | ((x: number[]) => number[]), fixedPoint: number | readonly number[], options: { tol?: number; jacobian?: (x: number[]) => number[][] } = {}): DiscreteStabilityResult`
+- [`dualAnnealing`](../reference/functions/functions/numeric/d/dualAnnealing.md) · function · `(f: (x: number[]) => number, bounds: SearchBounds, opts: DualAnnealingOptions = {}): OptimizeResult`
+- [`DWS`](../reference/functions/functions/numeric/d/DWS.md) · function · `(b: BinterpResult | SplineVectorInput): number`
+- [`ediff1d`](../reference/functions/functions/numeric/e/ediff1d.md) · function · `(ary: NDNumericInput, toEndOrOpts?: number | NDNumericInput | Ediff1dOptions | null, toBeginArg?: number | NDNumericInput | null): number[]`
+- [`eigsh`](../reference/functions/functions/numeric/e/eigsh.md) · function · `(a: EigshOperatorInput, k?: number, opts?: EigshOptions): EigshResult`
+- [`eqnproblem`](../reference/functions/functions/numeric/e/eqnproblem.md) · function · `(fields: EqnproblemFields = {}): EquationProblem`
 - [`EquationProblem`](functions.md) · class · `new (fields: EqnproblemFields = {})`
-- [`EstimatedBackground`](functions.md) · function · `(data: SplineVectorInput, scale?: number, options: EstimatedBackgroundOptions = {}): number[]`
-- [`evaluateOptimExpr`](functions.md) · function · `(target: OptimizationExpression, point: OptimPoint): NestedNumbers`
-- [`evaluationMonitor`](functions.md) · function · `(userCallback?: EvaluationMonitorFn): EvaluationMonitorHandle`
-- [`excitingmixing`](functions.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: ExcitingMixingOptions & { fullOutput?: false }): number[]`
-- [`excludedata`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, rule: ExcludeRule): boolean[]`
-- [`fcn2optimexpr`](functions.md) · function · `(fcn: (...args: never[]) => NestedNumbers, inputs: readonly ExpressionOperand[], options: Fcn2optimexprOptions = {}): OptimizationExpression`
-- [`fgoalattain`](functions.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], goal: ProgramVector, weight: ProgramVector | number, opts: FgoalattainOptions = {}): FgoalattainResult`
-- [`filterNaN`](functions.md) · function · `(M: readonly (readonly number[])[]): number[][]`
+- [`EstimatedBackground`](../reference/functions/functions/numeric/e/EstimatedBackground.md) · function · `(data: SplineVectorInput, scale?: number, options: EstimatedBackgroundOptions = {}): number[]`
+- [`evaluateOptimExpr`](../reference/functions/functions/numeric/e/evaluateOptimExpr.md) · function · `(target: OptimizationExpression, point: OptimPoint): NestedNumbers`
+- [`evaluationMonitor`](../reference/functions/functions/numeric/e/evaluationMonitor.md) · function · `(userCallback?: EvaluationMonitorFn): EvaluationMonitorHandle`
+- [`excitingmixing`](../reference/functions/functions/numeric/e/excitingmixing.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: ExcitingMixingOptions & { fullOutput?: false }): number[]`
+- [`excludedata`](../reference/functions/functions/numeric/e/excludedata.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, rule: ExcludeRule): boolean[]`
+- [`fcn2optimexpr`](../reference/functions/functions/numeric/f-1/fcn2optimexpr.md) · function · `(fcn: (...args: never[]) => NestedNumbers, inputs: readonly ExpressionOperand[], options: Fcn2optimexprOptions = {}): OptimizationExpression`
+- [`fgoalattain`](../reference/functions/functions/numeric/f-1/fgoalattain.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], goal: ProgramVector, weight: ProgramVector | number, opts: FgoalattainOptions = {}): FgoalattainResult`
+- [`filterNaN`](../reference/functions/functions/numeric/f-1/filterNaN.md) · function · `(M: readonly (readonly number[])[]): number[][]`
 - [`find`](functions.md) · alias · `(sub?: string): string[]`
-- [`findiis`](functions.md) · function · `(target: OptimizationProblem | EquationProblem | FindiisFields): InfeasibleSubset`
-- [`findindex`](functions.md) · function · `(array: OptimizationExpression | OptimizationConstraint, ...indices: ArrayIndex[]): number | number[] | (number | number[])[]`
-- [`findMinimum`](functions.md) · function · `(f: (x: number, index: number) => number, brackets: | readonly [readonly number[], readonly number[]] | readonly [readonly number[], readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts: ElementwiseSolveOp...`
-- [`findRootElementwise`](functions.md) · function · `(f: (x: number, index: number) => number, brackets: readonly [readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts: ElementwiseSolveOptions = {}): ElementwiseSolveResult`
-- [`finiteDifferenceCoefficients`](functions.md) · function · `(derivOrder: number, offsets: readonly number[]): number[]`
-- [`Fit`](functions.md) · function · `(data: SplineVectorInput | readonly (readonly number[])[], funs: readonly (string | ((...x: number[]) => number))[], vars: string | readonly string[] = 'x'): LinearCombinationFit`
-- [`fitCurve`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, type: FitType | string, options: FitObjectOptions = {}): CurveFitObject`
-- [`fitnlm`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, model: RegressionModel<number> | string, beta0: SplineVectorInput, options?: FitnlmOptions): NonLinearModel`
-- [`fitSurface`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, type: FitType | string, options: FitObjectOptions = {}): SurfaceFitObject`
-- [`fittype`](functions.md) · function · `(model: string | FitFunction | readonly string[], options: FittypeOptions = {}): FitType`
+- [`findiis`](../reference/functions/functions/numeric/f-1/findiis.md) · function · `(target: OptimizationProblem | EquationProblem | FindiisFields): InfeasibleSubset`
+- [`findindex`](../reference/functions/functions/numeric/f-1/findindex.md) · function · `(array: OptimizationExpression | OptimizationConstraint, ...indices: ArrayIndex[]): number | number[] | (number | number[])[]`
+- [`findMinimum`](../reference/functions/functions/numeric/f-1/findMinimum.md) · function · `(f: (x: number, index: number) => number, brackets: | readonly [readonly number[], readonly number[]] | readonly [readonly number[], readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts: ElementwiseSolveOp...`
+- [`findRootElementwise`](../reference/functions/functions/numeric/f-1/findRootElementwise.md) · function · `(f: (x: number, index: number) => number, brackets: readonly [readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts: ElementwiseSolveOptions = {}): ElementwiseSolveResult`
+- [`finiteDifferenceCoefficients`](../reference/functions/functions/numeric/f-1/finiteDifferenceCoefficients.md) · function · `(derivOrder: number, offsets: readonly number[]): number[]`
+- [`Fit`](../reference/functions/functions/numeric/f-1/Fit.md) · function · `(data: SplineVectorInput | readonly (readonly number[])[], funs: readonly (string | ((...x: number[]) => number))[], vars: string | readonly string[] = 'x'): LinearCombinationFit`
+- [`fitCurve`](../reference/functions/functions/numeric/f-1/fitCurve.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, type: FitType | string, options: FitObjectOptions = {}): CurveFitObject`
+- [`fitnlm`](../reference/functions/functions/numeric/f-1/fitnlm.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, model: RegressionModel<number> | string, beta0: SplineVectorInput, options?: FitnlmOptions): NonLinearModel`
+- [`fitSurface`](../reference/functions/functions/numeric/f-1/fitSurface.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, type: FitType | string, options: FitObjectOptions = {}): SurfaceFitObject`
+- [`fittype`](../reference/functions/functions/numeric/f-1/fittype.md) · function · `(model: string | FitFunction | readonly string[], options: FittypeOptions = {}): FitType`
 - [`FitType`](functions.md) · class · `new (parts: FitTypeParts)`
-- [`fixedPoint`](functions.md) · function · `(g: (x: number) => number, x0: number, opts: FixedPointOptions = {}): number`
-- [`fixedPointList`](functions.md) · function · `<T>(f: (x: T) => T, x0: T, maxIter = 1000, options: FixedPointListOptions<T> = {}): T[]`
-- [`fixedQuad`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, n: number = 5): number`
+- [`fixedPoint`](../reference/functions/functions/numeric/f-1/fixedPoint.md) · function · `(g: (x: number) => number, x0: number, opts: FixedPointOptions = {}): number`
+- [`fixedPointList`](../reference/functions/functions/numeric/f-1/fixedPointList.md) · function · `<T>(f: (x: T) => T, x0: T, maxIter = 1000, options: FixedPointListOptions<T> = {}): T[]`
+- [`fixedQuad`](../reference/functions/functions/numeric/f-1/fixedQuad.md) · function · `(f: (x: number) => number, a: number, b: number, n: number = 5): number`
 - [`FloaterHormannInterpolator`](functions.md) · class · `new (points: SplineVectorInput, values: NodeValues, options: FloaterHormannOptions = {})`
-- [`fminbnd`](functions.md) · function · `(f: (x: number) => number, x1: number, x2: number, opts?: FminbndOptions & { fullOutput?: false }): number`
-- [`fminCg`](functions.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminCgOptions = {}): OptimizeResult`
-- [`fminCobyla`](functions.md) · function · `(func: (x: number[]) => number, x0: readonly number[], opts: FminCobylaOptions = {}): OptimizeResult`
-- [`fmincon`](functions.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: FminconOptions = {}): OptimizeResult`
-- [`fminimax`](functions.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], opts: FminimaxOptions = {}): FminimaxResult`
-- [`fminLbfgsB`](functions.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminLbfgsBOptions = {}): OptimizeResult`
-- [`fminNcg`](functions.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminNcgOptions = {}): OptimizeResult`
-- [`fminPowell`](functions.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminPowellOptions = {}): OptimizeResult`
-- [`fminsearch`](functions.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts?: FminsearchOptions & { fullOutput?: false }): number[]`
-- [`fminSlsqp`](functions.md) · function · `(func: (x: number[]) => number, x0: readonly number[], opts: FminSlsqpOptions = {}): OptimizeResult`
-- [`fminTnc`](functions.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminTncOptions = {}): OptimizeResult`
-- [`fminunc`](functions.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: FminuncOptions = {}): OptimizeResult`
-- [`fn2fm`](functions.md) · function · `(f: SplineForm, targetForm: 'pp'): PPForm`
-- [`fnbrk`](functions.md) · function · `(f: SplineForm, part?: string | readonly [number, number]): unknown`
-- [`fnchg`](functions.md) · function · `(f: SplineForm, part: string, value: unknown): SplineForm`
-- [`fncmb`](functions.md) · function · `(f: SplineForm, second: number | '+' | '-' | '*' | readonly (readonly number[])[], g?: SplineForm, b?: number): PPForm`
-- [`fnder`](functions.md) · function · `(f: SplineForm, dorder: number | readonly [number, number] = 1): SplineForm`
-- [`fndir`](functions.md) · function · `(f: SplineForm, direction: number | SplineVectorInput): SplineForm`
-- [`fnint`](functions.md) · function · `(f: SplineForm, value: number | SplineVectorInput = 0): PPForm | BForm | PPoly | BSpline | BPoly`
-- [`fnjmp`](functions.md) · function · `(f: SplineForm, x: number): number | number[]`
-- [`fnmin`](functions.md) · function · `(f: SplineForm, interv?: readonly [number, number]): FnMinResult`
-- [`fnrfn`](functions.md) · function · `(f: SplineForm, add: number | SplineVectorInput): PPForm | PPoly | BForm | BSpline`
-- [`fntlr`](functions.md) · function · `(f: SplineForm, dorder: number, x: number): number[]`
-- [`fnval`](functions.md) · function · `(f: SplineForm, x: | number | SplineVectorInput | readonly [number, number] | readonly [SplineVectorInput, SplineVectorInput] | readonly (readonly number[])[]): number | number[] | number[][]`
-- [`fnxtr`](functions.md) · function · `(f: SplineForm, order = 2): PPForm`
-- [`fnzeros`](functions.md) · function · `(f: SplineForm, interv?: readonly [number, number]): number[]`
-- [`franke`](functions.md) · function · `(x: number, y: number): number`
-- [`fseminf`](functions.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], semiInfCons: readonly SemiInfiniteConstraint[], opts: FseminfOptions = {}): OptimizeResult`
-- [`fsolve`](functions.md) · function · `(F: FsolveField, x0: number | readonly number[], opts?: FsolveOptions & { fullOutput?: false; }): number[]`
-- [`funm`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, f: ScalarComplexFunction, fDerivs?: ScalarComplexFunction[]): ComplexMatrix`
-- [`fzero`](functions.md) · function · `(f: (x: number) => number, x0: number | readonly [number, number], opts?: FzeroOptions & { fullOutput?: false }): number`
-- [`ga`](functions.md) · function · `(fun: (x: number[]) => number, nvars: number, opts: GaOptions = {}): GaResult`
-- [`gamultiobj`](functions.md) · function · `(fun: (x: number[]) => number[], nvars: number, opts: GamultiobjOptions = {}): ParetoSearchResult`
-- [`gaussHermiteIntegrate`](functions.md) · function · `(f: (x: number) => number, n: number): number`
-- [`gaussLaguerreIntegrate`](functions.md) · function · `(f: (x: number) => number, n: number): number`
-- [`gaussLegendre4`](functions.md) · function · `(f: (t: number, y: readonly number[]) => readonly number[], y0: readonly number[], tspan: readonly [number, number], options?: GaussLegendre4Options): GaussLegendre4Solution`
-- [`generalizedEig`](functions.md) · function · `(AInput: NativeMatrixInput<readonly number[][]>, BInput: NativeMatrixInput<readonly number[][]>): { values: Array<number | { re: number; im: number }>; eigenvectors?: unknown }`
-- [`generate_knots`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput | readonly SplineVectorInput[], options: GenerateKnotsOptions = {}): number[][]`
-- [`genfit`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, vg: SplineVectorInput, F: GeneralModel, options: GenfitOptions & { fullOutput: true }): GeneralFitResult`
-- [`geometricOptimization`](functions.md) · function · `(objective: readonly Monomial[], constraints: readonly GeometricConstraint[] = [], opts: ConicSolverOptions = {}): GeometricOptimizationResult`
+- [`fminbnd`](../reference/functions/functions/numeric/f-1/fminbnd.md) · function · `(f: (x: number) => number, x1: number, x2: number, opts?: FminbndOptions & { fullOutput?: false }): number`
+- [`fminCg`](../reference/functions/functions/numeric/f-1/fminCg.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminCgOptions = {}): OptimizeResult`
+- [`fminCobyla`](../reference/functions/functions/numeric/f-1/fminCobyla.md) · function · `(func: (x: number[]) => number, x0: readonly number[], opts: FminCobylaOptions = {}): OptimizeResult`
+- [`fmincon`](../reference/functions/functions/numeric/f-1/fmincon.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: FminconOptions = {}): OptimizeResult`
+- [`fminimax`](../reference/functions/functions/numeric/f-2/fminimax.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], opts: FminimaxOptions = {}): FminimaxResult`
+- [`fminLbfgsB`](../reference/functions/functions/numeric/f-1/fminLbfgsB.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminLbfgsBOptions = {}): OptimizeResult`
+- [`fminNcg`](../reference/functions/functions/numeric/f-1/fminNcg.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminNcgOptions = {}): OptimizeResult`
+- [`fminPowell`](../reference/functions/functions/numeric/f-1/fminPowell.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminPowellOptions = {}): OptimizeResult`
+- [`fminsearch`](../reference/functions/functions/numeric/f-2/fminsearch.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts?: FminsearchOptions & { fullOutput?: false }): number[]`
+- [`fminSlsqp`](../reference/functions/functions/numeric/f-1/fminSlsqp.md) · function · `(func: (x: number[]) => number, x0: readonly number[], opts: FminSlsqpOptions = {}): OptimizeResult`
+- [`fminTnc`](../reference/functions/functions/numeric/f-1/fminTnc.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: FminTncOptions = {}): OptimizeResult`
+- [`fminunc`](../reference/functions/functions/numeric/f-2/fminunc.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: FminuncOptions = {}): OptimizeResult`
+- [`fn2fm`](../reference/functions/functions/numeric/f-2/fn2fm.md) · function · `(f: SplineForm, targetForm: 'pp'): PPForm`
+- [`fnbrk`](../reference/functions/functions/numeric/f-2/fnbrk.md) · function · `(f: SplineForm, part?: string | readonly [number, number]): unknown`
+- [`fnchg`](../reference/functions/functions/numeric/f-2/fnchg.md) · function · `(f: SplineForm, part: string, value: unknown): SplineForm`
+- [`fncmb`](../reference/functions/functions/numeric/f-2/fncmb.md) · function · `(f: SplineForm, second: number | '+' | '-' | '*' | readonly (readonly number[])[], g?: SplineForm, b?: number): PPForm`
+- [`fnder`](../reference/functions/functions/numeric/f-2/fnder.md) · function · `(f: SplineForm, dorder: number | readonly [number, number] = 1): SplineForm`
+- [`fndir`](../reference/functions/functions/numeric/f-2/fndir.md) · function · `(f: SplineForm, direction: number | SplineVectorInput): SplineForm`
+- [`fnint`](../reference/functions/functions/numeric/f-2/fnint.md) · function · `(f: SplineForm, value: number | SplineVectorInput = 0): PPForm | BForm | PPoly | BSpline | BPoly`
+- [`fnjmp`](../reference/functions/functions/numeric/f-2/fnjmp.md) · function · `(f: SplineForm, x: number): number | number[]`
+- [`fnmin`](../reference/functions/functions/numeric/f-2/fnmin.md) · function · `(f: SplineForm, interv?: readonly [number, number]): FnMinResult`
+- [`fnrfn`](../reference/functions/functions/numeric/f-2/fnrfn.md) · function · `(f: SplineForm, add: number | SplineVectorInput): PPForm | PPoly | BForm | BSpline`
+- [`fntlr`](../reference/functions/functions/numeric/f-2/fntlr.md) · function · `(f: SplineForm, dorder: number, x: number): number[]`
+- [`fnval`](../reference/functions/functions/numeric/f-2/fnval.md) · function · `(f: SplineForm, x: | number | SplineVectorInput | readonly [number, number] | readonly [SplineVectorInput, SplineVectorInput] | readonly (readonly number[])[]): number | number[] | number[][]`
+- [`fnxtr`](../reference/functions/functions/numeric/f-2/fnxtr.md) · function · `(f: SplineForm, order = 2): PPForm`
+- [`fnzeros`](../reference/functions/functions/numeric/f-2/fnzeros.md) · function · `(f: SplineForm, interv?: readonly [number, number]): number[]`
+- [`franke`](../reference/functions/functions/numeric/f-2/franke.md) · function · `(x: number, y: number): number`
+- [`fseminf`](../reference/functions/functions/numeric/f-2/fseminf.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], semiInfCons: readonly SemiInfiniteConstraint[], opts: FseminfOptions = {}): OptimizeResult`
+- [`fsolve`](../reference/functions/functions/numeric/f-2/fsolve.md) · function · `(F: FsolveField, x0: number | readonly number[], opts?: FsolveOptions & { fullOutput?: false; }): number[]`
+- [`funm`](../reference/functions/functions/numeric/f-2/funm.md) · function · `(AInput: NativeMatrixInput<number[][]>, f: ScalarComplexFunction, fDerivs?: ScalarComplexFunction[]): ComplexMatrix`
+- [`fzero`](../reference/functions/functions/numeric/f-2/fzero.md) · function · `(f: (x: number) => number, x0: number | readonly [number, number], opts?: FzeroOptions & { fullOutput?: false }): number`
+- [`ga`](../reference/functions/functions/numeric/g-h/ga.md) · function · `(fun: (x: number[]) => number, nvars: number, opts: GaOptions = {}): GaResult`
+- [`gamultiobj`](../reference/functions/functions/numeric/g-h/gamultiobj.md) · function · `(fun: (x: number[]) => number[], nvars: number, opts: GamultiobjOptions = {}): ParetoSearchResult`
+- [`gaussHermiteIntegrate`](../reference/functions/functions/numeric/g-h/gaussHermiteIntegrate.md) · function · `(f: (x: number) => number, n: number): number`
+- [`gaussLaguerreIntegrate`](../reference/functions/functions/numeric/g-h/gaussLaguerreIntegrate.md) · function · `(f: (x: number) => number, n: number): number`
+- [`gaussLegendre4`](../reference/functions/functions/numeric/g-h/gaussLegendre4.md) · function · `(f: (t: number, y: readonly number[]) => readonly number[], y0: readonly number[], tspan: readonly [number, number], options?: GaussLegendre4Options): GaussLegendre4Solution`
+- [`generalizedEig`](../reference/functions/functions/numeric/g-h/generalizedEig.md) · function · `(AInput: NativeMatrixInput<readonly number[][]>, BInput: NativeMatrixInput<readonly number[][]>): { values: Array<number | { re: number; im: number }>; eigenvectors?: unknown }`
+- [`generate_knots`](../reference/functions/functions/numeric/g-h/generate_knots.md) · function · `(x: SplineVectorInput, y: SplineVectorInput | readonly SplineVectorInput[], options: GenerateKnotsOptions = {}): number[][]`
+- [`genfit`](../reference/functions/functions/numeric/g-h/genfit.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, vg: SplineVectorInput, F: GeneralModel, options: GenfitOptions & { fullOutput: true }): GeneralFitResult`
+- [`geometricOptimization`](../reference/functions/functions/numeric/g-h/geometricOptimization.md) · function · `(objective: readonly Monomial[], constraints: readonly GeometricConstraint[] = [], opts: ConicSolverOptions = {}): GeometricOptimizationResult`
 - [`GeometricOptimization`](functions.md) · alias · `(objective: readonly Monomial[], constraints: readonly GeometricConstraint[] = [], opts: ConicSolverOptions = {}): GeometricOptimizationResult`
-- [`getSolveBlockTolerances`](functions.md) · function · `(): SolveBlockTolerances`
+- [`getSolveBlockTolerances`](../reference/functions/functions/numeric/g-h/getSolveBlockTolerances.md) · function · `(): SolveBlockTolerances`
 - [`GL4_A`](functions.md) · constant
 - [`GL4_B`](functions.md) · constant
 - [`GL4_C`](functions.md) · constant
 - [`GL4ConvergenceError`](functions.md) · class · `new (message = 'Picard iteration did not converge')`
 - [`GlobalOptimSolution`](functions.md) · class · `new (output: OptimizeResult, starts: readonly (readonly number[])[])`
 - [`GlobalSearch`](functions.md) · class · `new (options: GlobalSearchOptions = {})`
-- [`gmres`](functions.md) · function · `(input: LinearOperatorInput, rhs: ScientificVector, opts?: GmresOptions): KrylovResult`
-- [`golden`](functions.md) · function · `(f: (x: number) => number, opts?: GoldenOptions & { fullOutput?: false }): number`
-- [`gradientDescent`](functions.md) · function · `(f: (x: number[]) => number, initial: readonly number[] | VectorMatrix, opts: { grad?: (x: number[]) => number[]; rate?: number; maxIter?: number; tol?: number } = {}): OptimizeResult`
-- [`griddatan`](functions.md) · function · `(x: readonly (readonly number[])[], v: SplineVectorInput, xq: readonly (readonly number[])[], method?: GriddatanMethod): number[]`
+- [`gmres`](../reference/functions/functions/numeric/g-h/gmres.md) · function · `(input: LinearOperatorInput, rhs: ScientificVector, opts?: GmresOptions): KrylovResult`
+- [`golden`](../reference/functions/functions/numeric/g-h/golden.md) · function · `(f: (x: number) => number, opts?: GoldenOptions & { fullOutput?: false }): number`
+- [`gradientDescent`](../reference/functions/functions/numeric/g-h/gradientDescent.md) · function · `(f: (x: number[]) => number, initial: readonly number[] | VectorMatrix, opts: { grad?: (x: number[]) => number[]; rate?: number; maxIter?: number; tol?: number } = {}): OptimizeResult`
+- [`griddatan`](../reference/functions/functions/numeric/g-h/griddatan.md) · function · `(x: readonly (readonly number[])[], v: SplineVectorInput, xq: readonly (readonly number[])[], method?: GriddatanMethod): number[]`
 - [`griddedInterpolant`](functions.md) · class · `new (gridVectors: readonly SplineVectorInput[] | SplineVectorInput, values: GridNDArray, method: GriddedInterpolantMethod = 'linear', extrapolationMethod?: GriddedExtrapolationMethod)`
-- [`Grubbs`](functions.md) · function · `(v: SplineVectorInput, a = 0.05): [number, number, number][]`
-- [`GrubbsClassic`](functions.md) · function · `(v: SplineVectorInput, a = 0.05): [number, number, number]`
-- [`guidedFilter`](functions.md) · function · `(input: readonly number[], opts?: GuidedFilterOptions): number[]`
-- [`GuidedFilter`](functions.md) · function · `(input: readonly number[], opts?: GuidedFilterOptions): number[]`
-- [`halley`](functions.md) · function · `(f: (x: f64) => f64, x0: f64, opts?: HalleyOptions<f64>): f64`
+- [`Grubbs`](../reference/functions/functions/numeric/g-h/Grubbs.md) · function · `(v: SplineVectorInput, a = 0.05): [number, number, number][]`
+- [`GrubbsClassic`](../reference/functions/functions/numeric/g-h/GrubbsClassic.md) · function · `(v: SplineVectorInput, a = 0.05): [number, number, number]`
+- [`guidedFilter`](../reference/functions/functions/numeric/g-h/guidedFilter-2.md) · function · `(input: readonly number[], opts?: GuidedFilterOptions): number[]`
+- [`GuidedFilter`](../reference/functions/functions/numeric/g-h/GuidedFilter.md) · function · `(input: readonly number[], opts?: GuidedFilterOptions): number[]`
+- [`halley`](../reference/functions/functions/numeric/g-h/halley.md) · function · `(f: (x: f64) => f64, x0: f64, opts?: HalleyOptions<f64>): f64`
 - [`HermiteDenseOutput`](functions.md) · class · `new (tOld: number, t: number, yOld: readonly number[], yNew: readonly number[], fOld: readonly number[], fNew: readonly number[])`
 - [`HessianUpdateStrategy`](functions.md) · class · `new (initScale: 'auto' | number = 'auto')`
-- [`incompleteCholesky`](functions.md) · function · `(aInput: NativeMatrixInput<readonly number[][]>): { L: number[][]; }`
-- [`incompleteLU`](functions.md) · function · `(aInput: NativeMatrixInput<readonly number[][]>): { L: number[][]; U: number[][]; }`
+- [`incompleteCholesky`](../reference/functions/functions/numeric/i/incompleteCholesky.md) · function · `(aInput: NativeMatrixInput<readonly number[][]>): { L: number[][]; }`
+- [`incompleteLU`](../reference/functions/functions/numeric/i/incompleteLU.md) · function · `(aInput: NativeMatrixInput<readonly number[][]>): { L: number[][]; U: number[][]; }`
 - [`inexactNumberQ`](../reference/functions/core/numeric/a-s/inexactNumberQ.md) · function · `(x: unknown): boolean`
-- [`infeasibility`](functions.md) · function · `(constraint: OptimizationConstraint, point: OptimPoint): NestedNumbers`
+- [`infeasibility`](../reference/functions/functions/numeric/i/infeasibility.md) · function · `(constraint: OptimizationConstraint, point: OptimPoint): NestedNumbers`
 - [`InfeasibleSubset`](functions.md) · class · `new (infeasible: boolean, members: readonly InfeasibleMember[], irreducible = true)`
-- [`integerConstraint`](functions.md) · function · `(fields: IntegerConstraintFields = {}): IntegerConstraint`
+- [`integerConstraint`](../reference/functions/functions/numeric/i/integerConstraint.md) · function · `(fields: IntegerConstraintFields = {}): IntegerConstraint`
 - [`IntegerConstraint`](functions.md) · class · `new (fields: IntegerConstraintFields = {})`
-- [`integral`](functions.md) · function · `(f: (x: number) => number, xmin: number, xmax: number, opts?: IntegralOptions): number`
-- [`integral2`](functions.md) · function · `(f: (x: number, y: number) => number, xmin: number, xmax: number, ymin: Limit1, ymax: Limit1, opts?: MultiIntegralOptions): QuadResult`
-- [`integral3`](functions.md) · function · `(f: (x: number, y: number, z: number) => number, xmin: number, xmax: number, ymin: Limit1, ymax: Limit1, zmin: Limit2, zmax: Limit2, opts?: MultiIntegralOptions): QuadResult`
-- [`integralInterpolant`](functions.md) · function · `(integrand: (x: number) => number, lower: number, upper: number, opts?: IntegralInterpolantOptions): IntegralInterpolant`
+- [`integral`](../reference/functions/functions/numeric/i/integral.md) · function · `(f: (x: number) => number, xmin: number, xmax: number, opts?: IntegralOptions): number`
+- [`integral2`](../reference/functions/functions/numeric/i/integral2.md) · function · `(f: (x: number, y: number) => number, xmin: number, xmax: number, ymin: Limit1, ymax: Limit1, opts?: MultiIntegralOptions): QuadResult`
+- [`integral3`](../reference/functions/functions/numeric/i/integral3.md) · function · `(f: (x: number, y: number, z: number) => number, xmin: number, xmax: number, ymin: Limit1, ymax: Limit1, zmin: Limit2, zmax: Limit2, opts?: MultiIntegralOptions): QuadResult`
+- [`integralInterpolant`](../reference/functions/functions/numeric/i/integralInterpolant.md) · function · `(integrand: (x: number) => number, lower: number, upper: number, opts?: IntegralInterpolantOptions): IntegralInterpolant`
 - [`IntegralInterpolant`](functions.md) · class · `new (f: (x: number) => number, lower: number, upper: number, opts: IntegralInterpolantOptions = {})`
-- [`interp`](functions.md) · function · `(x: number, xp: SplineVectorInput, fp: SplineVectorInput, leftOrOpts?: number | InterpOptions, rightVal?: number): number`
-- [`interp1`](functions.md) · function · `(x: SplineVectorInput, v: SplineVectorInput, xq: number, method?: Interp1Method, extrap?: 'extrap' | number): number`
-- [`interp1d`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, options?: Interp1dOptions | Interp1dKind): Interp1dCallable`
-- [`interp2`](functions.md) · function · `(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: number, yq: number, method?: Interp23Method, extrapval?: number): number`
-- [`interp3`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: readonly (readonly (readonly number[])[])[], xq: number, yq: number, zq: number, method?: Interp23Method, extrapval?: number): number`
-- [`interpft`](functions.md) · function · `(x: SplineVectorInput, n: number): number[]`
-- [`interpn`](functions.md) · function · `(grids: NativeMatrixInput<readonly (readonly number[])[]>, values: NDArrayInput | VectorMatrix, query: readonly (readonly number[])[], options?: RegularGridInterpolatorOptions | RegularGridInterpolatorOptions["method"]): number[]`
+- [`interp`](../reference/functions/functions/numeric/i/interp.md) · function · `(x: number, xp: SplineVectorInput, fp: SplineVectorInput, leftOrOpts?: number | InterpOptions, rightVal?: number): number`
+- [`interp1`](../reference/functions/functions/numeric/i/interp1.md) · function · `(x: SplineVectorInput, v: SplineVectorInput, xq: number, method?: Interp1Method, extrap?: 'extrap' | number): number`
+- [`interp1d`](../reference/functions/functions/numeric/i/interp1d.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, options?: Interp1dOptions | Interp1dKind): Interp1dCallable`
+- [`interp2`](../reference/functions/functions/numeric/i/interp2.md) · function · `(x: SplineVectorInput | readonly (readonly number[])[], y: SplineVectorInput | readonly (readonly number[])[], v: readonly (readonly number[])[], xq: number, yq: number, method?: Interp23Method, extrapval?: number): number`
+- [`interp3`](../reference/functions/functions/numeric/i/interp3.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, v: readonly (readonly (readonly number[])[])[], xq: number, yq: number, zq: number, method?: Interp23Method, extrapval?: number): number`
+- [`interpft`](../reference/functions/functions/numeric/i/interpft.md) · function · `(x: SplineVectorInput, n: number): number[]`
+- [`interpn`](../reference/functions/functions/numeric/i/interpn.md) · function · `(grids: NativeMatrixInput<readonly (readonly number[])[]>, values: NDArrayInput | VectorMatrix, query: readonly (readonly number[])[], options?: RegularGridInterpolatorOptions | RegularGridInterpolatorOptions["method"]): number[]`
 - [`InterpolatedUnivariateSpline`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, options: InterpolatedUnivariateSplineOptions = {})`
-- [`interval`](functions.md) · function · `(lo: number, hi: number): Interval`
+- [`interval`](../reference/functions/functions/numeric/i/interval.md) · function · `(lo: number, hi: number): Interval`
 - [`Interval`](functions.md) · class · `new (lo: number, hi: number)`
-- [`intervalIntersection`](functions.md) · function · `(...intervals: IntervalInput[]): Interval[]`
-- [`intervalMemberQ`](functions.md) · function · `(iv: IntervalInput, x: number | IntervalInput): boolean`
-- [`intervalUnion`](functions.md) · function · `(...intervals: IntervalInput[]): Interval[]`
-- [`intlinprog`](functions.md) · function · `(f: ProgramVector, intcon: readonly number[] | IntegerConstraint, opts: IntlinprogOptions = {}): IntlinprogResult`
+- [`intervalIntersection`](../reference/functions/functions/numeric/i/intervalIntersection.md) · function · `(...intervals: IntervalInput[]): Interval[]`
+- [`intervalMemberQ`](../reference/functions/functions/numeric/i/intervalMemberQ.md) · function · `(iv: IntervalInput, x: number | IntervalInput): boolean`
+- [`intervalUnion`](../reference/functions/functions/numeric/i/intervalUnion.md) · function · `(...intervals: IntervalInput[]): Interval[]`
+- [`intlinprog`](../reference/functions/functions/numeric/i/intlinprog.md) · function · `(f: ProgramVector, intcon: readonly number[] | IntegerConstraint, opts: IntlinprogOptions = {}): IntlinprogResult`
 - [`InverseJacobian`](functions.md) · class · `new (jacobian: JacobianApproximation)`
-- [`isCenteredInterval`](functions.md) · type-guard · `(value: unknown): value is CenteredInterval`
-- [`isInterval`](functions.md) · type-guard · `(value: unknown): value is Interval`
-- [`isotonicRegression`](functions.md) · function · `(y: readonly number[], opts: IsotonicRegressionOptions = {}): IsotonicRegressionResult`
-- [`issatisfied`](functions.md) · function · `(target: OptimizationConstraint, point: OptimPoint, tolerance?: number): Nested<boolean>`
+- [`isCenteredInterval`](../reference/functions/functions/numeric/i/isCenteredInterval.md) · type-guard · `(value: unknown): value is CenteredInterval`
+- [`isInterval`](../reference/functions/functions/numeric/i/isInterval.md) · type-guard · `(value: unknown): value is Interval`
+- [`isotonicRegression`](../reference/functions/functions/numeric/i/isotonicRegression.md) · function · `(y: readonly number[], opts: IsotonicRegressionOptions = {}): IsotonicRegressionResult`
+- [`issatisfied`](../reference/functions/functions/numeric/i/issatisfied.md) · function · `(target: OptimizationConstraint, point: OptimPoint, tolerance?: number): Nested<boolean>`
 - [`IvpSolution`](functions.md) · class · `new (ts: readonly number[], interpolants: readonly StepInterpolant[], private readonly fallbackState?: readonly number[])`
-- [`juliaSetBoettcher`](functions.md) · function · `(c: OdeComplexInput, z: OdeComplexInput, maxIter = 200): Complex`
-- [`juliaSetIterationCount`](functions.md) · function · `(c: OdeComplexInput, z: OdeComplexInput, maxIter = 1000): number`
-- [`juliaSetPoints`](functions.md) · function · `(c: OdeComplexInput, options: JuliaPointsOptions = {}): Array<[number, number]> | Complex[]`
-- [`knt2brk`](functions.md) · function · `(t: SplineVectorInput): Knt2BrkResult`
-- [`knt2mlt`](functions.md) · function · `(t: SplineVectorInput): Knt2MltResult`
-- [`krogh_interpolate`](functions.md) · function · `(xi: SplineVectorInput, yi: NodeValues, x: number | SplineVectorInput, der: number | readonly number[] | null = 0): number | number[] | number[][] | (number | number[] | number[][])[]`
+- [`juliaSetBoettcher`](../reference/functions/functions/numeric/j-k/juliaSetBoettcher.md) · function · `(c: OdeComplexInput, z: OdeComplexInput, maxIter = 200): Complex`
+- [`juliaSetIterationCount`](../reference/functions/functions/numeric/j-k/juliaSetIterationCount.md) · function · `(c: OdeComplexInput, z: OdeComplexInput, maxIter = 1000): number`
+- [`juliaSetPoints`](../reference/functions/functions/numeric/j-k/juliaSetPoints.md) · function · `(c: OdeComplexInput, options: JuliaPointsOptions = {}): Array<[number, number]> | Complex[]`
+- [`knt2brk`](../reference/functions/functions/numeric/j-k/knt2brk.md) · function · `(t: SplineVectorInput): Knt2BrkResult`
+- [`knt2mlt`](../reference/functions/functions/numeric/j-k/knt2mlt.md) · function · `(t: SplineVectorInput): Knt2MltResult`
+- [`krogh_interpolate`](../reference/functions/functions/numeric/j-k/krogh_interpolate.md) · function · `(xi: SplineVectorInput, yi: NodeValues, x: number | SplineVectorInput, der: number | readonly number[] | null = 0): number | number[] | number[][] | (number | number[] | number[][])[]`
 - [`KroghInterpolator`](functions.md) · class · `new (xi: SplineVectorInput, yi: NodeValues)`
 - [`KrylovJacobian`](functions.md) · class · `new (opts: KrylovJacobianOptions = {})`
-- [`LaGuerre`](functions.md) · function · `(coeffs: readonly (number | Complex)[], opts?: LaguerreRootsOptions): Complex[]`
-- [`laguerreRoots`](functions.md) · function · `(coeffs: readonly (number | Complex)[], opts: LaguerreRootsOptions = {}): Complex[]`
+- [`LaGuerre`](../reference/functions/functions/numeric/l-1/LaGuerre.md) · function · `(coeffs: readonly (number | Complex)[], opts?: LaguerreRootsOptions): Complex[]`
+- [`laguerreRoots`](../reference/functions/functions/numeric/l-1/laguerreRoots.md) · function · `(coeffs: readonly (number | Complex)[], opts: LaguerreRootsOptions = {}): Complex[]`
 - [`LbfgsInvHessProduct`](functions.md) · class · `new (sk: readonly (readonly number[])[], yk: readonly (readonly number[])[])`
-- [`ldl`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, options?: { upper?: false }): LDLResult`
-- [`LeastSquaresFit`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, F: (x: number, b: number[]) => number, guess: SplineVectorInput, conf?: number, options?: LeastSquaresFitOptions): [number, number, number][]`
-- [`leastSquaresNonlinear`](functions.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], opts: LeastSquaresNonlinearOptions = {}): OptimizeResult`
-- [`lebedevRule`](functions.md) · function · `(n: number): LebedevRuleResult`
-- [`levenbergMarquardt`](functions.md) · function · `(residual: (x: number[]) => number[], initial: readonly number[] | VectorMatrix, opts?: LMOptions): LMResult`
-- [`lgsfit`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, vg?: SplineVectorInput): number[]`
+- [`ldl`](../reference/functions/functions/numeric/l-1/ldl.md) · function · `(AInput: NativeMatrixInput<number[][]>, options?: { upper?: false }): LDLResult`
+- [`LeastSquaresFit`](../reference/functions/functions/numeric/l-1/LeastSquaresFit.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, F: (x: number, b: number[]) => number, guess: SplineVectorInput, conf?: number, options?: LeastSquaresFitOptions): [number, number, number][]`
+- [`leastSquaresNonlinear`](../reference/functions/functions/numeric/l-1/leastSquaresNonlinear.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], opts: LeastSquaresNonlinearOptions = {}): OptimizeResult`
+- [`lebedevRule`](../reference/functions/functions/numeric/l-1/lebedevRule.md) · function · `(n: number): LebedevRuleResult`
+- [`levenbergMarquardt`](../reference/functions/functions/numeric/l-1/levenbergMarquardt.md) · function · `(residual: (x: number[]) => number[], initial: readonly number[] | VectorMatrix, opts?: LMOptions): LMResult`
+- [`lgsfit`](../reference/functions/functions/numeric/l-1/lgsfit.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, vg?: SplineVectorInput): number[]`
 - [`LinearConstraint`](functions.md) · class · `new (A: readonly (readonly number[])[] | readonly number[], lb: LimitInput = -Infinity, ub: LimitInput = Infinity)`
-- [`linearFractionalOptimization`](functions.md) · function · `(objective: FractionalObjective, inequality?: { a: ProgramMatrix; b: ProgramVector }, equality?: AffineEquality): LinearFractionalResult`
+- [`linearFractionalOptimization`](../reference/functions/functions/numeric/l-1/linearFractionalOptimization.md) · function · `(objective: FractionalObjective, inequality?: { a: ProgramMatrix; b: ProgramVector }, equality?: AffineEquality): LinearFractionalResult`
 - [`LinearFractionalOptimization`](functions.md) · alias · `(objective: FractionalObjective, inequality?: { a: ProgramMatrix; b: ProgramVector }, equality?: AffineEquality): LinearFractionalResult`
-- [`linearmixing`](functions.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NonlinSolverOptions & { fullOutput?: false }): number[]`
+- [`linearmixing`](../reference/functions/functions/numeric/l-1/linearmixing.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NonlinSolverOptions & { fullOutput?: false }): number[]`
 - [`LinearNDInterpolator`](functions.md) · class · `new (points: readonly (readonly number[])[], values: SplineVectorInput, options: LinearNDInterpolatorOptions = {})`
-- [`lineSearch`](functions.md) · function · `(f: (x: number[]) => number, fprime: (x: number[]) => number[], xk: readonly number[], pk: readonly number[], opts: LineSearchOptions = {}): LineSearchResult`
-- [`linfit`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, F: LinearBasis): number[]`
-- [`linterp`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, x: number): number`
-- [`listStartPoints`](functions.md) · function · `(set: StartPointSet, problem?: OptimProblemStructure): number[][]`
-- [`lnfit`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput): number[]`
-- [`loadings`](functions.md) · function · `(nipals: NipalsResult): number[][]`
-- [`localmax`](functions.md) · function · `(M1: readonly (readonly number[])[], w?: number): number[][]`
-- [`localmin`](functions.md) · function · `(M1: readonly (readonly number[])[], w?: number): number[][]`
+- [`lineSearch`](../reference/functions/functions/numeric/l-1/lineSearch.md) · function · `(f: (x: number[]) => number, fprime: (x: number[]) => number[], xk: readonly number[], pk: readonly number[], opts: LineSearchOptions = {}): LineSearchResult`
+- [`linfit`](../reference/functions/functions/numeric/l-1/linfit.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, F: LinearBasis): number[]`
+- [`linterp`](../reference/functions/functions/numeric/l-1/linterp.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, x: number): number`
+- [`listStartPoints`](../reference/functions/functions/numeric/l-1/listStartPoints.md) · function · `(set: StartPointSet, problem?: OptimProblemStructure): number[][]`
+- [`lnfit`](../reference/functions/functions/numeric/l-1/lnfit.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput): number[]`
+- [`loadings`](../reference/functions/functions/numeric/l-1/loadings.md) · function · `(nipals: NipalsResult): number[][]`
+- [`localmax`](../reference/functions/functions/numeric/l-1/localmax.md) · function · `(M1: readonly (readonly number[])[], w?: number): number[][]`
+- [`localmin`](../reference/functions/functions/numeric/l-1/localmin.md) · function · `(M1: readonly (readonly number[])[], w?: number): number[][]`
 - [`LoessModel`](functions.md) · class · `new (x: PredictorInput, y: SplineVectorInput, options: LoessOptions = {})`
-- [`logdet`](functions.md) · function · `(AInput: NativeMatrixInput<readonly number[][]>): { sign: number; value: number; }`
-- [`lsoda`](functions.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
-- [`lspline`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): MathcadSplineEvaluator`
+- [`logdet`](../reference/functions/functions/numeric/l-1/logdet.md) · function · `(AInput: NativeMatrixInput<readonly number[][]>): { sign: number; value: number; }`
+- [`lsoda`](../reference/functions/functions/numeric/l-1/lsoda.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
+- [`lspline`](../reference/functions/functions/numeric/l-1/lspline.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): MathcadSplineEvaluator`
 - [`LSQBivariateSpline`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, tx: SplineVectorInput, ty: SplineVectorInput, options: LSQBivariateSplineOptions = {})`
-- [`lsqBounded`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, bInput: ScientificVector, lowerInput: ScientificVector, upperInput: ScientificVector, opts?: LsqBoundedOptions): LsqBoundedResult`
-- [`lsqcurvefit`](functions.md) · function · `(f: (x: number, params: number[]) => number, x0: readonly number[], xdata: readonly number[], ydata: readonly number[], lb?: readonly (number | null | undefined)[], ub?: readonly (number | null | undefined)[], opts: LsqnonlinOptions = {}...`
-- [`lsqlin`](functions.md) · function · `(CInput: DenseOrSparseMatrix, dInput: readonly number[], opts: LsqlinOptions = {}): LsqlinResult`
-- [`lsqLinear`](functions.md) · function · `(AInput: DenseOrSparseMatrix, bInput: readonly number[], opts: LsqLinearOptions = {}): OptimizeResult`
-- [`lsqnonlin`](functions.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], lb?: readonly (number | null | undefined)[], ub?: readonly (number | null | undefined)[], opts: LsqnonlinOptions = {}): MatlabLsqResult`
+- [`lsqBounded`](../reference/functions/functions/numeric/l-1/lsqBounded.md) · function · `(AInput: NativeMatrixInput<number[][]>, bInput: ScientificVector, lowerInput: ScientificVector, upperInput: ScientificVector, opts?: LsqBoundedOptions): LsqBoundedResult`
+- [`lsqcurvefit`](../reference/functions/functions/numeric/l-1/lsqcurvefit.md) · function · `(f: (x: number, params: number[]) => number, x0: readonly number[], xdata: readonly number[], ydata: readonly number[], lb?: readonly (number | null | undefined)[], ub?: readonly (number | null | undefined)[], opts: LsqnonlinOptions = {}...`
+- [`lsqlin`](../reference/functions/functions/numeric/l-1/lsqlin.md) · function · `(CInput: DenseOrSparseMatrix, dInput: readonly number[], opts: LsqlinOptions = {}): LsqlinResult`
+- [`lsqLinear`](../reference/functions/functions/numeric/l-1/lsqLinear.md) · function · `(AInput: DenseOrSparseMatrix, bInput: readonly number[], opts: LsqLinearOptions = {}): OptimizeResult`
+- [`lsqnonlin`](../reference/functions/functions/numeric/l-2/lsqnonlin.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], lb?: readonly (number | null | undefined)[], ub?: readonly (number | null | undefined)[], opts: LsqnonlinOptions = {}): MatlabLsqResult`
 - [`LSQSphereBivariateSpline`](functions.md) · class · `new (theta: SplineVectorInput, phi: SplineVectorInput, r: SplineVectorInput, tt: SplineVectorInput, tp: SplineVectorInput, options: LSQSphereBivariateSplineOptions = {})`
 - [`LSQUnivariateSpline`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, t: SplineVectorInput, options: LSQUnivariateSplineOptions = {})`
 - [`machineEpsilon`](functions.md) · constant
 - [`machinePrecision`](functions.md) · constant
-- [`make_interp_spline`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, k = 3, options: MakeInterpSplineOptions = {}): BSpline`
-- [`make_lsq_spline`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, t: SplineVectorInput, k = 3, w?: SplineVectorInput): BSpline`
-- [`make_smoothing_spline`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, w?: SplineVectorInput, lam?: number): BSpline`
-- [`make_splprep`](functions.md) · function · `(x: readonly SplineVectorInput[], options: MakeSplprepOptions = {}): MakeSplprepResult`
-- [`make_splrep`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, options: MakeSplrepOptions = {}): BSpline`
-- [`makima`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): PPForm`
-- [`mandelbrotSetBoettcher`](functions.md) · function · `(c: OdeComplexInput, maxIter = 200): Complex`
-- [`mandelbrotSetDistance`](functions.md) · function · `(c: OdeComplexInput, maxIter = 1000): number`
-- [`mandelbrotSetIterationCount`](functions.md) · function · `(c: OdeComplexInput, maxIter = 1000): number`
-- [`mandelbrotSetMemberQ`](functions.md) · function · `(c: OdeComplexInput, maxIter = 1000): boolean`
-- [`markNaN`](functions.md) · function · `(data: readonly (readonly number[])[], vindex: DataIndex | readonly DataIndex[]): number[][]`
-- [`matchNaN`](functions.md) · function · `(M: readonly (readonly number[])[]): [number, number][]`
+- [`make_interp_spline`](../reference/functions/functions/numeric/m/make_interp_spline.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, k = 3, options: MakeInterpSplineOptions = {}): BSpline`
+- [`make_lsq_spline`](../reference/functions/functions/numeric/m/make_lsq_spline.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, t: SplineVectorInput, k = 3, w?: SplineVectorInput): BSpline`
+- [`make_smoothing_spline`](../reference/functions/functions/numeric/m/make_smoothing_spline.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, w?: SplineVectorInput, lam?: number): BSpline`
+- [`make_splprep`](../reference/functions/functions/numeric/m/make_splprep.md) · function · `(x: readonly SplineVectorInput[], options: MakeSplprepOptions = {}): MakeSplprepResult`
+- [`make_splrep`](../reference/functions/functions/numeric/m/make_splrep.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, options: MakeSplrepOptions = {}): BSpline`
+- [`makima`](../reference/functions/functions/numeric/m/makima.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): PPForm`
+- [`mandelbrotSetBoettcher`](../reference/functions/functions/numeric/m/mandelbrotSetBoettcher.md) · function · `(c: OdeComplexInput, maxIter = 200): Complex`
+- [`mandelbrotSetDistance`](../reference/functions/functions/numeric/m/mandelbrotSetDistance.md) · function · `(c: OdeComplexInput, maxIter = 1000): number`
+- [`mandelbrotSetIterationCount`](../reference/functions/functions/numeric/m/mandelbrotSetIterationCount.md) · function · `(c: OdeComplexInput, maxIter = 1000): number`
+- [`mandelbrotSetMemberQ`](../reference/functions/functions/numeric/m/mandelbrotSetMemberQ.md) · function · `(c: OdeComplexInput, maxIter = 1000): boolean`
+- [`markNaN`](../reference/functions/functions/numeric/m/markNaN.md) · function · `(data: readonly (readonly number[])[], vindex: DataIndex | readonly DataIndex[]): number[][]`
+- [`matchNaN`](../reference/functions/functions/numeric/m/matchNaN.md) · function · `(M: readonly (readonly number[])[]): [number, number][]`
 - [`maxExtraPrecision`](functions.md) · constant
 - [`maxMachineNumber`](functions.md) · constant
 - [`maxNumber`](functions.md) · constant
 - [`maxPrecision`](functions.md) · constant
-- [`medfit`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput): [number, number]`
-- [`milp`](functions.md) · function · `(c: ProgramVector, opts: MilpOptions = {}): MilpResult`
-- [`minerr`](functions.md) · function · `(equations: ((x: number[]) => number[]) | ReadonlyArray<(x: number[]) => number>, guess: readonly number[], opts: SolveBlockOptions = {}): MinerrResult`
-- [`minimizeConstrained`](functions.md) · function · `(f: (x: number[]) => number, initial: OptimizerPoint, opts?: ConstrainedOptions<number>): ConstrainedResult`
-- [`minimizeResult`](functions.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: MinimizeDispatchOptions = {}): OptimizeResult`
-- [`minimizeScalar`](functions.md) · function · `(f: (x: f64) => f64, opts?: { bracket?: [f64, f64]; bounds?: [f64, f64]; method?: 'bounded' | 'brent' | 'golden'; tol?: f64; maxIter?: i32; }): MinimizeScalarResult`
+- [`medfit`](../reference/functions/functions/numeric/m/medfit.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput): [number, number]`
+- [`milp`](../reference/functions/functions/numeric/m/milp.md) · function · `(c: ProgramVector, opts: MilpOptions = {}): MilpResult`
+- [`minerr`](../reference/functions/functions/numeric/m/minerr.md) · function · `(equations: ((x: number[]) => number[]) | ReadonlyArray<(x: number[]) => number>, guess: readonly number[], opts: SolveBlockOptions = {}): MinerrResult`
+- [`minimizeConstrained`](../reference/functions/functions/numeric/m/minimizeConstrained.md) · function · `(f: (x: number[]) => number, initial: OptimizerPoint, opts?: ConstrainedOptions<number>): ConstrainedResult`
+- [`minimizeResult`](../reference/functions/functions/numeric/m/minimizeResult.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts: MinimizeDispatchOptions = {}): OptimizeResult`
+- [`minimizeScalar`](../reference/functions/functions/numeric/m/minimizeScalar.md) · function · `(f: (x: f64) => f64, opts?: { bracket?: [f64, f64]; bounds?: [f64, f64]; method?: 'bounded' | 'brent' | 'golden'; tol?: f64; maxIter?: i32; }): MinimizeScalarResult`
 - [`minMachineNumber`](functions.md) · constant
 - [`minNumber`](functions.md) · constant
 - [`minPrecision`](functions.md) · constant
-- [`minres`](functions.md) · function · `(input: LinearOperatorInput, rhs: ScientificVector, opts?: KrylovOptions): KrylovResult`
-- [`mkpp`](functions.md) · function · `(breaks: SplineVectorInput, coefs: readonly (readonly number[])[] | readonly number[], d?: number): PPForm`
-- [`monteCarloIntegrate`](functions.md) · function · `(f: (x: f64[]) => f64, boundsInput: NativeMatrixInput<readonly Bound[]>, opts: MonteCarloOptions = {}): MonteCarloResult`
-- [`multidfit`](functions.md) · function · `(X: readonly (readonly number[])[], Y: PredictorInput, G: SplineVectorInput, F: (x: number[], u: number[]) => number): number[]`
-- [`multigrid`](functions.md) · function · `(M: readonly (readonly number[])[], ncycle = 2): number[][]`
+- [`minres`](../reference/functions/functions/numeric/m/minres.md) · function · `(input: LinearOperatorInput, rhs: ScientificVector, opts?: KrylovOptions): KrylovResult`
+- [`mkpp`](../reference/functions/functions/numeric/m/mkpp.md) · function · `(breaks: SplineVectorInput, coefs: readonly (readonly number[])[] | readonly number[], d?: number): PPForm`
+- [`monteCarloIntegrate`](../reference/functions/functions/numeric/m/monteCarloIntegrate.md) · function · `(f: (x: f64[]) => f64, boundsInput: NativeMatrixInput<readonly Bound[]>, opts: MonteCarloOptions = {}): MonteCarloResult`
+- [`multidfit`](../reference/functions/functions/numeric/m/multidfit.md) · function · `(X: readonly (readonly number[])[], Y: PredictorInput, G: SplineVectorInput, F: (x: number[], u: number[]) => number): number[]`
+- [`multigrid`](../reference/functions/functions/numeric/m/multigrid.md) · function · `(M: readonly (readonly number[])[], ncycle = 2): number[][]`
 - [`MultiStart`](functions.md) · class · `new (options: MultiStartOptions = {})`
-- [`NArgMax`](functions.md) · function · `(f: (x: number[]) => number, box: OptimizerBounds, options: GlobalMaximumOptions = {}): number[]`
-- [`NContourIntegrate`](functions.md) · function · `(f: ComplexIntegrand, contour: Contour, options: SingularIntegralOptions = {}): ContourIntegralResult`
+- [`NArgMax`](../reference/functions/functions/numeric/n/NArgMax.md) · function · `(f: (x: number[]) => number, box: OptimizerBounds, options: GlobalMaximumOptions = {}): number[]`
+- [`NContourIntegrate`](../reference/functions/functions/numeric/n/NContourIntegrate.md) · function · `(f: ComplexIntegrand, contour: Contour, options: SingularIntegralOptions = {}): ContourIntegralResult`
 - [`NdBSpline`](functions.md) · class · `new (t: readonly SplineVectorInput[], c: GridNDArray, k: number | readonly number[], extrapolate = true)`
 - [`NdPPoly`](functions.md) · class · `new (c: GridNDArray, x: readonly SplineVectorInput[], extrapolate = true)`
 - [`NearestNDInterpolator`](functions.md) · class · `new (x: readonly (readonly number[])[], y: NodeValues, options: NearestNDInterpolatorOptions = {})`
-- [`nelderMead`](functions.md) · function · `(f: (x: number[]) => number, initial: readonly number[] | VectorMatrix, opts: NelderMeadOptions = {}): OptimizeResult`
-- [`newknt`](functions.md) · function · `(f: PPForm | PPoly, newl?: number): number[]`
-- [`newton`](functions.md) · function · `(f: (x: f64) => f64, x0: f64, opts?: NewtonOptions<f64>): f64`
-- [`newtonCotes`](functions.md) · function · `(rn: number | readonly number[], equal: boolean | number = false): NewtonCotesResult`
-- [`newtonKrylov`](functions.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NewtonKrylovOptions & { fullOutput?: false }): number[]`
-- [`Nipals`](functions.md) · function · `(DATA: readonly (readonly number[])[], NumPC: number, options: NipalsOptions = {}): NipalsResult`
-- [`Nipals2`](functions.md) · function · `(nipals: NipalsResult, numAddPC: number, options: Omit<NipalsOptions, 'scale'> = {}): NipalsResult`
-- [`nlinfit`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, model: RegressionModel<number>, beta0: SplineVectorInput, options?: NlinfitOptions): NlinfitResult`
-- [`nlmefit`](functions.md) · function · `(X: SplineVectorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel<number>, beta0: SplineVectorInput, options?: NlmefitOptions): MixedEffectsResult`
-- [`nlmefitsa`](functions.md) · function · `(X: SplineVectorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel<number>, beta0: SplineVectorInput, options?: NlmefitsaOptions): MixedEffectsResult`
-- [`nlparci`](functions.md) · function · `(beta: SplineVectorInput, resid: SplineVectorInput, options: NlparciOptions): [number, number][]`
-- [`nlpredci`](functions.md) · function · `(model: AnyRegressionModel, x: PredictorInput, beta: SplineVectorInput, resid: SplineVectorInput, options: NlpredciOptions): NlpredciResult`
-- [`NMaxValue`](functions.md) · function · `(f: (x: number[]) => number, box: OptimizerBounds, options: GlobalMaximumOptions = {}): number`
-- [`nnls`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, bInput: ScientificVector, opts?: NnlsOptions): NnlsResult`
+- [`nelderMead`](../reference/functions/functions/numeric/n/nelderMead.md) · function · `(f: (x: number[]) => number, initial: readonly number[] | VectorMatrix, opts: NelderMeadOptions = {}): OptimizeResult`
+- [`newknt`](../reference/functions/functions/numeric/n/newknt.md) · function · `(f: PPForm | PPoly, newl?: number): number[]`
+- [`newton`](../reference/functions/functions/numeric/n/newton.md) · function · `(f: (x: f64) => f64, x0: f64, opts?: NewtonOptions<f64>): f64`
+- [`newtonCotes`](../reference/functions/functions/numeric/n/newtonCotes.md) · function · `(rn: number | readonly number[], equal: boolean | number = false): NewtonCotesResult`
+- [`newtonKrylov`](../reference/functions/functions/numeric/n/newtonKrylov.md) · function · `(F: (x: number[]) => number[], xin: readonly number[], opts?: NewtonKrylovOptions & { fullOutput?: false }): number[]`
+- [`Nipals`](../reference/functions/functions/numeric/n/Nipals.md) · function · `(DATA: readonly (readonly number[])[], NumPC: number, options: NipalsOptions = {}): NipalsResult`
+- [`Nipals2`](../reference/functions/functions/numeric/n/Nipals2.md) · function · `(nipals: NipalsResult, numAddPC: number, options: Omit<NipalsOptions, 'scale'> = {}): NipalsResult`
+- [`nlinfit`](../reference/functions/functions/numeric/n/nlinfit.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, model: RegressionModel<number>, beta0: SplineVectorInput, options?: NlinfitOptions): NlinfitResult`
+- [`nlmefit`](../reference/functions/functions/numeric/n/nlmefit.md) · function · `(X: SplineVectorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel<number>, beta0: SplineVectorInput, options?: NlmefitOptions): MixedEffectsResult`
+- [`nlmefitsa`](../reference/functions/functions/numeric/n/nlmefitsa.md) · function · `(X: SplineVectorInput, y: SplineVectorInput, group: readonly (string | number)[], V: readonly (readonly number[])[] | null, model: MixedEffectsModel<number>, beta0: SplineVectorInput, options?: NlmefitsaOptions): MixedEffectsResult`
+- [`nlparci`](../reference/functions/functions/numeric/n/nlparci.md) · function · `(beta: SplineVectorInput, resid: SplineVectorInput, options: NlparciOptions): [number, number][]`
+- [`nlpredci`](../reference/functions/functions/numeric/n/nlpredci.md) · function · `(model: AnyRegressionModel, x: PredictorInput, beta: SplineVectorInput, resid: SplineVectorInput, options: NlpredciOptions): NlpredciResult`
+- [`NMaxValue`](../reference/functions/functions/numeric/n/NMaxValue.md) · function · `(f: (x: number[]) => number, box: OptimizerBounds, options: GlobalMaximumOptions = {}): number`
+- [`nnls`](../reference/functions/functions/numeric/n/nnls.md) · function · `(AInput: NativeMatrixInput<number[][]>, bInput: ScientificVector, opts?: NnlsOptions): NnlsResult`
 - [`NonlinearConstraint`](functions.md) · class · `new (fun: (x: number[]) => number | number[], lb: LimitInput, ub: LimitInput, options: NonlinearConstraintOptions = {})`
 - [`NonLinearModel`](functions.md) · class · `new (x: PredictorInput, y: SplineVectorInput, model: AnyRegressionModel | string, beta0: SplineVectorInput, options: FitnlmOptions = {})`
-- [`nquad`](functions.md) · function · `(f: (...coords: number[]) => number, ranges: readonly NQuadRange[], opts?: NQuadOptionsInput): QuadResult`
-- [`nsum`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, opts: NsumOptions = {}): NsumResult`
+- [`nquad`](../reference/functions/functions/numeric/n/nquad.md) · function · `(f: (...coords: number[]) => number, ranges: readonly NQuadRange[], opts?: NQuadOptionsInput): QuadResult`
+- [`nsum`](../reference/functions/functions/numeric/n/nsum.md) · function · `(f: (x: number) => number, a: number, b: number, opts: NsumOptions = {}): NsumResult`
 - [`numeratorDenominator`](../reference/functions/core/numeric/a-s/numeratorDenominator.md) · function · `(x: RationalInput): [bigint, bigint]`
-- [`ode`](functions.md) · function · `(spec: OdeObjectOptions): MatlabOdeProblem`
-- [`ode113`](functions.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
-- [`ode15i`](functions.md) · function · `(odefun: (t: number, y: number[], yp: number[]) => number[] | number, tspan: readonly number[], y0: number | readonly number[], yp0: number | readonly number[], options: Ode15iOptions = {}): Ode15iResult`
-- [`ode23t`](functions.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
-- [`ode23tb`](functions.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
-- [`ode78`](functions.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
-- [`ode89`](functions.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
-- [`odeDelay`](functions.md) · function · `(spec: number | number[] | ((t: number, y: number[]) => number[]) | OdeDelaySpec): OdeDelaySpec`
-- [`odeEvent`](functions.md) · function · `(specOrFn: OdeEventOptions | ((t: number, y: number[]) => number), opts?: Omit<OdeEventOptions, 'EventFcn' | 'event'>): OdeEventSpec`
-- [`odeint`](functions.md) · function · `(func: (y: number[], t: number, ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options: OdeintOptions & { tfirst?: false; fullOutput: true }): OdeintFullResult`
-- [`odeJacobian`](functions.md) · function · `(specOrJac: OdeJacobianOptions | OdeJacobianFn | number[][], opts?: Omit<OdeJacobianOptions, 'Jacobian' | 'jacobian'>): OdeJacobianSpec`
-- [`odeMassMatrix`](functions.md) · function · `(specOrMatrix: OdeMassMatrixOptions | number[][] | ((t: number, y: number[]) => number[][]), opts?: Omit<OdeMassMatrixOptions, 'MassMatrix' | 'massMatrix'>): OdeMassMatrixSpec`
+- [`ode`](../reference/functions/functions/numeric/o/ode.md) · function · `(spec: OdeObjectOptions): MatlabOdeProblem`
+- [`ode113`](../reference/functions/functions/numeric/o/ode113.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
+- [`ode15i`](../reference/functions/functions/numeric/o/ode15i.md) · function · `(odefun: (t: number, y: number[], yp: number[]) => number[] | number, tspan: readonly number[], y0: number | readonly number[], yp0: number | readonly number[], options: Ode15iOptions = {}): Ode15iResult`
+- [`ode23t`](../reference/functions/functions/numeric/o/ode23t.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
+- [`ode23tb`](../reference/functions/functions/numeric/o/ode23tb.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
+- [`ode78`](../reference/functions/functions/numeric/o/ode78.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
+- [`ode89`](../reference/functions/functions/numeric/o/ode89.md) · function · `(fun: OdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: Omit<SolveIvpOptions, 'method'> = {}): SolveIvpResult`
+- [`odeDelay`](../reference/functions/functions/numeric/o/odeDelay.md) · function · `(spec: number | number[] | ((t: number, y: number[]) => number[]) | OdeDelaySpec): OdeDelaySpec`
+- [`odeEvent`](../reference/functions/functions/numeric/o/odeEvent.md) · function · `(specOrFn: OdeEventOptions | ((t: number, y: number[]) => number), opts?: Omit<OdeEventOptions, 'EventFcn' | 'event'>): OdeEventSpec`
+- [`odeint`](../reference/functions/functions/numeric/o/odeint.md) · function · `(func: (y: number[], t: number, ...args: unknown[]) => number[] | number, y0: number | readonly number[], t: readonly number[], options: OdeintOptions & { tfirst?: false; fullOutput: true }): OdeintFullResult`
+- [`odeJacobian`](../reference/functions/functions/numeric/o/odeJacobian.md) · function · `(specOrJac: OdeJacobianOptions | OdeJacobianFn | number[][], opts?: Omit<OdeJacobianOptions, 'Jacobian' | 'jacobian'>): OdeJacobianSpec`
+- [`odeMassMatrix`](../reference/functions/functions/numeric/o/odeMassMatrix.md) · function · `(specOrMatrix: OdeMassMatrixOptions | number[][] | ((t: number, y: number[]) => number[][]), opts?: Omit<OdeMassMatrixOptions, 'MassMatrix' | 'massMatrix'>): OdeMassMatrixSpec`
 - [`ODEResults`](functions.md) · class · `new (result: SolveIvpResult)`
-- [`odeSensitivity`](functions.md) · function · `(fun: (t: number, y: number[], p: number[]) => number[] | number, tSpan: readonly number[], y0: number | readonly number[] | ((p: number[]) => number[] | number), parameters: readonly number[], options: OdeSensitivityOptions = {}): OdeSe...`
+- [`odeSensitivity`](../reference/functions/functions/numeric/o/odeSensitivity.md) · function · `(fun: (t: number, y: number[], p: number[]) => number[] | number, tSpan: readonly number[], y0: number | readonly number[] | ((p: number[]) => number[] | number), parameters: readonly number[], options: OdeSensitivityOptions = {}): OdeSe...`
 - [`OdeSolution`](functions.md) · class · `new (ts: readonly number[], interpolants: readonly DenseOutput[], altSegment: boolean = false)`
-- [`odesolve`](functions.md) · function · `(fun: (t: number, y: number) => number, tSpan: readonly number[], y0: number, options?: SolveIvpOptions): OdesolveCallable`
+- [`odesolve`](../reference/functions/functions/numeric/o/odesolve.md) · function · `(fun: (t: number, y: number) => number, tSpan: readonly number[], y0: number, options?: SolveIvpOptions): OdesolveCallable`
 - [`OdeSolver`](functions.md) · class · `new (fun: OdeRhs, t0: number, y0: number | readonly number[], tBound: number, options: OdeSolverOptions = {})`
-- [`odextend`](functions.md) · function · `(sol: SolveIvpResult, odefun: OdeRhs, tfinal: number, initval?: number | readonly number[], options: SolveIvpOptions = {}): SolveIvpResult`
-- [`optimconstr`](functions.md) · function · `(...dims: DimensionInput[]): OptimizationConstraint`
-- [`optimeq`](functions.md) · function · `(...dims: DimensionInput[]): OptimizationEquality`
-- [`optimexpr`](functions.md) · function · `(...dims: DimensionInput[]): OptimizationExpressionArray`
-- [`optimineq`](functions.md) · function · `(...dims: DimensionInput[]): OptimizationInequality`
+- [`odextend`](../reference/functions/functions/numeric/o/odextend.md) · function · `(sol: SolveIvpResult, odefun: OdeRhs, tfinal: number, initval?: number | readonly number[], options: SolveIvpOptions = {}): SolveIvpResult`
+- [`optimconstr`](../reference/functions/functions/numeric/o/optimconstr.md) · function · `(...dims: DimensionInput[]): OptimizationConstraint`
+- [`optimeq`](../reference/functions/functions/numeric/o/optimeq.md) · function · `(...dims: DimensionInput[]): OptimizationEquality`
+- [`optimexpr`](../reference/functions/functions/numeric/o/optimexpr.md) · function · `(...dims: DimensionInput[]): OptimizationExpressionArray`
+- [`optimineq`](../reference/functions/functions/numeric/o/optimineq.md) · function · `(...dims: DimensionInput[]): OptimizationInequality`
 - [`OptimizationConstraint`](functions.md) · class · `new (shape: ArrayShape, elements?: readonly (ConstraintElement | null)[])`
 - [`OptimizationEquality`](functions.md) · class · `new (shape: ArrayShape, elements?: readonly (ConstraintElement | null)[]): OptimizationEquality`
 - [`OptimizationExpression`](functions.md) · class · `new (shape: ArrayShape, terms: readonly ScalarTerm[])`
@@ -3600,175 +3600,175 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`OptimizationValues`](functions.md) · class · `new (entries: readonly OptimizationValue[])`
 - [`OptimizationVariable`](functions.md) · class · `new (name: string, shape: ArrayShape, options: OptimvarOptions = {})`
 - [`OptimizeResult`](functions.md) · class · `new (init: OptimizeResultInit)`
-- [`optimproblem`](functions.md) · function · `(fields: OptimproblemFields = {}): OptimizationProblem`
-- [`optimvalues`](functions.md) · function · `(problem: OptimizationProblem | EquationProblem, points: readonly OptimPoint[]): OptimizationValues`
-- [`optimvar`](functions.md) · function · `(name: string, ...args: (DimensionInput | OptimvarOptions)[]): OptimizationVariable`
-- [`optimwarmstart`](functions.md) · function · `(x0: readonly number[], options: OptimWarmStartOptions = {}): OptimWarmStart`
+- [`optimproblem`](../reference/functions/functions/numeric/o/optimproblem.md) · function · `(fields: OptimproblemFields = {}): OptimizationProblem`
+- [`optimvalues`](../reference/functions/functions/numeric/o/optimvalues.md) · function · `(problem: OptimizationProblem | EquationProblem, points: readonly OptimPoint[]): OptimizationValues`
+- [`optimvar`](../reference/functions/functions/numeric/o/optimvar.md) · function · `(name: string, ...args: (DimensionInput | OptimvarOptions)[]): OptimizationVariable`
+- [`optimwarmstart`](../reference/functions/functions/numeric/o/optimwarmstart.md) · function · `(x0: readonly number[], options: OptimWarmStartOptions = {}): OptimWarmStart`
 - [`OptimWarmStart`](functions.md) · class · `new (x: readonly number[], options: OptimWarmStartOptions = {})`
-- [`optknt`](functions.md) · function · `(tau: SplineVectorInput, k: number, maxiter = 20): number[]`
-- [`orth`](functions.md) · function · `(a: number[][], opts?: OrthOptions): number[][]`
-- [`packfcn`](functions.md) · function · `(obj: (x: number[]) => number, nonlcon: (x: number[]) => { c?: number[]; ceq?: number[] } | number[]): (x: number[]) => Required<PackedValue>`
-- [`padecoef`](functions.md) · function · `(T: number, N = 1): PadeCoefResult`
-- [`parametricConvexOptimization`](functions.md) · function · `(family: (...parameters: number[]) => ConvexProblem): ParametricConvexSolution`
+- [`optknt`](../reference/functions/functions/numeric/o/optknt.md) · function · `(tau: SplineVectorInput, k: number, maxiter = 20): number[]`
+- [`orth`](../reference/functions/functions/numeric/o/orth.md) · function · `(a: number[][], opts?: OrthOptions): number[][]`
+- [`packfcn`](../reference/functions/functions/numeric/p/packfcn.md) · function · `(obj: (x: number[]) => number, nonlcon: (x: number[]) => { c?: number[]; ceq?: number[] } | number[]): (x: number[]) => Required<PackedValue>`
+- [`padecoef`](../reference/functions/functions/numeric/p/padecoef.md) · function · `(T: number, N = 1): PadeCoefResult`
+- [`parametricConvexOptimization`](../reference/functions/functions/numeric/p/parametricConvexOptimization.md) · function · `(family: (...parameters: number[]) => ConvexProblem): ParametricConvexSolution`
 - [`ParametricConvexOptimization`](functions.md) · alias · `(family: (...parameters: number[]) => ConvexProblem): ParametricConvexSolution`
-- [`paretosearch`](functions.md) · function · `(fun: (x: number[]) => number[], nvars: number, opts: ParetosearchOptions = {}): ParetoSearchResult`
-- [`particleswarm`](functions.md) · function · `(fun: (x: number[]) => number, nvars: number, opts: ParticleswarmOptions = {}): SearchResult`
-- [`patternsearch`](functions.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: PatternsearchOptions = {}): SearchResult`
-- [`PCAeigenvals`](functions.md) · function · `(nipals: NipalsResult): number[]`
-- [`PCAvariance`](functions.md) · function · `(nipals: NipalsResult): number[]`
+- [`paretosearch`](../reference/functions/functions/numeric/p/paretosearch.md) · function · `(fun: (x: number[]) => number[], nvars: number, opts: ParetosearchOptions = {}): ParetoSearchResult`
+- [`particleswarm`](../reference/functions/functions/numeric/p/particleswarm.md) · function · `(fun: (x: number[]) => number, nvars: number, opts: ParticleswarmOptions = {}): SearchResult`
+- [`patternsearch`](../reference/functions/functions/numeric/p/patternsearch.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: PatternsearchOptions = {}): SearchResult`
+- [`PCAeigenvals`](../reference/functions/functions/numeric/p/PCAeigenvals.md) · function · `(nipals: NipalsResult): number[]`
+- [`PCAvariance`](../reference/functions/functions/numeric/p/PCAvariance.md) · function · `(nipals: NipalsResult): number[]`
 - [`PchipInterpolator`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, extrapolate: ExtrapolateMode = true)`
-- [`polycoeff`](functions.md) · function · `(X: PredictorInput, Y: SplineVectorInput, terms: PolynomialTerms): [string, number][]`
-- [`polyfitc`](functions.md) · function · `(X: PredictorInput, Y: SplineVectorInput, terms: PolynomialTerms, conf = 0.95): PolynomialTermStatistics[]`
-- [`polyfitstat`](functions.md) · function · `(X: PredictorInput, Y: SplineVectorInput, terms: PolynomialTerms, conf = 0.95): PolynomialFitStatistics`
+- [`polycoeff`](../reference/functions/functions/numeric/p/polycoeff.md) · function · `(X: PredictorInput, Y: SplineVectorInput, terms: PolynomialTerms): [string, number][]`
+- [`polyfitc`](../reference/functions/functions/numeric/p/polyfitc.md) · function · `(X: PredictorInput, Y: SplineVectorInput, terms: PolynomialTerms, conf = 0.95): PolynomialTermStatistics[]`
+- [`polyfitstat`](../reference/functions/functions/numeric/p/polyfitstat.md) · function · `(X: PredictorInput, Y: SplineVectorInput, terms: PolynomialTerms, conf = 0.95): PolynomialFitStatistics`
 - [`PolynomialDenseOutput`](functions.md) · class · `new (tOld: number, t: number, yOld: readonly number[], qMatrix: readonly (readonly number[])[])`
-- [`ppmak`](functions.md) · function · `(breaks: SplineVectorInput, coefs: readonly (readonly number[])[] | readonly number[], d?: number): PPForm`
+- [`ppmak`](../reference/functions/functions/numeric/p/ppmak.md) · function · `(breaks: SplineVectorInput, coefs: readonly (readonly number[])[] | readonly number[], d?: number): PPForm`
 - [`PPoly`](functions.md) · class · `new (c: readonly (readonly number[])[], x: SplineVectorInput, extrapolate: ExtrapolateMode = true)`
-- [`ppval`](functions.md) · function · `(pp: PPForm | PPoly, xx: number): number | number[]`
+- [`ppval`](../reference/functions/functions/numeric/p/ppval.md) · function · `(pp: PPForm | PPoly, xx: number): number | number[]`
 - [`precision`](../reference/functions/core/numeric/a-s/precision.md) · function · `(x: PrecisionInput): number`
-- [`predint`](functions.md) · function · `(fitobject: CurveFitObject | SurfaceFitObject, x: SplineVectorInput | readonly (readonly [number, number])[], options: PredintOptions = {}): [number, number][]`
-- [`prepareCurveData`](functions.md) · function · `(xin: ScreeningData, yin: ScreeningData): { x: number[]; y: number[] }`
-- [`prepareSurfaceData`](functions.md) · function · `(xin: ScreeningData, yin: ScreeningData, zin: ScreeningData): { x: number[]; y: number[]; z: number[] }`
-- [`principalValue`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, poles: number | readonly number[], options: SingularIntegralOptions = {}): PrincipalValueResult`
-- [`prob2struct`](functions.md) · function · `(problem: OptimizationProblem | EquationProblem, x0?: OptimPoint, options: { solver?: OptimSolverName } = {}): OptimProgramStructure`
-- [`profileLikelihood`](functions.md) · function · `(mdl: NonLinearModel, coef: string | number, options: ProfileLikelihoodOptions = {}): ProfileLikelihoodResult`
-- [`pspline`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): MathcadSplineEvaluator`
-- [`pwrfit`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, vg?: SplineVectorInput): number[]`
-- [`qmcQuad`](functions.md) · function · `(func: (x: number[]) => number, a: number | readonly number[], b: number | readonly number[], opts: QmcQuadOptions = {}): QmcQuadResult`
-- [`quad`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: AdaptiveQuadOptions): AdaptiveQuadResult`
-- [`quad2d`](functions.md) · function · `(f: (x: number, y: number) => number, a: number, b: number, c: Limit1, d: Limit1, opts?: MultiIntegralOptions): QuadResult`
-- [`quadgk`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, opts: QuadgkOptions = {}): { value: number; error: number; converged: boolean }`
-- [`quadVec`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: QuadVecOptions): QuadVecResult<number>`
-- [`qz`](functions.md) · function · `(AInput: NativeMatrixInput<readonly number[][]>, BInput: NativeMatrixInput<readonly number[][]>): { AA: number[][]; BB: number[][]; Q: number[][]; Z: number[][] }`
+- [`predint`](../reference/functions/functions/numeric/p/predint.md) · function · `(fitobject: CurveFitObject | SurfaceFitObject, x: SplineVectorInput | readonly (readonly [number, number])[], options: PredintOptions = {}): [number, number][]`
+- [`prepareCurveData`](../reference/functions/functions/numeric/p/prepareCurveData.md) · function · `(xin: ScreeningData, yin: ScreeningData): { x: number[]; y: number[] }`
+- [`prepareSurfaceData`](../reference/functions/functions/numeric/p/prepareSurfaceData.md) · function · `(xin: ScreeningData, yin: ScreeningData, zin: ScreeningData): { x: number[]; y: number[]; z: number[] }`
+- [`principalValue`](../reference/functions/functions/numeric/p/principalValue.md) · function · `(f: (x: number) => number, a: number, b: number, poles: number | readonly number[], options: SingularIntegralOptions = {}): PrincipalValueResult`
+- [`prob2struct`](../reference/functions/functions/numeric/p/prob2struct.md) · function · `(problem: OptimizationProblem | EquationProblem, x0?: OptimPoint, options: { solver?: OptimSolverName } = {}): OptimProgramStructure`
+- [`profileLikelihood`](../reference/functions/functions/numeric/p/profileLikelihood.md) · function · `(mdl: NonLinearModel, coef: string | number, options: ProfileLikelihoodOptions = {}): ProfileLikelihoodResult`
+- [`pspline`](../reference/functions/functions/numeric/p/pspline.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): MathcadSplineEvaluator`
+- [`pwrfit`](../reference/functions/functions/numeric/p/pwrfit.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, vg?: SplineVectorInput): number[]`
+- [`qmcQuad`](../reference/functions/functions/numeric/q/qmcQuad.md) · function · `(func: (x: number[]) => number, a: number | readonly number[], b: number | readonly number[], opts: QmcQuadOptions = {}): QmcQuadResult`
+- [`quad`](../reference/functions/functions/numeric/q/quad.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: AdaptiveQuadOptions): AdaptiveQuadResult`
+- [`quad2d`](../reference/functions/functions/numeric/q/quad2d.md) · function · `(f: (x: number, y: number) => number, a: number, b: number, c: Limit1, d: Limit1, opts?: MultiIntegralOptions): QuadResult`
+- [`quadgk`](../reference/functions/functions/numeric/q/quadgk.md) · function · `(f: (x: number) => number, a: number, b: number, opts: QuadgkOptions = {}): { value: number; error: number; converged: boolean }`
+- [`quadVec`](../reference/functions/functions/numeric/q/quadVec.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: QuadVecOptions): QuadVecResult<number>`
+- [`qz`](../reference/functions/functions/numeric/q/qz.md) · function · `(AInput: NativeMatrixInput<readonly number[][]>, BInput: NativeMatrixInput<readonly number[][]>): { AA: number[][]; BB: number[][]; Q: number[][]; Z: number[][] }`
 - [`RandomStartPointSet`](functions.md) · class · `new (options: RandomStartPointSetOptions = {})`
-- [`rationalfit`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, conf = 0.95, m?: number, n?: number, options: RationalFitOptions = {}): CoefficientRow[]`
-- [`rationalfitnp`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, conf = 0.95, m?: number, n?: number, options: RationalFitOptions = {}): CoefficientRow[]`
-- [`rationalint`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, x: number): [number, number]`
-- [`rationalNullspace`](functions.md) · function · `(matrix: ReadonlyArray<ReadonlyArray<number | bigint | Fraction>>, options?: RationalNullspaceOptions): RationalNullspaceResult`
+- [`rationalfit`](../reference/functions/functions/numeric/r-1/rationalfit.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, conf = 0.95, m?: number, n?: number, options: RationalFitOptions = {}): CoefficientRow[]`
+- [`rationalfitnp`](../reference/functions/functions/numeric/r-1/rationalfitnp.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, conf = 0.95, m?: number, n?: number, options: RationalFitOptions = {}): CoefficientRow[]`
+- [`rationalint`](../reference/functions/functions/numeric/r-1/rationalint.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, x: number): [number, number]`
+- [`rationalNullspace`](../reference/functions/functions/numeric/r-1/rationalNullspace.md) · function · `(matrix: ReadonlyArray<ReadonlyArray<number | bigint | Fraction>>, options?: RationalNullspaceOptions): RationalNullspaceResult`
 - [`realExponent`](../reference/functions/core/numeric/a-s/realExponent.md) · function · `(x: PrecisionScalar, base?: number): number`
 - [`realValuedNumberQ`](../reference/functions/core/numeric/a-s/realValuedNumberQ.md) · function · `(x: unknown): boolean`
 - [`RectBivariateSpline`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, z: readonly (readonly number[])[], options: RectBivariateSplineOptions = {})`
 - [`RectSphereBivariateSpline`](functions.md) · class · `new (u: SplineVectorInput, v: SplineVectorInput, r: readonly (readonly number[])[], options: RectSphereBivariateSplineOptions = {})`
 - [`RegularGridInterpolator`](functions.md) · class · `new (points: readonly SplineVectorInput[], values: GridNDArray, options: RegularGridInterpolatorOptions = {})`
-- [`relax`](functions.md) · function · `(f: readonly (readonly number[])[], u: readonly (readonly number[])[], opts?: RelaxOptions): number[][]`
-- [`ridders`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, opts: ScalarSolveOptions = {}): number`
-- [`riddersDerivative`](functions.md) · function · `(f: (x: number) => number, x: number, opts: RiddersDerivativeOptions = {}): RiddersDerivativeResult`
-- [`rkfixed`](functions.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs): MathcadOdeResult`
-- [`robustConvexOptimization`](functions.md) · function · `(f: RobustFunction, opts: RobustConvexOptions): RobustConvexResult`
+- [`relax`](../reference/functions/functions/numeric/r-1/relax.md) · function · `(f: readonly (readonly number[])[], u: readonly (readonly number[])[], opts?: RelaxOptions): number[][]`
+- [`ridders`](../reference/functions/functions/numeric/r-1/ridders.md) · function · `(f: (x: number) => number, a: number, b: number, opts: ScalarSolveOptions = {}): number`
+- [`riddersDerivative`](../reference/functions/functions/numeric/r-1/riddersDerivative.md) · function · `(f: (x: number) => number, x: number, opts: RiddersDerivativeOptions = {}): RiddersDerivativeResult`
+- [`rkfixed`](../reference/functions/functions/numeric/r-1/rkfixed.md) · function · `(y0: number | readonly number[], t0: number, t1: number, npoints: number, D: OdeRhs): MathcadOdeResult`
+- [`robustConvexOptimization`](../reference/functions/functions/numeric/r-1/robustConvexOptimization.md) · function · `(f: RobustFunction, opts: RobustConvexOptions): RobustConvexResult`
 - [`RobustConvexOptimization`](functions.md) · alias · `(f: RobustFunction, opts: RobustConvexOptions): RobustConvexResult`
-- [`romb`](functions.md) · function · `(y: readonly number[] | Float64Array, dxOrOpts?: number | RombOptions, opts?: { axis?: number }): number`
-- [`root`](functions.md) · function · `(F: FsolveField, x0: number | readonly number[], opts?: FsolveOptions & { fullOutput?: false; }): number[]`
-- [`rootResult`](functions.md) · function · `(F: ((x: number[]) => number | number[]) | ((x: number) => number), x0: number | readonly number[], opts: RootSystemOptions = {}): OptimizeResult`
+- [`romb`](../reference/functions/functions/numeric/r-1/romb.md) · function · `(y: readonly number[] | Float64Array, dxOrOpts?: number | RombOptions, opts?: { axis?: number }): number`
+- [`root`](../reference/functions/functions/numeric/r-1/root.md) · function · `(F: FsolveField, x0: number | readonly number[], opts?: FsolveOptions & { fullOutput?: false; }): number[]`
+- [`rootResult`](../reference/functions/functions/numeric/r-1/rootResult.md) · function · `(F: ((x: number[]) => number | number[]) | ((x: number) => number), x0: number | readonly number[], opts: RootSystemOptions = {}): OptimizeResult`
 - [`RootResults`](functions.md) · class · `new (init: RootResultsInit)`
-- [`rootScalar`](functions.md) · function · `(f: (x: number) => number, opts: RootScalarOptions = {}): RootResults`
-- [`rootsChebys`](functions.md) · function · `(n: number): GaussRule`
-- [`rootsChebyshevC`](functions.md) · function · `(n: number): GaussRule`
-- [`rootsChebyshevT`](functions.md) · function · `(n: number): GaussRule`
-- [`rootsChebyshevU`](functions.md) · function · `(n: number): GaussRule`
-- [`rootsGegenbauer`](functions.md) · function · `(n: number, alpha: number): GaussRule`
-- [`rootsGenlaguerre`](functions.md) · function · `(n: number, alpha: number): GaussRule`
-- [`rootsHermite`](functions.md) · function · `(n: number): GaussRule`
-- [`rootsHermitenorm`](functions.md) · function · `(n: number): GaussRule`
-- [`rootsJacobi`](functions.md) · function · `(n: number, alpha: number, beta: number): GaussRule`
-- [`rootsLaguerre`](functions.md) · function · `(n: number, alpha = 0): GaussRule`
-- [`rootsLegendre`](functions.md) · function · `(n: number): RootsLegendreResult`
-- [`rootsShChebyt`](functions.md) · function · `(n: number): GaussRule`
-- [`rootsShChebyu`](functions.md) · function · `(n: number): GaussRule`
-- [`rootsShJacobi`](functions.md) · function · `(n: number, p: number, q: number): GaussRule`
-- [`rootsShLegendre`](functions.md) · function · `(n: number): GaussRule`
-- [`rosen`](functions.md) · function · `(x: readonly number[] | Float64Array): number`
-- [`rosenDer`](functions.md) · function · `(x: readonly number[] | Float64Array): number[]`
-- [`rosenHess`](functions.md) · function · `(x: readonly number[] | Float64Array): number[][]`
-- [`rosenHessProd`](functions.md) · function · `(x: readonly number[] | Float64Array, p: readonly number[] | Float64Array): number[]`
-- [`rpmak`](functions.md) · function · `(breaks: SplineVectorInput, coefs: readonly (readonly number[])[], d?: number): RPForm`
-- [`rscvn`](functions.md) · function · `(points: readonly (readonly number[])[], tangents?: readonly (readonly number[])[]): RBForm`
-- [`rsmak`](functions.md) · function · `(knots: SplineVectorInput, coefs: readonly (readonly number[])[]): RBForm`
-- [`run`](functions.md) · function · `(solver: GlobalSearch | MultiStart, problem: OptimProblemStructure, starts?: number | StartPointSet | readonly StartPointSet[]): MultiStartResult`
-- [`sbval`](functions.md) · function · `(vInput: ScientificVector, x1: number, x2: number, D: (x: number, y: number[]) => number[], load: (x1: number, v: number[]) => number[], score: (x2: number, y: number[]) => number[], options: SbvalOptions = {}): number[]`
+- [`rootScalar`](../reference/functions/functions/numeric/r-1/rootScalar.md) · function · `(f: (x: number) => number, opts: RootScalarOptions = {}): RootResults`
+- [`rootsChebys`](../reference/functions/functions/numeric/r-1/rootsChebys.md) · function · `(n: number): GaussRule`
+- [`rootsChebyshevC`](../reference/functions/functions/numeric/r-1/rootsChebyshevC.md) · function · `(n: number): GaussRule`
+- [`rootsChebyshevT`](../reference/functions/functions/numeric/r-1/rootsChebyshevT.md) · function · `(n: number): GaussRule`
+- [`rootsChebyshevU`](../reference/functions/functions/numeric/r-1/rootsChebyshevU.md) · function · `(n: number): GaussRule`
+- [`rootsGegenbauer`](../reference/functions/functions/numeric/r-1/rootsGegenbauer.md) · function · `(n: number, alpha: number): GaussRule`
+- [`rootsGenlaguerre`](../reference/functions/functions/numeric/r-1/rootsGenlaguerre.md) · function · `(n: number, alpha: number): GaussRule`
+- [`rootsHermite`](../reference/functions/functions/numeric/r-1/rootsHermite.md) · function · `(n: number): GaussRule`
+- [`rootsHermitenorm`](../reference/functions/functions/numeric/r-1/rootsHermitenorm.md) · function · `(n: number): GaussRule`
+- [`rootsJacobi`](../reference/functions/functions/numeric/r-1/rootsJacobi.md) · function · `(n: number, alpha: number, beta: number): GaussRule`
+- [`rootsLaguerre`](../reference/functions/functions/numeric/r-1/rootsLaguerre.md) · function · `(n: number, alpha = 0): GaussRule`
+- [`rootsLegendre`](../reference/functions/functions/numeric/r-1/rootsLegendre.md) · function · `(n: number): RootsLegendreResult`
+- [`rootsShChebyt`](../reference/functions/functions/numeric/r-1/rootsShChebyt.md) · function · `(n: number): GaussRule`
+- [`rootsShChebyu`](../reference/functions/functions/numeric/r-2/rootsShChebyu.md) · function · `(n: number): GaussRule`
+- [`rootsShJacobi`](../reference/functions/functions/numeric/r-2/rootsShJacobi.md) · function · `(n: number, p: number, q: number): GaussRule`
+- [`rootsShLegendre`](../reference/functions/functions/numeric/r-2/rootsShLegendre.md) · function · `(n: number): GaussRule`
+- [`rosen`](../reference/functions/functions/numeric/r-2/rosen.md) · function · `(x: readonly number[] | Float64Array): number`
+- [`rosenDer`](../reference/functions/functions/numeric/r-2/rosenDer.md) · function · `(x: readonly number[] | Float64Array): number[]`
+- [`rosenHess`](../reference/functions/functions/numeric/r-2/rosenHess.md) · function · `(x: readonly number[] | Float64Array): number[][]`
+- [`rosenHessProd`](../reference/functions/functions/numeric/r-2/rosenHessProd.md) · function · `(x: readonly number[] | Float64Array, p: readonly number[] | Float64Array): number[]`
+- [`rpmak`](../reference/functions/functions/numeric/r-2/rpmak.md) · function · `(breaks: SplineVectorInput, coefs: readonly (readonly number[])[], d?: number): RPForm`
+- [`rscvn`](../reference/functions/functions/numeric/r-2/rscvn.md) · function · `(points: readonly (readonly number[])[], tangents?: readonly (readonly number[])[]): RBForm`
+- [`rsmak`](../reference/functions/functions/numeric/r-2/rsmak.md) · function · `(knots: SplineVectorInput, coefs: readonly (readonly number[])[]): RBForm`
+- [`run`](../reference/functions/functions/numeric/r-2/run.md) · function · `(solver: GlobalSearch | MultiStart, problem: OptimProblemStructure, starts?: number | StartPointSet | readonly StartPointSet[]): MultiStartResult`
+- [`sbval`](../reference/functions/functions/numeric/s-1/sbval.md) · function · `(vInput: ScientificVector, x1: number, x2: number, D: (x: number, y: number[]) => number[], load: (x1: number, v: number[]) => number[], score: (x2: number, y: number[]) => number[], options: SbvalOptions = {}): number[]`
 - [`scatteredInterpolant`](functions.md) · class · `new (points: readonly (readonly number[])[], values: SplineVectorInput, method: ScatteredMethod = 'linear', extrapolationMethod?: ScatteredExtrapolationMethod)`
-- [`scores`](functions.md) · function · `(nipals: NipalsResult): number[][]`
-- [`secant`](functions.md) · function · `(f: (x: f64) => f64, x0: f64, x1: f64, opts?: SecantOptions): f64`
-- [`secondordercone`](functions.md) · function · `(A: ProgramMatrix, b: ProgramVector, d: ProgramVector, gamma: number): SecondOrderConeConstraint`
+- [`scores`](../reference/functions/functions/numeric/s-1/scores.md) · function · `(nipals: NipalsResult): number[][]`
+- [`secant`](../reference/functions/functions/numeric/s-1/secant.md) · function · `(f: (x: f64) => f64, x0: f64, x1: f64, opts?: SecantOptions): f64`
+- [`secondordercone`](../reference/functions/functions/numeric/s-1/secondordercone.md) · function · `(A: ProgramMatrix, b: ProgramVector, d: ProgramVector, gamma: number): SecondOrderConeConstraint`
 - [`SecondOrderConeConstraint`](functions.md) · class · `new (A: ProgramMatrix, b: ProgramVector, d: ProgramVector, gamma: number)`
-- [`secondOrderConeOptimization`](functions.md) · function · `(c: ProgramVector, norms: readonly NormConstraint[], equality?: AffineEquality, opts: ConicSolverOptions = {}): ConicOptimizationResult`
+- [`secondOrderConeOptimization`](../reference/functions/functions/numeric/s-1/secondOrderConeOptimization.md) · function · `(c: ProgramVector, norms: readonly NormConstraint[], equality?: AffineEquality, opts: ConicSolverOptions = {}): ConicOptimizationResult`
 - [`SecondOrderConeOptimization`](functions.md) · alias · `(c: ProgramVector, norms: readonly NormConstraint[], equality?: AffineEquality, opts: ConicSolverOptions = {}): ConicOptimizationResult`
-- [`semidefiniteOptimization`](functions.md) · function · `(c: ProgramVector, matrices: readonly ProgramMatrix[], equality?: AffineEquality, opts: ConicSolverOptions = {}): ConicOptimizationResult`
+- [`semidefiniteOptimization`](../reference/functions/functions/numeric/s-1/semidefiniteOptimization.md) · function · `(c: ProgramVector, matrices: readonly ProgramMatrix[], equality?: AffineEquality, opts: ConicSolverOptions = {}): ConicOptimizationResult`
 - [`SemidefiniteOptimization`](functions.md) · alias · `(c: ProgramVector, matrices: readonly ProgramMatrix[], equality?: AffineEquality, opts: ConicSolverOptions = {}): ConicOptimizationResult`
 - [`SensitivityAnalysis`](functions.md) · class · `new (f: ProgramVector, constraints: LinearConstraintFields = {})`
 - [`setAccuracy`](../reference/functions/core/numeric/a-s/setAccuracy.md) · function · `(x: PrecisionInput, a: number): PrecisionResult`
 - [`setPrecision`](../reference/functions/core/numeric/a-s/setPrecision.md) · function · `(x: PrecisionInput, p: number): PrecisionResult`
-- [`setSolveBlockTolerances`](functions.md) · function · `(tolerances?: Partial<SolveBlockTolerances>): SolveBlockTolerances`
-- [`sfit`](functions.md) · function · `(type: FitType | string, coefficients: SplineVectorInput, problem: SplineVectorInput = []): SurfaceFitObject`
-- [`shgo`](functions.md) · function · `(f: (x: number[]) => number, bounds: SearchBounds, opts: ShgoOptions = {}): ShgoResult`
-- [`simpsonSamples`](functions.md) · function · `(y: readonly number[] | Float64Array, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): number`
-- [`simulannealbnd`](functions.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: SimulannealbndOptions = {}): SearchResult`
-- [`simulatedAnnealing`](functions.md) · function · `(f: (x: number[]) => number, initial: OptimizerPoint, opts: SimulatedAnnealingOptions = {}): GlobalOptimizeResult`
-- [`sinfit`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, vg?: SplineVectorInput): number[]`
-- [`sinm`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>): ComplexMatrix`
-- [`smooth`](functions.md) · function · `(first: SplineVectorInput, second?: SplineVectorInput | number | SmoothMethod, third?: number | SmoothMethod, fourth?: SmoothMethod | number, fifth?: number): number[]`
+- [`setSolveBlockTolerances`](../reference/functions/functions/numeric/s-1/setSolveBlockTolerances.md) · function · `(tolerances?: Partial<SolveBlockTolerances>): SolveBlockTolerances`
+- [`sfit`](../reference/functions/functions/numeric/s-1/sfit.md) · function · `(type: FitType | string, coefficients: SplineVectorInput, problem: SplineVectorInput = []): SurfaceFitObject`
+- [`shgo`](../reference/functions/functions/numeric/s-1/shgo.md) · function · `(f: (x: number[]) => number, bounds: SearchBounds, opts: ShgoOptions = {}): ShgoResult`
+- [`simpsonSamples`](../reference/functions/functions/numeric/s-1/simpsonSamples.md) · function · `(y: readonly number[] | Float64Array, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): number`
+- [`simulannealbnd`](../reference/functions/functions/numeric/s-1/simulannealbnd.md) · function · `(fun: (x: number[]) => number, x0: readonly number[], opts: SimulannealbndOptions = {}): SearchResult`
+- [`simulatedAnnealing`](../reference/functions/functions/numeric/s-2/simulatedAnnealing.md) · function · `(f: (x: number[]) => number, initial: OptimizerPoint, opts: SimulatedAnnealingOptions = {}): GlobalOptimizeResult`
+- [`sinfit`](../reference/functions/functions/numeric/s-2/sinfit.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, vg?: SplineVectorInput): number[]`
+- [`sinm`](../reference/functions/functions/numeric/s-2/sinm.md) · function · `(AInput: NativeMatrixInput<number[][]>): ComplexMatrix`
+- [`smooth`](../reference/functions/functions/numeric/s-2/smooth.md) · function · `(first: SplineVectorInput, second?: SplineVectorInput | number | SmoothMethod, third?: number | SmoothMethod, fourth?: SmoothMethod | number, fifth?: number): number[]`
 - [`SmoothBivariateSpline`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, z: SplineVectorInput, options: SmoothBivariateSplineOptions = {})`
 - [`SmoothSphereBivariateSpline`](functions.md) · class · `new (theta: SplineVectorInput, phi: SplineVectorInput, r: SplineVectorInput, options: SmoothSphereBivariateSplineOptions = {})`
-- [`SolidDisplacementCondition`](functions.md) · function · `(predicate: SolidBoundaryPredicate, displacement: PrescribedDisplacement, options: SolidDisplacementConditionOptions = {}): SolidDisplacementConditionSpec`
-- [`SolidFixedCondition`](functions.md) · function · `(predicate: SolidBoundaryPredicate, dimensionOrOptions?: 2 | 3 | SolidFixedConditionOptions): SolidFixedConditionSpec`
-- [`SolidMechanicsStrain`](functions.md) · function · `(input: NativeMatrixInput<number[][]>, options?: SolidMechanicsStrainOptions): SolidMechanicsStrainResult`
-- [`SolidMechanicsStress`](functions.md) · function · `(strainInput: NativeMatrixInput<number[][]> | SolidMechanicsStrainResult, material: SolidMechanicsMaterial, options: SolidMechanicsStressOptions = {}): SolidMechanicsStressResult`
-- [`solveBanded`](functions.md) · function · `(l: number, u: number, a: number[][], b: number[]): number[]`
-- [`solveBoxLcp`](functions.md) · function · `(A: ArrayLike<number>, b: ArrayLike<number>, lo: ArrayLike<number>, hi: ArrayLike<number>, x: { readonly length: number; [i: number]: number }, options?: BoxLcpOptions): BoxLcpResult`
-- [`solveDAE`](functions.md) · function · `(f: DAEDifferential, g: DAEConstraint, tspan: [number, number] | number[], y0: number | number[], z0?: number | number[], options: SolveDAEOptions = {}): DAESolution`
-- [`solveDDE`](functions.md) · function · `(f: DDEForcing, tspan: [number, number] | number[], history: DDEHistory, delays: number[], options: SolveDDEOptions = {}): DDESolution`
-- [`solveIvp`](functions.md) · function · `(fun: OdeRhs | VectorizedOdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: SolveIvpOptions = {}): SolveIvpResult`
-- [`solveOptimProblem`](functions.md) · function · `(problem: OptimizationProblem | EquationProblem, x0?: OptimPoint | OptimizationValues, options: OptimSolveOptions = {}): OptimSolution`
-- [`solveParabolicPDE`](functions.md) · function · `(options: NumericSolveParabolicPDEOptions): ParabolicPDESolution`
-- [`solvers`](functions.md) · function · `(problem: OptimizationProblem | EquationProblem): { default: OptimSolverName; valid: OptimSolverName[]; }`
-- [`sorted`](functions.md) · function · `(meshsites: SplineVectorInput, sites: SplineVectorInput): number[]`
-- [`spalde`](functions.md) · function · `(x: number, tck: TckInput): number[]`
-- [`spap2`](functions.md) · function · `(knotsOrPieces: number | SplineVectorInput, k: number, x: SplineVectorInput, y: SplineVectorInput, w?: SplineVectorInput): BForm`
-- [`spapi`](functions.md) · function · `(knotsOrOrder: number | SplineVectorInput, x: SplineVectorInput, y: SplineVectorInput): BForm`
-- [`spaps`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, tol: number, w?: SplineVectorInput, m: 1 | 2 | 3 = 2): SpapsResult`
-- [`spcrv`](functions.md) · function · `(c: readonly (readonly number[])[], k?: number, maxpnt?: number): number[][]`
-- [`spherePoints`](functions.md) · function · `(n: number): [number, number, number][]`
-- [`SpherePoints`](functions.md) · function · `(n: number): [number, number, number][]`
-- [`splantider`](functions.md) · function · `(tck: TckInput, n?: number): ScalarTck`
-- [`splder`](functions.md) · function · `(tck: TckInput, n?: number): ScalarTck`
-- [`splev`](functions.md) · function · `(x: number, tck: TckInput, der?: number, ext?: 0 | 1 | 2 | 3): number`
-- [`spline`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): PPForm`
-- [`Spline2`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, n: 1 | 2 | 3 = 3, options: Spline2Options = {}): Spline2Result`
-- [`SplineClosed`](functions.md) · function · `(spline: BSplineSurface): [boolean, boolean]`
-- [`SplineDegree`](functions.md) · function · `(spline: BSplineSurface): [number, number]`
-- [`SplineKnots`](functions.md) · function · `(spline: BSplineSurface): [number[], number[]]`
-- [`SplineWeights`](functions.md) · function · `(spline: BSplineSurface): number[][]`
-- [`splinsert`](functions.md) · function · `(x: number, tck: TckInput, m?: number, options?: SplinsertOptions): ScalarTck`
-- [`splint`](functions.md) · function · `(a: number, b: number, tck: TckInput): number`
-- [`splprep`](functions.md) · function · `(x: readonly SplineVectorInput[], options: SplprepOptions = {}): SplprepResult`
-- [`splrep`](functions.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, options: SplrepOptions = {}): BSplineTuple`
-- [`spmak`](functions.md) · function · `(knots: SplineVectorInput, coefs: SplineVectorInput | readonly (readonly number[])[]): BForm`
-- [`sproot`](functions.md) · function · `(tck: TckInput, mest?: number): number[]`
+- [`SolidDisplacementCondition`](../reference/functions/functions/numeric/s-1/SolidDisplacementCondition.md) · function · `(predicate: SolidBoundaryPredicate, displacement: PrescribedDisplacement, options: SolidDisplacementConditionOptions = {}): SolidDisplacementConditionSpec`
+- [`SolidFixedCondition`](../reference/functions/functions/numeric/s-1/SolidFixedCondition.md) · function · `(predicate: SolidBoundaryPredicate, dimensionOrOptions?: 2 | 3 | SolidFixedConditionOptions): SolidFixedConditionSpec`
+- [`SolidMechanicsStrain`](../reference/functions/functions/numeric/s-1/SolidMechanicsStrain.md) · function · `(input: NativeMatrixInput<number[][]>, options?: SolidMechanicsStrainOptions): SolidMechanicsStrainResult`
+- [`SolidMechanicsStress`](../reference/functions/functions/numeric/s-1/SolidMechanicsStress.md) · function · `(strainInput: NativeMatrixInput<number[][]> | SolidMechanicsStrainResult, material: SolidMechanicsMaterial, options: SolidMechanicsStressOptions = {}): SolidMechanicsStressResult`
+- [`solveBanded`](../reference/functions/functions/numeric/s-2/solveBanded.md) · function · `(l: number, u: number, a: number[][], b: number[]): number[]`
+- [`solveBoxLcp`](../reference/functions/functions/numeric/s-2/solveBoxLcp.md) · function · `(A: ArrayLike<number>, b: ArrayLike<number>, lo: ArrayLike<number>, hi: ArrayLike<number>, x: { readonly length: number; [i: number]: number }, options?: BoxLcpOptions): BoxLcpResult`
+- [`solveDAE`](../reference/functions/functions/numeric/s-2/solveDAE.md) · function · `(f: DAEDifferential, g: DAEConstraint, tspan: [number, number] | number[], y0: number | number[], z0?: number | number[], options: SolveDAEOptions = {}): DAESolution`
+- [`solveDDE`](../reference/functions/functions/numeric/s-2/solveDDE.md) · function · `(f: DDEForcing, tspan: [number, number] | number[], history: DDEHistory, delays: number[], options: SolveDDEOptions = {}): DDESolution`
+- [`solveIvp`](../reference/functions/functions/numeric/s-2/solveIvp.md) · function · `(fun: OdeRhs | VectorizedOdeRhs, tSpan: readonly number[], y0: number | readonly number[], options: SolveIvpOptions = {}): SolveIvpResult`
+- [`solveOptimProblem`](../reference/functions/functions/numeric/s-2/solveOptimProblem.md) · function · `(problem: OptimizationProblem | EquationProblem, x0?: OptimPoint | OptimizationValues, options: OptimSolveOptions = {}): OptimSolution`
+- [`solveParabolicPDE`](../reference/functions/functions/numeric/s-2/solveParabolicPDE.md) · function · `(options: NumericSolveParabolicPDEOptions): ParabolicPDESolution`
+- [`solvers`](../reference/functions/functions/numeric/s-2/solvers.md) · function · `(problem: OptimizationProblem | EquationProblem): { default: OptimSolverName; valid: OptimSolverName[]; }`
+- [`sorted`](../reference/functions/functions/numeric/s-2/sorted.md) · function · `(meshsites: SplineVectorInput, sites: SplineVectorInput): number[]`
+- [`spalde`](../reference/functions/functions/numeric/s-2/spalde.md) · function · `(x: number, tck: TckInput): number[]`
+- [`spap2`](../reference/functions/functions/numeric/s-2/spap2.md) · function · `(knotsOrPieces: number | SplineVectorInput, k: number, x: SplineVectorInput, y: SplineVectorInput, w?: SplineVectorInput): BForm`
+- [`spapi`](../reference/functions/functions/numeric/s-2/spapi.md) · function · `(knotsOrOrder: number | SplineVectorInput, x: SplineVectorInput, y: SplineVectorInput): BForm`
+- [`spaps`](../reference/functions/functions/numeric/s-2/spaps.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, tol: number, w?: SplineVectorInput, m: 1 | 2 | 3 = 2): SpapsResult`
+- [`spcrv`](../reference/functions/functions/numeric/s-2/spcrv.md) · function · `(c: readonly (readonly number[])[], k?: number, maxpnt?: number): number[][]`
+- [`spherePoints`](../reference/functions/functions/numeric/s-2/spherePoints-2.md) · function · `(n: number): [number, number, number][]`
+- [`SpherePoints`](../reference/functions/functions/numeric/s-1/SpherePoints.md) · function · `(n: number): [number, number, number][]`
+- [`splantider`](../reference/functions/functions/numeric/s-2/splantider.md) · function · `(tck: TckInput, n?: number): ScalarTck`
+- [`splder`](../reference/functions/functions/numeric/s-2/splder.md) · function · `(tck: TckInput, n?: number): ScalarTck`
+- [`splev`](../reference/functions/functions/numeric/s-2/splev.md) · function · `(x: number, tck: TckInput, der?: number, ext?: 0 | 1 | 2 | 3): number`
+- [`spline`](../reference/functions/functions/numeric/s-2/spline.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): PPForm`
+- [`Spline2`](../reference/functions/functions/numeric/s-1/Spline2.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput, n: 1 | 2 | 3 = 3, options: Spline2Options = {}): Spline2Result`
+- [`SplineClosed`](../reference/functions/functions/numeric/s-1/SplineClosed.md) · function · `(spline: BSplineSurface): [boolean, boolean]`
+- [`SplineDegree`](../reference/functions/functions/numeric/s-1/SplineDegree.md) · function · `(spline: BSplineSurface): [number, number]`
+- [`SplineKnots`](../reference/functions/functions/numeric/s-1/SplineKnots.md) · function · `(spline: BSplineSurface): [number[], number[]]`
+- [`SplineWeights`](../reference/functions/functions/numeric/s-1/SplineWeights.md) · function · `(spline: BSplineSurface): number[][]`
+- [`splinsert`](../reference/functions/functions/numeric/s-2/splinsert.md) · function · `(x: number, tck: TckInput, m?: number, options?: SplinsertOptions): ScalarTck`
+- [`splint`](../reference/functions/functions/numeric/s-2/splint.md) · function · `(a: number, b: number, tck: TckInput): number`
+- [`splprep`](../reference/functions/functions/numeric/s-3/splprep.md) · function · `(x: readonly SplineVectorInput[], options: SplprepOptions = {}): SplprepResult`
+- [`splrep`](../reference/functions/functions/numeric/s-3/splrep.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, options: SplrepOptions = {}): BSplineTuple`
+- [`spmak`](../reference/functions/functions/numeric/s-3/spmak.md) · function · `(knots: SplineVectorInput, coefs: SplineVectorInput | readonly (readonly number[])[]): BForm`
+- [`sproot`](../reference/functions/functions/numeric/s-3/sproot.md) · function · `(tck: TckInput, mest?: number): number[]`
 - [`SR1`](functions.md) · class · `new (opts: Sr1StrategyOptions = {})`
-- [`statespace`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]> | ScientificVector, CInput: NativeMatrixInput<number[][]> | ScientificVector, DInput: NativeMatrixInput<number[][]> | number, uInput: StateSpaceInputForcing, t...`
-- [`StepMonitor`](functions.md) · function · `(): StepMonitorRecorder`
-- [`Stiffb`](functions.md) · function · `(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) => number[] | number, J?: ((x: number, y: number[]) => number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolu...`
-- [`Stiffr`](functions.md) · function · `(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) => number[] | number, J?: ((x: number, y: number[]) => number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolu...`
-- [`stmak`](functions.md) · function · `(centers: readonly (readonly number[])[] | SplineVectorInput, coefs: SplineVectorInput | readonly (readonly number[])[], type: STBasisType = 'tp00', interv?: readonly [number, number][]): STForm`
+- [`statespace`](../reference/functions/functions/numeric/s-3/statespace.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]> | ScientificVector, CInput: NativeMatrixInput<number[][]> | ScientificVector, DInput: NativeMatrixInput<number[][]> | number, uInput: StateSpaceInputForcing, t...`
+- [`StepMonitor`](../reference/functions/functions/numeric/s-1/StepMonitor.md) · function · `(): StepMonitorRecorder`
+- [`Stiffb`](../reference/functions/functions/numeric/s-1/Stiffb.md) · function · `(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) => number[] | number, J?: ((x: number, y: number[]) => number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolu...`
+- [`Stiffr`](../reference/functions/functions/numeric/s-1/Stiffr.md) · function · `(y0: number | ScientificVector, x1: number, x2: number, npoints: number, D: (x: number, y: number[]) => number[] | number, J?: ((x: number, y: number[]) => number[][]) | MathcadStiffOptions, options?: MathcadStiffOptions): MathcadODESolu...`
+- [`stmak`](../reference/functions/functions/numeric/s-3/stmak.md) · function · `(centers: readonly (readonly number[])[] | SplineVectorInput, coefs: SplineVectorInput | readonly (readonly number[])[], type: STBasisType = 'tp00', interv?: readonly [number, number][]): STForm`
 - [`SurfaceFitObject`](functions.md) · class · `new (type: FitType, coefficients: SplineVectorInput, problem: SplineVectorInput = [], statistics: FitStatistics | null = null)`
-- [`surrogateopt`](functions.md) · function · `(fun: (x: number[]) => number | PackedValue, lb: readonly number[], ub: readonly number[], opts: SurrogateoptOptions = {}): SearchResult`
-- [`svds`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, k = 1, opts?: SvdsOptions): SvdsResult`
-- [`SystemModelSimulate`](functions.md) · function · `(model: SystemModelInput, tspanInput: number | ScientificVector, options: SystemModelSimulateOptions = {}): SystemModelSimulationResult`
-- [`tanhSinh`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: TanhSinhOptions): QuadResult`
-- [`Thiele`](functions.md) · function · `(vx: SplineVectorInput, coeff: SplineVectorInput, x: number): number`
-- [`Thielecoeff`](functions.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput): number[]`
-- [`thomasSolve`](functions.md) · function · `(sub: number[], diag: number[], sup: number[], d: number[]): number[]`
-- [`ThreeSigma`](functions.md) · function · `(v: SplineVectorInput): [number, number][]`
-- [`toeplitzSolve`](functions.md) · function · `(c: number[], r: number[], b: number[]): number[]`
-- [`toms748`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: Toms748Options & { fullOutput?: false }): number`
-- [`tpaps`](functions.md) · function · `(points: readonly (readonly number[])[], values: SplineVectorInput | readonly (readonly number[])[], p?: number): STForm`
-- [`tplquad`](functions.md) · function · `(f: (z: number, y: number, x: number) => number, ax: number, bx: number, gy: Limit1, hy: Limit1, qz: Limit2, rz: Limit2, opts?: QuadOptions): QuadResult`
-- [`trapezoid`](functions.md) · function · `(y: readonly number[] | Float64Array, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): number`
-- [`trim`](functions.md) · function · `(v: readonly (readonly number[])[], vindex: DataIndex | readonly DataIndex[]): number[][]`
+- [`surrogateopt`](../reference/functions/functions/numeric/s-3/surrogateopt.md) · function · `(fun: (x: number[]) => number | PackedValue, lb: readonly number[], ub: readonly number[], opts: SurrogateoptOptions = {}): SearchResult`
+- [`svds`](../reference/functions/functions/numeric/s-3/svds.md) · function · `(AInput: NativeMatrixInput<number[][]>, k = 1, opts?: SvdsOptions): SvdsResult`
+- [`SystemModelSimulate`](../reference/functions/functions/numeric/s-1/SystemModelSimulate.md) · function · `(model: SystemModelInput, tspanInput: number | ScientificVector, options: SystemModelSimulateOptions = {}): SystemModelSimulationResult`
+- [`tanhSinh`](../reference/functions/functions/numeric/t-w/tanhSinh.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: TanhSinhOptions): QuadResult`
+- [`Thiele`](../reference/functions/functions/numeric/t-w/Thiele.md) · function · `(vx: SplineVectorInput, coeff: SplineVectorInput, x: number): number`
+- [`Thielecoeff`](../reference/functions/functions/numeric/t-w/Thielecoeff.md) · function · `(vx: SplineVectorInput, vy: SplineVectorInput): number[]`
+- [`thomasSolve`](../reference/functions/functions/numeric/t-w/thomasSolve.md) · function · `(sub: number[], diag: number[], sup: number[], d: number[]): number[]`
+- [`ThreeSigma`](../reference/functions/functions/numeric/t-w/ThreeSigma.md) · function · `(v: SplineVectorInput): [number, number][]`
+- [`toeplitzSolve`](../reference/functions/functions/numeric/t-w/toeplitzSolve.md) · function · `(c: number[], r: number[], b: number[]): number[]`
+- [`toms748`](../reference/functions/functions/numeric/t-w/toms748.md) · function · `(f: (x: number) => number, a: number, b: number, opts?: Toms748Options & { fullOutput?: false }): number`
+- [`tpaps`](../reference/functions/functions/numeric/t-w/tpaps.md) · function · `(points: readonly (readonly number[])[], values: SplineVectorInput | readonly (readonly number[])[], p?: number): STForm`
+- [`tplquad`](../reference/functions/functions/numeric/t-w/tplquad.md) · function · `(f: (z: number, y: number, x: number) => number, ax: number, bx: number, gy: Limit1, hy: Limit1, qz: Limit2, rz: Limit2, opts?: QuadOptions): QuadResult`
+- [`trapezoid`](../reference/functions/functions/numeric/t-w/trapezoid.md) · function · `(y: readonly number[] | Float64Array, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): number`
+- [`trim`](../reference/functions/functions/numeric/t-w/trim.md) · function · `(v: readonly (readonly number[])[], vindex: DataIndex | readonly DataIndex[]): number[][]`
 - [`UnivariateSpline`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, options: UnivariateSplineOptions = {})`
-- [`unmkpp`](functions.md) · function · `(pp: PPForm | PPoly): UnmkppResult`
-- [`vander`](functions.md) · function · `(x: Vec, n?: number | VanderOptions, increasing?: boolean): number[][]`
-- [`varindex`](functions.md) · function · `(problem: OptimizationProblem | EquationProblem): Record<string, number[]>`
-- [`VonMisesStress`](functions.md) · function · `(stressInput: VonMisesStressInput, options: VonMisesStressOptions = {}): number`
-- [`WorkingPrecision`](functions.md) · function · `(precision?: WorkingPrecisionValue): WorkingPrecisionSpec`
+- [`unmkpp`](../reference/functions/functions/numeric/t-w/unmkpp.md) · function · `(pp: PPForm | PPoly): UnmkppResult`
+- [`vander`](../reference/functions/functions/numeric/t-w/vander.md) · function · `(x: Vec, n?: number | VanderOptions, increasing?: boolean): number[][]`
+- [`varindex`](../reference/functions/functions/numeric/t-w/varindex.md) · function · `(problem: OptimizationProblem | EquationProblem): Record<string, number[]>`
+- [`VonMisesStress`](../reference/functions/functions/numeric/t-w/VonMisesStress.md) · function · `(stressInput: VonMisesStressInput, options: VonMisesStressOptions = {}): number`
+- [`WorkingPrecision`](../reference/functions/functions/numeric/t-w/WorkingPrecision.md) · function · `(precision?: WorkingPrecisionValue): WorkingPrecisionSpec`
 
 ### operations (291)
 
