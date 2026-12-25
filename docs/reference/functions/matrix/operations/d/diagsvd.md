@@ -16,3 +16,32 @@ diagsvd(s: ArrayLike<number>, M: number, N: number): number[][]
 
 **See Also:** [`cossin`](../c-2/cossin.md) · [`matrixBalance`](../m-n/matrixBalance.md) · [`orthogonalProcrustes`](../o/orthogonalProcrustes.md) · [`qrMultiply`](../q-r/qrMultiply.md)
 <!-- END GENERATED -->
+
+Build a rectangular diagonal matrix from singular values.
+
+## Details
+
+- `diagsvd(s, M, N)` returns the `M × N` matrix with `s[i]` at `(i, i)` and 0 elsewhere; `s.length` must equal `min(M, N)`.
+- Pair with `U` and `V` from an SVD to reassemble `U · diagsvd(s, m, n) · Vᵀ`.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+diagsvd([3, 2], 2, 2); // => [[3, 0], [0, 2]]
+```
+
+### Scope
+
+```ts
+diagsvd([1], 1, 3); // => [[1, 0, 0]]
+```
+
+## See Also
+
+`svdvals` produces `s`, and `svd` produces the full factorization.

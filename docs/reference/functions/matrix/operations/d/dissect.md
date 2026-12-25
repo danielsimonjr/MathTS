@@ -16,3 +16,29 @@ dissect(A: SparseMatrixInput): number[]
 
 **See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dmperm`](dmperm.md) · [`equilibrate`](../e-f/equilibrate.md) · [`etree`](../e-f/etree.md) · [`isSptriangular`](../g-i/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md) · [`spaugment`](../s-2/spaugment.md)
 <!-- END GENERATED -->
+
+Nested-dissection ordering of a symmetric sparse pattern.
+
+## Details
+
+- `dissect(A)` returns the column permutation of the nested-dissection ordering: it recursively splits the adjacency graph of `A` with separators, orders the leaves first, and puts each separator last, which keeps fill-in small for a later sparse factorization.
+- The input is a sparse or dense pattern; the permutation is an integer list.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof dissect([
+  [1, 1],
+  [1, 1],
+]); // => 'object'
+```
+
+## See Also
+
+`symrcm` runs the reverse Cuthill-McKee ordering, and `etree` builds the elimination tree.

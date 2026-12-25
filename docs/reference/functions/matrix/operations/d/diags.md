@@ -16,3 +16,34 @@ diags(diagonals: number | readonly number[] | ReadonlyArray<number | readonly nu
 
 **See Also:** [`density`](density.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](../s-1/sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
 <!-- END GENERATED -->
+
+Build a sparse matrix from diagonals.
+
+## Details
+
+- `diags(diagonals, offsets?, shape?)` builds a `SparseMatrix` from one or more diagonals: `offsets` lists the diagonal indices `k` (positive above the main diagonal), and each matching entry in `diagonals` is a scalar repeated along the diagonal or an array holding the diagonal entries.
+- Without `shape`, a single array diagonal of length `L` at offset `k` gives an `L+|k|` square matrix; scalars require an explicit `shape`.
+- Duplicate offsets throw, and array diagonals must match the diagonal length exactly.
+
+## Options
+
+- `offsets` — integer or integer array (default `0`).
+- `shape` — `[rows, cols]` tuple, required for scalar diagonals.
+
+## Examples
+
+### Basic Examples
+
+```ts
+diags([1, 2], 0).toArray(); // => [[1, 0], [0, 2]]
+```
+
+### Scope
+
+```ts
+diags([[1, 2], 5], [0, 1], [2, 2]).toArray(); // => [[1, 5], [0, 2]]
+```
+
+## See Also
+
+`spdiags` reads existing diagonals, and `sparseEye` builds the identity.

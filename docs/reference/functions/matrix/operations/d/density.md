@@ -16,3 +16,29 @@ density(A: SparseMatrixInput): number
 
 **See Also:** [`diags`](diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](../s-1/sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
 <!-- END GENERATED -->
+
+Fraction of stored nonzero entries in a sparse matrix.
+
+## Details
+
+- `density(A)` returns `nnz(A) / (rows · cols)`; a `DenseMatrix` input counts its nonzero entries directly, a sparse input its stored structure.
+- An empty matrix returns `0`.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+density([
+  [1, 0],
+  [0, 0],
+]); // => 0.25
+```
+
+## See Also
+
+[`nnz`](../m-n/nnz.md) counts and `spalloc` reserves the storage.

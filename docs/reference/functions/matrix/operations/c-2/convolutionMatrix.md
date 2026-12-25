@@ -16,3 +16,25 @@ convolutionMatrix(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): num
 
 **See Also:** [`convolution_matrix`](convolution_matrix.md) · [`fiedlerCompanion`](../e-f/fiedlerCompanion.md) · [`fiedler_companion`](../e-f/fiedler_companion.md) · [`invpascal`](../g-i/invpascal.md) · [`magic`](../m-n/magic.md) · [`rosser`](../q-r/rosser.md) · [`toeplitz`](../t-u/toeplitz.md) · [`wilkinson`](../v-w/wilkinson.md)
 <!-- END GENERATED -->
+
+Snake-case partner of `convolution_matrix` (camelCase spelling).
+
+## Details
+
+- `convolutionMatrix(a, n, mode?)` is identical to `convolution_matrix`: the page [`convolution_matrix`](convolution_matrix.md) documents the shared behavior.
+
+## Options
+
+- The options of [`convolution_matrix`](convolution_matrix.md) apply unchanged.
+
+## Examples
+
+### Basic Examples
+
+```ts
+convolutionMatrix([3, 4], 2)[0]; // => [3, 0]
+```
+
+## See Also
+
+[`convolution_matrix`](convolution_matrix.md) is the lower-case spelling, and `conv` in the `functions` package computes the convolution sequence itself.
