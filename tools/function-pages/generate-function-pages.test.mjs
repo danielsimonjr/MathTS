@@ -172,6 +172,9 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 68,
   'statistics/spatial-clustering': 61,
+  'parallel/(root)': 1,
+  'parallel/operations': 40,
+  'parallel/strategies': 9,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -654,6 +657,14 @@ test('a package-root record is paged through the wave-7 package-root rule', () =
   const bridgeRecord = packageRootRecord({ name: 'bridgeOnly', pkg: 'matrix', cat: 'bridge' });
   deepEqual(selectedFunctions({ records: [bridgeRecord], aliases: [] }, apiNames, new Map()), []);
 
+  // A parallel package-root-only record with an unlisted name pages nothing, even inside a
+  // committed wave-7 parallel pair.
+  const parallelRecord = packageRootRecord({
+    name: 'parallelOnly',
+    pkg: 'parallel',
+    cat: 'workerpool',
+  });
+  deepEqual(selectedFunctions({ records: [parallelRecord], aliases: [] }, apiNames, new Map()), []);
   // `matrix/(root)` is a committed wave-7 pair: the listed and still-unlinked gates decide
   // inside it, without any set mutation.
   deepEqual(
@@ -704,12 +715,16 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories; wave 7 adds the seven package-root
-  // pairs of core, the gpu package root, the five assembly pairs, the four matrix pairs, the
-  // three plot pairs, the autograd package root and the parallel/workerpool pair the
-  // parallel lane pages (matrix/(root) keeps the functions-export catalog its wave authored).
+  // The set holds the 30 wave-6 statistics categories; the wave-7 package-root-only pairs
+  // are the gpu package root, the five assembly pairs, the seven core pairs, the four
+  // matrix pairs, the four parallel pairs of this lane, the three plot pairs and the
+  // autograd package root.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
+  // Wave 7 pages the package-root surface through the twelve package-root pairs (#3020):
+  // gpu/(root) joined in the gpu lane, the four parallel pairs in this lane and the four
+  // core pairs in the core lane; core/factory-substrate, core/numeric and core/types
+  // already sat in the list from their earlier waves.
   deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
     'assembly/(root)',
     'assembly/array-kernels',
@@ -729,6 +744,9 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'matrix/backends',
     'matrix/operations',
     'matrix/types',
+    'parallel/(root)',
+    'parallel/operations',
+    'parallel/strategies',
     'parallel/workerpool',
     'plot/charts',
     'plot/render',
@@ -940,14 +958,15 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here; the wave-7 gpu merge (#3086) adds
   // gpu/(root)'s 18 package-root pages and core's 73, the matrix lane adds 85 (42
-  // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`),
-  // the wave-7 plot pairs add 21, wave 7 adds the 5 `autograd/(root)` pages outside the
-  // public-only set (the two-pass skips the autograd `derivative` and `jacobian` names,
-  // which the functions pages already page), the two re-exported create* builders sit
-  // outside it, the parallel lane adds parallel/workerpool's 24 package-root pages, and
-  // the AS package-root wave adds the 286 package-root pages of assembly outside the set:
-  // 4486 + 767 + 286 + 143 + 18 + 73 + 85 + 21 + 5 + 2 + 24 + 286 = 6196.
-  equal(outside.length, 6196);
+  // `matrix/(root)` + 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`), the
+  // parallel lane adds 74 (84 pages minus the 10 names an earlier selection already
+  // pages, the name-unique pass-2 skip), the wave-7 plot pairs add 21, wave 7 adds the 5
+  // `autograd/(root)` pages outside the public-only set (the two-pass skips the autograd
+  // `derivative` and `jacobian` names, which the functions pages already page), the two
+  // re-exported create* builders sit outside it, and the AS package-root wave adds the 286
+  // package-root pages of assembly outside the set:
+  // 4486 + 767 + 286 + 143 + 18 + 73 + 85 + 74 + 21 + 5 + 2 + 286 = 6246.
+  equal(outside.length, 6246);
 });
 
 test('selectedFunctions pages the 24 listed workerpool names and the two pool-lifecycle re-exports stay out', () => {

@@ -318,6 +318,72 @@ test('buildPageIndexMap indexes a nested workspace package and its basename', ()
   }
 });
 
+test('pageHref falls back to the record-package key after the row-package key', () => {
+  const pageIndex = new Map([
+    ['beta|trig|sin', 'beta/trig/s/sin.md'],
+    ['alpha|trig|sin', 'alpha/trig/s/sin.md'],
+  ]);
+  // The row's own package wins first.
+  assert.equal(
+    pageHref('beta', 'trig', 'sin', pageIndex, 'beta.md', 'alpha'),
+    '../reference/functions/beta/trig/s/sin.md'
+  );
+  // A row whose package has no page names its record's package's page.
+  assert.equal(
+    pageHref('gamma', 'trig', 'sin', pageIndex, 'gamma.md', 'alpha'),
+    '../reference/functions/alpha/trig/s/sin.md'
+  );
+  assert.equal(pageHref('gamma', 'trig', 'sin', pageIndex, 'gamma.md', null), 'gamma.md');
+});
+
+test('buildPageIndexMap indexes the functions-export page of an ambiguous name', () => {
+  const root = mkdtempSync(join(tmpdir(), 'api-pages-'));
+  try {
+    // Two packages page `sin`; only the `beta` record carries the functions-export surface.
+    mkdirSync(join(root, 'beta/trig'), { recursive: true });
+    writeFileSync(join(root, 'beta/trig/index.md'), '# trig\n\n- [`sin`](s/sin.md)\n');
+    mkdirSync(join(root, 'alpha/ops'), { recursive: true });
+    writeFileSync(join(root, 'alpha/ops/index.md'), '# ops\n\n- [`sin`](s/sin.md)\n');
+    const records = new Map([
+      [
+        'sin',
+        [
+          { package: 'beta', name: 'sin', surfaces: { functionsExport: true } },
+          { package: 'alpha', name: 'sin', surfaces: { functionsExport: false } },
+        ],
+      ],
+    ]);
+    const pageIndex = buildPageIndexMap(root, records);
+    assert.equal(pageIndex.get('beta|trig|sin'), 'beta/trig/s/sin.md');
+    assert.equal(pageIndex.get('alpha|ops|sin'), 'alpha/ops/s/sin.md');
+    // The cross-package re-export row of any package names the canonical page.
+    assert.equal(
+      pageHref('gamma', 'misc', 'sin', pageIndex, 'gamma.md', null),
+      '../reference/functions/beta/trig/s/sin.md'
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('a two-page name with a record-surface tie keeps no plain key', () => {
+  const root = mkdtempSync(join(tmpdir(), 'api-pages-'));
+  try {
+    mkdirSync(join(root, 'beta/trig'), { recursive: true });
+    writeFileSync(join(root, 'beta/trig/index.md'), '# trig\n\n- [`sin`](s/sin.md)\n');
+    mkdirSync(join(root, 'alpha/ops'), { recursive: true });
+    writeFileSync(join(root, 'alpha/ops/index.md'), '# ops\n\n- [`sin`](s/sin.md)\n');
+    const records = new Map([
+      ['sin', [{ package: 'unrelated', name: 'sin', surfaces: { functionsExport: false } }]],
+    ]);
+    const pageIndex = buildPageIndexMap(root, records);
+    assert.equal(pageIndex.get('sin'), undefined);
+    assert.equal(pageIndex.get('beta|trig|sin'), 'beta/trig/s/sin.md');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 /** One fixed assembled-data object for the renderer tests. */
 function onePackageData() {
   return {

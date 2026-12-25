@@ -33,6 +33,7 @@ import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
+import * as parallel from '@danielsimonjr/mathts-parallel';
 import {
   assertArrayData,
   canUseSharedMemory,
@@ -87,11 +88,12 @@ const END = '<!-- END GENERATED -->';
 /**
  * Names available to every example block: the trigonometry (root and the `create*`
  * trig factories of `/internal`), geometry, arithmetic, functions, gpu, autograd, matrix,
- * expression and plot exports, the core exports (root, `/internal`, `/factory-substrate`
- * and `/special`), the core numeric types (`Complex`, `BigNumber`, `Fraction`,
- * `DenseMatrix`, `SparseMatrix`, `Tensor`) and `typed` (the shared typed-function
- * instance), plus the package exports the package-root paged set binds (gpu for
- * `gpu/(root)`, autograd for `autograd/(root)`). When the root core surface and a core
+ * parallel, expression and plot exports, the core exports (root, `/internal`,
+ * `/factory-substrate` and `/special`), the core numeric types (`Complex`, `BigNumber`,
+ * `Fraction`, `DenseMatrix`, `SparseMatrix`, `Tensor`) and `typed` (the shared
+ * typed-function instance), plus the package exports the package-root paged set binds (gpu
+ * for `gpu/(root)`, autograd for `autograd/(root)`, parallel for its four wave-7 pairs).
+ * When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
  * written against it. The WASM module name space spreads in
  * first — the assembly package-root kernels of the wave-7 `assembly/*` pages — so the
@@ -156,6 +158,11 @@ const scope = {
   // autograd exports spread as bare names; `derivative` and `jacobian` are NOT spread,
   // so the functions-package exports those two names resolve as before.
   autograd,
+  // The parallel surface joins first: the ten names it shares with the arithmetic
+  // pool-lifecycle and the typed bitwise dispatch (bitAnd, bitNot, bitOr, bitXor,
+  // leftShift, rightArithShift, rightLogShift, shouldParallelize, initializePool,
+  // terminatePool) keep the earlier binding, and examples are written against it.
+  ...parallel,
   ...coreInternal,
   ...coreFactorySubstrate,
   ...coreSpecial,
