@@ -769,10 +769,9 @@ export function resetProseCarryIndex() {
 
 /**
  * Reads the hand-written prose a record's page can carry from a stale page of the same
- * function elsewhere under `root`, and the path of that stale page.
+ * function elsewhere under the generated pages root, and the path of that stale page.
  *
  * @param {object} record - A selected function record.
- * @param {string} root - Absolute pages root to search.
  * @param {Map<string, {path: string, prose: string}> | null} index - A pre-built carry
  *   index, or `null` to use (and cache) the generated-root index.
  * @returns {{path: string | null, prose: string | null}} The source and its prose.
@@ -793,9 +792,8 @@ export function proseCarry(record, index) {
  *
  * @param {object} record - A selected function record.
  * @param {object} ctx - The context of the record's category, from {@link buildContext}.
- * @param {object} [opts] - Overrides for tests.
- * @param {string} [opts.root] - Pages root to write into (default: the repository's).
- * @param {Map<string, {path: string, prose: string}>} [opts.index] - Pre-built carry index.
+ * @param {string} [root] - Pages root to write into (default: the repository's).
+ * @param {Map<string, {path: string, prose: string}>} [index] - Pre-built carry index.
  * @returns {Promise<{carriedFrom: string | null}>} The carried page's old path, if any.
  */
 export async function writePage(record, ctx, { root = PAGES_ROOT, index = null } = {}) {
