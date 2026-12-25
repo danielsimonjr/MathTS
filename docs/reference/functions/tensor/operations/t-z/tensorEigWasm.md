@@ -20,3 +20,25 @@ function tensorEigWasm(
 
 **See Also:** [`tensorEig`](tensorEig.md)
 <!-- END GENERATED -->
+
+Compute the eigendecomposition through the async eig shim (Promise).
+
+## Details
+
+- `tensor.tensorEigWasm(t, rowAxes, opts?)` returns a `Promise<TensorEigResult>` with the same arguments, option object and result shape as `tensorEig`.
+- The AssemblyScript WASM eig kernels were retired (they measured slower than JavaScript), so the call delegates to the pure-JS implementation through an async shim and returns the same numbers.
+- The async form stays for callers that keep a uniform `await` surface across backends.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// const t = tensor.Tensor.fromArray([[2, 0], [0, 5]]);
+// const r = await tensor.tensorEigWasm(t, [0]);
+// Array.from(r.eigenvalues.data) holds the real parts, as in the tensorEig example.
+```
+
+## See Also
+
+[`tensorEig`](tensorEig.md) is the synchronous form with the same result.
