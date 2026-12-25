@@ -93,6 +93,25 @@ test('a layout-allowlist.json selection does not depend on the pathExists stub',
   );
 });
 
+test('a changed package-root-paged-names.json selects the generator test, not the fallback', () => {
+  // The name list is read only by the function-pages generator, and no tools/test
+  // node:test source names it: without the pin the mention scan missed it and the
+  // fail-closed fallback ran every tools/test/*.test.mjs, including the repo-tools
+  // gate the Node 22 docs-gate job does not install (spawn ENOENT).
+  const selected = selectToolTests(['tools/function-pages/package-root-paged-names.json'], exists);
+  assert.ok(selected.includes('tools/function-pages/generate-function-pages.test.mjs'));
+  assert.ok(!selected.includes('tools/test/check-code-docs.test.mjs'));
+  // The fallback would have selected it; the pin must prevent that, not the stub.
+  assert.deepEqual(
+    selectToolTests(['tools\\function-pages\\package-root-paged-names.json'], () => false),
+    ['tools/function-pages/generate-function-pages.test.mjs']
+  );
+});
+
+test('package-root-paged-names.json selects no data command (the generator test pins the file)', () => {
+  assert.deepEqual(selectToolCommands(['tools/function-pages/package-root-paged-names.json']), []);
+});
+
 const fakeToolsTestScan = () => [
   {
     file: 'tools/test/check-layout.test.mjs',
