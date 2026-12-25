@@ -5,10 +5,11 @@
  * `renderFactsBlock`), the multi-category `buildContext`, and the invariant that the
  * committed pages are in sync with the inventory (`checkPages` returns nothing to fix).
  */
-import { deepEqual, equal, ok } from 'node:assert/strict';
-import { rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { deepEqual, equal, ok } from 'node:assert/strict';
 import test from 'node:test';
 
 import {
@@ -29,6 +30,9 @@ import {
   surfacesLine,
   usageLines,
 } from './generate-function-pages.mjs';
+
+/** The repository root (two levels above this test file). */
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /**
  * Builds one minimal selected-function record.
@@ -137,7 +141,19 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/learned-distributions': 1,
   'functions/image': 368,
   'functions/cas': 418,
+  'functions/factories': 117,
+  'functions/gpu-kernels': 6,
+  'functions/matrix-functions': 6,
+  'functions/ml': 5,
+  'functions/statistics': 2,
+  'functions/shared': 2,
+  'functions/wasm': 2,
+  'gpu/(root)': 3,
   'matrix/operations': 286,
+  'statistics/statistical-models': 160,
+  'statistics/stochastic-processes': 103,
+  'statistics/statistical-inference': 42,
+  'statistics/spatial-clustering': 61,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -453,6 +469,25 @@ test('the factory exclusion stays scoped to its category', () => {
   ok(kept.length > 0, 'earlier waves cover create* factory pages; the filter must not remove them');
 });
 
+test('selectedFunctions excludes createUnit, the create* factory of functions/factories', () => {
+  const inventory = loadInventory();
+  const factories = selectedFunctions(inventory).filter(
+    (r) => r.package === 'functions' && r.category === 'factories'
+  );
+  deepEqual(
+    factories.filter((r) => /^create[A-Z]/.test(r.name)).map((r) => r.name),
+    []
+  );
+  // `createUnit` exists in the inventory with functionsExport, but is not listed in
+  // docs/api/API.md for the package root entry point, so it is not a public export here.
+  const unit = inventory.records.find(
+    (r) => r.package === 'functions' && r.category === 'factories' && r.name === 'createUnit'
+  );
+  ok(unit !== undefined && unit.surfaces?.functionsExport === true);
+  // The category's public functions stay covered.
+  equal(factories.length, EXPECTED_PER_CATEGORY['functions/factories']);
+});
+
 test('checkPages reports nothing when the committed pages are in sync', async () => {
   deepEqual(await checkPages(), []);
 });
@@ -532,8 +567,8 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 26 wave-6 statistics categories and no package-root-only pair.
-  equal(PUBLIC_API_ONLY_CATEGORIES.size, 26);
+  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
   deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
 });
@@ -598,4 +633,113 @@ test('loadPublicApiNames reads every section of a package, subpath rows included
   } finally {
     rmSync(apiPath, { force: true });
   }
+});
+
+test('the public-API-only filter keeps only the names API.md lists under the statistics root', async () => {
+  const { PUBLIC_API_ONLY_CATEGORIES, apiRootExportNames, parseApiSections } =
+    await import('./generate-function-pages.mjs');
+  const inventory = loadInventory();
+  const selected = selectedFunctions(inventory);
+  const categories = [...PUBLIC_API_ONLY_CATEGORIES];
+  ok(
+    categories.length >= 4,
+    `expected four or more public-only categories, got ${categories.length}`
+  );
+  const listed = apiRootExportNames('@danielsimonjr/mathts-statistics');
+  ok(Array.isArray(listed) && listed.length > 0, 'API.md holds a statistics root section');
+  // No page for a name the runtime root namespace does not export: the 35 stale records
+  // the wave found must each be absent from both the selection and the API.md section.
+  const expectedExcluded = [
+    // statistical-models: mirrors of `functions`-package series and robust bindings.
+    'adfuller',
+    'durbinWatson',
+    'gstd',
+    'gzscore',
+    'ljungBox',
+    'pacf',
+    'pmean',
+    'siegelSlopes',
+    'theilSen',
+    // statistical-inference: the scipy-style tests live on the `functions` root.
+    'chi2Contingency',
+    'circmean',
+    'circstd',
+    'circvar',
+    'cochranQ',
+    'cohensD',
+    'cohensKappa',
+    'etaSquared',
+    'glassDelta',
+    'gTest',
+    'hedgesG',
+    'jackknife',
+    'mcnemar',
+    'moodMedianTest',
+    'multipleTest',
+    'newcombePairedInterval',
+    'noncentralChi2CDF',
+    'noncentralFCDF',
+    'noncentralTCDF',
+    'powerDivergence',
+    'rankBiserial',
+    'runsTest',
+    'signTest',
+    'tTestPower',
+    'vonMisesPDF',
+    'wilsonInterval',
+  ];
+  // The exclusion shape is pinned per wave: this test scopes to the four categories of
+  // the stats-a wave; main's further wave-6 statistics categories carry their own tests.
+  for (const category of [
+    'statistics/statistical-models',
+    'statistics/stochastic-processes',
+    'statistics/statistical-inference',
+    'statistics/spatial-clustering',
+  ]) {
+    const inCategory = selected.filter((r) => `${r.package}/${r.category}` === category);
+    const inventoryCategory = inventory.records.filter(
+      (r) => `${r.package}/${r.category}` === category && r.classification === 'function'
+    );
+    for (const name of expectedExcluded) {
+      equal(
+        inCategory.some((r) => r.name === name),
+        false,
+        `${name} must not take a page in ${category}`
+      );
+    }
+    // Only the records the built root does not export are dropped: every other function
+    // record of the category keeps its page. A record whose sole surface is the package
+    // root (`functionsExport` false) is a wave-7 inventory addition: PACKAGE_ROOT_PAGED_
+    // CATEGORIES is empty in wave 7, so such a record pages nothing until its wave adds
+    // the pair there (the `polyFit` record of `statistics/statistical-models`).
+    for (const record of inventoryCategory) {
+      if (expectedExcluded.includes(record.name)) continue;
+      if (record.surfaces?.functionsExport !== true) continue;
+      equal(
+        inCategory.some((r) => r.name === record.name),
+        true,
+        `${record.name} must keep its page in ${category}`
+      );
+    }
+  }
+  // The same names must be absent from API.md's statistics root section, so the exclusion
+
+  // agrees with the committed document rather than only with this filter.
+  const sectionNames = new Set(
+    parseApiSections(readFileSync(join(REPO, 'docs/api/API.md'), 'utf8')).get(
+      '@danielsimonjr/mathts-statistics'
+    ) ?? []
+  );
+  for (const name of expectedExcluded) {
+    equal(sectionNames.has(name), false, `${name} must not be listed in API.md's statistics root`);
+  }
+  // The filter changes the selection only inside the public-only categories: a category
+  // outside the set keeps its wave-time coverage, so no page of an earlier wave turns stale.
+  const outside = selected.filter(
+    (r) => !PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)
+  );
+  // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
+  // the leftovers categories (143) sit outside the public-only set. The stats-a categories
+  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
+  equal(outside.length, 5682);
 });

@@ -49,7 +49,10 @@ const END = '<!-- END GENERATED -->';
  * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
  * (with the alias re-export rule), `functions/image` and `functions/cas`; wave 6
  * `functions/typed` — the typed-dispatch function graph — the 26 remaining `statistics`
- * categories and `matrix/operations` (#3020). Add a new pair to extend the pages
+ * categories and `matrix/operations` (#3020), then the remaining `functions` categories
+ * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
+ * with the `create*` factory exclusion now covering `functions/factories` too) and the
+ * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
  * Wave 7 adds no pair: it inventories the package-root surface (see
@@ -127,6 +130,18 @@ export const CATEGORIES = [
   'statistics/process-distributions',
   'statistics/smoothed-densities',
   'statistics/learned-distributions',
+  'statistics/statistical-models',
+  'statistics/stochastic-processes',
+  'statistics/statistical-inference',
+  'statistics/spatial-clustering',
+  'functions/factories',
+  'functions/gpu-kernels',
+  'functions/matrix-functions',
+  'functions/ml',
+  'functions/statistics',
+  'functions/shared',
+  'functions/wasm',
+  'gpu/(root)',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -151,9 +166,16 @@ export function loadInventory() {
  * the public API index excludes. The `create*` records of these categories are not listed
  * in `docs/api/API.md` for their package, so they are not public API exports of the
  * package root entry points and get no page (a record of a category not in this set keeps
- * the coverage its wave gave it).
+ * the coverage its wave gave it). `functions/factories` joined with wave 6: its only
+ * `create*` record, `createUnit`, is a typed-function registration factory that
+ * `docs/api/API.md` does not list. Pages are only for the names the public API index
+ * lists, so the factory exclusion holds for every later-wave category too: a wave 7
+ * category joins the set together with its `CATEGORIES` entry.
  */
-export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set(['functions/numeric']);
+export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set([
+  'functions/numeric',
+  'functions/factories',
+]);
 
 /**
  * The `package/category` pairs whose pages are restricted to the names the public API index
@@ -195,6 +217,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
   'statistics/process-distributions',
   'statistics/smoothed-densities',
   'statistics/learned-distributions',
+  'statistics/statistical-models',
+  'statistics/stochastic-processes',
+  'statistics/statistical-inference',
+  'statistics/spatial-clustering',
 ]);
 
 /**
@@ -239,6 +265,53 @@ export function loadPublicApiNames(apiPath = API_DOC) {
     if (entry) byPackage.get(pkg).add(entry[1]);
   }
   return byPackage;
+}
+
+/** Committed output document of `tools/generate-public-api-index.mjs`, parsed at runtime. */
+const API_MD = join(REPO, 'docs', 'api', 'API.md');
+
+/**
+ * Parses the per-package export names out of `docs/api/API.md`.
+ *
+ * The document holds one `## <package>` section per indexed surface and lists each export
+ * as `- [`name`](doclink) · kind · signature`. Everything after the section heading until
+ * the next `##` (or `#`) heading belongs to one section; `###` subsections nest inside it.
+ *
+ * @param {string} text - The raw `API.md` text.
+ * @returns {Map<string, string[]>} A map from each `##` section heading to its listed names.
+ */
+export function parseApiSections(text) {
+  const sections = new Map();
+  let current = null;
+  for (const line of text.split('\n')) {
+    if (/^#{1,2} /.test(line)) {
+      current = line.replace(/^#{1,2} /, '').trim();
+      if (!sections.has(current)) sections.set(current, []);
+      continue;
+    }
+    const entry = /^-\s+\[`([^`]+)`\]/.exec(line);
+    if (entry && current !== null) sections.get(current).push(entry[1]);
+  }
+  return sections;
+}
+
+/**
+ * Returns the export names `docs/api/API.md` lists for the root entry of a package.
+ *
+ * The section heading of a root row is the package name itself (a subpath row reads
+ * `@scope/pkg/subpath`). When the document holds no such section — the package is not
+ * indexed — the result is `null`, and the caller must not treat that as "nothing is listed".
+ *
+ * @param {string} npmName - The npm package name, as a section heading would spell it.
+ * @param {Map<string, string[]>} [sections] - Sections parsed from the document. When
+ *   omitted, the method reads and parses `docs/api/API.md` itself.
+ * @returns {string[] | null} The listed names, or `null` when the document has no section
+ *   for this package.
+ */
+export function apiRootExportNames(npmName, sections) {
+  const map = sections ?? parseApiSections(readFileSync(API_MD, 'utf8'));
+  if (!map.has(npmName)) return null;
+  return map.get(npmName);
 }
 
 /**
