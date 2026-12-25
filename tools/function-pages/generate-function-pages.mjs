@@ -59,7 +59,10 @@ const END = '<!-- END GENERATED -->';
  * pair (see {@link PACKAGE_ROOT_PAGED_CATEGORIES}): the three public functions of the
  * focused re-export package `@danielsimonjr/mathts-evaluator` — `compileExpression`,
  * `compileExpressionWithDeps` and `createEvaluate` — whose inventory records live under
- * `expression/src/evaluator` and whose only surface is the package root.
+ * `expression/src/evaluator` and whose only surface is the package root. Wave 7 also
+ * pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
+ * adds no pair to this list for that (the `gpu/(root)` pair joined in wave 6) and pages the
+ * package-root surface of a pair already listed here (#3020).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -239,8 +242,12 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * `expression/src/evaluator` functions that the focused re-export package
  * `@danielsimonjr/mathts-evaluator` publishes at its root. Its listed-name gate reads the
  * package named in {@link PACKAGE_ROOT_EXPORTERS}.
+ *
+ * Wave 7 also adds the `gpu` package root (#3020): its records are package-root-only —
+ * the gpu package ships no `functions` export — so they paged nothing until the pair
+ * joined this set.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['expression/evaluator']);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['expression/evaluator', 'gpu/(root)']);
 
 /**
  * The `package/category` pair → npm package name map for the package-root-paged pairs whose
