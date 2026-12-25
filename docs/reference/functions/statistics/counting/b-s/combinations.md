@@ -21,7 +21,7 @@ combinations(args_0: number, args_1: BigNumber): BigNumber
 combinations(args_0: number, args_1: bigint | Fraction): number
 ```
 
-**See Also:** [`bernoulli`](bernoulli.md) · [`combinationsWithRep`](combinationsWithRep.md) · [`multinomial`](multinomial.md) · [`permutations`](permutations.md)
+**See Also:** [`bernoulli`](bernoulli.md) · [`bernoulliNumbers`](bernoulliNumbers.md) · [`combinationsWithRep`](combinationsWithRep.md) · [`multinomial`](multinomial.md) · [`permutations`](permutations.md)
 <!-- END GENERATED -->
 
 Binomial coefficient `C(n, k)` of unordered choices without replacement.
