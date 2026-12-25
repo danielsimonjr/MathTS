@@ -1,0 +1,2857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@danielsimonjr/mathts-wasm — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-wasm</div>
+  <h1><span>@danielsimonjr/mathts-wasm</span> (341)</h1>
+  <p class="cat-desc">AssemblyScript WASM backend</p>
+</header>
+
+<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-wasm..." oninput="filterFuncs()">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">298</span></h2>
+<div class="func-card" id="__collect" data-name="__collect">
+  <div class="func-name">__collect</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">__collect(…)</div>
+  </div>
+</div>
+<div class="func-card" id="__new" data-name="__new">
+  <div class="func-name">__new</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">__new(…)</div>
+  </div>
+</div>
+<div class="func-card" id="__pin" data-name="__pin">
+  <div class="func-name">__pin</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">__pin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="__rtti_base" data-name="__rtti_base">
+  <div class="func-name">__rtti_base</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">__rtti_base(…)</div>
+  </div>
+</div>
+<div class="func-card" id="__unpin" data-name="__unpin">
+  <div class="func-name">__unpin</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">__unpin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="abort_column" data-name="abort_column">
+  <div class="func-name">abort_column</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">abort_column(…)</div>
+  </div>
+</div>
+<div class="func-card" id="abort_file" data-name="abort_file">
+  <div class="func-name">abort_file</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">abort_file(…)</div>
+  </div>
+</div>
+<div class="func-card" id="abort_line" data-name="abort_line">
+  <div class="func-name">abort_line</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">abort_line(…)</div>
+  </div>
+</div>
+<div class="func-card" id="abort_message" data-name="abort_message">
+  <div class="func-name">abort_message</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">abort_message(…)</div>
+  </div>
+</div>
+<div class="func-card" id="abort_take" data-name="abort_take">
+  <div class="func-name">abort_take</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">abort_take(…)</div>
+  </div>
+</div>
+<div class="func-card" id="abs_f64" data-name="abs_f64">
+  <div class="func-name">abs_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">abs_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="acos_f64" data-name="acos_f64">
+  <div class="func-name">acos_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">acos_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="acosh_f64" data-name="acosh_f64">
+  <div class="func-name">acosh_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">acosh_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="add_f64" data-name="add_f64">
+  <div class="func-name">add_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">add_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="airy_ai_f64" data-name="airy_ai_f64">
+  <div class="func-name">airy_ai_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">airy_ai_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="airy_bi_f64" data-name="airy_bi_f64">
+  <div class="func-name">airy_bi_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">airy_bi_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="apply_window_f64" data-name="apply_window_f64">
+  <div class="func-name">apply_window_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">apply_window_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="argsort_f64" data-name="argsort_f64">
+  <div class="func-name">argsort_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">argsort_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_abs" data-name="array_abs">
+  <div class="func-name">array_abs</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_abs(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_abs_ptr" data-name="array_abs_ptr">
+  <div class="func-name">array_abs_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_abs_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_add" data-name="array_add">
+  <div class="func-name">array_add</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_add(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_add_inplace" data-name="array_add_inplace">
+  <div class="func-name">array_add_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_add_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_add_scalar" data-name="array_add_scalar">
+  <div class="func-name">array_add_scalar</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_add_scalar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_add_scalar_inplace" data-name="array_add_scalar_inplace">
+  <div class="func-name">array_add_scalar_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_add_scalar_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_argmax" data-name="array_argmax">
+  <div class="func-name">array_argmax</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_argmax(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_argmin" data-name="array_argmin">
+  <div class="func-name">array_argmin</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_argmin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_atan_ptr" data-name="array_atan_ptr">
+  <div class="func-name">array_atan_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_atan_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_atanh_ptr" data-name="array_atanh_ptr">
+  <div class="func-name">array_atanh_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_atanh_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_axpby" data-name="array_axpby">
+  <div class="func-name">array_axpby</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_axpby(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_clamp_inplace" data-name="array_clamp_inplace">
+  <div class="func-name">array_clamp_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_clamp_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_copy" data-name="array_copy">
+  <div class="func-name">array_copy</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_copy(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_cos" data-name="array_cos">
+  <div class="func-name">array_cos</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_cos(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_cos_ptr" data-name="array_cos_ptr">
+  <div class="func-name">array_cos_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_cos_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_cosine_similarity" data-name="array_cosine_similarity">
+  <div class="func-name">array_cosine_similarity</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_cosine_similarity(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_cot_ptr" data-name="array_cot_ptr">
+  <div class="func-name">array_cot_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_cot_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_csc_ptr" data-name="array_csc_ptr">
+  <div class="func-name">array_csc_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_csc_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_distance" data-name="array_distance">
+  <div class="func-name">array_distance</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_distance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_div" data-name="array_div">
+  <div class="func-name">array_div</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_div(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_dot" data-name="array_dot">
+  <div class="func-name">array_dot</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_dot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_erfc_ptr" data-name="array_erfc_ptr">
+  <div class="func-name">array_erfc_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_erfc_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_exp" data-name="array_exp">
+  <div class="func-name">array_exp</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_exp(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_exp_ptr" data-name="array_exp_ptr">
+  <div class="func-name">array_exp_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_exp_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_expm1_ptr" data-name="array_expm1_ptr">
+  <div class="func-name">array_expm1_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_expm1_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_fill" data-name="array_fill">
+  <div class="func-name">array_fill</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_fill(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_log" data-name="array_log">
+  <div class="func-name">array_log</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_log(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_log_ptr" data-name="array_log_ptr">
+  <div class="func-name">array_log_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_log_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_log10_ptr" data-name="array_log10_ptr">
+  <div class="func-name">array_log10_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_log10_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_log1p_ptr" data-name="array_log1p_ptr">
+  <div class="func-name">array_log1p_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_log1p_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_log2_ptr" data-name="array_log2_ptr">
+  <div class="func-name">array_log2_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_log2_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_max" data-name="array_max">
+  <div class="func-name">array_max</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_max(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_mean" data-name="array_mean">
+  <div class="func-name">array_mean</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_mean(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_min" data-name="array_min">
+  <div class="func-name">array_min</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_min(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_mul" data-name="array_mul">
+  <div class="func-name">array_mul</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_mul(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_neg" data-name="array_neg">
+  <div class="func-name">array_neg</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_neg(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_norm" data-name="array_norm">
+  <div class="func-name">array_norm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_norm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_norm_l1" data-name="array_norm_l1">
+  <div class="func-name">array_norm_l1</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_norm_l1(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_norm_linf" data-name="array_norm_linf">
+  <div class="func-name">array_norm_linf</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_norm_linf(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_product" data-name="array_product">
+  <div class="func-name">array_product</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_product(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_scale" data-name="array_scale">
+  <div class="func-name">array_scale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_scale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_scale_inplace" data-name="array_scale_inplace">
+  <div class="func-name">array_scale_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_scale_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_sec_ptr" data-name="array_sec_ptr">
+  <div class="func-name">array_sec_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_sec_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_sin" data-name="array_sin">
+  <div class="func-name">array_sin</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_sin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_sin_ptr" data-name="array_sin_ptr">
+  <div class="func-name">array_sin_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_sin_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_sinh_ptr" data-name="array_sinh_ptr">
+  <div class="func-name">array_sinh_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_sinh_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_sqrt" data-name="array_sqrt">
+  <div class="func-name">array_sqrt</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_sqrt(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_square" data-name="array_square">
+  <div class="func-name">array_square</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_square(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_stddev" data-name="array_stddev">
+  <div class="func-name">array_stddev</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_stddev(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_sub" data-name="array_sub">
+  <div class="func-name">array_sub</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_sub(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_sum" data-name="array_sum">
+  <div class="func-name">array_sum</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_sum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_tan_ptr" data-name="array_tan_ptr">
+  <div class="func-name">array_tan_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_tan_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_tanh_ptr" data-name="array_tanh_ptr">
+  <div class="func-name">array_tanh_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_tanh_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="array_variance" data-name="array_variance">
+  <div class="func-name">array_variance</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">array_variance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="asin_f64" data-name="asin_f64">
+  <div class="func-name">asin_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">asin_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="asinh_f64" data-name="asinh_f64">
+  <div class="func-name">asinh_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">asinh_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="atan_f64" data-name="atan_f64">
+  <div class="func-name">atan_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">atan_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="atan2_f64" data-name="atan2_f64">
+  <div class="func-name">atan2_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">atan2_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="atanh_f64" data-name="atanh_f64">
+  <div class="func-name">atanh_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">atanh_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bartlett_psd_f64" data-name="bartlett_psd_f64">
+  <div class="func-name">bartlett_psd_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bartlett_psd_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bessel_j_f64" data-name="bessel_j_f64">
+  <div class="func-name">bessel_j_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bessel_j_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bessel_j0_f64" data-name="bessel_j0_f64">
+  <div class="func-name">bessel_j0_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bessel_j0_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bessel_j1_f64" data-name="bessel_j1_f64">
+  <div class="func-name">bessel_j1_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bessel_j1_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bessel_jn_f64" data-name="bessel_jn_f64">
+  <div class="func-name">bessel_jn_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bessel_jn_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bessel_y_f64" data-name="bessel_y_f64">
+  <div class="func-name">bessel_y_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bessel_y_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bessel_y0_f64" data-name="bessel_y0_f64">
+  <div class="func-name">bessel_y0_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bessel_y0_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bessel_y1_f64" data-name="bessel_y1_f64">
+  <div class="func-name">bessel_y1_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bessel_y1_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bessel_yn_f64" data-name="bessel_yn_f64">
+  <div class="func-name">bessel_yn_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bessel_yn_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bitAnd_i32_array" data-name="bitand_i32_array">
+  <div class="func-name">bitAnd_i32_array</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bitAnd_i32_array(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bitNot_i32_array" data-name="bitnot_i32_array">
+  <div class="func-name">bitNot_i32_array</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bitNot_i32_array(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bitOr_i32_array" data-name="bitor_i32_array">
+  <div class="func-name">bitOr_i32_array</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bitOr_i32_array(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bitXor_i32_array" data-name="bitxor_i32_array">
+  <div class="func-name">bitXor_i32_array</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bitXor_i32_array(…)</div>
+  </div>
+</div>
+<div class="func-card" id="carlson_rc_f64" data-name="carlson_rc_f64">
+  <div class="func-name">carlson_rc_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">carlson_rc_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="carlson_rd_f64" data-name="carlson_rd_f64">
+  <div class="func-name">carlson_rd_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">carlson_rd_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="carlson_rf_f64" data-name="carlson_rf_f64">
+  <div class="func-name">carlson_rf_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">carlson_rf_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="carlson_rj_f64" data-name="carlson_rj_f64">
+  <div class="func-name">carlson_rj_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">carlson_rj_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="cbrt_f64" data-name="cbrt_f64">
+  <div class="func-name">cbrt_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cbrt_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ceil_f64" data-name="ceil_f64">
+  <div class="func-name">ceil_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ceil_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="cheb_fit_f64" data-name="cheb_fit_f64">
+  <div class="func-name">cheb_fit_f64</div>
+  <div class="func-desc"><span class="prose"><strong>Interpolation</strong> passes exactly through the data points; <strong>fitting</strong> minimises residuals and need not. <code>cubicSpline</code>, <code>cspline</code>, <code>interpolate</code> and <code>chebyshevApprox</code> return <em>evaluator functions</em> — call them at any query point. <code>pchipInterp</code> / <code>pchip</code> evaluate at a single <code>x</code> and return a <code>number</code>. PCHIP is…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cheb_fit_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="chebyshev_t_ptr" data-name="chebyshev_t_ptr">
+  <div class="func-name">chebyshev_t_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chebyshev_t_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="chirp_z_transform_f64" data-name="chirp_z_transform_f64">
+  <div class="func-name">chirp_z_transform_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chirp_z_transform_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="clamp_f64" data-name="clamp_f64">
+  <div class="func-name">clamp_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">clamp_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_abs" data-name="complex_abs">
+  <div class="func-name">complex_abs</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_abs(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_abs_squared" data-name="complex_abs_squared">
+  <div class="func-name">complex_abs_squared</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_abs_squared(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_acos" data-name="complex_acos">
+  <div class="func-name">complex_acos</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_acos(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_acosh" data-name="complex_acosh">
+  <div class="func-name">complex_acosh</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_acosh(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_add" data-name="complex_add">
+  <div class="func-name">complex_add</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_add(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_approx_equals" data-name="complex_approx_equals">
+  <div class="func-name">complex_approx_equals</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_approx_equals(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_arg" data-name="complex_arg">
+  <div class="func-name">complex_arg</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_arg(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_abs" data-name="complex_array_abs">
+  <div class="func-name">complex_array_abs</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_abs(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_abs_squared" data-name="complex_array_abs_squared">
+  <div class="func-name">complex_array_abs_squared</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_abs_squared(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_add" data-name="complex_array_add">
+  <div class="func-name">complex_array_add</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_add(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_add_inplace" data-name="complex_array_add_inplace">
+  <div class="func-name">complex_array_add_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_add_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_arg" data-name="complex_array_arg">
+  <div class="func-name">complex_array_arg</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_arg(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_conj" data-name="complex_array_conj">
+  <div class="func-name">complex_array_conj</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_conj(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_conj_inplace" data-name="complex_array_conj_inplace">
+  <div class="func-name">complex_array_conj_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_conj_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_copy" data-name="complex_array_copy">
+  <div class="func-name">complex_array_copy</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_copy(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_div" data-name="complex_array_div">
+  <div class="func-name">complex_array_div</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_div(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_dot" data-name="complex_array_dot">
+  <div class="func-name">complex_array_dot</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_dot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_exp" data-name="complex_array_exp">
+  <div class="func-name">complex_array_exp</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_exp(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_fill" data-name="complex_array_fill">
+  <div class="func-name">complex_array_fill</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_fill(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_get" data-name="complex_array_get">
+  <div class="func-name">complex_array_get</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_get(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_get_im" data-name="complex_array_get_im">
+  <div class="func-name">complex_array_get_im</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_get_im(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_get_re" data-name="complex_array_get_re">
+  <div class="func-name">complex_array_get_re</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_get_re(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_imag" data-name="complex_array_imag">
+  <div class="func-name">complex_array_imag</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_imag(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_length" data-name="complex_array_length">
+  <div class="func-name">complex_array_length</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_length(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_log" data-name="complex_array_log">
+  <div class="func-name">complex_array_log</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_log(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_mean" data-name="complex_array_mean">
+  <div class="func-name">complex_array_mean</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_mean(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_mul" data-name="complex_array_mul">
+  <div class="func-name">complex_array_mul</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_mul(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_neg" data-name="complex_array_neg">
+  <div class="func-name">complex_array_neg</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_neg(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_norm" data-name="complex_array_norm">
+  <div class="func-name">complex_array_norm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_norm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_ones" data-name="complex_array_ones">
+  <div class="func-name">complex_array_ones</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_ones(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_real" data-name="complex_array_real">
+  <div class="func-name">complex_array_real</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_real(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_scale_complex" data-name="complex_array_scale_complex">
+  <div class="func-name">complex_array_scale_complex</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_scale_complex(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_scale_inplace" data-name="complex_array_scale_inplace">
+  <div class="func-name">complex_array_scale_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_scale_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_scale_real" data-name="complex_array_scale_real">
+  <div class="func-name">complex_array_scale_real</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_scale_real(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_set" data-name="complex_array_set">
+  <div class="func-name">complex_array_set</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_set(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_set_parts" data-name="complex_array_set_parts">
+  <div class="func-name">complex_array_set_parts</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_set_parts(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_sqrt" data-name="complex_array_sqrt">
+  <div class="func-name">complex_array_sqrt</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_sqrt(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_sub" data-name="complex_array_sub">
+  <div class="func-name">complex_array_sub</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_sub(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_sum" data-name="complex_array_sum">
+  <div class="func-name">complex_array_sum</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_sum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_array_zeros" data-name="complex_array_zeros">
+  <div class="func-name">complex_array_zeros</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_array_zeros(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_asin" data-name="complex_asin">
+  <div class="func-name">complex_asin</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_asin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_asinh" data-name="complex_asinh">
+  <div class="func-name">complex_asinh</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_asinh(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_atan" data-name="complex_atan">
+  <div class="func-name">complex_atan</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_atan(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_atanh" data-name="complex_atanh">
+  <div class="func-name">complex_atanh</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_atanh(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_axpby" data-name="complex_axpby">
+  <div class="func-name">complex_axpby</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_axpby(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_conj" data-name="complex_conj">
+  <div class="func-name">complex_conj</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_conj(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_cos" data-name="complex_cos">
+  <div class="func-name">complex_cos</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_cos(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_cosh" data-name="complex_cosh">
+  <div class="func-name">complex_cosh</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_cosh(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_cpow" data-name="complex_cpow">
+  <div class="func-name">complex_cpow</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_cpow(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_cube" data-name="complex_cube">
+  <div class="func-name">complex_cube</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_cube(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_distance" data-name="complex_distance">
+  <div class="func-name">complex_distance</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_distance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_div" data-name="complex_div">
+  <div class="func-name">complex_div</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_div(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_equals" data-name="complex_equals">
+  <div class="func-name">complex_equals</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_equals(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_exp" data-name="complex_exp">
+  <div class="func-name">complex_exp</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_exp(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_from_imag" data-name="complex_from_imag">
+  <div class="func-name">complex_from_imag</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_from_imag(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_from_polar" data-name="complex_from_polar">
+  <div class="func-name">complex_from_polar</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_from_polar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_from_real" data-name="complex_from_real">
+  <div class="func-name">complex_from_real</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_from_real(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_is_finite" data-name="complex_is_finite">
+  <div class="func-name">complex_is_finite</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_is_finite(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_is_imaginary" data-name="complex_is_imaginary">
+  <div class="func-name">complex_is_imaginary</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_is_imaginary(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_is_nan" data-name="complex_is_nan">
+  <div class="func-name">complex_is_nan</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_is_nan(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_is_real" data-name="complex_is_real">
+  <div class="func-name">complex_is_real</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_is_real(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_is_zero" data-name="complex_is_zero">
+  <div class="func-name">complex_is_zero</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_is_zero(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_log" data-name="complex_log">
+  <div class="func-name">complex_log</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_log(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_log10" data-name="complex_log10">
+  <div class="func-name">complex_log10</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_log10(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_log2" data-name="complex_log2">
+  <div class="func-name">complex_log2</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_log2(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_mul" data-name="complex_mul">
+  <div class="func-name">complex_mul</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_mul(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_neg" data-name="complex_neg">
+  <div class="func-name">complex_neg</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_neg(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_pow" data-name="complex_pow">
+  <div class="func-name">complex_pow</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_pow(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_reciprocal" data-name="complex_reciprocal">
+  <div class="func-name">complex_reciprocal</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_reciprocal(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_sin" data-name="complex_sin">
+  <div class="func-name">complex_sin</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_sin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_sinh" data-name="complex_sinh">
+  <div class="func-name">complex_sinh</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_sinh(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_sqrt" data-name="complex_sqrt">
+  <div class="func-name">complex_sqrt</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_sqrt(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_square" data-name="complex_square">
+  <div class="func-name">complex_square</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_square(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_sub" data-name="complex_sub">
+  <div class="func-name">complex_sub</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_sub(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_tan" data-name="complex_tan">
+  <div class="func-name">complex_tan</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_tan(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_tanh" data-name="complex_tanh">
+  <div class="func-name">complex_tanh</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_tanh(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complex_to_polar" data-name="complex_to_polar">
+  <div class="func-name">complex_to_polar</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex_to_polar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="complexFromPolar" data-name="complexfrompolar">
+  <div class="func-name">complexFromPolar</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complexFromPolar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="cos_f64" data-name="cos_f64">
+  <div class="func-name">cos_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cos_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="cosh_f64" data-name="cosh_f64">
+  <div class="func-name">cosh_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cosh_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="csr_eigenvector_centrality_ptr" data-name="csr_eigenvector_centrality_ptr">
+  <div class="func-name">csr_eigenvector_centrality_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">csr_eigenvector_centrality_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="csr_matvec_ptr" data-name="csr_matvec_ptr">
+  <div class="func-name">csr_matvec_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">csr_matvec_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="csr_pagerank_ptr" data-name="csr_pagerank_ptr">
+  <div class="func-name">csr_pagerank_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">csr_pagerank_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="cube_f64" data-name="cube_f64">
+  <div class="func-name">cube_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cube_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="div_f64" data-name="div_f64">
+  <div class="func-name">div_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">div_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="divided_difference_f64" data-name="divided_difference_f64">
+  <div class="func-name">divided_difference_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">divided_difference_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="E" data-name="e">
+  <div class="func-name">E</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">E</div>
+  </div>
+</div>
+<div class="func-card" id="elliptic_e_f64" data-name="elliptic_e_f64">
+  <div class="func-name">elliptic_e_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">elliptic_e_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="elliptic_e_incomplete_f64" data-name="elliptic_e_incomplete_f64">
+  <div class="func-name">elliptic_e_incomplete_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">elliptic_e_incomplete_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="elliptic_f_incomplete_f64" data-name="elliptic_f_incomplete_f64">
+  <div class="func-name">elliptic_f_incomplete_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">elliptic_f_incomplete_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="elliptic_k_f64" data-name="elliptic_k_f64">
+  <div class="func-name">elliptic_k_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">elliptic_k_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="elliptic_pi_incomplete_f64" data-name="elliptic_pi_incomplete_f64">
+  <div class="func-name">elliptic_pi_incomplete_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">elliptic_pi_incomplete_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="EPSILON" data-name="epsilon">
+  <div class="func-name">EPSILON</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">EPSILON(…)</div>
+  </div>
+</div>
+<div class="func-card" id="exp_f64" data-name="exp_f64">
+  <div class="func-name">exp_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exp_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="expm1_f64" data-name="expm1_f64">
+  <div class="func-name">expm1_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">expm1_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="floor_f64" data-name="floor_f64">
+  <div class="func-name">floor_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">floor_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="goertzel_f64" data-name="goertzel_f64">
+  <div class="func-name">goertzel_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">goertzel_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="heap_reset" data-name="heap_reset">
+  <div class="func-name">heap_reset</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">heap_reset(…)</div>
+  </div>
+</div>
+<div class="func-card" id="interpn_linear_ptr" data-name="interpn_linear_ptr">
+  <div class="func-name">interpn_linear_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">interpn_linear_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isFinite_f64" data-name="isfinite_f64">
+  <div class="func-name">isFinite_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isFinite_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isNaN_f64" data-name="isnan_f64">
+  <div class="func-name">isNaN_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isNaN_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="kmeans_assign_ptr" data-name="kmeans_assign_ptr">
+  <div class="func-name">kmeans_assign_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">kmeans_assign_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="leftShift_i32_array" data-name="leftshift_i32_array">
+  <div class="func-name">leftShift_i32_array</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">leftShift_i32_array(…)</div>
+  </div>
+</div>
+<div class="func-card" id="legendre_fit_f64" data-name="legendre_fit_f64">
+  <div class="func-name">legendre_fit_f64</div>
+  <div class="func-desc"><span class="prose"><strong>Interpolation</strong> passes exactly through the data points; <strong>fitting</strong> minimises residuals and need not. <code>cubicSpline</code>, <code>cspline</code>, <code>interpolate</code> and <code>chebyshevApprox</code> return <em>evaluator functions</em> — call them at any query point. <code>pchipInterp</code> / <code>pchip</code> evaluate at a single <code>x</code> and return a <code>number</code>. PCHIP is…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">legendre_fit_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="legendre_p_ptr" data-name="legendre_p_ptr">
+  <div class="func-name">legendre_p_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">legendre_p_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="lgamma_f64" data-name="lgamma_f64">
+  <div class="func-name">lgamma_f64</div>
+  <div class="func-desc"><span class="prose">The gamma family is evaluated with the Lanczos approximation; use <code>lgamma</code> (log-gamma) for large arguments where <code>gamma</code> itself would overflow. <code>digamma</code> is the logarithmic derivative <code>d/dx ln Γ(x)</code>. <code>betainc</code> and <code>gammainc</code> / <code>gammaincp</code> return <em>regularized</em> (normalised to <code>[0, 1]</code>) incomplete functions — the…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lgamma_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="LN10" data-name="ln10">
+  <div class="func-name">LN10</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LN10</div>
+  </div>
+</div>
+<div class="func-card" id="LN2" data-name="ln2">
+  <div class="func-name">LN2</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LN2</div>
+  </div>
+</div>
+<div class="func-card" id="log_f64" data-name="log_f64">
+  <div class="func-name">log_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">log_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="log10_f64" data-name="log10_f64">
+  <div class="func-name">log10_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">log10_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="LOG10E" data-name="log10e">
+  <div class="func-name">LOG10E</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LOG10E</div>
+  </div>
+</div>
+<div class="func-card" id="log1p_f64" data-name="log1p_f64">
+  <div class="func-name">log1p_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">log1p_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="log2_f64" data-name="log2_f64">
+  <div class="func-name">log2_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">log2_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="LOG2E" data-name="log2e">
+  <div class="func-name">LOG2E</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LOG2E</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_add" data-name="matrix_add">
+  <div class="func-name">matrix_add</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_add(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_add_inplace" data-name="matrix_add_inplace">
+  <div class="func-name">matrix_add_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_add_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_add_scalar" data-name="matrix_add_scalar">
+  <div class="func-name">matrix_add_scalar</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_add_scalar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_add_scalar_inplace" data-name="matrix_add_scalar_inplace">
+  <div class="func-name">matrix_add_scalar_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_add_scalar_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_axpy" data-name="matrix_axpy">
+  <div class="func-name">matrix_axpy</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_axpy(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_cholesky" data-name="matrix_cholesky">
+  <div class="func-name">matrix_cholesky</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_cholesky(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_copy" data-name="matrix_copy">
+  <div class="func-name">matrix_copy</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_copy(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_determinant" data-name="matrix_determinant">
+  <div class="func-name">matrix_determinant</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_determinant(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_diag" data-name="matrix_diag">
+  <div class="func-name">matrix_diag</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_diag(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_div_elementwise" data-name="matrix_div_elementwise">
+  <div class="func-name">matrix_div_elementwise</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_div_elementwise(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_fill" data-name="matrix_fill">
+  <div class="func-name">matrix_fill</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_fill(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_gemm" data-name="matrix_gemm">
+  <div class="func-name">matrix_gemm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_gemm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_gemv" data-name="matrix_gemv">
+  <div class="func-name">matrix_gemv</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_gemv(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_get" data-name="matrix_get">
+  <div class="func-name">matrix_get</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_get(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_get_col" data-name="matrix_get_col">
+  <div class="func-name">matrix_get_col</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_get_col(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_get_diag" data-name="matrix_get_diag">
+  <div class="func-name">matrix_get_diag</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_get_diag(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_get_row" data-name="matrix_get_row">
+  <div class="func-name">matrix_get_row</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_get_row(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_identity" data-name="matrix_identity">
+  <div class="func-name">matrix_identity</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_identity(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_inverse" data-name="matrix_inverse">
+  <div class="func-name">matrix_inverse</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_inverse(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_is_diagonal" data-name="matrix_is_diagonal">
+  <div class="func-name">matrix_is_diagonal</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_is_diagonal(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_is_identity" data-name="matrix_is_identity">
+  <div class="func-name">matrix_is_identity</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_is_identity(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_is_square" data-name="matrix_is_square">
+  <div class="func-name">matrix_is_square</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_is_square(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_is_symmetric" data-name="matrix_is_symmetric">
+  <div class="func-name">matrix_is_symmetric</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_is_symmetric(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_lu_decompose" data-name="matrix_lu_decompose">
+  <div class="func-name">matrix_lu_decompose</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_lu_decompose(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_max" data-name="matrix_max">
+  <div class="func-name">matrix_max</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_max(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_mean" data-name="matrix_mean">
+  <div class="func-name">matrix_mean</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_mean(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_min" data-name="matrix_min">
+  <div class="func-name">matrix_min</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_min(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_mul_elementwise" data-name="matrix_mul_elementwise">
+  <div class="func-name">matrix_mul_elementwise</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_mul_elementwise(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_multiply" data-name="matrix_multiply">
+  <div class="func-name">matrix_multiply</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_multiply(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_multiply_simd_ptr" data-name="matrix_multiply_simd_ptr">
+  <div class="func-name">matrix_multiply_simd_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_multiply_simd_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_neg" data-name="matrix_neg">
+  <div class="func-name">matrix_neg</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_neg(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_norm_frobenius" data-name="matrix_norm_frobenius">
+  <div class="func-name">matrix_norm_frobenius</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_norm_frobenius(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_ones" data-name="matrix_ones">
+  <div class="func-name">matrix_ones</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_ones(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_outer" data-name="matrix_outer">
+  <div class="func-name">matrix_outer</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_outer(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_qr_decompose" data-name="matrix_qr_decompose">
+  <div class="func-name">matrix_qr_decompose</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_qr_decompose(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_scale" data-name="matrix_scale">
+  <div class="func-name">matrix_scale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_scale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_scale_inplace" data-name="matrix_scale_inplace">
+  <div class="func-name">matrix_scale_inplace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_scale_inplace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_set" data-name="matrix_set">
+  <div class="func-name">matrix_set</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_set(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_sub" data-name="matrix_sub">
+  <div class="func-name">matrix_sub</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_sub(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_sum" data-name="matrix_sum">
+  <div class="func-name">matrix_sum</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_sum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_sum_cols" data-name="matrix_sum_cols">
+  <div class="func-name">matrix_sum_cols</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_sum_cols(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_sum_rows" data-name="matrix_sum_rows">
+  <div class="func-name">matrix_sum_rows</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_sum_rows(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_trace" data-name="matrix_trace">
+  <div class="func-name">matrix_trace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_trace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_transpose" data-name="matrix_transpose">
+  <div class="func-name">matrix_transpose</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_transpose(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_vector_multiply" data-name="matrix_vector_multiply">
+  <div class="func-name">matrix_vector_multiply</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_vector_multiply(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_zeros" data-name="matrix_zeros">
+  <div class="func-name">matrix_zeros</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_zeros(…)</div>
+  </div>
+</div>
+<div class="func-card" id="max_f64" data-name="max_f64">
+  <div class="func-name">max_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">max_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="memory" data-name="memory">
+  <div class="func-name">memory</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">memory(…)</div>
+  </div>
+</div>
+<div class="func-card" id="min_f64" data-name="min_f64">
+  <div class="func-name">min_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">min_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mod_f64" data-name="mod_f64">
+  <div class="func-name">mod_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mod_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mul_f64" data-name="mul_f64">
+  <div class="func-name">mul_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mul_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="neg_f64" data-name="neg_f64">
+  <div class="func-name">neg_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">neg_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="nthRoot_f64" data-name="nthroot_f64">
+  <div class="func-name">nthRoot_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nthRoot_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pairwise_sq_dist_ptr" data-name="pairwise_sq_dist_ptr">
+  <div class="func-name">pairwise_sq_dist_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pairwise_sq_dist_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pairwise_sq_dist_self_ptr" data-name="pairwise_sq_dist_self_ptr">
+  <div class="func-name">pairwise_sq_dist_self_ptr</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pairwise_sq_dist_self_ptr(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PHI" data-name="phi">
+  <div class="func-name">PHI</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PHI(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PI" data-name="pi">
+  <div class="func-name">PI</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PI</div>
+  </div>
+</div>
+<div class="func-card" id="poly_discriminant_f64" data-name="poly_discriminant_f64">
+  <div class="func-name">poly_discriminant_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">poly_discriminant_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="poly_div_mod_f64" data-name="poly_div_mod_f64">
+  <div class="func-name">poly_div_mod_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">poly_div_mod_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="poly_fit_f64" data-name="poly_fit_f64">
+  <div class="func-name">poly_fit_f64</div>
+  <div class="func-desc"><span class="prose"><strong>Interpolation</strong> passes exactly through the data points; <strong>fitting</strong> minimises residuals and need not. <code>cubicSpline</code>, <code>cspline</code>, <code>interpolate</code> and <code>chebyshevApprox</code> return <em>evaluator functions</em> — call them at any query point. <code>pchipInterp</code> / <code>pchip</code> evaluate at a single <code>x</code> and return a <code>number</code>. PCHIP is…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">poly_fit_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="poly_mul_f64" data-name="poly_mul_f64">
+  <div class="func-name">poly_mul_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">poly_mul_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="poly_resultant_f64" data-name="poly_resultant_f64">
+  <div class="func-name">poly_resultant_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">poly_resultant_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pow_f64" data-name="pow_f64">
+  <div class="func-name">pow_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pow_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="powerSpectrum" data-name="powerspectrum">
+  <div class="func-name">powerSpectrum</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">powerSpectrum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rank_f64" data-name="rank_f64">
+  <div class="func-name">rank_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rank_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rightArithShift_i32_array" data-name="rightarithshift_i32_array">
+  <div class="func-name">rightArithShift_i32_array</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rightArithShift_i32_array(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rightLogShift_i32_array" data-name="rightlogshift_i32_array">
+  <div class="func-name">rightLogShift_i32_array</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rightLogShift_i32_array(…)</div>
+  </div>
+</div>
+<div class="func-card" id="round_f64" data-name="round_f64">
+  <div class="func-name">round_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">round_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sign_f64" data-name="sign_f64">
+  <div class="func-name">sign_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sign_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sin_f64" data-name="sin_f64">
+  <div class="func-name">sin_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sin_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sinh_f64" data-name="sinh_f64">
+  <div class="func-name">sinh_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sinh_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sort_f64" data-name="sort_f64">
+  <div class="func-name">sort_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sort_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sqrt_f64" data-name="sqrt_f64">
+  <div class="func-name">sqrt_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sqrt_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SQRT1_2" data-name="sqrt1_2">
+  <div class="func-name">SQRT1_2</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SQRT1_2</div>
+  </div>
+</div>
+<div class="func-card" id="SQRT2" data-name="sqrt2">
+  <div class="func-name">SQRT2</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SQRT2</div>
+  </div>
+</div>
+<div class="func-card" id="square_f64" data-name="square_f64">
+  <div class="func-name">square_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">square_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sub_f64" data-name="sub_f64">
+  <div class="func-name">sub_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sub_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="tan_f64" data-name="tan_f64">
+  <div class="func-name">tan_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tan_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="tanh_f64" data-name="tanh_f64">
+  <div class="func-name">tanh_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tanh_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="tensorTranspose" data-name="tensortranspose">
+  <div class="func-name">tensorTranspose</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tensorTranspose(…)</div>
+  </div>
+</div>
+<div class="func-card" id="tridiag_solve_f64" data-name="tridiag_solve_f64">
+  <div class="func-name">tridiag_solve_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tridiag_solve_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="trunc_f64" data-name="trunc_f64">
+  <div class="func-name">trunc_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">trunc_f64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="vector_matrix_multiply" data-name="vector_matrix_multiply">
+  <div class="func-name">vector_matrix_multiply</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vector_matrix_multiply(…)</div>
+  </div>
+</div>
+<div class="func-card" id="welch_psd_f64" data-name="welch_psd_f64">
+  <div class="func-name">welch_psd_f64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">welch_psd_f64(…)</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-factories">factories <span class="cat-count">2</span></h2>
+<div class="func-card" id="complex" data-name="complex">
+  <div class="func-name">complex</div>
+  <div class="func-desc">Convert to / construct a <code>Complex</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complex(re[, im])
+complex</div>
+  </div>
+</div>
+<div class="func-card" id="fft" data-name="fft">
+  <div class="func-name">fft</div>
+  <div class="func-desc">Discrete Fourier transform / inverse</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fft(x)
+fft</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-probability-laws">probability-laws <span class="cat-count">1</span></h2>
+<div class="func-card" id="erfi" data-name="erfi">
+  <div class="func-name">erfi</div>
+  <div class="func-desc">Imaginary error function</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">erfi(x)
+erfi</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-signal">signal <span class="cat-count">1</span></h2>
+<div class="func-card" id="rfft" data-name="rfft">
+  <div class="func-name">rfft</div>
+  <div class="func-desc">Real FFT: full <code>fft(x)</code> truncated to the non-redundant first <code>floor(n/2)+1</code> bins → <code>{ re, im }</code> — <code>numpy.fft.rfft</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rfft(x)
+rfft</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-typed">typed <span class="cat-count">39</span></h2>
+<div class="func-card" id="carmichaelLambda" data-name="carmichaellambda">
+  <div class="func-name">carmichaelLambda</div>
+  <div class="func-desc">Carmichael function <code>λ(n)</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">carmichaelLambda(n)
+carmichaelLambda</div>
+  </div>
+</div>
+<div class="func-card" id="characteristicPolynomial" data-name="characteristicpolynomial">
+  <div class="func-name">characteristicPolynomial</div>
+  <div class="func-desc">Characteristic polynomial coefficients, lowest degree first</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">characteristicPolynomial(A)
+characteristicPolynomial</div>
+  </div>
+</div>
+<div class="func-card" id="chebyshevT" data-name="chebyshevt">
+  <div class="func-name">chebyshevT</div>
+  <div class="func-desc">Chebyshev polynomial (first kind); WASM <code>chebyshev_t_ptr</code> from 1,024 elements after <code>loadWasm()</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chebyshevT(n, x)
+chebyshevT</div>
+  </div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (≥1024)</span></span></div>
+</div>
+<div class="func-card" id="chineseRemainder" data-name="chineseremainder">
+  <div class="func-name">chineseRemainder</div>
+  <div class="func-desc">Chinese Remainder Theorem</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chineseRemainder(rems, mods)
+chineseRemainder</div>
+  </div>
+</div>
+<div class="func-card" id="cosIntegral" data-name="cosintegral">
+  <div class="func-name">cosIntegral</div>
+  <div class="func-desc">Sine / cosine integrals</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cosIntegral(x)
+cosIntegral</div>
+  </div>
+</div>
+<div class="func-card" id="discriminant" data-name="discriminant">
+  <div class="func-name">discriminant</div>
+  <div class="func-desc">Discriminant</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">discriminant(coeffs)
+discriminant</div>
+  </div>
+</div>
+<div class="func-card" id="divisors" data-name="divisors">
+  <div class="func-name">divisors</div>
+  <div class="func-desc">List of divisors</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">divisors(n)
+divisors</div>
+  </div>
+</div>
+<div class="func-card" id="divisorSigma" data-name="divisorsigma">
+  <div class="func-name">divisorSigma</div>
+  <div class="func-desc">Sum-of-divisors function</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">divisorSigma(n[, k])
+divisorSigma</div>
+  </div>
+</div>
+<div class="func-card" id="eulerPhi" data-name="eulerphi">
+  <div class="func-name">eulerPhi</div>
+  <div class="func-desc">Euler totient <code>φ(n)</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eulerPhi(n)
+eulerPhi</div>
+  </div>
+</div>
+<div class="func-card" id="expfit" data-name="expfit">
+  <div class="func-name">expfit</div>
+  <div class="func-desc">Exponential fit <code>a·exp(b·x)</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">expfit(xs, ys)
+expfit</div>
+  </div>
+</div>
+<div class="func-card" id="expIntegralEi" data-name="expintegralei">
+  <div class="func-name">expIntegralEi</div>
+  <div class="func-desc">Exponential integral <code>Ei(x)</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">expIntegralEi(x)
+expIntegralEi</div>
+  </div>
+</div>
+<div class="func-card" id="harmonicNumber" data-name="harmonicnumber">
+  <div class="func-name">harmonicNumber</div>
+  <div class="func-desc">nth harmonic number</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">harmonicNumber(n)
+harmonicNumber</div>
+  </div>
+</div>
+<div class="func-card" id="hermiteH" data-name="hermiteh">
+  <div class="func-name">hermiteH</div>
+  <div class="func-desc">Hermite polynomial</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hermiteH(n, x)
+hermiteH</div>
+  </div>
+</div>
+<div class="func-card" id="integerDigits" data-name="integerdigits">
+  <div class="func-name">integerDigits</div>
+  <div class="func-desc">Digits of an integer</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">integerDigits(n[, base])
+integerDigits</div>
+  </div>
+</div>
+<div class="func-card" id="jacobiSymbol" data-name="jacobisymbol">
+  <div class="func-name">jacobiSymbol</div>
+  <div class="func-desc">Jacobi symbol</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">jacobiSymbol(a, n)
+jacobiSymbol</div>
+  </div>
+</div>
+<div class="func-card" id="laguerreL" data-name="laguerrel">
+  <div class="func-name">laguerreL</div>
+  <div class="func-desc">Laguerre polynomial</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">laguerreL(n, x)
+laguerreL</div>
+  </div>
+</div>
+<div class="func-card" id="legendreP" data-name="legendrep">
+  <div class="func-name">legendreP</div>
+  <div class="func-desc">Legendre polynomial; WASM <code>legendre_p_ptr</code> from 1,024 elements after <code>loadWasm()</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">legendreP(n, x)
+legendreP</div>
+  </div>
+  <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (≥1024)</span></span></div>
+</div>
+<div class="func-card" id="linprog" data-name="linprog">
+  <div class="func-name">linprog</div>
+  <div class="func-desc">Linear programming (legacy positional form); returns <code>x</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">linprog(c, A_ub, b_ub)
+linprog(c, { A_ub, b_ub, A_eq, b_eq, bounds })
+linprog</div>
+  </div>
+</div>
+<div class="func-card" id="logfit" data-name="logfit">
+  <div class="func-name">logfit</div>
+  <div class="func-desc">Logarithmic fit</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">logfit(xs, ys)
+logfit</div>
+  </div>
+</div>
+<div class="func-card" id="logIntegral" data-name="logintegral">
+  <div class="func-name">logIntegral</div>
+  <div class="func-desc">Logarithmic integral <code>li(x)</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">logIntegral(x)
+logIntegral</div>
+  </div>
+</div>
+<div class="func-card" id="medfilt" data-name="medfilt">
+  <div class="func-name">medfilt</div>
+  <div class="func-desc">Median filter</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">medfilt(x[, window])
+medfilt</div>
+  </div>
+</div>
+<div class="func-card" id="moebiusMu" data-name="moebiusmu">
+  <div class="func-name">moebiusMu</div>
+  <div class="func-desc">Möbius function <code>μ(n)</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">moebiusMu(n)
+moebiusMu</div>
+  </div>
+</div>
+<div class="func-card" id="nullspace" data-name="nullspace">
+  <div class="func-name">nullspace</div>
+  <div class="func-desc">Null-space basis</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nullspace(A)
+nullspace</div>
+  </div>
+</div>
+<div class="func-card" id="padeApproximant" data-name="padeapproximant">
+  <div class="func-name">padeApproximant</div>
+  <div class="func-desc">Padé approximant</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">padeApproximant(coeffs, m, n)
+padeApproximant</div>
+  </div>
+</div>
+<div class="func-card" id="partitions" data-name="partitions">
+  <div class="func-name">partitions</div>
+  <div class="func-desc">Integer partition count</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">partitions(n)
+partitions</div>
+  </div>
+</div>
+<div class="func-card" id="polyadd" data-name="polyadd">
+  <div class="func-name">polyadd</div>
+  <div class="func-desc">Polynomial add / multiply</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">polyadd(a, b)
+polyadd</div>
+  </div>
+</div>
+<div class="func-card" id="polynomialGCD" data-name="polynomialgcd">
+  <div class="func-name">polynomialGCD</div>
+  <div class="func-desc">Polynomial GCD / LCM</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">polynomialGCD(a, b)
+polynomialGCD</div>
+  </div>
+</div>
+<div class="func-card" id="polynomialLCM" data-name="polynomiallcm">
+  <div class="func-name">polynomialLCM</div>
+  <div class="func-desc">Polynomial GCD / LCM</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">polynomialLCM(a, b)
+polynomialLCM</div>
+  </div>
+</div>
+<div class="func-card" id="polynomialQuotient" data-name="polynomialquotient">
+  <div class="func-name">polynomialQuotient</div>
+  <div class="func-desc">Polynomial division</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">polynomialQuotient(a, b)
+polynomialQuotient</div>
+  </div>
+</div>
+<div class="func-card" id="polynomialRemainder" data-name="polynomialremainder">
+  <div class="func-name">polynomialRemainder</div>
+  <div class="func-desc">Polynomial division</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">polynomialRemainder(a, b)
+polynomialRemainder</div>
+  </div>
+</div>
+<div class="func-card" id="powerfit" data-name="powerfit">
+  <div class="func-name">powerfit</div>
+  <div class="func-desc">Power-law fit</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">powerfit(xs, ys)
+powerfit</div>
+  </div>
+</div>
+<div class="func-card" id="primeFactors" data-name="primefactors">
+  <div class="func-name">primeFactors</div>
+  <div class="func-desc">Prime factorization</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">primeFactors(n)
+primeFactors</div>
+  </div>
+</div>
+<div class="func-card" id="quadprog" data-name="quadprog">
+  <div class="func-name">quadprog</div>
+  <div class="func-desc">Quadratic programming</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quadprog(Q, c, A, b[, opts])
+quadprog</div>
+  </div>
+</div>
+<div class="func-card" id="resample" data-name="resample">
+  <div class="func-name">resample</div>
+  <div class="func-desc">Signal resampling: the 2-argument form Fourier-resamples to that many samples (a positive integer, as in <code>scipy.signal.resample</code>); the 3-argument form linearly interpolates from <code>oldRate</code> to <code>newRate</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">resample(x, num)
+resample(x, newRate, oldRate)
+resample</div>
+  </div>
+</div>
+<div class="func-card" id="residue" data-name="residue">
+  <div class="func-name">residue</div>
+  <div class="func-desc">Partial-fraction residues</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">residue(b, a)
+residue</div>
+  </div>
+</div>
+<div class="func-card" id="resultant" data-name="resultant">
+  <div class="func-name">resultant</div>
+  <div class="func-desc">Resultant of two polynomials</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">resultant(p, q)
+resultant</div>
+  </div>
+</div>
+<div class="func-card" id="rowReduce" data-name="rowreduce">
+  <div class="func-name">rowReduce</div>
+  <div class="func-desc">Reduced row echelon form</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rowReduce(A)
+rowReduce</div>
+  </div>
+</div>
+<div class="func-card" id="sinIntegral" data-name="sinintegral">
+  <div class="func-name">sinIntegral</div>
+  <div class="func-desc">Sine / cosine integrals</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sinIntegral(x)
+sinIntegral</div>
+  </div>
+</div>
+<div class="func-card" id="windowFunction" data-name="windowfunction">
+  <div class="func-name">windowFunction</div>
+  <div class="func-desc">Window functions (Hamming, Hann, …)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">windowFunction(n, type)
+windowFunction</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

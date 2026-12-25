@@ -1,0 +1,3904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@danielsimonjr/mathts-matrix — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-matrix</div>
+  <h1><span>@danielsimonjr/mathts-matrix</span> (471)</h1>
+  <p class="cat-desc">Dense and sparse matrices</p>
+</header>
+
+<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-matrix..." oninput="filterFuncs()">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">114</span></h2>
+<div class="func-card" id="assertDenseMatrixSize" data-name="assertdensematrixsize">
+  <div class="func-name">assertDenseMatrixSize</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">assertDenseMatrixSize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="backendManager" data-name="backendmanager">
+  <div class="func-name">backendManager</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">backendManager(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BackendManager" data-name="backendmanager">
+  <div class="func-name">BackendManager</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BackendManager(…)</div>
+  </div>
+</div>
+<div class="func-card" id="backendRegistry" data-name="backendregistry">
+  <div class="func-name">backendRegistry</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">backendRegistry(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BackendRegistry" data-name="backendregistry">
+  <div class="func-name">BackendRegistry</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BackendRegistry(…)</div>
+  </div>
+</div>
+<div class="func-card" id="balanceForEig" data-name="balanceforeig">
+  <div class="func-name">balanceForEig</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">balanceForEig(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BatchExecutor" data-name="batchexecutor">
+  <div class="func-name">BatchExecutor</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BatchExecutor(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BufferPool" data-name="bufferpool">
+  <div class="func-name">BufferPool</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BufferPool(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BUILTIN_SHADERS" data-name="builtin_shaders">
+  <div class="func-name">BUILTIN_SHADERS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BUILTIN_SHADERS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="clearFeatureCache" data-name="clearfeaturecache">
+  <div class="func-name">clearFeatureCache</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">clearFeatureCache(…)</div>
+  </div>
+</div>
+<div class="func-card" id="condest" data-name="condest">
+  <div class="func-name">condest</div>
+  <div class="func-desc"><span class="prose"><code>svd</code>, <code>qrPivoted</code>, <code>lq</code>, <code>rq</code>, <code>ql</code>, <code>condest</code>, <code>eigvals</code>, <code>powerIteration</code>, <code>matrixPinv</code> and <code>lstsq</code> are exported by <code>@danielsimonjr/mathts-matrix</code> (see <code>docs/api/matrix.md</code>); <code>functions</code> no longer re-exports them.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">condest(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createBackendManager" data-name="createbackendmanager">
+  <div class="func-name">createBackendManager</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createBackendManager(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createGPUMatrixBackend" data-name="creategpumatrixbackend">
+  <div class="func-name">createGPUMatrixBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createGPUMatrixBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createParallelBackend" data-name="createparallelbackend">
+  <div class="func-name">createParallelBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createParallelBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createSyncManager" data-name="createsyncmanager">
+  <div class="func-name">createSyncManager</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createSyncManager(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createWASMBackend" data-name="createwasmbackend">
+  <div class="func-name">createWASMBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createWASMBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="decompositionInputToDenseMatrix" data-name="decompositioninputtodensematrix">
+  <div class="func-name">decompositionInputToDenseMatrix</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">decompositionInputToDenseMatrix(…)</div>
+  </div>
+</div>
+<div class="func-card" id="decompositionInputToNestedArray" data-name="decompositioninputtonestedarray">
+  <div class="func-name">decompositionInputToNestedArray</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">decompositionInputToNestedArray(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DEFAULT_BACKEND_HINTS" data-name="default_backend_hints">
+  <div class="func-name">DEFAULT_BACKEND_HINTS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DEFAULT_BACKEND_HINTS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DEFAULT_EXTENDED_HINTS" data-name="default_extended_hints">
+  <div class="func-name">DEFAULT_EXTENDED_HINTS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DEFAULT_EXTENDED_HINTS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DEFAULT_SOLVER_MAX_ELEMENTS" data-name="default_solver_max_elements">
+  <div class="func-name">DEFAULT_SOLVER_MAX_ELEMENTS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DEFAULT_SOLVER_MAX_ELEMENTS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DENSE_MATRIX_MAX_ELEMENTS" data-name="dense_matrix_max_elements">
+  <div class="func-name">DENSE_MATRIX_MAX_ELEMENTS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DENSE_MATRIX_MAX_ELEMENTS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="densifyForSolver" data-name="densifyforsolver">
+  <div class="func-name">densifyForSolver</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">densifyForSolver(…)</div>
+  </div>
+</div>
+<div class="func-card" id="destroyGlobalGPU" data-name="destroyglobalgpu">
+  <div class="func-name">destroyGlobalGPU</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">destroyGlobalGPU(…)</div>
+  </div>
+</div>
+<div class="func-card" id="destroyGlobalGPUBackend" data-name="destroyglobalgpubackend">
+  <div class="func-name">destroyGlobalGPUBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">destroyGlobalGPUBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="detectGPUCapabilities" data-name="detectgpucapabilities">
+  <div class="func-name">detectGPUCapabilities</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">detectGPUCapabilities(…)</div>
+  </div>
+</div>
+<div class="func-card" id="detectWasmFeatures" data-name="detectwasmfeatures">
+  <div class="func-name">detectWasmFeatures</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">detectWasmFeatures(…)</div>
+  </div>
+</div>
+<div class="func-card" id="diagonal" data-name="diagonal">
+  <div class="func-name"><a href="../reference/functions/matrix/(root)/d/diagonal.html">diagonal</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">diagonal</div>
+  </div>
+</div>
+<div class="func-card" id="eigvalsWasm" data-name="eigvalswasm">
+  <div class="func-name">eigvalsWasm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigvalsWasm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="eigWasm" data-name="eigwasm">
+  <div class="func-name">eigWasm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigWasm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getCachedFeatures" data-name="getcachedfeatures">
+  <div class="func-name">getCachedFeatures</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getCachedFeatures(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getGlobalGPUBackend" data-name="getglobalgpubackend">
+  <div class="func-name">getGlobalGPUBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getGlobalGPUBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getGlobalGPUContext" data-name="getglobalgpucontext">
+  <div class="func-name">getGlobalGPUContext</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getGlobalGPUContext(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getRecommendedWorkgroupSize" data-name="getrecommendedworkgroupsize">
+  <div class="func-name">getRecommendedWorkgroupSize</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getRecommendedWorkgroupSize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="GPUBackend" data-name="gpubackend">
+  <div class="func-name">GPUBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">GPUBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="GPUContext" data-name="gpucontext">
+  <div class="func-name">GPUContext</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">GPUContext(…)</div>
+  </div>
+</div>
+<div class="func-card" id="gpuMatrixBackend" data-name="gpumatrixbackend">
+  <div class="func-name">gpuMatrixBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gpuMatrixBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="GPUMatrixBackend" data-name="gpumatrixbackend">
+  <div class="func-name">GPUMatrixBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">GPUMatrixBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="hasWebGPU" data-name="haswebgpu">
+  <div class="func-name">hasWebGPU</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hasWebGPU(…)</div>
+  </div>
+</div>
+<div class="func-card" id="implicitNumber" data-name="implicitnumber">
+  <div class="func-name">implicitNumber</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">implicitNumber(…)</div>
+  </div>
+</div>
+<div class="func-card" id="initializeGlobalGPUBackend" data-name="initializeglobalgpubackend">
+  <div class="func-name">initializeGlobalGPUBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">initializeGlobalGPUBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="initializeParallelMatrix" data-name="initializeparallelmatrix">
+  <div class="func-name">initializeParallelMatrix</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">initializeParallelMatrix(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isAtomicsAvailable" data-name="isatomicsavailable">
+  <div class="func-name">isAtomicsAvailable</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isAtomicsAvailable(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isNativeMatrix" data-name="isnativematrix">
+  <div class="func-name">isNativeMatrix</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isNativeMatrix(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isPackedMatrixDescriptor" data-name="ispackedmatrixdescriptor">
+  <div class="func-name">isPackedMatrixDescriptor</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isPackedMatrixDescriptor(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isSharedMemoryAvailable" data-name="issharedmemoryavailable">
+  <div class="func-name">isSharedMemoryAvailable</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isSharedMemoryAvailable(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isTensorBoxLike" data-name="istensorboxlike">
+  <div class="func-name">isTensorBoxLike</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isTensorBoxLike(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isTypedScalar" data-name="istypedscalar">
+  <div class="func-name">isTypedScalar</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isTypedScalar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isWasmAvailable" data-name="iswasmavailable">
+  <div class="func-name">isWasmAvailable</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isWasmAvailable(…)</div>
+  </div>
+</div>
+<div class="func-card" id="jsBackend" data-name="jsbackend">
+  <div class="func-name">jsBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">jsBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="JSBackend" data-name="jsbackend">
+  <div class="func-name">JSBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">JSBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="lq" data-name="lq">
+  <div class="func-name">lq</div>
+  <div class="func-desc"><span class="prose"><code>svd</code>, <code>qrPivoted</code>, <code>lq</code>, <code>rq</code>, <code>ql</code>, <code>condest</code>, <code>eigvals</code>, <code>powerIteration</code>, <code>matrixPinv</code> and <code>lstsq</code> are exported by <code>@danielsimonjr/mathts-matrix</code> (see <code>docs/api/matrix.md</code>); <code>functions</code> no longer re-exports them.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lq(…)</div>
+  </div>
+</div>
+<div class="func-card" id="luSolve" data-name="lusolve">
+  <div class="func-name">luSolve</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">luSolve(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matMul" data-name="matmul">
+  <div class="func-name">matMul</div>
+  <div class="func-desc"><span class="prose">These decompositions are synchronous and run on JavaScript. Where one multiplies internally (<code>characteristicPolynomial</code>, <code>matrixPower</code>, <code>matrixLog</code>, <code>polarDecomposition</code>, <code>jordanForm</code>), its <code>matMul</code> is the dense JS <code>gemmF64</code> kernel of <code>@danielsimonjr/mathts-matrix</code> at every size; <code>cholesky</code>, <code>rowReduce</code>,…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matMul(…)</div>
+  </div>
+</div>
+<div class="func-card" id="Matrix" data-name="matrix">
+  <div class="func-name">Matrix</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Matrix</div>
+  </div>
+</div>
+<div class="func-card" id="matrixPinv" data-name="matrixpinv">
+  <div class="func-name">matrixPinv</div>
+  <div class="func-desc"><span class="prose"><code>svd</code>, <code>qrPivoted</code>, <code>lq</code>, <code>rq</code>, <code>ql</code>, <code>condest</code>, <code>eigvals</code>, <code>powerIteration</code>, <code>matrixPinv</code> and <code>lstsq</code> are exported by <code>@danielsimonjr/mathts-matrix</code> (see <code>docs/api/matrix.md</code>); <code>functions</code> no longer re-exports them.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrixPinv(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matrixSchur" data-name="matrixschur">
+  <div class="func-name">matrixSchur</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrixSchur(…)</div>
+  </div>
+</div>
+<div class="func-card" id="nestedMatrixShape" data-name="nestedmatrixshape">
+  <div class="func-name">nestedMatrixShape</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nestedMatrixShape(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelBackend" data-name="parallelbackend">
+  <div class="func-name">parallelBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ParallelBackend" data-name="parallelbackend">
+  <div class="func-name">ParallelBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ParallelBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelDiag" data-name="paralleldiag">
+  <div class="func-name">parallelDiag</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelDiag(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelDotMultiply" data-name="paralleldotmultiply">
+  <div class="func-name">parallelDotMultiply</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelDotMultiply(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelIdentity" data-name="parallelidentity">
+  <div class="func-name">parallelIdentity</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelIdentity(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrix" data-name="parallelmatrix">
+  <div class="func-name">parallelMatrix</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrix(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixAbs" data-name="parallelmatrixabs">
+  <div class="func-name">parallelMatrixAbs</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixAbs(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixAdd" data-name="parallelmatrixadd">
+  <div class="func-name">parallelMatrixAdd</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixAdd(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixColumn" data-name="parallelmatrixcolumn">
+  <div class="func-name">parallelMatrixColumn</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixColumn(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixCos" data-name="parallelmatrixcos">
+  <div class="func-name">parallelMatrixCos</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixCos(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixDiagonal" data-name="parallelmatrixdiagonal">
+  <div class="func-name">parallelMatrixDiagonal</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixDiagonal(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixDistance" data-name="parallelmatrixdistance">
+  <div class="func-name">parallelMatrixDistance</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixDistance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixDivide" data-name="parallelmatrixdivide">
+  <div class="func-name">parallelMatrixDivide</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixDivide(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixDot" data-name="parallelmatrixdot">
+  <div class="func-name">parallelMatrixDot</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixDot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixExp" data-name="parallelmatrixexp">
+  <div class="func-name">parallelMatrixExp</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixExp(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixHistogram" data-name="parallelmatrixhistogram">
+  <div class="func-name">parallelMatrixHistogram</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixHistogram(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixLog" data-name="parallelmatrixlog">
+  <div class="func-name">parallelMatrixLog</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixLog(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixMatvec" data-name="parallelmatrixmatvec">
+  <div class="func-name">parallelMatrixMatvec</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixMatvec(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixMax" data-name="parallelmatrixmax">
+  <div class="func-name">parallelMatrixMax</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixMax(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixMean" data-name="parallelmatrixmean">
+  <div class="func-name">parallelMatrixMean</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixMean(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixMin" data-name="parallelmatrixmin">
+  <div class="func-name">parallelMatrixMin</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixMin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixMultiply" data-name="parallelmatrixmultiply">
+  <div class="func-name">parallelMatrixMultiply</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixMultiply(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixNorm" data-name="parallelmatrixnorm">
+  <div class="func-name">parallelMatrixNorm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixNorm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixOperations" data-name="parallelmatrixoperations">
+  <div class="func-name">parallelMatrixOperations</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixOperations(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixOuter" data-name="parallelmatrixouter">
+  <div class="func-name">parallelMatrixOuter</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixOuter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixRow" data-name="parallelmatrixrow">
+  <div class="func-name">parallelMatrixRow</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixRow(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixSin" data-name="parallelmatrixsin">
+  <div class="func-name">parallelMatrixSin</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixSin(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixSize" data-name="parallelmatrixsize">
+  <div class="func-name">parallelMatrixSize</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixSize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixSqrt" data-name="parallelmatrixsqrt">
+  <div class="func-name">parallelMatrixSqrt</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixSqrt(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixSquare" data-name="parallelmatrixsquare">
+  <div class="func-name">parallelMatrixSquare</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixSquare(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixStd" data-name="parallelmatrixstd">
+  <div class="func-name">parallelMatrixStd</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixStd(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixSubset" data-name="parallelmatrixsubset">
+  <div class="func-name">parallelMatrixSubset</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixSubset(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixSubtract" data-name="parallelmatrixsubtract">
+  <div class="func-name">parallelMatrixSubtract</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixSubtract(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixSum" data-name="parallelmatrixsum">
+  <div class="func-name">parallelMatrixSum</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixSum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixTan" data-name="parallelmatrixtan">
+  <div class="func-name">parallelMatrixTan</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixTan(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixTrace" data-name="parallelmatrixtrace">
+  <div class="func-name">parallelMatrixTrace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixTrace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixTranspose" data-name="parallelmatrixtranspose">
+  <div class="func-name">parallelMatrixTranspose</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixTranspose(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelMatrixVariance" data-name="parallelmatrixvariance">
+  <div class="func-name">parallelMatrixVariance</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelMatrixVariance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelOnes" data-name="parallelones">
+  <div class="func-name">parallelOnes</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelOnes(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelRandom" data-name="parallelrandom">
+  <div class="func-name">parallelRandom</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelRandom(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelUnaryMinus" data-name="parallelunaryminus">
+  <div class="func-name">parallelUnaryMinus</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelUnaryMinus(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parallelZeros" data-name="parallelzeros">
+  <div class="func-name">parallelZeros</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parallelZeros(…)</div>
+  </div>
+</div>
+<div class="func-card" id="powerIteration" data-name="poweriteration">
+  <div class="func-name">powerIteration</div>
+  <div class="func-desc"><span class="prose"><code>svd</code>, <code>qrPivoted</code>, <code>lq</code>, <code>rq</code>, <code>ql</code>, <code>condest</code>, <code>eigvals</code>, <code>powerIteration</code>, <code>matrixPinv</code> and <code>lstsq</code> are exported by <code>@danielsimonjr/mathts-matrix</code> (see <code>docs/api/matrix.md</code>); <code>functions</code> no longer re-exports them.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">powerIteration(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ql" data-name="ql">
+  <div class="func-name">ql</div>
+  <div class="func-desc"><span class="prose"><code>svd</code>, <code>qrPivoted</code>, <code>lq</code>, <code>rq</code>, <code>ql</code>, <code>condest</code>, <code>eigvals</code>, <code>powerIteration</code>, <code>matrixPinv</code> and <code>lstsq</code> are exported by <code>@danielsimonjr/mathts-matrix</code> (see <code>docs/api/matrix.md</code>); <code>functions</code> no longer re-exports them.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ql(…)</div>
+  </div>
+</div>
+<div class="func-card" id="qrPivoted" data-name="qrpivoted">
+  <div class="func-name">qrPivoted</div>
+  <div class="func-desc"><span class="prose"><code>svd</code>, <code>qrPivoted</code>, <code>lq</code>, <code>rq</code>, <code>ql</code>, <code>condest</code>, <code>eigvals</code>, <code>powerIteration</code>, <code>matrixPinv</code> and <code>lstsq</code> are exported by <code>@danielsimonjr/mathts-matrix</code> (see <code>docs/api/matrix.md</code>); <code>functions</code> no longer re-exports them.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qrPivoted(…)</div>
+  </div>
+</div>
+<div class="func-card" id="readRightHandSide" data-name="readrighthandside">
+  <div class="func-name">readRightHandSide</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">readRightHandSide(…)</div>
+  </div>
+</div>
+<div class="func-card" id="registerPageTensorBoxer" data-name="registerpagetensorboxer">
+  <div class="func-name">registerPageTensorBoxer</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">registerPageTensorBoxer(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rq" data-name="rq">
+  <div class="func-name">rq</div>
+  <div class="func-desc"><span class="prose"><code>svd</code>, <code>qrPivoted</code>, <code>lq</code>, <code>rq</code>, <code>ql</code>, <code>condest</code>, <code>eigvals</code>, <code>powerIteration</code>, <code>matrixPinv</code> and <code>lstsq</code> are exported by <code>@danielsimonjr/mathts-matrix</code> (see <code>docs/api/matrix.md</code>); <code>functions</code> no longer re-exports them.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rq(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ShaderManager" data-name="shadermanager">
+  <div class="func-name">ShaderManager</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ShaderManager(…)</div>
+  </div>
+</div>
+<div class="func-card" id="spectralRadiusWasm" data-name="spectralradiuswasm">
+  <div class="func-name">spectralRadiusWasm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spectralRadiusWasm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="svdWasm" data-name="svdwasm">
+  <div class="func-name">svdWasm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">svdWasm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SyncManager" data-name="syncmanager">
+  <div class="func-name">SyncManager</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SyncManager(…)</div>
+  </div>
+</div>
+<div class="func-card" id="terminateParallelMatrix" data-name="terminateparallelmatrix">
+  <div class="func-name">terminateParallelMatrix</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">terminateParallelMatrix(…)</div>
+  </div>
+</div>
+<div class="func-card" id="transposeNestedArray" data-name="transposenestedarray">
+  <div class="func-name">transposeNestedArray</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">transposeNestedArray(…)</div>
+  </div>
+</div>
+<div class="func-card" id="wasmBackend" data-name="wasmbackend">
+  <div class="func-name">wasmBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wasmBackend(…)</div>
+  </div>
+</div>
+<div class="func-card" id="WASMBackend" data-name="wasmbackend">
+  <div class="func-name">WASMBackend</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">WASMBackend(…)</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-arith-dispatch">arith-dispatch <span class="cat-count">17</span></h2>
+<div class="func-card" id="abs" data-name="abs">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/abs.html">abs</a></div>
+  <div class="func-desc">Absolute value</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">abs(x)
+abs</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥1024)</span></span></div>
+</div>
+<div class="func-card" id="add" data-name="add">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/add.html">add</a></div>
+  <div class="func-desc">Addition</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">add(a, b)
+add</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
+</div>
+<div class="func-card" id="divide" data-name="divide">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/divide.html">divide</a></div>
+  <div class="func-desc">Division</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">divide(a, b)
+divide</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
+</div>
+<div class="func-card" id="exp" data-name="exp">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/exp.html">exp</a></div>
+  <div class="func-desc"><code>e^x</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exp(x)
+exp</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
+</div>
+<div class="func-card" id="log" data-name="log">
+  <div class="func-name">log</div>
+  <div class="func-desc">Natural log (or log base)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">log(x[, base])
+log</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥16384)</span></span></div>
+</div>
+<div class="func-card" id="max" data-name="max">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/max.html">max</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">max</div>
+  </div>
+</div>
+<div class="func-card" id="mean" data-name="mean">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/mean.html">mean</a></div>
+  <div class="func-desc"><strong>pairwise (cascade) summation</strong></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mean</div>
+  </div>
+</div>
+<div class="func-card" id="min" data-name="min">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/min.html">min</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">min</div>
+  </div>
+</div>
+<div class="func-card" id="multiply" data-name="multiply">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/multiply.html">multiply</a></div>
+  <div class="func-desc">Multiplication / matrix product</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">multiply(a, b)
+multiply</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (matrix, ≥13,824)</span></span></div>
+</div>
+<div class="func-card" id="norm" data-name="norm">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/norm.html">norm</a></div>
+  <div class="func-desc"><strong>scaled accumulation (LAPACK <code>dnrm2</code>)</strong></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">norm(x, 2)
+norm(x[, p])
+norm</div>
+  </div>
+</div>
+<div class="func-card" id="pow" data-name="pow">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/pow.html">pow</a></div>
+  <div class="func-desc">Power <code>x^y</code>; square-matrix power <code>A^n</code> for integer <code>n</code> (native-accelerated; negative <code>n</code> inverts); <code>matrixPower</code> for fractional</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pow(x, y)
+pow</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Array (matrix)</span></span><span><span class="k">Accel</span><span class="accel">WASM (matrix, ≥13,824)</span></span></div>
+</div>
+<div class="func-card" id="sqrt" data-name="sqrt">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/sqrt.html">sqrt</a></div>
+  <div class="func-desc">Square root</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sqrt(x)
+sqrt</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
+</div>
+<div class="func-card" id="square" data-name="square">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/square.html">square</a></div>
+  <div class="func-desc"><code>x²</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">square(x)
+square</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
+</div>
+<div class="func-card" id="subtract" data-name="subtract">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/subtract.html">subtract</a></div>
+  <div class="func-desc">Subtraction</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">subtract(a, b)
+subtract</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
+</div>
+<div class="func-card" id="sum" data-name="sum">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/sum.html">sum</a></div>
+  <div class="func-desc"><strong>pairwise (cascade) summation</strong></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sum</div>
+  </div>
+</div>
+<div class="func-card" id="transpose" data-name="transpose">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/transpose.html">transpose</a></div>
+  <div class="func-desc">Transpose</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">transpose(A)
+transpose</div>
+  </div>
+</div>
+<div class="func-card" id="unaryMinus" data-name="unaryminus">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.html">unaryMinus</a></div>
+  <div class="func-desc">Negation <code>-x</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unaryMinus(x)
+unaryMinus</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
+</div>
+<h2 class="cat-heading" id="cat-bridge">bridge <span class="cat-count">4</span></h2>
+<div class="func-card" id="cholesky" data-name="cholesky">
+  <div class="func-name"><a href="../reference/functions/matrix/bridge/c/cholesky.html">cholesky</a></div>
+  <div class="func-desc">Cholesky decomposition</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cholesky(A)
+cholesky</div>
+  </div>
+</div>
+<div class="func-card" id="DenseMatrix" data-name="densematrix">
+  <div class="func-name">DenseMatrix</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DenseMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="matrix" data-name="matrix">
+  <div class="func-name">matrix</div>
+  <div class="func-desc">Convert to a dense <code>DenseMatrix</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix(data)
+matrix</div>
+  </div>
+</div>
+<div class="func-card" id="SparseMatrix" data-name="sparsematrix">
+  <div class="func-name">SparseMatrix</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SparseMatrix</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-cas">cas <span class="cat-count">4</span></h2>
+<div class="func-card" id="chol" data-name="chol">
+  <div class="func-name">chol</div>
+  <div class="func-desc">cas</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chol</div>
+  </div>
+</div>
+<div class="func-card" id="eig" data-name="eig">
+  <div class="func-name">eig</div>
+  <div class="func-desc">cas</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eig</div>
+  </div>
+</div>
+<div class="func-card" id="lu" data-name="lu">
+  <div class="func-name">lu</div>
+  <div class="func-desc">cas</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lu</div>
+  </div>
+</div>
+<div class="func-card" id="mpower" data-name="mpower">
+  <div class="func-name">mpower</div>
+  <div class="func-desc">cas</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mpower</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-factories">factories <span class="cat-count">11</span></h2>
+<div class="func-card" id="column" data-name="column">
+  <div class="func-name">column</div>
+  <div class="func-desc">Extract a column / row</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">column(A, i)
+column</div>
+  </div>
+</div>
+<div class="func-card" id="diag" data-name="diag">
+  <div class="func-name">diag</div>
+  <div class="func-desc">Diagonal matrix (offset <code>k</code>) or diagonal extraction</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">diag(v[, k])
+diag</div>
+  </div>
+</div>
+<div class="func-card" id="dotMultiply" data-name="dotmultiply">
+  <div class="func-name">dotMultiply</div>
+  <div class="func-desc">factories</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dotMultiply</div>
+  </div>
+</div>
+<div class="func-card" id="identity" data-name="identity">
+  <div class="func-name">identity</div>
+  <div class="func-desc">Identity matrix</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">identity(n)
+identity</div>
+  </div>
+</div>
+<div class="func-card" id="ones" data-name="ones">
+  <div class="func-name">ones</div>
+  <div class="func-desc">Zero / one matrices</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ones(...dims)
+ones</div>
+  </div>
+</div>
+<div class="func-card" id="qr" data-name="qr">
+  <div class="func-name">qr</div>
+  <div class="func-desc">QR decomposition</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qr(A)
+qr</div>
+  </div>
+</div>
+<div class="func-card" id="row" data-name="row">
+  <div class="func-name">row</div>
+  <div class="func-desc">Extract a column / row</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">row(A, i)
+row</div>
+  </div>
+</div>
+<div class="func-card" id="size" data-name="size">
+  <div class="func-name">size</div>
+  <div class="func-desc">Dimensions / element count</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">size(A)
+size</div>
+  </div>
+</div>
+<div class="func-card" id="subset" data-name="subset">
+  <div class="func-name">subset</div>
+  <div class="func-desc">Get/set a submatrix</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">subset(A, index[, replacement])
+subset</div>
+  </div>
+</div>
+<div class="func-card" id="trace" data-name="trace">
+  <div class="func-name">trace</div>
+  <div class="func-desc">Trace (sum of the diagonal)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">trace(A)
+trace</div>
+  </div>
+</div>
+<div class="func-card" id="zeros" data-name="zeros">
+  <div class="func-name">zeros</div>
+  <div class="func-desc">Zero / one matrices</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">zeros(...dims)
+zeros</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-matrix-functions">matrix-functions <span class="cat-count">3</span></h2>
+<div class="func-card" id="isDenseMatrix" data-name="isdensematrix">
+  <div class="func-name">isDenseMatrix</div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isDenseMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="isMatrix" data-name="ismatrix">
+  <div class="func-name">isMatrix</div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="isSparseMatrix" data-name="issparsematrix">
+  <div class="func-name">isSparseMatrix</div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isSparseMatrix</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-operations">operations <span class="cat-count">291</span></h2>
+<div class="func-card" id="adjugate" data-name="adjugate">
+  <div class="func-name">adjugate</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">adjugate</div>
+  </div>
+</div>
+<div class="func-card" id="Adjugate" data-name="adjugate">
+  <div class="func-name">Adjugate</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Adjugate</div>
+  </div>
+</div>
+<div class="func-card" id="AntihermitianMatrixQ" data-name="antihermitianmatrixq">
+  <div class="func-name">AntihermitianMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">AntihermitianMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="AntisymmetricMatrixQ" data-name="antisymmetricmatrixq">
+  <div class="func-name">AntisymmetricMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">AntisymmetricMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="ArrayDot" data-name="arraydot">
+  <div class="func-name">ArrayDot</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ArrayDot</div>
+  </div>
+</div>
+<div class="func-card" id="ArrayExpand" data-name="arrayexpand">
+  <div class="func-name">ArrayExpand</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ArrayExpand</div>
+  </div>
+</div>
+<div class="func-card" id="ArrayFilter" data-name="arrayfilter">
+  <div class="func-name">ArrayFilter</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ArrayFilter</div>
+  </div>
+</div>
+<div class="func-card" id="ArrayResample" data-name="arrayresample">
+  <div class="func-name">ArrayResample</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ArrayResample</div>
+  </div>
+</div>
+<div class="func-card" id="ArrayRules" data-name="arrayrules">
+  <div class="func-name">ArrayRules</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ArrayRules</div>
+  </div>
+</div>
+<div class="func-card" id="Arrays" data-name="arrays">
+  <div class="func-name">Arrays</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Arrays</div>
+  </div>
+</div>
+<div class="func-card" id="ArraySimplify" data-name="arraysimplify">
+  <div class="func-name">ArraySimplify</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ArraySimplify</div>
+  </div>
+</div>
+<div class="func-card" id="ArraySymbol" data-name="arraysymbol">
+  <div class="func-name">ArraySymbol</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ArraySymbol</div>
+  </div>
+</div>
+<div class="func-card" id="aslinearoperator" data-name="aslinearoperator">
+  <div class="func-name">aslinearoperator</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">aslinearoperator</div>
+  </div>
+</div>
+<div class="func-card" id="balance" data-name="balance">
+  <div class="func-name">balance</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">balance</div>
+  </div>
+</div>
+<div class="func-card" id="Band" data-name="band">
+  <div class="func-name">Band</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Band</div>
+  </div>
+</div>
+<div class="func-card" id="bandwidth" data-name="bandwidth">
+  <div class="func-name">bandwidth</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bandwidth</div>
+  </div>
+</div>
+<div class="func-card" id="bicg" data-name="bicg">
+  <div class="func-name">bicg</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bicg</div>
+  </div>
+</div>
+<div class="func-card" id="bicgstabl" data-name="bicgstabl">
+  <div class="func-name">bicgstabl</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bicgstabl</div>
+  </div>
+</div>
+<div class="func-card" id="BlockLowerTriangularMatrix" data-name="blocklowertriangularmatrix">
+  <div class="func-name">BlockLowerTriangularMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BlockLowerTriangularMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="BlockUpperTriangularMatrix" data-name="blockuppertriangularmatrix">
+  <div class="func-name">BlockUpperTriangularMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BlockUpperTriangularMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="BoxMatrix" data-name="boxmatrix">
+  <div class="func-name">BoxMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BoxMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="bunchKaufman" data-name="bunchkaufman">
+  <div class="func-name">bunchKaufman</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bunchKaufman</div>
+  </div>
+</div>
+<div class="func-card" id="BunchKaufmanDecomposition" data-name="bunchkaufmandecomposition">
+  <div class="func-name">BunchKaufmanDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BunchKaufmanDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="CauchyMatrix" data-name="cauchymatrix">
+  <div class="func-name">CauchyMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CauchyMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="cdf2rdf" data-name="cdf2rdf">
+  <div class="func-name">cdf2rdf</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cdf2rdf</div>
+  </div>
+</div>
+<div class="func-card" id="CenterArray" data-name="centerarray">
+  <div class="func-name">CenterArray</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CenterArray</div>
+  </div>
+</div>
+<div class="func-card" id="cgs" data-name="cgs">
+  <div class="func-name">cgs</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cgs</div>
+  </div>
+</div>
+<div class="func-card" id="cho_factor" data-name="cho_factor">
+  <div class="func-name">cho_factor</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cho_factor</div>
+  </div>
+</div>
+<div class="func-card" id="cho_solve" data-name="cho_solve">
+  <div class="func-name">cho_solve</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cho_solve</div>
+  </div>
+</div>
+<div class="func-card" id="cho_solve_banded" data-name="cho_solve_banded">
+  <div class="func-name">cho_solve_banded</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cho_solve_banded</div>
+  </div>
+</div>
+<div class="func-card" id="choFactor" data-name="chofactor">
+  <div class="func-name">choFactor</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">choFactor</div>
+  </div>
+</div>
+<div class="func-card" id="cholesky_banded" data-name="cholesky_banded">
+  <div class="func-name">cholesky_banded</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cholesky_banded</div>
+  </div>
+</div>
+<div class="func-card" id="choleskyBanded" data-name="choleskybanded">
+  <div class="func-name">choleskyBanded</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">choleskyBanded</div>
+  </div>
+</div>
+<div class="func-card" id="choleskyBatched" data-name="choleskybatched">
+  <div class="func-name">choleskyBatched</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">choleskyBatched</div>
+  </div>
+</div>
+<div class="func-card" id="cholFlag" data-name="cholflag">
+  <div class="func-name">cholFlag</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cholFlag</div>
+  </div>
+</div>
+<div class="func-card" id="choSolve" data-name="chosolve">
+  <div class="func-name">choSolve</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">choSolve</div>
+  </div>
+</div>
+<div class="func-card" id="choSolveBanded" data-name="chosolvebanded">
+  <div class="func-name">choSolveBanded</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">choSolveBanded</div>
+  </div>
+</div>
+<div class="func-card" id="clarkson_woodruff_transform" data-name="clarkson_woodruff_transform">
+  <div class="func-name">clarkson_woodruff_transform</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">clarkson_woodruff_transform</div>
+  </div>
+</div>
+<div class="func-card" id="clarksonWoodruffTransform" data-name="clarksonwoodrufftransform">
+  <div class="func-name">clarksonWoodruffTransform</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">clarksonWoodruffTransform</div>
+  </div>
+</div>
+<div class="func-card" id="colamd" data-name="colamd">
+  <div class="func-name">colamd</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">colamd</div>
+  </div>
+</div>
+<div class="func-card" id="colperm" data-name="colperm">
+  <div class="func-name">colperm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">colperm</div>
+  </div>
+</div>
+<div class="func-card" id="ComponentExpand" data-name="componentexpand">
+  <div class="func-name">ComponentExpand</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ComponentExpand</div>
+  </div>
+</div>
+<div class="func-card" id="cond1" data-name="cond1">
+  <div class="func-name">cond1</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cond1</div>
+  </div>
+</div>
+<div class="func-card" id="conde" data-name="conde">
+  <div class="func-name">conde</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">conde</div>
+  </div>
+</div>
+<div class="func-card" id="condeig" data-name="condeig">
+  <div class="func-name">condeig</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">condeig</div>
+  </div>
+</div>
+<div class="func-card" id="condi" data-name="condi">
+  <div class="func-name">condi</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">condi</div>
+  </div>
+</div>
+<div class="func-card" id="convolution_matrix" data-name="convolution_matrix">
+  <div class="func-name">convolution_matrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">convolution_matrix</div>
+  </div>
+</div>
+<div class="func-card" id="convolutionMatrix" data-name="convolutionmatrix">
+  <div class="func-name">convolutionMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">convolutionMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="coreNilpotentDecomposition" data-name="corenilpotentdecomposition">
+  <div class="func-name">coreNilpotentDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">coreNilpotentDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="CoreNilpotentDecomposition" data-name="corenilpotentdecomposition">
+  <div class="func-name">CoreNilpotentDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CoreNilpotentDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="coshm" data-name="coshm">
+  <div class="func-name">coshm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">coshm</div>
+  </div>
+</div>
+<div class="func-card" id="cossin" data-name="cossin">
+  <div class="func-name">cossin</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cossin</div>
+  </div>
+</div>
+<div class="func-card" id="crossBatched" data-name="crossbatched">
+  <div class="func-name">crossBatched</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">crossBatched</div>
+  </div>
+</div>
+<div class="func-card" id="CrossMatrix" data-name="crossmatrix">
+  <div class="func-name">CrossMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CrossMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="decomposition" data-name="decomposition">
+  <div class="func-name">decomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">decomposition</div>
+  </div>
+</div>
+<div class="func-card" id="density" data-name="density">
+  <div class="func-name">density</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">density</div>
+  </div>
+</div>
+<div class="func-card" id="detBatched" data-name="detbatched">
+  <div class="func-name">detBatched</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">detBatched</div>
+  </div>
+</div>
+<div class="func-card" id="DiagonalizableMatrixQ" data-name="diagonalizablematrixq">
+  <div class="func-name">DiagonalizableMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DiagonalizableMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="DiagonalMatrixQ" data-name="diagonalmatrixq">
+  <div class="func-name">DiagonalMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DiagonalMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="diags" data-name="diags">
+  <div class="func-name">diags</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">diags</div>
+  </div>
+</div>
+<div class="func-card" id="diagsvd" data-name="diagsvd">
+  <div class="func-name">diagsvd</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">diagsvd</div>
+  </div>
+</div>
+<div class="func-card" id="DiamondMatrix" data-name="diamondmatrix">
+  <div class="func-name">DiamondMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DiamondMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="DiskMatrix" data-name="diskmatrix">
+  <div class="func-name">DiskMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DiskMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="dissect" data-name="dissect">
+  <div class="func-name">dissect</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dissect</div>
+  </div>
+</div>
+<div class="func-card" id="dmperm" data-name="dmperm">
+  <div class="func-name">dmperm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dmperm</div>
+  </div>
+</div>
+<div class="func-card" id="DrazinInverse" data-name="drazininverse">
+  <div class="func-name">DrazinInverse</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DrazinInverse</div>
+  </div>
+</div>
+<div class="func-card" id="eigBanded" data-name="eigbanded">
+  <div class="func-name">eigBanded</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigBanded</div>
+  </div>
+</div>
+<div class="func-card" id="eigBatched" data-name="eigbatched">
+  <div class="func-name">eigBatched</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigBatched</div>
+  </div>
+</div>
+<div class="func-card" id="EigenvalueDecomposition" data-name="eigenvaluedecomposition">
+  <div class="func-name">EigenvalueDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">EigenvalueDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="eigh" data-name="eigh">
+  <div class="func-name">eigh</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigh</div>
+  </div>
+</div>
+<div class="func-card" id="eighTridiagonal" data-name="eightridiagonal">
+  <div class="func-name">eighTridiagonal</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eighTridiagonal</div>
+  </div>
+</div>
+<div class="func-card" id="eigsK" data-name="eigsk">
+  <div class="func-name">eigsK</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigsK</div>
+  </div>
+</div>
+<div class="func-card" id="eigsSparse" data-name="eigssparse">
+  <div class="func-name">eigsSparse</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigsSparse</div>
+  </div>
+</div>
+<div class="func-card" id="eigvals" data-name="eigvals">
+  <div class="func-name">eigvals</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigvals</div>
+  </div>
+</div>
+<div class="func-card" id="eigvalsBanded" data-name="eigvalsbanded">
+  <div class="func-name">eigvalsBanded</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigvalsBanded</div>
+  </div>
+</div>
+<div class="func-card" id="eigvalsh" data-name="eigvalsh">
+  <div class="func-name">eigvalsh</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigvalsh</div>
+  </div>
+</div>
+<div class="func-card" id="eigvalshTridiagonal" data-name="eigvalshtridiagonal">
+  <div class="func-name">eigvalshTridiagonal</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eigvalshTridiagonal</div>
+  </div>
+</div>
+<div class="func-card" id="equilibrate" data-name="equilibrate">
+  <div class="func-name">equilibrate</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">equilibrate</div>
+  </div>
+</div>
+<div class="func-card" id="etree" data-name="etree">
+  <div class="func-name">etree</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">etree</div>
+  </div>
+</div>
+<div class="func-card" id="expmCond" data-name="expmcond">
+  <div class="func-name">expmCond</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">expmCond</div>
+  </div>
+</div>
+<div class="func-card" id="expmFrechet" data-name="expmfrechet">
+  <div class="func-name">expmFrechet</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">expmFrechet</div>
+  </div>
+</div>
+<div class="func-card" id="expmMultiply" data-name="expmmultiply">
+  <div class="func-name">expmMultiply</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">expmMultiply</div>
+  </div>
+</div>
+<div class="func-card" id="expmv" data-name="expmv">
+  <div class="func-name">expmv</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">expmv</div>
+  </div>
+</div>
+<div class="func-card" id="factorized" data-name="factorized">
+  <div class="func-name">factorized</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">factorized</div>
+  </div>
+</div>
+<div class="func-card" id="fiedler_companion" data-name="fiedler_companion">
+  <div class="func-name">fiedler_companion</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fiedler_companion</div>
+  </div>
+</div>
+<div class="func-card" id="fiedlerCompanion" data-name="fiedlercompanion">
+  <div class="func-name">fiedlerCompanion</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fiedlerCompanion</div>
+  </div>
+</div>
+<div class="func-card" id="FrobeniusDecomposition" data-name="frobeniusdecomposition">
+  <div class="func-name">FrobeniusDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FrobeniusDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="FrobeniusReduce" data-name="frobeniusreduce">
+  <div class="func-name">FrobeniusReduce</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FrobeniusReduce</div>
+  </div>
+</div>
+<div class="func-card" id="funmMultiplyKrylov" data-name="funmmultiplykrylov">
+  <div class="func-name">funmMultiplyKrylov</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">funmMultiplyKrylov</div>
+  </div>
+</div>
+<div class="func-card" id="GaborMatrix" data-name="gabormatrix">
+  <div class="func-name">GaborMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">GaborMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="gallery" data-name="gallery">
+  <div class="func-name">gallery</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gallery</div>
+  </div>
+</div>
+<div class="func-card" id="GaussianMatrix" data-name="gaussianmatrix">
+  <div class="func-name">GaussianMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">GaussianMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="gcrotmk" data-name="gcrotmk">
+  <div class="func-name">gcrotmk</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gcrotmk</div>
+  </div>
+</div>
+<div class="func-card" id="gsvd" data-name="gsvd">
+  <div class="func-name">gsvd</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gsvd</div>
+  </div>
+</div>
+<div class="func-card" id="HermiteDecomposition" data-name="hermitedecomposition">
+  <div class="func-name">HermiteDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">HermiteDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="HermiteReduce" data-name="hermitereduce">
+  <div class="func-name">HermiteReduce</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">HermiteReduce</div>
+  </div>
+</div>
+<div class="func-card" id="HermitianMatrix" data-name="hermitianmatrix">
+  <div class="func-name">HermitianMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">HermitianMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="HermitianMatrixQ" data-name="hermitianmatrixq">
+  <div class="func-name">HermitianMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">HermitianMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="IndefiniteMatrixQ" data-name="indefinitematrixq">
+  <div class="func-name">IndefiniteMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">IndefiniteMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="Indexed" data-name="indexed">
+  <div class="func-name">Indexed</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Indexed</div>
+  </div>
+</div>
+<div class="func-card" id="innerProduct" data-name="innerproduct">
+  <div class="func-name">innerProduct</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">innerProduct</div>
+  </div>
+</div>
+<div class="func-card" id="invBatched" data-name="invbatched">
+  <div class="func-name">invBatched</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">invBatched</div>
+  </div>
+</div>
+<div class="func-card" id="invpascal" data-name="invpascal">
+  <div class="func-name">invpascal</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">invpascal</div>
+  </div>
+</div>
+<div class="func-card" id="isbanded" data-name="isbanded">
+  <div class="func-name">isbanded</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isbanded</div>
+  </div>
+</div>
+<div class="func-card" id="isdiag" data-name="isdiag">
+  <div class="func-name">isdiag</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isdiag</div>
+  </div>
+</div>
+<div class="func-card" id="ishermitian" data-name="ishermitian">
+  <div class="func-name">ishermitian</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ishermitian</div>
+  </div>
+</div>
+<div class="func-card" id="isLinearOperator" data-name="islinearoperator">
+  <div class="func-name">isLinearOperator</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isLinearOperator</div>
+  </div>
+</div>
+<div class="func-card" id="isNonThreadable" data-name="isnonthreadable">
+  <div class="func-name">isNonThreadable</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isNonThreadable</div>
+  </div>
+</div>
+<div class="func-card" id="isSptriangular" data-name="issptriangular">
+  <div class="func-name">isSptriangular</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isSptriangular</div>
+  </div>
+</div>
+<div class="func-card" id="issymmetric" data-name="issymmetric">
+  <div class="func-name">issymmetric</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">issymmetric</div>
+  </div>
+</div>
+<div class="func-card" id="istril" data-name="istril">
+  <div class="func-name">istril</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">istril</div>
+  </div>
+</div>
+<div class="func-card" id="istriu" data-name="istriu">
+  <div class="func-name">istriu</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">istriu</div>
+  </div>
+</div>
+<div class="func-card" id="jordanDecomposition" data-name="jordandecomposition">
+  <div class="func-name">jordanDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">jordanDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="JordanDecomposition" data-name="jordandecomposition">
+  <div class="func-name">JordanDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">JordanDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="JordanMatrix" data-name="jordanmatrix">
+  <div class="func-name">JordanMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">JordanMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="JordanReduce" data-name="jordanreduce">
+  <div class="func-name">JordanReduce</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">JordanReduce</div>
+  </div>
+</div>
+<div class="func-card" id="LaplacianNd" data-name="laplaciannd">
+  <div class="func-name">LaplacianNd</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LaplacianNd</div>
+  </div>
+</div>
+<div class="func-card" id="LDLDecomposition" data-name="ldldecomposition">
+  <div class="func-name">LDLDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LDLDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="lgmres" data-name="lgmres">
+  <div class="func-name">lgmres</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lgmres</div>
+  </div>
+</div>
+<div class="func-card" id="LinAlgError" data-name="linalgerror">
+  <div class="func-name">LinAlgError</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LinAlgError</div>
+  </div>
+</div>
+<div class="func-card" id="LinearOperator" data-name="linearoperator">
+  <div class="func-name">LinearOperator</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LinearOperator</div>
+  </div>
+</div>
+<div class="func-card" id="lobpcg" data-name="lobpcg">
+  <div class="func-name">lobpcg</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lobpcg</div>
+  </div>
+</div>
+<div class="func-card" id="LowerTriangularMatrix" data-name="lowertriangularmatrix">
+  <div class="func-name">LowerTriangularMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LowerTriangularMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="LowerTriangularMatrixQ" data-name="lowertriangularmatrixq">
+  <div class="func-name">LowerTriangularMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LowerTriangularMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="lscov" data-name="lscov">
+  <div class="func-name">lscov</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lscov</div>
+  </div>
+</div>
+<div class="func-card" id="lsmr" data-name="lsmr">
+  <div class="func-name">lsmr</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lsmr</div>
+  </div>
+</div>
+<div class="func-card" id="lsqminnorm" data-name="lsqminnorm">
+  <div class="func-name">lsqminnorm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lsqminnorm</div>
+  </div>
+</div>
+<div class="func-card" id="lsqr" data-name="lsqr">
+  <div class="func-name">lsqr</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lsqr</div>
+  </div>
+</div>
+<div class="func-card" id="lstsq" data-name="lstsq">
+  <div class="func-name">lstsq</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lstsq</div>
+  </div>
+</div>
+<div class="func-card" id="lstsqFull" data-name="lstsqfull">
+  <div class="func-name">lstsqFull</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lstsqFull</div>
+  </div>
+</div>
+<div class="func-card" id="lu_factor" data-name="lu_factor">
+  <div class="func-name">lu_factor</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lu_factor</div>
+  </div>
+</div>
+<div class="func-card" id="luFactor" data-name="lufactor">
+  <div class="func-name">luFactor</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">luFactor</div>
+  </div>
+</div>
+<div class="func-card" id="magic" data-name="magic">
+  <div class="func-name">magic</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">magic</div>
+  </div>
+</div>
+<div class="func-card" id="matmulBatched" data-name="matmulbatched">
+  <div class="func-name">matmulBatched</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matmulBatched</div>
+  </div>
+</div>
+<div class="func-card" id="matmulToeplitz" data-name="matmultoeplitz">
+  <div class="func-name">matmulToeplitz</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matmulToeplitz</div>
+  </div>
+</div>
+<div class="func-card" id="Matrices" data-name="matrices">
+  <div class="func-name">Matrices</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Matrices</div>
+  </div>
+</div>
+<div class="func-card" id="matrix_norm" data-name="matrix_norm">
+  <div class="func-name">matrix_norm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrix_norm</div>
+  </div>
+</div>
+<div class="func-card" id="matrixBalance" data-name="matrixbalance">
+  <div class="func-name">matrixBalance</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrixBalance</div>
+  </div>
+</div>
+<div class="func-card" id="MatrixDecomposition" data-name="matrixdecomposition">
+  <div class="func-name">MatrixDecomposition</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MatrixDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="matrixNorm" data-name="matrixnorm">
+  <div class="func-name">matrixNorm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrixNorm</div>
+  </div>
+</div>
+<div class="func-card" id="MatrixSymbol" data-name="matrixsymbol">
+  <div class="func-name">MatrixSymbol</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MatrixSymbol</div>
+  </div>
+</div>
+<div class="func-card" id="matvec" data-name="matvec">
+  <div class="func-name">matvec</div>
+  <div class="func-desc">Matrix–vector product of a flat row-major Float64Array: <code>matvec(matrix, rows, cols, vector)</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matvec</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">Float64Array</span></span></div>
+</div>
+<div class="func-card" id="minors" data-name="minors">
+  <div class="func-name">minors</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">minors</div>
+  </div>
+</div>
+<div class="func-card" id="Minors" data-name="minors">
+  <div class="func-name">Minors</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Minors</div>
+  </div>
+</div>
+<div class="func-card" id="multiDot" data-name="multidot">
+  <div class="func-name">multiDot</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">multiDot</div>
+  </div>
+</div>
+<div class="func-card" id="NegativeDefiniteMatrixQ" data-name="negativedefinitematrixq">
+  <div class="func-name">NegativeDefiniteMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NegativeDefiniteMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="NegativeSemidefiniteMatrixQ" data-name="negativesemidefinitematrixq">
+  <div class="func-name">NegativeSemidefiniteMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NegativeSemidefiniteMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="nnz" data-name="nnz">
+  <div class="func-name">nnz</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nnz</div>
+  </div>
+</div>
+<div class="func-card" id="NonThreadable" data-name="nonthreadable">
+  <div class="func-name">NonThreadable</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NonThreadable</div>
+  </div>
+</div>
+<div class="func-card" id="nonzeros" data-name="nonzeros">
+  <div class="func-name">nonzeros</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nonzeros</div>
+  </div>
+</div>
+<div class="func-card" id="norm1" data-name="norm1">
+  <div class="func-name">norm1</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">norm1</div>
+  </div>
+</div>
+<div class="func-card" id="NormalMatrixQ" data-name="normalmatrixq">
+  <div class="func-name">NormalMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NormalMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="norme" data-name="norme">
+  <div class="func-name">norme</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">norme</div>
+  </div>
+</div>
+<div class="func-card" id="normest" data-name="normest">
+  <div class="func-name">normest</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">normest</div>
+  </div>
+</div>
+<div class="func-card" id="normi" data-name="normi">
+  <div class="func-name">normi</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">normi</div>
+  </div>
+</div>
+<div class="func-card" id="onenormest" data-name="onenormest">
+  <div class="func-name">onenormest</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">onenormest</div>
+  </div>
+</div>
+<div class="func-card" id="ordeig" data-name="ordeig">
+  <div class="func-name">ordeig</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ordeig</div>
+  </div>
+</div>
+<div class="func-card" id="OrderedSchurDecomposition" data-name="orderedschurdecomposition">
+  <div class="func-name">OrderedSchurDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">OrderedSchurDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="ordqz" data-name="ordqz">
+  <div class="func-name">ordqz</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ordqz</div>
+  </div>
+</div>
+<div class="func-card" id="ordschur" data-name="ordschur">
+  <div class="func-name">ordschur</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ordschur</div>
+  </div>
+</div>
+<div class="func-card" id="OrthogonalMatrix" data-name="orthogonalmatrix">
+  <div class="func-name">OrthogonalMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">OrthogonalMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="OrthogonalMatrixQ" data-name="orthogonalmatrixq">
+  <div class="func-name">OrthogonalMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">OrthogonalMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="orthogonalProcrustes" data-name="orthogonalprocrustes">
+  <div class="func-name">orthogonalProcrustes</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">orthogonalProcrustes</div>
+  </div>
+</div>
+<div class="func-card" id="outer2d" data-name="outer2d">
+  <div class="func-name">outer2d</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">outer2d</div>
+  </div>
+</div>
+<div class="func-card" id="PadLeft" data-name="padleft">
+  <div class="func-name">PadLeft</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PadLeft</div>
+  </div>
+</div>
+<div class="func-card" id="PadRight" data-name="padright">
+  <div class="func-name">PadRight</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PadRight</div>
+  </div>
+</div>
+<div class="func-card" id="pagectranspose" data-name="pagectranspose">
+  <div class="func-name">pagectranspose</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagectranspose</div>
+  </div>
+</div>
+<div class="func-card" id="pageeig" data-name="pageeig">
+  <div class="func-name">pageeig</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pageeig</div>
+  </div>
+</div>
+<div class="func-card" id="pageinv" data-name="pageinv">
+  <div class="func-name">pageinv</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pageinv</div>
+  </div>
+</div>
+<div class="func-card" id="pagelsqminnorm" data-name="pagelsqminnorm">
+  <div class="func-name">pagelsqminnorm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagelsqminnorm</div>
+  </div>
+</div>
+<div class="func-card" id="pagemldivide" data-name="pagemldivide">
+  <div class="func-name">pagemldivide</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagemldivide</div>
+  </div>
+</div>
+<div class="func-card" id="pagemrdivide" data-name="pagemrdivide">
+  <div class="func-name">pagemrdivide</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagemrdivide</div>
+  </div>
+</div>
+<div class="func-card" id="pagenorm" data-name="pagenorm">
+  <div class="func-name">pagenorm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagenorm</div>
+  </div>
+</div>
+<div class="func-card" id="pagepinv" data-name="pagepinv">
+  <div class="func-name">pagepinv</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagepinv</div>
+  </div>
+</div>
+<div class="func-card" id="pagesvd" data-name="pagesvd">
+  <div class="func-name">pagesvd</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagesvd</div>
+  </div>
+</div>
+<div class="func-card" id="pagetranspose" data-name="pagetranspose">
+  <div class="func-name">pagetranspose</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pagetranspose</div>
+  </div>
+</div>
+<div class="func-card" id="pcg" data-name="pcg">
+  <div class="func-name">pcg</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pcg</div>
+  </div>
+</div>
+<div class="func-card" id="permanent" data-name="permanent">
+  <div class="func-name">permanent</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">permanent</div>
+  </div>
+</div>
+<div class="func-card" id="Permanent" data-name="permanent">
+  <div class="func-name">Permanent</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Permanent</div>
+  </div>
+</div>
+<div class="func-card" id="PermutationMatrix" data-name="permutationmatrix">
+  <div class="func-name">PermutationMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PermutationMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="PfaffianDet" data-name="pfaffiandet">
+  <div class="func-name">PfaffianDet</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PfaffianDet</div>
+  </div>
+</div>
+<div class="func-card" id="pinvh" data-name="pinvh">
+  <div class="func-name">pinvh</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pinvh</div>
+  </div>
+</div>
+<div class="func-card" id="planerot" data-name="planerot">
+  <div class="func-name">planerot</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">planerot</div>
+  </div>
+</div>
+<div class="func-card" id="PolynomialHermiteDecomposition" data-name="polynomialhermitedecomposition">
+  <div class="func-name">PolynomialHermiteDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PolynomialHermiteDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="PolynomialHermiteReduce" data-name="polynomialhermitereduce">
+  <div class="func-name">PolynomialHermiteReduce</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PolynomialHermiteReduce</div>
+  </div>
+</div>
+<div class="func-card" id="PolynomialSmithDecomposition" data-name="polynomialsmithdecomposition">
+  <div class="func-name">PolynomialSmithDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PolynomialSmithDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="PolynomialSmithReduce" data-name="polynomialsmithreduce">
+  <div class="func-name">PolynomialSmithReduce</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PolynomialSmithReduce</div>
+  </div>
+</div>
+<div class="func-card" id="PopovDecomposition" data-name="popovdecomposition">
+  <div class="func-name">PopovDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PopovDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="PositiveDefiniteMatrixQ" data-name="positivedefinitematrixq">
+  <div class="func-name">PositiveDefiniteMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PositiveDefiniteMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="PositiveSemidefiniteMatrixQ" data-name="positivesemidefinitematrixq">
+  <div class="func-name">PositiveSemidefiniteMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PositiveSemidefiniteMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="qmr" data-name="qmr">
+  <div class="func-name">qmr</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qmr</div>
+  </div>
+</div>
+<div class="func-card" id="qr_delete" data-name="qr_delete">
+  <div class="func-name">qr_delete</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qr_delete</div>
+  </div>
+</div>
+<div class="func-card" id="qr_insert" data-name="qr_insert">
+  <div class="func-name">qr_insert</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qr_insert</div>
+  </div>
+</div>
+<div class="func-card" id="qr_update" data-name="qr_update">
+  <div class="func-name">qr_update</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qr_update</div>
+  </div>
+</div>
+<div class="func-card" id="qrdelete" data-name="qrdelete">
+  <div class="func-name">qrdelete</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qrdelete</div>
+  </div>
+</div>
+<div class="func-card" id="qrDelete" data-name="qrdelete">
+  <div class="func-name">qrDelete</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qrDelete</div>
+  </div>
+</div>
+<div class="func-card" id="qrinsert" data-name="qrinsert">
+  <div class="func-name">qrinsert</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qrinsert</div>
+  </div>
+</div>
+<div class="func-card" id="qrInsert" data-name="qrinsert">
+  <div class="func-name">qrInsert</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qrInsert</div>
+  </div>
+</div>
+<div class="func-card" id="qrMultiply" data-name="qrmultiply">
+  <div class="func-name">qrMultiply</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qrMultiply</div>
+  </div>
+</div>
+<div class="func-card" id="qrupdate" data-name="qrupdate">
+  <div class="func-name">qrupdate</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qrupdate</div>
+  </div>
+</div>
+<div class="func-card" id="qrUpdate" data-name="qrupdate">
+  <div class="func-name">qrUpdate</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">qrUpdate</div>
+  </div>
+</div>
+<div class="func-card" id="RangeSpace" data-name="rangespace">
+  <div class="func-name">RangeSpace</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">RangeSpace</div>
+  </div>
+</div>
+<div class="func-card" id="RankDecomposition" data-name="rankdecomposition">
+  <div class="func-name">RankDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">RankDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="rcond" data-name="rcond">
+  <div class="func-name">rcond</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rcond</div>
+  </div>
+</div>
+<div class="func-card" id="ReflectionMatrix" data-name="reflectionmatrix">
+  <div class="func-name">ReflectionMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ReflectionMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="rosser" data-name="rosser">
+  <div class="func-name">rosser</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rosser</div>
+  </div>
+</div>
+<div class="func-card" id="rsf2csf" data-name="rsf2csf">
+  <div class="func-name">rsf2csf</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rsf2csf</div>
+  </div>
+</div>
+<div class="func-card" id="ScalingMatrix" data-name="scalingmatrix">
+  <div class="func-name">ScalingMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ScalingMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="ShearingMatrix" data-name="shearingmatrix">
+  <div class="func-name">ShearingMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ShearingMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="ShenCastanMatrix" data-name="shencastanmatrix">
+  <div class="func-name">ShenCastanMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ShenCastanMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="sinhm" data-name="sinhm">
+  <div class="func-name">sinhm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sinhm</div>
+  </div>
+</div>
+<div class="func-card" id="SmithDecomposition" data-name="smithdecomposition">
+  <div class="func-name">SmithDecomposition</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SmithDecomposition</div>
+  </div>
+</div>
+<div class="func-card" id="SmithReduce" data-name="smithreduce">
+  <div class="func-name">SmithReduce</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SmithReduce</div>
+  </div>
+</div>
+<div class="func-card" id="solveBatched" data-name="solvebatched">
+  <div class="func-name">solveBatched</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solveBatched</div>
+  </div>
+</div>
+<div class="func-card" id="solveCirculant" data-name="solvecirculant">
+  <div class="func-name">solveCirculant</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solveCirculant</div>
+  </div>
+</div>
+<div class="func-card" id="solvehBanded" data-name="solvehbanded">
+  <div class="func-name">solvehBanded</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solvehBanded</div>
+  </div>
+</div>
+<div class="func-card" id="spalloc" data-name="spalloc">
+  <div class="func-name">spalloc</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spalloc</div>
+  </div>
+</div>
+<div class="func-card" id="Span" data-name="span">
+  <div class="func-name">Span</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Span</div>
+  </div>
+</div>
+<div class="func-card" id="sparseBlockDiag" data-name="sparseblockdiag">
+  <div class="func-name">sparseBlockDiag</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseBlockDiag</div>
+  </div>
+</div>
+<div class="func-card" id="sparseBmat" data-name="sparsebmat">
+  <div class="func-name">sparseBmat</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseBmat</div>
+  </div>
+</div>
+<div class="func-card" id="sparseConnectedComponents" data-name="sparseconnectedcomponents">
+  <div class="func-name">sparseConnectedComponents</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseConnectedComponents</div>
+  </div>
+</div>
+<div class="func-card" id="sparseExpm" data-name="sparseexpm">
+  <div class="func-name">sparseExpm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseExpm</div>
+  </div>
+</div>
+<div class="func-card" id="sparseEye" data-name="sparseeye">
+  <div class="func-name">sparseEye</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseEye</div>
+  </div>
+</div>
+<div class="func-card" id="sparseFind" data-name="sparsefind">
+  <div class="func-name">sparseFind</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseFind</div>
+  </div>
+</div>
+<div class="func-card" id="sparseHstack" data-name="sparsehstack">
+  <div class="func-name">sparseHstack</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseHstack</div>
+  </div>
+</div>
+<div class="func-card" id="sparseInv" data-name="sparseinv">
+  <div class="func-name">sparseInv</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseInv</div>
+  </div>
+</div>
+<div class="func-card" id="sparseKron" data-name="sparsekron">
+  <div class="func-name">sparseKron</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseKron</div>
+  </div>
+</div>
+<div class="func-card" id="sparseKronsum" data-name="sparsekronsum">
+  <div class="func-name">sparseKronsum</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseKronsum</div>
+  </div>
+</div>
+<div class="func-card" id="sparseMatrixPower" data-name="sparsematrixpower">
+  <div class="func-name">sparseMatrixPower</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseMatrixPower</div>
+  </div>
+</div>
+<div class="func-card" id="sparseVstack" data-name="sparsevstack">
+  <div class="func-name">sparseVstack</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sparseVstack</div>
+  </div>
+</div>
+<div class="func-card" id="spaugment" data-name="spaugment">
+  <div class="func-name">spaugment</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spaugment</div>
+  </div>
+</div>
+<div class="func-card" id="spbandwidth" data-name="spbandwidth">
+  <div class="func-name">spbandwidth</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spbandwidth</div>
+  </div>
+</div>
+<div class="func-card" id="spdiags" data-name="spdiags">
+  <div class="func-name">spdiags</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spdiags</div>
+  </div>
+</div>
+<div class="func-card" id="spfun" data-name="spfun">
+  <div class="func-name">spfun</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spfun</div>
+  </div>
+</div>
+<div class="func-card" id="spilu" data-name="spilu">
+  <div class="func-name">spilu</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spilu</div>
+  </div>
+</div>
+<div class="func-card" id="splu" data-name="splu">
+  <div class="func-name">splu</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">splu</div>
+  </div>
+</div>
+<div class="func-card" id="spnorm" data-name="spnorm">
+  <div class="func-name">spnorm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spnorm</div>
+  </div>
+</div>
+<div class="func-card" id="spones" data-name="spones">
+  <div class="func-name">spones</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spones</div>
+  </div>
+</div>
+<div class="func-card" id="sprand" data-name="sprand">
+  <div class="func-name">sprand</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sprand</div>
+  </div>
+</div>
+<div class="func-card" id="sprandn" data-name="sprandn">
+  <div class="func-name">sprandn</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sprandn</div>
+  </div>
+</div>
+<div class="func-card" id="sprandsym" data-name="sprandsym">
+  <div class="func-name">sprandsym</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sprandsym</div>
+  </div>
+</div>
+<div class="func-card" id="sprank" data-name="sprank">
+  <div class="func-name">sprank</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sprank</div>
+  </div>
+</div>
+<div class="func-card" id="spsolve" data-name="spsolve">
+  <div class="func-name">spsolve</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spsolve</div>
+  </div>
+</div>
+<div class="func-card" id="spsolveTriangular" data-name="spsolvetriangular">
+  <div class="func-name">spsolveTriangular</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spsolveTriangular</div>
+  </div>
+</div>
+<div class="func-card" id="SquareMatrixQ" data-name="squarematrixq">
+  <div class="func-name">SquareMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SquareMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="SuperLU" data-name="superlu">
+  <div class="func-name">SuperLU</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SuperLU</div>
+  </div>
+</div>
+<div class="func-card" id="svd" data-name="svd">
+  <div class="func-name">svd</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">svd</div>
+  </div>
+</div>
+<div class="func-card" id="svdappend" data-name="svdappend">
+  <div class="func-name">svdappend</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">svdappend</div>
+  </div>
+</div>
+<div class="func-card" id="svdBatched" data-name="svdbatched">
+  <div class="func-name">svdBatched</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">svdBatched</div>
+  </div>
+</div>
+<div class="func-card" id="svdsketch" data-name="svdsketch">
+  <div class="func-name">svdsketch</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">svdsketch</div>
+  </div>
+</div>
+<div class="func-card" id="svdvals" data-name="svdvals">
+  <div class="func-name">svdvals</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">svdvals</div>
+  </div>
+</div>
+<div class="func-card" id="symamd" data-name="symamd">
+  <div class="func-name">symamd</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">symamd</div>
+  </div>
+</div>
+<div class="func-card" id="symbfact" data-name="symbfact">
+  <div class="func-name">symbfact</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">symbfact</div>
+  </div>
+</div>
+<div class="func-card" id="SymbolicDeltaProductArray" data-name="symbolicdeltaproductarray">
+  <div class="func-name">SymbolicDeltaProductArray</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SymbolicDeltaProductArray</div>
+  </div>
+</div>
+<div class="func-card" id="SymbolicIdentityArray" data-name="symbolicidentityarray">
+  <div class="func-name">SymbolicIdentityArray</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SymbolicIdentityArray</div>
+  </div>
+</div>
+<div class="func-card" id="SymbolicOnesArray" data-name="symboliconesarray">
+  <div class="func-name">SymbolicOnesArray</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SymbolicOnesArray</div>
+  </div>
+</div>
+<div class="func-card" id="SymbolicZerosArray" data-name="symboliczerosarray">
+  <div class="func-name">SymbolicZerosArray</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SymbolicZerosArray</div>
+  </div>
+</div>
+<div class="func-card" id="SymmetricMatrix" data-name="symmetricmatrix">
+  <div class="func-name">SymmetricMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SymmetricMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="SymmetricMatrixQ" data-name="symmetricmatrixq">
+  <div class="func-name">SymmetricMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SymmetricMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="Symmetrize" data-name="symmetrize">
+  <div class="func-name">Symmetrize</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Symmetrize</div>
+  </div>
+</div>
+<div class="func-card" id="SymmetrizedArray" data-name="symmetrizedarray">
+  <div class="func-name">SymmetrizedArray</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SymmetrizedArray</div>
+  </div>
+</div>
+<div class="func-card" id="symmlq" data-name="symmlq">
+  <div class="func-name">symmlq</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">symmlq</div>
+  </div>
+</div>
+<div class="func-card" id="symrcm" data-name="symrcm">
+  <div class="func-name">symrcm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">symrcm</div>
+  </div>
+</div>
+<div class="func-card" id="tanhm" data-name="tanhm">
+  <div class="func-name">tanhm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tanhm</div>
+  </div>
+</div>
+<div class="func-card" id="tanm" data-name="tanm">
+  <div class="func-name">tanm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tanm</div>
+  </div>
+</div>
+<div class="func-card" id="TargetStructure" data-name="targetstructure">
+  <div class="func-name">TargetStructure</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">TargetStructure</div>
+  </div>
+</div>
+<div class="func-card" id="tensorinv" data-name="tensorinv">
+  <div class="func-name">tensorinv</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tensorinv</div>
+  </div>
+</div>
+<div class="func-card" id="tensorsolve" data-name="tensorsolve">
+  <div class="func-name">tensorsolve</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tensorsolve</div>
+  </div>
+</div>
+<div class="func-card" id="TensorWedge" data-name="tensorwedge">
+  <div class="func-name">TensorWedge</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">TensorWedge</div>
+  </div>
+</div>
+<div class="func-card" id="tfqmr" data-name="tfqmr">
+  <div class="func-name">tfqmr</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tfqmr</div>
+  </div>
+</div>
+<div class="func-card" id="toeplitz" data-name="toeplitz">
+  <div class="func-name">toeplitz</div>
+  <div class="func-desc">Toeplitz matrix with first column <code>c</code> and first row <code>r</code> (defaults to <code>c</code>); constant along each diagonal</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toeplitz(c[, r])
+toeplitz</div>
+  </div>
+</div>
+<div class="func-card" id="traceOffset" data-name="traceoffset">
+  <div class="func-name">traceOffset</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">traceOffset</div>
+  </div>
+</div>
+<div class="func-card" id="UnitVector" data-name="unitvector">
+  <div class="func-name">UnitVector</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UnitVector</div>
+  </div>
+</div>
+<div class="func-card" id="unmesh" data-name="unmesh">
+  <div class="func-name">unmesh</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unmesh</div>
+  </div>
+</div>
+<div class="func-card" id="UpperTriangularMatrix" data-name="uppertriangularmatrix">
+  <div class="func-name">UpperTriangularMatrix</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UpperTriangularMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="UpperTriangularMatrixQ" data-name="uppertriangularmatrixq">
+  <div class="func-name">UpperTriangularMatrixQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UpperTriangularMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="vec" data-name="vec">
+  <div class="func-name">vec</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vec</div>
+  </div>
+</div>
+<div class="func-card" id="vecdot" data-name="vecdot">
+  <div class="func-name">vecdot</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vecdot</div>
+  </div>
+</div>
+<div class="func-card" id="vecmat" data-name="vecmat">
+  <div class="func-name">vecmat</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vecmat</div>
+  </div>
+</div>
+<div class="func-card" id="vecnorm" data-name="vecnorm">
+  <div class="func-name">vecnorm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vecnorm</div>
+  </div>
+</div>
+<div class="func-card" id="vector_norm" data-name="vector_norm">
+  <div class="func-name">vector_norm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vector_norm</div>
+  </div>
+</div>
+<div class="func-card" id="VectorGreater" data-name="vectorgreater">
+  <div class="func-name">VectorGreater</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VectorGreater</div>
+  </div>
+</div>
+<div class="func-card" id="VectorGreaterEqual" data-name="vectorgreaterequal">
+  <div class="func-name">VectorGreaterEqual</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VectorGreaterEqual</div>
+  </div>
+</div>
+<div class="func-card" id="VectorLess" data-name="vectorless">
+  <div class="func-name">VectorLess</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VectorLess</div>
+  </div>
+</div>
+<div class="func-card" id="VectorLessEqual" data-name="vectorlessequal">
+  <div class="func-name">VectorLessEqual</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VectorLessEqual</div>
+  </div>
+</div>
+<div class="func-card" id="vectorNorm" data-name="vectornorm">
+  <div class="func-name">vectorNorm</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vectorNorm</div>
+  </div>
+</div>
+<div class="func-card" id="VectorQ" data-name="vectorq">
+  <div class="func-name">VectorQ</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VectorQ</div>
+  </div>
+</div>
+<div class="func-card" id="Vectors" data-name="vectors">
+  <div class="func-name">Vectors</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Vectors</div>
+  </div>
+</div>
+<div class="func-card" id="VectorSymbol" data-name="vectorsymbol">
+  <div class="func-name">VectorSymbol</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VectorSymbol</div>
+  </div>
+</div>
+<div class="func-card" id="vhlookup" data-name="vhlookup">
+  <div class="func-name">vhlookup</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vhlookup</div>
+  </div>
+</div>
+<div class="func-card" id="wilkinson" data-name="wilkinson">
+  <div class="func-name">wilkinson</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">wilkinson</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-random-variables">random-variables <span class="cat-count">1</span></h2>
+<div class="func-card" id="random" data-name="random">
+  <div class="func-name">random</div>
+  <div class="func-desc">Uniform random number</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">random([min, max])
+random</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-typed">typed <span class="cat-count">10</span></h2>
+<div class="func-card" id="cond" data-name="cond">
+  <div class="func-name">cond</div>
+  <div class="func-desc">Condition number (SVD ratio, JS)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cond(A)
+cond</div>
+  </div>
+</div>
+<div class="func-card" id="lowRankApprox" data-name="lowrankapprox">
+  <div class="func-name">lowRankApprox</div>
+  <div class="func-desc">Best rank-<code>k</code> approximation in the Frobenius-norm sense via truncated SVD: <code>A_k = U[:, :k] · diag(S[:k]) · V[:, :k]ᵀ</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lowRankApprox(A, k)
+lowRankApprox</div>
+  </div>
+</div>
+<div class="func-card" id="matrixExpm" data-name="matrixexpm">
+  <div class="func-name">matrixExpm</div>
+  <div class="func-desc">Matrix exponential via Padé-13 scaling-and-squaring (Higham 2005)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrixExpm(A)
+matrixExpm</div>
+  </div>
+</div>
+<div class="func-card" id="matrixLogm" data-name="matrixlogm">
+  <div class="func-name">matrixLogm</div>
+  <div class="func-desc">Principal matrix logarithm via inverse scaling-and-squaring with Gauss–Legendre quadrature; throws for non-positive real eigenvalues; a complex-conjugate pair gives the real logarithm</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrixLogm(A)
+matrixLogm</div>
+  </div>
+</div>
+<div class="func-card" id="matrixSqrtm" data-name="matrixsqrtm">
+  <div class="func-name">matrixSqrtm</div>
+  <div class="func-desc">Principal matrix square root via Newton iteration (eigendecomposition fallback); throws for negative/complex eigenvalues</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrixSqrtm(A)
+matrixSqrtm</div>
+  </div>
+</div>
+<div class="func-card" id="matrixTranspose" data-name="matrixtranspose">
+  <div class="func-name">matrixTranspose</div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matrixTranspose</div>
+  </div>
+</div>
+<div class="func-card" id="norm2" data-name="norm2">
+  <div class="func-name">norm2</div>
+  <div class="func-desc">Spectral norm (2-norm) of a matrix — the largest singular value</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">norm2(A)
+norm2</div>
+  </div>
+</div>
+<div class="func-card" id="normFro" data-name="normfro">
+  <div class="func-name">normFro</div>
+  <div class="func-desc">Frobenius norm of a matrix — <code>sqrt(sum(A_ij²))</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">normFro(A)
+normFro</div>
+  </div>
+</div>
+<div class="func-card" id="pinv" data-name="pinv">
+  <div class="func-name">pinv</div>
+  <div class="func-desc">Moore–Penrose pseudoinverse</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pinv(A)
+pinv</div>
+  </div>
+</div>
+<div class="func-card" id="singularValues" data-name="singularvalues">
+  <div class="func-name">singularValues</div>
+  <div class="func-desc">Singular values in descending order (length <code>min(m, n)</code>, all non-negative)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">singularValues(A)
+singularValues</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-types">types <span class="cat-count">16</span></h2>
+<div class="func-card" id="BsrMatrix" data-name="bsrmatrix">
+  <div class="func-name">BsrMatrix</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BsrMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="CooMatrix" data-name="coomatrix">
+  <div class="func-name">CooMatrix</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CooMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="CscMatrix" data-name="cscmatrix">
+  <div class="func-name">CscMatrix</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CscMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="CsrMatrix" data-name="csrmatrix">
+  <div class="func-name">CsrMatrix</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CsrMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="DiaMatrix" data-name="diamatrix">
+  <div class="func-name">DiaMatrix</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DiaMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="DokMatrix" data-name="dokmatrix">
+  <div class="func-name">DokMatrix</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DokMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="issparse" data-name="issparse">
+  <div class="func-name"><a href="../reference/functions/matrix/types/i-t/issparse.html">issparse</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">issparse</div>
+  </div>
+</div>
+<div class="func-card" id="isspmatrix" data-name="isspmatrix">
+  <div class="func-name"><a href="../reference/functions/matrix/types/i-t/isspmatrix.html">isspmatrix</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isspmatrix</div>
+  </div>
+</div>
+<div class="func-card" id="LilMatrix" data-name="lilmatrix">
+  <div class="func-name">LilMatrix</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LilMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="tobsr" data-name="tobsr">
+  <div class="func-name"><a href="../reference/functions/matrix/types/i-t/tobsr.html">tobsr</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tobsr</div>
+  </div>
+</div>
+<div class="func-card" id="tocoo" data-name="tocoo">
+  <div class="func-name"><a href="../reference/functions/matrix/types/i-t/tocoo.html">tocoo</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tocoo</div>
+  </div>
+</div>
+<div class="func-card" id="tocsc" data-name="tocsc">
+  <div class="func-name"><a href="../reference/functions/matrix/types/i-t/tocsc.html">tocsc</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tocsc</div>
+  </div>
+</div>
+<div class="func-card" id="tocsr" data-name="tocsr">
+  <div class="func-name"><a href="../reference/functions/matrix/types/i-t/tocsr.html">tocsr</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tocsr</div>
+  </div>
+</div>
+<div class="func-card" id="todia" data-name="todia">
+  <div class="func-name"><a href="../reference/functions/matrix/types/i-t/todia.html">todia</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">todia</div>
+  </div>
+</div>
+<div class="func-card" id="todok" data-name="todok">
+  <div class="func-name"><a href="../reference/functions/matrix/types/i-t/todok.html">todok</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">todok</div>
+  </div>
+</div>
+<div class="func-card" id="tolil" data-name="tolil">
+  <div class="func-name"><a href="../reference/functions/matrix/types/i-t/tolil.html">tolil</a></div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tolil</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

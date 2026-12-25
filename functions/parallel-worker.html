@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@danielsimonjr/mathts-parallel/worker — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-parallel/worker</div>
+  <h1><span>@danielsimonjr/mathts-parallel</span><code>./worker</code> (31)</h1>
+  <p class="cat-desc">MathWorkerPool and worker helpers</p>
+</header>
+
+<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-parallel/worker..." oninput="filterFuncs()">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">29</span></h2>
+<div class="func-card" id="assertArrayData" data-name="assertarraydata">
+  <div class="func-name">assertArrayData</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">assertArrayData(…)</div>
+  </div>
+</div>
+<div class="func-card" id="canUseSharedMemory" data-name="canusesharedmemory">
+  <div class="func-name">canUseSharedMemory</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">canUseSharedMemory(…)</div>
+  </div>
+</div>
+<div class="func-card" id="canUseWasm" data-name="canusewasm">
+  <div class="func-name">canUseWasm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">canUseWasm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="chunkPairTyped" data-name="chunkpairtyped">
+  <div class="func-name">chunkPairTyped</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chunkPairTyped(…)</div>
+  </div>
+</div>
+<div class="func-card" id="chunkTyped" data-name="chunktyped">
+  <div class="func-name">chunkTyped</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chunkTyped(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createSharedBuffer" data-name="createsharedbuffer">
+  <div class="func-name">createSharedBuffer</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createSharedBuffer(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createSharedFloat64Array" data-name="createsharedfloat64array">
+  <div class="func-name">createSharedFloat64Array</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createSharedFloat64Array(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DEFAULT_WORKER_CONFIG" data-name="default_worker_config">
+  <div class="func-name">DEFAULT_WORKER_CONFIG</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DEFAULT_WORKER_CONFIG(…)</div>
+  </div>
+</div>
+<div class="func-card" id="forEachMultiIndex" data-name="foreachmultiindex">
+  <div class="func-name">forEachMultiIndex</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">forEachMultiIndex(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getCapabilities" data-name="getcapabilities">
+  <div class="func-name">getCapabilities</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getCapabilities(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getPoolStats" data-name="getpoolstats">
+  <div class="func-name">getPoolStats</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getPoolStats(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getWasmFeatures" data-name="getwasmfeatures">
+  <div class="func-name">getWasmFeatures</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getWasmFeatures(…)</div>
+  </div>
+</div>
+<div class="func-card" id="initWorkerWasm" data-name="initworkerwasm">
+  <div class="func-name">initWorkerWasm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">initWorkerWasm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isSharedBuffer" data-name="issharedbuffer">
+  <div class="func-name">isSharedBuffer</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isSharedBuffer(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isWorkerWasmAvailable" data-name="isworkerwasmavailable">
+  <div class="func-name">isWorkerWasmAvailable</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isWorkerWasmAvailable(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mathWorkerPool" data-name="mathworkerpool">
+  <div class="func-name">mathWorkerPool</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mathWorkerPool(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MathWorkerPool" data-name="mathworkerpool">
+  <div class="func-name">MathWorkerPool</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MathWorkerPool(…)</div>
+  </div>
+</div>
+<div class="func-card" id="matmulSequential" data-name="matmulsequential">
+  <div class="func-name">matmulSequential</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">matmulSequential(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MIN_WORKER_CHUNK" data-name="min_worker_chunk">
+  <div class="func-name">MIN_WORKER_CHUNK</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MIN_WORKER_CHUNK(…)</div>
+  </div>
+</div>
+<div class="func-card" id="resolveDefaultWorkerScript" data-name="resolvedefaultworkerscript">
+  <div class="func-name">resolveDefaultWorkerScript</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">resolveDefaultWorkerScript(…)</div>
+  </div>
+</div>
+<div class="func-card" id="tensordotRange" data-name="tensordotrange">
+  <div class="func-name">tensordotRange</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tensordotRange(…)</div>
+  </div>
+</div>
+<div class="func-card" id="toArrayData" data-name="toarraydata">
+  <div class="func-name">toArrayData</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toArrayData(…)</div>
+  </div>
+</div>
+<div class="func-card" id="toFloat64Data" data-name="tofloat64data">
+  <div class="func-name">toFloat64Data</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toFloat64Data(…)</div>
+  </div>
+</div>
+<div class="func-card" id="toInt32Data" data-name="toint32data">
+  <div class="func-name">toInt32Data</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toInt32Data(…)</div>
+  </div>
+</div>
+<div class="func-card" id="Transfer" data-name="transfer">
+  <div class="func-name">Transfer</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Transfer(…)</div>
+  </div>
+</div>
+<div class="func-card" id="transferArrayBuffer" data-name="transferarraybuffer">
+  <div class="func-name">transferArrayBuffer</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">transferArrayBuffer(…)</div>
+  </div>
+</div>
+<div class="func-card" id="transferFloat64" data-name="transferfloat64">
+  <div class="func-name">transferFloat64</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">transferFloat64(…)</div>
+  </div>
+</div>
+<div class="func-card" id="transferTypedArray" data-name="transfertypedarray">
+  <div class="func-name">transferTypedArray</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">transferTypedArray(…)</div>
+  </div>
+</div>
+<div class="func-card" id="viteDepsWorkerFallback" data-name="vitedepsworkerfallback">
+  <div class="func-name">viteDepsWorkerFallback</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">viteDepsWorkerFallback(…)</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-arith-dispatch">arith-dispatch <span class="cat-count">2</span></h2>
+<div class="func-card" id="initializePool" data-name="initializepool">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/initializePool.html">initializePool</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">initializePool</div>
+  </div>
+</div>
+<div class="func-card" id="terminatePool" data-name="terminatepool">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/terminatePool.html">terminatePool</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">terminatePool</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

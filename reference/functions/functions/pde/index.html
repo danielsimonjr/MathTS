@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pde — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../index.html">MathTS Reference</a></div>
+</header>
+<h1>pde</h1>
+<p>Generated index of every function in this category. See <a href="../../../../API.html">Function Reference</a> for the overview.</p>
+<h2>a-d</h2>
+<ul><li><a href="a-d/AcousticPDEComponent.html"><code>AcousticPDEComponent</code></a></li><li><a href="a-d/adaptmesh.html"><code>adaptmesh</code></a></li><li><a href="a-d/addFace.html"><code>addFace</code></a></li><li><a href="a-d/addGeometryCell.html"><code>addGeometryCell</code></a></li><li><a href="a-d/addGeometryVertex.html"><code>addGeometryVertex</code></a></li><li><a href="a-d/addVoid.html"><code>addVoid</code></a></li><li><a href="a-d/applyBoundaryCondition.html"><code>applyBoundaryCondition</code></a></li><li><a href="a-d/assembleFEMatrices.html"><code>assembleFEMatrices</code></a></li><li><a href="a-d/ConservativeConvectionPDETerm.html"><code>ConservativeConvectionPDETerm</code></a></li><li><a href="a-d/ConvectionPDETerm.html"><code>ConvectionPDETerm</code></a></li><li><a href="a-d/cellEdges.html"><code>cellEdges</code></a></li><li><a href="a-d/cellFaces.html"><code>cellFaces</code></a></li><li><a href="a-d/cellIC.html"><code>cellIC</code></a></li><li><a href="a-d/cellLoad.html"><code>cellLoad</code></a></li><li><a href="a-d/createpde.html"><code>createpde</code></a></li><li><a href="a-d/csgdel.html"><code>csgdel</code></a></li><li><a href="a-d/DerivativePDETerm.html"><code>DerivativePDETerm</code></a></li><li><a href="a-d/DiffusionPDETerm.html"><code>DiffusionPDETerm</code></a></li><li><a href="a-d/DirichletCondition.html"><code>DirichletCondition</code></a></li><li><a href="a-d/decsg.html"><code>decsg</code></a></li><li><a href="a-d/deleteCell.html"><code>deleteCell</code></a></li></ul>
+<h2>e-f</h2>
+<ul><li><a href="e-f/ElectricCurrentPDEComponent.html"><code>ElectricCurrentPDEComponent</code></a></li><li><a href="e-f/ElectrostaticPDEComponent.html"><code>ElectrostaticPDEComponent</code></a></li><li><a href="e-f/edgeBC.html"><code>edgeBC</code></a></li><li><a href="e-f/edgeIC.html"><code>edgeIC</code></a></li><li><a href="e-f/edgeLoad.html"><code>edgeLoad</code></a></li><li><a href="e-f/evaluateCGradient.html"><code>evaluateCGradient</code></a></li><li><a href="e-f/evaluateGradient.html"><code>evaluateGradient</code></a></li><li><a href="e-f/evaluateSolution.html"><code>evaluateSolution</code></a></li><li><a href="e-f/extrude.html"><code>extrude</code></a></li><li><a href="e-f/FluidFlowPDEComponent.html"><code>FluidFlowPDEComponent</code></a></li><li><a href="e-f/faceBC.html"><code>faceBC</code></a></li><li><a href="e-f/faceEdges.html"><code>faceEdges</code></a></li><li><a href="e-f/faceIC.html"><code>faceIC</code></a></li><li><a href="e-f/faceLoad.html"><code>faceLoad</code></a></li><li><a href="e-f/facesAttachedToEdges.html"><code>facesAttachedToEdges</code></a></li><li><a href="e-f/farFieldBC.html"><code>farFieldBC</code></a></li><li><a href="e-f/fegeometry.html"><code>fegeometry</code></a></li><li><a href="e-f/femodel.html"><code>femodel</code></a></li><li><a href="e-f/findBoundaryConditions.html"><code>findBoundaryConditions</code></a></li><li><a href="e-f/findCell.html"><code>findCell</code></a></li><li><a href="e-f/findCoefficients.html"><code>findCoefficients</code></a></li><li><a href="e-f/findElements.html"><code>findElements</code></a></li><li><a href="e-f/findInitialConditions.html"><code>findInitialConditions</code></a></li><li><a href="e-f/findNodes.html"><code>findNodes</code></a></li></ul>
+<h2>g-l</h2>
+<ul><li><a href="g-l/generateMesh.html"><code>generateMesh</code></a></li><li><a href="g-l/geometryArea.html"><code>geometryArea</code></a></li><li><a href="g-l/geometryFromEdges.html"><code>geometryFromEdges</code></a></li><li><a href="g-l/geometryFromMesh.html"><code>geometryFromMesh</code></a></li><li><a href="g-l/geometryIntersect.html"><code>geometryIntersect</code></a></li><li><a href="g-l/geometryRotate.html"><code>geometryRotate</code></a></li><li><a href="g-l/geometryScale.html"><code>geometryScale</code></a></li><li><a href="g-l/geometrySubtract.html"><code>geometrySubtract</code></a></li><li><a href="g-l/geometryTranslate.html"><code>geometryTranslate</code></a></li><li><a href="g-l/geometryUnion.html"><code>geometryUnion</code></a></li><li><a href="g-l/geometryVolume.html"><code>geometryVolume</code></a></li><li><a href="g-l/HeatTransferPDEComponent.html"><code>HeatTransferPDEComponent</code></a></li><li><a href="g-l/HelmholtzPDEComponent.html"><code>HelmholtzPDEComponent</code></a></li><li><a href="g-l/hull.html"><code>hull</code></a></li><li><a href="g-l/Inactive.html"><code>Inactive</code></a></li><li><a href="g-l/importGeometry.html"><code>importGeometry</code></a></li><li><a href="g-l/initmesh.html"><code>initmesh</code></a></li><li><a href="g-l/interpolateSolution.html"><code>interpolateSolution</code></a></li><li><a href="g-l/jigglemesh.html"><code>jigglemesh</code></a></li><li><a href="g-l/LaplacianPDETerm.html"><code>LaplacianPDETerm</code></a></li></ul>
+<h2>m-n</h2>
+<ul><li><a href="m-n/MagneticPDEComponent.html"><code>MagneticPDEComponent</code></a></li><li><a href="m-n/MagnetostaticPDEComponent.html"><code>MagnetostaticPDEComponent</code></a></li><li><a href="m-n/MassImpermeableBoundaryValue.html"><code>MassImpermeableBoundaryValue</code></a></li><li><a href="m-n/MassTransportPDEComponent.html"><code>MassTransportPDEComponent</code></a></li><li><a href="m-n/materialProperties.html"><code>materialProperties</code></a></li><li><a href="m-n/mergeCells.html"><code>mergeCells</code></a></li><li><a href="m-n/meshQuality.html"><code>meshQuality</code></a></li><li><a href="m-n/meshToPet.html"><code>meshToPet</code></a></li><li><a href="m-n/multicuboid.html"><code>multicuboid</code></a></li><li><a href="m-n/multicylinder.html"><code>multicylinder</code></a></li><li><a href="m-n/multisphere.html"><code>multisphere</code></a></li><li><a href="m-n/NeumannBoundaryUnitNormal.html"><code>NeumannBoundaryUnitNormal</code></a></li><li><a href="m-n/NeumannValue.html"><code>NeumannValue</code></a></li><li><a href="m-n/nearestEdge.html"><code>nearestEdge</code></a></li><li><a href="m-n/nearestFace.html"><code>nearestFace</code></a></li><li><a href="m-n/numol.html"><code>numol</code></a></li></ul>
+<h2>p-r</h2>
+<ul><li><a href="p-r/PeriodicBoundaryCondition.html"><code>PeriodicBoundaryCondition</code></a></li><li><a href="p-r/PoissonPDEComponent.html"><code>PoissonPDEComponent</code></a></li><li><a href="p-r/pdeInterpolant.html"><code>pdeInterpolant</code></a></li><li><a href="p-r/pdearcl.html"><code>pdearcl</code></a></li><li><a href="p-r/pdecirc.html"><code>pdecirc</code></a></li><li><a href="p-r/pdeellip.html"><code>pdeellip</code></a></li><li><a href="p-r/pdepe.html"><code>pdepe</code></a></li><li><a href="p-r/pdepoly.html"><code>pdepoly</code></a></li><li><a href="p-r/pderect.html"><code>pderect</code></a></li><li><a href="p-r/pdesolve.html"><code>pdesolve</code></a></li><li><a href="p-r/pdeval.html"><code>pdeval</code></a></li><li><a href="p-r/ReactionPDETerm.html"><code>ReactionPDETerm</code></a></li><li><a href="p-r/reducePDEModel.html"><code>reducePDEModel</code></a></li><li><a href="p-r/refinemesh.html"><code>refinemesh</code></a></li><li><a href="p-r/revolve.html"><code>revolve</code></a></li><li><a href="p-r/romInterface.html"><code>romInterface</code></a></li></ul>
+<h2>s-w</h2>
+<ul><li><a href="s-w/SchrodingerPDEComponent.html"><code>SchrodingerPDEComponent</code></a></li><li><a href="s-w/SolidBoundaryLoadValue.html"><code>SolidBoundaryLoadValue</code></a></li><li><a href="s-w/SolidMechanicsPDEComponent.html"><code>SolidMechanicsPDEComponent</code></a></li><li><a href="s-w/SourcePDETerm.html"><code>SourcePDETerm</code></a></li><li><a href="s-w/setInitialConditions.html"><code>setInitialConditions</code></a></li><li><a href="s-w/setupRadiation.html"><code>setupRadiation</code></a></li><li><a href="s-w/solveFEModel.html"><code>solveFEModel</code></a></li><li><a href="s-w/solvepde.html"><code>solvepde</code></a></li><li><a href="s-w/solvepdeeig.html"><code>solvepdeeig</code></a></li><li><a href="s-w/specifyCoefficients.html"><code>specifyCoefficients</code></a></li><li><a href="s-w/surfaceToSurfaceSettings.html"><code>surfaceToSurfaceSettings</code></a></li><li><a href="s-w/vertexBC.html"><code>vertexBC</code></a></li><li><a href="s-w/vertexIC.html"><code>vertexIC</code></a></li><li><a href="s-w/vertexLoad.html"><code>vertexLoad</code></a></li><li><a href="s-w/WavePDEComponent.html"><code>WavePDEComponent</code></a></li><li><a href="s-w/wgeom.html"><code>wgeom</code></a></li></ul>
+</div>
+</body>
+</html>

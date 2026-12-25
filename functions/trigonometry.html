@@ -3,291 +3,458 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trigonometry — MathTS Reference</title>
+<title>@danielsimonjr/mathts-trigonometry — MathTS Reference</title>
 <style>
-:root {
-  --bg: #0d1117; --surface: #161b22; --border: #30363d;
-  --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff;
-  --green: #3fb950; --purple: #bc8cff; --orange: #d29922;
-  --pink: #f778ba; --red: #f85149; --code-bg: #1c2128;
-}
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-a { color: var(--accent); }
-code { background: var(--code-bg); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9rem; }
-.search-box { width: 100%; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
-.search-box:focus { outline: none; border-color: var(--accent); }
-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
 .container { max-width: 960px; margin: 0 auto; padding: 2rem; }
-header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
 h1 { font-size: 1.75rem; font-weight: 600; }
 h1 span { color: var(--accent); }
 .breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
 .breadcrumb a { color: var(--accent); text-decoration: none; }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
-.func-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
 .func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.func-name { font-size: 1.15rem; font-weight: 700; color: var(--accent); font-family: monospace; }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
-.example { background: var(--code-bg); padding: 0.5rem 0.75rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; margin-top: 0.25rem; color: var(--green); white-space: pre-wrap; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
 .meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
 .meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
-.types { color: var(--purple); font-family: monospace; }
-.accel { color: var(--orange); font-family: monospace; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .undocumented { color: var(--text2); font-style: italic; }
 .prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Trigonometry</div>
-  <h1><span>Trigonometry</span> (29)</h1>
-  <p class="cat-desc">Functions support <code>number</code>, <code>Complex</code>, <code>BigNumber</code>, and synchronous <code>Float64Array</code>.</p>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-trigonometry</div>
+  <h1><span>@danielsimonjr/mathts-trigonometry</span> (46)</h1>
+  <p class="cat-desc">Typed trigonometric functions</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter Trigonometry..." oninput="filterFuncs()">
+<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-trigonometry..." oninput="filterFuncs()">
+<h2 class="cat-heading" id="cat-trig-dispatch">trig-dispatch <span class="cat-count">46</span></h2>
 <div class="func-card" id="acos" data-name="acos">
-  <div class="func-name">acos</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acos.html">acos</a></div>
   <div class="func-desc">Inverse sine, cosine, tangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acos(x)</div>
+    <div class="example">acos(x)
+acos</div>
+  </div>
+</div>
+<div class="func-card" id="acosd" data-name="acosd">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acosd.html">acosd</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">acosd</div>
   </div>
 </div>
 <div class="func-card" id="acosh" data-name="acosh">
-  <div class="func-name">acosh</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acosh.html">acosh</a></div>
   <div class="func-desc">Inverse hyperbolic sine, cosine</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acosh(x)</div>
+    <div class="example">acosh(x)
+acosh</div>
   </div>
 </div>
 <div class="func-card" id="acot" data-name="acot">
-  <div class="func-name">acot</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acot.html">acot</a></div>
   <div class="func-desc">Inverse cosecant, secant, cotangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acot(x)</div>
+    <div class="example">acot(x)
+acot</div>
   </div>
 </div>
-<div class="func-card" id="acoth" data-name="acoth">
-  <div class="func-name">acoth</div>
-  <div class="func-desc">Inverse hyperbolic csc/sec/cot</div>
+<div class="func-card" id="acotd" data-name="acotd">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acotd.html">acotd</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acoth(x)</div>
+    <div class="example">acotd</div>
   </div>
 </div>
 <div class="func-card" id="acsc" data-name="acsc">
-  <div class="func-name">acsc</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acsc.html">acsc</a></div>
   <div class="func-desc">Inverse cosecant, secant, cotangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acsc(x)</div>
+    <div class="example">acsc(x)
+acsc</div>
   </div>
 </div>
-<div class="func-card" id="acsch" data-name="acsch">
-  <div class="func-name">acsch</div>
-  <div class="func-desc">Inverse hyperbolic csc/sec/cot</div>
+<div class="func-card" id="acscd" data-name="acscd">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/acscd.html">acscd</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">acsch(x)</div>
+    <div class="example">acscd</div>
   </div>
 </div>
 <div class="func-card" id="asec" data-name="asec">
-  <div class="func-name">asec</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asec.html">asec</a></div>
   <div class="func-desc">Inverse cosecant, secant, cotangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asec(x)</div>
+    <div class="example">asec(x)
+asec</div>
   </div>
 </div>
-<div class="func-card" id="asech" data-name="asech">
-  <div class="func-name">asech</div>
-  <div class="func-desc">Inverse hyperbolic csc/sec/cot</div>
+<div class="func-card" id="asecd" data-name="asecd">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asecd.html">asecd</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asech(x)</div>
+    <div class="example">asecd</div>
   </div>
 </div>
 <div class="func-card" id="asin" data-name="asin">
-  <div class="func-name">asin</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asin.html">asin</a></div>
   <div class="func-desc">Inverse sine, cosine, tangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asin(x)</div>
+    <div class="example">asin(x)
+asin</div>
+  </div>
+</div>
+<div class="func-card" id="asind" data-name="asind">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asind.html">asind</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">asind</div>
   </div>
 </div>
 <div class="func-card" id="asinh" data-name="asinh">
-  <div class="func-name">asinh</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/asinh.html">asinh</a></div>
   <div class="func-desc">Inverse hyperbolic sine, cosine</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">asinh(x)</div>
+    <div class="example">asinh(x)
+asinh</div>
   </div>
 </div>
 <div class="func-card" id="atan" data-name="atan">
-  <div class="func-name">atan</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atan.html">atan</a></div>
   <div class="func-desc">Inverse sine, cosine, tangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan(x)</div>
+    <div class="example">atan(x)
+atan</div>
   </div>
 </div>
 <div class="func-card" id="atan2" data-name="atan2">
-  <div class="func-name">atan2</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atan2.html">atan2</a></div>
   <div class="func-desc">Two-argument arctangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan2(y, x)</div>
+    <div class="example">atan2(y, x)
+atan2</div>
+  </div>
+</div>
+<div class="func-card" id="atan2d" data-name="atan2d">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atan2d.html">atan2d</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">atan2d</div>
   </div>
 </div>
 <div class="func-card" id="atan2xy" data-name="atan2xy">
-  <div class="func-name">atan2xy</div>
-  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atan2xy.html">atan2xy</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atan2xy(…)</div>
+    <div class="example">atan2xy</div>
+  </div>
+</div>
+<div class="func-card" id="atand" data-name="atand">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atand.html">atand</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">atand</div>
   </div>
 </div>
 <div class="func-card" id="atanh" data-name="atanh">
-  <div class="func-name">atanh</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/a/atanh.html">atanh</a></div>
   <div class="func-desc">Inverse hyperbolic tangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">atanh(x)</div>
+    <div class="example">atanh(x)
+atanh</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (≥16384)</span></span></div>
 </div>
+<div class="func-card" id="cart2pol" data-name="cart2pol">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cart2pol.html">cart2pol</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cart2pol</div>
+  </div>
+</div>
+<div class="func-card" id="cart2sph" data-name="cart2sph">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cart2sph.html">cart2sph</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cart2sph</div>
+  </div>
+</div>
 <div class="func-card" id="cos" data-name="cos">
-  <div class="func-name">cos</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cos.html">cos</a></div>
   <div class="func-desc">Cosine</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cos(x)</div>
+    <div class="example">cos(x)
+cos</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM (≥16384)</span></span></div>
 </div>
-<div class="func-card" id="cosh" data-name="cosh">
-  <div class="func-name">cosh</div>
-  <div class="func-desc">Hyperbolic sine, cosine, tangent</div>
+<div class="func-card" id="cosd" data-name="cosd">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cosd.html">cosd</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cosh(x)</div>
+    <div class="example">cosd</div>
+  </div>
+</div>
+<div class="func-card" id="cospi" data-name="cospi">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cospi.html">cospi</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cospi</div>
   </div>
 </div>
 <div class="func-card" id="cot" data-name="cot">
-  <div class="func-name">cot</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cot.html">cot</a></div>
   <div class="func-desc">Cosecant, cotangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cot(x)</div>
+    <div class="example">cot(x)
+cot</div>
   </div>
 </div>
-<div class="func-card" id="coth" data-name="coth">
-  <div class="func-name">coth</div>
-  <div class="func-desc">Hyperbolic cosecant, secant, cotangent</div>
+<div class="func-card" id="cotd" data-name="cotd">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cotd.html">cotd</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">coth(x)</div>
+    <div class="example">cotd</div>
   </div>
 </div>
 <div class="func-card" id="csc" data-name="csc">
-  <div class="func-name">csc</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/csc.html">csc</a></div>
   <div class="func-desc">Cosecant, cotangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">csc(x)</div>
+    <div class="example">csc(x)
+csc</div>
   </div>
 </div>
-<div class="func-card" id="csch" data-name="csch">
-  <div class="func-name">csch</div>
-  <div class="func-desc">Hyperbolic cosecant, secant, cotangent</div>
+<div class="func-card" id="cscd" data-name="cscd">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/cscd.html">cscd</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">csch(x)</div>
+    <div class="example">cscd</div>
+  </div>
+</div>
+<div class="func-card" id="dmsList" data-name="dmslist">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/dmsList.html">dmsList</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dmsList</div>
+  </div>
+</div>
+<div class="func-card" id="fromDMS" data-name="fromdms">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/fromDMS.html">fromDMS</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fromDMS</div>
+  </div>
+</div>
+<div class="func-card" id="gudermannian" data-name="gudermannian">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/gudermannian.html">gudermannian</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gudermannian</div>
+  </div>
+</div>
+<div class="func-card" id="haversineFn" data-name="haversinefn">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/haversineFn.html">haversineFn</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">haversineFn</div>
   </div>
 </div>
 <div class="func-card" id="hypot" data-name="hypot">
-  <div class="func-name">hypot</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/hypot.html">hypot</a></div>
   <div class="func-desc">Hypotenuse <code>sqrt(Σ xᵢ²)</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">hypot(a, b, …)</div>
+    <div class="example">hypot(a, b, …)
+hypot</div>
+  </div>
+</div>
+<div class="func-card" id="inverseGudermannian" data-name="inversegudermannian">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/inverseGudermannian.html">inverseGudermannian</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">inverseGudermannian</div>
+  </div>
+</div>
+<div class="func-card" id="inverseHaversine" data-name="inversehaversine">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/inverseHaversine.html">inverseHaversine</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">inverseHaversine</div>
+  </div>
+</div>
+<div class="func-card" id="pol2cart" data-name="pol2cart">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/pol2cart.html">pol2cart</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pol2cart</div>
   </div>
 </div>
 <div class="func-card" id="sec" data-name="sec">
-  <div class="func-name">sec</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sec.html">sec</a></div>
   <div class="func-desc">Secant</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sec(x)</div>
+    <div class="example">sec(x)
+sec</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM ([16384, 1048576))</span></span></div>
 </div>
-<div class="func-card" id="sech" data-name="sech">
-  <div class="func-name">sech</div>
-  <div class="func-desc">Hyperbolic cosecant, secant, cotangent</div>
+<div class="func-card" id="secd" data-name="secd">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/secd.html">secd</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sech(x)</div>
+    <div class="example">secd</div>
   </div>
 </div>
 <div class="func-card" id="sin" data-name="sin">
-  <div class="func-name">sin</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sin.html">sin</a></div>
   <div class="func-desc">Sine</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sin(x)</div>
+    <div class="example">sin(x)
+sin</div>
   </div>
   <div class="meta"><span><span class="k">Accel</span><span class="accel">WASM ([16384, 65536))</span></span></div>
 </div>
-<div class="func-card" id="sinh" data-name="sinh">
-  <div class="func-name">sinh</div>
-  <div class="func-desc">Hyperbolic sine, cosine, tangent</div>
+<div class="func-card" id="sincUnnormalized" data-name="sincunnormalized">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sincUnnormalized.html">sincUnnormalized</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sinh(x)</div>
+    <div class="example">sincUnnormalized</div>
+  </div>
+</div>
+<div class="func-card" id="sind" data-name="sind">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sind.html">sind</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sind</div>
+  </div>
+</div>
+<div class="func-card" id="sinpi" data-name="sinpi">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sinpi.html">sinpi</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sinpi</div>
+  </div>
+</div>
+<div class="func-card" id="sph2cart" data-name="sph2cart">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/c-s/sph2cart.html">sph2cart</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sph2cart</div>
   </div>
 </div>
 <div class="func-card" id="tan" data-name="tan">
-  <div class="func-name">tan</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/t/tan.html">tan</a></div>
   <div class="func-desc">Tangent</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tan(x)</div>
+    <div class="example">tan(x)
+tan</div>
   </div>
 </div>
-<div class="func-card" id="tanh" data-name="tanh">
-  <div class="func-name">tanh</div>
-  <div class="func-desc">Hyperbolic sine, cosine, tangent</div>
+<div class="func-card" id="tand" data-name="tand">
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/t/tand.html">tand</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">tanh(x)</div>
+    <div class="example">tand</div>
   </div>
 </div>
 <div class="func-card" id="toDegrees" data-name="todegrees">
-  <div class="func-name">toDegrees</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/t/toDegrees.html">toDegrees</a></div>
   <div class="func-desc">Convert radians to degrees</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toDegrees(rad)</div>
+    <div class="example">toDegrees(rad)
+toDegrees</div>
   </div>
 </div>
 <div class="func-card" id="toRadians" data-name="toradians">
-  <div class="func-name">toRadians</div>
+  <div class="func-name"><a href="../reference/functions/trigonometry/trig-dispatch/t/toRadians.html">toRadians</a></div>
   <div class="func-desc">Convert degrees to radians</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">toRadians(deg)</div>
+    <div class="example">toRadians(deg)
+toRadians</div>
   </div>
 </div>
 
 <footer>
-  <p>Generated 2026-12-24 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>

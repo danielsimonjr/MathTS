@@ -3,213 +3,244 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arithmetic — MathTS Reference</title>
+<title>@danielsimonjr/mathts-arithmetic — MathTS Reference</title>
 <style>
-:root {
-  --bg: #0d1117; --surface: #161b22; --border: #30363d;
-  --text: #e6edf3; --text2: #8b949e; --accent: #58a6ff;
-  --green: #3fb950; --purple: #bc8cff; --orange: #d29922;
-  --pink: #f778ba; --red: #f85149; --code-bg: #1c2128;
-}
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-a { color: var(--accent); }
-code { background: var(--code-bg); padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.9rem; }
-.search-box { width: 100%; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
-.search-box:focus { outline: none; border-color: var(--accent); }
-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
 .container { max-width: 960px; margin: 0 auto; padding: 2rem; }
-header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
 h1 { font-size: 1.75rem; font-weight: 600; }
 h1 span { color: var(--accent); }
 .breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
 .breadcrumb a { color: var(--accent); text-decoration: none; }
 .cat-desc { color: var(--text2); margin-top: 0.5rem; }
-.func-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
 .func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.func-name { font-size: 1.15rem; font-weight: 700; color: var(--accent); font-family: monospace; }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
 .func-desc { margin: 0.5rem 0; color: var(--text); }
 .func-section { margin-top: 0.75rem; }
 .func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
-.example { background: var(--code-bg); padding: 0.5rem 0.75rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; margin-top: 0.25rem; color: var(--green); white-space: pre-wrap; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
 .meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
 .meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
-.types { color: var(--purple); font-family: monospace; }
-.accel { color: var(--orange); font-family: monospace; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
 .undocumented { color: var(--text2); font-style: italic; }
 .prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; Arithmetic</div>
-  <h1><span>Arithmetic</span> (44)</h1>
-  
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-arithmetic</div>
+  <h1><span>@danielsimonjr/mathts-arithmetic</span> (127)</h1>
+  <p class="cat-desc">Typed arithmetic functions</p>
 </header>
 
-<input type="text" class="search-box" id="search" placeholder="Filter Arithmetic..." oninput="filterFuncs()">
+<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-arithmetic..." oninput="filterFuncs()">
+<h2 class="cat-heading" id="cat-arith-dispatch">arith-dispatch <span class="cat-count">45</span></h2>
 <div class="func-card" id="abs" data-name="abs">
-  <div class="func-name">abs</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/abs.html">abs</a></div>
   <div class="func-desc">Absolute value</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">abs(x)</div>
+    <div class="example">abs(x)
+abs</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥1024)</span></span></div>
 </div>
 <div class="func-card" id="add" data-name="add">
-  <div class="func-name">add</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/add.html">add</a></div>
   <div class="func-desc">Addition</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">add(a, b)</div>
+    <div class="example">add(a, b)
+add</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
-<div class="func-card" id="addScalar" data-name="addscalar">
-  <div class="func-name">addScalar</div>
-  <div class="func-desc"><span class="prose">The package also provides scalar variants used internally and by the expression evaluator: <code>addScalar</code>, <code>subtractScalar</code>, <code>multiplyScalar</code>, <code>divideScalar</code>, <code>dotMultiply</code>, <code>dotDivide</code>, <code>dotPow</code>, <code>invmod</code>, <code>nthRoots</code>.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">addScalar(…)</div>
-  </div>
-</div>
 <div class="func-card" id="cbrt" data-name="cbrt">
-  <div class="func-name">cbrt</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/cbrt.html">cbrt</a></div>
   <div class="func-desc">Cube root</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cbrt(x)</div>
+    <div class="example">cbrt(x)
+cbrt</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
 </div>
 <div class="func-card" id="ceil" data-name="ceil">
-  <div class="func-name">ceil</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/ceil.html">ceil</a></div>
   <div class="func-desc">Round up</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">ceil(x)</div>
+    <div class="example">ceil(x)
+ceil</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Fraction, Float64Array</span></span></div>
 </div>
-<div class="func-card" id="clamp" data-name="clamp">
-  <div class="func-name">clamp</div>
-  <div class="func-desc">Clamp a number or each array element to <code>[lo, hi]</code></div>
+<div class="func-card" id="compare" data-name="compare">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/compare.html">compare</a></div>
+  <div class="func-desc">Three-way compare → -1, 0, 1</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">clamp(x, lo, hi)</div>
+    <div class="example">compare(a, b)
+compare</div>
+  </div>
+</div>
+<div class="func-card" id="cosh" data-name="cosh">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/cosh.html">cosh</a></div>
+  <div class="func-desc">Hyperbolic sine, cosine, tangent</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cosh(x)
+cosh</div>
   </div>
 </div>
 <div class="func-card" id="cube" data-name="cube">
-  <div class="func-name">cube</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/cube.html">cube</a></div>
   <div class="func-desc"><code>x³</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">cube(x)</div>
+    <div class="example">cube(x)
+cube</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
 <div class="func-card" id="divide" data-name="divide">
-  <div class="func-name">divide</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/divide.html">divide</a></div>
   <div class="func-desc">Division</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">divide(a, b)</div>
+    <div class="example">divide(a, b)
+divide</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
-<div class="func-card" id="divideScalar" data-name="dividescalar">
-  <div class="func-name">divideScalar</div>
-  <div class="func-desc"><span class="prose">The package also provides scalar variants used internally and by the expression evaluator: <code>addScalar</code>, <code>subtractScalar</code>, <code>multiplyScalar</code>, <code>divideScalar</code>, <code>dotMultiply</code>, <code>dotDivide</code>, <code>dotPow</code>, <code>invmod</code>, <code>nthRoots</code>.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">divideScalar(…)</div>
-  </div>
-</div>
 <div class="func-card" id="dot" data-name="dot">
-  <div class="func-name">dot</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/dot.html">dot</a></div>
   <div class="func-desc">Vector dot product</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dot(a, b)</div>
+    <div class="example">dot(a, b)
+dot</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">Float64Array, array</span></span></div>
 </div>
-<div class="func-card" id="dotDivide" data-name="dotdivide">
-  <div class="func-name">dotDivide</div>
-  <div class="func-desc"><span class="prose">The package also provides scalar variants used internally and by the expression evaluator: <code>addScalar</code>, <code>subtractScalar</code>, <code>multiplyScalar</code>, <code>divideScalar</code>, <code>dotMultiply</code>, <code>dotDivide</code>, <code>dotPow</code>, <code>invmod</code>, <code>nthRoots</code>.</span></div>
+<div class="func-card" id="equal" data-name="equal">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/equal.html">equal</a></div>
+  <div class="func-desc">Equality test</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">dotDivide(…)</div>
-  </div>
-</div>
-<div class="func-card" id="dotMultiply" data-name="dotmultiply">
-  <div class="func-name">dotMultiply</div>
-  <div class="func-desc"><span class="prose">The package also provides scalar variants used internally and by the expression evaluator: <code>addScalar</code>, <code>subtractScalar</code>, <code>multiplyScalar</code>, <code>divideScalar</code>, <code>dotMultiply</code>, <code>dotDivide</code>, <code>dotPow</code>, <code>invmod</code>, <code>nthRoots</code>.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">dotMultiply(…)</div>
-  </div>
-</div>
-<div class="func-card" id="dotPow" data-name="dotpow">
-  <div class="func-name">dotPow</div>
-  <div class="func-desc"><span class="prose">The package also provides scalar variants used internally and by the expression evaluator: <code>addScalar</code>, <code>subtractScalar</code>, <code>multiplyScalar</code>, <code>divideScalar</code>, <code>dotMultiply</code>, <code>dotDivide</code>, <code>dotPow</code>, <code>invmod</code>, <code>nthRoots</code>.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">dotPow(…)</div>
+    <div class="example">equal(a, b)
+equal</div>
   </div>
 </div>
 <div class="func-card" id="exp" data-name="exp">
-  <div class="func-name">exp</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/exp.html">exp</a></div>
   <div class="func-desc"><code>e^x</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">exp(x)</div>
+    <div class="example">exp(x)
+exp</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
 </div>
 <div class="func-card" id="expm1" data-name="expm1">
-  <div class="func-name">expm1</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/expm1.html">expm1</a></div>
   <div class="func-desc"><code>e^x - 1</code> (stable near 0)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">expm1(x)</div>
+    <div class="example">expm1(x)
+expm1</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Float64Array</span></span></div>
 </div>
 <div class="func-card" id="fix" data-name="fix">
-  <div class="func-name">fix</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/fix.html">fix</a></div>
   <div class="func-desc">Round toward zero</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">fix(x)</div>
+    <div class="example">fix(x)
+fix</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Fraction, Float64Array</span></span></div>
 </div>
 <div class="func-card" id="floor" data-name="floor">
-  <div class="func-name">floor</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/floor.html">floor</a></div>
   <div class="func-desc">Round down</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">floor(x)</div>
+    <div class="example">floor(x)
+floor</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Fraction, Float64Array</span></span></div>
 </div>
-<div class="func-card" id="invmod" data-name="invmod">
-  <div class="func-name">invmod</div>
-  <div class="func-desc"><span class="prose">The package also provides scalar variants used internally and by the expression evaluator: <code>addScalar</code>, <code>subtractScalar</code>, <code>multiplyScalar</code>, <code>divideScalar</code>, <code>dotMultiply</code>, <code>dotDivide</code>, <code>dotPow</code>, <code>invmod</code>, <code>nthRoots</code>.</span></div>
+<div class="func-card" id="floorDivide" data-name="floordivide">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/floorDivide.html">floorDivide</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">invmod(…)</div>
+    <div class="example">floorDivide</div>
+  </div>
+</div>
+<div class="func-card" id="gcd" data-name="gcd">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/gcd.html">gcd</a></div>
+  <div class="func-desc">Greatest common divisor</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gcd(a, b)
+gcd</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint</span></span></div>
+</div>
+<div class="func-card" id="larger" data-name="larger">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/larger.html">larger</a></div>
+  <div class="func-desc"><code>a &gt; b</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">larger(a, b)
+larger</div>
+  </div>
+</div>
+<div class="func-card" id="largerEq" data-name="largereq">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/largerEq.html">largerEq</a></div>
+  <div class="func-desc"><code>a ≥ b</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">largerEq(a, b)
+largerEq</div>
   </div>
 </div>
 <div class="func-card" id="lcm" data-name="lcm">
-  <div class="func-name">lcm</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/lcm.html">lcm</a></div>
   <div class="func-desc">Least common multiple</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">lcm(a, b)</div>
+    <div class="example">lcm(a, b)
+lcm</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint</span></span></div>
 </div>
@@ -218,224 +249,908 @@ h1 span { color: var(--accent); }
   <div class="func-desc">Natural log (or log base)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log(x[, base])</div>
+    <div class="example">log(x[, base])
+log</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥16384)</span></span></div>
 </div>
 <div class="func-card" id="log10" data-name="log10">
-  <div class="func-name">log10</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/log10.html">log10</a></div>
   <div class="func-desc">Base-10 logarithm</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log10(x)</div>
+    <div class="example">log10(x)
+log10</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥1024)</span></span></div>
 </div>
 <div class="func-card" id="log1p" data-name="log1p">
-  <div class="func-name">log1p</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/log1p.html">log1p</a></div>
   <div class="func-desc"><code>ln(1 + x)</code> (stable near 0)</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log1p(x)</div>
+    <div class="example">log1p(x)
+log1p</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM ([1024, 16384))</span></span></div>
 </div>
 <div class="func-card" id="log2" data-name="log2">
-  <div class="func-name">log2</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/log2.html">log2</a></div>
   <div class="func-desc">Base-2 logarithm</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">log2(x)</div>
+    <div class="example">log2(x)
+log2</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
 </div>
-<div class="func-card" id="matmul" data-name="matmul">
-  <div class="func-name">matmul</div>
-  <div class="func-desc">Row-major matrix product of flat Float64Arrays: <code>matmul(a, aRows, aCols, b, bCols)</code></div>
+<div class="func-card" id="max" data-name="max">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/max.html">max</a></div>
+  <div class="func-desc">typed</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matmul</div>
+    <div class="example">max</div>
   </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (matrix, ≥13,824)</span></span></div>
 </div>
-<div class="func-card" id="matvec" data-name="matvec">
-  <div class="func-name">matvec</div>
-  <div class="func-desc">Matrix–vector product of a flat row-major Float64Array: <code>matvec(matrix, rows, cols, vector)</code></div>
+<div class="func-card" id="mean" data-name="mean">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/mean.html">mean</a></div>
+  <div class="func-desc"><strong>pairwise (cascade) summation</strong></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">matvec</div>
+    <div class="example">mean</div>
   </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">Float64Array</span></span></div>
+</div>
+<div class="func-card" id="min" data-name="min">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/min.html">min</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">min</div>
+  </div>
 </div>
 <div class="func-card" id="mod" data-name="mod">
-  <div class="func-name">mod</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/mod.html">mod</a></div>
   <div class="func-desc">Modulo <code>a % b</code> (sign of <code>b</code>; <code>b = 0</code> returns <code>a</code>); an Array or a matrix applies it to each element</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">mod(a, b)</div>
+    <div class="example">mod(a, b)
+mod</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Fraction, BigNumber, Array</span></span></div>
 </div>
 <div class="func-card" id="multiply" data-name="multiply">
-  <div class="func-name">multiply</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/multiply.html">multiply</a></div>
   <div class="func-desc">Multiplication / matrix product</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">multiply(a, b)</div>
+    <div class="example">multiply(a, b)
+multiply</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (matrix, ≥13,824)</span></span></div>
 </div>
-<div class="func-card" id="multiplyScalar" data-name="multiplyscalar">
-  <div class="func-name">multiplyScalar</div>
-  <div class="func-desc"><span class="prose">The package also provides scalar variants used internally and by the expression evaluator: <code>addScalar</code>, <code>subtractScalar</code>, <code>multiplyScalar</code>, <code>divideScalar</code>, <code>dotMultiply</code>, <code>dotDivide</code>, <code>dotPow</code>, <code>invmod</code>, <code>nthRoots</code>.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">multiplyScalar(…)</div>
-  </div>
-</div>
 <div class="func-card" id="norm" data-name="norm">
-  <div class="func-name">norm</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/norm.html">norm</a></div>
   <div class="func-desc"><strong>scaled accumulation (LAPACK <code>dnrm2</code>)</strong></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
     <div class="example">norm(x, 2)
-norm(x[, p])</div>
+norm(x[, p])
+norm</div>
   </div>
 </div>
 <div class="func-card" id="nthRoot" data-name="nthroot">
-  <div class="func-name">nthRoot</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/nthRoot.html">nthRoot</a></div>
   <div class="func-desc">nth root</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">nthRoot(x, n)</div>
+    <div class="example">nthRoot(x, n)
+nthRoot</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex</span></span></div>
 </div>
-<div class="func-card" id="nthRoots" data-name="nthroots">
-  <div class="func-name">nthRoots</div>
-  <div class="func-desc"><span class="prose">The package also provides scalar variants used internally and by the expression evaluator: <code>addScalar</code>, <code>subtractScalar</code>, <code>multiplyScalar</code>, <code>divideScalar</code>, <code>dotMultiply</code>, <code>dotDivide</code>, <code>dotPow</code>, <code>invmod</code>, <code>nthRoots</code>.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">nthRoots(…)</div>
-  </div>
-</div>
-<div class="func-card" id="outer" data-name="outer">
-  <div class="func-name">outer</div>
-  <div class="func-desc">Vector outer product</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">outer(a, b)</div>
-  </div>
-  <div class="meta"><span><span class="k">Types</span><span class="types">Float64Array, array</span></span></div>
-</div>
 <div class="func-card" id="pow" data-name="pow">
-  <div class="func-name">pow</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/pow.html">pow</a></div>
   <div class="func-desc">Power <code>x^y</code>; square-matrix power <code>A^n</code> for integer <code>n</code> (native-accelerated; negative <code>n</code> inverts); <code>matrixPower</code> for fractional</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">pow(x, y)</div>
+    <div class="example">pow(x, y)
+pow</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Array (matrix)</span></span><span><span class="k">Accel</span><span class="accel">WASM (matrix, ≥13,824)</span></span></div>
 </div>
-<div class="func-card" id="quotient" data-name="quotient">
-  <div class="func-name">quotient</div>
-  <div class="func-desc"><span class="undocumented">Listed in the export index; see the source for details.</span></div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">quotient(…)</div>
-  </div>
-</div>
 <div class="func-card" id="round" data-name="round">
-  <div class="func-name">round</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/round.html">round</a></div>
   <div class="func-desc">Round to n digits</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">round(x[, n])</div>
+    <div class="example">round(x[, n])
+round</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
-<div class="func-card" id="sigmoid" data-name="sigmoid">
-  <div class="func-name">sigmoid</div>
-  <div class="func-desc">Logistic sigmoid <code>1/(1+e^-x)</code> (numerically stable branch); scalar or array</div>
-  <div class="func-section">
-    <div class="func-section-title">Syntax</div>
-    <div class="example">sigmoid(x)</div>
-  </div>
-</div>
 <div class="func-card" id="sign" data-name="sign">
-  <div class="func-name">sign</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/sign.html">sign</a></div>
   <div class="func-desc">Sign of x: -1, 0, or 1</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sign(x)</div>
+    <div class="example">sign(x)
+sign</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
+<div class="func-card" id="sinh" data-name="sinh">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/sinh.html">sinh</a></div>
+  <div class="func-desc">Hyperbolic sine, cosine, tangent</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sinh(x)
+sinh</div>
+  </div>
+</div>
+<div class="func-card" id="smaller" data-name="smaller">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/smaller.html">smaller</a></div>
+  <div class="func-desc"><code>a &lt; b</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">smaller(a, b)
+smaller</div>
+  </div>
+</div>
+<div class="func-card" id="smallerEq" data-name="smallereq">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/smallerEq.html">smallerEq</a></div>
+  <div class="func-desc"><code>a ≤ b</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">smallerEq(a, b)
+smallerEq</div>
+  </div>
+</div>
 <div class="func-card" id="sqrt" data-name="sqrt">
-  <div class="func-name">sqrt</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/sqrt.html">sqrt</a></div>
   <div class="func-desc">Square root</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">sqrt(x)</div>
+    <div class="example">sqrt(x)
+sqrt</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, BigNumber, Float64Array</span></span></div>
 </div>
 <div class="func-card" id="square" data-name="square">
-  <div class="func-name">square</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/square.html">square</a></div>
   <div class="func-desc"><code>x²</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">square(x)</div>
+    <div class="example">square(x)
+square</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
+<div class="func-card" id="std" data-name="std">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/std.html">std</a></div>
+  <div class="func-desc"><strong>Welford</strong></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">std</div>
+  </div>
+</div>
 <div class="func-card" id="subtract" data-name="subtract">
-  <div class="func-name">subtract</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/subtract.html">subtract</a></div>
   <div class="func-desc">Subtraction</div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">subtract(a, b)</div>
+    <div class="example">subtract(a, b)
+subtract</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
-<div class="func-card" id="subtractScalar" data-name="subtractscalar">
-  <div class="func-name">subtractScalar</div>
-  <div class="func-desc"><span class="prose">The package also provides scalar variants used internally and by the expression evaluator: <code>addScalar</code>, <code>subtractScalar</code>, <code>multiplyScalar</code>, <code>divideScalar</code>, <code>dotMultiply</code>, <code>dotDivide</code>, <code>dotPow</code>, <code>invmod</code>, <code>nthRoots</code>.</span></div>
+<div class="func-card" id="sum" data-name="sum">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/sum.html">sum</a></div>
+  <div class="func-desc"><strong>pairwise (cascade) summation</strong></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">subtractScalar(…)</div>
+    <div class="example">sum</div>
+  </div>
+</div>
+<div class="func-card" id="tanh" data-name="tanh">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/tanh.html">tanh</a></div>
+  <div class="func-desc">Hyperbolic sine, cosine, tangent</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tanh(x)
+tanh</div>
   </div>
 </div>
 <div class="func-card" id="unaryMinus" data-name="unaryminus">
-  <div class="func-name">unaryMinus</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.html">unaryMinus</a></div>
   <div class="func-desc">Negation <code>-x</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unaryMinus(x)</div>
+    <div class="example">unaryMinus(x)
+unaryMinus</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
 </div>
 <div class="func-card" id="unaryPlus" data-name="unaryplus">
-  <div class="func-name">unaryPlus</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/unaryPlus.html">unaryPlus</a></div>
   <div class="func-desc">Identity <code>+x</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">unaryPlus(x)</div>
+    <div class="example">unaryPlus(x)
+unaryPlus</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction</span></span></div>
 </div>
+<div class="func-card" id="variance" data-name="variance">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/t-v/variance.html">variance</a></div>
+  <div class="func-desc"><strong>Welford</strong></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">variance</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-arith-factories">arith-factories <span class="cat-count">1</span></h2>
 <div class="func-card" id="xgcd" data-name="xgcd">
-  <div class="func-name">xgcd</div>
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-factories/x/xgcd.html">xgcd</a></div>
   <div class="func-desc">Extended GCD: <code>[gcd, x, y]</code> with <code>a·x + b·y = gcd</code></div>
   <div class="func-section">
     <div class="func-section-title">Syntax</div>
-    <div class="example">xgcd(a, b)</div>
+    <div class="example">xgcd(a, b)
+xgcd</div>
   </div>
   <div class="meta"><span><span class="k">Types</span><span class="types">number</span></span></div>
 </div>
+<h2 class="cat-heading" id="cat-ufuncs">ufuncs <span class="cat-count">81</span></h2>
+<div class="func-card" id="absArg" data-name="absarg">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/absArg.html">absArg</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">absArg</div>
+  </div>
+</div>
+<div class="func-card" id="angle" data-name="angle">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/angle.html">angle</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">angle</div>
+  </div>
+</div>
+<div class="func-card" id="angleBisector" data-name="anglebisector">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/angleBisector.html">angleBisector</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">angleBisector</div>
+  </div>
+</div>
+<div class="func-card" id="anglePath" data-name="anglepath">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/anglePath.html">anglePath</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">anglePath</div>
+  </div>
+</div>
+<div class="func-card" id="anglePath3D" data-name="anglepath3d">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/anglePath3D.html">anglePath3D</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">anglePath3D</div>
+  </div>
+</div>
+<div class="func-card" id="angleVector" data-name="anglevector">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/angleVector.html">angleVector</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">angleVector</div>
+  </div>
+</div>
+<div class="func-card" id="around" data-name="around">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/around.html">around</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">around</div>
+  </div>
+</div>
+<div class="func-card" id="bitget" data-name="bitget">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/bitget.html">bitget</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bitget</div>
+  </div>
+</div>
+<div class="func-card" id="bitset" data-name="bitset">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/bitset.html">bitset</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bitset</div>
+  </div>
+</div>
+<div class="func-card" id="bitwiseCount" data-name="bitwisecount">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/bitwiseCount.html">bitwiseCount</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bitwiseCount</div>
+  </div>
+</div>
+<div class="func-card" id="boole" data-name="boole">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/boole.html">boole</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">boole</div>
+  </div>
+</div>
+<div class="func-card" id="cantorStaircase" data-name="cantorstaircase">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/cantorStaircase.html">cantorStaircase</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cantorStaircase</div>
+  </div>
+</div>
+<div class="func-card" id="ceilTo" data-name="ceilto">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/ceilTo.html">ceilTo</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ceilTo</div>
+  </div>
+</div>
+<div class="func-card" id="champernowneNumber" data-name="champernownenumber">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/champernowneNumber.html">champernowneNumber</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">champernowneNumber</div>
+  </div>
+</div>
+<div class="func-card" id="circlePoints" data-name="circlepoints">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/circlePoints.html">circlePoints</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">circlePoints</div>
+  </div>
+</div>
+<div class="func-card" id="complexInfinity" data-name="complexinfinity">
+  <div class="func-name">complexInfinity</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">complexInfinity</div>
+  </div>
+</div>
+<div class="func-card" id="copysign" data-name="copysign">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/copysign.html">copysign</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">copysign</div>
+  </div>
+</div>
+<div class="func-card" id="degreeRad" data-name="degreerad">
+  <div class="func-name">degreeRad</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">degreeRad</div>
+  </div>
+</div>
+<div class="func-card" id="dihedralAngle" data-name="dihedralangle">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/dihedralAngle.html">dihedralAngle</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dihedralAngle</div>
+  </div>
+</div>
+<div class="func-card" id="directedInfinity" data-name="directedinfinity">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/directedInfinity.html">directedInfinity</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">directedInfinity</div>
+  </div>
+</div>
+<div class="func-card" id="divmod" data-name="divmod">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/divmod.html">divmod</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">divmod</div>
+  </div>
+</div>
+<div class="func-card" id="eulerGamma" data-name="eulergamma">
+  <div class="func-name">eulerGamma</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eulerGamma</div>
+  </div>
+</div>
+<div class="func-card" id="eulerMatrix" data-name="eulermatrix">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/eulerMatrix.html">eulerMatrix</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">eulerMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="exp2" data-name="exp2">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/a-e/exp2.html">exp2</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exp2</div>
+  </div>
+</div>
+<div class="func-card" id="fabs" data-name="fabs">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/fabs.html">fabs</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fabs</div>
+  </div>
+</div>
+<div class="func-card" id="floatPower" data-name="floatpower">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/floatPower.html">floatPower</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">floatPower</div>
+  </div>
+</div>
+<div class="func-card" id="floorTo" data-name="floorto">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/floorTo.html">floorTo</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">floorTo</div>
+  </div>
+</div>
+<div class="func-card" id="fmod" data-name="fmod">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/fmod.html">fmod</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fmod</div>
+  </div>
+</div>
+<div class="func-card" id="fractionalPart" data-name="fractionalpart">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/fractionalPart.html">fractionalPart</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fractionalPart</div>
+  </div>
+</div>
+<div class="func-card" id="frexp" data-name="frexp">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/frexp.html">frexp</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">frexp</div>
+  </div>
+</div>
+<div class="func-card" id="fromPolarCoordinates" data-name="frompolarcoordinates">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/fromPolarCoordinates.html">fromPolarCoordinates</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fromPolarCoordinates</div>
+  </div>
+</div>
+<div class="func-card" id="fromSphericalCoordinates" data-name="fromsphericalcoordinates">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/fromSphericalCoordinates.html">fromSphericalCoordinates</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fromSphericalCoordinates</div>
+  </div>
+</div>
+<div class="func-card" id="functionInjective" data-name="functioninjective">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/functionInjective.html">functionInjective</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">functionInjective</div>
+  </div>
+</div>
+<div class="func-card" id="functionSign" data-name="functionsign">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/functionSign.html">functionSign</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">functionSign</div>
+  </div>
+</div>
+<div class="func-card" id="glaisher" data-name="glaisher">
+  <div class="func-name">glaisher</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">glaisher</div>
+  </div>
+</div>
+<div class="func-card" id="goldenAngle" data-name="goldenangle">
+  <div class="func-name">goldenAngle</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">goldenAngle</div>
+  </div>
+</div>
+<div class="func-card" id="heaviside" data-name="heaviside">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/heaviside.html">heaviside</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">heaviside</div>
+  </div>
+</div>
+<div class="func-card" id="hypotElementwise" data-name="hypotelementwise">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/hypotElementwise.html">hypotElementwise</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hypotElementwise</div>
+  </div>
+</div>
+<div class="func-card" id="i0" data-name="i0">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/i0.html">i0</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">i0</div>
+  </div>
+</div>
+<div class="func-card" id="idivide" data-name="idivide">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/idivide.html">idivide</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">idivide</div>
+  </div>
+</div>
+<div class="func-card" id="indeterminate" data-name="indeterminate">
+  <div class="func-name">indeterminate</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">indeterminate</div>
+  </div>
+</div>
+<div class="func-card" id="integerPart" data-name="integerpart">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/integerPart.html">integerPart</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">integerPart</div>
+  </div>
+</div>
+<div class="func-card" id="khinchin" data-name="khinchin">
+  <div class="func-name">khinchin</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">khinchin</div>
+  </div>
+</div>
+<div class="func-card" id="ldexp" data-name="ldexp">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/ldexp.html">ldexp</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ldexp</div>
+  </div>
+</div>
+<div class="func-card" id="ln0" data-name="ln0">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/ln0.html">ln0</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ln0</div>
+  </div>
+</div>
+<div class="func-card" id="logaddexp" data-name="logaddexp">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/logaddexp.html">logaddexp</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">logaddexp</div>
+  </div>
+</div>
+<div class="func-card" id="logaddexp2" data-name="logaddexp2">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/logaddexp2.html">logaddexp2</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">logaddexp2</div>
+  </div>
+</div>
+<div class="func-card" id="mixedFractionParts" data-name="mixedfractionparts">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/mixedFractionParts.html">mixedFractionParts</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mixedFractionParts</div>
+  </div>
+</div>
+<div class="func-card" id="modf" data-name="modf">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/modf.html">modf</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">modf</div>
+  </div>
+</div>
+<div class="func-card" id="nextafter" data-name="nextafter">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/nextafter.html">nextafter</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nextafter</div>
+  </div>
+</div>
+<div class="func-card" id="numericalOrder" data-name="numericalorder">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/f-n/numericalOrder.html">numericalOrder</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">numericalOrder</div>
+  </div>
+</div>
+<div class="func-card" id="packbits" data-name="packbits">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/packbits.html">packbits</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">packbits</div>
+  </div>
+</div>
+<div class="func-card" id="planarAngle" data-name="planarangle">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/planarAngle.html">planarAngle</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">planarAngle</div>
+  </div>
+</div>
+<div class="func-card" id="polygonAngle" data-name="polygonangle">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/polygonAngle.html">polygonAngle</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">polygonAngle</div>
+  </div>
+</div>
+<div class="func-card" id="polyhedronAngle" data-name="polyhedronangle">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/polyhedronAngle.html">polyhedronAngle</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">polyhedronAngle</div>
+  </div>
+</div>
+<div class="func-card" id="quotient" data-name="quotient">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/quotient.html">quotient</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quotient</div>
+  </div>
+</div>
+<div class="func-card" id="ratios" data-name="ratios">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/ratios.html">ratios</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ratios</div>
+  </div>
+</div>
+<div class="func-card" id="realAbs" data-name="realabs">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/realAbs.html">realAbs</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">realAbs</div>
+  </div>
+</div>
+<div class="func-card" id="realIfClose" data-name="realifclose">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/realIfClose.html">realIfClose</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">realIfClose</div>
+  </div>
+</div>
+<div class="func-card" id="reallog" data-name="reallog">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/reallog.html">reallog</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">reallog</div>
+  </div>
+</div>
+<div class="func-card" id="realpow" data-name="realpow">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/realpow.html">realpow</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">realpow</div>
+  </div>
+</div>
+<div class="func-card" id="realSign" data-name="realsign">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/realSign.html">realSign</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">realSign</div>
+  </div>
+</div>
+<div class="func-card" id="realsqrt" data-name="realsqrt">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/realsqrt.html">realsqrt</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">realsqrt</div>
+  </div>
+</div>
+<div class="func-card" id="reciprocal" data-name="reciprocal">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/reciprocal.html">reciprocal</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">reciprocal</div>
+  </div>
+</div>
+<div class="func-card" id="rem" data-name="rem">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/rem.html">rem</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rem</div>
+  </div>
+</div>
+<div class="func-card" id="rescale" data-name="rescale">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/rescale.html">rescale</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rescale</div>
+  </div>
+</div>
+<div class="func-card" id="rint" data-name="rint">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/rint.html">rint</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rint</div>
+  </div>
+</div>
+<div class="func-card" id="rollPitchYawMatrix" data-name="rollpitchyawmatrix">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/rollPitchYawMatrix.html">rollPitchYawMatrix</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rollPitchYawMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="roundTo" data-name="roundto">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/roundTo.html">roundTo</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">roundTo</div>
+  </div>
+</div>
+<div class="func-card" id="signbit" data-name="signbit">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/signbit.html">signbit</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">signbit</div>
+  </div>
+</div>
+<div class="func-card" id="solidAngle" data-name="solidangle">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/solidAngle.html">solidAngle</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">solidAngle</div>
+  </div>
+</div>
+<div class="func-card" id="spacing" data-name="spacing">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/p-s/spacing.html">spacing</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spacing</div>
+  </div>
+</div>
+<div class="func-card" id="toPolarCoordinates" data-name="topolarcoordinates">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/t-v/toPolarCoordinates.html">toPolarCoordinates</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toPolarCoordinates</div>
+  </div>
+</div>
+<div class="func-card" id="toSphericalCoordinates" data-name="tosphericalcoordinates">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/t-v/toSphericalCoordinates.html">toSphericalCoordinates</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toSphericalCoordinates</div>
+  </div>
+</div>
+<div class="func-card" id="triangleConstruct" data-name="triangleconstruct">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/t-v/triangleConstruct.html">triangleConstruct</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">triangleConstruct</div>
+  </div>
+</div>
+<div class="func-card" id="trunc" data-name="trunc">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/t-v/trunc.html">trunc</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">trunc</div>
+  </div>
+</div>
+<div class="func-card" id="truncTo" data-name="truncto">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/t-v/truncTo.html">truncTo</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">truncTo</div>
+  </div>
+</div>
+<div class="func-card" id="undefinedValue" data-name="undefinedvalue">
+  <div class="func-name">undefinedValue</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">undefinedValue</div>
+  </div>
+</div>
+<div class="func-card" id="unitize" data-name="unitize">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/t-v/unitize.html">unitize</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unitize</div>
+  </div>
+</div>
+<div class="func-card" id="unpackbits" data-name="unpackbits">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/t-v/unpackbits.html">unpackbits</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unpackbits</div>
+  </div>
+</div>
+<div class="func-card" id="vectorAngle" data-name="vectorangle">
+  <div class="func-name"><a href="../reference/functions/arithmetic/ufuncs/t-v/vectorAngle.html">vectorAngle</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">vectorAngle</div>
+  </div>
+</div>
 
 <footer>
-  <p>Generated 2026-12-24 from <a href="https://github.com/danielsimonjr/mathts/blob/main/docs/reference/functions.md">docs/reference/functions.md</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
 </footer>
 </div>
 <script>

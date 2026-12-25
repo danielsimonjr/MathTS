@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@danielsimonjr/mathts-statistics/kernels — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-statistics/kernels</div>
+  <h1><span>@danielsimonjr/mathts-statistics</span><code>./kernels</code> (51)</h1>
+  <p class="cat-desc">Native statistics kernels (subpath of statistics)</p>
+</header>
+
+<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-statistics/kernels..." oninput="filterFuncs()">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">27</span></h2>
+<div class="func-card" id="_kendallTauCore" data-name="_kendalltaucore">
+  <div class="func-name">_kendallTauCore</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">_kendallTauCore(…)</div>
+  </div>
+</div>
+<div class="func-card" id="assertNumpyQuantileMethod" data-name="assertnumpyquantilemethod">
+  <div class="func-name">assertNumpyQuantileMethod</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">assertNumpyQuantileMethod(…)</div>
+  </div>
+</div>
+<div class="func-card" id="assertQuantileParams" data-name="assertquantileparams">
+  <div class="func-name">assertQuantileParams</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">assertQuantileParams(…)</div>
+  </div>
+</div>
+<div class="func-card" id="blendNumber" data-name="blendnumber">
+  <div class="func-name">blendNumber</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">blendNumber(…)</div>
+  </div>
+</div>
+<div class="func-card" id="centralMoment" data-name="centralmoment">
+  <div class="func-name">centralMoment</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">centralMoment(…)</div>
+  </div>
+</div>
+<div class="func-card" id="countNumberLeaves" data-name="countnumberleaves">
+  <div class="func-name">countNumberLeaves</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">countNumberLeaves(…)</div>
+  </div>
+</div>
+<div class="func-card" id="exactOrder" data-name="exactorder">
+  <div class="func-name">exactOrder</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exactOrder(…)</div>
+  </div>
+</div>
+<div class="func-card" id="flattenForStatistics" data-name="flattenforstatistics">
+  <div class="func-name">flattenForStatistics</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">flattenForStatistics(…)</div>
+  </div>
+</div>
+<div class="func-card" id="foldNumberLeaves" data-name="foldnumberleaves">
+  <div class="func-name">foldNumberLeaves</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">foldNumberLeaves(…)</div>
+  </div>
+</div>
+<div class="func-card" id="harrellDavisQuantile" data-name="harrelldavisquantile">
+  <div class="func-name">harrellDavisQuantile</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">harrellDavisQuantile(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isConstantArrayLike" data-name="isconstantarraylike">
+  <div class="func-name">isConstantArrayLike</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isConstantArrayLike(…)</div>
+  </div>
+</div>
+<div class="func-card" id="kendallPExact" data-name="kendallpexact">
+  <div class="func-name">kendallPExact</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">kendallPExact(…)</div>
+  </div>
+</div>
+<div class="func-card" id="kendallShouldUseExact" data-name="kendallshoulduseexact">
+  <div class="func-name">kendallShouldUseExact</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">kendallShouldUseExact(…)</div>
+  </div>
+</div>
+<div class="func-card" id="NUMBER_ARITH" data-name="number_arith">
+  <div class="func-name">NUMBER_ARITH</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NUMBER_ARITH(…)</div>
+  </div>
+</div>
+<div class="func-card" id="orderedSquaredDeviations" data-name="orderedsquareddeviations">
+  <div class="func-name">orderedSquaredDeviations</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">orderedSquaredDeviations(…)</div>
+  </div>
+</div>
+<div class="func-card" id="orderStatistics" data-name="orderstatistics">
+  <div class="func-name">orderStatistics</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">orderStatistics(…)</div>
+  </div>
+</div>
+<div class="func-card" id="parseQuantileThirdArg" data-name="parsequantilethirdarg">
+  <div class="func-name">parseQuantileThirdArg</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">parseQuantileThirdArg(…)</div>
+  </div>
+</div>
+<div class="func-card" id="partitionSelectInPlace" data-name="partitionselectinplace">
+  <div class="func-name">partitionSelectInPlace</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">partitionSelectInPlace(…)</div>
+  </div>
+</div>
+<div class="func-card" id="productNumberLeaves" data-name="productnumberleaves">
+  <div class="func-name">productNumberLeaves</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">productNumberLeaves(…)</div>
+  </div>
+</div>
+<div class="func-card" id="quantileOfSorted" data-name="quantileofsorted">
+  <div class="func-name">quantileOfSorted</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quantileOfSorted(…)</div>
+  </div>
+</div>
+<div class="func-card" id="quantileOfUnsorted" data-name="quantileofunsorted">
+  <div class="func-name">quantileOfUnsorted</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quantileOfUnsorted(…)</div>
+  </div>
+</div>
+<div class="func-card" id="quantilePlan" data-name="quantileplan">
+  <div class="func-name">quantilePlan</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quantilePlan(…)</div>
+  </div>
+</div>
+<div class="func-card" id="quantilePlanFromParams" data-name="quantileplanfromparams">
+  <div class="func-name">quantilePlanFromParams</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quantilePlanFromParams(…)</div>
+  </div>
+</div>
+<div class="func-card" id="reduceExtreme" data-name="reduceextreme">
+  <div class="func-name">reduceExtreme</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">reduceExtreme(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rejectMisusedIndexedSum" data-name="rejectmisusedindexedsum">
+  <div class="func-name">rejectMisusedIndexedSum</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rejectMisusedIndexedSum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sumNumberLeaves" data-name="sumnumberleaves">
+  <div class="func-name">sumNumberLeaves</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sumNumberLeaves(…)</div>
+  </div>
+</div>
+<div class="func-card" id="typedArrayPairToNumbers" data-name="typedarraypairtonumbers">
+  <div class="func-name">typedArrayPairToNumbers</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">typedArrayPairToNumbers(…)</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-descriptive-measures">descriptive-measures <span class="cat-count">24</span></h2>
+<div class="func-card" id="acf" data-name="acf">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/a-c/acf.html">acf</a></div>
+  <div class="func-desc">Autocorrelation up to <code>nlags</code>, biased estimator (÷n, like statsmodels <code>acf</code>); <code>acf[0] = 1</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">acf(x, nlags)
+acf</div>
+  </div>
+</div>
+<div class="func-card" id="describe" data-name="describe">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/d-h/describe.html">describe</a></div>
+  <div class="func-desc">statistics</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">describe</div>
+  </div>
+</div>
+<div class="func-card" id="detrend" data-name="detrend">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/d-h/detrend.html">detrend</a></div>
+  <div class="func-desc">Remove trend: <code>'linear'</code> (default, least-squares line) or <code>'constant'</code> (mean); matches <code>scipy.signal.detrend</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">detrend(x[, type])
+detrend</div>
+  </div>
+</div>
+<div class="func-card" id="ewma" data-name="ewma">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/d-h/ewma.html">ewma</a></div>
+  <div class="func-desc">Exponentially-weighted moving average, <code>α ∈ (0,1]</code> (pandas <code>ewm(adjust=False)</code>); same length as input</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ewma(x, alpha)
+ewma</div>
+  </div>
+</div>
+<div class="func-card" id="gmean" data-name="gmean">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/d-h/gmean.html">gmean</a></div>
+  <div class="func-desc">Geometric mean <code>exp(mean(ln x))</code>; all entries must be <code>&gt; 0</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gmean(x)
+gmean</div>
+  </div>
+</div>
+<div class="func-card" id="histogram" data-name="histogram">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/d-h/histogram.html">histogram</a></div>
+  <div class="func-desc">statistics</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">histogram</div>
+  </div>
+</div>
+<div class="func-card" id="hmean" data-name="hmean">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/d-h/hmean.html">hmean</a></div>
+  <div class="func-desc">Harmonic mean <code>n / Σ(1/xᵢ)</code>; all entries must be <code>&gt; 0</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hmean(x)
+hmean</div>
+  </div>
+</div>
+<div class="func-card" id="iqr" data-name="iqr">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/i-l/iqr.html">iqr</a></div>
+  <div class="func-desc">Interquartile range <code>Q3 − Q1</code> (via <code>quantileSeq</code>)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">iqr(x)
+iqr</div>
+  </div>
+</div>
+<div class="func-card" id="kendallTau" data-name="kendalltau">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/i-l/kendallTau.html">kendallTau</a></div>
+  <div class="func-desc">statistics</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">kendallTau</div>
+  </div>
+</div>
+<div class="func-card" id="kurtosis" data-name="kurtosis">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/i-l/kurtosis.html">kurtosis</a></div>
+  <div class="func-desc">Excess kurtosis by default (SciPy <code>fisher=true</code>, subtracts 3). <code>{ fisher: false }</code> → Pearson's; <code>{ bias: false }</code> applies the sample correction</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">kurtosis(x[, opts])
+kurtosis</div>
+  </div>
+</div>
+<div class="func-card" id="moment" data-name="moment">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/m-o/moment.html">moment</a></div>
+  <div class="func-desc">k-th moment; <code>central</code> (default <code>true</code>) subtracts the mean first, else raw</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">moment(x, k[, central])
+moment</div>
+  </div>
+</div>
+<div class="func-card" id="movingAverage" data-name="movingaverage">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/m-o/movingAverage.html">movingAverage</a></div>
+  <div class="func-desc">Simple moving average over trailing window <code>w</code>; returns length <code>n − w + 1</code> (&quot;valid&quot;)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">movingAverage(x, w)
+movingAverage</div>
+  </div>
+</div>
+<div class="func-card" id="ptp" data-name="ptp">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/p-r/ptp.html">ptp</a></div>
+  <div class="func-desc">statistics</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ptp</div>
+  </div>
+</div>
+<div class="func-card" id="rankdata" data-name="rankdata">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/p-r/rankdata.html">rankdata</a></div>
+  <div class="func-desc">1-based ranks with average tie handling (SciPy <code>rankdata</code> default <code>'average'</code>)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rankdata(x)
+rankdata</div>
+  </div>
+</div>
+<div class="func-card" id="sem" data-name="sem">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/s/sem.html">sem</a></div>
+  <div class="func-desc">Standard error of the mean <code>sampleStd / √n</code> (sample std, <code>ddof=1</code>)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sem(x)
+sem</div>
+  </div>
+</div>
+<div class="func-card" id="skewness" data-name="skewness">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/s/skewness.html">skewness</a></div>
+  <div class="func-desc">Third standardized moment; population estimator by default (SciPy <code>bias=true</code>). <code>{ bias: false }</code> gives the sample-corrected G₁</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">skewness(x[, opts])
+skewness</div>
+  </div>
+</div>
+<div class="func-card" id="spearman" data-name="spearman">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/s/spearman.html">spearman</a></div>
+  <div class="func-desc">Spearman rank correlation ρ (Pearson of the ranks); captures any monotonic relationship — a monotonic non-linear pair gives ρ = 1</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">spearman(x, y)
+spearman</div>
+  </div>
+</div>
+<div class="func-card" id="trimmedMean" data-name="trimmedmean">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/t-v/trimmedMean.html">trimmedMean</a></div>
+  <div class="func-desc">statistics</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">trimmedMean</div>
+  </div>
+</div>
+<div class="func-card" id="variation" data-name="variation">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/t-v/variation.html">variation</a></div>
+  <div class="func-desc">statistics</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">variation</div>
+  </div>
+</div>
+<div class="func-card" id="weightedMean" data-name="weightedmean">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/w-z/weightedMean.html">weightedMean</a></div>
+  <div class="func-desc">Weighted mean <code>Σwx / Σw</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">weightedMean(x, w)
+weightedMean</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number[], number[]</span></span></div>
+</div>
+<div class="func-card" id="weightedMedian" data-name="weightedmedian">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/w-z/weightedMedian.html">weightedMedian</a></div>
+  <div class="func-desc">Lower weighted median (first sorted <code>x</code> whose cumulative weight reaches <code>Σw/2</code>)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">weightedMedian(x, w)
+weightedMedian</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number[], number[]</span></span></div>
+</div>
+<div class="func-card" id="weightedQuantile" data-name="weightedquantile">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/w-z/weightedQuantile.html">weightedQuantile</a></div>
+  <div class="func-desc">Lower weighted quantile, same rule at <code>p·Σw</code>; zero-weight points are never returned</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">weightedQuantile(x, w, p)
+weightedQuantile</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number[], number[]</span></span></div>
+</div>
+<div class="func-card" id="weightedVariance" data-name="weightedvariance">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/w-z/weightedVariance.html">weightedVariance</a></div>
+  <div class="func-desc"><code>ddof: 0</code> (default) is <code>Σw(x−m)² / Σw</code>; <code>ddof: 1</code> divides by <code>Σw − Σw²/Σw</code> (reliability weights)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">weightedVariance(x, w[, { ddof }])
+weightedVariance</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number[], number[]</span></span></div>
+</div>
+<div class="func-card" id="zscore" data-name="zscore">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/w-z/zscore.html">zscore</a></div>
+  <div class="func-desc">Per-element <code>(xᵢ − mean) / std</code> using population std (SciPy <code>zscore</code> default, <code>ddof=0</code>)</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">zscore(x)
+zscore</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

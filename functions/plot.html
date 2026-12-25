@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@danielsimonjr/mathts-plot — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-plot</div>
+  <h1><span>@danielsimonjr/mathts-plot</span> (33)</h1>
+  <p class="cat-desc">Headless SVG/TikZ 2D/3D plotting</p>
+</header>
+
+<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-plot..." oninput="filterFuncs()">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">22</span></h2>
+<div class="func-card" id="bar" data-name="bar">
+  <div class="func-name">bar</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="bodePlot" data-name="bodeplot">
+  <div class="func-name">bodePlot</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bodePlot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="contour" data-name="contour">
+  <div class="func-name">contour</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">contour(…)</div>
+  </div>
+</div>
+<div class="func-card" id="curve3d" data-name="curve3d">
+  <div class="func-name">curve3d</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">curve3d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="errorbar" data-name="errorbar">
+  <div class="func-name">errorbar</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">errorbar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="graphPlot" data-name="graphplot">
+  <div class="func-name">graphPlot</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">graphPlot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="heatmap" data-name="heatmap">
+  <div class="func-name">heatmap</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">heatmap(…)</div>
+  </div>
+</div>
+<div class="func-card" id="line" data-name="line">
+  <div class="func-name">line</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">line(…)</div>
+  </div>
+</div>
+<div class="func-card" id="nicholsPlot" data-name="nicholsplot">
+  <div class="func-name">nicholsPlot</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nicholsPlot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="nyquistPlot" data-name="nyquistplot">
+  <div class="func-name">nyquistPlot</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nyquistPlot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="overlay" data-name="overlay">
+  <div class="func-name">overlay</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">overlay(…)</div>
+  </div>
+</div>
+<div class="func-card" id="plot" data-name="plot">
+  <div class="func-name">plot</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">plot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="polar" data-name="polar">
+  <div class="func-name">polar</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">polar(…)</div>
+  </div>
+</div>
+<div class="func-card" id="poleZeroPlot" data-name="polezeroplot">
+  <div class="func-name">poleZeroPlot</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">poleZeroPlot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="quiver" data-name="quiver">
+  <div class="func-name">quiver</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quiver(…)</div>
+  </div>
+</div>
+<div class="func-card" id="scatter" data-name="scatter">
+  <div class="func-name">scatter</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">scatter(…)</div>
+  </div>
+</div>
+<div class="func-card" id="scatter3d" data-name="scatter3d">
+  <div class="func-name">scatter3d</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">scatter3d(…)</div>
+  </div>
+</div>
+<div class="func-card" id="surface" data-name="surface">
+  <div class="func-name">surface</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">surface(…)</div>
+  </div>
+</div>
+<div class="func-card" id="toTikZ" data-name="totikz">
+  <div class="func-name">toTikZ</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toTikZ(…)</div>
+  </div>
+</div>
+<div class="func-card" id="update" data-name="update">
+  <div class="func-name">update</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">update(…)</div>
+  </div>
+</div>
+<div class="func-card" id="VERSION" data-name="version">
+  <div class="func-name">VERSION</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VERSION(…)</div>
+  </div>
+</div>
+<div class="func-card" id="viridis" data-name="viridis">
+  <div class="func-name">viridis</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">viridis(…)</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-control">control <span class="cat-count">1</span></h2>
+<div class="func-card" id="step" data-name="step">
+  <div class="func-name">step</div>
+  <div class="func-desc">control</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">step</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-descriptive-measures">descriptive-measures <span class="cat-count">1</span></h2>
+<div class="func-card" id="histogram" data-name="histogram">
+  <div class="func-name"><a href="../reference/functions/statistics/descriptive-measures/d-h/histogram.html">histogram</a></div>
+  <div class="func-desc">statistics</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">histogram</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-numeric">numeric <span class="cat-count">2</span></h2>
+<div class="func-card" id="createMesh" data-name="createmesh">
+  <div class="func-name">createMesh</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createMesh</div>
+  </div>
+</div>
+<div class="func-card" id="createSpace" data-name="createspace">
+  <div class="func-name">createSpace</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createSpace</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-shapes">shapes <span class="cat-count">7</span></h2>
+<div class="func-card" id="area" data-name="area">
+  <div class="func-name"><a href="../reference/functions/geometry/shapes/a-n/area.html">area</a></div>
+  <div class="func-desc">Area of a shape</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">area(shape)
+area</div>
+  </div>
+</div>
+<div class="func-card" id="cyl2xyz" data-name="cyl2xyz">
+  <div class="func-name"><a href="../reference/functions/geometry/shapes/a-n/cyl2xyz.html">cyl2xyz</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">cyl2xyz</div>
+  </div>
+</div>
+<div class="func-card" id="pol2xy" data-name="pol2xy">
+  <div class="func-name"><a href="../reference/functions/geometry/shapes/p-x/pol2xy.html">pol2xy</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pol2xy</div>
+  </div>
+</div>
+<div class="func-card" id="sph2xyz" data-name="sph2xyz">
+  <div class="func-name"><a href="../reference/functions/geometry/shapes/p-x/sph2xyz.html">sph2xyz</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sph2xyz</div>
+  </div>
+</div>
+<div class="func-card" id="xy2pol" data-name="xy2pol">
+  <div class="func-name"><a href="../reference/functions/geometry/shapes/p-x/xy2pol.html">xy2pol</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">xy2pol</div>
+  </div>
+</div>
+<div class="func-card" id="xyz2cyl" data-name="xyz2cyl">
+  <div class="func-name"><a href="../reference/functions/geometry/shapes/p-x/xyz2cyl.html">xyz2cyl</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">xyz2cyl</div>
+  </div>
+</div>
+<div class="func-card" id="xyz2sph" data-name="xyz2sph">
+  <div class="func-name"><a href="../reference/functions/geometry/shapes/p-x/xyz2sph.html">xyz2sph</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">xyz2sph</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

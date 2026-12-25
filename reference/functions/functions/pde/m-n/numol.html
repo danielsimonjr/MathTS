@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>numol — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">pde</a> &rsaquo; numol</div>
+</header>
+<h1>numol</h1>
+<p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions"><code>@danielsimonjr/mathts-functions</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/functions/src/pde/pde-solvers/numol-pdesolve.ts"><code>functions/src/pde/pde-solvers/numol-pdesolve.ts</code></a></p>
+<p><strong>Surfaces:</strong> functions export</p>
+<p><strong>Usage</strong></p>
+<pre><code class="language-ts">numol(options: NumolOptions): NumolResult
+numol(xEndpts: readonly [number, number], xPts: number, tEndpts: readonly [number, number], tPts: number, numPDE: number, numPAE: number, pdeFn: NumolOptions['pdeFn'], bcLeft: NumolBCEntry | NumolBCEntry[], bcRight: NumolBCEntry | NumolBCEntr...
+numol(arg0: NumolOptions | readonly [number, number], xPtsArg?: number, tEndptsArg?: readonly [number, number], tPtsArg?: number, numPDEArg?: number, numPAEArg?: number, pdeFnArg?: NumolOptions['pdeFn'], bcLeftArg?: NumolBCEntry | NumolBCEntr...</code></pre>
+<p><strong>See Also:</strong> <a href="../p-r/pdesolve.html"><code>pdesolve</code></a></p>
+<p>Mathcad-compatible method-of-lines solver for 1-D PDE/PDAE systems.</p>
+<h2>Details</h2>
+<ul><li><code>numol(options)</code> evolves <code>numPDE</code> parabolic or hyperbolic PDEs plus <code>numPAE</code> coupled algebraic constraints on <code>[xEndpts, tEndpts]</code> grids: <code>pdeFn(x, t, u, ux, uxx)[k]</code> is <code>∂u_k/∂t</code> for <code>k &lt; numPDE</code> and the algebraic constraint <code>0 = rhs[k]</code> afterwards.</li><li>Boundary conditions are one <code>NumolBCEntry</code> per component per side — <code>{ type: 'dirichlet' | 'neumann' | 'robin', value, alpha?, beta? }</code> — and <code>icFn(x)</code> seeds the state; a second positional overload accepts the same fields as flat arguments.</li><li>Hyperbolic second-order equations are reduced automatically to the first-order system <code>[u, u_t]</code>.</li><li>The result <code>{ x, t, u, components, numPDE, numPAE }</code> also carries smooth callable evaluators.</li></ul>
+<h2>Examples</h2>
+<h3>Basic Examples</h3>
+<pre><code class="language-ts">const r = numol({
+  xEndpts: [0, 1],
+  xPts: 11,
+  tEndpts: [0, 0.1],
+  tPts: 6,
+  numPDE: 1,
+  numPAE: 0,
+  pdeFn: (x, t, u, ux) =&gt; [ux, 0.5],
+  bcLeft: { type: 'dirichlet', value: 0 },
+  bcRight: { type: 'dirichlet', value: 0 },
+  icFn: () =&gt; 0,
+});
+Object.keys(r).join(','); // =&gt; 'x,t,u,components,numPDE,numPAE'</code></pre>
+<h2>See Also</h2>
+<p><a href="../p-r/pdesolve.html"><code>pdesolve</code></a> is the higher-level wrapper, and <a href="../p-r/pdepe.html"><code>pdepe</code></a> is the finite-volume counterpart.</p>
+</div>
+</body>
+</html>

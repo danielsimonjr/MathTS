@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AffineTransform — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">transforms</a> &rsaquo; AffineTransform</div>
+</header>
+<h1>AffineTransform</h1>
+<p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-geometry"><code>@danielsimonjr/mathts-geometry</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/geometry/src/transforms/affine-transforms.ts"><code>geometry/src/transforms/affine-transforms.ts</code></a></p>
+<p><strong>Surfaces:</strong> functions export</p>
+<p><strong>Usage</strong></p>
+<pre><code class="language-ts">AffineTransform(matrixOrPair: readonly (readonly number[])[] | readonly [readonly (readonly number[])[], readonly number[]], vector?: readonly number[]): GeometricTransform</code></pre>
+<p><strong>See Also:</strong> <a href="../q-t/ScalingTransform.html"><code>ScalingTransform</code></a> · <a href="../q-t/TranslationTransform.html"><code>TranslationTransform</code></a></p>
+<p>Constructs the affine map <code>x -&gt; A·x + b</code> in any dimension.</p>
+<h2>Details</h2>
+<ul><li><code>AffineTransform(matrix, vector?)</code> takes a square <code>d × d</code> matrix and an optional <code>d</code>-vector (default zero); the Mathematica tuple form <code>AffineTransform([matrix, vector])</code> is accepted too.</li><li>The returned object carries <code>kind</code>, <code>dimension</code>, <code>matrix</code> (row-major 2-D), <code>vector</code>, and the methods <code>apply</code> (point or point list), <code>homogeneousMatrix()</code> (<code>[[A, b], [0, 1]]</code>), <code>determinant()</code>, <code>inverse()</code> and <code>compose(other)</code>.</li><li><code>compose(t)</code> composes <code>this</code> after <code>t</code> — <code>t</code> is applied first. Mixing dimensions throws.</li><li><code>inverse()</code> throws on a singular linear part.</li></ul>
+<h2>Examples</h2>
+<h3>Basic Examples</h3>
+<pre><code class="language-ts">const t = AffineTransform(
+  [
+    [2, 0],
+    [0, 2],
+  ],
+  [1, -1]
+);
+t.apply([0, 0]); // =&gt; [1, -1]</code></pre>
+<h3>Scope</h3>
+<pre><code class="language-ts">AffineTransform([
+  [
+    [2, 0],
+    [0, 2],
+  ],
+  [1, -1],
+]).apply([0, 0]); // =&gt; [1, -1]</code></pre>
+<p>The Mathematica <code>[matrix, vector]</code> tuple form matches the two-argument call.</p>
+<h3>Properties &amp; Relations</h3>
+<pre><code class="language-ts">const t = AffineTransform(
+  [
+    [2, 0],
+    [0, 2],
+  ],
+  [1, -1]
+);
+t.compose(TranslationTransform([1, -1])).apply([0, 0]); // =&gt; [3, -3]</code></pre>
+<p><code>t.compose(u)</code> applies <code>u</code> first, then <code>t</code>.</p>
+<h3>Possible Issues</h3>
+<ul><li>A singular linear part makes <code>inverse()</code> throw.</li></ul>
+<h2>See Also</h2>
+<p><code>ScalingTransform</code> and <code>TranslationTransform</code> are the specialized constructors; <code>ReflectionTransform</code> and <code>ShearingTransform</code> build affine maps from geometric intent.</p>
+</div>
+</body>
+</html>

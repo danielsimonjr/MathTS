@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>@danielsimonjr/mathts-core — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 600; }
+h1 span { color: var(--accent); }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.cat-desc { color: var(--text2); margin-top: 0.5rem; }
+.cat-count { color: var(--text2); font-size: 0.75rem; font-weight: 400; }
+.func-card { background: var(--bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 1.25rem; margin-bottom: 1rem; }
+.func-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.func-name { font-size: 1.15rem; font-weight: 700; color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.func-name a { color: inherit; }
+.func-desc { margin: 0.5rem 0; color: var(--text); }
+.func-section { margin-top: 0.75rem; }
+.func-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+.example { background: var(--code-bg); border: 1px solid var(--border); padding: 10px; border-radius: 0.8em; font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; font-size: 0.875rem; margin-top: 0.25rem; color: var(--text); white-space: pre-wrap; }
+.meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem; margin-top: 0.5rem; }
+.meta .k { color: var(--text2); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; margin-right: 0.35rem; }
+.types { color: var(--purple); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.accel { color: var(--orange); font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+.undocumented { color: var(--text2); font-style: italic; }
+.prose { color: var(--text2); }
+h2.cat-heading { font-size: 1.2rem; margin: 1.75rem 0 0.75rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../index.html">MathTS Reference</a> &rsaquo; @danielsimonjr/mathts-core</div>
+  <h1><span>@danielsimonjr/mathts-core</span> (320)</h1>
+  <p class="cat-desc">Core types: Complex, Fraction, BigNumber</p>
+</header>
+
+<input type="text" class="search-box" id="search" placeholder="Filter @danielsimonjr/mathts-core..." oninput="filterFuncs()">
+<h2 class="cat-heading" id="cat--root-">(root) <span class="cat-count">144</span></h2>
+<div class="func-card" id="addExactScales" data-name="addexactscales">
+  <div class="func-name">addExactScales</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">addExactScales(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ALL_UNITS" data-name="all_units">
+  <div class="func-name">ALL_UNITS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ALL_UNITS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="AMBIGUOUS_UNIT_SPELLINGS" data-name="ambiguous_unit_spellings">
+  <div class="func-name">AMBIGUOUS_UNIT_SPELLINGS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">AMBIGUOUS_UNIT_SPELLINGS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="AmbiguousUnitError" data-name="ambiguousuniterror">
+  <div class="func-name">AmbiguousUnitError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">AmbiguousUnitError(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BASE_UNITS" data-name="base_units">
+  <div class="func-name">BASE_UNITS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BASE_UNITS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BEST_PREFIXES" data-name="best_prefixes">
+  <div class="func-name">BEST_PREFIXES</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BEST_PREFIXES(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BIGNUMBER_E" data-name="bignumber_e">
+  <div class="func-name">BIGNUMBER_E</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BIGNUMBER_E(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BIGNUMBER_LN10" data-name="bignumber_ln10">
+  <div class="func-name">BIGNUMBER_LN10</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BIGNUMBER_LN10(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BIGNUMBER_LN2" data-name="bignumber_ln2">
+  <div class="func-name">BIGNUMBER_LN2</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BIGNUMBER_LN2(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BIGNUMBER_NEG_ONE" data-name="bignumber_neg_one">
+  <div class="func-name">BIGNUMBER_NEG_ONE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BIGNUMBER_NEG_ONE(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BIGNUMBER_ONE" data-name="bignumber_one">
+  <div class="func-name">BIGNUMBER_ONE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BIGNUMBER_ONE(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BIGNUMBER_PI" data-name="bignumber_pi">
+  <div class="func-name">BIGNUMBER_PI</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BIGNUMBER_PI(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BIGNUMBER_TEN" data-name="bignumber_ten">
+  <div class="func-name">BIGNUMBER_TEN</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BIGNUMBER_TEN(…)</div>
+  </div>
+</div>
+<div class="func-card" id="BIGNUMBER_ZERO" data-name="bignumber_zero">
+  <div class="func-name">BIGNUMBER_ZERO</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BIGNUMBER_ZERO(…)</div>
+  </div>
+</div>
+<div class="func-card" id="binaryExactScale" data-name="binaryexactscale">
+  <div class="func-name">binaryExactScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">binaryExactScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="boxMuller" data-name="boxmuller">
+  <div class="func-name">boxMuller</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">boxMuller(…)</div>
+  </div>
+</div>
+<div class="func-card" id="clearExactScaleNumberCache" data-name="clearexactscalenumbercache">
+  <div class="func-name">clearExactScaleNumberCache</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">clearExactScaleNumberCache(…)</div>
+  </div>
+</div>
+<div class="func-card" id="COMPLEX_NEG_ONE" data-name="complex_neg_one">
+  <div class="func-name">COMPLEX_NEG_ONE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">COMPLEX_NEG_ONE(…)</div>
+  </div>
+</div>
+<div class="func-card" id="COMPLEX_ONE" data-name="complex_one">
+  <div class="func-name">COMPLEX_ONE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">COMPLEX_ONE(…)</div>
+  </div>
+</div>
+<div class="func-card" id="COMPLEX_ZERO" data-name="complex_zero">
+  <div class="func-name">COMPLEX_ZERO</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">COMPLEX_ZERO(…)</div>
+  </div>
+</div>
+<div class="func-card" id="create" data-name="create">
+  <div class="func-name">create</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">create</div>
+  </div>
+</div>
+<div class="func-card" id="createFactory" data-name="createfactory">
+  <div class="func-name">createFactory</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createFactory(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createIndexError" data-name="createindexerror">
+  <div class="func-name">createIndexError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createIndexError(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createMathTSTyped" data-name="createmathtstyped">
+  <div class="func-name">createMathTSTyped</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createMathTSTyped(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createRangeClass" data-name="createrangeclass">
+  <div class="func-name">createRangeClass</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createRangeClass(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createSeededRng" data-name="createseededrng">
+  <div class="func-name">createSeededRng</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createSeededRng(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createSeededRngFromState" data-name="createseededrngfromstate">
+  <div class="func-name">createSeededRngFromState</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createSeededRngFromState(…)</div>
+  </div>
+</div>
+<div class="func-card" id="createTypedFunction" data-name="createtypedfunction">
+  <div class="func-name">createTypedFunction</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">createTypedFunction(…)</div>
+  </div>
+</div>
+<div class="func-card" id="decimalExactScale" data-name="decimalexactscale">
+  <div class="func-name">decimalExactScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">decimalExactScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DEFAULT_CONFIG" data-name="default_config">
+  <div class="func-name">DEFAULT_CONFIG</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DEFAULT_CONFIG(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DERIVED_UNITS" data-name="derived_units">
+  <div class="func-name">DERIVED_UNITS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DERIVED_UNITS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="dim" data-name="dim">
+  <div class="func-name">dim</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">dim(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DimensionError" data-name="dimensionerror">
+  <div class="func-name">DimensionError</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DimensionError</div>
+  </div>
+</div>
+<div class="func-card" id="DIMENSIONLESS" data-name="dimensionless">
+  <div class="func-name">DIMENSIONLESS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DIMENSIONLESS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DimensionMismatchError" data-name="dimensionmismatcherror">
+  <div class="func-name">DimensionMismatchError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DimensionMismatchError(…)</div>
+  </div>
+</div>
+<div class="func-card" id="divideByScale" data-name="dividebyscale">
+  <div class="func-name">divideByScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">divideByScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="divideExactScales" data-name="divideexactscales">
+  <div class="func-name">divideExactScales</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">divideExactScales(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DomainError" data-name="domainerror">
+  <div class="func-name">DomainError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DomainError(…)</div>
+  </div>
+</div>
+<div class="func-card" id="Dual" data-name="dual">
+  <div class="func-name">Dual</div>
+  <div class="func-desc"><span class="prose"><strong>Automatic differentiation</strong>: forward-mode AD over the plain functions surface via the <code>Dual</code> number type — <code>derivativeAt((x) =&gt; multiply(sin(x), x), 2)</code> differentiates any expression built from the overloaded elementary functions exactly (see <code>derivativeAt</code> / <code>valueAndDerivativeAt</code> / <code>gradientAt</code>). For…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Dual(…)</div>
+  </div>
+</div>
+<div class="func-card" id="DUAL_UNARY_RULES" data-name="dual_unary_rules">
+  <div class="func-name">DUAL_UNARY_RULES</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">DUAL_UNARY_RULES(…)</div>
+  </div>
+</div>
+<div class="func-card" id="e" data-name="e">
+  <div class="func-name">e</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">e</div>
+  </div>
+</div>
+<div class="func-card" id="E" data-name="e">
+  <div class="func-name">E</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">E</div>
+  </div>
+</div>
+<div class="func-card" id="ERROR_CODES" data-name="error_codes">
+  <div class="func-name">ERROR_CODES</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ERROR_CODES(…)</div>
+  </div>
+</div>
+<div class="func-card" id="exactScaleNumberCacheSize" data-name="exactscalenumbercachesize">
+  <div class="func-name">exactScaleNumberCacheSize</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exactScaleNumberCacheSize(…)</div>
+  </div>
+</div>
+<div class="func-card" id="exactScaleOf" data-name="exactscaleof">
+  <div class="func-name">exactScaleOf</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exactScaleOf(…)</div>
+  </div>
+</div>
+<div class="func-card" id="exactScalesEqual" data-name="exactscalesequal">
+  <div class="func-name">exactScalesEqual</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exactScalesEqual(…)</div>
+  </div>
+</div>
+<div class="func-card" id="exactScaleToNumber" data-name="exactscaletonumber">
+  <div class="func-name">exactScaleToNumber</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exactScaleToNumber(…)</div>
+  </div>
+</div>
+<div class="func-card" id="extrema" data-name="extrema">
+  <div class="func-name">extrema</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">extrema(…)</div>
+  </div>
+</div>
+<div class="func-card" id="factory" data-name="factory">
+  <div class="func-name">factory</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">factory</div>
+  </div>
+</div>
+<div class="func-card" id="formatErrorMessage" data-name="formaterrormessage">
+  <div class="func-name">formatErrorMessage</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">formatErrorMessage(…)</div>
+  </div>
+</div>
+<div class="func-card" id="formatExactScale" data-name="formatexactscale">
+  <div class="func-name">formatExactScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">formatExactScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="FRACTION_HALF" data-name="fraction_half">
+  <div class="func-name">FRACTION_HALF</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FRACTION_HALF(…)</div>
+  </div>
+</div>
+<div class="func-card" id="FRACTION_NEG_ONE" data-name="fraction_neg_one">
+  <div class="func-name">FRACTION_NEG_ONE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FRACTION_NEG_ONE(…)</div>
+  </div>
+</div>
+<div class="func-card" id="FRACTION_ONE" data-name="fraction_one">
+  <div class="func-name">FRACTION_ONE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FRACTION_ONE(…)</div>
+  </div>
+</div>
+<div class="func-card" id="FRACTION_QUARTER" data-name="fraction_quarter">
+  <div class="func-name">FRACTION_QUARTER</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FRACTION_QUARTER(…)</div>
+  </div>
+</div>
+<div class="func-card" id="FRACTION_THIRD" data-name="fraction_third">
+  <div class="func-name">FRACTION_THIRD</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FRACTION_THIRD(…)</div>
+  </div>
+</div>
+<div class="func-card" id="FRACTION_ZERO" data-name="fraction_zero">
+  <div class="func-name">FRACTION_ZERO</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FRACTION_ZERO(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fromSiDimensions" data-name="fromsidimensions">
+  <div class="func-name">fromSiDimensions</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fromSiDimensions(…)</div>
+  </div>
+</div>
+<div class="func-card" id="fromSiDimensionVector" data-name="fromsidimensionvector">
+  <div class="func-name">fromSiDimensionVector</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fromSiDimensionVector(…)</div>
+  </div>
+</div>
+<div class="func-card" id="FunctionRegistry" data-name="functionregistry">
+  <div class="func-name">FunctionRegistry</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">FunctionRegistry(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getPrefix" data-name="getprefix">
+  <div class="func-name">getPrefix</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getPrefix(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getUnitPrefix" data-name="getunitprefix">
+  <div class="func-name">getUnitPrefix</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getUnitPrefix(…)</div>
+  </div>
+</div>
+<div class="func-card" id="getUnitRow" data-name="getunitrow">
+  <div class="func-name">getUnitRow</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getUnitRow(…)</div>
+  </div>
+</div>
+<div class="func-card" id="I" data-name="i">
+  <div class="func-name">I</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">I(…)</div>
+  </div>
+</div>
+<div class="func-card" id="IndexError" data-name="indexerror">
+  <div class="func-name">IndexError</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">IndexError</div>
+  </div>
+</div>
+<div class="func-card" id="initTypedWasm" data-name="inittypedwasm">
+  <div class="func-name">initTypedWasm</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">initTypedWasm(…)</div>
+  </div>
+</div>
+<div class="func-card" id="irrationalPower" data-name="irrationalpower">
+  <div class="func-name">irrationalPower</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">irrationalPower(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isDeterministic" data-name="isdeterministic">
+  <div class="func-name">isDeterministic</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isDeterministic(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isDual" data-name="isdual">
+  <div class="func-name">isDual</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isDual(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isErrorCode" data-name="iserrorcode">
+  <div class="func-name">isErrorCode</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isErrorCode(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isMathError" data-name="ismatherror">
+  <div class="func-name">isMathError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isMathError(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isRationalScale" data-name="isrationalscale">
+  <div class="func-name">isRationalScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isRationalScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isTypedWasmAvailable" data-name="istypedwasmavailable">
+  <div class="func-name">isTypedWasmAvailable</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isTypedWasmAvailable(…)</div>
+  </div>
+</div>
+<div class="func-card" id="isUnitValue" data-name="isunitvalue">
+  <div class="func-name">isUnitValue</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isUnitValue(…)</div>
+  </div>
+</div>
+<div class="func-card" id="LN2_EXACT_SCALE" data-name="ln2_exact_scale">
+  <div class="func-name">LN2_EXACT_SCALE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LN2_EXACT_SCALE(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MACHINE_EPSILON" data-name="machine_epsilon">
+  <div class="func-name">MACHINE_EPSILON</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MACHINE_EPSILON(…)</div>
+  </div>
+</div>
+<div class="func-card" id="math" data-name="math">
+  <div class="func-name">math</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">math(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MathError" data-name="matherror">
+  <div class="func-name">MathError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MathError(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MATHTS_CONVERSIONS" data-name="mathts_conversions">
+  <div class="func-name">MATHTS_CONVERSIONS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MATHTS_CONVERSIONS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MATHTS_TYPES" data-name="mathts_types">
+  <div class="func-name">MATHTS_TYPES</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MATHTS_TYPES(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mathTyped" data-name="mathtyped">
+  <div class="func-name">mathTyped</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mathTyped(…)</div>
+  </div>
+</div>
+<div class="func-card" id="MAX_UNIT_STRING_LENGTH" data-name="max_unit_string_length">
+  <div class="func-name">MAX_UNIT_STRING_LENGTH</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MAX_UNIT_STRING_LENGTH(…)</div>
+  </div>
+</div>
+<div class="func-card" id="mulberry32" data-name="mulberry32">
+  <div class="func-name">mulberry32</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mulberry32(…)</div>
+  </div>
+</div>
+<div class="func-card" id="multiplyExactScales" data-name="multiplyexactscales">
+  <div class="func-name">multiplyExactScales</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">multiplyExactScales(…)</div>
+  </div>
+</div>
+<div class="func-card" id="NAMED_IRRATIONALS" data-name="named_irrationals">
+  <div class="func-name">NAMED_IRRATIONALS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NAMED_IRRATIONALS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="NAMED_SCALES" data-name="named_scales">
+  <div class="func-name">NAMED_SCALES</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NAMED_SCALES(…)</div>
+  </div>
+</div>
+<div class="func-card" id="namedExactScale" data-name="namedexactscale">
+  <div class="func-name">namedExactScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">namedExactScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="namedIrrationalScale" data-name="namedirrationalscale">
+  <div class="func-name">namedIrrationalScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">namedIrrationalScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="neumaierCumsum" data-name="neumaiercumsum">
+  <div class="func-name">neumaierCumsum</div>
+  <div class="func-desc"><span class="prose">The primitives are exported from <code>@danielsimonjr/mathts-core</code> (<code>pairwiseSum</code>, <code>neumaierSum</code>, <code>norm2</code>, <code>pairwiseDot</code>, <code>scaledDistance</code>, <code>neumaierCumsum</code>) if you need them directly.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">neumaierCumsum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="neumaierSum" data-name="neumaiersum">
+  <div class="func-name">neumaierSum</div>
+  <div class="func-desc"><span class="prose">The primitives are exported from <code>@danielsimonjr/mathts-core</code> (<code>pairwiseSum</code>, <code>neumaierSum</code>, <code>norm2</code>, <code>pairwiseDot</code>, <code>scaledDistance</code>, <code>neumaierCumsum</code>) if you need them directly.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">neumaierSum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="NumericError" data-name="numericerror">
+  <div class="func-name">NumericError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NumericError(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ObjectWrappingMap" data-name="objectwrappingmap">
+  <div class="func-name">ObjectWrappingMap</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ObjectWrappingMap(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pairwiseDot" data-name="pairwisedot">
+  <div class="func-name">pairwiseDot</div>
+  <div class="func-desc"><span class="prose">The primitives are exported from <code>@danielsimonjr/mathts-core</code> (<code>pairwiseSum</code>, <code>neumaierSum</code>, <code>norm2</code>, <code>pairwiseDot</code>, <code>scaledDistance</code>, <code>neumaierCumsum</code>) if you need them directly.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pairwiseDot(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pairwiseDotChecked" data-name="pairwisedotchecked">
+  <div class="func-name">pairwiseDotChecked</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pairwiseDotChecked(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pairwiseSum" data-name="pairwisesum">
+  <div class="func-name">pairwiseSum</div>
+  <div class="func-desc"><span class="prose">The primitives are exported from <code>@danielsimonjr/mathts-core</code> (<code>pairwiseSum</code>, <code>neumaierSum</code>, <code>norm2</code>, <code>pairwiseDot</code>, <code>scaledDistance</code>, <code>neumaierCumsum</code>) if you need them directly.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pairwiseSum(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pairwiseSumChecked" data-name="pairwisesumchecked">
+  <div class="func-name">pairwiseSumChecked</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pairwiseSumChecked(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ParseError" data-name="parseerror">
+  <div class="func-name">ParseError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ParseError(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PartitionedMap" data-name="partitionedmap">
+  <div class="func-name">PartitionedMap</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PartitionedMap(…)</div>
+  </div>
+</div>
+<div class="func-card" id="PHI" data-name="phi">
+  <div class="func-name">PHI</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PHI(…)</div>
+  </div>
+</div>
+<div class="func-card" id="pi" data-name="pi">
+  <div class="func-name">pi</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pi</div>
+  </div>
+</div>
+<div class="func-card" id="PI" data-name="pi">
+  <div class="func-name">PI</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PI</div>
+  </div>
+</div>
+<div class="func-card" id="PI_EXACT_SCALE" data-name="pi_exact_scale">
+  <div class="func-name">PI_EXACT_SCALE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">PI_EXACT_SCALE(…)</div>
+  </div>
+</div>
+<div class="func-card" id="powerExactScale" data-name="powerexactscale">
+  <div class="func-name">powerExactScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">powerExactScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="powerOfTwoBelow" data-name="poweroftwobelow">
+  <div class="func-name">powerOfTwoBelow</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">powerOfTwoBelow(…)</div>
+  </div>
+</div>
+<div class="func-card" id="powerOfTwoScaleOf" data-name="poweroftwoscaleof">
+  <div class="func-name">powerOfTwoScaleOf</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">powerOfTwoScaleOf(…)</div>
+  </div>
+</div>
+<div class="func-card" id="Range" data-name="range">
+  <div class="func-name">Range</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Range</div>
+  </div>
+</div>
+<div class="func-card" id="ratioExactScale" data-name="ratioexactscale">
+  <div class="func-name">ratioExactScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ratioExactScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rationalPow" data-name="rationalpow">
+  <div class="func-name">rationalPow</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rationalPow(…)</div>
+  </div>
+</div>
+<div class="func-card" id="readScaleExpression" data-name="readscaleexpression">
+  <div class="func-name">readScaleExpression</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">readScaleExpression(…)</div>
+  </div>
+</div>
+<div class="func-card" id="readUnitScale" data-name="readunitscale">
+  <div class="func-name">readUnitScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">readUnitScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="REFUSED_UNIT_SPELLINGS" data-name="refused_unit_spellings">
+  <div class="func-name">REFUSED_UNIT_SPELLINGS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">REFUSED_UNIT_SPELLINGS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="registerNativeTypes" data-name="registernativetypes">
+  <div class="func-name">registerNativeTypes</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">registerNativeTypes(…)</div>
+  </div>
+</div>
+<div class="func-card" id="registry" data-name="registry">
+  <div class="func-name">registry</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">registry(…)</div>
+  </div>
+</div>
+<div class="func-card" id="ROOT_SAFE_MIN" data-name="root_safe_min">
+  <div class="func-name">ROOT_SAFE_MIN</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ROOT_SAFE_MIN(…)</div>
+  </div>
+</div>
+<div class="func-card" id="rowMajorStrides" data-name="rowmajorstrides">
+  <div class="func-name">rowMajorStrides</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">rowMajorStrides(…)</div>
+  </div>
+</div>
+<div class="func-card" id="scaledDistance" data-name="scaleddistance">
+  <div class="func-name">scaledDistance</div>
+  <div class="func-desc"><span class="prose">The primitives are exported from <code>@danielsimonjr/mathts-core</code> (<code>pairwiseSum</code>, <code>neumaierSum</code>, <code>norm2</code>, <code>pairwiseDot</code>, <code>scaledDistance</code>, <code>neumaierCumsum</code>) if you need them directly.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">scaledDistance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="scaleForVariance" data-name="scaleforvariance">
+  <div class="func-name">scaleForVariance</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">scaleForVariance(…)</div>
+  </div>
+</div>
+<div class="func-card" id="setDeterministic" data-name="setdeterministic">
+  <div class="func-name">setDeterministic</div>
+  <div class="func-desc"><span class="prose"><strong>Per-call override.</strong> <code>enableGpu()</code> is process-global state — any dependency could flip it. Pass <code>{ gpu: true | false }</code> as the <strong>last</strong> argument — third for <code>fuseUnaryChainAsync</code> / <code>elementwiseChainGpuDispatch</code>, fourth for <code>fuseUnaryChainReduceAsync</code> / <code>elementwiseChainReduceGpuDispatch</code> / <code>fftGpuDispatch</code> — to…</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">setDeterministic(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SI_DIMENSION_LENGTH" data-name="si_dimension_length">
+  <div class="func-name">SI_DIMENSION_LENGTH</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SI_DIMENSION_LENGTH(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SI_PREFIXES" data-name="si_prefixes">
+  <div class="func-name">SI_PREFIXES</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SI_PREFIXES(…)</div>
+  </div>
+</div>
+<div class="func-card" id="SQUARES_SAFE_MIN" data-name="squares_safe_min">
+  <div class="func-name">SQUARES_SAFE_MIN</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SQUARES_SAFE_MIN(…)</div>
+  </div>
+</div>
+<div class="func-card" id="squareSumsKeepDigits" data-name="squaresumskeepdigits">
+  <div class="func-name">squareSumsKeepDigits</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">squareSumsKeepDigits(…)</div>
+  </div>
+</div>
+<div class="func-card" id="stdFromSquaredDeviations" data-name="stdfromsquareddeviations">
+  <div class="func-name">stdFromSquaredDeviations</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">stdFromSquaredDeviations(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sumSquaredDeviations" data-name="sumsquareddeviations">
+  <div class="func-name">sumSquaredDeviations</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sumSquaredDeviations(…)</div>
+  </div>
+</div>
+<div class="func-card" id="sumSquaredDeviationsChecked" data-name="sumsquareddeviationschecked">
+  <div class="func-name">sumSquaredDeviationsChecked</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">sumSquaredDeviationsChecked(…)</div>
+  </div>
+</div>
+<div class="func-card" id="tau" data-name="tau">
+  <div class="func-name">tau</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tau</div>
+  </div>
+</div>
+<div class="func-card" id="TAU" data-name="tau">
+  <div class="func-name">TAU</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">TAU(…)</div>
+  </div>
+</div>
+<div class="func-card" id="toSiDimensions" data-name="tosidimensions">
+  <div class="func-name">toSiDimensions</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toSiDimensions(…)</div>
+  </div>
+</div>
+<div class="func-card" id="toSiDimensionVector" data-name="tosidimensionvector">
+  <div class="func-name">toSiDimensionVector</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toSiDimensionVector(…)</div>
+  </div>
+</div>
+<div class="func-card" id="typed" data-name="typed">
+  <div class="func-name">typed</div>
+  <div class="func-desc">compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">typed</div>
+  </div>
+</div>
+<div class="func-card" id="TypeRegistry" data-name="typeregistry">
+  <div class="func-name">TypeRegistry</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">TypeRegistry(…)</div>
+  </div>
+</div>
+<div class="func-card" id="UNIT_ALIASES" data-name="unit_aliases">
+  <div class="func-name">UNIT_ALIASES</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UNIT_ALIASES(…)</div>
+  </div>
+</div>
+<div class="func-card" id="UNIT_DIMENSION_LENGTH" data-name="unit_dimension_length">
+  <div class="func-name">UNIT_DIMENSION_LENGTH</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UNIT_DIMENSION_LENGTH(…)</div>
+  </div>
+</div>
+<div class="func-card" id="UNIT_EXACT_SCALE" data-name="unit_exact_scale">
+  <div class="func-name">UNIT_EXACT_SCALE</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UNIT_EXACT_SCALE(…)</div>
+  </div>
+</div>
+<div class="func-card" id="UNIT_PREFIX_SETS" data-name="unit_prefix_sets">
+  <div class="func-name">UNIT_PREFIX_SETS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UNIT_PREFIX_SETS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="UNIT_ROW_ALIASES" data-name="unit_row_aliases">
+  <div class="func-name">UNIT_ROW_ALIASES</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UNIT_ROW_ALIASES(…)</div>
+  </div>
+</div>
+<div class="func-card" id="UNIT_ROWS" data-name="unit_rows">
+  <div class="func-name">UNIT_ROWS</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UNIT_ROWS(…)</div>
+  </div>
+</div>
+<div class="func-card" id="UnitParseError" data-name="unitparseerror">
+  <div class="func-name">UnitParseError</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UnitParseError(…)</div>
+  </div>
+</div>
+<div class="func-card" id="unitPrefixExactScale" data-name="unitprefixexactscale">
+  <div class="func-name">unitPrefixExactScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unitPrefixExactScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="unitReadingSearchSteps" data-name="unitreadingsearchsteps">
+  <div class="func-name">unitReadingSearchSteps</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unitReadingSearchSteps(…)</div>
+  </div>
+</div>
+<div class="func-card" id="unitRowExactOffset" data-name="unitrowexactoffset">
+  <div class="func-name">unitRowExactOffset</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unitRowExactOffset(…)</div>
+  </div>
+</div>
+<div class="func-card" id="unitRowExactScale" data-name="unitrowexactscale">
+  <div class="func-name">unitRowExactScale</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unitRowExactScale(…)</div>
+  </div>
+</div>
+<div class="func-card" id="unitRowValue" data-name="unitrowvalue">
+  <div class="func-name">unitRowValue</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unitRowValue(…)</div>
+  </div>
+</div>
+<div class="func-card" id="VERSION" data-name="version">
+  <div class="func-name">VERSION</div>
+  <div class="func-desc"><span class="undocumented">See the API index and the package docs for details.</span></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VERSION(…)</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-arith-dispatch">arith-dispatch <span class="cat-count">5</span></h2>
+<div class="func-card" id="abs" data-name="abs">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/abs.html">abs</a></div>
+  <div class="func-desc">Absolute value</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">abs(x)
+abs</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span><span><span class="k">Accel</span><span class="accel">WASM (≥1024)</span></span></div>
+</div>
+<div class="func-card" id="equal" data-name="equal">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/equal.html">equal</a></div>
+  <div class="func-desc">Equality test</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">equal(a, b)
+equal</div>
+  </div>
+</div>
+<div class="func-card" id="fix" data-name="fix">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/a-l/fix.html">fix</a></div>
+  <div class="func-desc">Round toward zero</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fix(x)
+fix</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, Complex, Fraction, Float64Array</span></span></div>
+</div>
+<div class="func-card" id="pow" data-name="pow">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/pow.html">pow</a></div>
+  <div class="func-desc">Power <code>x^y</code>; square-matrix power <code>A^n</code> for integer <code>n</code> (native-accelerated; negative <code>n</code> inverts); <code>matrixPower</code> for fractional</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pow(x, y)
+pow</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Array (matrix)</span></span><span><span class="k">Accel</span><span class="accel">WASM (matrix, ≥13,824)</span></span></div>
+</div>
+<div class="func-card" id="round" data-name="round">
+  <div class="func-name"><a href="../reference/functions/arithmetic/arith-dispatch/m-s/round.html">round</a></div>
+  <div class="func-desc">Round to n digits</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">round(x[, n])
+round</div>
+  </div>
+  <div class="meta"><span><span class="k">Types</span><span class="types">number, bigint, Complex, Fraction, Float64Array</span></span></div>
+</div>
+<h2 class="cat-heading" id="cat-error">error <span class="cat-count">1</span></h2>
+<div class="func-card" id="ArgumentsError" data-name="argumentserror">
+  <div class="func-name">ArgumentsError</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ArgumentsError</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-factories">factories <span class="cat-count">7</span></h2>
+<div class="func-card" id="addScalar" data-name="addscalar">
+  <div class="func-name">addScalar</div>
+  <div class="func-desc">factories</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">addScalar</div>
+  </div>
+</div>
+<div class="func-card" id="bignumber" data-name="bignumber">
+  <div class="func-name">bignumber</div>
+  <div class="func-desc">Convert to an arbitrary-precision <code>BigNumber</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bignumber(x)
+bignumber</div>
+  </div>
+</div>
+<div class="func-card" id="divideScalar" data-name="dividescalar">
+  <div class="func-name">divideScalar</div>
+  <div class="func-desc">factories</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">divideScalar</div>
+  </div>
+</div>
+<div class="func-card" id="isNumeric" data-name="isnumeric">
+  <div class="func-name">isNumeric</div>
+  <div class="func-desc">Numeric tests</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isNumeric(x)
+isNumeric</div>
+  </div>
+</div>
+<div class="func-card" id="multiplyScalar" data-name="multiplyscalar">
+  <div class="func-name">multiplyScalar</div>
+  <div class="func-desc">factories</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">multiplyScalar</div>
+  </div>
+</div>
+<div class="func-card" id="number" data-name="number">
+  <div class="func-name">number</div>
+  <div class="func-desc">Convert to a primitive <code>number</code></div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">number(x)
+number</div>
+  </div>
+</div>
+<div class="func-card" id="subtractScalar" data-name="subtractscalar">
+  <div class="func-name">subtractScalar</div>
+  <div class="func-desc">factories</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">subtractScalar</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-factory-substrate">factory-substrate <span class="cat-count">2</span></h2>
+<div class="func-card" id="isBigNumber" data-name="isbignumber">
+  <div class="func-name"><a href="../reference/functions/core/factory-substrate/c-r/isBigNumber.html">isBigNumber</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isBigNumber</div>
+  </div>
+</div>
+<div class="func-card" id="isUnit" data-name="isunit">
+  <div class="func-name"><a href="../reference/functions/core/factory-substrate/c-r/isUnit.html">isUnit</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isUnit</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-matrix-functions">matrix-functions <span class="cat-count">3</span></h2>
+<div class="func-card" id="isDenseMatrix" data-name="isdensematrix">
+  <div class="func-name">isDenseMatrix</div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isDenseMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="isMatrix" data-name="ismatrix">
+  <div class="func-name">isMatrix</div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="isSparseMatrix" data-name="issparsematrix">
+  <div class="func-name">isSparseMatrix</div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isSparseMatrix</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-numeric">numeric <span class="cat-count">27</span></h2>
+<div class="func-card" id="accuracy" data-name="accuracy">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/accuracy.html">accuracy</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">accuracy</div>
+  </div>
+</div>
+<div class="func-card" id="chop" data-name="chop">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/chop.html">chop</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">chop</div>
+  </div>
+</div>
+<div class="func-card" id="digits" data-name="digits">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/digits.html">digits</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">digits</div>
+  </div>
+</div>
+<div class="func-card" id="find" data-name="find">
+  <div class="func-name">find</div>
+  <div class="func-desc">numeric</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">find</div>
+  </div>
+</div>
+<div class="func-card" id="inexactNumberQ" data-name="inexactnumberq">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/inexactNumberQ.html">inexactNumberQ</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">inexactNumberQ</div>
+  </div>
+</div>
+<div class="func-card" id="LN10" data-name="ln10">
+  <div class="func-name">LN10</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LN10</div>
+  </div>
+</div>
+<div class="func-card" id="LN2" data-name="ln2">
+  <div class="func-name">LN2</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LN2</div>
+  </div>
+</div>
+<div class="func-card" id="LOG10E" data-name="log10e">
+  <div class="func-name">LOG10E</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LOG10E</div>
+  </div>
+</div>
+<div class="func-card" id="LOG2E" data-name="log2e">
+  <div class="func-name">LOG2E</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">LOG2E</div>
+  </div>
+</div>
+<div class="func-card" id="machineEpsilon" data-name="machineepsilon">
+  <div class="func-name">machineEpsilon</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">machineEpsilon</div>
+  </div>
+</div>
+<div class="func-card" id="machinePrecision" data-name="machineprecision">
+  <div class="func-name">machinePrecision</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">machinePrecision</div>
+  </div>
+</div>
+<div class="func-card" id="maxExtraPrecision" data-name="maxextraprecision">
+  <div class="func-name">maxExtraPrecision</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">maxExtraPrecision</div>
+  </div>
+</div>
+<div class="func-card" id="maxMachineNumber" data-name="maxmachinenumber">
+  <div class="func-name">maxMachineNumber</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">maxMachineNumber</div>
+  </div>
+</div>
+<div class="func-card" id="maxNumber" data-name="maxnumber">
+  <div class="func-name">maxNumber</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">maxNumber</div>
+  </div>
+</div>
+<div class="func-card" id="maxPrecision" data-name="maxprecision">
+  <div class="func-name">maxPrecision</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">maxPrecision</div>
+  </div>
+</div>
+<div class="func-card" id="minMachineNumber" data-name="minmachinenumber">
+  <div class="func-name">minMachineNumber</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">minMachineNumber</div>
+  </div>
+</div>
+<div class="func-card" id="minNumber" data-name="minnumber">
+  <div class="func-name">minNumber</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">minNumber</div>
+  </div>
+</div>
+<div class="func-card" id="minPrecision" data-name="minprecision">
+  <div class="func-name">minPrecision</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">minPrecision</div>
+  </div>
+</div>
+<div class="func-card" id="numeratorDenominator" data-name="numeratordenominator">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/numeratorDenominator.html">numeratorDenominator</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">numeratorDenominator</div>
+  </div>
+</div>
+<div class="func-card" id="phi" data-name="phi">
+  <div class="func-name">phi</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">phi</div>
+  </div>
+</div>
+<div class="func-card" id="precision" data-name="precision">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/precision.html">precision</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">precision</div>
+  </div>
+</div>
+<div class="func-card" id="realExponent" data-name="realexponent">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/realExponent.html">realExponent</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">realExponent</div>
+  </div>
+</div>
+<div class="func-card" id="realValuedNumberQ" data-name="realvaluednumberq">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/realValuedNumberQ.html">realValuedNumberQ</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">realValuedNumberQ</div>
+  </div>
+</div>
+<div class="func-card" id="setAccuracy" data-name="setaccuracy">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/setAccuracy.html">setAccuracy</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">setAccuracy</div>
+  </div>
+</div>
+<div class="func-card" id="setPrecision" data-name="setprecision">
+  <div class="func-name"><a href="../reference/functions/core/numeric/a-s/setPrecision.html">setPrecision</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">setPrecision</div>
+  </div>
+</div>
+<div class="func-card" id="SQRT1_2" data-name="sqrt1_2">
+  <div class="func-name">SQRT1_2</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SQRT1_2</div>
+  </div>
+</div>
+<div class="func-card" id="SQRT2" data-name="sqrt2">
+  <div class="func-name">SQRT2</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">SQRT2</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-shared">shared <span class="cat-count">1</span></h2>
+<div class="func-card" id="isComplex" data-name="iscomplex">
+  <div class="func-name">isComplex</div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isComplex</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-type-guards">type-guards <span class="cat-count">9</span></h2>
+<div class="func-card" id="isArray" data-name="isarray">
+  <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isArray.html">isArray</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isArray</div>
+  </div>
+</div>
+<div class="func-card" id="isBigInt" data-name="isbigint">
+  <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isBigInt.html">isBigInt</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isBigInt</div>
+  </div>
+</div>
+<div class="func-card" id="isBoolean" data-name="isboolean">
+  <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isBoolean.html">isBoolean</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isBoolean</div>
+  </div>
+</div>
+<div class="func-card" id="isFraction" data-name="isfraction">
+  <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isFraction.html">isFraction</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isFraction</div>
+  </div>
+</div>
+<div class="func-card" id="isFunction" data-name="isfunction">
+  <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isFunction.html">isFunction</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isFunction</div>
+  </div>
+</div>
+<div class="func-card" id="isNull" data-name="isnull">
+  <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isNull.html">isNull</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isNull</div>
+  </div>
+</div>
+<div class="func-card" id="isObject" data-name="isobject">
+  <div class="func-name"><a href="../reference/functions/core/type-guards/i-1/isObject.html">isObject</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isObject</div>
+  </div>
+</div>
+<div class="func-card" id="isString" data-name="isstring">
+  <div class="func-name"><a href="../reference/functions/core/type-guards/i-2/isString.html">isString</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isString</div>
+  </div>
+</div>
+<div class="func-card" id="isUndefined" data-name="isundefined">
+  <div class="func-name"><a href="../reference/functions/core/type-guards/i-2/isUndefined.html">isUndefined</a></div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isUndefined</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-typed">typed <span class="cat-count">1</span></h2>
+<div class="func-card" id="norm2" data-name="norm2">
+  <div class="func-name">norm2</div>
+  <div class="func-desc">Spectral norm (2-norm) of a matrix — the largest singular value</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">norm2(A)
+norm2</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-typed-function">typed-function <span class="cat-count">1</span></h2>
+<div class="func-card" id="isNumber" data-name="isnumber">
+  <div class="func-name">isNumber</div>
+  <div class="func-desc">support</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isNumber</div>
+  </div>
+</div>
+<h2 class="cat-heading" id="cat-types">types <span class="cat-count">119</span></h2>
+<div class="func-card" id="$UnitSystem" data-name="$unitsystem">
+  <div class="func-name">$UnitSystem</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">$UnitSystem</div>
+  </div>
+</div>
+<div class="func-card" id="Around" data-name="around">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/Around.html">Around</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Around</div>
+  </div>
+</div>
+<div class="func-card" id="AroundReplace" data-name="aroundreplace">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/AroundReplace.html">AroundReplace</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">AroundReplace</div>
+  </div>
+</div>
+<div class="func-card" id="atto" data-name="atto">
+  <div class="func-name">atto</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">atto</div>
+  </div>
+</div>
+<div class="func-card" id="barrel" data-name="barrel">
+  <div class="func-name">barrel</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">barrel</div>
+  </div>
+</div>
+<div class="func-card" id="bbl" data-name="bbl">
+  <div class="func-name">bbl</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">bbl</div>
+  </div>
+</div>
+<div class="func-card" id="BigNumber" data-name="bignumber">
+  <div class="func-name">BigNumber</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BigNumber</div>
+  </div>
+</div>
+<div class="func-card" id="blob" data-name="blob">
+  <div class="func-name">blob</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">blob</div>
+  </div>
+</div>
+<div class="func-card" id="Btu_th" data-name="btu_th">
+  <div class="func-name">Btu_th</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Btu_th</div>
+  </div>
+</div>
+<div class="func-card" id="BUILTIN_UNIT_SYSTEMS" data-name="builtin_unit_systems">
+  <div class="func-name">BUILTIN_UNIT_SYSTEMS</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">BUILTIN_UNIT_SYSTEMS</div>
+  </div>
+</div>
+<div class="func-card" id="calorie_IT" data-name="calorie_it">
+  <div class="func-name">calorie_IT</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">calorie_IT</div>
+  </div>
+</div>
+<div class="func-card" id="carat" data-name="carat">
+  <div class="func-name">carat</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">carat</div>
+  </div>
+</div>
+<div class="func-card" id="centi" data-name="centi">
+  <div class="func-name">centi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">centi</div>
+  </div>
+</div>
+<div class="func-card" id="checkUnits" data-name="checkunits">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/checkUnits.html">checkUnits</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">checkUnits</div>
+  </div>
+</div>
+<div class="func-card" id="Complex" data-name="complex">
+  <div class="func-name">Complex</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Complex</div>
+  </div>
+</div>
+<div class="func-card" id="constantPrecision" data-name="constantprecision">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/constantPrecision.html">constantPrecision</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">constantPrecision</div>
+  </div>
+</div>
+<div class="func-card" id="constantUnit" data-name="constantunit">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/constantUnit.html">constantUnit</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">constantUnit</div>
+  </div>
+</div>
+<div class="func-card" id="convert_temperature" data-name="convert_temperature">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/convert_temperature.html">convert_temperature</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">convert_temperature</div>
+  </div>
+</div>
+<div class="func-card" id="CURRENCY_DIMENSION" data-name="currency_dimension">
+  <div class="func-name">CURRENCY_DIMENSION</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CURRENCY_DIMENSION</div>
+  </div>
+</div>
+<div class="func-card" id="CURRENCY_META" data-name="currency_meta">
+  <div class="func-name">CURRENCY_META</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CURRENCY_META</div>
+  </div>
+</div>
+<div class="func-card" id="CurrencyConvert" data-name="currencyconvert">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/CurrencyConvert.html">CurrencyConvert</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">CurrencyConvert</div>
+  </div>
+</div>
+<div class="func-card" id="deci" data-name="deci">
+  <div class="func-name">deci</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">deci</div>
+  </div>
+</div>
+<div class="func-card" id="deka" data-name="deka">
+  <div class="func-name">deka</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">deka</div>
+  </div>
+</div>
+<div class="func-card" id="evaluateWithUnits" data-name="evaluatewithunits">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/evaluateWithUnits.html">evaluateWithUnits</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">evaluateWithUnits</div>
+  </div>
+</div>
+<div class="func-card" id="exa" data-name="exa">
+  <div class="func-name">exa</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exa</div>
+  </div>
+</div>
+<div class="func-card" id="exbi" data-name="exbi">
+  <div class="func-name">exbi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">exbi</div>
+  </div>
+</div>
+<div class="func-card" id="femto" data-name="femto">
+  <div class="func-name">femto</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">femto</div>
+  </div>
+</div>
+<div class="func-card" id="fermi" data-name="fermi">
+  <div class="func-name">fermi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fermi</div>
+  </div>
+</div>
+<div class="func-card" id="findConstant" data-name="findconstant">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/findConstant.html">findConstant</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">findConstant</div>
+  </div>
+</div>
+<div class="func-card" id="findUnits" data-name="findunits">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/findUnits.html">findUnits</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">findUnits</div>
+  </div>
+</div>
+<div class="func-card" id="fluid_ounce_imp" data-name="fluid_ounce_imp">
+  <div class="func-name">fluid_ounce_imp</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">fluid_ounce_imp</div>
+  </div>
+</div>
+<div class="func-card" id="Fraction" data-name="fraction">
+  <div class="func-name">Fraction</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Fraction</div>
+  </div>
+</div>
+<div class="func-card" id="gallon_imp" data-name="gallon_imp">
+  <div class="func-name">gallon_imp</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gallon_imp</div>
+  </div>
+</div>
+<div class="func-card" id="getExchangeRates" data-name="getexchangerates">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/getExchangeRates.html">getExchangeRates</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getExchangeRates</div>
+  </div>
+</div>
+<div class="func-card" id="getUnitDef" data-name="getunitdef">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/getUnitDef.html">getUnitDef</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getUnitDef</div>
+  </div>
+</div>
+<div class="func-card" id="getUnitSystem" data-name="getunitsystem">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/getUnitSystem.html">getUnitSystem</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">getUnitSystem</div>
+  </div>
+</div>
+<div class="func-card" id="gibi" data-name="gibi">
+  <div class="func-name">gibi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">gibi</div>
+  </div>
+</div>
+<div class="func-card" id="giga" data-name="giga">
+  <div class="func-name">giga</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">giga</div>
+  </div>
+</div>
+<div class="func-card" id="hecto" data-name="hecto">
+  <div class="func-name">hecto</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">hecto</div>
+  </div>
+</div>
+<div class="func-card" id="i" data-name="i">
+  <div class="func-name">i</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">i</div>
+  </div>
+</div>
+<div class="func-card" id="IndependentPhysicalQuantity" data-name="independentphysicalquantity">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/IndependentPhysicalQuantity.html">IndependentPhysicalQuantity</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">IndependentPhysicalQuantity</div>
+  </div>
+</div>
+<div class="func-card" id="IndependentUnitDimension" data-name="independentunitdimension">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/IndependentUnitDimension.html">IndependentUnitDimension</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">IndependentUnitDimension</div>
+  </div>
+</div>
+<div class="func-card" id="InflationAdjust" data-name="inflationadjust">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/InflationAdjust.html">InflationAdjust</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">InflationAdjust</div>
+  </div>
+</div>
+<div class="func-card" id="isAround" data-name="isaround">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/isAround.html">isAround</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isAround</div>
+  </div>
+</div>
+<div class="func-card" id="isCurrencyAmount" data-name="iscurrencyamount">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/isCurrencyAmount.html">isCurrencyAmount</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isCurrencyAmount</div>
+  </div>
+</div>
+<div class="func-card" id="isIndependentPhysicalQuantity" data-name="isindependentphysicalquantity">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/isIndependentPhysicalQuantity.html">isIndependentPhysicalQuantity</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isIndependentPhysicalQuantity</div>
+  </div>
+</div>
+<div class="func-card" id="isIndependentUnitDimension" data-name="isindependentunitdimension">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/isIndependentUnitDimension.html">isIndependentUnitDimension</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isIndependentUnitDimension</div>
+  </div>
+</div>
+<div class="func-card" id="isMixedMagnitude" data-name="ismixedmagnitude">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/isMixedMagnitude.html">isMixedMagnitude</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isMixedMagnitude</div>
+  </div>
+</div>
+<div class="func-card" id="isQuantityArray" data-name="isquantityarray">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/isQuantityArray.html">isQuantityArray</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isQuantityArray</div>
+  </div>
+</div>
+<div class="func-card" id="isQuantityVariable" data-name="isquantityvariable">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/isQuantityVariable.html">isQuantityVariable</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isQuantityVariable</div>
+  </div>
+</div>
+<div class="func-card" id="isVectorAround" data-name="isvectoraround">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/isVectorAround.html">isVectorAround</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">isVectorAround</div>
+  </div>
+</div>
+<div class="func-card" id="kibi" data-name="kibi">
+  <div class="func-name">kibi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">kibi</div>
+  </div>
+</div>
+<div class="func-card" id="kilo" data-name="kilo">
+  <div class="func-name">kilo</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">kilo</div>
+  </div>
+</div>
+<div class="func-card" id="lambda2nu" data-name="lambda2nu">
+  <div class="func-name"><a href="../reference/functions/core/types/a-l/lambda2nu.html">lambda2nu</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">lambda2nu</div>
+  </div>
+</div>
+<div class="func-card" id="mach" data-name="mach">
+  <div class="func-name">mach</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mach</div>
+  </div>
+</div>
+<div class="func-card" id="MeanAround" data-name="meanaround">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/MeanAround.html">MeanAround</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MeanAround</div>
+  </div>
+</div>
+<div class="func-card" id="mebi" data-name="mebi">
+  <div class="func-name">mebi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mebi</div>
+  </div>
+</div>
+<div class="func-card" id="mega" data-name="mega">
+  <div class="func-name">mega</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mega</div>
+  </div>
+</div>
+<div class="func-card" id="micro" data-name="micro">
+  <div class="func-name">micro</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">micro</div>
+  </div>
+</div>
+<div class="func-card" id="micron" data-name="micron">
+  <div class="func-name">micron</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">micron</div>
+  </div>
+</div>
+<div class="func-card" id="milli" data-name="milli">
+  <div class="func-name">milli</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">milli</div>
+  </div>
+</div>
+<div class="func-card" id="MixedMagnitude" data-name="mixedmagnitude">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/MixedMagnitude.html">MixedMagnitude</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">MixedMagnitude</div>
+  </div>
+</div>
+<div class="func-card" id="mmHg" data-name="mmhg">
+  <div class="func-name">mmHg</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">mmHg</div>
+  </div>
+</div>
+<div class="func-card" id="money" data-name="money">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/money.html">money</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">money</div>
+  </div>
+</div>
+<div class="func-card" id="nano" data-name="nano">
+  <div class="func-name">nano</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nano</div>
+  </div>
+</div>
+<div class="func-card" id="nautical_mile" data-name="nautical_mile">
+  <div class="func-name">nautical_mile</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nautical_mile</div>
+  </div>
+</div>
+<div class="func-card" id="newUnitSystem" data-name="newunitsystem">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/newUnitSystem.html">newUnitSystem</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">newUnitSystem</div>
+  </div>
+</div>
+<div class="func-card" id="NondimensionalizationTransform" data-name="nondimensionalizationtransform">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/NondimensionalizationTransform.html">NondimensionalizationTransform</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">NondimensionalizationTransform</div>
+  </div>
+</div>
+<div class="func-card" id="nu2lambda" data-name="nu2lambda">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/nu2lambda.html">nu2lambda</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">nu2lambda</div>
+  </div>
+</div>
+<div class="func-card" id="pebi" data-name="pebi">
+  <div class="func-name">pebi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pebi</div>
+  </div>
+</div>
+<div class="func-card" id="peta" data-name="peta">
+  <div class="func-name">peta</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">peta</div>
+  </div>
+</div>
+<div class="func-card" id="physical_constants" data-name="physical_constants">
+  <div class="func-name">physical_constants</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">physical_constants</div>
+  </div>
+</div>
+<div class="func-card" id="pico" data-name="pico">
+  <div class="func-name">pico</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">pico</div>
+  </div>
+</div>
+<div class="func-card" id="prepareUnitAxis" data-name="prepareunitaxis">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/prepareUnitAxis.html">prepareUnitAxis</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">prepareUnitAxis</div>
+  </div>
+</div>
+<div class="func-card" id="Quantity" data-name="quantity">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/Quantity.html">Quantity</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Quantity</div>
+  </div>
+</div>
+<div class="func-card" id="QuantityArray" data-name="quantityarray">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/QuantityArray.html">QuantityArray</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">QuantityArray</div>
+  </div>
+</div>
+<div class="func-card" id="QuantityMagnitude" data-name="quantitymagnitude">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/QuantityMagnitude.html">QuantityMagnitude</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">QuantityMagnitude</div>
+  </div>
+</div>
+<div class="func-card" id="QuantityUnit" data-name="quantityunit">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/QuantityUnit.html">QuantityUnit</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">QuantityUnit</div>
+  </div>
+</div>
+<div class="func-card" id="QuantityVariable" data-name="quantityvariable">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/QuantityVariable.html">QuantityVariable</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">QuantityVariable</div>
+  </div>
+</div>
+<div class="func-card" id="QuantityVariableCanonicalUnit" data-name="quantityvariablecanonicalunit">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/QuantityVariableCanonicalUnit.html">QuantityVariableCanonicalUnit</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">QuantityVariableCanonicalUnit</div>
+  </div>
+</div>
+<div class="func-card" id="QuantityVariableDimensions" data-name="quantityvariabledimensions">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/QuantityVariableDimensions.html">QuantityVariableDimensions</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">QuantityVariableDimensions</div>
+  </div>
+</div>
+<div class="func-card" id="QuantityVariableIdentifier" data-name="quantityvariableidentifier">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/QuantityVariableIdentifier.html">QuantityVariableIdentifier</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">QuantityVariableIdentifier</div>
+  </div>
+</div>
+<div class="func-card" id="QuantityVariablePhysicalQuantity" data-name="quantityvariablephysicalquantity">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/QuantityVariablePhysicalQuantity.html">QuantityVariablePhysicalQuantity</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">QuantityVariablePhysicalQuantity</div>
+  </div>
+</div>
+<div class="func-card" id="quecto" data-name="quecto">
+  <div class="func-name">quecto</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quecto</div>
+  </div>
+</div>
+<div class="func-card" id="quetta" data-name="quetta">
+  <div class="func-name">quetta</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">quetta</div>
+  </div>
+</div>
+<div class="func-card" id="removeUnit" data-name="removeunit">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/removeUnit.html">removeUnit</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">removeUnit</div>
+  </div>
+</div>
+<div class="func-card" id="removeUnitSystem" data-name="removeunitsystem">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/removeUnitSystem.html">removeUnitSystem</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">removeUnitSystem</div>
+  </div>
+</div>
+<div class="func-card" id="resetExchangeRates" data-name="resetexchangerates">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/resetExchangeRates.html">resetExchangeRates</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">resetExchangeRates</div>
+  </div>
+</div>
+<div class="func-card" id="ronna" data-name="ronna">
+  <div class="func-name">ronna</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ronna</div>
+  </div>
+</div>
+<div class="func-card" id="ronto" data-name="ronto">
+  <div class="func-name">ronto</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ronto</div>
+  </div>
+</div>
+<div class="func-card" id="scipyConstants" data-name="scipyconstants">
+  <div class="func-name">scipyConstants</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">scipyConstants</div>
+  </div>
+</div>
+<div class="func-card" id="separateUnits" data-name="separateunits">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/separateUnits.html">separateUnits</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">separateUnits</div>
+  </div>
+</div>
+<div class="func-card" id="setExchangeRates" data-name="setexchangerates">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/setExchangeRates.html">setExchangeRates</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">setExchangeRates</div>
+  </div>
+</div>
+<div class="func-card" id="setUnitSystem" data-name="setunitsystem">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/setUnitSystem.html">setUnitSystem</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">setUnitSystem</div>
+  </div>
+</div>
+<div class="func-card" id="slug" data-name="slug">
+  <div class="func-name">slug</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">slug</div>
+  </div>
+</div>
+<div class="func-card" id="survey_foot" data-name="survey_foot">
+  <div class="func-name">survey_foot</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">survey_foot</div>
+  </div>
+</div>
+<div class="func-card" id="survey_mile" data-name="survey_mile">
+  <div class="func-name">survey_mile</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">survey_mile</div>
+  </div>
+</div>
+<div class="func-card" id="symbolicUnits" data-name="symbolicunits">
+  <div class="func-name"><a href="../reference/functions/core/types/m-s/symbolicUnits.html">symbolicUnits</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">symbolicUnits</div>
+  </div>
+</div>
+<div class="func-card" id="TargetUnits" data-name="targetunits">
+  <div class="func-name"><a href="../reference/functions/core/types/t-v/TargetUnits.html">TargetUnits</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">TargetUnits</div>
+  </div>
+</div>
+<div class="func-card" id="tebi" data-name="tebi">
+  <div class="func-name">tebi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tebi</div>
+  </div>
+</div>
+<div class="func-card" id="tera" data-name="tera">
+  <div class="func-name">tera</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">tera</div>
+  </div>
+</div>
+<div class="func-card" id="ton_TNT" data-name="ton_tnt">
+  <div class="func-name">ton_TNT</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">ton_TNT</div>
+  </div>
+</div>
+<div class="func-card" id="toSI" data-name="tosi">
+  <div class="func-name"><a href="../reference/functions/core/types/t-v/toSI.html">toSI</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toSI</div>
+  </div>
+</div>
+<div class="func-card" id="toUnitSystem" data-name="tounitsystem">
+  <div class="func-name"><a href="../reference/functions/core/types/t-v/toUnitSystem.html">toUnitSystem</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">toUnitSystem</div>
+  </div>
+</div>
+<div class="func-card" id="troy_ounce" data-name="troy_ounce">
+  <div class="func-name">troy_ounce</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">troy_ounce</div>
+  </div>
+</div>
+<div class="func-card" id="troy_pound" data-name="troy_pound">
+  <div class="func-name">troy_pound</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">troy_pound</div>
+  </div>
+</div>
+<div class="func-card" id="Unit" data-name="unit">
+  <div class="func-name">Unit</div>
+  <div class="func-desc">expression, compat</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">Unit</div>
+  </div>
+</div>
+<div class="func-card" id="UnitaryMatrix" data-name="unitarymatrix">
+  <div class="func-name"><a href="../reference/functions/core/types/t-v/UnitaryMatrix.html">UnitaryMatrix</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UnitaryMatrix</div>
+  </div>
+</div>
+<div class="func-card" id="UnitaryMatrixQ" data-name="unitarymatrixq">
+  <div class="func-name"><a href="../reference/functions/core/types/t-v/UnitaryMatrixQ.html">UnitaryMatrixQ</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">UnitaryMatrixQ</div>
+  </div>
+</div>
+<div class="func-card" id="unitInfo" data-name="unitinfo">
+  <div class="func-name"><a href="../reference/functions/core/types/t-v/unitInfo.html">unitInfo</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unitInfo</div>
+  </div>
+</div>
+<div class="func-card" id="unitSystems" data-name="unitsystems">
+  <div class="func-name"><a href="../reference/functions/core/types/t-v/unitSystems.html">unitSystems</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">unitSystems</div>
+  </div>
+</div>
+<div class="func-card" id="value" data-name="value">
+  <div class="func-name"><a href="../reference/functions/core/types/t-v/value.html">value</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">value</div>
+  </div>
+</div>
+<div class="func-card" id="VectorAround" data-name="vectoraround">
+  <div class="func-name"><a href="../reference/functions/core/types/t-v/VectorAround.html">VectorAround</a></div>
+  <div class="func-desc">typed</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">VectorAround</div>
+  </div>
+</div>
+<div class="func-card" id="yobi" data-name="yobi">
+  <div class="func-name">yobi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">yobi</div>
+  </div>
+</div>
+<div class="func-card" id="yocto" data-name="yocto">
+  <div class="func-name">yocto</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">yocto</div>
+  </div>
+</div>
+<div class="func-card" id="yotta" data-name="yotta">
+  <div class="func-name">yotta</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">yotta</div>
+  </div>
+</div>
+<div class="func-card" id="zebi" data-name="zebi">
+  <div class="func-name">zebi</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">zebi</div>
+  </div>
+</div>
+<div class="func-card" id="zepto" data-name="zepto">
+  <div class="func-name">zepto</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">zepto</div>
+  </div>
+</div>
+<div class="func-card" id="zetta" data-name="zetta">
+  <div class="func-name">zetta</div>
+  <div class="func-desc">helper</div>
+  <div class="func-section">
+    <div class="func-section-title">Syntax</div>
+    <div class="example">zetta</div>
+  </div>
+</div>
+
+<footer>
+  <p>Generated 2026-12-25 from <a href="../API.html">the MathTS API index</a> · <a href="https://github.com/danielsimonjr/mathts">GitHub</a> · <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-functions">npm</a></p>
+</footer>
+</div>
+<script>
+function filterFuncs() {
+  const q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.func-card').forEach(card => {
+    card.style.display = (!q || card.dataset.name.includes(q) || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
