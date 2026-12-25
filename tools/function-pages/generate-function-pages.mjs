@@ -55,8 +55,13 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * Wave 7 adds no pair: every listed name's `package/category` pair is already here (the
+ * `statistics` categories of the wave-6 catalog and, for `erfi`, `statistics/probability-laws`,
+ * whose statistics record the functions root re-exports). Wave 7 instead fixes the
+ * listed-name gate: a wave-6 statistics record whose public listing sits under
+ * `@danielsimonjr/mathts-functions` now pages through the functions-export set (see
+ * {@link selectedFunctions}). Wave 7 also inventories the package-root surface (see
+ * {@link PUBLIC_API_ONLY_CATEGORIES}).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -228,8 +233,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
+ * that page would have no link to it. Still empty in wave 7: every listed name pages through
+ * its functions-export record instead, and adding the package-root pair that carries `erfi`
+ * (`assembly/ops`) would page every AssemblyScript kernel the wasm root lists, which is the
+ * wasm lane's catalog. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
@@ -319,17 +326,20 @@ export function apiRootExportNames(npmName, sections) {
  * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
- * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
- * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
+ * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the functions-export
+ * set. A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
  * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
  *
- * The listed-name rule binds both sets: the pages are for public API exports only, and the
- * committed `docs/api/API.md` is the generated index of exactly those names (see the
- * `api-bindings` wrapper `logSoftmax`, the `correlation-measures` measure `energyDistance`,
- * and the `statistics/(root)` DI factories for the shape of the excluded records). Inside
- * {@link PUBLIC_API_ONLY_CATEGORIES} the functions-export surface is the only one that pages,
- * because those pages document the functions-export set. A pair outside both sets keeps the
- * coverage its wave gave it.
+ * The listing gate checks the functions-export set, not the record's own package alone. The
+ * pages of these categories are authored for the functions-export surface (the set the
+ * `surfaces.functionsExport` flag names), and a wave-6 statistics record whose public listing
+ * sits under `@danielsimonjr/mathts-functions` — the `api-bindings` wrapper `logSoftmax`, the
+ * probability-laws specials `betainc`/`erfc`/`erfinv` and their siblings — is public exactly
+ * because that section lists it. A record whose own package also lists the name keeps the
+ * coverage its wave gave it; a record neither section lists pages nothing. Inside {@link
+ * PUBLIC_API_ONLY_CATEGORIES} the functions-export surface is the only one that pages, because
+ * those pages document the functions-export set. A pair outside both sets keeps the coverage
+ * its wave gave it.
  *
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
@@ -344,11 +354,14 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
+  const reexportAuthority = packageNpmName('functions');
   return inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
     if (r.classification !== 'function' || !wanted.has(pair)) return false;
     if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
-      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
+      const listed =
+        publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true ||
+        publicApiNames.get(reexportAuthority)?.has(r.name) === true;
       if (!listed) return false;
     }
     const paged =
