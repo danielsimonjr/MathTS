@@ -48,8 +48,9 @@ const END = '<!-- END GENERATED -->';
  * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
  * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
  * (with the alias re-export rule), `functions/image` and `functions/cas`; wave 6
- * `functions/typed` — the typed-dispatch function graph — the 26 remaining `statistics`
- * categories and `matrix/operations` (#3020). Add a new pair to extend the pages
+ * `functions/typed` — the typed-dispatch function graph — `matrix/operations` and the 30
+ * wave-6 statistics categories (with the public-API-only rule of
+ * {@link PUBLIC_API_ONLY_CATEGORIES}). Add a new pair to extend the pages
  * to another category.
  */
 export const CATEGORIES = [
@@ -124,6 +125,10 @@ export const CATEGORIES = [
   'statistics/process-distributions',
   'statistics/smoothed-densities',
   'statistics/learned-distributions',
+  'statistics/statistical-models',
+  'statistics/stochastic-processes',
+  'statistics/statistical-inference',
+  'statistics/spatial-clustering',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -188,6 +193,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
   'statistics/process-distributions',
   'statistics/smoothed-densities',
   'statistics/learned-distributions',
+  'statistics/statistical-models',
+  'statistics/stochastic-processes',
+  'statistics/statistical-inference',
+  'statistics/spatial-clustering',
 ]);
 
 /**
@@ -239,6 +248,53 @@ export function parseApiListedNames(text) {
   return byPackage;
 }
 
+/** Committed output document of `tools/generate-public-api-index.mjs`, parsed at runtime. */
+const API_MD = join(REPO, 'docs', 'api', 'API.md');
+
+/**
+ * Parses the per-package export names out of `docs/api/API.md`.
+ *
+ * The document holds one `## <package>` section per indexed surface and lists each export
+ * as `- [`name`](doclink) · kind · signature`. Everything after the section heading until
+ * the next `##` (or `#`) heading belongs to one section; `###` subsections nest inside it.
+ *
+ * @param {string} text - The raw `API.md` text.
+ * @returns {Map<string, string[]>} A map from each `##` section heading to its listed names.
+ */
+export function parseApiSections(text) {
+  const sections = new Map();
+  let current = null;
+  for (const line of text.split('\n')) {
+    if (/^#{1,2} /.test(line)) {
+      current = line.replace(/^#{1,2} /, '').trim();
+      if (!sections.has(current)) sections.set(current, []);
+      continue;
+    }
+    const entry = /^-\s+\[`([^`]+)`\]/.exec(line);
+    if (entry && current !== null) sections.get(current).push(entry[1]);
+  }
+  return sections;
+}
+
+/**
+ * Returns the export names `docs/api/API.md` lists for the root entry of a package.
+ *
+ * The section heading of a root row is the package name itself (a subpath row reads
+ * `@scope/pkg/subpath`). When the document holds no such section — the package is not
+ * indexed — the result is `null`, and the caller must not treat that as "nothing is listed".
+ *
+ * @param {string} npmName - The npm package name, as a section heading would spell it.
+ * @param {Map<string, string[]>} [sections] - Sections parsed from the document. When
+ *   omitted, the method reads and parses `docs/api/API.md` itself.
+ * @returns {string[] | null} The listed names, or `null` when the document has no section
+ *   for this package.
+ */
+export function apiRootExportNames(npmName, sections) {
+  const map = sections ?? parseApiSections(readFileSync(API_MD, 'utf8'));
+  if (!map.has(npmName)) return null;
+  return map.get(npmName);
+}
+
 /**
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, `surfaces.functionsExport` true, and a `package/category` pair listed in
@@ -262,7 +318,7 @@ export function parseApiListedNames(text) {
  */
 export function selectedFunctions(inventory) {
   const wanted = new Set(CATEGORIES);
-  return inventory.records.filter(
+  const publicOnly = inventory.records.filter(
     (r) =>
       r.classification === 'function' &&
       r.surfaces?.functionsExport === true &&
@@ -276,6 +332,7 @@ export function selectedFunctions(inventory) {
         !apiListedNames(packageNpmName(r.package)).has(r.name)
       )
   );
+  return publicOnly;
 }
 
 /**

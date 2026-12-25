@@ -5,6 +5,9 @@
  * `renderFactsBlock`), the multi-category `buildContext`, and the invariant that the
  * committed pages are in sync with the inventory (`checkPages` returns nothing to fix).
  */
+import { readFileSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { deepEqual, equal, ok } from 'node:assert/strict';
 import test from 'node:test';
 
@@ -21,6 +24,9 @@ import {
   simplifyType,
   usageLines,
 } from './generate-function-pages.mjs';
+
+/** The repository root (two levels above this test file). */
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /**
  * Builds one minimal selected-function record.
@@ -130,6 +136,10 @@ const EXPECTED_PER_CATEGORY = {
   'functions/image': 368,
   'functions/cas': 418,
   'matrix/operations': 286,
+  'statistics/statistical-models': 160,
+  'statistics/stochastic-processes': 103,
+  'statistics/statistical-inference': 42,
+  'statistics/spatial-clustering': 61,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -447,4 +457,108 @@ test('the factory exclusion stays scoped to its category', () => {
 
 test('checkPages reports nothing when the committed pages are in sync', async () => {
   deepEqual(await checkPages(), []);
+});
+
+test('the public-API-only filter keeps only the names API.md lists under the statistics root', async () => {
+  const { PUBLIC_API_ONLY_CATEGORIES, apiRootExportNames, parseApiSections } =
+    await import('./generate-function-pages.mjs');
+  const inventory = loadInventory();
+  const selected = selectedFunctions(inventory);
+  const categories = [...PUBLIC_API_ONLY_CATEGORIES];
+  ok(
+    categories.length >= 4,
+    `expected four or more public-only categories, got ${categories.length}`
+  );
+  const listed = apiRootExportNames('@danielsimonjr/mathts-statistics');
+  ok(Array.isArray(listed) && listed.length > 0, 'API.md holds a statistics root section');
+  // No page for a name the runtime root namespace does not export: the 35 stale records
+  // the wave found must each be absent from both the selection and the API.md section.
+  const expectedExcluded = [
+    // statistical-models: mirrors of `functions`-package series and robust bindings.
+    'adfuller',
+    'durbinWatson',
+    'gstd',
+    'gzscore',
+    'ljungBox',
+    'pacf',
+    'pmean',
+    'siegelSlopes',
+    'theilSen',
+    // statistical-inference: the scipy-style tests live on the `functions` root.
+    'chi2Contingency',
+    'circmean',
+    'circstd',
+    'circvar',
+    'cochranQ',
+    'cohensD',
+    'cohensKappa',
+    'etaSquared',
+    'glassDelta',
+    'gTest',
+    'hedgesG',
+    'jackknife',
+    'mcnemar',
+    'moodMedianTest',
+    'multipleTest',
+    'newcombePairedInterval',
+    'noncentralChi2CDF',
+    'noncentralFCDF',
+    'noncentralTCDF',
+    'powerDivergence',
+    'rankBiserial',
+    'runsTest',
+    'signTest',
+    'tTestPower',
+    'vonMisesPDF',
+    'wilsonInterval',
+  ];
+  // The exclusion shape is pinned per wave: this test scopes to the four categories of
+  // the stats-a wave; main's further wave-6 statistics categories carry their own tests.
+  for (const category of [
+    'statistics/statistical-models',
+    'statistics/stochastic-processes',
+    'statistics/statistical-inference',
+    'statistics/spatial-clustering',
+  ]) {
+    const inCategory = selected.filter((r) => `${r.package}/${r.category}` === category);
+    const inventoryCategory = inventory.records.filter(
+      (r) => `${r.package}/${r.category}` === category && r.classification === 'function'
+    );
+    for (const name of expectedExcluded) {
+      equal(
+        inCategory.some((r) => r.name === name),
+        false,
+        `${name} must not take a page in ${category}`
+      );
+    }
+    // Only the records the built root does not export are dropped: every other function
+    // record of the category keeps its page.
+    for (const record of inventoryCategory) {
+      if (expectedExcluded.includes(record.name)) continue;
+      equal(
+        inCategory.some((r) => r.name === record.name),
+        true,
+        `${record.name} must keep its page in ${category}`
+      );
+    }
+  }
+  // The same names must be absent from API.md's statistics root section, so the exclusion
+
+  // agrees with the committed document rather than only with this filter.
+  const sectionNames = new Set(
+    parseApiSections(readFileSync(join(REPO, 'docs/api/API.md'), 'utf8')).get(
+      '@danielsimonjr/mathts-statistics'
+    ) ?? []
+  );
+  for (const name of expectedExcluded) {
+    equal(sectionNames.has(name), false, `${name} must not be listed in API.md's statistics root`);
+  }
+  // The filter changes the selection only inside the public-only categories: a category
+  // outside the set keeps its wave-time coverage, so no page of an earlier wave turns stale.
+  const outside = selected.filter(
+    (r) => !PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)
+  );
+  // 4486 under the branch's CATEGORIES alone; the merge adds the typed graph (767) and
+  // matrix/operations (286) outside the public-only set: 4486 + 767 + 286 = 5539.
+  equal(outside.length, 5539);
 });
