@@ -42,7 +42,10 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, NPM_PACKAGE_PAGE, repositoryUrl } from './site-config.mjs';
-import { simplifyType } from './function-pages/generate-function-pages.mjs';
+import {
+  PACKAGE_ROOT_PAGED_CATEGORIES,
+  simplifyType,
+} from './function-pages/generate-function-pages.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
@@ -253,10 +256,45 @@ export function docPageFallbackNames(docText) {
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
+/** Page-path prefixes of the package-root-paged surfaces (see PACKAGE_ROOT_PAGED_CATEGORIES). */
+const PACKAGE_ROOT_PAGE_PREFIXES = [...PACKAGE_ROOT_PAGED_CATEGORIES].map((pair) => `${pair}/`);
+
+/** Does a page path (page-index relative) sit under a package-root-paged surface? */
+function isPackageRootPage(rel) {
+  return PACKAGE_ROOT_PAGE_PREFIXES.some((prefix) => rel.startsWith(prefix));
+}
+
 /** Markdown link for the export name: its function page, or the package docs page. */
-export function pageHref(pkgKey, category, name, pageIndex, docPage) {
-  const rel = pageIndex.get(`${pkgKey}|${category}|${name}`) ?? pageIndex.get(name);
-  if (rel) return `../reference/functions/${rel}`;
+export function pageHref(pkgKey, category, name, pageIndex, docPage, record = null) {
+  const full = pageIndex.get(`${pkgKey}|${category}|${name}`);
+  if (full) return `../reference/functions/${full}`;
+  const plain = pageIndex.get(name);
+  const pages = typeof pageIndex.pages === 'function' ? pageIndex.pages(name) : [];
+  // A package-root page must not replace a row's existing detail link: when the only page
+  // of the name sits under a package-root-paged surface and the record names another
+  // package, the row keeps its package docs page.
+  if (
+    plain &&
+    isPackageRootPage(plain) &&
+    basename(record?.package ?? '') !== plain.split('/')[0]
+  ) {
+    return docPage ?? '';
+  }
+  if (plain) return `../reference/functions/${plain}`;
+  // The name carries several pages (two packages page functions of the same name): the
+  // plain-name link exists only for a unique name, so the row lost its link when the newest
+  // page landed. Decide without stealing an existing detail link — prefer the page of the
+  // record's own package, then a page outside the package-root-paged surfaces, and take the
+  // package docs page when that leaves zero or several candidates.
+  if (pages.length > 1) {
+    const ownPkg = record?.package ? basename(record.package) : null;
+    let candidates = ownPkg ? pages.filter((p) => p.split('/')[0] === ownPkg) : [];
+    if (candidates.length !== 1) {
+      candidates = pages.filter((p) => !isPackageRootPage(p));
+      if (candidates.length !== 1) candidates = [];
+    }
+    if (candidates.length === 1) return `../reference/functions/${candidates[0]}`;
+  }
   return docPage ?? '';
 }
 
@@ -264,17 +302,38 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage) {
  * Build the name→page map from the function-pages category indexes, keyed by
  * `<pkg>|<cat>|<name>`, by the workspace-basename spelling of `<pkg>` and, at the plain-name
  * key, by a page whose name is unique across the whole pages root (an export name with a
- * single page anywhere links it).
+ * single page anywhere links it). The map also holds every page of each name so a row whose
+ * plain-name link vanished when a second page landed can still find its page.
  *
  * A page path is `<package>/<category>/index.md`. `<package>` is the record's workspace
  * directory, which is two segments for the `packages/typed-function` workspace, so the
  * category is read as the second-to-last segment and the package as everything before it.
  *
  * @param {string} pagesRoot absolute path of docs/reference/functions
- * @returns {Map<string, string>} keys to page paths relative to `pagesRoot`
+ * @returns {Map<string, string>} keys to page paths relative to `pagesRoot` (a
+ *   `PageIndexMap`, which also answers `pages(name)` with every page of the name)
  */
+export class PageIndexMap extends Map {
+  #pagesByName = new Map();
+
+  /** Record that `rel` is one of the pages carrying `name` (idempotent). */
+  note(name, rel) {
+    const list = this.#pagesByName.get(name);
+    if (list) {
+      if (!list.includes(rel)) list.push(rel);
+    } else {
+      this.#pagesByName.set(name, [rel]);
+    }
+  }
+
+  /** Every page path that carries the name, in walk order. */
+  pages(name) {
+    return this.#pagesByName.get(name) ?? [];
+  }
+}
+
 export function buildPageIndexMap(pagesRoot) {
-  const map = new Map();
+  const map = new PageIndexMap();
   const counts = new Map(); // plain name → number of pages that carry it
   const walk = (dir, rel) => {
     for (const ent of readdirSync(dir, { withFileTypes: true })) {
@@ -294,6 +353,7 @@ export function buildPageIndexMap(pagesRoot) {
           for (const key of new Set([pkg, basename(pkg)])) {
             map.set(`${key}|${cat}|${name}`, `${rel}/${target}`);
           }
+          map.note(name, `${rel}/${target}`);
           counts.set(name, (counts.get(name) ?? 0) + 1);
         }
       }
@@ -478,7 +538,7 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
         name,
         kind,
         summary,
-        href: pageHref(pkgKey, category, name, pageIndex, row.docPage),
+        href: pageHref(pkgKey, category, name, pageIndex, row.docPage, record),
       });
     }
     const categories = [...byCategory.entries()]

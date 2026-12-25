@@ -4728,7 +4728,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 - [`angle2D`](../reference/functions/geometry/shapes/a-n/angle2D.md) · function · `(v1Input: ScientificVector, v2Input: ScientificVector): f64`
 - [`angle3D`](../reference/functions/geometry/shapes/a-n/angle3D.md) · function · `(v1Input: ScientificVector, v2Input: ScientificVector): f64`
-- [`area`](functions.md) · function · `(shape: Shape): f64`
+- [`area`](../reference/functions/geometry/shapes/a-n/area.md) · function · `(shape: Shape): f64`
 - [`centroid`](../reference/functions/geometry/shapes/a-n/centroid.md) · function · `(verticesInput: NativeMatrixInput<number[][]>): number[]`
 - [`chebyshevDistance`](../reference/functions/geometry/shapes/a-n/chebyshevDistance.md) · function · `(aInput: ScientificVector, bInput: ScientificVector): f64`
 - [`convexHull2D`](../reference/functions/geometry/shapes/a-n/convexHull2D.md) · function · `(pointsInput: NativeMatrixInput<number[][]>): number[][]`
@@ -6805,7 +6805,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`hex`](../reference/functions/functions/typed/h-3/hex.md) · function · `(args_0: number): string`
 - [`highpassFilter`](../reference/functions/functions/typed/h-3/highpassFilter.md) · function · `(samples: number[], cutoff: number, order?: number): number[]`
 - [`hilbertTransform`](../reference/functions/functions/typed/h-3/hilbertTransform.md) · function · `(x: number[]): number[]`
-- [`histogram`](functions.md) · alias · `(...args: unknown[]): stats.HistogramResult`
+- [`histogram`](../reference/functions/statistics/descriptive-measures/d-h/histogram.md) · alias · `(...args: unknown[]): stats.HistogramResult`
 - [`histogram2d`](../reference/functions/functions/typed/h-3/histogram2d.md) · function · `(x: ArrayOpsInput, y: ArrayOpsInput, bins: AxisBins | readonly [AxisBins, AxisBins] = 10, options?: HistogramNdOptions): Histogram2dResult`
 - [`histogramBinEdges`](../reference/functions/functions/typed/h-3/histogramBinEdges.md) · function · `(a: ArrayOpsInput, bins: AxisBins | BinEstimator = 10, options?: { range?: readonly [number, number] }): number[]`
 - [`histogramdd`](../reference/functions/functions/typed/h-3/histogramdd.md) · function · `(sample: ArrayOpsInput, bins: number | readonly AxisBins[] = 10, options?: HistogramNdOptions): HistogramNdResult`
@@ -8166,7 +8166,7 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`ravel`](../reference/functions/functions/typed/r-1/ravel.md) · function · `(t: Tensor): Tensor`
 - [`repeat`](../reference/functions/functions/typed/r-1/repeat.md) · function · `(t: Tensor, repeats: number | ReadonlyArray<number> | Tensor, axis?: number): Tensor`
 - [`roll`](../reference/functions/functions/typed/r-2/roll.md) · function · `(t: Tensor, shifts: number | readonly number[], axes?: number | readonly number[]): Tensor`
-- [`scatter`](../reference/functions/plot/charts/a-u/scatter.md) · function · `(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor`
+- [`scatter`](tensor.md) · function · `(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor`
 - [`searchsorted`](tensor.md) · function · `(t: Tensor, v: Tensor | NestedTensorValue, side?: SearchSortedSide, sorter?: ReadonlyArray<number> | Tensor): Tensor`
 - [`slice`](tensor.md) · function · `(t: Tensor, ranges: (SliceRange | null)[]): Tensor`
 - [`solveBatched`](../reference/functions/matrix/operations/s-1/solveBatched.md) · function · `<T extends TensorBoxLike>(A: T, b: PageArrayInput): T`
