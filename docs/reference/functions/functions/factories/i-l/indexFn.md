@@ -38,7 +38,7 @@ const A = matrix([
   [3, 4],
 ]);
 A.subset(indexFn(range(0, 1, 1), range(0, 1, 1))).toArray(); // => [[1]]
-A.subset(indexFn([0], [0, 1])); // => [[1,2]]
+A.subset(indexFn([0], [0, 1])).toArray(); // => [[1,2]]
 ```
 
 ## See Also
