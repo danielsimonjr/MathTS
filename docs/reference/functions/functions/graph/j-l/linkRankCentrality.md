@@ -28,7 +28,7 @@ Link-rank centrality: the rate at which a random surfer follows each edge.
 
 ## Examples
 
-For `cycleGraph(4)` with the default options the awaited result is `[0.25, 0.25, 0.25, 0.25]`: every edge of a symmetric cycle carries the same value. The function is async, so a fenced sample would need to await the call; keep the values in prose.
+For `cycleGraph(4)` with the default options, the result is `[0.25, 0.25, 0.25, 0.25]`: every edge of a symmetric cycle carries the same value.
 
 ## See Also
 
