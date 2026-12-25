@@ -16,3 +16,24 @@ fitacclife(times: readonly number[] | Float64Array, stress: readonly number[] | 
 
 **See Also:** [`accelfactor`](accelfactor.md) · [`distfcn`](distfcn.md) · [`meanfailtime`](meanfailtime.md)
 <!-- END GENERATED -->
+
+Parametric accelerated life (AFT) model fitted by right-censored maximum likelihood.
+
+## Details
+
+- `fitacclife(times, stress, opts?)` fits a lifetime law `distribution` whose scale depends on the stress through `stressModel`: 'arrhenius', 'inverse-power', 'exponential', 'eyring' or 'linear' (1 stress or an n x k matrix).
+- `opts` takes `censoring` or `event`, `distribution`, `stressModel`, `maxIter` and `tol`; at least 3 strictly positive times are needed.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const m = fitacclife([10, 12, 14, 100, 120, 140], [80, 80, 80, 40, 40, 40]);
+meanfailtime(m, 80); // => 12.012467962095565
+meanfailtime(m, 40); // => 120.12467962095565
+```
+
+## See Also
+
+{accelfactor@survival-analysis} reads the fitted stress effect; {meanfailtime@survival-analysis} predicts its mean; {mle@likelihood-estimation} fits without a stress model.

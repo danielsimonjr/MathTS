@@ -16,3 +16,38 @@ coxphfit(X: readonly (readonly number[])[] | readonly number[] | Float64Array, t
 
 **See Also:** [`coxModelFit`](coxModelFit.md) · [`fitcox`](fitcox.md) · [`hazardratio`](hazardratio.md)
 <!-- END GENERATED -->
+
+Cox proportional hazards fit in the MATLAB list form.
+
+## Details
+
+- `coxphfit(X, times, opts)` returns `{ beta, logL, H, stats, model }`: the coefficients, the log-likelihood, `[time, cumulativeHazard]` pairs and the statistics `beta/se/z/p/covb`.
+- `opts` takes `censoring` or `event`, `ties` ('efron' or 'breslow'), `predictorNames`, `maxIter` and `tol`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const X = [
+  [1, 0.2],
+  [1, -0.5],
+  [0, 1.1],
+  [0, -0.3],
+  [1, 0.8],
+  [0, 0.4],
+  [1, -1],
+  [0, -0.7],
+  [0, 0.1],
+  [0, -1.2],
+];
+const times = [2, 3, 3, 5, 7, 8, 10, 12, 14, 16];
+const events = [1, 1, 1, 0, 1, 1, 0, 1, 1, 0];
+const r = coxphfit(X, times, { event: events });
+r.beta; // => [1.3818068264504617, 1.2745881200008826]
+r.logL; // => -8.735448417085513
+```
+
+## See Also
+
+{fitcox@survival-analysis} returns the object form of the same fit; {coxModelFit@survival-analysis} is the Wolfram form; {hazardratio@survival-analysis} reads the coefficients.

@@ -15,3 +15,32 @@ multcompare(groups: readonly ArrayLike<number>[] | AnovaSummary | RankSummary, o
 ```
 
 <!-- END GENERATED -->
+
+Multiple comparisons of group means with simultaneous confidence intervals.
+
+## Details
+
+- The input is the groups themselves (a one-way analysis of variance, NaN values left out), the summary `{ means, n, df, s }` of one, or the mean ranks of a Kruskal-Wallis or Friedman test.
+- `criticalValueType` is 'tukey-kramer' (default), 'dunnett', 'bonferroni', 'scheffe' or 'hsd'; 'tukey-kramer' and 'dunnett' integrate numerically, also for groups of unequal size. `controlGroup` fixes the reference group of 'dunnett'; `alpha` (default 0.05) widens the intervals.
+- Each row of `comparisons` carries the two group indices, the difference, its interval and the p-value.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = multcompare(
+  [
+    [1, 2, 3],
+    [2, 3, 4],
+    [7, 8, 9],
+  ],
+  { criticalValueType: 'bonferroni' }
+);
+r.comparisons[1].groups; // => [0, 2]
+r.comparisons[1].pValue; // => 0.0009749240378132522
+```
+
+## See Also
+
+{anova@tests-of-significance} runs the analysis of variance first; {meanEffectSize@matlab-inference} compares two samples directly.
