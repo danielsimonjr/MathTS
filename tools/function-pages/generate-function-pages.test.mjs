@@ -178,9 +178,9 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.every(
       (r) =>
         r.classification === 'function' &&
-        ((r.surfaces.functionsExport === true ||
+        (r.surfaces.functionsExport === true ||
           (r.surfaces.packageRoot === true &&
-            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))))
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
     )
   );
 });
@@ -583,19 +583,16 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // pairs of core and the gpu package root.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual(
-    [...PACKAGE_ROOT_PAGED_CATEGORIES].sort(),
-    [
-      'core/config',
-      'core/error',
-      'core/factory-substrate',
-      'core/function-registry',
-      'core/numeric',
-      'core/typed-function',
-      'core/types',
-      'gpu/(root)',
-    ]
-  );
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'core/config',
+    'core/error',
+    'core/factory-substrate',
+    'core/function-registry',
+    'core/numeric',
+    'core/typed-function',
+    'core/types',
+    'gpu/(root)',
+  ]);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -619,7 +616,12 @@ test('a wave-7 package-root selection pages only the listed, unpaged names', () 
   const listed = rootOnly('setDeterministic', 'config'); // core/config is wave 7
   const unlisted = rootOnly('unlistedSecret', 'config');
   const alreadyPaged = rootOnly('isNumber', 'typed-function'); // functions/shared pages it
-  const functionsRecord = makeRecord({ name: 'isNumber', pkg: 'functions', cat: 'shared', file: 'f.ts' });
+  const functionsRecord = makeRecord({
+    name: 'isNumber',
+    pkg: 'functions',
+    cat: 'shared',
+    file: 'f.ts',
+  });
   const statisticsRootOnly = rootOnly('cumsum', 'api-bindings'); // PUBLIC_API_ONLY pair — no page
   const inventory = {
     records: [functionsRecord, listed, unlisted, alreadyPaged, statisticsRootOnly],
