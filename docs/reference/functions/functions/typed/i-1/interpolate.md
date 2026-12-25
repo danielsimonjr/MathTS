@@ -36,4 +36,4 @@ f(2); // => 8
 
 ## See Also
 
-`linearInterp` is the single-point linear form.
+[`linearInterp`](../l-3/linearInterp.md) is the single-point linear form.

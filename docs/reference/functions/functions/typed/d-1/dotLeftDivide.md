@@ -33,4 +33,4 @@ dotLeftDivide([2, 4], [10, 12]); // => [5, 3]
 
 ## See Also
 
-`leftDivide` solves a linear system instead.
+[`leftDivide`](../l-2/leftDivide.md) solves a linear system instead.

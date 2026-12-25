@@ -38,4 +38,4 @@ Eigenvector centrality scores per node.
 
 ## See Also
 
-`pageRank`.
+[`pageRank`](../p-1/pageRank.md).

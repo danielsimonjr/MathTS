@@ -36,4 +36,4 @@ polymul([1, 1], [1, 1]); // => [1, 2, 1]
 
 ## See Also
 
-[`polyadd`](polyadd.md) adds, [`polyval`](../p-3/polyval.md) evaluates, [`polyder`](polyder.md) differentiates.
+[[`polyadd`](polyadd.md)](polyadd.md) adds, [[`polyval`](../p-3/polyval.md)](../p-3/polyval.md) evaluates, [[`polyder`](polyder.md)](polyder.md) differentiates.

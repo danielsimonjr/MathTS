@@ -35,4 +35,4 @@ isscalar([1, 2]); // => false
 
 ## See Also
 
-[`isvector`](isvector.md) and [`ismatrix`](ismatrix.md) test other shapes.
+[[`isvector`](isvector.md)](isvector.md) and [[`ismatrix`](ismatrix.md)](ismatrix.md) test other shapes.

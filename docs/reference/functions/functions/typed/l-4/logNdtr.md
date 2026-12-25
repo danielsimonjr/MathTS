@@ -35,4 +35,4 @@ logNdtr(0); // => -0.6931471805599453
 
 ## See Also
 
-[`log_ndtr`](log_ndtr.md).
+[[`log_ndtr`](log_ndtr.md)](log_ndtr.md).

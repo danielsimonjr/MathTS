@@ -35,4 +35,4 @@ memberQ([1, 2], 2); // => true
 
 ## See Also
 
-`noneMatch` negates.
+[`noneMatch`](../n-1/noneMatch.md) negates.

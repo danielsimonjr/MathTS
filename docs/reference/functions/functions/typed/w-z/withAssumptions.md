@@ -38,4 +38,4 @@ assumptionsOf('u').has('real'); // => false
 
 ## See Also
 
-`assumptionsOf` gives the effective set under the same input form.
+[`assumptionsOf`](../a-2/assumptionsOf.md) gives the effective set under the same input form.

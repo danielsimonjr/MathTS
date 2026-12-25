@@ -35,4 +35,4 @@ pchip([0, 1, 2, 3], [0, 1, 4, 9], 1.5); // => 2.21875
 
 ## See Also
 
-`pchipInterp` is an alias surface of the same method.
+[`pchipInterp`](pchipInterp.md) is an alias surface of the same method.

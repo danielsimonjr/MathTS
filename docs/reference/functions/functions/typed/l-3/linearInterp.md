@@ -37,4 +37,4 @@ linearInterp([0, 1, 2], [0, 1, 4], 1.5); // => 2.5
 
 ## See Also
 
-`cubicSpline` smooths instead, `lagrangeInterp` fits a polynomial.
+[`cubicSpline`](../c-4/cubicSpline.md) smooths instead, [`lagrangeInterp`](../l-1/lagrangeInterp.md) fits a polynomial.

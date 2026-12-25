@@ -37,4 +37,4 @@ groupBy(['a', 'b'], (x) => x).size; // => 2
 
 ## See Also
 
-`gatherBy` returns arrays.
+[`gatherBy`](gatherBy.md) returns arrays.

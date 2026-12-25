@@ -33,4 +33,4 @@ setIsSuperset([1, 2], [1]); // => true
 
 ## See Also
 
-`setIsSubset`.
+[`setIsSubset`](setIsSubset.md).

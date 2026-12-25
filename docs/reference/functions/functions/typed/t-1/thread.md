@@ -38,4 +38,4 @@ thread([
 
 ## See Also
 
-`mapThread`.
+[`mapThread`](../m-1/mapThread.md).

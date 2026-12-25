@@ -36,4 +36,4 @@ triuIndicesFrom([
 
 ## See Also
 
-`triuIndices` takes the sizes directly.
+[`triuIndices`](triuIndices.md) takes the sizes directly.

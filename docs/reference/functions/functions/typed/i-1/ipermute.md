@@ -40,4 +40,4 @@ ipermute(
 
 ## See Also
 
-`permuteArray` applies the permutation.
+[`permuteArray`](../p-1/permuteArray.md) applies the permutation.

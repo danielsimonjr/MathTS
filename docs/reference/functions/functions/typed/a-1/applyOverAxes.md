@@ -33,4 +33,4 @@ applyOverAxes((s, a) => s, [[1, 2]], 0); // => [[1, 2]]
 
 ## See Also
 
-`applyAlongAxis` gives 1-D slices.
+[`applyAlongAxis`](applyAlongAxis.md) gives 1-D slices.

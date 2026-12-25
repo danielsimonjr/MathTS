@@ -36,4 +36,4 @@ hermadd([1, 2, 3], [3, 2, 1]); // => [4, 4, 4]
 
 ## See Also
 
-[`hermsub`](../h-2/hermsub.md), [`hermmulx`](../h-2/hermmulx.md), [`hermmul`](../h-2/hermmul.md), [`hermdiv`](hermdiv.md) of the same series family.
+[[`hermsub`](../h-2/hermsub.md)](../h-2/hermsub.md), [[`hermmulx`](../h-2/hermmulx.md)](../h-2/hermmulx.md), [[`hermmul`](../h-2/hermmul.md)](../h-2/hermmul.md), [[`hermdiv`](hermdiv.md)](hermdiv.md) of the same series family.

@@ -35,4 +35,4 @@ expIntegralEi(0); // => -Infinity
 
 ## See Also
 
-`logIntegral`.
+[`logIntegral`](../l-4/logIntegral.md).

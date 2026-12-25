@@ -36,4 +36,4 @@ trilIndicesFrom([
 
 ## See Also
 
-`trilIndices` takes the sizes directly.
+[`trilIndices`](trilIndices.md) takes the sizes directly.

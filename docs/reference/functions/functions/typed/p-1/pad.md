@@ -35,4 +35,4 @@ pad([1, 2], 1); // => [0, 1, 2, 0]
 
 ## See Also
 
-[`paddata`](paddata.md) grows to a target length, `trimZeros` trims zero bands.
+[[`paddata`](paddata.md)](paddata.md) grows to a target length, [`trimZeros`](../t-2/trimZeros.md) trims zero bands.

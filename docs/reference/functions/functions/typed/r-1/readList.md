@@ -33,4 +33,4 @@ readList('1 2 3'); // => [1, 2, 3]
 
 ## See Also
 
-[`str2num`](../s-2/str2num.md) parses one number.
+[[`str2num`](../s-2/str2num.md)](../s-2/str2num.md) parses one number.

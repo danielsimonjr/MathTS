@@ -34,4 +34,4 @@ subsetPosition([1, 2], [1]); // => [[0]]
 
 ## See Also
 
-`subsetCases`.
+[`subsetCases`](subsetCases.md).

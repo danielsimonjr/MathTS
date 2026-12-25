@@ -35,4 +35,4 @@ medfilt([1, 5, 2, 8], 3); // => [1, 2, 5, 2]
 
 ## See Also
 
-`hilbertTransform` and the filter family.
+[`hilbertTransform`](../h-3/hilbertTransform.md) and the filter family.

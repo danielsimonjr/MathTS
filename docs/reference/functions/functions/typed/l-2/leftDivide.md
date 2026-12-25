@@ -40,4 +40,4 @@ leftDivide(
 
 ## See Also
 
-`dotLeftDivide` is the element-wise form.
+[`dotLeftDivide`](../d-1/dotLeftDivide.md) is the element-wise form.

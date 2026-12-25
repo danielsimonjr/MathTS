@@ -34,4 +34,4 @@ fullLike([1, 2], 5); // => [5, 5]
 
 ## See Also
 
-`onesLike`, `zerosLike`, and `emptyLike` fix the fill value.
+[`onesLike`](../o/onesLike.md), [`zerosLike`](../w-z/zerosLike.md), and [`emptyLike`](../e-1/emptyLike.md) fix the fill value.

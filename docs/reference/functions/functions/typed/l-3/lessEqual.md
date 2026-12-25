@@ -33,4 +33,4 @@ lessEqual(1, 1, 2); // => true
 
 ## See Also
 
-`greaterEqual` is the mirror relation.
+[`greaterEqual`](../g/greaterEqual.md) is the mirror relation.

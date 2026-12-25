@@ -34,4 +34,4 @@ onesLike([1, 2, 3]); // => [1, 1, 1]
 
 ## See Also
 
-`zerosLike` and `emptyLike` fill other values.
+[`zerosLike`](../w-z/zerosLike.md) and [`emptyLike`](../e-1/emptyLike.md) fill other values.

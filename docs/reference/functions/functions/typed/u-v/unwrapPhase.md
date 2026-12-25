@@ -36,4 +36,4 @@ unwrapPhase([0, 3, 6]); // => [0, 3, 6]
 
 ## See Also
 
-`groupDelay` derives from the phase.
+[`groupDelay`](../g/groupDelay.md) derives from the phase.

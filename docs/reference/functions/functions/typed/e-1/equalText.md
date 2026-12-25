@@ -33,4 +33,4 @@ equalText('a', 'a'); // => true
 
 ## See Also
 
-`compareText`.
+[`compareText`](../c-3/compareText.md).

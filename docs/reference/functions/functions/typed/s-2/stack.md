@@ -41,4 +41,4 @@ stack(
 
 ## See Also
 
-[`concatenate`](../c-3/concatenate.md) joins along an existing axis, [`unstack`](../u-v/unstack.md) is the inverse.
+[[`concatenate`](../c-3/concatenate.md)](../c-3/concatenate.md) joins along an existing axis, [[`unstack`](../u-v/unstack.md)](../u-v/unstack.md) is the inverse.

@@ -37,4 +37,4 @@ characteristicPolynomial([
 
 ## See Also
 
-`matrixRank` and `rowReduce` analyze the matrix.
+[`matrixRank`](../m-1/matrixRank.md) and [`rowReduce`](../r-2/rowReduce.md) analyze the matrix.

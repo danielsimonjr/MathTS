@@ -37,4 +37,4 @@ ascontiguousarray([
 
 ## See Also
 
-[`array`](../a-1/array.md) produces nested arrays instead.
+[[`array`](../a-1/array.md)](../a-1/array.md) produces nested arrays instead.

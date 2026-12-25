@@ -34,4 +34,4 @@ sturmRootCount([-1, 0, 1], -2, 2); // => 2
 
 ## See Also
 
-`descartesSignChanges` bounds the positive roots.
+[`descartesSignChanges`](../d-1/descartesSignChanges.md) bounds the positive roots.

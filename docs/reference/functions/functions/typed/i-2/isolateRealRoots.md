@@ -36,4 +36,4 @@ isolateRealRoots([-1, 0, 1]).length; // => 2
 
 ## See Also
 
-`realRoots` returns the values themselves.
+[`realRoots`](../r-1/realRoots.md) returns the values themselves.

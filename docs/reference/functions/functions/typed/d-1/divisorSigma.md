@@ -40,4 +40,4 @@ divisorSigma(12); // => 28
 
 ## See Also
 
-[`divisors`](divisors.md) lists them.
+[[`divisors`](divisors.md)](divisors.md) lists them.

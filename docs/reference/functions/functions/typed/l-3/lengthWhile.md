@@ -34,4 +34,4 @@ lengthWhile([1, 2, 5], (x) => x < 2); // => 1
 
 ## See Also
 
-`takeWhile`.
+[`takeWhile`](../t-1/takeWhile.md).

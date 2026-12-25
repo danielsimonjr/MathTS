@@ -36,4 +36,4 @@ Ucheb(2, 0.5); // => 0
 
 ## See Also
 
-`chebyshevU`.
+[`chebyshevU`](../c-1/ChebyshevU.md).

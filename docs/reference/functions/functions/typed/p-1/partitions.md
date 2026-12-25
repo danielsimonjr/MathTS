@@ -36,4 +36,4 @@ partitions(5); // => 7
 
 ## See Also
 
-`bellNumbers` and `stirlingS2` count set and block structures.
+[`bellNumbers`](../b-1/bellNumbers.md) and [`stirlingS2`](../s-2/stirlingS2.md) count set and block structures.

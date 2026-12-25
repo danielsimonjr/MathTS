@@ -34,4 +34,4 @@ excludedForms('sin(x)'); // => { kind: 'ExcludedForms', patterns: ['sin(x)'] }
 
 ## See Also
 
-`transformationFunctions` is the complementary option builder.
+[`transformationFunctions`](../t-1/transformationFunctions.md) is the complementary option builder.

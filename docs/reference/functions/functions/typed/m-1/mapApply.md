@@ -37,4 +37,4 @@ mapApply(Math.max, [
 
 ## See Also
 
-`mapThread` zips instead.
+[`mapThread`](mapThread.md) zips instead.

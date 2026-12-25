@@ -34,4 +34,4 @@ unequal(2, 2); // => false
 
 ## See Also
 
-`equalScalar` is the positive form.
+[`equalScalar`](../e-1/equalScalar.md) is the positive form.

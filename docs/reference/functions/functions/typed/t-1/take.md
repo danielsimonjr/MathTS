@@ -35,4 +35,4 @@ take([10, 20, 30], [0, 2]); // => [10, 30]
 
 ## See Also
 
-`takeAlongAxis` reads per-slice indices, [`compress`](../c-3/compress.md) selects by mask.
+[`takeAlongAxis`](takeAlongAxis.md) reads per-slice indices, [[`compress`](../c-3/compress.md)](../c-3/compress.md) selects by mask.

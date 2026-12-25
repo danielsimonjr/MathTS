@@ -35,4 +35,4 @@ DAi(0); // => -0.2588194037928068
 
 ## See Also
 
-`airyAiPrime`.
+[`airyAiPrime`](../a-1/airyAiPrime.md).

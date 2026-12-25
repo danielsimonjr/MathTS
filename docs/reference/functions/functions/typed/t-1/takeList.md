@@ -34,4 +34,4 @@ takeList([1, 2, 3], [1, 1]); // => [[1], [2]]
 
 ## See Also
 
-`takeDrop`.
+[`takeDrop`](takeDrop.md).

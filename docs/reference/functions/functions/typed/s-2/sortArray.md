@@ -35,4 +35,4 @@ sortArray([3, 1, 2], 'desc'); // => [3, 2, 1]
 
 ## See Also
 
-[`order`](../o/order.md) returns positions, [`sortrows`](sortrows.md) handles rows.
+[[`order`](../o/order.md)](../o/order.md) returns positions, [[`sortrows`](sortrows.md)](sortrows.md) handles rows.

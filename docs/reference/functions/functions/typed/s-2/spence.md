@@ -35,4 +35,4 @@ spence(1); // => 0
 
 ## See Also
 
-`logIntegral` and [`ssinint`](ssinint.md) are the other integral family members.
+[`logIntegral`](../l-4/logIntegral.md) and [[`ssinint`](ssinint.md)](ssinint.md) are the other integral family members.

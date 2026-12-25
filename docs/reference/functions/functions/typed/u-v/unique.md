@@ -33,4 +33,4 @@ unique([2, 1, 2]); // => [1, 2]
 
 ## See Also
 
-`uniqueValues` returns the same list, `uniqueCounts` adds counts.
+[`uniqueValues`](uniqueValues.md) returns the same list, [`uniqueCounts`](uniqueCounts.md) adds counts.

@@ -35,4 +35,4 @@ listSplit([1, 2, 3, 4]); // => [[1], [2], [3], [4]]
 
 ## See Also
 
-`splitBy`.
+[`splitBy`](../s-2/splitBy.md).

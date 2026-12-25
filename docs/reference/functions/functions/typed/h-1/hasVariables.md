@@ -34,4 +34,4 @@ hasVariables('x'); // => true
 
 ## See Also
 
-`getVariables` lists the names.
+[`getVariables`](../g/getVariables.md) lists the names.

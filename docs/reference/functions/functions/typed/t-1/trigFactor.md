@@ -34,4 +34,4 @@ trigFactor('sin(x) + cos(x)'); // => 'sin(x) + cos(x)'
 
 ## See Also
 
-`trigReduce` reduces products, `trigExpand` expands angles.
+[`trigReduce`](trigReduce.md) reduces products, [`trigExpand`](trigExpand.md) expands angles.

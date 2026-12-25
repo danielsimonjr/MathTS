@@ -36,4 +36,4 @@ welchPSD([1, 2, 3]).psd.length; // => 2
 
 ## See Also
 
-`bartlettPSD` is the non-overlapping form.
+[`bartlettPSD`](../b-1/bartlettPSD.md) is the non-overlapping form.

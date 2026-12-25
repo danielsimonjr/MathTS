@@ -38,4 +38,4 @@ FFT power spectrum `|X|^2` computed across workers.
 
 ## See Also
 
-`parallelFFTMagnitude`.
+[`parallelFFTMagnitude`](parallelFFTMagnitude.md).

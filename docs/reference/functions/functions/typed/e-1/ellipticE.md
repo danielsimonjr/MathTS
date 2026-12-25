@@ -40,4 +40,4 @@ ellipticE(0.5); // => 1.3506438810476753
 
 ## See Also
 
-`ellipticCE` complements it.
+[`ellipticCE`](ellipticCE.md) complements it.

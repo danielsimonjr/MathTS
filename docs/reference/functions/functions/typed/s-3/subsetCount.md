@@ -34,4 +34,4 @@ subsetCount([1, 2], [1]); // => 1
 
 ## See Also
 
-`subsetCases`.
+[`subsetCases`](subsetCases.md).

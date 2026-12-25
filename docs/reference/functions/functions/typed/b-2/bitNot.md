@@ -37,4 +37,4 @@ bitNot(2); // => -3
 
 ## See Also
 
-`bitAnd`, `bitOr`, `bitXor`.
+[`bitAnd`](../b-1/bitAnd.md), [`bitOr`](bitOr.md), [`bitXor`](bitXor.md).

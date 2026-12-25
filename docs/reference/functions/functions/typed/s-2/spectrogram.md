@@ -36,4 +36,4 @@ spectrogram([1, 2, 3]).magnitude.length; // => 1
 
 ## See Also
 
-`welchPSD` averages instead of imaging.
+[`welchPSD`](../w-z/welchPSD.md) averages instead of imaging.

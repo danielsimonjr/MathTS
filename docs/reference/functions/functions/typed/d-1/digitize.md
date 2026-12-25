@@ -34,4 +34,4 @@ digitize([0.5, 2.5], [1, 2]); // => [0, 2]
 
 ## See Also
 
-`BinLists` groups, `histogramBinEdges` gives edges.
+[`BinLists`](../b-1/BinLists.md) groups, [`histogramBinEdges`](../h-3/histogramBinEdges.md) gives edges.

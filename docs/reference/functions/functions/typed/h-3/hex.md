@@ -39,4 +39,4 @@ hex(-5); // => '-0x5'
 
 ## See Also
 
-[`bin`](../b-1/bin.md) and [`oct`](../o/oct.md).
+[[`bin`](../b-1/bin.md)](../b-1/bin.md) and [[`oct`](../o/oct.md)](../o/oct.md).

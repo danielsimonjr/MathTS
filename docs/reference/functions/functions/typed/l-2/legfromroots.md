@@ -35,4 +35,4 @@ legfromroots([-1, 1]); // => [-0.6666666666666667, 0, 0.6666666666666666]
 
 ## See Also
 
-[`legadd`](legadd.md), [`legsub`](legsub.md), [`legmulx`](legmulx.md), [`legmul`](legmul.md) of the same series family.
+[[`legadd`](legadd.md)](legadd.md), [[`legsub`](legsub.md)](legsub.md), [[`legmulx`](legmulx.md)](legmulx.md), [[`legmul`](legmul.md)](legmul.md) of the same series family.

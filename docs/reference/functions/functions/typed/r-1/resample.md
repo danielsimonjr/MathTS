@@ -35,4 +35,4 @@ resample([1, 2, 3, 4], 2).length; // => 2
 
 ## See Also
 
-`hilbertTransform`.
+[`hilbertTransform`](../h-3/hilbertTransform.md).

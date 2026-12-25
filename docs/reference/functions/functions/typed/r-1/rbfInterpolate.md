@@ -35,4 +35,4 @@ rbfInterpolate([[0], [1]], [5, 7], [[0.5]]); // => [6.832187922097392]
 
 ## See Also
 
-[`griddata`](../g/griddata.md) tessellates instead.
+[[`griddata`](../g/griddata.md)](../g/griddata.md) tessellates instead.

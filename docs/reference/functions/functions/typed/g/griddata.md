@@ -46,4 +46,4 @@ griddata(
 
 ## See Also
 
-`rbfInterpolate` is the radial alternative.
+[`rbfInterpolate`](../r-1/rbfInterpolate.md) is the radial alternative.

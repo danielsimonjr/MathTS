@@ -33,4 +33,4 @@ numericalSort([3, 1, 2]); // => [1, 2, 3]
 
 ## See Also
 
-`lexicographicSort`.
+[`lexicographicSort`](../l-3/lexicographicSort.md).

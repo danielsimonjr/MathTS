@@ -36,4 +36,4 @@ conv([1, 1], [1, 1]); // => [1, 2, 1]
 
 ## See Also
 
-[`deconv`](../d-1/deconv.md) is the deconvolution inverse.
+[[`deconv`](../d-1/deconv.md)](../d-1/deconv.md) is the deconvolution inverse.

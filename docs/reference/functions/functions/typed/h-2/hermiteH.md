@@ -36,4 +36,4 @@ hermiteH(2, 0.5); // => -1
 
 ## See Also
 
-[`hermval`](hermval.md) evaluates series in the same basis.
+[[`hermval`](hermval.md)](hermval.md) evaluates series in the same basis.

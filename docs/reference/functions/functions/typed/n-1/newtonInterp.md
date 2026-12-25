@@ -35,4 +35,4 @@ newtonInterp([0, 1, 2], [0, 1, 4], 1.5); // => 2.25
 
 ## See Also
 
-`lagrangeInterp` is the same polynomial read differently.
+[`lagrangeInterp`](../l-1/lagrangeInterp.md) is the same polynomial read differently.

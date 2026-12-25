@@ -36,4 +36,4 @@ format(12400, { notation: 'engineering' }); // => '12.4e+3'
 
 ## See Also
 
-[`print`](../p-3/print.md) interpolates templates instead of formatting one value.
+[[`print`](../p-3/print.md)](../p-3/print.md) interpolates templates instead of formatting one value.

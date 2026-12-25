@@ -35,4 +35,4 @@ generateConditions('(x^2 - 1)/(x - 1)'); // => { expression: '(x^2 - 1)/(x - 1)'
 
 ## See Also
 
-`fullSimplify` discards conditions and returns the form.
+[`fullSimplify`](../f-2/fullSimplify.md) discards conditions and returns the form.

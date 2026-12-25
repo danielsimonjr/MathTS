@@ -42,4 +42,4 @@ fillDiagonal(
 
 ## See Also
 
-`diagIndices` gives the coordinates.
+[`diagIndices`](../d-1/diagIndices.md) gives the coordinates.

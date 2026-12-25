@@ -42,4 +42,4 @@ romberg(Math.sin, 0, Math.PI); // => 1.9999999999999996
 
 ## See Also
 
-`gaussQuad` uses fixed nodes instead.
+[`gaussQuad`](../g/gaussQuad.md) uses fixed nodes instead.

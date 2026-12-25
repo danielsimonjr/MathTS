@@ -37,4 +37,4 @@ reduce('(3+4)*2'); // => '14'
 
 ## See Also
 
-`fullSimplify` generalizes to arbitrary expressions.
+[`fullSimplify`](../f-2/fullSimplify.md) generalizes to arbitrary expressions.

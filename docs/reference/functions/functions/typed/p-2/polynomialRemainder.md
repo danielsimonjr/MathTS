@@ -36,4 +36,4 @@ polynomialRemainder([-1, 0, 1], [-1, 1]); // => [0]
 
 ## See Also
 
-`polynomialQuotient` gives the quotient of the same division.
+[`polynomialQuotient`](polynomialQuotient.md) gives the quotient of the same division.

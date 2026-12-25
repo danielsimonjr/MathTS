@@ -33,4 +33,4 @@ setDistinct([1, 2, 2]); // => [1, 2]
 
 ## See Also
 
-`setPowerset`.
+[`setPowerset`](setPowerset.md).

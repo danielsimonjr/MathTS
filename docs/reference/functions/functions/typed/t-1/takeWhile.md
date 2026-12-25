@@ -34,4 +34,4 @@ takeWhile([1, 2, 5], (x) => x < 2); // => [1]
 
 ## See Also
 
-`lengthWhile` counts instead.
+[`lengthWhile`](../l-3/lengthWhile.md) counts instead.

@@ -33,4 +33,4 @@ mapparms([0, 1], [2, 3]); // => [2, 1]
 
 ## See Also
 
-[`mapdomain`](mapdomain.md) applies the map.
+[[`mapdomain`](mapdomain.md)](mapdomain.md) applies the map.

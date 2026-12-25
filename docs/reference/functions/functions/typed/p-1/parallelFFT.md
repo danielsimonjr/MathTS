@@ -35,4 +35,4 @@ parallelFFT([1, 2, 3, 4]).originalLength; // => 4
 
 ## See Also
 
-`parallelIFFT` is the inverse, `parallelFFTMagnitude` and `parallelFFTPower` reduce.
+[`parallelIFFT`](parallelIFFT.md) is the inverse, [`parallelFFTMagnitude`](parallelFFTMagnitude.md) and [`parallelFFTPower`](parallelFFTPower.md) reduce.

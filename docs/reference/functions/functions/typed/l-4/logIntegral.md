@@ -35,4 +35,4 @@ logIntegral(1); // => -Infinity
 
 ## See Also
 
-`expIntegralEi` relates by substitution.
+[`expIntegralEi`](../e-1/expIntegralEi.md) relates by substitution.

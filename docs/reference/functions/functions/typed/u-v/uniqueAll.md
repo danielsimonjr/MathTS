@@ -33,4 +33,4 @@ uniqueAll([2, 1, 2]); // => { values: [1, 2], indices: [1, 0], inverseIndices: [
 
 ## See Also
 
-`uniqueCounts` and `uniqueInverse`.
+[`uniqueCounts`](uniqueCounts.md) and [`uniqueInverse`](uniqueInverse.md).

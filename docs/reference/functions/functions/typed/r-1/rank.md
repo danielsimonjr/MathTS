@@ -37,4 +37,4 @@ rank([
 
 ## See Also
 
-`matrixRank` (RREF form).
+[`matrixRank`](../m-1/matrixRank.md) (RREF form).

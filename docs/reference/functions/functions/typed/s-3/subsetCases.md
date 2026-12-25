@@ -35,4 +35,4 @@ subsetCases([1, 2, 3], [1, 2]); // => [[1, 2]]
 
 ## See Also
 
-`subsetPosition`.
+[`subsetPosition`](subsetPosition.md).

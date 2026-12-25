@@ -34,4 +34,4 @@ highpassFilter([1, 2, 3], 0.2, 3).length; // => 3
 
 ## See Also
 
-`lowpassFilter`.
+[`lowpassFilter`](../l-4/lowpassFilter.md).

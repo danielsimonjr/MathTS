@@ -36,4 +36,4 @@ matrixLog([
 
 ## See Also
 
-`matrixLogm` keeps the matrix class.
+[`matrixLogm`](matrixLogm.md) keeps the matrix class.

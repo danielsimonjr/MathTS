@@ -35,4 +35,4 @@ nestList((x) => x * 2, 1, 3); // => [1, 2, 4, 8]
 
 ## See Also
 
-`composeList` for distinct functions.
+[`composeList`](../c-3/composeList.md) for distinct functions.

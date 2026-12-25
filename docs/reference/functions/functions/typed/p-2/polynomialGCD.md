@@ -37,4 +37,4 @@ polynomialGCD([-1, 0, 1], [-1, 1]); // => [-1, 1]
 
 ## See Also
 
-`polynomialLCM` is `(a * b) / GCD`, `polynomialQuotient` and `polynomialRemainder` divide.
+[`polynomialLCM`](polynomialLCM.md) is `(a * b) / GCD`, [`polynomialQuotient`](polynomialQuotient.md) and [`polynomialRemainder`](polynomialRemainder.md) divide.

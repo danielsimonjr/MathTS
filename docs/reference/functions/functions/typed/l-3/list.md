@@ -33,4 +33,4 @@ list([1, 2]); // => [[1, 2]]
 
 ## See Also
 
-`numericArray`.
+[`numericArray`](../n-2/numericArray.md).

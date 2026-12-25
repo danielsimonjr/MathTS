@@ -37,4 +37,4 @@ bernstein(2, 1, 0.5); // => 0.5
 
 ## See Also
 
-`bernsteinMatrix` gathers all bases.
+[`bernsteinMatrix`](bernsteinMatrix.md) gathers all bases.

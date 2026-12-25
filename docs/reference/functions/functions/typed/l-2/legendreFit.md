@@ -36,4 +36,4 @@ legendreFit([0, 0.5, 1], [1, 1.125, 2], 2); // => [1.5, -0.5, 1]
 
 ## See Also
 
-`chebyshevFit`.
+[`chebyshevFit`](../c-2/chebyshevFit.md).

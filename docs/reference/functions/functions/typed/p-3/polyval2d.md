@@ -39,4 +39,4 @@ polyval2d(1, 2, [
 
 ## See Also
 
-[`polygrid2d`](../p-2/polygrid2d.md) ranges over grids, [`chebval2d`](../c-2/chebval2d.md) is the Chebyshev twin.
+[[`polygrid2d`](../p-2/polygrid2d.md)](../p-2/polygrid2d.md) ranges over grids, [[`chebval2d`](../c-2/chebval2d.md)](../c-2/chebval2d.md) is the Chebyshev twin.

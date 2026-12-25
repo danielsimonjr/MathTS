@@ -36,4 +36,4 @@ polyvalnd([[1, 2]], [0, 1]); // => [1, 2]
 
 ## See Also
 
-[`polyval2d`](polyval2d.md) and [`polyval3d`](polyval3d.md) are the low-rank cases.
+[[`polyval2d`](polyval2d.md)](polyval2d.md) and [[`polyval3d`](polyval3d.md)](polyval3d.md) are the low-rank cases.

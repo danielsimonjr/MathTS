@@ -37,4 +37,4 @@ convolve([1, 2], [1, 1]); // => [1, 3, 2]
 
 ## See Also
 
-[`correlate`](correlate.md), `crossCorrelation`, and the async GPU path `convolveAsync`.
+[[`correlate`](correlate.md)](correlate.md), [`crossCorrelation`](../c-4/crossCorrelation.md), and the async GPU path [`convolveAsync`](convolveAsync.md).

@@ -35,4 +35,4 @@ goertzel([1, 2, 3], 1, 2); // => 4
 
 ## See Also
 
-`chirpZTransform` evaluates many bins.
+[`chirpZTransform`](../c-2/chirpZTransform.md) evaluates many bins.

@@ -39,4 +39,4 @@ airyBiPrime(0); // => 0.4482883573538264
 
 ## See Also
 
-`DBi`.
+[`DBi`](../d-1/DBi.md).

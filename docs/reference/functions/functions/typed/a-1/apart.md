@@ -34,4 +34,4 @@ apart('1/((x+1)*(x+2))'); // => '1/(x + 1) - 1/(x + 2)'
 
 ## See Also
 
-[`together`](../t-1/together.md) recombines a sum into one fraction.
+[[`together`](../t-1/together.md)](../t-1/together.md) recombines a sum into one fraction.

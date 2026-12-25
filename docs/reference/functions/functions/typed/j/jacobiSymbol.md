@@ -37,4 +37,4 @@ jacobiSymbol(5, 15); // => 0
 
 ## See Also
 
-`isPrime` and `primeFactors` relate to quadratic residues.
+[`isPrime`](../i-1/isPrime.md) and [`primeFactors`](../p-3/primeFactors.md) relate to quadratic residues.

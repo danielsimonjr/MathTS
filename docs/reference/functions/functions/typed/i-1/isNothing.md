@@ -34,4 +34,4 @@ isNothing(1); // => false
 
 ## See Also
 
-[`splice`](../s-2/splice.md) expands values.
+[[`splice`](../s-2/splice.md)](../s-2/splice.md) expands values.

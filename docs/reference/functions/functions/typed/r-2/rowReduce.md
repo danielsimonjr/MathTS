@@ -40,4 +40,4 @@ rowReduce([
 
 ## See Also
 
-`matrixRank` counts the pivots.
+[`matrixRank`](../m-1/matrixRank.md) counts the pivots.

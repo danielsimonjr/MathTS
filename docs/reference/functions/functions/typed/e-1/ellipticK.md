@@ -39,4 +39,4 @@ ellipticK(0.5); // => 1.8540746773013717
 
 ## See Also
 
-`ellipticCK` complements it.
+[`ellipticCK`](ellipticCK.md) complements it.

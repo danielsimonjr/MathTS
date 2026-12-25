@@ -34,4 +34,4 @@ triuIndices(2); // => [[0, 0, 1], [0, 1, 1]]
 
 ## See Also
 
-`trilIndices` is the lower triangle.
+[`trilIndices`](../t-1/trilIndices.md) is the lower triangle.

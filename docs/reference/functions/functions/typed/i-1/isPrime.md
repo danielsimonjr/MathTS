@@ -36,4 +36,4 @@ isPrime(96); // => false
 
 ## See Also
 
-`primeFactors` splits a composite.
+[`primeFactors`](../p-3/primeFactors.md) splits a composite.

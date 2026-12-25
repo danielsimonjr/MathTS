@@ -34,4 +34,4 @@ autoCorrelation([1, 2, 3]); // => [3, 8, 14, 8, 3]
 
 ## See Also
 
-`crossCorrelation`.
+[`crossCorrelation`](../c-4/crossCorrelation.md).

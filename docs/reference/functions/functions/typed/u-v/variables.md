@@ -36,4 +36,4 @@ variables('pi * r^2'); // => ['r']
 
 ## See Also
 
-[`collect`](../c-3/collect.md) and [`expand`](../e-1/expand.md) use the variable set internally.
+[[`collect`](../c-3/collect.md)](../c-3/collect.md) and [[`expand`](../e-1/expand.md)](../e-1/expand.md) use the variable set internally.

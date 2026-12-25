@@ -40,4 +40,4 @@ lagint([1, 2, 3]); // => [1, 1, 1, -3]
 
 ## See Also
 
-[`lagadd`](lagadd.md), [`lagsub`](lagsub.md), [`lagmulx`](lagmulx.md), [`lagmul`](lagmul.md) of the same series family.
+[[`lagadd`](lagadd.md)](lagadd.md), [[`lagsub`](lagsub.md)](lagsub.md), [[`lagmulx`](lagmulx.md)](lagmulx.md), [[`lagmul`](lagmul.md)](lagmul.md) of the same series family.

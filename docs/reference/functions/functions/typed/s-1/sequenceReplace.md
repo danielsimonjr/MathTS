@@ -36,4 +36,4 @@ sequenceReplace([1, 2, 1], [[[1, 2], 9]]); // => [9, 1]
 
 ## See Also
 
-`replaceList`.
+[`replaceList`](../r-1/replaceList.md).

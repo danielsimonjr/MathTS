@@ -35,4 +35,4 @@ padeApproximant([1, 1, 0.5], 1, 1); // => { num: [1, 0.5], den: [1, -0.5] }
 
 ## See Also
 
-`chebyshevApprox`.
+[`chebyshevApprox`](../c-2/chebyshevApprox.md).

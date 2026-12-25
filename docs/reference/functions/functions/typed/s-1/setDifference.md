@@ -33,4 +33,4 @@ setDifference([1, 2], [2, 3]); // => [1]
 
 ## See Also
 
-`setSymDifference`.
+[`setSymDifference`](setSymDifference.md).

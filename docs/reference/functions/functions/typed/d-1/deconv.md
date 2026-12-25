@@ -34,4 +34,4 @@ deconv([1, 2, 1], [1, 1]); // => { quotient: [1, 1], remainder: [0, 0, 0] }
 
 ## See Also
 
-[`polydiv`](../p-2/polydiv.md) returns the same pair in ascending conventions.
+[[`polydiv`](../p-2/polydiv.md)](../p-2/polydiv.md) returns the same pair in ascending conventions.

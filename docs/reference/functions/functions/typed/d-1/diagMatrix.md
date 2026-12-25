@@ -37,4 +37,4 @@ diagMatrix([
 
 ## See Also
 
-[`diagflat`](diagflat.md) builds a diagonal matrix from a flat list.
+[[`diagflat`](diagflat.md)](diagflat.md) builds a diagonal matrix from a flat list.

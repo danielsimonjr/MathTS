@@ -36,4 +36,4 @@ primeFactors(360); // => [2, 2, 2, 3, 3, 5]
 
 ## See Also
 
-[`divisors`](../d-1/divisors.md) lists the factors in product form.
+[[`divisors`](../d-1/divisors.md)](../d-1/divisors.md) lists the factors in product form.

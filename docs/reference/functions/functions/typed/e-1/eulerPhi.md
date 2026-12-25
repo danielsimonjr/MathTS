@@ -36,4 +36,4 @@ eulerPhi(12); // => 4
 
 ## See Also
 
-`moebiusMu` measures square-freeness.
+[`moebiusMu`](../m-1/moebiusMu.md) measures square-freeness.

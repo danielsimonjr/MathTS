@@ -36,4 +36,4 @@ periodogram([1, 2, 3]).psd.length; // => 3
 
 ## See Also
 
-`welchPSD` averages segments.
+[`welchPSD`](../w-z/welchPSD.md) averages segments.

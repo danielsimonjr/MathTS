@@ -40,4 +40,4 @@ legint([1, 2, 3]); // => [0.3333333333333333, 0.4, 0.6666666666666666, 0.6]
 
 ## See Also
 
-[`legadd`](legadd.md), [`legsub`](legsub.md), [`legmulx`](legmulx.md), [`legmul`](legmul.md) of the same series family.
+[[`legadd`](legadd.md)](legadd.md), [[`legsub`](legsub.md)](legsub.md), [[`legmulx`](legmulx.md)](legmulx.md), [[`legmul`](legmul.md)](legmul.md) of the same series family.

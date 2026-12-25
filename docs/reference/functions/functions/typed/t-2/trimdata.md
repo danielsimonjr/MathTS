@@ -34,4 +34,4 @@ trimdata([1, 2, 3], 2); // => [1, 2]
 
 ## See Also
 
-[`paddata`](../p-1/paddata.md) grows.
+[[`paddata`](../p-1/paddata.md)](../p-1/paddata.md) grows.

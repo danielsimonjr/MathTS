@@ -39,4 +39,4 @@ findRoot((x) => x * x - 2, 1, 2); // => 1.4142135623730951
 
 ## See Also
 
-`realRoots` handles polynomials, [`linsolve`](../l-3/linsolve.md) solves linear systems.
+[`realRoots`](../r-1/realRoots.md) handles polynomials, [[`linsolve`](../l-3/linsolve.md)](../l-3/linsolve.md) solves linear systems.

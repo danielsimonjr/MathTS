@@ -44,4 +44,4 @@ s.x.length; // => 3
 
 ## See Also
 
-`odeAdaptiveStep` for ODEs.
+[`odeAdaptiveStep`](../o/odeAdaptiveStep.md) for ODEs.

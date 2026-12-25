@@ -38,4 +38,4 @@ replaceList([1, 2, 3], [[blankSequence('x'), blankSequence('y')], ({ x, y }) => 
 
 ## See Also
 
-`sequenceReplace`.
+[`sequenceReplace`](../s-1/sequenceReplace.md).

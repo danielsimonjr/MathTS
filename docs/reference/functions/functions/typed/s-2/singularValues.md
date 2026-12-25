@@ -36,4 +36,4 @@ singularValues([
 
 ## See Also
 
-[`cond`](../c-3/cond.md) and [`norm2`](../n-1/norm2.md) build on them.
+[[`cond`](../c-3/cond.md)](../c-3/cond.md) and [[`norm2`](../n-1/norm2.md)](../n-1/norm2.md) build on them.

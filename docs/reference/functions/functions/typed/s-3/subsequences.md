@@ -34,4 +34,4 @@ subsequences([1, 2]); // => [[], [1], [2], [1, 2]]
 
 ## See Also
 
-`takeDrop`.
+[`takeDrop`](../t-1/takeDrop.md).

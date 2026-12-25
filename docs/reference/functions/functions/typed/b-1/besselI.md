@@ -40,4 +40,4 @@ besselI(0, 1); // => 1.2660658777520082
 
 ## See Also
 
-`besselK` decays, `besselIe` scales.
+[`besselK`](besselK.md) decays, [`besselIe`](besselIe.md) scales.

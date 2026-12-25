@@ -42,4 +42,4 @@ and(0, 2); // => false
 
 ## See Also
 
-[`or`](../o/or.md) and [`xor`](../w-z/xor.md) are the other gates, [`not`](../n-1/not.md) negates.
+[[`or`](../o/or.md)](../o/or.md) and [[`xor`](../w-z/xor.md)](../w-z/xor.md) are the other gates, [[`not`](../n-1/not.md)](../n-1/not.md) negates.

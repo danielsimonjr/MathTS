@@ -38,4 +38,4 @@ const A = new DenseMatrix([
 
 ## See Also
 
-`gpuMatmul` multiplies on the device.
+[`gpuMatmul`](gpuMatmul.md) multiplies on the device.

@@ -33,4 +33,4 @@ isUpTo(upTo(2)); // => true
 
 ## See Also
 
-`upTo`.
+[`upTo`](../u-v/upTo.md).

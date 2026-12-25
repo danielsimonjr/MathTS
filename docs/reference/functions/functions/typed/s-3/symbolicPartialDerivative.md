@@ -35,4 +35,4 @@ symbolicPartialDerivative('x^2 + y', 'x'); // => '2*x^1 + 0'
 
 ## See Also
 
-[`differences`](../d-1/differences.md) computes numeric differences instead, and `gradient` in code style.
+[[`differences`](../d-1/differences.md)](../d-1/differences.md) computes numeric differences instead, and `gradient` in code style.

@@ -44,4 +44,4 @@ bspline(
 
 ## See Also
 
-`bezierCurve` is the degree-full special case.
+[`bezierCurve`](../b-1/bezierCurve.md) is the degree-full special case.

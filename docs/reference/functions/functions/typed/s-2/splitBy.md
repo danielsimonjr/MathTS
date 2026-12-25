@@ -36,4 +36,4 @@ splitBy([1, 2, 3], (x) => Math.floor(x / 2)); // => [[1], [2, 3]]
 
 ## See Also
 
-`listSplit` compares values.
+[`listSplit`](../l-3/listSplit.md) compares values.

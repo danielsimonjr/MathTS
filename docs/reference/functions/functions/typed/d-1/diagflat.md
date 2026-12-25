@@ -34,4 +34,4 @@ diagflat([1, 2]); // => [[1, 0], [0, 2]]
 
 ## See Also
 
-`diagMatrix` also extracts a diagonal from a 2-D input.
+[`diagMatrix`](diagMatrix.md) also extracts a diagonal from a 2-D input.

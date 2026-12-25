@@ -36,4 +36,4 @@ rightLogShift(8, 2); // => 2
 
 ## See Also
 
-`rightArithShift` keeps the sign.
+[`rightArithShift`](../r-1/rightArithShift.md) keeps the sign.

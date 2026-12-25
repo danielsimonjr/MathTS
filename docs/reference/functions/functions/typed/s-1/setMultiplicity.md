@@ -35,4 +35,4 @@ setMultiplicity(5, [1, 2, 2, 4]); // => 0
 
 ## See Also
 
-`setSize` counts all elements.
+[`setSize`](setSize.md) counts all elements.

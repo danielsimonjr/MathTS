@@ -38,4 +38,4 @@ Parallel inverse FFT; async with worker and GPU tiers.
 
 ## See Also
 
-`parallelFFT`.
+[`parallelFFT`](parallelFFT.md).

@@ -37,4 +37,4 @@ Asynchronous 2-D FFT with opt-in single-submission WebGPU path.
 
 ## See Also
 
-[`fft2d`](fft2d.md).
+[[`fft2d`](fft2d.md)](fft2d.md).

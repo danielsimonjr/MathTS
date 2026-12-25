@@ -35,4 +35,4 @@ expToTrig('exp(i*x)'); // => '(cos(x) + i*sin(x))'
 
 ## See Also
 
-`trigToExp` is the reverse conversion.
+[`trigToExp`](../t-1/trigToExp.md) is the reverse conversion.

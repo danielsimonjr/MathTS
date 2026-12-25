@@ -33,4 +33,4 @@ str2vec('AB'); // => [65, 66]
 
 ## See Also
 
-[`vec2str`](../u-v/vec2str.md) is the inverse conversion.
+[[`vec2str`](../u-v/vec2str.md)](../u-v/vec2str.md) is the inverse conversion.

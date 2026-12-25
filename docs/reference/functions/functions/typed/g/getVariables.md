@@ -34,4 +34,4 @@ getVariables('a*x + sin(y)'); // => ['a', 'x', 'y']
 
 ## See Also
 
-`hasVariables` is the boolean form.
+[`hasVariables`](../h-1/hasVariables.md) is the boolean form.

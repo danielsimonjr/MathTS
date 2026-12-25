@@ -39,4 +39,4 @@ airye(1).length; // => 4
 
 ## See Also
 
-[`airy`](airy.md).
+[[`airy`](airy.md)](airy.md).

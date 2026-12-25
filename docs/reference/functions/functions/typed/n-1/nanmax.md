@@ -41,4 +41,4 @@ nanmax(
 
 ## See Also
 
-[`nanmin`](nanmin.md) is the small side, [`maximum`](../m-1/maximum.md) propagates `NaN`.
+[[`nanmin`](nanmin.md)](nanmin.md) is the small side, [[`maximum`](../m-1/maximum.md)](../m-1/maximum.md) propagates `NaN`.

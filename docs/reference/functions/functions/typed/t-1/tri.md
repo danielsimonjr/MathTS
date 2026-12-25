@@ -34,4 +34,4 @@ tri(2, 3); // => [[1, 0, 0], [1, 1, 0]]
 
 ## See Also
 
-[`diagflat`](../d-1/diagflat.md) and `diagMatrix` build diagonal matrices.
+[[`diagflat`](../d-1/diagflat.md)](../d-1/diagflat.md) and [`diagMatrix`](../d-1/diagMatrix.md) build diagonal matrices.

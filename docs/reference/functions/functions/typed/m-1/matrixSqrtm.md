@@ -35,4 +35,4 @@ Principal matrix square root by Newton iteration (with eigendecomposition fallba
 
 ## See Also
 
-`matrixPower` with 0.5.
+[`matrixPower`](matrixPower.md) with 0.5.

@@ -40,4 +40,4 @@ matrixRank([
 
 ## See Also
 
-`rowReduce` shows the pivots.
+[`rowReduce`](../r-2/rowReduce.md) shows the pivots.

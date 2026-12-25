@@ -36,4 +36,4 @@ fibonacci(10); // => 55
 
 ## See Also
 
-[`lucas`](../l-4/lucas.md) grows with the same recurrence.
+[[`lucas`](../l-4/lucas.md)](../l-4/lucas.md) grows with the same recurrence.

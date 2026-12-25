@@ -39,4 +39,4 @@ Apply an operation chain and reduce to a single number, with the reduction on th
 
 ## See Also
 
-`fuseUnaryChainAsync` returns the whole array.
+[`fuseUnaryChainAsync`](fuseUnaryChainAsync.md) returns the whole array.

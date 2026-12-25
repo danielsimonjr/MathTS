@@ -35,4 +35,4 @@ trigReduce('sin(x)^2'); // => '(1 - cos(2*x))/2'
 
 ## See Also
 
-`trigExpand` is the reverse direction, `trigFactor` factors instead.
+[`trigExpand`](trigExpand.md) is the reverse direction, [`trigFactor`](trigFactor.md) factors instead.

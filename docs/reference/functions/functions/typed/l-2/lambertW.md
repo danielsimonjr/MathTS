@@ -40,4 +40,4 @@ lambertW(1); // => 0.5671432904097838
 
 ## See Also
 
-`expIntegralEi`.
+[`expIntegralEi`](../e-1/expIntegralEi.md).

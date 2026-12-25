@@ -35,4 +35,4 @@ squeezeAxis([[1], [2]], 1); // => [1, 2]
 
 ## See Also
 
-`expandDims` inserts a length-1 axis, [`atleast3d`](../a-2/atleast3d.md) promotes.
+[`expandDims`](../e-1/expandDims.md) inserts a length-1 axis, [[`atleast3d`](../a-2/atleast3d.md)](../a-2/atleast3d.md) promotes.

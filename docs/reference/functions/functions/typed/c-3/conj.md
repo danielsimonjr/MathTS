@@ -39,4 +39,4 @@ conj(5); // => 5
 
 ## See Also
 
-[`re`](../r-1/re.md) and [`im`](../i-1/im.md) read the parts.
+[[`re`](../r-1/re.md)](../r-1/re.md) and [[`im`](../i-1/im.md)](../i-1/im.md) read the parts.

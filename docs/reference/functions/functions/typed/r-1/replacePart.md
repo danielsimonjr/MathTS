@@ -38,4 +38,4 @@ replacePart([1, 2, 3], 1, 9); // => [1, 9, 3]
 
 ## See Also
 
-`listInsert` and `deleteAt`.
+[`listInsert`](../l-3/listInsert.md) and [`deleteAt`](../d-1/deleteAt.md).

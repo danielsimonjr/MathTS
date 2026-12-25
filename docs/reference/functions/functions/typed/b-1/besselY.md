@@ -40,4 +40,4 @@ besselY(0, 1); // => 0.088256964215677
 
 ## See Also
 
-`besselY0` and `besselY1`, `besselYe` scales.
+[`besselY0`](besselY0.md) and [`besselY1`](besselY1.md), [`besselYe`](besselYe.md) scales.

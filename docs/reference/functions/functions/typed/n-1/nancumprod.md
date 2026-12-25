@@ -33,4 +33,4 @@ nancumprod([2, NaN, 3]); // => [2, 2, 6]
 
 ## See Also
 
-`cumulativeProd` keeps `NaN` flowing through.
+[`cumulativeProd`](../c-4/cumulativeProd.md) keeps `NaN` flowing through.

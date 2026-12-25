@@ -36,4 +36,4 @@ linprog([1, 1], [[1, 1]], [2]); // => [0, 0]
 
 ## See Also
 
-[`quadprog`](../q/quadprog.md) adds a quadratic term.
+[[`quadprog`](../q/quadprog.md)](../q/quadprog.md) adds a quadratic term.

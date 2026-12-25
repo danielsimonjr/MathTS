@@ -35,4 +35,4 @@ logit(0.8); // => 1.3862943611198908
 
 ## See Also
 
-[`expit`](../e-2/expit.md) inverts it.
+[[`expit`](../e-2/expit.md)](../e-2/expit.md) inverts it.

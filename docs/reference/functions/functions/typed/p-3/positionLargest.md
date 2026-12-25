@@ -33,4 +33,4 @@ positionLargest([1, 3, 2]); // => [1]
 
 ## See Also
 
-`positionSmallest`.
+[`positionSmallest`](positionSmallest.md).

@@ -35,4 +35,4 @@ roundSignificant(1234.5678, 2); // => 1200
 
 ## See Also
 
-`roundOptions` rounds to decimal places.
+[`roundOptions`](roundOptions.md) rounds to decimal places.

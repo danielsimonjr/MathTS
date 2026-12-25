@@ -40,4 +40,4 @@ besselJe(0, 1); // => 0.7651976865579673
 
 ## See Also
 
-`besselJ`.
+[`besselJ`](besselJ.md).

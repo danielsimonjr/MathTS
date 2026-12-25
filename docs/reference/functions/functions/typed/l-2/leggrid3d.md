@@ -52,4 +52,4 @@ leggrid3d(
 
 ## See Also
 
-[`legadd`](legadd.md), [`legsub`](legsub.md), [`legmulx`](legmulx.md), [`legmul`](legmul.md) of the same series family.
+[[`legadd`](legadd.md)](legadd.md), [[`legsub`](legsub.md)](legsub.md), [[`legmulx`](legmulx.md)](legmulx.md), [[`legmul`](legmul.md)](legmul.md) of the same series family.

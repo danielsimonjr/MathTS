@@ -36,4 +36,4 @@ lowpassFilter([1, 2, 3], 0.2, 3).length; // => 3
 
 ## See Also
 
-`highpassFilter` and `bandpassFilter`.
+[`highpassFilter`](../h-3/highpassFilter.md) and [`bandpassFilter`](../b-1/bandpassFilter.md).

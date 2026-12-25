@@ -36,4 +36,4 @@ validateClosureSource('(x) => Math.sin(x)'); // => undefined
 
 ## See Also
 
-`parallelGaussQuad` and `parallelRomberg` apply this check.
+[`parallelGaussQuad`](../p-1/parallelGaussQuad.md) and [`parallelRomberg`](../p-1/parallelRomberg.md) apply this check.

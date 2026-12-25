@@ -36,4 +36,4 @@ nullspace([
 
 ## See Also
 
-[`rank`](../r-1/rank.md) and `matrixRank`.
+[[`rank`](../r-1/rank.md)](../r-1/rank.md) and [`matrixRank`](../m-1/matrixRank.md).

@@ -35,4 +35,4 @@ repmat([1, 2], 2); // => [[1, 2, 1, 2], [1, 2, 1, 2]]
 
 ## See Also
 
-[`repelem`](repelem.md) repeats per element, [`tile`](../t-1/tile.md) is the NumPy-style name.
+[[`repelem`](repelem.md)](repelem.md) repeats per element, [[`tile`](../t-1/tile.md)](../t-1/tile.md) is the NumPy-style name.

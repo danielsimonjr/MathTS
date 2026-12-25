@@ -37,4 +37,4 @@ blockMap((x, i) => x, [[1], [2]], 1); // => [[[1]], [[2]]]
 
 ## See Also
 
-`listPartition`.
+[`listPartition`](../l-3/listPartition.md).

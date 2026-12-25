@@ -36,4 +36,4 @@ degree([0]); // => 0
 
 ## See Also
 
-`coefficientList` trims and returns the coefficients.
+[`coefficientList`](../c-3/coefficientList.md) trims and returns the coefficients.

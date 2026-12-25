@@ -39,4 +39,4 @@ fresnelS(1); // => 0.43825914739035476
 
 ## See Also
 
-`fresnelC`.
+[`fresnelC`](fresnelC.md).

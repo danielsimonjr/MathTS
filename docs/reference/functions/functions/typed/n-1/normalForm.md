@@ -34,4 +34,4 @@ normalForm('y^2*x + 2*x'); // => '2*x + y^2*x'
 
 ## See Also
 
-[`expand`](../e-1/expand.md) and [`collect`](../c-3/collect.md) produce related canonical forms.
+[[`expand`](../e-1/expand.md)](../e-1/expand.md) and [[`collect`](../c-3/collect.md)](../c-3/collect.md) produce related canonical forms.

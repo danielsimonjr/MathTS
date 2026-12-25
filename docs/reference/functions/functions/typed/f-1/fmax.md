@@ -33,4 +33,4 @@ fmax([1, NaN], [3, 1]); // => [3, 1]
 
 ## See Also
 
-[`maximum`](../m-1/maximum.md) propagates `NaN` instead.
+[[`maximum`](../m-1/maximum.md)](../m-1/maximum.md) propagates `NaN` instead.

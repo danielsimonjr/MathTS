@@ -34,4 +34,4 @@ together('1/x + 1/y'); // => '(x + y)/(x*y)'
 
 ## See Also
 
-[`apart`](../a-1/apart.md) splits a fraction in the other direction.
+[[`apart`](../a-1/apart.md)](../a-1/apart.md) splits a fraction in the other direction.

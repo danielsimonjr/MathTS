@@ -41,4 +41,4 @@ graphDistance(
 
 ## See Also
 
-`shortestPath` reconstructs routes.
+[`shortestPath`](../s-1/shortestPath.md) reconstructs routes.

@@ -34,4 +34,4 @@ broadcastArrays([[1, 2]], [[3], [4]]); // => [[[1, 2], [1, 2]], [[3, 3], [4, 4]]
 
 ## See Also
 
-`broadcastShapes` gives only the shape.
+[`broadcastShapes`](broadcastShapes.md) gives only the shape.

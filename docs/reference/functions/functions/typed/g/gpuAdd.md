@@ -36,4 +36,4 @@ const B = new DenseMatrix([[3, 4]]);
 
 ## See Also
 
-`gpuScale` and `gpuTranspose` are the other GPU operations.
+[`gpuScale`](gpuScale.md) and [`gpuTranspose`](gpuTranspose.md) are the other GPU operations.

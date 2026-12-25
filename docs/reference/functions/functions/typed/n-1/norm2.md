@@ -37,4 +37,4 @@ norm2([[3], [4]]); // => 5
 
 ## See Also
 
-`normFro` is the entry-wise Frobenius norm, `singularValues` the parts.
+[`normFro`](normFro.md) is the entry-wise Frobenius norm, [`singularValues`](../s-2/singularValues.md) the parts.

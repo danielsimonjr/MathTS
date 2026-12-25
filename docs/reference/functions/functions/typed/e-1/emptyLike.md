@@ -34,4 +34,4 @@ emptyLike([[1, 2]]); // => [[0, 0]]
 
 ## See Also
 
-`fullLike` fills a chosen value.
+[`fullLike`](../f-2/fullLike.md) fills a chosen value.

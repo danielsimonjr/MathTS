@@ -37,4 +37,4 @@ expfit([0, 1, 2, 3], [3, 2, 1.5, 1.25], { offset: true }); // => [2.000000000000
 
 ## See Also
 
-[`logfit`](../l-4/logfit.md) and [`powerfit`](../p-3/powerfit.md).
+[[`logfit`](../l-4/logfit.md)](../l-4/logfit.md) and [[`powerfit`](../p-3/powerfit.md)](../p-3/powerfit.md).

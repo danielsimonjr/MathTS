@@ -34,4 +34,4 @@ trigExpand('sin(x + y)'); // => 'sin(x)*cos(y) + cos(x)*sin(y)'
 
 ## See Also
 
-`trigReduce` is the product-to-sum direction, `trigFactor` factors trig atoms.
+[`trigReduce`](trigReduce.md) is the product-to-sum direction, [`trigFactor`](trigFactor.md) factors trig atoms.

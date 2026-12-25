@@ -34,4 +34,4 @@ polymulx([0, 1, 2]); // => [0, 0, 1, 2]
 
 ## See Also
 
-[`chebmulx`](../c-2/chebmulx.md) and the family `mulx` are basis-specific.
+[[`chebmulx`](../c-2/chebmulx.md)](../c-2/chebmulx.md) and the family `mulx` are basis-specific.

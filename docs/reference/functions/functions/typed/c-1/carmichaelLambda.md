@@ -36,4 +36,4 @@ carmichaelLambda(12); // => 2
 
 ## See Also
 
-`eulerPhi` bounds this exponent.
+[`eulerPhi`](../e-1/eulerPhi.md) bounds this exponent.

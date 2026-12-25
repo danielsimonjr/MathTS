@@ -35,4 +35,4 @@ odeAdaptiveStep((t, y) => [-y[0]], [1], 0, 0.1); // => { y: [0.9048374178125723]
 
 ## See Also
 
-`solveODESystem` walks a whole interval.
+[`solveODESystem`](../s-2/solveODESystem.md) walks a whole interval.

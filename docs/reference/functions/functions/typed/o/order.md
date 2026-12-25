@@ -33,4 +33,4 @@ order([3, 1, 2]); // => [1, 2, 0]
 
 ## See Also
 
-`sortArray` sorts the values.
+[`sortArray`](../s-2/sortArray.md) sorts the values.

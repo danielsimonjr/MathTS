@@ -34,4 +34,4 @@ discriminant([2, 3, 1]); // => 1
 
 ## See Also
 
-[`resultant`](../r-1/resultant.md) of `p` and `p'` relates to the discriminant.
+[[`resultant`](../r-1/resultant.md)](../r-1/resultant.md) of `p` and `p'` relates to the discriminant.

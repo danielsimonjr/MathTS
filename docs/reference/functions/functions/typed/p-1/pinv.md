@@ -42,4 +42,4 @@ pinv([
 
 ## See Also
 
-`leftDivide` solves full-rank systems directly.
+[`leftDivide`](../l-2/leftDivide.md) solves full-rank systems directly.

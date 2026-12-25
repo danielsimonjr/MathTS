@@ -34,4 +34,4 @@ unravelIndex(2, [2, 2]); // => [1, 0]
 
 ## See Also
 
-`ravelMultiIndex` inverts it.
+[`ravelMultiIndex`](../r-1/ravelMultiIndex.md) inverts it.

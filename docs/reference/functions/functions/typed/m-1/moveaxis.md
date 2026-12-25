@@ -34,4 +34,4 @@ moveaxis([[1, 2, 3]], [0], [1]); // => [[1], [2], [3]]
 
 ## See Also
 
-[`swapaxes`](../s-3/swapaxes.md) exchanges two axes, [`rollaxis`](../r-2/rollaxis.md) rolls one axis back.
+[[`swapaxes`](../s-3/swapaxes.md)](../s-3/swapaxes.md) exchanges two axes, [[`rollaxis`](../r-2/rollaxis.md)](../r-2/rollaxis.md) rolls one axis back.

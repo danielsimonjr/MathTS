@@ -42,4 +42,4 @@ takeAlongAxis(
 
 ## See Also
 
-`putAlongAxis` writes.
+[`putAlongAxis`](../p-4/putAlongAxis.md) writes.

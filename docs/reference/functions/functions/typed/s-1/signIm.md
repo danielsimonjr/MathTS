@@ -42,4 +42,4 @@ signIm(0); // => 0
 
 ## See Also
 
-[`arg`](../a-1/arg.md) gives the phase angle.
+[[`arg`](../a-1/arg.md)](../a-1/arg.md) gives the phase angle.

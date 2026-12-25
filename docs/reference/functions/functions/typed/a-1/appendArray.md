@@ -34,4 +34,4 @@ appendArray([1, 2], [3, 4]); // => [1, 2, 3, 4]
 
 ## See Also
 
-`insertArray` inserts mid-array, `deleteArrayElements` removes.
+[`insertArray`](../i-1/insertArray.md) inserts mid-array, [`deleteArrayElements`](../d-1/deleteArrayElements.md) removes.

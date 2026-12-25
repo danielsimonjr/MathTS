@@ -57,4 +57,4 @@ Asynchronous cross-correlation with opt-in WebGPU FFT acceleration.
 
 ## See Also
 
-[`correlate`](correlate.md) stays synchronous.
+[[`correlate`](correlate.md)](correlate.md) stays synchronous.

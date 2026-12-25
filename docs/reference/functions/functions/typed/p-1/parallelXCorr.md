@@ -38,4 +38,4 @@ Parallel cross-correlation of two `Float64Array` signals.
 
 ## See Also
 
-`crossCorrelation`.
+[`crossCorrelation`](../c-4/crossCorrelation.md).

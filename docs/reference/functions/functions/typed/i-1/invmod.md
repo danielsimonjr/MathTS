@@ -34,4 +34,4 @@ invmod(3, 7); // => 5
 
 ## See Also
 
-`chineseRemainder`.
+[`chineseRemainder`](../c-2/chineseRemainder.md).

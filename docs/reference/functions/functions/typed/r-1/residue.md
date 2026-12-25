@@ -34,4 +34,4 @@ residue([2], [1, -1]); // => { residues: [-2], poles: [1] }
 
 ## See Also
 
-[`apart`](../a-1/apart.md) (symbolic form).
+[[`apart`](../a-1/apart.md)](../a-1/apart.md) (symbolic form).

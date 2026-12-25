@@ -33,4 +33,4 @@ ismember([1, 5], [1, 2, 3]); // => [true, false]
 
 ## See Also
 
-[`isin`](isin.md).
+[[`isin`](isin.md)](isin.md).

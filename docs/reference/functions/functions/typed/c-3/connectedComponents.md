@@ -36,4 +36,4 @@ connectedComponents([
 
 ## See Also
 
-`stronglyConnectedComponents` respects directions.
+[`stronglyConnectedComponents`](../s-2/stronglyConnectedComponents.md) respects directions.

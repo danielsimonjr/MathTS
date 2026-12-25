@@ -42,4 +42,4 @@ reap(() => {
 
 ## See Also
 
-[`sow`](../s-2/sow.md).
+[[`sow`](../s-2/sow.md)](../s-2/sow.md).

@@ -34,4 +34,4 @@ deepEqual([1, 2], [1, 3]); // => false
 
 ## See Also
 
-`equalScalar` compares scalars, `arrayEqual` is the array-op twin.
+[`equalScalar`](../e-1/equalScalar.md) compares scalars, [`arrayEqual`](../a-1/arrayEqual.md) is the array-op twin.

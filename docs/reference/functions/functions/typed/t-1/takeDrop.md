@@ -34,4 +34,4 @@ takeDrop([1, 2, 3], 1); // => [[1], [2, 3]]
 
 ## See Also
 
-`takeWhile`.
+[`takeWhile`](takeWhile.md).

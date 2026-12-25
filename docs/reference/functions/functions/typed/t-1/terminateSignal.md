@@ -33,4 +33,4 @@ Terminate the signal-processing worker pool.
 
 ## See Also
 
-`initializeSignal`.
+[`initializeSignal`](../i-1/initializeSignal.md).

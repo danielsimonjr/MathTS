@@ -34,4 +34,4 @@ timeConstraint(5); // => { kind: 'TimeConstraint', seconds: 5 }
 
 ## See Also
 
-`excludedForms` and `transformationFunctions` are the other option builders.
+[`excludedForms`](../e-1/excludedForms.md) and [`transformationFunctions`](transformationFunctions.md) are the other option builders.

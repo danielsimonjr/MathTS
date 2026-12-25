@@ -36,4 +36,4 @@ legendre(2, 0.5); // => [-0.125, -1.299038105676658, 2.25]
 
 ## See Also
 
-`legendreP` is the single-value form.
+[`legendreP`](legendreP.md) is the single-value form.

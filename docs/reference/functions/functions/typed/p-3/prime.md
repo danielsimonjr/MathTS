@@ -38,4 +38,4 @@ prime(1); // => 2
 
 ## See Also
 
-`primePi` counts, `isPrime` tests, `nextPrime` steps forward.
+[`primePi`](primePi.md) counts, [`isPrime`](../i-1/isPrime.md) tests, [`nextPrime`](../n-1/nextPrime.md) steps forward.

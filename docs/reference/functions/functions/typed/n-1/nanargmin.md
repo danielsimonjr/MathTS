@@ -33,4 +33,4 @@ nanargmin([1, NaN, 3]); // => 0
 
 ## See Also
 
-[`argmin`](../a-1/argmin.md) treats the first `NaN` as the smallest.
+[[`argmin`](../a-1/argmin.md)](../a-1/argmin.md) treats the first `NaN` as the smallest.

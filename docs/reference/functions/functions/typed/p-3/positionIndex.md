@@ -36,4 +36,4 @@ Array.from(positionIndex([1, 2, 1], 1).get(1)); // => [0, 2]
 
 ## See Also
 
-[`position`](position.md).
+[[`position`](position.md)](position.md).

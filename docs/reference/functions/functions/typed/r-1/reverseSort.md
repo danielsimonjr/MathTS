@@ -33,4 +33,4 @@ reverseSort([1, 3, 2]); // => [3, 2, 1]
 
 ## See Also
 
-`reverseSortBy` sorts by a key.
+[`reverseSortBy`](reverseSortBy.md) sorts by a key.

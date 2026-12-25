@@ -36,4 +36,4 @@ legadd([1, 2, 3], [3, 2, 1]); // => [4, 4, 4]
 
 ## See Also
 
-[`legsub`](legsub.md), [`legmulx`](legmulx.md), [`legmul`](legmul.md), [`legdiv`](legdiv.md) of the same series family.
+[[`legsub`](legsub.md)](legsub.md), [[`legmulx`](legmulx.md)](legmulx.md), [[`legmul`](legmul.md)](legmul.md), [[`legdiv`](legdiv.md)](legdiv.md) of the same series family.

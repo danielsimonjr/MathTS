@@ -37,4 +37,4 @@ polarDecomposition([
 
 ## See Also
 
-`lowRankApprox` uses the same SVD.
+[`lowRankApprox`](../l-4/lowRankApprox.md) uses the same SVD.

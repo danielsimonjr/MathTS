@@ -36,4 +36,4 @@ polynomialLCM([-1, 0, 1], [-1, 1]); // => [-1, 0, 1]
 
 ## See Also
 
-`polynomialGCD` computes the divisor used here.
+[`polynomialGCD`](polynomialGCD.md) computes the divisor used here.

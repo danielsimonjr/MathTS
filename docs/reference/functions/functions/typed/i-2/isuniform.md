@@ -38,4 +38,4 @@ isuniform([1, 2, 3]); // => true
 
 ## See Also
 
-[`differences`](../d-1/differences.md) computes the gaps directly.
+[[`differences`](../d-1/differences.md)](../d-1/differences.md) computes the gaps directly.

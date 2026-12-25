@@ -35,4 +35,4 @@ arrayPlace([0, 0], [true, false], 7); // => [7, 0]
 
 ## See Also
 
-[`putmask`](../p-4/putmask.md) writes one value per position.
+[[`putmask`](../p-4/putmask.md)](../p-4/putmask.md) writes one value per position.

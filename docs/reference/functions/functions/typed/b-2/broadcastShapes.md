@@ -34,4 +34,4 @@ broadcastShapes([2, 1], [3]); // => [2, 3]
 
 ## See Also
 
-`broadcastTo` expands one array, `broadcastArrays` expands several.
+[`broadcastTo`](broadcastTo.md) expands one array, [`broadcastArrays`](broadcastArrays.md) expands several.

@@ -34,4 +34,4 @@ isPatternWildcard(1); // => false
 
 ## See Also
 
-[`blank`](../b-2/blank.md) builds one.
+[[`blank`](../b-2/blank.md)](../b-2/blank.md) builds one.

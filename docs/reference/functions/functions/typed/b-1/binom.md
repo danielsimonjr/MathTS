@@ -37,4 +37,4 @@ binom(5, 2); // => 10
 
 ## See Also
 
-[`composition`](../c-3/composition.md) counts ordered parts, `bellNumbers` counts set partitions.
+[[`composition`](../c-3/composition.md)](../c-3/composition.md) counts ordered parts, [`bellNumbers`](bellNumbers.md) counts set partitions.

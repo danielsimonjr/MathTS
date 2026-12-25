@@ -34,4 +34,4 @@ bsxfun((a, b) => a + b, [1, 2], [[10], [20]]); // => [[11, 12], [21, 22]]
 
 ## See Also
 
-`broadcastArrays` broadcasts without applying a function.
+[`broadcastArrays`](broadcastArrays.md) broadcasts without applying a function.

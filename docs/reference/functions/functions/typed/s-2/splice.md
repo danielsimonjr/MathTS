@@ -33,4 +33,4 @@ isSplice(splice([1])); // => true
 
 ## See Also
 
-`isNothing` removes parts.
+[`isNothing`](../i-1/isNothing.md) removes parts.

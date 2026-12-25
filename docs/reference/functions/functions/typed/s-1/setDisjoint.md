@@ -34,4 +34,4 @@ setDisjoint([1, 2], [2, 3]); // => false
 
 ## See Also
 
-`setIntersect`.
+[`setIntersect`](setIntersect.md).

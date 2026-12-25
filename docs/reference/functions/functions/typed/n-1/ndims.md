@@ -33,4 +33,4 @@ ndims([[1, 2]]); // => 2
 
 ## See Also
 
-`arrayLength` measures the longest leading axis.
+[`arrayLength`](../a-2/arrayLength.md) measures the longest leading axis.

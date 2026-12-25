@@ -38,4 +38,4 @@ Betweenness centrality per node, computed from shortest paths.
 
 ## See Also
 
-`pageRank` and `eigenvectorCentrality` rank by flow.
+[`pageRank`](../p-1/pageRank.md) and [`eigenvectorCentrality`](../e-1/eigenvectorCentrality.md) rank by flow.

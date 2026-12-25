@@ -35,4 +35,4 @@ realRoots([-1, 0, 1]); // => [-1, 1]
 
 ## See Also
 
-`isolateRealRoots` brackets each root, `sturmRootCount` counts them exactly.
+[`isolateRealRoots`](../i-2/isolateRealRoots.md) brackets each root, [`sturmRootCount`](../s-3/sturmRootCount.md) counts them exactly.

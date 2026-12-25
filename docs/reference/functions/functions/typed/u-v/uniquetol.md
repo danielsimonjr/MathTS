@@ -33,4 +33,4 @@ uniquetol([1, 1.0000001, 2], 1e-9); // => [1, 1.0000001, 2]
 
 ## See Also
 
-[`unique`](unique.md) is exact.
+[[`unique`](unique.md)](unique.md) is exact.

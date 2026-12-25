@@ -35,4 +35,4 @@ noneMatch([1, 2], (x) => x > 5); // => true
 
 ## See Also
 
-`memberQ`.
+[`memberQ`](../m-1/memberQ.md).

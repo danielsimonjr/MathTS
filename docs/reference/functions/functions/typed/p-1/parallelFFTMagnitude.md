@@ -38,4 +38,4 @@ FFT magnitude spectrum computed across workers.
 
 ## See Also
 
-`parallelFFTPower`.
+[`parallelFFTPower`](parallelFFTPower.md).

@@ -35,4 +35,4 @@ isclose([1, 2], [1.1, 2]); // => [false, true]
 
 ## See Also
 
-[`allclose`](../a-1/allclose.md) reduces the result to one boolean, [`isapprox`](isapprox.md) is the MATLAB-form comparison.
+[[`allclose`](../a-1/allclose.md)](../a-1/allclose.md) reduces the result to one boolean, [[`isapprox`](isapprox.md)](isapprox.md) is the MATLAB-form comparison.

@@ -33,4 +33,4 @@ setIsSubset([1], [1, 2]); // => true
 
 ## See Also
 
-`setIsSuperset` flips the operands.
+[`setIsSuperset`](setIsSuperset.md) flips the operands.

@@ -35,4 +35,4 @@ log_ndtr(0); // => -0.6931471805599453
 
 ## See Also
 
-`logNdtr` is the camelCase alias, [`logit`](logit.md) the log-odds form.
+[`logNdtr`](logNdtr.md) is the camelCase alias, [[`logit`](logit.md)](logit.md) the log-odds form.

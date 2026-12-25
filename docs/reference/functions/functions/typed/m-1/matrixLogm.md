@@ -34,4 +34,4 @@ Matrix logarithm in the class of the argument.
 
 ## See Also
 
-`matrixLog` is the array-form logarithm.
+[`matrixLog`](matrixLog.md) is the array-form logarithm.

@@ -37,4 +37,4 @@ Parallel auto-correlation of a `Float64Array` signal.
 
 ## See Also
 
-`autoCorrelation`.
+[`autoCorrelation`](../a-2/autoCorrelation.md).

@@ -36,4 +36,4 @@ Two-point boundary value problem by collocation from a mesh and an initial guess
 
 ## See Also
 
-`solveODESystem` handles initial values.
+[`solveODESystem`](solveODESystem.md) handles initial values.

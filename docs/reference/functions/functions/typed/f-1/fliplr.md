@@ -36,4 +36,4 @@ fliplr([
 
 ## See Also
 
-[`flipud`](flipud.md) reverses axis 0, [`flip`](flip.md) takes arbitrary axes.
+[[`flipud`](flipud.md)](flipud.md) reverses axis 0, [[`flip`](flip.md)](flip.md) takes arbitrary axes.

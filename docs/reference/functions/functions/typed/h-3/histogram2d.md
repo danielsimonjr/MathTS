@@ -35,4 +35,4 @@ histogram2d([1, 2, 3, 4], [4, 3, 2, 1], 2).counts; // => [[0, 2], [2, 0]]
 
 ## See Also
 
-`histogramBinEdges` for one axis, [`histogramdd`](histogramdd.md) for N-D.
+[`histogramBinEdges`](histogramBinEdges.md) for one axis, [[`histogramdd`](histogramdd.md)](histogramdd.md) for N-D.

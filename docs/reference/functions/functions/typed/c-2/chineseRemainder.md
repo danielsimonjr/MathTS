@@ -34,4 +34,4 @@ chineseRemainder([2, 3], [5, 7]); // => 17
 
 ## See Also
 
-[`invmod`](../i-1/invmod.md) is the modular inverse.
+[[`invmod`](../i-1/invmod.md)](../i-1/invmod.md) is the modular inverse.

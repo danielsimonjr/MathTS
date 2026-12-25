@@ -33,4 +33,4 @@ fmin([2, NaN], [1, 3]); // => [1, 3]
 
 ## See Also
 
-[`minimum`](../m-1/minimum.md) propagates `NaN` instead.
+[[`minimum`](../m-1/minimum.md)](../m-1/minimum.md) propagates `NaN` instead.

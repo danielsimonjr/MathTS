@@ -38,4 +38,4 @@ s.real[0][0]; // => 10
 
 ## See Also
 
-`fft2dAsync` adds the GPU tier.
+[`fft2dAsync`](fft2dAsync.md) adds the GPU tier.

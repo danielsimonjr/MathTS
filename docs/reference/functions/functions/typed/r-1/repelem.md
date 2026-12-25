@@ -34,4 +34,4 @@ repelem([1, 2], 2); // => [1, 1, 2, 2]
 
 ## See Also
 
-[`repmat`](repmat.md) tiles whole blocks.
+[[`repmat`](repmat.md)](repmat.md) tiles whole blocks.

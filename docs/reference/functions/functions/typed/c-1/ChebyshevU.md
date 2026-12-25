@@ -36,4 +36,4 @@ chebyshevU(2, 0.5); // => 0
 
 ## See Also
 
-`chebyshevT`.
+[`chebyshevT`](../c-2/chebyshevT.md).

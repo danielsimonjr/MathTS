@@ -35,4 +35,4 @@ ellipticCK(0.5); // => 1.8540746773013717
 
 ## See Also
 
-`ellipticK` is the non-complementary form.
+[`ellipticK`](ellipticK.md) is the non-complementary form.

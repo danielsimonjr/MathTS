@@ -42,4 +42,4 @@ dstack([
 
 ## See Also
 
-[`hstack`](../h-3/hstack.md) and [`vstack`](../u-v/vstack.md) join the first two axes.
+[[`hstack`](../h-3/hstack.md)](../h-3/hstack.md) and [[`vstack`](../u-v/vstack.md)](../u-v/vstack.md) join the first two axes.

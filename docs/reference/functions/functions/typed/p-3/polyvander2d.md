@@ -36,4 +36,4 @@ polyvander2d([0, 1], [0, 1], [1, 1]); // => [[1, 0, 0, 0], [1, 1, 1, 1]]
 
 ## See Also
 
-[`polyvander`](polyvander.md) is 1-D.
+[[`polyvander`](polyvander.md)](polyvander.md) is 1-D.

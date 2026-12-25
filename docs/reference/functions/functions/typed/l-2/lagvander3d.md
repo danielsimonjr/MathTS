@@ -38,4 +38,4 @@ lagvander3d([2], [3], [4], [1, 1, 0]); // => [[1, -2, -1, 2]]
 
 ## See Also
 
-[`lagadd`](../l-1/lagadd.md), [`lagsub`](../l-1/lagsub.md), [`lagmulx`](../l-1/lagmulx.md), [`lagmul`](../l-1/lagmul.md) of the same series family.
+[[`lagadd`](../l-1/lagadd.md)](../l-1/lagadd.md), [[`lagsub`](../l-1/lagsub.md)](../l-1/lagsub.md), [[`lagmulx`](../l-1/lagmulx.md)](../l-1/lagmulx.md), [[`lagmul`](../l-1/lagmul.md)](../l-1/lagmul.md) of the same series family.

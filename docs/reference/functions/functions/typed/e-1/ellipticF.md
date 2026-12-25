@@ -36,4 +36,4 @@ ellipticF(0.5, 0.5); // => 0.5104671356280048
 
 ## See Also
 
-`ellipticEIncomplete` is the second kind, `ellipticK` completes.
+[`ellipticEIncomplete`](ellipticEIncomplete.md) is the second kind, [`ellipticK`](ellipticK.md) completes.

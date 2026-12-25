@@ -37,4 +37,4 @@ moebiusMu(12); // => 0
 
 ## See Also
 
-`eulerPhi` counts coprimes.
+[`eulerPhi`](../e-1/eulerPhi.md) counts coprimes.

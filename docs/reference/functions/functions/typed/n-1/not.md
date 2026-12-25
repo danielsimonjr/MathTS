@@ -39,4 +39,4 @@ not(0); // => true
 
 ## See Also
 
-[`and`](../a-1/and.md), [`or`](../o/or.md), [`xor`](../w-z/xor.md).
+[[`and`](../a-1/and.md)](../a-1/and.md), [[`or`](../o/or.md)](../o/or.md), [[`xor`](../w-z/xor.md)](../w-z/xor.md).

@@ -36,4 +36,4 @@ diagIndicesFrom([
 
 ## See Also
 
-`diagIndices` takes the size directly.
+[`diagIndices`](diagIndices.md) takes the size directly.

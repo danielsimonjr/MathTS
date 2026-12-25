@@ -38,4 +38,4 @@ legvander3d([2], [3], [4], [1, 1, 0]); // => [[1, 3, 2, 6]]
 
 ## See Also
 
-[`legadd`](../l-2/legadd.md), [`legsub`](../l-2/legsub.md), [`legmulx`](../l-2/legmulx.md), [`legmul`](../l-2/legmul.md) of the same series family.
+[[`legadd`](../l-2/legadd.md)](../l-2/legadd.md), [[`legsub`](../l-2/legsub.md)](../l-2/legsub.md), [[`legmulx`](../l-2/legmulx.md)](../l-2/legmulx.md), [[`legmul`](../l-2/legmul.md)](../l-2/legmul.md) of the same series family.

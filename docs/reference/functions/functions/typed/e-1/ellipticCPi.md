@@ -37,4 +37,4 @@ ellipticCPi(0.5, 0.25); // => 3.2347734712494653
 
 ## See Also
 
-`ellipticPi`.
+[`ellipticPi`](ellipticPi.md).

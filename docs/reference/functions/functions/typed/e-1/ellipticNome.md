@@ -35,4 +35,4 @@ ellipticNome(0.5); // => 0.04321391826377226
 
 ## See Also
 
-`InverseEllipticNomeQ` inverts it.
+[`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) inverts it.

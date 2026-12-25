@@ -36,4 +36,4 @@ cases([1, 2, 3], (x) => x > 1); // => [2, 3]
 
 ## See Also
 
-`selectFirst` and `deleteCases`.
+[`selectFirst`](../s-1/selectFirst.md) and [`deleteCases`](../d-1/deleteCases.md).

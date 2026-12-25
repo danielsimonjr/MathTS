@@ -36,4 +36,4 @@ scan((x) => x, [1, 2]); // => undefined
 
 ## See Also
 
-`mapIndexed` returns values instead.
+[`mapIndexed`](../m-1/mapIndexed.md) returns values instead.

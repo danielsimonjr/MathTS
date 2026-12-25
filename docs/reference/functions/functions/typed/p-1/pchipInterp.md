@@ -35,4 +35,4 @@ pchipInterp([0, 1, 2, 3], [0, 1, 4, 9], 1.5); // => 2.21875
 
 ## See Also
 
-`hermiteInterp` takes derivative data.
+[`hermiteInterp`](../h-2/hermiteInterp.md) takes derivative data.

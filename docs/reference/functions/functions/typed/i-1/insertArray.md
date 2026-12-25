@@ -35,4 +35,4 @@ insertArray([1, 2, 3], 1, 9); // => [1, 9, 2, 3]
 
 ## See Also
 
-`appendArray` adds at the end, `deleteArrayElements` deletes.
+[`appendArray`](../a-1/appendArray.md) adds at the end, [`deleteArrayElements`](../d-1/deleteArrayElements.md) deletes.

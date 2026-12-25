@@ -35,4 +35,4 @@ firstPosition([1, 2, 3], 2); // => [1]
 
 ## See Also
 
-[`position`](../p-3/position.md).
+[[`position`](../p-3/position.md)](../p-3/position.md).

@@ -33,4 +33,4 @@ isreal([new Complex(1, 0), 4]); // => [true, true]
 
 ## See Also
 
-[`iscomplex`](iscomplex.md) is the element-wise complement.
+[[`iscomplex`](iscomplex.md)](iscomplex.md) is the element-wise complement.

@@ -36,4 +36,4 @@ topologicalSort([
 
 ## See Also
 
-`isConnected` and `connectedComponents`.
+[`isConnected`](../i-1/isConnected.md) and [`connectedComponents`](../c-3/connectedComponents.md).

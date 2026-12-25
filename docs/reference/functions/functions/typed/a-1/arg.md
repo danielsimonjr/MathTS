@@ -40,4 +40,4 @@ arg(new Complex(1, 1)); // => 0.7853981633974483
 
 ## See Also
 
-`ReIm` splits a value into its parts.
+[`ReIm`](../r-1/ReIm.md) splits a value into its parts.

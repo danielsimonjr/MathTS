@@ -40,4 +40,4 @@ bezierCurve(
 
 ## See Also
 
-[`bspline`](../b-2/bspline.md) generalizes to B-splines.
+[[`bspline`](../b-2/bspline.md)](../b-2/bspline.md) generalizes to B-splines.

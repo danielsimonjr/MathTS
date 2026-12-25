@@ -34,4 +34,4 @@ compareNatural(2, 2); // => 0
 
 ## See Also
 
-`compareText` and `compareUnits`.
+[`compareText`](compareText.md) and [`compareUnits`](compareUnits.md).

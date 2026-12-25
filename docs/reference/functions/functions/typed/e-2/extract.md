@@ -34,4 +34,4 @@ extract([1, 2, 3], 1); // => 2
 
 ## See Also
 
-[`first`](../f-1/first.md).
+[[`first`](../f-1/first.md)](../f-1/first.md).

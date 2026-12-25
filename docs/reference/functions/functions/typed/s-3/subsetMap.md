@@ -35,4 +35,4 @@ subsetMap((xs) => [9, 9], [1, 2, 3], [0, 2]); // => [9, 2, 9]
 
 ## See Also
 
-`mapAt` maps one-to-one.
+[`mapAt`](../m-1/mapAt.md) maps one-to-one.

@@ -37,4 +37,4 @@ spline(1.5); // => 2.1999999999999997
 
 ## See Also
 
-[`cspline`](cspline.md) is the callable variant, [`pchip`](../p-1/pchip.md) preserves shape.
+[[`cspline`](cspline.md)](cspline.md) is the callable variant, [[`pchip`](../p-1/pchip.md)](../p-1/pchip.md) preserves shape.

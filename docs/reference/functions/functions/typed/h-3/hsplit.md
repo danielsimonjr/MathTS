@@ -33,4 +33,4 @@ hsplit([[1, 2, 3, 4]], 2); // => [[[1, 2]], [[3, 4]]]
 
 ## See Also
 
-[`vsplit`](../u-v/vsplit.md) splits rows, [`dsplit`](../d-1/dsplit.md) splits depth.
+[[`vsplit`](../u-v/vsplit.md)](../u-v/vsplit.md) splits rows, [[`dsplit`](../d-1/dsplit.md)](../d-1/dsplit.md) splits depth.

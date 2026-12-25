@@ -35,4 +35,4 @@ trigToExp('sin(x)'); // => '((exp(i*x) - exp(-i*x))/(2*i))'
 
 ## See Also
 
-`expToTrig` is the reverse conversion, `trigExpand` expands angles.
+[`expToTrig`](../e-1/expToTrig.md) is the reverse conversion, [`trigExpand`](trigExpand.md) expands angles.

@@ -40,4 +40,4 @@ Romberg integration with optional worker fan-out; the async entry point.
 
 ## See Also
 
-[`romberg`](../r-2/romberg.md) is the synchronous form.
+[[`romberg`](../r-2/romberg.md)](../r-2/romberg.md) is the synchronous form.

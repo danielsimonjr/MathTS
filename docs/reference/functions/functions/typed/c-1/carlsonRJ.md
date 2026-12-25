@@ -35,4 +35,4 @@ carlsonRJ(1, 1, 1, 1); // => 1
 
 ## See Also
 
-`ellipticPi` builds on it.
+[`ellipticPi`](../e-1/ellipticPi.md) builds on it.

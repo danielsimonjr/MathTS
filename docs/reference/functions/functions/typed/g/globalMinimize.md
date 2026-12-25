@@ -35,4 +35,4 @@ Global minimization by basin-hopping (random perturbation plus local minimum).
 
 ## See Also
 
-`parallelGlobalMinimize` fans the hops out.
+[`parallelGlobalMinimize`](../p-1/parallelGlobalMinimize.md) fans the hops out.

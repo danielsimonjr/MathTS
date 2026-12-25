@@ -38,4 +38,4 @@ polyint([1, 2, 3], 1, 5, 1, 2); // => [-1, 2, 2, 2]
 
 ## See Also
 
-[`polyder`](polyder.md) differentiates.
+[[`polyder`](polyder.md)](polyder.md) differentiates.

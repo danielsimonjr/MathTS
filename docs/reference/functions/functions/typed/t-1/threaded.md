@@ -38,4 +38,4 @@ isThreaded(
 
 ## See Also
 
-[`thread`](thread.md).
+[[`thread`](thread.md)](thread.md).

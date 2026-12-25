@@ -35,4 +35,4 @@ putmask([1, 2], [true, false], 9); // => [9, 2]
 
 ## See Also
 
-`arrayPlace` writes successive values.
+[`arrayPlace`](../a-2/arrayPlace.md) writes successive values.

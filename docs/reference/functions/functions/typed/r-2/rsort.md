@@ -40,4 +40,4 @@ rsort(
 
 ## See Also
 
-[`csort`](../c-4/csort.md) sorts columns.
+[[`csort`](../c-4/csort.md)](../c-4/csort.md) sorts columns.

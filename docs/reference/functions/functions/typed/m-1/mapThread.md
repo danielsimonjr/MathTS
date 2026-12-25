@@ -37,4 +37,4 @@ mapThread(Math.min, [
 
 ## See Also
 
-`mapApply`.
+[`mapApply`](mapApply.md).

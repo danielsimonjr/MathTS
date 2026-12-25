@@ -37,4 +37,4 @@ functionExpand('log2(x)'); // => 'log(x)/log(2)'
 
 ## See Also
 
-`powerExpand` handles powers, and `complexExpand` splits into parts.
+[`powerExpand`](../p-3/powerExpand.md) handles powers, and [`complexExpand`](../c-3/complexExpand.md) splits into parts.

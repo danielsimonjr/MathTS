@@ -34,4 +34,4 @@ setEqual([1, 2], [1, 2, 2]); // => false
 
 ## See Also
 
-`setIsSubset`.
+[`setIsSubset`](setIsSubset.md).

@@ -35,4 +35,4 @@ put([1, 2, 3], [0, 2], 9); // => [9, 2, 9]
 
 ## See Also
 
-[`putmask`](putmask.md) selects positions by mask, [`take`](../t-1/take.md) reads.
+[[`putmask`](putmask.md)](putmask.md) selects positions by mask, [[`take`](../t-1/take.md)](../t-1/take.md) reads.

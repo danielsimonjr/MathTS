@@ -33,4 +33,4 @@ argmin([3, 1, 2]); // => 1
 
 ## See Also
 
-[`argmax`](argmax.md) is the large side.
+[[`argmax`](argmax.md)](argmax.md) is the large side.

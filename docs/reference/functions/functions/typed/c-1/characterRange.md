@@ -33,4 +33,4 @@ characterRange('a', 'c'); // => ['a', 'b', 'c']
 
 ## See Also
 
-`wolframRange` numbers a range.
+[`wolframRange`](../w-z/wolframRange.md) numbers a range.

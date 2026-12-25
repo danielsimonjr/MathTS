@@ -35,4 +35,4 @@ percentile([1, 2, 3, 4], 50); // => 2.5
 
 ## See Also
 
-[`nanpercentile`](../n-1/nanpercentile.md) leaves `NaN` out, [`nanquantile`](../n-1/nanquantile.md) works in probabilities.
+[[`nanpercentile`](../n-1/nanpercentile.md)](../n-1/nanpercentile.md) leaves `NaN` out, [[`nanquantile`](../n-1/nanquantile.md)](../n-1/nanquantile.md) works in probabilities.

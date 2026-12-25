@@ -36,4 +36,4 @@ hermemul([1, 2], [0, 1]); // => [2, 1, 2]
 
 ## See Also
 
-[`hermeadd`](hermeadd.md), [`hermesub`](hermesub.md), [`hermemulx`](hermemulx.md), [`hermediv`](hermediv.md) of the same series family.
+[[`hermeadd`](hermeadd.md)](hermeadd.md), [[`hermesub`](hermesub.md)](hermesub.md), [[`hermemulx`](hermemulx.md)](hermemulx.md), [[`hermediv`](hermediv.md)](hermediv.md) of the same series family.

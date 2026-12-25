@@ -35,4 +35,4 @@ blankSequence('x').sequence; // => true
 
 ## See Also
 
-`blankNullSequence` allows zero.
+[`blankNullSequence`](blankNullSequence.md) allows zero.

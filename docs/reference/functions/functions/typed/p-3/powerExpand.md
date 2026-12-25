@@ -36,4 +36,4 @@ powerExpand('sqrt(x*y)', { x: 'positive' }); // => 'sqrt(x)*sqrt(y)'
 
 ## See Also
 
-`functionExpand` expands function applications, `fullSimplify` simplifies.
+[`functionExpand`](../f-2/functionExpand.md) expands function applications, [`fullSimplify`](../f-2/fullSimplify.md) simplifies.

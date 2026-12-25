@@ -35,4 +35,4 @@ Numerical inverse Fourier transform `f(t) = (1/2pi) integral F(w) exp(j w t) dw`
 
 ## See Also
 
-[`fourier`](../f-1/fourier.md).
+[[`fourier`](../f-1/fourier.md)](../f-1/fourier.md).

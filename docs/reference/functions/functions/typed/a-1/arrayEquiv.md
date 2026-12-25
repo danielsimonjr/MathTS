@@ -40,4 +40,4 @@ arrayEquiv(
 
 ## See Also
 
-`arrayEqual` demands identical shapes.
+[`arrayEqual`](arrayEqual.md) demands identical shapes.

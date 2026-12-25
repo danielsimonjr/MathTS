@@ -33,4 +33,4 @@ sturmSequence([-1, 0, 1]).length; // => 3
 
 ## See Also
 
-`sturmRootCount` uses the chain.
+[`sturmRootCount`](sturmRootCount.md) uses the chain.

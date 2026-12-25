@@ -39,4 +39,4 @@ airyBi(0); // => 0.6149266274460007
 
 ## See Also
 
-`airyAi`.
+[`airyAi`](airyAi.md).

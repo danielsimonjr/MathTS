@@ -40,4 +40,4 @@ legfit([0, 1, 2], [1, 3, 5], 1); // => [1.0000000000000002, 1.9999999999999991]
 
 ## See Also
 
-[`legadd`](legadd.md), [`legsub`](legsub.md), [`legmulx`](legmulx.md), [`legmul`](legmul.md) of the same series family.
+[[`legadd`](legadd.md)](legadd.md), [[`legsub`](legsub.md)](legsub.md), [[`legmulx`](legmulx.md)](legmulx.md), [[`legmul`](legmul.md)](legmul.md) of the same series family.

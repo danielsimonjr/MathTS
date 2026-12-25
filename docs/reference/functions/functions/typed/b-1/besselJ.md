@@ -41,4 +41,4 @@ besselJ(0, 1); // => 0.7651976865579666
 
 ## See Also
 
-`besselJ0` and `besselJ1` fix the order, `besselJe` scales.
+[`besselJ0`](besselJ0.md) and [`besselJ1`](besselJ1.md) fix the order, [`besselJe`](besselJe.md) scales.

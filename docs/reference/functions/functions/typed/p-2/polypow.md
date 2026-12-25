@@ -36,4 +36,4 @@ polypow([1, 1], 2); // => [1, 2, 1]
 
 ## See Also
 
-[`polyval`](../p-3/polyval.md) evaluates, [`polydiv`](polydiv.md) divides.
+[[`polyval`](../p-3/polyval.md)](../p-3/polyval.md) evaluates, [[`polydiv`](polydiv.md)](polydiv.md) divides.

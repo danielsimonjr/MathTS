@@ -34,4 +34,4 @@ isempty([1]); // => false
 
 ## See Also
 
-`arrayLength` is 0 exactly when this is `true`.
+[`arrayLength`](../a-2/arrayLength.md) is 0 exactly when this is `true`.

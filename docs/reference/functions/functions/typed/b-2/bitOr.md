@@ -37,4 +37,4 @@ bitOr(0b1010, 0b1100); // => 14
 
 ## See Also
 
-`bitAnd` and `bitXor`.
+[`bitAnd`](../b-1/bitAnd.md) and [`bitXor`](bitXor.md).

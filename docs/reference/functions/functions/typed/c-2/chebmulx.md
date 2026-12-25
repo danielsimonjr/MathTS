@@ -35,4 +35,4 @@ chebmulx([1, 2, 3]); // => [1, 2.5, 1, 1.5]
 
 ## See Also
 
-[`chebadd`](../c-1/chebadd.md), [`chebsub`](chebsub.md), [`chebmul`](chebmul.md), [`chebdiv`](../c-1/chebdiv.md) of the same series family.
+[[`chebadd`](../c-1/chebadd.md)](../c-1/chebadd.md), [[`chebsub`](chebsub.md)](chebsub.md), [[`chebmul`](chebmul.md)](chebmul.md), [[`chebdiv`](../c-1/chebdiv.md)](../c-1/chebdiv.md) of the same series family.

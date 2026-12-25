@@ -36,4 +36,4 @@ const A = new DenseMatrix([[1, 2]]);
 
 ## See Also
 
-`gpuAdd`.
+[`gpuAdd`](gpuAdd.md).

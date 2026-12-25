@@ -36,4 +36,4 @@ reap(() => {
 
 ## See Also
 
-[`reap`](../r-1/reap.md).
+[[`reap`](../r-1/reap.md)](../r-1/reap.md).

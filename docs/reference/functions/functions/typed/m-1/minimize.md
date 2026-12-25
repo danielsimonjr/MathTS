@@ -39,4 +39,4 @@ minimize((x) => (x[0] - 1) * (x[0] - 1) + (x[1] - 2) * (x[1] - 2), [0, 0]); // =
 
 ## See Also
 
-[`maximize`](maximize.md) negates the objective, `globalMinimize` searches globally.
+[[`maximize`](maximize.md)](maximize.md) negates the objective, [`globalMinimize`](../g/globalMinimize.md) searches globally.

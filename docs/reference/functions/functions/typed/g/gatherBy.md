@@ -36,4 +36,4 @@ gatherBy(['a', 'b'], (x) => x); // => [['a'], ['b']]
 
 ## See Also
 
-`groupBy` returns a Map.
+[`groupBy`](groupBy.md) returns a Map.

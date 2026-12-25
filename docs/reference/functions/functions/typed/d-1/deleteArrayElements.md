@@ -34,4 +34,4 @@ deleteArrayElements([1, 2, 3], 1); // => [1, 3]
 
 ## See Also
 
-`insertArray` and `appendArray` add elements.
+[`insertArray`](../i-1/insertArray.md) and [`appendArray`](../a-1/appendArray.md) add elements.

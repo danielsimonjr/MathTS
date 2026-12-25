@@ -36,4 +36,4 @@ lagadd([1, 2, 3], [3, 2, 1]); // => [4, 4, 4]
 
 ## See Also
 
-[`lagsub`](lagsub.md), [`lagmulx`](lagmulx.md), [`lagmul`](lagmul.md), [`lagdiv`](lagdiv.md) of the same series family.
+[[`lagsub`](lagsub.md)](lagsub.md), [[`lagmulx`](lagmulx.md)](lagmulx.md), [[`lagmul`](lagmul.md)](lagmul.md), [[`lagdiv`](lagdiv.md)](lagdiv.md) of the same series family.

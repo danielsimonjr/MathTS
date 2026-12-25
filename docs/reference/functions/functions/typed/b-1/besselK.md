@@ -40,4 +40,4 @@ besselK(0, 1); // => 0.42102443824070834
 
 ## See Also
 
-`besselKe` scales.
+[`besselKe`](besselKe.md) scales.

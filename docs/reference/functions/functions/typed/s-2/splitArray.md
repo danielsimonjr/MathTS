@@ -35,4 +35,4 @@ splitArray([1, 2, 3, 4], 2); // => [[1, 2], [3, 4]]
 
 ## See Also
 
-`arraySplit` allows uneven splits.
+[`arraySplit`](../a-2/arraySplit.md) allows uneven splits.

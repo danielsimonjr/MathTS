@@ -34,4 +34,4 @@ listAppend([1], [2]); // => [1, [2]]
 
 ## See Also
 
-`appendTo` appends elementwise.
+[`appendTo`](../a-1/appendTo.md) appends elementwise.

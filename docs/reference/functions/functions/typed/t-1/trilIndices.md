@@ -34,4 +34,4 @@ trilIndices(2); // => [[0, 1, 1], [0, 0, 1]]
 
 ## See Also
 
-`triuIndices` is the upper triangle.
+[`triuIndices`](../t-2/triuIndices.md) is the upper triangle.

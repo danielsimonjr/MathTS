@@ -35,4 +35,4 @@ circshift([1, 2, 3], 1); // => [3, 1, 2]
 
 ## See Also
 
-[`roll`](../r-2/roll.md) is the NumPy spelling, [`flip`](../f-1/flip.md) reverses.
+[[`roll`](../r-2/roll.md)](../r-2/roll.md) is the NumPy spelling, [[`flip`](../f-1/flip.md)](../f-1/flip.md) reverses.

@@ -37,4 +37,4 @@ to(2, 'cm').toString(); // => '2 cm'
 
 ## See Also
 
-`toBest` picks the magnitude-closest unit.
+[`toBest`](toBest.md) picks the magnitude-closest unit.

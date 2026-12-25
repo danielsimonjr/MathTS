@@ -39,4 +39,4 @@ airyAiPrime(0); // => -0.2588194037928068
 
 ## See Also
 
-`DAi` is the Mathcad alias.
+[`DAi`](../d-1/DAi.md) is the Mathcad alias.

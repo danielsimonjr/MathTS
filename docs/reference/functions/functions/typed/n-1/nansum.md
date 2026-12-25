@@ -34,4 +34,4 @@ nansum([1, NaN, 3]); // => 4
 
 ## See Also
 
-[`nanprod`](nanprod.md) counts `NaN` as 1 instead.
+[[`nanprod`](nanprod.md)](nanprod.md) counts `NaN` as 1 instead.

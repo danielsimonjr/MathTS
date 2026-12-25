@@ -33,4 +33,4 @@ nanargmax([1, NaN, 3]); // => 2
 
 ## See Also
 
-[`argmax`](../a-1/argmax.md) treats the first `NaN` as the largest.
+[[`argmax`](../a-1/argmax.md)](../a-1/argmax.md) treats the first `NaN` as the largest.

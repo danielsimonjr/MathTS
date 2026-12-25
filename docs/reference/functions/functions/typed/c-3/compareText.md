@@ -35,4 +35,4 @@ compareText('a', 'a'); // => 0
 
 ## See Also
 
-`compareNatural`.
+[`compareNatural`](compareNatural.md).

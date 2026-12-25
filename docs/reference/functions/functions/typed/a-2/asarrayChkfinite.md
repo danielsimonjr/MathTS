@@ -34,4 +34,4 @@ asarrayChkfinite([1, 2]); // => [1, 2]
 
 ## See Also
 
-[`asarray`](asarray.md) skips the finiteness check.
+[[`asarray`](asarray.md)](asarray.md) skips the finiteness check.

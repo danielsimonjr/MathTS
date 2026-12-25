@@ -34,4 +34,4 @@ cspline([0, 1, 2, 3], [0, 1, 4, 9])(1); // => 1
 
 ## See Also
 
-`cubicSpline`.
+[`cubicSpline`](cubicSpline.md).

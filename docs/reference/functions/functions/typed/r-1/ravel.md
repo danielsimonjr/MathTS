@@ -37,4 +37,4 @@ ravel([
 
 ## See Also
 
-[`shiftdim`](../s-1/shiftdim.md) manipulates axes, `expandDims` adds an axis.
+[[`shiftdim`](../s-1/shiftdim.md)](../s-1/shiftdim.md) manipulates axes, [`expandDims`](../e-1/expandDims.md) adds an axis.

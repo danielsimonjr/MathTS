@@ -42,4 +42,4 @@ polyvalm(
 
 ## See Also
 
-`matrixPower` and `matrixExpm`.
+[`matrixPower`](../m-1/matrixPower.md) and [`matrixExpm`](../m-1/matrixExpm.md).

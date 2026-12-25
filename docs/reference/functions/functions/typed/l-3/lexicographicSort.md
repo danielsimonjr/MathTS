@@ -33,4 +33,4 @@ lexicographicSort(['b', 'a']); // => ['a', 'b']
 
 ## See Also
 
-`alphabeticSort` and `numericalSort`.
+[`alphabeticSort`](../a-1/alphabeticSort.md) and [`numericalSort`](../n-2/numericalSort.md).

@@ -34,4 +34,4 @@ isrealobj([1, 2]); // => true
 
 ## See Also
 
-[`iscomplexobj`](iscomplexobj.md) is the complement.
+[[`iscomplexobj`](iscomplexobj.md)](iscomplexobj.md) is the complement.

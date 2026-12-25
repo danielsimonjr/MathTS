@@ -33,4 +33,4 @@ exprHead(1); // => 'Integer'
 
 ## See Also
 
-`isNumericArray`.
+[`isNumericArray`](../i-1/isNumericArray.md).

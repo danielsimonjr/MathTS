@@ -37,4 +37,4 @@ rightArithShift(-8, 2); // => -2
 
 ## See Also
 
-`rightLogShift` shifts logically instead.
+[`rightLogShift`](../r-2/rightLogShift.md) shifts logically instead.

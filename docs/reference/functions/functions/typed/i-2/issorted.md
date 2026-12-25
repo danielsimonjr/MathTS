@@ -34,4 +34,4 @@ issorted([2, 1]); // => false
 
 ## See Also
 
-[`issortedrows`](issortedrows.md) checks rows.
+[[`issortedrows`](issortedrows.md)](issortedrows.md) checks rows.

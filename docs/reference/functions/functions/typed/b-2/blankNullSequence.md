@@ -35,4 +35,4 @@ blankNullSequence('x').min; // => 0
 
 ## See Also
 
-`blankSequence`.
+[`blankSequence`](blankSequence.md).

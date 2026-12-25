@@ -35,4 +35,4 @@ nest((x) => x * 2, 1, 3); // => 8
 
 ## See Also
 
-`nestList` records each stage.
+[`nestList`](nestList.md) records each stage.

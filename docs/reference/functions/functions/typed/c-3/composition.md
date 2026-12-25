@@ -42,4 +42,4 @@ composition(4n, 2n); // => 3n
 
 ## See Also
 
-[`catalan`](../c-1/catalan.md) and [`partitions`](../p-1/partitions.md).
+[[`catalan`](../c-1/catalan.md)](../c-1/catalan.md) and [[`partitions`](../p-1/partitions.md)](../p-1/partitions.md).

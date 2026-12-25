@@ -33,4 +33,4 @@ compareUnits(to(2, 'm'), to(3, 'm')); // => -1
 
 ## See Also
 
-`compareNatural`.
+[`compareNatural`](compareNatural.md).

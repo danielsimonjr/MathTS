@@ -39,4 +39,4 @@ im(5); // => 0
 
 ## See Also
 
-[`re`](../r-1/re.md) reads the real part.
+[[`re`](../r-1/re.md)](../r-1/re.md) reads the real part.

@@ -33,4 +33,4 @@ nancumsum([1, NaN, 3]); // => [1, 1, 4]
 
 ## See Also
 
-`cumulativeSum` keeps `NaN` flowing through.
+[`cumulativeSum`](../c-4/cumulativeSum.md) keeps `NaN` flowing through.

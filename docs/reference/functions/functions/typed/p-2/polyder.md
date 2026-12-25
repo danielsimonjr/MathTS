@@ -45,4 +45,4 @@ polyder([1, 1], [2, 3]); // => [5, 6]
 
 ## See Also
 
-[`polyval`](../p-3/polyval.md) evaluates, [`polymul`](polymul.md) multiplies, [`polyder`](polyder.md) with two arguments differentiates a product.
+[[`polyval`](../p-3/polyval.md)](../p-3/polyval.md) evaluates, [[`polymul`](polymul.md)](polymul.md) multiplies, [[`polyder`](polyder.md)](polyder.md) with two arguments differentiates a product.

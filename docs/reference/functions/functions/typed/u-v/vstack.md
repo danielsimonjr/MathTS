@@ -36,4 +36,4 @@ vstack([
 
 ## See Also
 
-[`hstack`](../h-3/hstack.md) joins columns.
+[[`hstack`](../h-3/hstack.md)](../h-3/hstack.md) joins columns.

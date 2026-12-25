@@ -39,4 +39,4 @@ ellipticPi(0.5, 0.5, 0.5); // => 0.5326042322277694
 
 ## See Also
 
-`ellipticCPi` completes complementary form.
+[`ellipticCPi`](ellipticCPi.md) completes complementary form.

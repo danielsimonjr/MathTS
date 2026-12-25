@@ -36,4 +36,4 @@ polytrim([1, 2, 0]); // => [1, 2]
 
 ## See Also
 
-`coefficientList` normalizes the same way in the CAS layer.
+[`coefficientList`](../c-3/coefficientList.md) normalizes the same way in the CAS layer.

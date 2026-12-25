@@ -36,4 +36,4 @@ coordinateBoundsArray([
 
 ## See Also
 
-`coordinateBoundingBoxArray`.
+[`coordinateBoundingBoxArray`](coordinateBoundingBoxArray.md).

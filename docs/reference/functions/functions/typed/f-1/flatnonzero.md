@@ -36,4 +36,4 @@ flatnonzero([
 
 ## See Also
 
-[`nonzero`](../n-1/nonzero.md) splits per axis.
+[[`nonzero`](../n-1/nonzero.md)](../n-1/nonzero.md) splits per axis.

@@ -33,4 +33,4 @@ isNumericArray(numericArray([1, 2])); // => true
 
 ## See Also
 
-`numericArray` builds one.
+[`numericArray`](../n-2/numericArray.md) builds one.

@@ -37,4 +37,4 @@ Matrix exponential by Padé-13 scaling-and-squaring (Higham 2005), in the class 
 
 ## See Also
 
-`matrixLogm` is the inverse map, `matrixSqrtm` the square root.
+[`matrixLogm`](matrixLogm.md) is the inverse map, [`matrixSqrtm`](matrixSqrtm.md) the square root.

@@ -34,4 +34,4 @@ transformationFunctions('automatic'); // => { kind: 'TransformationFunctions', f
 
 ## See Also
 
-`excludedForms` protects subexpressions instead.
+[`excludedForms`](../e-1/excludedForms.md) protects subexpressions instead.

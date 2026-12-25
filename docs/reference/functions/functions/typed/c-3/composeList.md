@@ -34,4 +34,4 @@ composeList([(x) => x + 1, (x) => x * 2], 5); // => [5, 6, 12]
 
 ## See Also
 
-`nestList` re-applies one function.
+[`nestList`](../n-1/nestList.md) re-applies one function.

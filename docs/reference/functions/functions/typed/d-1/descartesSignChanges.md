@@ -34,4 +34,4 @@ descartesSignChanges([-1, 0, 1]); // => 1
 
 ## See Also
 
-`sturmRootCount` is the exact count.
+[`sturmRootCount`](../s-3/sturmRootCount.md) is the exact count.

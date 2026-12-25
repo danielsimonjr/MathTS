@@ -35,4 +35,4 @@ paddata([1, 2], 4); // => [1, 2, 0, 0]
 
 ## See Also
 
-[`trimdata`](../t-2/trimdata.md) shrinks, [`pad`](pad.md) uses the NumPy modes.
+[[`trimdata`](../t-2/trimdata.md)](../t-2/trimdata.md) shrinks, [[`pad`](pad.md)](pad.md) uses the NumPy modes.

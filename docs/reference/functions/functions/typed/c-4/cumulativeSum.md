@@ -34,4 +34,4 @@ cumulativeSum([1, 2, 3]); // => [1, 3, 6]
 
 ## See Also
 
-`cumulativeProd` multiplies instead.
+[`cumulativeProd`](cumulativeProd.md) multiplies instead.

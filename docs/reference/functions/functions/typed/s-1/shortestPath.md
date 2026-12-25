@@ -43,4 +43,4 @@ shortestPath(
 
 ## See Also
 
-`graphDistance` gives the distance alone.
+[`graphDistance`](../g/graphDistance.md) gives the distance alone.

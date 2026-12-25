@@ -36,4 +36,4 @@ fourier((t) => Math.exp(-t), [0, 1], 0).re; // => 0.6065306597126334
 
 ## See Also
 
-`invFourier` inverts it.
+[`invFourier`](../i-1/invFourier.md) inverts it.

@@ -38,4 +38,4 @@ shiftdim([1, 2, 3]); // => { result: [1, 2, 3], nshifts: 0 }
 
 ## See Also
 
-`expandDims` adds an axis, `squeezeAxis` removes one.
+[`expandDims`](../e-1/expandDims.md) adds an axis, [`squeezeAxis`](../s-2/squeezeAxis.md) removes one.

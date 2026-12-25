@@ -35,4 +35,4 @@ rewrite('cos(x)', 'sin'); // => 'sin(x + pi/2)'
 
 ## See Also
 
-`trigReduce` and `expToTrig` are the trigonometric special cases of the same engine.
+[`trigReduce`](../t-1/trigReduce.md) and [`expToTrig`](../e-1/expToTrig.md) are the trigonometric special cases of the same engine.

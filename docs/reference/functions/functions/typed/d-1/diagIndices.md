@@ -34,4 +34,4 @@ diagIndices(2); // => [[0, 1], [0, 1]]
 
 ## See Also
 
-`diagIndicesFrom` reads the shape from an array.
+[`diagIndicesFrom`](diagIndicesFrom.md) reads the shape from an array.

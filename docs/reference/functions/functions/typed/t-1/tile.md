@@ -35,4 +35,4 @@ tile([1, 2], 2); // => [1, 2, 1, 2]
 
 ## See Also
 
-[`repeat`](../r-1/repeat.md) repeats elements, [`repmat`](../r-1/repmat.md) tiles left-aligned.
+[[`repeat`](../r-1/repeat.md)](../r-1/repeat.md) repeats elements, [[`repmat`](../r-1/repmat.md)](../r-1/repmat.md) tiles left-aligned.

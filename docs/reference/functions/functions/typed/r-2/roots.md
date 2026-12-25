@@ -35,4 +35,4 @@ roots([1, 0, 1]).map((c) => c.im); // => [1, -1]
 
 ## See Also
 
-[`polyroots`](../p-3/polyroots.md) reads ascending coefficients instead.
+[[`polyroots`](../p-3/polyroots.md)](../p-3/polyroots.md) reads ascending coefficients instead.

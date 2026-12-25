@@ -35,4 +35,4 @@ listInsert([1, 2], 9, 1); // => [1, 9, 2]
 
 ## See Also
 
-`deleteAt`.
+[`deleteAt`](../d-1/deleteAt.md).

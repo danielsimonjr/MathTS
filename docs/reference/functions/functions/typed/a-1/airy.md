@@ -39,4 +39,4 @@ airy(0)[0]; // => 0.3550280538878172
 
 ## See Also
 
-`airyAi`, `airyBi`, `DAi`, `DBi`.
+[`airyAi`](airyAi.md), [`airyBi`](airyBi.md), [`DAi`](../d-1/DAi.md), [`DBi`](../d-1/DBi.md).

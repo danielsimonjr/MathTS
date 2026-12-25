@@ -33,4 +33,4 @@ isneginf([-Infinity, 1]); // => [true, false]
 
 ## See Also
 
-[`isposinf`](isposinf.md) tests `+Infinity`.
+[[`isposinf`](isposinf.md)](isposinf.md) tests `+Infinity`.

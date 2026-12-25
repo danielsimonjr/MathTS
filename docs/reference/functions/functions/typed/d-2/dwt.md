@@ -36,4 +36,4 @@ dwt([1, 2, 3, 4], 'haar'); // => { approx: [2.1213203435596424, 4.94974746830583
 
 ## See Also
 
-`windowFunction` builds the analysis windows.
+[`windowFunction`](../w-z/windowFunction.md) builds the analysis windows.

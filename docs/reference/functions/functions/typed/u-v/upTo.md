@@ -33,4 +33,4 @@ isUpTo(upTo(2)); // => true
 
 ## See Also
 
-`blankSequence`.
+[`blankSequence`](../b-2/blankSequence.md).

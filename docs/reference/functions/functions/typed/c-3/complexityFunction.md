@@ -34,4 +34,4 @@ complexityFunction('x^2 + sin(x)*y'); // => 21
 
 ## See Also
 
-`fullSimplify` uses this measure to pick its result.
+[`fullSimplify`](../f-2/fullSimplify.md) uses this measure to pick its result.

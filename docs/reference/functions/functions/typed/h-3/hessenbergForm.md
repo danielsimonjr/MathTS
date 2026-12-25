@@ -37,4 +37,4 @@ hessenbergForm([
 
 ## See Also
 
-`jordanForm` diagonalizes where possible.
+[`jordanForm`](../j/jordanForm.md) diagonalizes where possible.

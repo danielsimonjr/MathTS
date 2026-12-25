@@ -33,4 +33,4 @@ isvector([1, 2]); // => true
 
 ## See Also
 
-[`ismatrix`](ismatrix.md) accepts any rank with trailing singleton axes.
+[[`ismatrix`](ismatrix.md)](ismatrix.md) accepts any rank with trailing singleton axes.

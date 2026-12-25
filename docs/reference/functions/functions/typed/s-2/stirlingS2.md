@@ -42,4 +42,4 @@ stirlingS2(5n, 3n); // => 25n
 
 ## See Also
 
-`bellNumbers` sums over `k`.
+[`bellNumbers`](../b-1/bellNumbers.md) sums over `k`.

@@ -42,4 +42,4 @@ const B = new DenseMatrix([
 
 ## See Also
 
-`gpuAdd`, `gpuScale`, `gpuTranspose`.
+[`gpuAdd`](gpuAdd.md), [`gpuScale`](gpuScale.md), [`gpuTranspose`](gpuTranspose.md).

@@ -37,4 +37,4 @@ unstack([
 
 ## See Also
 
-[`stack`](../s-2/stack.md) re-joins along a new axis, `splitArray` slices by index lists.
+[[`stack`](../s-2/stack.md)](../s-2/stack.md) re-joins along a new axis, [`splitArray`](../s-2/splitArray.md) slices by index lists.

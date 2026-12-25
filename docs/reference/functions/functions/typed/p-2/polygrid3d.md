@@ -37,4 +37,4 @@ polygrid3d([0, 0], [0, 0], [0, 0], [[[1]]]); // => [[[1, 1], [1, 1]], [[1, 1], [
 
 ## See Also
 
-[`polyval3d`](../p-3/polyval3d.md).
+[[`polyval3d`](../p-3/polyval3d.md)](../p-3/polyval3d.md).

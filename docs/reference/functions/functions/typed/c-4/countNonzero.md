@@ -34,4 +34,4 @@ countNonzero([0, 1, 2, NaN]); // => 3
 
 ## See Also
 
-[`nonzero`](../n-1/nonzero.md) returns the positions, [`numunique`](../n-2/numunique.md) counts distinct values.
+[[`nonzero`](../n-1/nonzero.md)](../n-1/nonzero.md) returns the positions, [[`numunique`](../n-2/numunique.md)](../n-2/numunique.md) counts distinct values.

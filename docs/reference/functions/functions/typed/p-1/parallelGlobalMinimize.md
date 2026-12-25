@@ -54,4 +54,4 @@ Global minimization with multi-start Nelder-Mead restarts fanned across workers.
 
 ## See Also
 
-`globalMinimize` runs serially.
+[`globalMinimize`](../g/globalMinimize.md) runs serially.

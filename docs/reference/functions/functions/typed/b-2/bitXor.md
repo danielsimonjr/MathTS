@@ -37,4 +37,4 @@ bitXor(0b1010, 0b1100); // => 6
 
 ## See Also
 
-`bitNot` negates all bits.
+[`bitNot`](bitNot.md) negates all bits.

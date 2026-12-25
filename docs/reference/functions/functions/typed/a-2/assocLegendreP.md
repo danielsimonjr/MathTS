@@ -34,4 +34,4 @@ assocLegendreP(2, 1, 0.5); // => -1.299038105676658
 
 ## See Also
 
-`legendreP` is the `m = 0` case.
+[`legendreP`](../l-2/legendreP.md) is the `m = 0` case.

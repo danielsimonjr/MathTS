@@ -36,4 +36,4 @@ sol.y[sol.y.length - 1][0]; // => 0.36787953583713157
 
 ## See Also
 
-`odeAdaptiveStep` takes one step, `stiffODESolver` handles stiff systems.
+[`odeAdaptiveStep`](../o/odeAdaptiveStep.md) takes one step, [`stiffODESolver`](stiffODESolver.md) handles stiff systems.

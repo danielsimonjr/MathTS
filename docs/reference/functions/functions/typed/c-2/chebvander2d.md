@@ -37,4 +37,4 @@ chebvander2d([2], [3], [1, 1]); // => [[1, 3, 2, 6]]
 
 ## See Also
 
-[`chebadd`](../c-1/chebadd.md), [`chebsub`](chebsub.md), [`chebmulx`](chebmulx.md), [`chebmul`](chebmul.md) of the same series family.
+[[`chebadd`](../c-1/chebadd.md)](../c-1/chebadd.md), [[`chebsub`](chebsub.md)](chebsub.md), [[`chebmulx`](chebmulx.md)](chebmulx.md), [[`chebmul`](chebmul.md)](chebmul.md) of the same series family.

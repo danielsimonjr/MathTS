@@ -34,4 +34,4 @@ listDeleteElements([1, 2, 3], [2]); // => [1, 3]
 
 ## See Also
 
-`deleteAt` removes by position.
+[`deleteAt`](../d-1/deleteAt.md) removes by position.

@@ -35,4 +35,4 @@ chebyshevApprox((x) => x * x, 0, 1, 5)(0.5); // => 0.25
 
 ## See Also
 
-`chebyshevFit` fits data instead of a function.
+[`chebyshevFit`](chebyshevFit.md) fits data instead of a function.

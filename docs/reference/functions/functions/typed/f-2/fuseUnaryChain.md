@@ -35,4 +35,4 @@ fuseUnaryChain(['sin', 'exp'], Float64Array.of(0, 1)); // => [1, 2.3197768247158
 
 ## See Also
 
-`fuseUnaryChainAsync` may run the chain on the GPU.
+[`fuseUnaryChainAsync`](fuseUnaryChainAsync.md) may run the chain on the GPU.

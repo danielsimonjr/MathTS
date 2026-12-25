@@ -35,4 +35,4 @@ cosIntegral(1); // => 0.33740392290096816
 
 ## See Also
 
-`sinIntegral`.
+[`sinIntegral`](../s-2/sinIntegral.md).

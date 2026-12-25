@@ -34,4 +34,4 @@ ndgrid([1, 2], [10, 20]); // => [[[1, 1], [2, 2]], [[10, 20], [10, 20]]]
 
 ## See Also
 
-[`meshgrid`](../m-1/meshgrid.md) supports the Cartesian `'xy'` order.
+[[`meshgrid`](../m-1/meshgrid.md)](../m-1/meshgrid.md) supports the Cartesian `'xy'` order.

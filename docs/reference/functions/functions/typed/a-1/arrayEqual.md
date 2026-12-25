@@ -35,4 +35,4 @@ arrayEqual([1, 2], [1, 3]); // => false
 
 ## See Also
 
-`arrayEquiv` allows broadcast-compatible shapes.
+[`arrayEquiv`](arrayEquiv.md) allows broadcast-compatible shapes.

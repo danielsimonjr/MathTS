@@ -35,4 +35,4 @@ maskIndices(2, (ones) => ones.map((row, i) => row.map((x, j) => (i === j ? x : 0
 
 ## See Also
 
-`trilIndices` and `triuIndices` are the fixed triangle forms.
+[`trilIndices`](../t-1/trilIndices.md) and [`triuIndices`](../t-2/triuIndices.md) are the fixed triangle forms.

@@ -40,4 +40,4 @@ cond([
 
 ## See Also
 
-`singularValues` gives the parts of the ratio.
+[`singularValues`](../s-2/singularValues.md) gives the parts of the ratio.

@@ -38,4 +38,4 @@ bellNumbers(4n); // => 15n
 
 ## See Also
 
-`stirlingS2` sums to the Bell number.
+[`stirlingS2`](../s-2/stirlingS2.md) sums to the Bell number.

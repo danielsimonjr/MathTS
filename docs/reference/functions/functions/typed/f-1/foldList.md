@@ -37,4 +37,4 @@ foldList((a, x) => a + x, 0, [1, 2, 3]); // => [0, 1, 3, 6]
 
 ## See Also
 
-`composeList`.
+[`composeList`](../c-3/composeList.md).

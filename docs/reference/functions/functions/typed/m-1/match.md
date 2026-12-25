@@ -34,4 +34,4 @@ match(5, [1, 5, 3]); // => [1]
 
 ## See Also
 
-[`lookup`](../l-4/lookup.md) returns the mapped values.
+[[`lookup`](../l-4/lookup.md)](../l-4/lookup.md) returns the mapped values.

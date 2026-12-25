@@ -43,4 +43,4 @@ arrayExtract(
 
 ## See Also
 
-[`compress`](../c-3/compress.md) keeps slices, [`flatnonzero`](../f-1/flatnonzero.md) gives indices.
+[[`compress`](../c-3/compress.md)](../c-3/compress.md) keeps slices, [[`flatnonzero`](../f-1/flatnonzero.md)](../f-1/flatnonzero.md) gives indices.

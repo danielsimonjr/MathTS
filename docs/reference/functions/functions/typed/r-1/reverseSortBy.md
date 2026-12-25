@@ -34,4 +34,4 @@ reverseSortBy([1, 3, 2], (x) => x); // => [3, 2, 1]
 
 ## See Also
 
-`reverseSort`.
+[`reverseSort`](reverseSort.md).

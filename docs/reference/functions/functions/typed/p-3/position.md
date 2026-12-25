@@ -34,4 +34,4 @@ position([1, 2, 1], 1); // => [[0], [2]]
 
 ## See Also
 
-`firstPosition`.
+[`firstPosition`](../f-1/firstPosition.md).

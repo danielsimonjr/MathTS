@@ -38,4 +38,4 @@ PageRank scores per node.
 
 ## See Also
 
-`eigenvectorCentrality`.
+[`eigenvectorCentrality`](../e-1/eigenvectorCentrality.md).

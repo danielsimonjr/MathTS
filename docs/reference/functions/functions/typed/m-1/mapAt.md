@@ -35,4 +35,4 @@ mapAt((x) => x * 2, [1, 2], [1]); // => [1, 4]
 
 ## See Also
 
-`replacePart`.
+[`replacePart`](../r-1/replacePart.md).

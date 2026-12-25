@@ -36,4 +36,4 @@ isConnected([
 
 ## See Also
 
-`connectedComponents` lists components.
+[`connectedComponents`](../c-3/connectedComponents.md) lists components.

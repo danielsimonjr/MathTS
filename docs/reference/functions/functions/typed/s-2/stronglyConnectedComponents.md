@@ -36,4 +36,4 @@ stronglyConnectedComponents([
 
 ## See Also
 
-`connectedComponents` weakly connects.
+[`connectedComponents`](../c-3/connectedComponents.md) weakly connects.

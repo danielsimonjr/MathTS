@@ -34,4 +34,4 @@ toBest(to(1500, 'mm')).toString(); // => '1.5 m'
 
 ## See Also
 
-[`to`](to.md) converts to an explicit target.
+[[`to`](to.md)](to.md) converts to an explicit target.

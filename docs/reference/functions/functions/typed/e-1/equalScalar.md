@@ -40,4 +40,4 @@ equalScalar(2, 2); // => true
 
 ## See Also
 
-[`unequal`](../u-v/unequal.md) is the negation, `deepEqual` compares arrays.
+[[`unequal`](../u-v/unequal.md)](../u-v/unequal.md) is the negation, [`deepEqual`](../d-1/deepEqual.md) compares arrays.

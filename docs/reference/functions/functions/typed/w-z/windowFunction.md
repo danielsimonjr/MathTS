@@ -33,4 +33,4 @@ windowFunction(4, 'hann'); // => [0, 0.7499999999999999, 0.7500000000000002, 0]
 
 ## See Also
 
-`welchPSD` and [`spectrogram`](../s-2/spectrogram.md) apply windows.
+[`welchPSD`](welchPSD.md) and [[`spectrogram`](../s-2/spectrogram.md)](../s-2/spectrogram.md) apply windows.

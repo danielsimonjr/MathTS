@@ -34,4 +34,4 @@ argmax([3, 1, 2]); // => 0
 
 ## See Also
 
-[`argmin`](argmin.md) is the small side, [`nanargmax`](../n-1/nanargmax.md) ignores `NaN`.
+[[`argmin`](argmin.md)](argmin.md) is the small side, [[`nanargmax`](../n-1/nanargmax.md)](../n-1/nanargmax.md) ignores `NaN`.

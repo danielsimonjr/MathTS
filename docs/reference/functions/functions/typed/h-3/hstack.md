@@ -36,4 +36,4 @@ hstack([
 
 ## See Also
 
-[`vstack`](../u-v/vstack.md) joins rows, [`concatenate`](../c-3/concatenate.md) takes an axis.
+[[`vstack`](../u-v/vstack.md)](../u-v/vstack.md) joins rows, [[`concatenate`](../c-3/concatenate.md)](../c-3/concatenate.md) takes an axis.

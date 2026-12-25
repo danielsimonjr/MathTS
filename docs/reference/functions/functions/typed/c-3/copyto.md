@@ -35,4 +35,4 @@ copyto([[0, 0]], [7, 8]); // => [[7, 8]]
 
 ## See Also
 
-`broadcastTo` produces a fresh array instead.
+[`broadcastTo`](../b-2/broadcastTo.md) produces a fresh array instead.

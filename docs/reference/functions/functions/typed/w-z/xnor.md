@@ -34,4 +34,4 @@ xnor(1, 2); // => true
 
 ## See Also
 
-[`xor`](xor.md) is the negation.
+[[`xor`](xor.md)](xor.md) is the negation.

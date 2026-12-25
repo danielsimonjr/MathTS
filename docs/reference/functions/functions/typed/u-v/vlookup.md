@@ -43,4 +43,4 @@ vlookup(
 
 ## See Also
 
-[`hlookup`](../h-3/hlookup.md) searches the first row.
+[[`hlookup`](../h-3/hlookup.md)](../h-3/hlookup.md) searches the first row.

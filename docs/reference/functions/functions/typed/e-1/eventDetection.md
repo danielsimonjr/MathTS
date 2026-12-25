@@ -36,4 +36,4 @@ Integrate an ODE and return the state at each crossing of an event function.
 
 ## See Also
 
-`solveODESystem` integrates without events.
+[`solveODESystem`](../s-2/solveODESystem.md) integrates without events.

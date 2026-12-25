@@ -39,4 +39,4 @@ bitAnd(53n, 131n); // => 1n
 
 ## See Also
 
-`bitOr` and `bitXor` are the other binary gates.
+[`bitOr`](../b-2/bitOr.md) and [`bitXor`](../b-2/bitXor.md) are the other binary gates.

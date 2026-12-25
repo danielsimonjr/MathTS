@@ -34,4 +34,4 @@ full([2, 2], 7); // => [[7, 7], [7, 7]]
 
 ## See Also
 
-[`empty`](../e-1/empty.md) zero-fills the same shapes, `fullLike` reads the shape from another array.
+[[`empty`](../e-1/empty.md)](../e-1/empty.md) zero-fills the same shapes, [`fullLike`](fullLike.md) reads the shape from another array.

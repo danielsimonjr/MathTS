@@ -34,4 +34,4 @@ selectFirst([1, 2, 3], (x) => x > 1); // => 2
 
 ## See Also
 
-`firstCase`.
+[`firstCase`](../f-1/firstCase.md).

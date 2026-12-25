@@ -43,4 +43,4 @@ leastSquares(
 
 ## See Also
 
-[`pinv`](../p-1/pinv.md) gives the pseudo-inverse view.
+[[`pinv`](../p-1/pinv.md)](../p-1/pinv.md) gives the pseudo-inverse view.

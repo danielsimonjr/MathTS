@@ -39,4 +39,4 @@ oct(-8); // => '-0o10'
 
 ## See Also
 
-[`bin`](../b-1/bin.md) and [`hex`](../h-3/hex.md).
+[[`bin`](../b-1/bin.md)](../b-1/bin.md) and [[`hex`](../h-3/hex.md)](../h-3/hex.md).

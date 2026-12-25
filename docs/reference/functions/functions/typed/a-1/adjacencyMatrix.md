@@ -41,4 +41,4 @@ adjacencyMatrix(
 
 ## See Also
 
-`shortestPath` and `topologicalSort` consume the matrix.
+[`shortestPath`](../s-1/shortestPath.md) and [`topologicalSort`](../t-1/topologicalSort.md) consume the matrix.

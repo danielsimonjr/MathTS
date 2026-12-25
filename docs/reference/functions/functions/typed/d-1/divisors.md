@@ -38,4 +38,4 @@ divisors(12); // => [1, 2, 3, 4, 6, 12]
 
 ## See Also
 
-`divisorSigma` sums them.
+[`divisorSigma`](divisorSigma.md) sums them.

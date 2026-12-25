@@ -34,4 +34,4 @@ deleteDuplicatesBy([1, 1, 2], (x) => x); // => [1, 2]
 
 ## See Also
 
-`uniqueValues` sorts.
+[`uniqueValues`](../u-v/uniqueValues.md) sorts.

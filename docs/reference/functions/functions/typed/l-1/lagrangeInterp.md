@@ -36,4 +36,4 @@ lagrangeInterp([0, 1, 2], [0, 1, 4], 1.5); // => 2.25
 
 ## See Also
 
-`newtonInterp` shares the Newton evaluation.
+[`newtonInterp`](../n-1/newtonInterp.md) shares the Newton evaluation.

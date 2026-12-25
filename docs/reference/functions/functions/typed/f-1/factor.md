@@ -34,4 +34,4 @@ factor('x^2 - 1'); // => '(x - 1)*(x + 1)'
 
 ## See Also
 
-[`expand`](../e-1/expand.md) is the inverse direction, [`cancel`](../c-1/cancel.md) removes common factors.
+[[`expand`](../e-1/expand.md)](../e-1/expand.md) is the inverse direction, [[`cancel`](../c-1/cancel.md)](../c-1/cancel.md) removes common factors.

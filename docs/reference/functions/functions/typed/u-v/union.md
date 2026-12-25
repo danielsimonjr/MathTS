@@ -33,4 +33,4 @@ union([1, 2], [2, 3]); // => [1, 2, 3]
 
 ## See Also
 
-[`union1d`](union1d.md).
+[[`union1d`](union1d.md)](union1d.md).

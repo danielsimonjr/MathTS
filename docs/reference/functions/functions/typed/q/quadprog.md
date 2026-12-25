@@ -42,4 +42,4 @@ quadprog(
 
 ## See Also
 
-[`linprog`](../l-3/linprog.md).
+[[`linprog`](../l-3/linprog.md)](../l-3/linprog.md).

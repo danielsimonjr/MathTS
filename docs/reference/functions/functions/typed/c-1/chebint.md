@@ -40,4 +40,4 @@ chebint([1, 2, 3]); // => [0.5, -0.5, 0.5, 0.5]
 
 ## See Also
 
-[`chebadd`](chebadd.md), [`chebsub`](../c-2/chebsub.md), [`chebmulx`](../c-2/chebmulx.md), [`chebmul`](../c-2/chebmul.md) of the same series family.
+[[`chebadd`](chebadd.md)](chebadd.md), [[`chebsub`](../c-2/chebsub.md)](../c-2/chebsub.md), [[`chebmulx`](../c-2/chebmulx.md)](../c-2/chebmulx.md), [[`chebmul`](../c-2/chebmul.md)](../c-2/chebmul.md) of the same series family.

@@ -41,4 +41,4 @@ lowRankApprox(
 
 ## See Also
 
-`singularValues` shows the discarded spectrum.
+[`singularValues`](../s-2/singularValues.md) shows the discarded spectrum.

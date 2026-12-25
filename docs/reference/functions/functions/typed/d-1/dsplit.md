@@ -41,4 +41,4 @@ dsplit(
 
 ## See Also
 
-[`hsplit`](../h-3/hsplit.md) and [`vsplit`](../u-v/vsplit.md) split the first two axes.
+[[`hsplit`](../h-3/hsplit.md)](../h-3/hsplit.md) and [[`vsplit`](../u-v/vsplit.md)](../u-v/vsplit.md) split the first two axes.

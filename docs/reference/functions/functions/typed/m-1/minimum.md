@@ -33,4 +33,4 @@ minimum([2, 5], [1, 3]); // => [1, 3]
 
 ## See Also
 
-[`fmin`](../f-1/fmin.md) ignores `NaN`, [`maximum`](maximum.md) is the high side.
+[[`fmin`](../f-1/fmin.md)](../f-1/fmin.md) ignores `NaN`, [[`maximum`](maximum.md)](maximum.md) is the high side.

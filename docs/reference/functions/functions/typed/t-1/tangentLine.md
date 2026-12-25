@@ -35,4 +35,4 @@ tangentLine((x) => x * x, 3); // => [5.999999963535174, -8.999999890605523]
 
 ## See Also
 
-`gradient` and [`differences`](../d-1/differences.md) in code style.
+`gradient` and [[`differences`](../d-1/differences.md)](../d-1/differences.md) in code style.

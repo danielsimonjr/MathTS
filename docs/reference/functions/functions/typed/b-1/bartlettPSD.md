@@ -36,4 +36,4 @@ bartlettPSD([1, 2, 3]).psd.length; // => 2
 
 ## See Also
 
-`welchPSD`.
+[`welchPSD`](../w-z/welchPSD.md).

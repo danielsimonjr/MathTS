@@ -33,4 +33,4 @@ Initialize the signal-processing worker pool.
 
 ## See Also
 
-`terminateSignal`.
+[`terminateSignal`](../t-1/terminateSignal.md).

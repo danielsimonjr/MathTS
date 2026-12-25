@@ -34,4 +34,4 @@ str2num('2.5'); // => 2.5
 
 ## See Also
 
-[`num2str`](../n-2/num2str.md) is the inverse conversion.
+[[`num2str`](../n-2/num2str.md)](../n-2/num2str.md) is the inverse conversion.

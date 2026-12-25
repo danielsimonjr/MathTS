@@ -34,4 +34,4 @@ sequenceSplit([1, 2, 1, 2], [[1, 2]]); // => [[1, 2, 1, 2]]
 
 ## See Also
 
-`sequenceReplace`.
+[`sequenceReplace`](sequenceReplace.md).

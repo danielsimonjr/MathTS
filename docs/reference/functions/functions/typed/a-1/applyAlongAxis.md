@@ -35,4 +35,4 @@ applyAlongAxis((x) => x[0] + x[x.length - 1], 1, [[1, 5]]); // => [6]
 
 ## See Also
 
-`applyOverAxes` works over whole axes.
+[`applyOverAxes`](applyOverAxes.md) works over whole axes.

@@ -34,4 +34,4 @@ listPartition([1, 2, 3, 4], 2); // => [[1, 2], [3, 4]]
 
 ## See Also
 
-`takeList` takes from the front.
+[`takeList`](../t-1/takeList.md) takes from the front.

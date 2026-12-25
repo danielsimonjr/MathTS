@@ -34,4 +34,4 @@ mapIndexed((x) => x, [3, 4]); // => [3, 4]
 
 ## See Also
 
-`mapApply`.
+[`mapApply`](mapApply.md).

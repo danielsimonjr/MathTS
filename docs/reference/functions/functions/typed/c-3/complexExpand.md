@@ -35,4 +35,4 @@ complexExpand('x + I*y', ['y']); // => 'x + I*re(y) + i*I*im(y)'
 
 ## See Also
 
-`powerExpand` rewrites powers instead, `fullSimplify` simplifies without the split.
+[`powerExpand`](../p-3/powerExpand.md) rewrites powers instead, [`fullSimplify`](../f-2/fullSimplify.md) simplifies without the split.

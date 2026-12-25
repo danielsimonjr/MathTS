@@ -38,4 +38,4 @@ isThreaded(
 
 ## See Also
 
-[`thread`](../t-1/thread.md).
+[[`thread`](../t-1/thread.md)](../t-1/thread.md).

@@ -34,4 +34,4 @@ hermiteInterp([0, 1], [0, 1], [1, 1], 0.5); // => 0.5
 
 ## See Also
 
-[`pchip`](../p-1/pchip.md) derives the slopes instead of taking them.
+[[`pchip`](../p-1/pchip.md)](../p-1/pchip.md) derives the slopes instead of taking them.

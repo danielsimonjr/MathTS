@@ -34,4 +34,4 @@ less(2, 1); // => false
 
 ## See Also
 
-[`greater`](../g/greater.md) is the mirror relation.
+[[`greater`](../g/greater.md)](../g/greater.md) is the mirror relation.

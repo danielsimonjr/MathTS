@@ -39,4 +39,4 @@ polyfit([0, 1, 2], [1, 3, 5], 1); // => [1.0000000000000002, 1.9999999999999991]
 
 ## See Also
 
-`polyFit` is the camelCase surface.
+[`polyFit`](polyFit.md) is the camelCase surface.

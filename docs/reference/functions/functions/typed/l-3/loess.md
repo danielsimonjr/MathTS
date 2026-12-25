@@ -37,4 +37,4 @@ loess([0, 1, 2], [0, 1, 4], 1); // => 1
 
 ## See Also
 
-`polyFit` fits gloablly instead.
+[`polyFit`](../p-2/polyFit.md) fits gloablly instead.

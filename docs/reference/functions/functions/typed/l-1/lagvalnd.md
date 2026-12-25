@@ -42,4 +42,4 @@ lagvalnd(
 
 ## See Also
 
-[`lagadd`](lagadd.md), [`lagsub`](lagsub.md), [`lagmulx`](lagmulx.md), [`lagmul`](lagmul.md) of the same series family.
+[[`lagadd`](lagadd.md)](lagadd.md), [[`lagsub`](lagsub.md)](lagsub.md), [[`lagmulx`](lagmulx.md)](lagmulx.md), [[`lagmul`](lagmul.md)](lagmul.md) of the same series family.

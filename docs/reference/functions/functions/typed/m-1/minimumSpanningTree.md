@@ -36,4 +36,4 @@ minimumSpanningTree([
 
 ## See Also
 
-`shortestPath`.
+[`shortestPath`](../s-1/shortestPath.md).

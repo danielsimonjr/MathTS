@@ -37,4 +37,4 @@ jordanForm([
 
 ## See Also
 
-`polarDecomposition` factors differently.
+[`polarDecomposition`](../p-1/polarDecomposition.md) factors differently.

@@ -36,4 +36,4 @@ mapdomain([0, 1], [0, 1], [10, 20]); // => [10, 20]
 
 ## See Also
 
-[`mapparms`](mapparms.md) gives the affine parameters.
+[[`mapparms`](mapparms.md)](mapparms.md) gives the affine parameters.

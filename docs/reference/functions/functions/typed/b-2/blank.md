@@ -35,4 +35,4 @@ isPatternWildcard(blank('x')); // => true
 
 ## See Also
 
-`blankSequence` matches one or more.
+[`blankSequence`](blankSequence.md) matches one or more.

@@ -35,4 +35,4 @@ ssinint(1); // => -0.6247132564277136
 
 ## See Also
 
-`sinIntegral` is the unshifted `Si`.
+[`sinIntegral`](sinIntegral.md) is the unshifted `Si`.

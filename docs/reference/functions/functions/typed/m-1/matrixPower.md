@@ -47,4 +47,4 @@ matrixPower(
 
 ## See Also
 
-`matrixExpm` is the continuous analogue.
+[`matrixExpm`](matrixExpm.md) is the continuous analogue.

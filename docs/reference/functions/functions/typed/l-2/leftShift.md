@@ -37,4 +37,4 @@ leftShift(4, 2); // => 16
 
 ## See Also
 
-`rightArithShift` and `rightLogShift`.
+[`rightArithShift`](../r-1/rightArithShift.md) and [`rightLogShift`](../r-2/rightLogShift.md).

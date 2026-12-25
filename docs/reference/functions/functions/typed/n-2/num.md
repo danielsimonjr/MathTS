@@ -36,4 +36,4 @@ num(new Fraction(22, 7)).valueOf(); // => 22n
 
 ## See Also
 
-[`den`](../d-1/den.md) gives the denominator.
+[[`den`](../d-1/den.md)](../d-1/den.md) gives the denominator.

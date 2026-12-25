@@ -36,4 +36,4 @@ subsetReplace([1, 2], [[[1], 9]]); // => [9, 2]
 
 ## See Also
 
-`sequenceReplace`.
+[`sequenceReplace`](../s-1/sequenceReplace.md).

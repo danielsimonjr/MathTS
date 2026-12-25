@@ -34,4 +34,4 @@ findList(['a', 'b', 'a'], 'a'); // => ['a', 'a']
 
 ## See Also
 
-[`position`](../p-3/position.md) gives coordinates.
+[[`position`](../p-3/position.md)](../p-3/position.md) gives coordinates.

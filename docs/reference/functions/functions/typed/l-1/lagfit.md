@@ -40,4 +40,4 @@ lagfit([0, 1, 2], [3, 1, -1], 1); // => [0.9999999999999994, 2.0000000000000004]
 
 ## See Also
 
-[`lagadd`](lagadd.md), [`lagsub`](lagsub.md), [`lagmulx`](lagmulx.md), [`lagmul`](lagmul.md) of the same series family.
+[[`lagadd`](lagadd.md)](lagadd.md), [[`lagsub`](lagsub.md)](lagsub.md), [[`lagmulx`](lagmulx.md)](lagmulx.md), [[`lagmul`](lagmul.md)](lagmul.md) of the same series family.

@@ -39,4 +39,4 @@ integerDigits(1234); // => [1, 2, 3, 4]
 
 ## See Also
 
-[`str2num`](../s-2/str2num.md) and [`num2str`](../n-2/num2str.md) handle string forms.
+[[`str2num`](../s-2/str2num.md)](../s-2/str2num.md) and [[`num2str`](../n-2/num2str.md)](../n-2/num2str.md) handle string forms.

@@ -37,4 +37,4 @@ first([1, 2]); // => 1
 
 ## See Also
 
-[`extract`](../e-2/extract.md).
+[[`extract`](../e-2/extract.md)](../e-2/extract.md).

@@ -42,4 +42,4 @@ Gauss-Legendre quadrature with optional worker fan-out.
 
 ## See Also
 
-`gaussQuad` is the synchronous form.
+[`gaussQuad`](../g/gaussQuad.md) is the synchronous form.

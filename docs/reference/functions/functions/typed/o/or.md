@@ -41,4 +41,4 @@ or(0, 0); // => false
 
 ## See Also
 
-[`and`](../a-1/and.md) and [`xor`](../w-z/xor.md).
+[[`and`](../a-1/and.md)](../a-1/and.md) and [[`xor`](../w-z/xor.md)](../w-z/xor.md).

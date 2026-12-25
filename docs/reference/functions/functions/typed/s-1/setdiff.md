@@ -33,4 +33,4 @@ setdiff([1, 2, 3], [2]); // => [1, 3]
 
 ## See Also
 
-[`setxor`](setxor.md) is the symmetric difference.
+[[`setxor`](setxor.md)](setxor.md) is the symmetric difference.

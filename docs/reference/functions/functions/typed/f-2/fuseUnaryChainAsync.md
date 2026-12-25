@@ -38,4 +38,4 @@ Async sibling of `fuseUnaryChain` that may run the chain on the GPU.
 
 ## See Also
 
-`fuseUnaryChain` is the synchronous tier.
+[`fuseUnaryChain`](fuseUnaryChain.md) is the synchronous tier.

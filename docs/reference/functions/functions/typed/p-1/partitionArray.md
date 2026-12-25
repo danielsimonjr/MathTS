@@ -34,4 +34,4 @@ partitionArray([3, 1, 2, 4], 1); // => [1, 2, 3, 4]
 
 ## See Also
 
-`sortArray` fully sorts.
+[`sortArray`](../s-2/sortArray.md) fully sorts.

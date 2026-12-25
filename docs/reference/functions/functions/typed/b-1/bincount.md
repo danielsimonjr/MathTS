@@ -34,4 +34,4 @@ bincount([0, 1, 1, 3]); // => [1, 2, 0, 1]
 
 ## See Also
 
-`BinLists` groups the values themselves.
+[`BinLists`](BinLists.md) groups the values themselves.

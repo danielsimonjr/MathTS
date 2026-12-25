@@ -39,4 +39,4 @@ besselY1(1); // => -0.7812128213002888
 
 ## See Also
 
-`besselY0`.
+[`besselY0`](besselY0.md).

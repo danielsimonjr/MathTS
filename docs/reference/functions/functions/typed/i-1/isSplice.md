@@ -33,4 +33,4 @@ isSplice(splice([1])); // => true
 
 ## See Also
 
-[`splice`](../s-2/splice.md).
+[[`splice`](../s-2/splice.md)](../s-2/splice.md).

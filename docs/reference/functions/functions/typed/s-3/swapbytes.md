@@ -38,4 +38,4 @@ swapbytes(1, 'int16'); // => 256
 
 ## See Also
 
-`numericArray` (Wolfram lists).
+[`numericArray`](../n-2/numericArray.md) (Wolfram lists).
