@@ -14,7 +14,7 @@
 convolutionMatrix(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]
 ```
 
-**See Also:** [`convolution_matrix`](convolution_matrix.md) · [`fiedlerCompanion`](../e-f/fiedlerCompanion.md) · [`fiedler_companion`](../e-f/fiedler_companion.md) · [`invpascal`](../g-i/invpascal.md) · [`magic`](../m-n/magic.md) · [`rosser`](../q-r/rosser.md) · [`toeplitz`](../t-u/toeplitz.md) · [`wilkinson`](../v-w/wilkinson.md)
+**See Also:** [`convolution_matrix`](convolution_matrix.md) · [`fiedlerCompanion`](../f-h/fiedlerCompanion.md) · [`fiedler_companion`](../f-h/fiedler_companion.md) · [`invpascal`](../i-j/invpascal.md) · [`magic`](../m/magic.md) · [`rosser`](../q-r/rosser.md) · [`toeplitz`](../t-u/toeplitz.md) · [`wilkinson`](../v-w/wilkinson.md)
 <!-- END GENERATED -->
 
 Snake-case partner of `convolution_matrix` (camelCase spelling).

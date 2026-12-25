@@ -14,7 +14,7 @@
 PermutationMatrix(perm: SpecialMatrixVectorInput): number[][]
 ```
 
-**See Also:** [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) · [`BlockUpperTriangularMatrix`](../a-b/BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../g-i/HermitianMatrix.md) · [`JordanMatrix`](../j-l/JordanMatrix.md) · [`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../o/OrthogonalMatrix.md) · [`ReflectionMatrix`](../q-r/ReflectionMatrix.md)
+**See Also:** [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) · [`BlockUpperTriangularMatrix`](../a-b/BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../f-h/HermitianMatrix.md) · [`JordanMatrix`](../i-j/JordanMatrix.md) · [`LowerTriangularMatrix`](../l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../n-o/OrthogonalMatrix.md) · [`ReflectionMatrix`](../q-r/ReflectionMatrix.md)
 <!-- END GENERATED -->
 
 Build a permutation matrix from a permutation list.
@@ -37,4 +37,4 @@ PermutationMatrix([2, 1]); // => [[0, 1], [1, 0]]
 
 ## See Also
 
-[`OrthogonalMatrix`](../o/OrthogonalMatrix.md) builds other orthogonal matrices, and [`colperm`](../c-1/colperm.md) returns permutation vectors.
+[`OrthogonalMatrix`](../n-o/OrthogonalMatrix.md) builds other orthogonal matrices, and [`colperm`](../c-1/colperm.md) returns permutation vectors.
