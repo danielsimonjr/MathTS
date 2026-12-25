@@ -14,7 +14,7 @@
 pearsonr(x: Vec | VectorMatrix, y: Vec | VectorMatrix): CorrelationTestResult
 ```
 
-**See Also:** [`kendalltau`](../a-n/kendalltau.md) · [`linregress`](../a-n/linregress.md) · [`spearmanr`](spearmanr.md)
+**See Also:** [`kendallTauTest`](../a-n/kendallTauTest.md) · [`kendalltau`](../a-n/kendalltau.md) · [`linregress`](../a-n/linregress.md) · [`spearmanr`](spearmanr.md)
 <!-- END GENERATED -->
 
 Pearson r and its two-tailed p-value (the SciPy name).
