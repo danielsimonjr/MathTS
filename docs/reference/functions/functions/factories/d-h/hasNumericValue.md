@@ -17,3 +17,24 @@ hasNumericValue(...args: unknown[]): unknown
 
 **See Also:** [`divideScalar`](divideScalar.md) · [`isFinite`](../i-l/isFinite.md) · [`isZero`](../i-l/isZero.md) · [`parseNumberWithConfig`](../m-r/parseNumberWithConfig.md)
 <!-- END GENERATED -->
+
+Whether a value can act as a number.
+
+## Details
+
+- `true` for a primitive number, `BigNumber`, `Fraction`, a unit with a value, and a numeric string; `false` for a `Complex`, a plain `string` of text, a boolean, and `null`.
+- This is the gate the parser and the typed dispatch use to accept a token as numeric.
+
+## Examples
+
+### Basic Examples
+
+```ts
+hasNumericValue(3); // => true
+hasNumericValue('4'); // => true
+hasNumericValue(complex(1, 0)); // => false
+```
+
+## See Also
+
+[`isNumeric`](../i-l/isNumeric.md) accepts the numeric objects and not the numeric strings, and [`divideScalar`](divideScalar.md) is the arithmetic step that consumes the value.
