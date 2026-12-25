@@ -34,4 +34,4 @@ quantileSeq([1, 2, 3, 4, 5], [0.25, 0.5]); // => [2, 3]
 
 ## See Also
 
-[`median`](median.md) is the 0.5 case; [`parallelStatQuantile`](../../parallel-summaries/m-q/parallelStatQuantile.md) is the worker form.
+[`median`](median.md) is the 0.5 case; [`parallelStatQuantile`](../../parallel-summaries/i-p/parallelStatQuantile.md) is the worker form.
