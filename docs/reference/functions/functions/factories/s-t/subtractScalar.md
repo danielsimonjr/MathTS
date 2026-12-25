@@ -36,4 +36,4 @@ subtractScalar(complex(3, 1), complex(1, 1)).toString(); // => "2"
 
 ## See Also
 
-[`addScalar`](../a-c/addScalar.md) and [`multiplyScalar`](../m-r/multiplyScalar.md) complete the scalar trio, and the element-wise difference over arrays is the expression layer's `subtract`.
+[`addScalar`](../a-c/addScalar.md) and [`multiplyScalar`](../m-r/multiplyScalar.md) complete the scalar trio, and the element-wise difference over arrays is the expression layer's [`subtract`](../../../arithmetic/arith-dispatch/m-s/subtract.md).

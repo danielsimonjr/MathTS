@@ -39,4 +39,4 @@ sqrtm([
 
 ## See Also
 
-[`eigs`](../d-h/eigs.md) carries the diagonalization this computation reduces a symmetric input to, and `pow` raises a matrix to other fractional powers.
+[`eigs`](../d-h/eigs.md) carries the diagonalization this computation reduces a symmetric input to, and [`pow`](../../../arithmetic/arith-dispatch/m-s/pow.md) raises a matrix to other fractional powers.

@@ -42,4 +42,4 @@ dotMultiply(
 
 ## See Also
 
-[`dotDivide`](dotDivide.md) is the quotient twin, and the matrix product belongs to the `multiply` of the typed dispatch layer.
+[`dotDivide`](dotDivide.md) is the quotient twin, and the matrix product belongs to the [`multiply`](../../../arithmetic/arith-dispatch/m-s/multiply.md) of the typed dispatch layer.

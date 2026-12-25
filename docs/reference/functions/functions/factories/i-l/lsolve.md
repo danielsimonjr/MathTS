@@ -41,4 +41,4 @@ lsolve(
 
 ## See Also
 
-[`usolve`](../u-z/usolve.md) is the upper-triangular mirror, and [`lusolve`](lusolve.md) solves a full system after the `lup` factorization.
+[`usolve`](../u-z/usolve.md) is the upper-triangular mirror, and [`lusolve`](lusolve.md) solves a full system after the [`lup`](lup.md) factorization.

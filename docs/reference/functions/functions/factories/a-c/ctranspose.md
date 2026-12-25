@@ -40,4 +40,4 @@ ctranspose([[complex(1, 2)]]).toString(); // => "1 - 2i"
 
 ## See Also
 
-The pointwise conjugation behind this function is `conj`, and the plain transpose without conjugation is `transpose`; both live in the typed dispatch layer.
+The pointwise conjugation behind this function is `conj`, and the plain transpose without conjugation is [`transpose`](../../../arithmetic/arith-dispatch/t-v/transpose.md); both live in the typed dispatch layer.

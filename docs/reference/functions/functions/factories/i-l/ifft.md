@@ -37,4 +37,4 @@ ifft(fft([1, 2, 3, 4])).map((z) => z.re); // => [1,2,3,4]
 
 ## See Also
 
-[`fft`](../d-h/fft.md) is the forward transform, and `fftGpuDispatch` under `functions/gpu-kernels` is the GPU opt-in for the forward transform.
+[`fft`](../d-h/fft.md) is the forward transform, and [`fftGpuDispatch`](../../../functions/gpu-kernels/e-r/fftGpuDispatch.md) under `functions/gpu-kernels` is the GPU opt-in for the forward transform.

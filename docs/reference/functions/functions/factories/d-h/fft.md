@@ -37,4 +37,4 @@ fft([1, 2, 3, 4])[1].toString(); // => "-2 + 2i"
 
 ## See Also
 
-[`ifft`](../i-l/ifft.md) is the exact inverse, and `fftGpuDispatch` under `functions/gpu-kernels` is the measured opt-in GPU path.
+[`ifft`](../i-l/ifft.md) is the exact inverse, and [`fftGpuDispatch`](../../../functions/gpu-kernels/e-r/fftGpuDispatch.md) under `functions/gpu-kernels` is the measured opt-in GPU path.

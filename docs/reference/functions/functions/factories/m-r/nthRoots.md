@@ -39,4 +39,4 @@ z3[1].im; // => 2.598076211353316
 
 ## See Also
 
-[`complex`](../a-c/complex.md) builds the roots of a complex base and `pow` raises one back, matching the round trip.
+[`complex`](../a-c/complex.md) builds the roots of a complex base and [`pow`](../../../arithmetic/arith-dispatch/m-s/pow.md) raises one back, matching the round trip.

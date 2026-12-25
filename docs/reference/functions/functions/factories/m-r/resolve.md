@@ -36,4 +36,4 @@ resolve(parse('x + 1'), { x: 2 }).toString(); // => "2 + 1"
 
 ## See Also
 
-[`substitute`](../s-t/substitute.md) replaces one named node with a value, and `evaluate` computes what `resolve` leaves unevaluated.
+[`substitute`](../s-t/substitute.md) replaces one named node with a value, and [`evaluate`](../../support/c-w/evaluate.md) computes what `resolve` leaves unevaluated.
