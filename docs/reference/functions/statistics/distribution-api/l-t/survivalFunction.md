@@ -17,3 +17,21 @@ survivalFunction(distOrModel: Distribution | SurvivalModel, x: readonly f64[] | 
 
 **See Also:** [`ccdf`](../b-i/ccdf.md) · [`cdf`](../b-i/cdf.md) · [`centralMomentGeneratingFunction`](../b-i/centralMomentGeneratingFunction.md) · [`characteristicFunction`](../b-i/characteristicFunction.md) · [`cumulant`](../b-i/cumulant.md) · [`cumulantGeneratingFunction`](../b-i/cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](../b-i/factorialMomentGeneratingFunction.md) · [`hazardFunction`](../b-i/hazardFunction.md)
 <!-- END GENERATED -->
+
+Survival function `P(X > x)` of a distribution or a fitted survival model.
+
+## Details
+
+- `survivalFunction(distOrModel, x)` reads a plain `Distribution` or a fitted `SurvivalModel` of Kaplan-Meier.
+
+## Examples
+
+### Basic Examples
+
+```ts
+survivalFunction(exponentialDist(1), 1); // => 0.36787944117144233
+```
+
+## See Also
+
+{sf@distribution-api} is the SciPy name; {survivalModelFit@survival-analysis} fits the model form.

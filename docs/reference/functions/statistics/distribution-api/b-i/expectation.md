@@ -16,3 +16,22 @@ expectation(fn: (x: f64) => f64, distSpec: Distribution | DistributedSpec | Cond
 
 **See Also:** [`conditioned`](conditioned.md) · [`distributed`](distributed.md) · [`nExpectation`](../l-t/nExpectation.md) · [`nProbability`](../l-t/nProbability.md) · [`probability`](../l-t/probability.md)
 <!-- END GENERATED -->
+
+Expected value `E[fn(X)]` under `dist` (Wolfram `Expectation`).
+
+## Details
+
+- `expectation(fn, distSpec)` takes a `Distribution`, a `distributed('x', dist)` descriptor or a `conditioned(dist, cond)` one; a conditioned interval truncates the law, and a conditioned predicate divides by the condition probability.
+- `opts` takes integration bounds and tolerance.
+
+## Examples
+
+### Basic Examples
+
+```ts
+expectation((x) => x, normalDist(2, 1)); // => 2.0000000000000004
+```
+
+## See Also
+
+{nExpectation@distribution-api} is the numeric form; {probability@distribution-api} integrates an event.

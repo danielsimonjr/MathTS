@@ -17,3 +17,21 @@ sf(dist: Distribution, x: readonly f64[] | Float64Array): f64[]
 
 **See Also:** [`ccdf`](../b-i/ccdf.md) · [`cdf`](../b-i/cdf.md) · [`centralMomentGeneratingFunction`](../b-i/centralMomentGeneratingFunction.md) · [`characteristicFunction`](../b-i/characteristicFunction.md) · [`cumulant`](../b-i/cumulant.md) · [`cumulantGeneratingFunction`](../b-i/cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](../b-i/factorialMomentGeneratingFunction.md) · [`hazardFunction`](../b-i/hazardFunction.md)
 <!-- END GENERATED -->
+
+Survival function `P(X > x)` (Wolfram / SciPy `sf`).
+
+## Details
+
+- `sf(dist, x)` evaluates the object form; the name form broadcasts like `cdf`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sf(exponentialDist(1), 1); // => 0.36787944117144233
+```
+
+## See Also
+
+{survivalFunction@distribution-api} is the Wolfram name; {isf@distribution-api} inverts it.

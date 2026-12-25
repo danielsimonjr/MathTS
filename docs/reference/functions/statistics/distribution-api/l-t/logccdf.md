@@ -17,3 +17,21 @@ logccdf(dist: Distribution, x: readonly f64[] | Float64Array): f64[]
 
 **See Also:** [`ccdf`](../b-i/ccdf.md) · [`cdf`](../b-i/cdf.md) · [`centralMomentGeneratingFunction`](../b-i/centralMomentGeneratingFunction.md) · [`characteristicFunction`](../b-i/characteristicFunction.md) · [`cumulant`](../b-i/cumulant.md) · [`cumulantGeneratingFunction`](../b-i/cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](../b-i/factorialMomentGeneratingFunction.md) · [`hazardFunction`](../b-i/hazardFunction.md)
 <!-- END GENERATED -->
+
+Log survival probability `log P(X > x)` (the SciPy `logccdf` name).
+
+## Details
+
+- `logccdf(dist, x)` is the survival function in the log space.
+
+## Examples
+
+### Basic Examples
+
+```ts
+logccdf(normalDist(0, 1), 10); // => -53.23128515051247
+```
+
+## See Also
+
+{logsf@distribution-api} is the Wolfram name.

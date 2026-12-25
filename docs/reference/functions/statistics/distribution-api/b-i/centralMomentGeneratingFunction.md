@@ -16,3 +16,21 @@ centralMomentGeneratingFunction(dist: Distribution, t: f64): f64
 
 **See Also:** [`ccdf`](ccdf.md) · [`cdf`](cdf.md) · [`characteristicFunction`](characteristicFunction.md) · [`cumulant`](cumulant.md) · [`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](factorialMomentGeneratingFunction.md) · [`hazardFunction`](hazardFunction.md) · [`iccdf`](iccdf.md)
 <!-- END GENERATED -->
+
+Moment generating function of the centered variable `X - mean`.
+
+## Details
+
+- `centralMomentGeneratingFunction(dist, t)` is `E[exp(t (X - E[X]))]`; the mean shift makes the first derivative at 0 vanish.
+
+## Examples
+
+### Basic Examples
+
+```ts
+centralMomentGeneratingFunction(normalDist(1, 2), 3); // => 65659969.13733051
+```
+
+## See Also
+
+{momentGeneratingFunction@distribution-api} is the un-centered form.

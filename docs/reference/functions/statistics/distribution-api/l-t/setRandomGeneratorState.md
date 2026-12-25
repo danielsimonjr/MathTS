@@ -16,3 +16,22 @@ setRandomGeneratorState(stateOrSeed: RandomGeneratorState | number | string): Ra
 
 **See Also:** [`blockRandom`](../b-i/blockRandom.md) · [`getRandomGeneratorState`](../b-i/getRandomGeneratorState.md) · [`randomStateDraw`](randomStateDraw.md)
 <!-- END GENERATED -->
+
+Restore a saved PRNG state, or reseed from a numeric or string seed.
+
+## Details
+
+- `setRandomGeneratorState(stateOrSeed)` takes a snapshot or a seed and returns the newly active state.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setRandomGeneratorState(1);
+randomStateDraw(); // => 0.09156953264027834
+```
+
+## See Also
+
+{getRandomGeneratorState@distribution-api} captures the state.

@@ -16,3 +16,21 @@ characteristicFunction(dist: Distribution, t: f64): Complex
 
 **See Also:** [`ccdf`](ccdf.md) · [`cdf`](cdf.md) · [`centralMomentGeneratingFunction`](centralMomentGeneratingFunction.md) · [`cumulant`](cumulant.md) · [`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](factorialMomentGeneratingFunction.md) · [`hazardFunction`](hazardFunction.md) · [`iccdf`](iccdf.md)
 <!-- END GENERATED -->
+
+Characteristic function `E[exp(i t X)]` of `dist` (Wolfram).
+
+## Details
+
+- `characteristicFunction(dist, t)` returns a `Complex` value.
+
+## Examples
+
+### Basic Examples
+
+```ts
+characteristicFunction(normalDist(0, 1), 1).type; // => 'Complex'
+```
+
+## See Also
+
+{momentGeneratingFunction@distribution-api} is the real-argument form.

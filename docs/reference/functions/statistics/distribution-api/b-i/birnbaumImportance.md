@@ -17,3 +17,22 @@ birnbaumImportance(system: ReliabilitySystem, reliabilities: readonly f64[]): f6
 
 **See Also:** [`trainClassifier`](../l-t/trainClassifier.md)
 <!-- END GENERATED -->
+
+Birnbaum reliability importance of the components of a coherent system.
+
+## Details
+
+- `birnbaumImportance(system, reliabilities, componentIndex?)` computes the difference `R(1_i, p_-i) - R(0_i, p_-i)`; `system` is a reliability function or a built-in descriptor (`{ type: 'series' }`, `'parallel'`, `{ type: 'kOutOfN', k }`).
+- Without the index the result is an array with one entry per component.
+
+## Examples
+
+### Basic Examples
+
+```ts
+birnbaumImportance({ type: 'series' }, [0.9, 0.8], 0); // => 0.8
+```
+
+## See Also
+
+{reliabilityDist@process-distributions} builds the lifetime distribution of the same structures.

@@ -16,3 +16,21 @@ nProbability(event: ProbabilityEvent | ConditionedSpec<ProbabilityEvent>, distSp
 
 **See Also:** [`conditioned`](../b-i/conditioned.md) · [`distributed`](../b-i/distributed.md) · [`expectation`](../b-i/expectation.md) · [`nExpectation`](nExpectation.md) · [`probability`](probability.md)
 <!-- END GENERATED -->
+
+Numeric probability by exact tails or Monte Carlo (Wolfram `NProbability`).
+
+## Details
+
+- `nProbability(event, distSpec, opts?)` defaults to the exact-or-quadrature form of `probability`; `method: 'monteCarlo'` (with `samples` and `seed`) counts the draws.
+
+## Examples
+
+### Basic Examples
+
+```ts
+nProbability((x) => x > 1, normalDist(0, 1)); // => 0.15865525393145707
+```
+
+## See Also
+
+{probability@distribution-api} is the exact form.

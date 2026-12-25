@@ -16,3 +16,21 @@ conditioned<T extends Distribution | ProbabilityEvent>(target: T, condition: Pro
 
 **See Also:** [`distributed`](distributed.md) · [`expectation`](expectation.md) · [`nExpectation`](../l-t/nExpectation.md) · [`nProbability`](../l-t/nProbability.md) · [`probability`](../l-t/probability.md)
 <!-- END GENERATED -->
+
+A conditioned event or distribution (Wolfram `Conditioned`).
+
+## Details
+
+- `conditioned(dist, [low, high])` truncates the law for `expectation` and `probability`; a predicate condition divides; `conditioned(event, condition)` conditions an event itself.
+
+## Examples
+
+### Basic Examples
+
+```ts
+conditioned(normalDist(0, 1), [0, 1]).kind; // => 'conditioned'
+```
+
+## See Also
+
+{expectation@distribution-api} evaluates under the condition.

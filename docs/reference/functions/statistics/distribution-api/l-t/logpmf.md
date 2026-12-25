@@ -17,3 +17,21 @@ logpmf(dist: Distribution, k: readonly f64[] | Float64Array): f64[]
 
 **See Also:** [`ccdf`](../b-i/ccdf.md) · [`cdf`](../b-i/cdf.md) · [`centralMomentGeneratingFunction`](../b-i/centralMomentGeneratingFunction.md) · [`characteristicFunction`](../b-i/characteristicFunction.md) · [`cumulant`](../b-i/cumulant.md) · [`cumulantGeneratingFunction`](../b-i/cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](../b-i/factorialMomentGeneratingFunction.md) · [`hazardFunction`](../b-i/hazardFunction.md)
 <!-- END GENERATED -->
+
+Log mass of `dist` at `x`.
+
+## Details
+
+- `logpmf(dist, x)` evaluates the object form; the name form broadcasts like `pdf`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+logpmf(poissonDist(2), 1); // => -1.3068528194400546
+```
+
+## See Also
+
+{pmf@distribution-api} exponentiates it.

@@ -16,3 +16,21 @@ probability(event: ProbabilityEvent | ConditionedSpec<ProbabilityEvent>, distSpe
 
 **See Also:** [`conditioned`](../b-i/conditioned.md) · [`distributed`](../b-i/distributed.md) · [`expectation`](../b-i/expectation.md) · [`nExpectation`](nExpectation.md) · [`nProbability`](nProbability.md)
 <!-- END GENERATED -->
+
+Probability of an event under `dist` (Wolfram `Probability`).
+
+## Details
+
+- `probability(event, distSpec)` uses the exact `cdf`/`sf`/`pmf` for intervals and inequalities, so tail probabilities carry no quadrature error; a general predicate integrates. A `conditioned` event divides by the condition probability.
+
+## Examples
+
+### Basic Examples
+
+```ts
+probability((x) => x > 0, normalDist(0, 1)); // => 0.49999999999999994
+```
+
+## See Also
+
+{nProbability@distribution-api} is the Monte Carlo form.

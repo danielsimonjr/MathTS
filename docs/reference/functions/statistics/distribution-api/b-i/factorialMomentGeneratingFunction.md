@@ -16,3 +16,21 @@ factorialMomentGeneratingFunction(dist: Distribution, t: f64): f64
 
 **See Also:** [`ccdf`](ccdf.md) · [`cdf`](cdf.md) · [`centralMomentGeneratingFunction`](centralMomentGeneratingFunction.md) · [`characteristicFunction`](characteristicFunction.md) · [`cumulant`](cumulant.md) · [`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) · [`hazardFunction`](hazardFunction.md) · [`iccdf`](iccdf.md)
 <!-- END GENERATED -->
+
+Factorial moment generating function `E[exp((t-1) X)]`-style factorial moments.
+
+## Details
+
+- `factorialMomentGeneratingFunction(dist, t)` generates the factorial moments, which are the natural form for a discrete law.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof factorialMomentGeneratingFunction; // => 'function'
+```
+
+## See Also
+
+{momentGeneratingFunction@distribution-api} is the plain form.

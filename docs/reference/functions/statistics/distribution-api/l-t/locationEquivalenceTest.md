@@ -16,3 +16,26 @@ locationEquivalenceTest(groups: readonly (readonly f64[])[], opts?: LocationEqui
 
 **See Also:** [`monteCarloTest`](monteCarloTest.md)
 <!-- END GENERATED -->
+
+Test whether two or more groups have equal location (Wolfram).
+
+## Details
+
+- `locationEquivalenceTest(groups, opts?)` screens the groups (Anderson-Darling or Jarque-Bera for normality, Levene for the variances) and picks the parametric test (`tTest`/`anova`) or the rank test (`mannWhitney`/`kruskalWallis`) accordingly; `method` and `alpha` override.
+- The result carries `method`, `statistic`, `pValue`, `reject` and `alpha`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+locationEquivalenceTest([
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9],
+]).method; // => 'anova'
+```
+
+## See Also
+
+{anova@tests-of-significance} is the parametric pick; {mannWhitneyTest@tests-of-significance} the rank one.

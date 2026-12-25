@@ -17,3 +17,21 @@ inverseSurvivalFunction(dist: Distribution, q: readonly f64[] | Float64Array): f
 
 **See Also:** [`ccdf`](ccdf.md) · [`cdf`](cdf.md) · [`centralMomentGeneratingFunction`](centralMomentGeneratingFunction.md) · [`characteristicFunction`](characteristicFunction.md) · [`cumulant`](cumulant.md) · [`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](factorialMomentGeneratingFunction.md) · [`hazardFunction`](hazardFunction.md)
 <!-- END GENERATED -->
+
+Inverse survival function (the Wolfram name).
+
+## Details
+
+- `inverseSurvivalFunction(dist, p)` gives the `x` whose survival probability is `p`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+inverseSurvivalFunction(normalDist(0, 1), 0.025); // => 1.959963984540054
+```
+
+## See Also
+
+{inverseCDF@distribution-api} is the cdf inverse.

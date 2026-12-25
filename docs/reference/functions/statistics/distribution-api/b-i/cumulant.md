@@ -16,3 +16,21 @@ cumulant(dist: Distribution, order: number): f64
 
 **See Also:** [`ccdf`](ccdf.md) · [`cdf`](cdf.md) · [`centralMomentGeneratingFunction`](centralMomentGeneratingFunction.md) · [`characteristicFunction`](characteristicFunction.md) · [`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](factorialMomentGeneratingFunction.md) · [`hazardFunction`](hazardFunction.md) · [`iccdf`](iccdf.md)
 <!-- END GENERATED -->
+
+A named cumulant of `dist`.
+
+## Details
+
+- `cumulant(dist, n)` gives the n-th cumulant; the first two are the mean and the variance, and the higher ones build the standardized shape statistics.
+
+## Examples
+
+### Basic Examples
+
+```ts
+cumulant(normalDist(0, 1), 2); // => 1
+```
+
+## See Also
+
+{cumulantGeneratingFunction@distribution-api} generates the sequence.

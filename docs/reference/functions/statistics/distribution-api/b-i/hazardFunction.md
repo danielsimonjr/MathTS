@@ -17,3 +17,21 @@ hazardFunction(distOrModel: Distribution | SurvivalModel, x: readonly f64[] | Fl
 
 **See Also:** [`ccdf`](ccdf.md) · [`cdf`](cdf.md) · [`centralMomentGeneratingFunction`](centralMomentGeneratingFunction.md) · [`characteristicFunction`](characteristicFunction.md) · [`cumulant`](cumulant.md) · [`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](factorialMomentGeneratingFunction.md) · [`iccdf`](iccdf.md)
 <!-- END GENERATED -->
+
+Hazard function `h(x) = f(x) / S(x)` of a distribution or fitted survival model.
+
+## Details
+
+- `hazardFunction(distOrModel, x)` reads a plain `Distribution` or a Kaplan-Meier model.
+
+## Examples
+
+### Basic Examples
+
+```ts
+hazardFunction(exponentialDist(1), 1); // => 1
+```
+
+## See Also
+
+{survivalFunction@distribution-api} is the denominator; {meanfailtime@survival-analysis} integrates the survival.

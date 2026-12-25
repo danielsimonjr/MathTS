@@ -16,3 +16,21 @@ getRandomGeneratorState(): RandomGeneratorState
 
 **See Also:** [`blockRandom`](blockRandom.md) · [`randomStateDraw`](../l-t/randomStateDraw.md) · [`setRandomGeneratorState`](../l-t/setRandomGeneratorState.md)
 <!-- END GENERATED -->
+
+Immutable snapshot of the Wolfram-style PRNG state.
+
+## Details
+
+- `getRandomGeneratorState()` returns `{ algorithm: 'xoshiro128**', state: [w0, w1, w2, w3] }`; pass it to `setRandomGeneratorState` to replay the exact stream.
+
+## Examples
+
+### Basic Examples
+
+```ts
+getRandomGeneratorState().algorithm; // => 'xoshiro128**'
+```
+
+## See Also
+
+{setRandomGeneratorState@distribution-api} restores it.

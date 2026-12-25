@@ -17,3 +17,21 @@ monteCarloTest(sample: ArrayLike<f64> | VectorMatrix, rvs: (n: number, rng: () =
 
 **See Also:** [`locationEquivalenceTest`](locationEquivalenceTest.md)
 <!-- END GENERATED -->
+
+Monte Carlo hypothesis test against simulated null samples (the SciPy name).
+
+## Details
+
+- `monteCarloTest(sample, statistic, distOrMethod, opts?)` draws the null samples from a `Distribution` or a `MonteCarloMethod` and counts the draws whose statistic is at least as extreme; `alternative` is 'two-sided', 'less' or 'greater'.
+
+## Examples
+
+### Basic Examples
+
+```ts
+monteCarloTest([1, 2, 3, 4], (x) => x[0] * x[1] - 4, normalDist(0, 1)).statistic; // => -2
+```
+
+## See Also
+
+{montecarlo@experimental-design} propagates draws; {permutationTest@tests-of-significance} permutes instead.

@@ -17,3 +17,21 @@ ilogcdf(dist: Distribution, logp: readonly f64[] | Float64Array): f64[]
 
 **See Also:** [`ccdf`](ccdf.md) · [`cdf`](cdf.md) · [`centralMomentGeneratingFunction`](centralMomentGeneratingFunction.md) · [`characteristicFunction`](characteristicFunction.md) · [`cumulant`](cumulant.md) · [`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](factorialMomentGeneratingFunction.md) · [`hazardFunction`](hazardFunction.md)
 <!-- END GENERATED -->
+
+Inverse of the log cdf: `x` with `log P(X <= x) = lp`.
+
+## Details
+
+- `ilogcdf(dist, lp)` reads the quantile from the log probability directly, so a far-tail `lp` like -745 never underflows on the way.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ilogcdf(normalDist(0, 1), Math.log(0.975)); // => 1.959963984540054
+```
+
+## See Also
+
+{inverseCDF@distribution-api} takes the plain probability.

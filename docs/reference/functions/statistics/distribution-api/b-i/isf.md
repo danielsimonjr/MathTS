@@ -17,3 +17,21 @@ isf(dist: Distribution, q: readonly f64[] | Float64Array): f64[]
 
 **See Also:** [`ccdf`](ccdf.md) · [`cdf`](cdf.md) · [`centralMomentGeneratingFunction`](centralMomentGeneratingFunction.md) · [`characteristicFunction`](characteristicFunction.md) · [`cumulant`](cumulant.md) · [`cumulantGeneratingFunction`](cumulantGeneratingFunction.md) · [`factorialMomentGeneratingFunction`](factorialMomentGeneratingFunction.md) · [`hazardFunction`](hazardFunction.md)
 <!-- END GENERATED -->
+
+Inverse survival function: `x` with `P(X > x) = p`.
+
+## Details
+
+- `isf(dist, p)` inverts the survival function; the object and the name forms both work.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isf(normalDist(0, 1), 0.025); // => 1.959963984540054
+```
+
+## See Also
+
+{inverseCDF@distribution-api} inverts the cdf.
