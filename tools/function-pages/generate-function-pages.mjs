@@ -55,10 +55,11 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 pages the package-root pairs of `@danielsimonjr/mathts-core` (see
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES}): `core/config`, `core/error`,
- * `core/function-registry` and `core/typed-function` join {@link CATEGORIES}, and
- * `core/factory-substrate`, `core/numeric` and `core/types` already sat in it.
+ * Wave 7 pages the package-root surface of pairs already listed here (see
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}): the `gpu/(root)` records through the gpu rule, and
+ * the seven `core` pairs with `core/config`, `core/error`, `core/function-registry` and
+ * `core/typed-function` joining this list (#3020); `core/factory-substrate`, `core/numeric`
+ * and `core/types` already sat in it.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -234,15 +235,16 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it.
- *
- * Wave 7 lists the seven `core` pairs that carry the package-root-only surface of
- * `@danielsimonjr/mathts-core` (#3020): a package-root-only record of one of these pairs
- * takes a page only when `docs/api/API.md` lists the name for the `@danielsimonjr/mathts-core`
- * root, because these pages are authored for the package-root export set. A pair in this
- * set keeps the functions-export coverage its earlier wave gave (the five unlisted
- * `core/factory-substrate` pages stayed selected), and a wave-6 statistics pair never
- * enters the set, so `{@link PUBLIC_API_ONLY_CATEGORIES}'s whole-record gate is unchanged.
+ * that page would have no link to it. Wave 7 lists the eight pairs whose records page
+ * through this set (#3020): the gpu package root, whose records are package-root-only —
+ * the gpu package ships no `functions` export — and the seven `core` pairs that carry the
+ * package-root-only surface of `@danielsimonjr/mathts-core`. A package-root-only record of
+ * one of these pairs takes a page only when `docs/api/API.md` lists the name for the
+ * record's package root, because these pages are authored for the package-root export set.
+ * A pair in this set keeps the functions-export coverage its earlier wave gave (the five
+ * unlisted `core/factory-substrate` pages stayed selected), and a wave-6 statistics pair
+ * never enters the set, so `{@link PUBLIC_API_ONLY_CATEGORIES}'s whole-record gate is
+ * unchanged.
  *
  * A name already paged anywhere keeps its one page: a package-root record whose name
  * another record of any package already pages (a wave's `functionsExport` selection, for
@@ -253,6 +255,7 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * (`buildPageIndexMap`) depends on.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'gpu/(root)',
   'core/config',
   'core/error',
   'core/factory-substrate',
