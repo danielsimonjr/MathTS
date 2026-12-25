@@ -19,3 +19,23 @@ function spectralRadiusWasm(
 
 **See Also:** [`eigWasm`](../e/eigWasm.md) · [`eigvalsWasm`](../e/eigvalsWasm.md)
 <!-- END GENERATED -->
+
+Spectral radius (|largest eigenvalue|) as a Promise wrapper over power iteration.
+
+## Details
+
+- Returns `Promise<number>`; the WASM path was retired, so the wrapper delegates to the synchronous `powerIteration` and takes the absolute value of its dominant eigenvalue.
+- The `maxIterations` and `tolerance` options pass through to the iteration.
+
+## Examples
+
+Basic Examples
+
+```ts
+// const radius = await spectralRadiusWasm(parallelMatrix([[3, 0], [0, 4]]));
+// Math.abs(radius - 4) < 1e-9; // true
+```
+
+## See Also
+
+[`powerIteration`](../p-2/powerIteration.md), [`eigvalsWasm`](../e/eigvalsWasm.md), [`eigWasm`](../e/eigWasm.md).

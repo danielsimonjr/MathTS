@@ -16,3 +16,24 @@ function eigWasm(matrix: DecompositionMatrixInput, options?: EigOptions): Promis
 
 **See Also:** [`eigvalsWasm`](eigvalsWasm.md) · [`spectralRadiusWasm`](../s-2/spectralRadiusWasm.md)
 <!-- END GENERATED -->
+
+Full eigendecomposition, async wrapper (WASM path retired).
+
+## Details
+
+- Returns `Promise<EigResult>` with the same record as `eig`: `values`, `vectors`, `vectorsIm`, `isSymmetric` and `repeatedEigenvalues`.
+- The wrapper delegates to the synchronous `eig` kernel and keeps its async signature so existing awaited callers are unaffected.
+- An empty (0 x 0) input resolves to the empty record directly; a non-square input still throws a square-matrix error.
+
+## Examples
+
+Basic Examples
+
+```ts
+// const result = await eigWasm(parallelMatrix([[2, 0], [0, 3]]));
+// result.values; // [{ re: 2, im: 0 }, { re: 3, im: 0 }]
+```
+
+## See Also
+
+[`eig`](eig.md), [`eigvalsWasm`](eigvalsWasm.md), [`svdWasm`](../s-2/svdWasm.md).
