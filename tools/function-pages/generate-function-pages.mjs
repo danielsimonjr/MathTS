@@ -55,8 +55,9 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * Wave 7 pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
+ * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
+ * package-root surface of a pair already listed here (#3020).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -232,18 +233,19 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 adds the `gpu` package root (#3020): its
+ * records are package-root-only — the gpu package ships no `functions` export — so they
+ * paged nothing until the pair joined this set. A pair in this set also keeps the
+ * listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
  *
- * Wave 7 lists the four compat pairs: `compat/(root)`, `compat/factories`,
- * `compat/fraction` and `compat/linear-algebra`.
+ * Wave 7 lists the four compat pairs plus `gpu/(root)`.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'compat/(root)',
   'compat/factories',
   'compat/fraction',
   'compat/linear-algebra',
+  'gpu/(root)',
 ]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
