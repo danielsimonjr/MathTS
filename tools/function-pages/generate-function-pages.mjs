@@ -45,8 +45,8 @@ const END = '<!-- END GENERATED -->';
  * dispatch family; wave 2 the geometry `regions` category; wave 3 the core, functions,
  * matrix, expression and remaining geometry categories (including the `(root)`
  * pseudo-category of a package's top-level exports); waves 3 and later also add the
- * arithmetic families and the trigonometry factories. Add a new pair to extend the pages
- * to another category.
+ * arithmetic families and the trigonometry factories. Wave 5 adds `functions/image`.
+ * Add a new pair to extend the pages to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -85,6 +85,7 @@ export const CATEGORIES = [
   'functions/combinatorics',
   'functions/scalar',
   'functions/pde',
+  'functions/image',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
