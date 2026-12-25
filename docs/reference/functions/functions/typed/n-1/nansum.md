@@ -16,3 +16,22 @@ nansum(x: AxisReductionInput, axis?: AxisArgument | NanAccumulateOptions, option
 
 **See Also:** [`cumulativeProd`](../c-4/cumulativeProd.md) · [`cumulativeSum`](../c-4/cumulativeSum.md) · [`nancumprod`](nancumprod.md) · [`nancumsum`](nancumsum.md) · [`nanmax`](nanmax.md) · [`nanmin`](nanmin.md) · [`nanprod`](nanprod.md)
 <!-- END GENERATED -->
+
+Sum with `NaN` counted as 0 (`numpy.nansum`).
+
+## Details
+
+- `a` — Array input; an empty or all-`NaN` slice gives 0.
+- `options` — `{ axis, keepdims, where, initial, dtype, out }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+nansum([1, NaN, 3]); // => 4
+```
+
+## See Also
+
+[`nanprod`](nanprod.md) counts `NaN` as 1 instead.

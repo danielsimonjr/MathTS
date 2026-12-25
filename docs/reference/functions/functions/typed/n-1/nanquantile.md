@@ -16,3 +16,22 @@ nanquantile(a: ArrayOpsInput, q: ArrayOpsInput, axis?: AxisArgument | Percentile
 
 **See Also:** [`nanpercentile`](nanpercentile.md) · [`percentile`](../p-1/percentile.md)
 <!-- END GENERATED -->
+
+Quantiles with `NaN` left out (`numpy.nanquantile`).
+
+## Details
+
+- `a` — Array input.
+- `q` — Probabilities in `[0, 1]`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+nanquantile([1, 2, 3], 0.5); // => 2
+```
+
+## See Also
+
+[`nanpercentile`](nanpercentile.md) works in percent.

@@ -16,3 +16,21 @@ argmin(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: Ar
 
 **See Also:** [`argmax`](argmax.md) · [`countNonzero`](../c-4/countNonzero.md) · [`nanargmax`](../n-1/nanargmax.md) · [`nanargmin`](../n-1/nanargmin.md)
 <!-- END GENERATED -->
+
+Index of the smallest value along an axis (`numpy.argmin`).
+
+## Details
+
+- `a` — Array input; the options are those of [`argmax`](argmax.md).
+
+## Examples
+
+### Basic Examples
+
+```ts
+argmin([3, 1, 2]); // => 1
+```
+
+## See Also
+
+[`argmax`](argmax.md) is the large side.

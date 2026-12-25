@@ -16,3 +16,21 @@ nanargmin(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?:
 
 **See Also:** [`argmax`](../a-1/argmax.md) · [`argmin`](../a-1/argmin.md) · [`countNonzero`](../c-4/countNonzero.md) · [`nanargmax`](nanargmax.md)
 <!-- END GENERATED -->
+
+Index of the smallest value with `NaN` ignored (`numpy.nanargmin`).
+
+## Details
+
+- `a` — Array input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+nanargmin([1, NaN, 3]); // => 0
+```
+
+## See Also
+
+[`argmin`](../a-1/argmin.md) treats the first `NaN` as the smallest.

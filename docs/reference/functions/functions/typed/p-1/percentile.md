@@ -16,3 +16,23 @@ percentile(a: ArrayOpsInput, q: ArrayOpsInput, axis?: AxisArgument | PercentileO
 
 **See Also:** [`nanpercentile`](../n-1/nanpercentile.md) · [`nanquantile`](../n-1/nanquantile.md)
 <!-- END GENERATED -->
+
+Percentiles along an axis in the NumPy layout.
+
+## Details
+
+- `a` — Array input.
+- `q` — Percentile or percentiles, in `0..100`.
+- `options` — `{ axis, method, keepdims, weights }` in the NumPy sense.
+
+## Examples
+
+### Basic Examples
+
+```ts
+percentile([1, 2, 3, 4], 50); // => 2.5
+```
+
+## See Also
+
+[`nanpercentile`](../n-1/nanpercentile.md) leaves `NaN` out, [`nanquantile`](../n-1/nanquantile.md) works in probabilities.

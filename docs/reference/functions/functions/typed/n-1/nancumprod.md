@@ -16,3 +16,21 @@ nancumprod(x: AxisReductionInput, axis?: number | null | NanCumulateOptions, opt
 
 **See Also:** [`cumulativeProd`](../c-4/cumulativeProd.md) · [`cumulativeSum`](../c-4/cumulativeSum.md) · [`nancumsum`](nancumsum.md) · [`nanmax`](nanmax.md) · [`nanmin`](nanmin.md) · [`nanprod`](nanprod.md) · [`nansum`](nansum.md)
 <!-- END GENERATED -->
+
+Cumulative product with `NaN` counted as 1 (`numpy.nancumprod`).
+
+## Details
+
+- `a` — Array input with real elements.
+
+## Examples
+
+### Basic Examples
+
+```ts
+nancumprod([2, NaN, 3]); // => [2, 2, 6]
+```
+
+## See Also
+
+`cumulativeProd` keeps `NaN` flowing through.

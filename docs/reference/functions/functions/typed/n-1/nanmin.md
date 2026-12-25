@@ -16,3 +16,21 @@ nanmin(x: AxisReductionInput, axis?: AxisArgument | NanExtremumOptions, options?
 
 **See Also:** [`cumulativeProd`](../c-4/cumulativeProd.md) · [`cumulativeSum`](../c-4/cumulativeSum.md) · [`nancumprod`](nancumprod.md) · [`nancumsum`](nancumsum.md) · [`nanmax`](nanmax.md) · [`nanprod`](nanprod.md) · [`nansum`](nansum.md)
 <!-- END GENERATED -->
+
+Smallest value with `NaN` left out (`numpy.nanmin`).
+
+## Details
+
+- `a` — Array input; the options are those of [`nanmax`](nanmax.md).
+
+## Examples
+
+### Basic Examples
+
+```ts
+nanmin([1, NaN, 3]); // => 1
+```
+
+## See Also
+
+[`nanmax`](nanmax.md) is the large side.

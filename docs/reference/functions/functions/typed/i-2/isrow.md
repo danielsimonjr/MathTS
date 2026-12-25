@@ -29,7 +29,7 @@ Whether `x` is a row vector (MATLAB size `1 × n`).
 
 ```ts
 isrow([1, 2, 3]); // => true
-iscolumn([[1], [2]]); // => false
+isrow([[1], [2]]); // => false
 ```
 
 ## See Also
