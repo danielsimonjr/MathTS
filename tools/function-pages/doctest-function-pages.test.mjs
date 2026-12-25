@@ -31,6 +31,32 @@ import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
+import {
+  assertArrayData,
+  canUseSharedMemory,
+  canUseWasm,
+  chunkPairTyped,
+  chunkTyped,
+  createSharedBuffer,
+  createSharedFloat64Array,
+  forEachMultiIndex,
+  getCapabilities,
+  getPoolStats,
+  getWasmFeatures,
+  initWorkerWasm,
+  isSharedBuffer,
+  isWorkerWasmAvailable,
+  matmulSequential,
+  resolveDefaultWorkerScript,
+  tensordotRange,
+  toArrayData,
+  toFloat64Data,
+  toInt32Data,
+  transferArrayBuffer,
+  transferFloat64,
+  transferTypedArray,
+  viteDepsWorkerFallback,
+} from '@danielsimonjr/mathts-parallel';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 
@@ -69,6 +95,42 @@ const trigFactories = Object.fromEntries(
   Object.entries(trigInternal).filter(([name]) => name.startsWith('create'))
 );
 
+/**
+ * The wave-7 worker-pool surface of `@danielsimonjr/mathts-parallel`, read as one object
+ * instead of spread into the scope: the base namespace also exports `bitAnd`, `bitOr`,
+ * `shouldParallelize` and friends, and a full spread would shadow the same-named functions
+ * the earlier-wave pages document.
+ *
+ * Only the names of the `parallel/workerpool` reference pages enter the scope; each example
+ * calls a function of this object by its own name.
+ */
+const parallelWorker = {
+  assertArrayData,
+  canUseSharedMemory,
+  canUseWasm,
+  chunkPairTyped,
+  chunkTyped,
+  createSharedBuffer,
+  createSharedFloat64Array,
+  forEachMultiIndex,
+  getCapabilities,
+  getPoolStats,
+  getWasmFeatures,
+  initWorkerWasm,
+  isSharedBuffer,
+  isWorkerWasmAvailable,
+  matmulSequential,
+  resolveDefaultWorkerScript,
+  tensordotRange,
+  toArrayData,
+  toFloat64Data,
+  toInt32Data,
+  transferArrayBuffer,
+  transferFloat64,
+  transferTypedArray,
+  viteDepsWorkerFallback,
+};
+
 const scope = {
   ...coreInternal,
   ...coreFactorySubstrate,
@@ -85,6 +147,7 @@ const scope = {
   ...mx,
   ...expr,
   ...functions,
+  ...parallelWorker,
   DenseMatrix,
   SparseMatrix,
   BigNumber,

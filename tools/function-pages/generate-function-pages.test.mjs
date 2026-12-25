@@ -149,6 +149,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 3,
+  'parallel/workerpool': 24,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -170,7 +171,15 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport === true ||
+          (r.surfaces.packageRoot === true &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -567,10 +576,10 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories plus the wave-7 worker-pool pair.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], ['parallel/workerpool']);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -740,6 +749,79 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // (366 pages) sit inside it, so they add nothing here: 5682 + 24 (parallel/workerpool)
+  // = 5706.
+  equal(outside.length, 5706);
+});
+
+test('selectedFunctions pages the 24 listed workerpool names and the two pool-lifecycle re-exports stay out', () => {
+  const inventory = loadInventory();
+  const all = selectedFunctions(inventory);
+  const workerpool = all.filter((r) => `${r.package}/${r.category}` === 'parallel/workerpool');
+  const names = workerpool.map((r) => r.name);
+  // The 24 function and type-guard names the wave-7 lane list records. The two
+  // pool-lifecycle names of the category have functions-export pages already (the
+  // arithmetic arith-dispatch records): the parallel package-root records page nothing.
+  const lane = [
+    'assertArrayData',
+    'canUseSharedMemory',
+    'canUseWasm',
+    'chunkPairTyped',
+    'chunkTyped',
+    'createSharedBuffer',
+    'createSharedFloat64Array',
+    'forEachMultiIndex',
+    'getCapabilities',
+    'getPoolStats',
+    'getWasmFeatures',
+    'initWorkerWasm',
+    'isSharedBuffer',
+    'isWorkerWasmAvailable',
+    'matmulSequential',
+    'resolveDefaultWorkerScript',
+    'tensordotRange',
+    'toArrayData',
+    'toFloat64Data',
+    'toInt32Data',
+    'transferArrayBuffer',
+    'transferFloat64',
+    'transferTypedArray',
+    'viteDepsWorkerFallback',
+  ];
+  deepEqual(names.slice().sort(), lane.slice().sort());
+});
+
+test('a package-root record whose name another covered package pages is skipped', () => {
+  // initializePool pages from arithmetic/arith-dispatch (functions export, covered wave 3),
+  // so the same-named parallel/workerpool package-root record adds no second page. The
+  // public name keeps linking the owner's page. The pair ships in
+  // PACKAGE_ROOT_PAGED_CATEGORIES, so this test mutates no set.
+  const owner = makeRecord({
+    name: 'initializePool',
+    pkg: 'arithmetic',
+    cat: 'arith-dispatch',
+    file: 'arithmetic/src/arith-dispatch/pool-lifecycle.ts',
+  });
+  const duplicate = {
+    ...packageRootRecord(),
+    name: 'initializePool',
+    package: 'parallel',
+    category: 'workerpool',
+  };
+  deepEqual(
+    selectedFunctions(
+      { records: [owner, duplicate], aliases: [] },
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]])
+    ).map((r) => `${r.package}/${r.name}`),
+    ['arithmetic/initializePool']
+  );
+  // Without the functions-export owner the package-root record stays selected: the rule
+  // never removes the only page of a name.
+  deepEqual(
+    selectedFunctions(
+      { records: [duplicate], aliases: [] },
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]])
+    ).map((r) => r.name),
+    ['initializePool']
+  );
 });

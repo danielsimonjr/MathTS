@@ -55,8 +55,9 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * Wave 7 pages the package-root surface: `parallel/workerpool` joins
+ * {@link CATEGORIES} together with {@link PACKAGE_ROOT_PAGED_CATEGORIES}, so the
+ * package-root-only records of the worker-pool surface take their pages.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +143,7 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'parallel/workerpool',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -228,11 +230,16 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
+ * that page would have no link to it. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ *
+ * Wave 7 lists `parallel/workerpool` (#3020): the worker-pool surface of
+ * `@danielsimonjr/mathts-parallel`, whose records carry the package-root surface alone. A
+ * name of the pair that another package already exposes through the functions export (the
+ * `initializePool` / `terminatePool` of `arithmetic/arith-dispatch`) pages from there, so
+ * those two parallel records take no page — see {@link selectedFunctions}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['parallel/workerpool']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -335,6 +342,12 @@ export function apiRootExportNames(npmName, sections) {
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
  * pair is the precedent).
  *
+ * A package-root record of a pair in {@link PACKAGE_ROOT_PAGED_CATEGORIES} whose name another
+ * package already exposes through the functions export is skipped: that name pages from its
+ * owning package's record, the public name takes one page, and the API.md rows keep linking
+ * there (`initializePool` and `terminatePool` — the arithmetic `arith-dispatch` records page
+ * them; the same-named parallel `workerpool` records of a different pool add none).
+ *
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
  *   package, from {@link loadPublicApiNames}.
@@ -344,6 +357,16 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
+  // The names that a covered category already pages through a functions-export record: a
+  // package-root record of such a name (another package's surface of the same public name)
+  // pages nothing, because the public name links to the owning package's page.
+  const pagedElsewhere = new Set(
+    inventory.records
+      .filter(
+        (r) => r.surfaces?.functionsExport === true && wanted.has(`${r.package}/${r.category}`)
+      )
+      .map((r) => r.name)
+  );
   return inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
     if (r.classification !== 'function' || !wanted.has(pair)) return false;
@@ -355,6 +378,13 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
       r.surfaces?.functionsExport === true ||
       (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
     if (!paged) return false;
+    if (
+      packageRootPaged.has(pair) &&
+      r.surfaces?.functionsExport !== true &&
+      pagedElsewhere.has(r.name)
+    ) {
+      return false;
+    }
     return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
   });
 }

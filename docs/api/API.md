@@ -8310,37 +8310,37 @@ Root exports: 98. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### workerpool (31)
 
-- [`assertArrayData`](parallel.md) · function · `(op: string, x: unknown): void`
-- [`canUseSharedMemory`](parallel.md) · function · `(): boolean`
-- [`canUseWasm`](parallel.md) · function · `(): boolean`
-- [`chunkPairTyped`](parallel.md) · function · `<T extends Float64Array | Int32Array>(a: T, b: T, chunkSize: number): [T, T][]`
-- [`chunkTyped`](parallel.md) · function · `<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[]`
-- [`createSharedBuffer`](parallel.md) · function · `(byteLength: number): SharedArrayBuffer`
-- [`createSharedFloat64Array`](parallel.md) · function · `(length: number): Float64Array`
+- [`assertArrayData`](../reference/functions/parallel/workerpool/a-v/assertArrayData.md) · function · `(op: string, x: unknown): void`
+- [`canUseSharedMemory`](../reference/functions/parallel/workerpool/a-v/canUseSharedMemory.md) · function · `(): boolean`
+- [`canUseWasm`](../reference/functions/parallel/workerpool/a-v/canUseWasm.md) · function · `(): boolean`
+- [`chunkPairTyped`](../reference/functions/parallel/workerpool/a-v/chunkPairTyped.md) · function · `<T extends Float64Array | Int32Array>(a: T, b: T, chunkSize: number): [T, T][]`
+- [`chunkTyped`](../reference/functions/parallel/workerpool/a-v/chunkTyped.md) · function · `<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[]`
+- [`createSharedBuffer`](../reference/functions/parallel/workerpool/a-v/createSharedBuffer.md) · function · `(byteLength: number): SharedArrayBuffer`
+- [`createSharedFloat64Array`](../reference/functions/parallel/workerpool/a-v/createSharedFloat64Array.md) · function · `(length: number): Float64Array`
 - [`DEFAULT_WORKER_CONFIG`](parallel.md) · constant
-- [`forEachMultiIndex`](parallel.md) · function · `(sizes: readonly number[], cb: (idx: number[]) => void): void`
-- [`getCapabilities`](parallel.md) · function · `(): WorkerpoolCapabilities`
-- [`getPoolStats`](parallel.md) · function · `(): PoolStats`
-- [`getWasmFeatures`](parallel.md) · function · `(): WasmFeatureStatus | null`
+- [`forEachMultiIndex`](../reference/functions/parallel/workerpool/a-v/forEachMultiIndex.md) · function · `(sizes: readonly number[], cb: (idx: number[]) => void): void`
+- [`getCapabilities`](../reference/functions/parallel/workerpool/a-v/getCapabilities.md) · function · `(): WorkerpoolCapabilities`
+- [`getPoolStats`](../reference/functions/parallel/workerpool/a-v/getPoolStats.md) · function · `(): PoolStats`
+- [`getWasmFeatures`](../reference/functions/parallel/workerpool/a-v/getWasmFeatures.md) · function · `(): WasmFeatureStatus | null`
 - [`initializePool`](../reference/functions/arithmetic/arith-dispatch/a-l/initializePool.md) · function · `(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>`
-- [`initWorkerWasm`](parallel.md) · function · `(): Promise<WasmFeatureStatus | null>`
-- [`isSharedBuffer`](parallel.md) · type-guard · `(value: unknown): value is SharedArrayBuffer | ArrayBufferView`
-- [`isWorkerWasmAvailable`](parallel.md) · function · `(): boolean`
+- [`initWorkerWasm`](../reference/functions/parallel/workerpool/a-v/initWorkerWasm.md) · function · `(): Promise<WasmFeatureStatus | null>`
+- [`isSharedBuffer`](../reference/functions/parallel/workerpool/a-v/isSharedBuffer.md) · type-guard · `(value: unknown): value is SharedArrayBuffer | ArrayBufferView`
+- [`isWorkerWasmAvailable`](../reference/functions/parallel/workerpool/a-v/isWorkerWasmAvailable.md) · function · `(): boolean`
 - [`mathWorkerPool`](parallel.md) · constant
 - [`MathWorkerPool`](parallel.md) · class · `new (config?: Partial<WorkerPoolConfig>)`
-- [`matmulSequential`](parallel.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array`
+- [`matmulSequential`](../reference/functions/parallel/workerpool/a-v/matmulSequential.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array`
 - [`MIN_WORKER_CHUNK`](parallel.md) · constant
-- [`resolveDefaultWorkerScript`](parallel.md) · function · `(): Promise<string | undefined>`
-- [`tensordotRange`](parallel.md) · function · `(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array`
+- [`resolveDefaultWorkerScript`](../reference/functions/parallel/workerpool/a-v/resolveDefaultWorkerScript.md) · function · `(): Promise<string | undefined>`
+- [`tensordotRange`](../reference/functions/parallel/workerpool/a-v/tensordotRange.md) · function · `(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array`
 - [`terminatePool`](../reference/functions/arithmetic/arith-dispatch/t-v/terminatePool.md) · function · `(force?: boolean): Promise<void>`
-- [`toArrayData`](parallel.md) · function · `<T = unknown>(op: string, x: unknown): T[]`
-- [`toFloat64Data`](parallel.md) · function · `(op: string, x: unknown): Float64Array`
-- [`toInt32Data`](parallel.md) · function · `(op: string, x: unknown): Int32Array`
+- [`toArrayData`](../reference/functions/parallel/workerpool/a-v/toArrayData.md) · function · `<T = unknown>(op: string, x: unknown): T[]`
+- [`toFloat64Data`](../reference/functions/parallel/workerpool/a-v/toFloat64Data.md) · function · `(op: string, x: unknown): Float64Array`
+- [`toInt32Data`](../reference/functions/parallel/workerpool/a-v/toInt32Data.md) · function · `(op: string, x: unknown): Int32Array`
 - [`Transfer`](parallel.md) · class · `new <T = unknown>(message: T, transfer: TransferableLike[]): TransferDescriptor<T>`
-- [`transferArrayBuffer`](parallel.md) · function · `(buffer: ArrayBuffer): Transfer`
-- [`transferFloat64`](parallel.md) · function · `(array: Float64Array): Transfer`
-- [`transferTypedArray`](parallel.md) · function · `(typedArray: ArrayBufferView & { buffer: ArrayBuffer; }): Transfer`
-- [`viteDepsWorkerFallback`](parallel.md) · function · `(sibling: { readonly href: string; }): string`
+- [`transferArrayBuffer`](../reference/functions/parallel/workerpool/a-v/transferArrayBuffer.md) · function · `(buffer: ArrayBuffer): Transfer`
+- [`transferFloat64`](../reference/functions/parallel/workerpool/a-v/transferFloat64.md) · function · `(array: Float64Array): Transfer`
+- [`transferTypedArray`](../reference/functions/parallel/workerpool/a-v/transferTypedArray.md) · function · `(typedArray: ArrayBufferView & { buffer: ArrayBuffer; }): Transfer`
+- [`viteDepsWorkerFallback`](../reference/functions/parallel/workerpool/a-v/viteDepsWorkerFallback.md) · function · `(sibling: { readonly href: string; }): string`
 
 ## @danielsimonjr/mathts-expression
 
@@ -9459,37 +9459,37 @@ Documented worker surface: the names the row's docs page lists, read against the
 
 ### workerpool (31)
 
-- [`assertArrayData`](parallel-workerpool.md) · function · `(op: string, x: unknown): void`
-- [`canUseSharedMemory`](parallel-workerpool.md) · function · `(): boolean`
-- [`canUseWasm`](parallel-workerpool.md) · function · `(): boolean`
-- [`chunkPairTyped`](parallel-workerpool.md) · function · `<T extends Float64Array | Int32Array>(a: T, b: T, chunkSize: number): [T, T][]`
-- [`chunkTyped`](parallel-workerpool.md) · function · `<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[]`
-- [`createSharedBuffer`](parallel-workerpool.md) · function · `(byteLength: number): SharedArrayBuffer`
-- [`createSharedFloat64Array`](parallel-workerpool.md) · function · `(length: number): Float64Array`
+- [`assertArrayData`](../reference/functions/parallel/workerpool/a-v/assertArrayData.md) · function · `(op: string, x: unknown): void`
+- [`canUseSharedMemory`](../reference/functions/parallel/workerpool/a-v/canUseSharedMemory.md) · function · `(): boolean`
+- [`canUseWasm`](../reference/functions/parallel/workerpool/a-v/canUseWasm.md) · function · `(): boolean`
+- [`chunkPairTyped`](../reference/functions/parallel/workerpool/a-v/chunkPairTyped.md) · function · `<T extends Float64Array | Int32Array>(a: T, b: T, chunkSize: number): [T, T][]`
+- [`chunkTyped`](../reference/functions/parallel/workerpool/a-v/chunkTyped.md) · function · `<T extends Float64Array | Int32Array>(data: T, chunkSize: number): T[]`
+- [`createSharedBuffer`](../reference/functions/parallel/workerpool/a-v/createSharedBuffer.md) · function · `(byteLength: number): SharedArrayBuffer`
+- [`createSharedFloat64Array`](../reference/functions/parallel/workerpool/a-v/createSharedFloat64Array.md) · function · `(length: number): Float64Array`
 - [`DEFAULT_WORKER_CONFIG`](parallel-workerpool.md) · constant
-- [`forEachMultiIndex`](parallel-workerpool.md) · function · `(sizes: readonly number[], cb: (idx: number[]) => void): void`
-- [`getCapabilities`](parallel-workerpool.md) · function · `(): WorkerpoolCapabilities`
-- [`getPoolStats`](parallel-workerpool.md) · function · `(): PoolStats`
-- [`getWasmFeatures`](parallel-workerpool.md) · function · `(): WasmFeatureStatus | null`
+- [`forEachMultiIndex`](../reference/functions/parallel/workerpool/a-v/forEachMultiIndex.md) · function · `(sizes: readonly number[], cb: (idx: number[]) => void): void`
+- [`getCapabilities`](../reference/functions/parallel/workerpool/a-v/getCapabilities.md) · function · `(): WorkerpoolCapabilities`
+- [`getPoolStats`](../reference/functions/parallel/workerpool/a-v/getPoolStats.md) · function · `(): PoolStats`
+- [`getWasmFeatures`](../reference/functions/parallel/workerpool/a-v/getWasmFeatures.md) · function · `(): WasmFeatureStatus | null`
 - [`initializePool`](../reference/functions/arithmetic/arith-dispatch/a-l/initializePool.md) · function · `(config?: Partial<WorkerPoolConfig>): Promise<MathWorkerPool>`
-- [`initWorkerWasm`](parallel-workerpool.md) · function · `(): Promise<WasmFeatureStatus | null>`
-- [`isSharedBuffer`](parallel-workerpool.md) · type-guard · `(value: unknown): value is SharedArrayBuffer | ArrayBufferView`
-- [`isWorkerWasmAvailable`](parallel-workerpool.md) · function · `(): boolean`
+- [`initWorkerWasm`](../reference/functions/parallel/workerpool/a-v/initWorkerWasm.md) · function · `(): Promise<WasmFeatureStatus | null>`
+- [`isSharedBuffer`](../reference/functions/parallel/workerpool/a-v/isSharedBuffer.md) · type-guard · `(value: unknown): value is SharedArrayBuffer | ArrayBufferView`
+- [`isWorkerWasmAvailable`](../reference/functions/parallel/workerpool/a-v/isWorkerWasmAvailable.md) · function · `(): boolean`
 - [`mathWorkerPool`](parallel-workerpool.md) · constant
 - [`MathWorkerPool`](parallel-workerpool.md) · class · `new (config?: Partial<WorkerPoolConfig>)`
-- [`matmulSequential`](parallel-workerpool.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array`
+- [`matmulSequential`](../reference/functions/parallel/workerpool/a-v/matmulSequential.md) · function · `(a: Float64Array, aRows: number, aCols: number, b: Float64Array, bCols: number): Float64Array`
 - [`MIN_WORKER_CHUNK`](parallel-workerpool.md) · constant
-- [`resolveDefaultWorkerScript`](parallel-workerpool.md) · function · `(): Promise<string | undefined>`
-- [`tensordotRange`](parallel-workerpool.md) · function · `(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array`
+- [`resolveDefaultWorkerScript`](../reference/functions/parallel/workerpool/a-v/resolveDefaultWorkerScript.md) · function · `(): Promise<string | undefined>`
+- [`tensordotRange`](../reference/functions/parallel/workerpool/a-v/tensordotRange.md) · function · `(a: Float64Array, aShape: readonly number[], b: Float64Array, bShape: readonly number[], axesA: readonly number[], axesB: readonly number[], resultShape: readonly number[], outStart: number, outEnd: number): Float64Array`
 - [`terminatePool`](../reference/functions/arithmetic/arith-dispatch/t-v/terminatePool.md) · function · `(force?: boolean): Promise<void>`
-- [`toArrayData`](parallel-workerpool.md) · function · `<T = unknown>(op: string, x: unknown): T[]`
-- [`toFloat64Data`](parallel-workerpool.md) · function · `(op: string, x: unknown): Float64Array`
-- [`toInt32Data`](parallel-workerpool.md) · function · `(op: string, x: unknown): Int32Array`
+- [`toArrayData`](../reference/functions/parallel/workerpool/a-v/toArrayData.md) · function · `<T = unknown>(op: string, x: unknown): T[]`
+- [`toFloat64Data`](../reference/functions/parallel/workerpool/a-v/toFloat64Data.md) · function · `(op: string, x: unknown): Float64Array`
+- [`toInt32Data`](../reference/functions/parallel/workerpool/a-v/toInt32Data.md) · function · `(op: string, x: unknown): Int32Array`
 - [`Transfer`](parallel-workerpool.md) · class · `new <T = unknown>(message: T, transfer: TransferableLike[]): TransferDescriptor<T>`
-- [`transferArrayBuffer`](parallel-workerpool.md) · function · `(buffer: ArrayBuffer): Transfer`
-- [`transferFloat64`](parallel-workerpool.md) · function · `(array: Float64Array): Transfer`
-- [`transferTypedArray`](parallel-workerpool.md) · function · `(typedArray: ArrayBufferView & { buffer: ArrayBuffer; }): Transfer`
-- [`viteDepsWorkerFallback`](parallel-workerpool.md) · function · `(sibling: { readonly href: string; }): string`
+- [`transferArrayBuffer`](../reference/functions/parallel/workerpool/a-v/transferArrayBuffer.md) · function · `(buffer: ArrayBuffer): Transfer`
+- [`transferFloat64`](../reference/functions/parallel/workerpool/a-v/transferFloat64.md) · function · `(array: Float64Array): Transfer`
+- [`transferTypedArray`](../reference/functions/parallel/workerpool/a-v/transferTypedArray.md) · function · `(typedArray: ArrayBufferView & { buffer: ArrayBuffer; }): Transfer`
+- [`viteDepsWorkerFallback`](../reference/functions/parallel/workerpool/a-v/viteDepsWorkerFallback.md) · function · `(sibling: { readonly href: string; }): string`
 
 ## @danielsimonjr/mathts-wasm
 
