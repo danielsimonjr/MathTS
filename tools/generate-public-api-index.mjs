@@ -307,19 +307,8 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage, record = nu
 }
 
 /**
- * Build the name→page map from the function-pages category indexes, keyed by
- * `<pkg>|<cat>|<name>`, by the workspace-basename spelling of `<pkg>` and, at the plain-name
- * key, by a page whose name is unique across the whole pages root (an export name with a
- * single page anywhere links it). The map also holds every page of each name so a row whose
- * plain-name link vanished when a second page landed can still find its page.
- *
- * A page path is `<package>/<category>/index.md`. `<package>` is the record's workspace
- * directory, which is two segments for the `packages/typed-function` workspace, so the
- * category is read as the second-to-last segment and the package as everything before it.
- *
- * @param {string} pagesRoot absolute path of docs/reference/functions
- * @returns {Map<string, string>} keys to page paths relative to `pagesRoot` (a
- *   `PageIndexMap`, which also answers `pages(name)` with every page of the name)
+ * A page-index map that also remembers every page of each plain name, so a row whose
+ * plain-name link vanished when a second page of the name landed can still find its page.
  */
 export class PageIndexMap extends Map {
   #pagesByName = new Map();
@@ -340,6 +329,20 @@ export class PageIndexMap extends Map {
   }
 }
 
+/**
+ * Build the name→page map from the function-pages category indexes, keyed by
+ * `<pkg>|<cat>|<name>`, by the workspace-basename spelling of `<pkg>` and, at the plain-name
+ * key, by a page whose name is unique across the whole pages root (an export name with a
+ * single page anywhere links it). The map also holds every page of each name so a row whose
+ * plain-name link vanished when a second page landed can still find its page.
+ *
+ * A page path is `<package>/<category>/index.md`. `<package>` is the record's workspace
+ * directory, which is two segments for the `packages/typed-function` workspace, so the
+ * category is read as the second-to-last segment and the package as everything before it.
+ *
+ * @param {string} pagesRoot absolute path of docs/reference/functions
+ * @returns {PageIndexMap} keys to page paths relative to `pagesRoot`
+ */
 export function buildPageIndexMap(pagesRoot) {
   const map = new PageIndexMap();
   const counts = new Map(); // plain name → number of pages that carry it
