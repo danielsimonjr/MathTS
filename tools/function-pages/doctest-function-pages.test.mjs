@@ -33,6 +33,7 @@ import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
+import * as plot from '@danielsimonjr/mathts-plot';
 import * as gpu from '@danielsimonjr/mathts-gpu';
 import * as workbook from '@danielsimonjr/mathts-workbook';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
@@ -59,13 +60,13 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * Names available to every example block: the trigonometry (root and the `create*`
- * trig factories of `/internal`), geometry, arithmetic, functions, gpu, autograd, matrix and
- * expression
- * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
- * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`,
- * `Tensor`) and `typed` (the shared typed-function instance), plus the package exports the
- * package-root paged set binds (gpu for `gpu/(root)`, autograd for `autograd/(root)`).
- * When the root core surface and a core
+ * Names available to every example block: the trigonometry (root and the `create*`
+ * trig factories of `/internal`), geometry, arithmetic, functions, gpu, autograd, matrix,
+ * expression and plot exports, the core exports (root, `/internal`, `/factory-substrate`
+ * and `/special`), the core numeric types (`Complex`, `BigNumber`, `Fraction`,
+ * `DenseMatrix`, `SparseMatrix`, `Tensor`) and `typed` (the shared typed-function
+ * instance), plus the package exports the package-root paged set binds (gpu for
+ * `gpu/(root)`, autograd for `autograd/(root)`). When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
  * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
  * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
@@ -97,6 +98,7 @@ const scope = {
   ...geoInternal,
   ...gpu,
   ...mx,
+  ...plot,
   ...expr,
   ...functions,
   // Wave 7: the autograd exports with no scope-name collision spread as bare names.
@@ -133,6 +135,31 @@ const WORKBOOK_PAGE_PREFIX = 'workbook/';
 /** A scope for the pages whose path is under a package: base scope plus the workbook exports. */
 function pageScopeFor(rel) {
   return rel.startsWith(WORKBOOK_PAGE_PREFIX) ? workbookScope : scope;
+}
+
+/**
+ * Per-package exports for the page-scoped example runner: the first path segment of a page
+ * names its declaring package, and that package's root exports win over the base scope, so
+ * two packages that export the same name (geometry's shape `area`, the control `step` and
+ * the plot `step`; the statistics `histogram` and the plot `histogram`) each keep working
+ * examples. Only the plot surface overrides today: its wave-7 pages are the first pages of
+ * names a base-scope surface already exports, and the earlier pages stay written against
+ * the base scope.
+ */
+const packageSurfaces = { plot };
+
+/**
+ * The example scope of one page: the page's base scope (the workbook scope for a workbook
+ * page, the base scope otherwise) with the page's own package root exports on top. Pages
+ * outside a package directory run against their base scope.
+ *
+ * @param {string} rel - The page path relative to the pages root.
+ * @returns {object} The scope object for that page.
+ */
+function scopeFor(rel) {
+  const base = pageScopeFor(rel);
+  const extra = packageSurfaces[rel.split('/')[0]];
+  return extra ? { ...base, ...extra } : base;
 }
 
 /**
@@ -351,7 +378,7 @@ test('every function-page example matches its // => value', () => {
   for (const page of pages) {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
-    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures, pageScopeFor(rel));
+    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures, scopeFor(rel));
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);
@@ -359,7 +386,7 @@ test('every function-page example matches its // => value', () => {
 
 test('every documented function name resolves in the doc-test scope', () => {
   for (const { name, package: pkg } of selectedFunctions(loadInventory())) {
-    const pageScope = pageScopeFor(`${pkg}/category/name.md`);
+    const pageScope = scopeFor(`${pkg}/category/name.md`);
     assert.ok(
       pageScope[name] !== undefined,
       `${name} is documented but missing from the doc-test scope`
