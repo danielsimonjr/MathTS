@@ -8214,12 +8214,12 @@ Root exports: 10. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 - [`derivative`](../reference/functions/functions/factories/d-h/derivative.md) · function · `(fn: ScalarFn, x0: number): number`
 - [`DualTensor`](autograd.md) · class · `new (shape: ReadonlyArray<number>, primal: Float64Array, tangent: Float64Array)`
-- [`forwardDiagonalGrad`](autograd.md) · function · `(fn: (x: DualTensor) => DualTensor, x: Tensor): { value: Tensor; diagonal: Tensor; }`
-- [`forwardGrad`](autograd.md) · function · `(fn: (x: Tensor) => Tensor, x: Tensor): { value: Tensor; jacobian: Tensor; }`
-- [`grad`](autograd.md) · function · `(fn: ScalarFn): (x: NumericInput) => Float64Array`
+- [`forwardDiagonalGrad`](<../reference/functions/autograd/(root)/f-v/forwardDiagonalGrad.md>) · function · `(fn: (x: DualTensor) => DualTensor, x: Tensor): { value: Tensor; diagonal: Tensor; }`
+- [`forwardGrad`](<../reference/functions/autograd/(root)/f-v/forwardGrad.md>) · function · `(fn: (x: Tensor) => Tensor, x: Tensor): { value: Tensor; jacobian: Tensor; }`
+- [`grad`](<../reference/functions/autograd/(root)/f-v/grad.md>) · function · `(fn: ScalarFn): (x: NumericInput) => Float64Array`
 - [`jacobian`](../reference/functions/functions/cas/j-l/jacobian.md) · function · `(fn: ScalarFn, x: NumericInput): number[][]`
-- [`reverseGrad`](autograd.md) · function · `(fn: (x: Tensor) => Tensor, x: Tensor, cotangent?: Tensor): { value: Tensor; gradient: Tensor; }`
-- [`valueAndGrad`](autograd.md) · function · `(fn: ScalarFn, x: NumericInput): { value: number; grad: Float64Array; }`
+- [`reverseGrad`](<../reference/functions/autograd/(root)/f-v/reverseGrad.md>) · function · `(fn: (x: Tensor) => Tensor, x: Tensor, cotangent?: Tensor): { value: Tensor; gradient: Tensor; }`
+- [`valueAndGrad`](<../reference/functions/autograd/(root)/f-v/valueAndGrad.md>) · function · `(fn: ScalarFn, x: NumericInput): { value: number; grad: Float64Array; }`
 
 ### tape (2)
 
