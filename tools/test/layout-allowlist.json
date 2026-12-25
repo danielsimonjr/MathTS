@@ -85,11 +85,12 @@
       "paths": ["docs/reference/functions/matrix/bridge", "matrix/src/bridge"]
     },
     "c": {
-      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under several categories: geometry/regions/c, trigonometry/trig-factories/c and matrix/bridge/c (#3020 waves 2 and 3).",
+      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under several categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c and (#3020 wave 5) functions/image/c.",
       "paths": [
         "docs/reference/functions/geometry/regions/c",
         "docs/reference/functions/trigonometry/trig-factories/c",
-        "docs/reference/functions/matrix/bridge/c"
+        "docs/reference/functions/matrix/bridge/c",
+        "docs/reference/functions/functions/image/c"
       ]
     },
     "c-e": {
@@ -803,6 +804,70 @@
         "docs/reference/functions/geometry/regions/i-l",
         "docs/reference/functions/functions/numbertheory/i-l",
         "docs/reference/functions/statistics/descriptive-measures/i-l"
+      ]
+    },
+    "a": {
+      "reason": "First-letter reference buckets are category-local, so the bucket \"a\" is the mirror of trigonometry/src/trig-dispatch/a (#3020 wave 1) and the functions/image letter bucket (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/a",
+        "docs/reference/functions/trigonometry/trig-dispatch/a"
+      ]
+    },
+    "g": {
+      "reason": "First-letter reference buckets are category-local, so the bucket \"g\" is the mirror of statistics/src/families/g (#3020 wave 3) and the functions/image letter bucket (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/g",
+        "docs/reference/functions/statistics/families/g"
+      ]
+    },
+    "i-1": {
+      "reason": "The chunked first-letter reference buckets recur where two categories both exceed 25 `i` names: core/type-guards i-1 mirrors its src (#3020 wave 3) and functions/image/i-1 is the letter bucket (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/i-1",
+        "docs/reference/functions/core/type-guards/i-1"
+      ]
+    },
+    "i-2": {
+      "reason": "The chunked first-letter reference buckets recur where two categories both exceed 25 `i` names: core/type-guards i-2 mirrors its src (#3020 wave 3) and functions/image/i-2 is the letter bucket (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/i-2",
+        "docs/reference/functions/core/type-guards/i-2"
+      ]
+    },
+    "image": {
+      "reason": "The image area: functions/src/image holds the implementations, functions/tests/image its tests, and docs/reference/functions/functions/image its reference pages (#3020 wave 5).",
+      "paths": [
+        "functions/src/image",
+        "functions/tests/image",
+        "docs/reference/functions/functions/image"
+      ]
+    },
+    "k-l": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the bucket \"k-l\" recurs under two categories: statistics/families/k-l (#3020 wave 3) and functions/image/k-l (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/k-l",
+        "docs/reference/functions/statistics/families/k-l"
+      ]
+    },
+    "m": {
+      "reason": "First-letter reference buckets are category-local, so the bucket \"m\" is the mirror of statistics/src/families/m (#3020 wave 3) and the functions/image letter bucket (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/m",
+        "docs/reference/functions/statistics/families/m"
+      ]
+    },
+    "n-q": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the bucket \"n-q\" recurs under several categories: functions/numbertheory/n-q and statistics/distribution-functions/n-q (#3020 wave 3) and functions/image/n-q (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/n-q",
+        "docs/reference/functions/statistics/distribution-functions/n-q"
+      ]
+    },
+    "r": {
+      "reason": "First-letter reference buckets are category-local, so the bucket \"r\" is the mirror of statistics/src/families/r (#3020 wave 3) and the functions/image letter bucket (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/image/r",
+        "docs/reference/functions/statistics/families/r"
       ]
     }
   },
