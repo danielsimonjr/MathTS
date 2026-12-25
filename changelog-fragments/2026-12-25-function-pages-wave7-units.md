@@ -19,3 +19,12 @@
   keeps the prose-carry path, `docs/api/API.md` keeps all 6,627 of origin/main's
   `reference/functions/` detail links beside the units links, and the outside-pages count
   becomes 5,859 (main's 5,858 + `isUnitValue`).
+
+- Wave 7 units lane merge 5 (`fcf714d29`, the autograd wave): the autograd pages and the
+  autograd package-root pair join the units branch; TODO.md resolution, the two-pass
+  selection and the prose-carry `writePage` stay, `docs/api/API.md` keeps every detail link
+  of both parents (0 lost from 6,542 of origin/main and 6,542 of the branch), and the
+  outside-pages count becomes 5,864 (5,859 + the 5 autograd pages). The two plain-name
+  fallbacks of `pageHref` compose: the branch's `recordSurfaces` surface filter (the units
+  link fix) and main's canonical-package resolution (the autograd merge's alias fallback),
+  so both parents' ambiguous rows keep their page links.

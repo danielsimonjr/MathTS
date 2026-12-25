@@ -260,24 +260,55 @@ export function docPageFallbackNames(docText) {
  * the plain-name ambiguity to the page whose inventory record carries the `functionsExport`
  * surface: that is the page the earlier wave authored for the name's functions export, and
  * the package-root-only page would demote the row to the package docs page. When the
- * surface filter leaves zero or several candidates, the link falls back to the package
- * docs page, exactly as when no page holds the name.
+ * surface filter leaves zero or several candidates, the link falls through to the
+ * canonical-package fallback below, exactly as when no page holds the name.
  *
- * @param {Map} pageIndex - From {@link buildPageIndexMap}; reads its optional `all` map when set.
- * @param {Map} [recordSurfaces] - Optional `${package}|${category}|${name}` → record map, from
- *   the committed inventory; only its `surfaces.functionsExport` flags are read. When it is not
- *   given, a plain-name ambiguity stays unresolved (the package docs page link).
+ * The plain-name key exists only when the name has a single page across the whole pages
+ * root. When a name is paged under more than one package (wave 7 paged `derivative` in
+ * both `functions` and `autograd`), the plain-name lookup misses and the row would fall
+ * back to the package docs page — it would silently drop a detail link. The final
+ * fallback therefore picks the candidate page of the record that carries the name's
+ * canonical functions export (the `functionsExport` surface), which is where an alias or
+ * re-export of another package binds. The resolution context is optional so callers
+ * without the inventory keep the earlier behavior.
+ *
+ * @param {string} pkgKey workspace directory basename of the listing section
+ * @param {string} category the record's category in the listing section
+ * @param {string} name export name
+ * @param {Map<string, string>} pageIndex name → page path, from {@link buildPageIndexMap};
+ *   reads its optional `all` map when set
+ * @param {string} [docPage] relative docs page of the listing package
+ * @param {Map | {recordSurfaces?: Map, pagesByName?: Map<string, Set<string>>,
+ *   canonicalPackage?: string|null}} [fallback]
+ *   a `recordSurfaces` map (legacy shape, from the committed inventory) or a resolution
+ *   object: `recordSurfaces` maps `<pkg>|<cat>|<name>` → record, `pagesByName` maps a name
+ *   to every page path that carries it, and `canonicalPackage` is the workspace directory
+ *   of the name's canonical functions-export record
+ * @returns {string} a `docs/api/API.md`-relative link
  */
-export function pageHref(pkgKey, category, name, pageIndex, docPage, recordSurfaces) {
+export function pageHref(pkgKey, category, name, pageIndex, docPage, fallback) {
   const rel = pageIndex.get(`${pkgKey}|${category}|${name}`) ?? pageIndex.get(name);
   if (rel) return `../reference/functions/${rel}`;
-  const candidates = pageIndex.all?.get(name) ?? [];
-  if (candidates.length > 1 && recordSurfaces) {
-    const preferred = candidates.filter((entry) => {
-      const path = entry.key;
-      return recordSurfaces.get(path)?.surfaces?.functionsExport === true;
-    });
-    if (preferred.length === 1) return `../reference/functions/${preferred[0].page}`;
+  const surfaces = fallback instanceof Map ? fallback : (fallback?.recordSurfaces ?? null);
+  if (surfaces) {
+    const candidates = pageIndex.all?.get(name) ?? [];
+    if (candidates.length > 1) {
+      const preferred = candidates.filter((entry) => {
+        return surfaces.get(entry.key)?.surfaces?.functionsExport === true;
+      });
+      if (preferred.length === 1) return `../reference/functions/${preferred[0].page}`;
+    }
+  }
+  if (fallback?.pagesByName && fallback.canonicalPackage) {
+    const candidates = [...(fallback.pagesByName.get(name) ?? [])].sort();
+    for (const candidate of candidates) {
+      if (
+        candidate.startsWith(`${fallback.canonicalPackage}/`) ||
+        candidate === fallback.canonicalPackage
+      ) {
+        return `../reference/functions/${candidate}`;
+      }
+    }
   }
   return docPage ?? '';
 }
@@ -503,6 +534,23 @@ async function buildData({
   ref,
   repoUrl,
 }) {
+  // Every page path that carries a name, keyed by name: a name paged under more than one
+  // package has no plain-name index entry, so an alias row of a third package (compat's
+  // `derivative`) cannot resolve by itself and needs the canonical package to pick.
+  const pagesByName = new Map();
+  for (const [key, rel] of pageIndex) {
+    const name = key.slice(key.lastIndexOf('|') + 1);
+    let rels = pagesByName.get(name);
+    if (!rels) pagesByName.set(name, (rels = new Set()));
+    rels.add(rel);
+  }
+  // name → workspace directory of the record carrying the name's canonical functions
+  // export; the page under it is the detail page for an alias or re-export elsewhere.
+  const canonicalPackage = new Map();
+  for (const records of inventory.fallback.values()) {
+    const canonical = records.find((r) => r.surfaces?.functionsExport);
+    if (canonical) canonicalPackage.set(canonical.name, canonical.package);
+  }
   const packages = [];
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
@@ -519,7 +567,11 @@ async function buildData({
         name,
         kind,
         summary,
-        href: pageHref(pkgKey, category, name, pageIndex, row.docPage, recordSurfaces),
+        href: pageHref(pkgKey, category, name, pageIndex, row.docPage, {
+          recordSurfaces,
+          pagesByName,
+          canonicalPackage: canonicalPackage.get(name) ?? null,
+        }),
       });
     }
     const categories = [...byCategory.entries()]
