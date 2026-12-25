@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>randomSeeding — MathTS Reference</title>
+<style>
+:root { --bg: #f2f4f8; --surface: #eff0f1; --surface-active: #d6d8da; --border: #c5c7c9;
+  --text: #222; --text-strong: #000; --text2: #5e5e5e; --accent: #1f70c2; --focus: #3584e4;
+  --green: #108024; --purple: #572be7; --orange: #a55c0e; --pink: #be3989; --red: #cf222e;
+  --code-bg: #eff0f1; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #2b2e33; --surface: #1e2024; --surface-active: #5d5d6a; --border: #9096a2;
+  --text: #f5f5f5; --text-strong: #fff; --text2: #dddddd; --accent: #00aff4; --focus: #4c97f2;
+  --green: #6cff87; --purple: #a280ff; --orange: #e07d13; --pink: #ff4db8; --red: #ff6b6b;
+  --code-bg: #1e2024; color-scheme: dark; } }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-size: 16px; background: var(--bg); color: var(--text); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; color: var(--text-strong); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--focus); }
+code, pre, .mono { font-family: Menlo, Monaco, Consolas, 'Courier New', monospace; }
+code { background: var(--code-bg); padding: 0.2em 0.4em; border-radius: 0.8em; font-size: 0.875rem; }
+.search-box { width: 100%; padding: 0.6rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 0.8em; color: var(--text); font-size: 1rem; margin: 1.5rem 0; }
+.search-box:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+header { border-bottom: 1px solid var(--border); }
+footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.85rem; text-align: center; }
+.container { max-width: 960px; margin: 0 auto; padding: 2rem 16px; }
+header { padding-bottom: 1rem; margin-bottom: 2rem; }
+.breadcrumb { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.breadcrumb a { color: var(--accent); }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+li { margin: 0.25rem 0; }
+pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 0.8em; padding: 0.75rem 1rem; overflow-x: auto; margin: 0.75rem 0; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 0.75rem 0; width: 100%; }
+th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: left; }
+th { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="breadcrumb"><a href="../../../../../index.html">MathTS Reference</a> &rsaquo; <a href="../index.html">random-generators</a> &rsaquo; randomSeeding</div>
+</header>
+<h1>randomSeeding</h1>
+<p><strong>Package:</strong> <a href="https://www.npmjs.com/package/@danielsimonjr/mathts-statistics"><code>@danielsimonjr/mathts-statistics</code></a></p>
+<p><strong>Source:</strong> <a href="https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/random-generators/wolfram-random.ts"><code>statistics/src/random-generators/wolfram-random.ts</code></a></p>
+<p><strong>Surfaces:</strong> functions export</p>
+<p><strong>Usage</strong></p>
+<pre><code class="language-ts">randomSeeding(seed: SeedInput | 'automatic' | RandomGeneratorStateSnapshot): RandomGeneratorStateSnapshot
+randomSeeding&lt;T&gt;(seed: SeedInput | 'automatic' | RandomGeneratorStateSnapshot, fn: (rng: Generator) =&gt; T): T</code></pre>
+<p><strong>See Also:</strong> <a href="randomComplex.html"><code>randomComplex</code></a> · <a href="randomGeneratorState.html"><code>randomGeneratorState</code></a> · <a href="randomInstance.html"><code>randomInstance</code></a> · <a href="randomPermutation.html"><code>randomPermutation</code></a> · <a href="randomVariate.html"><code>randomVariate</code></a> · <a href="randomWord.html"><code>randomWord</code></a></p>
+<p>Reseeds the Wolfram stream, or runs a callback under an isolated seed.</p>
+<h2>Details</h2>
+<ul><li>Without a callback, <code>randomSeeding(seed)</code> reseeds the default Wolfram generator and returns the previous state snapshot; with one, <code>randomSeeding(seed, fn)</code> runs <code>fn(rng)</code> under the temporary seed and restores the state, even when <code>fn</code> throws.</li><li><code>seed</code> takes an integer, a string, <code>'automatic'</code> (fresh OS entropy) or a <code>RandomGeneratorStateSnapshot</code>.</li></ul>
+<h2>Examples</h2>
+<h3>Basic Examples</h3>
+<pre><code class="language-ts">randomSeeding(42);
+const a = Array.from(randomVariate(normalDist(5, 2), 4));
+randomSeeding(42);
+Array.from(randomVariate(normalDist(5, 2), 4)); // =&gt; [3.672535370036153, 4.641408593852239, 9.296584430610839, 5.331979848195126]</code></pre>
+<h2>See Also</h2>
+<p><a href="randomGeneratorState.html"><code>randomGeneratorState</code></a> captures the state; <a href="randomVariate.html"><code>randomVariate</code></a> consumes the stream.</p>
+</div>
+</body>
+</html>
