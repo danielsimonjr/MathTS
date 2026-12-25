@@ -55,6 +55,9 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root; wave 7 the `packages/typed-function` package root, the first pair
  * paged through the package-root surface. Add a new pair to extend the pages
  * to another category.
+ * Wave 7 adds the `packages/typed-function/(root)` pair to this list and pages the
+ * `packages/typed-function` package root; it also pages the `gpu/(root)` records, whose
+ * pair joined in wave 6, through {@link PACKAGE_ROOT_PAGED_CATEGORIES} (#3020).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -227,13 +230,18 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Wave 7 adds the `packages/typed-function` package
- * root, whose records carry the package-root surface only. A pair in this set also keeps
- * the listed-name gate of
+ * that page would have no link to it. Wave 7 adds the `gpu` package root (#3020): its
+ * records are package-root-only — the gpu package ships no `functions` export — so they
+ * paged nothing until the pair joined this set; wave 7 also adds the
+ * `packages/typed-function` package root, whose records carry the package-root surface
+ * only. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}, and it skips a name another package already pages
  * through its functions-export surface (see {@link selectedFunctions}).
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['packages/typed-function/(root)']);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'gpu/(root)',
+  'packages/typed-function/(root)',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -360,8 +368,11 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
     if (!publicApiOnly.has(pair) && !packageRootPaged.has(pair)) return true;
     return publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
   };
-  // First pass: the records the covered pairs page through their functions-export surface.
-  // Their names are served by an existing page and stay out of a package-root pair below.
+  // First pass: the records the covered, non-package-root pairs page through their
+  // functions-export surface. Their names are served by an existing page and stay out of a
+  // package-root pair below. A pair in PACKAGE_ROOT_PAGED_CATEGORIES is excluded: its own
+  // functions-export records page those names themselves, so they must not shadow the
+  // pair's package-root records. (Wave 7's merge, #3020.)
   const exportedNames = new Set(
     inventory.records
       .filter((r) => {
@@ -369,6 +380,7 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
         return (
           r.classification === 'function' &&
           wanted.has(pair) &&
+          !packageRootPaged.has(pair) &&
           r.surfaces?.functionsExport === true &&
           listedElsewhere(r, pair) &&
           !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair))
