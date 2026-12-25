@@ -482,10 +482,7 @@ export function selectedFunctions(
         !paged.has(r.name)
       ) {
         const pagePairs = pagesByPair.get(r.name);
-        if (
-          pagePairs !== undefined &&
-          [...pagePairs].some((p) => p !== pairOf(r))
-        ) {
+        if (pagePairs !== undefined && [...pagePairs].some((p) => p !== pairOf(r))) {
           continue;
         }
         paged.add(r.name);
