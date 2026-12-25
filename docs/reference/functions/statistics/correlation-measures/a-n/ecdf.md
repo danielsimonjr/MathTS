@@ -15,6 +15,7 @@ ecdf(x: Vec): ECDFResult
 ecdf(x: Vec, options: EcdfOptions): EcdfEstimate
 ```
 
+**See Also:** [`energyDistance`](energyDistance.md) · [`mutualInformation`](mutualInformation.md) · [`wassersteinDistance`](../p-x/wassersteinDistance.md)
 <!-- END GENERATED -->
 
 Empirical CDF step points, with the SciPy and the MATLAB (censoring) forms.

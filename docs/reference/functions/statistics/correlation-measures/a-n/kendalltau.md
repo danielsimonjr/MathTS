@@ -14,7 +14,7 @@
 kendalltau(x: Vec | VectorMatrix, y: Vec | VectorMatrix): CorrelationTestResult
 ```
 
-**See Also:** [`linregress`](linregress.md) · [`pearsonr`](../p-x/pearsonr.md) · [`spearmanr`](../p-x/spearmanr.md)
+**See Also:** [`kendallTauTest`](kendallTauTest.md) · [`linregress`](linregress.md) · [`pearsonr`](../p-x/pearsonr.md) · [`spearmanr`](../p-x/spearmanr.md)
 <!-- END GENERATED -->
 
 Kendall's tau-b test with the SciPy auto p-value rule.
@@ -33,4 +33,4 @@ kendalltau([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => { coefficient: 1, pValue: 0
 
 ## See Also
 
-[`parallelKendallTau`](../../parallel-summaries/m-q/parallelKendallTau.md) is the async sibling; [`kendltau`](kendltau.md) is the variant form.
+[`parallelKendallTau`](../../parallel-summaries/i-p/parallelKendallTau.md) is the async sibling; [`kendltau`](kendltau.md) is the variant form.

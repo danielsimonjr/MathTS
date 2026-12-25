@@ -6,6 +6,7 @@ Generated index of every function in this category. See
 ## b-s
 
 - [`bernoulli`](b-s/bernoulli.md)
+- [`bernoulliNumbers`](b-s/bernoulliNumbers.md)
 - [`combinations`](b-s/combinations.md)
 - [`combinationsWithRep`](b-s/combinationsWithRep.md)
 - [`doubleFactorial`](b-s/doubleFactorial.md)
