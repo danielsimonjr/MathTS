@@ -52,4 +52,4 @@ todia([
 
 ## See Also
 
-`tocsr`, `tocsc`, `tocoo`, `todok`, `tolil`, and `tobsr`.
+[`tocsr`](tocsr.md), [`tocsc`](tocsc.md), [`tocoo`](tocoo.md), [`todok`](todok.md), [`tolil`](tolil.md), and [`tobsr`](tobsr.md).

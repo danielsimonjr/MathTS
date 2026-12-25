@@ -34,4 +34,4 @@ smallerEq(8, 7); // => false
 
 ## See Also
 
-`createLarger`, `createSmaller`, and `createCompare`.
+[`createLarger`](createLarger.md), [`createSmaller`](createSmaller.md), and [`createCompare`](createCompare.md).

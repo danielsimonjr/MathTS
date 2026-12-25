@@ -36,4 +36,4 @@ ctranspose([
 
 ## See Also
 
-`createTranspose`, `createDot`, and `conj`.
+[`createTranspose`](createTranspose.md), [`createDot`](createDot.md), and `conj`.

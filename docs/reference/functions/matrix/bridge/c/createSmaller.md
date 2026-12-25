@@ -34,4 +34,4 @@ smaller(6, 1); // => false
 
 ## See Also
 
-`createLarger`, `createSmallerEq`, and `createCompare`.
+[`createLarger`](createLarger.md), [`createSmallerEq`](createSmallerEq.md), and [`createCompare`](createCompare.md).

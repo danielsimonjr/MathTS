@@ -28,6 +28,7 @@
         "docs/reference/functions/functions/graph/a-b",
         "docs/reference/functions/functions/numbertheory/a-b",
         "docs/reference/functions/geometry/regions/a-b",
+        "docs/reference/functions/matrix/operations/a-b",
         "docs/reference/functions/statistics/distribution-functions/a-b",
         "docs/reference/functions/statistics/families/a-b"
       ]
@@ -156,23 +157,25 @@
       ]
     },
     "c-1": {
-      "reason": "Chunked single-letter bucket of four function-page categories: docs/reference/functions/arithmetic/arith-factories/c-1, docs/reference/functions/functions/cas/c-1, docs/reference/functions/functions/numeric/c-1 and docs/reference/functions/functions/signal/c-1 hold the first block of \"c\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/c-1.",
+      "reason": "Chunked single-letter bucket of six function-page categories: docs/reference/functions/arithmetic/arith-factories/c-1, docs/reference/functions/functions/cas/c-1, docs/reference/functions/functions/numeric/c-1 and docs/reference/functions/functions/signal/c-1 hold the first block of \"c\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/c-1 and docs/reference/functions/matrix/operations/c-1.",
       "paths": [
-        "docs/reference/functions/functions/numeric/c-1",
         "docs/reference/functions/arithmetic/arith-factories/c-1",
         "docs/reference/functions/functions/cas/c-1",
+        "docs/reference/functions/functions/numeric/c-1",
         "docs/reference/functions/functions/signal/c-1",
-        "docs/reference/functions/functions/typed/c-1"
+        "docs/reference/functions/functions/typed/c-1",
+        "docs/reference/functions/matrix/operations/c-1"
       ]
     },
     "c-2": {
-      "reason": "Chunked single-letter bucket of four function-page categories: docs/reference/functions/arithmetic/arith-factories/c-2, docs/reference/functions/functions/cas/c-2, docs/reference/functions/functions/numeric/c-2 and docs/reference/functions/functions/signal/c-2 hold the remaining \"c\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/c-2.",
+      "reason": "Chunked single-letter bucket of six function-page categories: docs/reference/functions/arithmetic/arith-factories/c-2, docs/reference/functions/functions/cas/c-2, docs/reference/functions/functions/numeric/c-2 and docs/reference/functions/functions/signal/c-2 hold the remaining \"c\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/c-2 and docs/reference/functions/matrix/operations/c-2.",
       "paths": [
-        "docs/reference/functions/functions/numeric/c-2",
         "docs/reference/functions/arithmetic/arith-factories/c-2",
         "docs/reference/functions/functions/cas/c-2",
+        "docs/reference/functions/functions/numeric/c-2",
         "docs/reference/functions/functions/signal/c-2",
-        "docs/reference/functions/functions/typed/c-2"
+        "docs/reference/functions/functions/typed/c-2",
+        "docs/reference/functions/matrix/operations/c-2"
       ]
     },
     "c-e": {
@@ -254,7 +257,8 @@
         "docs/reference/functions/functions/graph/d",
         "docs/reference/functions/functions/numeric/d",
         "docs/reference/functions/functions/special/d",
-        "docs/reference/functions/matrix/(root)/d"
+        "docs/reference/functions/matrix/(root)/d",
+        "docs/reference/functions/matrix/operations/d"
       ]
     },
     "data": {
@@ -302,6 +306,7 @@
       "reason": "First-letter bucket folder shared by the function-page categories: docs/reference/functions/functions/pde/e-f and docs/reference/functions/statistics/families/e-f hold the same letter range of different categories (#3020 wave 4; pde and families on opposite sides of the #3070 merge).",
       "paths": [
         "docs/reference/functions/functions/pde/e-f",
+        "docs/reference/functions/matrix/operations/e-f",
         "docs/reference/functions/statistics/families/e-f"
       ]
     },
@@ -574,7 +579,8 @@
       "reason": "Each documentation bucket directory holds one letter range of the per-function reference pages; the m-n buckets of the geometry regions category and the PDE category hold disjoint page sets (#3020).",
       "paths": [
         "docs/reference/functions/functions/pde/m-n",
-        "docs/reference/functions/geometry/regions/m-n"
+        "docs/reference/functions/geometry/regions/m-n",
+        "docs/reference/functions/matrix/operations/m-n"
       ]
     },
     "m-o": {
@@ -648,6 +654,7 @@
     "operations": {
       "reason": "Package-specific operations and their corresponding tests.",
       "paths": [
+        "docs/reference/functions/matrix/operations",
         "matrix/src/operations",
         "matrix/tests/operations",
         "parallel/src/operations",
@@ -811,34 +818,37 @@
       ]
     },
     "s-1": {
-      "reason": "Chunked single-letter bucket of five function-page categories: docs/reference/functions/functions/control/s-1, docs/reference/functions/functions/cas/s-1, docs/reference/functions/functions/numeric/s-1, docs/reference/functions/functions/special/s-1 and docs/reference/functions/functions/signal/s-1 hold the first block of \"s\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/s-1.",
+      "reason": "Chunked single-letter bucket of seven function-page categories: docs/reference/functions/functions/control/s-1, docs/reference/functions/functions/cas/s-1, docs/reference/functions/functions/numeric/s-1, docs/reference/functions/functions/special/s-1 and docs/reference/functions/functions/signal/s-1 hold the first block of \"s\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/s-1 and docs/reference/functions/matrix/operations/s-1.",
       "paths": [
+        "docs/reference/functions/functions/cas/s-1",
         "docs/reference/functions/functions/control/s-1",
         "docs/reference/functions/functions/numeric/s-1",
-        "docs/reference/functions/functions/special/s-1",
-        "docs/reference/functions/functions/cas/s-1",
         "docs/reference/functions/functions/signal/s-1",
-        "docs/reference/functions/functions/typed/s-1"
+        "docs/reference/functions/functions/special/s-1",
+        "docs/reference/functions/functions/typed/s-1",
+        "docs/reference/functions/matrix/operations/s-1"
       ]
     },
     "s-2": {
-      "reason": "Chunked single-letter bucket of five function-page categories: docs/reference/functions/functions/control/s-2, docs/reference/functions/functions/cas/s-2, docs/reference/functions/functions/numeric/s-2, docs/reference/functions/functions/special/s-2 and docs/reference/functions/functions/signal/s-2 hold the remaining \"s\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/s-2.",
+      "reason": "Chunked single-letter bucket of seven function-page categories: docs/reference/functions/functions/control/s-2, docs/reference/functions/functions/cas/s-2, docs/reference/functions/functions/numeric/s-2, docs/reference/functions/functions/special/s-2 and docs/reference/functions/functions/signal/s-2 hold the remaining \"s\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/s-2 and docs/reference/functions/matrix/operations/s-2.",
       "paths": [
+        "docs/reference/functions/functions/cas/s-2",
         "docs/reference/functions/functions/control/s-2",
         "docs/reference/functions/functions/numeric/s-2",
-        "docs/reference/functions/functions/special/s-2",
-        "docs/reference/functions/functions/cas/s-2",
         "docs/reference/functions/functions/signal/s-2",
-        "docs/reference/functions/functions/typed/s-2"
+        "docs/reference/functions/functions/special/s-2",
+        "docs/reference/functions/functions/typed/s-2",
+        "docs/reference/functions/matrix/operations/s-2"
       ]
     },
     "s-3": {
-      "reason": "Chunked single-letter bucket of three function-page categories: docs/reference/functions/functions/cas/s-3, docs/reference/functions/functions/numeric/s-3 and docs/reference/functions/functions/signal/s-3 hold the remaining \"s\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/s-3.",
+      "reason": "Chunked single-letter bucket of five function-page categories: docs/reference/functions/functions/cas/s-3, docs/reference/functions/functions/numeric/s-3 and docs/reference/functions/functions/signal/s-3 hold the remaining \"s\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/s-3 and docs/reference/functions/matrix/operations/s-3.",
       "paths": [
         "docs/reference/functions/functions/cas/s-3",
         "docs/reference/functions/functions/numeric/s-3",
         "docs/reference/functions/functions/signal/s-3",
-        "docs/reference/functions/functions/typed/s-3"
+        "docs/reference/functions/functions/typed/s-3",
+        "docs/reference/functions/matrix/operations/s-3"
       ]
     },
     "scalar": {
@@ -1227,7 +1237,8 @@
       "reason": "First-letter bucket folder shared by two function-page categories: docs/reference/functions/functions/cas/j-l and docs/reference/functions/functions/graph/j-l hold the same letter range of different categories (#3020 wave 5).",
       "paths": [
         "docs/reference/functions/functions/cas/j-l",
-        "docs/reference/functions/functions/graph/j-l"
+        "docs/reference/functions/functions/graph/j-l",
+        "docs/reference/functions/matrix/operations/j-l"
       ]
     },
     "d-1": {
@@ -1298,6 +1309,44 @@
         "docs/reference/functions/functions/signal/z"
       ]
     },
+    "o": {
+      "reason": "Wave 6 of issue #3020 adds the typed function pages and the matrix/operations reference pages; their first-letter bucket folders reuse the shared directory key.",
+      "paths": [
+        "docs/reference/functions/functions/typed/o",
+        "docs/reference/functions/functions/numeric/o",
+        "docs/reference/functions/matrix/operations/o"
+      ]
+    },
+    "p-1": {
+      "reason": "Wave 6 of issue #3020 adds the typed function pages and the matrix/operations reference pages; their first-letter bucket folders reuse the shared directory key.",
+      "paths": [
+        "docs/reference/functions/functions/typed/p-1",
+        "docs/reference/functions/functions/signal/p-1",
+        "docs/reference/functions/matrix/operations/p-1"
+      ]
+    },
+    "p-2": {
+      "reason": "Wave 6 of issue #3020 adds the typed function pages and the matrix/operations reference pages; their first-letter bucket folders reuse the shared directory key.",
+      "paths": [
+        "docs/reference/functions/functions/typed/p-2",
+        "docs/reference/functions/functions/signal/p-2",
+        "docs/reference/functions/matrix/operations/p-2"
+      ]
+    },
+    "q-r": {
+      "reason": "First-letter bucket folder of the matrix/operations reference pages (docs/reference/functions/matrix/operations/q-r; #3020 wave 6).",
+      "paths": [
+        "docs/reference/functions/functions/special/q-r",
+        "docs/reference/functions/matrix/operations/q-r"
+      ]
+    },
+    "t-u": {
+      "reason": "First-letter bucket folder of the matrix/operations reference pages (docs/reference/functions/matrix/operations/t-u; #3020 wave 6).",
+      "paths": [
+        "docs/reference/functions/functions/graph/t-u",
+        "docs/reference/functions/matrix/operations/t-u"
+      ]
+    },
     "a-1": {
       "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key.",
       "paths": [
@@ -1352,27 +1401,6 @@
       "paths": [
         "docs/reference/functions/functions/typed/l-2",
         "docs/reference/functions/functions/numeric/l-2"
-      ]
-    },
-    "o": {
-      "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key.",
-      "paths": [
-        "docs/reference/functions/functions/typed/o",
-        "docs/reference/functions/functions/numeric/o"
-      ]
-    },
-    "p-1": {
-      "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key.",
-      "paths": [
-        "docs/reference/functions/functions/typed/p-1",
-        "docs/reference/functions/functions/signal/p-1"
-      ]
-    },
-    "p-2": {
-      "reason": "Wave 6 of issue #3020 adds the typed function pages under docs/reference/functions/functions/typed; its first-letter bucket folders reuse the shared directory key.",
-      "paths": [
-        "docs/reference/functions/functions/typed/p-2",
-        "docs/reference/functions/functions/signal/p-2"
       ]
     },
     "u-v": {
