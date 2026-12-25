@@ -20,3 +20,26 @@ parallelStatMin(...args: unknown[]): number | Promise<number>
 
 **See Also:** [`parallelStatMax`](parallelStatMax.md) · [`parallelStatMedian`](parallelStatMedian.md) · [`parallelStatMinMax`](parallelStatMinMax.md) · [`parallelStatMode`](parallelStatMode.md) · [`parallelStatProd`](parallelStatProd.md)
 <!-- END GENERATED -->
+
+Parallel minimum, or the smallest of two to four numbers.
+
+## Details
+
+- An array or a Float64Array dispatches through the pool, two to four numbers take `Math.min` inline, and an empty array gives `Infinity`.
+- The array form is a promise for a number.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const minimum = await parallelStatMin([3, 1, 4]);
+```
+
+The sample's minimum is 1.
+
+## See Also
+
+{parallelStatMax@parallel-summaries} is the mirror; {parallelStatMinMax@parallel-summaries} gets both in one pass.

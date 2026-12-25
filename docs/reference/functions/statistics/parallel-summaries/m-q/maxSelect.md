@@ -17,3 +17,21 @@ maxSelect(a: VectorMatrix, k: number): OutputMatrix
 
 **See Also:** [`medianSelect`](medianSelect.md) · [`minSelect`](minSelect.md) · [`quickSelect`](quickSelect.md)
 <!-- END GENERATED -->
+
+The k largest elements, sorted descending.
+
+## Details
+
+- `maxSelect(arr, k)` returns the k largest values in descending order from an unmodified input; a positive `k` with a NaN in the input throws.
+
+## Examples
+
+### Basic Examples
+
+```ts
+maxSelect([3, 1, 4, 1, 5, 9, 2, 6], 3); // => [9, 6, 5]
+```
+
+## See Also
+
+{minSelect@parallel-summaries} is the mirror; {quickSelect@parallel-summaries} picks a single order statistic.

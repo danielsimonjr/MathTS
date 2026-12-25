@@ -20,3 +20,25 @@ parallelStatSum(...args: unknown[]): number | Promise<number>
 
 **See Also:** [`parallelStatMean`](parallelStatMean.md) · [`parallelStatStd`](parallelStatStd.md) · [`parallelStatVariance`](parallelStatVariance.md)
 <!-- END GENERATED -->
+
+Parallel sum with the pool's compensated summation.
+
+## Details
+
+- An array or a Float64Array dispatches through the pool; the result is a promise for a number.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const total = await parallelStatSum([1, 2, 3]);
+```
+
+The total of that sample is 6.
+
+## See Also
+
+{parallelStatProd@parallel-summaries} multiplies instead; {parallelStatCumsum@parallel-summaries} prefixes it.

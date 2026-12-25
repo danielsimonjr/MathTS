@@ -23,3 +23,28 @@ function parallelStatMinMax(
 
 **See Also:** [`parallelStatMax`](parallelStatMax.md) · [`parallelStatMedian`](parallelStatMedian.md) · [`parallelStatMin`](parallelStatMin.md) · [`parallelStatMode`](parallelStatMode.md) · [`parallelStatProd`](parallelStatProd.md)
 <!-- END GENERATED -->
+
+Parallel minimum and maximum in a single pass.
+
+## Details
+
+- The promise resolves to `{ min, max, minIdx, maxIdx }` with the indices of both extrema in the given order.
+- An empty input throws in the pool path.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const both = await parallelStatMinMax([3, 1, 4]);
+// both.min; // 1
+// both.max; // 4
+```
+
+The promise carries the extrema and their indices in one pass.
+
+## See Also
+
+{parallelStatMin@parallel-summaries} and {parallelStatMax@parallel-summaries} run one pass each.

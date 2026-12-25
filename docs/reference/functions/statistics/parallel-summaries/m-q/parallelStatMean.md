@@ -20,3 +20,26 @@ parallelStatMean(...args: unknown[]): number | Promise<number>
 
 **See Also:** [`parallelStatStd`](parallelStatStd.md) · [`parallelStatSum`](parallelStatSum.md) · [`parallelStatVariance`](parallelStatVariance.md)
 <!-- END GENERATED -->
+
+Parallel mean: a promise for the mean of a sample, or the mean of two to four numbers.
+
+## Details
+
+- An array or a Float64Array dispatches through the shared compute pool; two to four plain numbers average inline.
+- The result is a promise for a number, so a caller awaits it.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const mean = await parallelStatMean([1, 2, 3]);
+```
+
+`parallelStatMean([1, 2, 3])` gives the mean 2, and two to four plain numbers average inline.
+
+## See Also
+
+{parallelStatMedian@parallel-summaries} selects an order statistic instead of summing.

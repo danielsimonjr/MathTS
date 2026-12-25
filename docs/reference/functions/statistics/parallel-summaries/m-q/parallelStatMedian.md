@@ -19,3 +19,26 @@ parallelStatMedian(...args: unknown[]): number | Promise<number>
 
 **See Also:** [`parallelStatMax`](parallelStatMax.md) · [`parallelStatMin`](parallelStatMin.md) · [`parallelStatMinMax`](parallelStatMinMax.md) · [`parallelStatMode`](parallelStatMode.md) · [`parallelStatProd`](parallelStatProd.md)
 <!-- END GENERATED -->
+
+Parallel median by quickselect, never sorted (NaN-free input).
+
+## Details
+
+- One order statistic (two for an even length) is selected in O(n) average time on a copy; input that holds a NaN takes the sort path, which orders NaN last, because quickselect has no defined result for NaN.
+- An empty sample gives NaN.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const median = await parallelStatMedian([3, 1, 4, 2]);
+```
+
+The median of that sample is 2.5, and a five-element odd sample gives its middle value.
+
+## See Also
+
+{parallelStatQuantile@parallel-summaries} interpolates after a full sort; {medianSelect@parallel-summaries} is the synchronous selection.

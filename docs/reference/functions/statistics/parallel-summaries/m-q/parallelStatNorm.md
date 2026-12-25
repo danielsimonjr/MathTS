@@ -18,3 +18,26 @@ parallelStatNorm(...args: unknown[]): number | Promise<number>
 
 **See Also:** [`parallelStatCorr`](parallelStatCorr.md) · [`parallelStatDistance`](parallelStatDistance.md) · [`parallelStatMAD`](parallelStatMAD.md) · [`parallelStatMeanAD`](parallelStatMeanAD.md)
 <!-- END GENERATED -->
+
+Parallel norm of a vector (Euclidean by default).
+
+## Details
+
+- The two-argument form takes the p-norm parameter; `p = 2` (the default single-argument form) runs the plain pool pass, whose speed and bits the scaled 2-norm of core would lose (about 2 to 4.6 times slower).
+- The result is a promise for a number.
+
+## Examples
+
+### Basic Examples
+
+In a caller that awaits the promise:
+
+```ts
+// const n = await parallelStatNorm([3, 4]);
+```
+
+The Euclidean norm of that vector is 5.
+
+## See Also
+
+{parallelStatDistance@parallel-summaries} compares two vectors.
