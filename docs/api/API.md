@@ -380,7 +380,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### (root) (30)
 
-- [`diagonal`](<../reference/functions/matrix/(root)/d/diagonal.md>) · function · `(...args: unknown[]): unknown`
+- [`diagonal`](<../reference/functions/matrix/(root)/d-l/diagonal.md>) · function · `(...args: unknown[]): unknown`
 - [`disableGpu`](<../reference/functions/gpu/(root)/d-s/disableGpu.md>) · function · `(): void`
 - [`enableGpu`](<../reference/functions/gpu/(root)/d-s/enableGpu.md>) · function · `(): void`
 - [`GPU_MIN_ELEMENTS`](functions.md) · constant
@@ -471,7 +471,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`larger`](../reference/functions/arithmetic/arith-dispatch/a-l/larger.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`largerEq`](../reference/functions/arithmetic/arith-dispatch/a-l/largerEq.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`lcm`](../reference/functions/arithmetic/arith-dispatch/a-l/lcm.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
-- [`log`](functions.md) · alias · `(a: number): number | Complex`
+- [`log`](<../reference/functions/matrix/(root)/d-l/log.md>) · alias · `(a: number): number | Complex`
 - [`log10`](../reference/functions/arithmetic/arith-dispatch/a-l/log10.md) · function · `(a: number): number | Complex`
 - [`log1p`](../reference/functions/arithmetic/arith-dispatch/a-l/log1p.md) · function · `(args_0: BigNumber): BigNumber | Complex`
 - [`log2`](../reference/functions/arithmetic/arith-dispatch/a-l/log2.md) · function · `(args_0: BigNumber): BigNumber | Complex`
@@ -560,7 +560,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`casSimplify`](../reference/functions/functions/cas/c-1/casSimplify.md) · function · `(expr: string | MathNode, options?: CasSimplifyOptions): string`
 - [`cat`](functions.md) · alias · `(axis: number, ...arrays: unknown[]): ArrayManipulationOutput | unknown[] | SymbolicMatrix`
 - [`changeIntegrationVariable`](../reference/functions/functions/cas/c-1/changeIntegrationVariable.md) · function · `(F: SymInput, old: SymInput, next: SymInput): string`
-- [`chol`](functions.md) · alias · `(A: DenseMatrix, triangle?: 'upper' | 'lower'): DenseMatrix`
+- [`chol`](../reference/functions/matrix/operations/c-1/chol.md) · alias · `(A: DenseMatrix, triangle?: 'upper' | 'lower'): DenseMatrix`
 - [`clearAssumptions`](../reference/functions/functions/cas/c-1/clearAssumptions.md) · function · `(varName?: string): void`
 - [`Coefficient`](../reference/functions/functions/cas/c-1/Coefficient.md) · function · `(expr: string, variable: string, power = 1): string`
 - [`CoefficientArrays`](../reference/functions/functions/cas/c-1/CoefficientArrays.md) · function · `(polys: string | readonly string[], vars: readonly string[]): CoefficientTensor[]`
@@ -615,7 +615,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`DSolveChangeVariables`](../reference/functions/functions/cas/d-1/DSolveChangeVariables.md) · function · `(equations: string | readonly string[], unknown: string, next: string, transformation: string | readonly string[]): string`
 - [`DSolveValue`](../reference/functions/functions/cas/d-1/DSolveValue.md) · function · `(equations: string | readonly string[], expr: string, variable: string): string`
 - [`Dt`](../reference/functions/functions/cas/d-1/Dt.md) · function · `(f: SymInput, variable?: string | readonly [name: string, order: number], options: TotalDerivativeOptions = {}): string`
-- [`eig`](functions.md) · alias · `(A: readonly (readonly number[])[] | DenseMatrix, options?: Parameters<typeof matrixEig>[1]): ReturnType<typeof matrixEig>`
+- [`eig`](../reference/functions/matrix/operations/e/eig.md) · alias · `(A: readonly (readonly number[])[] | DenseMatrix, options?: Parameters<typeof matrixEig>[1]): ReturnType<typeof matrixEig>`
 - [`Eliminate`](../reference/functions/functions/cas/e/Eliminate.md) · function · `(system: string[], vars: string | string[]): string[]`
 - [`eq`](../reference/functions/functions/cas/e/eq.md) · function · `(a: unknown, b: unknown): unknown`
 - [`equationsToMatrix`](../reference/functions/functions/cas/e/equationsToMatrix.md) · function · `(equations: string | readonly string[], variables?: string | readonly string[]): EquationMatrix`
@@ -772,7 +772,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`MinLimit`](../reference/functions/functions/cas/m/MinLimit.md) · function · `(expr: SymInput, variable: string, to: SymInput, options?: LimitBoundOptions): string`
 - [`mldivide`](../reference/functions/statistics/correlation-measures/m-w/mldivide.md) · alias · `(A: number, B: number): number`
 - [`MonomialList`](../reference/functions/functions/cas/m/MonomialList.md) · function · `(poly: string | number, vars?: string | readonly string[], options: MonomialOrderOptions = {}): string[]`
-- [`mpower`](functions.md) · alias · `(a: unknown, p: unknown): unknown`
+- [`mpower`](../reference/functions/matrix/operations/m/mpower.md) · alias · `(a: unknown, p: unknown): unknown`
 - [`mrdivide`](../reference/functions/statistics/correlation-measures/m-w/mrdivide.md) · alias · `(A: number, B: number): number`
 - [`mtimes`](../reference/functions/functions/cas/m/mtimes.md) · function · `(a: unknown, b: unknown): unknown`
 - [`multiplySides`](../reference/functions/functions/cas/m/multiplySides.md) · function · `(eq1: string, eq2OrFactor: string, assumptions?: AssumptionInput): string`
@@ -3814,7 +3814,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`cond1`](../reference/functions/matrix/operations/c-1/cond1.md) · function · `(A: LinalgMatrixInput): number`
 - [`conde`](../reference/functions/matrix/operations/c-1/conde.md) · function · `(A: LinalgMatrixInput): number`
 - [`condeig`](../reference/functions/matrix/operations/c-1/condeig.md) · function · `(A: LinalgMatrixInput, options: CondeigOptions & { fullOutput: true; }): CondeigFullResult`
-- [`condi`](../reference/functions/matrix/operations/c-1/condi.md) · function · `(A: LinalgMatrixInput): number`
+- [`condi`](../reference/functions/matrix/operations/c-2/condi.md) · function · `(A: LinalgMatrixInput): number`
 - [`convolution_matrix`](../reference/functions/matrix/operations/c-2/convolution_matrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
 - [`convolutionMatrix`](../reference/functions/matrix/operations/c-2/convolutionMatrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
 - [`coreNilpotentDecomposition`](../reference/functions/matrix/operations/c-2/coreNilpotentDecomposition-2.md) · function · `(A: LinalgMatrixInput, tol?: number): CoreNilpotentResult`
@@ -3835,104 +3835,104 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`dissect`](../reference/functions/matrix/operations/d/dissect.md) · function · `(A: SparseMatrixInput): number[]`
 - [`dmperm`](../reference/functions/matrix/operations/d/dmperm.md) · function · `(A: SparseMatrixInput): DmpermResult`
 - [`DrazinInverse`](../reference/functions/matrix/operations/d/DrazinInverse.md) · function · `(A: readonly (readonly number[])[], options?: RankToleranceOptions): number[][]`
-- [`eigBanded`](../reference/functions/matrix/operations/e-f/eigBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options: EigBandedOptions & { eigvalsOnly: true; }): number[]`
-- [`eigBatched`](../reference/functions/matrix/operations/e-f/eigBatched.md) · function · `(A: PageArrayInput, options?: PageEigOptions): PageEigResult`
-- [`EigenvalueDecomposition`](../reference/functions/matrix/operations/e-f/EigenvalueDecomposition.md) · function · `(A: LinalgMatrixInput): EigenvalueDecompositionResult`
-- [`eigh`](../reference/functions/matrix/operations/e-f/eigh.md) · function · `(A: LinalgMatrixInput, options: EighOptions & ({ eigvalsOnly: true; } | { eigvals_only: true; })): number[]`
-- [`eighTridiagonal`](../reference/functions/matrix/operations/e-f/eighTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options: EighTridiagonalOptions & { eigvalsOnly: true; }): number[]`
-- [`eigsK`](../reference/functions/matrix/operations/e-f/eigsK.md) · function · `(A: LinalgMatrixInput, k?: number, sigma?: EigsSigma, options?: EigsKOptions): EigsKResult`
-- [`eigsSparse`](../reference/functions/matrix/operations/e-f/eigsSparse.md) · function · `(A: LinearOperatorLike, k?: number, opts?: EigsSparseOptions): EigsSparseResult`
-- [`eigvals`](../reference/functions/matrix/operations/e-f/eigvals.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<EigOptions, 'computeVectors' | 'left' | 'right' | 'vectorLayout'>): Array<{ re: number; im: number; }>`
-- [`eigvalsBanded`](../reference/functions/matrix/operations/e-f/eigvalsBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options?: EigvalsBandedOptions): number[]`
-- [`eigvalsh`](../reference/functions/matrix/operations/e-f/eigvalsh.md) · function · `(A: LinalgMatrixInput, options?: Omit<EighOptions, 'eigvalsOnly' | 'eigvals_only'>): number[]`
-- [`eigvalshTridiagonal`](../reference/functions/matrix/operations/e-f/eigvalshTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options?: EigenSelection): number[]`
-- [`equilibrate`](../reference/functions/matrix/operations/e-f/equilibrate.md) · function · `(A: SparseMatrixInput): EquilibrateResult`
-- [`etree`](../reference/functions/matrix/operations/e-f/etree.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): number[]`
-- [`expmCond`](../reference/functions/matrix/operations/e-f/expmCond.md) · function · `(A: LinalgMatrixInput): number`
-- [`expmFrechet`](../reference/functions/matrix/operations/e-f/expmFrechet.md) · function · `(A: LinalgMatrixInput, E: LinalgMatrixInput, options?: ExpmFrechetOptions): ExpmFrechetResult`
-- [`expmMultiply`](../reference/functions/matrix/operations/e-f/expmMultiply.md) · function · `(A: LinearOperatorLike, B: SparseRhs, opts?: ExpmMultiplyOptions): number[] | number[][] | number[][][]`
-- [`expmv`](../reference/functions/matrix/operations/e-f/expmv.md) · function · `(A: LinalgMatrixInput | SparseMatrix, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix, t?: number | readonly number[], options?: ExpmvOptions): number[] | number[][] | Array<number[] | number[][]>`
-- [`factorized`](../reference/functions/matrix/operations/e-f/factorized.md) · function · `(A: SparseMatrixInput, opts?: SpluOptions): { (b: readonly number[] | Float64Array, trans?: SparseSolveTrans): number[]; (b: ReadonlyArray<readonly number[]> | DenseMatrix | SparseMatrix, trans?: SparseSolveTrans): number[][]; (b: Sparse...`
-- [`fiedler_companion`](../reference/functions/matrix/operations/e-f/fiedler_companion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
-- [`fiedlerCompanion`](../reference/functions/matrix/operations/e-f/fiedlerCompanion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
-- [`FrobeniusDecomposition`](../reference/functions/matrix/operations/e-f/FrobeniusDecomposition.md) · function · `(A: readonly (readonly number[])[]): FrobeniusDecompositionResult`
-- [`FrobeniusReduce`](../reference/functions/matrix/operations/e-f/FrobeniusReduce.md) · function · `(A: readonly (readonly number[])[]): number[][]`
-- [`funmMultiplyKrylov`](../reference/functions/matrix/operations/e-f/funmMultiplyKrylov.md) · function · `(f: (H: number[][]) => number[][], A: LinearOperatorLike, b: readonly number[], opts?: FunmMultiplyKrylovOptions): number[]`
-- [`GaborMatrix`](../reference/functions/matrix/operations/g-i/GaborMatrix.md) · function · `(spec: ScaleKernelSpec, k: readonly [number, number], phi?: number, options?: GaborMatrixOptions): number[][]`
-- [`gallery`](../reference/functions/matrix/operations/g-i/gallery.md) · function · `(name: GalleryName | 3 | 5 | string, ...args: unknown[]): number[][] | Complex[][]`
-- [`GaussianMatrix`](../reference/functions/matrix/operations/g-i/GaussianMatrix.md) · function · `(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: GaussianMatrixOptions): number[][]`
-- [`gcrotmk`](../reference/functions/matrix/operations/g-i/gcrotmk.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: GcrotmkOptions): SparseKrylovResult`
-- [`gsvd`](../reference/functions/matrix/operations/g-i/gsvd.md) · function · `(A: LinalgMatrixInput, B: LinalgMatrixInput): GsvdResult`
-- [`HermiteDecomposition`](../reference/functions/matrix/operations/g-i/HermiteDecomposition.md) · function · `(A: IntegerMatrixInput): HermiteDecompositionResult`
-- [`HermiteReduce`](../reference/functions/matrix/operations/g-i/HermiteReduce.md) · function · `(A: IntegerMatrixInput): bigint[][]`
-- [`HermitianMatrix`](../reference/functions/matrix/operations/g-i/HermitianMatrix.md) · function · `(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]`
-- [`HermitianMatrixQ`](../reference/functions/matrix/operations/g-i/HermitianMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`IndefiniteMatrixQ`](../reference/functions/matrix/operations/g-i/IndefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`Indexed`](../reference/functions/matrix/operations/g-i/Indexed.md) · function · `(array: PageArrayInput | SymbolicArrayExpr, index: ArrayIndexName | readonly ArrayIndexName[]): number | Complex | IndexedExpr | unknown[]`
-- [`innerProduct`](../reference/functions/matrix/operations/g-i/innerProduct.md) · function · `(a: unknown, b: unknown): number | unknown[]`
-- [`invBatched`](../reference/functions/matrix/operations/g-i/invBatched.md) · function · `<T extends TensorBoxLike>(A: T): T`
-- [`invpascal`](../reference/functions/matrix/operations/g-i/invpascal.md) · function · `(n: number, kind?: InvPascalKind): number[][]`
-- [`isbanded`](../reference/functions/matrix/operations/g-i/isbanded.md) · function · `(A: ComplexOrRealMatrixInput, lower: number, upper: number, tol?: number): boolean`
-- [`isdiag`](../reference/functions/matrix/operations/g-i/isdiag.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`ishermitian`](../reference/functions/matrix/operations/g-i/ishermitian.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
-- [`isLinearOperator`](../reference/functions/matrix/operations/g-i/isLinearOperator.md) · type-guard · `(value: unknown): value is LinearOperator`
-- [`isNonThreadable`](../reference/functions/matrix/operations/g-i/isNonThreadable.md) · type-guard · `(value: unknown): value is NonThreadableValue`
-- [`isSptriangular`](../reference/functions/matrix/operations/g-i/isSptriangular.md) · function · `(A: SparseMatrixInput): IsSptriangularResult`
-- [`issymmetric`](../reference/functions/matrix/operations/g-i/issymmetric.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
-- [`istril`](../reference/functions/matrix/operations/g-i/istril.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`istriu`](../reference/functions/matrix/operations/g-i/istriu.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`jordanDecomposition`](../reference/functions/matrix/operations/j-l/jordanDecomposition-2.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
-- [`JordanDecomposition`](../reference/functions/matrix/operations/j-l/JordanDecomposition.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
-- [`JordanMatrix`](../reference/functions/matrix/operations/j-l/JordanMatrix.md) · function · `(blocksOrLambda: readonly JordanBlockSpec[] | ScalarEntry, size?: number): number[][] | Complex[][]`
-- [`JordanReduce`](../reference/functions/matrix/operations/j-l/JordanReduce.md) · function · `(A: ExactMatrixInput): number[][] | Complex[][]`
+- [`eigBanded`](../reference/functions/matrix/operations/e/eigBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options: EigBandedOptions & { eigvalsOnly: true; }): number[]`
+- [`eigBatched`](../reference/functions/matrix/operations/e/eigBatched.md) · function · `(A: PageArrayInput, options?: PageEigOptions): PageEigResult`
+- [`EigenvalueDecomposition`](../reference/functions/matrix/operations/e/EigenvalueDecomposition.md) · function · `(A: LinalgMatrixInput): EigenvalueDecompositionResult`
+- [`eigh`](../reference/functions/matrix/operations/e/eigh.md) · function · `(A: LinalgMatrixInput, options: EighOptions & ({ eigvalsOnly: true; } | { eigvals_only: true; })): number[]`
+- [`eighTridiagonal`](../reference/functions/matrix/operations/e/eighTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options: EighTridiagonalOptions & { eigvalsOnly: true; }): number[]`
+- [`eigsK`](../reference/functions/matrix/operations/e/eigsK.md) · function · `(A: LinalgMatrixInput, k?: number, sigma?: EigsSigma, options?: EigsKOptions): EigsKResult`
+- [`eigsSparse`](../reference/functions/matrix/operations/e/eigsSparse.md) · function · `(A: LinearOperatorLike, k?: number, opts?: EigsSparseOptions): EigsSparseResult`
+- [`eigvals`](../reference/functions/matrix/operations/e/eigvals.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<EigOptions, 'computeVectors' | 'left' | 'right' | 'vectorLayout'>): Array<{ re: number; im: number; }>`
+- [`eigvalsBanded`](../reference/functions/matrix/operations/e/eigvalsBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options?: EigvalsBandedOptions): number[]`
+- [`eigvalsh`](../reference/functions/matrix/operations/e/eigvalsh.md) · function · `(A: LinalgMatrixInput, options?: Omit<EighOptions, 'eigvalsOnly' | 'eigvals_only'>): number[]`
+- [`eigvalshTridiagonal`](../reference/functions/matrix/operations/e/eigvalshTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options?: EigenSelection): number[]`
+- [`equilibrate`](../reference/functions/matrix/operations/e/equilibrate.md) · function · `(A: SparseMatrixInput): EquilibrateResult`
+- [`etree`](../reference/functions/matrix/operations/e/etree.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): number[]`
+- [`expmCond`](../reference/functions/matrix/operations/e/expmCond.md) · function · `(A: LinalgMatrixInput): number`
+- [`expmFrechet`](../reference/functions/matrix/operations/e/expmFrechet.md) · function · `(A: LinalgMatrixInput, E: LinalgMatrixInput, options?: ExpmFrechetOptions): ExpmFrechetResult`
+- [`expmMultiply`](../reference/functions/matrix/operations/e/expmMultiply.md) · function · `(A: LinearOperatorLike, B: SparseRhs, opts?: ExpmMultiplyOptions): number[] | number[][] | number[][][]`
+- [`expmv`](../reference/functions/matrix/operations/e/expmv.md) · function · `(A: LinalgMatrixInput | SparseMatrix, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix, t?: number | readonly number[], options?: ExpmvOptions): number[] | number[][] | Array<number[] | number[][]>`
+- [`factorized`](../reference/functions/matrix/operations/f-h/factorized.md) · function · `(A: SparseMatrixInput, opts?: SpluOptions): { (b: readonly number[] | Float64Array, trans?: SparseSolveTrans): number[]; (b: ReadonlyArray<readonly number[]> | DenseMatrix | SparseMatrix, trans?: SparseSolveTrans): number[][]; (b: Sparse...`
+- [`fiedler_companion`](../reference/functions/matrix/operations/f-h/fiedler_companion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
+- [`fiedlerCompanion`](../reference/functions/matrix/operations/f-h/fiedlerCompanion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
+- [`FrobeniusDecomposition`](../reference/functions/matrix/operations/f-h/FrobeniusDecomposition.md) · function · `(A: readonly (readonly number[])[]): FrobeniusDecompositionResult`
+- [`FrobeniusReduce`](../reference/functions/matrix/operations/f-h/FrobeniusReduce.md) · function · `(A: readonly (readonly number[])[]): number[][]`
+- [`funmMultiplyKrylov`](../reference/functions/matrix/operations/f-h/funmMultiplyKrylov.md) · function · `(f: (H: number[][]) => number[][], A: LinearOperatorLike, b: readonly number[], opts?: FunmMultiplyKrylovOptions): number[]`
+- [`GaborMatrix`](../reference/functions/matrix/operations/f-h/GaborMatrix.md) · function · `(spec: ScaleKernelSpec, k: readonly [number, number], phi?: number, options?: GaborMatrixOptions): number[][]`
+- [`gallery`](../reference/functions/matrix/operations/f-h/gallery.md) · function · `(name: GalleryName | 3 | 5 | string, ...args: unknown[]): number[][] | Complex[][]`
+- [`GaussianMatrix`](../reference/functions/matrix/operations/f-h/GaussianMatrix.md) · function · `(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: GaussianMatrixOptions): number[][]`
+- [`gcrotmk`](../reference/functions/matrix/operations/f-h/gcrotmk.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: GcrotmkOptions): SparseKrylovResult`
+- [`gsvd`](../reference/functions/matrix/operations/f-h/gsvd.md) · function · `(A: LinalgMatrixInput, B: LinalgMatrixInput): GsvdResult`
+- [`HermiteDecomposition`](../reference/functions/matrix/operations/f-h/HermiteDecomposition.md) · function · `(A: IntegerMatrixInput): HermiteDecompositionResult`
+- [`HermiteReduce`](../reference/functions/matrix/operations/f-h/HermiteReduce.md) · function · `(A: IntegerMatrixInput): bigint[][]`
+- [`HermitianMatrix`](../reference/functions/matrix/operations/f-h/HermitianMatrix.md) · function · `(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]`
+- [`HermitianMatrixQ`](../reference/functions/matrix/operations/f-h/HermitianMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`IndefiniteMatrixQ`](../reference/functions/matrix/operations/i-j/IndefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`Indexed`](../reference/functions/matrix/operations/i-j/Indexed.md) · function · `(array: PageArrayInput | SymbolicArrayExpr, index: ArrayIndexName | readonly ArrayIndexName[]): number | Complex | IndexedExpr | unknown[]`
+- [`innerProduct`](../reference/functions/matrix/operations/i-j/innerProduct.md) · function · `(a: unknown, b: unknown): number | unknown[]`
+- [`invBatched`](../reference/functions/matrix/operations/i-j/invBatched.md) · function · `<T extends TensorBoxLike>(A: T): T`
+- [`invpascal`](../reference/functions/matrix/operations/i-j/invpascal.md) · function · `(n: number, kind?: InvPascalKind): number[][]`
+- [`isbanded`](../reference/functions/matrix/operations/i-j/isbanded.md) · function · `(A: ComplexOrRealMatrixInput, lower: number, upper: number, tol?: number): boolean`
+- [`isdiag`](../reference/functions/matrix/operations/i-j/isdiag.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`ishermitian`](../reference/functions/matrix/operations/i-j/ishermitian.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
+- [`isLinearOperator`](../reference/functions/matrix/operations/i-j/isLinearOperator.md) · type-guard · `(value: unknown): value is LinearOperator`
+- [`isNonThreadable`](../reference/functions/matrix/operations/i-j/isNonThreadable.md) · type-guard · `(value: unknown): value is NonThreadableValue`
+- [`isSptriangular`](../reference/functions/matrix/operations/i-j/isSptriangular.md) · function · `(A: SparseMatrixInput): IsSptriangularResult`
+- [`issymmetric`](../reference/functions/matrix/operations/i-j/issymmetric.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
+- [`istril`](../reference/functions/matrix/operations/i-j/istril.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`istriu`](../reference/functions/matrix/operations/i-j/istriu.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`jordanDecomposition`](../reference/functions/matrix/operations/i-j/jordanDecomposition-2.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
+- [`JordanDecomposition`](../reference/functions/matrix/operations/i-j/JordanDecomposition.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
+- [`JordanMatrix`](../reference/functions/matrix/operations/i-j/JordanMatrix.md) · function · `(blocksOrLambda: readonly JordanBlockSpec[] | ScalarEntry, size?: number): number[][] | Complex[][]`
+- [`JordanReduce`](../reference/functions/matrix/operations/i-j/JordanReduce.md) · function · `(A: ExactMatrixInput): number[][] | Complex[][]`
 - [`LaplacianNd`](functions.md) · class · `new (gridShape: readonly number[], opts?: LaplacianNdOptions)`
-- [`LDLDecomposition`](../reference/functions/matrix/operations/j-l/LDLDecomposition.md) · function · `(A: readonly (readonly number[])[]): LDLDecompositionResult`
-- [`lgmres`](../reference/functions/matrix/operations/j-l/lgmres.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LgmresOptions): SparseKrylovResult`
+- [`LDLDecomposition`](../reference/functions/matrix/operations/l/LDLDecomposition.md) · function · `(A: readonly (readonly number[])[]): LDLDecompositionResult`
+- [`lgmres`](../reference/functions/matrix/operations/l/lgmres.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LgmresOptions): SparseKrylovResult`
 - [`LinAlgError`](functions.md) · class · `new (messageOrParams: string | NumericErrorParams, options?: { cause?: unknown; }): NumericError`
 - [`LinearOperator`](functions.md) · class · `new (config: LinearOperatorConfig)`
-- [`lobpcg`](../reference/functions/matrix/operations/j-l/lobpcg.md) · function · `(A: LinearOperatorLike, X: ReadonlyArray<readonly number[]> | DenseMatrix, opts?: LobpcgOptions): LobpcgResult`
-- [`LowerTriangularMatrix`](../reference/functions/matrix/operations/j-l/LowerTriangularMatrix.md) · function · `(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]`
-- [`LowerTriangularMatrixQ`](../reference/functions/matrix/operations/j-l/LowerTriangularMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean`
-- [`lscov`](../reference/functions/matrix/operations/j-l/lscov.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, V?: readonly number[] | Float64Array | LinalgMatrixInput, alg?: LscovAlgorithm): LscovResult`
-- [`lsmr`](../reference/functions/matrix/operations/j-l/lsmr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsmrOptions): LsmrResult`
-- [`lsqminnorm`](../reference/functions/matrix/operations/j-l/lsqminnorm.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, tolOrOpts: LsqMinNormOptions & { returnInfo: true; }): LsqMinNormInfo<number[]>`
-- [`lsqr`](../reference/functions/matrix/operations/j-l/lsqr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsqrOptions): LsqrResult`
-- [`lstsq`](../reference/functions/matrix/operations/j-l/lstsq.md) · function · `(A: DecompositionMatrixInput, b: readonly number[] | Float64Array, options: LstsqOptions & { fullOutput: true; }): LstsqResult<number[]>`
-- [`lstsqFull`](../reference/functions/matrix/operations/j-l/lstsqFull.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, options?: Omit<LstsqOptions, 'fullOutput'>): LstsqResult<number[]>`
-- [`lu_factor`](../reference/functions/matrix/operations/j-l/lu_factor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
-- [`luFactor`](../reference/functions/matrix/operations/j-l/luFactor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
-- [`magic`](../reference/functions/matrix/operations/m-n/magic.md) · function · `(n: number): number[][]`
-- [`matmulBatched`](../reference/functions/matrix/operations/m-n/matmulBatched.md) · function · `<T extends TensorBoxLike>(a: T, b: PageArrayInput): T`
-- [`matmulToeplitz`](../reference/functions/matrix/operations/m-n/matmulToeplitz.md) · function · `(c: readonly number[] | readonly [readonly number[], readonly number[]], x: readonly number[]): number[]`
-- [`Matrices`](../reference/functions/matrix/operations/m-n/Matrices.md) · function · `(dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec`
-- [`matrix_norm`](../reference/functions/matrix/operations/m-n/matrix_norm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
-- [`matrixBalance`](../reference/functions/matrix/operations/m-n/matrixBalance.md) · function · `(A: ComplexOrRealMatrixInput, options: MatrixBalanceOptions & { separate: true; }): MatrixBalanceSeparateResult`
+- [`lobpcg`](../reference/functions/matrix/operations/l/lobpcg.md) · function · `(A: LinearOperatorLike, X: ReadonlyArray<readonly number[]> | DenseMatrix, opts?: LobpcgOptions): LobpcgResult`
+- [`LowerTriangularMatrix`](../reference/functions/matrix/operations/l/LowerTriangularMatrix.md) · function · `(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]`
+- [`LowerTriangularMatrixQ`](../reference/functions/matrix/operations/l/LowerTriangularMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean`
+- [`lscov`](../reference/functions/matrix/operations/l/lscov.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, V?: readonly number[] | Float64Array | LinalgMatrixInput, alg?: LscovAlgorithm): LscovResult`
+- [`lsmr`](../reference/functions/matrix/operations/l/lsmr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsmrOptions): LsmrResult`
+- [`lsqminnorm`](../reference/functions/matrix/operations/l/lsqminnorm.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, tolOrOpts: LsqMinNormOptions & { returnInfo: true; }): LsqMinNormInfo<number[]>`
+- [`lsqr`](../reference/functions/matrix/operations/l/lsqr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsqrOptions): LsqrResult`
+- [`lstsq`](../reference/functions/matrix/operations/l/lstsq.md) · function · `(A: DecompositionMatrixInput, b: readonly number[] | Float64Array, options: LstsqOptions & { fullOutput: true; }): LstsqResult<number[]>`
+- [`lstsqFull`](../reference/functions/matrix/operations/l/lstsqFull.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, options?: Omit<LstsqOptions, 'fullOutput'>): LstsqResult<number[]>`
+- [`lu_factor`](../reference/functions/matrix/operations/l/lu_factor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
+- [`luFactor`](../reference/functions/matrix/operations/l/luFactor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
+- [`magic`](../reference/functions/matrix/operations/m/magic.md) · function · `(n: number): number[][]`
+- [`matmulBatched`](../reference/functions/matrix/operations/m/matmulBatched.md) · function · `<T extends TensorBoxLike>(a: T, b: PageArrayInput): T`
+- [`matmulToeplitz`](../reference/functions/matrix/operations/m/matmulToeplitz.md) · function · `(c: readonly number[] | readonly [readonly number[], readonly number[]], x: readonly number[]): number[]`
+- [`Matrices`](../reference/functions/matrix/operations/m/Matrices.md) · function · `(dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec`
+- [`matrix_norm`](../reference/functions/matrix/operations/m/matrix_norm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
+- [`matrixBalance`](../reference/functions/matrix/operations/m/matrixBalance.md) · function · `(A: ComplexOrRealMatrixInput, options: MatrixBalanceOptions & { separate: true; }): MatrixBalanceSeparateResult`
 - [`MatrixDecomposition`](functions.md) · class · `new (A: LinalgMatrixInput, type?: DecompositionType, options?: DecompositionOptions)`
-- [`matrixNorm`](../reference/functions/matrix/operations/m-n/matrixNorm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
-- [`MatrixSymbol`](../reference/functions/matrix/operations/m-n/MatrixSymbol.md) · function · `(name: string, dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr`
-- [`matvec`](../reference/functions/matrix/operations/m-n/matvec.md) · function · `(matrix: Float64Array, rows: number, cols: number, vector: Float64Array): Float64Array`
-- [`minors`](../reference/functions/matrix/operations/m-n/minors-2.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
-- [`Minors`](../reference/functions/matrix/operations/m-n/Minors.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
-- [`multiDot`](../reference/functions/matrix/operations/m-n/multiDot.md) · function · `(arrays: readonly (PageArrayInput | Float64Array)[]): unknown`
-- [`NegativeDefiniteMatrixQ`](../reference/functions/matrix/operations/m-n/NegativeDefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`NegativeSemidefiniteMatrixQ`](../reference/functions/matrix/operations/m-n/NegativeSemidefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`nnz`](../reference/functions/matrix/operations/m-n/nnz.md) · function · `(A: SparseMatrixInput): number`
-- [`NonThreadable`](../reference/functions/matrix/operations/m-n/NonThreadable.md) · function · `<T>(value: T): NonThreadableValue<T>`
-- [`nonzeros`](../reference/functions/matrix/operations/m-n/nonzeros.md) · function · `(A: SparseMatrixInput): number[]`
-- [`norm1`](../reference/functions/matrix/operations/m-n/norm1.md) · function · `(x: unknown): number | Unit`
-- [`NormalMatrixQ`](../reference/functions/matrix/operations/m-n/NormalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`norme`](../reference/functions/matrix/operations/m-n/norme.md) · function · `(x: unknown): number | Unit`
-- [`normest`](../reference/functions/matrix/operations/m-n/normest.md) · function · `(A: LinalgMatrixInput | SparseMatrix, tol?: number, maxIter?: number): number`
-- [`normi`](../reference/functions/matrix/operations/m-n/normi.md) · function · `(x: unknown): number | Unit`
-- [`onenormest`](../reference/functions/matrix/operations/o/onenormest.md) · function · `(A: LinearOperatorLike, opts?: { t?: number; itmax?: number; computeVectors?: false; }): number`
-- [`ordeig`](../reference/functions/matrix/operations/o/ordeig.md) · function · `(T: LinalgMatrixInput, BB?: LinalgMatrixInput): SchurEigenvalue[]`
-- [`OrderedSchurDecomposition`](../reference/functions/matrix/operations/o/OrderedSchurDecomposition.md) · function · `(A: readonly [number[][], number[][]], order?: SchurOrder): OrderedGeneralizedSchurResult`
-- [`ordqz`](../reference/functions/matrix/operations/o/ordqz.md) · function · `(AA: LinalgMatrixInput, BB: LinalgMatrixInput, Q: LinalgMatrixInput, Z: LinalgMatrixInput, select: SchurSelect): OrdQzResult`
-- [`ordschur`](../reference/functions/matrix/operations/o/ordschur.md) · function · `(U: LinalgMatrixInput, T: LinalgMatrixInput, select: SchurSelect): OrdSchurResult`
-- [`OrthogonalMatrix`](../reference/functions/matrix/operations/o/OrthogonalMatrix.md) · function · `(input: number | ComplexOrRealMatrixInput, seed?: number): number[][]`
-- [`OrthogonalMatrixQ`](../reference/functions/matrix/operations/o/OrthogonalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | OrthogonalityOptions): boolean`
-- [`orthogonalProcrustes`](../reference/functions/matrix/operations/o/orthogonalProcrustes.md) · function · `(A: ComplexOrRealMatrixInput, B: ComplexOrRealMatrixInput): OrthogonalProcrustesResult`
-- [`outer2d`](../reference/functions/matrix/operations/o/outer2d.md) · function · `(a: unknown, b: unknown): number[][]`
+- [`matrixNorm`](../reference/functions/matrix/operations/m/matrixNorm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
+- [`MatrixSymbol`](../reference/functions/matrix/operations/m/MatrixSymbol.md) · function · `(name: string, dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr`
+- [`matvec`](../reference/functions/matrix/operations/m/matvec.md) · function · `(matrix: Float64Array, rows: number, cols: number, vector: Float64Array): Float64Array`
+- [`minors`](../reference/functions/matrix/operations/m/minors-2.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
+- [`Minors`](../reference/functions/matrix/operations/m/Minors.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
+- [`multiDot`](../reference/functions/matrix/operations/m/multiDot.md) · function · `(arrays: readonly (PageArrayInput | Float64Array)[]): unknown`
+- [`NegativeDefiniteMatrixQ`](../reference/functions/matrix/operations/n-o/NegativeDefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`NegativeSemidefiniteMatrixQ`](../reference/functions/matrix/operations/n-o/NegativeSemidefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`nnz`](../reference/functions/matrix/operations/n-o/nnz.md) · function · `(A: SparseMatrixInput): number`
+- [`NonThreadable`](../reference/functions/matrix/operations/n-o/NonThreadable.md) · function · `<T>(value: T): NonThreadableValue<T>`
+- [`nonzeros`](../reference/functions/matrix/operations/n-o/nonzeros.md) · function · `(A: SparseMatrixInput): number[]`
+- [`norm1`](../reference/functions/matrix/operations/n-o/norm1.md) · function · `(x: unknown): number | Unit`
+- [`NormalMatrixQ`](../reference/functions/matrix/operations/n-o/NormalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`norme`](../reference/functions/matrix/operations/n-o/norme.md) · function · `(x: unknown): number | Unit`
+- [`normest`](../reference/functions/matrix/operations/n-o/normest.md) · function · `(A: LinalgMatrixInput | SparseMatrix, tol?: number, maxIter?: number): number`
+- [`normi`](../reference/functions/matrix/operations/n-o/normi.md) · function · `(x: unknown): number | Unit`
+- [`onenormest`](../reference/functions/matrix/operations/n-o/onenormest.md) · function · `(A: LinearOperatorLike, opts?: { t?: number; itmax?: number; computeVectors?: false; }): number`
+- [`ordeig`](../reference/functions/matrix/operations/n-o/ordeig.md) · function · `(T: LinalgMatrixInput, BB?: LinalgMatrixInput): SchurEigenvalue[]`
+- [`OrderedSchurDecomposition`](../reference/functions/matrix/operations/n-o/OrderedSchurDecomposition.md) · function · `(A: readonly [number[][], number[][]], order?: SchurOrder): OrderedGeneralizedSchurResult`
+- [`ordqz`](../reference/functions/matrix/operations/n-o/ordqz.md) · function · `(AA: LinalgMatrixInput, BB: LinalgMatrixInput, Q: LinalgMatrixInput, Z: LinalgMatrixInput, select: SchurSelect): OrdQzResult`
+- [`ordschur`](../reference/functions/matrix/operations/n-o/ordschur.md) · function · `(U: LinalgMatrixInput, T: LinalgMatrixInput, select: SchurSelect): OrdSchurResult`
+- [`OrthogonalMatrix`](../reference/functions/matrix/operations/n-o/OrthogonalMatrix.md) · function · `(input: number | ComplexOrRealMatrixInput, seed?: number): number[][]`
+- [`OrthogonalMatrixQ`](../reference/functions/matrix/operations/n-o/OrthogonalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | OrthogonalityOptions): boolean`
+- [`orthogonalProcrustes`](../reference/functions/matrix/operations/n-o/orthogonalProcrustes.md) · function · `(A: ComplexOrRealMatrixInput, B: ComplexOrRealMatrixInput): OrthogonalProcrustesResult`
+- [`outer2d`](../reference/functions/matrix/operations/n-o/outer2d.md) · function · `(a: unknown, b: unknown): number[][]`
 - [`PadLeft`](../reference/functions/matrix/operations/p-1/PadLeft.md) · function · `(list: readonly unknown[], n?: PadSize, padding?: unknown, margin?: number | readonly number[]): unknown[]`
 - [`PadRight`](../reference/functions/matrix/operations/p-1/PadRight.md) · function · `(list: readonly unknown[], n?: PadSize, padding?: unknown, margin?: number | readonly number[]): unknown[]`
 - [`pagectranspose`](../reference/functions/matrix/operations/p-1/pagectranspose.md) · function · `<T extends TensorBoxLike>(X: T, opts?: PageOrderOptions): T`
@@ -4016,9 +4016,9 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`SquareMatrixQ`](../reference/functions/matrix/operations/s-1/SquareMatrixQ.md) · function · `(expr: unknown): boolean`
 - [`SuperLU`](functions.md) · class · `new (L: SparseMatrix, U: SparseMatrix, permR: number[], permC: number[])`
 - [`svd`](../reference/functions/matrix/operations/s-2/svd.md) · function · `<const TOpts extends SVDOptions | 'econ' | 'full' | undefined = undefined>(matrix: DecompositionMatrixInput, options?: TOpts): SVDReturn<TOpts>`
-- [`svdappend`](../reference/functions/matrix/operations/s-2/svdappend.md) · function · `(U: LinalgMatrixInput, S: readonly number[] | Float64Array, V: LinalgMatrixInput, B: LinalgMatrixInput, options?: SvdAppendOptions): SvdAppendResult`
+- [`svdappend`](../reference/functions/matrix/operations/s-3/svdappend.md) · function · `(U: LinalgMatrixInput, S: readonly number[] | Float64Array, V: LinalgMatrixInput, B: LinalgMatrixInput, options?: SvdAppendOptions): SvdAppendResult`
 - [`svdBatched`](../reference/functions/matrix/operations/s-2/svdBatched.md) · function · `(A: PageArrayInput, options: PageSvdOptions & ({ computeUv: false; } | { compute_uv: false; })): unknown`
-- [`svdsketch`](../reference/functions/matrix/operations/s-2/svdsketch.md) · function · `(A: LinalgMatrixInput, tol?: number, options?: SvdSketchOptions): SvdSketchResult`
+- [`svdsketch`](../reference/functions/matrix/operations/s-3/svdsketch.md) · function · `(A: LinalgMatrixInput, tol?: number, options?: SvdSketchOptions): SvdSketchResult`
 - [`svdvals`](../reference/functions/matrix/operations/s-3/svdvals.md) · function · `(A: LinalgMatrixInput | readonly unknown[]): number[] | unknown[]`
 - [`symamd`](../reference/functions/matrix/operations/s-3/symamd.md) · function · `(A: SparseMatrixInput): number[]`
 - [`symbfact`](../reference/functions/matrix/operations/s-3/symbfact.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): SymbfactResult`
@@ -7354,8 +7354,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`isMixedMagnitude`](../reference/functions/core/types/g-m/isMixedMagnitude.md) · type-guard · `(value: unknown): value is MixedMagnitudeValue`
 - [`isQuantityArray`](../reference/functions/core/types/g-m/isQuantityArray.md) · type-guard · `(value: unknown): value is QuantityArrayValue`
 - [`isQuantityVariable`](../reference/functions/core/types/g-m/isQuantityVariable.md) · type-guard · `(value: unknown): value is QuantityVariableValue`
-- [`issparse`](../reference/functions/matrix/types/i-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
-- [`isspmatrix`](../reference/functions/matrix/types/i-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`issparse`](../reference/functions/matrix/types/a-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`isspmatrix`](../reference/functions/matrix/types/a-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
 - [`isVectorAround`](../reference/functions/core/types/g-m/isVectorAround.md) · type-guard · `(value: unknown): value is VectorAroundValue`
 - [`kibi`](functions.md) · constant
 - [`kilo`](functions.md) · constant
@@ -7408,13 +7408,13 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`TargetUnits`](../reference/functions/core/types/s-v/TargetUnits.md) · function · `(spec: string | UnitInstance): TargetUnitsSpec`
 - [`tebi`](functions.md) · constant
 - [`tera`](functions.md) · constant
-- [`tobsr`](../reference/functions/matrix/types/i-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
-- [`tocoo`](../reference/functions/matrix/types/i-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
-- [`tocsc`](../reference/functions/matrix/types/i-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
-- [`tocsr`](../reference/functions/matrix/types/i-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
-- [`todia`](../reference/functions/matrix/types/i-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
-- [`todok`](../reference/functions/matrix/types/i-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
-- [`tolil`](../reference/functions/matrix/types/i-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
+- [`tobsr`](../reference/functions/matrix/types/a-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
+- [`tocoo`](../reference/functions/matrix/types/a-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
+- [`tocsc`](../reference/functions/matrix/types/a-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
+- [`tocsr`](../reference/functions/matrix/types/a-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
+- [`todia`](../reference/functions/matrix/types/a-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
+- [`todok`](../reference/functions/matrix/types/a-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
+- [`tolil`](../reference/functions/matrix/types/a-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
 - [`ton_TNT`](functions.md) · constant
 - [`toSI`](../reference/functions/core/types/s-v/toSI.md) · function · `(value: UnitInstance | string): UnitInstance`
 - [`toUnitSystem`](../reference/functions/core/types/s-v/toUnitSystem.md) · function · `(value: UnitInstance | string, systemName: string): UnitInstance`
@@ -7538,7 +7538,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`destroyGlobalGPU`](<../reference/functions/gpu/(root)/d-s/destroyGlobalGPU.md>) · function
 - [`detectGPUCapabilities`](<../reference/functions/gpu/(root)/d-s/detectGPUCapabilities.md>) · function
 - [`diag`](../reference/functions/functions/factories/d-h/diag.md) · function · `(...args: unknown[]): unknown`
-- [`diagonal`](<../reference/functions/matrix/(root)/d/diagonal.md>) · function · `(...args: unknown[]): unknown`
+- [`diagonal`](<../reference/functions/matrix/(root)/d-l/diagonal.md>) · function · `(...args: unknown[]): unknown`
 - [`divide`](../reference/functions/arithmetic/arith-dispatch/a-l/divide.md) · function · `(...args: unknown[]): unknown`
 - [`dotMultiply`](../reference/functions/functions/factories/d-h/dotMultiply.md) · function · `(...args: unknown[]): unknown`
 - [`exp`](../reference/functions/arithmetic/arith-dispatch/a-l/exp.md) · function · `(...args: unknown[]): unknown`
@@ -7547,54 +7547,54 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`GPUContext`](matrix.md) · class
 - [`hasWebGPU`](<../reference/functions/gpu/(root)/d-s/hasWebGPU.md>) · function
 - [`identity`](../reference/functions/functions/factories/i-l/identity.md) · function · `(...args: unknown[]): unknown`
-- [`initializeParallelMatrix`](matrix.md) · function · `(): Promise<void>`
-- [`log`](matrix.md) · function · `(...args: unknown[]): unknown`
+- [`initializeParallelMatrix`](<../reference/functions/matrix/(root)/d-l/initializeParallelMatrix.md>) · function · `(): Promise<void>`
+- [`log`](<../reference/functions/matrix/(root)/d-l/log.md>) · function · `(...args: unknown[]): unknown`
 - [`max`](../reference/functions/arithmetic/arith-dispatch/m-s/max.md) · function · `(...args: unknown[]): unknown`
 - [`mean`](../reference/functions/arithmetic/arith-dispatch/m-s/mean.md) · function · `(...args: unknown[]): unknown`
 - [`min`](../reference/functions/arithmetic/arith-dispatch/m-s/min.md) · function · `(...args: unknown[]): unknown`
 - [`multiply`](../reference/functions/arithmetic/arith-dispatch/m-s/multiply.md) · function · `(...args: unknown[]): unknown`
 - [`norm`](../reference/functions/arithmetic/arith-dispatch/m-s/norm.md) · function · `(...args: unknown[]): unknown`
 - [`ones`](../reference/functions/functions/factories/m-r/ones.md) · function · `(...args: unknown[]): unknown`
-- [`parallelDiag`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelDotMultiply`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelIdentity`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrix`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixAbs`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixAdd`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixColumn`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixCos`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixDiagonal`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixDistance`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixDivide`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixDot`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixExp`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixHistogram`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixLog`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMatvec`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMax`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMean`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMin`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMultiply`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixNorm`](matrix.md) · function · `(...args: unknown[]): unknown`
+- [`parallelDiag`](<../reference/functions/matrix/(root)/p-1/parallelDiag.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelDotMultiply`](<../reference/functions/matrix/(root)/p-1/parallelDotMultiply.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelIdentity`](<../reference/functions/matrix/(root)/p-1/parallelIdentity.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrix`](<../reference/functions/matrix/(root)/p-1/parallelMatrix.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixAbs`](<../reference/functions/matrix/(root)/p-1/parallelMatrixAbs.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixAdd`](<../reference/functions/matrix/(root)/p-1/parallelMatrixAdd.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixColumn`](<../reference/functions/matrix/(root)/p-1/parallelMatrixColumn.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixCos`](<../reference/functions/matrix/(root)/p-1/parallelMatrixCos.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixDiagonal`](<../reference/functions/matrix/(root)/p-1/parallelMatrixDiagonal.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixDistance`](<../reference/functions/matrix/(root)/p-1/parallelMatrixDistance.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixDivide`](<../reference/functions/matrix/(root)/p-1/parallelMatrixDivide.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixDot`](<../reference/functions/matrix/(root)/p-1/parallelMatrixDot.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixExp`](<../reference/functions/matrix/(root)/p-1/parallelMatrixExp.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixHistogram`](<../reference/functions/matrix/(root)/p-1/parallelMatrixHistogram.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixLog`](<../reference/functions/matrix/(root)/p-1/parallelMatrixLog.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMatvec`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMatvec.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMax`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMax.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMean`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMean.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMin`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMin.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMultiply`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMultiply.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixNorm`](<../reference/functions/matrix/(root)/p-1/parallelMatrixNorm.md>) · function · `(...args: unknown[]): unknown`
 - [`parallelMatrixOperations`](matrix.md) · constant
-- [`parallelMatrixOuter`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixRow`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSin`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSize`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSqrt`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSquare`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixStd`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSubset`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSubtract`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSum`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixTan`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixTrace`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixTranspose`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixVariance`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelOnes`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelRandom`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelUnaryMinus`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelZeros`](matrix.md) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixOuter`](<../reference/functions/matrix/(root)/p-1/parallelMatrixOuter.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixRow`](<../reference/functions/matrix/(root)/p-1/parallelMatrixRow.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSin`](<../reference/functions/matrix/(root)/p-1/parallelMatrixSin.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSize`](<../reference/functions/matrix/(root)/p-1/parallelMatrixSize.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSqrt`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSqrt.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSquare`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSquare.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixStd`](<../reference/functions/matrix/(root)/p-2/parallelMatrixStd.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSubset`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSubset.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSubtract`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSubtract.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSum`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSum.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixTan`](<../reference/functions/matrix/(root)/p-2/parallelMatrixTan.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixTrace`](<../reference/functions/matrix/(root)/p-2/parallelMatrixTrace.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixTranspose`](<../reference/functions/matrix/(root)/p-2/parallelMatrixTranspose.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixVariance`](<../reference/functions/matrix/(root)/p-2/parallelMatrixVariance.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelOnes`](<../reference/functions/matrix/(root)/p-2/parallelOnes.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelRandom`](<../reference/functions/matrix/(root)/p-2/parallelRandom.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelUnaryMinus`](<../reference/functions/matrix/(root)/p-2/parallelUnaryMinus.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelZeros`](<../reference/functions/matrix/(root)/p-2/parallelZeros.md>) · function · `(...args: unknown[]): unknown`
 - [`pow`](../reference/functions/arithmetic/arith-dispatch/m-s/pow.md) · function · `(...args: unknown[]): unknown`
 - [`random`](../reference/functions/statistics/random-variables/p-s/random.md) · function · `(...args: unknown[]): unknown`
 - [`row`](../reference/functions/functions/factories/m-r/row.md) · function · `(...args: unknown[]): unknown`
@@ -7605,7 +7605,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`subset`](../reference/functions/functions/factories/s-t/subset.md) · function · `(...args: unknown[]): unknown`
 - [`subtract`](../reference/functions/arithmetic/arith-dispatch/m-s/subtract.md) · function · `(...args: unknown[]): unknown`
 - [`sum`](../reference/functions/arithmetic/arith-dispatch/m-s/sum.md) · function · `(...args: unknown[]): unknown`
-- [`terminateParallelMatrix`](matrix.md) · function · `(): Promise<void>`
+- [`terminateParallelMatrix`](<../reference/functions/matrix/(root)/t/terminateParallelMatrix.md>) · function · `(): Promise<void>`
 - [`trace`](../reference/functions/functions/factories/s-t/trace.md) · function · `(...args: unknown[]): unknown`
 - [`transpose`](../reference/functions/arithmetic/arith-dispatch/t-v/transpose.md) · function · `(...args: unknown[]): unknown`
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · function · `(...args: unknown[]): unknown`
@@ -7619,25 +7619,25 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`BackendRegistry`](matrix.md) · class · `new (): BackendRegistry`
 - [`BatchExecutor`](matrix.md) · class · `new (context: GPUContext, shaders: ShaderManager, bufferPool: BufferPool, options?: BatchOptions)`
 - [`BUILTIN_SHADERS`](matrix.md) · constant
-- [`clearFeatureCache`](matrix.md) · function · `(): void`
-- [`createBackendManager`](matrix.md) · function · `(hints?: ExtendedBackendHints): BackendManager`
-- [`createGPUMatrixBackend`](matrix.md) · function · `(config?: GPUMatrixBackendConfig): GPUMatrixBackend`
-- [`createParallelBackend`](matrix.md) · function · `(config?: ParallelBackendConfig): ParallelBackend`
-- [`createSyncManager`](matrix.md) · function · `(context: GPUContext, bufferPool: BufferPool, strategy?: SyncStrategy): SyncManager`
-- [`createWASMBackend`](matrix.md) · function · `(config?: WASMBackendConfig): WASMBackend`
+- [`clearFeatureCache`](../reference/functions/matrix/backends/c-i/clearFeatureCache.md) · function · `(): void`
+- [`createBackendManager`](../reference/functions/matrix/backends/c-i/createBackendManager.md) · function · `(hints?: ExtendedBackendHints): BackendManager`
+- [`createGPUMatrixBackend`](../reference/functions/matrix/backends/c-i/createGPUMatrixBackend.md) · function · `(config?: GPUMatrixBackendConfig): GPUMatrixBackend`
+- [`createParallelBackend`](../reference/functions/matrix/backends/c-i/createParallelBackend.md) · function · `(config?: ParallelBackendConfig): ParallelBackend`
+- [`createSyncManager`](../reference/functions/matrix/backends/c-i/createSyncManager.md) · function · `(context: GPUContext, bufferPool: BufferPool, strategy?: SyncStrategy): SyncManager`
+- [`createWASMBackend`](../reference/functions/matrix/backends/c-i/createWASMBackend.md) · function · `(config?: WASMBackendConfig): WASMBackend`
 - [`DEFAULT_BACKEND_HINTS`](matrix.md) · constant
 - [`DEFAULT_EXTENDED_HINTS`](matrix.md) · constant
-- [`destroyGlobalGPUBackend`](matrix.md) · function · `(): void`
-- [`detectWasmFeatures`](matrix.md) · function · `(): Promise<WasmFeatures>`
-- [`getCachedFeatures`](matrix.md) · function · `(): WasmFeatures | null`
-- [`getGlobalGPUBackend`](matrix.md) · function · `(): GPUBackend`
+- [`destroyGlobalGPUBackend`](../reference/functions/matrix/backends/c-i/destroyGlobalGPUBackend.md) · function · `(): void`
+- [`detectWasmFeatures`](../reference/functions/matrix/backends/c-i/detectWasmFeatures.md) · function · `(): Promise<WasmFeatures>`
+- [`getCachedFeatures`](../reference/functions/matrix/backends/c-i/getCachedFeatures.md) · function · `(): WasmFeatures | null`
+- [`getGlobalGPUBackend`](../reference/functions/matrix/backends/c-i/getGlobalGPUBackend.md) · function · `(): GPUBackend`
 - [`GPUBackend`](matrix.md) · class · `new (options?: GPUBackendOptions)`
 - [`gpuMatrixBackend`](matrix.md) · constant
 - [`GPUMatrixBackend`](matrix.md) · class · `new (config?: GPUMatrixBackendConfig)`
-- [`initializeGlobalGPUBackend`](matrix.md) · function · `(options?: GPUBackendOptions): Promise<boolean>`
-- [`isAtomicsAvailable`](matrix.md) · function · `(): boolean`
-- [`isSharedMemoryAvailable`](matrix.md) · function · `(): boolean`
-- [`isWasmAvailable`](matrix.md) · function · `(): boolean`
+- [`initializeGlobalGPUBackend`](../reference/functions/matrix/backends/c-i/initializeGlobalGPUBackend.md) · function · `(options?: GPUBackendOptions): Promise<boolean>`
+- [`isAtomicsAvailable`](../reference/functions/matrix/backends/c-i/isAtomicsAvailable.md) · function · `(): boolean`
+- [`isSharedMemoryAvailable`](../reference/functions/matrix/backends/c-i/isSharedMemoryAvailable.md) · function · `(): boolean`
+- [`isWasmAvailable`](../reference/functions/matrix/backends/c-i/isWasmAvailable.md) · function · `(): boolean`
 - [`jsBackend`](matrix.md) · constant
 - [`JSBackend`](matrix.md) · class · `new (): JSBackend`
 - [`parallelBackend`](matrix.md) · constant
@@ -7669,7 +7669,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`ArraySymbol`](../reference/functions/matrix/operations/a-b/ArraySymbol.md) · function · `(name: string, dims: readonly number[], domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr`
 - [`aslinearoperator`](../reference/functions/matrix/operations/a-b/aslinearoperator.md) · function · `(A: LinearOperatorLike): LinearOperator`
 - [`balance`](../reference/functions/matrix/operations/a-b/balance.md) · function · `(A: LinalgMatrixInput, opts?: 'noperm' | BalanceOptions): BalanceResult`
-- [`balanceForEig`](matrix.md) · function · `(a: number[][]): EigBalance`
+- [`balanceForEig`](../reference/functions/matrix/operations/a-b/balanceForEig.md) · function · `(a: number[][]): EigBalance`
 - [`Band`](../reference/functions/matrix/operations/a-b/Band.md) · function · `<T = number>(start: readonly [number, number], values: T | readonly T[] | readonly (readonly T[])[], shape: readonly [number, number], background?: T): T[][]`
 - [`bandwidth`](../reference/functions/matrix/operations/a-b/bandwidth.md) · function · `(A: LinalgMatrixInput | SparseMatrix, type: 'lower' | 'upper'): number`
 - [`bicg`](../reference/functions/matrix/operations/a-b/bicg.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: SparseKrylovOptions): SparseKrylovResult`
@@ -7687,7 +7687,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`cho_solve`](../reference/functions/matrix/operations/c-1/cho_solve.md) · function · `(factor: ChoFactorInput, b: readonly number[] | Float64Array, options?: ChoSolveOptions): number[]`
 - [`cho_solve_banded`](../reference/functions/matrix/operations/c-1/cho_solve_banded.md) · function · `(factor: ChoBandedFactorInput, b: readonly number[] | Float64Array, options?: ChoSolveOptions): number[]`
 - [`choFactor`](../reference/functions/matrix/operations/c-1/choFactor.md) · function · `(A: LinalgMatrixInput, options?: ChoFactorOptions): ChoFactorResult`
-- [`chol`](matrix.md) · function · `(A: DenseMatrix, triangle?: CholeskyTriangle): DenseMatrix`
+- [`chol`](../reference/functions/matrix/operations/c-1/chol.md) · function · `(A: DenseMatrix, triangle?: CholeskyTriangle): DenseMatrix`
 - [`cholesky_banded`](../reference/functions/matrix/operations/c-1/cholesky_banded.md) · function · `(ab: LinalgMatrixInput, options?: ChoFactorOptions): number[][]`
 - [`choleskyBanded`](../reference/functions/matrix/operations/c-1/choleskyBanded.md) · function · `(ab: LinalgMatrixInput, options?: ChoFactorOptions): number[][]`
 - [`choleskyBatched`](../reference/functions/matrix/operations/c-1/choleskyBatched.md) · function · `<T extends TensorBoxLike>(A: T, options?: CholeskyModeOption): T`
@@ -7703,8 +7703,8 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`cond1`](../reference/functions/matrix/operations/c-1/cond1.md) · function · `(A: LinalgMatrixInput): number`
 - [`conde`](../reference/functions/matrix/operations/c-1/conde.md) · function · `(A: LinalgMatrixInput): number`
 - [`condeig`](../reference/functions/matrix/operations/c-1/condeig.md) · function · `(A: LinalgMatrixInput, options: CondeigOptions & { fullOutput: true; }): CondeigFullResult`
-- [`condest`](matrix.md) · function · `(input: DenseMatrix | SparseMatrix, p?: number): number`
-- [`condi`](../reference/functions/matrix/operations/c-1/condi.md) · function · `(A: LinalgMatrixInput): number`
+- [`condest`](../reference/functions/matrix/operations/c-2/condest.md) · function · `(input: DenseMatrix | SparseMatrix, p?: number): number`
+- [`condi`](../reference/functions/matrix/operations/c-2/condi.md) · function · `(A: LinalgMatrixInput): number`
 - [`convolution_matrix`](../reference/functions/matrix/operations/c-2/convolution_matrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
 - [`convolutionMatrix`](../reference/functions/matrix/operations/c-2/convolutionMatrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
 - [`coreNilpotentDecomposition`](../reference/functions/matrix/operations/c-2/coreNilpotentDecomposition-2.md) · function · `(A: LinalgMatrixInput, tol?: number): CoreNilpotentResult`
@@ -7714,10 +7714,10 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`crossBatched`](../reference/functions/matrix/operations/c-2/crossBatched.md) · function · `(a: PageArrayInput, b: PageArrayInput, options?: CrossBatchedOptions): unknown`
 - [`CrossMatrix`](../reference/functions/matrix/operations/c-1/CrossMatrix.md) · function · `(r: KernelRadiusSpec, w?: KernelWidthSpec): number[][]`
 - [`decomposition`](../reference/functions/matrix/operations/d/decomposition.md) · function · `(A: LinalgMatrixInput, type?: DecompositionType, options?: DecompositionOptions): MatrixDecomposition`
-- [`decompositionInputToDenseMatrix`](matrix.md) · function · `(input: DecompositionMatrixInput): DenseMatrix`
-- [`decompositionInputToNestedArray`](matrix.md) · function · `(input: DecompositionMatrixInput): number[][]`
+- [`decompositionInputToDenseMatrix`](../reference/functions/matrix/operations/d/decompositionInputToDenseMatrix.md) · function · `(input: DecompositionMatrixInput): DenseMatrix`
+- [`decompositionInputToNestedArray`](../reference/functions/matrix/operations/d/decompositionInputToNestedArray.md) · function · `(input: DecompositionMatrixInput): number[][]`
 - [`DEFAULT_SOLVER_MAX_ELEMENTS`](matrix.md) · constant
-- [`densifyForSolver`](matrix.md) · function · `(input: unknown, options?: DensifyOptions): DenseMatrix | undefined`
+- [`densifyForSolver`](../reference/functions/matrix/operations/d/densifyForSolver.md) · function · `(input: unknown, options?: DensifyOptions): DenseMatrix | undefined`
 - [`density`](../reference/functions/matrix/operations/d/density.md) · function · `(A: SparseMatrixInput): number`
 - [`detBatched`](../reference/functions/matrix/operations/d/detBatched.md) · function · `(A: PageArrayInput): unknown`
 - [`DiagonalizableMatrixQ`](../reference/functions/matrix/operations/d/DiagonalizableMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
@@ -7729,126 +7729,126 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`dissect`](../reference/functions/matrix/operations/d/dissect.md) · function · `(A: SparseMatrixInput): number[]`
 - [`dmperm`](../reference/functions/matrix/operations/d/dmperm.md) · function · `(A: SparseMatrixInput): DmpermResult`
 - [`DrazinInverse`](../reference/functions/matrix/operations/d/DrazinInverse.md) · function · `(A: readonly (readonly number[])[], options?: RankToleranceOptions): number[][]`
-- [`eig`](matrix.md) · function · `(matrix: DecompositionMatrixInput, options?: EigOptions): EigResult`
-- [`eigBanded`](../reference/functions/matrix/operations/e-f/eigBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options: EigBandedOptions & { eigvalsOnly: true; }): number[]`
-- [`eigBatched`](../reference/functions/matrix/operations/e-f/eigBatched.md) · function · `(A: PageArrayInput, options?: PageEigOptions): PageEigResult`
-- [`EigenvalueDecomposition`](../reference/functions/matrix/operations/e-f/EigenvalueDecomposition.md) · function · `(A: LinalgMatrixInput): EigenvalueDecompositionResult`
-- [`eigh`](../reference/functions/matrix/operations/e-f/eigh.md) · function · `(A: LinalgMatrixInput, options: EighOptions & ({ eigvalsOnly: true; } | { eigvals_only: true; })): number[]`
-- [`eighTridiagonal`](../reference/functions/matrix/operations/e-f/eighTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options: EighTridiagonalOptions & { eigvalsOnly: true; }): number[]`
-- [`eigsK`](../reference/functions/matrix/operations/e-f/eigsK.md) · function · `(A: LinalgMatrixInput, k?: number, sigma?: EigsSigma, options?: EigsKOptions): EigsKResult`
-- [`eigsSparse`](../reference/functions/matrix/operations/e-f/eigsSparse.md) · function · `(A: LinearOperatorLike, k?: number, opts?: EigsSparseOptions): EigsSparseResult`
-- [`eigvals`](../reference/functions/matrix/operations/e-f/eigvals.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<EigOptions, 'computeVectors' | 'left' | 'right' | 'vectorLayout'>): Array<{ re: number; im: number; }>`
-- [`eigvalsBanded`](../reference/functions/matrix/operations/e-f/eigvalsBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options?: EigvalsBandedOptions): number[]`
-- [`eigvalsh`](../reference/functions/matrix/operations/e-f/eigvalsh.md) · function · `(A: LinalgMatrixInput, options?: Omit<EighOptions, 'eigvalsOnly' | 'eigvals_only'>): number[]`
-- [`eigvalshTridiagonal`](../reference/functions/matrix/operations/e-f/eigvalshTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options?: EigenSelection): number[]`
-- [`eigvalsWasm`](matrix.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<EigOptions, 'computeVectors'>): Promise<Array<{ re: number; im: number; }>>`
-- [`eigWasm`](matrix.md) · function · `(matrix: DecompositionMatrixInput, options?: EigOptions): Promise<EigResult>`
-- [`equilibrate`](../reference/functions/matrix/operations/e-f/equilibrate.md) · function · `(A: SparseMatrixInput): EquilibrateResult`
-- [`etree`](../reference/functions/matrix/operations/e-f/etree.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): number[]`
-- [`expmCond`](../reference/functions/matrix/operations/e-f/expmCond.md) · function · `(A: LinalgMatrixInput): number`
-- [`expmFrechet`](../reference/functions/matrix/operations/e-f/expmFrechet.md) · function · `(A: LinalgMatrixInput, E: LinalgMatrixInput, options?: ExpmFrechetOptions): ExpmFrechetResult`
-- [`expmMultiply`](../reference/functions/matrix/operations/e-f/expmMultiply.md) · function · `(A: LinearOperatorLike, B: SparseRhs, opts?: ExpmMultiplyOptions): number[] | number[][] | number[][][]`
-- [`expmv`](../reference/functions/matrix/operations/e-f/expmv.md) · function · `(A: LinalgMatrixInput | SparseMatrix, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix, t?: number | readonly number[], options?: ExpmvOptions): number[] | number[][] | Array<number[] | number[][]>`
-- [`factorized`](../reference/functions/matrix/operations/e-f/factorized.md) · function · `(A: SparseMatrixInput, opts?: SpluOptions): { (b: readonly number[] | Float64Array, trans?: SparseSolveTrans): number[]; (b: ReadonlyArray<readonly number[]> | DenseMatrix | SparseMatrix, trans?: SparseSolveTrans): number[][]; (b: Sparse...`
-- [`fiedler_companion`](../reference/functions/matrix/operations/e-f/fiedler_companion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
-- [`fiedlerCompanion`](../reference/functions/matrix/operations/e-f/fiedlerCompanion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
-- [`FrobeniusDecomposition`](../reference/functions/matrix/operations/e-f/FrobeniusDecomposition.md) · function · `(A: readonly (readonly number[])[]): FrobeniusDecompositionResult`
-- [`FrobeniusReduce`](../reference/functions/matrix/operations/e-f/FrobeniusReduce.md) · function · `(A: readonly (readonly number[])[]): number[][]`
-- [`funmMultiplyKrylov`](../reference/functions/matrix/operations/e-f/funmMultiplyKrylov.md) · function · `(f: (H: number[][]) => number[][], A: LinearOperatorLike, b: readonly number[], opts?: FunmMultiplyKrylovOptions): number[]`
-- [`GaborMatrix`](../reference/functions/matrix/operations/g-i/GaborMatrix.md) · function · `(spec: ScaleKernelSpec, k: readonly [number, number], phi?: number, options?: GaborMatrixOptions): number[][]`
-- [`gallery`](../reference/functions/matrix/operations/g-i/gallery.md) · function · `(name: GalleryName | 3 | 5 | string, ...args: unknown[]): number[][] | Complex[][]`
-- [`GaussianMatrix`](../reference/functions/matrix/operations/g-i/GaussianMatrix.md) · function · `(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: GaussianMatrixOptions): number[][]`
-- [`gcrotmk`](../reference/functions/matrix/operations/g-i/gcrotmk.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: GcrotmkOptions): SparseKrylovResult`
-- [`gsvd`](../reference/functions/matrix/operations/g-i/gsvd.md) · function · `(A: LinalgMatrixInput, B: LinalgMatrixInput): GsvdResult`
-- [`HermiteDecomposition`](../reference/functions/matrix/operations/g-i/HermiteDecomposition.md) · function · `(A: IntegerMatrixInput): HermiteDecompositionResult`
-- [`HermiteReduce`](../reference/functions/matrix/operations/g-i/HermiteReduce.md) · function · `(A: IntegerMatrixInput): bigint[][]`
-- [`HermitianMatrix`](../reference/functions/matrix/operations/g-i/HermitianMatrix.md) · function · `(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]`
-- [`HermitianMatrixQ`](../reference/functions/matrix/operations/g-i/HermitianMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`implicitNumber`](matrix.md) · function · `(value: unknown): number | undefined`
-- [`IndefiniteMatrixQ`](../reference/functions/matrix/operations/g-i/IndefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`Indexed`](../reference/functions/matrix/operations/g-i/Indexed.md) · function · `(array: PageArrayInput | SymbolicArrayExpr, index: ArrayIndexName | readonly ArrayIndexName[]): number | Complex | IndexedExpr | unknown[]`
-- [`innerProduct`](../reference/functions/matrix/operations/g-i/innerProduct.md) · function · `(a: unknown, b: unknown): number | unknown[]`
-- [`invBatched`](../reference/functions/matrix/operations/g-i/invBatched.md) · function · `<T extends TensorBoxLike>(A: T): T`
-- [`invpascal`](../reference/functions/matrix/operations/g-i/invpascal.md) · function · `(n: number, kind?: InvPascalKind): number[][]`
-- [`isbanded`](../reference/functions/matrix/operations/g-i/isbanded.md) · function · `(A: ComplexOrRealMatrixInput, lower: number, upper: number, tol?: number): boolean`
-- [`isdiag`](../reference/functions/matrix/operations/g-i/isdiag.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`ishermitian`](../reference/functions/matrix/operations/g-i/ishermitian.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
-- [`isLinearOperator`](../reference/functions/matrix/operations/g-i/isLinearOperator.md) · type-guard · `(value: unknown): value is LinearOperator`
-- [`isNonThreadable`](../reference/functions/matrix/operations/g-i/isNonThreadable.md) · type-guard · `(value: unknown): value is NonThreadableValue`
-- [`isPackedMatrixDescriptor`](matrix.md) · type-guard · `(value: unknown): value is PackedMatrixDescriptor`
-- [`isSptriangular`](../reference/functions/matrix/operations/g-i/isSptriangular.md) · function · `(A: SparseMatrixInput): IsSptriangularResult`
-- [`issymmetric`](../reference/functions/matrix/operations/g-i/issymmetric.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
-- [`isTensorBoxLike`](matrix.md) · type-guard · `(x: unknown): x is TensorBoxLike`
-- [`istril`](../reference/functions/matrix/operations/g-i/istril.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`istriu`](../reference/functions/matrix/operations/g-i/istriu.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`isTypedScalar`](matrix.md) · function · `(value: unknown): boolean`
-- [`jordanDecomposition`](../reference/functions/matrix/operations/j-l/jordanDecomposition-2.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
-- [`JordanDecomposition`](../reference/functions/matrix/operations/j-l/JordanDecomposition.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
-- [`JordanMatrix`](../reference/functions/matrix/operations/j-l/JordanMatrix.md) · function · `(blocksOrLambda: readonly JordanBlockSpec[] | ScalarEntry, size?: number): number[][] | Complex[][]`
-- [`JordanReduce`](../reference/functions/matrix/operations/j-l/JordanReduce.md) · function · `(A: ExactMatrixInput): number[][] | Complex[][]`
+- [`eig`](../reference/functions/matrix/operations/e/eig.md) · function · `(matrix: DecompositionMatrixInput, options?: EigOptions): EigResult`
+- [`eigBanded`](../reference/functions/matrix/operations/e/eigBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options: EigBandedOptions & { eigvalsOnly: true; }): number[]`
+- [`eigBatched`](../reference/functions/matrix/operations/e/eigBatched.md) · function · `(A: PageArrayInput, options?: PageEigOptions): PageEigResult`
+- [`EigenvalueDecomposition`](../reference/functions/matrix/operations/e/EigenvalueDecomposition.md) · function · `(A: LinalgMatrixInput): EigenvalueDecompositionResult`
+- [`eigh`](../reference/functions/matrix/operations/e/eigh.md) · function · `(A: LinalgMatrixInput, options: EighOptions & ({ eigvalsOnly: true; } | { eigvals_only: true; })): number[]`
+- [`eighTridiagonal`](../reference/functions/matrix/operations/e/eighTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options: EighTridiagonalOptions & { eigvalsOnly: true; }): number[]`
+- [`eigsK`](../reference/functions/matrix/operations/e/eigsK.md) · function · `(A: LinalgMatrixInput, k?: number, sigma?: EigsSigma, options?: EigsKOptions): EigsKResult`
+- [`eigsSparse`](../reference/functions/matrix/operations/e/eigsSparse.md) · function · `(A: LinearOperatorLike, k?: number, opts?: EigsSparseOptions): EigsSparseResult`
+- [`eigvals`](../reference/functions/matrix/operations/e/eigvals.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<EigOptions, 'computeVectors' | 'left' | 'right' | 'vectorLayout'>): Array<{ re: number; im: number; }>`
+- [`eigvalsBanded`](../reference/functions/matrix/operations/e/eigvalsBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options?: EigvalsBandedOptions): number[]`
+- [`eigvalsh`](../reference/functions/matrix/operations/e/eigvalsh.md) · function · `(A: LinalgMatrixInput, options?: Omit<EighOptions, 'eigvalsOnly' | 'eigvals_only'>): number[]`
+- [`eigvalshTridiagonal`](../reference/functions/matrix/operations/e/eigvalshTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options?: EigenSelection): number[]`
+- [`eigvalsWasm`](../reference/functions/matrix/operations/e/eigvalsWasm.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<EigOptions, 'computeVectors'>): Promise<Array<{ re: number; im: number; }>>`
+- [`eigWasm`](../reference/functions/matrix/operations/e/eigWasm.md) · function · `(matrix: DecompositionMatrixInput, options?: EigOptions): Promise<EigResult>`
+- [`equilibrate`](../reference/functions/matrix/operations/e/equilibrate.md) · function · `(A: SparseMatrixInput): EquilibrateResult`
+- [`etree`](../reference/functions/matrix/operations/e/etree.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): number[]`
+- [`expmCond`](../reference/functions/matrix/operations/e/expmCond.md) · function · `(A: LinalgMatrixInput): number`
+- [`expmFrechet`](../reference/functions/matrix/operations/e/expmFrechet.md) · function · `(A: LinalgMatrixInput, E: LinalgMatrixInput, options?: ExpmFrechetOptions): ExpmFrechetResult`
+- [`expmMultiply`](../reference/functions/matrix/operations/e/expmMultiply.md) · function · `(A: LinearOperatorLike, B: SparseRhs, opts?: ExpmMultiplyOptions): number[] | number[][] | number[][][]`
+- [`expmv`](../reference/functions/matrix/operations/e/expmv.md) · function · `(A: LinalgMatrixInput | SparseMatrix, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix, t?: number | readonly number[], options?: ExpmvOptions): number[] | number[][] | Array<number[] | number[][]>`
+- [`factorized`](../reference/functions/matrix/operations/f-h/factorized.md) · function · `(A: SparseMatrixInput, opts?: SpluOptions): { (b: readonly number[] | Float64Array, trans?: SparseSolveTrans): number[]; (b: ReadonlyArray<readonly number[]> | DenseMatrix | SparseMatrix, trans?: SparseSolveTrans): number[][]; (b: Sparse...`
+- [`fiedler_companion`](../reference/functions/matrix/operations/f-h/fiedler_companion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
+- [`fiedlerCompanion`](../reference/functions/matrix/operations/f-h/fiedlerCompanion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
+- [`FrobeniusDecomposition`](../reference/functions/matrix/operations/f-h/FrobeniusDecomposition.md) · function · `(A: readonly (readonly number[])[]): FrobeniusDecompositionResult`
+- [`FrobeniusReduce`](../reference/functions/matrix/operations/f-h/FrobeniusReduce.md) · function · `(A: readonly (readonly number[])[]): number[][]`
+- [`funmMultiplyKrylov`](../reference/functions/matrix/operations/f-h/funmMultiplyKrylov.md) · function · `(f: (H: number[][]) => number[][], A: LinearOperatorLike, b: readonly number[], opts?: FunmMultiplyKrylovOptions): number[]`
+- [`GaborMatrix`](../reference/functions/matrix/operations/f-h/GaborMatrix.md) · function · `(spec: ScaleKernelSpec, k: readonly [number, number], phi?: number, options?: GaborMatrixOptions): number[][]`
+- [`gallery`](../reference/functions/matrix/operations/f-h/gallery.md) · function · `(name: GalleryName | 3 | 5 | string, ...args: unknown[]): number[][] | Complex[][]`
+- [`GaussianMatrix`](../reference/functions/matrix/operations/f-h/GaussianMatrix.md) · function · `(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: GaussianMatrixOptions): number[][]`
+- [`gcrotmk`](../reference/functions/matrix/operations/f-h/gcrotmk.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: GcrotmkOptions): SparseKrylovResult`
+- [`gsvd`](../reference/functions/matrix/operations/f-h/gsvd.md) · function · `(A: LinalgMatrixInput, B: LinalgMatrixInput): GsvdResult`
+- [`HermiteDecomposition`](../reference/functions/matrix/operations/f-h/HermiteDecomposition.md) · function · `(A: IntegerMatrixInput): HermiteDecompositionResult`
+- [`HermiteReduce`](../reference/functions/matrix/operations/f-h/HermiteReduce.md) · function · `(A: IntegerMatrixInput): bigint[][]`
+- [`HermitianMatrix`](../reference/functions/matrix/operations/f-h/HermitianMatrix.md) · function · `(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]`
+- [`HermitianMatrixQ`](../reference/functions/matrix/operations/f-h/HermitianMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`implicitNumber`](../reference/functions/matrix/operations/i-j/implicitNumber.md) · function · `(value: unknown): number | undefined`
+- [`IndefiniteMatrixQ`](../reference/functions/matrix/operations/i-j/IndefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`Indexed`](../reference/functions/matrix/operations/i-j/Indexed.md) · function · `(array: PageArrayInput | SymbolicArrayExpr, index: ArrayIndexName | readonly ArrayIndexName[]): number | Complex | IndexedExpr | unknown[]`
+- [`innerProduct`](../reference/functions/matrix/operations/i-j/innerProduct.md) · function · `(a: unknown, b: unknown): number | unknown[]`
+- [`invBatched`](../reference/functions/matrix/operations/i-j/invBatched.md) · function · `<T extends TensorBoxLike>(A: T): T`
+- [`invpascal`](../reference/functions/matrix/operations/i-j/invpascal.md) · function · `(n: number, kind?: InvPascalKind): number[][]`
+- [`isbanded`](../reference/functions/matrix/operations/i-j/isbanded.md) · function · `(A: ComplexOrRealMatrixInput, lower: number, upper: number, tol?: number): boolean`
+- [`isdiag`](../reference/functions/matrix/operations/i-j/isdiag.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`ishermitian`](../reference/functions/matrix/operations/i-j/ishermitian.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
+- [`isLinearOperator`](../reference/functions/matrix/operations/i-j/isLinearOperator.md) · type-guard · `(value: unknown): value is LinearOperator`
+- [`isNonThreadable`](../reference/functions/matrix/operations/i-j/isNonThreadable.md) · type-guard · `(value: unknown): value is NonThreadableValue`
+- [`isPackedMatrixDescriptor`](../reference/functions/matrix/operations/i-j/isPackedMatrixDescriptor.md) · type-guard · `(value: unknown): value is PackedMatrixDescriptor`
+- [`isSptriangular`](../reference/functions/matrix/operations/i-j/isSptriangular.md) · function · `(A: SparseMatrixInput): IsSptriangularResult`
+- [`issymmetric`](../reference/functions/matrix/operations/i-j/issymmetric.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
+- [`isTensorBoxLike`](../reference/functions/matrix/operations/i-j/isTensorBoxLike.md) · type-guard · `(x: unknown): x is TensorBoxLike`
+- [`istril`](../reference/functions/matrix/operations/i-j/istril.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`istriu`](../reference/functions/matrix/operations/i-j/istriu.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`isTypedScalar`](../reference/functions/matrix/operations/i-j/isTypedScalar.md) · function · `(value: unknown): boolean`
+- [`jordanDecomposition`](../reference/functions/matrix/operations/i-j/jordanDecomposition-2.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
+- [`JordanDecomposition`](../reference/functions/matrix/operations/i-j/JordanDecomposition.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
+- [`JordanMatrix`](../reference/functions/matrix/operations/i-j/JordanMatrix.md) · function · `(blocksOrLambda: readonly JordanBlockSpec[] | ScalarEntry, size?: number): number[][] | Complex[][]`
+- [`JordanReduce`](../reference/functions/matrix/operations/i-j/JordanReduce.md) · function · `(A: ExactMatrixInput): number[][] | Complex[][]`
 - [`LaplacianNd`](matrix.md) · class · `new (gridShape: readonly number[], opts?: LaplacianNdOptions)`
-- [`LDLDecomposition`](../reference/functions/matrix/operations/j-l/LDLDecomposition.md) · function · `(A: readonly (readonly number[])[]): LDLDecompositionResult`
-- [`lgmres`](../reference/functions/matrix/operations/j-l/lgmres.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LgmresOptions): SparseKrylovResult`
+- [`LDLDecomposition`](../reference/functions/matrix/operations/l/LDLDecomposition.md) · function · `(A: readonly (readonly number[])[]): LDLDecompositionResult`
+- [`lgmres`](../reference/functions/matrix/operations/l/lgmres.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LgmresOptions): SparseKrylovResult`
 - [`LinAlgError`](matrix.md) · class · `new (messageOrParams: string | NumericErrorParams, options?: { cause?: unknown; }): NumericError`
 - [`LinearOperator`](matrix.md) · class · `new (config: LinearOperatorConfig)`
-- [`lobpcg`](../reference/functions/matrix/operations/j-l/lobpcg.md) · function · `(A: LinearOperatorLike, X: ReadonlyArray<readonly number[]> | DenseMatrix, opts?: LobpcgOptions): LobpcgResult`
-- [`LowerTriangularMatrix`](../reference/functions/matrix/operations/j-l/LowerTriangularMatrix.md) · function · `(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]`
-- [`LowerTriangularMatrixQ`](../reference/functions/matrix/operations/j-l/LowerTriangularMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean`
+- [`lobpcg`](../reference/functions/matrix/operations/l/lobpcg.md) · function · `(A: LinearOperatorLike, X: ReadonlyArray<readonly number[]> | DenseMatrix, opts?: LobpcgOptions): LobpcgResult`
+- [`LowerTriangularMatrix`](../reference/functions/matrix/operations/l/LowerTriangularMatrix.md) · function · `(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]`
+- [`LowerTriangularMatrixQ`](../reference/functions/matrix/operations/l/LowerTriangularMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean`
 - [`lowRankApprox`](../reference/functions/functions/typed/l-4/lowRankApprox.md) · function · `(matrix: DecompositionMatrixInput, r: number, options?: SVDOptions): number[][]`
-- [`lq`](matrix.md) · function · `(A: DecompositionMatrixInput): LQResult`
-- [`lscov`](../reference/functions/matrix/operations/j-l/lscov.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, V?: readonly number[] | Float64Array | LinalgMatrixInput, alg?: LscovAlgorithm): LscovResult`
-- [`lsmr`](../reference/functions/matrix/operations/j-l/lsmr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsmrOptions): LsmrResult`
-- [`lsqminnorm`](../reference/functions/matrix/operations/j-l/lsqminnorm.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, tolOrOpts: LsqMinNormOptions & { returnInfo: true; }): LsqMinNormInfo<number[]>`
-- [`lsqr`](../reference/functions/matrix/operations/j-l/lsqr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsqrOptions): LsqrResult`
-- [`lstsq`](../reference/functions/matrix/operations/j-l/lstsq.md) · function · `(A: DecompositionMatrixInput, b: readonly number[] | Float64Array, options: LstsqOptions & { fullOutput: true; }): LstsqResult<number[]>`
-- [`lstsqFull`](../reference/functions/matrix/operations/j-l/lstsqFull.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, options?: Omit<LstsqOptions, 'fullOutput'>): LstsqResult<number[]>`
+- [`lq`](../reference/functions/matrix/operations/l/lq.md) · function · `(A: DecompositionMatrixInput): LQResult`
+- [`lscov`](../reference/functions/matrix/operations/l/lscov.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, V?: readonly number[] | Float64Array | LinalgMatrixInput, alg?: LscovAlgorithm): LscovResult`
+- [`lsmr`](../reference/functions/matrix/operations/l/lsmr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsmrOptions): LsmrResult`
+- [`lsqminnorm`](../reference/functions/matrix/operations/l/lsqminnorm.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, tolOrOpts: LsqMinNormOptions & { returnInfo: true; }): LsqMinNormInfo<number[]>`
+- [`lsqr`](../reference/functions/matrix/operations/l/lsqr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsqrOptions): LsqrResult`
+- [`lstsq`](../reference/functions/matrix/operations/l/lstsq.md) · function · `(A: DecompositionMatrixInput, b: readonly number[] | Float64Array, options: LstsqOptions & { fullOutput: true; }): LstsqResult<number[]>`
+- [`lstsqFull`](../reference/functions/matrix/operations/l/lstsqFull.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, options?: Omit<LstsqOptions, 'fullOutput'>): LstsqResult<number[]>`
 - [`lu`](../reference/functions/functions/cas/j-l/lu.md) · function · `(A: DecompositionMatrixInput): LUResult`
-- [`lu_factor`](../reference/functions/matrix/operations/j-l/lu_factor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
-- [`luFactor`](../reference/functions/matrix/operations/j-l/luFactor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
-- [`luSolve`](matrix.md) · function · `(fac: LUResult, b: ArrayLike<number>): number[]`
-- [`magic`](../reference/functions/matrix/operations/m-n/magic.md) · function · `(n: number): number[][]`
-- [`matMul`](matrix.md) · function · `(A: number[][], B: number[][]): number[][]`
-- [`matmulBatched`](../reference/functions/matrix/operations/m-n/matmulBatched.md) · function · `<T extends TensorBoxLike>(a: T, b: PageArrayInput): T`
-- [`matmulToeplitz`](../reference/functions/matrix/operations/m-n/matmulToeplitz.md) · function · `(c: readonly number[] | readonly [readonly number[], readonly number[]], x: readonly number[]): number[]`
-- [`Matrices`](../reference/functions/matrix/operations/m-n/Matrices.md) · function · `(dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec`
-- [`matrix_norm`](../reference/functions/matrix/operations/m-n/matrix_norm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
-- [`matrixBalance`](../reference/functions/matrix/operations/m-n/matrixBalance.md) · function · `(A: ComplexOrRealMatrixInput, options: MatrixBalanceOptions & { separate: true; }): MatrixBalanceSeparateResult`
+- [`lu_factor`](../reference/functions/matrix/operations/l/lu_factor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
+- [`luFactor`](../reference/functions/matrix/operations/l/luFactor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
+- [`luSolve`](../reference/functions/matrix/operations/l/luSolve.md) · function · `(fac: LUResult, b: ArrayLike<number>): number[]`
+- [`magic`](../reference/functions/matrix/operations/m/magic.md) · function · `(n: number): number[][]`
+- [`matMul`](../reference/functions/matrix/operations/m/matMul.md) · function · `(A: number[][], B: number[][]): number[][]`
+- [`matmulBatched`](../reference/functions/matrix/operations/m/matmulBatched.md) · function · `<T extends TensorBoxLike>(a: T, b: PageArrayInput): T`
+- [`matmulToeplitz`](../reference/functions/matrix/operations/m/matmulToeplitz.md) · function · `(c: readonly number[] | readonly [readonly number[], readonly number[]], x: readonly number[]): number[]`
+- [`Matrices`](../reference/functions/matrix/operations/m/Matrices.md) · function · `(dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec`
+- [`matrix_norm`](../reference/functions/matrix/operations/m/matrix_norm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
+- [`matrixBalance`](../reference/functions/matrix/operations/m/matrixBalance.md) · function · `(A: ComplexOrRealMatrixInput, options: MatrixBalanceOptions & { separate: true; }): MatrixBalanceSeparateResult`
 - [`MatrixDecomposition`](matrix.md) · class · `new (A: LinalgMatrixInput, type?: DecompositionType, options?: DecompositionOptions)`
 - [`matrixExpm`](../reference/functions/functions/typed/m-1/matrixExpm.md) · function · `(input: SquareFunctionInput): DenseMatrix`
 - [`matrixLogm`](../reference/functions/functions/typed/m-1/matrixLogm.md) · function · `(input: SquareFunctionInput, opts?: LogmOptions): DenseMatrix`
-- [`matrixNorm`](../reference/functions/matrix/operations/m-n/matrixNorm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
+- [`matrixNorm`](../reference/functions/matrix/operations/m/matrixNorm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
 - [`matrixPinv`](matrix.md) · alias · `(A: DecompositionMatrixInput, opts?: PinvOptions): DenseMatrix`
-- [`matrixSchur`](matrix.md) · function · `(A: DecompositionMatrixInput, opts?: 'real' | (SchurOptions & { output?: 'real'; })): SchurResult`
+- [`matrixSchur`](../reference/functions/matrix/operations/m/matrixSchur.md) · function · `(A: DecompositionMatrixInput, opts?: 'real' | (SchurOptions & { output?: 'real'; })): SchurResult`
 - [`matrixSqrtm`](../reference/functions/functions/typed/m-1/matrixSqrtm.md) · function · `(input: SquareFunctionInput, opts?: SqrtmOptions): DenseMatrix`
-- [`MatrixSymbol`](../reference/functions/matrix/operations/m-n/MatrixSymbol.md) · function · `(name: string, dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr`
+- [`MatrixSymbol`](../reference/functions/matrix/operations/m/MatrixSymbol.md) · function · `(name: string, dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr`
 - [`matrixTranspose`](../reference/functions/functions/typed/m-1/matrixTranspose.md) · function · `(a: StackInput): unknown[]`
-- [`matvec`](../reference/functions/matrix/operations/m-n/matvec.md) · function · `(matrix: Float64Array, rows: number, cols: number, vector: Float64Array): Float64Array`
-- [`minors`](../reference/functions/matrix/operations/m-n/minors-2.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
-- [`Minors`](../reference/functions/matrix/operations/m-n/Minors.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
-- [`mpower`](matrix.md) · function · `(A: number, p: number): number`
-- [`multiDot`](../reference/functions/matrix/operations/m-n/multiDot.md) · function · `(arrays: readonly (PageArrayInput | Float64Array)[]): unknown`
-- [`NegativeDefiniteMatrixQ`](../reference/functions/matrix/operations/m-n/NegativeDefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`NegativeSemidefiniteMatrixQ`](../reference/functions/matrix/operations/m-n/NegativeSemidefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`nestedMatrixShape`](matrix.md) · function · `(input: readonly unknown[]): { rows: number; cols: number; }`
-- [`nnz`](../reference/functions/matrix/operations/m-n/nnz.md) · function · `(A: SparseMatrixInput): number`
-- [`NonThreadable`](../reference/functions/matrix/operations/m-n/NonThreadable.md) · function · `<T>(value: T): NonThreadableValue<T>`
-- [`nonzeros`](../reference/functions/matrix/operations/m-n/nonzeros.md) · function · `(A: SparseMatrixInput): number[]`
-- [`norm1`](../reference/functions/matrix/operations/m-n/norm1.md) · function · `(x: unknown): number | Unit`
+- [`matvec`](../reference/functions/matrix/operations/m/matvec.md) · function · `(matrix: Float64Array, rows: number, cols: number, vector: Float64Array): Float64Array`
+- [`minors`](../reference/functions/matrix/operations/m/minors-2.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
+- [`Minors`](../reference/functions/matrix/operations/m/Minors.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
+- [`mpower`](../reference/functions/matrix/operations/m/mpower.md) · function · `(A: number, p: number): number`
+- [`multiDot`](../reference/functions/matrix/operations/m/multiDot.md) · function · `(arrays: readonly (PageArrayInput | Float64Array)[]): unknown`
+- [`NegativeDefiniteMatrixQ`](../reference/functions/matrix/operations/n-o/NegativeDefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`NegativeSemidefiniteMatrixQ`](../reference/functions/matrix/operations/n-o/NegativeSemidefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`nestedMatrixShape`](../reference/functions/matrix/operations/n-o/nestedMatrixShape.md) · function · `(input: readonly unknown[]): { rows: number; cols: number; }`
+- [`nnz`](../reference/functions/matrix/operations/n-o/nnz.md) · function · `(A: SparseMatrixInput): number`
+- [`NonThreadable`](../reference/functions/matrix/operations/n-o/NonThreadable.md) · function · `<T>(value: T): NonThreadableValue<T>`
+- [`nonzeros`](../reference/functions/matrix/operations/n-o/nonzeros.md) · function · `(A: SparseMatrixInput): number[]`
+- [`norm1`](../reference/functions/matrix/operations/n-o/norm1.md) · function · `(x: unknown): number | Unit`
 - [`norm2`](../reference/functions/functions/typed/n-1/norm2.md) · function · `(matrix: DecompositionMatrixInput, options?: SVDOptions): number`
-- [`NormalMatrixQ`](../reference/functions/matrix/operations/m-n/NormalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`norme`](../reference/functions/matrix/operations/m-n/norme.md) · function · `(x: unknown): number | Unit`
-- [`normest`](../reference/functions/matrix/operations/m-n/normest.md) · function · `(A: LinalgMatrixInput | SparseMatrix, tol?: number, maxIter?: number): number`
+- [`NormalMatrixQ`](../reference/functions/matrix/operations/n-o/NormalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`norme`](../reference/functions/matrix/operations/n-o/norme.md) · function · `(x: unknown): number | Unit`
+- [`normest`](../reference/functions/matrix/operations/n-o/normest.md) · function · `(A: LinalgMatrixInput | SparseMatrix, tol?: number, maxIter?: number): number`
 - [`normFro`](../reference/functions/functions/typed/n-1/normFro.md) · function · `(matrix: DecompositionMatrixInput): number`
-- [`normi`](../reference/functions/matrix/operations/m-n/normi.md) · function · `(x: unknown): number | Unit`
-- [`onenormest`](../reference/functions/matrix/operations/o/onenormest.md) · function · `(A: LinearOperatorLike, opts?: { t?: number; itmax?: number; computeVectors?: false; }): number`
-- [`ordeig`](../reference/functions/matrix/operations/o/ordeig.md) · function · `(T: LinalgMatrixInput, BB?: LinalgMatrixInput): SchurEigenvalue[]`
-- [`OrderedSchurDecomposition`](../reference/functions/matrix/operations/o/OrderedSchurDecomposition.md) · function · `(A: readonly [number[][], number[][]], order?: SchurOrder): OrderedGeneralizedSchurResult`
-- [`ordqz`](../reference/functions/matrix/operations/o/ordqz.md) · function · `(AA: LinalgMatrixInput, BB: LinalgMatrixInput, Q: LinalgMatrixInput, Z: LinalgMatrixInput, select: SchurSelect): OrdQzResult`
-- [`ordschur`](../reference/functions/matrix/operations/o/ordschur.md) · function · `(U: LinalgMatrixInput, T: LinalgMatrixInput, select: SchurSelect): OrdSchurResult`
-- [`OrthogonalMatrix`](../reference/functions/matrix/operations/o/OrthogonalMatrix.md) · function · `(input: number | ComplexOrRealMatrixInput, seed?: number): number[][]`
-- [`OrthogonalMatrixQ`](../reference/functions/matrix/operations/o/OrthogonalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | OrthogonalityOptions): boolean`
-- [`orthogonalProcrustes`](../reference/functions/matrix/operations/o/orthogonalProcrustes.md) · function · `(A: ComplexOrRealMatrixInput, B: ComplexOrRealMatrixInput): OrthogonalProcrustesResult`
-- [`outer2d`](../reference/functions/matrix/operations/o/outer2d.md) · function · `(a: unknown, b: unknown): number[][]`
+- [`normi`](../reference/functions/matrix/operations/n-o/normi.md) · function · `(x: unknown): number | Unit`
+- [`onenormest`](../reference/functions/matrix/operations/n-o/onenormest.md) · function · `(A: LinearOperatorLike, opts?: { t?: number; itmax?: number; computeVectors?: false; }): number`
+- [`ordeig`](../reference/functions/matrix/operations/n-o/ordeig.md) · function · `(T: LinalgMatrixInput, BB?: LinalgMatrixInput): SchurEigenvalue[]`
+- [`OrderedSchurDecomposition`](../reference/functions/matrix/operations/n-o/OrderedSchurDecomposition.md) · function · `(A: readonly [number[][], number[][]], order?: SchurOrder): OrderedGeneralizedSchurResult`
+- [`ordqz`](../reference/functions/matrix/operations/n-o/ordqz.md) · function · `(AA: LinalgMatrixInput, BB: LinalgMatrixInput, Q: LinalgMatrixInput, Z: LinalgMatrixInput, select: SchurSelect): OrdQzResult`
+- [`ordschur`](../reference/functions/matrix/operations/n-o/ordschur.md) · function · `(U: LinalgMatrixInput, T: LinalgMatrixInput, select: SchurSelect): OrdSchurResult`
+- [`OrthogonalMatrix`](../reference/functions/matrix/operations/n-o/OrthogonalMatrix.md) · function · `(input: number | ComplexOrRealMatrixInput, seed?: number): number[][]`
+- [`OrthogonalMatrixQ`](../reference/functions/matrix/operations/n-o/OrthogonalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | OrthogonalityOptions): boolean`
+- [`orthogonalProcrustes`](../reference/functions/matrix/operations/n-o/orthogonalProcrustes.md) · function · `(A: ComplexOrRealMatrixInput, B: ComplexOrRealMatrixInput): OrthogonalProcrustesResult`
+- [`outer2d`](../reference/functions/matrix/operations/n-o/outer2d.md) · function · `(a: unknown, b: unknown): number[][]`
 - [`PadLeft`](../reference/functions/matrix/operations/p-1/PadLeft.md) · function · `(list: readonly unknown[], n?: PadSize, padding?: unknown, margin?: number | readonly number[]): unknown[]`
 - [`PadRight`](../reference/functions/matrix/operations/p-1/PadRight.md) · function · `(list: readonly unknown[], n?: PadSize, padding?: unknown, margin?: number | readonly number[]): unknown[]`
 - [`pagectranspose`](../reference/functions/matrix/operations/p-1/pagectranspose.md) · function · `<T extends TensorBoxLike>(X: T, opts?: PageOrderOptions): T`
@@ -7876,8 +7876,8 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`PopovDecomposition`](../reference/functions/matrix/operations/p-1/PopovDecomposition.md) · function · `(A: PolynomialMatrixInput, options: CoefficientOutputOptions): PopovDecompositionResult<Fraction[]>`
 - [`PositiveDefiniteMatrixQ`](../reference/functions/matrix/operations/p-1/PositiveDefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
 - [`PositiveSemidefiniteMatrixQ`](../reference/functions/matrix/operations/p-1/PositiveSemidefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`powerIteration`](matrix.md) · function · `(matrix: DecompositionMatrixInput, options?: { maxIterations?: number; tolerance?: number; }): { value: number; vector: number[]; }`
-- [`ql`](matrix.md) · function · `(A: DecompositionMatrixInput): QLResult`
+- [`powerIteration`](../reference/functions/matrix/operations/p-2/powerIteration.md) · function · `(matrix: DecompositionMatrixInput, options?: { maxIterations?: number; tolerance?: number; }): { value: number; vector: number[]; }`
+- [`ql`](../reference/functions/matrix/operations/q-r/ql.md) · function · `(A: DecompositionMatrixInput): QLResult`
 - [`qmr`](../reference/functions/matrix/operations/q-r/qmr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: QmrOptions): SparseKrylovResult`
 - [`qr`](../reference/functions/functions/factories/m-r/qr.md) · function · `(A: DecompositionMatrixInput, opts?: { mode?: 'reduced' | 'full' | 'complete'; }): QRResult`
 - [`qr_delete`](../reference/functions/matrix/operations/q-r/qr_delete.md) · function · `(Q: LinalgMatrixInput, R: LinalgMatrixInput, k: number, p?: number, which?: QrWhich): QrUpdateResult`
@@ -7888,17 +7888,17 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`qrinsert`](../reference/functions/matrix/operations/q-r/qrinsert-2.md) · function · `(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], k: number, which?: QrWhich): QrUpdateResult`
 - [`qrInsert`](../reference/functions/matrix/operations/q-r/qrInsert.md) · function · `(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], k: number, which?: QrWhich): QrUpdateResult`
 - [`qrMultiply`](../reference/functions/matrix/operations/q-r/qrMultiply.md) · function · `(A: LinalgMatrixInput, c: readonly number[], options?: QrMultiplyOptions): QrMultiplyResult<number[]>`
-- [`qrPivoted`](matrix.md) · function · `(A: DecompositionMatrixInput, opts?: QRPivotedOptions): QRPivotedResult`
+- [`qrPivoted`](../reference/functions/matrix/operations/q-r/qrPivoted.md) · function · `(A: DecompositionMatrixInput, opts?: QRPivotedOptions): QRPivotedResult`
 - [`qrupdate`](../reference/functions/matrix/operations/q-r/qrupdate-2.md) · function · `(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], v: readonly number[] | Float64Array | readonly (readonly number[])[]): QrUpdateResult`
 - [`qrUpdate`](../reference/functions/matrix/operations/q-r/qrUpdate.md) · function · `(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], v: readonly number[] | Float64Array | readonly (readonly number[])[]): QrUpdateResult`
 - [`RangeSpace`](../reference/functions/matrix/operations/q-r/RangeSpace.md) · function · `(A: readonly (readonly number[])[], options?: RankToleranceOptions): number[][]`
 - [`RankDecomposition`](../reference/functions/matrix/operations/q-r/RankDecomposition.md) · function · `(A: readonly (readonly number[])[], options?: RankToleranceOptions): RankDecompositionResult`
 - [`rcond`](../reference/functions/matrix/operations/q-r/rcond.md) · function · `(A: LinalgMatrixInput): number`
-- [`readRightHandSide`](matrix.md) · function · `(name: string, b: unknown, m: number): RightHandSide`
+- [`readRightHandSide`](../reference/functions/matrix/operations/q-r/readRightHandSide.md) · function · `(name: string, b: unknown, m: number): RightHandSide`
 - [`ReflectionMatrix`](../reference/functions/matrix/operations/q-r/ReflectionMatrix.md) · function · `(v: ComplexVectorInput): number[][] | Complex[][]`
-- [`registerPageTensorBoxer`](matrix.md) · function · `(boxer: PageTensorBoxer): void`
+- [`registerPageTensorBoxer`](../reference/functions/matrix/operations/q-r/registerPageTensorBoxer.md) · function · `(boxer: PageTensorBoxer): void`
 - [`rosser`](../reference/functions/matrix/operations/q-r/rosser.md) · function · `(): number[][]`
-- [`rq`](matrix.md) · function · `(A: DecompositionMatrixInput): RQResult`
+- [`rq`](../reference/functions/matrix/operations/q-r/rq.md) · function · `(A: DecompositionMatrixInput): RQResult`
 - [`rsf2csf`](../reference/functions/matrix/operations/q-r/rsf2csf.md) · function · `(U: LinalgMatrixInput, T?: LinalgMatrixInput): Rsf2CsfResult`
 - [`ScalingMatrix`](../reference/functions/matrix/operations/s-1/ScalingMatrix.md) · function · `(s: SpecialMatrixVectorInput | number, v?: SpecialMatrixVectorInput): number[][]`
 - [`ShearingMatrix`](../reference/functions/matrix/operations/s-1/ShearingMatrix.md) · function · `(theta: number, v: SpecialMatrixVectorInput, n: SpecialMatrixVectorInput): number[][]`
@@ -7927,7 +7927,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`spaugment`](../reference/functions/matrix/operations/s-2/spaugment.md) · function · `(A: SparseMatrixInput, c?: number): SparseMatrix`
 - [`spbandwidth`](../reference/functions/matrix/operations/s-2/spbandwidth.md) · function · `(A: SparseMatrixInput): SpbandwidthResult`
 - [`spdiags`](../reference/functions/matrix/operations/s-2/spdiags.md) · function · `(data: readonly number[] | ReadonlyArray<readonly number[] | Float64Array>, diagsOffsets: number | readonly number[], m?: number, n?: number): SparseMatrix`
-- [`spectralRadiusWasm`](matrix.md) · function · `(matrix: DecompositionMatrixInput, options?: { maxIterations?: number; tolerance?: number; }): Promise<number>`
+- [`spectralRadiusWasm`](../reference/functions/matrix/operations/s-2/spectralRadiusWasm.md) · function · `(matrix: DecompositionMatrixInput, options?: { maxIterations?: number; tolerance?: number; }): Promise<number>`
 - [`spfun`](../reference/functions/matrix/operations/s-2/spfun.md) · function · `(fn: (value: number, row: number, col: number) => number, A: SparseMatrixInput): SparseMatrix`
 - [`spilu`](../reference/functions/matrix/operations/s-2/spilu.md) · function · `(A: SparseMatrixInput, opts?: SpiluOptions): SuperLU`
 - [`splu`](../reference/functions/matrix/operations/s-2/splu.md) · function · `(A: SparseMatrixInput, opts?: SpluOptions): SuperLU`
@@ -7942,11 +7942,11 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`SquareMatrixQ`](../reference/functions/matrix/operations/s-1/SquareMatrixQ.md) · function · `(expr: unknown): boolean`
 - [`SuperLU`](matrix.md) · class · `new (L: SparseMatrix, U: SparseMatrix, permR: number[], permC: number[])`
 - [`svd`](../reference/functions/matrix/operations/s-2/svd.md) · function · `<const TOpts extends SVDOptions | 'econ' | 'full' | undefined = undefined>(matrix: DecompositionMatrixInput, options?: TOpts): SVDReturn<TOpts>`
-- [`svdappend`](../reference/functions/matrix/operations/s-2/svdappend.md) · function · `(U: LinalgMatrixInput, S: readonly number[] | Float64Array, V: LinalgMatrixInput, B: LinalgMatrixInput, options?: SvdAppendOptions): SvdAppendResult`
+- [`svdappend`](../reference/functions/matrix/operations/s-3/svdappend.md) · function · `(U: LinalgMatrixInput, S: readonly number[] | Float64Array, V: LinalgMatrixInput, B: LinalgMatrixInput, options?: SvdAppendOptions): SvdAppendResult`
 - [`svdBatched`](../reference/functions/matrix/operations/s-2/svdBatched.md) · function · `(A: PageArrayInput, options: PageSvdOptions & ({ computeUv: false; } | { compute_uv: false; })): unknown`
-- [`svdsketch`](../reference/functions/matrix/operations/s-2/svdsketch.md) · function · `(A: LinalgMatrixInput, tol?: number, options?: SvdSketchOptions): SvdSketchResult`
+- [`svdsketch`](../reference/functions/matrix/operations/s-3/svdsketch.md) · function · `(A: LinalgMatrixInput, tol?: number, options?: SvdSketchOptions): SvdSketchResult`
 - [`svdvals`](../reference/functions/matrix/operations/s-3/svdvals.md) · function · `(A: LinalgMatrixInput | readonly unknown[]): number[] | unknown[]`
-- [`svdWasm`](matrix.md) · function · `(matrix: DecompositionMatrixInput, options?: SVDOptions): Promise<SVDResult>`
+- [`svdWasm`](../reference/functions/matrix/operations/s-2/svdWasm.md) · function · `(matrix: DecompositionMatrixInput, options?: SVDOptions): Promise<SVDResult>`
 - [`symamd`](../reference/functions/matrix/operations/s-3/symamd.md) · function · `(A: SparseMatrixInput): number[]`
 - [`symbfact`](../reference/functions/matrix/operations/s-3/symbfact.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): SymbfactResult`
 - [`SymbolicDeltaProductArray`](../reference/functions/matrix/operations/s-1/SymbolicDeltaProductArray.md) · function · `(dims: readonly number[], groups: readonly (readonly number[])[]): ArrayDeltaExpr`
@@ -7991,7 +7991,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 ### types (23)
 
-- [`assertDenseMatrixSize`](matrix.md) · function · `(rows: number, cols: number): void`
+- [`assertDenseMatrixSize`](../reference/functions/matrix/types/a-t/assertDenseMatrixSize.md) · function · `(rows: number, cols: number): void`
 - [`BsrMatrix`](matrix.md) · class · `new (rows: number, cols: number, blocksize: [number, number], data: Float64Array | number[] | ReadonlyArray<ReadonlyArray<readonly number[]>>, indices: Int32Array | number[], indptr: Int32Array | number[])`
 - [`CooMatrix`](matrix.md) · class · `new (rows: number, cols: number, row: Int32Array | number[], col: Int32Array | number[], data: Float64Array | number[])`
 - [`CscMatrix`](matrix.md) · class · `new (rows: number, cols: number, data: Float64Array | number[], indices: Int32Array | number[], indptr: Int32Array | number[])`
@@ -8001,19 +8001,19 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`DokMatrix`](matrix.md) · class · `new (rows: number, cols: number, entries?: Iterable<{ row: number; col: number; value: number; }>)`
 - [`isDenseMatrix`](../reference/functions/functions/matrix-functions/i-t/isDenseMatrix.md) · type-guard · `(value: unknown): value is DenseMatrix`
 - [`isMatrix`](../reference/functions/functions/matrix-functions/i-t/isMatrix.md) · type-guard · `<T = number>(value: unknown): value is Matrix<T>`
-- [`isNativeMatrix`](matrix.md) · type-guard · `(value: unknown): value is Matrix<number>`
-- [`issparse`](../reference/functions/matrix/types/i-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`isNativeMatrix`](../reference/functions/matrix/types/a-t/isNativeMatrix.md) · type-guard · `(value: unknown): value is Matrix<number>`
+- [`issparse`](../reference/functions/matrix/types/a-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
 - [`isSparseMatrix`](../reference/functions/functions/matrix-functions/i-t/isSparseMatrix.md) · type-guard · `(value: unknown): value is SparseMatrix`
-- [`isspmatrix`](../reference/functions/matrix/types/i-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`isspmatrix`](../reference/functions/matrix/types/a-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
 - [`LilMatrix`](matrix.md) · class · `new (rows: number, cols: number)`
 - [`Matrix`](matrix.md) · class · `new <T = number>(): Matrix<T>`
-- [`tobsr`](../reference/functions/matrix/types/i-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
-- [`tocoo`](../reference/functions/matrix/types/i-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
-- [`tocsc`](../reference/functions/matrix/types/i-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
-- [`tocsr`](../reference/functions/matrix/types/i-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
-- [`todia`](../reference/functions/matrix/types/i-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
-- [`todok`](../reference/functions/matrix/types/i-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
-- [`tolil`](../reference/functions/matrix/types/i-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
+- [`tobsr`](../reference/functions/matrix/types/a-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
+- [`tocoo`](../reference/functions/matrix/types/a-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
+- [`tocsc`](../reference/functions/matrix/types/a-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
+- [`tocsr`](../reference/functions/matrix/types/a-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
+- [`todia`](../reference/functions/matrix/types/a-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
+- [`todok`](../reference/functions/matrix/types/a-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
+- [`tolil`](../reference/functions/matrix/types/a-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
 
 ## @danielsimonjr/mathts-gpu
 
@@ -8137,7 +8137,7 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`conjugate`](tensor.md) · function · `(t: Tensor): Tensor`
 - [`crossBatched`](../reference/functions/matrix/operations/c-2/crossBatched.md) · function · `(a: PageArrayInput, b: PageArrayInput, options?: CrossBatchedOptions): unknown`
 - [`detBatched`](../reference/functions/matrix/operations/d/detBatched.md) · function · `(A: PageArrayInput): unknown`
-- [`eigBatched`](../reference/functions/matrix/operations/e-f/eigBatched.md) · function · `(A: PageArrayInput, options?: PageEigOptions): PageEigResult`
+- [`eigBatched`](../reference/functions/matrix/operations/e/eigBatched.md) · function · `(A: PageArrayInput, options?: PageEigOptions): PageEigResult`
 - [`einsum`](tensor.md) · function · `(spec: EinsumSpec, ...operands: Tensor[]): Tensor`
 - [`einsumPath`](tensor.md) · function · `(subscripts: string, operands: ReadonlyArray<Tensor | ReadonlyArray<number>>, opts?: EinsumPathOptions): EinsumPathResult`
 - [`evaluateTensorExpr`](tensor.md) · function · `(expr: TensorExpr, bindings: Readonly<Record<string, Tensor>>): Tensor`
@@ -8147,9 +8147,9 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`Hermitian`](tensor.md) · class · `new (slots: ReadonlyArray<number>)`
 - [`hodgeDual`](tensor.md) · function · `(tensor: Tensor, d?: number): Tensor`
 - [`inner`](tensor.md) · function · `(a: Tensor, b: Tensor): Tensor`
-- [`invBatched`](../reference/functions/matrix/operations/g-i/invBatched.md) · function · `<T extends TensorBoxLike>(A: T): T`
+- [`invBatched`](../reference/functions/matrix/operations/i-j/invBatched.md) · function · `<T extends TensorBoxLike>(A: T): T`
 - [`leviCivitaTensor`](tensor.md) · function · `(d: number, opts?: LeviCivitaOptions): Tensor`
-- [`matmulBatched`](../reference/functions/matrix/operations/m-n/matmulBatched.md) · function · `<T extends TensorBoxLike>(a: T, b: PageArrayInput): T`
+- [`matmulBatched`](../reference/functions/matrix/operations/m/matmulBatched.md) · function · `<T extends TensorBoxLike>(a: T, b: PageArrayInput): T`
 - [`nonzero`](../reference/functions/functions/typed/n-1/nonzero.md) · function · `(t: Tensor): Tensor[]`
 - [`pad`](../reference/functions/functions/typed/p-1/pad.md) · function · `(t: Tensor, padWidths: readonly (readonly [number, number])[], opts?: PadOptions): Tensor`
 - [`pagectranspose`](../reference/functions/matrix/operations/p-1/pagectranspose.md) · function · `<T extends TensorBoxLike>(X: T, opts?: PageOrderOptions): T`
@@ -8962,7 +8962,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`LN10Dependencies`](compat.md) · constant
 - [`LN2`](compat.md) · constant
 - [`LN2Dependencies`](compat.md) · constant
-- [`log`](compat.md) · alias · `(a: number): number | Complex`
+- [`log`](<../reference/functions/matrix/(root)/d-l/log.md>) · alias · `(a: number): number | Complex`
 - [`log10`](../reference/functions/arithmetic/arith-dispatch/a-l/log10.md) · alias · `(a: number): number | Complex`
 - [`log10Dependencies`](compat.md) · constant
 - [`LOG10E`](compat.md) · constant
@@ -9880,7 +9880,7 @@ Root exports: 127. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`larger`](../reference/functions/arithmetic/arith-dispatch/a-l/larger.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`largerEq`](../reference/functions/arithmetic/arith-dispatch/a-l/largerEq.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`lcm`](../reference/functions/arithmetic/arith-dispatch/a-l/lcm.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
-- [`log`](arithmetic.md) · alias · `(a: number): number | Complex`
+- [`log`](<../reference/functions/matrix/(root)/d-l/log.md>) · alias · `(a: number): number | Complex`
 - [`log10`](../reference/functions/arithmetic/arith-dispatch/a-l/log10.md) · function · `(a: number): number | Complex`
 - [`log1p`](../reference/functions/arithmetic/arith-dispatch/a-l/log1p.md) · function · `(args_0: BigNumber): BigNumber | Complex`
 - [`log2`](../reference/functions/arithmetic/arith-dispatch/a-l/log2.md) · function · `(args_0: BigNumber): BigNumber | Complex`
@@ -12077,22 +12077,22 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### (root) (17)
 
-- [`condest`](linalg.md) · function
+- [`condest`](../reference/functions/matrix/operations/c-2/condest.md) · function
 - [`DenseMatrix`](linalg.md) · class
-- [`diagonal`](<../reference/functions/matrix/(root)/d/diagonal.md>) · function · `(...args: unknown[]): unknown`
-- [`eigvalsWasm`](linalg.md) · function
-- [`eigWasm`](linalg.md) · function
-- [`lq`](linalg.md) · function
-- [`luSolve`](linalg.md) · function
+- [`diagonal`](<../reference/functions/matrix/(root)/d-l/diagonal.md>) · function · `(...args: unknown[]): unknown`
+- [`eigvalsWasm`](../reference/functions/matrix/operations/e/eigvalsWasm.md) · function
+- [`eigWasm`](../reference/functions/matrix/operations/e/eigWasm.md) · function
+- [`lq`](../reference/functions/matrix/operations/l/lq.md) · function
+- [`luSolve`](../reference/functions/matrix/operations/l/luSolve.md) · function
 - [`matrixPinv`](linalg.md) · function
-- [`matrixSchur`](linalg.md) · function
-- [`powerIteration`](linalg.md) · function
-- [`ql`](linalg.md) · function
-- [`qrPivoted`](linalg.md) · function
-- [`rq`](linalg.md) · function
+- [`matrixSchur`](../reference/functions/matrix/operations/m/matrixSchur.md) · function
+- [`powerIteration`](../reference/functions/matrix/operations/p-2/powerIteration.md) · function
+- [`ql`](../reference/functions/matrix/operations/q-r/ql.md) · function
+- [`qrPivoted`](../reference/functions/matrix/operations/q-r/qrPivoted.md) · function
+- [`rq`](../reference/functions/matrix/operations/q-r/rq.md) · function
 - [`SparseMatrix`](linalg.md) · class
-- [`spectralRadiusWasm`](linalg.md) · function
-- [`svdWasm`](linalg.md) · function
+- [`spectralRadiusWasm`](../reference/functions/matrix/operations/s-2/spectralRadiusWasm.md) · function
+- [`svdWasm`](../reference/functions/matrix/operations/s-2/svdWasm.md) · function
 - [`transposeNestedArray`](linalg.md) · function
 
 ### bridge (1)
@@ -12101,10 +12101,10 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### cas (4)
 
-- [`chol`](linalg.md) · alias · `(A: DenseMatrix, triangle?: 'upper' | 'lower'): DenseMatrix`
-- [`eig`](linalg.md) · alias · `(A: readonly (readonly number[])[] | DenseMatrix, options?: Parameters<typeof matrixEig>[1]): ReturnType<typeof matrixEig>`
+- [`chol`](../reference/functions/matrix/operations/c-1/chol.md) · alias · `(A: DenseMatrix, triangle?: 'upper' | 'lower'): DenseMatrix`
+- [`eig`](../reference/functions/matrix/operations/e/eig.md) · alias · `(A: readonly (readonly number[])[] | DenseMatrix, options?: Parameters<typeof matrixEig>[1]): ReturnType<typeof matrixEig>`
 - [`lu`](../reference/functions/functions/cas/j-l/lu.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): ReturnType<typeof matrixLu>`
-- [`mpower`](linalg.md) · alias · `(a: unknown, p: unknown): unknown`
+- [`mpower`](../reference/functions/matrix/operations/m/mpower.md) · alias · `(a: unknown, p: unknown): unknown`
 
 ### factories (1)
 
@@ -12161,7 +12161,7 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`cond1`](../reference/functions/matrix/operations/c-1/cond1.md) · function · `(A: LinalgMatrixInput): number`
 - [`conde`](../reference/functions/matrix/operations/c-1/conde.md) · function · `(A: LinalgMatrixInput): number`
 - [`condeig`](../reference/functions/matrix/operations/c-1/condeig.md) · function · `(A: LinalgMatrixInput, options: CondeigOptions & { fullOutput: true; }): CondeigFullResult`
-- [`condi`](../reference/functions/matrix/operations/c-1/condi.md) · function · `(A: LinalgMatrixInput): number`
+- [`condi`](../reference/functions/matrix/operations/c-2/condi.md) · function · `(A: LinalgMatrixInput): number`
 - [`convolution_matrix`](../reference/functions/matrix/operations/c-2/convolution_matrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
 - [`convolutionMatrix`](../reference/functions/matrix/operations/c-2/convolutionMatrix.md) · function · `(a: ComplexVectorInput, n: number, mode?: ConvolutionMode): number[][] | Complex[][]`
 - [`coreNilpotentDecomposition`](../reference/functions/matrix/operations/c-2/coreNilpotentDecomposition-2.md) · function · `(A: LinalgMatrixInput, tol?: number): CoreNilpotentResult`
@@ -12182,104 +12182,104 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`dissect`](../reference/functions/matrix/operations/d/dissect.md) · function · `(A: SparseMatrixInput): number[]`
 - [`dmperm`](../reference/functions/matrix/operations/d/dmperm.md) · function · `(A: SparseMatrixInput): DmpermResult`
 - [`DrazinInverse`](../reference/functions/matrix/operations/d/DrazinInverse.md) · function · `(A: readonly (readonly number[])[], options?: RankToleranceOptions): number[][]`
-- [`eigBanded`](../reference/functions/matrix/operations/e-f/eigBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options: EigBandedOptions & { eigvalsOnly: true; }): number[]`
-- [`eigBatched`](../reference/functions/matrix/operations/e-f/eigBatched.md) · function · `(A: PageArrayInput, options?: PageEigOptions): PageEigResult`
-- [`EigenvalueDecomposition`](../reference/functions/matrix/operations/e-f/EigenvalueDecomposition.md) · function · `(A: LinalgMatrixInput): EigenvalueDecompositionResult`
-- [`eigh`](../reference/functions/matrix/operations/e-f/eigh.md) · function · `(A: LinalgMatrixInput, options: EighOptions & ({ eigvalsOnly: true; } | { eigvals_only: true; })): number[]`
-- [`eighTridiagonal`](../reference/functions/matrix/operations/e-f/eighTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options: EighTridiagonalOptions & { eigvalsOnly: true; }): number[]`
-- [`eigsK`](../reference/functions/matrix/operations/e-f/eigsK.md) · function · `(A: LinalgMatrixInput, k?: number, sigma?: EigsSigma, options?: EigsKOptions): EigsKResult`
-- [`eigsSparse`](../reference/functions/matrix/operations/e-f/eigsSparse.md) · function · `(A: LinearOperatorLike, k?: number, opts?: EigsSparseOptions): EigsSparseResult`
-- [`eigvals`](../reference/functions/matrix/operations/e-f/eigvals.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<EigOptions, 'computeVectors' | 'left' | 'right' | 'vectorLayout'>): Array<{ re: number; im: number; }>`
-- [`eigvalsBanded`](../reference/functions/matrix/operations/e-f/eigvalsBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options?: EigvalsBandedOptions): number[]`
-- [`eigvalsh`](../reference/functions/matrix/operations/e-f/eigvalsh.md) · function · `(A: LinalgMatrixInput, options?: Omit<EighOptions, 'eigvalsOnly' | 'eigvals_only'>): number[]`
-- [`eigvalshTridiagonal`](../reference/functions/matrix/operations/e-f/eigvalshTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options?: EigenSelection): number[]`
-- [`equilibrate`](../reference/functions/matrix/operations/e-f/equilibrate.md) · function · `(A: SparseMatrixInput): EquilibrateResult`
-- [`etree`](../reference/functions/matrix/operations/e-f/etree.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): number[]`
-- [`expmCond`](../reference/functions/matrix/operations/e-f/expmCond.md) · function · `(A: LinalgMatrixInput): number`
-- [`expmFrechet`](../reference/functions/matrix/operations/e-f/expmFrechet.md) · function · `(A: LinalgMatrixInput, E: LinalgMatrixInput, options?: ExpmFrechetOptions): ExpmFrechetResult`
-- [`expmMultiply`](../reference/functions/matrix/operations/e-f/expmMultiply.md) · function · `(A: LinearOperatorLike, B: SparseRhs, opts?: ExpmMultiplyOptions): number[] | number[][] | number[][][]`
-- [`expmv`](../reference/functions/matrix/operations/e-f/expmv.md) · function · `(A: LinalgMatrixInput | SparseMatrix, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix, t?: number | readonly number[], options?: ExpmvOptions): number[] | number[][] | Array<number[] | number[][]>`
-- [`factorized`](../reference/functions/matrix/operations/e-f/factorized.md) · function · `(A: SparseMatrixInput, opts?: SpluOptions): { (b: readonly number[] | Float64Array, trans?: SparseSolveTrans): number[]; (b: ReadonlyArray<readonly number[]> | DenseMatrix | SparseMatrix, trans?: SparseSolveTrans): number[][]; (b: Sparse...`
-- [`fiedler_companion`](../reference/functions/matrix/operations/e-f/fiedler_companion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
-- [`fiedlerCompanion`](../reference/functions/matrix/operations/e-f/fiedlerCompanion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
-- [`FrobeniusDecomposition`](../reference/functions/matrix/operations/e-f/FrobeniusDecomposition.md) · function · `(A: readonly (readonly number[])[]): FrobeniusDecompositionResult`
-- [`FrobeniusReduce`](../reference/functions/matrix/operations/e-f/FrobeniusReduce.md) · function · `(A: readonly (readonly number[])[]): number[][]`
-- [`funmMultiplyKrylov`](../reference/functions/matrix/operations/e-f/funmMultiplyKrylov.md) · function · `(f: (H: number[][]) => number[][], A: LinearOperatorLike, b: readonly number[], opts?: FunmMultiplyKrylovOptions): number[]`
-- [`GaborMatrix`](../reference/functions/matrix/operations/g-i/GaborMatrix.md) · function · `(spec: ScaleKernelSpec, k: readonly [number, number], phi?: number, options?: GaborMatrixOptions): number[][]`
-- [`gallery`](../reference/functions/matrix/operations/g-i/gallery.md) · function · `(name: GalleryName | 3 | 5 | string, ...args: unknown[]): number[][] | Complex[][]`
-- [`GaussianMatrix`](../reference/functions/matrix/operations/g-i/GaussianMatrix.md) · function · `(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: GaussianMatrixOptions): number[][]`
-- [`gcrotmk`](../reference/functions/matrix/operations/g-i/gcrotmk.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: GcrotmkOptions): SparseKrylovResult`
-- [`gsvd`](../reference/functions/matrix/operations/g-i/gsvd.md) · function · `(A: LinalgMatrixInput, B: LinalgMatrixInput): GsvdResult`
-- [`HermiteDecomposition`](../reference/functions/matrix/operations/g-i/HermiteDecomposition.md) · function · `(A: IntegerMatrixInput): HermiteDecompositionResult`
-- [`HermiteReduce`](../reference/functions/matrix/operations/g-i/HermiteReduce.md) · function · `(A: IntegerMatrixInput): bigint[][]`
-- [`HermitianMatrix`](../reference/functions/matrix/operations/g-i/HermitianMatrix.md) · function · `(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]`
-- [`HermitianMatrixQ`](../reference/functions/matrix/operations/g-i/HermitianMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`IndefiniteMatrixQ`](../reference/functions/matrix/operations/g-i/IndefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`Indexed`](../reference/functions/matrix/operations/g-i/Indexed.md) · function · `(array: PageArrayInput | SymbolicArrayExpr, index: ArrayIndexName | readonly ArrayIndexName[]): number | Complex | IndexedExpr | unknown[]`
-- [`innerProduct`](../reference/functions/matrix/operations/g-i/innerProduct.md) · function · `(a: unknown, b: unknown): number | unknown[]`
-- [`invBatched`](../reference/functions/matrix/operations/g-i/invBatched.md) · function · `<T extends TensorBoxLike>(A: T): T`
-- [`invpascal`](../reference/functions/matrix/operations/g-i/invpascal.md) · function · `(n: number, kind?: InvPascalKind): number[][]`
-- [`isbanded`](../reference/functions/matrix/operations/g-i/isbanded.md) · function · `(A: ComplexOrRealMatrixInput, lower: number, upper: number, tol?: number): boolean`
-- [`isdiag`](../reference/functions/matrix/operations/g-i/isdiag.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`ishermitian`](../reference/functions/matrix/operations/g-i/ishermitian.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
-- [`isLinearOperator`](../reference/functions/matrix/operations/g-i/isLinearOperator.md) · type-guard · `(value: unknown): value is LinearOperator`
-- [`isNonThreadable`](../reference/functions/matrix/operations/g-i/isNonThreadable.md) · type-guard · `(value: unknown): value is NonThreadableValue`
-- [`isSptriangular`](../reference/functions/matrix/operations/g-i/isSptriangular.md) · function · `(A: SparseMatrixInput): IsSptriangularResult`
-- [`issymmetric`](../reference/functions/matrix/operations/g-i/issymmetric.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
-- [`istril`](../reference/functions/matrix/operations/g-i/istril.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`istriu`](../reference/functions/matrix/operations/g-i/istriu.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`jordanDecomposition`](../reference/functions/matrix/operations/j-l/jordanDecomposition-2.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
-- [`JordanDecomposition`](../reference/functions/matrix/operations/j-l/JordanDecomposition.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
-- [`JordanMatrix`](../reference/functions/matrix/operations/j-l/JordanMatrix.md) · function · `(blocksOrLambda: readonly JordanBlockSpec[] | ScalarEntry, size?: number): number[][] | Complex[][]`
-- [`JordanReduce`](../reference/functions/matrix/operations/j-l/JordanReduce.md) · function · `(A: ExactMatrixInput): number[][] | Complex[][]`
+- [`eigBanded`](../reference/functions/matrix/operations/e/eigBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options: EigBandedOptions & { eigvalsOnly: true; }): number[]`
+- [`eigBatched`](../reference/functions/matrix/operations/e/eigBatched.md) · function · `(A: PageArrayInput, options?: PageEigOptions): PageEigResult`
+- [`EigenvalueDecomposition`](../reference/functions/matrix/operations/e/EigenvalueDecomposition.md) · function · `(A: LinalgMatrixInput): EigenvalueDecompositionResult`
+- [`eigh`](../reference/functions/matrix/operations/e/eigh.md) · function · `(A: LinalgMatrixInput, options: EighOptions & ({ eigvalsOnly: true; } | { eigvals_only: true; })): number[]`
+- [`eighTridiagonal`](../reference/functions/matrix/operations/e/eighTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options: EighTridiagonalOptions & { eigvalsOnly: true; }): number[]`
+- [`eigsK`](../reference/functions/matrix/operations/e/eigsK.md) · function · `(A: LinalgMatrixInput, k?: number, sigma?: EigsSigma, options?: EigsKOptions): EigsKResult`
+- [`eigsSparse`](../reference/functions/matrix/operations/e/eigsSparse.md) · function · `(A: LinearOperatorLike, k?: number, opts?: EigsSparseOptions): EigsSparseResult`
+- [`eigvals`](../reference/functions/matrix/operations/e/eigvals.md) · function · `(matrix: DecompositionMatrixInput, options?: Omit<EigOptions, 'computeVectors' | 'left' | 'right' | 'vectorLayout'>): Array<{ re: number; im: number; }>`
+- [`eigvalsBanded`](../reference/functions/matrix/operations/e/eigvalsBanded.md) · function · `(aBand: ComplexOrRealMatrixInput, options?: EigvalsBandedOptions): number[]`
+- [`eigvalsh`](../reference/functions/matrix/operations/e/eigvalsh.md) · function · `(A: LinalgMatrixInput, options?: Omit<EighOptions, 'eigvalsOnly' | 'eigvals_only'>): number[]`
+- [`eigvalshTridiagonal`](../reference/functions/matrix/operations/e/eigvalshTridiagonal.md) · function · `(d: ArrayLike<number>, e: ArrayLike<number>, options?: EigenSelection): number[]`
+- [`equilibrate`](../reference/functions/matrix/operations/e/equilibrate.md) · function · `(A: SparseMatrixInput): EquilibrateResult`
+- [`etree`](../reference/functions/matrix/operations/e/etree.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): number[]`
+- [`expmCond`](../reference/functions/matrix/operations/e/expmCond.md) · function · `(A: LinalgMatrixInput): number`
+- [`expmFrechet`](../reference/functions/matrix/operations/e/expmFrechet.md) · function · `(A: LinalgMatrixInput, E: LinalgMatrixInput, options?: ExpmFrechetOptions): ExpmFrechetResult`
+- [`expmMultiply`](../reference/functions/matrix/operations/e/expmMultiply.md) · function · `(A: LinearOperatorLike, B: SparseRhs, opts?: ExpmMultiplyOptions): number[] | number[][] | number[][][]`
+- [`expmv`](../reference/functions/matrix/operations/e/expmv.md) · function · `(A: LinalgMatrixInput | SparseMatrix, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix, t?: number | readonly number[], options?: ExpmvOptions): number[] | number[][] | Array<number[] | number[][]>`
+- [`factorized`](../reference/functions/matrix/operations/f-h/factorized.md) · function · `(A: SparseMatrixInput, opts?: SpluOptions): { (b: readonly number[] | Float64Array, trans?: SparseSolveTrans): number[]; (b: ReadonlyArray<readonly number[]> | DenseMatrix | SparseMatrix, trans?: SparseSolveTrans): number[][]; (b: Sparse...`
+- [`fiedler_companion`](../reference/functions/matrix/operations/f-h/fiedler_companion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
+- [`fiedlerCompanion`](../reference/functions/matrix/operations/f-h/fiedlerCompanion.md) · function · `(a: ComplexVectorInput): number[][] | Complex[][]`
+- [`FrobeniusDecomposition`](../reference/functions/matrix/operations/f-h/FrobeniusDecomposition.md) · function · `(A: readonly (readonly number[])[]): FrobeniusDecompositionResult`
+- [`FrobeniusReduce`](../reference/functions/matrix/operations/f-h/FrobeniusReduce.md) · function · `(A: readonly (readonly number[])[]): number[][]`
+- [`funmMultiplyKrylov`](../reference/functions/matrix/operations/f-h/funmMultiplyKrylov.md) · function · `(f: (H: number[][]) => number[][], A: LinearOperatorLike, b: readonly number[], opts?: FunmMultiplyKrylovOptions): number[]`
+- [`GaborMatrix`](../reference/functions/matrix/operations/f-h/GaborMatrix.md) · function · `(spec: ScaleKernelSpec, k: readonly [number, number], phi?: number, options?: GaborMatrixOptions): number[][]`
+- [`gallery`](../reference/functions/matrix/operations/f-h/gallery.md) · function · `(name: GalleryName | 3 | 5 | string, ...args: unknown[]): number[][] | Complex[][]`
+- [`GaussianMatrix`](../reference/functions/matrix/operations/f-h/GaussianMatrix.md) · function · `(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: GaussianMatrixOptions): number[][]`
+- [`gcrotmk`](../reference/functions/matrix/operations/f-h/gcrotmk.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: GcrotmkOptions): SparseKrylovResult`
+- [`gsvd`](../reference/functions/matrix/operations/f-h/gsvd.md) · function · `(A: LinalgMatrixInput, B: LinalgMatrixInput): GsvdResult`
+- [`HermiteDecomposition`](../reference/functions/matrix/operations/f-h/HermiteDecomposition.md) · function · `(A: IntegerMatrixInput): HermiteDecompositionResult`
+- [`HermiteReduce`](../reference/functions/matrix/operations/f-h/HermiteReduce.md) · function · `(A: IntegerMatrixInput): bigint[][]`
+- [`HermitianMatrix`](../reference/functions/matrix/operations/f-h/HermitianMatrix.md) · function · `(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]`
+- [`HermitianMatrixQ`](../reference/functions/matrix/operations/f-h/HermitianMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`IndefiniteMatrixQ`](../reference/functions/matrix/operations/i-j/IndefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`Indexed`](../reference/functions/matrix/operations/i-j/Indexed.md) · function · `(array: PageArrayInput | SymbolicArrayExpr, index: ArrayIndexName | readonly ArrayIndexName[]): number | Complex | IndexedExpr | unknown[]`
+- [`innerProduct`](../reference/functions/matrix/operations/i-j/innerProduct.md) · function · `(a: unknown, b: unknown): number | unknown[]`
+- [`invBatched`](../reference/functions/matrix/operations/i-j/invBatched.md) · function · `<T extends TensorBoxLike>(A: T): T`
+- [`invpascal`](../reference/functions/matrix/operations/i-j/invpascal.md) · function · `(n: number, kind?: InvPascalKind): number[][]`
+- [`isbanded`](../reference/functions/matrix/operations/i-j/isbanded.md) · function · `(A: ComplexOrRealMatrixInput, lower: number, upper: number, tol?: number): boolean`
+- [`isdiag`](../reference/functions/matrix/operations/i-j/isdiag.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`ishermitian`](../reference/functions/matrix/operations/i-j/ishermitian.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
+- [`isLinearOperator`](../reference/functions/matrix/operations/i-j/isLinearOperator.md) · type-guard · `(value: unknown): value is LinearOperator`
+- [`isNonThreadable`](../reference/functions/matrix/operations/i-j/isNonThreadable.md) · type-guard · `(value: unknown): value is NonThreadableValue`
+- [`isSptriangular`](../reference/functions/matrix/operations/i-j/isSptriangular.md) · function · `(A: SparseMatrixInput): IsSptriangularResult`
+- [`issymmetric`](../reference/functions/matrix/operations/i-j/issymmetric.md) · function · `(A: ComplexOrRealMatrixInput, skewOrTol?: SkewFlag | number, tol?: number): boolean`
+- [`istril`](../reference/functions/matrix/operations/i-j/istril.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`istriu`](../reference/functions/matrix/operations/i-j/istriu.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`jordanDecomposition`](../reference/functions/matrix/operations/i-j/jordanDecomposition-2.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
+- [`JordanDecomposition`](../reference/functions/matrix/operations/i-j/JordanDecomposition.md) · function · `(A: LinalgMatrixInput): JordanDecompositionResult`
+- [`JordanMatrix`](../reference/functions/matrix/operations/i-j/JordanMatrix.md) · function · `(blocksOrLambda: readonly JordanBlockSpec[] | ScalarEntry, size?: number): number[][] | Complex[][]`
+- [`JordanReduce`](../reference/functions/matrix/operations/i-j/JordanReduce.md) · function · `(A: ExactMatrixInput): number[][] | Complex[][]`
 - [`LaplacianNd`](linalg.md) · class · `new (gridShape: readonly number[], opts?: LaplacianNdOptions)`
-- [`LDLDecomposition`](../reference/functions/matrix/operations/j-l/LDLDecomposition.md) · function · `(A: readonly (readonly number[])[]): LDLDecompositionResult`
-- [`lgmres`](../reference/functions/matrix/operations/j-l/lgmres.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LgmresOptions): SparseKrylovResult`
+- [`LDLDecomposition`](../reference/functions/matrix/operations/l/LDLDecomposition.md) · function · `(A: readonly (readonly number[])[]): LDLDecompositionResult`
+- [`lgmres`](../reference/functions/matrix/operations/l/lgmres.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LgmresOptions): SparseKrylovResult`
 - [`LinAlgError`](linalg.md) · class · `new (messageOrParams: string | NumericErrorParams, options?: { cause?: unknown; }): NumericError`
 - [`LinearOperator`](linalg.md) · class · `new (config: LinearOperatorConfig)`
-- [`lobpcg`](../reference/functions/matrix/operations/j-l/lobpcg.md) · function · `(A: LinearOperatorLike, X: ReadonlyArray<readonly number[]> | DenseMatrix, opts?: LobpcgOptions): LobpcgResult`
-- [`LowerTriangularMatrix`](../reference/functions/matrix/operations/j-l/LowerTriangularMatrix.md) · function · `(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]`
-- [`LowerTriangularMatrixQ`](../reference/functions/matrix/operations/j-l/LowerTriangularMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean`
-- [`lscov`](../reference/functions/matrix/operations/j-l/lscov.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, V?: readonly number[] | Float64Array | LinalgMatrixInput, alg?: LscovAlgorithm): LscovResult`
-- [`lsmr`](../reference/functions/matrix/operations/j-l/lsmr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsmrOptions): LsmrResult`
-- [`lsqminnorm`](../reference/functions/matrix/operations/j-l/lsqminnorm.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, tolOrOpts: LsqMinNormOptions & { returnInfo: true; }): LsqMinNormInfo<number[]>`
-- [`lsqr`](../reference/functions/matrix/operations/j-l/lsqr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsqrOptions): LsqrResult`
-- [`lstsq`](../reference/functions/matrix/operations/j-l/lstsq.md) · function · `(A: DecompositionMatrixInput, b: readonly number[] | Float64Array, options: LstsqOptions & { fullOutput: true; }): LstsqResult<number[]>`
-- [`lstsqFull`](../reference/functions/matrix/operations/j-l/lstsqFull.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, options?: Omit<LstsqOptions, 'fullOutput'>): LstsqResult<number[]>`
-- [`lu_factor`](../reference/functions/matrix/operations/j-l/lu_factor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
-- [`luFactor`](../reference/functions/matrix/operations/j-l/luFactor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
-- [`magic`](../reference/functions/matrix/operations/m-n/magic.md) · function · `(n: number): number[][]`
-- [`matmulBatched`](../reference/functions/matrix/operations/m-n/matmulBatched.md) · function · `<T extends TensorBoxLike>(a: T, b: PageArrayInput): T`
-- [`matmulToeplitz`](../reference/functions/matrix/operations/m-n/matmulToeplitz.md) · function · `(c: readonly number[] | readonly [readonly number[], readonly number[]], x: readonly number[]): number[]`
-- [`Matrices`](../reference/functions/matrix/operations/m-n/Matrices.md) · function · `(dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec`
-- [`matrix_norm`](../reference/functions/matrix/operations/m-n/matrix_norm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
-- [`matrixBalance`](../reference/functions/matrix/operations/m-n/matrixBalance.md) · function · `(A: ComplexOrRealMatrixInput, options: MatrixBalanceOptions & { separate: true; }): MatrixBalanceSeparateResult`
+- [`lobpcg`](../reference/functions/matrix/operations/l/lobpcg.md) · function · `(A: LinearOperatorLike, X: ReadonlyArray<readonly number[]> | DenseMatrix, opts?: LobpcgOptions): LobpcgResult`
+- [`LowerTriangularMatrix`](../reference/functions/matrix/operations/l/LowerTriangularMatrix.md) · function · `(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]`
+- [`LowerTriangularMatrixQ`](../reference/functions/matrix/operations/l/LowerTriangularMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | TriangularPredicateOptions): boolean`
+- [`lscov`](../reference/functions/matrix/operations/l/lscov.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, V?: readonly number[] | Float64Array | LinalgMatrixInput, alg?: LscovAlgorithm): LscovResult`
+- [`lsmr`](../reference/functions/matrix/operations/l/lsmr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsmrOptions): LsmrResult`
+- [`lsqminnorm`](../reference/functions/matrix/operations/l/lsqminnorm.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, tolOrOpts: LsqMinNormOptions & { returnInfo: true; }): LsqMinNormInfo<number[]>`
+- [`lsqr`](../reference/functions/matrix/operations/l/lsqr.md) · function · `(A: SparseOperatorInput, b: readonly number[], opts?: LsqrOptions): LsqrResult`
+- [`lstsq`](../reference/functions/matrix/operations/l/lstsq.md) · function · `(A: DecompositionMatrixInput, b: readonly number[] | Float64Array, options: LstsqOptions & { fullOutput: true; }): LstsqResult<number[]>`
+- [`lstsqFull`](../reference/functions/matrix/operations/l/lstsqFull.md) · function · `(A: LinalgMatrixInput, b: readonly number[] | Float64Array, options?: Omit<LstsqOptions, 'fullOutput'>): LstsqResult<number[]>`
+- [`lu_factor`](../reference/functions/matrix/operations/l/lu_factor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
+- [`luFactor`](../reference/functions/matrix/operations/l/luFactor.md) · function · `(A: LinalgMatrixInput, options?: LuFactorOptions): LuFactorResult`
+- [`magic`](../reference/functions/matrix/operations/m/magic.md) · function · `(n: number): number[][]`
+- [`matmulBatched`](../reference/functions/matrix/operations/m/matmulBatched.md) · function · `<T extends TensorBoxLike>(a: T, b: PageArrayInput): T`
+- [`matmulToeplitz`](../reference/functions/matrix/operations/m/matmulToeplitz.md) · function · `(c: readonly number[] | readonly [readonly number[], readonly number[]], x: readonly number[]): number[]`
+- [`Matrices`](../reference/functions/matrix/operations/m/Matrices.md) · function · `(dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArrayDomainSpec`
+- [`matrix_norm`](../reference/functions/matrix/operations/m/matrix_norm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
+- [`matrixBalance`](../reference/functions/matrix/operations/m/matrixBalance.md) · function · `(A: ComplexOrRealMatrixInput, options: MatrixBalanceOptions & { separate: true; }): MatrixBalanceSeparateResult`
 - [`MatrixDecomposition`](linalg.md) · class · `new (A: LinalgMatrixInput, type?: DecompositionType, options?: DecompositionOptions)`
-- [`matrixNorm`](../reference/functions/matrix/operations/m-n/matrixNorm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
-- [`MatrixSymbol`](../reference/functions/matrix/operations/m-n/MatrixSymbol.md) · function · `(name: string, dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr`
-- [`matvec`](../reference/functions/matrix/operations/m-n/matvec.md) · function · `(matrix: Float64Array, rows: number, cols: number, vector: Float64Array): Float64Array`
-- [`minors`](../reference/functions/matrix/operations/m-n/minors-2.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
-- [`Minors`](../reference/functions/matrix/operations/m-n/Minors.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
-- [`multiDot`](../reference/functions/matrix/operations/m-n/multiDot.md) · function · `(arrays: readonly (PageArrayInput | Float64Array)[]): unknown`
-- [`NegativeDefiniteMatrixQ`](../reference/functions/matrix/operations/m-n/NegativeDefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`NegativeSemidefiniteMatrixQ`](../reference/functions/matrix/operations/m-n/NegativeSemidefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`nnz`](../reference/functions/matrix/operations/m-n/nnz.md) · function · `(A: SparseMatrixInput): number`
-- [`NonThreadable`](../reference/functions/matrix/operations/m-n/NonThreadable.md) · function · `<T>(value: T): NonThreadableValue<T>`
-- [`nonzeros`](../reference/functions/matrix/operations/m-n/nonzeros.md) · function · `(A: SparseMatrixInput): number[]`
-- [`norm1`](../reference/functions/matrix/operations/m-n/norm1.md) · function · `(x: unknown): number | Unit`
-- [`NormalMatrixQ`](../reference/functions/matrix/operations/m-n/NormalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
-- [`norme`](../reference/functions/matrix/operations/m-n/norme.md) · function · `(x: unknown): number | Unit`
-- [`normest`](../reference/functions/matrix/operations/m-n/normest.md) · function · `(A: LinalgMatrixInput | SparseMatrix, tol?: number, maxIter?: number): number`
-- [`normi`](../reference/functions/matrix/operations/m-n/normi.md) · function · `(x: unknown): number | Unit`
-- [`onenormest`](../reference/functions/matrix/operations/o/onenormest.md) · function · `(A: LinearOperatorLike, opts?: { t?: number; itmax?: number; computeVectors?: false; }): number`
-- [`ordeig`](../reference/functions/matrix/operations/o/ordeig.md) · function · `(T: LinalgMatrixInput, BB?: LinalgMatrixInput): SchurEigenvalue[]`
-- [`OrderedSchurDecomposition`](../reference/functions/matrix/operations/o/OrderedSchurDecomposition.md) · function · `(A: readonly [number[][], number[][]], order?: SchurOrder): OrderedGeneralizedSchurResult`
-- [`ordqz`](../reference/functions/matrix/operations/o/ordqz.md) · function · `(AA: LinalgMatrixInput, BB: LinalgMatrixInput, Q: LinalgMatrixInput, Z: LinalgMatrixInput, select: SchurSelect): OrdQzResult`
-- [`ordschur`](../reference/functions/matrix/operations/o/ordschur.md) · function · `(U: LinalgMatrixInput, T: LinalgMatrixInput, select: SchurSelect): OrdSchurResult`
-- [`OrthogonalMatrix`](../reference/functions/matrix/operations/o/OrthogonalMatrix.md) · function · `(input: number | ComplexOrRealMatrixInput, seed?: number): number[][]`
-- [`OrthogonalMatrixQ`](../reference/functions/matrix/operations/o/OrthogonalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | OrthogonalityOptions): boolean`
-- [`orthogonalProcrustes`](../reference/functions/matrix/operations/o/orthogonalProcrustes.md) · function · `(A: ComplexOrRealMatrixInput, B: ComplexOrRealMatrixInput): OrthogonalProcrustesResult`
-- [`outer2d`](../reference/functions/matrix/operations/o/outer2d.md) · function · `(a: unknown, b: unknown): number[][]`
+- [`matrixNorm`](../reference/functions/matrix/operations/m/matrixNorm.md) · function · `(x: unknown, options?: MatrixNormOptions): number | unknown[]`
+- [`MatrixSymbol`](../reference/functions/matrix/operations/m/MatrixSymbol.md) · function · `(name: string, dims: ArrayMatrixDimensions, domain?: ArrayDomainName, symmetry?: ArraySymmetryName): ArraySymbolExpr`
+- [`matvec`](../reference/functions/matrix/operations/m/matvec.md) · function · `(matrix: Float64Array, rows: number, cols: number, vector: Float64Array): Float64Array`
+- [`minors`](../reference/functions/matrix/operations/m/minors-2.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
+- [`Minors`](../reference/functions/matrix/operations/m/Minors.md) · function · `(A: LinalgMatrixInput, k?: number): number[][]`
+- [`multiDot`](../reference/functions/matrix/operations/m/multiDot.md) · function · `(arrays: readonly (PageArrayInput | Float64Array)[]): unknown`
+- [`NegativeDefiniteMatrixQ`](../reference/functions/matrix/operations/n-o/NegativeDefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`NegativeSemidefiniteMatrixQ`](../reference/functions/matrix/operations/n-o/NegativeSemidefiniteMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`nnz`](../reference/functions/matrix/operations/n-o/nnz.md) · function · `(A: SparseMatrixInput): number`
+- [`NonThreadable`](../reference/functions/matrix/operations/n-o/NonThreadable.md) · function · `<T>(value: T): NonThreadableValue<T>`
+- [`nonzeros`](../reference/functions/matrix/operations/n-o/nonzeros.md) · function · `(A: SparseMatrixInput): number[]`
+- [`norm1`](../reference/functions/matrix/operations/n-o/norm1.md) · function · `(x: unknown): number | Unit`
+- [`NormalMatrixQ`](../reference/functions/matrix/operations/n-o/NormalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tol?: number): boolean`
+- [`norme`](../reference/functions/matrix/operations/n-o/norme.md) · function · `(x: unknown): number | Unit`
+- [`normest`](../reference/functions/matrix/operations/n-o/normest.md) · function · `(A: LinalgMatrixInput | SparseMatrix, tol?: number, maxIter?: number): number`
+- [`normi`](../reference/functions/matrix/operations/n-o/normi.md) · function · `(x: unknown): number | Unit`
+- [`onenormest`](../reference/functions/matrix/operations/n-o/onenormest.md) · function · `(A: LinearOperatorLike, opts?: { t?: number; itmax?: number; computeVectors?: false; }): number`
+- [`ordeig`](../reference/functions/matrix/operations/n-o/ordeig.md) · function · `(T: LinalgMatrixInput, BB?: LinalgMatrixInput): SchurEigenvalue[]`
+- [`OrderedSchurDecomposition`](../reference/functions/matrix/operations/n-o/OrderedSchurDecomposition.md) · function · `(A: readonly [number[][], number[][]], order?: SchurOrder): OrderedGeneralizedSchurResult`
+- [`ordqz`](../reference/functions/matrix/operations/n-o/ordqz.md) · function · `(AA: LinalgMatrixInput, BB: LinalgMatrixInput, Q: LinalgMatrixInput, Z: LinalgMatrixInput, select: SchurSelect): OrdQzResult`
+- [`ordschur`](../reference/functions/matrix/operations/n-o/ordschur.md) · function · `(U: LinalgMatrixInput, T: LinalgMatrixInput, select: SchurSelect): OrdSchurResult`
+- [`OrthogonalMatrix`](../reference/functions/matrix/operations/n-o/OrthogonalMatrix.md) · function · `(input: number | ComplexOrRealMatrixInput, seed?: number): number[][]`
+- [`OrthogonalMatrixQ`](../reference/functions/matrix/operations/n-o/OrthogonalMatrixQ.md) · function · `(A: ComplexOrRealMatrixInput, tolOrOptions?: number | OrthogonalityOptions): boolean`
+- [`orthogonalProcrustes`](../reference/functions/matrix/operations/n-o/orthogonalProcrustes.md) · function · `(A: ComplexOrRealMatrixInput, B: ComplexOrRealMatrixInput): OrthogonalProcrustesResult`
+- [`outer2d`](../reference/functions/matrix/operations/n-o/outer2d.md) · function · `(a: unknown, b: unknown): number[][]`
 - [`PadLeft`](../reference/functions/matrix/operations/p-1/PadLeft.md) · function · `(list: readonly unknown[], n?: PadSize, padding?: unknown, margin?: number | readonly number[]): unknown[]`
 - [`PadRight`](../reference/functions/matrix/operations/p-1/PadRight.md) · function · `(list: readonly unknown[], n?: PadSize, padding?: unknown, margin?: number | readonly number[]): unknown[]`
 - [`pagectranspose`](../reference/functions/matrix/operations/p-1/pagectranspose.md) · function · `<T extends TensorBoxLike>(X: T, opts?: PageOrderOptions): T`
@@ -12363,9 +12363,9 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`SquareMatrixQ`](../reference/functions/matrix/operations/s-1/SquareMatrixQ.md) · function · `(expr: unknown): boolean`
 - [`SuperLU`](linalg.md) · class · `new (L: SparseMatrix, U: SparseMatrix, permR: number[], permC: number[])`
 - [`svd`](../reference/functions/matrix/operations/s-2/svd.md) · function · `<const TOpts extends SVDOptions | 'econ' | 'full' | undefined = undefined>(matrix: DecompositionMatrixInput, options?: TOpts): SVDReturn<TOpts>`
-- [`svdappend`](../reference/functions/matrix/operations/s-2/svdappend.md) · function · `(U: LinalgMatrixInput, S: readonly number[] | Float64Array, V: LinalgMatrixInput, B: LinalgMatrixInput, options?: SvdAppendOptions): SvdAppendResult`
+- [`svdappend`](../reference/functions/matrix/operations/s-3/svdappend.md) · function · `(U: LinalgMatrixInput, S: readonly number[] | Float64Array, V: LinalgMatrixInput, B: LinalgMatrixInput, options?: SvdAppendOptions): SvdAppendResult`
 - [`svdBatched`](../reference/functions/matrix/operations/s-2/svdBatched.md) · function · `(A: PageArrayInput, options: PageSvdOptions & ({ computeUv: false; } | { compute_uv: false; })): unknown`
-- [`svdsketch`](../reference/functions/matrix/operations/s-2/svdsketch.md) · function · `(A: LinalgMatrixInput, tol?: number, options?: SvdSketchOptions): SvdSketchResult`
+- [`svdsketch`](../reference/functions/matrix/operations/s-3/svdsketch.md) · function · `(A: LinalgMatrixInput, tol?: number, options?: SvdSketchOptions): SvdSketchResult`
 - [`svdvals`](../reference/functions/matrix/operations/s-3/svdvals.md) · function · `(A: LinalgMatrixInput | readonly unknown[]): number[] | unknown[]`
 - [`symamd`](../reference/functions/matrix/operations/s-3/symamd.md) · function · `(A: SparseMatrixInput): number[]`
 - [`symbfact`](../reference/functions/matrix/operations/s-3/symbfact.md) · function · `(A: SparseMatrixInput, mode?: EtreeMode): SymbfactResult`
@@ -12429,16 +12429,16 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`CsrMatrix`](linalg.md) · class · `new (rows: number, cols: number, data: Float64Array | number[], indices: Int32Array | number[], indptr: Int32Array | number[])`
 - [`DiaMatrix`](linalg.md) · class · `new (rows: number, cols: number, data: ReadonlyArray<Float64Array | readonly number[]>, offsets: Int32Array | readonly number[])`
 - [`DokMatrix`](linalg.md) · class · `new (rows: number, cols: number, entries?: Iterable<{ row: number; col: number; value: number; }>)`
-- [`issparse`](../reference/functions/matrix/types/i-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
-- [`isspmatrix`](../reference/functions/matrix/types/i-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`issparse`](../reference/functions/matrix/types/a-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`isspmatrix`](../reference/functions/matrix/types/a-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
 - [`LilMatrix`](linalg.md) · class · `new (rows: number, cols: number)`
-- [`tobsr`](../reference/functions/matrix/types/i-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
-- [`tocoo`](../reference/functions/matrix/types/i-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
-- [`tocsc`](../reference/functions/matrix/types/i-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
-- [`tocsr`](../reference/functions/matrix/types/i-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
-- [`todia`](../reference/functions/matrix/types/i-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
-- [`todok`](../reference/functions/matrix/types/i-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
-- [`tolil`](../reference/functions/matrix/types/i-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
+- [`tobsr`](../reference/functions/matrix/types/a-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
+- [`tocoo`](../reference/functions/matrix/types/a-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
+- [`tocsc`](../reference/functions/matrix/types/a-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
+- [`tocsr`](../reference/functions/matrix/types/a-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
+- [`todia`](../reference/functions/matrix/types/a-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
+- [`todok`](../reference/functions/matrix/types/a-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
+- [`tolil`](../reference/functions/matrix/types/a-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
 
 ## @danielsimonjr/mathts-signal
 

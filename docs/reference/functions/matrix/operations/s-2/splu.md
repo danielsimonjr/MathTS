@@ -14,7 +14,7 @@
 splu(A: SparseMatrixInput, opts?: SpluOptions): SuperLU
 ```
 
-**See Also:** [`factorized`](../e-f/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](sparseInv.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`spnorm`](spnorm.md) · [`spsolve`](spsolve.md) · [`spsolveTriangular`](spsolveTriangular.md)
+**See Also:** [`factorized`](../f-h/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](sparseInv.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`spnorm`](spnorm.md) · [`spsolve`](spsolve.md) · [`spsolveTriangular`](spsolveTriangular.md)
 <!-- END GENERATED -->
 
 Sparse LU factorization (SuperLU) of a square matrix.
@@ -41,4 +41,4 @@ splu([
 
 ## See Also
 
-[`factorized`](../e-f/factorized.md) returns just the solve, and [`spsolve`](spsolve.md) the one-shot entry.
+[`factorized`](../f-h/factorized.md) returns just the solve, and [`spsolve`](spsolve.md) the one-shot entry.

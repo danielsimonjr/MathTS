@@ -3,14 +3,16 @@
 Generated index of every function in this category. See
 [Function Reference](../../../functions.md) for the overview.
 
-## i-t
+## a-t
 
-- [`issparse`](i-t/issparse.md)
-- [`isspmatrix`](i-t/isspmatrix.md)
-- [`tobsr`](i-t/tobsr.md)
-- [`tocoo`](i-t/tocoo.md)
-- [`tocsc`](i-t/tocsc.md)
-- [`tocsr`](i-t/tocsr.md)
-- [`todia`](i-t/todia.md)
-- [`todok`](i-t/todok.md)
-- [`tolil`](i-t/tolil.md)
+- [`assertDenseMatrixSize`](a-t/assertDenseMatrixSize.md)
+- [`isNativeMatrix`](a-t/isNativeMatrix.md)
+- [`issparse`](a-t/issparse.md)
+- [`isspmatrix`](a-t/isspmatrix.md)
+- [`tobsr`](a-t/tobsr.md)
+- [`tocoo`](a-t/tocoo.md)
+- [`tocsc`](a-t/tocsc.md)
+- [`tocsr`](a-t/tocsr.md)
+- [`todia`](a-t/todia.md)
+- [`todok`](a-t/todok.md)
+- [`tolil`](a-t/tolil.md)
