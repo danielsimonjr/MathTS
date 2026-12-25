@@ -56,6 +56,10 @@ const END = '<!-- END GENERATED -->';
  * `strategies` and `workerpool` — whose records carry the package-root surface only.
  * Add a new pair to extend the pages
  * to another category.
+ *
+ * Wave 7 pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the
+ * `gpu/(root)` pair joined in wave 6, and the four parallel pairs below it joined in wave 7,
+ * so their package-root records page without their `functions` export.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -231,14 +235,16 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. A pair in this set also keeps the listed-name gate of
+ * that page would have no link to it. Wave 7 adds the `gpu` package root (#3020): its
+ * records are package-root-only — the gpu package ships no `functions` export — so they
+ * paged nothing until the pair joined this set. Wave 7 also lists the four parallel pairs
+ * (#3020): `(root)`, `operations`, `strategies` and `workerpool`, whose records carry the
+ * package-root surface only (`functionsExport` is false), so they page nothing without an
+ * entry here. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
- *
- * Wave 7 lists the four parallel pairs (#3020): `(root)`, `operations`, `strategies` and
- * `workerpool`. Their records carry the package-root surface only (`functionsExport` is
- * false), so they page nothing without an entry here.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'gpu/(root)',
   'parallel/(root)',
   'parallel/operations',
   'parallel/strategies',
