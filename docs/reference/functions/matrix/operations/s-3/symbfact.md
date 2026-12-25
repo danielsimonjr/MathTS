@@ -14,7 +14,7 @@
 symbfact(A: SparseMatrixInput, mode?: EtreeMode): SymbfactResult
 ```
 
-**See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dissect`](../d/dissect.md) · [`dmperm`](../d/dmperm.md) · [`equilibrate`](../e-f/equilibrate.md) · [`etree`](../e-f/etree.md) · [`isSptriangular`](../g-i/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md)
+**See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dissect`](../d/dissect.md) · [`dmperm`](../d/dmperm.md) · [`equilibrate`](../e/equilibrate.md) · [`etree`](../e/etree.md) · [`isSptriangular`](../i-j/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md)
 <!-- END GENERATED -->
 
 Symbolic Cholesky factorization of a sparse pattern.
@@ -40,4 +40,4 @@ typeof symbfact([
 
 ## See Also
 
-[`etree`](../e-f/etree.md) gives just the parents, and [`splu`](../s-2/splu.md)-style factors drop fill where this predicts it.
+[`etree`](../e/etree.md) gives just the parents, and [`splu`](../s-2/splu.md)-style factors drop fill where this predicts it.

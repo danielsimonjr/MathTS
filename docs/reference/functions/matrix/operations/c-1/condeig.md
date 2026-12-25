@@ -16,7 +16,7 @@ condeig(A: LinalgMatrixInput, options?: CondeigOptions & { fullOutput?: false; }
 condeig(A: LinalgMatrixInput, options?: CondeigOptions): number[] | CondeigFullResult
 ```
 
-**See Also:** [`eigh`](../e-f/eigh.md) · [`eigsK`](../e-f/eigsK.md) · [`eigvalsh`](../e-f/eigvalsh.md) · [`gsvd`](../g-i/gsvd.md) · [`svdappend`](../s-2/svdappend.md) · [`svdsketch`](../s-2/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
+**See Also:** [`eigh`](../e/eigh.md) · [`eigsK`](../e/eigsK.md) · [`eigvalsh`](../e/eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](../s-3/svdappend.md) · [`svdsketch`](../s-3/svdsketch.md) · [`svdvals`](../s-3/svdvals.md)
 <!-- END GENERATED -->
 
 Per-eigenvalue condition numbers of a general square matrix.
@@ -55,4 +55,4 @@ condeig(
 
 ## See Also
 
-[`conde`](conde.md) gives one scalar for the whole matrix, and [`eigvals`](../e-f/eigvals.md) lists the eigenvalues these numbers pair with.
+[`conde`](conde.md) gives one scalar for the whole matrix, and [`eigvals`](../e/eigvals.md) lists the eigenvalues these numbers pair with.

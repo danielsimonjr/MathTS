@@ -14,7 +14,7 @@
 diagsvd(s: ArrayLike<number>, M: number, N: number): number[][]
 ```
 
-**See Also:** [`cossin`](../c-2/cossin.md) · [`matrixBalance`](../m-n/matrixBalance.md) · [`orthogonalProcrustes`](../o/orthogonalProcrustes.md) · [`qrMultiply`](../q-r/qrMultiply.md)
+**See Also:** [`cossin`](../c-2/cossin.md) · [`matrixBalance`](../m/matrixBalance.md) · [`orthogonalProcrustes`](../n-o/orthogonalProcrustes.md) · [`qrMultiply`](../q-r/qrMultiply.md)
 <!-- END GENERATED -->
 
 Build a rectangular diagonal matrix from singular values.

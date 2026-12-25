@@ -14,7 +14,7 @@
 qrUpdate(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Float64Array | readonly (readonly number[])[], v: readonly number[] | Float64Array | readonly (readonly number[])[]): QrUpdateResult
 ```
 
-**See Also:** [`luFactor`](../j-l/luFactor.md) · [`lu_factor`](../j-l/lu_factor.md) · [`planerot`](../p-2/planerot.md) · [`qrDelete`](qrDelete.md) · [`qrInsert`](qrInsert.md) · [`qr_delete`](qr_delete.md) · [`qr_insert`](qr_insert.md) · [`qr_update`](qr_update.md)
+**See Also:** [`luFactor`](../l/luFactor.md) · [`lu_factor`](../l/lu_factor.md) · [`planerot`](../p-2/planerot.md) · [`qrDelete`](qrDelete.md) · [`qrInsert`](qrInsert.md) · [`qr_delete`](qr_delete.md) · [`qr_insert`](qr_insert.md) · [`qr_update`](qr_update.md)
 <!-- END GENERATED -->
 
 Apply a rank-1 (or column block) update to a QR factorization.

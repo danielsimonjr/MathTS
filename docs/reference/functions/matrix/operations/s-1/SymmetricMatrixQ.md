@@ -14,7 +14,7 @@
 SymmetricMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean
 ```
 
-**See Also:** [`AntihermitianMatrixQ`](../a-b/AntihermitianMatrixQ.md) · [`AntisymmetricMatrixQ`](../a-b/AntisymmetricMatrixQ.md) · [`DiagonalMatrixQ`](../d/DiagonalMatrixQ.md) · [`DiagonalizableMatrixQ`](../d/DiagonalizableMatrixQ.md) · [`HermitianMatrixQ`](../g-i/HermitianMatrixQ.md) · [`IndefiniteMatrixQ`](../g-i/IndefiniteMatrixQ.md) · [`LowerTriangularMatrixQ`](../j-l/LowerTriangularMatrixQ.md) · [`NegativeDefiniteMatrixQ`](../m-n/NegativeDefiniteMatrixQ.md)
+**See Also:** [`AntihermitianMatrixQ`](../a-b/AntihermitianMatrixQ.md) · [`AntisymmetricMatrixQ`](../a-b/AntisymmetricMatrixQ.md) · [`DiagonalMatrixQ`](../d/DiagonalMatrixQ.md) · [`DiagonalizableMatrixQ`](../d/DiagonalizableMatrixQ.md) · [`HermitianMatrixQ`](../f-h/HermitianMatrixQ.md) · [`IndefiniteMatrixQ`](../i-j/IndefiniteMatrixQ.md) · [`LowerTriangularMatrixQ`](../l/LowerTriangularMatrixQ.md) · [`NegativeDefiniteMatrixQ`](../n-o/NegativeDefiniteMatrixQ.md)
 <!-- END GENERATED -->
 
 Test whether `Aᵀ = A` within a tolerance.
@@ -45,4 +45,4 @@ SymmetricMatrixQ([
 
 ## See Also
 
-[`issymmetric`](../g-i/issymmetric.md) is the SciPy spelling, and [`HermitianMatrixQ`](../g-i/HermitianMatrixQ.md) conjugates.
+[`issymmetric`](../i-j/issymmetric.md) is the SciPy spelling, and [`HermitianMatrixQ`](../f-h/HermitianMatrixQ.md) conjugates.

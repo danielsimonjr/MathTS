@@ -16,7 +16,7 @@ solveCirculant(c: readonly number[], b: readonly (readonly number[])[], options?
 solveCirculant(c: NestedScalars, b: NestedScalars, options?: SolveCirculantOptions): NestedRealOrComplex
 ```
 
-**See Also:** [`matmulToeplitz`](../m-n/matmulToeplitz.md) · [`solvehBanded`](solvehBanded.md)
+**See Also:** [`matmulToeplitz`](../m/matmulToeplitz.md) · [`solvehBanded`](solvehBanded.md)
 <!-- END GENERATED -->
 
 Solve `C·x = b` for the circulant matrix of first column `c`.
@@ -45,4 +45,4 @@ x[2]; // => 0.25
 
 ## See Also
 
-[`matmulToeplitz`](../m-n/matmulToeplitz.md) multiplies the Toeplitz family, and [`solvehBanded`](solvehBanded.md) the banded SPD family.
+[`matmulToeplitz`](../m/matmulToeplitz.md) multiplies the Toeplitz family, and [`solvehBanded`](solvehBanded.md) the banded SPD family.

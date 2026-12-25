@@ -39,4 +39,4 @@ a.rules; // => [{ index: [0, 1], value: 4 }]
 
 ## See Also
 
-[`Symmetrize`](Symmetrize.md) projects an existing array, and [`Indexed`](../g-i/Indexed.md) reads its entries.
+[`Symmetrize`](Symmetrize.md) projects an existing array, and [`Indexed`](../i-j/Indexed.md) reads its entries.

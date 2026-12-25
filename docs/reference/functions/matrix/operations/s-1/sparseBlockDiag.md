@@ -14,7 +14,7 @@
 sparseBlockDiag(matrices: readonly SparseMatrixInput[]): SparseMatrix
 ```
 
-**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](spalloc.md) · [`sparseBmat`](sparseBmat.md) · [`sparseEye`](sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
+**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../n-o/nnz.md) · [`nonzeros`](../n-o/nonzeros.md) · [`spalloc`](spalloc.md) · [`sparseBmat`](sparseBmat.md) · [`sparseEye`](sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
 <!-- END GENERATED -->
 
 Stack matrices into one sparse block-diagonal matrix.
