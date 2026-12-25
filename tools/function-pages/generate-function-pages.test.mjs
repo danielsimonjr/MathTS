@@ -152,7 +152,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/statistics': 2,
   'functions/shared': 2,
   'functions/wasm': 2,
-  'gpu/(root)': 3,
+  'gpu/(root)': 21,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -179,7 +179,8 @@ test('selectedFunctions covers every category with the committed inventory count
       (r) =>
         r.classification === 'function' &&
         (r.surfaces.functionsExport ||
-          PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))
+          (r.surfaces.packageRoot &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
     )
   );
 });
@@ -525,8 +526,8 @@ test('a package-root record is paged only through the public-API-only category r
   const inventory = { records: [packageRootRecord()], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-matrix', new Set(['matMul'])]]);
 
-  // Wave 7 adds no pair: a package-root-only record stays out of the pages even though its
-  // package/category pair is already covered.
+  // A package-root-only record stays out of the pages until its pair joins
+  // PACKAGE_ROOT_PAGED_CATEGORIES (wave 7 added gpu/(root); matrix/(root) stays out).
   deepEqual(selectedFunctions(inventory, apiNames), []);
 
   PACKAGE_ROOT_PAGED_CATEGORIES.add('matrix/(root)');
@@ -578,7 +579,8 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and the five wave-7 expression pairs.
+  // The set holds the 30 wave-6 statistics categories, the five wave-7 expression pairs
+  // and the gpu package root.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
   deepEqual(
@@ -589,6 +591,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
       'expression/evaluator',
       'expression/node',
       'expression/worksheet',
+      'gpu/(root)',
     ]
   );
 });
@@ -778,9 +781,10 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     }
     // Only the records the built root does not export are dropped: every other function
     // record of the category keeps its page. A record whose sole surface is the package
-    // root (`functionsExport` false) is a wave-7 inventory addition: PACKAGE_ROOT_PAGED_
-    // CATEGORIES is empty in wave 7, so such a record pages nothing until its wave adds
-    // the pair there (the `polyFit` record of `statistics/statistical-models`).
+    // root (`functionsExport` false) is a wave-7 inventory addition: the only package-root
+    // pair in PACKAGE_ROOT_PAGED_CATEGORIES is gpu/(root), so such a record pages nothing
+    // until its wave adds the pair there (the `polyFit` record of
+    // `statistics/statistical-models`).
     for (const record of inventoryCategory) {
       if (expectedExcluded.includes(record.name)) continue;
       if (record.surfaces?.functionsExport !== true) continue;
@@ -810,6 +814,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here; wave 7 adds the 32 package-root
-  // pages of the expression pairs: 4486 + 767 + 286 + 143 + 32 = 5714.
-  equal(outside.length, 5714);
+  // pages of the expression pairs and gpu/(root)'s 18 package-root pages:
+  // 4486 + 767 + 286 + 143 + 32 + 18 = 5732.
+  equal(outside.length, 5732);
 });
