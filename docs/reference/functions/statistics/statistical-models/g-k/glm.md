@@ -19,7 +19,7 @@ glm(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts: Glm
 
 Generalized linear model fit with coefficient inference.
 
-## details
+## Details
 
 - `glm(X, response, opts)` requires `opts.family` (one of `'poisson'`, `'gamma'`, `'binomial'`, `'normal'`, `'gaussian'`, `'inversegaussian'`) and fits the IRLS maximum-likelihood coefficients of that error law with its canonical link.
 - The result carries `coefficients`, `deviance`, and the inference statistics of the fit (per-coefficient standard errors, t/z statistics and p-values).

@@ -16,3 +16,22 @@ RenameColumns<T extends TabularData>(table: T, mapping: Readonly<Record<string, 
 
 **See Also:** [`AdjustTimeSeriesForecast`](../a-d/AdjustTimeSeriesForecast.md) · [`CastColumns`](../a-d/CastColumns.md) · [`Databin`](../a-d/Databin.md) · [`EventSeriesAccumulate`](../e-h/EventSeriesAccumulate.md) · [`EventSeriesLookup`](../e-h/EventSeriesLookup.md) · [`EventSeriesQ`](../e-h/EventSeriesQ.md) · [`FindAstroEvent`](../e-h/FindAstroEvent.md) · [`HolidayCalendar`](../e-h/HolidayCalendar.md)
 <!-- END GENERATED -->
+
+Renames the columns of a tabular table.
+
+## Details
+
+- `RenameColumns(table, mapping)` returns the new frozen table with the renamed columns: `mapping` is an object (`old` to `new`), a `[old, new]` pair list, or a full list of new names in column order; the values pass through unchanged.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const t = RenameColumns({ columns: { x: [1, 2] } }, { x: 'y' });
+[t.columnNames, t.columns.y]; // => [['y'], [1, 2]]
+```
+
+## See Also
+
+[`CastColumns`](../a-d/CastColumns.md) converts values rather than names.

@@ -16,3 +16,22 @@ ansari(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: AnsariOptions): Stat
 
 **See Also:** [`alexandergovern`](alexandergovern.md) · [`brunnermunzel`](brunnermunzel.md) · [`bwsTest`](bwsTest.md) · [`conoverTest`](conoverTest.md) · [`fligner`](fligner.md) · [`moodScaleTest`](../m-w/moodScaleTest.md) · [`pageTrendTest`](../m-w/pageTrendTest.md) · [`ranksums`](../m-w/ranksums.md)
 <!-- END GENERATED -->
+
+Ansari-Bradley test of equal scales.
+
+## Details
+
+- `ansari(x, y, opts?)` computes the Ansari-Bradley dispersion statistic over the pooled ranks of the two samples (the two-sided p-value by the exact or asymptotic law per `opts`) and reports `{ statistic, pValue }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = ansari([1, 2, 3], [4, 5, 6]);
+[Math.round(r.statistic * 1e12) / 1e12, r.pValue]; // => [6, 1]
+```
+
+## See Also
+
+[`moodScaleTest`](../m-w/moodScaleTest.md) is the other two-sample scale test.

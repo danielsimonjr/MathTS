@@ -20,3 +20,23 @@ MergingFunction<T = number, R = number>(spec?: MergingStrategyName | ((values: r
 
 **See Also:** [`AdjustTimeSeriesForecast`](../a-d/AdjustTimeSeriesForecast.md) · [`CastColumns`](../a-d/CastColumns.md) · [`Databin`](../a-d/Databin.md) · [`EventSeriesAccumulate`](../e-h/EventSeriesAccumulate.md) · [`EventSeriesLookup`](../e-h/EventSeriesLookup.md) · [`EventSeriesQ`](../e-h/EventSeriesQ.md) · [`FindAstroEvent`](../e-h/FindAstroEvent.md) · [`HolidayCalendar`](../e-h/HolidayCalendar.md)
 <!-- END GENERATED -->
+
+Selects or builds the merging strategy of grouped series operations.
+
+## Details
+
+- `MergingFunction(spec?)` with a name (`'mean'` default, `'sum'`, `'min'`, `'max'`, `'median'`, `'count'`; `'first'` and `'last'` for any type; `'list'` to keep all values) returns the frozen `MergingFunctionSpec` with `kind` and `name`; a function `(values) => result` becomes a custom spec of the same shape.
+- [`TimeSeriesAggregate`](../t-w/TimeSeriesAggregate.md) and [`TimeSeriesInsert`](../t-w/TimeSeriesInsert.md) consume the spec when several samples share one time.
+
+## Examples
+
+### Basic Examples
+
+```ts
+MergingFunction().name; // => 'mean'
+MergingFunction('first').name; // => 'first'
+```
+
+## See Also
+
+[`TimeSeriesAggregate`](../t-w/TimeSeriesAggregate.md) applies the merged values.

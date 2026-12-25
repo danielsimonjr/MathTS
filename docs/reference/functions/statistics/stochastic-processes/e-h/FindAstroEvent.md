@@ -16,3 +16,22 @@ FindAstroEvent(eventType: AstroEventType, startDate: Date | string | number, opt
 
 **See Also:** [`AdjustTimeSeriesForecast`](../a-d/AdjustTimeSeriesForecast.md) · [`CastColumns`](../a-d/CastColumns.md) · [`Databin`](../a-d/Databin.md) · [`EventSeriesAccumulate`](EventSeriesAccumulate.md) · [`EventSeriesLookup`](EventSeriesLookup.md) · [`EventSeriesQ`](EventSeriesQ.md) · [`HolidayCalendar`](HolidayCalendar.md) · [`MergingFunction`](../i-p/MergingFunction.md)
 <!-- END GENERATED -->
+
+Computes astronomical events such as sunrise and sunset.
+
+## Details
+
+- `FindAstroEvent(eventType, startDate, opts?)` with `eventType` (`'Sunrise'`, `'Sunset'`, ...) returns the first event at or after `startDate` (`AstroEventResult` with `event`, `date`, `timestamp`, `julianDay`) or, over `opts.days`, the array of one result per day (deterministic, from the built-in solar model).
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = FindAstroEvent('Sunrise', '2026-01-01');
+[r.event, Math.round(r.timestamp / 1e6) * 1e6]; // => ['Sunrise', 1767247000000]
+```
+
+## See Also
+
+[`HolidayCalendar`](HolidayCalendar.md) is the calendar-side companion of the same file.

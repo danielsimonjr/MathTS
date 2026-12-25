@@ -16,3 +16,25 @@ conoverTest(groupsInput: NativeMatrixInput<readonly Vec[]>): ConoverTestResult
 
 **See Also:** [`alexandergovern`](alexandergovern.md) · [`ansari`](ansari.md) · [`brunnermunzel`](brunnermunzel.md) · [`bwsTest`](bwsTest.md) · [`fligner`](fligner.md) · [`moodScaleTest`](../m-w/moodScaleTest.md) · [`pageTrendTest`](../m-w/pageTrendTest.md) · [`ranksums`](../m-w/ranksums.md)
 <!-- END GENERATED -->
+
+Conover test of equal variances across groups.
+
+## Details
+
+- `conoverTest(groupsInput)` squares-then-ranks each observation across the groups and runs the rank ANOVA, reporting `{ statistic, pValue, degreesOfFreedom }` for `groups` (rows). The result holds the per-group summaries as well.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = conoverTest([
+  [1, 2, 3],
+  [4, 5, 6],
+]);
+[Math.round(r.statistic * 1e12) / 1e12, r.degreesOfFreedom]; // => [0, 1]
+```
+
+## See Also
+
+[`fligner`](fligner.md) is the allied rank-scale test.

@@ -16,3 +16,22 @@ PivotToColumns<T extends TabularData>(table: T, keyCol: string, valueCol: string
 
 **See Also:** [`AdjustTimeSeriesForecast`](../a-d/AdjustTimeSeriesForecast.md) · [`CastColumns`](../a-d/CastColumns.md) · [`Databin`](../a-d/Databin.md) · [`EventSeriesAccumulate`](../e-h/EventSeriesAccumulate.md) · [`EventSeriesLookup`](../e-h/EventSeriesLookup.md) · [`EventSeriesQ`](../e-h/EventSeriesQ.md) · [`FindAstroEvent`](../e-h/FindAstroEvent.md) · [`HolidayCalendar`](../e-h/HolidayCalendar.md)
 <!-- END GENERATED -->
+
+Pivots a long table into columns.
+
+## Details
+
+- `PivotToColumns(table, keyCol, valueCol, opts?)` reads the tabular table, splits the rows of the key column `keyCol` into one column per distinct key (`opts` follows `PivotToColumnsOptions` for the fill and aggregation of duplicates), and returns the new wide table.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const t = PivotToColumns({ columns: { k: ['a', 'b'], v: [1, 2] } }, 'k', 'v');
+[t.columnNames, t.rowCount]; // => [['a', 'b'], 1]
+```
+
+## See Also
+
+[`CastColumns`](../a-d/CastColumns.md) converts the pivoted columns.
