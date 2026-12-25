@@ -361,13 +361,15 @@ test('checkPages reports nothing when the committed pages are in sync', async ()
 });
 
 test('the public-API-only filter keeps only the names API.md lists under the statistics root', async () => {
-  const { PUBLIC_API_ONLY_CATEGORIES, apiRootExportNames, parseApiSections } = await import(
-    './generate-function-pages.mjs'
-  );
+  const { PUBLIC_API_ONLY_CATEGORIES, apiRootExportNames, parseApiSections } =
+    await import('./generate-function-pages.mjs');
   const inventory = loadInventory();
   const selected = selectedFunctions(inventory);
   const categories = [...PUBLIC_API_ONLY_CATEGORIES];
-  ok(categories.length >= 4, `expected four or more public-only categories, got ${categories.length}`);
+  ok(
+    categories.length >= 4,
+    `expected four or more public-only categories, got ${categories.length}`
+  );
   const listed = apiRootExportNames('@danielsimonjr/mathts-statistics');
   ok(Array.isArray(listed) && listed.length > 0, 'API.md holds a statistics root section');
   // No page for a name the runtime root namespace does not export: the 35 stale records
@@ -436,7 +438,11 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   }
   // The same names must be absent from API.md's statistics root section, so the exclusion
   // agrees with the committed document rather than only with this filter.
-  const sectionNames = new Set(parseApiSections(readFileSync(join(REPO, 'docs/api/API.md'), 'utf8')).get('@danielsimonjr/mathts-statistics') ?? []);
+  const sectionNames = new Set(
+    parseApiSections(readFileSync(join(REPO, 'docs/api/API.md'), 'utf8')).get(
+      '@danielsimonjr/mathts-statistics'
+    ) ?? []
+  );
   for (const name of expectedExcluded) {
     equal(sectionNames.has(name), false, `${name} must not be listed in API.md's statistics root`);
   }

@@ -5393,71 +5393,71 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### spatial-clustering (65)
 
-- [`average`](functions.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`braycurtis`](functions.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
-- [`canberra`](functions.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
-- [`cdist`](functions.md) · function · `(XA: readonly (readonly number[])[], XB: readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[][]`
-- [`centroidLinkage`](functions.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`clusterdata`](functions.md) · function · `(X: readonly (readonly number[])[], cutoffOrOpts: number | ClusterDataOptions): number[]`
+- [`average`](../reference/functions/statistics/spatial-clustering/a-h/average.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`braycurtis`](../reference/functions/statistics/spatial-clustering/a-h/braycurtis.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
+- [`canberra`](../reference/functions/statistics/spatial-clustering/a-h/canberra.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
+- [`cdist`](../reference/functions/statistics/spatial-clustering/a-h/cdist.md) · function · `(XA: readonly (readonly number[])[], XB: readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[][]`
+- [`centroidLinkage`](../reference/functions/statistics/spatial-clustering/a-h/centroidLinkage.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`clusterdata`](../reference/functions/statistics/spatial-clustering/a-h/clusterdata.md) · function · `(X: readonly (readonly number[])[], cutoffOrOpts: number | ClusterDataOptions): number[]`
 - [`ClusterNode`](functions.md) · class · `new (id: number, left?: ClusterNode | null, right?: ClusterNode | null, dist?: number, count?: number)`
-- [`complete`](functions.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`cophenet`](functions.md) · function · `(Z: readonly (readonly number[])[]): number[]`
-- [`correlation`](functions.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector, centered?: boolean): number`
-- [`correspond`](functions.md) · function · `(Z: readonly (readonly number[])[], Y: DistanceVector): boolean`
-- [`cosine`](functions.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
-- [`cutTree`](functions.md) · function · `(Z: readonly (readonly number[])[], opts?: CutTreeOptions): number[][]`
-- [`dendrogram`](functions.md) · function · `(Z: readonly (readonly number[])[], opts?: DendrogramOptions): DendrogramResult`
-- [`dice`](functions.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`directedHausdorff`](functions.md) · function · `(u: readonly (readonly number[])[], v: readonly (readonly number[])[], seed?: SpatialSeed | null): DirectedHausdorffResult`
+- [`complete`](../reference/functions/statistics/spatial-clustering/a-h/complete.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`cophenet`](../reference/functions/statistics/spatial-clustering/a-h/cophenet.md) · function · `(Z: readonly (readonly number[])[]): number[]`
+- [`correlation`](../reference/functions/statistics/spatial-clustering/a-h/correlation.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector, centered?: boolean): number`
+- [`correspond`](../reference/functions/statistics/spatial-clustering/a-h/correspond.md) · function · `(Z: readonly (readonly number[])[], Y: DistanceVector): boolean`
+- [`cosine`](../reference/functions/statistics/spatial-clustering/a-h/cosine.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
+- [`cutTree`](../reference/functions/statistics/spatial-clustering/a-h/cutTree.md) · function · `(Z: readonly (readonly number[])[], opts?: CutTreeOptions): number[][]`
+- [`dendrogram`](../reference/functions/statistics/spatial-clustering/a-h/dendrogram.md) · function · `(Z: readonly (readonly number[])[], opts?: DendrogramOptions): DendrogramResult`
+- [`dice`](../reference/functions/statistics/spatial-clustering/a-h/dice.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`directedHausdorff`](../reference/functions/statistics/spatial-clustering/a-h/directedHausdorff.md) · function · `(u: readonly (readonly number[])[], v: readonly (readonly number[])[], seed?: SpatialSeed | null): DirectedHausdorffResult`
 - [`DisjointSet`](functions.md) · class · `new (elements?: Iterable<T>)`
 - [`ExhaustiveSearcher`](functions.md) · class · `new (X: readonly (readonly number[])[], opts?: ExhaustiveSearcherOptions)`
-- [`fcluster`](functions.md) · function · `(Z: readonly (readonly number[])[], t: number, criterionOrOpts?: FClusterCriterion | FClusterOptions): number[]`
-- [`fclusterdata`](functions.md) · function · `(X: readonly (readonly number[])[], t: number, opts?: FClusterDataOptions): number[]`
-- [`fitgmdist`](functions.md) · function · `(X: readonly (readonly number[])[], k: number, opts?: FitGmDistOptions): GaussianMixtureModel`
-- [`fromMlabLinkage`](functions.md) · function · `(Z: readonly (readonly number[])[]): number[][]`
-- [`hamming`](functions.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`hnswSearcher`](functions.md) · function · `(X: readonly (readonly number[])[], opts?: HnswSearcherOptions): HnswSearcher`
+- [`fcluster`](../reference/functions/statistics/spatial-clustering/a-h/fcluster.md) · function · `(Z: readonly (readonly number[])[], t: number, criterionOrOpts?: FClusterCriterion | FClusterOptions): number[]`
+- [`fclusterdata`](../reference/functions/statistics/spatial-clustering/a-h/fclusterdata.md) · function · `(X: readonly (readonly number[])[], t: number, opts?: FClusterDataOptions): number[]`
+- [`fitgmdist`](../reference/functions/statistics/spatial-clustering/a-h/fitgmdist.md) · function · `(X: readonly (readonly number[])[], k: number, opts?: FitGmDistOptions): GaussianMixtureModel`
+- [`fromMlabLinkage`](../reference/functions/statistics/spatial-clustering/a-h/fromMlabLinkage.md) · function · `(Z: readonly (readonly number[])[]): number[][]`
+- [`hamming`](../reference/functions/statistics/spatial-clustering/a-h/hamming.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`hnswSearcher`](../reference/functions/statistics/spatial-clustering/a-h/hnswSearcher.md) · function · `(X: readonly (readonly number[])[], opts?: HnswSearcherOptions): HnswSearcher`
 - [`HnswSearcher`](functions.md) · class · `new (X: readonly (readonly number[])[], opts?: HnswSearcherOptions)`
-- [`inconsistent`](functions.md) · function · `(Z: readonly (readonly number[])[], d?: number): number[][]`
-- [`isClusterIsomorphic`](functions.md) · function · `(T1: readonly (number | string)[] | Int32Array | Float64Array, T2: readonly (number | string)[] | Int32Array | Float64Array): boolean`
-- [`isMonotonic`](functions.md) · function · `(Z: readonly (readonly number[])[]): boolean`
-- [`isValidDm`](functions.md) · function · `(D: unknown, tol?: number, throwOnInvalid?: boolean, name?: string | null): boolean`
-- [`isValidIm`](functions.md) · function · `(R: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
-- [`isValidLinkage`](functions.md) · function · `(Z: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
-- [`isValidY`](functions.md) · function · `(y: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
-- [`jaccard`](functions.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`kmeans2`](functions.md) · function · `(data: readonly (readonly number[])[], kOrCentroids: number | readonly (readonly number[])[], opts?: KMeans2Options): KMeans2Result`
-- [`kmedoids`](functions.md) · function · `(X: readonly (readonly number[])[], k: number, opts?: KMedoidsOptions): KMedoidsResult`
-- [`leaders`](functions.md) · function · `(Z: readonly (readonly number[])[], T: readonly number[] | Int32Array): LeadersResult`
-- [`leavesList`](functions.md) · function · `(Z: readonly (readonly number[])[]): number[]`
-- [`linkage`](functions.md) · function · `(y: DistanceVector | readonly (readonly number[])[], method?: LinkageMethod, metric?: DistanceMetric, opts?: LinkageOptions): number[][]`
-- [`maxdists`](functions.md) · function · `(Z: readonly (readonly number[])[]): number[]`
-- [`maxinconsts`](functions.md) · function · `(Z: readonly (readonly number[])[], R: readonly (readonly number[])[]): number[]`
-- [`maxRstat`](functions.md) · function · `(Z: readonly (readonly number[])[], R: readonly (readonly number[])[], i: number): number[]`
-- [`medianLinkage`](functions.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`NeedlemanWunschSimilarity`](functions.md) · function · `(a: string | readonly unknown[], b: string | readonly unknown[], opts?: NeedlemanWunschOptions & { returnAlignment?: false; }): number`
-- [`numObsDm`](functions.md) · function · `(D: readonly (readonly number[])[]): number`
-- [`numObsLinkage`](functions.md) · function · `(Z: readonly (readonly number[])[]): number`
-- [`numObsY`](functions.md) · function · `(y: DistanceVector): number`
-- [`optimalLeafOrdering`](functions.md) · function · `(Z: readonly (readonly number[])[], y: DistanceVector | readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[][]`
-- [`pdist`](functions.md) · function · `(X: readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[]`
-- [`pyVq`](functions.md) · function · `(obs: readonly number[] | readonly (readonly number[])[], codeBook: readonly number[] | readonly (readonly number[])[], checkFinite?: boolean): VqResult`
-- [`rogerstanimoto`](functions.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`rogersTanimotoDissimilarity`](functions.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`russellrao`](functions.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`russellRaoDissimilarity`](functions.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`seuclidean`](functions.md) · function · `(u: DistanceVector, v: DistanceVector, V: DistanceVector): number`
-- [`single`](functions.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`sokalsneath`](functions.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`sqeuclidean`](functions.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
-- [`squareform`](functions.md) · function · `(X: DistanceVector, force?: 'no' | 'tomatrix', checks?: boolean): number[][]`
-- [`toMlabLinkage`](functions.md) · function · `(Z: readonly (readonly number[])[]): number[][]`
-- [`toTree`](functions.md) · function · `(Z: readonly (readonly number[])[], rd?: false): ClusterNode`
-- [`vq`](functions.md) · function · `(obs: readonly number[] | readonly (readonly number[])[], codeBook: readonly number[] | readonly (readonly number[])[], checkFinite?: boolean): VqResult`
-- [`ward`](functions.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`weighted`](functions.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`whiten`](functions.md) · function · `(n: number, opts?: WhitenNoiseOptions): number[]`
-- [`yule`](functions.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`inconsistent`](../reference/functions/statistics/spatial-clustering/i-p/inconsistent.md) · function · `(Z: readonly (readonly number[])[], d?: number): number[][]`
+- [`isClusterIsomorphic`](../reference/functions/statistics/spatial-clustering/i-p/isClusterIsomorphic.md) · function · `(T1: readonly (number | string)[] | Int32Array | Float64Array, T2: readonly (number | string)[] | Int32Array | Float64Array): boolean`
+- [`isMonotonic`](../reference/functions/statistics/spatial-clustering/i-p/isMonotonic.md) · function · `(Z: readonly (readonly number[])[]): boolean`
+- [`isValidDm`](../reference/functions/statistics/spatial-clustering/i-p/isValidDm.md) · function · `(D: unknown, tol?: number, throwOnInvalid?: boolean, name?: string | null): boolean`
+- [`isValidIm`](../reference/functions/statistics/spatial-clustering/i-p/isValidIm.md) · function · `(R: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
+- [`isValidLinkage`](../reference/functions/statistics/spatial-clustering/i-p/isValidLinkage.md) · function · `(Z: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
+- [`isValidY`](../reference/functions/statistics/spatial-clustering/i-p/isValidY.md) · function · `(y: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
+- [`jaccard`](../reference/functions/statistics/spatial-clustering/i-p/jaccard.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`kmeans2`](../reference/functions/statistics/spatial-clustering/i-p/kmeans2.md) · function · `(data: readonly (readonly number[])[], kOrCentroids: number | readonly (readonly number[])[], opts?: KMeans2Options): KMeans2Result`
+- [`kmedoids`](../reference/functions/statistics/spatial-clustering/i-p/kmedoids.md) · function · `(X: readonly (readonly number[])[], k: number, opts?: KMedoidsOptions): KMedoidsResult`
+- [`leaders`](../reference/functions/statistics/spatial-clustering/i-p/leaders.md) · function · `(Z: readonly (readonly number[])[], T: readonly number[] | Int32Array): LeadersResult`
+- [`leavesList`](../reference/functions/statistics/spatial-clustering/i-p/leavesList.md) · function · `(Z: readonly (readonly number[])[]): number[]`
+- [`linkage`](../reference/functions/statistics/spatial-clustering/i-p/linkage.md) · function · `(y: DistanceVector | readonly (readonly number[])[], method?: LinkageMethod, metric?: DistanceMetric, opts?: LinkageOptions): number[][]`
+- [`maxdists`](../reference/functions/statistics/spatial-clustering/i-p/maxdists.md) · function · `(Z: readonly (readonly number[])[]): number[]`
+- [`maxinconsts`](../reference/functions/statistics/spatial-clustering/i-p/maxinconsts.md) · function · `(Z: readonly (readonly number[])[], R: readonly (readonly number[])[]): number[]`
+- [`maxRstat`](../reference/functions/statistics/spatial-clustering/i-p/maxRstat.md) · function · `(Z: readonly (readonly number[])[], R: readonly (readonly number[])[], i: number): number[]`
+- [`medianLinkage`](../reference/functions/statistics/spatial-clustering/i-p/medianLinkage.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`NeedlemanWunschSimilarity`](../reference/functions/statistics/spatial-clustering/i-p/NeedlemanWunschSimilarity.md) · function · `(a: string | readonly unknown[], b: string | readonly unknown[], opts?: NeedlemanWunschOptions & { returnAlignment?: false; }): number`
+- [`numObsDm`](../reference/functions/statistics/spatial-clustering/i-p/numObsDm.md) · function · `(D: readonly (readonly number[])[]): number`
+- [`numObsLinkage`](../reference/functions/statistics/spatial-clustering/i-p/numObsLinkage.md) · function · `(Z: readonly (readonly number[])[]): number`
+- [`numObsY`](../reference/functions/statistics/spatial-clustering/i-p/numObsY.md) · function · `(y: DistanceVector): number`
+- [`optimalLeafOrdering`](../reference/functions/statistics/spatial-clustering/i-p/optimalLeafOrdering.md) · function · `(Z: readonly (readonly number[])[], y: DistanceVector | readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[][]`
+- [`pdist`](../reference/functions/statistics/spatial-clustering/i-p/pdist.md) · function · `(X: readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[]`
+- [`pyVq`](../reference/functions/statistics/spatial-clustering/i-p/pyVq.md) · function · `(obs: readonly number[] | readonly (readonly number[])[], codeBook: readonly number[] | readonly (readonly number[])[], checkFinite?: boolean): VqResult`
+- [`rogerstanimoto`](../reference/functions/statistics/spatial-clustering/r-y/rogerstanimoto.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`rogersTanimotoDissimilarity`](../reference/functions/statistics/spatial-clustering/r-y/rogersTanimotoDissimilarity.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`russellrao`](../reference/functions/statistics/spatial-clustering/r-y/russellrao.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`russellRaoDissimilarity`](../reference/functions/statistics/spatial-clustering/r-y/russellRaoDissimilarity.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`seuclidean`](../reference/functions/statistics/spatial-clustering/r-y/seuclidean.md) · function · `(u: DistanceVector, v: DistanceVector, V: DistanceVector): number`
+- [`single`](../reference/functions/statistics/spatial-clustering/r-y/single.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`sokalsneath`](../reference/functions/statistics/spatial-clustering/r-y/sokalsneath.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`sqeuclidean`](../reference/functions/statistics/spatial-clustering/r-y/sqeuclidean.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
+- [`squareform`](../reference/functions/statistics/spatial-clustering/r-y/squareform.md) · function · `(X: DistanceVector, force?: 'no' | 'tomatrix', checks?: boolean): number[][]`
+- [`toMlabLinkage`](../reference/functions/statistics/spatial-clustering/r-y/toMlabLinkage.md) · function · `(Z: readonly (readonly number[])[]): number[][]`
+- [`toTree`](../reference/functions/statistics/spatial-clustering/r-y/toTree.md) · function · `(Z: readonly (readonly number[])[], rd?: false): ClusterNode`
+- [`vq`](../reference/functions/statistics/spatial-clustering/r-y/vq.md) · function · `(obs: readonly number[] | readonly (readonly number[])[], codeBook: readonly number[] | readonly (readonly number[])[], checkFinite?: boolean): VqResult`
+- [`ward`](../reference/functions/statistics/spatial-clustering/r-y/ward.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`weighted`](../reference/functions/statistics/spatial-clustering/r-y/weighted.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`whiten`](../reference/functions/statistics/spatial-clustering/r-y/whiten.md) · function · `(n: number, opts?: WhitenNoiseOptions): number[]`
+- [`yule`](../reference/functions/statistics/spatial-clustering/r-y/yule.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
 
 ### spatial-statistics (7)
 
@@ -5873,13 +5873,13 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### statistical-inference (64)
 
-- [`alexandergovern`](functions.md) · function · `(...samples: (Vec | VectorMatrix)[]): StatPValueResult`
-- [`andersonKsamp`](functions.md) · function · `(samplesInput: NativeMatrixInput<readonly Vec[]>, opts?: AndersonKsampOptions): AndersonKsampResult`
-- [`ansari`](functions.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: AnsariOptions): StatPValueResult`
-- [`barnardExact`](functions.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BarnardExactOptions): Exact2x2Result`
-- [`boschlooExact`](functions.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BoschlooExactOptions): Exact2x2Result`
-- [`brunnermunzel`](functions.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: BrunnerMunzelOptions): StatPValueResult`
-- [`bwsTest`](functions.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: BwsTestOptions): StatPValueResult`
+- [`alexandergovern`](../reference/functions/statistics/statistical-inference/a-l/alexandergovern.md) · function · `(...samples: (Vec | VectorMatrix)[]): StatPValueResult`
+- [`andersonKsamp`](../reference/functions/statistics/statistical-inference/a-l/andersonKsamp.md) · function · `(samplesInput: NativeMatrixInput<readonly Vec[]>, opts?: AndersonKsampOptions): AndersonKsampResult`
+- [`ansari`](../reference/functions/statistics/statistical-inference/a-l/ansari.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: AnsariOptions): StatPValueResult`
+- [`barnardExact`](../reference/functions/statistics/statistical-inference/a-l/barnardExact.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BarnardExactOptions): Exact2x2Result`
+- [`boschlooExact`](../reference/functions/statistics/statistical-inference/a-l/boschlooExact.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BoschlooExactOptions): Exact2x2Result`
+- [`brunnermunzel`](../reference/functions/statistics/statistical-inference/a-l/brunnermunzel.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: BrunnerMunzelOptions): StatPValueResult`
+- [`bwsTest`](../reference/functions/statistics/statistical-inference/a-l/bwsTest.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: BwsTestOptions): StatPValueResult`
 - [`chi2Contingency`](functions.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: Chi2ContingencyOptions): Chi2ContingencyResult`
 - [`circmean`](functions.md) · function · `(angles: CircularSample, opts?: CircularOptions) => number`
 - [`circstd`](functions.md) · function · `(angles: CircularSample, opts?: CircularOptions) => number`
@@ -5887,222 +5887,222 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`cochranQ`](functions.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>): CochranQResult`
 - [`cohensD`](functions.md) · function · `(a: Vec, b: Vec): number`
 - [`cohensKappa`](functions.md) · function · `(matrixInput: NativeMatrixInput<readonly (readonly number[])[]>): number`
-- [`combinePvalues`](functions.md) · function · `(pvalues: Vec | VectorMatrix, opts?: CombinePvaluesOptions): { statistic: number; pValue: number; }`
-- [`conoverTest`](functions.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>): ConoverTestResult`
-- [`contingencyAssociation`](functions.md) · function · `(observedInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: ContingencyAssociationOptions): number`
-- [`contingencyMargins`](functions.md) · function · `(observed: readonly NestedNumbers[]): NestedNumbers[]`
-- [`cramerVonMises`](functions.md) · function · `(sample: Vec | VectorMatrix, cdfSpec?: CdfSpec): { statistic: number; pValue: number; }`
-- [`cramerVonMises2Samp`](functions.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: CramerVonMises2SampOptions): { statistic: number; pValue: number; }`
-- [`crosstab`](functions.md) · function · `<TR extends number | string, TC extends number | string>(x: readonly TR[] | Float64Array, y: readonly TC[] | Float64Array): TwoWayCrosstabResult<TR, TC>`
-- [`dunnett`](functions.md) · function · `(samplesInput: NativeMatrixInput<readonly Vec[]>, controlInput: Vec | VectorMatrix, opts?: DunnettOptions): DunnettResult`
-- [`eppsSingleton2Samp`](functions.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: EppsSingletonOptions): { statistic: number; pValue: number; }`
+- [`combinePvalues`](../reference/functions/statistics/statistical-inference/a-l/combinePvalues.md) · function · `(pvalues: Vec | VectorMatrix, opts?: CombinePvaluesOptions): { statistic: number; pValue: number; }`
+- [`conoverTest`](../reference/functions/statistics/statistical-inference/a-l/conoverTest.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>): ConoverTestResult`
+- [`contingencyAssociation`](../reference/functions/statistics/statistical-inference/a-l/contingencyAssociation.md) · function · `(observedInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: ContingencyAssociationOptions): number`
+- [`contingencyMargins`](../reference/functions/statistics/statistical-inference/a-l/contingencyMargins.md) · function · `(observed: readonly NestedNumbers[]): NestedNumbers[]`
+- [`cramerVonMises`](../reference/functions/statistics/statistical-inference/a-l/cramerVonMises.md) · function · `(sample: Vec | VectorMatrix, cdfSpec?: CdfSpec): { statistic: number; pValue: number; }`
+- [`cramerVonMises2Samp`](../reference/functions/statistics/statistical-inference/a-l/cramerVonMises2Samp.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: CramerVonMises2SampOptions): { statistic: number; pValue: number; }`
+- [`crosstab`](../reference/functions/statistics/statistical-inference/a-l/crosstab.md) · function · `<TR extends number | string, TC extends number | string>(x: readonly TR[] | Float64Array, y: readonly TC[] | Float64Array): TwoWayCrosstabResult<TR, TC>`
+- [`dunnett`](../reference/functions/statistics/statistical-inference/a-l/dunnett.md) · function · `(samplesInput: NativeMatrixInput<readonly Vec[]>, controlInput: Vec | VectorMatrix, opts?: DunnettOptions): DunnettResult`
+- [`eppsSingleton2Samp`](../reference/functions/statistics/statistical-inference/a-l/eppsSingleton2Samp.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: EppsSingletonOptions): { statistic: number; pValue: number; }`
 - [`etaSquared`](functions.md) · function · `(groups: readonly Vec[] | VectorMatrix): number`
-- [`expectedFreq`](functions.md) · function · `(observed: NativeMatrixInput<readonly (readonly number[])[]>): number[][]`
-- [`fisherExact`](functions.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, optsOrAlt?: FisherExactOptions | 'two-sided' | 'less' | 'greater'): FisherExactResult`
-- [`fligner`](functions.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>, opts?: FlignerOptions): StatPValueResult`
+- [`expectedFreq`](../reference/functions/statistics/statistical-inference/a-l/expectedFreq.md) · function · `(observed: NativeMatrixInput<readonly (readonly number[])[]>): number[][]`
+- [`fisherExact`](../reference/functions/statistics/statistical-inference/a-l/fisherExact.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, optsOrAlt?: FisherExactOptions | 'two-sided' | 'less' | 'greater'): FisherExactResult`
+- [`fligner`](../reference/functions/statistics/statistical-inference/a-l/fligner.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>, opts?: FlignerOptions): StatPValueResult`
 - [`glassDelta`](functions.md) · function · `(a: Vec, b: Vec): number`
-- [`goodnessOfFit`](functions.md) · function · `(dist: GoodnessOfFitDistName | GoodnessOfFitCustomDist, dataInput: Vec | VectorMatrix, opts?: GoodnessOfFitOptions): GoodnessOfFitResult`
+- [`goodnessOfFit`](../reference/functions/statistics/statistical-inference/a-l/goodnessOfFit.md) · function · `(dist: GoodnessOfFitDistName | GoodnessOfFitCustomDist, dataInput: Vec | VectorMatrix, opts?: GoodnessOfFitOptions): GoodnessOfFitResult`
 - [`gTest`](functions.md) · function · `(observed: Vec | VectorMatrix, expected?: Vec | VectorMatrix): { statistic: number; pValue: number; }`
 - [`hedgesG`](functions.md) · function · `(a: Vec, b: Vec): number`
 - [`jackknife`](functions.md) · function · `(x: Vec | VectorMatrix, stat: (sample: number[]) => number): { estimate: number; bias: number; se: number; }`
-- [`kuiperTest`](functions.md) · function · `(sample1: Vec | VectorMatrix, cdfOrSample2?: CdfSpec | Vec | VectorMatrix): { statistic: number; pValue: number; }`
-- [`logRankTest`](functions.md) · function · `(groups: readonly SurvivalGroup[], opts?: LogRankOptions): LogRankResult`
+- [`kuiperTest`](../reference/functions/statistics/statistical-inference/a-l/kuiperTest.md) · function · `(sample1: Vec | VectorMatrix, cdfOrSample2?: CdfSpec | Vec | VectorMatrix): { statistic: number; pValue: number; }`
+- [`logRankTest`](../reference/functions/statistics/statistical-inference/a-l/logRankTest.md) · function · `(groups: readonly SurvivalGroup[], opts?: LogRankOptions): LogRankResult`
 - [`mcnemar`](functions.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: McNemarOptions): McNemarResult`
 - [`moodMedianTest`](functions.md) · function · `(groups: NativeMatrixInput<readonly (Vec | VectorMatrix)[]>): { statistic: number; pValue: number; grandMedian: number; }`
-- [`moodScaleTest`](functions.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: MoodScaleTestOptions): StatPValueResult`
+- [`moodScaleTest`](../reference/functions/statistics/statistical-inference/m-w/moodScaleTest.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: MoodScaleTestOptions): StatPValueResult`
 - [`multipleTest`](functions.md) · function · `(values: readonly number[], option?: "bh" | "bonferroni" | "by" | "holm" | undefined): number[]`
 - [`newcombePairedInterval`](functions.md) · function · `(table: { a: number; b: number; c: number; d: number; }, confidence?: number): { diff: number; lower: number; upper: number; }`
 - [`noncentralChi2CDF`](functions.md) · function · `(x: number, df: number, nc: number): number`
 - [`noncentralFCDF`](functions.md) · function · `(x: number, dfn: number, dfd: number, nc: number): number`
 - [`noncentralTCDF`](functions.md) · function · `(t: number, df: number, nc: number): number`
-- [`oddsRatio`](functions.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: OddsRatioOptions): OddsRatioResult`
-- [`pageTrendTest`](functions.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: PageTrendTestOptions): PageTrendTestResult`
-- [`poissonMeansTest`](functions.md) · function · `(k1: number, n1: number, k2: number, n2: number, opts?: PoissonMeansTestOptions): { statistic: number; pValue: number; }`
+- [`oddsRatio`](../reference/functions/statistics/statistical-inference/m-w/oddsRatio.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: OddsRatioOptions): OddsRatioResult`
+- [`pageTrendTest`](../reference/functions/statistics/statistical-inference/m-w/pageTrendTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: PageTrendTestOptions): PageTrendTestResult`
+- [`poissonMeansTest`](../reference/functions/statistics/statistical-inference/m-w/poissonMeansTest.md) · function · `(k1: number, n1: number, k2: number, n2: number, opts?: PoissonMeansTestOptions): { statistic: number; pValue: number; }`
 - [`powerDivergence`](functions.md) · function · `(observed: Vec | VectorMatrix, expected?: Vec | VectorMatrix, lambda?: number): { statistic: number; pValue: number; }`
-- [`quantileTest`](functions.md) · function · `(x: Vec | VectorMatrix, opts?: QuantileTestOptions): QuantileTestResult`
+- [`quantileTest`](../reference/functions/statistics/statistical-inference/m-w/quantileTest.md) · function · `(x: Vec | VectorMatrix, opts?: QuantileTestOptions): QuantileTestResult`
 - [`rankBiserial`](functions.md) · function · `(a: Vec, b: Vec): number`
-- [`ranksums`](functions.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: RanksumsOptions): StatPValueResult`
-- [`relativeRisk`](functions.md) · function · `(exposedCases: number, exposedTotal: number, controlCases: number, controlTotal: number): RelativeRiskResult`
+- [`ranksums`](../reference/functions/statistics/statistical-inference/m-w/ranksums.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: RanksumsOptions): StatPValueResult`
+- [`relativeRisk`](../reference/functions/statistics/statistical-inference/m-w/relativeRisk.md) · function · `(exposedCases: number, exposedTotal: number, controlCases: number, controlTotal: number): RelativeRiskResult`
 - [`runsTest`](functions.md) · function · `(input: Vec | readonly boolean[] | VectorMatrix, opts?: { cutoff?: number; }): { runs: number; z: number; pValue: number; }`
-- [`siegelTukeyTest`](functions.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: SiegelTukeyOptions): StatPValueResult`
-- [`signedRankTest`](functions.md) · function · `(x: Vec | VectorMatrix, yOrMuOrOpts?: Vec | VectorMatrix | number | WilcoxonOptions, opts?: WilcoxonOptions): WilcoxonResult`
+- [`siegelTukeyTest`](../reference/functions/statistics/statistical-inference/m-w/siegelTukeyTest.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: SiegelTukeyOptions): StatPValueResult`
+- [`signedRankTest`](../reference/functions/statistics/statistical-inference/m-w/signedRankTest.md) · function · `(x: Vec | VectorMatrix, yOrMuOrOpts?: Vec | VectorMatrix | number | WilcoxonOptions, opts?: WilcoxonOptions): WilcoxonResult`
 - [`signTest`](functions.md) · function · `(x: Vec | VectorMatrix, medianValue?: number): { statistic: number; pValue: number; nPos: number; nNeg: number; }`
-- [`statisticalPower`](functions.md) · function · `(test: (...samples: number[][]) => number | { pValue: number; }, rvs: ((n: number, rng: () => number) => number[]) | readonly ((n: number, rng: () => number) => number[])[], nObservations: number | readonly number[], opts?: StatisticalPo...`
-- [`studentizedRangeCDF`](functions.md) · function · `(q: number, k: number, df: number): number`
-- [`studentizedRangeQuantile`](functions.md) · function · `(p: number, k: number, df: number): number`
+- [`statisticalPower`](../reference/functions/statistics/statistical-inference/m-w/statisticalPower.md) · function · `(test: (...samples: number[][]) => number | { pValue: number; }, rvs: ((n: number, rng: () => number) => number[]) | readonly ((n: number, rng: () => number) => number[])[], nObservations: number | readonly number[], opts?: StatisticalPo...`
+- [`studentizedRangeCDF`](../reference/functions/statistics/statistical-inference/m-w/studentizedRangeCDF.md) · function · `(q: number, k: number, df: number): number`
+- [`studentizedRangeQuantile`](../reference/functions/statistics/statistical-inference/m-w/studentizedRangeQuantile.md) · function · `(p: number, k: number, df: number): number`
 - [`tTestPower`](functions.md) · function · `(effectSize: number, nobsOrPower: number, alpha: number, opts?: TTestPowerOptions): number`
-- [`tukeyHSD`](functions.md) · function · `(input: NativeMatrixInput<Vec[]>, alpha?: number): TukeyComparison[]`
-- [`varianceEquivalenceTest`](functions.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>, opts?: VarianceEquivalenceOptions): VarianceEquivalenceResult`
-- [`verifyTestAssumptions`](functions.md) · function · `(samplesInput: Vec | NativeMatrixInput<readonly Vec[]>, targetTest?: AssumptionTargetTest, opts?: VerifyAssumptionsOptions): VerifyAssumptionsResult`
+- [`tukeyHSD`](../reference/functions/statistics/statistical-inference/m-w/tukeyHSD.md) · function · `(input: NativeMatrixInput<Vec[]>, alpha?: number): TukeyComparison[]`
+- [`varianceEquivalenceTest`](../reference/functions/statistics/statistical-inference/m-w/varianceEquivalenceTest.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>, opts?: VarianceEquivalenceOptions): VarianceEquivalenceResult`
+- [`verifyTestAssumptions`](../reference/functions/statistics/statistical-inference/m-w/verifyTestAssumptions.md) · function · `(samplesInput: Vec | NativeMatrixInput<readonly Vec[]>, targetTest?: AssumptionTargetTest, opts?: VerifyAssumptionsOptions): VerifyAssumptionsResult`
 - [`vonMisesPDF`](functions.md) · function · `(theta: number, mu: number, kappa: number): number`
-- [`watsonUSquareTest`](functions.md) · function · `(sample1: Vec | VectorMatrix, cdfOrSample2?: CdfSpec | Vec | VectorMatrix): { statistic: number; pValue: number; }`
+- [`watsonUSquareTest`](../reference/functions/statistics/statistical-inference/m-w/watsonUSquareTest.md) · function · `(sample1: Vec | VectorMatrix, cdfOrSample2?: CdfSpec | Vec | VectorMatrix): { statistic: number; pValue: number; }`
 - [`wilsonInterval`](functions.md) · function · `(successes: number, n: number, confidence?: number): { lower: number; upper: number; }`
 
 ### statistical-models (163)
 
 - [`adfuller`](functions.md) · function · `(x: ScientificVector, maxlag?: number): AdfullerResult`
-- [`AnomalyDetection`](functions.md) · function · `(data: NumericSequence | PointSet, opts?: AnomalyDetectionOptions): AnomalyDetectionResult`
-- [`anovan`](functions.md) · function · `(yInput: Vec | VectorMatrix, factorsInput: readonly (readonly FactorLabel[])[], opts?: AnovanOptions): AnovanResult`
-- [`Association`](functions.md) · function · `<K, V>(input: Map<K, V> | readonly (readonly [K, V])[]): AssociationObject<K, V>`
-- [`baringhausHenzeTest`](functions.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BaringhausHenzeOptions): { statistic: number; pValue: number; beta: number; }`
-- [`BesagL`](functions.md) · function · `(points: PointSet, r: number, opts?: BesagLOptions): number`
-- [`BinnedVariogramList`](functions.md) · function · `(locations: PointSet | NumericSequence, values: NumericSequence, opts?: BinnedVariogramOptions): BinnedVariogramResult`
-- [`canoncorr`](functions.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, YInput: NativeMatrixInput<readonly (readonly number[])[]>): CanonCorrResult`
-- [`canonvars`](functions.md) · function · `(inputOrX: Manova1Result | NativeMatrixInput<readonly (readonly number[])[]>, groupOrY?: readonly FactorLabel[] | NativeMatrixInput<readonly (readonly number[])[]>): CanonVarsResult`
-- [`CensoredLinearModel`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, censoredInput?: readonly CensorFlag[], options?: FitLmCensOptions): CensoredLinearModelObject`
-- [`CentralFeature`](functions.md) · function · `(data: NumericSequence, opts?: CentralFeatureOptions): number`
-- [`ClusterDissimilarityFunction`](functions.md) · function · `(method?: 'single' | 'complete' | 'average' | 'ward' | 'centroid' | 'hausdorff', metric?: ClusterDistanceMetricName): (clusterA: PointSet, clusterB: PointSet) => number`
-- [`ClusteringMeasurements`](functions.md) · function · `(data: PointSet, labels: readonly (number | string)[], opts?: ClusteringMeasurementsOptions): ClusteringMeasurementsResult`
-- [`cmdscale`](functions.md) · function · `(DInput: NativeMatrixInput<number[][]> | ScientificVector, p?: number): CmdScaleResult`
-- [`coefCI`](functions.md) · function · `(model: CoefCIModelInput, alpha?: number): [number, number][]`
-- [`coeftest`](functions.md) · function · `(model: AnovaCoefTestModelInput, H?: readonly (readonly number[])[], c?: readonly number[]): AnovaCoefTestResult`
-- [`coefTest`](functions.md) · function · `(model: CoefTestModelInput, HInput?: NativeMatrixInput<number[][]>, cInput?: ScientificVector): CoefTestResult`
-- [`ComponentMeasurements`](functions.md) · function · `(grid: readonly (readonly number[])[], opts?: ComponentMeasurementsOptions): ComponentMeasurementEntry[]`
-- [`CoordinateBoundingBox`](functions.md) · function · `(points: readonly number[] | Float64Array | readonly (readonly number[] | Float64Array)[], padding?: number | readonly number[]): [number[], number[]]`
-- [`CoordinateBounds`](functions.md) · function · `(points: readonly number[] | Float64Array | readonly (readonly number[] | Float64Array)[], padding?: number | readonly number[]): [number, number][]`
-- [`CountDistinct`](functions.md) · function · `<T>(list: readonly T[] | Float64Array): number`
-- [`CountDistinctBy`](functions.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown): number`
-- [`covarianceParameters`](functions.md) · function · `(model: MixedModelLike): CovarianceParametersResult`
-- [`CriterionFunction`](functions.md) · function · `(spec?: CriterionName | ((input: CriterionInput) => number)): CriterionFunctionSpec`
-- [`DecisionTreeModel`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: DecisionTreeOptions): DecisionTreeModelObject`
-- [`Dendrogram`](functions.md) · function · `(data: PointSet, opts?: WolframDendrogramOptions): WolframDendrogramResult`
-- [`designMatrix`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, options?: DesignMatrixOptions): DesignMatrixResult`
-- [`DesignMatrix`](functions.md) · function · `(data: SpatialPointCloud, basisOrOpts?: readonly DesignBasisTerm[] | DesignMatrixBasisOptions): number[][]`
-- [`devianceTest`](functions.md) · function · `(model: DevianceTestModelInput, nullModel?: DevianceTestModelInput): DevianceTestResult`
-- [`DispersionEstimatorFunction`](functions.md) · function · `(spec?: DispersionEstimatorName | ((data: readonly number[]) => number)): DispersionEstimatorSpec`
-- [`DistanceFunction`](functions.md) · function · `(spec?: DistanceFunctionName | ((a: readonly number[], b: readonly number[]) => number)): DistanceFunctionSpec`
-- [`dummyvar`](functions.md) · function · `(group: readonly FactorLabel[] | readonly (readonly FactorLabel[])[]): number[][]`
+- [`AnomalyDetection`](../reference/functions/statistics/statistical-models/a-c/AnomalyDetection.md) · function · `(data: NumericSequence | PointSet, opts?: AnomalyDetectionOptions): AnomalyDetectionResult`
+- [`anovan`](../reference/functions/statistics/statistical-models/a-c/anovan.md) · function · `(yInput: Vec | VectorMatrix, factorsInput: readonly (readonly FactorLabel[])[], opts?: AnovanOptions): AnovanResult`
+- [`Association`](../reference/functions/statistics/statistical-models/a-c/Association.md) · function · `<K, V>(input: Map<K, V> | readonly (readonly [K, V])[]): AssociationObject<K, V>`
+- [`baringhausHenzeTest`](../reference/functions/statistics/statistical-models/a-c/baringhausHenzeTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BaringhausHenzeOptions): { statistic: number; pValue: number; beta: number; }`
+- [`BesagL`](../reference/functions/statistics/statistical-models/a-c/BesagL.md) · function · `(points: PointSet, r: number, opts?: BesagLOptions): number`
+- [`BinnedVariogramList`](../reference/functions/statistics/statistical-models/a-c/BinnedVariogramList.md) · function · `(locations: PointSet | NumericSequence, values: NumericSequence, opts?: BinnedVariogramOptions): BinnedVariogramResult`
+- [`canoncorr`](../reference/functions/statistics/statistical-models/a-c/canoncorr.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, YInput: NativeMatrixInput<readonly (readonly number[])[]>): CanonCorrResult`
+- [`canonvars`](../reference/functions/statistics/statistical-models/a-c/canonvars.md) · function · `(inputOrX: Manova1Result | NativeMatrixInput<readonly (readonly number[])[]>, groupOrY?: readonly FactorLabel[] | NativeMatrixInput<readonly (readonly number[])[]>): CanonVarsResult`
+- [`CensoredLinearModel`](../reference/functions/statistics/statistical-models/a-c/CensoredLinearModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, censoredInput?: readonly CensorFlag[], options?: FitLmCensOptions): CensoredLinearModelObject`
+- [`CentralFeature`](../reference/functions/statistics/statistical-models/a-c/CentralFeature.md) · function · `(data: NumericSequence, opts?: CentralFeatureOptions): number`
+- [`ClusterDissimilarityFunction`](../reference/functions/statistics/statistical-models/a-c/ClusterDissimilarityFunction.md) · function · `(method?: 'single' | 'complete' | 'average' | 'ward' | 'centroid' | 'hausdorff', metric?: ClusterDistanceMetricName): (clusterA: PointSet, clusterB: PointSet) => number`
+- [`ClusteringMeasurements`](../reference/functions/statistics/statistical-models/a-c/ClusteringMeasurements.md) · function · `(data: PointSet, labels: readonly (number | string)[], opts?: ClusteringMeasurementsOptions): ClusteringMeasurementsResult`
+- [`cmdscale`](../reference/functions/statistics/statistical-models/a-c/cmdscale.md) · function · `(DInput: NativeMatrixInput<number[][]> | ScientificVector, p?: number): CmdScaleResult`
+- [`coefCI`](../reference/functions/statistics/statistical-models/a-c/coefCI.md) · function · `(model: CoefCIModelInput, alpha?: number): [number, number][]`
+- [`coeftest`](../reference/functions/statistics/statistical-models/a-c/coeftest-2.md) · function · `(model: AnovaCoefTestModelInput, H?: readonly (readonly number[])[], c?: readonly number[]): AnovaCoefTestResult`
+- [`coefTest`](../reference/functions/statistics/statistical-models/a-c/coefTest.md) · function · `(model: CoefTestModelInput, HInput?: NativeMatrixInput<number[][]>, cInput?: ScientificVector): CoefTestResult`
+- [`ComponentMeasurements`](../reference/functions/statistics/statistical-models/a-c/ComponentMeasurements.md) · function · `(grid: readonly (readonly number[])[], opts?: ComponentMeasurementsOptions): ComponentMeasurementEntry[]`
+- [`CoordinateBoundingBox`](../reference/functions/statistics/statistical-models/a-c/CoordinateBoundingBox.md) · function · `(points: readonly number[] | Float64Array | readonly (readonly number[] | Float64Array)[], padding?: number | readonly number[]): [number[], number[]]`
+- [`CoordinateBounds`](../reference/functions/statistics/statistical-models/a-c/CoordinateBounds.md) · function · `(points: readonly number[] | Float64Array | readonly (readonly number[] | Float64Array)[], padding?: number | readonly number[]): [number, number][]`
+- [`CountDistinct`](../reference/functions/statistics/statistical-models/a-c/CountDistinct.md) · function · `<T>(list: readonly T[] | Float64Array): number`
+- [`CountDistinctBy`](../reference/functions/statistics/statistical-models/a-c/CountDistinctBy.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown): number`
+- [`covarianceParameters`](../reference/functions/statistics/statistical-models/a-c/covarianceParameters.md) · function · `(model: MixedModelLike): CovarianceParametersResult`
+- [`CriterionFunction`](../reference/functions/statistics/statistical-models/a-c/CriterionFunction.md) · function · `(spec?: CriterionName | ((input: CriterionInput) => number)): CriterionFunctionSpec`
+- [`DecisionTreeModel`](../reference/functions/statistics/statistical-models/d-e/DecisionTreeModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: DecisionTreeOptions): DecisionTreeModelObject`
+- [`Dendrogram`](../reference/functions/statistics/statistical-models/d-e/Dendrogram.md) · function · `(data: PointSet, opts?: WolframDendrogramOptions): WolframDendrogramResult`
+- [`designMatrix`](../reference/functions/statistics/statistical-models/d-e/designMatrix-2.md) · function · `(XInput: NativeMatrixInput<number[][]>, options?: DesignMatrixOptions): DesignMatrixResult`
+- [`DesignMatrix`](../reference/functions/statistics/statistical-models/d-e/DesignMatrix.md) · function · `(data: SpatialPointCloud, basisOrOpts?: readonly DesignBasisTerm[] | DesignMatrixBasisOptions): number[][]`
+- [`devianceTest`](../reference/functions/statistics/statistical-models/d-e/devianceTest.md) · function · `(model: DevianceTestModelInput, nullModel?: DevianceTestModelInput): DevianceTestResult`
+- [`DispersionEstimatorFunction`](../reference/functions/statistics/statistical-models/d-e/DispersionEstimatorFunction.md) · function · `(spec?: DispersionEstimatorName | ((data: readonly number[]) => number)): DispersionEstimatorSpec`
+- [`DistanceFunction`](../reference/functions/statistics/statistical-models/d-e/DistanceFunction.md) · function · `(spec?: DistanceFunctionName | ((a: readonly number[], b: readonly number[]) => number)): DistanceFunctionSpec`
+- [`dummyvar`](../reference/functions/statistics/statistical-models/d-e/dummyvar.md) · function · `(group: readonly FactorLabel[] | readonly (readonly FactorLabel[])[]): number[][]`
 - [`durbinWatson`](functions.md) · function · `(residuals: ScientificVector): number`
-- [`EditDistance`](functions.md) · function · `<T>(a: string | readonly T[], b: string | readonly T[], opts?: EditDistanceOptions): number`
-- [`elasticNet`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, l1Ratio: number, opts?: CoordinateDescentOptions): RegularizedRegressionResult`
-- [`EmptySpaceF`](functions.md) · function · `(points: PointSet, r: number, opts?: EmptySpaceFOptions): number`
-- [`EstimatedVariogramModel`](functions.md) · function · `(coordsInput: NativeMatrixInput<number[][]> | ScientificVector, valuesInput: ScientificVector, options?: EstimatedVariogramOptions): EstimatedVariogramModelObject`
-- [`EventSeries`](functions.md) · function · `(dataOrTimes: readonly (readonly [number, number])[] | NumericSequence, values?: NumericSequence): EventSeriesObject`
-- [`ExponentialModel`](functions.md) · function · `(options?: { offset?: boolean; }): NonlinearModelSpec`
-- [`factoran`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, m: number, options?: FactoranOptions): FactoranResult`
-- [`FindFormula`](functions.md) · function · `(xOrPairs: readonly (readonly [number, number])[] | NumericSequence, yOrOpts?: NumericSequence | FindFormulaOptions, opts?: FindFormulaOptions): FormulaCandidate | FormulaCandidate[]`
-- [`FindKClique`](functions.md) · function · `(graph: CliqueGraphInput, k: number, opts?: FindKCliqueOptions): (string | number)[][]`
-- [`FitDegree`](functions.md) · function · `(degree: number | readonly number[]): FitDegreeSpec`
-- [`fitglm`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitGlmOptions): GeneralizedLinearModelObject`
-- [`fitglme`](functions.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitGlmeOptions): GeneralizedLinearMixedModelObject`
-- [`fitlm`](functions.md) · function · `(xOrTable: readonly (readonly number[])[] | readonly number[] | Float64Array, yOrFormula: readonly number[] | Float64Array, opts?: FitLmOptions): LinearModelClass`
-- [`fitlmcens`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, censoredInput?: readonly CensorFlag[], options?: FitLmCensOptions): CensoredLinearModelObject`
-- [`fitlme`](functions.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitLmeOptions): LinearMixedModelObject`
-- [`fitlmematrix`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, ZInput?: NativeMatrixInput<number[][]>, GInput?: readonly (string | number)[], options?: FitLmeOptions): LinearMixedModelObject`
-- [`fitmnr`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: FitMnrOptions): MultinomialRegressionObject`
-- [`fitrgp`](functions.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
-- [`fitrm`](functions.md) · function · `(responsesInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: FitrmOptions): RepeatedMeasuresModel`
-- [`fitrqlinear`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitRqLinearOptions): RqLinearResult`
-- [`FittedModel`](functions.md) · function · `(dataOrModel: ModelFitDataInput | FittedModelObject, spec?: ParametricModelSpec | ModelFitShorthand, options?: ModelFitOptions): FittedModelObject`
-- [`fixedEffects`](functions.md) · function · `(model: MixedModelLike): FixedEffectsResult`
-- [`FormulaModel`](functions.md) · function · `(config: FormulaModelInput): ParametricModelSpec`
-- [`gaussianProcessRegression`](functions.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
-- [`GeneralizedLinearMixedModel`](functions.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitGlmeOptions): GeneralizedLinearMixedModelObject`
-- [`GeneralizedLinearModel`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitGlmOptions): GeneralizedLinearModelObject`
-- [`glmfit`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector | readonly (readonly number[])[], distr?: GlmFamily, options?: GlmFitOptions): GlmFitResult`
-- [`glmval`](functions.md) · function · `(bInput: ScientificVector, XInput: NativeMatrixInput<number[][]>, link: GlmLink | CustomGlmLink, stats?: GlmValStats, options?: GlmValOptions): GlmValResult`
-- [`gpRegression`](functions.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
-- [`groupmeans`](functions.md) · function · `(yInput: Vec | VectorMatrix, groupsInput: readonly FactorLabel[] | readonly (readonly FactorLabel[])[]): GroupMeanEntry[]`
-- [`GrowCutComponents`](functions.md) · function · `(image: readonly (readonly number[])[], seeds: readonly (readonly number[])[], opts?: GrowCutOptions): number[][]`
-- [`HistogramPointDensity`](functions.md) · function · `(points: SpatialPointCloud, bins?: number | readonly number[]): HistogramPointDensityResult`
-- [`Interpolation`](functions.md) · function · `(pointsOrXs: readonly (readonly [number, number])[] | NumericSequence, ysOrOpts?: NumericSequence | InterpolationOptions, opts?: InterpolationOptions): InterpolatingFunction`
-- [`invpred`](functions.md) · function · `(xInput: ScientificVector, yInput: ScientificVector, y0Input: number | ScientificVector, options?: InvPredOptions): InvPredResult`
-- [`kde`](functions.md) · function · `(data: NumericSequence, opts?: KdeOptions): KdeResult`
-- [`KernelModelFit`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]> | ScientificVector, yInput: ScientificVector, options?: KernelModelFitOptions): KernelModelFitObject`
-- [`kmeans`](functions.md) · function · `(dataInput: NativeMatrixInput<readonly number[][]>, k: number, opts?: KMeansOptions): KMeansResult`
-- [`ksmooth`](functions.md) · function · `(vx: SmoothNumericSeq, vy: SmoothNumericSeq, bandwidth: number, opts?: KSmoothOptions): number[]`
-- [`lasso`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, opts?: CoordinateDescentOptions): RegularizedRegressionResult`
-- [`lassoglm`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, distr?: GlmFamily, opts?: LassoGlmOptions): LassoGlmResult`
-- [`LinearMixedModel`](functions.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitLmeOptions): LinearMixedModelObject`
-- [`LinearModel`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: LinearModelOptions): LinearModelObject`
-- [`LinearOffsetFunction`](functions.md) · function · `(offset: number | readonly number[] | ((index: number, predictors?: readonly number[]) => number)): LinearOffsetSpec`
-- [`linearRegression`](functions.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinregressResult`
-- [`linhyptest`](functions.md) · function · `(b: readonly number[] | Float64Array, covb: readonly (readonly number[])[], c?: readonly number[] | Float64Array | null, H?: readonly (readonly number[])[] | null, dfe?: number): LinHypTestResult`
-- [`LinkFunction`](functions.md) · function · `(spec?: LinkFunctionName | { link: (mu: number) => number; inverse: (eta: number) => number; derivative: (mu: number) => number; }): LinkFunctionSpec`
-- [`Listable`](functions.md) · function · `<T, R>(fn: (...args: readonly T[]) => R): (...args: readonly NestedList<T>[]) => NestedList<R>`
+- [`EditDistance`](../reference/functions/statistics/statistical-models/d-e/EditDistance.md) · function · `<T>(a: string | readonly T[], b: string | readonly T[], opts?: EditDistanceOptions): number`
+- [`elasticNet`](../reference/functions/statistics/statistical-models/d-e/elasticNet.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, l1Ratio: number, opts?: CoordinateDescentOptions): RegularizedRegressionResult`
+- [`EmptySpaceF`](../reference/functions/statistics/statistical-models/d-e/EmptySpaceF.md) · function · `(points: PointSet, r: number, opts?: EmptySpaceFOptions): number`
+- [`EstimatedVariogramModel`](../reference/functions/statistics/statistical-models/d-e/EstimatedVariogramModel.md) · function · `(coordsInput: NativeMatrixInput<number[][]> | ScientificVector, valuesInput: ScientificVector, options?: EstimatedVariogramOptions): EstimatedVariogramModelObject`
+- [`EventSeries`](../reference/functions/statistics/statistical-models/d-e/EventSeries.md) · function · `(dataOrTimes: readonly (readonly [number, number])[] | NumericSequence, values?: NumericSequence): EventSeriesObject`
+- [`ExponentialModel`](../reference/functions/statistics/statistical-models/d-e/ExponentialModel.md) · function · `(options?: { offset?: boolean; }): NonlinearModelSpec`
+- [`factoran`](../reference/functions/statistics/statistical-models/f/factoran.md) · function · `(XInput: NativeMatrixInput<number[][]>, m: number, options?: FactoranOptions): FactoranResult`
+- [`FindFormula`](../reference/functions/statistics/statistical-models/f/FindFormula.md) · function · `(xOrPairs: readonly (readonly [number, number])[] | NumericSequence, yOrOpts?: NumericSequence | FindFormulaOptions, opts?: FindFormulaOptions): FormulaCandidate | FormulaCandidate[]`
+- [`FindKClique`](../reference/functions/statistics/statistical-models/f/FindKClique.md) · function · `(graph: CliqueGraphInput, k: number, opts?: FindKCliqueOptions): (string | number)[][]`
+- [`FitDegree`](../reference/functions/statistics/statistical-models/f/FitDegree.md) · function · `(degree: number | readonly number[]): FitDegreeSpec`
+- [`fitglm`](../reference/functions/statistics/statistical-models/f/fitglm.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitGlmOptions): GeneralizedLinearModelObject`
+- [`fitglme`](../reference/functions/statistics/statistical-models/f/fitglme.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitGlmeOptions): GeneralizedLinearMixedModelObject`
+- [`fitlm`](../reference/functions/statistics/statistical-models/f/fitlm.md) · function · `(xOrTable: readonly (readonly number[])[] | readonly number[] | Float64Array, yOrFormula: readonly number[] | Float64Array, opts?: FitLmOptions): LinearModelClass`
+- [`fitlmcens`](../reference/functions/statistics/statistical-models/f/fitlmcens.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, censoredInput?: readonly CensorFlag[], options?: FitLmCensOptions): CensoredLinearModelObject`
+- [`fitlme`](../reference/functions/statistics/statistical-models/f/fitlme.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitLmeOptions): LinearMixedModelObject`
+- [`fitlmematrix`](../reference/functions/statistics/statistical-models/f/fitlmematrix.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, ZInput?: NativeMatrixInput<number[][]>, GInput?: readonly (string | number)[], options?: FitLmeOptions): LinearMixedModelObject`
+- [`fitmnr`](../reference/functions/statistics/statistical-models/f/fitmnr.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: FitMnrOptions): MultinomialRegressionObject`
+- [`fitrgp`](../reference/functions/statistics/statistical-models/f/fitrgp.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
+- [`fitrm`](../reference/functions/statistics/statistical-models/f/fitrm.md) · function · `(responsesInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: FitrmOptions): RepeatedMeasuresModel`
+- [`fitrqlinear`](../reference/functions/statistics/statistical-models/f/fitrqlinear.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitRqLinearOptions): RqLinearResult`
+- [`FittedModel`](../reference/functions/statistics/statistical-models/f/FittedModel.md) · function · `(dataOrModel: ModelFitDataInput | FittedModelObject, spec?: ParametricModelSpec | ModelFitShorthand, options?: ModelFitOptions): FittedModelObject`
+- [`fixedEffects`](../reference/functions/statistics/statistical-models/f/fixedEffects.md) · function · `(model: MixedModelLike): FixedEffectsResult`
+- [`FormulaModel`](../reference/functions/statistics/statistical-models/f/FormulaModel.md) · function · `(config: FormulaModelInput): ParametricModelSpec`
+- [`gaussianProcessRegression`](../reference/functions/statistics/statistical-models/g-k/gaussianProcessRegression.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
+- [`GeneralizedLinearMixedModel`](../reference/functions/statistics/statistical-models/g-k/GeneralizedLinearMixedModel.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitGlmeOptions): GeneralizedLinearMixedModelObject`
+- [`GeneralizedLinearModel`](../reference/functions/statistics/statistical-models/g-k/GeneralizedLinearModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitGlmOptions): GeneralizedLinearModelObject`
+- [`glmfit`](../reference/functions/statistics/statistical-models/g-k/glmfit.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector | readonly (readonly number[])[], distr?: GlmFamily, options?: GlmFitOptions): GlmFitResult`
+- [`glmval`](../reference/functions/statistics/statistical-models/g-k/glmval.md) · function · `(bInput: ScientificVector, XInput: NativeMatrixInput<number[][]>, link: GlmLink | CustomGlmLink, stats?: GlmValStats, options?: GlmValOptions): GlmValResult`
+- [`gpRegression`](../reference/functions/statistics/statistical-models/g-k/gpRegression.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
+- [`groupmeans`](../reference/functions/statistics/statistical-models/g-k/groupmeans.md) · function · `(yInput: Vec | VectorMatrix, groupsInput: readonly FactorLabel[] | readonly (readonly FactorLabel[])[]): GroupMeanEntry[]`
+- [`GrowCutComponents`](../reference/functions/statistics/statistical-models/g-k/GrowCutComponents.md) · function · `(image: readonly (readonly number[])[], seeds: readonly (readonly number[])[], opts?: GrowCutOptions): number[][]`
+- [`HistogramPointDensity`](../reference/functions/statistics/statistical-models/g-k/HistogramPointDensity.md) · function · `(points: SpatialPointCloud, bins?: number | readonly number[]): HistogramPointDensityResult`
+- [`Interpolation`](../reference/functions/statistics/statistical-models/g-k/Interpolation.md) · function · `(pointsOrXs: readonly (readonly [number, number])[] | NumericSequence, ysOrOpts?: NumericSequence | InterpolationOptions, opts?: InterpolationOptions): InterpolatingFunction`
+- [`invpred`](../reference/functions/statistics/statistical-models/g-k/invpred.md) · function · `(xInput: ScientificVector, yInput: ScientificVector, y0Input: number | ScientificVector, options?: InvPredOptions): InvPredResult`
+- [`kde`](../reference/functions/statistics/statistical-models/g-k/kde.md) · function · `(data: NumericSequence, opts?: KdeOptions): KdeResult`
+- [`KernelModelFit`](../reference/functions/statistics/statistical-models/g-k/KernelModelFit.md) · function · `(XInput: NativeMatrixInput<number[][]> | ScientificVector, yInput: ScientificVector, options?: KernelModelFitOptions): KernelModelFitObject`
+- [`kmeans`](../reference/functions/statistics/statistical-models/g-k/kmeans.md) · function · `(dataInput: NativeMatrixInput<readonly number[][]>, k: number, opts?: KMeansOptions): KMeansResult`
+- [`ksmooth`](../reference/functions/statistics/statistical-models/g-k/ksmooth.md) · function · `(vx: SmoothNumericSeq, vy: SmoothNumericSeq, bandwidth: number, opts?: KSmoothOptions): number[]`
+- [`lasso`](../reference/functions/statistics/statistical-models/l/lasso.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, opts?: CoordinateDescentOptions): RegularizedRegressionResult`
+- [`lassoglm`](../reference/functions/statistics/statistical-models/l/lassoglm.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, distr?: GlmFamily, opts?: LassoGlmOptions): LassoGlmResult`
+- [`LinearMixedModel`](../reference/functions/statistics/statistical-models/l/LinearMixedModel.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitLmeOptions): LinearMixedModelObject`
+- [`LinearModel`](../reference/functions/statistics/statistical-models/l/LinearModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: LinearModelOptions): LinearModelObject`
+- [`LinearOffsetFunction`](../reference/functions/statistics/statistical-models/l/LinearOffsetFunction.md) · function · `(offset: number | readonly number[] | ((index: number, predictors?: readonly number[]) => number)): LinearOffsetSpec`
+- [`linearRegression`](../reference/functions/statistics/statistical-models/l/linearRegression.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinregressResult`
+- [`linhyptest`](../reference/functions/statistics/statistical-models/l/linhyptest.md) · function · `(b: readonly number[] | Float64Array, covb: readonly (readonly number[])[], c?: readonly number[] | Float64Array | null, H?: readonly (readonly number[])[] | null, dfe?: number): LinHypTestResult`
+- [`LinkFunction`](../reference/functions/statistics/statistical-models/l/LinkFunction.md) · function · `(spec?: LinkFunctionName | { link: (mu: number) => number; inverse: (eta: number) => number; derivative: (mu: number) => number; }): LinkFunctionSpec`
+- [`Listable`](../reference/functions/statistics/statistical-models/l/Listable.md) · function · `<T, R>(fn: (...args: readonly T[]) => R): (...args: readonly NestedList<T>[]) => NestedList<R>`
 - [`ljungBox`](functions.md) · function · `(samples: ScientificVector, lags: number): LjungBoxResult`
-- [`LocalModelFit`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]> | ScientificVector, yInput: ScientificVector, options?: LocalModelFitOptions): LocalModelFitObject`
-- [`LogModel`](functions.md) · function · `(options?: { shifted?: boolean; }): LinearBasisModelSpec | NonlinearModelSpec`
-- [`LongestCommonSubsequence`](functions.md) · function · `(a: string, b: string): string`
-- [`manova`](functions.md) · function · `(YInput: NativeMatrixInput<readonly (readonly number[])[]>, factorsInput: readonly FactorLabel[] | readonly (readonly FactorLabel[])[], opts?: ManovaOptions): ManovaResult`
-- [`manova1`](functions.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, group: readonly FactorLabel[], opts?: Manova1Options): Manova1Result`
-- [`mardiaCombinedTest`](functions.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: MardiaTestOptions): MardiaCombinedResult`
-- [`mardiaKurtosisTest`](functions.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>): MardiaKurtosisResult`
-- [`mardiaSkewnessTest`](functions.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: MardiaTestOptions): MardiaSkewnessResult`
-- [`margmean`](functions.md) · function · `(model: AnovanResult, factorIndices: number | readonly number[], opts?: MargmeanOptions): MarginalMeanEntry[]`
-- [`mauchly`](functions.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): MauchlyResult`
-- [`MaximalBy`](functions.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, n?: number): T[]`
-- [`mdscale`](functions.md) · function · `(DInput: NativeMatrixInput<number[][]> | ScientificVector, p: number, options?: MdScaleOptions): MdScaleResult`
-- [`MeanPointDensity`](functions.md) · function · `(points: PointSet | NumericSequence, region?: SpatialRegionSpec): number`
-- [`MeanShift`](functions.md) · function · `(data: SpatialPointCloud, radius: number, opts?: MeanShiftOptions): MeanShiftResult`
-- [`MinimalBy`](functions.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, n?: number): T[]`
-- [`ModelFit`](functions.md) · function · `(data: ModelFitDataInput, spec?: ParametricModelSpec | ModelFitShorthand, options?: ModelFitOptions): FittedModelObject`
-- [`ModelFitReport`](functions.md) · function · `(model: ReportableModel, alpha?: number): ModelFitReportObject`
-- [`MultinomialRegression`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: FitMnrOptions): MultinomialRegressionObject`
-- [`mvregress`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, options?: MvRegressOptions): MvRegressResult`
-- [`mvregresslike`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, betaInput: readonly (readonly number[])[] | readonly number[], sigmaInput: NativeMatrixInput<number[][]>): MvReg...`
-- [`NearestModel`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: NearestModelOptions): NearestModelObject`
-- [`NearestNeighborG`](functions.md) · function · `(points: SpatialPointCloud, r: number): number`
-- [`nnmf`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, k: number, options?: NnmfOptions): NnmfResult`
-- [`NominalVariables`](functions.md) · function · `(spec?: 'All' | 'None' | readonly (number | string)[]): NominalVariablesSpec`
-- [`ols`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts?: OlsOptions): OlsResult`
-- [`OrderingBy`](functions.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, opts?: OrderingByOptions): number[]`
+- [`LocalModelFit`](../reference/functions/statistics/statistical-models/l/LocalModelFit.md) · function · `(XInput: NativeMatrixInput<number[][]> | ScientificVector, yInput: ScientificVector, options?: LocalModelFitOptions): LocalModelFitObject`
+- [`LogModel`](../reference/functions/statistics/statistical-models/l/LogModel.md) · function · `(options?: { shifted?: boolean; }): LinearBasisModelSpec | NonlinearModelSpec`
+- [`LongestCommonSubsequence`](../reference/functions/statistics/statistical-models/l/LongestCommonSubsequence.md) · function · `(a: string, b: string): string`
+- [`manova`](../reference/functions/statistics/statistical-models/m-o/manova.md) · function · `(YInput: NativeMatrixInput<readonly (readonly number[])[]>, factorsInput: readonly FactorLabel[] | readonly (readonly FactorLabel[])[], opts?: ManovaOptions): ManovaResult`
+- [`manova1`](../reference/functions/statistics/statistical-models/m-o/manova1.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, group: readonly FactorLabel[], opts?: Manova1Options): Manova1Result`
+- [`mardiaCombinedTest`](../reference/functions/statistics/statistical-models/m-o/mardiaCombinedTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: MardiaTestOptions): MardiaCombinedResult`
+- [`mardiaKurtosisTest`](../reference/functions/statistics/statistical-models/m-o/mardiaKurtosisTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>): MardiaKurtosisResult`
+- [`mardiaSkewnessTest`](../reference/functions/statistics/statistical-models/m-o/mardiaSkewnessTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: MardiaTestOptions): MardiaSkewnessResult`
+- [`margmean`](../reference/functions/statistics/statistical-models/m-o/margmean.md) · function · `(model: AnovanResult, factorIndices: number | readonly number[], opts?: MargmeanOptions): MarginalMeanEntry[]`
+- [`mauchly`](../reference/functions/statistics/statistical-models/m-o/mauchly.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): MauchlyResult`
+- [`MaximalBy`](../reference/functions/statistics/statistical-models/m-o/MaximalBy.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, n?: number): T[]`
+- [`mdscale`](../reference/functions/statistics/statistical-models/m-o/mdscale.md) · function · `(DInput: NativeMatrixInput<number[][]> | ScientificVector, p: number, options?: MdScaleOptions): MdScaleResult`
+- [`MeanPointDensity`](../reference/functions/statistics/statistical-models/m-o/MeanPointDensity.md) · function · `(points: PointSet | NumericSequence, region?: SpatialRegionSpec): number`
+- [`MeanShift`](../reference/functions/statistics/statistical-models/m-o/MeanShift.md) · function · `(data: SpatialPointCloud, radius: number, opts?: MeanShiftOptions): MeanShiftResult`
+- [`MinimalBy`](../reference/functions/statistics/statistical-models/m-o/MinimalBy.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, n?: number): T[]`
+- [`ModelFit`](../reference/functions/statistics/statistical-models/m-o/ModelFit.md) · function · `(data: ModelFitDataInput, spec?: ParametricModelSpec | ModelFitShorthand, options?: ModelFitOptions): FittedModelObject`
+- [`ModelFitReport`](../reference/functions/statistics/statistical-models/m-o/ModelFitReport.md) · function · `(model: ReportableModel, alpha?: number): ModelFitReportObject`
+- [`MultinomialRegression`](../reference/functions/statistics/statistical-models/m-o/MultinomialRegression.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: FitMnrOptions): MultinomialRegressionObject`
+- [`mvregress`](../reference/functions/statistics/statistical-models/m-o/mvregress.md) · function · `(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, options?: MvRegressOptions): MvRegressResult`
+- [`mvregresslike`](../reference/functions/statistics/statistical-models/m-o/mvregresslike.md) · function · `(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, betaInput: readonly (readonly number[])[] | readonly number[], sigmaInput: NativeMatrixInput<number[][]>): MvReg...`
+- [`NearestModel`](../reference/functions/statistics/statistical-models/m-o/NearestModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: NearestModelOptions): NearestModelObject`
+- [`NearestNeighborG`](../reference/functions/statistics/statistical-models/m-o/NearestNeighborG.md) · function · `(points: SpatialPointCloud, r: number): number`
+- [`nnmf`](../reference/functions/statistics/statistical-models/m-o/nnmf.md) · function · `(AInput: NativeMatrixInput<number[][]>, k: number, options?: NnmfOptions): NnmfResult`
+- [`NominalVariables`](../reference/functions/statistics/statistical-models/m-o/NominalVariables.md) · function · `(spec?: 'All' | 'None' | readonly (number | string)[]): NominalVariablesSpec`
+- [`ols`](../reference/functions/statistics/statistical-models/m-o/ols.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts?: OlsOptions): OlsResult`
+- [`OrderingBy`](../reference/functions/statistics/statistical-models/m-o/OrderingBy.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, opts?: OrderingByOptions): number[]`
 - [`pacf`](functions.md) · function · `(x: number[], nlags: number): number[]`
-- [`PairCorrelationG`](functions.md) · function · `(points: SpatialPointCloud, r: number, opts?: PairCorrelationGOptions): number`
-- [`pcacov`](functions.md) · function · `(VInput: NativeMatrixInput<number[][]>): PcaCovResult`
-- [`pcares`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, ndim: number): PcaResResult`
-- [`PerceptronModel`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: PerceptronOptions): PerceptronModelObject`
-- [`PerformanceGoal`](functions.md) · function · `(goal?: PerformanceGoalName): PerformanceGoalSpec`
-- [`PeriodicModel`](functions.md) · function · `(options?: { harmonics?: number; period?: number; omega?: number; }): LinearBasisModelSpec`
-- [`pillaiTraceTest`](functions.md) · function · `(groups: readonly NativeMatrixInput<readonly (readonly number[])[]>[]): MultivariateStatDetail`
-- [`plsregress`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, YInput: NativeMatrixInput<number[][]> | ScientificVector, ncomp?: number, options?: PlsRegressOptions): PlsRegressResult`
-- [`polyconf`](functions.md) · function · `(pInput: ScientificVector, xInput: number | ScientificVector, S?: PolyConfStructure, options?: PolyConfOptions): PolyConfResult`
-- [`PolynomialModel`](functions.md) · function · `(degree?: number): LinearBasisModelSpec`
-- [`PowerModel`](functions.md) · function · `(options?: { offset?: boolean; }): NonlinearModelSpec`
-- [`ppca`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, k: number, options?: PpcaOptions): PpcaResult`
-- [`predict`](functions.md) · function · `(v: SmoothNumericSeq, m: number, n: number): number[]`
-- [`ProbitModelFit`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: Omit<FitGlmOptions, 'distribution' | 'family' | 'link'>): ProbitModelFitObject`
-- [`randomEffects`](functions.md) · function · `(model: MixedModelLike): RandomEffectsResult`
-- [`ranova`](functions.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): RanovaResult`
-- [`regress`](functions.md) · function · `(yInput: ScientificVector, XInput: NativeMatrixInput<number[][]>, alpha?: number): RegressResult`
-- [`regstats`](functions.md) · function · `(responses: ScientificVector, dataInput: NativeMatrixInput<number[][]>, model?: DesignModelSpec): RegStatsResult`
-- [`RegularExpression`](functions.md) · function · `(pattern: string, flags?: string): RegularExpressionObject`
+- [`PairCorrelationG`](../reference/functions/statistics/statistical-models/p-r/PairCorrelationG.md) · function · `(points: SpatialPointCloud, r: number, opts?: PairCorrelationGOptions): number`
+- [`pcacov`](../reference/functions/statistics/statistical-models/p-r/pcacov.md) · function · `(VInput: NativeMatrixInput<number[][]>): PcaCovResult`
+- [`pcares`](../reference/functions/statistics/statistical-models/p-r/pcares.md) · function · `(XInput: NativeMatrixInput<number[][]>, ndim: number): PcaResResult`
+- [`PerceptronModel`](../reference/functions/statistics/statistical-models/p-r/PerceptronModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: PerceptronOptions): PerceptronModelObject`
+- [`PerformanceGoal`](../reference/functions/statistics/statistical-models/p-r/PerformanceGoal.md) · function · `(goal?: PerformanceGoalName): PerformanceGoalSpec`
+- [`PeriodicModel`](../reference/functions/statistics/statistical-models/p-r/PeriodicModel.md) · function · `(options?: { harmonics?: number; period?: number; omega?: number; }): LinearBasisModelSpec`
+- [`pillaiTraceTest`](../reference/functions/statistics/statistical-models/p-r/pillaiTraceTest.md) · function · `(groups: readonly NativeMatrixInput<readonly (readonly number[])[]>[]): MultivariateStatDetail`
+- [`plsregress`](../reference/functions/statistics/statistical-models/p-r/plsregress.md) · function · `(XInput: NativeMatrixInput<number[][]>, YInput: NativeMatrixInput<number[][]> | ScientificVector, ncomp?: number, options?: PlsRegressOptions): PlsRegressResult`
+- [`polyconf`](../reference/functions/statistics/statistical-models/p-r/polyconf.md) · function · `(pInput: ScientificVector, xInput: number | ScientificVector, S?: PolyConfStructure, options?: PolyConfOptions): PolyConfResult`
+- [`PolynomialModel`](../reference/functions/statistics/statistical-models/p-r/PolynomialModel.md) · function · `(degree?: number): LinearBasisModelSpec`
+- [`PowerModel`](../reference/functions/statistics/statistical-models/p-r/PowerModel.md) · function · `(options?: { offset?: boolean; }): NonlinearModelSpec`
+- [`ppca`](../reference/functions/statistics/statistical-models/p-r/ppca.md) · function · `(XInput: NativeMatrixInput<number[][]>, k: number, options?: PpcaOptions): PpcaResult`
+- [`predict`](../reference/functions/statistics/statistical-models/p-r/predict.md) · function · `(v: SmoothNumericSeq, m: number, n: number): number[]`
+- [`ProbitModelFit`](../reference/functions/statistics/statistical-models/p-r/ProbitModelFit.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: Omit<FitGlmOptions, 'distribution' | 'family' | 'link'>): ProbitModelFitObject`
+- [`randomEffects`](../reference/functions/statistics/statistical-models/p-r/randomEffects.md) · function · `(model: MixedModelLike): RandomEffectsResult`
+- [`ranova`](../reference/functions/statistics/statistical-models/p-r/ranova.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): RanovaResult`
+- [`regress`](../reference/functions/statistics/statistical-models/p-r/regress.md) · function · `(yInput: ScientificVector, XInput: NativeMatrixInput<number[][]>, alpha?: number): RegressResult`
+- [`regstats`](../reference/functions/statistics/statistical-models/p-r/regstats.md) · function · `(responses: ScientificVector, dataInput: NativeMatrixInput<number[][]>, model?: DesignModelSpec): RegStatsResult`
+- [`RegularExpression`](../reference/functions/statistics/statistical-models/p-r/RegularExpression.md) · function · `(pattern: string, flags?: string): RegularExpressionObject`
 - [`RepeatedMeasuresModel`](functions.md) · class · `new (responses: number[][], betweenDesign: number[][], betweenNames: string[], betweenTermRanges: [number, number][], withinName: string)`
-- [`ridge`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, opts?: RidgeOptions): RegularizedRegressionResult`
-- [`robustfit`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, wfunOrOpts?: RobustWeightFunction | RobustFitOptions, tuneArg?: number, constArg?: 'on' | 'off'): RobustFitResult`
-- [`rotatefactors`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, options?: RotateFactorsOptions): RotateFactorsResult`
-- [`SemanticImport`](functions.md) · function · `(text: string, opts?: SemanticImportOptions): SemanticImportResult`
-- [`SequenceCases`](functions.md) · function · `(list: string, pattern: string | RegExp | RegularExpressionObject, opts?: SequenceMatchOptions): string[]`
-- [`SequenceCount`](functions.md) · function · `<T>(list: string | readonly T[], subseq: string | readonly T[], opts?: SequenceCountOptions): number`
-- [`SequencePosition`](functions.md) · function · `<T>(list: string | readonly T[], pattern: string | readonly T[] | RegExp | RegularExpressionObject | ((window: readonly T[]) => boolean), opts?: SequenceMatchOptions): [number, number][]`
-- [`ServiceExecute`](functions.md) · function · `(service: string | { name: string; execute: ServiceHandler; }, request: string, params?: Readonly<Record<string, unknown>>): unknown`
-- [`SignificanceLevel`](functions.md) · function · `(alpha?: number): SignificanceLevelSpec`
-- [`SmithWatermanSimilarity`](functions.md) · function · `(a: string | readonly unknown[], b: string | readonly unknown[], opts?: SmithWatermanOptions & { returnAlignment?: false; }): number`
-- [`SmoothPointDensity`](functions.md) · function · `(points: SpatialPointCloud, bandwidth?: number): SmoothPointDensityResult`
-- [`SortBy`](functions.md) · function · `<T>(list: readonly T[], fnOrFns: ((item: T, index: number) => unknown) | readonly ((item: T, index: number) => unknown)[], comparator?: (a: unknown, b: unknown) => number): T[]`
-- [`SpatialEstimate`](functions.md) · function · `(points: SpatialPointCloud, values: SmoothNumericSeq, query: number | readonly number[] | readonly (readonly number[])[], opts?: SpatialEstimateOptions): number | number[]`
-- [`SpatialEstimatorFunction`](functions.md) · function · `(points: SpatialPointCloud, values: SmoothNumericSeq, opts?: SpatialEstimateOptions): SpatialEstimatorObject`
-- [`SpatialJ`](functions.md) · function · `(points: SpatialPointCloud, r: number, opts?: SpatialJOptions): number`
-- [`SpatialMedian`](functions.md) · function · `(points: NumericSequence, opts?: SpatialMedianOptions): number`
-- [`SpatialNoiseLevel`](functions.md) · function · `(nugget?: number | 'Automatic'): SpatialNoiseLevelSpec`
-- [`SpatialTrendFunction`](functions.md) · function · `(spec?: SpatialTrendName | ((point: readonly number[]) => number[])): SpatialTrendSpec`
-- [`spectralClustering`](functions.md) · function · `(input: number[][], k: number, opts?: { maxIter?: number; } | undefined): number[]`
-- [`sphericityEpsilon`](functions.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): SphericityEpsilonResult`
-- [`stepwisefit`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseFitOptions): StepwiseFitResult`
-- [`stepwiseglm`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseGlmOptions): GeneralizedLinearModelObject`
-- [`stepwiselm`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseLmOptions): LinearModelObject`
-- [`StrataVariables`](functions.md) · function · `(variables: number | string | readonly (number | string)[]): StrataVariablesSpec`
-- [`supsmooth`](functions.md) · function · `(vx: SmoothNumericSeq, vy: SmoothNumericSeq, opts?: SupSmoothOptions): number[]`
-- [`SystemModel`](functions.md) · function · `(spec: SystemModelSpec): SystemModelObject`
-- [`TakeLargest`](functions.md) · function · `<T = number>(list: readonly T[] | ArrayLike<T>, n: number, opts?: TakeLargestOptions<T>): T[]`
-- [`testDeviance`](functions.md) · function · `(model: DevianceTestModelInput, nullModel?: DevianceTestModelInput): DevianceTestResult`
-- [`TimeSeries`](functions.md) · function · `(dataOrTimes: readonly (readonly [number, number])[] | NumericSequence, valuesOrOpts?: NumericSequence | TimeSeriesOptions, opts?: TimeSeriesOptions): TimeSeriesObject`
-- [`TimeSeriesForecast`](functions.md) · function · `(series: NumericSequence | SeriesRecord, steps: number, opts?: TimeSeriesForecastOptions): TimeSeriesForecastResult`
-- [`TimeSeriesModelFit`](functions.md) · function · `(seriesInput: ScientificVector, options?: TimeSeriesModelFitOptions): TimeSeriesModelFitObject`
-- [`varianceComponent`](functions.md) · function · `(groupsOrY: readonly Vec[] | Vec | VectorMatrix, groupLabelsOrOpts?: readonly FactorLabel[] | VarianceComponentOptions, optsArg?: VarianceComponentOptions): VarianceComponentResult`
-- [`VariogramModel`](functions.md) · function · `(type?: VariogramType, params?: VariogramParams): VariogramModelObject`
-- [`wilksWTest`](functions.md) · function · `(groups: readonly NativeMatrixInput<readonly (readonly number[])[]>[]): MultivariateStatDetail`
-- [`x2fx`](functions.md) · function · `(XInput: NativeMatrixInput<number[][]>, model?: DesignModelSpec): number[][]`
+- [`ridge`](../reference/functions/statistics/statistical-models/p-r/ridge.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, opts?: RidgeOptions): RegularizedRegressionResult`
+- [`robustfit`](../reference/functions/statistics/statistical-models/p-r/robustfit.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, wfunOrOpts?: RobustWeightFunction | RobustFitOptions, tuneArg?: number, constArg?: 'on' | 'off'): RobustFitResult`
+- [`rotatefactors`](../reference/functions/statistics/statistical-models/p-r/rotatefactors.md) · function · `(AInput: NativeMatrixInput<number[][]>, options?: RotateFactorsOptions): RotateFactorsResult`
+- [`SemanticImport`](../reference/functions/statistics/statistical-models/s/SemanticImport.md) · function · `(text: string, opts?: SemanticImportOptions): SemanticImportResult`
+- [`SequenceCases`](../reference/functions/statistics/statistical-models/s/SequenceCases.md) · function · `(list: string, pattern: string | RegExp | RegularExpressionObject, opts?: SequenceMatchOptions): string[]`
+- [`SequenceCount`](../reference/functions/statistics/statistical-models/s/SequenceCount.md) · function · `<T>(list: string | readonly T[], subseq: string | readonly T[], opts?: SequenceCountOptions): number`
+- [`SequencePosition`](../reference/functions/statistics/statistical-models/s/SequencePosition.md) · function · `<T>(list: string | readonly T[], pattern: string | readonly T[] | RegExp | RegularExpressionObject | ((window: readonly T[]) => boolean), opts?: SequenceMatchOptions): [number, number][]`
+- [`ServiceExecute`](../reference/functions/statistics/statistical-models/s/ServiceExecute.md) · function · `(service: string | { name: string; execute: ServiceHandler; }, request: string, params?: Readonly<Record<string, unknown>>): unknown`
+- [`SignificanceLevel`](../reference/functions/statistics/statistical-models/s/SignificanceLevel.md) · function · `(alpha?: number): SignificanceLevelSpec`
+- [`SmithWatermanSimilarity`](../reference/functions/statistics/statistical-models/s/SmithWatermanSimilarity.md) · function · `(a: string | readonly unknown[], b: string | readonly unknown[], opts?: SmithWatermanOptions & { returnAlignment?: false; }): number`
+- [`SmoothPointDensity`](../reference/functions/statistics/statistical-models/s/SmoothPointDensity.md) · function · `(points: SpatialPointCloud, bandwidth?: number): SmoothPointDensityResult`
+- [`SortBy`](../reference/functions/statistics/statistical-models/s/SortBy.md) · function · `<T>(list: readonly T[], fnOrFns: ((item: T, index: number) => unknown) | readonly ((item: T, index: number) => unknown)[], comparator?: (a: unknown, b: unknown) => number): T[]`
+- [`SpatialEstimate`](../reference/functions/statistics/statistical-models/s/SpatialEstimate.md) · function · `(points: SpatialPointCloud, values: SmoothNumericSeq, query: number | readonly number[] | readonly (readonly number[])[], opts?: SpatialEstimateOptions): number | number[]`
+- [`SpatialEstimatorFunction`](../reference/functions/statistics/statistical-models/s/SpatialEstimatorFunction.md) · function · `(points: SpatialPointCloud, values: SmoothNumericSeq, opts?: SpatialEstimateOptions): SpatialEstimatorObject`
+- [`SpatialJ`](../reference/functions/statistics/statistical-models/s/SpatialJ.md) · function · `(points: SpatialPointCloud, r: number, opts?: SpatialJOptions): number`
+- [`SpatialMedian`](../reference/functions/statistics/statistical-models/s/SpatialMedian.md) · function · `(points: NumericSequence, opts?: SpatialMedianOptions): number`
+- [`SpatialNoiseLevel`](../reference/functions/statistics/statistical-models/s/SpatialNoiseLevel.md) · function · `(nugget?: number | 'Automatic'): SpatialNoiseLevelSpec`
+- [`SpatialTrendFunction`](../reference/functions/statistics/statistical-models/s/SpatialTrendFunction.md) · function · `(spec?: SpatialTrendName | ((point: readonly number[]) => number[])): SpatialTrendSpec`
+- [`spectralClustering`](../reference/functions/statistics/statistical-models/s/spectralClustering.md) · function · `(input: number[][], k: number, opts?: { maxIter?: number; } | undefined): number[]`
+- [`sphericityEpsilon`](../reference/functions/statistics/statistical-models/s/sphericityEpsilon.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): SphericityEpsilonResult`
+- [`stepwisefit`](../reference/functions/statistics/statistical-models/s/stepwisefit.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseFitOptions): StepwiseFitResult`
+- [`stepwiseglm`](../reference/functions/statistics/statistical-models/s/stepwiseglm.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseGlmOptions): GeneralizedLinearModelObject`
+- [`stepwiselm`](../reference/functions/statistics/statistical-models/s/stepwiselm.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseLmOptions): LinearModelObject`
+- [`StrataVariables`](../reference/functions/statistics/statistical-models/s/StrataVariables.md) · function · `(variables: number | string | readonly (number | string)[]): StrataVariablesSpec`
+- [`supsmooth`](../reference/functions/statistics/statistical-models/s/supsmooth.md) · function · `(vx: SmoothNumericSeq, vy: SmoothNumericSeq, opts?: SupSmoothOptions): number[]`
+- [`SystemModel`](../reference/functions/statistics/statistical-models/s/SystemModel.md) · function · `(spec: SystemModelSpec): SystemModelObject`
+- [`TakeLargest`](../reference/functions/statistics/statistical-models/t-x/TakeLargest.md) · function · `<T = number>(list: readonly T[] | ArrayLike<T>, n: number, opts?: TakeLargestOptions<T>): T[]`
+- [`testDeviance`](../reference/functions/statistics/statistical-models/t-x/testDeviance.md) · function · `(model: DevianceTestModelInput, nullModel?: DevianceTestModelInput): DevianceTestResult`
+- [`TimeSeries`](../reference/functions/statistics/statistical-models/t-x/TimeSeries.md) · function · `(dataOrTimes: readonly (readonly [number, number])[] | NumericSequence, valuesOrOpts?: NumericSequence | TimeSeriesOptions, opts?: TimeSeriesOptions): TimeSeriesObject`
+- [`TimeSeriesForecast`](../reference/functions/statistics/statistical-models/t-x/TimeSeriesForecast.md) · function · `(series: NumericSequence | SeriesRecord, steps: number, opts?: TimeSeriesForecastOptions): TimeSeriesForecastResult`
+- [`TimeSeriesModelFit`](../reference/functions/statistics/statistical-models/t-x/TimeSeriesModelFit.md) · function · `(seriesInput: ScientificVector, options?: TimeSeriesModelFitOptions): TimeSeriesModelFitObject`
+- [`varianceComponent`](../reference/functions/statistics/statistical-models/t-x/varianceComponent.md) · function · `(groupsOrY: readonly Vec[] | Vec | VectorMatrix, groupLabelsOrOpts?: readonly FactorLabel[] | VarianceComponentOptions, optsArg?: VarianceComponentOptions): VarianceComponentResult`
+- [`VariogramModel`](../reference/functions/statistics/statistical-models/t-x/VariogramModel.md) · function · `(type?: VariogramType, params?: VariogramParams): VariogramModelObject`
+- [`wilksWTest`](../reference/functions/statistics/statistical-models/t-x/wilksWTest.md) · function · `(groups: readonly NativeMatrixInput<readonly (readonly number[])[]>[]): MultivariateStatDetail`
+- [`x2fx`](../reference/functions/statistics/statistical-models/t-x/x2fx.md) · function · `(XInput: NativeMatrixInput<number[][]>, model?: DesignModelSpec): number[][]`
 
 ### statistics (2)
 
@@ -6111,109 +6111,109 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### stochastic-processes (103)
 
-- [`AdjustTimeSeriesForecast`](functions.md) · function · `(modelOrForecast: LinearTimeSeriesProcess | AdjustedForecastResult, newData: SeriesInput<number>, steps?: number): AdjustedForecastResult`
-- [`ARCHProcess`](functions.md) · function · `(kappa: number, alpha: readonly number[], init?: readonly number[]): ARCHProcessSpec`
-- [`ARIMAProcess`](functions.md) · function · `(a: readonly number[], d: number, b: readonly number[], v: number, init?: readonly number[]): ARIMAProcessSpec`
-- [`ARMAProcess`](functions.md) · function · `(a: readonly number[], b: readonly number[], v: number, init?: readonly number[]): ARMAProcessSpec`
-- [`ARProcess`](functions.md) · function · `(a: readonly number[], v: number, init?: readonly number[]): ARProcessSpec`
-- [`BernoulliProcess`](functions.md) · function · `(p: number): BernoulliProcessSpec`
-- [`BinomialPointProcess`](functions.md) · function · `(n: number, region: SpatialRegion): BinomialPointProcessSpec`
-- [`BinomialProcess`](functions.md) · function · `(p: number): BinomialProcessSpec`
-- [`BrownianBridgeProcess`](functions.md) · function · `(): BrownianBridgeProcessSpec`
-- [`CastColumns`](functions.md) · function · `<T extends TabularData>(table: T, casts: Readonly<Record<string, ColumnCastTarget>> | readonly (readonly [string, ColumnCastTarget])[]): T`
-- [`CauchyPointProcess`](functions.md) · function · `(mu: number, lambda: number, b: number, d?: number): CauchyPointProcessSpec`
-- [`CompoundPoissonProcess`](functions.md) · function · `(lambda: number, jumpDist: DistLike): CompoundPoissonProcessSpec`
-- [`CompoundRenewalProcess`](functions.md) · function · `(renewalDist: DistLike, jumpDist: DistLike): CompoundRenewalProcessSpec`
-- [`ContinuousMarkovProcess`](functions.md) · function · `(init: number | readonly number[], generatorOrJumpMatrix: readonly (readonly number[])[], ratesOrStateValues?: readonly number[], stateValuesArg?: readonly number[]): ContinuousMarkovProcessSpec`
-- [`CoxIngersollRossProcess`](functions.md) · function · `(mu: number, sigma: number, theta: number, x0?: number): CoxIngersollRossProcessSpec`
-- [`Databin`](functions.md) · function · `(idOrBin: string | DatabinData<Record<string, unknown>>, entriesOrRange?: readonly DatabinEntry<Record<string, unknown>>[] | DatabinRangeSpec, keys?: readonly string[]): DatabinData<Record<string, unknown>>`
-- [`DiggleGatesPointProcess`](functions.md) · function · `(mu: number, rho: number, d?: number): DiggleGatesPointProcessSpec`
-- [`DiggleGrattonPointProcess`](functions.md) · function · `(mu: number, kappa: number, delta: number, rho: number, d?: number): DiggleGrattonPointProcessSpec`
-- [`DiscreteMarkovProcess`](functions.md) · function · `(init: number | readonly number[], transitionMatrix: readonly (readonly number[])[], stateValues?: readonly number[]): DiscreteMarkovProcessSpec`
-- [`ErlangB`](functions.md) · function · `(c: number, a: number): number`
-- [`ErlangC`](functions.md) · function · `(c: number, a: number): number`
-- [`EstimatedPointProcess`](functions.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, processSpec: SpatialPointProcess | SpatialPointProcess['kind'], opts?: PointProcessEstimationOptions): SpatialPointProcess`
-- [`EstimatedProcess`](functions.md) · function · `(data: SeriesInput<number>, processSpec: AnyStochasticProcess | AnyStochasticProcess['kind'], opts?: ProcessEstimationOptions): AnyStochasticProcess`
-- [`EventSeriesAccumulate`](functions.md) · function · `(series: SeriesInput<number>, reducer?: (accumulator: number, current: number, timestamp: number) => number): EventSeriesData<number>`
-- [`EventSeriesLookup`](functions.md) · function · `<V = number>(series: SeriesInput<V>, queryTime: number | Date | string, opts?: EventSeriesLookupOptions<V>): V | readonly [number, V] | undefined`
-- [`EventSeriesQ`](functions.md) · type-guard · `(x: unknown): x is EventSeriesData<unknown>`
-- [`FARIMAProcess`](functions.md) · function · `(a: readonly number[], d: number, b: readonly number[], v: number, init?: readonly number[]): FARIMAProcessSpec`
-- [`FindAstroEvent`](functions.md) · function · `(eventType: AstroEventType, startDate: Date | string | number, opts?: FindAstroEventOptions): AstroEventResult | readonly AstroEventResult[]`
-- [`FindHiddenMarkovStates`](functions.md) · function · `(observations: readonly (number | string)[], hmm: HiddenMarkovProcessSpec, method?: 'Viterbi' | 'PosteriorDecoding' | 'Posterior'): number[]`
-- [`FindPointProcessParameters`](functions.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, processSpec: SpatialPointProcess | SpatialPointProcess['kind'], opts?: PointProcessEstimationOptions): FindPointProcessParametersResult`
-- [`FindProcessParameters`](functions.md) · function · `(data: SeriesInput<number>, processSpec: AnyStochasticProcess | AnyStochasticProcess['kind'], opts?: ProcessEstimationOptions): FindProcessParametersResult`
-- [`FractionalBrownianMotionProcess`](functions.md) · function · `(h: number): FractionalBrownianMotionProcessSpec`
-- [`FractionalGaussianNoiseProcess`](functions.md) · function · `(h: number): FractionalGaussianNoiseProcessSpec`
-- [`GARCHProcess`](functions.md) · function · `(kappa: number, alpha: readonly number[], beta: readonly number[], init?: readonly number[]): GARCHProcessSpec`
-- [`GeometricBrownianMotionProcess`](functions.md) · function · `(mu: number, sigma: number, x0?: number): GeometricBrownianMotionProcessSpec`
-- [`GibbsPointProcess`](functions.md) · function · `(spec: GibbsPointProcessInput, d?: number): GibbsPointProcessSpec`
-- [`HardcorePointProcess`](functions.md) · function · `(mu: number, rh: number, d?: number): HardcorePointProcessSpec`
-- [`HiddenMarkovProcess`](functions.md) · function · `(init: number | readonly number[], transitionMatrix: readonly (readonly number[])[], emissions: readonly (readonly number[])[] | readonly DistLike[], opts?: { readonly symbols?: readonly (number | string)[]; }): HiddenMarkovProcessSpec`
-- [`hmmdecode`](functions.md) · function · `(seq: readonly (number | string)[], trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMOptions): HMMDecodeResult`
-- [`hmmestimate`](functions.md) · function · `(seq: readonly (number | string)[], states: readonly (number | string)[], opts?: HMMEstimateOptions): HMMEstimateResult`
-- [`hmmgenerate`](functions.md) · function · `(length: number, trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMGenerateOptions): HMMGenerateResult<number | string, number | string>`
-- [`hmmtrain`](functions.md) · function · `(seqs: readonly (number | string)[] | readonly (readonly (number | string)[])[], transGuess: readonly (readonly number[])[], emisGuess: readonly (readonly number[])[], opts?: HMMTrainOptions): HMMTrainResult`
-- [`hmmviterbi`](functions.md) · function · `(seq: readonly (number | string)[], trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMOptions): (number | string)[]`
-- [`HolidayCalendar`](functions.md) · function · `(calendarSpec?: 'UnitedStates' | 'US' | 'NYSE' | 'UnitedKingdom' | 'UK' | 'TARGET' | 'EU' | 'None' | readonly (Date | string | number)[] | ((date: Date) => boolean)): HolidayCalendarSpec`
-- [`InhomogeneousPoissonPointProcess`](functions.md) · function · `(muFn: (x: readonly number[]) => number, d?: number, maxIntensity?: number): InhomogeneousPoissonPointProcessSpec`
-- [`InhomogeneousPoissonProcess`](functions.md) · function · `(lambdaFn: (t: number) => number, t0?: number): InhomogeneousPoissonProcessSpec`
-- [`ItoProcess`](functions.md) · function · `(spec: SDESpecOptions): ItoProcessSpec`
-- [`KalmanFilter`](functions.md) · function · `(modelInput: KalmanStateSpaceModel | LinearTimeSeriesProcess, measurements: readonly (number | readonly number[])[] | SeriesInput<number>, opts?: KalmanFilterOptions): KalmanFilterResult`
-- [`MAProcess`](functions.md) · function · `(b: readonly number[], v: number, init?: readonly number[]): MAProcessSpec`
-- [`MarkovProcessProperties`](functions.md) · function · `(process: DiscreteMarkovProcessSpec | ContinuousMarkovProcessSpec): MarkovProcessPropertiesResult`
-- [`MaternPointProcess`](functions.md) · function · `(mu: number, lambda: number, rm: number, d?: number): MaternPointProcessSpec`
-- [`MergingFunction`](functions.md) · function · `(spec?: 'mean' | 'sum' | 'min' | 'max' | 'median' | 'count'): MergingFunctionSpec<number, number>`
-- [`MinimumTimeIncrement`](functions.md) · function · `(input: SeriesInput<unknown> | readonly (number | Date)[]): number`
-- [`MovingMap`](functions.md) · function · `<V = number, R = number>(fn: ((windowValues: readonly V[], windowTimestamps: readonly number[]) => R) | Readonly<Record<string, (windowValues: readonly V[], windowTimestamps: readonly number[]) => R>>, series: SeriesInput<V>, windowSpec:...`
-- [`NeymanScottPointProcess`](functions.md) · function · `(mu: number, lambda: number, clusterDist: DistLike, d?: number): NeymanScottPointProcessSpec`
-- [`OrnsteinUhlenbeckProcess`](functions.md) · function · `(mu: number, sigma: number, theta: number, x0?: number): OrnsteinUhlenbeckProcessSpec`
-- [`PenttinenPointProcess`](functions.md) · function · `(mu: number, gamma: number, rp: number, d?: number): PenttinenPointProcessSpec`
-- [`PivotToColumns`](functions.md) · function · `<T extends TabularData>(table: T, keyCol: string, valueCol: string, opts?: PivotToColumnsOptions): T`
-- [`PointProcessEstimator`](functions.md) · function · `(method?: PointProcessEstimatorMethod, opts?: { readonly rMax?: number; readonly gridSize?: number; readonly numRadii?: number; }): PointProcessEstimatorSpec`
-- [`PointProcessFitTest`](functions.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, process?: SpatialPointProcess, opts?: PointProcessFitTestOptions): PointProcessFitTestResult`
-- [`PointProcessParameterAssumptions`](functions.md) · function · `(procOrKind: SpatialPointProcess | SpatialPointProcess['kind']): PointProcessParameterAssumptionsResult`
-- [`PointProcessParameterQ`](functions.md) · function · `(proc: unknown): boolean`
-- [`PoissonPointProcess`](functions.md) · function · `(mu: number, d?: number): PoissonPointProcessSpec`
-- [`PoissonProcess`](functions.md) · function · `(mu: number): PoissonProcessSpec`
-- [`PowerSpectralDensity`](functions.md) · function · `(source: SpectralProcess | SeriesInput<number>, omega: number, opts?: PowerSpectralDensityOptions): number`
-- [`ProcessParameterAssumptions`](functions.md) · function · `(procOrKind: StochasticProcessRef | AnyStochasticProcess['kind']): ProcessParameterAssumptionsResult`
-- [`ProcessParameterQ`](functions.md) · function · `(proc: unknown): boolean`
-- [`QueueingNetworkProcess`](functions.md) · function · `(gamma: readonly number[], routingMatrix: readonly (readonly number[])[], mu: readonly number[], c?: readonly number[], totalJobs?: number): QueueingNetworkProcessSpec`
-- [`QueueingProcess`](functions.md) · function · `(arrival: number | DistLike, service: number | DistLike, c?: number, k?: number, m?: number): QueueingProcessSpec`
-- [`QueueProperties`](functions.md) · function · `(qproc: QueueingProcessSpec): SingleQueuePropertiesResult`
-- [`RandomFunction`](functions.md) · function · `(process: SpatialPointProcess, region: SpatialRegion, nConfigsOrOpts?: number | RandomFunctionOptions, opts?: RandomFunctionOptions): SpatialPointData | readonly SpatialPointData[]`
-- [`RandomWalkProcess`](functions.md) · function · `(p?: number, q?: number): RandomWalkProcessSpec`
-- [`RegularlySampledQ`](functions.md) · function · `(input: unknown, tol?: number): boolean`
-- [`RenameColumns`](functions.md) · function · `<T extends TabularData>(table: T, mapping: Readonly<Record<string, string>> | readonly (readonly [string, string])[] | readonly string[]): T`
-- [`RenewalProcess`](functions.md) · function · `(renewalDist: DistLike): RenewalProcessSpec`
-- [`ResamplingMethod`](functions.md) · function · `(method?: 'Linear' | 'Interpolation' | 'Constant' | 'HoldFromLeft' | 'HoldFromRight' | 'Nearest' | 'Spline' | 'ConstantValue', opts?: { readonly order?: number; readonly fillValue?: number; }): ResamplingMethodSpec`
-- [`SARIMAProcess`](functions.md) · function · `(a: readonly number[], d: number, b: readonly number[], seasonal: SARIMASeasonalInput, v: number, init?: readonly number[]): SARIMAProcessSpec`
-- [`SARMAProcess`](functions.md) · function · `(a: readonly number[], b: readonly number[], seasonal: SARMASeasonalInput, v: number, init?: readonly number[]): SARMAProcessSpec`
-- [`StratonovichProcess`](functions.md) · function · `(spec: SDESpecOptions): StratonovichProcessSpec`
-- [`StraussHardcorePointProcess`](functions.md) · function · `(mu: number, gamma: number, rh: number, rs: number, d?: number): StraussHardcorePointProcessSpec`
-- [`StraussPointProcess`](functions.md) · function · `(mu: number, gamma: number, rs: number, d?: number): StraussPointProcessSpec`
-- [`TelegraphProcess`](functions.md) · function · `(rate: number, x0?: 1 | -1 | 'stationary'): TelegraphProcessSpec`
-- [`ThomasPointProcess`](functions.md) · function · `(mu: number, lambda: number, sigma: number, d?: number): ThomasPointProcessSpec`
-- [`TimeObservationWindow`](functions.md) · function · `(startOrSeries: number | Date | string | SeriesInput<unknown>, end?: number | Date | string, opts?: { readonly includeStart?: boolean; readonly includeEnd?: boolean; }): TimeObservationWindowSpec`
-- [`TimeSeriesAggregate`](functions.md) · function · `(series: SeriesInput<number>, windowWidth: number, aggregator?: MergingStrategyName | MergingFunctionSpec<number, number> | ((values: readonly number[]) => number), opts?: TimeSeriesAggregateOptions): TimeSeriesData<number>`
-- [`TimeSeriesEvents`](functions.md) · function · `<V = number>(series: SeriesInput<V>, criterion: ((value: V, time: number, index: number) => boolean) | TimeSeriesEventThreshold, transformFn?: (value: V, time: number) => V): EventSeriesData<V>`
-- [`TimeSeriesInsert`](functions.md) · function · `<V = number>(series: SeriesInput<V>, insertion: readonly [number | Date | string, V] | readonly (readonly [number | Date | string, V])[] | TimeSeriesData<V> | EventSeriesData<V>, mergingFn?: MergingStrategyName | MergingFunctionSpec<V, V...`
-- [`TimeSeriesInvertibility`](functions.md) · function · `(processOrMaCoeffs: LinearTimeSeriesProcess | readonly number[]): boolean`
-- [`TimeSeriesMap`](functions.md) · function · `<V, W>(f: (value: V) => W, series: TemporalData<V>): TemporalData<W>`
-- [`TimeSeriesMapThread`](functions.md) · function · `<V, W, A = unknown>(f: (time: number, value: V, ...extra: A[]) => W, series: TemporalData<V>, lists?: readonly (readonly A[])[]): TemporalData<W>`
-- [`TimeSeriesQ`](functions.md) · type-guard · `(x: unknown): x is TimeSeriesData<unknown>`
-- [`TimeSeriesRescale`](functions.md) · function · `<V>(series: TemporalData<V>, range: readonly [TimeBound, TimeBound]): TemporalData<V>`
-- [`TimeSeriesShift`](functions.md) · function · `<V>(series: TemporalData<V>, shift: number): TemporalData<V>`
-- [`TimeSeriesThread`](functions.md) · function · `<W>(f: (values: number[]) => W, seriesList: readonly SeriesInput<number>[], options?: TimeSeriesThreadOptions): TimedSeriesData<W>`
-- [`TimeSeriesWindow`](functions.md) · function · `<V>(series: TemporalData<V>, window: readonly [TimeBound, TimeBound] | TimeObservationWindowSpec | WindowDaySpec, options?: TimeSeriesWindowOptions): TemporalData<V>`
-- [`ToInvertibleTimeSeries`](functions.md) · function · `<P extends LinearTimeSeriesProcess>(process: P): P`
-- [`TransformAnomalies`](functions.md) · function · `(data: readonly number[] | Float64Array, transform: AnomalyTransform, detector?: AnomalyDetector, options?: TransformSeedOptions): number[]`
-- [`TransformedProcess`](functions.md) · function · `(transform: (...args: number[]) => number, processes: StochasticProcessRef | readonly StochasticProcessRef[]): TransformedProcessSpec`
-- [`TransformMissing`](functions.md) · function · `<T>(data: readonly T[] | Float64Array, method: TransformMissingMethod, options?: TransformSeedOptions): T[]`
-- [`VarianceGammaPointProcess`](functions.md) · function · `(mu: number, lambda: number, alpha: number, beta: number, d?: number): VarianceGammaPointProcessSpec`
-- [`WeakStationarity`](functions.md) · function · `(process: AnyStochasticProcess): boolean`
-- [`WhiteNoiseProcess`](functions.md) · function · `(spec?: number | DistLike): WhiteNoiseProcessSpec`
-- [`WienerProcess`](functions.md) · function · `(mu?: number, sigma?: number, x0?: number): WienerProcessSpec`
+- [`AdjustTimeSeriesForecast`](../reference/functions/statistics/stochastic-processes/a-d/AdjustTimeSeriesForecast.md) · function · `(modelOrForecast: LinearTimeSeriesProcess | AdjustedForecastResult, newData: SeriesInput<number>, steps?: number): AdjustedForecastResult`
+- [`ARCHProcess`](../reference/functions/statistics/stochastic-processes/a-d/ARCHProcess.md) · function · `(kappa: number, alpha: readonly number[], init?: readonly number[]): ARCHProcessSpec`
+- [`ARIMAProcess`](../reference/functions/statistics/stochastic-processes/a-d/ARIMAProcess.md) · function · `(a: readonly number[], d: number, b: readonly number[], v: number, init?: readonly number[]): ARIMAProcessSpec`
+- [`ARMAProcess`](../reference/functions/statistics/stochastic-processes/a-d/ARMAProcess.md) · function · `(a: readonly number[], b: readonly number[], v: number, init?: readonly number[]): ARMAProcessSpec`
+- [`ARProcess`](../reference/functions/statistics/stochastic-processes/a-d/ARProcess.md) · function · `(a: readonly number[], v: number, init?: readonly number[]): ARProcessSpec`
+- [`BernoulliProcess`](../reference/functions/statistics/stochastic-processes/a-d/BernoulliProcess.md) · function · `(p: number): BernoulliProcessSpec`
+- [`BinomialPointProcess`](../reference/functions/statistics/stochastic-processes/a-d/BinomialPointProcess.md) · function · `(n: number, region: SpatialRegion): BinomialPointProcessSpec`
+- [`BinomialProcess`](../reference/functions/statistics/stochastic-processes/a-d/BinomialProcess.md) · function · `(p: number): BinomialProcessSpec`
+- [`BrownianBridgeProcess`](../reference/functions/statistics/stochastic-processes/a-d/BrownianBridgeProcess.md) · function · `(): BrownianBridgeProcessSpec`
+- [`CastColumns`](../reference/functions/statistics/stochastic-processes/a-d/CastColumns.md) · function · `<T extends TabularData>(table: T, casts: Readonly<Record<string, ColumnCastTarget>> | readonly (readonly [string, ColumnCastTarget])[]): T`
+- [`CauchyPointProcess`](../reference/functions/statistics/stochastic-processes/a-d/CauchyPointProcess.md) · function · `(mu: number, lambda: number, b: number, d?: number): CauchyPointProcessSpec`
+- [`CompoundPoissonProcess`](../reference/functions/statistics/stochastic-processes/a-d/CompoundPoissonProcess.md) · function · `(lambda: number, jumpDist: DistLike): CompoundPoissonProcessSpec`
+- [`CompoundRenewalProcess`](../reference/functions/statistics/stochastic-processes/a-d/CompoundRenewalProcess.md) · function · `(renewalDist: DistLike, jumpDist: DistLike): CompoundRenewalProcessSpec`
+- [`ContinuousMarkovProcess`](../reference/functions/statistics/stochastic-processes/a-d/ContinuousMarkovProcess.md) · function · `(init: number | readonly number[], generatorOrJumpMatrix: readonly (readonly number[])[], ratesOrStateValues?: readonly number[], stateValuesArg?: readonly number[]): ContinuousMarkovProcessSpec`
+- [`CoxIngersollRossProcess`](../reference/functions/statistics/stochastic-processes/a-d/CoxIngersollRossProcess.md) · function · `(mu: number, sigma: number, theta: number, x0?: number): CoxIngersollRossProcessSpec`
+- [`Databin`](../reference/functions/statistics/stochastic-processes/a-d/Databin.md) · function · `(idOrBin: string | DatabinData<Record<string, unknown>>, entriesOrRange?: readonly DatabinEntry<Record<string, unknown>>[] | DatabinRangeSpec, keys?: readonly string[]): DatabinData<Record<string, unknown>>`
+- [`DiggleGatesPointProcess`](../reference/functions/statistics/stochastic-processes/a-d/DiggleGatesPointProcess.md) · function · `(mu: number, rho: number, d?: number): DiggleGatesPointProcessSpec`
+- [`DiggleGrattonPointProcess`](../reference/functions/statistics/stochastic-processes/a-d/DiggleGrattonPointProcess.md) · function · `(mu: number, kappa: number, delta: number, rho: number, d?: number): DiggleGrattonPointProcessSpec`
+- [`DiscreteMarkovProcess`](../reference/functions/statistics/stochastic-processes/a-d/DiscreteMarkovProcess.md) · function · `(init: number | readonly number[], transitionMatrix: readonly (readonly number[])[], stateValues?: readonly number[]): DiscreteMarkovProcessSpec`
+- [`ErlangB`](../reference/functions/statistics/stochastic-processes/e-h/ErlangB.md) · function · `(c: number, a: number): number`
+- [`ErlangC`](../reference/functions/statistics/stochastic-processes/e-h/ErlangC.md) · function · `(c: number, a: number): number`
+- [`EstimatedPointProcess`](../reference/functions/statistics/stochastic-processes/e-h/EstimatedPointProcess.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, processSpec: SpatialPointProcess | SpatialPointProcess['kind'], opts?: PointProcessEstimationOptions): SpatialPointProcess`
+- [`EstimatedProcess`](../reference/functions/statistics/stochastic-processes/e-h/EstimatedProcess.md) · function · `(data: SeriesInput<number>, processSpec: AnyStochasticProcess | AnyStochasticProcess['kind'], opts?: ProcessEstimationOptions): AnyStochasticProcess`
+- [`EventSeriesAccumulate`](../reference/functions/statistics/stochastic-processes/e-h/EventSeriesAccumulate.md) · function · `(series: SeriesInput<number>, reducer?: (accumulator: number, current: number, timestamp: number) => number): EventSeriesData<number>`
+- [`EventSeriesLookup`](../reference/functions/statistics/stochastic-processes/e-h/EventSeriesLookup.md) · function · `<V = number>(series: SeriesInput<V>, queryTime: number | Date | string, opts?: EventSeriesLookupOptions<V>): V | readonly [number, V] | undefined`
+- [`EventSeriesQ`](../reference/functions/statistics/stochastic-processes/e-h/EventSeriesQ.md) · type-guard · `(x: unknown): x is EventSeriesData<unknown>`
+- [`FARIMAProcess`](../reference/functions/statistics/stochastic-processes/e-h/FARIMAProcess.md) · function · `(a: readonly number[], d: number, b: readonly number[], v: number, init?: readonly number[]): FARIMAProcessSpec`
+- [`FindAstroEvent`](../reference/functions/statistics/stochastic-processes/e-h/FindAstroEvent.md) · function · `(eventType: AstroEventType, startDate: Date | string | number, opts?: FindAstroEventOptions): AstroEventResult | readonly AstroEventResult[]`
+- [`FindHiddenMarkovStates`](../reference/functions/statistics/stochastic-processes/e-h/FindHiddenMarkovStates.md) · function · `(observations: readonly (number | string)[], hmm: HiddenMarkovProcessSpec, method?: 'Viterbi' | 'PosteriorDecoding' | 'Posterior'): number[]`
+- [`FindPointProcessParameters`](../reference/functions/statistics/stochastic-processes/e-h/FindPointProcessParameters.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, processSpec: SpatialPointProcess | SpatialPointProcess['kind'], opts?: PointProcessEstimationOptions): FindPointProcessParametersResult`
+- [`FindProcessParameters`](../reference/functions/statistics/stochastic-processes/e-h/FindProcessParameters.md) · function · `(data: SeriesInput<number>, processSpec: AnyStochasticProcess | AnyStochasticProcess['kind'], opts?: ProcessEstimationOptions): FindProcessParametersResult`
+- [`FractionalBrownianMotionProcess`](../reference/functions/statistics/stochastic-processes/e-h/FractionalBrownianMotionProcess.md) · function · `(h: number): FractionalBrownianMotionProcessSpec`
+- [`FractionalGaussianNoiseProcess`](../reference/functions/statistics/stochastic-processes/e-h/FractionalGaussianNoiseProcess.md) · function · `(h: number): FractionalGaussianNoiseProcessSpec`
+- [`GARCHProcess`](../reference/functions/statistics/stochastic-processes/e-h/GARCHProcess.md) · function · `(kappa: number, alpha: readonly number[], beta: readonly number[], init?: readonly number[]): GARCHProcessSpec`
+- [`GeometricBrownianMotionProcess`](../reference/functions/statistics/stochastic-processes/e-h/GeometricBrownianMotionProcess.md) · function · `(mu: number, sigma: number, x0?: number): GeometricBrownianMotionProcessSpec`
+- [`GibbsPointProcess`](../reference/functions/statistics/stochastic-processes/e-h/GibbsPointProcess.md) · function · `(spec: GibbsPointProcessInput, d?: number): GibbsPointProcessSpec`
+- [`HardcorePointProcess`](../reference/functions/statistics/stochastic-processes/e-h/HardcorePointProcess.md) · function · `(mu: number, rh: number, d?: number): HardcorePointProcessSpec`
+- [`HiddenMarkovProcess`](../reference/functions/statistics/stochastic-processes/e-h/HiddenMarkovProcess.md) · function · `(init: number | readonly number[], transitionMatrix: readonly (readonly number[])[], emissions: readonly (readonly number[])[] | readonly DistLike[], opts?: { readonly symbols?: readonly (number | string)[]; }): HiddenMarkovProcessSpec`
+- [`hmmdecode`](../reference/functions/statistics/stochastic-processes/e-h/hmmdecode.md) · function · `(seq: readonly (number | string)[], trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMOptions): HMMDecodeResult`
+- [`hmmestimate`](../reference/functions/statistics/stochastic-processes/e-h/hmmestimate.md) · function · `(seq: readonly (number | string)[], states: readonly (number | string)[], opts?: HMMEstimateOptions): HMMEstimateResult`
+- [`hmmgenerate`](../reference/functions/statistics/stochastic-processes/e-h/hmmgenerate.md) · function · `(length: number, trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMGenerateOptions): HMMGenerateResult<number | string, number | string>`
+- [`hmmtrain`](../reference/functions/statistics/stochastic-processes/e-h/hmmtrain.md) · function · `(seqs: readonly (number | string)[] | readonly (readonly (number | string)[])[], transGuess: readonly (readonly number[])[], emisGuess: readonly (readonly number[])[], opts?: HMMTrainOptions): HMMTrainResult`
+- [`hmmviterbi`](../reference/functions/statistics/stochastic-processes/e-h/hmmviterbi.md) · function · `(seq: readonly (number | string)[], trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMOptions): (number | string)[]`
+- [`HolidayCalendar`](../reference/functions/statistics/stochastic-processes/e-h/HolidayCalendar.md) · function · `(calendarSpec?: 'UnitedStates' | 'US' | 'NYSE' | 'UnitedKingdom' | 'UK' | 'TARGET' | 'EU' | 'None' | readonly (Date | string | number)[] | ((date: Date) => boolean)): HolidayCalendarSpec`
+- [`InhomogeneousPoissonPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/InhomogeneousPoissonPointProcess.md) · function · `(muFn: (x: readonly number[]) => number, d?: number, maxIntensity?: number): InhomogeneousPoissonPointProcessSpec`
+- [`InhomogeneousPoissonProcess`](../reference/functions/statistics/stochastic-processes/i-p/InhomogeneousPoissonProcess.md) · function · `(lambdaFn: (t: number) => number, t0?: number): InhomogeneousPoissonProcessSpec`
+- [`ItoProcess`](../reference/functions/statistics/stochastic-processes/i-p/ItoProcess.md) · function · `(spec: SDESpecOptions): ItoProcessSpec`
+- [`KalmanFilter`](../reference/functions/statistics/stochastic-processes/i-p/KalmanFilter.md) · function · `(modelInput: KalmanStateSpaceModel | LinearTimeSeriesProcess, measurements: readonly (number | readonly number[])[] | SeriesInput<number>, opts?: KalmanFilterOptions): KalmanFilterResult`
+- [`MAProcess`](../reference/functions/statistics/stochastic-processes/i-p/MAProcess.md) · function · `(b: readonly number[], v: number, init?: readonly number[]): MAProcessSpec`
+- [`MarkovProcessProperties`](../reference/functions/statistics/stochastic-processes/i-p/MarkovProcessProperties.md) · function · `(process: DiscreteMarkovProcessSpec | ContinuousMarkovProcessSpec): MarkovProcessPropertiesResult`
+- [`MaternPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/MaternPointProcess.md) · function · `(mu: number, lambda: number, rm: number, d?: number): MaternPointProcessSpec`
+- [`MergingFunction`](../reference/functions/statistics/stochastic-processes/i-p/MergingFunction.md) · function · `(spec?: 'mean' | 'sum' | 'min' | 'max' | 'median' | 'count'): MergingFunctionSpec<number, number>`
+- [`MinimumTimeIncrement`](../reference/functions/statistics/stochastic-processes/i-p/MinimumTimeIncrement.md) · function · `(input: SeriesInput<unknown> | readonly (number | Date)[]): number`
+- [`MovingMap`](../reference/functions/statistics/stochastic-processes/i-p/MovingMap.md) · function · `<V = number, R = number>(fn: ((windowValues: readonly V[], windowTimestamps: readonly number[]) => R) | Readonly<Record<string, (windowValues: readonly V[], windowTimestamps: readonly number[]) => R>>, series: SeriesInput<V>, windowSpec:...`
+- [`NeymanScottPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/NeymanScottPointProcess.md) · function · `(mu: number, lambda: number, clusterDist: DistLike, d?: number): NeymanScottPointProcessSpec`
+- [`OrnsteinUhlenbeckProcess`](../reference/functions/statistics/stochastic-processes/i-p/OrnsteinUhlenbeckProcess.md) · function · `(mu: number, sigma: number, theta: number, x0?: number): OrnsteinUhlenbeckProcessSpec`
+- [`PenttinenPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/PenttinenPointProcess.md) · function · `(mu: number, gamma: number, rp: number, d?: number): PenttinenPointProcessSpec`
+- [`PivotToColumns`](../reference/functions/statistics/stochastic-processes/i-p/PivotToColumns.md) · function · `<T extends TabularData>(table: T, keyCol: string, valueCol: string, opts?: PivotToColumnsOptions): T`
+- [`PointProcessEstimator`](../reference/functions/statistics/stochastic-processes/i-p/PointProcessEstimator.md) · function · `(method?: PointProcessEstimatorMethod, opts?: { readonly rMax?: number; readonly gridSize?: number; readonly numRadii?: number; }): PointProcessEstimatorSpec`
+- [`PointProcessFitTest`](../reference/functions/statistics/stochastic-processes/i-p/PointProcessFitTest.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, process?: SpatialPointProcess, opts?: PointProcessFitTestOptions): PointProcessFitTestResult`
+- [`PointProcessParameterAssumptions`](../reference/functions/statistics/stochastic-processes/i-p/PointProcessParameterAssumptions.md) · function · `(procOrKind: SpatialPointProcess | SpatialPointProcess['kind']): PointProcessParameterAssumptionsResult`
+- [`PointProcessParameterQ`](../reference/functions/statistics/stochastic-processes/i-p/PointProcessParameterQ.md) · function · `(proc: unknown): boolean`
+- [`PoissonPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/PoissonPointProcess.md) · function · `(mu: number, d?: number): PoissonPointProcessSpec`
+- [`PoissonProcess`](../reference/functions/statistics/stochastic-processes/i-p/PoissonProcess.md) · function · `(mu: number): PoissonProcessSpec`
+- [`PowerSpectralDensity`](../reference/functions/statistics/stochastic-processes/i-p/PowerSpectralDensity.md) · function · `(source: SpectralProcess | SeriesInput<number>, omega: number, opts?: PowerSpectralDensityOptions): number`
+- [`ProcessParameterAssumptions`](../reference/functions/statistics/stochastic-processes/i-p/ProcessParameterAssumptions.md) · function · `(procOrKind: StochasticProcessRef | AnyStochasticProcess['kind']): ProcessParameterAssumptionsResult`
+- [`ProcessParameterQ`](../reference/functions/statistics/stochastic-processes/i-p/ProcessParameterQ.md) · function · `(proc: unknown): boolean`
+- [`QueueingNetworkProcess`](../reference/functions/statistics/stochastic-processes/q-s/QueueingNetworkProcess.md) · function · `(gamma: readonly number[], routingMatrix: readonly (readonly number[])[], mu: readonly number[], c?: readonly number[], totalJobs?: number): QueueingNetworkProcessSpec`
+- [`QueueingProcess`](../reference/functions/statistics/stochastic-processes/q-s/QueueingProcess.md) · function · `(arrival: number | DistLike, service: number | DistLike, c?: number, k?: number, m?: number): QueueingProcessSpec`
+- [`QueueProperties`](../reference/functions/statistics/stochastic-processes/q-s/QueueProperties.md) · function · `(qproc: QueueingProcessSpec): SingleQueuePropertiesResult`
+- [`RandomFunction`](../reference/functions/statistics/stochastic-processes/q-s/RandomFunction.md) · function · `(process: SpatialPointProcess, region: SpatialRegion, nConfigsOrOpts?: number | RandomFunctionOptions, opts?: RandomFunctionOptions): SpatialPointData | readonly SpatialPointData[]`
+- [`RandomWalkProcess`](../reference/functions/statistics/stochastic-processes/q-s/RandomWalkProcess.md) · function · `(p?: number, q?: number): RandomWalkProcessSpec`
+- [`RegularlySampledQ`](../reference/functions/statistics/stochastic-processes/q-s/RegularlySampledQ.md) · function · `(input: unknown, tol?: number): boolean`
+- [`RenameColumns`](../reference/functions/statistics/stochastic-processes/q-s/RenameColumns.md) · function · `<T extends TabularData>(table: T, mapping: Readonly<Record<string, string>> | readonly (readonly [string, string])[] | readonly string[]): T`
+- [`RenewalProcess`](../reference/functions/statistics/stochastic-processes/q-s/RenewalProcess.md) · function · `(renewalDist: DistLike): RenewalProcessSpec`
+- [`ResamplingMethod`](../reference/functions/statistics/stochastic-processes/q-s/ResamplingMethod.md) · function · `(method?: 'Linear' | 'Interpolation' | 'Constant' | 'HoldFromLeft' | 'HoldFromRight' | 'Nearest' | 'Spline' | 'ConstantValue', opts?: { readonly order?: number; readonly fillValue?: number; }): ResamplingMethodSpec`
+- [`SARIMAProcess`](../reference/functions/statistics/stochastic-processes/q-s/SARIMAProcess.md) · function · `(a: readonly number[], d: number, b: readonly number[], seasonal: SARIMASeasonalInput, v: number, init?: readonly number[]): SARIMAProcessSpec`
+- [`SARMAProcess`](../reference/functions/statistics/stochastic-processes/q-s/SARMAProcess.md) · function · `(a: readonly number[], b: readonly number[], seasonal: SARMASeasonalInput, v: number, init?: readonly number[]): SARMAProcessSpec`
+- [`StratonovichProcess`](../reference/functions/statistics/stochastic-processes/q-s/StratonovichProcess.md) · function · `(spec: SDESpecOptions): StratonovichProcessSpec`
+- [`StraussHardcorePointProcess`](../reference/functions/statistics/stochastic-processes/q-s/StraussHardcorePointProcess.md) · function · `(mu: number, gamma: number, rh: number, rs: number, d?: number): StraussHardcorePointProcessSpec`
+- [`StraussPointProcess`](../reference/functions/statistics/stochastic-processes/q-s/StraussPointProcess.md) · function · `(mu: number, gamma: number, rs: number, d?: number): StraussPointProcessSpec`
+- [`TelegraphProcess`](../reference/functions/statistics/stochastic-processes/t-w/TelegraphProcess.md) · function · `(rate: number, x0?: 1 | -1 | 'stationary'): TelegraphProcessSpec`
+- [`ThomasPointProcess`](../reference/functions/statistics/stochastic-processes/t-w/ThomasPointProcess.md) · function · `(mu: number, lambda: number, sigma: number, d?: number): ThomasPointProcessSpec`
+- [`TimeObservationWindow`](../reference/functions/statistics/stochastic-processes/t-w/TimeObservationWindow.md) · function · `(startOrSeries: number | Date | string | SeriesInput<unknown>, end?: number | Date | string, opts?: { readonly includeStart?: boolean; readonly includeEnd?: boolean; }): TimeObservationWindowSpec`
+- [`TimeSeriesAggregate`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesAggregate.md) · function · `(series: SeriesInput<number>, windowWidth: number, aggregator?: MergingStrategyName | MergingFunctionSpec<number, number> | ((values: readonly number[]) => number), opts?: TimeSeriesAggregateOptions): TimeSeriesData<number>`
+- [`TimeSeriesEvents`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesEvents.md) · function · `<V = number>(series: SeriesInput<V>, criterion: ((value: V, time: number, index: number) => boolean) | TimeSeriesEventThreshold, transformFn?: (value: V, time: number) => V): EventSeriesData<V>`
+- [`TimeSeriesInsert`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesInsert.md) · function · `<V = number>(series: SeriesInput<V>, insertion: readonly [number | Date | string, V] | readonly (readonly [number | Date | string, V])[] | TimeSeriesData<V> | EventSeriesData<V>, mergingFn?: MergingStrategyName | MergingFunctionSpec<V, V...`
+- [`TimeSeriesInvertibility`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesInvertibility.md) · function · `(processOrMaCoeffs: LinearTimeSeriesProcess | readonly number[]): boolean`
+- [`TimeSeriesMap`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesMap.md) · function · `<V, W>(f: (value: V) => W, series: TemporalData<V>): TemporalData<W>`
+- [`TimeSeriesMapThread`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesMapThread.md) · function · `<V, W, A = unknown>(f: (time: number, value: V, ...extra: A[]) => W, series: TemporalData<V>, lists?: readonly (readonly A[])[]): TemporalData<W>`
+- [`TimeSeriesQ`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesQ.md) · type-guard · `(x: unknown): x is TimeSeriesData<unknown>`
+- [`TimeSeriesRescale`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesRescale.md) · function · `<V>(series: TemporalData<V>, range: readonly [TimeBound, TimeBound]): TemporalData<V>`
+- [`TimeSeriesShift`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesShift.md) · function · `<V>(series: TemporalData<V>, shift: number): TemporalData<V>`
+- [`TimeSeriesThread`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesThread.md) · function · `<W>(f: (values: number[]) => W, seriesList: readonly SeriesInput<number>[], options?: TimeSeriesThreadOptions): TimedSeriesData<W>`
+- [`TimeSeriesWindow`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesWindow.md) · function · `<V>(series: TemporalData<V>, window: readonly [TimeBound, TimeBound] | TimeObservationWindowSpec | WindowDaySpec, options?: TimeSeriesWindowOptions): TemporalData<V>`
+- [`ToInvertibleTimeSeries`](../reference/functions/statistics/stochastic-processes/t-w/ToInvertibleTimeSeries.md) · function · `<P extends LinearTimeSeriesProcess>(process: P): P`
+- [`TransformAnomalies`](../reference/functions/statistics/stochastic-processes/t-w/TransformAnomalies.md) · function · `(data: readonly number[] | Float64Array, transform: AnomalyTransform, detector?: AnomalyDetector, options?: TransformSeedOptions): number[]`
+- [`TransformedProcess`](../reference/functions/statistics/stochastic-processes/t-w/TransformedProcess.md) · function · `(transform: (...args: number[]) => number, processes: StochasticProcessRef | readonly StochasticProcessRef[]): TransformedProcessSpec`
+- [`TransformMissing`](../reference/functions/statistics/stochastic-processes/t-w/TransformMissing.md) · function · `<T>(data: readonly T[] | Float64Array, method: TransformMissingMethod, options?: TransformSeedOptions): T[]`
+- [`VarianceGammaPointProcess`](../reference/functions/statistics/stochastic-processes/t-w/VarianceGammaPointProcess.md) · function · `(mu: number, lambda: number, alpha: number, beta: number, d?: number): VarianceGammaPointProcessSpec`
+- [`WeakStationarity`](../reference/functions/statistics/stochastic-processes/t-w/WeakStationarity.md) · function · `(process: AnyStochasticProcess): boolean`
+- [`WhiteNoiseProcess`](../reference/functions/statistics/stochastic-processes/t-w/WhiteNoiseProcess.md) · function · `(spec?: number | DistLike): WhiteNoiseProcessSpec`
+- [`WienerProcess`](../reference/functions/statistics/stochastic-processes/t-w/WienerProcess.md) · function · `(mu?: number, sigma?: number, x0?: number): WienerProcessSpec`
 
 ### support (29)
 
@@ -6713,7 +6713,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`fresnelC`](functions.md) · function · `(args_0: number): number`
 - [`fresnelS`](functions.md) · function · `(args_0: number): number`
 - [`fromfunction`](functions.md) · function · `<T>(fn: (...coords: number[]) => T, shape: number | readonly number[]): NestedValues<T>`
-- [`fTest`](functions.md) · alias · `(...args: unknown[]): inference.FTestResult`
+- [`fTest`](../reference/functions/statistics/statistical-inference/a-l/fTest.md) · alias · `(...args: unknown[]): inference.FTestResult`
 - [`full`](functions.md) · function · `<T>(shape: number | readonly number[], fillValue: T): NestedValues<T>`
 - [`fullLike`](functions.md) · function · `<T>(a: ArrayCreationInput, fillValue: T): NestedValues<T>`
 - [`fullSimplify`](functions.md) · function · `(expr: string, options?: CasSimplifyOptions): string`
@@ -6729,7 +6729,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`geomspace`](functions.md) · function · `(start: number, stop: number, num = 50, options?: GeomspaceOptions): number[]`
 - [`getdomain`](functions.md) · function · `(x: RealVectorInput): [number, number]`
 - [`getVariables`](functions.md) · function · `(expr: VariableQueryInput): string[]`
-- [`glm`](functions.md) · alias · `(...args: unknown[]): GlmResult`
+- [`glm`](../reference/functions/statistics/statistical-models/g-k/glm.md) · alias · `(...args: unknown[]): GlmResult`
 - [`globalMinimize`](functions.md) · function · `<T extends OptimizerBounds>(objective: Objective, input: T, opts?: MinimizeOptions & { nHops?: i32; }): T extends VectorMatrix ? OutputMatrix : number[]`
 - [`gmean`](../reference/functions/statistics/descriptive-measures/d-h/gmean.md) · alias · `(...args: unknown[]): number`
 - [`goertzel`](functions.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, targetFreq: number, sampleRate: number): number`
@@ -6864,9 +6864,9 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`isvector`](functions.md) · function · `(x: unknown): boolean`
 - [`ix`](functions.md) · function · `(...sequences: readonly ArrayOpsInput[]): NestedValues<number>[]`
 - [`jacobiSymbol`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`jarqueBera`](functions.md) · alias · `(...args: unknown[]): inference.JarqueBeraResult`
+- [`jarqueBera`](../reference/functions/statistics/statistical-inference/a-l/jarqueBera.md) · alias · `(...args: unknown[]): inference.JarqueBeraResult`
 - [`jordanForm`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>): JordanResult`
-- [`kruskalWallis`](functions.md) · alias · `(...args: unknown[]): inference.KruskalResult`
+- [`kruskalWallis`](../reference/functions/statistics/statistical-inference/a-l/kruskalWallis.md) · alias · `(...args: unknown[]): inference.KruskalResult`
 - [`kurtosis`](../reference/functions/statistics/descriptive-measures/i-l/kurtosis.md) · alias · `(...args: unknown[]): number`
 - [`lag2poly`](functions.md) · function · `(c: RealSeriesOperand): number[]`
 - [`lagadd`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
@@ -7050,7 +7050,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`parallelIFFT`](functions.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<GpuFftResult>`
 - [`parallelRomberg`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, tol: number = 1e-12, options: RombergOptions = {}): Promise<number>`
 - [`parallelXCorr`](functions.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`partialCorrelation`](functions.md) · alias · `(...args: unknown[]): number`
+- [`partialCorrelation`](../reference/functions/statistics/statistical-models/p-r/partialCorrelation.md) · alias · `(...args: unknown[]): number`
 - [`partialFractions`](functions.md) · alias · `(expr: string, variable?: string): PartialFractionDecomposition`
 - [`partition`](functions.md) · alias · `<T, P = T>(list: readonly T[], n: UpToSpec, d?: number, options?: WolframPartitionOptions<P>): (T | P)[][]`
 - [`partitionArray`](functions.md) · function · `(a: SortableInput, kth: number | readonly number[] | NumericTypedArray, axisOrOptions?: number | null | ArrayPartitionOptions, options?: ArrayPartitionOptions): NestedValues<unknown>`
@@ -7291,7 +7291,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`wassersteinDistance`](functions.md) · alias · `(...args: unknown[]): number`
 - [`welchPSD`](functions.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: WelchPsdOptions): { psd: number[]; frequencies: number[]; frameLength: number; }`
 - [`where`](functions.md) · function · `(condition: ArrayOpsInput): number[][]`
-- [`wilcoxon`](functions.md) · alias · `(...args: unknown[]): inference.WilcoxonResult`
+- [`wilcoxon`](../reference/functions/statistics/statistical-inference/m-w/wilcoxon.md) · alias · `(...args: unknown[]): inference.WilcoxonResult`
 - [`windowFunction`](functions.md) · function · `(n: i32 | string, type?: string | i32, opts?: WindowFunctionOptions): number[]`
 - [`wishartSample`](../reference/functions/statistics/distribution-functions/r-w/wishartSample.md) · alias · `(...args: unknown[]): OutputMatrix[]`
 - [`withAssumptions`](functions.md) · function · `<T>(local: AssumptionInput, fn: () => T): T`
@@ -8202,7 +8202,7 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### spatial-clustering (1)
 
-- [`single`](tensor.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`single`](../reference/functions/statistics/spatial-clustering/r-y/single.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
 
 ### typed (23)
 
@@ -11485,71 +11485,71 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 
 ### spatial-clustering (65)
 
-- [`average`](statistics.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`braycurtis`](statistics.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
-- [`canberra`](statistics.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
-- [`cdist`](statistics.md) · function · `(XA: readonly (readonly number[])[], XB: readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[][]`
-- [`centroidLinkage`](statistics.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`clusterdata`](statistics.md) · function · `(X: readonly (readonly number[])[], cutoffOrOpts: number | ClusterDataOptions): number[]`
+- [`average`](../reference/functions/statistics/spatial-clustering/a-h/average.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`braycurtis`](../reference/functions/statistics/spatial-clustering/a-h/braycurtis.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
+- [`canberra`](../reference/functions/statistics/spatial-clustering/a-h/canberra.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
+- [`cdist`](../reference/functions/statistics/spatial-clustering/a-h/cdist.md) · function · `(XA: readonly (readonly number[])[], XB: readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[][]`
+- [`centroidLinkage`](../reference/functions/statistics/spatial-clustering/a-h/centroidLinkage.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`clusterdata`](../reference/functions/statistics/spatial-clustering/a-h/clusterdata.md) · function · `(X: readonly (readonly number[])[], cutoffOrOpts: number | ClusterDataOptions): number[]`
 - [`ClusterNode`](statistics.md) · class · `new (id: number, left?: ClusterNode | null, right?: ClusterNode | null, dist?: number, count?: number)`
-- [`complete`](statistics.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`cophenet`](statistics.md) · function · `(Z: readonly (readonly number[])[]): number[]`
-- [`correlation`](statistics.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector, centered?: boolean): number`
-- [`correspond`](statistics.md) · function · `(Z: readonly (readonly number[])[], Y: DistanceVector): boolean`
-- [`cosine`](statistics.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
-- [`cutTree`](statistics.md) · function · `(Z: readonly (readonly number[])[], opts?: CutTreeOptions): number[][]`
-- [`dendrogram`](statistics.md) · function · `(Z: readonly (readonly number[])[], opts?: DendrogramOptions): DendrogramResult`
-- [`dice`](statistics.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`directedHausdorff`](statistics.md) · function · `(u: readonly (readonly number[])[], v: readonly (readonly number[])[], seed?: SpatialSeed | null): DirectedHausdorffResult`
+- [`complete`](../reference/functions/statistics/spatial-clustering/a-h/complete.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`cophenet`](../reference/functions/statistics/spatial-clustering/a-h/cophenet.md) · function · `(Z: readonly (readonly number[])[]): number[]`
+- [`correlation`](../reference/functions/statistics/spatial-clustering/a-h/correlation.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector, centered?: boolean): number`
+- [`correspond`](../reference/functions/statistics/spatial-clustering/a-h/correspond.md) · function · `(Z: readonly (readonly number[])[], Y: DistanceVector): boolean`
+- [`cosine`](../reference/functions/statistics/spatial-clustering/a-h/cosine.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
+- [`cutTree`](../reference/functions/statistics/spatial-clustering/a-h/cutTree.md) · function · `(Z: readonly (readonly number[])[], opts?: CutTreeOptions): number[][]`
+- [`dendrogram`](../reference/functions/statistics/spatial-clustering/a-h/dendrogram.md) · function · `(Z: readonly (readonly number[])[], opts?: DendrogramOptions): DendrogramResult`
+- [`dice`](../reference/functions/statistics/spatial-clustering/a-h/dice.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`directedHausdorff`](../reference/functions/statistics/spatial-clustering/a-h/directedHausdorff.md) · function · `(u: readonly (readonly number[])[], v: readonly (readonly number[])[], seed?: SpatialSeed | null): DirectedHausdorffResult`
 - [`DisjointSet`](statistics.md) · class · `new (elements?: Iterable<T>)`
 - [`ExhaustiveSearcher`](statistics.md) · class · `new (X: readonly (readonly number[])[], opts?: ExhaustiveSearcherOptions)`
-- [`fcluster`](statistics.md) · function · `(Z: readonly (readonly number[])[], t: number, criterionOrOpts?: FClusterCriterion | FClusterOptions): number[]`
-- [`fclusterdata`](statistics.md) · function · `(X: readonly (readonly number[])[], t: number, opts?: FClusterDataOptions): number[]`
-- [`fitgmdist`](statistics.md) · function · `(X: readonly (readonly number[])[], k: number, opts?: FitGmDistOptions): GaussianMixtureModel`
-- [`fromMlabLinkage`](statistics.md) · function · `(Z: readonly (readonly number[])[]): number[][]`
-- [`hamming`](statistics.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`hnswSearcher`](statistics.md) · function · `(X: readonly (readonly number[])[], opts?: HnswSearcherOptions): HnswSearcher`
+- [`fcluster`](../reference/functions/statistics/spatial-clustering/a-h/fcluster.md) · function · `(Z: readonly (readonly number[])[], t: number, criterionOrOpts?: FClusterCriterion | FClusterOptions): number[]`
+- [`fclusterdata`](../reference/functions/statistics/spatial-clustering/a-h/fclusterdata.md) · function · `(X: readonly (readonly number[])[], t: number, opts?: FClusterDataOptions): number[]`
+- [`fitgmdist`](../reference/functions/statistics/spatial-clustering/a-h/fitgmdist.md) · function · `(X: readonly (readonly number[])[], k: number, opts?: FitGmDistOptions): GaussianMixtureModel`
+- [`fromMlabLinkage`](../reference/functions/statistics/spatial-clustering/a-h/fromMlabLinkage.md) · function · `(Z: readonly (readonly number[])[]): number[][]`
+- [`hamming`](../reference/functions/statistics/spatial-clustering/a-h/hamming.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`hnswSearcher`](../reference/functions/statistics/spatial-clustering/a-h/hnswSearcher.md) · function · `(X: readonly (readonly number[])[], opts?: HnswSearcherOptions): HnswSearcher`
 - [`HnswSearcher`](statistics.md) · class · `new (X: readonly (readonly number[])[], opts?: HnswSearcherOptions)`
-- [`inconsistent`](statistics.md) · function · `(Z: readonly (readonly number[])[], d?: number): number[][]`
-- [`isClusterIsomorphic`](statistics.md) · function · `(T1: readonly (number | string)[] | Int32Array | Float64Array, T2: readonly (number | string)[] | Int32Array | Float64Array): boolean`
-- [`isMonotonic`](statistics.md) · function · `(Z: readonly (readonly number[])[]): boolean`
-- [`isValidDm`](statistics.md) · function · `(D: unknown, tol?: number, throwOnInvalid?: boolean, name?: string | null): boolean`
-- [`isValidIm`](statistics.md) · function · `(R: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
-- [`isValidLinkage`](statistics.md) · function · `(Z: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
-- [`isValidY`](statistics.md) · function · `(y: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
-- [`jaccard`](statistics.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`kmeans2`](statistics.md) · function · `(data: readonly (readonly number[])[], kOrCentroids: number | readonly (readonly number[])[], opts?: KMeans2Options): KMeans2Result`
-- [`kmedoids`](statistics.md) · function · `(X: readonly (readonly number[])[], k: number, opts?: KMedoidsOptions): KMedoidsResult`
-- [`leaders`](statistics.md) · function · `(Z: readonly (readonly number[])[], T: readonly number[] | Int32Array): LeadersResult`
-- [`leavesList`](statistics.md) · function · `(Z: readonly (readonly number[])[]): number[]`
-- [`linkage`](statistics.md) · function · `(y: DistanceVector | readonly (readonly number[])[], method?: LinkageMethod, metric?: DistanceMetric, opts?: LinkageOptions): number[][]`
-- [`maxdists`](statistics.md) · function · `(Z: readonly (readonly number[])[]): number[]`
-- [`maxinconsts`](statistics.md) · function · `(Z: readonly (readonly number[])[], R: readonly (readonly number[])[]): number[]`
-- [`maxRstat`](statistics.md) · function · `(Z: readonly (readonly number[])[], R: readonly (readonly number[])[], i: number): number[]`
-- [`medianLinkage`](statistics.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`NeedlemanWunschSimilarity`](statistics.md) · function · `(a: string | readonly unknown[], b: string | readonly unknown[], opts?: NeedlemanWunschOptions & { returnAlignment?: false; }): number`
-- [`numObsDm`](statistics.md) · function · `(D: readonly (readonly number[])[]): number`
-- [`numObsLinkage`](statistics.md) · function · `(Z: readonly (readonly number[])[]): number`
-- [`numObsY`](statistics.md) · function · `(y: DistanceVector): number`
-- [`optimalLeafOrdering`](statistics.md) · function · `(Z: readonly (readonly number[])[], y: DistanceVector | readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[][]`
-- [`pdist`](statistics.md) · function · `(X: readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[]`
-- [`pyVq`](statistics.md) · function · `(obs: readonly number[] | readonly (readonly number[])[], codeBook: readonly number[] | readonly (readonly number[])[], checkFinite?: boolean): VqResult`
-- [`rogerstanimoto`](statistics.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`rogersTanimotoDissimilarity`](statistics.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`russellrao`](statistics.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`russellRaoDissimilarity`](statistics.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`seuclidean`](statistics.md) · function · `(u: DistanceVector, v: DistanceVector, V: DistanceVector): number`
-- [`single`](statistics.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`sokalsneath`](statistics.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
-- [`sqeuclidean`](statistics.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
-- [`squareform`](statistics.md) · function · `(X: DistanceVector, force?: 'no' | 'tomatrix', checks?: boolean): number[][]`
-- [`toMlabLinkage`](statistics.md) · function · `(Z: readonly (readonly number[])[]): number[][]`
-- [`toTree`](statistics.md) · function · `(Z: readonly (readonly number[])[], rd?: false): ClusterNode`
-- [`vq`](statistics.md) · function · `(obs: readonly number[] | readonly (readonly number[])[], codeBook: readonly number[] | readonly (readonly number[])[], checkFinite?: boolean): VqResult`
-- [`ward`](statistics.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`weighted`](statistics.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
-- [`whiten`](statistics.md) · function · `(n: number, opts?: WhitenNoiseOptions): number[]`
-- [`yule`](statistics.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`inconsistent`](../reference/functions/statistics/spatial-clustering/i-p/inconsistent.md) · function · `(Z: readonly (readonly number[])[], d?: number): number[][]`
+- [`isClusterIsomorphic`](../reference/functions/statistics/spatial-clustering/i-p/isClusterIsomorphic.md) · function · `(T1: readonly (number | string)[] | Int32Array | Float64Array, T2: readonly (number | string)[] | Int32Array | Float64Array): boolean`
+- [`isMonotonic`](../reference/functions/statistics/spatial-clustering/i-p/isMonotonic.md) · function · `(Z: readonly (readonly number[])[]): boolean`
+- [`isValidDm`](../reference/functions/statistics/spatial-clustering/i-p/isValidDm.md) · function · `(D: unknown, tol?: number, throwOnInvalid?: boolean, name?: string | null): boolean`
+- [`isValidIm`](../reference/functions/statistics/spatial-clustering/i-p/isValidIm.md) · function · `(R: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
+- [`isValidLinkage`](../reference/functions/statistics/spatial-clustering/i-p/isValidLinkage.md) · function · `(Z: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
+- [`isValidY`](../reference/functions/statistics/spatial-clustering/i-p/isValidY.md) · function · `(y: unknown, throwOnInvalid?: boolean, name?: string | null): boolean`
+- [`jaccard`](../reference/functions/statistics/spatial-clustering/i-p/jaccard.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`kmeans2`](../reference/functions/statistics/spatial-clustering/i-p/kmeans2.md) · function · `(data: readonly (readonly number[])[], kOrCentroids: number | readonly (readonly number[])[], opts?: KMeans2Options): KMeans2Result`
+- [`kmedoids`](../reference/functions/statistics/spatial-clustering/i-p/kmedoids.md) · function · `(X: readonly (readonly number[])[], k: number, opts?: KMedoidsOptions): KMedoidsResult`
+- [`leaders`](../reference/functions/statistics/spatial-clustering/i-p/leaders.md) · function · `(Z: readonly (readonly number[])[], T: readonly number[] | Int32Array): LeadersResult`
+- [`leavesList`](../reference/functions/statistics/spatial-clustering/i-p/leavesList.md) · function · `(Z: readonly (readonly number[])[]): number[]`
+- [`linkage`](../reference/functions/statistics/spatial-clustering/i-p/linkage.md) · function · `(y: DistanceVector | readonly (readonly number[])[], method?: LinkageMethod, metric?: DistanceMetric, opts?: LinkageOptions): number[][]`
+- [`maxdists`](../reference/functions/statistics/spatial-clustering/i-p/maxdists.md) · function · `(Z: readonly (readonly number[])[]): number[]`
+- [`maxinconsts`](../reference/functions/statistics/spatial-clustering/i-p/maxinconsts.md) · function · `(Z: readonly (readonly number[])[], R: readonly (readonly number[])[]): number[]`
+- [`maxRstat`](../reference/functions/statistics/spatial-clustering/i-p/maxRstat.md) · function · `(Z: readonly (readonly number[])[], R: readonly (readonly number[])[], i: number): number[]`
+- [`medianLinkage`](../reference/functions/statistics/spatial-clustering/i-p/medianLinkage.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`NeedlemanWunschSimilarity`](../reference/functions/statistics/spatial-clustering/i-p/NeedlemanWunschSimilarity.md) · function · `(a: string | readonly unknown[], b: string | readonly unknown[], opts?: NeedlemanWunschOptions & { returnAlignment?: false; }): number`
+- [`numObsDm`](../reference/functions/statistics/spatial-clustering/i-p/numObsDm.md) · function · `(D: readonly (readonly number[])[]): number`
+- [`numObsLinkage`](../reference/functions/statistics/spatial-clustering/i-p/numObsLinkage.md) · function · `(Z: readonly (readonly number[])[]): number`
+- [`numObsY`](../reference/functions/statistics/spatial-clustering/i-p/numObsY.md) · function · `(y: DistanceVector): number`
+- [`optimalLeafOrdering`](../reference/functions/statistics/spatial-clustering/i-p/optimalLeafOrdering.md) · function · `(Z: readonly (readonly number[])[], y: DistanceVector | readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[][]`
+- [`pdist`](../reference/functions/statistics/spatial-clustering/i-p/pdist.md) · function · `(X: readonly (readonly number[])[], metric?: DistanceMetric, opts?: PairwiseDistanceOptions): number[]`
+- [`pyVq`](../reference/functions/statistics/spatial-clustering/i-p/pyVq.md) · function · `(obs: readonly number[] | readonly (readonly number[])[], codeBook: readonly number[] | readonly (readonly number[])[], checkFinite?: boolean): VqResult`
+- [`rogerstanimoto`](../reference/functions/statistics/spatial-clustering/r-y/rogerstanimoto.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`rogersTanimotoDissimilarity`](../reference/functions/statistics/spatial-clustering/r-y/rogersTanimotoDissimilarity.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`russellrao`](../reference/functions/statistics/spatial-clustering/r-y/russellrao.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`russellRaoDissimilarity`](../reference/functions/statistics/spatial-clustering/r-y/russellRaoDissimilarity.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`seuclidean`](../reference/functions/statistics/spatial-clustering/r-y/seuclidean.md) · function · `(u: DistanceVector, v: DistanceVector, V: DistanceVector): number`
+- [`single`](../reference/functions/statistics/spatial-clustering/r-y/single.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`sokalsneath`](../reference/functions/statistics/spatial-clustering/r-y/sokalsneath.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
+- [`sqeuclidean`](../reference/functions/statistics/spatial-clustering/r-y/sqeuclidean.md) · function · `(u: DistanceVector, v: DistanceVector, w?: DistanceVector): number`
+- [`squareform`](../reference/functions/statistics/spatial-clustering/r-y/squareform.md) · function · `(X: DistanceVector, force?: 'no' | 'tomatrix', checks?: boolean): number[][]`
+- [`toMlabLinkage`](../reference/functions/statistics/spatial-clustering/r-y/toMlabLinkage.md) · function · `(Z: readonly (readonly number[])[]): number[][]`
+- [`toTree`](../reference/functions/statistics/spatial-clustering/r-y/toTree.md) · function · `(Z: readonly (readonly number[])[], rd?: false): ClusterNode`
+- [`vq`](../reference/functions/statistics/spatial-clustering/r-y/vq.md) · function · `(obs: readonly number[] | readonly (readonly number[])[], codeBook: readonly number[] | readonly (readonly number[])[], checkFinite?: boolean): VqResult`
+- [`ward`](../reference/functions/statistics/spatial-clustering/r-y/ward.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`weighted`](../reference/functions/statistics/spatial-clustering/r-y/weighted.md) · function · `(y: DistanceVector | readonly (readonly number[])[]): number[][]`
+- [`whiten`](../reference/functions/statistics/spatial-clustering/r-y/whiten.md) · function · `(n: number, opts?: WhitenNoiseOptions): number[]`
+- [`yule`](../reference/functions/statistics/spatial-clustering/r-y/yule.md) · function · `(u: BooleanOrNumericVector, v: BooleanOrNumericVector, w?: DistanceVector): number`
 
 ### spatial-statistics (7)
 
@@ -11563,318 +11563,318 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 
 ### statistical-inference (42)
 
-- [`alexandergovern`](statistics.md) · function · `(...samples: (Vec | VectorMatrix)[]): StatPValueResult`
-- [`andersonKsamp`](statistics.md) · function · `(samplesInput: NativeMatrixInput<readonly Vec[]>, opts?: AndersonKsampOptions): AndersonKsampResult`
-- [`ansari`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: AnsariOptions): StatPValueResult`
-- [`barnardExact`](statistics.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BarnardExactOptions): Exact2x2Result`
-- [`boschlooExact`](statistics.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BoschlooExactOptions): Exact2x2Result`
-- [`brunnermunzel`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: BrunnerMunzelOptions): StatPValueResult`
-- [`bwsTest`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: BwsTestOptions): StatPValueResult`
-- [`combinePvalues`](statistics.md) · function · `(pvalues: Vec | VectorMatrix, opts?: CombinePvaluesOptions): { statistic: number; pValue: number; }`
-- [`conoverTest`](statistics.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>): ConoverTestResult`
-- [`contingencyAssociation`](statistics.md) · function · `(observedInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: ContingencyAssociationOptions): number`
-- [`contingencyMargins`](statistics.md) · function · `(observed: readonly NestedNumbers[]): NestedNumbers[]`
-- [`cramerVonMises`](statistics.md) · function · `(sample: Vec | VectorMatrix, cdfSpec?: CdfSpec): { statistic: number; pValue: number; }`
-- [`cramerVonMises2Samp`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: CramerVonMises2SampOptions): { statistic: number; pValue: number; }`
-- [`crosstab`](statistics.md) · function · `<TR extends number | string, TC extends number | string>(x: readonly TR[] | Float64Array, y: readonly TC[] | Float64Array): TwoWayCrosstabResult<TR, TC>`
-- [`dunnett`](statistics.md) · function · `(samplesInput: NativeMatrixInput<readonly Vec[]>, controlInput: Vec | VectorMatrix, opts?: DunnettOptions): DunnettResult`
-- [`eppsSingleton2Samp`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: EppsSingletonOptions): { statistic: number; pValue: number; }`
-- [`expectedFreq`](statistics.md) · function · `(observed: NativeMatrixInput<readonly (readonly number[])[]>): number[][]`
-- [`fisherExact`](statistics.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, optsOrAlt?: FisherExactOptions | 'two-sided' | 'less' | 'greater'): FisherExactResult`
-- [`fligner`](statistics.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>, opts?: FlignerOptions): StatPValueResult`
-- [`fTest`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): FTestResult`
-- [`goodnessOfFit`](statistics.md) · function · `(dist: GoodnessOfFitDistName | GoodnessOfFitCustomDist, dataInput: Vec | VectorMatrix, opts?: GoodnessOfFitOptions): GoodnessOfFitResult`
-- [`jarqueBera`](statistics.md) · function · `(x: Vec | VectorMatrix): JarqueBeraResult`
-- [`kruskalWallis`](statistics.md) · function · `(...groups: (Vec | VectorMatrix)[]): KruskalResult`
-- [`kuiperTest`](statistics.md) · function · `(sample1: Vec | VectorMatrix, cdfOrSample2?: CdfSpec | Vec | VectorMatrix): { statistic: number; pValue: number; }`
-- [`logRankTest`](statistics.md) · function · `(groups: readonly SurvivalGroup[], opts?: LogRankOptions): LogRankResult`
-- [`moodScaleTest`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: MoodScaleTestOptions): StatPValueResult`
-- [`oddsRatio`](statistics.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: OddsRatioOptions): OddsRatioResult`
-- [`pageTrendTest`](statistics.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: PageTrendTestOptions): PageTrendTestResult`
-- [`poissonMeansTest`](statistics.md) · function · `(k1: number, n1: number, k2: number, n2: number, opts?: PoissonMeansTestOptions): { statistic: number; pValue: number; }`
-- [`quantileTest`](statistics.md) · function · `(x: Vec | VectorMatrix, opts?: QuantileTestOptions): QuantileTestResult`
-- [`ranksums`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: RanksumsOptions): StatPValueResult`
-- [`relativeRisk`](statistics.md) · function · `(exposedCases: number, exposedTotal: number, controlCases: number, controlTotal: number): RelativeRiskResult`
-- [`siegelTukeyTest`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: SiegelTukeyOptions): StatPValueResult`
-- [`signedRankTest`](statistics.md) · function · `(x: Vec | VectorMatrix, yOrMuOrOpts?: Vec | VectorMatrix | number | WilcoxonOptions, opts?: WilcoxonOptions): WilcoxonResult`
-- [`statisticalPower`](statistics.md) · function · `(test: (...samples: number[][]) => number | { pValue: number; }, rvs: ((n: number, rng: () => number) => number[]) | readonly ((n: number, rng: () => number) => number[])[], nObservations: number | readonly number[], opts?: StatisticalPo...`
-- [`studentizedRangeCDF`](statistics.md) · function · `(q: number, k: number, df: number): number`
-- [`studentizedRangeQuantile`](statistics.md) · function · `(p: number, k: number, df: number): number`
-- [`tukeyHSD`](statistics.md) · function · `(input: NativeMatrixInput<Vec[]>, alpha?: number): TukeyComparison[]`
-- [`varianceEquivalenceTest`](statistics.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>, opts?: VarianceEquivalenceOptions): VarianceEquivalenceResult`
-- [`verifyTestAssumptions`](statistics.md) · function · `(samplesInput: Vec | NativeMatrixInput<readonly Vec[]>, targetTest?: AssumptionTargetTest, opts?: VerifyAssumptionsOptions): VerifyAssumptionsResult`
-- [`watsonUSquareTest`](statistics.md) · function · `(sample1: Vec | VectorMatrix, cdfOrSample2?: CdfSpec | Vec | VectorMatrix): { statistic: number; pValue: number; }`
-- [`wilcoxon`](statistics.md) · function · `(x: Vec | VectorMatrix, yOrOpts?: Vec | VectorMatrix | WilcoxonOptions, optsArg?: WilcoxonOptions): WilcoxonResult`
+- [`alexandergovern`](../reference/functions/statistics/statistical-inference/a-l/alexandergovern.md) · function · `(...samples: (Vec | VectorMatrix)[]): StatPValueResult`
+- [`andersonKsamp`](../reference/functions/statistics/statistical-inference/a-l/andersonKsamp.md) · function · `(samplesInput: NativeMatrixInput<readonly Vec[]>, opts?: AndersonKsampOptions): AndersonKsampResult`
+- [`ansari`](../reference/functions/statistics/statistical-inference/a-l/ansari.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: AnsariOptions): StatPValueResult`
+- [`barnardExact`](../reference/functions/statistics/statistical-inference/a-l/barnardExact.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BarnardExactOptions): Exact2x2Result`
+- [`boschlooExact`](../reference/functions/statistics/statistical-inference/a-l/boschlooExact.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BoschlooExactOptions): Exact2x2Result`
+- [`brunnermunzel`](../reference/functions/statistics/statistical-inference/a-l/brunnermunzel.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: BrunnerMunzelOptions): StatPValueResult`
+- [`bwsTest`](../reference/functions/statistics/statistical-inference/a-l/bwsTest.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: BwsTestOptions): StatPValueResult`
+- [`combinePvalues`](../reference/functions/statistics/statistical-inference/a-l/combinePvalues.md) · function · `(pvalues: Vec | VectorMatrix, opts?: CombinePvaluesOptions): { statistic: number; pValue: number; }`
+- [`conoverTest`](../reference/functions/statistics/statistical-inference/a-l/conoverTest.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>): ConoverTestResult`
+- [`contingencyAssociation`](../reference/functions/statistics/statistical-inference/a-l/contingencyAssociation.md) · function · `(observedInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: ContingencyAssociationOptions): number`
+- [`contingencyMargins`](../reference/functions/statistics/statistical-inference/a-l/contingencyMargins.md) · function · `(observed: readonly NestedNumbers[]): NestedNumbers[]`
+- [`cramerVonMises`](../reference/functions/statistics/statistical-inference/a-l/cramerVonMises.md) · function · `(sample: Vec | VectorMatrix, cdfSpec?: CdfSpec): { statistic: number; pValue: number; }`
+- [`cramerVonMises2Samp`](../reference/functions/statistics/statistical-inference/a-l/cramerVonMises2Samp.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: CramerVonMises2SampOptions): { statistic: number; pValue: number; }`
+- [`crosstab`](../reference/functions/statistics/statistical-inference/a-l/crosstab.md) · function · `<TR extends number | string, TC extends number | string>(x: readonly TR[] | Float64Array, y: readonly TC[] | Float64Array): TwoWayCrosstabResult<TR, TC>`
+- [`dunnett`](../reference/functions/statistics/statistical-inference/a-l/dunnett.md) · function · `(samplesInput: NativeMatrixInput<readonly Vec[]>, controlInput: Vec | VectorMatrix, opts?: DunnettOptions): DunnettResult`
+- [`eppsSingleton2Samp`](../reference/functions/statistics/statistical-inference/a-l/eppsSingleton2Samp.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: EppsSingletonOptions): { statistic: number; pValue: number; }`
+- [`expectedFreq`](../reference/functions/statistics/statistical-inference/a-l/expectedFreq.md) · function · `(observed: NativeMatrixInput<readonly (readonly number[])[]>): number[][]`
+- [`fisherExact`](../reference/functions/statistics/statistical-inference/a-l/fisherExact.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, optsOrAlt?: FisherExactOptions | 'two-sided' | 'less' | 'greater'): FisherExactResult`
+- [`fligner`](../reference/functions/statistics/statistical-inference/a-l/fligner.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>, opts?: FlignerOptions): StatPValueResult`
+- [`fTest`](../reference/functions/statistics/statistical-inference/a-l/fTest.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): FTestResult`
+- [`goodnessOfFit`](../reference/functions/statistics/statistical-inference/a-l/goodnessOfFit.md) · function · `(dist: GoodnessOfFitDistName | GoodnessOfFitCustomDist, dataInput: Vec | VectorMatrix, opts?: GoodnessOfFitOptions): GoodnessOfFitResult`
+- [`jarqueBera`](../reference/functions/statistics/statistical-inference/a-l/jarqueBera.md) · function · `(x: Vec | VectorMatrix): JarqueBeraResult`
+- [`kruskalWallis`](../reference/functions/statistics/statistical-inference/a-l/kruskalWallis.md) · function · `(...groups: (Vec | VectorMatrix)[]): KruskalResult`
+- [`kuiperTest`](../reference/functions/statistics/statistical-inference/a-l/kuiperTest.md) · function · `(sample1: Vec | VectorMatrix, cdfOrSample2?: CdfSpec | Vec | VectorMatrix): { statistic: number; pValue: number; }`
+- [`logRankTest`](../reference/functions/statistics/statistical-inference/a-l/logRankTest.md) · function · `(groups: readonly SurvivalGroup[], opts?: LogRankOptions): LogRankResult`
+- [`moodScaleTest`](../reference/functions/statistics/statistical-inference/m-w/moodScaleTest.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: MoodScaleTestOptions): StatPValueResult`
+- [`oddsRatio`](../reference/functions/statistics/statistical-inference/m-w/oddsRatio.md) · function · `(tableInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: OddsRatioOptions): OddsRatioResult`
+- [`pageTrendTest`](../reference/functions/statistics/statistical-inference/m-w/pageTrendTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: PageTrendTestOptions): PageTrendTestResult`
+- [`poissonMeansTest`](../reference/functions/statistics/statistical-inference/m-w/poissonMeansTest.md) · function · `(k1: number, n1: number, k2: number, n2: number, opts?: PoissonMeansTestOptions): { statistic: number; pValue: number; }`
+- [`quantileTest`](../reference/functions/statistics/statistical-inference/m-w/quantileTest.md) · function · `(x: Vec | VectorMatrix, opts?: QuantileTestOptions): QuantileTestResult`
+- [`ranksums`](../reference/functions/statistics/statistical-inference/m-w/ranksums.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: RanksumsOptions): StatPValueResult`
+- [`relativeRisk`](../reference/functions/statistics/statistical-inference/m-w/relativeRisk.md) · function · `(exposedCases: number, exposedTotal: number, controlCases: number, controlTotal: number): RelativeRiskResult`
+- [`siegelTukeyTest`](../reference/functions/statistics/statistical-inference/m-w/siegelTukeyTest.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: SiegelTukeyOptions): StatPValueResult`
+- [`signedRankTest`](../reference/functions/statistics/statistical-inference/m-w/signedRankTest.md) · function · `(x: Vec | VectorMatrix, yOrMuOrOpts?: Vec | VectorMatrix | number | WilcoxonOptions, opts?: WilcoxonOptions): WilcoxonResult`
+- [`statisticalPower`](../reference/functions/statistics/statistical-inference/m-w/statisticalPower.md) · function · `(test: (...samples: number[][]) => number | { pValue: number; }, rvs: ((n: number, rng: () => number) => number[]) | readonly ((n: number, rng: () => number) => number[])[], nObservations: number | readonly number[], opts?: StatisticalPo...`
+- [`studentizedRangeCDF`](../reference/functions/statistics/statistical-inference/m-w/studentizedRangeCDF.md) · function · `(q: number, k: number, df: number): number`
+- [`studentizedRangeQuantile`](../reference/functions/statistics/statistical-inference/m-w/studentizedRangeQuantile.md) · function · `(p: number, k: number, df: number): number`
+- [`tukeyHSD`](../reference/functions/statistics/statistical-inference/m-w/tukeyHSD.md) · function · `(input: NativeMatrixInput<Vec[]>, alpha?: number): TukeyComparison[]`
+- [`varianceEquivalenceTest`](../reference/functions/statistics/statistical-inference/m-w/varianceEquivalenceTest.md) · function · `(groupsInput: NativeMatrixInput<readonly Vec[]>, opts?: VarianceEquivalenceOptions): VarianceEquivalenceResult`
+- [`verifyTestAssumptions`](../reference/functions/statistics/statistical-inference/m-w/verifyTestAssumptions.md) · function · `(samplesInput: Vec | NativeMatrixInput<readonly Vec[]>, targetTest?: AssumptionTargetTest, opts?: VerifyAssumptionsOptions): VerifyAssumptionsResult`
+- [`watsonUSquareTest`](../reference/functions/statistics/statistical-inference/m-w/watsonUSquareTest.md) · function · `(sample1: Vec | VectorMatrix, cdfOrSample2?: CdfSpec | Vec | VectorMatrix): { statistic: number; pValue: number; }`
+- [`wilcoxon`](../reference/functions/statistics/statistical-inference/m-w/wilcoxon.md) · function · `(x: Vec | VectorMatrix, yOrOpts?: Vec | VectorMatrix | WilcoxonOptions, optsArg?: WilcoxonOptions): WilcoxonResult`
 
 ### statistical-models (161)
 
-- [`AnomalyDetection`](statistics.md) · function · `(data: NumericSequence | PointSet, opts?: AnomalyDetectionOptions): AnomalyDetectionResult`
-- [`anovan`](statistics.md) · function · `(yInput: Vec | VectorMatrix, factorsInput: readonly (readonly FactorLabel[])[], opts?: AnovanOptions): AnovanResult`
-- [`Association`](statistics.md) · function · `<K, V>(input: Map<K, V> | readonly (readonly [K, V])[]): AssociationObject<K, V>`
-- [`baringhausHenzeTest`](statistics.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BaringhausHenzeOptions): { statistic: number; pValue: number; beta: number; }`
-- [`BesagL`](statistics.md) · function · `(points: PointSet, r: number, opts?: BesagLOptions): number`
-- [`BinnedVariogramList`](statistics.md) · function · `(locations: PointSet | NumericSequence, values: NumericSequence, opts?: BinnedVariogramOptions): BinnedVariogramResult`
-- [`canoncorr`](statistics.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, YInput: NativeMatrixInput<readonly (readonly number[])[]>): CanonCorrResult`
-- [`canonvars`](statistics.md) · function · `(inputOrX: Manova1Result | NativeMatrixInput<readonly (readonly number[])[]>, groupOrY?: readonly FactorLabel[] | NativeMatrixInput<readonly (readonly number[])[]>): CanonVarsResult`
-- [`CensoredLinearModel`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, censoredInput?: readonly CensorFlag[], options?: FitLmCensOptions): CensoredLinearModelObject`
-- [`CentralFeature`](statistics.md) · function · `(data: NumericSequence, opts?: CentralFeatureOptions): number`
-- [`ClusterDissimilarityFunction`](statistics.md) · function · `(method?: 'single' | 'complete' | 'average' | 'ward' | 'centroid' | 'hausdorff', metric?: ClusterDistanceMetricName): (clusterA: PointSet, clusterB: PointSet) => number`
-- [`ClusteringMeasurements`](statistics.md) · function · `(data: PointSet, labels: readonly (number | string)[], opts?: ClusteringMeasurementsOptions): ClusteringMeasurementsResult`
-- [`cmdscale`](statistics.md) · function · `(DInput: NativeMatrixInput<number[][]> | ScientificVector, p?: number): CmdScaleResult`
-- [`coefCI`](statistics.md) · function · `(model: CoefCIModelInput, alpha?: number): [number, number][]`
-- [`coeftest`](statistics.md) · function · `(model: AnovaCoefTestModelInput, H?: readonly (readonly number[])[], c?: readonly number[]): AnovaCoefTestResult`
-- [`coefTest`](statistics.md) · function · `(model: CoefTestModelInput, HInput?: NativeMatrixInput<number[][]>, cInput?: ScientificVector): CoefTestResult`
-- [`ComponentMeasurements`](statistics.md) · function · `(grid: readonly (readonly number[])[], opts?: ComponentMeasurementsOptions): ComponentMeasurementEntry[]`
-- [`CoordinateBoundingBox`](statistics.md) · function · `(points: readonly number[] | Float64Array | readonly (readonly number[] | Float64Array)[], padding?: number | readonly number[]): [number[], number[]]`
-- [`CoordinateBounds`](statistics.md) · function · `(points: readonly number[] | Float64Array | readonly (readonly number[] | Float64Array)[], padding?: number | readonly number[]): [number, number][]`
-- [`CountDistinct`](statistics.md) · function · `<T>(list: readonly T[] | Float64Array): number`
-- [`CountDistinctBy`](statistics.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown): number`
-- [`covarianceParameters`](statistics.md) · function · `(model: MixedModelLike): CovarianceParametersResult`
-- [`CriterionFunction`](statistics.md) · function · `(spec?: CriterionName | ((input: CriterionInput) => number)): CriterionFunctionSpec`
-- [`DecisionTreeModel`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: DecisionTreeOptions): DecisionTreeModelObject`
-- [`Dendrogram`](statistics.md) · function · `(data: PointSet, opts?: WolframDendrogramOptions): WolframDendrogramResult`
-- [`designMatrix`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, options?: DesignMatrixOptions): DesignMatrixResult`
-- [`DesignMatrix`](statistics.md) · function · `(data: SpatialPointCloud, basisOrOpts?: readonly DesignBasisTerm[] | DesignMatrixBasisOptions): number[][]`
-- [`devianceTest`](statistics.md) · function · `(model: DevianceTestModelInput, nullModel?: DevianceTestModelInput): DevianceTestResult`
-- [`DispersionEstimatorFunction`](statistics.md) · function · `(spec?: DispersionEstimatorName | ((data: readonly number[]) => number)): DispersionEstimatorSpec`
-- [`DistanceFunction`](statistics.md) · function · `(spec?: DistanceFunctionName | ((a: readonly number[], b: readonly number[]) => number)): DistanceFunctionSpec`
-- [`dummyvar`](statistics.md) · function · `(group: readonly FactorLabel[] | readonly (readonly FactorLabel[])[]): number[][]`
-- [`EditDistance`](statistics.md) · function · `<T>(a: string | readonly T[], b: string | readonly T[], opts?: EditDistanceOptions): number`
-- [`elasticNet`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, l1Ratio: number, opts?: CoordinateDescentOptions): RegularizedRegressionResult`
-- [`EmptySpaceF`](statistics.md) · function · `(points: PointSet, r: number, opts?: EmptySpaceFOptions): number`
-- [`EstimatedVariogramModel`](statistics.md) · function · `(coordsInput: NativeMatrixInput<number[][]> | ScientificVector, valuesInput: ScientificVector, options?: EstimatedVariogramOptions): EstimatedVariogramModelObject`
-- [`EventSeries`](statistics.md) · function · `(dataOrTimes: readonly (readonly [number, number])[] | NumericSequence, values?: NumericSequence): EventSeriesObject`
-- [`ExponentialModel`](statistics.md) · function · `(options?: { offset?: boolean; }): NonlinearModelSpec`
-- [`factoran`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, m: number, options?: FactoranOptions): FactoranResult`
-- [`FindFormula`](statistics.md) · function · `(xOrPairs: readonly (readonly [number, number])[] | NumericSequence, yOrOpts?: NumericSequence | FindFormulaOptions, opts?: FindFormulaOptions): FormulaCandidate | FormulaCandidate[]`
-- [`FindKClique`](statistics.md) · function · `(graph: CliqueGraphInput, k: number, opts?: FindKCliqueOptions): (string | number)[][]`
-- [`FitDegree`](statistics.md) · function · `(degree: number | readonly number[]): FitDegreeSpec`
-- [`fitglm`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitGlmOptions): GeneralizedLinearModelObject`
-- [`fitglme`](statistics.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitGlmeOptions): GeneralizedLinearMixedModelObject`
-- [`fitlm`](statistics.md) · function · `(xOrTable: readonly (readonly number[])[] | readonly number[] | Float64Array, yOrFormula: readonly number[] | Float64Array, opts?: FitLmOptions): LinearModelClass`
-- [`fitlmcens`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, censoredInput?: readonly CensorFlag[], options?: FitLmCensOptions): CensoredLinearModelObject`
-- [`fitlme`](statistics.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitLmeOptions): LinearMixedModelObject`
-- [`fitlmematrix`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, ZInput?: NativeMatrixInput<number[][]>, GInput?: readonly (string | number)[], options?: FitLmeOptions): LinearMixedModelObject`
-- [`fitmnr`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: FitMnrOptions): MultinomialRegressionObject`
-- [`fitrgp`](statistics.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
-- [`fitrm`](statistics.md) · function · `(responsesInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: FitrmOptions): RepeatedMeasuresModel`
-- [`fitrqlinear`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitRqLinearOptions): RqLinearResult`
-- [`FittedModel`](statistics.md) · function · `(dataOrModel: ModelFitDataInput | FittedModelObject, spec?: ParametricModelSpec | ModelFitShorthand, options?: ModelFitOptions): FittedModelObject`
-- [`fixedEffects`](statistics.md) · function · `(model: MixedModelLike): FixedEffectsResult`
-- [`FormulaModel`](statistics.md) · function · `(config: FormulaModelInput): ParametricModelSpec`
-- [`gaussianProcessRegression`](statistics.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
-- [`GeneralizedLinearMixedModel`](statistics.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitGlmeOptions): GeneralizedLinearMixedModelObject`
-- [`GeneralizedLinearModel`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitGlmOptions): GeneralizedLinearModelObject`
-- [`glm`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts: GlmOptions): GlmResult`
-- [`glmfit`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector | readonly (readonly number[])[], distr?: GlmFamily, options?: GlmFitOptions): GlmFitResult`
-- [`glmval`](statistics.md) · function · `(bInput: ScientificVector, XInput: NativeMatrixInput<number[][]>, link: GlmLink | CustomGlmLink, stats?: GlmValStats, options?: GlmValOptions): GlmValResult`
-- [`gpRegression`](statistics.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
-- [`groupmeans`](statistics.md) · function · `(yInput: Vec | VectorMatrix, groupsInput: readonly FactorLabel[] | readonly (readonly FactorLabel[])[]): GroupMeanEntry[]`
-- [`GrowCutComponents`](statistics.md) · function · `(image: readonly (readonly number[])[], seeds: readonly (readonly number[])[], opts?: GrowCutOptions): number[][]`
-- [`HistogramPointDensity`](statistics.md) · function · `(points: SpatialPointCloud, bins?: number | readonly number[]): HistogramPointDensityResult`
-- [`Interpolation`](statistics.md) · function · `(pointsOrXs: readonly (readonly [number, number])[] | NumericSequence, ysOrOpts?: NumericSequence | InterpolationOptions, opts?: InterpolationOptions): InterpolatingFunction`
-- [`invpred`](statistics.md) · function · `(xInput: ScientificVector, yInput: ScientificVector, y0Input: number | ScientificVector, options?: InvPredOptions): InvPredResult`
-- [`kde`](statistics.md) · function · `(data: NumericSequence, opts?: KdeOptions): KdeResult`
-- [`KernelModelFit`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]> | ScientificVector, yInput: ScientificVector, options?: KernelModelFitOptions): KernelModelFitObject`
-- [`kmeans`](statistics.md) · function · `(dataInput: NativeMatrixInput<readonly number[][]>, k: number, opts?: KMeansOptions): KMeansResult`
-- [`ksmooth`](statistics.md) · function · `(vx: SmoothNumericSeq, vy: SmoothNumericSeq, bandwidth: number, opts?: KSmoothOptions): number[]`
-- [`lasso`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, opts?: CoordinateDescentOptions): RegularizedRegressionResult`
-- [`lassoglm`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, distr?: GlmFamily, opts?: LassoGlmOptions): LassoGlmResult`
-- [`LinearMixedModel`](statistics.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitLmeOptions): LinearMixedModelObject`
-- [`LinearModel`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: LinearModelOptions): LinearModelObject`
-- [`LinearOffsetFunction`](statistics.md) · function · `(offset: number | readonly number[] | ((index: number, predictors?: readonly number[]) => number)): LinearOffsetSpec`
-- [`linearRegression`](statistics.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinregressResult`
-- [`linhyptest`](statistics.md) · function · `(b: readonly number[] | Float64Array, covb: readonly (readonly number[])[], c?: readonly number[] | Float64Array | null, H?: readonly (readonly number[])[] | null, dfe?: number): LinHypTestResult`
-- [`LinkFunction`](statistics.md) · function · `(spec?: LinkFunctionName | { link: (mu: number) => number; inverse: (eta: number) => number; derivative: (mu: number) => number; }): LinkFunctionSpec`
-- [`Listable`](statistics.md) · function · `<T, R>(fn: (...args: readonly T[]) => R): (...args: readonly NestedList<T>[]) => NestedList<R>`
-- [`LocalModelFit`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]> | ScientificVector, yInput: ScientificVector, options?: LocalModelFitOptions): LocalModelFitObject`
-- [`LogModel`](statistics.md) · function · `(options?: { shifted?: boolean; }): LinearBasisModelSpec | NonlinearModelSpec`
-- [`LongestCommonSubsequence`](statistics.md) · function · `(a: string, b: string): string`
-- [`manova`](statistics.md) · function · `(YInput: NativeMatrixInput<readonly (readonly number[])[]>, factorsInput: readonly FactorLabel[] | readonly (readonly FactorLabel[])[], opts?: ManovaOptions): ManovaResult`
-- [`manova1`](statistics.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, group: readonly FactorLabel[], opts?: Manova1Options): Manova1Result`
-- [`mardiaCombinedTest`](statistics.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: MardiaTestOptions): MardiaCombinedResult`
-- [`mardiaKurtosisTest`](statistics.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>): MardiaKurtosisResult`
-- [`mardiaSkewnessTest`](statistics.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: MardiaTestOptions): MardiaSkewnessResult`
-- [`margmean`](statistics.md) · function · `(model: AnovanResult, factorIndices: number | readonly number[], opts?: MargmeanOptions): MarginalMeanEntry[]`
-- [`mauchly`](statistics.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): MauchlyResult`
-- [`MaximalBy`](statistics.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, n?: number): T[]`
-- [`mdscale`](statistics.md) · function · `(DInput: NativeMatrixInput<number[][]> | ScientificVector, p: number, options?: MdScaleOptions): MdScaleResult`
-- [`MeanPointDensity`](statistics.md) · function · `(points: PointSet | NumericSequence, region?: SpatialRegionSpec): number`
-- [`MeanShift`](statistics.md) · function · `(data: SpatialPointCloud, radius: number, opts?: MeanShiftOptions): MeanShiftResult`
-- [`MinimalBy`](statistics.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, n?: number): T[]`
-- [`ModelFit`](statistics.md) · function · `(data: ModelFitDataInput, spec?: ParametricModelSpec | ModelFitShorthand, options?: ModelFitOptions): FittedModelObject`
-- [`ModelFitReport`](statistics.md) · function · `(model: ReportableModel, alpha?: number): ModelFitReportObject`
-- [`MultinomialRegression`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: FitMnrOptions): MultinomialRegressionObject`
-- [`mvregress`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, options?: MvRegressOptions): MvRegressResult`
-- [`mvregresslike`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, betaInput: readonly (readonly number[])[] | readonly number[], sigmaInput: NativeMatrixInput<number[][]>): MvReg...`
-- [`NearestModel`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: NearestModelOptions): NearestModelObject`
-- [`NearestNeighborG`](statistics.md) · function · `(points: SpatialPointCloud, r: number): number`
-- [`nnmf`](statistics.md) · function · `(AInput: NativeMatrixInput<number[][]>, k: number, options?: NnmfOptions): NnmfResult`
-- [`NominalVariables`](statistics.md) · function · `(spec?: 'All' | 'None' | readonly (number | string)[]): NominalVariablesSpec`
-- [`ols`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts?: OlsOptions): OlsResult`
-- [`OrderingBy`](statistics.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, opts?: OrderingByOptions): number[]`
-- [`PairCorrelationG`](statistics.md) · function · `(points: SpatialPointCloud, r: number, opts?: PairCorrelationGOptions): number`
-- [`partialCorrelation`](statistics.md) · function · `(x: Vec, y: Vec, z: Vec): number`
-- [`pcacov`](statistics.md) · function · `(VInput: NativeMatrixInput<number[][]>): PcaCovResult`
-- [`pcares`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, ndim: number): PcaResResult`
-- [`PerceptronModel`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: PerceptronOptions): PerceptronModelObject`
-- [`PerformanceGoal`](statistics.md) · function · `(goal?: PerformanceGoalName): PerformanceGoalSpec`
-- [`PeriodicModel`](statistics.md) · function · `(options?: { harmonics?: number; period?: number; omega?: number; }): LinearBasisModelSpec`
-- [`pillaiTraceTest`](statistics.md) · function · `(groups: readonly NativeMatrixInput<readonly (readonly number[])[]>[]): MultivariateStatDetail`
-- [`plsregress`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, YInput: NativeMatrixInput<number[][]> | ScientificVector, ncomp?: number, options?: PlsRegressOptions): PlsRegressResult`
-- [`polyconf`](statistics.md) · function · `(pInput: ScientificVector, xInput: number | ScientificVector, S?: PolyConfStructure, options?: PolyConfOptions): PolyConfResult`
-- [`PolynomialModel`](statistics.md) · function · `(degree?: number): LinearBasisModelSpec`
-- [`PowerModel`](statistics.md) · function · `(options?: { offset?: boolean; }): NonlinearModelSpec`
-- [`ppca`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, k: number, options?: PpcaOptions): PpcaResult`
-- [`predict`](statistics.md) · function · `(v: SmoothNumericSeq, m: number, n: number): number[]`
-- [`ProbitModelFit`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: Omit<FitGlmOptions, 'distribution' | 'family' | 'link'>): ProbitModelFitObject`
-- [`randomEffects`](statistics.md) · function · `(model: MixedModelLike): RandomEffectsResult`
-- [`ranova`](statistics.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): RanovaResult`
-- [`regress`](statistics.md) · function · `(yInput: ScientificVector, XInput: NativeMatrixInput<number[][]>, alpha?: number): RegressResult`
-- [`regstats`](statistics.md) · function · `(responses: ScientificVector, dataInput: NativeMatrixInput<number[][]>, model?: DesignModelSpec): RegStatsResult`
-- [`RegularExpression`](statistics.md) · function · `(pattern: string, flags?: string): RegularExpressionObject`
+- [`AnomalyDetection`](../reference/functions/statistics/statistical-models/a-c/AnomalyDetection.md) · function · `(data: NumericSequence | PointSet, opts?: AnomalyDetectionOptions): AnomalyDetectionResult`
+- [`anovan`](../reference/functions/statistics/statistical-models/a-c/anovan.md) · function · `(yInput: Vec | VectorMatrix, factorsInput: readonly (readonly FactorLabel[])[], opts?: AnovanOptions): AnovanResult`
+- [`Association`](../reference/functions/statistics/statistical-models/a-c/Association.md) · function · `<K, V>(input: Map<K, V> | readonly (readonly [K, V])[]): AssociationObject<K, V>`
+- [`baringhausHenzeTest`](../reference/functions/statistics/statistical-models/a-c/baringhausHenzeTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: BaringhausHenzeOptions): { statistic: number; pValue: number; beta: number; }`
+- [`BesagL`](../reference/functions/statistics/statistical-models/a-c/BesagL.md) · function · `(points: PointSet, r: number, opts?: BesagLOptions): number`
+- [`BinnedVariogramList`](../reference/functions/statistics/statistical-models/a-c/BinnedVariogramList.md) · function · `(locations: PointSet | NumericSequence, values: NumericSequence, opts?: BinnedVariogramOptions): BinnedVariogramResult`
+- [`canoncorr`](../reference/functions/statistics/statistical-models/a-c/canoncorr.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, YInput: NativeMatrixInput<readonly (readonly number[])[]>): CanonCorrResult`
+- [`canonvars`](../reference/functions/statistics/statistical-models/a-c/canonvars.md) · function · `(inputOrX: Manova1Result | NativeMatrixInput<readonly (readonly number[])[]>, groupOrY?: readonly FactorLabel[] | NativeMatrixInput<readonly (readonly number[])[]>): CanonVarsResult`
+- [`CensoredLinearModel`](../reference/functions/statistics/statistical-models/a-c/CensoredLinearModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, censoredInput?: readonly CensorFlag[], options?: FitLmCensOptions): CensoredLinearModelObject`
+- [`CentralFeature`](../reference/functions/statistics/statistical-models/a-c/CentralFeature.md) · function · `(data: NumericSequence, opts?: CentralFeatureOptions): number`
+- [`ClusterDissimilarityFunction`](../reference/functions/statistics/statistical-models/a-c/ClusterDissimilarityFunction.md) · function · `(method?: 'single' | 'complete' | 'average' | 'ward' | 'centroid' | 'hausdorff', metric?: ClusterDistanceMetricName): (clusterA: PointSet, clusterB: PointSet) => number`
+- [`ClusteringMeasurements`](../reference/functions/statistics/statistical-models/a-c/ClusteringMeasurements.md) · function · `(data: PointSet, labels: readonly (number | string)[], opts?: ClusteringMeasurementsOptions): ClusteringMeasurementsResult`
+- [`cmdscale`](../reference/functions/statistics/statistical-models/a-c/cmdscale.md) · function · `(DInput: NativeMatrixInput<number[][]> | ScientificVector, p?: number): CmdScaleResult`
+- [`coefCI`](../reference/functions/statistics/statistical-models/a-c/coefCI.md) · function · `(model: CoefCIModelInput, alpha?: number): [number, number][]`
+- [`coeftest`](../reference/functions/statistics/statistical-models/a-c/coeftest-2.md) · function · `(model: AnovaCoefTestModelInput, H?: readonly (readonly number[])[], c?: readonly number[]): AnovaCoefTestResult`
+- [`coefTest`](../reference/functions/statistics/statistical-models/a-c/coefTest.md) · function · `(model: CoefTestModelInput, HInput?: NativeMatrixInput<number[][]>, cInput?: ScientificVector): CoefTestResult`
+- [`ComponentMeasurements`](../reference/functions/statistics/statistical-models/a-c/ComponentMeasurements.md) · function · `(grid: readonly (readonly number[])[], opts?: ComponentMeasurementsOptions): ComponentMeasurementEntry[]`
+- [`CoordinateBoundingBox`](../reference/functions/statistics/statistical-models/a-c/CoordinateBoundingBox.md) · function · `(points: readonly number[] | Float64Array | readonly (readonly number[] | Float64Array)[], padding?: number | readonly number[]): [number[], number[]]`
+- [`CoordinateBounds`](../reference/functions/statistics/statistical-models/a-c/CoordinateBounds.md) · function · `(points: readonly number[] | Float64Array | readonly (readonly number[] | Float64Array)[], padding?: number | readonly number[]): [number, number][]`
+- [`CountDistinct`](../reference/functions/statistics/statistical-models/a-c/CountDistinct.md) · function · `<T>(list: readonly T[] | Float64Array): number`
+- [`CountDistinctBy`](../reference/functions/statistics/statistical-models/a-c/CountDistinctBy.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown): number`
+- [`covarianceParameters`](../reference/functions/statistics/statistical-models/a-c/covarianceParameters.md) · function · `(model: MixedModelLike): CovarianceParametersResult`
+- [`CriterionFunction`](../reference/functions/statistics/statistical-models/a-c/CriterionFunction.md) · function · `(spec?: CriterionName | ((input: CriterionInput) => number)): CriterionFunctionSpec`
+- [`DecisionTreeModel`](../reference/functions/statistics/statistical-models/d-e/DecisionTreeModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: DecisionTreeOptions): DecisionTreeModelObject`
+- [`Dendrogram`](../reference/functions/statistics/statistical-models/d-e/Dendrogram.md) · function · `(data: PointSet, opts?: WolframDendrogramOptions): WolframDendrogramResult`
+- [`designMatrix`](../reference/functions/statistics/statistical-models/d-e/designMatrix-2.md) · function · `(XInput: NativeMatrixInput<number[][]>, options?: DesignMatrixOptions): DesignMatrixResult`
+- [`DesignMatrix`](../reference/functions/statistics/statistical-models/d-e/DesignMatrix.md) · function · `(data: SpatialPointCloud, basisOrOpts?: readonly DesignBasisTerm[] | DesignMatrixBasisOptions): number[][]`
+- [`devianceTest`](../reference/functions/statistics/statistical-models/d-e/devianceTest.md) · function · `(model: DevianceTestModelInput, nullModel?: DevianceTestModelInput): DevianceTestResult`
+- [`DispersionEstimatorFunction`](../reference/functions/statistics/statistical-models/d-e/DispersionEstimatorFunction.md) · function · `(spec?: DispersionEstimatorName | ((data: readonly number[]) => number)): DispersionEstimatorSpec`
+- [`DistanceFunction`](../reference/functions/statistics/statistical-models/d-e/DistanceFunction.md) · function · `(spec?: DistanceFunctionName | ((a: readonly number[], b: readonly number[]) => number)): DistanceFunctionSpec`
+- [`dummyvar`](../reference/functions/statistics/statistical-models/d-e/dummyvar.md) · function · `(group: readonly FactorLabel[] | readonly (readonly FactorLabel[])[]): number[][]`
+- [`EditDistance`](../reference/functions/statistics/statistical-models/d-e/EditDistance.md) · function · `<T>(a: string | readonly T[], b: string | readonly T[], opts?: EditDistanceOptions): number`
+- [`elasticNet`](../reference/functions/statistics/statistical-models/d-e/elasticNet.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, l1Ratio: number, opts?: CoordinateDescentOptions): RegularizedRegressionResult`
+- [`EmptySpaceF`](../reference/functions/statistics/statistical-models/d-e/EmptySpaceF.md) · function · `(points: PointSet, r: number, opts?: EmptySpaceFOptions): number`
+- [`EstimatedVariogramModel`](../reference/functions/statistics/statistical-models/d-e/EstimatedVariogramModel.md) · function · `(coordsInput: NativeMatrixInput<number[][]> | ScientificVector, valuesInput: ScientificVector, options?: EstimatedVariogramOptions): EstimatedVariogramModelObject`
+- [`EventSeries`](../reference/functions/statistics/statistical-models/d-e/EventSeries.md) · function · `(dataOrTimes: readonly (readonly [number, number])[] | NumericSequence, values?: NumericSequence): EventSeriesObject`
+- [`ExponentialModel`](../reference/functions/statistics/statistical-models/d-e/ExponentialModel.md) · function · `(options?: { offset?: boolean; }): NonlinearModelSpec`
+- [`factoran`](../reference/functions/statistics/statistical-models/f/factoran.md) · function · `(XInput: NativeMatrixInput<number[][]>, m: number, options?: FactoranOptions): FactoranResult`
+- [`FindFormula`](../reference/functions/statistics/statistical-models/f/FindFormula.md) · function · `(xOrPairs: readonly (readonly [number, number])[] | NumericSequence, yOrOpts?: NumericSequence | FindFormulaOptions, opts?: FindFormulaOptions): FormulaCandidate | FormulaCandidate[]`
+- [`FindKClique`](../reference/functions/statistics/statistical-models/f/FindKClique.md) · function · `(graph: CliqueGraphInput, k: number, opts?: FindKCliqueOptions): (string | number)[][]`
+- [`FitDegree`](../reference/functions/statistics/statistical-models/f/FitDegree.md) · function · `(degree: number | readonly number[]): FitDegreeSpec`
+- [`fitglm`](../reference/functions/statistics/statistical-models/f/fitglm.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitGlmOptions): GeneralizedLinearModelObject`
+- [`fitglme`](../reference/functions/statistics/statistical-models/f/fitglme.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitGlmeOptions): GeneralizedLinearMixedModelObject`
+- [`fitlm`](../reference/functions/statistics/statistical-models/f/fitlm.md) · function · `(xOrTable: readonly (readonly number[])[] | readonly number[] | Float64Array, yOrFormula: readonly number[] | Float64Array, opts?: FitLmOptions): LinearModelClass`
+- [`fitlmcens`](../reference/functions/statistics/statistical-models/f/fitlmcens.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, censoredInput?: readonly CensorFlag[], options?: FitLmCensOptions): CensoredLinearModelObject`
+- [`fitlme`](../reference/functions/statistics/statistical-models/f/fitlme.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitLmeOptions): LinearMixedModelObject`
+- [`fitlmematrix`](../reference/functions/statistics/statistical-models/f/fitlmematrix.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, ZInput?: NativeMatrixInput<number[][]>, GInput?: readonly (string | number)[], options?: FitLmeOptions): LinearMixedModelObject`
+- [`fitmnr`](../reference/functions/statistics/statistical-models/f/fitmnr.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: FitMnrOptions): MultinomialRegressionObject`
+- [`fitrgp`](../reference/functions/statistics/statistical-models/f/fitrgp.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
+- [`fitrm`](../reference/functions/statistics/statistical-models/f/fitrm.md) · function · `(responsesInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: FitrmOptions): RepeatedMeasuresModel`
+- [`fitrqlinear`](../reference/functions/statistics/statistical-models/f/fitrqlinear.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitRqLinearOptions): RqLinearResult`
+- [`FittedModel`](../reference/functions/statistics/statistical-models/f/FittedModel.md) · function · `(dataOrModel: ModelFitDataInput | FittedModelObject, spec?: ParametricModelSpec | ModelFitShorthand, options?: ModelFitOptions): FittedModelObject`
+- [`fixedEffects`](../reference/functions/statistics/statistical-models/f/fixedEffects.md) · function · `(model: MixedModelLike): FixedEffectsResult`
+- [`FormulaModel`](../reference/functions/statistics/statistical-models/f/FormulaModel.md) · function · `(config: FormulaModelInput): ParametricModelSpec`
+- [`gaussianProcessRegression`](../reference/functions/statistics/statistical-models/g-k/gaussianProcessRegression.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
+- [`GeneralizedLinearMixedModel`](../reference/functions/statistics/statistical-models/g-k/GeneralizedLinearMixedModel.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitGlmeOptions): GeneralizedLinearMixedModelObject`
+- [`GeneralizedLinearModel`](../reference/functions/statistics/statistical-models/g-k/GeneralizedLinearModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: FitGlmOptions): GeneralizedLinearModelObject`
+- [`glm`](../reference/functions/statistics/statistical-models/g-k/glm.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts: GlmOptions): GlmResult`
+- [`glmfit`](../reference/functions/statistics/statistical-models/g-k/glmfit.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector | readonly (readonly number[])[], distr?: GlmFamily, options?: GlmFitOptions): GlmFitResult`
+- [`glmval`](../reference/functions/statistics/statistical-models/g-k/glmval.md) · function · `(bInput: ScientificVector, XInput: NativeMatrixInput<number[][]>, link: GlmLink | CustomGlmLink, stats?: GlmValStats, options?: GlmValOptions): GlmValResult`
+- [`gpRegression`](../reference/functions/statistics/statistical-models/g-k/gpRegression.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, targets: readonly number[] | VectorMatrix, options?: GPOptions): GPModel`
+- [`groupmeans`](../reference/functions/statistics/statistical-models/g-k/groupmeans.md) · function · `(yInput: Vec | VectorMatrix, groupsInput: readonly FactorLabel[] | readonly (readonly FactorLabel[])[]): GroupMeanEntry[]`
+- [`GrowCutComponents`](../reference/functions/statistics/statistical-models/g-k/GrowCutComponents.md) · function · `(image: readonly (readonly number[])[], seeds: readonly (readonly number[])[], opts?: GrowCutOptions): number[][]`
+- [`HistogramPointDensity`](../reference/functions/statistics/statistical-models/g-k/HistogramPointDensity.md) · function · `(points: SpatialPointCloud, bins?: number | readonly number[]): HistogramPointDensityResult`
+- [`Interpolation`](../reference/functions/statistics/statistical-models/g-k/Interpolation.md) · function · `(pointsOrXs: readonly (readonly [number, number])[] | NumericSequence, ysOrOpts?: NumericSequence | InterpolationOptions, opts?: InterpolationOptions): InterpolatingFunction`
+- [`invpred`](../reference/functions/statistics/statistical-models/g-k/invpred.md) · function · `(xInput: ScientificVector, yInput: ScientificVector, y0Input: number | ScientificVector, options?: InvPredOptions): InvPredResult`
+- [`kde`](../reference/functions/statistics/statistical-models/g-k/kde.md) · function · `(data: NumericSequence, opts?: KdeOptions): KdeResult`
+- [`KernelModelFit`](../reference/functions/statistics/statistical-models/g-k/KernelModelFit.md) · function · `(XInput: NativeMatrixInput<number[][]> | ScientificVector, yInput: ScientificVector, options?: KernelModelFitOptions): KernelModelFitObject`
+- [`kmeans`](../reference/functions/statistics/statistical-models/g-k/kmeans.md) · function · `(dataInput: NativeMatrixInput<readonly number[][]>, k: number, opts?: KMeansOptions): KMeansResult`
+- [`ksmooth`](../reference/functions/statistics/statistical-models/g-k/ksmooth.md) · function · `(vx: SmoothNumericSeq, vy: SmoothNumericSeq, bandwidth: number, opts?: KSmoothOptions): number[]`
+- [`lasso`](../reference/functions/statistics/statistical-models/l/lasso.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, opts?: CoordinateDescentOptions): RegularizedRegressionResult`
+- [`lassoglm`](../reference/functions/statistics/statistical-models/l/lassoglm.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, distr?: GlmFamily, opts?: LassoGlmOptions): LassoGlmResult`
+- [`LinearMixedModel`](../reference/functions/statistics/statistical-models/l/LinearMixedModel.md) · function · `(data: MixedModelTabularData, formula: string, options?: FitLmeOptions): LinearMixedModelObject`
+- [`LinearModel`](../reference/functions/statistics/statistical-models/l/LinearModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: LinearModelOptions): LinearModelObject`
+- [`LinearOffsetFunction`](../reference/functions/statistics/statistical-models/l/LinearOffsetFunction.md) · function · `(offset: number | readonly number[] | ((index: number, predictors?: readonly number[]) => number)): LinearOffsetSpec`
+- [`linearRegression`](../reference/functions/statistics/statistical-models/l/linearRegression.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinregressResult`
+- [`linhyptest`](../reference/functions/statistics/statistical-models/l/linhyptest.md) · function · `(b: readonly number[] | Float64Array, covb: readonly (readonly number[])[], c?: readonly number[] | Float64Array | null, H?: readonly (readonly number[])[] | null, dfe?: number): LinHypTestResult`
+- [`LinkFunction`](../reference/functions/statistics/statistical-models/l/LinkFunction.md) · function · `(spec?: LinkFunctionName | { link: (mu: number) => number; inverse: (eta: number) => number; derivative: (mu: number) => number; }): LinkFunctionSpec`
+- [`Listable`](../reference/functions/statistics/statistical-models/l/Listable.md) · function · `<T, R>(fn: (...args: readonly T[]) => R): (...args: readonly NestedList<T>[]) => NestedList<R>`
+- [`LocalModelFit`](../reference/functions/statistics/statistical-models/l/LocalModelFit.md) · function · `(XInput: NativeMatrixInput<number[][]> | ScientificVector, yInput: ScientificVector, options?: LocalModelFitOptions): LocalModelFitObject`
+- [`LogModel`](../reference/functions/statistics/statistical-models/l/LogModel.md) · function · `(options?: { shifted?: boolean; }): LinearBasisModelSpec | NonlinearModelSpec`
+- [`LongestCommonSubsequence`](../reference/functions/statistics/statistical-models/l/LongestCommonSubsequence.md) · function · `(a: string, b: string): string`
+- [`manova`](../reference/functions/statistics/statistical-models/m-o/manova.md) · function · `(YInput: NativeMatrixInput<readonly (readonly number[])[]>, factorsInput: readonly FactorLabel[] | readonly (readonly FactorLabel[])[], opts?: ManovaOptions): ManovaResult`
+- [`manova1`](../reference/functions/statistics/statistical-models/m-o/manova1.md) · function · `(XInput: NativeMatrixInput<readonly (readonly number[])[]>, group: readonly FactorLabel[], opts?: Manova1Options): Manova1Result`
+- [`mardiaCombinedTest`](../reference/functions/statistics/statistical-models/m-o/mardiaCombinedTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: MardiaTestOptions): MardiaCombinedResult`
+- [`mardiaKurtosisTest`](../reference/functions/statistics/statistical-models/m-o/mardiaKurtosisTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>): MardiaKurtosisResult`
+- [`mardiaSkewnessTest`](../reference/functions/statistics/statistical-models/m-o/mardiaSkewnessTest.md) · function · `(dataInput: NativeMatrixInput<readonly (readonly number[])[]>, opts?: MardiaTestOptions): MardiaSkewnessResult`
+- [`margmean`](../reference/functions/statistics/statistical-models/m-o/margmean.md) · function · `(model: AnovanResult, factorIndices: number | readonly number[], opts?: MargmeanOptions): MarginalMeanEntry[]`
+- [`mauchly`](../reference/functions/statistics/statistical-models/m-o/mauchly.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): MauchlyResult`
+- [`MaximalBy`](../reference/functions/statistics/statistical-models/m-o/MaximalBy.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, n?: number): T[]`
+- [`mdscale`](../reference/functions/statistics/statistical-models/m-o/mdscale.md) · function · `(DInput: NativeMatrixInput<number[][]> | ScientificVector, p: number, options?: MdScaleOptions): MdScaleResult`
+- [`MeanPointDensity`](../reference/functions/statistics/statistical-models/m-o/MeanPointDensity.md) · function · `(points: PointSet | NumericSequence, region?: SpatialRegionSpec): number`
+- [`MeanShift`](../reference/functions/statistics/statistical-models/m-o/MeanShift.md) · function · `(data: SpatialPointCloud, radius: number, opts?: MeanShiftOptions): MeanShiftResult`
+- [`MinimalBy`](../reference/functions/statistics/statistical-models/m-o/MinimalBy.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, n?: number): T[]`
+- [`ModelFit`](../reference/functions/statistics/statistical-models/m-o/ModelFit.md) · function · `(data: ModelFitDataInput, spec?: ParametricModelSpec | ModelFitShorthand, options?: ModelFitOptions): FittedModelObject`
+- [`ModelFitReport`](../reference/functions/statistics/statistical-models/m-o/ModelFitReport.md) · function · `(model: ReportableModel, alpha?: number): ModelFitReportObject`
+- [`MultinomialRegression`](../reference/functions/statistics/statistical-models/m-o/MultinomialRegression.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: FitMnrOptions): MultinomialRegressionObject`
+- [`mvregress`](../reference/functions/statistics/statistical-models/m-o/mvregress.md) · function · `(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, options?: MvRegressOptions): MvRegressResult`
+- [`mvregresslike`](../reference/functions/statistics/statistical-models/m-o/mvregresslike.md) · function · `(XInput: NativeMatrixInput<number[][]> | readonly (readonly (readonly number[])[])[], YInput: NativeMatrixInput<number[][]>, betaInput: readonly (readonly number[])[] | readonly number[], sigmaInput: NativeMatrixInput<number[][]>): MvReg...`
+- [`NearestModel`](../reference/functions/statistics/statistical-models/m-o/NearestModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: NearestModelOptions): NearestModelObject`
+- [`NearestNeighborG`](../reference/functions/statistics/statistical-models/m-o/NearestNeighborG.md) · function · `(points: SpatialPointCloud, r: number): number`
+- [`nnmf`](../reference/functions/statistics/statistical-models/m-o/nnmf.md) · function · `(AInput: NativeMatrixInput<number[][]>, k: number, options?: NnmfOptions): NnmfResult`
+- [`NominalVariables`](../reference/functions/statistics/statistical-models/m-o/NominalVariables.md) · function · `(spec?: 'All' | 'None' | readonly (number | string)[]): NominalVariablesSpec`
+- [`ols`](../reference/functions/statistics/statistical-models/m-o/ols.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts?: OlsOptions): OlsResult`
+- [`OrderingBy`](../reference/functions/statistics/statistical-models/m-o/OrderingBy.md) · function · `<T>(list: readonly T[], fn: (item: T, index: number) => unknown, opts?: OrderingByOptions): number[]`
+- [`PairCorrelationG`](../reference/functions/statistics/statistical-models/p-r/PairCorrelationG.md) · function · `(points: SpatialPointCloud, r: number, opts?: PairCorrelationGOptions): number`
+- [`partialCorrelation`](../reference/functions/statistics/statistical-models/p-r/partialCorrelation.md) · function · `(x: Vec, y: Vec, z: Vec): number`
+- [`pcacov`](../reference/functions/statistics/statistical-models/p-r/pcacov.md) · function · `(VInput: NativeMatrixInput<number[][]>): PcaCovResult`
+- [`pcares`](../reference/functions/statistics/statistical-models/p-r/pcares.md) · function · `(XInput: NativeMatrixInput<number[][]>, ndim: number): PcaResResult`
+- [`PerceptronModel`](../reference/functions/statistics/statistical-models/p-r/PerceptronModel.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: readonly (number | string)[], options?: PerceptronOptions): PerceptronModelObject`
+- [`PerformanceGoal`](../reference/functions/statistics/statistical-models/p-r/PerformanceGoal.md) · function · `(goal?: PerformanceGoalName): PerformanceGoalSpec`
+- [`PeriodicModel`](../reference/functions/statistics/statistical-models/p-r/PeriodicModel.md) · function · `(options?: { harmonics?: number; period?: number; omega?: number; }): LinearBasisModelSpec`
+- [`pillaiTraceTest`](../reference/functions/statistics/statistical-models/p-r/pillaiTraceTest.md) · function · `(groups: readonly NativeMatrixInput<readonly (readonly number[])[]>[]): MultivariateStatDetail`
+- [`plsregress`](../reference/functions/statistics/statistical-models/p-r/plsregress.md) · function · `(XInput: NativeMatrixInput<number[][]>, YInput: NativeMatrixInput<number[][]> | ScientificVector, ncomp?: number, options?: PlsRegressOptions): PlsRegressResult`
+- [`polyconf`](../reference/functions/statistics/statistical-models/p-r/polyconf.md) · function · `(pInput: ScientificVector, xInput: number | ScientificVector, S?: PolyConfStructure, options?: PolyConfOptions): PolyConfResult`
+- [`PolynomialModel`](../reference/functions/statistics/statistical-models/p-r/PolynomialModel.md) · function · `(degree?: number): LinearBasisModelSpec`
+- [`PowerModel`](../reference/functions/statistics/statistical-models/p-r/PowerModel.md) · function · `(options?: { offset?: boolean; }): NonlinearModelSpec`
+- [`ppca`](../reference/functions/statistics/statistical-models/p-r/ppca.md) · function · `(XInput: NativeMatrixInput<number[][]>, k: number, options?: PpcaOptions): PpcaResult`
+- [`predict`](../reference/functions/statistics/statistical-models/p-r/predict.md) · function · `(v: SmoothNumericSeq, m: number, n: number): number[]`
+- [`ProbitModelFit`](../reference/functions/statistics/statistical-models/p-r/ProbitModelFit.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: Omit<FitGlmOptions, 'distribution' | 'family' | 'link'>): ProbitModelFitObject`
+- [`randomEffects`](../reference/functions/statistics/statistical-models/p-r/randomEffects.md) · function · `(model: MixedModelLike): RandomEffectsResult`
+- [`ranova`](../reference/functions/statistics/statistical-models/p-r/ranova.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): RanovaResult`
+- [`regress`](../reference/functions/statistics/statistical-models/p-r/regress.md) · function · `(yInput: ScientificVector, XInput: NativeMatrixInput<number[][]>, alpha?: number): RegressResult`
+- [`regstats`](../reference/functions/statistics/statistical-models/p-r/regstats.md) · function · `(responses: ScientificVector, dataInput: NativeMatrixInput<number[][]>, model?: DesignModelSpec): RegStatsResult`
+- [`RegularExpression`](../reference/functions/statistics/statistical-models/p-r/RegularExpression.md) · function · `(pattern: string, flags?: string): RegularExpressionObject`
 - [`RepeatedMeasuresModel`](statistics.md) · class · `new (responses: number[][], betweenDesign: number[][], betweenNames: string[], betweenTermRanges: [number, number][], withinName: string)`
-- [`ridge`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, opts?: RidgeOptions): RegularizedRegressionResult`
-- [`robustfit`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, wfunOrOpts?: RobustWeightFunction | RobustFitOptions, tuneArg?: number, constArg?: 'on' | 'off'): RobustFitResult`
-- [`rotatefactors`](statistics.md) · function · `(AInput: NativeMatrixInput<number[][]>, options?: RotateFactorsOptions): RotateFactorsResult`
-- [`SemanticImport`](statistics.md) · function · `(text: string, opts?: SemanticImportOptions): SemanticImportResult`
-- [`SequenceCases`](statistics.md) · function · `(list: string, pattern: string | RegExp | RegularExpressionObject, opts?: SequenceMatchOptions): string[]`
-- [`SequenceCount`](statistics.md) · function · `<T>(list: string | readonly T[], subseq: string | readonly T[], opts?: SequenceCountOptions): number`
-- [`SequencePosition`](statistics.md) · function · `<T>(list: string | readonly T[], pattern: string | readonly T[] | RegExp | RegularExpressionObject | ((window: readonly T[]) => boolean), opts?: SequenceMatchOptions): [number, number][]`
-- [`ServiceExecute`](statistics.md) · function · `(service: string | { name: string; execute: ServiceHandler; }, request: string, params?: Readonly<Record<string, unknown>>): unknown`
-- [`SignificanceLevel`](statistics.md) · function · `(alpha?: number): SignificanceLevelSpec`
-- [`SmithWatermanSimilarity`](statistics.md) · function · `(a: string | readonly unknown[], b: string | readonly unknown[], opts?: SmithWatermanOptions & { returnAlignment?: false; }): number`
-- [`SmoothPointDensity`](statistics.md) · function · `(points: SpatialPointCloud, bandwidth?: number): SmoothPointDensityResult`
-- [`SortBy`](statistics.md) · function · `<T>(list: readonly T[], fnOrFns: ((item: T, index: number) => unknown) | readonly ((item: T, index: number) => unknown)[], comparator?: (a: unknown, b: unknown) => number): T[]`
-- [`SpatialEstimate`](statistics.md) · function · `(points: SpatialPointCloud, values: SmoothNumericSeq, query: number | readonly number[] | readonly (readonly number[])[], opts?: SpatialEstimateOptions): number | number[]`
-- [`SpatialEstimatorFunction`](statistics.md) · function · `(points: SpatialPointCloud, values: SmoothNumericSeq, opts?: SpatialEstimateOptions): SpatialEstimatorObject`
-- [`SpatialJ`](statistics.md) · function · `(points: SpatialPointCloud, r: number, opts?: SpatialJOptions): number`
-- [`SpatialMedian`](statistics.md) · function · `(points: NumericSequence, opts?: SpatialMedianOptions): number`
-- [`SpatialNoiseLevel`](statistics.md) · function · `(nugget?: number | 'Automatic'): SpatialNoiseLevelSpec`
-- [`SpatialTrendFunction`](statistics.md) · function · `(spec?: SpatialTrendName | ((point: readonly number[]) => number[])): SpatialTrendSpec`
-- [`spectralClustering`](statistics.md) · function · `(input: number[][], k: number, opts?: { maxIter?: number; } | undefined): number[]`
-- [`sphericityEpsilon`](statistics.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): SphericityEpsilonResult`
-- [`stepwisefit`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseFitOptions): StepwiseFitResult`
-- [`stepwiseglm`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseGlmOptions): GeneralizedLinearModelObject`
-- [`stepwiselm`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseLmOptions): LinearModelObject`
-- [`StrataVariables`](statistics.md) · function · `(variables: number | string | readonly (number | string)[]): StrataVariablesSpec`
-- [`supsmooth`](statistics.md) · function · `(vx: SmoothNumericSeq, vy: SmoothNumericSeq, opts?: SupSmoothOptions): number[]`
-- [`SystemModel`](statistics.md) · function · `(spec: SystemModelSpec): SystemModelObject`
-- [`TakeLargest`](statistics.md) · function · `<T = number>(list: readonly T[] | ArrayLike<T>, n: number, opts?: TakeLargestOptions<T>): T[]`
-- [`testDeviance`](statistics.md) · function · `(model: DevianceTestModelInput, nullModel?: DevianceTestModelInput): DevianceTestResult`
-- [`TimeSeries`](statistics.md) · function · `(dataOrTimes: readonly (readonly [number, number])[] | NumericSequence, valuesOrOpts?: NumericSequence | TimeSeriesOptions, opts?: TimeSeriesOptions): TimeSeriesObject`
-- [`TimeSeriesForecast`](statistics.md) · function · `(series: NumericSequence | SeriesRecord, steps: number, opts?: TimeSeriesForecastOptions): TimeSeriesForecastResult`
-- [`TimeSeriesModelFit`](statistics.md) · function · `(seriesInput: ScientificVector, options?: TimeSeriesModelFitOptions): TimeSeriesModelFitObject`
-- [`varianceComponent`](statistics.md) · function · `(groupsOrY: readonly Vec[] | Vec | VectorMatrix, groupLabelsOrOpts?: readonly FactorLabel[] | VarianceComponentOptions, optsArg?: VarianceComponentOptions): VarianceComponentResult`
-- [`VariogramModel`](statistics.md) · function · `(type?: VariogramType, params?: VariogramParams): VariogramModelObject`
-- [`wilksWTest`](statistics.md) · function · `(groups: readonly NativeMatrixInput<readonly (readonly number[])[]>[]): MultivariateStatDetail`
-- [`x2fx`](statistics.md) · function · `(XInput: NativeMatrixInput<number[][]>, model?: DesignModelSpec): number[][]`
+- [`ridge`](../reference/functions/statistics/statistical-models/p-r/ridge.md) · function · `(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, alpha: number, opts?: RidgeOptions): RegularizedRegressionResult`
+- [`robustfit`](../reference/functions/statistics/statistical-models/p-r/robustfit.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, wfunOrOpts?: RobustWeightFunction | RobustFitOptions, tuneArg?: number, constArg?: 'on' | 'off'): RobustFitResult`
+- [`rotatefactors`](../reference/functions/statistics/statistical-models/p-r/rotatefactors.md) · function · `(AInput: NativeMatrixInput<number[][]>, options?: RotateFactorsOptions): RotateFactorsResult`
+- [`SemanticImport`](../reference/functions/statistics/statistical-models/s/SemanticImport.md) · function · `(text: string, opts?: SemanticImportOptions): SemanticImportResult`
+- [`SequenceCases`](../reference/functions/statistics/statistical-models/s/SequenceCases.md) · function · `(list: string, pattern: string | RegExp | RegularExpressionObject, opts?: SequenceMatchOptions): string[]`
+- [`SequenceCount`](../reference/functions/statistics/statistical-models/s/SequenceCount.md) · function · `<T>(list: string | readonly T[], subseq: string | readonly T[], opts?: SequenceCountOptions): number`
+- [`SequencePosition`](../reference/functions/statistics/statistical-models/s/SequencePosition.md) · function · `<T>(list: string | readonly T[], pattern: string | readonly T[] | RegExp | RegularExpressionObject | ((window: readonly T[]) => boolean), opts?: SequenceMatchOptions): [number, number][]`
+- [`ServiceExecute`](../reference/functions/statistics/statistical-models/s/ServiceExecute.md) · function · `(service: string | { name: string; execute: ServiceHandler; }, request: string, params?: Readonly<Record<string, unknown>>): unknown`
+- [`SignificanceLevel`](../reference/functions/statistics/statistical-models/s/SignificanceLevel.md) · function · `(alpha?: number): SignificanceLevelSpec`
+- [`SmithWatermanSimilarity`](../reference/functions/statistics/statistical-models/s/SmithWatermanSimilarity.md) · function · `(a: string | readonly unknown[], b: string | readonly unknown[], opts?: SmithWatermanOptions & { returnAlignment?: false; }): number`
+- [`SmoothPointDensity`](../reference/functions/statistics/statistical-models/s/SmoothPointDensity.md) · function · `(points: SpatialPointCloud, bandwidth?: number): SmoothPointDensityResult`
+- [`SortBy`](../reference/functions/statistics/statistical-models/s/SortBy.md) · function · `<T>(list: readonly T[], fnOrFns: ((item: T, index: number) => unknown) | readonly ((item: T, index: number) => unknown)[], comparator?: (a: unknown, b: unknown) => number): T[]`
+- [`SpatialEstimate`](../reference/functions/statistics/statistical-models/s/SpatialEstimate.md) · function · `(points: SpatialPointCloud, values: SmoothNumericSeq, query: number | readonly number[] | readonly (readonly number[])[], opts?: SpatialEstimateOptions): number | number[]`
+- [`SpatialEstimatorFunction`](../reference/functions/statistics/statistical-models/s/SpatialEstimatorFunction.md) · function · `(points: SpatialPointCloud, values: SmoothNumericSeq, opts?: SpatialEstimateOptions): SpatialEstimatorObject`
+- [`SpatialJ`](../reference/functions/statistics/statistical-models/s/SpatialJ.md) · function · `(points: SpatialPointCloud, r: number, opts?: SpatialJOptions): number`
+- [`SpatialMedian`](../reference/functions/statistics/statistical-models/s/SpatialMedian.md) · function · `(points: NumericSequence, opts?: SpatialMedianOptions): number`
+- [`SpatialNoiseLevel`](../reference/functions/statistics/statistical-models/s/SpatialNoiseLevel.md) · function · `(nugget?: number | 'Automatic'): SpatialNoiseLevelSpec`
+- [`SpatialTrendFunction`](../reference/functions/statistics/statistical-models/s/SpatialTrendFunction.md) · function · `(spec?: SpatialTrendName | ((point: readonly number[]) => number[])): SpatialTrendSpec`
+- [`spectralClustering`](../reference/functions/statistics/statistical-models/s/spectralClustering.md) · function · `(input: number[][], k: number, opts?: { maxIter?: number; } | undefined): number[]`
+- [`sphericityEpsilon`](../reference/functions/statistics/statistical-models/s/sphericityEpsilon.md) · function · `(rmOrData: RepeatedMeasuresModel | NativeMatrixInput<readonly (readonly number[])[]>, contrast?: readonly (readonly number[])[]): SphericityEpsilonResult`
+- [`stepwisefit`](../reference/functions/statistics/statistical-models/s/stepwisefit.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseFitOptions): StepwiseFitResult`
+- [`stepwiseglm`](../reference/functions/statistics/statistical-models/s/stepwiseglm.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseGlmOptions): GeneralizedLinearModelObject`
+- [`stepwiselm`](../reference/functions/statistics/statistical-models/s/stepwiselm.md) · function · `(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, options?: StepwiseLmOptions): LinearModelObject`
+- [`StrataVariables`](../reference/functions/statistics/statistical-models/s/StrataVariables.md) · function · `(variables: number | string | readonly (number | string)[]): StrataVariablesSpec`
+- [`supsmooth`](../reference/functions/statistics/statistical-models/s/supsmooth.md) · function · `(vx: SmoothNumericSeq, vy: SmoothNumericSeq, opts?: SupSmoothOptions): number[]`
+- [`SystemModel`](../reference/functions/statistics/statistical-models/s/SystemModel.md) · function · `(spec: SystemModelSpec): SystemModelObject`
+- [`TakeLargest`](../reference/functions/statistics/statistical-models/t-x/TakeLargest.md) · function · `<T = number>(list: readonly T[] | ArrayLike<T>, n: number, opts?: TakeLargestOptions<T>): T[]`
+- [`testDeviance`](../reference/functions/statistics/statistical-models/t-x/testDeviance.md) · function · `(model: DevianceTestModelInput, nullModel?: DevianceTestModelInput): DevianceTestResult`
+- [`TimeSeries`](../reference/functions/statistics/statistical-models/t-x/TimeSeries.md) · function · `(dataOrTimes: readonly (readonly [number, number])[] | NumericSequence, valuesOrOpts?: NumericSequence | TimeSeriesOptions, opts?: TimeSeriesOptions): TimeSeriesObject`
+- [`TimeSeriesForecast`](../reference/functions/statistics/statistical-models/t-x/TimeSeriesForecast.md) · function · `(series: NumericSequence | SeriesRecord, steps: number, opts?: TimeSeriesForecastOptions): TimeSeriesForecastResult`
+- [`TimeSeriesModelFit`](../reference/functions/statistics/statistical-models/t-x/TimeSeriesModelFit.md) · function · `(seriesInput: ScientificVector, options?: TimeSeriesModelFitOptions): TimeSeriesModelFitObject`
+- [`varianceComponent`](../reference/functions/statistics/statistical-models/t-x/varianceComponent.md) · function · `(groupsOrY: readonly Vec[] | Vec | VectorMatrix, groupLabelsOrOpts?: readonly FactorLabel[] | VarianceComponentOptions, optsArg?: VarianceComponentOptions): VarianceComponentResult`
+- [`VariogramModel`](../reference/functions/statistics/statistical-models/t-x/VariogramModel.md) · function · `(type?: VariogramType, params?: VariogramParams): VariogramModelObject`
+- [`wilksWTest`](../reference/functions/statistics/statistical-models/t-x/wilksWTest.md) · function · `(groups: readonly NativeMatrixInput<readonly (readonly number[])[]>[]): MultivariateStatDetail`
+- [`x2fx`](../reference/functions/statistics/statistical-models/t-x/x2fx.md) · function · `(XInput: NativeMatrixInput<number[][]>, model?: DesignModelSpec): number[][]`
 
 ### stochastic-processes (103)
 
-- [`AdjustTimeSeriesForecast`](statistics.md) · function · `(modelOrForecast: LinearTimeSeriesProcess | AdjustedForecastResult, newData: SeriesInput<number>, steps?: number): AdjustedForecastResult`
-- [`ARCHProcess`](statistics.md) · function · `(kappa: number, alpha: readonly number[], init?: readonly number[]): ARCHProcessSpec`
-- [`ARIMAProcess`](statistics.md) · function · `(a: readonly number[], d: number, b: readonly number[], v: number, init?: readonly number[]): ARIMAProcessSpec`
-- [`ARMAProcess`](statistics.md) · function · `(a: readonly number[], b: readonly number[], v: number, init?: readonly number[]): ARMAProcessSpec`
-- [`ARProcess`](statistics.md) · function · `(a: readonly number[], v: number, init?: readonly number[]): ARProcessSpec`
-- [`BernoulliProcess`](statistics.md) · function · `(p: number): BernoulliProcessSpec`
-- [`BinomialPointProcess`](statistics.md) · function · `(n: number, region: SpatialRegion): BinomialPointProcessSpec`
-- [`BinomialProcess`](statistics.md) · function · `(p: number): BinomialProcessSpec`
-- [`BrownianBridgeProcess`](statistics.md) · function · `(): BrownianBridgeProcessSpec`
-- [`CastColumns`](statistics.md) · function · `<T extends TabularData>(table: T, casts: Readonly<Record<string, ColumnCastTarget>> | readonly (readonly [string, ColumnCastTarget])[]): T`
-- [`CauchyPointProcess`](statistics.md) · function · `(mu: number, lambda: number, b: number, d?: number): CauchyPointProcessSpec`
-- [`CompoundPoissonProcess`](statistics.md) · function · `(lambda: number, jumpDist: DistLike): CompoundPoissonProcessSpec`
-- [`CompoundRenewalProcess`](statistics.md) · function · `(renewalDist: DistLike, jumpDist: DistLike): CompoundRenewalProcessSpec`
-- [`ContinuousMarkovProcess`](statistics.md) · function · `(init: number | readonly number[], generatorOrJumpMatrix: readonly (readonly number[])[], ratesOrStateValues?: readonly number[], stateValuesArg?: readonly number[]): ContinuousMarkovProcessSpec`
-- [`CoxIngersollRossProcess`](statistics.md) · function · `(mu: number, sigma: number, theta: number, x0?: number): CoxIngersollRossProcessSpec`
-- [`Databin`](statistics.md) · function · `(idOrBin: string | DatabinData<Record<string, unknown>>, entriesOrRange?: readonly DatabinEntry<Record<string, unknown>>[] | DatabinRangeSpec, keys?: readonly string[]): DatabinData<Record<string, unknown>>`
-- [`DiggleGatesPointProcess`](statistics.md) · function · `(mu: number, rho: number, d?: number): DiggleGatesPointProcessSpec`
-- [`DiggleGrattonPointProcess`](statistics.md) · function · `(mu: number, kappa: number, delta: number, rho: number, d?: number): DiggleGrattonPointProcessSpec`
-- [`DiscreteMarkovProcess`](statistics.md) · function · `(init: number | readonly number[], transitionMatrix: readonly (readonly number[])[], stateValues?: readonly number[]): DiscreteMarkovProcessSpec`
-- [`ErlangB`](statistics.md) · function · `(c: number, a: number): number`
-- [`ErlangC`](statistics.md) · function · `(c: number, a: number): number`
-- [`EstimatedPointProcess`](statistics.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, processSpec: SpatialPointProcess | SpatialPointProcess['kind'], opts?: PointProcessEstimationOptions): SpatialPointProcess`
-- [`EstimatedProcess`](statistics.md) · function · `(data: SeriesInput<number>, processSpec: AnyStochasticProcess | AnyStochasticProcess['kind'], opts?: ProcessEstimationOptions): AnyStochasticProcess`
-- [`EventSeriesAccumulate`](statistics.md) · function · `(series: SeriesInput<number>, reducer?: (accumulator: number, current: number, timestamp: number) => number): EventSeriesData<number>`
-- [`EventSeriesLookup`](statistics.md) · function · `<V = number>(series: SeriesInput<V>, queryTime: number | Date | string, opts?: EventSeriesLookupOptions<V>): V | readonly [number, V] | undefined`
-- [`EventSeriesQ`](statistics.md) · type-guard · `(x: unknown): x is EventSeriesData<unknown>`
-- [`FARIMAProcess`](statistics.md) · function · `(a: readonly number[], d: number, b: readonly number[], v: number, init?: readonly number[]): FARIMAProcessSpec`
-- [`FindAstroEvent`](statistics.md) · function · `(eventType: AstroEventType, startDate: Date | string | number, opts?: FindAstroEventOptions): AstroEventResult | readonly AstroEventResult[]`
-- [`FindHiddenMarkovStates`](statistics.md) · function · `(observations: readonly (number | string)[], hmm: HiddenMarkovProcessSpec, method?: 'Viterbi' | 'PosteriorDecoding' | 'Posterior'): number[]`
-- [`FindPointProcessParameters`](statistics.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, processSpec: SpatialPointProcess | SpatialPointProcess['kind'], opts?: PointProcessEstimationOptions): FindPointProcessParametersResult`
-- [`FindProcessParameters`](statistics.md) · function · `(data: SeriesInput<number>, processSpec: AnyStochasticProcess | AnyStochasticProcess['kind'], opts?: ProcessEstimationOptions): FindProcessParametersResult`
-- [`FractionalBrownianMotionProcess`](statistics.md) · function · `(h: number): FractionalBrownianMotionProcessSpec`
-- [`FractionalGaussianNoiseProcess`](statistics.md) · function · `(h: number): FractionalGaussianNoiseProcessSpec`
-- [`GARCHProcess`](statistics.md) · function · `(kappa: number, alpha: readonly number[], beta: readonly number[], init?: readonly number[]): GARCHProcessSpec`
-- [`GeometricBrownianMotionProcess`](statistics.md) · function · `(mu: number, sigma: number, x0?: number): GeometricBrownianMotionProcessSpec`
-- [`GibbsPointProcess`](statistics.md) · function · `(spec: GibbsPointProcessInput, d?: number): GibbsPointProcessSpec`
-- [`HardcorePointProcess`](statistics.md) · function · `(mu: number, rh: number, d?: number): HardcorePointProcessSpec`
-- [`HiddenMarkovProcess`](statistics.md) · function · `(init: number | readonly number[], transitionMatrix: readonly (readonly number[])[], emissions: readonly (readonly number[])[] | readonly DistLike[], opts?: { readonly symbols?: readonly (number | string)[]; }): HiddenMarkovProcessSpec`
-- [`hmmdecode`](statistics.md) · function · `(seq: readonly (number | string)[], trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMOptions): HMMDecodeResult`
-- [`hmmestimate`](statistics.md) · function · `(seq: readonly (number | string)[], states: readonly (number | string)[], opts?: HMMEstimateOptions): HMMEstimateResult`
-- [`hmmgenerate`](statistics.md) · function · `(length: number, trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMGenerateOptions): HMMGenerateResult<number | string, number | string>`
-- [`hmmtrain`](statistics.md) · function · `(seqs: readonly (number | string)[] | readonly (readonly (number | string)[])[], transGuess: readonly (readonly number[])[], emisGuess: readonly (readonly number[])[], opts?: HMMTrainOptions): HMMTrainResult`
-- [`hmmviterbi`](statistics.md) · function · `(seq: readonly (number | string)[], trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMOptions): (number | string)[]`
-- [`HolidayCalendar`](statistics.md) · function · `(calendarSpec?: 'UnitedStates' | 'US' | 'NYSE' | 'UnitedKingdom' | 'UK' | 'TARGET' | 'EU' | 'None' | readonly (Date | string | number)[] | ((date: Date) => boolean)): HolidayCalendarSpec`
-- [`InhomogeneousPoissonPointProcess`](statistics.md) · function · `(muFn: (x: readonly number[]) => number, d?: number, maxIntensity?: number): InhomogeneousPoissonPointProcessSpec`
-- [`InhomogeneousPoissonProcess`](statistics.md) · function · `(lambdaFn: (t: number) => number, t0?: number): InhomogeneousPoissonProcessSpec`
-- [`ItoProcess`](statistics.md) · function · `(spec: SDESpecOptions): ItoProcessSpec`
-- [`KalmanFilter`](statistics.md) · function · `(modelInput: KalmanStateSpaceModel | LinearTimeSeriesProcess, measurements: readonly (number | readonly number[])[] | SeriesInput<number>, opts?: KalmanFilterOptions): KalmanFilterResult`
-- [`MAProcess`](statistics.md) · function · `(b: readonly number[], v: number, init?: readonly number[]): MAProcessSpec`
-- [`MarkovProcessProperties`](statistics.md) · function · `(process: DiscreteMarkovProcessSpec | ContinuousMarkovProcessSpec): MarkovProcessPropertiesResult`
-- [`MaternPointProcess`](statistics.md) · function · `(mu: number, lambda: number, rm: number, d?: number): MaternPointProcessSpec`
-- [`MergingFunction`](statistics.md) · function · `(spec?: 'mean' | 'sum' | 'min' | 'max' | 'median' | 'count'): MergingFunctionSpec<number, number>`
-- [`MinimumTimeIncrement`](statistics.md) · function · `(input: SeriesInput<unknown> | readonly (number | Date)[]): number`
-- [`MovingMap`](statistics.md) · function · `<V = number, R = number>(fn: ((windowValues: readonly V[], windowTimestamps: readonly number[]) => R) | Readonly<Record<string, (windowValues: readonly V[], windowTimestamps: readonly number[]) => R>>, series: SeriesInput<V>, windowSpec:...`
-- [`NeymanScottPointProcess`](statistics.md) · function · `(mu: number, lambda: number, clusterDist: DistLike, d?: number): NeymanScottPointProcessSpec`
-- [`OrnsteinUhlenbeckProcess`](statistics.md) · function · `(mu: number, sigma: number, theta: number, x0?: number): OrnsteinUhlenbeckProcessSpec`
-- [`PenttinenPointProcess`](statistics.md) · function · `(mu: number, gamma: number, rp: number, d?: number): PenttinenPointProcessSpec`
-- [`PivotToColumns`](statistics.md) · function · `<T extends TabularData>(table: T, keyCol: string, valueCol: string, opts?: PivotToColumnsOptions): T`
-- [`PointProcessEstimator`](statistics.md) · function · `(method?: PointProcessEstimatorMethod, opts?: { readonly rMax?: number; readonly gridSize?: number; readonly numRadii?: number; }): PointProcessEstimatorSpec`
-- [`PointProcessFitTest`](statistics.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, process?: SpatialPointProcess, opts?: PointProcessFitTestOptions): PointProcessFitTestResult`
-- [`PointProcessParameterAssumptions`](statistics.md) · function · `(procOrKind: SpatialPointProcess | SpatialPointProcess['kind']): PointProcessParameterAssumptionsResult`
-- [`PointProcessParameterQ`](statistics.md) · function · `(proc: unknown): boolean`
-- [`PoissonPointProcess`](statistics.md) · function · `(mu: number, d?: number): PoissonPointProcessSpec`
-- [`PoissonProcess`](statistics.md) · function · `(mu: number): PoissonProcessSpec`
-- [`PowerSpectralDensity`](statistics.md) · function · `(source: SpectralProcess | SeriesInput<number>, omega: number, opts?: PowerSpectralDensityOptions): number`
-- [`ProcessParameterAssumptions`](statistics.md) · function · `(procOrKind: StochasticProcessRef | AnyStochasticProcess['kind']): ProcessParameterAssumptionsResult`
-- [`ProcessParameterQ`](statistics.md) · function · `(proc: unknown): boolean`
-- [`QueueingNetworkProcess`](statistics.md) · function · `(gamma: readonly number[], routingMatrix: readonly (readonly number[])[], mu: readonly number[], c?: readonly number[], totalJobs?: number): QueueingNetworkProcessSpec`
-- [`QueueingProcess`](statistics.md) · function · `(arrival: number | DistLike, service: number | DistLike, c?: number, k?: number, m?: number): QueueingProcessSpec`
-- [`QueueProperties`](statistics.md) · function · `(qproc: QueueingProcessSpec): SingleQueuePropertiesResult`
-- [`RandomFunction`](statistics.md) · function · `(process: SpatialPointProcess, region: SpatialRegion, nConfigsOrOpts?: number | RandomFunctionOptions, opts?: RandomFunctionOptions): SpatialPointData | readonly SpatialPointData[]`
-- [`RandomWalkProcess`](statistics.md) · function · `(p?: number, q?: number): RandomWalkProcessSpec`
-- [`RegularlySampledQ`](statistics.md) · function · `(input: unknown, tol?: number): boolean`
-- [`RenameColumns`](statistics.md) · function · `<T extends TabularData>(table: T, mapping: Readonly<Record<string, string>> | readonly (readonly [string, string])[] | readonly string[]): T`
-- [`RenewalProcess`](statistics.md) · function · `(renewalDist: DistLike): RenewalProcessSpec`
-- [`ResamplingMethod`](statistics.md) · function · `(method?: 'Linear' | 'Interpolation' | 'Constant' | 'HoldFromLeft' | 'HoldFromRight' | 'Nearest' | 'Spline' | 'ConstantValue', opts?: { readonly order?: number; readonly fillValue?: number; }): ResamplingMethodSpec`
-- [`SARIMAProcess`](statistics.md) · function · `(a: readonly number[], d: number, b: readonly number[], seasonal: SARIMASeasonalInput, v: number, init?: readonly number[]): SARIMAProcessSpec`
-- [`SARMAProcess`](statistics.md) · function · `(a: readonly number[], b: readonly number[], seasonal: SARMASeasonalInput, v: number, init?: readonly number[]): SARMAProcessSpec`
-- [`StratonovichProcess`](statistics.md) · function · `(spec: SDESpecOptions): StratonovichProcessSpec`
-- [`StraussHardcorePointProcess`](statistics.md) · function · `(mu: number, gamma: number, rh: number, rs: number, d?: number): StraussHardcorePointProcessSpec`
-- [`StraussPointProcess`](statistics.md) · function · `(mu: number, gamma: number, rs: number, d?: number): StraussPointProcessSpec`
-- [`TelegraphProcess`](statistics.md) · function · `(rate: number, x0?: 1 | -1 | 'stationary'): TelegraphProcessSpec`
-- [`ThomasPointProcess`](statistics.md) · function · `(mu: number, lambda: number, sigma: number, d?: number): ThomasPointProcessSpec`
-- [`TimeObservationWindow`](statistics.md) · function · `(startOrSeries: number | Date | string | SeriesInput<unknown>, end?: number | Date | string, opts?: { readonly includeStart?: boolean; readonly includeEnd?: boolean; }): TimeObservationWindowSpec`
-- [`TimeSeriesAggregate`](statistics.md) · function · `(series: SeriesInput<number>, windowWidth: number, aggregator?: MergingStrategyName | MergingFunctionSpec<number, number> | ((values: readonly number[]) => number), opts?: TimeSeriesAggregateOptions): TimeSeriesData<number>`
-- [`TimeSeriesEvents`](statistics.md) · function · `<V = number>(series: SeriesInput<V>, criterion: ((value: V, time: number, index: number) => boolean) | TimeSeriesEventThreshold, transformFn?: (value: V, time: number) => V): EventSeriesData<V>`
-- [`TimeSeriesInsert`](statistics.md) · function · `<V = number>(series: SeriesInput<V>, insertion: readonly [number | Date | string, V] | readonly (readonly [number | Date | string, V])[] | TimeSeriesData<V> | EventSeriesData<V>, mergingFn?: MergingStrategyName | MergingFunctionSpec<V, V...`
-- [`TimeSeriesInvertibility`](statistics.md) · function · `(processOrMaCoeffs: LinearTimeSeriesProcess | readonly number[]): boolean`
-- [`TimeSeriesMap`](statistics.md) · function · `<V, W>(f: (value: V) => W, series: TemporalData<V>): TemporalData<W>`
-- [`TimeSeriesMapThread`](statistics.md) · function · `<V, W, A = unknown>(f: (time: number, value: V, ...extra: A[]) => W, series: TemporalData<V>, lists?: readonly (readonly A[])[]): TemporalData<W>`
-- [`TimeSeriesQ`](statistics.md) · type-guard · `(x: unknown): x is TimeSeriesData<unknown>`
-- [`TimeSeriesRescale`](statistics.md) · function · `<V>(series: TemporalData<V>, range: readonly [TimeBound, TimeBound]): TemporalData<V>`
-- [`TimeSeriesShift`](statistics.md) · function · `<V>(series: TemporalData<V>, shift: number): TemporalData<V>`
-- [`TimeSeriesThread`](statistics.md) · function · `<W>(f: (values: number[]) => W, seriesList: readonly SeriesInput<number>[], options?: TimeSeriesThreadOptions): TimedSeriesData<W>`
-- [`TimeSeriesWindow`](statistics.md) · function · `<V>(series: TemporalData<V>, window: readonly [TimeBound, TimeBound] | TimeObservationWindowSpec | WindowDaySpec, options?: TimeSeriesWindowOptions): TemporalData<V>`
-- [`ToInvertibleTimeSeries`](statistics.md) · function · `<P extends LinearTimeSeriesProcess>(process: P): P`
-- [`TransformAnomalies`](statistics.md) · function · `(data: readonly number[] | Float64Array, transform: AnomalyTransform, detector?: AnomalyDetector, options?: TransformSeedOptions): number[]`
-- [`TransformedProcess`](statistics.md) · function · `(transform: (...args: number[]) => number, processes: StochasticProcessRef | readonly StochasticProcessRef[]): TransformedProcessSpec`
-- [`TransformMissing`](statistics.md) · function · `<T>(data: readonly T[] | Float64Array, method: TransformMissingMethod, options?: TransformSeedOptions): T[]`
-- [`VarianceGammaPointProcess`](statistics.md) · function · `(mu: number, lambda: number, alpha: number, beta: number, d?: number): VarianceGammaPointProcessSpec`
-- [`WeakStationarity`](statistics.md) · function · `(process: AnyStochasticProcess): boolean`
-- [`WhiteNoiseProcess`](statistics.md) · function · `(spec?: number | DistLike): WhiteNoiseProcessSpec`
-- [`WienerProcess`](statistics.md) · function · `(mu?: number, sigma?: number, x0?: number): WienerProcessSpec`
+- [`AdjustTimeSeriesForecast`](../reference/functions/statistics/stochastic-processes/a-d/AdjustTimeSeriesForecast.md) · function · `(modelOrForecast: LinearTimeSeriesProcess | AdjustedForecastResult, newData: SeriesInput<number>, steps?: number): AdjustedForecastResult`
+- [`ARCHProcess`](../reference/functions/statistics/stochastic-processes/a-d/ARCHProcess.md) · function · `(kappa: number, alpha: readonly number[], init?: readonly number[]): ARCHProcessSpec`
+- [`ARIMAProcess`](../reference/functions/statistics/stochastic-processes/a-d/ARIMAProcess.md) · function · `(a: readonly number[], d: number, b: readonly number[], v: number, init?: readonly number[]): ARIMAProcessSpec`
+- [`ARMAProcess`](../reference/functions/statistics/stochastic-processes/a-d/ARMAProcess.md) · function · `(a: readonly number[], b: readonly number[], v: number, init?: readonly number[]): ARMAProcessSpec`
+- [`ARProcess`](../reference/functions/statistics/stochastic-processes/a-d/ARProcess.md) · function · `(a: readonly number[], v: number, init?: readonly number[]): ARProcessSpec`
+- [`BernoulliProcess`](../reference/functions/statistics/stochastic-processes/a-d/BernoulliProcess.md) · function · `(p: number): BernoulliProcessSpec`
+- [`BinomialPointProcess`](../reference/functions/statistics/stochastic-processes/a-d/BinomialPointProcess.md) · function · `(n: number, region: SpatialRegion): BinomialPointProcessSpec`
+- [`BinomialProcess`](../reference/functions/statistics/stochastic-processes/a-d/BinomialProcess.md) · function · `(p: number): BinomialProcessSpec`
+- [`BrownianBridgeProcess`](../reference/functions/statistics/stochastic-processes/a-d/BrownianBridgeProcess.md) · function · `(): BrownianBridgeProcessSpec`
+- [`CastColumns`](../reference/functions/statistics/stochastic-processes/a-d/CastColumns.md) · function · `<T extends TabularData>(table: T, casts: Readonly<Record<string, ColumnCastTarget>> | readonly (readonly [string, ColumnCastTarget])[]): T`
+- [`CauchyPointProcess`](../reference/functions/statistics/stochastic-processes/a-d/CauchyPointProcess.md) · function · `(mu: number, lambda: number, b: number, d?: number): CauchyPointProcessSpec`
+- [`CompoundPoissonProcess`](../reference/functions/statistics/stochastic-processes/a-d/CompoundPoissonProcess.md) · function · `(lambda: number, jumpDist: DistLike): CompoundPoissonProcessSpec`
+- [`CompoundRenewalProcess`](../reference/functions/statistics/stochastic-processes/a-d/CompoundRenewalProcess.md) · function · `(renewalDist: DistLike, jumpDist: DistLike): CompoundRenewalProcessSpec`
+- [`ContinuousMarkovProcess`](../reference/functions/statistics/stochastic-processes/a-d/ContinuousMarkovProcess.md) · function · `(init: number | readonly number[], generatorOrJumpMatrix: readonly (readonly number[])[], ratesOrStateValues?: readonly number[], stateValuesArg?: readonly number[]): ContinuousMarkovProcessSpec`
+- [`CoxIngersollRossProcess`](../reference/functions/statistics/stochastic-processes/a-d/CoxIngersollRossProcess.md) · function · `(mu: number, sigma: number, theta: number, x0?: number): CoxIngersollRossProcessSpec`
+- [`Databin`](../reference/functions/statistics/stochastic-processes/a-d/Databin.md) · function · `(idOrBin: string | DatabinData<Record<string, unknown>>, entriesOrRange?: readonly DatabinEntry<Record<string, unknown>>[] | DatabinRangeSpec, keys?: readonly string[]): DatabinData<Record<string, unknown>>`
+- [`DiggleGatesPointProcess`](../reference/functions/statistics/stochastic-processes/a-d/DiggleGatesPointProcess.md) · function · `(mu: number, rho: number, d?: number): DiggleGatesPointProcessSpec`
+- [`DiggleGrattonPointProcess`](../reference/functions/statistics/stochastic-processes/a-d/DiggleGrattonPointProcess.md) · function · `(mu: number, kappa: number, delta: number, rho: number, d?: number): DiggleGrattonPointProcessSpec`
+- [`DiscreteMarkovProcess`](../reference/functions/statistics/stochastic-processes/a-d/DiscreteMarkovProcess.md) · function · `(init: number | readonly number[], transitionMatrix: readonly (readonly number[])[], stateValues?: readonly number[]): DiscreteMarkovProcessSpec`
+- [`ErlangB`](../reference/functions/statistics/stochastic-processes/e-h/ErlangB.md) · function · `(c: number, a: number): number`
+- [`ErlangC`](../reference/functions/statistics/stochastic-processes/e-h/ErlangC.md) · function · `(c: number, a: number): number`
+- [`EstimatedPointProcess`](../reference/functions/statistics/stochastic-processes/e-h/EstimatedPointProcess.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, processSpec: SpatialPointProcess | SpatialPointProcess['kind'], opts?: PointProcessEstimationOptions): SpatialPointProcess`
+- [`EstimatedProcess`](../reference/functions/statistics/stochastic-processes/e-h/EstimatedProcess.md) · function · `(data: SeriesInput<number>, processSpec: AnyStochasticProcess | AnyStochasticProcess['kind'], opts?: ProcessEstimationOptions): AnyStochasticProcess`
+- [`EventSeriesAccumulate`](../reference/functions/statistics/stochastic-processes/e-h/EventSeriesAccumulate.md) · function · `(series: SeriesInput<number>, reducer?: (accumulator: number, current: number, timestamp: number) => number): EventSeriesData<number>`
+- [`EventSeriesLookup`](../reference/functions/statistics/stochastic-processes/e-h/EventSeriesLookup.md) · function · `<V = number>(series: SeriesInput<V>, queryTime: number | Date | string, opts?: EventSeriesLookupOptions<V>): V | readonly [number, V] | undefined`
+- [`EventSeriesQ`](../reference/functions/statistics/stochastic-processes/e-h/EventSeriesQ.md) · type-guard · `(x: unknown): x is EventSeriesData<unknown>`
+- [`FARIMAProcess`](../reference/functions/statistics/stochastic-processes/e-h/FARIMAProcess.md) · function · `(a: readonly number[], d: number, b: readonly number[], v: number, init?: readonly number[]): FARIMAProcessSpec`
+- [`FindAstroEvent`](../reference/functions/statistics/stochastic-processes/e-h/FindAstroEvent.md) · function · `(eventType: AstroEventType, startDate: Date | string | number, opts?: FindAstroEventOptions): AstroEventResult | readonly AstroEventResult[]`
+- [`FindHiddenMarkovStates`](../reference/functions/statistics/stochastic-processes/e-h/FindHiddenMarkovStates.md) · function · `(observations: readonly (number | string)[], hmm: HiddenMarkovProcessSpec, method?: 'Viterbi' | 'PosteriorDecoding' | 'Posterior'): number[]`
+- [`FindPointProcessParameters`](../reference/functions/statistics/stochastic-processes/e-h/FindPointProcessParameters.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, processSpec: SpatialPointProcess | SpatialPointProcess['kind'], opts?: PointProcessEstimationOptions): FindPointProcessParametersResult`
+- [`FindProcessParameters`](../reference/functions/statistics/stochastic-processes/e-h/FindProcessParameters.md) · function · `(data: SeriesInput<number>, processSpec: AnyStochasticProcess | AnyStochasticProcess['kind'], opts?: ProcessEstimationOptions): FindProcessParametersResult`
+- [`FractionalBrownianMotionProcess`](../reference/functions/statistics/stochastic-processes/e-h/FractionalBrownianMotionProcess.md) · function · `(h: number): FractionalBrownianMotionProcessSpec`
+- [`FractionalGaussianNoiseProcess`](../reference/functions/statistics/stochastic-processes/e-h/FractionalGaussianNoiseProcess.md) · function · `(h: number): FractionalGaussianNoiseProcessSpec`
+- [`GARCHProcess`](../reference/functions/statistics/stochastic-processes/e-h/GARCHProcess.md) · function · `(kappa: number, alpha: readonly number[], beta: readonly number[], init?: readonly number[]): GARCHProcessSpec`
+- [`GeometricBrownianMotionProcess`](../reference/functions/statistics/stochastic-processes/e-h/GeometricBrownianMotionProcess.md) · function · `(mu: number, sigma: number, x0?: number): GeometricBrownianMotionProcessSpec`
+- [`GibbsPointProcess`](../reference/functions/statistics/stochastic-processes/e-h/GibbsPointProcess.md) · function · `(spec: GibbsPointProcessInput, d?: number): GibbsPointProcessSpec`
+- [`HardcorePointProcess`](../reference/functions/statistics/stochastic-processes/e-h/HardcorePointProcess.md) · function · `(mu: number, rh: number, d?: number): HardcorePointProcessSpec`
+- [`HiddenMarkovProcess`](../reference/functions/statistics/stochastic-processes/e-h/HiddenMarkovProcess.md) · function · `(init: number | readonly number[], transitionMatrix: readonly (readonly number[])[], emissions: readonly (readonly number[])[] | readonly DistLike[], opts?: { readonly symbols?: readonly (number | string)[]; }): HiddenMarkovProcessSpec`
+- [`hmmdecode`](../reference/functions/statistics/stochastic-processes/e-h/hmmdecode.md) · function · `(seq: readonly (number | string)[], trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMOptions): HMMDecodeResult`
+- [`hmmestimate`](../reference/functions/statistics/stochastic-processes/e-h/hmmestimate.md) · function · `(seq: readonly (number | string)[], states: readonly (number | string)[], opts?: HMMEstimateOptions): HMMEstimateResult`
+- [`hmmgenerate`](../reference/functions/statistics/stochastic-processes/e-h/hmmgenerate.md) · function · `(length: number, trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMGenerateOptions): HMMGenerateResult<number | string, number | string>`
+- [`hmmtrain`](../reference/functions/statistics/stochastic-processes/e-h/hmmtrain.md) · function · `(seqs: readonly (number | string)[] | readonly (readonly (number | string)[])[], transGuess: readonly (readonly number[])[], emisGuess: readonly (readonly number[])[], opts?: HMMTrainOptions): HMMTrainResult`
+- [`hmmviterbi`](../reference/functions/statistics/stochastic-processes/e-h/hmmviterbi.md) · function · `(seq: readonly (number | string)[], trans: readonly (readonly number[])[], emis: readonly (readonly number[])[], opts?: HMMOptions): (number | string)[]`
+- [`HolidayCalendar`](../reference/functions/statistics/stochastic-processes/e-h/HolidayCalendar.md) · function · `(calendarSpec?: 'UnitedStates' | 'US' | 'NYSE' | 'UnitedKingdom' | 'UK' | 'TARGET' | 'EU' | 'None' | readonly (Date | string | number)[] | ((date: Date) => boolean)): HolidayCalendarSpec`
+- [`InhomogeneousPoissonPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/InhomogeneousPoissonPointProcess.md) · function · `(muFn: (x: readonly number[]) => number, d?: number, maxIntensity?: number): InhomogeneousPoissonPointProcessSpec`
+- [`InhomogeneousPoissonProcess`](../reference/functions/statistics/stochastic-processes/i-p/InhomogeneousPoissonProcess.md) · function · `(lambdaFn: (t: number) => number, t0?: number): InhomogeneousPoissonProcessSpec`
+- [`ItoProcess`](../reference/functions/statistics/stochastic-processes/i-p/ItoProcess.md) · function · `(spec: SDESpecOptions): ItoProcessSpec`
+- [`KalmanFilter`](../reference/functions/statistics/stochastic-processes/i-p/KalmanFilter.md) · function · `(modelInput: KalmanStateSpaceModel | LinearTimeSeriesProcess, measurements: readonly (number | readonly number[])[] | SeriesInput<number>, opts?: KalmanFilterOptions): KalmanFilterResult`
+- [`MAProcess`](../reference/functions/statistics/stochastic-processes/i-p/MAProcess.md) · function · `(b: readonly number[], v: number, init?: readonly number[]): MAProcessSpec`
+- [`MarkovProcessProperties`](../reference/functions/statistics/stochastic-processes/i-p/MarkovProcessProperties.md) · function · `(process: DiscreteMarkovProcessSpec | ContinuousMarkovProcessSpec): MarkovProcessPropertiesResult`
+- [`MaternPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/MaternPointProcess.md) · function · `(mu: number, lambda: number, rm: number, d?: number): MaternPointProcessSpec`
+- [`MergingFunction`](../reference/functions/statistics/stochastic-processes/i-p/MergingFunction.md) · function · `(spec?: 'mean' | 'sum' | 'min' | 'max' | 'median' | 'count'): MergingFunctionSpec<number, number>`
+- [`MinimumTimeIncrement`](../reference/functions/statistics/stochastic-processes/i-p/MinimumTimeIncrement.md) · function · `(input: SeriesInput<unknown> | readonly (number | Date)[]): number`
+- [`MovingMap`](../reference/functions/statistics/stochastic-processes/i-p/MovingMap.md) · function · `<V = number, R = number>(fn: ((windowValues: readonly V[], windowTimestamps: readonly number[]) => R) | Readonly<Record<string, (windowValues: readonly V[], windowTimestamps: readonly number[]) => R>>, series: SeriesInput<V>, windowSpec:...`
+- [`NeymanScottPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/NeymanScottPointProcess.md) · function · `(mu: number, lambda: number, clusterDist: DistLike, d?: number): NeymanScottPointProcessSpec`
+- [`OrnsteinUhlenbeckProcess`](../reference/functions/statistics/stochastic-processes/i-p/OrnsteinUhlenbeckProcess.md) · function · `(mu: number, sigma: number, theta: number, x0?: number): OrnsteinUhlenbeckProcessSpec`
+- [`PenttinenPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/PenttinenPointProcess.md) · function · `(mu: number, gamma: number, rp: number, d?: number): PenttinenPointProcessSpec`
+- [`PivotToColumns`](../reference/functions/statistics/stochastic-processes/i-p/PivotToColumns.md) · function · `<T extends TabularData>(table: T, keyCol: string, valueCol: string, opts?: PivotToColumnsOptions): T`
+- [`PointProcessEstimator`](../reference/functions/statistics/stochastic-processes/i-p/PointProcessEstimator.md) · function · `(method?: PointProcessEstimatorMethod, opts?: { readonly rMax?: number; readonly gridSize?: number; readonly numRadii?: number; }): PointProcessEstimatorSpec`
+- [`PointProcessFitTest`](../reference/functions/statistics/stochastic-processes/i-p/PointProcessFitTest.md) · function · `(pointsInput: readonly (readonly number[])[] | SpatialPointData, process?: SpatialPointProcess, opts?: PointProcessFitTestOptions): PointProcessFitTestResult`
+- [`PointProcessParameterAssumptions`](../reference/functions/statistics/stochastic-processes/i-p/PointProcessParameterAssumptions.md) · function · `(procOrKind: SpatialPointProcess | SpatialPointProcess['kind']): PointProcessParameterAssumptionsResult`
+- [`PointProcessParameterQ`](../reference/functions/statistics/stochastic-processes/i-p/PointProcessParameterQ.md) · function · `(proc: unknown): boolean`
+- [`PoissonPointProcess`](../reference/functions/statistics/stochastic-processes/i-p/PoissonPointProcess.md) · function · `(mu: number, d?: number): PoissonPointProcessSpec`
+- [`PoissonProcess`](../reference/functions/statistics/stochastic-processes/i-p/PoissonProcess.md) · function · `(mu: number): PoissonProcessSpec`
+- [`PowerSpectralDensity`](../reference/functions/statistics/stochastic-processes/i-p/PowerSpectralDensity.md) · function · `(source: SpectralProcess | SeriesInput<number>, omega: number, opts?: PowerSpectralDensityOptions): number`
+- [`ProcessParameterAssumptions`](../reference/functions/statistics/stochastic-processes/i-p/ProcessParameterAssumptions.md) · function · `(procOrKind: StochasticProcessRef | AnyStochasticProcess['kind']): ProcessParameterAssumptionsResult`
+- [`ProcessParameterQ`](../reference/functions/statistics/stochastic-processes/i-p/ProcessParameterQ.md) · function · `(proc: unknown): boolean`
+- [`QueueingNetworkProcess`](../reference/functions/statistics/stochastic-processes/q-s/QueueingNetworkProcess.md) · function · `(gamma: readonly number[], routingMatrix: readonly (readonly number[])[], mu: readonly number[], c?: readonly number[], totalJobs?: number): QueueingNetworkProcessSpec`
+- [`QueueingProcess`](../reference/functions/statistics/stochastic-processes/q-s/QueueingProcess.md) · function · `(arrival: number | DistLike, service: number | DistLike, c?: number, k?: number, m?: number): QueueingProcessSpec`
+- [`QueueProperties`](../reference/functions/statistics/stochastic-processes/q-s/QueueProperties.md) · function · `(qproc: QueueingProcessSpec): SingleQueuePropertiesResult`
+- [`RandomFunction`](../reference/functions/statistics/stochastic-processes/q-s/RandomFunction.md) · function · `(process: SpatialPointProcess, region: SpatialRegion, nConfigsOrOpts?: number | RandomFunctionOptions, opts?: RandomFunctionOptions): SpatialPointData | readonly SpatialPointData[]`
+- [`RandomWalkProcess`](../reference/functions/statistics/stochastic-processes/q-s/RandomWalkProcess.md) · function · `(p?: number, q?: number): RandomWalkProcessSpec`
+- [`RegularlySampledQ`](../reference/functions/statistics/stochastic-processes/q-s/RegularlySampledQ.md) · function · `(input: unknown, tol?: number): boolean`
+- [`RenameColumns`](../reference/functions/statistics/stochastic-processes/q-s/RenameColumns.md) · function · `<T extends TabularData>(table: T, mapping: Readonly<Record<string, string>> | readonly (readonly [string, string])[] | readonly string[]): T`
+- [`RenewalProcess`](../reference/functions/statistics/stochastic-processes/q-s/RenewalProcess.md) · function · `(renewalDist: DistLike): RenewalProcessSpec`
+- [`ResamplingMethod`](../reference/functions/statistics/stochastic-processes/q-s/ResamplingMethod.md) · function · `(method?: 'Linear' | 'Interpolation' | 'Constant' | 'HoldFromLeft' | 'HoldFromRight' | 'Nearest' | 'Spline' | 'ConstantValue', opts?: { readonly order?: number; readonly fillValue?: number; }): ResamplingMethodSpec`
+- [`SARIMAProcess`](../reference/functions/statistics/stochastic-processes/q-s/SARIMAProcess.md) · function · `(a: readonly number[], d: number, b: readonly number[], seasonal: SARIMASeasonalInput, v: number, init?: readonly number[]): SARIMAProcessSpec`
+- [`SARMAProcess`](../reference/functions/statistics/stochastic-processes/q-s/SARMAProcess.md) · function · `(a: readonly number[], b: readonly number[], seasonal: SARMASeasonalInput, v: number, init?: readonly number[]): SARMAProcessSpec`
+- [`StratonovichProcess`](../reference/functions/statistics/stochastic-processes/q-s/StratonovichProcess.md) · function · `(spec: SDESpecOptions): StratonovichProcessSpec`
+- [`StraussHardcorePointProcess`](../reference/functions/statistics/stochastic-processes/q-s/StraussHardcorePointProcess.md) · function · `(mu: number, gamma: number, rh: number, rs: number, d?: number): StraussHardcorePointProcessSpec`
+- [`StraussPointProcess`](../reference/functions/statistics/stochastic-processes/q-s/StraussPointProcess.md) · function · `(mu: number, gamma: number, rs: number, d?: number): StraussPointProcessSpec`
+- [`TelegraphProcess`](../reference/functions/statistics/stochastic-processes/t-w/TelegraphProcess.md) · function · `(rate: number, x0?: 1 | -1 | 'stationary'): TelegraphProcessSpec`
+- [`ThomasPointProcess`](../reference/functions/statistics/stochastic-processes/t-w/ThomasPointProcess.md) · function · `(mu: number, lambda: number, sigma: number, d?: number): ThomasPointProcessSpec`
+- [`TimeObservationWindow`](../reference/functions/statistics/stochastic-processes/t-w/TimeObservationWindow.md) · function · `(startOrSeries: number | Date | string | SeriesInput<unknown>, end?: number | Date | string, opts?: { readonly includeStart?: boolean; readonly includeEnd?: boolean; }): TimeObservationWindowSpec`
+- [`TimeSeriesAggregate`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesAggregate.md) · function · `(series: SeriesInput<number>, windowWidth: number, aggregator?: MergingStrategyName | MergingFunctionSpec<number, number> | ((values: readonly number[]) => number), opts?: TimeSeriesAggregateOptions): TimeSeriesData<number>`
+- [`TimeSeriesEvents`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesEvents.md) · function · `<V = number>(series: SeriesInput<V>, criterion: ((value: V, time: number, index: number) => boolean) | TimeSeriesEventThreshold, transformFn?: (value: V, time: number) => V): EventSeriesData<V>`
+- [`TimeSeriesInsert`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesInsert.md) · function · `<V = number>(series: SeriesInput<V>, insertion: readonly [number | Date | string, V] | readonly (readonly [number | Date | string, V])[] | TimeSeriesData<V> | EventSeriesData<V>, mergingFn?: MergingStrategyName | MergingFunctionSpec<V, V...`
+- [`TimeSeriesInvertibility`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesInvertibility.md) · function · `(processOrMaCoeffs: LinearTimeSeriesProcess | readonly number[]): boolean`
+- [`TimeSeriesMap`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesMap.md) · function · `<V, W>(f: (value: V) => W, series: TemporalData<V>): TemporalData<W>`
+- [`TimeSeriesMapThread`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesMapThread.md) · function · `<V, W, A = unknown>(f: (time: number, value: V, ...extra: A[]) => W, series: TemporalData<V>, lists?: readonly (readonly A[])[]): TemporalData<W>`
+- [`TimeSeriesQ`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesQ.md) · type-guard · `(x: unknown): x is TimeSeriesData<unknown>`
+- [`TimeSeriesRescale`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesRescale.md) · function · `<V>(series: TemporalData<V>, range: readonly [TimeBound, TimeBound]): TemporalData<V>`
+- [`TimeSeriesShift`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesShift.md) · function · `<V>(series: TemporalData<V>, shift: number): TemporalData<V>`
+- [`TimeSeriesThread`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesThread.md) · function · `<W>(f: (values: number[]) => W, seriesList: readonly SeriesInput<number>[], options?: TimeSeriesThreadOptions): TimedSeriesData<W>`
+- [`TimeSeriesWindow`](../reference/functions/statistics/stochastic-processes/t-w/TimeSeriesWindow.md) · function · `<V>(series: TemporalData<V>, window: readonly [TimeBound, TimeBound] | TimeObservationWindowSpec | WindowDaySpec, options?: TimeSeriesWindowOptions): TemporalData<V>`
+- [`ToInvertibleTimeSeries`](../reference/functions/statistics/stochastic-processes/t-w/ToInvertibleTimeSeries.md) · function · `<P extends LinearTimeSeriesProcess>(process: P): P`
+- [`TransformAnomalies`](../reference/functions/statistics/stochastic-processes/t-w/TransformAnomalies.md) · function · `(data: readonly number[] | Float64Array, transform: AnomalyTransform, detector?: AnomalyDetector, options?: TransformSeedOptions): number[]`
+- [`TransformedProcess`](../reference/functions/statistics/stochastic-processes/t-w/TransformedProcess.md) · function · `(transform: (...args: number[]) => number, processes: StochasticProcessRef | readonly StochasticProcessRef[]): TransformedProcessSpec`
+- [`TransformMissing`](../reference/functions/statistics/stochastic-processes/t-w/TransformMissing.md) · function · `<T>(data: readonly T[] | Float64Array, method: TransformMissingMethod, options?: TransformSeedOptions): T[]`
+- [`VarianceGammaPointProcess`](../reference/functions/statistics/stochastic-processes/t-w/VarianceGammaPointProcess.md) · function · `(mu: number, lambda: number, alpha: number, beta: number, d?: number): VarianceGammaPointProcessSpec`
+- [`WeakStationarity`](../reference/functions/statistics/stochastic-processes/t-w/WeakStationarity.md) · function · `(process: AnyStochasticProcess): boolean`
+- [`WhiteNoiseProcess`](../reference/functions/statistics/stochastic-processes/t-w/WhiteNoiseProcess.md) · function · `(spec?: number | DistLike): WhiteNoiseProcessSpec`
+- [`WienerProcess`](../reference/functions/statistics/stochastic-processes/t-w/WienerProcess.md) · function · `(mu?: number, sigma?: number, x0?: number): WienerProcessSpec`
 
 ### survival-analysis (13)
 
@@ -13076,7 +13076,7 @@ Root exports: 622. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 ### spatial-clustering (1)
 
-- [`whiten`](signal.md) · function · `(n: number, opts?: WhitenNoiseOptions): number[]`
+- [`whiten`](../reference/functions/statistics/spatial-clustering/r-y/whiten.md) · function · `(n: number, opts?: WhitenNoiseOptions): number[]`
 
 ### typed (38)
 
