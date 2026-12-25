@@ -16,3 +16,23 @@ roots(p: ScalarVectorInput): Complex[]
 
 **See Also:** [`poly`](../p-1/poly.md) · [`polyeig`](../p-2/polyeig.md) · [`polyfromroots`](../p-2/polyfromroots.md) · [`polyroots`](../p-3/polyroots.md)
 <!-- END GENERATED -->
+
+Roots of a polynomial given highest-degree-first (`numpy.roots`).
+
+## Details
+
+- `c` — Coefficients with the leading coefficient first.
+- The result is `Complex` values sorted by real part then imaginary part.
+
+## Examples
+
+### Basic Examples
+
+```ts
+roots([1, 0, 1]).map((c) => c.re); // => [0, 0]
+roots([1, 0, 1]).map((c) => c.im); // => [1, -1]
+```
+
+## See Also
+
+[`polyroots`](../p-3/polyroots.md) reads ascending coefficients instead.

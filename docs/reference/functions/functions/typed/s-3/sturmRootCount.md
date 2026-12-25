@@ -16,3 +16,22 @@ sturmRootCount(coeffs: Coefficients, a: number, b: number): number
 
 **See Also:** [`descartesSignChanges`](../d-1/descartesSignChanges.md) · [`isolateRealRoots`](../i-2/isolateRealRoots.md) · [`realRoots`](../r-1/realRoots.md) · [`sturmSequence`](sturmSequence.md)
 <!-- END GENERATED -->
+
+Number of distinct real roots in an interval by Sturm sign variations.
+
+## Details
+
+- [`coeffs`](../../cas/c-1/coeffs.md) — Ascending coefficient array.
+- `a`, `b` — Interval bounds; the count is exact.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sturmRootCount([-1, 0, 1], -2, 2); // => 2
+```
+
+## See Also
+
+`descartesSignChanges` bounds the positive roots.

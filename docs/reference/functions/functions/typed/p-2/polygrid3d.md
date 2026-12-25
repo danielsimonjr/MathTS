@@ -19,3 +19,22 @@ polygrid3d(x: CoordInput, y: CoordInput, z: CoordInput, c: readonly (readonly (r
 
 **See Also:** [`polygrid2d`](polygrid2d.md) · [`polyval2d`](../p-3/polyval2d.md) · [`polyval3d`](../p-3/polyval3d.md) · [`polyvalfromroots`](../p-3/polyvalfromroots.md) · [`polyvalm`](../p-3/polyvalm.md) · [`polyvalnd`](../p-3/polyvalnd.md) · [`polyvander`](../p-3/polyvander.md) · [`polyvander2d`](../p-3/polyvander2d.md)
 <!-- END GENERATED -->
+
+Evaluate a 3-D series over the Cartesian product of three coordinate lists.
+
+## Details
+
+- `x`, `y`, `z` — Independent coordinate lists.
+- `c` — Coefficient grid.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polygrid3d([0, 0], [0, 0], [0, 0], [[[1]]]); // => [[[1, 1], [1, 1]], [[1, 1], [1, 1]]]
+```
+
+## See Also
+
+[`polyval3d`](../p-3/polyval3d.md).

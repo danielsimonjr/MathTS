@@ -19,3 +19,21 @@ poly(seqOrMatrix: ScalarVectorInput | NativeMatrixInput<readonly number[][]>): n
 
 **See Also:** [`polyeig`](../p-2/polyeig.md) · [`polyfromroots`](../p-2/polyfromroots.md) · [`polyroots`](../p-3/polyroots.md) · [`roots`](../r-2/roots.md)
 <!-- END GENERATED -->
+
+Characteristic coefficients of a polynomial with the given roots, ascending order.
+
+## Details
+
+- [`roots`](../r-2/roots.md) — Roots array; the product `(x - r1)*(x - r2)*...` expands ascending.
+
+## Examples
+
+### Basic Examples
+
+```ts
+poly([1, 2, 3]); // => [1, -6, 11, -6]
+```
+
+## See Also
+
+[`polyfromroots`](../p-2/polyfromroots.md) is the NumPy-spelled equivalent.

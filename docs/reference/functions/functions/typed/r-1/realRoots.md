@@ -18,3 +18,21 @@ realRoots(coeffs: Coefficients, tol = 1e-10): number[] | OutputMatrix
 
 **See Also:** [`descartesSignChanges`](../d-1/descartesSignChanges.md) · [`isolateRealRoots`](../i-2/isolateRealRoots.md) · [`sturmRootCount`](../s-3/sturmRootCount.md) · [`sturmSequence`](../s-3/sturmSequence.md)
 <!-- END GENERATED -->
+
+Real roots of a polynomial, sorted ascending.
+
+## Details
+
+- [`coeffs`](../../cas/c-1/coeffs.md) — Ascending coefficient array.
+
+## Examples
+
+### Basic Examples
+
+```ts
+realRoots([-1, 0, 1]); // => [-1, 1]
+```
+
+## See Also
+
+`isolateRealRoots` brackets each root, `sturmRootCount` counts them exactly.

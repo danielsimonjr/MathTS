@@ -18,3 +18,22 @@ polyvander3d(x: CoordInput, y: CoordInput, z: CoordInput, deg: readonly [number,
 
 **See Also:** [`polygrid2d`](../p-2/polygrid2d.md) · [`polygrid3d`](../p-2/polygrid3d.md) · [`polyval2d`](polyval2d.md) · [`polyval3d`](polyval3d.md) · [`polyvalfromroots`](polyvalfromroots.md) · [`polyvalm`](polyvalm.md) · [`polyvalnd`](polyvalnd.md) · [`polyvander`](polyvander.md)
 <!-- END GENERATED -->
+
+3-D power-basis Vandermonde matrix with a per-axis degree triple.
+
+## Details
+
+- `x`, `y`, `z` — Point coordinates.
+- `deg` — `[degX, degY, degZ]` degree triple.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polyvander3d([0], [0], [0], [0, 0, 0]); // => [[1]]
+```
+
+## See Also
+
+[`polyvander2d`](polyvander2d.md).

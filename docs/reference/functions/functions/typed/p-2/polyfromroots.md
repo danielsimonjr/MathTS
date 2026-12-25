@@ -18,3 +18,21 @@ polyfromroots(rootValues: ScalarVectorInput): number[] | Complex[]
 
 **See Also:** [`poly`](../p-1/poly.md) · [`polyeig`](polyeig.md) · [`polyroots`](../p-3/polyroots.md) · [`roots`](../r-2/roots.md)
 <!-- END GENERATED -->
+
+Polynomial coefficients from roots, ascending order (`numpy.polynomial.polynomial.polyfromroots`).
+
+## Details
+
+- [`roots`](../r-2/roots.md) — Roots array; real and complex roots allowed.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polyfromroots([-1, 1]); // => [-1, 0, 1]
+```
+
+## See Also
+
+[`poly`](../p-1/poly.md) is the MATLAB-spelled form, [`roots`](../r-2/roots.md) inverts it.

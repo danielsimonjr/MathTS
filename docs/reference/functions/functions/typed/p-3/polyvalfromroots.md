@@ -19,3 +19,22 @@ polyvalfromroots(x: PolynomialScalar | CoordInput | readonly PolynomialScalar[],
 
 **See Also:** [`polygrid2d`](../p-2/polygrid2d.md) · [`polygrid3d`](../p-2/polygrid3d.md) · [`polyval2d`](polyval2d.md) · [`polyval3d`](polyval3d.md) · [`polyvalm`](polyvalm.md) · [`polyvalnd`](polyvalnd.md) · [`polyvander`](polyvander.md) · [`polyvander2d`](polyvander2d.md)
 <!-- END GENERATED -->
+
+Evaluate the polynomial given by its roots: `prod(x - r_i)`.
+
+## Details
+
+- `x` — Evaluation points.
+- `r` — Roots array.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polyvalfromroots(2, [1, 2]); // => 0
+```
+
+## See Also
+
+[`polyroots`](polyroots.md) inverts the relation.

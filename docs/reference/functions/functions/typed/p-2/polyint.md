@@ -19,3 +19,23 @@ polyint(c: RealVectorInput | readonly (readonly number[])[], mOrOptions?: number
 
 **See Also:** [`conv`](../c-3/conv.md) · [`deconv`](../d-1/deconv.md) · [`polycompanion`](polycompanion.md) · [`polydiv`](polydiv.md) · [`polyline`](polyline.md) · [`polymulx`](polymulx.md) · [`polypow`](polypow.md) · [`polysub`](../p-3/polysub.md)
 <!-- END GENERATED -->
+
+Integrate a polynomial `m` times with per-step constant, lower bound, and scale controls.
+
+## Details
+
+- `c` — Ascending coefficient array.
+- `m`, `k`, `lbnd`, `scl` — Order, integration constant, lower bound, and scale; positional or via an options object.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polyint([1, 2]); // => [0, 1, 1]
+polyint([1, 2, 3], 1, 5, 1, 2); // => [-1, 2, 2, 2]
+```
+
+## See Also
+
+[`polyder`](polyder.md) differentiates.

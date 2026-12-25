@@ -18,3 +18,22 @@ polypow(c: RealVectorInput, pow: number, maxpower = MAX_POLYNOMIAL_DEGREE): numb
 
 **See Also:** [`conv`](../c-3/conv.md) · [`deconv`](../d-1/deconv.md) · [`polycompanion`](polycompanion.md) · [`polydiv`](polydiv.md) · [`polyint`](polyint.md) · [`polyline`](polyline.md) · [`polymulx`](polymulx.md) · [`polysub`](../p-3/polysub.md)
 <!-- END GENERATED -->
+
+Integer power of an ascending polynomial.
+
+## Details
+
+- `c` — Ascending coefficient array.
+- `p` — Non-negative integer exponent.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polypow([1, 1], 2); // => [1, 2, 1]
+```
+
+## See Also
+
+[`polyval`](../p-3/polyval.md) evaluates, [`polydiv`](polydiv.md) divides.

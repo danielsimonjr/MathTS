@@ -19,3 +19,22 @@ polyvander(x: CoordInput, deg: number): unknown[] | OutputMatrix
 
 **See Also:** [`polygrid2d`](../p-2/polygrid2d.md) · [`polygrid3d`](../p-2/polygrid3d.md) · [`polyval2d`](polyval2d.md) · [`polyval3d`](polyval3d.md) · [`polyvalfromroots`](polyvalfromroots.md) · [`polyvalm`](polyvalm.md) · [`polyvalnd`](polyvalnd.md) · [`polyvander2d`](polyvander2d.md)
 <!-- END GENERATED -->
+
+Power-basis Vandermonde matrix of points to a degree.
+
+## Details
+
+- `x` — Points.
+- `deg` — Maximum degree; column `k` is `x^k`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+polyvander([1, 2], 2); // => [[1, 1, 1], [1, 2, 4]]
+```
+
+## See Also
+
+[`polyvander2d`](polyvander2d.md) and [`polyvander3d`](polyvander3d.md) expand the product basis.
