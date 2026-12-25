@@ -27,11 +27,11 @@ Open mesh from several sequences (`numpy.ix_`).
 
 ### Basic Examples
 
-```ts
+````ts
 ix([0, 1], [0, 1]); // => [[[0], [1]], [[0, 1]]]
-[`ix`](ix.md) builds an open mesh; sub-scripts index the mesh.
 ```
 
 ## See Also
 
 [`meshgrid`](../m-1/meshgrid.md) spreads coordinates instead.
+````
