@@ -23,3 +23,23 @@ stirlingS2(...args: unknown[]): unknown
 
 **See Also:** [`bellNumbers`](../b-1/bellNumbers.md) · [`catalan`](../c-1/catalan.md) · [`composition`](../c-3/composition.md) · [`invmod`](../i-1/invmod.md) · [`isPrime`](../i-1/isPrime.md)
 <!-- END GENERATED -->
+
+Stirling numbers of the second kind: partitions of `n` elements into `k` non-empty subsets.
+
+## Details
+
+- `n`, `k` — Integers.
+- Exact arguments (bigint `n`) return exact bigint results on the Bell triangle.
+
+## Examples
+
+### Basic Examples
+
+```ts
+stirlingS2(5, 3); // => 25
+stirlingS2(5n, 3n); // => 25n
+```
+
+## See Also
+
+`bellNumbers` sums over `k`.

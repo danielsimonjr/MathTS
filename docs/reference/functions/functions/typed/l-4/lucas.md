@@ -19,3 +19,21 @@ lucas(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`fibonacci`](../f-1/fibonacci.md)
 <!-- END GENERATED -->
+
+n-th Lucas number (L(1) = 1, L(2) = 3).
+
+## Details
+
+- `n` — Integer index.
+
+## Examples
+
+### Basic Examples
+
+```ts
+lucas(10); // => 123
+```
+
+## See Also
+
+[`fibonacci`](../f-1/fibonacci.md) shares the recurrence.

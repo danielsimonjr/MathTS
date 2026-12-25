@@ -19,3 +19,21 @@ carmichaelLambda(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`chineseRemainder`](../c-2/chineseRemainder.md) · [`divisorSigma`](../d-1/divisorSigma.md) · [`divisors`](../d-1/divisors.md) · [`eulerPhi`](../e-1/eulerPhi.md) · [`jacobiSymbol`](../j/jacobiSymbol.md) · [`moebiusMu`](../m-1/moebiusMu.md) · [`nextPrime`](../n-1/nextPrime.md) · [`prime`](../p-3/prime.md)
 <!-- END GENERATED -->
+
+Carmichael function: the exponent of the multiplicative group modulo `n`.
+
+## Details
+
+- `n` — Integer input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+carmichaelLambda(12); // => 2
+```
+
+## See Also
+
+`eulerPhi` bounds this exponent.

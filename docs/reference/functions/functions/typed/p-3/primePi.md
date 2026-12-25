@@ -19,3 +19,21 @@ primePi(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`carmichaelLambda`](../c-1/carmichaelLambda.md) · [`chineseRemainder`](../c-2/chineseRemainder.md) · [`divisorSigma`](../d-1/divisorSigma.md) · [`divisors`](../d-1/divisors.md) · [`eulerPhi`](../e-1/eulerPhi.md) · [`jacobiSymbol`](../j/jacobiSymbol.md) · [`moebiusMu`](../m-1/moebiusMu.md) · [`nextPrime`](../n-1/nextPrime.md)
 <!-- END GENERATED -->
+
+Number of primes at or below `n` (the prime-counting function).
+
+## Details
+
+- `n` — Upper bound.
+
+## Examples
+
+### Basic Examples
+
+```ts
+primePi(10); // => 4
+```
+
+## See Also
+
+[`prime`](prime.md) inverts the counting.

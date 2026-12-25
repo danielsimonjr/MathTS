@@ -20,3 +20,21 @@ jacobiSymbol(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`carmichaelLambda`](../c-1/carmichaelLambda.md) · [`chineseRemainder`](../c-2/chineseRemainder.md) · [`divisorSigma`](../d-1/divisorSigma.md) · [`divisors`](../d-1/divisors.md) · [`eulerPhi`](../e-1/eulerPhi.md) · [`moebiusMu`](../m-1/moebiusMu.md) · [`nextPrime`](../n-1/nextPrime.md) · [`prime`](../p-3/prime.md)
 <!-- END GENERATED -->
+
+Jacobi symbol `(a/n)` for an odd `n`.
+
+## Details
+
+- `a`, `n` — Integers; `n` must be odd and positive.
+
+## Examples
+
+### Basic Examples
+
+```ts
+jacobiSymbol(5, 15); // => 0
+```
+
+## See Also
+
+`isPrime` and `primeFactors` relate to quadratic residues.

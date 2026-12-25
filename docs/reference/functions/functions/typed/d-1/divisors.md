@@ -21,3 +21,21 @@ divisors(...args: unknown[]): string[] | number[] | Fraction[] | readonly bigint
 
 **See Also:** [`carmichaelLambda`](../c-1/carmichaelLambda.md) · [`chineseRemainder`](../c-2/chineseRemainder.md) · [`divisorSigma`](divisorSigma.md) · [`eulerPhi`](../e-1/eulerPhi.md) · [`jacobiSymbol`](../j/jacobiSymbol.md) · [`moebiusMu`](../m-1/moebiusMu.md) · [`nextPrime`](../n-1/nextPrime.md) · [`prime`](../p-3/prime.md)
 <!-- END GENERATED -->
+
+All positive divisors of an integer, sorted.
+
+## Details
+
+- `n` — Integer input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+divisors(12); // => [1, 2, 3, 4, 6, 12]
+```
+
+## See Also
+
+`divisorSigma` sums them.

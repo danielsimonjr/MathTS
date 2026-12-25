@@ -19,3 +19,21 @@ eulerPhi(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`carmichaelLambda`](../c-1/carmichaelLambda.md) · [`chineseRemainder`](../c-2/chineseRemainder.md) · [`divisorSigma`](../d-1/divisorSigma.md) · [`divisors`](../d-1/divisors.md) · [`jacobiSymbol`](../j/jacobiSymbol.md) · [`moebiusMu`](../m-1/moebiusMu.md) · [`nextPrime`](../n-1/nextPrime.md) · [`prime`](../p-3/prime.md)
 <!-- END GENERATED -->
+
+Euler totient: the count of integers in `1..n` coprime to `n`.
+
+## Details
+
+- `n` — Integer input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+eulerPhi(12); // => 4
+```
+
+## See Also
+
+`moebiusMu` measures square-freeness.

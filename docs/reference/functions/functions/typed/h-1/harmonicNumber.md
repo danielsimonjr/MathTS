@@ -19,3 +19,21 @@ harmonicNumber(...args: unknown[]): number | Fraction
 
 **See Also:** [`lucasL`](../l-4/lucasL.md) · [`partitions`](../p-1/partitions.md)
 <!-- END GENERATED -->
+
+n-th harmonic number `H(n) = 1 + 1/2 + ... + 1/n`.
+
+## Details
+
+- `n` — Positive integer.
+
+## Examples
+
+### Basic Examples
+
+```ts
+harmonicNumber(4); // => 2.083333333333333
+```
+
+## See Also
+
+[`partitions`](../p-1/partitions.md) counts decompositions.

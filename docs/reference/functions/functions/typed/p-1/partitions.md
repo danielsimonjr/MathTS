@@ -19,3 +19,21 @@ partitions(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`harmonicNumber`](../h-1/harmonicNumber.md) · [`lucasL`](../l-4/lucasL.md)
 <!-- END GENERATED -->
+
+Number of partitions of `n` into positive parts.
+
+## Details
+
+- `n` — Non-negative integer.
+
+## Examples
+
+### Basic Examples
+
+```ts
+partitions(5); // => 7
+```
+
+## See Also
+
+`bellNumbers` and `stirlingS2` count set and block structures.

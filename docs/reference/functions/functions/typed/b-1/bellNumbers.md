@@ -19,3 +19,23 @@ bellNumbers(...args: unknown[]): unknown
 
 **See Also:** [`catalan`](../c-1/catalan.md) · [`composition`](../c-3/composition.md) · [`invmod`](../i-1/invmod.md) · [`isPrime`](../i-1/isPrime.md) · [`stirlingS2`](../s-2/stirlingS2.md)
 <!-- END GENERATED -->
+
+Bell numbers B(n): the number of set partitions of `n` elements.
+
+## Details
+
+- `n` — Integer (negative throws).
+- Exact input keeps an exact result: a bigint argument returns the exact bigint, computed on the Bell triangle; a number argument returns the correctly rounded double.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bellNumbers(4); // => 15
+bellNumbers(4n); // => 15n
+```
+
+## See Also
+
+`stirlingS2` sums to the Bell number.

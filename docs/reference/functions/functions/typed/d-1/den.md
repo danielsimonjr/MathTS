@@ -19,3 +19,21 @@ den(...args: unknown[]): unknown
 
 **See Also:** [`num`](../n-2/num.md)
 <!-- END GENERATED -->
+
+Denominator of a `Fraction` as a bigint.
+
+## Details
+
+- `f` — `Fraction` input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+den(new Fraction(22, 7)).valueOf(); // => 7n
+```
+
+## See Also
+
+[`num`](../n-2/num.md) gives the numerator.

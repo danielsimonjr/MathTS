@@ -15,3 +15,23 @@ workerKernel(name: string, ...params: number[]): string
 ```
 
 <!-- END GENERATED -->
+
+Source code of the worker kernel of an element-wise special function or distribution.
+
+## Details
+
+- `name` — Kernel name.
+- `...params` — Scalar parameters (all must be numbers).
+- Give the source to `computePool.applyKernel`; the worker result equals the synchronous result bit for bit.
+
+## Examples
+
+### Basic Examples
+
+```ts
+workerKernel('besselK', 1).length > 0; // => true
+```
+
+## See Also
+
+`registerWorkerKernels` registers custom kernels.

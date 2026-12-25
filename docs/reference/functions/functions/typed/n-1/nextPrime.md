@@ -19,3 +19,23 @@ nextPrime(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`carmichaelLambda`](../c-1/carmichaelLambda.md) · [`chineseRemainder`](../c-2/chineseRemainder.md) · [`divisorSigma`](../d-1/divisorSigma.md) · [`divisors`](../d-1/divisors.md) · [`eulerPhi`](../e-1/eulerPhi.md) · [`jacobiSymbol`](../j/jacobiSymbol.md) · [`moebiusMu`](../m-1/moebiusMu.md) · [`prime`](../p-3/prime.md)
 <!-- END GENERATED -->
+
+Smallest prime strictly greater than `n`.
+
+## Details
+
+- `n` — Non-negative finite number below `Number.MAX_SAFE_INTEGER`.
+- Exact arguments keep an exact result: a bigint input gives a bigint result.
+
+## Examples
+
+### Basic Examples
+
+```ts
+nextPrime(10); // => 11
+nextPrime(7); // => 11
+```
+
+## See Also
+
+[`prime`](../p-3/prime.md) indexes, `isPrime` tests.

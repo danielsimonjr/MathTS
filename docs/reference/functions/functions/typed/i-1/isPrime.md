@@ -17,3 +17,23 @@ isPrime(...args: unknown[]): unknown
 
 **See Also:** [`bellNumbers`](../b-1/bellNumbers.md) · [`catalan`](../c-1/catalan.md) · [`composition`](../c-3/composition.md) · [`invmod`](invmod.md) · [`stirlingS2`](../s-2/stirlingS2.md)
 <!-- END GENERATED -->
+
+Primality test for integers (trial division, sufficient over the safe-integer range).
+
+## Details
+
+- `n` — Integer; `n < 2` is not prime.
+- Exact arguments keep exact result types.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isPrime(97); // => true
+isPrime(96); // => false
+```
+
+## See Also
+
+`primeFactors` splits a composite.

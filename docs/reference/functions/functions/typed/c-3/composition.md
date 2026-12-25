@@ -23,3 +23,23 @@ composition(...args: unknown[]): unknown
 
 **See Also:** [`bellNumbers`](../b-1/bellNumbers.md) · [`catalan`](../c-1/catalan.md) · [`invmod`](../i-1/invmod.md) · [`isPrime`](../i-1/isPrime.md) · [`stirlingS2`](../s-2/stirlingS2.md)
 <!-- END GENERATED -->
+
+Number of compositions of `n` into `k` positive parts: `C(n - 1, k - 1)`, exactly.
+
+## Details
+
+- `n`, `k` — Positive integers with `k <= n` (else `TypeError`).
+- Two exact arguments give an exact result (bigint or Fraction).
+
+## Examples
+
+### Basic Examples
+
+```ts
+composition(4, 2); // => 3
+composition(4n, 2n); // => 3n
+```
+
+## See Also
+
+[`catalan`](../c-1/catalan.md) and [`partitions`](../p-1/partitions.md).

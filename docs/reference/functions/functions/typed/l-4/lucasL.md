@@ -19,3 +19,21 @@ lucasL(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`harmonicNumber`](../h-1/harmonicNumber.md) · [`partitions`](../p-1/partitions.md)
 <!-- END GENERATED -->
+
+n-th term of the Lucas L-sequence.
+
+## Details
+
+- `n` — Integer index.
+
+## Examples
+
+### Basic Examples
+
+```ts
+lucasL(5); // => 11
+```
+
+## See Also
+
+[`lucas`](lucas.md) and [`fibonacci`](../f-1/fibonacci.md).

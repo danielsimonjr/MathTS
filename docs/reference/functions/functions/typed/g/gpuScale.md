@@ -16,3 +16,24 @@ function gpuScale(a: DenseMatrix, scalar: number): Promise<DenseMatrix>;
 
 **See Also:** [`gpuAdd`](gpuAdd.md) · [`gpuMatmul`](gpuMatmul.md) · [`gpuTranspose`](gpuTranspose.md)
 <!-- END GENERATED -->
+
+Scalar multiplication on the WebGPU backend with CPU fallback.
+
+## Details
+
+- `A` — `DenseMatrix` operand.
+- `scalar` — Factor.
+- Returns a `Promise<DenseMatrix>` in f32 precision when the GPU runs.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const A = new DenseMatrix([[1, 2]]);
+// `await gpuScale(A, 2)` gives a DenseMatrix of [[2, 4]].
+```
+
+## See Also
+
+`gpuAdd`.

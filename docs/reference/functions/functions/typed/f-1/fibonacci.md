@@ -19,3 +19,21 @@ fibonacci(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`lucas`](../l-4/lucas.md)
 <!-- END GENERATED -->
+
+n-th Fibonacci number (F(1) = F(2) = 1).
+
+## Details
+
+- `n` — Integer index.
+
+## Examples
+
+### Basic Examples
+
+```ts
+fibonacci(10); // => 55
+```
+
+## See Also
+
+[`lucas`](../l-4/lucas.md) grows with the same recurrence.

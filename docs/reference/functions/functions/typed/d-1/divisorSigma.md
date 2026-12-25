@@ -23,3 +23,21 @@ divisorSigma(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`carmichaelLambda`](../c-1/carmichaelLambda.md) · [`chineseRemainder`](../c-2/chineseRemainder.md) · [`divisors`](divisors.md) · [`eulerPhi`](../e-1/eulerPhi.md) · [`jacobiSymbol`](../j/jacobiSymbol.md) · [`moebiusMu`](../m-1/moebiusMu.md) · [`nextPrime`](../n-1/nextPrime.md) · [`prime`](../p-3/prime.md)
 <!-- END GENERATED -->
+
+Sum of the positive divisors of an integer.
+
+## Details
+
+- `n` — Integer input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+divisorSigma(12); // => 28
+```
+
+## See Also
+
+[`divisors`](divisors.md) lists them.

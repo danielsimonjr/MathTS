@@ -19,3 +19,21 @@ num(...args: unknown[]): unknown
 
 **See Also:** [`den`](../d-1/den.md)
 <!-- END GENERATED -->
+
+Numerator of a `Fraction` as a bigint.
+
+## Details
+
+- `f` — `Fraction` input (a [`num`](num.md)/[`den`](../d-1/den.md) pair also builds exact rationals in the CAS layer).
+
+## Examples
+
+### Basic Examples
+
+```ts
+num(new Fraction(22, 7)).valueOf(); // => 22n
+```
+
+## See Also
+
+[`den`](../d-1/den.md) gives the denominator.

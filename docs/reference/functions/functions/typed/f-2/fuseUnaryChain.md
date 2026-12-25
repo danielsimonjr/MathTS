@@ -16,3 +16,23 @@ fuseUnaryChain(ops: WasmElementwiseOp[], xs: Float64Array): Float64Array
 
 **See Also:** [`fuseUnaryChainAsync`](fuseUnaryChainAsync.md) · [`fuseUnaryChainReduceAsync`](fuseUnaryChainReduceAsync.md)
 <!-- END GENERATED -->
+
+Apply a chain of unary elementwise operations with the array resident in WASM memory across the whole chain.
+
+## Details
+
+- `ops` — Names of the chain steps (for example `['sin', 'exp']` gives `exp(sin(x))`).
+- `xs` — `Float64Array` input.
+- One copy in and one copy out amortizes across the chain; below threshold or without WASM a sequential scalar pass runs, so the result stays correct.
+
+## Examples
+
+### Basic Examples
+
+```ts
+fuseUnaryChain(['sin', 'exp'], Float64Array.of(0, 1)); // => [1, 2.319776824715853]
+```
+
+## See Also
+
+`fuseUnaryChainAsync` may run the chain on the GPU.

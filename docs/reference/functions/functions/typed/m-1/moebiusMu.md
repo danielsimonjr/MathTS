@@ -19,3 +19,22 @@ moebiusMu(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`carmichaelLambda`](../c-1/carmichaelLambda.md) · [`chineseRemainder`](../c-2/chineseRemainder.md) · [`divisorSigma`](../d-1/divisorSigma.md) · [`divisors`](../d-1/divisors.md) · [`eulerPhi`](../e-1/eulerPhi.md) · [`jacobiSymbol`](../j/jacobiSymbol.md) · [`nextPrime`](../n-1/nextPrime.md) · [`prime`](../p-3/prime.md)
 <!-- END GENERATED -->
+
+Moebius mu of an integer: 0 when a squared prime divides it, else `-1` or `1` by the prime count.
+
+## Details
+
+- `n` — Integer input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+moebiusMu(30); // => -1
+moebiusMu(12); // => 0
+```
+
+## See Also
+
+`eulerPhi` counts coprimes.

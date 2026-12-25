@@ -20,3 +20,22 @@ function fuseUnaryChainAsync(
 
 **See Also:** [`fuseUnaryChain`](fuseUnaryChain.md) · [`fuseUnaryChainReduceAsync`](fuseUnaryChainReduceAsync.md)
 <!-- END GENERATED -->
+
+Async sibling of `fuseUnaryChain` that may run the chain on the GPU.
+
+## Details
+
+- `ops`, `xs` — Chain names and `Float64Array`, as `fuseUnaryChain`.
+- Returns a `Promise<Float64Array>`; the sync `fuseUnaryChain` keeps its synchronous contract.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await fuseUnaryChainAsync(['sin', 'exp'], xs)` equals fuseUnaryChain(['sin', 'exp'], xs).
+```
+
+## See Also
+
+`fuseUnaryChain` is the synchronous tier.

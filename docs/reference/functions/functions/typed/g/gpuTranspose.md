@@ -16,3 +16,26 @@ function gpuTranspose(a: DenseMatrix): Promise<DenseMatrix>;
 
 **See Also:** [`gpuAdd`](gpuAdd.md) · [`gpuMatmul`](gpuMatmul.md) · [`gpuScale`](gpuScale.md)
 <!-- END GENERATED -->
+
+Matrix transpose on the WebGPU backend with CPU fallback.
+
+## Details
+
+- `A` — `DenseMatrix` operand.
+- Returns a `Promise<DenseMatrix>`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const A = new DenseMatrix([
+  [1, 2],
+  [3, 4],
+]);
+// `await gpuTranspose(A)` gives a DenseMatrix of [[1, 3], [2, 4]].
+```
+
+## See Also
+
+`gpuMatmul` multiplies on the device.

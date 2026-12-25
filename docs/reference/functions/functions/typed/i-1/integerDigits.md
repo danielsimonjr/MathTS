@@ -22,3 +22,21 @@ integerDigits(...args: unknown[]): number[] | bigint[] | Fraction[]
 ```
 
 <!-- END GENERATED -->
+
+Decimal digits of an integer as an array, most significant first.
+
+## Details
+
+- `n` — Integer input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+integerDigits(1234); // => [1, 2, 3, 4]
+```
+
+## See Also
+
+[`str2num`](../s-2/str2num.md) and [`num2str`](../n-2/num2str.md) handle string forms.

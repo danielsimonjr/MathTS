@@ -19,3 +19,21 @@ primeFactors(...args: unknown[]): number[] | Fraction[] | readonly bigint[]
 
 **See Also:** [`carmichaelLambda`](../c-1/carmichaelLambda.md) · [`chineseRemainder`](../c-2/chineseRemainder.md) · [`divisorSigma`](../d-1/divisorSigma.md) · [`divisors`](../d-1/divisors.md) · [`eulerPhi`](../e-1/eulerPhi.md) · [`jacobiSymbol`](../j/jacobiSymbol.md) · [`moebiusMu`](../m-1/moebiusMu.md) · [`nextPrime`](../n-1/nextPrime.md)
 <!-- END GENERATED -->
+
+Prime factorization of an integer as a sorted factor list with multiplicity.
+
+## Details
+
+- `n` — Integer input.
+
+## Examples
+
+### Basic Examples
+
+```ts
+primeFactors(360); // => [2, 2, 2, 3, 3, 5]
+```
+
+## See Also
+
+[`divisors`](../d-1/divisors.md) lists the factors in product form.
