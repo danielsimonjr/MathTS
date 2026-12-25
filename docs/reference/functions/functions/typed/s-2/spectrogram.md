@@ -31,7 +31,7 @@ Spectrogram by short-time Fourier transform of windowed frames.
 ### Basic Examples
 
 ```ts
-spectrogram([1, 2, 3]).psd.length; // => 2
+spectrogram([1, 2, 3]).magnitude.length; // => 1
 ```
 
 ## See Also
