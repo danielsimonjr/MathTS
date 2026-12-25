@@ -15,7 +15,7 @@ linregress(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinRegressResult
 linregress(x: NumericOrUnitVector, y: NumericOrUnitVector): UnitLinRegressResult
 ```
 
-**See Also:** [`kendalltau`](kendalltau.md) · [`pearsonr`](../p-x/pearsonr.md) · [`spearmanr`](../p-x/spearmanr.md)
+**See Also:** [`kendallTauTest`](kendallTauTest.md) · [`kendalltau`](kendalltau.md) · [`pearsonr`](../p-x/pearsonr.md) · [`spearmanr`](../p-x/spearmanr.md)
 <!-- END GENERATED -->
 
 OLS simple linear regression with inference (the SciPy form).
