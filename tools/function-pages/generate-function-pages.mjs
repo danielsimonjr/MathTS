@@ -52,11 +52,12 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root. Add a new pair to extend the pages
- * to another category.
- *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * `gpu` package root; wave 7 the AssemblyScript package-root categories `assembly/(root)`,
+ * `assembly/ops`, `assembly/array-kernels`, `assembly/matrix-kernels` and
+ * `assembly/types` (#3020). Add a new pair to extend the pages
+ * to another category. A pair of {@link PACKAGE_ROOT_PAGED_CATEGORIES} pages only the
+ * names the matching list of {@link PACKAGE_ROOT_PAGED_NAMES_FILE} holds, so a wave pages
+ * exactly the names its inventory recorded as unlinked.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +143,11 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'assembly/(root)',
+  'assembly/ops',
+  'assembly/array-kernels',
+  'assembly/matrix-kernels',
+  'assembly/types',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -228,14 +234,49 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 pages the AssemblyScript package-root
+ * categories of `@danielsimonjr/mathts-wasm` (#3020): every record of these categories is
+ * a package-root export and the public API index lists every paged name in the
+ * `## @danielsimonjr/mathts-wasm` section. A pair in this set also keeps the listed-name
+ * gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'assembly/(root)',
+  'assembly/ops',
+  'assembly/array-kernels',
+  'assembly/matrix-kernels',
+  'assembly/types',
+]);
+
+/** File holding the package-root names each wave pages, keyed by workspace directory. */
+const PACKAGE_ROOT_PAGED_NAMES_FILE = join(HERE, 'package-root-paged-names.json');
+
+/**
+ * Reads the committed package-root name lists {@link PACKAGE_ROOT_PAGED_NAMES_FILE} holds.
+ *
+ * A pair of {@link PACKAGE_ROOT_PAGED_CATEGORIES} pages only the names its package key
+ * holds: wave 7 recorded exactly the `@danielsimonjr/mathts-wasm` package-root names the
+ * API index still left unlinked, so the package-root re-exports the wave did not record
+ * (the camelCase typed functions the API index already links through another package's
+ * page) page nothing. A package key the file does not hold pages every listed record, so
+ * a later wave that pages a package-root category whole needs no entry.
+ *
+ * @param {string} [path] - Absolute path of the committed list file.
+ * @returns {Map<string, Set<string>>} workspace directory → its paged names.
+ */
+export function loadPackageRootPagedNames(path = PACKAGE_ROOT_PAGED_NAMES_FILE) {
+  const raw = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
+  return new Map(Object.entries(raw).map(([pkg, names]) => [pkg, new Set(names)]));
+}
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
+
+/** The pseudo-category of a package's top-level exports, as docs/api/API.md reads it. */
+const ROOT_CATEGORY = '(root)';
+
+/** The record package the inventory names when it cannot resolve a source file. */
+const UNRESOLVED_PACKAGE = '(unresolved)';
 
 /**
  * Reads the names `docs/api/API.md` lists for each package, keyed by the exact package name of
@@ -314,6 +355,87 @@ export function apiRootExportNames(npmName, sections) {
   return map.get(npmName);
 }
 
+/** Cache for workspaceDirByNpmName. */
+let mapByNpm = null;
+
+/**
+ * The npm name → workspace directory map the unresolved-record remap reads. Built once:
+ * the root manifest's workspaces globs expand like `expandWorkspaces` of
+ * `tools/generate-public-api-index.mjs`, and the map keys each workspace directory by its
+ * manifest name.
+ *
+ * @returns {Map<string, string>} npm package name → workspace directory.
+ */
+export function workspaceDirByNpmName() {
+  if (mapByNpm === null) {
+    const root = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8'));
+    const map = new Map();
+    for (const pattern of root.workspaces ?? []) {
+      if (pattern.endsWith('/*')) {
+        const parent = pattern.slice(0, -2);
+        for (const entry of readdirSync(join(REPO, parent), { withFileTypes: true })) {
+          if (!entry.isDirectory()) continue;
+          const manifest = join(REPO, parent, entry.name, 'package.json');
+          if (!existsSync(manifest)) continue;
+          try {
+            const name = JSON.parse(readFileSync(manifest, 'utf8')).name;
+            if (typeof name === 'string' && !map.has(name)) map.set(name, `${parent}/${entry.name}`);
+          } catch {
+            // A malformed child manifest is not a workspace; skip it.
+          }
+        }
+      } else if (existsSync(join(REPO, pattern, 'package.json'))) {
+        const name = JSON.parse(readFileSync(join(REPO, pattern, 'package.json'), 'utf8')).name;
+        if (typeof name === 'string' && !map.has(name)) map.set(name, pattern);
+      }
+    }
+    mapByNpm = map;
+  }
+  return mapByNpm;
+}
+
+/**
+ * The workspace directory of an npm package name, or `null` when no workspace declares it.
+ *
+ * @param {string} npmName - The npm package name.
+ * @returns {string | null} The workspace directory, or `null`.
+ */
+export function workspaceDirOf(npmName) {
+  return workspaceDirByNpmName().get(npmName) ?? null;
+}
+
+/**
+ * Resolves a record the inventory could not place: the package-root export of the
+ * AssemblyScript runtime (`__new`, `__pin`, the `abort_*` family — declared by the
+ * AssemblyScript compiler itself, so the record carries no source file and the package
+ * `'(unresolved)'`). The public API index still lists the name under exactly one package
+ * section, because the built entry of `@danielsimonjr/mathts-wasm` exports it. When
+ * exactly one indexed root section lists the name, the record is remapped to that
+ * package's workspace directory with the `(root)` pseudo-category, so the name pages like
+ * any other package-root export. When no section or more than one section lists it, the
+ * record stays unresolved and pages nothing.
+ *
+ * @param {object} r - An inventory record.
+ * @param {Map<string, Set<string>>} publicApiNames - The names `docs/api/API.md` lists per
+ *   package (root sections only are consulted).
+ * @returns {object} The record, with `package`/`category` resolved when it was unresolvable.
+ */
+export function resolveUnresolvedRecord(r, publicApiNames) {
+  if (!r || r.package !== UNRESOLVED_PACKAGE) return r;
+  if (r.surfaces?.packageRoot !== true) return r;
+  const listing = [];
+  for (const [npmName, names] of publicApiNames) {
+    // A subpath section (`@scope/pkg/subpath`) is not a package root: npm names carry one
+    // slash, a subpath row carries two.
+    if ((npmName.match(/\//g) ?? []).length > 1) continue;
+    if (names.has(r.name)) listing.push(npmName);
+  }
+  if (listing.length !== 1) return r;
+  const pkgDir = workspaceDirOf(listing[0]);
+  if (pkgDir === null) return r;
+  return { ...r, package: pkgDir, category: ROOT_CATEGORY };
+}
+
 /**
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
@@ -335,28 +457,47 @@ export function apiRootExportNames(npmName, sections) {
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
  * pair is the precedent).
  *
+ * A record the inventory could not place (the AssemblyScript runtime functions of
+ * `@danielsimonjr/mathts-wasm`) is resolved first, by {@link resolveUnresolvedRecord}: the
+ * public API index lists the name under one package section, and the record pages as a
+ * package-root export of that package.
+ *
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
  *   package, from {@link loadPublicApiNames}.
+ * @param {Map<string, Set<string>>} [packageRootPagedNames] - The package-root names each
+ *   wave pages, from {@link loadPackageRootPagedNames}.
  * @returns {object[]} The selected records, one per public function.
  */
-export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames()) {
+export function selectedFunctions(
+  inventory,
+  publicApiNames = loadPublicApiNames(),
+  packageRootPagedNames = loadPackageRootPagedNames()
+) {
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
-  return inventory.records.filter((r) => {
+  return (
+    inventory.records
+      .map((r) => resolveUnresolvedRecord(r, publicApiNames))
+      .filter((r) => {
     const pair = `${r.package}/${r.category}`;
     if (r.classification !== 'function' || !wanted.has(pair)) return false;
     if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
       const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
       if (!listed) return false;
     }
+    if (packageRootPaged.has(pair)) {
+      const allow = packageRootPagedNames.get(r.package);
+      if (allow && !allow.has(r.name)) return false;
+    }
     const paged =
       r.surfaces?.functionsExport === true ||
       (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
     if (!paged) return false;
     return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
-  });
+      })
+  );
 }
 
 /**

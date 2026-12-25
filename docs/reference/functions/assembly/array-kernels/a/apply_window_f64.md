@@ -1,0 +1,18 @@
+# apply_window_f64
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-wasm`](https://www.npmjs.com/package/@danielsimonjr/mathts-wasm)
+
+**Source:** [`assembly/src/array-kernels/signal.ts`](https://github.com/danielsimonjr/MathTS/blob/main/assembly/src/array-kernels/signal.ts)
+
+**Surfaces:** package root
+
+**Usage**
+
+```ts
+apply_window_f64(samples: Float64Array, windowType: i32): i32
+```
+
+**See Also:** [`bartlett_psd_f64`](../b-g/bartlett_psd_f64.md) · [`chirp_z_transform_f64`](../b-g/chirp_z_transform_f64.md) · [`goertzel_f64`](../b-g/goertzel_f64.md) · [`welch_psd_f64`](../l-w/welch_psd_f64.md)
+<!-- END GENERATED -->

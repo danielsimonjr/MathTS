@@ -23,8 +23,10 @@ import {
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
   loadInventory,
+  loadPackageRootPagedNames,
   loadPublicApiNames,
   renderFactsBlock,
+  resolveUnresolvedRecord,
   selectedFunctions,
   simplifyType,
   surfacesLine,
@@ -149,6 +151,11 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 3,
+  'assembly/(root)': 10,
+  'assembly/ops': 214,
+  'assembly/array-kernels': 57,
+  'assembly/matrix-kernels': 5,
+  'assembly/types': 1,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -170,7 +177,15 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport ||
+          (r.surfaces.packageRoot &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -570,7 +585,14 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  // Wave 7 adds the five assembly pairs to the package-root set, and no later pair.
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'assembly/(root)',
+    'assembly/array-kernels',
+    'assembly/matrix-kernels',
+    'assembly/ops',
+    'assembly/types',
+  ]);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -740,6 +762,37 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // (366 pages) sit inside it, so they add the nothing here: 4486 + 767 + 286 + 143 = 5682.
+  // Wave 7 adds the 287 package-root pages of assembly outside the set: 5682 + 287 = 5969.
+  equal(outside.length, 5969);
+});
+
+test('resolveUnresolvedRecord resolves exactly the unresolved runtime functions', () => {
+  const pan = loadPublicApiNames();
+  const inv = loadInventory();
+  const resolved = inv.records
+    .filter((r) => r.package === '(unresolved)')
+    .map((r) => resolveUnresolvedRecord(r, pan))
+    .filter((r) => r.package === 'assembly')
+    .map((r) => r.name)
+    .sort();
+  deepEqual(
+    resolved,
+    ['__collect', '__new', '__pin', '__rtti_base', '__unpin', 'memory'],
+    'only the single-section-listed unresolved records resolve'
+  );
+});
+
+
+test('the wave-7 assembly selection equals the committed package-root name list', () => {
+  const selected = selectedFunctions(loadInventory())
+    .filter((r) => r.package === 'assembly')
+    .map((r) => r.name)
+    .sort();
+  const allow = [...(loadPackageRootPagedNames().get('assembly') ?? [])].sort();
+  deepEqual(selected, allow, 'assembly selection must equal the committed list');
+  // The package-root re-exports other packages already page page nothing here.
+  ok(!selected.includes('fft'));
+  ok(!selected.includes('carmichaelLambda'));
+  ok(!selected.includes('complex'));
 });
