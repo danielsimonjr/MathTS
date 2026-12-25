@@ -16,3 +16,21 @@ matrix_mean(data: Float64Array): f64
 
 **See Also:** [`matrix_add`](matrix_add.md) · [`matrix_add_inplace`](matrix_add_inplace.md) · [`matrix_add_scalar`](matrix_add_scalar.md) · [`matrix_add_scalar_inplace`](matrix_add_scalar_inplace.md) · [`matrix_axpy`](matrix_axpy.md) · [`matrix_copy`](matrix_copy.md) · [`matrix_diag`](matrix_diag.md) · [`matrix_div_elementwise`](matrix_div_elementwise.md)
 <!-- END GENERATED -->
+
+Mean of every element.
+
+## Details
+
+- `matrix_mean(data)` divides `matrix_sum(data)` by the flat length, and an empty buffer gives `NaN`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+matrix_mean(new Float64Array([1, 2, 3, 4, 5, 6])); // => 3.5
+```
+
+## See Also
+
+[matrix_sum](../m-2/matrix_sum.md) gives the numerator, and [matrix_norm_frobenius](../m-2/matrix_norm_frobenius.md) measures the scale.
