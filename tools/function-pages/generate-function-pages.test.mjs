@@ -581,10 +581,13 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // The set holds the 30 wave-6 statistics categories and the five wave-7 package-root pairs.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual(
-    [...PACKAGE_ROOT_PAGED_CATEGORIES].sort(),
-    ['gpu/(root)', 'matrix/(root)', 'matrix/backends', 'matrix/operations', 'matrix/types']
-  );
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'gpu/(root)',
+    'matrix/(root)',
+    'matrix/backends',
+    'matrix/operations',
+    'matrix/types',
+  ]);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
