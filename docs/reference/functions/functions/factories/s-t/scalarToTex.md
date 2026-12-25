@@ -36,22 +36,3 @@ scalarToTex(scalar.op('/', [scalar.symbol('x'), scalar.symbol('y')])); // => "\\
 ## See Also
 
 [`scalarToNode`](scalarToNode.md) builds the node of the same value, and [`nodeToScalar`](../m-r/nodeToScalar.md) reads the scalar tree back out of a node.
-
-Render a scalar-bridge kind value as TeX.
-
-## Details
-
-- `scalarToTex(scalar)` reads the same bridge object [`scalarToNode`](scalarToNode.md) reads and returns the TeX string of its value; a plain number without the wrapper throws `ScalarBuildError`.
-- The constant sub-tree renders exactly as the node tree would, so the bridge kinds carry no separate TeX rules.
-
-## Examples
-
-### Basic Examples
-
-```ts
-scalarToTex({ kind: 'number', value: 4 }); // => "4"
-```
-
-## See Also
-
-[`scalarToNode`](scalarToNode.md) builds the node of the same value, and `nodeToScalar` reads the bridge value back out of a node.
