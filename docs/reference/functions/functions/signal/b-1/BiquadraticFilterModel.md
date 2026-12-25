@@ -43,4 +43,4 @@ BiquadraticFilterModel(['Lowpass', [2, 3]]).b; // => [4]
 
 ## See Also
 
-[`EquirippleFilterKernel`](../e/equirippleFilterKernel.md) designs the FIR form of the same responses.
+[`EquirippleFilterKernel`](../e/EquirippleFilterKernel.md) designs the FIR form of the same responses.

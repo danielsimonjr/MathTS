@@ -34,4 +34,4 @@ kaiserwin([0.4, 0.5], [1, 0], [0.01, 0.1]).length; // => 47
 
 ## See Also
 
-[`kaiserBeta`](kaiserBeta.md) sizes the window, and [`EquirippleFilterKernel`](../e/equirippleFilterKernel.md) is the true equiripple design.
+[`kaiserBeta`](kaiserBeta.md) sizes the window, and [`EquirippleFilterKernel`](../e/EquirippleFilterKernel.md) is the true equiripple design.

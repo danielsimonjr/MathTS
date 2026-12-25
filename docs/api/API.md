@@ -1121,199 +1121,199 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### control (193)
 
-- [`abcd_normalize`](functions.md) · function · `(A?: AbcdMatrixInput, B?: AbcdMatrixInput, C?: AbcdMatrixInput, D?: AbcdMatrixInput): NormalizedStateSpace`
-- [`abcdNormalize`](functions.md) · function · `(A?: AbcdMatrixInput, B?: AbcdMatrixInput, C?: AbcdMatrixInput, D?: AbcdMatrixInput): NormalizedStateSpace`
-- [`absorbDelay`](functions.md) · function · `(sys: LtiModelInput): LtiModel`
-- [`allmargin`](functions.md) · function · `(system: LtiModelInput | DelayStateSpaceModel): AllMarginResult`
-- [`appendSystems`](functions.md) · function · `(...systems: readonly LtiModelInput[]): LtiModel`
-- [`augstate`](functions.md) · function · `(sys: LtiModelInput): StateSpaceModel`
-- [`balreal`](functions.md) · function · `(sys: LtiModelInput): BalancedRealizationResult`
-- [`balred`](functions.md) · function · `(sys: LtiModelInput, orders: number, options?: BalredOptions): StateSpaceModel`
-- [`bdschur`](functions.md) · function · `(A: ControlMatrixInput, condmax = 1e4): BlockSchurResult`
-- [`bode`](functions.md) · function · `(system: LtiModelInput, w?: ControlVectorInput, n = 100): BodeResult`
-- [`c2d`](functions.md) · function · `(sys: LtiModelInput, Ts: number, method: C2dMethod | C2dOptions = 'zoh'): LtiModel`
-- [`canon`](functions.md) · function · `(sys: LtiModelInput, type: 'modal' | 'companion' = 'modal', condmax = 1e8): CanonicalFormResult`
-- [`compreal`](functions.md) · function · `(sys: LtiModelInput, type: CompanionType = 'c'): StateSpaceModel`
-- [`connect`](functions.md) · function · `(systems: LtiModelInput | readonly LtiModelInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutputs?: re...`
-- [`controlFreqs`](functions.md) · function · `(b: ControlVectorInput, a: ControlVectorInput, worN?: number | ControlVectorInput): FreqRespResult`
-- [`controllabilityGramian`](functions.md) · function · `(sys: LtiModelInput): number[][]`
-- [`controllabilityMatrix`](functions.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, BInput?: ControlMatrixInput): number[][]`
-- [`controllableDecomposition`](functions.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): ModelDecomposition`
-- [`controllableModelQ`](functions.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): boolean`
-- [`covar`](functions.md) · function · `(sys: LtiModelInput, W: number | ControlMatrixInput): CovarianceResult`
-- [`ctrb`](functions.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, BInput?: ControlMatrixInput): number[][]`
-- [`ctrbf`](functions.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, tol?: number): StaircaseFormResult`
-- [`d2c`](functions.md) · function · `(sys: LtiModelInput, method: D2cMethod | D2cOptions = 'zoh'): LtiModel`
-- [`d2d`](functions.md) · function · `(sys: LtiModelInput, Ts: number, method: D2cMethod | D2cOptions = 'zoh'): LtiModel`
-- [`damp`](functions.md) · function · `(sysOrPoles: LtiModelInput | readonly ControlComplexInput[], dt = 0): DampResult`
-- [`db2mag`](functions.md) · function · `(db: number): number`
-- [`dbode`](functions.md) · function · `(system: LtiModelInput, w?: ControlVectorInput, n = 100): BodeResult`
-- [`dcgain`](functions.md) · function · `(sys: LtiModelInput): number | number[][]`
-- [`delayss`](functions.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, D: ControlMatrixInput | null, terms: readonly DelayTerm[], dt?: number): DelayStateSpaceModel`
+- [`abcd_normalize`](../reference/functions/functions/control/a-c/abcd_normalize.md) · function · `(A?: AbcdMatrixInput, B?: AbcdMatrixInput, C?: AbcdMatrixInput, D?: AbcdMatrixInput): NormalizedStateSpace`
+- [`abcdNormalize`](../reference/functions/functions/control/a-c/abcdNormalize.md) · function · `(A?: AbcdMatrixInput, B?: AbcdMatrixInput, C?: AbcdMatrixInput, D?: AbcdMatrixInput): NormalizedStateSpace`
+- [`absorbDelay`](../reference/functions/functions/control/a-c/absorbDelay.md) · function · `(sys: LtiModelInput): LtiModel`
+- [`allmargin`](../reference/functions/functions/control/a-c/allmargin.md) · function · `(system: LtiModelInput | DelayStateSpaceModel): AllMarginResult`
+- [`appendSystems`](../reference/functions/functions/control/a-c/appendSystems.md) · function · `(...systems: readonly LtiModelInput[]): LtiModel`
+- [`augstate`](../reference/functions/functions/control/a-c/augstate.md) · function · `(sys: LtiModelInput): StateSpaceModel`
+- [`balreal`](../reference/functions/functions/control/a-c/balreal.md) · function · `(sys: LtiModelInput): BalancedRealizationResult`
+- [`balred`](../reference/functions/functions/control/a-c/balred.md) · function · `(sys: LtiModelInput, orders: number, options?: BalredOptions): StateSpaceModel`
+- [`bdschur`](../reference/functions/functions/control/a-c/bdschur.md) · function · `(A: ControlMatrixInput, condmax = 1e4): BlockSchurResult`
+- [`bode`](../reference/functions/functions/control/a-c/bode.md) · function · `(system: LtiModelInput, w?: ControlVectorInput, n = 100): BodeResult`
+- [`c2d`](../reference/functions/functions/control/a-c/c2d.md) · function · `(sys: LtiModelInput, Ts: number, method: C2dMethod | C2dOptions = 'zoh'): LtiModel`
+- [`canon`](../reference/functions/functions/control/a-c/canon.md) · function · `(sys: LtiModelInput, type: 'modal' | 'companion' = 'modal', condmax = 1e8): CanonicalFormResult`
+- [`compreal`](../reference/functions/functions/control/a-c/compreal.md) · function · `(sys: LtiModelInput, type: CompanionType = 'c'): StateSpaceModel`
+- [`connect`](../reference/functions/functions/control/a-c/connect.md) · function · `(systems: LtiModelInput | readonly LtiModelInput[], connectionsOrInputs: readonly string[] | ConnectNamedSpec | ConnectIndexSpec | readonly (readonly number[])[], outputsOrInputs?: readonly string[] | readonly number[], maybeOutputs?: re...`
+- [`controlFreqs`](../reference/functions/functions/control/a-c/controlFreqs.md) · function · `(b: ControlVectorInput, a: ControlVectorInput, worN?: number | ControlVectorInput): FreqRespResult`
+- [`controllabilityGramian`](../reference/functions/functions/control/a-c/controllabilityGramian.md) · function · `(sys: LtiModelInput): number[][]`
+- [`controllabilityMatrix`](../reference/functions/functions/control/a-c/controllabilityMatrix.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, BInput?: ControlMatrixInput): number[][]`
+- [`controllableDecomposition`](../reference/functions/functions/control/a-c/controllableDecomposition.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): ModelDecomposition`
+- [`controllableModelQ`](../reference/functions/functions/control/a-c/controllableModelQ.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): boolean`
+- [`covar`](../reference/functions/functions/control/a-c/covar.md) · function · `(sys: LtiModelInput, W: number | ControlMatrixInput): CovarianceResult`
+- [`ctrb`](../reference/functions/functions/control/a-c/ctrb.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, BInput?: ControlMatrixInput): number[][]`
+- [`ctrbf`](../reference/functions/functions/control/a-c/ctrbf.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, tol?: number): StaircaseFormResult`
+- [`d2c`](../reference/functions/functions/control/d/d2c.md) · function · `(sys: LtiModelInput, method: D2cMethod | D2cOptions = 'zoh'): LtiModel`
+- [`d2d`](../reference/functions/functions/control/d/d2d.md) · function · `(sys: LtiModelInput, Ts: number, method: D2cMethod | D2cOptions = 'zoh'): LtiModel`
+- [`damp`](../reference/functions/functions/control/d/damp.md) · function · `(sysOrPoles: LtiModelInput | readonly ControlComplexInput[], dt = 0): DampResult`
+- [`db2mag`](../reference/functions/functions/control/d/db2mag.md) · function · `(db: number): number`
+- [`dbode`](../reference/functions/functions/control/d/dbode.md) · function · `(system: LtiModelInput, w?: ControlVectorInput, n = 100): BodeResult`
+- [`dcgain`](../reference/functions/functions/control/d/dcgain.md) · function · `(sys: LtiModelInput): number | number[][]`
+- [`delayss`](../reference/functions/functions/control/d/delayss.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, D: ControlMatrixInput | null, terms: readonly DelayTerm[], dt?: number): DelayStateSpaceModel`
 - [`DelayStateSpaceModel`](functions.md) · class · `new (base: NormalizedStateSpace, terms: readonly DelayTerm[], dt = 0, names: { inputName?: readonly string[]; outputName?: readonly string[] } = {})`
-- [`descriptorStateSpace`](functions.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): DescriptorStateSpaceModel`
+- [`descriptorStateSpace`](../reference/functions/functions/control/d/descriptorStateSpace.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): DescriptorStateSpaceModel`
 - [`DescriptorStateSpaceModel`](functions.md) · class · `new (A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, D: ControlMatrixInput | null, E: ControlMatrixInput, dtOrOpts?: DtOrOptions)`
-- [`dfreqresp`](functions.md) · function · `(system: LtiModelInput, w?: ControlVectorInput, n = 10000, whole = false): FreqRespResult`
-- [`dimpulse`](functions.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
-- [`discreteInputOutputModel`](functions.md) · function · `(steps: readonly InputOutputStep[], options: { inputs?: number; dt?: number } = {}): DiscreteInputOutputModel`
+- [`dfreqresp`](../reference/functions/functions/control/d/dfreqresp.md) · function · `(system: LtiModelInput, w?: ControlVectorInput, n = 10000, whole = false): FreqRespResult`
+- [`dimpulse`](../reference/functions/functions/control/d/dimpulse.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
+- [`discreteInputOutputModel`](../reference/functions/functions/control/d/discreteInputOutputModel.md) · function · `(steps: readonly InputOutputStep[], options: { inputs?: number; dt?: number } = {}): DiscreteInputOutputModel`
 - [`DiscreteInputOutputModel`](functions.md) · class · `new (private readonly steps: readonly InputOutputStep[], readonly inputs: number, readonly dt: number)`
-- [`discreteLQEstimatorGains`](functions.md) · function · `(sys: LtiModelInput, noise: readonly [WeightMatrixInput, WeightMatrixInput], Ts: number, options: Omit<LqEstimatorOptions, 'sensors'> = {}): number[][]`
-- [`discreteLQRegulatorGains`](functions.md) · function · `(sys: LtiModelInput, weights: RegulatorWeights, Ts: number): number[][]`
-- [`dlqr`](functions.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, bOrQ: ControlMatrixInput | WeightMatrixInput, qOrR: WeightMatrixInput, rOrN?: WeightMatrixInput, maybeN?: WeightMatrixInput): LqrResult`
-- [`dlsim`](functions.md) · function · `(system: LtiModelInput, u: ControlVectorInput | readonly (readonly number[])[], t?: ControlVectorInput, x0?: ControlVectorInput): ControlTimeResponseResult`
-- [`dlti`](functions.md) · function · `(...args: readonly unknown[]): DltiSystem`
-- [`dlyapchol`](functions.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, E?: ControlMatrixInput): number[][]`
-- [`drss`](functions.md) · function · `(n = 1, p = 1, m = 1, options: RandomModelOptions = {}): StateSpaceModel`
-- [`dsort`](functions.md) · function · `(poles: readonly ControlComplexInput[]): PoleSortResult`
-- [`dss`](functions.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, D: ControlMatrixInput | null, E: ControlMatrixInput, dtOrOpts?: DtOrOptions): DescriptorStateSpaceModel`
-- [`dss2ss`](functions.md) · function · `(sys: DescriptorStateSpaceModel): StateSpaceModel`
-- [`dssdata`](functions.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): DssData`
-- [`dstep`](functions.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
-- [`dualSystemsModel`](functions.md) · function · `(sys: LtiModelInput): LtiModel`
-- [`esort`](functions.md) · function · `(poles: readonly ControlComplexInput[]): PoleSortResult`
-- [`estim`](functions.md) · function · `(sys: LtiModelInput, L: ControlMatrixInput, options: EstimatorOptions = {}): StateSpaceModel`
-- [`estimatorGains`](functions.md) · function · `(sys: LtiModelInput, poles: readonly ControlComplexInput[], sensors?: readonly number[]): number[][]`
-- [`estimatorRegulator`](functions.md) · function · `(sys: LtiModelInput, gains: readonly [ControlMatrixInput, ControlMatrixInput], options: RegulatorOptions = {}): RegulatorDesign`
-- [`evalfr`](functions.md) · function · `(sys: EvaluableSystem, x: ControlComplexInput): ComplexPoint | ComplexPoint[][]`
-- [`extendedKalmanFilter`](functions.md) · function · `(stateTransitionFcn: FilterFunction, measurementFcn: FilterFunction, initialState: ControlVectorInput, options: ExtendedKalmanFilterOptions = {}): ExtendedKalmanFilter`
+- [`discreteLQEstimatorGains`](../reference/functions/functions/control/d/discreteLQEstimatorGains.md) · function · `(sys: LtiModelInput, noise: readonly [WeightMatrixInput, WeightMatrixInput], Ts: number, options: Omit<LqEstimatorOptions, 'sensors'> = {}): number[][]`
+- [`discreteLQRegulatorGains`](../reference/functions/functions/control/d/discreteLQRegulatorGains.md) · function · `(sys: LtiModelInput, weights: RegulatorWeights, Ts: number): number[][]`
+- [`dlqr`](../reference/functions/functions/control/d/dlqr.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, bOrQ: ControlMatrixInput | WeightMatrixInput, qOrR: WeightMatrixInput, rOrN?: WeightMatrixInput, maybeN?: WeightMatrixInput): LqrResult`
+- [`dlsim`](../reference/functions/functions/control/d/dlsim.md) · function · `(system: LtiModelInput, u: ControlVectorInput | readonly (readonly number[])[], t?: ControlVectorInput, x0?: ControlVectorInput): ControlTimeResponseResult`
+- [`dlti`](../reference/functions/functions/control/d/dlti.md) · function · `(...args: readonly unknown[]): DltiSystem`
+- [`dlyapchol`](../reference/functions/functions/control/d/dlyapchol.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, E?: ControlMatrixInput): number[][]`
+- [`drss`](../reference/functions/functions/control/d/drss.md) · function · `(n = 1, p = 1, m = 1, options: RandomModelOptions = {}): StateSpaceModel`
+- [`dsort`](../reference/functions/functions/control/d/dsort.md) · function · `(poles: readonly ControlComplexInput[]): PoleSortResult`
+- [`dss`](../reference/functions/functions/control/d/dss.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, D: ControlMatrixInput | null, E: ControlMatrixInput, dtOrOpts?: DtOrOptions): DescriptorStateSpaceModel`
+- [`dss2ss`](../reference/functions/functions/control/d/dss2ss.md) · function · `(sys: DescriptorStateSpaceModel): StateSpaceModel`
+- [`dssdata`](../reference/functions/functions/control/d/dssdata.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): DssData`
+- [`dstep`](../reference/functions/functions/control/d/dstep.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
+- [`dualSystemsModel`](../reference/functions/functions/control/d/dualSystemsModel.md) · function · `(sys: LtiModelInput): LtiModel`
+- [`esort`](../reference/functions/functions/control/e-h/esort.md) · function · `(poles: readonly ControlComplexInput[]): PoleSortResult`
+- [`estim`](../reference/functions/functions/control/e-h/estim.md) · function · `(sys: LtiModelInput, L: ControlMatrixInput, options: EstimatorOptions = {}): StateSpaceModel`
+- [`estimatorGains`](../reference/functions/functions/control/e-h/estimatorGains.md) · function · `(sys: LtiModelInput, poles: readonly ControlComplexInput[], sensors?: readonly number[]): number[][]`
+- [`estimatorRegulator`](../reference/functions/functions/control/e-h/estimatorRegulator.md) · function · `(sys: LtiModelInput, gains: readonly [ControlMatrixInput, ControlMatrixInput], options: RegulatorOptions = {}): RegulatorDesign`
+- [`evalfr`](../reference/functions/functions/control/e-h/evalfr.md) · function · `(sys: EvaluableSystem, x: ControlComplexInput): ComplexPoint | ComplexPoint[][]`
+- [`extendedKalmanFilter`](../reference/functions/functions/control/e-h/extendedKalmanFilter.md) · function · `(stateTransitionFcn: FilterFunction, measurementFcn: FilterFunction, initialState: ControlVectorInput, options: ExtendedKalmanFilterOptions = {}): ExtendedKalmanFilter`
 - [`ExtendedKalmanFilter`](functions.md) · class · `new (f: FilterFunction, h: FilterFunction, initialState: ControlVectorInput, options: ExtendedKalmanFilterOptions = {})`
-- [`feedback`](functions.md) · function · `(sys1: LtiModelInput, sys2?: LtiModelInput | number, sign?: 1 | -1): LtiModel`
-- [`feedbackSector`](functions.md) · function · `(sys: LtiModelInput, sector: SectorBounds): FeedbackSectorResult`
-- [`filt`](functions.md) · function · `(num: ControlVectorInput, den: ControlVectorInput, Ts: number | LtiSystemOptions = 1): TransferFunctionModel`
-- [`frd`](functions.md) · function · `(responseOrSys: FrequencyResponseInput | EvaluableSystem, freq: ControlVectorInput, options: FrdOptions = {}): FrequencyResponseDataModel`
-- [`frdata`](functions.md) · function · `(sys: FrequencyResponseDataModel): FrdData`
-- [`freqresp`](functions.md) · function · `(system: LtiModelInput, w?: ControlVectorInput, n = 10000): FreqRespResult`
-- [`freqsep`](functions.md) · function · `(sys: LtiModelInput, fcut: number): FreqsepResult`
+- [`feedback`](../reference/functions/functions/control/e-h/feedback.md) · function · `(sys1: LtiModelInput, sys2?: LtiModelInput | number, sign?: 1 | -1): LtiModel`
+- [`feedbackSector`](../reference/functions/functions/control/e-h/feedbackSector.md) · function · `(sys: LtiModelInput, sector: SectorBounds): FeedbackSectorResult`
+- [`filt`](../reference/functions/functions/control/e-h/filt.md) · function · `(num: ControlVectorInput, den: ControlVectorInput, Ts: number | LtiSystemOptions = 1): TransferFunctionModel`
+- [`frd`](../reference/functions/functions/control/e-h/frd.md) · function · `(responseOrSys: FrequencyResponseInput | EvaluableSystem, freq: ControlVectorInput, options: FrdOptions = {}): FrequencyResponseDataModel`
+- [`frdata`](../reference/functions/functions/control/e-h/frdata.md) · function · `(sys: FrequencyResponseDataModel): FrdData`
+- [`freqresp`](../reference/functions/functions/control/e-h/freqresp.md) · function · `(system: LtiModelInput, w?: ControlVectorInput, n = 10000): FreqRespResult`
+- [`freqsep`](../reference/functions/functions/control/e-h/freqsep.md) · function · `(sys: LtiModelInput, fcut: number): FreqsepResult`
 - [`FrequencyResponseDataModel`](functions.md) · class · `new (response: ComplexPoint[][][], frequency: number[], options: LtiSystemOptions = {})`
-- [`fullInformationOutputRegulator`](functions.md) · function · `(plant: LtiModelInput, exosystem: ControlMatrixInput, spec: OutputRegulatorSpec, options: OutputRegulatorOptions = {}): OutputRegulatorResult`
-- [`gainMargins`](functions.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): StabilityMargin[]`
-- [`gainPhaseMargins`](functions.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): GainPhaseMarginsResult`
-- [`gcare`](functions.md) · function · `(H: ControlMatrixInput, J: ControlMatrixInput, n?: number): PencilRiccatiResult`
-- [`gdare`](functions.md) · function · `(H: ControlMatrixInput, J: ControlMatrixInput, n?: number): PencilRiccatiResult`
-- [`gensig`](functions.md) · function · `(type: SignalType, tau: number, tf: number = 5 * tau, ts: number = tau / 64): GeneratedSignal`
-- [`getPassiveIndex`](functions.md) · function · `(sys: LtiModelInput, type: PassivityIndexType = 'relative'): PassivityIndexResult`
-- [`getPeakGain`](functions.md) · function · `(sys: LtiModelInput, tol = 1e-9, fband?: readonly [number, number]): PeakGainResult`
-- [`gram`](functions.md) · function · `(sys: LtiModelInput, type: GramianType): number[][]`
-- [`h2Norm`](functions.md) · function · `(sys: LtiModelInput): number`
-- [`hinfNorm`](functions.md) · function · `(sys: LtiModelInput, tol = 1e-9): HinfNormResult`
-- [`hsvd`](functions.md) · function · `(sys: LtiModelInput): number[]`
-- [`icare`](functions.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, Q: WeightMatrixInput, R?: WeightMatrixInput | null, S?: ControlMatrixInput | null, E?: ControlMatrixInput | null, G?: ControlMatrixInput | null): RiccatiResult`
-- [`idare`](functions.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, Q: WeightMatrixInput, R?: WeightMatrixInput | null, S?: ControlMatrixInput | null, E?: ControlMatrixInput | null): RiccatiResult`
-- [`imp2exp`](functions.md) · function · `(A: ControlMatrixInput, yidx: readonly number[], uidx: readonly number[]): number[][]`
-- [`impulse`](functions.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
-- [`initial`](functions.md) · function · `(system: LtiModelInput, x0: ControlVectorInput, optsOrT?: ControlVectorInput | Omit<TimeResponseOptions, 'x0' | 'input'>): ControlTimeResponseResult`
-- [`inputOutputResponse`](functions.md) · function · `(sys: | LtiModelInput | DelayStateSpaceModel | DescriptorStateSpaceModel | DiscreteInputOutputModel | SimulatableSystem, u: ResponseInput, t: ControlVectorInput, options: InputOutputResponseOptions = {}): InputOutputResponseResult`
-- [`internallyBalancedDecomposition`](functions.md) · function · `(sys: LtiModelInput): BalancedDecomposition`
-- [`isLtiModel`](functions.md) · type-guard · `(value: unknown): value is LtiModel`
-- [`isPassive`](functions.md) · function · `(sys: LtiModelInput, nu = 0, rho = 0): boolean`
-- [`isproper`](functions.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): boolean`
-- [`isStableSystem`](functions.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): boolean`
-- [`jordanModelDecomposition`](functions.md) · function · `(sys: LtiModelInput): ModelDecomposition`
-- [`kalman`](functions.md) · function · `(sys: LtiModelInput, Qn: WeightMatrixInput, Rn: WeightMatrixInput, Nn?: ControlMatrixInput, options: KalmanOptions = {}): KalmanDesignResult`
-- [`kalmanEstimator`](functions.md) · function · `(sysOrA: LtiModelInput | ControlMatrixInput, qOrC: WeightMatrixInput | ControlMatrixInput, rOrQ: WeightMatrixInput, nOrR?: WeightMatrixInput, gOrDt?: ControlMatrixInput | number): KalmanEstimatorResult`
-- [`kalmd`](functions.md) · function · `(sys: LtiModelInput, Qn: WeightMatrixInput, Rn: WeightMatrixInput, Ts: number, options: Omit<KalmanOptions, 'sensors'> = {}): KalmanDesignResult`
-- [`kroneckerModelDecomposition`](functions.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): KroneckerModelDecompositionResult`
-- [`lft`](functions.md) · function · `(sys1: LtiModelInput, sys2: LtiModelInput, nu?: number, ny?: number): StateSpaceModel`
-- [`lqEstimatorGains`](functions.md) · function · `(sys: LtiModelInput, noise: NoiseCovariances, options: LqEstimatorOptions = {}): number[][]`
-- [`lqg`](functions.md) · function · `(sys: LtiModelInput, QXU: ControlMatrixInput, QWV: ControlMatrixInput, options: LqgOptions = {}): StateSpaceModel`
-- [`lqgreg`](functions.md) · function · `(kest: LtiModelInput, K: ControlMatrixInput): StateSpaceModel`
-- [`lqgRegulator`](functions.md) · function · `(sys: LtiModelInput, noise: NoiseCovariances, weights: RegulatorWeights, options: Omit<RegulatorOptions, 'known'> = {}): LqgRegulatorDesign`
-- [`lqgtrack`](functions.md) · function · `(kest: LtiModelInput, K: ControlMatrixInput, structure: ServoStructure = '2dof'): StateSpaceModel`
-- [`lqi`](functions.md) · function · `(sys: LtiModelInput, Q: WeightMatrixInput, R: WeightMatrixInput, N?: ControlMatrixInput): LqrResult`
-- [`lqOutputRegulatorGains`](functions.md) · function · `(sys: LtiModelInput, weights: RegulatorWeights): number[][]`
-- [`lqr`](functions.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, bOrQ: ControlMatrixInput | WeightMatrixInput, qOrR: WeightMatrixInput, rOrN?: WeightMatrixInput, maybeN?: WeightMatrixInput): LqrResult`
-- [`lqrd`](functions.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, Q: WeightMatrixInput, R: WeightMatrixInput, Ts: number, N?: ControlMatrixInput): LqrResult`
-- [`lqRegulatorTrain`](functions.md) · function · `(env: TrainingEnvironment, weights: RegulatorWeights, options: RegulatorTrainOptions = {}): RegulatorTrainResult`
-- [`lqry`](functions.md) · function · `(sys: LtiModelInput, Qy: WeightMatrixInput, R: WeightMatrixInput, N?: ControlMatrixInput): LqrResult`
-- [`lsim`](functions.md) · function · `(system: LtiModelInput, u: ControlVectorInput | readonly (readonly number[])[], t?: ControlVectorInput, x0?: ControlVectorInput, opts?: LsimOptions): ControlTimeResponseResult`
-- [`lsiminfo`](functions.md) · function · `(yInput: ControlVectorInput, tOrOpts?: ControlVectorInput | LsimInfoOptions, yfinalOrOpts?: number | LsimInfoOptions, maybeOpts?: LsimInfoOptions): LsimInfoResult`
-- [`lti`](functions.md) · function · `(...args: readonly unknown[]): LtiSystem`
-- [`ltiNorm`](functions.md) · function · `(sys: LtiModelInput, p: LtiNormType = 2, tol = 1e-9): number`
-- [`lyapchol`](functions.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, E?: ControlMatrixInput): number[][]`
-- [`mag2db`](functions.md) · function · `(mag: number): number`
-- [`margin`](functions.md) · function · `(system: LtiModelInput | DelayStateSpaceModel): MarginResult`
-- [`minimalStateSpaceModel`](functions.md) · function · `(sys: LtiModelInput, tol: number = MINREAL_TOLERANCE): StateSpaceModel`
-- [`minreal`](functions.md) · function · `(sys: LtiModelInput, tol: number = MINREAL_TOLERANCE): LtiModel`
-- [`modalreal`](functions.md) · function · `(sys: LtiModelInput, options: ModalRealizationOptions = {}): ModalRealizationResult`
-- [`modalsep`](functions.md) · function · `(sys: LtiModelInput, count?: number, region?: (pole: ComplexPoint) => number): ModalSeparationResult`
-- [`modred`](functions.md) · function · `(sys: LtiModelInput, elim: readonly number[], method: StateEliminationMethod = 'matchdc'): StateSpaceModel`
-- [`modsep`](functions.md) · function · `(sys: LtiModelInput, count: number, region: (pole: ComplexPoint) => number): ModalSeparationResult`
-- [`nichols`](functions.md) · function · `(sys: FrequencyCurveInput, w?: ControlVectorInput, options: CurveOptions = {}): NicholsResult`
-- [`nicholsGridLines`](functions.md) · function · `(options: GridLineOptions = {}): ChartGridLine[]`
-- [`nyquist`](functions.md) · function · `(sys: FrequencyCurveInput, w?: ControlVectorInput, options: CurveOptions = {}): NyquistResult`
-- [`nyquistGridLines`](functions.md) · function · `(options: GridLineOptions = {}): ChartGridLine[]`
-- [`observabilityGramian`](functions.md) · function · `(sys: LtiModelInput): number[][]`
-- [`observabilityMatrix`](functions.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, CInput?: ControlMatrixInput): number[][]`
-- [`observableDecomposition`](functions.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): ModelDecomposition`
-- [`observableModelQ`](functions.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): boolean`
-- [`obsv`](functions.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, CInput?: ControlMatrixInput): number[][]`
-- [`obsvf`](functions.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, tol?: number): StaircaseFormResult`
-- [`outputControllabilityMatrix`](functions.md) · function · `(sys: LtiModelInput): number[][]`
-- [`outputControllableModelQ`](functions.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): boolean`
-- [`pade`](functions.md) · function · `(T: number, N?: number): DelayApproximation`
-- [`parallel`](functions.md) · function · `(sys1: LtiModelInput, sys2: LtiModelInput, in1?: readonly number[], in2?: readonly number[], out1?: readonly number[], out2?: readonly number[]): LtiModel`
-- [`particleFilter`](functions.md) · function · `(stateTransitionFcn: ParticleTransition, measurementLikelihoodFcn: ParticleLikelihood, options: ParticleFilterOptions = {}): ParticleFilter`
+- [`fullInformationOutputRegulator`](../reference/functions/functions/control/e-h/fullInformationOutputRegulator.md) · function · `(plant: LtiModelInput, exosystem: ControlMatrixInput, spec: OutputRegulatorSpec, options: OutputRegulatorOptions = {}): OutputRegulatorResult`
+- [`gainMargins`](../reference/functions/functions/control/e-h/gainMargins.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): StabilityMargin[]`
+- [`gainPhaseMargins`](../reference/functions/functions/control/e-h/gainPhaseMargins.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): GainPhaseMarginsResult`
+- [`gcare`](../reference/functions/functions/control/e-h/gcare.md) · function · `(H: ControlMatrixInput, J: ControlMatrixInput, n?: number): PencilRiccatiResult`
+- [`gdare`](../reference/functions/functions/control/e-h/gdare.md) · function · `(H: ControlMatrixInput, J: ControlMatrixInput, n?: number): PencilRiccatiResult`
+- [`gensig`](../reference/functions/functions/control/e-h/gensig.md) · function · `(type: SignalType, tau: number, tf: number = 5 * tau, ts: number = tau / 64): GeneratedSignal`
+- [`getPassiveIndex`](../reference/functions/functions/control/e-h/getPassiveIndex.md) · function · `(sys: LtiModelInput, type: PassivityIndexType = 'relative'): PassivityIndexResult`
+- [`getPeakGain`](../reference/functions/functions/control/e-h/getPeakGain.md) · function · `(sys: LtiModelInput, tol = 1e-9, fband?: readonly [number, number]): PeakGainResult`
+- [`gram`](../reference/functions/functions/control/e-h/gram.md) · function · `(sys: LtiModelInput, type: GramianType): number[][]`
+- [`h2Norm`](../reference/functions/functions/control/e-h/h2Norm.md) · function · `(sys: LtiModelInput): number`
+- [`hinfNorm`](../reference/functions/functions/control/e-h/hinfNorm.md) · function · `(sys: LtiModelInput, tol = 1e-9): HinfNormResult`
+- [`hsvd`](../reference/functions/functions/control/e-h/hsvd.md) · function · `(sys: LtiModelInput): number[]`
+- [`icare`](../reference/functions/functions/control/i-k/icare.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, Q: WeightMatrixInput, R?: WeightMatrixInput | null, S?: ControlMatrixInput | null, E?: ControlMatrixInput | null, G?: ControlMatrixInput | null): RiccatiResult`
+- [`idare`](../reference/functions/functions/control/i-k/idare.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, Q: WeightMatrixInput, R?: WeightMatrixInput | null, S?: ControlMatrixInput | null, E?: ControlMatrixInput | null): RiccatiResult`
+- [`imp2exp`](../reference/functions/functions/control/i-k/imp2exp.md) · function · `(A: ControlMatrixInput, yidx: readonly number[], uidx: readonly number[]): number[][]`
+- [`impulse`](../reference/functions/functions/control/i-k/impulse.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
+- [`initial`](../reference/functions/functions/control/i-k/initial.md) · function · `(system: LtiModelInput, x0: ControlVectorInput, optsOrT?: ControlVectorInput | Omit<TimeResponseOptions, 'x0' | 'input'>): ControlTimeResponseResult`
+- [`inputOutputResponse`](../reference/functions/functions/control/i-k/inputOutputResponse.md) · function · `(sys: | LtiModelInput | DelayStateSpaceModel | DescriptorStateSpaceModel | DiscreteInputOutputModel | SimulatableSystem, u: ResponseInput, t: ControlVectorInput, options: InputOutputResponseOptions = {}): InputOutputResponseResult`
+- [`internallyBalancedDecomposition`](../reference/functions/functions/control/i-k/internallyBalancedDecomposition.md) · function · `(sys: LtiModelInput): BalancedDecomposition`
+- [`isLtiModel`](../reference/functions/functions/control/i-k/isLtiModel.md) · type-guard · `(value: unknown): value is LtiModel`
+- [`isPassive`](../reference/functions/functions/control/i-k/isPassive.md) · function · `(sys: LtiModelInput, nu = 0, rho = 0): boolean`
+- [`isproper`](../reference/functions/functions/control/i-k/isproper.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): boolean`
+- [`isStableSystem`](../reference/functions/functions/control/i-k/isStableSystem.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): boolean`
+- [`jordanModelDecomposition`](../reference/functions/functions/control/i-k/jordanModelDecomposition.md) · function · `(sys: LtiModelInput): ModelDecomposition`
+- [`kalman`](../reference/functions/functions/control/i-k/kalman.md) · function · `(sys: LtiModelInput, Qn: WeightMatrixInput, Rn: WeightMatrixInput, Nn?: ControlMatrixInput, options: KalmanOptions = {}): KalmanDesignResult`
+- [`kalmanEstimator`](../reference/functions/functions/control/i-k/kalmanEstimator.md) · function · `(sysOrA: LtiModelInput | ControlMatrixInput, qOrC: WeightMatrixInput | ControlMatrixInput, rOrQ: WeightMatrixInput, nOrR?: WeightMatrixInput, gOrDt?: ControlMatrixInput | number): KalmanEstimatorResult`
+- [`kalmd`](../reference/functions/functions/control/i-k/kalmd.md) · function · `(sys: LtiModelInput, Qn: WeightMatrixInput, Rn: WeightMatrixInput, Ts: number, options: Omit<KalmanOptions, 'sensors'> = {}): KalmanDesignResult`
+- [`kroneckerModelDecomposition`](../reference/functions/functions/control/i-k/kroneckerModelDecomposition.md) · function · `(sys: LtiModelInput | DescriptorStateSpaceModel): KroneckerModelDecompositionResult`
+- [`lft`](../reference/functions/functions/control/l-m/lft.md) · function · `(sys1: LtiModelInput, sys2: LtiModelInput, nu?: number, ny?: number): StateSpaceModel`
+- [`lqEstimatorGains`](../reference/functions/functions/control/l-m/lqEstimatorGains.md) · function · `(sys: LtiModelInput, noise: NoiseCovariances, options: LqEstimatorOptions = {}): number[][]`
+- [`lqg`](../reference/functions/functions/control/l-m/lqg.md) · function · `(sys: LtiModelInput, QXU: ControlMatrixInput, QWV: ControlMatrixInput, options: LqgOptions = {}): StateSpaceModel`
+- [`lqgreg`](../reference/functions/functions/control/l-m/lqgreg.md) · function · `(kest: LtiModelInput, K: ControlMatrixInput): StateSpaceModel`
+- [`lqgRegulator`](../reference/functions/functions/control/l-m/lqgRegulator.md) · function · `(sys: LtiModelInput, noise: NoiseCovariances, weights: RegulatorWeights, options: Omit<RegulatorOptions, 'known'> = {}): LqgRegulatorDesign`
+- [`lqgtrack`](../reference/functions/functions/control/l-m/lqgtrack.md) · function · `(kest: LtiModelInput, K: ControlMatrixInput, structure: ServoStructure = '2dof'): StateSpaceModel`
+- [`lqi`](../reference/functions/functions/control/l-m/lqi.md) · function · `(sys: LtiModelInput, Q: WeightMatrixInput, R: WeightMatrixInput, N?: ControlMatrixInput): LqrResult`
+- [`lqOutputRegulatorGains`](../reference/functions/functions/control/l-m/lqOutputRegulatorGains.md) · function · `(sys: LtiModelInput, weights: RegulatorWeights): number[][]`
+- [`lqr`](../reference/functions/functions/control/l-m/lqr.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, bOrQ: ControlMatrixInput | WeightMatrixInput, qOrR: WeightMatrixInput, rOrN?: WeightMatrixInput, maybeN?: WeightMatrixInput): LqrResult`
+- [`lqrd`](../reference/functions/functions/control/l-m/lqrd.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, Q: WeightMatrixInput, R: WeightMatrixInput, Ts: number, N?: ControlMatrixInput): LqrResult`
+- [`lqRegulatorTrain`](../reference/functions/functions/control/l-m/lqRegulatorTrain.md) · function · `(env: TrainingEnvironment, weights: RegulatorWeights, options: RegulatorTrainOptions = {}): RegulatorTrainResult`
+- [`lqry`](../reference/functions/functions/control/l-m/lqry.md) · function · `(sys: LtiModelInput, Qy: WeightMatrixInput, R: WeightMatrixInput, N?: ControlMatrixInput): LqrResult`
+- [`lsim`](../reference/functions/functions/control/l-m/lsim.md) · function · `(system: LtiModelInput, u: ControlVectorInput | readonly (readonly number[])[], t?: ControlVectorInput, x0?: ControlVectorInput, opts?: LsimOptions): ControlTimeResponseResult`
+- [`lsiminfo`](../reference/functions/functions/control/l-m/lsiminfo.md) · function · `(yInput: ControlVectorInput, tOrOpts?: ControlVectorInput | LsimInfoOptions, yfinalOrOpts?: number | LsimInfoOptions, maybeOpts?: LsimInfoOptions): LsimInfoResult`
+- [`lti`](../reference/functions/functions/control/l-m/lti.md) · function · `(...args: readonly unknown[]): LtiSystem`
+- [`ltiNorm`](../reference/functions/functions/control/l-m/ltiNorm.md) · function · `(sys: LtiModelInput, p: LtiNormType = 2, tol = 1e-9): number`
+- [`lyapchol`](../reference/functions/functions/control/l-m/lyapchol.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, E?: ControlMatrixInput): number[][]`
+- [`mag2db`](../reference/functions/functions/control/l-m/mag2db.md) · function · `(mag: number): number`
+- [`margin`](../reference/functions/functions/control/l-m/margin.md) · function · `(system: LtiModelInput | DelayStateSpaceModel): MarginResult`
+- [`minimalStateSpaceModel`](../reference/functions/functions/control/l-m/minimalStateSpaceModel.md) · function · `(sys: LtiModelInput, tol: number = MINREAL_TOLERANCE): StateSpaceModel`
+- [`minreal`](../reference/functions/functions/control/l-m/minreal.md) · function · `(sys: LtiModelInput, tol: number = MINREAL_TOLERANCE): LtiModel`
+- [`modalreal`](../reference/functions/functions/control/l-m/modalreal.md) · function · `(sys: LtiModelInput, options: ModalRealizationOptions = {}): ModalRealizationResult`
+- [`modalsep`](../reference/functions/functions/control/l-m/modalsep.md) · function · `(sys: LtiModelInput, count?: number, region?: (pole: ComplexPoint) => number): ModalSeparationResult`
+- [`modred`](../reference/functions/functions/control/l-m/modred.md) · function · `(sys: LtiModelInput, elim: readonly number[], method: StateEliminationMethod = 'matchdc'): StateSpaceModel`
+- [`modsep`](../reference/functions/functions/control/l-m/modsep.md) · function · `(sys: LtiModelInput, count: number, region: (pole: ComplexPoint) => number): ModalSeparationResult`
+- [`nichols`](../reference/functions/functions/control/n-o/nichols.md) · function · `(sys: FrequencyCurveInput, w?: ControlVectorInput, options: CurveOptions = {}): NicholsResult`
+- [`nicholsGridLines`](../reference/functions/functions/control/n-o/nicholsGridLines.md) · function · `(options: GridLineOptions = {}): ChartGridLine[]`
+- [`nyquist`](../reference/functions/functions/control/n-o/nyquist.md) · function · `(sys: FrequencyCurveInput, w?: ControlVectorInput, options: CurveOptions = {}): NyquistResult`
+- [`nyquistGridLines`](../reference/functions/functions/control/n-o/nyquistGridLines.md) · function · `(options: GridLineOptions = {}): ChartGridLine[]`
+- [`observabilityGramian`](../reference/functions/functions/control/n-o/observabilityGramian.md) · function · `(sys: LtiModelInput): number[][]`
+- [`observabilityMatrix`](../reference/functions/functions/control/n-o/observabilityMatrix.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, CInput?: ControlMatrixInput): number[][]`
+- [`observableDecomposition`](../reference/functions/functions/control/n-o/observableDecomposition.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): ModelDecomposition`
+- [`observableModelQ`](../reference/functions/functions/control/n-o/observableModelQ.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): boolean`
+- [`obsv`](../reference/functions/functions/control/n-o/obsv.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, CInput?: ControlMatrixInput): number[][]`
+- [`obsvf`](../reference/functions/functions/control/n-o/obsvf.md) · function · `(A: ControlMatrixInput, B: ControlMatrixInput, C: ControlMatrixInput, tol?: number): StaircaseFormResult`
+- [`outputControllabilityMatrix`](../reference/functions/functions/control/n-o/outputControllabilityMatrix.md) · function · `(sys: LtiModelInput): number[][]`
+- [`outputControllableModelQ`](../reference/functions/functions/control/n-o/outputControllableModelQ.md) · function · `(sys: LtiModelInput, tol = DEFAULT_TOL): boolean`
+- [`pade`](../reference/functions/functions/control/p-r/pade.md) · function · `(T: number, N?: number): DelayApproximation`
+- [`parallel`](../reference/functions/functions/control/p-r/parallel.md) · function · `(sys1: LtiModelInput, sys2: LtiModelInput, in1?: readonly number[], in2?: readonly number[], out1?: readonly number[], out2?: readonly number[]): LtiModel`
+- [`particleFilter`](../reference/functions/functions/control/p-r/particleFilter.md) · function · `(stateTransitionFcn: ParticleTransition, measurementLikelihoodFcn: ParticleLikelihood, options: ParticleFilterOptions = {}): ParticleFilter`
 - [`ParticleFilter`](functions.md) · class · `new (private readonly transition: ParticleTransition, private readonly likelihood: ParticleLikelihood, options: ParticleFilterOptions = {})`
-- [`phaseMargins`](functions.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): StabilityMargin[]`
-- [`pid`](functions.md) · function · `(Kp: number | LtiModelInput | PidController = 1, Ki: number | PidOptions = 0, Kd = 0, Tf = 0, options?: PidOptions): PidController`
-- [`pid2`](functions.md) · function · `(Kp: number | LtiModelInput | PidController = 1, Ki: number | PidOptions = 0, Kd = 0, Tf = 0, b = 1, c = 1, options?: PidOptions): PidController`
+- [`phaseMargins`](../reference/functions/functions/control/p-r/phaseMargins.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): StabilityMargin[]`
+- [`pid`](../reference/functions/functions/control/p-r/pid.md) · function · `(Kp: number | LtiModelInput | PidController = 1, Ki: number | PidOptions = 0, Kd = 0, Tf = 0, options?: PidOptions): PidController`
+- [`pid2`](../reference/functions/functions/control/p-r/pid2.md) · function · `(Kp: number | LtiModelInput | PidController = 1, Ki: number | PidOptions = 0, Kd = 0, Tf = 0, b = 1, c = 1, options?: PidOptions): PidController`
 - [`PidController`](functions.md) · class · `new (form: 'parallel' | 'standard', dof: 1 | 2, params: { Kp: number; Ki: number; Kd: number; Tf: number; b: number; c: number }, options: PidOptions, name = 'pid')`
-- [`piddata`](functions.md) · function · `(sys: PidController | LtiModelInput): PidData`
-- [`pidstd`](functions.md) · function · `(Kp: number | LtiModelInput | PidController = 1, Ti: number | PidOptions = Number.POSITIVE_INFINITY, Td = 0, N = Number.POSITIVE_INFINITY, options?: PidOptions): PidController`
-- [`pidstd2`](functions.md) · function · `(Kp: number | LtiModelInput | PidController = 1, Ti: number | PidOptions = Number.POSITIVE_INFINITY, Td = 0, N = Number.POSITIVE_INFINITY, b = 1, c = 1, options?: PidOptions): PidController`
-- [`pidstddata`](functions.md) · function · `(sys: PidController | LtiModelInput): PidStdData`
-- [`pidtune`](functions.md) · function · `(sys: LtiModelInput, type: PidTuneType, options: PidTuneOptions = {}): PidTuneResult`
-- [`place`](functions.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, bOrPoles: ControlMatrixInput | readonly ControlComplexInput[], maybePoles?: readonly ControlComplexInput[]): number[][]`
-- [`place_poles`](functions.md) · function · `(AInput: ControlMatrixInput, BInput: ControlMatrixInput, polesInput: readonly ControlComplexInput[], opts?: PlacePolesOptions): PlacePolesResult`
-- [`placePoles`](functions.md) · function · `(AInput: ControlMatrixInput, BInput: ControlMatrixInput, polesInput: readonly ControlComplexInput[], opts: PlacePolesOptions = {}): PlacePolesResult`
-- [`pole`](functions.md) · function · `(sys: LtiModelInput): ComplexPoint[]`
-- [`prescale`](functions.md) · function · `(sys: LtiModelInput): PrescaleResult`
-- [`reg`](functions.md) · function · `(sys: LtiModelInput, K: ControlMatrixInput, L: ControlMatrixInput, options: RegulatorOptions = {}): StateSpaceModel`
-- [`rss`](functions.md) · function · `(n = 1, p = 1, m = 1, options: RandomModelOptions = {}): StateSpaceModel`
-- [`seriesConnect`](functions.md) · function · `(sys1: LtiModelInput, sys2: LtiModelInput, outputs1?: readonly number[], inputs2?: readonly number[]): LtiModel`
-- [`sigma`](functions.md) · function · `(sys: FrequencyCurveInput, w?: ControlVectorInput, type: SigmaType = 0): SigmaResult`
-- [`sminreal`](functions.md) · function · `(sys: LtiModelInput): StateSpaceModel`
-- [`smithDelayCompensator`](functions.md) · function · `(sys: LtiModelInput, controller: LtiModelInput): DelayStateSpaceModel`
-- [`spectralfact`](functions.md) · function · `(sys: LtiModelInput, R?: WeightMatrixInput): SpectralFactorResult`
-- [`ss`](functions.md) · function · `(aOrSys: LtiModel | StateSpaceRecord | AbcdMatrixInput, bOrDt?: AbcdMatrixInput | DtOrOptions, C?: AbcdMatrixInput, D?: AbcdMatrixInput, dtOrOpts?: DtOrOptions): StateSpaceModel`
-- [`ss2ss`](functions.md) · function · `(sys: LtiModelInput, T: ControlMatrixInput): StateSpaceModel`
-- [`ss2zpk`](functions.md) · function · `(A: AbcdMatrixInput, B: AbcdMatrixInput, C: AbcdMatrixInput, D: AbcdMatrixInput, input = 0): ZpkRecord`
-- [`ssdata`](functions.md) · function · `(sys: LtiModelInput): SsData`
-- [`stabilityMargins`](functions.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): StabilityMarginMarker[]`
-- [`stabsep`](functions.md) · function · `(sys: LtiModelInput, options: StabsepOptions = {}): StabsepResult`
-- [`stateFeedbackGains`](functions.md) · function · `(sysOrA: LtiModelInput | ControlMatrixInput, polesOrB: readonly ControlComplexInput[] | ControlMatrixInput, maybePoles?: readonly ControlComplexInput[]): number[][]`
-- [`stateOutputEstimator`](functions.md) · function · `(sys: LtiModelInput, L: ControlMatrixInput, options: EstimatorOptions = {}): StateSpaceModel`
-- [`stateResponse`](functions.md) · function · `(system: LtiModelInput, u: ControlVectorInput | readonly (readonly number[])[] | InputSignalFunction, t?: ControlVectorInput, x0?: ControlVectorInput, opts?: LsimOptions): ControlTimeResponseResult`
+- [`piddata`](../reference/functions/functions/control/p-r/piddata.md) · function · `(sys: PidController | LtiModelInput): PidData`
+- [`pidstd`](../reference/functions/functions/control/p-r/pidstd.md) · function · `(Kp: number | LtiModelInput | PidController = 1, Ti: number | PidOptions = Number.POSITIVE_INFINITY, Td = 0, N = Number.POSITIVE_INFINITY, options?: PidOptions): PidController`
+- [`pidstd2`](../reference/functions/functions/control/p-r/pidstd2.md) · function · `(Kp: number | LtiModelInput | PidController = 1, Ti: number | PidOptions = Number.POSITIVE_INFINITY, Td = 0, N = Number.POSITIVE_INFINITY, b = 1, c = 1, options?: PidOptions): PidController`
+- [`pidstddata`](../reference/functions/functions/control/p-r/pidstddata.md) · function · `(sys: PidController | LtiModelInput): PidStdData`
+- [`pidtune`](../reference/functions/functions/control/p-r/pidtune.md) · function · `(sys: LtiModelInput, type: PidTuneType, options: PidTuneOptions = {}): PidTuneResult`
+- [`place`](../reference/functions/functions/control/p-r/place.md) · function · `(aOrSys: ControlMatrixInput | LtiModelInput, bOrPoles: ControlMatrixInput | readonly ControlComplexInput[], maybePoles?: readonly ControlComplexInput[]): number[][]`
+- [`place_poles`](../reference/functions/functions/control/p-r/place_poles.md) · function · `(AInput: ControlMatrixInput, BInput: ControlMatrixInput, polesInput: readonly ControlComplexInput[], opts?: PlacePolesOptions): PlacePolesResult`
+- [`placePoles`](../reference/functions/functions/control/p-r/placePoles.md) · function · `(AInput: ControlMatrixInput, BInput: ControlMatrixInput, polesInput: readonly ControlComplexInput[], opts: PlacePolesOptions = {}): PlacePolesResult`
+- [`pole`](../reference/functions/functions/control/p-r/pole.md) · function · `(sys: LtiModelInput): ComplexPoint[]`
+- [`prescale`](../reference/functions/functions/control/p-r/prescale.md) · function · `(sys: LtiModelInput): PrescaleResult`
+- [`reg`](../reference/functions/functions/control/p-r/reg.md) · function · `(sys: LtiModelInput, K: ControlMatrixInput, L: ControlMatrixInput, options: RegulatorOptions = {}): StateSpaceModel`
+- [`rss`](../reference/functions/functions/control/p-r/rss.md) · function · `(n = 1, p = 1, m = 1, options: RandomModelOptions = {}): StateSpaceModel`
+- [`seriesConnect`](../reference/functions/functions/control/s-1/seriesConnect.md) · function · `(sys1: LtiModelInput, sys2: LtiModelInput, outputs1?: readonly number[], inputs2?: readonly number[]): LtiModel`
+- [`sigma`](../reference/functions/functions/control/s-1/sigma.md) · function · `(sys: FrequencyCurveInput, w?: ControlVectorInput, type: SigmaType = 0): SigmaResult`
+- [`sminreal`](../reference/functions/functions/control/s-1/sminreal.md) · function · `(sys: LtiModelInput): StateSpaceModel`
+- [`smithDelayCompensator`](../reference/functions/functions/control/s-1/smithDelayCompensator.md) · function · `(sys: LtiModelInput, controller: LtiModelInput): DelayStateSpaceModel`
+- [`spectralfact`](../reference/functions/functions/control/s-1/spectralfact.md) · function · `(sys: LtiModelInput, R?: WeightMatrixInput): SpectralFactorResult`
+- [`ss`](../reference/functions/functions/control/s-1/ss.md) · function · `(aOrSys: LtiModel | StateSpaceRecord | AbcdMatrixInput, bOrDt?: AbcdMatrixInput | DtOrOptions, C?: AbcdMatrixInput, D?: AbcdMatrixInput, dtOrOpts?: DtOrOptions): StateSpaceModel`
+- [`ss2ss`](../reference/functions/functions/control/s-1/ss2ss.md) · function · `(sys: LtiModelInput, T: ControlMatrixInput): StateSpaceModel`
+- [`ss2zpk`](../reference/functions/functions/control/s-1/ss2zpk.md) · function · `(A: AbcdMatrixInput, B: AbcdMatrixInput, C: AbcdMatrixInput, D: AbcdMatrixInput, input = 0): ZpkRecord`
+- [`ssdata`](../reference/functions/functions/control/s-1/ssdata.md) · function · `(sys: LtiModelInput): SsData`
+- [`stabilityMargins`](../reference/functions/functions/control/s-1/stabilityMargins.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, options: MarginOptions = {}): StabilityMarginMarker[]`
+- [`stabsep`](../reference/functions/functions/control/s-1/stabsep.md) · function · `(sys: LtiModelInput, options: StabsepOptions = {}): StabsepResult`
+- [`stateFeedbackGains`](../reference/functions/functions/control/s-1/stateFeedbackGains.md) · function · `(sysOrA: LtiModelInput | ControlMatrixInput, polesOrB: readonly ControlComplexInput[] | ControlMatrixInput, maybePoles?: readonly ControlComplexInput[]): number[][]`
+- [`stateOutputEstimator`](../reference/functions/functions/control/s-1/stateOutputEstimator.md) · function · `(sys: LtiModelInput, L: ControlMatrixInput, options: EstimatorOptions = {}): StateSpaceModel`
+- [`stateResponse`](../reference/functions/functions/control/s-1/stateResponse.md) · function · `(system: LtiModelInput, u: ControlVectorInput | readonly (readonly number[])[] | InputSignalFunction, t?: ControlVectorInput, x0?: ControlVectorInput, opts?: LsimOptions): ControlTimeResponseResult`
 - [`StateSpaceModel`](functions.md) · class · `new (A: AbcdMatrixInput, B: AbcdMatrixInput, C: AbcdMatrixInput, D: AbcdMatrixInput, dtOrOpts?: DtOrOptions)`
-- [`step`](functions.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
-- [`stepinfo`](functions.md) · function · `(yOrSys: LtiModelInput | ControlVectorInput, tOrOpts?: ControlVectorInput | StepInfoOptions, yfinalOrOpts?: number | StepInfoOptions, yinitOrOpts?: number | StepInfoOptions, maybeOpts?: StepInfoOptions): StepInfoResult`
-- [`systemBandwidth`](functions.md) · function · `(sys: LtiModelInput, dbdrop = -3): number`
-- [`systemsConnectionsModel`](functions.md) · function · `(systems: readonly LtiModelInput[], connections: readonly SystemConnection[], inputs: readonly SystemPort[], outputs: readonly SystemPort[]): StateSpaceModel`
-- [`systemsModelDelay`](functions.md) · function · `(tau: number, sysOrDt: LtiModelInput | number = 0): LtiModel`
-- [`systemsModelDelayApproximate`](functions.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, order = 1): LtiModel`
-- [`systemsModelDelete`](functions.md) · function · `(sys: LtiModelInput, selection: ModelSelection): LtiModel`
-- [`systemsModelExtract`](functions.md) · function · `(sys: LtiModelInput, selection: ModelSelection): LtiModel`
-- [`systemsModelFeedbackConnect`](functions.md) · function · `(sys1: LtiModelInput, sys2?: LtiModelInput | number, opts?: FeedbackConnectOptions): LtiModel`
-- [`systemsModelMerge`](functions.md) · function · `(systems: readonly LtiModelInput[]): LtiModel`
-- [`systemsModelParallelConnect`](functions.md) · function · `(systems: readonly LtiModelInput[], inputs?: readonly SystemPort[], outputs?: readonly SystemPort[]): LtiModel`
-- [`systemsModelSeriesConnect`](functions.md) · function · `(...systems: readonly LtiModelInput[]): LtiModel`
-- [`systemsModelStateFeedbackConnect`](functions.md) · function · `(sys: LtiModelInput, K: ControlMatrixInput, controls?: readonly number[]): StateSpaceModel`
-- [`tf`](functions.md) · function · `(numOrSys: | LtiModel | StateSpaceRecord | number | ControlVectorInput | readonly (readonly ControlVectorInput[])[], denOrDt?: ControlVectorInput | readonly (readonly ControlVectorInput[])[] | DtOrOptions, dtOrOpts?: DtOrOptions): Transf...`
-- [`tfdata`](functions.md) · function · `(sys: LtiModelInput, format: 'v'): TfVectorData`
-- [`thiran`](functions.md) · function · `(tau: number, Ts: number): TransferFunctionModel`
-- [`toContinuousTimeModel`](functions.md) · function · `(sys: LtiModelInput, method: D2cMethod | D2cOptions = 'tustin'): LtiModel`
-- [`totaldelay`](functions.md) · function · `(sys: LtiModelInput): number[][]`
+- [`step`](../reference/functions/functions/control/s-1/step.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
+- [`stepinfo`](../reference/functions/functions/control/s-1/stepinfo.md) · function · `(yOrSys: LtiModelInput | ControlVectorInput, tOrOpts?: ControlVectorInput | StepInfoOptions, yfinalOrOpts?: number | StepInfoOptions, yinitOrOpts?: number | StepInfoOptions, maybeOpts?: StepInfoOptions): StepInfoResult`
+- [`systemBandwidth`](../reference/functions/functions/control/s-1/systemBandwidth.md) · function · `(sys: LtiModelInput, dbdrop = -3): number`
+- [`systemsConnectionsModel`](../reference/functions/functions/control/s-1/systemsConnectionsModel.md) · function · `(systems: readonly LtiModelInput[], connections: readonly SystemConnection[], inputs: readonly SystemPort[], outputs: readonly SystemPort[]): StateSpaceModel`
+- [`systemsModelDelay`](../reference/functions/functions/control/s-1/systemsModelDelay.md) · function · `(tau: number, sysOrDt: LtiModelInput | number = 0): LtiModel`
+- [`systemsModelDelayApproximate`](../reference/functions/functions/control/s-1/systemsModelDelayApproximate.md) · function · `(sys: LtiModelInput | DelayStateSpaceModel, order = 1): LtiModel`
+- [`systemsModelDelete`](../reference/functions/functions/control/s-1/systemsModelDelete.md) · function · `(sys: LtiModelInput, selection: ModelSelection): LtiModel`
+- [`systemsModelExtract`](../reference/functions/functions/control/s-1/systemsModelExtract.md) · function · `(sys: LtiModelInput, selection: ModelSelection): LtiModel`
+- [`systemsModelFeedbackConnect`](../reference/functions/functions/control/s-1/systemsModelFeedbackConnect.md) · function · `(sys1: LtiModelInput, sys2?: LtiModelInput | number, opts?: FeedbackConnectOptions): LtiModel`
+- [`systemsModelMerge`](../reference/functions/functions/control/s-1/systemsModelMerge.md) · function · `(systems: readonly LtiModelInput[]): LtiModel`
+- [`systemsModelParallelConnect`](../reference/functions/functions/control/s-1/systemsModelParallelConnect.md) · function · `(systems: readonly LtiModelInput[], inputs?: readonly SystemPort[], outputs?: readonly SystemPort[]): LtiModel`
+- [`systemsModelSeriesConnect`](../reference/functions/functions/control/s-2/systemsModelSeriesConnect.md) · function · `(...systems: readonly LtiModelInput[]): LtiModel`
+- [`systemsModelStateFeedbackConnect`](../reference/functions/functions/control/s-2/systemsModelStateFeedbackConnect.md) · function · `(sys: LtiModelInput, K: ControlMatrixInput, controls?: readonly number[]): StateSpaceModel`
+- [`tf`](../reference/functions/functions/control/t-z/tf.md) · function · `(numOrSys: | LtiModel | StateSpaceRecord | number | ControlVectorInput | readonly (readonly ControlVectorInput[])[], denOrDt?: ControlVectorInput | readonly (readonly ControlVectorInput[])[] | DtOrOptions, dtOrOpts?: DtOrOptions): Transf...`
+- [`tfdata`](../reference/functions/functions/control/t-z/tfdata.md) · function · `(sys: LtiModelInput, format: 'v'): TfVectorData`
+- [`thiran`](../reference/functions/functions/control/t-z/thiran.md) · function · `(tau: number, Ts: number): TransferFunctionModel`
+- [`toContinuousTimeModel`](../reference/functions/functions/control/t-z/toContinuousTimeModel.md) · function · `(sys: LtiModelInput, method: D2cMethod | D2cOptions = 'tustin'): LtiModel`
+- [`totaldelay`](../reference/functions/functions/control/t-z/totaldelay.md) · function · `(sys: LtiModelInput): number[][]`
 - [`TransferFunctionModel`](functions.md) · class · `new (num: ControlVectorInput | readonly (readonly ControlVectorInput[])[], den: ControlVectorInput | readonly (readonly ControlVectorInput[])[], dtOrOpts?: DtOrOptions)`
-- [`tzero`](functions.md) · function · `(sysOrA: LtiModelInput | DescriptorStateSpaceModel | ControlMatrixInput, B?: ControlMatrixInput, C?: ControlMatrixInput, D?: ControlMatrixInput, E?: ControlMatrixInput): TransmissionZerosResult`
-- [`unscentedKalmanFilter`](functions.md) · function · `(stateTransitionFcn: FilterFunction, measurementFcn: FilterFunction, initialState: ControlVectorInput, options: UnscentedKalmanFilterOptions = {}): UnscentedKalmanFilter`
+- [`tzero`](../reference/functions/functions/control/t-z/tzero.md) · function · `(sysOrA: LtiModelInput | DescriptorStateSpaceModel | ControlMatrixInput, B?: ControlMatrixInput, C?: ControlMatrixInput, D?: ControlMatrixInput, E?: ControlMatrixInput): TransmissionZerosResult`
+- [`unscentedKalmanFilter`](../reference/functions/functions/control/t-z/unscentedKalmanFilter.md) · function · `(stateTransitionFcn: FilterFunction, measurementFcn: FilterFunction, initialState: ControlVectorInput, options: UnscentedKalmanFilterOptions = {}): UnscentedKalmanFilter`
 - [`UnscentedKalmanFilter`](functions.md) · class · `new (f: FilterFunction, h: FilterFunction, initialState: ControlVectorInput, options: UnscentedKalmanFilterOptions = {})`
-- [`xperm`](functions.md) · function · `(sys: LtiModelInput, order: readonly number[]): StateSpaceModel`
-- [`zero`](functions.md) · function · `(sys: LtiModelInput): ComplexPoint[]`
+- [`xperm`](../reference/functions/functions/control/t-z/xperm.md) · function · `(sys: LtiModelInput, order: readonly number[]): StateSpaceModel`
+- [`zero`](../reference/functions/functions/control/t-z/zero.md) · function · `(sys: LtiModelInput): ComplexPoint[]`
 - [`ZerosPolesGain`](functions.md) · alias · `new (zeros: readonly ControlComplexInput[], poles: readonly ControlComplexInput[], gain: number, dtOrOpts?: DtOrOptions)`
 - [`ZerosPolesGainModel`](functions.md) · class · `new (zeros: readonly ControlComplexInput[], poles: readonly ControlComplexInput[], gain: number, dtOrOpts?: DtOrOptions)`
-- [`zpk`](functions.md) · function · `(zerosOrSys: LtiModel | StateSpaceRecord | readonly ControlComplexInput[], poles?: readonly ControlComplexInput[], gain?: number, dtOrOpts?: DtOrOptions): ZerosPolesGainModel`
-- [`zpk2ss`](functions.md) · function · `(z: readonly ControlComplexInput[], p: readonly ControlComplexInput[], k: number): NormalizedStateSpace`
-- [`zpkdata`](functions.md) · function · `(sys: LtiModelInput, format: 'v'): ZpkVectorData`
+- [`zpk`](../reference/functions/functions/control/t-z/zpk.md) · function · `(zerosOrSys: LtiModel | StateSpaceRecord | readonly ControlComplexInput[], poles?: readonly ControlComplexInput[], gain?: number, dtOrOpts?: DtOrOptions): ZerosPolesGainModel`
+- [`zpk2ss`](../reference/functions/functions/control/t-z/zpk2ss.md) · function · `(z: readonly ControlComplexInput[], p: readonly ControlComplexInput[], k: number): NormalizedStateSpace`
+- [`zpkdata`](../reference/functions/functions/control/t-z/zpkdata.md) · function · `(sys: LtiModelInput, format: 'v'): ZpkVectorData`
 
 ### copulas (7)
 
@@ -2238,299 +2238,299 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### graph (293)
 
-- [`addEdge`](functions.md) · function · `(input: GraphInput, sOrEdges: GraphNodeRef | readonly GraphNodeRef[] | readonly GraphEdgeInput[], t?: GraphNodeRef | readonly GraphNodeRef[], weight?: number | readonly number[], attributes?: Readonly<Record<string, unknown>>): Graph`
-- [`addGraphNode`](functions.md) · function · `(input: GraphInput, spec: | number | string | readonly ( string | { readonly name?: string; readonly attributes?: Readonly<Record<string, unknown>> } )[], attributes?: Readonly<Record<string, unknown>>): Graph`
-- [`addGraphVertex`](functions.md) · function · `(input: GraphInput, spec: number | string | readonly (string | { readonly name?: string; readonly attributes?: Readonly<Record<string, unknown>>; })[], attributes?: Readonly<Record<string, unknown>>): Graph`
-- [`adjacencyGraph`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, options: AdjacencyGraphOptions = {}): Graph`
-- [`adjacencyList`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`allCycles`](functions.md) · function · `(input: GraphInput, options: AllCyclesOptions = {}): number[][]`
-- [`allPaths`](functions.md) · function · `(input: GraphInput, source: GraphNodeRef, target: GraphNodeRef, options: AllPathsOptions = {}): number[][]`
-- [`annotationValue`](functions.md) · function · `(input: GraphInput, target: AnnotationTarget, key: string): unknown`
-- [`astar`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number, goal: number, heuristic: (node: number) => number): AStarResult`
-- [`bcTree`](functions.md) · function · `(input: GraphInput): BlockCutTreeResult`
-- [`bellmanFord`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, source: number): BellmanFordResult`
-- [`bfs`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number): number[]`
-- [`biconnectedComponents`](functions.md) · function · `(input: GraphInput): BiconnectedComponentsResult`
-- [`booleanGraph`](functions.md) · function · `(op: BooleanGraphOperator, g1Input: GraphInput, g2Input: GraphInput): Graph`
-- [`breadthFirstOrder`](functions.md) · function · `(input: GraphInput, iStart: number, options?: TraversalOrderOptions & { readonly returnPredecessors?: true }): TraversalOrderResult`
-- [`breadthFirstTree`](functions.md) · function · `(input: GraphInput, iStart: number, options: TraversalTreeOptions = {}): number[][]`
-- [`buckyballGraph`](functions.md) · function · `(): Graph`
-- [`butterflyGraph`](functions.md) · function · `(n: number, base: number = 2, options: FamilyGraphOptions = {}): Graph`
-- [`canonicalGraph`](functions.md) · function · `(input: GraphInput, options: CanonicalGraphOptions = {}): Graph`
-- [`cayleyGraph`](functions.md) · function · `(spec: CayleyGroupSpec, options: CayleyGraphOptions = {}): Graph`
-- [`chromaticPolynomial`](functions.md) · function · `(input: GraphInput): number[]`
-- [`circulantGraph`](functions.md) · function · `(n: number, jumps: number | readonly number[], options: FamilyGraphOptions = {}): Graph`
-- [`closenessCentrality`](functions.md) · function · `(input: number[][]): number[]`
-- [`completeGraph`](functions.md) · function · `(nOrParts: number | readonly number[], options: FamilyGraphOptions = {}): Graph`
-- [`completeKaryTree`](functions.md) · function · `(levels: number, k: number = 2, options: FamilyGraphOptions = {}): Graph`
-- [`condensation`](functions.md) · function · `(input: GraphInput): Digraph`
-- [`connectedGraphComponents`](functions.md) · function · `(input: GraphInput): Graph[]`
-- [`constructDistMatrix`](functions.md) · function · `(input: GraphInput, predecessors: readonly number[], options?: ConstructDistMatrixOptions): number[]`
-- [`csgraphBellmanFord`](functions.md) · function · `(input: GraphInput, options?: CsgraphShortestPathOptions & { readonly returnPredecessors?: false }): number[] | number[][]`
-- [`csgraphConnectedComponents`](functions.md) · function · `(input: GraphInput, options: CsgraphConnectedComponentsOptions = {}): CsgraphConnectedComponentsResult`
-- [`csgraphShortestPath`](functions.md) · function · `(input: GraphInput, options?: CsgraphDispatchOptions & { readonly returnPredecessors?: false }): number[] | number[][]`
-- [`cycleBasis`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`cycleGraph`](functions.md) · function · `(n: number, options: FamilyGraphOptions = {}): Graph`
-- [`deBruijnGraph`](functions.md) · function · `(alphabetOrSize: number | readonly string[], n: number, options: DeBruijnGraphOptions = {}): Digraph`
-- [`degreeCentrality`](functions.md) · function · `(input: GraphInput, options: DegreeCentralityOptions = {}): number[]`
-- [`depthFirstOrder`](functions.md) · function · `(input: GraphInput, iStart: number, options?: TraversalOrderOptions & { readonly returnPredecessors?: true }): TraversalOrderResult`
-- [`depthFirstTree`](functions.md) · function · `(input: GraphInput, iStart: number, options: TraversalTreeOptions = {}): number[][]`
-- [`dfs`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number): number[]`
-- [`digraph`](functions.md) · function · `(): Digraph`
+- [`addEdge`](../reference/functions/functions/graph/a-b/addEdge.md) · function · `(input: GraphInput, sOrEdges: GraphNodeRef | readonly GraphNodeRef[] | readonly GraphEdgeInput[], t?: GraphNodeRef | readonly GraphNodeRef[], weight?: number | readonly number[], attributes?: Readonly<Record<string, unknown>>): Graph`
+- [`addGraphNode`](../reference/functions/functions/graph/a-b/addGraphNode.md) · function · `(input: GraphInput, spec: | number | string | readonly ( string | { readonly name?: string; readonly attributes?: Readonly<Record<string, unknown>> } )[], attributes?: Readonly<Record<string, unknown>>): Graph`
+- [`addGraphVertex`](../reference/functions/functions/graph/a-b/addGraphVertex.md) · function · `(input: GraphInput, spec: number | string | readonly (string | { readonly name?: string; readonly attributes?: Readonly<Record<string, unknown>>; })[], attributes?: Readonly<Record<string, unknown>>): Graph`
+- [`adjacencyGraph`](../reference/functions/functions/graph/a-b/adjacencyGraph.md) · function · `(adjInput: NativeMatrixInput<number[][]>, options: AdjacencyGraphOptions = {}): Graph`
+- [`adjacencyList`](../reference/functions/functions/graph/a-b/adjacencyList.md) · function · `(input: GraphInput): number[][]`
+- [`allCycles`](../reference/functions/functions/graph/a-b/allCycles.md) · function · `(input: GraphInput, options: AllCyclesOptions = {}): number[][]`
+- [`allPaths`](../reference/functions/functions/graph/a-b/allPaths.md) · function · `(input: GraphInput, source: GraphNodeRef, target: GraphNodeRef, options: AllPathsOptions = {}): number[][]`
+- [`annotationValue`](../reference/functions/functions/graph/a-b/annotationValue.md) · function · `(input: GraphInput, target: AnnotationTarget, key: string): unknown`
+- [`astar`](../reference/functions/functions/graph/a-b/astar.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number, goal: number, heuristic: (node: number) => number): AStarResult`
+- [`bcTree`](../reference/functions/functions/graph/a-b/bcTree.md) · function · `(input: GraphInput): BlockCutTreeResult`
+- [`bellmanFord`](../reference/functions/functions/graph/a-b/bellmanFord.md) · function · `(adjInput: NativeMatrixInput<number[][]>, source: number): BellmanFordResult`
+- [`bfs`](../reference/functions/functions/graph/a-b/bfs.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number): number[]`
+- [`biconnectedComponents`](../reference/functions/functions/graph/a-b/biconnectedComponents.md) · function · `(input: GraphInput): BiconnectedComponentsResult`
+- [`booleanGraph`](../reference/functions/functions/graph/a-b/booleanGraph.md) · function · `(op: BooleanGraphOperator, g1Input: GraphInput, g2Input: GraphInput): Graph`
+- [`breadthFirstOrder`](../reference/functions/functions/graph/a-b/breadthFirstOrder.md) · function · `(input: GraphInput, iStart: number, options?: TraversalOrderOptions & { readonly returnPredecessors?: true }): TraversalOrderResult`
+- [`breadthFirstTree`](../reference/functions/functions/graph/a-b/breadthFirstTree.md) · function · `(input: GraphInput, iStart: number, options: TraversalTreeOptions = {}): number[][]`
+- [`buckyballGraph`](../reference/functions/functions/graph/a-b/buckyballGraph.md) · function · `(): Graph`
+- [`butterflyGraph`](../reference/functions/functions/graph/a-b/butterflyGraph.md) · function · `(n: number, base: number = 2, options: FamilyGraphOptions = {}): Graph`
+- [`canonicalGraph`](../reference/functions/functions/graph/c/canonicalGraph.md) · function · `(input: GraphInput, options: CanonicalGraphOptions = {}): Graph`
+- [`cayleyGraph`](../reference/functions/functions/graph/c/cayleyGraph.md) · function · `(spec: CayleyGroupSpec, options: CayleyGraphOptions = {}): Graph`
+- [`chromaticPolynomial`](../reference/functions/functions/graph/c/chromaticPolynomial.md) · function · `(input: GraphInput): number[]`
+- [`circulantGraph`](../reference/functions/functions/graph/c/circulantGraph.md) · function · `(n: number, jumps: number | readonly number[], options: FamilyGraphOptions = {}): Graph`
+- [`closenessCentrality`](../reference/functions/functions/graph/c/closenessCentrality.md) · function · `(input: number[][]): number[]`
+- [`completeGraph`](../reference/functions/functions/graph/c/completeGraph.md) · function · `(nOrParts: number | readonly number[], options: FamilyGraphOptions = {}): Graph`
+- [`completeKaryTree`](../reference/functions/functions/graph/c/completeKaryTree.md) · function · `(levels: number, k: number = 2, options: FamilyGraphOptions = {}): Graph`
+- [`condensation`](../reference/functions/functions/graph/c/condensation.md) · function · `(input: GraphInput): Digraph`
+- [`connectedGraphComponents`](../reference/functions/functions/graph/c/connectedGraphComponents.md) · function · `(input: GraphInput): Graph[]`
+- [`constructDistMatrix`](../reference/functions/functions/graph/c/constructDistMatrix.md) · function · `(input: GraphInput, predecessors: readonly number[], options?: ConstructDistMatrixOptions): number[]`
+- [`csgraphBellmanFord`](../reference/functions/functions/graph/c/csgraphBellmanFord.md) · function · `(input: GraphInput, options?: CsgraphShortestPathOptions & { readonly returnPredecessors?: false }): number[] | number[][]`
+- [`csgraphConnectedComponents`](../reference/functions/functions/graph/c/csgraphConnectedComponents.md) · function · `(input: GraphInput, options: CsgraphConnectedComponentsOptions = {}): CsgraphConnectedComponentsResult`
+- [`csgraphShortestPath`](../reference/functions/functions/graph/c/csgraphShortestPath.md) · function · `(input: GraphInput, options?: CsgraphDispatchOptions & { readonly returnPredecessors?: false }): number[] | number[][]`
+- [`cycleBasis`](../reference/functions/functions/graph/c/cycleBasis.md) · function · `(input: GraphInput): number[][]`
+- [`cycleGraph`](../reference/functions/functions/graph/c/cycleGraph.md) · function · `(n: number, options: FamilyGraphOptions = {}): Graph`
+- [`deBruijnGraph`](../reference/functions/functions/graph/d/deBruijnGraph.md) · function · `(alphabetOrSize: number | readonly string[], n: number, options: DeBruijnGraphOptions = {}): Digraph`
+- [`degreeCentrality`](../reference/functions/functions/graph/d/degreeCentrality.md) · function · `(input: GraphInput, options: DegreeCentralityOptions = {}): number[]`
+- [`depthFirstOrder`](../reference/functions/functions/graph/d/depthFirstOrder.md) · function · `(input: GraphInput, iStart: number, options?: TraversalOrderOptions & { readonly returnPredecessors?: true }): TraversalOrderResult`
+- [`depthFirstTree`](../reference/functions/functions/graph/d/depthFirstTree.md) · function · `(input: GraphInput, iStart: number, options: TraversalTreeOptions = {}): number[][]`
+- [`dfs`](../reference/functions/functions/graph/d/dfs.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number): number[]`
+- [`digraph`](../reference/functions/functions/graph/d/digraph.md) · function · `(): Digraph`
 - [`Digraph`](functions.md) · class · `new (nodes: readonly GraphNode[] = [], edges: readonly GraphEdge[] = [], annotations: Readonly<Record<string, unknown>> = {})`
-- [`dijkstra`](functions.md) · function · `(input: GraphInput, options?: DijkstraOptions & { readonly returnPredecessors?: false }): number[] | number[][]`
-- [`directedEdge`](functions.md) · function · `(from: GraphNodeRef, to: GraphNodeRef, weight: number = 1, options?: { readonly capacity?: number; readonly attributes?: Readonly<Record<string, unknown>> }): DirectedEdgeSpec`
-- [`directedGraph`](functions.md) · function · `(input: GraphInput, options: DirectedGraphOptions = {}): Digraph`
-- [`dominatorTreeGraph`](functions.md) · function · `(input: GraphInput, root: GraphNodeRef): Digraph`
-- [`dominatorVertexList`](functions.md) · function · `(input: GraphInput, root: GraphNodeRef): number[]`
-- [`dualPlanarGraph`](functions.md) · function · `(input: GraphInput): Graph`
-- [`eccentricityCentrality`](functions.md) · function · `(input: GraphInput, options: EccentricityCentralityOptions = {}): number[]`
-- [`edgeAdd`](functions.md) · function · `(input: GraphInput, edges: | GraphEdgeInput | readonly [GraphNodeRef, GraphNodeRef, number?] | readonly (GraphEdgeInput | readonly [GraphNodeRef, GraphNodeRef, number?])[]): Graph`
-- [`edgeBetweennessCentrality`](functions.md) · function · `(input: GraphInput, options: EdgeBetweennessOptions = {}): number[]`
-- [`edgeCapacity`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`edgeChromaticNumber`](functions.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): number`
-- [`edgeConnectivity`](functions.md) · function · `(input: GraphInput, s?: GraphNodeRef, t?: GraphNodeRef): number`
-- [`edgeContract`](functions.md) · function · `(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[], options: GraphContractOptions = {}): Graph`
-- [`edgeCount`](functions.md) · function · `(input: GraphInput, s?: GraphNodeRef, t?: GraphNodeRef): number`
-- [`edgeCycleMatrix`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`edgeDelete`](functions.md) · function · `(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[]): Graph`
-- [`edgeIndex`](functions.md) · function · `(input: GraphInput, edge: Exclude<GraphEdgeRef, number>): number`
-- [`edgeLabels`](functions.md) · function · `(input: GraphInput): (string | undefined)[]`
-- [`edgeList`](functions.md) · function · `(input: GraphInput, filter?: (edge: GraphEdge, index: number) => boolean): GraphEdge[]`
-- [`edgeRules`](functions.md) · function · `(input: GraphInput): [GraphNodeRef, GraphNodeRef][]`
-- [`edgeShapeFunction`](functions.md) · function · `(input: GraphInput): (EdgeShapeFunction | undefined)[]`
-- [`edgeStyle`](functions.md) · function · `(input: GraphInput): EdgeStyleSpec[]`
-- [`edgeTaggedGraph`](functions.md) · function · `(input: GraphInput | readonly TaggedEdgeSpec[], options: EdgeTaggedGraphOptions = {}): Graph`
-- [`edgeTags`](functions.md) · function · `(input: GraphInput, between?: readonly [GraphNodeRef, GraphNodeRef]): (EdgeTag | undefined)[]`
-- [`edgeWeight`](functions.md) · function · `(input: GraphInput): number[]`
-- [`expressionGraph`](functions.md) · function · `(expression: string | MathNode, options: FamilyGraphOptions = {}): Graph`
-- [`findEdge`](functions.md) · function · `(input: GraphInput): EdgeEndpointsResult`
-- [`findEdgeCover`](functions.md) · function · `(input: GraphInput): EdgePair[]`
-- [`findEdgeCut`](functions.md) · function · `(input: GraphInput, options?: EdgeCutOptions): EdgePair[]`
-- [`findEdgeIndependentPaths`](functions.md) · function · `(input: GraphInput, s: GraphNodeRef, t: GraphNodeRef, k = Infinity): number[][]`
-- [`findEulerianCycle`](functions.md) · function · `(input: GraphInput): number[]`
-- [`findFundamentalCycles`](functions.md) · function · `(input: GraphInput): EdgePair[][]`
-- [`findGraphPartition`](functions.md) · function · `(input: GraphInput, parts: number | readonly number[] = 2, options: GraphPartitionOptions = {}): number[][]`
-- [`findHamiltonianCycle`](functions.md) · function · `(input: GraphInput, options: HamiltonianOptions = {}): number[]`
-- [`findHamiltonianPath`](functions.md) · function · `(input: GraphInput, options: HamiltonianPathOptions = {}): number[]`
-- [`findIndependentEdgeSet`](functions.md) · function · `(input: GraphInput, options: IndependentEdgeSetOptions = {}): EdgePair[]`
-- [`findIndependentVertexSet`](functions.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): number[]`
-- [`findIsomorphicSubgraph`](functions.md) · function · `(host: GraphInput, pattern: GraphInput, options: SubgraphIsomorphismOptions = {}): Graph[]`
-- [`findKClan`](functions.md) · function · `(input: GraphInput, k: number, options: CombinatorialSearchOptions = {}): number[]`
-- [`findKClub`](functions.md) · function · `(input: GraphInput, k: number, options: CombinatorialSearchOptions = {}): number[]`
-- [`findKPlex`](functions.md) · function · `(input: GraphInput, k: number, options: CombinatorialSearchOptions = {}): number[]`
-- [`findMaximumCut`](functions.md) · function · `(input: GraphInput, options: MaximumCutOptions = {}): MaximumCutResult`
-- [`findMinimumCostFlow`](functions.md) · function · `(input: GraphInput, source: GraphNodeRef, sink: GraphNodeRef, options?: MinimumCostFlowOptions): MinimumCostFlowResult`
-- [`findNode`](functions.md) · function · `(input: GraphInput, ref: GraphNodeRef): number`
-- [`findPath`](functions.md) · function · `(input: GraphInput, s: GraphNodeRef, t: GraphNodeRef, options: FindPathOptions = {}): number[][]`
-- [`findPostmanTour`](functions.md) · function · `(input: GraphInput): number[]`
-- [`findSubgraphIsomorphism`](functions.md) · function · `(pattern: GraphInput, host: GraphInput, options: SubgraphIsomorphismOptions = {}): number[][]`
-- [`findVertexCover`](functions.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): number[]`
-- [`findVertexCut`](functions.md) · function · `(input: GraphInput, s?: GraphNodeRef, t?: GraphNodeRef): number[]`
-- [`findVertexIndependentPaths`](functions.md) · function · `(input: GraphInput, s: GraphNodeRef, t: GraphNodeRef, k = Infinity): number[][]`
-- [`flipEdge`](functions.md) · function · `(input: GraphInput, sOrIndices?: number | readonly number[] | GraphNodeRef | readonly GraphNodeRef[], t?: GraphNodeRef | readonly GraphNodeRef[]): Graph`
-- [`flowPolynomial`](functions.md) · function · `(input: GraphInput, options?: GraphPolynomialOptions): number[]`
-- [`floydWarshall`](functions.md) · function · `(input: number[][]): number[][]`
-- [`globalClusteringCoefficient`](functions.md) · function · `(input: GraphInput): number`
-- [`graph`](functions.md) · function · `(): Graph`
+- [`dijkstra`](../reference/functions/functions/graph/d/dijkstra.md) · function · `(input: GraphInput, options?: DijkstraOptions & { readonly returnPredecessors?: false }): number[] | number[][]`
+- [`directedEdge`](../reference/functions/functions/graph/d/directedEdge.md) · function · `(from: GraphNodeRef, to: GraphNodeRef, weight: number = 1, options?: { readonly capacity?: number; readonly attributes?: Readonly<Record<string, unknown>> }): DirectedEdgeSpec`
+- [`directedGraph`](../reference/functions/functions/graph/d/directedGraph.md) · function · `(input: GraphInput, options: DirectedGraphOptions = {}): Digraph`
+- [`dominatorTreeGraph`](../reference/functions/functions/graph/d/dominatorTreeGraph.md) · function · `(input: GraphInput, root: GraphNodeRef): Digraph`
+- [`dominatorVertexList`](../reference/functions/functions/graph/d/dominatorVertexList.md) · function · `(input: GraphInput, root: GraphNodeRef): number[]`
+- [`dualPlanarGraph`](../reference/functions/functions/graph/d/dualPlanarGraph.md) · function · `(input: GraphInput): Graph`
+- [`eccentricityCentrality`](../reference/functions/functions/graph/e/eccentricityCentrality.md) · function · `(input: GraphInput, options: EccentricityCentralityOptions = {}): number[]`
+- [`edgeAdd`](../reference/functions/functions/graph/e/edgeAdd.md) · function · `(input: GraphInput, edges: | GraphEdgeInput | readonly [GraphNodeRef, GraphNodeRef, number?] | readonly (GraphEdgeInput | readonly [GraphNodeRef, GraphNodeRef, number?])[]): Graph`
+- [`edgeBetweennessCentrality`](../reference/functions/functions/graph/e/edgeBetweennessCentrality.md) · function · `(input: GraphInput, options: EdgeBetweennessOptions = {}): number[]`
+- [`edgeCapacity`](../reference/functions/functions/graph/e/edgeCapacity.md) · function · `(input: GraphInput): number[][]`
+- [`edgeChromaticNumber`](../reference/functions/functions/graph/e/edgeChromaticNumber.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): number`
+- [`edgeConnectivity`](../reference/functions/functions/graph/e/edgeConnectivity.md) · function · `(input: GraphInput, s?: GraphNodeRef, t?: GraphNodeRef): number`
+- [`edgeContract`](../reference/functions/functions/graph/e/edgeContract.md) · function · `(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[], options: GraphContractOptions = {}): Graph`
+- [`edgeCount`](../reference/functions/functions/graph/e/edgeCount.md) · function · `(input: GraphInput, s?: GraphNodeRef, t?: GraphNodeRef): number`
+- [`edgeCycleMatrix`](../reference/functions/functions/graph/e/edgeCycleMatrix.md) · function · `(input: GraphInput): number[][]`
+- [`edgeDelete`](../reference/functions/functions/graph/e/edgeDelete.md) · function · `(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[]): Graph`
+- [`edgeIndex`](../reference/functions/functions/graph/e/edgeIndex.md) · function · `(input: GraphInput, edge: Exclude<GraphEdgeRef, number>): number`
+- [`edgeLabels`](../reference/functions/functions/graph/e/edgeLabels.md) · function · `(input: GraphInput): (string | undefined)[]`
+- [`edgeList`](../reference/functions/functions/graph/e/edgeList.md) · function · `(input: GraphInput, filter?: (edge: GraphEdge, index: number) => boolean): GraphEdge[]`
+- [`edgeRules`](../reference/functions/functions/graph/e/edgeRules.md) · function · `(input: GraphInput): [GraphNodeRef, GraphNodeRef][]`
+- [`edgeShapeFunction`](../reference/functions/functions/graph/e/edgeShapeFunction.md) · function · `(input: GraphInput): (EdgeShapeFunction | undefined)[]`
+- [`edgeStyle`](../reference/functions/functions/graph/e/edgeStyle.md) · function · `(input: GraphInput): EdgeStyleSpec[]`
+- [`edgeTaggedGraph`](../reference/functions/functions/graph/e/edgeTaggedGraph.md) · function · `(input: GraphInput | readonly TaggedEdgeSpec[], options: EdgeTaggedGraphOptions = {}): Graph`
+- [`edgeTags`](../reference/functions/functions/graph/e/edgeTags.md) · function · `(input: GraphInput, between?: readonly [GraphNodeRef, GraphNodeRef]): (EdgeTag | undefined)[]`
+- [`edgeWeight`](../reference/functions/functions/graph/e/edgeWeight.md) · function · `(input: GraphInput): number[]`
+- [`expressionGraph`](../reference/functions/functions/graph/e/expressionGraph.md) · function · `(expression: string | MathNode, options: FamilyGraphOptions = {}): Graph`
+- [`findEdge`](../reference/functions/functions/graph/f-1/findEdge.md) · function · `(input: GraphInput): EdgeEndpointsResult`
+- [`findEdgeCover`](../reference/functions/functions/graph/f-1/findEdgeCover.md) · function · `(input: GraphInput): EdgePair[]`
+- [`findEdgeCut`](../reference/functions/functions/graph/f-1/findEdgeCut.md) · function · `(input: GraphInput, options?: EdgeCutOptions): EdgePair[]`
+- [`findEdgeIndependentPaths`](../reference/functions/functions/graph/f-1/findEdgeIndependentPaths.md) · function · `(input: GraphInput, s: GraphNodeRef, t: GraphNodeRef, k = Infinity): number[][]`
+- [`findEulerianCycle`](../reference/functions/functions/graph/f-1/findEulerianCycle.md) · function · `(input: GraphInput): number[]`
+- [`findFundamentalCycles`](../reference/functions/functions/graph/f-1/findFundamentalCycles.md) · function · `(input: GraphInput): EdgePair[][]`
+- [`findGraphPartition`](../reference/functions/functions/graph/f-1/findGraphPartition.md) · function · `(input: GraphInput, parts: number | readonly number[] = 2, options: GraphPartitionOptions = {}): number[][]`
+- [`findHamiltonianCycle`](../reference/functions/functions/graph/f-1/findHamiltonianCycle.md) · function · `(input: GraphInput, options: HamiltonianOptions = {}): number[]`
+- [`findHamiltonianPath`](../reference/functions/functions/graph/f-1/findHamiltonianPath.md) · function · `(input: GraphInput, options: HamiltonianPathOptions = {}): number[]`
+- [`findIndependentEdgeSet`](../reference/functions/functions/graph/f-1/findIndependentEdgeSet.md) · function · `(input: GraphInput, options: IndependentEdgeSetOptions = {}): EdgePair[]`
+- [`findIndependentVertexSet`](../reference/functions/functions/graph/f-1/findIndependentVertexSet.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): number[]`
+- [`findIsomorphicSubgraph`](../reference/functions/functions/graph/f-1/findIsomorphicSubgraph.md) · function · `(host: GraphInput, pattern: GraphInput, options: SubgraphIsomorphismOptions = {}): Graph[]`
+- [`findKClan`](../reference/functions/functions/graph/f-1/findKClan.md) · function · `(input: GraphInput, k: number, options: CombinatorialSearchOptions = {}): number[]`
+- [`findKClub`](../reference/functions/functions/graph/f-1/findKClub.md) · function · `(input: GraphInput, k: number, options: CombinatorialSearchOptions = {}): number[]`
+- [`findKPlex`](../reference/functions/functions/graph/f-1/findKPlex.md) · function · `(input: GraphInput, k: number, options: CombinatorialSearchOptions = {}): number[]`
+- [`findMaximumCut`](../reference/functions/functions/graph/f-1/findMaximumCut.md) · function · `(input: GraphInput, options: MaximumCutOptions = {}): MaximumCutResult`
+- [`findMinimumCostFlow`](../reference/functions/functions/graph/f-1/findMinimumCostFlow.md) · function · `(input: GraphInput, source: GraphNodeRef, sink: GraphNodeRef, options?: MinimumCostFlowOptions): MinimumCostFlowResult`
+- [`findNode`](../reference/functions/functions/graph/f-1/findNode.md) · function · `(input: GraphInput, ref: GraphNodeRef): number`
+- [`findPath`](../reference/functions/functions/graph/f-1/findPath.md) · function · `(input: GraphInput, s: GraphNodeRef, t: GraphNodeRef, options: FindPathOptions = {}): number[][]`
+- [`findPostmanTour`](../reference/functions/functions/graph/f-1/findPostmanTour.md) · function · `(input: GraphInput): number[]`
+- [`findSubgraphIsomorphism`](../reference/functions/functions/graph/f-1/findSubgraphIsomorphism.md) · function · `(pattern: GraphInput, host: GraphInput, options: SubgraphIsomorphismOptions = {}): number[][]`
+- [`findVertexCover`](../reference/functions/functions/graph/f-1/findVertexCover.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): number[]`
+- [`findVertexCut`](../reference/functions/functions/graph/f-1/findVertexCut.md) · function · `(input: GraphInput, s?: GraphNodeRef, t?: GraphNodeRef): number[]`
+- [`findVertexIndependentPaths`](../reference/functions/functions/graph/f-1/findVertexIndependentPaths.md) · function · `(input: GraphInput, s: GraphNodeRef, t: GraphNodeRef, k = Infinity): number[][]`
+- [`flipEdge`](../reference/functions/functions/graph/f-1/flipEdge.md) · function · `(input: GraphInput, sOrIndices?: number | readonly number[] | GraphNodeRef | readonly GraphNodeRef[], t?: GraphNodeRef | readonly GraphNodeRef[]): Graph`
+- [`flowPolynomial`](../reference/functions/functions/graph/f-2/flowPolynomial.md) · function · `(input: GraphInput, options?: GraphPolynomialOptions): number[]`
+- [`floydWarshall`](../reference/functions/functions/graph/f-2/floydWarshall.md) · function · `(input: number[][]): number[][]`
+- [`globalClusteringCoefficient`](../reference/functions/functions/graph/g-1/globalClusteringCoefficient.md) · function · `(input: GraphInput): number`
+- [`graph`](../reference/functions/functions/graph/g-1/graph.md) · function · `(): Graph`
 - [`Graph`](functions.md) · class · `new (nodes: readonly GraphNode[] = [], edges: readonly GraphEdge[] = [], directed: boolean = false, annotations: Readonly<Record<string, unknown>> = {})`
-- [`graphAssortativity`](functions.md) · function · `(input: GraphInput): number`
-- [`graphAutomorphismGroup`](functions.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): PermutationGroup`
-- [`graphCenter`](functions.md) · function · `(input: GraphInput, options: GraphDistanceOptions = {}): number[]`
-- [`graphColoring`](functions.md) · function · `(input: number[][]): number[]`
-- [`graphComplement`](functions.md) · function · `(input: GraphInput): Graph`
-- [`graphDegree`](functions.md) · function · `(input: GraphInput): number[]`
-- [`graphDensity`](functions.md) · function · `(input: GraphInput): number`
-- [`graphDiameter`](functions.md) · function · `(input: GraphInput, options: GraphDiameterOptions = {}): number`
-- [`graphDifference`](functions.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
-- [`graphDisjointUnion`](functions.md) · function · `(...graphs: GraphInput[]): Graph`
-- [`graphHighlight`](functions.md) · function · `(input: GraphInput): GraphHighlightSpec`
-- [`graphHighlightStyle`](functions.md) · function · `(input: GraphInput): GraphHighlightStyleSpec`
-- [`graphHub`](functions.md) · function · `(input: GraphInput, direction: NeighborDirection = 'all'): number[]`
-- [`graphIntersection`](functions.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
-- [`graphJoin`](functions.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
-- [`graphLayout`](functions.md) · function · `(input: GraphInput, options: GraphLayoutOptions = {}): GraphPoint[]`
-- [`graphLinkEfficiency`](functions.md) · function · `(input: GraphInput): number`
-- [`graphPeriphery`](functions.md) · function · `(input: GraphInput, options: GraphDistanceOptions = {}): number[]`
-- [`graphPower`](functions.md) · function · `(input: GraphInput, k: number): Graph`
-- [`graphProduct`](functions.md) · function · `(first: GraphInput, second: GraphInput, kind: GraphProductKind = 'cartesian'): Graph`
-- [`graphRadius`](functions.md) · function · `(input: GraphInput, options: GraphDistanceOptions = {}): number`
-- [`graphReciprocity`](functions.md) · function · `(input: GraphInput): number`
-- [`graphSum`](functions.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
-- [`graphUnion`](functions.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
-- [`gridGraph`](functions.md) · function · `(dims: readonly number[], options: FamilyGraphOptions = {}): Graph`
-- [`hararyGraph`](functions.md) · function · `(k: number, n: number): Graph`
-- [`harmonicCentrality`](functions.md) · function · `(input: number[][]): number[]`
-- [`hasCycles`](functions.md) · function · `(input: GraphInput, options: HasCyclesOptions = {}): boolean`
-- [`hasEdge`](functions.md) · function · `(input: GraphInput, edge: Exclude<GraphEdgeRef, number>): boolean`
-- [`hasVertex`](functions.md) · function · `(input: GraphInput, vertex: GraphNodeRef): boolean`
-- [`hitsCentrality`](functions.md) · function · `(input: GraphInput): HitsCentralityResult`
-- [`hungarian`](functions.md) · function · `(costInput: NativeMatrixInput<number[][]>, opts?: HungarianOptions): HungarianResult`
-- [`hypercubeGraph`](functions.md) · function · `(n: number): Graph`
-- [`incidence`](functions.md) · function · `(input: GraphInput, options: IncidenceMatrixOptions = {}): number[][]`
-- [`incidenceGraph`](functions.md) · function · `(matrix: NativeMatrixInput<number[][]>): Graph`
-- [`incidenceList`](functions.md) · function · `(input: GraphInput, vertex: GraphNodeRef | readonly GraphNodeRef[], distance = 1): GraphEdge[]`
-- [`incidenceMatrix`](functions.md) · function · `(input: GraphInput, options: IncidenceMatrixOptions = {}): number[][]`
-- [`inDegree`](functions.md) · function · `(input: GraphInput): number[]`
-- [`indexEdgeTaggedGraph`](functions.md) · function · `(input: GraphInput, start = 0): Graph`
-- [`indexGraph`](functions.md) · function · `(input: GraphInput, start = 0): Graph`
-- [`inEdges`](functions.md) · function · `(input: GraphInput, node: GraphNodeRef): IncidentEdgesResult`
-- [`isBipartiteGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isCompleteGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isDAG`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isDirectedGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isEdgeCover`](functions.md) · function · `(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[]): boolean`
-- [`isEdgeTaggedGraph`](functions.md) · function · `(value: unknown): boolean`
-- [`isEdgeTransitiveGraph`](functions.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): boolean`
-- [`isEdgeWeightedGraph`](functions.md) · function · `(value: unknown): boolean`
-- [`isEmptyGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isEulerianGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isGraph`](functions.md) · type-guard · `(value: unknown): value is Graph | Digraph`
-- [`isGraphLike`](functions.md) · type-guard · `(value: unknown): value is GraphLike`
-- [`isHamiltonianGraph`](functions.md) · function · `(input: GraphInput, options: HamiltonianOptions = {}): boolean`
-- [`isIndependentEdgeSet`](functions.md) · function · `(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[]): boolean`
-- [`isIndependentVertexSet`](functions.md) · function · `(input: GraphInput, vertices: readonly GraphNodeRef[]): boolean`
-- [`isIsomorphic`](functions.md) · function · `(graphAInput: NativeMatrixInput<number[][]>, graphBInput: NativeMatrixInput<number[][]>): boolean`
-- [`isIsomorphicSubgraph`](functions.md) · function · `(pattern: GraphInput, host: GraphInput, options: Omit<SubgraphIsomorphismOptions, 'maxSolutions'> = {}): boolean`
-- [`isKEdgeConnectedGraph`](functions.md) · function · `(input: GraphInput, k: number): boolean`
-- [`isKVertexConnectedGraph`](functions.md) · function · `(input: GraphInput, k: number): boolean`
-- [`isLoopFreeGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isMixedGraph`](functions.md) · function · `(value: unknown): boolean`
-- [`isMultigraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isomorphism`](functions.md) · function · `(g1Input: GraphInput, g2Input: GraphInput): number[]`
-- [`isPathGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isPlanarGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isSimpleGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isTreeGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isUndirectedGraph`](functions.md) · function · `(value: unknown): boolean`
-- [`isVertexCover`](functions.md) · function · `(input: GraphInput, vertices: readonly GraphNodeRef[]): boolean`
-- [`isVertexTransitiveGraph`](functions.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): boolean`
-- [`isVertexWeightedGraph`](functions.md) · function · `(value: unknown): boolean`
-- [`isWeaklyConnectedGraph`](functions.md) · function · `(input: GraphInput): boolean`
-- [`isWeightedGraph`](functions.md) · function · `(value: unknown): boolean`
-- [`johnson`](functions.md) · function · `(input: GraphInput, options?: CsgraphShortestPathOptions & { readonly returnPredecessors?: false }): number[] | number[][]`
-- [`katzCentrality`](functions.md) · function · `(input: number[][], alpha: number, beta?: number): number[]`
-- [`kCoreComponents`](functions.md) · function · `(input: GraphInput, k: number, options: KCoreOptions = {}): number[][]`
-- [`kEdgeConnectedComponents`](functions.md) · function · `(input: GraphInput, k: number): number[][]`
-- [`kirchhoffGraph`](functions.md) · function · `(matrix: NativeMatrixInput<number[][]>): Graph`
-- [`knightTourGraph`](functions.md) · function · `(rows: number, columns: number): Graph`
-- [`kVertexConnectedComponents`](functions.md) · function · `(input: GraphInput, k: number): number[][]`
-- [`lambdaComponents`](functions.md) · function · `(input: GraphInput, vertices?: readonly GraphNodeRef[]): number[][]`
-- [`linearSumAssignment`](functions.md) · function · `(cost: NativeMatrixInput<number[][]>, opts: HungarianOptions = {}): LinearSumAssignmentResult`
-- [`lineGraph`](functions.md) · function · `(input: GraphInput): Graph`
-- [`linkRankCentrality`](functions.md) · function · `(input: GraphInput, options: PageRankOptions = {}): Promise<number[]>`
-- [`localClusteringCoefficient`](functions.md) · function · `(input: GraphInput): number[]`
-- [`louvainCommunities`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[][]`
-- [`luccioSamiComponents`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`matchPairs`](functions.md) · function · `(costInput: NativeMatrixInput<number[][]>, costUnmatched: number, objective: 'min' | 'max' = 'min'): MatchPairsResult`
-- [`maxClique`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[]`
-- [`maxFlow`](functions.md) · function · `(capacityInput: NativeMatrixInput<number[][]>, source: number, sink: number): MaxFlowResult`
-- [`maximumBipartiteMatching`](functions.md) · function · `(input: NativeMatrixInput<number[][]>, options: MaximumBipartiteMatchingOptions = {}): number[]`
-- [`meanClusteringCoefficient`](functions.md) · function · `(input: GraphInput): number`
-- [`meanDegreeConnectivity`](functions.md) · function · `(input: GraphInput, options: NeighborDegreeOptions = {}): number[]`
-- [`meanGraphDistance`](functions.md) · function · `(input: GraphInput, options: GraphDistanceOptions = {}): number`
-- [`meanNeighborDegree`](functions.md) · function · `(input: GraphInput, options: NeighborDegreeOptions = {}): number[]`
-- [`meshConnectivityGraph`](functions.md) · function · `(mesh: GraphMeshInput, dimension: 0 | 1 | 2 | 3 = 0): Graph`
-- [`minCut`](functions.md) · function · `(capacityInput: NativeMatrixInput<number[][]>, source: number, sink: number): MinCutResult`
-- [`minWeightFullBipartiteMatching`](functions.md) · function · `(matrix: NativeMatrixInput<number[][]>, options: FullBipartiteMatchingOptions = {}): FullBipartiteMatchingResult`
-- [`moleculeGraph`](functions.md) · function · `(molecule: string | MoleculeSpec, options: MoleculeGraphOptions = {}): Graph`
-- [`morphologicalGraph`](functions.md) · function · `(image: NativeMatrixInput<number[][]>, options: MorphologicalGraphOptions = {}): Graph`
-- [`nearest`](functions.md) · function · `(input: GraphInput, source: GraphNodeRef, maxDist: number, options: ShortestPathTreeOptions = {}): NearestResult`
-- [`nearestNeighborGraph`](functions.md) · function · `(points: readonly (number | readonly number[])[], options: NearestNeighborGraphOptions = {}): Graph`
-- [`neighborhoodGraph`](functions.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = 1): Graph`
-- [`neighbors`](functions.md) · function · `(input: GraphInput, node: GraphNodeRef): number[]`
-- [`nestGraph`](functions.md) · function · `<T>(f: (value: T) => T | readonly T[], start: T | readonly T[], n: number, options: GeneratedGraphOptions<T> = {}): Graph`
-- [`numEdges`](functions.md) · function · `(input: GraphInput): number`
-- [`numNodes`](functions.md) · function · `(input: GraphInput): number`
-- [`outDegree`](functions.md) · function · `(input: GraphInput): number[]`
-- [`outEdges`](functions.md) · function · `(input: GraphInput, node: GraphNodeRef): IncidentEdgesResult`
-- [`pathGraph`](functions.md) · function · `(vertices: number | readonly string[], options: FamilyGraphOptions = {}): Graph`
-- [`petersenGraph`](functions.md) · function · `(n = 5, k = 2): Graph`
-- [`planarFaceList`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`planarGraph`](functions.md) · function · `(input: GraphInput): Graph`
-- [`predecessors`](functions.md) · function · `(input: GraphInput, node: GraphNodeRef): number[]`
-- [`quadraticAssignment`](functions.md) · function · `(A: NativeMatrixInput<number[][]>, B: NativeMatrixInput<number[][]>, opts: QuadraticAssignmentOptions = {}): QuadraticAssignmentResult`
-- [`radialityCentrality`](functions.md) · function · `(input: GraphInput, options: RadialityCentralityOptions = {}): number[]`
-- [`randomGraph`](functions.md) · function · `(n: number, m: number, options?: RandomGraphOptions): Graph`
-- [`reconstructPath`](functions.md) · function · `(input: GraphInput, predecessors: readonly number[], directed?: boolean): number[][]`
-- [`relationGraph`](functions.md) · function · `<T>(relation: (a: T, b: T) => boolean, values: readonly T[], options: GeneratedGraphOptions<T> = {}): Graph`
-- [`reorderNodes`](functions.md) · function · `(input: GraphInput, order: readonly GraphNodeRef[]): Graph`
-- [`reverseCuthillMckee`](functions.md) · function · `(input: GraphInput, options: ReverseCuthillMckeeOptions = {}): number[]`
-- [`reverseGraph`](functions.md) · function · `(input: GraphInput): Graph`
-- [`rmEdge`](functions.md) · function · `(input: GraphInput, sOrIndices: number | readonly number[] | GraphNodeRef | readonly GraphNodeRef[], t?: GraphNodeRef | readonly GraphNodeRef[]): Graph`
-- [`rmNode`](functions.md) · function · `(input: GraphInput, nodes: GraphNodeRef | readonly GraphNodeRef[]): Graph`
-- [`setAnnotationValue`](functions.md) · function · `(input: GraphInput, target: AnnotationTarget, key: string, value: unknown): Graph`
-- [`setEdgeCapacity`](functions.md) · function · `(input: GraphInput, u: GraphNodeRef, vOrCapacity: GraphNodeRef | number, capacityArg?: number): Graph`
-- [`setEdgeLabels`](functions.md) · function · `(input: GraphInput, rule: EdgeLabelRule): Graph`
-- [`setEdgeShapeFunction`](functions.md) · function · `(input: GraphInput, shape: EdgeShapeFunction): Graph`
-- [`setEdgeStyle`](functions.md) · function · `(input: GraphInput, style: EdgeStyleSpec): Graph`
-- [`setEdgeWeight`](functions.md) · function · `(input: GraphInput, weights: readonly number[]): Graph`
-- [`setGraphHighlight`](functions.md) · function · `(input: GraphInput, highlight: GraphHighlightInput): Graph`
-- [`setGraphHighlightStyle`](functions.md) · function · `(input: GraphInput, style: GraphHighlightStyleSpec): Graph`
-- [`setVertexCapacity`](functions.md) · function · `(input: GraphInput, capacities: readonly number[]): Graph`
-- [`setVertexCoordinates`](functions.md) · function · `(input: GraphInput, coordinates: readonly (readonly [number, number])[] | GraphLayoutOptions): Graph`
-- [`setVertexLabels`](functions.md) · function · `(input: GraphInput, rule: VertexLabelRule): Graph`
-- [`setVertexShape`](functions.md) · function · `(input: GraphInput, shape: VertexShapeSpec): Graph`
-- [`setVertexShapeFunction`](functions.md) · function · `(input: GraphInput, shape: VertexShapeFunction): Graph`
-- [`setVertexSize`](functions.md) · function · `(input: GraphInput, size: VertexSizeSpec): Graph`
-- [`setVertexStyle`](functions.md) · function · `(input: GraphInput, style: VertexStyleSpec): Graph`
-- [`setVertexWeight`](functions.md) · function · `(input: GraphInput, weights: readonly number[]): Graph`
-- [`shortestPathFunction`](functions.md) · function · `(input: GraphInput, options: ShortestPathFunctionOptions = {}): ShortestPathFunction`
-- [`shortestPathTree`](functions.md) · function · `(input: GraphInput, source: GraphNodeRef, targets?: GraphNodeRef | readonly GraphNodeRef[], options: ShortestPathTreeOptions = {}): ShortestPathTreeResult`
-- [`simpleGraph`](functions.md) · function · `(input: GraphInput, options?: SimplifyGraphOptions): Graph`
-- [`simplifyGraph`](functions.md) · function · `(input: GraphInput, options?: SimplifyGraphOptions): Graph`
-- [`starGraph`](functions.md) · function · `(n: number, options: FamilyGraphOptions = {}): Graph`
-- [`statusCentrality`](functions.md) · function · `(input: GraphInput, options: StatusCentralityOptions = {}): number[]`
-- [`structuralRank`](functions.md) · function · `(matrix: NativeMatrixInput<number[][]>): number`
-- [`subgraph`](functions.md) · function · `(input: GraphInput, nodes: readonly GraphNodeRef[]): Graph`
-- [`successors`](functions.md) · function · `(input: GraphInput, node: GraphNodeRef): number[]`
-- [`taggedNestGraph`](functions.md) · function · `<T>(functions: TaggedNestFunctions<T>, start: T | readonly T[], n: number, options: GeneratedGraphOptions<T> = {}): Graph`
-- [`torusGraph`](functions.md) · function · `(dims: readonly number[], options: FamilyGraphOptions = {}): Graph`
-- [`transClosure`](functions.md) · function · `(input: Graph, options?: TransClosureOptions): Digraph`
-- [`transitiveClosureGraph`](functions.md) · function · `(input: GraphInput): Graph`
-- [`transitiveReductionGraph`](functions.md) · function · `(input: GraphInput): Graph`
-- [`transReduction`](functions.md) · function · `(input: Graph): Digraph`
-- [`treeGraph`](functions.md) · function · `(edges: readonly (GraphEdgeInput | readonly [GraphNodeRef, GraphNodeRef])[], options?: FamilyGraphOptions): Graph`
-- [`turanGraph`](functions.md) · function · `(n: number, r: number): Graph`
-- [`tuttePolynomial`](functions.md) · function · `(input: GraphInput, options?: GraphPolynomialOptions): number[][]`
-- [`undirectedEdge`](functions.md) · function · `(from: GraphNodeRef, to: GraphNodeRef, weight = 1, options?: { readonly capacity?: number; readonly attributes?: Readonly<Record<string, unknown>> }): UndirectedEdgeSpec`
-- [`undirectedGraph`](functions.md) · function · `(input: GraphInput, options: UndirectedGraphOptions = {}): Graph`
-- [`vertexAdd`](functions.md) · function · `(input: GraphInput, vertices: number | string | readonly string[]): Graph`
-- [`vertexCapacity`](functions.md) · function · `(input: GraphInput): number[]`
-- [`vertexChromaticNumber`](functions.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): number`
-- [`vertexComponent`](functions.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): number[]`
-- [`vertexConnectivity`](functions.md) · function · `(input: GraphInput, s?: GraphNodeRef, t?: GraphNodeRef): number`
-- [`vertexContract`](functions.md) · function · `(input: GraphInput, vertices: readonly GraphNodeRef[] | readonly (readonly GraphNodeRef[])[], options: GraphContractOptions = {}): Graph`
-- [`vertexCoordinates`](functions.md) · function · `(input: GraphInput): GraphPoint[]`
-- [`vertexCorrelationSimilarity`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`vertexCosineSimilarity`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`vertexCount`](functions.md) · function · `(input: GraphInput): number`
-- [`vertexDegree`](functions.md) · function · `(input: GraphInput): number[]`
-- [`vertexDelete`](functions.md) · function · `(input: GraphInput, nodes: GraphNodeRef | readonly GraphNodeRef[]): Graph`
-- [`vertexDiceSimilarity`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`vertexEccentricity`](functions.md) · function · `(input: GraphInput, options?: GraphDistanceOptions): number[]`
-- [`vertexInComponent`](functions.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): number[]`
-- [`vertexInComponentGraph`](functions.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): Graph`
-- [`vertexInDegree`](functions.md) · function · `(input: GraphInput): number[]`
-- [`vertexIndex`](functions.md) · function · `(input: GraphInput, ref: GraphNodeRef): number`
-- [`vertexJaccardSimilarity`](functions.md) · function · `(input: GraphInput): number[][]`
-- [`vertexLabels`](functions.md) · function · `(input: GraphInput): (string | undefined)[]`
-- [`vertexList`](functions.md) · function · `(input: GraphInput, filter?: (vertex: GraphNodeRef, index: number) => boolean): GraphNodeRef[]`
-- [`vertexNormals`](functions.md) · function · `(mesh: GraphMeshInput, options: VertexNormalsOptions = {}): [number, number, number][]`
-- [`vertexOutComponent`](functions.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): number[]`
-- [`vertexOutComponentGraph`](functions.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): Graph`
-- [`vertexOutDegree`](functions.md) · function · `(input: GraphInput): number[]`
-- [`vertexReplace`](functions.md) · function · `(input: GraphInput, rules: readonly (readonly [GraphNodeRef, string])[] | Readonly<Record<string, string>>): Graph`
-- [`vertexShape`](functions.md) · function · `(input: GraphInput): VertexShapeSpec[]`
-- [`vertexShapeFunction`](functions.md) · function · `(input: GraphInput): (VertexShapeFunction | undefined)[]`
-- [`vertexSize`](functions.md) · function · `(input: GraphInput): (VertexSizeSpec | undefined)[]`
-- [`vertexStyle`](functions.md) · function · `(input: GraphInput): VertexStyleSpec[]`
-- [`vertexWeight`](functions.md) · function · `(input: GraphInput): number[]`
-- [`weaklyConnectedGraphComponents`](functions.md) · function · `(input: GraphInput): Graph[]`
-- [`weightedAdjacencyGraph`](functions.md) · function · `(matrix: NativeMatrixInput<number[][]>, options: WeightedAdjacencyGraphOptions = {}): Graph`
-- [`weightedAdjacencyMatrix`](functions.md) · function · `(input: GraphInput, aggregation: EdgeAggregation = 'sum'): number[][]`
-- [`wheelGraph`](functions.md) · function · `(n: number, options: FamilyGraphOptions = {}): Graph`
-- [`yen`](functions.md) · function · `(input: GraphInput, source: GraphNodeRef, sink: GraphNodeRef, k: number, options: YenOptions & { readonly returnPredecessors: true }): YenResult`
+- [`graphAssortativity`](../reference/functions/functions/graph/g-1/graphAssortativity.md) · function · `(input: GraphInput): number`
+- [`graphAutomorphismGroup`](../reference/functions/functions/graph/g-1/graphAutomorphismGroup.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): PermutationGroup`
+- [`graphCenter`](../reference/functions/functions/graph/g-1/graphCenter.md) · function · `(input: GraphInput, options: GraphDistanceOptions = {}): number[]`
+- [`graphColoring`](../reference/functions/functions/graph/g-1/graphColoring.md) · function · `(input: number[][]): number[]`
+- [`graphComplement`](../reference/functions/functions/graph/g-1/graphComplement.md) · function · `(input: GraphInput): Graph`
+- [`graphDegree`](../reference/functions/functions/graph/g-1/graphDegree.md) · function · `(input: GraphInput): number[]`
+- [`graphDensity`](../reference/functions/functions/graph/g-1/graphDensity.md) · function · `(input: GraphInput): number`
+- [`graphDiameter`](../reference/functions/functions/graph/g-1/graphDiameter.md) · function · `(input: GraphInput, options: GraphDiameterOptions = {}): number`
+- [`graphDifference`](../reference/functions/functions/graph/g-1/graphDifference.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
+- [`graphDisjointUnion`](../reference/functions/functions/graph/g-1/graphDisjointUnion.md) · function · `(...graphs: GraphInput[]): Graph`
+- [`graphHighlight`](../reference/functions/functions/graph/g-1/graphHighlight.md) · function · `(input: GraphInput): GraphHighlightSpec`
+- [`graphHighlightStyle`](../reference/functions/functions/graph/g-1/graphHighlightStyle.md) · function · `(input: GraphInput): GraphHighlightStyleSpec`
+- [`graphHub`](../reference/functions/functions/graph/g-1/graphHub.md) · function · `(input: GraphInput, direction: NeighborDirection = 'all'): number[]`
+- [`graphIntersection`](../reference/functions/functions/graph/g-1/graphIntersection.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
+- [`graphJoin`](../reference/functions/functions/graph/g-1/graphJoin.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
+- [`graphLayout`](../reference/functions/functions/graph/g-1/graphLayout.md) · function · `(input: GraphInput, options: GraphLayoutOptions = {}): GraphPoint[]`
+- [`graphLinkEfficiency`](../reference/functions/functions/graph/g-1/graphLinkEfficiency.md) · function · `(input: GraphInput): number`
+- [`graphPeriphery`](../reference/functions/functions/graph/g-1/graphPeriphery.md) · function · `(input: GraphInput, options: GraphDistanceOptions = {}): number[]`
+- [`graphPower`](../reference/functions/functions/graph/g-1/graphPower.md) · function · `(input: GraphInput, k: number): Graph`
+- [`graphProduct`](../reference/functions/functions/graph/g-1/graphProduct.md) · function · `(first: GraphInput, second: GraphInput, kind: GraphProductKind = 'cartesian'): Graph`
+- [`graphRadius`](../reference/functions/functions/graph/g-1/graphRadius.md) · function · `(input: GraphInput, options: GraphDistanceOptions = {}): number`
+- [`graphReciprocity`](../reference/functions/functions/graph/g-1/graphReciprocity.md) · function · `(input: GraphInput): number`
+- [`graphSum`](../reference/functions/functions/graph/g-1/graphSum.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
+- [`graphUnion`](../reference/functions/functions/graph/g-2/graphUnion.md) · function · `(first: GraphInput, second: GraphInput, ...rest: GraphInput[]): Graph`
+- [`gridGraph`](../reference/functions/functions/graph/g-2/gridGraph.md) · function · `(dims: readonly number[], options: FamilyGraphOptions = {}): Graph`
+- [`hararyGraph`](../reference/functions/functions/graph/h/hararyGraph.md) · function · `(k: number, n: number): Graph`
+- [`harmonicCentrality`](../reference/functions/functions/graph/h/harmonicCentrality.md) · function · `(input: number[][]): number[]`
+- [`hasCycles`](../reference/functions/functions/graph/h/hasCycles.md) · function · `(input: GraphInput, options: HasCyclesOptions = {}): boolean`
+- [`hasEdge`](../reference/functions/functions/graph/h/hasEdge.md) · function · `(input: GraphInput, edge: Exclude<GraphEdgeRef, number>): boolean`
+- [`hasVertex`](../reference/functions/functions/graph/h/hasVertex.md) · function · `(input: GraphInput, vertex: GraphNodeRef): boolean`
+- [`hitsCentrality`](../reference/functions/functions/graph/h/hitsCentrality.md) · function · `(input: GraphInput): HitsCentralityResult`
+- [`hungarian`](../reference/functions/functions/graph/h/hungarian.md) · function · `(costInput: NativeMatrixInput<number[][]>, opts?: HungarianOptions): HungarianResult`
+- [`hypercubeGraph`](../reference/functions/functions/graph/h/hypercubeGraph.md) · function · `(n: number): Graph`
+- [`incidence`](../reference/functions/functions/graph/i-1/incidence.md) · function · `(input: GraphInput, options: IncidenceMatrixOptions = {}): number[][]`
+- [`incidenceGraph`](../reference/functions/functions/graph/i-1/incidenceGraph.md) · function · `(matrix: NativeMatrixInput<number[][]>): Graph`
+- [`incidenceList`](../reference/functions/functions/graph/i-1/incidenceList.md) · function · `(input: GraphInput, vertex: GraphNodeRef | readonly GraphNodeRef[], distance = 1): GraphEdge[]`
+- [`incidenceMatrix`](../reference/functions/functions/graph/i-1/incidenceMatrix.md) · function · `(input: GraphInput, options: IncidenceMatrixOptions = {}): number[][]`
+- [`inDegree`](../reference/functions/functions/graph/i-1/inDegree.md) · function · `(input: GraphInput): number[]`
+- [`indexEdgeTaggedGraph`](../reference/functions/functions/graph/i-1/indexEdgeTaggedGraph.md) · function · `(input: GraphInput, start = 0): Graph`
+- [`indexGraph`](../reference/functions/functions/graph/i-1/indexGraph.md) · function · `(input: GraphInput, start = 0): Graph`
+- [`inEdges`](../reference/functions/functions/graph/i-1/inEdges.md) · function · `(input: GraphInput, node: GraphNodeRef): IncidentEdgesResult`
+- [`isBipartiteGraph`](../reference/functions/functions/graph/i-1/isBipartiteGraph.md) · function · `(input: GraphInput): boolean`
+- [`isCompleteGraph`](../reference/functions/functions/graph/i-1/isCompleteGraph.md) · function · `(input: GraphInput): boolean`
+- [`isDAG`](../reference/functions/functions/graph/i-1/isDAG.md) · function · `(input: GraphInput): boolean`
+- [`isDirectedGraph`](../reference/functions/functions/graph/i-1/isDirectedGraph.md) · function · `(input: GraphInput): boolean`
+- [`isEdgeCover`](../reference/functions/functions/graph/i-1/isEdgeCover.md) · function · `(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[]): boolean`
+- [`isEdgeTaggedGraph`](../reference/functions/functions/graph/i-1/isEdgeTaggedGraph.md) · function · `(value: unknown): boolean`
+- [`isEdgeTransitiveGraph`](../reference/functions/functions/graph/i-1/isEdgeTransitiveGraph.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): boolean`
+- [`isEdgeWeightedGraph`](../reference/functions/functions/graph/i-1/isEdgeWeightedGraph.md) · function · `(value: unknown): boolean`
+- [`isEmptyGraph`](../reference/functions/functions/graph/i-1/isEmptyGraph.md) · function · `(input: GraphInput): boolean`
+- [`isEulerianGraph`](../reference/functions/functions/graph/i-1/isEulerianGraph.md) · function · `(input: GraphInput): boolean`
+- [`isGraph`](../reference/functions/functions/graph/i-1/isGraph.md) · type-guard · `(value: unknown): value is Graph | Digraph`
+- [`isGraphLike`](../reference/functions/functions/graph/i-1/isGraphLike.md) · type-guard · `(value: unknown): value is GraphLike`
+- [`isHamiltonianGraph`](../reference/functions/functions/graph/i-1/isHamiltonianGraph.md) · function · `(input: GraphInput, options: HamiltonianOptions = {}): boolean`
+- [`isIndependentEdgeSet`](../reference/functions/functions/graph/i-1/isIndependentEdgeSet.md) · function · `(input: GraphInput, edges: GraphEdgeRef | readonly GraphEdgeRef[]): boolean`
+- [`isIndependentVertexSet`](../reference/functions/functions/graph/i-1/isIndependentVertexSet.md) · function · `(input: GraphInput, vertices: readonly GraphNodeRef[]): boolean`
+- [`isIsomorphic`](../reference/functions/functions/graph/i-1/isIsomorphic.md) · function · `(graphAInput: NativeMatrixInput<number[][]>, graphBInput: NativeMatrixInput<number[][]>): boolean`
+- [`isIsomorphicSubgraph`](../reference/functions/functions/graph/i-1/isIsomorphicSubgraph.md) · function · `(pattern: GraphInput, host: GraphInput, options: Omit<SubgraphIsomorphismOptions, 'maxSolutions'> = {}): boolean`
+- [`isKEdgeConnectedGraph`](../reference/functions/functions/graph/i-2/isKEdgeConnectedGraph.md) · function · `(input: GraphInput, k: number): boolean`
+- [`isKVertexConnectedGraph`](../reference/functions/functions/graph/i-2/isKVertexConnectedGraph.md) · function · `(input: GraphInput, k: number): boolean`
+- [`isLoopFreeGraph`](../reference/functions/functions/graph/i-2/isLoopFreeGraph.md) · function · `(input: GraphInput): boolean`
+- [`isMixedGraph`](../reference/functions/functions/graph/i-2/isMixedGraph.md) · function · `(value: unknown): boolean`
+- [`isMultigraph`](../reference/functions/functions/graph/i-2/isMultigraph.md) · function · `(input: GraphInput): boolean`
+- [`isomorphism`](../reference/functions/functions/graph/i-2/isomorphism.md) · function · `(g1Input: GraphInput, g2Input: GraphInput): number[]`
+- [`isPathGraph`](../reference/functions/functions/graph/i-2/isPathGraph.md) · function · `(input: GraphInput): boolean`
+- [`isPlanarGraph`](../reference/functions/functions/graph/i-2/isPlanarGraph.md) · function · `(input: GraphInput): boolean`
+- [`isSimpleGraph`](../reference/functions/functions/graph/i-2/isSimpleGraph.md) · function · `(input: GraphInput): boolean`
+- [`isTreeGraph`](../reference/functions/functions/graph/i-2/isTreeGraph.md) · function · `(input: GraphInput): boolean`
+- [`isUndirectedGraph`](../reference/functions/functions/graph/i-2/isUndirectedGraph.md) · function · `(value: unknown): boolean`
+- [`isVertexCover`](../reference/functions/functions/graph/i-2/isVertexCover.md) · function · `(input: GraphInput, vertices: readonly GraphNodeRef[]): boolean`
+- [`isVertexTransitiveGraph`](../reference/functions/functions/graph/i-2/isVertexTransitiveGraph.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): boolean`
+- [`isVertexWeightedGraph`](../reference/functions/functions/graph/i-2/isVertexWeightedGraph.md) · function · `(value: unknown): boolean`
+- [`isWeaklyConnectedGraph`](../reference/functions/functions/graph/i-2/isWeaklyConnectedGraph.md) · function · `(input: GraphInput): boolean`
+- [`isWeightedGraph`](../reference/functions/functions/graph/i-2/isWeightedGraph.md) · function · `(value: unknown): boolean`
+- [`johnson`](../reference/functions/functions/graph/j-l/johnson.md) · function · `(input: GraphInput, options?: CsgraphShortestPathOptions & { readonly returnPredecessors?: false }): number[] | number[][]`
+- [`katzCentrality`](../reference/functions/functions/graph/j-l/katzCentrality.md) · function · `(input: number[][], alpha: number, beta?: number): number[]`
+- [`kCoreComponents`](../reference/functions/functions/graph/j-l/kCoreComponents.md) · function · `(input: GraphInput, k: number, options: KCoreOptions = {}): number[][]`
+- [`kEdgeConnectedComponents`](../reference/functions/functions/graph/j-l/kEdgeConnectedComponents.md) · function · `(input: GraphInput, k: number): number[][]`
+- [`kirchhoffGraph`](../reference/functions/functions/graph/j-l/kirchhoffGraph.md) · function · `(matrix: NativeMatrixInput<number[][]>): Graph`
+- [`knightTourGraph`](../reference/functions/functions/graph/j-l/knightTourGraph.md) · function · `(rows: number, columns: number): Graph`
+- [`kVertexConnectedComponents`](../reference/functions/functions/graph/j-l/kVertexConnectedComponents.md) · function · `(input: GraphInput, k: number): number[][]`
+- [`lambdaComponents`](../reference/functions/functions/graph/j-l/lambdaComponents.md) · function · `(input: GraphInput, vertices?: readonly GraphNodeRef[]): number[][]`
+- [`linearSumAssignment`](../reference/functions/functions/graph/j-l/linearSumAssignment.md) · function · `(cost: NativeMatrixInput<number[][]>, opts: HungarianOptions = {}): LinearSumAssignmentResult`
+- [`lineGraph`](../reference/functions/functions/graph/j-l/lineGraph.md) · function · `(input: GraphInput): Graph`
+- [`linkRankCentrality`](../reference/functions/functions/graph/j-l/linkRankCentrality.md) · function · `(input: GraphInput, options: PageRankOptions = {}): Promise<number[]>`
+- [`localClusteringCoefficient`](../reference/functions/functions/graph/j-l/localClusteringCoefficient.md) · function · `(input: GraphInput): number[]`
+- [`louvainCommunities`](../reference/functions/functions/graph/j-l/louvainCommunities.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[][]`
+- [`luccioSamiComponents`](../reference/functions/functions/graph/j-l/luccioSamiComponents.md) · function · `(input: GraphInput): number[][]`
+- [`matchPairs`](../reference/functions/functions/graph/m-o/matchPairs.md) · function · `(costInput: NativeMatrixInput<number[][]>, costUnmatched: number, objective: 'min' | 'max' = 'min'): MatchPairsResult`
+- [`maxClique`](../reference/functions/functions/graph/m-o/maxClique.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[]`
+- [`maxFlow`](../reference/functions/functions/graph/m-o/maxFlow.md) · function · `(capacityInput: NativeMatrixInput<number[][]>, source: number, sink: number): MaxFlowResult`
+- [`maximumBipartiteMatching`](../reference/functions/functions/graph/m-o/maximumBipartiteMatching.md) · function · `(input: NativeMatrixInput<number[][]>, options: MaximumBipartiteMatchingOptions = {}): number[]`
+- [`meanClusteringCoefficient`](../reference/functions/functions/graph/m-o/meanClusteringCoefficient.md) · function · `(input: GraphInput): number`
+- [`meanDegreeConnectivity`](../reference/functions/functions/graph/m-o/meanDegreeConnectivity.md) · function · `(input: GraphInput, options: NeighborDegreeOptions = {}): number[]`
+- [`meanGraphDistance`](../reference/functions/functions/graph/m-o/meanGraphDistance.md) · function · `(input: GraphInput, options: GraphDistanceOptions = {}): number`
+- [`meanNeighborDegree`](../reference/functions/functions/graph/m-o/meanNeighborDegree.md) · function · `(input: GraphInput, options: NeighborDegreeOptions = {}): number[]`
+- [`meshConnectivityGraph`](../reference/functions/functions/graph/m-o/meshConnectivityGraph.md) · function · `(mesh: GraphMeshInput, dimension: 0 | 1 | 2 | 3 = 0): Graph`
+- [`minCut`](../reference/functions/functions/graph/m-o/minCut.md) · function · `(capacityInput: NativeMatrixInput<number[][]>, source: number, sink: number): MinCutResult`
+- [`minWeightFullBipartiteMatching`](../reference/functions/functions/graph/m-o/minWeightFullBipartiteMatching.md) · function · `(matrix: NativeMatrixInput<number[][]>, options: FullBipartiteMatchingOptions = {}): FullBipartiteMatchingResult`
+- [`moleculeGraph`](../reference/functions/functions/graph/m-o/moleculeGraph.md) · function · `(molecule: string | MoleculeSpec, options: MoleculeGraphOptions = {}): Graph`
+- [`morphologicalGraph`](../reference/functions/functions/graph/m-o/morphologicalGraph.md) · function · `(image: NativeMatrixInput<number[][]>, options: MorphologicalGraphOptions = {}): Graph`
+- [`nearest`](../reference/functions/functions/graph/m-o/nearest.md) · function · `(input: GraphInput, source: GraphNodeRef, maxDist: number, options: ShortestPathTreeOptions = {}): NearestResult`
+- [`nearestNeighborGraph`](../reference/functions/functions/graph/m-o/nearestNeighborGraph.md) · function · `(points: readonly (number | readonly number[])[], options: NearestNeighborGraphOptions = {}): Graph`
+- [`neighborhoodGraph`](../reference/functions/functions/graph/m-o/neighborhoodGraph.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = 1): Graph`
+- [`neighbors`](../reference/functions/functions/graph/m-o/neighbors.md) · function · `(input: GraphInput, node: GraphNodeRef): number[]`
+- [`nestGraph`](../reference/functions/functions/graph/m-o/nestGraph.md) · function · `<T>(f: (value: T) => T | readonly T[], start: T | readonly T[], n: number, options: GeneratedGraphOptions<T> = {}): Graph`
+- [`numEdges`](../reference/functions/functions/graph/m-o/numEdges.md) · function · `(input: GraphInput): number`
+- [`numNodes`](../reference/functions/functions/graph/m-o/numNodes.md) · function · `(input: GraphInput): number`
+- [`outDegree`](../reference/functions/functions/graph/m-o/outDegree.md) · function · `(input: GraphInput): number[]`
+- [`outEdges`](../reference/functions/functions/graph/m-o/outEdges.md) · function · `(input: GraphInput, node: GraphNodeRef): IncidentEdgesResult`
+- [`pathGraph`](../reference/functions/functions/graph/p-r/pathGraph.md) · function · `(vertices: number | readonly string[], options: FamilyGraphOptions = {}): Graph`
+- [`petersenGraph`](../reference/functions/functions/graph/p-r/petersenGraph.md) · function · `(n = 5, k = 2): Graph`
+- [`planarFaceList`](../reference/functions/functions/graph/p-r/planarFaceList.md) · function · `(input: GraphInput): number[][]`
+- [`planarGraph`](../reference/functions/functions/graph/p-r/planarGraph.md) · function · `(input: GraphInput): Graph`
+- [`predecessors`](../reference/functions/functions/graph/p-r/predecessors.md) · function · `(input: GraphInput, node: GraphNodeRef): number[]`
+- [`quadraticAssignment`](../reference/functions/functions/graph/p-r/quadraticAssignment.md) · function · `(A: NativeMatrixInput<number[][]>, B: NativeMatrixInput<number[][]>, opts: QuadraticAssignmentOptions = {}): QuadraticAssignmentResult`
+- [`radialityCentrality`](../reference/functions/functions/graph/p-r/radialityCentrality.md) · function · `(input: GraphInput, options: RadialityCentralityOptions = {}): number[]`
+- [`randomGraph`](../reference/functions/functions/graph/p-r/randomGraph.md) · function · `(n: number, m: number, options?: RandomGraphOptions): Graph`
+- [`reconstructPath`](../reference/functions/functions/graph/p-r/reconstructPath.md) · function · `(input: GraphInput, predecessors: readonly number[], directed?: boolean): number[][]`
+- [`relationGraph`](../reference/functions/functions/graph/p-r/relationGraph.md) · function · `<T>(relation: (a: T, b: T) => boolean, values: readonly T[], options: GeneratedGraphOptions<T> = {}): Graph`
+- [`reorderNodes`](../reference/functions/functions/graph/p-r/reorderNodes.md) · function · `(input: GraphInput, order: readonly GraphNodeRef[]): Graph`
+- [`reverseCuthillMckee`](../reference/functions/functions/graph/p-r/reverseCuthillMckee.md) · function · `(input: GraphInput, options: ReverseCuthillMckeeOptions = {}): number[]`
+- [`reverseGraph`](../reference/functions/functions/graph/p-r/reverseGraph.md) · function · `(input: GraphInput): Graph`
+- [`rmEdge`](../reference/functions/functions/graph/p-r/rmEdge.md) · function · `(input: GraphInput, sOrIndices: number | readonly number[] | GraphNodeRef | readonly GraphNodeRef[], t?: GraphNodeRef | readonly GraphNodeRef[]): Graph`
+- [`rmNode`](../reference/functions/functions/graph/p-r/rmNode.md) · function · `(input: GraphInput, nodes: GraphNodeRef | readonly GraphNodeRef[]): Graph`
+- [`setAnnotationValue`](../reference/functions/functions/graph/s/setAnnotationValue.md) · function · `(input: GraphInput, target: AnnotationTarget, key: string, value: unknown): Graph`
+- [`setEdgeCapacity`](../reference/functions/functions/graph/s/setEdgeCapacity.md) · function · `(input: GraphInput, u: GraphNodeRef, vOrCapacity: GraphNodeRef | number, capacityArg?: number): Graph`
+- [`setEdgeLabels`](../reference/functions/functions/graph/s/setEdgeLabels.md) · function · `(input: GraphInput, rule: EdgeLabelRule): Graph`
+- [`setEdgeShapeFunction`](../reference/functions/functions/graph/s/setEdgeShapeFunction.md) · function · `(input: GraphInput, shape: EdgeShapeFunction): Graph`
+- [`setEdgeStyle`](../reference/functions/functions/graph/s/setEdgeStyle.md) · function · `(input: GraphInput, style: EdgeStyleSpec): Graph`
+- [`setEdgeWeight`](../reference/functions/functions/graph/s/setEdgeWeight.md) · function · `(input: GraphInput, weights: readonly number[]): Graph`
+- [`setGraphHighlight`](../reference/functions/functions/graph/s/setGraphHighlight.md) · function · `(input: GraphInput, highlight: GraphHighlightInput): Graph`
+- [`setGraphHighlightStyle`](../reference/functions/functions/graph/s/setGraphHighlightStyle.md) · function · `(input: GraphInput, style: GraphHighlightStyleSpec): Graph`
+- [`setVertexCapacity`](../reference/functions/functions/graph/s/setVertexCapacity.md) · function · `(input: GraphInput, capacities: readonly number[]): Graph`
+- [`setVertexCoordinates`](../reference/functions/functions/graph/s/setVertexCoordinates.md) · function · `(input: GraphInput, coordinates: readonly (readonly [number, number])[] | GraphLayoutOptions): Graph`
+- [`setVertexLabels`](../reference/functions/functions/graph/s/setVertexLabels.md) · function · `(input: GraphInput, rule: VertexLabelRule): Graph`
+- [`setVertexShape`](../reference/functions/functions/graph/s/setVertexShape.md) · function · `(input: GraphInput, shape: VertexShapeSpec): Graph`
+- [`setVertexShapeFunction`](../reference/functions/functions/graph/s/setVertexShapeFunction.md) · function · `(input: GraphInput, shape: VertexShapeFunction): Graph`
+- [`setVertexSize`](../reference/functions/functions/graph/s/setVertexSize.md) · function · `(input: GraphInput, size: VertexSizeSpec): Graph`
+- [`setVertexStyle`](../reference/functions/functions/graph/s/setVertexStyle.md) · function · `(input: GraphInput, style: VertexStyleSpec): Graph`
+- [`setVertexWeight`](../reference/functions/functions/graph/s/setVertexWeight.md) · function · `(input: GraphInput, weights: readonly number[]): Graph`
+- [`shortestPathFunction`](../reference/functions/functions/graph/s/shortestPathFunction.md) · function · `(input: GraphInput, options: ShortestPathFunctionOptions = {}): ShortestPathFunction`
+- [`shortestPathTree`](../reference/functions/functions/graph/s/shortestPathTree.md) · function · `(input: GraphInput, source: GraphNodeRef, targets?: GraphNodeRef | readonly GraphNodeRef[], options: ShortestPathTreeOptions = {}): ShortestPathTreeResult`
+- [`simpleGraph`](../reference/functions/functions/graph/s/simpleGraph.md) · function · `(input: GraphInput, options?: SimplifyGraphOptions): Graph`
+- [`simplifyGraph`](../reference/functions/functions/graph/s/simplifyGraph.md) · function · `(input: GraphInput, options?: SimplifyGraphOptions): Graph`
+- [`starGraph`](../reference/functions/functions/graph/s/starGraph.md) · function · `(n: number, options: FamilyGraphOptions = {}): Graph`
+- [`statusCentrality`](../reference/functions/functions/graph/s/statusCentrality.md) · function · `(input: GraphInput, options: StatusCentralityOptions = {}): number[]`
+- [`structuralRank`](../reference/functions/functions/graph/s/structuralRank.md) · function · `(matrix: NativeMatrixInput<number[][]>): number`
+- [`subgraph`](../reference/functions/functions/graph/s/subgraph.md) · function · `(input: GraphInput, nodes: readonly GraphNodeRef[]): Graph`
+- [`successors`](../reference/functions/functions/graph/s/successors.md) · function · `(input: GraphInput, node: GraphNodeRef): number[]`
+- [`taggedNestGraph`](../reference/functions/functions/graph/t-u/taggedNestGraph.md) · function · `<T>(functions: TaggedNestFunctions<T>, start: T | readonly T[], n: number, options: GeneratedGraphOptions<T> = {}): Graph`
+- [`torusGraph`](../reference/functions/functions/graph/t-u/torusGraph.md) · function · `(dims: readonly number[], options: FamilyGraphOptions = {}): Graph`
+- [`transClosure`](../reference/functions/functions/graph/t-u/transClosure.md) · function · `(input: Graph, options?: TransClosureOptions): Digraph`
+- [`transitiveClosureGraph`](../reference/functions/functions/graph/t-u/transitiveClosureGraph.md) · function · `(input: GraphInput): Graph`
+- [`transitiveReductionGraph`](../reference/functions/functions/graph/t-u/transitiveReductionGraph.md) · function · `(input: GraphInput): Graph`
+- [`transReduction`](../reference/functions/functions/graph/t-u/transReduction.md) · function · `(input: Graph): Digraph`
+- [`treeGraph`](../reference/functions/functions/graph/t-u/treeGraph.md) · function · `(edges: readonly (GraphEdgeInput | readonly [GraphNodeRef, GraphNodeRef])[], options?: FamilyGraphOptions): Graph`
+- [`turanGraph`](../reference/functions/functions/graph/t-u/turanGraph.md) · function · `(n: number, r: number): Graph`
+- [`tuttePolynomial`](../reference/functions/functions/graph/t-u/tuttePolynomial.md) · function · `(input: GraphInput, options?: GraphPolynomialOptions): number[][]`
+- [`undirectedEdge`](../reference/functions/functions/graph/t-u/undirectedEdge.md) · function · `(from: GraphNodeRef, to: GraphNodeRef, weight = 1, options?: { readonly capacity?: number; readonly attributes?: Readonly<Record<string, unknown>> }): UndirectedEdgeSpec`
+- [`undirectedGraph`](../reference/functions/functions/graph/t-u/undirectedGraph.md) · function · `(input: GraphInput, options: UndirectedGraphOptions = {}): Graph`
+- [`vertexAdd`](../reference/functions/functions/graph/v-1/vertexAdd.md) · function · `(input: GraphInput, vertices: number | string | readonly string[]): Graph`
+- [`vertexCapacity`](../reference/functions/functions/graph/v-1/vertexCapacity.md) · function · `(input: GraphInput): number[]`
+- [`vertexChromaticNumber`](../reference/functions/functions/graph/v-1/vertexChromaticNumber.md) · function · `(input: GraphInput, options: CombinatorialSearchOptions = {}): number`
+- [`vertexComponent`](../reference/functions/functions/graph/v-1/vertexComponent.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): number[]`
+- [`vertexConnectivity`](../reference/functions/functions/graph/v-1/vertexConnectivity.md) · function · `(input: GraphInput, s?: GraphNodeRef, t?: GraphNodeRef): number`
+- [`vertexContract`](../reference/functions/functions/graph/v-1/vertexContract.md) · function · `(input: GraphInput, vertices: readonly GraphNodeRef[] | readonly (readonly GraphNodeRef[])[], options: GraphContractOptions = {}): Graph`
+- [`vertexCoordinates`](../reference/functions/functions/graph/v-1/vertexCoordinates.md) · function · `(input: GraphInput): GraphPoint[]`
+- [`vertexCorrelationSimilarity`](../reference/functions/functions/graph/v-1/vertexCorrelationSimilarity.md) · function · `(input: GraphInput): number[][]`
+- [`vertexCosineSimilarity`](../reference/functions/functions/graph/v-1/vertexCosineSimilarity.md) · function · `(input: GraphInput): number[][]`
+- [`vertexCount`](../reference/functions/functions/graph/v-1/vertexCount.md) · function · `(input: GraphInput): number`
+- [`vertexDegree`](../reference/functions/functions/graph/v-1/vertexDegree.md) · function · `(input: GraphInput): number[]`
+- [`vertexDelete`](../reference/functions/functions/graph/v-1/vertexDelete.md) · function · `(input: GraphInput, nodes: GraphNodeRef | readonly GraphNodeRef[]): Graph`
+- [`vertexDiceSimilarity`](../reference/functions/functions/graph/v-1/vertexDiceSimilarity.md) · function · `(input: GraphInput): number[][]`
+- [`vertexEccentricity`](../reference/functions/functions/graph/v-1/vertexEccentricity.md) · function · `(input: GraphInput, options?: GraphDistanceOptions): number[]`
+- [`vertexInComponent`](../reference/functions/functions/graph/v-1/vertexInComponent.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): number[]`
+- [`vertexInComponentGraph`](../reference/functions/functions/graph/v-1/vertexInComponentGraph.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): Graph`
+- [`vertexInDegree`](../reference/functions/functions/graph/v-1/vertexInDegree.md) · function · `(input: GraphInput): number[]`
+- [`vertexIndex`](../reference/functions/functions/graph/v-1/vertexIndex.md) · function · `(input: GraphInput, ref: GraphNodeRef): number`
+- [`vertexJaccardSimilarity`](../reference/functions/functions/graph/v-1/vertexJaccardSimilarity.md) · function · `(input: GraphInput): number[][]`
+- [`vertexLabels`](../reference/functions/functions/graph/v-1/vertexLabels.md) · function · `(input: GraphInput): (string | undefined)[]`
+- [`vertexList`](../reference/functions/functions/graph/v-1/vertexList.md) · function · `(input: GraphInput, filter?: (vertex: GraphNodeRef, index: number) => boolean): GraphNodeRef[]`
+- [`vertexNormals`](../reference/functions/functions/graph/v-1/vertexNormals.md) · function · `(mesh: GraphMeshInput, options: VertexNormalsOptions = {}): [number, number, number][]`
+- [`vertexOutComponent`](../reference/functions/functions/graph/v-1/vertexOutComponent.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): number[]`
+- [`vertexOutComponentGraph`](../reference/functions/functions/graph/v-1/vertexOutComponentGraph.md) · function · `(input: GraphInput, vertices: GraphNodeRef | readonly GraphNodeRef[], distance: NeighborhoodDistance = Infinity): Graph`
+- [`vertexOutDegree`](../reference/functions/functions/graph/v-1/vertexOutDegree.md) · function · `(input: GraphInput): number[]`
+- [`vertexReplace`](../reference/functions/functions/graph/v-2/vertexReplace.md) · function · `(input: GraphInput, rules: readonly (readonly [GraphNodeRef, string])[] | Readonly<Record<string, string>>): Graph`
+- [`vertexShape`](../reference/functions/functions/graph/v-2/vertexShape.md) · function · `(input: GraphInput): VertexShapeSpec[]`
+- [`vertexShapeFunction`](../reference/functions/functions/graph/v-2/vertexShapeFunction.md) · function · `(input: GraphInput): (VertexShapeFunction | undefined)[]`
+- [`vertexSize`](../reference/functions/functions/graph/v-2/vertexSize.md) · function · `(input: GraphInput): (VertexSizeSpec | undefined)[]`
+- [`vertexStyle`](../reference/functions/functions/graph/v-2/vertexStyle.md) · function · `(input: GraphInput): VertexStyleSpec[]`
+- [`vertexWeight`](../reference/functions/functions/graph/v-2/vertexWeight.md) · function · `(input: GraphInput): number[]`
+- [`weaklyConnectedGraphComponents`](../reference/functions/functions/graph/w-y/weaklyConnectedGraphComponents.md) · function · `(input: GraphInput): Graph[]`
+- [`weightedAdjacencyGraph`](../reference/functions/functions/graph/w-y/weightedAdjacencyGraph.md) · function · `(matrix: NativeMatrixInput<number[][]>, options: WeightedAdjacencyGraphOptions = {}): Graph`
+- [`weightedAdjacencyMatrix`](../reference/functions/functions/graph/w-y/weightedAdjacencyMatrix.md) · function · `(input: GraphInput, aggregation: EdgeAggregation = 'sum'): number[][]`
+- [`wheelGraph`](../reference/functions/functions/graph/w-y/wheelGraph.md) · function · `(n: number, options: FamilyGraphOptions = {}): Graph`
+- [`yen`](../reference/functions/functions/graph/w-y/yen.md) · function · `(input: GraphInput, source: GraphNodeRef, sink: GraphNodeRef, k: number, options: YenOptions & { readonly returnPredecessors: true }): YenResult`
 
 ### hulls-tessellation (9)
 
@@ -5471,401 +5471,401 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### special (395)
 
-- [`agm`](functions.md) · function · `(a: number, b: number): number`
-- [`AiryAiZero`](functions.md) · function · `(k: number, x0?: number): number`
-- [`AiryBiZero`](functions.md) · function · `(k: number, x0?: number): number`
-- [`aiZeros`](functions.md) · function · `(nt: number): AiZeros`
-- [`AngerJ`](functions.md) · function · `(nu: number, z: number): number`
-- [`AppellF1`](functions.md) · function · `(a: number, b1: number, b2: number, c: number, x: Scalar, y: Scalar): Scalar`
-- [`AppellF2`](functions.md) · function · `(a: number, b1: number, b2: number, c1: number, c2: number, x: Scalar, y: Scalar): Scalar`
-- [`AppellF3`](functions.md) · function · `(a1: number, a2: number, b1: number, b2: number, c: number, x: Scalar, y: Scalar): Scalar`
-- [`AppellF4`](functions.md) · function · `(a: number, b: number, c1: number, c2: number, x: Scalar, y: Scalar): Scalar`
-- [`ArithmeticGeometricMean`](functions.md) · function · `(a: number, b: number): number`
-- [`assocLaguerre`](functions.md) · function · `(x: number, n: number, k?: number): number`
-- [`assocLegendrePAll`](functions.md) · function · `(n: number, m: number, z: number, options?: AssocLegendrePAllOptions): number[][][]`
-- [`barnesG`](functions.md) · function · `(z: f64): f64`
-- [`beip`](functions.md) · function · `(x: number): number`
-- [`beipZeros`](functions.md) · function · `(nt: number): number[]`
-- [`beiZeros`](functions.md) · function · `(nt: number): number[]`
-- [`bernoulliPolynomial`](functions.md) · function · `(n: number, x: number): number`
-- [`berp`](functions.md) · function · `(x: number): number`
-- [`berpZeros`](functions.md) · function · `(nt: number): number[]`
-- [`berZeros`](functions.md) · function · `(nt: number): number[]`
-- [`besselJZeros`](functions.md) · function · `(nu: number, k: number): number[]`
-- [`besselpoly`](functions.md) · function · `(a: number, lmb: number, nu: number): number`
-- [`BesselYZero`](functions.md) · function · `(nu: number, k: number): number`
-- [`BilateralHypergeometricPFQ`](functions.md) · function · `(a: readonly number[], b: readonly number[], z: number): number`
-- [`biZeros`](functions.md) · function · `(nt: number): BiZeros`
-- [`boxcox1p`](functions.md) · function · `(x: number, lmbda: number): number`
-- [`boxcoxTransform`](functions.md) · function · `(x: number, lmbda: number): number`
-- [`carlsonRE`](functions.md) · function · `(x: number, y: number): number`
-- [`carlsonRG`](functions.md) · function · `(x: number, y: number, z: number): number`
-- [`carlsonRK`](functions.md) · function · `(x: number, y: number): number`
-- [`carlsonRM`](functions.md) · function · `(x: number, y: number, rho: number): number`
+- [`agm`](../reference/functions/functions/special/a/agm.md) · function · `(a: number, b: number): number`
+- [`AiryAiZero`](../reference/functions/functions/special/a/AiryAiZero.md) · function · `(k: number, x0?: number): number`
+- [`AiryBiZero`](../reference/functions/functions/special/a/AiryBiZero.md) · function · `(k: number, x0?: number): number`
+- [`aiZeros`](../reference/functions/functions/special/a/aiZeros.md) · function · `(nt: number): AiZeros`
+- [`AngerJ`](../reference/functions/functions/special/a/AngerJ.md) · function · `(nu: number, z: number): number`
+- [`AppellF1`](../reference/functions/functions/special/a/AppellF1.md) · function · `(a: number, b1: number, b2: number, c: number, x: Scalar, y: Scalar): Scalar`
+- [`AppellF2`](../reference/functions/functions/special/a/AppellF2.md) · function · `(a: number, b1: number, b2: number, c1: number, c2: number, x: Scalar, y: Scalar): Scalar`
+- [`AppellF3`](../reference/functions/functions/special/a/AppellF3.md) · function · `(a1: number, a2: number, b1: number, b2: number, c: number, x: Scalar, y: Scalar): Scalar`
+- [`AppellF4`](../reference/functions/functions/special/a/AppellF4.md) · function · `(a: number, b: number, c1: number, c2: number, x: Scalar, y: Scalar): Scalar`
+- [`ArithmeticGeometricMean`](../reference/functions/functions/special/a/ArithmeticGeometricMean.md) · function · `(a: number, b: number): number`
+- [`assocLaguerre`](../reference/functions/functions/special/a/assocLaguerre.md) · function · `(x: number, n: number, k?: number): number`
+- [`assocLegendrePAll`](../reference/functions/functions/special/a/assocLegendrePAll.md) · function · `(n: number, m: number, z: number, options?: AssocLegendrePAllOptions): number[][][]`
+- [`barnesG`](../reference/functions/functions/special/b/barnesG.md) · function · `(z: f64): f64`
+- [`beip`](../reference/functions/functions/special/b/beip.md) · function · `(x: number): number`
+- [`beipZeros`](../reference/functions/functions/special/b/beipZeros.md) · function · `(nt: number): number[]`
+- [`beiZeros`](../reference/functions/functions/special/b/beiZeros.md) · function · `(nt: number): number[]`
+- [`bernoulliPolynomial`](../reference/functions/functions/special/b/bernoulliPolynomial.md) · function · `(n: number, x: number): number`
+- [`berp`](../reference/functions/functions/special/b/berp.md) · function · `(x: number): number`
+- [`berpZeros`](../reference/functions/functions/special/b/berpZeros.md) · function · `(nt: number): number[]`
+- [`berZeros`](../reference/functions/functions/special/b/berZeros.md) · function · `(nt: number): number[]`
+- [`besselJZeros`](../reference/functions/functions/special/b/besselJZeros.md) · function · `(nu: number, k: number): number[]`
+- [`besselpoly`](../reference/functions/functions/special/b/besselpoly.md) · function · `(a: number, lmb: number, nu: number): number`
+- [`BesselYZero`](../reference/functions/functions/special/b/BesselYZero.md) · function · `(nu: number, k: number): number`
+- [`BilateralHypergeometricPFQ`](../reference/functions/functions/special/b/BilateralHypergeometricPFQ.md) · function · `(a: readonly number[], b: readonly number[], z: number): number`
+- [`biZeros`](../reference/functions/functions/special/b/biZeros.md) · function · `(nt: number): BiZeros`
+- [`boxcox1p`](../reference/functions/functions/special/b/boxcox1p.md) · function · `(x: number, lmbda: number): number`
+- [`boxcoxTransform`](../reference/functions/functions/special/b/boxcoxTransform.md) · function · `(x: number, lmbda: number): number`
+- [`carlsonRE`](../reference/functions/functions/special/c/carlsonRE.md) · function · `(x: number, y: number): number`
+- [`carlsonRG`](../reference/functions/functions/special/c/carlsonRG.md) · function · `(x: number, y: number, z: number): number`
+- [`carlsonRK`](../reference/functions/functions/special/c/carlsonRK.md) · function · `(x: number, y: number): number`
+- [`carlsonRM`](../reference/functions/functions/special/c/carlsonRM.md) · function · `(x: number, y: number, rho: number): number`
 - [`CATALAN`](functions.md) · constant
 - [`catalanConstant`](functions.md) · constant
-- [`chebyc`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`chebys`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`chebyt`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`chebyu`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`clebschGordan`](functions.md) · function · `(j1: number, m1: number, j2: number, m2: number, J: number, M: number): number`
-- [`cosdg`](functions.md) · function · `(x: number): number`
-- [`coshIntegral`](functions.md) · function · `(x: number): number`
-- [`cosm1`](functions.md) · function · `(x: number): number`
-- [`cotdg`](functions.md) · function · `(x: number): number`
-- [`coulombF`](functions.md) · function · `(L: f64, eta: f64, rho: f64): f64`
-- [`coulombFG`](functions.md) · function · `(L: f64, eta: f64, rho: f64): CoulombFG`
-- [`coulombG`](functions.md) · function · `(L: f64, eta: f64, rho: f64): f64`
-- [`CoulombH2`](functions.md) · function · `(L: number, eta: number, rho: number): Complex`
-- [`DedekindEta`](functions.md) · function · `(tau: Complex): Complex`
-- [`DifferenceRoot`](functions.md) · function · `(spec: DifferenceRootSpec): DifferenceRootObject`
-- [`DifferentialRoot`](functions.md) · function · `(spec: DifferentialRootSpec): DifferentialRootObject`
-- [`dilog`](functions.md) · function · `(x: number): number | Complex`
-- [`dirac`](functions.md) · function · `(args_0: number): number`
-- [`diracComb`](functions.md) · function · `(args_0: number): number`
-- [`diracDelta`](functions.md) · function · `(args_0: number): number`
-- [`DirichletBeta`](functions.md) · function · `(s: number): number`
-- [`dirichletEta`](functions.md) · function · `(s: number): number`
-- [`DirichletLambda`](functions.md) · function · `(s: number): number`
-- [`discreteIndicator`](functions.md) · function · `(x: number | bigint | string | boolean, at: number | bigint | string | boolean, domain: readonly (number | bigint | string | boolean)[]): number`
-- [`ellipHarm`](functions.md) · function · `(h2: number, k2: number, n: number, p: number, s: number, signm = 1, signn = 1): number`
-- [`ellipHarm2`](functions.md) · function · `(h2: number, k2: number, n: number, p: number, s: number): number`
-- [`ellipkm1`](functions.md) · function · `(p: number): number`
-- [`ellipNormal`](functions.md) · function · `(h2: number, k2: number, n: number, p: number): number`
-- [`elliprg`](functions.md) · function · `(x: number, y: number, z: number): number`
-- [`EllipticExp`](functions.md) · function · `(u: number, coefficients: readonly [number, number]): [number, number]`
-- [`EllipticExpPrime`](functions.md) · function · `(u: number, coefficients: readonly [number, number]): [number, number]`
-- [`EllipticLog`](functions.md) · function · `(point: readonly [Scalar, Scalar], coefficients: readonly [Scalar, Scalar]): Scalar`
-- [`EllipticNomeQ`](functions.md) · function · `(m: number | Complex): number | Complex`
-- [`EllipticTheta`](functions.md) · function · `(a: number, u: number, q: number): number`
-- [`EllipticThetaPrime`](functions.md) · function · `(a: number, q: number): number`
-- [`erfZeros`](functions.md) · function · `(nt: number): Complex[]`
+- [`chebyc`](../reference/functions/functions/special/c/chebyc.md) · function · `(n: number, monic = false): Poly1d`
+- [`chebys`](../reference/functions/functions/special/c/chebys.md) · function · `(n: number, monic = false): Poly1d`
+- [`chebyt`](../reference/functions/functions/special/c/chebyt.md) · function · `(n: number, monic = false): Poly1d`
+- [`chebyu`](../reference/functions/functions/special/c/chebyu.md) · function · `(n: number, monic = false): Poly1d`
+- [`clebschGordan`](../reference/functions/functions/special/c/clebschGordan.md) · function · `(j1: number, m1: number, j2: number, m2: number, J: number, M: number): number`
+- [`cosdg`](../reference/functions/functions/special/c/cosdg.md) · function · `(x: number): number`
+- [`coshIntegral`](../reference/functions/functions/special/c/coshIntegral.md) · function · `(x: number): number`
+- [`cosm1`](../reference/functions/functions/special/c/cosm1.md) · function · `(x: number): number`
+- [`cotdg`](../reference/functions/functions/special/c/cotdg.md) · function · `(x: number): number`
+- [`coulombF`](../reference/functions/functions/special/c/coulombF.md) · function · `(L: f64, eta: f64, rho: f64): f64`
+- [`coulombFG`](../reference/functions/functions/special/c/coulombFG.md) · function · `(L: f64, eta: f64, rho: f64): CoulombFG`
+- [`coulombG`](../reference/functions/functions/special/c/coulombG.md) · function · `(L: f64, eta: f64, rho: f64): f64`
+- [`CoulombH2`](../reference/functions/functions/special/c/CoulombH2.md) · function · `(L: number, eta: number, rho: number): Complex`
+- [`DedekindEta`](../reference/functions/functions/special/d/DedekindEta.md) · function · `(tau: Complex): Complex`
+- [`DifferenceRoot`](../reference/functions/functions/special/d/DifferenceRoot.md) · function · `(spec: DifferenceRootSpec): DifferenceRootObject`
+- [`DifferentialRoot`](../reference/functions/functions/special/d/DifferentialRoot.md) · function · `(spec: DifferentialRootSpec): DifferentialRootObject`
+- [`dilog`](../reference/functions/functions/special/d/dilog.md) · function · `(x: number): number | Complex`
+- [`dirac`](../reference/functions/functions/special/d/dirac.md) · function · `(args_0: number): number`
+- [`diracComb`](../reference/functions/functions/special/d/diracComb.md) · function · `(args_0: number): number`
+- [`diracDelta`](../reference/functions/functions/special/d/diracDelta.md) · function · `(args_0: number): number`
+- [`DirichletBeta`](../reference/functions/functions/special/d/DirichletBeta.md) · function · `(s: number): number`
+- [`dirichletEta`](../reference/functions/functions/special/d/dirichletEta.md) · function · `(s: number): number`
+- [`DirichletLambda`](../reference/functions/functions/special/d/DirichletLambda.md) · function · `(s: number): number`
+- [`discreteIndicator`](../reference/functions/functions/special/d/discreteIndicator.md) · function · `(x: number | bigint | string | boolean, at: number | bigint | string | boolean, domain: readonly (number | bigint | string | boolean)[]): number`
+- [`ellipHarm`](../reference/functions/functions/special/e/ellipHarm.md) · function · `(h2: number, k2: number, n: number, p: number, s: number, signm = 1, signn = 1): number`
+- [`ellipHarm2`](../reference/functions/functions/special/e/ellipHarm2.md) · function · `(h2: number, k2: number, n: number, p: number, s: number): number`
+- [`ellipkm1`](../reference/functions/functions/special/e/ellipkm1.md) · function · `(p: number): number`
+- [`ellipNormal`](../reference/functions/functions/special/e/ellipNormal.md) · function · `(h2: number, k2: number, n: number, p: number): number`
+- [`elliprg`](../reference/functions/functions/special/e/elliprg.md) · function · `(x: number, y: number, z: number): number`
+- [`EllipticExp`](../reference/functions/functions/special/e/EllipticExp.md) · function · `(u: number, coefficients: readonly [number, number]): [number, number]`
+- [`EllipticExpPrime`](../reference/functions/functions/special/e/EllipticExpPrime.md) · function · `(u: number, coefficients: readonly [number, number]): [number, number]`
+- [`EllipticLog`](../reference/functions/functions/special/e/EllipticLog.md) · function · `(point: readonly [Scalar, Scalar], coefficients: readonly [Scalar, Scalar]): Scalar`
+- [`EllipticNomeQ`](../reference/functions/functions/special/e/EllipticNomeQ.md) · function · `(m: number | Complex): number | Complex`
+- [`EllipticTheta`](../reference/functions/functions/special/e/EllipticTheta.md) · function · `(a: number, u: number, q: number): number`
+- [`EllipticThetaPrime`](../reference/functions/functions/special/e/EllipticThetaPrime.md) · function · `(a: number, q: number): number`
+- [`erfZeros`](../reference/functions/functions/special/e/erfZeros.md) · function · `(nt: number): Complex[]`
 - [`eulergamma`](functions.md) · constant
-- [`eulerPolynomial`](functions.md) · function · `(n: number, x: number): number`
-- [`evalChebyc`](functions.md) · function · `(n: number, x: number): number`
-- [`evalChebys`](functions.md) · function · `(n: number, x: number): number`
-- [`evalGenlaguerre`](functions.md) · function · `(n: number, alpha: number, x: number): number`
-- [`evalHermitenorm`](functions.md) · function · `(n: number, x: number): number`
-- [`evalShChebyt`](functions.md) · function · `(n: number, x: number): number`
-- [`evalShChebyu`](functions.md) · function · `(n: number, x: number): number`
-- [`evalShJacobi`](functions.md) · function · `(n: number, p: number, q: number, x: number): number`
-- [`evalShLegendre`](functions.md) · function · `(n: number, x: number): number`
-- [`exp10`](functions.md) · function · `(x: number): number`
-- [`expIntegralE1`](functions.md) · function · `(x: number): number`
-- [`expn`](functions.md) · function · `(n: number, x: number): number`
-- [`exprel`](functions.md) · function · `(x: number): number`
-- [`factorialk`](functions.md) · function · `(n: number, k: number, options?: FactorialkOptions & { exact?: false }): number`
-- [`ferrersP`](functions.md) · function · `(n: number, m: number, x: f64): f64`
-- [`FoxH`](functions.md) · function · `(aPairs: FoxHParamPair, bPairs: FoxHParamPair, z: number): number`
-- [`fresnelcZeros`](functions.md) · function · `(nt: number): Complex[]`
-- [`FresnelF`](functions.md) · function · `(z: number): number`
-- [`FresnelG`](functions.md) · function · `(z: number): number`
-- [`fresnelsZeros`](functions.md) · function · `(nt: number): Complex[]`
-- [`fresnelZeros`](functions.md) · function · `(nt: number): FresnelZeros`
-- [`gammasgn`](functions.md) · function · `(x: number): number`
-- [`gegenbauer`](functions.md) · function · `(n: number, alpha: number, monic = false): Poly1d`
-- [`gegenbauerC`](functions.md) · function · `(n: number, alpha: number, x: number): number`
-- [`GeneralizedPolyLog`](functions.md) · function · `(letters: readonly (number | Complex)[], z: number | Complex): number | Complex`
-- [`genlaguerre`](functions.md) · function · `(n: number, alpha: number, monic = false): Poly1d`
-- [`h1vp`](functions.md) · function · `(nu: number, z: number | Complex, n = 1): Complex`
-- [`h2vp`](functions.md) · function · `(nu: number, z: number | Complex, n?: number): Complex`
-- [`hankel1e`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T): AlwaysComplexResult<T>`
-- [`hankel2e`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T): AlwaysComplexResult<T>`
-- [`hankelH1`](functions.md) · function · `(nu: number, x: number): Complex`
-- [`hankelH2`](functions.md) · function · `(nu: number, x: number): Complex`
-- [`HarmonicPolyLog`](functions.md) · function · `(letters: readonly number[], x: ScalarOrComplex, x0?: ScalarOrComplex): number | Complex`
-- [`heavisideLambda`](functions.md) · function · `(args_0: number): number`
-- [`heavisidePi`](functions.md) · function · `(args_0: number): number`
-- [`heavisideTheta`](functions.md) · function · `(args_0: number): number`
-- [`hermite`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`hermitenorm`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`HeunB`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunBPrime`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunC`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunCPrime`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunD`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunDPrime`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunG`](functions.md) · function · `(a: ScalarOrComplex, q: ScalarOrComplex, alpha: ScalarOrComplex, beta: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunGPrime`](functions.md) · function · `(a: ScalarOrComplex, q: ScalarOrComplex, alpha: ScalarOrComplex, beta: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunT`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`HeunTPrime`](functions.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
-- [`huber`](functions.md) · function · `<T extends RealInput>(delta: number, r: T): RealResult<T>`
+- [`eulerPolynomial`](../reference/functions/functions/special/e/eulerPolynomial.md) · function · `(n: number, x: number): number`
+- [`evalChebyc`](../reference/functions/functions/special/e/evalChebyc.md) · function · `(n: number, x: number): number`
+- [`evalChebys`](../reference/functions/functions/special/e/evalChebys.md) · function · `(n: number, x: number): number`
+- [`evalGenlaguerre`](../reference/functions/functions/special/e/evalGenlaguerre.md) · function · `(n: number, alpha: number, x: number): number`
+- [`evalHermitenorm`](../reference/functions/functions/special/e/evalHermitenorm.md) · function · `(n: number, x: number): number`
+- [`evalShChebyt`](../reference/functions/functions/special/e/evalShChebyt.md) · function · `(n: number, x: number): number`
+- [`evalShChebyu`](../reference/functions/functions/special/e/evalShChebyu.md) · function · `(n: number, x: number): number`
+- [`evalShJacobi`](../reference/functions/functions/special/e/evalShJacobi.md) · function · `(n: number, p: number, q: number, x: number): number`
+- [`evalShLegendre`](../reference/functions/functions/special/e/evalShLegendre.md) · function · `(n: number, x: number): number`
+- [`exp10`](../reference/functions/functions/special/e/exp10.md) · function · `(x: number): number`
+- [`expIntegralE1`](../reference/functions/functions/special/e/expIntegralE1.md) · function · `(x: number): number`
+- [`expn`](../reference/functions/functions/special/e/expn.md) · function · `(n: number, x: number): number`
+- [`exprel`](../reference/functions/functions/special/e/exprel.md) · function · `(x: number): number`
+- [`factorialk`](../reference/functions/functions/special/f-g/factorialk.md) · function · `(n: number, k: number, options?: FactorialkOptions & { exact?: false }): number`
+- [`ferrersP`](../reference/functions/functions/special/f-g/ferrersP.md) · function · `(n: number, m: number, x: f64): f64`
+- [`FoxH`](../reference/functions/functions/special/f-g/FoxH.md) · function · `(aPairs: FoxHParamPair, bPairs: FoxHParamPair, z: number): number`
+- [`fresnelcZeros`](../reference/functions/functions/special/f-g/fresnelcZeros.md) · function · `(nt: number): Complex[]`
+- [`FresnelF`](../reference/functions/functions/special/f-g/FresnelF.md) · function · `(z: number): number`
+- [`FresnelG`](../reference/functions/functions/special/f-g/FresnelG.md) · function · `(z: number): number`
+- [`fresnelsZeros`](../reference/functions/functions/special/f-g/fresnelsZeros.md) · function · `(nt: number): Complex[]`
+- [`fresnelZeros`](../reference/functions/functions/special/f-g/fresnelZeros.md) · function · `(nt: number): FresnelZeros`
+- [`gammasgn`](../reference/functions/functions/special/f-g/gammasgn.md) · function · `(x: number): number`
+- [`gegenbauer`](../reference/functions/functions/special/f-g/gegenbauer.md) · function · `(n: number, alpha: number, monic = false): Poly1d`
+- [`gegenbauerC`](../reference/functions/functions/special/f-g/gegenbauerC.md) · function · `(n: number, alpha: number, x: number): number`
+- [`GeneralizedPolyLog`](../reference/functions/functions/special/f-g/GeneralizedPolyLog.md) · function · `(letters: readonly (number | Complex)[], z: number | Complex): number | Complex`
+- [`genlaguerre`](../reference/functions/functions/special/f-g/genlaguerre.md) · function · `(n: number, alpha: number, monic = false): Poly1d`
+- [`h1vp`](../reference/functions/functions/special/h-1/h1vp.md) · function · `(nu: number, z: number | Complex, n = 1): Complex`
+- [`h2vp`](../reference/functions/functions/special/h-1/h2vp.md) · function · `(nu: number, z: number | Complex, n?: number): Complex`
+- [`hankel1e`](../reference/functions/functions/special/h-1/hankel1e.md) · function · `<T extends ComplexInput>(nu: number, z: T): AlwaysComplexResult<T>`
+- [`hankel2e`](../reference/functions/functions/special/h-1/hankel2e.md) · function · `<T extends ComplexInput>(nu: number, z: T): AlwaysComplexResult<T>`
+- [`hankelH1`](../reference/functions/functions/special/h-1/hankelH1.md) · function · `(nu: number, x: number): Complex`
+- [`hankelH2`](../reference/functions/functions/special/h-1/hankelH2.md) · function · `(nu: number, x: number): Complex`
+- [`HarmonicPolyLog`](../reference/functions/functions/special/h-1/HarmonicPolyLog.md) · function · `(letters: readonly number[], x: ScalarOrComplex, x0?: ScalarOrComplex): number | Complex`
+- [`heavisideLambda`](../reference/functions/functions/special/h-1/heavisideLambda.md) · function · `(args_0: number): number`
+- [`heavisidePi`](../reference/functions/functions/special/h-1/heavisidePi.md) · function · `(args_0: number): number`
+- [`heavisideTheta`](../reference/functions/functions/special/h-1/heavisideTheta.md) · function · `(args_0: number): number`
+- [`hermite`](../reference/functions/functions/special/h-1/hermite.md) · function · `(n: number, monic = false): Poly1d`
+- [`hermitenorm`](../reference/functions/functions/special/h-1/hermitenorm.md) · function · `(n: number, monic = false): Poly1d`
+- [`HeunB`](../reference/functions/functions/special/h-1/HeunB.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunBPrime`](../reference/functions/functions/special/h-1/HeunBPrime.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunC`](../reference/functions/functions/special/h-1/HeunC.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunCPrime`](../reference/functions/functions/special/h-1/HeunCPrime.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunD`](../reference/functions/functions/special/h-1/HeunD.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunDPrime`](../reference/functions/functions/special/h-1/HeunDPrime.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunG`](../reference/functions/functions/special/h-1/HeunG.md) · function · `(a: ScalarOrComplex, q: ScalarOrComplex, alpha: ScalarOrComplex, beta: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunGPrime`](../reference/functions/functions/special/h-1/HeunGPrime.md) · function · `(a: ScalarOrComplex, q: ScalarOrComplex, alpha: ScalarOrComplex, beta: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunT`](../reference/functions/functions/special/h-1/HeunT.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`HeunTPrime`](../reference/functions/functions/special/h-1/HeunTPrime.md) · function · `(q: ScalarOrComplex, alpha: ScalarOrComplex, gamma: ScalarOrComplex, delta: ScalarOrComplex, epsilon: ScalarOrComplex, z: ScalarOrComplex): number | Complex`
+- [`huber`](../reference/functions/functions/special/h-2/huber.md) · function · `<T extends RealInput>(delta: number, r: T): RealResult<T>`
 - [`HurwitzLerchPhi`](functions.md) · alias · `(z: f64, s: f64, a: f64): f64 | Complex`
-- [`hurwitzZeta`](functions.md) · function · `(s: number, a: number): number`
-- [`hyp0f1`](functions.md) · function · `(b: number, z: number): number`
-- [`hyp1f1`](functions.md) · function · `(a: number, b: number, z: number): number`
-- [`hyp2f1`](functions.md) · function · `(a: number, b: number, c: number, z: number): number | Complex`
-- [`Hyperfactorial`](functions.md) · function · `(z: ScalarOrComplex): number | Complex`
-- [`HypergeometricPFQRegularized`](functions.md) · function · `(a: readonly ScalarOrComplex[], b: readonly ScalarOrComplex[], z: ScalarOrComplex): number | Complex`
-- [`HypergeometricU`](functions.md) · function · `(a: number, b: number, z: number): number`
+- [`hurwitzZeta`](../reference/functions/functions/special/h-2/hurwitzZeta.md) · function · `(s: number, a: number): number`
+- [`hyp0f1`](../reference/functions/functions/special/h-2/hyp0f1.md) · function · `(b: number, z: number): number`
+- [`hyp1f1`](../reference/functions/functions/special/h-2/hyp1f1.md) · function · `(a: number, b: number, z: number): number`
+- [`hyp2f1`](../reference/functions/functions/special/h-2/hyp2f1.md) · function · `(a: number, b: number, c: number, z: number): number | Complex`
+- [`Hyperfactorial`](../reference/functions/functions/special/h-1/Hyperfactorial.md) · function · `(z: ScalarOrComplex): number | Complex`
+- [`HypergeometricPFQRegularized`](../reference/functions/functions/special/h-1/HypergeometricPFQRegularized.md) · function · `(a: readonly ScalarOrComplex[], b: readonly ScalarOrComplex[], z: ScalarOrComplex): number | Complex`
+- [`HypergeometricU`](../reference/functions/functions/special/h-1/HypergeometricU.md) · function · `(a: number, b: number, z: number): number`
 - [`hyperu`](functions.md) · alias · `(a: number, b: number, z: number): number`
-- [`i0e`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`i1e`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`invBoxcox`](functions.md) · function · `<T extends RealInput>(y: T, lmbda: number): RealResult<T>`
-- [`invBoxcox1p`](functions.md) · function · `<T extends RealInput>(y: T, lmbda: number): RealResult<T>`
-- [`InverseBetaRegularized`](functions.md) · function · `(s: number, a: number, b: number): number`
-- [`InverseGammaRegularized`](functions.md) · function · `(a: number, s: number): number`
-- [`InverseJacobiCD`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiCN`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiCS`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiDC`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiDN`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiDS`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiNC`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiND`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiNS`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiSC`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiSD`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseJacobiSN`](functions.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
-- [`InverseWeierstrassP`](functions.md) · function · `(p: number | Complex, invariants: readonly [number, number]): number | Complex`
-- [`it2i0k0`](functions.md) · function · `(x: number): [number, number]`
-- [`it2j0y0`](functions.md) · function · `(x: number): [number, number]`
-- [`it2struve0`](functions.md) · function · `(x: number): number`
-- [`itairy`](functions.md) · function · `(x: number): [number, number, number, number]`
-- [`iti0k0`](functions.md) · function · `(x: number): [number, number]`
-- [`itj0y0`](functions.md) · function · `(x: number): [number, number]`
-- [`itmodstruve0`](functions.md) · function · `(x: number): number`
-- [`itstruve0`](functions.md) · function · `(x: number): number`
-- [`ive`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`ivp`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
-- [`jacobi`](functions.md) · function · `(n: number, alpha: number, beta: number, monic = false): Poly1d`
-- [`jacobiAM`](functions.md) · function · `(u: number, m: number): number`
-- [`JacobiAmplitude`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiCD`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiCN`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiCS`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiDC`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiDN`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiDS`](functions.md) · function · `(u: number, m: number): number`
-- [`JacobiEpsilon`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiNC`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiND`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiNS`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiP`](functions.md) · function · `(n: number, alpha: number, beta: number, x: number): number`
-- [`jacobiSC`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiSD`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiSN`](functions.md) · function · `(u: number, m: number): number`
-- [`jacobiZeta`](functions.md) · function · `(u: number, m: number): number`
-- [`JacobiZeta`](functions.md) · function · `(phi: number, m: number): number`
-- [`JacobiZN`](functions.md) · function · `(u: number, m: number): number | Complex`
-- [`jnjnpZeros`](functions.md) · function · `(nt: number): JnjnpZeros`
-- [`jnpZeros`](functions.md) · function · `(n: number, nt: number): number[]`
-- [`jnynZeros`](functions.md) · function · `(n: number, nt: number): JnynZeros`
-- [`jve`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`jvp`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
-- [`k0e`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`k1e`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`kei`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`keip`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`keipZeros`](functions.md) · function · `(nt: number): number[]`
-- [`keiZeros`](functions.md) · function · `(nt: number): number[]`
-- [`kelvin`](functions.md) · function · `(x: f64): [Complex, Complex, Complex, Complex]`
-- [`kelvinBei`](functions.md) · function · `(x: f64): f64`
-- [`kelvinBeip`](functions.md) · function · `(x: f64): f64`
-- [`kelvinBer`](functions.md) · function · `(x: f64): f64`
-- [`kelvinBerp`](functions.md) · function · `(x: f64): f64`
-- [`kelvinKei`](functions.md) · function · `(x: f64): f64`
-- [`kelvinKeip`](functions.md) · function · `(x: f64): f64`
-- [`kelvinKer`](functions.md) · function · `(x: f64): f64`
-- [`kelvinKerp`](functions.md) · function · `(x: f64): f64`
-- [`kelvinZeros`](functions.md) · function · `(nt: number): KelvinZeros`
-- [`ker`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`kerp`](functions.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
-- [`kerpZeros`](functions.md) · function · `(nt: number): number[]`
-- [`kerZeros`](functions.md) · function · `(nt: number): number[]`
-- [`KleinInvariantJ`](functions.md) · function · `(tau: Complex): Complex`
-- [`kolmogi`](functions.md) · function · `<T extends RealInput>(p: T): RealResult<T>`
-- [`kolmogorov`](functions.md) · function · `<T extends RealInput>(y: T): RealResult<T>`
-- [`kroneckerDelta`](functions.md) · function · `(...args: Array<number | bigint>): number`
-- [`kummerU`](functions.md) · function · `(a: number, b: number, z: number): number`
-- [`kve`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`kvp`](functions.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
-- [`laguerre`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`LameC`](functions.md) · function · `(nu: number, j: number, z: number, m: number): number`
-- [`LameCPrime`](functions.md) · function · `(nu: number, j: number, z: number, m: number): number`
-- [`LameEigenvalueA`](functions.md) · function · `(nu: number, j: number, m: number): number`
-- [`LameEigenvalueB`](functions.md) · function · `(nu: number, j: number, m: number): number`
-- [`LameS`](functions.md) · function · `(nu: number, j: number, z: number, m: number): number`
-- [`LameSPrime`](functions.md) · function · `(nu: number, j: number, z: number, m: number): number`
-- [`legendrePAll`](functions.md) · function · `(n: number, z: number, options?: LegendrePAllOptions): number[][]`
-- [`legendrePolynomial`](functions.md) · function · `(n: number, options: LegendrePolynomialOptions = {}): Poly1d`
-- [`lerchPhi`](functions.md) · function · `(z: f64, s: f64, a: f64): f64 | Complex`
-- [`leviCivita`](functions.md) · function · `(first: number | readonly number[], ...rest: number[]): number`
-- [`Li`](functions.md) · function · `(x: number): number`
-- [`lmbda`](functions.md) · function · `(v: number, x: number): ValueDerivativeSequence`
-- [`logBarnesG`](functions.md) · function · `(z: number | Complex): number | Complex`
-- [`logExpit`](functions.md) · function · `(x: number): number`
-- [`logWrightBessel`](functions.md) · function · `(a: number, b: number, x: number): number`
-- [`LommelS1`](functions.md) · function · `(mu: number, nu: number, z: number): number`
-- [`LommelS2`](functions.md) · function · `(mu: number, nu: number, z: number): number`
-- [`LommelT1`](functions.md) · function · `(mu: number, nu: number, z: number): number`
-- [`LommelT2`](functions.md) · function · `(mu: number, nu: number, z: number): number`
-- [`lqmn`](functions.md) · function · `(m: number, n: number, z: number): Sequence<number[]>`
-- [`lqn`](functions.md) · function · `(n: number, z: number): Sequence<number>`
-- [`MarcumQ`](functions.md) · function · `(m: number, a: number, b: number, c?: number): number`
-- [`mathieuA`](functions.md) · function · `(n: number, q: f64): f64`
-- [`mathieuB`](functions.md) · function · `(n: number, q: f64): f64`
-- [`mathieuCe`](functions.md) · function · `(n: number, q: f64, x: f64): f64`
-- [`mathieuCem`](functions.md) · function · `(n: number, q: f64, x: f64): [f64, f64]`
-- [`mathieuCePrime`](functions.md) · function · `(n: number, q: f64, x: f64): f64`
-- [`mathieuCharacteristicExponent`](functions.md) · function · `(a: number, q: number): number | Complex`
-- [`mathieuCPrime`](functions.md) · function · `(a: number, q: number, z: number | Complex): number | Complex`
-- [`mathieuEvenCoef`](functions.md) · function · `(m: number, q: number): number[]`
-- [`mathieuModcem1`](functions.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
-- [`mathieuModcem2`](functions.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
-- [`mathieuModsem1`](functions.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
-- [`mathieuModsem2`](functions.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
-- [`mathieuOddCoef`](functions.md) · function · `(m: number, q: number): number[]`
-- [`mathieuSe`](functions.md) · function · `(n: number, q: f64, x: f64): f64`
-- [`mathieuSem`](functions.md) · function · `(n: number, q: f64, x: f64): [f64, f64]`
-- [`mathieuSePrime`](functions.md) · function · `(n: number, q: f64, x: f64): f64`
-- [`mathieuSPrime`](functions.md) · function · `(a: number, q: number, z: number | Complex): number | Complex`
-- [`meijerG`](functions.md) · function · `(aPair: MeijerGParamPair, bPair: MeijerGParamPair, z: number): number`
-- [`MeijerG`](functions.md) · function · `(aPair: MeijerGParamPair, bPair: MeijerGParamPair, z: number): number`
-- [`MittagLefflerE`](functions.md) · function · `(alpha: number, z: number): number`
-- [`modfresnelm`](functions.md) · function · `(x: number): [Complex, Complex]`
-- [`modfresnelp`](functions.md) · function · `(x: number): [Complex, Complex]`
-- [`ModularLambda`](functions.md) · function · `(tau: number | Complex): Complex`
-- [`multigammaln`](functions.md) · function · `(a: number, d: number): number`
-- [`MultiplePolyLog`](functions.md) · function · `(s: readonly number[], z: readonly number[]): number`
-- [`MultipleZeta`](functions.md) · function · `(s: readonly number[]): number`
-- [`ndtriExp`](functions.md) · function · `(x: number): number`
-- [`NevilleThetaC`](functions.md) · function · `(z: number, m: number): number`
-- [`NevilleThetaD`](functions.md) · function · `(z: number, m: number): number`
-- [`NevilleThetaN`](functions.md) · function · `(z: number, m: number): number`
-- [`NevilleThetaS`](functions.md) · function · `(z: number, m: number): number`
-- [`oblAng1`](functions.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
-- [`oblAng1Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`oblCv`](functions.md) · function · `(m: number, n: number, c: number): number`
-- [`oblCvSeq`](functions.md) · function · `(m: number, n: number, c: number): number[]`
-- [`oblRad1`](functions.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
-- [`oblRad1Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`oblRad2`](functions.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
-- [`oblRad2Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`parabolicCylinderD`](functions.md) · function · `(nu: f64, x: f64): f64`
-- [`parabolicCylinderDPrime`](functions.md) · function · `(nu: f64, x: f64): f64`
-- [`PauliMatrix`](functions.md) · function · `(k: number): Complex[][]`
-- [`pbdnSeq`](functions.md) · function · `(n: number, z: number | Complex): [Complex[], Complex[]]`
-- [`pbdv`](functions.md) · function · `(nu: f64, x: f64): [f64, f64]`
-- [`pbdvSeq`](functions.md) · function · `(v: number, x: number): [number[], number[]]`
-- [`pbvv`](functions.md) · function · `(v: number, x: number): ValueAndSlope`
-- [`pbvvSeq`](functions.md) · function · `(v: number, x: number): [number[], number[]]`
-- [`pbwa`](functions.md) · function · `(a: number, x: number): ValueAndSlope`
-- [`pFq`](functions.md) · function · `(a: ScientificVector, b: ScientificVector, z: number): number | Complex`
-- [`polygamma`](functions.md) · function · `(n: number, x: number): number`
-- [`polylog`](functions.md) · function · `(s: number, z: number): number | Complex`
-- [`powm1`](functions.md) · function · `(x: number, y: number): number`
-- [`PrimeZetaP`](functions.md) · function · `(s: number): number`
-- [`proAng1Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`proCvSeq`](functions.md) · function · `(m: number, n: number, c: number): number[]`
-- [`proRad1`](functions.md) · function · `(m: number, n: number, c: f64, xi: f64): [f64, f64]`
-- [`proRad1Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`proRad2`](functions.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
-- [`proRad2Cv`](functions.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
-- [`pseudoHuber`](functions.md) · function · `(x: number, y: number): number`
-- [`QBinomial`](functions.md) · function · `(n: number, m: number, q: number): number`
-- [`QFactorial`](functions.md) · function · `(n: number, q: number): number`
-- [`QGamma`](functions.md) · function · `(z: number, q: number): number`
-- [`QHypergeometricPFQ`](functions.md) · function · `(a: readonly number[], b: readonly number[], q: number, z: number): number`
-- [`QPochhammer`](functions.md) · function · `(a: number, q?: number, n?: number): number`
-- [`QPolyGamma`](functions.md) · function · `(z: number, q: number): number`
-- [`radian`](functions.md) · function · `(d: number, m = 0, s = 0): number`
-- [`ramp`](functions.md) · function · `(args_0: number): number`
-- [`rectangularPulse`](functions.md) · function · `(args_0: number): number`
-- [`relEntr`](functions.md) · function · `(x: number, y: number): number`
-- [`rgamma`](functions.md) · function · `(z: number): number`
-- [`riccatiJn`](functions.md) · function · `(n: number, x: number): ValueDerivativeSequence`
-- [`riccatiYn`](functions.md) · function · `(n: number, x: number): ValueDerivativeSequence`
-- [`riemannSiegelTheta`](functions.md) · function · `(t: number): number`
-- [`riemannSiegelZ`](functions.md) · function · `(t: f64): f64`
-- [`riemannXi`](functions.md) · function · `(s: number): number`
-- [`Root`](functions.md) · function · `(poly: readonly number[] | string, index: number): AlgebraicRoot`
-- [`ScorerGi`](functions.md) · function · `(z: number): number`
-- [`ScorerGiPrime`](functions.md) · function · `(z: number): number`
-- [`ScorerHi`](functions.md) · function · `(z: number): number`
-- [`ScorerHiPrime`](functions.md) · function · `(z: number): number`
-- [`shChebyt`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`shChebyu`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`shJacobi`](functions.md) · function · `(n: number, p: number, q: number, monic = false): Poly1d`
-- [`shLegendre`](functions.md) · function · `(n: number, monic = false): Poly1d`
-- [`SiegelTheta`](functions.md) · function · `(omega: ThetaMatrix, s: ThetaVector): Complex`
-- [`siegelZ`](functions.md) · function · `(t: f64): f64`
-- [`sindg`](functions.md) · function · `(x: number): number`
-- [`sinhIntegral`](functions.md) · function · `(x: number): number`
-- [`smirnov`](functions.md) · function · `(n: number, d: number): number`
-- [`smirnovi`](functions.md) · function · `(n: number, p: number): number`
-- [`softplus`](functions.md) · function · `(x: number): number`
-- [`sphericalBesselI`](functions.md) · function · `(n: number, x: number): number`
-- [`sphericalBesselJ`](functions.md) · function · `(n: number, x: number): number`
-- [`sphericalBesselK`](functions.md) · function · `(n: number, x: number): number`
-- [`sphericalBesselY`](functions.md) · function · `(n: number, x: number): number`
-- [`SphericalHankelH1`](functions.md) · function · `(n: number, z: number | Complex): Complex`
-- [`SphericalHankelH2`](functions.md) · function · `(n: number, z: number | Complex): Complex`
-- [`sphericalHarmonic`](functions.md) · function · `(l: number, m: number, theta: number, phi: number): Complex`
-- [`spheroidalAngular`](functions.md) · function · `(m: number, n: number, c: f64, eta: f64): f64`
-- [`spheroidalCharacteristic`](functions.md) · function · `(m: number, n: number, c: f64): f64`
-- [`SpheroidalJoiningFactor`](functions.md) · function · `(n: number, m: number, gamma: number): number`
-- [`spheroidalLambda`](functions.md) · function · `(m: number, n: number, c: f64): f64`
-- [`SpheroidalPS`](functions.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
-- [`SpheroidalPSPrime`](functions.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
-- [`SpheroidalQS`](functions.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
-- [`SpheroidalQSPrime`](functions.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
-- [`spheroidalRadial`](functions.md) · function · `(m: number, n: number, c: f64, xi: f64): f64`
-- [`SpheroidalRadialFactor`](functions.md) · function · `(n: number, m: number, gamma: number | Complex): number`
-- [`spheroidalRadialPrime`](functions.md) · function · `(m: number, n: number, c: f64, xi: f64): f64`
-- [`SpheroidalS1`](functions.md) · function · `(n: number, m: number, gamma: number, z: number): number`
-- [`SpheroidalS1Prime`](functions.md) · function · `(n: number, m: number, gamma: number, z: number): number`
-- [`SpheroidalS2`](functions.md) · function · `(n: number, m: number, gamma: number, z: number): number`
-- [`SpheroidalS2Prime`](functions.md) · function · `(n: number, m: number, gamma: number, z: number): number`
-- [`sphHarmYAll`](functions.md) · function · `(n: number, m: number, theta: number, phi: number, diffN?: 0): Complex[][]`
-- [`sphLegendreP`](functions.md) · function · `(n: number, m: number, theta: number, diffN?: 0): number`
-- [`sphLegendrePAll`](functions.md) · function · `(n: number, m: number, theta: number, diffN?: 0): number[][]`
-- [`stdtridf`](functions.md) · function · `(p: number, t: number): number`
-- [`StieltjesGamma`](functions.md) · function · `(n: number, a: number = 1): number`
-- [`struveH`](functions.md) · function · `(v: f64, z: f64): f64`
-- [`struveL`](functions.md) · function · `(v: f64, z: f64): f64`
-- [`tandg`](functions.md) · function · `(x: number): number`
-- [`tklmbda`](functions.md) · function · `(x: number, lambda: number): number`
-- [`triangularPulse`](functions.md) · function · `(args_0: number): number`
-- [`trigamma`](functions.md) · function · `(x: number): number`
-- [`unitBox`](functions.md) · function · `(args_0: number): number`
-- [`unitStep`](functions.md) · function · `(args_0: number): number`
-- [`unitTriangle`](functions.md) · function · `(args_0: number): number`
-- [`voigtProfile`](functions.md) · function · `(x: number, sigma: number, gamma: number): number`
-- [`WeberE`](functions.md) · function · `(v: number, z: number): number`
-- [`WeierstrassE1`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassE2`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassE3`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassEta1`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassEta2`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassEta3`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassHalfPeriods`](functions.md) · function · `(g2OrPair: WeierstrassPair | WeierstrassScalar, g3?: WeierstrassScalar): [WeierstrassScalar, WeierstrassScalar]`
-- [`WeierstrassHalfPeriodW1`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassHalfPeriodW2`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassHalfPeriodW3`](functions.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
-- [`WeierstrassInvariantG2`](functions.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): WeierstrassScalar`
-- [`WeierstrassInvariantG3`](functions.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): WeierstrassScalar`
-- [`WeierstrassInvariants`](functions.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): [WeierstrassScalar, WeierstrassScalar]`
-- [`WeierstrassP`](functions.md) · function · `(z: number, invariants: readonly [number, number]): number`
-- [`WeierstrassPPrime`](functions.md) · function · `(z: number, invariants: readonly [number, number]): number`
-- [`WeierstrassSigma`](functions.md) · function · `(z: number, invariants: readonly [number, number]): number`
-- [`WeierstrassZeta`](functions.md) · function · `(z: number, invariants: readonly [number, number]): number`
-- [`whittakerM`](functions.md) · function · `(kappa: number, mu: number, z: number): number`
-- [`whittakerW`](functions.md) · function · `(kappa: number, mu: number, z: number): number`
-- [`wigner3j`](functions.md) · function · `(j1: number, j2: number, j3: number, m1: number, m2: number, m3: number): number`
-- [`wigner6j`](functions.md) · function · `(j1: number, j2: number, j3: number, j4: number, j5: number, j6: number): number`
-- [`WignerD`](functions.md) · function · `(indices: readonly [number, number, number], theta: number): number`
-- [`wrightBessel`](functions.md) · function · `(a: number, b: number, x: number): number`
-- [`wrightOmega`](functions.md) · function · `(z: number): number`
-- [`y0Zeros`](functions.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
-- [`y1pZeros`](functions.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
-- [`y1Zeros`](functions.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
-- [`ynpZeros`](functions.md) · function · `(n: number, nt: number): number[]`
-- [`ynZeros`](functions.md) · function · `(n: number, nt: number): number[]`
-- [`yvp`](functions.md) · function · `(v: number, z: number, n?: number): number`
-- [`ZernikeR`](functions.md) · function · `(n: number, m: number, r: number): number`
-- [`zetac`](functions.md) · function · `(x: number): number`
-- [`ZetaZero`](functions.md) · function · `(k: number): Complex`
+- [`i0e`](../reference/functions/functions/special/i-1/i0e.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`i1e`](../reference/functions/functions/special/i-1/i1e.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`invBoxcox`](../reference/functions/functions/special/i-1/invBoxcox.md) · function · `<T extends RealInput>(y: T, lmbda: number): RealResult<T>`
+- [`invBoxcox1p`](../reference/functions/functions/special/i-1/invBoxcox1p.md) · function · `<T extends RealInput>(y: T, lmbda: number): RealResult<T>`
+- [`InverseBetaRegularized`](../reference/functions/functions/special/i-1/InverseBetaRegularized.md) · function · `(s: number, a: number, b: number): number`
+- [`InverseGammaRegularized`](../reference/functions/functions/special/i-1/InverseGammaRegularized.md) · function · `(a: number, s: number): number`
+- [`InverseJacobiCD`](../reference/functions/functions/special/i-1/InverseJacobiCD.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiCN`](../reference/functions/functions/special/i-1/InverseJacobiCN.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiCS`](../reference/functions/functions/special/i-1/InverseJacobiCS.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiDC`](../reference/functions/functions/special/i-1/InverseJacobiDC.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiDN`](../reference/functions/functions/special/i-1/InverseJacobiDN.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiDS`](../reference/functions/functions/special/i-1/InverseJacobiDS.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiNC`](../reference/functions/functions/special/i-1/InverseJacobiNC.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiND`](../reference/functions/functions/special/i-1/InverseJacobiND.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiNS`](../reference/functions/functions/special/i-1/InverseJacobiNS.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiSC`](../reference/functions/functions/special/i-1/InverseJacobiSC.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiSD`](../reference/functions/functions/special/i-1/InverseJacobiSD.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseJacobiSN`](../reference/functions/functions/special/i-1/InverseJacobiSN.md) · function · `(v: ScalarOrComplex, m: ScalarOrComplex): number | Complex`
+- [`InverseWeierstrassP`](../reference/functions/functions/special/i-1/InverseWeierstrassP.md) · function · `(p: number | Complex, invariants: readonly [number, number]): number | Complex`
+- [`it2i0k0`](../reference/functions/functions/special/i-1/it2i0k0.md) · function · `(x: number): [number, number]`
+- [`it2j0y0`](../reference/functions/functions/special/i-1/it2j0y0.md) · function · `(x: number): [number, number]`
+- [`it2struve0`](../reference/functions/functions/special/i-1/it2struve0.md) · function · `(x: number): number`
+- [`itairy`](../reference/functions/functions/special/i-1/itairy.md) · function · `(x: number): [number, number, number, number]`
+- [`iti0k0`](../reference/functions/functions/special/i-1/iti0k0.md) · function · `(x: number): [number, number]`
+- [`itj0y0`](../reference/functions/functions/special/i-1/itj0y0.md) · function · `(x: number): [number, number]`
+- [`itmodstruve0`](../reference/functions/functions/special/i-2/itmodstruve0.md) · function · `(x: number): number`
+- [`itstruve0`](../reference/functions/functions/special/i-2/itstruve0.md) · function · `(x: number): number`
+- [`ive`](../reference/functions/functions/special/i-2/ive.md) · function · `(args_0: number, args_1: number): number`
+- [`ivp`](../reference/functions/functions/special/i-2/ivp.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
+- [`jacobi`](../reference/functions/functions/special/j/jacobi.md) · function · `(n: number, alpha: number, beta: number, monic = false): Poly1d`
+- [`jacobiAM`](../reference/functions/functions/special/j/jacobiAM.md) · function · `(u: number, m: number): number`
+- [`JacobiAmplitude`](../reference/functions/functions/special/j/JacobiAmplitude.md) · function · `(u: number, m: number): number`
+- [`jacobiCD`](../reference/functions/functions/special/j/jacobiCD.md) · function · `(u: number, m: number): number`
+- [`jacobiCN`](../reference/functions/functions/special/j/jacobiCN.md) · function · `(u: number, m: number): number`
+- [`jacobiCS`](../reference/functions/functions/special/j/jacobiCS.md) · function · `(u: number, m: number): number`
+- [`jacobiDC`](../reference/functions/functions/special/j/jacobiDC.md) · function · `(u: number, m: number): number`
+- [`jacobiDN`](../reference/functions/functions/special/j/jacobiDN.md) · function · `(u: number, m: number): number`
+- [`jacobiDS`](../reference/functions/functions/special/j/jacobiDS.md) · function · `(u: number, m: number): number`
+- [`JacobiEpsilon`](../reference/functions/functions/special/j/JacobiEpsilon.md) · function · `(u: number, m: number): number`
+- [`jacobiNC`](../reference/functions/functions/special/j/jacobiNC.md) · function · `(u: number, m: number): number`
+- [`jacobiND`](../reference/functions/functions/special/j/jacobiND.md) · function · `(u: number, m: number): number`
+- [`jacobiNS`](../reference/functions/functions/special/j/jacobiNS.md) · function · `(u: number, m: number): number`
+- [`jacobiP`](../reference/functions/functions/special/j/jacobiP.md) · function · `(n: number, alpha: number, beta: number, x: number): number`
+- [`jacobiSC`](../reference/functions/functions/special/j/jacobiSC.md) · function · `(u: number, m: number): number`
+- [`jacobiSD`](../reference/functions/functions/special/j/jacobiSD.md) · function · `(u: number, m: number): number`
+- [`jacobiSN`](../reference/functions/functions/special/j/jacobiSN.md) · function · `(u: number, m: number): number`
+- [`jacobiZeta`](../reference/functions/functions/special/j/jacobiZeta-2.md) · function · `(u: number, m: number): number`
+- [`JacobiZeta`](../reference/functions/functions/special/j/JacobiZeta.md) · function · `(phi: number, m: number): number`
+- [`JacobiZN`](../reference/functions/functions/special/j/JacobiZN.md) · function · `(u: number, m: number): number | Complex`
+- [`jnjnpZeros`](../reference/functions/functions/special/j/jnjnpZeros.md) · function · `(nt: number): JnjnpZeros`
+- [`jnpZeros`](../reference/functions/functions/special/j/jnpZeros.md) · function · `(n: number, nt: number): number[]`
+- [`jnynZeros`](../reference/functions/functions/special/j/jnynZeros.md) · function · `(n: number, nt: number): JnynZeros`
+- [`jve`](../reference/functions/functions/special/j/jve.md) · function · `(args_0: number, args_1: number): number`
+- [`jvp`](../reference/functions/functions/special/j/jvp.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
+- [`k0e`](../reference/functions/functions/special/k-1/k0e.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`k1e`](../reference/functions/functions/special/k-1/k1e.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`kei`](../reference/functions/functions/special/k-1/kei.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`keip`](../reference/functions/functions/special/k-1/keip.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`keipZeros`](../reference/functions/functions/special/k-1/keipZeros.md) · function · `(nt: number): number[]`
+- [`keiZeros`](../reference/functions/functions/special/k-1/keiZeros.md) · function · `(nt: number): number[]`
+- [`kelvin`](../reference/functions/functions/special/k-1/kelvin.md) · function · `(x: f64): [Complex, Complex, Complex, Complex]`
+- [`kelvinBei`](../reference/functions/functions/special/k-1/kelvinBei.md) · function · `(x: f64): f64`
+- [`kelvinBeip`](../reference/functions/functions/special/k-1/kelvinBeip.md) · function · `(x: f64): f64`
+- [`kelvinBer`](../reference/functions/functions/special/k-1/kelvinBer.md) · function · `(x: f64): f64`
+- [`kelvinBerp`](../reference/functions/functions/special/k-1/kelvinBerp.md) · function · `(x: f64): f64`
+- [`kelvinKei`](../reference/functions/functions/special/k-1/kelvinKei.md) · function · `(x: f64): f64`
+- [`kelvinKeip`](../reference/functions/functions/special/k-1/kelvinKeip.md) · function · `(x: f64): f64`
+- [`kelvinKer`](../reference/functions/functions/special/k-1/kelvinKer.md) · function · `(x: f64): f64`
+- [`kelvinKerp`](../reference/functions/functions/special/k-1/kelvinKerp.md) · function · `(x: f64): f64`
+- [`kelvinZeros`](../reference/functions/functions/special/k-1/kelvinZeros.md) · function · `(nt: number): KelvinZeros`
+- [`ker`](../reference/functions/functions/special/k-1/ker.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`kerp`](../reference/functions/functions/special/k-1/kerp.md) · function · `<T extends RealInput>(x: T): RealResult<T>`
+- [`kerpZeros`](../reference/functions/functions/special/k-1/kerpZeros.md) · function · `(nt: number): number[]`
+- [`kerZeros`](../reference/functions/functions/special/k-1/kerZeros.md) · function · `(nt: number): number[]`
+- [`KleinInvariantJ`](../reference/functions/functions/special/k-1/KleinInvariantJ.md) · function · `(tau: Complex): Complex`
+- [`kolmogi`](../reference/functions/functions/special/k-1/kolmogi.md) · function · `<T extends RealInput>(p: T): RealResult<T>`
+- [`kolmogorov`](../reference/functions/functions/special/k-1/kolmogorov.md) · function · `<T extends RealInput>(y: T): RealResult<T>`
+- [`kroneckerDelta`](../reference/functions/functions/special/k-1/kroneckerDelta.md) · function · `(...args: Array<number | bigint>): number`
+- [`kummerU`](../reference/functions/functions/special/k-1/kummerU.md) · function · `(a: number, b: number, z: number): number`
+- [`kve`](../reference/functions/functions/special/k-2/kve.md) · function · `(args_0: number, args_1: number): number`
+- [`kvp`](../reference/functions/functions/special/k-2/kvp.md) · function · `<T extends ComplexInput>(nu: number, z: T, n = 1): ComplexResult<T>`
+- [`laguerre`](../reference/functions/functions/special/l/laguerre.md) · function · `(n: number, monic = false): Poly1d`
+- [`LameC`](../reference/functions/functions/special/l/LameC.md) · function · `(nu: number, j: number, z: number, m: number): number`
+- [`LameCPrime`](../reference/functions/functions/special/l/LameCPrime.md) · function · `(nu: number, j: number, z: number, m: number): number`
+- [`LameEigenvalueA`](../reference/functions/functions/special/l/LameEigenvalueA.md) · function · `(nu: number, j: number, m: number): number`
+- [`LameEigenvalueB`](../reference/functions/functions/special/l/LameEigenvalueB.md) · function · `(nu: number, j: number, m: number): number`
+- [`LameS`](../reference/functions/functions/special/l/LameS.md) · function · `(nu: number, j: number, z: number, m: number): number`
+- [`LameSPrime`](../reference/functions/functions/special/l/LameSPrime.md) · function · `(nu: number, j: number, z: number, m: number): number`
+- [`legendrePAll`](../reference/functions/functions/special/l/legendrePAll.md) · function · `(n: number, z: number, options?: LegendrePAllOptions): number[][]`
+- [`legendrePolynomial`](../reference/functions/functions/special/l/legendrePolynomial.md) · function · `(n: number, options: LegendrePolynomialOptions = {}): Poly1d`
+- [`lerchPhi`](../reference/functions/functions/special/l/lerchPhi.md) · function · `(z: f64, s: f64, a: f64): f64 | Complex`
+- [`leviCivita`](../reference/functions/functions/special/l/leviCivita.md) · function · `(first: number | readonly number[], ...rest: number[]): number`
+- [`Li`](../reference/functions/functions/special/l/Li.md) · function · `(x: number): number`
+- [`lmbda`](../reference/functions/functions/special/l/lmbda.md) · function · `(v: number, x: number): ValueDerivativeSequence`
+- [`logBarnesG`](../reference/functions/functions/special/l/logBarnesG.md) · function · `(z: number | Complex): number | Complex`
+- [`logExpit`](../reference/functions/functions/special/l/logExpit.md) · function · `(x: number): number`
+- [`logWrightBessel`](../reference/functions/functions/special/l/logWrightBessel.md) · function · `(a: number, b: number, x: number): number`
+- [`LommelS1`](../reference/functions/functions/special/l/LommelS1.md) · function · `(mu: number, nu: number, z: number): number`
+- [`LommelS2`](../reference/functions/functions/special/l/LommelS2.md) · function · `(mu: number, nu: number, z: number): number`
+- [`LommelT1`](../reference/functions/functions/special/l/LommelT1.md) · function · `(mu: number, nu: number, z: number): number`
+- [`LommelT2`](../reference/functions/functions/special/l/LommelT2.md) · function · `(mu: number, nu: number, z: number): number`
+- [`lqmn`](../reference/functions/functions/special/l/lqmn.md) · function · `(m: number, n: number, z: number): Sequence<number[]>`
+- [`lqn`](../reference/functions/functions/special/l/lqn.md) · function · `(n: number, z: number): Sequence<number>`
+- [`MarcumQ`](../reference/functions/functions/special/m-1/MarcumQ.md) · function · `(m: number, a: number, b: number, c?: number): number`
+- [`mathieuA`](../reference/functions/functions/special/m-1/mathieuA.md) · function · `(n: number, q: f64): f64`
+- [`mathieuB`](../reference/functions/functions/special/m-1/mathieuB.md) · function · `(n: number, q: f64): f64`
+- [`mathieuCe`](../reference/functions/functions/special/m-1/mathieuCe.md) · function · `(n: number, q: f64, x: f64): f64`
+- [`mathieuCem`](../reference/functions/functions/special/m-1/mathieuCem.md) · function · `(n: number, q: f64, x: f64): [f64, f64]`
+- [`mathieuCePrime`](../reference/functions/functions/special/m-1/mathieuCePrime.md) · function · `(n: number, q: f64, x: f64): f64`
+- [`mathieuCharacteristicExponent`](../reference/functions/functions/special/m-1/mathieuCharacteristicExponent.md) · function · `(a: number, q: number): number | Complex`
+- [`mathieuCPrime`](../reference/functions/functions/special/m-1/mathieuCPrime.md) · function · `(a: number, q: number, z: number | Complex): number | Complex`
+- [`mathieuEvenCoef`](../reference/functions/functions/special/m-1/mathieuEvenCoef.md) · function · `(m: number, q: number): number[]`
+- [`mathieuModcem1`](../reference/functions/functions/special/m-1/mathieuModcem1.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
+- [`mathieuModcem2`](../reference/functions/functions/special/m-1/mathieuModcem2.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
+- [`mathieuModsem1`](../reference/functions/functions/special/m-1/mathieuModsem1.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
+- [`mathieuModsem2`](../reference/functions/functions/special/m-1/mathieuModsem2.md) · function · `(m: number, q: number, x: number): ValueAndSlope`
+- [`mathieuOddCoef`](../reference/functions/functions/special/m-1/mathieuOddCoef.md) · function · `(m: number, q: number): number[]`
+- [`mathieuSe`](../reference/functions/functions/special/m-1/mathieuSe.md) · function · `(n: number, q: f64, x: f64): f64`
+- [`mathieuSem`](../reference/functions/functions/special/m-1/mathieuSem.md) · function · `(n: number, q: f64, x: f64): [f64, f64]`
+- [`mathieuSePrime`](../reference/functions/functions/special/m-1/mathieuSePrime.md) · function · `(n: number, q: f64, x: f64): f64`
+- [`mathieuSPrime`](../reference/functions/functions/special/m-1/mathieuSPrime.md) · function · `(a: number, q: number, z: number | Complex): number | Complex`
+- [`meijerG`](../reference/functions/functions/special/m-1/meijerG-2.md) · function · `(aPair: MeijerGParamPair, bPair: MeijerGParamPair, z: number): number`
+- [`MeijerG`](../reference/functions/functions/special/m-1/MeijerG.md) · function · `(aPair: MeijerGParamPair, bPair: MeijerGParamPair, z: number): number`
+- [`MittagLefflerE`](../reference/functions/functions/special/m-1/MittagLefflerE.md) · function · `(alpha: number, z: number): number`
+- [`modfresnelm`](../reference/functions/functions/special/m-1/modfresnelm.md) · function · `(x: number): [Complex, Complex]`
+- [`modfresnelp`](../reference/functions/functions/special/m-2/modfresnelp.md) · function · `(x: number): [Complex, Complex]`
+- [`ModularLambda`](../reference/functions/functions/special/m-1/ModularLambda.md) · function · `(tau: number | Complex): Complex`
+- [`multigammaln`](../reference/functions/functions/special/m-2/multigammaln.md) · function · `(a: number, d: number): number`
+- [`MultiplePolyLog`](../reference/functions/functions/special/m-1/MultiplePolyLog.md) · function · `(s: readonly number[], z: readonly number[]): number`
+- [`MultipleZeta`](../reference/functions/functions/special/m-1/MultipleZeta.md) · function · `(s: readonly number[]): number`
+- [`ndtriExp`](../reference/functions/functions/special/n-o/ndtriExp.md) · function · `(x: number): number`
+- [`NevilleThetaC`](../reference/functions/functions/special/n-o/NevilleThetaC.md) · function · `(z: number, m: number): number`
+- [`NevilleThetaD`](../reference/functions/functions/special/n-o/NevilleThetaD.md) · function · `(z: number, m: number): number`
+- [`NevilleThetaN`](../reference/functions/functions/special/n-o/NevilleThetaN.md) · function · `(z: number, m: number): number`
+- [`NevilleThetaS`](../reference/functions/functions/special/n-o/NevilleThetaS.md) · function · `(z: number, m: number): number`
+- [`oblAng1`](../reference/functions/functions/special/n-o/oblAng1.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
+- [`oblAng1Cv`](../reference/functions/functions/special/n-o/oblAng1Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`oblCv`](../reference/functions/functions/special/n-o/oblCv.md) · function · `(m: number, n: number, c: number): number`
+- [`oblCvSeq`](../reference/functions/functions/special/n-o/oblCvSeq.md) · function · `(m: number, n: number, c: number): number[]`
+- [`oblRad1`](../reference/functions/functions/special/n-o/oblRad1.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
+- [`oblRad1Cv`](../reference/functions/functions/special/n-o/oblRad1Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`oblRad2`](../reference/functions/functions/special/n-o/oblRad2.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
+- [`oblRad2Cv`](../reference/functions/functions/special/n-o/oblRad2Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`parabolicCylinderD`](../reference/functions/functions/special/p/parabolicCylinderD.md) · function · `(nu: f64, x: f64): f64`
+- [`parabolicCylinderDPrime`](../reference/functions/functions/special/p/parabolicCylinderDPrime.md) · function · `(nu: f64, x: f64): f64`
+- [`PauliMatrix`](../reference/functions/functions/special/p/PauliMatrix.md) · function · `(k: number): Complex[][]`
+- [`pbdnSeq`](../reference/functions/functions/special/p/pbdnSeq.md) · function · `(n: number, z: number | Complex): [Complex[], Complex[]]`
+- [`pbdv`](../reference/functions/functions/special/p/pbdv.md) · function · `(nu: f64, x: f64): [f64, f64]`
+- [`pbdvSeq`](../reference/functions/functions/special/p/pbdvSeq.md) · function · `(v: number, x: number): [number[], number[]]`
+- [`pbvv`](../reference/functions/functions/special/p/pbvv.md) · function · `(v: number, x: number): ValueAndSlope`
+- [`pbvvSeq`](../reference/functions/functions/special/p/pbvvSeq.md) · function · `(v: number, x: number): [number[], number[]]`
+- [`pbwa`](../reference/functions/functions/special/p/pbwa.md) · function · `(a: number, x: number): ValueAndSlope`
+- [`pFq`](../reference/functions/functions/special/p/pFq.md) · function · `(a: ScientificVector, b: ScientificVector, z: number): number | Complex`
+- [`polygamma`](../reference/functions/functions/special/p/polygamma.md) · function · `(n: number, x: number): number`
+- [`polylog`](../reference/functions/functions/special/p/polylog.md) · function · `(s: number, z: number): number | Complex`
+- [`powm1`](../reference/functions/functions/special/p/powm1.md) · function · `(x: number, y: number): number`
+- [`PrimeZetaP`](../reference/functions/functions/special/p/PrimeZetaP.md) · function · `(s: number): number`
+- [`proAng1Cv`](../reference/functions/functions/special/p/proAng1Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`proCvSeq`](../reference/functions/functions/special/p/proCvSeq.md) · function · `(m: number, n: number, c: number): number[]`
+- [`proRad1`](../reference/functions/functions/special/p/proRad1.md) · function · `(m: number, n: number, c: f64, xi: f64): [f64, f64]`
+- [`proRad1Cv`](../reference/functions/functions/special/p/proRad1Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`proRad2`](../reference/functions/functions/special/p/proRad2.md) · function · `(m: number, n: number, c: number, x: number): ValueAndSlope`
+- [`proRad2Cv`](../reference/functions/functions/special/p/proRad2Cv.md) · function · `(m: number, n: number, c: number, cv: number, x: number): ValueAndSlope`
+- [`pseudoHuber`](../reference/functions/functions/special/p/pseudoHuber.md) · function · `(x: number, y: number): number`
+- [`QBinomial`](../reference/functions/functions/special/q-r/QBinomial.md) · function · `(n: number, m: number, q: number): number`
+- [`QFactorial`](../reference/functions/functions/special/q-r/QFactorial.md) · function · `(n: number, q: number): number`
+- [`QGamma`](../reference/functions/functions/special/q-r/QGamma.md) · function · `(z: number, q: number): number`
+- [`QHypergeometricPFQ`](../reference/functions/functions/special/q-r/QHypergeometricPFQ.md) · function · `(a: readonly number[], b: readonly number[], q: number, z: number): number`
+- [`QPochhammer`](../reference/functions/functions/special/q-r/QPochhammer.md) · function · `(a: number, q?: number, n?: number): number`
+- [`QPolyGamma`](../reference/functions/functions/special/q-r/QPolyGamma.md) · function · `(z: number, q: number): number`
+- [`radian`](../reference/functions/functions/special/q-r/radian.md) · function · `(d: number, m = 0, s = 0): number`
+- [`ramp`](../reference/functions/functions/special/q-r/ramp.md) · function · `(args_0: number): number`
+- [`rectangularPulse`](../reference/functions/functions/special/q-r/rectangularPulse.md) · function · `(args_0: number): number`
+- [`relEntr`](../reference/functions/functions/special/q-r/relEntr.md) · function · `(x: number, y: number): number`
+- [`rgamma`](../reference/functions/functions/special/q-r/rgamma.md) · function · `(z: number): number`
+- [`riccatiJn`](../reference/functions/functions/special/q-r/riccatiJn.md) · function · `(n: number, x: number): ValueDerivativeSequence`
+- [`riccatiYn`](../reference/functions/functions/special/q-r/riccatiYn.md) · function · `(n: number, x: number): ValueDerivativeSequence`
+- [`riemannSiegelTheta`](../reference/functions/functions/special/q-r/riemannSiegelTheta.md) · function · `(t: number): number`
+- [`riemannSiegelZ`](../reference/functions/functions/special/q-r/riemannSiegelZ.md) · function · `(t: f64): f64`
+- [`riemannXi`](../reference/functions/functions/special/q-r/riemannXi.md) · function · `(s: number): number`
+- [`Root`](../reference/functions/functions/special/q-r/Root.md) · function · `(poly: readonly number[] | string, index: number): AlgebraicRoot`
+- [`ScorerGi`](../reference/functions/functions/special/s-1/ScorerGi.md) · function · `(z: number): number`
+- [`ScorerGiPrime`](../reference/functions/functions/special/s-1/ScorerGiPrime.md) · function · `(z: number): number`
+- [`ScorerHi`](../reference/functions/functions/special/s-1/ScorerHi.md) · function · `(z: number): number`
+- [`ScorerHiPrime`](../reference/functions/functions/special/s-1/ScorerHiPrime.md) · function · `(z: number): number`
+- [`shChebyt`](../reference/functions/functions/special/s-1/shChebyt.md) · function · `(n: number, monic = false): Poly1d`
+- [`shChebyu`](../reference/functions/functions/special/s-1/shChebyu.md) · function · `(n: number, monic = false): Poly1d`
+- [`shJacobi`](../reference/functions/functions/special/s-1/shJacobi.md) · function · `(n: number, p: number, q: number, monic = false): Poly1d`
+- [`shLegendre`](../reference/functions/functions/special/s-1/shLegendre.md) · function · `(n: number, monic = false): Poly1d`
+- [`SiegelTheta`](../reference/functions/functions/special/s-1/SiegelTheta.md) · function · `(omega: ThetaMatrix, s: ThetaVector): Complex`
+- [`siegelZ`](../reference/functions/functions/special/s-1/siegelZ.md) · function · `(t: f64): f64`
+- [`sindg`](../reference/functions/functions/special/s-1/sindg.md) · function · `(x: number): number`
+- [`sinhIntegral`](../reference/functions/functions/special/s-1/sinhIntegral.md) · function · `(x: number): number`
+- [`smirnov`](../reference/functions/functions/special/s-2/smirnov.md) · function · `(n: number, d: number): number`
+- [`smirnovi`](../reference/functions/functions/special/s-2/smirnovi.md) · function · `(n: number, p: number): number`
+- [`softplus`](../reference/functions/functions/special/s-2/softplus.md) · function · `(x: number): number`
+- [`sphericalBesselI`](../reference/functions/functions/special/s-2/sphericalBesselI.md) · function · `(n: number, x: number): number`
+- [`sphericalBesselJ`](../reference/functions/functions/special/s-2/sphericalBesselJ.md) · function · `(n: number, x: number): number`
+- [`sphericalBesselK`](../reference/functions/functions/special/s-2/sphericalBesselK.md) · function · `(n: number, x: number): number`
+- [`sphericalBesselY`](../reference/functions/functions/special/s-2/sphericalBesselY.md) · function · `(n: number, x: number): number`
+- [`SphericalHankelH1`](../reference/functions/functions/special/s-1/SphericalHankelH1.md) · function · `(n: number, z: number | Complex): Complex`
+- [`SphericalHankelH2`](../reference/functions/functions/special/s-1/SphericalHankelH2.md) · function · `(n: number, z: number | Complex): Complex`
+- [`sphericalHarmonic`](../reference/functions/functions/special/s-2/sphericalHarmonic.md) · function · `(l: number, m: number, theta: number, phi: number): Complex`
+- [`spheroidalAngular`](../reference/functions/functions/special/s-2/spheroidalAngular.md) · function · `(m: number, n: number, c: f64, eta: f64): f64`
+- [`spheroidalCharacteristic`](../reference/functions/functions/special/s-2/spheroidalCharacteristic.md) · function · `(m: number, n: number, c: f64): f64`
+- [`SpheroidalJoiningFactor`](../reference/functions/functions/special/s-1/SpheroidalJoiningFactor.md) · function · `(n: number, m: number, gamma: number): number`
+- [`spheroidalLambda`](../reference/functions/functions/special/s-2/spheroidalLambda.md) · function · `(m: number, n: number, c: f64): f64`
+- [`SpheroidalPS`](../reference/functions/functions/special/s-1/SpheroidalPS.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
+- [`SpheroidalPSPrime`](../reference/functions/functions/special/s-1/SpheroidalPSPrime.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
+- [`SpheroidalQS`](../reference/functions/functions/special/s-1/SpheroidalQS.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
+- [`SpheroidalQSPrime`](../reference/functions/functions/special/s-1/SpheroidalQSPrime.md) · function · `(n: number, m: number, gamma: number | Complex, z: number): number`
+- [`spheroidalRadial`](../reference/functions/functions/special/s-2/spheroidalRadial.md) · function · `(m: number, n: number, c: f64, xi: f64): f64`
+- [`SpheroidalRadialFactor`](../reference/functions/functions/special/s-1/SpheroidalRadialFactor.md) · function · `(n: number, m: number, gamma: number | Complex): number`
+- [`spheroidalRadialPrime`](../reference/functions/functions/special/s-2/spheroidalRadialPrime.md) · function · `(m: number, n: number, c: f64, xi: f64): f64`
+- [`SpheroidalS1`](../reference/functions/functions/special/s-1/SpheroidalS1.md) · function · `(n: number, m: number, gamma: number, z: number): number`
+- [`SpheroidalS1Prime`](../reference/functions/functions/special/s-1/SpheroidalS1Prime.md) · function · `(n: number, m: number, gamma: number, z: number): number`
+- [`SpheroidalS2`](../reference/functions/functions/special/s-1/SpheroidalS2.md) · function · `(n: number, m: number, gamma: number, z: number): number`
+- [`SpheroidalS2Prime`](../reference/functions/functions/special/s-1/SpheroidalS2Prime.md) · function · `(n: number, m: number, gamma: number, z: number): number`
+- [`sphHarmYAll`](../reference/functions/functions/special/s-2/sphHarmYAll.md) · function · `(n: number, m: number, theta: number, phi: number, diffN?: 0): Complex[][]`
+- [`sphLegendreP`](../reference/functions/functions/special/s-2/sphLegendreP.md) · function · `(n: number, m: number, theta: number, diffN?: 0): number`
+- [`sphLegendrePAll`](../reference/functions/functions/special/s-2/sphLegendrePAll.md) · function · `(n: number, m: number, theta: number, diffN?: 0): number[][]`
+- [`stdtridf`](../reference/functions/functions/special/s-2/stdtridf.md) · function · `(p: number, t: number): number`
+- [`StieltjesGamma`](../reference/functions/functions/special/s-1/StieltjesGamma.md) · function · `(n: number, a: number = 1): number`
+- [`struveH`](../reference/functions/functions/special/s-2/struveH.md) · function · `(v: f64, z: f64): f64`
+- [`struveL`](../reference/functions/functions/special/s-2/struveL.md) · function · `(v: f64, z: f64): f64`
+- [`tandg`](../reference/functions/functions/special/t-v/tandg.md) · function · `(x: number): number`
+- [`tklmbda`](../reference/functions/functions/special/t-v/tklmbda.md) · function · `(x: number, lambda: number): number`
+- [`triangularPulse`](../reference/functions/functions/special/t-v/triangularPulse.md) · function · `(args_0: number): number`
+- [`trigamma`](../reference/functions/functions/special/t-v/trigamma.md) · function · `(x: number): number`
+- [`unitBox`](../reference/functions/functions/special/t-v/unitBox.md) · function · `(args_0: number): number`
+- [`unitStep`](../reference/functions/functions/special/t-v/unitStep.md) · function · `(args_0: number): number`
+- [`unitTriangle`](../reference/functions/functions/special/t-v/unitTriangle.md) · function · `(args_0: number): number`
+- [`voigtProfile`](../reference/functions/functions/special/t-v/voigtProfile.md) · function · `(x: number, sigma: number, gamma: number): number`
+- [`WeberE`](../reference/functions/functions/special/w/WeberE.md) · function · `(v: number, z: number): number`
+- [`WeierstrassE1`](../reference/functions/functions/special/w/WeierstrassE1.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassE2`](../reference/functions/functions/special/w/WeierstrassE2.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassE3`](../reference/functions/functions/special/w/WeierstrassE3.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassEta1`](../reference/functions/functions/special/w/WeierstrassEta1.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassEta2`](../reference/functions/functions/special/w/WeierstrassEta2.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassEta3`](../reference/functions/functions/special/w/WeierstrassEta3.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassHalfPeriods`](../reference/functions/functions/special/w/WeierstrassHalfPeriods.md) · function · `(g2OrPair: WeierstrassPair | WeierstrassScalar, g3?: WeierstrassScalar): [WeierstrassScalar, WeierstrassScalar]`
+- [`WeierstrassHalfPeriodW1`](../reference/functions/functions/special/w/WeierstrassHalfPeriodW1.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassHalfPeriodW2`](../reference/functions/functions/special/w/WeierstrassHalfPeriodW2.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassHalfPeriodW3`](../reference/functions/functions/special/w/WeierstrassHalfPeriodW3.md) · function · `(invariants: WeierstrassPair): WeierstrassScalar`
+- [`WeierstrassInvariantG2`](../reference/functions/functions/special/w/WeierstrassInvariantG2.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): WeierstrassScalar`
+- [`WeierstrassInvariantG3`](../reference/functions/functions/special/w/WeierstrassInvariantG3.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): WeierstrassScalar`
+- [`WeierstrassInvariants`](../reference/functions/functions/special/w/WeierstrassInvariants.md) · function · `(w1OrPair: WeierstrassPair | WeierstrassScalar, w3?: WeierstrassScalar): [WeierstrassScalar, WeierstrassScalar]`
+- [`WeierstrassP`](../reference/functions/functions/special/w/WeierstrassP.md) · function · `(z: number, invariants: readonly [number, number]): number`
+- [`WeierstrassPPrime`](../reference/functions/functions/special/w/WeierstrassPPrime.md) · function · `(z: number, invariants: readonly [number, number]): number`
+- [`WeierstrassSigma`](../reference/functions/functions/special/w/WeierstrassSigma.md) · function · `(z: number, invariants: readonly [number, number]): number`
+- [`WeierstrassZeta`](../reference/functions/functions/special/w/WeierstrassZeta.md) · function · `(z: number, invariants: readonly [number, number]): number`
+- [`whittakerM`](../reference/functions/functions/special/w/whittakerM.md) · function · `(kappa: number, mu: number, z: number): number`
+- [`whittakerW`](../reference/functions/functions/special/w/whittakerW.md) · function · `(kappa: number, mu: number, z: number): number`
+- [`wigner3j`](../reference/functions/functions/special/w/wigner3j.md) · function · `(j1: number, j2: number, j3: number, m1: number, m2: number, m3: number): number`
+- [`wigner6j`](../reference/functions/functions/special/w/wigner6j.md) · function · `(j1: number, j2: number, j3: number, j4: number, j5: number, j6: number): number`
+- [`WignerD`](../reference/functions/functions/special/w/WignerD.md) · function · `(indices: readonly [number, number, number], theta: number): number`
+- [`wrightBessel`](../reference/functions/functions/special/w/wrightBessel.md) · function · `(a: number, b: number, x: number): number`
+- [`wrightOmega`](../reference/functions/functions/special/w/wrightOmega.md) · function · `(z: number): number`
+- [`y0Zeros`](../reference/functions/functions/special/y-z/y0Zeros.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
+- [`y1pZeros`](../reference/functions/functions/special/y-z/y1pZeros.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
+- [`y1Zeros`](../reference/functions/functions/special/y-z/y1Zeros.md) · function · `(nt: number, options?: { complex?: false }): BesselZeroTable<number>`
+- [`ynpZeros`](../reference/functions/functions/special/y-z/ynpZeros.md) · function · `(n: number, nt: number): number[]`
+- [`ynZeros`](../reference/functions/functions/special/y-z/ynZeros.md) · function · `(n: number, nt: number): number[]`
+- [`yvp`](../reference/functions/functions/special/y-z/yvp.md) · function · `(v: number, z: number, n?: number): number`
+- [`ZernikeR`](../reference/functions/functions/special/y-z/ZernikeR.md) · function · `(n: number, m: number, r: number): number`
+- [`zetac`](../reference/functions/functions/special/y-z/zetac.md) · function · `(x: number): number`
+- [`ZetaZero`](../reference/functions/functions/special/y-z/ZetaZero.md) · function · `(k: number): Complex`
 
 ### special-functions (1)
 
@@ -8546,7 +8546,7 @@ Root exports: 33. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### control (1)
 
-- [`step`](plot.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
+- [`step`](../reference/functions/functions/control/s-1/step.md) · function · `(system: LtiModelInput, opts: TimeResponseOptions = {}): ControlTimeResponseResult`
 
 ### descriptive-measures (1)
 

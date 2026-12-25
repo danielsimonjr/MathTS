@@ -36,4 +36,4 @@ BilateralFilter([0, 0, 10, 10, 0, 0], 1, 2); // => [0.0000023129714704259057, 0.
 
 ## See Also
 
-[`MeanShiftFilter`](../m-1/MeanShiftFilter.md) and [`TotalVariationFilter`](../t/totalVariationFilter.md) preserve edges by other means.
+[`MeanShiftFilter`](../m-1/MeanShiftFilter.md) and [`TotalVariationFilter`](../t/TotalVariationFilter.md) preserve edges by other means.

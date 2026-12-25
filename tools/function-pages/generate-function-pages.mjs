@@ -45,7 +45,9 @@ const END = '<!-- END GENERATED -->';
  * dispatch family; wave 2 the geometry `regions` category; wave 3 the core, functions,
  * matrix, expression and remaining geometry categories (including the `(root)`
  * pseudo-category of a package's top-level exports); waves 3 and later also add the
- * arithmetic families and the trigonometry factories. Add a new pair to extend the pages
+ * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
+ * wave 5 `functions/signal`, `functions/graph`, `functions/control` and
+ * `functions/special` (with the alias re-export rule). Add a new pair to extend the pages
  * to another category.
  */
 export const CATEGORIES = [
@@ -86,6 +88,9 @@ export const CATEGORIES = [
   'functions/scalar',
   'functions/pde',
   'functions/signal',
+  'functions/graph',
+  'functions/control',
+  'functions/special',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -107,6 +112,10 @@ export function loadInventory() {
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, `surfaces.functionsExport` true, and a `package/category` pair listed in
  * {@link CATEGORIES}.
+ *
+ * A name that re-exports another function keeps its own page: it is a public name of the
+ * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
+ * pair is the precedent).
  *
  * @param {object} inventory - The parsed inventory document.
  * @returns {object[]} The selected records, one per public function.

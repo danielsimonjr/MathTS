@@ -37,4 +37,4 @@ DifferentiatorFilter([0, 1, 0], 0.5, 5); // => [0.00698451440252638, 0, -0.00698
 
 ## See Also
 
-[`HilbertFilter`](../g-h/hilbertFilter.md) applies its 90-degree-shift cousin.
+[`HilbertFilter`](../g-h/HilbertFilter.md) applies its 90-degree-shift cousin.

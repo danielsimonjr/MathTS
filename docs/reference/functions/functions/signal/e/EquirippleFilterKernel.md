@@ -35,4 +35,4 @@ EquirippleFilterKernel([[[0, 0.4]], [1], [1]], 9).length; // => 9
 
 ## See Also
 
-[`FrequencySamplingFilterKernel`](../f-1/frequencySamplingFilterKernel.md) designs from sample values instead.
+[`FrequencySamplingFilterKernel`](../f-1/FrequencySamplingFilterKernel.md) designs from sample values instead.

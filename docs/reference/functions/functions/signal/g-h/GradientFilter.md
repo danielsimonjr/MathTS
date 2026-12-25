@@ -36,4 +36,4 @@ GradientFilter([0, 1, 4, 1, 0], 2); // => [0.7358020888780686, 1.174692688926759
 
 ## See Also
 
-[`LaplacianFilter`](../l/laplacianFilter.md) takes the second derivative.
+[`LaplacianFilter`](../l/LaplacianFilter.md) takes the second derivative.

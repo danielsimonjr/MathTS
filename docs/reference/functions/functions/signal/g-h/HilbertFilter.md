@@ -38,4 +38,4 @@ HilbertFilter([1, 0, -1], 0.5, 5); // => [0.0327481132833019, 0.0537901209107587
 
 ## See Also
 
-[`DifferentiatorFilter`](../d-1/differentiatorFilter.md) shares the kernel construction.
+[`DifferentiatorFilter`](../d-1/DifferentiatorFilter.md) shares the kernel construction.

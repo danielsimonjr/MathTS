@@ -34,4 +34,4 @@ FrequencySamplingFilterKernel([0, 1, 0]); // => [-0.3236067977499789, 0.12360679
 
 ## See Also
 
-[`EquirippleFilterKernel`](../e/equirippleFilterKernel.md) is the optimal-equiripple form.
+[`EquirippleFilterKernel`](../e/EquirippleFilterKernel.md) is the optimal-equiripple form.

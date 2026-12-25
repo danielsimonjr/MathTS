@@ -36,4 +36,4 @@ RidgeFilter([0, 0, 1, 0, 0]); // => [0, 0, 0.3991961779038055, 0, 0]
 
 ## See Also
 
-[`GradientFilter`](../g-h/GradientFilter.md) and [`LaplacianFilter`](../l/laplacianFilter.md) are the other derivative filters.
+[`GradientFilter`](../g-h/GradientFilter.md) and [`LaplacianFilter`](../l/LaplacianFilter.md) are the other derivative filters.
