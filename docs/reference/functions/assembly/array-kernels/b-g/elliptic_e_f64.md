@@ -16,3 +16,22 @@ elliptic_e_f64(ms: Float64Array): Float64Array
 
 **See Also:** [`carlson_rc_f64`](carlson_rc_f64.md) · [`carlson_rd_f64`](carlson_rd_f64.md) · [`carlson_rf_f64`](carlson_rf_f64.md) · [`carlson_rj_f64`](carlson_rj_f64.md) · [`elliptic_e_incomplete_f64`](elliptic_e_incomplete_f64.md) · [`elliptic_f_incomplete_f64`](elliptic_f_incomplete_f64.md) · [`elliptic_k_f64`](elliptic_k_f64.md) · [`elliptic_pi_incomplete_f64`](elliptic_pi_incomplete_f64.md)
 <!-- END GENERATED -->
+
+Complete elliptic integral of the second kind over an array.
+
+## Details
+
+- `elliptic_e_f64(ms)` returns a fresh `Float64Array` with `E(m)` for every parameter `m` in `[-Inf, 1]`, computed by the Carlson-Bulirsch AGM iteration of the file header.
+- `E(0)` gives `π/2`, `E(1)` gives `1`, and an `m` above `1` gives `NaN`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+Array.from(elliptic_e_f64(new Float64Array([0, 0.5, 1]))); // => [1.5707963267948966, 1.3506438810476753, 1]
+```
+
+## See Also
+
+[elliptic_k_f64](elliptic_k_f64.md) is the first-kind companion, and [carlson_rd_f64](carlson_rd_f64.md) is the general form.

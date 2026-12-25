@@ -16,3 +16,22 @@ bessel_y1_f64(xs: Float64Array): Float64Array
 
 **See Also:** [`bessel_j0_f64`](bessel_j0_f64.md) · [`bessel_j1_f64`](bessel_j1_f64.md) · [`bessel_j_f64`](bessel_j_f64.md) · [`bessel_jn_f64`](bessel_jn_f64.md) · [`bessel_y0_f64`](bessel_y0_f64.md) · [`bessel_y_f64`](bessel_y_f64.md) · [`bessel_yn_f64`](bessel_yn_f64.md)
 <!-- END GENERATED -->
+
+Bessel function `Y_1` over an array.
+
+## Details
+
+- `bessel_y1_f64(xs)` returns a fresh `Float64Array` with `Y_1(x)` for every element, through the same three regimes of the file header; `Y_1` diverges like `-2/(πx)` at the origin.
+- `Y_1` is defined for positive entries, and the first positive zero sits at about `3.8317`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+Array.from(bessel_y1_f64(new Float64Array([1, 2]))); // => [-0.7812128213002888, -0.10703243154093743]
+```
+
+## See Also
+
+[bessel_y0_f64](bessel_y0_f64.md) is the lower order, and [bessel_j1_f64](bessel_j1_f64.md) the first-kind pair.
