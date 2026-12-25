@@ -18,3 +18,25 @@ sqrtm(values: unknown): ScalarValue | ScalarValue[] | ScalarValue[][] | BridgeMa
 
 **See Also:** [`column`](../a-c/column.md) · [`cross`](../a-c/cross.md) · [`csChol`](../a-c/csChol.md) · [`csLu`](../a-c/csLu.md) · [`csSpsolve`](../a-c/csSpsolve.md) · [`diff`](../d-h/diff.md) · [`freqz`](../d-h/freqz.md) · [`indexFn`](../i-l/indexFn.md)
 <!-- END GENERATED -->
+
+Matrix square root of a square matrix.
+
+## Details
+
+- `sqrtm(A)` returns a square root `X` with `X·X = A` (a principal root, when one exists), in the storage of the input.
+- A non-square input throws the square check; a matrix without a real principal root returns or throws through the underlying decomposition, rather than returning a silent guess.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sqrtm([
+  [4, 0],
+  [0, 9],
+]); // => [[2,0],[0,3]]
+```
+
+## See Also
+
+[`eigs`](../d-h/eigs.md) carries the diagonalization this computation reduces a symmetric input to, and `pow` raises a matrix to other fractional powers.

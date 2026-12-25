@@ -16,3 +16,23 @@ sort(...args: unknown[]): unknown
 ```
 
 <!-- END GENERATED -->
+
+Sort the entries of an array or one-dimensional matrix.
+
+## Details
+
+- `sort(x)` orders ascending by the natural comparison; `sort(x, 'desc')` reverses, and a comparator function names the ordering for non-numeric entries.
+- Returns a new array; the input is not reordered.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sort([3, 1, 2]); // => [1,2,3]
+sort([3, 1, 2], 'desc'); // => [3,2,1]
+```
+
+## See Also
+
+[`partitionSelect`](../m-r/partitionSelect.md) reads only the k-th order statistic, and the ranked extremes under `functions/statistics` fix one end of the same problem.

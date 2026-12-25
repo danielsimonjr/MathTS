@@ -21,8 +21,8 @@ Convert a constant expression node into its scalar value.
 
 ## Details
 
-- `nodeToScalar(node)` reads the parsed node tree and returns the plain value the tree carries: a number node gives its value, and an operator node over constants keeps the whole sub-tree, as the bridge kind preserves it.
-- The inverse direction is [`scalarToNode`](../s-t/scalarToNode.md), which builds the bridge representation from a plain value.
+- `nodeToScalar(node)` reads the parsed node tree and returns the scalar tree (`kind` tags for `number`, `symbol`, `op`, `call`) it represents, with unary minus written as `(-1)·x`; a node outside the scalar subset throws `ScalarBuildError`.
+- The inverse direction is [`scalarToNode`](../s-t/scalarToNode.md), which builds the node tree from a scalar tree.
 
 ## Examples
 
@@ -30,6 +30,7 @@ Convert a constant expression node into its scalar value.
 
 ```ts
 nodeToScalar(parse('2 + 3')); // => { "kind": "op", "op": "+", "args": [{"kind": "number", "value": 2}, {"kind": "number", "value": 3}] }
+nodeToScalar(parse('2 + 3')).kind; // => "op"
 ```
 
 ## See Also
