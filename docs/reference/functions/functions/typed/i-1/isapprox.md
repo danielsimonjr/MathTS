@@ -34,4 +34,4 @@ isapprox(1.0, 1.000001); // => false
 
 ## See Also
 
-[[`isclose`](isclose.md)](isclose.md) is the NumPy-spelled comparison.
+[`isclose`](isclose.md) is the NumPy-spelled comparison.

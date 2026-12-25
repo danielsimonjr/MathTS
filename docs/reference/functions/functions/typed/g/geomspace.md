@@ -34,4 +34,4 @@ geomspace(1, 8, 4); // => [1, 2, 4, 8]
 
 ## See Also
 
-[[`logspace`](../l-4/logspace.md)](../l-4/logspace.md) spaces exponents, [[`logpts`](../l-4/logpts.md)](../l-4/logpts.md) is the Mathcad form.
+[`logspace`](../l-4/logspace.md) spaces exponents, [`logpts`](../l-4/logpts.md) is the Mathcad form.

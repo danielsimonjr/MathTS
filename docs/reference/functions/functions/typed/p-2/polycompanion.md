@@ -35,4 +35,4 @@ polycompanion([1, 2]); // => [[-0.5]]
 
 ## See Also
 
-[[`chebcompanion`](../c-1/chebcompanion.md)](../c-1/chebcompanion.md) and friends scale for their own bases.
+[`chebcompanion`](../c-1/chebcompanion.md) and friends scale for their own bases.

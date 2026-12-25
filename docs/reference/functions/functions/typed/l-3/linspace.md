@@ -39,4 +39,4 @@ linspace(0, 1, 5); // => [0, 0.25, 0.5, 0.75, 1]
 
 ## See Also
 
-[[`logspace`](../l-4/logspace.md)](../l-4/logspace.md) and [[`geomspace`](../g/geomspace.md)](../g/geomspace.md) space on log and geometric scales, [[`arange`](../a-1/arange.md)](../a-1/arange.md) steps.
+[`logspace`](../l-4/logspace.md) and [`geomspace`](../g/geomspace.md) space on log and geometric scales, [`arange`](../a-1/arange.md) steps.

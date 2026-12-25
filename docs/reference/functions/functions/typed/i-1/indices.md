@@ -34,4 +34,4 @@ indices([2, 3]); // => [[[0, 0, 0], [1, 1, 1]], [[0, 1, 2], [0, 1, 2]]]
 
 ## See Also
 
-[[`meshgrid`](../m-1/meshgrid.md)](../m-1/meshgrid.md) builds grids from coordinate values.
+[`meshgrid`](../m-1/meshgrid.md) builds grids from coordinate values.

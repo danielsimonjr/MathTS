@@ -36,4 +36,4 @@ chebyshevFit([0, 0.5, 1], [1, 2, 3], 2); // => [1, 2, 0]
 
 ## See Also
 
-[`legendreFit`](../l-2/legendreFit.md) fits the `P_k` basis, [[`chebval`](chebval.md)](chebval.md) in code style.
+[`legendreFit`](../l-2/legendreFit.md) fits the `P_k` basis, [`chebval`](chebval.md).

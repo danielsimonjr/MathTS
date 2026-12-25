@@ -34,4 +34,4 @@ flip([1, 2, 3]); // => [3, 2, 1]
 
 ## See Also
 
-[[`fliplr`](fliplr.md)](fliplr.md) and [[`flipud`](flipud.md)](flipud.md) fix the axis, [[`rot90`](../r-2/rot90.md)](../r-2/rot90.md) rotates.
+[`fliplr`](fliplr.md) and [`flipud`](flipud.md) fix the axis, [`rot90`](../r-2/rot90.md) rotates.

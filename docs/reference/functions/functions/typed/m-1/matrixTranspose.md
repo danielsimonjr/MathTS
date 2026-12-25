@@ -37,4 +37,4 @@ matrixTranspose([
 
 ## See Also
 
-[[`swapaxes`](../s-3/swapaxes.md)](../s-3/swapaxes.md) exchanges any two axes.
+[`swapaxes`](../s-3/swapaxes.md) exchanges any two axes.

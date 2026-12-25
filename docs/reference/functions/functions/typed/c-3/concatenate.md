@@ -34,4 +34,4 @@ concatenate([[[1], [2]], [[3]]]); // => [[1], [2], [3]]
 
 ## See Also
 
-[[`stack`](../s-2/stack.md)](../s-2/stack.md) adds a new axis, [[`hstack`](../h-3/hstack.md)](../h-3/hstack.md)/[[`vstack`](../u-v/vstack.md)](../u-v/vstack.md) fix the axis.
+[`stack`](../s-2/stack.md) adds a new axis, [`hstack`](../h-3/hstack.md)/[`vstack`](../u-v/vstack.md) fix the axis.

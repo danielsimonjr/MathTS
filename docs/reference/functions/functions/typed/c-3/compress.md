@@ -35,4 +35,4 @@ compress([true, false, true], [1, 2, 3]); // => [1, 3]
 
 ## See Also
 
-[[`take`](../t-1/take.md)](../t-1/take.md) indexes by position.
+[`take`](../t-1/take.md) indexes by position.

@@ -33,4 +33,4 @@ reverse([1, 2, 3]); // => [3, 2, 1]
 
 ## See Also
 
-[[`flip`](../f-1/flip.md)](../f-1/flip.md) handles N-D.
+[`flip`](../f-1/flip.md) handles N-D.

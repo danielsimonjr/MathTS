@@ -39,4 +39,4 @@ legendreP(2, 0.5); // => -0.125
 
 ## See Also
 
-[[`legendre`](legendre.md)](legendre.md) returns the list form.
+[`legendre`](legendre.md) returns the list form.

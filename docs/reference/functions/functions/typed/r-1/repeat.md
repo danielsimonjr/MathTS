@@ -35,4 +35,4 @@ repeat([1, 2], 2); // => [1, 1, 2, 2]
 
 ## See Also
 
-[[`tile`](../t-1/tile.md)](../t-1/tile.md) repeats the whole array, [[`repelem`](repelem.md)](repelem.md) is the MATLAB form.
+[`tile`](../t-1/tile.md) repeats the whole array, [`repelem`](repelem.md) is the MATLAB form.

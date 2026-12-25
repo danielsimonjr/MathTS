@@ -37,4 +37,4 @@ maximize((x) => -(x[0] - 1) * (x[0] - 1), [0]); // => [1.0000000000000002]
 
 ## See Also
 
-[[`minimize`](minimize.md)](minimize.md).
+[`minimize`](minimize.md).

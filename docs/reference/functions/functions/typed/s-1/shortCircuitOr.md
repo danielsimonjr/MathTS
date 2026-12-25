@@ -36,4 +36,4 @@ shortCircuitOr(true, () => {
 
 ## See Also
 
-`arrayAny` in code style.
+`arrayAny`.

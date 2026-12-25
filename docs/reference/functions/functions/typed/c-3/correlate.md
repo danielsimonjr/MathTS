@@ -36,4 +36,4 @@ correlate([1, 2], [1, 1]); // => [1, 3, 2]
 
 ## See Also
 
-[[`convolve`](convolve.md)](convolve.md).
+[`convolve`](convolve.md).

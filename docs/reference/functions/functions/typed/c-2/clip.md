@@ -34,4 +34,4 @@ clip([1, 5, 9], 2, 8); // => [2, 5, 8]
 
 ## See Also
 
-[[`maximum`](../m-1/maximum.md)](../m-1/maximum.md) and [[`minimum`](../m-1/minimum.md)](../m-1/minimum.md) are the two-operand forms.
+[`maximum`](../m-1/maximum.md) and [`minimum`](../m-1/minimum.md) are the two-operand forms.

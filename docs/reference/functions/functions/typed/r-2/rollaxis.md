@@ -41,4 +41,4 @@ rollaxis(
 
 ## See Also
 
-[[`moveaxis`](../m-1/moveaxis.md)](../m-1/moveaxis.md) positions axes explicitly.
+[`moveaxis`](../m-1/moveaxis.md) positions axes explicitly.

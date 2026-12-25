@@ -36,4 +36,4 @@ resizeArray([1, 2, 3], [4]); // => [1, 2, 3, 1]
 
 ## See Also
 
-[[`paddata`](../p-1/paddata.md)](../p-1/paddata.md) and [[`trimdata`](../t-2/trimdata.md)](../t-2/trimdata.md) handle the MATLAB option forms.
+[`paddata`](../p-1/paddata.md) and [`trimdata`](../t-2/trimdata.md) handle the MATLAB option forms.

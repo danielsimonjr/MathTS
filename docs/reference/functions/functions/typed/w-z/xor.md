@@ -41,4 +41,4 @@ xor(1, 2); // => false
 
 ## See Also
 
-[[`xnor`](xnor.md)](xnor.md) is the negation.
+[`xnor`](xnor.md) is the negation.

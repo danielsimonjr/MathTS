@@ -36,4 +36,4 @@ gaussQuad(Math.sin, 0, Math.PI, 64); // => 2
 
 ## See Also
 
-[[`romberg`](../r-2/romberg.md)](../r-2/romberg.md) adapts instead, [`parallelGaussQuad`](../p-1/parallelGaussQuad.md) fans out.
+[`romberg`](../r-2/romberg.md) adapts instead, [`parallelGaussQuad`](../p-1/parallelGaussQuad.md) fans out.

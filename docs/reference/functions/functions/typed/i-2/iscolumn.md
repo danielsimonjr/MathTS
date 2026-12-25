@@ -33,4 +33,4 @@ iscolumn([[1], [2]]); // => true
 
 ## See Also
 
-[[`isrow`](isrow.md)](isrow.md) and [[`isvector`](isvector.md)](isvector.md).
+[`isrow`](isrow.md) and [`isvector`](isvector.md).

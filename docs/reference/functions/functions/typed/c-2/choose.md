@@ -42,4 +42,4 @@ choose(
 
 ## See Also
 
-[[`where`](../w-z/where.md)](../w-z/where.md) selects by condition instead of index.
+[`where`](../w-z/where.md) selects by condition instead of index.

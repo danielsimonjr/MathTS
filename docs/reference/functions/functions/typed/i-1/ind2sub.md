@@ -34,4 +34,4 @@ ind2sub([2, 2], 2); // => [2, 1]
 
 ## See Also
 
-[[`sub2ind`](../s-3/sub2ind.md)](../s-3/sub2ind.md) inverts it.
+[`sub2ind`](../s-3/sub2ind.md) inverts it.

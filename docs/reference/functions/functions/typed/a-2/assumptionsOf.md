@@ -39,4 +39,4 @@ assumptionsOf('x', { x: ['positive', 'integer'] }).has('integer'); // => true
 
 ## See Also
 
-[`withAssumptions`](../w-z/withAssumptions.md), [`casSimplify`](../../cas/c-1/casSimplify.md) in code style, [`fullSimplify`](../f-2/fullSimplify.md) in code style.
+[`withAssumptions`](../w-z/withAssumptions.md), [`casSimplify`](../../cas/c-1/casSimplify.md), [`fullSimplify`](../f-2/fullSimplify.md).

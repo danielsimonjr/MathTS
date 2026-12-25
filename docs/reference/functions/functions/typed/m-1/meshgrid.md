@@ -34,4 +34,4 @@ meshgrid([1, 2], [3, 4]); // => [[[1, 2], [1, 2]], [[3, 3], [4, 4]]]
 
 ## See Also
 
-[[`ndgrid`](../n-1/ndgrid.md)](../n-1/ndgrid.md) always uses matrix `'ij'` order, [[`fromfunction`](../f-2/fromfunction.md)](../f-2/fromfunction.md) builds grids from a function.
+[`ndgrid`](../n-1/ndgrid.md) always uses matrix `'ij'` order, [`fromfunction`](../f-2/fromfunction.md) builds grids from a function.

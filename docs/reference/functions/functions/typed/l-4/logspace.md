@@ -34,4 +34,4 @@ logspace(1, 3, 3); // => [10, 100, 1000]
 
 ## See Also
 
-[[`linspace`](../l-3/linspace.md)](../l-3/linspace.md) spaces linearly, [[`geomspace`](../g/geomspace.md)](../g/geomspace.md) gives the endpoints directly.
+[`linspace`](../l-3/linspace.md) spaces linearly, [`geomspace`](../g/geomspace.md) gives the endpoints directly.

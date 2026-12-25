@@ -40,4 +40,4 @@ hermint([1, 2, 3]); // => [1, 0.5, 0.5, 0.5]
 
 ## See Also
 
-[[`hermadd`](../h-1/hermadd.md)](../h-1/hermadd.md), [[`hermsub`](hermsub.md)](hermsub.md), [[`hermmulx`](hermmulx.md)](hermmulx.md), [[`hermmul`](hermmul.md)](hermmul.md) of the same series family.
+[`hermadd`](../h-1/hermadd.md), [`hermsub`](hermsub.md), [`hermmulx`](hermmulx.md), [`hermmul`](hermmul.md) of the same series family.

@@ -35,4 +35,4 @@ powerfit([1, 2], [1, 4]); // => [1, 2]
 
 ## See Also
 
-[[`expfit`](../e-1/expfit.md)](../e-1/expfit.md).
+[`expfit`](../e-1/expfit.md).

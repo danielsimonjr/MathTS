@@ -34,4 +34,4 @@ nanToNum([NaN, Infinity, -Infinity]); // => [0, 1.7976931348623157e+308, -1.7976
 
 ## See Also
 
-[[`fmax`](../f-1/fmax.md)](../f-1/fmax.md) and [[`fmin`](../f-1/fmin.md)](../f-1/fmin.md) skip `NaN` pairwise.
+[`fmax`](../f-1/fmax.md) and [`fmin`](../f-1/fmin.md) skip `NaN` pairwise.

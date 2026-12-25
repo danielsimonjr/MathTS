@@ -34,4 +34,4 @@ empty([1, 3]); // => [[0, 0, 0]]
 
 ## See Also
 
-[[`full`](../f-2/full.md)](../f-2/full.md) fills a chosen value instead, [`emptyLike`](emptyLike.md) reads the shape from another array.
+[`full`](../f-2/full.md) fills a chosen value instead, [`emptyLike`](emptyLike.md) reads the shape from another array.

@@ -57,4 +57,4 @@ Asynchronous 1-D convolution with opt-in WebGPU FFT acceleration for large input
 
 ## See Also
 
-[[`convolve`](convolve.md)](convolve.md) stays synchronous.
+[`convolve`](convolve.md) stays synchronous.

@@ -44,4 +44,4 @@ hlookup(
 
 ## See Also
 
-[[`vlookup`](../u-v/vlookup.md)](../u-v/vlookup.md) searches the first column.
+[`vlookup`](../u-v/vlookup.md) searches the first column.

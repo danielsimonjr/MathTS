@@ -36,4 +36,4 @@ ChebyshevU(2, 0.5); // => 0
 
 ## See Also
 
-[`chebyshevU`](../c-1/ChebyshevU.md), [[`eval_chebyu`](../e-1/eval_chebyu.md)](../e-1/eval_chebyu.md), and [`Ucheb`](../u-v/Ucheb.md).
+[`chebyshevU`](../c-1/ChebyshevU.md), [`eval_chebyu`](../e-1/eval_chebyu.md), and [`Ucheb`](../u-v/Ucheb.md).

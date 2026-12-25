@@ -39,4 +39,4 @@ expand('(x+y)*(x-y)'); // => 'x^2 - y^2'
 
 ## See Also
 
-[[`collect`](../c-3/collect.md)](../c-3/collect.md) groups terms by a variable, and [[`factor`](../f-1/factor.md)](../f-1/factor.md) factors instead of expanding.
+[`collect`](../c-3/collect.md) groups terms by a variable, and [`factor`](../f-1/factor.md) factors instead of expanding.

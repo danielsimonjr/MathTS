@@ -39,4 +39,4 @@ collect('a*x^2 + b*x^2 + c*x', 'x'); // => '(a + b)*x^2 + c*x'
 
 ## See Also
 
-[[`expand`](../e-1/expand.md)](../e-1/expand.md) distributes before collecting, and [`fullSimplify`](../f-2/fullSimplify.md) runs a full simplification pass.
+[`expand`](../e-1/expand.md) distributes before collecting, and [`fullSimplify`](../f-2/fullSimplify.md) runs a full simplification pass.

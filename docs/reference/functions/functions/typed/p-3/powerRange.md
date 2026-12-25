@@ -34,4 +34,4 @@ powerRange(1, 2, 3); // => [1]
 
 ## See Also
 
-[[`subdivide`](../s-3/subdivide.md)](../s-3/subdivide.md) spaces linearly.
+[`subdivide`](../s-3/subdivide.md) spaces linearly.

@@ -37,4 +37,4 @@ betaln(2, 3); // => -2.4849066497879977
 
 ## See Also
 
-[[`binom`](binom.md)](binom.md) for the algebraic form.
+[`binom`](binom.md) for the algebraic form.

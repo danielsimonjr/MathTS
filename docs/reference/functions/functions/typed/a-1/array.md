@@ -38,4 +38,4 @@ array([
 
 ## See Also
 
-[[`asarray`](../a-2/asarray.md)](../a-2/asarray.md) avoids the copy for a plain array, [`copyArray`](../c-3/copyArray.md) deep-copies.
+[`asarray`](../a-2/asarray.md) avoids the copy for a plain array, [`copyArray`](../c-3/copyArray.md) deep-copies.

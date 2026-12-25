@@ -37,4 +37,4 @@ arange(0, 1, 0.25); // => [0, 0.25, 0.5, 0.75]
 
 ## See Also
 
-[[`linspace`](../l-3/linspace.md)](../l-3/linspace.md) fixes the sample count instead of the step.
+[`linspace`](../l-3/linspace.md) fixes the sample count instead of the step.

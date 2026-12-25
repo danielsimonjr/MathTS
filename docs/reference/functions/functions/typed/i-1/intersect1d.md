@@ -33,4 +33,4 @@ intersect1d([1, 2, 3], [2, 3, 4]); // => [2, 3]
 
 ## See Also
 
-[[`union1d`](../u-v/union1d.md)](../u-v/union1d.md) and [[`setdiff`](../s-1/setdiff.md)](../s-1/setdiff.md).
+[`union1d`](../u-v/union1d.md) and [`setdiff`](../s-1/setdiff.md).

@@ -37,4 +37,4 @@ polygrid2d([0, 1], [0, 1], [[1]]); // => [[1, 1], [1, 1]]
 
 ## See Also
 
-[[`polyval2d`](../p-3/polyval2d.md)](../p-3/polyval2d.md) evaluates paired points.
+[`polyval2d`](../p-3/polyval2d.md) evaluates paired points.

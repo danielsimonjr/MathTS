@@ -35,4 +35,4 @@ cancel('6/4'); // => '3/2'
 
 ## See Also
 
-[[`together`](../t-1/together.md)](../t-1/together.md) is the inverse direction, [[`factor`](../f-1/factor.md)](../f-1/factor.md) factors an expression.
+[`together`](../t-1/together.md) is the inverse direction, [`factor`](../f-1/factor.md) factors an expression.

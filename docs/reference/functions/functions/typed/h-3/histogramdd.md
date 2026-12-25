@@ -41,4 +41,4 @@ histogramdd(
 
 ## See Also
 
-[[`histogram2d`](histogram2d.md)](histogram2d.md) is the 2-D special case.
+[`histogram2d`](histogram2d.md) is the 2-D special case.

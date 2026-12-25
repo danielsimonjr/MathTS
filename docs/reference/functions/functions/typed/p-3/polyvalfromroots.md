@@ -37,4 +37,4 @@ polyvalfromroots(2, [1, 2]); // => 0
 
 ## See Also
 
-[[`polyroots`](polyroots.md)](polyroots.md) inverts the relation.
+[`polyroots`](polyroots.md) inverts the relation.

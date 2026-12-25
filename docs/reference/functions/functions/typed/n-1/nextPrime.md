@@ -38,4 +38,4 @@ nextPrime(7); // => 11
 
 ## See Also
 
-[[`prime`](../p-3/prime.md)](../p-3/prime.md) indexes, [`isPrime`](../i-1/isPrime.md) tests.
+[`prime`](../p-3/prime.md) indexes, [`isPrime`](../i-1/isPrime.md) tests.

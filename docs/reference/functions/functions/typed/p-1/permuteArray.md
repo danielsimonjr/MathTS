@@ -41,4 +41,4 @@ permuteArray(
 
 ## See Also
 
-[[`ipermute`](../i-1/ipermute.md)](../i-1/ipermute.md) inverts the permutation.
+[`ipermute`](../i-1/ipermute.md) inverts the permutation.

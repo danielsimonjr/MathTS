@@ -35,4 +35,4 @@ coefficientList([2, 3, 0, 0]); // => [2, 3]
 
 ## See Also
 
-[[`degree`](../d-1/degree.md)](../d-1/degree.md) reports the polynomial degree.
+[`degree`](../d-1/degree.md) reports the polynomial degree.

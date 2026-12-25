@@ -39,4 +39,4 @@ ReIm(5); // => [5, 0]
 
 ## See Also
 
-[[`re`](re.md)](re.md) and [[`im`](../i-1/im.md)](../i-1/im.md) read one part each.
+[`re`](re.md) and [`im`](../i-1/im.md) read one part each.

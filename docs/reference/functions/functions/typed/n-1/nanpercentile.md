@@ -33,4 +33,4 @@ nanpercentile([1, NaN, 3], 50); // => 2
 
 ## See Also
 
-[[`percentile`](../p-1/percentile.md)](../p-1/percentile.md) keeps `NaN`.
+[`percentile`](../p-1/percentile.md) keeps `NaN`.

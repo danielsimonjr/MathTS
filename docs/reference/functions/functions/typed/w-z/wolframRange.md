@@ -35,4 +35,4 @@ wolframRange(4); // => [1, 2, 3, 4]
 
 ## See Also
 
-[[`subdivide`](../s-3/subdivide.md)](../s-3/subdivide.md).
+[`subdivide`](../s-3/subdivide.md).

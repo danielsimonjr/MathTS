@@ -34,4 +34,4 @@ ismembertol([1, 1.1], [1], 0.01); // => [true, false]
 
 ## See Also
 
-[[`ismember`](ismember.md)](ismember.md) is exact.
+[`ismember`](ismember.md) is exact.

@@ -33,4 +33,4 @@ setSize([1, 2, 2]); // => 3
 
 ## See Also
 
-[[`numunique`](../n-2/numunique.md)](../n-2/numunique.md) counts distinct values.
+[`numunique`](../n-2/numunique.md) counts distinct values.

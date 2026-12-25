@@ -35,4 +35,4 @@ atleast1d(5); // => [5]
 
 ## See Also
 
-[[`atleast2d`](atleast2d.md)](atleast2d.md) and [[`atleast3d`](atleast3d.md)](atleast3d.md) promote further.
+[`atleast2d`](atleast2d.md) and [`atleast3d`](atleast3d.md) promote further.

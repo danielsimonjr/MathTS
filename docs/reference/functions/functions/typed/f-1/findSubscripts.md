@@ -34,4 +34,4 @@ findSubscripts([0, 5, 0, 7]); // => { coords: [[1, 3]], rows: [0, 0], cols: [1, 
 
 ## See Also
 
-[[`nonzero`](../n-1/nonzero.md)](../n-1/nonzero.md) returns only the coordinates.
+[`nonzero`](../n-1/nonzero.md) returns only the coordinates.

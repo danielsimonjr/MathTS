@@ -34,4 +34,4 @@ allclose([1.0, 2.0], [1.0, 2.0000000001]); // => true
 
 ## See Also
 
-[[`isclose`](../i-1/isclose.md)](../i-1/isclose.md) returns the element-wise booleans.
+[`isclose`](../i-1/isclose.md) returns the element-wise booleans.

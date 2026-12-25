@@ -36,4 +36,4 @@ lagdiv([1, 2, 3], [0, 1]); // => {quotient: [5, 1.5], remainder: [-0.5]}
 
 ## See Also
 
-[[`lagadd`](lagadd.md)](lagadd.md), [[`lagsub`](lagsub.md)](lagsub.md), [[`lagmulx`](lagmulx.md)](lagmulx.md), [[`lagmul`](lagmul.md)](lagmul.md) of the same series family.
+[`lagadd`](lagadd.md), [`lagsub`](lagsub.md), [`lagmulx`](lagmulx.md), [`lagmul`](lagmul.md) of the same series family.

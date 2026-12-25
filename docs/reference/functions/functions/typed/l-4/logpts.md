@@ -34,4 +34,4 @@ logpts(1, 10, 3); // => [1, 3.1622776601683795, 10]
 
 ## See Also
 
-[[`geomspace`](../g/geomspace.md)](../g/geomspace.md) is the NumPy spelling of the same idea.
+[`geomspace`](../g/geomspace.md) is the NumPy spelling of the same idea.

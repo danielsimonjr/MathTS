@@ -33,4 +33,4 @@ isposinf([Infinity, 1]); // => [true, false]
 
 ## See Also
 
-[[`isneginf`](isneginf.md)](isneginf.md) tests `-Infinity`, [`nanToNum`](../n-1/nanToNum.md) replaces non-finite values.
+[`isneginf`](isneginf.md) tests `-Infinity`, [`nanToNum`](../n-1/nanToNum.md) replaces non-finite values.

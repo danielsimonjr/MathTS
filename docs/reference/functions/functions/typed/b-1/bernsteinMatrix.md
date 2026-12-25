@@ -37,4 +37,4 @@ bernsteinMatrix(2, [0.5]); // => [[0.25, 0.5, 0.25]]
 
 ## See Also
 
-[[`bernstein`](bernstein.md)](bernstein.md) for one basis.
+[`bernstein`](bernstein.md) for one basis.

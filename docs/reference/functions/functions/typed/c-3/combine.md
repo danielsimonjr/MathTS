@@ -39,4 +39,4 @@ combine('2*sin(x)*cos(x)', 'sincos'); // => 'sin(2*x)'
 
 ## See Also
 
-[[`rewrite`](../r-1/rewrite.md)](../r-1/rewrite.md) converts to a target family, and [`trigReduce`](../t-1/trigReduce.md) is the product-to-sum special case.
+[`rewrite`](../r-1/rewrite.md) converts to a target family, and [`trigReduce`](../t-1/trigReduce.md) is the product-to-sum special case.

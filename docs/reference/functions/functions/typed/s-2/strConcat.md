@@ -33,4 +33,4 @@ strConcat('a', 'b'); // => 'ab'
 
 ## See Also
 
-[[`substr`](../s-3/substr.md)](../s-3/substr.md) and [[`search`](../s-1/search.md)](../s-1/search.md) navigate strings.
+[`substr`](../s-3/substr.md) and [`search`](../s-1/search.md) navigate strings.

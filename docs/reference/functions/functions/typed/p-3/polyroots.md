@@ -35,4 +35,4 @@ polyroots([-1, 0, 1]).map((c) => c.im); // => [0, 0]
 
 ## See Also
 
-[[`roots`](../r-2/roots.md)](../r-2/roots.md) is the MATLAB-spelled form.
+[`roots`](../r-2/roots.md) is the MATLAB-spelled form.

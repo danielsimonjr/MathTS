@@ -34,4 +34,4 @@ nanquantile([1, 2, 3], 0.5); // => 2
 
 ## See Also
 
-[[`nanpercentile`](nanpercentile.md)](nanpercentile.md) works in percent.
+[`nanpercentile`](nanpercentile.md) works in percent.

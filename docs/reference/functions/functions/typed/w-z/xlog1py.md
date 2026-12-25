@@ -37,4 +37,4 @@ xlog1py(2, 3); // => 2.772588722239781
 
 ## See Also
 
-[[`xlogy`](xlogy.md)](xlogy.md).
+[`xlogy`](xlogy.md).

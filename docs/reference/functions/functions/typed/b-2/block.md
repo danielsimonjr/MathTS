@@ -37,4 +37,4 @@ block([
 
 ## See Also
 
-[[`concatenate`](../c-3/concatenate.md)](../c-3/concatenate.md) joins along one axis, [[`hstack`](../h-3/hstack.md)](../h-3/hstack.md) and [[`vstack`](../u-v/vstack.md)](../u-v/vstack.md) fix the axis.
+[`concatenate`](../c-3/concatenate.md) joins along one axis, [`hstack`](../h-3/hstack.md) and [`vstack`](../u-v/vstack.md) fix the axis.

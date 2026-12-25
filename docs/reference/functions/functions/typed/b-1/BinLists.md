@@ -36,4 +36,4 @@ BinLists([1, 2, 3, 4, 5], [0, 6, 2]); // => [[1], [2, 3], [4, 5]]
 
 ## See Also
 
-[[`digitize`](../d-1/digitize.md)](../d-1/digitize.md) classifies, [[`bincount`](bincount.md)](bincount.md) counts integer labels.
+[`digitize`](../d-1/digitize.md) classifies, [`bincount`](bincount.md) counts integer labels.

@@ -34,4 +34,4 @@ resultant([1, 0, 1], [1, 1]); // => 2
 
 ## See Also
 
-[[`discriminant`](../d-1/discriminant.md)](../d-1/discriminant.md) is the special case against the derivative.
+[`discriminant`](../d-1/discriminant.md) is the special case against the derivative.

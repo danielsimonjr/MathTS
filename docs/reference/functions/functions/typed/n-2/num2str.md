@@ -34,4 +34,4 @@ num2str(3.14); // => '3.14'
 
 ## See Also
 
-[[`str2num`](../s-2/str2num.md)](../s-2/str2num.md) is the inverse conversion.
+[`str2num`](../s-2/str2num.md) is the inverse conversion.

@@ -35,4 +35,4 @@ expit(2); // => 0.8807970779778823
 
 ## See Also
 
-[[`logit`](../l-4/logit.md)](../l-4/logit.md) is the inverse.
+[`logit`](../l-4/logit.md) is the inverse.

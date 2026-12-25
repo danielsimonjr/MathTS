@@ -33,4 +33,4 @@ iscomplex([new Complex(1, 1), 4]); // => [true, false]
 
 ## See Also
 
-[[`isreal`](isreal.md)](isreal.md) is the complement, [[`iscomplexobj`](iscomplexobj.md)](iscomplexobj.md) ignores the imaginary part.
+[`isreal`](isreal.md) is the complement, [`iscomplexobj`](iscomplexobj.md) ignores the imaginary part.

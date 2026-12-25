@@ -40,4 +40,4 @@ permuteDims(
 
 ## See Also
 
-[`permuteArray`](permuteArray.md) is the MATLAB-spelled variant, [[`swapaxes`](../s-3/swapaxes.md)](../s-3/swapaxes.md) exchanges two axes.
+[`permuteArray`](permuteArray.md) is the MATLAB-spelled variant, [`swapaxes`](../s-3/swapaxes.md) exchanges two axes.

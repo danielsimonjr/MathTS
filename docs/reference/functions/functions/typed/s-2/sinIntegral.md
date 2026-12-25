@@ -35,4 +35,4 @@ sinIntegral(0); // => 0
 
 ## See Also
 
-[[`ssinint`](ssinint.md)](ssinint.md) shifts by `pi/2`.
+[`ssinint`](ssinint.md) shifts by `pi/2`.

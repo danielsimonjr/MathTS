@@ -35,4 +35,4 @@ arrayLength([1, 2, 3]); // => 3
 
 ## See Also
 
-[[`ndims`](../n-1/ndims.md)](../n-1/ndims.md) counts dimensions, [[`isempty`](../i-2/isempty.md)](../i-2/isempty.md) tests emptiness.
+[`ndims`](../n-1/ndims.md) counts dimensions, [`isempty`](../i-2/isempty.md) tests emptiness.

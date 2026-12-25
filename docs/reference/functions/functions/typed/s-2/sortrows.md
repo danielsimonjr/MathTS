@@ -37,4 +37,4 @@ sortrows([
 
 ## See Also
 
-[[`csort`](../c-4/csort.md)](../c-4/csort.md) and [[`rsort`](../r-2/rsort.md)](../r-2/rsort.md) sort one axis.
+[`csort`](../c-4/csort.md) and [`rsort`](../r-2/rsort.md) sort one axis.

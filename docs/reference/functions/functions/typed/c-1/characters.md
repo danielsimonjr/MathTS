@@ -33,4 +33,4 @@ characters('abc'); // => ['a', 'b', 'c']
 
 ## See Also
 
-[[`str2vec`](../s-2/str2vec.md)](../s-2/str2vec.md) gives the codes.
+[`str2vec`](../s-2/str2vec.md) gives the codes.

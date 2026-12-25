@@ -36,4 +36,4 @@ chebsub([1, 2, 3], [3, 2, 1]); // => [-2, 0, 2]
 
 ## See Also
 
-[[`chebadd`](../c-1/chebadd.md)](../c-1/chebadd.md), [[`chebmulx`](chebmulx.md)](chebmulx.md), [[`chebmul`](chebmul.md)](chebmul.md), [[`chebdiv`](../c-1/chebdiv.md)](../c-1/chebdiv.md) of the same series family.
+[`chebadd`](../c-1/chebadd.md), [`chebmulx`](chebmulx.md), [`chebmul`](chebmul.md), [`chebdiv`](../c-1/chebdiv.md) of the same series family.

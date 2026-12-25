@@ -38,4 +38,4 @@ dct([1, 2, 3]); // => [3.464101615137755, -1.4142135623730943, -1.45038928587788
 
 ## See Also
 
-[[`idct`](../i-1/idct.md)](../i-1/idct.md) inverts, [[`dst`](dst.md)](dst.md) is the sine twin.
+[`idct`](../i-1/idct.md) inverts, [`dst`](dst.md) is the sine twin.

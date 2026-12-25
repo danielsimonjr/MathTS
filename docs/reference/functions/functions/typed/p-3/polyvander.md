@@ -37,4 +37,4 @@ polyvander([1, 2], 2); // => [[1, 1, 1], [1, 2, 4]]
 
 ## See Also
 
-[[`polyvander2d`](polyvander2d.md)](polyvander2d.md) and [[`polyvander3d`](polyvander3d.md)](polyvander3d.md) expand the product basis.
+[`polyvander2d`](polyvander2d.md) and [`polyvander3d`](polyvander3d.md) expand the product basis.

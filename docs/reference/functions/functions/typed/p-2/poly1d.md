@@ -33,4 +33,4 @@ poly1d([1, 2]).coeffs; // => [1, 2]
 
 ## See Also
 
-[[`polyfit`](polyFit.md)](polyFit.md) builds coefficients directly.
+[`polyfit`](polyFit.md) builds coefficients directly.

@@ -42,4 +42,4 @@ curvefit((a, x) => a[0] * Math.exp(a[1] * x), [1, 1], [0, 1], [1, 2]); // => [1,
 
 ## See Also
 
-[[`expfit`](../e-1/expfit.md)](../e-1/expfit.md), [[`logfit`](../l-4/logfit.md)](../l-4/logfit.md), and [[`powerfit`](../p-3/powerfit.md)](../p-3/powerfit.md) are the fixed models.
+[`expfit`](../e-1/expfit.md), [`logfit`](../l-4/logfit.md), and [`powerfit`](../p-3/powerfit.md) are the fixed models.

@@ -36,4 +36,4 @@ print('$0 and $1', ['apples', 'bananas']); // => 'apples and bananas'
 
 ## See Also
 
-[[`format`](../f-1/format.md)](../f-1/format.md) renders a single value.
+[`format`](../f-1/format.md) renders a single value.

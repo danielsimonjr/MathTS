@@ -36,4 +36,4 @@ issortedrows([
 
 ## See Also
 
-[[`sortrows`](../s-2/sortrows.md)](../s-2/sortrows.md).
+[`sortrows`](../s-2/sortrows.md).

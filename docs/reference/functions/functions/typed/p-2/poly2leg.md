@@ -35,4 +35,4 @@ poly2leg([0, 1, 2]); // => [0.6666666666666666, 1, 1.3333333333333333]
 
 ## See Also
 
-[[`legadd`](../l-2/legadd.md)](../l-2/legadd.md), [[`legsub`](../l-2/legsub.md)](../l-2/legsub.md), [[`legmulx`](../l-2/legmulx.md)](../l-2/legmulx.md), [[`legmul`](../l-2/legmul.md)](../l-2/legmul.md) of the same series family.
+[`legadd`](../l-2/legadd.md), [`legsub`](../l-2/legsub.md), [`legmulx`](../l-2/legmulx.md), [`legmul`](../l-2/legmul.md) of the same series family.

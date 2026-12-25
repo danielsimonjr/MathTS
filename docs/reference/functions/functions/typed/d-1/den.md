@@ -36,4 +36,4 @@ den(new Fraction(22, 7)).valueOf(); // => 7n
 
 ## See Also
 
-[[`num`](../n-2/num.md)](../n-2/num.md) gives the numerator.
+[`num`](../n-2/num.md) gives the numerator.

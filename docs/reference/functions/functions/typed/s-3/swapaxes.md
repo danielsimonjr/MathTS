@@ -41,4 +41,4 @@ swapaxes(
 
 ## See Also
 
-[[`moveaxis`](../m-1/moveaxis.md)](../m-1/moveaxis.md) repositions axes without permuting all.
+[`moveaxis`](../m-1/moveaxis.md) repositions axes without permuting all.

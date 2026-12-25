@@ -33,4 +33,4 @@ uniqueValues([2, 1, 2]); // => [1, 2]
 
 ## See Also
 
-[[`unique`](unique.md)](unique.md).
+[`unique`](unique.md).

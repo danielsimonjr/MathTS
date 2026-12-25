@@ -44,4 +44,4 @@ putAlongAxis(
 
 ## See Also
 
-[[`put`](put.md)](put.md) writes flat positions, [`takeAlongAxis`](../t-1/takeAlongAxis.md) reads.
+[`put`](put.md) writes flat positions, [`takeAlongAxis`](../t-1/takeAlongAxis.md) reads.

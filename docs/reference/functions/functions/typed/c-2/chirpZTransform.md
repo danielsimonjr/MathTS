@@ -37,4 +37,4 @@ chirpZTransform([1, 2, 3], 4).re.length; // => 4
 
 ## See Also
 
-[[`goertzel`](../g/goertzel.md)](../g/goertzel.md) is the single-bin form.
+[`goertzel`](../g/goertzel.md) is the single-bin form.

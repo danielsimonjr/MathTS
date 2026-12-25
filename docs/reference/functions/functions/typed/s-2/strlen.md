@@ -33,4 +33,4 @@ strlen('abc'); // => 3
 
 ## See Also
 
-[[`substr`](../s-3/substr.md)](../s-3/substr.md) reads a slice of the string.
+[`substr`](../s-3/substr.md) reads a slice of the string.

@@ -35,4 +35,4 @@ trimZeros([0, 1, 2, 0]); // => [1, 2]
 
 ## See Also
 
-[[`trimdata`](trimdata.md)](trimdata.md) trims to a length instead.
+[`trimdata`](trimdata.md) trims to a length instead.

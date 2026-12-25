@@ -44,4 +44,4 @@ trapz(
 
 ## See Also
 
-[[`simpson`](../s-2/simpson.md)](../s-2/simpson.md) is the higher-order rule, [[`nintegrate`](../n-1/nintegrate.md)](../n-1/nintegrate.md) is the callable form.
+[`simpson`](../s-2/simpson.md) is the higher-order rule, [`nintegrate`](../n-1/nintegrate.md) is the callable form.

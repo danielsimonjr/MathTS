@@ -35,4 +35,4 @@ catalan(5); // => 42
 
 ## See Also
 
-[[`composition`](../c-3/composition.md)](../c-3/composition.md) counts ordered decompositions.
+[`composition`](../c-3/composition.md) counts ordered decompositions.

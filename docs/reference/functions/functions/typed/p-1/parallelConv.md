@@ -38,4 +38,4 @@ Parallel 1-D convolution by the convolution theorem: `conv(x, h) = IFFT(FFT(x) *
 
 ## See Also
 
-[[`convolve`](../c-3/convolve.md)](../c-3/convolve.md).
+[`convolve`](../c-3/convolve.md).

@@ -38,4 +38,4 @@ nintegrate((x) => x * x, 0, 1); // => 0.3333333333333323
 
 ## See Also
 
-[[`simpson`](../s-2/simpson.md)](../s-2/simpson.md) and [`gaussQuad`](../g/gaussQuad.md) pick the rule explicitly.
+[`simpson`](../s-2/simpson.md) and [`gaussQuad`](../g/gaussQuad.md) pick the rule explicitly.

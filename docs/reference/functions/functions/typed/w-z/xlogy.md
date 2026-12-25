@@ -37,4 +37,4 @@ xlogy(2, 3); // => 2.197224577336219
 
 ## See Also
 
-[[`xlog1py`](xlog1py.md)](xlog1py.md) shifts the log argument.
+[`xlog1py`](xlog1py.md) shifts the log argument.

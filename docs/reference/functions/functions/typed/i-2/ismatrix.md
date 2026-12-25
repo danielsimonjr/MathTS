@@ -35,4 +35,4 @@ ismatrix([1, 2]); // => true
 
 ## See Also
 
-[[`isvector`](isvector.md)](isvector.md) and [[`isscalar`](isscalar.md)](isscalar.md).
+[`isvector`](isvector.md) and [`isscalar`](isscalar.md).

@@ -35,4 +35,4 @@ broadcastTo([1, 2], [2, 2]); // => [[1, 2], [1, 2]]
 
 ## See Also
 
-[`broadcastShapes`](broadcastShapes.md) computes the target, [[`bsxfun`](bsxfun.md)](bsxfun.md) broadcasts through a function.
+[`broadcastShapes`](broadcastShapes.md) computes the target, [`bsxfun`](bsxfun.md) broadcasts through a function.

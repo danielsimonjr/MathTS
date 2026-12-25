@@ -47,4 +47,4 @@ hermeval3d(1, 2, 3, [
 
 ## See Also
 
-[[`hermeadd`](../h-1/hermeadd.md)](../h-1/hermeadd.md), [[`hermesub`](../h-1/hermesub.md)](../h-1/hermesub.md), [[`hermemulx`](../h-1/hermemulx.md)](../h-1/hermemulx.md), [[`hermemul`](../h-1/hermemul.md)](../h-1/hermemul.md) of the same series family.
+[`hermeadd`](../h-1/hermeadd.md), [`hermesub`](../h-1/hermesub.md), [`hermemulx`](../h-1/hermemulx.md), [`hermemul`](../h-1/hermemul.md) of the same series family.

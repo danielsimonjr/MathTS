@@ -34,4 +34,4 @@ nonzero([0, 1, 0, 2]); // => [[1, 3]]
 
 ## See Also
 
-[[`where`](../w-z/where.md)](../w-z/where.md) combines indices with values, [`findSubscripts`](../f-1/findSubscripts.md) is the MATLAB-shaped form.
+[`where`](../w-z/where.md) combines indices with values, [`findSubscripts`](../f-1/findSubscripts.md) is the MATLAB-shaped form.

@@ -37,4 +37,4 @@ where([true, false, true]); // => [[0, 2]]
 
 ## See Also
 
-[[`select`](../s-1/select.md)](../s-1/select.md) chains several conditions, [[`nonzero`](../n-1/nonzero.md)](../n-1/nonzero.md) gives indices only.
+[`select`](../s-1/select.md) chains several conditions, [`nonzero`](../n-1/nonzero.md) gives indices only.

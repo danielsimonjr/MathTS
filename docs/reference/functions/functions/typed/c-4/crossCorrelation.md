@@ -35,4 +35,4 @@ crossCorrelation([1, 2], [1, 0]); // => [0, 1, 2]
 
 ## See Also
 
-[[`correlate`](../c-3/correlate.md)](../c-3/correlate.md).
+[`correlate`](../c-3/correlate.md).

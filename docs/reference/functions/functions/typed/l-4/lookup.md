@@ -34,4 +34,4 @@ lookup(2, [1, 2, 3], [10, 20, 30]); // => [20]
 
 ## See Also
 
-[[`match`](../m-1/match.md)](../m-1/match.md) gives positions only.
+[`match`](../m-1/match.md) gives positions only.

@@ -42,4 +42,4 @@ arrayPiecewise(
 
 ## See Also
 
-[[`where`](../w-z/where.md)](../w-z/where.md) is the two-way selection.
+[`where`](../w-z/where.md) is the two-way selection.

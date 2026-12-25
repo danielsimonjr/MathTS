@@ -33,4 +33,4 @@ setUnion([1, 2], [2, 3]); // => [1, 2, 3]
 
 ## See Also
 
-[[`union`](../u-v/union.md)](../u-v/union.md).
+[`union`](../u-v/union.md).

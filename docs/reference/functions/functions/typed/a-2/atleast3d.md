@@ -35,4 +35,4 @@ atleast3d([1, 2]); // => [[[1], [2]]]
 
 ## See Also
 
-[[`atleast1d`](atleast1d.md)](atleast1d.md) and [[`atleast2d`](atleast2d.md)](atleast2d.md).
+[`atleast1d`](atleast1d.md) and [`atleast2d`](atleast2d.md).

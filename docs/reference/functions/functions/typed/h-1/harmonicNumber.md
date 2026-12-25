@@ -36,4 +36,4 @@ harmonicNumber(4); // => 2.083333333333333
 
 ## See Also
 
-[[`partitions`](../p-1/partitions.md)](../p-1/partitions.md) counts decompositions.
+[`partitions`](../p-1/partitions.md) counts decompositions.

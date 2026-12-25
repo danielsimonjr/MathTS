@@ -35,4 +35,4 @@ polysub([3, 4], [1, 2]); // => [2, 2]
 
 ## See Also
 
-[[`polyadd`](../p-2/polyadd.md)](../p-2/polyadd.md) adds (from the CAS layer), [[`polymul`](../p-2/polymul.md)](../p-2/polymul.md) multiplies.
+[`polyadd`](../p-2/polyadd.md) adds (from the CAS layer), [`polymul`](../p-2/polymul.md) multiplies.

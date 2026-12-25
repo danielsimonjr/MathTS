@@ -34,4 +34,4 @@ expandDims([1, 2], 0); // => [[1, 2]]
 
 ## See Also
 
-[`squeezeAxis`](../s-2/squeezeAxis.md) removes length-1 axes, [[`atleast2d`](../a-2/atleast2d.md)](../a-2/atleast2d.md) promotes to 2-D.
+[`squeezeAxis`](../s-2/squeezeAxis.md) removes length-1 axes, [`atleast2d`](../a-2/atleast2d.md) promotes to 2-D.

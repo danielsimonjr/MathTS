@@ -34,4 +34,4 @@ prependTo([1, 2], 0); // => [0, 1, 2]
 
 ## See Also
 
-[[`prepend`](prepend.md)](prepend.md).
+[`prepend`](prepend.md).

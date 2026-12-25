@@ -36,4 +36,4 @@ polyadd([1, 2], [3, 4, 5]); // => [4, 6, 5]
 
 ## See Also
 
-[[`polymul`](polymul.md)](polymul.md) multiplies with the same convention, [[`polyder`](polyder.md)](polyder.md) differentiates.
+[`polymul`](polymul.md) multiplies with the same convention, [`polyder`](polyder.md) differentiates.

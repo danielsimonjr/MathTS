@@ -36,4 +36,4 @@ fullSimplify('sin(x)^2 + cos(x)^2'); // => '1'
 
 ## See Also
 
-[`casSimplify`](../../cas/c-1/casSimplify.md) in code style, [[`factor`](../f-1/factor.md)](../f-1/factor.md) factors polynomials, [`powerExpand`](../p-3/powerExpand.md) expands powers.
+[`casSimplify`](../../cas/c-1/casSimplify.md), [`factor`](../f-1/factor.md) factors polynomials, [`powerExpand`](../p-3/powerExpand.md) expands powers.

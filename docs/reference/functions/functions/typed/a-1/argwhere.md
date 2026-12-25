@@ -36,4 +36,4 @@ argwhere([
 
 ## See Also
 
-[[`nonzero`](../n-1/nonzero.md)](../n-1/nonzero.md) gives per-axis index arrays.
+[`nonzero`](../n-1/nonzero.md) gives per-axis index arrays.

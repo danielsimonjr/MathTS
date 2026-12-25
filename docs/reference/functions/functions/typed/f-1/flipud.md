@@ -36,4 +36,4 @@ flipud([
 
 ## See Also
 
-[[`fliplr`](fliplr.md)](fliplr.md) reverses axis 1.
+[`fliplr`](fliplr.md) reverses axis 1.

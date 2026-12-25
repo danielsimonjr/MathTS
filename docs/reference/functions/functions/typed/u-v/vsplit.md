@@ -39,4 +39,4 @@ vsplit(
 
 ## See Also
 
-[[`hsplit`](../h-3/hsplit.md)](../h-3/hsplit.md) splits columns, [[`dsplit`](../d-1/dsplit.md)](../d-1/dsplit.md) splits depth.
+[`hsplit`](../h-3/hsplit.md) splits columns, [`dsplit`](../d-1/dsplit.md) splits depth.

@@ -35,4 +35,4 @@ arraySplit([1, 2, 3, 4], 2); // => [[1, 2], [3, 4]]
 
 ## See Also
 
-[`splitArray`](../s-2/splitArray.md) requires an even division, [[`unstack`](../u-v/unstack.md)](../u-v/unstack.md) removes the axis.
+[`splitArray`](../s-2/splitArray.md) requires an even division, [`unstack`](../u-v/unstack.md) removes the axis.

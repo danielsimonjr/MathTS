@@ -34,4 +34,4 @@ nullish(0, 5); // => 0
 
 ## See Also
 
-[[`or`](../o/or.md)](../o/or.md) treats falsy values as false.
+[`or`](../o/or.md) treats falsy values as false.

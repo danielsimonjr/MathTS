@@ -34,4 +34,4 @@ getdomain([1, 2, 3], 'polyval'); // => [1, 3]
 
 ## See Also
 
-[[`mapdomain`](../m-1/mapdomain.md)](../m-1/mapdomain.md) maps between two intervals.
+[`mapdomain`](../m-1/mapdomain.md) maps between two intervals.

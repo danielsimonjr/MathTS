@@ -37,4 +37,4 @@ subdivide(1, 2); // => [0, 0.5, 1]
 
 ## See Also
 
-[[`linspace`](../l-3/linspace.md)](../l-3/linspace.md).
+[`linspace`](../l-3/linspace.md).

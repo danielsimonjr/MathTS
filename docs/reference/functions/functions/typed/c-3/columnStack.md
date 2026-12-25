@@ -37,4 +37,4 @@ columnStack([
 
 ## See Also
 
-[[`hstack`](../h-3/hstack.md)](../h-3/hstack.md) broadcasts for 1-D members, [[`stack`](../s-2/stack.md)](../s-2/stack.md) adds an axis.
+[`hstack`](../h-3/hstack.md) broadcasts for 1-D members, [`stack`](../s-2/stack.md) adds an axis.

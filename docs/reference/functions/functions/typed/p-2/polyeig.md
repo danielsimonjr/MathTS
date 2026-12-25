@@ -35,4 +35,4 @@ Generalized eigenvalues and eigenvectors of a matrix pencil.
 
 ## See Also
 
-[[`polyroots`](../p-3/polyroots.md)](../p-3/polyroots.md) is the scalar-coefficient special case.
+[`polyroots`](../p-3/polyroots.md) is the scalar-coefficient special case.

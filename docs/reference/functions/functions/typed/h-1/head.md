@@ -34,4 +34,4 @@ head([1, 2, 3, 4, 5], 2); // => [1, 2]
 
 ## See Also
 
-[[`tail`](../t-1/tail.md)](../t-1/tail.md) takes the last rows.
+[`tail`](../t-1/tail.md) takes the last rows.

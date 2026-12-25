@@ -34,4 +34,4 @@ histogramBinEdges([1, 2, 3, 4], 3); // => [1, 2, 3, 4]
 
 ## See Also
 
-[[`histogram2d`](histogram2d.md)](histogram2d.md) and [[`histogramdd`](histogramdd.md)](histogramdd.md) count into bins.
+[`histogram2d`](histogram2d.md) and [`histogramdd`](histogramdd.md) count into bins.

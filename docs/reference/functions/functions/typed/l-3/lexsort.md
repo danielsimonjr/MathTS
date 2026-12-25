@@ -37,4 +37,4 @@ lexsort([
 
 ## See Also
 
-[[`order`](../o/order.md)](../o/order.md) sorts one key.
+[`order`](../o/order.md) sorts one key.

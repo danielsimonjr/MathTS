@@ -45,4 +45,4 @@ frac(new Fraction(7, 3)).valueOf(); // => 0.3333333333333333
 
 ## See Also
 
-[[`floor`](../../../arithmetic/arith-dispatch/a-l/floor.md)](../../../arithmetic/arith-dispatch/a-l/floor.md), [[`fix`](../../../arithmetic/arith-dispatch/a-l/fix.md)](../../../arithmetic/arith-dispatch/a-l/fix.md), and [[`round`](../../../arithmetic/arith-dispatch/m-s/round.md)](../../../arithmetic/arith-dispatch/m-s/round.md) are the neighbouring rounding operations.
+[`floor`](../../../arithmetic/arith-dispatch/a-l/floor.md), [`fix`](../../../arithmetic/arith-dispatch/a-l/fix.md), and [`round`](../../../arithmetic/arith-dispatch/m-s/round.md) are the neighbouring rounding operations.

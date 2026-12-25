@@ -34,4 +34,4 @@ polydiv([1, 2, 1], [1, 1]); // => { quotient: [1, 1], remainder: [0] }
 
 ## See Also
 
-[[`deconv`](../d-1/deconv.md)](../d-1/deconv.md) follows MATLAB ordering.
+[`deconv`](../d-1/deconv.md) follows MATLAB ordering.

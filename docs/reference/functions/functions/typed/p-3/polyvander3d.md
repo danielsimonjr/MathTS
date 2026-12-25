@@ -36,4 +36,4 @@ polyvander3d([0], [0], [0], [0, 0, 0]); // => [[1]]
 
 ## See Also
 
-[[`polyvander2d`](polyvander2d.md)](polyvander2d.md).
+[`polyvander2d`](polyvander2d.md).

@@ -40,4 +40,4 @@ csort(
 
 ## See Also
 
-[[`rsort`](../r-2/rsort.md)](../r-2/rsort.md) sorts rows, [[`sortrows`](../s-2/sortrows.md)](../s-2/sortrows.md) is the NumPy-spelled form.
+[`rsort`](../r-2/rsort.md) sorts rows, [`sortrows`](../s-2/sortrows.md) is the NumPy-spelled form.

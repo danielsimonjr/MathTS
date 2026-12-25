@@ -33,4 +33,4 @@ nanmin([1, NaN, 3]); // => 1
 
 ## See Also
 
-[[`nanmax`](nanmax.md)](nanmax.md) is the large side.
+[`nanmax`](nanmax.md) is the large side.

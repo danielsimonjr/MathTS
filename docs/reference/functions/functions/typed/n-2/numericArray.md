@@ -34,4 +34,4 @@ isNumericArray(numericArray([1, 2])); // => true
 
 ## See Also
 
-[[`list`](../l-3/list.md)](../l-3/list.md).
+[`list`](../l-3/list.md).

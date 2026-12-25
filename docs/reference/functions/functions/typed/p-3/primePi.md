@@ -36,4 +36,4 @@ primePi(10); // => 4
 
 ## See Also
 
-[[`prime`](prime.md)](prime.md) inverts the counting.
+[`prime`](prime.md) inverts the counting.

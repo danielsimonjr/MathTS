@@ -34,4 +34,4 @@ tail([1, 2, 3, 4, 5], 2); // => [4, 5]
 
 ## See Also
 
-[[`head`](../h-1/head.md)](../h-1/head.md) takes the first rows.
+[`head`](../h-1/head.md) takes the first rows.

@@ -38,4 +38,4 @@ rot90([
 
 ## See Also
 
-[[`flip`](../f-1/flip.md)](../f-1/flip.md) and [[`fliplr`](../f-1/fliplr.md)](../f-1/fliplr.md) reverse instead of rotating.
+[`flip`](../f-1/flip.md) and [`fliplr`](../f-1/fliplr.md) reverse instead of rotating.

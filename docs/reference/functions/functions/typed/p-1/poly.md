@@ -36,4 +36,4 @@ poly([1, 2, 3]); // => [1, -6, 11, -6]
 
 ## See Also
 
-[[`polyfromroots`](../p-2/polyfromroots.md)](../p-2/polyfromroots.md) is the NumPy-spelled equivalent.
+[`polyfromroots`](../p-2/polyfromroots.md) is the NumPy-spelled equivalent.

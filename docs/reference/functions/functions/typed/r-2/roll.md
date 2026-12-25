@@ -35,4 +35,4 @@ roll([1, 2, 3], 1); // => [3, 1, 2]
 
 ## See Also
 
-[[`circshift`](../c-2/circshift.md)](../c-2/circshift.md) is the MATLAB spelling.
+[`circshift`](../c-2/circshift.md) is the MATLAB spelling.

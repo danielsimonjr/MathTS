@@ -35,4 +35,4 @@ asarray([[1, 2]]); // => [[1, 2]]
 
 ## See Also
 
-[[`array`](../a-1/array.md)](../a-1/array.md) always copies by default, [`asarrayChkfinite`](asarrayChkfinite.md) also checks values.
+[`array`](../a-1/array.md) always copies by default, [`asarrayChkfinite`](asarrayChkfinite.md) also checks values.

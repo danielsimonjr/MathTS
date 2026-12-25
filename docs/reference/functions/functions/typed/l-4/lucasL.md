@@ -36,4 +36,4 @@ lucasL(5); // => 11
 
 ## See Also
 
-[[`lucas`](lucas.md)](lucas.md) and [[`fibonacci`](../f-1/fibonacci.md)](../f-1/fibonacci.md).
+[`lucas`](lucas.md) and [`fibonacci`](../f-1/fibonacci.md).

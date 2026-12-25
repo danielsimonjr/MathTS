@@ -34,4 +34,4 @@ numunique([1, 2, 2]); // => 2
 
 ## See Also
 
-[[`allunique`](../a-1/allunique.md)](../a-1/allunique.md) is the boolean form.
+[`allunique`](../a-1/allunique.md) is the boolean form.

@@ -44,4 +44,4 @@ simpson([0, 1, 4], [0, 1, 2]); // => 2.6666666666666665
 
 ## See Also
 
-[[`trapz`](../t-1/trapz.md)](../t-1/trapz.md) is the lower-order rule.
+[`trapz`](../t-1/trapz.md) is the lower-order rule.

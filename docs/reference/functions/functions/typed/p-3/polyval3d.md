@@ -36,4 +36,4 @@ polyval3d(1, 1, 1, [[[1]]]); // => 1
 
 ## See Also
 
-[[`polygrid3d`](../p-2/polygrid3d.md)](../p-2/polygrid3d.md) ranges over grids.
+[`polygrid3d`](../p-2/polygrid3d.md) ranges over grids.

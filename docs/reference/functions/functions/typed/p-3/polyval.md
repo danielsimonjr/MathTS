@@ -41,4 +41,4 @@ polyval([3, 2, 1], 2, { order: 'descending' }); // => 17
 
 ## See Also
 
-[[`polyadd`](../p-2/polyadd.md)](../p-2/polyadd.md), [[`polymul`](../p-2/polymul.md)](../p-2/polymul.md), [[`polyder`](../p-2/polyder.md)](../p-2/polyder.md) use the same ascending coefficient convention.
+[`polyadd`](../p-2/polyadd.md), [`polymul`](../p-2/polymul.md), [`polyder`](../p-2/polyder.md) use the same ascending coefficient convention.

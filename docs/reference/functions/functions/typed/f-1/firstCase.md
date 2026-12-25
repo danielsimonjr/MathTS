@@ -36,4 +36,4 @@ firstCase([1, 2, 3], (x) => x > 1); // => 2
 
 ## See Also
 
-[[`cases`](../c-1/cases.md)](../c-1/cases.md).
+[`cases`](../c-1/cases.md).

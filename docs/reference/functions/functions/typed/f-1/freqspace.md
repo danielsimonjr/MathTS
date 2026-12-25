@@ -41,4 +41,4 @@ freqspace(5); // => [0, 0.4, 0.8]
 
 ## See Also
 
-[[`linspace`](../l-3/linspace.md)](../l-3/linspace.md) and [[`logspace`](../l-4/logspace.md)](../l-4/logspace.md) are the general range builders.
+[`linspace`](../l-3/linspace.md) and [`logspace`](../l-4/logspace.md) are the general range builders.

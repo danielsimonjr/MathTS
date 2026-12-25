@@ -38,4 +38,4 @@ legder([1, 2, 3, 4]); // => [6, 9, 20]
 
 ## See Also
 
-[[`legadd`](legadd.md)](legadd.md), [[`legsub`](legsub.md)](legsub.md), [[`legmulx`](legmulx.md)](legmulx.md), [[`legmul`](legmul.md)](legmul.md) of the same series family.
+[`legadd`](legadd.md), [`legsub`](legsub.md), [`legmulx`](legmulx.md), [`legmul`](legmul.md) of the same series family.

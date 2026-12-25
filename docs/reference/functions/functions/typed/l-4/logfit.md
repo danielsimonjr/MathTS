@@ -37,4 +37,4 @@ logfit([0, 1, 3, 7], [1, 3, 5, 7], { shift: true }); // => [2.885390081777927, 1
 
 ## See Also
 
-[[`expfit`](../e-1/expfit.md)](../e-1/expfit.md).
+[`expfit`](../e-1/expfit.md).

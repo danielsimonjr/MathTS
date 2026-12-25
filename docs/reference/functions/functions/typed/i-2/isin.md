@@ -34,4 +34,4 @@ isin([1, 5], [1, 2, 3]); // => [true, false]
 
 ## See Also
 
-[[`ismember`](ismember.md)](ismember.md) is the MATLAB-spelled form.
+[`ismember`](ismember.md) is the MATLAB-spelled form.

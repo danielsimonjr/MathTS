@@ -34,4 +34,4 @@ substr('abcdef', 1, 3); // => 'bcd'
 
 ## See Also
 
-[[`search`](../s-1/search.md)](../s-1/search.md) locates a substring.
+[`search`](../s-1/search.md) locates a substring.

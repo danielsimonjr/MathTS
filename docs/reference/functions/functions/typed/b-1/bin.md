@@ -39,4 +39,4 @@ bin(-5); // => '-0b101'
 
 ## See Also
 
-[[`hex`](../h-3/hex.md)](../h-3/hex.md) and [[`oct`](../o/oct.md)](../o/oct.md) are the other bases.
+[`hex`](../h-3/hex.md) and [`oct`](../o/oct.md) are the other bases.

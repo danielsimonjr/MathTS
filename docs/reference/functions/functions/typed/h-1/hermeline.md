@@ -35,4 +35,4 @@ hermeline(3, 2); // => [3, 2]
 
 ## See Also
 
-[[`hermeadd`](hermeadd.md)](hermeadd.md), [[`hermesub`](hermesub.md)](hermesub.md), [[`hermemulx`](hermemulx.md)](hermemulx.md), [[`hermemul`](hermemul.md)](hermemul.md) of the same series family.
+[`hermeadd`](hermeadd.md), [`hermesub`](hermesub.md), [`hermemulx`](hermemulx.md), [`hermemul`](hermemul.md) of the same series family.

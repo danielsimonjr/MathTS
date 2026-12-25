@@ -40,4 +40,4 @@ copyArray(Float64Array.of(1, 2)).constructor === Float64Array; // => true
 
 ## See Also
 
-[[`array`](../a-1/array.md)](../a-1/array.md) coerces instead of pure-copying.
+[`array`](../a-1/array.md) coerces instead of pure-copying.

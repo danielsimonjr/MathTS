@@ -34,4 +34,4 @@ fromfunction((i, j) => i + 10 * j, [2, 2]); // => [[0, 10], [1, 11]]
 
 ## See Also
 
-[[`indices`](../i-1/indices.md)](../i-1/indices.md) gives the raw index arrays, [[`ndgrid`](../n-1/ndgrid.md)](../n-1/ndgrid.md) spreads coordinate vectors.
+[`indices`](../i-1/indices.md) gives the raw index arrays, [`ndgrid`](../n-1/ndgrid.md) spreads coordinate vectors.

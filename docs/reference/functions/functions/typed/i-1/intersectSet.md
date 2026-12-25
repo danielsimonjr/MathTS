@@ -33,4 +33,4 @@ intersectSet([1, 2, 3], [2, 3, 4]); // => [2, 3]
 
 ## See Also
 
-[[`intersect1d`](intersect1d.md)](intersect1d.md).
+[`intersect1d`](intersect1d.md).

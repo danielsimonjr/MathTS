@@ -34,4 +34,4 @@ flattenAt([[1], [2]], 1); // => [[1], 2]
 
 ## See Also
 
-[[`catenate`](../c-1/catenate.md)](../c-1/catenate.md) flattens every element.
+[`catenate`](../c-1/catenate.md) flattens every element.

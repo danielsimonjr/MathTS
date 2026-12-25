@@ -35,4 +35,4 @@ simpsonF64(Float64Array.of(0, 1, 4), 0.5); // => 1.3333333333333333
 
 ## See Also
 
-[[`simpson`](simpson.md)](simpson.md) accepts plain arrays too.
+[`simpson`](simpson.md) accepts plain arrays too.

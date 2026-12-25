@@ -37,4 +37,4 @@ search('abcdef', 'cd'); // => 2
 
 ## See Also
 
-[[`substr`](../s-3/substr.md)](../s-3/substr.md) extracts the located range.
+[`substr`](../s-3/substr.md) extracts the located range.

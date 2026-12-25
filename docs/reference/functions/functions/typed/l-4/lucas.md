@@ -36,4 +36,4 @@ lucas(10); // => 123
 
 ## See Also
 
-[[`fibonacci`](../f-1/fibonacci.md)](../f-1/fibonacci.md) shares the recurrence.
+[`fibonacci`](../f-1/fibonacci.md) shares the recurrence.

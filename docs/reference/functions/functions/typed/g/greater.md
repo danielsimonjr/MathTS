@@ -35,4 +35,4 @@ greater(1, 2); // => false
 
 ## See Also
 
-[[`less`](../l-3/less.md)](../l-3/less.md) is the mirror relation, [`greaterEqual`](greaterEqual.md) is non-strict.
+[`less`](../l-3/less.md) is the mirror relation, [`greaterEqual`](greaterEqual.md) is non-strict.

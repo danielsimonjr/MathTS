@@ -36,4 +36,4 @@ countMatches([1, 2], (x) => x > 1); // => 1
 
 ## See Also
 
-[[`cases`](../c-1/cases.md)](../c-1/cases.md).
+[`cases`](../c-1/cases.md).

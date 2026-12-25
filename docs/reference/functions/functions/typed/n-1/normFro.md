@@ -36,4 +36,4 @@ normFro([
 
 ## See Also
 
-[[`norm2`](norm2.md)](norm2.md).
+[`norm2`](norm2.md).

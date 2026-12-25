@@ -34,4 +34,4 @@ appendTo([1, 2], 3); // => [1, 2, 3]
 
 ## See Also
 
-[[`prepend`](../p-3/prepend.md)](../p-3/prepend.md) adds at the start.
+[`prepend`](../p-3/prepend.md) adds at the start.

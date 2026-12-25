@@ -34,4 +34,4 @@ element(['a', 'b'], 1); // => 'b'
 
 ## See Also
 
-Array indexing of `arrays` functions in code style.
+Array indexing of `arrays` functions.

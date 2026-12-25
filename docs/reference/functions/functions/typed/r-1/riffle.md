@@ -35,4 +35,4 @@ riffle([1, 2], 'x'); // => [1, 'x', 2]
 
 ## See Also
 
-[[`thread`](../t-1/thread.md)](../t-1/thread.md) transposes.
+[`thread`](../t-1/thread.md) transposes.

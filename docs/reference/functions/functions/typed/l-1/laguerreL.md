@@ -39,4 +39,4 @@ laguerreL(2, 0.5); // => 0.125
 
 ## See Also
 
-[[`lagval`](lagval.md)](lagval.md) evaluates series.
+[`lagval`](lagval.md) evaluates series.
