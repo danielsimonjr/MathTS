@@ -7,10 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
-
-- **The wave 7 linalg details pages keep the wave 7 functions merge (#3020):** the linalg branch merged the wave 7 functions pages from `main` with every conflict resolved as a union, and the regenerated `docs/api/API.md` kept all detail links. Follow-up commit `41a84a196` restores the `importFactory` detail links (the `API.md` row had linked the aggregate `functions.md`).
-
 ### Changed
 
 - **Workflow rules:** the mathjs oracle workflow names its actions by commit SHA and reads step outputs from the environment, and its issue text no longer ends its own template literal, so the drift issue can open. The Architecture docs job installs `repo-tools` with `--ignore-scripts`, Dependabot proposes an action release once it is a week old, and `tools/test/workflow-policy.test.mjs` holds these rules for every file under `.github`.
@@ -1321,7 +1317,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Match mathjs 15.3.0 for sparse results, extreme statistics, typed errors, ODE solutions, ranges, unit products and zeta. Avoid unbounded Bernoulli calculations for large numeric indices (#1855).
-- Match mathjs 15.3.0 double overflow to NaN for `bernoulli(n)` at even
+- Match mathjs 15.3.0 double overflow to NaN for ernoulli(n) at even
 
 > = 652 in O(1) time (#1855).
 
@@ -1399,8 +1395,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Arithmetic and trigonometry now use typed matrix and numeric factory inputs without double assertions (#2691).
-- Document exported helper types and guard in `arithmetic/src/arith-factories/matrix-suite.ts` and
-  `rounding/matrix-types.ts`.
+- Document exported helper types and guard in rithmetic/src/arith-factories/matrix-suite.ts and
+  ounding/matrix-types.ts.
 
 ### Changed
 
