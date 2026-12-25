@@ -1,0 +1,25 @@
+# mad
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-statistics`](https://www.npmjs.com/package/@danielsimonjr/mathts-statistics)
+
+**Source:** [`statistics/src/api-bindings/bindings.ts`](https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/api-bindings/bindings.ts)
+
+**Surfaces:** functions export · expression scope
+
+**Usage**
+
+```ts
+mad(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix)): number
+mad(a: NumberTypedArray | Float32Array): number
+mad(a: readonly number[] | readonly (readonly number[])[] | (DenseMatrix | SparseMatrix), b: StatReduceOptions): n...
+mad(a: NumberTypedArray | Float32Array, b: StatReduceOptions): number
+mad<T extends Fraction | BigNumber>(a: ExactData<T>): T
+mad(a: ExactData<bigint>): bigint | Fraction
+mad(first: bigint, ...rest: bigint[]): bigint | Fraction
+mad(first: number, ...rest: number[]): number
+```
+
+**See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)
+<!-- END GENERATED -->
