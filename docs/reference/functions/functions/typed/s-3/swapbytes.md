@@ -1,0 +1,22 @@
+# swapbytes
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
+
+**Source:** [`functions/src/typed/array-ops/predicates-shape.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/array-ops/predicates-shape.ts)
+
+**Surfaces:** functions export
+
+**Usage**
+
+```ts
+swapbytes<T extends AnyNumericTypedArray>(x: T): T
+swapbytes(x: bigint, dtype?: 'int64' | 'uint64'): bigint
+swapbytes(x: number, dtype?: SwapBytesDType): number
+swapbytes(x: ArrayOpsInput, dtype?: SwapBytesDType): AnyNumericTypedArray | NestedValues<number | bigint>
+swapbytes(x: ArrayOpsInput, dtype?: SwapBytesDType): AnyNumericTypedArray | NestedValues<number | bigint>
+```
+
+**See Also:** [`allunique`](../a-1/allunique.md) · [`arrayLength`](../a-2/arrayLength.md) · [`iscolumn`](../i-2/iscolumn.md) · [`iscomplex`](../i-2/iscomplex.md) · [`iscomplexobj`](../i-2/iscomplexobj.md) · [`isempty`](../i-2/isempty.md) · [`ismatrix`](../i-2/ismatrix.md) · [`isneginf`](../i-2/isneginf.md)
+<!-- END GENERATED -->

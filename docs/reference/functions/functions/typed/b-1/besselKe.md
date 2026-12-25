@@ -1,0 +1,25 @@
+# besselKe
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
+
+**Source:** [`functions/src/typed/special/bessel.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/bessel.ts)
+
+**Surfaces:** functions export · expression scope
+
+**Usage**
+
+```ts
+besselKe(args_0: number, args_1: number): number
+besselKe(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+besselKe(args_0: Complex, args_1: Complex): Complex
+besselKe(args_0: bigint | Fraction | BigNumber, args_1: number): number
+besselKe(args_0: number, args_1: bigint | Fraction | BigNumber): number
+besselKe(args_0: bigint | Fraction | BigNumber, args_1: bigint | Fraction | BigNumber): number
+besselKe(args_0: number, args_1: Complex): Complex
+besselKe(args_0: Complex, args_1: number): Complex
+```
+
+**See Also:** [`besselI`](besselI.md) · [`besselIe`](besselIe.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselJe`](besselJe.md) · [`besselK`](besselK.md) · [`besselY`](besselY.md)
+<!-- END GENERATED -->

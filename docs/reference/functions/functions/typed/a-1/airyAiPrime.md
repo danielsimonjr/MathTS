@@ -1,0 +1,24 @@
+# airyAiPrime
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
+
+**Source:** [`functions/src/typed/special/lambert-integrals-airy.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/lambert-integrals-airy.ts)
+
+**Surfaces:** functions export · expression scope
+
+**Usage**
+
+```ts
+airyAiPrime(args_0: number): number
+airyAiPrime(args_0: bigint): number
+airyAiPrime(args_0: Complex): Complex
+airyAiPrime(args_0: BigNumber): number
+airyAiPrime(args_0: Fraction): number
+airyAiPrime(args_0: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+airyAiPrime(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
+```
+
+**See Also:** [`airy`](airy.md) · [`airyAi`](airyAi.md) · [`airyBi`](airyBi.md) · [`airyBiPrime`](airyBiPrime.md) · [`airye`](airye.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md) · [`fresnelC`](../f-1/fresnelC.md)
+<!-- END GENERATED -->
