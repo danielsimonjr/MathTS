@@ -59,7 +59,7 @@ const END = '<!-- END GENERATED -->';
  * Names available to every example block: the tensor package root (spread first, so a name
  * that another package also exports keeps that other package's meaning in the `with` scope),
  * trigonometry (root and the `create*`
- * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
+ * trig factories of `/internal`), geometry, arithmetic, functions, gpu, matrix and expression
  * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
  * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
  * and `typed` (the shared typed-function instance), plus the gpu package exports for the
@@ -89,10 +89,10 @@ const scope = {
   ...trig,
   ...geo,
   ...statistics,
-  ...gpu,
   ...trigFactories,
   ...arithmetic,
   ...geoInternal,
+  ...gpu,
   ...mx,
   ...expr,
   ...functions,

@@ -50,4 +50,4 @@ s.symmetry; // => 'Hermitian'
 
 ## See Also
 
-[`Arrays`](Arrays.md) builds the matching domain descriptor and [`MatrixSymbol`](../m-n/MatrixSymbol.md), [`VectorSymbol`](../v-w/VectorSymbol.md) build the matrix and vector variants.
+[`Arrays`](Arrays.md) builds the matching domain descriptor and [`MatrixSymbol`](../m/MatrixSymbol.md), [`VectorSymbol`](../v-w/VectorSymbol.md) build the matrix and vector variants.

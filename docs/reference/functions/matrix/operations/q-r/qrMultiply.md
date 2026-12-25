@@ -15,7 +15,7 @@ qrMultiply(A: LinalgMatrixInput, c: readonly number[], options?: QrMultiplyOptio
 qrMultiply(A: LinalgMatrixInput, c: LinalgMatrixInput, options?: QrMultiplyOptions): QrMultiplyResult<number[][]>
 ```
 
-**See Also:** [`cossin`](../c-2/cossin.md) · [`diagsvd`](../d/diagsvd.md) · [`matrixBalance`](../m-n/matrixBalance.md) · [`orthogonalProcrustes`](../o/orthogonalProcrustes.md)
+**See Also:** [`cossin`](../c-2/cossin.md) · [`diagsvd`](../d/diagsvd.md) · [`matrixBalance`](../m/matrixBalance.md) · [`orthogonalProcrustes`](../n-o/orthogonalProcrustes.md)
 <!-- END GENERATED -->
 
 Apply a QR factor to new right-hand sides.

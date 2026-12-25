@@ -17,7 +17,7 @@ vec<T>(A: readonly (readonly T[])[]): T[]
 vec<T>(x: readonly T[]): T[]
 ```
 
-**See Also:** [`NonThreadable`](../m-n/NonThreadable.md) · [`Span`](../s-1/Span.md) · [`isNonThreadable`](../g-i/isNonThreadable.md) · [`vhlookup`](vhlookup.md)
+**See Also:** [`NonThreadable`](../n-o/NonThreadable.md) · [`Span`](../s-1/Span.md) · [`isNonThreadable`](../i-j/isNonThreadable.md) · [`vhlookup`](vhlookup.md)
 <!-- END GENERATED -->
 
 Vectorize a list, flatten a matrix, or build a numeric range.

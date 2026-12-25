@@ -15,7 +15,7 @@ cossin(X: LinalgMatrixInput | readonly [number[][], number[][], number[][], numb
 cossin(X: LinalgMatrixInput | readonly [number[][], number[][], number[][], number[][]], options?: CossinOptions & { separate?: false; }): CossinResult
 ```
 
-**See Also:** [`diagsvd`](../d/diagsvd.md) · [`matrixBalance`](../m-n/matrixBalance.md) · [`orthogonalProcrustes`](../o/orthogonalProcrustes.md) · [`qrMultiply`](../q-r/qrMultiply.md)
+**See Also:** [`diagsvd`](../d/diagsvd.md) · [`matrixBalance`](../m/matrixBalance.md) · [`orthogonalProcrustes`](../n-o/orthogonalProcrustes.md) · [`qrMultiply`](../q-r/qrMultiply.md)
 <!-- END GENERATED -->
 
 Compute the cosine-sine (CS) decomposition of a partitioned orthogonal matrix.
