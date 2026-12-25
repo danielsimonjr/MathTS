@@ -97,6 +97,9 @@ const EXPECTED_PER_CATEGORY = {
   'functions/scalar': 81,
   'functions/pde': 114,
   'functions/numeric': 417,
+  'functions/graph': 291,
+  'functions/control': 181,
+  'functions/special': 390,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -156,6 +159,8 @@ test('every category buckets its functions within the direct-file limit', () => 
     ['arithmetic/arith-dispatch', 55],
     ['arithmetic/arith-factories', 29],
     ['trigonometry/trig-factories', 19],
+    ['functions/graph', 291],
+    ['functions/control', 181],
   ]);
   for (const [category, count] of counts) {
     const categoryCtx = ctx.contexts.get(category);

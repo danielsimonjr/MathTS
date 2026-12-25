@@ -21,7 +21,7 @@ Bayesian optimization for the maximum of an expensive objective (Mathematica-sty
 
 ## Details
 
-- `bayesianMaximization(f, bounds)` negates `f`, runs the [`bayesianMinimization`](bayesianMinimization.md) loop, and flips the sign back, returning a `BayesianMaximizationObject` with `maximumPoint`, `maximumValue`, `configurations`, `evaluationValues`, `iterations` and the surrogate `predictor`.
+- `bayesianMaximization(f, bounds)` negates `f`, runs the [`bayesianMinimization`](bayesianMinimization-2.md) loop, and flips the sign back, returning a `BayesianMaximizationObject` with `maximumPoint`, `maximumValue`, `configurations`, `evaluationValues`, `iterations` and the surrogate `predictor`.
 - The predictor call `predictor(x)` returns `{ mean, std }` of the posterior for the original (non-negated) objective, so a point of high mean and low standard deviation is a confident near-maximum.
 - Every option of `bayesianMinimization` applies unchanged: `initialPoints`, `maxIterations`, `acquisition` (`'ei'` or `'ucb'`), `exploration`, `candidates`, `lengthScale`, `noise` and `seed`.
 
@@ -46,4 +46,4 @@ r.maximumValue; // => 3.9983331747637454
 
 ## See Also
 
-[`bayesianMinimization`](bayesianMinimization.md) is the minimization mirror; [`NMaxValue`](../n/NMaxValue.md) and [`NArgMax`](../n/NArgMax.md) maximize by evaluation instead of by surrogate.
+[`bayesianMinimization`](bayesianMinimization-2.md) is the minimization mirror; [`NMaxValue`](../n/NMaxValue.md) and [`NArgMax`](../n/NArgMax.md) maximize by evaluation instead of by surrogate.

@@ -45,7 +45,8 @@ const END = '<!-- END GENERATED -->';
  * dispatch family; wave 2 the geometry `regions` category; wave 3 the core, functions,
  * matrix, expression and remaining geometry categories (including the `(root)`
  * pseudo-category of a package's top-level exports); waves 3 and later also add the
- * arithmetic families and the trigonometry factories. Add a new pair to extend the pages
+ * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
+ * wave 5 `functions/special`. Add a new pair to extend the pages
  * to another category.
  */
 export const CATEGORIES = [
@@ -86,6 +87,9 @@ export const CATEGORIES = [
   'functions/scalar',
   'functions/pde',
   'functions/numeric',
+  'functions/graph',
+  'functions/control',
+  'functions/special',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -120,6 +124,10 @@ export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set(['functions/numeric'])
  * {@link CATEGORIES}. A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES}
  * whose name is a `create`-prefixed factory (`createX...`) also excluded: the public API
  * index excludes it.
+ *
+ * A name that re-exports another function keeps its own page: it is a public name of the
+ * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
+ * pair is the precedent).
  *
  * @param {object} inventory - The parsed inventory document.
  * @returns {object[]} The selected records, one per public function.
