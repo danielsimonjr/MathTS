@@ -55,8 +55,10 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * Wave 7 starts the package-root surface: `expression/node` joins the pages through
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}, which pages a public-listed node-module function
+ * of the expression package, among them the operator-metadata helpers that
+ * `@danielsimonjr/mathts-parser` also re-exports.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +144,7 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'expression/node',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -228,11 +231,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 adds `expression/node`. A pair in this set
+ * also keeps the listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['expression/node']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
