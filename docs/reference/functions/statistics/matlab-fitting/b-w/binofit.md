@@ -17,3 +17,21 @@ binofit(x: ArrayLike<number>, n: number | ArrayLike<number>, options?: number | 
 
 **See Also:** [`betafit`](betafit.md) · [`evfit`](evfit.md) · [`exponentialFit`](exponentialFit.md) · [`gamfit`](gamfit.md) · [`gevfit`](gevfit.md) · [`gpfit`](gpfit.md) · [`lognfit`](lognfit.md) · [`nbinfit`](nbinfit.md)
 <!-- END GENERATED -->
+
+Success probability of binomial counts, with the exact Clopper-Pearson limits.
+
+## Details
+
+- Each count is a separate experiment: arrays give `parmhat` as an array and `parmci` as one `[lower, upper]` row per count. `fitdist(data, 'Binomial', { ntrials })` pools the counts instead.
+
+## Examples
+
+### Basic Examples
+
+```ts
+binofit(3, 10); // => [0.3, [0.06673951117773458, 0.6524528500599974]]
+```
+
+## See Also
+
+{proportionCI@tests-of-significance} gives the interval alone; {binomialPMF@api-bindings} is the mass.

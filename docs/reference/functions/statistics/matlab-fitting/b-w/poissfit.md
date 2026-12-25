@@ -16,3 +16,21 @@ poissfit(data: ArrayLike<number>, options?: number | CompleteFitOptions): Scalar
 
 **See Also:** [`betafit`](betafit.md) · [`binofit`](binofit.md) · [`evfit`](evfit.md) · [`exponentialFit`](exponentialFit.md) · [`gamfit`](gamfit.md) · [`gevfit`](gevfit.md) · [`gpfit`](gpfit.md) · [`lognfit`](lognfit.md)
 <!-- END GENERATED -->
+
+Mean of Poisson counts, as `[lambda, [lower, upper]]`.
+
+## Details
+
+- The limits are exact when the sum of the counts is below 100, and normal limits otherwise; `fitdist(data, 'Poisson').paramci()` always gives the exact ones.
+
+## Examples
+
+### Basic Examples
+
+```ts
+poissfit([1, 2, 3, 4])[0]; // => 2.5
+```
+
+## See Also
+
+{nbinfit@matlab-fitting} fits the negative binomial form; {poissonPMF@api-bindings} is the mass.

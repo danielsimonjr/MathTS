@@ -16,3 +16,21 @@ exponentialFit(data: ArrayLike<number>, options?: number | FitEstimateOptions): 
 
 **See Also:** [`betafit`](betafit.md) · [`binofit`](binofit.md) · [`evfit`](evfit.md) · [`gamfit`](gamfit.md) · [`gevfit`](gevfit.md) · [`gpfit`](gpfit.md) · [`lognfit`](lognfit.md) · [`nbinfit`](nbinfit.md)
 <!-- END GENERATED -->
+
+Mean of exponential data, with exact chi-square limits.
+
+## Details
+
+- The name is `expFit` in MATLAB, whose name here is an exponential curve fit; with censoring the mean is the total time over the number of exact observations. The observations must not be negative.
+
+## Examples
+
+### Basic Examples
+
+```ts
+exponentialFit([1, 2, 3, 4])[0]; // => 2.5
+```
+
+## See Also
+
+{explike@matlab-fitting} scores the fit; {reliabilityDist@process-distributions} builds systems of such lifetimes.

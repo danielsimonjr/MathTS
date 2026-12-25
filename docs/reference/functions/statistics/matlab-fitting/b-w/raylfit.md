@@ -16,3 +16,21 @@ raylfit(data: ArrayLike<number>, options?: number | FitEstimateOptions): ScalarF
 
 **See Also:** [`betafit`](betafit.md) · [`binofit`](binofit.md) · [`evfit`](evfit.md) · [`exponentialFit`](exponentialFit.md) · [`gamfit`](gamfit.md) · [`gevfit`](gevfit.md) · [`gpfit`](gpfit.md) · [`lognfit`](lognfit.md)
 <!-- END GENERATED -->
+
+Scale of Rayleigh data, with exact chi-square limits.
+
+## Details
+
+- The observations must be positive.
+
+## Examples
+
+### Basic Examples
+
+```ts
+raylfit([1, 1, 2, 4])[0]; // => 1.6583123951777
+```
+
+## See Also
+
+{raylrnd@named-distributions} draws; {wblfit@matlab-fitting} is the shape-carrying parent.

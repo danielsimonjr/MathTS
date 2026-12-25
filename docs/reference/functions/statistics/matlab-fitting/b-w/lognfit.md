@@ -16,3 +16,21 @@ lognfit(data: ArrayLike<number>, options?: number | FitEstimateOptions): FitEsti
 
 **See Also:** [`betafit`](betafit.md) · [`binofit`](binofit.md) · [`evfit`](evfit.md) · [`exponentialFit`](exponentialFit.md) · [`gamfit`](gamfit.md) · [`gevfit`](gevfit.md) · [`gpfit`](gpfit.md) · [`nbinfit`](nbinfit.md)
 <!-- END GENERATED -->
+
+Parameters of lognormal data: the `normfit` of the logarithms.
+
+## Details
+
+- The observations must be positive; censoring and `frequency` work as in `normfit`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+lognfit([1, Math.E, Math.E ** 2])[0]; // => [1, 1]
+```
+
+## See Also
+
+{lognlike@matlab-fitting} scores the fit; {normfit@matlab-fitting} is the plain form.

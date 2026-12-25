@@ -16,3 +16,21 @@ gamfit(data: ArrayLike<number>, options?: number | FitEstimateOptions): FitEstim
 
 **See Also:** [`betafit`](betafit.md) · [`binofit`](binofit.md) · [`evfit`](evfit.md) · [`exponentialFit`](exponentialFit.md) · [`gevfit`](gevfit.md) · [`gpfit`](gpfit.md) · [`lognfit`](lognfit.md) · [`nbinfit`](nbinfit.md)
 <!-- END GENERATED -->
+
+Shape `a` and scale `b` of gamma data.
+
+## Details
+
+- The observations must be positive and not all equal; the limits follow the normal form of the parameter covariance.
+
+## Examples
+
+### Basic Examples
+
+```ts
+gamfit([1, 2, 3, 2])[0]; // => [7.114659249976668, 0.28110973832043445]
+```
+
+## See Also
+
+{gamlike@matlab-fitting} scores the fit; {gammaPDF@api-bindings} is the density in the rate form.

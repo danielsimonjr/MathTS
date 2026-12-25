@@ -16,3 +16,21 @@ wblfit(data: ArrayLike<number>, options?: number | FitEstimateOptions): FitEstim
 
 **See Also:** [`betafit`](betafit.md) · [`binofit`](binofit.md) · [`evfit`](evfit.md) · [`exponentialFit`](exponentialFit.md) · [`gamfit`](gamfit.md) · [`gevfit`](gevfit.md) · [`gpfit`](gpfit.md) · [`lognfit`](lognfit.md)
 <!-- END GENERATED -->
+
+Scale `a` and shape `b` of Weibull data.
+
+## Details
+
+- The observations must be positive and not all equal; censoring and `frequency` work as in `normfit`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+wblfit([1, 2, 3, 4, 5])[0]; // => [3.3942907181094863, 2.293806670712317]
+```
+
+## See Also
+
+{wbllike@matlab-fitting} scores the fit; {fitacclife@survival-analysis} fits the stress form.

@@ -16,3 +16,21 @@ betalike(params: ArrayLike<number>, data: ArrayLike<number>, options?: Pick<Like
 
 **See Also:** [`evlike`](evlike.md) · [`explike`](explike.md) · [`gamlike`](gamlike.md) · [`gevlike`](gevlike.md) · [`gplike`](gplike.md) · [`lognlike`](lognlike.md) · [`normlike`](normlike.md) · [`wbllike`](wbllike.md)
 <!-- END GENERATED -->
+
+Negative log-likelihood of the beta law at `[a, b]`.
+
+## Details
+
+- As in MATLAB, the second result is the inverse of the sum of the outer products of the scores, not of the observed information (`mlecov` gives the latter); an observation outside [0, 1] gives NaN, and the entries 0 and 1 count as observations below `sqrt(realmin)` and above `1 - eps / 2`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+betalike([2, 1], [0.25, 0.5])[0]; // => 0.6931471805599418
+```
+
+## See Also
+
+{betafit@matlab-fitting} estimates the parameters; {betaPDF@api-bindings} is the density.
