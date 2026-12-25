@@ -23,7 +23,7 @@ Wrap a matrix or operator in a `LinearOperator` object.
 
 - `aslinearoperator(A)` returns a `LinearOperator` with `shape`, `matvec(x)`, and `rmatvec(x)` methods that apply `A` and `A†` (the transpose for real inputs) to a vector.
 - A `LinearOperator` input returns unchanged; a `DenseMatrix` converts through its flat row-major buffer; other inputs parse as sparse CSR components.
-- [`isLinearOperator`](isLinearOperator.md) is the matching brand test.
+- [`isLinearOperator`](../g-i/isLinearOperator.md) is the matching brand test.
 
 ## Options
 
@@ -51,4 +51,4 @@ aslinearoperator([
 
 ## See Also
 
-[`isLinearOperator`](isLinearOperator.md) tests the brand, and `lobpcg`, `bicg`, and `lsqr` accept operators of this shape.
+[`isLinearOperator`](../g-i/isLinearOperator.md) tests the brand, and `lobpcg`, `bicg`, and `lsqr` accept operators of this shape.

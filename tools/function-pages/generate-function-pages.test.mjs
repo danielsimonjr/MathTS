@@ -103,6 +103,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/special': 390,
   'functions/image': 368,
   'functions/cas': 418,
+  'matrix/operations': 286,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {

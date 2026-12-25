@@ -18,3 +18,34 @@ cho_solve_banded(factor: ChoBandedFactorInput, b: readonly number[] | Float64Arr
 
 **See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md) · [`cholesky_banded`](cholesky_banded.md)
 <!-- END GENERATED -->
+
+Snake-case spelling of `choSolveBanded`.
+
+## Details
+
+- `cho_solve_banded(factor, b, options?)` is identical to [`choSolveBanded`](choSolveBanded.md); see that page for details.
+
+## Options
+
+- The options of [`choSolveBanded`](choSolveBanded.md) apply unchanged.
+
+## Examples
+
+### Basic Examples
+
+```ts
+cho_solve_banded(
+  [
+    choleskyBanded([
+      [0, 1],
+      [4, 3],
+    ]),
+    false,
+  ],
+  [1, 2]
+)[1]; // => 0.6363636363636364
+```
+
+## See Also
+
+[`choSolveBanded`](choSolveBanded.md) is the camel-case spelling and `cholesky_banded` the matching factor.

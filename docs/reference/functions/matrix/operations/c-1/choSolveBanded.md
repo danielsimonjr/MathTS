@@ -18,3 +18,31 @@ choSolveBanded(factor: ChoBandedFactorInput, b: readonly number[] | Float64Array
 
 **See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md) · [`cholesky_banded`](cholesky_banded.md)
 <!-- END GENERATED -->
+
+Solve a banded Hermitian positive-definite system from a banded Cholesky factor.
+
+## Details
+
+- `choSolveBanded(factor, b, options?)` solves with the banded factor returned by `choleskyBanded`: `factor` is `{ cb, lower }` (or `[cb, lower]`), and the half-bandwidth is `cb.length - 1`.
+- Substitution runs along each band instead of across all columns, so the cost is O(n·u) for half-bandwidth `u` rather than O(n²).
+- `b` may be a vector or a matrix with one right-hand side per column; the return shape matches `b`. A zero diagonal throw rejects a singular factor.
+
+## Options
+
+- `options.checkFinite` — reject non-finite values when `true` (default `true`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+const f = choleskyBanded([
+  [0, 1],
+  [4, 3],
+]);
+choSolveBanded([f, false], [1, 2]); // => [0.09090909090909091, 0.6363636363636364]
+```
+
+## See Also
+
+[`choSolve`](choSolve.md) solves dense factors, and `choleskyBanded` builds the banded factor.
