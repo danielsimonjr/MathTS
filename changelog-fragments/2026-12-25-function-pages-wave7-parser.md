@@ -5,3 +5,4 @@
 ### Changed
 
 - Merge reconciliation: the lane merged `origin/main` (`d8acc34fa`, the wave 7 matrix pages) with a full union — the `expression/node` pair and its 12 pages stand beside main's core, gpu, functions and matrix package-root pages; main's two-pass selection, listed-name gate and prose-carry `writePage` stand, and every `docs/api/API.md` detail link main carried is kept.
+- Merge reconciliation (autograd): the lane merged `origin/main` (`fcf714d29`, the wave 7 autograd pages) with a full union — the `expression/node` pair, its 12 pages and its generator rules stand beside main's `autograd/(root)` pages, generator rules and API index fallback; the test pins reconcile (`expression/node: 12` and `autograd/(root): 5` beside them, `outside.length` 5,875), every `docs/api/API.md` detail link main carried is kept (all six autograd names among them), and main's two-pass selection, listed-name gate and prose-carry `writePage` stand.
