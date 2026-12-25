@@ -247,7 +247,7 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### typed (1)
 
-- [`norm2`](core.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
+- [`norm2`](../reference/functions/functions/typed/n-1/norm2.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
 
 ### typed-function (1)
 
@@ -6451,857 +6451,857 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 ### typed (852)
 
 - [`$Assumptions`](functions.md) · constant
-- [`adjacencyMatrix`](functions.md) · function · `(edgesInput: NativeMatrixInput<number[][]>, n: number, directed: boolean = false): number[][]`
-- [`airy`](functions.md) · function · `(args_0: number): [number, number, number, number]`
-- [`airyAi`](functions.md) · function · `(args_0: number): number`
-- [`airyAiPrime`](functions.md) · function · `(args_0: number): number`
-- [`airyBi`](functions.md) · function · `(args_0: number): number`
-- [`airyBiPrime`](functions.md) · function · `(args_0: number): number`
-- [`airye`](functions.md) · function · `(args_0: number): [number, number, number, number]`
-- [`allclose`](functions.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput, rtolOrOptions?: number | ArrayCloseOptions, atol?: number, equalNan?: boolean): boolean`
-- [`allunique`](functions.md) · function · `(a: ArrayOpsInput, mode?: UniqueMode): boolean`
-- [`alphabeticSort`](functions.md) · function · `(list: readonly string[], locale = 'en'): string[]`
-- [`and`](functions.md) · function · `(args_0: number, args_1: number): boolean`
-- [`apart`](functions.md) · function · `(expr: string, variable?: string): string`
+- [`adjacencyMatrix`](../reference/functions/functions/typed/a-1/adjacencyMatrix.md) · function · `(edgesInput: NativeMatrixInput<number[][]>, n: number, directed: boolean = false): number[][]`
+- [`airy`](../reference/functions/functions/typed/a-1/airy.md) · function · `(args_0: number): [number, number, number, number]`
+- [`airyAi`](../reference/functions/functions/typed/a-1/airyAi.md) · function · `(args_0: number): number`
+- [`airyAiPrime`](../reference/functions/functions/typed/a-1/airyAiPrime.md) · function · `(args_0: number): number`
+- [`airyBi`](../reference/functions/functions/typed/a-1/airyBi.md) · function · `(args_0: number): number`
+- [`airyBiPrime`](../reference/functions/functions/typed/a-1/airyBiPrime.md) · function · `(args_0: number): number`
+- [`airye`](../reference/functions/functions/typed/a-1/airye.md) · function · `(args_0: number): [number, number, number, number]`
+- [`allclose`](../reference/functions/functions/typed/a-1/allclose.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput, rtolOrOptions?: number | ArrayCloseOptions, atol?: number, equalNan?: boolean): boolean`
+- [`allunique`](../reference/functions/functions/typed/a-1/allunique.md) · function · `(a: ArrayOpsInput, mode?: UniqueMode): boolean`
+- [`alphabeticSort`](../reference/functions/functions/typed/a-1/alphabeticSort.md) · function · `(list: readonly string[], locale = 'en'): string[]`
+- [`and`](../reference/functions/functions/typed/a-1/and.md) · function · `(args_0: number, args_1: number): boolean`
+- [`apart`](../reference/functions/functions/typed/a-1/apart.md) · function · `(expr: string, variable?: string): string`
 - [`append`](functions.md) · alias · `(arr: ArrayManipulationInput, values: ArrayManipulationInput, axis: number | null): ArrayManipulationOutput`
-- [`appendArray`](functions.md) · function · `(arr: ArrayManipulationInput, values: ArrayManipulationInput, axis?: number | null): ArrayManipulationOutput`
-- [`appendTo`](functions.md) · function · `<T>(list: T[], elem: T): T[]`
-- [`applyAlongAxis`](functions.md) · function · `<T = number>(fn: (slice: T[]) => unknown, axis: number, a: ArrayOpsInput): NestedValues<unknown>`
-- [`applyOverAxes`](functions.md) · function · `(fn: (array: NestedValues<unknown>, axis: number) => unknown, a: ArrayOpsInput, axes: number | readonly number[]): NestedValues<unknown>`
-- [`arange`](functions.md) · function · `(stop: number): number[]`
-- [`arg`](functions.md) · function · `(args_0: number): number`
-- [`argmax`](functions.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
-- [`argmin`](functions.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
+- [`appendArray`](../reference/functions/functions/typed/a-1/appendArray.md) · function · `(arr: ArrayManipulationInput, values: ArrayManipulationInput, axis?: number | null): ArrayManipulationOutput`
+- [`appendTo`](../reference/functions/functions/typed/a-1/appendTo.md) · function · `<T>(list: T[], elem: T): T[]`
+- [`applyAlongAxis`](../reference/functions/functions/typed/a-1/applyAlongAxis.md) · function · `<T = number>(fn: (slice: T[]) => unknown, axis: number, a: ArrayOpsInput): NestedValues<unknown>`
+- [`applyOverAxes`](../reference/functions/functions/typed/a-1/applyOverAxes.md) · function · `(fn: (array: NestedValues<unknown>, axis: number) => unknown, a: ArrayOpsInput, axes: number | readonly number[]): NestedValues<unknown>`
+- [`arange`](../reference/functions/functions/typed/a-1/arange.md) · function · `(stop: number): number[]`
+- [`arg`](../reference/functions/functions/typed/a-1/arg.md) · function · `(args_0: number): number`
+- [`argmax`](../reference/functions/functions/typed/a-1/argmax.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
+- [`argmin`](../reference/functions/functions/typed/a-1/argmin.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
 - [`argpartition`](functions.md) · alias · `(a: SortableInput, kth: number | readonly number[] | NumericTypedArray, axisOrOptions?: number | null | ArrayPartitionOptions, options?: ArrayPartitionOptions): NestedValues<number>`
 - [`argsort`](functions.md) · alias · `(a: SortableInput, axisOrOptions?: number | null | ArraySortKind | ArraySortDirection | ArraySortOptions, options?: ArraySortKind | ArraySortDirection | ArraySortOptions): NestedValues<number>`
-- [`argwhere`](functions.md) · function · `(a: ArrayOpsInput): number[][]`
-- [`array`](functions.md) · function · `(a: ArrayCreationInput, options?: ArrayCoercionOptions): unknown[]`
+- [`argwhere`](../reference/functions/functions/typed/a-1/argwhere.md) · function · `(a: ArrayOpsInput): number[][]`
+- [`array`](../reference/functions/functions/typed/a-1/array.md) · function · `(a: ArrayCreationInput, options?: ArrayCoercionOptions): unknown[]`
 - [`ARRAY_WORKER_THRESHOLD`](functions.md) · constant
 - [`arrayCat`](functions.md) · alias · `(axis: number, ...arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
-- [`arrayEqual`](functions.md) · function · `(a1: ArrayOpsInput, a2: ArrayOpsInput, equalNanOrOptions?: boolean | { readonly equalNan?: boolean }): boolean`
-- [`arrayEquiv`](functions.md) · function · `(a1: ArrayOpsInput, a2: ArrayOpsInput): boolean`
-- [`arrayExtract`](functions.md) · function · `(condition: ArrayOpsInput, a: ArrayOpsInput): unknown[]`
+- [`arrayEqual`](../reference/functions/functions/typed/a-1/arrayEqual.md) · function · `(a1: ArrayOpsInput, a2: ArrayOpsInput, equalNanOrOptions?: boolean | { readonly equalNan?: boolean }): boolean`
+- [`arrayEquiv`](../reference/functions/functions/typed/a-1/arrayEquiv.md) · function · `(a1: ArrayOpsInput, a2: ArrayOpsInput): boolean`
+- [`arrayExtract`](../reference/functions/functions/typed/a-1/arrayExtract.md) · function · `(condition: ArrayOpsInput, a: ArrayOpsInput): unknown[]`
 - [`arrayHorzcat`](functions.md) · alias · `(...arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
-- [`arrayLength`](functions.md) · function · `(x: ArrayOpsInput): number`
-- [`arrayPiecewise`](functions.md) · function · `<T = number>(x: ArrayOpsInput, conditions: readonly ArrayOpsInput[], branches: readonly ArrayPiecewiseBranch<T>[]): NestedValues<unknown>`
-- [`arrayPlace`](functions.md) · function · `(a: ArrayOpsInput, mask: ArrayOpsInput, values: ArrayOpsInput): NestedValues<unknown>`
-- [`arraySplit`](functions.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray, axis = 0): ArrayManipulationOutput[]`
-- [`asarray`](functions.md) · function · `(a: ArrayCreationInput, options?: ArrayCoercionOptions): unknown[]`
-- [`asarrayChkfinite`](functions.md) · function · `(a: ArrayCreationInput): unknown[]`
-- [`ascontiguousarray`](functions.md) · function · `(a: ArrayCreationInput): Float64Array`
-- [`assocLegendreP`](functions.md) · function · `(n: number, m: number, x: number, options: AssocLegendrePOptions = {}): number | number[]`
-- [`assumptionsOf`](functions.md) · function · `(target: string, local?: AssumptionInput): Set<string>`
-- [`atleast1d`](functions.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
-- [`atleast2d`](functions.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
-- [`atleast3d`](functions.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
-- [`autoCorrelation`](functions.md) · function · `(a: number[]): number[]`
-- [`bandpassFilter`](functions.md) · function · `(samples: number[], low: number, high: number, order?: number): number[]`
-- [`bartlettPSD`](functions.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, opts?: { frameLength?: i32; }): { psd: number[]; frequencies: number[]; frameLength: number; }`
-- [`bellNumbers`](functions.md) · function · `(args_0: number): number`
-- [`bernstein`](functions.md) · function · `(args_0: number, args_1: number, args_2: number): number`
-- [`bernsteinMatrix`](functions.md) · function · `(n: number): number[][]`
-- [`besselI`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`besselIe`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`besselJ`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`besselJ0`](functions.md) · function · `(args_0: number): number`
-- [`besselJ1`](functions.md) · function · `(args_0: number): number`
-- [`besselJe`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`besselK`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`besselKe`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`besselY`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`besselY0`](functions.md) · function · `(args_0: number): number`
-- [`besselY1`](functions.md) · function · `(args_0: number): number`
-- [`besselYe`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`betaln`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`betweennessCentrality`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, opts?: BetweennessOptions & CentralityRestartOptions): Promise<BetweennessResult | BetweennessRestartResult>`
-- [`bezierCurve`](functions.md) · function · `(controlPointsInput: NativeMatrixInput<number[][]>, t: f64): number[]`
-- [`bin`](functions.md) · function · `(args_0: number): string`
-- [`bincount`](functions.md) · function · `(x: ArrayOpsInput, options?: BincountOptions): number[]`
-- [`BinLists`](functions.md) · function · `(data: readonly number[], ...specs: readonly BinSpecification[]): number[][]`
-- [`binom`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`bitAnd`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`bitNot`](functions.md) · function · `(args_0: number): number`
-- [`bitOr`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`bitXor`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`blank`](functions.md) · function · `(name?: string, test?: WildcardTest): PatternWildcard`
-- [`blankNullSequence`](functions.md) · function · `(name?: string, test?: WildcardTest): PatternWildcard`
-- [`blankSequence`](functions.md) · function · `(name?: string, test?: WildcardTest): PatternWildcard`
-- [`block`](functions.md) · function · `(arrays: unknown): unknown`
-- [`blockMap`](functions.md) · function · `<T, R>(fn: (block: T[], index: number) => R, list: readonly T[], n: number | UpToSpec, d?: number): R[]`
+- [`arrayLength`](../reference/functions/functions/typed/a-2/arrayLength.md) · function · `(x: ArrayOpsInput): number`
+- [`arrayPiecewise`](../reference/functions/functions/typed/a-2/arrayPiecewise.md) · function · `<T = number>(x: ArrayOpsInput, conditions: readonly ArrayOpsInput[], branches: readonly ArrayPiecewiseBranch<T>[]): NestedValues<unknown>`
+- [`arrayPlace`](../reference/functions/functions/typed/a-2/arrayPlace.md) · function · `(a: ArrayOpsInput, mask: ArrayOpsInput, values: ArrayOpsInput): NestedValues<unknown>`
+- [`arraySplit`](../reference/functions/functions/typed/a-2/arraySplit.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray, axis = 0): ArrayManipulationOutput[]`
+- [`asarray`](../reference/functions/functions/typed/a-2/asarray.md) · function · `(a: ArrayCreationInput, options?: ArrayCoercionOptions): unknown[]`
+- [`asarrayChkfinite`](../reference/functions/functions/typed/a-2/asarrayChkfinite.md) · function · `(a: ArrayCreationInput): unknown[]`
+- [`ascontiguousarray`](../reference/functions/functions/typed/a-2/ascontiguousarray.md) · function · `(a: ArrayCreationInput): Float64Array`
+- [`assocLegendreP`](../reference/functions/functions/typed/a-2/assocLegendreP.md) · function · `(n: number, m: number, x: number, options: AssocLegendrePOptions = {}): number | number[]`
+- [`assumptionsOf`](../reference/functions/functions/typed/a-2/assumptionsOf.md) · function · `(target: string, local?: AssumptionInput): Set<string>`
+- [`atleast1d`](../reference/functions/functions/typed/a-2/atleast1d.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
+- [`atleast2d`](../reference/functions/functions/typed/a-2/atleast2d.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
+- [`atleast3d`](../reference/functions/functions/typed/a-2/atleast3d.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
+- [`autoCorrelation`](../reference/functions/functions/typed/a-2/autoCorrelation.md) · function · `(a: number[]): number[]`
+- [`bandpassFilter`](../reference/functions/functions/typed/b-1/bandpassFilter.md) · function · `(samples: number[], low: number, high: number, order?: number): number[]`
+- [`bartlettPSD`](../reference/functions/functions/typed/b-1/bartlettPSD.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, opts?: { frameLength?: i32; }): { psd: number[]; frequencies: number[]; frameLength: number; }`
+- [`bellNumbers`](../reference/functions/functions/typed/b-1/bellNumbers.md) · function · `(args_0: number): number`
+- [`bernstein`](../reference/functions/functions/typed/b-1/bernstein.md) · function · `(args_0: number, args_1: number, args_2: number): number`
+- [`bernsteinMatrix`](../reference/functions/functions/typed/b-1/bernsteinMatrix.md) · function · `(n: number): number[][]`
+- [`besselI`](../reference/functions/functions/typed/b-1/besselI.md) · function · `(args_0: number, args_1: number): number`
+- [`besselIe`](../reference/functions/functions/typed/b-1/besselIe.md) · function · `(args_0: number, args_1: number): number`
+- [`besselJ`](../reference/functions/functions/typed/b-1/besselJ.md) · function · `(args_0: number, args_1: number): number`
+- [`besselJ0`](../reference/functions/functions/typed/b-1/besselJ0.md) · function · `(args_0: number): number`
+- [`besselJ1`](../reference/functions/functions/typed/b-1/besselJ1.md) · function · `(args_0: number): number`
+- [`besselJe`](../reference/functions/functions/typed/b-1/besselJe.md) · function · `(args_0: number, args_1: number): number`
+- [`besselK`](../reference/functions/functions/typed/b-1/besselK.md) · function · `(args_0: number, args_1: number): number`
+- [`besselKe`](../reference/functions/functions/typed/b-1/besselKe.md) · function · `(args_0: number, args_1: number): number`
+- [`besselY`](../reference/functions/functions/typed/b-1/besselY.md) · function · `(args_0: number, args_1: number): number`
+- [`besselY0`](../reference/functions/functions/typed/b-1/besselY0.md) · function · `(args_0: number): number`
+- [`besselY1`](../reference/functions/functions/typed/b-1/besselY1.md) · function · `(args_0: number): number`
+- [`besselYe`](../reference/functions/functions/typed/b-1/besselYe.md) · function · `(args_0: number, args_1: number): number`
+- [`betaln`](../reference/functions/functions/typed/b-1/betaln.md) · function · `(args_0: number, args_1: number): number`
+- [`betweennessCentrality`](../reference/functions/functions/typed/b-1/betweennessCentrality.md) · function · `(adjInput: NativeMatrixInput<number[][]>, opts?: BetweennessOptions & CentralityRestartOptions): Promise<BetweennessResult | BetweennessRestartResult>`
+- [`bezierCurve`](../reference/functions/functions/typed/b-1/bezierCurve.md) · function · `(controlPointsInput: NativeMatrixInput<number[][]>, t: f64): number[]`
+- [`bin`](../reference/functions/functions/typed/b-1/bin.md) · function · `(args_0: number): string`
+- [`bincount`](../reference/functions/functions/typed/b-1/bincount.md) · function · `(x: ArrayOpsInput, options?: BincountOptions): number[]`
+- [`BinLists`](../reference/functions/functions/typed/b-1/BinLists.md) · function · `(data: readonly number[], ...specs: readonly BinSpecification[]): number[][]`
+- [`binom`](../reference/functions/functions/typed/b-1/binom.md) · function · `(args_0: number, args_1: number): number`
+- [`bitAnd`](../reference/functions/functions/typed/b-1/bitAnd.md) · function · `(args_0: number, args_1: number): number`
+- [`bitNot`](../reference/functions/functions/typed/b-2/bitNot.md) · function · `(args_0: number): number`
+- [`bitOr`](../reference/functions/functions/typed/b-2/bitOr.md) · function · `(args_0: number, args_1: number): number`
+- [`bitXor`](../reference/functions/functions/typed/b-2/bitXor.md) · function · `(args_0: number, args_1: number): number`
+- [`blank`](../reference/functions/functions/typed/b-2/blank.md) · function · `(name?: string, test?: WildcardTest): PatternWildcard`
+- [`blankNullSequence`](../reference/functions/functions/typed/b-2/blankNullSequence.md) · function · `(name?: string, test?: WildcardTest): PatternWildcard`
+- [`blankSequence`](../reference/functions/functions/typed/b-2/blankSequence.md) · function · `(name?: string, test?: WildcardTest): PatternWildcard`
+- [`block`](../reference/functions/functions/typed/b-2/block.md) · function · `(arrays: unknown): unknown`
+- [`blockMap`](../reference/functions/functions/typed/b-2/blockMap.md) · function · `<T, R>(fn: (block: T[], index: number) => R, list: readonly T[], n: number | UpToSpec, d?: number): R[]`
 - [`Booleans`](functions.md) · constant
-- [`broadcastArrays`](functions.md) · function · `(...arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput[]`
-- [`broadcastShapes`](functions.md) · function · `(...shapes: readonly (number | readonly number[] | NumericTypedArray)[]): number[]`
-- [`broadcastTo`](functions.md) · function · `(array: ArrayManipulationInput, shape: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
-- [`bspline`](functions.md) · function · `(controlPointsInput: NativeMatrixInput<number[][]>, degree: i32, t: f64): number[]`
-- [`bsxfun`](functions.md) · function · `<TResult = unknown>(func: (a: unknown, b: unknown) => TResult, a: ArrayManipulationInput, b: ArrayManipulationInput): NestedValues<TResult>`
-- [`cancel`](functions.md) · function · `(expr: string): string`
-- [`carlsonRC`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`carlsonRD`](functions.md) · function · `(args_0: number, args_1: number, args_2: number): number`
-- [`carlsonRF`](functions.md) · function · `(args_0: number, args_1: number, args_2: number): number`
-- [`carlsonRJ`](functions.md) · function · `(args_0: number, args_1: number, args_2: number, args_3: number): number`
-- [`carmichaelLambda`](functions.md) · function · `(args_0: number): number`
-- [`cases`](functions.md) · function · `<T = unknown>(list: readonly T[], matcher: WolframMatcher<T>, level?: 1 | readonly [1], maxCount?: number): T[]`
-- [`catalan`](functions.md) · function · `(args_0: number): number`
-- [`catenate`](functions.md) · function · `<T = unknown>(lists: readonly (readonly T[])[]): T[]`
+- [`broadcastArrays`](../reference/functions/functions/typed/b-2/broadcastArrays.md) · function · `(...arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput[]`
+- [`broadcastShapes`](../reference/functions/functions/typed/b-2/broadcastShapes.md) · function · `(...shapes: readonly (number | readonly number[] | NumericTypedArray)[]): number[]`
+- [`broadcastTo`](../reference/functions/functions/typed/b-2/broadcastTo.md) · function · `(array: ArrayManipulationInput, shape: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
+- [`bspline`](../reference/functions/functions/typed/b-2/bspline.md) · function · `(controlPointsInput: NativeMatrixInput<number[][]>, degree: i32, t: f64): number[]`
+- [`bsxfun`](../reference/functions/functions/typed/b-2/bsxfun.md) · function · `<TResult = unknown>(func: (a: unknown, b: unknown) => TResult, a: ArrayManipulationInput, b: ArrayManipulationInput): NestedValues<TResult>`
+- [`cancel`](../reference/functions/functions/typed/c-1/cancel.md) · function · `(expr: string): string`
+- [`carlsonRC`](../reference/functions/functions/typed/c-1/carlsonRC.md) · function · `(args_0: number, args_1: number): number`
+- [`carlsonRD`](../reference/functions/functions/typed/c-1/carlsonRD.md) · function · `(args_0: number, args_1: number, args_2: number): number`
+- [`carlsonRF`](../reference/functions/functions/typed/c-1/carlsonRF.md) · function · `(args_0: number, args_1: number, args_2: number): number`
+- [`carlsonRJ`](../reference/functions/functions/typed/c-1/carlsonRJ.md) · function · `(args_0: number, args_1: number, args_2: number, args_3: number): number`
+- [`carmichaelLambda`](../reference/functions/functions/typed/c-1/carmichaelLambda.md) · function · `(args_0: number): number`
+- [`cases`](../reference/functions/functions/typed/c-1/cases.md) · function · `<T = unknown>(list: readonly T[], matcher: WolframMatcher<T>, level?: 1 | readonly [1], maxCount?: number): T[]`
+- [`catalan`](../reference/functions/functions/typed/c-1/catalan.md) · function · `(args_0: number): number`
+- [`catenate`](../reference/functions/functions/typed/c-1/catenate.md) · function · `<T = unknown>(lists: readonly (readonly T[])[]): T[]`
 - [`CENTRALITY_WORKER_THRESHOLD`](functions.md) · constant
-- [`characteristicPolynomial`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[]`
-- [`characterRange`](functions.md) · function · `(start: string | number, end: string | number): string[]`
-- [`characters`](functions.md) · function · `(str: string): string[]`
-- [`cheb2poly`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`chebadd`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`chebcompanion`](functions.md) · function · `(c: RealSeriesOperand): number[][]`
-- [`chebder`](functions.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
-- [`chebdiv`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
-- [`chebfit`](functions.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
-- [`chebfromroots`](functions.md) · function · `(roots: readonly number[] | Float64Array): number[]`
-- [`chebgrid2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`chebgrid3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`chebint`](functions.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
-- [`chebinterpolate`](functions.md) · function · `<Args extends readonly unknown[] = []>(func: (x: number, ...args: Args) => number, deg: number, args?: Args): number[]`
-- [`chebline`](functions.md) · function · `(off: number, scl: number): number[]`
-- [`chebmul`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`chebmulx`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`chebpow`](functions.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
-- [`chebpts1`](functions.md) · function · `(npts: number): number[]`
-- [`chebpts2`](functions.md) · function · `(npts: number): number[]`
-- [`chebroots`](functions.md) · function · `(c: SeriesOperand): Complex[]`
-- [`chebsub`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`chebtrim`](functions.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
-- [`chebval`](functions.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
-- [`chebval2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`chebval3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`chebvalnd`](functions.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
-- [`chebvander`](functions.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
-- [`chebvander2d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
-- [`chebvander3d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
-- [`chebweight`](functions.md) · function · `(x: number): number`
+- [`characteristicPolynomial`](../reference/functions/functions/typed/c-1/characteristicPolynomial.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[]`
+- [`characterRange`](../reference/functions/functions/typed/c-1/characterRange.md) · function · `(start: string | number, end: string | number): string[]`
+- [`characters`](../reference/functions/functions/typed/c-1/characters.md) · function · `(str: string): string[]`
+- [`cheb2poly`](../reference/functions/functions/typed/c-1/cheb2poly.md) · function · `(c: RealSeriesOperand): number[]`
+- [`chebadd`](../reference/functions/functions/typed/c-1/chebadd.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`chebcompanion`](../reference/functions/functions/typed/c-1/chebcompanion.md) · function · `(c: RealSeriesOperand): number[][]`
+- [`chebder`](../reference/functions/functions/typed/c-1/chebder.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
+- [`chebdiv`](../reference/functions/functions/typed/c-1/chebdiv.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
+- [`chebfit`](../reference/functions/functions/typed/c-1/chebfit.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
+- [`chebfromroots`](../reference/functions/functions/typed/c-1/chebfromroots.md) · function · `(roots: readonly number[] | Float64Array): number[]`
+- [`chebgrid2d`](../reference/functions/functions/typed/c-1/chebgrid2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`chebgrid3d`](../reference/functions/functions/typed/c-1/chebgrid3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`chebint`](../reference/functions/functions/typed/c-1/chebint.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
+- [`chebinterpolate`](../reference/functions/functions/typed/c-1/chebinterpolate.md) · function · `<Args extends readonly unknown[] = []>(func: (x: number, ...args: Args) => number, deg: number, args?: Args): number[]`
+- [`chebline`](../reference/functions/functions/typed/c-1/chebline.md) · function · `(off: number, scl: number): number[]`
+- [`chebmul`](../reference/functions/functions/typed/c-2/chebmul.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`chebmulx`](../reference/functions/functions/typed/c-2/chebmulx.md) · function · `(c: RealSeriesOperand): number[]`
+- [`chebpow`](../reference/functions/functions/typed/c-2/chebpow.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
+- [`chebpts1`](../reference/functions/functions/typed/c-2/chebpts1.md) · function · `(npts: number): number[]`
+- [`chebpts2`](../reference/functions/functions/typed/c-2/chebpts2.md) · function · `(npts: number): number[]`
+- [`chebroots`](../reference/functions/functions/typed/c-2/chebroots.md) · function · `(c: SeriesOperand): Complex[]`
+- [`chebsub`](../reference/functions/functions/typed/c-2/chebsub.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`chebtrim`](../reference/functions/functions/typed/c-2/chebtrim.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
+- [`chebval`](../reference/functions/functions/typed/c-2/chebval.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
+- [`chebval2d`](../reference/functions/functions/typed/c-2/chebval2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`chebval3d`](../reference/functions/functions/typed/c-2/chebval3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`chebvalnd`](../reference/functions/functions/typed/c-2/chebvalnd.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
+- [`chebvander`](../reference/functions/functions/typed/c-2/chebvander.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
+- [`chebvander2d`](../reference/functions/functions/typed/c-2/chebvander2d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
+- [`chebvander3d`](../reference/functions/functions/typed/c-2/chebvander3d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
+- [`chebweight`](../reference/functions/functions/typed/c-2/chebweight.md) · function · `(x: number): number`
 - [`Chebyshev`](functions.md) · class · `new (coef: RealSeriesOperand | RealVectorInput, domain?: SeriesDomain, window?: SeriesDomain, symbol?: string): Chebyshev`
-- [`chebyshevApprox`](functions.md) · function · `(f: (x: f64) => f64, a: f64, b: f64, n: i32 = 10): (x: f64) => f64`
-- [`chebyshevFit`](functions.md) · function · `(a: number[], b: number[], degree: number): number[]`
-- [`chebyshevT`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`chebyshevU`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`ChebyshevU`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`chineseRemainder`](functions.md) · function · `(...args: unknown[]): number | bigint`
-- [`chirpZTransform`](functions.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, m: number, phiStart?: number, phiStep?: number): { re: Float64Array; im: Float64Array; }`
+- [`chebyshevApprox`](../reference/functions/functions/typed/c-2/chebyshevApprox.md) · function · `(f: (x: f64) => f64, a: f64, b: f64, n: i32 = 10): (x: f64) => f64`
+- [`chebyshevFit`](../reference/functions/functions/typed/c-2/chebyshevFit.md) · function · `(a: number[], b: number[], degree: number): number[]`
+- [`chebyshevT`](../reference/functions/functions/typed/c-2/chebyshevT.md) · function · `(args_0: number, args_1: number): number`
+- [`chebyshevU`](../reference/functions/functions/typed/c-2/chebyshevU-2.md) · function · `(args_0: number, args_1: number): number`
+- [`ChebyshevU`](../reference/functions/functions/typed/c-1/ChebyshevU.md) · function · `(args_0: number, args_1: number): number`
+- [`chineseRemainder`](../reference/functions/functions/typed/c-2/chineseRemainder.md) · function · `(...args: unknown[]): number | bigint`
+- [`chirpZTransform`](../reference/functions/functions/typed/c-2/chirpZTransform.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, m: number, phiStart?: number, phiStep?: number): { re: Float64Array; im: Float64Array; }`
 - [`chiSquareTest`](../reference/functions/statistics/tests-of-significance/a-p/chiSquareTest.md) · alias · `(observed: NativeMatrixInput<f64[] | import("../../../node_modules/@danielsimonjr/mat...`
-- [`choose`](functions.md) · function · `(a: ArrayOpsInput, choices: readonly ArrayOpsInput[] | ArrayOpsInput, options?: ArrayChooseOptions): NestedValues<unknown>`
-- [`circshift`](functions.md) · function · `(a: ArrayManipulationInput, k: number | readonly number[] | NumericTypedArray, dim?: number): ArrayManipulationOutput`
-- [`clip`](functions.md) · function · `(a: ArrayOpsInput, aMin: ArrayOpsInput | null | undefined, aMax: ArrayOpsInput | null | undefined): NestedValues<number>`
-- [`coefficientList`](functions.md) · function · `(coeffs: number[]): number[]`
-- [`collect`](functions.md) · function · `(expr: string, variable: string | readonly string[]): string`
-- [`columnStack`](functions.md) · function · `(arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
-- [`combine`](functions.md) · function · `(expr: string, target: CombineTarget | readonly CombineTarget[], options?: CombineOptions): string`
-- [`compareNatural`](functions.md) · function · `(...args: unknown[]): number`
-- [`compareText`](functions.md) · function · `(args_0: string, args_1: string): number`
-- [`compareUnits`](functions.md) · function · `(...args: unknown[]): number`
-- [`complexExpand`](functions.md) · function · `(expr: string, complexVars?: readonly string[]): string`
-- [`complexityFunction`](functions.md) · function · `(expr: string): number`
-- [`composeList`](functions.md) · function · `<T = unknown>(fns: readonly ((value: T, index: number) => T)[], x: T): T[]`
-- [`composition`](functions.md) · function · `(args_0: bigint, args_1: bigint): bigint`
-- [`compress`](functions.md) · function · `(condition: ArrayOpsInput, a: ArrayOpsInput, axis?: number | null): NestedValues<unknown>`
-- [`concatenate`](functions.md) · function · `(arrays: readonly ArrayManipulationInput[], axis: number | null = 0): ArrayManipulationOutput`
-- [`cond`](functions.md) · function · `(...args: unknown[]): number`
-- [`conj`](functions.md) · function · `(args_0: number): number`
-- [`connectedComponents`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[][]`
-- [`conv`](functions.md) · function · `(u: readonly number[] | Float64Array, v: readonly number[] | Float64Array, shape?: ConvShape): number[]`
-- [`convolve`](functions.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode): number[]`
-- [`convolveAsync`](functions.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode, options?: GpuConvolveOptions): Promise<number[]>`
-- [`coordinateBoundingBoxArray`](functions.md) · function · `(box: readonly [readonly number[], readonly number[]], step?: WolframCoordinateStep): NestedValues<number[]>`
-- [`coordinateBoundsArray`](functions.md) · function · `(bounds: readonly (readonly [number, number])[], step?: WolframCoordinateStep): NestedValues<number[]>`
+- [`choose`](../reference/functions/functions/typed/c-2/choose.md) · function · `(a: ArrayOpsInput, choices: readonly ArrayOpsInput[] | ArrayOpsInput, options?: ArrayChooseOptions): NestedValues<unknown>`
+- [`circshift`](../reference/functions/functions/typed/c-2/circshift.md) · function · `(a: ArrayManipulationInput, k: number | readonly number[] | NumericTypedArray, dim?: number): ArrayManipulationOutput`
+- [`clip`](../reference/functions/functions/typed/c-2/clip.md) · function · `(a: ArrayOpsInput, aMin: ArrayOpsInput | null | undefined, aMax: ArrayOpsInput | null | undefined): NestedValues<number>`
+- [`coefficientList`](../reference/functions/functions/typed/c-3/coefficientList.md) · function · `(coeffs: number[]): number[]`
+- [`collect`](../reference/functions/functions/typed/c-3/collect.md) · function · `(expr: string, variable: string | readonly string[]): string`
+- [`columnStack`](../reference/functions/functions/typed/c-3/columnStack.md) · function · `(arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
+- [`combine`](../reference/functions/functions/typed/c-3/combine.md) · function · `(expr: string, target: CombineTarget | readonly CombineTarget[], options?: CombineOptions): string`
+- [`compareNatural`](../reference/functions/functions/typed/c-3/compareNatural.md) · function · `(...args: unknown[]): number`
+- [`compareText`](../reference/functions/functions/typed/c-3/compareText.md) · function · `(args_0: string, args_1: string): number`
+- [`compareUnits`](../reference/functions/functions/typed/c-3/compareUnits.md) · function · `(...args: unknown[]): number`
+- [`complexExpand`](../reference/functions/functions/typed/c-3/complexExpand.md) · function · `(expr: string, complexVars?: readonly string[]): string`
+- [`complexityFunction`](../reference/functions/functions/typed/c-3/complexityFunction.md) · function · `(expr: string): number`
+- [`composeList`](../reference/functions/functions/typed/c-3/composeList.md) · function · `<T = unknown>(fns: readonly ((value: T, index: number) => T)[], x: T): T[]`
+- [`composition`](../reference/functions/functions/typed/c-3/composition.md) · function · `(args_0: bigint, args_1: bigint): bigint`
+- [`compress`](../reference/functions/functions/typed/c-3/compress.md) · function · `(condition: ArrayOpsInput, a: ArrayOpsInput, axis?: number | null): NestedValues<unknown>`
+- [`concatenate`](../reference/functions/functions/typed/c-3/concatenate.md) · function · `(arrays: readonly ArrayManipulationInput[], axis: number | null = 0): ArrayManipulationOutput`
+- [`cond`](../reference/functions/functions/typed/c-3/cond.md) · function · `(...args: unknown[]): number`
+- [`conj`](../reference/functions/functions/typed/c-3/conj.md) · function · `(args_0: number): number`
+- [`connectedComponents`](../reference/functions/functions/typed/c-3/connectedComponents.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[][]`
+- [`conv`](../reference/functions/functions/typed/c-3/conv.md) · function · `(u: readonly number[] | Float64Array, v: readonly number[] | Float64Array, shape?: ConvShape): number[]`
+- [`convolve`](../reference/functions/functions/typed/c-3/convolve.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode): number[]`
+- [`convolveAsync`](../reference/functions/functions/typed/c-3/convolveAsync.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode, options?: GpuConvolveOptions): Promise<number[]>`
+- [`coordinateBoundingBoxArray`](../reference/functions/functions/typed/c-3/coordinateBoundingBoxArray.md) · function · `(box: readonly [readonly number[], readonly number[]], step?: WolframCoordinateStep): NestedValues<number[]>`
+- [`coordinateBoundsArray`](../reference/functions/functions/typed/c-3/coordinateBoundsArray.md) · function · `(bounds: readonly (readonly [number, number])[], step?: WolframCoordinateStep): NestedValues<number[]>`
 - [`copy`](functions.md) · alias · `(a: ArrayCreationInput): unknown`
-- [`copyArray`](functions.md) · function · `(a: ArrayCreationInput): unknown`
-- [`copyto`](functions.md) · function · `<TDst extends unknown[] | NumericTypedArray>(dst: TDst, src: ArrayManipulationInput, whereOrOptions?: CopytoOptions | ArrayManipulationInput): TDst`
+- [`copyArray`](../reference/functions/functions/typed/c-3/copyArray.md) · function · `(a: ArrayCreationInput): unknown`
+- [`copyto`](../reference/functions/functions/typed/c-3/copyto.md) · function · `<TDst extends unknown[] | NumericTypedArray>(dst: TDst, src: ArrayManipulationInput, whereOrOptions?: CopytoOptions | ArrayManipulationInput): TDst`
 - [`corrcoef`](../reference/functions/statistics/correlation-measures/a-n/corrcoef.md) · alias · `(...args: unknown[]): OutputMatrix`
-- [`correlate`](functions.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode): number[]`
-- [`correlateAsync`](functions.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode, options?: GpuConvolveOptions): Promise<number[]>`
-- [`cosIntegral`](functions.md) · function · `(args_0: number): number`
-- [`countMatches`](functions.md) · function · `<T = unknown>(list: readonly T[], matcher: WolframMatcher<T>): number`
-- [`countNonzero`](functions.md) · function · `(a: ArrayOpsInput, axis?: AxisArgument | CountNonzeroOptions, options?: CountNonzeroOptions): number | NestedValues<number>`
+- [`correlate`](../reference/functions/functions/typed/c-3/correlate.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode): number[]`
+- [`correlateAsync`](../reference/functions/functions/typed/c-3/correlateAsync.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode, options?: GpuConvolveOptions): Promise<number[]>`
+- [`cosIntegral`](../reference/functions/functions/typed/c-4/cosIntegral.md) · function · `(args_0: number): number`
+- [`countMatches`](../reference/functions/functions/typed/c-4/countMatches.md) · function · `<T = unknown>(list: readonly T[], matcher: WolframMatcher<T>): number`
+- [`countNonzero`](../reference/functions/functions/typed/c-4/countNonzero.md) · function · `(a: ArrayOpsInput, axis?: AxisArgument | CountNonzeroOptions, options?: CountNonzeroOptions): number | NestedValues<number>`
 - [`cov`](../reference/functions/statistics/correlation-measures/a-n/cov.md) · alias · `(...args: unknown[]): number | OutputMatrix`
-- [`crossCorrelation`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`csort`](functions.md) · function · `(a: SortableInput, n: number, options?: MathcadIndexOptions): unknown[][]`
-- [`cspline`](functions.md) · function · `<X extends SampleVector, Y extends SampleVector>(xs: X, ys: Y, bcType?: CubicSplineBC): InterpolantOf<X, Y>`
-- [`cubicSpline`](functions.md) · function · `(coordinates: ScientificVector, values: ScientificVector, bcType?: CubicSplineBC | CubicSplineOptions): (x: number) => number`
-- [`cumulativeProd`](functions.md) · function · `(x: AxisReductionInput, options?: NanCumulateOptions): unknown`
-- [`cumulativeSum`](functions.md) · function · `(x: AxisReductionInput, options?: NanCumulateOptions): unknown`
-- [`curvefit`](functions.md) · function · `(f: CurveModel, xs: ScientificVector, ys: ScientificVector, p0: number[], opts?: CurvefitOptions & { fullOutput?: false; }): number[]`
-- [`DAi`](functions.md) · function · `(args_0: number): number`
-- [`DBi`](functions.md) · function · `(args_0: number): number`
-- [`dct`](functions.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
-- [`deconv`](functions.md) · function · `(u: RealVectorInput, v: RealVectorInput, options?: DeconvOptions): DeconvResult`
-- [`deepEqual`](functions.md) · function · `(...args: unknown[]): boolean`
-- [`degree`](functions.md) · function · `(coeffs: ScientificVector): number`
-- [`deleteArrayElements`](functions.md) · function · `(arr: ArrayManipulationInput, obj: number | readonly number[] | readonly boolean[] | NumericTypedArray, axis?: number | null): ArrayManipulationOutput`
-- [`deleteAt`](functions.md) · function · `<T = unknown>(list: readonly T[], pos: WolframPositionSpec): unknown[]`
-- [`deleteCases`](functions.md) · function · `<T = unknown>(list: readonly T[], matcher: WolframMatcher<T>, level?: 1 | readonly [1], maxCount?: number): T[]`
-- [`deleteDuplicatesBy`](functions.md) · function · `<T>(list: readonly T[], keyFn: (value: T, index: number) => unknown): T[]`
+- [`crossCorrelation`](../reference/functions/functions/typed/c-4/crossCorrelation.md) · function · `(a: number[], b: number[]): number[]`
+- [`csort`](../reference/functions/functions/typed/c-4/csort.md) · function · `(a: SortableInput, n: number, options?: MathcadIndexOptions): unknown[][]`
+- [`cspline`](../reference/functions/functions/typed/c-4/cspline.md) · function · `<X extends SampleVector, Y extends SampleVector>(xs: X, ys: Y, bcType?: CubicSplineBC): InterpolantOf<X, Y>`
+- [`cubicSpline`](../reference/functions/functions/typed/c-4/cubicSpline.md) · function · `(coordinates: ScientificVector, values: ScientificVector, bcType?: CubicSplineBC | CubicSplineOptions): (x: number) => number`
+- [`cumulativeProd`](../reference/functions/functions/typed/c-4/cumulativeProd.md) · function · `(x: AxisReductionInput, options?: NanCumulateOptions): unknown`
+- [`cumulativeSum`](../reference/functions/functions/typed/c-4/cumulativeSum.md) · function · `(x: AxisReductionInput, options?: NanCumulateOptions): unknown`
+- [`curvefit`](../reference/functions/functions/typed/c-4/curvefit.md) · function · `(f: CurveModel, xs: ScientificVector, ys: ScientificVector, p0: number[], opts?: CurvefitOptions & { fullOutput?: false; }): number[]`
+- [`DAi`](../reference/functions/functions/typed/d-1/DAi.md) · function · `(args_0: number): number`
+- [`DBi`](../reference/functions/functions/typed/d-1/DBi.md) · function · `(args_0: number): number`
+- [`dct`](../reference/functions/functions/typed/d-1/dct.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
+- [`deconv`](../reference/functions/functions/typed/d-1/deconv.md) · function · `(u: RealVectorInput, v: RealVectorInput, options?: DeconvOptions): DeconvResult`
+- [`deepEqual`](../reference/functions/functions/typed/d-1/deepEqual.md) · function · `(...args: unknown[]): boolean`
+- [`degree`](../reference/functions/functions/typed/d-1/degree.md) · function · `(coeffs: ScientificVector): number`
+- [`deleteArrayElements`](../reference/functions/functions/typed/d-1/deleteArrayElements.md) · function · `(arr: ArrayManipulationInput, obj: number | readonly number[] | readonly boolean[] | NumericTypedArray, axis?: number | null): ArrayManipulationOutput`
+- [`deleteAt`](../reference/functions/functions/typed/d-1/deleteAt.md) · function · `<T = unknown>(list: readonly T[], pos: WolframPositionSpec): unknown[]`
+- [`deleteCases`](../reference/functions/functions/typed/d-1/deleteCases.md) · function · `<T = unknown>(list: readonly T[], matcher: WolframMatcher<T>, level?: 1 | readonly [1], maxCount?: number): T[]`
+- [`deleteDuplicatesBy`](../reference/functions/functions/typed/d-1/deleteDuplicatesBy.md) · function · `<T>(list: readonly T[], keyFn: (value: T, index: number) => unknown): T[]`
 - [`deleteElements`](functions.md) · alias · `<T>(list: readonly T[], elements: ReadonlyMap<unknown, number>): T[]`
-- [`den`](functions.md) · function · `(args_0: boolean): bigint`
-- [`descartesSignChanges`](functions.md) · function · `(coeffs: Coefficients): number`
+- [`den`](../reference/functions/functions/typed/d-1/den.md) · function · `(args_0: boolean): bigint`
+- [`descartesSignChanges`](../reference/functions/functions/typed/d-1/descartesSignChanges.md) · function · `(coeffs: Coefficients): number`
 - [`describe`](../reference/functions/statistics/descriptive-measures/d-h/describe.md) · alias · `(...args: unknown[]): stats.DescribeResult`
-- [`diagflat`](functions.md) · function · `(v: ArrayCreationInput, k = 0): unknown[][]`
-- [`diagIndices`](functions.md) · function · `(n: number, ndim = 2): number[][]`
-- [`diagIndicesFrom`](functions.md) · function · `(a: ArrayOpsInput): number[][]`
-- [`diagMatrix`](functions.md) · function · `(v: ArrayCreationInput, k = 0): unknown[] | unknown[][]`
-- [`differences`](functions.md) · function · `(input: number[], orderOrOpts?: number | DifferencesOptions): number[]`
-- [`digitize`](functions.md) · function · `(x: ArrayOpsInput, bins: readonly number[] | Float64Array, options: boolean | { right?: boolean } = false): NestedValues<number>`
+- [`diagflat`](../reference/functions/functions/typed/d-1/diagflat.md) · function · `(v: ArrayCreationInput, k = 0): unknown[][]`
+- [`diagIndices`](../reference/functions/functions/typed/d-1/diagIndices.md) · function · `(n: number, ndim = 2): number[][]`
+- [`diagIndicesFrom`](../reference/functions/functions/typed/d-1/diagIndicesFrom.md) · function · `(a: ArrayOpsInput): number[][]`
+- [`diagMatrix`](../reference/functions/functions/typed/d-1/diagMatrix.md) · function · `(v: ArrayCreationInput, k = 0): unknown[] | unknown[][]`
+- [`differences`](../reference/functions/functions/typed/d-1/differences.md) · function · `(input: number[], orderOrOpts?: number | DifferencesOptions): number[]`
+- [`digitize`](../reference/functions/functions/typed/d-1/digitize.md) · function · `(x: ArrayOpsInput, bins: readonly number[] | Float64Array, options: boolean | { right?: boolean } = false): NestedValues<number>`
 - [`dirichletSample`](../reference/functions/statistics/distribution-functions/c-e/dirichletSample.md) · alias · `(...args: unknown[]): OutputMatrix`
-- [`discriminant`](functions.md) · function · `(coeffs: ScientificVector): f64`
-- [`divisors`](functions.md) · function · `(args_0: string): string[]`
-- [`divisorSigma`](functions.md) · function · `(args_0: number): number`
-- [`dotLeftDivide`](functions.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput): NestedValues<number | Complex>`
-- [`dsplit`](functions.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput[]`
-- [`dst`](functions.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
-- [`dstack`](functions.md) · function · `(arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
-- [`dwt`](functions.md) · function · `(x: number[], wavelet?: string): { approx: number[]; detail: number[]; }`
+- [`discriminant`](../reference/functions/functions/typed/d-1/discriminant.md) · function · `(coeffs: ScientificVector): f64`
+- [`divisors`](../reference/functions/functions/typed/d-1/divisors.md) · function · `(args_0: string): string[]`
+- [`divisorSigma`](../reference/functions/functions/typed/d-1/divisorSigma.md) · function · `(args_0: number): number`
+- [`dotLeftDivide`](../reference/functions/functions/typed/d-1/dotLeftDivide.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput): NestedValues<number | Complex>`
+- [`dsplit`](../reference/functions/functions/typed/d-1/dsplit.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput[]`
+- [`dst`](../reference/functions/functions/typed/d-1/dst.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
+- [`dstack`](../reference/functions/functions/typed/d-1/dstack.md) · function · `(arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
+- [`dwt`](../reference/functions/functions/typed/d-2/dwt.md) · function · `(x: number[], wavelet?: string): { approx: number[]; detail: number[]; }`
 - [`ecdf`](../reference/functions/statistics/correlation-measures/a-n/ecdf.md) · alias · `(...args: unknown[]): EcdfEstimate`
-- [`eigenvectorCentrality`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, opts?: EigenvectorOptions & CentralityRestartOptions): Promise<EigenvectorResult | EigenvectorRestartResult>`
-- [`element`](functions.md) · function · `<T>(arr: T[], index: number): T`
+- [`eigenvectorCentrality`](../reference/functions/functions/typed/e-1/eigenvectorCentrality.md) · function · `(adjInput: NativeMatrixInput<number[][]>, opts?: EigenvectorOptions & CentralityRestartOptions): Promise<EigenvectorResult | EigenvectorRestartResult>`
+- [`element`](../reference/functions/functions/typed/e-1/element.md) · function · `<T>(arr: T[], index: number): T`
 - [`elementwise`](functions.md) · alias · `<R = unknown>(fn: (...args: unknown[]) => R): (...args: unknown[]) => unknown`
-- [`eliminate`](functions.md) · function · `(system: string[], variable: string | string[]): string[]`
-- [`ellipticCE`](functions.md) · function · `(args_0: number): number`
-- [`ellipticCK`](functions.md) · function · `(args_0: number): number`
-- [`ellipticCPi`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`ellipticE`](functions.md) · function · `(args_0: number): number`
-- [`ellipticEIncomplete`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`ellipticF`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`ellipticK`](functions.md) · function · `(args_0: number): number`
-- [`ellipticNome`](functions.md) · function · `(args_0: number): number`
-- [`ellipticPi`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`empty`](functions.md) · function · `(shape: number | readonly number[]): NestedValues<number>`
-- [`emptyLike`](functions.md) · function · `(a: ArrayCreationInput): NestedValues<number>`
+- [`eliminate`](../reference/functions/functions/typed/e-1/eliminate.md) · function · `(system: string[], variable: string | string[]): string[]`
+- [`ellipticCE`](../reference/functions/functions/typed/e-1/ellipticCE.md) · function · `(args_0: number): number`
+- [`ellipticCK`](../reference/functions/functions/typed/e-1/ellipticCK.md) · function · `(args_0: number): number`
+- [`ellipticCPi`](../reference/functions/functions/typed/e-1/ellipticCPi.md) · function · `(args_0: number, args_1: number): number`
+- [`ellipticE`](../reference/functions/functions/typed/e-1/ellipticE.md) · function · `(args_0: number): number`
+- [`ellipticEIncomplete`](../reference/functions/functions/typed/e-1/ellipticEIncomplete.md) · function · `(args_0: number, args_1: number): number`
+- [`ellipticF`](../reference/functions/functions/typed/e-1/ellipticF.md) · function · `(args_0: number, args_1: number): number`
+- [`ellipticK`](../reference/functions/functions/typed/e-1/ellipticK.md) · function · `(args_0: number): number`
+- [`ellipticNome`](../reference/functions/functions/typed/e-1/ellipticNome.md) · function · `(args_0: number): number`
+- [`ellipticPi`](../reference/functions/functions/typed/e-1/ellipticPi.md) · function · `(args_0: number, args_1: number): number`
+- [`empty`](../reference/functions/functions/typed/e-1/empty.md) · function · `(shape: number | readonly number[]): NestedValues<number>`
+- [`emptyLike`](../reference/functions/functions/typed/e-1/emptyLike.md) · function · `(a: ArrayCreationInput): NestedValues<number>`
 - [`energyDistance`](functions.md) · alias · `(...args: unknown[]): number`
-- [`equalScalar`](functions.md) · function · `(args_0: number, args_1: number): boolean`
-- [`equalText`](functions.md) · function · `(...args: unknown[]): unknown`
-- [`eulerPhi`](functions.md) · function · `(args_0: number): number`
-- [`eval_chebyu`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`eventDetection`](functions.md) · function · `(f: (t: f64, y: number[]) => number[], y0Input: ScientificVector, tspanInput: [f64, f64] | VectorMatrix, event: (t: f64, y: number[]) => f64): ODESolution & { eventTime?: f64; }`
-- [`excludedForms`](functions.md) · function · `(...patterns: ExcludedFormPattern[]): ExcludedFormsSpec`
-- [`expand`](functions.md) · function · `(expr: string): string`
-- [`expandDims`](functions.md) · function · `(a: ArrayManipulationInput, axis: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
-- [`expfit`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`expIntegralEi`](functions.md) · function · `(args_0: number): number`
-- [`expit`](functions.md) · function · `(args_0: number): number`
+- [`equalScalar`](../reference/functions/functions/typed/e-1/equalScalar.md) · function · `(args_0: number, args_1: number): boolean`
+- [`equalText`](../reference/functions/functions/typed/e-1/equalText.md) · function · `(...args: unknown[]): unknown`
+- [`eulerPhi`](../reference/functions/functions/typed/e-1/eulerPhi.md) · function · `(args_0: number): number`
+- [`eval_chebyu`](../reference/functions/functions/typed/e-1/eval_chebyu.md) · function · `(args_0: number, args_1: number): number`
+- [`eventDetection`](../reference/functions/functions/typed/e-1/eventDetection.md) · function · `(f: (t: f64, y: number[]) => number[], y0Input: ScientificVector, tspanInput: [f64, f64] | VectorMatrix, event: (t: f64, y: number[]) => f64): ODESolution & { eventTime?: f64; }`
+- [`excludedForms`](../reference/functions/functions/typed/e-1/excludedForms.md) · function · `(...patterns: ExcludedFormPattern[]): ExcludedFormsSpec`
+- [`expand`](../reference/functions/functions/typed/e-1/expand.md) · function · `(expr: string): string`
+- [`expandDims`](../reference/functions/functions/typed/e-1/expandDims.md) · function · `(a: ArrayManipulationInput, axis: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
+- [`expfit`](../reference/functions/functions/typed/e-1/expfit.md) · function · `(a: number[], b: number[]): number[]`
+- [`expIntegralEi`](../reference/functions/functions/typed/e-1/expIntegralEi.md) · function · `(args_0: number): number`
+- [`expit`](../reference/functions/functions/typed/e-2/expit.md) · function · `(args_0: number): number`
 - [`expm`](functions.md) · alias · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`exprHead`](functions.md) · function · `(expr: unknown): string`
-- [`expToTrig`](functions.md) · function · `(expr: string): string`
-- [`extract`](functions.md) · function · `<T = unknown>(list: readonly T[], pos: WolframPositionSpec, transform?: (value: unknown) => unknown): unknown`
+- [`exprHead`](../reference/functions/functions/typed/e-2/exprHead.md) · function · `(expr: unknown): string`
+- [`expToTrig`](../reference/functions/functions/typed/e-1/expToTrig.md) · function · `(expr: string): string`
+- [`extract`](../reference/functions/functions/typed/e-2/extract.md) · function · `<T = unknown>(list: readonly T[], pos: WolframPositionSpec, transform?: (value: unknown) => unknown): unknown`
 - [`eye`](functions.md) · alias · `(n: number, m?: number, k = 0): number[][]`
-- [`factor`](functions.md) · function · `(expr: string): string`
-- [`fft2d`](functions.md) · function · `(xInput: NativeMatrixInput<number[][]>): { real: number[][]; imag: number[][]; }`
-- [`fft2dAsync`](functions.md) · function · `(xInput: NativeMatrixInput<number[][]>, options?: GpuFftOptions): Promise<{ real: number[][]; imag: number[][] }>`
-- [`fibonacci`](functions.md) · function · `(args_0: number): number`
-- [`fillDiagonal`](functions.md) · function · `(a: ArrayOpsInput, value: ArrayOpsInput, wrap = false): NestedValues<unknown>`
-- [`findList`](functions.md) · function · `(source: string | readonly string[], pattern: string | readonly string[] | RegExp | ((line: string, index: number) => boolean), maxCount?: number, options?: WolframFindListOptions): string[]`
-- [`findRoot`](functions.md) · function · `(f: (x: f64) => f64, a: f64, b: f64, opts?: FindRootOptions): f64`
-- [`findSubscripts`](functions.md) · function · `(x: ArrayOpsInput, k?: number | ArrayFindOptions, direction?: ArrayFindDirection | ArrayFindOptions, options?: ArrayFindOptions): ArrayFindSubscriptsResult`
-- [`first`](functions.md) · function · `<T>(list: readonly T[]): T`
-- [`firstCase`](functions.md) · function · `<T = unknown, D = undefined>(list: readonly T[], matcher: WolframMatcher<T>, defaultValue?: D, level?: 1 | readonly [1]): T | D`
-- [`firstPosition`](functions.md) · function · `<T = unknown, D = undefined>(list: readonly T[], matcher: WolframMatcher<T>, defaultValue?: D, level?: WolframLevelSpec): number[] | D`
-- [`flatnonzero`](functions.md) · function · `(a: ArrayOpsInput): number[]`
-- [`flattenAt`](functions.md) · function · `<T = unknown>(list: readonly T[], pos: WolframPositionSpec): unknown[]`
-- [`flip`](functions.md) · function · `(m: ArrayManipulationInput, axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
-- [`fliplr`](functions.md) · function · `(m: ArrayManipulationInput): ArrayManipulationOutput`
-- [`flipud`](functions.md) · function · `(m: ArrayManipulationInput): ArrayManipulationOutput`
-- [`fmax`](functions.md) · function · `(x1: ArrayOpsInput, x2: ArrayOpsInput): NestedValues<number>`
-- [`fmin`](functions.md) · function · `(x1: ArrayOpsInput, x2: ArrayOpsInput): NestedValues<number>`
-- [`foldList`](functions.md) · function · `<T, A>(fn: (acc: A, value: T, index: number) => A, init: A, list: readonly T[]): A[]`
-- [`format`](functions.md) · function · `(...args: unknown[]): string`
-- [`fourier`](functions.md) · function · `(f: (t: f64) => f64, time: ScientificVector, omega: f64): { re: f64; im: f64; }`
-- [`frac`](functions.md) · function · `(args_0: string): string`
-- [`freqspace`](functions.md) · function · `(n: number): number[]`
-- [`fresnelC`](functions.md) · function · `(args_0: number): number`
-- [`fresnelS`](functions.md) · function · `(args_0: number): number`
-- [`fromfunction`](functions.md) · function · `<T>(fn: (...coords: number[]) => T, shape: number | readonly number[]): NestedValues<T>`
+- [`factor`](../reference/functions/functions/typed/f-1/factor.md) · function · `(expr: string): string`
+- [`fft2d`](../reference/functions/functions/typed/f-1/fft2d.md) · function · `(xInput: NativeMatrixInput<number[][]>): { real: number[][]; imag: number[][]; }`
+- [`fft2dAsync`](../reference/functions/functions/typed/f-1/fft2dAsync.md) · function · `(xInput: NativeMatrixInput<number[][]>, options?: GpuFftOptions): Promise<{ real: number[][]; imag: number[][] }>`
+- [`fibonacci`](../reference/functions/functions/typed/f-1/fibonacci.md) · function · `(args_0: number): number`
+- [`fillDiagonal`](../reference/functions/functions/typed/f-1/fillDiagonal.md) · function · `(a: ArrayOpsInput, value: ArrayOpsInput, wrap = false): NestedValues<unknown>`
+- [`findList`](../reference/functions/functions/typed/f-1/findList.md) · function · `(source: string | readonly string[], pattern: string | readonly string[] | RegExp | ((line: string, index: number) => boolean), maxCount?: number, options?: WolframFindListOptions): string[]`
+- [`findRoot`](../reference/functions/functions/typed/f-1/findRoot.md) · function · `(f: (x: f64) => f64, a: f64, b: f64, opts?: FindRootOptions): f64`
+- [`findSubscripts`](../reference/functions/functions/typed/f-1/findSubscripts.md) · function · `(x: ArrayOpsInput, k?: number | ArrayFindOptions, direction?: ArrayFindDirection | ArrayFindOptions, options?: ArrayFindOptions): ArrayFindSubscriptsResult`
+- [`first`](../reference/functions/functions/typed/f-1/first.md) · function · `<T>(list: readonly T[]): T`
+- [`firstCase`](../reference/functions/functions/typed/f-1/firstCase.md) · function · `<T = unknown, D = undefined>(list: readonly T[], matcher: WolframMatcher<T>, defaultValue?: D, level?: 1 | readonly [1]): T | D`
+- [`firstPosition`](../reference/functions/functions/typed/f-1/firstPosition.md) · function · `<T = unknown, D = undefined>(list: readonly T[], matcher: WolframMatcher<T>, defaultValue?: D, level?: WolframLevelSpec): number[] | D`
+- [`flatnonzero`](../reference/functions/functions/typed/f-1/flatnonzero.md) · function · `(a: ArrayOpsInput): number[]`
+- [`flattenAt`](../reference/functions/functions/typed/f-1/flattenAt.md) · function · `<T = unknown>(list: readonly T[], pos: WolframPositionSpec): unknown[]`
+- [`flip`](../reference/functions/functions/typed/f-1/flip.md) · function · `(m: ArrayManipulationInput, axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
+- [`fliplr`](../reference/functions/functions/typed/f-1/fliplr.md) · function · `(m: ArrayManipulationInput): ArrayManipulationOutput`
+- [`flipud`](../reference/functions/functions/typed/f-1/flipud.md) · function · `(m: ArrayManipulationInput): ArrayManipulationOutput`
+- [`fmax`](../reference/functions/functions/typed/f-1/fmax.md) · function · `(x1: ArrayOpsInput, x2: ArrayOpsInput): NestedValues<number>`
+- [`fmin`](../reference/functions/functions/typed/f-1/fmin.md) · function · `(x1: ArrayOpsInput, x2: ArrayOpsInput): NestedValues<number>`
+- [`foldList`](../reference/functions/functions/typed/f-1/foldList.md) · function · `<T, A>(fn: (acc: A, value: T, index: number) => A, init: A, list: readonly T[]): A[]`
+- [`format`](../reference/functions/functions/typed/f-1/format.md) · function · `(...args: unknown[]): string`
+- [`fourier`](../reference/functions/functions/typed/f-1/fourier.md) · function · `(f: (t: f64) => f64, time: ScientificVector, omega: f64): { re: f64; im: f64; }`
+- [`frac`](../reference/functions/functions/typed/f-1/frac.md) · function · `(args_0: string): string`
+- [`freqspace`](../reference/functions/functions/typed/f-1/freqspace.md) · function · `(n: number): number[]`
+- [`fresnelC`](../reference/functions/functions/typed/f-1/fresnelC.md) · function · `(args_0: number): number`
+- [`fresnelS`](../reference/functions/functions/typed/f-1/fresnelS.md) · function · `(args_0: number): number`
+- [`fromfunction`](../reference/functions/functions/typed/f-2/fromfunction.md) · function · `<T>(fn: (...coords: number[]) => T, shape: number | readonly number[]): NestedValues<T>`
 - [`fTest`](functions.md) · alias · `(...args: unknown[]): inference.FTestResult`
-- [`full`](functions.md) · function · `<T>(shape: number | readonly number[], fillValue: T): NestedValues<T>`
-- [`fullLike`](functions.md) · function · `<T>(a: ArrayCreationInput, fillValue: T): NestedValues<T>`
-- [`fullSimplify`](functions.md) · function · `(expr: string, options?: CasSimplifyOptions): string`
-- [`functionExpand`](functions.md) · function · `(expr: string): string`
-- [`fuseUnaryChain`](functions.md) · function · `(ops: WasmElementwiseOp[], xs: Float64Array): Float64Array`
-- [`fuseUnaryChainAsync`](functions.md) · function · `(ops: WasmElementwiseOp[], xs: Float64Array, options?: GpuChainOptions): Promise<Float64Array>`
-- [`fuseUnaryChainReduceAsync`](functions.md) · function · `(ops: WasmElementwiseOp[], xs: Float64Array, reduce: GpuReduceOp, options?: GpuChainOptions): Promise<number>`
+- [`full`](../reference/functions/functions/typed/f-2/full.md) · function · `<T>(shape: number | readonly number[], fillValue: T): NestedValues<T>`
+- [`fullLike`](../reference/functions/functions/typed/f-2/fullLike.md) · function · `<T>(a: ArrayCreationInput, fillValue: T): NestedValues<T>`
+- [`fullSimplify`](../reference/functions/functions/typed/f-2/fullSimplify.md) · function · `(expr: string, options?: CasSimplifyOptions): string`
+- [`functionExpand`](../reference/functions/functions/typed/f-2/functionExpand.md) · function · `(expr: string): string`
+- [`fuseUnaryChain`](../reference/functions/functions/typed/f-2/fuseUnaryChain.md) · function · `(ops: WasmElementwiseOp[], xs: Float64Array): Float64Array`
+- [`fuseUnaryChainAsync`](../reference/functions/functions/typed/f-2/fuseUnaryChainAsync.md) · function · `(ops: WasmElementwiseOp[], xs: Float64Array, options?: GpuChainOptions): Promise<Float64Array>`
+- [`fuseUnaryChainReduceAsync`](../reference/functions/functions/typed/f-2/fuseUnaryChainReduceAsync.md) · function · `(ops: WasmElementwiseOp[], xs: Float64Array, reduce: GpuReduceOp, options?: GpuChainOptions): Promise<number>`
 - [`gather`](functions.md) · alias · `<T>(list: readonly T[], sameTest?: (a: T, b: T) => boolean): T[][]`
-- [`gatherBy`](functions.md) · function · `<T>(list: readonly T[], keyFn: (value: T, index: number) => unknown): T[][]`
+- [`gatherBy`](../reference/functions/functions/typed/g/gatherBy.md) · function · `<T>(list: readonly T[], keyFn: (value: T, index: number) => unknown): T[][]`
 - [`GAUSS_WORKER_THRESHOLD`](functions.md) · constant
-- [`gaussQuad`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, n: number = 5, order: number = 5, options: GaussQuadOptions = {}): number`
-- [`generateConditions`](functions.md) · function · `(expr: string, options?: Omit<CasSimplifyOptions, 'generateConditions'>): GeneratedConditionsResult`
-- [`geomspace`](functions.md) · function · `(start: number, stop: number, num = 50, options?: GeomspaceOptions): number[]`
-- [`getdomain`](functions.md) · function · `(x: RealVectorInput): [number, number]`
-- [`getVariables`](functions.md) · function · `(expr: VariableQueryInput): string[]`
+- [`gaussQuad`](../reference/functions/functions/typed/g/gaussQuad.md) · function · `(f: (x: number) => number, a: number, b: number, n: number = 5, order: number = 5, options: GaussQuadOptions = {}): number`
+- [`generateConditions`](../reference/functions/functions/typed/g/generateConditions.md) · function · `(expr: string, options?: Omit<CasSimplifyOptions, 'generateConditions'>): GeneratedConditionsResult`
+- [`geomspace`](../reference/functions/functions/typed/g/geomspace.md) · function · `(start: number, stop: number, num = 50, options?: GeomspaceOptions): number[]`
+- [`getdomain`](../reference/functions/functions/typed/g/getdomain.md) · function · `(x: RealVectorInput): [number, number]`
+- [`getVariables`](../reference/functions/functions/typed/g/getVariables.md) · function · `(expr: VariableQueryInput): string[]`
 - [`glm`](functions.md) · alias · `(...args: unknown[]): GlmResult`
-- [`globalMinimize`](functions.md) · function · `<T extends OptimizerBounds>(objective: Objective, input: T, opts?: MinimizeOptions & { nHops?: i32; }): T extends VectorMatrix ? OutputMatrix : number[]`
+- [`globalMinimize`](../reference/functions/functions/typed/g/globalMinimize.md) · function · `<T extends OptimizerBounds>(objective: Objective, input: T, opts?: MinimizeOptions & { nHops?: i32; }): T extends VectorMatrix ? OutputMatrix : number[]`
 - [`gmean`](../reference/functions/statistics/descriptive-measures/d-h/gmean.md) · alias · `(...args: unknown[]): number`
-- [`goertzel`](functions.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, targetFreq: number, sampleRate: number): number`
-- [`gpuAdd`](functions.md) · function · `(a: DenseMatrix, b: DenseMatrix): Promise<DenseMatrix>`
-- [`gpuMatmul`](functions.md) · function · `(a: DenseMatrix, b: DenseMatrix): Promise<DenseMatrix>`
-- [`gpuScale`](functions.md) · function · `(a: DenseMatrix, scalar: number): Promise<DenseMatrix>`
-- [`gpuTranspose`](functions.md) · function · `(a: DenseMatrix): Promise<DenseMatrix>`
+- [`goertzel`](../reference/functions/functions/typed/g/goertzel.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, targetFreq: number, sampleRate: number): number`
+- [`gpuAdd`](../reference/functions/functions/typed/g/gpuAdd.md) · function · `(a: DenseMatrix, b: DenseMatrix): Promise<DenseMatrix>`
+- [`gpuMatmul`](../reference/functions/functions/typed/g/gpuMatmul.md) · function · `(a: DenseMatrix, b: DenseMatrix): Promise<DenseMatrix>`
+- [`gpuScale`](../reference/functions/functions/typed/g/gpuScale.md) · function · `(a: DenseMatrix, scalar: number): Promise<DenseMatrix>`
+- [`gpuTranspose`](../reference/functions/functions/typed/g/gpuTranspose.md) · function · `(a: DenseMatrix): Promise<DenseMatrix>`
 - [`gradient`](functions.md) · alias · `(y: Samples, x?: GridArg, opts?: GradientOptions): number[]`
-- [`graphDistance`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number, end: number): number`
-- [`greater`](functions.md) · function · `(...args: OrderedNumericScalar[]): boolean`
-- [`greaterEqual`](functions.md) · function · `(...args: OrderedNumericScalar[]): boolean`
-- [`griddata`](functions.md) · function · `(points: number[][], values: number[], xi: number[], yi: number[], method?: Griddata2DMethod): number[][]`
-- [`groupBy`](functions.md) · function · `<T, K>(list: readonly T[], keyFn: (value: T, index: number) => K): Map<K, T[]>`
-- [`groupDelay`](functions.md) · function · `(numerator: ScientificVector, denominator: ScientificVector, frequencies?: ScientificVector): { w: number[]; delay: number[]; }`
+- [`graphDistance`](../reference/functions/functions/typed/g/graphDistance.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number, end: number): number`
+- [`greater`](../reference/functions/functions/typed/g/greater.md) · function · `(...args: OrderedNumericScalar[]): boolean`
+- [`greaterEqual`](../reference/functions/functions/typed/g/greaterEqual.md) · function · `(...args: OrderedNumericScalar[]): boolean`
+- [`griddata`](../reference/functions/functions/typed/g/griddata.md) · function · `(points: number[][], values: number[], xi: number[], yi: number[], method?: Griddata2DMethod): number[][]`
+- [`groupBy`](../reference/functions/functions/typed/g/groupBy.md) · function · `<T, K>(list: readonly T[], keyFn: (value: T, index: number) => K): Map<K, T[]>`
+- [`groupDelay`](../reference/functions/functions/typed/g/groupDelay.md) · function · `(numerator: ScientificVector, denominator: ScientificVector, frequencies?: ScientificVector): { w: number[]; delay: number[]; }`
 - [`gstd`](functions.md) · alias · `(...args: unknown[]): number`
 - [`gzscore`](functions.md) · alias · `(...args: unknown[]): OutputMatrix`
-- [`harmonicNumber`](functions.md) · function · `(args_0: number): number`
-- [`hasVariables`](functions.md) · function · `(expr: VariableQueryInput): boolean`
-- [`head`](functions.md) · function · `(a: ArrayManipulationInput, k = 8): ArrayManipulationOutput`
-- [`herm2poly`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`hermadd`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`hermcompanion`](functions.md) · function · `(c: RealSeriesOperand): number[][]`
-- [`hermder`](functions.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
-- [`hermdiv`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
-- [`herme2poly`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`hermeadd`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`hermecompanion`](functions.md) · function · `(c: RealSeriesOperand): number[][]`
-- [`hermeder`](functions.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
-- [`hermediv`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
-- [`hermefit`](functions.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
-- [`hermefromroots`](functions.md) · function · `(roots: readonly number[] | Float64Array): number[]`
-- [`hermegauss`](functions.md) · function · `(deg: number): GaussRule`
-- [`hermegrid2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`hermegrid3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`hermeint`](functions.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
-- [`hermeline`](functions.md) · function · `(off: number, scl: number): number[]`
-- [`hermemul`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`hermemulx`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`hermepow`](functions.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
-- [`hermeroots`](functions.md) · function · `(c: SeriesOperand): Complex[]`
-- [`hermesub`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`hermetrim`](functions.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
-- [`hermeval`](functions.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
-- [`hermeval2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`hermeval3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`hermevalnd`](functions.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
-- [`hermevander`](functions.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
-- [`hermevander2d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
-- [`hermevander3d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
-- [`hermeweight`](functions.md) · function · `(x: number): number`
-- [`hermfit`](functions.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
-- [`hermfromroots`](functions.md) · function · `(roots: readonly number[] | Float64Array): number[]`
-- [`hermgrid2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`hermgrid3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`hermint`](functions.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
+- [`harmonicNumber`](../reference/functions/functions/typed/h-1/harmonicNumber.md) · function · `(args_0: number): number`
+- [`hasVariables`](../reference/functions/functions/typed/h-1/hasVariables.md) · function · `(expr: VariableQueryInput): boolean`
+- [`head`](../reference/functions/functions/typed/h-1/head.md) · function · `(a: ArrayManipulationInput, k = 8): ArrayManipulationOutput`
+- [`herm2poly`](../reference/functions/functions/typed/h-1/herm2poly.md) · function · `(c: RealSeriesOperand): number[]`
+- [`hermadd`](../reference/functions/functions/typed/h-1/hermadd.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`hermcompanion`](../reference/functions/functions/typed/h-1/hermcompanion.md) · function · `(c: RealSeriesOperand): number[][]`
+- [`hermder`](../reference/functions/functions/typed/h-1/hermder.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
+- [`hermdiv`](../reference/functions/functions/typed/h-1/hermdiv.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
+- [`herme2poly`](../reference/functions/functions/typed/h-1/herme2poly.md) · function · `(c: RealSeriesOperand): number[]`
+- [`hermeadd`](../reference/functions/functions/typed/h-1/hermeadd.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`hermecompanion`](../reference/functions/functions/typed/h-1/hermecompanion.md) · function · `(c: RealSeriesOperand): number[][]`
+- [`hermeder`](../reference/functions/functions/typed/h-1/hermeder.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
+- [`hermediv`](../reference/functions/functions/typed/h-1/hermediv.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
+- [`hermefit`](../reference/functions/functions/typed/h-1/hermefit.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
+- [`hermefromroots`](../reference/functions/functions/typed/h-1/hermefromroots.md) · function · `(roots: readonly number[] | Float64Array): number[]`
+- [`hermegauss`](../reference/functions/functions/typed/h-1/hermegauss.md) · function · `(deg: number): GaussRule`
+- [`hermegrid2d`](../reference/functions/functions/typed/h-1/hermegrid2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`hermegrid3d`](../reference/functions/functions/typed/h-1/hermegrid3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`hermeint`](../reference/functions/functions/typed/h-1/hermeint.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
+- [`hermeline`](../reference/functions/functions/typed/h-1/hermeline.md) · function · `(off: number, scl: number): number[]`
+- [`hermemul`](../reference/functions/functions/typed/h-1/hermemul.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`hermemulx`](../reference/functions/functions/typed/h-1/hermemulx.md) · function · `(c: RealSeriesOperand): number[]`
+- [`hermepow`](../reference/functions/functions/typed/h-1/hermepow.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
+- [`hermeroots`](../reference/functions/functions/typed/h-1/hermeroots.md) · function · `(c: SeriesOperand): Complex[]`
+- [`hermesub`](../reference/functions/functions/typed/h-1/hermesub.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`hermetrim`](../reference/functions/functions/typed/h-2/hermetrim.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
+- [`hermeval`](../reference/functions/functions/typed/h-2/hermeval.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
+- [`hermeval2d`](../reference/functions/functions/typed/h-2/hermeval2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`hermeval3d`](../reference/functions/functions/typed/h-2/hermeval3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`hermevalnd`](../reference/functions/functions/typed/h-2/hermevalnd.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
+- [`hermevander`](../reference/functions/functions/typed/h-2/hermevander.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
+- [`hermevander2d`](../reference/functions/functions/typed/h-2/hermevander2d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
+- [`hermevander3d`](../reference/functions/functions/typed/h-2/hermevander3d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
+- [`hermeweight`](../reference/functions/functions/typed/h-2/hermeweight.md) · function · `(x: number): number`
+- [`hermfit`](../reference/functions/functions/typed/h-2/hermfit.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
+- [`hermfromroots`](../reference/functions/functions/typed/h-2/hermfromroots.md) · function · `(roots: readonly number[] | Float64Array): number[]`
+- [`hermgrid2d`](../reference/functions/functions/typed/h-2/hermgrid2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`hermgrid3d`](../reference/functions/functions/typed/h-2/hermgrid3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`hermint`](../reference/functions/functions/typed/h-2/hermint.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
 - [`Hermite`](functions.md) · class · `new (coef: RealSeriesOperand | RealVectorInput, domain?: SeriesDomain, window?: SeriesDomain, symbol?: string): Hermite`
 - [`HermiteE`](functions.md) · class · `new (coef: RealSeriesOperand | RealVectorInput, domain?: SeriesDomain, window?: SeriesDomain, symbol?: string): HermiteE`
-- [`hermiteH`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`hermiteInterp`](functions.md) · function · `(coordinates: ScientificVector, values: ScientificVector, derivatives: ScientificVector, x: number): number`
-- [`hermline`](functions.md) · function · `(off: number, scl: number): number[]`
-- [`hermmul`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`hermmulx`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`hermpow`](functions.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
-- [`hermroots`](functions.md) · function · `(c: SeriesOperand): Complex[]`
-- [`hermsub`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`hermtrim`](functions.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
-- [`hermval`](functions.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
-- [`hermval2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`hermval3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`hermvalnd`](functions.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
-- [`hermvander`](functions.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
-- [`hermvander2d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
-- [`hermvander3d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
-- [`hermweight`](functions.md) · function · `(x: number): number`
-- [`hessenbergForm`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>): HessenbergResult`
-- [`hex`](functions.md) · function · `(args_0: number): string`
-- [`highpassFilter`](functions.md) · function · `(samples: number[], cutoff: number, order?: number): number[]`
-- [`hilbertTransform`](functions.md) · function · `(x: number[]): number[]`
+- [`hermiteH`](../reference/functions/functions/typed/h-2/hermiteH.md) · function · `(args_0: number, args_1: number): number`
+- [`hermiteInterp`](../reference/functions/functions/typed/h-2/hermiteInterp.md) · function · `(coordinates: ScientificVector, values: ScientificVector, derivatives: ScientificVector, x: number): number`
+- [`hermline`](../reference/functions/functions/typed/h-2/hermline.md) · function · `(off: number, scl: number): number[]`
+- [`hermmul`](../reference/functions/functions/typed/h-2/hermmul.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`hermmulx`](../reference/functions/functions/typed/h-2/hermmulx.md) · function · `(c: RealSeriesOperand): number[]`
+- [`hermpow`](../reference/functions/functions/typed/h-2/hermpow.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
+- [`hermroots`](../reference/functions/functions/typed/h-2/hermroots.md) · function · `(c: SeriesOperand): Complex[]`
+- [`hermsub`](../reference/functions/functions/typed/h-2/hermsub.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`hermtrim`](../reference/functions/functions/typed/h-2/hermtrim.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
+- [`hermval`](../reference/functions/functions/typed/h-2/hermval.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
+- [`hermval2d`](../reference/functions/functions/typed/h-2/hermval2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`hermval3d`](../reference/functions/functions/typed/h-3/hermval3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`hermvalnd`](../reference/functions/functions/typed/h-3/hermvalnd.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
+- [`hermvander`](../reference/functions/functions/typed/h-3/hermvander.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
+- [`hermvander2d`](../reference/functions/functions/typed/h-3/hermvander2d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
+- [`hermvander3d`](../reference/functions/functions/typed/h-3/hermvander3d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
+- [`hermweight`](../reference/functions/functions/typed/h-3/hermweight.md) · function · `(x: number): number`
+- [`hessenbergForm`](../reference/functions/functions/typed/h-3/hessenbergForm.md) · function · `(AInput: NativeMatrixInput<number[][]>): HessenbergResult`
+- [`hex`](../reference/functions/functions/typed/h-3/hex.md) · function · `(args_0: number): string`
+- [`highpassFilter`](../reference/functions/functions/typed/h-3/highpassFilter.md) · function · `(samples: number[], cutoff: number, order?: number): number[]`
+- [`hilbertTransform`](../reference/functions/functions/typed/h-3/hilbertTransform.md) · function · `(x: number[]): number[]`
 - [`histogram`](../reference/functions/statistics/descriptive-measures/d-h/histogram.md) · alias · `(...args: unknown[]): stats.HistogramResult`
-- [`histogram2d`](functions.md) · function · `(x: ArrayOpsInput, y: ArrayOpsInput, bins: AxisBins | readonly [AxisBins, AxisBins] = 10, options?: HistogramNdOptions): Histogram2dResult`
-- [`histogramBinEdges`](functions.md) · function · `(a: ArrayOpsInput, bins: AxisBins | BinEstimator = 10, options?: { range?: readonly [number, number] }): number[]`
-- [`histogramdd`](functions.md) · function · `(sample: ArrayOpsInput, bins: number | readonly AxisBins[] = 10, options?: HistogramNdOptions): HistogramNdResult`
-- [`hlookup`](functions.md) · function · `(z: LookupKey, a: ArrayOpsInput, row: number, options?: LookupOptions): unknown[]`
+- [`histogram2d`](../reference/functions/functions/typed/h-3/histogram2d.md) · function · `(x: ArrayOpsInput, y: ArrayOpsInput, bins: AxisBins | readonly [AxisBins, AxisBins] = 10, options?: HistogramNdOptions): Histogram2dResult`
+- [`histogramBinEdges`](../reference/functions/functions/typed/h-3/histogramBinEdges.md) · function · `(a: ArrayOpsInput, bins: AxisBins | BinEstimator = 10, options?: { range?: readonly [number, number] }): number[]`
+- [`histogramdd`](../reference/functions/functions/typed/h-3/histogramdd.md) · function · `(sample: ArrayOpsInput, bins: number | readonly AxisBins[] = 10, options?: HistogramNdOptions): HistogramNdResult`
+- [`hlookup`](../reference/functions/functions/typed/h-3/hlookup.md) · function · `(z: LookupKey, a: ArrayOpsInput, row: number, options?: LookupOptions): unknown[]`
 - [`hmean`](../reference/functions/statistics/descriptive-measures/d-h/hmean.md) · alias · `(...args: unknown[]): number`
-- [`hsplit`](functions.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput[]`
-- [`hstack`](functions.md) · function · `(arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
-- [`idct`](functions.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
-- [`idst`](functions.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
-- [`im`](functions.md) · function · `(args_0: number): number`
-- [`ind2sub`](functions.md) · function · `(dims: readonly number[], indices: ArrayOpsInput, outputs?: number): NestedValues<number>[]`
-- [`indices`](functions.md) · function · `(dimensions: readonly number[] | Float64Array | Int32Array, options?: IndicesOptions): NestedValues<number>[]`
-- [`initializeSignal`](functions.md) · function · `(): Promise<void>`
+- [`hsplit`](../reference/functions/functions/typed/h-3/hsplit.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput[]`
+- [`hstack`](../reference/functions/functions/typed/h-3/hstack.md) · function · `(arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
+- [`idct`](../reference/functions/functions/typed/i-1/idct.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
+- [`idst`](../reference/functions/functions/typed/i-1/idst.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
+- [`im`](../reference/functions/functions/typed/i-1/im.md) · function · `(args_0: number): number`
+- [`ind2sub`](../reference/functions/functions/typed/i-1/ind2sub.md) · function · `(dims: readonly number[], indices: ArrayOpsInput, outputs?: number): NestedValues<number>[]`
+- [`indices`](../reference/functions/functions/typed/i-1/indices.md) · function · `(dimensions: readonly number[] | Float64Array | Int32Array, options?: IndicesOptions): NestedValues<number>[]`
+- [`initializeSignal`](../reference/functions/functions/typed/i-1/initializeSignal.md) · function · `(): Promise<void>`
 - [`insert`](functions.md) · alias · `(arr: ArrayManipulationInput, obj: number | readonly number[] | readonly boolean[] | NumericTypedArray, values: ArrayManipulationInput, axis?: number | null): ArrayManipulationOutput`
-- [`insertArray`](functions.md) · function · `(arr: ArrayManipulationInput, obj: number | readonly number[] | readonly boolean[] | NumericTypedArray, values: ArrayManipulationInput, axis?: number | null): ArrayManipulationOutput`
-- [`integerDigits`](functions.md) · function · `(args_0: number): number[]`
-- [`interpolate`](functions.md) · function · `<X extends SampleVector, Y extends SampleVector>(xs: X, ys: Y, method?: InterpolateMethod, options?: ForSamples<X, Y, Interp1dOptions, UnitInterp1dOptions>): InterpolantOf<X, Y>`
-- [`intersect1d`](functions.md) · function · `(ar1: SortableOrScalarInput, ar2: SortableOrScalarInput, options?: Intersect1dOptions): unknown[] | Intersect1dResult`
-- [`intersectSet`](functions.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions, extraOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions): unknown[] | MatlabSetBinaryResult`
-- [`InverseEllipticNomeQ`](functions.md) · function · `(args_0: number): number`
-- [`invFourier`](functions.md) · function · `(F: (omega: f64) => { re: f64; im: f64; }, frequencies: ScientificVector, t: f64): f64`
-- [`invmod`](functions.md) · function · `(...args: unknown[]): unknown`
-- [`ipermute`](functions.md) · function · `(a: ArrayManipulationInput, order: readonly number[] | NumericTypedArray): ArrayManipulationOutput`
-- [`isapprox`](functions.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput, tolOrOptions?: ArrayApproxLevel | ArrayApproxOptions): NestedValues<boolean>`
-- [`isclose`](functions.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput, rtolOrOptions?: number | ArrayCloseOptions, atol?: number, equalNan?: boolean): NestedValues<boolean>`
-- [`iscolumn`](functions.md) · function · `(x: unknown): boolean`
-- [`iscomplex`](functions.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
-- [`iscomplexobj`](functions.md) · function · `(x: unknown): boolean`
-- [`isConnected`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>): boolean`
-- [`isempty`](functions.md) · function · `(x: ArrayOpsInput): boolean`
-- [`isin`](functions.md) · function · `(element: SortableOrScalarInput, testElements: SortableOrScalarInput, options?: IsinOptions): NestedValues<boolean>`
+- [`insertArray`](../reference/functions/functions/typed/i-1/insertArray.md) · function · `(arr: ArrayManipulationInput, obj: number | readonly number[] | readonly boolean[] | NumericTypedArray, values: ArrayManipulationInput, axis?: number | null): ArrayManipulationOutput`
+- [`integerDigits`](../reference/functions/functions/typed/i-1/integerDigits.md) · function · `(args_0: number): number[]`
+- [`interpolate`](../reference/functions/functions/typed/i-1/interpolate.md) · function · `<X extends SampleVector, Y extends SampleVector>(xs: X, ys: Y, method?: InterpolateMethod, options?: ForSamples<X, Y, Interp1dOptions, UnitInterp1dOptions>): InterpolantOf<X, Y>`
+- [`intersect1d`](../reference/functions/functions/typed/i-1/intersect1d.md) · function · `(ar1: SortableOrScalarInput, ar2: SortableOrScalarInput, options?: Intersect1dOptions): unknown[] | Intersect1dResult`
+- [`intersectSet`](../reference/functions/functions/typed/i-1/intersectSet.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions, extraOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions): unknown[] | MatlabSetBinaryResult`
+- [`InverseEllipticNomeQ`](../reference/functions/functions/typed/i-1/InverseEllipticNomeQ.md) · function · `(args_0: number): number`
+- [`invFourier`](../reference/functions/functions/typed/i-1/invFourier.md) · function · `(F: (omega: f64) => { re: f64; im: f64; }, frequencies: ScientificVector, t: f64): f64`
+- [`invmod`](../reference/functions/functions/typed/i-1/invmod.md) · function · `(...args: unknown[]): unknown`
+- [`ipermute`](../reference/functions/functions/typed/i-1/ipermute.md) · function · `(a: ArrayManipulationInput, order: readonly number[] | NumericTypedArray): ArrayManipulationOutput`
+- [`isapprox`](../reference/functions/functions/typed/i-1/isapprox.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput, tolOrOptions?: ArrayApproxLevel | ArrayApproxOptions): NestedValues<boolean>`
+- [`isclose`](../reference/functions/functions/typed/i-1/isclose.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput, rtolOrOptions?: number | ArrayCloseOptions, atol?: number, equalNan?: boolean): NestedValues<boolean>`
+- [`iscolumn`](../reference/functions/functions/typed/i-2/iscolumn.md) · function · `(x: unknown): boolean`
+- [`iscomplex`](../reference/functions/functions/typed/i-2/iscomplex.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
+- [`iscomplexobj`](../reference/functions/functions/typed/i-2/iscomplexobj.md) · function · `(x: unknown): boolean`
+- [`isConnected`](../reference/functions/functions/typed/i-1/isConnected.md) · function · `(adjInput: NativeMatrixInput<number[][]>): boolean`
+- [`isempty`](../reference/functions/functions/typed/i-2/isempty.md) · function · `(x: ArrayOpsInput): boolean`
+- [`isin`](../reference/functions/functions/typed/i-2/isin.md) · function · `(element: SortableOrScalarInput, testElements: SortableOrScalarInput, options?: IsinOptions): NestedValues<boolean>`
 - [`isMatlabMatrix`](functions.md) · alias · `(x: unknown): boolean`
-- [`ismatrix`](functions.md) · function · `(x: unknown): boolean`
-- [`ismember`](functions.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: 'rows' | IsmemberOptions): NestedValues<boolean> | IsmemberResult`
-- [`ismembertol`](functions.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, tolOrOptions?: number | IsmembertolOptions, options?: IsmembertolOptions): NestedValues<boolean> | IsmembertolResult`
-- [`isneginf`](functions.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
-- [`isNothing`](functions.md) · type-guard · `(value: unknown): value is NothingToken`
-- [`isNumericArray`](functions.md) · type-guard · `(value: unknown): value is NumericArrayObject`
-- [`isolateRealRoots`](functions.md) · function · `(coeffs: readonly number[], opts?: IsolationOptions): Array<[number, number]>`
-- [`isPatternWildcard`](functions.md) · type-guard · `(value: unknown): value is PatternWildcard`
-- [`isposinf`](functions.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
-- [`isPrime`](functions.md) · function · `(args_0: Fraction): boolean`
-- [`isreal`](functions.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
-- [`isrealobj`](functions.md) · function · `(x: unknown): boolean`
-- [`isrow`](functions.md) · function · `(x: unknown): boolean`
-- [`isscalar`](functions.md) · function · `(x: unknown): boolean`
-- [`issorted`](functions.md) · function · `(a: SortableInput, directionOrAxis?: IssortedDirection | number | IssortedOptions, directionOrOptions?: IssortedDirection | IssortedOptions): boolean`
-- [`issortedrows`](functions.md) · function · `(a: SortableInput, columnOrOptions?: | number | readonly number[] | NumericTypedArray | IssortedDirection | readonly IssortedDirection[] | IssortedrowsOptions, directionOrOptions?: IssortedDirection | readonly IssortedDirection[] | Issor...`
-- [`isSplice`](functions.md) · type-guard · `(value: unknown): value is SpliceValue`
-- [`isThreaded`](functions.md) · type-guard · `(value: unknown): value is ThreadedValue`
-- [`isuniform`](functions.md) · function · `(v: ArrayManipulationInput): boolean`
-- [`isUpTo`](functions.md) · type-guard · `(value: unknown): value is UpToSpec`
-- [`isvector`](functions.md) · function · `(x: unknown): boolean`
-- [`ix`](functions.md) · function · `(...sequences: readonly ArrayOpsInput[]): NestedValues<number>[]`
-- [`jacobiSymbol`](functions.md) · function · `(args_0: number, args_1: number): number`
+- [`ismatrix`](../reference/functions/functions/typed/i-2/ismatrix.md) · function · `(x: unknown): boolean`
+- [`ismember`](../reference/functions/functions/typed/i-2/ismember.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: 'rows' | IsmemberOptions): NestedValues<boolean> | IsmemberResult`
+- [`ismembertol`](../reference/functions/functions/typed/i-2/ismembertol.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, tolOrOptions?: number | IsmembertolOptions, options?: IsmembertolOptions): NestedValues<boolean> | IsmembertolResult`
+- [`isneginf`](../reference/functions/functions/typed/i-2/isneginf.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
+- [`isNothing`](../reference/functions/functions/typed/i-1/isNothing.md) · type-guard · `(value: unknown): value is NothingToken`
+- [`isNumericArray`](../reference/functions/functions/typed/i-1/isNumericArray.md) · type-guard · `(value: unknown): value is NumericArrayObject`
+- [`isolateRealRoots`](../reference/functions/functions/typed/i-2/isolateRealRoots.md) · function · `(coeffs: readonly number[], opts?: IsolationOptions): Array<[number, number]>`
+- [`isPatternWildcard`](../reference/functions/functions/typed/i-1/isPatternWildcard.md) · type-guard · `(value: unknown): value is PatternWildcard`
+- [`isposinf`](../reference/functions/functions/typed/i-2/isposinf.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
+- [`isPrime`](../reference/functions/functions/typed/i-1/isPrime.md) · function · `(args_0: Fraction): boolean`
+- [`isreal`](../reference/functions/functions/typed/i-2/isreal.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
+- [`isrealobj`](../reference/functions/functions/typed/i-2/isrealobj.md) · function · `(x: unknown): boolean`
+- [`isrow`](../reference/functions/functions/typed/i-2/isrow.md) · function · `(x: unknown): boolean`
+- [`isscalar`](../reference/functions/functions/typed/i-2/isscalar.md) · function · `(x: unknown): boolean`
+- [`issorted`](../reference/functions/functions/typed/i-2/issorted.md) · function · `(a: SortableInput, directionOrAxis?: IssortedDirection | number | IssortedOptions, directionOrOptions?: IssortedDirection | IssortedOptions): boolean`
+- [`issortedrows`](../reference/functions/functions/typed/i-2/issortedrows.md) · function · `(a: SortableInput, columnOrOptions?: | number | readonly number[] | NumericTypedArray | IssortedDirection | readonly IssortedDirection[] | IssortedrowsOptions, directionOrOptions?: IssortedDirection | readonly IssortedDirection[] | Issor...`
+- [`isSplice`](../reference/functions/functions/typed/i-1/isSplice.md) · type-guard · `(value: unknown): value is SpliceValue`
+- [`isThreaded`](../reference/functions/functions/typed/i-1/isThreaded.md) · type-guard · `(value: unknown): value is ThreadedValue`
+- [`isuniform`](../reference/functions/functions/typed/i-2/isuniform.md) · function · `(v: ArrayManipulationInput): boolean`
+- [`isUpTo`](../reference/functions/functions/typed/i-1/isUpTo.md) · type-guard · `(value: unknown): value is UpToSpec`
+- [`isvector`](../reference/functions/functions/typed/i-2/isvector.md) · function · `(x: unknown): boolean`
+- [`ix`](../reference/functions/functions/typed/i-2/ix.md) · function · `(...sequences: readonly ArrayOpsInput[]): NestedValues<number>[]`
+- [`jacobiSymbol`](../reference/functions/functions/typed/j/jacobiSymbol.md) · function · `(args_0: number, args_1: number): number`
 - [`jarqueBera`](functions.md) · alias · `(...args: unknown[]): inference.JarqueBeraResult`
-- [`jordanForm`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>): JordanResult`
+- [`jordanForm`](../reference/functions/functions/typed/j/jordanForm.md) · function · `(AInput: NativeMatrixInput<number[][]>): JordanResult`
 - [`kruskalWallis`](functions.md) · alias · `(...args: unknown[]): inference.KruskalResult`
 - [`kurtosis`](../reference/functions/statistics/descriptive-measures/i-l/kurtosis.md) · alias · `(...args: unknown[]): number`
-- [`lag2poly`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`lagadd`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`lagcompanion`](functions.md) · function · `(c: RealSeriesOperand): number[][]`
-- [`lagder`](functions.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
-- [`lagdiv`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
-- [`lagfit`](functions.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
-- [`lagfromroots`](functions.md) · function · `(roots: readonly number[] | Float64Array): number[]`
-- [`laggrid2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`laggrid3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`lagint`](functions.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
-- [`lagline`](functions.md) · function · `(off: number, scl: number): number[]`
-- [`lagmul`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`lagmulx`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`lagpow`](functions.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
-- [`lagrangeInterp`](functions.md) · function · `(coordinates: ScientificVector, values: ScientificVector, x: number): number`
-- [`lagroots`](functions.md) · function · `(c: SeriesOperand): Complex[]`
-- [`lagsub`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`lagtrim`](functions.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
+- [`lag2poly`](../reference/functions/functions/typed/l-1/lag2poly.md) · function · `(c: RealSeriesOperand): number[]`
+- [`lagadd`](../reference/functions/functions/typed/l-1/lagadd.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`lagcompanion`](../reference/functions/functions/typed/l-1/lagcompanion.md) · function · `(c: RealSeriesOperand): number[][]`
+- [`lagder`](../reference/functions/functions/typed/l-1/lagder.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
+- [`lagdiv`](../reference/functions/functions/typed/l-1/lagdiv.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
+- [`lagfit`](../reference/functions/functions/typed/l-1/lagfit.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
+- [`lagfromroots`](../reference/functions/functions/typed/l-1/lagfromroots.md) · function · `(roots: readonly number[] | Float64Array): number[]`
+- [`laggrid2d`](../reference/functions/functions/typed/l-1/laggrid2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`laggrid3d`](../reference/functions/functions/typed/l-1/laggrid3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`lagint`](../reference/functions/functions/typed/l-1/lagint.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
+- [`lagline`](../reference/functions/functions/typed/l-1/lagline.md) · function · `(off: number, scl: number): number[]`
+- [`lagmul`](../reference/functions/functions/typed/l-1/lagmul.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`lagmulx`](../reference/functions/functions/typed/l-1/lagmulx.md) · function · `(c: RealSeriesOperand): number[]`
+- [`lagpow`](../reference/functions/functions/typed/l-1/lagpow.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
+- [`lagrangeInterp`](../reference/functions/functions/typed/l-1/lagrangeInterp.md) · function · `(coordinates: ScientificVector, values: ScientificVector, x: number): number`
+- [`lagroots`](../reference/functions/functions/typed/l-1/lagroots.md) · function · `(c: SeriesOperand): Complex[]`
+- [`lagsub`](../reference/functions/functions/typed/l-1/lagsub.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`lagtrim`](../reference/functions/functions/typed/l-1/lagtrim.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
 - [`Laguerre`](functions.md) · class · `new (coef: RealSeriesOperand | RealVectorInput, domain?: SeriesDomain, window?: SeriesDomain, symbol?: string): Laguerre`
-- [`laguerreL`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`lagval`](functions.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
-- [`lagval2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`lagval3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`lagvalnd`](functions.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
-- [`lagvander`](functions.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
-- [`lagvander2d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
-- [`lagvander3d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
-- [`lagweight`](functions.md) · function · `(x: number): number`
-- [`lambertW`](functions.md) · function · `(args_0: number): number`
+- [`laguerreL`](../reference/functions/functions/typed/l-1/laguerreL.md) · function · `(args_0: number, args_1: number): number`
+- [`lagval`](../reference/functions/functions/typed/l-1/lagval.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
+- [`lagval2d`](../reference/functions/functions/typed/l-1/lagval2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`lagval3d`](../reference/functions/functions/typed/l-1/lagval3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`lagvalnd`](../reference/functions/functions/typed/l-1/lagvalnd.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
+- [`lagvander`](../reference/functions/functions/typed/l-1/lagvander.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
+- [`lagvander2d`](../reference/functions/functions/typed/l-1/lagvander2d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
+- [`lagvander3d`](../reference/functions/functions/typed/l-2/lagvander3d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
+- [`lagweight`](../reference/functions/functions/typed/l-2/lagweight.md) · function · `(x: number): number`
+- [`lambertW`](../reference/functions/functions/typed/l-2/lambertW.md) · function · `(args_0: number): number`
 - [`last`](functions.md) · alias · `<T>(list: readonly T[]): T`
-- [`leastSquares`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, rhs: number[]): number[]`
-- [`leftDivide`](functions.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput): NestedValues<number>`
-- [`leftShift`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`leg2poly`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`legadd`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`legcompanion`](functions.md) · function · `(c: RealSeriesOperand): number[][]`
-- [`legder`](functions.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
-- [`legdiv`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
-- [`legendre`](functions.md) · function · `(n: number, x: number, norm?: LegendreNorm): number[]`
+- [`leastSquares`](../reference/functions/functions/typed/l-2/leastSquares.md) · function · `(AInput: NativeMatrixInput<number[][]>, rhs: number[]): number[]`
+- [`leftDivide`](../reference/functions/functions/typed/l-2/leftDivide.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput): NestedValues<number>`
+- [`leftShift`](../reference/functions/functions/typed/l-2/leftShift.md) · function · `(args_0: number, args_1: number): number`
+- [`leg2poly`](../reference/functions/functions/typed/l-2/leg2poly.md) · function · `(c: RealSeriesOperand): number[]`
+- [`legadd`](../reference/functions/functions/typed/l-2/legadd.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`legcompanion`](../reference/functions/functions/typed/l-2/legcompanion.md) · function · `(c: RealSeriesOperand): number[][]`
+- [`legder`](../reference/functions/functions/typed/l-2/legder.md) · function · `(c: RealSeriesOperand, m?: number | SeriesDerivativeOptions, scl?: number, axis?: number): number[]`
+- [`legdiv`](../reference/functions/functions/typed/l-2/legdiv.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): SeriesDivisionResult<number[]>`
+- [`legendre`](../reference/functions/functions/typed/l-2/legendre.md) · function · `(n: number, x: number, norm?: LegendreNorm): number[]`
 - [`Legendre`](functions.md) · class · `new (coef: RealSeriesOperand | RealVectorInput, domain?: SeriesDomain, window?: SeriesDomain, symbol?: string): Legendre`
-- [`legendreFit`](functions.md) · function · `(a: number[], b: number[], degree: number): number[]`
-- [`legendreP`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`legfit`](functions.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
-- [`legfromroots`](functions.md) · function · `(roots: readonly number[] | Float64Array): number[]`
-- [`leggrid2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`leggrid3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`legint`](functions.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
-- [`legline`](functions.md) · function · `(off: number, scl: number): number[]`
-- [`legmul`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`legmulx`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`legpow`](functions.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
-- [`legroots`](functions.md) · function · `(c: SeriesOperand): Complex[]`
-- [`legsub`](functions.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
-- [`legtrim`](functions.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
-- [`legval`](functions.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
-- [`legval2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`legval3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`legvalnd`](functions.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
-- [`legvander`](functions.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
-- [`legvander2d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
-- [`legvander3d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
-- [`legweight`](functions.md) · function · `(x: number): number`
+- [`legendreFit`](../reference/functions/functions/typed/l-2/legendreFit.md) · function · `(a: number[], b: number[], degree: number): number[]`
+- [`legendreP`](../reference/functions/functions/typed/l-2/legendreP.md) · function · `(args_0: number, args_1: number): number`
+- [`legfit`](../reference/functions/functions/typed/l-2/legfit.md) · function · `(x: RealVectorInput, y: readonly number[] | Float64Array, deg: number | readonly number[], options: SeriesFitOptions & { full: true; }): SeriesFitResul...`
+- [`legfromroots`](../reference/functions/functions/typed/l-2/legfromroots.md) · function · `(roots: readonly number[] | Float64Array): number[]`
+- [`leggrid2d`](../reference/functions/functions/typed/l-2/leggrid2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`leggrid3d`](../reference/functions/functions/typed/l-2/leggrid3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`legint`](../reference/functions/functions/typed/l-2/legint.md) · function · `(c: RealSeriesOperand, m?: number | (SeriesIntegralOptions & { k?: number | readonly number[]; }), k?: number | readonly number[], lbnd?: number, scl?: number, axis?: number):...`
+- [`legline`](../reference/functions/functions/typed/l-2/legline.md) · function · `(off: number, scl: number): number[]`
+- [`legmul`](../reference/functions/functions/typed/l-2/legmul.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`legmulx`](../reference/functions/functions/typed/l-2/legmulx.md) · function · `(c: RealSeriesOperand): number[]`
+- [`legpow`](../reference/functions/functions/typed/l-2/legpow.md) · function · `(c: RealSeriesOperand, pow: number, maxpower?: number): number[]`
+- [`legroots`](../reference/functions/functions/typed/l-2/legroots.md) · function · `(c: SeriesOperand): Complex[]`
+- [`legsub`](../reference/functions/functions/typed/l-2/legsub.md) · function · `(c1: RealSeriesOperand, c2: RealSeriesOperand): number[]`
+- [`legtrim`](../reference/functions/functions/typed/l-3/legtrim.md) · function · `(c: RealSeriesOperand, tol?: number): number[]`
+- [`legval`](../reference/functions/functions/typed/l-3/legval.md) · function · `(x: number, c: RealSeriesOperand, options?: boolean | SeriesEvalOptions): number`
+- [`legval2d`](../reference/functions/functions/typed/l-3/legval2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`legval3d`](../reference/functions/functions/typed/l-3/legval3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`legvalnd`](../reference/functions/functions/typed/l-3/legvalnd.md) · function · `(pts: readonly number[], c: readonly SeriesOperand[] | RealVectorInput): SeriesValue`
+- [`legvander`](../reference/functions/functions/typed/l-3/legvander.md) · function · `(x: number | readonly number[] | Float64Array, deg: number, options?: SeriesMapOptions): number[][]`
+- [`legvander2d`](../reference/functions/functions/typed/l-3/legvander2d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
+- [`legvander3d`](../reference/functions/functions/typed/l-3/legvander3d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
+- [`legweight`](../reference/functions/functions/typed/l-3/legweight.md) · function · `(x: number): number`
 - [`length`](functions.md) · alias · `(expr: unknown): number`
-- [`lengthWhile`](functions.md) · function · `<T>(list: readonly T[], pred: (value: T, index: number) => boolean): number`
-- [`less`](functions.md) · function · `(...args: OrderedNumericScalar[]): boolean`
-- [`lessEqual`](functions.md) · function · `(...args: OrderedNumericScalar[]): boolean`
-- [`lexicographicSort`](functions.md) · function · `<T>(list: readonly T[]): T[]`
-- [`lexsort`](functions.md) · function · `(keys: SortableInput, axisOrOptions?: number | LexsortOptions): NestedValues<number>`
-- [`linearInterp`](functions.md) · function · `(coordinates: ScientificVector, values: ScientificVector, x: number): number`
-- [`linprog`](functions.md) · function · `<V extends ScientificVector>(objective: V, constraints: NativeMatrixInput<number[][]>, rhs: ScientificVector): ProgramSolution<V> | null`
-- [`linsolve`](functions.md) · function · `(A: number[][] | DenseMatrix | SparseMatrix, b: number[] | NumberTypedArray | number[][] | DenseMatrix | SparseMatrix): number[]`
-- [`linspace`](functions.md) · function · `(start: number, stop: number, num?: number): number[]`
-- [`list`](functions.md) · function · `<T = unknown>(...items: readonly (T | NothingToken | SpliceValue<T>)[]): T[]`
-- [`listAppend`](functions.md) · function · `<T, U = T>(list: readonly T[], elem: U): (T | U)[]`
-- [`listDeleteElements`](functions.md) · function · `<T>(list: readonly T[], elements: readonly unknown[] | ReadonlyMap<unknown, number>, maxPerElement?: number): T[]`
+- [`lengthWhile`](../reference/functions/functions/typed/l-3/lengthWhile.md) · function · `<T>(list: readonly T[], pred: (value: T, index: number) => boolean): number`
+- [`less`](../reference/functions/functions/typed/l-3/less.md) · function · `(...args: OrderedNumericScalar[]): boolean`
+- [`lessEqual`](../reference/functions/functions/typed/l-3/lessEqual.md) · function · `(...args: OrderedNumericScalar[]): boolean`
+- [`lexicographicSort`](../reference/functions/functions/typed/l-3/lexicographicSort.md) · function · `<T>(list: readonly T[]): T[]`
+- [`lexsort`](../reference/functions/functions/typed/l-3/lexsort.md) · function · `(keys: SortableInput, axisOrOptions?: number | LexsortOptions): NestedValues<number>`
+- [`linearInterp`](../reference/functions/functions/typed/l-3/linearInterp.md) · function · `(coordinates: ScientificVector, values: ScientificVector, x: number): number`
+- [`linprog`](../reference/functions/functions/typed/l-3/linprog.md) · function · `<V extends ScientificVector>(objective: V, constraints: NativeMatrixInput<number[][]>, rhs: ScientificVector): ProgramSolution<V> | null`
+- [`linsolve`](../reference/functions/functions/typed/l-3/linsolve.md) · function · `(A: number[][] | DenseMatrix | SparseMatrix, b: number[] | NumberTypedArray | number[][] | DenseMatrix | SparseMatrix): number[]`
+- [`linspace`](../reference/functions/functions/typed/l-3/linspace.md) · function · `(start: number, stop: number, num?: number): number[]`
+- [`list`](../reference/functions/functions/typed/l-3/list.md) · function · `<T = unknown>(...items: readonly (T | NothingToken | SpliceValue<T>)[]): T[]`
+- [`listAppend`](../reference/functions/functions/typed/l-3/listAppend.md) · function · `<T, U = T>(list: readonly T[], elem: U): (T | U)[]`
+- [`listDeleteElements`](../reference/functions/functions/typed/l-3/listDeleteElements.md) · function · `<T>(list: readonly T[], elements: readonly unknown[] | ReadonlyMap<unknown, number>, maxPerElement?: number): T[]`
 - [`listFold`](functions.md) · alias · `<T, A>(fn: (acc: A, value: T, index: number) => A, init: A, list: readonly T[]): A`
-- [`listInsert`](functions.md) · function · `<T = unknown>(list: readonly T[], elem: unknown, pos: WolframPositionSpec): unknown[]`
-- [`listPartition`](functions.md) · function · `<T, P = T>(list: readonly T[], n: number | UpToSpec, d?: number, options?: WolframPartitionOptions<P>): (T | P)[][]`
-- [`listSplit`](functions.md) · function · `<T>(list: readonly T[], sameTest?: (prev: T, curr: T) => boolean): T[][]`
-- [`loess`](functions.md) · function · `(xs: number[], ys: number[], x: f64, bandwidth?: f64): f64`
-- [`log_ndtr`](functions.md) · function · `(args_0: number): number`
-- [`logfit`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`logIntegral`](functions.md) · function · `(args_0: number): number`
-- [`logit`](functions.md) · function · `(args_0: number): number`
-- [`logNdtr`](functions.md) · function · `(args_0: number): number`
-- [`logpts`](functions.md) · function · `(start: number, stop: number, n = 50): number[]`
-- [`logspace`](functions.md) · function · `(start: number, stop: number, num = 50, options?: LogspaceOptions): number[]`
-- [`lookup`](functions.md) · function · `(z: LookupKey, a: ArrayOpsInput, b: ArrayOpsInput, options?: LookupOptions): unknown[]`
-- [`lowpassFilter`](functions.md) · function · `(samples: number[], cutoff: number, order?: number): number[]`
-- [`lowRankApprox`](functions.md) · function · `(...args: unknown[]): number[][]`
-- [`lucas`](functions.md) · function · `(args_0: number): number`
-- [`lucasL`](functions.md) · function · `(args_0: number): number`
-- [`mapApply`](functions.md) · function · `<Args extends readonly unknown[], R>(fn: (...args: Args) => R, list: readonly Args[]): R[]`
-- [`mapAt`](functions.md) · function · `<T = unknown>(fn: (value: unknown, index: number) => unknown, list: readonly T[], pos: WolframPositionSpec): unknown[]`
-- [`mapdomain`](functions.md) · function · `(x: number, from: SeriesDomain, to: SeriesDomain): number`
-- [`mapIndexed`](functions.md) · function · `<T = unknown, R = unknown>(fn: (value: T, path: number[]) => R, list: readonly T[], level?: WolframLevelSpec): unknown[]`
-- [`mapparms`](functions.md) · function · `(from: SeriesDomain, to: SeriesDomain): [number, number]`
-- [`mapThread`](functions.md) · function · `<R = unknown>(fn: (...args: unknown[]) => R, lists: readonly unknown[], level = 1): unknown`
-- [`maskIndices`](functions.md) · function · `(n: number, maskFunction: (ones: number[][], k: number) => unknown, k = 0): number[][]`
-- [`match`](functions.md) · function · `(z: LookupKey, a: ArrayOpsInput, options?: LookupOptions): number[] | [row: number, column: number][]`
+- [`listInsert`](../reference/functions/functions/typed/l-3/listInsert.md) · function · `<T = unknown>(list: readonly T[], elem: unknown, pos: WolframPositionSpec): unknown[]`
+- [`listPartition`](../reference/functions/functions/typed/l-3/listPartition.md) · function · `<T, P = T>(list: readonly T[], n: number | UpToSpec, d?: number, options?: WolframPartitionOptions<P>): (T | P)[][]`
+- [`listSplit`](../reference/functions/functions/typed/l-3/listSplit.md) · function · `<T>(list: readonly T[], sameTest?: (prev: T, curr: T) => boolean): T[][]`
+- [`loess`](../reference/functions/functions/typed/l-3/loess.md) · function · `(xs: number[], ys: number[], x: f64, bandwidth?: f64): f64`
+- [`log_ndtr`](../reference/functions/functions/typed/l-4/log_ndtr.md) · function · `(args_0: number): number`
+- [`logfit`](../reference/functions/functions/typed/l-4/logfit.md) · function · `(a: number[], b: number[]): number[]`
+- [`logIntegral`](../reference/functions/functions/typed/l-4/logIntegral.md) · function · `(args_0: number): number`
+- [`logit`](../reference/functions/functions/typed/l-4/logit.md) · function · `(args_0: number): number`
+- [`logNdtr`](../reference/functions/functions/typed/l-4/logNdtr.md) · function · `(args_0: number): number`
+- [`logpts`](../reference/functions/functions/typed/l-4/logpts.md) · function · `(start: number, stop: number, n = 50): number[]`
+- [`logspace`](../reference/functions/functions/typed/l-4/logspace.md) · function · `(start: number, stop: number, num = 50, options?: LogspaceOptions): number[]`
+- [`lookup`](../reference/functions/functions/typed/l-4/lookup.md) · function · `(z: LookupKey, a: ArrayOpsInput, b: ArrayOpsInput, options?: LookupOptions): unknown[]`
+- [`lowpassFilter`](../reference/functions/functions/typed/l-4/lowpassFilter.md) · function · `(samples: number[], cutoff: number, order?: number): number[]`
+- [`lowRankApprox`](../reference/functions/functions/typed/l-4/lowRankApprox.md) · function · `(...args: unknown[]): number[][]`
+- [`lucas`](../reference/functions/functions/typed/l-4/lucas.md) · function · `(args_0: number): number`
+- [`lucasL`](../reference/functions/functions/typed/l-4/lucasL.md) · function · `(args_0: number): number`
+- [`mapApply`](../reference/functions/functions/typed/m-1/mapApply.md) · function · `<Args extends readonly unknown[], R>(fn: (...args: Args) => R, list: readonly Args[]): R[]`
+- [`mapAt`](../reference/functions/functions/typed/m-1/mapAt.md) · function · `<T = unknown>(fn: (value: unknown, index: number) => unknown, list: readonly T[], pos: WolframPositionSpec): unknown[]`
+- [`mapdomain`](../reference/functions/functions/typed/m-1/mapdomain.md) · function · `(x: number, from: SeriesDomain, to: SeriesDomain): number`
+- [`mapIndexed`](../reference/functions/functions/typed/m-1/mapIndexed.md) · function · `<T = unknown, R = unknown>(fn: (value: T, path: number[]) => R, list: readonly T[], level?: WolframLevelSpec): unknown[]`
+- [`mapparms`](../reference/functions/functions/typed/m-1/mapparms.md) · function · `(from: SeriesDomain, to: SeriesDomain): [number, number]`
+- [`mapThread`](../reference/functions/functions/typed/m-1/mapThread.md) · function · `<R = unknown>(fn: (...args: unknown[]) => R, lists: readonly unknown[], level = 1): unknown`
+- [`maskIndices`](../reference/functions/functions/typed/m-1/maskIndices.md) · function · `(n: number, maskFunction: (ones: number[][], k: number) => unknown, k = 0): number[][]`
+- [`match`](../reference/functions/functions/typed/m-1/match.md) · function · `(z: LookupKey, a: ArrayOpsInput, options?: LookupOptions): number[] | [row: number, column: number][]`
 - [`matlabLength`](functions.md) · alias · `(x: ArrayOpsInput): number`
-- [`matrixExpm`](functions.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixLog`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[][]`
-- [`matrixLogm`](functions.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixPower`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, p: f64): number[][]`
-- [`matrixRank`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, tol?: f64): i32`
-- [`matrixSqrtm`](functions.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixTranspose`](functions.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
-- [`maximize`](functions.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts?: MinimizeOptions & { fullOutput?: false; }): number[]`
-- [`maximum`](functions.md) · function · `(x1: ArrayOpsInput, x2: ArrayOpsInput): NestedValues<number>`
-- [`medfilt`](functions.md) · function · `(x: readonly number[] | Float64Array, n?: number, opts?: MedfiltOptions): number[]`
-- [`memberQ`](functions.md) · function · `<T = unknown>(list: readonly T[], pattern: ListPattern | WolframMatcher<T>, level: WolframLevelSpec = 1): boolean`
-- [`meshgrid`](functions.md) · function · `(...args: readonly (ArrayCreationInput | MeshgridOptions)[]): NestedValues<number>[]`
-- [`minimize`](functions.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts?: MinimizeOptions & { fullOutput?: false; }): number[]`
-- [`minimum`](functions.md) · function · `(x1: ArrayOpsInput, x2: ArrayOpsInput): NestedValues<number>`
-- [`minimumSpanningTree`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[][]`
-- [`moebiusMu`](functions.md) · function · `(args_0: number): number`
+- [`matrixExpm`](../reference/functions/functions/typed/m-1/matrixExpm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixLog`](../reference/functions/functions/typed/m-1/matrixLog.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[][]`
+- [`matrixLogm`](../reference/functions/functions/typed/m-1/matrixLogm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixPower`](../reference/functions/functions/typed/m-1/matrixPower.md) · function · `(AInput: NativeMatrixInput<number[][]>, p: f64): number[][]`
+- [`matrixRank`](../reference/functions/functions/typed/m-1/matrixRank.md) · function · `(AInput: NativeMatrixInput<number[][]>, tol?: f64): i32`
+- [`matrixSqrtm`](../reference/functions/functions/typed/m-1/matrixSqrtm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixTranspose`](../reference/functions/functions/typed/m-1/matrixTranspose.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
+- [`maximize`](../reference/functions/functions/typed/m-1/maximize.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts?: MinimizeOptions & { fullOutput?: false; }): number[]`
+- [`maximum`](../reference/functions/functions/typed/m-1/maximum.md) · function · `(x1: ArrayOpsInput, x2: ArrayOpsInput): NestedValues<number>`
+- [`medfilt`](../reference/functions/functions/typed/m-1/medfilt.md) · function · `(x: readonly number[] | Float64Array, n?: number, opts?: MedfiltOptions): number[]`
+- [`memberQ`](../reference/functions/functions/typed/m-1/memberQ.md) · function · `<T = unknown>(list: readonly T[], pattern: ListPattern | WolframMatcher<T>, level: WolframLevelSpec = 1): boolean`
+- [`meshgrid`](../reference/functions/functions/typed/m-1/meshgrid.md) · function · `(...args: readonly (ArrayCreationInput | MeshgridOptions)[]): NestedValues<number>[]`
+- [`minimize`](../reference/functions/functions/typed/m-1/minimize.md) · function · `(f: (x: number[]) => number, x0: readonly number[], opts?: MinimizeOptions & { fullOutput?: false; }): number[]`
+- [`minimum`](../reference/functions/functions/typed/m-1/minimum.md) · function · `(x1: ArrayOpsInput, x2: ArrayOpsInput): NestedValues<number>`
+- [`minimumSpanningTree`](../reference/functions/functions/typed/m-1/minimumSpanningTree.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[][]`
+- [`moebiusMu`](../reference/functions/functions/typed/m-1/moebiusMu.md) · function · `(args_0: number): number`
 - [`moment`](../reference/functions/statistics/descriptive-measures/m-o/moment.md) · alias · `(...args: unknown[]): number`
-- [`moveaxis`](functions.md) · function · `(a: ArrayManipulationInput, source: number | readonly number[] | NumericTypedArray, destination: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
-- [`multiTaperPSD`](functions.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, opts?: { nfft?: i32; K?: i32; }): { psd: number[]; frequencies: number[]; }`
+- [`moveaxis`](../reference/functions/functions/typed/m-1/moveaxis.md) · function · `(a: ArrayManipulationInput, source: number | readonly number[] | NumericTypedArray, destination: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
+- [`multiTaperPSD`](../reference/functions/functions/typed/m-2/multiTaperPSD.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, opts?: { nfft?: i32; K?: i32; }): { psd: number[]; frequencies: number[]; }`
 - [`mvnSample`](../reference/functions/statistics/distribution-functions/l-m/mvnSample.md) · alias · `(...args: unknown[]): OutputMatrix`
-- [`nanargmax`](functions.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
-- [`nanargmin`](functions.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
-- [`nancumprod`](functions.md) · function · `(x: AxisReductionInput, axis?: number | null | NanCumulateOptions, options?: NanCumulateOptions): unknown`
-- [`nancumsum`](functions.md) · function · `(x: AxisReductionInput, axis?: number | null | NanCumulateOptions, options?: NanCumulateOptions): unknown`
-- [`nanmax`](functions.md) · function · `(x: AxisReductionInput, axis?: AxisArgument | NanExtremumOptions, options?: NanExtremumOptions): unknown`
-- [`nanmin`](functions.md) · function · `(x: AxisReductionInput, axis?: AxisArgument | NanExtremumOptions, options?: NanExtremumOptions): unknown`
-- [`nanpercentile`](functions.md) · function · `(a: ArrayOpsInput, q: ArrayOpsInput, axis?: AxisArgument | PercentileOptions, options?: PercentileOptions): number | NestedValues<number>`
-- [`nanprod`](functions.md) · function · `(x: AxisReductionInput, axis?: AxisArgument | NanAccumulateOptions, options?: NanAccumulateOptions): unknown`
-- [`nanquantile`](functions.md) · function · `(a: ArrayOpsInput, q: ArrayOpsInput, axis?: AxisArgument | PercentileOptions, options?: PercentileOptions): number | NestedValues<number>`
-- [`nansum`](functions.md) · function · `(x: AxisReductionInput, axis?: AxisArgument | NanAccumulateOptions, options?: NanAccumulateOptions): unknown`
-- [`nanToNum`](functions.md) · function · `(x: ArrayOpsInput, options?: ArrayNanToNumOptions): NestedValues<number | Complex>`
-- [`ndgrid`](functions.md) · function · `(...arrays: readonly ArrayCreationInput[]): NestedValues<number>[]`
-- [`ndims`](functions.md) · function · `(x: ArrayOpsInput): number`
+- [`nanargmax`](../reference/functions/functions/typed/n-1/nanargmax.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
+- [`nanargmin`](../reference/functions/functions/typed/n-1/nanargmin.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
+- [`nancumprod`](../reference/functions/functions/typed/n-1/nancumprod.md) · function · `(x: AxisReductionInput, axis?: number | null | NanCumulateOptions, options?: NanCumulateOptions): unknown`
+- [`nancumsum`](../reference/functions/functions/typed/n-1/nancumsum.md) · function · `(x: AxisReductionInput, axis?: number | null | NanCumulateOptions, options?: NanCumulateOptions): unknown`
+- [`nanmax`](../reference/functions/functions/typed/n-1/nanmax.md) · function · `(x: AxisReductionInput, axis?: AxisArgument | NanExtremumOptions, options?: NanExtremumOptions): unknown`
+- [`nanmin`](../reference/functions/functions/typed/n-1/nanmin.md) · function · `(x: AxisReductionInput, axis?: AxisArgument | NanExtremumOptions, options?: NanExtremumOptions): unknown`
+- [`nanpercentile`](../reference/functions/functions/typed/n-1/nanpercentile.md) · function · `(a: ArrayOpsInput, q: ArrayOpsInput, axis?: AxisArgument | PercentileOptions, options?: PercentileOptions): number | NestedValues<number>`
+- [`nanprod`](../reference/functions/functions/typed/n-1/nanprod.md) · function · `(x: AxisReductionInput, axis?: AxisArgument | NanAccumulateOptions, options?: NanAccumulateOptions): unknown`
+- [`nanquantile`](../reference/functions/functions/typed/n-1/nanquantile.md) · function · `(a: ArrayOpsInput, q: ArrayOpsInput, axis?: AxisArgument | PercentileOptions, options?: PercentileOptions): number | NestedValues<number>`
+- [`nansum`](../reference/functions/functions/typed/n-1/nansum.md) · function · `(x: AxisReductionInput, axis?: AxisArgument | NanAccumulateOptions, options?: NanAccumulateOptions): unknown`
+- [`nanToNum`](../reference/functions/functions/typed/n-1/nanToNum.md) · function · `(x: ArrayOpsInput, options?: ArrayNanToNumOptions): NestedValues<number | Complex>`
+- [`ndgrid`](../reference/functions/functions/typed/n-1/ndgrid.md) · function · `(...arrays: readonly ArrayCreationInput[]): NestedValues<number>[]`
+- [`ndims`](../reference/functions/functions/typed/n-1/ndims.md) · function · `(x: ArrayOpsInput): number`
 - [`NegativeIntegers`](functions.md) · constant
 - [`NegativeRationals`](functions.md) · constant
 - [`NegativeReals`](functions.md) · constant
-- [`nest`](functions.md) · function · `<T>(fn: (value: T, step: number) => T, expr: T, n: number): T`
-- [`nestList`](functions.md) · function · `<T>(fn: (value: T, step: number) => T, expr: T, n: number): T[]`
-- [`newtonInterp`](functions.md) · function · `(coordinates: ScientificVector, values: ScientificVector, x: number): number`
-- [`nextPrime`](functions.md) · function · `(args_0: number): number`
-- [`nintegrate`](functions.md) · function · `(f: (x: f64) => f64, a: f64, b: f64, opts?: QuadOptions): f64`
-- [`noneMatch`](functions.md) · function · `<T = unknown>(list: readonly T[], pattern: ListPattern | WolframMatcher<T>, level: WolframLevelSpec = 1): boolean`
+- [`nest`](../reference/functions/functions/typed/n-1/nest.md) · function · `<T>(fn: (value: T, step: number) => T, expr: T, n: number): T`
+- [`nestList`](../reference/functions/functions/typed/n-1/nestList.md) · function · `<T>(fn: (value: T, step: number) => T, expr: T, n: number): T[]`
+- [`newtonInterp`](../reference/functions/functions/typed/n-1/newtonInterp.md) · function · `(coordinates: ScientificVector, values: ScientificVector, x: number): number`
+- [`nextPrime`](../reference/functions/functions/typed/n-1/nextPrime.md) · function · `(args_0: number): number`
+- [`nintegrate`](../reference/functions/functions/typed/n-1/nintegrate.md) · function · `(f: (x: f64) => f64, a: f64, b: f64, opts?: QuadOptions): f64`
+- [`noneMatch`](../reference/functions/functions/typed/n-1/noneMatch.md) · function · `<T = unknown>(list: readonly T[], pattern: ListPattern | WolframMatcher<T>, level: WolframLevelSpec = 1): boolean`
 - [`NonNegativeIntegers`](functions.md) · constant
 - [`NonNegativeRationals`](functions.md) · constant
 - [`NonNegativeReals`](functions.md) · constant
 - [`NonPositiveIntegers`](functions.md) · constant
 - [`NonPositiveRationals`](functions.md) · constant
 - [`NonPositiveReals`](functions.md) · constant
-- [`nonzero`](functions.md) · function · `(a: ArrayOpsInput): number[][]`
-- [`norm2`](functions.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
-- [`normalForm`](functions.md) · function · `(expr: string): string`
-- [`normFro`](functions.md) · function · `(...args: unknown[]): number`
-- [`not`](functions.md) · function · `(args_0: number): boolean`
+- [`nonzero`](../reference/functions/functions/typed/n-1/nonzero.md) · function · `(a: ArrayOpsInput): number[][]`
+- [`norm2`](../reference/functions/functions/typed/n-1/norm2.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
+- [`normalForm`](../reference/functions/functions/typed/n-1/normalForm.md) · function · `(expr: string): string`
+- [`normFro`](../reference/functions/functions/typed/n-1/normFro.md) · function · `(...args: unknown[]): number`
+- [`not`](../reference/functions/functions/typed/n-1/not.md) · function · `(args_0: number): boolean`
 - [`nothing`](functions.md) · constant
-- [`nullish`](functions.md) · function · `<Left, Right>(left: Left, right: Right): Left extends null | undefined ? Right : Left`
-- [`nullspace`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[][]`
-- [`num`](functions.md) · function · `(args_0: boolean): bigint`
-- [`num2str`](functions.md) · function · `(x: Num2StrInput, precision?: number): string`
-- [`numericalSort`](functions.md) · function · `<T>(list: readonly T[]): T[]`
-- [`numericArray`](functions.md) · function · `(input: unknown, type: NumericArrayType = 'Real64', method: NumericArrayMethod = 'Check'): NumericArrayObject`
+- [`nullish`](../reference/functions/functions/typed/n-1/nullish.md) · function · `<Left, Right>(left: Left, right: Right): Left extends null | undefined ? Right : Left`
+- [`nullspace`](../reference/functions/functions/typed/n-2/nullspace.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[][]`
+- [`num`](../reference/functions/functions/typed/n-2/num.md) · function · `(args_0: boolean): bigint`
+- [`num2str`](../reference/functions/functions/typed/n-2/num2str.md) · function · `(x: Num2StrInput, precision?: number): string`
+- [`numericalSort`](../reference/functions/functions/typed/n-2/numericalSort.md) · function · `<T>(list: readonly T[]): T[]`
+- [`numericArray`](../reference/functions/functions/typed/n-2/numericArray.md) · function · `(input: unknown, type: NumericArrayType = 'Real64', method: NumericArrayMethod = 'Check'): NumericArrayObject`
 - [`numericJacobian`](functions.md) · alias · `(f: VectorField, point: readonly number[], options?: NumericJacobianOptions): number[][]`
-- [`numunique`](functions.md) · function · `(a: ArrayOpsInput, mode?: UniqueMode): number`
-- [`oct`](functions.md) · function · `(args_0: number): string`
-- [`odeAdaptiveStep`](functions.md) · function · `(f: (t: f64, y: number[]) => number[], y0Input: ScientificVector, t0: f64, h: f64, tol?: f64): { y: number[]; t: f64; h: f64; }`
-- [`onesLike`](functions.md) · function · `(a: ArrayCreationInput): NestedValues<number>`
-- [`or`](functions.md) · function · `(args_0: number, args_1: number): boolean`
-- [`order`](functions.md) · function · `(v: SortableInput, options?: MathcadIndexOptions): number[]`
-- [`pad`](functions.md) · function · `(array: ArrayManipulationInput, padWidth: | number | readonly number[] | readonly (readonly [number, number])[] | readonly (readonly number[])[] | NumericTypedArray, modeOrOptions?: ArrayPadMode | ArrayPadFunc | ArrayPadOptions, extraOpt...`
-- [`paddata`](functions.md) · function · `(a: ArrayManipulationInput, m: number | readonly number[] | NumericTypedArray, options?: PaddataOptions): ArrayManipulationOutput`
-- [`padeApproximant`](functions.md) · function · `(coeffs: ScientificVector, m: i32, n: i32): { num: number[]; den: number[] }`
-- [`pageRank`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, opts?: PageRankOptions & CentralityRestartOptions): Promise<PageRankResult | PageRankRestartResult>`
-- [`parallelAutoCorr`](functions.md) · function · `(args_0: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`parallelConv`](functions.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`parallelFFT`](functions.md) · function · `(a: readonly number[]): { real: Float64Array; imag: Float64Array; originalLength: number; }`
-- [`parallelFFTMagnitude`](functions.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`parallelFFTPower`](functions.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`parallelGaussQuad`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, n: number = 5, order: number = 5, options: GaussQuadOptions = {}): Promise<number>`
-- [`parallelGlobalMinimize`](functions.md) · function · `(f: (x: number[]) => f64, boundsInput: ReadonlyArray<readonly [number, number]>, opts?: ParallelGlobalMinimizeOptions): Promise<number[]>`
-- [`parallelIFFT`](functions.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<GpuFftResult>`
-- [`parallelRomberg`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, tol: number = 1e-12, options: RombergOptions = {}): Promise<number>`
-- [`parallelXCorr`](functions.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`numunique`](../reference/functions/functions/typed/n-2/numunique.md) · function · `(a: ArrayOpsInput, mode?: UniqueMode): number`
+- [`oct`](../reference/functions/functions/typed/o/oct.md) · function · `(args_0: number): string`
+- [`odeAdaptiveStep`](../reference/functions/functions/typed/o/odeAdaptiveStep.md) · function · `(f: (t: f64, y: number[]) => number[], y0Input: ScientificVector, t0: f64, h: f64, tol?: f64): { y: number[]; t: f64; h: f64; }`
+- [`onesLike`](../reference/functions/functions/typed/o/onesLike.md) · function · `(a: ArrayCreationInput): NestedValues<number>`
+- [`or`](../reference/functions/functions/typed/o/or.md) · function · `(args_0: number, args_1: number): boolean`
+- [`order`](../reference/functions/functions/typed/o/order.md) · function · `(v: SortableInput, options?: MathcadIndexOptions): number[]`
+- [`pad`](../reference/functions/functions/typed/p-1/pad.md) · function · `(array: ArrayManipulationInput, padWidth: | number | readonly number[] | readonly (readonly [number, number])[] | readonly (readonly number[])[] | NumericTypedArray, modeOrOptions?: ArrayPadMode | ArrayPadFunc | ArrayPadOptions, extraOpt...`
+- [`paddata`](../reference/functions/functions/typed/p-1/paddata.md) · function · `(a: ArrayManipulationInput, m: number | readonly number[] | NumericTypedArray, options?: PaddataOptions): ArrayManipulationOutput`
+- [`padeApproximant`](../reference/functions/functions/typed/p-1/padeApproximant.md) · function · `(coeffs: ScientificVector, m: i32, n: i32): { num: number[]; den: number[] }`
+- [`pageRank`](../reference/functions/functions/typed/p-1/pageRank.md) · function · `(adjInput: NativeMatrixInput<number[][]>, opts?: PageRankOptions & CentralityRestartOptions): Promise<PageRankResult | PageRankRestartResult>`
+- [`parallelAutoCorr`](../reference/functions/functions/typed/p-1/parallelAutoCorr.md) · function · `(args_0: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`parallelConv`](../reference/functions/functions/typed/p-1/parallelConv.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`parallelFFT`](../reference/functions/functions/typed/p-1/parallelFFT.md) · function · `(a: readonly number[]): { real: Float64Array; imag: Float64Array; originalLength: number; }`
+- [`parallelFFTMagnitude`](../reference/functions/functions/typed/p-1/parallelFFTMagnitude.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`parallelFFTPower`](../reference/functions/functions/typed/p-1/parallelFFTPower.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`parallelGaussQuad`](../reference/functions/functions/typed/p-1/parallelGaussQuad.md) · function · `(f: (x: number) => number, a: number, b: number, n: number = 5, order: number = 5, options: GaussQuadOptions = {}): Promise<number>`
+- [`parallelGlobalMinimize`](../reference/functions/functions/typed/p-1/parallelGlobalMinimize.md) · function · `(f: (x: number[]) => f64, boundsInput: ReadonlyArray<readonly [number, number]>, opts?: ParallelGlobalMinimizeOptions): Promise<number[]>`
+- [`parallelIFFT`](../reference/functions/functions/typed/p-1/parallelIFFT.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<GpuFftResult>`
+- [`parallelRomberg`](../reference/functions/functions/typed/p-1/parallelRomberg.md) · function · `(f: (x: number) => number, a: number, b: number, tol: number = 1e-12, options: RombergOptions = {}): Promise<number>`
+- [`parallelXCorr`](../reference/functions/functions/typed/p-1/parallelXCorr.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
 - [`partialCorrelation`](functions.md) · alias · `(...args: unknown[]): number`
 - [`partialFractions`](functions.md) · alias · `(expr: string, variable?: string): PartialFractionDecomposition`
 - [`partition`](functions.md) · alias · `<T, P = T>(list: readonly T[], n: UpToSpec, d?: number, options?: WolframPartitionOptions<P>): (T | P)[][]`
-- [`partitionArray`](functions.md) · function · `(a: SortableInput, kth: number | readonly number[] | NumericTypedArray, axisOrOptions?: number | null | ArrayPartitionOptions, options?: ArrayPartitionOptions): NestedValues<unknown>`
-- [`partitions`](functions.md) · function · `(args_0: number): number`
-- [`pchip`](functions.md) · function · `(xData: ScientificVector, yData: ScientificVector, x: f64): f64`
-- [`pchipInterp`](functions.md) · function · `(coordinates: ScientificVector, values: ScientificVector, x: number): number`
-- [`percentile`](functions.md) · function · `(a: ArrayOpsInput, q: ArrayOpsInput, axis?: AxisArgument | PercentileOptions, options?: PercentileOptions): number | NestedValues<number>`
-- [`periodogram`](functions.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: PeriodogramOptions): { psd: number[]; frequencies: number[]; }`
+- [`partitionArray`](../reference/functions/functions/typed/p-1/partitionArray.md) · function · `(a: SortableInput, kth: number | readonly number[] | NumericTypedArray, axisOrOptions?: number | null | ArrayPartitionOptions, options?: ArrayPartitionOptions): NestedValues<unknown>`
+- [`partitions`](../reference/functions/functions/typed/p-1/partitions.md) · function · `(args_0: number): number`
+- [`pchip`](../reference/functions/functions/typed/p-1/pchip.md) · function · `(xData: ScientificVector, yData: ScientificVector, x: f64): f64`
+- [`pchipInterp`](../reference/functions/functions/typed/p-1/pchipInterp.md) · function · `(coordinates: ScientificVector, values: ScientificVector, x: number): number`
+- [`percentile`](../reference/functions/functions/typed/p-1/percentile.md) · function · `(a: ArrayOpsInput, q: ArrayOpsInput, axis?: AxisArgument | PercentileOptions, options?: PercentileOptions): number | NestedValues<number>`
+- [`periodogram`](../reference/functions/functions/typed/p-1/periodogram.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: PeriodogramOptions): { psd: number[]; frequencies: number[]; }`
 - [`permute`](functions.md) · alias · `<T>(list: readonly T[], perm: CyclesObject): T[]`
-- [`permuteArray`](functions.md) · function · `(a: ArrayManipulationInput, order: readonly number[] | NumericTypedArray): ArrayManipulationOutput`
-- [`permuteDims`](functions.md) · function · `(a: ArrayManipulationInput, axes?: readonly number[] | NumericTypedArray): ArrayManipulationOutput`
-- [`pinv`](functions.md) · function · `(args_0: number): number`
+- [`permuteArray`](../reference/functions/functions/typed/p-1/permuteArray.md) · function · `(a: ArrayManipulationInput, order: readonly number[] | NumericTypedArray): ArrayManipulationOutput`
+- [`permuteDims`](../reference/functions/functions/typed/p-1/permuteDims.md) · function · `(a: ArrayManipulationInput, axes?: readonly number[] | NumericTypedArray): ArrayManipulationOutput`
+- [`pinv`](../reference/functions/functions/typed/p-1/pinv.md) · function · `(args_0: number): number`
 - [`pmean`](functions.md) · alias · `(...args: unknown[]): number`
-- [`polarDecomposition`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>): PolarResult`
-- [`poly`](functions.md) · function · `(seqOrMatrix: readonly number[] | Float64Array): number[]`
-- [`poly1d`](functions.md) · function · `(cOrR: Poly1d | RealVectorInput, r = false, variable = 'x'): Poly1d`
+- [`polarDecomposition`](../reference/functions/functions/typed/p-1/polarDecomposition.md) · function · `(AInput: NativeMatrixInput<number[][]>): PolarResult`
+- [`poly`](../reference/functions/functions/typed/p-1/poly.md) · function · `(seqOrMatrix: readonly number[] | Float64Array): number[]`
+- [`poly1d`](../reference/functions/functions/typed/p-2/poly1d.md) · function · `(cOrR: Poly1d | RealVectorInput, r = false, variable = 'x'): Poly1d`
 - [`Poly1d`](functions.md) · class · `new (cOrR: Poly1d | RealVectorInput, r = false, variable = 'x')`
-- [`poly2cheb`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`poly2herm`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`poly2herme`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`poly2lag`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`poly2leg`](functions.md) · function · `(c: RealSeriesOperand): number[]`
-- [`polyadd`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`polycompanion`](functions.md) · function · `(c: readonly number[] | Float64Array): number[][]`
-- [`polyder`](functions.md) · function · `(coeffs: readonly number[] | Float64Array, m?: number, scl?: number): number[]`
-- [`polydiv`](functions.md) · function · `(c1: RealVectorInput, c2: RealVectorInput, options?: PolyDivOptions): PolyDivResult`
-- [`polyeig`](functions.md) · function · `(...matrices: [readonly NativeMatrixInput<readonly number[][]>[]] | NativeMatrixInput<readonly number[][]>[]): PolyEigResult`
-- [`polyfit`](functions.md) · function · `(x: readonly number[] | Float64Array, y: readonly number[] | Float64Array, deg: number): number[]`
-- [`polyFit`](functions.md) · function · `(xs: RealVectorInput, ys: RealVectorInput, degree: number, options: PolyFitOptions & ({ full: true; } | { cov: true | "unscaled"; } | { normalize: true; })): PolyFitResult`
-- [`polyfromroots`](functions.md) · function · `(rootValues: readonly number[] | Float64Array): number[]`
-- [`polygrid2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`polygrid3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`polyint`](functions.md) · function · `(c: readonly number[] | Float64Array, mOrOptions?: number | PolyIntOptions, k?: number | readonly number[], lbnd?: number, scl?: number, axis?: 0 | 1): number[]`
-- [`polyline`](functions.md) · function · `(off: number, scl: number): number[]`
-- [`polymul`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`polymulx`](functions.md) · function · `(c: number[]): number[]`
+- [`poly2cheb`](../reference/functions/functions/typed/p-2/poly2cheb.md) · function · `(c: RealSeriesOperand): number[]`
+- [`poly2herm`](../reference/functions/functions/typed/p-2/poly2herm.md) · function · `(c: RealSeriesOperand): number[]`
+- [`poly2herme`](../reference/functions/functions/typed/p-2/poly2herme.md) · function · `(c: RealSeriesOperand): number[]`
+- [`poly2lag`](../reference/functions/functions/typed/p-2/poly2lag.md) · function · `(c: RealSeriesOperand): number[]`
+- [`poly2leg`](../reference/functions/functions/typed/p-2/poly2leg.md) · function · `(c: RealSeriesOperand): number[]`
+- [`polyadd`](../reference/functions/functions/typed/p-2/polyadd.md) · function · `(a: number[], b: number[]): number[]`
+- [`polycompanion`](../reference/functions/functions/typed/p-2/polycompanion.md) · function · `(c: readonly number[] | Float64Array): number[][]`
+- [`polyder`](../reference/functions/functions/typed/p-2/polyder.md) · function · `(coeffs: readonly number[] | Float64Array, m?: number, scl?: number): number[]`
+- [`polydiv`](../reference/functions/functions/typed/p-2/polydiv.md) · function · `(c1: RealVectorInput, c2: RealVectorInput, options?: PolyDivOptions): PolyDivResult`
+- [`polyeig`](../reference/functions/functions/typed/p-2/polyeig.md) · function · `(...matrices: [readonly NativeMatrixInput<readonly number[][]>[]] | NativeMatrixInput<readonly number[][]>[]): PolyEigResult`
+- [`polyfit`](../reference/functions/functions/typed/p-2/polyfit-2.md) · function · `(x: readonly number[] | Float64Array, y: readonly number[] | Float64Array, deg: number): number[]`
+- [`polyFit`](../reference/functions/functions/typed/p-2/polyFit.md) · function · `(xs: RealVectorInput, ys: RealVectorInput, degree: number, options: PolyFitOptions & ({ full: true; } | { cov: true | "unscaled"; } | { normalize: true; })): PolyFitResult`
+- [`polyfromroots`](../reference/functions/functions/typed/p-2/polyfromroots.md) · function · `(rootValues: readonly number[] | Float64Array): number[]`
+- [`polygrid2d`](../reference/functions/functions/typed/p-2/polygrid2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`polygrid3d`](../reference/functions/functions/typed/p-2/polygrid3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`polyint`](../reference/functions/functions/typed/p-2/polyint.md) · function · `(c: readonly number[] | Float64Array, mOrOptions?: number | PolyIntOptions, k?: number | readonly number[], lbnd?: number, scl?: number, axis?: 0 | 1): number[]`
+- [`polyline`](../reference/functions/functions/typed/p-2/polyline.md) · function · `(off: number, scl: number): number[]`
+- [`polymul`](../reference/functions/functions/typed/p-2/polymul.md) · function · `(a: number[], b: number[]): number[]`
+- [`polymulx`](../reference/functions/functions/typed/p-2/polymulx.md) · function · `(c: number[]): number[]`
 - [`Polynomial`](functions.md) · class · `new (coef: RealSeriesOperand | RealVectorInput, domain?: SeriesDomain, window?: SeriesDomain, symbol?: string): Polynomial`
 - [`PolynomialDegreeError`](functions.md) · class · `new (message = polynomialDegreeMessage())`
-- [`polynomialGCD`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`polynomialLCM`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`polynomialQuotient`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`polynomialRemainder`](functions.md) · function · `(a: number[], b: number[]): number[]`
+- [`polynomialGCD`](../reference/functions/functions/typed/p-2/polynomialGCD.md) · function · `(a: number[], b: number[]): number[]`
+- [`polynomialLCM`](../reference/functions/functions/typed/p-2/polynomialLCM.md) · function · `(a: number[], b: number[]): number[]`
+- [`polynomialQuotient`](../reference/functions/functions/typed/p-2/polynomialQuotient.md) · function · `(a: number[], b: number[]): number[]`
+- [`polynomialRemainder`](../reference/functions/functions/typed/p-2/polynomialRemainder.md) · function · `(a: number[], b: number[]): number[]`
 - [`PolynomialSeries`](functions.md) · class · `new (coef: RealSeriesOperand | RealVectorInput, domain?: SeriesDomain, window?: SeriesDomain, symbol = 'x')`
 - [`PolynomialSizeError`](functions.md) · class · `new (message = polynomialSizeMessage())`
-- [`polypow`](functions.md) · function · `(c: readonly number[] | Float64Array, pow: number, maxpower?: number): number[]`
-- [`polyroots`](functions.md) · function · `(c: ScalarVectorInput): Complex[]`
-- [`polysub`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`polytrim`](functions.md) · function · `(c: readonly number[] | Float64Array, tol?: number): number[]`
-- [`polyval`](functions.md) · function · `(input: ScientificVector, x: f64, options?: PolyValOptions): f64`
-- [`polyval2d`](functions.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
-- [`polyval3d`](functions.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
-- [`polyvalfromroots`](functions.md) · function · `(x: number, r: readonly number[] | Float64Array): number`
-- [`polyvalm`](functions.md) · function · `(p: RealVectorInput, A: readonly number[][], options?: PolyValmOptions): number[][]`
-- [`polyvalnd`](functions.md) · function · `(pts: readonly number[], c: NestedNumberArray): number`
-- [`polyvander`](functions.md) · function · `(x: number | readonly number[] | Float64Array, deg: number): number[][]`
-- [`polyvander2d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
-- [`polyvander3d`](functions.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
-- [`position`](functions.md) · function · `<T = unknown>(list: readonly T[], matcher: WolframMatcher<T>, level?: WolframLevelSpec, maxCount?: number): number[][]`
-- [`positionIndex`](functions.md) · function · `<T>(list: readonly T[]): Map<T, number[]>`
-- [`positionLargest`](functions.md) · function · `<T>(list: readonly T[], n?: number | UpToSpec, compare?: (a: T, b: T) => number): number[]`
-- [`positionSmallest`](functions.md) · function · `<T>(list: readonly T[], n?: number | UpToSpec, compare?: (a: T, b: T) => number): number[]`
+- [`polypow`](../reference/functions/functions/typed/p-2/polypow.md) · function · `(c: readonly number[] | Float64Array, pow: number, maxpower?: number): number[]`
+- [`polyroots`](../reference/functions/functions/typed/p-3/polyroots.md) · function · `(c: ScalarVectorInput): Complex[]`
+- [`polysub`](../reference/functions/functions/typed/p-3/polysub.md) · function · `(a: number[], b: number[]): number[]`
+- [`polytrim`](../reference/functions/functions/typed/p-3/polytrim.md) · function · `(c: readonly number[] | Float64Array, tol?: number): number[]`
+- [`polyval`](../reference/functions/functions/typed/p-3/polyval.md) · function · `(input: ScientificVector, x: f64, options?: PolyValOptions): f64`
+- [`polyval2d`](../reference/functions/functions/typed/p-3/polyval2d.md) · function · `(x: number, y: number, c: readonly (readonly number[])[]): number`
+- [`polyval3d`](../reference/functions/functions/typed/p-3/polyval3d.md) · function · `(x: number, y: number, z: number, c: readonly (readonly (readonly number[])[])[]): number`
+- [`polyvalfromroots`](../reference/functions/functions/typed/p-3/polyvalfromroots.md) · function · `(x: number, r: readonly number[] | Float64Array): number`
+- [`polyvalm`](../reference/functions/functions/typed/p-3/polyvalm.md) · function · `(p: RealVectorInput, A: readonly number[][], options?: PolyValmOptions): number[][]`
+- [`polyvalnd`](../reference/functions/functions/typed/p-3/polyvalnd.md) · function · `(pts: readonly number[], c: NestedNumberArray): number`
+- [`polyvander`](../reference/functions/functions/typed/p-3/polyvander.md) · function · `(x: number | readonly number[] | Float64Array, deg: number): number[][]`
+- [`polyvander2d`](../reference/functions/functions/typed/p-3/polyvander2d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]`
+- [`polyvander3d`](../reference/functions/functions/typed/p-3/polyvander3d.md) · function · `(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, z: number | readonly number[] | Float64Array, deg: readonly [number, number, number]): number[][]`
+- [`position`](../reference/functions/functions/typed/p-3/position.md) · function · `<T = unknown>(list: readonly T[], matcher: WolframMatcher<T>, level?: WolframLevelSpec, maxCount?: number): number[][]`
+- [`positionIndex`](../reference/functions/functions/typed/p-3/positionIndex.md) · function · `<T>(list: readonly T[]): Map<T, number[]>`
+- [`positionLargest`](../reference/functions/functions/typed/p-3/positionLargest.md) · function · `<T>(list: readonly T[], n?: number | UpToSpec, compare?: (a: T, b: T) => number): number[]`
+- [`positionSmallest`](../reference/functions/functions/typed/p-3/positionSmallest.md) · function · `<T>(list: readonly T[], n?: number | UpToSpec, compare?: (a: T, b: T) => number): number[]`
 - [`PositiveIntegers`](functions.md) · constant
 - [`PositiveRationals`](functions.md) · constant
 - [`PositiveReals`](functions.md) · constant
-- [`powerExpand`](functions.md) · function · `(expr: string, options?: { assumptions?: AssumptionInput }): string`
-- [`powerfit`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`powerRange`](functions.md) · function · `(a: number, b: number, r = 10): number[]`
-- [`prepend`](functions.md) · function · `<T, U = T>(list: readonly T[], elem: U): (T | U)[]`
-- [`prependTo`](functions.md) · function · `<T>(list: T[], elem: T): T[]`
-- [`prime`](functions.md) · function · `(args_0: number): number`
-- [`primeFactors`](functions.md) · function · `(args_0: number): number[]`
-- [`primePi`](functions.md) · function · `(args_0: number): number`
-- [`print`](functions.md) · function · `(...args: unknown[]): string`
+- [`powerExpand`](../reference/functions/functions/typed/p-3/powerExpand.md) · function · `(expr: string, options?: { assumptions?: AssumptionInput }): string`
+- [`powerfit`](../reference/functions/functions/typed/p-3/powerfit.md) · function · `(a: number[], b: number[]): number[]`
+- [`powerRange`](../reference/functions/functions/typed/p-3/powerRange.md) · function · `(a: number, b: number, r = 10): number[]`
+- [`prepend`](../reference/functions/functions/typed/p-3/prepend.md) · function · `<T, U = T>(list: readonly T[], elem: U): (T | U)[]`
+- [`prependTo`](../reference/functions/functions/typed/p-3/prependTo.md) · function · `<T>(list: T[], elem: T): T[]`
+- [`prime`](../reference/functions/functions/typed/p-3/prime.md) · function · `(args_0: number): number`
+- [`primeFactors`](../reference/functions/functions/typed/p-3/primeFactors.md) · function · `(args_0: number): number[]`
+- [`primePi`](../reference/functions/functions/typed/p-3/primePi.md) · function · `(args_0: number): number`
+- [`print`](../reference/functions/functions/typed/p-3/print.md) · function · `(...args: unknown[]): string`
 - [`ptp`](../reference/functions/statistics/descriptive-measures/p-r/ptp.md) · alias · `(...args: unknown[]): number`
-- [`put`](functions.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, values: ArrayOpsInput, options?: { mode?: IndexingMode }): NestedValues<unknown>`
-- [`putAlongAxis`](functions.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, values: ArrayOpsInput, axis: number | null): NestedValues<unknown>`
-- [`putmask`](functions.md) · function · `(a: ArrayOpsInput, mask: ArrayOpsInput, values: ArrayOpsInput): NestedValues<unknown>`
-- [`quadprog`](functions.md) · function · `<V extends ScientificVector>(H: NativeMatrixInput<number[][]>, objective: V, A?: OptionalMatrix, b?: OptionalVector, Aeq?: OptionalMatrix, beq?: OptionalVector, lb?: OptionalVector | (number | null)[], ub?: OptionalVector | (number | nul...`
-- [`rank`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, tol?: f64): i32`
-- [`ravel`](functions.md) · function · `(a: ArrayManipulationInput, order: ArrayRavelOrder = 'C'): unknown[]`
-- [`ravelMultiIndex`](functions.md) · function · `(multiIndex: readonly ArrayOpsInput[], dims: number | readonly number[], options?: RavelMultiIndexOptions): NestedValues<number>`
-- [`rbfInterpolate`](functions.md) · function · `(pointsInput: NativeMatrixInput<number[][]>, values: number[], xiInput: NativeMatrixInput<number[][]>, kernel: 'gaussian' | 'multiquadric' | 'thinplate' = 'gaussian', options?: RbfInterpolateOptions): number[]`
-- [`re`](functions.md) · function · `(args_0: number): number`
-- [`readList`](functions.md) · function · `(source: string, type: WolframReadListType = 'Number', maxCount?: number): unknown[]`
-- [`realRoots`](functions.md) · function · `(coeffs: readonly number[], tol?: number): number[]`
-- [`reap`](functions.md) · function · `<T>(fn: () => T): [T, unknown[][]]`
-- [`reduce`](functions.md) · function · `(expr: string): string`
-- [`ReIm`](functions.md) · function · `(args_0: number): [number, number]`
-- [`repeat`](functions.md) · function · `(a: ArrayManipulationInput, repeats: number | readonly number[] | NumericTypedArray, axis?: number | null): ArrayManipulationOutput`
-- [`repelem`](functions.md) · function · `(a: ArrayCreationInput, ...counts: readonly (number | readonly number[])[]): NestedValues<unknown>`
-- [`replaceList`](functions.md) · function · `<R = unknown>(expr: unknown, rules: PatternRule<R>, maxResults?: number): R[]`
-- [`replacePart`](functions.md) · function · `<T = unknown>(list: readonly T[], pos: WolframPositionSpec, replacement: unknown): unknown[]`
-- [`repmat`](functions.md) · function · `(a: ArrayCreationInput, ...reps: readonly (number | readonly number[])[]): NestedValues<unknown>`
-- [`resample`](functions.md) · function · `(samples: number[], newRate: number, oldRate?: number, opts?: ResampleOptions): number[]`
-- [`residue`](functions.md) · function · `(numerator: ScientificVector, denominator: ScientificVector): { residues: number[]; poles: number[] }`
-- [`resizeArray`](functions.md) · function · `(a: ArrayManipulationInput, newShape: number | readonly number[] | NumericTypedArray, options?: ResizeArrayOptions): ArrayManipulationOutput`
-- [`resultant`](functions.md) · function · `(p: ScientificVector, q: ScientificVector): f64`
-- [`reverse`](functions.md) · function · `(a: SortableInput, axisOrOptions?: number | null | ReverseOptions): NestedValues<unknown>`
-- [`reverseSort`](functions.md) · function · `<T>(list: readonly T[], compare?: (a: T, b: T) => number): T[]`
-- [`reverseSortBy`](functions.md) · function · `<T>(list: readonly T[], keyFn: ((value: T, index: number) => unknown) | readonly ((value: T, index: number) => unknown)[], compare?: (a: unknown, b: unknown) => number): T[]`
-- [`rewrite`](functions.md) · function · `(expr: string, target: RewriteTarget | string): string`
-- [`riffle`](functions.md) · function · `<T, S = T>(list: readonly T[], sep: S | readonly S[], specOrOptions?: WolframRiffleSpec): (T | S)[]`
-- [`rightArithShift`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`rightLogShift`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`roll`](functions.md) · function · `(a: ArrayManipulationInput, shift: number | readonly number[] | NumericTypedArray, axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
-- [`rollaxis`](functions.md) · function · `(a: ArrayManipulationInput, axis: number, start = 0): ArrayManipulationOutput`
-- [`romberg`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, tol?: number, options?: RombergOptions): number`
-- [`roots`](functions.md) · function · `(p: ScalarVectorInput): Complex[]`
-- [`rot90`](functions.md) · function · `(m: ArrayManipulationInput, k = 1, axes: readonly [number, number] | readonly number[] = [0, 1]): ArrayManipulationOutput`
-- [`roundOptions`](functions.md) · function · `(x: ArrayOpsInput, n = 0, options?: ArrayRoundOptions): NestedValues<number>`
-- [`roundSignificant`](functions.md) · function · `(x: ArrayOpsInput, n: number, options?: Pick<ArrayRoundOptions, 'tieBreaker'>): NestedValues<number>`
-- [`rowReduce`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, tol?: f64): number[][]`
-- [`rsort`](functions.md) · function · `(a: SortableInput, n: number, options?: MathcadIndexOptions): unknown[][]`
-- [`scan`](functions.md) · function · `<T = unknown>(fn: (value: T, index: number) => unknown, list: readonly T[]): void`
-- [`search`](functions.md) · function · `(str: string, sub: string, startIndex = 0): number`
+- [`put`](../reference/functions/functions/typed/p-4/put.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, values: ArrayOpsInput, options?: { mode?: IndexingMode }): NestedValues<unknown>`
+- [`putAlongAxis`](../reference/functions/functions/typed/p-4/putAlongAxis.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, values: ArrayOpsInput, axis: number | null): NestedValues<unknown>`
+- [`putmask`](../reference/functions/functions/typed/p-4/putmask.md) · function · `(a: ArrayOpsInput, mask: ArrayOpsInput, values: ArrayOpsInput): NestedValues<unknown>`
+- [`quadprog`](../reference/functions/functions/typed/q/quadprog.md) · function · `<V extends ScientificVector>(H: NativeMatrixInput<number[][]>, objective: V, A?: OptionalMatrix, b?: OptionalVector, Aeq?: OptionalMatrix, beq?: OptionalVector, lb?: OptionalVector | (number | null)[], ub?: OptionalVector | (number | nul...`
+- [`rank`](../reference/functions/functions/typed/r-1/rank.md) · function · `(AInput: NativeMatrixInput<number[][]>, tol?: f64): i32`
+- [`ravel`](../reference/functions/functions/typed/r-1/ravel.md) · function · `(a: ArrayManipulationInput, order: ArrayRavelOrder = 'C'): unknown[]`
+- [`ravelMultiIndex`](../reference/functions/functions/typed/r-1/ravelMultiIndex.md) · function · `(multiIndex: readonly ArrayOpsInput[], dims: number | readonly number[], options?: RavelMultiIndexOptions): NestedValues<number>`
+- [`rbfInterpolate`](../reference/functions/functions/typed/r-1/rbfInterpolate.md) · function · `(pointsInput: NativeMatrixInput<number[][]>, values: number[], xiInput: NativeMatrixInput<number[][]>, kernel: 'gaussian' | 'multiquadric' | 'thinplate' = 'gaussian', options?: RbfInterpolateOptions): number[]`
+- [`re`](../reference/functions/functions/typed/r-1/re.md) · function · `(args_0: number): number`
+- [`readList`](../reference/functions/functions/typed/r-1/readList.md) · function · `(source: string, type: WolframReadListType = 'Number', maxCount?: number): unknown[]`
+- [`realRoots`](../reference/functions/functions/typed/r-1/realRoots.md) · function · `(coeffs: readonly number[], tol?: number): number[]`
+- [`reap`](../reference/functions/functions/typed/r-1/reap.md) · function · `<T>(fn: () => T): [T, unknown[][]]`
+- [`reduce`](../reference/functions/functions/typed/r-1/reduce.md) · function · `(expr: string): string`
+- [`ReIm`](../reference/functions/functions/typed/r-1/ReIm.md) · function · `(args_0: number): [number, number]`
+- [`repeat`](../reference/functions/functions/typed/r-1/repeat.md) · function · `(a: ArrayManipulationInput, repeats: number | readonly number[] | NumericTypedArray, axis?: number | null): ArrayManipulationOutput`
+- [`repelem`](../reference/functions/functions/typed/r-1/repelem.md) · function · `(a: ArrayCreationInput, ...counts: readonly (number | readonly number[])[]): NestedValues<unknown>`
+- [`replaceList`](../reference/functions/functions/typed/r-1/replaceList.md) · function · `<R = unknown>(expr: unknown, rules: PatternRule<R>, maxResults?: number): R[]`
+- [`replacePart`](../reference/functions/functions/typed/r-1/replacePart.md) · function · `<T = unknown>(list: readonly T[], pos: WolframPositionSpec, replacement: unknown): unknown[]`
+- [`repmat`](../reference/functions/functions/typed/r-1/repmat.md) · function · `(a: ArrayCreationInput, ...reps: readonly (number | readonly number[])[]): NestedValues<unknown>`
+- [`resample`](../reference/functions/functions/typed/r-1/resample.md) · function · `(samples: number[], newRate: number, oldRate?: number, opts?: ResampleOptions): number[]`
+- [`residue`](../reference/functions/functions/typed/r-1/residue.md) · function · `(numerator: ScientificVector, denominator: ScientificVector): { residues: number[]; poles: number[] }`
+- [`resizeArray`](../reference/functions/functions/typed/r-1/resizeArray.md) · function · `(a: ArrayManipulationInput, newShape: number | readonly number[] | NumericTypedArray, options?: ResizeArrayOptions): ArrayManipulationOutput`
+- [`resultant`](../reference/functions/functions/typed/r-1/resultant.md) · function · `(p: ScientificVector, q: ScientificVector): f64`
+- [`reverse`](../reference/functions/functions/typed/r-1/reverse.md) · function · `(a: SortableInput, axisOrOptions?: number | null | ReverseOptions): NestedValues<unknown>`
+- [`reverseSort`](../reference/functions/functions/typed/r-1/reverseSort.md) · function · `<T>(list: readonly T[], compare?: (a: T, b: T) => number): T[]`
+- [`reverseSortBy`](../reference/functions/functions/typed/r-1/reverseSortBy.md) · function · `<T>(list: readonly T[], keyFn: ((value: T, index: number) => unknown) | readonly ((value: T, index: number) => unknown)[], compare?: (a: unknown, b: unknown) => number): T[]`
+- [`rewrite`](../reference/functions/functions/typed/r-1/rewrite.md) · function · `(expr: string, target: RewriteTarget | string): string`
+- [`riffle`](../reference/functions/functions/typed/r-1/riffle.md) · function · `<T, S = T>(list: readonly T[], sep: S | readonly S[], specOrOptions?: WolframRiffleSpec): (T | S)[]`
+- [`rightArithShift`](../reference/functions/functions/typed/r-1/rightArithShift.md) · function · `(args_0: number, args_1: number): number`
+- [`rightLogShift`](../reference/functions/functions/typed/r-2/rightLogShift.md) · function · `(args_0: number, args_1: number): number`
+- [`roll`](../reference/functions/functions/typed/r-2/roll.md) · function · `(a: ArrayManipulationInput, shift: number | readonly number[] | NumericTypedArray, axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
+- [`rollaxis`](../reference/functions/functions/typed/r-2/rollaxis.md) · function · `(a: ArrayManipulationInput, axis: number, start = 0): ArrayManipulationOutput`
+- [`romberg`](../reference/functions/functions/typed/r-2/romberg.md) · function · `(f: (x: number) => number, a: number, b: number, tol?: number, options?: RombergOptions): number`
+- [`roots`](../reference/functions/functions/typed/r-2/roots.md) · function · `(p: ScalarVectorInput): Complex[]`
+- [`rot90`](../reference/functions/functions/typed/r-2/rot90.md) · function · `(m: ArrayManipulationInput, k = 1, axes: readonly [number, number] | readonly number[] = [0, 1]): ArrayManipulationOutput`
+- [`roundOptions`](../reference/functions/functions/typed/r-2/roundOptions.md) · function · `(x: ArrayOpsInput, n = 0, options?: ArrayRoundOptions): NestedValues<number>`
+- [`roundSignificant`](../reference/functions/functions/typed/r-2/roundSignificant.md) · function · `(x: ArrayOpsInput, n: number, options?: Pick<ArrayRoundOptions, 'tieBreaker'>): NestedValues<number>`
+- [`rowReduce`](../reference/functions/functions/typed/r-2/rowReduce.md) · function · `(AInput: NativeMatrixInput<number[][]>, tol?: f64): number[][]`
+- [`rsort`](../reference/functions/functions/typed/r-2/rsort.md) · function · `(a: SortableInput, n: number, options?: MathcadIndexOptions): unknown[][]`
+- [`scan`](../reference/functions/functions/typed/s-1/scan.md) · function · `<T = unknown>(fn: (value: T, index: number) => unknown, list: readonly T[]): void`
+- [`search`](../reference/functions/functions/typed/s-1/search.md) · function · `(str: string, sub: string, startIndex = 0): number`
 - [`searchsorted`](functions.md) · alias · `(a: SortableInput, v: unknown, sideOrOptions?: ArraySearchSortedSide | ArraySearchSortedOptions, sorter?: SortableInput): number | NestedValues<number>`
-- [`select`](functions.md) · function · `(condlist: readonly ArrayOpsInput[], choicelist: readonly ArrayOpsInput[], defaultValue: ArrayOpsInput = 0): NestedValues<unknown>`
-- [`selectFirst`](functions.md) · function · `<T, D = undefined>(list: readonly T[], pred: (value: T, index: number) => boolean, defaultValue?: D): T | D`
+- [`select`](../reference/functions/functions/typed/s-1/select.md) · function · `(condlist: readonly ArrayOpsInput[], choicelist: readonly ArrayOpsInput[], defaultValue: ArrayOpsInput = 0): NestedValues<unknown>`
+- [`selectFirst`](../reference/functions/functions/typed/s-1/selectFirst.md) · function · `<T, D = undefined>(list: readonly T[], pred: (value: T, index: number) => boolean, defaultValue?: D): T | D`
 - [`sem`](../reference/functions/statistics/descriptive-measures/s/sem.md) · alias · `(...args: unknown[]): number`
-- [`sequenceReplace`](functions.md) · function · `<T = unknown, R = T>(list: readonly T[], rules: readonly WolframSequenceRule<T, R>[], maxReplacements?: number): (T | R)[]`
-- [`sequenceSplit`](functions.md) · function · `<T>(list: readonly T[], pattern: WolframSequencePattern<T>, maxParts?: number): T[][]`
-- [`setCartesian`](functions.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setdiff`](functions.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions, extraOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions): unknown[] | MatlabSetDiffResult`
-- [`setDifference`](functions.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setDisjoint`](functions.md) · function · `(a: SetCollection, b: SetCollection): boolean`
-- [`setDistinct`](functions.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setEqual`](functions.md) · function · `(a: SetCollection, b: SetCollection): boolean`
-- [`setIntersect`](functions.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setIsSubset`](functions.md) · function · `(...args: unknown[]): boolean`
-- [`setIsSuperset`](functions.md) · function · `(a: SetCollection, b: SetCollection): boolean`
-- [`setMultiplicity`](functions.md) · function · `(...args: unknown[]): number`
-- [`setPowerset`](functions.md) · function · `(...args: unknown[]): unknown[][]`
-- [`setSize`](functions.md) · function · `(...args: unknown[]): number`
-- [`setSymDifference`](functions.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setUnion`](functions.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setxor`](functions.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions, extraOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions): unknown[] | MatlabSetBinaryResult`
-- [`shiftdim`](functions.md) · function · `(a: ArrayManipulationInput): ShiftdimResult`
-- [`shortCircuitOr`](functions.md) · function · `(a: ShortCircuitOperand, b: ShortCircuitOperand, ...rest: ShortCircuitOperand[]): boolean`
-- [`shortestPath`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number, end: number): number[]`
+- [`sequenceReplace`](../reference/functions/functions/typed/s-1/sequenceReplace.md) · function · `<T = unknown, R = T>(list: readonly T[], rules: readonly WolframSequenceRule<T, R>[], maxReplacements?: number): (T | R)[]`
+- [`sequenceSplit`](../reference/functions/functions/typed/s-1/sequenceSplit.md) · function · `<T>(list: readonly T[], pattern: WolframSequencePattern<T>, maxParts?: number): T[][]`
+- [`setCartesian`](../reference/functions/functions/typed/s-1/setCartesian.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setdiff`](../reference/functions/functions/typed/s-1/setdiff.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions, extraOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions): unknown[] | MatlabSetDiffResult`
+- [`setDifference`](../reference/functions/functions/typed/s-1/setDifference.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setDisjoint`](../reference/functions/functions/typed/s-1/setDisjoint.md) · function · `(a: SetCollection, b: SetCollection): boolean`
+- [`setDistinct`](../reference/functions/functions/typed/s-1/setDistinct.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setEqual`](../reference/functions/functions/typed/s-1/setEqual.md) · function · `(a: SetCollection, b: SetCollection): boolean`
+- [`setIntersect`](../reference/functions/functions/typed/s-1/setIntersect.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setIsSubset`](../reference/functions/functions/typed/s-1/setIsSubset.md) · function · `(...args: unknown[]): boolean`
+- [`setIsSuperset`](../reference/functions/functions/typed/s-1/setIsSuperset.md) · function · `(a: SetCollection, b: SetCollection): boolean`
+- [`setMultiplicity`](../reference/functions/functions/typed/s-1/setMultiplicity.md) · function · `(...args: unknown[]): number`
+- [`setPowerset`](../reference/functions/functions/typed/s-1/setPowerset.md) · function · `(...args: unknown[]): unknown[][]`
+- [`setSize`](../reference/functions/functions/typed/s-1/setSize.md) · function · `(...args: unknown[]): number`
+- [`setSymDifference`](../reference/functions/functions/typed/s-1/setSymDifference.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setUnion`](../reference/functions/functions/typed/s-1/setUnion.md) · function · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setxor`](../reference/functions/functions/typed/s-1/setxor.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions, extraOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions): unknown[] | MatlabSetBinaryResult`
+- [`shiftdim`](../reference/functions/functions/typed/s-1/shiftdim.md) · function · `(a: ArrayManipulationInput): ShiftdimResult`
+- [`shortCircuitOr`](../reference/functions/functions/typed/s-1/shortCircuitOr.md) · function · `(a: ShortCircuitOperand, b: ShortCircuitOperand, ...rest: ShortCircuitOperand[]): boolean`
+- [`shortestPath`](../reference/functions/functions/typed/s-1/shortestPath.md) · function · `(adjInput: NativeMatrixInput<number[][]>, start: number, end: number): number[]`
 - [`siegelSlopes`](functions.md) · alias · `(...args: unknown[]): { slope: number; intercept: number; }`
-- [`signIm`](functions.md) · function · `(args_0: number): number`
-- [`simpson`](functions.md) · function · `(f: (x: number) => number, a: number, b: number, n?: number): number`
-- [`simpsonF64`](functions.md) · function · `(y: Float64Array, dx = 1): number`
+- [`signIm`](../reference/functions/functions/typed/s-1/signIm.md) · function · `(args_0: number): number`
+- [`simpson`](../reference/functions/functions/typed/s-2/simpson.md) · function · `(f: (x: number) => number, a: number, b: number, n?: number): number`
+- [`simpsonF64`](../reference/functions/functions/typed/s-2/simpsonF64.md) · function · `(y: Float64Array, dx = 1): number`
 - [`simpsons`](functions.md) · alias · `(f: (x: number) => number, a: number, b: number, n?: number): number`
-- [`singularValues`](functions.md) · function · `(...args: unknown[]): number[]`
-- [`sinIntegral`](functions.md) · function · `(args_0: number): number`
+- [`singularValues`](../reference/functions/functions/typed/s-2/singularValues.md) · function · `(...args: unknown[]): number[]`
+- [`sinIntegral`](../reference/functions/functions/typed/s-2/sinIntegral.md) · function · `(args_0: number): number`
 - [`skewness`](../reference/functions/statistics/descriptive-measures/s/skewness.md) · alias · `(...args: unknown[]): number`
-- [`solveBVP`](functions.md) · function · `(f: (t: f64, y: number[]) => number[], bc: (y0: number[], yf: number[]) => number[], meshInput: ScientificVector, y0GuessInput?: ScientificVector): ODESolution`
-- [`solveODESystem`](functions.md) · function · `(f: (t: f64, y: number[]) => number[], y0Input: ScientificVector, tspanInput: [f64, f64] | VectorMatrix, opts?: { tol?: f64; maxSteps?: i32; dt?: f64; }): ODESolution`
-- [`solvePDE`](functions.md) · function · `(pde: { alpha: f64 }, domain: { L: f64; nx: i32; nt: i32; T: f64 }, bc: { left: f64; right: f64; initial: (x: f64) => f64 }, options?: { allowUnstable?: boolean }): { x: number[]; u: number[] }`
-- [`sortArray`](functions.md) · function · `(a: SortableInput, axisOrOptions?: number | null | ArraySortDirection | ArraySortKind | ArraySortOptions, options?: ArraySortDirection | ArraySortKind | ArraySortOptions): NestedValues<unknown> | SortArrayResult`
-- [`sortrows`](functions.md) · function · `(a: SortableInput, columnOrOptions?: | number | readonly number[] | NumericTypedArray | ArraySortDirection | readonly ArraySortDirection[] | SortrowsOptions, directionOrOptions?: ArraySortDirection | readonly ArraySortDirection[] | Sortr...`
-- [`sow`](functions.md) · function · `<T>(value: T, tag?: unknown): T`
-- [`spectrogram`](functions.md) · function · `(samples: number[], options?: SpectrogramOptions): SpectrogramResult`
-- [`spence`](functions.md) · function · `(args_0: number): number`
-- [`splice`](functions.md) · function · `<T>(items: readonly T[]): SpliceValue<T>`
+- [`solveBVP`](../reference/functions/functions/typed/s-2/solveBVP.md) · function · `(f: (t: f64, y: number[]) => number[], bc: (y0: number[], yf: number[]) => number[], meshInput: ScientificVector, y0GuessInput?: ScientificVector): ODESolution`
+- [`solveODESystem`](../reference/functions/functions/typed/s-2/solveODESystem.md) · function · `(f: (t: f64, y: number[]) => number[], y0Input: ScientificVector, tspanInput: [f64, f64] | VectorMatrix, opts?: { tol?: f64; maxSteps?: i32; dt?: f64; }): ODESolution`
+- [`solvePDE`](../reference/functions/functions/typed/s-2/solvePDE.md) · function · `(pde: { alpha: f64 }, domain: { L: f64; nx: i32; nt: i32; T: f64 }, bc: { left: f64; right: f64; initial: (x: f64) => f64 }, options?: { allowUnstable?: boolean }): { x: number[]; u: number[] }`
+- [`sortArray`](../reference/functions/functions/typed/s-2/sortArray.md) · function · `(a: SortableInput, axisOrOptions?: number | null | ArraySortDirection | ArraySortKind | ArraySortOptions, options?: ArraySortDirection | ArraySortKind | ArraySortOptions): NestedValues<unknown> | SortArrayResult`
+- [`sortrows`](../reference/functions/functions/typed/s-2/sortrows.md) · function · `(a: SortableInput, columnOrOptions?: | number | readonly number[] | NumericTypedArray | ArraySortDirection | readonly ArraySortDirection[] | SortrowsOptions, directionOrOptions?: ArraySortDirection | readonly ArraySortDirection[] | Sortr...`
+- [`sow`](../reference/functions/functions/typed/s-2/sow.md) · function · `<T>(value: T, tag?: unknown): T`
+- [`spectrogram`](../reference/functions/functions/typed/s-2/spectrogram.md) · function · `(samples: number[], options?: SpectrogramOptions): SpectrogramResult`
+- [`spence`](../reference/functions/functions/typed/s-2/spence.md) · function · `(args_0: number): number`
+- [`splice`](../reference/functions/functions/typed/s-2/splice.md) · function · `<T>(items: readonly T[]): SpliceValue<T>`
 - [`split`](functions.md) · alias · `<T>(list: readonly T[], sameTest?: (prev: T, curr: T) => boolean): T[][]`
-- [`splitArray`](functions.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray, axis = 0): ArrayManipulationOutput[]`
-- [`splitBy`](functions.md) · function · `<T>(list: readonly T[], keyFn: (value: T, index: number) => unknown): T[][]`
-- [`squeezeAxis`](functions.md) · function · `(a: ArrayManipulationInput, axis?: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
-- [`ssinint`](functions.md) · function · `(args_0: number): number`
-- [`stack`](functions.md) · function · `(arrays: readonly ArrayManipulationInput[], axis = 0): ArrayManipulationOutput`
-- [`stiffODESolver`](functions.md) · function · `(f: (t: f64, y: number[]) => number[], arg1Input: ScientificVector, arg2Input: ScientificVector, options?: StiffODESolverOptions): ODESolution`
-- [`stirlingS2`](functions.md) · function · `(args_0: bigint, args_1: bigint): bigint`
-- [`str2num`](functions.md) · function · `(str: string): number`
-- [`str2vec`](functions.md) · function · `(str: string): number[]`
-- [`strConcat`](functions.md) · function · `(...parts: string[]): string`
-- [`strlen`](functions.md) · function · `(str: string): number`
-- [`stronglyConnectedComponents`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[][]`
+- [`splitArray`](../reference/functions/functions/typed/s-2/splitArray.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray, axis = 0): ArrayManipulationOutput[]`
+- [`splitBy`](../reference/functions/functions/typed/s-2/splitBy.md) · function · `<T>(list: readonly T[], keyFn: (value: T, index: number) => unknown): T[][]`
+- [`squeezeAxis`](../reference/functions/functions/typed/s-2/squeezeAxis.md) · function · `(a: ArrayManipulationInput, axis?: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
+- [`ssinint`](../reference/functions/functions/typed/s-2/ssinint.md) · function · `(args_0: number): number`
+- [`stack`](../reference/functions/functions/typed/s-2/stack.md) · function · `(arrays: readonly ArrayManipulationInput[], axis = 0): ArrayManipulationOutput`
+- [`stiffODESolver`](../reference/functions/functions/typed/s-2/stiffODESolver.md) · function · `(f: (t: f64, y: number[]) => number[], arg1Input: ScientificVector, arg2Input: ScientificVector, options?: StiffODESolverOptions): ODESolution`
+- [`stirlingS2`](../reference/functions/functions/typed/s-2/stirlingS2.md) · function · `(args_0: bigint, args_1: bigint): bigint`
+- [`str2num`](../reference/functions/functions/typed/s-2/str2num.md) · function · `(str: string): number`
+- [`str2vec`](../reference/functions/functions/typed/s-2/str2vec.md) · function · `(str: string): number[]`
+- [`strConcat`](../reference/functions/functions/typed/s-2/strConcat.md) · function · `(...parts: string[]): string`
+- [`strlen`](../reference/functions/functions/typed/s-2/strlen.md) · function · `(str: string): number`
+- [`stronglyConnectedComponents`](../reference/functions/functions/typed/s-2/stronglyConnectedComponents.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[][]`
 - [`strSearch`](functions.md) · alias · `(str: string, sub: string, startIndex = 0): number`
-- [`sturmRootCount`](functions.md) · function · `(coeffs: Coefficients, a: number, b: number): number`
-- [`sturmSequence`](functions.md) · function · `(coeffs: Coefficients): number[][]`
-- [`sub2ind`](functions.md) · function · `(dims: readonly number[], ...subscripts: readonly ArrayOpsInput[]): NestedValues<number>`
-- [`subdivide`](functions.md) · function · `(n: number): number[]`
-- [`subsequences`](functions.md) · function · `<T>(list: readonly T[], spec?: WolframSubsequenceSpec): T[][]`
-- [`subsetCases`](functions.md) · function · `<T>(list: readonly T[], pattern: readonly ListPattern[], options?: SubsetSearchOptions): T[][]`
-- [`subsetCount`](functions.md) · function · `(list: readonly unknown[], pattern: readonly ListPattern[], options?: SubsetSearchOptions): number`
-- [`subsetMap`](functions.md) · function · `<T = unknown>(fn: (subset: unknown[]) => readonly unknown[], list: readonly T[], positions: WolframPositionSpec): unknown[]`
-- [`subsetPosition`](functions.md) · function · `(list: readonly unknown[], pattern: readonly ListPattern[], options?: SubsetSearchOptions): number[][]`
-- [`subsetReplace`](functions.md) · function · `<T, R = T>(list: readonly T[], rules: PatternRule<R>, maxReplacements?: number): (T | R)[]`
-- [`substr`](functions.md) · function · `(str: string, start: number, count: number): string`
-- [`swapaxes`](functions.md) · function · `(a: ArrayManipulationInput, axis1: number, axis2: number): ArrayManipulationOutput`
-- [`swapbytes`](functions.md) · function · `<T extends AnyNumericTypedArray>(x: T): T`
-- [`symbolicPartialDerivative`](functions.md) · function · `(expr: string, variable: string): string`
-- [`tail`](functions.md) · function · `(a: ArrayManipulationInput, k = 8): ArrayManipulationOutput`
-- [`take`](functions.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, axis?: number | null | TakeOptions, options?: TakeOptions): NestedValues<unknown>`
-- [`takeAlongAxis`](functions.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, axis: number | null = -1): NestedValues<unknown>`
-- [`takeDrop`](functions.md) · function · `<T>(list: readonly T[], spec: WolframTakeDropSpec): [T[], T[]]`
-- [`takeList`](functions.md) · function · `<T>(list: readonly T[], specs: readonly WolframTakeSpec[]): T[][]`
-- [`takeWhile`](functions.md) · function · `<T>(list: readonly T[], pred: (value: T, index: number) => boolean): T[]`
-- [`tangentLine`](functions.md) · function · `(f: (x: number) => number, x0: f64): [f64, f64]`
-- [`terminateSignal`](functions.md) · function · `(): Promise<void>`
+- [`sturmRootCount`](../reference/functions/functions/typed/s-3/sturmRootCount.md) · function · `(coeffs: Coefficients, a: number, b: number): number`
+- [`sturmSequence`](../reference/functions/functions/typed/s-3/sturmSequence.md) · function · `(coeffs: Coefficients): number[][]`
+- [`sub2ind`](../reference/functions/functions/typed/s-3/sub2ind.md) · function · `(dims: readonly number[], ...subscripts: readonly ArrayOpsInput[]): NestedValues<number>`
+- [`subdivide`](../reference/functions/functions/typed/s-3/subdivide.md) · function · `(n: number): number[]`
+- [`subsequences`](../reference/functions/functions/typed/s-3/subsequences.md) · function · `<T>(list: readonly T[], spec?: WolframSubsequenceSpec): T[][]`
+- [`subsetCases`](../reference/functions/functions/typed/s-3/subsetCases.md) · function · `<T>(list: readonly T[], pattern: readonly ListPattern[], options?: SubsetSearchOptions): T[][]`
+- [`subsetCount`](../reference/functions/functions/typed/s-3/subsetCount.md) · function · `(list: readonly unknown[], pattern: readonly ListPattern[], options?: SubsetSearchOptions): number`
+- [`subsetMap`](../reference/functions/functions/typed/s-3/subsetMap.md) · function · `<T = unknown>(fn: (subset: unknown[]) => readonly unknown[], list: readonly T[], positions: WolframPositionSpec): unknown[]`
+- [`subsetPosition`](../reference/functions/functions/typed/s-3/subsetPosition.md) · function · `(list: readonly unknown[], pattern: readonly ListPattern[], options?: SubsetSearchOptions): number[][]`
+- [`subsetReplace`](../reference/functions/functions/typed/s-3/subsetReplace.md) · function · `<T, R = T>(list: readonly T[], rules: PatternRule<R>, maxReplacements?: number): (T | R)[]`
+- [`substr`](../reference/functions/functions/typed/s-3/substr.md) · function · `(str: string, start: number, count: number): string`
+- [`swapaxes`](../reference/functions/functions/typed/s-3/swapaxes.md) · function · `(a: ArrayManipulationInput, axis1: number, axis2: number): ArrayManipulationOutput`
+- [`swapbytes`](../reference/functions/functions/typed/s-3/swapbytes.md) · function · `<T extends AnyNumericTypedArray>(x: T): T`
+- [`symbolicPartialDerivative`](../reference/functions/functions/typed/s-3/symbolicPartialDerivative.md) · function · `(expr: string, variable: string): string`
+- [`tail`](../reference/functions/functions/typed/t-1/tail.md) · function · `(a: ArrayManipulationInput, k = 8): ArrayManipulationOutput`
+- [`take`](../reference/functions/functions/typed/t-1/take.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, axis?: number | null | TakeOptions, options?: TakeOptions): NestedValues<unknown>`
+- [`takeAlongAxis`](../reference/functions/functions/typed/t-1/takeAlongAxis.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, axis: number | null = -1): NestedValues<unknown>`
+- [`takeDrop`](../reference/functions/functions/typed/t-1/takeDrop.md) · function · `<T>(list: readonly T[], spec: WolframTakeDropSpec): [T[], T[]]`
+- [`takeList`](../reference/functions/functions/typed/t-1/takeList.md) · function · `<T>(list: readonly T[], specs: readonly WolframTakeSpec[]): T[][]`
+- [`takeWhile`](../reference/functions/functions/typed/t-1/takeWhile.md) · function · `<T>(list: readonly T[], pred: (value: T, index: number) => boolean): T[]`
+- [`tangentLine`](../reference/functions/functions/typed/t-1/tangentLine.md) · function · `(f: (x: number) => number, x0: f64): [f64, f64]`
+- [`terminateSignal`](../reference/functions/functions/typed/t-1/terminateSignal.md) · function · `(): Promise<void>`
 - [`theilSen`](functions.md) · alias · `(...args: unknown[]): { slope: number; intercept: number; }`
-- [`thread`](functions.md) · function · `(lists: readonly unknown[]): unknown[]`
-- [`threaded`](functions.md) · function · `<T>(value: T, level?: number): ThreadedValue<T>`
-- [`tile`](functions.md) · function · `(a: ArrayManipulationInput, reps: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
-- [`timeConstraint`](functions.md) · function · `(seconds: number): TimeConstraintSpec`
-- [`to`](functions.md) · function · `(args_0: number, args_1: string): UnitInstance`
-- [`toBest`](functions.md) · function · `(...args: unknown[]): UnitInstance`
-- [`together`](functions.md) · function · `(expr: string): string`
-- [`topologicalSort`](functions.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[]`
-- [`transformationFunctions`](functions.md) · function · `(...fns: TransformationStep[]): TransformationFunctionsSpec`
-- [`trapz`](functions.md) · function · `(samples: readonly number[] | Float64Array | VectorMatrix, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number; }): number`
-- [`tri`](functions.md) · function · `(n: number, m?: number, k = 0): number[][]`
-- [`trigExpand`](functions.md) · function · `(expr: string): string`
-- [`trigFactor`](functions.md) · function · `(expr: string): string`
-- [`trigReduce`](functions.md) · function · `(expr: string): string`
-- [`trigToExp`](functions.md) · function · `(expr: string): string`
-- [`trilIndices`](functions.md) · function · `(n: number, k = 0, m?: number): [rows: number[], columns: number[]]`
-- [`trilIndicesFrom`](functions.md) · function · `(a: ArrayOpsInput, k = 0): [rows: number[], columns: number[]]`
-- [`trimdata`](functions.md) · function · `(a: ArrayManipulationInput, m: number | readonly number[] | NumericTypedArray, options?: TrimdataOptions): ArrayManipulationOutput`
+- [`thread`](../reference/functions/functions/typed/t-1/thread.md) · function · `(lists: readonly unknown[]): unknown[]`
+- [`threaded`](../reference/functions/functions/typed/t-1/threaded.md) · function · `<T>(value: T, level?: number): ThreadedValue<T>`
+- [`tile`](../reference/functions/functions/typed/t-1/tile.md) · function · `(a: ArrayManipulationInput, reps: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput`
+- [`timeConstraint`](../reference/functions/functions/typed/t-1/timeConstraint.md) · function · `(seconds: number): TimeConstraintSpec`
+- [`to`](../reference/functions/functions/typed/t-1/to.md) · function · `(args_0: number, args_1: string): UnitInstance`
+- [`toBest`](../reference/functions/functions/typed/t-1/toBest.md) · function · `(...args: unknown[]): UnitInstance`
+- [`together`](../reference/functions/functions/typed/t-1/together.md) · function · `(expr: string): string`
+- [`topologicalSort`](../reference/functions/functions/typed/t-1/topologicalSort.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[]`
+- [`transformationFunctions`](../reference/functions/functions/typed/t-1/transformationFunctions.md) · function · `(...fns: TransformationStep[]): TransformationFunctionsSpec`
+- [`trapz`](../reference/functions/functions/typed/t-1/trapz.md) · function · `(samples: readonly number[] | Float64Array | VectorMatrix, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number; }): number`
+- [`tri`](../reference/functions/functions/typed/t-1/tri.md) · function · `(n: number, m?: number, k = 0): number[][]`
+- [`trigExpand`](../reference/functions/functions/typed/t-1/trigExpand.md) · function · `(expr: string): string`
+- [`trigFactor`](../reference/functions/functions/typed/t-1/trigFactor.md) · function · `(expr: string): string`
+- [`trigReduce`](../reference/functions/functions/typed/t-1/trigReduce.md) · function · `(expr: string): string`
+- [`trigToExp`](../reference/functions/functions/typed/t-1/trigToExp.md) · function · `(expr: string): string`
+- [`trilIndices`](../reference/functions/functions/typed/t-1/trilIndices.md) · function · `(n: number, k = 0, m?: number): [rows: number[], columns: number[]]`
+- [`trilIndicesFrom`](../reference/functions/functions/typed/t-1/trilIndicesFrom.md) · function · `(a: ArrayOpsInput, k = 0): [rows: number[], columns: number[]]`
+- [`trimdata`](../reference/functions/functions/typed/t-2/trimdata.md) · function · `(a: ArrayManipulationInput, m: number | readonly number[] | NumericTypedArray, options?: TrimdataOptions): ArrayManipulationOutput`
 - [`trimmedMean`](../reference/functions/statistics/descriptive-measures/t-v/trimmedMean.md) · alias · `(...args: unknown[]): number`
-- [`trimZeros`](functions.md) · function · `(filt: ArrayManipulationInput, trim: TrimZerosMode = 'fb', axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
-- [`triuIndices`](functions.md) · function · `(n: number, k = 0, m?: number): [rows: number[], columns: number[]]`
-- [`triuIndicesFrom`](functions.md) · function · `(a: ArrayOpsInput, k = 0): [rows: number[], columns: number[]]`
-- [`Ucheb`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`unequal`](functions.md) · function · `(...args: unknown[]): boolean`
-- [`union`](functions.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions, extraOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions): unknown[] | MatlabSetBinaryResult`
-- [`union1d`](functions.md) · function · `(ar1: SortableOrScalarInput, ar2: SortableOrScalarInput): unknown[]`
-- [`unique`](functions.md) · function · `(a: SortableOrScalarInput, optionsOrFlag?: UniqueSetOrder | UniqueOccurrence | 'rows' | UniqueOptions, extraOptions?: UniqueSetOrder | UniqueOccurrence | 'rows' | UniqueOptions): unknown[] | UniqueResult`
-- [`uniqueAll`](functions.md) · function · `(a: SortableOrScalarInput): UniqueAllResult`
-- [`uniqueCounts`](functions.md) · function · `(a: SortableOrScalarInput): UniqueCountsResult`
-- [`uniqueInverse`](functions.md) · function · `(a: SortableOrScalarInput): UniqueInverseResult`
-- [`uniquetol`](functions.md) · function · `(a: SortableOrScalarInput, tolOrOptions?: number | UniquetolOptions, options?: UniquetolOptions): number[] | number[][] | UniquetolResult`
-- [`uniqueValues`](functions.md) · function · `(a: SortableOrScalarInput): unknown[]`
-- [`unravelIndex`](functions.md) · function · `(indices: ArrayOpsInput, shape: number | readonly number[], options?: UnravelIndexOptions): NestedValues<number>[]`
-- [`unstack`](functions.md) · function · `(x: ArrayManipulationInput, axis = 0): ArrayManipulationOutput[]`
-- [`unwrapPhase`](functions.md) · function · `(phase: number[] | Float64Array, options?: UnwrapPhaseOptions): number[]`
-- [`upTo`](functions.md) · function · `(count: number): UpToSpec`
-- [`validateClosureSource`](functions.md) · function · `(fnSource: string): void`
-- [`variables`](functions.md) · function · `(expr: string): string[]`
+- [`trimZeros`](../reference/functions/functions/typed/t-2/trimZeros.md) · function · `(filt: ArrayManipulationInput, trim: TrimZerosMode = 'fb', axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
+- [`triuIndices`](../reference/functions/functions/typed/t-2/triuIndices.md) · function · `(n: number, k = 0, m?: number): [rows: number[], columns: number[]]`
+- [`triuIndicesFrom`](../reference/functions/functions/typed/t-2/triuIndicesFrom.md) · function · `(a: ArrayOpsInput, k = 0): [rows: number[], columns: number[]]`
+- [`Ucheb`](../reference/functions/functions/typed/u-v/Ucheb.md) · function · `(args_0: number, args_1: number): number`
+- [`unequal`](../reference/functions/functions/typed/u-v/unequal.md) · function · `(...args: unknown[]): boolean`
+- [`union`](../reference/functions/functions/typed/u-v/union.md) · function · `(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions, extraOptions?: UniqueSetOrder | 'rows' | MatlabSetOptions): unknown[] | MatlabSetBinaryResult`
+- [`union1d`](../reference/functions/functions/typed/u-v/union1d.md) · function · `(ar1: SortableOrScalarInput, ar2: SortableOrScalarInput): unknown[]`
+- [`unique`](../reference/functions/functions/typed/u-v/unique.md) · function · `(a: SortableOrScalarInput, optionsOrFlag?: UniqueSetOrder | UniqueOccurrence | 'rows' | UniqueOptions, extraOptions?: UniqueSetOrder | UniqueOccurrence | 'rows' | UniqueOptions): unknown[] | UniqueResult`
+- [`uniqueAll`](../reference/functions/functions/typed/u-v/uniqueAll.md) · function · `(a: SortableOrScalarInput): UniqueAllResult`
+- [`uniqueCounts`](../reference/functions/functions/typed/u-v/uniqueCounts.md) · function · `(a: SortableOrScalarInput): UniqueCountsResult`
+- [`uniqueInverse`](../reference/functions/functions/typed/u-v/uniqueInverse.md) · function · `(a: SortableOrScalarInput): UniqueInverseResult`
+- [`uniquetol`](../reference/functions/functions/typed/u-v/uniquetol.md) · function · `(a: SortableOrScalarInput, tolOrOptions?: number | UniquetolOptions, options?: UniquetolOptions): number[] | number[][] | UniquetolResult`
+- [`uniqueValues`](../reference/functions/functions/typed/u-v/uniqueValues.md) · function · `(a: SortableOrScalarInput): unknown[]`
+- [`unravelIndex`](../reference/functions/functions/typed/u-v/unravelIndex.md) · function · `(indices: ArrayOpsInput, shape: number | readonly number[], options?: UnravelIndexOptions): NestedValues<number>[]`
+- [`unstack`](../reference/functions/functions/typed/u-v/unstack.md) · function · `(x: ArrayManipulationInput, axis = 0): ArrayManipulationOutput[]`
+- [`unwrapPhase`](../reference/functions/functions/typed/u-v/unwrapPhase.md) · function · `(phase: number[] | Float64Array, options?: UnwrapPhaseOptions): number[]`
+- [`upTo`](../reference/functions/functions/typed/u-v/upTo.md) · function · `(count: number): UpToSpec`
+- [`validateClosureSource`](../reference/functions/functions/typed/u-v/validateClosureSource.md) · function · `(fnSource: string): void`
+- [`variables`](../reference/functions/functions/typed/u-v/variables.md) · function · `(expr: string): string[]`
 - [`variation`](../reference/functions/statistics/descriptive-measures/t-v/variation.md) · alias · `(...args: unknown[]): number`
-- [`vec2str`](functions.md) · function · `(vec: ArrayOpsInput): string`
-- [`vertcat`](functions.md) · function · `(...arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
-- [`vlookup`](functions.md) · function · `(z: LookupKey, a: ArrayOpsInput, column: number, options?: LookupOptions): unknown[]`
-- [`vsplit`](functions.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput[]`
-- [`vstack`](functions.md) · function · `(arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
+- [`vec2str`](../reference/functions/functions/typed/u-v/vec2str.md) · function · `(vec: ArrayOpsInput): string`
+- [`vertcat`](../reference/functions/functions/typed/u-v/vertcat.md) · function · `(...arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
+- [`vlookup`](../reference/functions/functions/typed/u-v/vlookup.md) · function · `(z: LookupKey, a: ArrayOpsInput, column: number, options?: LookupOptions): unknown[]`
+- [`vsplit`](../reference/functions/functions/typed/u-v/vsplit.md) · function · `(ary: ArrayManipulationInput, indicesOrSections: number | readonly number[] | NumericTypedArray): ArrayManipulationOutput[]`
+- [`vstack`](../reference/functions/functions/typed/u-v/vstack.md) · function · `(arrays: readonly ArrayManipulationInput[]): ArrayManipulationOutput`
 - [`wassersteinDistance`](functions.md) · alias · `(...args: unknown[]): number`
-- [`welchPSD`](functions.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: WelchPsdOptions): { psd: number[]; frequencies: number[]; frameLength: number; }`
-- [`where`](functions.md) · function · `(condition: ArrayOpsInput): number[][]`
+- [`welchPSD`](../reference/functions/functions/typed/w-z/welchPSD.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: WelchPsdOptions): { psd: number[]; frequencies: number[]; frameLength: number; }`
+- [`where`](../reference/functions/functions/typed/w-z/where.md) · function · `(condition: ArrayOpsInput): number[][]`
 - [`wilcoxon`](functions.md) · alias · `(...args: unknown[]): inference.WilcoxonResult`
-- [`windowFunction`](functions.md) · function · `(n: i32 | string, type?: string | i32, opts?: WindowFunctionOptions): number[]`
+- [`windowFunction`](../reference/functions/functions/typed/w-z/windowFunction.md) · function · `(n: i32 | string, type?: string | i32, opts?: WindowFunctionOptions): number[]`
 - [`wishartSample`](../reference/functions/statistics/distribution-functions/r-w/wishartSample.md) · alias · `(...args: unknown[]): OutputMatrix[]`
-- [`withAssumptions`](functions.md) · function · `<T>(local: AssumptionInput, fn: () => T): T`
-- [`wolframRange`](functions.md) · function · `(imax: number): number[]`
-- [`workerKernel`](functions.md) · function · `(name: string, ...params: number[]): string`
-- [`xlog1py`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`xlogy`](functions.md) · function · `(args_0: number, args_1: number): number`
-- [`xnor`](functions.md) · function · `(...args: unknown[]): unknown`
-- [`xor`](functions.md) · function · `(args_0: number, args_1: number): boolean`
-- [`zerosLike`](functions.md) · function · `(a: ArrayCreationInput): NestedValues<number>`
+- [`withAssumptions`](../reference/functions/functions/typed/w-z/withAssumptions.md) · function · `<T>(local: AssumptionInput, fn: () => T): T`
+- [`wolframRange`](../reference/functions/functions/typed/w-z/wolframRange.md) · function · `(imax: number): number[]`
+- [`workerKernel`](../reference/functions/functions/typed/w-z/workerKernel.md) · function · `(name: string, ...params: number[]): string`
+- [`xlog1py`](../reference/functions/functions/typed/w-z/xlog1py.md) · function · `(args_0: number, args_1: number): number`
+- [`xlogy`](../reference/functions/functions/typed/w-z/xlogy.md) · function · `(args_0: number, args_1: number): number`
+- [`xnor`](../reference/functions/functions/typed/w-z/xnor.md) · function · `(...args: unknown[]): unknown`
+- [`xor`](../reference/functions/functions/typed/w-z/xor.md) · function · `(args_0: number, args_1: number): boolean`
+- [`zerosLike`](../reference/functions/functions/typed/w-z/zerosLike.md) · function · `(a: ArrayCreationInput): NestedValues<number>`
 
 ### types (130)
 
@@ -8003,16 +8003,16 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 ### typed (10)
 
-- [`cond`](matrix.md) · function · `(...args: unknown[]): number`
-- [`lowRankApprox`](matrix.md) · function · `(...args: unknown[]): number[][]`
-- [`matrixExpm`](matrix.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixLogm`](matrix.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixSqrtm`](matrix.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixTranspose`](matrix.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
-- [`norm2`](matrix.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
-- [`normFro`](matrix.md) · function · `(...args: unknown[]): number`
-- [`pinv`](matrix.md) · function · `(args_0: number): number`
-- [`singularValues`](matrix.md) · function · `(...args: unknown[]): number[]`
+- [`cond`](../reference/functions/functions/typed/c-3/cond.md) · function · `(...args: unknown[]): number`
+- [`lowRankApprox`](../reference/functions/functions/typed/l-4/lowRankApprox.md) · function · `(...args: unknown[]): number[][]`
+- [`matrixExpm`](../reference/functions/functions/typed/m-1/matrixExpm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixLogm`](../reference/functions/functions/typed/m-1/matrixLogm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixSqrtm`](../reference/functions/functions/typed/m-1/matrixSqrtm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixTranspose`](../reference/functions/functions/typed/m-1/matrixTranspose.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
+- [`norm2`](../reference/functions/functions/typed/n-1/norm2.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
+- [`normFro`](../reference/functions/functions/typed/n-1/normFro.md) · function · `(...args: unknown[]): number`
+- [`pinv`](../reference/functions/functions/typed/p-1/pinv.md) · function · `(args_0: number): number`
+- [`singularValues`](../reference/functions/functions/typed/s-2/singularValues.md) · function · `(...args: unknown[]): number[]`
 
 ### types (16)
 
@@ -8206,29 +8206,29 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### typed (23)
 
-- [`argmax`](tensor.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
-- [`argmin`](tensor.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
+- [`argmax`](../reference/functions/functions/typed/a-1/argmax.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
+- [`argmin`](../reference/functions/functions/typed/a-1/argmin.md) · function · `(a: ArrayOpsInput, axis?: number | null | ArgExtremumOptions, options?: ArgExtremumOptions): number | NestedValues<number>`
 - [`argpartition`](tensor.md) · alias · `(a: SortableInput, kth: number | readonly number[] | NumericTypedArray, axisOrOptions?: number | null | ArrayPartitionOptions, options?: ArrayPartitionOptions): NestedValues<number>`
 - [`argsort`](tensor.md) · alias · `(a: SortableInput, axisOrOptions?: number | null | ArraySortKind | ArraySortDirection | ArraySortOptions, options?: ArraySortKind | ArraySortDirection | ArraySortOptions): NestedValues<number>`
-- [`choose`](tensor.md) · function · `(a: ArrayOpsInput, choices: readonly ArrayOpsInput[] | ArrayOpsInput, options?: ArrayChooseOptions): NestedValues<unknown>`
-- [`clip`](tensor.md) · function · `(a: ArrayOpsInput, aMin: ArrayOpsInput | null | undefined, aMax: ArrayOpsInput | null | undefined): NestedValues<number>`
-- [`compress`](tensor.md) · function · `(condition: ArrayOpsInput, a: ArrayOpsInput, axis?: number | null): NestedValues<unknown>`
-- [`concatenate`](tensor.md) · function · `(arrays: readonly ArrayManipulationInput[], axis: number | null = 0): ArrayManipulationOutput`
-- [`flip`](tensor.md) · function · `(m: ArrayManipulationInput, axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
+- [`choose`](../reference/functions/functions/typed/c-2/choose.md) · function · `(a: ArrayOpsInput, choices: readonly ArrayOpsInput[] | ArrayOpsInput, options?: ArrayChooseOptions): NestedValues<unknown>`
+- [`clip`](../reference/functions/functions/typed/c-2/clip.md) · function · `(a: ArrayOpsInput, aMin: ArrayOpsInput | null | undefined, aMax: ArrayOpsInput | null | undefined): NestedValues<number>`
+- [`compress`](../reference/functions/functions/typed/c-3/compress.md) · function · `(condition: ArrayOpsInput, a: ArrayOpsInput, axis?: number | null): NestedValues<unknown>`
+- [`concatenate`](../reference/functions/functions/typed/c-3/concatenate.md) · function · `(arrays: readonly ArrayManipulationInput[], axis: number | null = 0): ArrayManipulationOutput`
+- [`flip`](../reference/functions/functions/typed/f-1/flip.md) · function · `(m: ArrayManipulationInput, axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
 - [`gather`](tensor.md) · alias · `<T>(list: readonly T[], sameTest?: (a: T, b: T) => boolean): T[][]`
-- [`isreal`](tensor.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
-- [`isscalar`](tensor.md) · function · `(x: unknown): boolean`
-- [`nonzero`](tensor.md) · function · `(a: ArrayOpsInput): number[][]`
-- [`pad`](tensor.md) · function · `(array: ArrayManipulationInput, padWidth: | number | readonly number[] | readonly (readonly [number, number])[] | readonly (readonly number[])[] | NumericTypedArray, modeOrOptions?: ArrayPadMode | ArrayPadFunc | ArrayPadOptions, extraOpt...`
+- [`isreal`](../reference/functions/functions/typed/i-2/isreal.md) · function · `(x: ArrayOpsInput): NestedValues<boolean>`
+- [`isscalar`](../reference/functions/functions/typed/i-2/isscalar.md) · function · `(x: unknown): boolean`
+- [`nonzero`](../reference/functions/functions/typed/n-1/nonzero.md) · function · `(a: ArrayOpsInput): number[][]`
+- [`pad`](../reference/functions/functions/typed/p-1/pad.md) · function · `(array: ArrayManipulationInput, padWidth: | number | readonly number[] | readonly (readonly [number, number])[] | readonly (readonly number[])[] | NumericTypedArray, modeOrOptions?: ArrayPadMode | ArrayPadFunc | ArrayPadOptions, extraOpt...`
 - [`partition`](tensor.md) · alias · `<T, P = T>(list: readonly T[], n: UpToSpec, d?: number, options?: WolframPartitionOptions<P>): (T | P)[][]`
-- [`put`](tensor.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, values: ArrayOpsInput, options?: { mode?: IndexingMode }): NestedValues<unknown>`
-- [`ravel`](tensor.md) · function · `(a: ArrayManipulationInput, order: ArrayRavelOrder = 'C'): unknown[]`
-- [`repeat`](tensor.md) · function · `(a: ArrayManipulationInput, repeats: number | readonly number[] | NumericTypedArray, axis?: number | null): ArrayManipulationOutput`
-- [`roll`](tensor.md) · function · `(a: ArrayManipulationInput, shift: number | readonly number[] | NumericTypedArray, axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
+- [`put`](../reference/functions/functions/typed/p-4/put.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, values: ArrayOpsInput, options?: { mode?: IndexingMode }): NestedValues<unknown>`
+- [`ravel`](../reference/functions/functions/typed/r-1/ravel.md) · function · `(a: ArrayManipulationInput, order: ArrayRavelOrder = 'C'): unknown[]`
+- [`repeat`](../reference/functions/functions/typed/r-1/repeat.md) · function · `(a: ArrayManipulationInput, repeats: number | readonly number[] | NumericTypedArray, axis?: number | null): ArrayManipulationOutput`
+- [`roll`](../reference/functions/functions/typed/r-2/roll.md) · function · `(a: ArrayManipulationInput, shift: number | readonly number[] | NumericTypedArray, axis?: number | readonly number[] | NumericTypedArray | null): ArrayManipulationOutput`
 - [`searchsorted`](tensor.md) · alias · `(a: SortableInput, v: unknown, sideOrOptions?: ArraySearchSortedSide | ArraySearchSortedOptions, sorter?: SortableInput): number | NestedValues<number>`
-- [`stack`](tensor.md) · function · `(arrays: readonly ArrayManipulationInput[], axis = 0): ArrayManipulationOutput`
-- [`swapaxes`](tensor.md) · function · `(a: ArrayManipulationInput, axis1: number, axis2: number): ArrayManipulationOutput`
-- [`take`](tensor.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, axis?: number | null | TakeOptions, options?: TakeOptions): NestedValues<unknown>`
+- [`stack`](../reference/functions/functions/typed/s-2/stack.md) · function · `(arrays: readonly ArrayManipulationInput[], axis = 0): ArrayManipulationOutput`
+- [`swapaxes`](../reference/functions/functions/typed/s-3/swapaxes.md) · function · `(a: ArrayManipulationInput, axis1: number, axis2: number): ArrayManipulationOutput`
+- [`take`](../reference/functions/functions/typed/t-1/take.md) · function · `(a: ArrayOpsInput, indices: ArrayOpsInput, axis?: number | null | TakeOptions, options?: TakeOptions): NestedValues<unknown>`
 
 ### ufuncs (1)
 
@@ -8364,13 +8364,13 @@ Root exports: 98. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### typed (7)
 
-- [`bitAnd`](parallel.md) · function · `(args_0: number, args_1: number): number`
-- [`bitNot`](parallel.md) · function · `(args_0: number): number`
-- [`bitOr`](parallel.md) · function · `(args_0: number, args_1: number): number`
-- [`bitXor`](parallel.md) · function · `(args_0: number, args_1: number): number`
-- [`leftShift`](parallel.md) · function · `(args_0: number, args_1: number): number`
-- [`rightArithShift`](parallel.md) · function · `(args_0: number, args_1: number): number`
-- [`rightLogShift`](parallel.md) · function · `(args_0: number, args_1: number): number`
+- [`bitAnd`](../reference/functions/functions/typed/b-1/bitAnd.md) · function · `(args_0: number, args_1: number): number`
+- [`bitNot`](../reference/functions/functions/typed/b-2/bitNot.md) · function · `(args_0: number): number`
+- [`bitOr`](../reference/functions/functions/typed/b-2/bitOr.md) · function · `(args_0: number, args_1: number): number`
+- [`bitXor`](../reference/functions/functions/typed/b-2/bitXor.md) · function · `(args_0: number, args_1: number): number`
+- [`leftShift`](../reference/functions/functions/typed/l-2/leftShift.md) · function · `(args_0: number, args_1: number): number`
+- [`rightArithShift`](../reference/functions/functions/typed/r-1/rightArithShift.md) · function · `(args_0: number, args_1: number): number`
+- [`rightLogShift`](../reference/functions/functions/typed/r-2/rightLogShift.md) · function · `(args_0: number, args_1: number): number`
 
 ## @danielsimonjr/mathts-expression
 
@@ -8511,7 +8511,7 @@ Root exports: 28. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### typed (1)
 
-- [`topologicalSort`](workbook.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[]`
+- [`topologicalSort`](../reference/functions/functions/typed/t-1/topologicalSort.md) · function · `(adjInput: NativeMatrixInput<number[][]>): number[]`
 
 ## @danielsimonjr/mathts-plot
 
@@ -9038,7 +9038,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`acsch`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`add`](../reference/functions/arithmetic/arith-dispatch/a-l/add.md) · alias · `(left: CollectionMatrix<number>, right: CollectionMatrix<number>): CollectionMatrix<number>`
 - [`addScalar`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`and`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): boolean`
+- [`and`](../reference/functions/functions/typed/a-1/and.md) · alias · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`apply`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`ArrayNode`](compat.md) · class · `new <TItems extends MathNode[]>(items: [...TItems]): CompatArrayNode<TItems>`
 - [`asec`](../reference/functions/trigonometry/trig-dispatch/a/asec.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
@@ -9049,31 +9049,31 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`atan`](../reference/functions/trigonometry/trig-dispatch/a/atan.md) · alias · `(...args: unknown[]): unknown`
 - [`atan2`](../reference/functions/trigonometry/trig-dispatch/a/atan2.md) · alias · `(y: number, x: number): number`
 - [`atanh`](../reference/functions/trigonometry/trig-dispatch/a/atanh.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`bellNumbers`](compat.md) · alias · `(args_0: Fraction): Fraction`
+- [`bellNumbers`](../reference/functions/functions/typed/b-1/bellNumbers.md) · alias · `(args_0: Fraction): Fraction`
 - [`bernoulli`](../reference/functions/statistics/counting/b-s/bernoulli.md) · alias · `(index: number): number`
 - [`bigint`](compat.md) · alias · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BigintMatrix`
 - [`bignumber`](compat.md) · function · `(value: readonly unknown[]): MathArray<CompatBigNumberInstance>`
-- [`bitAnd`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
-- [`bitNot`](compat.md) · alias · `(args_0: BigNumber): BigNumber`
-- [`bitOr`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
-- [`bitXor`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`bitAnd`](../reference/functions/functions/typed/b-1/bitAnd.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`bitNot`](../reference/functions/functions/typed/b-2/bitNot.md) · alias · `(args_0: BigNumber): BigNumber`
+- [`bitOr`](../reference/functions/functions/typed/b-2/bitOr.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`bitXor`](../reference/functions/functions/typed/b-2/bitXor.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`BlockNode`](compat.md) · class · `new <T extends MathNode>(blocks: { node: T; visible?: boolean; }[]): CompatBlockNode<T>`
 - [`boolean`](compat.md) · alias · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BridgeMatrix`
-- [`catalan`](compat.md) · alias · `(args_0: number): number`
+- [`catalan`](../reference/functions/functions/typed/c-1/catalan.md) · alias · `(args_0: number): number`
 - [`cbrt`](../reference/functions/arithmetic/arith-dispatch/a-l/cbrt.md) · alias · `(value: BigNumber): BigNumber`
 - [`ceil`](../reference/functions/arithmetic/arith-dispatch/a-l/ceil.md) · alias · `(value: BigNumber, decimals?: number | BigNumber): BigNumber`
 - [`chain`](compat.md) · alias
 - [`Chain`](compat.md) · alias · `new (value?: unknown): CompatChainInstance & Chain`
 - [`clone`](compat.md) · alias · `<T extends MathNode>(node: T): ReturnType<T["clone"]>`
 - [`compare`](../reference/functions/arithmetic/arith-dispatch/a-l/compare.md) · alias · `(...args: unknown[]): unknown`
-- [`compareNatural`](compat.md) · alias · `(...args: unknown[]): number`
+- [`compareNatural`](../reference/functions/functions/typed/c-3/compareNatural.md) · alias · `(...args: unknown[]): number`
 - [`compile`](compat.md) · function · `(expression: string): CompiledExpressionResult`
 - [`complex`](compat.md) · function · `(coordinates: CompatPolarCoordinates): CompatComplexValue`
-- [`composition`](compat.md) · alias · `(args_0: BigNumber, args_1: Fraction): never`
+- [`composition`](../reference/functions/functions/typed/c-3/composition.md) · alias · `(args_0: BigNumber, args_1: Fraction): never`
 - [`concat`](compat.md) · alias · `<T extends MathNumericType>(...values: [T[], ...T[][]] | [T[], ...T[][], number | BigNumber]): T[]`
 - [`ConditionalNode`](compat.md) · class · `new <C extends MathNode, Y extends MathNode, N extends MathNode>(condition: C, trueExpr: Y, falseExpr: N): CompatConditionalNode<C, Y, N>`
 - [`config`](../reference/functions/functions/support/c-w/config.md) · alias · `(settings?: Partial<BoundInstanceConfig>): Readonly<{ readonly relTol: 1e-12; readonly absTol: 1e-15; readonly matrix: "Matrix"; readonly number: "number"; readonly numberFallback: "number"; readonly precision: 64; readonly predictable: ...`
-- [`conj`](compat.md) · function · `(value: Complex): Complex`
+- [`conj`](../reference/functions/functions/typed/c-3/conj.md) · function · `(value: Complex): Complex`
 - [`ConstantNode`](compat.md) · class · `new <T extends ConstantValue>(value: T): CompatConstantNode<T>`
 - [`corr`](../reference/functions/statistics/api-bindings/b-s/corr.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`cos`](../reference/functions/trigonometry/trig-dispatch/c-s/cos.md) · alias · `(a: number): number`
@@ -9085,8 +9085,8 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`csch`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`cube`](../reference/functions/arithmetic/arith-dispatch/a-l/cube.md) · alias · `(value: BigNumber): BigNumber`
 - [`cumsum`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`deepEqual`](compat.md) · alias · `(...args: unknown[]): unknown`
-- [`den`](compat.md) · alias · `(value: number | BigNumber | bigint | Fraction): bigint`
+- [`deepEqual`](../reference/functions/functions/typed/d-1/deepEqual.md) · alias · `(...args: unknown[]): unknown`
+- [`den`](../reference/functions/functions/typed/d-1/den.md) · alias · `(value: number | BigNumber | bigint | Fraction): bigint`
 - [`diag`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`diff`](compat.md) · alias · `(values: number[], dimension?: number | BigNumber): number[]`
 - [`divide`](../reference/functions/arithmetic/arith-dispatch/a-l/divide.md) · alias · `(left: UnitInstance, right: UnitInstance): UnitInstance | number`
@@ -9096,7 +9096,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`dotPow`](compat.md) · alias · `(left: number, right: number): number | Complex`
 - [`e`](compat.md) · constant
 - [`equal`](../reference/functions/arithmetic/arith-dispatch/a-l/equal.md) · alias · `(...args: unknown[]): unknown`
-- [`equalScalar`](compat.md) · alias · `(...args: unknown[]): unknown`
+- [`equalScalar`](../reference/functions/functions/typed/e-1/equalScalar.md) · alias · `(...args: unknown[]): unknown`
 - [`erf`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`evaluate`](../reference/functions/functions/support/c-w/evaluate.md) · function · `<const S extends string>(expression: S & (S extends `${string};${string}`|`${string} ${string}`|`${string}\r${string}`? never : S extends`${infer Name}(${infer Args}) = ${string}` ? Name extends "" ? never : (Name extends `${infer ...`
 - [`exp`](../reference/functions/arithmetic/arith-dispatch/a-l/exp.md) · alias · `(value: BigNumber): BigNumber`
@@ -9107,7 +9107,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`fix`](../reference/functions/arithmetic/arith-dispatch/a-l/fix.md) · alias · `(value: BigNumber, decimals?: number | BigNumber): BigNumber`
 - [`floor`](../reference/functions/arithmetic/arith-dispatch/a-l/floor.md) · alias · `(value: BigNumber, decimals?: number | BigNumber): BigNumber`
 - [`forEach`](compat.md) · alias · `<T extends MathNumericType>(vector: T[], visit: VectorCallback<T, void>): void`
-- [`format`](compat.md) · alias · `(value: unknown, options?: unknown): string`
+- [`format`](../reference/functions/functions/typed/f-1/format.md) · alias · `(value: unknown, options?: unknown): string`
 - [`fraction`](compat.md) · function · `(value: Fraction): Fraction`
 - [`freqz`](compat.md) · alias · `(b: number[] | Float64Array<ArrayBufferLike> | Matrix<MathNumericType> | { ...;...`
 - [`FunctionAssignmentNode`](compat.md) · class · `new <T extends MathNode>(name: string, params: (string | { name: string; type: string; })[], expr: T): CompatFunctionAssignmentNode<T>`
@@ -9118,10 +9118,10 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`i`](compat.md) · constant
 - [`identity`](compat.md) · alias · `(...args: unknown[]): unknown`
 - [`ifft`](compat.md) · alias · `(values: readonly (number | Complex)[] | Float64Array, length?: number): Complex[]`
-- [`im`](compat.md) · function · `(value: Complex | number): number`
+- [`im`](../reference/functions/functions/typed/i-1/im.md) · function · `(value: Complex | number): number`
 - [`ImmutableDenseMatrix`](compat.md) · alias · `new (data?: DenseMatrixData | import("../../../node_modules/@danielsimonjr/mathts-core/dist/factory-substrate/matrix-model/mat...`
 - [`IndexNode`](compat.md) · class · `new <T extends MathNode[]>(dimensions: [...T], dotNotation?: boolean): CompatIndexNode<T>`
-- [`invmod`](compat.md) · alias · `(...args: unknown[]): unknown`
+- [`invmod`](../reference/functions/functions/typed/i-1/invmod.md) · alias · `(...args: unknown[]): unknown`
 - [`isAccessorNode`](../reference/functions/core/type-guards/i-1/isAccessorNode.md) · alias · `(value: unknown): value is CompatAccessorNode<MathNode>`
 - [`isArray`](../reference/functions/core/type-guards/i-1/isArray.md) · alias · `(arg: any): arg is any[]`
 - [`isArrayNode`](../reference/functions/core/type-guards/i-1/isArrayNode.md) · alias · `(value: unknown): value is CompatArrayNode`
@@ -9155,7 +9155,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`isParenthesisNode`](../reference/functions/core/type-guards/i-1/isParenthesisNode.md) · alias · `(value: unknown): value is CompatParenthesisNode`
 - [`isPartitionedMap`](../reference/functions/core/type-guards/i-1/isPartitionedMap.md) · alias · `(object: unknown): object is PartitionedMap`
 - [`isPositive`](compat.md) · function · `(...args: unknown[]): unknown`
-- [`isPrime`](compat.md) · function · `(...args: unknown[]): unknown`
+- [`isPrime`](../reference/functions/functions/typed/i-1/isPrime.md) · function · `(...args: unknown[]): unknown`
 - [`isRange`](../reference/functions/core/factory-substrate/c-r/isRange.md) · alias · `(x: unknown): x is Range & RangeInterface`
 - [`isRangeNode`](../reference/functions/core/type-guards/i-2/isRangeNode.md) · alias · `(value: unknown): value is CompatRangeNode`
 - [`isRegExp`](../reference/functions/core/type-guards/i-2/isRegExp.md) · alias · `(x: unknown): x is RegExp`
@@ -9171,7 +9171,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`larger`](../reference/functions/arithmetic/arith-dispatch/a-l/larger.md) · alias · `(...args: unknown[]): unknown`
 - [`largerEq`](../reference/functions/arithmetic/arith-dispatch/a-l/largerEq.md) · alias · `(...args: unknown[]): unknown`
 - [`lcm`](../reference/functions/arithmetic/arith-dispatch/a-l/lcm.md) · alias · `(...args: unknown[]): unknown`
-- [`leftShift`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`leftShift`](../reference/functions/functions/typed/l-2/leftShift.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`LN10`](compat.md) · constant
 - [`LN2`](compat.md) · constant
 - [`log`](compat.md) · alias · `(a: number): number | Complex`
@@ -9196,16 +9196,16 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`multiplyScalar`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`Node`](compat.md) · class · `new (): { get type(): string; get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _compile(_math: Re...`
 - [`norm`](../reference/functions/arithmetic/arith-dispatch/m-s/norm.md) · alias · `(args_0: BigNumber): BigNumber`
-- [`not`](compat.md) · alias · `(args_0: BigNumber): boolean`
+- [`not`](../reference/functions/functions/typed/n-1/not.md) · alias · `(args_0: BigNumber): boolean`
 - [`nthRoot`](../reference/functions/arithmetic/arith-dispatch/m-s/nthRoot.md) · alias · `(args_0: BigNumber): BigNumber`
-- [`nullish`](compat.md) · alias · `<Left, Right>(left: Left, right: Right): Left extends null | undefined ? Right : Left`
-- [`num`](compat.md) · alias · `(value: number | BigNumber | bigint | Fraction): bigint`
+- [`nullish`](../reference/functions/functions/typed/n-1/nullish.md) · alias · `<Left, Right>(left: Left, right: Right): Left extends null | undefined ? Right : Left`
+- [`num`](../reference/functions/functions/typed/n-2/num.md) · alias · `(value: number | BigNumber | bigint | Fraction): bigint`
 - [`number`](compat.md) · alias · `(x?: number | string | boolean | bigint | null | BigNumber | Fraction): number`
 - [`numeric`](compat.md) · alias · `(value: unknown, outputType?: "number"): number`
 - [`ObjectNode`](compat.md) · class · `new (): CompatObjectNode`
 - [`ones`](compat.md) · alias · `(...args: unknown[]): unknown`
 - [`OperatorNode`](compat.md) · class · `new <TOp extends OperatorNodeMap[TFn], TFn extends OperatorNodeFn, TArgs extends MathNode[]>(op: TOp, fn: TFn, args: [...TArgs], implicit?: boolean): CompatOperatorNode<TOp, TFn, TArgs>`
-- [`or`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): boolean`
+- [`or`](../reference/functions/functions/typed/o/or.md) · alias · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`ParenthesisNode`](compat.md) · class · `new <TContent extends MathNode>(content: TContent): CompatParenthesisNode<TContent>`
 - [`parse`](../reference/functions/functions/support/c-w/parse.md) · alias · `(expression: string, options?: ParseOptions): MathNode`
 - [`parser`](../reference/functions/functions/support/c-w/parser.md) · function · `(): CompatParser`
@@ -9213,7 +9213,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`phi`](compat.md) · constant
 - [`pi`](compat.md) · constant
 - [`pickRandom`](../reference/functions/statistics/random-variables/p-s/pickRandom.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
-- [`pinv`](compat.md) · alias · `(args_0: BigNumber): BigNumber`
+- [`pinv`](../reference/functions/functions/typed/p-1/pinv.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`polynomialRoot`](compat.md) · alias · `(constantCoeff: number | Complex, linearCoeff: number | Complex, quadraticCoeff?: number | Complex, cubicCoeff?: number | impo...`
 - [`pow`](../reference/functions/arithmetic/arith-dispatch/m-s/pow.md) · alias · `(...args: unknown[]): unknown`
 - [`prod`](../reference/functions/statistics/api-bindings/b-s/prod.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
@@ -9222,13 +9222,13 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`randomInt`](../reference/functions/statistics/random-variables/p-s/randomInt.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`range`](compat.md) · alias · `(...args: unknown[]) => unknown`
 - [`RangeNode`](compat.md) · class · `new <TStart extends MathNode, TEnd extends MathNode, TStep extends MathNode = MathNode>(start: TStart, end: TEnd, step?: TStep): CompatRangeNode<TStart, TEnd, TStep>`
-- [`re`](compat.md) · function · `(value: Complex | number): number`
+- [`re`](../reference/functions/functions/typed/r-1/re.md) · function · `(value: Complex | number): number`
 - [`RelationalNode`](compat.md) · class · `new <TParams extends MathNode[]>(conditionals: string[], params: [...TParams]): CompatRelationalNode<TParams>`
 - [`reshape`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`resize`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`reviver`](../reference/functions/functions/support/c-w/reviver.md) · function · `(key: string, value: unknown): unknown`
-- [`rightArithShift`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
-- [`rightLogShift`](compat.md) · alias · `(args_0: Int32Array<ArrayBufferLike>, args_1: Int32Array<ArrayBufferLike>): Int32Array<ArrayBufferLike>`
+- [`rightArithShift`](../reference/functions/functions/typed/r-1/rightArithShift.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
+- [`rightLogShift`](../reference/functions/functions/typed/r-2/rightLogShift.md) · alias · `(args_0: Int32Array<ArrayBufferLike>, args_1: Int32Array<ArrayBufferLike>): Int32Array<ArrayBufferLike>`
 - [`round`](../reference/functions/arithmetic/arith-dispatch/m-s/round.md) · alias · `(value: BigNumber, decimals?: number | BigNumber): BigNumber`
 - [`sec`](../reference/functions/trigonometry/trig-dispatch/c-s/sec.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`sech`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
@@ -9246,7 +9246,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`square`](../reference/functions/arithmetic/arith-dispatch/m-s/square.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`squeeze`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`std`](../reference/functions/arithmetic/arith-dispatch/m-s/std.md) · alias · `<T extends MathScalarType>(first: T, ...rest: T[]): T extends number | bigint ? number : T extends CompatBigNumber ? CompatBigNumber : T extends UnitInstance ? import("@danielsim...`
-- [`stirlingS2`](compat.md) · alias · `(args_0: BigNumber, args_1: Fraction): never`
+- [`stirlingS2`](../reference/functions/functions/typed/s-2/stirlingS2.md) · alias · `(args_0: BigNumber, args_1: Fraction): never`
 - [`subtract`](../reference/functions/arithmetic/arith-dispatch/m-s/subtract.md) · alias · `(left: CollectionMatrix<number>, right: CollectionMatrix<number>): CollectionMatrix<number>`
 - [`subtractScalar`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`sum`](../reference/functions/arithmetic/arith-dispatch/m-s/sum.md) · alias · `(first: number, ...rest: number[]): number`
@@ -9258,12 +9258,12 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`typeOf`](compat.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · alias · `(args_0: BigNumber): BigNumber`
 - [`unaryPlus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryPlus.md) · alias · `(args_0: BigNumber): BigNumber`
-- [`unequal`](compat.md) · alias · `(...args: unknown[]): unknown`
+- [`unequal`](../reference/functions/functions/typed/u-v/unequal.md) · alias · `(...args: unknown[]): unknown`
 - [`unit`](compat.md) · alias · `(value: (string | bigint | UnitInstance | (number | CompatFractionValue | BigNumber))[]): UnitI...`
 - [`Unit`](compat.md) · alias · `new (value?: Numeric | null, valuelessUnit?: string | UnitInstance): UnitInstance`
 - [`variance`](../reference/functions/arithmetic/arith-dispatch/t-v/variance.md) · alias · `<T extends MathScalarType>(first: T, ...rest: T[]): T extends number | bigint ? number : T extends CompatBigNumber ? CompatBigNumber : T extends UnitInstance ? import("@danielsim...`
 - [`xgcd`](../reference/functions/arithmetic/arith-factories/x/xgcd.md) · alias · `(a: unknown, b: unknown): unknown[] | BridgeMatrix`
-- [`xor`](compat.md) · alias · `(args_0: BigNumber, args_1: BigNumber): boolean`
+- [`xor`](../reference/functions/functions/typed/w-z/xor.md) · alias · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`zeros`](compat.md) · alias · `(...args: unknown[]): unknown`
 - [`zpk2tf`](compat.md) · alias · `(zeros: (number | BigNumber)[], poles: (number | BigNumber)[], gain?: number): [Complex[], import("@danielsimonjr/mathts-core"...`
 
@@ -9286,28 +9286,28 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### instance (24)
 
-- [`arg`](compat.md) · alias · `(...args: unknown[]): unknown`
+- [`arg`](../reference/functions/functions/typed/a-1/arg.md) · alias · `(...args: unknown[]): unknown`
 - [`BigNumber`](compat.md) · alias · `(value?: number | string | bigint | boolean | null): CompatBigNumber`
-- [`bin`](compat.md) · alias · `(args_0: BigNumber): string`
+- [`bin`](../reference/functions/functions/typed/b-1/bin.md) · alias · `(args_0: BigNumber): string`
 - [`combinations`](../reference/functions/statistics/counting/b-s/combinations.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
 - [`combinationsWithRep`](../reference/functions/statistics/counting/b-s/combinationsWithRep.md) · alias · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
-- [`compareText`](compat.md) · alias · `(left: string, right: string): number`
+- [`compareText`](../reference/functions/functions/typed/c-3/compareText.md) · alias · `(left: string, right: string): number`
 - [`Complex`](compat.md) · alias · `(value?: unknown, imaginary?: number): CompatComplexValue`
-- [`equalText`](compat.md) · alias · `(left: string, right: string): boolean`
+- [`equalText`](../reference/functions/functions/typed/e-1/equalText.md) · alias · `(left: string, right: string): boolean`
 - [`factory`](compat.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: import("@danielsimonjr/mathts-core/internal...`
-- [`hex`](compat.md) · alias · `(args_0: BigNumber): string`
+- [`hex`](../reference/functions/functions/typed/h-3/hex.md) · alias · `(args_0: BigNumber): string`
 - [`index`](compat.md) · alias · `(...ranges: unknown[]): CompatIndexToken`
 - [`Index`](compat.md) · class · `new (...ranges: unknown[]): { readonly type: string; readonly isIndex: boolean; _dimensions: IndexDimension[]; _sourceSize: (n...`
 - [`lgamma`](../reference/functions/statistics/probability-laws/b-l/lgamma.md) · alias · `(args_0: number): unknown`
 - [`Matrix`](compat.md) · class · `new (): { type: string; isMatrix: boolean; }`
-- [`oct`](compat.md) · alias · `(args_0: BigNumber): string`
+- [`oct`](../reference/functions/functions/typed/o/oct.md) · alias · `(args_0: BigNumber): string`
 - [`permutations`](../reference/functions/statistics/counting/b-s/permutations.md) · alias · `(args_0: BigNumber): BigNumber`
-- [`print`](compat.md) · alias · `(template: string, values: unknown, options?: unknown): string`
+- [`print`](../reference/functions/functions/typed/p-3/print.md) · alias · `(template: string, values: unknown, options?: unknown): string`
 - [`Range`](compat.md) · class · `new (start?: number | bigint | BigNumber | null, end?: number | bigint | BigNumber | null, step?: number | bigint | BigNumber | null): { readonly type: string; get isRange(): true; start: number; end: number; step: number; _cache: number...`
 - [`ResultSet`](compat.md) · alias · `new (entries?: unknown[]): CompatResultSet`
 - [`Spa`](compat.md) · alias · `new (): { type: string; isSpa: boolean; _values: (FibonacciHeapNode<unknown> | undefined)[]; _heap: import("../../../node_modu...`
 - [`string`](compat.md) · alias · `(value: unknown): unknown`
-- [`toBest`](compat.md) · alias · `(...args: unknown[]): ReturnType<typeof mathFunctions.toBest>`
+- [`toBest`](../reference/functions/functions/typed/t-1/toBest.md) · alias · `(...args: unknown[]): ReturnType<typeof mathFunctions.toBest>`
 - [`version`](compat.md) · alias
 - [`zeta`](compat.md) · alias · `(...args: unknown[]): unknown`
 
@@ -9346,16 +9346,16 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### parity (10)
 
-- [`setCartesian`](compat.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setDifference`](compat.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setDistinct`](compat.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setIntersect`](compat.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setIsSubset`](compat.md) · alias · `(...args: unknown[]): boolean`
-- [`setMultiplicity`](compat.md) · alias · `(...args: unknown[]): number`
-- [`setPowerset`](compat.md) · alias · `(...args: unknown[]): unknown[][]`
-- [`setSize`](compat.md) · alias · `(...args: unknown[]): number`
-- [`setSymDifference`](compat.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
-- [`setUnion`](compat.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setCartesian`](../reference/functions/functions/typed/s-1/setCartesian.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setDifference`](../reference/functions/functions/typed/s-1/setDifference.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setDistinct`](../reference/functions/functions/typed/s-1/setDistinct.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setIntersect`](../reference/functions/functions/typed/s-1/setIntersect.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setIsSubset`](../reference/functions/functions/typed/s-1/setIsSubset.md) · alias · `(...args: unknown[]): boolean`
+- [`setMultiplicity`](../reference/functions/functions/typed/s-1/setMultiplicity.md) · alias · `(...args: unknown[]): number`
+- [`setPowerset`](../reference/functions/functions/typed/s-1/setPowerset.md) · alias · `(...args: unknown[]): unknown[][]`
+- [`setSize`](../reference/functions/functions/typed/s-1/setSize.md) · alias · `(...args: unknown[]): number`
+- [`setSymDifference`](../reference/functions/functions/typed/s-1/setSymDifference.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
+- [`setUnion`](../reference/functions/functions/typed/s-1/setUnion.md) · alias · `(...args: unknown[]): unknown[] | OutputMatrix`
 
 ### serialization (1)
 
@@ -9420,7 +9420,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`speedOfLight`](compat.md) · alias
 - [`stefanBoltzmann`](compat.md) · alias
 - [`thomsonCrossSection`](compat.md) · alias
-- [`to`](compat.md) · alias · `(args_0: number, args_1: string): UnitInstance`
+- [`to`](../reference/functions/functions/typed/t-1/to.md) · alias · `(args_0: number, args_1: string): UnitInstance`
 - [`vacuumImpedance`](compat.md) · alias
 - [`weakMixingAngle`](compat.md) · alias
 - [`wienDisplacement`](compat.md) · alias
@@ -9843,45 +9843,45 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### typed (39)
 
-- [`carmichaelLambda`](wasm.md) · function · `(args_0: number): number`
-- [`characteristicPolynomial`](wasm.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[]`
-- [`chebyshevT`](wasm.md) · function · `(args_0: number, args_1: number): number`
-- [`chineseRemainder`](wasm.md) · function · `(...args: unknown[]): number | bigint`
-- [`cosIntegral`](wasm.md) · function · `(args_0: number): number`
-- [`discriminant`](wasm.md) · function · `(coeffs: ScientificVector): f64`
-- [`divisors`](wasm.md) · function · `(args_0: string): string[]`
-- [`divisorSigma`](wasm.md) · function · `(args_0: number): number`
-- [`eulerPhi`](wasm.md) · function · `(args_0: number): number`
-- [`expfit`](wasm.md) · function · `(a: number[], b: number[]): number[]`
-- [`expIntegralEi`](wasm.md) · function · `(args_0: number): number`
-- [`harmonicNumber`](wasm.md) · function · `(args_0: number): number`
-- [`hermiteH`](wasm.md) · function · `(args_0: number, args_1: number): number`
-- [`integerDigits`](wasm.md) · function · `(args_0: number): number[]`
-- [`jacobiSymbol`](wasm.md) · function · `(args_0: number, args_1: number): number`
-- [`laguerreL`](wasm.md) · function · `(args_0: number, args_1: number): number`
-- [`legendreP`](wasm.md) · function · `(args_0: number, args_1: number): number`
-- [`linprog`](wasm.md) · function · `<V extends ScientificVector>(objective: V, constraints: NativeMatrixInput<number[][]>, rhs: ScientificVector): ProgramSolution<V> | null`
-- [`logfit`](wasm.md) · function · `(a: number[], b: number[]): number[]`
-- [`logIntegral`](wasm.md) · function · `(args_0: number): number`
-- [`medfilt`](wasm.md) · function · `(x: readonly number[] | Float64Array, n?: number, opts?: MedfiltOptions): number[]`
-- [`moebiusMu`](wasm.md) · function · `(args_0: number): number`
-- [`nullspace`](wasm.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[][]`
-- [`padeApproximant`](wasm.md) · function · `(coeffs: ScientificVector, m: i32, n: i32): { num: number[]; den: number[] }`
-- [`partitions`](wasm.md) · function · `(args_0: number): number`
-- [`polyadd`](wasm.md) · function · `(a: number[], b: number[]): number[]`
-- [`polynomialGCD`](wasm.md) · function · `(a: number[], b: number[]): number[]`
-- [`polynomialLCM`](wasm.md) · function · `(a: number[], b: number[]): number[]`
-- [`polynomialQuotient`](wasm.md) · function · `(a: number[], b: number[]): number[]`
-- [`polynomialRemainder`](wasm.md) · function · `(a: number[], b: number[]): number[]`
-- [`powerfit`](wasm.md) · function · `(a: number[], b: number[]): number[]`
-- [`primeFactors`](wasm.md) · function · `(args_0: number): number[]`
-- [`quadprog`](wasm.md) · function · `<V extends ScientificVector>(H: NativeMatrixInput<number[][]>, objective: V, A?: OptionalMatrix, b?: OptionalVector, Aeq?: OptionalMatrix, beq?: OptionalVector, lb?: OptionalVector | (number | null)[], ub?: OptionalVector | (number | nul...`
-- [`resample`](wasm.md) · function · `(samples: number[], newRate: number, oldRate?: number, opts?: ResampleOptions): number[]`
-- [`residue`](wasm.md) · function · `(numerator: ScientificVector, denominator: ScientificVector): { residues: number[]; poles: number[] }`
-- [`resultant`](wasm.md) · function · `(p: ScientificVector, q: ScientificVector): f64`
-- [`rowReduce`](wasm.md) · function · `(AInput: NativeMatrixInput<number[][]>, tol?: f64): number[][]`
-- [`sinIntegral`](wasm.md) · function · `(args_0: number): number`
-- [`windowFunction`](wasm.md) · function · `(n: i32 | string, type?: string | i32, opts?: WindowFunctionOptions): number[]`
+- [`carmichaelLambda`](../reference/functions/functions/typed/c-1/carmichaelLambda.md) · function · `(args_0: number): number`
+- [`characteristicPolynomial`](../reference/functions/functions/typed/c-1/characteristicPolynomial.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[]`
+- [`chebyshevT`](../reference/functions/functions/typed/c-2/chebyshevT.md) · function · `(args_0: number, args_1: number): number`
+- [`chineseRemainder`](../reference/functions/functions/typed/c-2/chineseRemainder.md) · function · `(...args: unknown[]): number | bigint`
+- [`cosIntegral`](../reference/functions/functions/typed/c-4/cosIntegral.md) · function · `(args_0: number): number`
+- [`discriminant`](../reference/functions/functions/typed/d-1/discriminant.md) · function · `(coeffs: ScientificVector): f64`
+- [`divisors`](../reference/functions/functions/typed/d-1/divisors.md) · function · `(args_0: string): string[]`
+- [`divisorSigma`](../reference/functions/functions/typed/d-1/divisorSigma.md) · function · `(args_0: number): number`
+- [`eulerPhi`](../reference/functions/functions/typed/e-1/eulerPhi.md) · function · `(args_0: number): number`
+- [`expfit`](../reference/functions/functions/typed/e-1/expfit.md) · function · `(a: number[], b: number[]): number[]`
+- [`expIntegralEi`](../reference/functions/functions/typed/e-1/expIntegralEi.md) · function · `(args_0: number): number`
+- [`harmonicNumber`](../reference/functions/functions/typed/h-1/harmonicNumber.md) · function · `(args_0: number): number`
+- [`hermiteH`](../reference/functions/functions/typed/h-2/hermiteH.md) · function · `(args_0: number, args_1: number): number`
+- [`integerDigits`](../reference/functions/functions/typed/i-1/integerDigits.md) · function · `(args_0: number): number[]`
+- [`jacobiSymbol`](../reference/functions/functions/typed/j/jacobiSymbol.md) · function · `(args_0: number, args_1: number): number`
+- [`laguerreL`](../reference/functions/functions/typed/l-1/laguerreL.md) · function · `(args_0: number, args_1: number): number`
+- [`legendreP`](../reference/functions/functions/typed/l-2/legendreP.md) · function · `(args_0: number, args_1: number): number`
+- [`linprog`](../reference/functions/functions/typed/l-3/linprog.md) · function · `<V extends ScientificVector>(objective: V, constraints: NativeMatrixInput<number[][]>, rhs: ScientificVector): ProgramSolution<V> | null`
+- [`logfit`](../reference/functions/functions/typed/l-4/logfit.md) · function · `(a: number[], b: number[]): number[]`
+- [`logIntegral`](../reference/functions/functions/typed/l-4/logIntegral.md) · function · `(args_0: number): number`
+- [`medfilt`](../reference/functions/functions/typed/m-1/medfilt.md) · function · `(x: readonly number[] | Float64Array, n?: number, opts?: MedfiltOptions): number[]`
+- [`moebiusMu`](../reference/functions/functions/typed/m-1/moebiusMu.md) · function · `(args_0: number): number`
+- [`nullspace`](../reference/functions/functions/typed/n-2/nullspace.md) · function · `(AInput: NativeMatrixInput<number[][]>): number[][]`
+- [`padeApproximant`](../reference/functions/functions/typed/p-1/padeApproximant.md) · function · `(coeffs: ScientificVector, m: i32, n: i32): { num: number[]; den: number[] }`
+- [`partitions`](../reference/functions/functions/typed/p-1/partitions.md) · function · `(args_0: number): number`
+- [`polyadd`](../reference/functions/functions/typed/p-2/polyadd.md) · function · `(a: number[], b: number[]): number[]`
+- [`polynomialGCD`](../reference/functions/functions/typed/p-2/polynomialGCD.md) · function · `(a: number[], b: number[]): number[]`
+- [`polynomialLCM`](../reference/functions/functions/typed/p-2/polynomialLCM.md) · function · `(a: number[], b: number[]): number[]`
+- [`polynomialQuotient`](../reference/functions/functions/typed/p-2/polynomialQuotient.md) · function · `(a: number[], b: number[]): number[]`
+- [`polynomialRemainder`](../reference/functions/functions/typed/p-2/polynomialRemainder.md) · function · `(a: number[], b: number[]): number[]`
+- [`powerfit`](../reference/functions/functions/typed/p-3/powerfit.md) · function · `(a: number[], b: number[]): number[]`
+- [`primeFactors`](../reference/functions/functions/typed/p-3/primeFactors.md) · function · `(args_0: number): number[]`
+- [`quadprog`](../reference/functions/functions/typed/q/quadprog.md) · function · `<V extends ScientificVector>(H: NativeMatrixInput<number[][]>, objective: V, A?: OptionalMatrix, b?: OptionalVector, Aeq?: OptionalMatrix, beq?: OptionalVector, lb?: OptionalVector | (number | null)[], ub?: OptionalVector | (number | nul...`
+- [`resample`](../reference/functions/functions/typed/r-1/resample.md) · function · `(samples: number[], newRate: number, oldRate?: number, opts?: ResampleOptions): number[]`
+- [`residue`](../reference/functions/functions/typed/r-1/residue.md) · function · `(numerator: ScientificVector, denominator: ScientificVector): { residues: number[]; poles: number[] }`
+- [`resultant`](../reference/functions/functions/typed/r-1/resultant.md) · function · `(p: ScientificVector, q: ScientificVector): f64`
+- [`rowReduce`](../reference/functions/functions/typed/r-2/rowReduce.md) · function · `(AInput: NativeMatrixInput<number[][]>, tol?: f64): number[][]`
+- [`sinIntegral`](../reference/functions/functions/typed/s-2/sinIntegral.md) · function · `(args_0: number): number`
+- [`windowFunction`](../reference/functions/functions/typed/w-z/windowFunction.md) · function · `(n: i32 | string, type?: string | i32, opts?: WindowFunctionOptions): number[]`
 
 ## @danielsimonjr/mathts-arithmetic
 
@@ -11927,7 +11927,7 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 
 ### typed (1)
 
-- [`polyFit`](statistics.md) · function · `(xs: RealVectorInput, ys: RealVectorInput, degree: number, options: PolyFitOptions & ({ full: true; } | { cov: true | "unscaled"; } | { normalize: true; })): PolyFitResult`
+- [`polyFit`](../reference/functions/functions/typed/p-2/polyFit.md) · function · `(xs: RealVectorInput, ys: RealVectorInput, degree: number, options: PolyFitOptions & ({ full: true; } | { cov: true | "unscaled"; } | { normalize: true; })): PolyFitResult`
 
 ### ufuncs (1)
 
@@ -12449,16 +12449,16 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### typed (10)
 
-- [`cond`](linalg.md) · function · `(...args: unknown[]): number`
-- [`lowRankApprox`](linalg.md) · function · `(...args: unknown[]): number[][]`
-- [`matrixExpm`](linalg.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixLogm`](linalg.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixSqrtm`](linalg.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
-- [`matrixTranspose`](linalg.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
-- [`norm2`](linalg.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
-- [`normFro`](linalg.md) · function · `(...args: unknown[]): number`
-- [`pinv`](linalg.md) · function · `(args_0: number): number`
-- [`singularValues`](linalg.md) · function · `(...args: unknown[]): number[]`
+- [`cond`](../reference/functions/functions/typed/c-3/cond.md) · function · `(...args: unknown[]): number`
+- [`lowRankApprox`](../reference/functions/functions/typed/l-4/lowRankApprox.md) · function · `(...args: unknown[]): number[][]`
+- [`matrixExpm`](../reference/functions/functions/typed/m-1/matrixExpm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixLogm`](../reference/functions/functions/typed/m-1/matrixLogm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixSqrtm`](../reference/functions/functions/typed/m-1/matrixSqrtm.md) · function · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`matrixTranspose`](../reference/functions/functions/typed/m-1/matrixTranspose.md) · function · `(a: ArrayManipulationInput): ArrayManipulationOutput`
+- [`norm2`](../reference/functions/functions/typed/n-1/norm2.md) · function · `(...args: unknown[]): number | UnitInstance | Unit`
+- [`normFro`](../reference/functions/functions/typed/n-1/normFro.md) · function · `(...args: unknown[]): number`
+- [`pinv`](../reference/functions/functions/typed/p-1/pinv.md) · function · `(args_0: number): number`
+- [`singularValues`](../reference/functions/functions/typed/s-2/singularValues.md) · function · `(...args: unknown[]): number[]`
 
 ### types (16)
 
@@ -13080,44 +13080,44 @@ Root exports: 622. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 ### typed (38)
 
-- [`autoCorrelation`](signal.md) · function · `(a: number[]): number[]`
-- [`bandpassFilter`](signal.md) · function · `(samples: number[], low: number, high: number, order?: number): number[]`
-- [`bartlettPSD`](signal.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, opts?: { frameLength?: i32; }): { psd: number[]; frequencies: number[]; frameLength: number; }`
-- [`chirpZTransform`](signal.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, m: number, phiStart?: number, phiStep?: number): { re: Float64Array; im: Float64Array; }`
-- [`convolve`](signal.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode): number[]`
-- [`convolveAsync`](signal.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode, options?: GpuConvolveOptions): Promise<number[]>`
-- [`correlate`](signal.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode): number[]`
-- [`correlateAsync`](signal.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode, options?: GpuConvolveOptions): Promise<number[]>`
-- [`crossCorrelation`](signal.md) · function · `(a: number[], b: number[]): number[]`
-- [`dct`](signal.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
-- [`dst`](signal.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
-- [`dwt`](signal.md) · function · `(x: number[], wavelet?: string): { approx: number[]; detail: number[]; }`
-- [`fft2d`](signal.md) · function · `(xInput: NativeMatrixInput<number[][]>): { real: number[][]; imag: number[][]; }`
-- [`fft2dAsync`](signal.md) · function · `(xInput: NativeMatrixInput<number[][]>, options?: GpuFftOptions): Promise<{ real: number[][]; imag: number[][] }>`
-- [`fourier`](signal.md) · function · `(f: (t: f64) => f64, time: ScientificVector, omega: f64): { re: f64; im: f64; }`
-- [`goertzel`](signal.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, targetFreq: number, sampleRate: number): number`
-- [`groupDelay`](signal.md) · function · `(numerator: ScientificVector, denominator: ScientificVector, frequencies?: ScientificVector): { w: number[]; delay: number[]; }`
-- [`highpassFilter`](signal.md) · function · `(samples: number[], cutoff: number, order?: number): number[]`
-- [`hilbertTransform`](signal.md) · function · `(x: number[]): number[]`
-- [`idct`](signal.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
-- [`idst`](signal.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
-- [`invFourier`](signal.md) · function · `(F: (omega: f64) => { re: f64; im: f64; }, frequencies: ScientificVector, t: f64): f64`
-- [`lowpassFilter`](signal.md) · function · `(samples: number[], cutoff: number, order?: number): number[]`
-- [`medfilt`](signal.md) · function · `(x: readonly number[] | Float64Array, n?: number, opts?: MedfiltOptions): number[]`
-- [`multiTaperPSD`](signal.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, opts?: { nfft?: i32; K?: i32; }): { psd: number[]; frequencies: number[]; }`
-- [`parallelAutoCorr`](signal.md) · function · `(args_0: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`parallelConv`](signal.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`parallelFFT`](signal.md) · function · `(a: readonly number[]): { real: Float64Array; imag: Float64Array; originalLength: number; }`
-- [`parallelFFTMagnitude`](signal.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`parallelFFTPower`](signal.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`parallelIFFT`](signal.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<GpuFftResult>`
-- [`parallelXCorr`](signal.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
-- [`periodogram`](signal.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: PeriodogramOptions): { psd: number[]; frequencies: number[]; }`
-- [`resample`](signal.md) · function · `(samples: number[], newRate: number, oldRate?: number, opts?: ResampleOptions): number[]`
-- [`spectrogram`](signal.md) · function · `(samples: number[], options?: SpectrogramOptions): SpectrogramResult`
-- [`unwrapPhase`](signal.md) · function · `(phase: number[] | Float64Array, options?: UnwrapPhaseOptions): number[]`
-- [`welchPSD`](signal.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: WelchPsdOptions): { psd: number[]; frequencies: number[]; frameLength: number; }`
-- [`windowFunction`](signal.md) · function · `(n: i32 | string, type?: string | i32, opts?: WindowFunctionOptions): number[]`
+- [`autoCorrelation`](../reference/functions/functions/typed/a-2/autoCorrelation.md) · function · `(a: number[]): number[]`
+- [`bandpassFilter`](../reference/functions/functions/typed/b-1/bandpassFilter.md) · function · `(samples: number[], low: number, high: number, order?: number): number[]`
+- [`bartlettPSD`](../reference/functions/functions/typed/b-1/bartlettPSD.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, opts?: { frameLength?: i32; }): { psd: number[]; frequencies: number[]; frameLength: number; }`
+- [`chirpZTransform`](../reference/functions/functions/typed/c-2/chirpZTransform.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, m: number, phiStart?: number, phiStep?: number): { re: Float64Array; im: Float64Array; }`
+- [`convolve`](../reference/functions/functions/typed/c-3/convolve.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode): number[]`
+- [`convolveAsync`](../reference/functions/functions/typed/c-3/convolveAsync.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode, options?: GpuConvolveOptions): Promise<number[]>`
+- [`correlate`](../reference/functions/functions/typed/c-3/correlate.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode): number[]`
+- [`correlateAsync`](../reference/functions/functions/typed/c-3/correlateAsync.md) · function · `(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array, mode?: ConvMode, options?: GpuConvolveOptions): Promise<number[]>`
+- [`crossCorrelation`](../reference/functions/functions/typed/c-4/crossCorrelation.md) · function · `(a: number[], b: number[]): number[]`
+- [`dct`](../reference/functions/functions/typed/d-1/dct.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
+- [`dst`](../reference/functions/functions/typed/d-1/dst.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
+- [`dwt`](../reference/functions/functions/typed/d-2/dwt.md) · function · `(x: number[], wavelet?: string): { approx: number[]; detail: number[]; }`
+- [`fft2d`](../reference/functions/functions/typed/f-1/fft2d.md) · function · `(xInput: NativeMatrixInput<number[][]>): { real: number[][]; imag: number[][]; }`
+- [`fft2dAsync`](../reference/functions/functions/typed/f-1/fft2dAsync.md) · function · `(xInput: NativeMatrixInput<number[][]>, options?: GpuFftOptions): Promise<{ real: number[][]; imag: number[][] }>`
+- [`fourier`](../reference/functions/functions/typed/f-1/fourier.md) · function · `(f: (t: f64) => f64, time: ScientificVector, omega: f64): { re: f64; im: f64; }`
+- [`goertzel`](../reference/functions/functions/typed/g/goertzel.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, targetFreq: number, sampleRate: number): number`
+- [`groupDelay`](../reference/functions/functions/typed/g/groupDelay.md) · function · `(numerator: ScientificVector, denominator: ScientificVector, frequencies?: ScientificVector): { w: number[]; delay: number[]; }`
+- [`highpassFilter`](../reference/functions/functions/typed/h-3/highpassFilter.md) · function · `(samples: number[], cutoff: number, order?: number): number[]`
+- [`hilbertTransform`](../reference/functions/functions/typed/h-3/hilbertTransform.md) · function · `(x: number[]): number[]`
+- [`idct`](../reference/functions/functions/typed/i-1/idct.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
+- [`idst`](../reference/functions/functions/typed/i-1/idst.md) · function · `(x: number[], typeOrOpts?: DctType | DctOptions, nOrOpts?: number | DctOptions, axis?: number, norm?: FftNorm): number[]`
+- [`invFourier`](../reference/functions/functions/typed/i-1/invFourier.md) · function · `(F: (omega: f64) => { re: f64; im: f64; }, frequencies: ScientificVector, t: f64): f64`
+- [`lowpassFilter`](../reference/functions/functions/typed/l-4/lowpassFilter.md) · function · `(samples: number[], cutoff: number, order?: number): number[]`
+- [`medfilt`](../reference/functions/functions/typed/m-1/medfilt.md) · function · `(x: readonly number[] | Float64Array, n?: number, opts?: MedfiltOptions): number[]`
+- [`multiTaperPSD`](../reference/functions/functions/typed/m-2/multiTaperPSD.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, opts?: { nfft?: i32; K?: i32; }): { psd: number[]; frequencies: number[]; }`
+- [`parallelAutoCorr`](../reference/functions/functions/typed/p-1/parallelAutoCorr.md) · function · `(args_0: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`parallelConv`](../reference/functions/functions/typed/p-1/parallelConv.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`parallelFFT`](../reference/functions/functions/typed/p-1/parallelFFT.md) · function · `(a: readonly number[]): { real: Float64Array; imag: Float64Array; originalLength: number; }`
+- [`parallelFFTMagnitude`](../reference/functions/functions/typed/p-1/parallelFFTMagnitude.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`parallelFFTPower`](../reference/functions/functions/typed/p-1/parallelFFTPower.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`parallelIFFT`](../reference/functions/functions/typed/p-1/parallelIFFT.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<GpuFftResult>`
+- [`parallelXCorr`](../reference/functions/functions/typed/p-1/parallelXCorr.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): Promise<Float64Array<ArrayBufferLike>>`
+- [`periodogram`](../reference/functions/functions/typed/p-1/periodogram.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: PeriodogramOptions): { psd: number[]; frequencies: number[]; }`
+- [`resample`](../reference/functions/functions/typed/r-1/resample.md) · function · `(samples: number[], newRate: number, oldRate?: number, opts?: ResampleOptions): number[]`
+- [`spectrogram`](../reference/functions/functions/typed/s-2/spectrogram.md) · function · `(samples: number[], options?: SpectrogramOptions): SpectrogramResult`
+- [`unwrapPhase`](../reference/functions/functions/typed/u-v/unwrapPhase.md) · function · `(phase: number[] | Float64Array, options?: UnwrapPhaseOptions): number[]`
+- [`welchPSD`](../reference/functions/functions/typed/w-z/welchPSD.md) · function · `(samples: number[] | Float64Array<ArrayBufferLike>, options?: WelchPsdOptions): { psd: number[]; frequencies: number[]; frameLength: number; }`
+- [`windowFunction`](../reference/functions/functions/typed/w-z/windowFunction.md) · function · `(n: i32 | string, type?: string | i32, opts?: WindowFunctionOptions): number[]`
 
 ## @danielsimonjr/mathts-units
 

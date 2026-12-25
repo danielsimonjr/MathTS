@@ -9,6 +9,7 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
+- [x] 2026-12-24 · #3020 phase 3 wave 6. Mathematica-style reference pages for every one of the 767 public functions of `functions/typed` (767 pages; 2,634 total under `docs/reference/functions/`) under `docs/reference/functions/functions/typed/`. Every page's Details is grounded in the real implementation, and every `// =>` value was computed against the built packages and checked by the doc-test at 1e-12 tolerance; the layout allowlist documents the new bucket keys and the `typed` directory name beside `functions/src/typed`. Gates: doc-test 5/5, async-samples 28/28, generator suite 23/23, layout 0 errors (pin 32/32), generator `--check`, API index `--check`, `docs:code-check` 0 MUST, cast budget 0, prettier clean, oxlint 0, exactcase bad links 0, allowpaths dropped 0.
 - [x] 2026-12-25 · #3020 wave 6 stats-b. The Linux doc-test failed the `ppcc_max` page example:
       the runner read `-0.8498542461409537` against the `-0.8498542647157987` this Windows host
       had computed. The value rests on a golden-section search stopped at a `1e-11` interval
