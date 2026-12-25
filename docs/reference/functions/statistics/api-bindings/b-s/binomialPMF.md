@@ -18,3 +18,21 @@ binomialPMF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`bernoulliPMF`](bernoulliPMF.md) · [`betaPDF`](betaPDF.md) · [`entropy`](entropy.md) · [`exponentialCDF`](exponentialCDF.md) · [`exponentialPDF`](exponentialPDF.md) · [`gammaPDF`](gammaPDF.md) · [`geometricPMF`](geometricPMF.md) · [`jsDivergence`](jsDivergence.md)
 <!-- END GENERATED -->
+
+Binomial mass `PMF(k; n, p) = C(n, k) p^k (1-p)^(n-k)`.
+
+## Details
+
+- `n` is the trial count (positive integer) and `p` the success probability in [0, 1]; the mass runs in logarithms, so large `n` is safe. A Float64Array of counts maps element-wise.
+
+## Examples
+
+### Basic Examples
+
+```ts
+binomialPMF(3, 10, 0.5); // => 0.11718750000000035
+```
+
+## See Also
+
+{poissonPMF@api-bindings} is its limit; {binornd@named-distributions} draws.

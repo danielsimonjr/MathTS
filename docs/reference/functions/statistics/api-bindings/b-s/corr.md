@@ -17,3 +17,21 @@ corr(...args: unknown[]): unknown
 
 **See Also:** [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`mad`](mad.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)
 <!-- END GENERATED -->
+
+Pearson correlation of two samples, or the correlation matrix of the columns of one sample.
+
+## Details
+
+- `corr(x, y)` gives the Pearson correlation of two equal-length samples; `corr(M)` gives the correlation matrix of one sample's variables.
+
+## Examples
+
+### Basic Examples
+
+```ts
+corr([1, 2, 3], [2, 4, 5]); // => 0.9819805060619659
+```
+
+## See Also
+
+{corrcoef@correlation-measures} gives the full matrix explicitly; {pearsonr@correlation-measures} adds a test.

@@ -17,3 +17,21 @@ prod(...args: unknown[]): unknown
 
 **See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`mad`](mad.md) · [`median`](median.md) · [`mode`](mode.md) · [`quantileSeq`](quantileSeq.md)
 <!-- END GENERATED -->
+
+Product of the entries of a sample, with axis options.
+
+## Details
+
+- `prod(a)` multiplies the entries of a flat sample or a matrix; options extend it with axis reductions, as the mathjs factory does.
+
+## Examples
+
+### Basic Examples
+
+```ts
+prod([1, 2, 3, 4]); // => 24
+```
+
+## See Also
+
+{cumprod@api-bindings} accumulates it along an axis; [`factorial`](../../counting/b-s/factorial.md) is the 1..n case.

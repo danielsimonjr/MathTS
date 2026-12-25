@@ -20,3 +20,22 @@ normalCDF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`bernoulliPMF`](bernoulliPMF.md) · [`betaPDF`](betaPDF.md) · [`binomialPMF`](binomialPMF.md) · [`entropy`](entropy.md) · [`exponentialCDF`](exponentialCDF.md) · [`exponentialPDF`](exponentialPDF.md) · [`gammaPDF`](gammaPDF.md) · [`geometricPMF`](geometricPMF.md)
 <!-- END GENERATED -->
+
+Normal (Gaussian) cumulative probability `P(X <= x)`.
+
+## Details
+
+- Signatures: `normalCDF(x)`, `normalCDF(x, mu, sigma)` (defaults `mu = 0`, `sigma = 1`), each over a number or a Float64Array.
+
+## Examples
+
+### Basic Examples
+
+```ts
+normalCDF(0); // => 0.5
+normalCDF(1.96); // => 0.9750021048517794
+```
+
+## See Also
+
+{normalPDF@api-bindings} is the density; {ztest@matlab-inference} uses the same law.

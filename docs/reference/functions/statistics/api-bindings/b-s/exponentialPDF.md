@@ -18,3 +18,21 @@ exponentialPDF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`bernoulliPMF`](bernoulliPMF.md) · [`betaPDF`](betaPDF.md) · [`binomialPMF`](binomialPMF.md) · [`entropy`](entropy.md) · [`exponentialCDF`](exponentialCDF.md) · [`gammaPDF`](gammaPDF.md) · [`geometricPMF`](geometricPMF.md) · [`jsDivergence`](jsDivergence.md)
 <!-- END GENERATED -->
+
+Exponential density `PDF(x; lambda) = lambda * exp(-lambda * x)` for `x >= 0`.
+
+## Details
+
+- `lambda` is the rate (positive); a Float64Array maps element-wise.
+
+## Examples
+
+### Basic Examples
+
+```ts
+exponentialPDF(1, 1); // => 0.36787944117144233
+```
+
+## See Also
+
+{exponentialCDF@api-bindings} integrates it; {exprnd@named-distributions} draws waits.

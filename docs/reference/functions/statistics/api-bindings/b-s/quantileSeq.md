@@ -17,3 +17,21 @@ quantileSeq(...args: unknown[]): unknown
 
 **See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`mad`](mad.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md)
 <!-- END GENERATED -->
+
+Quantiles of a sample at one or more probabilities.
+
+## Details
+
+- `quantileSeq(data, p)` takes a probability or a list of them and returns one value or a list; the mathjs factory carries the interpolated and the sorted-subset conventions of the typed dispatch.
+
+## Examples
+
+### Basic Examples
+
+```ts
+quantileSeq([1, 2, 3, 4, 5], [0.25, 0.5]); // => [2, 3]
+```
+
+## See Also
+
+{median@api-bindings} is the 0.5 case; {parallelStatQuantile@parallel-summaries} is the worker form.

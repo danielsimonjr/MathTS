@@ -17,3 +17,22 @@ gamma(...args: unknown[]): unknown
 
 **See Also:** [`corr`](corr.md) · [`kldivergence`](kldivergence.md) · [`mad`](mad.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)
 <!-- END GENERATED -->
+
+Gamma function `Gamma(x)` of the mathjs factory surface.
+
+## Details
+
+- `gamma(x)` evaluates the gamma function; it is the same function object the functions package exports, bound here into the statistics factory scope together with `factorial` and `bernoulli`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+gamma(2.5); // => 1.3293403881791372
+gamma(5); // => 24
+```
+
+## See Also
+
+{gammaPDF@api-bindings} builds a density on it; [`factorial`](../../counting/b-s/factorial.md) is the integer lattice.

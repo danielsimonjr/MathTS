@@ -20,3 +20,22 @@ gammaPDF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`bernoulliPMF`](bernoulliPMF.md) · [`betaPDF`](betaPDF.md) · [`binomialPMF`](binomialPMF.md) · [`entropy`](entropy.md) · [`exponentialCDF`](exponentialCDF.md) · [`exponentialPDF`](exponentialPDF.md) · [`geometricPMF`](geometricPMF.md) · [`jsDivergence`](jsDivergence.md)
 <!-- END GENERATED -->
+
+Gamma density with the positional third parameter reading as the rate.
+
+## Details
+
+- Signatures: `gammaPDF(x, shape)` (rate 1), `gammaPDF(x, shape, rate)` and SciPy-style `gammaPDF(x, shape, { scale })`; a Float64Array maps element-wise.
+- Both parameters must be positive and finite.
+
+## Examples
+
+### Basic Examples
+
+```ts
+gammaPDF(1, 2); // => 0.36787944117144233
+```
+
+## See Also
+
+{gamrnd@named-distributions} draws; {gppdf@named-distributions} tails it.

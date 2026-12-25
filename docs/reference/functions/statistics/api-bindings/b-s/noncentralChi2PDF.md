@@ -18,3 +18,22 @@ noncentralChi2PDF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`bernoulliPMF`](bernoulliPMF.md) · [`betaPDF`](betaPDF.md) · [`binomialPMF`](binomialPMF.md) · [`entropy`](entropy.md) · [`exponentialCDF`](exponentialCDF.md) · [`exponentialPDF`](exponentialPDF.md) · [`gammaPDF`](gammaPDF.md) · [`geometricPMF`](geometricPMF.md)
 <!-- END GENERATED -->
+
+Noncentral chi-squared density `f(x; k, lambda)`.
+
+## Details
+
+- The Poisson mixture of central densities is summed in logarithms from its largest term, and large arguments use the uniform expansion of the Bessel function, so a large non-centrality `lambda` neither underflows nor truncates the sum.
+- `df` must be positive, `ncp` non-negative; `x <= 0` gives 0.
+
+## Examples
+
+### Basic Examples
+
+```ts
+noncentralChi2PDF(1, 2, 1); // => 0.23287980379682038
+```
+
+## See Also
+
+{ncx2inv@named-distributions} inverts the same law; {studentTPDF@api-bindings} is the t form.

@@ -18,3 +18,21 @@ exponentialCDF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`bernoulliPMF`](bernoulliPMF.md) · [`betaPDF`](betaPDF.md) · [`binomialPMF`](binomialPMF.md) · [`entropy`](entropy.md) · [`exponentialPDF`](exponentialPDF.md) · [`gammaPDF`](gammaPDF.md) · [`geometricPMF`](geometricPMF.md) · [`jsDivergence`](jsDivergence.md)
 <!-- END GENERATED -->
+
+Exponential cumulative probability `P(X <= x) = 1 - exp(-lambda * x)`.
+
+## Details
+
+- `lambda` is the rate (positive); a Float64Array maps element-wise.
+
+## Examples
+
+### Basic Examples
+
+```ts
+exponentialCDF(1, 1); // => 0.6321205588285577
+```
+
+## See Also
+
+{exponentialPDF@api-bindings} is the density; {reliabilityDist@process-distributions} builds systems of such lifetimes.

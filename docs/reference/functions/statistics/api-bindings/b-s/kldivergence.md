@@ -17,3 +17,21 @@ kldivergence(...args: unknown[]): unknown
 
 **See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`mad`](mad.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)
 <!-- END GENERATED -->
+
+Kullback-Leibler divergence `D(P || Q)` of two discrete distributions.
+
+## Details
+
+- `kldivergence(P, Q)` takes two probability vectors of equal length; the base is the natural logarithm, so the unit is the nat.
+
+## Examples
+
+### Basic Examples
+
+```ts
+kldivergence([0.5, 0.5], [0.9, 0.1]); // => 0.5108256237659907
+```
+
+## See Also
+
+{jsDivergence@api-bindings} is the symmetric form; {entropy@api-bindings} is the self-divergence.

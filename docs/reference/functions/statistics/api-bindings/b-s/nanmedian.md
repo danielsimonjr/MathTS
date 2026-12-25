@@ -17,3 +17,27 @@ nanmedian(x: NumericVectorInput | number[][], dim?: number): number | number[]
 ```
 
 <!-- END GENERATED -->
+
+Median with NaN omitted (`numpy.nanmedian`).
+
+## Details
+
+- `nanmedian(x, options)` reads `axis`, `keepdims`, `where`, `dtype` and `out` as `median` does, and reduces along `dim` when given; an all-NaN slice gives NaN.
+
+## Examples
+
+### Basic Examples
+
+```ts
+nanmedian(
+  [
+    [1, NaN],
+    [3, 4],
+  ],
+  { axis: 1, keepdims: true }
+); // => [[1], [3.5]]
+```
+
+## See Also
+
+{median@api-bindings} keeps the NaNs in the order statistic.

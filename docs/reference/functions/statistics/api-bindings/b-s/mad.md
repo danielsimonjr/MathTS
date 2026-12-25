@@ -23,3 +23,21 @@ mad(first: number, ...rest: number[]): number
 
 **See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`median`](median.md) · [`mode`](mode.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)
 <!-- END GENERATED -->
+
+Median absolute deviation about the median.
+
+## Details
+
+- `mad(a)` computes the median of `|x - median(x)|` over a flat sample or a matrix.
+
+## Examples
+
+### Basic Examples
+
+```ts
+mad([1, 2, 3, 4]); // => 1
+```
+
+## See Also
+
+{median@api-bindings} centers it; {ksdensity@smoothed-densities} uses the same scale rule.

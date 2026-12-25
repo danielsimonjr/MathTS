@@ -23,3 +23,21 @@ mode<T extends Fraction | BigNumber | Complex | bigint>(first: T, ...rest: T[]):
 
 **See Also:** [`corr`](corr.md) · [`gamma`](gamma.md) · [`kldivergence`](kldivergence.md) · [`mad`](mad.md) · [`median`](median.md) · [`prod`](prod.md) · [`quantileSeq`](quantileSeq.md)
 <!-- END GENERATED -->
+
+Most frequent value(s) of a sample.
+
+## Details
+
+- `mode(a)` returns one mode or several (an array when ties exist); options extend it with an `opts` object.
+
+## Examples
+
+### Basic Examples
+
+```ts
+mode([1, 2, 2, 3]); // => [2]
+```
+
+## See Also
+
+{median@api-bindings} needs an order instead of counts; {parallelStatMode@parallel-summaries} is the worker form.

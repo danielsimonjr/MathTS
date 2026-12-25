@@ -18,3 +18,21 @@ poissonPMF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`bernoulliPMF`](bernoulliPMF.md) · [`betaPDF`](betaPDF.md) · [`binomialPMF`](binomialPMF.md) · [`entropy`](entropy.md) · [`exponentialCDF`](exponentialCDF.md) · [`exponentialPDF`](exponentialPDF.md) · [`gammaPDF`](gammaPDF.md) · [`geometricPMF`](geometricPMF.md)
 <!-- END GENERATED -->
+
+Poisson mass `PMF(k; lambda) = exp(-lambda) lambda^k / k!`.
+
+## Details
+
+- `lambda` is the expected count (positive); the computation runs in logarithms, so large `k` or `lambda` neither underflow nor overflow. A Float64Array of counts maps element-wise.
+
+## Examples
+
+### Basic Examples
+
+```ts
+poissonPMF(3, 2.5); // => 0.21376301724973648
+```
+
+## See Also
+
+{binomialPMF@api-bindings} is the finite form; `PoissonProcess` (not a public export) is its process.

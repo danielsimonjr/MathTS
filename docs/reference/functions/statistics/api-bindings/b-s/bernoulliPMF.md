@@ -18,3 +18,21 @@ bernoulliPMF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`betaPDF`](betaPDF.md) · [`binomialPMF`](binomialPMF.md) · [`entropy`](entropy.md) · [`exponentialCDF`](exponentialCDF.md) · [`exponentialPDF`](exponentialPDF.md) · [`gammaPDF`](gammaPDF.md) · [`geometricPMF`](geometricPMF.md) · [`jsDivergence`](jsDivergence.md)
 <!-- END GENERATED -->
+
+Bernoulli mass: `p` at `k = 1` and `1 - p` at `k = 0`.
+
+## Details
+
+- `k` is the outcome (0 or 1) and `p` the success probability in [0, 1]; a Float64Array of outcomes maps element-wise.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bernoulliPMF(1, 0.7); // => 0.7
+```
+
+## See Also
+
+{geometricPMF@api-bindings} repeats the trials; [`bernoulli`](../../counting/b-s/bernoulli.md) gives the numbers of the family.

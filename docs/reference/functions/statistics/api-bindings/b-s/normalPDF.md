@@ -20,3 +20,23 @@ normalPDF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`bernoulliPMF`](bernoulliPMF.md) · [`betaPDF`](betaPDF.md) · [`binomialPMF`](binomialPMF.md) · [`entropy`](entropy.md) · [`exponentialCDF`](exponentialCDF.md) · [`exponentialPDF`](exponentialPDF.md) · [`gammaPDF`](gammaPDF.md) · [`geometricPMF`](geometricPMF.md)
 <!-- END GENERATED -->
+
+Normal (Gaussian) density `PDF(x; mu, sigma)` with `mu = 0` and `sigma = 1` by default.
+
+## Details
+
+- Signatures: `normalPDF(x)`, `normalPDF(x, mu, sigma)`; a Float64Array maps element-wise, with the normalizing constant evaluated per element for a scalar call.
+- `sigma` must be positive; a `NaN` `x` gives `NaN`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+normalPDF(0); // => 0.3989422804014327
+normalPDF(1, 0, 2); // => 0.17603266338214976
+```
+
+## See Also
+
+{normalCDF@api-bindings} integrates it; {normrnd@named-distributions} draws from the law.
