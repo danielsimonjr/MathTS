@@ -16,3 +16,34 @@ qmr(A: SparseOperatorInput, b: readonly number[], opts?: QmrOptions): SparseKryl
 
 **See Also:** [`bicg`](../a-b/bicg.md) · [`bicgstabl`](../a-b/bicgstabl.md) · [`cgs`](../c-1/cgs.md) · [`gcrotmk`](../g-i/gcrotmk.md) · [`lgmres`](../j-l/lgmres.md) · [`lsmr`](../j-l/lsmr.md) · [`lsqr`](../j-l/lsqr.md) · [`pcg`](../p-1/pcg.md)
 <!-- END GENERATED -->
+
+Solve a square system with the quasi-minimal-residual method.
+
+## Details
+
+- `qmr(A, b, opts?)` runs two-sided Lanczos biorthogonalization QMR; like `bicg` it needs the adjoint action (`opts.rmatvec` for callback operators), and it returns `{ x, iterations, converged, residual }`.
+- Options match the shared Krylov set plus the split preconditioners `opts.M1` and `opts.M2`.
+
+## Options
+
+- `opts.M1`, `opts.M2` — split preconditioner factors.
+- `opts.tol`, `opts.maxIter`, `opts.x0`, `opts.preconditioner`, `opts.rmatvec` — shared Krylov options; see [`pcg`](../p-1/pcg.md).
+
+## Examples
+
+### Basic Examples
+
+```ts
+qmr(
+  [
+    [4, 1],
+    [1, 3],
+  ],
+  [1, 2],
+  { tol: 1e-12 }
+).x[0]; // => 0.09090909090909091
+```
+
+## See Also
+
+[`bicg`](../a-b/bicg.md) is the related two-sided method, and `tfqmr` removes the transpose need.

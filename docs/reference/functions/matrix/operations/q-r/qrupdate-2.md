@@ -16,3 +16,29 @@ qrupdate(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Floa
 
 **See Also:** [`luFactor`](../j-l/luFactor.md) · [`lu_factor`](../j-l/lu_factor.md) · [`planerot`](../p-2/planerot.md) · [`qrDelete`](qrDelete.md) · [`qrInsert`](qrInsert.md) · [`qrUpdate`](qrUpdate.md) · [`qr_delete`](qr_delete.md) · [`qr_insert`](qr_insert.md)
 <!-- END GENERATED -->
+
+Lower-case spelling of `qrUpdate`.
+
+## Details
+
+- `qrupdate(Q, R, u, v)` is identical to [`qrUpdate`](qrUpdate.md); see that page for details.
+
+## Options
+
+- The options of [`qrUpdate`](qrUpdate.md) apply unchanged.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const { Q, R } = qr([
+  [1, 2],
+  [3, 4],
+]);
+typeof qrupdate(Q, R, [1, 0], [0, 1]).Q; // => 'object'
+```
+
+## See Also
+
+[`qrUpdate`](qrUpdate.md) is the camel-case spelling.

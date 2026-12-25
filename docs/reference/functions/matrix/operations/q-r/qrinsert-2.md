@@ -16,3 +16,29 @@ qrinsert(Q: LinalgMatrixInput, R: LinalgMatrixInput, u: readonly number[] | Floa
 
 **See Also:** [`luFactor`](../j-l/luFactor.md) · [`lu_factor`](../j-l/lu_factor.md) · [`planerot`](../p-2/planerot.md) · [`qrDelete`](qrDelete.md) · [`qrInsert`](qrInsert.md) · [`qrUpdate`](qrUpdate.md) · [`qr_delete`](qr_delete.md) · [`qr_insert`](qr_insert.md)
 <!-- END GENERATED -->
+
+Lower-case spelling of `qrInsert`.
+
+## Details
+
+- `qrinsert(Q, R, u, k, which?)` is identical to [`qrInsert`](qrInsert.md); see that page for details.
+
+## Options
+
+- The options of [`qrInsert`](qrInsert.md) apply unchanged.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const { Q, R } = qr([
+  [1, 2],
+  [3, 4],
+]);
+qrinsert(Q, R, [5, 6], 1).R.length; // => 3
+```
+
+## See Also
+
+[`qrInsert`](qrInsert.md) is the camel-case spelling.

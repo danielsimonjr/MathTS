@@ -16,3 +16,29 @@ qrdelete(Q: LinalgMatrixInput, R: LinalgMatrixInput, k: number, p?: number, whic
 
 **See Also:** [`luFactor`](../j-l/luFactor.md) · [`lu_factor`](../j-l/lu_factor.md) · [`planerot`](../p-2/planerot.md) · [`qrDelete`](qrDelete.md) · [`qrInsert`](qrInsert.md) · [`qrUpdate`](qrUpdate.md) · [`qr_delete`](qr_delete.md) · [`qr_insert`](qr_insert.md)
 <!-- END GENERATED -->
+
+Lower-case spelling of `qrDelete`.
+
+## Details
+
+- `qrdelete(Q, R, k, p?, which?)` is identical to [`qrDelete`](qrDelete.md); see that page for details.
+
+## Options
+
+- The options of [`qrDelete`](qrDelete.md) apply unchanged.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const { Q, R } = qr([
+  [1, 2],
+  [3, 4],
+]);
+qrdelete(Q, R, 0).R.length; // => 1
+```
+
+## See Also
+
+[`qrDelete`](qrDelete.md) is the camel-case spelling.

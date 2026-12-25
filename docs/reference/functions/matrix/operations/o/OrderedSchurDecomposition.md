@@ -17,3 +17,33 @@ OrderedSchurDecomposition(A: LinalgMatrixInput, order?: SchurOrder): OrderedSchu
 
 **See Also:** [`EigenvalueDecomposition`](../e-f/EigenvalueDecomposition.md)
 <!-- END GENERATED -->
+
+Schur form with the eigenvalues in a requested order.
+
+## Details
+
+- `OrderedSchurDecomposition(A, order?)` returns `{ Q, T }` with `A = Q·T·Qᵀ` and `T` quasi upper triangular, the eigenvalues ordered by the request: `'DecreasingAbs'` (default), `'IncreasingAbs'`, `'DecreasingRe'`, `'IncreasingRe'`, or a test function whose passing eigenvalues come first.
+- A complex conjugate pair stays together as a 2 × 2 diagonal block; the reorder runs through `ordschur` block swaps after the base Schur form.
+- With the pair input `[A, B]` the result is the ordered generalized Schur form `{ Q, S, P, T }` for an invertible `B`.
+
+## Options
+
+- `order` — one of the four names (default `'DecreasingAbs'`) or a boolean test on the eigenvalue.
+
+## Examples
+
+### Basic Examples
+
+```ts
+OrderedSchurDecomposition(
+  [
+    [1, 2],
+    [0, 3],
+  ],
+  'DecreasingRe'
+).T[0][0]; // => 3
+```
+
+## See Also
+
+[`ordschur`](ordschur.md) reorders an existing pair, and `rsf2csf` converts the real form to the complex one.
