@@ -16,3 +16,34 @@ norm1(x: unknown): number | Unit
 
 **See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`cond1`](../c-1/cond1.md)
 <!-- END GENERATED -->
+
+1-norm of a vector or matrix.
+
+## Details
+
+- `norm1(x)` returns the sum of absolute values for a vector and the maximum absolute column sum for a matrix; a `Unit` input keeps its unit.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+norm1([1, -2, 3]); // => 6
+```
+
+### Scope
+
+```ts
+norm1([
+  [1, -2],
+  [3, 4],
+]); // => 6
+```
+
+## See Also
+
+[`norme`](norme.md), [`normi`](normi.md), and `norm` in the `functions` package give the other orders.
