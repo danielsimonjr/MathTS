@@ -266,6 +266,13 @@
         "docs/reference/functions/statistics/descriptive-measures/d-h"
       ]
     },
+    "d-s": {
+      "reason": "First-letter page buckets of two reference categories: docs/reference/functions/expression/scalar-tree/d-s and docs/reference/functions/gpu/(root)/d-s bucket the same letter range of different categories (#3020 waves 3 and 7).",
+      "paths": [
+        "docs/reference/functions/expression/scalar-tree/d-s",
+        "docs/reference/functions/gpu/(root)/d-s"
+      ]
+    },
     "data": {
       "reason": "Each parity report keeps its own data.",
       "paths": [
