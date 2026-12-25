@@ -1,0 +1,3 @@
+### Fixed
+
+- **Function-page detail links (#3020):** a name whose per-function page sits in more than one category (the wave-7 `core/types` and `core/type-guards` pages page-package-root records whose names an earlier-wave page already carries, for example `bignumber`, `isBigNumber`, `isComplex`, `isFraction`) linked every `docs/api/API.md` row of that name to the package docs page. The ambiguity now resolves to the page whose inventory record carries the `functionsExport` surface — the page the earlier wave authored — so the rows of `functions`, `compat` and `numbers` keep their per-function reference links.

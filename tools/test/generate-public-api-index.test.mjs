@@ -190,6 +190,43 @@ test('buildPageIndexMap indexes a nested workspace package and its basename', ()
   }
 });
 
+test('a plain-name ambiguity resolves to the functionsExport page, not the package docs page', () => {
+  // Wave 7 pages a package-root record (`core/types` `isBigNumber`) whose name an earlier
+  // wave already paged elsewhere (`core/factory-substrate`): the plain-name key stops being
+  // unique, and the row must keep its reference link instead of demoting to the package
+  // docs page (#3020).
+  const root = mkdtempSync(join(tmpdir(), 'api-pages-'));
+  try {
+    mkdirSync(join(root, 'core/factory-substrate'), { recursive: true });
+    mkdirSync(join(root, 'core/types'), { recursive: true });
+    writeFileSync(
+      join(root, 'core/factory-substrate/index.md'),
+      '# factory-substrate\n\n- [`isBigNumber`](c-r/isBigNumber.md)\n'
+    );
+    writeFileSync(
+      join(root, 'core/types/index.md'),
+      '# types\n\n- [`isBigNumber`](g-l/isBigNumber.md)\n'
+    );
+    const pageIndex = buildPageIndexMap(root);
+    const recordSurfaces = new Map([
+      ['core|factory-substrate|isBigNumber', { surfaces: { functionsExport: true } }],
+      ['core|types|isBigNumber', { surfaces: { functionsExport: false } }],
+    ]);
+    assert.equal(
+      pageHref('compat', 'factories', 'isBigNumber', pageIndex, 'compat.md', recordSurfaces),
+      '../reference/functions/core/factory-substrate/c-r/isBigNumber.md',
+      'the earlier-wave functionsExport page wins the ambiguity'
+    );
+    // Without the surfaces map the ambiguity stays unresolved (the pre-change behavior).
+    assert.equal(
+      pageHref('compat', 'factories', 'isBigNumber', pageIndex, 'compat.md'),
+      'compat.md'
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 /** One fixed assembled-data object for the renderer tests. */
 function onePackageData() {
   return {

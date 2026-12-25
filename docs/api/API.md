@@ -1940,7 +1940,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 - [`codataUncertainty`](../reference/functions/core/factory-substrate/c-r/codataUncertainty.md) · function · `(name: string): number | undefined`
 - [`importFactory`](functions.md) · alias · `(typed: TypedFunction, _load: (factory: FactoryFunction) => unknown, math: MathNamespace, importedFactories: Record<string, FactoryFunction>, instantiateFactory?: (resolve: () => unknown, factory?: FactoryFunction) => unknown, includeFac...`
-- [`isBigNumber`](functions.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
+- [`isBigNumber`](../reference/functions/core/factory-substrate/c-r/isBigNumber.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
 - [`isIndex`](../reference/functions/core/factory-substrate/c-r/isIndex.md) · type-guard · `(x: unknown): x is Index`
 - [`isRange`](../reference/functions/core/factory-substrate/c-r/isRange.md) · type-guard · `(x: unknown): x is Range & RangeInterface`
 - [`isUnit`](../reference/functions/core/factory-substrate/c-r/isUnit.md) · type-guard · `(x: unknown): x is Unit`
@@ -6423,7 +6423,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`isConditionalNode`](../reference/functions/core/type-guards/i-1/isConditionalNode.md) · type-guard · `(x: unknown): x is ConditionalNode`
 - [`isConstantNode`](../reference/functions/core/type-guards/i-1/isConstantNode.md) · type-guard · `(x: unknown): x is ConstantNode`
 - [`isDate`](../reference/functions/core/type-guards/i-1/isDate.md) · type-guard · `(x: unknown): x is Date`
-- [`isFraction`](functions.md) · type-guard · `(x: unknown): x is Fraction`
+- [`isFraction`](../reference/functions/core/type-guards/i-1/isFraction.md) · type-guard · `(x: unknown): x is Fraction`
 - [`isFunction`](../reference/functions/core/type-guards/i-1/isFunction.md) · type-guard · `(x: unknown): x is (...args: unknown[]) => unknown`
 - [`isFunctionAssignmentNode`](../reference/functions/core/type-guards/i-1/isFunctionAssignmentNode.md) · type-guard · `(x: unknown): x is FunctionAssignmentNode`
 - [`isFunctionNode`](../reference/functions/core/type-guards/i-1/isFunctionNode.md) · type-guard · `(x: unknown): x is FunctionNode`
@@ -8578,7 +8578,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`FRACTION_ONE`](compat.md) · constant
 - [`FRACTION_ZERO`](compat.md) · constant
 - [`I`](compat.md) · constant
-- [`isFraction`](compat.md) · type-guard · `(value: unknown): value is CompatFractionValue`
+- [`isFraction`](../reference/functions/core/type-guards/i-1/isFraction.md) · type-guard · `(value: unknown): value is CompatFractionValue`
 - [`matrix`](../reference/functions/functions/factories/m-r/matrix.md) · alias · `(format?: MatrixStorageFormat): CollectionMatrix`
 - [`solveODE`](../reference/functions/functions/factories/s-t/solveODE.md) · alias · `(...args: unknown[]): unknown`
 - [`sparse`](../reference/functions/functions/factories/s-t/sparse.md) · alias · `(data: DenseMatrix | SparseMatrix, datatype?: undefined): SparseMatrix`
@@ -8675,7 +8675,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`bernoulliDependencies`](compat.md) · constant
 - [`bigint`](../reference/functions/functions/factories/a-c/bigint.md) · alias · `(x: DenseMatrix | SparseMatrix | BridgeMatrix): BigintMatrix`
 - [`bigintDependencies`](compat.md) · constant
-- [`bignumber`](compat.md) · function · `(value: readonly unknown[]): MathArray<CompatBigNumberInstance>`
+- [`bignumber`](../reference/functions/functions/factories/a-c/bignumber.md) · function · `(value: readonly unknown[]): MathArray<CompatBigNumberInstance>`
 - [`bignumberDependencies`](compat.md) · constant
 - [`BigNumberDependencies`](compat.md) · constant
 - [`binDependencies`](compat.md) · constant
@@ -8896,7 +8896,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`isBoundedDependencies`](compat.md) · constant
 - [`isChain`](../reference/functions/core/type-guards/i-1/isChain.md) · alias · `(x: unknown): x is Chain`
 - [`isCollection`](../reference/functions/functions/matrix-functions/i-t/isCollection.md) · alias · `(value: unknown): boolean`
-- [`isComplex`](compat.md) · alias · `(x: unknown): x is Complex`
+- [`isComplex`](../reference/functions/functions/shared/i/isComplex.md) · alias · `(x: unknown): x is Complex`
 - [`isComplex_`](compat.md) · type-guard · `(x: unknown) => x is Complex`
 - [`isConditionalNode`](../reference/functions/core/type-guards/i-1/isConditionalNode.md) · alias · `(value: unknown): value is CompatConditionalNode<MathNode, MathNode, MathNode>`
 - [`isConstantNode`](../reference/functions/core/type-guards/i-1/isConstantNode.md) · alias · `(x: unknown): x is ConstantNode`
@@ -9252,7 +9252,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### factory-substrate (1)
 
-- [`isBigNumber`](compat.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
+- [`isBigNumber`](../reference/functions/core/factory-substrate/c-r/isBigNumber.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
 
 ### fraction (3)
 
@@ -11990,11 +11990,11 @@ Root exports: 45. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### factories (1)
 
-- [`bignumber`](numbers.md) · function · `(x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber`
+- [`bignumber`](../reference/functions/functions/factories/a-c/bignumber.md) · function · `(x?: number | string | bigint | boolean | null | CoreBigNumber | CoreFraction): CoreBigNumber`
 
 ### factory-substrate (1)
 
-- [`isBigNumber`](numbers.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
+- [`isBigNumber`](../reference/functions/core/factory-substrate/c-r/isBigNumber.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
 
 ### numeric (19)
 
@@ -12020,11 +12020,11 @@ Root exports: 45. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### shared (1)
 
-- [`isComplex`](numbers.md) · type-guard · `(x: unknown): x is Complex`
+- [`isComplex`](../reference/functions/functions/shared/i/isComplex.md) · type-guard · `(x: unknown): x is Complex`
 
 ### type-guards (1)
 
-- [`isFraction`](numbers.md) · type-guard · `(x: unknown): x is Fraction`
+- [`isFraction`](../reference/functions/core/type-guards/i-1/isFraction.md) · type-guard · `(x: unknown): x is Fraction`
 
 ## @danielsimonjr/mathts-parser
 

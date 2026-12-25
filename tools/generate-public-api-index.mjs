@@ -253,10 +253,32 @@ export function docPageFallbackNames(docText) {
   return [...names].sort((a, b) => a.localeCompare(b));
 }
 
-/** Markdown link for the export name: its function page, or the package docs page. */
-export function pageHref(pkgKey, category, name, pageIndex, docPage) {
+/**
+ * Markdown link for the export name: its function page, or the package docs page.
+ *
+ * A name with page in two pairs (a later wave pages the same name its package root) resolves
+ * the plain-name ambiguity to the page whose inventory record carries the `functionsExport`
+ * surface: that is the page the earlier wave authored for the name's functions export, and
+ * the package-root-only page would demote the row to the package docs page. When the
+ * surface filter leaves zero or several candidates, the link falls back to the package
+ * docs page, exactly as when no page holds the name.
+ *
+ * @param {Map} pageIndex - From {@link buildPageIndexMap}; reads its optional `all` map when set.
+ * @param {Map} [recordSurfaces] - Optional `${package}|${category}|${name}` → record map, from
+ *   the committed inventory; only its `surfaces.functionsExport` flags are read. When it is not
+ *   given, a plain-name ambiguity stays unresolved (the package docs page link).
+ */
+export function pageHref(pkgKey, category, name, pageIndex, docPage, recordSurfaces) {
   const rel = pageIndex.get(`${pkgKey}|${category}|${name}`) ?? pageIndex.get(name);
   if (rel) return `../reference/functions/${rel}`;
+  const candidates = pageIndex.all?.get(name) ?? [];
+  if (candidates.length > 1 && recordSurfaces) {
+    const preferred = candidates.filter((entry) => {
+      const path = entry.key;
+      return recordSurfaces.get(path)?.surfaces?.functionsExport === true;
+    });
+    if (preferred.length === 1) return `../reference/functions/${preferred[0].page}`;
+  }
   return docPage ?? '';
 }
 
@@ -265,6 +287,12 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage) {
  * `<pkg>|<cat>|<name>`, by the workspace-basename spelling of `<pkg>` and, at the plain-name
  * key, by a page whose name is unique across the whole pages root (an export name with a
  * single page anywhere links it).
+ *
+ * The map also carries an `all` property: a plain name → the list of
+ * `{ key, page }` occurrences of the name across the whole pages root, each `key` the
+ * `<pkg>|<cat>|<name>` page key and `page` the page path relative to `pagesRoot`. This
+ * is the ambiguity list that {@link pageHref} tie-breaks against the record surfaces,
+ * and it is independent of the unique-name assignment above.
  *
  * A page path is `<package>/<category>/index.md`. `<package>` is the record's workspace
  * directory, which is two segments for the `packages/typed-function` workspace, so the
@@ -275,6 +303,7 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage) {
  */
 export function buildPageIndexMap(pagesRoot) {
   const map = new Map();
+  const all = new Map(); // plain name → { key, page } occurrences across the whole root
   const counts = new Map(); // plain name → number of pages that carry it
   const walk = (dir, rel) => {
     for (const ent of readdirSync(dir, { withFileTypes: true })) {
@@ -291,6 +320,8 @@ export function buildPageIndexMap(pagesRoot) {
           if (!m) continue;
           const name = m[1];
           const target = m[2];
+          if (!all.has(name)) all.set(name, []);
+          all.get(name).push({ key: `${pkg}|${cat}|${name}`, page: `${rel}/${target}` });
           for (const key of new Set([pkg, basename(pkg)])) {
             map.set(`${key}|${cat}|${name}`, `${rel}/${target}`);
           }
@@ -307,6 +338,7 @@ export function buildPageIndexMap(pagesRoot) {
       }
     }
   }
+  map.all = all;
   return map;
 }
 
@@ -461,7 +493,16 @@ function pickRecord(records, pkgKey) {
  * sorted and every fact comes from the built namespaces, the manifests, the committed
  * inventory or the committed function pages.
  */
-async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl }) {
+async function buildData({
+  rows,
+  npmNameToKey,
+  pageIndex,
+  inventory,
+  recordSurfaces,
+  mods,
+  ref,
+  repoUrl,
+}) {
   const packages = [];
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
@@ -478,7 +519,7 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
         name,
         kind,
         summary,
-        href: pageHref(pkgKey, category, name, pageIndex, row.docPage),
+        href: pageHref(pkgKey, category, name, pageIndex, row.docPage, recordSurfaces),
       });
     }
     const categories = [...byCategory.entries()]
@@ -823,7 +864,22 @@ export async function assembleData(flags) {
 
   const pageIndex = buildPageIndexMap(pagesRoot);
   const inventory = loadInventory(inventoryPath);
-  const data = await buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl });
+  const recordSurfaces = new Map();
+  for (const records of inventory.fallback.values()) {
+    for (const rec of records) {
+      recordSurfaces.set(`${rec.package}|${rec.category}|${rec.name}`, rec);
+    }
+  }
+  const data = await buildData({
+    rows,
+    npmNameToKey,
+    pageIndex,
+    inventory,
+    recordSurfaces,
+    mods,
+    ref,
+    repoUrl,
+  });
 
   // Attach the site-relative hrefs the HTML renderer needs alongside the md ones.
   for (const pkg of data.packages) {
