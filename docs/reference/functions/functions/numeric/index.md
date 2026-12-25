@@ -69,15 +69,17 @@ Generated index of every function in this category. See
 - [`conicOptimization`](c-1/conicOptimization.md)
 - [`convexOptimization`](c-1/convexOptimization.md)
 - [`cosm`](c-1/cosm.md)
+- [`createMesh`](c-1/createMesh.md)
+- [`createSpace`](c-1/createSpace.md)
 - [`csape`](c-1/csape.md)
 - [`csapi`](c-1/csapi.md)
 - [`csaps`](c-1/csaps.md)
 - [`cscvn`](c-1/cscvn.md)
-- [`cubature`](c-1/cubature.md)
-- [`cumulativeSimpson`](c-1/cumulativeSimpson.md)
 
 ## c-2
 
+- [`cubature`](c-2/cubature.md)
+- [`cumulativeSimpson`](c-2/cumulativeSimpson.md)
 - [`curveFit`](c-2/curveFit.md)
 
 ## d

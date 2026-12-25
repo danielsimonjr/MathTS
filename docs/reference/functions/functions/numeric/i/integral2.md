@@ -36,4 +36,4 @@ integral2((x, y) => x + y, 0, 1, 0, 1).value; // => 0.999999999999994
 
 ## See Also
 
-[`integral3`](integral3.md) adds a third level, [`dblquad`](../d/dblquad.md) is the SciPy-ordered form, and [`cubature`](../c-1/cubature.md) handles N-D boxes directly.
+[`integral3`](integral3.md) adds a third level, [`dblquad`](../d/dblquad.md) is the SciPy-ordered form, and [`cubature`](../c-2/cubature.md) handles N-D boxes directly.

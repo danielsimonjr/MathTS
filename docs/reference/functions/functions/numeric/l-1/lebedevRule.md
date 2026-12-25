@@ -35,4 +35,4 @@ lebedevRule(3).weights.reduce((a, b) => a + b, 0); // => 12.566370614359178
 
 ## See Also
 
-`sphericalDesign`-style rules of the geometry package cover point sets, and [`cubature`](../c-1/cubature.md) boxes the general N-D case.
+`sphericalDesign`-style rules of the geometry package cover point sets, and [`cubature`](../c-2/cubature.md) boxes the general N-D case.

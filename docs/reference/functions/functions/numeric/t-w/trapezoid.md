@@ -16,7 +16,7 @@ trapezoid(y: NDNumericInput, xOrDxOrOpts?: NDNumericInput | number | SampleInteg
 trapezoid(y: NDNumericInput, xOrDxOrOpts?: NDNumericInput | number | SampleIntegralOptions, opts?: { axis?: number }): NDNumericArray
 ```
 
-**See Also:** [`cumulativeSimpson`](../c-1/cumulativeSimpson.md) · [`romb`](../r-1/romb.md) · [`simpsonSamples`](../s-1/simpsonSamples.md)
+**See Also:** [`cumulativeSimpson`](../c-2/cumulativeSimpson.md) · [`romb`](../r-1/romb.md) · [`simpsonSamples`](../s-1/simpsonSamples.md)
 <!-- END GENERATED -->
 
 Trapezoidal rule on samples (SciPy `trapezoid`).
