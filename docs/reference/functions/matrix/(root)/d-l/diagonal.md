@@ -14,6 +14,7 @@
 diagonal(...args: unknown[]): unknown
 ```
 
+**See Also:** [`log`](log.md)
 <!-- END GENERATED -->
 
 Extract the diagonal of a matrix, or of each matrix in a stack (NumPy `linalg.diagonal`).

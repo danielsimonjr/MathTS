@@ -18,33 +18,42 @@ chol(A: LinalgMatrixInput, triangle?: CholeskyTriangle): number[][] | DenseMatri
 **See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md)
 <!-- END GENERATED -->
 
-The one-triangle Cholesky factor of a symmetric positive-definite matrix.
+MATLAB-style Cholesky factor of a symmetric positive-definite matrix.
 
 ## Details
 
-- `chol(A, triangle)` returns the upper factor `U` by default: `Uᵀ · U = A`. Pass `'lower'` to get the lower factor `L` with `L · Lᵀ = A`.
-- `chol(A)` returns a plain nested array; it returns a `DenseMatrix` when `A` is a `DenseMatrix`.
-- `chol` factors through [`cholesky`](../../bridge/c/cholesky.md) and throws when `A` is not symmetric positive definite.
+- `chol(A)` returns the upper-triangular factor `R` with `Rᵀ R = A` (MATLAB's default); `chol(A, 'lower')` returns the lower factor `L` with `L Lᵀ = A`.
+- A `DenseMatrix` input gives a `DenseMatrix` factor; any other accepted matrix input (nested arrays, a packed square `Float64Array`, a `{ data, rows, cols }` descriptor) gives `number[][]`.
+- A non-positive-definite input throws; the non-throwing variant with a `flag` is `cholFlag` (not on this package root, but in the same module).
+- The triangle argument must be exactly `'upper'` or `'lower'`; anything else throws a `TypeError`.
 
 ## Examples
 
-### Basic Examples
+Basic Examples
 
 ```ts
-chol([
-  [4, 12, -16],
-  [12, 37, -43],
-  [-16, -43, 98],
-]); // => [[2, 6, -8], [0, 1, 5], [0, 0, 3]]
 chol(
-  [
-    [25, 15],
-    [15, 18],
-  ],
+  parallelMatrix([
+    [4, 0],
+    [0, 9],
+  ])
+).toArray(); // => [[2, 0], [0, 3]]
+chol(
+  parallelMatrix([
+    [4, 0],
+    [0, 9],
+  ]),
   'lower'
-); // => [[5, 0], [3, 3]]
+).toArray(); // => [[2, 0], [0, 3]]
+chol(
+  parallelMatrix([
+    [4, 0],
+    [0, 9],
+  ]),
+  'upper'
+).toArray(); // => [[2, 0], [0, 3]]
 ```
 
 ## See Also
 
-[`cholesky`](../../bridge/c/cholesky.md) returns both factors, and [`choleskyBanded`](choleskyBanded.md) factors a banded matrix.
+[`eig`](../e/eig.md), [`mpower`](../m/mpower.md), [`luSolve`](../l/luSolve.md).

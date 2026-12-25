@@ -17,23 +17,24 @@ isTensorBoxLike(x: unknown): x is TensorBoxLike
 **See Also:** [`registerPageTensorBoxer`](../q-r/registerPageTensorBoxer.md)
 <!-- END GENERATED -->
 
-Test for a duck-typed `Tensor` input of the page-wise operations.
+Type guard for the duck-typed `Tensor` shape (`shape` plus `data` or `toArray`).
 
 ## Details
 
-- `isTensorBoxLike(x)` is `true` for the object shape the batched and page-wise functions read: a non-array `shape` array plus a `data` buffer or a `toArray` method.
-- The test is structural, so the guard accepts a `Tensor` from `@danielsimonjr/mathts-tensor` without importing it, and it rejects a plain array and a `DenseMatrix`.
-- The batched kernels read their inputs through this guard and wrap every `Tensor` output back as `Tensor` through the boxer that [`registerPageTensorBoxer`](../q-r/registerPageTensorBoxer.md) holds.
+- `true` for any non-array object with an array `shape` and a `data` or `toArray` field — the minimal surface a tensor needs so the batched and page-wise operations can share it without a package dependency.
+- A `DenseMatrix` and a plain array are `false` on purpose: the batched operations keep their own branches for those.
+- When `@danielsimonjr/mathts-tensor` loads, it registers its constructor through [`registerPageTensorBoxer`](../q-r/registerPageTensorBoxer.md), so a `Tensor` input also resolves back to a `Tensor` output.
 
 ## Examples
 
-### Basic Examples
+Basic Examples
 
 ```ts
-isTensorBoxLike({ shape: [2, 2], data: new Float64Array(4) }); // => true
-isTensorBoxLike([[1, 2]]); // => false
+isTensorBoxLike({ shape: [2, 2], data: Float64Array.of(1, 2, 3, 4) }); // => true
+isTensorBoxLike(parallelMatrix([[1]])); // => false
+isTensorBoxLike([[1]]); // => false
 ```
 
 ## See Also
 
-[`registerPageTensorBoxer`](../q-r/registerPageTensorBoxer.md) holds the constructor the boxing path calls.
+[`registerPageTensorBoxer`](../q-r/registerPageTensorBoxer.md), [`isPackedMatrixDescriptor`](isPackedMatrixDescriptor.md), [`isNativeMatrix`](../../types/a-t/isNativeMatrix.md).

@@ -16,30 +16,48 @@ condest(input: DenseMatrix | SparseMatrix, p?: number): number
 
 <!-- END GENERATED -->
 
-A 1-norm condition-number estimate of a square matrix that never forms the inverse.
+Estimate the 1-norm condition number of a square matrix.
 
 ## Details
 
-- `condest(A)` returns an estimate of `‖A‖₁ · ‖A⁻¹‖₁` by Hager's power iteration (the Higham refinement): it applies `A⁻¹` and `A⁻ᵀ` to vectors through the LU factors of [`lu`](../../../functions/cas/j-l/lu.md), so each application costs O(n²) instead of an O(n³) inverse or SVD.
-- The result is a lower-bound estimate, typically within a small factor of the true 1-norm condition number, not the exact value.
-- `p` must be `1` (the default); any other value throws.
-- `A` may be a `DenseMatrix` or a `SparseMatrix`; a sparse input is densified first and must stay within the solver's element limit. `condest` throws for a non-square matrix and returns `0` for an empty one.
+- Hager/Higham power-iteration estimate of `‖A‖₁ · ‖A⁻¹‖₁`. It applies `A⁻¹` and `A⁻ᵀ` through the LU factors of `lu`, never forms `A⁻¹`, and usually returns a close lower bound — not the exact value that a full SVD condition number gives.
+- `p` must be `1` (the default); any other norm order throws, because only the 1-norm estimator is implemented.
+- A non-square input throws a square-matrix error; a singular input returns `Infinity`.
+- The input is scaled into a safe exponent window before the Householder and back-substitution steps, so the estimate covers very small and very large magnitudes.
 
 ## Examples
 
-### Basic Examples
+Basic Examples
 
 ```ts
-condest([
-  [2, 0],
-  [0, 1],
-]); // => 2
-condest([
-  [2, 1],
-  [1, 1],
-]); // => 9
+condest(
+  parallelMatrix([
+    [1, 0],
+    [0, 1],
+  ])
+); // => 1
+condest(
+  parallelMatrix([
+    [4, 0],
+    [0, 2],
+  ])
+); // => 2
+(() => {
+  try {
+    condest(
+      parallelMatrix([
+        [1, 2],
+        [3, 4],
+        [5, 6],
+      ])
+    );
+    return 'ok';
+  } catch (e) {
+    return /square/.test(e.message);
+  }
+})(); // => true
 ```
 
 ## See Also
 
-[`cond`](../../../functions/typed/c-3/cond.md) computes the exact condition number, and [`lu`](../../../functions/cas/j-l/lu.md) gives the factors the estimator reuses.
+[`luSolve`](../l/luSolve.md), [`eig`](../e/eig.md).

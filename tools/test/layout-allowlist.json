@@ -249,13 +249,12 @@
       ]
     },
     "d": {
-      "reason": "The single-letter bucket \"d\" recurs under six categories: docs/reference/functions/matrix/(root)/d, docs/reference/functions/functions/control/d, docs/reference/functions/functions/graph/d, docs/reference/functions/functions/numeric/d, docs/reference/functions/functions/special/d and docs/reference/functions/functions/signal/d (#3020 waves 3 and 5).",
+      "reason": "The single-letter bucket \"d\" recurs under five categories: docs/reference/functions/functions/control/d, docs/reference/functions/functions/graph/d, docs/reference/functions/functions/numeric/d, docs/reference/functions/functions/special/d and docs/reference/functions/functions/signal/d (#3020 waves 3 and 5).",
       "paths": [
         "docs/reference/functions/functions/control/d",
         "docs/reference/functions/functions/graph/d",
         "docs/reference/functions/functions/numeric/d",
         "docs/reference/functions/functions/special/d",
-        "docs/reference/functions/matrix/(root)/d",
         "docs/reference/functions/matrix/operations/d"
       ]
     },
@@ -521,13 +520,6 @@
         "docs/reference/functions/statistics/descriptive-measures/i-l",
         "docs/reference/functions/functions/factories/i-l",
         "docs/reference/functions/functions/wasm/i-l"
-      ]
-    },
-    "i-t": {
-      "reason": "Letter-range bucket folder shared by two categories: docs/reference/functions/matrix/types/i-t and docs/reference/functions/functions/matrix-functions/i-t hold the same letter range of different packages' pages (#3020 wave 6).",
-      "paths": [
-        "docs/reference/functions/matrix/types/i-t",
-        "docs/reference/functions/functions/matrix-functions/i-t"
       ]
     },
     "integer": {
@@ -1355,7 +1347,8 @@
       "reason": "The generated reference pages bucket a category's functions by first letter, so the `t` bucket recurs under two categories: trigonometry/trig-dispatch and functions/signal (#3020 wave 5).",
       "paths": [
         "docs/reference/functions/trigonometry/trig-dispatch/t",
-        "docs/reference/functions/functions/signal/t"
+        "docs/reference/functions/functions/signal/t",
+        "docs/reference/functions/matrix/(root)/t"
       ]
     },
     "z": {
@@ -1439,7 +1432,7 @@
       ]
     },
     "o": {
-      "reason": "Wave 6 of issue #3020 adds the typed function pages and the matrix/operations reference pages; their first-letter bucket folders reuse the shared directory key.",
+      "reason": "Wave 6 of issue #3020 adds the typed function pages; their first-letter bucket folders reuse the shared directory key. The matrix/operations bucket left at wave 7 (#3020).",
       "paths": [
         "docs/reference/functions/functions/typed/o",
         "docs/reference/functions/functions/numeric/o"
@@ -1450,7 +1443,8 @@
       "paths": [
         "docs/reference/functions/functions/typed/p-1",
         "docs/reference/functions/functions/signal/p-1",
-        "docs/reference/functions/matrix/operations/p-1"
+        "docs/reference/functions/matrix/operations/p-1",
+        "docs/reference/functions/matrix/(root)/p-1"
       ]
     },
     "p-2": {
@@ -1458,7 +1452,8 @@
       "paths": [
         "docs/reference/functions/functions/typed/p-2",
         "docs/reference/functions/functions/signal/p-2",
-        "docs/reference/functions/matrix/operations/p-2"
+        "docs/reference/functions/matrix/operations/p-2",
+        "docs/reference/functions/matrix/(root)/p-2"
       ]
     },
     "q-r": {
@@ -1819,6 +1814,13 @@
       "reason": "Core carries its error framework beside its pages: core/src/error, core/tests/error and docs/reference/functions/core/error (#3020 wave 7).",
       "paths": ["core/src/error", "core/tests/error", "docs/reference/functions/core/error"]
     },
+    "c-i": {
+      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/core/error/c-i and docs/reference/functions/matrix/backends/c-i hold the same letter range of different categories (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/core/error/c-i",
+        "docs/reference/functions/matrix/backends/c-i"
+      ]
+    },
     "function-registry": {
       "reason": "Core carries its function registry beside its pages: core/src/function-registry, core/tests/function-registry and docs/reference/functions/core/function-registry (#3020 wave 7).",
       "paths": [
@@ -1840,6 +1842,31 @@
         "docs/reference/functions/core/numeric/r-t",
         "docs/reference/functions/functions/numbertheory/r-t"
       ]
+    },
+    "a-t": {
+      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/statistics/matlab-procedures/a-t and docs/reference/functions/matrix/types/a-t hold the same letter range of different categories (#3020 waves 6 and 7).",
+      "paths": [
+        "docs/reference/functions/statistics/matlab-procedures/a-t",
+        "docs/reference/functions/matrix/types/a-t"
+      ]
+    },
+    "d-l": {
+      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/functions/ml/d-l and docs/reference/functions/matrix/(root)/d-l hold the same letter range of different categories (#3020 waves 6 and 7).",
+      "paths": [
+        "docs/reference/functions/functions/ml/d-l",
+        "docs/reference/functions/matrix/(root)/d-l"
+      ]
+    },
+    "f-h": {
+      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/functions/numbertheory/f-h and docs/reference/functions/matrix/operations/f-h hold the same letter range of different categories (#3020 waves 6 and 7).",
+      "paths": [
+        "docs/reference/functions/functions/numbertheory/f-h",
+        "docs/reference/functions/matrix/operations/f-h"
+      ]
+    },
+    "backends": {
+      "reason": "The reference pages of the matrix backends (docs/reference/functions/matrix/backends) and the package source (matrix/src/backends, mirrored by matrix/tests/backends) carry the same folder name; the two location classes hold different content (#3020 wave 7).",
+      "paths": ["docs/reference/functions/matrix/backends", "matrix/src/backends"]
     }
   },
   "baseline": {},

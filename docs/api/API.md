@@ -380,7 +380,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### (root) (30)
 
-- [`diagonal`](<../reference/functions/matrix/(root)/d/diagonal.md>) · function · `(...args: unknown[]): unknown`
+- [`diagonal`](<../reference/functions/matrix/(root)/d-l/diagonal.md>) · function · `(...args: unknown[]): unknown`
 - [`disableGpu`](<../reference/functions/gpu/(root)/d-s/disableGpu.md>) · function · `(): void`
 - [`enableGpu`](<../reference/functions/gpu/(root)/d-s/enableGpu.md>) · function · `(): void`
 - [`GPU_MIN_ELEMENTS`](functions.md) · constant
@@ -471,7 +471,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`larger`](../reference/functions/arithmetic/arith-dispatch/a-l/larger.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`largerEq`](../reference/functions/arithmetic/arith-dispatch/a-l/largerEq.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`lcm`](../reference/functions/arithmetic/arith-dispatch/a-l/lcm.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
-- [`log`](functions.md) · alias · `(a: number): number | Complex`
+- [`log`](<../reference/functions/matrix/(root)/d-l/log.md>) · alias · `(a: number): number | Complex`
 - [`log10`](../reference/functions/arithmetic/arith-dispatch/a-l/log10.md) · function · `(a: number): number | Complex`
 - [`log1p`](../reference/functions/arithmetic/arith-dispatch/a-l/log1p.md) · function · `(args_0: BigNumber): BigNumber | Complex`
 - [`log2`](../reference/functions/arithmetic/arith-dispatch/a-l/log2.md) · function · `(args_0: BigNumber): BigNumber | Complex`
@@ -7354,8 +7354,8 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`isMixedMagnitude`](../reference/functions/core/types/g-l/isMixedMagnitude.md) · type-guard · `(value: unknown): value is MixedMagnitudeValue`
 - [`isQuantityArray`](../reference/functions/core/types/g-l/isQuantityArray.md) · type-guard · `(value: unknown): value is QuantityArrayValue`
 - [`isQuantityVariable`](../reference/functions/core/types/g-l/isQuantityVariable.md) · type-guard · `(value: unknown): value is QuantityVariableValue`
-- [`issparse`](../reference/functions/matrix/types/i-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
-- [`isspmatrix`](../reference/functions/matrix/types/i-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`issparse`](../reference/functions/matrix/types/a-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`isspmatrix`](../reference/functions/matrix/types/a-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
 - [`isVectorAround`](../reference/functions/core/types/g-l/isVectorAround.md) · type-guard · `(value: unknown): value is VectorAroundValue`
 - [`kibi`](functions.md) · constant
 - [`kilo`](functions.md) · constant
@@ -7408,13 +7408,13 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`TargetUnits`](../reference/functions/core/types/r-u/TargetUnits.md) · function · `(spec: string | UnitInstance): TargetUnitsSpec`
 - [`tebi`](functions.md) · constant
 - [`tera`](functions.md) · constant
-- [`tobsr`](../reference/functions/matrix/types/i-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
-- [`tocoo`](../reference/functions/matrix/types/i-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
-- [`tocsc`](../reference/functions/matrix/types/i-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
-- [`tocsr`](../reference/functions/matrix/types/i-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
-- [`todia`](../reference/functions/matrix/types/i-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
-- [`todok`](../reference/functions/matrix/types/i-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
-- [`tolil`](../reference/functions/matrix/types/i-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
+- [`tobsr`](../reference/functions/matrix/types/a-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
+- [`tocoo`](../reference/functions/matrix/types/a-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
+- [`tocsc`](../reference/functions/matrix/types/a-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
+- [`tocsr`](../reference/functions/matrix/types/a-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
+- [`todia`](../reference/functions/matrix/types/a-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
+- [`todok`](../reference/functions/matrix/types/a-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
+- [`tolil`](../reference/functions/matrix/types/a-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
 - [`ton_TNT`](functions.md) · constant
 - [`toSI`](../reference/functions/core/types/r-u/toSI.md) · function · `(value: UnitInstance | string): UnitInstance`
 - [`toUnitSystem`](../reference/functions/core/types/r-u/toUnitSystem.md) · function · `(value: UnitInstance | string, systemName: string): UnitInstance`
@@ -7538,7 +7538,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`destroyGlobalGPU`](<../reference/functions/gpu/(root)/d-s/destroyGlobalGPU.md>) · function
 - [`detectGPUCapabilities`](<../reference/functions/gpu/(root)/d-s/detectGPUCapabilities.md>) · function
 - [`diag`](../reference/functions/functions/factories/d-h/diag.md) · function · `(...args: unknown[]): unknown`
-- [`diagonal`](<../reference/functions/matrix/(root)/d/diagonal.md>) · function · `(...args: unknown[]): unknown`
+- [`diagonal`](<../reference/functions/matrix/(root)/d-l/diagonal.md>) · function · `(...args: unknown[]): unknown`
 - [`divide`](../reference/functions/arithmetic/arith-dispatch/a-l/divide.md) · function · `(...args: unknown[]): unknown`
 - [`dotMultiply`](../reference/functions/functions/factories/d-h/dotMultiply.md) · function · `(...args: unknown[]): unknown`
 - [`exp`](../reference/functions/arithmetic/arith-dispatch/a-l/exp.md) · function · `(...args: unknown[]): unknown`
@@ -7547,54 +7547,54 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`GPUContext`](matrix.md) · class
 - [`hasWebGPU`](<../reference/functions/gpu/(root)/d-s/hasWebGPU.md>) · function
 - [`identity`](../reference/functions/functions/factories/i-l/identity.md) · function · `(...args: unknown[]): unknown`
-- [`initializeParallelMatrix`](matrix.md) · function · `(): Promise<void>`
-- [`log`](matrix.md) · function · `(...args: unknown[]): unknown`
+- [`initializeParallelMatrix`](<../reference/functions/matrix/(root)/d-l/initializeParallelMatrix.md>) · function · `(): Promise<void>`
+- [`log`](<../reference/functions/matrix/(root)/d-l/log.md>) · function · `(...args: unknown[]): unknown`
 - [`max`](../reference/functions/arithmetic/arith-dispatch/m-s/max.md) · function · `(...args: unknown[]): unknown`
 - [`mean`](../reference/functions/arithmetic/arith-dispatch/m-s/mean.md) · function · `(...args: unknown[]): unknown`
 - [`min`](../reference/functions/arithmetic/arith-dispatch/m-s/min.md) · function · `(...args: unknown[]): unknown`
 - [`multiply`](../reference/functions/arithmetic/arith-dispatch/m-s/multiply.md) · function · `(...args: unknown[]): unknown`
 - [`norm`](../reference/functions/arithmetic/arith-dispatch/m-s/norm.md) · function · `(...args: unknown[]): unknown`
 - [`ones`](../reference/functions/functions/factories/m-r/ones.md) · function · `(...args: unknown[]): unknown`
-- [`parallelDiag`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelDotMultiply`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelIdentity`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrix`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixAbs`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixAdd`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixColumn`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixCos`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixDiagonal`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixDistance`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixDivide`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixDot`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixExp`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixHistogram`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixLog`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMatvec`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMax`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMean`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMin`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixMultiply`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixNorm`](matrix.md) · function · `(...args: unknown[]): unknown`
+- [`parallelDiag`](<../reference/functions/matrix/(root)/p-1/parallelDiag.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelDotMultiply`](<../reference/functions/matrix/(root)/p-1/parallelDotMultiply.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelIdentity`](<../reference/functions/matrix/(root)/p-1/parallelIdentity.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrix`](<../reference/functions/matrix/(root)/p-1/parallelMatrix.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixAbs`](<../reference/functions/matrix/(root)/p-1/parallelMatrixAbs.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixAdd`](<../reference/functions/matrix/(root)/p-1/parallelMatrixAdd.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixColumn`](<../reference/functions/matrix/(root)/p-1/parallelMatrixColumn.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixCos`](<../reference/functions/matrix/(root)/p-1/parallelMatrixCos.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixDiagonal`](<../reference/functions/matrix/(root)/p-1/parallelMatrixDiagonal.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixDistance`](<../reference/functions/matrix/(root)/p-1/parallelMatrixDistance.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixDivide`](<../reference/functions/matrix/(root)/p-1/parallelMatrixDivide.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixDot`](<../reference/functions/matrix/(root)/p-1/parallelMatrixDot.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixExp`](<../reference/functions/matrix/(root)/p-1/parallelMatrixExp.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixHistogram`](<../reference/functions/matrix/(root)/p-1/parallelMatrixHistogram.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixLog`](<../reference/functions/matrix/(root)/p-1/parallelMatrixLog.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMatvec`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMatvec.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMax`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMax.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMean`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMean.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMin`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMin.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixMultiply`](<../reference/functions/matrix/(root)/p-1/parallelMatrixMultiply.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixNorm`](<../reference/functions/matrix/(root)/p-1/parallelMatrixNorm.md>) · function · `(...args: unknown[]): unknown`
 - [`parallelMatrixOperations`](matrix.md) · constant
-- [`parallelMatrixOuter`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixRow`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSin`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSize`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSqrt`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSquare`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixStd`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSubset`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSubtract`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixSum`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixTan`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixTrace`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixTranspose`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelMatrixVariance`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelOnes`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelRandom`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelUnaryMinus`](matrix.md) · function · `(...args: unknown[]): unknown`
-- [`parallelZeros`](matrix.md) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixOuter`](<../reference/functions/matrix/(root)/p-1/parallelMatrixOuter.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixRow`](<../reference/functions/matrix/(root)/p-1/parallelMatrixRow.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSin`](<../reference/functions/matrix/(root)/p-1/parallelMatrixSin.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSize`](<../reference/functions/matrix/(root)/p-1/parallelMatrixSize.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSqrt`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSqrt.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSquare`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSquare.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixStd`](<../reference/functions/matrix/(root)/p-2/parallelMatrixStd.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSubset`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSubset.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSubtract`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSubtract.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixSum`](<../reference/functions/matrix/(root)/p-2/parallelMatrixSum.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixTan`](<../reference/functions/matrix/(root)/p-2/parallelMatrixTan.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixTrace`](<../reference/functions/matrix/(root)/p-2/parallelMatrixTrace.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixTranspose`](<../reference/functions/matrix/(root)/p-2/parallelMatrixTranspose.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelMatrixVariance`](<../reference/functions/matrix/(root)/p-2/parallelMatrixVariance.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelOnes`](<../reference/functions/matrix/(root)/p-2/parallelOnes.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelRandom`](<../reference/functions/matrix/(root)/p-2/parallelRandom.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelUnaryMinus`](<../reference/functions/matrix/(root)/p-2/parallelUnaryMinus.md>) · function · `(...args: unknown[]): unknown`
+- [`parallelZeros`](<../reference/functions/matrix/(root)/p-2/parallelZeros.md>) · function · `(...args: unknown[]): unknown`
 - [`pow`](../reference/functions/arithmetic/arith-dispatch/m-s/pow.md) · function · `(...args: unknown[]): unknown`
 - [`random`](../reference/functions/statistics/random-variables/p-s/random.md) · function · `(...args: unknown[]): unknown`
 - [`row`](../reference/functions/functions/factories/m-r/row.md) · function · `(...args: unknown[]): unknown`
@@ -7605,7 +7605,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`subset`](../reference/functions/functions/factories/s-t/subset.md) · function · `(...args: unknown[]): unknown`
 - [`subtract`](../reference/functions/arithmetic/arith-dispatch/m-s/subtract.md) · function · `(...args: unknown[]): unknown`
 - [`sum`](../reference/functions/arithmetic/arith-dispatch/m-s/sum.md) · function · `(...args: unknown[]): unknown`
-- [`terminateParallelMatrix`](matrix.md) · function · `(): Promise<void>`
+- [`terminateParallelMatrix`](<../reference/functions/matrix/(root)/t/terminateParallelMatrix.md>) · function · `(): Promise<void>`
 - [`trace`](../reference/functions/functions/factories/s-t/trace.md) · function · `(...args: unknown[]): unknown`
 - [`transpose`](../reference/functions/arithmetic/arith-dispatch/t-v/transpose.md) · function · `(...args: unknown[]): unknown`
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · function · `(...args: unknown[]): unknown`
@@ -7619,25 +7619,25 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`BackendRegistry`](matrix.md) · class · `new (): BackendRegistry`
 - [`BatchExecutor`](matrix.md) · class · `new (context: GPUContext, shaders: ShaderManager, bufferPool: BufferPool, options?: BatchOptions)`
 - [`BUILTIN_SHADERS`](matrix.md) · constant
-- [`clearFeatureCache`](matrix.md) · function · `(): void`
-- [`createBackendManager`](matrix.md) · function · `(hints?: ExtendedBackendHints): BackendManager`
-- [`createGPUMatrixBackend`](matrix.md) · function · `(config?: GPUMatrixBackendConfig): GPUMatrixBackend`
-- [`createParallelBackend`](matrix.md) · function · `(config?: ParallelBackendConfig): ParallelBackend`
-- [`createSyncManager`](matrix.md) · function · `(context: GPUContext, bufferPool: BufferPool, strategy?: SyncStrategy): SyncManager`
-- [`createWASMBackend`](matrix.md) · function · `(config?: WASMBackendConfig): WASMBackend`
+- [`clearFeatureCache`](../reference/functions/matrix/backends/c-i/clearFeatureCache.md) · function · `(): void`
+- [`createBackendManager`](../reference/functions/matrix/backends/c-i/createBackendManager.md) · function · `(hints?: ExtendedBackendHints): BackendManager`
+- [`createGPUMatrixBackend`](../reference/functions/matrix/backends/c-i/createGPUMatrixBackend.md) · function · `(config?: GPUMatrixBackendConfig): GPUMatrixBackend`
+- [`createParallelBackend`](../reference/functions/matrix/backends/c-i/createParallelBackend.md) · function · `(config?: ParallelBackendConfig): ParallelBackend`
+- [`createSyncManager`](../reference/functions/matrix/backends/c-i/createSyncManager.md) · function · `(context: GPUContext, bufferPool: BufferPool, strategy?: SyncStrategy): SyncManager`
+- [`createWASMBackend`](../reference/functions/matrix/backends/c-i/createWASMBackend.md) · function · `(config?: WASMBackendConfig): WASMBackend`
 - [`DEFAULT_BACKEND_HINTS`](matrix.md) · constant
 - [`DEFAULT_EXTENDED_HINTS`](matrix.md) · constant
-- [`destroyGlobalGPUBackend`](matrix.md) · function · `(): void`
-- [`detectWasmFeatures`](matrix.md) · function · `(): Promise<WasmFeatures>`
-- [`getCachedFeatures`](matrix.md) · function · `(): WasmFeatures | null`
-- [`getGlobalGPUBackend`](matrix.md) · function · `(): GPUBackend`
+- [`destroyGlobalGPUBackend`](../reference/functions/matrix/backends/c-i/destroyGlobalGPUBackend.md) · function · `(): void`
+- [`detectWasmFeatures`](../reference/functions/matrix/backends/c-i/detectWasmFeatures.md) · function · `(): Promise<WasmFeatures>`
+- [`getCachedFeatures`](../reference/functions/matrix/backends/c-i/getCachedFeatures.md) · function · `(): WasmFeatures | null`
+- [`getGlobalGPUBackend`](../reference/functions/matrix/backends/c-i/getGlobalGPUBackend.md) · function · `(): GPUBackend`
 - [`GPUBackend`](matrix.md) · class · `new (options?: GPUBackendOptions)`
 - [`gpuMatrixBackend`](matrix.md) · constant
 - [`GPUMatrixBackend`](matrix.md) · class · `new (config?: GPUMatrixBackendConfig)`
-- [`initializeGlobalGPUBackend`](matrix.md) · function · `(options?: GPUBackendOptions): Promise<boolean>`
-- [`isAtomicsAvailable`](matrix.md) · function · `(): boolean`
-- [`isSharedMemoryAvailable`](matrix.md) · function · `(): boolean`
-- [`isWasmAvailable`](matrix.md) · function · `(): boolean`
+- [`initializeGlobalGPUBackend`](../reference/functions/matrix/backends/c-i/initializeGlobalGPUBackend.md) · function · `(options?: GPUBackendOptions): Promise<boolean>`
+- [`isAtomicsAvailable`](../reference/functions/matrix/backends/c-i/isAtomicsAvailable.md) · function · `(): boolean`
+- [`isSharedMemoryAvailable`](../reference/functions/matrix/backends/c-i/isSharedMemoryAvailable.md) · function · `(): boolean`
+- [`isWasmAvailable`](../reference/functions/matrix/backends/c-i/isWasmAvailable.md) · function · `(): boolean`
 - [`jsBackend`](matrix.md) · constant
 - [`JSBackend`](matrix.md) · class · `new (): JSBackend`
 - [`parallelBackend`](matrix.md) · constant
@@ -7991,7 +7991,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 ### types (23)
 
-- [`assertDenseMatrixSize`](matrix.md) · function · `(rows: number, cols: number): void`
+- [`assertDenseMatrixSize`](../reference/functions/matrix/types/a-t/assertDenseMatrixSize.md) · function · `(rows: number, cols: number): void`
 - [`BsrMatrix`](matrix.md) · class · `new (rows: number, cols: number, blocksize: [number, number], data: Float64Array | number[] | ReadonlyArray<ReadonlyArray<readonly number[]>>, indices: Int32Array | number[], indptr: Int32Array | number[])`
 - [`CooMatrix`](matrix.md) · class · `new (rows: number, cols: number, row: Int32Array | number[], col: Int32Array | number[], data: Float64Array | number[])`
 - [`CscMatrix`](matrix.md) · class · `new (rows: number, cols: number, data: Float64Array | number[], indices: Int32Array | number[], indptr: Int32Array | number[])`
@@ -8001,19 +8001,19 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`DokMatrix`](matrix.md) · class · `new (rows: number, cols: number, entries?: Iterable<{ row: number; col: number; value: number; }>)`
 - [`isDenseMatrix`](../reference/functions/functions/matrix-functions/i-t/isDenseMatrix.md) · type-guard · `(value: unknown): value is DenseMatrix`
 - [`isMatrix`](../reference/functions/functions/matrix-functions/i-t/isMatrix.md) · type-guard · `<T = number>(value: unknown): value is Matrix<T>`
-- [`isNativeMatrix`](matrix.md) · type-guard · `(value: unknown): value is Matrix<number>`
-- [`issparse`](../reference/functions/matrix/types/i-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`isNativeMatrix`](../reference/functions/matrix/types/a-t/isNativeMatrix.md) · type-guard · `(value: unknown): value is Matrix<number>`
+- [`issparse`](../reference/functions/matrix/types/a-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
 - [`isSparseMatrix`](../reference/functions/functions/matrix-functions/i-t/isSparseMatrix.md) · type-guard · `(value: unknown): value is SparseMatrix`
-- [`isspmatrix`](../reference/functions/matrix/types/i-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`isspmatrix`](../reference/functions/matrix/types/a-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
 - [`LilMatrix`](matrix.md) · class · `new (rows: number, cols: number)`
 - [`Matrix`](matrix.md) · class · `new <T = number>(): Matrix<T>`
-- [`tobsr`](../reference/functions/matrix/types/i-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
-- [`tocoo`](../reference/functions/matrix/types/i-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
-- [`tocsc`](../reference/functions/matrix/types/i-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
-- [`tocsr`](../reference/functions/matrix/types/i-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
-- [`todia`](../reference/functions/matrix/types/i-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
-- [`todok`](../reference/functions/matrix/types/i-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
-- [`tolil`](../reference/functions/matrix/types/i-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
+- [`tobsr`](../reference/functions/matrix/types/a-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
+- [`tocoo`](../reference/functions/matrix/types/a-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
+- [`tocsc`](../reference/functions/matrix/types/a-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
+- [`tocsr`](../reference/functions/matrix/types/a-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
+- [`todia`](../reference/functions/matrix/types/a-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
+- [`todok`](../reference/functions/matrix/types/a-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
+- [`tolil`](../reference/functions/matrix/types/a-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
 
 ## @danielsimonjr/mathts-gpu
 
@@ -8962,7 +8962,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`LN10Dependencies`](compat.md) · constant
 - [`LN2`](compat.md) · constant
 - [`LN2Dependencies`](compat.md) · constant
-- [`log`](compat.md) · alias · `(a: number): number | Complex`
+- [`log`](<../reference/functions/matrix/(root)/d-l/log.md>) · alias · `(a: number): number | Complex`
 - [`log10`](../reference/functions/arithmetic/arith-dispatch/a-l/log10.md) · alias · `(a: number): number | Complex`
 - [`log10Dependencies`](compat.md) · constant
 - [`LOG10E`](compat.md) · constant
@@ -9880,7 +9880,7 @@ Root exports: 127. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 - [`larger`](../reference/functions/arithmetic/arith-dispatch/a-l/larger.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`largerEq`](../reference/functions/arithmetic/arith-dispatch/a-l/largerEq.md) · function · `(args_0: BigNumber, args_1: BigNumber): boolean`
 - [`lcm`](../reference/functions/arithmetic/arith-dispatch/a-l/lcm.md) · function · `(args_0: BigNumber, args_1: BigNumber): BigNumber`
-- [`log`](arithmetic.md) · alias · `(a: number): number | Complex`
+- [`log`](<../reference/functions/matrix/(root)/d-l/log.md>) · alias · `(a: number): number | Complex`
 - [`log10`](../reference/functions/arithmetic/arith-dispatch/a-l/log10.md) · function · `(a: number): number | Complex`
 - [`log1p`](../reference/functions/arithmetic/arith-dispatch/a-l/log1p.md) · function · `(args_0: BigNumber): BigNumber | Complex`
 - [`log2`](../reference/functions/arithmetic/arith-dispatch/a-l/log2.md) · function · `(args_0: BigNumber): BigNumber | Complex`
@@ -12079,7 +12079,7 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 - [`condest`](../reference/functions/matrix/operations/c-2/condest.md) · function
 - [`DenseMatrix`](linalg.md) · class
-- [`diagonal`](<../reference/functions/matrix/(root)/d/diagonal.md>) · function · `(...args: unknown[]): unknown`
+- [`diagonal`](<../reference/functions/matrix/(root)/d-l/diagonal.md>) · function · `(...args: unknown[]): unknown`
 - [`eigvalsWasm`](../reference/functions/matrix/operations/e/eigvalsWasm.md) · function
 - [`eigWasm`](../reference/functions/matrix/operations/e/eigWasm.md) · function
 - [`lq`](../reference/functions/matrix/operations/l/lq.md) · function
@@ -12429,16 +12429,16 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`CsrMatrix`](linalg.md) · class · `new (rows: number, cols: number, data: Float64Array | number[], indices: Int32Array | number[], indptr: Int32Array | number[])`
 - [`DiaMatrix`](linalg.md) · class · `new (rows: number, cols: number, data: ReadonlyArray<Float64Array | readonly number[]>, offsets: Int32Array | readonly number[])`
 - [`DokMatrix`](linalg.md) · class · `new (rows: number, cols: number, entries?: Iterable<{ row: number; col: number; value: number; }>)`
-- [`issparse`](../reference/functions/matrix/types/i-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
-- [`isspmatrix`](../reference/functions/matrix/types/i-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`issparse`](../reference/functions/matrix/types/a-t/issparse.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
+- [`isspmatrix`](../reference/functions/matrix/types/a-t/isspmatrix.md) · type-guard · `(value: unknown): value is AnySparseMatrix`
 - [`LilMatrix`](linalg.md) · class · `new (rows: number, cols: number)`
-- [`tobsr`](../reference/functions/matrix/types/i-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
-- [`tocoo`](../reference/functions/matrix/types/i-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
-- [`tocsc`](../reference/functions/matrix/types/i-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
-- [`tocsr`](../reference/functions/matrix/types/i-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
-- [`todia`](../reference/functions/matrix/types/i-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
-- [`todok`](../reference/functions/matrix/types/i-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
-- [`tolil`](../reference/functions/matrix/types/i-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
+- [`tobsr`](../reference/functions/matrix/types/a-t/tobsr.md) · function · `(input: SparseMatrixInput, blocksize?: [number, number]): BsrMatrix`
+- [`tocoo`](../reference/functions/matrix/types/a-t/tocoo.md) · function · `(input: SparseMatrixInput): CooMatrix`
+- [`tocsc`](../reference/functions/matrix/types/a-t/tocsc.md) · function · `(input: SparseMatrixInput): CscMatrix`
+- [`tocsr`](../reference/functions/matrix/types/a-t/tocsr.md) · function · `(input: SparseMatrixInput): CsrMatrix`
+- [`todia`](../reference/functions/matrix/types/a-t/todia.md) · function · `(input: SparseMatrixInput): DiaMatrix`
+- [`todok`](../reference/functions/matrix/types/a-t/todok.md) · function · `(input: SparseMatrixInput): DokMatrix`
+- [`tolil`](../reference/functions/matrix/types/a-t/tolil.md) · function · `(input: SparseMatrixInput): LilMatrix`
 
 ## @danielsimonjr/mathts-signal
 
