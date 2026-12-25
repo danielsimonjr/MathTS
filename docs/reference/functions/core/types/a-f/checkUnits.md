@@ -14,7 +14,7 @@
 checkUnits(first: UnitInstance | string | readonly (UnitInstance | string)[], second?: UnitInstance | string | Readonly<Record<string, UnitInstance | string>>): CheckUnitsResult
 ```
 
-**See Also:** [`findUnits`](findUnits.md) · [`getUnitSystem`](../g-l/getUnitSystem.md) · [`newUnitSystem`](../m-q/newUnitSystem.md) · [`prepareUnitAxis`](../m-q/prepareUnitAxis.md) · [`removeUnit`](../r-u/removeUnit.md) · [`removeUnitSystem`](../r-u/removeUnitSystem.md) · [`separateUnits`](../r-u/separateUnits.md) · [`setUnitSystem`](../r-u/setUnitSystem.md)
+**See Also:** [`findUnits`](findUnits.md) · [`getUnitSystem`](../g-m/getUnitSystem.md) · [`newUnitSystem`](../n-r/newUnitSystem.md) · [`prepareUnitAxis`](../n-r/prepareUnitAxis.md) · [`removeUnit`](../n-r/removeUnit.md) · [`removeUnitSystem`](../n-r/removeUnitSystem.md) · [`separateUnits`](../s-v/separateUnits.md) · [`setUnitSystem`](../s-v/setUnitSystem.md)
 <!-- END GENERATED -->
 
 Check dimensional compatibility and consistency of units, unit lists, or an equation.

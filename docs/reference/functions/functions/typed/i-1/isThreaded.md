@@ -21,7 +21,7 @@ Whether a value is the [`threaded`](../t-1/threaded.md) sentinel wrapper.
 
 ## Details
 
-- [`value`](../../../core/types/v/value.md) — Value tested.
+- [`value`](../../../core/types/s-v/value.md) — Value tested.
 
 ## Examples
 

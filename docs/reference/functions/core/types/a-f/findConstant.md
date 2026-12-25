@@ -14,7 +14,7 @@
 findConstant(sub?: string | null): string[]
 ```
 
-**See Also:** [`constantPrecision`](constantPrecision.md) · [`constantUnit`](constantUnit.md) · [`convert_temperature`](convert_temperature.md) · [`find`](find.md) · [`lambda2nu`](../g-l/lambda2nu.md) · [`nu2lambda`](../m-q/nu2lambda.md) · [`value`](../v/value.md)
+**See Also:** [`constantPrecision`](constantPrecision.md) · [`constantUnit`](constantUnit.md) · [`convert_temperature`](convert_temperature.md) · [`find`](find.md) · [`lambda2nu`](../g-m/lambda2nu.md) · [`nu2lambda`](../n-r/nu2lambda.md) · [`value`](../s-v/value.md)
 <!-- END GENERATED -->
 
 Search CODATA 2022 constant keys by case-insensitive substring.

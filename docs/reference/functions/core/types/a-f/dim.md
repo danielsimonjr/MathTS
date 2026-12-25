@@ -14,24 +14,35 @@
 dim(partial: Partial<Dimensions>): Dimensions
 ```
 
-**See Also:** [`getUnitDef`](../g-l/getUnitDef.md)
+**See Also:** [`getUnitDef`](../g-m/getUnitDef.md)
 <!-- END GENERATED -->
 
-Build a `Dimensions` record from a partial spec.
+Build a Dimensions record from a partial spec.
 
 ## Details
 
-- `dim(partial)` fills each missing field of the seven SI base dimensions — `length`, `mass`, `time`, `current`, `temperature`, `amount`, `luminosity` — with 0, so every field of the result is present.
-- The result is the exact shape `Unit` reads its dimensional exponents from.
+- `dim(partial)` fills every missing field of the seven base dimensions (`length`, `mass`, `time`, `current`, `temperature`, `amount`, `luminosity`) with `0`.
+- `dim({ length: 1 })` is the dimension vector of length; `dim({})` is the dimensionless vector.
+- The result is the record the `Unit` methods read; `DIMENSIONLESS` is the frozen all-zero value.
+
+## Options
+
+- None.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-dim({ length: 1 }); // => {"length":1,"mass":0,"time":0,"current":0,"temperature":0,"amount":0,"luminosity":0}
+dim({ length: 1 }); // => { length: 1, mass: 0, time: 0, current: 0, temperature: 0, amount: 0, luminosity: 0 }
+```
+
+### Properties & Relations
+
+```ts
+dim({ mass: 2 }).mass; // => 2
 ```
 
 ## See Also
 
-[`fromSiDimensions`](fromSiDimensions.md) maps the other way, from SI dimensions to the unit vector., [`toSiDimensions`](../r-u/toSiDimensions.md) builds a `Dimensions` record from a unit exponent vector..
+[`fromSiDimensions`](fromSiDimensions.md) maps a record onto the length-10 `Unit` vector, and [`toSiDimensions`](../s-v/toSiDimensions.md) maps it back.

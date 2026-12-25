@@ -21,7 +21,7 @@ Pick the unit (with SI prefix) whose magnitude sits closest to 1.
 
 ## Details
 
-- [`value`](../../../core/types/v/value.md) — A `Unit` instance, or a `(value, notation)` pair.
+- [`value`](../../../core/types/s-v/value.md) — A `Unit` instance, or a `(value, notation)` pair.
 - Arrays and matrices pick per element.
 
 ## Examples

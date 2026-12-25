@@ -15,7 +15,7 @@ CurrencyConvert(value: CurrencyAmount, toCurrency: string, options?: CurrencyCon
 CurrencyConvert(amount: number, fromCurrency: string, toCurrency: string, options?: CurrencyConvertOptions): CurrencyAmount
 ```
 
-**See Also:** [`InflationAdjust`](../g-l/InflationAdjust.md) · [`getExchangeRates`](../g-l/getExchangeRates.md) · [`isCurrencyAmount`](../g-l/isCurrencyAmount.md) · [`money`](../m-q/money.md) · [`resetExchangeRates`](../r-u/resetExchangeRates.md) · [`setExchangeRates`](../r-u/setExchangeRates.md)
+**See Also:** [`InflationAdjust`](../g-m/InflationAdjust.md) · [`getExchangeRates`](../g-m/getExchangeRates.md) · [`isCurrencyAmount`](../g-m/isCurrencyAmount.md) · [`money`](../g-m/money.md) · [`resetExchangeRates`](../n-r/resetExchangeRates.md) · [`setExchangeRates`](../s-v/setExchangeRates.md)
 <!-- END GENERATED -->
 
 Convert a monetary amount between currencies (Wolfram `CurrencyConvert` parity).

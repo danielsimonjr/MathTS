@@ -14,7 +14,7 @@
 evaluateWithUnits(expr: string, bindings?: Readonly<Record<string, UnitInstance | number | string>>, options?: EvaluateWithUnitsOptions): UnitInstance | number
 ```
 
-**See Also:** [`symbolicUnits`](../r-u/symbolicUnits.md)
+**See Also:** [`symbolicUnits`](../s-v/symbolicUnits.md)
 <!-- END GENERATED -->
 
 Evaluate an expression with unit-carrying quantities and physical constants.

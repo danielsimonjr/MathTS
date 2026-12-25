@@ -14,7 +14,7 @@
 findUnits(query?: string | UnitInstance | Dimensions | SiDimensionVector, options?: FindUnitsOptions): string[]
 ```
 
-**See Also:** [`checkUnits`](checkUnits.md) · [`getUnitSystem`](../g-l/getUnitSystem.md) · [`newUnitSystem`](../m-q/newUnitSystem.md) · [`prepareUnitAxis`](../m-q/prepareUnitAxis.md) · [`removeUnit`](../r-u/removeUnit.md) · [`removeUnitSystem`](../r-u/removeUnitSystem.md) · [`separateUnits`](../r-u/separateUnits.md) · [`setUnitSystem`](../r-u/setUnitSystem.md)
+**See Also:** [`checkUnits`](checkUnits.md) · [`getUnitSystem`](../g-m/getUnitSystem.md) · [`newUnitSystem`](../n-r/newUnitSystem.md) · [`prepareUnitAxis`](../n-r/prepareUnitAxis.md) · [`removeUnit`](../n-r/removeUnit.md) · [`removeUnitSystem`](../n-r/removeUnitSystem.md) · [`separateUnits`](../s-v/separateUnits.md) · [`setUnitSystem`](../s-v/setUnitSystem.md)
 <!-- END GENERATED -->
 
 Find registered units matching a dimension query.

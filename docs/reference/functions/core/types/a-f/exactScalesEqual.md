@@ -21,18 +21,29 @@ Whether two exact scales are the same number.
 
 ## Details
 
-- `exactScalesEqual(a, b)` is true when `a` and `b` hold the same reduced fraction and the same nonzero irrational powers. Two zero scales compare equal whatever irrational powers they name, because zero times any irrational is still zero.
-- Powers compare by registry name and integer value, so `{ pi: 1 }` and `{ pi: 2 }` are different numbers.
+- `exactScalesEqual(a, b)` compares the reduced fractions and the irrational powers, so equality is exact — no double rounding on either side.
+- Two rational scales with equal `num` and `den` are equal whatever object holds them; the comparison is by value, not identity.
+- A zero `num` compares equal to any other zero scale (the irrational powers of a zero scale do not separate two zeros).
+
+## Options
+
+- None.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-exactScalesEqual(binaryExactScale(0.5), ratioExactScale(1, 2)); // => true
-exactScalesEqual(namedIrrationalScale('pi'), ratioExactScale(355, 113)); // => false
+exactScalesEqual(ratioExactScale(22, 7), ratioExactScale(22, 7)); // => true
+exactScalesEqual(ratioExactScale(1, 3), ratioExactScale(2, 6)); // => true
+```
+
+### Properties & Relations
+
+```ts
+exactScalesEqual(ratioExactScale(1, 3), ratioExactScale(1, 2)); // => false
 ```
 
 ## See Also
 
-[`irrationalPower`](../g-l/irrationalPower.md) reads one irrational power of a scale., [`formatExactScale`](formatExactScale.md) prints the two forms for a human check..
+[`formatExactScale`](formatExactScale.md) prints a scale for display, and [`exactScaleToNumber`](exactScaleToNumber.md) rounds two scales whose equality this test answers first.

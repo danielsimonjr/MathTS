@@ -17,23 +17,37 @@ decimalExactScale(text: string): ExactScale | null
 **See Also:** [`addExactScales`](addExactScales.md) · [`binaryExactScale`](binaryExactScale.md) · [`clearExactScaleNumberCache`](clearExactScaleNumberCache.md) · [`divideExactScales`](divideExactScales.md) · [`exactScaleNumberCacheSize`](exactScaleNumberCacheSize.md) · [`exactScaleOf`](exactScaleOf.md) · [`exactScaleToNumber`](exactScaleToNumber.md) · [`exactScalesEqual`](exactScalesEqual.md)
 <!-- END GENERATED -->
 
-The exact value of a decimal literal, as a rational scale.
+The exact value of a decimal literal.
 
 ## Details
 
-- `decimalExactScale(text)` reads `[+-]digits[.digits][e[+-]exponent]` digit for digit and returns the `ExactScale` in lowest terms with a positive denominator: `"0.0254"` is `127/5000`, and `"1.6e2"` is `160`.
-- The net decimal exponent (the written exponent minus the fractional digit count) must be a safe integer of magnitude at most 10,000; otherwise, or for any other text, the result is `null`.
+- `decimalExactScale(text)` parses a decimal literal — an optional sign, digits, an optional fraction and exponent (`'0.0254'`, `'1.602176634e-19'`) — digit for digit into an exact rational.
+- Text that is not a decimal literal returns `null`; a name like `pi` is not read here.
+- The exponent may shift the value up to 10,000 decimal places either way; larger inputs return `null` so no unbounded power of 10 is built.
+- Every nonzero result is reduced to lowest terms with a positive denominator.
+
+## Options
+
+- None.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-formatExactScale(decimalExactScale('0.0254')); // => "127/5000"
-formatExactScale(decimalExactScale('1.6e2')); // => "160"
-decimalExactScale('2*3'); // => null
+formatExactScale(decimalExactScale('0.0254')); // => '127/5000'
+formatExactScale(decimalExactScale('4')); // => '4'
+```
+
+### Properties & Relations
+
+A name parses as `null` here, because a name is not a decimal literal:
+
+```ts
+decimalExactScale('inch') === null; // => true
+decimalExactScale('-1.5e-3') !== null; // => true
 ```
 
 ## See Also
 
-[`exactScaleOf`](exactScaleOf.md) reads a finite number through its printed decimal., [`formatExactScale`](formatExactScale.md) prints a scale back as text..
+[`exactScaleOf`](exactScaleOf.md) reads a JavaScript number through its shortest round-trip decimal, and [`readScaleExpression`](../n-r/readScaleExpression.md) parses full scale expressions.

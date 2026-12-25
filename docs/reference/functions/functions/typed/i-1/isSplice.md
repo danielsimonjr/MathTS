@@ -21,7 +21,7 @@ Whether a value is the [`splice`](../s-2/splice.md) sentinel wrapper.
 
 ## Details
 
-- [`value`](../../../core/types/v/value.md) — Value tested.
+- [`value`](../../../core/types/s-v/value.md) — Value tested.
 
 ## Examples
 

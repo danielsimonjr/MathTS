@@ -54,10 +54,13 @@ const END = '<!-- END GENERATED -->';
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
  * `gpu` package root. Add a new pair to extend the pages to another category.
  *
- * Wave 7 pages the package-root surface (#3020): the unit-system categories of `core`
- * (`types` and `type-guards`) join {@link PACKAGE_ROOT_PAGED_CATEGORIES}, and the
- * `gpu/(root)` pair, which wave 6 added to the list, now pages its package-root records
- * through the same set. Add a new pair to extend the pages to another category.
+ * Wave 7 pages the package-root surface of pairs already listed here (see
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}) (#3020): the `gpu/(root)` records through the gpu
+ * rule, and the seven `core` pairs with `core/config`, `core/error`, `core/function-registry`
+ * and `core/typed-function` joining this list; `core/factory-substrate`, `core/numeric` and
+ * `core/types` already sat in it (the units wave of wave 7 pages the unit-system records of
+ * `core/types`, and the alias record `isUnitValue` of `core/type-guards` pages through the
+ * same set). Add a new pair to extend the pages to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -143,6 +146,10 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'core/config',
+  'core/error',
+  'core/function-registry',
+  'core/typed-function',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -229,17 +236,40 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Wave 7 adds the unit-system categories of `core` and
- * the `gpu` package root (#3020): the 31 exact-scale, SI-dimension and unit-table functions
- * of `core/types` and the `isUnitValue` alias of `core/type-guards` sit only on the package
- * roots of `@danielsimonjr/mathts-core` and `@danielsimonjr/mathts-units`, and the `gpu`
- * records — the gpu package ships no `functions` export — sat only on its package root. A
- * pair in this set also keeps the listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 lists the nine pairs whose records page
+ * through this set (#3020): the gpu package root, whose records are package-root-only —
+ * the gpu package ships no `functions` export — the `isUnitValue` alias of `core/type-guards`
+ * and the unit-system `core/types` records the units wave pages (the 31 exact-scale,
+ * SI-dimension and unit-table functions sit only on the package roots of
+ * `@danielsimonjr/mathts-core` and `@danielsimonjr/mathts-units`), and the seven `core`
+ * pairs that carry the package-root-only surface of `@danielsimonjr/mathts-core`. A
+ * package-root-only record of one of these pairs takes a page only when `docs/api/API.md`
+ * lists the name for the record's package root, because these pages are authored for the
+ * package-root export set.
+ * A pair in this set keeps the functions-export coverage its earlier wave gave (the five
+ * unlisted `core/factory-substrate` pages and the wave-3 type-guard records stay selected),
+ * and a wave-6 statistics pair
+ * never enters the set, so `{@link PUBLIC_API_ONLY_CATEGORIES}'s whole-record gate is
+ * unchanged.
+ *
+ * A name already paged anywhere keeps its one page: a package-root record whose name
+ * another record of any package already pages (a wave's `functionsExport` selection, for
+ * example the type guards of `core/typed-function` that `core/type-guards` and other
+ * categories page, or a functions-export record of another package such as `norm2` of
+ * `functions/typed`) is skipped. {@link selectedFunctions} does the skip, and the pages
+ * root stays name-unique — the invariant the public API index's plain-name fallback
+ * (`buildPageIndexMap`) depends on.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
-  'core/type-guards',
-  'core/types',
   'gpu/(root)',
+  'core/type-guards',
+  'core/config',
+  'core/error',
+  'core/factory-substrate',
+  'core/function-registry',
+  'core/numeric',
+  'core/typed-function',
+  'core/types',
 ]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
@@ -336,9 +366,21 @@ export function apiRootExportNames(npmName, sections) {
  * only, and the committed `docs/api/API.md` is the generated index of exactly those names (see
  * the `api-bindings` wrapper `logSoftmax`, the `correlation-measures` measure `energyDistance`,
  * and the `statistics/(root)` DI factories for the shape of the excluded records). Inside
- * {@link PUBLIC_API_ONLY_CATEGORIES} the functions-export surface is the only one that pages,
- * because those pages document the functions-export set. A pair outside both sets keeps the
- * coverage its wave gave it.
+ * {@link PUBLIC_API_ONLY_CATEGORIES} the gate binds every record of the pair, whatever its
+ * surface, because those pages document the functions-export set; a functions-export record
+ * of a pair that instead joins {@link PACKAGE_ROOT_PAGED_CATEGORIES} keeps the coverage its
+ * earlier wave gave. Inside {@link PACKAGE_ROOT_PAGED_CATEGORIES} the package-root surface
+ * is the one that pages (wave 7 and later), and `docs/api/API.md` must list the name for the
+ * record's package root.
+ *
+ * The selection is two-pass, so a package-root record cannot take a page another record
+ * owns: the functions-export selection of every earlier wave first, exactly as it always
+ * selected; then the package-root records of the pairs in
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}, each gated on the same listed-name rule and skipped
+ * when its name is already selected. The pages root stays name-unique — one page per name
+ * across every package and category — which is the invariant the public API index's
+ * plain-name fallback (the `buildPageIndexMap` count of one) depends on: a second page for a
+ * name would silence that fallback and un-link the rows that fall back to it.
  *
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
@@ -356,44 +398,67 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
-  return inventory.records.filter((r) => {
-    const pair = `${r.package}/${r.category}`;
-    if (!wanted.has(pair)) return false;
-    // Wave-7 package-root categories page alias records only when the record is a
-    // type-guard: `isUnitValue` is an alias of `isUnit`, its record is classified `alias`
-    // with `kind` `type-guard`, and the name is a public export of the package root whose
-    // page states the alias relation in prose. An alias record of another kind — the
-    // `i` constant alias of `I` in `core/types` — has a type or value as its subject, not
-    // a function, and gets no page.
+  const isListed = (r) => publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
+  const pairOf = (r) => `${r.package}/${r.category}`;
+  const isCreateFactoryExcluded = (r) =>
+    /^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pairOf(r));
+
+  // Pass 1: the functions-export coverage of every earlier wave, unchanged. The wave-6
+  // statistics pairs keep their listed-name gate; a pair that joins
+  // PACKAGE_ROOT_PAGED_CATEGORIES later keeps the functions-export coverage its earlier
+  // wave gave (the five unlisted `core/factory-substrate` pages are the case this keeps).
+  const selected = inventory.records.filter(
+    (r) =>
+      r.classification === 'function' &&
+      wanted.has(pairOf(r)) &&
+      r.surfaces?.functionsExport === true &&
+      (isCreateFactoryExcluded(r) ? false : publicApiOnly.has(pairOf(r)) ? isListed(r) : true)
+  );
+  const paged = new Set(selected.map((r) => r.name));
+
+  // Wave-7 package-root categories page alias records only when the record is a
+  // type-guard: `isUnitValue` is an alias of `isUnit`, its record is classified `alias`
+  // with `kind` `type-guard`, and the name is a public export of the package root whose
+  // page states the alias relation in prose. An alias record of another kind — the
+  // `i` constant alias of `I` in `core/types` — has a type or value as its subject, not
+  // a function, and gets no page.
+  const aliasTypeGuard = (r) => r.classification === 'alias' && r.kind === 'type-guard';
+
+  // Pass 2: the package-root coverage of the pairs that page it. Each record must surface
+  // the package root, must be listed by `docs/api/API.md` for its package root, must not be
+  // an excluded create* factory, and must take a name no page carries yet — the pages root
+  // stays name-unique across every package and category, which is the invariant the public
+  // API index's plain-name fallback (the `buildPageIndexMap` count of one) depends on: a
+  // second page for a name would silence that fallback and un-link the rows falling back
+  // to it. The public-API-only gate stays whole for the wave-6 statistics pairs, so a
+  // pr-only record of one of them pages nothing here. The pages of a package-root-paged
+  // pair are functions and type-guards, and its type-guard aliases page. There is no
+  // `create*` skip of the pair's own records: a listed `create*` record whose page an
+  // earlier wave took through the functions-export surface keeps that page (the wave-3
+  // `createRangeClass` page of `core/types` is the precedent), and one whose name only the
+  // package root lists pages through this pass like any other listed record — skipping it
+  // would orphan a committed page the API index links.
+  for (const r of inventory.records) {
+    if (!packageRootPaged.has(pairOf(r)) || !wanted.has(pairOf(r))) continue;
     if (
-      r.classification !== 'function' &&
-      !(r.classification === 'alias' && packageRootPaged.has(pair) && r.kind === 'type-guard')
+      !(r.classification === 'function' || (aliasTypeGuard(r) && r.surfaces?.packageRoot === true))
     ) {
-      return false;
+      continue;
     }
-    // The pages of a package-root-paged pair are functions and type-guards: a `create*`
-    // factory record of such a pair gets no page (the same rule the factory-excluded
-    // categories apply).
-    if (packageRootPaged.has(pair) && /^create[A-Z]/.test(r.name)) return false;
-    const paged =
-      r.surfaces?.functionsExport === true ||
-      (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
-    if (!paged) return false;
-    // The listed-name gate binds a record whose ONLY paged surface is the package root:
-    // such a record has no earlier-wave catalog to protect (a wave-3 `functionsExport`
-    // record of the same category keeps the coverage its wave gave it, so no committed
-    // page turns into an orphan when the pair later joins the set), and the pages are
-    // for the public API exports only. A `publicApiOnly` pair keeps the gate for every
-    // record, as its waves authored them.
-    const gated =
-      publicApiOnly.has(pair) ||
-      (packageRootPaged.has(pair) && r.surfaces?.functionsExport !== true);
-    if (gated) {
-      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
-      if (!listed) return false;
+    if (r.surfaces?.functionsExport !== true) {
+      if (
+        r.surfaces?.packageRoot === true &&
+        publicApiOnly.has(pairOf(r)) === false &&
+        isListed(r) &&
+        !isCreateFactoryExcluded(r) &&
+        !paged.has(r.name)
+      ) {
+        paged.add(r.name);
+        selected.push(r);
+      }
     }
-    return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
-  });
+  }
+  return selected;
 }
 
 /**

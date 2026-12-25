@@ -17,23 +17,27 @@ exactScaleOf(x: number): ExactScale
 **See Also:** [`addExactScales`](addExactScales.md) · [`binaryExactScale`](binaryExactScale.md) · [`clearExactScaleNumberCache`](clearExactScaleNumberCache.md) · [`decimalExactScale`](decimalExactScale.md) · [`divideExactScales`](divideExactScales.md) · [`exactScaleNumberCacheSize`](exactScaleNumberCacheSize.md) · [`exactScaleToNumber`](exactScaleToNumber.md) · [`exactScalesEqual`](exactScalesEqual.md)
 <!-- END GENERATED -->
 
-The exact decimal a finite number prints as, as a rational scale.
+The exact decimal a finite number was meant as.
 
 ## Details
 
-- `exactScaleOf(x)` reads `String(x)`, the shortest decimal that round-trips to `x`, digit for digit: `0.1` is `1/10`, not the binary expansion.
-- A safe integer is returned exactly without the string round-trip.
-- A non-finite input throws `RangeError`.
+- `exactScaleOf(x)` reads `x` through its shortest round-trip decimal (`String(x)`), so `exactScaleOf(0.0254)` is the rational `127/5000` — the value the literal was written as, not the binary double.
+- A safe integer returns an exact `n/1`; a non-finite input throws a `RangeError`.
+- `binaryExactScale(x)` reads the held bits instead, for a computed value whose decimal does not round-trip to the same bits.
+
+## Options
+
+- None.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-formatExactScale(exactScaleOf(0.1)); // => "1/10"
-formatExactScale(exactScaleOf(0.5)); // => "1/2"
+formatExactScale(exactScaleOf(0.0254)); // => '127/5000'
+formatExactScale(exactScaleOf(42)); // => '42'
 ```
 
 ## See Also
 
-[`binaryExactScale`](binaryExactScale.md) reads the double itself, not the decimal it was written as., [`decimalExactScale`](decimalExactScale.md) parses an arbitrary decimal literal..
+[`binaryExactScale`](binaryExactScale.md) reads the stored bits, [`decimalExactScale`](decimalExactScale.md) reads a literal string directly, and [`exactScaleToNumber`](exactScaleToNumber.md) rounds a scale back to a double.

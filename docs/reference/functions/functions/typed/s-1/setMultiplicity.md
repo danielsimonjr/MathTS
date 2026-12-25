@@ -21,7 +21,7 @@ How many times a value appears in a multiset.
 
 ## Details
 
-- [`value`](../../../core/types/v/value.md) — Value counted.
+- [`value`](../../../core/types/s-v/value.md) — Value counted.
 - `multiset` — Array input.
 
 ## Examples

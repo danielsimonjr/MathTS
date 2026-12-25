@@ -21,7 +21,7 @@ Whether a value is the `upTo` pattern spec.
 
 ## Details
 
-- [`value`](../../../core/types/v/value.md) — Value tested.
+- [`value`](../../../core/types/s-v/value.md) — Value tested.
 
 ## Examples
 

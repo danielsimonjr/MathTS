@@ -21,7 +21,7 @@ Positions of a value in a vector or matrix (Mathcad [`match`](match.md)).
 
 ## Details
 
-- [`value`](../../../core/types/v/value.md) — Value to find.
+- [`value`](../../../core/types/s-v/value.md) — Value to find.
 - `data` — Vector or matrix searched in full.
 
 ## Examples

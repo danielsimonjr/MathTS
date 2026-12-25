@@ -17,23 +17,33 @@ binaryExactScale(x: number): ExactScale
 **See Also:** [`addExactScales`](addExactScales.md) · [`clearExactScaleNumberCache`](clearExactScaleNumberCache.md) · [`decimalExactScale`](decimalExactScale.md) · [`divideExactScales`](divideExactScales.md) · [`exactScaleNumberCacheSize`](exactScaleNumberCacheSize.md) · [`exactScaleOf`](exactScaleOf.md) · [`exactScaleToNumber`](exactScaleToNumber.md) · [`exactScalesEqual`](exactScalesEqual.md)
 <!-- END GENERATED -->
 
-The exact binary value of a finite double, as a rational scale.
+The exact value a finite double holds.
 
 ## Details
 
-- `binaryExactScale(x)` reads the bits of the IEEE-754 double `x` and returns the exact rational `mantissa x 2^exponent`, in lowest terms with a positive denominator.
-- This is the value the computed double holds: `0.1` is `3602879701896397/36028797018963968`. [`exactScaleOf`](exactScaleOf.md) reads the decimal `0.1` was written as, which is `1/10`.
-- The zero double returns the zero scale; a non-finite input throws `RangeError`.
+- `binaryExactScale(x)` reads the IEEE 754 bits of `x` and returns the exact rational they spell — `0.1` becomes `3602879701896397 / 36028797018963968`, not the decimal it was written as.
+- `exactScaleOf(x)` reads the shortest round-trip decimal of `x` instead, so the two differ for a computed value whose decimal does not round-trip to the same bits.
+- Zero returns the scale 0; a non-finite input throws a `RangeError`.
+- Subnormals, the integer and fraction bit patterns are all covered: the mantissa is read with the hidden bit and the exponent from the biased field.
+
+## Options
+
+- None.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-formatExactScale(binaryExactScale(0.1)); // => "3602879701896397/36028797018963968"
-exactScaleToNumber(binaryExactScale(1 / 3)); // => 0.3333333333333333
+formatExactScale(binaryExactScale(0.1)); // => '3602879701896397/36028797018963968'
+```
+
+### Properties & Relations
+
+```ts
+formatExactScale(binaryExactScale(0)); // => '0'
 ```
 
 ## See Also
 
-[`exactScaleOf`](exactScaleOf.md) reads the decimal a number was written as instead., [`exactScaleToNumber`](exactScaleToNumber.md) rounds a scale back to a double., [`decimalExactScale`](decimalExactScale.md) parses a decimal literal..
+[`exactScaleOf`](exactScaleOf.md) reads the decimal a number prints as, and [`exactScaleToNumber`](exactScaleToNumber.md) rounds a scale back to one double.

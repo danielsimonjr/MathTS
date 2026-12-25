@@ -17,7 +17,7 @@ AroundReplace(target: (...args: number[]) => number, replacements: VectorAroundV
 AroundReplace(target: string, replacements: VectorAroundValue, names: readonly string[]): AroundValue<number>
 ```
 
-**See Also:** [`Around`](Around.md) · [`IndependentPhysicalQuantity`](../g-l/IndependentPhysicalQuantity.md) · [`IndependentUnitDimension`](../g-l/IndependentUnitDimension.md) · [`MeanAround`](../m-q/MeanAround.md) · [`MixedMagnitude`](../m-q/MixedMagnitude.md) · [`NondimensionalizationTransform`](../m-q/NondimensionalizationTransform.md) · [`Quantity`](../m-q/Quantity.md) · [`QuantityArray`](../m-q/QuantityArray.md)
+**See Also:** [`Around`](Around.md) · [`IndependentPhysicalQuantity`](../g-m/IndependentPhysicalQuantity.md) · [`IndependentUnitDimension`](../g-m/IndependentUnitDimension.md) · [`MeanAround`](../g-m/MeanAround.md) · [`MixedMagnitude`](../g-m/MixedMagnitude.md) · [`NondimensionalizationTransform`](../n-r/NondimensionalizationTransform.md) · [`Quantity`](../n-r/Quantity.md) · [`QuantityArray`](../n-r/QuantityArray.md)
 <!-- END GENERATED -->
 
 Propagate first-order Gaussian uncertainty through an expression or function (Wolfram `AroundReplace` parity).

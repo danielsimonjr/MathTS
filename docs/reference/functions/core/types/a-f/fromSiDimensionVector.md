@@ -14,25 +14,35 @@
 fromSiDimensionVector(vector: readonly SiDimensionExponent[]): number[]
 ```
 
-**See Also:** [`fromSiDimensions`](fromSiDimensions.md) · [`toSiDimensionVector`](../r-u/toSiDimensionVector.md) · [`toSiDimensions`](../r-u/toSiDimensions.md)
+**See Also:** [`fromSiDimensions`](fromSiDimensions.md) · [`toSiDimensionVector`](../s-v/toSiDimensionVector.md) · [`toSiDimensions`](../s-v/toSiDimensions.md)
 <!-- END GENERATED -->
 
-Map `[L, M, T, I, Θ, N, J]` onto a length-10 unit exponent vector.
+Map the 7-component SI dimension tuple onto the length-10 unit vector.
 
 ## Details
 
-- `fromSiDimensionVector(vector)` takes seven components, each a finite `number` or a `Fraction`; a non-integer number converts with `Fraction.fromNumber`, a `Fraction` is used as-is, and every component is reduced with `Fraction.toNumber` for the `number[]` result.
-- A vector of another length throws `TypeError`.
-- Angle, bit and solid angle are 0 in the result: the 7-vector has no place for them.
+- `fromSiDimensionVector(vector)` accepts the BIPM base-quantity tuple `[L, M, T, I, Θ, N, J]` — each component a `number` or a `Fraction` — and returns the length-10 vector `Unit` stores, with angle, bit and solid angle zero.
+- Fractions are converted with `Fraction.toNumber` for the `number[]` storage of `Unit.dimensions`.
+- A component other than a finite `number` or `Fraction` throws a `TypeError` naming its index; a tuple of the wrong length throws.
+
+## Options
+
+- None.
 
 ## Examples
 
 ### Basic Examples
 
 ```ts
-fromSiDimensionVector([1, 1, -2, 0, 0, 0, 0]); // => [1,1,-2,0,0,0,0,0,0,0]
+fromSiDimensionVector([1, 1, -2, 0, 0, 0, 0]); // => [1, 1, -2, 0, 0, 0, 0, 0, 0, 0]
+```
+
+### Exact Exponents
+
+```ts
+fromSiDimensionVector([1, new Fraction(1n), new Fraction(-2n), 0, 0, 0, 0]); // => [1, 1, -2, 0, 0, 0, 0, 0, 0, 0]
 ```
 
 ## See Also
 
-[`toSiDimensionVector`](../r-u/toSiDimensionVector.md) is the inverse mapping., [`fromSiDimensions`](fromSiDimensions.md) takes the `Dimensions` record instead..
+[`toSiDimensionVector`](../s-v/toSiDimensionVector.md) maps the 10-vector back onto the 7-tuple, and [`fromSiDimensions`](fromSiDimensions.md) starts from the `Dimensions` record instead.

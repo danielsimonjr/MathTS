@@ -17,7 +17,7 @@ convert_temperature(val: readonly number[], old_scale: string, new_scale: string
 convert_temperature(val: NumericArrayInput, old_scale: string, new_scale: string): NumericArrayInput
 ```
 
-**See Also:** [`constantPrecision`](constantPrecision.md) · [`constantUnit`](constantUnit.md) · [`find`](find.md) · [`findConstant`](findConstant.md) · [`lambda2nu`](../g-l/lambda2nu.md) · [`nu2lambda`](../m-q/nu2lambda.md) · [`value`](../v/value.md)
+**See Also:** [`constantPrecision`](constantPrecision.md) · [`constantUnit`](constantUnit.md) · [`find`](find.md) · [`findConstant`](findConstant.md) · [`lambda2nu`](../g-m/lambda2nu.md) · [`nu2lambda`](../n-r/nu2lambda.md) · [`value`](../s-v/value.md)
 <!-- END GENERATED -->
 
 Convert a temperature between Celsius, Kelvin, Fahrenheit and Rankine scales.
