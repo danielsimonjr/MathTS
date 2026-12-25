@@ -8376,18 +8376,18 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 - [`BlockNode`](expression.md) · class · `new (blocks: Array<{ node: MathNode; visible?: boolean; }>): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { ge...`
 - [`ConditionalNode`](expression.md) · class · `new (condition: MathNode, trueExpr: MathNode, falseExpr: MathNode): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): C...`
 - [`ConstantNode`](expression.md) · class · `new (value: unknown): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; value: unknown; get type(): string; get isConstantNode(): boolean; _compile(_math: Reco...`
-- [`escapeMathML`](expression.md) · function · `(s: string): string`
+- [`escapeMathML`](../reference/functions/expression/node/e-w/escapeMathML.md) · function · `(s: string): string`
 - [`FunctionAssignmentNode`](expression.md) · class · `new (name: string, params: string[] | ParamWithType[], expr: MathNode): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unk...`
 - [`FunctionNode`](expression.md) · class · `new (fn: MathNode | string, args: MathNode[], optional?: boolean): { _ifNode(node: unknown): { get type(): string; get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile...`
-- [`getAssociativity`](expression.md) · function · `(_node: unknown, parenthesis: string | undefined): 'left' | 'right' | null`
-- [`getOperator`](expression.md) · function · `(fn: string): string | null`
-- [`getPrecedence`](expression.md) · function · `(_node: unknown, parenthesis?: string, implicit?: string, parent?: unknown): number | null`
-- [`getStringSubset`](expression.md) · function · `(str: string, index: IndexLike, invalidIndexMessage?: string): string`
+- [`getAssociativity`](../reference/functions/expression/node/e-w/getAssociativity.md) · function · `(_node: unknown, parenthesis: string | undefined): 'left' | 'right' | null`
+- [`getOperator`](../reference/functions/expression/node/e-w/getOperator.md) · function · `(fn: string): string | null`
+- [`getPrecedence`](../reference/functions/expression/node/e-w/getPrecedence.md) · function · `(_node: unknown, parenthesis?: string, implicit?: string, parent?: unknown): number | null`
+- [`getStringSubset`](../reference/functions/expression/node/e-w/getStringSubset.md) · function · `(str: string, index: IndexLike, invalidIndexMessage?: string): string`
 - [`IndexNode`](expression.md) · class · `new (dimensions: MathNode[], dotNotation?: boolean): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { get type()...`
-- [`isAssociativeWith`](expression.md) · function · `(nodeA: unknown, nodeB: unknown, parenthesis: string | undefined): boolean | null`
-- [`isWorksheetNode`](expression.md) · type-guard · `(node: unknown): node is MathNode & WorksheetNodeShape`
-- [`mathMLDocument`](expression.md) · function · `(node: { toMathML(): string; }): string`
-- [`mathMLError`](expression.md) · function · `(src: string): string`
+- [`isAssociativeWith`](../reference/functions/expression/node/e-w/isAssociativeWith.md) · function · `(nodeA: unknown, nodeB: unknown, parenthesis: string | undefined): boolean | null`
+- [`isWorksheetNode`](../reference/functions/expression/node/e-w/isWorksheetNode.md) · type-guard · `(node: unknown): node is MathNode & WorksheetNodeShape`
+- [`mathMLDocument`](../reference/functions/expression/node/e-w/mathMLDocument.md) · function · `(node: { toMathML(): string; }): string`
+- [`mathMLError`](../reference/functions/expression/node/e-w/mathMLError.md) · function · `(src: string): string`
 - [`Node`](expression.md) · class · `new (): { get type(): string; get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _compile(_math: Record<string, unknown>, _argNames: Record<string, boolean>): (sc...`
 - [`ObjectNode`](expression.md) · class · `new (properties?: Record<string, MathNode>): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { get type(): string...`
 - [`OperatorNode`](expression.md) · class · `new (op: string, fn: string, args: MathNode[], implicit?: boolean, isPercentage?: boolean): { toMarkdown(options?: { inline?: boolean; } & StringOptions): string; toDOT(options?: { name?: string; }...`
@@ -8395,10 +8395,10 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 - [`properties`](expression.md) · constant
 - [`RangeNode`](expression.md) · class · `new (start: MathNode, end: MathNode, step?: MathNode | null): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): Compile...`
 - [`RelationalNode`](expression.md) · class · `new (conditionals: string[], params: MathNode[]): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { get type(): s...`
-- [`setStringSubset`](expression.md) · function · `(str: string, index: IndexLike, replacement: string, defaultValue?: string): string`
+- [`setStringSubset`](../reference/functions/expression/node/e-w/setStringSubset.md) · function · `(str: string, index: IndexLike, replacement: string, defaultValue?: string): string`
 - [`SymbolNode`](expression.md) · class · `new (name: string): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { get type(): string; get isNode(): boolean; evaluate(scope?: Rec...`
-- [`toMathMLSymbol`](expression.md) · function · `(name: string): string`
-- [`worksheetNodeFor`](expression.md) · function · `(Node: new () => MathNode): WorksheetNodeClass`
+- [`toMathMLSymbol`](../reference/functions/expression/node/e-w/toMathMLSymbol.md) · function · `(name: string): string`
+- [`worksheetNodeFor`](../reference/functions/expression/node/e-w/worksheetNodeFor.md) · function · `(Node: new () => MathNode): WorksheetNodeClass`
 
 ### parsing (2)
 
@@ -12034,10 +12034,10 @@ Root exports: 7. Excluded here: 19 `create*` DI factories, 0 namespace aggregate
 
 ### (root) (6)
 
-- [`getAssociativity`](parser.md) · function
-- [`getOperator`](parser.md) · function
-- [`getPrecedence`](parser.md) · function
-- [`isAssociativeWith`](parser.md) · function
+- [`getAssociativity`](../reference/functions/expression/node/e-w/getAssociativity.md) · function
+- [`getOperator`](../reference/functions/expression/node/e-w/getOperator.md) · function
+- [`getPrecedence`](../reference/functions/expression/node/e-w/getPrecedence.md) · function
+- [`isAssociativeWith`](../reference/functions/expression/node/e-w/isAssociativeWith.md) · function
 - [`keywords`](parser.md) · constant
 - [`properties`](parser.md) · constant
 
