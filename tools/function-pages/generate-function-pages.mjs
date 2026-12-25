@@ -60,7 +60,10 @@ const END = '<!-- END GENERATED -->';
  * `statistics` kernels lane pages the wave-7 inventory records in
  * `statistics/(root)` and `statistics/descriptive-measures` through
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the `@danielsimonjr/mathts-statistics/kernels`
- * subpath re-exports them while their records carry only the package-root surface.
+ * subpath re-exports them while their records carry only the package-root surface. Wave 7
+ * also pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
+ * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
+ * package-root surface of a pair already listed here (#3020)./main
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -232,17 +235,20 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 adds the `gpu` package root (#3020): its
+ * records are package-root-only — the gpu package ships no `functions` export — so they
+ * paged nothing until the pair joined this set.
  *
  * The `statistics` kernels lane (#3020) adds the two pairs whose records the
  * `@danielsimonjr/mathts-statistics/kernels` subpath re-exports: the wave-7 inventory
  * recorded the quantile/numeric kernels of `(root)` and the Kendall and moment cores of
  * `descriptive-measures` with only the package-root surface, and the public listing of
  * every name sits in the `kernels` section of `docs/api/API.md` rather than in the section
- * of the base package.
+ * of the base package. A pair in this set also keeps the listed-name gate of
+ * {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'gpu/(root)',
   'statistics/(root)',
   'statistics/descriptive-measures',
 ]);
