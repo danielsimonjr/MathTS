@@ -526,27 +526,27 @@ test('a package-root record is paged through the wave-7 package-root rule', () =
   // A package-root-only record of a pair outside PACKAGE_ROOT_PAGED_CATEGORIES stays out of
   // the pages even though its package/category pair is already covered.
   const bridgeRecord = packageRootRecord({ name: 'bridgeOnly', pkg: 'matrix', cat: 'bridge' });
-  deepEqual(selectedFunctions({ records: [bridgeRecord], aliases: [] }, apiNames, new Set()), []);
+  deepEqual(selectedFunctions({ records: [bridgeRecord], aliases: [] }, apiNames, new Map()), []);
 
   // `matrix/(root)` is a committed wave-7 pair: the listed and still-unlinked gates decide
   // inside it, without any set mutation.
   deepEqual(
-    selectedFunctions(inventory, apiNames, new Set()).map((r) => r.name),
+    selectedFunctions(inventory, apiNames, new Map([])).map((r) => r.name),
     ['matMul'],
     'a listed, still-unlinked name of a package-root paged category gets its page'
   );
   deepEqual(
-    selectedFunctions(inventory, apiNames, new Set(['matMul'])),
+    selectedFunctions(inventory, apiNames, new Map([['matMul', new Set(['functions/cas'])]])),
     [],
-    'a name that already has a detail page pages nothing: a second page would duplicate it'
+    'a name another pair already pages gets nothing: a second page would duplicate it'
   );
   deepEqual(
-    selectedFunctions(inventory, new Map([['@danielsimonjr/mathts-matrix', new Set()]]), new Set()),
+    selectedFunctions(inventory, new Map([['@danielsimonjr/mathts-matrix', new Set()]]), new Map()),
     [],
     'a name docs/api/API.md does not list for the package gets no page'
   );
   deepEqual(
-    selectedFunctions(inventory, new Map(), new Set()),
+    selectedFunctions(inventory, new Map(), new Map()),
     [],
     'an unreadable API index pages nothing from that category'
   );
@@ -554,7 +554,7 @@ test('a package-root record is paged through the wave-7 package-root rule', () =
   // says, so an earlier wave never loses a page.
   const exported = { ...packageRootRecord(), surfaces: { functionsExport: true } };
   deepEqual(
-    selectedFunctions({ records: [exported], aliases: [] }, apiNames, new Set()).map((r) => r.name),
+    selectedFunctions({ records: [exported], aliases: [] }, apiNames, new Map()).map((r) => r.name),
     ['matMul']
   );
 });

@@ -326,22 +326,38 @@ export function apiRootExportNames(npmName, sections) {
 }
 
 /**
- * Reads the names `docs/api/API.md` links to a per-function page, across every package
- * section. A name is detail-linked when at least one row of that name, in any section,
- * links into `../reference/functions/`; the row of one package may then still link the
- * bare package page, but the name already has a page and a second one would duplicate it
- * (the recurring second-source-of-truth defect) and would move an existing detail link.
+ * The names that already have a page under {@link PAGES_ROOT}, mapped to the
+ * `package/category` pairs that hold a page of that name. A stem with the
+ * case-disambiguation suffix (`adjugate-2`) maps back to its name, so a gate checks the
+ * name, not the stem.
  *
- * @param {string} [apiPath] - Absolute path of the generated API index.
- * @returns {Set<string>} The names that already have a detail page somewhere.
+ * A `packageRoot`-only record of a {@link PACKAGE_ROOT_PAGED_CATEGORIES} pair pages only
+ * when no pair other than the record's own holds a page of the name: the name is then
+ * already detailed, and a second page would duplicate it and would move an existing detail
+ * link of the API index. The gate reads the committed pages, not `docs/api/API.md` — the
+ * index regenerates and links a fresh page immediately, so a gate on the index would orphan
+ * the generator's own pages on the next run.
+ *
+ * @param {string} [pagesRoot] - Absolute path of the pages root.
+ * @returns {Map<string, Set<string>>} name → the pairs that hold a page of that name.
  */
-export function detailLinkedNames(apiPath = API_DOC) {
-  const linked = new Set();
-  for (const line of readFileSync(apiPath, 'utf8').split('\n')) {
-    const entry = line.match(/^- \[`([^`]+)`\]\((\.\.\/reference\/functions\/)/);
-    if (entry) linked.add(entry[1]);
-  }
-  return linked;
+export function pagePairIndex(pagesRoot = PAGES_ROOT) {
+  const pairs = new Map();
+  const walk = (dir, rel) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const abs = join(dir, entry.name);
+      if (entry.isDirectory()) walk(abs, rel ? `${rel}/${entry.name}` : entry.name);
+      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
+        const parts = rel.split('/');
+        const pair = `${parts[0]}/${parts[1]}`;
+        const name = entry.name.slice(0, -3).replace(/-\d$/, '');
+        if (!pairs.has(name)) pairs.set(name, new Set());
+        pairs.get(name).add(pair);
+      }
+    }
+  };
+  if (existsSync(pagesRoot)) walk(pagesRoot, '');
+  return pairs;
 }
 
 /**
@@ -349,9 +365,10 @@ export function detailLinkedNames(apiPath = API_DOC) {
  * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
- * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package
- * that still has no detail page (a name whose name is already detail-linked pages nothing,
- * because its package-root rows then link that page and a second page would duplicate it).
+ * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
+ * For a `packageRoot`-only record of a {@link PACKAGE_ROOT_PAGED_CATEGORIES} pair, no pair
+ * other than the record's own may already hold a page of the name ({@link pagePairIndex});
+ * the name is then already detailed and a second page would duplicate it.
  * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
  * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
  *
@@ -370,11 +387,15 @@ export function detailLinkedNames(apiPath = API_DOC) {
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
  *   package, from {@link loadPublicApiNames}.
- * @param {Set<string>} [detailLinked] - The names that already have a detail page somewhere,
- *   from {@link detailLinkedNames}. The default reads the committed `docs/api/API.md`.
+ * @param {Map<string, Set<string>>} [pagesByPair] - The name → pairs map of the committed
+ *   pages, from {@link pagePairIndex}. The default reads the committed pages tree.
  * @returns {object[]} The selected records, one per public function.
  */
-export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames(), detailLinked = detailLinkedNames()) {
+export function selectedFunctions(
+  inventory,
+  publicApiNames = loadPublicApiNames(),
+  pagesByPair = pagePairIndex()
+) {
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
@@ -384,8 +405,17 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
     if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
       const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
       if (!listed) return false;
-      const packageRootOnly = r.surfaces?.functionsExport !== true && r.surfaces?.packageRoot === true;
-      if (packageRootPaged.has(pair) && packageRootOnly && detailLinked.has(r.name)) return false;
+      const packageRootOnly =
+        r.surfaces?.functionsExport !== true && r.surfaces?.packageRoot === true;
+      const pagePairs = pagesByPair.get(r.name);
+      if (
+        packageRootPaged.has(pair) &&
+        packageRootOnly &&
+        pagePairs !== undefined &&
+        [...pagePairs].some((p) => p !== pair)
+      ) {
+        return false;
+      }
     }
     const paged =
       r.surfaces?.functionsExport === true ||
