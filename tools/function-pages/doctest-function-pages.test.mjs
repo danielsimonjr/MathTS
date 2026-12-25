@@ -20,6 +20,7 @@ import assert from 'node:assert/strict';
 
 import * as trig from '@danielsimonjr/mathts-trigonometry';
 import * as trigInternal from '@danielsimonjr/mathts-trigonometry/internal';
+import * as tensor from '@danielsimonjr/mathts-tensor';
 import * as geo from '@danielsimonjr/mathts-geometry';
 import * as geoInternal from '@danielsimonjr/mathts-geometry/internal';
 import * as arithmetic from '@danielsimonjr/mathts-arithmetic';
@@ -54,7 +55,9 @@ const BEGIN = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-page
 const END = '<!-- END GENERATED -->';
 
 /**
- * Names available to every example block: the trigonometry (root and the `create*`
+ * Names available to every example block: the tensor package root (spread first, so a name
+ * that another package also exports keeps that other package's meaning in the `with` scope),
+ * trigonometry (root and the `create*`
  * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
  * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
  * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
@@ -70,6 +73,11 @@ const trigFactories = Object.fromEntries(
 );
 
 const scope = {
+  // The tensor package root spread first, so a name that an earlier-wave page uses as a bare
+  // export of another package keeps that meaning; only names unique to tensor resolve to it.
+  // `tensor` itself is also bound, so wave-7 examples can name the namespace explicitly.
+  tensor,
+  ...tensor,
   ...coreInternal,
   ...coreFactorySubstrate,
   ...coreSpecial,

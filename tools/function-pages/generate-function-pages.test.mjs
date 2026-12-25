@@ -149,6 +149,8 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 3,
+  'tensor/(root)': 41,
+  'tensor/operations': 47,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -567,10 +569,10 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories and the two wave-7 package-root pairs.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), ['tensor/(root)', 'tensor/operations']);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {

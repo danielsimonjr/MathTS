@@ -1,0 +1,57 @@
+# operations
+
+Generated index of every function in this category. See
+[Function Reference](../../../functions.md) for the overview.
+
+## a-s
+
+- [`antihermitian`](a-s/antihermitian.md)
+- [`antisymmetric`](a-s/antisymmetric.md)
+- [`argpartition`](a-s/argpartition.md)
+- [`argsort`](a-s/argsort.md)
+- [`arrayDepth`](a-s/arrayDepth.md)
+- [`arrayReduce`](a-s/arrayReduce.md)
+- [`conjugate`](a-s/conjugate.md)
+- [`einsum`](a-s/einsum.md)
+- [`einsumPath`](a-s/einsumPath.md)
+- [`evaluateTensorExpr`](a-s/evaluateTensorExpr.md)
+- [`gather`](a-s/gather.md)
+- [`hermitian`](a-s/hermitian.md)
+- [`hodgeDual`](a-s/hodgeDual.md)
+- [`inner`](a-s/inner.md)
+- [`leviCivitaTensor`](a-s/leviCivitaTensor.md)
+- [`partition`](a-s/partition.md)
+- [`randomTensor`](a-s/randomTensor.md)
+- [`scatter`](a-s/scatter.md)
+- [`searchsorted`](a-s/searchsorted.md)
+- [`slice`](a-s/slice.md)
+- [`symmetric`](a-s/symmetric.md)
+- [`symmetrizedArrayRules`](a-s/symmetrizedArrayRules.md)
+- [`symmetrizedDependentComponents`](a-s/symmetrizedDependentComponents.md)
+- [`symmetrizedIndependentComponents`](a-s/symmetrizedIndependentComponents.md)
+- [`symmetrizedReplacePart`](a-s/symmetrizedReplacePart.md)
+
+## t-z
+
+- [`tensorAdd`](t-z/tensorAdd.md)
+- [`tensorCholesky`](t-z/tensorCholesky.md)
+- [`tensorContract`](t-z/tensorContract.md)
+- [`tensorDimensions`](t-z/tensorDimensions.md)
+- [`tensorEig`](t-z/tensorEig.md)
+- [`tensorEigWasm`](t-z/tensorEigWasm.md)
+- [`tensorExpand`](t-z/tensorExpand.md)
+- [`tensorKron`](t-z/tensorKron.md)
+- [`tensorLU`](t-z/tensorLU.md)
+- [`tensorPinv`](t-z/tensorPinv.md)
+- [`tensorProduct`](t-z/tensorProduct.md)
+- [`tensorQr`](t-z/tensorQr.md)
+- [`tensorRank`](t-z/tensorRank.md)
+- [`tensorReduce`](t-z/tensorReduce.md)
+- [`tensorScale`](t-z/tensorScale.md)
+- [`tensorSolve`](t-z/tensorSolve.md)
+- [`tensorSvd`](t-z/tensorSvd.md)
+- [`tensorSvdWasm`](t-z/tensorSvdWasm.md)
+- [`tensorSymbol`](t-z/tensorSymbol.md)
+- [`tensorSymmetry`](t-z/tensorSymmetry.md)
+- [`tensorTranspose`](t-z/tensorTranspose.md)
+- [`zeroSymmetric`](t-z/zeroSymmetric.md)

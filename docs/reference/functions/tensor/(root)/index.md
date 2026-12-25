@@ -1,0 +1,51 @@
+# (root)
+
+Generated index of every function in this category. See
+[Function Reference](../../../functions.md) for the overview.
+
+## a-f
+
+- [`allfinite`](a-f/allfinite.md)
+- [`anynan`](a-f/anynan.md)
+- [`bool`](a-f/bool.md)
+- [`canCast`](a-f/canCast.md)
+- [`cast`](a-f/cast.md)
+- [`clongdouble`](a-f/clongdouble.md)
+- [`commonType`](a-f/commonType.md)
+- [`complex128`](a-f/complex128.md)
+- [`complex64`](a-f/complex64.md)
+- [`contractNetwork`](a-f/contractNetwork.md)
+- [`double`](a-f/double.md)
+- [`eps`](a-f/eps.md)
+- [`finfo`](a-f/finfo.md)
+- [`flintmax`](a-f/flintmax.md)
+- [`float16`](a-f/float16.md)
+- [`float32`](a-f/float32.md)
+- [`float64`](a-f/float64.md)
+
+## i-u
+
+- [`idx`](i-u/idx.md)
+- [`iinfo`](i-u/iinfo.md)
+- [`int16`](i-u/int16.md)
+- [`int32`](i-u/int32.md)
+- [`int64`](i-u/int64.md)
+- [`int8`](i-u/int8.md)
+- [`intmax`](i-u/intmax.md)
+- [`intmin`](i-u/intmin.md)
+- [`intp`](i-u/intp.md)
+- [`isfloat`](i-u/isfloat.md)
+- [`isinteger`](i-u/isinteger.md)
+- [`longdouble`](i-u/longdouble.md)
+- [`ndim`](i-u/ndim.md)
+- [`promoteTypes`](i-u/promoteTypes.md)
+- [`realmax`](i-u/realmax.md)
+- [`realmin`](i-u/realmin.md)
+- [`resultType`](i-u/resultType.md)
+- [`shape`](i-u/shape.md)
+- [`typecast`](i-u/typecast.md)
+- [`uint16`](i-u/uint16.md)
+- [`uint32`](i-u/uint32.md)
+- [`uint64`](i-u/uint64.md)
+- [`uint8`](i-u/uint8.md)
+- [`uintp`](i-u/uintp.md)

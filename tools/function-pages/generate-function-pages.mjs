@@ -52,11 +52,10 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root. Add a new pair to extend the pages
+ * `gpu` package root. Wave 7 pages the `tensor` package root: `tensor/(root)`, the dtype
+ * helpers, the named index and contraction-sequence surface, and `tensor/operations`, the
+ * ndarray, symmetry and decomposition operations (#3020). Add a new pair to extend the pages
  * to another category.
- *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +141,8 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'tensor/(root)',
+  'tensor/operations',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -228,11 +229,13 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 pages the `tensor` root (#3020). A pair in this
+ * set also keeps the listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'tensor/(root)',
+  'tensor/operations',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -315,11 +318,52 @@ export function apiRootExportNames(npmName, sections) {
 }
 
 /**
+ * Counts the category-index lines of the pages root that list a name, split by whether the
+ * top-level directory of that index belongs to the record's own package.
+ *
+ * `tools/generate-public-api-index.mjs` links a public listing to a page through its
+ * category-keyed lookup first and, when that misses, through the unique plain-name fallback:
+ * exactly one index line under the whole pages root lists the name. A package-root-paged
+ * record whose name already resolves that way keeps its detail link without a page of its
+ * own, and paging it would repoint the listing away from the page that documents the
+ * implementation under that name. When the name is ambiguous — two or more index lines
+ * outside the record's package, or a page of its own package — no fallback applies, so the
+ * record pages after all and the category-keyed lookup links it.
+ *
+ * @param {string} name - The function name a record carries.
+ * @param {string} ownPackage - The top-level directory of the record's own package.
+ * @returns {{outside: number, own: number}} The listing-line counts under other packages' and
+ *   the record's own package directories.
+ */
+export function indexListings(name, ownPackage) {
+  const counts = { outside: 0, own: 0 };
+  const walk = (dir, rel) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const abs = join(dir, entry.name);
+      const relChild = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) walk(abs, relChild);
+      else if (entry.isFile() && entry.name === INDEX_NAME) {
+        const pkgDir = relChild.split('/')[0];
+        const bucket = pkgDir === ownPackage ? 'own' : 'outside';
+        for (const line of readFileSync(abs, 'utf8').split('\n')) {
+          const m = /^\s*-\s+\[`([^`]+)`\]\(/.exec(line);
+          if (m && m[1] === name) counts[bucket] += 1;
+        }
+      }
+    }
+  };
+  if (existsSync(PAGES_ROOT)) walk(PAGES_ROOT, '');
+  return counts;
+}
+
+/**
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
  * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
+ * A package-root-paged record whose name exactly one other package's index lists is excluded:
+ * the plain-name fallback of the API index already links that listing (see {@link indexListings}).
  * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
  * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
  *
@@ -350,6 +394,13 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
     if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
       const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
       if (!listed) return false;
+      if (packageRootPaged.has(pair)) {
+        // A unique page under another package's directory already links this listing, so this
+        // record pages nothing (see indexListings). On a regeneration the page is listed by
+        // this record's own package indexes too, and own > 0 keeps the selection stable.
+        const { outside, own } = indexListings(r.name, r.package);
+        if (outside === 1 && own === 0) return false;
+      }
     }
     const paged =
       r.surfaces?.functionsExport === true ||
