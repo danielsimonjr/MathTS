@@ -40,4 +40,4 @@ typeof unmesh([
 
 ## See Also
 
-`sparseConnectedComponents` reads the same adjacency pattern, and `dissect` orders its nodes for factorization.
+[`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md) reads the same adjacency pattern, and [`dissect`](../d/dissect.md) orders its nodes for factorization.

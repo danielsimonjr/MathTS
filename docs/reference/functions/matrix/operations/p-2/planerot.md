@@ -43,4 +43,4 @@ planerot([3, 4]).G; // => [[0.6, 0.8], [-0.8, 0.6]]
 
 ## See Also
 
-`qrUpdate` and `qrDelete` apply the same rotations block-wise, and `cossin` factors orthogonal matrices.
+[`qrUpdate`](../q-r/qrUpdate.md) and [`qrDelete`](../q-r/qrDelete.md) apply the same rotations block-wise, and [`cossin`](../c-2/cossin.md) factors orthogonal matrices.

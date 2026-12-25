@@ -42,4 +42,4 @@ r.p[0] !== undefined && r.q[0] !== undefined; // => true
 
 ## See Also
 
-`sprank` gives just the structural rank number, and `colperm` gives a cheap count-based ordering.
+[`sprank`](../s-2/sprank.md) gives just the structural rank number, and [`colperm`](../c-1/colperm.md) gives a cheap count-based ordering.

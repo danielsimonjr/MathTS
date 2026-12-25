@@ -45,4 +45,4 @@ qrMultiply(
 
 ## See Also
 
-`qr` builds the factors and `qrUpdate` changes a rank-1 piece of them.
+`qr` builds the factors and [`qrUpdate`](qrUpdate.md) changes a rank-1 piece of them.

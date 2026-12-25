@@ -37,4 +37,4 @@ rosser()[0]; // => [611, 196, -192, 407, -8, -52, -49, 29]
 
 ## See Also
 
-`wilkinson` builds another symmetric test matrix, and `eigvals` solves this one.
+[`wilkinson`](../v-w/wilkinson.md) builds another symmetric test matrix, and [`eigvals`](../e-f/eigvals.md) solves this one.

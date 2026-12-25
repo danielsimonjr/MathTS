@@ -41,4 +41,4 @@ tanm([
 
 ## See Also
 
-`tanhm` is the hyperbolic sibling and `expm` the underlying engine.
+[`tanhm`](tanhm.md) is the hyperbolic sibling and `expm` the underlying engine.

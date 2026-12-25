@@ -43,4 +43,4 @@ r.D; // => [[3, 0], [0, 2]]
 
 ## See Also
 
-`eig` in the bridge category is SciPy-style, and `DiagonalizableMatrixQ` tests the property this function requires.
+`eig` in the bridge category is SciPy-style, and [`DiagonalizableMatrixQ`](../d/DiagonalizableMatrixQ.md) tests the property this function requires.

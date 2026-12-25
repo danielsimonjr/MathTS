@@ -44,4 +44,4 @@ diagsvd([1], 1, 3); // => [[1, 0, 0]]
 
 ## See Also
 
-`svdvals` produces `s`, and `svd` produces the full factorization.
+[`svdvals`](../s-3/svdvals.md) produces `s`, and [`svd`](../s-2/svd.md) produces the full factorization.

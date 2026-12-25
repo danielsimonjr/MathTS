@@ -49,4 +49,4 @@ funmMultiplyKrylov(
 
 ## See Also
 
-`expmMultiply` runs the specialized exponential action.
+[`expmMultiply`](expmMultiply.md) runs the specialized exponential action.

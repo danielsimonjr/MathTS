@@ -38,4 +38,4 @@ magic(3); // => [[8, 1, 6], [3, 5, 7], [4, 9, 2]]
 
 ## See Also
 
-`gallery('hilb', n)` builds a different test matrix, and `toeplitz` gives another classic structured one.
+[`gallery('hilb', n)`](../g-i/gallery.md) builds a different test matrix, and [`toeplitz`](../t-u/toeplitz.md) gives another classic structured one.

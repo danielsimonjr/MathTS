@@ -45,4 +45,4 @@ invBatched([
 
 ## See Also
 
-`solveBatched` avoids the explicit inverse, and `pageinv` exposes the page-wise API.
+[`solveBatched`](../s-1/solveBatched.md) avoids the explicit inverse, and [`pageinv`](../p-1/pageinv.md) exposes the page-wise API.

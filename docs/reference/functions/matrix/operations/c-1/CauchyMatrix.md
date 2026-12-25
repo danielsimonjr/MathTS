@@ -45,4 +45,4 @@ CauchyMatrix([1, 2]); // => [[0.5, 0.3333333333333333], [0.3333333333333333, 0.2
 
 ## See Also
 
-`toeplitz` builds the other classic structured matrix, and `sparseBmat` builds a sparse Cauchy-like basis matrix.
+[`toeplitz`](../t-u/toeplitz.md) builds the other classic structured matrix, and [`sparseBmat`](../s-1/sparseBmat.md) builds a sparse Cauchy-like basis matrix.

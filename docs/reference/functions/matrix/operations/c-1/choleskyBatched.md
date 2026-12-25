@@ -46,4 +46,4 @@ choleskyBatched([
 
 ## See Also
 
-`chol` factors one dense matrix, and `svdBatched`, `eigBatched`, `detBatched` run batched variants of the other decompositions.
+`chol` factors one dense matrix, and [`svdBatched`](../s-2/svdBatched.md), [`eigBatched`](../e-f/eigBatched.md), [`detBatched`](../d/detBatched.md) run batched variants of the other decompositions.

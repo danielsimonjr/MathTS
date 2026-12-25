@@ -42,4 +42,4 @@ r.count; // => 1
 
 ## See Also
 
-`etree` derives the elimination tree and `dissect` the separator ordering from the same pattern.
+[`etree`](../e-f/etree.md) derives the elimination tree and [`dissect`](../d/dissect.md) the separator ordering from the same pattern.

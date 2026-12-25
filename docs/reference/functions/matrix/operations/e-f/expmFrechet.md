@@ -49,4 +49,4 @@ r.expm; // => [[1, 0], [0, 1]]
 
 ## See Also
 
-`expm` in the bridge category gives the exponential alone; `expmCond` scales the Frechet with the input norm.
+`expm` in the bridge category gives the exponential alone; [`expmCond`](expmCond.md) scales the Frechet with the input norm.

@@ -47,4 +47,4 @@ orthogonalProcrustes(
 
 ## See Also
 
-`cossin` factors the same orthogonal family, and `svd` powers the construction.
+[`cossin`](../c-2/cossin.md) factors the same orthogonal family, and [`svd`](../s-2/svd.md) powers the construction.

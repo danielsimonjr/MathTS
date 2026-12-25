@@ -39,5 +39,5 @@ Select `k` eigenvalues and eigenvectors of a square matrix by a criterion or shi
 ````ts
 eigsK([[2, 1], [1, 2]], 1).values[0].re; // => 3```
 ## See Also
-`eigvals` lists all eigenvalues, and `eigsSparse` runs the matrix-free Arnoldi variant for large operators.
+[`eigvals`](eigvals.md) lists all eigenvalues, and [`eigsSparse`](eigsSparse.md) runs the matrix-free Arnoldi variant for large operators.
 ````

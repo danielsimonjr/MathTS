@@ -55,4 +55,4 @@ cholFlag([
 
 ## See Also
 
-`chol` in the matrix/bridge category throws instead of reporting, and `choleskyBatched` factors stacks of matrices.
+`chol` in the matrix/bridge category throws instead of reporting, and [`choleskyBatched`](choleskyBatched.md) factors stacks of matrices.

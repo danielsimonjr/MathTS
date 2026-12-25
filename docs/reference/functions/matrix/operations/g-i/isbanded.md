@@ -54,4 +54,4 @@ isbanded(
 
 ## See Also
 
-`isdiag`, `istriu`, and `istril` fix one specific band shape each.
+[`isdiag`](isdiag.md), [`istriu`](istriu.md), and [`istril`](istril.md) fix one specific band shape each.

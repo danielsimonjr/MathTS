@@ -37,4 +37,4 @@ spaugment([[2]], 1).toArray(); // => [[1, 2], [2, 0]]
 
 ## See Also
 
-`lstsq` solves the same problem directly, and `splu` factors the augmented form.
+[`lstsq`](../j-l/lstsq.md) solves the same problem directly, and [`splu`](splu.md) factors the augmented form.

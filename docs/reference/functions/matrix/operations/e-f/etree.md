@@ -41,4 +41,4 @@ etree([
 
 ## See Also
 
-`symbfact` counts the symbolic factor nonzeros on this tree, and `dissect` orders the columns instead.
+[`symbfact`](../s-3/symbfact.md) counts the symbolic factor nonzeros on this tree, and [`dissect`](../d/dissect.md) orders the columns instead.

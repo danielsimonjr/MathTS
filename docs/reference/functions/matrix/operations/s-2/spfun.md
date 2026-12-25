@@ -43,4 +43,4 @@ spfun(
 
 ## See Also
 
-`spones` is the replace-by-one special case.
+[`spones`](spones.md) is the replace-by-one special case.

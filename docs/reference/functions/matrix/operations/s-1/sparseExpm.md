@@ -42,4 +42,4 @@ typeof E; // => 'object'
 
 ## See Also
 
-`expmMultiply` applies `exp(A)` without forming it, and `expm` in the bridge category is the dense entry.
+[`expmMultiply`](../e-f/expmMultiply.md) applies [`exp(A)`](../../../arithmetic/arith-dispatch/a-l/exp.md) without forming it, and `expm` in the bridge category is the dense entry.

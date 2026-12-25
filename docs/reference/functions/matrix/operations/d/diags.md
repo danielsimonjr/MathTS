@@ -46,4 +46,4 @@ diags([[1, 2], 5], [0, 1], [2, 2]).toArray(); // => [[1, 5], [0, 2]]
 
 ## See Also
 
-`spdiags` reads existing diagonals, and `sparseEye` builds the identity.
+[`spdiags`](../s-2/spdiags.md) reads existing diagonals, and [`sparseEye`](../s-1/sparseEye.md) builds the identity.

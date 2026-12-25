@@ -44,4 +44,4 @@ gallery('minij', 3); // => [[1, 1, 1], [1, 2, 2], [1, 2, 3]]
 
 ## See Also
 
-`magic`, `toeplitz`, and `wilkinson` build other named test matrices one at a time.
+[`magic`](../m-n/magic.md), [`toeplitz`](../t-u/toeplitz.md), and [`wilkinson`](../v-w/wilkinson.md) build other named test matrices one at a time.

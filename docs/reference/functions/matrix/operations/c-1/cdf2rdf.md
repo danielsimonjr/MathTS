@@ -52,4 +52,4 @@ cdf2rdf(V, [
 
 ## See Also
 
-`eigsSparse` computes the complex form directly, and `ordschur` reorders the real block structure.
+[`eigsSparse`](../e-f/eigsSparse.md) computes the complex form directly, and [`ordschur`](../o/ordschur.md) reorders the real block structure.

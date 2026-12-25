@@ -40,4 +40,4 @@ isSptriangular([
 
 ## See Also
 
-`splu` needs triangularity for its cheap path, and `spbandwidth` measures the band instead.
+[`splu`](../s-2/splu.md) needs triangularity for its cheap path, and [`spbandwidth`](../s-2/spbandwidth.md) measures the band instead.

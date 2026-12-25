@@ -37,4 +37,4 @@ wilkinson(3); // => [[1, 1, 0], [1, 0, 1], [0, 1, 1]]
 
 ## See Also
 
-`rosser` gives the 8 × 8 dense test matrix, and `eigvalsh`-style symmetric solvers read this one.
+[`rosser`](../q-r/rosser.md) gives the 8 × 8 dense test matrix, and [`eigvalsh`](../e-f/eigvalsh.md)-style symmetric solvers read this one.

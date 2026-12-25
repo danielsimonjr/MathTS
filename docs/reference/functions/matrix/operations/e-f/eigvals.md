@@ -42,4 +42,4 @@ ev[0].im; // => 0
 
 ## See Also
 
-`eigvalsBanded` and `eigvalshTridiagonal` read structured inputs, and `eig` adds vectors.
+[`eigvalsBanded`](eigvalsBanded.md) and [`eigvalshTridiagonal`](eigvalshTridiagonal.md) read structured inputs, and `eig` adds vectors.

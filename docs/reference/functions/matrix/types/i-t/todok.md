@@ -54,4 +54,4 @@ todok([
 
 ## See Also
 
-`tocsr`, `tocsc`, `tocoo`, `tolil`, `todia`, and `tobsr`.
+[`tocsr`](tocsr.md), [`tocsc`](tocsc.md), [`tocoo`](tocoo.md), [`tolil`](tolil.md), [`todia`](todia.md), and [`tobsr`](tobsr.md).

@@ -38,4 +38,4 @@ typeof r.R; // => 'object'
 
 ## See Also
 
-`balance` and `matrixBalance` scale dense matrices, and `splu` accepts a permutation from this routine.
+[`balance`](../a-b/balance.md) and [`matrixBalance`](../m-n/matrixBalance.md) scale dense matrices, and [`splu`](../s-2/splu.md) accepts a permutation from this routine.

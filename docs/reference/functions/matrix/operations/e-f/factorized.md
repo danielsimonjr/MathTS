@@ -41,4 +41,4 @@ solve([2, 3]); // => [1, 1]
 
 ## See Also
 
-`splu` exposes the full factor object with the transposed and conjugated solves.
+[`splu`](../s-2/splu.md) exposes the full factor object with the transposed and conjugated solves.
