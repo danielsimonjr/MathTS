@@ -1790,44 +1790,41 @@
       ]
     },
     "assembly": {
-      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of @danielsimonjr/mathts-wasm, so the category root docs/reference/functions/assembly joins the accepted keys.",
-      "paths": ["docs/reference/functions/assembly"]
-    },
-    "_-h": {
-      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the (root) category reuse the _-h folder name.",
-      "paths": ["docs/reference/functions/assembly/(root)/_-h"]
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of @danielsimonjr/mathts-wasm, so the category root docs/reference/functions/assembly joins the accepted keys. Wave 7 adds assembly (#3020).",
+      "paths": ["docs/reference/functions/assembly", "assembly"]
     },
     "array-kernels": {
-      "reason": "Wave 7 of the function reference (#3020) pages the the array-kernels category of the AssemblyScript package: array-kernels sits under docs/reference/functions/assembly.",
-      "paths": ["docs/reference/functions/assembly/array-kernels"]
+      "reason": "Wave 7 of the function reference (#3020) pages the the array-kernels category of the AssemblyScript package: array-kernels sits under docs/reference/functions/assembly. Wave 7 adds assembly/src/array-kernels (#3020).",
+      "paths": ["docs/reference/functions/assembly/array-kernels", "assembly/src/array-kernels"]
     },
     "b-g": {
-      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the b-g category reuse the b-g folder name.",
-      "paths": ["docs/reference/functions/assembly/array-kernels/b-g"]
-    },
-    "l-w": {
-      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the l-w category reuse the l-w folder name.",
-      "paths": ["docs/reference/functions/assembly/array-kernels/l-w"]
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the b-g category reuse the b-g folder name. Wave 7 adds docs/reference/functions/statistics/random-objects/b-g (#3020).",
+      "paths": [
+        "docs/reference/functions/assembly/array-kernels/b-g",
+        "docs/reference/functions/statistics/random-objects/b-g"
+      ]
     },
     "matrix-kernels": {
-      "reason": "Wave 7 of the function reference (#3020) pages the the matrix-kernels category of the AssemblyScript package: matrix-kernels sits under docs/reference/functions/assembly.",
-      "paths": ["docs/reference/functions/assembly/matrix-kernels"]
+      "reason": "Wave 7 of the function reference (#3020) pages the the matrix-kernels category of the AssemblyScript package: matrix-kernels sits under docs/reference/functions/assembly. The src mirror assembly/src/matrix-kernels of the same name shares the key (#3020).",
+      "paths": ["docs/reference/functions/assembly/matrix-kernels", "assembly/src/matrix-kernels"]
     },
     "ops": {
-      "reason": "Wave 7 of the function reference (#3020) pages the the ops category of the AssemblyScript package: ops sits under docs/reference/functions/assembly.",
-      "paths": ["docs/reference/functions/assembly/ops"]
+      "reason": "Wave 7 of the function reference (#3020) pages the the ops category of the AssemblyScript package: ops sits under docs/reference/functions/assembly. The src mirror assembly/src/ops of the same name shares the key (#3020).",
+      "paths": ["docs/reference/functions/assembly/ops", "assembly/src/ops"]
     },
     "c-4": {
-      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the c-4 category reuse the c-4 folder name.",
-      "paths": ["docs/reference/functions/assembly/ops/c-4"]
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the c-4 category reuse the c-4 folder name. Wave 7 adds docs/reference/functions/functions/typed/c-4 (#3020).",
+      "paths": [
+        "docs/reference/functions/assembly/ops/c-4",
+        "docs/reference/functions/functions/typed/c-4"
+      ]
     },
     "d-l": {
-      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the d-l category reuse the d-l folder name.",
-      "paths": ["docs/reference/functions/assembly/ops/d-l"]
-    },
-    "n-v": {
-      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the n-v category reuse the n-v folder name.",
-      "paths": ["docs/reference/functions/assembly/ops/n-v"]
+      "reason": "Wave 7 of the function reference (#3020) pages the package-root categories of the AssemblyScript package under docs/reference/functions/assembly, and the first-letter buckets of assembly/the d-l category reuse the d-l folder name. Wave 7 adds docs/reference/functions/functions/ml/d-l (#3020).",
+      "paths": [
+        "docs/reference/functions/assembly/ops/d-l",
+        "docs/reference/functions/functions/ml/d-l"
+      ]
     }
   },
   "baseline": {},
