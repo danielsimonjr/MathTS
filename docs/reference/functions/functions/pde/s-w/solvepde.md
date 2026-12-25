@@ -23,7 +23,7 @@ Solves a `PDEModel` (stationary or transient, MATLAB `solvepde`).
 
 - `solvepde(model, tlist?)` without `tlist` solves the stationary elliptic system (direct/Krylov solve with nonlinearity iterations when coefficients or radiation BCs depend on state) and returns `StationaryResults`; with `tlist` it time-integrates the parabolic (`d != 0`) or hyperbolic (`m != 0`) system — TR-BDF2 or Newmark-β — and returns `TimeDependentResults`.
 - Stationary results expose `evaluateSolution`/`evaluateGradient`/`interpolateSolution`, a `NumEquations` for the coupled count, and the mesh behind the solve.
-- The solver needs a mesh ([`generateMesh`](="../e-f/generateMesh.md")) and coefficient assignments; without a Dirichlet condition a pure-Neumann Laplace operator is singular and the solution diverges.
+- The solver needs a mesh ([`generateMesh`](../e-f/generateMesh.md)) and coefficient assignments; without a Dirichlet condition a pure-Neumann Laplace operator is singular and the solution diverges.
 
 ## Examples
 
