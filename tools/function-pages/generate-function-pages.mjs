@@ -262,6 +262,18 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * root stays name-unique — the invariant the public API index's plain-name fallback
  * (`buildPageIndexMap`) depends on.
  */
+/**
+ * The wave-7 plot pairs of {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the package-root surfaces
+ * this branch pages beyond `main`. The public API index guards its collision logic with these
+ * pairs only — a plain row keeps its plain link unless the colliding page belongs to one of
+ * these pairs, so the core package-root pages `main` already links are not taken away again.
+ */
+export const PLOT_PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'plot/charts',
+  'plot/three',
+  'plot/render',
+]);
+
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'gpu/(root)',
   'core/config',
@@ -271,9 +283,7 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'core/numeric',
   'core/typed-function',
   'core/types',
-  'plot/charts',
-  'plot/three',
-  'plot/render',
+  ...PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
 ]);
 
 /** Path of the generated public API index, the authority for a package root's names. */

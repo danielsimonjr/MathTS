@@ -3359,7 +3359,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`fcn2optimexpr`](../reference/functions/functions/numeric/f-1/fcn2optimexpr.md) · function · `(fcn: (...args: never[]) => NestedNumbers, inputs: readonly ExpressionOperand[], options: Fcn2optimexprOptions = {}): OptimizationExpression`
 - [`fgoalattain`](../reference/functions/functions/numeric/f-1/fgoalattain.md) · function · `(fun: (x: number[]) => number[], x0: readonly number[], goal: ProgramVector, weight: ProgramVector | number, opts: FgoalattainOptions = {}): FgoalattainResult`
 - [`filterNaN`](../reference/functions/functions/numeric/f-1/filterNaN.md) · function · `(M: readonly (readonly number[])[]): number[][]`
-- [`find`](functions.md) · alias · `(sub?: string): string[]`
+- [`find`](../reference/functions/core/types/a-f/find.md) · alias · `(sub?: string): string[]`
 - [`findiis`](../reference/functions/functions/numeric/f-1/findiis.md) · function · `(target: OptimizationProblem | EquationProblem | FindiisFields): InfeasibleSubset`
 - [`findindex`](../reference/functions/functions/numeric/f-1/findindex.md) · function · `(array: OptimizationExpression | OptimizationConstraint, ...indices: ArrayIndex[]): number | number[] | (number | number[])[]`
 - [`findMinimum`](../reference/functions/functions/numeric/f-1/findMinimum.md) · function · `(f: (x: number, index: number) => number, brackets: | readonly [readonly number[], readonly number[]] | readonly [readonly number[], readonly number[], readonly number[]] | readonly (readonly [number, number])[], opts: ElementwiseSolveOp...`
@@ -8573,7 +8573,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`COMPLEX_ONE`](compat.md) · constant
 - [`COMPLEX_ZERO`](compat.md) · constant
 - [`computePool`](compat.md) · constant
-- [`create`](compat.md) · function · `(factories?: CompatFactoryInput, config?: Partial<CompatConfig> & { number?: 'number'; matrix?: 'Matrix' }): DefaultInstance`
+- [`create`](../reference/functions/core/typed-function/c-t/create.md) · function · `(factories?: CompatFactoryInput, config?: Partial<CompatConfig> & { number?: 'number'; matrix?: 'Matrix' }): DefaultInstance`
 - [`DenseMatrix`](compat.md) · alias · `new (data?: unknown[] | BridgeDenseMatrix | DenseMatrix | { data: unknown[]; size: number[]; datatype?: string; } | null, datatype?: string): import("...`
 - [`FRACTION_ONE`](compat.md) · constant
 - [`FRACTION_ZERO`](compat.md) · constant
@@ -8908,7 +8908,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`isFunctionAssignmentNode`](../reference/functions/core/type-guards/i-1/isFunctionAssignmentNode.md) · alias · `(value: unknown): value is CompatFunctionAssignmentNode<MathNode>`
 - [`isFunctionNode`](../reference/functions/core/type-guards/i-1/isFunctionNode.md) · alias · `(value: unknown): value is CompatFunctionNode`
 - [`isHelp`](../reference/functions/core/type-guards/i-1/isHelp.md) · alias · `(value: unknown): value is InstanceType<typeof Help>`
-- [`isIndex`](compat.md) · alias · `(x: unknown): x is Index`
+- [`isIndex`](../reference/functions/core/factory-substrate/c-r/isIndex.md) · alias · `(x: unknown): x is Index`
 - [`isIndexNode`](../reference/functions/core/type-guards/i-1/isIndexNode.md) · alias · `(value: unknown): value is CompatIndexNode<MathNode[]>`
 - [`isInteger`](../reference/functions/functions/factories/i-l/isInteger.md) · function · `(...args: unknown[]): unknown`
 - [`isIntegerDependencies`](compat.md) · constant
@@ -8932,7 +8932,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`isPositiveDependencies`](compat.md) · constant
 - [`isPrime`](../reference/functions/functions/typed/i-1/isPrime.md) · function · `(...args: unknown[]): unknown`
 - [`isPrimeDependencies`](compat.md) · constant
-- [`isRange`](compat.md) · alias · `(x: unknown): x is Range & RangeInterface`
+- [`isRange`](../reference/functions/core/factory-substrate/c-r/isRange.md) · alias · `(x: unknown): x is Range & RangeInterface`
 - [`isRangeNode`](../reference/functions/core/type-guards/i-2/isRangeNode.md) · alias · `(value: unknown): value is CompatRangeNode`
 - [`isRegExp`](../reference/functions/core/type-guards/i-2/isRegExp.md) · alias · `(x: unknown): x is RegExp`
 - [`isRelationalNode`](../reference/functions/core/type-guards/i-2/isRelationalNode.md) · alias · `(value: unknown): value is CompatRelationalNode`
@@ -8941,7 +8941,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`isString`](../reference/functions/core/type-guards/i-2/isString.md) · alias · `(x: unknown): x is string`
 - [`isSymbolNode`](../reference/functions/core/type-guards/i-2/isSymbolNode.md) · alias · `(value: unknown): value is CompatSymbolNode`
 - [`isUndefined`](../reference/functions/core/type-guards/i-2/isUndefined.md) · alias · `(x: unknown): x is undefined`
-- [`isUnit`](compat.md) · alias · `(value: unknown)`
+- [`isUnit`](../reference/functions/core/factory-substrate/c-r/isUnit.md) · alias · `(value: unknown)`
 - [`isZero`](../reference/functions/functions/factories/i-l/isZero.md) · function · `(...args: unknown[]): unknown`
 - [`isZeroDependencies`](compat.md) · constant
 - [`kldivergence`](../reference/functions/statistics/api-bindings/b-s/kldivergence.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
@@ -9218,7 +9218,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`traceDependencies`](compat.md) · constant
 - [`transposeDependencies`](compat.md) · constant
 - [`trueDependencies`](compat.md) · constant
-- [`typed`](compat.md) · alias · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[k...`
+- [`typed`](../reference/functions/core/typed-function/c-t/typed.md) · alias · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[k...`
 - [`typeOf`](../reference/functions/functions/factories/s-t/typeOf.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`typeOfDependencies`](compat.md) · constant
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · alias · `(args_0: BigNumber): BigNumber`
@@ -9281,7 +9281,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`compatVersion`](compat.md) · constant
 - [`Complex`](compat.md) · alias · `(value?: unknown, imaginary?: number): CompatComplexValue`
 - [`equalText`](../reference/functions/functions/typed/e-1/equalText.md) · alias · `(left: string, right: string): boolean`
-- [`factory`](compat.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: import("@danielsimonjr/mathts-core/internal...`
+- [`factory`](../reference/functions/core/factory-substrate/c-r/factory.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: import("@danielsimonjr/mathts-core/internal...`
 - [`hex`](../reference/functions/functions/typed/h-3/hex.md) · alias · `(args_0: BigNumber): string`
 - [`index`](compat.md) · alias · `(...ranges: unknown[]): CompatIndexToken`
 - [`Index`](compat.md) · class · `new (...ranges: unknown[]): { readonly type: string; readonly isIndex: boolean; _dimensions: IndexDimension[]; _sourceSize: (n...`
@@ -9346,7 +9346,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### serialization (1)
 
-- [`replacer`](compat.md) · function · `(this: unknown, key: string, value: unknown): unknown`
+- [`replacer`](../reference/functions/core/factory-substrate/c-r/replacer.md) · function · `(this: unknown, key: string, value: unknown): unknown`
 
 ### shared (1)
 
@@ -9416,7 +9416,7 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 ### (root) (35)
 
 - [`buildSignature`](typed-function.md) · function · `(...types: string[]): string`
-- [`create`](typed-function.md) · function · `() => VendorTypedInstance`
+- [`create`](../reference/functions/core/typed-function/c-t/create.md) · function · `() => VendorTypedInstance`
 - [`createRobustSubtypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, parentProp: string): (x: unknown) => boolean`
 - [`createRobustTypeDef`](typed-function.md) · function · `(name: string, instanceProp: string, protoProp?: string): TypeDef`
 - [`createRobustTypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, protoProp?: string): (x: unknown) => boolean`
@@ -9448,7 +9448,7 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 - [`NoMatchingSignatureError`](typed-function.md) · class · `new (functionName: string, actualTypes: string[], availableSignatures: string[])`
 - [`parseSignature`](typed-function.md) · function · `(signature: string): string[]`
 - [`TypeConversionError`](typed-function.md) · class · `new (fromType: string, toType: string, originalError?: Error | undefined)`
-- [`typed`](typed-function.md) · function · `(name: string, signatures: Record<string, ((...args: never[]) => unknown) | { referTo: { references: string[]; callback: (...fns: Array<(...args: unknown[]) => unknown>) => (...args: unknown[]) => unknown; }; } | { referToSelf: { callbac...`
+- [`typed`](../reference/functions/core/typed-function/c-t/typed.md) · function · `(name: string, signatures: Record<string, ((...args: never[]) => unknown) | { referTo: { references: string[]; callback: (...fns: Array<(...args: unknown[]) => unknown>) => (...args: unknown[]) => unknown; }; } | { referToSelf: { callbac...`
 - [`TYPED_FUNCTION_TYPE`](typed-function.md) · constant
 
 ## @danielsimonjr/mathts-parallel/worker
@@ -13088,47 +13088,47 @@ Root exports: 169. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### (root) (53)
 
-- [`addExactScales`](units.md) · function
+- [`addExactScales`](../reference/functions/core/types/a-f/addExactScales.md) · function
 - [`ALL_UNITS`](units.md) · constant
 - [`BASE_UNITS`](units.md) · constant
 - [`BEST_PREFIXES`](units.md) · constant
-- [`binaryExactScale`](units.md) · function
-- [`clearExactScaleNumberCache`](units.md) · function
-- [`decimalExactScale`](units.md) · function
+- [`binaryExactScale`](../reference/functions/core/types/a-f/binaryExactScale.md) · function
+- [`clearExactScaleNumberCache`](../reference/functions/core/types/a-f/clearExactScaleNumberCache.md) · function
+- [`decimalExactScale`](../reference/functions/core/types/a-f/decimalExactScale.md) · function
 - [`DERIVED_UNITS`](units.md) · constant
-- [`dim`](units.md) · function
+- [`dim`](../reference/functions/core/types/a-f/dim.md) · function
 - [`DIMENSIONLESS`](units.md) · constant
 - [`DimensionMismatchError`](units.md) · class
-- [`divideExactScales`](units.md) · function
-- [`exactScaleNumberCacheSize`](units.md) · function
-- [`exactScaleOf`](units.md) · function
-- [`exactScalesEqual`](units.md) · function
-- [`exactScaleToNumber`](units.md) · function
-- [`formatExactScale`](units.md) · function
-- [`fromSiDimensions`](units.md) · function
-- [`fromSiDimensionVector`](units.md) · function
-- [`getPrefix`](units.md) · function
-- [`getUnitPrefix`](units.md) · function
-- [`getUnitRow`](units.md) · function
-- [`irrationalPower`](units.md) · function
-- [`isRationalScale`](units.md) · function
+- [`divideExactScales`](../reference/functions/core/types/a-f/divideExactScales.md) · function
+- [`exactScaleNumberCacheSize`](../reference/functions/core/types/a-f/exactScaleNumberCacheSize.md) · function
+- [`exactScaleOf`](../reference/functions/core/types/a-f/exactScaleOf.md) · function
+- [`exactScalesEqual`](../reference/functions/core/types/a-f/exactScalesEqual.md) · function
+- [`exactScaleToNumber`](../reference/functions/core/types/a-f/exactScaleToNumber.md) · function
+- [`formatExactScale`](../reference/functions/core/types/a-f/formatExactScale.md) · function
+- [`fromSiDimensions`](../reference/functions/core/types/a-f/fromSiDimensions.md) · function
+- [`fromSiDimensionVector`](../reference/functions/core/types/a-f/fromSiDimensionVector.md) · function
+- [`getPrefix`](../reference/functions/core/types/g-m/getPrefix.md) · function
+- [`getUnitPrefix`](../reference/functions/core/types/g-m/getUnitPrefix.md) · function
+- [`getUnitRow`](../reference/functions/core/types/g-m/getUnitRow.md) · function
+- [`irrationalPower`](../reference/functions/core/types/g-m/irrationalPower.md) · function
+- [`isRationalScale`](../reference/functions/core/types/g-m/isRationalScale.md) · function
 - [`isUnitValue`](units.md) · function
 - [`LN2_EXACT_SCALE`](units.md) · constant
-- [`multiplyExactScales`](units.md) · function
+- [`multiplyExactScales`](../reference/functions/core/types/g-m/multiplyExactScales.md) · function
 - [`NAMED_IRRATIONALS`](units.md) · constant
 - [`NAMED_SCALES`](units.md) · constant
-- [`namedExactScale`](units.md) · function
-- [`namedIrrationalScale`](units.md) · function
+- [`namedExactScale`](../reference/functions/core/types/n-r/namedExactScale.md) · function
+- [`namedIrrationalScale`](../reference/functions/core/types/n-r/namedIrrationalScale.md) · function
 - [`PI_EXACT_SCALE`](units.md) · constant
-- [`powerExactScale`](units.md) · function
-- [`ratioExactScale`](units.md) · function
-- [`readScaleExpression`](units.md) · function
-- [`readUnitScale`](units.md) · function
+- [`powerExactScale`](../reference/functions/core/types/n-r/powerExactScale.md) · function
+- [`ratioExactScale`](../reference/functions/core/types/n-r/ratioExactScale.md) · function
+- [`readScaleExpression`](../reference/functions/core/types/n-r/readScaleExpression.md) · function
+- [`readUnitScale`](../reference/functions/core/types/n-r/readUnitScale.md) · function
 - [`REFUSED_UNIT_SPELLINGS`](units.md) · constant
 - [`SI_DIMENSION_LENGTH`](units.md) · constant
 - [`SI_PREFIXES`](units.md) · constant
-- [`toSiDimensions`](units.md) · function
-- [`toSiDimensionVector`](units.md) · function
+- [`toSiDimensions`](../reference/functions/core/types/s-v/toSiDimensions.md) · function
+- [`toSiDimensionVector`](../reference/functions/core/types/s-v/toSiDimensionVector.md) · function
 - [`Unit`](units.md) · class
 - [`UNIT_ALIASES`](units.md) · constant
 - [`UNIT_DIMENSION_LENGTH`](units.md) · constant
@@ -13137,10 +13137,10 @@ Root exports: 169. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`UNIT_ROW_ALIASES`](units.md) · constant
 - [`UNIT_ROWS`](units.md) · constant
 - [`UnitParseError`](units.md) · class
-- [`unitPrefixExactScale`](units.md) · function
-- [`unitRowExactOffset`](units.md) · function
-- [`unitRowExactScale`](units.md) · function
-- [`unitRowValue`](units.md) · function
+- [`unitPrefixExactScale`](../reference/functions/core/types/s-v/unitPrefixExactScale.md) · function
+- [`unitRowExactOffset`](../reference/functions/core/types/s-v/unitRowExactOffset.md) · function
+- [`unitRowExactScale`](../reference/functions/core/types/s-v/unitRowExactScale.md) · function
+- [`unitRowValue`](../reference/functions/core/types/s-v/unitRowValue.md) · function
 
 ### factory-substrate (1)
 
@@ -13148,7 +13148,7 @@ Root exports: 169. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### numeric (1)
 
-- [`find`](units.md) · alias · `(sub?: string): string[]`
+- [`find`](../reference/functions/core/types/a-f/find.md) · alias · `(sub?: string): string[]`
 
 ### types (114)
 

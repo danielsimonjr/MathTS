@@ -43,7 +43,7 @@ import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, NPM_PACKAGE_PAGE, repositoryUrl } from './site-config.mjs';
 import {
-  PACKAGE_ROOT_PAGED_CATEGORIES,
+  PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
   simplifyType,
 } from './function-pages/generate-function-pages.mjs';
 
@@ -257,19 +257,20 @@ export function docPageFallbackNames(docText) {
 }
 
 /**
- * Page-path prefixes of the wave-7 plot package-root surface (the plot pairs of
- * PACKAGE_ROOT_PAGED_CATEGORIES). These are the newest pages: the guard below stops their
- * rows' names from claiming existing detail links of other packages. The `gpu/(root)` pages
- * stay outside the guard — they landed on `main` with their own verified link behavior.
+ * Page-path prefixes of the wave-7 plot package-root surface, the PLOT_PACKAGE_ROOT_PAGED
+ * pairs. These are the only package-root pages this branch adds beyond `main`: the guard
+ * below stops their rows' names from claiming existing detail links of other packages, and
+ * only theirs. The core package-root pages (`core/types`, `core/typed-function`, ...) and the
+ * `gpu/(root)` pages land on `main` with their own verified link behavior, so they stay
+ * outside the guard — `main`'s detail links of every row they serve are kept untouched.
  */
-const PACKAGE_ROOT_PAGE_PREFIXES = [...PACKAGE_ROOT_PAGED_CATEGORIES]
-  // (root) is the record's pseudo-category — its pages are the wave-6/7 gpu root pages.
-  .filter((pair) => pair !== 'gpu/(root)')
-  .map((pair) => `${pair}/`);
+const PLOT_PACKAGE_ROOT_PAGE_PREFIXES = [...PLOT_PACKAGE_ROOT_PAGED_CATEGORIES].map(
+  (pair) => `${pair}/`
+);
 
-/** Does a page path (page-index relative) sit under a package-root-paged surface? */
-function isPackageRootPage(rel) {
-  return PACKAGE_ROOT_PAGE_PREFIXES.some((prefix) => rel.startsWith(prefix));
+/** Does a page path (page-index relative) sit under a plot package-root-paged surface? */
+function isPlotPackageRootPage(rel) {
+  return PLOT_PACKAGE_ROOT_PAGE_PREFIXES.some((prefix) => rel.startsWith(prefix));
 }
 
 /** Markdown link for the export name: its function page, or the package docs page. */
@@ -280,10 +281,12 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage, record = nu
   const pages = typeof pageIndex.pages === 'function' ? pageIndex.pages(name) : [];
   // A package-root page must not replace a row's existing detail link: when the only page
   // of the name sits under a package-root-paged surface and the record names another
+  // A plot package-root page must not replace a row's existing detail link: when the only
+  // page of the name sits under a plot package-root surface and the record names another
   // package, the row keeps its package docs page.
   if (
     plain &&
-    isPackageRootPage(plain) &&
+    isPlotPackageRootPage(plain) &&
     basename(record?.package ?? '') !== plain.split('/')[0]
   ) {
     return docPage ?? '';
@@ -292,13 +295,13 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage, record = nu
   // The name carries several pages (two packages page functions of the same name): the
   // plain-name link exists only for a unique name, so the row lost its link when the newest
   // page landed. Decide without stealing an existing detail link — prefer the page of the
-  // record's own package, then a page outside the package-root-paged surfaces, and take the
+  // record's own package, then a page outside the plot package-root surfaces, and take the
   // package docs page when that leaves zero or several candidates.
   if (pages.length > 1) {
     const ownPkg = record?.package ? basename(record.package) : null;
     let candidates = ownPkg ? pages.filter((p) => p.split('/')[0] === ownPkg) : [];
     if (candidates.length !== 1) {
-      candidates = pages.filter((p) => !isPackageRootPage(p));
+      candidates = pages.filter((p) => !isPlotPackageRootPage(p));
       if (candidates.length !== 1) candidates = [];
     }
     if (candidates.length === 1) return `../reference/functions/${candidates[0]}`;

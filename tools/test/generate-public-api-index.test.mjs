@@ -214,6 +214,28 @@ test('a package-root page never replaces an existing detail link of a foreign ro
   );
 });
 
+test('a core package-root page keeps the detail link main already serves', () => {
+  const pageIndex = new PageIndexMap();
+  pageIndex.note('find', 'core/types/a-f/find.md');
+  pageIndex.set('find', 'core/types/a-f/find.md');
+  // The units row of `find` must keep its core detail page: the guard covers the plot
+  // package-root pairs only, never a core page that `main` links.
+  assert.equal(
+    pageHref('units', 'types', 'find', pageIndex, 'units.md', { package: 'units' }),
+    '../reference/functions/core/types/a-f/find.md'
+  );
+  // Same for the multi-page branch: a core page is a candidate, not a filtered one.
+  const pageIndex2 = new PageIndexMap();
+  pageIndex2.note('create', 'core/typed-function/c-t/create.md');
+  pageIndex2.note('create', 'plot/charts/a-u/create.md');
+  assert.equal(
+    pageHref('typed-function', 'factories', 'create', pageIndex2, 'typed-function.md', {
+      package: 'packages/typed-function',
+    }),
+    '../reference/functions/core/typed-function/c-t/create.md'
+  );
+});
+
 test('a plain-name map (older caller) still answers without the pages lookup', () => {
   const pageIndex = new Map([
     ['tensor|operations|scatter', 'tensor/operations/s/scatter.md'],
