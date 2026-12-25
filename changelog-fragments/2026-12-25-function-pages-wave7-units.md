@@ -43,3 +43,16 @@
   - the units `isUnitValue` page). No page lost its hand-written prose across the merge's
     letter-bucket moves (`cubature`/`cumulativeSimpson` moved `c-1` → `c-2` with prose
     verified).
+
+- Wave 7 units lane merge 7 (`c7b1a97d0`, PR #3092, the wasm wave): the 286 assembly pages
+  of `docs/reference/functions/assembly`, the five assembly pairs of `CATEGORIES` and
+  `PACKAGE_ROOT_PAGED_CATEGORIES`, the committed `package-root-paged-names.json` and its
+  `PACKAGE_ROOT_PAGED_NAMES_FILE` gate, `resolveUnresolvedRecord` and the docs-only runner
+  pin join the units branch; the pass-2 selection now walks the `resolveUnresolvedRecord`
+  output (main's composition) while keeping the units `wanted` gate and the
+  alias-type-guard clause (`isUnitValue` still pages through its own gate). The outside-pages
+  count becomes 6,173 (6,172 + the units `isUnitValue` page). `docs/api/API.md` keeps every
+  detail link of both parents (0 of main's 6,837 `reference/functions/` links lost, 0 of the
+  branch's 6,562 lost) and keeps the units links. No allowlist edit: check-layout 0 errors
+  and the layout pin 32/32 (no duplicate allowlist key). bun.lock stays at blob
+  `57f50cd93847030113214cf4a04418e160e25894`.
