@@ -178,7 +178,10 @@ test('an ambiguous name resolves to the canonical functions-export page, not a d
     ['autograd|(root)|derivative', 'autograd/(root)/d-v/derivative.md'],
   ]);
   const pagesByName = new Map([
-    ['derivative', new Set(['functions/factories/d-h/derivative.md', 'autograd/(root)/d-v/derivative.md'])],
+    [
+      'derivative',
+      new Set(['functions/factories/d-h/derivative.md', 'autograd/(root)/d-v/derivative.md']),
+    ],
   ]);
   const docs = 'compat.md';
   assert.equal(
