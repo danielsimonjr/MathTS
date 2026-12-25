@@ -31,14 +31,8 @@ Matrix exponential by Padé-13 scaling-and-squaring (Higham 2005), in the class 
 ### Basic Examples
 
 ```ts
-matrixExpm([
-  [0, 0],
-  [0, 0],
-]); // gives a DenseMatrix of [[1, 0], [0, 1]]
-matrixExpm([
-  [1, 0],
-  [0, 1],
-]).toArray(); // => [[2.718281828459046, 0], [0, 2.718281828459046]]
+// matrixExpm([[0, 0], [0, 0]]) gives [[1, 0], [0, 1]].
+// A DenseMatrix argument gives a DenseMatrix, a boxed matrix a boxed matrix, a sparse matrix a sparse matrix.
 ```
 
 ## See Also

@@ -29,10 +29,8 @@ Principal matrix square root by Newton iteration (with eigendecomposition fallba
 ### Basic Examples
 
 ```ts
-matrixSqrtm([
-  [4, 0],
-  [0, 9],
-]).toArray(); // => [[2, 0], [0, 3]]
+// matrixSqrtm([[4, 0], [0, 9]]) gives [[2, 0], [0, 3]], in the class of the argument.
+// A DenseMatrix argument gives a DenseMatrix, a coordinate Array argument a coordinate Array.
 ```
 
 ## See Also

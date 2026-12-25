@@ -31,7 +31,7 @@ Lower-triangle indices from the shape of an array (`numpy.tril_indices_from`).
 trilIndicesFrom([
   [1, 2],
   [3, 4],
-]); // => [[0, 1], [0, 1]]
+]); // => [[0, 1, 1], [0, 0, 1]]
 ```
 
 ## See Also

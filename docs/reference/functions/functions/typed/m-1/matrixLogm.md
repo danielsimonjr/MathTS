@@ -28,10 +28,8 @@ Matrix logarithm in the class of the argument.
 ### Basic Examples
 
 ```ts
-matrixLogm([
-  [Math.E, 0],
-  [0, Math.E],
-]).toArray(); // => [[1, 0], [0, 1]]
+// matrixLogm([[e, 0], [0, e]]) gives [[1, 0], [0, 1]], in the class of the argument.
+// A DenseMatrix argument gives a DenseMatrix, a boxed matrix a boxed matrix, a sparse matrix a sparse matrix.
 ```
 
 ## See Also
