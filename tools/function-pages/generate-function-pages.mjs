@@ -381,7 +381,9 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
     // page turns into an orphan when the pair later joins the set), and the pages are
     // for the public API exports only. A `publicApiOnly` pair keeps the gate for every
     // record, as its waves authored them.
-    const gated = publicApiOnly.has(pair) || (packageRootPaged.has(pair) && r.surfaces?.functionsExport !== true);
+    const gated =
+      publicApiOnly.has(pair) ||
+      (packageRootPaged.has(pair) && r.surfaces?.functionsExport !== true);
     if (gated) {
       const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
       if (!listed) return false;

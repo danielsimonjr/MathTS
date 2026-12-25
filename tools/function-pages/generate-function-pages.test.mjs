@@ -174,7 +174,8 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.every(
       (r) =>
         r.classification === 'function' ||
-        (r.classification === 'alias' && PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))
+        (r.classification === 'alias' &&
+          PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))
     )
   );
 });
@@ -192,7 +193,10 @@ test('a wave-7 package-root category pages an earlier-wave functions-export reco
     guards.some((r) => r.name === 'isAccessorNode'),
     'the unlisted wave-3 record keeps its page'
   );
-  ok(guards.some((r) => r.name === 'isUnitValue'), 'the alias record takes its page');
+  ok(
+    guards.some((r) => r.name === 'isUnitValue'),
+    'the alias record takes its page'
+  );
   equal(guards.length, 33);
   const types = selectedFunctions(inventory).filter(
     (r) => r.package === 'core' && r.category === 'types'
@@ -214,10 +218,7 @@ test('an alias record is selected only inside a package-root-paged pair', () => 
     aliases.every((r) => PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)),
     'every selected alias record sits in a package-root-paged pair'
   );
-  deepEqual(
-    aliases.map((r) => r.name).sort(),
-    ['isUnitValue']
-  );
+  deepEqual(aliases.map((r) => r.name).sort(), ['isUnitValue']);
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
