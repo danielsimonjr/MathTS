@@ -898,7 +898,10 @@ export async function writePage(record, ctx, { root = PAGES_ROOT, index = null }
   } else {
     // A missing page can still have hand-written prose: a stale page of the same
     // function elsewhere under the pages root holds it, and the move carries it.
-    const carry = proseCarry(record, index ?? (root === PAGES_ROOT ? null : buildProseCarryIndex(root)));
+    const carry = proseCarry(
+      record,
+      index ?? (root === PAGES_ROOT ? null : buildProseCarryIndex(root))
+    );
     if (carry.prose) {
       content = `# ${record.name}\n\n${body}\n${carry.prose}`;
       carriedFrom = carry.path;

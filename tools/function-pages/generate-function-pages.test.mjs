@@ -856,10 +856,21 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
 
 test('writePage carries hand-written prose when a page moves between buckets', async () => {
   const { existsSync, mkdirSync, rmSync } = await import('node:fs');
-  const { writePage, pagePath, buildContext, buildProseCarryIndex, parsePageProse, packageNpmName } =
-    await import('./generate-function-pages.mjs');
+  const {
+    writePage,
+    pagePath,
+    buildContext,
+    buildProseCarryIndex,
+    parsePageProse,
+    packageNpmName,
+  } = await import('./generate-function-pages.mjs');
   const { join } = await import('node:path');
-  const rec = makeRecord({ name: 'maxSelect', pkg: 'statistics', cat: 'parallel-summaries', file: 'p.ts' });
+  const rec = makeRecord({
+    name: 'maxSelect',
+    pkg: 'statistics',
+    cat: 'parallel-summaries',
+    file: 'p.ts',
+  });
   const ctx = buildContext({ records: [rec], aliases: [] }).contexts.get(
     'statistics/parallel-summaries'
   );
@@ -888,13 +899,20 @@ test('writePage carries hand-written prose when a page moves between buckets', a
 
 test('writePage builds a fresh page without prose when no stale page carries one', async () => {
   const { rmSync } = await import('node:fs');
-  const { writePage, pagePath, buildContext, parsePageProse } = await import(
-    './generate-function-pages.mjs'
-  );
+  const { writePage, pagePath, buildContext, parsePageProse } =
+    await import('./generate-function-pages.mjs');
   const { join } = await import('node:path');
-  const rec = makeRecord({ name: 'quickSelect', pkg: 'statistics', cat: 'parallel-summaries', file: 'p.ts' });
+  const rec = makeRecord({
+    name: 'quickSelect',
+    pkg: 'statistics',
+    cat: 'parallel-summaries',
+    file: 'p.ts',
+  });
   const ctx = buildContext({
-    records: [rec, makeRecord({ name: 'ranksums', pkg: 'statistics', cat: 'parallel-summaries', file: 'p.ts' })],
+    records: [
+      rec,
+      makeRecord({ name: 'ranksums', pkg: 'statistics', cat: 'parallel-summaries', file: 'p.ts' }),
+    ],
     aliases: [],
   }).contexts.get('statistics/parallel-summaries');
   const root = join(tmpdir(), `w7-prose-fresh-${process.pid}`);
