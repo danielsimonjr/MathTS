@@ -167,6 +167,54 @@ test('a name links to its page when that page exists, else to the docs page', ()
   );
 });
 
+test('an ambiguous name resolves to the canonical functions-export page, not a docs page', () => {
+  // The compat `derivative` alias is an alias record of `compat|expression`; the name has
+  // pages under `functions` (the canonical functionsExport record) and `autograd`. Plain
+  // name resolution cannot pick (two pages), and `compat|expression|derivative` has no
+  // page, so the canonical record's package decides. This is the #3020 wave-7 linkfix.
+  const pageIndex = new Map([
+    ['functions|factories|derivative', 'functions/factories/d-h/derivative.md'],
+    ['functions|d-h|derivative', 'functions/factories/d-h/derivative.md'],
+    ['autograd|(root)|derivative', 'autograd/(root)/d-v/derivative.md'],
+  ]);
+  const pagesByName = new Map([
+    [
+      'derivative',
+      new Set(['functions/factories/d-h/derivative.md', 'autograd/(root)/d-v/derivative.md']),
+    ],
+  ]);
+  const docs = 'compat.md';
+  assert.equal(
+    pageHref('compat', 'expression', 'derivative', pageIndex, docs, {
+      pagesByName,
+      canonicalPackage: 'functions',
+    }),
+    '../reference/functions/functions/factories/d-h/derivative.md'
+  );
+  // The autograd section keeps its own page: package-keyed resolution wins first.
+  assert.equal(
+    pageHref('autograd', '(root)', 'derivative', pageIndex, 'autograd.md', {
+      pagesByName,
+      canonicalPackage: 'functions',
+    }),
+    '../reference/functions/autograd/(root)/d-v/derivative.md'
+  );
+  // No canonical record for the name, or no page under it: the docs page stays.
+  assert.equal(
+    pageHref('compat', 'expression', 'derivative', pageIndex, docs, { pagesByName }),
+    'compat.md'
+  );
+  assert.equal(
+    pageHref('compat', 'expression', 'derivative', pageIndex, docs, {
+      pagesByName: new Map([['derivative', new Set(['autograd/(root)/d-v/derivative.md'])]]),
+      canonicalPackage: 'functions',
+    }),
+    'compat.md'
+  );
+  // Without the resolution context the behavior is unchanged (plain-name uniqueness only).
+  assert.equal(pageHref('compat', 'expression', 'derivative', pageIndex, docs), 'compat.md');
+});
+
 test('buildPageIndexMap indexes a nested workspace package and its basename', () => {
   const root = mkdtempSync(join(tmpdir(), 'api-pages-'));
   try {

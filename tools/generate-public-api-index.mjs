@@ -260,16 +260,50 @@ export function docPageFallbackNames(docText) {
  * (a row that re-exports another package's function names its record's pages), then the
  * plain name. A plain-name page is a fallback and only exists when the name is unambiguous
  * across the pages root, or — when `nameRecords` indexed a unique functions-export record
- * — the page of that record's package.
+ * — the page of that record's package. When a name is paged under more than one package
+ * (wave 7 paged `derivative` in both `functions` and `autograd`), the plain-name lookup
+ * misses and the row would fall back to the package docs page — it would silently drop a
+ * detail link. The final fallback therefore picks the candidate page of the record that
+ * carries the name's canonical functions export (the `functionsExport` surface), which is
+ * where an alias or re-export of another package binds. The resolution context is
+ * optional so callers without the inventory keep the earlier behavior.
  *
- * @param {string|null} recordPackage workspace-directory basename of the row's record, or null
+ * @param {string} pkgKey workspace directory basename of the listing section
+ * @param {string} category the record's category in the listing section
+ * @param {string} name export name
+ * @param {Map<string, string>} pageIndex name → page path, from {@link buildPageIndexMap}
+ * @param {string} [docPage] relative docs page of the listing package
+ * @param {string|null} [recordPackage] workspace-directory basename of the row's record,
+ *   or null
+ * @param {{pagesByName?: Map<string, Set<string>>, canonicalPackage?: string|null}} [resolution]
+ *   `pagesByName` maps a name to every page path that carries it; `canonicalPackage` is
+ *   the workspace directory of the name's canonical functions-export record
+ * @returns {string} a `docs/api/API.md`-relative link
  */
-export function pageHref(pkgKey, category, name, pageIndex, docPage, recordPackage = null) {
+export function pageHref(pkgKey, category, name, pageIndex, docPage, recordPackage, resolution) {
+  // Two calling conventions of one function: the record-package key takes a string or null,
+  // the canonical resolution context an object. Accept the object in the record-package slot
+  // so both the branch's and main's callers reach both fallbacks.
+  if (recordPackage && typeof recordPackage === 'object') {
+    resolution = recordPackage;
+    recordPackage = null;
+  }
   const rel =
     pageIndex.get(`${pkgKey}|${category}|${name}`) ??
     (recordPackage ? pageIndex.get(`${recordPackage}|${category}|${name}`) : undefined) ??
     pageIndex.get(name);
   if (rel) return `../reference/functions/${rel}`;
+  if (resolution?.pagesByName && resolution.canonicalPackage) {
+    const candidates = [...(resolution.pagesByName.get(name) ?? [])].sort();
+    for (const candidate of candidates) {
+      if (
+        candidate.startsWith(`${resolution.canonicalPackage}/`) ||
+        candidate === resolution.canonicalPackage
+      ) {
+        return `../reference/functions/${candidate}`;
+      }
+    }
+  }
   return docPage ?? '';
 }
 
@@ -510,6 +544,23 @@ function pickRecord(records, pkgKey) {
  * inventory or the committed function pages.
  */
 async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl }) {
+  // Every page path that carries a name, keyed by name: a name paged under more than one
+  // package has no plain-name index entry, so an alias row of a third package (compat's
+  // `derivative`) cannot resolve by itself and needs the canonical package to pick.
+  const pagesByName = new Map();
+  for (const [key, rel] of pageIndex) {
+    const name = key.slice(key.lastIndexOf('|') + 1);
+    let rels = pagesByName.get(name);
+    if (!rels) pagesByName.set(name, (rels = new Set()));
+    rels.add(rel);
+  }
+  // name → workspace directory of the record carrying the name's canonical functions
+  // export; the page under it is the detail page for an alias or re-export elsewhere.
+  const canonicalPackage = new Map();
+  for (const records of inventory.fallback.values()) {
+    const canonical = records.find((r) => r.surfaces?.functionsExport);
+    if (canonical) canonicalPackage.set(canonical.name, canonical.package);
+  }
   const packages = [];
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
@@ -532,7 +583,11 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
           name,
           pageIndex,
           row.docPage,
-          record ? basename(record.package) : null
+          record ? basename(record.package) : null,
+          {
+            pagesByName,
+            canonicalPackage: canonicalPackage.get(name) ?? null,
+          }
         ),
       });
     }
