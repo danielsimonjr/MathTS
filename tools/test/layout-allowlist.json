@@ -5,11 +5,19 @@
   },
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under three packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root) and docs/reference/functions/gpu/(root) (#3020 waves 3 and 6).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under four packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root) and docs/reference/functions/workbook/(root) (#3020 waves 3, 6 and 7).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
-        "docs/reference/functions/gpu/(root)"
+        "docs/reference/functions/gpu/(root)",
+        "docs/reference/functions/workbook/(root)"
+      ]
+    },
+    "a-t": {
+      "reason": "The reference-page letter buckets hold one folder per category, and the bucket \"a-t\" holds the 16 functions of the workbook document category as one letter range over the 25-file cap (#3020 wave 7), beside the statistics matlab-procedures bucket of the same letter range (#3020 wave 6).",
+      "paths": [
+        "docs/reference/functions/statistics/matlab-procedures/a-t",
+        "docs/reference/functions/workbook/document/a-t"
       ]
     },
     "a": {
@@ -841,13 +849,34 @@
       ]
     },
     "render": {
-      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43). Wave 6 adds `plot/tests/render`, `workbook/tests/render` (#3020).",
+      "reason": "Plot renders charts. Workbook renders documents. Each package mirrors its source directory in tests (#2757 PR #43). Wave 6 adds `plot/tests/render`, `workbook/tests/render` (#3020). Wave 7 adds the workbook render reference category (#3020 wave 7).",
       "paths": [
         "plot/src/render",
         "workbook/src/render",
         "plot/tests/render",
-        "workbook/tests/render"
+        "workbook/tests/render",
+        "docs/reference/functions/workbook/render"
       ]
+    },
+    "document": {
+      "reason": "Workbook keeps its parser, edit and graph sources in `document` and mirrors them in tests. Wave 7 adds the workbook document reference category (#3020 wave 7).",
+      "paths": [
+        "workbook/src/document",
+        "workbook/tests/document",
+        "docs/reference/functions/workbook/document"
+      ]
+    },
+    "execution": {
+      "reason": "Workbook keeps its executor, session and RPC sources in `execution` and mirrors them in tests. Wave 7 adds the workbook execution reference category (#3020 wave 7).",
+      "paths": [
+        "workbook/src/execution",
+        "workbook/tests/execution",
+        "docs/reference/functions/workbook/execution"
+      ]
+    },
+    "workbook": {
+      "reason": "Workbook is a workspace package directory that the wave-7 reference pages mirror as the reference root `docs/reference/functions/workbook` (#3020 wave 7).",
+      "paths": ["workbook", "docs/reference/functions/workbook"]
     },
     "rounding": {
       "reason": "The functions tests mirror the arithmetic factory folder for rounding.",
@@ -1241,12 +1270,13 @@
       ]
     },
     "r": {
-      "reason": "First-letter bucket folders for four reference categories: docs/reference/functions/functions/cas/r, docs/reference/functions/functions/image/r, docs/reference/functions/statistics/families/r and docs/reference/functions/functions/statistics/r bucket the same letter of different categories (#3020 waves 5 and 6).",
+      "reason": "First-letter bucket folders for five reference categories: docs/reference/functions/functions/cas/r, docs/reference/functions/functions/image/r, docs/reference/functions/statistics/families/r, docs/reference/functions/functions/statistics/r and docs/reference/functions/workbook/(root)/r bucket the same letter of different categories (#3020 waves 5, 6 and 7).",
       "paths": [
         "docs/reference/functions/functions/cas/r",
         "docs/reference/functions/functions/image/r",
         "docs/reference/functions/statistics/families/r",
-        "docs/reference/functions/functions/statistics/r"
+        "docs/reference/functions/functions/statistics/r",
+        "docs/reference/functions/workbook/(root)/r"
       ]
     },
     "w-y": {

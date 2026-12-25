@@ -15,3 +15,37 @@ formatResult(value: unknown): string
 ```
 
 <!-- END GENERATED -->
+
+Convert a cell result to text for the terminal.
+
+## Details
+
+- `formatResult(value)` returns the text form that `mtsw` prints for one result. It never throws: it is called inside the executor's continue-on-error loop.
+- A string returns itself; a number or boolean its `String` form; a `Symbol` its `toString` form; a function the text `(function)`; and `null` with `undefined` the text `(no result)`.
+- A `BigInt` prints as the digits with an `n` suffix, including inside JSON. A core `Fraction` prints as the ratio (`1/3`), and a class instance with a meaningful `toString` (a `Complex`, a matrix) prints through it. A circular reference renders as `[Circular]`, and a value that survives no conversion prints as `[unserializable]`.
+- Arrays and plain objects print as JSON.
+
+## Examples
+
+### Basic Examples
+
+```ts
+formatResult(42); // => '42'
+formatResult(true); // => 'true'
+formatResult(null); // => '(no result)'
+formatResult([1, 2]); // => '[1,2]'
+```
+
+### Scope
+
+A BigInt and the core numeric types:
+
+```ts
+formatResult(9007199254740993n); // => '9007199254740993n'
+formatResult(new Complex(1, 2)); // => '1 + 2i'
+formatResult(new Fraction(1, 3)); // => '1/3'
+```
+
+## See Also
+
+[`toTeX`](toTeX.md) renders a render document to LaTeX. [`mathMLToSVG`](mathMLToSVG.md) typesets a MathML fragment as SVG.
