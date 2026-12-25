@@ -30,7 +30,7 @@ Goertzel power `|X[k]|^2` at a single frequency.
 ### Basic Examples
 
 ```ts
-goertzel([1, 2, 3], 1, 2); // => 36
+goertzel([1, 2, 3], 1, 2); // => 4
 ```
 
 ## See Also
