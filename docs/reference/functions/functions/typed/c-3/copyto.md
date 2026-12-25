@@ -16,3 +16,23 @@ copyto<TDst extends unknown[] | NumericTypedArray>(dst: TDst, src: ArrayManipula
 
 **See Also:** [`broadcastArrays`](../b-2/broadcastArrays.md) · [`broadcastShapes`](../b-2/broadcastShapes.md) · [`broadcastTo`](../b-2/broadcastTo.md) · [`bsxfun`](../b-2/bsxfun.md)
 <!-- END GENERATED -->
+
+Write flat row-major values into an existing mutable nested array in place, with broadcasting and an optional boolean mask.
+
+## Details
+
+- [`dst`](../d-1/dst.md) — Existing mutable nested array; written in place.
+- `src` — Values to write, broadcast to the shape of [`dst`](../d-1/dst.md).
+- `options` — Optional `{ mask }` of truthy/falsy values selecting which entries receive the write.
+
+## Examples
+
+### Basic Examples
+
+```ts
+copyto([[0, 0]], [7, 8]); // => [[7, 8]]
+```
+
+## See Also
+
+`broadcastTo` produces a fresh array instead.

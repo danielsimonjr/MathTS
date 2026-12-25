@@ -16,3 +16,22 @@ deleteArrayElements(arr: ArrayManipulationInput, obj: number | readonly number[]
 
 **See Also:** [`appendArray`](../a-1/appendArray.md) · [`head`](../h-1/head.md) · [`insertArray`](../i-1/insertArray.md) · [`isuniform`](../i-2/isuniform.md) · [`tail`](../t-1/tail.md)
 <!-- END GENERATED -->
+
+Delete sub-arrays along an axis (`numpy.delete`), named `deleteElements` because `delete` is a reserved word.
+
+## Details
+
+- `arr` — Array; with no `axis`, it flattens to 1-D first.
+- `obj` — Index, index list, boolean mask, or TypedArray of indices; duplicates delete once.
+
+## Examples
+
+### Basic Examples
+
+```ts
+deleteArrayElements([1, 2, 3], 1); // => [1, 3]
+```
+
+## See Also
+
+`insertArray` and `appendArray` add elements.

@@ -16,3 +16,23 @@ insertArray(arr: ArrayManipulationInput, obj: number | readonly number[] | reado
 
 **See Also:** [`appendArray`](../a-1/appendArray.md) · [`deleteArrayElements`](../d-1/deleteArrayElements.md) · [`head`](../h-1/head.md) · [`isuniform`](../i-2/isuniform.md) · [`tail`](../t-1/tail.md)
 <!-- END GENERATED -->
+
+Insert values before an index (or indices) along an axis (`numpy.insert`).
+
+## Details
+
+- `arr` — Array to insert into.
+- `obj` — Index, index list, boolean mask, or TypedArray of indices; negative indices count from the end.
+- `values` — Values to insert.
+
+## Examples
+
+### Basic Examples
+
+```ts
+insertArray([1, 2, 3], 1, 9); // => [1, 9, 2, 3]
+```
+
+## See Also
+
+`appendArray` adds at the end, `deleteArrayElements` deletes.

@@ -16,3 +16,22 @@ broadcastShapes(...shapes: readonly (number | readonly number[] | NumericTypedAr
 
 **See Also:** [`broadcastArrays`](broadcastArrays.md) · [`broadcastTo`](broadcastTo.md) · [`bsxfun`](bsxfun.md) · [`copyto`](../c-3/copyto.md)
 <!-- END GENERATED -->
+
+Broadcasted shape of zero or more input shapes, right-aligned with size-1 axes expanding (`numpy.broadcast_shapes`).
+
+## Details
+
+- Each argument may be a non-negative integer (shorthand for a length-1 shape) or an array or TypedArray of non-negative integers.
+- Shapes align at the trailing axes; an axis of length `1` broadcasts to any length, including `0`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+broadcastShapes([2, 1], [3]); // => [2, 3]
+```
+
+## See Also
+
+`broadcastTo` expands one array, `broadcastArrays` expands several.

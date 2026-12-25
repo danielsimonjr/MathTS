@@ -16,3 +16,22 @@ appendArray(arr: ArrayManipulationInput, values: ArrayManipulationInput, axis?: 
 
 **See Also:** [`deleteArrayElements`](../d-1/deleteArrayElements.md) · [`head`](../h-1/head.md) · [`insertArray`](../i-1/insertArray.md) · [`isuniform`](../i-2/isuniform.md) · [`tail`](../t-1/tail.md)
 <!-- END GENERATED -->
+
+Append values to the end of an array (`numpy.append`).
+
+## Details
+
+- `arr` — Array to extend.
+- `values` — Values appended after the existing elements along the chosen axis.
+
+## Examples
+
+### Basic Examples
+
+```ts
+appendArray([1, 2], [3, 4]); // => [1, 2, 3, 4]
+```
+
+## See Also
+
+`insertArray` inserts mid-array, `deleteArrayElements` removes.
