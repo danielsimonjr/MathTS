@@ -1,5 +1,24 @@
 ### Added
 
+- **Evaluator branch merges the wasm wave (`#3020`, wave 7, merge 7):** union merge of
+  origin/main `c7b1a97d0` (the wasm function pages, PR #3092) onto
+  `docs/function-pages-wave7-evaluator`. The generator keeps both sides:
+  `PACKAGE_ROOT_EXPORTERS` (the evaluator exporter map) joins the committed
+  `package-root-paged-names.json` gate and `resolveUnresolvedRecord`, and
+  `PACKAGE_ROOT_PAGED_CATEGORIES` holds all pairs (the four matrix pairs, the gpu and core
+  pairs, the five assembly pairs, the three plot pairs, `autograd/(root)` and
+  `expression/evaluator`). The outside-count pin reconciles: 4,486 + 767 + 286 + 143 + 18 +
+  73 + 85 + 21 + 5 + 3 + 2 + 286 = 6,175 (the 286 assembly package-root pages). The layout
+  allowlist unites both lanes' keys (the `c` bucket gains the evaluator, core and assembly
+  type paths). `docs/api/API.md` keeps every detail link of both parents (independent
+  link-set comparison vs origin/main: 0 lost, the 3 evaluator links gained). Gates:
+  generator `--check`, function-pages suite 37/37, doc-test 5/5, API index `--check`
+  (12,435 entries), layout 0 errors, `docs:code-check` PASS with 0 MUST, prettier clean on
+  every changed file under `tools/`. `CHANGELOG.md` stays byte-identical to origin/main;
+  `bun.lock` stays at blob `57f50cd9`.
+
+### Added
+
 - **Evaluator branch merges the plot wave (`#3020`, wave 7, merge 6):** union merge of
   origin/main `849be35fd` (the plot function pages, PR #3091) onto
   `docs/function-pages-wave7-evaluator`. `CATEGORIES` holds the three plot pairs
