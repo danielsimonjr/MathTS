@@ -16,3 +16,28 @@ hasWebGPU(): boolean
 
 **See Also:** [`detectGPUCapabilities`](detectGPUCapabilities.md) · [`disableGpuUnavailableWarnings`](disableGpuUnavailableWarnings.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getGPUAdapter`](getGPUAdapter.md) · [`getMaxMatrixSize`](getMaxMatrixSize.md) · [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md) · [`hasWebGPUSurface`](hasWebGPUSurface.md) · [`isBrowser`](isBrowser.md)
 <!-- END GENERATED -->
+
+Reports WebGPU availability as the process has measured it so far.
+
+## Details
+
+- Returns `false` when the `navigator.gpu` surface is absent, and `false` when a `requestAdapter()` call has resolved `null` and so recorded a missing adapter.
+- A **rejected** `requestAdapter()` is a real failure, not a missing adapter: the rejection is not recorded, so `hasWebGPU()` still returns what the surface and earlier results say.
+- The recorded availability is one process-level cached boolean. [`resetWebGPUAvailabilityCache`](resetWebGPUAvailabilityCache.md) clears it, and [`destroyGlobalGPU`](destroyGlobalGPU.md) clears it with everything else.
+- Node has no `navigator.gpu` surface, so the built packages get `false` in Node.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+hasWebGPU(); // => false
+```
+
+## See Also
+
+[`hasWebGPUSurface`](hasWebGPUSurface.md) answers the surface question alone, [`getGPUAdapter`](getGPUAdapter.md) records the measured state, and [`resetWebGPUAvailabilityCache`](resetWebGPUAvailabilityCache.md) clears it.
