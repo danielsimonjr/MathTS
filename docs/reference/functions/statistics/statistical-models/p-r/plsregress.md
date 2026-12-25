@@ -16,3 +16,32 @@ plsregress(XInput: NativeMatrixInput<number[][]>, YInput: NativeMatrixInput<numb
 
 **See Also:** [`cmdscale`](../a-c/cmdscale.md) · [`factoran`](../f/factoran.md) · [`mdscale`](../m-o/mdscale.md) · [`nnmf`](../m-o/nnmf.md) · [`pcacov`](pcacov.md) · [`pcares`](pcares.md) · [`ppca`](ppca.md) · [`rotatefactors`](rotatefactors.md)
 <!-- END GENERATED -->
+
+Partial least squares regression.
+
+## Details
+
+- `plsregress(X, Y, ncomp?, options?)` decomposes the predictor matrix `X` and response matrix `Y` into `ncomp` (default `min(n - 1, p)`) components and returns `{ XL, YL, XS, YS, BETA, ... }`: the loading matrices, the scaled scores, the regression coefficients (`(p + 1) x d` with the intercept row first, unless `options.Intercept` is `false`), and the fitted statistics.
+- `options` follows `PlsRegressOptions` (centering, scaling).
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = plsregress(
+  [
+    [1, 2],
+    [2, 3],
+    [3, 5],
+    [4, 5],
+  ],
+  [[2], [4], [6], [8]],
+  1
+);
+r.BETA.length; // => 3
+```
+
+## See Also
+
+[`nnmf`](../m-o/nnmf.md) is the unsupervised decomposition of the same family.
