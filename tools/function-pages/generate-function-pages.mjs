@@ -47,8 +47,9 @@ const END = '<!-- END GENERATED -->';
  * pseudo-category of a package's top-level exports); waves 3 and later also add the
  * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
  * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
- * (with the alias re-export rule) and `functions/image`. Add a new pair to extend the pages
- * to another category.
+ * (with the alias re-export rule) and `functions/image`; wave 6 `functions/typed` — the
+ * typed-dispatch function graph — and the 26 remaining `statistics` categories (#3020).
+ * Add a new pair to extend the pages to another category.
  *
  * Wave 7 adds no pair: it inventories the package-root surface (see
  * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
@@ -97,6 +98,33 @@ export const CATEGORIES = [
   'functions/special',
   'functions/image',
   'functions/cas',
+  'functions/typed',
+  'statistics/named-distributions',
+  'statistics/correlation-measures',
+  'statistics/distribution-api',
+  'statistics/experimental-design',
+  'statistics/tests-of-significance',
+  'statistics/parallel-summaries',
+  'statistics/matlab-fitting',
+  'statistics/api-bindings',
+  'statistics/probability-laws',
+  'statistics/matlab-procedures',
+  'statistics/random-generators',
+  'statistics/random-objects',
+  'statistics/counting',
+  'statistics/survival-analysis',
+  'statistics/matlab-inference',
+  'statistics/quality-control',
+  'statistics/copulas',
+  'statistics/spatial-statistics',
+  'statistics/(root)',
+  'statistics/matlab-simulation',
+  'statistics/likelihood-estimation',
+  'statistics/random-variables',
+  'statistics/matlab-two-sample',
+  'statistics/process-distributions',
+  'statistics/smoothed-densities',
+  'statistics/learned-distributions',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -126,21 +154,70 @@ export function loadInventory() {
 export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set(['functions/numeric']);
 
 /**
+ * The `package/category` pairs whose pages are restricted to the names the public API index
+ * lists for the package's root entry point. `docs/api/API.md` is generated from the built
+ * entry namespaces and CI-checked (`node tools/generate-public-api-index.mjs --check`), so it
+ * is the generated authority on which exports are public: a record of one of these categories
+ * whose name no `## <npm package>` section of that file lists gets no page. Earlier-wave
+ * categories are outside the set and keep the coverage their wave gave them, so no committed
+ * page turns into an orphan when a later export is renamed.
+ *
+ * Wave 6 lists the 26 remaining `statistics` categories (#3020): a name that the functions
+ * entry point does not export pages nothing here, whatever surface it carries, because those
+ * pages were authored for the functions-export set.
+ */
+export const PUBLIC_API_ONLY_CATEGORIES = new Set([
+  'statistics/named-distributions',
+  'statistics/correlation-measures',
+  'statistics/distribution-api',
+  'statistics/experimental-design',
+  'statistics/tests-of-significance',
+  'statistics/parallel-summaries',
+  'statistics/matlab-fitting',
+  'statistics/api-bindings',
+  'statistics/probability-laws',
+  'statistics/matlab-procedures',
+  'statistics/random-generators',
+  'statistics/random-objects',
+  'statistics/counting',
+  'statistics/survival-analysis',
+  'statistics/matlab-inference',
+  'statistics/quality-control',
+  'statistics/copulas',
+  'statistics/spatial-statistics',
+  'statistics/(root)',
+  'statistics/matlab-simulation',
+  'statistics/likelihood-estimation',
+  'statistics/random-variables',
+  'statistics/matlab-two-sample',
+  'statistics/process-distributions',
+  'statistics/smoothed-densities',
+  'statistics/learned-distributions',
+]);
+
+/**
  * The `package/category` pairs whose pages come only from the package-root surface (wave 7
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only.
+ * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
+ * so this wave adds no page. A pair in this set also keeps the listed-name gate of
+ * {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PUBLIC_API_ONLY_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
 
 /**
- * Reads the names `docs/api/API.md` lists for each package, keyed by npm package name.
- * Every section of a package counts: this change gives a package-root export its real
- * category, so its name sits under that category heading rather than under `(root)`.
+ * Reads the names `docs/api/API.md` lists for each package, keyed by the exact package name of
+ * a section heading. Every section of a package counts: wave 7 gives a package-root export its
+ * real category, so its name sits under that category heading rather than under `(root)`.
+ *
+ * A documented subpath surface (`## <npm package>/<subpath>`, for example
+ * `@danielsimonjr/mathts-statistics/kernels`) keeps its own key, so a name listed only there is
+ * never read as a root export of the base package. A package the index does not index has no
+ * key, and its records page nothing through {@link PUBLIC_API_ONLY_CATEGORIES}.
  *
  * @param {string} [apiPath] - Absolute path of the generated API index.
  * @returns {Map<string, Set<string>>} package name → its listed export names.
@@ -164,12 +241,20 @@ export function loadPublicApiNames(apiPath = API_DOC) {
 
 /**
  * Returns the inventory records that the generator writes pages for: classification
- * `function`, a `package/category` pair listed in {@link CATEGORIES}, and a surface that
- * can page it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
- * {@link PUBLIC_API_ONLY_CATEGORIES} and `docs/api/API.md` lists the name for the record's
- * package. A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name
- * is a `create`-prefixed factory (`createX...`) is also excluded: the public API index
- * excludes it.
+ * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
+ * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
+ * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
+ * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
+ * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
+ *
+ * The listed-name rule binds both sets: the pages are for public API exports only, and the
+ * committed `docs/api/API.md` is the generated index of exactly those names (see the
+ * `api-bindings` wrapper `logSoftmax`, the `correlation-measures` measure `energyDistance`,
+ * and the `statistics/(root)` DI factories for the shape of the excluded records). Inside
+ * {@link PUBLIC_API_ONLY_CATEGORIES} the functions-export surface is the only one that pages,
+ * because those pages document the functions-export set. A pair outside both sets keeps the
+ * coverage its wave gave it.
  *
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
@@ -183,14 +268,17 @@ export function loadPublicApiNames(apiPath = API_DOC) {
 export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames()) {
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
+  const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
   return inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
     if (r.classification !== 'function' || !wanted.has(pair)) return false;
+    if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
+      const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
+      if (!listed) return false;
+    }
     const paged =
       r.surfaces?.functionsExport === true ||
-      (r.surfaces?.packageRoot === true &&
-        publicApiOnly.has(pair) &&
-        publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true);
+      (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
     if (!paged) return false;
     return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
   });

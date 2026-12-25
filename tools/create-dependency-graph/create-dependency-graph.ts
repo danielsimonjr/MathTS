@@ -37,7 +37,8 @@ import {
   type Dirent,
 } from 'fs';
 import { stringify as yamlStringify } from 'yaml';
-import { basename, dirname, join, relative } from 'path';
+import { basename, dirname, join, relative, resolve } from 'path';
+import { fileURLToPath } from 'url';
 import { buildFunctionInventory, renderFunctionInventoryMarkdown } from './function-inventory.ts';
 
 /**
@@ -5333,8 +5334,13 @@ async function main(): Promise<void> {
 
 // Only run the generator when executed directly (e.g. `npx tsx … .ts` or the
 // compiled `dist/…js`). When imported by another module this guard keeps the
-// heavy codebase scan from running.
-if (require.main === module) {
+// heavy codebase scan from running. The guard compares file URLs, not
+// `require.main === module`: this module is ES, so `require` does not exist
+// under `node --test` and the import of a test file would throw.
+if (
+  process.argv[1] !== undefined &&
+  resolve(fileURLToPath(import.meta.url)) === resolve(process.argv[1])
+) {
   main()
     .then(() => {
       // One-shot CLI: exit explicitly, whatever pending handle the runtime holds (the
