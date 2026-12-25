@@ -31,7 +31,7 @@ Upper-triangle indices from the shape of an array (`numpy.triu_indices_from`).
 triuIndicesFrom([
   [1, 2],
   [3, 4],
-]); // => [[0, 1], [1, 1]]
+]); // => [[0, 0, 1], [0, 1, 1]]
 ```
 
 ## See Also
