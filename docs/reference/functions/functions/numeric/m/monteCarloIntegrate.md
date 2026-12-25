@@ -38,4 +38,4 @@ r.stderr; // => 0.0009465324087173131
 
 ## See Also
 
-[`qmcQuad`](../q/qmcQuad.md) runs the low-discrepancy sequence variant, and [`cubature`](../c-1/cubature.md) adapts deterministically.
+[`qmcQuad`](../q/qmcQuad.md) runs the low-discrepancy sequence variant, and [`cubature`](../c-2/cubature.md) adapts deterministically.

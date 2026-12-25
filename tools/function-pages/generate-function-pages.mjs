@@ -52,11 +52,16 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root. Add a new pair to extend the pages
+ * `gpu` package root; wave 7 the plot categories `charts`, `three` and `render` through the
+ * package-root surface. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * The wave 7 follow-up pages the plot categories: the pairs join {@link CATEGORIES} and
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES} together (a pair in that set pages a record's
+ * package-root surface). `functions/numeric` gains its two publicly re-exported
+ * `create*` names (`createMesh` / `createSpace`, see the listing exception on the
+ * {@link selectedFunctions} factory exclusion) without joining that set, because both
+ * names are public through a package root that re-exports them.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +147,9 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'plot/charts',
+  'plot/three',
+  'plot/render',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -224,15 +232,21 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
 ]);
 
 /**
- * The `package/category` pairs whose pages come only from the package-root surface (wave 7
- * and later): the inventory records them because a public entry point exports them, but no
- * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
- * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
+ * The `package/category` pairs whose pages come only from the package-root surface: the
+ * inventory records them because a public entry point exports them, but no earlier surface
+ * does. A pair must be listed here before it is added to {@link CATEGORIES}, so a category
+ * cannot page a name that `docs/api/API.md` does not list for its package — that page would
+ * have no link to it. The wave 7 follow-up adds the three plot pairs, whose records carry
+ * only the package-root surface.
+ *
+ * A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'plot/charts',
+  'plot/three',
+  'plot/render',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -321,7 +335,11 @@ export function apiRootExportNames(npmName, sections) {
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
  * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
  * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
- * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
+ * `create`-prefixed factory (`createX...`) is also excluded — unless the name is listed in
+ * the public API index for some package root: a package that re-exports a user-facing
+ * `create*` builder (plot's `createMesh` / `createSpace`) publishes it, and the declaring
+ * category gets the page (`createOptimProblem` and `createUnit`, which no package root
+ * lists, stay excluded).
  *
  * The listed-name rule binds both sets: the pages are for public API exports only, and the
  * committed `docs/api/API.md` is the generated index of exactly those names (see the
@@ -344,6 +362,13 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
+  // The public API index is the authority on what is public. One flat set of the listed
+  // names (every package section) decides the create* exception below: a create* name the
+  // index lists for ANY package is public API, whatever package declares it.
+  const listedAnywhere = new Set();
+  for (const names of publicApiNames.values()) {
+    for (const name of names) listedAnywhere.add(name);
+  }
   return inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
     if (r.classification !== 'function' || !wanted.has(pair)) return false;
@@ -355,7 +380,11 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
       r.surfaces?.functionsExport === true ||
       (r.surfaces?.packageRoot === true && packageRootPaged.has(pair));
     if (!paged) return false;
-    return !(/^create[A-Z]/.test(r.name) && CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair));
+    return !(
+      /^create[A-Z]/.test(r.name) &&
+      CREATE_FACTORY_EXCLUDED_CATEGORIES.has(pair) &&
+      !listedAnywhere.has(r.name)
+    );
   });
 }
 
