@@ -17,3 +17,33 @@ cumsum(...args: unknown[]): unknown
 
 **See Also:** [`ctranspose`](ctranspose.md)
 <!-- END GENERATED -->
+
+Cumulative sum of the elements of an array or matrix.
+
+## Details
+
+- A matrix accumulates along dimension 0 by default (every column carries its running total downward); a trailing dimension argument switches the axis, so `cumsum(a, 1)` accumulates along each row.
+- An array input returns an array, a matrix input returns a matrix of the same storage.
+
+## Examples
+
+### Basic Examples
+
+```ts
+cumsum([
+  [1, 2],
+  [3, 4],
+]); // => [[1,2],[4,6]]
+cumsum(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  1
+); // => [[1,3],[3,7]]
+cumsum([1, 2, 3]); // => [1,3,6]
+```
+
+## See Also
+
+[`mapSlices`](../m-r/mapSlices.md) applies a reduction along one dimension of a matrix, and [`diff`](../d-h/diff.md) returns the differences the cumulative sum undoes.
