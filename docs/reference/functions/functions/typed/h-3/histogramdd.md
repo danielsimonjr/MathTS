@@ -36,7 +36,7 @@ histogramdd(
     [1, 1],
   ],
   1
-).counts; // => [[1]]
+).counts; // => [[2]]
 ```
 
 ## See Also
