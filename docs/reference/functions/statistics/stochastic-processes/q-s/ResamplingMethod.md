@@ -33,4 +33,4 @@ ResamplingMethod().method; // => 'Linear'
 
 ## See Also
 
-[`TimeSeriesWindow`](../t-w/TimeSeriesWindow.md) and `TimeSeriesThread` carry the spec in their options.
+[`TimeSeriesWindow`](../t-w/TimeSeriesWindow.md) and [`TimeSeriesThread`](../t-w/TimeSeriesThread.md) carry the spec in their options.

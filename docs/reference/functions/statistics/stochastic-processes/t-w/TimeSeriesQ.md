@@ -35,4 +35,4 @@ TimeSeriesQ([1, 2]); // => false
 
 ## See Also
 
-`TimeSeries` builds the objects this predicate accepts.
+[`TimeSeries`](../../statistical-models/t-x/TimeSeries.md) builds the objects this predicate accepts.

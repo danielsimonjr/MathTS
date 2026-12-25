@@ -51,4 +51,4 @@ MeanPointDensity([
 
 ## See Also
 
-[`SpatialPointEstimator`](.) and the point-process functions of the stochastic-process category consume such densities.
+`SpatialPointEstimator` and the point-process functions of the stochastic-process category consume such densities.

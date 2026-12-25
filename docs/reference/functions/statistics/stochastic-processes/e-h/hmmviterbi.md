@@ -43,4 +43,4 @@ hmmviterbi([0, 1, 1], A, B); // => [0, 1, 1]
 
 ## See Also
 
-[`hmmdecode`](hmmdecode.md) returns the full posterior instead, and [`FindHiddenMarkovStates`](FindHiddenMarkovStates.md) works on a `HiddenMarkovProcess` spec.
+[`hmmdecode`](hmmdecode.md) returns the full posterior instead, and [`FindHiddenMarkovStates`](FindHiddenMarkovStates.md) works on a [`HiddenMarkovProcess`](HiddenMarkovProcess.md) spec.

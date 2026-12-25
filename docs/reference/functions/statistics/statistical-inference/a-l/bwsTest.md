@@ -35,4 +35,4 @@ const r = bwsTest([1, 2, 3, 4], [5, 6, 7, 8]);
 
 ## See Also
 
-[`cramerVonMises2Samp`](../edf-and-gof/..) tests a related two-sample statistic.
+[`cramerVonMises2Samp`](cramerVonMises2Samp.md) tests a related two-sample statistic.
