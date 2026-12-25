@@ -18,7 +18,7 @@
  *
  * Facts come only from the inventory and the package manifests; the generator writes no prose.
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -752,13 +752,84 @@ async function formatMarkdown(content, path) {
 }
 
 /**
+ * Collects the hand-written prose of every existing page under `root`, keyed by
+ * `package/category/name`. The prose of a page is the text before {@link BEGIN} and
+ * after {@link END}; the text between the markers is ignored. A page without both
+ * markers, or without a leading `# <name>` heading, contributes no entry.
+ *
+ * {@link generate} builds this map before writing anything, so a page whose bucket
+ * folder changed (for example `a-c` to `_-c`) still finds its prose after generation
+ * moved it, and the stale source page can then be pruned by {@link pruneMovedPages}.
+ *
+ * @param {string} [root=PAGES_ROOT] - Directory to walk for pages.
+ * @returns {Map<string, {relPath: string, head: string, tail: string, consumed?: boolean}>}
+ *   Prose entries keyed by `package/category/name`.
+ */
+export function collectProse(root = PAGES_ROOT) {
+  const prose = new Map();
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const abs = join(dir, entry.name);
+      if (entry.isDirectory()) walk(abs);
+      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
+        const text = readFileSync(abs, 'utf8');
+        const start = text.indexOf(BEGIN);
+        const end = text.indexOf(END);
+        if (start === -1 || end === -1) continue;
+        const heading = text.slice(0, start).match(/^# (.+)$/m);
+        if (!heading) continue;
+        const rel = relative(root, abs).replace(/\\/g, '/');
+        const [pkg, cat] = rel.split('/');
+        prose.set(`${pkg}/${cat}/${heading[1]}`, {
+          relPath: rel,
+          head: text.slice(0, start),
+          tail: text.slice(end + END.length),
+        });
+      }
+    }
+  };
+  if (existsSync(root)) walk(root);
+  return prose;
+}
+
+/**
+ * Deletes the old location of every page whose prose {@link writePage} carried to a new
+ * path: that stale path is an orphan now, and `--check` would flag it. A consumed entry
+ * whose path is still expected is never deleted.
+ *
+ * @param {Map<string, {relPath: string, consumed?: boolean}>} prose - The map {@link collectProse} built.
+ * @param {object} ctx - The context of {@link buildContext}, for the expected page paths.
+ * @param {string} [root=PAGES_ROOT] - Directory the pages live under.
+ */
+export function pruneMovedPages(prose, ctx, root = PAGES_ROOT) {
+  const expected = new Set(
+    ctx.categories.flatMap((category) =>
+      ctx.contexts.get(category).functions.map((record) =>
+        pagePath(record, ctx.contexts.get(category)).replace(/\\/g, '/')
+      )
+    )
+  );
+  for (const entry of prose.values()) {
+    if (entry.consumed && !expected.has(entry.relPath)) {
+      rmSync(join(root, entry.relPath), { force: true });
+    }
+  }
+}
+
+/**
  * Writes (or rewrites) the generated block inside a page, preserving hand-written prose.
+ * When the page does not exist at its expected path but {@link collectProse} holds prose
+ * for the same function (a page that moved between bucket folders or categories), the
+ * prose is carried to the new path and the entry is marked `consumed`.
  *
  * @param {object} record - A selected function record.
  * @param {object} ctx - The context of the record's category, from {@link buildContext}.
+ * @param {Map<string, {relPath: string, head: string, tail: string, consumed?: boolean}>} [prose]
+ *   The prose map {@link collectProse} built, or an empty map (no carry-over).
+ * @param {string} [root=PAGES_ROOT] - Directory the pages live under.
  */
-export async function writePage(record, ctx) {
-  const path = join(PAGES_ROOT, pagePath(record, ctx));
+export async function writePage(record, ctx, prose = new Map(), root = PAGES_ROOT) {
+  const path = join(root, pagePath(record, ctx));
   const block = renderFactsBlock(record, ctx);
   // Prettier puts a blank line after an HTML comment, so the block opens with one;
   // otherwise lint-staged's prettier and this generator would rewrite each other.
@@ -775,7 +846,13 @@ export async function writePage(record, ctx) {
       content = current.slice(0, start) + body + current.slice(end + END.length);
     }
   } else {
-    content = `# ${record.name}\n\n${body}\n`;
+    const carried = prose.get(`${record.package}/${record.category}/${record.name}`);
+    if (carried) {
+      carried.consumed = true;
+      content = `${carried.head}${body}${carried.tail}`;
+    } else {
+      content = `# ${record.name}\n\n${body}\n`;
+    }
   }
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, await formatMarkdown(content, path));
@@ -819,18 +896,23 @@ export function listPages() {
 }
 
 /**
- * Runs generation: rewrites every page's generated block and every category index.
+ * Runs generation: rewrites every page's generated block and every category index. Before
+ * writing, the existing prose is collected ({@link collectProse}), so a page a bucket
+ * change moves keeps its prose at its new path; after writing, the old location of every
+ * moved page is pruned ({@link pruneMovedPages}).
  */
 async function generate() {
   const ctx = buildContext(loadInventory());
+  const prose = collectProse();
   for (const category of ctx.categories) {
     const catCtx = ctx.contexts.get(category);
-    for (const record of catCtx.functions) await writePage(record, catCtx);
+    for (const record of catCtx.functions) await writePage(record, catCtx, prose);
     const dir = join(PAGES_ROOT, category);
     mkdirSync(dir, { recursive: true });
     const indexPath = join(dir, INDEX_NAME);
     writeFileSync(indexPath, await formatMarkdown(renderIndex(catCtx), indexPath));
   }
+  pruneMovedPages(prose, ctx);
 }
 
 /**

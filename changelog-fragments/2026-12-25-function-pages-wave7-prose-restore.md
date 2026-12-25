@@ -1,0 +1,3 @@
+### Fixed
+
+- **Moved function-reference pages keep their hand-written prose (#3020):** this wave's bucket change (`a-c` → `_-c`) recreated the 23 existing `descriptive-measures` pages of `@danielsimonjr/mathts-statistics` without their prose, so the summary, Details, Examples and See Also sections vanished. All 23 pages (for example `bounds`, `boxplot`, `bayes_mvs`, `binned_statistic`, `boxcox`) got their prose back from the wave base 9039043db, and the generator now carries prose across a bucket move: `writePage` composes the new page from the prose collected before generation, and `pruneMovedPages` removes the stale source page once its prose is carried; a page whose prose was not consumed is never pruned. Unit tests pin the carry-over and the pruning.

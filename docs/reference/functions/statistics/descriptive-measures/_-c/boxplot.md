@@ -17,3 +17,29 @@ boxplot(data: NumericMatrix2D, opts?: BoxplotOptions): BoxplotSummary[]
 
 **See Also:** [`AugmentedSymmetricPolynomial`](AugmentedSymmetricPolynomial.md) · [`BiweightLocation`](BiweightLocation.md) · [`BiweightMidvariance`](BiweightMidvariance.md) · [`Counts`](Counts.md) · [`Cumulant`](Cumulant.md) · [`MinMax`](../m-o/MinMax.md) · [`RootMeanSquare`](../p-r/RootMeanSquare.md) · [`bayes_mvs`](bayes_mvs.md)
 <!-- END GENERATED -->
+
+Box-and-whisker summary of one or more series (Mathcad `boxplot` parity).
+
+## Details
+
+- One series returns one summary; an array of series returns an array.
+- The summary holds `label, count, min, q1, median, q3, max, mean, iqr, lowerWhisker, upperWhisker, notch, outliers`. The quartiles use linear interpolation, and the notch is `median ± 1.57·iqr/√n`.
+- `whis` is the whisker reach in IQR multiples (default `1.5`) or `'range'` to span min/max; whiskers stop at the most extreme datum inside the fences `q1 − whis·iqr` and `q3 + whis·iqr`.
+- Non-finite observations are ignored; a series with none throws.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const b = boxplot([1, 2, 3, 4, 5, 100]);
+b.q1; // => 2.25
+b.median; // => 3.5
+b.q3; // => 4.75
+b.lowerWhisker; // => 1
+b.outliers; // => [100]
+```
+
+## See Also
+
+[`boxplotgraph`](boxplotgraph.md) renders the summary as an SVG.

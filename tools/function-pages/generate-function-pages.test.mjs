@@ -5,7 +5,7 @@
  * `renderFactsBlock`), the multi-category `buildContext`, and the invariant that the
  * committed pages are in sync with the inventory (`checkPages` returns nothing to fix).
  */
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -20,15 +20,18 @@ import {
   buildContext,
   bucketFunctions,
   checkPages,
+  collectProse,
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
   loadInventory,
   loadPublicApiNames,
+  pruneMovedPages,
   renderFactsBlock,
   selectedFunctions,
   simplifyType,
   surfacesLine,
   usageLines,
+  writePage,
 } from './generate-function-pages.mjs';
 
 /** The repository root (two levels above this test file). */
@@ -820,7 +823,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // agrees with the committed document rather than only with this filter.
   const sectionNames = new Set(
     parseApiSections(readFileSync(join(REPO, 'docs/api/API.md'), 'utf8')).get(
-      '@danielsimonjr/mathts-statistics'
+      `@danielsimonjr/mathts-statistics`
     ) ?? []
   );
   for (const name of expectedExcluded) {
@@ -837,4 +840,153 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // the leftovers categories (143) sit outside the public-only set, and the four wave-7
   // kernels pages of descriptive-measures join them: 4486 + 767 + 286 + 143 + 4 = 5686.
   equal(outside.length, 5686);
+});
+/** The exact BEGIN/END marker texts the generator writes. */
+const BEGIN_MARK = '<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->';
+const END_MARK = '<!-- END GENERATED -->';
+
+/**
+ * Writes one marker-carrying page into a temp tree and returns its text.
+ *
+ * @param {string} root - The temp pages root.
+ * @param {string} bucket - The bucket folder, for example `a-c`.
+ * @param {string} name - The function name; also the H1.
+ * @returns {string} The page text written.
+ */
+function writeMarkerPage(root, bucket, name) {
+  const text = [
+    `# ${name}`,
+    '',
+    BEGIN_MARK,
+    '',
+    '**Package:** [`@danielsimonjr/mathts-statistics`](https://www.npmjs.com/package/@danielsimonjr/mathts-statistics)',
+    '',
+    '**Usage**',
+    '',
+    '```ts',
+    `${name}(x: number): number`,
+    '```',
+    END_MARK,
+    '',
+    '## Details',
+    '',
+    `- Hand-written prose of ${name}.`,
+  ].join('\n');
+  mkdirSync(join(root, 'statistics', 'descriptive-measures', bucket), { recursive: true });
+  writeFileSync(join(root, 'statistics', 'descriptive-measures', bucket, `${name}.md`), text);
+  return text;
+}
+
+/** A record of the descriptive-measures category, for the move tests. */
+function moveRecord(name) {
+  return makeRecord({
+    name,
+    pkg: 'statistics',
+    cat: 'descriptive-measures',
+    file: 'statistics/src/descriptive-measures/descriptive-extra.ts',
+  });
+}
+
+/**
+ * A minimal category context that pins an `a-c` to `_-c` bucket move for `bounds` and a
+ * same-bucket home for `freshFn`.
+ *
+ * @param {object[]} records - The category's records.
+ * @returns {object} The context {@link writePage} and {@link pruneMovedPages} need.
+ */
+function moveCtx(records) {
+  const catCtx = {
+    functions: records,
+    nameToDir: new Map([
+      ['bounds', '_-c'],
+      ['freshFn', '_-c'],
+    ]),
+    stemBy: new Map([
+      ['bounds', 'bounds'],
+      ['freshFn', 'freshFn'],
+    ]),
+    inventory: { records: [], aliases: [] },
+  };
+  return {
+    categories: ['statistics/descriptive-measures'],
+    contexts: new Map([['statistics/descriptive-measures', catCtx]]),
+    ...catCtx,
+  };
+}
+
+test('collectProse reads the prose around the markers and skips pages without both', () => {
+  const root = mkdtempSync(join(tmpdir(), 'funcpages-prose-'));
+  try {
+    writeMarkerPage(root, 'a-c', 'bounds');
+    writeFileSync(join(root, 'index.md'), '# index\n');
+    writeFileSync(join(root, 'statistics', 'descriptive-measures', 'a-c', 'plain.md'), '# plain\n');
+    const prose = collectProse(root);
+    equal(prose.size, 1, 'a marker-less page and an index page contribute no entry');
+    const entry = prose.get('statistics/descriptive-measures/bounds');
+    ok(entry !== undefined, 'the key is package/category/name from rel path and heading');
+    ok(entry.relPath.startsWith('statistics/descriptive-measures/a-c/'));
+    ok(entry.head === `# bounds\n\n`);
+    ok(entry.tail.includes('## Details') && entry.tail.includes('Hand-written prose of bounds.'));
+    ok(!entry.consumed);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('writePage carries hand-written prose across a bucket move and the old page is pruned', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'funcpages-move-'));
+  try {
+    writeMarkerPage(root, 'a-c', 'bounds');
+    const prose = collectProse(root);
+    const record = moveRecord('bounds');
+    const ctx = moveCtx([record]);
+    await writePage(record, ctx, prose, root);
+    const moved = readFileSync(
+      join(root, 'statistics', 'descriptive-measures', '_-c', 'bounds.md'),
+      'utf8'
+    );
+    ok(moved.startsWith('# bounds\n\n'));
+    ok(moved.includes(BEGIN_MARK) && moved.includes(END_MARK), 'the generated block is present');
+    ok(moved.includes('Hand-written prose of bounds.'), 'the prose survived the move');
+    ok(
+      existsSync(join(root, 'statistics', 'descriptive-measures', 'a-c', 'bounds.md')),
+      'pruning is a separate step'
+    );
+    pruneMovedPages(prose, ctx, root);
+    ok(
+      existsSync(join(root, 'statistics', 'descriptive-measures', 'a-c', 'bounds.md')) === false,
+      'the stale bucket file is deleted once the prose is carried'
+    );
+    ok(
+      existsSync(join(root, 'statistics', 'descriptive-measures', '_-c', 'bounds.md')),
+      'the new page stays'
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('a page with no carried prose is written fresh, and an unconsumed move source is kept', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'funcpages-fresh-'));
+  try {
+    writeMarkerPage(root, 'a-c', 'bounds');
+    const prose = collectProse(root);
+    const fresh = moveRecord('freshFn');
+    const ctx = moveCtx([fresh]);
+    await writePage(fresh, ctx, prose, root);
+    const page = readFileSync(
+      join(root, 'statistics', 'descriptive-measures', '_-c', 'freshFn.md'),
+      'utf8'
+    );
+    ok(page.startsWith('# freshFn\n\n'));
+    ok(!page.includes('Hand-written prose of bounds.'), 'no prose leaks across function names');
+    pruneMovedPages(prose, ctx, root);
+    ok(
+      existsSync(join(root, 'statistics', 'descriptive-measures', 'a-c', 'bounds.md')),
+      'a move source whose prose was never consumed is never pruned'
+    );
+    ok(!prose.get('statistics/descriptive-measures/bounds').consumed);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
