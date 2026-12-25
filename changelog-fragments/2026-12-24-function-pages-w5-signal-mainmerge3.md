@@ -1,0 +1,3 @@
+### Added
+
+- **Signal branch prep for the numeric merge (#3020):** the branch merges `origin/main` (the wave 5 numeric pages, #3078) keeping both sides: `CATEGORIES` and the per-category counts hold `functions/numeric: 417` beside the signal count (590) and every other main category; the layout allowlist is merged per key (161 keys, 507 path-like strings, no duplicates) and documents the one shared bucket the merge itself introduces (`q`, shared by `functions/numeric` and `functions/signal`); `TODO.md` keeps both sides' rows; the branch carries no `bun.lock` change (0 diff vs main). The regenerated public API index links both page sets (12,435 entries).
