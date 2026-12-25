@@ -255,16 +255,27 @@ export function docPageFallbackNames(docText) {
 
 /** Markdown link for the export name: its function page, or the package docs page. */
 export function pageHref(pkgKey, category, name, pageIndex, docPage) {
-  const rel = pageIndex.get(`${pkgKey}|${category}|${name}`) ?? pageIndex.get(name);
+  const rel =
+    pageIndex.get(`${pkgKey}|${category}|${name}`) ??
+    pageIndex.get(`${pkgKey}|${name}`) ??
+    pageIndex.get(name);
   if (rel) return `../reference/functions/${rel}`;
   return docPage ?? '';
 }
 
 /**
  * Build the name→page map from the function-pages category indexes, keyed by
- * `<pkg>|<cat>|<name>`, by the workspace-basename spelling of `<pkg>` and, at the plain-name
- * key, by a page whose name is unique across the whole pages root (an export name with a
- * single page anywhere links it).
+ * `<pkg>|<cat>|<name>`, by the workspace-basename spelling of `<pkg>`, at the
+ * `<pkg>|<name>` key for a name whose page is unique within one package, and at the
+ * plain-name key — by a page whose name is unique across the whole pages root (an export
+ * name with a single page anywhere links it), or, when several packages page one name,
+ * by the lexicographically last page path, so every row of a package that carries no
+ * page of its own still reaches a page.
+ *
+ * The package-scoped key keeps rows linked when two packages page the same name (wave 7
+ * pages `create` for compat and for core and `factory` for both): the plain-name
+ * fallback is silenced by the second page, but each package's own row still reaches its
+ * own page.
  *
  * A page path is `<package>/<category>/index.md`. `<package>` is the record's workspace
  * directory, which is two segments for the `packages/typed-function` workspace, so the
@@ -276,6 +287,7 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage) {
 export function buildPageIndexMap(pagesRoot) {
   const map = new Map();
   const counts = new Map(); // plain name → number of pages that carry it
+  const pkgCounts = new Map(); // `pkg|name` → number of pages that carry it in one package
   const walk = (dir, rel) => {
     for (const ent of readdirSync(dir, { withFileTypes: true })) {
       const abs = join(dir, ent.name);
@@ -295,6 +307,9 @@ export function buildPageIndexMap(pagesRoot) {
             map.set(`${key}|${cat}|${name}`, `${rel}/${target}`);
           }
           counts.set(name, (counts.get(name) ?? 0) + 1);
+          for (const key of new Set([pkg, basename(pkg)])) {
+            pkgCounts.set(`${key}|${name}`, (pkgCounts.get(`${key}|${name}`) ?? 0) + 1);
+          }
         }
       }
     }
@@ -304,6 +319,28 @@ export function buildPageIndexMap(pagesRoot) {
     if (count === 1) {
       for (const [key, rel] of map) {
         if (key.endsWith(`|${name}`)) map.set(name, rel);
+      }
+    } else {
+      // Several packages page the same name (wave 7 pages `create` and `factory` for
+      // compat and for core): the plain-name key stays set, and the lexicographically
+      // last page path wins the lookup — one deterministic page for every row of a
+      // package that carries no page of its own. Rows of a package with a page resolve
+      // by their `<pkg>|<cat>|<name>` or `<pkg>|<name>` key first.
+      const rels = [];
+      for (const [key, rel] of map) {
+        if (key.endsWith(`|${name}`)) rels.push(rel);
+      }
+      map.set(name, rels.sort()[rels.length - 1]);
+    }
+  }
+  for (const [key, count] of pkgCounts) {
+    if (count !== 1) continue;
+    const pkg = key.slice(0, key.lastIndexOf('|'));
+    const name = key.slice(key.lastIndexOf('|') + 1);
+    for (const [mKey, rel] of map) {
+      if (mKey.startsWith(`${pkg}|`) && mKey.endsWith(`|${name}`)) {
+        map.set(key, rel);
+        break;
       }
     }
   }
