@@ -1,0 +1,18 @@
+# logRankTest
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-statistics`](https://www.npmjs.com/package/@danielsimonjr/mathts-statistics)
+
+**Source:** [`statistics/src/statistical-inference/resampling-and-meta.ts`](https://github.com/danielsimonjr/MathTS/blob/main/statistics/src/statistical-inference/resampling-and-meta.ts)
+
+**Surfaces:** functions export
+
+**Usage**
+
+```ts
+logRankTest(groups: readonly SurvivalGroup[], opts?: LogRankOptions): LogRankResult
+```
+
+**See Also:** [`combinePvalues`](combinePvalues.md) · [`dunnett`](dunnett.md) · [`goodnessOfFit`](goodnessOfFit.md) · [`statisticalPower`](../m-w/statisticalPower.md) · [`varianceEquivalenceTest`](../m-w/varianceEquivalenceTest.md) · [`verifyTestAssumptions`](../m-w/verifyTestAssumptions.md)
+<!-- END GENERATED -->

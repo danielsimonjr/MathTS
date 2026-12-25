@@ -47,8 +47,10 @@ const END = '<!-- END GENERATED -->';
  * pseudo-category of a package's top-level exports); waves 3 and later also add the
  * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
  * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
- * (with the alias re-export rule) and `functions/image`. Add a new pair to extend the pages
- * to another category.
+ * (with the alias re-export rule) and `functions/image`; wave 6 the four statistics
+ * categories `statistical-models`, `stochastic-processes`, `statistical-inference` and
+ * `spatial-clustering` (with the public-API-only rule of {@link PUBLIC_API_ONLY_CATEGORIES}).
+ * Add a new pair to extend the pages to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -94,6 +96,10 @@ export const CATEGORIES = [
   'functions/special',
   'functions/image',
   'functions/cas',
+  'statistics/statistical-models',
+  'statistics/stochastic-processes',
+  'statistics/statistical-inference',
+  'statistics/spatial-clustering',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -123,6 +129,74 @@ export function loadInventory() {
 export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set(['functions/numeric']);
 
 /**
+ * Categories for which the inventory over-reports the public surface, so a selected record
+ * takes a page only when `docs/api/API.md` also lists the name for the package's root
+ * entry. The API index (`tools/generate-public-api-index.mjs`) builds that list from the
+ * runtime namespace of each built entry, so a name that records a `functionsExport` surface
+ * but never reaches the compiled package root is not public API and gets no page: wave 6
+ * found 35 such statistics records (stale mirrors of `functions`-package bindings, for
+ * example `circmean` and `cohensD`, which the `functions` package re-exports under its own
+ * root) across `statistics/statistical-models` (9), `statistics/statistical-inference` (26),
+ * `statistics/stochastic-processes` and `statistics/spatial-clustering` (none). A category
+ * here is filtered only when the parsing in {@link apiRootExportNames} finds the package's
+ * own section; finding no section keeps the selection unchanged, because the earlier waves
+ * selected records whose names `API.md` does not list under other sections.
+ */
+export const PUBLIC_API_ONLY_CATEGORIES = new Set([
+  'statistics/statistical-models',
+  'statistics/stochastic-processes',
+  'statistics/statistical-inference',
+  'statistics/spatial-clustering',
+]);
+
+/** Committed output document of `tools/generate-public-api-index.mjs`, parsed at runtime. */
+const API_MD = join(REPO, 'docs', 'api', 'API.md');
+
+/**
+ * Parses the per-package export names out of `docs/api/API.md`.
+ *
+ * The document holds one `## <package>` section per indexed surface and lists each export
+ * as `- [`name`](doclink) · kind · signature`. Everything after the section heading until
+ * the next `##` (or `#`) heading belongs to one section; `###` subsections nest inside it.
+ *
+ * @param {string} text - The raw `API.md` text.
+ * @returns {Map<string, string[]>} A map from each `##` section heading to its listed names.
+ */
+export function parseApiSections(text) {
+  const sections = new Map();
+  let current = null;
+  for (const line of text.split('\n')) {
+    if (/^#{1,2} /.test(line)) {
+      current = line.replace(/^#{1,2} /, '').trim();
+      if (!sections.has(current)) sections.set(current, []);
+      continue;
+    }
+    const entry = /^-\s+\[`([^`]+)`\]/.exec(line);
+    if (entry && current !== null) sections.get(current).push(entry[1]);
+  }
+  return sections;
+}
+
+/**
+ * Returns the export names `docs/api/API.md` lists for the root entry of a package.
+ *
+ * The section heading of a root row is the package name itself (a subpath row reads
+ * `@scope/pkg/subpath`). When the document holds no such section — the package is not
+ * indexed — the result is `null`, and the caller must not treat that as "nothing is listed".
+ *
+ * @param {string} npmName - The npm package name, as a section heading would spell it.
+ * @param {Map<string, string[]>} [sections] - Sections parsed from the document. When
+ *   omitted, the method reads and parses `docs/api/API.md` itself.
+ * @returns {string[] | null} The listed names, or `null` when the document has no section
+ *   for this package.
+ */
+export function apiRootExportNames(npmName, sections) {
+  const map = sections ?? parseApiSections(readFileSync(API_MD, 'utf8'));
+  if (!map.has(npmName)) return null;
+  return map.get(npmName);
+}
+
+/**
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, `surfaces.functionsExport` true, and a `package/category` pair listed in
  * {@link CATEGORIES}. A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES}
@@ -133,21 +207,45 @@ export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set(['functions/numeric'])
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
  * pair is the precedent).
  *
+ * A record of a category in {@link PUBLIC_API_ONLY_CATEGORIES} takes a page only when
+ * `docs/api/API.md` also lists the name for the package's root entry
+ * ({@link apiRootExportNames}); when that document has no section for the package, the
+ * record keeps the coverage its category would otherwise get, so the filter never turns an
+ * unlisted into absent data by parsing error.
+ *
  * @param {object} inventory - The parsed inventory document.
  * @returns {object[]} The selected records, one per public function.
  */
 export function selectedFunctions(inventory) {
   const wanted = new Set(CATEGORIES);
-  return inventory.records.filter(
+  const publicOnly = inventory.records.filter(
     (r) =>
       r.classification === 'function' &&
       r.surfaces?.functionsExport === true &&
-      wanted.has(`${r.package}/${r.category}`) &&
-      !(
-        /^create[A-Z]/.test(r.name) &&
-        CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`)
-      )
+      wanted.has(`${r.package}/${r.category}`)
   );
+  const publicOnlyCategories = [...publicOnly].filter((r) =>
+    PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)
+  );
+  if (publicOnlyCategories.length === 0) return publicOnly;
+  const sectionsByPackage = new Map();
+  for (const r of publicOnlyCategories) {
+    const npmName = packageNpmName(r.package);
+    if (!sectionsByPackage.has(npmName)) {
+      sectionsByPackage.set(npmName, apiRootExportNames(npmName));
+    }
+  }
+  return publicOnly.filter((r) => {
+    if (
+      /^create[A-Z]/.test(r.name) &&
+      CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`)
+    ) {
+      return false;
+    }
+    if (!PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)) return true;
+    const names = sectionsByPackage.get(packageNpmName(r.package));
+    return names === null ? true : names.includes(r.name);
+  });
 }
 
 /**
