@@ -127,6 +127,10 @@ export const CATEGORIES = [
   'statistics/process-distributions',
   'statistics/smoothed-densities',
   'statistics/learned-distributions',
+  'statistics/statistical-models',
+  'statistics/stochastic-processes',
+  'statistics/statistical-inference',
+  'statistics/spatial-clustering',
   'functions/factories',
   'functions/gpu-kernels',
   'functions/matrix-functions',
@@ -206,6 +210,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
   'statistics/process-distributions',
   'statistics/smoothed-densities',
   'statistics/learned-distributions',
+  'statistics/statistical-models',
+  'statistics/stochastic-processes',
+  'statistics/statistical-inference',
+  'statistics/spatial-clustering',
 ]);
 
 /**
@@ -255,6 +263,53 @@ export function parseApiListedNames(text) {
     if (row && current !== null) current.add(row[1]);
   }
   return byPackage;
+}
+
+/** Committed output document of `tools/generate-public-api-index.mjs`, parsed at runtime. */
+const API_MD = join(REPO, 'docs', 'api', 'API.md');
+
+/**
+ * Parses the per-package export names out of `docs/api/API.md`.
+ *
+ * The document holds one `## <package>` section per indexed surface and lists each export
+ * as `- [`name`](doclink) · kind · signature`. Everything after the section heading until
+ * the next `##` (or `#`) heading belongs to one section; `###` subsections nest inside it.
+ *
+ * @param {string} text - The raw `API.md` text.
+ * @returns {Map<string, string[]>} A map from each `##` section heading to its listed names.
+ */
+export function parseApiSections(text) {
+  const sections = new Map();
+  let current = null;
+  for (const line of text.split('\n')) {
+    if (/^#{1,2} /.test(line)) {
+      current = line.replace(/^#{1,2} /, '').trim();
+      if (!sections.has(current)) sections.set(current, []);
+      continue;
+    }
+    const entry = /^-\s+\[`([^`]+)`\]/.exec(line);
+    if (entry && current !== null) sections.get(current).push(entry[1]);
+  }
+  return sections;
+}
+
+/**
+ * Returns the export names `docs/api/API.md` lists for the root entry of a package.
+ *
+ * The section heading of a root row is the package name itself (a subpath row reads
+ * `@scope/pkg/subpath`). When the document holds no such section — the package is not
+ * indexed — the result is `null`, and the caller must not treat that as "nothing is listed".
+ *
+ * @param {string} npmName - The npm package name, as a section heading would spell it.
+ * @param {Map<string, string[]>} [sections] - Sections parsed from the document. When
+ *   omitted, the method reads and parses `docs/api/API.md` itself.
+ * @returns {string[] | null} The listed names, or `null` when the document has no section
+ *   for this package.
+ */
+export function apiRootExportNames(npmName, sections) {
+  const map = sections ?? parseApiSections(readFileSync(API_MD, 'utf8'));
+  if (!map.has(npmName)) return null;
+  return map.get(npmName);
 }
 
 /**
