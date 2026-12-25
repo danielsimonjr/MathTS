@@ -16,3 +16,22 @@ isapprox(a: ArrayOpsInput, b: ArrayOpsInput, tolOrOptions?: ArrayApproxLevel | A
 
 **See Also:** [`allclose`](../a-1/allclose.md) · [`arrayEqual`](../a-1/arrayEqual.md) · [`arrayEquiv`](../a-1/arrayEquiv.md) · [`greater`](../g/greater.md) · [`greaterEqual`](../g/greaterEqual.md) · [`isclose`](isclose.md) · [`less`](../l-3/less.md) · [`lessEqual`](../l-3/lessEqual.md)
 <!-- END GENERATED -->
+
+MATLAB-style approximate equality: `|a - b| <= max(absTol, relTol * max(|a|, |b|))`.
+
+## Details
+
+- `a`, `b` — Values to compare; `Complex` and arrays are supported.
+- `options` — `{ relTol, absTol, equalNan }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isapprox(1.0, 1.000001); // => false
+```
+
+## See Also
+
+[`isclose`](isclose.md) is the NumPy-spelled comparison.

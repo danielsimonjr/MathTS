@@ -16,3 +16,21 @@ dotLeftDivide(a: ArrayOpsInput, b: ArrayOpsInput): NestedValues<number | Complex
 
 **See Also:** [`clip`](../c-2/clip.md) · [`fmax`](../f-1/fmax.md) · [`fmin`](../f-1/fmin.md) · [`leftDivide`](../l-2/leftDivide.md) · [`maximum`](../m-1/maximum.md) · [`minimum`](../m-1/minimum.md) · [`nanToNum`](../n-1/nanToNum.md) · [`roundOptions`](../r-2/roundOptions.md)
 <!-- END GENERATED -->
+
+Element-wise left division `a .\ b = b / a` with broadcasting (MATLAB [`ldivide`](../../cas/j-l/ldivide.md)).
+
+## Details
+
+- `a`, `b` — Real numbers, `Complex` scalars/arrays, or array-like inputs.
+
+## Examples
+
+### Basic Examples
+
+```ts
+dotLeftDivide([2, 4], [10, 12]); // => [5, 3]
+```
+
+## See Also
+
+`leftDivide` solves a linear system instead.

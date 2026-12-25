@@ -16,3 +16,28 @@ arrayEquiv(a1: ArrayOpsInput, a2: ArrayOpsInput): boolean
 
 **See Also:** [`allclose`](allclose.md) · [`arrayEqual`](arrayEqual.md) · [`greater`](../g/greater.md) · [`greaterEqual`](../g/greaterEqual.md) · [`isapprox`](../i-1/isapprox.md) · [`isclose`](../i-1/isclose.md) · [`less`](../l-3/less.md) · [`lessEqual`](../l-3/lessEqual.md)
 <!-- END GENERATED -->
+
+Whether broadcast-compatible arrays have equal broadcast elements (`numpy.array_equiv`).
+
+## Details
+
+- `a1`, `a2` — Arrays to compare; incompatible shapes return `false` without throwing.
+- `NaN` never equals `NaN`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+arrayEquiv(
+  [1, 2],
+  [
+    [1, 2],
+    [1, 2],
+  ]
+); // => true
+```
+
+## See Also
+
+`arrayEqual` demands identical shapes.
