@@ -16,7 +16,7 @@ romb(y: NDNumericInput, dxOrOpts?: number | RombOptions, opts?: { axis?: number 
 romb(y: NDNumericInput, dxOrOpts?: number | RombOptions, opts?: { axis?: number }): NDNumericArray
 ```
 
-**See Also:** [`cumulativeSimpson`](../c-1/cumulativeSimpson.md) · [`simpsonSamples`](../s-1/simpsonSamples.md) · [`trapezoid`](../t-w/trapezoid.md)
+**See Also:** [`cumulativeSimpson`](../c-2/cumulativeSimpson.md) · [`simpsonSamples`](../s-1/simpsonSamples.md) · [`trapezoid`](../t-w/trapezoid.md)
 <!-- END GENERATED -->
 
 Romberg integration on equispaced samples (SciPy `romb`).
