@@ -14,7 +14,7 @@
 colperm(A: SparseMatrixInput): number[]
 ```
 
-**See Also:** [`colamd`](colamd.md) · [`dissect`](../d/dissect.md) · [`dmperm`](../d/dmperm.md) · [`equilibrate`](../e-f/equilibrate.md) · [`etree`](../e-f/etree.md) · [`isSptriangular`](../g-i/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md) · [`spaugment`](../s-2/spaugment.md)
+**See Also:** [`colamd`](colamd.md) · [`dissect`](../d/dissect.md) · [`dmperm`](../d/dmperm.md) · [`equilibrate`](../e/equilibrate.md) · [`etree`](../e/etree.md) · [`isSptriangular`](../i-j/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md) · [`spaugment`](../s-2/spaugment.md)
 <!-- END GENERATED -->
 
 Sort the columns of a sparse matrix by nonzero counts.

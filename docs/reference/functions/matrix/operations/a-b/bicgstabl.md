@@ -14,7 +14,7 @@
 bicgstabl(A: SparseOperatorInput, b: readonly number[], opts?: BicgstablOptions): SparseKrylovResult
 ```
 
-**See Also:** [`bicg`](bicg.md) · [`cgs`](../c-1/cgs.md) · [`gcrotmk`](../g-i/gcrotmk.md) · [`lgmres`](../j-l/lgmres.md) · [`lsmr`](../j-l/lsmr.md) · [`lsqr`](../j-l/lsqr.md) · [`pcg`](../p-1/pcg.md) · [`qmr`](../q-r/qmr.md)
+**See Also:** [`bicg`](bicg.md) · [`cgs`](../c-1/cgs.md) · [`gcrotmk`](../f-h/gcrotmk.md) · [`lgmres`](../l/lgmres.md) · [`lsmr`](../l/lsmr.md) · [`lsqr`](../l/lsqr.md) · [`pcg`](../p-1/pcg.md) · [`qmr`](../q-r/qmr.md)
 <!-- END GENERATED -->
 
 Solve a linear system with stabilized biconjugate gradients (`BiCGStab(ℓ)`).

@@ -14,7 +14,7 @@
 planerot(x: readonly number[] | Float64Array): PlanerotResult
 ```
 
-**See Also:** [`luFactor`](../j-l/luFactor.md) · [`lu_factor`](../j-l/lu_factor.md) · [`qrDelete`](../q-r/qrDelete.md) · [`qrInsert`](../q-r/qrInsert.md) · [`qrUpdate`](../q-r/qrUpdate.md) · [`qr_delete`](../q-r/qr_delete.md) · [`qr_insert`](../q-r/qr_insert.md) · [`qr_update`](../q-r/qr_update.md)
+**See Also:** [`luFactor`](../l/luFactor.md) · [`lu_factor`](../l/lu_factor.md) · [`qrDelete`](../q-r/qrDelete.md) · [`qrInsert`](../q-r/qrInsert.md) · [`qrUpdate`](../q-r/qrUpdate.md) · [`qr_delete`](../q-r/qr_delete.md) · [`qr_insert`](../q-r/qr_insert.md) · [`qr_update`](../q-r/qr_update.md)
 <!-- END GENERATED -->
 
 Build the Givens plane rotation zeroing the second entry of a 2-vector.

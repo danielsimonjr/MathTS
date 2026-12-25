@@ -14,7 +14,7 @@
 CrossMatrix(r: KernelRadiusSpec, w?: KernelWidthSpec): number[][]
 ```
 
-**See Also:** [`BoxMatrix`](../a-b/BoxMatrix.md) · [`DiamondMatrix`](../d/DiamondMatrix.md) · [`DiskMatrix`](../d/DiskMatrix.md) · [`GaborMatrix`](../g-i/GaborMatrix.md) · [`GaussianMatrix`](../g-i/GaussianMatrix.md) · [`ShenCastanMatrix`](../s-1/ShenCastanMatrix.md)
+**See Also:** [`BoxMatrix`](../a-b/BoxMatrix.md) · [`DiamondMatrix`](../d/DiamondMatrix.md) · [`DiskMatrix`](../d/DiskMatrix.md) · [`GaborMatrix`](../f-h/GaborMatrix.md) · [`GaussianMatrix`](../f-h/GaussianMatrix.md) · [`ShenCastanMatrix`](../s-1/ShenCastanMatrix.md)
 <!-- END GENERATED -->
 
 Build the plus-shaped (cross) kernel of radius `r`.

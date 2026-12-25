@@ -14,7 +14,7 @@
 cholFlag(A: LinalgMatrixInput, triangle?: CholeskyTriangle): CholFlagResult
 ```
 
-**See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`choleskyBanded`](choleskyBanded.md) · [`cholesky_banded`](cholesky_banded.md)
+**See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`chol`](chol.md) · [`choleskyBanded`](choleskyBanded.md)
 <!-- END GENERATED -->
 
 Compute a Cholesky factor and report the first non-positive pivot.

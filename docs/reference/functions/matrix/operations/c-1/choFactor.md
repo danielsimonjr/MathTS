@@ -14,7 +14,7 @@
 choFactor(A: LinalgMatrixInput, options?: ChoFactorOptions): ChoFactorResult
 ```
 
-**See Also:** [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md) · [`cholesky_banded`](cholesky_banded.md)
+**See Also:** [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`chol`](chol.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md)
 <!-- END GENERATED -->
 
 Compute a triangular factor for later `choSolve` calls.
