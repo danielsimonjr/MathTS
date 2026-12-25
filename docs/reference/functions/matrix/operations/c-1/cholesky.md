@@ -17,3 +17,41 @@ cholesky(A: DecompositionMatrixInput, options?: CholeskyModeOption): CholeskyRes
 ```
 
 <!-- END GENERATED -->
+
+The Cholesky factorization `A = L · Lᵀ` of a symmetric positive-definite matrix.
+
+## Details
+
+- `cholesky(A)` returns `{ L }`: the lower-triangular factor with `L · Lᵀ = A`. Return `DenseMatrix` factors in every accepted input shape.
+- `cholesky(A, 'upper')` returns `{ U }` with `Uᵀ · U = A`; `{ lower: true, upper: true }` returns `{ L, U }`.
+- `A` may be a `DenseMatrix`, a `SparseMatrix`, a nested array, a square `Float64Array` or a `{ data, rows, cols }` descriptor.
+- The factorization throws a `NumericError` when `A` is not positive definite or is not square.
+
+## Options
+
+- `'lower'` (default) — compute the lower factor `L`.
+- `'upper'` or `{ upper: true }` — compute the upper factor `U`.
+- `{ lower: true, upper: true }` — compute both factors in one pass.
+- `{ checkFinite: true }` — throw a `RangeError` on a `NaN` or `±Infinity` entry before factoring.
+
+## Examples
+
+### Basic Examples
+
+```ts
+cholesky([
+  [25, 15],
+  [15, 18],
+]).L; // => [[5, 0], [3, 3]]
+cholesky(
+  [
+    [25, 15],
+    [15, 18],
+  ],
+  'upper'
+).U; // => [[5, 3], [0, 3]]
+```
+
+## See Also
+
+[`chol`](chol.md) returns one triangle, and [`choleskyBanded`](choleskyBanded.md) factors a banded matrix.

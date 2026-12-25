@@ -16,3 +16,27 @@ transposeNestedArray(A: number[][]): number[][]
 
 **See Also:** [`matMul`](../m/matMul.md)
 <!-- END GENERATED -->
+
+The transpose of a nested number array.
+
+## Details
+
+- `transposeNestedArray(A)` swaps rows and columns: the entry at `(i, j)` moves to `(j, i)`, so an `m × n` input returns an `n × m` array.
+- The name `transposeNestedArray` is the package-root alias of the `transpose` primitive, published beside the typed dispatch `transpose` so no name collides.
+- The input must be a rectangular `number[][]`; ragged rows or non-numeric entries are not checked here.
+
+## Examples
+
+### Basic Examples
+
+```ts
+transposeNestedArray([
+  [1, 2],
+  [3, 4],
+  [5, 6],
+]); // => [[1, 3, 5], [2, 4, 6]]
+```
+
+## See Also
+
+[`matMul`](../m/matMul.md) contracts two nested matrices, and [`matrixTranspose`](../m/matrixTranspose.md) transposes the last two axes of a stack.
