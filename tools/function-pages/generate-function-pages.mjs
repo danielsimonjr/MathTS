@@ -55,9 +55,12 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 pages the package-root surface: `parallel/workerpool` joins
- * {@link CATEGORIES} together with {@link PACKAGE_ROOT_PAGED_CATEGORIES}, so the
- * package-root-only records of the worker-pool surface take their pages.
+ * Wave 7 pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
+ * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
+ * package-root surface of a pair already listed here (#3020). That wave also pages the
+ * worker-pool surface of `@danielsimonjr/mathts-parallel` as `parallel/workerpool`, which
+ * joins {@link CATEGORIES} and {@link PACKAGE_ROOT_PAGED_CATEGORIES}, so the package-root-only
+ * records of the worker-pool surface take their pages.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -233,13 +236,16 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * that page would have no link to it. A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
  *
- * Wave 7 lists `parallel/workerpool` (#3020): the worker-pool surface of
+ * Wave 7 adds the `gpu` package root (#3020): its records are package-root-only — the gpu
+ * package ships no `functions` export — so they paged nothing until the pair joined this set.
+ *
+ * Wave 7 also lists `parallel/workerpool` (#3020): the worker-pool surface of
  * `@danielsimonjr/mathts-parallel`, whose records carry the package-root surface alone. A
  * name of the pair that another package already exposes through the functions export (the
  * `initializePool` / `terminatePool` of `arithmetic/arith-dispatch`) pages from there, so
  * those two parallel records take no page — see {@link selectedFunctions}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['parallel/workerpool']);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['gpu/(root)', 'parallel/workerpool']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');

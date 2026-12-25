@@ -57,6 +57,7 @@ import {
   transferTypedArray,
   viteDepsWorkerFallback,
 } from '@danielsimonjr/mathts-parallel';
+import * as gpu from '@danielsimonjr/mathts-gpu';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 
@@ -84,7 +85,8 @@ const END = '<!-- END GENERATED -->';
  * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
  * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
  * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
- * and `typed` (the shared typed-function instance). When the root core surface and a core
+ * and `typed` (the shared typed-function instance), plus the gpu package exports for the
+ * package-root paged set (`gpu/(root)`). When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
  * written against it. The body runs inside a `with` scope, so a local `const`/`let` in an
  * example shadows a same-named export instead of colliding with it. `Math`, `Number`, `NaN`
@@ -141,6 +143,7 @@ const scope = {
   ...trig,
   ...geo,
   ...statistics,
+  ...gpu,
   ...trigFactories,
   ...arithmetic,
   ...geoInternal,
