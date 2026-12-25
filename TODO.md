@@ -9,6 +9,7 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
+- [x] 2026-12-24 · #3020 phase 3 wave 5. Mathematica-style reference pages for `functions/numeric` (417 pages; 1,867 total under `docs/reference/functions/`) under `docs/reference/functions/functions/numeric/`. The generator now covers `functions/numeric` and excludes its three `create*` DI-factory records (`createMesh`, `createOptimProblem`, `createSpace`) at selection time, pinned by unit tests. Every page's Details is grounded in the real implementation, and every `// =>` value was computed against the built packages and checked by the doc-test at 1e-12 tolerance; the layout allowlist gained the numeric `i` bucket path. Gates: generator tests 18/18, doc-test pass, async-samples 28/28, `docs:code-check` 0 MUST, cast budget 0, layout 0 errors, generator `--check`, API index `--check`, prettier and oxlint clean.
 - [x] 2026-12-24 · #3020 follow-up. The site is sourced from the public API index: the landing
       site (`site/index.html` + `site/functions/*.html`) renders from `assembleData()` of
       `tools/generate-public-api-index.mjs` (one card and page per indexed surface, entries by

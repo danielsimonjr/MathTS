@@ -85,6 +85,7 @@ export const CATEGORIES = [
   'functions/combinatorics',
   'functions/scalar',
   'functions/pde',
+  'functions/numeric',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -103,9 +104,22 @@ export function loadInventory() {
 }
 
 /**
+ * Categories whose `create*` records carry no page. `tools/generate-public-api-index.mjs`
+ * keeps a per-package allowlist (`CREATE_FACTORY_KEEP`) of the `create*` names that are
+ * genuine user-facing builders and documents the rest as factory-injection factories that
+ * the public API index excludes. The `create*` records of these categories are not listed
+ * in `docs/api/API.md` for their package, so they are not public API exports of the
+ * package root entry points and get no page (a record of a category not in this set keeps
+ * the coverage its wave gave it).
+ */
+export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set(['functions/numeric']);
+
+/**
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, `surfaces.functionsExport` true, and a `package/category` pair listed in
- * {@link CATEGORIES}.
+ * {@link CATEGORIES}. A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES}
+ * whose name is a `create`-prefixed factory (`createX...`) also excluded: the public API
+ * index excludes it.
  *
  * @param {object} inventory - The parsed inventory document.
  * @returns {object[]} The selected records, one per public function.
@@ -116,7 +130,11 @@ export function selectedFunctions(inventory) {
     (r) =>
       r.classification === 'function' &&
       r.surfaces?.functionsExport === true &&
-      wanted.has(`${r.package}/${r.category}`)
+      wanted.has(`${r.package}/${r.category}`) &&
+      !(
+        /^create[A-Z]/.test(r.name) &&
+        CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`)
+      )
   );
 }
 

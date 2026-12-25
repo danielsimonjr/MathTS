@@ -390,14 +390,15 @@
       ]
     },
     "numeric": {
-      "reason": "Core owns numeric utilities and their tests. Functions owns numerical algorithms and their typed wrappers. Embedded help mirrors the algorithms, and docs/reference/functions/core/numeric holds the core reference pages (#3020 wave 3).",
+      "reason": "Core owns numeric utilities and their tests. Functions owns numerical algorithms and their typed wrappers. Embedded help mirrors the algorithms, and docs/reference/functions/core/numeric holds the core reference pages (#3020 wave 3). docs/reference/functions/functions/numeric holds that package's reference pages (#3020 wave 5).",
       "paths": [
         "core/src/numeric",
         "core/tests/numeric",
         "docs/reference/functions/core/numeric",
         "expression/src/embeddedDocs/function/numeric",
         "functions/src/numeric",
-        "functions/src/typed/numeric"
+        "functions/src/typed/numeric",
+        "docs/reference/functions/functions/numeric"
       ]
     },
     "ode": {
@@ -745,10 +746,11 @@
       ]
     },
     "i": {
-      "reason": "First-letter bucket folders for the core reference categories: docs/reference/functions/core/collections/i and docs/reference/functions/core/decimal/i each hold the single `i` page of one category (#3020 wave 3).",
+      "reason": "First-letter bucket folders for the core reference categories: docs/reference/functions/core/collections/i and docs/reference/functions/core/decimal/i each hold the single `i` page of one category (#3020 wave 3), and docs/reference/functions/functions/numeric/i holds the `i` bucket of the numeric category (#3020 wave 5).",
       "paths": [
         "docs/reference/functions/core/collections/i",
-        "docs/reference/functions/core/decimal/i"
+        "docs/reference/functions/core/decimal/i",
+        "docs/reference/functions/functions/numeric/i"
       ]
     },
     "ufuncs": {
@@ -803,6 +805,69 @@
         "docs/reference/functions/geometry/regions/i-l",
         "docs/reference/functions/functions/numbertheory/i-l",
         "docs/reference/functions/statistics/descriptive-measures/i-l"
+      ]
+    },
+    "a": {
+      "reason": "First-letter bucket folder shared by the reference categories: docs/reference/functions/trigonometry/trig-dispatch/a and docs/reference/functions/functions/numeric/a bucket the same letter of different categories (#3020; numeric from wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/numeric/a",
+        "docs/reference/functions/trigonometry/trig-dispatch/a"
+      ]
+    },
+    "c-1": {
+      "reason": "The single-letter chunked bucket folders repeat across categories: docs/reference/functions/arithmetic/arith-factories/c-1 and docs/reference/functions/functions/numeric/c-1 chunk the letter c of different categories (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/numeric/c-1",
+        "docs/reference/functions/arithmetic/arith-factories/c-1"
+      ]
+    },
+    "c-2": {
+      "reason": "The single-letter chunked bucket folders repeat across categories: docs/reference/functions/arithmetic/arith-factories/c-2 and docs/reference/functions/functions/numeric/c-2 chunk the letter c of different categories (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/numeric/c-2",
+        "docs/reference/functions/arithmetic/arith-factories/c-2"
+      ]
+    },
+    "d": {
+      "reason": "First-letter bucket folder shared by the reference categories: docs/reference/functions/matrix/(root)/d and docs/reference/functions/functions/numeric/d bucket the same letter of different categories (#3020; numeric from wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/numeric/d",
+        "docs/reference/functions/matrix/(root)/d"
+      ]
+    },
+    "e": {
+      "reason": "First-letter bucket folder shared by the reference categories: docs/reference/functions/core/special-functions/e and docs/reference/functions/functions/numeric/e bucket the same letter of different categories (#3020; numeric from wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/numeric/e",
+        "docs/reference/functions/core/special-functions/e"
+      ]
+    },
+    "g-h": {
+      "reason": "First-letter bucket folder shared by the reference categories: docs/reference/functions/geometry/regions/g-h and docs/reference/functions/functions/numeric/g-h bucket the same letter range of different categories (#3020; numeric from wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/numeric/g-h",
+        "docs/reference/functions/geometry/regions/g-h"
+      ]
+    },
+    "m": {
+      "reason": "First-letter bucket folder shared by the reference categories: docs/reference/functions/statistics/families/m and docs/reference/functions/functions/numeric/m bucket the same letter of different categories (#3020; numeric from wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/numeric/m",
+        "docs/reference/functions/statistics/families/m"
+      ]
+    },
+    "r-1": {
+      "reason": "Chunked letter-r bucket folder shared by the reference categories: docs/reference/functions/geometry/regions/r-1 and docs/reference/functions/functions/numeric/r-1 chunk the letter r of different categories (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/numeric/r-1",
+        "docs/reference/functions/geometry/regions/r-1"
+      ]
+    },
+    "r-2": {
+      "reason": "Chunked letter-r bucket folder shared by the reference categories: docs/reference/functions/geometry/regions/r-2 and docs/reference/functions/functions/numeric/r-2 chunk the letter r of different categories (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/numeric/r-2",
+        "docs/reference/functions/geometry/regions/r-2"
       ]
     }
   },
