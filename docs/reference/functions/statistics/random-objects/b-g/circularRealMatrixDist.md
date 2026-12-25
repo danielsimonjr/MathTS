@@ -16,3 +16,22 @@ circularRealMatrixDist(n: number): MatrixDistribution<number>
 
 **See Also:** [`circularOrthogonalMatrixDist`](circularOrthogonalMatrixDist.md) · [`circularQuaternionMatrixDist`](circularQuaternionMatrixDist.md) · [`circularSymplecticMatrixDist`](circularSymplecticMatrixDist.md) · [`circularUnitaryMatrixDist`](circularUnitaryMatrixDist.md) · [`gaussianOrthogonalMatrixDist`](gaussianOrthogonalMatrixDist.md) · [`gaussianSymplecticMatrixDist`](gaussianSymplecticMatrixDist.md) · [`gaussianUnitaryMatrixDist`](gaussianUnitaryMatrixDist.md)
 <!-- END GENERATED -->
+
+Haar measure on the orthogonal matrices of order `n` (the circular real ensemble).
+
+## Details
+
+- A draw is a real orthogonal matrix whose determinant is 1 or -1 with equal probability, so the object has no eigenvalue density; Wolfram: `CircularRealMatrixDistribution[n]`.
+- `sampleWith(rng)` draws; the object carries `shape` and `logpdf`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+circularRealMatrixDist(2).shape; // => [2, 2]
+```
+
+## See Also
+
+{circularUnitaryMatrixDist@random-objects} is the complex form; {circularQuaternionMatrixDist@random-objects} the symplectic one.

@@ -23,3 +23,22 @@ combinationsWithRep(args_0: number, args_1: bigint | Fraction): number
 
 **See Also:** [`bernoulli`](bernoulli.md) · [`combinations`](combinations.md) · [`multinomial`](multinomial.md) · [`permutations`](permutations.md)
 <!-- END GENERATED -->
+
+Number of unordered choices with replacement: `C(n + k - 1, k)`.
+
+## Details
+
+- Exact arguments keep exact results, as for `combinations`: two bigints give the exact bigint and a Fraction the exact Fraction; a number beside one rounds to a number.
+
+## Examples
+
+### Basic Examples
+
+```ts
+combinationsWithRep(7, 5); // => 462
+combinationsWithRep(5, 2); // => 15
+```
+
+## See Also
+
+[`combinations`](combinations.md) excludes repetition; [`multinomial`](multinomial.md) is the split into groups.

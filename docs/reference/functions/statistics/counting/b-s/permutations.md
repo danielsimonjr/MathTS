@@ -23,3 +23,23 @@ permutations(args_0: bigint | Fraction, args_1: number): number
 
 **See Also:** [`bernoulli`](bernoulli.md) · [`combinations`](combinations.md) · [`combinationsWithRep`](combinationsWithRep.md) · [`multinomial`](multinomial.md)
 <!-- END GENERATED -->
+
+Number of ordered subsets `P(n, k) = n! / (n-k)!`; one argument is `n!`.
+
+## Details
+
+- Exact arguments keep exact results: a bigint gives the exact bigint, an integer Fraction the exact Fraction, a BigNumber the value rounded once to the precision; a number beside an exact one gives a number.
+- An Array or Matrix of `n` (or of `k`) gives the collection of the results.
+
+## Examples
+
+### Basic Examples
+
+```ts
+permutations(5); // => 120
+permutations(5, 3); // => 60
+```
+
+## See Also
+
+[`factorial`](factorial.md) is the one-argument form; [`combinations`](combinations.md) drops the order.

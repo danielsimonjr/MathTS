@@ -16,3 +16,23 @@ bernoulliGraphDist(n: number, p: number): GraphDistribution
 
 **See Also:** [`barabasiAlbertGraphDist`](barabasiAlbertGraphDist.md) · [`degreeGraphDist`](degreeGraphDist.md)
 <!-- END GENERATED -->
+
+Erdos-Renyi random graph: every edge present independently with probability `p`.
+
+## Details
+
+- `bernoulliGraphDist(n, p)` returns a `GraphDistribution` with `vertices`, `meanEdgeCount` (`n (n-1)/2 * p`), `pmf`, `logpmf`, `sample` and `sampleWith(rng)`.
+- Wolfram: `BernoulliGraphDistribution[n, p]`. The draw jumps over absent edges with geometric gaps, so its time grows with the edge count, not with `n^2`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bernoulliGraphDist(3, 0.5).pmf([[0, 1]]); // => 0.12500000000000003
+bernoulliGraphDist(3, 0).pmf([]); // => 1
+```
+
+## See Also
+
+{degreeGraphDist@random-objects} fixes the degree sequence instead; {barabasiAlbertGraphDist@random-objects} grows preferentially.

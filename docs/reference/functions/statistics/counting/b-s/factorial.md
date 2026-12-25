@@ -16,3 +16,23 @@ factorial(...args: unknown[]): unknown
 ```
 
 <!-- END GENERATED -->
+
+Factorial `n!` of a number, with exact results for bigint and Fraction arguments.
+
+## Details
+
+- A number gives the double of `n!` (gamma(n + 1), so a fractional argument works); a bigint gives the exact bigint, an integer Fraction the exact Fraction and a non-integer Fraction the gamma value.
+- An Array or Matrix argument maps over the entries.
+
+## Examples
+
+### Basic Examples
+
+```ts
+factorial(5); // => 120
+factorial(30n); // => 265252859812191058636308480000000n
+```
+
+## See Also
+
+[`permutations`](permutations.md) is `n!` with an optional cut, [`doubleFactorial`](doubleFactorial.md) skips every second factor, and [`subfactorial`](subfactorial.md) counts derangements.

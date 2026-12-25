@@ -20,3 +20,22 @@ risingFactorial(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`doubleFactorial`](doubleFactorial.md) · [`fallingFactorial`](fallingFactorial.md) · [`subfactorial`](subfactorial.md)
 <!-- END GENERATED -->
+
+Rising factorial (Pochhammer symbol) `x * (x+1) * ... * (x+n-1)`.
+
+## Details
+
+- Zero terms give 1; exact arguments (bigint, integer Fraction) keep exact results, and a number doubles the product.
+
+## Examples
+
+### Basic Examples
+
+```ts
+risingFactorial(3, 4); // => 360
+risingFactorial(1, 5); // => 120
+```
+
+## See Also
+
+[`fallingFactorial`](fallingFactorial.md) is the mirror; [`doubleFactorial`](doubleFactorial.md) steps by two.

@@ -16,3 +16,22 @@ gaussianUnitaryMatrixDist(n: number, sigma?: number): GaussianMatrixDistribution
 
 **See Also:** [`circularOrthogonalMatrixDist`](circularOrthogonalMatrixDist.md) · [`circularQuaternionMatrixDist`](circularQuaternionMatrixDist.md) · [`circularRealMatrixDist`](circularRealMatrixDist.md) · [`circularSymplecticMatrixDist`](circularSymplecticMatrixDist.md) · [`circularUnitaryMatrixDist`](circularUnitaryMatrixDist.md) · [`gaussianOrthogonalMatrixDist`](gaussianOrthogonalMatrixDist.md) · [`gaussianSymplecticMatrixDist`](gaussianSymplecticMatrixDist.md)
 <!-- END GENERATED -->
+
+Gaussian unitary ensemble: complex Hermitian matrices with independent normal entries.
+
+## Details
+
+- Off the diagonal the real and imaginary parts each have the variance `sigma^2 / 2`, on the diagonal the variance is `sigma^2`; the density is proportional to `exp(-tr(H^2) / (2 sigma^2))`. Wolfram: `GaussianUnitaryMatrixDistribution[sigma, n]`, with `sigma` second here.
+- The object carries `shape`, `pdf`, `sampleWith` and `eigenangleLogDensity`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+gaussianUnitaryMatrixDist(1).eigenvalueLogDensity([0]); // => -0.9189385332046727
+```
+
+## See Also
+
+{gaussianOrthogonalMatrixDist@random-objects} is the real form; {gaussianSymplecticMatrixDist@random-objects} the quaternion one.

@@ -16,3 +16,21 @@ circularUnitaryMatrixDist(n: number): CircularMatrixDistribution<Complex>
 
 **See Also:** [`circularOrthogonalMatrixDist`](circularOrthogonalMatrixDist.md) · [`circularQuaternionMatrixDist`](circularQuaternionMatrixDist.md) · [`circularRealMatrixDist`](circularRealMatrixDist.md) · [`circularSymplecticMatrixDist`](circularSymplecticMatrixDist.md) · [`gaussianOrthogonalMatrixDist`](gaussianOrthogonalMatrixDist.md) · [`gaussianSymplecticMatrixDist`](gaussianSymplecticMatrixDist.md) · [`gaussianUnitaryMatrixDist`](gaussianUnitaryMatrixDist.md)
 <!-- END GENERATED -->
+
+Haar measure on the unitary matrices of order `n` (the circular unitary ensemble).
+
+## Details
+
+- Wolfram: `CircularUnitaryMatrixDistribution[n]`. The object carries `shape`, `sampleWith` and `eigenangleLogDensity`, the Dyson density with parameter 2 on the eigenangles.
+
+## Examples
+
+### Basic Examples
+
+```ts
+circularUnitaryMatrixDist(3).shape; // => [3, 3]
+```
+
+## See Also
+
+{circularOrthogonalMatrixDist@random-objects} squares the draw; {gaussianUnitaryMatrixDist@random-objects} adds Gaussian entries.

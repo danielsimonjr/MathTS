@@ -20,3 +20,23 @@ fallingFactorial(...args: unknown[]): number | bigint | Fraction
 
 **See Also:** [`doubleFactorial`](doubleFactorial.md) · [`risingFactorial`](risingFactorial.md) · [`subfactorial`](subfactorial.md)
 <!-- END GENERATED -->
+
+Falling factorial `x * (x-1) * ... * (x-n+1)`.
+
+## Details
+
+- Zero terms give 1; a numeric `x` doubles the product, a bigint or an integer Fraction gives the exact value, and a NaN or infinite factor follows the sign rules of the product.
+- `risingFactorial` is the counterpart with the factors `x, x+1, ...`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+fallingFactorial(5, 3); // => 60
+fallingFactorial(5, 5); // => 120
+```
+
+## See Also
+
+[`risingFactorial`](risingFactorial.md) is the Pochhammer symbol; [`permutations`](permutations.md) is the integer case; [`factorial`](factorial.md) is `n` terms.
