@@ -13,6 +13,7 @@ import {
   buildContext,
   bucketFunctions,
   checkPages,
+  CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
   loadInventory,
   renderFactsBlock,
@@ -95,6 +96,7 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/distribution-functions': 120,
   'functions/scalar': 81,
   'functions/pde': 114,
+  'functions/numeric': 417,
   'functions/graph': 291,
   'functions/control': 181,
   'functions/special': 390,
@@ -310,6 +312,37 @@ test('renderFactsBlock emits package, source, usage and a same-category see-also
   ok(block.includes('geometry/src/regions/region-queries/region-constructors.ts'));
   ok(block.includes('octahedron(edgeLength?: number, opts?: OctahedronOptions)'));
   ok(block.includes('**See Also:**'));
+});
+
+test('selectedFunctions excludes the create* DI factories of a factory-excluded category', () => {
+  const inventory = loadInventory();
+  const numeric = selectedFunctions(inventory).filter(
+    (r) => r.package === 'functions' && r.category === 'numeric'
+  );
+  deepEqual(
+    numeric.filter((r) => /^create[A-Z]/.test(r.name)).map((r) => r.name),
+    []
+  );
+  // The excluded records are the three `create*` names of the category, and nothing else.
+  const excluded = ['createMesh', 'createOptimProblem', 'createSpace'];
+  deepEqual(numeric.filter((r) => excluded.includes(r.name)).length, 0);
+  // Counts stay consistent with the pinned per-category expectation.
+  equal(numeric.length, EXPECTED_PER_CATEGORY['functions/numeric']);
+});
+
+test('the factory exclusion stays scoped to its category', () => {
+  // A same-named create* record of a category outside the exclusion set keeps coverage,
+  // so no committed page of an earlier wave turns into an orphan.
+  const inventory = loadInventory();
+  const kept = selectedFunctions(inventory).filter((r) => /^create[A-Z]/.test(r.name));
+  ok(
+    kept.every((r) => !CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`)),
+    `unexpected create* selection inside an excluded category: ${kept
+      .filter((r) => CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`))
+      .map((r) => `${r.package}/${r.name}`)
+      .join(', ')}`
+  );
+  ok(kept.length > 0, 'earlier waves cover create* factory pages; the filter must not remove them');
 });
 
 test('checkPages reports nothing when the committed pages are in sync', async () => {
