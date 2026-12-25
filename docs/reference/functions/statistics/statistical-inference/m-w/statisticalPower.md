@@ -16,3 +16,32 @@ statisticalPower(test: (...samples: number[][]) => number | { pValue: number; },
 
 **See Also:** [`combinePvalues`](../a-l/combinePvalues.md) · [`dunnett`](../a-l/dunnett.md) · [`goodnessOfFit`](../a-l/goodnessOfFit.md) · [`logRankTest`](../a-l/logRankTest.md) · [`varianceEquivalenceTest`](varianceEquivalenceTest.md) · [`verifyTestAssumptions`](verifyTestAssumptions.md)
 <!-- END GENERATED -->
+
+Monte-Carlo power of any hypothesis test.
+
+## Details
+
+- `statisticalPower(test, rvs, nObservations, opts?)` matches `scipy.stats.power`: `test` is the statistic runner (returns a p-value number or `{ pValue }`), and `rvs` draws the samples under the alternative (one sampler or one per sample, each `(n, rng) => number[]`).
+- `nObservations` sets the sample size(s); `opts` carries `significance` (default `0.01`), `resamples` (default `1000`) and `seed`.
+- The result is `{ power, pValues }`: the empirical rejection rate `P(pValue <= significance)` and the per-replicate p-values.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = statisticalPower(
+  (a, b) => wilcoxon(a, b),
+  [
+    (n, rng) => Array.from({ length: n }, () => rng() + 0.3),
+    (n, rng) => Array.from({ length: n }, () => rng()),
+  ],
+  8,
+  { resamples: 100, seed: 1 }
+);
+r.power; // => 0.1
+```
+
+## See Also
+
+[`verifyTestAssumptions`](verifyTestAssumptions.md) checks the conditions before a test.

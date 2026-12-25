@@ -16,3 +16,25 @@ goodnessOfFit(dist: GoodnessOfFitDistName | GoodnessOfFitCustomDist, dataInput: 
 
 **See Also:** [`combinePvalues`](combinePvalues.md) · [`dunnett`](dunnett.md) · [`logRankTest`](logRankTest.md) · [`statisticalPower`](../m-w/statisticalPower.md) · [`varianceEquivalenceTest`](../m-w/varianceEquivalenceTest.md) · [`verifyTestAssumptions`](../m-w/verifyTestAssumptions.md)
 <!-- END GENERATED -->
+
+General goodness-of-fit test with a named or custom distribution.
+
+## Details
+
+- `goodnessOfFit(dist, data, opts?)` tests the sample `data` against a named distribution (`'norm'`, `'expon'`, `'uniform'`, `'logistic'`, `'laplace'`) or a custom `{ cdf, sample, fit? }` object.
+- `opts.statistic` is `'ad'` (Anderson-Darling, default), `'ks'`, `'cvm'` or `'filliben'`; the null p-value comes from Monte Carlo resampling with `opts.resamples` replicates (default `999`) under `opts.seed`.
+- The parameters are re-fitted from the data unless `opts.knownParams` freezes them (this matches `scipy.stats.goodness_of_fit`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = goodnessOfFit('norm', [1.1, 0.9, 1.0, 1.2, 0.8]);
+[Math.round(r.statistic * 1e12) / 1e12, Math.round(r.pValue * 1e12) / 1e12];
+// => [0.1795814079646325, 0.977]
+```
+
+## See Also
+
+[`cramerVonMises`](cramerVonMises.md) is the single-statistic relative of this unified entry point.
