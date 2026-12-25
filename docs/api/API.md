@@ -8608,7 +8608,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### expression (8)
 
-- [`derivative`](compat.md) · alias · `(expression: string | MathNode, variable: string | MathNode, options?: { simplify: boolean; }): MathNode`
+- [`derivative`](../reference/functions/functions/factories/d-h/derivative.md) · alias · `(expression: string | MathNode, variable: string | MathNode, options?: { simplify: boolean; }): MathNode`
 - [`leafCount`](../reference/functions/functions/factories/i-l/leafCount.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`rationalize`](../reference/functions/functions/factories/m-r/rationalize.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`resolve`](../reference/functions/functions/factories/m-r/resolve.md) · alias · `(expressions: mathFunctions.BridgeMatrix, scope?: MathScope): CollectionMatrix`
