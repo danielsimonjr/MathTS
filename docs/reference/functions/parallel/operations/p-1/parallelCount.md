@@ -47,4 +47,4 @@ The doc-test does not await promises, so this page carries no `ts` example. In a
 
 ## See Also
 
-[`parallelFilter`](parallelFilter.md) keeps the elements instead of counting them, and [`assertArrayData`](../../workerpool/a-t/assertArrayData.md) is the length guard the call runs first.
+[`parallelFilter`](parallelFilter.md) keeps the elements instead of counting them, and [`assertArrayData`](../../workerpool/a-v/assertArrayData.md) is the length guard the call runs first.

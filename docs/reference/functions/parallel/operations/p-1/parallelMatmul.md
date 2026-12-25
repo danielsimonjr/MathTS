@@ -30,7 +30,7 @@ Multiplies two row-major matrices, dispatching by threshold.
 
 - `parallelMatmul(a, aRows, aCols, b, bCols, options?)` returns `Promise<ParallelResult<Float64Array>>` holding the `aRows × bCols` product. Both matrices are flat `Float64Array`s in row-major order; `aCols` must equal the number of rows implied for `b` (its row count).
 - The threshold counts multiply-adds: the product parallelizes when `aRows * aCols * bCols` reaches the benchmark-tuned 7 077 888 (192³) — the cost unit is the product size, not the element count of `a`.
-- The worker kernel is `matmulRowBlock`, also the kernel of [`matmulSequential`](../../workerpool/a-t/matmulSequential.md), so worker and sequential products agree bit for bit.
+- The worker kernel is `matmulRowBlock`, also the kernel of [`matmulSequential`](../../workerpool/a-v/matmulSequential.md), so worker and sequential products agree bit for bit.
 - `options` accepts `pool`, `forceParallel` and `forceSequential`.
 
 ## Examples
@@ -52,4 +52,4 @@ The doc-test does not await promises, so this page carries no `ts` example. In a
 
 ## See Also
 
-[`matmulSequential`](../../workerpool/a-t/matmulSequential.md) is the main-thread kernel, and [`parallelMatvec`](parallelMatvec.md) contracts one axis to a vector.
+[`matmulSequential`](../../workerpool/a-v/matmulSequential.md) is the main-thread kernel, and [`parallelMatvec`](parallelMatvec.md) contracts one axis to a vector.

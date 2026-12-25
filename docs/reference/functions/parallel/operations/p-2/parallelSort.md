@@ -47,4 +47,4 @@ The doc-test does not await promises, so this page carries no `ts` example. In a
 
 ## See Also
 
-[`parallelMap`](../p-1/parallelMap.md) transforms instead of ordering, and [`mergeArrayChunks`](../../strategies/c-s/mergeArrayChunks.md) is the merge step of the worker merge sort.
+[`parallelMap`](../p-1/parallelMap.md) transforms instead of ordering, and [`mergeArrayChunks`](../../strategies/c-p/mergeArrayChunks.md) is the merge step of the worker merge sort.

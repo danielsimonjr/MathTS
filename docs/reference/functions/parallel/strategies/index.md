@@ -3,15 +3,14 @@
 Generated index of every function in this category. See
 [Function Reference](../../../functions.md) for the overview.
 
-## c-s
+## c-p
 
-- [`calculateChunks`](c-s/calculateChunks.md)
-- [`calculateOptimalChunks`](c-s/calculateOptimalChunks.md)
-- [`chunkArray`](c-s/chunkArray.md)
-- [`chunkFloat64Array`](c-s/chunkFloat64Array.md)
-- [`dispatch`](c-s/dispatch.md)
-- [`mergeArrayChunks`](c-s/mergeArrayChunks.md)
-- [`mergeFloat64Chunks`](c-s/mergeFloat64Chunks.md)
-- [`partition2D`](c-s/partition2D.md)
-- [`partitionRange`](c-s/partitionRange.md)
-- [`shouldParallelize`](c-s/shouldParallelize.md)
+- [`calculateChunks`](c-p/calculateChunks.md)
+- [`calculateOptimalChunks`](c-p/calculateOptimalChunks.md)
+- [`chunkArray`](c-p/chunkArray.md)
+- [`chunkFloat64Array`](c-p/chunkFloat64Array.md)
+- [`dispatch`](c-p/dispatch.md)
+- [`mergeArrayChunks`](c-p/mergeArrayChunks.md)
+- [`mergeFloat64Chunks`](c-p/mergeFloat64Chunks.md)
+- [`partition2D`](c-p/partition2D.md)
+- [`partitionRange`](c-p/partitionRange.md)

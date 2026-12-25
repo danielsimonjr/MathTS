@@ -36,4 +36,4 @@ resolveOpThreshold(8192); // => 8192
 
 ## See Also
 
-[`dispatch`](../../strategies/c-s/dispatch.md) applies a category threshold to a size, and [`getCapabilities`](../../workerpool/a-t/getCapabilities.md) reports what the pool can use.
+[`dispatch`](../../strategies/c-p/dispatch.md) applies a category threshold to a size, and [`getCapabilities`](../../workerpool/a-v/getCapabilities.md) reports what the pool can use.

@@ -3,14 +3,6 @@
 Generated index of every function in this category. See
 [Function Reference](../../../functions.md) for the overview.
 
-## b-l
-
-- [`bitAnd`](b-l/bitAnd.md)
-- [`bitNot`](b-l/bitNot.md)
-- [`bitOr`](b-l/bitOr.md)
-- [`bitXor`](b-l/bitXor.md)
-- [`leftShift`](b-l/leftShift.md)
-
 ## p-1
 
 - [`parallelAbs`](p-1/parallelAbs.md)
@@ -56,8 +48,3 @@ Generated index of every function in this category. See
 - [`parallelTranspose`](p-2/parallelTranspose.md)
 - [`parallelUnary`](p-2/parallelUnary.md)
 - [`parallelVariance`](p-2/parallelVariance.md)
-
-## r
-
-- [`rightArithShift`](r/rightArithShift.md)
-- [`rightLogShift`](r/rightLogShift.md)
