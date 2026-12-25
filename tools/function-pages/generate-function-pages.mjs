@@ -85,6 +85,7 @@ export const CATEGORIES = [
   'functions/combinatorics',
   'functions/scalar',
   'functions/pde',
+  'functions/cas',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */

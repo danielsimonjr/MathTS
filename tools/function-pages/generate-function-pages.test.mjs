@@ -95,6 +95,7 @@ const EXPECTED_PER_CATEGORY = {
   'statistics/distribution-functions': 120,
   'functions/scalar': 81,
   'functions/pde': 114,
+  'functions/cas': 418,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {

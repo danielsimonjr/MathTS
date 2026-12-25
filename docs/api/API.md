@@ -519,449 +519,449 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### cas (443)
 
-- [`addSides`](functions.md) · function · `(eq1: string, eq2OrTerm: string): string`
-- [`adjoint`](functions.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): number[][]`
-- [`affineStateSpaceModel`](functions.md) · function · `(equations: AffineEquations | ControlModelInput, states?: readonly string[], options: NonlinearModelOptions & { inputs?: readonly string[] } = {}): AffineStateSpaceModel`
+- [`addSides`](../reference/functions/functions/cas/a-1/addSides.md) · function · `(eq1: string, eq2OrTerm: string): string`
+- [`adjoint`](../reference/functions/functions/cas/a-1/adjoint.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): number[][]`
+- [`affineStateSpaceModel`](../reference/functions/functions/cas/a-1/affineStateSpaceModel.md) · function · `(equations: AffineEquations | ControlModelInput, states?: readonly string[], options: NonlinearModelOptions & { inputs?: readonly string[] } = {}): AffineStateSpaceModel`
 - [`AffineStateSpaceModel`](functions.md) · class · `new (parts: { a: readonly Expr[]; b: readonly (readonly Expr[])[]; c: readonly Expr[]; d: readonly (readonly Expr[])[]; }, states: readonly string[], inputs: readonly string[], options: NonlinearModelOptions, name = 'affineStateSpaceModel')`
 - [`Algebraics`](functions.md) · constant
-- [`all`](functions.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
-- [`any`](functions.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
-- [`ApartSquareFree`](functions.md) · function · `(expr: string | number, variable?: string): string`
-- [`applySides`](functions.md) · function · `(fn: string | ((side: string) => string), eq: string): string`
-- [`ArcCurvature`](functions.md) · function · `(curve: SymInput | readonly SymInput[], variable: string, chart = 'Cartesian'): string`
-- [`Area`](functions.md) · function · `(region: ParametricSurface): string`
-- [`argnames`](functions.md) · function · `(fn: SymFunction | SymExpr | string): string[]`
-- [`assume`](functions.md) · function · `(targetOrStatement: string, propertyOrRange?: string | AssumptionDomain | Partial<AssumptionBounds>, options?: AssumeOptions): void`
-- [`assumeAlso`](functions.md) · function · `(targetOrStatement: string, property?: string | AssumptionDomain | Partial<AssumptionBounds>): void`
-- [`assumeFunction`](functions.md) · function · `(fnOrCall: string, property: string | AssumptionDomain, options?: AssumeOptions): void`
-- [`asymptotic`](functions.md) · function · `(expr: string, varName: string, towards: f64 = Infinity): { leadingTerm: string; order: f64; coefficient: f64 }`
-- [`AsymptoticDSolveValue`](functions.md) · function · `(equations: string | readonly string[], functions: string, range: readonly [string, number | string, number]): string`
-- [`AsymptoticEqual`](functions.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
-- [`AsymptoticEquivalent`](functions.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
-- [`AsymptoticExpectation`](functions.md) · function · `(f: SymInput, variable: string, distribution: AsymptoticDistribution, parameter: string, to: SymInput = 'Infinity', options?: AsymptoticOptions): string`
-- [`AsymptoticGreater`](functions.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
-- [`AsymptoticGreaterEqual`](functions.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
-- [`AsymptoticIntegrate`](functions.md) · function · `(f: SymInput, range: string | ParameterRange, parameter: string, to: SymInput = 'Infinity', options?: AsymptoticOptions): string`
-- [`AsymptoticLess`](functions.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
-- [`AsymptoticLessEqual`](functions.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
-- [`asymptoticOutputTracker`](functions.md) · function · `(sys: ControlModelInput, references: readonly string[], poles: readonly ControlComplexInput[] | readonly (readonly ControlComplexInput[])[]): OutputTracker`
-- [`AsymptoticProbability`](functions.md) · function · `(event: string, variable: string, distribution: AsymptoticDistribution, parameter: string, to: SymInput = 'Infinity', options?: AsymptoticOptions): string`
-- [`AsymptoticProduct`](functions.md) · function · `(expr: string, k: string, a: SumBound, b: SumBound, n: string, order = 4): string`
-- [`AsymptoticRSolveValue`](functions.md) · function · `(equation: string, func: string, range: readonly [string, number, number]): string`
-- [`AsymptoticSolve`](functions.md) · function · `(equation: string, y: string | readonly [string, number | string], range: readonly [string, number | string, number], options: AsymptoticSolveOptions = {}): Array<Record<string, string>>`
-- [`AsymptoticSum`](functions.md) · function · `(expr: string, k: string, a: SumBound, b: SumBound, n: string, order = 4): string`
-- [`between`](functions.md) · function · `(bounds: ClosedInterval | readonly ClosedInterval[]): (x: number) => boolean`
-- [`BigO`](functions.md) · function · `(variable: string, n: number, center: SeriesCenter = 0): SeriesData`
-- [`BilateralLaplaceTransform`](functions.md) · function · `(expr: string, t: string, s: string): string`
-- [`BilateralZTransform`](functions.md) · function · `(f: string, n: string, z: string): BilateralZTransformResult`
-- [`carlemanLinearize`](functions.md) · function · `(sys: ControlModelInput, order: number): CarlemanLinearization`
+- [`all`](../reference/functions/functions/cas/a-1/all.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
+- [`any`](../reference/functions/functions/cas/a-1/any.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
+- [`ApartSquareFree`](../reference/functions/functions/cas/a-1/ApartSquareFree.md) · function · `(expr: string | number, variable?: string): string`
+- [`applySides`](../reference/functions/functions/cas/a-1/applySides.md) · function · `(fn: string | ((side: string) => string), eq: string): string`
+- [`ArcCurvature`](../reference/functions/functions/cas/a-1/ArcCurvature.md) · function · `(curve: SymInput | readonly SymInput[], variable: string, chart = 'Cartesian'): string`
+- [`Area`](../reference/functions/functions/cas/a-1/Area.md) · function · `(region: ParametricSurface): string`
+- [`argnames`](../reference/functions/functions/cas/a-1/argnames.md) · function · `(fn: SymFunction | SymExpr | string): string[]`
+- [`assume`](../reference/functions/functions/cas/a-1/assume.md) · function · `(targetOrStatement: string, propertyOrRange?: string | AssumptionDomain | Partial<AssumptionBounds>, options?: AssumeOptions): void`
+- [`assumeAlso`](../reference/functions/functions/cas/a-2/assumeAlso.md) · function · `(targetOrStatement: string, property?: string | AssumptionDomain | Partial<AssumptionBounds>): void`
+- [`assumeFunction`](../reference/functions/functions/cas/a-2/assumeFunction.md) · function · `(fnOrCall: string, property: string | AssumptionDomain, options?: AssumeOptions): void`
+- [`asymptotic`](../reference/functions/functions/cas/a-2/asymptotic.md) · function · `(expr: string, varName: string, towards: f64 = Infinity): { leadingTerm: string; order: f64; coefficient: f64 }`
+- [`AsymptoticDSolveValue`](../reference/functions/functions/cas/a-1/AsymptoticDSolveValue.md) · function · `(equations: string | readonly string[], functions: string, range: readonly [string, number | string, number]): string`
+- [`AsymptoticEqual`](../reference/functions/functions/cas/a-1/AsymptoticEqual.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
+- [`AsymptoticEquivalent`](../reference/functions/functions/cas/a-1/AsymptoticEquivalent.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
+- [`AsymptoticExpectation`](../reference/functions/functions/cas/a-1/AsymptoticExpectation.md) · function · `(f: SymInput, variable: string, distribution: AsymptoticDistribution, parameter: string, to: SymInput = 'Infinity', options?: AsymptoticOptions): string`
+- [`AsymptoticGreater`](../reference/functions/functions/cas/a-1/AsymptoticGreater.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
+- [`AsymptoticGreaterEqual`](../reference/functions/functions/cas/a-1/AsymptoticGreaterEqual.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
+- [`AsymptoticIntegrate`](../reference/functions/functions/cas/a-1/AsymptoticIntegrate.md) · function · `(f: SymInput, range: string | ParameterRange, parameter: string, to: SymInput = 'Infinity', options?: AsymptoticOptions): string`
+- [`AsymptoticLess`](../reference/functions/functions/cas/a-1/AsymptoticLess.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
+- [`AsymptoticLessEqual`](../reference/functions/functions/cas/a-1/AsymptoticLessEqual.md) · function · `(f: SymInput, g: SymInput, variable: string, to: SymInput = 'Infinity', options?: LimitBoundOptions): boolean`
+- [`asymptoticOutputTracker`](../reference/functions/functions/cas/a-2/asymptoticOutputTracker.md) · function · `(sys: ControlModelInput, references: readonly string[], poles: readonly ControlComplexInput[] | readonly (readonly ControlComplexInput[])[]): OutputTracker`
+- [`AsymptoticProbability`](../reference/functions/functions/cas/a-1/AsymptoticProbability.md) · function · `(event: string, variable: string, distribution: AsymptoticDistribution, parameter: string, to: SymInput = 'Infinity', options?: AsymptoticOptions): string`
+- [`AsymptoticProduct`](../reference/functions/functions/cas/a-1/AsymptoticProduct.md) · function · `(expr: string, k: string, a: SumBound, b: SumBound, n: string, order = 4): string`
+- [`AsymptoticRSolveValue`](../reference/functions/functions/cas/a-1/AsymptoticRSolveValue.md) · function · `(equation: string, func: string, range: readonly [string, number, number]): string`
+- [`AsymptoticSolve`](../reference/functions/functions/cas/a-1/AsymptoticSolve.md) · function · `(equation: string, y: string | readonly [string, number | string], range: readonly [string, number | string, number], options: AsymptoticSolveOptions = {}): Array<Record<string, string>>`
+- [`AsymptoticSum`](../reference/functions/functions/cas/a-1/AsymptoticSum.md) · function · `(expr: string, k: string, a: SumBound, b: SumBound, n: string, order = 4): string`
+- [`between`](../reference/functions/functions/cas/b/between.md) · function · `(bounds: ClosedInterval | readonly ClosedInterval[]): (x: number) => boolean`
+- [`BigO`](../reference/functions/functions/cas/b/BigO.md) · function · `(variable: string, n: number, center: SeriesCenter = 0): SeriesData`
+- [`BilateralLaplaceTransform`](../reference/functions/functions/cas/b/BilateralLaplaceTransform.md) · function · `(expr: string, t: string, s: string): string`
+- [`BilateralZTransform`](../reference/functions/functions/cas/b/BilateralZTransform.md) · function · `(f: string, n: string, z: string): BilateralZTransformResult`
+- [`carlemanLinearize`](../reference/functions/functions/cas/c-1/carlemanLinearize.md) · function · `(sys: ControlModelInput, order: number): CarlemanLinearization`
 - [`CAS_BATCH_THRESHOLD`](functions.md) · constant
-- [`casDerivative`](functions.md) · function · `(expr: string | MathNode, variable: string): string`
-- [`casExpand`](functions.md) · function · `(expr: string | MathNode): string`
-- [`casFactor`](functions.md) · function · `(expr: string | MathNode, options?: FactorOptions): string`
-- [`Casoratian`](functions.md) · function · `(sequences: string | readonly string[], n: string | readonly [string, number | string], index?: string): string`
-- [`casSimplify`](functions.md) · function · `(expr: string | MathNode, options?: CasSimplifyOptions): string`
+- [`casDerivative`](../reference/functions/functions/cas/c-1/casDerivative.md) · function · `(expr: string | MathNode, variable: string): string`
+- [`casExpand`](../reference/functions/functions/cas/c-1/casExpand.md) · function · `(expr: string | MathNode): string`
+- [`casFactor`](../reference/functions/functions/cas/c-1/casFactor.md) · function · `(expr: string | MathNode, options?: FactorOptions): string`
+- [`Casoratian`](../reference/functions/functions/cas/c-1/Casoratian.md) · function · `(sequences: string | readonly string[], n: string | readonly [string, number | string], index?: string): string`
+- [`casSimplify`](../reference/functions/functions/cas/c-1/casSimplify.md) · function · `(expr: string | MathNode, options?: CasSimplifyOptions): string`
 - [`cat`](functions.md) · alias · `(axis: number, ...arrays: unknown[]): ArrayManipulationOutput | unknown[] | SymbolicMatrix`
-- [`changeIntegrationVariable`](functions.md) · function · `(F: SymInput, old: SymInput, next: SymInput): string`
+- [`changeIntegrationVariable`](../reference/functions/functions/cas/c-1/changeIntegrationVariable.md) · function · `(F: SymInput, old: SymInput, next: SymInput): string`
 - [`chol`](functions.md) · alias · `(A: DenseMatrix, triangle?: 'upper' | 'lower'): DenseMatrix`
-- [`clearAssumptions`](functions.md) · function · `(varName?: string): void`
-- [`Coefficient`](functions.md) · function · `(expr: string, variable: string, power = 1): string`
-- [`CoefficientArrays`](functions.md) · function · `(polys: string | readonly string[], vars: readonly string[]): CoefficientTensor[]`
-- [`CoefficientList`](functions.md) · function · `(exprOrCoeffs: readonly number[] | Float64Array): number[]`
-- [`CoefficientRules`](functions.md) · function · `(poly: string | number, vars?: string | readonly string[], options: MonomialOrderOptions = {}): CoefficientRule[]`
-- [`coeffs`](functions.md) · function · `(exprOrCoeffs: readonly number[] | Float64Array): number[]`
-- [`coeffsWithTerms`](functions.md) · function · `(expr: string, variable?: string | readonly string[]): CoeffsWithTermsResult`
-- [`Collect`](functions.md) · function · `(expr: string, variable: string | readonly string[]): string`
-- [`colon`](functions.md) · function · `(start: number, stop: number): number[]`
-- [`colspace`](functions.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): number[][]`
+- [`clearAssumptions`](../reference/functions/functions/cas/c-1/clearAssumptions.md) · function · `(varName?: string): void`
+- [`Coefficient`](../reference/functions/functions/cas/c-1/Coefficient.md) · function · `(expr: string, variable: string, power = 1): string`
+- [`CoefficientArrays`](../reference/functions/functions/cas/c-1/CoefficientArrays.md) · function · `(polys: string | readonly string[], vars: readonly string[]): CoefficientTensor[]`
+- [`CoefficientList`](../reference/functions/functions/cas/c-1/CoefficientList.md) · function · `(exprOrCoeffs: readonly number[] | Float64Array): number[]`
+- [`CoefficientRules`](../reference/functions/functions/cas/c-1/CoefficientRules.md) · function · `(poly: string | number, vars?: string | readonly string[], options: MonomialOrderOptions = {}): CoefficientRule[]`
+- [`coeffs`](../reference/functions/functions/cas/c-1/coeffs.md) · function · `(exprOrCoeffs: readonly number[] | Float64Array): number[]`
+- [`coeffsWithTerms`](../reference/functions/functions/cas/c-1/coeffsWithTerms.md) · function · `(expr: string, variable?: string | readonly string[]): CoeffsWithTermsResult`
+- [`Collect`](../reference/functions/functions/cas/c-1/Collect.md) · function · `(expr: string, variable: string | readonly string[]): string`
+- [`colon`](../reference/functions/functions/cas/c-1/colon.md) · function · `(start: number, stop: number): number[]`
+- [`colspace`](../reference/functions/functions/cas/c-1/colspace.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): number[][]`
 - [`Complexes`](functions.md) · constant
-- [`compose`](functions.md) · function · `(f: string, g: string, ...varArgs: string[]): string`
-- [`ComposeSeries`](functions.md) · function · `(...series: SeriesData[]): SeriesData`
-- [`computeUncertainty`](functions.md) · function · `(expr: UncertaintyExpression, values: Readonly<Record<string, UncertaintyInput>>, sigmas?: Readonly<Record<string, number>>, options?: UncertaintyPropagationOptions): UncertaintyPropagationResult`
-- [`confrac`](functions.md) · function · `(expr: SymInput, options: ConfracOptions = {}): ConfracResult`
-- [`ContinuedFractionK`](functions.md) · function · `(f: string | number, g: string | number, range: readonly [string, number, number], options: ContinuedFractionOptions & { exact: true }): string`
-- [`contourIntegrate`](functions.md) · function · `(expr: string, varName: string, contour: CirclePath | PolygonPath | readonly (number | Complex)[]): ContourIntegrateResult`
-- [`Convergents`](functions.md) · function · `(input: readonly number[] | number, maxTerms = 10): Fraction[]`
-- [`curl`](functions.md) · function · `(exprs: string[], vars: string[]): [string, string, string]`
-- [`Cyclotomic`](functions.md) · function · `(n: number, x: number): number`
-- [`CylindricalDecomposition`](functions.md) · function · `(formula: string | SymValue, vars: string | readonly string[]): string`
-- [`CylindricalDecompositionFunction`](functions.md) · function · `(formula: SymInput | readonly SymInput[], vars: string | readonly string[]): CylindricalDecompositionFunctionResult`
-- [`D`](functions.md) · function · `(f: DerivativeResult | number, ...args: ReadonlyArray<DerivativeSpec | DerivativeOptions>): DerivativeResult`
-- [`daeFunction`](functions.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: OdeFunctionOptions = {}): DaeCallback`
-- [`daeIncidenceMatrix`](functions.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): number[][]`
-- [`decomp`](functions.md) · function · `(expr: SymInput, options?: DecompOptions): DecompResult<string>`
-- [`Decompose`](functions.md) · function · `(poly: string, variable?: string): string[]`
-- [`DEigensystem`](functions.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number, options: EigensystemOptions = {}): SymbolicEigensystem`
-- [`DEigenvalues`](functions.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number): string[]`
-- [`denom`](functions.md) · function · `(expr: SymInput): string`
-- [`DifferenceDelta`](functions.md) · function · `(expr: string, n: string, order = 1, step: number | string = 1): string`
-- [`DifferenceQuotient`](functions.md) · function · `(expr: string, x: string, h: number | string = 'h', order = 1): string`
-- [`DifferenceRootReduce`](functions.md) · function · `(expr: string, n: string): DifferenceRootReduction`
-- [`DifferentialRootReduce`](functions.md) · function · `(expr: string, variable: string): DifferentialRootForm`
-- [`directionalDerivative`](functions.md) · function · `(expr: string, vars: string[], direction: f64[], scope: Record<string, f64>): f64`
-- [`DirichletConvolve`](functions.md) · function · `(f: string, g: string, n: string, m: string): string`
-- [`DirichletTransform`](functions.md) · function · `(f: string, n: string, s: string): string`
-- [`discontPoints`](functions.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): DiscontinuityPoint[]`
-- [`DiscreteAsymptotic`](functions.md) · function · `(expr: SymInput, variable: string, options?: Omit<AsymptoticOptions, 'direction'>): string`
-- [`DiscreteConvolve`](functions.md) · function · `(f: string, g: string, n: string, m: string): string`
-- [`DiscreteDelta`](functions.md) · function · `(...n: number[]): number`
-- [`DiscreteLimit`](functions.md) · function · `(expr: string | number, variable: string, options: DiscreteLimitOptions = {}): string`
-- [`DiscreteMaxLimit`](functions.md) · function · `(expr: string | number, variable: string, options: DiscreteLimitOptions = {}): string`
-- [`DiscreteMinLimit`](functions.md) · function · `(expr: string | number, variable: string, options: DiscreteLimitOptions = {}): string`
-- [`DiscreteRatio`](functions.md) · function · `(f: string, ...shifts: readonly ShiftSpec[]): string`
-- [`DiscreteShift`](functions.md) · function · `(f: string, ...shifts: readonly ShiftSpec[]): string`
-- [`Discriminant`](functions.md) · function · `(coeffs: readonly number[] | Float64Array): number`
-- [`divergence`](functions.md) · function · `(exprs: string[], vars: string[]): string`
-- [`divideSides`](functions.md) · function · `(eq1: string, eq2OrDivisor: string, assumptions?: AssumptionInput): string`
-- [`dsolve`](functions.md) · function · `(equations: string | readonly string[], conditions?: string | readonly string[], options?: DsolveOptions): DSolveResult`
-- [`DSolve`](functions.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], variable: string): DSolveResult`
-- [`DSolveChangeVariables`](functions.md) · function · `(equations: string | readonly string[], unknown: string, next: string, transformation: string | readonly string[]): string`
-- [`DSolveValue`](functions.md) · function · `(equations: string | readonly string[], expr: string, variable: string): string`
-- [`Dt`](functions.md) · function · `(f: SymInput, variable?: string | readonly [name: string, order: number], options: TotalDerivativeOptions = {}): string`
+- [`compose`](../reference/functions/functions/cas/c-1/compose.md) · function · `(f: string, g: string, ...varArgs: string[]): string`
+- [`ComposeSeries`](../reference/functions/functions/cas/c-1/ComposeSeries.md) · function · `(...series: SeriesData[]): SeriesData`
+- [`computeUncertainty`](../reference/functions/functions/cas/c-1/computeUncertainty.md) · function · `(expr: UncertaintyExpression, values: Readonly<Record<string, UncertaintyInput>>, sigmas?: Readonly<Record<string, number>>, options?: UncertaintyPropagationOptions): UncertaintyPropagationResult`
+- [`confrac`](../reference/functions/functions/cas/c-2/confrac.md) · function · `(expr: SymInput, options: ConfracOptions = {}): ConfracResult`
+- [`ContinuedFractionK`](../reference/functions/functions/cas/c-1/ContinuedFractionK.md) · function · `(f: string | number, g: string | number, range: readonly [string, number, number], options: ContinuedFractionOptions & { exact: true }): string`
+- [`contourIntegrate`](../reference/functions/functions/cas/c-2/contourIntegrate.md) · function · `(expr: string, varName: string, contour: CirclePath | PolygonPath | readonly (number | Complex)[]): ContourIntegrateResult`
+- [`Convergents`](../reference/functions/functions/cas/c-1/Convergents.md) · function · `(input: readonly number[] | number, maxTerms = 10): Fraction[]`
+- [`curl`](../reference/functions/functions/cas/c-2/curl.md) · function · `(exprs: string[], vars: string[]): [string, string, string]`
+- [`Cyclotomic`](../reference/functions/functions/cas/c-1/Cyclotomic.md) · function · `(n: number, x: number): number`
+- [`CylindricalDecomposition`](../reference/functions/functions/cas/c-1/CylindricalDecomposition.md) · function · `(formula: string | SymValue, vars: string | readonly string[]): string`
+- [`CylindricalDecompositionFunction`](../reference/functions/functions/cas/c-1/CylindricalDecompositionFunction.md) · function · `(formula: SymInput | readonly SymInput[], vars: string | readonly string[]): CylindricalDecompositionFunctionResult`
+- [`D`](../reference/functions/functions/cas/d-1/D.md) · function · `(f: DerivativeResult | number, ...args: ReadonlyArray<DerivativeSpec | DerivativeOptions>): DerivativeResult`
+- [`daeFunction`](../reference/functions/functions/cas/d-1/daeFunction.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: OdeFunctionOptions = {}): DaeCallback`
+- [`daeIncidenceMatrix`](../reference/functions/functions/cas/d-1/daeIncidenceMatrix.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): number[][]`
+- [`decomp`](../reference/functions/functions/cas/d-2/decomp.md) · function · `(expr: SymInput, options?: DecompOptions): DecompResult<string>`
+- [`Decompose`](../reference/functions/functions/cas/d-1/Decompose.md) · function · `(poly: string, variable?: string): string[]`
+- [`DEigensystem`](../reference/functions/functions/cas/d-1/DEigensystem.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number, options: EigensystemOptions = {}): SymbolicEigensystem`
+- [`DEigenvalues`](../reference/functions/functions/cas/d-1/DEigenvalues.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number): string[]`
+- [`denom`](../reference/functions/functions/cas/d-2/denom.md) · function · `(expr: SymInput): string`
+- [`DifferenceDelta`](../reference/functions/functions/cas/d-1/DifferenceDelta.md) · function · `(expr: string, n: string, order = 1, step: number | string = 1): string`
+- [`DifferenceQuotient`](../reference/functions/functions/cas/d-1/DifferenceQuotient.md) · function · `(expr: string, x: string, h: number | string = 'h', order = 1): string`
+- [`DifferenceRootReduce`](../reference/functions/functions/cas/d-1/DifferenceRootReduce.md) · function · `(expr: string, n: string): DifferenceRootReduction`
+- [`DifferentialRootReduce`](../reference/functions/functions/cas/d-1/DifferentialRootReduce.md) · function · `(expr: string, variable: string): DifferentialRootForm`
+- [`directionalDerivative`](../reference/functions/functions/cas/d-2/directionalDerivative.md) · function · `(expr: string, vars: string[], direction: f64[], scope: Record<string, f64>): f64`
+- [`DirichletConvolve`](../reference/functions/functions/cas/d-1/DirichletConvolve.md) · function · `(f: string, g: string, n: string, m: string): string`
+- [`DirichletTransform`](../reference/functions/functions/cas/d-1/DirichletTransform.md) · function · `(f: string, n: string, s: string): string`
+- [`discontPoints`](../reference/functions/functions/cas/d-2/discontPoints.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): DiscontinuityPoint[]`
+- [`DiscreteAsymptotic`](../reference/functions/functions/cas/d-1/DiscreteAsymptotic.md) · function · `(expr: SymInput, variable: string, options?: Omit<AsymptoticOptions, 'direction'>): string`
+- [`DiscreteConvolve`](../reference/functions/functions/cas/d-1/DiscreteConvolve.md) · function · `(f: string, g: string, n: string, m: string): string`
+- [`DiscreteDelta`](../reference/functions/functions/cas/d-1/DiscreteDelta.md) · function · `(...n: number[]): number`
+- [`DiscreteLimit`](../reference/functions/functions/cas/d-1/DiscreteLimit.md) · function · `(expr: string | number, variable: string, options: DiscreteLimitOptions = {}): string`
+- [`DiscreteMaxLimit`](../reference/functions/functions/cas/d-1/DiscreteMaxLimit.md) · function · `(expr: string | number, variable: string, options: DiscreteLimitOptions = {}): string`
+- [`DiscreteMinLimit`](../reference/functions/functions/cas/d-1/DiscreteMinLimit.md) · function · `(expr: string | number, variable: string, options: DiscreteLimitOptions = {}): string`
+- [`DiscreteRatio`](../reference/functions/functions/cas/d-1/DiscreteRatio.md) · function · `(f: string, ...shifts: readonly ShiftSpec[]): string`
+- [`DiscreteShift`](../reference/functions/functions/cas/d-1/DiscreteShift.md) · function · `(f: string, ...shifts: readonly ShiftSpec[]): string`
+- [`Discriminant`](../reference/functions/functions/cas/d-1/Discriminant.md) · function · `(coeffs: readonly number[] | Float64Array): number`
+- [`divergence`](../reference/functions/functions/cas/d-2/divergence.md) · function · `(exprs: string[], vars: string[]): string`
+- [`divideSides`](../reference/functions/functions/cas/d-2/divideSides.md) · function · `(eq1: string, eq2OrDivisor: string, assumptions?: AssumptionInput): string`
+- [`dsolve`](../reference/functions/functions/cas/d-2/dsolve-2.md) · function · `(equations: string | readonly string[], conditions?: string | readonly string[], options?: DsolveOptions): DSolveResult`
+- [`DSolve`](../reference/functions/functions/cas/d-1/DSolve.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], variable: string): DSolveResult`
+- [`DSolveChangeVariables`](../reference/functions/functions/cas/d-1/DSolveChangeVariables.md) · function · `(equations: string | readonly string[], unknown: string, next: string, transformation: string | readonly string[]): string`
+- [`DSolveValue`](../reference/functions/functions/cas/d-1/DSolveValue.md) · function · `(equations: string | readonly string[], expr: string, variable: string): string`
+- [`Dt`](../reference/functions/functions/cas/d-1/Dt.md) · function · `(f: SymInput, variable?: string | readonly [name: string, order: number], options: TotalDerivativeOptions = {}): string`
 - [`eig`](functions.md) · alias · `(A: readonly (readonly number[])[] | DenseMatrix, options?: Parameters<typeof matrixEig>[1]): ReturnType<typeof matrixEig>`
-- [`Eliminate`](functions.md) · function · `(system: string[], vars: string | string[]): string[]`
-- [`eq`](functions.md) · function · `(a: unknown, b: unknown): unknown`
-- [`equationsToMatrix`](functions.md) · function · `(equations: string | readonly string[], variables?: string | readonly string[]): EquationMatrix`
-- [`Exists`](functions.md) · function · `(vars: string | readonly string[], formula: string | SymValue, domain?: QuantifierDomain): boolean | string`
-- [`expandDenominator`](functions.md) · function · `(expr: string): string`
-- [`expandNumerator`](functions.md) · function · `(expr: string): string`
-- [`explicit`](functions.md) · function · `(expr: SymInput, values: Readonly<Record<string, SymInput>>, names: readonly string[] = Object.keys(values)): string`
-- [`Exponent`](functions.md) · function · `(exprOrCoeffs: string | readonly number[] | Float64Array, variable?: string): number`
-- [`ExponentialGeneratingFunction`](functions.md) · function · `(expr: string, n: string, x: string): string`
-- [`extractSymbolicPolynomial`](functions.md) · function · `(expr: string, variable: string): ExtractedSymbolicPoly`
-- [`Factor`](functions.md) · function · `(expr: string, options?: FactorOptions): string`
-- [`FactorList`](functions.md) · function · `(expr: string, options?: FactorOptions): FactorListEntry[]`
-- [`FactorSquareFree`](functions.md) · function · `(expr: string, variable?: string): string`
-- [`FactorSquareFreeList`](functions.md) · function · `(poly: string, options: Omit<FactorOptions, 'gaussianIntegers'> = {}): FactorListEntry[]`
-- [`FactorTerms`](functions.md) · function · `(poly: string | number, vars?: string | readonly string[]): string`
-- [`FactorTermsList`](functions.md) · function · `(poly: string | number, vars?: string | readonly string[]): string[]`
-- [`feedbackLinearize`](functions.md) · function · `(sys: ControlModelInput): FeedbackLinearization`
-- [`findDecoupledBlocks`](functions.md) · function · `(equations: readonly string[], variables: readonly string[]): DecoupledBlocks`
-- [`FindGeneratingFunction`](functions.md) · function · `(list: readonly ExactEntry[], x: string): string | null`
-- [`FindInstance`](functions.md) · function · `(exprOrSystem: string | readonly string[], vars: string | readonly string[], domain?: InstanceDomain, count = 1): Array<Record<string, number | Complex | boolean>>`
-- [`FindLinearRecurrence`](functions.md) · function · `(list: readonly ExactEntry[], maxOrder = Infinity): number[] | null`
-- [`FindRepeat`](functions.md) · function · `(list: string): string`
-- [`FindSequenceFunction`](functions.md) · function · `(values: ReadonlyArray<number | string | readonly [number, number | string]>, variable = 'n'): string | null`
-- [`findSymType`](functions.md) · function · `(expr: SymInput, type: string): string[]`
-- [`FindTransientRepeat`](functions.md) · function · `(list: string, count?: number): [string, string]`
-- [`FiniteField`](functions.md) · function · `(p: number | bigint, polynomial: number | string | readonly (number | bigint)[] = 1, options: FiniteFieldOptions = {}): FiniteFieldObject`
-- [`FiniteFieldElement`](functions.md) · function · `(field: FiniteFieldObject, value: number | bigint | readonly (number | bigint)[]): FiniteFieldValue`
-- [`FiniteFieldElementNorm`](functions.md) · function · `(a: FiniteFieldValue): number | bigint`
-- [`FiniteFieldElementPrimitiveQ`](functions.md) · function · `(a: FiniteFieldValue): boolean`
-- [`FiniteFieldElementTrace`](functions.md) · function · `(a: FiniteFieldValue): number | bigint`
-- [`FiniteFieldEmbedding`](functions.md) · function · `(source: FiniteFieldObject, target: FiniteFieldObject): FiniteFieldEmbeddingMap`
-- [`FiniteFieldIndex`](functions.md) · function · `(a: FiniteFieldValue): number | bigint`
-- [`finverse`](functions.md) · function · `(expr: string, variable?: string): string`
-- [`floatDigits`](functions.md) · function · `(expr: SymInput, digits = 20): string`
+- [`Eliminate`](../reference/functions/functions/cas/e/Eliminate.md) · function · `(system: string[], vars: string | string[]): string[]`
+- [`eq`](../reference/functions/functions/cas/e/eq.md) · function · `(a: unknown, b: unknown): unknown`
+- [`equationsToMatrix`](../reference/functions/functions/cas/e/equationsToMatrix.md) · function · `(equations: string | readonly string[], variables?: string | readonly string[]): EquationMatrix`
+- [`Exists`](../reference/functions/functions/cas/e/Exists.md) · function · `(vars: string | readonly string[], formula: string | SymValue, domain?: QuantifierDomain): boolean | string`
+- [`expandDenominator`](../reference/functions/functions/cas/e/expandDenominator.md) · function · `(expr: string): string`
+- [`expandNumerator`](../reference/functions/functions/cas/e/expandNumerator.md) · function · `(expr: string): string`
+- [`explicit`](../reference/functions/functions/cas/e/explicit.md) · function · `(expr: SymInput, values: Readonly<Record<string, SymInput>>, names: readonly string[] = Object.keys(values)): string`
+- [`Exponent`](../reference/functions/functions/cas/e/Exponent.md) · function · `(exprOrCoeffs: string | readonly number[] | Float64Array, variable?: string): number`
+- [`ExponentialGeneratingFunction`](../reference/functions/functions/cas/e/ExponentialGeneratingFunction.md) · function · `(expr: string, n: string, x: string): string`
+- [`extractSymbolicPolynomial`](../reference/functions/functions/cas/e/extractSymbolicPolynomial.md) · function · `(expr: string, variable: string): ExtractedSymbolicPoly`
+- [`Factor`](../reference/functions/functions/cas/f-1/Factor.md) · function · `(expr: string, options?: FactorOptions): string`
+- [`FactorList`](../reference/functions/functions/cas/f-1/FactorList.md) · function · `(expr: string, options?: FactorOptions): FactorListEntry[]`
+- [`FactorSquareFree`](../reference/functions/functions/cas/f-1/FactorSquareFree.md) · function · `(expr: string, variable?: string): string`
+- [`FactorSquareFreeList`](../reference/functions/functions/cas/f-1/FactorSquareFreeList.md) · function · `(poly: string, options: Omit<FactorOptions, 'gaussianIntegers'> = {}): FactorListEntry[]`
+- [`FactorTerms`](../reference/functions/functions/cas/f-1/FactorTerms.md) · function · `(poly: string | number, vars?: string | readonly string[]): string`
+- [`FactorTermsList`](../reference/functions/functions/cas/f-1/FactorTermsList.md) · function · `(poly: string | number, vars?: string | readonly string[]): string[]`
+- [`feedbackLinearize`](../reference/functions/functions/cas/f-2/feedbackLinearize.md) · function · `(sys: ControlModelInput): FeedbackLinearization`
+- [`findDecoupledBlocks`](../reference/functions/functions/cas/f-2/findDecoupledBlocks.md) · function · `(equations: readonly string[], variables: readonly string[]): DecoupledBlocks`
+- [`FindGeneratingFunction`](../reference/functions/functions/cas/f-1/FindGeneratingFunction.md) · function · `(list: readonly ExactEntry[], x: string): string | null`
+- [`FindInstance`](../reference/functions/functions/cas/f-1/FindInstance.md) · function · `(exprOrSystem: string | readonly string[], vars: string | readonly string[], domain?: InstanceDomain, count = 1): Array<Record<string, number | Complex | boolean>>`
+- [`FindLinearRecurrence`](../reference/functions/functions/cas/f-1/FindLinearRecurrence.md) · function · `(list: readonly ExactEntry[], maxOrder = Infinity): number[] | null`
+- [`FindRepeat`](../reference/functions/functions/cas/f-1/FindRepeat.md) · function · `(list: string): string`
+- [`FindSequenceFunction`](../reference/functions/functions/cas/f-1/FindSequenceFunction.md) · function · `(values: ReadonlyArray<number | string | readonly [number, number | string]>, variable = 'n'): string | null`
+- [`findSymType`](../reference/functions/functions/cas/f-2/findSymType.md) · function · `(expr: SymInput, type: string): string[]`
+- [`FindTransientRepeat`](../reference/functions/functions/cas/f-1/FindTransientRepeat.md) · function · `(list: string, count?: number): [string, string]`
+- [`FiniteField`](../reference/functions/functions/cas/f-1/FiniteField.md) · function · `(p: number | bigint, polynomial: number | string | readonly (number | bigint)[] = 1, options: FiniteFieldOptions = {}): FiniteFieldObject`
+- [`FiniteFieldElement`](../reference/functions/functions/cas/f-1/FiniteFieldElement.md) · function · `(field: FiniteFieldObject, value: number | bigint | readonly (number | bigint)[]): FiniteFieldValue`
+- [`FiniteFieldElementNorm`](../reference/functions/functions/cas/f-1/FiniteFieldElementNorm.md) · function · `(a: FiniteFieldValue): number | bigint`
+- [`FiniteFieldElementPrimitiveQ`](../reference/functions/functions/cas/f-1/FiniteFieldElementPrimitiveQ.md) · function · `(a: FiniteFieldValue): boolean`
+- [`FiniteFieldElementTrace`](../reference/functions/functions/cas/f-1/FiniteFieldElementTrace.md) · function · `(a: FiniteFieldValue): number | bigint`
+- [`FiniteFieldEmbedding`](../reference/functions/functions/cas/f-1/FiniteFieldEmbedding.md) · function · `(source: FiniteFieldObject, target: FiniteFieldObject): FiniteFieldEmbeddingMap`
+- [`FiniteFieldIndex`](../reference/functions/functions/cas/f-1/FiniteFieldIndex.md) · function · `(a: FiniteFieldValue): number | bigint`
+- [`finverse`](../reference/functions/functions/cas/f-2/finverse.md) · function · `(expr: string, variable?: string): string`
+- [`floatDigits`](../reference/functions/functions/cas/f-2/floatDigits.md) · function · `(expr: SymInput, digits = 20): string`
 - [`fold`](functions.md) · alias · `(fn: string, list: readonly SymInput[]): string`
-- [`ForAll`](functions.md) · function · `(vars: string | readonly string[], formula: string | SymValue, domain?: QuantifierDomain): boolean | string`
-- [`formula`](functions.md) · function · `(fn: SymFunction | SymExpr | string): string`
-- [`FourierCosCoefficient`](functions.md) · function · `(expr: string, t: string, n: string | number, options?: FourierSeriesOptions): string`
-- [`FourierCosSeries`](functions.md) · function · `(expr: string, t: string, n: number, options?: FourierSeriesOptions): string`
-- [`FourierCosTransform`](functions.md) · function · `(expr: string, t: string, w: string, options?: FourierTransformOptions): string`
-- [`FourierSequenceTransform`](functions.md) · function · `(expr: string, n: string, w: string): string`
-- [`fourierSeries`](functions.md) · function · `(expr: string, varName: string, n: number): { a0: f64; an: f64[]; bn: f64[] }`
-- [`FourierSinCoefficient`](functions.md) · function · `(expr: string, t: string, n: string | number, options?: FourierSeriesOptions): string`
-- [`FourierSinSeries`](functions.md) · function · `(expr: string, t: string, n: number, options?: FourierSeriesOptions): string`
-- [`FourierSinTransform`](functions.md) · function · `(expr: string, t: string, w: string, options?: FourierTransformOptions): string`
-- [`FourierTransform`](functions.md) · function · `(expr: string, t: string, w: string, options?: FourierTransformOptions): string`
-- [`FourierTrigSeries`](functions.md) · function · `(expr: string, t: string, n: number, options?: FourierSeriesOptions): string`
-- [`foxHReduce`](functions.md) · function · `(expr: string, variable?: string): FoxHForm`
-- [`FrobeniusAutomorphism`](functions.md) · function · `(a: FiniteFieldValue, k = 1): FiniteFieldValue`
-- [`FromFiniteField`](functions.md) · function · `(a: FiniteFieldValue): number | bigint`
-- [`FromFiniteFieldIndex`](functions.md) · function · `(index: number | bigint, field: FiniteFieldObject): FiniteFieldValue`
-- [`functionalDerivative`](functions.md) · function · `(f: SymInput, y: string): string`
-- [`functionAnalysis`](functions.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): FunctionAnalysis`
-- [`functionAnalytic`](functions.md) · function · `(expr: string, variable?: string, domain: AnalysisDomain = 'reals'): boolean`
-- [`functionBijective`](functions.md) · function · `(expr: string, variable?: string, domain: 'reals' | readonly [number, number] = 'reals', codomain: 'reals' | 'positiveReals' | 'nonNegativeReals' | readonly [number, number] = 'reals'): boolean`
-- [`functionContinuous`](functions.md) · function · `(expr: string, variable?: string, domain: AnalysisDomain = 'reals'): boolean`
-- [`functionConvexity`](functions.md) · function · `(expr: string, variable?: string, domain: 'reals' | readonly [number, number] = 'reals'): FunctionConvexityResult`
-- [`functionDiscontinuities`](functions.md) · function · `(expr: string, variable?: string, domain: AnalysisDomain = 'reals'): FunctionDiscontinuitiesResult`
-- [`FunctionDomain`](functions.md) · function · `(f: SymInput, variable: string | readonly string[]): string`
-- [`functionMeromorphic`](functions.md) · function · `(expr: string, variable?: string): boolean`
-- [`FunctionMonotonicity`](functions.md) · function · `(expr: string, variable: string, options: MonotonicityOptions = {}): MonotonicityResult`
-- [`FunctionPeriod`](functions.md) · function · `(expr: string, variable: string): string`
-- [`functionPoles`](functions.md) · function · `(expr: string, varName = 'x', options: FunctionPolesOptions = {}): FunctionPole[]`
-- [`FunctionRange`](functions.md) · function · `(f: SymInput | readonly [f: SymInput, condition: string], variable: string, y = 'y'): string`
-- [`functionSingularities`](functions.md) · function · `(expr: string, varName = 'x', options?: FunctionSingularitiesOptions): FunctionSingularitiesResult`
-- [`functionSurjective`](functions.md) · function · `(expr: string, variable?: string, domain: 'reals' | readonly [number, number] = 'reals', codomain: 'reals' | 'positiveReals' | 'nonNegativeReals' | readonly [number, number] = 'reals'): boolean`
+- [`ForAll`](../reference/functions/functions/cas/f-1/ForAll.md) · function · `(vars: string | readonly string[], formula: string | SymValue, domain?: QuantifierDomain): boolean | string`
+- [`formula`](../reference/functions/functions/cas/f-2/formula.md) · function · `(fn: SymFunction | SymExpr | string): string`
+- [`FourierCosCoefficient`](../reference/functions/functions/cas/f-1/FourierCosCoefficient.md) · function · `(expr: string, t: string, n: string | number, options?: FourierSeriesOptions): string`
+- [`FourierCosSeries`](../reference/functions/functions/cas/f-1/FourierCosSeries.md) · function · `(expr: string, t: string, n: number, options?: FourierSeriesOptions): string`
+- [`FourierCosTransform`](../reference/functions/functions/cas/f-1/FourierCosTransform.md) · function · `(expr: string, t: string, w: string, options?: FourierTransformOptions): string`
+- [`FourierSequenceTransform`](../reference/functions/functions/cas/f-1/FourierSequenceTransform.md) · function · `(expr: string, n: string, w: string): string`
+- [`fourierSeries`](../reference/functions/functions/cas/f-2/fourierSeries.md) · function · `(expr: string, varName: string, n: number): { a0: f64; an: f64[]; bn: f64[] }`
+- [`FourierSinCoefficient`](../reference/functions/functions/cas/f-1/FourierSinCoefficient.md) · function · `(expr: string, t: string, n: string | number, options?: FourierSeriesOptions): string`
+- [`FourierSinSeries`](../reference/functions/functions/cas/f-2/FourierSinSeries.md) · function · `(expr: string, t: string, n: number, options?: FourierSeriesOptions): string`
+- [`FourierSinTransform`](../reference/functions/functions/cas/f-2/FourierSinTransform.md) · function · `(expr: string, t: string, w: string, options?: FourierTransformOptions): string`
+- [`FourierTransform`](../reference/functions/functions/cas/f-2/FourierTransform.md) · function · `(expr: string, t: string, w: string, options?: FourierTransformOptions): string`
+- [`FourierTrigSeries`](../reference/functions/functions/cas/f-2/FourierTrigSeries.md) · function · `(expr: string, t: string, n: number, options?: FourierSeriesOptions): string`
+- [`foxHReduce`](../reference/functions/functions/cas/f-2/foxHReduce.md) · function · `(expr: string, variable?: string): FoxHForm`
+- [`FrobeniusAutomorphism`](../reference/functions/functions/cas/f-2/FrobeniusAutomorphism.md) · function · `(a: FiniteFieldValue, k = 1): FiniteFieldValue`
+- [`FromFiniteField`](../reference/functions/functions/cas/f-2/FromFiniteField.md) · function · `(a: FiniteFieldValue): number | bigint`
+- [`FromFiniteFieldIndex`](../reference/functions/functions/cas/f-2/FromFiniteFieldIndex.md) · function · `(index: number | bigint, field: FiniteFieldObject): FiniteFieldValue`
+- [`functionalDerivative`](../reference/functions/functions/cas/f-3/functionalDerivative.md) · function · `(f: SymInput, y: string): string`
+- [`functionAnalysis`](../reference/functions/functions/cas/f-2/functionAnalysis.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): FunctionAnalysis`
+- [`functionAnalytic`](../reference/functions/functions/cas/f-2/functionAnalytic.md) · function · `(expr: string, variable?: string, domain: AnalysisDomain = 'reals'): boolean`
+- [`functionBijective`](../reference/functions/functions/cas/f-2/functionBijective.md) · function · `(expr: string, variable?: string, domain: 'reals' | readonly [number, number] = 'reals', codomain: 'reals' | 'positiveReals' | 'nonNegativeReals' | readonly [number, number] = 'reals'): boolean`
+- [`functionContinuous`](../reference/functions/functions/cas/f-2/functionContinuous.md) · function · `(expr: string, variable?: string, domain: AnalysisDomain = 'reals'): boolean`
+- [`functionConvexity`](../reference/functions/functions/cas/f-2/functionConvexity.md) · function · `(expr: string, variable?: string, domain: 'reals' | readonly [number, number] = 'reals'): FunctionConvexityResult`
+- [`functionDiscontinuities`](../reference/functions/functions/cas/f-2/functionDiscontinuities.md) · function · `(expr: string, variable?: string, domain: AnalysisDomain = 'reals'): FunctionDiscontinuitiesResult`
+- [`FunctionDomain`](../reference/functions/functions/cas/f-2/FunctionDomain.md) · function · `(f: SymInput, variable: string | readonly string[]): string`
+- [`functionMeromorphic`](../reference/functions/functions/cas/f-3/functionMeromorphic.md) · function · `(expr: string, variable?: string): boolean`
+- [`FunctionMonotonicity`](../reference/functions/functions/cas/f-2/FunctionMonotonicity.md) · function · `(expr: string, variable: string, options: MonotonicityOptions = {}): MonotonicityResult`
+- [`FunctionPeriod`](../reference/functions/functions/cas/f-2/FunctionPeriod.md) · function · `(expr: string, variable: string): string`
+- [`functionPoles`](../reference/functions/functions/cas/f-3/functionPoles.md) · function · `(expr: string, varName = 'x', options: FunctionPolesOptions = {}): FunctionPole[]`
+- [`FunctionRange`](../reference/functions/functions/cas/f-2/FunctionRange.md) · function · `(f: SymInput | readonly [f: SymInput, condition: string], variable: string, y = 'y'): string`
+- [`functionSingularities`](../reference/functions/functions/cas/f-3/functionSingularities.md) · function · `(expr: string, varName = 'x', options?: FunctionSingularitiesOptions): FunctionSingularitiesResult`
+- [`functionSurjective`](../reference/functions/functions/cas/f-3/functionSurjective.md) · function · `(expr: string, variable?: string, domain: 'reals' | readonly [number, number] = 'reals', codomain: 'reals' | 'positiveReals' | 'nonNegativeReals' | readonly [number, number] = 'reals'): boolean`
 - [`GaussianIntegers`](functions.md) · constant
-- [`ge`](functions.md) · function · `(a: unknown, b: unknown): unknown`
-- [`GeneratingFunction`](functions.md) · function · `(expr: string, n: string, x: string): string`
-- [`GenericCylindricalDecomposition`](functions.md) · function · `(formula: SymInput | readonly SymInput[], vars: string | readonly string[]): GenericDecomposition`
-- [`getAssumptionBounds`](functions.md) · function · `(varName: string): AssumptionBounds | undefined`
-- [`getAssumptions`](functions.md) · function · `(varName: string): Set<string>`
-- [`globalExtrema`](functions.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
-- [`globalMaxima`](functions.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
-- [`globalMinima`](functions.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
-- [`gradientSymbolic`](functions.md) · function · `(expr: string, vars: string[]): string[]`
-- [`GreenFunction`](functions.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], source: string | number | readonly (string | number)[]): string`
-- [`groebnerBasis`](functions.md) · function · `(polys: string[], vars: string[], options?: BuchbergerOptions): string[]`
-- [`GroebnerBasis`](functions.md) · function · `(polys: string[], vars: string[], options?: BuchbergerOptions): string[]`
-- [`gt`](functions.md) · function · `(a: unknown, b: unknown): unknown`
-- [`HankelTransform`](functions.md) · function · `(expr: string, r: string, s: string, options?: HankelTransformOptions): string`
-- [`has`](functions.md) · function · `(expr: SymInput, subexpr: SymInput | readonly SymInput[]): boolean`
-- [`hasAssumption`](functions.md) · function · `(varName: string, property: string): boolean`
-- [`hasSymType`](functions.md) · function · `(expr: SymInput, type: string): boolean`
-- [`hessian`](functions.md) · function · `(f: string, x: readonly string[]): string[][]`
-- [`horner`](functions.md) · function · `(poly: string | readonly number[], variable?: string): string`
+- [`ge`](../reference/functions/functions/cas/g-h/ge.md) · function · `(a: unknown, b: unknown): unknown`
+- [`GeneratingFunction`](../reference/functions/functions/cas/g-h/GeneratingFunction.md) · function · `(expr: string, n: string, x: string): string`
+- [`GenericCylindricalDecomposition`](../reference/functions/functions/cas/g-h/GenericCylindricalDecomposition.md) · function · `(formula: SymInput | readonly SymInput[], vars: string | readonly string[]): GenericDecomposition`
+- [`getAssumptionBounds`](../reference/functions/functions/cas/g-h/getAssumptionBounds.md) · function · `(varName: string): AssumptionBounds | undefined`
+- [`getAssumptions`](../reference/functions/functions/cas/g-h/getAssumptions.md) · function · `(varName: string): Set<string>`
+- [`globalExtrema`](../reference/functions/functions/cas/g-h/globalExtrema.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
+- [`globalMaxima`](../reference/functions/functions/cas/g-h/globalMaxima.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
+- [`globalMinima`](../reference/functions/functions/cas/g-h/globalMinima.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
+- [`gradientSymbolic`](../reference/functions/functions/cas/g-h/gradientSymbolic.md) · function · `(expr: string, vars: string[]): string[]`
+- [`GreenFunction`](../reference/functions/functions/cas/g-h/GreenFunction.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], source: string | number | readonly (string | number)[]): string`
+- [`groebnerBasis`](../reference/functions/functions/cas/g-h/groebnerBasis-2.md) · function · `(polys: string[], vars: string[], options?: BuchbergerOptions): string[]`
+- [`GroebnerBasis`](../reference/functions/functions/cas/g-h/GroebnerBasis.md) · function · `(polys: string[], vars: string[], options?: BuchbergerOptions): string[]`
+- [`gt`](../reference/functions/functions/cas/g-h/gt.md) · function · `(a: unknown, b: unknown): unknown`
+- [`HankelTransform`](../reference/functions/functions/cas/g-h/HankelTransform.md) · function · `(expr: string, r: string, s: string, options?: HankelTransformOptions): string`
+- [`has`](../reference/functions/functions/cas/g-h/has.md) · function · `(expr: SymInput, subexpr: SymInput | readonly SymInput[]): boolean`
+- [`hasAssumption`](../reference/functions/functions/cas/g-h/hasAssumption.md) · function · `(varName: string, property: string): boolean`
+- [`hasSymType`](../reference/functions/functions/cas/g-h/hasSymType.md) · function · `(expr: SymInput, type: string): boolean`
+- [`hessian`](../reference/functions/functions/cas/g-h/hessian.md) · function · `(f: string, x: readonly string[]): string[][]`
+- [`horner`](../reference/functions/functions/cas/g-h/horner.md) · function · `(poly: string | readonly number[], variable?: string): string`
 - [`horzcat`](functions.md) · alias · `(...arrays: unknown[]): ArrayManipulationOutput | unknown[] | SymbolicMatrix`
-- [`htrans`](functions.md) · function · `(expr: string, t = 't', x = 'x'): string`
-- [`ifourier`](functions.md) · function · `(expr: string, w = 'w', t = 't'): string`
-- [`ihtrans`](functions.md) · function · `(expr: string, x = 'x', t = 't'): string`
-- [`ilaplace`](functions.md) · function · `(expr: string, s = 's', t = 't'): string`
-- [`implicitDiff`](functions.md) · function · `(expr: string, x: string, y: string, scope: Record<string, f64>): f64`
-- [`inDomain`](functions.md) · function · `(value: DomainValue, domain: SymbolicDomain | DomainName): boolean | SymExpr`
+- [`htrans`](../reference/functions/functions/cas/g-h/htrans.md) · function · `(expr: string, t = 't', x = 'x'): string`
+- [`ifourier`](../reference/functions/functions/cas/i-1/ifourier.md) · function · `(expr: string, w = 'w', t = 't'): string`
+- [`ihtrans`](../reference/functions/functions/cas/i-1/ihtrans.md) · function · `(expr: string, x = 'x', t = 't'): string`
+- [`ilaplace`](../reference/functions/functions/cas/i-1/ilaplace.md) · function · `(expr: string, s = 's', t = 't'): string`
+- [`implicitDiff`](../reference/functions/functions/cas/i-1/implicitDiff.md) · function · `(expr: string, x: string, y: string, scope: Record<string, f64>): f64`
+- [`inDomain`](../reference/functions/functions/cas/i-1/inDomain.md) · function · `(value: DomainValue, domain: SymbolicDomain | DomainName): boolean | SymExpr`
 - [`Integers`](functions.md) · constant
-- [`integrate`](functions.md) · function · `(expr: string, varName?: string): string`
-- [`integrateByParts`](functions.md) · function · `(F: SymInput, du: SymInput): string`
-- [`IntegrateChangeVariables`](functions.md) · function · `(integral: SymInput, variables: string | readonly string[], transformations: string | readonly string[]): string`
-- [`InverseBilateralLaplaceTransform`](functions.md) · function · `(expr: string, s: string, t: string, options?: InverseBilateralLaplaceOptions): string`
-- [`InverseBilateralZTransform`](functions.md) · function · `(F: string, z: string, n: string, options: InverseBilateralZTransformOptions = {}): string`
-- [`InverseFourierCosTransform`](functions.md) · function · `(expr: string, w: string, t: string, options?: FourierTransformOptions): string`
-- [`InverseFourierSequenceTransform`](functions.md) · function · `(F: string, w: string, n: string): string`
-- [`InverseFourierSinTransform`](functions.md) · function · `(expr: string, w: string, t: string, options?: FourierTransformOptions): string`
-- [`InverseFourierTransform`](functions.md) · function · `(expr: string, w: string, t: string, options?: FourierTransformOptions): string`
-- [`InverseHankelTransform`](functions.md) · function · `(expr: string, s: string, r: string, options?: HankelTransformOptions): string`
-- [`InverseHilbertTransform`](functions.md) · function · `(expr: string, x: string, t: string): string`
-- [`inverseLaplace`](functions.md) · function · `(expr: string, s: string, t: string): string`
-- [`inverseLaplaceTransform`](functions.md) · function · `(expr: string | MathNode, sVar: string = 's', tVar: string = 't'): string`
-- [`InverseLaplaceTransform`](functions.md) · function · `(expr: string, s: string, t: string): string`
-- [`InverseMellinTransform`](functions.md) · function · `(expr: string, s: string, x: string, options?: InverseMellinOptions): string`
-- [`InverseRadonTransform`](functions.md) · function · `(expr: string, from: readonly [string, string], to: readonly [string, string]): string`
-- [`InverseSeries`](functions.md) · function · `(series: SeriesData, variable?: string): SeriesData`
-- [`InverseZTransform`](functions.md) · function · `(expr: string, z: string, n: string): string`
-- [`IrreduciblePolynomialQ`](functions.md) · function · `(poly: string | number, options: IrreducibleOptions = {}): boolean`
-- [`isAlways`](functions.md) · function · `(cond: string | SymValue | boolean, options?: IsAlwaysOptions): boolean`
-- [`isContinuous`](functions.md) · function · `(expr: string, variable: string, where?: readonly [IntervalEnd, IntervalEnd] | IntervalEnd): boolean`
-- [`isequaln`](functions.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput, ...rest: ArrayOpsInput[]): boolean`
-- [`isfinite`](functions.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue | string): boolean`
-- [`isinf`](functions.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue): boolean`
-- [`isLowIndexDAE`](functions.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): boolean`
-- [`isnan`](functions.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue | string): boolean`
-- [`isolate`](functions.md) · function · `(equation: string, target: string, options: { all: true }): string[]`
-- [`IsolatingInterval`](functions.md) · function · `(value: AlgebraicInputValue, width?: number | Fraction): readonly [Fraction, Fraction] | IsolatingRectangle`
-- [`isStrictInequality`](functions.md) · function · `(expr: string): boolean`
-- [`isSymType`](functions.md) · function · `(expr: SymInput, type: string): boolean`
-- [`iztrans`](functions.md) · function · `(expr: string, z = 'z', n = 'n'): string`
-- [`jacobian`](functions.md) · function · `(exprs: VectorField, vars: number[]): f64[][]`
-- [`jordan`](functions.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): JordanResult`
-- [`laplace`](functions.md) · function · `(expr: string, t: string, s: string): string`
-- [`LaplaceTransform`](functions.md) · function · `(expr: string, t: string, s: string): string`
-- [`laplacian`](functions.md) · function · `(expr: string, vars: string[]): string`
-- [`ldivide`](functions.md) · function · `(a: unknown, b: unknown): unknown`
-- [`le`](functions.md) · function · `(a: unknown, b: unknown): unknown`
-- [`lhs`](functions.md) · function · `(eq: string): string`
-- [`limit`](functions.md) · function · `(expr: string, varName: string, value: f64, dir?: 'left' | 'right'): f64`
-- [`Limit`](functions.md) · function · `(expr: string | number, variable: string, point: string | number, options: LimitOptions = {}): string`
-- [`LinearRecurrence`](functions.md) · function · `(kernel: readonly bigint[], init: readonly bigint[], n: number | readonly [number, number]): bigint[]`
-- [`LineIntegrate`](functions.md) · function · `(field: SymInput | readonly SymInput[], vars: readonly string[], curve: CurveInput): string`
-- [`ListZTransform`](functions.md) · function · `(list: readonly ListZTransformEntry[], z: string, start?: number): string`
-- [`localExtrema`](functions.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
-- [`localMaxima`](functions.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
-- [`localMinima`](functions.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
-- [`logical`](functions.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction): boolean`
-- [`LogicalExpand`](functions.md) · function · `(expr: string | SymValue): string`
-- [`logm`](functions.md) · function · `(A: readonly (readonly number[])[]): number[][]`
-- [`lt`](functions.md) · function · `(a: unknown, b: unknown): unknown`
-- [`lu`](functions.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): ReturnType<typeof matrixLu>`
-- [`mapSymType`](functions.md) · function · `(expr: SymInput, type: string, fn: (subexpr: string) => SymInput): string`
-- [`massMatrixForm`](functions.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): MassMatrixForm`
-- [`MaxLimit`](functions.md) · function · `(expr: SymInput, variable: string, to: SymInput, options?: LimitBoundOptions): string`
-- [`meijerGReduce`](functions.md) · function · `(expr: string, variable?: string): MeijerGForm`
-- [`MellinConvolve`](functions.md) · function · `(f: string, g: string, x: string, y: string): string`
-- [`MellinTransform`](functions.md) · function · `(expr: string, x: string, s: string): string`
-- [`minimalPolynomial`](functions.md) · function · `(expr: string, varName: string): string | null`
-- [`MinLimit`](functions.md) · function · `(expr: SymInput, variable: string, to: SymInput, options?: LimitBoundOptions): string`
+- [`integrate`](../reference/functions/functions/cas/i-1/integrate.md) · function · `(expr: string, varName?: string): string`
+- [`integrateByParts`](../reference/functions/functions/cas/i-1/integrateByParts.md) · function · `(F: SymInput, du: SymInput): string`
+- [`IntegrateChangeVariables`](../reference/functions/functions/cas/i-1/IntegrateChangeVariables.md) · function · `(integral: SymInput, variables: string | readonly string[], transformations: string | readonly string[]): string`
+- [`InverseBilateralLaplaceTransform`](../reference/functions/functions/cas/i-1/InverseBilateralLaplaceTransform.md) · function · `(expr: string, s: string, t: string, options?: InverseBilateralLaplaceOptions): string`
+- [`InverseBilateralZTransform`](../reference/functions/functions/cas/i-1/InverseBilateralZTransform.md) · function · `(F: string, z: string, n: string, options: InverseBilateralZTransformOptions = {}): string`
+- [`InverseFourierCosTransform`](../reference/functions/functions/cas/i-1/InverseFourierCosTransform.md) · function · `(expr: string, w: string, t: string, options?: FourierTransformOptions): string`
+- [`InverseFourierSequenceTransform`](../reference/functions/functions/cas/i-1/InverseFourierSequenceTransform.md) · function · `(F: string, w: string, n: string): string`
+- [`InverseFourierSinTransform`](../reference/functions/functions/cas/i-1/InverseFourierSinTransform.md) · function · `(expr: string, w: string, t: string, options?: FourierTransformOptions): string`
+- [`InverseFourierTransform`](../reference/functions/functions/cas/i-1/InverseFourierTransform.md) · function · `(expr: string, w: string, t: string, options?: FourierTransformOptions): string`
+- [`InverseHankelTransform`](../reference/functions/functions/cas/i-1/InverseHankelTransform.md) · function · `(expr: string, s: string, r: string, options?: HankelTransformOptions): string`
+- [`InverseHilbertTransform`](../reference/functions/functions/cas/i-1/InverseHilbertTransform.md) · function · `(expr: string, x: string, t: string): string`
+- [`inverseLaplace`](../reference/functions/functions/cas/i-1/inverseLaplace.md) · function · `(expr: string, s: string, t: string): string`
+- [`inverseLaplaceTransform`](../reference/functions/functions/cas/i-1/inverseLaplaceTransform-2.md) · function · `(expr: string | MathNode, sVar: string = 's', tVar: string = 't'): string`
+- [`InverseLaplaceTransform`](../reference/functions/functions/cas/i-1/InverseLaplaceTransform.md) · function · `(expr: string, s: string, t: string): string`
+- [`InverseMellinTransform`](../reference/functions/functions/cas/i-1/InverseMellinTransform.md) · function · `(expr: string, s: string, x: string, options?: InverseMellinOptions): string`
+- [`InverseRadonTransform`](../reference/functions/functions/cas/i-1/InverseRadonTransform.md) · function · `(expr: string, from: readonly [string, string], to: readonly [string, string]): string`
+- [`InverseSeries`](../reference/functions/functions/cas/i-1/InverseSeries.md) · function · `(series: SeriesData, variable?: string): SeriesData`
+- [`InverseZTransform`](../reference/functions/functions/cas/i-1/InverseZTransform.md) · function · `(expr: string, z: string, n: string): string`
+- [`IrreduciblePolynomialQ`](../reference/functions/functions/cas/i-1/IrreduciblePolynomialQ.md) · function · `(poly: string | number, options: IrreducibleOptions = {}): boolean`
+- [`isAlways`](../reference/functions/functions/cas/i-2/isAlways.md) · function · `(cond: string | SymValue | boolean, options?: IsAlwaysOptions): boolean`
+- [`isContinuous`](../reference/functions/functions/cas/i-2/isContinuous.md) · function · `(expr: string, variable: string, where?: readonly [IntervalEnd, IntervalEnd] | IntervalEnd): boolean`
+- [`isequaln`](../reference/functions/functions/cas/i-2/isequaln.md) · function · `(a: ArrayOpsInput, b: ArrayOpsInput, ...rest: ArrayOpsInput[]): boolean`
+- [`isfinite`](../reference/functions/functions/cas/i-2/isfinite.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue | string): boolean`
+- [`isinf`](../reference/functions/functions/cas/i-2/isinf.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue): boolean`
+- [`isLowIndexDAE`](../reference/functions/functions/cas/i-2/isLowIndexDAE.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): boolean`
+- [`isnan`](../reference/functions/functions/cas/i-2/isnan.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue | string): boolean`
+- [`isolate`](../reference/functions/functions/cas/i-2/isolate.md) · function · `(equation: string, target: string, options: { all: true }): string[]`
+- [`IsolatingInterval`](../reference/functions/functions/cas/i-1/IsolatingInterval.md) · function · `(value: AlgebraicInputValue, width?: number | Fraction): readonly [Fraction, Fraction] | IsolatingRectangle`
+- [`isStrictInequality`](../reference/functions/functions/cas/i-2/isStrictInequality.md) · function · `(expr: string): boolean`
+- [`isSymType`](../reference/functions/functions/cas/i-2/isSymType.md) · function · `(expr: SymInput, type: string): boolean`
+- [`iztrans`](../reference/functions/functions/cas/i-2/iztrans.md) · function · `(expr: string, z = 'z', n = 'n'): string`
+- [`jacobian`](../reference/functions/functions/cas/j-l/jacobian.md) · function · `(exprs: VectorField, vars: number[]): f64[][]`
+- [`jordan`](../reference/functions/functions/cas/j-l/jordan.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): JordanResult`
+- [`laplace`](../reference/functions/functions/cas/j-l/laplace.md) · function · `(expr: string, t: string, s: string): string`
+- [`LaplaceTransform`](../reference/functions/functions/cas/j-l/LaplaceTransform.md) · function · `(expr: string, t: string, s: string): string`
+- [`laplacian`](../reference/functions/functions/cas/j-l/laplacian.md) · function · `(expr: string, vars: string[]): string`
+- [`ldivide`](../reference/functions/functions/cas/j-l/ldivide.md) · function · `(a: unknown, b: unknown): unknown`
+- [`le`](../reference/functions/functions/cas/j-l/le.md) · function · `(a: unknown, b: unknown): unknown`
+- [`lhs`](../reference/functions/functions/cas/j-l/lhs.md) · function · `(eq: string): string`
+- [`limit`](../reference/functions/functions/cas/j-l/limit-2.md) · function · `(expr: string, varName: string, value: f64, dir?: 'left' | 'right'): f64`
+- [`Limit`](../reference/functions/functions/cas/j-l/Limit.md) · function · `(expr: string | number, variable: string, point: string | number, options: LimitOptions = {}): string`
+- [`LinearRecurrence`](../reference/functions/functions/cas/j-l/LinearRecurrence.md) · function · `(kernel: readonly bigint[], init: readonly bigint[], n: number | readonly [number, number]): bigint[]`
+- [`LineIntegrate`](../reference/functions/functions/cas/j-l/LineIntegrate.md) · function · `(field: SymInput | readonly SymInput[], vars: readonly string[], curve: CurveInput): string`
+- [`ListZTransform`](../reference/functions/functions/cas/j-l/ListZTransform.md) · function · `(list: readonly ListZTransformEntry[], z: string, start?: number): string`
+- [`localExtrema`](../reference/functions/functions/cas/j-l/localExtrema.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
+- [`localMaxima`](../reference/functions/functions/cas/j-l/localMaxima.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
+- [`localMinima`](../reference/functions/functions/cas/j-l/localMinima.md) · function · `(expr: string, variable: string, interval?: readonly [IntervalEnd, IntervalEnd]): ExtremumPoint[]`
+- [`logical`](../reference/functions/functions/cas/j-l/logical.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction): boolean`
+- [`LogicalExpand`](../reference/functions/functions/cas/j-l/LogicalExpand.md) · function · `(expr: string | SymValue): string`
+- [`logm`](../reference/functions/functions/cas/j-l/logm.md) · function · `(A: readonly (readonly number[])[]): number[][]`
+- [`lt`](../reference/functions/functions/cas/j-l/lt.md) · function · `(a: unknown, b: unknown): unknown`
+- [`lu`](../reference/functions/functions/cas/j-l/lu.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): ReturnType<typeof matrixLu>`
+- [`mapSymType`](../reference/functions/functions/cas/m/mapSymType.md) · function · `(expr: SymInput, type: string, fn: (subexpr: string) => SymInput): string`
+- [`massMatrixForm`](../reference/functions/functions/cas/m/massMatrixForm.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): MassMatrixForm`
+- [`MaxLimit`](../reference/functions/functions/cas/m/MaxLimit.md) · function · `(expr: SymInput, variable: string, to: SymInput, options?: LimitBoundOptions): string`
+- [`meijerGReduce`](../reference/functions/functions/cas/m/meijerGReduce.md) · function · `(expr: string, variable?: string): MeijerGForm`
+- [`MellinConvolve`](../reference/functions/functions/cas/m/MellinConvolve.md) · function · `(f: string, g: string, x: string, y: string): string`
+- [`MellinTransform`](../reference/functions/functions/cas/m/MellinTransform.md) · function · `(expr: string, x: string, s: string): string`
+- [`minimalPolynomial`](../reference/functions/functions/cas/m/minimalPolynomial.md) · function · `(expr: string, varName: string): string | null`
+- [`MinLimit`](../reference/functions/functions/cas/m/MinLimit.md) · function · `(expr: SymInput, variable: string, to: SymInput, options?: LimitBoundOptions): string`
 - [`mldivide`](functions.md) · alias · `(A: number, B: number): number`
-- [`MonomialList`](functions.md) · function · `(poly: string | number, vars?: string | readonly string[], options: MonomialOrderOptions = {}): string[]`
+- [`MonomialList`](../reference/functions/functions/cas/m/MonomialList.md) · function · `(poly: string | number, vars?: string | readonly string[], options: MonomialOrderOptions = {}): string[]`
 - [`mpower`](functions.md) · alias · `(a: unknown, p: unknown): unknown`
 - [`mrdivide`](functions.md) · alias · `(A: number, B: number): number`
-- [`mtimes`](functions.md) · function · `(a: unknown, b: unknown): unknown`
-- [`multiplySides`](functions.md) · function · `(eq1: string, eq2OrFactor: string, assumptions?: AssumptionInput): string`
-- [`multivariateTaylor`](functions.md) · function · `(expr: string, vars: string[], x0: f64[], n: number = 1): string`
-- [`NDEigensystem`](functions.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number, options: NDEigenOptions = {}): NumericEigensystem`
-- [`NDEigenvalues`](functions.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number, options: NDEigenOptions = {}): number[]`
-- [`NDSolve`](functions.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], range: readonly [string, number | string, number | string], options: NDSolveOptions = {}): NDSolveResult`
-- [`NDSolveValue`](functions.md) · function · `(equations: string | readonly string[], expr: string, range: ParameterRange, options?: NDSolveOptions): InterpolatedSolution`
-- [`ne`](functions.md) · function · `(a: unknown, b: unknown): unknown`
-- [`NLineIntegrate`](functions.md) · function · `(field: SymInput | readonly SymInput[], vars: readonly string[], curve: CurveInput): number`
+- [`mtimes`](../reference/functions/functions/cas/m/mtimes.md) · function · `(a: unknown, b: unknown): unknown`
+- [`multiplySides`](../reference/functions/functions/cas/m/multiplySides.md) · function · `(eq1: string, eq2OrFactor: string, assumptions?: AssumptionInput): string`
+- [`multivariateTaylor`](../reference/functions/functions/cas/m/multivariateTaylor.md) · function · `(expr: string, vars: string[], x0: f64[], n: number = 1): string`
+- [`NDEigensystem`](../reference/functions/functions/cas/n-o/NDEigensystem.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number, options: NDEigenOptions = {}): NumericEigensystem`
+- [`NDEigenvalues`](../reference/functions/functions/cas/n-o/NDEigenvalues.md) · function · `(operator: string | readonly string[], unknown: string, region: ParameterRange | readonly ParameterRange[], count: number, options: NDEigenOptions = {}): number[]`
+- [`NDSolve`](../reference/functions/functions/cas/n-o/NDSolve.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], range: readonly [string, number | string, number | string], options: NDSolveOptions = {}): NDSolveResult`
+- [`NDSolveValue`](../reference/functions/functions/cas/n-o/NDSolveValue.md) · function · `(equations: string | readonly string[], expr: string, range: ParameterRange, options?: NDSolveOptions): InterpolatedSolution`
+- [`ne`](../reference/functions/functions/cas/n-o/ne.md) · function · `(a: unknown, b: unknown): unknown`
+- [`NLineIntegrate`](../reference/functions/functions/cas/n-o/NLineIntegrate.md) · function · `(field: SymInput | readonly SymInput[], vars: readonly string[], curve: CurveInput): number`
 - [`NoClosedFormError`](functions.md) · class · `new (message: string)`
-- [`nonlinearStateSpaceModel`](functions.md) · function · `(equations: NonlinearEquations | ControlModelInput, states?: readonly string[], inputs: readonly string[] = [], options: NonlinearModelOptions = {}): NonlinearStateSpaceModel`
+- [`nonlinearStateSpaceModel`](../reference/functions/functions/cas/n-o/nonlinearStateSpaceModel.md) · function · `(equations: NonlinearEquations | ControlModelInput, states?: readonly string[], inputs: readonly string[] = [], options: NonlinearModelOptions = {}): NonlinearStateSpaceModel`
 - [`NonlinearStateSpaceModel`](functions.md) · class · `new (f: readonly Expr[], g: readonly Expr[], states: readonly string[], inputs: readonly string[], options: NonlinearModelOptions, name = 'nonlinearStateSpaceModel')`
-- [`NorlundB`](functions.md) · function · `(n: number, a: number, x?: number): number`
-- [`Normalize`](functions.md) · function · `(v: number): number`
-- [`notElement`](functions.md) · function · `(value: DomainValue, domain: SymbolicDomain | DomainName): boolean | SymExpr`
-- [`NProduct`](functions.md) · function · `(expr: string, k: string, a: number, b: number, options?: NSumOptions): number`
-- [`NRoots`](functions.md) · function · `(equation: string, variable: string): Array<number | Complex>`
-- [`NSolve`](functions.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: SymbolicSolveOptions = {}): Array<Record<string, number | Complex>>`
-- [`NSolveValues`](functions.md) · function · `(eqOrSystem: string | readonly string[], vars: string, options?: SymbolicSolveOptions): Array<number | Complex>`
-- [`NSum`](functions.md) · function · `(expr: string, k: string, a: number, b: number, options?: NSumOptions): number`
-- [`NSurfaceIntegrate`](functions.md) · function · `(field: SymInput | readonly SymInput[], vars: readonly string[], surface: SurfaceInput): number`
-- [`numden`](functions.md) · function · `(expr: string): [string, string]`
-- [`numer`](functions.md) · function · `(expr: SymInput): string`
-- [`odeFunction`](functions.md) · function · `(equations: string | readonly string[] | OdeVectorField, variables?: string | readonly string[], options?: OdeFunctionOptions): OdeCallback`
-- [`odeGeneral`](functions.md) · function · `(ode: string, y: string, x: string, x0: f64, y0: f64, xEnd: f64, steps?: number): Array<{ x: f64; y: f64 }>`
-- [`odeToVectorField`](functions.md) · function · `(equations: string | readonly string[], variables?: string | readonly string[], options: DaeOptions = {}): OdeVectorField`
-- [`ParametricNDSolve`](functions.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], range: readonly [string, number | string, number | string], parameters: string | readonly string[], options: NDSolveOptions = {}): ParametricSolution`
-- [`ParametricNDSolveValue`](functions.md) · function · `(equations: string | readonly string[], expr: string, range: ParameterRange | readonly ParameterRange[], parameters: string | readonly string[], options?: NDSolveOptions): ParametricSolutionValue<ParametricValue>`
-- [`partialDerivative`](functions.md) · function · `(expr: string, varName: string, scope: Record<string, f64>): f64`
-- [`partialFractionElements`](functions.md) · function · `(expr: string, variable?: string): string[]`
-- [`pdeCoefficients`](functions.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], options: PdeCoefficientsOptions = {}): PdeCoefficients`
-- [`pdeCoefficientsToDouble`](functions.md) · function · `(coefficients: PdeCoefficients, parameters: Readonly<Record<string, number>> = {}): PdeCoefficients<NumericPdeCoefficient>`
-- [`piecewise`](functions.md) · function · `(conditions: string[], values: string[]): (scope: Record<string, f64>) => f64`
-- [`poles`](functions.md) · function · `(expr: string, variable: string, interval?: readonly [number, number]): PoleResult`
-- [`poly2sym`](functions.md) · function · `(coefficients: ArrayLike<number | string>, variable = 'x'): string`
-- [`polynomialDegree`](functions.md) · function · `(poly: string | number, vars?: string | readonly string[]): number`
-- [`polynomialExpressionQ`](functions.md) · function · `(expr: string, vars?: string | readonly string[]): boolean`
-- [`PolynomialExtendedGCD`](functions.md) · function · `(p: string | number, q: string | number, variable?: string, options: PolynomialModulusOption = {}): [string, [string, string]]`
-- [`PolynomialGCD`](functions.md) · function · `(p: readonly number[] | Float64Array, q: readonly number[] | Float64Array): number[]`
-- [`PolynomialMod`](functions.md) · function · `(p: string | number, m: string | number | bigint | readonly (string | number | bigint)[]): string`
-- [`PolynomialQuotientRemainder`](functions.md) · function · `(p: string | number, q: string | number, variable?: string, options: PolynomialModulusOption = {}): [string, string]`
-- [`polynomialReduce`](functions.md) · function · `(p: string | number, d: string | number | readonly (string | number)[], vars?: string | readonly string[], options: MonomialOrderOptions = {}): PolynomialReduceResult`
-- [`PolynomialReduce`](functions.md) · function · `(p: string | number, polys: readonly (string | number)[], vars?: string | readonly string[], options: MonomialOrderOptions = {}): [string[], string]`
-- [`PolynomialReduction`](functions.md) · function · `(p: string | number, polys: readonly (string | number)[], vars?: string | readonly string[], options: MonomialOrderOptions = {}): string`
-- [`PolynomialSumOfSquaresList`](functions.md) · function · `(poly: string | number, vars?: string | readonly string[]): string[] | null`
-- [`potential`](functions.md) · function · `(field: readonly SymInput[], vars: readonly string[], base?: readonly SymInput[]): string | null`
-- [`PrimitivePolynomialQ`](functions.md) · function · `(polynomial: string | readonly (number | bigint)[], p: number | bigint): boolean`
-- [`propagateUncertainty`](functions.md) · function · `(expr: UncertaintyExpression, values: Readonly<Record<string, UncertaintyInput>>, sigmas?: Readonly<Record<string, number>>, options?: UncertaintyPropagationOptions): UncertaintyPropagationResult`
-- [`QuadraticIrrationalQ`](functions.md) · function · `(value: AlgebraicInputValue): boolean`
-- [`RadonTransform`](functions.md) · function · `(expr: string, from: readonly [string, string], to: readonly [string, string]): string`
-- [`rationalExpressionQ`](functions.md) · function · `(expr: string, vars?: string | readonly string[]): boolean`
+- [`NorlundB`](../reference/functions/functions/cas/n-o/NorlundB.md) · function · `(n: number, a: number, x?: number): number`
+- [`Normalize`](../reference/functions/functions/cas/n-o/Normalize.md) · function · `(v: number): number`
+- [`notElement`](../reference/functions/functions/cas/n-o/notElement.md) · function · `(value: DomainValue, domain: SymbolicDomain | DomainName): boolean | SymExpr`
+- [`NProduct`](../reference/functions/functions/cas/n-o/NProduct.md) · function · `(expr: string, k: string, a: number, b: number, options?: NSumOptions): number`
+- [`NRoots`](../reference/functions/functions/cas/n-o/NRoots.md) · function · `(equation: string, variable: string): Array<number | Complex>`
+- [`NSolve`](../reference/functions/functions/cas/n-o/NSolve.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: SymbolicSolveOptions = {}): Array<Record<string, number | Complex>>`
+- [`NSolveValues`](../reference/functions/functions/cas/n-o/NSolveValues.md) · function · `(eqOrSystem: string | readonly string[], vars: string, options?: SymbolicSolveOptions): Array<number | Complex>`
+- [`NSum`](../reference/functions/functions/cas/n-o/NSum.md) · function · `(expr: string, k: string, a: number, b: number, options?: NSumOptions): number`
+- [`NSurfaceIntegrate`](../reference/functions/functions/cas/n-o/NSurfaceIntegrate.md) · function · `(field: SymInput | readonly SymInput[], vars: readonly string[], surface: SurfaceInput): number`
+- [`numden`](../reference/functions/functions/cas/n-o/numden.md) · function · `(expr: string): [string, string]`
+- [`numer`](../reference/functions/functions/cas/n-o/numer.md) · function · `(expr: SymInput): string`
+- [`odeFunction`](../reference/functions/functions/cas/n-o/odeFunction.md) · function · `(equations: string | readonly string[] | OdeVectorField, variables?: string | readonly string[], options?: OdeFunctionOptions): OdeCallback`
+- [`odeGeneral`](../reference/functions/functions/cas/n-o/odeGeneral.md) · function · `(ode: string, y: string, x: string, x0: f64, y0: f64, xEnd: f64, steps?: number): Array<{ x: f64; y: f64 }>`
+- [`odeToVectorField`](../reference/functions/functions/cas/n-o/odeToVectorField.md) · function · `(equations: string | readonly string[], variables?: string | readonly string[], options: DaeOptions = {}): OdeVectorField`
+- [`ParametricNDSolve`](../reference/functions/functions/cas/p-q/ParametricNDSolve.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], range: readonly [string, number | string, number | string], parameters: string | readonly string[], options: NDSolveOptions = {}): ParametricSolution`
+- [`ParametricNDSolveValue`](../reference/functions/functions/cas/p-q/ParametricNDSolveValue.md) · function · `(equations: string | readonly string[], expr: string, range: ParameterRange | readonly ParameterRange[], parameters: string | readonly string[], options?: NDSolveOptions): ParametricSolutionValue<ParametricValue>`
+- [`partialDerivative`](../reference/functions/functions/cas/p-q/partialDerivative.md) · function · `(expr: string, varName: string, scope: Record<string, f64>): f64`
+- [`partialFractionElements`](../reference/functions/functions/cas/p-q/partialFractionElements.md) · function · `(expr: string, variable?: string): string[]`
+- [`pdeCoefficients`](../reference/functions/functions/cas/p-q/pdeCoefficients.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], options: PdeCoefficientsOptions = {}): PdeCoefficients`
+- [`pdeCoefficientsToDouble`](../reference/functions/functions/cas/p-q/pdeCoefficientsToDouble.md) · function · `(coefficients: PdeCoefficients, parameters: Readonly<Record<string, number>> = {}): PdeCoefficients<NumericPdeCoefficient>`
+- [`piecewise`](../reference/functions/functions/cas/p-q/piecewise.md) · function · `(conditions: string[], values: string[]): (scope: Record<string, f64>) => f64`
+- [`poles`](../reference/functions/functions/cas/p-q/poles.md) · function · `(expr: string, variable: string, interval?: readonly [number, number]): PoleResult`
+- [`poly2sym`](../reference/functions/functions/cas/p-q/poly2sym.md) · function · `(coefficients: ArrayLike<number | string>, variable = 'x'): string`
+- [`polynomialDegree`](../reference/functions/functions/cas/p-q/polynomialDegree.md) · function · `(poly: string | number, vars?: string | readonly string[]): number`
+- [`polynomialExpressionQ`](../reference/functions/functions/cas/p-q/polynomialExpressionQ.md) · function · `(expr: string, vars?: string | readonly string[]): boolean`
+- [`PolynomialExtendedGCD`](../reference/functions/functions/cas/p-q/PolynomialExtendedGCD.md) · function · `(p: string | number, q: string | number, variable?: string, options: PolynomialModulusOption = {}): [string, [string, string]]`
+- [`PolynomialGCD`](../reference/functions/functions/cas/p-q/PolynomialGCD.md) · function · `(p: readonly number[] | Float64Array, q: readonly number[] | Float64Array): number[]`
+- [`PolynomialMod`](../reference/functions/functions/cas/p-q/PolynomialMod.md) · function · `(p: string | number, m: string | number | bigint | readonly (string | number | bigint)[]): string`
+- [`PolynomialQuotientRemainder`](../reference/functions/functions/cas/p-q/PolynomialQuotientRemainder.md) · function · `(p: string | number, q: string | number, variable?: string, options: PolynomialModulusOption = {}): [string, string]`
+- [`polynomialReduce`](../reference/functions/functions/cas/p-q/polynomialReduce-2.md) · function · `(p: string | number, d: string | number | readonly (string | number)[], vars?: string | readonly string[], options: MonomialOrderOptions = {}): PolynomialReduceResult`
+- [`PolynomialReduce`](../reference/functions/functions/cas/p-q/PolynomialReduce.md) · function · `(p: string | number, polys: readonly (string | number)[], vars?: string | readonly string[], options: MonomialOrderOptions = {}): [string[], string]`
+- [`PolynomialReduction`](../reference/functions/functions/cas/p-q/PolynomialReduction.md) · function · `(p: string | number, polys: readonly (string | number)[], vars?: string | readonly string[], options: MonomialOrderOptions = {}): string`
+- [`PolynomialSumOfSquaresList`](../reference/functions/functions/cas/p-q/PolynomialSumOfSquaresList.md) · function · `(poly: string | number, vars?: string | readonly string[]): string[] | null`
+- [`potential`](../reference/functions/functions/cas/p-q/potential.md) · function · `(field: readonly SymInput[], vars: readonly string[], base?: readonly SymInput[]): string | null`
+- [`PrimitivePolynomialQ`](../reference/functions/functions/cas/p-q/PrimitivePolynomialQ.md) · function · `(polynomial: string | readonly (number | bigint)[], p: number | bigint): boolean`
+- [`propagateUncertainty`](../reference/functions/functions/cas/p-q/propagateUncertainty.md) · function · `(expr: UncertaintyExpression, values: Readonly<Record<string, UncertaintyInput>>, sigmas?: Readonly<Record<string, number>>, options?: UncertaintyPropagationOptions): UncertaintyPropagationResult`
+- [`QuadraticIrrationalQ`](../reference/functions/functions/cas/p-q/QuadraticIrrationalQ.md) · function · `(value: AlgebraicInputValue): boolean`
+- [`RadonTransform`](../reference/functions/functions/cas/r/RadonTransform.md) · function · `(expr: string, from: readonly [string, string], to: readonly [string, string]): string`
+- [`rationalExpressionQ`](../reference/functions/functions/cas/r/rationalExpressionQ.md) · function · `(expr: string, vars?: string | readonly string[]): boolean`
 - [`Reals`](functions.md) · constant
-- [`rectangular`](functions.md) · function · `(expr: SymInput): string`
-- [`RecurrenceTable`](functions.md) · function · `(equations: string | readonly string[], functions: string, range: readonly [string, number, number], options?: { exact?: false }): number[]`
-- [`Reduce`](functions.md) · function · `(statements: string | readonly string[], variable: string, options: SymbolicReduceOptions = {}): string`
-- [`reduceDAEIndex`](functions.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): ReducedIndexSystem`
-- [`reduceDAEToODE`](functions.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): DaeToOdeResult`
-- [`reduceDifferentialOrder`](functions.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): ReducedOrderSystem`
-- [`reduceRedundancies`](functions.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): ReducedRedundancies`
-- [`refine`](functions.md) · function · `(expr: string, assumptions?: AssumptionInput, options?: Omit<CasSimplifyOptions, 'assumptions'>): string`
-- [`regionFunction`](functions.md) · function · `(spec: string | ((...coords: number[]) => boolean), vars?: readonly string[]): RegionPredicate`
-- [`ResidueSum`](functions.md) · function · `(f: string | ((z: Complex) => Complex | number), options: ResidueSumOptions = {}): Complex`
-- [`Resolve`](functions.md) · function · `(formula: SymInput, domain: QuantifierDomain = 'Reals'): boolean | string`
-- [`Resultant`](functions.md) · function · `(p: readonly number[] | Float64Array, q: readonly number[] | Float64Array): number`
-- [`RFixedPoints`](functions.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], variable: string): string[][]`
-- [`rhs`](functions.md) · function · `(eq: string): string`
-- [`RootApproximant`](functions.md) · function · `(x: number | string | Complex, maxDegree = 8): AlgebraicRoot`
-- [`RootReduce`](functions.md) · function · `(value: string | number | AlgebraicRoot): AlgebraicRoot`
-- [`Roots`](functions.md) · function · `(equation: string, variable: string, options: RadicalOptions = {}): string`
-- [`RootSum`](functions.md) · function · `(poly: string | number, variable: string, summand: string | number): RootSumResult`
-- [`RSolve`](functions.md) · function · `(equations: string | readonly string[], func: string, variable: string = 'n', initialConditions?: Readonly<Record<number, number>>): RSolveResult`
-- [`RSolveValue`](functions.md) · function · `(equations: string | readonly string[], value: string, n = 'n', initialConditions?: Readonly<Record<number, number>>): string`
-- [`RStabilityConditions`](functions.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], variable: string, point?: ReadonlyArray<string | number>): StabilityCondition[]`
-- [`SemialgebraicComponentInstances`](functions.md) · function · `(formula: SymInput | readonly SymInput[], vars: string | readonly string[]): Array<Record<string, string>>`
-- [`series`](functions.md) · function · `(expr: string, varName: string, x0: f64 | SeriesCenter = 0, n: number = 5, options: SeriesTextOptions = {}): string`
-- [`Series`](functions.md) · function · `(expr: string | number, specs: | readonly [string, SeriesCenter, number] | ReadonlyArray<readonly [string, SeriesCenter, number]>, options: SeriesOptions = {}): SeriesData`
-- [`seriesCoefficient`](functions.md) · function · `(expr: string, varName: string, x0: f64, k: number): f64`
-- [`SeriesCoefficient`](functions.md) · function · `(expr: string | number | SeriesData, spec: readonly [string, SeriesCenter, number | string] | number | string, options: SeriesOptions = {}): string`
+- [`rectangular`](../reference/functions/functions/cas/r/rectangular.md) · function · `(expr: SymInput): string`
+- [`RecurrenceTable`](../reference/functions/functions/cas/r/RecurrenceTable.md) · function · `(equations: string | readonly string[], functions: string, range: readonly [string, number, number], options?: { exact?: false }): number[]`
+- [`Reduce`](../reference/functions/functions/cas/r/Reduce.md) · function · `(statements: string | readonly string[], variable: string, options: SymbolicReduceOptions = {}): string`
+- [`reduceDAEIndex`](../reference/functions/functions/cas/r/reduceDAEIndex.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): ReducedIndexSystem`
+- [`reduceDAEToODE`](../reference/functions/functions/cas/r/reduceDAEToODE.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): DaeToOdeResult`
+- [`reduceDifferentialOrder`](../reference/functions/functions/cas/r/reduceDifferentialOrder.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): ReducedOrderSystem`
+- [`reduceRedundancies`](../reference/functions/functions/cas/r/reduceRedundancies.md) · function · `(equations: string | readonly string[], variables: string | readonly string[], options: DaeOptions = {}): ReducedRedundancies`
+- [`refine`](../reference/functions/functions/cas/r/refine.md) · function · `(expr: string, assumptions?: AssumptionInput, options?: Omit<CasSimplifyOptions, 'assumptions'>): string`
+- [`regionFunction`](../reference/functions/functions/cas/r/regionFunction.md) · function · `(spec: string | ((...coords: number[]) => boolean), vars?: readonly string[]): RegionPredicate`
+- [`ResidueSum`](../reference/functions/functions/cas/r/ResidueSum.md) · function · `(f: string | ((z: Complex) => Complex | number), options: ResidueSumOptions = {}): Complex`
+- [`Resolve`](../reference/functions/functions/cas/r/Resolve.md) · function · `(formula: SymInput, domain: QuantifierDomain = 'Reals'): boolean | string`
+- [`Resultant`](../reference/functions/functions/cas/r/Resultant.md) · function · `(p: readonly number[] | Float64Array, q: readonly number[] | Float64Array): number`
+- [`RFixedPoints`](../reference/functions/functions/cas/r/RFixedPoints.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], variable: string): string[][]`
+- [`rhs`](../reference/functions/functions/cas/r/rhs.md) · function · `(eq: string): string`
+- [`RootApproximant`](../reference/functions/functions/cas/r/RootApproximant.md) · function · `(x: number | string | Complex, maxDegree = 8): AlgebraicRoot`
+- [`RootReduce`](../reference/functions/functions/cas/r/RootReduce.md) · function · `(value: string | number | AlgebraicRoot): AlgebraicRoot`
+- [`Roots`](../reference/functions/functions/cas/r/Roots.md) · function · `(equation: string, variable: string, options: RadicalOptions = {}): string`
+- [`RootSum`](../reference/functions/functions/cas/r/RootSum.md) · function · `(poly: string | number, variable: string, summand: string | number): RootSumResult`
+- [`RSolve`](../reference/functions/functions/cas/r/RSolve.md) · function · `(equations: string | readonly string[], func: string, variable: string = 'n', initialConditions?: Readonly<Record<number, number>>): RSolveResult`
+- [`RSolveValue`](../reference/functions/functions/cas/r/RSolveValue.md) · function · `(equations: string | readonly string[], value: string, n = 'n', initialConditions?: Readonly<Record<number, number>>): string`
+- [`RStabilityConditions`](../reference/functions/functions/cas/r/RStabilityConditions.md) · function · `(equations: string | readonly string[], functions: string | readonly string[], variable: string, point?: ReadonlyArray<string | number>): StabilityCondition[]`
+- [`SemialgebraicComponentInstances`](../reference/functions/functions/cas/s-1/SemialgebraicComponentInstances.md) · function · `(formula: SymInput | readonly SymInput[], vars: string | readonly string[]): Array<Record<string, string>>`
+- [`series`](../reference/functions/functions/cas/s-1/series-2.md) · function · `(expr: string, varName: string, x0: f64 | SeriesCenter = 0, n: number = 5, options: SeriesTextOptions = {}): string`
+- [`Series`](../reference/functions/functions/cas/s-1/Series.md) · function · `(expr: string | number, specs: | readonly [string, SeriesCenter, number] | ReadonlyArray<readonly [string, SeriesCenter, number]>, options: SeriesOptions = {}): SeriesData`
+- [`seriesCoefficient`](../reference/functions/functions/cas/s-1/seriesCoefficient-2.md) · function · `(expr: string, varName: string, x0: f64, k: number): f64`
+- [`SeriesCoefficient`](../reference/functions/functions/cas/s-1/SeriesCoefficient.md) · function · `(expr: string | number | SeriesData, spec: readonly [string, SeriesCenter, number | string] | number | string, options: SeriesOptions = {}): string`
 - [`SeriesData`](functions.md) · class · `new (variable: string, center: SeriesCenter, coefficients: ReadonlyArray<string | number>, nmin: number, nmax: number, den = 1)`
-- [`SeriesNormal`](functions.md) · function · `(series: SeriesData): string`
-- [`simplifyFraction`](functions.md) · function · `(expr: string, options?: SimplifyFractionOptions): string`
-- [`solve`](functions.md) · function · `(equations: readonly string[], unknowns: string | readonly string[], options?: SolveOptions): SystemSolutionRecord[]`
-- [`Solve`](functions.md) · function · `(eqOrSystem: string | readonly string[], vars: string | readonly string[], options?: SymbolicSolveOptions): Array<Record<string, SolveValue>>`
-- [`SolveAlways`](functions.md) · function · `(equations: string | readonly string[], vars: string | readonly string[]): Array<Record<string, string>>`
-- [`solveBlock`](functions.md) · function · `(definition: SolveBlockDefinition): SolveBlock`
-- [`solveExact`](functions.md) · function · `(equation: unknown, varName: string, options: SolveExactOptions = {}): ExactSolution`
-- [`solveRecurrence`](functions.md) · function · `(equations: string | readonly string[], func: string, variable = 'n'): RecurrenceSolution`
-- [`SolveValues`](functions.md) · function · `(eqOrSystem: string | readonly string[], vars: string, options?: SymbolicSolveOptions): SolveValue[]`
-- [`stateSpaceTransform`](functions.md) · function · `(sys: ControlModelInput, transform: ControlMatrixInput | { P: ControlMatrixInput; Q: ControlMatrixInput } | NonlinearTransformation): StateSpaceModel | DescriptorStateSpaceModel | NonlinearStateSpaceModel`
-- [`stateTransformationLinearize`](functions.md) · function · `(sys: ControlModelInput): StateTransformationLinearization`
-- [`strictInequalities`](functions.md) · function · `(expr: string, strict = true): string`
-- [`subexpr`](functions.md) · function · `(expr: string, symbol = 'sigma'): SubexprResult`
-- [`SubresultantPolynomialRemainders`](functions.md) · function · `(p: string | number, q: string | number, variable?: string): string[]`
-- [`SubresultantPolynomials`](functions.md) · function · `(p: string | number, q: string | number, variable?: string): string[]`
-- [`Subresultants`](functions.md) · function · `(p: string | number, q: string | number, variable?: string): string[]`
-- [`subtractSides`](functions.md) · function · `(eq1: string, eq2OrTerm: string): string`
-- [`SumConvergence`](functions.md) · function · `(expr: string, n: string): ConvergenceCondition`
-- [`summation`](functions.md) · function · `(expr: string, varName: string, a: number, b: number): f64`
-- [`SurfaceIntegrate`](functions.md) · function · `(field: SymInput | readonly SymInput[], vars: readonly string[], surface: SurfaceInput): string`
-- [`sym`](functions.md) · function · `(input: string, dims: readonly [number, number]): SymbolicMatrix`
-- [`sym2poly`](functions.md) · function · `(poly: string | number): number[]`
-- [`symbolicEvaluate`](functions.md) · function · `(expression: string, steps: readonly SymbolicStep[] = []): unknown`
-- [`symbolicFourier`](functions.md) · function · `(expr: string, t = 't', w = 'w'): string`
-- [`symbolicIntegral`](functions.md) · function · `(expr: string, variable = 'x', lower?: SymInput, upper?: SymInput): string`
+- [`SeriesNormal`](../reference/functions/functions/cas/s-1/SeriesNormal.md) · function · `(series: SeriesData): string`
+- [`simplifyFraction`](../reference/functions/functions/cas/s-1/simplifyFraction.md) · function · `(expr: string, options?: SimplifyFractionOptions): string`
+- [`solve`](../reference/functions/functions/cas/s-1/solve-2.md) · function · `(equations: readonly string[], unknowns: string | readonly string[], options?: SolveOptions): SystemSolutionRecord[]`
+- [`Solve`](../reference/functions/functions/cas/s-1/Solve.md) · function · `(eqOrSystem: string | readonly string[], vars: string | readonly string[], options?: SymbolicSolveOptions): Array<Record<string, SolveValue>>`
+- [`SolveAlways`](../reference/functions/functions/cas/s-1/SolveAlways.md) · function · `(equations: string | readonly string[], vars: string | readonly string[]): Array<Record<string, string>>`
+- [`solveBlock`](../reference/functions/functions/cas/s-1/solveBlock.md) · function · `(definition: SolveBlockDefinition): SolveBlock`
+- [`solveExact`](../reference/functions/functions/cas/s-1/solveExact.md) · function · `(equation: unknown, varName: string, options: SolveExactOptions = {}): ExactSolution`
+- [`solveRecurrence`](../reference/functions/functions/cas/s-1/solveRecurrence.md) · function · `(equations: string | readonly string[], func: string, variable = 'n'): RecurrenceSolution`
+- [`SolveValues`](../reference/functions/functions/cas/s-1/SolveValues.md) · function · `(eqOrSystem: string | readonly string[], vars: string, options?: SymbolicSolveOptions): SolveValue[]`
+- [`stateSpaceTransform`](../reference/functions/functions/cas/s-1/stateSpaceTransform.md) · function · `(sys: ControlModelInput, transform: ControlMatrixInput | { P: ControlMatrixInput; Q: ControlMatrixInput } | NonlinearTransformation): StateSpaceModel | DescriptorStateSpaceModel | NonlinearStateSpaceModel`
+- [`stateTransformationLinearize`](../reference/functions/functions/cas/s-1/stateTransformationLinearize.md) · function · `(sys: ControlModelInput): StateTransformationLinearization`
+- [`strictInequalities`](../reference/functions/functions/cas/s-1/strictInequalities.md) · function · `(expr: string, strict = true): string`
+- [`subexpr`](../reference/functions/functions/cas/s-1/subexpr.md) · function · `(expr: string, symbol = 'sigma'): SubexprResult`
+- [`SubresultantPolynomialRemainders`](../reference/functions/functions/cas/s-1/SubresultantPolynomialRemainders.md) · function · `(p: string | number, q: string | number, variable?: string): string[]`
+- [`SubresultantPolynomials`](../reference/functions/functions/cas/s-1/SubresultantPolynomials.md) · function · `(p: string | number, q: string | number, variable?: string): string[]`
+- [`Subresultants`](../reference/functions/functions/cas/s-1/Subresultants.md) · function · `(p: string | number, q: string | number, variable?: string): string[]`
+- [`subtractSides`](../reference/functions/functions/cas/s-2/subtractSides.md) · function · `(eq1: string, eq2OrTerm: string): string`
+- [`SumConvergence`](../reference/functions/functions/cas/s-1/SumConvergence.md) · function · `(expr: string, n: string): ConvergenceCondition`
+- [`summation`](../reference/functions/functions/cas/s-2/summation.md) · function · `(expr: string, varName: string, a: number, b: number): f64`
+- [`SurfaceIntegrate`](../reference/functions/functions/cas/s-1/SurfaceIntegrate.md) · function · `(field: SymInput | readonly SymInput[], vars: readonly string[], surface: SurfaceInput): string`
+- [`sym`](../reference/functions/functions/cas/s-2/sym.md) · function · `(input: string, dims: readonly [number, number]): SymbolicMatrix`
+- [`sym2poly`](../reference/functions/functions/cas/s-2/sym2poly.md) · function · `(poly: string | number): number[]`
+- [`symbolicEvaluate`](../reference/functions/functions/cas/s-3/symbolicEvaluate.md) · function · `(expression: string, steps: readonly SymbolicStep[] = []): unknown`
+- [`symbolicFourier`](../reference/functions/functions/cas/s-3/symbolicFourier.md) · function · `(expr: string, t = 't', w = 'w'): string`
+- [`symbolicIntegral`](../reference/functions/functions/cas/s-3/symbolicIntegral.md) · function · `(expr: string, variable = 'x', lower?: SymInput, upper?: SymInput): string`
 - [`SymbolicMatrix`](functions.md) · class · `new (entries: readonly (readonly SymEntryInput[])[])`
-- [`symbolicPrincipalValue`](functions.md) · function · `(expr: SymInput, variable: string, a: SymInput, b: SymInput): string`
-- [`symbolicProd`](functions.md) · function · `(expr: string, variable: string, lower: SymbolicBound, upper: SymbolicBound): string`
-- [`symbolicProduct`](functions.md) · function · `(expr: string, varName: string, a: number, b: number): f64`
-- [`symbolicSum`](functions.md) · function · `(expr: string, variable: string, lower: SymbolicBound, upper: SymbolicBound): string`
-- [`symCat`](functions.md) · function · `(dim: number, ...arrays: unknown[]): unknown[] | SymbolicMatrix`
-- [`symChol`](functions.md) · function · `(A: SymMatrixInput, triangle: 'upper' | 'lower' = 'upper'): string[][]`
-- [`symColspace`](functions.md) · function · `(A: SymMatrixInput): string[][]`
-- [`symCond`](functions.md) · function · `(A: SymMatrixInput, p: 1 | 2 | 'fro' | typeof Infinity = 2): string`
-- [`symCtranspose`](functions.md) · function · `(A: SymMatrixInput): string[][]`
-- [`symCumprod`](functions.md) · function · `(a: CumulativeInput, dim?: 1 | 2, direction: CumulativeDirection = 'forward'): CumulativeResult`
-- [`symCumsum`](functions.md) · function · `(a: CumulativeInput, dim?: 1 | 2, direction: CumulativeDirection = 'forward'): CumulativeResult`
-- [`symDet`](functions.md) · function · `(A: SymMatrixInput): string`
-- [`symDiag`](functions.md) · function · `(v: readonly SymEntryInput[] | SymMatrixInput, k = 0): string[] | string[][]`
-- [`symEig`](functions.md) · function · `(A: SymMatrixInput): SymbolicEigResult`
-- [`symExpm`](functions.md) · function · `(A: SymMatrixInput): string[][]`
+- [`symbolicPrincipalValue`](../reference/functions/functions/cas/s-3/symbolicPrincipalValue.md) · function · `(expr: SymInput, variable: string, a: SymInput, b: SymInput): string`
+- [`symbolicProd`](../reference/functions/functions/cas/s-3/symbolicProd.md) · function · `(expr: string, variable: string, lower: SymbolicBound, upper: SymbolicBound): string`
+- [`symbolicProduct`](../reference/functions/functions/cas/s-3/symbolicProduct.md) · function · `(expr: string, varName: string, a: number, b: number): f64`
+- [`symbolicSum`](../reference/functions/functions/cas/s-3/symbolicSum.md) · function · `(expr: string, variable: string, lower: SymbolicBound, upper: SymbolicBound): string`
+- [`symCat`](../reference/functions/functions/cas/s-2/symCat.md) · function · `(dim: number, ...arrays: unknown[]): unknown[] | SymbolicMatrix`
+- [`symChol`](../reference/functions/functions/cas/s-2/symChol.md) · function · `(A: SymMatrixInput, triangle: 'upper' | 'lower' = 'upper'): string[][]`
+- [`symColspace`](../reference/functions/functions/cas/s-2/symColspace.md) · function · `(A: SymMatrixInput): string[][]`
+- [`symCond`](../reference/functions/functions/cas/s-2/symCond.md) · function · `(A: SymMatrixInput, p: 1 | 2 | 'fro' | typeof Infinity = 2): string`
+- [`symCtranspose`](../reference/functions/functions/cas/s-2/symCtranspose.md) · function · `(A: SymMatrixInput): string[][]`
+- [`symCumprod`](../reference/functions/functions/cas/s-2/symCumprod.md) · function · `(a: CumulativeInput, dim?: 1 | 2, direction: CumulativeDirection = 'forward'): CumulativeResult`
+- [`symCumsum`](../reference/functions/functions/cas/s-2/symCumsum.md) · function · `(a: CumulativeInput, dim?: 1 | 2, direction: CumulativeDirection = 'forward'): CumulativeResult`
+- [`symDet`](../reference/functions/functions/cas/s-2/symDet.md) · function · `(A: SymMatrixInput): string`
+- [`symDiag`](../reference/functions/functions/cas/s-2/symDiag.md) · function · `(v: readonly SymEntryInput[] | SymMatrixInput, k = 0): string[] | string[][]`
+- [`symEig`](../reference/functions/functions/cas/s-2/symEig.md) · function · `(A: SymMatrixInput): SymbolicEigResult`
+- [`symExpm`](../reference/functions/functions/cas/s-2/symExpm.md) · function · `(A: SymMatrixInput): string[][]`
 - [`SymExpr`](functions.md) · class · `new (expr: string)`
 - [`symfalse`](functions.md) · constant
-- [`symfun`](functions.md) · function · `(formula: SymInput, inputs: SymInput | readonly SymInput[], name = 'f'): SymFunction`
+- [`symfun`](../reference/functions/functions/cas/s-3/symfun.md) · function · `(formula: SymInput, inputs: SymInput | readonly SymInput[], name = 'f'): SymFunction`
 - [`SymFunction`](functions.md) · class · `new (fnName: string, params: readonly string[], body?: string)`
-- [`symFunm`](functions.md) · function · `(A: SymMatrixInput, fnName: string): string[][]`
-- [`symfunmatrix`](functions.md) · function · `(formula: SymMatrixOperand, inputs: SymMatrixExpr | readonly SymMatrixExpr[], name = 'f'): SymMatrixFunction`
-- [`symfunmatrix2symfun`](functions.md) · function · `(f: SymMatrixFunction): SymFunction[][]`
-- [`symFunType`](functions.md) · function · `(expr: SymInput): string`
-- [`symIn`](functions.md) · function · `(value: DomainValue, domain: SymbolicDomain | DomainName): boolean | SymExpr`
-- [`symInv`](functions.md) · function · `(A: SymMatrixInput): string[][]`
-- [`symJordan`](functions.md) · function · `(A: SymMatrixInput): SymbolicJordanResult`
-- [`symLinsolve`](functions.md) · function · `(A: ReadonlyArray<ReadonlyArray<string | number>>, b: ReadonlyArray<string | number>): SymbolicLinearSolution`
-- [`symLogm`](functions.md) · function · `(A: SymMatrixInput): string[][]`
-- [`symLu`](functions.md) · function · `(A: SymMatrixInput): SymbolicLuResult`
-- [`symmatrix`](functions.md) · function · `(value: string | SymMatrixInput, size: number | readonly [number, number] = 1): SymMatrixExpr`
-- [`symMatrix`](functions.md) · function · `(entries: SymMatrixInput): SymbolicMatrix`
-- [`symmatrix2sym`](functions.md) · function · `(X: SymMatrixExpr): SymbolicMatrix`
+- [`symFunm`](../reference/functions/functions/cas/s-2/symFunm.md) · function · `(A: SymMatrixInput, fnName: string): string[][]`
+- [`symfunmatrix`](../reference/functions/functions/cas/s-3/symfunmatrix.md) · function · `(formula: SymMatrixOperand, inputs: SymMatrixExpr | readonly SymMatrixExpr[], name = 'f'): SymMatrixFunction`
+- [`symfunmatrix2symfun`](../reference/functions/functions/cas/s-4/symfunmatrix2symfun.md) · function · `(f: SymMatrixFunction): SymFunction[][]`
+- [`symFunType`](../reference/functions/functions/cas/s-2/symFunType.md) · function · `(expr: SymInput): string`
+- [`symIn`](../reference/functions/functions/cas/s-2/symIn.md) · function · `(value: DomainValue, domain: SymbolicDomain | DomainName): boolean | SymExpr`
+- [`symInv`](../reference/functions/functions/cas/s-2/symInv.md) · function · `(A: SymMatrixInput): string[][]`
+- [`symJordan`](../reference/functions/functions/cas/s-2/symJordan.md) · function · `(A: SymMatrixInput): SymbolicJordanResult`
+- [`symLinsolve`](../reference/functions/functions/cas/s-2/symLinsolve.md) · function · `(A: ReadonlyArray<ReadonlyArray<string | number>>, b: ReadonlyArray<string | number>): SymbolicLinearSolution`
+- [`symLogm`](../reference/functions/functions/cas/s-2/symLogm.md) · function · `(A: SymMatrixInput): string[][]`
+- [`symLu`](../reference/functions/functions/cas/s-2/symLu.md) · function · `(A: SymMatrixInput): SymbolicLuResult`
+- [`symmatrix`](../reference/functions/functions/cas/s-4/symmatrix-2.md) · function · `(value: string | SymMatrixInput, size: number | readonly [number, number] = 1): SymMatrixExpr`
+- [`symMatrix`](../reference/functions/functions/cas/s-2/symMatrix.md) · function · `(entries: SymMatrixInput): SymbolicMatrix`
+- [`symmatrix2sym`](../reference/functions/functions/cas/s-4/symmatrix2sym.md) · function · `(X: SymMatrixExpr): SymbolicMatrix`
 - [`SymMatrixExpr`](functions.md) · class · `new (node: MatrixNode, size: readonly [number, number])`
 - [`SymMatrixFunction`](functions.md) · class · `new (name: string, inputs: readonly SymMatrixExpr[], formula: SymMatrixExpr)`
-- [`symMax`](functions.md) · function · `(...args: unknown[]): unknown`
-- [`SymmetricPolynomial`](functions.md) · function · `(k: number, vars: readonly (string | number)[]): string`
-- [`SymmetricReduction`](functions.md) · function · `(f: string | number, vars: readonly string[], names?: readonly string[]): [string, string]`
-- [`symMin`](functions.md) · function · `(...args: unknown[]): unknown`
-- [`symNorm`](functions.md) · function · `(A: SymArrayInput, p: SymNormOrder = 2): string`
-- [`symNthroot`](functions.md) · function · `(x: SymInput, n: number): string`
-- [`symOrth`](functions.md) · function · `(A: SymMatrixInput, options: SymOrthOptions = {}): string[][]`
-- [`symPinv`](functions.md) · function · `(A: SymMatrixInput): string[][]`
-- [`sympref`](functions.md) · function · `(): SymPreferences`
-- [`symprod`](functions.md) · function · `(expr: string, k: string, a?: SumBound, b?: SumBound): string`
-- [`symQr`](functions.md) · function · `(A: SymMatrixInput, size: 'full' | 'econ' = 'full'): SymbolicQrResult`
-- [`symRank`](functions.md) · function · `(A: SymMatrixInput): number`
-- [`symReshape`](functions.md) · function · `(A: SymArrayInput, m: number | null, n: number | null): string[][]`
-- [`symRref`](functions.md) · function · `(A: SymMatrixInput): string[][]`
-- [`syms`](functions.md) · function · `(...specs: string[]): Record<string, SymExpr>`
-- [`symSort`](functions.md) · function · `(A: readonly SymEntryInput[], options?: SymSortOptions): SymSortResult<string[]>`
-- [`symSqrtm`](functions.md) · function · `(A: SymMatrixInput): string[][]`
-- [`symsum`](functions.md) · function · `(expr: string, k: string, a?: SumBound, b?: SumBound): string`
-- [`symSvd`](functions.md) · function · `(A: SymMatrixInput): SymbolicSvdResult`
-- [`symTranspose`](functions.md) · function · `(A: SymArrayInput): string[][]`
-- [`symTril`](functions.md) · function · `(A: SymMatrixInput, k = 0): string[][]`
-- [`symTriu`](functions.md) · function · `(A: SymMatrixInput, k = 0): string[][]`
+- [`symMax`](../reference/functions/functions/cas/s-2/symMax.md) · function · `(...args: unknown[]): unknown`
+- [`SymmetricPolynomial`](../reference/functions/functions/cas/s-1/SymmetricPolynomial.md) · function · `(k: number, vars: readonly (string | number)[]): string`
+- [`SymmetricReduction`](../reference/functions/functions/cas/s-1/SymmetricReduction.md) · function · `(f: string | number, vars: readonly string[], names?: readonly string[]): [string, string]`
+- [`symMin`](../reference/functions/functions/cas/s-3/symMin.md) · function · `(...args: unknown[]): unknown`
+- [`symNorm`](../reference/functions/functions/cas/s-3/symNorm.md) · function · `(A: SymArrayInput, p: SymNormOrder = 2): string`
+- [`symNthroot`](../reference/functions/functions/cas/s-3/symNthroot.md) · function · `(x: SymInput, n: number): string`
+- [`symOrth`](../reference/functions/functions/cas/s-3/symOrth.md) · function · `(A: SymMatrixInput, options: SymOrthOptions = {}): string[][]`
+- [`symPinv`](../reference/functions/functions/cas/s-3/symPinv.md) · function · `(A: SymMatrixInput): string[][]`
+- [`sympref`](../reference/functions/functions/cas/s-4/sympref.md) · function · `(): SymPreferences`
+- [`symprod`](../reference/functions/functions/cas/s-4/symprod.md) · function · `(expr: string, k: string, a?: SumBound, b?: SumBound): string`
+- [`symQr`](../reference/functions/functions/cas/s-3/symQr.md) · function · `(A: SymMatrixInput, size: 'full' | 'econ' = 'full'): SymbolicQrResult`
+- [`symRank`](../reference/functions/functions/cas/s-3/symRank.md) · function · `(A: SymMatrixInput): number`
+- [`symReshape`](../reference/functions/functions/cas/s-3/symReshape.md) · function · `(A: SymArrayInput, m: number | null, n: number | null): string[][]`
+- [`symRref`](../reference/functions/functions/cas/s-3/symRref.md) · function · `(A: SymMatrixInput): string[][]`
+- [`syms`](../reference/functions/functions/cas/s-4/syms.md) · function · `(...specs: string[]): Record<string, SymExpr>`
+- [`symSort`](../reference/functions/functions/cas/s-3/symSort.md) · function · `(A: readonly SymEntryInput[], options?: SymSortOptions): SymSortResult<string[]>`
+- [`symSqrtm`](../reference/functions/functions/cas/s-3/symSqrtm.md) · function · `(A: SymMatrixInput): string[][]`
+- [`symsum`](../reference/functions/functions/cas/s-4/symsum.md) · function · `(expr: string, k: string, a?: SumBound, b?: SumBound): string`
+- [`symSvd`](../reference/functions/functions/cas/s-3/symSvd.md) · function · `(A: SymMatrixInput): SymbolicSvdResult`
+- [`symTranspose`](../reference/functions/functions/cas/s-3/symTranspose.md) · function · `(A: SymArrayInput): string[][]`
+- [`symTril`](../reference/functions/functions/cas/s-3/symTril.md) · function · `(A: SymMatrixInput, k = 0): string[][]`
+- [`symTriu`](../reference/functions/functions/cas/s-3/symTriu.md) · function · `(A: SymMatrixInput, k = 0): string[][]`
 - [`symtrue`](functions.md) · constant
-- [`symVertcat`](functions.md) · function · `(...matrices: SymArrayInput[]): string[][]`
-- [`systemsModelLinearity`](functions.md) · function · `(sys: ControlModelInput | DelayStateSpaceModel | DescriptorStateSpaceModel): ModelLinearity`
-- [`systemsModelVectorRelativeOrders`](functions.md) · function · `(sys: ControlModelInput): number[]`
-- [`taylor`](functions.md) · function · `(expr: string, varName: string, x0: f64 | SeriesCenter = 0, n: number = 5, options: SeriesTextOptions = {}): string`
-- [`ToFiniteField`](functions.md) · function · `(value: FiniteFieldSource, field: FiniteFieldObject, variable?: string): FiniteFieldValue`
-- [`ToNumberField`](functions.md) · function · `(values: AlgebraicInputValue, theta?: AlgebraicInputValue): NumberFieldElement`
-- [`toRadicals`](functions.md) · function · `(expr: string): string[]`
-- [`ToRadicals`](functions.md) · function · `(input: AlgebraicRoot, options?: RadicalOptions): string`
-- [`TransformedField`](functions.md) · function · `(from: FieldChart, to: FieldChart, field: readonly SymInput[], fromVars: readonly string[], toVars: readonly string[]): string[]`
-- [`TruncateSum`](functions.md) · function · `(expr: string, n: number): string`
-- [`UnilateralConvolve`](functions.md) · function · `(f: string, g: string, x: string, y: string): string`
-- [`UnilateralDiscreteConvolve`](functions.md) · function · `(f: string, g: string, n: string, m: string): string`
-- [`UnitStep`](functions.md) · function · `(...x: number[]): number`
-- [`vectorPotential`](functions.md) · function · `(field: readonly SymInput[], vars: readonly string[]): [string, string, string] | null`
-- [`Volume`](functions.md) · function · `(region: ParametricSolid): string`
-- [`vpa`](functions.md) · function · `(expr: SymbolicMatrix | readonly (readonly SymInput[])[], digits?: number): string[][]`
-- [`vpaintegral`](functions.md) · function · `(f: SymInput, variable: string, from: SymInput, to: SymInput, options: VpaIntegralOptions = {}): string`
-- [`vpasum`](functions.md) · function · `(f: SymInput, variable: string, from: SymInput, to: SymInput, options: VpaOptions = {}): string`
-- [`worksheet`](functions.md) · function · `(options: WorksheetHostOptions = {}): Worksheet`
-- [`Wronskian`](functions.md) · function · `(funcs: ReadonlyArray<string | ParsedNode>, variable: string, options?: WronskianOptions & { at?: undefined }): string`
-- [`ztrans`](functions.md) · function · `(expr: string, n = 'n', z = 'z'): string`
-- [`zTransform`](functions.md) · function · `(expr: string, n: string, z: string): string`
-- [`ZTransform`](functions.md) · function · `(expr: string, n: string, z: string): string`
+- [`symVertcat`](../reference/functions/functions/cas/s-3/symVertcat.md) · function · `(...matrices: SymArrayInput[]): string[][]`
+- [`systemsModelLinearity`](../reference/functions/functions/cas/s-4/systemsModelLinearity.md) · function · `(sys: ControlModelInput | DelayStateSpaceModel | DescriptorStateSpaceModel): ModelLinearity`
+- [`systemsModelVectorRelativeOrders`](../reference/functions/functions/cas/s-4/systemsModelVectorRelativeOrders.md) · function · `(sys: ControlModelInput): number[]`
+- [`taylor`](../reference/functions/functions/cas/t-z/taylor.md) · function · `(expr: string, varName: string, x0: f64 | SeriesCenter = 0, n: number = 5, options: SeriesTextOptions = {}): string`
+- [`ToFiniteField`](../reference/functions/functions/cas/t-z/ToFiniteField.md) · function · `(value: FiniteFieldSource, field: FiniteFieldObject, variable?: string): FiniteFieldValue`
+- [`ToNumberField`](../reference/functions/functions/cas/t-z/ToNumberField.md) · function · `(values: AlgebraicInputValue, theta?: AlgebraicInputValue): NumberFieldElement`
+- [`toRadicals`](../reference/functions/functions/cas/t-z/toRadicals-2.md) · function · `(expr: string): string[]`
+- [`ToRadicals`](../reference/functions/functions/cas/t-z/ToRadicals.md) · function · `(input: AlgebraicRoot, options?: RadicalOptions): string`
+- [`TransformedField`](../reference/functions/functions/cas/t-z/TransformedField.md) · function · `(from: FieldChart, to: FieldChart, field: readonly SymInput[], fromVars: readonly string[], toVars: readonly string[]): string[]`
+- [`TruncateSum`](../reference/functions/functions/cas/t-z/TruncateSum.md) · function · `(expr: string, n: number): string`
+- [`UnilateralConvolve`](../reference/functions/functions/cas/t-z/UnilateralConvolve.md) · function · `(f: string, g: string, x: string, y: string): string`
+- [`UnilateralDiscreteConvolve`](../reference/functions/functions/cas/t-z/UnilateralDiscreteConvolve.md) · function · `(f: string, g: string, n: string, m: string): string`
+- [`UnitStep`](../reference/functions/functions/cas/t-z/UnitStep.md) · function · `(...x: number[]): number`
+- [`vectorPotential`](../reference/functions/functions/cas/t-z/vectorPotential.md) · function · `(field: readonly SymInput[], vars: readonly string[]): [string, string, string] | null`
+- [`Volume`](../reference/functions/functions/cas/t-z/Volume.md) · function · `(region: ParametricSolid): string`
+- [`vpa`](../reference/functions/functions/cas/t-z/vpa.md) · function · `(expr: SymbolicMatrix | readonly (readonly SymInput[])[], digits?: number): string[][]`
+- [`vpaintegral`](../reference/functions/functions/cas/t-z/vpaintegral.md) · function · `(f: SymInput, variable: string, from: SymInput, to: SymInput, options: VpaIntegralOptions = {}): string`
+- [`vpasum`](../reference/functions/functions/cas/t-z/vpasum.md) · function · `(f: SymInput, variable: string, from: SymInput, to: SymInput, options: VpaOptions = {}): string`
+- [`worksheet`](../reference/functions/functions/cas/t-z/worksheet.md) · function · `(options: WorksheetHostOptions = {}): Worksheet`
+- [`Wronskian`](../reference/functions/functions/cas/t-z/Wronskian.md) · function · `(funcs: ReadonlyArray<string | ParsedNode>, variable: string, options?: WronskianOptions & { at?: undefined }): string`
+- [`ztrans`](../reference/functions/functions/cas/t-z/ztrans.md) · function · `(expr: string, n = 'n', z = 'z'): string`
+- [`zTransform`](../reference/functions/functions/cas/t-z/zTransform-2.md) · function · `(expr: string, n: string, z: string): string`
+- [`ZTransform`](../reference/functions/functions/cas/t-z/ZTransform.md) · function · `(expr: string, n: string, z: string): string`
 
 ### collections (1)
 
@@ -7680,7 +7680,7 @@ Root exports: 471. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 - [`chol`](matrix.md) · alias · `(A: DenseMatrix, triangle?: 'upper' | 'lower'): DenseMatrix`
 - [`eig`](matrix.md) · alias · `(A: readonly (readonly number[])[] | DenseMatrix, options?: Parameters<typeof matrixEig>[1]): ReturnType<typeof matrixEig>`
-- [`lu`](matrix.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): ReturnType<typeof matrixLu>`
+- [`lu`](../reference/functions/functions/cas/j-l/lu.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): ReturnType<typeof matrixLu>`
 - [`mpower`](matrix.md) · alias · `(a: unknown, p: unknown): unknown`
 
 ### factories (11)
@@ -8168,9 +8168,9 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### cas (3)
 
-- [`all`](tensor.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
-- [`any`](tensor.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
-- [`isinf`](tensor.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue): boolean`
+- [`all`](../reference/functions/functions/cas/a-1/all.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
+- [`any`](../reference/functions/functions/cas/a-1/any.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
+- [`isinf`](../reference/functions/functions/cas/i-2/isinf.md) · function · `(x: number | boolean | bigint | Complex | BigNumber | Fraction | SymValue): boolean`
 
 ### operations (25)
 
@@ -8253,7 +8253,7 @@ Root exports: 10. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### cas (1)
 
-- [`jacobian`](autograd.md) · function · `(exprs: VectorField, vars: number[]): f64[][]`
+- [`jacobian`](../reference/functions/functions/cas/j-l/jacobian.md) · function · `(exprs: VectorField, vars: number[]): f64[][]`
 
 ### factories (1)
 
@@ -8987,7 +8987,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 
 ### cas (1)
 
-- [`all`](compat.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
+- [`all`](../reference/functions/functions/cas/a-1/all.md) · function · `(a: ArrayOpsInput, axis?: number | readonly number[] | null | 'all' | ArrayReductionOptions, options?: ArrayReductionOptions): boolean | NestedValues<boolean>`
 
 ### collections (1)
 
@@ -12142,7 +12142,7 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 - [`chol`](linalg.md) · alias · `(A: DenseMatrix, triangle?: 'upper' | 'lower'): DenseMatrix`
 - [`eig`](linalg.md) · alias · `(A: readonly (readonly number[])[] | DenseMatrix, options?: Parameters<typeof matrixEig>[1]): ReturnType<typeof matrixEig>`
-- [`lu`](linalg.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): ReturnType<typeof matrixLu>`
+- [`lu`](../reference/functions/functions/cas/j-l/lu.md) · function · `(A: readonly (readonly number[])[] | DenseMatrix): ReturnType<typeof matrixLu>`
 - [`mpower`](linalg.md) · alias · `(a: unknown, p: unknown): unknown`
 
 ### factories (1)
