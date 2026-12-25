@@ -18,3 +18,22 @@ mapdomain(x: SeriesOperand, from: SeriesDomain, to: SeriesDomain): SeriesValue |
 
 **See Also:** [`getdomain`](../g/getdomain.md) · [`mapparms`](mapparms.md)
 <!-- END GENERATED -->
+
+Map point lists from one interval to another (affine, like `numpy.polynomial` mapdomain).
+
+## Details
+
+- `x` — Points to map.
+- `source`, `target` — The two intervals.
+
+## Examples
+
+### Basic Examples
+
+```ts
+mapdomain([0, 1], [0, 1], [10, 20]); // => [10, 20]
+```
+
+## See Also
+
+[`mapparms`](mapparms.md) gives the affine parameters.

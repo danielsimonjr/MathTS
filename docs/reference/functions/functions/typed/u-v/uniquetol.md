@@ -16,3 +16,21 @@ uniquetol(a: SortableOrScalarInput, tolOrOptions?: number | UniquetolOptions, op
 
 **See Also:** [`unique`](unique.md) · [`uniqueAll`](uniqueAll.md) · [`uniqueCounts`](uniqueCounts.md) · [`uniqueInverse`](uniqueInverse.md) · [`uniqueValues`](uniqueValues.md)
 <!-- END GENERATED -->
+
+Unique elements within a tolerance (MATLAB [`uniquetol`](uniquetol.md)).
+
+## Details
+
+- `A`, `tol` — Array and comparison tolerance.
+
+## Examples
+
+### Basic Examples
+
+```ts
+uniquetol([1, 1.0000001, 2], 1e-9); // => [1, 1.0000001, 2]
+```
+
+## See Also
+
+[`unique`](unique.md) is exact.

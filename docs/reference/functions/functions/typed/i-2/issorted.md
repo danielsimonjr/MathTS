@@ -16,3 +16,22 @@ issorted(a: SortableInput, directionOrAxis?: IssortedDirection | number | Issort
 
 **See Also:** [`csort`](../c-4/csort.md) · [`issortedrows`](issortedrows.md) · [`order`](../o/order.md) · [`reverse`](../r-1/reverse.md) · [`rsort`](../r-2/rsort.md) · [`sortrows`](../s-2/sortrows.md)
 <!-- END GENERATED -->
+
+Whether a vector is sorted ascending.
+
+## Details
+
+- `a` — 1-D vector.
+
+## Examples
+
+### Basic Examples
+
+```ts
+issorted([1, 2, 3]); // => true
+issorted([2, 1]); // => false
+```
+
+## See Also
+
+[`issortedrows`](issortedrows.md) checks rows.

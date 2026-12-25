@@ -16,3 +16,21 @@ intersect1d(ar1: SortableOrScalarInput, ar2: SortableOrScalarInput, options?: In
 
 **See Also:** [`intersectSet`](intersectSet.md) · [`isin`](../i-2/isin.md) · [`ismember`](../i-2/ismember.md) · [`ismembertol`](../i-2/ismembertol.md) · [`setdiff`](../s-1/setdiff.md) · [`setxor`](../s-1/setxor.md) · [`union`](../u-v/union.md) · [`union1d`](../u-v/union1d.md)
 <!-- END GENERATED -->
+
+Sorted common elements of two arrays (`numpy.intersect1d`).
+
+## Details
+
+- `a`, `b` — Input arrays.
+
+## Examples
+
+### Basic Examples
+
+```ts
+intersect1d([1, 2, 3], [2, 3, 4]); // => [2, 3]
+```
+
+## See Also
+
+[`union1d`](../u-v/union1d.md) and [`setdiff`](../s-1/setdiff.md).

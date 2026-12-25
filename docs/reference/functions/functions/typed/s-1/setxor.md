@@ -16,3 +16,21 @@ setxor(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: Uniqu
 
 **See Also:** [`intersect1d`](../i-1/intersect1d.md) · [`intersectSet`](../i-1/intersectSet.md) · [`isin`](../i-2/isin.md) · [`ismember`](../i-2/ismember.md) · [`ismembertol`](../i-2/ismembertol.md) · [`setdiff`](setdiff.md) · [`union`](../u-v/union.md) · [`union1d`](../u-v/union1d.md)
 <!-- END GENERATED -->
+
+Sorted symmetric difference of two arrays (`numpy.setxor1d`).
+
+## Details
+
+- `a`, `b` — Input arrays.
+
+## Examples
+
+### Basic Examples
+
+```ts
+setxor([1, 2], [2, 3]); // => [1, 3]
+```
+
+## See Also
+
+[`setdiff`](setdiff.md).

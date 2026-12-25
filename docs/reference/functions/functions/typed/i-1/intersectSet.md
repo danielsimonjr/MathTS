@@ -16,3 +16,21 @@ intersectSet(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?:
 
 **See Also:** [`intersect1d`](intersect1d.md) · [`isin`](../i-2/isin.md) · [`ismember`](../i-2/ismember.md) · [`ismembertol`](../i-2/ismembertol.md) · [`setdiff`](../s-1/setdiff.md) · [`setxor`](../s-1/setxor.md) · [`union`](../u-v/union.md) · [`union1d`](../u-v/union1d.md)
 <!-- END GENERATED -->
+
+Set intersection of two arrays.
+
+## Details
+
+- `a`, `b` — Input arrays.
+
+## Examples
+
+### Basic Examples
+
+```ts
+intersectSet([1, 2, 3], [2, 3, 4]); // => [2, 3]
+```
+
+## See Also
+
+[`intersect1d`](intersect1d.md).

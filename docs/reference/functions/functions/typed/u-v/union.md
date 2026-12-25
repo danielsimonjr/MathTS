@@ -16,3 +16,21 @@ union(a: SortableOrScalarInput, b: SortableOrScalarInput, flagOrOptions?: Unique
 
 **See Also:** [`intersect1d`](../i-1/intersect1d.md) · [`intersectSet`](../i-1/intersectSet.md) · [`isin`](../i-2/isin.md) · [`ismember`](../i-2/ismember.md) · [`ismembertol`](../i-2/ismembertol.md) · [`setdiff`](../s-1/setdiff.md) · [`setxor`](../s-1/setxor.md) · [`union1d`](union1d.md)
 <!-- END GENERATED -->
+
+Sorted union of two arrays.
+
+## Details
+
+- `a`, `b` — Input arrays.
+
+## Examples
+
+### Basic Examples
+
+```ts
+union([1, 2], [2, 3]); // => [1, 2, 3]
+```
+
+## See Also
+
+[`union1d`](union1d.md).

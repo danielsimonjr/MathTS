@@ -16,3 +16,22 @@ partitionArray(a: SortableInput, kth: number | readonly number[] | NumericTypedA
 
 **See Also:** [`lexsort`](../l-3/lexsort.md) · [`sortArray`](../s-2/sortArray.md)
 <!-- END GENERATED -->
+
+Partition an array around a pivot value (`numpy.partition`-style).
+
+## Details
+
+- `a` — 1-D array.
+- `k` — Pivot rank; entries left of it are smaller, right of it larger.
+
+## Examples
+
+### Basic Examples
+
+```ts
+partitionArray([3, 1, 2, 4], 1); // => [1, 2, 3, 4]
+```
+
+## See Also
+
+`sortArray` fully sorts.

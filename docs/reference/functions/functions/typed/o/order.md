@@ -16,3 +16,21 @@ order(v: SortableInput, options?: MathcadIndexOptions): number[]
 
 **See Also:** [`csort`](../c-4/csort.md) · [`issorted`](../i-2/issorted.md) · [`issortedrows`](../i-2/issortedrows.md) · [`reverse`](../r-1/reverse.md) · [`rsort`](../r-2/rsort.md) · [`sortrows`](../s-2/sortrows.md)
 <!-- END GENERATED -->
+
+Index permutation that sorts a vector ascending.
+
+## Details
+
+- `a` — 1-D vector.
+
+## Examples
+
+### Basic Examples
+
+```ts
+order([3, 1, 2]); // => [1, 2, 0]
+```
+
+## See Also
+
+`sortArray` sorts the values.

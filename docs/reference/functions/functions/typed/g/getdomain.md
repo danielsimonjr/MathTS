@@ -16,3 +16,22 @@ getdomain(x: RealVectorInput): [number, number]
 
 **See Also:** [`mapdomain`](../m-1/mapdomain.md) · [`mapparms`](../m-1/mapparms.md)
 <!-- END GENERATED -->
+
+Default domain of a series operation in a family.
+
+## Details
+
+- `x` — Sample points.
+- `func` — Function name that defines the family.
+
+## Examples
+
+### Basic Examples
+
+```ts
+getdomain([1, 2, 3], 'polyval'); // => [1, 3]
+```
+
+## See Also
+
+[`mapdomain`](../m-1/mapdomain.md) maps between two intervals.

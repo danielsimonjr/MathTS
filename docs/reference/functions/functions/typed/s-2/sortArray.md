@@ -16,3 +16,23 @@ sortArray(a: SortableInput, axisOrOptions?: number | null | ArraySortDirection |
 
 **See Also:** [`lexsort`](../l-3/lexsort.md) · [`partitionArray`](../p-1/partitionArray.md)
 <!-- END GENERATED -->
+
+Sort a 1-D array, ascending by default or descending with the direction flag.
+
+## Details
+
+- `a` — 1-D array.
+- `direction` — `'asc'` (default) or `'desc'`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sortArray([3, 1, 2]); // => [1, 2, 3]
+sortArray([3, 1, 2], 'desc'); // => [3, 2, 1]
+```
+
+## See Also
+
+[`order`](../o/order.md) returns positions, [`sortrows`](sortrows.md) handles rows.
