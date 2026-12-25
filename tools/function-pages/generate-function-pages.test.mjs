@@ -180,20 +180,18 @@ test('selectedFunctions covers every category with the committed inventory count
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
   ok(
-    functions.every(
-      (r) =>
-        r.classification === 'function'
-          ? r.surfaces.functionsExport === true ||
-            (r.surfaces.packageRoot === true &&
-              PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))
-          : r.surfaces.packageRoot === true &&
-            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)
+    functions.every((r) =>
+      r.classification === 'function'
+        ? r.surfaces.functionsExport === true ||
+          (r.surfaces.packageRoot === true &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))
+        : r.surfaces.packageRoot === true &&
+          PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)
     )
   );
   ok(
     functions.every((r) => r.surfaces.functionsExport || r.surfaces.packageRoot),
     'every selected record carries a pageable surface'
-
   );
 });
 
@@ -617,7 +615,7 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'core/numeric',
     'core/typed-function',
     'core/types',
-    'gpu/(root)'
+    'gpu/(root)',
   ]);
   for (const pair of PACKAGE_ROOT_PAGED_CATEGORIES) ok(CATEGORIES.includes(pair), pair);
 });
