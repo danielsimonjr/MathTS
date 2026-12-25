@@ -4775,600 +4775,600 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### signal (594)
 
-- [`ac2poly`](functions.md) · function · `(r: SignalInput): LpcResult`
-- [`ac2rc`](functions.md) · function · `(r: SignalInput): ReflectionResult`
-- [`alignsignals`](functions.md) · function · `(x: SignalInput, y: SignalInput, opts?: AlignsignalsOptions): AlignsignalsResult`
-- [`allpass2wdf`](functions.md) · function · `(a: readonly number[]): number[]`
-- [`allpassbpc2bpc`](functions.md) · function · `(wo: readonly number[], wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2bp`](functions.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping`
-- [`allpasslp2bpc`](functions.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2bs`](functions.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping`
-- [`allpasslp2bsc`](functions.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2hp`](functions.md) · function · `(wo: number, wt: number): AllpassMapping`
-- [`allpasslp2lp`](functions.md) · function · `(wo: number, wt: number): AllpassMapping`
-- [`allpasslp2mb`](functions.md) · function · `(wo: number, wt: readonly number[], pass: MappingBand = 'pass'): AllpassMapping`
-- [`allpasslp2mbc`](functions.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2xc`](functions.md) · function · `(wo: readonly number[], wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2xn`](functions.md) · function · `(wo: readonly number[], wt: readonly number[], pass?: MappingBand): AllpassMapping`
-- [`allpassrateup`](functions.md) · function · `(n: number): AllpassMapping`
-- [`allpassshift`](functions.md) · function · `(wo: number, wt: number): AllpassMapping`
-- [`allpassshiftc`](functions.md) · function · `(wo: number, wt: number): AllpassMapping<Complex>`
-- [`arburg`](functions.md) · function · `(x: SignalInput, p: number): ArModel`
-- [`arcov`](functions.md) · function · `(x: SignalInput, p: number): LpcResult`
-- [`argrelextrema`](functions.md) · function · `(data: SignalInput, comparator: (a: number, b: number) => boolean, opts?: ArgrelOptions): number[]`
-- [`argrelmax`](functions.md) · function · `(data: SignalInput, opts?: ArgrelOptions): number[]`
-- [`argrelmin`](functions.md) · function · `(data: SignalInput, opts?: ArgrelOptions): number[]`
-- [`armcov`](functions.md) · function · `(x: SignalInput, p: number): LpcResult`
-- [`aryule`](functions.md) · function · `(x: SignalInput, p: number): ArModel`
-- [`bandpass`](functions.md) · function · `(x: Vec, fpass: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
-- [`bandpassEnvelope`](functions.md) · function · `(z: SignalInput, opts?: BandpassEnvelopeOptions): BandpassEnvelopeResult<number>`
-- [`bandpower`](functions.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): number`
-- [`bandstop`](functions.md) · function · `(x: Vec, fstop: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
-- [`bandStopObj`](functions.md) · function · `(wp: number, ind: 0 | 1, passb: RealVec, stopb: RealVec, gpass: number, gstop: number, type: BandStopFamily): number`
-- [`barthann`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`barthannwin`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`bartlettHannWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`BattleLemarieWavelet`](functions.md) · function · `(n = 3, limit = 10): Wavelet`
-- [`bessel`](functions.md) · function · `(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`besselap`](functions.md) · function · `(N: number, norm: BesselNorm = 'phase'): ZpkFilter`
-- [`besself`](functions.md) · function · `(N: number, Wo: number | readonly number[], btype?: FilterBtype | string, opts?: Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }): BaFilter`
-- [`BesselFilterModel`](functions.md) · function · `(N: number, wn: number | readonly number[] = 1, opts?: { btype?: FilterBtype | string; norm?: BesselNorm }): BesselFilterModelResult`
-- [`BilateralFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, r: number, mu: number, opts?: BilateralFilterOptions): number[]`
-- [`bilinear`](functions.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix, fs: number, fpOrOpts?: number | BilinearOptions): BaFilter`
-- [`bilinearZpk`](functions.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, fs: number, fp?: number): AnalogProto`
-- [`binaryReadList`](functions.md) · function · `(bytes: Uint8Array | ArrayBuffer | readonly number[], type: 'Character8', opts?: BinaryReadOptions): string[]`
-- [`BiorthogonalSplineWavelet`](functions.md) · function · `(n = 4, m = 2): Wavelet`
-- [`BiquadraticFilterModel`](functions.md) · function · `(spec: | readonly [omega: number, q: number] | readonly [type: BiquadraticType, params: readonly [number, number]] | readonly [type: BiquadraticGainType, params: readonly [number, number], gain: number]): BiquadraticFilterModelResult`
-- [`bitrevorder`](functions.md) · function · `<T>(x: readonly T[]): T[]`
-- [`blackmanHarrisWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`blackmanNuttallWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`bohmanWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`buffer`](functions.md) · function · `(x: RealSeq, n: number, p: number = 0, opt?: 'nodelay' | RealSeq | number): BufferResult`
-- [`burg`](functions.md) · function · `(v: SignalInput, n: number): number[]`
-- [`buttap`](functions.md) · function · `(N: number): ZpkFilter`
-- [`butter`](functions.md) · function · `(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`buttord`](functions.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
-- [`ca2tf`](functions.md) · function · `(d1: CoefficientInput, d2: CoefficientInput, beta?: ComplexRootInput | CoupledPhase): CoupledTransfer`
-- [`cascade`](functions.md) · function · `(...args: [...DigitalFilter[], DigitalFilter | CascadeOptions]): DigitalFilter`
-- [`cauchyWindow`](functions.md) · function · `(n: number, alpha: number = 3, opts?: WindowOptions): number[]`
-- [`cceps`](functions.md) · function · `(x: unknown, n?: number): CcepsResult`
-- [`ccepstrum`](functions.md) · function · `(A: readonly number[] | Float64Array): number[]`
-- [`cconv`](functions.md) · function · `(a: unknown, b: unknown, n?: number): number[]`
-- [`CDFWavelet`](functions.md) · function · `(type: '9/7' | '5/3' = '9/7'): Wavelet`
-- [`Cepstrogram`](functions.md) · function · `(data: unknown, options: CepstrogramPlotOptions = {}): CepstrogramResult`
-- [`cepstrogramArray`](functions.md) · function · `(data: unknown, opts?: CepstrogramOptions): number[][]`
-- [`cepstrum`](functions.md) · function · `(v: readonly number[] | Float64Array): number[]`
-- [`cepstrumArray`](functions.md) · function · `(x: unknown, kind: CepstrumKind = 'power'): number[]`
-- [`cfirpm`](functions.md) · function · `(n: number, f: RealVec, a: readonly CfirpmAmpEntry[] | ((freqs: number[]) => readonly CfirpmAmpEntry[]), w?: RealVec, sym?: CfirpmSymmetry): number[] | Complex[]`
-- [`cheb1ap`](functions.md) · function · `(N: number, rp: number): ZpkFilter`
-- [`cheb1ord`](functions.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
-- [`cheb2ap`](functions.md) · function · `(N: number, rs: number): ZpkFilter`
-- [`cheb2ord`](functions.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
-- [`chebwin`](functions.md) · function · `(n: number, at: number = 100, opts?: WindowOptions): number[]`
-- [`cheby`](functions.md) · function · `<O extends 'matrix' | 'ba' | 'zpk' = 'matrix'>(n: number, ripple: number, opts?: MathcadChebyOptions<O>): MathcadIirResult<O>`
-- [`cheby1`](functions.md) · function · `(N: number, rp: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`cheby2`](functions.md) · function · `(N: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`checkCOLA`](functions.md) · function · `(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean`
-- [`checkNOLA`](functions.md) · function · `(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean`
-- [`chirp`](functions.md) · function · `(samples: Vec, f0: number, t1: number, f1: number, opts?: ChirpOptions): number[]`
+- [`ac2poly`](../reference/functions/functions/signal/a/ac2poly.md) · function · `(r: SignalInput): LpcResult`
+- [`ac2rc`](../reference/functions/functions/signal/a/ac2rc.md) · function · `(r: SignalInput): ReflectionResult`
+- [`alignsignals`](../reference/functions/functions/signal/a/alignsignals.md) · function · `(x: SignalInput, y: SignalInput, opts?: AlignsignalsOptions): AlignsignalsResult`
+- [`allpass2wdf`](../reference/functions/functions/signal/a/allpass2wdf.md) · function · `(a: readonly number[]): number[]`
+- [`allpassbpc2bpc`](../reference/functions/functions/signal/a/allpassbpc2bpc.md) · function · `(wo: readonly number[], wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2bp`](../reference/functions/functions/signal/a/allpasslp2bp.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping`
+- [`allpasslp2bpc`](../reference/functions/functions/signal/a/allpasslp2bpc.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2bs`](../reference/functions/functions/signal/a/allpasslp2bs.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping`
+- [`allpasslp2bsc`](../reference/functions/functions/signal/a/allpasslp2bsc.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2hp`](../reference/functions/functions/signal/a/allpasslp2hp.md) · function · `(wo: number, wt: number): AllpassMapping`
+- [`allpasslp2lp`](../reference/functions/functions/signal/a/allpasslp2lp.md) · function · `(wo: number, wt: number): AllpassMapping`
+- [`allpasslp2mb`](../reference/functions/functions/signal/a/allpasslp2mb.md) · function · `(wo: number, wt: readonly number[], pass: MappingBand = 'pass'): AllpassMapping`
+- [`allpasslp2mbc`](../reference/functions/functions/signal/a/allpasslp2mbc.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2xc`](../reference/functions/functions/signal/a/allpasslp2xc.md) · function · `(wo: readonly number[], wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2xn`](../reference/functions/functions/signal/a/allpasslp2xn.md) · function · `(wo: readonly number[], wt: readonly number[], pass?: MappingBand): AllpassMapping`
+- [`allpassrateup`](../reference/functions/functions/signal/a/allpassrateup.md) · function · `(n: number): AllpassMapping`
+- [`allpassshift`](../reference/functions/functions/signal/a/allpassshift.md) · function · `(wo: number, wt: number): AllpassMapping`
+- [`allpassshiftc`](../reference/functions/functions/signal/a/allpassshiftc.md) · function · `(wo: number, wt: number): AllpassMapping<Complex>`
+- [`arburg`](../reference/functions/functions/signal/a/arburg.md) · function · `(x: SignalInput, p: number): ArModel`
+- [`arcov`](../reference/functions/functions/signal/a/arcov.md) · function · `(x: SignalInput, p: number): LpcResult`
+- [`argrelextrema`](../reference/functions/functions/signal/a/argrelextrema.md) · function · `(data: SignalInput, comparator: (a: number, b: number) => boolean, opts?: ArgrelOptions): number[]`
+- [`argrelmax`](../reference/functions/functions/signal/a/argrelmax.md) · function · `(data: SignalInput, opts?: ArgrelOptions): number[]`
+- [`argrelmin`](../reference/functions/functions/signal/a/argrelmin.md) · function · `(data: SignalInput, opts?: ArgrelOptions): number[]`
+- [`armcov`](../reference/functions/functions/signal/a/armcov.md) · function · `(x: SignalInput, p: number): LpcResult`
+- [`aryule`](../reference/functions/functions/signal/a/aryule.md) · function · `(x: SignalInput, p: number): ArModel`
+- [`bandpass`](../reference/functions/functions/signal/b-1/bandpass.md) · function · `(x: Vec, fpass: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
+- [`bandpassEnvelope`](../reference/functions/functions/signal/b-1/bandpassEnvelope.md) · function · `(z: SignalInput, opts?: BandpassEnvelopeOptions): BandpassEnvelopeResult<number>`
+- [`bandpower`](../reference/functions/functions/signal/b-1/bandpower.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): number`
+- [`bandstop`](../reference/functions/functions/signal/b-1/bandstop.md) · function · `(x: Vec, fstop: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
+- [`bandStopObj`](../reference/functions/functions/signal/b-1/bandStopObj.md) · function · `(wp: number, ind: 0 | 1, passb: RealVec, stopb: RealVec, gpass: number, gstop: number, type: BandStopFamily): number`
+- [`barthann`](../reference/functions/functions/signal/b-1/barthann.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`barthannwin`](../reference/functions/functions/signal/b-1/barthannwin.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`bartlettHannWindow`](../reference/functions/functions/signal/b-1/bartlettHannWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`BattleLemarieWavelet`](../reference/functions/functions/signal/b-1/BattleLemarieWavelet.md) · function · `(n = 3, limit = 10): Wavelet`
+- [`bessel`](../reference/functions/functions/signal/b-1/bessel.md) · function · `(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`besselap`](../reference/functions/functions/signal/b-1/besselap.md) · function · `(N: number, norm: BesselNorm = 'phase'): ZpkFilter`
+- [`besself`](../reference/functions/functions/signal/b-1/besself.md) · function · `(N: number, Wo: number | readonly number[], btype?: FilterBtype | string, opts?: Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }): BaFilter`
+- [`BesselFilterModel`](../reference/functions/functions/signal/b-1/BesselFilterModel.md) · function · `(N: number, wn: number | readonly number[] = 1, opts?: { btype?: FilterBtype | string; norm?: BesselNorm }): BesselFilterModelResult`
+- [`BilateralFilter`](../reference/functions/functions/signal/b-1/BilateralFilter.md) · function · `(data: readonly number[] | Float64Array, r: number, mu: number, opts?: BilateralFilterOptions): number[]`
+- [`bilinear`](../reference/functions/functions/signal/b-1/bilinear.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix, fs: number, fpOrOpts?: number | BilinearOptions): BaFilter`
+- [`bilinearZpk`](../reference/functions/functions/signal/b-1/bilinearZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, fs: number, fp?: number): AnalogProto`
+- [`binaryReadList`](../reference/functions/functions/signal/b-1/binaryReadList.md) · function · `(bytes: Uint8Array | ArrayBuffer | readonly number[], type: 'Character8', opts?: BinaryReadOptions): string[]`
+- [`BiorthogonalSplineWavelet`](../reference/functions/functions/signal/b-1/BiorthogonalSplineWavelet.md) · function · `(n = 4, m = 2): Wavelet`
+- [`BiquadraticFilterModel`](../reference/functions/functions/signal/b-1/BiquadraticFilterModel.md) · function · `(spec: | readonly [omega: number, q: number] | readonly [type: BiquadraticType, params: readonly [number, number]] | readonly [type: BiquadraticGainType, params: readonly [number, number], gain: number]): BiquadraticFilterModelResult`
+- [`bitrevorder`](../reference/functions/functions/signal/b-1/bitrevorder.md) · function · `<T>(x: readonly T[]): T[]`
+- [`blackmanHarrisWindow`](../reference/functions/functions/signal/b-1/blackmanHarrisWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`blackmanNuttallWindow`](../reference/functions/functions/signal/b-1/blackmanNuttallWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`bohmanWindow`](../reference/functions/functions/signal/b-1/bohmanWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`buffer`](../reference/functions/functions/signal/b-1/buffer.md) · function · `(x: RealSeq, n: number, p: number = 0, opt?: 'nodelay' | RealSeq | number): BufferResult`
+- [`burg`](../reference/functions/functions/signal/b-1/burg.md) · function · `(v: SignalInput, n: number): number[]`
+- [`buttap`](../reference/functions/functions/signal/b-2/buttap.md) · function · `(N: number): ZpkFilter`
+- [`butter`](../reference/functions/functions/signal/b-2/butter.md) · function · `(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`buttord`](../reference/functions/functions/signal/b-2/buttord.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
+- [`ca2tf`](../reference/functions/functions/signal/c-1/ca2tf.md) · function · `(d1: CoefficientInput, d2: CoefficientInput, beta?: ComplexRootInput | CoupledPhase): CoupledTransfer`
+- [`cascade`](../reference/functions/functions/signal/c-1/cascade.md) · function · `(...args: [...DigitalFilter[], DigitalFilter | CascadeOptions]): DigitalFilter`
+- [`cauchyWindow`](../reference/functions/functions/signal/c-1/cauchyWindow.md) · function · `(n: number, alpha: number = 3, opts?: WindowOptions): number[]`
+- [`cceps`](../reference/functions/functions/signal/c-1/cceps.md) · function · `(x: unknown, n?: number): CcepsResult`
+- [`ccepstrum`](../reference/functions/functions/signal/c-1/ccepstrum.md) · function · `(A: readonly number[] | Float64Array): number[]`
+- [`cconv`](../reference/functions/functions/signal/c-1/cconv.md) · function · `(a: unknown, b: unknown, n?: number): number[]`
+- [`CDFWavelet`](../reference/functions/functions/signal/c-1/CDFWavelet.md) · function · `(type: '9/7' | '5/3' = '9/7'): Wavelet`
+- [`Cepstrogram`](../reference/functions/functions/signal/c-1/Cepstrogram.md) · function · `(data: unknown, options: CepstrogramPlotOptions = {}): CepstrogramResult`
+- [`cepstrogramArray`](../reference/functions/functions/signal/c-1/cepstrogramArray.md) · function · `(data: unknown, opts?: CepstrogramOptions): number[][]`
+- [`cepstrum`](../reference/functions/functions/signal/c-1/cepstrum.md) · function · `(v: readonly number[] | Float64Array): number[]`
+- [`cepstrumArray`](../reference/functions/functions/signal/c-1/cepstrumArray.md) · function · `(x: unknown, kind: CepstrumKind = 'power'): number[]`
+- [`cfirpm`](../reference/functions/functions/signal/c-1/cfirpm.md) · function · `(n: number, f: RealVec, a: readonly CfirpmAmpEntry[] | ((freqs: number[]) => readonly CfirpmAmpEntry[]), w?: RealVec, sym?: CfirpmSymmetry): number[] | Complex[]`
+- [`cheb1ap`](../reference/functions/functions/signal/c-1/cheb1ap.md) · function · `(N: number, rp: number): ZpkFilter`
+- [`cheb1ord`](../reference/functions/functions/signal/c-1/cheb1ord.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
+- [`cheb2ap`](../reference/functions/functions/signal/c-1/cheb2ap.md) · function · `(N: number, rs: number): ZpkFilter`
+- [`cheb2ord`](../reference/functions/functions/signal/c-1/cheb2ord.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
+- [`chebwin`](../reference/functions/functions/signal/c-1/chebwin.md) · function · `(n: number, at: number = 100, opts?: WindowOptions): number[]`
+- [`cheby`](../reference/functions/functions/signal/c-1/cheby.md) · function · `<O extends 'matrix' | 'ba' | 'zpk' = 'matrix'>(n: number, ripple: number, opts?: MathcadChebyOptions<O>): MathcadIirResult<O>`
+- [`cheby1`](../reference/functions/functions/signal/c-1/cheby1.md) · function · `(N: number, rp: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`cheby2`](../reference/functions/functions/signal/c-1/cheby2.md) · function · `(N: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`checkCOLA`](../reference/functions/functions/signal/c-1/checkCOLA.md) · function · `(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean`
+- [`checkNOLA`](../reference/functions/functions/signal/c-1/checkNOLA.md) · function · `(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean`
+- [`chirp`](../reference/functions/functions/signal/c-1/chirp.md) · function · `(samples: Vec, f0: number, t1: number, f1: number, opts?: ChirpOptions): number[]`
 - [`ChirpZTransform`](functions.md) · class · `new (n: number, options?: ChirpZOptions)`
-- [`cl2tf`](functions.md) · function · `(k1: readonly ComplexRootInput[] | RealVec, k2: readonly ComplexRootInput[] | RealVec, beta?: ComplexRootInput | CoupledPhase): CoupledTransfer`
-- [`closestStftDualWindow`](functions.md) · function · `(win: unknown, hop: number, desiredDual?: unknown, opts?: { scaled?: boolean }): ClosestDualWindowResult`
-- [`coherence`](functions.md) · function · `(inputX: SampleInput, inputY: SampleInput, opts?: CsdOptions): { frequencies: number[]; coherence: number[]; }`
-- [`CoifletWavelet`](functions.md) · function · `(n = 2): Wavelet`
-- [`connesWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`cont2discrete`](functions.md) · function · `(sys: { [Key in keyof StateSpace]: NativeMatrixInput<StateSpace[Key]> }, dt: number, method: DiscretizeMethod = 'zoh'): StateSpace`
-- [`contourDetect`](functions.md) · function · `(data: readonly (readonly number[])[], delta: number = 0, opts?: CrossingDetectOptions): number[][]`
-- [`conv2`](functions.md) · function · `(imageInput: NativeMatrixInput<number[][]>, kernelInput: NativeMatrixInput<number[][]>, mode: ConvMode = 'full'): number[][]`
-- [`convmtx`](functions.md) · function · `(h: unknown, n: number): number[][]`
-- [`convn`](functions.md) · function · `(a: number[], b: number[], mode?: ConvMode): number[]`
-- [`CornerFilter`](functions.md) · function · `(image: readonly (readonly number[])[], r: GaussianScaleSpec = 2, opts: CornerFilterOptions = {}): number[][]`
-- [`correlate2d`](functions.md) · function · `(in1: readonly (readonly number[])[], in2: readonly (readonly number[])[], modeOrOpts?: ConvMode | Correlate2dOptions, boundary?: Correlate2dBoundary, fillvalue?: number): number[][]`
-- [`correlationLags`](functions.md) · function · `(in1Len: number, in2Len: number, mode: ConvMode = 'full'): number[]`
-- [`corrmtx`](functions.md) · function · `(x: unknown, m: number, method: CorrmtxMethod = 'autocorrelation'): number[][]`
-- [`cosineWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`costaper`](functions.md) · function · `(n: number, p: number = 0.5, opts?: WindowOptions): number[]`
-- [`cplxpair`](functions.md) · function · `(x: readonly ComplexRootInput[], tol?: number): Complex[]`
-- [`cpsd`](functions.md) · function · `(x: SignalInput, y: SignalInput, opts?: AveragedSpectrumOptions): CrossSpectrumResult`
-- [`cpt`](functions.md) · function · `(x: unknown, opts?: CptOptions): number[][]`
-- [`cqt`](functions.md) · function · `(x: SignalInput, opts?: CqtOptions): CqtResult`
-- [`crossingDetect`](functions.md) · function · `(data: RealSeq, delta?: number, opts?: CrossingDetectOptions): number[]`
-- [`csd`](functions.md) · function · `(inputX: SampleInput, inputY: SampleInput, opts?: CsdOptions): { frequencies: number[]; power: number[]; }`
-- [`cspline1d`](functions.md) · function · `(signal: SignalInput, lamb = 0): number[]`
-- [`cspline1dEval`](functions.md) · function · `(cj: SignalInput, newx: SignalInput, dx = 1, x0 = 0): number[]`
-- [`cspline2d`](functions.md) · function · `(signal: SplineImage, lamb = 0, precision = -1): number[][]`
-- [`ctf`](functions.md) · function · `(d: DigitalFilter, opts: CtfOptions & { separateScaleValues: true }): ScaledCtfSections<number[]>`
-- [`ctf2zp`](functions.md) · function · `(sys: CtfInput): ZpkFilter`
-- [`ctffilt`](functions.md) · function · `(sys: CtfInput, x: Vec, opts: CtffiltOptions & { zi: readonly (readonly number[])[] }): CtffiltStateResult`
-- [`cusum`](functions.md) · function · `(x: SignalInput, opts?: CusumOptions): CusumResult`
-- [`cwt`](functions.md) · function · `(x: ScientificVector, opts?: AnalyticCwtOptions): AnalyticCwt`
-- [`czt`](functions.md) · function · `(x: readonly ComplexRootInput[] | Float64Array, options?: ChirpZOptions, axis?: number): Complex[]`
-- [`cztPoints`](functions.md) · function · `(m: number, w?: ComplexRootInput, a?: ComplexRootInput): Complex[]`
-- [`db`](functions.md) · function · `(x: number, signalType?: 'voltage' | 'power' | number, R?: number): number`
-- [`db2pow`](functions.md) · function · `(x: number): number`
-- [`dctn`](functions.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
-- [`decimate`](functions.md) · function · `(samples: readonly number[], q: number, options?: DecimateOptions): number[]`
-- [`deconvolve`](functions.md) · function · `(signal: Vec | VectorMatrix, divisor: Vec | VectorMatrix): DeconvolveResult`
-- [`deleteAnomalies`](functions.md) · function · `(data: RealSeq, opts?: AnomalyOptions): number[]`
-- [`deleteMissing`](functions.md) · function · `<T>(data: readonly (T | MissingValue | null | undefined)[], opts?: DeleteMissingOptions): T[]`
-- [`demod`](functions.md) · function · `(y: RealSeq, fc: number, fs: number, method?: Exclude<ModulationMethod, 'qam'>, opt?: number): number[]`
-- [`designBandpassFIR`](functions.md) · function · `(opts: FirResponseOptions): number[]`
-- [`designBandpassIIR`](functions.md) · function · `(opts: IirResponseOptions): DigitalFilter`
-- [`designBandstopFIR`](functions.md) · function · `(opts: FirResponseOptions): number[]`
-- [`designBandstopIIR`](functions.md) · function · `(opts: IirResponseOptions): DigitalFilter`
-- [`designfilt`](functions.md) · function · `(response: DesignfiltResponse, opts: DesignfiltOptions): DigitalFilter`
-- [`designFracDelayFIR`](functions.md) · function · `(delay: number, opts?: FracDelayOptions): FracDelayFilter`
-- [`designHalfbandFIR`](functions.md) · function · `(opts?: HalfbandFirOptions): number[]`
-- [`designHalfbandIIR`](functions.md) · function · `(opts: HalfbandIirOptions): HalfbandIir`
-- [`designHighpassFIR`](functions.md) · function · `(opts: FirResponseOptions): number[]`
-- [`designHighpassIIR`](functions.md) · function · `(opts: IirResponseOptions): DigitalFilter`
-- [`designLowpassFIR`](functions.md) · function · `(opts: FirResponseOptions): number[]`
-- [`designLowpassIIR`](functions.md) · function · `(opts: IirResponseOptions): DigitalFilter`
-- [`designMultirateFIR`](functions.md) · function · `(l: number, m = 1, opts?: MultirateFirOptions): number[]`
-- [`designNotchPeakIIR`](functions.md) · function · `(opts: NotchPeakOptions): DigitalFilter`
-- [`DGaussianWavelet`](functions.md) · function · `(n = 2): Wavelet`
-- [`dht`](functions.md) · function · `(x: unknown, opts?: DhtOptions): number[]`
-- [`DifferentiatorFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]`
-- [`digitalFilter`](functions.md) · function · `(spec: DigitalFilterSpec): DigitalFilter`
+- [`cl2tf`](../reference/functions/functions/signal/c-2/cl2tf.md) · function · `(k1: readonly ComplexRootInput[] | RealVec, k2: readonly ComplexRootInput[] | RealVec, beta?: ComplexRootInput | CoupledPhase): CoupledTransfer`
+- [`closestStftDualWindow`](../reference/functions/functions/signal/c-2/closestStftDualWindow.md) · function · `(win: unknown, hop: number, desiredDual?: unknown, opts?: { scaled?: boolean }): ClosestDualWindowResult`
+- [`coherence`](../reference/functions/functions/signal/c-2/coherence.md) · function · `(inputX: SampleInput, inputY: SampleInput, opts?: CsdOptions): { frequencies: number[]; coherence: number[]; }`
+- [`CoifletWavelet`](../reference/functions/functions/signal/c-1/CoifletWavelet.md) · function · `(n = 2): Wavelet`
+- [`connesWindow`](../reference/functions/functions/signal/c-2/connesWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`cont2discrete`](../reference/functions/functions/signal/c-2/cont2discrete.md) · function · `(sys: { [Key in keyof StateSpace]: NativeMatrixInput<StateSpace[Key]> }, dt: number, method: DiscretizeMethod = 'zoh'): StateSpace`
+- [`contourDetect`](../reference/functions/functions/signal/c-2/contourDetect.md) · function · `(data: readonly (readonly number[])[], delta: number = 0, opts?: CrossingDetectOptions): number[][]`
+- [`conv2`](../reference/functions/functions/signal/c-2/conv2.md) · function · `(imageInput: NativeMatrixInput<number[][]>, kernelInput: NativeMatrixInput<number[][]>, mode: ConvMode = 'full'): number[][]`
+- [`convmtx`](../reference/functions/functions/signal/c-2/convmtx.md) · function · `(h: unknown, n: number): number[][]`
+- [`convn`](../reference/functions/functions/signal/c-2/convn.md) · function · `(a: number[], b: number[], mode?: ConvMode): number[]`
+- [`CornerFilter`](../reference/functions/functions/signal/c-1/CornerFilter.md) · function · `(image: readonly (readonly number[])[], r: GaussianScaleSpec = 2, opts: CornerFilterOptions = {}): number[][]`
+- [`correlate2d`](../reference/functions/functions/signal/c-2/correlate2d.md) · function · `(in1: readonly (readonly number[])[], in2: readonly (readonly number[])[], modeOrOpts?: ConvMode | Correlate2dOptions, boundary?: Correlate2dBoundary, fillvalue?: number): number[][]`
+- [`correlationLags`](../reference/functions/functions/signal/c-2/correlationLags.md) · function · `(in1Len: number, in2Len: number, mode: ConvMode = 'full'): number[]`
+- [`corrmtx`](../reference/functions/functions/signal/c-2/corrmtx.md) · function · `(x: unknown, m: number, method: CorrmtxMethod = 'autocorrelation'): number[][]`
+- [`cosineWindow`](../reference/functions/functions/signal/c-2/cosineWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`costaper`](../reference/functions/functions/signal/c-2/costaper.md) · function · `(n: number, p: number = 0.5, opts?: WindowOptions): number[]`
+- [`cplxpair`](../reference/functions/functions/signal/c-2/cplxpair.md) · function · `(x: readonly ComplexRootInput[], tol?: number): Complex[]`
+- [`cpsd`](../reference/functions/functions/signal/c-2/cpsd.md) · function · `(x: SignalInput, y: SignalInput, opts?: AveragedSpectrumOptions): CrossSpectrumResult`
+- [`cpt`](../reference/functions/functions/signal/c-2/cpt.md) · function · `(x: unknown, opts?: CptOptions): number[][]`
+- [`cqt`](../reference/functions/functions/signal/c-2/cqt.md) · function · `(x: SignalInput, opts?: CqtOptions): CqtResult`
+- [`crossingDetect`](../reference/functions/functions/signal/c-2/crossingDetect.md) · function · `(data: RealSeq, delta?: number, opts?: CrossingDetectOptions): number[]`
+- [`csd`](../reference/functions/functions/signal/c-2/csd.md) · function · `(inputX: SampleInput, inputY: SampleInput, opts?: CsdOptions): { frequencies: number[]; power: number[]; }`
+- [`cspline1d`](../reference/functions/functions/signal/c-2/cspline1d.md) · function · `(signal: SignalInput, lamb = 0): number[]`
+- [`cspline1dEval`](../reference/functions/functions/signal/c-2/cspline1dEval.md) · function · `(cj: SignalInput, newx: SignalInput, dx = 1, x0 = 0): number[]`
+- [`cspline2d`](../reference/functions/functions/signal/c-2/cspline2d.md) · function · `(signal: SplineImage, lamb = 0, precision = -1): number[][]`
+- [`ctf`](../reference/functions/functions/signal/c-2/ctf.md) · function · `(d: DigitalFilter, opts: CtfOptions & { separateScaleValues: true }): ScaledCtfSections<number[]>`
+- [`ctf2zp`](../reference/functions/functions/signal/c-2/ctf2zp.md) · function · `(sys: CtfInput): ZpkFilter`
+- [`ctffilt`](../reference/functions/functions/signal/c-3/ctffilt.md) · function · `(sys: CtfInput, x: Vec, opts: CtffiltOptions & { zi: readonly (readonly number[])[] }): CtffiltStateResult`
+- [`cusum`](../reference/functions/functions/signal/c-3/cusum.md) · function · `(x: SignalInput, opts?: CusumOptions): CusumResult`
+- [`cwt`](../reference/functions/functions/signal/c-3/cwt.md) · function · `(x: ScientificVector, opts?: AnalyticCwtOptions): AnalyticCwt`
+- [`czt`](../reference/functions/functions/signal/c-3/czt.md) · function · `(x: readonly ComplexRootInput[] | Float64Array, options?: ChirpZOptions, axis?: number): Complex[]`
+- [`cztPoints`](../reference/functions/functions/signal/c-3/cztPoints.md) · function · `(m: number, w?: ComplexRootInput, a?: ComplexRootInput): Complex[]`
+- [`db`](../reference/functions/functions/signal/d-1/db.md) · function · `(x: number, signalType?: 'voltage' | 'power' | number, R?: number): number`
+- [`db2pow`](../reference/functions/functions/signal/d-1/db2pow.md) · function · `(x: number): number`
+- [`dctn`](../reference/functions/functions/signal/d-1/dctn.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
+- [`decimate`](../reference/functions/functions/signal/d-1/decimate.md) · function · `(samples: readonly number[], q: number, options?: DecimateOptions): number[]`
+- [`deconvolve`](../reference/functions/functions/signal/d-1/deconvolve.md) · function · `(signal: Vec | VectorMatrix, divisor: Vec | VectorMatrix): DeconvolveResult`
+- [`deleteAnomalies`](../reference/functions/functions/signal/d-1/deleteAnomalies.md) · function · `(data: RealSeq, opts?: AnomalyOptions): number[]`
+- [`deleteMissing`](../reference/functions/functions/signal/d-1/deleteMissing.md) · function · `<T>(data: readonly (T | MissingValue | null | undefined)[], opts?: DeleteMissingOptions): T[]`
+- [`demod`](../reference/functions/functions/signal/d-1/demod.md) · function · `(y: RealSeq, fc: number, fs: number, method?: Exclude<ModulationMethod, 'qam'>, opt?: number): number[]`
+- [`designBandpassFIR`](../reference/functions/functions/signal/d-1/designBandpassFIR.md) · function · `(opts: FirResponseOptions): number[]`
+- [`designBandpassIIR`](../reference/functions/functions/signal/d-1/designBandpassIIR.md) · function · `(opts: IirResponseOptions): DigitalFilter`
+- [`designBandstopFIR`](../reference/functions/functions/signal/d-1/designBandstopFIR.md) · function · `(opts: FirResponseOptions): number[]`
+- [`designBandstopIIR`](../reference/functions/functions/signal/d-1/designBandstopIIR.md) · function · `(opts: IirResponseOptions): DigitalFilter`
+- [`designfilt`](../reference/functions/functions/signal/d-2/designfilt.md) · function · `(response: DesignfiltResponse, opts: DesignfiltOptions): DigitalFilter`
+- [`designFracDelayFIR`](../reference/functions/functions/signal/d-1/designFracDelayFIR.md) · function · `(delay: number, opts?: FracDelayOptions): FracDelayFilter`
+- [`designHalfbandFIR`](../reference/functions/functions/signal/d-1/designHalfbandFIR.md) · function · `(opts?: HalfbandFirOptions): number[]`
+- [`designHalfbandIIR`](../reference/functions/functions/signal/d-1/designHalfbandIIR.md) · function · `(opts: HalfbandIirOptions): HalfbandIir`
+- [`designHighpassFIR`](../reference/functions/functions/signal/d-1/designHighpassFIR.md) · function · `(opts: FirResponseOptions): number[]`
+- [`designHighpassIIR`](../reference/functions/functions/signal/d-1/designHighpassIIR.md) · function · `(opts: IirResponseOptions): DigitalFilter`
+- [`designLowpassFIR`](../reference/functions/functions/signal/d-1/designLowpassFIR.md) · function · `(opts: FirResponseOptions): number[]`
+- [`designLowpassIIR`](../reference/functions/functions/signal/d-1/designLowpassIIR.md) · function · `(opts: IirResponseOptions): DigitalFilter`
+- [`designMultirateFIR`](../reference/functions/functions/signal/d-2/designMultirateFIR.md) · function · `(l: number, m = 1, opts?: MultirateFirOptions): number[]`
+- [`designNotchPeakIIR`](../reference/functions/functions/signal/d-2/designNotchPeakIIR.md) · function · `(opts: NotchPeakOptions): DigitalFilter`
+- [`DGaussianWavelet`](../reference/functions/functions/signal/d-1/DGaussianWavelet.md) · function · `(n = 2): Wavelet`
+- [`dht`](../reference/functions/functions/signal/d-2/dht.md) · function · `(x: unknown, opts?: DhtOptions): number[]`
+- [`DifferentiatorFilter`](../reference/functions/functions/signal/d-1/DifferentiatorFilter.md) · function · `(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]`
+- [`digitalFilter`](../reference/functions/functions/signal/d-2/digitalFilter.md) · function · `(spec: DigitalFilterSpec): DigitalFilter`
 - [`DigitalFilter`](functions.md) · class · `new (spec: DigitalFilterSpec)`
-- [`digitrevorder`](functions.md) · function · `<T>(x: readonly T[], radix: number): T[]`
-- [`diric`](functions.md) · function · `(x: number, n: number): number`
-- [`dirichletWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`DiscreteChirpZTransform`](functions.md) · function · `(data: unknown, options: ChirpSpiralOptions = {}): { re: number[]; im: number[] }`
-- [`DiscreteHadamardTransform`](functions.md) · function · `(data: readonly number[] | Float64Array, options?: HadamardTransformOptions): number[]`
-- [`DiscreteWaveletPacketTransform`](functions.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
-- [`DiscreteWaveletTransform`](functions.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
-- [`downsample`](functions.md) · function · `<T>(x: ArrayLike<T>, n: number, phase = 0): T[]`
-- [`dpss`](functions.md) · function · `(n: number, nw: number, kmaxOrOpts?: number | DpssOptions, opts?: DpssOptions): number[] | number[][] | DpssResult`
-- [`dstn`](functions.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
-- [`dtw`](functions.md) · function · `(a: Vec | Channels, b: Vec | Channels, opts?: DtwOptions): DtwResult`
-- [`dutycycle`](functions.md) · function · `(tau: number, prf: number): number`
-- [`edr`](functions.md) · function · `(x: unknown, y: unknown, tol: number, opts?: EdrOptions): EdrResult`
-- [`ellip`](functions.md) · function · `(N: number, rp: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`ellipap`](functions.md) · function · `(N: number, rp: number, rs: number): ZpkFilter`
-- [`ellipord`](functions.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
-- [`emd`](functions.md) · function · `(x: unknown, opts?: EmdOptions): EmdResult`
-- [`enbw`](functions.md) · function · `(window: SignalInput, fs?: number): number`
-- [`EntropyFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
-- [`envelope`](functions.md) · function · `(x: SignalInput, opts?: EnvelopeOptions): EnvelopeResult`
-- [`envspectrum`](functions.md) · function · `(x: SignalInput, fs: number, opts?: EnvspectrumOptions): EnvspectrumResult`
-- [`eqtflength`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix): EqTfLengthResult`
-- [`EquirippleFilterKernel`](functions.md) · function · `(spec: EquirippleSpec | readonly [type: EquirippleType, spec: EquirippleSpec], n: number): number[]`
-- [`euclidfactors`](functions.md) · function · `(l: number, m: number): EuclidFactors`
-- [`ewt`](functions.md) · function · `(x: SignalInput, opts?: EwtOptions): EwtResult`
-- [`exponentialWindow`](functions.md) · function · `(n: number, tau: number, opts?: WindowOptions): number[]`
-- [`falltime`](functions.md) · function · `(x: SignalInput, opts?: TransitionOptions): TransitionTimeResult`
-- [`fft2`](functions.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
-- [`fftconvolve`](functions.md) · function · `(a: number[], b: number[], mode?: ConvMode, axes?: readonly number[]): number[]`
-- [`fftfilt`](functions.md) · function · `(b: unknown, x: unknown, n?: number): number[]`
-- [`fftfreq`](functions.md) · function · `(n: number, d: number = 1): number[]`
-- [`fftn`](functions.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`fftshift`](functions.md) · function · `(x: VectorMatrix, axes?: number | readonly number[]): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>`
-- [`fht`](functions.md) · function · `(a: number[], dln: number, mu: number, offset?: number, bias?: number): number[]`
-- [`fhtoffset`](functions.md) · function · `(dln: number, mu: number, initial: number = 0, bias: number = 0): number`
-- [`fillgaps`](functions.md) · function · `(x: SignalInput, opts?: FillgapsOptions): number[]`
-- [`filter2`](functions.md) · function · `(h: unknown, x: unknown, mode: ConvMode = 'same'): number[][]`
-- [`filternorm`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], pnorm: 2 | number | 'inf' | 'Inf' = 2, tol = 1e-8): number`
-- [`filtfilt`](functions.md) · function · `(b: FilterInput, a: FilterInput, x: Vec, opts?: PadlenOptions): number[]`
-- [`filtic`](functions.md) · function · `(b: Vec, a: Vec, y: Vec, x?: Vec): number[]`
-- [`filtord`](functions.md) · function · `(bOrSosOrFilter: DigitalFilter | Vec | NativeMatrixInput<readonly (readonly number[])[]>, a?: Vec): number`
-- [`findAnomalies`](functions.md) · function · `(data: RealSeq, opts?: AnomalyOptions): AnomalyResult`
-- [`findchangepts`](functions.md) · function · `(x: unknown, opts?: FindchangeptsOptions): FindchangeptsResult`
-- [`finddelay`](functions.md) · function · `(x: SignalInput, y: SignalInput, maxLag?: number): number`
-- [`findFaces`](functions.md) · function · `(image: readonly (readonly number[])[], opts?: FindFacesOptions): FaceBoundingBox[]`
-- [`findfreqs`](functions.md) · function · `(num: RealVec, den: RealVec, N: number, kind?: 'ba'): number[]`
-- [`findPeaks`](functions.md) · function · `(x: ArrayLike<number>, opts: FindPeaksOptions & { properties: true; }): FindPeaksResult`
-- [`findPeaksCwt`](functions.md) · function · `(x: SignalInput, widths: number | SignalInput, opts?: FindPeaksCwtOptions): number[]`
-- [`findsignal`](functions.md) · function · `(data: unknown, signal: unknown, opts?: FindsignalOptions): FindsignalResult`
-- [`fir1`](functions.md) · function · `(n: number, Wn: number | readonly number[], ftypeOrOpts?: Fir1Type | Fir1Options | FirWindowSpec, windowOrScale?: FirWindowSpec | boolean | 'scale' | 'noscale', scaleArg?: boolean | 'scale' | 'noscale'): number[]`
-- [`fir2`](functions.md) · function · `(n: number, f: RealVec, m: RealVec, optsOrWindow?: Fir2Options | FirWindowSpec): number[]`
-- [`fircband`](functions.md) · function · `(n: number, f: SignalInput, a: SignalInput, w: SignalInput, c: readonly ('w' | 'c')[]): EquirippleFir`
-- [`firceqrip`](functions.md) · function · `(n: number, fo: number, del: SignalInput, opts?: FirceqripOptions): number[]`
-- [`fircls`](functions.md) · function · `(n: number, f: RealVec, amp: RealVec, up: RealVec, lo: RealVec): number[]`
-- [`fircls1`](functions.md) · function · `(n: number, wo: number, dp: number, ds: number, wpOrType?: number | 'low' | 'high', ws?: number, ftypeArg?: 'low' | 'high'): number[]`
-- [`fireqint`](functions.md) · function · `(n: FirOrder, l: number, alpha: number, opts?: FireqintOptions): EquirippleFir`
-- [`firgr`](functions.md) · function · `(n: FirOrder, f: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirgrOptions): EquirippleFir`
-- [`firhalfband`](functions.md) · function · `(n: number | 'minorder', opts: FirhalfbandOptions): number[]`
-- [`firlp2hp`](functions.md) · function · `(b: SignalInput, type: 'narrow' | 'wide' = 'narrow'): number[]`
-- [`firlp2lp`](functions.md) · function · `(b: SignalInput): number[]`
-- [`firlpnorm`](functions.md) · function · `(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirLpNormOptions): { b: number[]; error: number }`
-- [`firls`](functions.md) · function · `(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], fs?: number): number[]`
-- [`firminphase`](functions.md) · function · `(b: SignalInput, nz?: number): number[]`
-- [`firnyquist`](functions.md) · function · `(n: number | 'minorder', l: number, r: number, opts?: FirnyquistOptions): number[]`
-- [`firpm`](functions.md) · function · `(n: number, f: RealVec, a: RealVec, wOrFtype?: RealVec | RemezType, ftypeArg?: RemezType): number[]`
-- [`firpmord`](functions.md) · function · `(f: RealVec, a: RealVec, dev: RealVec, fs = 2): FirpmordResult`
-- [`firpr2chfb`](functions.md) · function · `(n: number | 'minorder', fp: number, ripple?: number): TwoChannelBank`
-- [`firtype`](functions.md) · function · `(b: RealVec, tol = 1e-12): 1 | 2 | 3 | 4`
-- [`firwin`](functions.md) · function · `(numtaps: number, cutoff: number | readonly number[], opts?: FirwinOptions): number[]`
-- [`firwin2`](functions.md) · function · `(numtaps: number, freq: RealVec, gain: RealVec, opts?: Firwin2Options): number[]`
-- [`firwin2d`](functions.md) · function · `(hsize: readonly [number, number], window: readonly [FirWindowSpec, FirWindowSpec] | FirWindowSpec, opts: Firwin2dOptions): number[][]`
-- [`firwinBandpass`](functions.md) · function · `(numtaps: number, cutoffs: readonly [number, number]): number[]`
-- [`flattopWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`FourierDCTMatrix`](functions.md) · function · `(n: number, type: TrigTransformType = 2): number[][]`
-- [`FourierDSTMatrix`](functions.md) · function · `(n: number, type: TrigTransformType = 2): number[][]`
-- [`fourierParameters`](functions.md) · function · `(x: unknown, params: readonly [number, number] = [0, 1], inverse: boolean = false): ComplexSplit<number[]>`
-- [`framesig`](functions.md) · function · `(sig: RealSeq, frameLen: number, frameStep: number, winFunc?: RealSeq | ((n: number) => number[]) | WindowSpec): number[][]`
-- [`freqoctspace`](functions.md) · function · `(fmin: number, fmax: number, n = 1, opts?: FreqoctspaceOptions): OctaveBands`
-- [`freqs`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, worN: number | RealVec = 200): SystemFreqResponse & { H: Complex[] }`
-- [`freqsZpk`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN: number | RealVec | VectorMatrix = 200): SystemFreqResponse`
-- [`FrequencySamplingFilterKernel`](functions.md) · function · `(amplitudes: readonly number[] | Float64Array, type: 1 | 2 | 3 | 4 = 1): number[]`
-- [`freqz_sos`](functions.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | 'whole' | 'half', fsArg?: number): SystemFreqResponse`
-- [`freqzZpk`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | 'whole' | 'half', fs?: number): SystemFreqResponse`
-- [`fsst`](functions.md) · function · `(x: unknown, fs: number = 1, opts?: FsstOptions): FsstResult`
-- [`fwht`](functions.md) · function · `(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]`
-- [`GaborWavelet`](functions.md) · function · `(w = 6): Wavelet`
-- [`gammatone`](functions.md) · function · `(freq: number, ftype: 'fir' | 'iir', opts: GammatoneOptions = {}): BaFilter`
-- [`gauspuls`](functions.md) · function · `(t: 'cutoff', fc?: number, bw?: number, bwr?: number, tprOrOpts?: number | GauspulsOptions): number`
-- [`gaussdesign`](functions.md) · function · `(bt: number, span = 3, sps = 2): number[]`
-- [`gaussianWindow`](functions.md) · function · `(n: number, std: number, opts?: WindowOptions): number[]`
-- [`gaussn`](functions.md) · function · `(n: number, opts?: NoiseGeneratorOptions): number[]`
-- [`gaussPulse`](functions.md) · function · `(samples: Vec, fc: number, bw?: number, bwr?: number): number[]`
-- [`gaussSpline`](functions.md) · function · `(x: number, n: number): number`
-- [`gausswin`](functions.md) · function · `(n: number, alpha: number = 2.5, opts?: WindowOptions): number[]`
-- [`generalCosine`](functions.md) · function · `(n: number, a: readonly number[], opts?: WindowOptions): number[]`
-- [`generalGaussian`](functions.md) · function · `(n: number, p: number, sig: number, opts?: WindowOptions): number[]`
-- [`generalHamming`](functions.md) · function · `(n: number, alpha: number, opts?: WindowOptions): number[]`
-- [`getWindow`](functions.md) · function · `(window: WindowSpec, n: number, paramOrOpts?: number | readonly number[] | GetWindowOptions, opts?: GetWindowOptions): number[]`
-- [`gmonopuls`](functions.md) · function · `(t: 'cutoff', fc?: number): number`
-- [`GradientFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, r: GaussianScaleSpec, opts?: GradientFilterOptions): number[]`
-- [`hampel`](functions.md) · function · `(x: RealSeq, k: number = 3, nsigma: number = 3): HampelResult`
-- [`hannPoissonWindow`](functions.md) · function · `(n: number, alpha: number = 1, opts?: WindowOptions): number[]`
-- [`hfft`](functions.md) · function · `(x: number[] | ComplexSplit<number[]>, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]`
-- [`hfft2`](functions.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[][]`
-- [`hfftn`](functions.md) · function · `(x: number[] | ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[]`
-- [`hht`](functions.md) · function · `(imfs: unknown, fs: number = 1, opts?: HhtOptions): HhtResult`
-- [`highpass`](functions.md) · function · `(x: Vec, fpass: number, fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
-- [`hilbert`](functions.md) · function · `(x: Vec, nOrOpts?: number | HilbertOptions, axis?: number): Complex[]`
-- [`hilbert2`](functions.md) · function · `(x: readonly (readonly number[])[] | readonly number[], nOrOpts?: number | readonly [number, number] | Hilbert2Options, axes?: readonly [number, number]): Complex[][]`
-- [`HilbertFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]`
-- [`icceps`](functions.md) · function · `(xhat: unknown, nd: number = 0): number[]`
-- [`icpt`](functions.md) · function · `(coeffs: unknown, originalLength?: number): number[]`
-- [`icwt`](functions.md) · function · `(coeffs: number[][], scales: number[], wavelet?: string): number[]`
-- [`idctn`](functions.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
-- [`idht`](functions.md) · function · `(X: unknown, opts?: DhtOptions): number[]`
-- [`idstn`](functions.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
-- [`idwt`](functions.md) · function · `(a: number[], b: number[], wavelet?: string): number[]`
-- [`ifft2`](functions.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
-- [`ifftn`](functions.md) · function · `(x: number[] | ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`ifftshift`](functions.md) · function · `(x: VectorMatrix, axes?: number | readonly number[]): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>`
-- [`ifht`](functions.md) · function · `(A: number[], dln: number, mu: number, offset?: number, bias?: number): number[]`
-- [`ifir`](functions.md) · function · `(l: number, type: 'low' | 'high', f: SignalInput, dev: SignalInput): InterpolatedFir`
-- [`ifsst`](functions.md) · function · `(s: { re: number[][]; im: number[][]; frequencies?: number[]; windowCenter?: number }, freqRange?: readonly [number, number]): number[]`
-- [`ifwht`](functions.md) · function · `(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]`
-- [`ihfft`](functions.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`ihfft2`](functions.md) · function · `(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
-- [`ihfftn`](functions.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`iirbpc2bpc`](functions.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: readonly number[], wt: readonly number[]): TransformedFilter<Complex>`
-- [`iircomb`](functions.md) · function · `(w0: number, Q: number, ftypeOrOpts?: 'notch' | 'peak' | IircombOptions, fs?: number, opts?: { passZero?: boolean }): BaFilter`
-- [`iirdesign`](functions.md) · function · `(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: Omit<IirDesignSpecOptions, 'output'> & { output?: 'ba' }): BaFilter`
-- [`iirfilter`](functions.md) · function · `(N: number, Wn: number | readonly number[], opts?: Omit<IirFilterOptions, 'output'> & { output?: 'ba' }): BaFilter`
-- [`iirftransf`](functions.md) · function · `(b: RealVec, a: RealVec, ftfNum: RealVec, ftfDen: RealVec): { b: number[]; a: number[] }`
-- [`iirgrpdelay`](functions.md) · function · `(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: GroupDelayOptions): GroupDelayFilter`
-- [`iirhigh`](functions.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
-- [`iirlinphase`](functions.md) · function · `(opts: Omit<HalfbandIirOptions, 'designMethod'>): HalfbandIir`
-- [`iirlow`](functions.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
-- [`iirlp2bp`](functions.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[]): TransformedFilter`
-- [`iirlp2bpc`](functions.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
-- [`iirlp2bs`](functions.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[]): TransformedFilter`
-- [`iirlp2bsc`](functions.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
-- [`iirlp2hp`](functions.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
-- [`iirlp2lp`](functions.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
-- [`iirlp2mb`](functions.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[], pass?: MappingBand): TransformedFilter`
-- [`iirlp2mbc`](functions.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
-- [`iirlp2xc`](functions.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: readonly number[], wt: readonly number[]): TransformedFilter<Complex>`
-- [`iirlp2xn`](functions.md) · function · `(b: RealVec, a: RealVec, wo: readonly number[], wt: readonly number[], pass?: MappingBand): TransformedFilter`
-- [`iirlpnorm`](functions.md) · function · `(n: number, d: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: IirLpNormOptions): LpNormFilter`
-- [`iirlpnormc`](functions.md) · function · `(n: number, d: number, f: SignalInput, edges: SignalInput, a: SignalInput, w: SignalInput | undefined, radius: number, opts?: Omit<IirLpNormOptions, 'radius'>): LpNormFilter`
-- [`iirls`](functions.md) · function · `(nb: number, na: number, f: SignalInput, h: unknown, w?: SignalInput): BaFilter`
-- [`iirNotch`](functions.md) · function · `(w0: number, Q: number, opts: NotchPeakWidthOptions = {}): BiquadCoefficients`
-- [`iirparameq`](functions.md) · function · `(n: number, g: number, w0: number, bw: number, opts?: ParametricEqOptions): DigitalFilter`
-- [`iirpass`](functions.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, flow: number, fhigh: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
-- [`iirPeak`](functions.md) · function · `(w0: number, Q: number, opts: NotchPeakWidthOptions = {}): BiquadCoefficients`
-- [`iirpowcomp`](functions.md) · function · `(b: RealVec, a: RealVec): PowerComplement`
-- [`iirrateup`](functions.md) · function · `(b: RealVec, a: RealVec, n: number): TransformedFilter`
-- [`iirshift`](functions.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
-- [`iirshiftc`](functions.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: number): TransformedFilter<Complex>`
-- [`iirstop`](functions.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, flow: number, fhigh: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
-- [`impinvar`](functions.md) · function · `(b: RealVec, a: RealVec, fs = 1, tol = 1e-3): BaFilter`
-- [`impulseResponse`](functions.md) · function · `(a: number[], b: number[], n: number): number[]`
-- [`impz`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], n?: number, fs?: number): TimeResponseResult`
-- [`impzlength`](functions.md) · function · `(bOrSos: RealVec | VectorMatrix | readonly (readonly number[])[], a: RealVec | VectorMatrix = [1], tol = 5e-5): number`
-- [`instbw`](functions.md) · function · `(x: SignalInput | TimeFrequencyDistribution, opts?: InstbwOptions): InstbwResult`
-- [`instfreq`](functions.md) · function · `(x: SignalInput | TimeFrequencyDistribution, opts?: InstfreqOptions): InstfreqResult`
-- [`interpolateSignal`](functions.md) · function · `(x: SignalInput, r: number, opts?: InterpolateSignalOptions): number[]`
-- [`intfilt`](functions.md) · function · `(r: number, l: number, alphaOrType: number | 'Lagrange' | 'lagrange' = 0.5): number[]`
-- [`InverseSpectrogram`](functions.md) · function · `(spectrogram: unknown, n?: number, d?: number, window?: PartitionWindow, opts?: InverseSpectrogramOptions): number[]`
-- [`InverseWaveletTransform`](functions.md) · function · `(data: WaveletData): WaveletCoefficients`
-- [`invfreqs`](functions.md) · function · `(h: unknown, w: SignalInput, nb: number, na: number, opts?: InvfreqOptions): RationalFilter`
-- [`invfreqz`](functions.md) · function · `(h: unknown, w: SignalInput, nb: number, na: number, opts?: InvfreqOptions): RationalFilter`
-- [`invres`](functions.md) · function · `(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult`
-- [`invresz`](functions.md) · function · `(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult`
-- [`irfft`](functions.md) · function · `(spec: { re: number[]; im: number[] }, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]`
-- [`irfft2`](functions.md) · function · `(spec: ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[][]`
-- [`irfftn`](functions.md) · function · `(spec: ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[]`
-- [`is2rc`](functions.md) · function · `(g: SignalInput): number[]`
-- [`isallpass`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
-- [`iscola`](functions.md) · function · `(window: SignalInput, noverlap: number, method: 'ola' | 'wola' = 'ola', tol = 1e-10): IscolaResult`
-- [`isfir`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1]): boolean`
-- [`islinphase`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
-- [`ismaxphase`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
-- [`isminphase`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
-- [`isstable`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1]): boolean`
-- [`istft`](functions.md) · function · `(S: { re: NativeMatrixInput<number[][]>; im: NativeMatrixInput<number[][]> }, opts?: StftOptions): number[]`
-- [`kaiserAtten`](functions.md) · function · `(numtaps: number, width: number): number`
-- [`kaiserBesselDerived`](functions.md) · function · `(n: number, beta: number, opts?: WindowOptions): number[]`
-- [`KaiserBesselWindow`](functions.md) · function · `(x: number): number`
-- [`kaiserBeta`](functions.md) · function · `(a: number): number`
-- [`kaiserord`](functions.md) · function · `(ripple: number, width: number): KaiserordSciPyResult`
-- [`kaiserwin`](functions.md) · function · `(f: SignalInput, a: SignalInput, dev: SignalInput): number[]`
-- [`kaiserWindow`](functions.md) · function · `(n: number, beta: number, opts?: WindowOptions): number[]`
-- [`KuwaharaFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, r: number): number[]`
-- [`lanczos`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`lanczosWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`LaplacianFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, r: GaussianScaleSpec): number[]`
-- [`lar2rc`](functions.md) · function · `(g: SignalInput): number[]`
-- [`latc2tf`](functions.md) · function · `(k: RealVec | VectorMatrix, vOrType?: RealVec | VectorMatrix | 'fir' | 'min' | 'max' | 'allpole' | 'allpass' | 'iir'): BaFilter`
-- [`latcfilt`](functions.md) · function · `(k: RealVec | VectorMatrix, vOrX: RealVec | VectorMatrix, xArg?: RealVec | VectorMatrix, ziArg?: RealVec | VectorMatrix): LatticeFilterResult`
-- [`lcorr`](functions.md) · function · `(vx: RealSeq, vy?: RealSeq): number[]`
-- [`levinson`](functions.md) · function · `(r: SignalInput, p?: number): ArModel`
-- [`lfilter`](functions.md) · function · `(b: FilterInput, a: FilterInput, x: Vec): number[]`
-- [`lfilterZi`](functions.md) · function · `(a: number[], b: number[]): number[]`
-- [`lfiltic`](functions.md) · function · `(b: Vec, a: Vec, y: Vec, x?: Vec): number[]`
-- [`LiftingWaveletTransform`](functions.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number, opts?: { method?: 'IntegerLifting' }): WaveletData`
-- [`lombScargle`](functions.md) · function · `(t: Vec, y: Vec, freqs: Vec, opts?: LombScargleOptions): number[]`
-- [`lowpass`](functions.md) · function · `(x: Vec, fpass: number, fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
-- [`lp2bp`](functions.md) · function · `(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter`
-- [`lp2bpZpk`](functions.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1, bw = 1): AnalogProto`
-- [`lp2bs`](functions.md) · function · `(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter`
-- [`lp2bsZpk`](functions.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1, bw = 1): AnalogProto`
-- [`lp2hp`](functions.md) · function · `(b: RealVec, a: RealVec, wo?: number): BaFilter`
-- [`lp2hpZpk`](functions.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1): AnalogProto`
-- [`lp2lp`](functions.md) · function · `(b: RealVec, a: RealVec, wo?: number): BaFilter`
-- [`lp2lpZpk`](functions.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1): AnalogProto`
-- [`lpc`](functions.md) · function · `(x: SignalInput, p?: number): LpcResult`
-- [`lsf2poly`](functions.md) · function · `(lsf: SignalInput): number[]`
-- [`marcumq`](functions.md) · function · `(a: number, b: number, m?: number): number`
-- [`maxDetect`](functions.md) · function · `(data: RealSeq, h?: number, opts?: ExtremaDetectOptions): number[]`
-- [`MaxFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
-- [`maxflat`](functions.md) · function · `(nb: number, na: number, wn: number): BaFilter`
-- [`maxLenSeq`](functions.md) · function · `(nbits: number, opts: MaxLenSeqOptions = {}): MaxLenSeqResult`
-- [`meanfreq`](functions.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): BandFrequencyResult`
-- [`MeanShiftFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, r: number, d: number, opts?: MeanShiftFilterOptions): number[]`
-- [`medfilt1`](functions.md) · function · `(x: RealSeq, n: number = 3, opts?: Medfilt1Options): number[]`
-- [`medfilt2d`](functions.md) · function · `(input: readonly (readonly number[])[], kernelSize: number | readonly [number, number] = 3): number[][]`
-- [`medfreq`](functions.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): BandFrequencyResult`
-- [`MexicanHatWavelet`](functions.md) · function · `(sigma = 1): Wavelet`
-- [`MeyerWavelet`](functions.md) · function · `(n = 3, limit = 8): Wavelet`
-- [`midcross`](functions.md) · function · `(x: SignalInput, opts?: MidcrossOptions): MidcrossResult`
-- [`minDetect`](functions.md) · function · `(data: RealSeq, h?: number, opts?: ExtremaDetectOptions): number[]`
-- [`MinFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
-- [`minimumPhase`](functions.md) · function · `(h: RealVec, methodOrOpts?: 'homomorphic' | 'hilbert' | MinimumPhaseOptions): number[]`
-- [`missing`](functions.md) · function · `(reason: string = 'NotAvailable', tag?: unknown): MissingValue`
-- [`modalfit`](functions.md) · function · `(frf: FrequencyResponses, f: SignalInput, fs: number, modes: number, opts?: ModalfitOptions): ModalfitResult`
-- [`modalfrf`](functions.md) · function · `(x: SignalChannels, y: SignalChannels, fs: number, window: number | SignalInput, opts?: ModalfrfOptions): ModalfrfResult`
-- [`modalsd`](functions.md) · function · `(frf: FrequencyResponses, f: SignalInput, fs: number, opts?: ModalsdOptions): StabilizationPole[][]`
-- [`modulate`](functions.md) · function · `(x: RealSeq, fc: number, fs: number, method: ModulationMethod = 'am', opt?: number | RealSeq): number[]`
-- [`modwpt`](functions.md) · function · `(x: SignalInput, wavelet: OrthogonalWavelet = 'fk18', opts?: ModwptOptions): ModwptResult`
-- [`modwt`](functions.md) · function · `(x: SignalInput, wavelet: OrthogonalWavelet = 'sym4', opts?: ModwtOptions): number[][]`
-- [`MorletWavelet`](functions.md) · function · `(): Wavelet`
-- [`multirate`](functions.md) · function · `(x: RealSeq, n: number, m: number, filterCoeffs?: RealSeq): number[]`
-- [`music`](functions.md) · function · `(E: unknown, N: number): number[]`
-- [`nextFastLen`](functions.md) · function · `(target: number, real: boolean = false): number`
-- [`nextpow2`](functions.md) · function · `(n: number): number`
-- [`normalizeTransferFunction`](functions.md) · function · `(b: RealVec, a: RealVec): NormalizedTransferFunction<number[]>`
-- [`nufft`](functions.md) · function · `(x: unknown, t?: readonly number[], f?: readonly number[]): ComplexSplit<number[]>`
-- [`nufftn`](functions.md) · function · `(x: unknown, t: readonly (readonly number[])[], f: readonly (readonly number[])[]): ComplexSplit<number[]>`
-- [`nuttallWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`oaconvolve`](functions.md) · function · `(a: number[], b: number[], mode?: ConvMode, axes?: readonly number[]): number[]`
-- [`obw`](functions.md) · function · `(x: SignalOrSpectrum, opts?: ObwOptions): PowerBandwidthResult`
-- [`onefn`](functions.md) · function · `(n: number, slope: number = 1, opts?: NoiseGeneratorOptions): number[]`
-- [`orderFilter`](functions.md) · function · `(a: readonly number[] | Float64Array, domain: readonly number[] | Float64Array, rank: number): number[]`
-- [`orderspectrum`](functions.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): { spectrum: number[]; orders: number[] }`
-- [`ordertrack`](functions.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, orders: SignalInput, opts?: OrdertrackOptions): OrdertrackResult`
-- [`orderwaveform`](functions.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, orders: SignalInput, opts?: VoldKalmanOptions): number[][]`
-- [`overshoot`](functions.md) · function · `(x: SignalInput, opts?: AberrationOptions): AberrationResult`
-- [`padding`](functions.md) · function · `(data: RealSeq, padWidth: number | readonly [number, number], mode?: PaddingMode): number[]`
-- [`parzenWindow`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`PaulWavelet`](functions.md) · function · `(n = 4): Wavelet`
-- [`pburg`](functions.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
-- [`pcov`](functions.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
-- [`peak2rms`](functions.md) · function · `(x: SignalInput, opts?: LevelOptions): number`
-- [`peakProminences`](functions.md) · function · `(x: SignalInput, peaks: SignalInput, wlen?: number): PeakProminencesResult`
-- [`peakWidths`](functions.md) · function · `(x: readonly number[], peaks: readonly number[], relHeight?: number): number[]`
-- [`peig`](functions.md) · function · `(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult`
-- [`PeriodogramArray`](functions.md) · function · `(list: unknown, n?: number, d?: number, window?: PartitionWindow): number[]`
-- [`phase`](functions.md) · function · `(v: PhaseValue): number`
-- [`phasecor`](functions.md) · function · `(phasevec: RealSeq, opts?: UnwrapPhaseOptions): number[]`
-- [`phasedelay`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], worN: number | RealVec = 512, opts?: DigitalResponseOptions): PhaseResponseResult`
-- [`phasez`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], worN: number | RealVec = 512, opts?: DigitalResponseOptions): PhaseResponseResult`
-- [`pitchRecognize`](functions.md) · function · `(signal: RealSeq, sampleRate: number = 44100, opts?: PitchRecognizeOptions): PitchRecognizeResult`
-- [`plcorr`](functions.md) · function · `(vx: RealSeq, vy?: RealSeq): number[]`
-- [`plomb`](functions.md) · function · `(x: SignalInput, opts?: PlombOptions): PlombResult`
-- [`pmcov`](functions.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
-- [`pmtm`](functions.md) · function · `(x: SignalInput, opts?: PmtmOptions): PowerSpectrumResult`
-- [`pmusic`](functions.md) · function · `(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult`
-- [`poctave`](functions.md) · function · `(x: SignalOrSpectrum, opts?: PoctaveOptions): PoctaveResult`
-- [`poissonWindow`](functions.md) · function · `(n: number, alpha: number = 3, opts?: WindowOptions): number[]`
-- [`poly2ac`](functions.md) · function · `(a: SignalInput, e: number): number[]`
-- [`poly2lsf`](functions.md) · function · `(a: SignalInput): number[]`
-- [`poly2rc`](functions.md) · function · `(a: SignalInput, e = 0): ReflectionResult`
-- [`polyscale`](functions.md) · function · `(a: RealVec | VectorMatrix, alpha: number): number[]`
-- [`polystab`](functions.md) · function · `(a: RealVec | VectorMatrix): number[]`
-- [`pow2`](functions.md) · function · `(f: number, e?: number): number`
-- [`pow2db`](functions.md) · function · `(y: number): number`
-- [`powerbw`](functions.md) · function · `(x: SignalOrSpectrum, opts?: PowerbwOptions): PowerBandwidthResult`
-- [`prevFastLen`](functions.md) · function · `(target: number, real: boolean = false): number`
-- [`prony`](functions.md) · function · `(h: SignalInput, nb: number, na: number): RationalFilter`
-- [`pspectrum`](functions.md) · function · `(x: unknown, opts?: PspectrumOptions): PspectrumResult`
-- [`pulseperiod`](functions.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
-- [`pulsesep`](functions.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
-- [`pulsewidth`](functions.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
-- [`pulstran`](functions.md) · function · `(t: RealSeq, d: PulstranDelays, func: PulsePrototype, ...args: readonly unknown[]): number[]`
-- [`pwelch`](functions.md) · function · `(x: SignalInput, opts?: AveragedSpectrumOptions): PowerSpectrumResult`
-- [`pyulear`](functions.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
-- [`qspline1d`](functions.md) · function · `(signal: SignalInput, lamb = 0): number[]`
-- [`qspline1dEval`](functions.md) · function · `(cj: SignalInput, newx: SignalInput, dx = 1, x0 = 0): number[]`
-- [`qspline2d`](functions.md) · function · `(signal: SplineImage, lamb = 0, precision = -1): number[][]`
-- [`quantize`](functions.md) · function · `(v: RealSeq, levelsSpec: number | RealSeq): number[]`
-- [`rainflow`](functions.md) · function · `(x: SignalInput, opts?: RainflowOptions): RainflowCycle[]`
-- [`rc2ac`](functions.md) · function · `(k: SignalInput, r0: number): number[]`
-- [`rc2is`](functions.md) · function · `(k: SignalInput): number[]`
-- [`rc2lar`](functions.md) · function · `(k: SignalInput): number[]`
-- [`rc2poly`](functions.md) · function · `(k: SignalInput, r0 = 0): LpcResult`
-- [`rceps`](functions.md) · function · `(x: unknown): RcepsResult`
-- [`rcosdesign`](functions.md) · function · `(beta: number, span: number, sps: number, shape: 'sqrt' | 'normal' = 'sqrt'): number[]`
-- [`rectpuls`](functions.md) · function · `(t: number, w?: number): number`
-- [`refinepeaks`](functions.md) · function · `(y: SignalInput, peaks: SignalInput, opts?: RefinepeaksOptions): RefinepeaksResult`
-- [`remez`](functions.md) · function · `(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], type?: RemezType, fs?: number): number[]`
-- [`resamplePoly`](functions.md) · function · `(x: RealSeq, up: number, down: number, opts?: ResamplePolyOptions): number[]`
-- [`residuez`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, tol = 1e-3): ResidueZResult`
-- [`resourceSearch`](functions.md) · function · `(query: string, opts?: ResourceSearchOptions): ResourceSearchResult[]`
-- [`ReverseBiorthogonalSplineWavelet`](functions.md) · function · `(n = 4, m = 2): Wavelet`
-- [`rfft`](functions.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`rfft2`](functions.md) · function · `(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
-- [`rfftfreq`](functions.md) · function · `(n: number, d: number = 1): number[]`
-- [`rfftn`](functions.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`RidgeFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, sigma?: number): number[]`
-- [`risetime`](functions.md) · function · `(x: SignalInput, opts?: TransitionOptions): TransitionTimeResult`
-- [`rlevinson`](functions.md) · function · `(a: SignalInput, e: number): RlevinsonResult`
-- [`rooteig`](functions.md) · function · `(x: unknown, p: number, opts?: SubspaceOptions): RootSubspaceResult`
-- [`rootmusic`](functions.md) · function · `(x: unknown, p: number, opts?: SubspaceOptions): RootSubspaceResult`
-- [`rpmfreqmap`](functions.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmFrequencyMap`
-- [`rpmordermap`](functions.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmOrderMap`
-- [`rpmtrack`](functions.md) · function · `(x: SignalInput, fs: number, order: number, points: readonly (readonly [number, number])[], opts?: RpmtrackOptions): { rpm: number[]; t: number[] }`
-- [`rssq`](functions.md) · function · `(x: SignalInput, opts?: LevelOptions): number`
-- [`savgol`](functions.md) · function · `(x: Vec, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[]`
-- [`savgolCoeffs`](functions.md) · function · `(windowLength: number, polyorder: number, opts?: SavgolCoeffsOptions): number[]`
-- [`savgolFilter`](functions.md) · function · `(x: RealSeq, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[]`
-- [`sawtooth`](functions.md) · function · `(samples: Vec, width?: number): number[]`
-- [`sawtoothWave`](functions.md) · function · `(x: number, rangeOrOpts?: readonly [number, number] | PeriodicWaveOptions): number`
-- [`scaleFilterSections`](functions.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, norm: 'inf' | 'Linf' | 'two' | 'L2' | 'one' | 'L1' = 'Linf'): ScaledSosResult`
-- [`schurrc`](functions.md) · function · `(r: SignalInput): SchurRecursionResult`
-- [`sepfir2d`](functions.md) · function · `(input: readonly (readonly number[])[], hrow: readonly number[] | Float64Array, hcol: readonly number[] | Float64Array): number[][]`
-- [`seqperiod`](functions.md) · function · `(x: SignalInput, tol = 1e-10): SeqperiodResult`
-- [`settlingtime`](functions.md) · function · `(x: SignalInput, opts: SettlingOptions): SettlingResult`
-- [`sfdr`](functions.md) · function · `(x: SignalOrSpectrum, opts?: SfdrOptions): SfdrResult`
-- [`sgolay`](functions.md) · function · `(order: number, framelen: number, weights?: RealSeq): SgolayResult`
-- [`ShannonWavelet`](functions.md) · function · `(limit = 10): Wavelet`
-- [`shiftdata`](functions.md) · function · `(x: SignalNestedNumberArray, dim?: number): ShiftDataResult`
+- [`digitrevorder`](../reference/functions/functions/signal/d-2/digitrevorder.md) · function · `<T>(x: readonly T[], radix: number): T[]`
+- [`diric`](../reference/functions/functions/signal/d-2/diric.md) · function · `(x: number, n: number): number`
+- [`dirichletWindow`](../reference/functions/functions/signal/d-2/dirichletWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`DiscreteChirpZTransform`](../reference/functions/functions/signal/d-1/DiscreteChirpZTransform.md) · function · `(data: unknown, options: ChirpSpiralOptions = {}): { re: number[]; im: number[] }`
+- [`DiscreteHadamardTransform`](../reference/functions/functions/signal/d-1/DiscreteHadamardTransform.md) · function · `(data: readonly number[] | Float64Array, options?: HadamardTransformOptions): number[]`
+- [`DiscreteWaveletPacketTransform`](../reference/functions/functions/signal/d-1/DiscreteWaveletPacketTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
+- [`DiscreteWaveletTransform`](../reference/functions/functions/signal/d-1/DiscreteWaveletTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
+- [`downsample`](../reference/functions/functions/signal/d-2/downsample.md) · function · `<T>(x: ArrayLike<T>, n: number, phase = 0): T[]`
+- [`dpss`](../reference/functions/functions/signal/d-2/dpss.md) · function · `(n: number, nw: number, kmaxOrOpts?: number | DpssOptions, opts?: DpssOptions): number[] | number[][] | DpssResult`
+- [`dstn`](../reference/functions/functions/signal/d-2/dstn.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
+- [`dtw`](../reference/functions/functions/signal/d-2/dtw.md) · function · `(a: Vec | Channels, b: Vec | Channels, opts?: DtwOptions): DtwResult`
+- [`dutycycle`](../reference/functions/functions/signal/d-2/dutycycle.md) · function · `(tau: number, prf: number): number`
+- [`edr`](../reference/functions/functions/signal/e/edr.md) · function · `(x: unknown, y: unknown, tol: number, opts?: EdrOptions): EdrResult`
+- [`ellip`](../reference/functions/functions/signal/e/ellip.md) · function · `(N: number, rp: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`ellipap`](../reference/functions/functions/signal/e/ellipap.md) · function · `(N: number, rp: number, rs: number): ZpkFilter`
+- [`ellipord`](../reference/functions/functions/signal/e/ellipord.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
+- [`emd`](../reference/functions/functions/signal/e/emd.md) · function · `(x: unknown, opts?: EmdOptions): EmdResult`
+- [`enbw`](../reference/functions/functions/signal/e/enbw.md) · function · `(window: SignalInput, fs?: number): number`
+- [`EntropyFilter`](../reference/functions/functions/signal/e/EntropyFilter.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
+- [`envelope`](../reference/functions/functions/signal/e/envelope.md) · function · `(x: SignalInput, opts?: EnvelopeOptions): EnvelopeResult`
+- [`envspectrum`](../reference/functions/functions/signal/e/envspectrum.md) · function · `(x: SignalInput, fs: number, opts?: EnvspectrumOptions): EnvspectrumResult`
+- [`eqtflength`](../reference/functions/functions/signal/e/eqtflength.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix): EqTfLengthResult`
+- [`EquirippleFilterKernel`](../reference/functions/functions/signal/e/EquirippleFilterKernel.md) · function · `(spec: EquirippleSpec | readonly [type: EquirippleType, spec: EquirippleSpec], n: number): number[]`
+- [`euclidfactors`](../reference/functions/functions/signal/e/euclidfactors.md) · function · `(l: number, m: number): EuclidFactors`
+- [`ewt`](../reference/functions/functions/signal/e/ewt.md) · function · `(x: SignalInput, opts?: EwtOptions): EwtResult`
+- [`exponentialWindow`](../reference/functions/functions/signal/e/exponentialWindow.md) · function · `(n: number, tau: number, opts?: WindowOptions): number[]`
+- [`falltime`](../reference/functions/functions/signal/f-1/falltime.md) · function · `(x: SignalInput, opts?: TransitionOptions): TransitionTimeResult`
+- [`fft2`](../reference/functions/functions/signal/f-1/fft2.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
+- [`fftconvolve`](../reference/functions/functions/signal/f-1/fftconvolve.md) · function · `(a: number[], b: number[], mode?: ConvMode, axes?: readonly number[]): number[]`
+- [`fftfilt`](../reference/functions/functions/signal/f-1/fftfilt.md) · function · `(b: unknown, x: unknown, n?: number): number[]`
+- [`fftfreq`](../reference/functions/functions/signal/f-1/fftfreq.md) · function · `(n: number, d: number = 1): number[]`
+- [`fftn`](../reference/functions/functions/signal/f-1/fftn.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`fftshift`](../reference/functions/functions/signal/f-1/fftshift.md) · function · `(x: VectorMatrix, axes?: number | readonly number[]): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>`
+- [`fht`](../reference/functions/functions/signal/f-1/fht.md) · function · `(a: number[], dln: number, mu: number, offset?: number, bias?: number): number[]`
+- [`fhtoffset`](../reference/functions/functions/signal/f-1/fhtoffset.md) · function · `(dln: number, mu: number, initial: number = 0, bias: number = 0): number`
+- [`fillgaps`](../reference/functions/functions/signal/f-1/fillgaps.md) · function · `(x: SignalInput, opts?: FillgapsOptions): number[]`
+- [`filter2`](../reference/functions/functions/signal/f-1/filter2.md) · function · `(h: unknown, x: unknown, mode: ConvMode = 'same'): number[][]`
+- [`filternorm`](../reference/functions/functions/signal/f-1/filternorm.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], pnorm: 2 | number | 'inf' | 'Inf' = 2, tol = 1e-8): number`
+- [`filtfilt`](../reference/functions/functions/signal/f-1/filtfilt.md) · function · `(b: FilterInput, a: FilterInput, x: Vec, opts?: PadlenOptions): number[]`
+- [`filtic`](../reference/functions/functions/signal/f-1/filtic.md) · function · `(b: Vec, a: Vec, y: Vec, x?: Vec): number[]`
+- [`filtord`](../reference/functions/functions/signal/f-1/filtord.md) · function · `(bOrSosOrFilter: DigitalFilter | Vec | NativeMatrixInput<readonly (readonly number[])[]>, a?: Vec): number`
+- [`findAnomalies`](../reference/functions/functions/signal/f-1/findAnomalies.md) · function · `(data: RealSeq, opts?: AnomalyOptions): AnomalyResult`
+- [`findchangepts`](../reference/functions/functions/signal/f-1/findchangepts.md) · function · `(x: unknown, opts?: FindchangeptsOptions): FindchangeptsResult`
+- [`finddelay`](../reference/functions/functions/signal/f-1/finddelay.md) · function · `(x: SignalInput, y: SignalInput, maxLag?: number): number`
+- [`findFaces`](../reference/functions/functions/signal/f-1/findFaces.md) · function · `(image: readonly (readonly number[])[], opts?: FindFacesOptions): FaceBoundingBox[]`
+- [`findfreqs`](../reference/functions/functions/signal/f-1/findfreqs.md) · function · `(num: RealVec, den: RealVec, N: number, kind?: 'ba'): number[]`
+- [`findPeaks`](../reference/functions/functions/signal/f-1/findPeaks.md) · function · `(x: ArrayLike<number>, opts: FindPeaksOptions & { properties: true; }): FindPeaksResult`
+- [`findPeaksCwt`](../reference/functions/functions/signal/f-1/findPeaksCwt.md) · function · `(x: SignalInput, widths: number | SignalInput, opts?: FindPeaksCwtOptions): number[]`
+- [`findsignal`](../reference/functions/functions/signal/f-2/findsignal.md) · function · `(data: unknown, signal: unknown, opts?: FindsignalOptions): FindsignalResult`
+- [`fir1`](../reference/functions/functions/signal/f-2/fir1.md) · function · `(n: number, Wn: number | readonly number[], ftypeOrOpts?: Fir1Type | Fir1Options | FirWindowSpec, windowOrScale?: FirWindowSpec | boolean | 'scale' | 'noscale', scaleArg?: boolean | 'scale' | 'noscale'): number[]`
+- [`fir2`](../reference/functions/functions/signal/f-2/fir2.md) · function · `(n: number, f: RealVec, m: RealVec, optsOrWindow?: Fir2Options | FirWindowSpec): number[]`
+- [`fircband`](../reference/functions/functions/signal/f-2/fircband.md) · function · `(n: number, f: SignalInput, a: SignalInput, w: SignalInput, c: readonly ('w' | 'c')[]): EquirippleFir`
+- [`firceqrip`](../reference/functions/functions/signal/f-2/firceqrip.md) · function · `(n: number, fo: number, del: SignalInput, opts?: FirceqripOptions): number[]`
+- [`fircls`](../reference/functions/functions/signal/f-2/fircls.md) · function · `(n: number, f: RealVec, amp: RealVec, up: RealVec, lo: RealVec): number[]`
+- [`fircls1`](../reference/functions/functions/signal/f-2/fircls1.md) · function · `(n: number, wo: number, dp: number, ds: number, wpOrType?: number | 'low' | 'high', ws?: number, ftypeArg?: 'low' | 'high'): number[]`
+- [`fireqint`](../reference/functions/functions/signal/f-2/fireqint.md) · function · `(n: FirOrder, l: number, alpha: number, opts?: FireqintOptions): EquirippleFir`
+- [`firgr`](../reference/functions/functions/signal/f-2/firgr.md) · function · `(n: FirOrder, f: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirgrOptions): EquirippleFir`
+- [`firhalfband`](../reference/functions/functions/signal/f-2/firhalfband.md) · function · `(n: number | 'minorder', opts: FirhalfbandOptions): number[]`
+- [`firlp2hp`](../reference/functions/functions/signal/f-2/firlp2hp.md) · function · `(b: SignalInput, type: 'narrow' | 'wide' = 'narrow'): number[]`
+- [`firlp2lp`](../reference/functions/functions/signal/f-2/firlp2lp.md) · function · `(b: SignalInput): number[]`
+- [`firlpnorm`](../reference/functions/functions/signal/f-2/firlpnorm.md) · function · `(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirLpNormOptions): { b: number[]; error: number }`
+- [`firls`](../reference/functions/functions/signal/f-2/firls.md) · function · `(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], fs?: number): number[]`
+- [`firminphase`](../reference/functions/functions/signal/f-2/firminphase.md) · function · `(b: SignalInput, nz?: number): number[]`
+- [`firnyquist`](../reference/functions/functions/signal/f-2/firnyquist.md) · function · `(n: number | 'minorder', l: number, r: number, opts?: FirnyquistOptions): number[]`
+- [`firpm`](../reference/functions/functions/signal/f-2/firpm.md) · function · `(n: number, f: RealVec, a: RealVec, wOrFtype?: RealVec | RemezType, ftypeArg?: RemezType): number[]`
+- [`firpmord`](../reference/functions/functions/signal/f-2/firpmord.md) · function · `(f: RealVec, a: RealVec, dev: RealVec, fs = 2): FirpmordResult`
+- [`firpr2chfb`](../reference/functions/functions/signal/f-2/firpr2chfb.md) · function · `(n: number | 'minorder', fp: number, ripple?: number): TwoChannelBank`
+- [`firtype`](../reference/functions/functions/signal/f-2/firtype.md) · function · `(b: RealVec, tol = 1e-12): 1 | 2 | 3 | 4`
+- [`firwin`](../reference/functions/functions/signal/f-2/firwin.md) · function · `(numtaps: number, cutoff: number | readonly number[], opts?: FirwinOptions): number[]`
+- [`firwin2`](../reference/functions/functions/signal/f-2/firwin2.md) · function · `(numtaps: number, freq: RealVec, gain: RealVec, opts?: Firwin2Options): number[]`
+- [`firwin2d`](../reference/functions/functions/signal/f-2/firwin2d.md) · function · `(hsize: readonly [number, number], window: readonly [FirWindowSpec, FirWindowSpec] | FirWindowSpec, opts: Firwin2dOptions): number[][]`
+- [`firwinBandpass`](../reference/functions/functions/signal/f-2/firwinBandpass.md) · function · `(numtaps: number, cutoffs: readonly [number, number]): number[]`
+- [`flattopWindow`](../reference/functions/functions/signal/f-2/flattopWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`FourierDCTMatrix`](../reference/functions/functions/signal/f-1/FourierDCTMatrix.md) · function · `(n: number, type: TrigTransformType = 2): number[][]`
+- [`FourierDSTMatrix`](../reference/functions/functions/signal/f-1/FourierDSTMatrix.md) · function · `(n: number, type: TrigTransformType = 2): number[][]`
+- [`fourierParameters`](../reference/functions/functions/signal/f-3/fourierParameters.md) · function · `(x: unknown, params: readonly [number, number] = [0, 1], inverse: boolean = false): ComplexSplit<number[]>`
+- [`framesig`](../reference/functions/functions/signal/f-3/framesig.md) · function · `(sig: RealSeq, frameLen: number, frameStep: number, winFunc?: RealSeq | ((n: number) => number[]) | WindowSpec): number[][]`
+- [`freqoctspace`](../reference/functions/functions/signal/f-3/freqoctspace.md) · function · `(fmin: number, fmax: number, n = 1, opts?: FreqoctspaceOptions): OctaveBands`
+- [`freqs`](../reference/functions/functions/signal/f-3/freqs.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, worN: number | RealVec = 200): SystemFreqResponse & { H: Complex[] }`
+- [`freqsZpk`](../reference/functions/functions/signal/f-3/freqsZpk.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN: number | RealVec | VectorMatrix = 200): SystemFreqResponse`
+- [`FrequencySamplingFilterKernel`](../reference/functions/functions/signal/f-1/FrequencySamplingFilterKernel.md) · function · `(amplitudes: readonly number[] | Float64Array, type: 1 | 2 | 3 | 4 = 1): number[]`
+- [`freqz_sos`](../reference/functions/functions/signal/f-3/freqz_sos.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | 'whole' | 'half', fsArg?: number): SystemFreqResponse`
+- [`freqzZpk`](../reference/functions/functions/signal/f-3/freqzZpk.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | 'whole' | 'half', fs?: number): SystemFreqResponse`
+- [`fsst`](../reference/functions/functions/signal/f-3/fsst.md) · function · `(x: unknown, fs: number = 1, opts?: FsstOptions): FsstResult`
+- [`fwht`](../reference/functions/functions/signal/f-3/fwht.md) · function · `(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]`
+- [`GaborWavelet`](../reference/functions/functions/signal/g-h/GaborWavelet.md) · function · `(w = 6): Wavelet`
+- [`gammatone`](../reference/functions/functions/signal/g-h/gammatone.md) · function · `(freq: number, ftype: 'fir' | 'iir', opts: GammatoneOptions = {}): BaFilter`
+- [`gauspuls`](../reference/functions/functions/signal/g-h/gauspuls.md) · function · `(t: 'cutoff', fc?: number, bw?: number, bwr?: number, tprOrOpts?: number | GauspulsOptions): number`
+- [`gaussdesign`](../reference/functions/functions/signal/g-h/gaussdesign.md) · function · `(bt: number, span = 3, sps = 2): number[]`
+- [`gaussianWindow`](../reference/functions/functions/signal/g-h/gaussianWindow.md) · function · `(n: number, std: number, opts?: WindowOptions): number[]`
+- [`gaussn`](../reference/functions/functions/signal/g-h/gaussn.md) · function · `(n: number, opts?: NoiseGeneratorOptions): number[]`
+- [`gaussPulse`](../reference/functions/functions/signal/g-h/gaussPulse.md) · function · `(samples: Vec, fc: number, bw?: number, bwr?: number): number[]`
+- [`gaussSpline`](../reference/functions/functions/signal/g-h/gaussSpline.md) · function · `(x: number, n: number): number`
+- [`gausswin`](../reference/functions/functions/signal/g-h/gausswin.md) · function · `(n: number, alpha: number = 2.5, opts?: WindowOptions): number[]`
+- [`generalCosine`](../reference/functions/functions/signal/g-h/generalCosine.md) · function · `(n: number, a: readonly number[], opts?: WindowOptions): number[]`
+- [`generalGaussian`](../reference/functions/functions/signal/g-h/generalGaussian.md) · function · `(n: number, p: number, sig: number, opts?: WindowOptions): number[]`
+- [`generalHamming`](../reference/functions/functions/signal/g-h/generalHamming.md) · function · `(n: number, alpha: number, opts?: WindowOptions): number[]`
+- [`getWindow`](../reference/functions/functions/signal/g-h/getWindow.md) · function · `(window: WindowSpec, n: number, paramOrOpts?: number | readonly number[] | GetWindowOptions, opts?: GetWindowOptions): number[]`
+- [`gmonopuls`](../reference/functions/functions/signal/g-h/gmonopuls.md) · function · `(t: 'cutoff', fc?: number): number`
+- [`GradientFilter`](../reference/functions/functions/signal/g-h/GradientFilter.md) · function · `(data: readonly number[] | Float64Array, r: GaussianScaleSpec, opts?: GradientFilterOptions): number[]`
+- [`hampel`](../reference/functions/functions/signal/g-h/hampel.md) · function · `(x: RealSeq, k: number = 3, nsigma: number = 3): HampelResult`
+- [`hannPoissonWindow`](../reference/functions/functions/signal/g-h/hannPoissonWindow.md) · function · `(n: number, alpha: number = 1, opts?: WindowOptions): number[]`
+- [`hfft`](../reference/functions/functions/signal/g-h/hfft.md) · function · `(x: number[] | ComplexSplit<number[]>, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]`
+- [`hfft2`](../reference/functions/functions/signal/g-h/hfft2.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[][]`
+- [`hfftn`](../reference/functions/functions/signal/g-h/hfftn.md) · function · `(x: number[] | ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[]`
+- [`hht`](../reference/functions/functions/signal/g-h/hht.md) · function · `(imfs: unknown, fs: number = 1, opts?: HhtOptions): HhtResult`
+- [`highpass`](../reference/functions/functions/signal/g-h/highpass.md) · function · `(x: Vec, fpass: number, fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
+- [`hilbert`](../reference/functions/functions/signal/g-h/hilbert.md) · function · `(x: Vec, nOrOpts?: number | HilbertOptions, axis?: number): Complex[]`
+- [`hilbert2`](../reference/functions/functions/signal/g-h/hilbert2.md) · function · `(x: readonly (readonly number[])[] | readonly number[], nOrOpts?: number | readonly [number, number] | Hilbert2Options, axes?: readonly [number, number]): Complex[][]`
+- [`HilbertFilter`](../reference/functions/functions/signal/g-h/HilbertFilter.md) · function · `(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]`
+- [`icceps`](../reference/functions/functions/signal/i-1/icceps.md) · function · `(xhat: unknown, nd: number = 0): number[]`
+- [`icpt`](../reference/functions/functions/signal/i-1/icpt.md) · function · `(coeffs: unknown, originalLength?: number): number[]`
+- [`icwt`](../reference/functions/functions/signal/i-1/icwt.md) · function · `(coeffs: number[][], scales: number[], wavelet?: string): number[]`
+- [`idctn`](../reference/functions/functions/signal/i-1/idctn.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
+- [`idht`](../reference/functions/functions/signal/i-1/idht.md) · function · `(X: unknown, opts?: DhtOptions): number[]`
+- [`idstn`](../reference/functions/functions/signal/i-1/idstn.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
+- [`idwt`](../reference/functions/functions/signal/i-1/idwt.md) · function · `(a: number[], b: number[], wavelet?: string): number[]`
+- [`ifft2`](../reference/functions/functions/signal/i-1/ifft2.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
+- [`ifftn`](../reference/functions/functions/signal/i-1/ifftn.md) · function · `(x: number[] | ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`ifftshift`](../reference/functions/functions/signal/i-1/ifftshift.md) · function · `(x: VectorMatrix, axes?: number | readonly number[]): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>`
+- [`ifht`](../reference/functions/functions/signal/i-1/ifht.md) · function · `(A: number[], dln: number, mu: number, offset?: number, bias?: number): number[]`
+- [`ifir`](../reference/functions/functions/signal/i-1/ifir.md) · function · `(l: number, type: 'low' | 'high', f: SignalInput, dev: SignalInput): InterpolatedFir`
+- [`ifsst`](../reference/functions/functions/signal/i-1/ifsst.md) · function · `(s: { re: number[][]; im: number[][]; frequencies?: number[]; windowCenter?: number }, freqRange?: readonly [number, number]): number[]`
+- [`ifwht`](../reference/functions/functions/signal/i-1/ifwht.md) · function · `(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]`
+- [`ihfft`](../reference/functions/functions/signal/i-1/ihfft.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`ihfft2`](../reference/functions/functions/signal/i-1/ihfft2.md) · function · `(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
+- [`ihfftn`](../reference/functions/functions/signal/i-1/ihfftn.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`iirbpc2bpc`](../reference/functions/functions/signal/i-1/iirbpc2bpc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: readonly number[], wt: readonly number[]): TransformedFilter<Complex>`
+- [`iircomb`](../reference/functions/functions/signal/i-1/iircomb.md) · function · `(w0: number, Q: number, ftypeOrOpts?: 'notch' | 'peak' | IircombOptions, fs?: number, opts?: { passZero?: boolean }): BaFilter`
+- [`iirdesign`](../reference/functions/functions/signal/i-1/iirdesign.md) · function · `(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: Omit<IirDesignSpecOptions, 'output'> & { output?: 'ba' }): BaFilter`
+- [`iirfilter`](../reference/functions/functions/signal/i-1/iirfilter.md) · function · `(N: number, Wn: number | readonly number[], opts?: Omit<IirFilterOptions, 'output'> & { output?: 'ba' }): BaFilter`
+- [`iirftransf`](../reference/functions/functions/signal/i-2/iirftransf.md) · function · `(b: RealVec, a: RealVec, ftfNum: RealVec, ftfDen: RealVec): { b: number[]; a: number[] }`
+- [`iirgrpdelay`](../reference/functions/functions/signal/i-2/iirgrpdelay.md) · function · `(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: GroupDelayOptions): GroupDelayFilter`
+- [`iirhigh`](../reference/functions/functions/signal/i-2/iirhigh.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
+- [`iirlinphase`](../reference/functions/functions/signal/i-2/iirlinphase.md) · function · `(opts: Omit<HalfbandIirOptions, 'designMethod'>): HalfbandIir`
+- [`iirlow`](../reference/functions/functions/signal/i-2/iirlow.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
+- [`iirlp2bp`](../reference/functions/functions/signal/i-2/iirlp2bp.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[]): TransformedFilter`
+- [`iirlp2bpc`](../reference/functions/functions/signal/i-2/iirlp2bpc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
+- [`iirlp2bs`](../reference/functions/functions/signal/i-2/iirlp2bs.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[]): TransformedFilter`
+- [`iirlp2bsc`](../reference/functions/functions/signal/i-2/iirlp2bsc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
+- [`iirlp2hp`](../reference/functions/functions/signal/i-2/iirlp2hp.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
+- [`iirlp2lp`](../reference/functions/functions/signal/i-2/iirlp2lp.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
+- [`iirlp2mb`](../reference/functions/functions/signal/i-2/iirlp2mb.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[], pass?: MappingBand): TransformedFilter`
+- [`iirlp2mbc`](../reference/functions/functions/signal/i-2/iirlp2mbc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
+- [`iirlp2xc`](../reference/functions/functions/signal/i-2/iirlp2xc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: readonly number[], wt: readonly number[]): TransformedFilter<Complex>`
+- [`iirlp2xn`](../reference/functions/functions/signal/i-2/iirlp2xn.md) · function · `(b: RealVec, a: RealVec, wo: readonly number[], wt: readonly number[], pass?: MappingBand): TransformedFilter`
+- [`iirlpnorm`](../reference/functions/functions/signal/i-2/iirlpnorm.md) · function · `(n: number, d: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: IirLpNormOptions): LpNormFilter`
+- [`iirlpnormc`](../reference/functions/functions/signal/i-2/iirlpnormc.md) · function · `(n: number, d: number, f: SignalInput, edges: SignalInput, a: SignalInput, w: SignalInput | undefined, radius: number, opts?: Omit<IirLpNormOptions, 'radius'>): LpNormFilter`
+- [`iirls`](../reference/functions/functions/signal/i-2/iirls.md) · function · `(nb: number, na: number, f: SignalInput, h: unknown, w?: SignalInput): BaFilter`
+- [`iirNotch`](../reference/functions/functions/signal/i-1/iirNotch.md) · function · `(w0: number, Q: number, opts: NotchPeakWidthOptions = {}): BiquadCoefficients`
+- [`iirparameq`](../reference/functions/functions/signal/i-2/iirparameq.md) · function · `(n: number, g: number, w0: number, bw: number, opts?: ParametricEqOptions): DigitalFilter`
+- [`iirpass`](../reference/functions/functions/signal/i-2/iirpass.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, flow: number, fhigh: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
+- [`iirPeak`](../reference/functions/functions/signal/i-1/iirPeak.md) · function · `(w0: number, Q: number, opts: NotchPeakWidthOptions = {}): BiquadCoefficients`
+- [`iirpowcomp`](../reference/functions/functions/signal/i-2/iirpowcomp.md) · function · `(b: RealVec, a: RealVec): PowerComplement`
+- [`iirrateup`](../reference/functions/functions/signal/i-2/iirrateup.md) · function · `(b: RealVec, a: RealVec, n: number): TransformedFilter`
+- [`iirshift`](../reference/functions/functions/signal/i-2/iirshift.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
+- [`iirshiftc`](../reference/functions/functions/signal/i-2/iirshiftc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: number): TransformedFilter<Complex>`
+- [`iirstop`](../reference/functions/functions/signal/i-2/iirstop.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, flow: number, fhigh: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
+- [`impinvar`](../reference/functions/functions/signal/i-3/impinvar.md) · function · `(b: RealVec, a: RealVec, fs = 1, tol = 1e-3): BaFilter`
+- [`impulseResponse`](../reference/functions/functions/signal/i-3/impulseResponse.md) · function · `(a: number[], b: number[], n: number): number[]`
+- [`impz`](../reference/functions/functions/signal/i-3/impz.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], n?: number, fs?: number): TimeResponseResult`
+- [`impzlength`](../reference/functions/functions/signal/i-3/impzlength.md) · function · `(bOrSos: RealVec | VectorMatrix | readonly (readonly number[])[], a: RealVec | VectorMatrix = [1], tol = 5e-5): number`
+- [`instbw`](../reference/functions/functions/signal/i-3/instbw.md) · function · `(x: SignalInput | TimeFrequencyDistribution, opts?: InstbwOptions): InstbwResult`
+- [`instfreq`](../reference/functions/functions/signal/i-3/instfreq.md) · function · `(x: SignalInput | TimeFrequencyDistribution, opts?: InstfreqOptions): InstfreqResult`
+- [`interpolateSignal`](../reference/functions/functions/signal/i-3/interpolateSignal.md) · function · `(x: SignalInput, r: number, opts?: InterpolateSignalOptions): number[]`
+- [`intfilt`](../reference/functions/functions/signal/i-3/intfilt.md) · function · `(r: number, l: number, alphaOrType: number | 'Lagrange' | 'lagrange' = 0.5): number[]`
+- [`InverseSpectrogram`](../reference/functions/functions/signal/i-1/InverseSpectrogram.md) · function · `(spectrogram: unknown, n?: number, d?: number, window?: PartitionWindow, opts?: InverseSpectrogramOptions): number[]`
+- [`InverseWaveletTransform`](../reference/functions/functions/signal/i-1/InverseWaveletTransform.md) · function · `(data: WaveletData): WaveletCoefficients`
+- [`invfreqs`](../reference/functions/functions/signal/i-3/invfreqs.md) · function · `(h: unknown, w: SignalInput, nb: number, na: number, opts?: InvfreqOptions): RationalFilter`
+- [`invfreqz`](../reference/functions/functions/signal/i-3/invfreqz.md) · function · `(h: unknown, w: SignalInput, nb: number, na: number, opts?: InvfreqOptions): RationalFilter`
+- [`invres`](../reference/functions/functions/signal/i-3/invres.md) · function · `(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult`
+- [`invresz`](../reference/functions/functions/signal/i-3/invresz.md) · function · `(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult`
+- [`irfft`](../reference/functions/functions/signal/i-3/irfft.md) · function · `(spec: { re: number[]; im: number[] }, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]`
+- [`irfft2`](../reference/functions/functions/signal/i-3/irfft2.md) · function · `(spec: ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[][]`
+- [`irfftn`](../reference/functions/functions/signal/i-3/irfftn.md) · function · `(spec: ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[]`
+- [`is2rc`](../reference/functions/functions/signal/i-3/is2rc.md) · function · `(g: SignalInput): number[]`
+- [`isallpass`](../reference/functions/functions/signal/i-3/isallpass.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
+- [`iscola`](../reference/functions/functions/signal/i-3/iscola.md) · function · `(window: SignalInput, noverlap: number, method: 'ola' | 'wola' = 'ola', tol = 1e-10): IscolaResult`
+- [`isfir`](../reference/functions/functions/signal/i-3/isfir.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1]): boolean`
+- [`islinphase`](../reference/functions/functions/signal/i-3/islinphase.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
+- [`ismaxphase`](../reference/functions/functions/signal/i-3/ismaxphase.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
+- [`isminphase`](../reference/functions/functions/signal/i-3/isminphase.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
+- [`isstable`](../reference/functions/functions/signal/i-3/isstable.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1]): boolean`
+- [`istft`](../reference/functions/functions/signal/i-3/istft.md) · function · `(S: { re: NativeMatrixInput<number[][]>; im: NativeMatrixInput<number[][]> }, opts?: StftOptions): number[]`
+- [`kaiserAtten`](../reference/functions/functions/signal/k/kaiserAtten.md) · function · `(numtaps: number, width: number): number`
+- [`kaiserBesselDerived`](../reference/functions/functions/signal/k/kaiserBesselDerived.md) · function · `(n: number, beta: number, opts?: WindowOptions): number[]`
+- [`KaiserBesselWindow`](../reference/functions/functions/signal/k/KaiserBesselWindow.md) · function · `(x: number): number`
+- [`kaiserBeta`](../reference/functions/functions/signal/k/kaiserBeta.md) · function · `(a: number): number`
+- [`kaiserord`](../reference/functions/functions/signal/k/kaiserord.md) · function · `(ripple: number, width: number): KaiserordSciPyResult`
+- [`kaiserwin`](../reference/functions/functions/signal/k/kaiserwin.md) · function · `(f: SignalInput, a: SignalInput, dev: SignalInput): number[]`
+- [`kaiserWindow`](../reference/functions/functions/signal/k/kaiserWindow.md) · function · `(n: number, beta: number, opts?: WindowOptions): number[]`
+- [`KuwaharaFilter`](../reference/functions/functions/signal/k/KuwaharaFilter.md) · function · `(data: readonly number[] | Float64Array, r: number): number[]`
+- [`lanczos`](../reference/functions/functions/signal/l/lanczos.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`lanczosWindow`](../reference/functions/functions/signal/l/lanczosWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`LaplacianFilter`](../reference/functions/functions/signal/l/LaplacianFilter.md) · function · `(data: readonly number[] | Float64Array, r: GaussianScaleSpec): number[]`
+- [`lar2rc`](../reference/functions/functions/signal/l/lar2rc.md) · function · `(g: SignalInput): number[]`
+- [`latc2tf`](../reference/functions/functions/signal/l/latc2tf.md) · function · `(k: RealVec | VectorMatrix, vOrType?: RealVec | VectorMatrix | 'fir' | 'min' | 'max' | 'allpole' | 'allpass' | 'iir'): BaFilter`
+- [`latcfilt`](../reference/functions/functions/signal/l/latcfilt.md) · function · `(k: RealVec | VectorMatrix, vOrX: RealVec | VectorMatrix, xArg?: RealVec | VectorMatrix, ziArg?: RealVec | VectorMatrix): LatticeFilterResult`
+- [`lcorr`](../reference/functions/functions/signal/l/lcorr.md) · function · `(vx: RealSeq, vy?: RealSeq): number[]`
+- [`levinson`](../reference/functions/functions/signal/l/levinson.md) · function · `(r: SignalInput, p?: number): ArModel`
+- [`lfilter`](../reference/functions/functions/signal/l/lfilter.md) · function · `(b: FilterInput, a: FilterInput, x: Vec): number[]`
+- [`lfilterZi`](../reference/functions/functions/signal/l/lfilterZi.md) · function · `(a: number[], b: number[]): number[]`
+- [`lfiltic`](../reference/functions/functions/signal/l/lfiltic.md) · function · `(b: Vec, a: Vec, y: Vec, x?: Vec): number[]`
+- [`LiftingWaveletTransform`](../reference/functions/functions/signal/l/LiftingWaveletTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number, opts?: { method?: 'IntegerLifting' }): WaveletData`
+- [`lombScargle`](../reference/functions/functions/signal/l/lombScargle.md) · function · `(t: Vec, y: Vec, freqs: Vec, opts?: LombScargleOptions): number[]`
+- [`lowpass`](../reference/functions/functions/signal/l/lowpass.md) · function · `(x: Vec, fpass: number, fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
+- [`lp2bp`](../reference/functions/functions/signal/l/lp2bp.md) · function · `(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter`
+- [`lp2bpZpk`](../reference/functions/functions/signal/l/lp2bpZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1, bw = 1): AnalogProto`
+- [`lp2bs`](../reference/functions/functions/signal/l/lp2bs.md) · function · `(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter`
+- [`lp2bsZpk`](../reference/functions/functions/signal/l/lp2bsZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1, bw = 1): AnalogProto`
+- [`lp2hp`](../reference/functions/functions/signal/l/lp2hp.md) · function · `(b: RealVec, a: RealVec, wo?: number): BaFilter`
+- [`lp2hpZpk`](../reference/functions/functions/signal/l/lp2hpZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1): AnalogProto`
+- [`lp2lp`](../reference/functions/functions/signal/l/lp2lp.md) · function · `(b: RealVec, a: RealVec, wo?: number): BaFilter`
+- [`lp2lpZpk`](../reference/functions/functions/signal/l/lp2lpZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1): AnalogProto`
+- [`lpc`](../reference/functions/functions/signal/l/lpc.md) · function · `(x: SignalInput, p?: number): LpcResult`
+- [`lsf2poly`](../reference/functions/functions/signal/l/lsf2poly.md) · function · `(lsf: SignalInput): number[]`
+- [`marcumq`](../reference/functions/functions/signal/m-1/marcumq.md) · function · `(a: number, b: number, m?: number): number`
+- [`maxDetect`](../reference/functions/functions/signal/m-1/maxDetect.md) · function · `(data: RealSeq, h?: number, opts?: ExtremaDetectOptions): number[]`
+- [`MaxFilter`](../reference/functions/functions/signal/m-1/MaxFilter.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
+- [`maxflat`](../reference/functions/functions/signal/m-1/maxflat.md) · function · `(nb: number, na: number, wn: number): BaFilter`
+- [`maxLenSeq`](../reference/functions/functions/signal/m-1/maxLenSeq.md) · function · `(nbits: number, opts: MaxLenSeqOptions = {}): MaxLenSeqResult`
+- [`meanfreq`](../reference/functions/functions/signal/m-1/meanfreq.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): BandFrequencyResult`
+- [`MeanShiftFilter`](../reference/functions/functions/signal/m-1/MeanShiftFilter.md) · function · `(data: readonly number[] | Float64Array, r: number, d: number, opts?: MeanShiftFilterOptions): number[]`
+- [`medfilt1`](../reference/functions/functions/signal/m-1/medfilt1.md) · function · `(x: RealSeq, n: number = 3, opts?: Medfilt1Options): number[]`
+- [`medfilt2d`](../reference/functions/functions/signal/m-1/medfilt2d.md) · function · `(input: readonly (readonly number[])[], kernelSize: number | readonly [number, number] = 3): number[][]`
+- [`medfreq`](../reference/functions/functions/signal/m-1/medfreq.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): BandFrequencyResult`
+- [`MexicanHatWavelet`](../reference/functions/functions/signal/m-1/MexicanHatWavelet.md) · function · `(sigma = 1): Wavelet`
+- [`MeyerWavelet`](../reference/functions/functions/signal/m-1/MeyerWavelet.md) · function · `(n = 3, limit = 8): Wavelet`
+- [`midcross`](../reference/functions/functions/signal/m-1/midcross.md) · function · `(x: SignalInput, opts?: MidcrossOptions): MidcrossResult`
+- [`minDetect`](../reference/functions/functions/signal/m-1/minDetect.md) · function · `(data: RealSeq, h?: number, opts?: ExtremaDetectOptions): number[]`
+- [`MinFilter`](../reference/functions/functions/signal/m-1/MinFilter.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
+- [`minimumPhase`](../reference/functions/functions/signal/m-1/minimumPhase.md) · function · `(h: RealVec, methodOrOpts?: 'homomorphic' | 'hilbert' | MinimumPhaseOptions): number[]`
+- [`missing`](../reference/functions/functions/signal/m-1/missing.md) · function · `(reason: string = 'NotAvailable', tag?: unknown): MissingValue`
+- [`modalfit`](../reference/functions/functions/signal/m-1/modalfit.md) · function · `(frf: FrequencyResponses, f: SignalInput, fs: number, modes: number, opts?: ModalfitOptions): ModalfitResult`
+- [`modalfrf`](../reference/functions/functions/signal/m-1/modalfrf.md) · function · `(x: SignalChannels, y: SignalChannels, fs: number, window: number | SignalInput, opts?: ModalfrfOptions): ModalfrfResult`
+- [`modalsd`](../reference/functions/functions/signal/m-1/modalsd.md) · function · `(frf: FrequencyResponses, f: SignalInput, fs: number, opts?: ModalsdOptions): StabilizationPole[][]`
+- [`modulate`](../reference/functions/functions/signal/m-1/modulate.md) · function · `(x: RealSeq, fc: number, fs: number, method: ModulationMethod = 'am', opt?: number | RealSeq): number[]`
+- [`modwpt`](../reference/functions/functions/signal/m-1/modwpt.md) · function · `(x: SignalInput, wavelet: OrthogonalWavelet = 'fk18', opts?: ModwptOptions): ModwptResult`
+- [`modwt`](../reference/functions/functions/signal/m-1/modwt.md) · function · `(x: SignalInput, wavelet: OrthogonalWavelet = 'sym4', opts?: ModwtOptions): number[][]`
+- [`MorletWavelet`](../reference/functions/functions/signal/m-1/MorletWavelet.md) · function · `(): Wavelet`
+- [`multirate`](../reference/functions/functions/signal/m-1/multirate.md) · function · `(x: RealSeq, n: number, m: number, filterCoeffs?: RealSeq): number[]`
+- [`music`](../reference/functions/functions/signal/m-2/music.md) · function · `(E: unknown, N: number): number[]`
+- [`nextFastLen`](../reference/functions/functions/signal/n-o/nextFastLen.md) · function · `(target: number, real: boolean = false): number`
+- [`nextpow2`](../reference/functions/functions/signal/n-o/nextpow2.md) · function · `(n: number): number`
+- [`normalizeTransferFunction`](../reference/functions/functions/signal/n-o/normalizeTransferFunction.md) · function · `(b: RealVec, a: RealVec): NormalizedTransferFunction<number[]>`
+- [`nufft`](../reference/functions/functions/signal/n-o/nufft.md) · function · `(x: unknown, t?: readonly number[], f?: readonly number[]): ComplexSplit<number[]>`
+- [`nufftn`](../reference/functions/functions/signal/n-o/nufftn.md) · function · `(x: unknown, t: readonly (readonly number[])[], f: readonly (readonly number[])[]): ComplexSplit<number[]>`
+- [`nuttallWindow`](../reference/functions/functions/signal/n-o/nuttallWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`oaconvolve`](../reference/functions/functions/signal/n-o/oaconvolve.md) · function · `(a: number[], b: number[], mode?: ConvMode, axes?: readonly number[]): number[]`
+- [`obw`](../reference/functions/functions/signal/n-o/obw.md) · function · `(x: SignalOrSpectrum, opts?: ObwOptions): PowerBandwidthResult`
+- [`onefn`](../reference/functions/functions/signal/n-o/onefn.md) · function · `(n: number, slope: number = 1, opts?: NoiseGeneratorOptions): number[]`
+- [`orderFilter`](../reference/functions/functions/signal/n-o/orderFilter.md) · function · `(a: readonly number[] | Float64Array, domain: readonly number[] | Float64Array, rank: number): number[]`
+- [`orderspectrum`](../reference/functions/functions/signal/n-o/orderspectrum.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): { spectrum: number[]; orders: number[] }`
+- [`ordertrack`](../reference/functions/functions/signal/n-o/ordertrack.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, orders: SignalInput, opts?: OrdertrackOptions): OrdertrackResult`
+- [`orderwaveform`](../reference/functions/functions/signal/n-o/orderwaveform.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, orders: SignalInput, opts?: VoldKalmanOptions): number[][]`
+- [`overshoot`](../reference/functions/functions/signal/n-o/overshoot.md) · function · `(x: SignalInput, opts?: AberrationOptions): AberrationResult`
+- [`padding`](../reference/functions/functions/signal/p-1/padding.md) · function · `(data: RealSeq, padWidth: number | readonly [number, number], mode?: PaddingMode): number[]`
+- [`parzenWindow`](../reference/functions/functions/signal/p-1/parzenWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`PaulWavelet`](../reference/functions/functions/signal/p-1/PaulWavelet.md) · function · `(n = 4): Wavelet`
+- [`pburg`](../reference/functions/functions/signal/p-1/pburg.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
+- [`pcov`](../reference/functions/functions/signal/p-1/pcov.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
+- [`peak2rms`](../reference/functions/functions/signal/p-1/peak2rms.md) · function · `(x: SignalInput, opts?: LevelOptions): number`
+- [`peakProminences`](../reference/functions/functions/signal/p-1/peakProminences.md) · function · `(x: SignalInput, peaks: SignalInput, wlen?: number): PeakProminencesResult`
+- [`peakWidths`](../reference/functions/functions/signal/p-1/peakWidths.md) · function · `(x: readonly number[], peaks: readonly number[], relHeight?: number): number[]`
+- [`peig`](../reference/functions/functions/signal/p-1/peig.md) · function · `(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult`
+- [`PeriodogramArray`](../reference/functions/functions/signal/p-1/PeriodogramArray.md) · function · `(list: unknown, n?: number, d?: number, window?: PartitionWindow): number[]`
+- [`phase`](../reference/functions/functions/signal/p-1/phase.md) · function · `(v: PhaseValue): number`
+- [`phasecor`](../reference/functions/functions/signal/p-1/phasecor.md) · function · `(phasevec: RealSeq, opts?: UnwrapPhaseOptions): number[]`
+- [`phasedelay`](../reference/functions/functions/signal/p-1/phasedelay.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], worN: number | RealVec = 512, opts?: DigitalResponseOptions): PhaseResponseResult`
+- [`phasez`](../reference/functions/functions/signal/p-1/phasez.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], worN: number | RealVec = 512, opts?: DigitalResponseOptions): PhaseResponseResult`
+- [`pitchRecognize`](../reference/functions/functions/signal/p-1/pitchRecognize.md) · function · `(signal: RealSeq, sampleRate: number = 44100, opts?: PitchRecognizeOptions): PitchRecognizeResult`
+- [`plcorr`](../reference/functions/functions/signal/p-1/plcorr.md) · function · `(vx: RealSeq, vy?: RealSeq): number[]`
+- [`plomb`](../reference/functions/functions/signal/p-1/plomb.md) · function · `(x: SignalInput, opts?: PlombOptions): PlombResult`
+- [`pmcov`](../reference/functions/functions/signal/p-1/pmcov.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
+- [`pmtm`](../reference/functions/functions/signal/p-1/pmtm.md) · function · `(x: SignalInput, opts?: PmtmOptions): PowerSpectrumResult`
+- [`pmusic`](../reference/functions/functions/signal/p-1/pmusic.md) · function · `(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult`
+- [`poctave`](../reference/functions/functions/signal/p-1/poctave.md) · function · `(x: SignalOrSpectrum, opts?: PoctaveOptions): PoctaveResult`
+- [`poissonWindow`](../reference/functions/functions/signal/p-1/poissonWindow.md) · function · `(n: number, alpha: number = 3, opts?: WindowOptions): number[]`
+- [`poly2ac`](../reference/functions/functions/signal/p-1/poly2ac.md) · function · `(a: SignalInput, e: number): number[]`
+- [`poly2lsf`](../reference/functions/functions/signal/p-1/poly2lsf.md) · function · `(a: SignalInput): number[]`
+- [`poly2rc`](../reference/functions/functions/signal/p-1/poly2rc.md) · function · `(a: SignalInput, e = 0): ReflectionResult`
+- [`polyscale`](../reference/functions/functions/signal/p-2/polyscale.md) · function · `(a: RealVec | VectorMatrix, alpha: number): number[]`
+- [`polystab`](../reference/functions/functions/signal/p-2/polystab.md) · function · `(a: RealVec | VectorMatrix): number[]`
+- [`pow2`](../reference/functions/functions/signal/p-2/pow2.md) · function · `(f: number, e?: number): number`
+- [`pow2db`](../reference/functions/functions/signal/p-2/pow2db.md) · function · `(y: number): number`
+- [`powerbw`](../reference/functions/functions/signal/p-2/powerbw.md) · function · `(x: SignalOrSpectrum, opts?: PowerbwOptions): PowerBandwidthResult`
+- [`prevFastLen`](../reference/functions/functions/signal/p-2/prevFastLen.md) · function · `(target: number, real: boolean = false): number`
+- [`prony`](../reference/functions/functions/signal/p-2/prony.md) · function · `(h: SignalInput, nb: number, na: number): RationalFilter`
+- [`pspectrum`](../reference/functions/functions/signal/p-2/pspectrum.md) · function · `(x: unknown, opts?: PspectrumOptions): PspectrumResult`
+- [`pulseperiod`](../reference/functions/functions/signal/p-2/pulseperiod.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
+- [`pulsesep`](../reference/functions/functions/signal/p-2/pulsesep.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
+- [`pulsewidth`](../reference/functions/functions/signal/p-2/pulsewidth.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
+- [`pulstran`](../reference/functions/functions/signal/p-2/pulstran.md) · function · `(t: RealSeq, d: PulstranDelays, func: PulsePrototype, ...args: readonly unknown[]): number[]`
+- [`pwelch`](../reference/functions/functions/signal/p-2/pwelch.md) · function · `(x: SignalInput, opts?: AveragedSpectrumOptions): PowerSpectrumResult`
+- [`pyulear`](../reference/functions/functions/signal/p-2/pyulear.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
+- [`qspline1d`](../reference/functions/functions/signal/q/qspline1d.md) · function · `(signal: SignalInput, lamb = 0): number[]`
+- [`qspline1dEval`](../reference/functions/functions/signal/q/qspline1dEval.md) · function · `(cj: SignalInput, newx: SignalInput, dx = 1, x0 = 0): number[]`
+- [`qspline2d`](../reference/functions/functions/signal/q/qspline2d.md) · function · `(signal: SplineImage, lamb = 0, precision = -1): number[][]`
+- [`quantize`](../reference/functions/functions/signal/q/quantize.md) · function · `(v: RealSeq, levelsSpec: number | RealSeq): number[]`
+- [`rainflow`](../reference/functions/functions/signal/r-1/rainflow.md) · function · `(x: SignalInput, opts?: RainflowOptions): RainflowCycle[]`
+- [`rc2ac`](../reference/functions/functions/signal/r-1/rc2ac.md) · function · `(k: SignalInput, r0: number): number[]`
+- [`rc2is`](../reference/functions/functions/signal/r-1/rc2is.md) · function · `(k: SignalInput): number[]`
+- [`rc2lar`](../reference/functions/functions/signal/r-1/rc2lar.md) · function · `(k: SignalInput): number[]`
+- [`rc2poly`](../reference/functions/functions/signal/r-1/rc2poly.md) · function · `(k: SignalInput, r0 = 0): LpcResult`
+- [`rceps`](../reference/functions/functions/signal/r-1/rceps.md) · function · `(x: unknown): RcepsResult`
+- [`rcosdesign`](../reference/functions/functions/signal/r-1/rcosdesign.md) · function · `(beta: number, span: number, sps: number, shape: 'sqrt' | 'normal' = 'sqrt'): number[]`
+- [`rectpuls`](../reference/functions/functions/signal/r-1/rectpuls.md) · function · `(t: number, w?: number): number`
+- [`refinepeaks`](../reference/functions/functions/signal/r-1/refinepeaks.md) · function · `(y: SignalInput, peaks: SignalInput, opts?: RefinepeaksOptions): RefinepeaksResult`
+- [`remez`](../reference/functions/functions/signal/r-1/remez.md) · function · `(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], type?: RemezType, fs?: number): number[]`
+- [`resamplePoly`](../reference/functions/functions/signal/r-1/resamplePoly.md) · function · `(x: RealSeq, up: number, down: number, opts?: ResamplePolyOptions): number[]`
+- [`residuez`](../reference/functions/functions/signal/r-1/residuez.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, tol = 1e-3): ResidueZResult`
+- [`resourceSearch`](../reference/functions/functions/signal/r-1/resourceSearch.md) · function · `(query: string, opts?: ResourceSearchOptions): ResourceSearchResult[]`
+- [`ReverseBiorthogonalSplineWavelet`](../reference/functions/functions/signal/r-1/ReverseBiorthogonalSplineWavelet.md) · function · `(n = 4, m = 2): Wavelet`
+- [`rfft`](../reference/functions/functions/signal/r-1/rfft.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`rfft2`](../reference/functions/functions/signal/r-1/rfft2.md) · function · `(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
+- [`rfftfreq`](../reference/functions/functions/signal/r-1/rfftfreq.md) · function · `(n: number, d: number = 1): number[]`
+- [`rfftn`](../reference/functions/functions/signal/r-1/rfftn.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`RidgeFilter`](../reference/functions/functions/signal/r-1/RidgeFilter.md) · function · `(data: readonly number[] | Float64Array, sigma?: number): number[]`
+- [`risetime`](../reference/functions/functions/signal/r-1/risetime.md) · function · `(x: SignalInput, opts?: TransitionOptions): TransitionTimeResult`
+- [`rlevinson`](../reference/functions/functions/signal/r-1/rlevinson.md) · function · `(a: SignalInput, e: number): RlevinsonResult`
+- [`rooteig`](../reference/functions/functions/signal/r-1/rooteig.md) · function · `(x: unknown, p: number, opts?: SubspaceOptions): RootSubspaceResult`
+- [`rootmusic`](../reference/functions/functions/signal/r-1/rootmusic.md) · function · `(x: unknown, p: number, opts?: SubspaceOptions): RootSubspaceResult`
+- [`rpmfreqmap`](../reference/functions/functions/signal/r-1/rpmfreqmap.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmFrequencyMap`
+- [`rpmordermap`](../reference/functions/functions/signal/r-1/rpmordermap.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmOrderMap`
+- [`rpmtrack`](../reference/functions/functions/signal/r-2/rpmtrack.md) · function · `(x: SignalInput, fs: number, order: number, points: readonly (readonly [number, number])[], opts?: RpmtrackOptions): { rpm: number[]; t: number[] }`
+- [`rssq`](../reference/functions/functions/signal/r-2/rssq.md) · function · `(x: SignalInput, opts?: LevelOptions): number`
+- [`savgol`](../reference/functions/functions/signal/s-1/savgol.md) · function · `(x: Vec, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[]`
+- [`savgolCoeffs`](../reference/functions/functions/signal/s-1/savgolCoeffs.md) · function · `(windowLength: number, polyorder: number, opts?: SavgolCoeffsOptions): number[]`
+- [`savgolFilter`](../reference/functions/functions/signal/s-1/savgolFilter.md) · function · `(x: RealSeq, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[]`
+- [`sawtooth`](../reference/functions/functions/signal/s-1/sawtooth.md) · function · `(samples: Vec, width?: number): number[]`
+- [`sawtoothWave`](../reference/functions/functions/signal/s-1/sawtoothWave.md) · function · `(x: number, rangeOrOpts?: readonly [number, number] | PeriodicWaveOptions): number`
+- [`scaleFilterSections`](../reference/functions/functions/signal/s-1/scaleFilterSections.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, norm: 'inf' | 'Linf' | 'two' | 'L2' | 'one' | 'L1' = 'Linf'): ScaledSosResult`
+- [`schurrc`](../reference/functions/functions/signal/s-1/schurrc.md) · function · `(r: SignalInput): SchurRecursionResult`
+- [`sepfir2d`](../reference/functions/functions/signal/s-1/sepfir2d.md) · function · `(input: readonly (readonly number[])[], hrow: readonly number[] | Float64Array, hcol: readonly number[] | Float64Array): number[][]`
+- [`seqperiod`](../reference/functions/functions/signal/s-1/seqperiod.md) · function · `(x: SignalInput, tol = 1e-10): SeqperiodResult`
+- [`settlingtime`](../reference/functions/functions/signal/s-1/settlingtime.md) · function · `(x: SignalInput, opts: SettlingOptions): SettlingResult`
+- [`sfdr`](../reference/functions/functions/signal/s-1/sfdr.md) · function · `(x: SignalOrSpectrum, opts?: SfdrOptions): SfdrResult`
+- [`sgolay`](../reference/functions/functions/signal/s-1/sgolay.md) · function · `(order: number, framelen: number, weights?: RealSeq): SgolayResult`
+- [`ShannonWavelet`](../reference/functions/functions/signal/s-1/ShannonWavelet.md) · function · `(limit = 10): Wavelet`
+- [`shiftdata`](../reference/functions/functions/signal/s-1/shiftdata.md) · function · `(x: SignalNestedNumberArray, dim?: number): ShiftDataResult`
 - [`ShortTimeFFT`](functions.md) · class · `new (win: unknown, hop: number, fs: number, opts?: ShortTimeFFTOptions)`
-- [`sinad`](functions.md) · function · `(x: SignalOrSpectrum, opts?: ToneOptions): SinadResult`
-- [`sinc`](functions.md) · function · `(x: number, options?: SincOptions | number): number`
-- [`slewrate`](functions.md) · function · `(x: SignalInput, opts?: TransitionOptions): SlewrateResult`
-- [`smoothingSplineFilter`](functions.md) · function · `(signal: SplineImage, lamb = 5): number[][]`
-- [`snr`](functions.md) · function · `(x: SignalOrSpectrum, opts?: HarmonicOptions | SignalInput): SnrResult`
-- [`sos2ctf`](functions.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g?: CtfScale): CtfSections`
-- [`sos2ss`](functions.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g = 1): StateSpace`
-- [`sos2tf`](functions.md) · function · `(sos: NativeMatrixInput<ReadonlyArray<readonly number[]>>): { b: number[]; a: number[]; }`
-- [`sos2zp`](functions.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g = 1): ZpkFilter`
-- [`sos2zpk`](functions.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>): ZpkFilter`
-- [`sosfilt`](functions.md) · function · `(sos: readonly (readonly number[])[], x: Vec): number[]`
-- [`sosfiltfilt`](functions.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, x: Vec, opts?: SosFiltfiltOptions): number[]`
-- [`sosfiltZi`](functions.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>): number[][]`
-- [`sosfreqz`](functions.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | "whole" | "half", fsArg?: number): SystemFreqResponse`
-- [`spectralCrest`](functions.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralCrestResult`
-- [`spectralEntropy`](functions.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): number[]`
-- [`spectralFlatness`](functions.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralFlatnessResult`
-- [`spectralKurtosis`](functions.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralKurtosisResult`
-- [`spectralSkewness`](functions.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralSkewnessResult`
-- [`squareWave`](functions.md) · function · `(samples: Vec, duty?: number): number[]`
-- [`srs`](functions.md) · function · `(x: SignalInput, fs: number, f: SignalInput, opts?: SrsOptions): number[]`
-- [`ss2sos`](functions.md) · function · `(A: NativeMatrixInput<number[][]>, B: NativeMatrixInput<number[][]>, C: NativeMatrixInput<number[][]>, D: NativeMatrixInput<number[][]>, iu = 0, orderOrOpts?: 'up' | 'down' | SosConvertOptions, scaleArg?: 'none' | 'inf' | 'two' | 'one'):...`
-- [`ss2tf`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>): { num: number[]; den: number[] }`
-- [`ss2zp`](functions.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>, iu = 0): ZpkFilter`
-- [`standardize`](functions.md) · function · `(x: RealSeq, f1?: (values: number[]) => number, f2?: (values: number[]) => number): number[]`
-- [`statelevels`](functions.md) · function · `(x: SignalInput, opts?: StateLevelOptions): StateLevelResult`
-- [`StationaryWaveletPacketTransform`](functions.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
-- [`StationaryWaveletTransform`](functions.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
-- [`stepResponse`](functions.md) · function · `(a: number[], b: number[], n: number): number[]`
-- [`stepz`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], n?: number, fs?: number): TimeResponseResult`
-- [`stft`](functions.md) · function · `(inputX: SampleInput, opts?: StftOptions): StftResult`
-- [`stftmag2sig`](functions.md) · function · `(mag: unknown, opts?: StftMag2SigOptions): StftMag2SigResult`
-- [`stmcb`](functions.md) · function · `(y: SignalInput, nb: number, na: number, opts?: StmcbOptions): RationalFilter`
-- [`sweepPoly`](functions.md) · function · `(samples: Vec, polyCoeffs: VectorMatrix | Vec, phi?: number): number[]`
-- [`symiirorder1`](functions.md) · function · `(signal: RealSeq, c0: number, z1: number, precision?: number): number[]`
-- [`symiirorder2`](functions.md) · function · `(input: RealSeq, r: number, omega: number, precision?: number): number[]`
-- [`SymletWavelet`](functions.md) · function · `(n = 4): Wavelet`
-- [`synthesizeMissingValues`](functions.md) · function · `(data: readonly (number | MissingValue | null | undefined)[], opts?: SynthesizeMissingOptions): number[]`
-- [`tachorpm`](functions.md) · function · `(x: SignalInput, fs: number, opts?: TachorpmOptions): TachorpmResult`
-- [`taprect`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`taylorwin`](functions.md) · function · `(n: number, nbar: number = 4, sll: number = -30, opts?: WindowOptions): number[]`
-- [`taylorWindow`](functions.md) · function · `(n: number, nbar: number = 4, sll: number = 30, opts?: TaylorWindowOptions): number[]`
-- [`tf2ca`](functions.md) · function · `(b: RealVec, a: RealVec): CoupledAllpass`
-- [`tf2cl`](functions.md) · function · `(b: RealVec, a: RealVec): CoupledLattice`
-- [`tf2latc`](functions.md) · function · `(b: RealVec | VectorMatrix, a?: RealVec | VectorMatrix): LatticeCoefficients`
-- [`tf2sos`](functions.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, orderOrOpts?: 'up' | 'down' | SosConvertOptions, scaleArg?: 'none' | 'inf' | 'two' | 'one'): number[][]`
-- [`tf2ss`](functions.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix): StateSpace`
-- [`tf2zpk`](functions.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix): { z: ComplexNumber[]; p: ComplexNumber[]; k: number; }`
-- [`tfestimate`](functions.md) · function · `(x: SignalInput, y: SignalInput, opts?: TfestimateOptions): TfestimateResult`
-- [`tfridge`](functions.md) · function · `(tfm: TimeFrequencyMatrix, f: SignalInput, penalty = 0, opts?: TfridgeOptions): TfridgeResult`
-- [`thd`](functions.md) · function · `(x: SignalOrSpectrum, opts?: HarmonicOptions): ThdResult`
-- [`timecorr`](functions.md) · function · `(v: RealSeq, type: TimecorrType = 'wigner', lags?: number, step: number = 1, d?: number | readonly (readonly number[])[]): number[][]`
-- [`toi`](functions.md) · function · `(x: SignalOrSpectrum, opts?: ToneOptions): ToiResult`
-- [`TotalVariationFilter`](functions.md) · function · `(data: readonly number[] | Float64Array, reg?: number, opts?: TotalVariationFilterOptions): number[]`
-- [`tqwt`](functions.md) · function · `(x: SignalInput, opts?: TqwtOptions): TqwtResult`
-- [`transferFunctionTransform`](functions.md) · function · `(tf: RationalTransferFunction, transform: TransferTransformType, params?: TransferTransformParams): RationalTransferFunction`
-- [`triang`](functions.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`triangleWave`](functions.md) · function · `(x: number, rangeOrOpts?: readonly [number, number] | PeriodicWaveOptions): number`
-- [`tripuls`](functions.md) · function · `(t: number, w?: number, s?: number): number`
-- [`tsa`](functions.md) · function · `(x: SignalInput, fs: number, pulses: SignalInput | number, opts?: TsaOptions): TsaResult`
-- [`tukeyWindow`](functions.md) · function · `(n: number, alpha: number = 0.5, opts?: WindowOptions): number[]`
-- [`udecode`](functions.md) · function · `(y: number, n: number, v?: number, overflowModeOrOpts?: 'saturate' | 'wrap' | UdecodeOptions, opts?: UdecodeOptions): number`
-- [`uencode`](functions.md) · function · `(u: number, n: number, v?: number, signFlag?: 'unsigned' | 'signed'): number`
-- [`undershoot`](functions.md) · function · `(x: SignalInput, opts?: AberrationOptions): AberrationResult`
-- [`uniqueRoots`](functions.md) · function · `(p: readonly ComplexRootInput[] | Float64Array, tol: number = 1e-3, rtype: RootReduction = 'min'): UniqueRootsResult`
-- [`unitImpulse`](functions.md) · function · `(n: number, idx: number | 'mid' = 0): number[]`
-- [`unshiftdata`](functions.md) · function · `(x: SignalNestedNumberArray, perm: readonly number[] | null, nshifts: number = 0): SignalNestedNumberArray`
-- [`unwrap`](functions.md) · function · `(p: RealSeq, tolOrOpts?: number | UnwrapPhaseOptions, dim?: number): number[]`
-- [`upfirdn`](functions.md) · function · `(h: RealVec, x: RealVec, up?: number, down?: number, opts?: UpfirdnOptions): number[]`
-- [`upsample`](functions.md) · function · `(x: RealSeq, n: number, phaseOrOpts?: number | UpsampleOptions): number[]`
-- [`vco`](functions.md) · function · `(x: RealSeq, fRange?: number | readonly [number, number], fs: number = 1): number[]`
-- [`vectorstrength`](functions.md) · function · `(events: SignalInput, period: number): VectorStrengthResult<number>`
-- [`vmd`](functions.md) · function · `(x: unknown, opts?: VmdOptions): VmdResult`
-- [`walsh`](functions.md) · function · `(n: number, k: number): number[]`
-- [`wavedec`](functions.md) · function · `(x: number[], wavelet?: string, level?: number): number[][]`
-- [`WaveletBestBasis`](functions.md) · function · `(data: WaveletData, cost: BestBasisCost = 'ShannonEntropy'): WaveletData`
-- [`WaveletFilterCoefficients`](functions.md) · function · `(wave: WaveletSpec, filter: WaveletFilterType = 'PrimalLowpass'): [index: number, value: number][]`
-- [`WaveletMapIndexed`](functions.md) · function · `(f: (coefficients: WaveletCoefficients, index: WaveletIndex) => WaveletCoefficients, data: WaveletData, indices?: readonly WaveletIndex[]): WaveletData`
-- [`WaveletPhi`](functions.md) · function · `(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number`
-- [`WaveletPsi`](functions.md) · function · `(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number | Complex`
-- [`WaveletThreshold`](functions.md) · function · `(data: WaveletData, threshold: WaveletThresholdSpec = 'Universal', indices?: readonly WaveletIndex[]): WaveletData`
-- [`waverec`](functions.md) · function · `(bands: number[][], wavelet?: string): number[]`
-- [`wcoherence`](functions.md) · function · `(x: SignalInput, y: SignalInput, opts?: WcoherenceOptions): WcoherenceResult`
-- [`wdf2allpass`](functions.md) · function · `(w: readonly number[]): number[]`
-- [`welch`](functions.md) · function · `(x: SignalInput, opts?: AveragedSpectrumOptions): PowerSpectrumResult`
-- [`welchWindow`](functions.md) · function · `(n: number, alpha: number = 1, opts?: WindowOptions): number[]`
-- [`whittakerHenderson`](functions.md) · function · `(signal: RealVec, opts: WhittakerHendersonOptions = {}): WhittakerHendersonResult`
-- [`wiener`](functions.md) · function · `(x: Vec, mysize?: number): number[]`
-- [`wsst`](functions.md) · function · `(x: SignalInput, opts?: WsstOptions): WsstResult`
-- [`wvd`](functions.md) · function · `(x: unknown, opts?: WvdOptions): WvdResult`
-- [`xcorr2`](functions.md) · function · `(a: unknown, b: unknown): number[][]`
-- [`xspectrogram`](functions.md) · function · `(x: unknown, y: unknown, opts?: StftOptions): XspectrogramResult`
-- [`xwvd`](functions.md) · function · `(x: unknown, y: unknown, opts?: WvdOptions): XwvdResult`
-- [`yulew`](functions.md) · function · `(v: SignalInput, n: number): number[]`
-- [`yulewalk`](functions.md) · function · `(n: number, f: RealVec, m: RealVec): BaFilter`
-- [`zerocrossrate`](functions.md) · function · `(x: SignalInput, opts?: ZerocrossrateOptions): ZerocrossrateResult`
-- [`zerophase`](functions.md) · function · `(first: RealVec | VectorMatrix | DigitalFilter | CtfInput | readonly (readonly number[])[], a?: RealVec | VectorMatrix, worN?: number | RealVec, opts?: DigitalResponseOptions): ZerophaseResult`
-- [`zoomFft`](functions.md) · function · `(x: readonly ComplexRootInput[] | Float64Array, band: number | readonly number[], options?: ZoomFFTOptions, axis?: number): Complex[]`
+- [`sinad`](../reference/functions/functions/signal/s-1/sinad.md) · function · `(x: SignalOrSpectrum, opts?: ToneOptions): SinadResult`
+- [`sinc`](../reference/functions/functions/signal/s-1/sinc.md) · function · `(x: number, options?: SincOptions | number): number`
+- [`slewrate`](../reference/functions/functions/signal/s-1/slewrate.md) · function · `(x: SignalInput, opts?: TransitionOptions): SlewrateResult`
+- [`smoothingSplineFilter`](../reference/functions/functions/signal/s-1/smoothingSplineFilter.md) · function · `(signal: SplineImage, lamb = 5): number[][]`
+- [`snr`](../reference/functions/functions/signal/s-1/snr.md) · function · `(x: SignalOrSpectrum, opts?: HarmonicOptions | SignalInput): SnrResult`
+- [`sos2ctf`](../reference/functions/functions/signal/s-1/sos2ctf.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g?: CtfScale): CtfSections`
+- [`sos2ss`](../reference/functions/functions/signal/s-1/sos2ss.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g = 1): StateSpace`
+- [`sos2tf`](../reference/functions/functions/signal/s-1/sos2tf.md) · function · `(sos: NativeMatrixInput<ReadonlyArray<readonly number[]>>): { b: number[]; a: number[]; }`
+- [`sos2zp`](../reference/functions/functions/signal/s-2/sos2zp.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g = 1): ZpkFilter`
+- [`sos2zpk`](../reference/functions/functions/signal/s-2/sos2zpk.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>): ZpkFilter`
+- [`sosfilt`](../reference/functions/functions/signal/s-2/sosfilt.md) · function · `(sos: readonly (readonly number[])[], x: Vec): number[]`
+- [`sosfiltfilt`](../reference/functions/functions/signal/s-2/sosfiltfilt.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, x: Vec, opts?: SosFiltfiltOptions): number[]`
+- [`sosfiltZi`](../reference/functions/functions/signal/s-2/sosfiltZi.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>): number[][]`
+- [`sosfreqz`](../reference/functions/functions/signal/s-2/sosfreqz.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | "whole" | "half", fsArg?: number): SystemFreqResponse`
+- [`spectralCrest`](../reference/functions/functions/signal/s-2/spectralCrest.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralCrestResult`
+- [`spectralEntropy`](../reference/functions/functions/signal/s-2/spectralEntropy.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): number[]`
+- [`spectralFlatness`](../reference/functions/functions/signal/s-2/spectralFlatness.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralFlatnessResult`
+- [`spectralKurtosis`](../reference/functions/functions/signal/s-2/spectralKurtosis.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralKurtosisResult`
+- [`spectralSkewness`](../reference/functions/functions/signal/s-2/spectralSkewness.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralSkewnessResult`
+- [`squareWave`](../reference/functions/functions/signal/s-2/squareWave.md) · function · `(samples: Vec, duty?: number): number[]`
+- [`srs`](../reference/functions/functions/signal/s-2/srs.md) · function · `(x: SignalInput, fs: number, f: SignalInput, opts?: SrsOptions): number[]`
+- [`ss2sos`](../reference/functions/functions/signal/s-2/ss2sos.md) · function · `(A: NativeMatrixInput<number[][]>, B: NativeMatrixInput<number[][]>, C: NativeMatrixInput<number[][]>, D: NativeMatrixInput<number[][]>, iu = 0, orderOrOpts?: 'up' | 'down' | SosConvertOptions, scaleArg?: 'none' | 'inf' | 'two' | 'one'):...`
+- [`ss2tf`](../reference/functions/functions/signal/s-2/ss2tf.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>): { num: number[]; den: number[] }`
+- [`ss2zp`](../reference/functions/functions/signal/s-2/ss2zp.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>, iu = 0): ZpkFilter`
+- [`standardize`](../reference/functions/functions/signal/s-2/standardize.md) · function · `(x: RealSeq, f1?: (values: number[]) => number, f2?: (values: number[]) => number): number[]`
+- [`statelevels`](../reference/functions/functions/signal/s-2/statelevels.md) · function · `(x: SignalInput, opts?: StateLevelOptions): StateLevelResult`
+- [`StationaryWaveletPacketTransform`](../reference/functions/functions/signal/s-1/StationaryWaveletPacketTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
+- [`StationaryWaveletTransform`](../reference/functions/functions/signal/s-1/StationaryWaveletTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
+- [`stepResponse`](../reference/functions/functions/signal/s-2/stepResponse.md) · function · `(a: number[], b: number[], n: number): number[]`
+- [`stepz`](../reference/functions/functions/signal/s-2/stepz.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], n?: number, fs?: number): TimeResponseResult`
+- [`stft`](../reference/functions/functions/signal/s-2/stft.md) · function · `(inputX: SampleInput, opts?: StftOptions): StftResult`
+- [`stftmag2sig`](../reference/functions/functions/signal/s-2/stftmag2sig.md) · function · `(mag: unknown, opts?: StftMag2SigOptions): StftMag2SigResult`
+- [`stmcb`](../reference/functions/functions/signal/s-2/stmcb.md) · function · `(y: SignalInput, nb: number, na: number, opts?: StmcbOptions): RationalFilter`
+- [`sweepPoly`](../reference/functions/functions/signal/s-2/sweepPoly.md) · function · `(samples: Vec, polyCoeffs: VectorMatrix | Vec, phi?: number): number[]`
+- [`symiirorder1`](../reference/functions/functions/signal/s-2/symiirorder1.md) · function · `(signal: RealSeq, c0: number, z1: number, precision?: number): number[]`
+- [`symiirorder2`](../reference/functions/functions/signal/s-3/symiirorder2.md) · function · `(input: RealSeq, r: number, omega: number, precision?: number): number[]`
+- [`SymletWavelet`](../reference/functions/functions/signal/s-1/SymletWavelet.md) · function · `(n = 4): Wavelet`
+- [`synthesizeMissingValues`](../reference/functions/functions/signal/s-3/synthesizeMissingValues.md) · function · `(data: readonly (number | MissingValue | null | undefined)[], opts?: SynthesizeMissingOptions): number[]`
+- [`tachorpm`](../reference/functions/functions/signal/t/tachorpm.md) · function · `(x: SignalInput, fs: number, opts?: TachorpmOptions): TachorpmResult`
+- [`taprect`](../reference/functions/functions/signal/t/taprect.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`taylorwin`](../reference/functions/functions/signal/t/taylorwin.md) · function · `(n: number, nbar: number = 4, sll: number = -30, opts?: WindowOptions): number[]`
+- [`taylorWindow`](../reference/functions/functions/signal/t/taylorWindow.md) · function · `(n: number, nbar: number = 4, sll: number = 30, opts?: TaylorWindowOptions): number[]`
+- [`tf2ca`](../reference/functions/functions/signal/t/tf2ca.md) · function · `(b: RealVec, a: RealVec): CoupledAllpass`
+- [`tf2cl`](../reference/functions/functions/signal/t/tf2cl.md) · function · `(b: RealVec, a: RealVec): CoupledLattice`
+- [`tf2latc`](../reference/functions/functions/signal/t/tf2latc.md) · function · `(b: RealVec | VectorMatrix, a?: RealVec | VectorMatrix): LatticeCoefficients`
+- [`tf2sos`](../reference/functions/functions/signal/t/tf2sos.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, orderOrOpts?: 'up' | 'down' | SosConvertOptions, scaleArg?: 'none' | 'inf' | 'two' | 'one'): number[][]`
+- [`tf2ss`](../reference/functions/functions/signal/t/tf2ss.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix): StateSpace`
+- [`tf2zpk`](../reference/functions/functions/signal/t/tf2zpk.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix): { z: ComplexNumber[]; p: ComplexNumber[]; k: number; }`
+- [`tfestimate`](../reference/functions/functions/signal/t/tfestimate.md) · function · `(x: SignalInput, y: SignalInput, opts?: TfestimateOptions): TfestimateResult`
+- [`tfridge`](../reference/functions/functions/signal/t/tfridge.md) · function · `(tfm: TimeFrequencyMatrix, f: SignalInput, penalty = 0, opts?: TfridgeOptions): TfridgeResult`
+- [`thd`](../reference/functions/functions/signal/t/thd.md) · function · `(x: SignalOrSpectrum, opts?: HarmonicOptions): ThdResult`
+- [`timecorr`](../reference/functions/functions/signal/t/timecorr.md) · function · `(v: RealSeq, type: TimecorrType = 'wigner', lags?: number, step: number = 1, d?: number | readonly (readonly number[])[]): number[][]`
+- [`toi`](../reference/functions/functions/signal/t/toi.md) · function · `(x: SignalOrSpectrum, opts?: ToneOptions): ToiResult`
+- [`TotalVariationFilter`](../reference/functions/functions/signal/t/TotalVariationFilter.md) · function · `(data: readonly number[] | Float64Array, reg?: number, opts?: TotalVariationFilterOptions): number[]`
+- [`tqwt`](../reference/functions/functions/signal/t/tqwt.md) · function · `(x: SignalInput, opts?: TqwtOptions): TqwtResult`
+- [`transferFunctionTransform`](../reference/functions/functions/signal/t/transferFunctionTransform.md) · function · `(tf: RationalTransferFunction, transform: TransferTransformType, params?: TransferTransformParams): RationalTransferFunction`
+- [`triang`](../reference/functions/functions/signal/t/triang.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`triangleWave`](../reference/functions/functions/signal/t/triangleWave.md) · function · `(x: number, rangeOrOpts?: readonly [number, number] | PeriodicWaveOptions): number`
+- [`tripuls`](../reference/functions/functions/signal/t/tripuls.md) · function · `(t: number, w?: number, s?: number): number`
+- [`tsa`](../reference/functions/functions/signal/t/tsa.md) · function · `(x: SignalInput, fs: number, pulses: SignalInput | number, opts?: TsaOptions): TsaResult`
+- [`tukeyWindow`](../reference/functions/functions/signal/t/tukeyWindow.md) · function · `(n: number, alpha: number = 0.5, opts?: WindowOptions): number[]`
+- [`udecode`](../reference/functions/functions/signal/u-v/udecode.md) · function · `(y: number, n: number, v?: number, overflowModeOrOpts?: 'saturate' | 'wrap' | UdecodeOptions, opts?: UdecodeOptions): number`
+- [`uencode`](../reference/functions/functions/signal/u-v/uencode.md) · function · `(u: number, n: number, v?: number, signFlag?: 'unsigned' | 'signed'): number`
+- [`undershoot`](../reference/functions/functions/signal/u-v/undershoot.md) · function · `(x: SignalInput, opts?: AberrationOptions): AberrationResult`
+- [`uniqueRoots`](../reference/functions/functions/signal/u-v/uniqueRoots.md) · function · `(p: readonly ComplexRootInput[] | Float64Array, tol: number = 1e-3, rtype: RootReduction = 'min'): UniqueRootsResult`
+- [`unitImpulse`](../reference/functions/functions/signal/u-v/unitImpulse.md) · function · `(n: number, idx: number | 'mid' = 0): number[]`
+- [`unshiftdata`](../reference/functions/functions/signal/u-v/unshiftdata.md) · function · `(x: SignalNestedNumberArray, perm: readonly number[] | null, nshifts: number = 0): SignalNestedNumberArray`
+- [`unwrap`](../reference/functions/functions/signal/u-v/unwrap.md) · function · `(p: RealSeq, tolOrOpts?: number | UnwrapPhaseOptions, dim?: number): number[]`
+- [`upfirdn`](../reference/functions/functions/signal/u-v/upfirdn.md) · function · `(h: RealVec, x: RealVec, up?: number, down?: number, opts?: UpfirdnOptions): number[]`
+- [`upsample`](../reference/functions/functions/signal/u-v/upsample.md) · function · `(x: RealSeq, n: number, phaseOrOpts?: number | UpsampleOptions): number[]`
+- [`vco`](../reference/functions/functions/signal/u-v/vco.md) · function · `(x: RealSeq, fRange?: number | readonly [number, number], fs: number = 1): number[]`
+- [`vectorstrength`](../reference/functions/functions/signal/u-v/vectorstrength.md) · function · `(events: SignalInput, period: number): VectorStrengthResult<number>`
+- [`vmd`](../reference/functions/functions/signal/u-v/vmd.md) · function · `(x: unknown, opts?: VmdOptions): VmdResult`
+- [`walsh`](../reference/functions/functions/signal/w-y/walsh.md) · function · `(n: number, k: number): number[]`
+- [`wavedec`](../reference/functions/functions/signal/w-y/wavedec.md) · function · `(x: number[], wavelet?: string, level?: number): number[][]`
+- [`WaveletBestBasis`](../reference/functions/functions/signal/w-y/WaveletBestBasis.md) · function · `(data: WaveletData, cost: BestBasisCost = 'ShannonEntropy'): WaveletData`
+- [`WaveletFilterCoefficients`](../reference/functions/functions/signal/w-y/WaveletFilterCoefficients.md) · function · `(wave: WaveletSpec, filter: WaveletFilterType = 'PrimalLowpass'): [index: number, value: number][]`
+- [`WaveletMapIndexed`](../reference/functions/functions/signal/w-y/WaveletMapIndexed.md) · function · `(f: (coefficients: WaveletCoefficients, index: WaveletIndex) => WaveletCoefficients, data: WaveletData, indices?: readonly WaveletIndex[]): WaveletData`
+- [`WaveletPhi`](../reference/functions/functions/signal/w-y/WaveletPhi.md) · function · `(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number`
+- [`WaveletPsi`](../reference/functions/functions/signal/w-y/WaveletPsi.md) · function · `(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number | Complex`
+- [`WaveletThreshold`](../reference/functions/functions/signal/w-y/WaveletThreshold.md) · function · `(data: WaveletData, threshold: WaveletThresholdSpec = 'Universal', indices?: readonly WaveletIndex[]): WaveletData`
+- [`waverec`](../reference/functions/functions/signal/w-y/waverec.md) · function · `(bands: number[][], wavelet?: string): number[]`
+- [`wcoherence`](../reference/functions/functions/signal/w-y/wcoherence.md) · function · `(x: SignalInput, y: SignalInput, opts?: WcoherenceOptions): WcoherenceResult`
+- [`wdf2allpass`](../reference/functions/functions/signal/w-y/wdf2allpass.md) · function · `(w: readonly number[]): number[]`
+- [`welch`](../reference/functions/functions/signal/w-y/welch.md) · function · `(x: SignalInput, opts?: AveragedSpectrumOptions): PowerSpectrumResult`
+- [`welchWindow`](../reference/functions/functions/signal/w-y/welchWindow.md) · function · `(n: number, alpha: number = 1, opts?: WindowOptions): number[]`
+- [`whittakerHenderson`](../reference/functions/functions/signal/w-y/whittakerHenderson.md) · function · `(signal: RealVec, opts: WhittakerHendersonOptions = {}): WhittakerHendersonResult`
+- [`wiener`](../reference/functions/functions/signal/w-y/wiener.md) · function · `(x: Vec, mysize?: number): number[]`
+- [`wsst`](../reference/functions/functions/signal/w-y/wsst.md) · function · `(x: SignalInput, opts?: WsstOptions): WsstResult`
+- [`wvd`](../reference/functions/functions/signal/w-y/wvd.md) · function · `(x: unknown, opts?: WvdOptions): WvdResult`
+- [`xcorr2`](../reference/functions/functions/signal/w-y/xcorr2.md) · function · `(a: unknown, b: unknown): number[][]`
+- [`xspectrogram`](../reference/functions/functions/signal/w-y/xspectrogram.md) · function · `(x: unknown, y: unknown, opts?: StftOptions): XspectrogramResult`
+- [`xwvd`](../reference/functions/functions/signal/w-y/xwvd.md) · function · `(x: unknown, y: unknown, opts?: WvdOptions): XwvdResult`
+- [`yulew`](../reference/functions/functions/signal/w-y/yulew.md) · function · `(v: SignalInput, n: number): number[]`
+- [`yulewalk`](../reference/functions/functions/signal/w-y/yulewalk.md) · function · `(n: number, f: RealVec, m: RealVec): BaFilter`
+- [`zerocrossrate`](../reference/functions/functions/signal/z/zerocrossrate.md) · function · `(x: SignalInput, opts?: ZerocrossrateOptions): ZerocrossrateResult`
+- [`zerophase`](../reference/functions/functions/signal/z/zerophase.md) · function · `(first: RealVec | VectorMatrix | DigitalFilter | CtfInput | readonly (readonly number[])[], a?: RealVec | VectorMatrix, worN?: number | RealVec, opts?: DigitalResponseOptions): ZerophaseResult`
+- [`zoomFft`](../reference/functions/functions/signal/z/zoomFft.md) · function · `(x: readonly ComplexRootInput[] | Float64Array, band: number | readonly number[], options?: ZoomFFTOptions, axis?: number): Complex[]`
 - [`ZoomFFT`](functions.md) · class · `new (n: number, band: number | readonly number[], options?: ZoomFFTOptions)`
-- [`zp2ctf`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number | undefined, opts: Zp2CtfOptions & { separateGain: true }): ScaledCtfSections<number>`
-- [`zp2ss`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number): StateSpace`
-- [`zpk2sos`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number): number[][]`
-- [`zpkbpc2bpc`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[]): MappedZpk<Complex>`
-- [`zpkftransf`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, ftfNum: CoefficientInput, ftfDen: CoefficientInput): TransformedZpk`
-- [`zpklp2bp`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk`
-- [`zpklp2bpc`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
-- [`zpklp2bs`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk`
-- [`zpklp2bsc`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
-- [`zpklp2hp`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
-- [`zpklp2lp`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
-- [`zpklp2mb`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[], pass?: MappingBand): MappedZpk`
-- [`zpklp2mbc`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
-- [`zpklp2xc`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[]): MappedZpk<Complex>`
-- [`zpklp2xn`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[], pass?: MappingBand): MappedZpk`
-- [`zpkrateup`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, n: number): MappedZpk`
-- [`zpkshift`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
-- [`zpkshiftc`](functions.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk<Complex>`
+- [`zp2ctf`](../reference/functions/functions/signal/z/zp2ctf.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number | undefined, opts: Zp2CtfOptions & { separateGain: true }): ScaledCtfSections<number>`
+- [`zp2ss`](../reference/functions/functions/signal/z/zp2ss.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number): StateSpace`
+- [`zpk2sos`](../reference/functions/functions/signal/z/zpk2sos.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number): number[][]`
+- [`zpkbpc2bpc`](../reference/functions/functions/signal/z/zpkbpc2bpc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[]): MappedZpk<Complex>`
+- [`zpkftransf`](../reference/functions/functions/signal/z/zpkftransf.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, ftfNum: CoefficientInput, ftfDen: CoefficientInput): TransformedZpk`
+- [`zpklp2bp`](../reference/functions/functions/signal/z/zpklp2bp.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk`
+- [`zpklp2bpc`](../reference/functions/functions/signal/z/zpklp2bpc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
+- [`zpklp2bs`](../reference/functions/functions/signal/z/zpklp2bs.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk`
+- [`zpklp2bsc`](../reference/functions/functions/signal/z/zpklp2bsc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
+- [`zpklp2hp`](../reference/functions/functions/signal/z/zpklp2hp.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
+- [`zpklp2lp`](../reference/functions/functions/signal/z/zpklp2lp.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
+- [`zpklp2mb`](../reference/functions/functions/signal/z/zpklp2mb.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[], pass?: MappingBand): MappedZpk`
+- [`zpklp2mbc`](../reference/functions/functions/signal/z/zpklp2mbc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
+- [`zpklp2xc`](../reference/functions/functions/signal/z/zpklp2xc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[]): MappedZpk<Complex>`
+- [`zpklp2xn`](../reference/functions/functions/signal/z/zpklp2xn.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[], pass?: MappingBand): MappedZpk`
+- [`zpkrateup`](../reference/functions/functions/signal/z/zpkrateup.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, n: number): MappedZpk`
+- [`zpkshift`](../reference/functions/functions/signal/z/zpkshift.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
+- [`zpkshiftc`](../reference/functions/functions/signal/z/zpkshiftc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk<Complex>`
 
 ### smoothed-densities (2)
 
@@ -9839,7 +9839,7 @@ Root exports: 341. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### signal (1)
 
-- [`rfft`](wasm.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`rfft`](../reference/functions/functions/signal/r-1/rfft.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
 
 ### typed (39)
 
@@ -12494,585 +12494,585 @@ Root exports: 622. Excluded here: 0 `create*` DI factories, 1 namespace aggregat
 
 ### signal (579)
 
-- [`ac2poly`](signal.md) · function · `(r: SignalInput): LpcResult`
-- [`ac2rc`](signal.md) · function · `(r: SignalInput): ReflectionResult`
-- [`alignsignals`](signal.md) · function · `(x: SignalInput, y: SignalInput, opts?: AlignsignalsOptions): AlignsignalsResult`
-- [`allpass2wdf`](signal.md) · function · `(a: readonly number[]): number[]`
-- [`allpassbpc2bpc`](signal.md) · function · `(wo: readonly number[], wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2bp`](signal.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping`
-- [`allpasslp2bpc`](signal.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2bs`](signal.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping`
-- [`allpasslp2bsc`](signal.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2hp`](signal.md) · function · `(wo: number, wt: number): AllpassMapping`
-- [`allpasslp2lp`](signal.md) · function · `(wo: number, wt: number): AllpassMapping`
-- [`allpasslp2mb`](signal.md) · function · `(wo: number, wt: readonly number[], pass: MappingBand = 'pass'): AllpassMapping`
-- [`allpasslp2mbc`](signal.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2xc`](signal.md) · function · `(wo: readonly number[], wt: readonly number[]): AllpassMapping<Complex>`
-- [`allpasslp2xn`](signal.md) · function · `(wo: readonly number[], wt: readonly number[], pass?: MappingBand): AllpassMapping`
-- [`allpassrateup`](signal.md) · function · `(n: number): AllpassMapping`
-- [`allpassshift`](signal.md) · function · `(wo: number, wt: number): AllpassMapping`
-- [`allpassshiftc`](signal.md) · function · `(wo: number, wt: number): AllpassMapping<Complex>`
-- [`arburg`](signal.md) · function · `(x: SignalInput, p: number): ArModel`
-- [`arcov`](signal.md) · function · `(x: SignalInput, p: number): LpcResult`
-- [`argrelextrema`](signal.md) · function · `(data: SignalInput, comparator: (a: number, b: number) => boolean, opts?: ArgrelOptions): number[]`
-- [`argrelmax`](signal.md) · function · `(data: SignalInput, opts?: ArgrelOptions): number[]`
-- [`argrelmin`](signal.md) · function · `(data: SignalInput, opts?: ArgrelOptions): number[]`
-- [`armcov`](signal.md) · function · `(x: SignalInput, p: number): LpcResult`
-- [`aryule`](signal.md) · function · `(x: SignalInput, p: number): ArModel`
-- [`bandpass`](signal.md) · function · `(x: Vec, fpass: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
-- [`bandpassEnvelope`](signal.md) · function · `(z: SignalInput, opts?: BandpassEnvelopeOptions): BandpassEnvelopeResult<number>`
-- [`bandpower`](signal.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): number`
-- [`bandstop`](signal.md) · function · `(x: Vec, fstop: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
-- [`bandStopObj`](signal.md) · function · `(wp: number, ind: 0 | 1, passb: RealVec, stopb: RealVec, gpass: number, gstop: number, type: BandStopFamily): number`
-- [`barthann`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`barthannwin`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`bartlettHannWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`BattleLemarieWavelet`](signal.md) · function · `(n = 3, limit = 10): Wavelet`
-- [`bessel`](signal.md) · function · `(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`besselap`](signal.md) · function · `(N: number, norm: BesselNorm = 'phase'): ZpkFilter`
-- [`besself`](signal.md) · function · `(N: number, Wo: number | readonly number[], btype?: FilterBtype | string, opts?: Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }): BaFilter`
-- [`BesselFilterModel`](signal.md) · function · `(N: number, wn: number | readonly number[] = 1, opts?: { btype?: FilterBtype | string; norm?: BesselNorm }): BesselFilterModelResult`
-- [`BilateralFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, r: number, mu: number, opts?: BilateralFilterOptions): number[]`
-- [`bilinear`](signal.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix, fs: number, fpOrOpts?: number | BilinearOptions): BaFilter`
-- [`bilinearZpk`](signal.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, fs: number, fp?: number): AnalogProto`
-- [`binaryReadList`](signal.md) · function · `(bytes: Uint8Array | ArrayBuffer | readonly number[], type: 'Character8', opts?: BinaryReadOptions): string[]`
-- [`BiorthogonalSplineWavelet`](signal.md) · function · `(n = 4, m = 2): Wavelet`
-- [`BiquadraticFilterModel`](signal.md) · function · `(spec: | readonly [omega: number, q: number] | readonly [type: BiquadraticType, params: readonly [number, number]] | readonly [type: BiquadraticGainType, params: readonly [number, number], gain: number]): BiquadraticFilterModelResult`
-- [`bitrevorder`](signal.md) · function · `<T>(x: readonly T[]): T[]`
-- [`blackmanHarrisWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`blackmanNuttallWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`bohmanWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`buffer`](signal.md) · function · `(x: RealSeq, n: number, p: number = 0, opt?: 'nodelay' | RealSeq | number): BufferResult`
-- [`burg`](signal.md) · function · `(v: SignalInput, n: number): number[]`
-- [`buttap`](signal.md) · function · `(N: number): ZpkFilter`
-- [`butter`](signal.md) · function · `(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`buttord`](signal.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
-- [`ca2tf`](signal.md) · function · `(d1: CoefficientInput, d2: CoefficientInput, beta?: ComplexRootInput | CoupledPhase): CoupledTransfer`
-- [`cascade`](signal.md) · function · `(...args: [...DigitalFilter[], DigitalFilter | CascadeOptions]): DigitalFilter`
-- [`cauchyWindow`](signal.md) · function · `(n: number, alpha: number = 3, opts?: WindowOptions): number[]`
-- [`cceps`](signal.md) · function · `(x: unknown, n?: number): CcepsResult`
-- [`ccepstrum`](signal.md) · function · `(A: readonly number[] | Float64Array): number[]`
-- [`cconv`](signal.md) · function · `(a: unknown, b: unknown, n?: number): number[]`
-- [`CDFWavelet`](signal.md) · function · `(type: '9/7' | '5/3' = '9/7'): Wavelet`
-- [`cepstrogramArray`](signal.md) · function · `(data: unknown, opts?: CepstrogramOptions): number[][]`
-- [`cepstrum`](signal.md) · function · `(v: readonly number[] | Float64Array): number[]`
-- [`cepstrumArray`](signal.md) · function · `(x: unknown, kind: CepstrumKind = 'power'): number[]`
-- [`cfirpm`](signal.md) · function · `(n: number, f: RealVec, a: readonly CfirpmAmpEntry[] | ((freqs: number[]) => readonly CfirpmAmpEntry[]), w?: RealVec, sym?: CfirpmSymmetry): number[] | Complex[]`
-- [`cheb1ap`](signal.md) · function · `(N: number, rp: number): ZpkFilter`
-- [`cheb1ord`](signal.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
-- [`cheb2ap`](signal.md) · function · `(N: number, rs: number): ZpkFilter`
-- [`cheb2ord`](signal.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
-- [`chebwin`](signal.md) · function · `(n: number, at: number = 100, opts?: WindowOptions): number[]`
-- [`cheby`](signal.md) · function · `<O extends 'matrix' | 'ba' | 'zpk' = 'matrix'>(n: number, ripple: number, opts?: MathcadChebyOptions<O>): MathcadIirResult<O>`
-- [`cheby1`](signal.md) · function · `(N: number, rp: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`cheby2`](signal.md) · function · `(N: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`checkCOLA`](signal.md) · function · `(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean`
-- [`checkNOLA`](signal.md) · function · `(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean`
-- [`chirp`](signal.md) · function · `(samples: Vec, f0: number, t1: number, f1: number, opts?: ChirpOptions): number[]`
+- [`ac2poly`](../reference/functions/functions/signal/a/ac2poly.md) · function · `(r: SignalInput): LpcResult`
+- [`ac2rc`](../reference/functions/functions/signal/a/ac2rc.md) · function · `(r: SignalInput): ReflectionResult`
+- [`alignsignals`](../reference/functions/functions/signal/a/alignsignals.md) · function · `(x: SignalInput, y: SignalInput, opts?: AlignsignalsOptions): AlignsignalsResult`
+- [`allpass2wdf`](../reference/functions/functions/signal/a/allpass2wdf.md) · function · `(a: readonly number[]): number[]`
+- [`allpassbpc2bpc`](../reference/functions/functions/signal/a/allpassbpc2bpc.md) · function · `(wo: readonly number[], wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2bp`](../reference/functions/functions/signal/a/allpasslp2bp.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping`
+- [`allpasslp2bpc`](../reference/functions/functions/signal/a/allpasslp2bpc.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2bs`](../reference/functions/functions/signal/a/allpasslp2bs.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping`
+- [`allpasslp2bsc`](../reference/functions/functions/signal/a/allpasslp2bsc.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2hp`](../reference/functions/functions/signal/a/allpasslp2hp.md) · function · `(wo: number, wt: number): AllpassMapping`
+- [`allpasslp2lp`](../reference/functions/functions/signal/a/allpasslp2lp.md) · function · `(wo: number, wt: number): AllpassMapping`
+- [`allpasslp2mb`](../reference/functions/functions/signal/a/allpasslp2mb.md) · function · `(wo: number, wt: readonly number[], pass: MappingBand = 'pass'): AllpassMapping`
+- [`allpasslp2mbc`](../reference/functions/functions/signal/a/allpasslp2mbc.md) · function · `(wo: number, wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2xc`](../reference/functions/functions/signal/a/allpasslp2xc.md) · function · `(wo: readonly number[], wt: readonly number[]): AllpassMapping<Complex>`
+- [`allpasslp2xn`](../reference/functions/functions/signal/a/allpasslp2xn.md) · function · `(wo: readonly number[], wt: readonly number[], pass?: MappingBand): AllpassMapping`
+- [`allpassrateup`](../reference/functions/functions/signal/a/allpassrateup.md) · function · `(n: number): AllpassMapping`
+- [`allpassshift`](../reference/functions/functions/signal/a/allpassshift.md) · function · `(wo: number, wt: number): AllpassMapping`
+- [`allpassshiftc`](../reference/functions/functions/signal/a/allpassshiftc.md) · function · `(wo: number, wt: number): AllpassMapping<Complex>`
+- [`arburg`](../reference/functions/functions/signal/a/arburg.md) · function · `(x: SignalInput, p: number): ArModel`
+- [`arcov`](../reference/functions/functions/signal/a/arcov.md) · function · `(x: SignalInput, p: number): LpcResult`
+- [`argrelextrema`](../reference/functions/functions/signal/a/argrelextrema.md) · function · `(data: SignalInput, comparator: (a: number, b: number) => boolean, opts?: ArgrelOptions): number[]`
+- [`argrelmax`](../reference/functions/functions/signal/a/argrelmax.md) · function · `(data: SignalInput, opts?: ArgrelOptions): number[]`
+- [`argrelmin`](../reference/functions/functions/signal/a/argrelmin.md) · function · `(data: SignalInput, opts?: ArgrelOptions): number[]`
+- [`armcov`](../reference/functions/functions/signal/a/armcov.md) · function · `(x: SignalInput, p: number): LpcResult`
+- [`aryule`](../reference/functions/functions/signal/a/aryule.md) · function · `(x: SignalInput, p: number): ArModel`
+- [`bandpass`](../reference/functions/functions/signal/b-1/bandpass.md) · function · `(x: Vec, fpass: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
+- [`bandpassEnvelope`](../reference/functions/functions/signal/b-1/bandpassEnvelope.md) · function · `(z: SignalInput, opts?: BandpassEnvelopeOptions): BandpassEnvelopeResult<number>`
+- [`bandpower`](../reference/functions/functions/signal/b-1/bandpower.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): number`
+- [`bandstop`](../reference/functions/functions/signal/b-1/bandstop.md) · function · `(x: Vec, fstop: readonly [number, number], fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
+- [`bandStopObj`](../reference/functions/functions/signal/b-1/bandStopObj.md) · function · `(wp: number, ind: 0 | 1, passb: RealVec, stopb: RealVec, gpass: number, gstop: number, type: BandStopFamily): number`
+- [`barthann`](../reference/functions/functions/signal/b-1/barthann.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`barthannwin`](../reference/functions/functions/signal/b-1/barthannwin.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`bartlettHannWindow`](../reference/functions/functions/signal/b-1/bartlettHannWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`BattleLemarieWavelet`](../reference/functions/functions/signal/b-1/BattleLemarieWavelet.md) · function · `(n = 3, limit = 10): Wavelet`
+- [`bessel`](../reference/functions/functions/signal/b-1/bessel.md) · function · `(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`besselap`](../reference/functions/functions/signal/b-1/besselap.md) · function · `(N: number, norm: BesselNorm = 'phase'): ZpkFilter`
+- [`besself`](../reference/functions/functions/signal/b-1/besself.md) · function · `(N: number, Wo: number | readonly number[], btype?: FilterBtype | string, opts?: Omit<BesselDesignOptions, 'output'> & { output?: 'ba' }): BaFilter`
+- [`BesselFilterModel`](../reference/functions/functions/signal/b-1/BesselFilterModel.md) · function · `(N: number, wn: number | readonly number[] = 1, opts?: { btype?: FilterBtype | string; norm?: BesselNorm }): BesselFilterModelResult`
+- [`BilateralFilter`](../reference/functions/functions/signal/b-1/BilateralFilter.md) · function · `(data: readonly number[] | Float64Array, r: number, mu: number, opts?: BilateralFilterOptions): number[]`
+- [`bilinear`](../reference/functions/functions/signal/b-1/bilinear.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix, fs: number, fpOrOpts?: number | BilinearOptions): BaFilter`
+- [`bilinearZpk`](../reference/functions/functions/signal/b-1/bilinearZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, fs: number, fp?: number): AnalogProto`
+- [`binaryReadList`](../reference/functions/functions/signal/b-1/binaryReadList.md) · function · `(bytes: Uint8Array | ArrayBuffer | readonly number[], type: 'Character8', opts?: BinaryReadOptions): string[]`
+- [`BiorthogonalSplineWavelet`](../reference/functions/functions/signal/b-1/BiorthogonalSplineWavelet.md) · function · `(n = 4, m = 2): Wavelet`
+- [`BiquadraticFilterModel`](../reference/functions/functions/signal/b-1/BiquadraticFilterModel.md) · function · `(spec: | readonly [omega: number, q: number] | readonly [type: BiquadraticType, params: readonly [number, number]] | readonly [type: BiquadraticGainType, params: readonly [number, number], gain: number]): BiquadraticFilterModelResult`
+- [`bitrevorder`](../reference/functions/functions/signal/b-1/bitrevorder.md) · function · `<T>(x: readonly T[]): T[]`
+- [`blackmanHarrisWindow`](../reference/functions/functions/signal/b-1/blackmanHarrisWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`blackmanNuttallWindow`](../reference/functions/functions/signal/b-1/blackmanNuttallWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`bohmanWindow`](../reference/functions/functions/signal/b-1/bohmanWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`buffer`](../reference/functions/functions/signal/b-1/buffer.md) · function · `(x: RealSeq, n: number, p: number = 0, opt?: 'nodelay' | RealSeq | number): BufferResult`
+- [`burg`](../reference/functions/functions/signal/b-1/burg.md) · function · `(v: SignalInput, n: number): number[]`
+- [`buttap`](../reference/functions/functions/signal/b-2/buttap.md) · function · `(N: number): ZpkFilter`
+- [`butter`](../reference/functions/functions/signal/b-2/butter.md) · function · `(N: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`buttord`](../reference/functions/functions/signal/b-2/buttord.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
+- [`ca2tf`](../reference/functions/functions/signal/c-1/ca2tf.md) · function · `(d1: CoefficientInput, d2: CoefficientInput, beta?: ComplexRootInput | CoupledPhase): CoupledTransfer`
+- [`cascade`](../reference/functions/functions/signal/c-1/cascade.md) · function · `(...args: [...DigitalFilter[], DigitalFilter | CascadeOptions]): DigitalFilter`
+- [`cauchyWindow`](../reference/functions/functions/signal/c-1/cauchyWindow.md) · function · `(n: number, alpha: number = 3, opts?: WindowOptions): number[]`
+- [`cceps`](../reference/functions/functions/signal/c-1/cceps.md) · function · `(x: unknown, n?: number): CcepsResult`
+- [`ccepstrum`](../reference/functions/functions/signal/c-1/ccepstrum.md) · function · `(A: readonly number[] | Float64Array): number[]`
+- [`cconv`](../reference/functions/functions/signal/c-1/cconv.md) · function · `(a: unknown, b: unknown, n?: number): number[]`
+- [`CDFWavelet`](../reference/functions/functions/signal/c-1/CDFWavelet.md) · function · `(type: '9/7' | '5/3' = '9/7'): Wavelet`
+- [`cepstrogramArray`](../reference/functions/functions/signal/c-1/cepstrogramArray.md) · function · `(data: unknown, opts?: CepstrogramOptions): number[][]`
+- [`cepstrum`](../reference/functions/functions/signal/c-1/cepstrum.md) · function · `(v: readonly number[] | Float64Array): number[]`
+- [`cepstrumArray`](../reference/functions/functions/signal/c-1/cepstrumArray.md) · function · `(x: unknown, kind: CepstrumKind = 'power'): number[]`
+- [`cfirpm`](../reference/functions/functions/signal/c-1/cfirpm.md) · function · `(n: number, f: RealVec, a: readonly CfirpmAmpEntry[] | ((freqs: number[]) => readonly CfirpmAmpEntry[]), w?: RealVec, sym?: CfirpmSymmetry): number[] | Complex[]`
+- [`cheb1ap`](../reference/functions/functions/signal/c-1/cheb1ap.md) · function · `(N: number, rp: number): ZpkFilter`
+- [`cheb1ord`](../reference/functions/functions/signal/c-1/cheb1ord.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
+- [`cheb2ap`](../reference/functions/functions/signal/c-1/cheb2ap.md) · function · `(N: number, rs: number): ZpkFilter`
+- [`cheb2ord`](../reference/functions/functions/signal/c-1/cheb2ord.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
+- [`chebwin`](../reference/functions/functions/signal/c-1/chebwin.md) · function · `(n: number, at: number = 100, opts?: WindowOptions): number[]`
+- [`cheby`](../reference/functions/functions/signal/c-1/cheby.md) · function · `<O extends 'matrix' | 'ba' | 'zpk' = 'matrix'>(n: number, ripple: number, opts?: MathcadChebyOptions<O>): MathcadIirResult<O>`
+- [`cheby1`](../reference/functions/functions/signal/c-1/cheby1.md) · function · `(N: number, rp: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`cheby2`](../reference/functions/functions/signal/c-1/cheby2.md) · function · `(N: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`checkCOLA`](../reference/functions/functions/signal/c-1/checkCOLA.md) · function · `(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean`
+- [`checkNOLA`](../reference/functions/functions/signal/c-1/checkNOLA.md) · function · `(window: OverlapWindow, nperseg: number, noverlap: number, tol: number = 1e-10): boolean`
+- [`chirp`](../reference/functions/functions/signal/c-1/chirp.md) · function · `(samples: Vec, f0: number, t1: number, f1: number, opts?: ChirpOptions): number[]`
 - [`ChirpZTransform`](signal.md) · class · `new (n: number, options?: ChirpZOptions)`
-- [`cl2tf`](signal.md) · function · `(k1: readonly ComplexRootInput[] | RealVec, k2: readonly ComplexRootInput[] | RealVec, beta?: ComplexRootInput | CoupledPhase): CoupledTransfer`
-- [`closestStftDualWindow`](signal.md) · function · `(win: unknown, hop: number, desiredDual?: unknown, opts?: { scaled?: boolean }): ClosestDualWindowResult`
-- [`CoifletWavelet`](signal.md) · function · `(n = 2): Wavelet`
-- [`connesWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`cont2discrete`](signal.md) · function · `(sys: { [Key in keyof StateSpace]: NativeMatrixInput<StateSpace[Key]> }, dt: number, method: DiscretizeMethod = 'zoh'): StateSpace`
-- [`contourDetect`](signal.md) · function · `(data: readonly (readonly number[])[], delta: number = 0, opts?: CrossingDetectOptions): number[][]`
-- [`conv2`](signal.md) · function · `(imageInput: NativeMatrixInput<number[][]>, kernelInput: NativeMatrixInput<number[][]>, mode: ConvMode = 'full'): number[][]`
-- [`convmtx`](signal.md) · function · `(h: unknown, n: number): number[][]`
-- [`convn`](signal.md) · function · `(a: number[], b: number[], mode?: ConvMode): number[]`
-- [`CornerFilter`](signal.md) · function · `(image: readonly (readonly number[])[], r: GaussianScaleSpec = 2, opts: CornerFilterOptions = {}): number[][]`
-- [`correlate2d`](signal.md) · function · `(in1: readonly (readonly number[])[], in2: readonly (readonly number[])[], modeOrOpts?: ConvMode | Correlate2dOptions, boundary?: Correlate2dBoundary, fillvalue?: number): number[][]`
-- [`correlationLags`](signal.md) · function · `(in1Len: number, in2Len: number, mode: ConvMode = 'full'): number[]`
-- [`corrmtx`](signal.md) · function · `(x: unknown, m: number, method: CorrmtxMethod = 'autocorrelation'): number[][]`
-- [`cosineWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`costaper`](signal.md) · function · `(n: number, p: number = 0.5, opts?: WindowOptions): number[]`
-- [`cplxpair`](signal.md) · function · `(x: readonly ComplexRootInput[], tol?: number): Complex[]`
-- [`cpsd`](signal.md) · function · `(x: SignalInput, y: SignalInput, opts?: AveragedSpectrumOptions): CrossSpectrumResult`
-- [`cpt`](signal.md) · function · `(x: unknown, opts?: CptOptions): number[][]`
-- [`cqt`](signal.md) · function · `(x: SignalInput, opts?: CqtOptions): CqtResult`
-- [`crossingDetect`](signal.md) · function · `(data: RealSeq, delta?: number, opts?: CrossingDetectOptions): number[]`
-- [`cspline1d`](signal.md) · function · `(signal: SignalInput, lamb = 0): number[]`
-- [`cspline1dEval`](signal.md) · function · `(cj: SignalInput, newx: SignalInput, dx = 1, x0 = 0): number[]`
-- [`cspline2d`](signal.md) · function · `(signal: SplineImage, lamb = 0, precision = -1): number[][]`
-- [`ctf`](signal.md) · function · `(d: DigitalFilter, opts: CtfOptions & { separateScaleValues: true }): ScaledCtfSections<number[]>`
-- [`ctf2zp`](signal.md) · function · `(sys: CtfInput): ZpkFilter`
-- [`ctffilt`](signal.md) · function · `(sys: CtfInput, x: Vec, opts: CtffiltOptions & { zi: readonly (readonly number[])[] }): CtffiltStateResult`
-- [`cusum`](signal.md) · function · `(x: SignalInput, opts?: CusumOptions): CusumResult`
-- [`cwt`](signal.md) · function · `(x: ScientificVector, opts?: AnalyticCwtOptions): AnalyticCwt`
-- [`czt`](signal.md) · function · `(x: readonly ComplexRootInput[] | Float64Array, options?: ChirpZOptions, axis?: number): Complex[]`
-- [`cztPoints`](signal.md) · function · `(m: number, w?: ComplexRootInput, a?: ComplexRootInput): Complex[]`
-- [`db`](signal.md) · function · `(x: number, signalType?: 'voltage' | 'power' | number, R?: number): number`
-- [`db2pow`](signal.md) · function · `(x: number): number`
-- [`dctn`](signal.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
-- [`decimate`](signal.md) · function · `(samples: readonly number[], q: number, options?: DecimateOptions): number[]`
-- [`deconvolve`](signal.md) · function · `(signal: Vec | VectorMatrix, divisor: Vec | VectorMatrix): DeconvolveResult`
-- [`deleteAnomalies`](signal.md) · function · `(data: RealSeq, opts?: AnomalyOptions): number[]`
-- [`deleteMissing`](signal.md) · function · `<T>(data: readonly (T | MissingValue | null | undefined)[], opts?: DeleteMissingOptions): T[]`
-- [`demod`](signal.md) · function · `(y: RealSeq, fc: number, fs: number, method?: Exclude<ModulationMethod, 'qam'>, opt?: number): number[]`
-- [`designBandpassFIR`](signal.md) · function · `(opts: FirResponseOptions): number[]`
-- [`designBandpassIIR`](signal.md) · function · `(opts: IirResponseOptions): DigitalFilter`
-- [`designBandstopFIR`](signal.md) · function · `(opts: FirResponseOptions): number[]`
-- [`designBandstopIIR`](signal.md) · function · `(opts: IirResponseOptions): DigitalFilter`
-- [`designfilt`](signal.md) · function · `(response: DesignfiltResponse, opts: DesignfiltOptions): DigitalFilter`
-- [`designFracDelayFIR`](signal.md) · function · `(delay: number, opts?: FracDelayOptions): FracDelayFilter`
-- [`designHalfbandFIR`](signal.md) · function · `(opts?: HalfbandFirOptions): number[]`
-- [`designHalfbandIIR`](signal.md) · function · `(opts: HalfbandIirOptions): HalfbandIir`
-- [`designHighpassFIR`](signal.md) · function · `(opts: FirResponseOptions): number[]`
-- [`designHighpassIIR`](signal.md) · function · `(opts: IirResponseOptions): DigitalFilter`
-- [`designLowpassFIR`](signal.md) · function · `(opts: FirResponseOptions): number[]`
-- [`designLowpassIIR`](signal.md) · function · `(opts: IirResponseOptions): DigitalFilter`
-- [`designMultirateFIR`](signal.md) · function · `(l: number, m = 1, opts?: MultirateFirOptions): number[]`
-- [`designNotchPeakIIR`](signal.md) · function · `(opts: NotchPeakOptions): DigitalFilter`
-- [`DGaussianWavelet`](signal.md) · function · `(n = 2): Wavelet`
-- [`dht`](signal.md) · function · `(x: unknown, opts?: DhtOptions): number[]`
-- [`DifferentiatorFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]`
-- [`digitalFilter`](signal.md) · function · `(spec: DigitalFilterSpec): DigitalFilter`
+- [`cl2tf`](../reference/functions/functions/signal/c-2/cl2tf.md) · function · `(k1: readonly ComplexRootInput[] | RealVec, k2: readonly ComplexRootInput[] | RealVec, beta?: ComplexRootInput | CoupledPhase): CoupledTransfer`
+- [`closestStftDualWindow`](../reference/functions/functions/signal/c-2/closestStftDualWindow.md) · function · `(win: unknown, hop: number, desiredDual?: unknown, opts?: { scaled?: boolean }): ClosestDualWindowResult`
+- [`CoifletWavelet`](../reference/functions/functions/signal/c-1/CoifletWavelet.md) · function · `(n = 2): Wavelet`
+- [`connesWindow`](../reference/functions/functions/signal/c-2/connesWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`cont2discrete`](../reference/functions/functions/signal/c-2/cont2discrete.md) · function · `(sys: { [Key in keyof StateSpace]: NativeMatrixInput<StateSpace[Key]> }, dt: number, method: DiscretizeMethod = 'zoh'): StateSpace`
+- [`contourDetect`](../reference/functions/functions/signal/c-2/contourDetect.md) · function · `(data: readonly (readonly number[])[], delta: number = 0, opts?: CrossingDetectOptions): number[][]`
+- [`conv2`](../reference/functions/functions/signal/c-2/conv2.md) · function · `(imageInput: NativeMatrixInput<number[][]>, kernelInput: NativeMatrixInput<number[][]>, mode: ConvMode = 'full'): number[][]`
+- [`convmtx`](../reference/functions/functions/signal/c-2/convmtx.md) · function · `(h: unknown, n: number): number[][]`
+- [`convn`](../reference/functions/functions/signal/c-2/convn.md) · function · `(a: number[], b: number[], mode?: ConvMode): number[]`
+- [`CornerFilter`](../reference/functions/functions/signal/c-1/CornerFilter.md) · function · `(image: readonly (readonly number[])[], r: GaussianScaleSpec = 2, opts: CornerFilterOptions = {}): number[][]`
+- [`correlate2d`](../reference/functions/functions/signal/c-2/correlate2d.md) · function · `(in1: readonly (readonly number[])[], in2: readonly (readonly number[])[], modeOrOpts?: ConvMode | Correlate2dOptions, boundary?: Correlate2dBoundary, fillvalue?: number): number[][]`
+- [`correlationLags`](../reference/functions/functions/signal/c-2/correlationLags.md) · function · `(in1Len: number, in2Len: number, mode: ConvMode = 'full'): number[]`
+- [`corrmtx`](../reference/functions/functions/signal/c-2/corrmtx.md) · function · `(x: unknown, m: number, method: CorrmtxMethod = 'autocorrelation'): number[][]`
+- [`cosineWindow`](../reference/functions/functions/signal/c-2/cosineWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`costaper`](../reference/functions/functions/signal/c-2/costaper.md) · function · `(n: number, p: number = 0.5, opts?: WindowOptions): number[]`
+- [`cplxpair`](../reference/functions/functions/signal/c-2/cplxpair.md) · function · `(x: readonly ComplexRootInput[], tol?: number): Complex[]`
+- [`cpsd`](../reference/functions/functions/signal/c-2/cpsd.md) · function · `(x: SignalInput, y: SignalInput, opts?: AveragedSpectrumOptions): CrossSpectrumResult`
+- [`cpt`](../reference/functions/functions/signal/c-2/cpt.md) · function · `(x: unknown, opts?: CptOptions): number[][]`
+- [`cqt`](../reference/functions/functions/signal/c-2/cqt.md) · function · `(x: SignalInput, opts?: CqtOptions): CqtResult`
+- [`crossingDetect`](../reference/functions/functions/signal/c-2/crossingDetect.md) · function · `(data: RealSeq, delta?: number, opts?: CrossingDetectOptions): number[]`
+- [`cspline1d`](../reference/functions/functions/signal/c-2/cspline1d.md) · function · `(signal: SignalInput, lamb = 0): number[]`
+- [`cspline1dEval`](../reference/functions/functions/signal/c-2/cspline1dEval.md) · function · `(cj: SignalInput, newx: SignalInput, dx = 1, x0 = 0): number[]`
+- [`cspline2d`](../reference/functions/functions/signal/c-2/cspline2d.md) · function · `(signal: SplineImage, lamb = 0, precision = -1): number[][]`
+- [`ctf`](../reference/functions/functions/signal/c-2/ctf.md) · function · `(d: DigitalFilter, opts: CtfOptions & { separateScaleValues: true }): ScaledCtfSections<number[]>`
+- [`ctf2zp`](../reference/functions/functions/signal/c-2/ctf2zp.md) · function · `(sys: CtfInput): ZpkFilter`
+- [`ctffilt`](../reference/functions/functions/signal/c-3/ctffilt.md) · function · `(sys: CtfInput, x: Vec, opts: CtffiltOptions & { zi: readonly (readonly number[])[] }): CtffiltStateResult`
+- [`cusum`](../reference/functions/functions/signal/c-3/cusum.md) · function · `(x: SignalInput, opts?: CusumOptions): CusumResult`
+- [`cwt`](../reference/functions/functions/signal/c-3/cwt.md) · function · `(x: ScientificVector, opts?: AnalyticCwtOptions): AnalyticCwt`
+- [`czt`](../reference/functions/functions/signal/c-3/czt.md) · function · `(x: readonly ComplexRootInput[] | Float64Array, options?: ChirpZOptions, axis?: number): Complex[]`
+- [`cztPoints`](../reference/functions/functions/signal/c-3/cztPoints.md) · function · `(m: number, w?: ComplexRootInput, a?: ComplexRootInput): Complex[]`
+- [`db`](../reference/functions/functions/signal/d-1/db.md) · function · `(x: number, signalType?: 'voltage' | 'power' | number, R?: number): number`
+- [`db2pow`](../reference/functions/functions/signal/d-1/db2pow.md) · function · `(x: number): number`
+- [`dctn`](../reference/functions/functions/signal/d-1/dctn.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
+- [`decimate`](../reference/functions/functions/signal/d-1/decimate.md) · function · `(samples: readonly number[], q: number, options?: DecimateOptions): number[]`
+- [`deconvolve`](../reference/functions/functions/signal/d-1/deconvolve.md) · function · `(signal: Vec | VectorMatrix, divisor: Vec | VectorMatrix): DeconvolveResult`
+- [`deleteAnomalies`](../reference/functions/functions/signal/d-1/deleteAnomalies.md) · function · `(data: RealSeq, opts?: AnomalyOptions): number[]`
+- [`deleteMissing`](../reference/functions/functions/signal/d-1/deleteMissing.md) · function · `<T>(data: readonly (T | MissingValue | null | undefined)[], opts?: DeleteMissingOptions): T[]`
+- [`demod`](../reference/functions/functions/signal/d-1/demod.md) · function · `(y: RealSeq, fc: number, fs: number, method?: Exclude<ModulationMethod, 'qam'>, opt?: number): number[]`
+- [`designBandpassFIR`](../reference/functions/functions/signal/d-1/designBandpassFIR.md) · function · `(opts: FirResponseOptions): number[]`
+- [`designBandpassIIR`](../reference/functions/functions/signal/d-1/designBandpassIIR.md) · function · `(opts: IirResponseOptions): DigitalFilter`
+- [`designBandstopFIR`](../reference/functions/functions/signal/d-1/designBandstopFIR.md) · function · `(opts: FirResponseOptions): number[]`
+- [`designBandstopIIR`](../reference/functions/functions/signal/d-1/designBandstopIIR.md) · function · `(opts: IirResponseOptions): DigitalFilter`
+- [`designfilt`](../reference/functions/functions/signal/d-2/designfilt.md) · function · `(response: DesignfiltResponse, opts: DesignfiltOptions): DigitalFilter`
+- [`designFracDelayFIR`](../reference/functions/functions/signal/d-1/designFracDelayFIR.md) · function · `(delay: number, opts?: FracDelayOptions): FracDelayFilter`
+- [`designHalfbandFIR`](../reference/functions/functions/signal/d-1/designHalfbandFIR.md) · function · `(opts?: HalfbandFirOptions): number[]`
+- [`designHalfbandIIR`](../reference/functions/functions/signal/d-1/designHalfbandIIR.md) · function · `(opts: HalfbandIirOptions): HalfbandIir`
+- [`designHighpassFIR`](../reference/functions/functions/signal/d-1/designHighpassFIR.md) · function · `(opts: FirResponseOptions): number[]`
+- [`designHighpassIIR`](../reference/functions/functions/signal/d-1/designHighpassIIR.md) · function · `(opts: IirResponseOptions): DigitalFilter`
+- [`designLowpassFIR`](../reference/functions/functions/signal/d-1/designLowpassFIR.md) · function · `(opts: FirResponseOptions): number[]`
+- [`designLowpassIIR`](../reference/functions/functions/signal/d-1/designLowpassIIR.md) · function · `(opts: IirResponseOptions): DigitalFilter`
+- [`designMultirateFIR`](../reference/functions/functions/signal/d-2/designMultirateFIR.md) · function · `(l: number, m = 1, opts?: MultirateFirOptions): number[]`
+- [`designNotchPeakIIR`](../reference/functions/functions/signal/d-2/designNotchPeakIIR.md) · function · `(opts: NotchPeakOptions): DigitalFilter`
+- [`DGaussianWavelet`](../reference/functions/functions/signal/d-1/DGaussianWavelet.md) · function · `(n = 2): Wavelet`
+- [`dht`](../reference/functions/functions/signal/d-2/dht.md) · function · `(x: unknown, opts?: DhtOptions): number[]`
+- [`DifferentiatorFilter`](../reference/functions/functions/signal/d-1/DifferentiatorFilter.md) · function · `(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]`
+- [`digitalFilter`](../reference/functions/functions/signal/d-2/digitalFilter.md) · function · `(spec: DigitalFilterSpec): DigitalFilter`
 - [`DigitalFilter`](signal.md) · class · `new (spec: DigitalFilterSpec)`
-- [`digitrevorder`](signal.md) · function · `<T>(x: readonly T[], radix: number): T[]`
-- [`diric`](signal.md) · function · `(x: number, n: number): number`
-- [`dirichletWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`DiscreteWaveletPacketTransform`](signal.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
-- [`DiscreteWaveletTransform`](signal.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
-- [`downsample`](signal.md) · function · `<T>(x: ArrayLike<T>, n: number, phase = 0): T[]`
-- [`dpss`](signal.md) · function · `(n: number, nw: number, kmaxOrOpts?: number | DpssOptions, opts?: DpssOptions): number[] | number[][] | DpssResult`
-- [`dstn`](signal.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
-- [`dutycycle`](signal.md) · function · `(tau: number, prf: number): number`
-- [`edr`](signal.md) · function · `(x: unknown, y: unknown, tol: number, opts?: EdrOptions): EdrResult`
-- [`ellip`](signal.md) · function · `(N: number, rp: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
-- [`ellipap`](signal.md) · function · `(N: number, rp: number, rs: number): ZpkFilter`
-- [`ellipord`](signal.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
-- [`emd`](signal.md) · function · `(x: unknown, opts?: EmdOptions): EmdResult`
-- [`enbw`](signal.md) · function · `(window: SignalInput, fs?: number): number`
-- [`EntropyFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
-- [`envelope`](signal.md) · function · `(x: SignalInput, opts?: EnvelopeOptions): EnvelopeResult`
-- [`envspectrum`](signal.md) · function · `(x: SignalInput, fs: number, opts?: EnvspectrumOptions): EnvspectrumResult`
-- [`eqtflength`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix): EqTfLengthResult`
-- [`EquirippleFilterKernel`](signal.md) · function · `(spec: EquirippleSpec | readonly [type: EquirippleType, spec: EquirippleSpec], n: number): number[]`
-- [`euclidfactors`](signal.md) · function · `(l: number, m: number): EuclidFactors`
-- [`ewt`](signal.md) · function · `(x: SignalInput, opts?: EwtOptions): EwtResult`
-- [`exponentialWindow`](signal.md) · function · `(n: number, tau: number, opts?: WindowOptions): number[]`
-- [`falltime`](signal.md) · function · `(x: SignalInput, opts?: TransitionOptions): TransitionTimeResult`
-- [`fft2`](signal.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
-- [`fftconvolve`](signal.md) · function · `(a: number[], b: number[], mode?: ConvMode, axes?: readonly number[]): number[]`
-- [`fftfilt`](signal.md) · function · `(b: unknown, x: unknown, n?: number): number[]`
-- [`fftfreq`](signal.md) · function · `(n: number, d: number = 1): number[]`
-- [`fftn`](signal.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`fftshift`](signal.md) · function · `(x: VectorMatrix, axes?: number | readonly number[]): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>`
-- [`fht`](signal.md) · function · `(a: number[], dln: number, mu: number, offset?: number, bias?: number): number[]`
-- [`fhtoffset`](signal.md) · function · `(dln: number, mu: number, initial: number = 0, bias: number = 0): number`
-- [`fillgaps`](signal.md) · function · `(x: SignalInput, opts?: FillgapsOptions): number[]`
-- [`filter2`](signal.md) · function · `(h: unknown, x: unknown, mode: ConvMode = 'same'): number[][]`
-- [`filternorm`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], pnorm: 2 | number | 'inf' | 'Inf' = 2, tol = 1e-8): number`
-- [`filtfilt`](signal.md) · function · `(b: FilterInput, a: FilterInput, x: Vec, opts?: PadlenOptions): number[]`
-- [`filtic`](signal.md) · function · `(b: Vec, a: Vec, y: Vec, x?: Vec): number[]`
-- [`filtord`](signal.md) · function · `(bOrSosOrFilter: DigitalFilter | Vec | NativeMatrixInput<readonly (readonly number[])[]>, a?: Vec): number`
-- [`findAnomalies`](signal.md) · function · `(data: RealSeq, opts?: AnomalyOptions): AnomalyResult`
-- [`findchangepts`](signal.md) · function · `(x: unknown, opts?: FindchangeptsOptions): FindchangeptsResult`
-- [`finddelay`](signal.md) · function · `(x: SignalInput, y: SignalInput, maxLag?: number): number`
-- [`findFaces`](signal.md) · function · `(image: readonly (readonly number[])[], opts?: FindFacesOptions): FaceBoundingBox[]`
-- [`findfreqs`](signal.md) · function · `(num: RealVec, den: RealVec, N: number, kind?: 'ba'): number[]`
-- [`findPeaksCwt`](signal.md) · function · `(x: SignalInput, widths: number | SignalInput, opts?: FindPeaksCwtOptions): number[]`
-- [`findsignal`](signal.md) · function · `(data: unknown, signal: unknown, opts?: FindsignalOptions): FindsignalResult`
-- [`fir1`](signal.md) · function · `(n: number, Wn: number | readonly number[], ftypeOrOpts?: Fir1Type | Fir1Options | FirWindowSpec, windowOrScale?: FirWindowSpec | boolean | 'scale' | 'noscale', scaleArg?: boolean | 'scale' | 'noscale'): number[]`
-- [`fir2`](signal.md) · function · `(n: number, f: RealVec, m: RealVec, optsOrWindow?: Fir2Options | FirWindowSpec): number[]`
-- [`fircband`](signal.md) · function · `(n: number, f: SignalInput, a: SignalInput, w: SignalInput, c: readonly ('w' | 'c')[]): EquirippleFir`
-- [`firceqrip`](signal.md) · function · `(n: number, fo: number, del: SignalInput, opts?: FirceqripOptions): number[]`
-- [`fircls`](signal.md) · function · `(n: number, f: RealVec, amp: RealVec, up: RealVec, lo: RealVec): number[]`
-- [`fircls1`](signal.md) · function · `(n: number, wo: number, dp: number, ds: number, wpOrType?: number | 'low' | 'high', ws?: number, ftypeArg?: 'low' | 'high'): number[]`
-- [`fireqint`](signal.md) · function · `(n: FirOrder, l: number, alpha: number, opts?: FireqintOptions): EquirippleFir`
-- [`firgr`](signal.md) · function · `(n: FirOrder, f: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirgrOptions): EquirippleFir`
-- [`firhalfband`](signal.md) · function · `(n: number | 'minorder', opts: FirhalfbandOptions): number[]`
-- [`firlp2hp`](signal.md) · function · `(b: SignalInput, type: 'narrow' | 'wide' = 'narrow'): number[]`
-- [`firlp2lp`](signal.md) · function · `(b: SignalInput): number[]`
-- [`firlpnorm`](signal.md) · function · `(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirLpNormOptions): { b: number[]; error: number }`
-- [`firls`](signal.md) · function · `(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], fs?: number): number[]`
-- [`firminphase`](signal.md) · function · `(b: SignalInput, nz?: number): number[]`
-- [`firnyquist`](signal.md) · function · `(n: number | 'minorder', l: number, r: number, opts?: FirnyquistOptions): number[]`
-- [`firpm`](signal.md) · function · `(n: number, f: RealVec, a: RealVec, wOrFtype?: RealVec | RemezType, ftypeArg?: RemezType): number[]`
-- [`firpmord`](signal.md) · function · `(f: RealVec, a: RealVec, dev: RealVec, fs = 2): FirpmordResult`
-- [`firpr2chfb`](signal.md) · function · `(n: number | 'minorder', fp: number, ripple?: number): TwoChannelBank`
-- [`firtype`](signal.md) · function · `(b: RealVec, tol = 1e-12): 1 | 2 | 3 | 4`
-- [`firwin`](signal.md) · function · `(numtaps: number, cutoff: number | readonly number[], opts?: FirwinOptions): number[]`
-- [`firwin2`](signal.md) · function · `(numtaps: number, freq: RealVec, gain: RealVec, opts?: Firwin2Options): number[]`
-- [`firwin2d`](signal.md) · function · `(hsize: readonly [number, number], window: readonly [FirWindowSpec, FirWindowSpec] | FirWindowSpec, opts: Firwin2dOptions): number[][]`
-- [`firwinBandpass`](signal.md) · function · `(numtaps: number, cutoffs: readonly [number, number]): number[]`
-- [`flattopWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`fourierParameters`](signal.md) · function · `(x: unknown, params: readonly [number, number] = [0, 1], inverse: boolean = false): ComplexSplit<number[]>`
-- [`framesig`](signal.md) · function · `(sig: RealSeq, frameLen: number, frameStep: number, winFunc?: RealSeq | ((n: number) => number[]) | WindowSpec): number[][]`
-- [`freqoctspace`](signal.md) · function · `(fmin: number, fmax: number, n = 1, opts?: FreqoctspaceOptions): OctaveBands`
-- [`freqs`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, worN: number | RealVec = 200): SystemFreqResponse & { H: Complex[] }`
-- [`freqsZpk`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN: number | RealVec | VectorMatrix = 200): SystemFreqResponse`
-- [`FrequencySamplingFilterKernel`](signal.md) · function · `(amplitudes: readonly number[] | Float64Array, type: 1 | 2 | 3 | 4 = 1): number[]`
-- [`freqz_sos`](signal.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | 'whole' | 'half', fsArg?: number): SystemFreqResponse`
-- [`freqzZpk`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | 'whole' | 'half', fs?: number): SystemFreqResponse`
-- [`fsst`](signal.md) · function · `(x: unknown, fs: number = 1, opts?: FsstOptions): FsstResult`
-- [`fwht`](signal.md) · function · `(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]`
-- [`GaborWavelet`](signal.md) · function · `(w = 6): Wavelet`
-- [`gammatone`](signal.md) · function · `(freq: number, ftype: 'fir' | 'iir', opts: GammatoneOptions = {}): BaFilter`
-- [`gauspuls`](signal.md) · function · `(t: 'cutoff', fc?: number, bw?: number, bwr?: number, tprOrOpts?: number | GauspulsOptions): number`
-- [`gaussdesign`](signal.md) · function · `(bt: number, span = 3, sps = 2): number[]`
-- [`gaussianWindow`](signal.md) · function · `(n: number, std: number, opts?: WindowOptions): number[]`
-- [`gaussn`](signal.md) · function · `(n: number, opts?: NoiseGeneratorOptions): number[]`
-- [`gaussPulse`](signal.md) · function · `(samples: Vec, fc: number, bw?: number, bwr?: number): number[]`
-- [`gaussSpline`](signal.md) · function · `(x: number, n: number): number`
-- [`gausswin`](signal.md) · function · `(n: number, alpha: number = 2.5, opts?: WindowOptions): number[]`
-- [`generalCosine`](signal.md) · function · `(n: number, a: readonly number[], opts?: WindowOptions): number[]`
-- [`generalGaussian`](signal.md) · function · `(n: number, p: number, sig: number, opts?: WindowOptions): number[]`
-- [`generalHamming`](signal.md) · function · `(n: number, alpha: number, opts?: WindowOptions): number[]`
-- [`getWindow`](signal.md) · function · `(window: WindowSpec, n: number, paramOrOpts?: number | readonly number[] | GetWindowOptions, opts?: GetWindowOptions): number[]`
-- [`gmonopuls`](signal.md) · function · `(t: 'cutoff', fc?: number): number`
-- [`GradientFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, r: GaussianScaleSpec, opts?: GradientFilterOptions): number[]`
-- [`hampel`](signal.md) · function · `(x: RealSeq, k: number = 3, nsigma: number = 3): HampelResult`
-- [`hannPoissonWindow`](signal.md) · function · `(n: number, alpha: number = 1, opts?: WindowOptions): number[]`
-- [`hfft`](signal.md) · function · `(x: number[] | ComplexSplit<number[]>, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]`
-- [`hfft2`](signal.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[][]`
-- [`hfftn`](signal.md) · function · `(x: number[] | ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[]`
-- [`hht`](signal.md) · function · `(imfs: unknown, fs: number = 1, opts?: HhtOptions): HhtResult`
-- [`highpass`](signal.md) · function · `(x: Vec, fpass: number, fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
-- [`hilbert`](signal.md) · function · `(x: Vec, nOrOpts?: number | HilbertOptions, axis?: number): Complex[]`
-- [`hilbert2`](signal.md) · function · `(x: readonly (readonly number[])[] | readonly number[], nOrOpts?: number | readonly [number, number] | Hilbert2Options, axes?: readonly [number, number]): Complex[][]`
-- [`HilbertFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]`
-- [`icceps`](signal.md) · function · `(xhat: unknown, nd: number = 0): number[]`
-- [`icpt`](signal.md) · function · `(coeffs: unknown, originalLength?: number): number[]`
-- [`idctn`](signal.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
-- [`idht`](signal.md) · function · `(X: unknown, opts?: DhtOptions): number[]`
-- [`idstn`](signal.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
-- [`ifft2`](signal.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
-- [`ifftn`](signal.md) · function · `(x: number[] | ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`ifftshift`](signal.md) · function · `(x: VectorMatrix, axes?: number | readonly number[]): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>`
-- [`ifht`](signal.md) · function · `(A: number[], dln: number, mu: number, offset?: number, bias?: number): number[]`
-- [`ifir`](signal.md) · function · `(l: number, type: 'low' | 'high', f: SignalInput, dev: SignalInput): InterpolatedFir`
-- [`ifsst`](signal.md) · function · `(s: { re: number[][]; im: number[][]; frequencies?: number[]; windowCenter?: number }, freqRange?: readonly [number, number]): number[]`
-- [`ifwht`](signal.md) · function · `(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]`
-- [`ihfft`](signal.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`ihfft2`](signal.md) · function · `(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
-- [`ihfftn`](signal.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`iirbpc2bpc`](signal.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: readonly number[], wt: readonly number[]): TransformedFilter<Complex>`
-- [`iircomb`](signal.md) · function · `(w0: number, Q: number, ftypeOrOpts?: 'notch' | 'peak' | IircombOptions, fs?: number, opts?: { passZero?: boolean }): BaFilter`
-- [`iirdesign`](signal.md) · function · `(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: Omit<IirDesignSpecOptions, 'output'> & { output?: 'ba' }): BaFilter`
-- [`iirfilter`](signal.md) · function · `(N: number, Wn: number | readonly number[], opts?: Omit<IirFilterOptions, 'output'> & { output?: 'ba' }): BaFilter`
-- [`iirftransf`](signal.md) · function · `(b: RealVec, a: RealVec, ftfNum: RealVec, ftfDen: RealVec): { b: number[]; a: number[] }`
-- [`iirgrpdelay`](signal.md) · function · `(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: GroupDelayOptions): GroupDelayFilter`
-- [`iirhigh`](signal.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
-- [`iirlinphase`](signal.md) · function · `(opts: Omit<HalfbandIirOptions, 'designMethod'>): HalfbandIir`
-- [`iirlow`](signal.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
-- [`iirlp2bp`](signal.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[]): TransformedFilter`
-- [`iirlp2bpc`](signal.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
-- [`iirlp2bs`](signal.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[]): TransformedFilter`
-- [`iirlp2bsc`](signal.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
-- [`iirlp2hp`](signal.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
-- [`iirlp2lp`](signal.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
-- [`iirlp2mb`](signal.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[], pass?: MappingBand): TransformedFilter`
-- [`iirlp2mbc`](signal.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
-- [`iirlp2xc`](signal.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: readonly number[], wt: readonly number[]): TransformedFilter<Complex>`
-- [`iirlp2xn`](signal.md) · function · `(b: RealVec, a: RealVec, wo: readonly number[], wt: readonly number[], pass?: MappingBand): TransformedFilter`
-- [`iirlpnorm`](signal.md) · function · `(n: number, d: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: IirLpNormOptions): LpNormFilter`
-- [`iirlpnormc`](signal.md) · function · `(n: number, d: number, f: SignalInput, edges: SignalInput, a: SignalInput, w: SignalInput | undefined, radius: number, opts?: Omit<IirLpNormOptions, 'radius'>): LpNormFilter`
-- [`iirls`](signal.md) · function · `(nb: number, na: number, f: SignalInput, h: unknown, w?: SignalInput): BaFilter`
-- [`iirNotch`](signal.md) · function · `(w0: number, Q: number, opts: NotchPeakWidthOptions = {}): BiquadCoefficients`
-- [`iirparameq`](signal.md) · function · `(n: number, g: number, w0: number, bw: number, opts?: ParametricEqOptions): DigitalFilter`
-- [`iirpass`](signal.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, flow: number, fhigh: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
-- [`iirPeak`](signal.md) · function · `(w0: number, Q: number, opts: NotchPeakWidthOptions = {}): BiquadCoefficients`
-- [`iirpowcomp`](signal.md) · function · `(b: RealVec, a: RealVec): PowerComplement`
-- [`iirrateup`](signal.md) · function · `(b: RealVec, a: RealVec, n: number): TransformedFilter`
-- [`iirshift`](signal.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
-- [`iirshiftc`](signal.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: number): TransformedFilter<Complex>`
-- [`iirstop`](signal.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, flow: number, fhigh: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
-- [`impinvar`](signal.md) · function · `(b: RealVec, a: RealVec, fs = 1, tol = 1e-3): BaFilter`
-- [`impulseResponse`](signal.md) · function · `(a: number[], b: number[], n: number): number[]`
-- [`impz`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], n?: number, fs?: number): TimeResponseResult`
-- [`impzlength`](signal.md) · function · `(bOrSos: RealVec | VectorMatrix | readonly (readonly number[])[], a: RealVec | VectorMatrix = [1], tol = 5e-5): number`
-- [`instbw`](signal.md) · function · `(x: SignalInput | TimeFrequencyDistribution, opts?: InstbwOptions): InstbwResult`
-- [`instfreq`](signal.md) · function · `(x: SignalInput | TimeFrequencyDistribution, opts?: InstfreqOptions): InstfreqResult`
-- [`interpolateSignal`](signal.md) · function · `(x: SignalInput, r: number, opts?: InterpolateSignalOptions): number[]`
-- [`intfilt`](signal.md) · function · `(r: number, l: number, alphaOrType: number | 'Lagrange' | 'lagrange' = 0.5): number[]`
-- [`InverseSpectrogram`](signal.md) · function · `(spectrogram: unknown, n?: number, d?: number, window?: PartitionWindow, opts?: InverseSpectrogramOptions): number[]`
-- [`InverseWaveletTransform`](signal.md) · function · `(data: WaveletData): WaveletCoefficients`
-- [`invfreqs`](signal.md) · function · `(h: unknown, w: SignalInput, nb: number, na: number, opts?: InvfreqOptions): RationalFilter`
-- [`invfreqz`](signal.md) · function · `(h: unknown, w: SignalInput, nb: number, na: number, opts?: InvfreqOptions): RationalFilter`
-- [`invres`](signal.md) · function · `(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult`
-- [`invresz`](signal.md) · function · `(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult`
-- [`irfft`](signal.md) · function · `(spec: { re: number[]; im: number[] }, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]`
-- [`irfft2`](signal.md) · function · `(spec: ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[][]`
-- [`irfftn`](signal.md) · function · `(spec: ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[]`
-- [`is2rc`](signal.md) · function · `(g: SignalInput): number[]`
-- [`isallpass`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
-- [`iscola`](signal.md) · function · `(window: SignalInput, noverlap: number, method: 'ola' | 'wola' = 'ola', tol = 1e-10): IscolaResult`
-- [`isfir`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1]): boolean`
-- [`islinphase`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
-- [`ismaxphase`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
-- [`isminphase`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
-- [`isstable`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1]): boolean`
-- [`istft`](signal.md) · function · `(S: { re: NativeMatrixInput<number[][]>; im: NativeMatrixInput<number[][]> }, opts?: StftOptions): number[]`
-- [`kaiserAtten`](signal.md) · function · `(numtaps: number, width: number): number`
-- [`kaiserBesselDerived`](signal.md) · function · `(n: number, beta: number, opts?: WindowOptions): number[]`
-- [`KaiserBesselWindow`](signal.md) · function · `(x: number): number`
-- [`kaiserBeta`](signal.md) · function · `(a: number): number`
-- [`kaiserord`](signal.md) · function · `(ripple: number, width: number): KaiserordSciPyResult`
-- [`kaiserwin`](signal.md) · function · `(f: SignalInput, a: SignalInput, dev: SignalInput): number[]`
-- [`kaiserWindow`](signal.md) · function · `(n: number, beta: number, opts?: WindowOptions): number[]`
-- [`KuwaharaFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, r: number): number[]`
-- [`lanczos`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`lanczosWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`LaplacianFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, r: GaussianScaleSpec): number[]`
-- [`lar2rc`](signal.md) · function · `(g: SignalInput): number[]`
-- [`latc2tf`](signal.md) · function · `(k: RealVec | VectorMatrix, vOrType?: RealVec | VectorMatrix | 'fir' | 'min' | 'max' | 'allpole' | 'allpass' | 'iir'): BaFilter`
-- [`latcfilt`](signal.md) · function · `(k: RealVec | VectorMatrix, vOrX: RealVec | VectorMatrix, xArg?: RealVec | VectorMatrix, ziArg?: RealVec | VectorMatrix): LatticeFilterResult`
-- [`lcorr`](signal.md) · function · `(vx: RealSeq, vy?: RealSeq): number[]`
-- [`levinson`](signal.md) · function · `(r: SignalInput, p?: number): ArModel`
-- [`lfilter`](signal.md) · function · `(b: FilterInput, a: FilterInput, x: Vec): number[]`
-- [`lfilterZi`](signal.md) · function · `(a: number[], b: number[]): number[]`
-- [`lfiltic`](signal.md) · function · `(b: Vec, a: Vec, y: Vec, x?: Vec): number[]`
-- [`LiftingWaveletTransform`](signal.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number, opts?: { method?: 'IntegerLifting' }): WaveletData`
-- [`lowpass`](signal.md) · function · `(x: Vec, fpass: number, fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
-- [`lp2bp`](signal.md) · function · `(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter`
-- [`lp2bpZpk`](signal.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1, bw = 1): AnalogProto`
-- [`lp2bs`](signal.md) · function · `(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter`
-- [`lp2bsZpk`](signal.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1, bw = 1): AnalogProto`
-- [`lp2hp`](signal.md) · function · `(b: RealVec, a: RealVec, wo?: number): BaFilter`
-- [`lp2hpZpk`](signal.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1): AnalogProto`
-- [`lp2lp`](signal.md) · function · `(b: RealVec, a: RealVec, wo?: number): BaFilter`
-- [`lp2lpZpk`](signal.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1): AnalogProto`
-- [`lpc`](signal.md) · function · `(x: SignalInput, p?: number): LpcResult`
-- [`lsf2poly`](signal.md) · function · `(lsf: SignalInput): number[]`
-- [`marcumq`](signal.md) · function · `(a: number, b: number, m?: number): number`
-- [`maxDetect`](signal.md) · function · `(data: RealSeq, h?: number, opts?: ExtremaDetectOptions): number[]`
-- [`MaxFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
-- [`maxflat`](signal.md) · function · `(nb: number, na: number, wn: number): BaFilter`
-- [`maxLenSeq`](signal.md) · function · `(nbits: number, opts: MaxLenSeqOptions = {}): MaxLenSeqResult`
-- [`meanfreq`](signal.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): BandFrequencyResult`
-- [`MeanShiftFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, r: number, d: number, opts?: MeanShiftFilterOptions): number[]`
-- [`medfilt1`](signal.md) · function · `(x: RealSeq, n: number = 3, opts?: Medfilt1Options): number[]`
-- [`medfilt2d`](signal.md) · function · `(input: readonly (readonly number[])[], kernelSize: number | readonly [number, number] = 3): number[][]`
-- [`medfreq`](signal.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): BandFrequencyResult`
-- [`MexicanHatWavelet`](signal.md) · function · `(sigma = 1): Wavelet`
-- [`MeyerWavelet`](signal.md) · function · `(n = 3, limit = 8): Wavelet`
-- [`midcross`](signal.md) · function · `(x: SignalInput, opts?: MidcrossOptions): MidcrossResult`
-- [`minDetect`](signal.md) · function · `(data: RealSeq, h?: number, opts?: ExtremaDetectOptions): number[]`
-- [`MinFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
-- [`minimumPhase`](signal.md) · function · `(h: RealVec, methodOrOpts?: 'homomorphic' | 'hilbert' | MinimumPhaseOptions): number[]`
-- [`missing`](signal.md) · function · `(reason: string = 'NotAvailable', tag?: unknown): MissingValue`
-- [`modalfit`](signal.md) · function · `(frf: FrequencyResponses, f: SignalInput, fs: number, modes: number, opts?: ModalfitOptions): ModalfitResult`
-- [`modalfrf`](signal.md) · function · `(x: SignalChannels, y: SignalChannels, fs: number, window: number | SignalInput, opts?: ModalfrfOptions): ModalfrfResult`
-- [`modalsd`](signal.md) · function · `(frf: FrequencyResponses, f: SignalInput, fs: number, opts?: ModalsdOptions): StabilizationPole[][]`
-- [`modulate`](signal.md) · function · `(x: RealSeq, fc: number, fs: number, method: ModulationMethod = 'am', opt?: number | RealSeq): number[]`
-- [`modwpt`](signal.md) · function · `(x: SignalInput, wavelet: OrthogonalWavelet = 'fk18', opts?: ModwptOptions): ModwptResult`
-- [`modwt`](signal.md) · function · `(x: SignalInput, wavelet: OrthogonalWavelet = 'sym4', opts?: ModwtOptions): number[][]`
-- [`MorletWavelet`](signal.md) · function · `(): Wavelet`
-- [`multirate`](signal.md) · function · `(x: RealSeq, n: number, m: number, filterCoeffs?: RealSeq): number[]`
-- [`music`](signal.md) · function · `(E: unknown, N: number): number[]`
-- [`nextFastLen`](signal.md) · function · `(target: number, real: boolean = false): number`
-- [`nextpow2`](signal.md) · function · `(n: number): number`
-- [`normalizeTransferFunction`](signal.md) · function · `(b: RealVec, a: RealVec): NormalizedTransferFunction<number[]>`
-- [`nufft`](signal.md) · function · `(x: unknown, t?: readonly number[], f?: readonly number[]): ComplexSplit<number[]>`
-- [`nufftn`](signal.md) · function · `(x: unknown, t: readonly (readonly number[])[], f: readonly (readonly number[])[]): ComplexSplit<number[]>`
-- [`nuttallWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`oaconvolve`](signal.md) · function · `(a: number[], b: number[], mode?: ConvMode, axes?: readonly number[]): number[]`
-- [`obw`](signal.md) · function · `(x: SignalOrSpectrum, opts?: ObwOptions): PowerBandwidthResult`
-- [`onefn`](signal.md) · function · `(n: number, slope: number = 1, opts?: NoiseGeneratorOptions): number[]`
-- [`orderFilter`](signal.md) · function · `(a: readonly number[] | Float64Array, domain: readonly number[] | Float64Array, rank: number): number[]`
-- [`orderspectrum`](signal.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): { spectrum: number[]; orders: number[] }`
-- [`ordertrack`](signal.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, orders: SignalInput, opts?: OrdertrackOptions): OrdertrackResult`
-- [`orderwaveform`](signal.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, orders: SignalInput, opts?: VoldKalmanOptions): number[][]`
-- [`overshoot`](signal.md) · function · `(x: SignalInput, opts?: AberrationOptions): AberrationResult`
-- [`padding`](signal.md) · function · `(data: RealSeq, padWidth: number | readonly [number, number], mode?: PaddingMode): number[]`
-- [`parzenWindow`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`PaulWavelet`](signal.md) · function · `(n = 4): Wavelet`
-- [`pburg`](signal.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
-- [`pcov`](signal.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
-- [`peak2rms`](signal.md) · function · `(x: SignalInput, opts?: LevelOptions): number`
-- [`peakProminences`](signal.md) · function · `(x: SignalInput, peaks: SignalInput, wlen?: number): PeakProminencesResult`
-- [`peig`](signal.md) · function · `(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult`
-- [`PeriodogramArray`](signal.md) · function · `(list: unknown, n?: number, d?: number, window?: PartitionWindow): number[]`
-- [`phase`](signal.md) · function · `(v: PhaseValue): number`
-- [`phasecor`](signal.md) · function · `(phasevec: RealSeq, opts?: UnwrapPhaseOptions): number[]`
-- [`phasedelay`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], worN: number | RealVec = 512, opts?: DigitalResponseOptions): PhaseResponseResult`
-- [`phasez`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], worN: number | RealVec = 512, opts?: DigitalResponseOptions): PhaseResponseResult`
-- [`pitchRecognize`](signal.md) · function · `(signal: RealSeq, sampleRate: number = 44100, opts?: PitchRecognizeOptions): PitchRecognizeResult`
-- [`plcorr`](signal.md) · function · `(vx: RealSeq, vy?: RealSeq): number[]`
-- [`plomb`](signal.md) · function · `(x: SignalInput, opts?: PlombOptions): PlombResult`
-- [`pmcov`](signal.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
-- [`pmtm`](signal.md) · function · `(x: SignalInput, opts?: PmtmOptions): PowerSpectrumResult`
-- [`pmusic`](signal.md) · function · `(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult`
-- [`poctave`](signal.md) · function · `(x: SignalOrSpectrum, opts?: PoctaveOptions): PoctaveResult`
-- [`poissonWindow`](signal.md) · function · `(n: number, alpha: number = 3, opts?: WindowOptions): number[]`
-- [`poly2ac`](signal.md) · function · `(a: SignalInput, e: number): number[]`
-- [`poly2lsf`](signal.md) · function · `(a: SignalInput): number[]`
-- [`poly2rc`](signal.md) · function · `(a: SignalInput, e = 0): ReflectionResult`
-- [`polyscale`](signal.md) · function · `(a: RealVec | VectorMatrix, alpha: number): number[]`
-- [`polystab`](signal.md) · function · `(a: RealVec | VectorMatrix): number[]`
-- [`pow2`](signal.md) · function · `(f: number, e?: number): number`
-- [`pow2db`](signal.md) · function · `(y: number): number`
-- [`powerbw`](signal.md) · function · `(x: SignalOrSpectrum, opts?: PowerbwOptions): PowerBandwidthResult`
-- [`prevFastLen`](signal.md) · function · `(target: number, real: boolean = false): number`
-- [`prony`](signal.md) · function · `(h: SignalInput, nb: number, na: number): RationalFilter`
-- [`pspectrum`](signal.md) · function · `(x: unknown, opts?: PspectrumOptions): PspectrumResult`
-- [`pulseperiod`](signal.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
-- [`pulsesep`](signal.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
-- [`pulsewidth`](signal.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
-- [`pulstran`](signal.md) · function · `(t: RealSeq, d: PulstranDelays, func: PulsePrototype, ...args: readonly unknown[]): number[]`
-- [`pwelch`](signal.md) · function · `(x: SignalInput, opts?: AveragedSpectrumOptions): PowerSpectrumResult`
-- [`pyulear`](signal.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
-- [`qspline1d`](signal.md) · function · `(signal: SignalInput, lamb = 0): number[]`
-- [`qspline1dEval`](signal.md) · function · `(cj: SignalInput, newx: SignalInput, dx = 1, x0 = 0): number[]`
-- [`qspline2d`](signal.md) · function · `(signal: SplineImage, lamb = 0, precision = -1): number[][]`
-- [`quantize`](signal.md) · function · `(v: RealSeq, levelsSpec: number | RealSeq): number[]`
-- [`rainflow`](signal.md) · function · `(x: SignalInput, opts?: RainflowOptions): RainflowCycle[]`
-- [`rc2ac`](signal.md) · function · `(k: SignalInput, r0: number): number[]`
-- [`rc2is`](signal.md) · function · `(k: SignalInput): number[]`
-- [`rc2lar`](signal.md) · function · `(k: SignalInput): number[]`
-- [`rc2poly`](signal.md) · function · `(k: SignalInput, r0 = 0): LpcResult`
-- [`rceps`](signal.md) · function · `(x: unknown): RcepsResult`
-- [`rcosdesign`](signal.md) · function · `(beta: number, span: number, sps: number, shape: 'sqrt' | 'normal' = 'sqrt'): number[]`
-- [`rectpuls`](signal.md) · function · `(t: number, w?: number): number`
-- [`refinepeaks`](signal.md) · function · `(y: SignalInput, peaks: SignalInput, opts?: RefinepeaksOptions): RefinepeaksResult`
-- [`remez`](signal.md) · function · `(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], type?: RemezType, fs?: number): number[]`
-- [`resamplePoly`](signal.md) · function · `(x: RealSeq, up: number, down: number, opts?: ResamplePolyOptions): number[]`
-- [`residuez`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, tol = 1e-3): ResidueZResult`
-- [`resourceSearch`](signal.md) · function · `(query: string, opts?: ResourceSearchOptions): ResourceSearchResult[]`
-- [`ReverseBiorthogonalSplineWavelet`](signal.md) · function · `(n = 4, m = 2): Wavelet`
-- [`rfft`](signal.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`rfft2`](signal.md) · function · `(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
-- [`rfftfreq`](signal.md) · function · `(n: number, d: number = 1): number[]`
-- [`rfftn`](signal.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
-- [`RidgeFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, sigma?: number): number[]`
-- [`risetime`](signal.md) · function · `(x: SignalInput, opts?: TransitionOptions): TransitionTimeResult`
-- [`rlevinson`](signal.md) · function · `(a: SignalInput, e: number): RlevinsonResult`
-- [`rooteig`](signal.md) · function · `(x: unknown, p: number, opts?: SubspaceOptions): RootSubspaceResult`
-- [`rootmusic`](signal.md) · function · `(x: unknown, p: number, opts?: SubspaceOptions): RootSubspaceResult`
-- [`rpmfreqmap`](signal.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmFrequencyMap`
-- [`rpmordermap`](signal.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmOrderMap`
-- [`rpmtrack`](signal.md) · function · `(x: SignalInput, fs: number, order: number, points: readonly (readonly [number, number])[], opts?: RpmtrackOptions): { rpm: number[]; t: number[] }`
-- [`rssq`](signal.md) · function · `(x: SignalInput, opts?: LevelOptions): number`
-- [`savgol`](signal.md) · function · `(x: Vec, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[]`
-- [`savgolCoeffs`](signal.md) · function · `(windowLength: number, polyorder: number, opts?: SavgolCoeffsOptions): number[]`
-- [`savgolFilter`](signal.md) · function · `(x: RealSeq, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[]`
-- [`sawtooth`](signal.md) · function · `(samples: Vec, width?: number): number[]`
-- [`sawtoothWave`](signal.md) · function · `(x: number, rangeOrOpts?: readonly [number, number] | PeriodicWaveOptions): number`
-- [`scaleFilterSections`](signal.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, norm: 'inf' | 'Linf' | 'two' | 'L2' | 'one' | 'L1' = 'Linf'): ScaledSosResult`
-- [`schurrc`](signal.md) · function · `(r: SignalInput): SchurRecursionResult`
-- [`sepfir2d`](signal.md) · function · `(input: readonly (readonly number[])[], hrow: readonly number[] | Float64Array, hcol: readonly number[] | Float64Array): number[][]`
-- [`seqperiod`](signal.md) · function · `(x: SignalInput, tol = 1e-10): SeqperiodResult`
-- [`settlingtime`](signal.md) · function · `(x: SignalInput, opts: SettlingOptions): SettlingResult`
-- [`sfdr`](signal.md) · function · `(x: SignalOrSpectrum, opts?: SfdrOptions): SfdrResult`
-- [`sgolay`](signal.md) · function · `(order: number, framelen: number, weights?: RealSeq): SgolayResult`
-- [`ShannonWavelet`](signal.md) · function · `(limit = 10): Wavelet`
-- [`shiftdata`](signal.md) · function · `(x: SignalNestedNumberArray, dim?: number): ShiftDataResult`
+- [`digitrevorder`](../reference/functions/functions/signal/d-2/digitrevorder.md) · function · `<T>(x: readonly T[], radix: number): T[]`
+- [`diric`](../reference/functions/functions/signal/d-2/diric.md) · function · `(x: number, n: number): number`
+- [`dirichletWindow`](../reference/functions/functions/signal/d-2/dirichletWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`DiscreteWaveletPacketTransform`](../reference/functions/functions/signal/d-1/DiscreteWaveletPacketTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
+- [`DiscreteWaveletTransform`](../reference/functions/functions/signal/d-1/DiscreteWaveletTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
+- [`downsample`](../reference/functions/functions/signal/d-2/downsample.md) · function · `<T>(x: ArrayLike<T>, n: number, phase = 0): T[]`
+- [`dpss`](../reference/functions/functions/signal/d-2/dpss.md) · function · `(n: number, nw: number, kmaxOrOpts?: number | DpssOptions, opts?: DpssOptions): number[] | number[][] | DpssResult`
+- [`dstn`](../reference/functions/functions/signal/d-2/dstn.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
+- [`dutycycle`](../reference/functions/functions/signal/d-2/dutycycle.md) · function · `(tau: number, prf: number): number`
+- [`edr`](../reference/functions/functions/signal/e/edr.md) · function · `(x: unknown, y: unknown, tol: number, opts?: EdrOptions): EdrResult`
+- [`ellip`](../reference/functions/functions/signal/e/ellip.md) · function · `(N: number, rp: number, rs: number, Wn: number | readonly number[], btype?: FilterBtype | string, opts?: (Omit<IirDesignOptions, 'output'> & { output?: 'ba' }) | 's' | 'z'): BaFilter`
+- [`ellipap`](../reference/functions/functions/signal/e/ellipap.md) · function · `(N: number, rp: number, rs: number): ZpkFilter`
+- [`ellipord`](../reference/functions/functions/signal/e/ellipord.md) · function · `(wp: number, ws: number, gpass: number, gstop: number, analogOrOpts?: boolean | IirOrdOptions, fs?: number): { N: number; Wn: number }`
+- [`emd`](../reference/functions/functions/signal/e/emd.md) · function · `(x: unknown, opts?: EmdOptions): EmdResult`
+- [`enbw`](../reference/functions/functions/signal/e/enbw.md) · function · `(window: SignalInput, fs?: number): number`
+- [`EntropyFilter`](../reference/functions/functions/signal/e/EntropyFilter.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
+- [`envelope`](../reference/functions/functions/signal/e/envelope.md) · function · `(x: SignalInput, opts?: EnvelopeOptions): EnvelopeResult`
+- [`envspectrum`](../reference/functions/functions/signal/e/envspectrum.md) · function · `(x: SignalInput, fs: number, opts?: EnvspectrumOptions): EnvspectrumResult`
+- [`eqtflength`](../reference/functions/functions/signal/e/eqtflength.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix): EqTfLengthResult`
+- [`EquirippleFilterKernel`](../reference/functions/functions/signal/e/EquirippleFilterKernel.md) · function · `(spec: EquirippleSpec | readonly [type: EquirippleType, spec: EquirippleSpec], n: number): number[]`
+- [`euclidfactors`](../reference/functions/functions/signal/e/euclidfactors.md) · function · `(l: number, m: number): EuclidFactors`
+- [`ewt`](../reference/functions/functions/signal/e/ewt.md) · function · `(x: SignalInput, opts?: EwtOptions): EwtResult`
+- [`exponentialWindow`](../reference/functions/functions/signal/e/exponentialWindow.md) · function · `(n: number, tau: number, opts?: WindowOptions): number[]`
+- [`falltime`](../reference/functions/functions/signal/f-1/falltime.md) · function · `(x: SignalInput, opts?: TransitionOptions): TransitionTimeResult`
+- [`fft2`](../reference/functions/functions/signal/f-1/fft2.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
+- [`fftconvolve`](../reference/functions/functions/signal/f-1/fftconvolve.md) · function · `(a: number[], b: number[], mode?: ConvMode, axes?: readonly number[]): number[]`
+- [`fftfilt`](../reference/functions/functions/signal/f-1/fftfilt.md) · function · `(b: unknown, x: unknown, n?: number): number[]`
+- [`fftfreq`](../reference/functions/functions/signal/f-1/fftfreq.md) · function · `(n: number, d: number = 1): number[]`
+- [`fftn`](../reference/functions/functions/signal/f-1/fftn.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`fftshift`](../reference/functions/functions/signal/f-1/fftshift.md) · function · `(x: VectorMatrix, axes?: number | readonly number[]): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>`
+- [`fht`](../reference/functions/functions/signal/f-1/fht.md) · function · `(a: number[], dln: number, mu: number, offset?: number, bias?: number): number[]`
+- [`fhtoffset`](../reference/functions/functions/signal/f-1/fhtoffset.md) · function · `(dln: number, mu: number, initial: number = 0, bias: number = 0): number`
+- [`fillgaps`](../reference/functions/functions/signal/f-1/fillgaps.md) · function · `(x: SignalInput, opts?: FillgapsOptions): number[]`
+- [`filter2`](../reference/functions/functions/signal/f-1/filter2.md) · function · `(h: unknown, x: unknown, mode: ConvMode = 'same'): number[][]`
+- [`filternorm`](../reference/functions/functions/signal/f-1/filternorm.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], pnorm: 2 | number | 'inf' | 'Inf' = 2, tol = 1e-8): number`
+- [`filtfilt`](../reference/functions/functions/signal/f-1/filtfilt.md) · function · `(b: FilterInput, a: FilterInput, x: Vec, opts?: PadlenOptions): number[]`
+- [`filtic`](../reference/functions/functions/signal/f-1/filtic.md) · function · `(b: Vec, a: Vec, y: Vec, x?: Vec): number[]`
+- [`filtord`](../reference/functions/functions/signal/f-1/filtord.md) · function · `(bOrSosOrFilter: DigitalFilter | Vec | NativeMatrixInput<readonly (readonly number[])[]>, a?: Vec): number`
+- [`findAnomalies`](../reference/functions/functions/signal/f-1/findAnomalies.md) · function · `(data: RealSeq, opts?: AnomalyOptions): AnomalyResult`
+- [`findchangepts`](../reference/functions/functions/signal/f-1/findchangepts.md) · function · `(x: unknown, opts?: FindchangeptsOptions): FindchangeptsResult`
+- [`finddelay`](../reference/functions/functions/signal/f-1/finddelay.md) · function · `(x: SignalInput, y: SignalInput, maxLag?: number): number`
+- [`findFaces`](../reference/functions/functions/signal/f-1/findFaces.md) · function · `(image: readonly (readonly number[])[], opts?: FindFacesOptions): FaceBoundingBox[]`
+- [`findfreqs`](../reference/functions/functions/signal/f-1/findfreqs.md) · function · `(num: RealVec, den: RealVec, N: number, kind?: 'ba'): number[]`
+- [`findPeaksCwt`](../reference/functions/functions/signal/f-1/findPeaksCwt.md) · function · `(x: SignalInput, widths: number | SignalInput, opts?: FindPeaksCwtOptions): number[]`
+- [`findsignal`](../reference/functions/functions/signal/f-2/findsignal.md) · function · `(data: unknown, signal: unknown, opts?: FindsignalOptions): FindsignalResult`
+- [`fir1`](../reference/functions/functions/signal/f-2/fir1.md) · function · `(n: number, Wn: number | readonly number[], ftypeOrOpts?: Fir1Type | Fir1Options | FirWindowSpec, windowOrScale?: FirWindowSpec | boolean | 'scale' | 'noscale', scaleArg?: boolean | 'scale' | 'noscale'): number[]`
+- [`fir2`](../reference/functions/functions/signal/f-2/fir2.md) · function · `(n: number, f: RealVec, m: RealVec, optsOrWindow?: Fir2Options | FirWindowSpec): number[]`
+- [`fircband`](../reference/functions/functions/signal/f-2/fircband.md) · function · `(n: number, f: SignalInput, a: SignalInput, w: SignalInput, c: readonly ('w' | 'c')[]): EquirippleFir`
+- [`firceqrip`](../reference/functions/functions/signal/f-2/firceqrip.md) · function · `(n: number, fo: number, del: SignalInput, opts?: FirceqripOptions): number[]`
+- [`fircls`](../reference/functions/functions/signal/f-2/fircls.md) · function · `(n: number, f: RealVec, amp: RealVec, up: RealVec, lo: RealVec): number[]`
+- [`fircls1`](../reference/functions/functions/signal/f-2/fircls1.md) · function · `(n: number, wo: number, dp: number, ds: number, wpOrType?: number | 'low' | 'high', ws?: number, ftypeArg?: 'low' | 'high'): number[]`
+- [`fireqint`](../reference/functions/functions/signal/f-2/fireqint.md) · function · `(n: FirOrder, l: number, alpha: number, opts?: FireqintOptions): EquirippleFir`
+- [`firgr`](../reference/functions/functions/signal/f-2/firgr.md) · function · `(n: FirOrder, f: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirgrOptions): EquirippleFir`
+- [`firhalfband`](../reference/functions/functions/signal/f-2/firhalfband.md) · function · `(n: number | 'minorder', opts: FirhalfbandOptions): number[]`
+- [`firlp2hp`](../reference/functions/functions/signal/f-2/firlp2hp.md) · function · `(b: SignalInput, type: 'narrow' | 'wide' = 'narrow'): number[]`
+- [`firlp2lp`](../reference/functions/functions/signal/f-2/firlp2lp.md) · function · `(b: SignalInput): number[]`
+- [`firlpnorm`](../reference/functions/functions/signal/f-2/firlpnorm.md) · function · `(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: FirLpNormOptions): { b: number[]; error: number }`
+- [`firls`](../reference/functions/functions/signal/f-2/firls.md) · function · `(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], fs?: number): number[]`
+- [`firminphase`](../reference/functions/functions/signal/f-2/firminphase.md) · function · `(b: SignalInput, nz?: number): number[]`
+- [`firnyquist`](../reference/functions/functions/signal/f-2/firnyquist.md) · function · `(n: number | 'minorder', l: number, r: number, opts?: FirnyquistOptions): number[]`
+- [`firpm`](../reference/functions/functions/signal/f-2/firpm.md) · function · `(n: number, f: RealVec, a: RealVec, wOrFtype?: RealVec | RemezType, ftypeArg?: RemezType): number[]`
+- [`firpmord`](../reference/functions/functions/signal/f-2/firpmord.md) · function · `(f: RealVec, a: RealVec, dev: RealVec, fs = 2): FirpmordResult`
+- [`firpr2chfb`](../reference/functions/functions/signal/f-2/firpr2chfb.md) · function · `(n: number | 'minorder', fp: number, ripple?: number): TwoChannelBank`
+- [`firtype`](../reference/functions/functions/signal/f-2/firtype.md) · function · `(b: RealVec, tol = 1e-12): 1 | 2 | 3 | 4`
+- [`firwin`](../reference/functions/functions/signal/f-2/firwin.md) · function · `(numtaps: number, cutoff: number | readonly number[], opts?: FirwinOptions): number[]`
+- [`firwin2`](../reference/functions/functions/signal/f-2/firwin2.md) · function · `(numtaps: number, freq: RealVec, gain: RealVec, opts?: Firwin2Options): number[]`
+- [`firwin2d`](../reference/functions/functions/signal/f-2/firwin2d.md) · function · `(hsize: readonly [number, number], window: readonly [FirWindowSpec, FirWindowSpec] | FirWindowSpec, opts: Firwin2dOptions): number[][]`
+- [`firwinBandpass`](../reference/functions/functions/signal/f-2/firwinBandpass.md) · function · `(numtaps: number, cutoffs: readonly [number, number]): number[]`
+- [`flattopWindow`](../reference/functions/functions/signal/f-2/flattopWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`fourierParameters`](../reference/functions/functions/signal/f-3/fourierParameters.md) · function · `(x: unknown, params: readonly [number, number] = [0, 1], inverse: boolean = false): ComplexSplit<number[]>`
+- [`framesig`](../reference/functions/functions/signal/f-3/framesig.md) · function · `(sig: RealSeq, frameLen: number, frameStep: number, winFunc?: RealSeq | ((n: number) => number[]) | WindowSpec): number[][]`
+- [`freqoctspace`](../reference/functions/functions/signal/f-3/freqoctspace.md) · function · `(fmin: number, fmax: number, n = 1, opts?: FreqoctspaceOptions): OctaveBands`
+- [`freqs`](../reference/functions/functions/signal/f-3/freqs.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, worN: number | RealVec = 200): SystemFreqResponse & { H: Complex[] }`
+- [`freqsZpk`](../reference/functions/functions/signal/f-3/freqsZpk.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN: number | RealVec | VectorMatrix = 200): SystemFreqResponse`
+- [`FrequencySamplingFilterKernel`](../reference/functions/functions/signal/f-1/FrequencySamplingFilterKernel.md) · function · `(amplitudes: readonly number[] | Float64Array, type: 1 | 2 | 3 | 4 = 1): number[]`
+- [`freqz_sos`](../reference/functions/functions/signal/f-3/freqz_sos.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | 'whole' | 'half', fsArg?: number): SystemFreqResponse`
+- [`freqzZpk`](../reference/functions/functions/signal/f-3/freqzZpk.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | 'whole' | 'half', fs?: number): SystemFreqResponse`
+- [`fsst`](../reference/functions/functions/signal/f-3/fsst.md) · function · `(x: unknown, fs: number = 1, opts?: FsstOptions): FsstResult`
+- [`fwht`](../reference/functions/functions/signal/f-3/fwht.md) · function · `(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]`
+- [`GaborWavelet`](../reference/functions/functions/signal/g-h/GaborWavelet.md) · function · `(w = 6): Wavelet`
+- [`gammatone`](../reference/functions/functions/signal/g-h/gammatone.md) · function · `(freq: number, ftype: 'fir' | 'iir', opts: GammatoneOptions = {}): BaFilter`
+- [`gauspuls`](../reference/functions/functions/signal/g-h/gauspuls.md) · function · `(t: 'cutoff', fc?: number, bw?: number, bwr?: number, tprOrOpts?: number | GauspulsOptions): number`
+- [`gaussdesign`](../reference/functions/functions/signal/g-h/gaussdesign.md) · function · `(bt: number, span = 3, sps = 2): number[]`
+- [`gaussianWindow`](../reference/functions/functions/signal/g-h/gaussianWindow.md) · function · `(n: number, std: number, opts?: WindowOptions): number[]`
+- [`gaussn`](../reference/functions/functions/signal/g-h/gaussn.md) · function · `(n: number, opts?: NoiseGeneratorOptions): number[]`
+- [`gaussPulse`](../reference/functions/functions/signal/g-h/gaussPulse.md) · function · `(samples: Vec, fc: number, bw?: number, bwr?: number): number[]`
+- [`gaussSpline`](../reference/functions/functions/signal/g-h/gaussSpline.md) · function · `(x: number, n: number): number`
+- [`gausswin`](../reference/functions/functions/signal/g-h/gausswin.md) · function · `(n: number, alpha: number = 2.5, opts?: WindowOptions): number[]`
+- [`generalCosine`](../reference/functions/functions/signal/g-h/generalCosine.md) · function · `(n: number, a: readonly number[], opts?: WindowOptions): number[]`
+- [`generalGaussian`](../reference/functions/functions/signal/g-h/generalGaussian.md) · function · `(n: number, p: number, sig: number, opts?: WindowOptions): number[]`
+- [`generalHamming`](../reference/functions/functions/signal/g-h/generalHamming.md) · function · `(n: number, alpha: number, opts?: WindowOptions): number[]`
+- [`getWindow`](../reference/functions/functions/signal/g-h/getWindow.md) · function · `(window: WindowSpec, n: number, paramOrOpts?: number | readonly number[] | GetWindowOptions, opts?: GetWindowOptions): number[]`
+- [`gmonopuls`](../reference/functions/functions/signal/g-h/gmonopuls.md) · function · `(t: 'cutoff', fc?: number): number`
+- [`GradientFilter`](../reference/functions/functions/signal/g-h/GradientFilter.md) · function · `(data: readonly number[] | Float64Array, r: GaussianScaleSpec, opts?: GradientFilterOptions): number[]`
+- [`hampel`](../reference/functions/functions/signal/g-h/hampel.md) · function · `(x: RealSeq, k: number = 3, nsigma: number = 3): HampelResult`
+- [`hannPoissonWindow`](../reference/functions/functions/signal/g-h/hannPoissonWindow.md) · function · `(n: number, alpha: number = 1, opts?: WindowOptions): number[]`
+- [`hfft`](../reference/functions/functions/signal/g-h/hfft.md) · function · `(x: number[] | ComplexSplit<number[]>, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]`
+- [`hfft2`](../reference/functions/functions/signal/g-h/hfft2.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[][]`
+- [`hfftn`](../reference/functions/functions/signal/g-h/hfftn.md) · function · `(x: number[] | ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[]`
+- [`hht`](../reference/functions/functions/signal/g-h/hht.md) · function · `(imfs: unknown, fs: number = 1, opts?: HhtOptions): HhtResult`
+- [`highpass`](../reference/functions/functions/signal/g-h/highpass.md) · function · `(x: Vec, fpass: number, fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
+- [`hilbert`](../reference/functions/functions/signal/g-h/hilbert.md) · function · `(x: Vec, nOrOpts?: number | HilbertOptions, axis?: number): Complex[]`
+- [`hilbert2`](../reference/functions/functions/signal/g-h/hilbert2.md) · function · `(x: readonly (readonly number[])[] | readonly number[], nOrOpts?: number | readonly [number, number] | Hilbert2Options, axes?: readonly [number, number]): Complex[][]`
+- [`HilbertFilter`](../reference/functions/functions/signal/g-h/HilbertFilter.md) · function · `(data: readonly number[] | Float64Array, cutoff: number | readonly number[], n?: number, window?: FilterWindow): number[]`
+- [`icceps`](../reference/functions/functions/signal/i-1/icceps.md) · function · `(xhat: unknown, nd: number = 0): number[]`
+- [`icpt`](../reference/functions/functions/signal/i-1/icpt.md) · function · `(coeffs: unknown, originalLength?: number): number[]`
+- [`idctn`](../reference/functions/functions/signal/i-1/idctn.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
+- [`idht`](../reference/functions/functions/signal/i-1/idht.md) · function · `(X: unknown, opts?: DhtOptions): number[]`
+- [`idstn`](../reference/functions/functions/signal/i-1/idstn.md) · function · `(x: number[], typeOrOpts?: DctType | DctnOptions, sOrOpts?: readonly number[] | DctnOptions, axes?: readonly number[], norm?: FftNorm): number[]`
+- [`ifft2`](../reference/functions/functions/signal/i-1/ifft2.md) · function · `(x: number[][] | ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
+- [`ifftn`](../reference/functions/functions/signal/i-1/ifftn.md) · function · `(x: number[] | ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`ifftshift`](../reference/functions/functions/signal/i-1/ifftshift.md) · function · `(x: VectorMatrix, axes?: number | readonly number[]): DenseMatrix | SparseMatrix | ReturnType<typeof denseOfSize> | ReturnType<typeof sparseOfSize>`
+- [`ifht`](../reference/functions/functions/signal/i-1/ifht.md) · function · `(A: number[], dln: number, mu: number, offset?: number, bias?: number): number[]`
+- [`ifir`](../reference/functions/functions/signal/i-1/ifir.md) · function · `(l: number, type: 'low' | 'high', f: SignalInput, dev: SignalInput): InterpolatedFir`
+- [`ifsst`](../reference/functions/functions/signal/i-1/ifsst.md) · function · `(s: { re: number[][]; im: number[][]; frequencies?: number[]; windowCenter?: number }, freqRange?: readonly [number, number]): number[]`
+- [`ifwht`](../reference/functions/functions/signal/i-1/ifwht.md) · function · `(x: unknown, nOrOrdering?: number | FwhtOrdering, ordering?: FwhtOrdering): number[]`
+- [`ihfft`](../reference/functions/functions/signal/i-1/ihfft.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`ihfft2`](../reference/functions/functions/signal/i-1/ihfft2.md) · function · `(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
+- [`ihfftn`](../reference/functions/functions/signal/i-1/ihfftn.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`iirbpc2bpc`](../reference/functions/functions/signal/i-1/iirbpc2bpc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: readonly number[], wt: readonly number[]): TransformedFilter<Complex>`
+- [`iircomb`](../reference/functions/functions/signal/i-1/iircomb.md) · function · `(w0: number, Q: number, ftypeOrOpts?: 'notch' | 'peak' | IircombOptions, fs?: number, opts?: { passZero?: boolean }): BaFilter`
+- [`iirdesign`](../reference/functions/functions/signal/i-1/iirdesign.md) · function · `(wp: number | readonly [number, number], ws: number | readonly [number, number], gpass: number, gstop: number, opts?: Omit<IirDesignSpecOptions, 'output'> & { output?: 'ba' }): BaFilter`
+- [`iirfilter`](../reference/functions/functions/signal/i-1/iirfilter.md) · function · `(N: number, Wn: number | readonly number[], opts?: Omit<IirFilterOptions, 'output'> & { output?: 'ba' }): BaFilter`
+- [`iirftransf`](../reference/functions/functions/signal/i-2/iirftransf.md) · function · `(b: RealVec, a: RealVec, ftfNum: RealVec, ftfDen: RealVec): { b: number[]; a: number[] }`
+- [`iirgrpdelay`](../reference/functions/functions/signal/i-2/iirgrpdelay.md) · function · `(n: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: GroupDelayOptions): GroupDelayFilter`
+- [`iirhigh`](../reference/functions/functions/signal/i-2/iirhigh.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
+- [`iirlinphase`](../reference/functions/functions/signal/i-2/iirlinphase.md) · function · `(opts: Omit<HalfbandIirOptions, 'designMethod'>): HalfbandIir`
+- [`iirlow`](../reference/functions/functions/signal/i-2/iirlow.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, f: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
+- [`iirlp2bp`](../reference/functions/functions/signal/i-2/iirlp2bp.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[]): TransformedFilter`
+- [`iirlp2bpc`](../reference/functions/functions/signal/i-2/iirlp2bpc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
+- [`iirlp2bs`](../reference/functions/functions/signal/i-2/iirlp2bs.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[]): TransformedFilter`
+- [`iirlp2bsc`](../reference/functions/functions/signal/i-2/iirlp2bsc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
+- [`iirlp2hp`](../reference/functions/functions/signal/i-2/iirlp2hp.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
+- [`iirlp2lp`](../reference/functions/functions/signal/i-2/iirlp2lp.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
+- [`iirlp2mb`](../reference/functions/functions/signal/i-2/iirlp2mb.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: readonly number[], pass?: MappingBand): TransformedFilter`
+- [`iirlp2mbc`](../reference/functions/functions/signal/i-2/iirlp2mbc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: readonly number[]): TransformedFilter<Complex>`
+- [`iirlp2xc`](../reference/functions/functions/signal/i-2/iirlp2xc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: readonly number[], wt: readonly number[]): TransformedFilter<Complex>`
+- [`iirlp2xn`](../reference/functions/functions/signal/i-2/iirlp2xn.md) · function · `(b: RealVec, a: RealVec, wo: readonly number[], wt: readonly number[], pass?: MappingBand): TransformedFilter`
+- [`iirlpnorm`](../reference/functions/functions/signal/i-2/iirlpnorm.md) · function · `(n: number, d: number, f: SignalInput, edges: SignalInput, a: SignalInput, w?: SignalInput, opts?: IirLpNormOptions): LpNormFilter`
+- [`iirlpnormc`](../reference/functions/functions/signal/i-2/iirlpnormc.md) · function · `(n: number, d: number, f: SignalInput, edges: SignalInput, a: SignalInput, w: SignalInput | undefined, radius: number, opts?: Omit<IirLpNormOptions, 'radius'>): LpNormFilter`
+- [`iirls`](../reference/functions/functions/signal/i-2/iirls.md) · function · `(nb: number, na: number, f: SignalInput, h: unknown, w?: SignalInput): BaFilter`
+- [`iirNotch`](../reference/functions/functions/signal/i-1/iirNotch.md) · function · `(w0: number, Q: number, opts: NotchPeakWidthOptions = {}): BiquadCoefficients`
+- [`iirparameq`](../reference/functions/functions/signal/i-2/iirparameq.md) · function · `(n: number, g: number, w0: number, bw: number, opts?: ParametricEqOptions): DigitalFilter`
+- [`iirpass`](../reference/functions/functions/signal/i-2/iirpass.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, flow: number, fhigh: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
+- [`iirPeak`](../reference/functions/functions/signal/i-1/iirPeak.md) · function · `(w0: number, Q: number, opts: NotchPeakWidthOptions = {}): BiquadCoefficients`
+- [`iirpowcomp`](../reference/functions/functions/signal/i-2/iirpowcomp.md) · function · `(b: RealVec, a: RealVec): PowerComplement`
+- [`iirrateup`](../reference/functions/functions/signal/i-2/iirrateup.md) · function · `(b: RealVec, a: RealVec, n: number): TransformedFilter`
+- [`iirshift`](../reference/functions/functions/signal/i-2/iirshift.md) · function · `(b: RealVec, a: RealVec, wo: number, wt: number): TransformedFilter`
+- [`iirshiftc`](../reference/functions/functions/signal/i-2/iirshiftc.md) · function · `(b: CoefficientInput, a: CoefficientInput, wo: number, wt: number): TransformedFilter<Complex>`
+- [`iirstop`](../reference/functions/functions/signal/i-2/iirstop.md) · function · `<O extends MathcadIirOutput = 'matrix'>(proto: MathcadPrototype, flow: number, fhigh: number, opts?: MathcadIirOptions<O>): MathcadIirResult<O>`
+- [`impinvar`](../reference/functions/functions/signal/i-3/impinvar.md) · function · `(b: RealVec, a: RealVec, fs = 1, tol = 1e-3): BaFilter`
+- [`impulseResponse`](../reference/functions/functions/signal/i-3/impulseResponse.md) · function · `(a: number[], b: number[], n: number): number[]`
+- [`impz`](../reference/functions/functions/signal/i-3/impz.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], n?: number, fs?: number): TimeResponseResult`
+- [`impzlength`](../reference/functions/functions/signal/i-3/impzlength.md) · function · `(bOrSos: RealVec | VectorMatrix | readonly (readonly number[])[], a: RealVec | VectorMatrix = [1], tol = 5e-5): number`
+- [`instbw`](../reference/functions/functions/signal/i-3/instbw.md) · function · `(x: SignalInput | TimeFrequencyDistribution, opts?: InstbwOptions): InstbwResult`
+- [`instfreq`](../reference/functions/functions/signal/i-3/instfreq.md) · function · `(x: SignalInput | TimeFrequencyDistribution, opts?: InstfreqOptions): InstfreqResult`
+- [`interpolateSignal`](../reference/functions/functions/signal/i-3/interpolateSignal.md) · function · `(x: SignalInput, r: number, opts?: InterpolateSignalOptions): number[]`
+- [`intfilt`](../reference/functions/functions/signal/i-3/intfilt.md) · function · `(r: number, l: number, alphaOrType: number | 'Lagrange' | 'lagrange' = 0.5): number[]`
+- [`InverseSpectrogram`](../reference/functions/functions/signal/i-1/InverseSpectrogram.md) · function · `(spectrogram: unknown, n?: number, d?: number, window?: PartitionWindow, opts?: InverseSpectrogramOptions): number[]`
+- [`InverseWaveletTransform`](../reference/functions/functions/signal/i-1/InverseWaveletTransform.md) · function · `(data: WaveletData): WaveletCoefficients`
+- [`invfreqs`](../reference/functions/functions/signal/i-3/invfreqs.md) · function · `(h: unknown, w: SignalInput, nb: number, na: number, opts?: InvfreqOptions): RationalFilter`
+- [`invfreqz`](../reference/functions/functions/signal/i-3/invfreqz.md) · function · `(h: unknown, w: SignalInput, nb: number, na: number, opts?: InvfreqOptions): RationalFilter`
+- [`invres`](../reference/functions/functions/signal/i-3/invres.md) · function · `(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult`
+- [`invresz`](../reference/functions/functions/signal/i-3/invresz.md) · function · `(r: readonly ComplexRootInput[] | Float64Array, p: readonly ComplexRootInput[] | Float64Array, k: readonly ComplexRootInput[] | Float64Array = [], tolOrOpts?: number | RootGroupOptions, rtype?: RootReduction): InvresResult`
+- [`irfft`](../reference/functions/functions/signal/i-3/irfft.md) · function · `(spec: { re: number[]; im: number[] }, nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): number[]`
+- [`irfft2`](../reference/functions/functions/signal/i-3/irfft2.md) · function · `(spec: ComplexSplit<number[][]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[][]`
+- [`irfftn`](../reference/functions/functions/signal/i-3/irfftn.md) · function · `(spec: ComplexSplit<number[]>, sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): number[]`
+- [`is2rc`](../reference/functions/functions/signal/i-3/is2rc.md) · function · `(g: SignalInput): number[]`
+- [`isallpass`](../reference/functions/functions/signal/i-3/isallpass.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
+- [`iscola`](../reference/functions/functions/signal/i-3/iscola.md) · function · `(window: SignalInput, noverlap: number, method: 'ola' | 'wola' = 'ola', tol = 1e-10): IscolaResult`
+- [`isfir`](../reference/functions/functions/signal/i-3/isfir.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1]): boolean`
+- [`islinphase`](../reference/functions/functions/signal/i-3/islinphase.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
+- [`ismaxphase`](../reference/functions/functions/signal/i-3/ismaxphase.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
+- [`isminphase`](../reference/functions/functions/signal/i-3/isminphase.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], tol = Math.pow(Number.EPSILON, 2 / 3)): boolean`
+- [`isstable`](../reference/functions/functions/signal/i-3/isstable.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1]): boolean`
+- [`istft`](../reference/functions/functions/signal/i-3/istft.md) · function · `(S: { re: NativeMatrixInput<number[][]>; im: NativeMatrixInput<number[][]> }, opts?: StftOptions): number[]`
+- [`kaiserAtten`](../reference/functions/functions/signal/k/kaiserAtten.md) · function · `(numtaps: number, width: number): number`
+- [`kaiserBesselDerived`](../reference/functions/functions/signal/k/kaiserBesselDerived.md) · function · `(n: number, beta: number, opts?: WindowOptions): number[]`
+- [`KaiserBesselWindow`](../reference/functions/functions/signal/k/KaiserBesselWindow.md) · function · `(x: number): number`
+- [`kaiserBeta`](../reference/functions/functions/signal/k/kaiserBeta.md) · function · `(a: number): number`
+- [`kaiserord`](../reference/functions/functions/signal/k/kaiserord.md) · function · `(ripple: number, width: number): KaiserordSciPyResult`
+- [`kaiserwin`](../reference/functions/functions/signal/k/kaiserwin.md) · function · `(f: SignalInput, a: SignalInput, dev: SignalInput): number[]`
+- [`kaiserWindow`](../reference/functions/functions/signal/k/kaiserWindow.md) · function · `(n: number, beta: number, opts?: WindowOptions): number[]`
+- [`KuwaharaFilter`](../reference/functions/functions/signal/k/KuwaharaFilter.md) · function · `(data: readonly number[] | Float64Array, r: number): number[]`
+- [`lanczos`](../reference/functions/functions/signal/l/lanczos.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`lanczosWindow`](../reference/functions/functions/signal/l/lanczosWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`LaplacianFilter`](../reference/functions/functions/signal/l/LaplacianFilter.md) · function · `(data: readonly number[] | Float64Array, r: GaussianScaleSpec): number[]`
+- [`lar2rc`](../reference/functions/functions/signal/l/lar2rc.md) · function · `(g: SignalInput): number[]`
+- [`latc2tf`](../reference/functions/functions/signal/l/latc2tf.md) · function · `(k: RealVec | VectorMatrix, vOrType?: RealVec | VectorMatrix | 'fir' | 'min' | 'max' | 'allpole' | 'allpass' | 'iir'): BaFilter`
+- [`latcfilt`](../reference/functions/functions/signal/l/latcfilt.md) · function · `(k: RealVec | VectorMatrix, vOrX: RealVec | VectorMatrix, xArg?: RealVec | VectorMatrix, ziArg?: RealVec | VectorMatrix): LatticeFilterResult`
+- [`lcorr`](../reference/functions/functions/signal/l/lcorr.md) · function · `(vx: RealSeq, vy?: RealSeq): number[]`
+- [`levinson`](../reference/functions/functions/signal/l/levinson.md) · function · `(r: SignalInput, p?: number): ArModel`
+- [`lfilter`](../reference/functions/functions/signal/l/lfilter.md) · function · `(b: FilterInput, a: FilterInput, x: Vec): number[]`
+- [`lfilterZi`](../reference/functions/functions/signal/l/lfilterZi.md) · function · `(a: number[], b: number[]): number[]`
+- [`lfiltic`](../reference/functions/functions/signal/l/lfiltic.md) · function · `(b: Vec, a: Vec, y: Vec, x?: Vec): number[]`
+- [`LiftingWaveletTransform`](../reference/functions/functions/signal/l/LiftingWaveletTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number, opts?: { method?: 'IntegerLifting' }): WaveletData`
+- [`lowpass`](../reference/functions/functions/signal/l/lowpass.md) · function · `(x: Vec, fpass: number, fs?: number, opts?: Omit<BandFilterOptions, 'returnFilter'> & { returnFilter?: false }): number[]`
+- [`lp2bp`](../reference/functions/functions/signal/l/lp2bp.md) · function · `(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter`
+- [`lp2bpZpk`](../reference/functions/functions/signal/l/lp2bpZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1, bw = 1): AnalogProto`
+- [`lp2bs`](../reference/functions/functions/signal/l/lp2bs.md) · function · `(b: RealVec, a: RealVec, wo?: number, bw?: number): BaFilter`
+- [`lp2bsZpk`](../reference/functions/functions/signal/l/lp2bsZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1, bw = 1): AnalogProto`
+- [`lp2hp`](../reference/functions/functions/signal/l/lp2hp.md) · function · `(b: RealVec, a: RealVec, wo?: number): BaFilter`
+- [`lp2hpZpk`](../reference/functions/functions/signal/l/lp2hpZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1): AnalogProto`
+- [`lp2lp`](../reference/functions/functions/signal/l/lp2lp.md) · function · `(b: RealVec, a: RealVec, wo?: number): BaFilter`
+- [`lp2lpZpk`](../reference/functions/functions/signal/l/lp2lpZpk.md) · function · `(zIn: readonly ComplexRootInput[], pIn: readonly ComplexRootInput[], kIn: number, wo = 1): AnalogProto`
+- [`lpc`](../reference/functions/functions/signal/l/lpc.md) · function · `(x: SignalInput, p?: number): LpcResult`
+- [`lsf2poly`](../reference/functions/functions/signal/l/lsf2poly.md) · function · `(lsf: SignalInput): number[]`
+- [`marcumq`](../reference/functions/functions/signal/m-1/marcumq.md) · function · `(a: number, b: number, m?: number): number`
+- [`maxDetect`](../reference/functions/functions/signal/m-1/maxDetect.md) · function · `(data: RealSeq, h?: number, opts?: ExtremaDetectOptions): number[]`
+- [`MaxFilter`](../reference/functions/functions/signal/m-1/MaxFilter.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
+- [`maxflat`](../reference/functions/functions/signal/m-1/maxflat.md) · function · `(nb: number, na: number, wn: number): BaFilter`
+- [`maxLenSeq`](../reference/functions/functions/signal/m-1/maxLenSeq.md) · function · `(nbits: number, opts: MaxLenSeqOptions = {}): MaxLenSeqResult`
+- [`meanfreq`](../reference/functions/functions/signal/m-1/meanfreq.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): BandFrequencyResult`
+- [`MeanShiftFilter`](../reference/functions/functions/signal/m-1/MeanShiftFilter.md) · function · `(data: readonly number[] | Float64Array, r: number, d: number, opts?: MeanShiftFilterOptions): number[]`
+- [`medfilt1`](../reference/functions/functions/signal/m-1/medfilt1.md) · function · `(x: RealSeq, n: number = 3, opts?: Medfilt1Options): number[]`
+- [`medfilt2d`](../reference/functions/functions/signal/m-1/medfilt2d.md) · function · `(input: readonly (readonly number[])[], kernelSize: number | readonly [number, number] = 3): number[][]`
+- [`medfreq`](../reference/functions/functions/signal/m-1/medfreq.md) · function · `(x: SignalOrSpectrum, opts?: BandOptions): BandFrequencyResult`
+- [`MexicanHatWavelet`](../reference/functions/functions/signal/m-1/MexicanHatWavelet.md) · function · `(sigma = 1): Wavelet`
+- [`MeyerWavelet`](../reference/functions/functions/signal/m-1/MeyerWavelet.md) · function · `(n = 3, limit = 8): Wavelet`
+- [`midcross`](../reference/functions/functions/signal/m-1/midcross.md) · function · `(x: SignalInput, opts?: MidcrossOptions): MidcrossResult`
+- [`minDetect`](../reference/functions/functions/signal/m-1/minDetect.md) · function · `(data: RealSeq, h?: number, opts?: ExtremaDetectOptions): number[]`
+- [`MinFilter`](../reference/functions/functions/signal/m-1/MinFilter.md) · function · `(data: readonly number[] | Float64Array, r: NeighborhoodRadius): number[]`
+- [`minimumPhase`](../reference/functions/functions/signal/m-1/minimumPhase.md) · function · `(h: RealVec, methodOrOpts?: 'homomorphic' | 'hilbert' | MinimumPhaseOptions): number[]`
+- [`missing`](../reference/functions/functions/signal/m-1/missing.md) · function · `(reason: string = 'NotAvailable', tag?: unknown): MissingValue`
+- [`modalfit`](../reference/functions/functions/signal/m-1/modalfit.md) · function · `(frf: FrequencyResponses, f: SignalInput, fs: number, modes: number, opts?: ModalfitOptions): ModalfitResult`
+- [`modalfrf`](../reference/functions/functions/signal/m-1/modalfrf.md) · function · `(x: SignalChannels, y: SignalChannels, fs: number, window: number | SignalInput, opts?: ModalfrfOptions): ModalfrfResult`
+- [`modalsd`](../reference/functions/functions/signal/m-1/modalsd.md) · function · `(frf: FrequencyResponses, f: SignalInput, fs: number, opts?: ModalsdOptions): StabilizationPole[][]`
+- [`modulate`](../reference/functions/functions/signal/m-1/modulate.md) · function · `(x: RealSeq, fc: number, fs: number, method: ModulationMethod = 'am', opt?: number | RealSeq): number[]`
+- [`modwpt`](../reference/functions/functions/signal/m-1/modwpt.md) · function · `(x: SignalInput, wavelet: OrthogonalWavelet = 'fk18', opts?: ModwptOptions): ModwptResult`
+- [`modwt`](../reference/functions/functions/signal/m-1/modwt.md) · function · `(x: SignalInput, wavelet: OrthogonalWavelet = 'sym4', opts?: ModwtOptions): number[][]`
+- [`MorletWavelet`](../reference/functions/functions/signal/m-1/MorletWavelet.md) · function · `(): Wavelet`
+- [`multirate`](../reference/functions/functions/signal/m-1/multirate.md) · function · `(x: RealSeq, n: number, m: number, filterCoeffs?: RealSeq): number[]`
+- [`music`](../reference/functions/functions/signal/m-2/music.md) · function · `(E: unknown, N: number): number[]`
+- [`nextFastLen`](../reference/functions/functions/signal/n-o/nextFastLen.md) · function · `(target: number, real: boolean = false): number`
+- [`nextpow2`](../reference/functions/functions/signal/n-o/nextpow2.md) · function · `(n: number): number`
+- [`normalizeTransferFunction`](../reference/functions/functions/signal/n-o/normalizeTransferFunction.md) · function · `(b: RealVec, a: RealVec): NormalizedTransferFunction<number[]>`
+- [`nufft`](../reference/functions/functions/signal/n-o/nufft.md) · function · `(x: unknown, t?: readonly number[], f?: readonly number[]): ComplexSplit<number[]>`
+- [`nufftn`](../reference/functions/functions/signal/n-o/nufftn.md) · function · `(x: unknown, t: readonly (readonly number[])[], f: readonly (readonly number[])[]): ComplexSplit<number[]>`
+- [`nuttallWindow`](../reference/functions/functions/signal/n-o/nuttallWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`oaconvolve`](../reference/functions/functions/signal/n-o/oaconvolve.md) · function · `(a: number[], b: number[], mode?: ConvMode, axes?: readonly number[]): number[]`
+- [`obw`](../reference/functions/functions/signal/n-o/obw.md) · function · `(x: SignalOrSpectrum, opts?: ObwOptions): PowerBandwidthResult`
+- [`onefn`](../reference/functions/functions/signal/n-o/onefn.md) · function · `(n: number, slope: number = 1, opts?: NoiseGeneratorOptions): number[]`
+- [`orderFilter`](../reference/functions/functions/signal/n-o/orderFilter.md) · function · `(a: readonly number[] | Float64Array, domain: readonly number[] | Float64Array, rank: number): number[]`
+- [`orderspectrum`](../reference/functions/functions/signal/n-o/orderspectrum.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): { spectrum: number[]; orders: number[] }`
+- [`ordertrack`](../reference/functions/functions/signal/n-o/ordertrack.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, orders: SignalInput, opts?: OrdertrackOptions): OrdertrackResult`
+- [`orderwaveform`](../reference/functions/functions/signal/n-o/orderwaveform.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, orders: SignalInput, opts?: VoldKalmanOptions): number[][]`
+- [`overshoot`](../reference/functions/functions/signal/n-o/overshoot.md) · function · `(x: SignalInput, opts?: AberrationOptions): AberrationResult`
+- [`padding`](../reference/functions/functions/signal/p-1/padding.md) · function · `(data: RealSeq, padWidth: number | readonly [number, number], mode?: PaddingMode): number[]`
+- [`parzenWindow`](../reference/functions/functions/signal/p-1/parzenWindow.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`PaulWavelet`](../reference/functions/functions/signal/p-1/PaulWavelet.md) · function · `(n = 4): Wavelet`
+- [`pburg`](../reference/functions/functions/signal/p-1/pburg.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
+- [`pcov`](../reference/functions/functions/signal/p-1/pcov.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
+- [`peak2rms`](../reference/functions/functions/signal/p-1/peak2rms.md) · function · `(x: SignalInput, opts?: LevelOptions): number`
+- [`peakProminences`](../reference/functions/functions/signal/p-1/peakProminences.md) · function · `(x: SignalInput, peaks: SignalInput, wlen?: number): PeakProminencesResult`
+- [`peig`](../reference/functions/functions/signal/p-1/peig.md) · function · `(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult`
+- [`PeriodogramArray`](../reference/functions/functions/signal/p-1/PeriodogramArray.md) · function · `(list: unknown, n?: number, d?: number, window?: PartitionWindow): number[]`
+- [`phase`](../reference/functions/functions/signal/p-1/phase.md) · function · `(v: PhaseValue): number`
+- [`phasecor`](../reference/functions/functions/signal/p-1/phasecor.md) · function · `(phasevec: RealSeq, opts?: UnwrapPhaseOptions): number[]`
+- [`phasedelay`](../reference/functions/functions/signal/p-1/phasedelay.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], worN: number | RealVec = 512, opts?: DigitalResponseOptions): PhaseResponseResult`
+- [`phasez`](../reference/functions/functions/signal/p-1/phasez.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], worN: number | RealVec = 512, opts?: DigitalResponseOptions): PhaseResponseResult`
+- [`pitchRecognize`](../reference/functions/functions/signal/p-1/pitchRecognize.md) · function · `(signal: RealSeq, sampleRate: number = 44100, opts?: PitchRecognizeOptions): PitchRecognizeResult`
+- [`plcorr`](../reference/functions/functions/signal/p-1/plcorr.md) · function · `(vx: RealSeq, vy?: RealSeq): number[]`
+- [`plomb`](../reference/functions/functions/signal/p-1/plomb.md) · function · `(x: SignalInput, opts?: PlombOptions): PlombResult`
+- [`pmcov`](../reference/functions/functions/signal/p-1/pmcov.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
+- [`pmtm`](../reference/functions/functions/signal/p-1/pmtm.md) · function · `(x: SignalInput, opts?: PmtmOptions): PowerSpectrumResult`
+- [`pmusic`](../reference/functions/functions/signal/p-1/pmusic.md) · function · `(x: unknown, p: number, opts?: PseudospectrumOptions): PseudospectrumResult`
+- [`poctave`](../reference/functions/functions/signal/p-1/poctave.md) · function · `(x: SignalOrSpectrum, opts?: PoctaveOptions): PoctaveResult`
+- [`poissonWindow`](../reference/functions/functions/signal/p-1/poissonWindow.md) · function · `(n: number, alpha: number = 3, opts?: WindowOptions): number[]`
+- [`poly2ac`](../reference/functions/functions/signal/p-1/poly2ac.md) · function · `(a: SignalInput, e: number): number[]`
+- [`poly2lsf`](../reference/functions/functions/signal/p-1/poly2lsf.md) · function · `(a: SignalInput): number[]`
+- [`poly2rc`](../reference/functions/functions/signal/p-1/poly2rc.md) · function · `(a: SignalInput, e = 0): ReflectionResult`
+- [`polyscale`](../reference/functions/functions/signal/p-2/polyscale.md) · function · `(a: RealVec | VectorMatrix, alpha: number): number[]`
+- [`polystab`](../reference/functions/functions/signal/p-2/polystab.md) · function · `(a: RealVec | VectorMatrix): number[]`
+- [`pow2`](../reference/functions/functions/signal/p-2/pow2.md) · function · `(f: number, e?: number): number`
+- [`pow2db`](../reference/functions/functions/signal/p-2/pow2db.md) · function · `(y: number): number`
+- [`powerbw`](../reference/functions/functions/signal/p-2/powerbw.md) · function · `(x: SignalOrSpectrum, opts?: PowerbwOptions): PowerBandwidthResult`
+- [`prevFastLen`](../reference/functions/functions/signal/p-2/prevFastLen.md) · function · `(target: number, real: boolean = false): number`
+- [`prony`](../reference/functions/functions/signal/p-2/prony.md) · function · `(h: SignalInput, nb: number, na: number): RationalFilter`
+- [`pspectrum`](../reference/functions/functions/signal/p-2/pspectrum.md) · function · `(x: unknown, opts?: PspectrumOptions): PspectrumResult`
+- [`pulseperiod`](../reference/functions/functions/signal/p-2/pulseperiod.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
+- [`pulsesep`](../reference/functions/functions/signal/p-2/pulsesep.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
+- [`pulsewidth`](../reference/functions/functions/signal/p-2/pulsewidth.md) · function · `(x: SignalInput, opts?: PulseTrainOptions): PulseResult`
+- [`pulstran`](../reference/functions/functions/signal/p-2/pulstran.md) · function · `(t: RealSeq, d: PulstranDelays, func: PulsePrototype, ...args: readonly unknown[]): number[]`
+- [`pwelch`](../reference/functions/functions/signal/p-2/pwelch.md) · function · `(x: SignalInput, opts?: AveragedSpectrumOptions): PowerSpectrumResult`
+- [`pyulear`](../reference/functions/functions/signal/p-2/pyulear.md) · function · `(x: SignalInput, p: number, opts?: ArSpectrumOptions): PowerSpectrumResult`
+- [`qspline1d`](../reference/functions/functions/signal/q/qspline1d.md) · function · `(signal: SignalInput, lamb = 0): number[]`
+- [`qspline1dEval`](../reference/functions/functions/signal/q/qspline1dEval.md) · function · `(cj: SignalInput, newx: SignalInput, dx = 1, x0 = 0): number[]`
+- [`qspline2d`](../reference/functions/functions/signal/q/qspline2d.md) · function · `(signal: SplineImage, lamb = 0, precision = -1): number[][]`
+- [`quantize`](../reference/functions/functions/signal/q/quantize.md) · function · `(v: RealSeq, levelsSpec: number | RealSeq): number[]`
+- [`rainflow`](../reference/functions/functions/signal/r-1/rainflow.md) · function · `(x: SignalInput, opts?: RainflowOptions): RainflowCycle[]`
+- [`rc2ac`](../reference/functions/functions/signal/r-1/rc2ac.md) · function · `(k: SignalInput, r0: number): number[]`
+- [`rc2is`](../reference/functions/functions/signal/r-1/rc2is.md) · function · `(k: SignalInput): number[]`
+- [`rc2lar`](../reference/functions/functions/signal/r-1/rc2lar.md) · function · `(k: SignalInput): number[]`
+- [`rc2poly`](../reference/functions/functions/signal/r-1/rc2poly.md) · function · `(k: SignalInput, r0 = 0): LpcResult`
+- [`rceps`](../reference/functions/functions/signal/r-1/rceps.md) · function · `(x: unknown): RcepsResult`
+- [`rcosdesign`](../reference/functions/functions/signal/r-1/rcosdesign.md) · function · `(beta: number, span: number, sps: number, shape: 'sqrt' | 'normal' = 'sqrt'): number[]`
+- [`rectpuls`](../reference/functions/functions/signal/r-1/rectpuls.md) · function · `(t: number, w?: number): number`
+- [`refinepeaks`](../reference/functions/functions/signal/r-1/refinepeaks.md) · function · `(y: SignalInput, peaks: SignalInput, opts?: RefinepeaksOptions): RefinepeaksResult`
+- [`remez`](../reference/functions/functions/signal/r-1/remez.md) · function · `(numtaps: number, bands: readonly number[], desired: readonly number[], weight?: readonly number[], type?: RemezType, fs?: number): number[]`
+- [`resamplePoly`](../reference/functions/functions/signal/r-1/resamplePoly.md) · function · `(x: RealSeq, up: number, down: number, opts?: ResamplePolyOptions): number[]`
+- [`residuez`](../reference/functions/functions/signal/r-1/residuez.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, tol = 1e-3): ResidueZResult`
+- [`resourceSearch`](../reference/functions/functions/signal/r-1/resourceSearch.md) · function · `(query: string, opts?: ResourceSearchOptions): ResourceSearchResult[]`
+- [`ReverseBiorthogonalSplineWavelet`](../reference/functions/functions/signal/r-1/ReverseBiorthogonalSplineWavelet.md) · function · `(n = 4, m = 2): Wavelet`
+- [`rfft`](../reference/functions/functions/signal/r-1/rfft.md) · function · `(x: number[], nOrOpts?: number | Fft1DOptions, axisOrOpts?: number | Fft1DOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`rfft2`](../reference/functions/functions/signal/r-1/rfft2.md) · function · `(x: number[][], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[][]; im: number[][] }`
+- [`rfftfreq`](../reference/functions/functions/signal/r-1/rfftfreq.md) · function · `(n: number, d: number = 1): number[]`
+- [`rfftn`](../reference/functions/functions/signal/r-1/rfftn.md) · function · `(x: number[], sOrOpts?: readonly number[] | FftNDOptions, axesOrOpts?: readonly number[] | FftNDOptions, norm?: FftNorm): { re: number[]; im: number[] }`
+- [`RidgeFilter`](../reference/functions/functions/signal/r-1/RidgeFilter.md) · function · `(data: readonly number[] | Float64Array, sigma?: number): number[]`
+- [`risetime`](../reference/functions/functions/signal/r-1/risetime.md) · function · `(x: SignalInput, opts?: TransitionOptions): TransitionTimeResult`
+- [`rlevinson`](../reference/functions/functions/signal/r-1/rlevinson.md) · function · `(a: SignalInput, e: number): RlevinsonResult`
+- [`rooteig`](../reference/functions/functions/signal/r-1/rooteig.md) · function · `(x: unknown, p: number, opts?: SubspaceOptions): RootSubspaceResult`
+- [`rootmusic`](../reference/functions/functions/signal/r-1/rootmusic.md) · function · `(x: unknown, p: number, opts?: SubspaceOptions): RootSubspaceResult`
+- [`rpmfreqmap`](../reference/functions/functions/signal/r-1/rpmfreqmap.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmFrequencyMap`
+- [`rpmordermap`](../reference/functions/functions/signal/r-1/rpmordermap.md) · function · `(x: SignalInput, fs: number, rpm: SignalInput | number, opts?: RpmMapOptions): RpmOrderMap`
+- [`rpmtrack`](../reference/functions/functions/signal/r-2/rpmtrack.md) · function · `(x: SignalInput, fs: number, order: number, points: readonly (readonly [number, number])[], opts?: RpmtrackOptions): { rpm: number[]; t: number[] }`
+- [`rssq`](../reference/functions/functions/signal/r-2/rssq.md) · function · `(x: SignalInput, opts?: LevelOptions): number`
+- [`savgol`](../reference/functions/functions/signal/s-1/savgol.md) · function · `(x: Vec, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[]`
+- [`savgolCoeffs`](../reference/functions/functions/signal/s-1/savgolCoeffs.md) · function · `(windowLength: number, polyorder: number, opts?: SavgolCoeffsOptions): number[]`
+- [`savgolFilter`](../reference/functions/functions/signal/s-1/savgolFilter.md) · function · `(x: RealSeq, windowLength: number, polyorder: number, opts?: SavgolFilterOptions): number[]`
+- [`sawtooth`](../reference/functions/functions/signal/s-1/sawtooth.md) · function · `(samples: Vec, width?: number): number[]`
+- [`sawtoothWave`](../reference/functions/functions/signal/s-1/sawtoothWave.md) · function · `(x: number, rangeOrOpts?: readonly [number, number] | PeriodicWaveOptions): number`
+- [`scaleFilterSections`](../reference/functions/functions/signal/s-1/scaleFilterSections.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, norm: 'inf' | 'Linf' | 'two' | 'L2' | 'one' | 'L1' = 'Linf'): ScaledSosResult`
+- [`schurrc`](../reference/functions/functions/signal/s-1/schurrc.md) · function · `(r: SignalInput): SchurRecursionResult`
+- [`sepfir2d`](../reference/functions/functions/signal/s-1/sepfir2d.md) · function · `(input: readonly (readonly number[])[], hrow: readonly number[] | Float64Array, hcol: readonly number[] | Float64Array): number[][]`
+- [`seqperiod`](../reference/functions/functions/signal/s-1/seqperiod.md) · function · `(x: SignalInput, tol = 1e-10): SeqperiodResult`
+- [`settlingtime`](../reference/functions/functions/signal/s-1/settlingtime.md) · function · `(x: SignalInput, opts: SettlingOptions): SettlingResult`
+- [`sfdr`](../reference/functions/functions/signal/s-1/sfdr.md) · function · `(x: SignalOrSpectrum, opts?: SfdrOptions): SfdrResult`
+- [`sgolay`](../reference/functions/functions/signal/s-1/sgolay.md) · function · `(order: number, framelen: number, weights?: RealSeq): SgolayResult`
+- [`ShannonWavelet`](../reference/functions/functions/signal/s-1/ShannonWavelet.md) · function · `(limit = 10): Wavelet`
+- [`shiftdata`](../reference/functions/functions/signal/s-1/shiftdata.md) · function · `(x: SignalNestedNumberArray, dim?: number): ShiftDataResult`
 - [`ShortTimeFFT`](signal.md) · class · `new (win: unknown, hop: number, fs: number, opts?: ShortTimeFFTOptions)`
-- [`sinad`](signal.md) · function · `(x: SignalOrSpectrum, opts?: ToneOptions): SinadResult`
-- [`sinc`](signal.md) · function · `(x: number, options?: SincOptions | number): number`
-- [`slewrate`](signal.md) · function · `(x: SignalInput, opts?: TransitionOptions): SlewrateResult`
-- [`smoothingSplineFilter`](signal.md) · function · `(signal: SplineImage, lamb = 5): number[][]`
-- [`snr`](signal.md) · function · `(x: SignalOrSpectrum, opts?: HarmonicOptions | SignalInput): SnrResult`
-- [`sos2ctf`](signal.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g?: CtfScale): CtfSections`
-- [`sos2ss`](signal.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g = 1): StateSpace`
-- [`sos2tf`](signal.md) · function · `(sos: NativeMatrixInput<ReadonlyArray<readonly number[]>>): { b: number[]; a: number[]; }`
-- [`sos2zp`](signal.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g = 1): ZpkFilter`
-- [`sos2zpk`](signal.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>): ZpkFilter`
-- [`sosfilt`](signal.md) · function · `(sos: readonly (readonly number[])[], x: Vec): number[]`
-- [`sosfiltfilt`](signal.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, x: Vec, opts?: SosFiltfiltOptions): number[]`
-- [`sosfiltZi`](signal.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>): number[][]`
-- [`sosfreqz`](signal.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | "whole" | "half", fsArg?: number): SystemFreqResponse`
-- [`spectralCrest`](signal.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralCrestResult`
-- [`spectralEntropy`](signal.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): number[]`
-- [`spectralFlatness`](signal.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralFlatnessResult`
-- [`spectralKurtosis`](signal.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralKurtosisResult`
-- [`spectralSkewness`](signal.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralSkewnessResult`
-- [`squareWave`](signal.md) · function · `(samples: Vec, duty?: number): number[]`
-- [`srs`](signal.md) · function · `(x: SignalInput, fs: number, f: SignalInput, opts?: SrsOptions): number[]`
-- [`ss2sos`](signal.md) · function · `(A: NativeMatrixInput<number[][]>, B: NativeMatrixInput<number[][]>, C: NativeMatrixInput<number[][]>, D: NativeMatrixInput<number[][]>, iu = 0, orderOrOpts?: 'up' | 'down' | SosConvertOptions, scaleArg?: 'none' | 'inf' | 'two' | 'one'):...`
-- [`ss2tf`](signal.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>): { num: number[]; den: number[] }`
-- [`ss2zp`](signal.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>, iu = 0): ZpkFilter`
-- [`standardize`](signal.md) · function · `(x: RealSeq, f1?: (values: number[]) => number, f2?: (values: number[]) => number): number[]`
-- [`statelevels`](signal.md) · function · `(x: SignalInput, opts?: StateLevelOptions): StateLevelResult`
-- [`StationaryWaveletPacketTransform`](signal.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
-- [`StationaryWaveletTransform`](signal.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
-- [`stepResponse`](signal.md) · function · `(a: number[], b: number[], n: number): number[]`
-- [`stepz`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], n?: number, fs?: number): TimeResponseResult`
-- [`stft`](signal.md) · function · `(inputX: SampleInput, opts?: StftOptions): StftResult`
-- [`stftmag2sig`](signal.md) · function · `(mag: unknown, opts?: StftMag2SigOptions): StftMag2SigResult`
-- [`stmcb`](signal.md) · function · `(y: SignalInput, nb: number, na: number, opts?: StmcbOptions): RationalFilter`
-- [`sweepPoly`](signal.md) · function · `(samples: Vec, polyCoeffs: VectorMatrix | Vec, phi?: number): number[]`
-- [`symiirorder1`](signal.md) · function · `(signal: RealSeq, c0: number, z1: number, precision?: number): number[]`
-- [`symiirorder2`](signal.md) · function · `(input: RealSeq, r: number, omega: number, precision?: number): number[]`
-- [`SymletWavelet`](signal.md) · function · `(n = 4): Wavelet`
-- [`synthesizeMissingValues`](signal.md) · function · `(data: readonly (number | MissingValue | null | undefined)[], opts?: SynthesizeMissingOptions): number[]`
-- [`tachorpm`](signal.md) · function · `(x: SignalInput, fs: number, opts?: TachorpmOptions): TachorpmResult`
-- [`taprect`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`taylorwin`](signal.md) · function · `(n: number, nbar: number = 4, sll: number = -30, opts?: WindowOptions): number[]`
-- [`taylorWindow`](signal.md) · function · `(n: number, nbar: number = 4, sll: number = 30, opts?: TaylorWindowOptions): number[]`
-- [`tf2ca`](signal.md) · function · `(b: RealVec, a: RealVec): CoupledAllpass`
-- [`tf2cl`](signal.md) · function · `(b: RealVec, a: RealVec): CoupledLattice`
-- [`tf2latc`](signal.md) · function · `(b: RealVec | VectorMatrix, a?: RealVec | VectorMatrix): LatticeCoefficients`
-- [`tf2sos`](signal.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, orderOrOpts?: 'up' | 'down' | SosConvertOptions, scaleArg?: 'none' | 'inf' | 'two' | 'one'): number[][]`
-- [`tf2ss`](signal.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix): StateSpace`
-- [`tf2zpk`](signal.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix): { z: ComplexNumber[]; p: ComplexNumber[]; k: number; }`
-- [`tfestimate`](signal.md) · function · `(x: SignalInput, y: SignalInput, opts?: TfestimateOptions): TfestimateResult`
-- [`tfridge`](signal.md) · function · `(tfm: TimeFrequencyMatrix, f: SignalInput, penalty = 0, opts?: TfridgeOptions): TfridgeResult`
-- [`thd`](signal.md) · function · `(x: SignalOrSpectrum, opts?: HarmonicOptions): ThdResult`
-- [`timecorr`](signal.md) · function · `(v: RealSeq, type: TimecorrType = 'wigner', lags?: number, step: number = 1, d?: number | readonly (readonly number[])[]): number[][]`
-- [`toi`](signal.md) · function · `(x: SignalOrSpectrum, opts?: ToneOptions): ToiResult`
-- [`TotalVariationFilter`](signal.md) · function · `(data: readonly number[] | Float64Array, reg?: number, opts?: TotalVariationFilterOptions): number[]`
-- [`tqwt`](signal.md) · function · `(x: SignalInput, opts?: TqwtOptions): TqwtResult`
-- [`transferFunctionTransform`](signal.md) · function · `(tf: RationalTransferFunction, transform: TransferTransformType, params?: TransferTransformParams): RationalTransferFunction`
-- [`triang`](signal.md) · function · `(n: number, opts?: WindowOptions): number[]`
-- [`triangleWave`](signal.md) · function · `(x: number, rangeOrOpts?: readonly [number, number] | PeriodicWaveOptions): number`
-- [`tripuls`](signal.md) · function · `(t: number, w?: number, s?: number): number`
-- [`tsa`](signal.md) · function · `(x: SignalInput, fs: number, pulses: SignalInput | number, opts?: TsaOptions): TsaResult`
-- [`tukeyWindow`](signal.md) · function · `(n: number, alpha: number = 0.5, opts?: WindowOptions): number[]`
-- [`udecode`](signal.md) · function · `(y: number, n: number, v?: number, overflowModeOrOpts?: 'saturate' | 'wrap' | UdecodeOptions, opts?: UdecodeOptions): number`
-- [`uencode`](signal.md) · function · `(u: number, n: number, v?: number, signFlag?: 'unsigned' | 'signed'): number`
-- [`undershoot`](signal.md) · function · `(x: SignalInput, opts?: AberrationOptions): AberrationResult`
-- [`uniqueRoots`](signal.md) · function · `(p: readonly ComplexRootInput[] | Float64Array, tol: number = 1e-3, rtype: RootReduction = 'min'): UniqueRootsResult`
-- [`unitImpulse`](signal.md) · function · `(n: number, idx: number | 'mid' = 0): number[]`
-- [`unshiftdata`](signal.md) · function · `(x: SignalNestedNumberArray, perm: readonly number[] | null, nshifts: number = 0): SignalNestedNumberArray`
-- [`unwrap`](signal.md) · function · `(p: RealSeq, tolOrOpts?: number | UnwrapPhaseOptions, dim?: number): number[]`
-- [`upfirdn`](signal.md) · function · `(h: RealVec, x: RealVec, up?: number, down?: number, opts?: UpfirdnOptions): number[]`
-- [`upsample`](signal.md) · function · `(x: RealSeq, n: number, phaseOrOpts?: number | UpsampleOptions): number[]`
-- [`vco`](signal.md) · function · `(x: RealSeq, fRange?: number | readonly [number, number], fs: number = 1): number[]`
-- [`vectorstrength`](signal.md) · function · `(events: SignalInput, period: number): VectorStrengthResult<number>`
-- [`vmd`](signal.md) · function · `(x: unknown, opts?: VmdOptions): VmdResult`
-- [`walsh`](signal.md) · function · `(n: number, k: number): number[]`
-- [`WaveletBestBasis`](signal.md) · function · `(data: WaveletData, cost: BestBasisCost = 'ShannonEntropy'): WaveletData`
-- [`WaveletFilterCoefficients`](signal.md) · function · `(wave: WaveletSpec, filter: WaveletFilterType = 'PrimalLowpass'): [index: number, value: number][]`
-- [`WaveletMapIndexed`](signal.md) · function · `(f: (coefficients: WaveletCoefficients, index: WaveletIndex) => WaveletCoefficients, data: WaveletData, indices?: readonly WaveletIndex[]): WaveletData`
-- [`WaveletPhi`](signal.md) · function · `(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number`
-- [`WaveletPsi`](signal.md) · function · `(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number | Complex`
-- [`WaveletThreshold`](signal.md) · function · `(data: WaveletData, threshold: WaveletThresholdSpec = 'Universal', indices?: readonly WaveletIndex[]): WaveletData`
-- [`wcoherence`](signal.md) · function · `(x: SignalInput, y: SignalInput, opts?: WcoherenceOptions): WcoherenceResult`
-- [`wdf2allpass`](signal.md) · function · `(w: readonly number[]): number[]`
-- [`welch`](signal.md) · function · `(x: SignalInput, opts?: AveragedSpectrumOptions): PowerSpectrumResult`
-- [`welchWindow`](signal.md) · function · `(n: number, alpha: number = 1, opts?: WindowOptions): number[]`
-- [`whittakerHenderson`](signal.md) · function · `(signal: RealVec, opts: WhittakerHendersonOptions = {}): WhittakerHendersonResult`
-- [`wiener`](signal.md) · function · `(x: Vec, mysize?: number): number[]`
-- [`wsst`](signal.md) · function · `(x: SignalInput, opts?: WsstOptions): WsstResult`
-- [`wvd`](signal.md) · function · `(x: unknown, opts?: WvdOptions): WvdResult`
-- [`xcorr2`](signal.md) · function · `(a: unknown, b: unknown): number[][]`
-- [`xspectrogram`](signal.md) · function · `(x: unknown, y: unknown, opts?: StftOptions): XspectrogramResult`
-- [`xwvd`](signal.md) · function · `(x: unknown, y: unknown, opts?: WvdOptions): XwvdResult`
-- [`yulew`](signal.md) · function · `(v: SignalInput, n: number): number[]`
-- [`yulewalk`](signal.md) · function · `(n: number, f: RealVec, m: RealVec): BaFilter`
-- [`zerocrossrate`](signal.md) · function · `(x: SignalInput, opts?: ZerocrossrateOptions): ZerocrossrateResult`
-- [`zerophase`](signal.md) · function · `(first: RealVec | VectorMatrix | DigitalFilter | CtfInput | readonly (readonly number[])[], a?: RealVec | VectorMatrix, worN?: number | RealVec, opts?: DigitalResponseOptions): ZerophaseResult`
-- [`zoomFft`](signal.md) · function · `(x: readonly ComplexRootInput[] | Float64Array, band: number | readonly number[], options?: ZoomFFTOptions, axis?: number): Complex[]`
+- [`sinad`](../reference/functions/functions/signal/s-1/sinad.md) · function · `(x: SignalOrSpectrum, opts?: ToneOptions): SinadResult`
+- [`sinc`](../reference/functions/functions/signal/s-1/sinc.md) · function · `(x: number, options?: SincOptions | number): number`
+- [`slewrate`](../reference/functions/functions/signal/s-1/slewrate.md) · function · `(x: SignalInput, opts?: TransitionOptions): SlewrateResult`
+- [`smoothingSplineFilter`](../reference/functions/functions/signal/s-1/smoothingSplineFilter.md) · function · `(signal: SplineImage, lamb = 5): number[][]`
+- [`snr`](../reference/functions/functions/signal/s-1/snr.md) · function · `(x: SignalOrSpectrum, opts?: HarmonicOptions | SignalInput): SnrResult`
+- [`sos2ctf`](../reference/functions/functions/signal/s-1/sos2ctf.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g?: CtfScale): CtfSections`
+- [`sos2ss`](../reference/functions/functions/signal/s-1/sos2ss.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g = 1): StateSpace`
+- [`sos2tf`](../reference/functions/functions/signal/s-1/sos2tf.md) · function · `(sos: NativeMatrixInput<ReadonlyArray<readonly number[]>>): { b: number[]; a: number[]; }`
+- [`sos2zp`](../reference/functions/functions/signal/s-2/sos2zp.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, g = 1): ZpkFilter`
+- [`sos2zpk`](../reference/functions/functions/signal/s-2/sos2zpk.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>): ZpkFilter`
+- [`sosfilt`](../reference/functions/functions/signal/s-2/sosfilt.md) · function · `(sos: readonly (readonly number[])[], x: Vec): number[]`
+- [`sosfiltfilt`](../reference/functions/functions/signal/s-2/sosfiltfilt.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, x: Vec, opts?: SosFiltfiltOptions): number[]`
+- [`sosfiltZi`](../reference/functions/functions/signal/s-2/sosfiltZi.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>): number[][]`
+- [`sosfreqz`](../reference/functions/functions/signal/s-2/sosfreqz.md) · function · `(sosInput: NativeMatrixInput<readonly (readonly number[])[]>, worN?: number | RealVec, optsOrWhole?: DigitalResponseOptions | boolean | "whole" | "half", fsArg?: number): SystemFreqResponse`
+- [`spectralCrest`](../reference/functions/functions/signal/s-2/spectralCrest.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralCrestResult`
+- [`spectralEntropy`](../reference/functions/functions/signal/s-2/spectralEntropy.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): number[]`
+- [`spectralFlatness`](../reference/functions/functions/signal/s-2/spectralFlatness.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralFlatnessResult`
+- [`spectralKurtosis`](../reference/functions/functions/signal/s-2/spectralKurtosis.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralKurtosisResult`
+- [`spectralSkewness`](../reference/functions/functions/signal/s-2/spectralSkewness.md) · function · `(x: unknown, f: number | SignalInput, opts?: SpectralShapeOptions): SpectralSkewnessResult`
+- [`squareWave`](../reference/functions/functions/signal/s-2/squareWave.md) · function · `(samples: Vec, duty?: number): number[]`
+- [`srs`](../reference/functions/functions/signal/s-2/srs.md) · function · `(x: SignalInput, fs: number, f: SignalInput, opts?: SrsOptions): number[]`
+- [`ss2sos`](../reference/functions/functions/signal/s-2/ss2sos.md) · function · `(A: NativeMatrixInput<number[][]>, B: NativeMatrixInput<number[][]>, C: NativeMatrixInput<number[][]>, D: NativeMatrixInput<number[][]>, iu = 0, orderOrOpts?: 'up' | 'down' | SosConvertOptions, scaleArg?: 'none' | 'inf' | 'two' | 'one'):...`
+- [`ss2tf`](../reference/functions/functions/signal/s-2/ss2tf.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>): { num: number[]; den: number[] }`
+- [`ss2zp`](../reference/functions/functions/signal/s-2/ss2zp.md) · function · `(AInput: NativeMatrixInput<number[][]>, BInput: NativeMatrixInput<number[][]>, CInput: NativeMatrixInput<number[][]>, DInput: NativeMatrixInput<number[][]>, iu = 0): ZpkFilter`
+- [`standardize`](../reference/functions/functions/signal/s-2/standardize.md) · function · `(x: RealSeq, f1?: (values: number[]) => number, f2?: (values: number[]) => number): number[]`
+- [`statelevels`](../reference/functions/functions/signal/s-2/statelevels.md) · function · `(x: SignalInput, opts?: StateLevelOptions): StateLevelResult`
+- [`StationaryWaveletPacketTransform`](../reference/functions/functions/signal/s-1/StationaryWaveletPacketTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
+- [`StationaryWaveletTransform`](../reference/functions/functions/signal/s-1/StationaryWaveletTransform.md) · function · `(data: unknown, wave: WaveletSpec = 'haar', refinement?: number): WaveletData`
+- [`stepResponse`](../reference/functions/functions/signal/s-2/stepResponse.md) · function · `(a: number[], b: number[], n: number): number[]`
+- [`stepz`](../reference/functions/functions/signal/s-2/stepz.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix = [1], n?: number, fs?: number): TimeResponseResult`
+- [`stft`](../reference/functions/functions/signal/s-2/stft.md) · function · `(inputX: SampleInput, opts?: StftOptions): StftResult`
+- [`stftmag2sig`](../reference/functions/functions/signal/s-2/stftmag2sig.md) · function · `(mag: unknown, opts?: StftMag2SigOptions): StftMag2SigResult`
+- [`stmcb`](../reference/functions/functions/signal/s-2/stmcb.md) · function · `(y: SignalInput, nb: number, na: number, opts?: StmcbOptions): RationalFilter`
+- [`sweepPoly`](../reference/functions/functions/signal/s-2/sweepPoly.md) · function · `(samples: Vec, polyCoeffs: VectorMatrix | Vec, phi?: number): number[]`
+- [`symiirorder1`](../reference/functions/functions/signal/s-2/symiirorder1.md) · function · `(signal: RealSeq, c0: number, z1: number, precision?: number): number[]`
+- [`symiirorder2`](../reference/functions/functions/signal/s-3/symiirorder2.md) · function · `(input: RealSeq, r: number, omega: number, precision?: number): number[]`
+- [`SymletWavelet`](../reference/functions/functions/signal/s-1/SymletWavelet.md) · function · `(n = 4): Wavelet`
+- [`synthesizeMissingValues`](../reference/functions/functions/signal/s-3/synthesizeMissingValues.md) · function · `(data: readonly (number | MissingValue | null | undefined)[], opts?: SynthesizeMissingOptions): number[]`
+- [`tachorpm`](../reference/functions/functions/signal/t/tachorpm.md) · function · `(x: SignalInput, fs: number, opts?: TachorpmOptions): TachorpmResult`
+- [`taprect`](../reference/functions/functions/signal/t/taprect.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`taylorwin`](../reference/functions/functions/signal/t/taylorwin.md) · function · `(n: number, nbar: number = 4, sll: number = -30, opts?: WindowOptions): number[]`
+- [`taylorWindow`](../reference/functions/functions/signal/t/taylorWindow.md) · function · `(n: number, nbar: number = 4, sll: number = 30, opts?: TaylorWindowOptions): number[]`
+- [`tf2ca`](../reference/functions/functions/signal/t/tf2ca.md) · function · `(b: RealVec, a: RealVec): CoupledAllpass`
+- [`tf2cl`](../reference/functions/functions/signal/t/tf2cl.md) · function · `(b: RealVec, a: RealVec): CoupledLattice`
+- [`tf2latc`](../reference/functions/functions/signal/t/tf2latc.md) · function · `(b: RealVec | VectorMatrix, a?: RealVec | VectorMatrix): LatticeCoefficients`
+- [`tf2sos`](../reference/functions/functions/signal/t/tf2sos.md) · function · `(b: RealVec | VectorMatrix, a: RealVec | VectorMatrix, orderOrOpts?: 'up' | 'down' | SosConvertOptions, scaleArg?: 'none' | 'inf' | 'two' | 'one'): number[][]`
+- [`tf2ss`](../reference/functions/functions/signal/t/tf2ss.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix): StateSpace`
+- [`tf2zpk`](../reference/functions/functions/signal/t/tf2zpk.md) · function · `(b: Vec | VectorMatrix, a: Vec | VectorMatrix): { z: ComplexNumber[]; p: ComplexNumber[]; k: number; }`
+- [`tfestimate`](../reference/functions/functions/signal/t/tfestimate.md) · function · `(x: SignalInput, y: SignalInput, opts?: TfestimateOptions): TfestimateResult`
+- [`tfridge`](../reference/functions/functions/signal/t/tfridge.md) · function · `(tfm: TimeFrequencyMatrix, f: SignalInput, penalty = 0, opts?: TfridgeOptions): TfridgeResult`
+- [`thd`](../reference/functions/functions/signal/t/thd.md) · function · `(x: SignalOrSpectrum, opts?: HarmonicOptions): ThdResult`
+- [`timecorr`](../reference/functions/functions/signal/t/timecorr.md) · function · `(v: RealSeq, type: TimecorrType = 'wigner', lags?: number, step: number = 1, d?: number | readonly (readonly number[])[]): number[][]`
+- [`toi`](../reference/functions/functions/signal/t/toi.md) · function · `(x: SignalOrSpectrum, opts?: ToneOptions): ToiResult`
+- [`TotalVariationFilter`](../reference/functions/functions/signal/t/TotalVariationFilter.md) · function · `(data: readonly number[] | Float64Array, reg?: number, opts?: TotalVariationFilterOptions): number[]`
+- [`tqwt`](../reference/functions/functions/signal/t/tqwt.md) · function · `(x: SignalInput, opts?: TqwtOptions): TqwtResult`
+- [`transferFunctionTransform`](../reference/functions/functions/signal/t/transferFunctionTransform.md) · function · `(tf: RationalTransferFunction, transform: TransferTransformType, params?: TransferTransformParams): RationalTransferFunction`
+- [`triang`](../reference/functions/functions/signal/t/triang.md) · function · `(n: number, opts?: WindowOptions): number[]`
+- [`triangleWave`](../reference/functions/functions/signal/t/triangleWave.md) · function · `(x: number, rangeOrOpts?: readonly [number, number] | PeriodicWaveOptions): number`
+- [`tripuls`](../reference/functions/functions/signal/t/tripuls.md) · function · `(t: number, w?: number, s?: number): number`
+- [`tsa`](../reference/functions/functions/signal/t/tsa.md) · function · `(x: SignalInput, fs: number, pulses: SignalInput | number, opts?: TsaOptions): TsaResult`
+- [`tukeyWindow`](../reference/functions/functions/signal/t/tukeyWindow.md) · function · `(n: number, alpha: number = 0.5, opts?: WindowOptions): number[]`
+- [`udecode`](../reference/functions/functions/signal/u-v/udecode.md) · function · `(y: number, n: number, v?: number, overflowModeOrOpts?: 'saturate' | 'wrap' | UdecodeOptions, opts?: UdecodeOptions): number`
+- [`uencode`](../reference/functions/functions/signal/u-v/uencode.md) · function · `(u: number, n: number, v?: number, signFlag?: 'unsigned' | 'signed'): number`
+- [`undershoot`](../reference/functions/functions/signal/u-v/undershoot.md) · function · `(x: SignalInput, opts?: AberrationOptions): AberrationResult`
+- [`uniqueRoots`](../reference/functions/functions/signal/u-v/uniqueRoots.md) · function · `(p: readonly ComplexRootInput[] | Float64Array, tol: number = 1e-3, rtype: RootReduction = 'min'): UniqueRootsResult`
+- [`unitImpulse`](../reference/functions/functions/signal/u-v/unitImpulse.md) · function · `(n: number, idx: number | 'mid' = 0): number[]`
+- [`unshiftdata`](../reference/functions/functions/signal/u-v/unshiftdata.md) · function · `(x: SignalNestedNumberArray, perm: readonly number[] | null, nshifts: number = 0): SignalNestedNumberArray`
+- [`unwrap`](../reference/functions/functions/signal/u-v/unwrap.md) · function · `(p: RealSeq, tolOrOpts?: number | UnwrapPhaseOptions, dim?: number): number[]`
+- [`upfirdn`](../reference/functions/functions/signal/u-v/upfirdn.md) · function · `(h: RealVec, x: RealVec, up?: number, down?: number, opts?: UpfirdnOptions): number[]`
+- [`upsample`](../reference/functions/functions/signal/u-v/upsample.md) · function · `(x: RealSeq, n: number, phaseOrOpts?: number | UpsampleOptions): number[]`
+- [`vco`](../reference/functions/functions/signal/u-v/vco.md) · function · `(x: RealSeq, fRange?: number | readonly [number, number], fs: number = 1): number[]`
+- [`vectorstrength`](../reference/functions/functions/signal/u-v/vectorstrength.md) · function · `(events: SignalInput, period: number): VectorStrengthResult<number>`
+- [`vmd`](../reference/functions/functions/signal/u-v/vmd.md) · function · `(x: unknown, opts?: VmdOptions): VmdResult`
+- [`walsh`](../reference/functions/functions/signal/w-y/walsh.md) · function · `(n: number, k: number): number[]`
+- [`WaveletBestBasis`](../reference/functions/functions/signal/w-y/WaveletBestBasis.md) · function · `(data: WaveletData, cost: BestBasisCost = 'ShannonEntropy'): WaveletData`
+- [`WaveletFilterCoefficients`](../reference/functions/functions/signal/w-y/WaveletFilterCoefficients.md) · function · `(wave: WaveletSpec, filter: WaveletFilterType = 'PrimalLowpass'): [index: number, value: number][]`
+- [`WaveletMapIndexed`](../reference/functions/functions/signal/w-y/WaveletMapIndexed.md) · function · `(f: (coefficients: WaveletCoefficients, index: WaveletIndex) => WaveletCoefficients, data: WaveletData, indices?: readonly WaveletIndex[]): WaveletData`
+- [`WaveletPhi`](../reference/functions/functions/signal/w-y/WaveletPhi.md) · function · `(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number`
+- [`WaveletPsi`](../reference/functions/functions/signal/w-y/WaveletPsi.md) · function · `(wave: WaveletSpec, x: number, opts?: WaveletFunctionOptions): number | Complex`
+- [`WaveletThreshold`](../reference/functions/functions/signal/w-y/WaveletThreshold.md) · function · `(data: WaveletData, threshold: WaveletThresholdSpec = 'Universal', indices?: readonly WaveletIndex[]): WaveletData`
+- [`wcoherence`](../reference/functions/functions/signal/w-y/wcoherence.md) · function · `(x: SignalInput, y: SignalInput, opts?: WcoherenceOptions): WcoherenceResult`
+- [`wdf2allpass`](../reference/functions/functions/signal/w-y/wdf2allpass.md) · function · `(w: readonly number[]): number[]`
+- [`welch`](../reference/functions/functions/signal/w-y/welch.md) · function · `(x: SignalInput, opts?: AveragedSpectrumOptions): PowerSpectrumResult`
+- [`welchWindow`](../reference/functions/functions/signal/w-y/welchWindow.md) · function · `(n: number, alpha: number = 1, opts?: WindowOptions): number[]`
+- [`whittakerHenderson`](../reference/functions/functions/signal/w-y/whittakerHenderson.md) · function · `(signal: RealVec, opts: WhittakerHendersonOptions = {}): WhittakerHendersonResult`
+- [`wiener`](../reference/functions/functions/signal/w-y/wiener.md) · function · `(x: Vec, mysize?: number): number[]`
+- [`wsst`](../reference/functions/functions/signal/w-y/wsst.md) · function · `(x: SignalInput, opts?: WsstOptions): WsstResult`
+- [`wvd`](../reference/functions/functions/signal/w-y/wvd.md) · function · `(x: unknown, opts?: WvdOptions): WvdResult`
+- [`xcorr2`](../reference/functions/functions/signal/w-y/xcorr2.md) · function · `(a: unknown, b: unknown): number[][]`
+- [`xspectrogram`](../reference/functions/functions/signal/w-y/xspectrogram.md) · function · `(x: unknown, y: unknown, opts?: StftOptions): XspectrogramResult`
+- [`xwvd`](../reference/functions/functions/signal/w-y/xwvd.md) · function · `(x: unknown, y: unknown, opts?: WvdOptions): XwvdResult`
+- [`yulew`](../reference/functions/functions/signal/w-y/yulew.md) · function · `(v: SignalInput, n: number): number[]`
+- [`yulewalk`](../reference/functions/functions/signal/w-y/yulewalk.md) · function · `(n: number, f: RealVec, m: RealVec): BaFilter`
+- [`zerocrossrate`](../reference/functions/functions/signal/z/zerocrossrate.md) · function · `(x: SignalInput, opts?: ZerocrossrateOptions): ZerocrossrateResult`
+- [`zerophase`](../reference/functions/functions/signal/z/zerophase.md) · function · `(first: RealVec | VectorMatrix | DigitalFilter | CtfInput | readonly (readonly number[])[], a?: RealVec | VectorMatrix, worN?: number | RealVec, opts?: DigitalResponseOptions): ZerophaseResult`
+- [`zoomFft`](../reference/functions/functions/signal/z/zoomFft.md) · function · `(x: readonly ComplexRootInput[] | Float64Array, band: number | readonly number[], options?: ZoomFFTOptions, axis?: number): Complex[]`
 - [`ZoomFFT`](signal.md) · class · `new (n: number, band: number | readonly number[], options?: ZoomFFTOptions)`
-- [`zp2ctf`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number | undefined, opts: Zp2CtfOptions & { separateGain: true }): ScaledCtfSections<number>`
-- [`zp2ss`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number): StateSpace`
-- [`zpk2sos`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number): number[][]`
-- [`zpkbpc2bpc`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[]): MappedZpk<Complex>`
-- [`zpkftransf`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, ftfNum: CoefficientInput, ftfDen: CoefficientInput): TransformedZpk`
-- [`zpklp2bp`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk`
-- [`zpklp2bpc`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
-- [`zpklp2bs`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk`
-- [`zpklp2bsc`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
-- [`zpklp2hp`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
-- [`zpklp2lp`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
-- [`zpklp2mb`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[], pass?: MappingBand): MappedZpk`
-- [`zpklp2mbc`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
-- [`zpklp2xc`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[]): MappedZpk<Complex>`
-- [`zpklp2xn`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[], pass?: MappingBand): MappedZpk`
-- [`zpkrateup`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, n: number): MappedZpk`
-- [`zpkshift`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
-- [`zpkshiftc`](signal.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk<Complex>`
+- [`zp2ctf`](../reference/functions/functions/signal/z/zp2ctf.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number | undefined, opts: Zp2CtfOptions & { separateGain: true }): ScaledCtfSections<number>`
+- [`zp2ss`](../reference/functions/functions/signal/z/zp2ss.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number): StateSpace`
+- [`zpk2sos`](../reference/functions/functions/signal/z/zpk2sos.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number): number[][]`
+- [`zpkbpc2bpc`](../reference/functions/functions/signal/z/zpkbpc2bpc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[]): MappedZpk<Complex>`
+- [`zpkftransf`](../reference/functions/functions/signal/z/zpkftransf.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, ftfNum: CoefficientInput, ftfDen: CoefficientInput): TransformedZpk`
+- [`zpklp2bp`](../reference/functions/functions/signal/z/zpklp2bp.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk`
+- [`zpklp2bpc`](../reference/functions/functions/signal/z/zpklp2bpc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
+- [`zpklp2bs`](../reference/functions/functions/signal/z/zpklp2bs.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk`
+- [`zpklp2bsc`](../reference/functions/functions/signal/z/zpklp2bsc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
+- [`zpklp2hp`](../reference/functions/functions/signal/z/zpklp2hp.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
+- [`zpklp2lp`](../reference/functions/functions/signal/z/zpklp2lp.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
+- [`zpklp2mb`](../reference/functions/functions/signal/z/zpklp2mb.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[], pass?: MappingBand): MappedZpk`
+- [`zpklp2mbc`](../reference/functions/functions/signal/z/zpklp2mbc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: readonly number[]): MappedZpk<Complex>`
+- [`zpklp2xc`](../reference/functions/functions/signal/z/zpklp2xc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[]): MappedZpk<Complex>`
+- [`zpklp2xn`](../reference/functions/functions/signal/z/zpklp2xn.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: readonly number[], wt: readonly number[], pass?: MappingBand): MappedZpk`
+- [`zpkrateup`](../reference/functions/functions/signal/z/zpkrateup.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, n: number): MappedZpk`
+- [`zpkshift`](../reference/functions/functions/signal/z/zpkshift.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk`
+- [`zpkshiftc`](../reference/functions/functions/signal/z/zpkshiftc.md) · function · `(z: readonly ComplexRootInput[], p: readonly ComplexRootInput[], k: number, wo: number, wt: number): MappedZpk<Complex>`
 
 ### spatial-clustering (1)
 
