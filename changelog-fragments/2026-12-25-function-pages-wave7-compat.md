@@ -4,6 +4,25 @@
 
 ### Changed
 
+- **Merge 7 — wave 7 assembly pages (`c7b1a97d0`, PR #3092) union-merged into the compat lane:**
+  `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES` hold the compat pairs beside matrix, gpu, core,
+  autograd, the three plot pairs and now the five assembly pairs; `selectedFunctions` keeps the
+  branch's kind-gated `loadPublicApiEntries` and pass-3 alias rule (`apiEntries` fourth parameter)
+  beside main's committed `packageRootPagedNames` gate (fifth parameter): pass 2 walks the
+  `resolveUnresolvedRecord` output and applies both the names-file gate and the wave-7 sibling
+  owner gate, so compat's cross-package `create`/`factory` pages beside core's hold. The committed
+  `tools/function-pages/package-root-paged-names.json`, `resolveUnresolvedRecord` and the
+  docs-only runner pin compose with the branch's two-pass selection. The layout allowlist is the
+  order-insensitive per-key union of both sides (248 keys, one entry per key: the six-pair
+  `(root)` entry, `c` and `e` hand-merged, main's assembly buckets added, the branch's compat
+  entries kept). `docs/api/API.md` keeps every detail link main serves (per-path occurrence audit
+  vs `origin/main`: 6,941 unique paths, 0 dropped — the two count shifts are compat's
+  `create`/`factory` rows moving to their own compat pages through the documented sibling
+  exception) and gains the 15 compat links (6,941 → 6,956). Gates: generator `--check`, generator
+  suite 40/40, doc-test 5/5, API index `--check` (12,435 entries), layout 0 errors,
+  `docs:code-check` 0 MUST, prettier clean on every changed tools file. `bun.lock` stays at blob
+  `57f50cd93847030113214cf4a04418e160e25894`.
+
 - **Merge 6 — wave 7 plot pages (`849be35fd`) union-merged into the compat lane:** `CATEGORIES`
   and `PACKAGE_ROOT_PAGED_CATEGORIES` hold the compat pairs beside matrix, gpu, core, autograd
   and now the three plot pairs (`plot/charts`, `plot/three`, `plot/render`, with the exported
