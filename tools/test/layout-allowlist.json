@@ -1548,6 +1548,14 @@
         "functions/tests/typed"
       ]
     },
+    "node": {
+      "reason": "The wave 7 node-module function pages live under docs/reference/functions/expression/node; the directory name also mirrors the node sources in expression/src/node and expression/tests/node (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/expression/node",
+        "expression/src/node",
+        "expression/tests/node"
+      ]
+    },
     "a-e": {
       "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/arithmetic/ufuncs/a-e`, `docs/reference/functions/statistics/experimental-design/a-e` bucket the same letter range of different categories (#3020 wave 6).",
       "paths": [
