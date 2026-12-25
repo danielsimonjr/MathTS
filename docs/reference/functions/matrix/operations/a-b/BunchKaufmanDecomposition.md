@@ -14,7 +14,7 @@
 BunchKaufmanDecomposition(A: LinalgMatrixInput, options?: BunchKaufmanOptions): BunchKaufmanResult
 ```
 
-**See Also:** [`CoreNilpotentDecomposition`](../c-1/CoreNilpotentDecomposition.md) · [`JordanDecomposition`](../j-l/JordanDecomposition.md) · [`balance`](balance.md) · [`bunchKaufman`](bunchKaufman.md) · [`clarksonWoodruffTransform`](../c-1/clarksonWoodruffTransform.md) · [`clarkson_woodruff_transform`](../c-1/clarkson_woodruff_transform.md) · [`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) · [`decomposition`](../d/decomposition.md)
+**See Also:** [`CoreNilpotentDecomposition`](../c-1/CoreNilpotentDecomposition.md) · [`JordanDecomposition`](../i-j/JordanDecomposition.md) · [`balance`](balance.md) · [`bunchKaufman`](bunchKaufman.md) · [`clarksonWoodruffTransform`](../c-1/clarksonWoodruffTransform.md) · [`clarkson_woodruff_transform`](../c-1/clarkson_woodruff_transform.md) · [`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) · [`decomposition`](../d/decomposition.md)
 <!-- END GENERATED -->
 
 The Bunch–Kaufman factorization of a symmetric or Hermitian matrix.
@@ -50,4 +50,4 @@ typeof BunchKaufmanDecomposition([
 
 ## See Also
 
-[`bunchKaufman`](bunchKaufman.md) is the lower-case spelling, [`LDLDecomposition`](../j-l/LDLDecomposition.md) gives plain 1 × 1 blocks, and `cholFactor` factors a positive-definite matrix.
+[`bunchKaufman`](bunchKaufman.md) is the lower-case spelling, [`LDLDecomposition`](../l/LDLDecomposition.md) gives plain 1 × 1 blocks, and `cholFactor` factors a positive-definite matrix.

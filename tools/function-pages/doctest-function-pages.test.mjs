@@ -31,6 +31,7 @@ import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
+import * as gpu from '@danielsimonjr/mathts-gpu';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
 
@@ -55,7 +56,7 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * Names available to every example block: the trigonometry (root and the `create*`
- * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
+ * trig factories of `/internal`), geometry, arithmetic, functions, gpu, matrix and expression
  * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
  * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
  * and `typed` (the shared typed-function instance). When the root core surface and a core
@@ -82,6 +83,7 @@ const scope = {
   ...trigFactories,
   ...arithmetic,
   ...geoInternal,
+  ...gpu,
   ...mx,
   ...expr,
   ...functions,

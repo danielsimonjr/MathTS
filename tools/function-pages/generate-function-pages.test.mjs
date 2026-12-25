@@ -96,9 +96,10 @@ const EXPECTED_PER_CATEGORY = {
   'functions/finance': 28,
   'functions/composite': 17,
   'functions/support': 24,
-  'matrix/types': 9,
+  'matrix/types': 11,
   'matrix/bridge': 8,
-  'matrix/(root)': 1,
+  'matrix/(root)': 43,
+  'matrix/backends': 14,
   'expression/scalar-tree': 11,
   'arithmetic/ufuncs': 73,
   'arithmetic/arith-dispatch': 55,
@@ -148,8 +149,8 @@ const EXPECTED_PER_CATEGORY = {
   'functions/statistics': 2,
   'functions/shared': 2,
   'functions/wasm': 2,
-  'gpu/(root)': 3,
-  'matrix/operations': 286,
+  'gpu/(root)': 21,
+  'matrix/operations': 313,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 42,
@@ -170,7 +171,15 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport === true ||
+          (r.surfaces.packageRoot === true &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -510,40 +519,42 @@ function packageRootRecord({ name = 'matMul', pkg = 'matrix', cat = '(root)' } =
   };
 }
 
-test('a package-root record is paged only through the public-API-only category rule', () => {
+test('a package-root record is paged through the wave-7 package-root rule', () => {
   const inventory = { records: [packageRootRecord()], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-matrix', new Set(['matMul'])]]);
 
-  // Wave 7 adds no pair: a package-root-only record stays out of the pages even though its
-  // package/category pair is already covered.
-  deepEqual(selectedFunctions(inventory, apiNames), []);
+  // A package-root-only record of a pair outside PACKAGE_ROOT_PAGED_CATEGORIES stays out of
+  // the pages even though its package/category pair is already covered.
+  const bridgeRecord = packageRootRecord({ name: 'bridgeOnly', pkg: 'matrix', cat: 'bridge' });
+  deepEqual(selectedFunctions({ records: [bridgeRecord], aliases: [] }, apiNames, new Set()), []);
 
-  PACKAGE_ROOT_PAGED_CATEGORIES.add('matrix/(root)');
-  try {
-    deepEqual(
-      selectedFunctions(inventory, apiNames).map((r) => r.name),
-      ['matMul'],
-      'a listed name of a public-API-only category gets its page'
-    );
-    deepEqual(
-      selectedFunctions(inventory, new Map([['@danielsimonjr/mathts-matrix', new Set()]])),
-      [],
-      'a name docs/api/API.md does not list for the package gets no page'
-    );
-    deepEqual(
-      selectedFunctions(inventory, new Map()),
-      [],
-      'an unreadable API index pages nothing from that category'
-    );
-  } finally {
-    PACKAGE_ROOT_PAGED_CATEGORIES.delete('matrix/(root)');
-  }
-
+  // `matrix/(root)` is a committed wave-7 pair: the listed and still-unlinked gates decide
+  // inside it, without any set mutation.
+  deepEqual(
+    selectedFunctions(inventory, apiNames, new Set()).map((r) => r.name),
+    ['matMul'],
+    'a listed, still-unlinked name of a package-root paged category gets its page'
+  );
+  deepEqual(
+    selectedFunctions(inventory, apiNames, new Set(['matMul'])),
+    [],
+    'a name that already has a detail page pages nothing: a second page would duplicate it'
+  );
+  deepEqual(
+    selectedFunctions(inventory, new Map([['@danielsimonjr/mathts-matrix', new Set()]]), new Set()),
+    [],
+    'a name docs/api/API.md does not list for the package gets no page'
+  );
+  deepEqual(
+    selectedFunctions(inventory, new Map(), new Set()),
+    [],
+    'an unreadable API index pages nothing from that category'
+  );
   // A record that carries the functions-export surface keeps its page whatever the rule
   // says, so an earlier wave never loses a page.
   const exported = { ...packageRootRecord(), surfaces: { functionsExport: true } };
   deepEqual(
-    selectedFunctions({ records: [exported], aliases: [] }, new Map()).map((r) => r.name),
+    selectedFunctions({ records: [exported], aliases: [] }, apiNames, new Set()).map((r) => r.name),
     ['matMul']
   );
 });
@@ -567,10 +578,16 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories and the five wave-7 package-root pairs.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'gpu/(root)',
+    'matrix/(root)',
+    'matrix/backends',
+    'matrix/operations',
+    'matrix/types',
+  ]);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -740,6 +757,8 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 + the
+  // wave-7 package-root pages (103: 42 `matrix/(root)` + 14 `matrix/backends` + 27
+  // `matrix/operations` + 2 `matrix/types` + 18 `gpu/(root)`) = 5785.
+  equal(outside.length, 5785);
 });

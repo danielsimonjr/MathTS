@@ -43,4 +43,4 @@ PolynomialHermiteDecomposition([
 
 ## See Also
 
-[`PolynomialHermiteReduce`](PolynomialHermiteReduce.md) returns only the form, and [`HermiteDecomposition`](../g-i/HermiteDecomposition.md) handles the integer ring.
+[`PolynomialHermiteReduce`](PolynomialHermiteReduce.md) returns only the form, and [`HermiteDecomposition`](../f-h/HermiteDecomposition.md) handles the integer ring.

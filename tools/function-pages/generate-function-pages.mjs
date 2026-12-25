@@ -52,11 +52,10 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root. Add a new pair to extend the pages
+ * `gpu` package root; wave 7 pages the package-root surface of `matrix` and the
+ * `gpu/(root)` residue (pairs `(root)`, `backends`, `operations`, `types` of `matrix`,
+ * plus `gpu/(root)` itself). Add a new pair to extend the pages
  * to another category.
- *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -142,6 +141,7 @@ export const CATEGORIES = [
   'functions/shared',
   'functions/wasm',
   'gpu/(root)',
+  'matrix/backends',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -228,11 +228,22 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. A pair in this set also keeps the listed-name gate of
+ * {@link PUBLIC_API_ONLY_CATEGORIES} and the still-unlinked gate of {@link detailLinkedNames}.
+ *
+ * Wave 7 pages the package-root surface of `matrix` — its four pairs `(root)`, `backends`,
+ * `operations` and `types` — together with `gpu/(root)`: five of its package-root-only
+ * records are re-exported by the `matrix` root (the names `destroyGlobalGPU`,
+ * `detectGPUCapabilities`, `getGlobalGPUContext`, `getRecommendedWorkgroupSize` and
+ * `hasWebGPU`), and one pair page covers them all.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'matrix/(root)',
+  'matrix/backends',
+  'matrix/operations',
+  'matrix/types',
+  'gpu/(root)',
+]);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -315,11 +326,32 @@ export function apiRootExportNames(npmName, sections) {
 }
 
 /**
+ * Reads the names `docs/api/API.md` links to a per-function page, across every package
+ * section. A name is detail-linked when at least one row of that name, in any section,
+ * links into `../reference/functions/`; the row of one package may then still link the
+ * bare package page, but the name already has a page and a second one would duplicate it
+ * (the recurring second-source-of-truth defect) and would move an existing detail link.
+ *
+ * @param {string} [apiPath] - Absolute path of the generated API index.
+ * @returns {Set<string>} The names that already have a detail page somewhere.
+ */
+export function detailLinkedNames(apiPath = API_DOC) {
+  const linked = new Set();
+  for (const line of readFileSync(apiPath, 'utf8').split('\n')) {
+    const entry = line.match(/^- \[`([^`]+)`\]\((\.\.\/reference\/functions\/)/);
+    if (entry) linked.add(entry[1]);
+  }
+  return linked;
+}
+
+/**
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
- * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
+ * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package
+ * that still has no detail page (a name whose name is already detail-linked pages nothing,
+ * because its package-root rows then link that page and a second page would duplicate it).
  * A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES} whose name is a
  * `create`-prefixed factory (`createX...`) is also excluded: the public API index excludes it.
  *
@@ -338,9 +370,11 @@ export function apiRootExportNames(npmName, sections) {
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
  *   package, from {@link loadPublicApiNames}.
+ * @param {Set<string>} [detailLinked] - The names that already have a detail page somewhere,
+ *   from {@link detailLinkedNames}. The default reads the committed `docs/api/API.md`.
  * @returns {object[]} The selected records, one per public function.
  */
-export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames()) {
+export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames(), detailLinked = detailLinkedNames()) {
   const wanted = new Set(CATEGORIES);
   const publicApiOnly = new Set(PUBLIC_API_ONLY_CATEGORIES);
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
@@ -350,6 +384,8 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
     if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
       const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
       if (!listed) return false;
+      const packageRootOnly = r.surfaces?.functionsExport !== true && r.surfaces?.packageRoot === true;
+      if (packageRootPaged.has(pair) && packageRootOnly && detailLinked.has(r.name)) return false;
     }
     const paged =
       r.surfaces?.functionsExport === true ||

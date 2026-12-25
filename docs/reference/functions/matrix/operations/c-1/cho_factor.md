@@ -14,7 +14,7 @@
 cho_factor(A: LinalgMatrixInput, options?: ChoFactorOptions): ChoFactorResult
 ```
 
-**See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md) · [`cholesky_banded`](cholesky_banded.md)
+**See Also:** [`choFactor`](choFactor.md) · [`choSolve`](choSolve.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`chol`](chol.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md)
 <!-- END GENERATED -->
 
 Snake-case spelling of `choFactor`.
