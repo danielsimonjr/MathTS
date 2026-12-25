@@ -1,0 +1,69 @@
+# mathTyped
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-core`](https://www.npmjs.com/package/@danielsimonjr/mathts-core)
+
+**Source:** [`core/src/typed-function/mathts-typed.ts`](https://github.com/danielsimonjr/MathTS/blob/main/core/src/typed-function/mathts-typed.ts)
+
+**Surfaces:** package root
+
+**Usage**
+
+```ts
+mathTyped<Signatures extends SignatureRecord>(name: string, signatures: Signatures): TypedResult<Signatures>
+mathTyped<Signatures extends SignatureRecord>(signatures: Signatures): TypedResult<Signatures>
+mathTyped(...args: Array<string | SignatureRecord | TypedFunction | (SignatureImpl & { signature: string; })>): TypedFunction
+```
+
+**See Also:** [`create`](create.md) · [`createMathTSTyped`](createMathTSTyped.md) · [`createTypedFunction`](createTypedFunction.md) · [`initTypedWasm`](initTypedWasm.md) · [`isTypedWasmAvailable`](isTypedWasmAvailable.md) · [`typed`](typed.md)
+<!-- END GENERATED -->
+
+The shared typed-function instance with the MathTS types.
+
+## Details
+
+- `mathTyped` is a typed dispatch function created once by `createMathTSTyped()`; every typed function of the package declares its signatures on it.
+- Calling `mathTyped(name, signatures)` returns a typed function that dispatches on `number`, `bigint`, `boolean`, `string`, `Complex`, `BigNumber`, `Fraction` and the numeric typed arrays, with the automatic conversions between them.
+- The instance methods are typed-function's: `find` reads the implementation of a signature, `resolve` reports which signature would run, `convert` converts a value to a registered target type, and `referTo` / `referToSelf` share implementations between signatures.
+- `mathTyped('add', {...})` with only a signature map builds an anonymous typed function.
+
+## Options
+
+- None.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const add = mathTyped('add', {
+  'number, number': (a, b) => a + b,
+  'Complex, Complex': (a, b) => a.add(b),
+});
+add(1, 2); // => 3
+add(new Complex(1, 2), new Complex(3, 4)).re; // => 4
+add(new Complex(1, 2), new Complex(3, 4)).im; // => 6
+```
+
+### Automatic Conversions
+
+```ts
+const add = mathTyped('add', {
+  'number, number': (a, b) => a + b,
+  'Complex, Complex': (a, b) => a.add(b),
+});
+add(1, new Complex(2, 3)).re; // => 3
+add(1, new Complex(2, 3)).im; // => 3
+```
+
+### Properties & Relations
+
+```ts
+mathTyped.isTypedFunction(add); // => true
+typeof mathTyped.find(add, 'number, number'); // => 'function'
+```
+
+## See Also
+
+[`createMathTSTyped`](createMathTSTyped.md) builds isolated instances with the same configuration, [`typed`](typed.md) is the vendored default instance without the MathTS types, and [`createTypedFunction`](createTypedFunction.md) is the plain helper on this instance.

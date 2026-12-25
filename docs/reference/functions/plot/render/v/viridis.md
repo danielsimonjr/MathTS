@@ -42,4 +42,4 @@ viridis(-1); // => "#440154"
 
 ## See Also
 
-[`heatmap`](../../charts/a-u/heatmap.md) and [`surface`](../../three/c-s/surface.md) use this colormap for the cell, color bar and surface shading; `palette` in [`PlotOptions`](https://github.com/danielsimonjr/MathTS/blob/main/plot/src/render/types.ts) overrides the series colors with any hex list.
+[`heatmap`](../../charts/b-u/heatmap.md) and [`surface`](../../three/c-s/surface.md) use this colormap for the cell, color bar and surface shading; `palette` in [`PlotOptions`](https://github.com/danielsimonjr/MathTS/blob/main/plot/src/render/types.ts) overrides the series colors with any hex list.

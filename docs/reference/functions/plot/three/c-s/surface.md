@@ -55,4 +55,4 @@ const svg = surface(
 
 ## See Also
 
-[`contour`](../../charts/a-u/contour.md) and [`heatmap`](../../charts/a-u/heatmap.md) render the same grid form in two dimensions, and [`createMesh`](../../../functions/numeric/c-1/createMesh.md) produces the `{ X, Y, Z }` mesh input.
+[`contour`](../../charts/b-u/contour.md) and [`heatmap`](../../charts/b-u/heatmap.md) render the same grid form in two dimensions, and [`createMesh`](../../../functions/numeric/c-1/createMesh.md) produces the `{ X, Y, Z }` mesh input.
