@@ -16,3 +16,23 @@ memberQ<T = unknown>(list: readonly T[], pattern: ListPattern | WolframMatcher<T
 
 **See Also:** [`blank`](../b-2/blank.md) · [`blankNullSequence`](../b-2/blankNullSequence.md) · [`blankSequence`](../b-2/blankSequence.md) · [`isPatternWildcard`](../i-1/isPatternWildcard.md) · [`noneMatch`](../n-1/noneMatch.md) · [`replaceList`](../r-1/replaceList.md)
 <!-- END GENERATED -->
+
+Whether a list contains a matching element at a level.
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `pattern` — Value, wildcard, or matcher.
+- `level` — Level spec (default 1).
+
+## Examples
+
+### Basic Examples
+
+```ts
+memberQ([1, 2], 2); // => true
+```
+
+## See Also
+
+`noneMatch` negates.

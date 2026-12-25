@@ -16,3 +16,23 @@ mapAt<T = unknown>(fn: (value: unknown, index: number) => unknown, list: readonl
 
 **See Also:** [`blockMap`](../b-2/blockMap.md) · [`composeList`](../c-3/composeList.md) · [`foldList`](../f-1/foldList.md) · [`mapApply`](mapApply.md) · [`mapIndexed`](mapIndexed.md) · [`mapThread`](mapThread.md) · [`nest`](../n-1/nest.md) · [`nestList`](../n-1/nestList.md)
 <!-- END GENERATED -->
+
+Map a function at selected positions only.
+
+## Details
+
+- `fn` — Function applied at the positions.
+- `expr` — Input array.
+- `pos` — Positions (or position paths) to map.
+
+## Examples
+
+### Basic Examples
+
+```ts
+mapAt((x) => x * 2, [1, 2], [1]); // => [1, 4]
+```
+
+## See Also
+
+`replacePart`.

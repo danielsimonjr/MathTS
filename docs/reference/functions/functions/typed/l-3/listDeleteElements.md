@@ -16,3 +16,22 @@ listDeleteElements<T>(list: readonly T[], elements: readonly unknown[] | Readonl
 
 **See Also:** [`deleteDuplicatesBy`](../d-1/deleteDuplicatesBy.md) · [`gatherBy`](../g/gatherBy.md) · [`groupBy`](../g/groupBy.md) · [`sequenceReplace`](../s-1/sequenceReplace.md) · [`sequenceSplit`](../s-1/sequenceSplit.md)
 <!-- END GENERATED -->
+
+Delete elements equal to given values (Wolfram `DeleteElements`).
+
+## Details
+
+- [`list`](list.md) — Input array.
+- `values` — Element values to remove, wherever they occur.
+
+## Examples
+
+### Basic Examples
+
+```ts
+listDeleteElements([1, 2, 3], [2]); // => [1, 3]
+```
+
+## See Also
+
+`deleteAt` removes by position.

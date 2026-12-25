@@ -16,3 +16,22 @@ powerRange(a: number, b: number, r = 10): number[]
 
 **See Also:** [`coordinateBoundingBoxArray`](../c-3/coordinateBoundingBoxArray.md) · [`coordinateBoundsArray`](../c-3/coordinateBoundsArray.md) · [`subdivide`](../s-3/subdivide.md) · [`wolframRange`](../w-z/wolframRange.md)
 <!-- END GENERATED -->
+
+List of powers `r^0 .. r^n` (Wolfram `PowerRange`).
+
+## Details
+
+- [`min`](../../../arithmetic/arith-dispatch/m-s/min.md), [`max`](../../../arithmetic/arith-dispatch/m-s/max.md) — Exponent bounds or base pair.
+- `r` — Base.
+
+## Examples
+
+### Basic Examples
+
+```ts
+powerRange(1, 2, 3); // => [1]
+```
+
+## See Also
+
+[`subdivide`](../s-3/subdivide.md) spaces linearly.

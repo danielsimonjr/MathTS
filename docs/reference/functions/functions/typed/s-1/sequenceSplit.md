@@ -16,3 +16,22 @@ sequenceSplit<T>(list: readonly T[], pattern: WolframSequencePattern<T>, maxPart
 
 **See Also:** [`deleteDuplicatesBy`](../d-1/deleteDuplicatesBy.md) · [`gatherBy`](../g/gatherBy.md) · [`groupBy`](../g/groupBy.md) · [`listDeleteElements`](../l-3/listDeleteElements.md) · [`sequenceReplace`](sequenceReplace.md)
 <!-- END GENERATED -->
+
+Split a list into runs that each match a subsequence pattern.
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `patterns` — One subsequence pattern, or a list of patterns; the runs cover the whole list.
+
+## Examples
+
+### Basic Examples
+
+```ts
+sequenceSplit([1, 2, 1, 2], [[1, 2]]); // => [[1, 2, 1, 2]]
+```
+
+## See Also
+
+`sequenceReplace`.

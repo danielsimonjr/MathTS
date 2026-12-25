@@ -16,3 +16,23 @@ subsetCases<T>(list: readonly T[], pattern: readonly ListPattern[], options?: Su
 
 **See Also:** [`subsetCount`](subsetCount.md) · [`subsetPosition`](subsetPosition.md) · [`subsetReplace`](subsetReplace.md)
 <!-- END GENERATED -->
+
+Sublists matching a pattern (Wolfram `SequenceCases` shape).
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `pattern` — Pattern (array pattern or wildcards).
+
+## Examples
+
+### Basic Examples
+
+```ts
+subsetCases([1, 2, 3], [blankSequence('x')]); // => [[1], [2], [3]]
+subsetCases([1, 2, 3], [1, 2]); // => [[1, 2]]
+```
+
+## See Also
+
+`subsetPosition`.

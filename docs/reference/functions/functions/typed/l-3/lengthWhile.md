@@ -16,3 +16,22 @@ lengthWhile<T>(list: readonly T[], pred: (value: T, index: number) => boolean): 
 
 **See Also:** [`listPartition`](listPartition.md) · [`listSplit`](listSplit.md) · [`splitBy`](../s-2/splitBy.md) · [`subsequences`](../s-3/subsequences.md) · [`takeDrop`](../t-1/takeDrop.md) · [`takeList`](../t-1/takeList.md) · [`takeWhile`](../t-1/takeWhile.md)
 <!-- END GENERATED -->
+
+Number of leading elements satisfying a predicate.
+
+## Details
+
+- [`list`](list.md) — Input array.
+- `pred` — Predicate.
+
+## Examples
+
+### Basic Examples
+
+```ts
+lengthWhile([1, 2, 5], (x) => x < 2); // => 1
+```
+
+## See Also
+
+`takeWhile`.

@@ -18,3 +18,21 @@ wolframRange(a: number, b?: number, step?: number): number[]
 
 **See Also:** [`coordinateBoundingBoxArray`](../c-3/coordinateBoundingBoxArray.md) · [`coordinateBoundsArray`](../c-3/coordinateBoundsArray.md) · [`powerRange`](../p-3/powerRange.md) · [`subdivide`](../s-3/subdivide.md)
 <!-- END GENERATED -->
+
+Range `{1, 2, ..., n}` (Wolfram `Range`).
+
+## Details
+
+- `n` — Count; a `[min, max]` pair gives the inclusive span.
+
+## Examples
+
+### Basic Examples
+
+```ts
+wolframRange(4); // => [1, 2, 3, 4]
+```
+
+## See Also
+
+[`subdivide`](../s-3/subdivide.md).

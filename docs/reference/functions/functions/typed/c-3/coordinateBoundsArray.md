@@ -16,3 +16,24 @@ coordinateBoundsArray(bounds: readonly (readonly [number, number])[], step?: Wol
 
 **See Also:** [`coordinateBoundingBoxArray`](coordinateBoundingBoxArray.md) · [`powerRange`](../p-3/powerRange.md) · [`subdivide`](../s-3/subdivide.md) · [`wolframRange`](../w-z/wolframRange.md)
 <!-- END GENERATED -->
+
+Coordinate bounds of each point in a coordinate tensor (Wolfram `CoordinateBoundsArray`).
+
+## Details
+
+- `coords` — Coordinate rows.
+
+## Examples
+
+### Basic Examples
+
+```ts
+coordinateBoundsArray([
+  [1, 2],
+  [3, 4],
+]); // => [[[1, 3], [1, 4]], [[2, 3], [2, 4]]]
+```
+
+## See Also
+
+`coordinateBoundingBoxArray`.

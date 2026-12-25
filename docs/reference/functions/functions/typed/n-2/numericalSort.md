@@ -16,3 +16,21 @@ numericalSort<T>(list: readonly T[]): T[]
 
 **See Also:** [`alphabeticSort`](../a-1/alphabeticSort.md) · [`characterRange`](../c-1/characterRange.md) · [`characters`](../c-1/characters.md) · [`findList`](../f-1/findList.md) · [`lexicographicSort`](../l-3/lexicographicSort.md) · [`readList`](../r-1/readList.md) · [`reverseSort`](../r-1/reverseSort.md) · [`reverseSortBy`](../r-1/reverseSortBy.md)
 <!-- END GENERATED -->
+
+Numerical sort of numeric values.
+
+## Details
+
+- [`list`](../l-3/list.md) — Numbers to sort.
+
+## Examples
+
+### Basic Examples
+
+```ts
+numericalSort([3, 1, 2]); // => [1, 2, 3]
+```
+
+## See Also
+
+`lexicographicSort`.

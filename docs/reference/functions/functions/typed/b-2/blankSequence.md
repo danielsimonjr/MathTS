@@ -18,3 +18,21 @@ blankSequence(name?: string | WildcardTest, test?: WildcardTest): PatternWildcar
 
 **See Also:** [`blank`](blank.md) · [`blankNullSequence`](blankNullSequence.md) · [`isPatternWildcard`](../i-1/isPatternWildcard.md) · [`memberQ`](../m-1/memberQ.md) · [`noneMatch`](../n-1/noneMatch.md) · [`replaceList`](../r-1/replaceList.md)
 <!-- END GENERATED -->
+
+Sequence wildcard `__` with a name: matches one or more elements.
+
+## Details
+
+- `name` — Pattern variable name.
+
+## Examples
+
+### Basic Examples
+
+```ts
+blankSequence('x').sequence; // => true
+```
+
+## See Also
+
+`blankNullSequence` allows zero.

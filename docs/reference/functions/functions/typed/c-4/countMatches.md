@@ -18,3 +18,22 @@ countMatches<T = unknown>(list: readonly T[], matcher: WolframMatcher<never>, le
 
 **See Also:** [`cases`](../c-1/cases.md) · [`deleteCases`](../d-1/deleteCases.md) · [`firstCase`](../f-1/firstCase.md) · [`firstPosition`](../f-1/firstPosition.md) · [`position`](../p-3/position.md) · [`positionIndex`](../p-3/positionIndex.md) · [`positionLargest`](../p-3/positionLargest.md) · [`positionSmallest`](../p-3/positionSmallest.md)
 <!-- END GENERATED -->
+
+Number of elements matching a pattern.
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `pattern` — Value, wildcard, or predicate.
+
+## Examples
+
+### Basic Examples
+
+```ts
+countMatches([1, 2], (x) => x > 1); // => 1
+```
+
+## See Also
+
+[`cases`](../c-1/cases.md).

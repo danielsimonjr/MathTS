@@ -16,3 +16,22 @@ subsetCount(list: readonly unknown[], pattern: readonly ListPattern[], options?:
 
 **See Also:** [`subsetCases`](subsetCases.md) · [`subsetPosition`](subsetPosition.md) · [`subsetReplace`](subsetReplace.md)
 <!-- END GENERATED -->
+
+Number of non-overlapping matches of a subsequence pattern.
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `pattern` — Subsequence pattern.
+
+## Examples
+
+### Basic Examples
+
+```ts
+subsetCount([1, 2], [1]); // => 1
+```
+
+## See Also
+
+`subsetCases`.

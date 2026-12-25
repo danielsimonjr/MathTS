@@ -16,3 +16,21 @@ isSplice(value: unknown): value is SpliceValue
 
 **See Also:** [`exprHead`](../e-2/exprHead.md) · [`isNothing`](isNothing.md) · [`isNumericArray`](isNumericArray.md) · [`isThreaded`](isThreaded.md) · [`isUpTo`](isUpTo.md) · [`list`](../l-3/list.md) · [`numericArray`](../n-2/numericArray.md) · [`reap`](../r-1/reap.md)
 <!-- END GENERATED -->
+
+Whether a value is the [`splice`](../s-2/splice.md) sentinel wrapper.
+
+## Details
+
+- [`value`](../../../core/types/t-v/value.md) — Value tested.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isSplice(splice([1])); // => true
+```
+
+## See Also
+
+[`splice`](../s-2/splice.md).

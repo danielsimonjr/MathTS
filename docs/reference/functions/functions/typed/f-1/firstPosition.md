@@ -16,3 +16,23 @@ firstPosition<T = unknown, D = undefined>(list: readonly T[], matcher: WolframMa
 
 **See Also:** [`cases`](../c-1/cases.md) · [`countMatches`](../c-4/countMatches.md) · [`deleteCases`](../d-1/deleteCases.md) · [`firstCase`](firstCase.md) · [`position`](../p-3/position.md) · [`positionIndex`](../p-3/positionIndex.md) · [`positionLargest`](../p-3/positionLargest.md) · [`positionSmallest`](../p-3/positionSmallest.md)
 <!-- END GENERATED -->
+
+Path of the first element matching a value.
+
+## Details
+
+- `expr` — Nested array.
+- `pattern` — Value to find.
+- Returns the position path.
+
+## Examples
+
+### Basic Examples
+
+```ts
+firstPosition([1, 2, 3], 2); // => [1]
+```
+
+## See Also
+
+[`position`](../p-3/position.md).

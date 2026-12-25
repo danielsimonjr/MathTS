@@ -16,3 +16,21 @@ positionSmallest<T>(list: readonly T[], n?: number | UpToSpec, compare?: (a: T, 
 
 **See Also:** [`cases`](../c-1/cases.md) · [`countMatches`](../c-4/countMatches.md) · [`deleteCases`](../d-1/deleteCases.md) · [`firstCase`](../f-1/firstCase.md) · [`firstPosition`](../f-1/firstPosition.md) · [`position`](position.md) · [`positionIndex`](positionIndex.md) · [`positionLargest`](positionLargest.md)
 <!-- END GENERATED -->
+
+Positions of the smallest elements.
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+
+## Examples
+
+### Basic Examples
+
+```ts
+positionSmallest([3, 1, 2]); // => [1]
+```
+
+## See Also
+
+`positionLargest`.

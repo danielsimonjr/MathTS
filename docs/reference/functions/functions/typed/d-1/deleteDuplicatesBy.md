@@ -16,3 +16,22 @@ deleteDuplicatesBy<T>(list: readonly T[], keyFn: (value: T, index: number) => un
 
 **See Also:** [`gatherBy`](../g/gatherBy.md) · [`groupBy`](../g/groupBy.md) · [`listDeleteElements`](../l-3/listDeleteElements.md) · [`sequenceReplace`](../s-1/sequenceReplace.md) · [`sequenceSplit`](../s-1/sequenceSplit.md)
 <!-- END GENERATED -->
+
+Drop elements whose key repeats (Wolfram `DeleteDuplicatesBy`).
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `key` — Key function.
+
+## Examples
+
+### Basic Examples
+
+```ts
+deleteDuplicatesBy([1, 1, 2], (x) => x); // => [1, 2]
+```
+
+## See Also
+
+`uniqueValues` sorts.

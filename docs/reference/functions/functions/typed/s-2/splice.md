@@ -16,3 +16,21 @@ splice<T>(items: readonly T[]): SpliceValue<T>
 
 **See Also:** [`exprHead`](../e-2/exprHead.md) · [`isNothing`](../i-1/isNothing.md) · [`isNumericArray`](../i-1/isNumericArray.md) · [`isSplice`](../i-1/isSplice.md) · [`isThreaded`](../i-1/isThreaded.md) · [`isUpTo`](../i-1/isUpTo.md) · [`list`](../l-3/list.md) · [`numericArray`](../n-2/numericArray.md)
 <!-- END GENERATED -->
+
+Wrap a list so it expands inline where a list is built (Wolfram `Splice`).
+
+## Details
+
+- [`list`](../l-3/list.md) — Elements to expand.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isSplice(splice([1])); // => true
+```
+
+## See Also
+
+`isNothing` removes parts.

@@ -16,3 +16,22 @@ subsetPosition(list: readonly unknown[], pattern: readonly ListPattern[], option
 
 **See Also:** [`subsetCases`](subsetCases.md) · [`subsetCount`](subsetCount.md) · [`subsetReplace`](subsetReplace.md)
 <!-- END GENERATED -->
+
+Start positions of subsequence matches.
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `pattern` — Subsequence pattern.
+
+## Examples
+
+### Basic Examples
+
+```ts
+subsetPosition([1, 2], [1]); // => [[0]]
+```
+
+## See Also
+
+`subsetCases`.

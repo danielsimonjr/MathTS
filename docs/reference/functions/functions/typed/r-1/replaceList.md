@@ -18,3 +18,24 @@ replaceList<R>(expr: unknown, rules: PatternRule<R> | readonly PatternRule<R>[],
 
 **See Also:** [`blank`](../b-2/blank.md) · [`blankNullSequence`](../b-2/blankNullSequence.md) · [`blankSequence`](../b-2/blankSequence.md) · [`isPatternWildcard`](../i-1/isPatternWildcard.md) · [`memberQ`](../m-1/memberQ.md) · [`noneMatch`](../n-1/noneMatch.md)
 <!-- END GENERATED -->
+
+Apply rules to an expression in every possible way, one result per match (Wolfram `ReplaceList`).
+
+## Details
+
+- `expr` — Expression to rewrite.
+- `rules` — One `[pattern, replacement]` rule or an array of rules.
+- `maxResults` — Result cap (default unlimited).
+- One rule's matches sort by wildcard stretch, shortest first; the results of no rule give `[]`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+replaceList([1, 2, 3], [[blankSequence('x'), blankSequence('y')], ({ x, y }) => [x, y]]); // => [[[1], [2, 3]], [[1, 2], [3]]]
+```
+
+## See Also
+
+`sequenceReplace`.

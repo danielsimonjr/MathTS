@@ -19,3 +19,22 @@ subdivide(a: number, b?: number, c?: number): number[]
 
 **See Also:** [`coordinateBoundingBoxArray`](../c-3/coordinateBoundingBoxArray.md) · [`coordinateBoundsArray`](../c-3/coordinateBoundsArray.md) · [`powerRange`](../p-3/powerRange.md) · [`wolframRange`](../w-z/wolframRange.md)
 <!-- END GENERATED -->
+
+Subdivide an interval into equal steps including endpoints (Wolfram `Subdivide`).
+
+## Details
+
+- [`min`](../../../arithmetic/arith-dispatch/m-s/min.md), [`max`](../../../arithmetic/arith-dispatch/m-s/max.md) — Interval endpoints.
+- `n` — Step count (default 1).
+
+## Examples
+
+### Basic Examples
+
+```ts
+subdivide(1, 2); // => [0, 0.5, 1]
+```
+
+## See Also
+
+[`linspace`](../l-3/linspace.md).

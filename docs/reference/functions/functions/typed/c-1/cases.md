@@ -18,3 +18,22 @@ cases<T = unknown>(list: readonly T[], matcher: WolframMatcher<never>, level?: W
 
 **See Also:** [`countMatches`](../c-4/countMatches.md) · [`deleteCases`](../d-1/deleteCases.md) · [`firstCase`](../f-1/firstCase.md) · [`firstPosition`](../f-1/firstPosition.md) · [`position`](../p-3/position.md) · [`positionIndex`](../p-3/positionIndex.md) · [`positionLargest`](../p-3/positionLargest.md) · [`positionSmallest`](../p-3/positionSmallest.md)
 <!-- END GENERATED -->
+
+Elements of a list matching a pattern.
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `pattern` — Value, wildcard, or predicate.
+
+## Examples
+
+### Basic Examples
+
+```ts
+cases([1, 2, 3], (x) => x > 1); // => [2, 3]
+```
+
+## See Also
+
+`selectFirst` and `deleteCases`.

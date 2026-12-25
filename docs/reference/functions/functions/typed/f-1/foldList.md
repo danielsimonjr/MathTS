@@ -18,3 +18,23 @@ foldList(fn: (acc: never, value: never, index: number) => unknown, initOrList: u
 
 **See Also:** [`blockMap`](../b-2/blockMap.md) · [`composeList`](../c-3/composeList.md) · [`mapApply`](../m-1/mapApply.md) · [`mapAt`](../m-1/mapAt.md) · [`mapIndexed`](../m-1/mapIndexed.md) · [`mapThread`](../m-1/mapThread.md) · [`nest`](../n-1/nest.md) · [`nestList`](../n-1/nestList.md)
 <!-- END GENERATED -->
+
+Running fold: the list of accumulated values, starting with `init` (Wolfram `FoldList`).
+
+## Details
+
+- `fn` — Binary accumulator `(acc, x) => next`.
+- `init` — Initial accumulator.
+- [`list`](../l-3/list.md) — Input array.
+
+## Examples
+
+### Basic Examples
+
+```ts
+foldList((a, x) => a + x, 0, [1, 2, 3]); // => [0, 1, 3, 6]
+```
+
+## See Also
+
+`composeList`.

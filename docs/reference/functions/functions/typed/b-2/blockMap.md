@@ -18,3 +18,23 @@ blockMap(fn: (block: never, index: number) => unknown, list: readonly unknown[],
 
 **See Also:** [`composeList`](../c-3/composeList.md) · [`foldList`](../f-1/foldList.md) · [`mapApply`](../m-1/mapApply.md) · [`mapAt`](../m-1/mapAt.md) · [`mapIndexed`](../m-1/mapIndexed.md) · [`mapThread`](../m-1/mapThread.md) · [`nest`](../n-1/nest.md) · [`nestList`](../n-1/nestList.md)
 <!-- END GENERATED -->
+
+Map a function over fixed-size blocks of a list.
+
+## Details
+
+- `fn` — Called with each block (and its index).
+- [`list`](../l-3/list.md) — Input array.
+- `size` — Block size.
+
+## Examples
+
+### Basic Examples
+
+```ts
+blockMap((x, i) => x, [[1], [2]], 1); // => [[[1]], [[2]]]
+```
+
+## See Also
+
+`listPartition`.

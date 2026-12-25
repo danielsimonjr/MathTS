@@ -16,3 +16,23 @@ listSplit<T>(list: readonly T[], sameTest?: (prev: T, curr: T) => boolean): T[][
 
 **See Also:** [`lengthWhile`](lengthWhile.md) · [`listPartition`](listPartition.md) · [`splitBy`](../s-2/splitBy.md) · [`subsequences`](../s-3/subsequences.md) · [`takeDrop`](../t-1/takeDrop.md) · [`takeList`](../t-1/takeList.md) · [`takeWhile`](../t-1/takeWhile.md)
 <!-- END GENERATED -->
+
+Split into runs of equal adjacent elements, or by a binary predicate (Wolfram `Split`).
+
+## Details
+
+- [`list`](list.md) — Input array.
+- `sameTest` — Optional `(prev, curr) => boolean`; defaults to structural equality.
+
+## Examples
+
+### Basic Examples
+
+```ts
+listSplit([1, 1, 2, 2]); // => [[1, 1], [2, 2]]
+listSplit([1, 2, 3, 4]); // => [[1], [2], [3], [4]]
+```
+
+## See Also
+
+`splitBy`.

@@ -21,3 +21,25 @@ reap<T, R = unknown[]>(fn: () => T, tagFilter?: WolframReapTagSpec, combine?: (t
 
 **See Also:** [`exprHead`](../e-2/exprHead.md) · [`isNothing`](../i-1/isNothing.md) · [`isNumericArray`](../i-1/isNumericArray.md) · [`isSplice`](../i-1/isSplice.md) · [`isThreaded`](../i-1/isThreaded.md) · [`isUpTo`](../i-1/isUpTo.md) · [`list`](../l-3/list.md) · [`numericArray`](../n-2/numericArray.md)
 <!-- END GENERATED -->
+
+Run a function and collect everything [`sow`](../s-2/sow.md) emits inside it.
+
+## Details
+
+- `fn` — Function run once; its return value is the first result element.
+- Returns `[fnResult, [collected]]`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+reap(() => {
+  sow(1);
+  sow(2);
+}); // => [undefined, [[1, 2]]]
+```
+
+## See Also
+
+[`sow`](../s-2/sow.md).

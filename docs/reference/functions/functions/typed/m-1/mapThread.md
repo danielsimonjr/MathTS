@@ -16,3 +16,25 @@ mapThread<R = unknown>(fn: (...args: unknown[]) => R, lists: readonly unknown[],
 
 **See Also:** [`blockMap`](../b-2/blockMap.md) · [`composeList`](../c-3/composeList.md) · [`foldList`](../f-1/foldList.md) · [`mapApply`](mapApply.md) · [`mapAt`](mapAt.md) · [`mapIndexed`](mapIndexed.md) · [`nest`](../n-1/nest.md) · [`nestList`](../n-1/nestList.md)
 <!-- END GENERATED -->
+
+Map a function over the columns of a matrix (thread over lists).
+
+## Details
+
+- `fn` — Function over each column.
+- `lists` — Matrix whose rows thread.
+
+## Examples
+
+### Basic Examples
+
+```ts
+mapThread(Math.min, [
+  [1, 5],
+  [2, 3],
+]); // => [1, 3]
+```
+
+## See Also
+
+`mapApply`.

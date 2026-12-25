@@ -18,3 +18,22 @@ subsetReplace<T, R>(list: readonly T[], rules: PatternRule<R> | readonly Pattern
 
 **See Also:** [`subsetCases`](subsetCases.md) · [`subsetCount`](subsetCount.md) · [`subsetPosition`](subsetPosition.md)
 <!-- END GENERATED -->
+
+Replace subsequence matches by rules (Wolfram `SequenceReplace` shape).
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `rules` — `[subsequence, value]` rules.
+
+## Examples
+
+### Basic Examples
+
+```ts
+subsetReplace([1, 2], [[[1], 9]]); // => [9, 2]
+```
+
+## See Also
+
+`sequenceReplace`.

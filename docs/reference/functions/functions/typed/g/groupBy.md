@@ -18,3 +18,23 @@ groupBy<T, K, R = T[]>(list: readonly T[], keyFn: (value: T, index: number) => K
 
 **See Also:** [`deleteDuplicatesBy`](../d-1/deleteDuplicatesBy.md) · [`gatherBy`](gatherBy.md) · [`listDeleteElements`](../l-3/listDeleteElements.md) · [`sequenceReplace`](../s-1/sequenceReplace.md) · [`sequenceSplit`](../s-1/sequenceSplit.md)
 <!-- END GENERATED -->
+
+Group elements by key into a `Map` (Wolfram `GroupBy`).
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `key` — Key function.
+- Returns a `Map` from key to the group elements.
+
+## Examples
+
+### Basic Examples
+
+```ts
+groupBy(['a', 'b'], (x) => x).size; // => 2
+```
+
+## See Also
+
+`gatherBy` returns arrays.

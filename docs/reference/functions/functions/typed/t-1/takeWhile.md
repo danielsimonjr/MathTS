@@ -16,3 +16,22 @@ takeWhile<T>(list: readonly T[], pred: (value: T, index: number) => boolean): T[
 
 **See Also:** [`lengthWhile`](../l-3/lengthWhile.md) · [`listPartition`](../l-3/listPartition.md) · [`listSplit`](../l-3/listSplit.md) · [`splitBy`](../s-2/splitBy.md) · [`subsequences`](../s-3/subsequences.md) · [`takeDrop`](takeDrop.md) · [`takeList`](takeList.md)
 <!-- END GENERATED -->
+
+Leading elements while a predicate holds (Wolfram `TakeWhile`).
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `pred` — Predicate.
+
+## Examples
+
+### Basic Examples
+
+```ts
+takeWhile([1, 2, 5], (x) => x < 2); // => [1]
+```
+
+## See Also
+
+`lengthWhile` counts instead.

@@ -16,3 +16,26 @@ isThreaded(value: unknown): value is ThreadedValue
 
 **See Also:** [`exprHead`](../e-2/exprHead.md) · [`isNothing`](isNothing.md) · [`isNumericArray`](isNumericArray.md) · [`isSplice`](isSplice.md) · [`isUpTo`](isUpTo.md) · [`list`](../l-3/list.md) · [`numericArray`](../n-2/numericArray.md) · [`reap`](../r-1/reap.md)
 <!-- END GENERATED -->
+
+Whether a value is the [`threaded`](../t-1/threaded.md) sentinel wrapper.
+
+## Details
+
+- [`value`](../../../core/types/t-v/value.md) — Value tested.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isThreaded(
+  threaded([
+    [1, 2],
+    [3, 4],
+  ])
+); // => true
+```
+
+## See Also
+
+[`thread`](../t-1/thread.md).

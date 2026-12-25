@@ -18,3 +18,22 @@ deleteCases<T = unknown>(list: readonly T[], matcher: WolframMatcher<never>, lev
 
 **See Also:** [`cases`](../c-1/cases.md) · [`countMatches`](../c-4/countMatches.md) · [`firstCase`](../f-1/firstCase.md) · [`firstPosition`](../f-1/firstPosition.md) · [`position`](../p-3/position.md) · [`positionIndex`](../p-3/positionIndex.md) · [`positionLargest`](../p-3/positionLargest.md) · [`positionSmallest`](../p-3/positionSmallest.md)
 <!-- END GENERATED -->
+
+Remove elements matching a pattern.
+
+## Details
+
+- [`list`](../l-3/list.md) — Input array.
+- `pattern` — Value, wildcard, or predicate.
+
+## Examples
+
+### Basic Examples
+
+```ts
+deleteCases([1, 2, 3], (x) => x > 2); // => [1, 2]
+```
+
+## See Also
+
+[`cases`](../c-1/cases.md).

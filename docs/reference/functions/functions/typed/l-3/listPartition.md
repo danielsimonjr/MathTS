@@ -16,3 +16,22 @@ listPartition<T, P = T>(list: readonly T[], n: number | UpToSpec, d?: number, op
 
 **See Also:** [`lengthWhile`](lengthWhile.md) · [`listSplit`](listSplit.md) · [`splitBy`](../s-2/splitBy.md) · [`subsequences`](../s-3/subsequences.md) · [`takeDrop`](../t-1/takeDrop.md) · [`takeList`](../t-1/takeList.md) · [`takeWhile`](../t-1/takeWhile.md)
 <!-- END GENERATED -->
+
+Split a list into consecutive blocks of given lengths (Wolfram `TakeList` shape).
+
+## Details
+
+- [`list`](list.md) — Input array.
+- `lengths` — Block length list.
+
+## Examples
+
+### Basic Examples
+
+```ts
+listPartition([1, 2, 3, 4], 2); // => [[1, 2], [3, 4]]
+```
+
+## See Also
+
+`takeList` takes from the front.
