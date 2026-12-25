@@ -9,6 +9,92 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
 
 ## 🔜 Active / Pending (top of queue — reconciled 2026-07-09 against the live tree)
 
+- [x] 2026-12-25 · #3020 wave 7, expression lane merge 8 (parallel pages in). Merged
+      `origin/main` (`104e003d0`, the parallel lane's #3095, catching up the workerpool
+      lane's #3093 `1e0796edd` in the same merge) into
+      `docs/function-pages-wave7-expression`. Conflicts: TODO.md (union of rows), the
+      generator (union of the `PUBLIC_API_ONLY_CATEGORIES` duplicate-name JSDoc prose) and
+      the generator test (union of the pair-set comment and the outside-length count
+      reconciled at 6,278 = 6,172 + the 32 expression pages + the 74 parallel pages; the
+      24-listed-workerpool-names and package-root-skip tests of the parallel lane kept
+      whole). The layout allowlist needed no change (0 errors, bucket set already one
+      entry per key; the pre-existing `parallel/workerpool` double entry on main left
+      untouched). `docs/api/API.md` keeps every `reference/functions/` detail link of both
+      parents (distinct-href sets: 6,910 main + 6,869 branch → 6,942 merged, 0 lost; the
+      11 main scalar-tree links renamed `d-r` → `d-s` sit again at the moved paths, each
+      moved page byte-verified for hand-written prose after `<!-- END GENERATED -->`). All
+      24 `parallel/workerpool` detail pages and the parallel pair entries stay; main's
+      `pageHref` (both calling conventions) and `buildPageIndexMap` (nameRecords) stay.
+      Regenerated; bun.lock stays at blob `57f50cd93847030113214cf4a04418e160e25894`.
+      Gates: generator suite 39/39, doc-test 5/5, generator `--check`, API index
+      `--check` (12,435 entries) + 20/20 index tests, layout 0 errors + pin 32/32,
+      `docs:code-check` 0 MUST, prettier clean on every changed tool file.
+
+- [x] 2026-12-25 · #3020 wave 7, expression lane merge 7 (assembly pages in). Merged
+      `origin/main` (`c7b1a97d0`, the wasm lane's #3092) into
+      `docs/function-pages-wave7-expression`. Conflicts: TODO.md (union of rows), the
+      generator (union of the JSDoc pair-list prose — the five expression pairs beside
+      main's assembly, plot, core, gpu and autograd text — and of the
+      `PACKAGE_ROOT_PAGED_CATEGORIES` doc comment, the
+      `selectedFunctions` doctest-scope union keeping both the `expr` package-namespace key
+      and main's bare `wasm` key, and the `resolveUnresolvedRecord` sentence kept beside
+      this branch's duplicate-name paragraph) and the generator test (union of the
+      package-root set pin, main's `resolveUnresolvedRecord` and assembly-name-list tests
+      kept whole, and the outside-length count reconciled at
+      6,204 = 4,486 + 767 + 286 + 143 + 32 + 18 + 73 + 85 + 21 + 5 + 2 + 286). The layout
+      allowlist is main's list plus this branch's entries (`c` path
+      `expression/compiler/c`, `d-s`, `v`, `evaluator` docs path, `node`, `worksheet`,
+      `compiler`, `c-r`); the stale single-path `d-r` entry dropped after check-layout
+      named it (dropped in the follow-up commit after the merge head). `docs/api/API.md` keeps every `reference/functions/` detail link of both
+      parents (distinct-href set: 6,593 branch + 6,837 main → 6,869 merged, 0 lost; the 11
+      main scalar-tree links renamed `d-r` → `d-s` sit again at the moved paths, each moved
+      page byte-equal in hand-written prose to main's). Regenerated; bun.lock stays at blob
+      `57f50cd93847030113214cf4a04418e160e25894`. Gates: generator suite 37/37, doc-test
+      5/5, generator `--check`, API index `--check` (12,435 entries), layout 0 errors +
+      pin 32/32, `docs:code-check` 0 MUST, prettier clean on the changed tool files.
+
+- [x] 2026-12-25 · #3020 wave 7, expression lane merge 5 (autograd pages in). Merged
+      `origin/main` (`fcf714d29`, the autograd lane's #3090) into
+      `docs/function-pages-wave7-expression`. Conflicts: TODO.md (union of rows), the
+      generator (union of the JSDoc pair lists, `CATEGORIES` — the `autograd/(root)` pair
+      joins the five expression pairs — and the `PACKAGE_ROOT_PAGED_CATEGORIES` doc
+      comment) and the generator test (union of the package-root set pin, main's autograd
+      two-pass test kept whole, and the outside-length count reconciled at
+      5,895 = 5,890 + the 5 autograd pages). `docs/api/API.md` keeps every
+      `reference/functions/` detail link of both parents (row-level comparison: 10,394
+      on main → 10,435 merged, 0 lost; the 22 main links whose names moved sit again at
+      the moved `d-s` paths; 0 lost from the branch) with the 5 autograd rows linking
+      their autograd detail pages. Regenerated; bun.lock stays at blob
+      `57f50cd93847030113214cf4a04418e160e25894`. Gates: generator suite 33/33,
+      doc-test 5/5, generator `--check`, API index `--check` (12,435 entries), layout
+      0 errors (allowlist needed no change), `docs:code-check` 0 MUST, prettier clean.
+- [x] 2026-12-25 · #3020 wave 7, expression lane merge 4 (matrix pages in). Merged
+      `origin/main` (`d8acc34fa`, the matrix lane's #3089) into
+      `docs/function-pages-wave7-expression`. Conflicts: TODO.md (union of rows),
+      the generator (union of the JSDoc pair lists and of
+      `PACKAGE_ROOT_PAGED_CATEGORIES` — the four matrix pairs join the five
+      expression pairs) and the generator test (union of the count map, the
+      package-root set pin and the outside-length count at 5,890). Regenerated
+      with `node tools/function-pages/generate-function-pages.mjs` +
+      `node tools/generate-public-api-index.mjs`; bun.lock stays at blob
+      `57f50cd93847030113214cf4a04418e160e25894`. Gates: generator suite 32/32,
+      doc-test 5/5, generator `--check`, API index `--check` (12,435 entries),
+      layout 0 errors + allowlist pin 32/32 (no allowlist change needed),
+      `docs:code-check` 0 MUST, prettier clean. Every `reference/functions/`
+      detail link on origin/main is in the merged index (6,538 distinct; the 11
+      `d-r` links sit again at the moved `d-s` paths), plus this branch's
+      expression links.
+- [x] 2026-12-25 · #3020 wave 7, expression layout-gate fix. Only
+      `tools/test/layout-allowlist.json` changed: a new `d-s` entry documents
+      the two paths the checker named (`docs/reference/functions/expression/scalar-tree/d-s`,
+      `docs/reference/functions/gpu/(root)/d-s`), joined by the wave 7 merge under
+      one key. Reason text follows the other letter-bucket entries; no directory
+      renamed, no page content changed. Verified: `node tools/test/check-layout.mjs`
+      0 errors, `node --test tools/test/check-layout.test.mjs` 32/32,
+      `bun.lock` still blob `57f50cd93847030113214cf4a04418e160e25894`. Commit
+      `75174af7e` pushed to `docs/function-pages-wave7-expression` (no PR, no
+      rebase, per brief). Fragment: `changelog-fragments/2026-12-25-function-pages-wave7-d-s-allowlist.md`.
+- [x] 2026-12-25 · #3020 wave 7, expression pages. 32 hand-written pages for the public function and type-guard names of `@danielsimonjr/mathts-expression` whose only surface is the package root (`expression/compiler` 1: `compile`; `expression/evaluator` 4: `compileExpression`, `compileExpressionWithDeps`, `resolveMode`, `reviveFunctionDefinition`; `expression/node` 12; `expression/scalar-tree` +14 package-root names; `expression/worksheet` 1: `vectorize`), under `docs/reference/functions/expression/` with the scalar-tree bucket moving `d-r` → `d-s` (25 pages). The generator gains the five expression pairs in `CATEGORIES` + `PACKAGE_ROOT_PAGED_CATEGORIES` and the duplicate-name rule: a package-root record whose name another package's functions-export page already documents is skipped (the `evaluate`/`parse` shapes), pinned by a unit test. Every `// =>` value computed against the built packages; doc-test at 1e-12. Gates: doc-test 5/5, generator suite 28/28, `generate-function-pages --check`, API index `--check` (12,435 entries), layout 0 errors + pin 32/32, `docs:code-check` 0 MUST, cast budget 0, prettier clean, oxlint 0, exactcase bad links 0, allowpaths dropped 0.
 - [x] 2026-12-25 · #3020 wave 7 parallel merge 7 with origin/main (`c7b1a97d0`, the wasm wave, PR #3092). Union merge of the assembly pages onto the parallel branch: `CATEGORIES` holds the four parallel pairs beside the five assembly pairs, `PACKAGE_ROOT_PAGED_CATEGORIES` holds all lane pairs, and main's `PACKAGE_ROOT_PAGED_NAMES_FILE` gate, `resolveUnresolvedRecord` and its tests, the docs-only runner pin and its run-docs-only-runner test stay; the branch keeps its four parallel pairs, `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES`, `autograd/(root)`, main's two-pass `selectedFunctions`, listed-name gate, `pagePairIndex` gate and prose-carry `writePage`. The outside-count pin unites both lanes' additions: 6,246 (6,172 on main + the 74 parallel pages). The layout-allowlist merge had duplicated 86 keys (both lanes re-added them at different positions); deduped to one entry per key with the union of paths (the branch's `parallel/(root)/r`, `parallel/operations/p-1` and `p-2` paths kept, 818 paths vs the 818-path union of both parents, 0 lost) and the layout pin passes again (32/32). `docs/api/API.md` keeps every detail link of both parents (6,837 main links preserved, 0 lost, row-level comparison; +73 parallel links). bun.lock stays at blob `57f50cd93847030113214cf4a04418e160e25894`. Gates: page generator `--check`, generator suite 36/36, doc-test 5/5, API index `--check` (12,435 entries) and 20/20 tests, layout 0 errors, `docs:code-check` 0 MUST, prettier clean on every changed tools file.
 - [x] 2026-12-25 · #3020 wave 7 parallel merge 8 with origin/main (`1e0796edd`, the workerpool prose, PR #3093). Union merge: the 24 `parallel/workerpool` detail pages and the index take main's side — hand-written prose after <!-- END GENERATED --> survives regeneration unchanged on all 25 pages (0 pages generated-only). The branch keeps its four parallel pairs beside `parallel/workerpool` in `PACKAGE_ROOT_PAGED_CATEGORIES`, its layout-allowlist entries for `parallel/(root)`, `parallel/operations`, `parallel/strategies` and their letter buckets, and the backslash-escape fixes; the `workerpool` allowlist reason unites both sides' texts. TODO.md keeps both lanes' wave-7 rows (union, 3 marker lines removed). The API-index generator test's count object had duplicated the `parallel/workerpool` key at the merge (same value 24 both sides); de-duplicated to one entry. docs/api/API.md is unchanged by the merge (the branch links main already had; 0 of main's 6,861 unique reference/functions targets lost, row-level subset comparison). CHANGELOG.md identical to origin/main; bun.lock stays at blob `57f50cd93847030113214cf4a04418e160e25894`. Gates: page generator `--check`, generator suite 38/38, doc-test 5/5, API index `--check` (12,435 entries) and 20/20 tests, layout 0 errors (allowlist needed no change), `docs:code-check` 0 MUST, prettier clean on every changed tools file. Merge commit `939544d9d`.
 - [x] 2026-12-25 · #3020 wave 7 parallel merge 7 with origin/main (`c7b1a97d0`, the wasm wave, PR #3092). Union merge of the assembly pages onto the parallel branch: `CATEGORIES` holds the four parallel pairs beside the five assembly pairs, `PACKAGE_ROOT_PAGED_CATEGORIES` holds all lane pairs, and main's `PACKAGE_ROOT_PAGED_NAMES_FILE` gate, `resolveUnresolvedRecord` and its tests, the docs-only runner pin and its run-docs-only-runner test stay; the branch keeps its four parallel pairs, `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES`, `autograd/(root)`, main's two-pass `selectedFunctions`, listed-name gate, `pagePairIndex` gate and prose-carry `writePage`. The outside-count pin unites both lanes' additions: 6,246 (6,172 on main + the 74 parallel pages). The layout-allowlist merge had duplicated 86 keys (both lanes re-added them at different positions); deduped to one entry per key with the union of paths (the branch's `parallel/(root)/r`, `parallel/operations/p-1` and `p-2` paths kept, 818 paths vs the 818-path union of both parents, 0 lost) and the layout pin passes again (32/32). `docs/api/API.md` keeps every detail link of both parents (6,837 main links preserved, 0 lost, row-level comparison; +73 parallel links). bun.lock stays at blob `57f50cd93847030113214cf4a04418e160e25894`. Gates: page generator `--check`, generator suite 36/36, doc-test 5/5, API index `--check` (12,435 entries) and 20/20 tests, layout 0 errors, `docs:code-check` 0 MUST, prettier clean on every changed tools file.

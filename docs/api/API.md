@@ -4712,17 +4712,17 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 
 ### scalar-tree (11)
 
-- [`defineScalarOperator`](../reference/functions/expression/scalar-tree/d-r/defineScalarOperator.md) · function · `(definition: ScalarOperatorDefinition): ScalarOperatorHandle`
-- [`getScalarBinaryOperator`](../reference/functions/expression/scalar-tree/d-r/getScalarBinaryOperator.md) · function · `(name: string): ScalarBinaryOperatorSpec | undefined`
-- [`getScalarNaryOperator`](../reference/functions/expression/scalar-tree/d-r/getScalarNaryOperator.md) · function · `(name: string): ScalarNaryOperatorSpec | undefined`
-- [`getScalarOperator`](../reference/functions/expression/scalar-tree/d-r/getScalarOperator.md) · function · `(name: string): ScalarOperatorSpec | undefined`
-- [`getScalarUnaryOperator`](../reference/functions/expression/scalar-tree/d-r/getScalarUnaryOperator.md) · function · `(name: string): ScalarUnaryOperatorSpec | undefined`
-- [`hasScalarBinaryOperator`](../reference/functions/expression/scalar-tree/d-r/hasScalarBinaryOperator.md) · type-guard · `(name: string): name is ScalarBinaryOperatorName | CustomScalarOperatorName`
-- [`hasScalarNaryOperator`](../reference/functions/expression/scalar-tree/d-r/hasScalarNaryOperator.md) · type-guard · `(name: string): name is ScalarNaryOperatorName | CustomScalarOperatorName`
-- [`hasScalarUnaryOperator`](../reference/functions/expression/scalar-tree/d-r/hasScalarUnaryOperator.md) · type-guard · `(name: string): name is ScalarUnaryOperatorName | CustomScalarOperatorName`
-- [`isCustomScalarOperator`](../reference/functions/expression/scalar-tree/d-r/isCustomScalarOperator.md) · type-guard · `(name: string): name is CustomScalarOperatorName`
-- [`listCustomScalarOperators`](../reference/functions/expression/scalar-tree/d-r/listCustomScalarOperators.md) · function · `(): readonly string[]`
-- [`removeScalarOperator`](../reference/functions/expression/scalar-tree/d-r/removeScalarOperator.md) · function · `(name: string): boolean`
+- [`defineScalarOperator`](../reference/functions/expression/scalar-tree/d-s/defineScalarOperator.md) · function · `(definition: ScalarOperatorDefinition): ScalarOperatorHandle`
+- [`getScalarBinaryOperator`](../reference/functions/expression/scalar-tree/d-s/getScalarBinaryOperator.md) · function · `(name: string): ScalarBinaryOperatorSpec | undefined`
+- [`getScalarNaryOperator`](../reference/functions/expression/scalar-tree/d-s/getScalarNaryOperator.md) · function · `(name: string): ScalarNaryOperatorSpec | undefined`
+- [`getScalarOperator`](../reference/functions/expression/scalar-tree/d-s/getScalarOperator.md) · function · `(name: string): ScalarOperatorSpec | undefined`
+- [`getScalarUnaryOperator`](../reference/functions/expression/scalar-tree/d-s/getScalarUnaryOperator.md) · function · `(name: string): ScalarUnaryOperatorSpec | undefined`
+- [`hasScalarBinaryOperator`](../reference/functions/expression/scalar-tree/d-s/hasScalarBinaryOperator.md) · type-guard · `(name: string): name is ScalarBinaryOperatorName | CustomScalarOperatorName`
+- [`hasScalarNaryOperator`](../reference/functions/expression/scalar-tree/d-s/hasScalarNaryOperator.md) · type-guard · `(name: string): name is ScalarNaryOperatorName | CustomScalarOperatorName`
+- [`hasScalarUnaryOperator`](../reference/functions/expression/scalar-tree/d-s/hasScalarUnaryOperator.md) · type-guard · `(name: string): name is ScalarUnaryOperatorName | CustomScalarOperatorName`
+- [`isCustomScalarOperator`](../reference/functions/expression/scalar-tree/d-s/isCustomScalarOperator.md) · type-guard · `(name: string): name is CustomScalarOperatorName`
+- [`listCustomScalarOperators`](../reference/functions/expression/scalar-tree/d-s/listCustomScalarOperators.md) · function · `(): readonly string[]`
+- [`removeScalarOperator`](../reference/functions/expression/scalar-tree/d-s/removeScalarOperator.md) · function · `(name: string): boolean`
 
 ### shapes (38)
 
@@ -6215,7 +6215,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 ### support (29)
 
 - [`chain`](functions.md) · alias
-- [`compile`](functions.md) · alias · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
+- [`compile`](../reference/functions/expression/compiler/c/compile.md) · alias · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
 - [`compileExpr`](../reference/functions/functions/support/c-w/compileExpr.md) · function · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
 - [`config`](../reference/functions/functions/support/c-w/config.md) · function · `(options?: PublicConfigOptions): ConfigOptions & { deterministic: boolean }`
 - [`evaluate`](../reference/functions/functions/support/c-w/evaluate.md) · function · `(expr: string, scope?: Record<string, unknown> | Scope, options?: PhysicsEvaluateOptions): number`
@@ -8350,7 +8350,7 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 
 ### compiler (1)
 
-- [`compile`](expression.md) · function · `(node: MathNode, mathScope: Record<string, unknown>): CompiledExpression`
+- [`compile`](../reference/functions/expression/compiler/c/compile.md) · function · `(node: MathNode, mathScope: Record<string, unknown>): CompiledExpression`
 
 ### embeddedDocs (2)
 
@@ -8359,14 +8359,14 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 
 ### evaluator (8)
 
-- [`compileExpression`](expression.md) · function · `(expr: string, options?: EvaluateOptions): CallableCompiledExpression`
-- [`compileExpressionWithDeps`](expression.md) · function · `(parseFn: (expr: string) => MathNode, mathScope: Record<string, unknown>, expr: string, options?: EvaluateOptions): CompiledExpression`
+- [`compileExpression`](../reference/functions/expression/evaluator/c-r/compileExpression.md) · function · `(expr: string, options?: EvaluateOptions): CallableCompiledExpression`
+- [`compileExpressionWithDeps`](../reference/functions/expression/evaluator/c-r/compileExpressionWithDeps.md) · function · `(parseFn: (expr: string) => MathNode, mathScope: Record<string, unknown>, expr: string, options?: EvaluateOptions): CompiledExpression`
 - [`defaultMathScope`](expression.md) · constant
 - [`evaluate`](../reference/functions/functions/support/c-w/evaluate.md) · function · `(expr: string, scope?: Record<string, unknown> | Scope, options?: EvaluateOptions): unknown`
 - [`parse`](../reference/functions/functions/support/c-w/parse.md) · function · `(expr: string, options?: ParseOptions): MathNode`
-- [`resolveMode`](expression.md) · function · `(options?: EvaluateOptions): PolicyMode`
+- [`resolveMode`](../reference/functions/expression/evaluator/c-r/resolveMode.md) · function · `(options?: EvaluateOptions): PolicyMode`
 - [`ResultSet`](expression.md) · class · `new (entries?: unknown[])`
-- [`reviveFunctionDefinition`](expression.md) · function · `(parseFn: (expr: string) => MathNode, mathScope: Record<string, unknown>, source: string, scope: Record<string, unknown> | Scope): unknown`
+- [`reviveFunctionDefinition`](../reference/functions/expression/evaluator/c-r/reviveFunctionDefinition.md) · function · `(parseFn: (expr: string) => MathNode, mathScope: Record<string, unknown>, source: string, scope: Record<string, unknown> | Scope): unknown`
 
 ### node (29)
 
@@ -8376,18 +8376,18 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 - [`BlockNode`](expression.md) · class · `new (blocks: Array<{ node: MathNode; visible?: boolean; }>): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { ge...`
 - [`ConditionalNode`](expression.md) · class · `new (condition: MathNode, trueExpr: MathNode, falseExpr: MathNode): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): C...`
 - [`ConstantNode`](expression.md) · class · `new (value: unknown): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; value: unknown; get type(): string; get isConstantNode(): boolean; _compile(_math: Reco...`
-- [`escapeMathML`](expression.md) · function · `(s: string): string`
+- [`escapeMathML`](../reference/functions/expression/node/e-w/escapeMathML.md) · function · `(s: string): string`
 - [`FunctionAssignmentNode`](expression.md) · class · `new (name: string, params: string[] | ParamWithType[], expr: MathNode): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unk...`
 - [`FunctionNode`](expression.md) · class · `new (fn: MathNode | string, args: MathNode[], optional?: boolean): { _ifNode(node: unknown): { get type(): string; get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile...`
-- [`getAssociativity`](expression.md) · function · `(_node: unknown, parenthesis: string | undefined): 'left' | 'right' | null`
-- [`getOperator`](expression.md) · function · `(fn: string): string | null`
-- [`getPrecedence`](expression.md) · function · `(_node: unknown, parenthesis?: string, implicit?: string, parent?: unknown): number | null`
-- [`getStringSubset`](expression.md) · function · `(str: string, index: IndexLike, invalidIndexMessage?: string): string`
+- [`getAssociativity`](../reference/functions/expression/node/e-w/getAssociativity.md) · function · `(_node: unknown, parenthesis: string | undefined): 'left' | 'right' | null`
+- [`getOperator`](../reference/functions/expression/node/e-w/getOperator.md) · function · `(fn: string): string | null`
+- [`getPrecedence`](../reference/functions/expression/node/e-w/getPrecedence.md) · function · `(_node: unknown, parenthesis?: string, implicit?: string, parent?: unknown): number | null`
+- [`getStringSubset`](../reference/functions/expression/node/e-w/getStringSubset.md) · function · `(str: string, index: IndexLike, invalidIndexMessage?: string): string`
 - [`IndexNode`](expression.md) · class · `new (dimensions: MathNode[], dotNotation?: boolean): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { get type()...`
-- [`isAssociativeWith`](expression.md) · function · `(nodeA: unknown, nodeB: unknown, parenthesis: string | undefined): boolean | null`
-- [`isWorksheetNode`](expression.md) · type-guard · `(node: unknown): node is MathNode & WorksheetNodeShape`
-- [`mathMLDocument`](expression.md) · function · `(node: { toMathML(): string; }): string`
-- [`mathMLError`](expression.md) · function · `(src: string): string`
+- [`isAssociativeWith`](../reference/functions/expression/node/e-w/isAssociativeWith.md) · function · `(nodeA: unknown, nodeB: unknown, parenthesis: string | undefined): boolean | null`
+- [`isWorksheetNode`](../reference/functions/expression/node/e-w/isWorksheetNode.md) · type-guard · `(node: unknown): node is MathNode & WorksheetNodeShape`
+- [`mathMLDocument`](../reference/functions/expression/node/e-w/mathMLDocument.md) · function · `(node: { toMathML(): string; }): string`
+- [`mathMLError`](../reference/functions/expression/node/e-w/mathMLError.md) · function · `(src: string): string`
 - [`Node`](expression.md) · class · `new (): { get type(): string; get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _compile(_math: Record<string, unknown>, _argNames: Record<string, boolean>): (sc...`
 - [`ObjectNode`](expression.md) · class · `new (properties?: Record<string, MathNode>): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { get type(): string...`
 - [`OperatorNode`](expression.md) · class · `new (op: string, fn: string, args: MathNode[], implicit?: boolean, isPercentage?: boolean): { toMarkdown(options?: { inline?: boolean; } & StringOptions): string; toDOT(options?: { name?: string; }...`
@@ -8395,10 +8395,10 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 - [`properties`](expression.md) · constant
 - [`RangeNode`](expression.md) · class · `new (start: MathNode, end: MathNode, step?: MathNode | null): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): Compile...`
 - [`RelationalNode`](expression.md) · class · `new (conditionals: string[], params: MathNode[]): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { get type(): s...`
-- [`setStringSubset`](expression.md) · function · `(str: string, index: IndexLike, replacement: string, defaultValue?: string): string`
+- [`setStringSubset`](../reference/functions/expression/node/e-w/setStringSubset.md) · function · `(str: string, index: IndexLike, replacement: string, defaultValue?: string): string`
 - [`SymbolNode`](expression.md) · class · `new (name: string): { get isNode(): boolean; evaluate(scope?: Record<string, unknown>): unknown; compile(): CompiledExpression; _ifNode(node: unknown): { get type(): string; get isNode(): boolean; evaluate(scope?: Rec...`
-- [`toMathMLSymbol`](expression.md) · function · `(name: string): string`
-- [`worksheetNodeFor`](expression.md) · function · `(Node: new () => MathNode): WorksheetNodeClass`
+- [`toMathMLSymbol`](../reference/functions/expression/node/e-w/toMathMLSymbol.md) · function · `(name: string): string`
+- [`worksheetNodeFor`](../reference/functions/expression/node/e-w/worksheetNodeFor.md) · function · `(Node: new () => MathNode): WorksheetNodeClass`
 
 ### parsing (2)
 
@@ -8411,21 +8411,21 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 
 ### scalar-tree (35)
 
-- [`defineScalarOperator`](../reference/functions/expression/scalar-tree/d-r/defineScalarOperator.md) · function · `(definition: ScalarOperatorDefinition): ScalarOperatorHandle`
-- [`enumerateScalars`](expression.md) · function · `(grammar: ScalarGrammar, budget: EnumerationBudget, signal?: AbortSignalLike): Generator<ScalarNode, EnumerationStop>`
-- [`forEachScalar`](expression.md) · function · `(node: ScalarNode, visit: (n: ScalarNode, depth: number) => void): void`
-- [`getScalarBinaryOperator`](../reference/functions/expression/scalar-tree/d-r/getScalarBinaryOperator.md) · function · `(name: string): ScalarBinaryOperatorSpec | undefined`
-- [`getScalarNaryOperator`](../reference/functions/expression/scalar-tree/d-r/getScalarNaryOperator.md) · function · `(name: string): ScalarNaryOperatorSpec | undefined`
-- [`getScalarOperator`](../reference/functions/expression/scalar-tree/d-r/getScalarOperator.md) · function · `(name: string): ScalarOperatorSpec | undefined`
-- [`getScalarOperatorByBridgeFn`](expression.md) · function · `(fnName: string): ScalarOperatorSpec | undefined`
-- [`getScalarUnaryOperator`](../reference/functions/expression/scalar-tree/d-r/getScalarUnaryOperator.md) · function · `(name: string): ScalarUnaryOperatorSpec | undefined`
-- [`hasScalarBinaryOperator`](../reference/functions/expression/scalar-tree/d-r/hasScalarBinaryOperator.md) · type-guard · `(name: string): name is ScalarBinaryOperatorName | CustomScalarOperatorName`
-- [`hasScalarNaryOperator`](../reference/functions/expression/scalar-tree/d-r/hasScalarNaryOperator.md) · type-guard · `(name: string): name is ScalarNaryOperatorName | CustomScalarOperatorName`
-- [`hasScalarUnaryOperator`](../reference/functions/expression/scalar-tree/d-r/hasScalarUnaryOperator.md) · type-guard · `(name: string): name is ScalarUnaryOperatorName | CustomScalarOperatorName`
-- [`isCustomScalarOperator`](../reference/functions/expression/scalar-tree/d-r/isCustomScalarOperator.md) · type-guard · `(name: string): name is CustomScalarOperatorName`
-- [`listCustomScalarOperators`](../reference/functions/expression/scalar-tree/d-r/listCustomScalarOperators.md) · function · `(): readonly string[]`
-- [`mapScalar`](expression.md) · function · `(node: ScalarNode, fn: (n: ScalarNode) => ScalarNode): ScalarNode`
-- [`removeScalarOperator`](../reference/functions/expression/scalar-tree/d-r/removeScalarOperator.md) · function · `(name: string): boolean`
+- [`defineScalarOperator`](../reference/functions/expression/scalar-tree/d-s/defineScalarOperator.md) · function · `(definition: ScalarOperatorDefinition): ScalarOperatorHandle`
+- [`enumerateScalars`](../reference/functions/expression/scalar-tree/d-s/enumerateScalars.md) · function · `(grammar: ScalarGrammar, budget: EnumerationBudget, signal?: AbortSignalLike): Generator<ScalarNode, EnumerationStop>`
+- [`forEachScalar`](../reference/functions/expression/scalar-tree/d-s/forEachScalar.md) · function · `(node: ScalarNode, visit: (n: ScalarNode, depth: number) => void): void`
+- [`getScalarBinaryOperator`](../reference/functions/expression/scalar-tree/d-s/getScalarBinaryOperator.md) · function · `(name: string): ScalarBinaryOperatorSpec | undefined`
+- [`getScalarNaryOperator`](../reference/functions/expression/scalar-tree/d-s/getScalarNaryOperator.md) · function · `(name: string): ScalarNaryOperatorSpec | undefined`
+- [`getScalarOperator`](../reference/functions/expression/scalar-tree/d-s/getScalarOperator.md) · function · `(name: string): ScalarOperatorSpec | undefined`
+- [`getScalarOperatorByBridgeFn`](../reference/functions/expression/scalar-tree/d-s/getScalarOperatorByBridgeFn.md) · function · `(fnName: string): ScalarOperatorSpec | undefined`
+- [`getScalarUnaryOperator`](../reference/functions/expression/scalar-tree/d-s/getScalarUnaryOperator.md) · function · `(name: string): ScalarUnaryOperatorSpec | undefined`
+- [`hasScalarBinaryOperator`](../reference/functions/expression/scalar-tree/d-s/hasScalarBinaryOperator.md) · type-guard · `(name: string): name is ScalarBinaryOperatorName | CustomScalarOperatorName`
+- [`hasScalarNaryOperator`](../reference/functions/expression/scalar-tree/d-s/hasScalarNaryOperator.md) · type-guard · `(name: string): name is ScalarNaryOperatorName | CustomScalarOperatorName`
+- [`hasScalarUnaryOperator`](../reference/functions/expression/scalar-tree/d-s/hasScalarUnaryOperator.md) · type-guard · `(name: string): name is ScalarUnaryOperatorName | CustomScalarOperatorName`
+- [`isCustomScalarOperator`](../reference/functions/expression/scalar-tree/d-s/isCustomScalarOperator.md) · type-guard · `(name: string): name is CustomScalarOperatorName`
+- [`listCustomScalarOperators`](../reference/functions/expression/scalar-tree/d-s/listCustomScalarOperators.md) · function · `(): readonly string[]`
+- [`mapScalar`](../reference/functions/expression/scalar-tree/d-s/mapScalar.md) · function · `(node: ScalarNode, fn: (n: ScalarNode) => ScalarNode): ScalarNode`
+- [`removeScalarOperator`](../reference/functions/expression/scalar-tree/d-s/removeScalarOperator.md) · function · `(name: string): boolean`
 - [`SCALAR_BINARY_OPERATOR_NAMES`](expression.md) · constant
 - [`SCALAR_BINARY_OPERATORS`](expression.md) · constant
 - [`SCALAR_FUNCTION_LOWERING`](expression.md) · constant
@@ -8436,22 +8436,22 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 - [`SCALAR_UNARY_OPERATOR_NAMES`](expression.md) · constant
 - [`SCALAR_UNARY_OPERATORS`](expression.md) · constant
 - [`ScalarBuildError`](expression.md) · class · `new (message: string)`
-- [`scalarCanonical`](expression.md) · function · `(node: ScalarNode): ScalarNode`
-- [`scalarCanonicalKey`](expression.md) · function · `(node: ScalarNode): string`
-- [`scalarComplexity`](expression.md) · function · `(node: ScalarNode, weights?: ScalarComplexityWeights): number`
-- [`scalarDepth`](expression.md) · function · `(node: ScalarNode): number`
-- [`scalarEquals`](expression.md) · function · `(a: ScalarNode, b: ScalarNode): boolean`
-- [`scalarGrammarAccepts`](expression.md) · function · `(grammar: ScalarGrammar, node: ScalarNode, effectiveMaxSize?: number): boolean`
-- [`scalarSize`](expression.md) · function · `(node: ScalarNode): number`
-- [`scalarSymbols`](expression.md) · function · `(node: ScalarNode): readonly string[]`
-- [`scalarTuple`](expression.md) · function · `(parts: readonly ScalarNode[]): ScalarNode`
-- [`scalarTupleParts`](expression.md) · function · `(node: ScalarNode): readonly ScalarNode[] | undefined`
+- [`scalarCanonical`](../reference/functions/expression/scalar-tree/d-s/scalarCanonical.md) · function · `(node: ScalarNode): ScalarNode`
+- [`scalarCanonicalKey`](../reference/functions/expression/scalar-tree/d-s/scalarCanonicalKey.md) · function · `(node: ScalarNode): string`
+- [`scalarComplexity`](../reference/functions/expression/scalar-tree/d-s/scalarComplexity.md) · function · `(node: ScalarNode, weights?: ScalarComplexityWeights): number`
+- [`scalarDepth`](../reference/functions/expression/scalar-tree/d-s/scalarDepth.md) · function · `(node: ScalarNode): number`
+- [`scalarEquals`](../reference/functions/expression/scalar-tree/d-s/scalarEquals.md) · function · `(a: ScalarNode, b: ScalarNode): boolean`
+- [`scalarGrammarAccepts`](../reference/functions/expression/scalar-tree/d-s/scalarGrammarAccepts.md) · function · `(grammar: ScalarGrammar, node: ScalarNode, effectiveMaxSize?: number): boolean`
+- [`scalarSize`](../reference/functions/expression/scalar-tree/d-s/scalarSize.md) · function · `(node: ScalarNode): number`
+- [`scalarSymbols`](../reference/functions/expression/scalar-tree/d-s/scalarSymbols.md) · function · `(node: ScalarNode): readonly string[]`
+- [`scalarTuple`](../reference/functions/expression/scalar-tree/d-s/scalarTuple.md) · function · `(parts: readonly ScalarNode[]): ScalarNode`
+- [`scalarTupleParts`](../reference/functions/expression/scalar-tree/d-s/scalarTupleParts.md) · function · `(node: ScalarNode): readonly ScalarNode[] | undefined`
 
 ### worksheet (5)
 
 - [`DEFAULT_SYSTEM_VARIABLES`](expression.md) · constant
 - [`RangeVariable`](expression.md) · class · `new (start: unknown, end: unknown, next: unknown, math: Record<string, unknown>)`
-- [`vectorize`](expression.md) · function · `<T, R>(fn: (...items: T[]) => R): (...args: unknown[]) => unknown`
+- [`vectorize`](../reference/functions/expression/worksheet/v/vectorize.md) · function · `<T, R>(fn: (...items: T[]) => R): (...args: unknown[]) => unknown`
 - [`Worksheet`](expression.md) · class · `new (options?: WorksheetOptions)`
 - [`WorksheetError`](expression.md) · class · `new (message: string, trace: readonly TraceStep[], cause: unknown)`
 
@@ -8719,7 +8719,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`compareNaturalDependencies`](compat.md) · constant
 - [`compareTextDependencies`](compat.md) · constant
 - [`compatFractionToCoreFraction`](compat.md) · function · `(v: CompatFractionValue): Fraction`
-- [`compile`](compat.md) · function · `(expression: string): CompiledExpressionResult`
+- [`compile`](../reference/functions/expression/compiler/c/compile.md) · function · `(expression: string): CompiledExpressionResult`
 - [`compileDependencies`](compat.md) · constant
 - [`compileExpr`](../reference/functions/functions/support/c-w/compileExpr.md) · alias · `(expression: string, options?: CompatEvaluateOptions): CompiledExpressionResult`
 - [`complex`](../reference/functions/functions/factories/a-c/complex.md) · function · `(coordinates: CompatPolarCoordinates): CompatComplexValue`
@@ -12034,10 +12034,10 @@ Root exports: 7. Excluded here: 19 `create*` DI factories, 0 namespace aggregate
 
 ### (root) (6)
 
-- [`getAssociativity`](parser.md) · function
-- [`getOperator`](parser.md) · function
-- [`getPrecedence`](parser.md) · function
-- [`isAssociativeWith`](parser.md) · function
+- [`getAssociativity`](../reference/functions/expression/node/e-w/getAssociativity.md) · function
+- [`getOperator`](../reference/functions/expression/node/e-w/getOperator.md) · function
+- [`getPrecedence`](../reference/functions/expression/node/e-w/getPrecedence.md) · function
+- [`isAssociativeWith`](../reference/functions/expression/node/e-w/isAssociativeWith.md) · function
 - [`keywords`](parser.md) · constant
 - [`properties`](parser.md) · constant
 
@@ -12059,13 +12059,13 @@ Root exports: 6. Excluded here: 0 `create*` DI factories, 0 namespace aggregates
 
 ### (root) (3)
 
-- [`compileExpression`](evaluator.md) · function
-- [`compileExpressionWithDeps`](evaluator.md) · function
+- [`compileExpression`](../reference/functions/expression/evaluator/c-r/compileExpression.md) · function
+- [`compileExpressionWithDeps`](../reference/functions/expression/evaluator/c-r/compileExpressionWithDeps.md) · function
 - [`createEvaluate`](evaluator.md) · function
 
 ### support (3)
 
-- [`compile`](evaluator.md) · alias · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
+- [`compile`](../reference/functions/expression/compiler/c/compile.md) · alias · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
 - [`evaluate`](../reference/functions/functions/support/c-w/evaluate.md) · function · `(expr: string, scope?: Record<string, unknown> | Scope, options?: PhysicsEvaluateOptions): number`
 - [`parse`](../reference/functions/functions/support/c-w/parse.md) · function · `(expr: string, options?: ParseOptions): activatedFactories.MathNode`
 

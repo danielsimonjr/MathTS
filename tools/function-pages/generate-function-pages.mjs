@@ -68,13 +68,16 @@ const END = '<!-- END GENERATED -->';
  * names the matching list of {@link PACKAGE_ROOT_PAGED_NAMES_FILE} holds, so a wave pages
  * exactly the names its inventory recorded as unlinked.
  *
- * Wave 7 pages the plot categories `charts`, `three` and `render` and the `core` pairs
- * through the package-root surface: the pairs join {@link CATEGORIES} and
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES} together (a pair in that set pages a record's
- * package-root surface). `functions/numeric` gains its two publicly re-exported
- * `create*` names (`createMesh` / `createSpace`, see the listing exception on the
- * {@link selectedFunctions} factory exclusion) without joining that set, because both
- * names are public through a package root that re-exports them.
+ * Wave 7 adds the expression package root pairs: `expression/compiler`,
+ * `expression/evaluator`, `expression/node` and `expression/worksheet` (#3020); the
+ * `expression/scalar-tree` pair is already listed, and its package-root surface joins
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}. Wave 7 pages the plot categories `charts`,
+ * `three` and `render` and the `core` pairs through the package-root surface: the pairs
+ * join {@link CATEGORIES} and {@link PACKAGE_ROOT_PAGED_CATEGORIES} together (a pair in
+ * that set pages a record's package-root surface). `functions/numeric` gains its two
+ * publicly re-exported `create*` names (`createMesh` / `createSpace`, see the listing
+ * exception on the {@link selectedFunctions} factory exclusion) without joining that
+ * set, because both names are public through a package root that re-exports them.
  *
  * Wave 7 also pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
  * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
@@ -195,6 +198,10 @@ export const CATEGORIES = [
   'core/error',
   'core/function-registry',
   'core/typed-function',
+  'expression/compiler',
+  'expression/evaluator',
+  'expression/node',
+  'expression/worksheet',
   'plot/charts',
   'plot/three',
   'plot/render',
@@ -286,7 +293,8 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Wave 7 pages the AssemblyScript package-root
+ * that page would have no link to it. Wave 7 adds the five expression pairs of
+ * `@danielsimonjr/mathts-expression` (#3020), pages the AssemblyScript package-root
  * categories of `@danielsimonjr/mathts-wasm` (#3020): every record of these categories is
  * a package-root export and the public API index lists every paged name in the
  * `## @danielsimonjr/mathts-wasm` section, gated by the committed
@@ -327,9 +335,9 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * categories page, or a functions-export record of another package such as `norm2` of
  * `functions/typed`, or the `initializePool` / `terminatePool` of `arithmetic/arith-dispatch`,
  * which page the same-named parallel `workerpool` records' names from there, so those two
- * parallel records take no page) is skipped. {@link selectedFunctions} does the skip, and the
- * pages root stays name-unique — the invariant the public API index's plain-name fallback
- * (`buildPageIndexMap`) depends on.
+ * parallel records take no page) is skipped. {@link selectedFunctions} does the skip in its
+ * package-root pass, and the pages root stays name-unique — the invariant the public API
+ * index's plain-name fallback (`buildPageIndexMap`) depends on.
  */
 /**
  * The wave-7 plot pairs of {@link PACKAGE_ROOT_PAGED_CATEGORIES}: the package-root surfaces
@@ -344,6 +352,11 @@ export const PLOT_PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
 ]);
 
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'expression/scalar-tree',
+  'expression/compiler',
+  'expression/evaluator',
+  'expression/node',
+  'expression/worksheet',
   'matrix/(root)',
   'matrix/backends',
   'matrix/operations',
@@ -643,6 +656,12 @@ export function pagePairIndex(pagesRoot = PAGES_ROOT) {
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
  * pair is the precedent).
+ *
+ * A package-root-paged record whose name a functions-export record of another package already
+ * pages gets no page: the public API index already links that name to the functions-export
+ * page (the `evaluate` and `parse` rows of the `@danielsimonjr/mathts-expression` section),
+ * so a second page would be an unlinked duplicate. The other record must carry a
+ * `functionsExport` surface, so a record of a category no wave covers never suppresses one.
  *
  * A record the inventory could not place (the AssemblyScript runtime functions of
  * `@danielsimonjr/mathts-wasm`) is resolved first, by {@link resolveUnresolvedRecord}: the

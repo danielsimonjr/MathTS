@@ -194,6 +194,10 @@ const scope = {
   Fraction,
   Tensor,
   typed,
+  // The two package namespaces as objects: a page whose name another package exports
+  // under the same spelling (the `compile` / `parse` pair of expression and functions)
+  // qualifies through it, because a bare name in an example fence reads the last spread.
+  expr,
   wasm, // own key: the assembly pages call wasm.<name> for names a JS package exports too
 };
 
