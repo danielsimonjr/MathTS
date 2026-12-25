@@ -184,7 +184,10 @@ test('selectedFunctions excludes every non-public name of a wave-6 statistics ca
   // A public name of each excluded shape (DI factory, wrapper, special, helper) stays.
   const public_ = ['normrnd', 'corrcoef', 'copulafit', 'mle', 'ksdensity', 'beta', 'lgamma'];
   for (const name of public_) {
-    ok(statistics.some((r) => r.name === name), `${name} stays selected`);
+    ok(
+      statistics.some((r) => r.name === name),
+      `${name} stays selected`
+    );
   }
   // The `(root)` pseudo-category selects nothing: every record of it is a create*
   // DI factory that the api index excludes.
