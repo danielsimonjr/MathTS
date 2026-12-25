@@ -126,7 +126,7 @@ ul { list-style: none; }
 <div class="container">
 <header>
   <h1>MathTS API Index</h1>
-  <p class="nav"><a href="../">Function reference</a> · <a href="${GITHUB}#readme">Getting started</a></p>
+  <p class="nav"><a href="../API.html">MathTS API index</a> · <a href="${GITHUB}#readme">Getting started</a></p>
   <p class="intro">Per-package API reference for the public MathTS packages. Each entry opens the page in the repository, where the export lists and usage notes are kept.</p>
 </header>
 <ul>

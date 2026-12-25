@@ -3,6 +3,13 @@
  * `docs/reference/functions/`) into the static site, and give `generate-landing-site.mjs`
  * the function-name → page-path map it needs to link category entries to those pages.
  *
+ * Only PUBLIC pages land on the site: the caller passes the set of pages the API index
+ * (`docs/api/API.md`) links, and everything else — the maintainer internals — is not
+ * rendered, however much is still committed in the repository. A published category
+ * index drops its list entries for unpublished pages, and a published page keeps the
+ * link text but drops the anchor of a link whose target is not published, so every
+ * relative link the deployed site carries resolves to a published file.
+ *
  * The repository carries no general-purpose Markdown renderer as a dependency, so this
  * module owns a small renderer for exactly the constructs the pages use: ATX headings,
  * paragraphs, unordered and ordered lists, tables, fenced code blocks, inline code, links,
@@ -38,14 +45,17 @@ export function rewriteLink(href) {
   return href.replace(/\.md(#[^]*)?$/, (m, hash) => `.html${hash ?? ''}`);
 }
 
-/** Render inline Markdown: code, links, bold, italic, HTML-escape the rest. */
-export function renderInline(text) {
+/** Render inline Markdown: code, links, bold, italic, HTML-escape the rest.
+ *
+ * `linkFilter` (optional) receives every rewritten link target and returns the target to
+ * keep, or a falsy value to strip the anchor and leave the rendered text behind. */
+export function renderInline(text, linkFilter = null) {
   let out = escapeHtml(text);
   // Code spans first, so a link whose text is `` `name` `` keeps its code styling.
   out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => {
-    const href = rewriteLink(u);
-    return `<a href="${href}">${t}</a>`;
+    const href = linkFilter ? linkFilter(rewriteLink(u)) : rewriteLink(u);
+    return href ? `<a href="${href}">${t}</a>` : `${t}`;
   });
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/(^|[\s(])_([^_]+)_(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
@@ -63,26 +73,31 @@ function splitRow(row) {
 }
 
 /** Render a Markdown table (rows already collected, including any separator row). */
-function renderTable(rows) {
+function renderTable(rows, linkFilter) {
   const header = splitRow(rows[0]);
   let body = rows.slice(1);
   if (body.length && /^[\s:|-]+$/.test(body[0])) body = body.slice(1);
   const thead = `<thead><tr>${header
-    .map((c) => `<th>${renderInline(c)}</th>`)
+    .map((c) => `<th>${renderInline(c, linkFilter)}</th>`)
     .join('')}</tr></thead>`;
   const tbody = `<tbody>${body
     .map(
       (r) =>
         `<tr>${splitRow(r)
-          .map((c) => `<td>${renderInline(c)}</td>`)
+          .map((c) => `<td>${renderInline(c, linkFilter)}</td>`)
           .join('')}</tr>`
     )
     .join('')}</tbody>`;
   return `<table>${thead}${tbody}</table>`;
 }
 
-/** Render a Markdown document to an HTML fragment (no surrounding page shell). */
-export function renderMarkdown(mdText) {
+/**
+ * Render a Markdown document to an HTML fragment (no surrounding page shell).
+ *
+ * `linkFilter` is passed through to {@link renderInline} for every table cell, list item
+ * and paragraph.
+ */
+export function renderMarkdown(mdText, linkFilter = null) {
   const lines = mdText.split('\n');
   const html = [];
   const n = lines.length;
@@ -90,7 +105,7 @@ export function renderMarkdown(mdText) {
   let para = [];
   const closePara = () => {
     if (para.length) {
-      html.push(`<p>${renderInline(para.join(' '))}</p>`);
+      html.push(`<p>${renderInline(para.join(' '), linkFilter)}</p>`);
       para = [];
     }
   };
@@ -128,7 +143,7 @@ export function renderMarkdown(mdText) {
     if (h) {
       closePara();
       const level = h[1].length;
-      html.push(`<h${level}>${renderInline(h[2].trim())}</h${level}>`);
+      html.push(`<h${level}>${renderInline(h[2].trim(), linkFilter)}</h${level}>`);
       i++;
       continue;
     }
@@ -141,7 +156,7 @@ export function renderMarkdown(mdText) {
         rows.push(lines[i]);
         i++;
       }
-      html.push(renderTable(rows));
+      html.push(renderTable(rows, linkFilter));
       continue;
     }
 
@@ -154,7 +169,7 @@ export function renderMarkdown(mdText) {
       while (i < n) {
         const m = lines[i].match(/^\s*([-*+]|\d+\.)\s+(.*)$/);
         if (!m) break;
-        items.push(`<li>${renderInline(m[2].trim())}</li>`);
+        items.push(`<li>${renderInline(m[2].trim(), linkFilter)}</li>`);
         i++;
       }
       html.push(ordered ? `<ol>${items.join('')}</ol>` : `<ul>${items.join('')}</ul>`);
@@ -206,7 +221,24 @@ function relHref(fromDirRel, targetRel) {
   return relative(fromDirRel, targetRel).split(sep).join('/');
 }
 
-/** The category index (nearest ancestor `index.md`) for a page, or null for an index itself. */
+/**
+ * Resolve a link target against the directory that holds the link, within pages-root
+ * relative paths. `../` and `./` segments are normalized; the result may also name a
+ * path ABOVE the pages root (empty leading segments are dropped, so a link out of the
+ * tree resolves to a shorter path such as `functions.md`).
+ */
+function resolveRel(fromRelDir, target) {
+  const parts = fromRelDir === '.' ? [] : fromRelDir.split('/');
+  for (const seg of String(target).split('/')) {
+    if (seg === '.' || seg === '') continue;
+    if (seg === '..') parts.pop();
+    else parts.push(seg);
+  }
+  return parts.join('/');
+}
+
+/**
+ * The category index (nearest ancestor `index.md`) for a page, or null for an index itself. */
 function categoryIndexFor(relPath, fileSet) {
   let dir = dirname(relPath);
   while (dir !== '.') {
@@ -217,6 +249,68 @@ function categoryIndexFor(relPath, fileSet) {
     dir = parent;
   }
   return null;
+}
+
+/**
+ * Expand a published-page set with the ancestor category indexes each published page
+ * needs for its breadcrumb, transitively.
+ *
+ * @param {Set<string>} published pages-root relative `.md` paths to publish
+ * @param {Set<string>} fileSet every page the pages root carries
+ * @returns {Set<string>} the expanded set (the input set is mutated and returned)
+ */
+function withAncestorIndexes(published, fileSet) {
+  for (const rel of [...published]) {
+    let dir = dirname(rel);
+    while (dir !== '.') {
+      const candidate = `${dir}/${INDEX_NAME}`;
+      if (fileSet.has(candidate)) published.add(candidate);
+      dir = dirname(dir);
+    }
+  }
+  return published;
+}
+
+/**
+ * Drop the list entries of a category index whose link target is not published, at
+ * render time (the committed Markdown stays untouched). Generated entries read
+ * `` - [`name`](target.md) ``, with the target relative to the category directory, so
+ * `fromRelDir` is that directory (the page's own path without its file name).
+ */
+function filterIndexEntries(mdText, published, fromRelDir) {
+  return mdText
+    .split('\n')
+    .filter((line) => {
+      const m = line.match(/^- \[`([^`]+)`\]\(([^)\s]+\.md)\)$/);
+      if (!m) return true;
+      return published.has(resolveRel(fromRelDir, m[2]));
+    })
+    .join('\n');
+}
+
+/**
+ * The link filter rendered bodies use: keep in-tree links whose target page is
+ * published, strip the anchor (keep the text) of any other in-tree link, and rewrite the
+ * maintainer-inventory links — anything that resolves to `functions.md` above the pages
+ * root — to the site's public API page.
+ */
+function bodyLinkFilter(htmlDir, published) {
+  const apiHref = relHref(htmlDir, 'API.html');
+  return (href) => {
+    const [target, hash] = href.split('#');
+    const suffix = hash ? `#${hash}` : '';
+    if (!target.endsWith('.html')) return href; // absolute or non-page link
+    // The page-relative target, normalized to a site-root-relative path (which may
+    // escape the pages tree: a link three levels up lands beside `reference/`).
+    const siteRel = resolveRel(htmlDir, target);
+    if (siteRel.startsWith('reference/functions/')) {
+      const mdRel = `${siteRel.slice('reference/functions/'.length).replace(/\.html$/, '')}.md`;
+      return published.has(mdRel) ? href : null;
+    }
+    // A link out of the pages tree: only the maintainer inventory gets a site target.
+    if (/(^|\/)functions\.html$/.test(siteRel)) return `${apiHref}${suffix}`;
+    return null;
+  };
 }
 
 const FUNCTION_PAGE_CSS = `${THEME_CSS}
@@ -237,16 +331,25 @@ th, td { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: le
 th { background: var(--surface); }`;
 
 /**
- * Render every function page to HTML under `<out>/reference/functions/`, replacing that
+ * Render the function pages to HTML under `<out>/reference/functions/`, replacing that
  * folder. Each page links back to the site home and (for a function page) to its category
  * index. Returns a map from function name to its page path relative to `<out>`.
  *
+ * `published` (optional) is the set of pages-root relative `.md` paths the API index
+ * links (public pages). Only those — plus the ancestor category indexes their
+ * breadcrumbs need — are rendered; a published category index drops its entries for
+ * unpublished pages, and a published page strips the anchor of any link into the
+ * unpublished set. Without a set every page is rendered (the maintainer-complete render
+ * the module's own CLI keeps).
+ *
  * @param {string} outDir - The site output directory (the landing site's `--out`).
+ * @param {Set<string>|null} [published] - Pages-root relative `.md` paths to publish.
  * @returns {{ nameToHtml: Map<string, string>, pages: number }}
  */
-export function renderFunctionPages(outDir) {
+export function renderFunctionPages(outDir, published = null) {
   const files = listFunctionPages();
   const fileSet = new Set(files);
+  const rendered = published ? withAncestorIndexes(new Set(published), fileSet) : new Set(files);
   const destRoot = join(outDir, 'reference', 'functions');
   rmSync(destRoot, { recursive: true, force: true });
   mkdirSync(destRoot, { recursive: true });
@@ -255,14 +358,19 @@ export function renderFunctionPages(outDir) {
   let pages = 0;
 
   for (const rel of files) {
+    if (published && !rendered.has(rel)) continue;
     const md = readFileSync(join(PAGES_ROOT, rel), 'utf8');
     const isIndex = basename(rel) === INDEX_NAME;
     const name = basename(rel, '.md');
     const title = (md.match(/^#\s+(.+)$/m) || [])[1]?.trim() ?? name;
-    const body = renderMarkdown(md);
+    const htmlDir = dirname(pageHtmlPath(rel));
+    const linkFilter = bodyLinkFilter(htmlDir, rendered);
+    const body = renderMarkdown(
+      isIndex ? filterIndexEntries(md, rendered, dirname(rel)) : md,
+      linkFilter
+    );
 
     const htmlRel = pageHtmlPath(rel);
-    const htmlDir = dirname(htmlRel);
     const homeHref = relHref(htmlDir, 'index.html');
     const catIndexRel = isIndex ? null : categoryIndexFor(rel, fileSet);
     const catIndexHref = catIndexRel ? relHref(htmlDir, pageHtmlPath(catIndexRel)) : null;

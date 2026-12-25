@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+  existsSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,20 +36,56 @@ function run(script, args) {
   return spawnSync(NODE, [script, ...args], { cwd: REPO, encoding: 'utf8' });
 }
 
-const REFERENCE_TEXT = () => readFileSync(join(REPO, 'docs', 'reference', 'functions.md'), 'utf8');
-
-/** The export count and the category count, counted here without the module under test. */
-function countsFromReference(referenceText) {
-  const indexText = referenceText.split('## Complete export index')[1] ?? '';
-  const exports = indexText.match(/\((\d+) exports\)/);
-  assert.ok(exports, 'reference index has no "(N exports)" header');
-  const section = indexText.split('### Functions by category')[1]?.split(/\n### /)[0] ?? '';
-  const labels = [...section.matchAll(/^\*\*(.+?)\*\* \(\d+\):/gm)].map((m) => m[1]);
+/**
+ * The counts of the committed public API index, counted here without the module under
+ * test: the index rows (one per listed export) and the `## <surface>` headings.
+ */
+function countsFromApiIndex() {
+  const text = readFileSync(join(REPO, 'docs', 'api', 'API.md'), 'utf8');
   return {
-    exports: Number(exports[1]),
-    groups: labels.length,
-    categories: labels.filter((l) => l !== 'Other exports (uncategorized)').length,
+    entries: (text.match(/^- \[`/gm) ?? []).length,
+    surfaces: (text.match(/^## /gm) ?? []).length,
   };
+}
+
+/** The export names the API index lists (the only names the site may carry). */
+function apiIndexNames() {
+  const text = readFileSync(join(REPO, 'docs', 'api', 'API.md'), 'utf8');
+  return new Set([...text.matchAll(/^- \[`([^`]+)`\]/gm)].map((m) => m[1]));
+}
+
+/**
+ * The page set the API index links, with the ancestor category indexes a breadcrumb
+ * needs, computed here without the module under test (the published-page expectation).
+ * Prettier writes a link target that holds parentheses in the `[t](<target>)` form;
+ * both forms are parsed.
+ */
+function publishedPagesFromApiIndex() {
+  const text = readFileSync(join(REPO, 'docs', 'api', 'API.md'), 'utf8');
+  const allPages = new Set(listFunctionPages());
+  // Two Prettier forms: a plain target, and the `<target>` form Prettier picks when the
+  // target holds parentheses (a page under a `(root)` category). The captured paths are
+  // pages-root relative from here on.
+  const published = new Set([
+    ...[...text.matchAll(/\]\((?:\.\.\/reference\/functions\/)([^()#>\s]+\.md)\)/g)].map(
+      (m) => m[1]
+    ),
+    ...[...text.matchAll(/\]\(<(?:\.\.\/reference\/functions\/)([^#>\s]+\.md)>\)/g)].map(
+      (m) => m[1]
+    ),
+  ]);
+  for (const rel of [...published]) {
+    const parts = rel.split('/');
+    parts.pop();
+    while (parts.length) {
+      published.add(`${parts.join('/')}/index.md`);
+      parts.pop();
+    }
+  }
+  for (const rel of [...published]) {
+    if (rel.endsWith('/index.md') && !allPages.has(rel)) published.delete(rel);
+  }
+  return published;
 }
 
 const statValue = (html, label) =>
@@ -49,45 +93,51 @@ const statValue = (html, label) =>
     new RegExp(`<div class="stat-value">([^<]*)</div><div class="stat-label">${label}</div>`)
   )?.[1];
 
-test('landing shows the package version, the export count and the category count', () => {
+test('landing shows the public API index counts and one card per indexed surface', () => {
   const out = scratch();
   try {
     const r = run(LANDING, [`--out=${out}`]);
     assert.equal(r.status, 0, r.stderr);
     const html = readFileSync(join(out, 'index.html'), 'utf8');
+    const { entries, surfaces } = countsFromApiIndex();
+    assert.equal(statValue(html, 'Exports'), entries.toLocaleString('en-US'));
+    assert.equal(statValue(html, 'Packages'), String(surfaces));
+    // One card per indexed surface, matching the API index section headings.
+    assert.equal(html.match(/class="cat-card"/g)?.length, surfaces);
     const { version } = packageIdentity(join(REPO, 'functions', 'package.json'));
-    const counts = countsFromReference(REFERENCE_TEXT());
     assert.equal(statValue(html, 'functions Version'), `v${version}`);
-    assert.equal(statValue(html, 'Exports'), counts.exports.toLocaleString('en-US'));
-    assert.equal(statValue(html, 'Categories'), String(counts.categories));
-    // One card per group: the categories and the catch-all group.
-    assert.equal(html.match(/class="cat-card"/g)?.length, counts.groups);
     assert.doesNotMatch(html, /Tests Passing/, 'the site must not show a test count');
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
 });
 
-test('the landing hero, the README and getting-started give one category count', () => {
+test('the landing counts come from the public API index, not the maintainer inventory', () => {
   const out = scratch();
   try {
     assert.equal(run(LANDING, [`--out=${out}`]).status, 0);
-    const hero = statValue(readFileSync(join(out, 'index.html'), 'utf8'), 'Categories');
-    const readme = readFileSync(join(REPO, 'README.md'), 'utf8');
-    assert.equal(readme.match(/\*\*[\d,]+ exports\*\* in\n(\d+) categories/)?.[1], hero);
-    assert.equal(readme.match(/\| [\d,]+ exports in (\d+) categories;/)?.[1], hero);
-    const guide = readFileSync(join(REPO, 'docs', 'getting-started.md'), 'utf8');
-    assert.equal(guide.match(/<!-- fn:categories -->(\d+)<!-- \/fn -->/)?.[1], hero);
-    const exports = statValue(readFileSync(join(out, 'index.html'), 'utf8'), 'Exports');
-    for (const m of guide.matchAll(/<!-- fn:exports -->([\d,]+)<!-- \/fn -->/g)) {
-      assert.equal(m[1], exports);
+    const html = readFileSync(join(out, 'index.html'), 'utf8');
+    const { entries } = countsFromApiIndex();
+    assert.equal(Number(statValue(html, 'Exports').replace(/,/g, '')), entries);
+    // Every listed entry name on the site comes from the API index: no internal-only
+    // name, no create* DI factory, whatever the maintainer inventory (functions.md)
+    // also lists.
+    const allowed = apiIndexNames();
+    const pageNames = [
+      ...readFileSync(join(out, 'index.html'), 'utf8').matchAll(/data-names="([^"]*)"/g),
+    ]
+      .flatMap((m) => m[1].split(' '))
+      .filter(Boolean);
+    assert.ok(pageNames.length > 1000, `the index card carries only ${pageNames.length} names`);
+    for (const name of pageNames) {
+      assert.ok(allowed.has(name), `${name} is not an API index entry`);
     }
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
 });
 
-test('landing takes its version, count and links from its inputs, not from literals', () => {
+test('landing takes its identity and links from its inputs, not from literals', () => {
   const dir = scratch();
   try {
     const versionFile = join(dir, 'package.json');
@@ -98,6 +148,8 @@ test('landing takes its version, count and links from its inputs, not from liter
       repoFile,
       JSON.stringify({ repository: { type: 'git', url: 'git+https://example.test/org/repo.git' } })
     );
+    // A curated reference with one table row only: descriptions survive, the listing does
+    // not come from this file (the export-index block is gone by now).
     writeFileSync(
       reference,
       [
@@ -106,18 +158,6 @@ test('landing takes its version, count and links from its inputs, not from liter
         '| Signature | Description |',
         '| --- | --- |',
         '| `add(a, b)` | Adds two values. |',
-        '',
-        '## Complete export index',
-        '',
-        '**Total (42 exports)**',
-        '',
-        '### Functions by category',
-        '',
-        '**Arithmetic** (2): `add`, `sub`',
-        '',
-        `**${UNCATEGORIZED}** (1): \`odd\``,
-        '',
-        '### Other',
         '',
       ].join('\n')
     );
@@ -132,9 +172,9 @@ test('landing takes its version, count and links from its inputs, not from liter
     assert.equal(r.status, 0, r.stderr);
     const html = readFileSync(join(out, 'index.html'), 'utf8');
     assert.equal(statValue(html, 'functions Version'), 'v9.9.9');
-    assert.equal(statValue(html, 'Exports'), '42');
-    assert.equal(statValue(html, 'Categories'), '1', 'the catch-all group is not a category');
-    assert.equal(html.match(/class="cat-card"/g)?.length, 2, 'the catch-all group has a card');
+    // The export count still comes from the real API index, whatever the fixture says —
+    // the fixture feeds curated descriptions only.
+    assert.equal(statValue(html, 'Exports'), countsFromApiIndex().entries.toLocaleString('en-US'));
     assert.ok(html.includes('npm install @scope/pkg'));
     assert.ok(html.includes('href="https://www.npmjs.com/package/@scope/pkg"'));
     assert.ok(html.includes('href="https://example.test/org/repo#readme"'));
@@ -173,14 +213,22 @@ test('landing replaces index.html and functions/ and leaves other files alone', 
   }
 });
 
-test('landing fails when the reference has no export index', () => {
+test('landing renders when the curated reference has no export index', () => {
   const dir = scratch();
   try {
+    // The listing comes from the API index; the curated reference feeds descriptions and
+    // is optional in what it carries.
     const reference = join(dir, 'functions.md');
     writeFileSync(reference, '# No index here\n');
-    const r = run(LANDING, [`--out=${join(dir, 'site')}`, `--reference=${reference}`]);
-    assert.notEqual(r.status, 0);
-    assert.match(r.stderr, /no "\(N exports\)" header/);
+    const out = join(dir, 'site');
+    const r = run(LANDING, [
+      `--out=${out}`,
+      `--reference=${reference}`,
+      `--repo-package=${join(REPO, 'package.json')}`,
+    ]);
+    assert.equal(r.status, 0, r.stderr);
+    const html = readFileSync(join(out, 'index.html'), 'utf8');
+    assert.equal(html.match(/class="cat-card"/g)?.length, countsFromApiIndex().surfaces);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -450,30 +498,107 @@ test('renderFunctionPages writes one page per source file and maps names to path
   }
 });
 
-test('a category page links a function that has a reference page', () => {
+test('a package page lists one card per API index entry and links its reference page', () => {
   const out = scratch();
   try {
     assert.equal(run(LANDING, [`--out=${out}`]).status, 0);
-    const html = readFileSync(join(out, 'functions', 'trigonometry.html'), 'utf8');
-    assert.match(
-      html,
-      /href="\.\.\/reference\/functions\/trigonometry\/trig-dispatch\/a\/acos\.html"/
-    );
-    // A function with a reference page is linked; one without stays an unlinked
-    // `<div class="func-name">NAME</div>`. Take the names from the rendered page and
-    // cross-check them against the page inventory, so a page added by a later wave cannot
-    // break this assertion (cosh used to be the unpaged example, until wave 3 paged it).
-    const { nameToHtml } = renderFunctionPages(out);
-    for (const [, href, name] of html.matchAll(
-      /<div class="func-name"><a href="\.\.\/([^"]+)">([^<]+)<\/a><\/div>/g
-    )) {
-      assert.equal(nameToHtml.get(name), href, `${name} links its reference page`);
+    // A page per indexed surface, slug = workspace key + subpath leaf.
+    const indexHtml = readFileSync(join(out, 'index.html'), 'utf8');
+    const slugs = [...indexHtml.matchAll(/href="functions\/([a-z0-9-]+\.html)"/g)].map((m) => m[1]);
+    assert.equal(slugs.length, countsFromApiIndex().surfaces);
+    assert.ok(slugs.includes('statistics-kernels.html'));
+    assert.ok(slugs.includes('parallel-worker.html'));
+    const slugSet = new Set(slugs);
+    assert.equal(slugSet.size, slugs.length, 'one page per surface, no slug collisions');
+    for (const file of slugSet) {
+      assert.ok(readFileSync(join(out, 'functions', file), 'utf8').length > 100, file);
     }
-    const names = [...html.matchAll(/<div class="func-name">([^<]+)<\/div>/g)].map((m) => m[1]);
-    assert.ok(names.length, 'the category page lists function names');
-    const unpaged = names.find((name) => !nameToHtml.has(name));
-    assert.ok(unpaged, 'a function without a reference page stays an unlinked name');
-    assert.match(html, new RegExp(`<div class="func-name">${unpaged}</div>`));
+    // The core surface page: entries carry the API index listing.
+    const core = readFileSync(join(out, 'functions', 'core.html'), 'utf8');
+    assert.match(core, /class="func-card"/);
+    // A public name with a reference page is linked to exactly that page: cross-check
+    // against the API index's own link set (second method, no module under test).
+    const publicPages = publishedPagesFromApiIndex();
+    const relLinks = [
+      ...core.matchAll(
+        /<div class="func-name"><a href="\.\.\/(reference\/functions\/[^"]+)">([^<]+)<\/a><\/div>/g
+      ),
+    ];
+    assert.ok(relLinks.length > 10, 'core page links its public reference pages');
+    for (const [, href, name] of relLinks) {
+      const mdTarget = href.replace(/^reference\/functions\//, '').replace(/\.html$/, '.md');
+      assert.ok(publicPages.has(mdTarget), `${name} links a page the API index links`);
+      assert.ok(href.endsWith(`/${name}.html`), `${name} links the page named after it`);
+    }
+    // No create* DI factory name in any package page (the audit examples at least).
+    const banned = ['createAbs', 'createSin', 'createPow', 'createTranspose', 'createConstantNode'];
+    const allPages = readdirSync(join(out, 'functions'));
+    for (const file of allPages) {
+      const text = readFileSync(join(out, 'functions', file), 'utf8');
+      for (const name of banned) {
+        assert.ok(!text.includes(name), `${file} carries ${name}`);
+      }
+    }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('the site publishes only the pages the API index links, plus their category indexes', () => {
+  const out = scratch();
+  try {
+    assert.equal(run(LANDING, [`--out=${out}`]).status, 0);
+    const root = join(out, 'reference', 'functions');
+    const rendered = [];
+    const walk = (rel) => {
+      for (const ent of readdirSync(join(root, rel.length ? rel : ''), { withFileTypes: true })) {
+        const child = rel ? `${rel}/${ent.name}` : ent.name;
+        if (ent.isDirectory()) walk(child);
+        else rendered.push(child);
+      }
+    };
+    walk('');
+    const renderedSet = new Set(rendered.map((f) => f.replace(/\.html$/, '.md')));
+    const expected = publishedPagesFromApiIndex();
+    // Every API-index-linked page renders, with the ancestor indexes its breadcrumb needs.
+    assert.equal(renderedSet.size, expected.size);
+    for (const rel of expected) assert.ok(renderedSet.has(rel), `${rel} was not rendered`);
+    // The audit's internal-page examples stay out (create* DI factories, internal-only
+    // helpers), whatever pages are still committed under docs/reference/functions/.
+    for (const rel of [
+      'arithmetic/arith-factories/c-1/createAbs.html',
+      'trigonometry/trig-factories/c/createSin.html',
+      'matrix/bridge/c/createTranspose.html',
+      'core/factory-substrate/c-r/createCreateUnit.html',
+    ]) {
+      assert.ok(!existsSync(join(root, ...rel.split('/'))), `${rel} must not be built`);
+    }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('a published category index drops its entries for unpublished pages', () => {
+  const out = scratch();
+  try {
+    assert.equal(run(LANDING, [`--out=${out}`]).status, 0);
+    const indexHtml = readFileSync(
+      join(out, 'reference', 'functions', 'arithmetic', 'arith-factories', 'index.html'),
+      'utf8'
+    );
+    // The category's 28 create* DI factory pages are internal (not API-index-linked);
+    // xgcd's page is public on the functions surface, so its entry stays.
+    assert.doesNotMatch(indexHtml, /createAbs\.html/);
+    assert.doesNotMatch(indexHtml, /createSin\.html/);
+    assert.match(indexHtml, /xgcd\.html/, 'the public xgcd entry stays listed');
+    // Every remaining entry links a published page.
+    const published = publishedPagesFromApiIndex();
+    for (const m of indexHtml.matchAll(/href="((?:c-1|c-2)\/[^"#]+\.html)"/g)) {
+      assert.ok(
+        published.has(`arithmetic/arith-factories/${m[1].replace(/\.html$/, '.md')}`),
+        `entry ${m[1]} resolves to a published page`
+      );
+    }
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

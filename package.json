@@ -83,7 +83,7 @@
     "check:duplicates:fast": "node tools/create-dependency-graph/check-duplicates.mjs --no-regen",
     "docs:functions": "bun tools/run-docs-functions.mjs",
     "docs:landing": "node tools/generate-landing-site.mjs",
-    "docs:site": "node tools/generate-landing-site.mjs && node tools/generate-api-index.mjs --out=site/api",
+    "docs:site": "node tools/generate-landing-site.mjs && node tools/generate-api-index.mjs --out=site/api && node tools/generate-public-api-index.mjs --out=site --html-only",
     "docs:roadmap-check": "node tools/roadmap-check/roadmap-check.mjs",
     "docs:roadmap-check:test": "bun test ./tools/roadmap-check/roadmap-check.test.mjs",
     "docs:code-check": "node tools/test/check-code-docs.mjs",
@@ -102,7 +102,9 @@
     "build:prod": "turbo run build:prod",
     "release": "changeset version && bun run build",
     "version-packages": "changeset version && node tools/release/assemble-changelog.mjs && bun run sync:readme-functions-stats && bun install --lockfile-only",
-    "test:bench": "vitest run --config vitest.config.bench.ts"
+    "test:bench": "vitest run --config vitest.config.bench.ts",
+    "docs:api-index": "node tools/generate-public-api-index.mjs",
+    "docs:api-index:check": "node tools/generate-public-api-index.mjs --check"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.1",
