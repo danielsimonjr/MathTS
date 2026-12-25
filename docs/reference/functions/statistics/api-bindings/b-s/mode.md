@@ -40,4 +40,4 @@ mode([1, 2, 2, 3]); // => [2]
 
 ## See Also
 
-[`median`](median.md) needs an order instead of counts; [`parallelStatMode`](../../parallel-summaries/m-q/parallelStatMode.md) is the worker form.
+[`median`](median.md) needs an order instead of counts; [`parallelStatMode`](../../parallel-summaries/i-p/parallelStatMode.md) is the worker form.

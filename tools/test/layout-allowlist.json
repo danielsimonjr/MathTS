@@ -43,13 +43,6 @@
         "docs/reference/functions/statistics/statistical-models/a-c"
       ]
     },
-    "a-l": {
-      "reason": "The reference-page letter buckets hold one folder per category, so arith-dispatch and core types both have an `a-l` bucket (#3020 wave 3) and the wave-6 statistics categories (#3020 wave 6).",
-      "paths": [
-        "docs/reference/functions/arithmetic/arith-dispatch/a-l",
-        "docs/reference/functions/statistics/statistical-inference/a-l"
-      ]
-    },
     "a-n": {
       "reason": "The generated reference pages bucket a category's functions by first letter, so the `a-n` bucket recurs under two categories: geometry/shapes/a-n and functions/finance/a-n (#3020 wave 3). Wave 6 adds `docs/reference/functions/statistics/correlation-measures/a-n` (#3020).",
       "paths": [
@@ -1403,6 +1396,7 @@
     "i-p": {
       "reason": "Letter-range page buckets of two function-page categories: docs/reference/functions/statistics/spatial-clustering/i-p and docs/reference/functions/statistics/stochastic-processes/i-p (#3020 wave 6).",
       "paths": [
+        "docs/reference/functions/statistics/parallel-summaries/i-p",
         "docs/reference/functions/statistics/spatial-clustering/i-p",
         "docs/reference/functions/statistics/stochastic-processes/i-p"
       ]
@@ -1556,7 +1550,8 @@
       "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/arithmetic/ufuncs/a-e`, `docs/reference/functions/statistics/experimental-design/a-e` bucket the same letter range of different categories (#3020 wave 6).",
       "paths": [
         "docs/reference/functions/arithmetic/ufuncs/a-e",
-        "docs/reference/functions/statistics/experimental-design/a-e"
+        "docs/reference/functions/statistics/experimental-design/a-e",
+        "docs/reference/functions/statistics/statistical-inference/a-e"
       ]
     },
     "api-bindings": {
@@ -1712,7 +1707,8 @@
       "paths": [
         "docs/reference/functions/statistics/distribution-functions/r-w",
         "docs/reference/functions/statistics/experimental-design/r-w",
-        "docs/reference/functions/statistics/named-distributions/r-w"
+        "docs/reference/functions/statistics/named-distributions/r-w",
+        "docs/reference/functions/statistics/statistical-inference/r-w"
       ]
     },
     "random-generators": {
@@ -1771,6 +1767,27 @@
         "docs/reference/functions/statistics/tests-of-significance",
         "statistics/src/tests-of-significance",
         "statistics/tests/tests-of-significance"
+      ]
+    },
+    "b-w": {
+      "reason": "First-letter bucket folders shared by function-page categories: docs/reference/functions/statistics/matlab-fitting/b-w and, from wave 7, docs/reference/functions/statistics/probability-laws/b-w, whose 18 special-function pages bucket under b..w (#3020).",
+      "paths": [
+        "docs/reference/functions/statistics/matlab-fitting/b-w",
+        "docs/reference/functions/statistics/probability-laws/b-w"
+      ]
+    },
+    "f-q": {
+      "reason": "First-letter bucket folders shared by function-page categories (joined in wave 7 by statistics/statistical-inference/f-q, #3020).",
+      "paths": [
+        "docs/reference/functions/statistics/experimental-design/f-q",
+        "docs/reference/functions/statistics/statistical-inference/f-q"
+      ]
+    },
+    "q-t": {
+      "reason": "Letter-range page buckets shared by function-page categories (joined in wave 7 by statistics/parallel-summaries/q-t, #3020).",
+      "paths": [
+        "docs/reference/functions/geometry/transforms/q-t",
+        "docs/reference/functions/statistics/parallel-summaries/q-t"
       ]
     },
     "f-h": {

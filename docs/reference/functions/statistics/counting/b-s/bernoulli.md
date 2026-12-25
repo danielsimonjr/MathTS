@@ -15,7 +15,7 @@ bernoulli(args_0: number): number
 bernoulli(...args: unknown[]): unknown
 ```
 
-**See Also:** [`combinations`](combinations.md) · [`combinationsWithRep`](combinationsWithRep.md) · [`multinomial`](multinomial.md) · [`permutations`](permutations.md)
+**See Also:** [`bernoulliNumbers`](bernoulliNumbers.md) · [`combinations`](combinations.md) · [`combinationsWithRep`](combinationsWithRep.md) · [`multinomial`](multinomial.md) · [`permutations`](permutations.md)
 <!-- END GENERATED -->
 
 n-th Bernoulli number, exact as a Fraction or rounded for a number.
