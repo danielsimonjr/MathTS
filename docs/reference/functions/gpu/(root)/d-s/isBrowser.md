@@ -17,16 +17,21 @@ isBrowser(): boolean
 **See Also:** [`detectGPUCapabilities`](detectGPUCapabilities.md) · [`disableGpuUnavailableWarnings`](disableGpuUnavailableWarnings.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getGPUAdapter`](getGPUAdapter.md) · [`getMaxMatrixSize`](getMaxMatrixSize.md) · [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md) · [`hasWebGPU`](hasWebGPU.md) · [`hasWebGPUSurface`](hasWebGPUSurface.md)
 <!-- END GENERATED -->
 
-Tell whether the process runs in a browser environment.
+Reports whether the current runtime looks like a browser.
 
 ## Details
 
-- `true` only when both globals exist: `window` and `navigator`. A Node process, a worker without `window`, or a headless runtime returns `false`.
-- It is a cheap synchronous check of the global scope and does not probe WebGPU.
+- Returns true when both `window` and `navigator` exist as globals. Node exposes neither, so a Node runner gets `false`.
+- A Web Worker has `navigator` but no `window`, so a worker also reports `false`.
+- The check reads no cache and requests no adapter, so the answer cannot change during the life of one runtime.
+
+## Options
+
+- None.
 
 ## Examples
 
-This host is Node, so the browser pair is absent:
+### Basic Examples
 
 ```ts
 isBrowser(); // => false
@@ -34,4 +39,4 @@ isBrowser(); // => false
 
 ## See Also
 
-[`hasWebGPUSurface`](hasWebGPUSurface.md), [`hasWebGPU`](hasWebGPU.md).
+[`hasWebGPUSurface`](hasWebGPUSurface.md) checks the WebGPU surface alone, and [`hasWebGPU`](hasWebGPU.md) folds the measured adapter state in.

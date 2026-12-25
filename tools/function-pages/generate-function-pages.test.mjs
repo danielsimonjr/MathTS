@@ -581,13 +581,10 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // The set holds the 30 wave-6 statistics categories and the five wave-7 package-root pairs.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
-    'gpu/(root)',
-    'matrix/(root)',
-    'matrix/backends',
-    'matrix/operations',
-    'matrix/types',
-  ]);
+  deepEqual(
+    [...PACKAGE_ROOT_PAGED_CATEGORIES].sort(),
+    ['gpu/(root)', 'matrix/(root)', 'matrix/backends', 'matrix/operations', 'matrix/types']
+  );
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -726,9 +723,10 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     }
     // Only the records the built root does not export are dropped: every other function
     // record of the category keeps its page. A record whose sole surface is the package
-    // root (`functionsExport` false) is a wave-7 inventory addition: PACKAGE_ROOT_PAGED_
-    // CATEGORIES is empty in wave 7, so such a record pages nothing until its wave adds
-    // the pair there (the `polyFit` record of `statistics/statistical-models`).
+    // root (`functionsExport` false) is a wave-7 inventory addition: the only package-root
+    // pair in PACKAGE_ROOT_PAGED_CATEGORIES is gpu/(root), so such a record pages nothing
+    // until its wave adds the pair there (the `polyFit` record of
+    // `statistics/statistical-models`).
     for (const record of inventoryCategory) {
       if (expectedExcluded.includes(record.name)) continue;
       if (record.surfaces?.functionsExport !== true) continue;
@@ -757,8 +755,9 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 + the
-  // wave-7 package-root pages (103: 42 `matrix/(root)` + 14 `matrix/backends` + 27
-  // `matrix/operations` + 2 `matrix/types` + 18 `gpu/(root)`) = 5785.
+  // (366 pages) sit inside it, so they add nothing here; the wave-7 gpu merge (#3086) adds
+  // gpu/(root)'s 18 package-root pages and the matrix lane adds 85 (42 `matrix/(root)` +
+  // 14 `matrix/backends` + 27 `matrix/operations` + 2 `matrix/types`): 4486 + 767 + 286 +
+  // 143 + 18 + 85 = 5785.
   equal(outside.length, 5785);
 });

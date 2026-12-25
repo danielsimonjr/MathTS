@@ -17,23 +17,33 @@ function initializeGlobalGPU(options?: GPUContextOptions): Promise<boolean>;
 **See Also:** [`destroyGlobalGPU`](destroyGlobalGPU.md) · [`getGlobalGPUContext`](getGlobalGPUContext.md) · [`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md)
 <!-- END GENERATED -->
 
-Initialize the process-global WebGPU context and tell whether it got a device.
+Initializes the global GPU context.
 
 ## Details
 
-- Returns `Promise<boolean>`: `true` when the global context reached the `device-ready` state, `false` when no adapter is available or initialization failed — the boolean hides which of the two happened.
-- Repeated calls reuse the context's own initialization state and are safe to call again: an initialized context answers immediately.
-- The reason is available from [`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md), which distinguishes `"unavailable"` from `"error"`.
+- The promise resolves to `true` when the context reaches `status 'ready'`, and to `false` otherwise. It never rejects: no surface, a missing adapter, a failing adapter or device request is a resolved `false`, never an exception.
+- Concurrent callers share one in-flight initialization, so N calls run one adapter request, not N.
+- When the context is already `'ready'`, the promise resolves to `true` without a new adapter request.
+- A resolved `false` leaves the reason on the context: its `status` reads `'unavailable'` for a missing surface or adapter and `'error'` for a thrown request; `lastError` holds the thrown error. [`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md) resolves that reason directly.
+- The function is asynchronous, so this page keeps its example values in prose: in Node, `await initializeGlobalGPU()` resolves to `false`, and `getGlobalGPUContext().status` stands at `'unavailable'`.
+
+## Options
+
+- The optional object carries the `GPUContext` options:
+  - `preferHighPerformance` (default `true`): `false` passes `'low-power'` to the adapter request.
+  - `requiredFeatures`: the device features the context requires.
+  - `requiredLimits`: the device limits the context requires.
+  - `label`: a debug label, `'MathTS-Global'` by default.
 
 ## Examples
 
-In a caller that awaits the promise (the doc-test does not await yet, so this page carries no `ts` example):
+### Basic Examples
 
 ```ts
-// const ready = await initializeGlobalGPU();
-// ready === false; // a Node process: the tier stays CPU-only
+// const ok = await initializeGlobalGPU();
+// getGlobalGPUContext().status after a resolved false: 'unavailable' in Node, 'ready' with a device
 ```
 
 ## See Also
 
-[`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md), [`destroyGlobalGPU`](destroyGlobalGPU.md), [`getGpuDevice`](getGpuDevice.md).
+[`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md) resolves the failure reason, and [`getGlobalGPUContext`](getGlobalGPUContext.md) holds the context this call drives.

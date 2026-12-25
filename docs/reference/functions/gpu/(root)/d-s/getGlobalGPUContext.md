@@ -17,23 +17,28 @@ getGlobalGPUContext(): GPUContext
 **See Also:** [`destroyGlobalGPU`](destroyGlobalGPU.md) · [`initializeGlobalGPU`](initializeGlobalGPU.md) · [`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md)
 <!-- END GENERATED -->
 
-Return the process-global WebGPU context, creating it on first call.
+Returns the process-wide GPU context.
 
 ## Details
 
-- The singleton is stored process-wide, so every GPU consumer of the process shares one device and one set of buffers.
-- The context is created lazily with the `MathTS-Global` label and starts `uninitialized`; [`initializeGlobalGPU`](initializeGlobalGPU.md) drives it to an initialized device.
-- `destroyGlobalGPU()` clears the handle, so the next call builds a fresh context.
+- The context is created lazily on the first call, with the label `'MathTS-Global'`, and every later call returns the same instance until [`destroyGlobalGPU`](destroyGlobalGPU.md) drops it.
+- A fresh context stands at `status 'uninitialized'`. The status changes only when the context initializes: `'ready'` on success, `'unavailable'` when the surface or the adapter is missing, `'error'` when an adapter or device request throws, and `'lost'` after device loss.
+- The context owns the adapter, the device and the capabilities record; the awaitable entry points [`initializeGlobalGPU`](initializeGlobalGPU.md) and [`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md) drive it.
+- `lastError` holds the error of an initialization failure, when the failure was an exception.
+
+## Options
+
+- None.
 
 ## Examples
 
-The context is always an object; its `status` decides whether a device exists:
+### Basic Examples
 
 ```ts
-destroyGlobalGPU();
-getGlobalGPUContext() !== null; // => true
+getGlobalGPUContext() === getGlobalGPUContext(); // => true
+getGlobalGPUContext().status; // => 'uninitialized'
 ```
 
 ## See Also
 
-[`initializeGlobalGPU`](initializeGlobalGPU.md), [`destroyGlobalGPU`](destroyGlobalGPU.md), [`getGPUAdapter`](getGPUAdapter.md).
+[`initializeGlobalGPU`](initializeGlobalGPU.md) initializes this context, and [`destroyGlobalGPU`](destroyGlobalGPU.md) drops it.

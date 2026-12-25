@@ -17,41 +17,45 @@ getRecommendedWorkgroupSize(capabilities: GPUCapabilities): [number, number, num
 **See Also:** [`detectGPUCapabilities`](detectGPUCapabilities.md) · [`disableGpuUnavailableWarnings`](disableGpuUnavailableWarnings.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getGPUAdapter`](getGPUAdapter.md) · [`getMaxMatrixSize`](getMaxMatrixSize.md) · [`hasWebGPU`](hasWebGPU.md) · [`hasWebGPUSurface`](hasWebGPUSurface.md) · [`isBrowser`](isBrowser.md)
 <!-- END GENERATED -->
 
-Suggested WebGPU workgroup dimensions for the matrix compute shaders.
+Chooses the compute workgroup shape for one capabilities record.
 
 ## Details
 
-- Returns `[1, 1, 1]` for an unsupported (`supported: false`) capabilities record, and otherwise clamps the preferred 16 × 16 tile to the adapter's `maxWorkgroupSize[0..1]` with `z = 1`.
-- When `x * y` would exceed `maxComputeInvocationsPerWorkgroup`, the larger dimension halves until the product fits.
-- The tile balances occupancy against memory-access patterns for the row-major matrix kernels of the package.
+- The target is the 16 × 16 (256-thread) workgroup, a common choice that balances occupancy and memory access patterns; the third axis is always 1.
+- With `supported: false` the answer is `[1, 1, 1]`, no matter what the limit fields hold.
+- With a supported record, each axis is clamped to its limit field, and when `x·y` exceeds `maxComputeInvocationsPerWorkgroup` the larger axis is halved until the product fits.
+- The limit fields come from a [`detectGPUCapabilities`](detectGPUCapabilities.md) resolution (or a fabricated record of the same shape); the function is synchronous and requests nothing.
+
+## Options
+
+- None.
 
 ## Examples
 
-The unsupported sentinel gives the single-thread fallback; a small synthetic record gives the plain 16 × 16 tile:
+### Basic Examples
 
 ```ts
-getRecommendedWorkgroupSize({
+const none = {
   supported: false,
+  adapterInfo: null,
   maxBufferSize: 0,
-  maxStorageBufferBindingSize: 0,
   maxWorkgroupSize: [0, 0, 0],
+  maxStorageBufferBindingSize: 0,
   maxComputeInvocationsPerWorkgroup: 0,
-  adapterInfo: null,
+  maxComputeWorkgroupsPerDimension: 0,
   isFallbackAdapter: false,
   features: [],
-}); // => [1, 1, 1]
-getRecommendedWorkgroupSize({
+};
+getRecommendedWorkgroupSize(none); // => [1, 1, 1]
+const caps = {
+  ...none,
   supported: true,
-  maxBufferSize: 4096,
-  maxStorageBufferBindingSize: 1024,
-  maxWorkgroupSize: [32, 32, 2],
-  maxComputeInvocationsPerWorkgroup: 512,
-  adapterInfo: null,
-  isFallbackAdapter: false,
-  features: [],
-}); // => [16, 16, 1]
+  maxWorkgroupSize: [16, 16, 1],
+  maxComputeInvocationsPerWorkgroup: 64,
+};
+getRecommendedWorkgroupSize(caps); // => [8, 8, 1]
 ```
 
 ## See Also
 
-[`detectGPUCapabilities`](detectGPUCapabilities.md), [`getMaxMatrixSize`](getMaxMatrixSize.md), [`isGPUSuitableForMatrixOps`](isGPUSuitableForMatrixOps.md).
+[`detectGPUCapabilities`](detectGPUCapabilities.md) produces the record, and [`isGPUSuitableForMatrixOps`](isGPUSuitableForMatrixOps.md) reduces a record to one boolean.

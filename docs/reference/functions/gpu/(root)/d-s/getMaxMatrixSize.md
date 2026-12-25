@@ -17,41 +17,46 @@ getMaxMatrixSize(capabilities: GPUCapabilities, bytesPerElement?: number): numbe
 **See Also:** [`detectGPUCapabilities`](detectGPUCapabilities.md) · [`disableGpuUnavailableWarnings`](disableGpuUnavailableWarnings.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getGPUAdapter`](getGPUAdapter.md) · [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md) · [`hasWebGPU`](hasWebGPU.md) · [`hasWebGPUSurface`](hasWebGPUSurface.md) · [`isBrowser`](isBrowser.md)
 <!-- END GENERATED -->
 
-Largest square matrix dimension the GPU can buffer for one element size.
+Computes the largest square matrix dimension the GPU can hold.
 
 ## Details
 
-- The limit is `floor(sqrt(min(maxBufferSize, maxStorageBufferBindingSize) / bytesPerElement))`: one square matrix must fit the smaller of the two buffer limits.
-- `bytesPerElement` defaults to 4 (one `f32` per entry); pass 8 for an `f64` element plan.
-- An unsupported (`supported: false`) capabilities record returns 0; a record without a boolean `supported` field throws `TypeError`, so a wrong object fails loudly instead of silently.
+- The answer is the largest `n` with `n² · bytesPerElement` not exceeding the smaller of `maxBufferSize` and `maxStorageBufferBindingSize`. The formula: `floor(sqrt(min(maxBufferSize, maxStorageBufferBindingSize) / bytesPerElement))`.
+- The default `bytesPerElement` is 4, the f32 element size the GPU tier computes in (WGSL has no f64).
+- A record with `supported: false` returns `0`, before the limit fields are read.
+- A malformed record — one whose `supported` is not a boolean — throws `TypeError`, so a caller cannot silently size from garbage.
+
+## Options
+
+- None. The second argument `bytesPerElement` is one number, not an options object (default `4`).
 
 ## Examples
 
-The unsupported sentinel of `detectGPUCapabilities()` gives 0; a small synthetic record gives the dimension of the binding limit:
+### Basic Examples
 
 ```ts
-getMaxMatrixSize({
+const none = {
   supported: false,
+  adapterInfo: null,
   maxBufferSize: 0,
-  maxStorageBufferBindingSize: 0,
   maxWorkgroupSize: [0, 0, 0],
+  maxStorageBufferBindingSize: 0,
   maxComputeInvocationsPerWorkgroup: 0,
-  adapterInfo: null,
+  maxComputeWorkgroupsPerDimension: 0,
   isFallbackAdapter: false,
   features: [],
-}); // => 0
-getMaxMatrixSize({
+};
+getMaxMatrixSize(none); // => 0
+const caps = {
+  ...none,
   supported: true,
-  maxBufferSize: 4096,
-  maxStorageBufferBindingSize: 1024,
-  maxWorkgroupSize: [32, 32, 2],
-  maxComputeInvocationsPerWorkgroup: 512,
-  adapterInfo: null,
-  isFallbackAdapter: false,
-  features: [],
-}); // => 16
+  maxBufferSize: 268435456,
+  maxStorageBufferBindingSize: 134217728,
+};
+getMaxMatrixSize(caps); // => 5792
+getMaxMatrixSize(caps, 8); // => 4096
 ```
 
 ## See Also
 
-[`detectGPUCapabilities`](detectGPUCapabilities.md), [`isGPUSuitableForMatrixOps`](isGPUSuitableForMatrixOps.md), [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md).
+[`detectGPUCapabilities`](detectGPUCapabilities.md) produces the record, and [`isGPUSuitableForMatrixOps`](isGPUSuitableForMatrixOps.md) reduces a record to one boolean.

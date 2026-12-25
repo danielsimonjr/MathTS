@@ -17,23 +17,26 @@ disableGpuUnavailableWarnings(): void
 **See Also:** [`detectGPUCapabilities`](detectGPUCapabilities.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getGPUAdapter`](getGPUAdapter.md) · [`getMaxMatrixSize`](getMaxMatrixSize.md) · [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md) · [`hasWebGPU`](hasWebGPU.md) · [`hasWebGPUSurface`](hasWebGPUSurface.md) · [`isBrowser`](isBrowser.md)
 <!-- END GENERATED -->
 
-Turn the missing-WebGPU warnings of the adapter probes back off.
+Turns the missing-adapter console warning back off.
 
 ## Details
 
-- Clears the opt-in `warnOnUnavailable` flag and the one-shot `warnedUnavailable` latch, so a later [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) call can warn again.
-- Warnings stay off by default: in Node the adapter probes record the missing adapter silently and status stays the record.
-- The switch is process-global.
+- The call clears the warn flag **and** the one-shot guard, so a later [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) call logs again from a clean state.
+- The flag is process-global mutable state; a bundle of callers that touch it must agree on the final value, each call last-write-wins.
+- The call is silent even when a warning was never armed: it changes flags, not state of the device.
+
+## Options
+
+- None.
 
 ## Examples
 
-`disableGpuUnavailableWarnings()` has no return value:
+### Basic Examples
 
 ```ts
-enableGpuUnavailableWarnings();
 disableGpuUnavailableWarnings();
 ```
 
 ## See Also
 
-[`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md), [`hasWebGPU`](hasWebGPU.md), [`getGPUAdapter`](getGPUAdapter.md).
+[`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) turns the warning on, and [`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md) resolves the failure as a reason the warning would have printed.

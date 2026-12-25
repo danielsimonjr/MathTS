@@ -17,23 +17,29 @@ function detectGPUCapabilities(preferHighPerformance?: boolean): Promise<GPUCapa
 **See Also:** [`disableGpuUnavailableWarnings`](disableGpuUnavailableWarnings.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getGPUAdapter`](getGPUAdapter.md) · [`getMaxMatrixSize`](getMaxMatrixSize.md) · [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md) · [`hasWebGPU`](hasWebGPU.md) · [`hasWebGPUSurface`](hasWebGPUSurface.md) · [`isBrowser`](isBrowser.md)
 <!-- END GENERATED -->
 
-Detect the capabilities of the WebGPU adapter of this environment.
+Reads the adapter limits and adapter info into the public capabilities object.
 
 ## Details
 
-- Returns `Promise<GPUCapabilities>`; the record carries `supported`, `adapterInfo`, the adapter limits (`maxBufferSize`, `maxWorkgroupSize`, `maxStorageBufferBindingSize`, `maxComputeInvocationsPerWorkgroup`, `maxComputeWorkgroupsPerDimension`), `isFallbackAdapter` and the supported feature list.
-- Without a WebGPU surface (`navigator.gpu`) the promise resolves to the unsupported sentinel: `supported: false` with zero limits and `adapterInfo: null` — it never rejects for a missing adapter.
-- `preferHighPerformance` (default `true`) selects the `powerPreference` of the adapter request: `"high-performance"` by default, `"low-power"` when `false`.
+- Resolves to the **unsupported sentinel** when the `navigator.gpu` surface is absent or `requestAdapter()` resolves `null`: `supported` is `false`, `adapterInfo` is `null`, and every limit field is `0`. The sentinel is the object that a zero-argument [`isGPUSuitableForMatrixOps`](isGPUSuitableForMatrixOps.md) call assumes.
+- With a live adapter, each limit field reads one adapter limit, `features` is the feature set as strings, and `isFallbackAdapter` is the adapter's own flag. The unsupported sentinel has `isFallbackAdapter: false` and an empty `features` list.
+- `preferHighPerformance` passes `powerPreference: 'high-performance'` to the adapter request (the default); `false` passes `'low-power'`. The request goes through [`getGPUAdapter`](getGPUAdapter.md), so its outcome is recorded on the availability cache that [`hasWebGPU`](hasWebGPU.md) reads.
+- The promise resolves; it never rejects. On Node the resolved value is the sentinel, with the adapter-dependent fields left at zero.
+- The function is asynchronous, so this page keeps its example values in prose: in Node, `await detectGPUCapabilities()` resolves to the unsupported sentinel (`supported: false`, zeros, empty features).
+
+## Options
+
+- None. The one argument is the boolean `preferHighPerformance` (default `true`).
 
 ## Examples
 
-In a caller that awaits the promise (the doc-test does not await yet, so this page carries no `ts` example):
+### Basic Examples
 
 ```ts
 // const caps = await detectGPUCapabilities();
-// Number.isInteger(caps.maxBufferSize); // true, or `supported: false` without WebGPU
+// pass `caps` to isGPUSuitableForMatrixOps, getMaxMatrixSize or getRecommendedWorkgroupSize
 ```
 
 ## See Also
 
-[`isGPUSuitableForMatrixOps`](isGPUSuitableForMatrixOps.md), [`getMaxMatrixSize`](getMaxMatrixSize.md), [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md), [`getGPUAdapter`](getGPUAdapter.md).
+[`getGPUAdapter`](getGPUAdapter.md) requests the adapter under the same availability recording, [`isGPUSuitableForMatrixOps`](isGPUSuitableForMatrixOps.md) turns the resolved record into one boolean, and [`getMaxMatrixSize`](getMaxMatrixSize.md) turns it into a matrix size.

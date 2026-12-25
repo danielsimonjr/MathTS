@@ -17,23 +17,30 @@ function getGPUAdapter(options?: GPURequestAdapterOptions): Promise<GPUAdapter |
 **See Also:** [`detectGPUCapabilities`](detectGPUCapabilities.md) · [`disableGpuUnavailableWarnings`](disableGpuUnavailableWarnings.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getMaxMatrixSize`](getMaxMatrixSize.md) · [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md) · [`hasWebGPU`](hasWebGPU.md) · [`hasWebGPUSurface`](hasWebGPUSurface.md) · [`isBrowser`](isBrowser.md)
 <!-- END GENERATED -->
 
-Request the WebGPU adapter of this environment, or `null` without one.
+Requests the WebGPU adapter directly.
 
 ## Details
 
-- Returns `Promise<GPUAdapter | null>`. A resolved `null` means no adapter (no WebGPU surface or the adapter request returned none); a rejection is a real failure (invalid options, security error) and callers must not treat the two alike.
-- Records the outcome for `hasWebGPU()`: a resolved adapter marks WebGPU available, a resolved `null` marks it unavailable, both through the availability cache of [`resetWebGPUAvailabilityCache`](resetWebGPUAvailabilityCache.md).
-- `options` forwards to the adapter request (`powerPreference`, `forceFallbackAdapter`).
+- The call goes straight to `navigator.gpu.requestAdapter(options)`. With no surface, the promise resolves to `null` without a request.
+- A resolved `null` is "no adapter": it is recorded so [`hasWebGPU`](hasWebGPU.md) reports `false`. A **rejected** promise is a real failure (invalid options, a security error) and propagates; the rejection is not recorded, so `hasWebGPU` keeps the surface-plus-cache answer.
+- When the adapter resolves, one boolean records it as available for every later availability check.
+- Every consumer passes through one adapter request per initialization; [`detectGPUCapabilities`](detectGPUCapabilities.md) and [`initializeGlobalGPU`](initializeGlobalGPU.md) call this function, so their options carry here.
+
+## Options
+
+- The optional object carries the `GPURequestAdapterOptions`:
+  - `powerPreference`: `'high-performance'` or `'low-power'`; unset lets the runtime choose.
+  - `forceFallbackAdapter`: request the software fallback adapter explicitly.
 
 ## Examples
 
-In a caller that awaits the promise (the doc-test does not await yet, so this page carries no `ts` example):
+### Basic Examples
 
 ```ts
 // const adapter = await getGPUAdapter();
-// adapter === null; // a browser without an adapter, or any Node process
+// adapter is null in Node, where no navigator.gpu surface exists
 ```
 
 ## See Also
 
-[`detectGPUCapabilities`](detectGPUCapabilities.md), [`hasWebGPU`](hasWebGPU.md), [`getGpuDevice`](getGpuDevice.md).
+[`detectGPUCapabilities`](detectGPUCapabilities.md) builds the capabilities record from the adapter, and [`initializeGlobalGPU`](initializeGlobalGPU.md) initializes the global context through one adapter request.

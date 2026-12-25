@@ -17,22 +17,27 @@ resetWebGPUAvailabilityCache(): void
 **See Also:** [`detectGPUCapabilities`](detectGPUCapabilities.md) · [`disableGpuUnavailableWarnings`](disableGpuUnavailableWarnings.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getGPUAdapter`](getGPUAdapter.md) · [`getMaxMatrixSize`](getMaxMatrixSize.md) · [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md) · [`hasWebGPU`](hasWebGPU.md) · [`hasWebGPUSurface`](hasWebGPUSurface.md)
 <!-- END GENERATED -->
 
-Clear the cached WebGPU adapter-availability record.
+Clears the recorded adapter availability so the next availability check re-derives it.
 
 ## Details
 
-- The availability cache turns a failed adapter request (`hasWebGPU() === false`) into a record that later probes read instead of re-requesting; this call clears it so the next probe asks the platform again.
-- Called by `destroyGlobalGPU()` / `resetGpuDevice()` automatically; a caller pairs it with its own adapter re-probe.
-- Pure cache control: it neither requests an adapter nor touches a device.
+- The cache holds one process-level boolean that adapter requests write. After this call, [`hasWebGPU`](hasWebGPU.md) answers from the surface alone again until a later adapter request records a new result.
+- [`destroyGlobalGPU`](destroyGlobalGPU.md) and [`resetGpuDevice`](resetGpuDevice.md) clear the cache themselves, so a reset of the GPU world never leaves a stale availability answer behind.
+- The call is safe at any time; when nothing was recorded, it changes nothing.
+
+## Options
+
+- None.
 
 ## Examples
 
-`resetWebGPUAvailabilityCache()` has no return value:
+### Basic Examples
 
 ```ts
 resetWebGPUAvailabilityCache();
+hasWebGPU(); // => false
 ```
 
 ## See Also
 
-[`hasWebGPU`](hasWebGPU.md), [`getGPUAdapter`](getGPUAdapter.md), [`resetGpuDevice`](resetGpuDevice.md).
+[`hasWebGPU`](hasWebGPU.md) reads the cache this call clears, and [`resetGpuDevice`](resetGpuDevice.md) clears it with the device state.

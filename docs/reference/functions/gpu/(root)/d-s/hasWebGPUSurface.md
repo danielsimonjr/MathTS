@@ -17,23 +17,26 @@ hasWebGPUSurface(): boolean
 **See Also:** [`detectGPUCapabilities`](detectGPUCapabilities.md) · [`disableGpuUnavailableWarnings`](disableGpuUnavailableWarnings.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getGPUAdapter`](getGPUAdapter.md) · [`getMaxMatrixSize`](getMaxMatrixSize.md) · [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md) · [`hasWebGPU`](hasWebGPU.md) · [`isBrowser`](isBrowser.md)
 <!-- END GENERATED -->
 
-Tell whether the WebGPU API surface (`navigator.gpu`) is present.
+Reports whether the WebGPU API surface is present, without proving an adapter.
 
 ## Details
 
-- Pure presence check of the browser API: `"gpu" in navigator`, and always `false` in an environment without `navigator` (any Node process).
-- It does not probe an adapter and does not read the availability cache: a present surface with no adapter still reports `true`.
-- Pair it with [`hasWebGPU`](hasWebGPU.md), which also reads the adapter-availability record.
+- The whole check is `'gpu' in navigator`. Anything that exposes `navigator.gpu` counts, so the page answers the surface question only.
+- Node exposes no `navigator`, so the built packages get `false` in Node.
+- Surface alone does not prove a working device. [`hasWebGPU`](hasWebGPU.md) folds the adapter availability that adapter requests have recorded into the answer.
+
+## Options
+
+- None.
 
 ## Examples
 
-This host has no `navigator`:
+### Basic Examples
 
 ```ts
 hasWebGPUSurface(); // => false
-isBrowser(); // => false
 ```
 
 ## See Also
 
-[`hasWebGPU`](hasWebGPU.md), [`getGPUAdapter`](getGPUAdapter.md), [`isBrowser`](isBrowser.md).
+[`hasWebGPU`](hasWebGPU.md) adds the recorded adapter state, and [`resetWebGPUAvailabilityCache`](resetWebGPUAvailabilityCache.md) clears it.

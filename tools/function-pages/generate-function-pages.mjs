@@ -52,10 +52,10 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root; wave 7 pages the package-root surface of `matrix` and the
- * `gpu/(root)` residue (pairs `(root)`, `backends`, `operations`, `types` of `matrix`,
- * plus `gpu/(root)` itself). Add a new pair to extend the pages
- * to another category.
+ * `gpu` package root; wave 7 pages the package-root surface of `matrix` — the four pairs
+ * `(root)`, `backends`, `operations` and `types` — and pages the `gpu/(root)` package-root
+ * surface the gpu lane left (both lanes' pairs sit in {@link PACKAGE_ROOT_PAGED_CATEGORIES}).
+ * Add a new pair to extend the pages to another category.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -228,14 +228,12 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES} and the still-unlinked gate of {@link detailLinkedNames}.
- *
- * Wave 7 pages the package-root surface of `matrix` — its four pairs `(root)`, `backends`,
- * `operations` and `types` — together with `gpu/(root)`: five of its package-root-only
- * records are re-exported by the `matrix` root (the names `destroyGlobalGPU`,
- * `detectGPUCapabilities`, `getGlobalGPUContext`, `getRecommendedWorkgroupSize` and
- * `hasWebGPU`), and one pair page covers them all.
+ * that page would have no link to it. Wave 7 pages the package-root surface of `matrix` —
+ * its four pairs `(root)`, `backends`, `operations` and `types` — and, from the gpu lane's
+ * merge (#3086), the `gpu` package root, whose 18 records are package-root-only (the gpu
+ * package ships no `functions` export). A pair in this set also keeps the listed-name gate
+ * of {@link PUBLIC_API_ONLY_CATEGORIES} and the still-unlinked gate of
+ * {@link pagePairIndex}.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'matrix/(root)',

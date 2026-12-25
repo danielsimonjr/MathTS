@@ -17,23 +17,32 @@ function getGpuDevice(options?: GPUContextOptions): Promise<GPUDevice | null>;
 **See Also:** [`resetGpuDevice`](resetGpuDevice.md)
 <!-- END GENERATED -->
 
-Get the shared WebGPU device, or `null` when the GPU tier is unavailable.
+Resolves the shared GPU device.
 
 ## Details
 
-- Returns `Promise<GPUDevice | null>`. Concurrent first callers coalesce onto one in-flight initialization promise and share its result.
-- Never rejects: an unavailable device (no adapter, unsupported environment, init failure) resolves to `null` and the caller falls back to the CPU path.
-- A device-lost event clears the cache (the work of [`resetGpuDevice`](resetGpuDevice.md)), so the next call re-acquires a fresh device instead of handing out the corpse.
+- Concurrent callers coalesce onto one in-flight initialization promise: N calls share one device request, and the promise is then cached until [`resetGpuDevice`](resetGpuDevice.md) clears it.
+- The promise resolves to the `GPUDevice`, or to `null` when no adapter exists or initialization fails. It never rejects.
+- Device loss is recoverable: the device's `lost` promise triggers a reset the moment it fires, so the next call re-acquires a fresh device instead of handing out the dead one forever.
+- Every consumer in the monorepo shares this one device, so one call is the whole device surface a caller needs.
+
+## Options
+
+- The optional object carries the `GPUContext` options:
+  - `preferHighPerformance` (default `true`): `false` passes `'low-power'` to the adapter request.
+  - `requiredFeatures`: the device features the context requires.
+  - `requiredLimits`: the device limits the context requires.
+  - `label`: a debug label, `'MathTS-Global'` by default.
 
 ## Examples
 
-In a caller that awaits the promise (the doc-test does not await yet, so this page carries no `ts` example):
+### Basic Examples
 
 ```ts
 // const device = await getGpuDevice();
-// device === null; // a Node process, or a browser without an adapter
+// device is null in Node, where no navigator.gpu surface exists
 ```
 
 ## See Also
 
-[`initializeGlobalGPU`](initializeGlobalGPU.md), [`resetGpuDevice`](resetGpuDevice.md), [`getGlobalGPUContext`](getGlobalGPUContext.md).
+[`resetGpuDevice`](resetGpuDevice.md) clears the cached promise, [`initializeGlobalGPU`](initializeGlobalGPU.md) initializes the underlying context, and [`getGlobalGPUContext`](getGlobalGPUContext.md) holds that context.

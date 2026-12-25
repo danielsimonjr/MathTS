@@ -17,23 +17,29 @@ destroyGlobalGPU(): void
 **See Also:** [`getGlobalGPUContext`](getGlobalGPUContext.md) · [`initializeGlobalGPU`](initializeGlobalGPU.md) · [`initializeGlobalGPUWithReason`](initializeGlobalGPUWithReason.md)
 <!-- END GENERATED -->
 
-Destroy the global WebGPU context and release its device.
+Drops the process-wide GPU context and releases its device.
 
 ## Details
 
-- Destroys the shared [`GPUContext`](getGlobalGPUContext.md) created by `getGlobalGPUContext()` / `initializeGlobalGPU()` and sets the global handle to `null`.
-- Resets the cached WebGPU availability flag (the work of [`resetWebGPUAvailabilityCache`](resetWebGPUAvailabilityCache.md)), so the next probe re-checks the adapter from scratch.
-- Synchronous and always safe to call: with no context created it does nothing.
+- The call destroys the device when one is live, drops the singleton so the next [`getGlobalGPUContext`](getGlobalGPUContext.md) call builds a fresh context, and clears the adapter-availability cache that [`hasWebGPU`](hasWebGPU.md) reads.
+- A fresh context again stands at `status 'uninitialized'`, so after this call every initialize call re-runs the full detection path.
+- The call is safe when no context exists: there is nothing to destroy and nothing recorded.
+
+## Options
+
+- None.
 
 ## Examples
 
-`destroyGlobalGPU()` has no return value; the next [`getGlobalGPUContext()`](getGlobalGPUContext.md) call creates a fresh context.
+### Basic Examples
 
 ```ts
+const first = getGlobalGPUContext();
 destroyGlobalGPU();
-getGlobalGPUContext() !== null; // => true
+getGlobalGPUContext() === first; // => false
+getGlobalGPUContext().status; // => 'uninitialized'
 ```
 
 ## See Also
 
-[`initializeGlobalGPU`](initializeGlobalGPU.md), [`resetGpuDevice`](resetGpuDevice.md), [`getGlobalGPUBackend`](../../../matrix/backends/c-i/getGlobalGPUBackend.md).
+[`getGlobalGPUContext`](getGlobalGPUContext.md) holds the singleton this call drops, and [`resetGpuDevice`](resetGpuDevice.md) clears the device layer without dropping the context.

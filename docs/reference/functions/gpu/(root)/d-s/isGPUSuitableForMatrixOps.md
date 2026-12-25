@@ -17,42 +17,42 @@ isGPUSuitableForMatrixOps(capabilities?: GPUCapabilities, minBufferSize?: number
 **See Also:** [`detectGPUCapabilities`](detectGPUCapabilities.md) · [`disableGpuUnavailableWarnings`](disableGpuUnavailableWarnings.md) · [`enableGpuUnavailableWarnings`](enableGpuUnavailableWarnings.md) · [`getGPUAdapter`](getGPUAdapter.md) · [`getMaxMatrixSize`](getMaxMatrixSize.md) · [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md) · [`hasWebGPU`](hasWebGPU.md) · [`hasWebGPUSurface`](hasWebGPUSurface.md)
 <!-- END GENERATED -->
 
-Synchronous suitability check of a capabilities record for the matrix kernels.
+Reads a capabilities record into one boolean, synchronously.
 
 ## Details
 
-- Omitted capabilities fall back to the unsupported sentinel, so `isGPUSuitableForMatrixOps()` returns `false` — it never probes the GPU and never throws for a missing adapter record.
-- Three thresholds against the record of [`detectGPUCapabilities`](detectGPUCapabilities.md): `maxBufferSize` at least `minBufferSize` (default 256 MiB), `maxWorkgroupSize` product at least 256 invocations, and `maxStorageBufferBindingSize` at least 128 MiB.
-- Failing any of the three returns `false`; pass `minBufferSize` to test a smaller device against a lower bar.
+- The gates are measured thresholds, not heuristics: `supported` must be `true`, `maxBufferSize` must reach `minBufferSize` (default 256 MiB), the workgroup elements `maxWorkgroupSize[0]·maxWorkgroupSize[1]·maxWorkgroupSize[2]` must reach 256, and `maxStorageBufferBindingSize` must reach 128 MiB.
+- Every gate reads the record it is given. The function requests no adapter and touches no device, so the answer is a pure function of the record.
+- Omitted capabilities default to the unsupported sentinel, so a zero-argument call returns `false`, not an exception. A record with `supported: false` also returns `false` before the other gates run.
+- Pass the record from [`detectGPUCapabilities`](detectGPUCapabilities.md), or a fabricated record with the same shape in a test.
+
+## Options
+
+- None. The second argument `minBufferSize` is one number, not an options object (default `256 * 1024 * 1024`).
 
 ## Examples
 
-The zero-argument form is `false`; the thresholds decide a synthetic record:
+### Basic Examples
 
 ```ts
+const caps = {
+  supported: true,
+  adapterInfo: null,
+  maxBufferSize: 268435456,
+  maxWorkgroupSize: [16, 16, 1],
+  maxStorageBufferBindingSize: 134217728,
+  maxComputeInvocationsPerWorkgroup: 256,
+  maxComputeWorkgroupsPerDimension: 65535,
+  isFallbackAdapter: false,
+  features: [],
+};
+isGPUSuitableForMatrixOps(caps); // => true
+isGPUSuitableForMatrixOps({ ...caps, maxBufferSize: 1024 }); // => false
+isGPUSuitableForMatrixOps({ ...caps, maxWorkgroupSize: [8, 4, 1] }); // => false
+isGPUSuitableForMatrixOps({ ...caps, maxStorageBufferBindingSize: 1024 }); // => false
 isGPUSuitableForMatrixOps(); // => false
-isGPUSuitableForMatrixOps({
-  supported: true,
-  maxBufferSize: 32 * 1024 * 1024,
-  maxStorageBufferBindingSize: 64 * 1024 * 1024,
-  maxWorkgroupSize: [32, 32, 2],
-  maxComputeInvocationsPerWorkgroup: 512,
-  adapterInfo: null,
-  isFallbackAdapter: false,
-  features: [],
-}); // => false
-isGPUSuitableForMatrixOps({
-  supported: true,
-  maxBufferSize: 512 * 1024 * 1024,
-  maxStorageBufferBindingSize: 256 * 1024 * 1024,
-  maxWorkgroupSize: [32, 32, 2],
-  maxComputeInvocationsPerWorkgroup: 512,
-  adapterInfo: null,
-  isFallbackAdapter: false,
-  features: [],
-}); // => true
 ```
 
 ## See Also
 
-[`detectGPUCapabilities`](detectGPUCapabilities.md), [`getMaxMatrixSize`](getMaxMatrixSize.md), [`getRecommendedWorkgroupSize`](getRecommendedWorkgroupSize.md).
+[`detectGPUCapabilities`](detectGPUCapabilities.md) produces the record, and [`getMaxMatrixSize`](getMaxMatrixSize.md) turns it into a matrix size.
