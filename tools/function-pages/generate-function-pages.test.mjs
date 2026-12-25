@@ -175,7 +175,18 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' ||
+        PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)
+    ),
+    'a non-function record pages only inside a wave-7 package-root category'
+  );
+  ok(
+    functions.every((r) => r.surfaces.functionsExport || r.surfaces.packageRoot),
+    'every selected record carries a pageable surface'
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -519,9 +530,7 @@ function packageRootRecord({ name = 'matMul', pkg = 'matrix', cat = '(root)' } =
 test('a package-root record is paged only through the public-API-only category rule', () => {
   const inventory = { records: [packageRootRecord()], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-matrix', new Set(['matMul'])]]);
-  const apiEntries = new Map([
-    ['@danielsimonjr/mathts-matrix', new Map([['matMul', 'function']])],
-  ]);
+  const apiEntries = new Map([['@danielsimonjr/mathts-matrix', new Map([['matMul', 'function']])]]);
 
   // Wave 7 adds no pair outside the compat set: a package-root-only record pages only when
   // its pair joins the wave-7 set.
@@ -556,7 +565,9 @@ test('a package-root record is paged only through the public-API-only category r
   // says, so an earlier wave never loses a page.
   const exported = { ...packageRootRecord(), surfaces: { functionsExport: true } };
   deepEqual(
-    selectedFunctions({ records: [exported], aliases: [] }, new Map(), new Map()).map((r) => r.name),
+    selectedFunctions({ records: [exported], aliases: [] }, new Map(), new Map()).map(
+      (r) => r.name
+    ),
     ['matMul']
   );
 });
@@ -799,26 +810,23 @@ function compatApiEntries(rows) {
 test('selectedFunctions pages the 15 listed compat names, and no other compat record', () => {
   const inventory = loadInventory();
   const compat = selectedFunctions(inventory).filter((r) => r.package === 'compat');
-  deepEqual(
-    compat.map((r) => `${r.category}/${r.name}`).sort(),
-    [
-      '(root)/create',
-      'factories/compatFractionToCoreFraction',
-      'factories/compile',
-      'factories/coreFractionToCompatFraction',
-      'factories/coreFractionToMathjs',
-      'factories/evaluateWithOptions',
-      'factories/factory',
-      'factories/isBigNumber_',
-      'factories/isComplex_',
-      'factories/isFraction_',
-      'factories/isNumber_',
-      'factories/mathjsToCoreFraction',
-      'factories/parserWithOptions',
-      'fraction/isCompatFractionValue',
-      'linear-algebra/expm',
-    ]
-  );
+  deepEqual(compat.map((r) => `${r.category}/${r.name}`).sort(), [
+    '(root)/create',
+    'factories/compatFractionToCoreFraction',
+    'factories/compile',
+    'factories/coreFractionToCompatFraction',
+    'factories/coreFractionToMathjs',
+    'factories/evaluateWithOptions',
+    'factories/factory',
+    'factories/isBigNumber_',
+    'factories/isComplex_',
+    'factories/isFraction_',
+    'factories/isNumber_',
+    'factories/mathjsToCoreFraction',
+    'factories/parserWithOptions',
+    'fraction/isCompatFractionValue',
+    'linear-algebra/expm',
+  ]);
 });
 
 test('a package-root alias record pages only when the index lists the name as callable', () => {

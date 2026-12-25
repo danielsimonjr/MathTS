@@ -4,7 +4,7 @@
 
 **Package:** [`@danielsimonjr/mathts-compat`](https://www.npmjs.com/package/@danielsimonjr/mathts-compat)
 
-**Source:** [`compat/src/factories/shims.ts`](https://github.com/dnielSimonjr/MathTS/blob/main/compat/src/factories/shims.ts)
+**Source:** [`compat/src/factories/shims.ts`](https://github.com/danielsimonjr/MathTS/blob/main/compat/src/factories/shims.ts)
 
 **Surfaces:** package root
 

@@ -50,7 +50,7 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### factory-substrate (3)
 
-- [`factory`](core.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: CreateFunction<TDeps, TResult>, meta?: FactoryMeta): FactoryFunction<TResult>`
+- [`factory`](../reference/functions/compat/factories/c-p/factory.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: CreateFunction<TDeps, TResult>, meta?: FactoryMeta): FactoryFunction<TResult>`
 - [`isBigNumber`](../reference/functions/core/factory-substrate/c-r/isBigNumber.md) · type-guard · `(x: unknown): x is BigNumber & { toNumber(): number; }`
 - [`isUnit`](../reference/functions/core/factory-substrate/c-r/isUnit.md) · type-guard · `(x: unknown): x is Unit`
 
@@ -152,7 +152,7 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### typed-function (15)
 
-- [`create`](core.md) · function · `() => TypedInstance`
+- [`create`](<../reference/functions/compat/(root)/c/create.md>) · function · `() => TypedInstance`
 - [`createMathTSTyped`](core.md) · function · `(): TypedInstance`
 - [`createTypedFunction`](core.md) · function · `<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: TypedInstance): (...args: unknown[]) => T`
 - [`initTypedWasm`](core.md) · function · `(options?: { preferWasm?: boolean; }): Promise<boolean>`
@@ -6215,7 +6215,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 ### support (29)
 
 - [`chain`](functions.md) · alias
-- [`compile`](functions.md) · alias · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
+- [`compile`](../reference/functions/compat/factories/c-p/compile.md) · alias · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
 - [`compileExpr`](../reference/functions/functions/support/c-w/compileExpr.md) · function · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
 - [`config`](../reference/functions/functions/support/c-w/config.md) · function · `(options?: PublicConfigOptions): ConfigOptions & { deterministic: boolean }`
 - [`evaluate`](../reference/functions/functions/support/c-w/evaluate.md) · function · `(expr: string, scope?: Record<string, unknown> | Scope, options?: PhysicsEvaluateOptions): number`
@@ -6679,7 +6679,7 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`expfit`](../reference/functions/functions/typed/e-1/expfit.md) · function · `(a: number[], b: number[]): number[]`
 - [`expIntegralEi`](../reference/functions/functions/typed/e-1/expIntegralEi.md) · function · `(args_0: number): number`
 - [`expit`](../reference/functions/functions/typed/e-2/expit.md) · function · `(args_0: number): number`
-- [`expm`](functions.md) · alias · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
+- [`expm`](../reference/functions/compat/linear-algebra/e/expm.md) · alias · `(...args: unknown[]): DenseMatrix | SparseMatrix | number[][] | BridgeDenseMatrix | BridgeSparseMatrix`
 - [`exprHead`](../reference/functions/functions/typed/e-2/exprHead.md) · function · `(expr: unknown): string`
 - [`expToTrig`](../reference/functions/functions/typed/e-1/expToTrig.md) · function · `(expr: string): string`
 - [`extract`](../reference/functions/functions/typed/e-2/extract.md) · function · `<T = unknown>(list: readonly T[], pos: WolframPositionSpec, transform?: (value: unknown) => unknown): unknown`
@@ -8350,7 +8350,7 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 
 ### compiler (1)
 
-- [`compile`](expression.md) · function · `(node: MathNode, mathScope: Record<string, unknown>): CompiledExpression`
+- [`compile`](../reference/functions/compat/factories/c-p/compile.md) · function · `(node: MathNode, mathScope: Record<string, unknown>): CompiledExpression`
 
 ### embeddedDocs (2)
 
@@ -8573,7 +8573,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`COMPLEX_ONE`](compat.md) · constant
 - [`COMPLEX_ZERO`](compat.md) · constant
 - [`computePool`](compat.md) · constant
-- [`create`](compat.md) · function · `(factories?: CompatFactoryInput, config?: Partial<CompatConfig> & { number?: 'number'; matrix?: 'Matrix' }): DefaultInstance`
+- [`create`](<../reference/functions/compat/(root)/c/create.md>) · function · `(factories?: CompatFactoryInput, config?: Partial<CompatConfig> & { number?: 'number'; matrix?: 'Matrix' }): DefaultInstance`
 - [`DenseMatrix`](compat.md) · alias · `new (data?: unknown[] | BridgeDenseMatrix | DenseMatrix | { data: unknown[]; size: number[]; datatype?: string; } | null, datatype?: string): import("...`
 - [`FRACTION_ONE`](compat.md) · constant
 - [`FRACTION_ZERO`](compat.md) · constant
@@ -8718,8 +8718,8 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`compareNatural`](../reference/functions/functions/typed/c-3/compareNatural.md) · alias · `(...args: unknown[]): number`
 - [`compareNaturalDependencies`](compat.md) · constant
 - [`compareTextDependencies`](compat.md) · constant
-- [`compatFractionToCoreFraction`](compat.md) · function · `(v: CompatFractionValue): Fraction`
-- [`compile`](compat.md) · function · `(expression: string): CompiledExpressionResult`
+- [`compatFractionToCoreFraction`](../reference/functions/compat/factories/c-p/compatFractionToCoreFraction.md) · function · `(v: CompatFractionValue): Fraction`
+- [`compile`](../reference/functions/compat/factories/c-p/compile.md) · function · `(expression: string): CompiledExpressionResult`
 - [`compileDependencies`](compat.md) · constant
 - [`compileExpr`](../reference/functions/functions/support/c-w/compileExpr.md) · alias · `(expression: string, options?: CompatEvaluateOptions): CompiledExpressionResult`
 - [`complex`](../reference/functions/functions/factories/a-c/complex.md) · function · `(coordinates: CompatPolarCoordinates): CompatComplexValue`
@@ -8738,8 +8738,8 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`conjDependencies`](compat.md) · constant
 - [`ConstantNode`](compat.md) · class · `new <T extends ConstantValue>(value: T): CompatConstantNode<T>`
 - [`ConstantNodeDependencies`](compat.md) · constant
-- [`coreFractionToCompatFraction`](compat.md) · function · `(v: Fraction): CompatFractionValue`
-- [`coreFractionToMathjs`](compat.md) · function · `(v: Fraction): CompatFractionValue`
+- [`coreFractionToCompatFraction`](../reference/functions/compat/factories/c-p/coreFractionToCompatFraction.md) · function · `(v: Fraction): CompatFractionValue`
+- [`coreFractionToMathjs`](../reference/functions/compat/factories/c-p/coreFractionToMathjs.md) · function · `(v: Fraction): CompatFractionValue`
 - [`corr`](../reference/functions/statistics/api-bindings/b-s/corr.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`corrDependencies`](compat.md) · constant
 - [`cos`](../reference/functions/trigonometry/trig-dispatch/c-s/cos.md) · alias · `(a: number): number`
@@ -8809,7 +8809,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`erfDependencies`](compat.md) · constant
 - [`evaluate`](../reference/functions/functions/support/c-w/evaluate.md) · function · `<const S extends string>(expression: S & (S extends `${string};${string}`|`${string} ${string}`|`${string}\r${string}`? never : S extends`${infer Name}(${infer Args}) = ${string}` ? Name extends "" ? never : (Name extends `${infer ...`
 - [`evaluateDependencies`](compat.md) · constant
-- [`evaluateWithOptions`](compat.md) · function · `(expression: string, scope: Record<string, unknown> | Scope, options: CompatEvaluateOptions): unknown`
+- [`evaluateWithOptions`](../reference/functions/compat/factories/c-p/evaluateWithOptions.md) · function · `(expression: string, scope: Record<string, unknown> | Scope, options: CompatEvaluateOptions): unknown`
 - [`exp`](../reference/functions/arithmetic/arith-dispatch/a-l/exp.md) · alias · `(value: BigNumber): BigNumber`
 - [`expDependencies`](compat.md) · constant
 - [`expm1`](../reference/functions/arithmetic/arith-dispatch/a-l/expm1.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
@@ -8890,20 +8890,20 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`isArrayNode`](../reference/functions/core/type-guards/i-1/isArrayNode.md) · alias · `(value: unknown): value is CompatArrayNode`
 - [`isAssignmentNode`](../reference/functions/core/type-guards/i-1/isAssignmentNode.md) · alias · `(value: unknown): value is CompatAssignmentNode<MathNode>`
 - [`isBigInt`](../reference/functions/core/type-guards/i-1/isBigInt.md) · alias · `(x: unknown): x is bigint`
-- [`isBigNumber_`](compat.md) · type-guard · `(x: unknown): x is BigNumber`
+- [`isBigNumber_`](../reference/functions/compat/factories/c-p/isBigNumber_.md) · type-guard · `(x: unknown): x is BigNumber`
 - [`isBlockNode`](../reference/functions/core/type-guards/i-1/isBlockNode.md) · alias · `(value: unknown): value is CompatBlockNode<MathNode>`
 - [`isBoolean`](../reference/functions/core/type-guards/i-1/isBoolean.md) · alias · `(x: unknown): x is boolean`
 - [`isBoundedDependencies`](compat.md) · constant
 - [`isChain`](../reference/functions/core/type-guards/i-1/isChain.md) · alias · `(x: unknown): x is Chain`
 - [`isCollection`](../reference/functions/functions/matrix-functions/i-t/isCollection.md) · alias · `(value: unknown): boolean`
 - [`isComplex`](../reference/functions/functions/shared/i/isComplex.md) · alias · `(x: unknown): x is Complex`
-- [`isComplex_`](compat.md) · type-guard · `(x: unknown) => x is Complex`
+- [`isComplex_`](../reference/functions/compat/factories/c-p/isComplex_.md) · type-guard · `(x: unknown) => x is Complex`
 - [`isConditionalNode`](../reference/functions/core/type-guards/i-1/isConditionalNode.md) · alias · `(value: unknown): value is CompatConditionalNode<MathNode, MathNode, MathNode>`
 - [`isConstantNode`](../reference/functions/core/type-guards/i-1/isConstantNode.md) · alias · `(x: unknown): x is ConstantNode`
 - [`isDate`](../reference/functions/core/type-guards/i-1/isDate.md) · alias · `(x: unknown): x is Date`
 - [`isDenseMatrix`](../reference/functions/functions/matrix-functions/i-t/isDenseMatrix.md) · alias · `(value: unknown): boolean`
 - [`isFiniteDependencies`](compat.md) · constant
-- [`isFraction_`](compat.md) · type-guard · `(x: unknown): x is Fraction | CompatFractionValue`
+- [`isFraction_`](../reference/functions/compat/factories/c-p/isFraction_.md) · type-guard · `(x: unknown): x is Fraction | CompatFractionValue`
 - [`isFunction`](../reference/functions/core/type-guards/i-1/isFunction.md) · alias · `(x: unknown): x is (...args: unknown[]) => unknown`
 - [`isFunctionAssignmentNode`](../reference/functions/core/type-guards/i-1/isFunctionAssignmentNode.md) · alias · `(value: unknown): value is CompatFunctionAssignmentNode<MathNode>`
 - [`isFunctionNode`](../reference/functions/core/type-guards/i-1/isFunctionNode.md) · alias · `(value: unknown): value is CompatFunctionNode`
@@ -8920,7 +8920,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`isNegativeDependencies`](compat.md) · constant
 - [`isNode`](../reference/functions/core/type-guards/i-1/isNode.md) · alias · `(value: unknown): value is MathNode`
 - [`isNull`](../reference/functions/core/type-guards/i-1/isNull.md) · alias · `(x: unknown): x is null`
-- [`isNumber_`](compat.md) · type-guard · `(x: unknown): x is number`
+- [`isNumber_`](../reference/functions/compat/factories/c-p/isNumber_.md) · type-guard · `(x: unknown): x is number`
 - [`isNumericDependencies`](compat.md) · constant
 - [`isObject`](../reference/functions/core/type-guards/i-1/isObject.md) · alias · `(x: unknown): x is Record<string, unknown>`
 - [`isObjectNode`](../reference/functions/core/type-guards/i-1/isObjectNode.md) · alias · `(value: unknown): value is CompatObjectNode<Record<string, MathNode>>`
@@ -8991,7 +8991,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`mapSlicesDependencies`](compat.md) · constant
 - [`mapSlicesTransformDependencies`](compat.md) · constant
 - [`mapTransformDependencies`](compat.md) · constant
-- [`mathjsToCoreFraction`](compat.md) · function · `(v: CompatFractionValue): Fraction`
+- [`mathjsToCoreFraction`](../reference/functions/compat/factories/c-p/mathjsToCoreFraction.md) · function · `(v: CompatFractionValue): Fraction`
 - [`matrixDependencies`](compat.md) · constant
 - [`MatrixDependencies`](compat.md) · constant
 - [`matrixFromColumnsDependencies`](compat.md) · constant
@@ -9064,7 +9064,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`Parser`](compat.md) · class · `new (): CompatParser`
 - [`parserDependencies`](compat.md) · constant
 - [`ParserDependencies`](compat.md) · constant
-- [`parserWithOptions`](compat.md) · function · `(options: CompatEvaluateOptions): CompatParser`
+- [`parserWithOptions`](../reference/functions/compat/factories/c-p/parserWithOptions.md) · function · `(options: CompatEvaluateOptions): CompatParser`
 - [`partitionSelectDependencies`](compat.md) · constant
 - [`permutationsDependencies`](compat.md) · constant
 - [`phi`](compat.md) · constant
@@ -9257,7 +9257,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 ### fraction (3)
 
 - [`Fraction`](compat.md) · alias · `new (): CompatFractionValue`
-- [`isCompatFractionValue`](compat.md) · type-guard · `(value: unknown): value is CompatFractionValue`
+- [`isCompatFractionValue`](../reference/functions/compat/fraction/i/isCompatFractionValue.md) · type-guard · `(value: unknown): value is CompatFractionValue`
 - [`isMathjsFraction`](compat.md) · alias · `(value: unknown): value is CompatFractionValue`
 
 ### geometry (2)
@@ -9281,7 +9281,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`compatVersion`](compat.md) · constant
 - [`Complex`](compat.md) · alias · `(value?: unknown, imaginary?: number): CompatComplexValue`
 - [`equalText`](../reference/functions/functions/typed/e-1/equalText.md) · alias · `(left: string, right: string): boolean`
-- [`factory`](compat.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: import("@danielsimonjr/mathts-core/internal...`
+- [`factory`](../reference/functions/compat/factories/c-p/factory.md) · function · `<TDeps extends Record<string, unknown> = Record<string, unknown>, TResult = unknown>(name: string, dependencies: readonly DependencyName[], create: import("@danielsimonjr/mathts-core/internal...`
 - [`hex`](../reference/functions/functions/typed/h-3/hex.md) · alias · `(args_0: BigNumber): string`
 - [`index`](compat.md) · alias · `(...ranges: unknown[]): CompatIndexToken`
 - [`Index`](compat.md) · class · `new (...ranges: unknown[]): { readonly type: string; readonly isIndex: boolean; _dimensions: IndexDimension[]; _sourceSize: (n...`
@@ -9305,7 +9305,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`det`](../reference/functions/functions/factories/d-h/det.md) · function · `(m: DenseMatrix | number[][]): number`
 - [`dot`](../reference/functions/arithmetic/arith-dispatch/a-l/dot.md) · function · `(args_0: Float64Array<ArrayBufferLike>, args_1: Float64Array<ArrayBufferLike>): number`
 - [`eigs`](../reference/functions/functions/factories/d-h/eigs.md) · function · `<Input, const Options extends EigenOptions | EigenPrecision = number>(matrix: Input, options?: Options): EigenResult<EigenStorage<Input, Options>, Options>`
-- [`expm`](compat.md) · function · `(...args: unknown[]): unknown`
+- [`expm`](../reference/functions/compat/linear-algebra/e/expm.md) · function · `(...args: unknown[]): unknown`
 - [`inv`](../reference/functions/functions/factories/i-l/inv.md) · function · `(value: number): number`
 - [`kron`](../reference/functions/functions/factories/i-l/kron.md) · function · `(left: readonly unknown[], right: readonly unknown[]): unknown[]`
 - [`lsolve`](../reference/functions/functions/factories/i-l/lsolve.md) · function · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
@@ -9416,7 +9416,7 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 ### (root) (35)
 
 - [`buildSignature`](typed-function.md) · function · `(...types: string[]): string`
-- [`create`](typed-function.md) · function · `() => VendorTypedInstance`
+- [`create`](<../reference/functions/compat/(root)/c/create.md>) · function · `() => VendorTypedInstance`
 - [`createRobustSubtypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, parentProp: string): (x: unknown) => boolean`
 - [`createRobustTypeDef`](typed-function.md) · function · `(name: string, instanceProp: string, protoProp?: string): TypeDef`
 - [`createRobustTypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, protoProp?: string): (x: unknown) => boolean`
@@ -12065,7 +12065,7 @@ Root exports: 6. Excluded here: 0 `create*` DI factories, 0 namespace aggregates
 
 ### support (3)
 
-- [`compile`](evaluator.md) · alias · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
+- [`compile`](../reference/functions/compat/factories/c-p/compile.md) · alias · `(exprs: BridgeMatrix, options?: PhysicsEvaluateOptions): BridgeMatrix`
 - [`evaluate`](../reference/functions/functions/support/c-w/evaluate.md) · function · `(expr: string, scope?: Record<string, unknown> | Scope, options?: PhysicsEvaluateOptions): number`
 - [`parse`](../reference/functions/functions/support/c-w/parse.md) · function · `(expr: string, options?: ParseOptions): activatedFactories.MathNode`
 

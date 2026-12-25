@@ -5,11 +5,12 @@
   },
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under three packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root) and docs/reference/functions/gpu/(root) (#3020 waves 3 and 6).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under four packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root) and docs/reference/functions/compat/(root) (#3020 waves 3, 6 and 7).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
-        "docs/reference/functions/gpu/(root)"
+        "docs/reference/functions/gpu/(root)",
+        "docs/reference/functions/compat/(root)"
       ]
     },
     "a": {
@@ -149,7 +150,7 @@
       "paths": ["docs/reference/functions/matrix/bridge", "matrix/src/bridge"]
     },
     "c": {
-      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under eight categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c, functions/graph/c, functions/numeric/c, functions/special/c, functions/image/c and functions/signal/c (#3020 waves 2, 3, 4 and 5). Wave 6 adds `docs/reference/functions/statistics/copulas/c` (#3020).",
+      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under nine categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c, functions/graph/c, functions/numeric/c, functions/special/c, functions/image/c, functions/signal/c and compat/(root)/c bucket the same letter of different categories (#3020 waves 2, 3, 4 and 5). Wave 6 adds `docs/reference/functions/statistics/copulas/c` and wave 7 `docs/reference/functions/compat/(root)/c` (#3020).",
       "paths": [
         "docs/reference/functions/functions/graph/c",
         "docs/reference/functions/functions/special/c",
@@ -157,8 +158,13 @@
         "docs/reference/functions/matrix/bridge/c",
         "docs/reference/functions/trigonometry/trig-factories/c",
         "docs/reference/functions/functions/image/c",
-        "docs/reference/functions/statistics/copulas/c"
+        "docs/reference/functions/statistics/copulas/c",
+        "docs/reference/functions/compat/(root)/c"
       ]
+    },
+    "compat": {
+      "reason": "The compat package holds the mathjs compatibility surface at the workspace root (compat/src, compat/tests), and docs/reference/functions/compat holds the wave-7 reference pages of its package-root exports (#3020 wave 7).",
+      "paths": ["compat", "docs/reference/functions/compat"]
     },
     "c-1": {
       "reason": "Chunked single-letter bucket of six function-page categories: docs/reference/functions/arithmetic/arith-factories/c-1, docs/reference/functions/functions/cas/c-1, docs/reference/functions/functions/numeric/c-1 and docs/reference/functions/functions/signal/c-1 hold the first block of \"c\" names of different categories (#3020 wave 5). Wave 6 adds docs/reference/functions/functions/typed/c-1 and docs/reference/functions/matrix/operations/c-1.",
@@ -303,14 +309,15 @@
       "paths": ["compat/docs", "docs", "tests/docs"]
     },
     "e": {
-      "reason": "First-letter bucket folder shared by six function-page categories: docs/reference/functions/core/special-functions/e, docs/reference/functions/functions/cas/e, docs/reference/functions/functions/graph/e, docs/reference/functions/functions/numeric/e, docs/reference/functions/functions/special/e and docs/reference/functions/functions/signal/e bucket the same letter of different categories (#3020 wave 5).",
+      "reason": "First-letter bucket folder shared by seven function-page categories: docs/reference/functions/core/special-functions/e, docs/reference/functions/functions/cas/e, docs/reference/functions/functions/graph/e, docs/reference/functions/functions/numeric/e, docs/reference/functions/functions/special/e, docs/reference/functions/functions/signal/e and docs/reference/functions/compat/linear-algebra/e bucket the same letter of different categories (#3020 waves 5 and 7).",
       "paths": [
         "docs/reference/functions/core/special-functions/e",
         "docs/reference/functions/functions/graph/e",
         "docs/reference/functions/functions/numeric/e",
         "docs/reference/functions/functions/special/e",
         "docs/reference/functions/functions/cas/e",
-        "docs/reference/functions/functions/signal/e"
+        "docs/reference/functions/functions/signal/e",
+        "docs/reference/functions/compat/linear-algebra/e"
       ]
     },
     "e-f": {
@@ -347,13 +354,14 @@
       ]
     },
     "factories": {
-      "reason": "compat's factory and named-export wiring for the mathjs surface and functions' activated mathjs factories are both factory layers, one per package; compat/tests/factories mirrors compat/src/factories and holds its tests, and docs/reference/functions/functions/factories holds the wave-6 reference pages of the activated factories (#3020 wave 6). Wave 6 adds `functions/tests/factories` (#3020).",
+      "reason": "compat's factory and named-export wiring for the mathjs surface and functions' activated mathjs factories are both factory layers, one per package; compat/tests/factories mirrors compat/src/factories and holds its tests, docs/reference/functions/functions/factories holds the wave-6 reference pages of the activated factories, and docs/reference/functions/compat/factories holds the wave-7 page of compat's named factory helpers (#3020 wave 6 and 7). Wave 6 adds `functions/tests/factories` (#3020).",
       "paths": [
         "compat/src/factories",
         "compat/tests/factories",
         "functions/src/factories",
         "docs/reference/functions/functions/factories",
-        "functions/tests/factories"
+        "functions/tests/factories",
+        "docs/reference/functions/compat/factories"
       ]
     },
     "factory-substrate": {
@@ -390,12 +398,13 @@
       "paths": ["compat/tests/bignumber/format", "core/tests/types/bignumber/format"]
     },
     "fraction": {
-      "reason": "compat's mathjs Fraction adapters (the fraction.js class, factory, predicates and format parity) and core's native Fraction class share the Fraction domain name in different packages; compat/tests/fraction mirrors compat/src/fraction, and core/tests/types/fraction mirrors core/src/types/fraction (#2757 PR #28).",
+      "reason": "compat's mathjs Fraction adapters (the fraction.js class, factory, predicates and format parity) and core's native Fraction class share the Fraction domain name in different packages; compat/tests/fraction mirrors compat/src/fraction, and core/tests/types/fraction mirrors core/src/types/fraction (#2757 PR #28). Wave 7 adds `docs/reference/functions/compat/fraction` (#3020).",
       "paths": [
         "compat/src/fraction",
         "compat/tests/fraction",
         "core/src/types/fraction",
-        "core/tests/types/fraction"
+        "core/tests/types/fraction",
+        "docs/reference/functions/compat/fraction"
       ]
     },
     "functions": {
@@ -487,12 +496,13 @@
       ]
     },
     "i": {
-      "reason": "First-letter bucket folders for the reference categories: docs/reference/functions/core/collections/i, docs/reference/functions/core/decimal/i, docs/reference/functions/functions/numeric/i and docs/reference/functions/functions/shared/i each hold the single `i` page of one category (#3020 waves 3, 5 and 6).",
+      "reason": "First-letter bucket folders for the reference categories: docs/reference/functions/core/collections/i, docs/reference/functions/core/decimal/i, docs/reference/functions/functions/numeric/i, docs/reference/functions/functions/shared/i and docs/reference/functions/compat/fraction/i each hold the single page of one category (#3020 waves 3, 5, 6 and 7).",
       "paths": [
         "docs/reference/functions/core/collections/i",
         "docs/reference/functions/core/decimal/i",
         "docs/reference/functions/functions/numeric/i",
-        "docs/reference/functions/functions/shared/i"
+        "docs/reference/functions/functions/shared/i",
+        "docs/reference/functions/compat/fraction/i"
       ]
     },
     "i-1": {
@@ -574,12 +584,13 @@
       ]
     },
     "linear-algebra": {
-      "reason": "compat/src/linear-algebra holds compat's mathjs-compatible linear-algebra adapters (det/inv, lup, qr, eigs, solve, multiply, kron and products) and compat/tests/linear-algebra their tests; functions/src/matrix-functions/linear-algebra holds the native matrix factories cross, kron, pinv, sqrtm and trace (#2757 PR #38). Same domain name, one per package. Wave 6 adds `functions/tests/matrix-functions/linear-algebra` (#3020).",
+      "reason": "compat/src/linear-algebra holds compat's mathjs-compatible linear-algebra adapters (det/inv, lup, qr, eigs, solve, multiply, kron and products) and compat/tests/linear-algebra their tests; functions/src/matrix-functions/linear-algebra holds the native matrix factories cross, kron, pinv, sqrtm and trace (#2757 PR #38). Same domain name, one per package. Wave 6 adds `functions/tests/matrix-functions/linear-algebra` and wave 7 adds `docs/reference/functions/compat/linear-algebra`, the reference pages (#3020).",
       "paths": [
         "compat/src/linear-algebra",
         "compat/tests/linear-algebra",
         "functions/src/matrix-functions/linear-algebra",
-        "functions/tests/matrix-functions/linear-algebra"
+        "functions/tests/matrix-functions/linear-algebra",
+        "docs/reference/functions/compat/linear-algebra"
       ]
     },
     "logarithms": {
