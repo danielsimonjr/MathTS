@@ -16,3 +16,21 @@ hoeffdingDTest(x: Vec | VectorMatrix, y: Vec | VectorMatrix): AssociationTestRes
 
 **See Also:** [`blomqvistBetaTest`](blomqvistBetaTest.md) · [`chatterjeexi`](chatterjeexi.md) · [`goodmanKruskalGammaTest`](goodmanKruskalGammaTest.md) · [`multiscaleGraphcorr`](multiscaleGraphcorr.md) · [`pearsonCorrelationTest`](../p-x/pearsonCorrelationTest.md) · [`pointbiserialr`](../p-x/pointbiserialr.md) · [`somersd`](../p-x/somersd.md) · [`spearmanRankTest`](../p-x/spearmanRankTest.md)
 <!-- END GENERATED -->
+
+Hoeffding's D test of independence, which finds non-monotonic dependence.
+
+## Details
+
+- `hoeffdingDTest(x, y)` needs at least 5 observations; the statistic lies in [-0.5, 1] and the p-value is exact for small n.
+
+## Examples
+
+### Basic Examples
+
+```ts
+hoeffdingDTest([1, 2, 3, 4, 5, 6, 7, 8], [1, 3, 2, 5, 4, 7, 6, 8]); // => { statistic: 0.32142857142857145, pValue: 1.134100284870309e-15 }
+```
+
+## See Also
+
+{HoeffdingD@correlation-measures} is the statistic alone; {pearsonCorrelationTest@correlation-measures} is the linear form.

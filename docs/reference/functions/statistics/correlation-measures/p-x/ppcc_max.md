@@ -16,3 +16,21 @@ ppcc_max(x: AssocNumericSeq, opts?: PpccMaxOptions): number
 
 **See Also:** [`GoodmanKruskalGamma`](../a-n/GoodmanKruskalGamma.md) · [`HoeffdingD`](../a-n/HoeffdingD.md) · [`PillaiTrace`](PillaiTrace.md) · [`contingtbl`](../a-n/contingtbl.md) · [`kendltau`](../a-n/kendltau.md) · [`kendltau2`](../a-n/kendltau2.md) · [`kendtau`](../a-n/kendtau.md) · [`kendtau2`](../a-n/kendtau2.md)
 <!-- END GENERATED -->
+
+Shape parameter that maximizes the probability plot correlation coefficient.
+
+## Details
+
+- `ppcc_max(x, opts?)` searchs over `brack` (default [0, 1]) in the 'tukeylambda' family (or the given `dist`) with golden-section steps.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ppcc_max([1, 2, 3, 4, 8]); // => -0.8498542647157987
+```
+
+## See Also
+
+{ppcc_plot@correlation-measures} sketches the coefficient curve; {johnsrnd@matlab-procedures} fits the Johnson quantiles instead.

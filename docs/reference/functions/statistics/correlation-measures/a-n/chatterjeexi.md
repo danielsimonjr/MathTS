@@ -16,3 +16,21 @@ chatterjeexi(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: ChatterjeeXiOp
 
 **See Also:** [`blomqvistBetaTest`](blomqvistBetaTest.md) · [`goodmanKruskalGammaTest`](goodmanKruskalGammaTest.md) · [`hoeffdingDTest`](hoeffdingDTest.md) · [`multiscaleGraphcorr`](multiscaleGraphcorr.md) · [`pearsonCorrelationTest`](../p-x/pearsonCorrelationTest.md) · [`pointbiserialr`](../p-x/pointbiserialr.md) · [`somersd`](../p-x/somersd.md) · [`spearmanRankTest`](../p-x/spearmanRankTest.md)
 <!-- END GENERATED -->
+
+Chatterjee's xi rank correlation and its test of independence.
+
+## Details
+
+- `chatterjeexi(x, y, opts?)` scores the fully-tied-pairs form of the coefficient (Chatterjee 2021); `method` is 'asymptotic' (default) or 'permutation', and `yContinuous` switches the null distribution for a continuous `y`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+chatterjeexi([1, 2, 3, 4, 5, 6, 7, 8], [1, 2, 4, 5, 7, 8, 9, 10]); // => { statistic: 0.6666666666666667, pValue: 0.001986300668955988 }
+```
+
+## See Also
+
+{spearmanrho@correlation-measures} is the monotone alternative; {somersd@correlation-measures} measures one direction.

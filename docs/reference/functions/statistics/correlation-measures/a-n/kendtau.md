@@ -16,3 +16,21 @@ kendtau(x: AssocNumericSeq, y: AssocNumericSeq, opts?: KendallVariantOptions): n
 
 **See Also:** [`GoodmanKruskalGamma`](GoodmanKruskalGamma.md) · [`HoeffdingD`](HoeffdingD.md) · [`PillaiTrace`](../p-x/PillaiTrace.md) · [`contingtbl`](contingtbl.md) · [`kendltau`](kendltau.md) · [`kendltau2`](kendltau2.md) · [`kendtau2`](kendtau2.md) · [`pareto`](../p-x/pareto.md)
 <!-- END GENERATED -->
+
+Alias of `kendltau`.
+
+## Details
+
+- `kendtau(x, y, opts?)` is the same coefficient and the same variant selector as `kendltau`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+kendtau([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => 1
+```
+
+## See Also
+
+{kendltau@correlation-measures} is the primary spelling.

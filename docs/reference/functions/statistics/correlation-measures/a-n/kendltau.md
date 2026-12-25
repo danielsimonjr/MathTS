@@ -16,3 +16,21 @@ kendltau(x: AssocNumericSeq, y: AssocNumericSeq, opts?: KendallVariantOptions): 
 
 **See Also:** [`GoodmanKruskalGamma`](GoodmanKruskalGamma.md) · [`HoeffdingD`](HoeffdingD.md) · [`PillaiTrace`](../p-x/PillaiTrace.md) · [`contingtbl`](contingtbl.md) · [`kendltau2`](kendltau2.md) · [`kendtau`](kendtau.md) · [`kendtau2`](kendtau2.md) · [`pareto`](../p-x/pareto.md)
 <!-- END GENERATED -->
+
+Kendall's tau with the variant selector (the Mathcad name).
+
+## Details
+
+- `kendltau(x, y, opts?)` returns the coefficient of variant 'b' (default), 'a' or 'c'.
+
+## Examples
+
+### Basic Examples
+
+```ts
+kendltau([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => 1
+```
+
+## See Also
+
+{kendtau@correlation-measures} is the alias; {kendltau2@correlation-measures} adds the z statistic.

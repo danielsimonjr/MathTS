@@ -16,3 +16,22 @@ somersd(xOrTable: Vec | VectorMatrix | NativeMatrixInput<readonly (readonly numb
 
 **See Also:** [`blomqvistBetaTest`](../a-n/blomqvistBetaTest.md) · [`chatterjeexi`](../a-n/chatterjeexi.md) · [`goodmanKruskalGammaTest`](../a-n/goodmanKruskalGammaTest.md) · [`hoeffdingDTest`](../a-n/hoeffdingDTest.md) · [`multiscaleGraphcorr`](../a-n/multiscaleGraphcorr.md) · [`pearsonCorrelationTest`](pearsonCorrelationTest.md) · [`pointbiserialr`](pointbiserialr.md) · [`spearmanRankTest`](spearmanRankTest.md)
 <!-- END GENERATED -->
+
+Somers' D asymmetric ordinal association `D(Y | X)` with its test.
+
+## Details
+
+- `somersd(x, y, opts?)` takes two equal-length vectors, or a single 2D contingency table; the result carries the statistic, its asymptotic p-value and the table form behind it.
+
+## Examples
+
+### Basic Examples
+
+```ts
+somersd([1, 2, 3, 4, 5], [1, 3, 2, 5, 4]).statistic; // => 0.6
+somersd([1, 2, 3, 4, 5], [1, 3, 2, 5, 4]).pValue; // => 0.0007962301575908088
+```
+
+## See Also
+
+{goodmanKruskalGammaTest@correlation-measures} is the symmetric gamma; {spearmanrho@correlation-measures} is the rank form.

@@ -17,3 +17,21 @@ BlomqvistBeta(a: NumericMatrix2D, b?: NumericMatrix2D): number[][]
 
 **See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`cholcov`](cholcov.md) · [`corrcov`](corrcov.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md) · [`robustcov`](../p-x/robustcov.md) · [`xcorr`](../p-x/xcorr.md)
 <!-- END GENERATED -->
+
+Blomqvist's medial correlation coefficient (the Wolfram name).
+
+## Details
+
+- `BlomqvistBeta(a, b)` counts the concordant and discordant points about the two medians.
+
+## Examples
+
+### Basic Examples
+
+```ts
+BlomqvistBeta([1, 2, 3, 4, 5], [2, 4, 1, 5, 3]); // => 0.25
+```
+
+## See Also
+
+{blomqvistBetaTest@correlation-measures} adds the exact test.

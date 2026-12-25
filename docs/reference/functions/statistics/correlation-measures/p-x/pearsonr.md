@@ -16,3 +16,21 @@ pearsonr(x: Vec | VectorMatrix, y: Vec | VectorMatrix): CorrelationTestResult
 
 **See Also:** [`kendalltau`](../a-n/kendalltau.md) · [`linregress`](../a-n/linregress.md) · [`spearmanr`](spearmanr.md)
 <!-- END GENERATED -->
+
+Pearson r and its two-tailed p-value (the SciPy name).
+
+## Details
+
+- `pearsonr(x, y)` returns `{ coefficient, pValue }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+pearsonr([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => { coefficient: 0.9901475429766744, pValue: 0.0011722164447168701 }
+```
+
+## See Also
+
+{pearsonCorrelationTest@correlation-measures} adds the Fisher-z interval.

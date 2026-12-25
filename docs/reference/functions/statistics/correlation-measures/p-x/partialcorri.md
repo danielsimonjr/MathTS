@@ -16,3 +16,21 @@ partialcorri(X: NumericMatrix2D, indexOrOpts?: number | readonly number[] | Part
 
 **See Also:** [`AbsoluteCorrelation`](../a-n/AbsoluteCorrelation.md) · [`BlomqvistBeta`](../a-n/BlomqvistBeta.md) · [`cholcov`](../a-n/cholcov.md) · [`corrcov`](../a-n/corrcov.md) · [`nearcorr`](../a-n/nearcorr.md) · [`partialcorr`](partialcorr.md) · [`robustcov`](robustcov.md) · [`xcorr`](xcorr.md)
 <!-- END GENERATED -->
+
+Partial correlations of selected columns of a matrix (MATLAB `partialcorri`).
+
+## Details
+
+- `partialcorri(X, index?, opts?)` adjusts the given 0-based column or columns for the remaining columns of `X`; without an index it is `partialcorr(X)`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof partialcorri; // => 'function'
+```
+
+## See Also
+
+{partialcorr@correlation-measures} takes the vectors directly.

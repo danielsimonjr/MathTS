@@ -17,3 +17,25 @@ AbsoluteCorrelation(a: NumericMatrix2D, b?: NumericMatrix2D): number[][]
 
 **See Also:** [`BlomqvistBeta`](BlomqvistBeta.md) · [`cholcov`](cholcov.md) · [`corrcov`](corrcov.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md) · [`robustcov`](../p-x/robustcov.md) · [`xcorr`](../p-x/xcorr.md)
 <!-- END GENERATED -->
+
+Uncentered second cross-moment (Wolfram `AbsoluteCorrelation`).
+
+## Details
+
+- `AbsoluteCorrelation(a, b)` is `(1/n) sum(a_i b_i)` for two vectors, `(1/n) A^T A` for one matrix and `(1/n) A^T B` for two matrices of equal rows.
+
+## Examples
+
+### Basic Examples
+
+```ts
+AbsoluteCorrelation([1, 2], [3, 4]); // => 5.5
+AbsoluteCorrelation([
+  [1, 2],
+  [3, 4],
+]); // => [[5, 7], [7, 10]]
+```
+
+## See Also
+
+{cov@correlation-measures} centers the same products.

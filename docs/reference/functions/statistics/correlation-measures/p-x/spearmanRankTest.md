@@ -16,3 +16,21 @@ spearmanRankTest(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: SpearmanRh
 
 **See Also:** [`blomqvistBetaTest`](../a-n/blomqvistBetaTest.md) · [`chatterjeexi`](../a-n/chatterjeexi.md) · [`goodmanKruskalGammaTest`](../a-n/goodmanKruskalGammaTest.md) · [`hoeffdingDTest`](../a-n/hoeffdingDTest.md) · [`multiscaleGraphcorr`](../a-n/multiscaleGraphcorr.md) · [`pearsonCorrelationTest`](pearsonCorrelationTest.md) · [`pointbiserialr`](pointbiserialr.md) · [`somersd`](somersd.md)
 <!-- END GENERATED -->
+
+Spearman rank-correlation test (the Wolfram name).
+
+## Details
+
+- `spearmanRankTest(x, y, opts?)` returns the rank coefficient and the p-value of the independence test.
+
+## Examples
+
+### Basic Examples
+
+```ts
+spearmanRankTest([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]).statistic; // => 1
+```
+
+## See Also
+
+{spearmanrho@correlation-measures} carries the method option.

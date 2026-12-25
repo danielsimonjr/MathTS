@@ -16,3 +16,21 @@ spearmanr(x: Vec | VectorMatrix, y: Vec | VectorMatrix): CorrelationTestResult
 
 **See Also:** [`kendalltau`](../a-n/kendalltau.md) · [`linregress`](../a-n/linregress.md) · [`pearsonr`](pearsonr.md)
 <!-- END GENERATED -->
+
+Spearman rank correlation with a two-tailed t-test p-value (the SciPy name).
+
+## Details
+
+- `spearmanr(x, y)` returns `{ coefficient, pValue }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+spearmanr([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => { coefficient: 1, pValue: 0 }
+```
+
+## See Also
+
+{spearmanrho@correlation-measures} carries the method option.

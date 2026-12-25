@@ -15,3 +15,21 @@ wasserstein_distance_nd(uValues: PointCloudInput, vValues: PointCloudInput, uWei
 ```
 
 <!-- END GENERATED -->
+
+First Wasserstein distance between two N-D discrete distributions.
+
+## Details
+
+- `wasserstein_distance_nd(uValues, vValues, uWeights?, vWeights?)` computes the earth-mover distance under the Euclidean ground metric; 1-D rows behave like the one-dimensional form, and the weights are non-negative masses.
+
+## Examples
+
+### Basic Examples
+
+```ts
+wasserstein_distance_nd([[0], [1]], [[3], [5]]); // => 3.5
+```
+
+## See Also
+
+{ecdf@correlation-measures} is the empirical law the distance compares.

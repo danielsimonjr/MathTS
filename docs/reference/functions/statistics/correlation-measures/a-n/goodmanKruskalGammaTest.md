@@ -16,3 +16,21 @@ goodmanKruskalGammaTest(x: Vec | VectorMatrix, y: Vec | VectorMatrix, opts?: Ord
 
 **See Also:** [`blomqvistBetaTest`](blomqvistBetaTest.md) · [`chatterjeexi`](chatterjeexi.md) · [`hoeffdingDTest`](hoeffdingDTest.md) · [`multiscaleGraphcorr`](multiscaleGraphcorr.md) · [`pearsonCorrelationTest`](../p-x/pearsonCorrelationTest.md) · [`pointbiserialr`](../p-x/pointbiserialr.md) · [`somersd`](../p-x/somersd.md) · [`spearmanRankTest`](../p-x/spearmanRankTest.md)
 <!-- END GENERATED -->
+
+Goodman-Kruskal gamma `(C - D) / (C + D)` with its asymptotic test.
+
+## Details
+
+- `goodmanKruskalGammaTest(x, y, opts?)` builds the contingency table, counts the concordant and discordant pairs, and returns `{ statistic, pValue, zStatistic }`; `alternative` shapes the tail.
+
+## Examples
+
+### Basic Examples
+
+```ts
+goodmanKruskalGammaTest([1, 2, 3, 4, 5], [2, 4, 1, 5, 3]); // => { statistic: 0.2, pValue: 0.361310428526179, zStatistic: 0.9128709291752769 }
+```
+
+## See Also
+
+{GoodmanKruskalGamma@correlation-measures} is the coefficient alone; {somersd@correlation-measures} is asymmetric.

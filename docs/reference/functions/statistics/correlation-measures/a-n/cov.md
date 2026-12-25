@@ -19,3 +19,27 @@ cov(x: VectorMatrix, y?: undefined | CovLayoutOptions, ddof?: number, opts?: Cov
 
 **See Also:** [`corrcoef`](corrcoef.md)
 <!-- END GENERATED -->
+
+Covariance of two vectors (a scalar), or of a matrix (rowvar = false).
+
+## Details
+
+- `cov(x, y)` is the sample covariance of two equal-length vectors; `cov(x)` of a 1-D sample is its sample variance.
+- `cov(matrix)` gives the covariance matrix of the columns; `{ rowvar, bias, ddof, fweights, aweights, matrix, nanPolicy }` reshape the layout.
+
+## Examples
+
+### Basic Examples
+
+```ts
+cov([1, 2, 3], [3, 2, 1]); // => -1
+cov([
+  [1, 2],
+  [3, 4],
+  [5, 6],
+]); // => [[4, 4], [4, 4]]
+```
+
+## See Also
+
+{corrcoef@correlation-measures} normalizes it; {corrcov@correlation-measures} converts a matrix back.

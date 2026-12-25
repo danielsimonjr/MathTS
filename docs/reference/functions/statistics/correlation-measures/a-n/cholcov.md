@@ -16,3 +16,29 @@ cholcov(Sigma: NumericMatrix2D): CholCovResult
 
 **See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`BlomqvistBeta`](BlomqvistBeta.md) · [`corrcov`](corrcov.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md) · [`robustcov`](../p-x/robustcov.md) · [`xcorr`](../p-x/xcorr.md)
 <!-- END GENERATED -->
+
+Cholesky-like factor `T` with `T^T T = Sigma` (MATLAB `cholcov`).
+
+## Details
+
+- A positive-definite matrix gives an upper-triangular T; a rank-r positive-semidefinite one gives an `r x n` factor from the positive eigenspace. An indefinite matrix gives `T = []` and `numNonPositive` as the count of negative eigenvalues, and a non-symmetric one gives `numNonPositive = NaN`.
+- The result is `{ T, numNonPositive }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+cholcov([
+  [4, 0],
+  [0, 9],
+]).T; // => [[2, 0], [0, 3]]
+cholcov([
+  [4, 0],
+  [0, 9],
+]).numNonPositive; // => 0
+```
+
+## See Also
+
+{corrcov@correlation-measures} reads the scales instead.

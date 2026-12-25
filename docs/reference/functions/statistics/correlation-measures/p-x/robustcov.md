@@ -16,3 +16,21 @@ robustcov(X: NumericMatrix2D, opts?: RobustCovOptions): RobustCovResult
 
 **See Also:** [`AbsoluteCorrelation`](../a-n/AbsoluteCorrelation.md) · [`BlomqvistBeta`](../a-n/BlomqvistBeta.md) · [`cholcov`](../a-n/cholcov.md) · [`corrcov`](../a-n/corrcov.md) · [`nearcorr`](../a-n/nearcorr.md) · [`partialcorr`](partialcorr.md) · [`partialcorri`](partialcorri.md) · [`xcorr`](xcorr.md)
 <!-- END GENERATED -->
+
+Robust multivariate location and covariance via Fast-MCD or OGK.
+
+## Details
+
+- `robustcov(X, opts?)` needs more observations than variables; `method` is 'fmcd' (default) or 'ogk', with `outlierFraction`, `numTrials` and `seed`. The result carries `cov`, `mean`, `mahalanobis` and the `outliers` marks.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof robustcov; // => 'function'
+```
+
+## See Also
+
+{cov@correlation-measures} is the classical estimator; {mahalanobis@tests-of-significance} reads its distances.

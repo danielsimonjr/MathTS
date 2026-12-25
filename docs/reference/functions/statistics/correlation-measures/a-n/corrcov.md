@@ -16,3 +16,26 @@ corrcov(C: NumericMatrix2D): CorrCovResult
 
 **See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`BlomqvistBeta`](BlomqvistBeta.md) · [`cholcov`](cholcov.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md) · [`robustcov`](../p-x/robustcov.md) · [`xcorr`](../p-x/xcorr.md)
 <!-- END GENERATED -->
+
+Covariance matrix into a correlation matrix and a standard-deviation vector.
+
+## Details
+
+- `corrcov(C)` returns `{ R, sigma }`; the matrix must be square, symmetric and hold a non-negative diagonal.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = corrcov([
+  [2, 0.5],
+  [0.5, 1],
+]);
+r.sigma; // => [1.4142135623730951, 1]
+r.R; // => [[1, 0.35355339059327373], [0.35355339059327373, 1]]
+```
+
+## See Also
+
+{cov@correlation-measures} builds the covariance; {nearcorr@correlation-measures} repairs a correlation matrix.

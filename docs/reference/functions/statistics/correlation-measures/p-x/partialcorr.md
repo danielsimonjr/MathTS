@@ -19,3 +19,21 @@ partialcorr(X: NumericSequence | NumericMatrix2D, Y: NumericSequence | NumericMa
 
 **See Also:** [`AbsoluteCorrelation`](../a-n/AbsoluteCorrelation.md) · [`BlomqvistBeta`](../a-n/BlomqvistBeta.md) · [`cholcov`](../a-n/cholcov.md) · [`corrcov`](../a-n/corrcov.md) · [`nearcorr`](../a-n/nearcorr.md) · [`partialcorri`](partialcorri.md) · [`robustcov`](robustcov.md) · [`xcorr`](xcorr.md)
 <!-- END GENERATED -->
+
+Linear or rank partial correlations of a controlling set.
+
+## Details
+
+- `partialcorr(x, y, z, opts?)` correlates `x` and `y` controlling for `z`; `partialcorr(X, opts?)` correlates every column pair of `X` controlling for the rest, and `{ type }` picks 'linear' or 'Spearman'. The result is `{ rho, pval }`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+partialcorr([1, 2, 3, 4, 5], [2, 4, 6, 8, 10], [1, 3, 2, 5, 4]); // => { rho: 1, pval: 0 }
+```
+
+## See Also
+
+{partialcorri@correlation-measures} selects the controlled indices.

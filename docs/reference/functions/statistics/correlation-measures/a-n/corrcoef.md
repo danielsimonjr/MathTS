@@ -20,3 +20,26 @@ corrcoef(x: VectorMatrix, opts?: CovLayoutOptions): OutputMatrix
 
 **See Also:** [`cov`](cov.md)
 <!-- END GENERATED -->
+
+Pearson correlation-coefficient matrix with a unit diagonal.
+
+## Details
+
+- `corrcoef(x, y)` gives `[[1, r], [r, 1]]` for two vectors; `corrcoef(matrix)` correlates the columns, and `{ rowvar: true }` reads the rows as variables.
+
+## Examples
+
+### Basic Examples
+
+```ts
+corrcoef([1, 2, 3, 4, 5], [2, 4, 5, 8, 10]); // => [[1, 0.9901475429766744], [0.9901475429766744, 1]]
+corrcoef([
+  [1, 2],
+  [3, 4],
+  [5, 6],
+]); // => [[1, 1], [1, 1]]
+```
+
+## See Also
+
+{cov@correlation-measures} is the un-normalized form.

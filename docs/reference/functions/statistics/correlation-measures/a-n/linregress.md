@@ -17,3 +17,21 @@ linregress(x: NumericOrUnitVector, y: NumericOrUnitVector): UnitLinRegressResult
 
 **See Also:** [`kendalltau`](kendalltau.md) · [`pearsonr`](../p-x/pearsonr.md) · [`spearmanr`](../p-x/spearmanr.md)
 <!-- END GENERATED -->
+
+OLS simple linear regression with inference (the SciPy form).
+
+## Details
+
+- `linregress(x, y)` returns `slope`, `intercept`, `rValue`, the slope `pValue` (t test, df = n - 2) and the two standard errors; a zero-variance predictor does not throw. Unit samples carry the slope unit of `y / x`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+linregress([1, 2, 3, 4, 5], [2, 4, 6, 8, 10]); // => { slope: 2, intercept: 0, rValue: 1, pValue: 1.200421754876149e-30, stdErr: 0, interceptStdErr: 0 }
+```
+
+## See Also
+
+{pearsonr@correlation-measures} tests the correlation alone; {coefci@experimental-design} widens the standard errors.
