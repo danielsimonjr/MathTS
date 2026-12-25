@@ -1,5 +1,26 @@
 ### Added
 
+- **Evaluator branch merges the plot wave (`#3020`, wave 7, merge 6):** union merge of
+  origin/main `849be35fd` (the plot function pages, PR #3091) onto
+  `docs/function-pages-wave7-evaluator`. `CATEGORIES` holds the three plot pairs
+  (`plot/charts`, `plot/three`, `plot/render`) beside `expression/evaluator`,
+  `PACKAGE_ROOT_PAGED_CATEGORIES` holds both (the plot pairs through the exported
+  `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` spread), the `functions/numeric` factory exclusion
+  keeps listing `createMesh`/`createSpace`, and the `pagePairIndex` gate, the listed-name
+  gate, the canonical functions-export fallback in `tools/generate-public-api-index.mjs`
+  and the prose-carry `writePage` all stay. The outside-count pin reconciles: 4,486 + 767 +
+  286 + 143 + 18 + 73 + 85 + 5 + 3 + 21 + 2 = 5,889 (plot pairs 21, the re-exported
+  `create*` builders 2). `docs/api/API.md` keeps every detail link of both parents
+  (independent link-set comparison vs origin/main: 6,561 kept, 0 lost, the 3 evaluator links
+  gained). The two `functions/numeric` letter moves (`c-1` → `c-2` for `cubature` /
+  `cumulativeSimpson`) keep their hand-written prose per the move rule. Gates: generator
+  `--check`, function-pages suite 35/35, doc-test 5/5, API index `--check` (12,435 entries),
+  layout 0 errors, `docs:code-check` PASS with 0 MUST, prettier clean on every changed file
+  under `tools/`. `CHANGELOG.md` stays byte-identical to origin/main; `bun.lock` stays at
+  blob `57f50cd9`.
+
+### Added
+
 - **Evaluator branch merges the autograd wave (`#3020`, wave 7, merge 5):** union merge of
   origin/main `fcf714d29` (the autograd function pages, PR #3090) onto
   `docs/function-pages-wave7-evaluator`. The shared generator keeps both sides:

@@ -6,6 +6,7 @@ import test from 'node:test';
 import {
   CREATE_FACTORY_KEEP,
   ROOT_CATEGORY,
+  PageIndexMap,
   buildPageIndexMap,
   classifyEntry,
   collectEntry,
@@ -164,6 +165,85 @@ test('a name links to its page when that page exists, else to the docs page', ()
     pageHref('beta', 'misc', 'cos', pageIndex, 'beta.md'),
     'beta.md',
     'no page → the package docs page'
+  );
+});
+
+test('a name whose pages multiply keeps each row on the page of its function', () => {
+  const pageIndex = new PageIndexMap();
+  pageIndex.note('area', 'geometry/shapes/a-n/area.md');
+  pageIndex.note('area', 'plot/charts/a-u/area.md');
+  assert.deepEqual(pageIndex.pages('area'), [
+    'geometry/shapes/a-n/area.md',
+    'plot/charts/a-u/area.md',
+  ]);
+  // The re-export row whose picked record names the owning package: that package's page
+  // wins outright (the functions-section row of geometry's area).
+  assert.equal(
+    pageHref('functions', 'shapes', 'area', pageIndex, 'functions.md', { package: 'geometry' }),
+    '../reference/functions/geometry/shapes/a-n/area.md'
+  );
+  // A re-export row of another package: its own package has no page, so the page outside
+  // the package-root-paged surfaces decides.
+  assert.equal(
+    pageHref('functions', 'shapes', 'area', pageIndex, 'functions.md', { package: 'functions' }),
+    '../reference/functions/geometry/shapes/a-n/area.md'
+  );
+});
+
+test('a name whose page count broke the unique plain-name link keeps its non-plot page', () => {
+  const pageIndex = new PageIndexMap();
+  pageIndex.note('histogram', 'statistics/descriptive-measures/d-h/histogram.md');
+  pageIndex.note('histogram', 'plot/charts/a-u/histogram.md');
+  assert.equal(
+    pageHref('functions', 'typed', 'histogram', pageIndex, 'functions.md', {
+      package: 'functions',
+    }),
+    '../reference/functions/statistics/descriptive-measures/d-h/histogram.md',
+    'no own-package page → the single non-package-root page decides'
+  );
+});
+
+test('a package-root page never replaces an existing detail link of a foreign row', () => {
+  const pageIndex = new PageIndexMap();
+  pageIndex.note('scatter', 'plot/charts/a-u/scatter.md');
+  pageIndex.set('scatter', 'plot/charts/a-u/scatter.md');
+  assert.equal(
+    pageHref('tensor', 'operations', 'scatter', pageIndex, 'tensor.md', { package: 'tensor' }),
+    'tensor.md',
+    'unique package-root page of another package → the docs page keeps the row'
+  );
+});
+
+test('a core package-root page keeps the detail link main already serves', () => {
+  const pageIndex = new PageIndexMap();
+  pageIndex.note('find', 'core/types/a-f/find.md');
+  pageIndex.set('find', 'core/types/a-f/find.md');
+  // The units row of `find` must keep its core detail page: the guard covers the plot
+  // package-root pairs only, never a core page that `main` links.
+  assert.equal(
+    pageHref('units', 'types', 'find', pageIndex, 'units.md', { package: 'units' }),
+    '../reference/functions/core/types/a-f/find.md'
+  );
+  // Same for the multi-page branch: a core page is a candidate, not a filtered one.
+  const pageIndex2 = new PageIndexMap();
+  pageIndex2.note('create', 'core/typed-function/c-t/create.md');
+  pageIndex2.note('create', 'plot/charts/a-u/create.md');
+  assert.equal(
+    pageHref('typed-function', 'factories', 'create', pageIndex2, 'typed-function.md', {
+      package: 'packages/typed-function',
+    }),
+    '../reference/functions/core/typed-function/c-t/create.md'
+  );
+});
+
+test('a plain-name map (older caller) still answers without the pages lookup', () => {
+  const pageIndex = new Map([
+    ['tensor|operations|scatter', 'tensor/operations/s/scatter.md'],
+    ['scatter', 'plot/charts/a-u/scatter.md'],
+  ]);
+  assert.equal(
+    pageHref('tensor', 'operations', 'scatter', pageIndex, 'tensor.md', { package: 'tensor' }),
+    '../reference/functions/tensor/operations/s/scatter.md'
   );
 });
 
