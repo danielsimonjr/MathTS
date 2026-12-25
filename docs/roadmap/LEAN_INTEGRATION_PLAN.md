@@ -261,7 +261,7 @@ Candidates that need an audit first: differential geometry, algebraic geometry a
 ### Rules for a new package
 
 - It starts only with at least ten functions that have an external reference for tests.
-- New implementations live in the new package. Existing functions stay where they are; the new package may re-export them. Issue #2757 removed duplicated homes, and this plan must not bring them back. It also says "no unnecessary new packages", so section 11 asks for a decision.
+- New implementations live in the new package. Existing functions stay where they are; the new package may re-export them. Issue #2757 removed duplicated homes, and this plan must not bring them back. It also says "no unnecessary new packages", so the maintainer decided on these five (section 11).
 - `functions` neither imports nor re-exports the new packages, so they may depend on it without a cycle. That keeps its bundle size and its name list stable.
 - Exact arithmetic (`bigint`, `Fraction`, integer matrices) is the default. Floating point is opt-in and named so.
 - Exponential algorithms state a size limit and throw above it. The Jones state sum has 2ⁿ terms for n crossings.
@@ -316,10 +316,11 @@ Three kinds of evidence stay separate in all documentation: a _certificate_ prov
 
 ## 11. Decisions needed
 
-1. Are five new packages right, given the rule of #2757? The alternative is folders inside `functions`. Are the names and the order right?
-2. Should `isAlways("x/x == 1")` be `true`? It is today, although `x/x` is undefined at 0 ([#3034](https://github.com/danielsimonjr/MathTS/issues/3034)).
-3. May files translated from the library keep an Apache-2.0 notice inside this MIT repository?
-4. Is readable output at levels 1 and 2 enough, or is AI-written prose wanted as a separate, clearly marked tool?
+1. Should `isAlways("x/x == 1")` be `true`? It is today, although `x/x` is undefined at 0 ([#3034](https://github.com/danielsimonjr/MathTS/issues/3034)).
+2. May files translated from the library keep an Apache-2.0 notice inside this MIT repository?
+3. Is readable output at levels 1 and 2 enough, or is AI-written prose wanted as a separate, clearly marked tool?
+
+Decided by the maintainer on 2026-12-24: five new packages (`algebra`, `topology`, `lie`, `knots`, `fusion`), with the names and order of this plan. Folders inside `functions` were the alternative.
 
 ## 12. Sources
 
