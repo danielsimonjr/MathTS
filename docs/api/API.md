@@ -8359,8 +8359,8 @@ Root exports: 83. Excluded here: 49 `create*` DI factories, 0 namespace aggregat
 
 ### evaluator (8)
 
-- [`compileExpression`](expression.md) · function · `(expr: string, options?: EvaluateOptions): CallableCompiledExpression`
-- [`compileExpressionWithDeps`](expression.md) · function · `(parseFn: (expr: string) => MathNode, mathScope: Record<string, unknown>, expr: string, options?: EvaluateOptions): CompiledExpression`
+- [`compileExpression`](../reference/functions/expression/evaluator/c/compileExpression.md) · function · `(expr: string, options?: EvaluateOptions): CallableCompiledExpression`
+- [`compileExpressionWithDeps`](../reference/functions/expression/evaluator/c/compileExpressionWithDeps.md) · function · `(parseFn: (expr: string) => MathNode, mathScope: Record<string, unknown>, expr: string, options?: EvaluateOptions): CompiledExpression`
 - [`defaultMathScope`](expression.md) · constant
 - [`evaluate`](../reference/functions/functions/support/c-w/evaluate.md) · function · `(expr: string, scope?: Record<string, unknown> | Scope, options?: EvaluateOptions): unknown`
 - [`parse`](../reference/functions/functions/support/c-w/parse.md) · function · `(expr: string, options?: ParseOptions): MathNode`
@@ -12059,9 +12059,9 @@ Root exports: 6. Excluded here: 0 `create*` DI factories, 0 namespace aggregates
 
 ### (root) (3)
 
-- [`compileExpression`](evaluator.md) · function
-- [`compileExpressionWithDeps`](evaluator.md) · function
-- [`createEvaluate`](evaluator.md) · function
+- [`compileExpression`](../reference/functions/expression/evaluator/c/compileExpression.md) · function
+- [`compileExpressionWithDeps`](../reference/functions/expression/evaluator/c/compileExpressionWithDeps.md) · function
+- [`createEvaluate`](../reference/functions/expression/evaluator/c/createEvaluate.md) · function
 
 ### support (3)
 

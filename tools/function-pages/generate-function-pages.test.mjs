@@ -174,7 +174,8 @@ test('selectedFunctions covers every category with the committed inventory count
   );
   ok(
     functions.every(
-      (r) => r.classification === 'function' && (r.surfaces.functionsExport || r.surfaces.packageRoot)
+      (r) =>
+        r.classification === 'function' && (r.surfaces.functionsExport || r.surfaces.packageRoot)
     )
   );
 });
@@ -205,7 +206,12 @@ test('selectedFunctions pages the three package-root exports of the evaluator re
   // blocks the package-root page.
   const record = (name, file) => ({
     classification: 'function',
-    surfaces: { functionsExport: false, expressionScope: false, compatAll: false, packageRoot: true },
+    surfaces: {
+      functionsExport: false,
+      expressionScope: false,
+      compatAll: false,
+      packageRoot: true,
+    },
     name,
     package: 'expression',
     category: 'evaluator',

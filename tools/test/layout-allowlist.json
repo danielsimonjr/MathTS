@@ -149,7 +149,7 @@
       "paths": ["docs/reference/functions/matrix/bridge", "matrix/src/bridge"]
     },
     "c": {
-      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under eight categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c, functions/graph/c, functions/numeric/c, functions/special/c, functions/image/c and functions/signal/c (#3020 waves 2, 3, 4 and 5). Wave 6 adds `docs/reference/functions/statistics/copulas/c` (#3020).",
+      "reason": "The reference-page letter buckets hold one folder per category, so the single-letter bucket \"c\" recurs under eight categories: geometry/regions/c, trigonometry/trig-factories/c, matrix/bridge/c, functions/graph/c, functions/numeric/c, functions/special/c, functions/image/c and functions/signal/c (#3020 waves 2, 3, 4 and 5). Wave 6 adds `docs/reference/functions/statistics/copulas/c` (#3020). Wave 7 adds `docs/reference/functions/expression/evaluator/c` (#3020).",
       "paths": [
         "docs/reference/functions/functions/graph/c",
         "docs/reference/functions/functions/special/c",
@@ -157,7 +157,8 @@
         "docs/reference/functions/matrix/bridge/c",
         "docs/reference/functions/trigonometry/trig-factories/c",
         "docs/reference/functions/functions/image/c",
-        "docs/reference/functions/statistics/copulas/c"
+        "docs/reference/functions/statistics/copulas/c",
+        "docs/reference/functions/expression/evaluator/c"
       ]
     },
     "c-1": {
@@ -322,8 +323,13 @@
       ]
     },
     "evaluator": {
-      "reason": "The public evaluator facade re-exports the expression evaluator. Wave 6 adds `expression/tests/evaluator` (#3020).",
-      "paths": ["evaluator", "expression/src/evaluator", "expression/tests/evaluator"]
+      "reason": "The public evaluator facade re-exports the expression evaluator. Wave 7 adds `docs/reference/functions/expression/evaluator`, the reference pages of the `expression/evaluator` category (#3020).",
+      "paths": [
+        "evaluator",
+        "expression/src/evaluator",
+        "expression/tests/evaluator",
+        "docs/reference/functions/expression/evaluator"
+      ]
     },
     "examples": {
       "reason": "Migration examples accompany the guide independently of runnable repository examples.",
