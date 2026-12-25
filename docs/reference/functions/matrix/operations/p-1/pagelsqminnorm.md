@@ -14,7 +14,7 @@
 pagelsqminnorm(A: PageArrayInput, B: PageArrayInput, options?: PageToleranceOptions): unknown
 ```
 
-**See Also:** [`matvec`](../m-n/matvec.md) · [`multiDot`](../m-n/multiDot.md) · [`pagepinv`](pagepinv.md) · [`tensorinv`](../t-u/tensorinv.md) · [`tensorsolve`](../t-u/tensorsolve.md) · [`vecdot`](../v-w/vecdot.md) · [`vecmat`](../v-w/vecmat.md)
+**See Also:** [`matvec`](../m/matvec.md) · [`multiDot`](../m/multiDot.md) · [`pagepinv`](pagepinv.md) · [`tensorinv`](../t-u/tensorinv.md) · [`tensorsolve`](../t-u/tensorsolve.md) · [`vecdot`](../v-w/vecdot.md) · [`vecmat`](../v-w/vecmat.md)
 <!-- END GENERATED -->
 
 Minimum-norm least-squares solve per page.
@@ -46,4 +46,4 @@ pagelsqminnorm(
 
 ## See Also
 
-[`pagepinv`](pagepinv.md) exposes the pseudoinverse, and [`lsqminnorm`](../j-l/lsqminnorm.md) is the single-page entry.
+[`pagepinv`](pagepinv.md) exposes the pseudoinverse, and [`lsqminnorm`](../l/lsqminnorm.md) is the single-page entry.

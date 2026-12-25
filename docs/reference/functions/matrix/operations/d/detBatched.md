@@ -14,7 +14,7 @@
 detBatched(A: PageArrayInput): unknown
 ```
 
-**See Also:** [`choleskyBatched`](../c-1/choleskyBatched.md) · [`crossBatched`](../c-2/crossBatched.md) · [`eigBatched`](../e-f/eigBatched.md) · [`invBatched`](../g-i/invBatched.md) · [`matmulBatched`](../m-n/matmulBatched.md) · [`solveBatched`](../s-1/solveBatched.md) · [`svdBatched`](../s-2/svdBatched.md)
+**See Also:** [`choleskyBatched`](../c-1/choleskyBatched.md) · [`crossBatched`](../c-2/crossBatched.md) · [`eigBatched`](../e/eigBatched.md) · [`invBatched`](../i-j/invBatched.md) · [`matmulBatched`](../m/matmulBatched.md) · [`solveBatched`](../s-1/solveBatched.md) · [`svdBatched`](../s-2/svdBatched.md)
 <!-- END GENERATED -->
 
 Determinant of every matrix page in a stack.
@@ -47,4 +47,4 @@ detBatched([
 
 ## See Also
 
-[`svdBatched`](../s-2/svdBatched.md) and [`eigBatched`](../e-f/eigBatched.md) batch other decompositions, and `det` in the bridge category computes one determinant.
+[`svdBatched`](../s-2/svdBatched.md) and [`eigBatched`](../e/eigBatched.md) batch other decompositions, and `det` in the bridge category computes one determinant.

@@ -14,7 +14,7 @@
 sparseConnectedComponents(A: SparseMatrixInput, opts?: ConnectedComponentsOptions): ConnectedComponentsResult
 ```
 
-**See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dissect`](../d/dissect.md) · [`dmperm`](../d/dmperm.md) · [`equilibrate`](../e-f/equilibrate.md) · [`etree`](../e-f/etree.md) · [`isSptriangular`](../g-i/isSptriangular.md) · [`spaugment`](../s-2/spaugment.md)
+**See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dissect`](../d/dissect.md) · [`dmperm`](../d/dmperm.md) · [`equilibrate`](../e/equilibrate.md) · [`etree`](../e/etree.md) · [`isSptriangular`](../i-j/isSptriangular.md) · [`spaugment`](../s-2/spaugment.md)
 <!-- END GENERATED -->
 
 Label the connected components of a sparse adjacency pattern.
@@ -42,4 +42,4 @@ r.count; // => 1
 
 ## See Also
 
-[`etree`](../e-f/etree.md) derives the elimination tree and [`dissect`](../d/dissect.md) the separator ordering from the same pattern.
+[`etree`](../e/etree.md) derives the elimination tree and [`dissect`](../d/dissect.md) the separator ordering from the same pattern.

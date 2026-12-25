@@ -14,7 +14,7 @@
 spnorm(A: SparseMatrixInput, ord?: SparseNormOrd): number
 ```
 
-**See Also:** [`factorized`](../e-f/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](sparseInv.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`splu`](splu.md) · [`spsolve`](spsolve.md) · [`spsolveTriangular`](spsolveTriangular.md)
+**See Also:** [`factorized`](../f-h/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](sparseInv.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`splu`](splu.md) · [`spsolve`](spsolve.md) · [`spsolveTriangular`](spsolveTriangular.md)
 <!-- END GENERATED -->
 
 Sparse matrix norm in the supported orders.
@@ -52,4 +52,4 @@ spnorm(
 
 ## See Also
 
-[`matrixNorm`](../m-n/matrixNorm.md) is the dense entry, and [`onenormest`](../o/onenormest.md) estimates without exact counts.
+[`matrixNorm`](../m/matrixNorm.md) is the dense entry, and [`onenormest`](../n-o/onenormest.md) estimates without exact counts.
