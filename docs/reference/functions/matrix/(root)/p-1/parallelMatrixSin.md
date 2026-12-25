@@ -16,3 +16,21 @@ parallelMatrixSin(...args: unknown[]): unknown
 
 **See Also:** [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) · [`parallelDiag`](parallelDiag.md) · [`parallelDotMultiply`](parallelDotMultiply.md) · [`parallelIdentity`](parallelIdentity.md) · [`parallelMatrix`](parallelMatrix.md) · [`parallelMatrixAbs`](parallelMatrixAbs.md) · [`parallelMatrixAdd`](parallelMatrixAdd.md) · [`parallelMatrixColumn`](parallelMatrixColumn.md)
 <!-- END GENERATED -->
+
+Sine, element-wise for a matrix and scalar otherwise.
+
+## Details
+
+- Matrix input resolves through the worker pool to a `DenseMatrix`; a number falls back to `Math.sin` synchronously.
+
+## Examples
+
+### Basic Examples
+
+```ts
+parallelMatrixSin(0); // => 0
+```
+
+## See Also
+
+[`parallelMatrixCos`](../p-1/parallelMatrixCos.md), [`parallelMatrixTan`](../p-2/parallelMatrixTan.md).

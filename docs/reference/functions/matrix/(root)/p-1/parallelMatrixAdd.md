@@ -16,3 +16,23 @@ parallelMatrixAdd(...args: unknown[]): unknown
 
 **See Also:** [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) · [`parallelDiag`](parallelDiag.md) · [`parallelDotMultiply`](parallelDotMultiply.md) · [`parallelIdentity`](parallelIdentity.md) · [`parallelMatrix`](parallelMatrix.md) · [`parallelMatrixAbs`](parallelMatrixAbs.md) · [`parallelMatrixColumn`](parallelMatrixColumn.md) · [`parallelMatrixCos`](parallelMatrixCos.md)
 <!-- END GENERATED -->
+
+Add two matrices, a matrix and a scalar, or two numbers.
+
+## Details
+
+- `DenseMatrix, DenseMatrix` dispatches through the worker pool and resolves to a `DenseMatrix` of the shared shape; mismatched shapes throw with both shapes named.
+- `DenseMatrix, number` adds the scalar to every entry; `number, DenseMatrix` is symmetric; `number, number` falls back to plain `+`.
+- `Float64Array, Float64Array` resolves to a `Float64Array`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+parallelMatrix(1, 1, 5).toArray(); // => [[5]]
+```
+
+## See Also
+
+[`parallelMatrixSubtract`](../p-2/parallelMatrixSubtract.md), [`parallelMatrixMultiply`](../p-1/parallelMatrixMultiply.md), [`parallelDotMultiply`](../p-1/parallelDotMultiply.md).

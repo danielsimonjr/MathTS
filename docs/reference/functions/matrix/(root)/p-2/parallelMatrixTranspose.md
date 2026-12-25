@@ -16,3 +16,22 @@ parallelMatrixTranspose(...args: unknown[]): unknown
 
 **See Also:** [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) · [`parallelDiag`](../p-1/parallelDiag.md) · [`parallelDotMultiply`](../p-1/parallelDotMultiply.md) · [`parallelIdentity`](../p-1/parallelIdentity.md) · [`parallelMatrix`](../p-1/parallelMatrix.md) · [`parallelMatrixAbs`](../p-1/parallelMatrixAbs.md) · [`parallelMatrixAdd`](../p-1/parallelMatrixAdd.md) · [`parallelMatrixColumn`](../p-1/parallelMatrixColumn.md)
 <!-- END GENERATED -->
+
+Transpose of a matrix through the worker pool.
+
+## Details
+
+- Resolves to a `cols x rows` `DenseMatrix`; a numeric input has no dispatch, so the pooled transpose is matrix-only.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// const T = await parallelMatrixTranspose(parallelMatrix([[1, 2], [3, 4]]));
+// T.toArray(); // [[1, 3], [2, 4]]
+```
+
+## See Also
+
+[`parallelMatrixRow`](../p-1/parallelMatrixRow.md), [`parallelMatrixColumn`](../p-1/parallelMatrixColumn.md).

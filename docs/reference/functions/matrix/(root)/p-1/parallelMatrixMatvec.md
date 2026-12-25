@@ -16,3 +16,23 @@ parallelMatrixMatvec(...args: unknown[]): unknown
 
 **See Also:** [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) · [`parallelDiag`](parallelDiag.md) · [`parallelDotMultiply`](parallelDotMultiply.md) · [`parallelIdentity`](parallelIdentity.md) · [`parallelMatrix`](parallelMatrix.md) · [`parallelMatrixAbs`](parallelMatrixAbs.md) · [`parallelMatrixAdd`](parallelMatrixAdd.md) · [`parallelMatrixColumn`](parallelMatrixColumn.md)
 <!-- END GENERATED -->
+
+Matrix-vector product through the worker pool.
+
+## Details
+
+- `DenseMatrix, DenseMatrix` accepts the vector as a column matrix (`cols` is 1) and resolves to an `m x 1` column matrix; a mismatched shape throws.
+- `DenseMatrix, Float64Array` resolves to a `Float64Array`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// const y = await parallelMatrixMatvec(parallelMatrix([[2, 0], [0, 3]]), parallelMatrix([[1], [1]]));
+// y.toArray(); // [[2], [3]]
+```
+
+## See Also
+
+[`parallelMatrixMultiply`](../p-1/parallelMatrixMultiply.md), [`parallelMatrixOuter`](../p-1/parallelMatrixOuter.md).

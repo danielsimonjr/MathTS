@@ -16,3 +16,21 @@ parallelOnes(...args: unknown[]): unknown
 
 **See Also:** [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) · [`parallelDiag`](../p-1/parallelDiag.md) · [`parallelDotMultiply`](../p-1/parallelDotMultiply.md) · [`parallelIdentity`](../p-1/parallelIdentity.md) · [`parallelMatrix`](../p-1/parallelMatrix.md) · [`parallelMatrixAbs`](../p-1/parallelMatrixAbs.md) · [`parallelMatrixAdd`](../p-1/parallelMatrixAdd.md) · [`parallelMatrixColumn`](../p-1/parallelMatrixColumn.md)
 <!-- END GENERATED -->
+
+Create a `rows x cols` matrix of ones.
+
+## Details
+
+- A dense matrix of the requested shape with every entry `1`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+parallelOnes(1, 2).toArray(); // => [[1, 1]]
+```
+
+## See Also
+
+[`parallelZeros`](parallelZeros.md), [`parallelIdentity`](../p-1/parallelIdentity.md), [`parallelMatrix`](../p-1/parallelMatrix.md).

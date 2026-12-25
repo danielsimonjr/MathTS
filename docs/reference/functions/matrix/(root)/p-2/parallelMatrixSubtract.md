@@ -16,3 +16,22 @@ parallelMatrixSubtract(...args: unknown[]): unknown
 
 **See Also:** [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) · [`parallelDiag`](../p-1/parallelDiag.md) · [`parallelDotMultiply`](../p-1/parallelDotMultiply.md) · [`parallelIdentity`](../p-1/parallelIdentity.md) · [`parallelMatrix`](../p-1/parallelMatrix.md) · [`parallelMatrixAbs`](../p-1/parallelMatrixAbs.md) · [`parallelMatrixAdd`](../p-1/parallelMatrixAdd.md) · [`parallelMatrixColumn`](../p-1/parallelMatrixColumn.md)
 <!-- END GENERATED -->
+
+Subtract two matrices, a matrix and a scalar, or two numbers.
+
+## Details
+
+- `DenseMatrix, DenseMatrix` runs through the worker pool and resolves to the shared shape; `number, DenseMatrix` subtracts the matrix from the scalar entry-wise.
+- `number, number` falls back to plain `-`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+parallelMatrixSubtract(9, 4); // => 5
+```
+
+## See Also
+
+[`parallelMatrixAdd`](../p-1/parallelMatrixAdd.md), [`parallelUnaryMinus`](parallelUnaryMinus.md).

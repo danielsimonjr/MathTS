@@ -16,3 +16,21 @@ parallelIdentity(...args: unknown[]): unknown
 
 **See Also:** [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) · [`parallelDiag`](parallelDiag.md) · [`parallelDotMultiply`](parallelDotMultiply.md) · [`parallelMatrix`](parallelMatrix.md) · [`parallelMatrixAbs`](parallelMatrixAbs.md) · [`parallelMatrixAdd`](parallelMatrixAdd.md) · [`parallelMatrixColumn`](parallelMatrixColumn.md) · [`parallelMatrixCos`](parallelMatrixCos.md)
 <!-- END GENERATED -->
+
+Create an `n x n` identity matrix.
+
+## Details
+
+- `parallelIdentity(n)` builds the identity of order `n`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+parallelIdentity(2).toArray(); // => [[1, 0], [0, 1]]
+```
+
+## See Also
+
+[`parallelZeros`](../p-2/parallelZeros.md), [`parallelOnes`](../p-2/parallelOnes.md), [`parallelDiag`](../p-1/parallelDiag.md).

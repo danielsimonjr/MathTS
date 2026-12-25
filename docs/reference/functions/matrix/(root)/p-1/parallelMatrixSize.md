@@ -16,3 +16,27 @@ parallelMatrixSize(...args: unknown[]): unknown
 
 **See Also:** [`initializeParallelMatrix`](../d-l/initializeParallelMatrix.md) · [`parallelDiag`](parallelDiag.md) · [`parallelDotMultiply`](parallelDotMultiply.md) · [`parallelIdentity`](parallelIdentity.md) · [`parallelMatrix`](parallelMatrix.md) · [`parallelMatrixAbs`](parallelMatrixAbs.md) · [`parallelMatrixAdd`](parallelMatrixAdd.md) · [`parallelMatrixColumn`](parallelMatrixColumn.md)
 <!-- END GENERATED -->
+
+Dimensions of a matrix, a typed vector, or a nested array.
+
+## Details
+
+- A `DenseMatrix` gives `[rows, cols]`; a `Float64Array` gives `[length]`; a nested array gives the shape of the rectangular array.
+
+## Examples
+
+### Basic Examples
+
+```ts
+parallelMatrixSize(
+  parallelMatrix([
+    [1, 2],
+    [3, 4],
+  ])
+); // => [2, 2]
+parallelMatrixSize([[1], [2], [3]]); // => [3, 1]
+```
+
+## See Also
+
+[`parallelMatrixSubset`](../p-2/parallelMatrixSubset.md), [`parallelMatrixRow`](../p-1/parallelMatrixRow.md).
