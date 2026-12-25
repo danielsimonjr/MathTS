@@ -447,7 +447,13 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
     if (isCreateFactoryExcluded(r)) return false;
     if (publicApiOnly.has(pairOf(r))) {
       const listed = listedForPackage(packageNpmName(r.package), r.name, publicApiNames);
-      if (!listed && !(packageRootPaged.has(pairOf(r)) && listedForPackage(functionsRoot, r.name, publicApiNames))) return false;
+      if (
+        !listed &&
+        !(
+          packageRootPaged.has(pairOf(r)) && listedForPackage(functionsRoot, r.name, publicApiNames)
+        )
+      )
+        return false;
     }
     return true;
   });
@@ -874,9 +880,9 @@ export function collectProse(root = PAGES_ROOT) {
 export function pruneMovedPages(prose, ctx, root = PAGES_ROOT) {
   const expected = new Set(
     ctx.categories.flatMap((category) =>
-      ctx.contexts.get(category).functions.map((record) =>
-        pagePath(record, ctx.contexts.get(category)).replace(/\\/g, '/')
-      )
+      ctx.contexts
+        .get(category)
+        .functions.map((record) => pagePath(record, ctx.contexts.get(category)).replace(/\\/g, '/'))
     )
   );
   for (const entry of prose.values()) {

@@ -1036,4 +1036,3 @@ test('a page with no carried prose is written fresh, and an unconsumed move sour
     rmSync(root, { recursive: true, force: true });
   }
 });
-
