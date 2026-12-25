@@ -50,4 +50,4 @@ issparse(new CooMatrix(2, 2, [0], [1], [3])); // => true
 
 ## See Also
 
-`isspmatrix`, `tocsr`, and `tocsc`.
+[`isspmatrix`](isspmatrix.md), [`tocsr`](tocsr.md), and [`tocsc`](tocsc.md).

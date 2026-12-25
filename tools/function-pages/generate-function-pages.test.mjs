@@ -103,12 +103,39 @@ const EXPECTED_PER_CATEGORY = {
   'functions/scalar': 81,
   'functions/pde': 114,
   'functions/signal': 590,
+  'functions/typed': 767,
   'functions/numeric': 417,
   'functions/graph': 291,
   'functions/control': 181,
   'functions/special': 390,
+  'statistics/named-distributions': 56,
+  'statistics/correlation-measures': 42,
+  'statistics/distribution-api': 45,
+  'statistics/experimental-design': 44,
+  'statistics/tests-of-significance': 30,
+  'statistics/parallel-summaries': 25,
+  'statistics/matlab-fitting': 25,
+  'statistics/api-bindings': 23,
+  'statistics/probability-laws': 3,
+  'statistics/matlab-procedures': 15,
+  'statistics/random-generators': 13,
+  'statistics/random-objects': 11,
+  'statistics/counting': 10,
+  'statistics/survival-analysis': 10,
+  'statistics/matlab-inference': 8,
+  'statistics/quality-control': 7,
+  'statistics/copulas': 7,
+  'statistics/spatial-statistics': 6,
+  'statistics/matlab-simulation': 6,
+  'statistics/likelihood-estimation': 5,
+  'statistics/random-variables': 4,
+  'statistics/matlab-two-sample': 3,
+  'statistics/process-distributions': 3,
+  'statistics/smoothed-densities': 2,
+  'statistics/learned-distributions': 1,
   'functions/image': 368,
   'functions/cas': 418,
+  'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 42,
@@ -130,6 +157,78 @@ test('selectedFunctions covers every category with the committed inventory count
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
   ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+});
+
+test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
+  const inventory = loadInventory();
+  const statistics = selectedFunctions(inventory).filter((r) => r.package === 'statistics');
+  // Names docs/api/API.md does not list for the @danielsimonjr/mathts-statistics root:
+  // the DI factories of `(root)` (createMax, createMean, createMin, createStd,
+  // createSum, createVariance), the api-bindings wrapper logSoftmax, four correlation
+  // measures, two parallel-summary lifecycle helpers, counting's bernoulliNumbers,
+  // and the fifteen probability-laws specials that only the mathts-functions root
+  // exports (beta, digamma and lgamma stay).
+  const notPublic = [
+    'createMax',
+    'createMean',
+    'createMin',
+    'createStd',
+    'createSum',
+    'createVariance',
+    'logSoftmax',
+    'energyDistance',
+    'kendallTauTest',
+    'mutualInformation',
+    'wassersteinDistance',
+    'initializeStatistics',
+    'terminateStatistics',
+    'bernoulliNumbers',
+    'betainc',
+    'erfc',
+    'erfinv',
+    'gammainc',
+    'wofz',
+  ];
+  deepEqual(
+    statistics.filter((r) => notPublic.includes(r.name)).map((r) => r.name),
+    []
+  );
+  // A public name of each excluded shape (DI factory, wrapper, special, helper) stays.
+  const public_ = ['normrnd', 'corrcoef', 'copulafit', 'mle', 'ksdensity', 'beta', 'lgamma'];
+  for (const name of public_) {
+    ok(
+      statistics.some((r) => r.name === name),
+      `${name} stays selected`
+    );
+  }
+  // The `(root)` pseudo-category selects nothing: every record of it is a create*
+  // DI factory that the api index excludes.
+  deepEqual(
+    statistics.filter((r) => r.category === '(root)').map((r) => r.name),
+    []
+  );
+});
+
+test('the public-only filter is scoped to the wave-6 statistics categories', () => {
+  // A record of a category outside the set keeps its coverage even when docs/api/API.md
+  // does not list its name, so no committed page of an earlier wave turns into an orphan.
+  const inventory = twoCategoryInventory();
+  const notListed = makeRecord({
+    name: 'notListedAnywhere',
+    pkg: 'statistics',
+    cat: 'families',
+    file: 'f.ts',
+  });
+  const listedInPublicOnly = makeRecord({
+    name: 'notListedAnywhere',
+    pkg: 'statistics',
+    cat: 'counting',
+    file: 'f.ts',
+  });
+  inventory.records.push(notListed, listedInPublicOnly);
+  const selected = selectedFunctions(inventory);
+  ok(selected.includes(notListed), 'an earlier-wave category keeps its coverage');
+  ok(!selected.includes(listedInPublicOnly), 'a wave-6 category drops the unlisted name');
 });
 
 test('fileStems gives each case-only spelling its own page', () => {
@@ -413,7 +512,14 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     'vonMisesPDF',
     'wilsonInterval',
   ];
-  for (const category of categories) {
+  // The exclusion shape is pinned per wave: this test scopes to the four categories of
+  // the stats-a wave; main's further wave-6 statistics categories carry their own tests.
+  for (const category of [
+    'statistics/statistical-models',
+    'statistics/stochastic-processes',
+    'statistics/statistical-inference',
+    'statistics/spatial-clustering',
+  ]) {
     const inCategory = selected.filter((r) => `${r.package}/${r.category}` === category);
     const inventoryCategory = inventory.records.filter(
       (r) => `${r.package}/${r.category}` === category && r.classification === 'function'
@@ -437,6 +543,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     }
   }
   // The same names must be absent from API.md's statistics root section, so the exclusion
+
   // agrees with the committed document rather than only with this filter.
   const sectionNames = new Set(
     parseApiSections(readFileSync(join(REPO, 'docs/api/API.md'), 'utf8')).get(
@@ -451,5 +558,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   const outside = selected.filter(
     (r) => !PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`)
   );
-  equal(outside.length, 4486);
+  // 4486 under the branch's CATEGORIES alone; the merge adds the typed graph (767) and
+  // matrix/operations (286) outside the public-only set: 4486 + 767 + 286 = 5539.
+  equal(outside.length, 5539);
 });

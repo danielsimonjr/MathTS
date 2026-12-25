@@ -41,4 +41,4 @@ tocsc([
 
 ## See Also
 
-`tocsr`, `tocoo`, `todok`, `tolil`, `todia`, and `tobsr`.
+[`tocsr`](tocsr.md), [`tocoo`](tocoo.md), [`todok`](todok.md), [`tolil`](tolil.md), [`todia`](todia.md), and [`tobsr`](tobsr.md).

@@ -1,0 +1,40 @@
+# hermevander2d
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
+
+**Source:** [`functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/polynomial/orthogonal-series/hermite-e-series.ts)
+
+**Surfaces:** functions export
+
+**Usage**
+
+```ts
+hermevander2d(x: number | readonly number[] | Float64Array, y: number | readonly number[] | Float64Array, deg: readonly [number, number]): number[][]
+hermevander2d(x: SeriesOperand, y: SeriesOperand, deg: readonly [number, number]): SeriesValue[] | OutputMatrix
+```
+
+**See Also:** [`herme2poly`](../h-1/herme2poly.md) · [`hermeadd`](../h-1/hermeadd.md) · [`hermecompanion`](../h-1/hermecompanion.md) · [`hermeder`](../h-1/hermeder.md) · [`hermediv`](../h-1/hermediv.md) · [`hermefit`](../h-1/hermefit.md) · [`hermefromroots`](../h-1/hermefromroots.md) · [`hermegauss`](../h-1/hermegauss.md)
+<!-- END GENERATED -->
+
+Vandermonde matrix of two variables, as `numpy.polynomial.hermite_e.hermevander2d`: the column `(deg[1] + 1) * i + j` is `He_i(x) He_j(y)`.
+
+## Details
+
+- `x` — First coordinates.
+- `y` — Second coordinates, with the shape of `x`.
+- `deg` — Largest degrees `[degX, degY]`.
+- Returns matrix with one row for each point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+hermevander2d([2], [3], [1, 1]); // => [[1, 3, 2, 6]]
+```
+
+## See Also
+
+[`hermeadd`](../h-1/hermeadd.md), [`hermesub`](../h-1/hermesub.md), [`hermemulx`](../h-1/hermemulx.md), [`hermemul`](../h-1/hermemul.md) of the same series family.

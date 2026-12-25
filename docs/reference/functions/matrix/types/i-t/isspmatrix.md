@@ -43,4 +43,4 @@ isspmatrix([
 
 ## See Also
 
-`issparse`.
+[`issparse`](issparse.md).
