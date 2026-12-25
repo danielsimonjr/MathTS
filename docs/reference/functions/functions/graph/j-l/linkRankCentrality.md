@@ -28,11 +28,7 @@ Link-rank centrality: the rate at which a random surfer follows each edge.
 
 ## Examples
 
-The function resolves a promise, so the example reports the shape rather than a value:
-
-```ts
-typeof linkRankCentrality(cycleGraph(4)); // => "object"
-```
+For `cycleGraph(4)` with the default options the awaited result is `[0.25, 0.25, 0.25, 0.25]`: every edge of a symmetric cycle carries the same value. The function is async, so a fenced sample would need to await the call; keep the values in prose.
 
 ## See Also
 
