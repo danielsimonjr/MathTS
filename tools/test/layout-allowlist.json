@@ -379,6 +379,13 @@
         "expression/tests/help"
       ]
     },
+    "h": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the bucket \"h\" recurs under two categories: functions/graph/h and functions/image/h (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/graph/h",
+        "docs/reference/functions/functions/image/h"
+      ]
+    },
     "helpers": {
       "reason": "Each package owns its test helpers directory.",
       "paths": [
@@ -841,6 +848,13 @@
       "paths": [
         "docs/reference/functions/statistics/descriptive-measures/w-z",
         "docs/reference/functions/statistics/families/w-z"
+      ]
+    },
+    "w-y": {
+      "reason": "The reference-page letter buckets hold one folder per category, so the bucket \"w-y\" recurs under two categories: functions/graph/w-y and functions/image/w-y (#3020 wave 5).",
+      "paths": [
+        "docs/reference/functions/functions/graph/w-y",
+        "docs/reference/functions/functions/image/w-y"
       ]
     },
     "support": {
