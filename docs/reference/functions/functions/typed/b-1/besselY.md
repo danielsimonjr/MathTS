@@ -23,3 +23,21 @@ besselY(args_0: Complex, args_1: number): Complex
 
 **See Also:** [`besselI`](besselI.md) · [`besselIe`](besselIe.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselJe`](besselJe.md) · [`besselK`](besselK.md) · [`besselKe`](besselKe.md)
 <!-- END GENERATED -->
+
+Bessel function of the second kind `Y_v(x)`.
+
+## Details
+
+- `v`, `x` — Order and (positive) argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+besselY(0, 1); // => 0.088256964215677
+```
+
+## See Also
+
+`besselY0` and `besselY1`, `besselYe` scales.

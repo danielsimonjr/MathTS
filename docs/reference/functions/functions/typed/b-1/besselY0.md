@@ -22,3 +22,21 @@ besselY0(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 
 **See Also:** [`besselI`](besselI.md) · [`besselIe`](besselIe.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselJe`](besselJe.md) · [`besselK`](besselK.md) · [`besselKe`](besselKe.md)
 <!-- END GENERATED -->
+
+Bessel `Y_0(x)`.
+
+## Details
+
+- `x` — Positive argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+besselY0(1); // => 0.088256964215677
+```
+
+## See Also
+
+`besselY`.

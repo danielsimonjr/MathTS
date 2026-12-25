@@ -18,3 +18,21 @@ InverseEllipticNomeQ(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`Ucheb`](../u-v/Ucheb.md) · [`betaln`](../b-1/betaln.md) · [`binom`](../b-1/binom.md) · [`ellipticCE`](../e-1/ellipticCE.md) · [`ellipticCK`](../e-1/ellipticCK.md)
 <!-- END GENERATED -->
+
+Inverse elliptic nome: solve `ellipticNome(m) = q` for `m` (Mathematica `InverseEllipticNomeQ`).
+
+## Details
+
+- `q` — Nome in `(0, 1)`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+InverseEllipticNomeQ(0.5); // => 0.99998952213731
+```
+
+## See Also
+
+`ellipticNome`.

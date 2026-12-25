@@ -19,3 +19,22 @@ bernstein(...args: unknown[]): string | number | number[] | Float64Array<ArrayBu
 
 **See Also:** [`assocLegendreP`](../a-2/assocLegendreP.md) · [`bernsteinMatrix`](bernsteinMatrix.md) · [`chebyshevT`](../c-2/chebyshevT.md) · [`chebyshevU`](../c-2/chebyshevU-2.md) · [`hermiteH`](../h-2/hermiteH.md) · [`laguerreL`](../l-1/laguerreL.md) · [`legendre`](../l-2/legendre.md) · [`legendreP`](../l-2/legendreP.md)
 <!-- END GENERATED -->
+
+Bernstein basis value `B_{i,n}(t)`.
+
+## Details
+
+- `n`, `i` — Degree and basis index.
+- `t` — Parameter; values outside `[0, 1]` continue the polynomial.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bernstein(2, 1, 0.5); // => 0.5
+```
+
+## See Also
+
+`bernsteinMatrix` gathers all bases.

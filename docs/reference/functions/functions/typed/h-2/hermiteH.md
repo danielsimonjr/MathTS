@@ -19,3 +19,21 @@ hermiteH(...args: unknown[]): string | number | number[] | Float64Array<ArrayBuf
 
 **See Also:** [`assocLegendreP`](../a-2/assocLegendreP.md) · [`bernstein`](../b-1/bernstein.md) · [`bernsteinMatrix`](../b-1/bernsteinMatrix.md) · [`chebyshevT`](../c-2/chebyshevT.md) · [`chebyshevU`](../c-2/chebyshevU-2.md) · [`laguerreL`](../l-1/laguerreL.md) · [`legendre`](../l-2/legendre.md) · [`legendreP`](../l-2/legendreP.md)
 <!-- END GENERATED -->
+
+Physicists' Hermite polynomial `H_n(x)`.
+
+## Details
+
+- `n`, `x` — Degree and point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+hermiteH(2, 0.5); // => -1
+```
+
+## See Also
+
+[`hermval`](hermval.md) evaluates series in the same basis.

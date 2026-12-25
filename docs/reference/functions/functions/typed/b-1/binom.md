@@ -20,3 +20,21 @@ binom(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`Ucheb`](../u-v/Ucheb.md) · [`betaln`](betaln.md) · [`ellipticCE`](../e-1/ellipticCE.md) · [`ellipticCK`](../e-1/ellipticCK.md)
 <!-- END GENERATED -->
+
+Binomial coefficient `C(n, k)`, exact for integer inputs where representable.
+
+## Details
+
+- `n`, `k` — Integers (or arrays); `k` outside `0..n` gives 0.
+
+## Examples
+
+### Basic Examples
+
+```ts
+binom(5, 2); // => 10
+```
+
+## See Also
+
+[`composition`](../c-3/composition.md) counts ordered parts, `bellNumbers` counts set partitions.

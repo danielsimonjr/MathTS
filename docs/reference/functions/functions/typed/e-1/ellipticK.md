@@ -22,3 +22,21 @@ ellipticK(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 
 **See Also:** [`ellipticE`](ellipticE.md)
 <!-- END GENERATED -->
+
+Complete elliptic integral of the first kind `K(m)`.
+
+## Details
+
+- `m` — Parameter.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ellipticK(0.5); // => 1.8540746773013717
+```
+
+## See Also
+
+`ellipticCK` complements it.

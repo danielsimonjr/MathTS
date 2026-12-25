@@ -22,3 +22,21 @@ besselJ1(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 
 **See Also:** [`besselI`](besselI.md) · [`besselIe`](besselIe.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJe`](besselJe.md) · [`besselK`](besselK.md) · [`besselKe`](besselKe.md) · [`besselY`](besselY.md)
 <!-- END GENERATED -->
+
+Bessel `J_1(x)`.
+
+## Details
+
+- `x` — Argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+besselJ1(1); // => 0.44005058574493355
+```
+
+## See Also
+
+`besselJ0`.

@@ -18,3 +18,22 @@ ellipticF(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`carlsonRC`](../c-1/carlsonRC.md) · [`carlsonRD`](../c-1/carlsonRD.md) · [`carlsonRF`](../c-1/carlsonRF.md) · [`carlsonRJ`](../c-1/carlsonRJ.md) · [`ellipticEIncomplete`](ellipticEIncomplete.md) · [`ellipticPi`](ellipticPi.md)
 <!-- END GENERATED -->
+
+Incomplete elliptic integral of the first kind `F(phi, m)` in radians.
+
+## Details
+
+- `phi` — Amplitude in radians.
+- `m` — Parameter.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ellipticF(0.5, 0.5); // => 0.5104671356280048
+```
+
+## See Also
+
+`ellipticEIncomplete` is the second kind, `ellipticK` completes.

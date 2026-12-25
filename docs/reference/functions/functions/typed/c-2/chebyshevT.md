@@ -19,3 +19,22 @@ chebyshevT(...args: unknown[]): string | number | number[] | Float64Array<ArrayB
 
 **See Also:** [`assocLegendreP`](../a-2/assocLegendreP.md) · [`bernstein`](../b-1/bernstein.md) · [`bernsteinMatrix`](../b-1/bernsteinMatrix.md) · [`chebyshevU`](chebyshevU-2.md) · [`hermiteH`](../h-2/hermiteH.md) · [`laguerreL`](../l-1/laguerreL.md) · [`legendre`](../l-2/legendre.md) · [`legendreP`](../l-2/legendreP.md)
 <!-- END GENERATED -->
+
+Chebyshev polynomial of the first kind `T_n(x)`.
+
+## Details
+
+- `n` — Degree (arrays of degrees and points supported).
+- `x` — Evaluation point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+chebyshevT(2, 0.5); // => -0.5
+```
+
+## See Also
+
+`chebyshevU` is the second kind, `ChebyshevU` the alias family.

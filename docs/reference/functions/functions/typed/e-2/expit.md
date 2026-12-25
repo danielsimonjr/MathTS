@@ -18,3 +18,21 @@ expit(...args: unknown[]): unknown
 
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`Ucheb`](../u-v/Ucheb.md) · [`betaln`](../b-1/betaln.md) · [`binom`](../b-1/binom.md) · [`ellipticCE`](../e-1/ellipticCE.md)
 <!-- END GENERATED -->
+
+Logistic sigmoid `1 / (1 + exp(-x))` (SciPy [`expit`](expit.md)).
+
+## Details
+
+- `x` — Scalar number, `Float64Array`, nested array, or matrix; arrays map element-wise.
+
+## Examples
+
+### Basic Examples
+
+```ts
+expit(2); // => 0.8807970779778823
+```
+
+## See Also
+
+[`logit`](../l-4/logit.md) is the inverse.

@@ -22,3 +22,21 @@ legendreP(...args: unknown[]): string | number | number[] | Float64Array<ArrayBu
 
 **See Also:** [`assocLegendreP`](../a-2/assocLegendreP.md) · [`bernstein`](../b-1/bernstein.md) · [`bernsteinMatrix`](../b-1/bernsteinMatrix.md) · [`chebyshevT`](../c-2/chebyshevT.md) · [`chebyshevU`](../c-2/chebyshevU-2.md) · [`hermiteH`](../h-2/hermiteH.md) · [`laguerreL`](../l-1/laguerreL.md) · [`legendre`](legendre.md)
 <!-- END GENERATED -->
+
+Legendre polynomial `P_n(x)`.
+
+## Details
+
+- `n`, `x` — Degree and point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+legendreP(2, 0.5); // => -0.125
+```
+
+## See Also
+
+[`legendre`](legendre.md) returns the list form.

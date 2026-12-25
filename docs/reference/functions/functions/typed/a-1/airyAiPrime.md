@@ -22,3 +22,21 @@ airyAiPrime(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Comple
 
 **See Also:** [`airy`](airy.md) · [`airyAi`](airyAi.md) · [`airyBi`](airyBi.md) · [`airyBiPrime`](airyBiPrime.md) · [`airye`](airye.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md) · [`fresnelC`](../f-1/fresnelC.md)
 <!-- END GENERATED -->
+
+Derivative of `Ai` (SciPy [`airy`](airy.md) prime column).
+
+## Details
+
+- `x` — Real argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+airyAiPrime(0); // => -0.2588194037928068
+```
+
+## See Also
+
+`DAi` is the Mathcad alias.

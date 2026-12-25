@@ -23,3 +23,22 @@ besselJ(args_0: Complex, args_1: number): Complex
 
 **See Also:** [`besselI`](besselI.md) · [`besselIe`](besselIe.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselJe`](besselJe.md) · [`besselK`](besselK.md) · [`besselKe`](besselKe.md) · [`besselY`](besselY.md)
 <!-- END GENERATED -->
+
+Bessel function of the first kind `J_v(x)`.
+
+## Details
+
+- `v` — Order (number).
+- `x` — Argument (number or array).
+
+## Examples
+
+### Basic Examples
+
+```ts
+besselJ(0, 1); // => 0.7651976865579666
+```
+
+## See Also
+
+`besselJ0` and `besselJ1` fix the order, `besselJe` scales.

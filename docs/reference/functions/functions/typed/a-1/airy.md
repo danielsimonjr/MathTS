@@ -21,3 +21,22 @@ airy(...args: unknown[]): [number, number, number, number] | [Complex, Complex, 
 
 **See Also:** [`airyAi`](airyAi.md) · [`airyAiPrime`](airyAiPrime.md) · [`airyBi`](airyBi.md) · [`airyBiPrime`](airyBiPrime.md) · [`airye`](airye.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md) · [`fresnelC`](../f-1/fresnelC.md)
 <!-- END GENERATED -->
+
+Airy functions in one call: `[Ai(x), Ai'(x), Bi(x), Bi'(x)]`.
+
+## Details
+
+- `x` — Real argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+airy(0).length; // => 4
+airy(0)[0]; // => 0.3550280538878172
+```
+
+## See Also
+
+`airyAi`, `airyBi`, `DAi`, `DBi`.

@@ -22,3 +22,21 @@ laguerreL(...args: unknown[]): string | number | number[] | Float64Array<ArrayBu
 
 **See Also:** [`assocLegendreP`](../a-2/assocLegendreP.md) · [`bernstein`](../b-1/bernstein.md) · [`bernsteinMatrix`](../b-1/bernsteinMatrix.md) · [`chebyshevT`](../c-2/chebyshevT.md) · [`chebyshevU`](../c-2/chebyshevU-2.md) · [`hermiteH`](../h-2/hermiteH.md) · [`legendre`](../l-2/legendre.md) · [`legendreP`](../l-2/legendreP.md)
 <!-- END GENERATED -->
+
+Generalized Laguerre polynomial `L_n^(alpha)(x)` with `alpha = 0`.
+
+## Details
+
+- `n`, `x` — Degree and point; an `alpha` third argument generalizes.
+
+## Examples
+
+### Basic Examples
+
+```ts
+laguerreL(2, 0.5); // => 0.125
+```
+
+## See Also
+
+[`lagval`](lagval.md) evaluates series.

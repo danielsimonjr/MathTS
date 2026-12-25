@@ -23,3 +23,21 @@ lambertW(args_0: Complex, args_1: number): Complex
 
 **See Also:** [`airy`](../a-1/airy.md) · [`airyAi`](../a-1/airyAi.md) · [`airyAiPrime`](../a-1/airyAiPrime.md) · [`airyBi`](../a-1/airyBi.md) · [`airyBiPrime`](../a-1/airyBiPrime.md) · [`airye`](../a-1/airye.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md)
 <!-- END GENERATED -->
+
+Lambert W function: the principal branch solving `W e^W = x`.
+
+## Details
+
+- `x` — Real argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+lambertW(1); // => 0.5671432904097838
+```
+
+## See Also
+
+`expIntegralEi`.

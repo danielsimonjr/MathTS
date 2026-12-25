@@ -19,3 +19,21 @@ Ucheb(...args: unknown[]): string | number | number[] | Float64Array<ArrayBuffer
 
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`betaln`](../b-1/betaln.md) · [`binom`](../b-1/binom.md) · [`ellipticCE`](../e-1/ellipticCE.md) · [`ellipticCK`](../e-1/ellipticCK.md)
 <!-- END GENERATED -->
+
+Mathcad alias for `chebyshevU`.
+
+## Details
+
+- `n`, `x` — Degree and evaluation point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+Ucheb(2, 0.5); // => 0
+```
+
+## See Also
+
+`chebyshevU`.

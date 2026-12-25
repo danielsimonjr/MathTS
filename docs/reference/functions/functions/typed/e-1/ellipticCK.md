@@ -18,3 +18,21 @@ ellipticCK(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`Ucheb`](../u-v/Ucheb.md) · [`betaln`](../b-1/betaln.md) · [`binom`](../b-1/binom.md) · [`ellipticCE`](ellipticCE.md)
 <!-- END GENERATED -->
+
+Complementary complete elliptic integral of the first kind, `K(1 - m)` (MATLAB `ellipticCK`).
+
+## Details
+
+- `m` — Parameter of the complementary integral.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ellipticCK(0.5); // => 1.8540746773013717
+```
+
+## See Also
+
+`ellipticK` is the non-complementary form.

@@ -20,3 +20,23 @@ ellipticPi(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`carlsonRC`](../c-1/carlsonRC.md) · [`carlsonRD`](../c-1/carlsonRD.md) · [`carlsonRF`](../c-1/carlsonRF.md) · [`carlsonRJ`](../c-1/carlsonRJ.md) · [`ellipticEIncomplete`](ellipticEIncomplete.md) · [`ellipticF`](ellipticF.md)
 <!-- END GENERATED -->
+
+Incomplete elliptic integral of the third kind `Pi(n, phi, m)`.
+
+## Details
+
+- `n` — Characteristic.
+- `phi` — Amplitude.
+- `m` — Parameter.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ellipticPi(0.5, 0.5, 0.5); // => 0.5326042322277694
+```
+
+## See Also
+
+`ellipticCPi` completes complementary form.

@@ -23,3 +23,21 @@ besselK(args_0: Complex, args_1: number): Complex
 
 **See Also:** [`besselI`](besselI.md) · [`besselIe`](besselIe.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselJe`](besselJe.md) · [`besselKe`](besselKe.md) · [`besselY`](besselY.md)
 <!-- END GENERATED -->
+
+Modified Bessel function of the second kind `K_v(x)`.
+
+## Details
+
+- `v`, `x` — Order and positive argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+besselK(0, 1); // => 0.42102443824070834
+```
+
+## See Also
+
+`besselKe` scales.

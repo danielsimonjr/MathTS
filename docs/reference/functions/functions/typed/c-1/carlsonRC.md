@@ -18,3 +18,21 @@ carlsonRC(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`carlsonRD`](carlsonRD.md) · [`carlsonRF`](carlsonRF.md) · [`carlsonRJ`](carlsonRJ.md) · [`ellipticEIncomplete`](../e-1/ellipticEIncomplete.md) · [`ellipticF`](../e-1/ellipticF.md) · [`ellipticPi`](../e-1/ellipticPi.md)
 <!-- END GENERATED -->
+
+Carlson degenerate integral `RC(x, y)` (two arguments).
+
+## Details
+
+- `x`, `y` — Non-negative arguments.
+
+## Examples
+
+### Basic Examples
+
+```ts
+carlsonRC(1, 1); // => 1
+```
+
+## See Also
+
+`carlsonRF`.

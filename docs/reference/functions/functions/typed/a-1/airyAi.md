@@ -22,3 +22,21 @@ airyAi(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 
 **See Also:** [`airy`](airy.md) · [`airyAiPrime`](airyAiPrime.md) · [`airyBi`](airyBi.md) · [`airyBiPrime`](airyBiPrime.md) · [`airye`](airye.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md) · [`fresnelC`](../f-1/fresnelC.md)
 <!-- END GENERATED -->
+
+Airy function of the first kind `Ai(x)`.
+
+## Details
+
+- `x` — Real argument (arrays supported).
+
+## Examples
+
+### Basic Examples
+
+```ts
+airyAi(0); // => 0.3550280538878172
+```
+
+## See Also
+
+`airyBi` and `DAi`.

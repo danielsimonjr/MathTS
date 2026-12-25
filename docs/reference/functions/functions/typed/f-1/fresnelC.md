@@ -22,3 +22,22 @@ fresnelC(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 
 **See Also:** [`airy`](../a-1/airy.md) · [`airyAi`](../a-1/airyAi.md) · [`airyAiPrime`](../a-1/airyAiPrime.md) · [`airyBi`](../a-1/airyBi.md) · [`airyBiPrime`](../a-1/airyBiPrime.md) · [`airye`](../a-1/airye.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md)
 <!-- END GENERATED -->
+
+Fresnel cosine integral `C(x)`.
+
+## Details
+
+- `x` — Real argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+fresnelC(0); // => 0
+fresnelC(1); // => 0.7798934003768226
+```
+
+## See Also
+
+`fresnelS`.

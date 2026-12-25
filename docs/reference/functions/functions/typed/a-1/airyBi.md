@@ -22,3 +22,21 @@ airyBi(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 
 **See Also:** [`airy`](airy.md) · [`airyAi`](airyAi.md) · [`airyAiPrime`](airyAiPrime.md) · [`airyBiPrime`](airyBiPrime.md) · [`airye`](airye.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md) · [`fresnelC`](../f-1/fresnelC.md)
 <!-- END GENERATED -->
+
+Airy function of the second kind `Bi(x)`.
+
+## Details
+
+- `x` — Real argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+airyBi(0); // => 0.6149266274460007
+```
+
+## See Also
+
+`airyAi`.

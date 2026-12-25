@@ -23,3 +23,21 @@ besselKe(args_0: Complex, args_1: number): Complex
 
 **See Also:** [`besselI`](besselI.md) · [`besselIe`](besselIe.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselJe`](besselJe.md) · [`besselK`](besselK.md) · [`besselY`](besselY.md)
 <!-- END GENERATED -->
+
+Exponentially scaled modified Bessel of the second kind (SciPy [`kve`](../../special/k-2/kve.md)).
+
+## Details
+
+- `v`, `x` — Order and argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+besselKe(0, 1); // => 1.1444630798068942
+```
+
+## See Also
+
+`besselK`.

@@ -19,3 +19,21 @@ eval_chebyu(...args: unknown[]): string | number | number[] | Float64Array<Array
 
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`Ucheb`](../u-v/Ucheb.md) · [`betaln`](../b-1/betaln.md) · [`binom`](../b-1/binom.md) · [`ellipticCE`](ellipticCE.md)
 <!-- END GENERATED -->
+
+SciPy alias for `chebyshevU`.
+
+## Details
+
+- `n`, `x` — Degree and evaluation point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+eval_chebyu(2, 0.5); // => 0
+```
+
+## See Also
+
+`chebyshevU`.

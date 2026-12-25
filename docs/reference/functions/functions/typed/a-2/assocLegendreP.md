@@ -16,3 +16,22 @@ assocLegendreP(n: number, m: number, x: number, options: AssocLegendrePOptions =
 
 **See Also:** [`bernstein`](../b-1/bernstein.md) · [`bernsteinMatrix`](../b-1/bernsteinMatrix.md) · [`chebyshevT`](../c-2/chebyshevT.md) · [`chebyshevU`](../c-2/chebyshevU-2.md) · [`hermiteH`](../h-2/hermiteH.md) · [`laguerreL`](../l-1/laguerreL.md) · [`legendre`](../l-2/legendre.md) · [`legendreP`](../l-2/legendreP.md)
 <!-- END GENERATED -->
+
+Associated Legendre polynomial `P_n^m(x)`.
+
+## Details
+
+- `n`, `m` — Degree and order.
+- `x` — Point.
+
+## Examples
+
+### Basic Examples
+
+```ts
+assocLegendreP(2, 1, 0.5); // => -1.299038105676658
+```
+
+## See Also
+
+`legendreP` is the `m = 0` case.

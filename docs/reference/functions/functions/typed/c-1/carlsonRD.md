@@ -18,3 +18,21 @@ carlsonRD(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`carlsonRC`](carlsonRC.md) · [`carlsonRF`](carlsonRF.md) · [`carlsonRJ`](carlsonRJ.md) · [`ellipticEIncomplete`](../e-1/ellipticEIncomplete.md) · [`ellipticF`](../e-1/ellipticF.md) · [`ellipticPi`](../e-1/ellipticPi.md)
 <!-- END GENERATED -->
+
+Carlson symmetric integral of the second kind `RD(x, y, z)`.
+
+## Details
+
+- `x`, `y`, `z` — Non-negative arguments.
+
+## Examples
+
+### Basic Examples
+
+```ts
+carlsonRD(1, 1, 1); // => 1
+```
+
+## See Also
+
+`carlsonRF`.

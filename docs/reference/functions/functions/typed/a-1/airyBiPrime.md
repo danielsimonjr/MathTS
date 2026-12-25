@@ -22,3 +22,21 @@ airyBiPrime(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Comple
 
 **See Also:** [`airy`](airy.md) · [`airyAi`](airyAi.md) · [`airyAiPrime`](airyAiPrime.md) · [`airyBi`](airyBi.md) · [`airye`](airye.md) · [`cosIntegral`](../c-4/cosIntegral.md) · [`expIntegralEi`](../e-1/expIntegralEi.md) · [`fresnelC`](../f-1/fresnelC.md)
 <!-- END GENERATED -->
+
+Derivative of `Bi`.
+
+## Details
+
+- `x` — Real argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+airyBiPrime(0); // => 0.4482883573538264
+```
+
+## See Also
+
+`DBi`.

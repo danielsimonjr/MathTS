@@ -18,3 +18,21 @@ ellipticEIncomplete(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`carlsonRC`](../c-1/carlsonRC.md) · [`carlsonRD`](../c-1/carlsonRD.md) · [`carlsonRF`](../c-1/carlsonRF.md) · [`carlsonRJ`](../c-1/carlsonRJ.md) · [`ellipticF`](ellipticF.md) · [`ellipticPi`](ellipticPi.md)
 <!-- END GENERATED -->
+
+Incomplete elliptic integral of the second kind `E(phi, m)`.
+
+## Details
+
+- `phi`, `m` — Amplitude and parameter.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ellipticEIncomplete(0.5, 0.5); // => 0.48991095979251725
+```
+
+## See Also
+
+`ellipticF`.

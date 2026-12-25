@@ -23,3 +23,21 @@ ellipticE(...args: unknown[]): number | Float64Array<ArrayBufferLike> | Complex
 
 **See Also:** [`ellipticK`](ellipticK.md)
 <!-- END GENERATED -->
+
+Complete elliptic integral of the second kind `E(m)`.
+
+## Details
+
+- `m` — Parameter; `ellipticE(m) = E(pi/2, m)`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+ellipticE(0.5); // => 1.3506438810476753
+```
+
+## See Also
+
+`ellipticCE` complements it.

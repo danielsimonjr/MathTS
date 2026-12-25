@@ -18,3 +18,21 @@ logNdtr(...args: unknown[]): number | Float64Array<ArrayBufferLike>
 
 **See Also:** [`ChebyshevU`](../c-1/ChebyshevU.md) · [`DAi`](../d-1/DAi.md) · [`DBi`](../d-1/DBi.md) · [`InverseEllipticNomeQ`](../i-1/InverseEllipticNomeQ.md) · [`Ucheb`](../u-v/Ucheb.md) · [`betaln`](../b-1/betaln.md) · [`binom`](../b-1/binom.md) · [`ellipticCE`](../e-1/ellipticCE.md)
 <!-- END GENERATED -->
+
+CamelCase alias of [`log_ndtr`](log_ndtr.md).
+
+## Details
+
+- `x` — Quantile of the standard normal.
+
+## Examples
+
+### Basic Examples
+
+```ts
+logNdtr(0); // => -0.6931471805599453
+```
+
+## See Also
+
+[`log_ndtr`](log_ndtr.md).

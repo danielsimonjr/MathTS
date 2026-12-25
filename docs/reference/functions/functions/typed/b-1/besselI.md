@@ -23,3 +23,21 @@ besselI(args_0: Complex, args_1: number): Complex
 
 **See Also:** [`besselIe`](besselIe.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselJe`](besselJe.md) · [`besselK`](besselK.md) · [`besselKe`](besselKe.md) · [`besselY`](besselY.md)
 <!-- END GENERATED -->
+
+Modified Bessel function of the first kind `I_v(x)`.
+
+## Details
+
+- `v`, `x` — Order and argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+besselI(0, 1); // => 1.2660658777520082
+```
+
+## See Also
+
+`besselK` decays, `besselIe` scales.
