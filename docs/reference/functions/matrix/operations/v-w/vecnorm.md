@@ -14,7 +14,7 @@
 vecnorm(A: readonly number[] | Float64Array | LinalgMatrixInput, p?: number | 'fro', dim?: 1 | 2): number | number[]
 ```
 
-**See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m-n/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`cond1`](../c-1/cond1.md)
+**See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`cond1`](../c-1/cond1.md)
 <!-- END GENERATED -->
 
 Vector `p`-norm along a dimension.
@@ -46,4 +46,4 @@ vecnorm([
 
 ## See Also
 
-[`vectorNorm`](vectorNorm.md) takes arbitrary axes and [`norme`](../m-n/norme.md) the whole-flat view.
+[`vectorNorm`](vectorNorm.md) takes arbitrary axes and [`norme`](../n-o/norme.md) the whole-flat view.

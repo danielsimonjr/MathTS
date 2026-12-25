@@ -14,7 +14,7 @@
 vectorNorm(x: unknown, options?: VectorNormOptions): number | unknown[]
 ```
 
-**See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m-n/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`cond1`](../c-1/cond1.md)
+**See Also:** [`Adjugate`](../a-b/Adjugate.md) · [`Band`](../a-b/Band.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](../a-b/adjugate-2.md) · [`bandwidth`](../a-b/bandwidth.md) · [`cond1`](../c-1/cond1.md)
 <!-- END GENERATED -->
 
 Vector norm over chosen axes of an N-D array.
@@ -51,4 +51,4 @@ vectorNorm(
 
 ## See Also
 
-[`vecnorm`](vecnorm.md) is the MATLAB row/column form, and [`matrixNorm`](../m-n/matrixNorm.md) the induced matrix norms.
+[`vecnorm`](vecnorm.md) is the MATLAB row/column form, and [`matrixNorm`](../m/matrixNorm.md) the induced matrix norms.

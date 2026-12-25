@@ -16,7 +16,7 @@ spsolveTriangular(A: SparseMatrixInput, b: ReadonlyArray<readonly number[]> | De
 spsolveTriangular(A: SparseMatrixInput, b: SparseRhs, opts?: SpsolveTriangularOptions): number[] | number[][]
 ```
 
-**See Also:** [`factorized`](../e-f/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](sparseInv.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`splu`](splu.md) · [`spnorm`](spnorm.md) · [`spsolve`](spsolve.md)
+**See Also:** [`factorized`](../f-h/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](sparseInv.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`splu`](splu.md) · [`spnorm`](spnorm.md) · [`spsolve`](spsolve.md)
 <!-- END GENERATED -->
 
 Solve a triangular sparse system by direct substitution.
