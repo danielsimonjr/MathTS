@@ -16,3 +16,24 @@ isFraction(value: unknown): value is Fraction
 
 **See Also:** [`rationalPow`](../r-u/rationalPow.md)
 <!-- END GENERATED -->
+
+Test whether a value is a `Fraction`.
+
+## Details
+
+- `isFraction(value)` is an `instanceof` test first and reads a prototype brand second, so a `Fraction` of a second copy of the package answers true as well.
+- `Complex` values and plain numbers answer false.
+
+## Examples
+
+### Basic Examples
+
+```ts
+isFraction(new Fraction(1, 2)); // => true
+isFraction(new Complex(2, 3)); // => false
+isFraction(0.5); // => false
+```
+
+## See Also
+
+.
