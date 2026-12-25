@@ -16,3 +16,32 @@ VectorLessEqual(values: readonly (PageArrayInput | Float64Array | number)[], con
 
 **See Also:** [`VectorGreater`](VectorGreater.md) · [`VectorGreaterEqual`](VectorGreaterEqual.md) · [`VectorLess`](VectorLess.md)
 <!-- END GENERATED -->
+
+Test an ordering chain `x ≼ y` under an ordering cone.
+
+## Details
+
+- `VectorLessEqual(values, cone?)` returns `true` when each neighboring difference `y - x` lies in the cone boundary included — for the default cone, every component of `x` is at most the matching one of `y`.
+
+## Options
+
+- `cone` — the ordering cone (default `'NonNegativeCone'`).
+
+## Examples
+
+### Basic Examples
+
+```ts
+VectorLessEqual([
+  [1, 1],
+  [1, 2],
+]); // => true
+VectorLessEqual([
+  [1, 1],
+  [1, 1],
+]); // => true
+```
+
+## See Also
+
+[`VectorLess`](VectorLess.md) is the strict form, and [`VectorGreaterEqual`](VectorGreaterEqual.md) the mirrored one.
