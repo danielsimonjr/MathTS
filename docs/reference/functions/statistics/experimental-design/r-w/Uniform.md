@@ -16,3 +16,21 @@ Uniform(a?: number, b?: number): MonteCarloDistSpec
 
 **See Also:** [`LogNormal`](../f-q/LogNormal.md) · [`Normal`](../f-q/Normal.md) · [`Weibull`](Weibull.md) · [`lhsdesign`](../f-q/lhsdesign.md) · [`lhsnorm`](../f-q/lhsnorm.md) · [`montecarlo`](../f-q/montecarlo.md)
 <!-- END GENERATED -->
+
+Distribution specifier for `montecarlo`, wrapping the uniform law.
+
+## Details
+
+- `Uniform(a, b)` (defaults 0 and 1) builds a specifier usable with `montecarlo`; `b` must exceed `a`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+Uniform(0, 1) instanceof Object; // => true
+```
+
+## See Also
+
+{Normal@experimental-design} is the normal form; {montecarlo@experimental-design} consumes the specifiers.

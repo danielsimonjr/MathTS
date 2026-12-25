@@ -16,3 +16,22 @@ optimalDOE(numFactors: number, numRuns: number, opts?: OptimalDOEOptions): Optim
 
 **See Also:** [`candexch`](../a-e/candexch.md) · [`candgen`](../a-e/candgen.md) · [`cordexch`](../a-e/cordexch.md) · [`daugment`](../a-e/daugment.md) · [`dcovary`](../a-e/dcovary.md) · [`rowexch`](../r-w/rowexch.md)
 <!-- END GENERATED -->
+
+Optimal design object under the 'D', 'A', 'I' or 'G' criterion.
+
+## Details
+
+- `optimalDOE(numFactors, numRuns, opts?)` maximizes `det(X^T X)` under 'D', minimizes the average parameter variance under 'A', and minimizes the average ('I') or maximum ('G') prediction variance over the candidate space.
+- The `model`, the algorithm (`tries`, `maxIter`), `bounds`, `levels` and `seed` shape the search.
+
+## Examples
+
+### Basic Examples
+
+```ts
+optimalDOE(2, 4, { model: 'linear' }).design.length; // => 4
+```
+
+## See Also
+
+{candexch@experimental-design} is the D-only row form; {cordexch@experimental-design} the D-only coordinate form.

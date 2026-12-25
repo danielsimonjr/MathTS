@@ -16,3 +16,21 @@ dcovary(numFactors: number, covariates: readonly (readonly number[])[], model?: 
 
 **See Also:** [`candexch`](candexch.md) · [`candgen`](candgen.md) · [`cordexch`](cordexch.md) · [`daugment`](daugment.md) · [`optimalDOE`](../f-q/optimalDOE.md) · [`rowexch`](../r-w/rowexch.md)
 <!-- END GENERATED -->
+
+D-optimal design with fixed per-run covariates in the model.
+
+## Details
+
+- `dcovary(numFactors, covariates, model?, opts?)` optimizes the controllable factors over the given `covariates` (one row per run), in the combined model; the result carries `settings`, `covariates`, `fullDesign`, `modelMatrix`, `logDet` and `dEfficiency`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof dcovary; // => 'function'
+```
+
+## See Also
+
+{cordexch@experimental-design} is the covariate-free form.

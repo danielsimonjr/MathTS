@@ -16,3 +16,21 @@ addruns(design: readonly (readonly number[])[], runsToAdd: number | readonly (re
 
 **See Also:** [`Residual`](../r-w/Residual.md) · [`addReplicates`](addReplicates.md) · [`coefci`](coefci.md) · [`doelabel`](doelabel.md) · [`effects`](effects.md) · [`effectsgraph`](effectsgraph.md) · [`randomize`](../r-w/randomize.md) · [`randomizeRunOrder`](../r-w/randomizeRunOrder.md)
 <!-- END GENERATED -->
+
+Append explicit run rows or center-point runs to a design (MATLAB `addruns`).
+
+## Details
+
+- `addruns(design, n)` appends n runs at the template values (the origin by default), and `addruns(design, matrix)` appends the given rows; `{ values }` sets the template.
+
+## Examples
+
+### Basic Examples
+
+```ts
+addruns([[1], [2]], 2); // => [[1], [2], [0], [0]]
+```
+
+## See Also
+
+{addReplicates@experimental-design} copies existing runs.

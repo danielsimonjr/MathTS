@@ -16,3 +16,21 @@ cordexch(numFactors: number, numRuns: number, model?: DoeModelSpec, opts?: CordE
 
 **See Also:** [`candexch`](candexch.md) · [`candgen`](candgen.md) · [`daugment`](daugment.md) · [`dcovary`](dcovary.md) · [`optimalDOE`](../f-q/optimalDOE.md) · [`rowexch`](../r-w/rowexch.md)
 <!-- END GENERATED -->
+
+D-optimal design by coordinate exchange (MATLAB `cordexch`).
+
+## Details
+
+- `cordexch(numFactors, numRuns, model?, opts?)` optimizes one coordinate at a time (Meyer and Nachtsheim, 1995) and returns `{ settings, modelMatrix, logDet, dEfficiency }`; `tries`, `maxIter`, `bounds`, `levels` and `seed` shape the search.
+
+## Examples
+
+### Basic Examples
+
+```ts
+typeof cordexch; // => 'function'
+```
+
+## See Also
+
+{rowexch@experimental-design} exchanges whole rows; {optimalDOE@experimental-design} carries the other criteria.

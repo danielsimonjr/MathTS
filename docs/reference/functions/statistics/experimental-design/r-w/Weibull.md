@@ -16,3 +16,21 @@ Weibull(shape: number, scale?: number): MonteCarloDistSpec
 
 **See Also:** [`LogNormal`](../f-q/LogNormal.md) · [`Normal`](../f-q/Normal.md) · [`Uniform`](Uniform.md) · [`lhsdesign`](../f-q/lhsdesign.md) · [`lhsnorm`](../f-q/lhsnorm.md) · [`montecarlo`](../f-q/montecarlo.md)
 <!-- END GENERATED -->
+
+Distribution specifier for `montecarlo`, wrapping the Weibull law.
+
+## Details
+
+- `Weibull(shape, scale)` builds a specifier usable with `montecarlo`; the parameters are the Weibull scale and shape.
+
+## Examples
+
+### Basic Examples
+
+```ts
+Weibull(2, 1) instanceof Object; // => true
+```
+
+## See Also
+
+{LogNormal@experimental-design} and {Normal@experimental-design} are the other specifiers.

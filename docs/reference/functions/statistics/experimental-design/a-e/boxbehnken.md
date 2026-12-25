@@ -16,3 +16,21 @@ boxbehnken(numFactors: number, opts?: BoxBehnkenOptions): number[][]
 
 **See Also:** [`bbdesign`](bbdesign.md) · [`boxwilson`](boxwilson.md) · [`ccdesign`](ccdesign.md) · [`mixtureDOE`](../f-q/mixtureDOE.md) · [`responseSurfaceDOE`](../r-w/responseSurfaceDOE.md)
 <!-- END GENERATED -->
+
+Box-Behnken design with natural bounds, replicates and randomization (the Mathcad form).
+
+## Details
+
+- `boxbehnken(n)` gives the same coded design as `bbdesign`; `{ center, replicates, bounds, randomize, seed }` post-process it.
+
+## Examples
+
+### Basic Examples
+
+```ts
+boxbehnken(3).length; // => 15
+```
+
+## See Also
+
+{bbdesign@experimental-design} is the MATLAB form.

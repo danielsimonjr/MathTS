@@ -16,3 +16,21 @@ LogNormal(mu?: number, sigma?: number): MonteCarloDistSpec
 
 **See Also:** [`Normal`](Normal.md) · [`Uniform`](../r-w/Uniform.md) · [`Weibull`](../r-w/Weibull.md) · [`lhsdesign`](lhsdesign.md) · [`lhsnorm`](lhsnorm.md) · [`montecarlo`](montecarlo.md)
 <!-- END GENERATED -->
+
+Distribution specifier for `montecarlo`, wrapping the lognormal law.
+
+## Details
+
+- `LogNormal(mu, sigma)` (defaults 0 and 1) parameterizes the logarithms, as the lognormal law does.
+
+## Examples
+
+### Basic Examples
+
+```ts
+LogNormal(0, 1) instanceof Object; // => true
+```
+
+## See Also
+
+{Normal@experimental-design} is the plain form; {montecarlo@experimental-design} consumes the specifiers.

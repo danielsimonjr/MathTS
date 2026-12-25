@@ -16,3 +16,22 @@ fractionalFactorialDOE(spec: number | string, numRunsOrOpts?: number | Fractiona
 
 **See Also:** [`doeBlock`](../a-e/doeBlock.md) · [`ff2n`](ff2n.md) · [`foldover`](foldover.md) · [`fracfact`](fracfact.md) · [`fracfactgen`](fracfactgen.md) · [`fractalias`](fractalias.md) · [`fractfact`](fractfact.md) · [`fractionalFactorialTypes`](fractionalFactorialTypes.md)
 <!-- END GENERATED -->
+
+Structured 2-level fractional factorial DOE object.
+
+## Details
+
+- `fractionalFactorialDOE(spec, ...)` takes a type name of `fractionalFactorialTypes`, a generator string ('a b c abc') or `(numFactors, numRuns?, opts?)`; the result carries `design`, `generators`, `definingRelations`, `aliases`, `resolution`, `numRuns`, `numFactors` and `factorNames`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = fractionalFactorialDOE('2^(5-1)_V');
+r.design.length; // => 16
+```
+
+## See Also
+
+{fracfact@experimental-design} is the matrix form; {fractionalFactorialTypes@experimental-design} lists the catalog.

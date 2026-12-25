@@ -16,3 +16,21 @@ fracfactgen(effects: number | string | readonly string[], k?: number, res?: numb
 
 **See Also:** [`doeBlock`](../a-e/doeBlock.md) · [`ff2n`](ff2n.md) · [`foldover`](foldover.md) · [`fracfact`](fracfact.md) · [`fractalias`](fractalias.md) · [`fractfact`](fractfact.md) · [`fractionalFactorialDOE`](fractionalFactorialDOE.md) · [`fractionalFactorialTypes`](fractionalFactorialTypes.md)
 <!-- END GENERATED -->
+
+Minimum-aberration generators for a 2-level fractional factorial design.
+
+## Details
+
+- `fracfactgen(effects, k?, res?)` takes the number of factors, a required-effects string (for example 'a b c d ab') or the terms as an array; `k` fixes the run count `2^k` and is chosen by the smallest estimable design otherwise, subject to the minimum resolution (default 3).
+
+## Examples
+
+### Basic Examples
+
+```ts
+fracfactgen(4); // => ['a', 'b', 'c', 'abc']
+```
+
+## See Also
+
+{fracfact@experimental-design} runs the generators; {fractionalFactorialDOE@experimental-design} labels the runs.

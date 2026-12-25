@@ -18,3 +18,21 @@ Residual(model: LinearModelClass | OlsResult, type?: ResidualType): number[]
 
 **See Also:** [`addReplicates`](../a-e/addReplicates.md) · [`addruns`](../a-e/addruns.md) · [`coefci`](../a-e/coefci.md) · [`doelabel`](../a-e/doelabel.md) · [`effects`](../a-e/effects.md) · [`effectsgraph`](../a-e/effectsgraph.md) · [`randomize`](randomize.md) · [`randomizeRunOrder`](randomizeRunOrder.md)
 <!-- END GENERATED -->
+
+Regression residuals in the raw, Pearson, standardized or studentized form.
+
+## Details
+
+- `Residual(observed, predicted)` subtracts, `Residual(X, y, beta)` subtracts the fit `X beta`, and `Residual(model, type?)` reads a fitted model; `type` is 'raw' (default), 'pearson', 'standardized' or 'studentized'.
+
+## Examples
+
+### Basic Examples
+
+```ts
+Residual([10, 12], [9, 11]); // => [1, 1]
+```
+
+## See Also
+
+{coefci@experimental-design} gives the coefficient limits.

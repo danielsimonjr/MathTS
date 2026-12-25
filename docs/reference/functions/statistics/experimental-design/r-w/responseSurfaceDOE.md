@@ -16,3 +16,22 @@ responseSurfaceDOE(numFactors: number, opts?: ResponseSurfaceDOEOptions): Respon
 
 **See Also:** [`bbdesign`](../a-e/bbdesign.md) · [`boxbehnken`](../a-e/boxbehnken.md) · [`boxwilson`](../a-e/boxwilson.md) · [`ccdesign`](../a-e/ccdesign.md) · [`mixtureDOE`](../f-q/mixtureDOE.md)
 <!-- END GENERATED -->
+
+Structured response-surface design object over the 'ccd' or 'boxbehnken' method.
+
+## Details
+
+- `responseSurfaceDOE(numFactors, opts?)` builds the design of the `method` and returns the labeled object `design`, `codedDesign`, `method`, `alpha`, `factorNames`, `numRuns` and `numFactors`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = responseSurfaceDOE(3, { method: 'boxbehnken' });
+r.numRuns; // => 15
+```
+
+## See Also
+
+{ccdesign@experimental-design} and {bbdesign@experimental-design} are the matrix forms.

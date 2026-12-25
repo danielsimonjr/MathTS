@@ -16,3 +16,22 @@ fractalias(generatorsOrFactors: string | readonly string[] | number, numRunsOrOp
 
 **See Also:** [`doeBlock`](../a-e/doeBlock.md) · [`ff2n`](ff2n.md) · [`foldover`](foldover.md) · [`fracfact`](fracfact.md) · [`fracfactgen`](fracfactgen.md) · [`fractfact`](fractfact.md) · [`fractionalFactorialDOE`](fractionalFactorialDOE.md) · [`fractionalFactorialTypes`](fractionalFactorialTypes.md)
 <!-- END GENERATED -->
+
+Defining relation, resolution and alias chains of a 2-level fractional factorial.
+
+## Details
+
+- `fractalias(generatorsOrFactors, ...)` accepts the generator string or array, or `(numFactors, numRuns)` and builds the design itself; the result carries `generators`, `definingRelations`, `resolution` and `aliases`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+fractalias('a b c abc').resolution; // => 4
+fractalias('a b c abc').definingRelations; // => ['ABCD']
+```
+
+## See Also
+
+{fractresol@experimental-design} reads the resolution alone; {fractruns@experimental-design} sizes the design.
