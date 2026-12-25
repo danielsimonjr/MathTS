@@ -21,3 +21,22 @@ not(...args: unknown[]): unknown
 
 **See Also:** [`and`](../a-1/and.md) · [`nullish`](nullish.md) · [`or`](../o/or.md) · [`xnor`](../w-z/xnor.md) · [`xor`](../w-z/xor.md)
 <!-- END GENERATED -->
+
+Logical negation under the MathTS truthiness rules.
+
+## Details
+
+- `x` — Number, bigint, `BigNumber`, `Fraction`, `Complex`, `Unit`, array, or matrix.
+
+## Examples
+
+### Basic Examples
+
+```ts
+not(2); // => false
+not(0); // => true
+```
+
+## See Also
+
+[`and`](../a-1/and.md), [`or`](../o/or.md), [`xor`](../w-z/xor.md).

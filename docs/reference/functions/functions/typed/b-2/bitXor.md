@@ -20,3 +20,21 @@ bitXor(...args: unknown[]): number | bigint | BigNumber | Int32Array<ArrayBuffer
 
 **See Also:** [`bitAnd`](../b-1/bitAnd.md) · [`bitNot`](bitNot.md) · [`bitOr`](bitOr.md) · [`leftShift`](../l-2/leftShift.md) · [`rightArithShift`](../r-1/rightArithShift.md) · [`rightLogShift`](../r-2/rightLogShift.md)
 <!-- END GENERATED -->
+
+Bitwise exclusive OR of two integers.
+
+## Details
+
+- `x`, `y` — Integer operands with the same type support as `bitAnd`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bitXor(0b1010, 0b1100); // => 6
+```
+
+## See Also
+
+`bitNot` negates all bits.

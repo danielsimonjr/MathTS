@@ -20,3 +20,21 @@ bitNot(...args: unknown[]): unknown
 
 **See Also:** [`bitAnd`](../b-1/bitAnd.md) · [`bitOr`](bitOr.md) · [`bitXor`](bitXor.md) · [`leftShift`](../l-2/leftShift.md) · [`rightArithShift`](../r-1/rightArithShift.md) · [`rightLogShift`](../r-2/rightLogShift.md)
 <!-- END GENERATED -->
+
+Bitwise NOT of an integer (two's complement negation).
+
+## Details
+
+- `x` — Integer operand with the same type support as `bitAnd`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bitNot(2); // => -3
+```
+
+## See Also
+
+`bitAnd`, `bitOr`, `bitXor`.

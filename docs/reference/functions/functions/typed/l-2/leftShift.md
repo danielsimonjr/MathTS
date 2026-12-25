@@ -20,3 +20,21 @@ leftShift(...args: unknown[]): number | bigint | BigNumber | Int32Array<ArrayBuf
 
 **See Also:** [`bitAnd`](../b-1/bitAnd.md) · [`bitNot`](../b-2/bitNot.md) · [`bitOr`](../b-2/bitOr.md) · [`bitXor`](../b-2/bitXor.md) · [`rightArithShift`](../r-1/rightArithShift.md) · [`rightLogShift`](../r-2/rightLogShift.md)
 <!-- END GENERATED -->
+
+Bitwise left shift `x << y`.
+
+## Details
+
+- `x`, `y` — Integer operands with the same type support as `bitAnd`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+leftShift(4, 2); // => 16
+```
+
+## See Also
+
+`rightArithShift` and `rightLogShift`.

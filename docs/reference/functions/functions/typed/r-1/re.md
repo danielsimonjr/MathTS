@@ -21,3 +21,22 @@ re(...args: unknown[]): unknown
 
 **See Also:** [`ReIm`](ReIm.md) · [`arg`](../a-1/arg.md) · [`conj`](../c-3/conj.md) · [`im`](../i-1/im.md) · [`signIm`](../s-1/signIm.md)
 <!-- END GENERATED -->
+
+Real part of a complex value; real values return unchanged.
+
+## Details
+
+- `z` — Number, bigint, `BigNumber`, `Complex`, array, or matrix.
+
+## Examples
+
+### Basic Examples
+
+```ts
+re(new Complex(3, 4)); // => 3
+re(5); // => 5
+```
+
+## See Also
+
+[`im`](../i-1/im.md) reads the imaginary part.

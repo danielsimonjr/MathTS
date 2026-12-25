@@ -23,3 +23,22 @@ xor(...args: unknown[]): boolean | SymValue
 
 **See Also:** [`and`](../a-1/and.md) · [`not`](../n-1/not.md) · [`nullish`](../n-1/nullish.md) · [`or`](../o/or.md) · [`xnor`](xnor.md)
 <!-- END GENERATED -->
+
+Logical exclusive OR, variadic; true when exactly an odd count of truthy operands.
+
+## Details
+
+- `...args` — Same types as [`and`](../a-1/and.md).
+
+## Examples
+
+### Basic Examples
+
+```ts
+xor(1, 0); // => true
+xor(1, 2); // => false
+```
+
+## See Also
+
+[`xnor`](xnor.md) is the negation.

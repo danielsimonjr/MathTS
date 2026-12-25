@@ -20,3 +20,23 @@ bitAnd(...args: unknown[]): number | bigint | BigNumber | Int32Array<ArrayBuffer
 
 **See Also:** [`bitNot`](../b-2/bitNot.md) · [`bitOr`](../b-2/bitOr.md) · [`bitXor`](../b-2/bitXor.md) · [`leftShift`](../l-2/leftShift.md) · [`rightArithShift`](../r-1/rightArithShift.md) · [`rightLogShift`](../r-2/rightLogShift.md)
 <!-- END GENERATED -->
+
+Bitwise AND of two integers, polymorphic over number, bigint, `BigNumber`, and `Int32Array`.
+
+## Details
+
+- `x`, `y` — Integer operands; an `Int32Array` pair returns a new `Int32Array`, and a length mismatch throws `RangeError`.
+- `BigNumber` operands run through native `bigint`: a non-integer operand throws, a `NaN` operand gives `BigNumber` `NaN`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bitAnd(0b1010, 0b1100); // => 8
+bitAnd(53n, 131n); // => 1n
+```
+
+## See Also
+
+`bitOr` and `bitXor` are the other binary gates.

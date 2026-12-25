@@ -20,3 +20,23 @@ conj(...args: unknown[]): unknown
 
 **See Also:** [`ReIm`](../r-1/ReIm.md) · [`arg`](../a-1/arg.md) · [`im`](../i-1/im.md) · [`re`](../r-1/re.md) · [`signIm`](../s-1/signIm.md)
 <!-- END GENERATED -->
+
+Complex conjugate: `a + bi` becomes `a - bi`; real values return as-is.
+
+## Details
+
+- `z` — Number, bigint, `BigNumber`, `Complex`, `Unit`, array, or matrix.
+- Arrays and matrices map element-wise; a `Matrix` result is a `Matrix`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+conj(new Complex(3, 4)).im; // => -4
+conj(5); // => 5
+```
+
+## See Also
+
+[`re`](../r-1/re.md) and [`im`](../i-1/im.md) read the parts.

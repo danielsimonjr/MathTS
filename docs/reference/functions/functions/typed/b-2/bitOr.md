@@ -20,3 +20,21 @@ bitOr(...args: unknown[]): number | bigint | BigNumber | Int32Array<ArrayBufferL
 
 **See Also:** [`bitAnd`](../b-1/bitAnd.md) · [`bitNot`](bitNot.md) · [`bitXor`](bitXor.md) · [`leftShift`](../l-2/leftShift.md) · [`rightArithShift`](../r-1/rightArithShift.md) · [`rightLogShift`](../r-2/rightLogShift.md)
 <!-- END GENERATED -->
+
+Bitwise OR of two integers.
+
+## Details
+
+- `x`, `y` — Integer operands with the same type support as `bitAnd`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+bitOr(0b1010, 0b1100); // => 14
+```
+
+## See Also
+
+`bitAnd` and `bitXor`.

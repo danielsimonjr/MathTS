@@ -16,3 +16,24 @@ print(...args: unknown[]): string
 
 **See Also:** [`bin`](../b-1/bin.md) · [`format`](../f-1/format.md) · [`hex`](../h-3/hex.md) · [`oct`](../o/oct.md)
 <!-- END GENERATED -->
+
+Interpolate values into a string template.
+
+## Details
+
+- `template` — String with `$key` (or `$0`, `$1`, ...) placeholders.
+- `values` — Object or array of values; non-strings convert through [`format`](../f-1/format.md).
+- [`precision`](../../../core/numeric/a-s/precision.md) — Optional precision passed to [`format`](../f-1/format.md).
+
+## Examples
+
+### Basic Examples
+
+```ts
+print('Hello $name!', { name: 'World' }); // => 'Hello World!'
+print('$0 and $1', ['apples', 'bananas']); // => 'apples and bananas'
+```
+
+## See Also
+
+[`format`](../f-1/format.md) renders a single value.

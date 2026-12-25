@@ -23,3 +23,22 @@ or(...args: unknown[]): boolean | SymValue
 
 **See Also:** [`and`](../a-1/and.md) · [`not`](../n-1/not.md) · [`nullish`](../n-1/nullish.md) · [`xnor`](../w-z/xnor.md) · [`xor`](../w-z/xor.md)
 <!-- END GENERATED -->
+
+Logical OR, variadic; symbolic operands build a symbolic disjunction.
+
+## Details
+
+- `...args` — Same types as [`and`](../a-1/and.md).
+
+## Examples
+
+### Basic Examples
+
+```ts
+or(0, 2); // => true
+or(0, 0); // => false
+```
+
+## See Also
+
+[`and`](../a-1/and.md) and [`xor`](../w-z/xor.md).

@@ -20,3 +20,21 @@ rightArithShift(...args: unknown[]): number | bigint | BigNumber | Int32Array<Ar
 
 **See Also:** [`bitAnd`](../b-1/bitAnd.md) · [`bitNot`](../b-2/bitNot.md) · [`bitOr`](../b-2/bitOr.md) · [`bitXor`](../b-2/bitXor.md) · [`leftShift`](../l-2/leftShift.md) · [`rightLogShift`](../r-2/rightLogShift.md)
 <!-- END GENERATED -->
+
+Signed arithmetic right shift `x >> y`, keeping the sign bit.
+
+## Details
+
+- `x`, `y` — Integer operands with the same type support as `bitAnd`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+rightArithShift(-8, 2); // => -2
+```
+
+## See Also
+
+`rightLogShift` shifts logically instead.
