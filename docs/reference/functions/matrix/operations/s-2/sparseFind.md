@@ -14,7 +14,7 @@
 sparseFind(A: SparseMatrixInput): SparseFindResult
 ```
 
-**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](../s-1/sparseEye.md)
+**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../n-o/nnz.md) · [`nonzeros`](../n-o/nonzeros.md) · [`spalloc`](../s-1/spalloc.md) · [`sparseBlockDiag`](../s-1/sparseBlockDiag.md) · [`sparseBmat`](../s-1/sparseBmat.md) · [`sparseEye`](sparseEye.md)
 <!-- END GENERATED -->
 
 List the stored nonzero triples of a sparse matrix.

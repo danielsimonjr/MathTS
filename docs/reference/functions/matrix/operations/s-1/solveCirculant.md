@@ -16,7 +16,7 @@ solveCirculant(c: readonly number[], b: readonly (readonly number[])[], options?
 solveCirculant(c: NestedScalars, b: NestedScalars, options?: SolveCirculantOptions): NestedRealOrComplex
 ```
 
-**See Also:** [`matmulToeplitz`](../m-n/matmulToeplitz.md) · [`solvehBanded`](solvehBanded.md)
+**See Also:** [`matmulToeplitz`](../m/matmulToeplitz.md) · [`solvehBanded`](solvehBanded.md)
 <!-- END GENERATED -->
 
 Solve `C·x = b` for the circulant matrix of first column `c`.

@@ -14,7 +14,7 @@
 rsf2csf(U: LinalgMatrixInput, T?: LinalgMatrixInput): Rsf2CsfResult
 ```
 
-**See Also:** [`cdf2rdf`](../c-1/cdf2rdf.md) · [`ordeig`](../o/ordeig.md) · [`ordqz`](../o/ordqz.md) · [`ordschur`](../o/ordschur.md)
+**See Also:** [`cdf2rdf`](../c-1/cdf2rdf.md) · [`ordeig`](../n-o/ordeig.md) · [`ordqz`](../n-o/ordqz.md) · [`ordschur`](../n-o/ordschur.md)
 <!-- END GENERATED -->
 
 Convert a real Schur form to its complex Schur form.

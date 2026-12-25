@@ -14,7 +14,7 @@
 spalloc(m: number, n: number, nzmax?: number): SparseMatrix
 ```
 
-**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`sparseBlockDiag`](sparseBlockDiag.md) · [`sparseBmat`](sparseBmat.md) · [`sparseEye`](sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
+**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../n-o/nnz.md) · [`nonzeros`](../n-o/nonzeros.md) · [`sparseBlockDiag`](sparseBlockDiag.md) · [`sparseBmat`](sparseBmat.md) · [`sparseEye`](../s-2/sparseEye.md) · [`sparseFind`](../s-2/sparseFind.md)
 <!-- END GENERATED -->
 
 Allocate an empty sparse matrix of given shape.

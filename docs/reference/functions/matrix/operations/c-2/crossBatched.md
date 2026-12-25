@@ -14,7 +14,7 @@
 crossBatched(a: PageArrayInput, b: PageArrayInput, options?: CrossBatchedOptions): unknown
 ```
 
-**See Also:** [`choleskyBatched`](../c-1/choleskyBatched.md) · [`detBatched`](../d/detBatched.md) · [`eigBatched`](../e-f/eigBatched.md) · [`invBatched`](../g-i/invBatched.md) · [`matmulBatched`](../m-n/matmulBatched.md) · [`solveBatched`](../s-1/solveBatched.md) · [`svdBatched`](../s-2/svdBatched.md)
+**See Also:** [`choleskyBatched`](../c-1/choleskyBatched.md) · [`detBatched`](../d/detBatched.md) · [`eigBatched`](../e/eigBatched.md) · [`invBatched`](../i-j/invBatched.md) · [`matmulBatched`](../m/matmulBatched.md) · [`solveBatched`](../s-1/solveBatched.md) · [`svdBatched`](../s-2/svdBatched.md)
 <!-- END GENERATED -->
 
 Batched 3-D cross product along the last two axes.

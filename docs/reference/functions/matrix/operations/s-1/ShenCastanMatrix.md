@@ -14,7 +14,7 @@
 ShenCastanMatrix(spec: ScaleKernelSpec, derivatives?: number | readonly [number, number], options?: ShenCastanMatrixOptions): number[][]
 ```
 
-**See Also:** [`BoxMatrix`](../a-b/BoxMatrix.md) · [`CrossMatrix`](../c-1/CrossMatrix.md) · [`DiamondMatrix`](../d/DiamondMatrix.md) · [`DiskMatrix`](../d/DiskMatrix.md) · [`GaborMatrix`](../g-i/GaborMatrix.md) · [`GaussianMatrix`](../g-i/GaussianMatrix.md)
+**See Also:** [`BoxMatrix`](../a-b/BoxMatrix.md) · [`CrossMatrix`](../c-1/CrossMatrix.md) · [`DiamondMatrix`](../d/DiamondMatrix.md) · [`DiskMatrix`](../d/DiskMatrix.md) · [`GaborMatrix`](../f-h/GaborMatrix.md) · [`GaussianMatrix`](../f-h/GaussianMatrix.md)
 <!-- END GENERATED -->
 
 Build the Shen-Castan IIR-smoothing kernel (with optional derivatives).

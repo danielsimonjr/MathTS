@@ -14,7 +14,7 @@
 SmithDecomposition(A: IntegerMatrixInput): SmithDecompositionResult
 ```
 
-**See Also:** [`HermiteDecomposition`](../g-i/HermiteDecomposition.md) · [`HermiteReduce`](../g-i/HermiteReduce.md) · [`SmithReduce`](SmithReduce.md)
+**See Also:** [`HermiteDecomposition`](../f-h/HermiteDecomposition.md) · [`HermiteReduce`](../f-h/HermiteReduce.md) · [`SmithReduce`](SmithReduce.md)
 <!-- END GENERATED -->
 
 Two-sided diagonal (Smith) form of an integer matrix.

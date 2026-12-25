@@ -14,7 +14,7 @@
 clarksonWoodruffTransform(A: LinalgMatrixInput, sketchSize: number, options?: ClarksonWoodruffOptions): number[][]
 ```
 
-**See Also:** [`BunchKaufmanDecomposition`](../a-b/BunchKaufmanDecomposition.md) · [`CoreNilpotentDecomposition`](CoreNilpotentDecomposition.md) · [`JordanDecomposition`](../j-l/JordanDecomposition.md) · [`balance`](../a-b/balance.md) · [`bunchKaufman`](../a-b/bunchKaufman.md) · [`clarkson_woodruff_transform`](clarkson_woodruff_transform.md) · [`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) · [`decomposition`](../d/decomposition.md)
+**See Also:** [`BunchKaufmanDecomposition`](../a-b/BunchKaufmanDecomposition.md) · [`CoreNilpotentDecomposition`](CoreNilpotentDecomposition.md) · [`JordanDecomposition`](../i-j/JordanDecomposition.md) · [`balance`](../a-b/balance.md) · [`bunchKaufman`](../a-b/bunchKaufman.md) · [`clarkson_woodruff_transform`](clarkson_woodruff_transform.md) · [`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) · [`decomposition`](../d/decomposition.md)
 <!-- END GENERATED -->
 
 Apply the Clarkson–Woodruff sketch (`S·A`) to reduce a tall matrix to `sketchSize` rows.

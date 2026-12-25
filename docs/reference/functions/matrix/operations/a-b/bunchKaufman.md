@@ -14,7 +14,7 @@
 bunchKaufman(A: LinalgMatrixInput, options?: BunchKaufmanOptions): BunchKaufmanResult
 ```
 
-**See Also:** [`BunchKaufmanDecomposition`](BunchKaufmanDecomposition.md) · [`CoreNilpotentDecomposition`](../c-1/CoreNilpotentDecomposition.md) · [`JordanDecomposition`](../j-l/JordanDecomposition.md) · [`balance`](balance.md) · [`clarksonWoodruffTransform`](../c-1/clarksonWoodruffTransform.md) · [`clarkson_woodruff_transform`](../c-1/clarkson_woodruff_transform.md) · [`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) · [`decomposition`](../d/decomposition.md)
+**See Also:** [`BunchKaufmanDecomposition`](BunchKaufmanDecomposition.md) · [`CoreNilpotentDecomposition`](../c-1/CoreNilpotentDecomposition.md) · [`JordanDecomposition`](../i-j/JordanDecomposition.md) · [`balance`](balance.md) · [`clarksonWoodruffTransform`](../c-1/clarksonWoodruffTransform.md) · [`clarkson_woodruff_transform`](../c-1/clarkson_woodruff_transform.md) · [`coreNilpotentDecomposition`](../c-2/coreNilpotentDecomposition-2.md) · [`decomposition`](../d/decomposition.md)
 <!-- END GENERATED -->
 
 Factor a symmetric or Hermitian matrix in Bunch–Kaufman form.

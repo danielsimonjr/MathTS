@@ -15,7 +15,7 @@ Band<T = number>(start: readonly [number, number], values: T | readonly T[] | re
 Band<T = number>(start: readonly [number, number], values: T | readonly T[] | readonly (readonly T[])[]): BandSpec<T>
 ```
 
-**See Also:** [`Adjugate`](Adjugate.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m-n/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](adjugate-2.md) · [`bandwidth`](bandwidth.md) · [`cond1`](../c-1/cond1.md) · [`conde`](../c-1/conde.md)
+**See Also:** [`Adjugate`](Adjugate.md) · [`CenterArray`](../c-1/CenterArray.md) · [`Minors`](../m/Minors.md) · [`Permanent`](../p-1/Permanent.md) · [`adjugate`](adjugate-2.md) · [`bandwidth`](bandwidth.md) · [`cond1`](../c-1/cond1.md) · [`conde`](../c-2/conde.md)
 <!-- END GENERATED -->
 
 Place a value, vector, sequence of blocks, or single block along a matrix diagonal.

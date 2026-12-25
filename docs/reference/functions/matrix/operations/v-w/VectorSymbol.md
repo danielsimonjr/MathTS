@@ -14,7 +14,7 @@
 VectorSymbol(name: string, d: number, domain?: ArrayDomainName): ArraySymbolExpr
 ```
 
-**See Also:** [`Indexed`](../g-i/Indexed.md) · [`Matrices`](../m-n/Matrices.md) · [`MatrixSymbol`](../m-n/MatrixSymbol.md) · [`SymbolicDeltaProductArray`](../s-1/SymbolicDeltaProductArray.md) · [`SymbolicIdentityArray`](../s-1/SymbolicIdentityArray.md) · [`SymbolicOnesArray`](../s-1/SymbolicOnesArray.md) · [`SymbolicZerosArray`](../s-1/SymbolicZerosArray.md) · [`Vectors`](Vectors.md)
+**See Also:** [`Indexed`](../i-j/Indexed.md) · [`Matrices`](../m/Matrices.md) · [`MatrixSymbol`](../m/MatrixSymbol.md) · [`SymbolicDeltaProductArray`](../s-1/SymbolicDeltaProductArray.md) · [`SymbolicIdentityArray`](../s-1/SymbolicIdentityArray.md) · [`SymbolicOnesArray`](../s-1/SymbolicOnesArray.md) · [`SymbolicZerosArray`](../s-1/SymbolicZerosArray.md) · [`Vectors`](Vectors.md)
 <!-- END GENERATED -->
 
 Build a named symbolic vector expression node.

@@ -14,7 +14,7 @@
 DiskMatrix(r: KernelRadiusSpec, w?: KernelWidthSpec): number[][]
 ```
 
-**See Also:** [`BoxMatrix`](../a-b/BoxMatrix.md) · [`CrossMatrix`](../c-1/CrossMatrix.md) · [`DiamondMatrix`](DiamondMatrix.md) · [`GaborMatrix`](../g-i/GaborMatrix.md) · [`GaussianMatrix`](../g-i/GaussianMatrix.md) · [`ShenCastanMatrix`](../s-1/ShenCastanMatrix.md)
+**See Also:** [`BoxMatrix`](../a-b/BoxMatrix.md) · [`CrossMatrix`](../c-1/CrossMatrix.md) · [`DiamondMatrix`](DiamondMatrix.md) · [`GaborMatrix`](../f-h/GaborMatrix.md) · [`GaussianMatrix`](../f-h/GaussianMatrix.md) · [`ShenCastanMatrix`](../s-1/ShenCastanMatrix.md)
 <!-- END GENERATED -->
 
 Build the disk (elliptical) kernel of radius `r`.

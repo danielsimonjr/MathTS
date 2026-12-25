@@ -514,8 +514,8 @@ test('a package-root record is paged only through the public-API-only category r
   const inventory = { records: [packageRootRecord()], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-matrix', new Set(['matMul'])]]);
 
-  // Wave 7 adds no pair: a package-root-only record stays out of the pages even though its
-  // package/category pair is already covered.
+  // Wave 7 pages matrix/operations, not matrix/(root): a package-root-only record of another
+  // pair stays out of the pages even though its package/category pair is already covered.
   deepEqual(selectedFunctions(inventory, apiNames), []);
 
   PACKAGE_ROOT_PAGED_CATEGORIES.add('matrix/(root)');
@@ -548,6 +548,46 @@ test('a package-root record is paged only through the public-API-only category r
   );
 });
 
+test('a package-root pair pages its public listed alias records (wave 7)', () => {
+  // matrixPinv is the real wave-7 case: classification `alias`, only the package-root
+  // surface, listed for `@danielsimonjr/mathts-matrix` in docs/api/API.md.
+  const record = packageRootRecord({ name: 'matrixPinv', pkg: 'matrix', cat: 'operations' });
+  record.classification = 'alias';
+  record.signatures = ['(A: DecompositionMatrixInput, opts?: PinvOptions): DenseMatrix'];
+  const inventory = { records: [record], aliases: [] };
+  const apiNames = new Map([['@danielsimonjr/mathts-matrix', new Set(['matrixPinv'])]]);
+
+  // The real wave-7 pair is present, so the listed alias record gets its page.
+  ok(PACKAGE_ROOT_PAGED_CATEGORIES.has('matrix/operations'));
+  deepEqual(
+    selectedFunctions(inventory, apiNames).map((r) => r.name),
+    ['matrixPinv'],
+    'a listed alias record of a package-root-paged pair gets its page'
+  );
+
+  // An unlisted alias record of the same pair pages nothing.
+  deepEqual(
+    selectedFunctions(inventory, new Map([['@danielsimonjr/mathts-matrix', new Set()]])),
+    [],
+    'an alias name the API index does not list gets no page'
+  );
+
+  // The alias rule stays scoped to the package-root pairs: a public-API-only statistics
+  // pair keeps its functions-export catalog and pages none of its aliases.
+  const statsAlias = { ...record, package: 'statistics', category: 'api-bindings' };
+  const statsNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['matrixPinv'])]]);
+  deepEqual(
+    selectedFunctions({ records: [statsAlias], aliases: [] }, statsNames),
+    [],
+    'a listed alias record outside the package-root pairs pages nothing'
+  );
+
+  // A non-function, non-alias classification (helper, constant) still pages nothing.
+  const helper = { ...packageRootRecord(), classification: 'helper' };
+  const helperNames = new Map([['@danielsimonjr/mathts-matrix', new Set(['matMul'])]]);
+  deepEqual(selectedFunctions({ records: [helper], aliases: [] }, helperNames), []);
+});
+
 test('a public-API-only category pages the functions-export surface only', () => {
   // A wave-6 statistics pair keeps its authored functions-export catalog: a listed name that
   // only the package root exports gets no page, and an unlisted functions export gets none.
@@ -567,10 +607,11 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
+  // The set holds the 30 wave-6 statistics categories, and wave 7 added the one
+  // package-root-only pair: matrix/operations.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), ['matrix/operations']);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -740,6 +781,7 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   );
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
-  // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // (366 pages) sit inside it, so they add nothing here. Wave 7 adds the 42 listed
+  // package-root records of matrix/operations: 4486 + 767 + 286 + 143 + 42 = 5724.
+  equal(outside.length, 5724);
 });

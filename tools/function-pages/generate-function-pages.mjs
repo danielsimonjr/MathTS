@@ -55,8 +55,9 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * Wave 7 pages the package-root surface of `matrix/operations` (#3020): the listed public
+ * exports of `@danielsimonjr/mathts-matrix` that only the package root exposes, among them
+ * the names the `@danielsimonjr/mathts-linalg` re-export package carries to its root.
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -228,11 +229,12 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 pages the package-root surface of
+ * `matrix/operations`. A pair in this set also keeps the listed-name gate of
+ * {@link PUBLIC_API_ONLY_CATEGORIES}, so only a name the public API index lists for
+ * the package gets a page.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['matrix/operations']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
@@ -316,7 +318,9 @@ export function apiRootExportNames(npmName, sections) {
 
 /**
  * Returns the inventory records that the generator writes pages for: classification
- * `function`, a `package/category` pair listed in {@link CATEGORIES}, a surface that can page
+ * `function`, or `alias` when the record's `package/category` pair is in
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}; a `package/category` pair listed in
+ * {@link CATEGORIES}, a surface that can page
  * it — `surfaces.functionsExport`, or `surfaces.packageRoot` when the pair is in
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} — and, for a pair in that set or in
  * {@link PUBLIC_API_ONLY_CATEGORIES}, a name `docs/api/API.md` lists for the record's package.
@@ -333,7 +337,9 @@ export function apiRootExportNames(npmName, sections) {
  *
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
- * pair is the precedent).
+ * pair is the precedent). The wave-7 package-root pairs page their listed alias records the
+ * same way: `matrixPinv` and `transposeNestedArray` are public root names of
+ * `@danielsimonjr/mathts-matrix`, and each holds its own alias page beside its target.
  *
  * @param {object} inventory - The parsed inventory document.
  * @param {Map<string, Set<string>>} [publicApiNames] - The names `docs/api/API.md` lists per
@@ -346,7 +352,11 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   const packageRootPaged = new Set(PACKAGE_ROOT_PAGED_CATEGORIES);
   return inventory.records.filter((r) => {
     const pair = `${r.package}/${r.category}`;
-    if (r.classification !== 'function' || !wanted.has(pair)) return false;
+    // A package-root-paged pair pages its public alias records too: an alias re-exported at
+    // a package root is a public name of that root (the API index lists it), so the page
+    // states the alias relation instead of leaving the name without a reference.
+    const pagedAlias = packageRootPaged.has(pair) && r.classification === 'alias';
+    if ((r.classification !== 'function' && !pagedAlias) || !wanted.has(pair)) return false;
     if (publicApiOnly.has(pair) || packageRootPaged.has(pair)) {
       const listed = publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true;
       if (!listed) return false;

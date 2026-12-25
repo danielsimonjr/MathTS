@@ -1,0 +1,5 @@
+---
+'@danielsimonjr/mathts-linalg': patch
+---
+
+Function reference for `@danielsimonjr/mathts-linalg` (#3020, wave 7): the generator now pages the listed package-root surface of `matrix/operations`, including the public alias records `matrixPinv` and `transposeNestedArray`, adds the missing detail links for the `mathts-linalg` root names to the public API index, and hand-writes the Details, Examples and See Also prose for every new page.

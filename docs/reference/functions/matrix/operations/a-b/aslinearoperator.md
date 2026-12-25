@@ -14,7 +14,7 @@
 aslinearoperator(A: LinearOperatorLike): LinearOperator
 ```
 
-**See Also:** [`isLinearOperator`](../g-i/isLinearOperator.md)
+**See Also:** [`isLinearOperator`](../i-j/isLinearOperator.md)
 <!-- END GENERATED -->
 
 Wrap a matrix or operator in a `LinearOperator` object.

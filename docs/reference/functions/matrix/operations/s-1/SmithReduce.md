@@ -14,7 +14,7 @@
 SmithReduce(A: IntegerMatrixInput): bigint[][]
 ```
 
-**See Also:** [`HermiteDecomposition`](../g-i/HermiteDecomposition.md) · [`HermiteReduce`](../g-i/HermiteReduce.md) · [`SmithDecomposition`](SmithDecomposition.md)
+**See Also:** [`HermiteDecomposition`](../f-h/HermiteDecomposition.md) · [`HermiteReduce`](../f-h/HermiteReduce.md) · [`SmithDecomposition`](SmithDecomposition.md)
 <!-- END GENERATED -->
 
 Return the Smith normal form of an integer matrix.

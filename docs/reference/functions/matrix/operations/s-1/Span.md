@@ -14,7 +14,7 @@
 Span(start?: SpanEnd, end?: SpanEnd, step?: number): SpanSpec
 ```
 
-**See Also:** [`NonThreadable`](../m-n/NonThreadable.md) · [`isNonThreadable`](../g-i/isNonThreadable.md) · [`vec`](../v-w/vec.md) · [`vhlookup`](../v-w/vhlookup.md)
+**See Also:** [`NonThreadable`](../n-o/NonThreadable.md) · [`isNonThreadable`](../i-j/isNonThreadable.md) · [`vec`](../v-w/vec.md) · [`vhlookup`](../v-w/vhlookup.md)
 <!-- END GENERATED -->
 
 Build a slice specification `start ;; end` with a step.

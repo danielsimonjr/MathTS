@@ -14,7 +14,7 @@
 svdvals(A: LinalgMatrixInput | readonly unknown[]): number[] | unknown[]
 ```
 
-**See Also:** [`condeig`](../c-1/condeig.md) · [`eigh`](../e-f/eigh.md) · [`eigsK`](../e-f/eigsK.md) · [`eigvalsh`](../e-f/eigvalsh.md) · [`gsvd`](../g-i/gsvd.md) · [`svdappend`](../s-2/svdappend.md) · [`svdsketch`](../s-2/svdsketch.md)
+**See Also:** [`condeig`](../c-2/condeig.md) · [`eigh`](../e/eigh.md) · [`eigsK`](../e/eigsK.md) · [`eigvalsh`](../e/eigvalsh.md) · [`gsvd`](../f-h/gsvd.md) · [`svdappend`](svdappend.md) · [`svdsketch`](svdsketch.md)
 <!-- END GENERATED -->
 
 Singular values of a matrix or a batched stack.

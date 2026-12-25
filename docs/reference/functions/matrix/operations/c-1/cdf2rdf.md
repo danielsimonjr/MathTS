@@ -14,7 +14,7 @@
 cdf2rdf(V: ComplexMatrixParts | LinalgMatrixInput, D: ComplexMatrixParts | readonly SchurEigenvalue[] | LinalgMatrixInput): Cdf2RdfResult
 ```
 
-**See Also:** [`ordeig`](../o/ordeig.md) · [`ordqz`](../o/ordqz.md) · [`ordschur`](../o/ordschur.md) · [`rsf2csf`](../q-r/rsf2csf.md)
+**See Also:** [`ordeig`](../n-o/ordeig.md) · [`ordqz`](../n-o/ordqz.md) · [`ordschur`](../n-o/ordschur.md) · [`rsf2csf`](../q-r/rsf2csf.md)
 <!-- END GENERATED -->
 
 Convert a complex diagonalization into real block-diagonal form.

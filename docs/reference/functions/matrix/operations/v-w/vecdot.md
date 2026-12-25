@@ -15,7 +15,7 @@ vecdot(a: readonly number[] | Float64Array, b: readonly number[] | Float64Array,
 vecdot(a: PageArrayInput | Float64Array, b: PageArrayInput | Float64Array, axis?: number): unknown
 ```
 
-**See Also:** [`matvec`](../m-n/matvec.md) · [`multiDot`](../m-n/multiDot.md) · [`pagelsqminnorm`](../p-1/pagelsqminnorm.md) · [`pagepinv`](../p-1/pagepinv.md) · [`tensorinv`](../t-u/tensorinv.md) · [`tensorsolve`](../t-u/tensorsolve.md) · [`vecmat`](vecmat.md)
+**See Also:** [`matvec`](../m/matvec.md) · [`multiDot`](../m/multiDot.md) · [`pagelsqminnorm`](../p-1/pagelsqminnorm.md) · [`pagepinv`](../p-1/pagepinv.md) · [`tensorinv`](../t-u/tensorinv.md) · [`tensorsolve`](../t-u/tensorsolve.md) · [`vecmat`](vecmat.md)
 <!-- END GENERATED -->
 
 Dot product along one axis of two arrays (conjugating the first).

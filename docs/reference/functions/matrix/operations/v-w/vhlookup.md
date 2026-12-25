@@ -14,7 +14,7 @@
 vhlookup(z1: unknown, z2: unknown, A: readonly (readonly unknown[])[], options?: VhlookupOptions): unknown
 ```
 
-**See Also:** [`NonThreadable`](../m-n/NonThreadable.md) · [`Span`](../s-1/Span.md) · [`isNonThreadable`](../g-i/isNonThreadable.md) · [`vec`](vec.md)
+**See Also:** [`NonThreadable`](../n-o/NonThreadable.md) · [`Span`](../s-1/Span.md) · [`isNonThreadable`](../i-j/isNonThreadable.md) · [`vec`](vec.md)
 <!-- END GENERATED -->
 
 Look up a 2-D table value by row and column key.

@@ -14,7 +14,7 @@
 sparseExpm(A: SparseMatrixInput): SparseMatrix
 ```
 
-**See Also:** [`factorized`](../e-f/factorized.md) · [`sparseInv`](../s-2/sparseInv.md) · [`sparseMatrixPower`](../s-2/sparseMatrixPower.md) · [`spilu`](../s-2/spilu.md) · [`splu`](../s-2/splu.md) · [`spnorm`](../s-2/spnorm.md) · [`spsolve`](../s-2/spsolve.md) · [`spsolveTriangular`](../s-2/spsolveTriangular.md)
+**See Also:** [`factorized`](../f-h/factorized.md) · [`sparseInv`](../s-2/sparseInv.md) · [`sparseMatrixPower`](../s-2/sparseMatrixPower.md) · [`spilu`](../s-2/spilu.md) · [`splu`](../s-2/splu.md) · [`spnorm`](../s-2/spnorm.md) · [`spsolve`](../s-2/spsolve.md) · [`spsolveTriangular`](../s-2/spsolveTriangular.md)
 <!-- END GENERATED -->
 
 Sparse matrix exponential by Padé scaling-and-squaring.

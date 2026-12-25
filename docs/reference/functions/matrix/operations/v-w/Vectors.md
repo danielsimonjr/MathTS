@@ -14,7 +14,7 @@
 Vectors(d: number, domain?: ArrayDomainName): ArrayDomainSpec
 ```
 
-**See Also:** [`Indexed`](../g-i/Indexed.md) · [`Matrices`](../m-n/Matrices.md) · [`MatrixSymbol`](../m-n/MatrixSymbol.md) · [`SymbolicDeltaProductArray`](../s-1/SymbolicDeltaProductArray.md) · [`SymbolicIdentityArray`](../s-1/SymbolicIdentityArray.md) · [`SymbolicOnesArray`](../s-1/SymbolicOnesArray.md) · [`SymbolicZerosArray`](../s-1/SymbolicZerosArray.md) · [`VectorSymbol`](VectorSymbol.md)
+**See Also:** [`Indexed`](../i-j/Indexed.md) · [`Matrices`](../m/Matrices.md) · [`MatrixSymbol`](../m/MatrixSymbol.md) · [`SymbolicDeltaProductArray`](../s-1/SymbolicDeltaProductArray.md) · [`SymbolicIdentityArray`](../s-1/SymbolicIdentityArray.md) · [`SymbolicOnesArray`](../s-1/SymbolicOnesArray.md) · [`SymbolicZerosArray`](../s-1/SymbolicZerosArray.md) · [`VectorSymbol`](VectorSymbol.md)
 <!-- END GENERATED -->
 
 Build the vector-space domain descriptor with a membership test.
