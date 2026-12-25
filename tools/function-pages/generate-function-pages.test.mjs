@@ -149,7 +149,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 3,
-  'matrix/operations': 286,
+  'matrix/operations': 328,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
   'statistics/statistical-inference': 42,
@@ -170,7 +170,19 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  // The wave-7 package-root pairs page their package-root records too: the matrix/operations
+  // surface adds 42 non-functions-export records (40 functions and 2 public aliases).
+  ok(
+    functions.every(
+      (r) =>
+        (r.classification === 'function' ||
+          (r.classification === 'alias' &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`))) &&
+        (r.surfaces.functionsExport ||
+          (r.surfaces.packageRoot === true &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
