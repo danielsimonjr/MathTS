@@ -54,7 +54,10 @@ const END = '<!-- END GENERATED -->';
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
  * `gpu` package root; wave 7 the AssemblyScript package-root categories `assembly/(root)`,
  * `assembly/ops`, `assembly/array-kernels`, `assembly/matrix-kernels` and
- * `assembly/types` (#3020). Wave 7 also pages the package-root surface of `matrix` — the
+ * `assembly/types` (#3020), and the `autograd` package root, whose AD entry points
+ * `derivative`, `forwardDiagonalGrad`, `forwardGrad`, `grad`, `jacobian`, `reverseGrad` and
+ * `valueAndGrad` are exported only by the package root (#3020). Wave 7 also pages the
+ * package-root surface of `matrix` — the
  * four pairs `(root)`, `backends`, `operations` and `types` — and pages the `gpu/(root)`
  * package-root surface the gpu lane left (both lanes' pairs sit in
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES}). Add a new pair to extend the pages
@@ -72,7 +75,9 @@ const END = '<!-- END GENERATED -->';
  * the seven `core` pairs with `core/config`, `core/error`, `core/function-registry` and
  * `core/typed-function` joining this list (#3020); `core/factory-substrate`, `core/numeric`
  * and `core/types` already sat in it, and the wave-7 inventory adds the package-root surface
- * (see {@link PUBLIC_API_ONLY_CATEGORIES}). Wave 7 also fixes the listed-name gate of the
+ * (see {@link PUBLIC_API_ONLY_CATEGORIES}). The `autograd/(root)` pair joins both
+ * {@link CATEGORIES} and {@link PACKAGE_ROOT_PAGED_CATEGORIES} (#3020). Wave 7 also fixes
+ * the listed-name gate of the
  * statistics categories: a wave-6 statistics record whose public listing sits under
  * `@danielsimonjr/mathts-functions` now pages through the functions-export set (see
  * {@link selectedFunctions}).
@@ -171,6 +176,7 @@ export const CATEGORIES = [
   'core/error',
   'core/function-registry',
   'core/typed-function',
+  'autograd/(root)',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -266,7 +272,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * the `gpu` package root (#3020, gpu lane merge #3086), whose 18 records are
  * package-root-only (the gpu package ships no `functions` export). Wave 7 lists the seven
  * `core` pairs whose package-root-only surface of `@danielsimonjr/mathts-core` pages
- * through this set (#3020). A package-root-only record of one of these pairs takes a page
+ * through this set (#3020), and the `autograd` package root, whose AD entry points
+ * `derivative`, `forwardDiagonalGrad`, `forwardGrad`, `grad`, `jacobian`, `reverseGrad` and
+ * `valueAndGrad` are listed only under the `## @danielsimonjr/mathts-autograd` section of
+ * `docs/api/API.md`. A package-root-only record of one of these pairs takes a page
  * only when `docs/api/API.md` lists the name for the record's package root, because these
  * pages are authored for the package-root export set. A pair in this set also keeps the
  * listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES} and the still-unlinked gate of
@@ -307,6 +316,7 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'core/numeric',
   'core/typed-function',
   'core/types',
+  'autograd/(root)',
 ]);
 
 /** File holding the package-root names each wave pages, keyed by workspace directory. */

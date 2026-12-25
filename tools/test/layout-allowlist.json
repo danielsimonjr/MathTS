@@ -1,16 +1,13 @@
 {
-  "forbiddenPaths": {
-    "functions/src/plain": "active",
-    "functions/src/native": "active"
-  },
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under three packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root) and docs/reference/functions/gpu/(root) (#3020 waves 3 and 6). Wave 7 adds docs/reference/functions/assembly/(root) (#3020).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under five packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root), docs/reference/functions/assembly/(root) and docs/reference/functions/autograd/(root) (#3020 waves 3, 6 and 7).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
         "docs/reference/functions/gpu/(root)",
-        "docs/reference/functions/assembly/(root)"
+        "docs/reference/functions/assembly/(root)",
+        "docs/reference/functions/autograd/(root)"
       ]
     },
     "a": {
@@ -168,6 +165,10 @@
     "audit": {
       "reason": "Assembly audit tests and repository audit documents serve different purposes.",
       "paths": ["assembly/tests/audit", "docs/audit"]
+    },
+    "autograd": {
+      "reason": "The autograd package and the reference pages of its package-root exports share the name: docs/reference/functions/autograd holds the wave-7 AD entry-point pages (#3020 wave 7).",
+      "paths": ["autograd", "docs/reference/functions/autograd"]
     },
     "b": {
       "reason": "First-letter bucket folders for two reference categories: docs/reference/functions/functions/cas/b and docs/reference/functions/functions/special/b bucket the same letter of different categories (#3020 wave 5). Wave 7 adds docs/reference/functions/assembly/ops/b (#3020).",
@@ -1906,8 +1907,21 @@
       ]
     }
   },
+  "forbiddenPaths": {
+    "functions/src/plain": "active",
+    "functions/src/native": "active"
+  },
   "baseline": {},
   "flatDirectoryExceptions": [
+    {
+      "path": "expression/src/transform",
+      "reason": "One file per mathjs transform plus index.ts: a uniform registry (27 files)."
+    },
+    {
+      "path": "expression/src/embeddedDocs",
+      "recursive": true,
+      "reason": "Embedded help is documentation data (one file per documented function or constant), and its paths are never renamed."
+    },
     {
       "path": "expression/src/transform",
       "reason": "One file per mathjs transform plus index.ts: a uniform registry (27 files)."
