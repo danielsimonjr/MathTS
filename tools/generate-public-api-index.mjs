@@ -273,14 +273,40 @@ function isPlotPackageRootPage(rel) {
   return PLOT_PACKAGE_ROOT_PAGE_PREFIXES.some((prefix) => rel.startsWith(prefix));
 }
 
-/** Markdown link for the export name: its function page, or the package docs page. */
-export function pageHref(pkgKey, category, name, pageIndex, docPage, record = null) {
+/**
+ * Markdown link for the export name: its function page, or the package docs page.
+ *
+ * The plain-name key exists only when the name has a single page across the whole pages
+ * root. When a name is paged under more than one package (wave 7 pages `derivative` in
+ * both `functions` and `autograd`), the plain-name lookup misses and the row would fall
+ * back to the package docs page — it would silently drop a detail link. Two guards then
+ * decide: the final fallback picks the candidate page of the record that carries the
+ * name's canonical functions export (the `functionsExport` surface), which is where an
+ * alias or re-export of another package binds, and the multi-page rule prefers the page
+ * of the record's own package, then a page outside the plot package-root surfaces. The
+ * resolution context is optional so callers without the inventory keep the earlier
+ * behavior.
+ *
+ * @param {string} pkgKey workspace directory basename of the listing section
+ * @param {string} category the record's category in the listing section
+ * @param {string} name export name
+ * @param {Map<string, string>} pageIndex name → page path, from {@link buildPageIndexMap}
+ * @param {string} [docPage] relative docs page of the listing package
+ * @param {{pagesByName?: Map<string, Set<string>>, canonicalPackage?: string|null, record?: object|null}} [resolution]
+ *   `pagesByName` maps a name to every page path that carries it; `canonicalPackage` is
+ *   the workspace directory of the name's canonical functions-export record; `record` is
+ *   the inventory record of the listing row, for the plot package-root guard and the
+ *   own-package preference
+ * @returns {string} a `docs/api/API.md`-relative link
+ */
+export function pageHref(pkgKey, category, name, pageIndex, docPage, resolution = {}) {
   const full = pageIndex.get(`${pkgKey}|${category}|${name}`);
   if (full) return `../reference/functions/${full}`;
+  // The resolution carries the record object, or (legacy single-key form) is the record
+  // shape itself: a `{ package }` object with no index context acts as the row's record.
+  const record = resolution.record ?? ('package' in resolution ? resolution : null);
   const plain = pageIndex.get(name);
   const pages = typeof pageIndex.pages === 'function' ? pageIndex.pages(name) : [];
-  // A package-root page must not replace a row's existing detail link: when the only page
-  // of the name sits under a package-root-paged surface and the record names another
   // A plot package-root page must not replace a row's existing detail link: when the only
   // page of the name sits under a plot package-root surface and the record names another
   // package, the row keeps its package docs page.
@@ -292,11 +318,24 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage, record = nu
     return docPage ?? '';
   }
   if (plain) return `../reference/functions/${plain}`;
-  // The name carries several pages (two packages page functions of the same name): the
-  // plain-name link exists only for a unique name, so the row lost its link when the newest
-  // page landed. Decide without stealing an existing detail link — prefer the page of the
-  // record's own package, then a page outside the plot package-root surfaces, and take the
-  // package docs page when that leaves zero or several candidates.
+  // The name carries several pages (two packages page functions of the same name), so the
+  // plain-name link does not exist. The canonical-record fallback picks the page of the
+  // package that carries the name's canonical functions export — where an alias or
+  // re-export of another package binds — before it falls back to the package docs page.
+  if (resolution.pagesByName && resolution.canonicalPackage) {
+    const candidates = [...(resolution.pagesByName.get(name) ?? [])].sort();
+    for (const candidate of candidates) {
+      if (
+        candidate.startsWith(`${resolution.canonicalPackage}/`) ||
+        candidate === resolution.canonicalPackage
+      ) {
+        return `../reference/functions/${candidate}`;
+      }
+    }
+  }
+  // Without a canonical package the multi-page rule decides: prefer the page of the
+  // record's own package, then a page outside the plot package-root surfaces, and take
+  // the package docs page when that leaves zero or several candidates.
   if (pages.length > 1) {
     const ownPkg = record?.package ? basename(record.package) : null;
     let candidates = ownPkg ? pages.filter((p) => p.split('/')[0] === ownPkg) : [];
@@ -536,6 +575,23 @@ function pickRecord(records, pkgKey) {
  * inventory or the committed function pages.
  */
 async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, repoUrl }) {
+  // Every page path that carries a name, keyed by name: a name paged under more than one
+  // package has no plain-name index entry, so an alias row of a third package (compat's
+  // `derivative`) cannot resolve by itself and needs the canonical package to pick.
+  const pagesByName = new Map();
+  for (const [key, rel] of pageIndex) {
+    const name = key.slice(key.lastIndexOf('|') + 1);
+    let rels = pagesByName.get(name);
+    if (!rels) pagesByName.set(name, (rels = new Set()));
+    rels.add(rel);
+  }
+  // name → workspace directory of the record carrying the name's canonical functions
+  // export; the page under it is the detail page for an alias or re-export elsewhere.
+  const canonicalPackage = new Map();
+  for (const records of inventory.fallback.values()) {
+    const canonical = records.find((r) => r.surfaces?.functionsExport);
+    if (canonical) canonicalPackage.set(canonical.name, canonical.package);
+  }
   const packages = [];
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
@@ -552,7 +608,11 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
         name,
         kind,
         summary,
-        href: pageHref(pkgKey, category, name, pageIndex, row.docPage, record),
+        href: pageHref(pkgKey, category, name, pageIndex, row.docPage, {
+          pagesByName,
+          canonicalPackage: canonicalPackage.get(name) ?? null,
+          record,
+        }),
       });
     }
     const categories = [...byCategory.entries()]
