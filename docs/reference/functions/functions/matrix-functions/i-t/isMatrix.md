@@ -15,7 +15,6 @@ isMatrix(x: unknown): x is Matrix | NativeMatrix<number>
 ```
 
 **See Also:** [`isCollection`](isCollection.md) · [`isDenseMatrix`](isDenseMatrix.md) · [`isSparseMatrix`](isSparseMatrix.md)
-
 <!-- END GENERATED -->
 
 True for a matrix of either matrix family.

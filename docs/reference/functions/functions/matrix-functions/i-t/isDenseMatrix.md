@@ -15,7 +15,6 @@ isDenseMatrix(x: unknown): x is DenseMatrix | NativeDenseMatrix
 ```
 
 **See Also:** [`isCollection`](isCollection.md) · [`isMatrix`](isMatrix.md) · [`isSparseMatrix`](isSparseMatrix.md)
-
 <!-- END GENERATED -->
 
 True for a dense matrix of either matrix family.

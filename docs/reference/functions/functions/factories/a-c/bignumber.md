@@ -17,7 +17,6 @@ bignumber(x: object): unknown
 ```
 
 **See Also:** [`bigint`](bigint.md) · [`boolean`](boolean.md) · [`complex`](complex.md) · [`fraction`](../d-h/fraction.md) · [`matrix`](../m-r/matrix.md) · [`number`](../m-r/number.md) · [`sparse`](../s-t/sparse.md) · [`string`](../s-t/string.md)
-
 <!-- END GENERATED -->
 
 Convert a value to an arbitrary-precision `BigNumber`.

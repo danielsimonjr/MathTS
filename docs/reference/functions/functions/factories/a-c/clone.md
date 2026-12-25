@@ -16,7 +16,6 @@ clone(...args: unknown[]): unknown
 ```
 
 **See Also:** [`acoth`](acoth.md) · [`acsch`](acsch.md) · [`addScalar`](addScalar.md) · [`asech`](asech.md) · [`coth`](coth.md) · [`csch`](csch.md) · [`erf`](../d-h/erf.md) · [`filter`](../d-h/filter.md)
-
 <!-- END GENERATED -->
 
 Deep-clone arrays, matrices and values.

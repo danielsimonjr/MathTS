@@ -47,10 +47,12 @@ const END = '<!-- END GENERATED -->';
  * pseudo-category of a package's top-level exports); waves 3 and later also add the
  * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
  * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
- * (with the alias re-export rule) and `functions/image`; wave 6 the remaining `functions`
- * categories (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`,
- * `wasm` — with the `create*` factory exclusion now covering `functions/factories` too) and
- * the `gpu` package root. Add a new pair to extend the pages
+ * (with the alias re-export rule), `functions/image` and `functions/cas`; wave 6
+ * `functions/typed` — the typed-dispatch function graph — the 26 remaining `statistics`
+ * categories and `matrix/operations` (#3020), then the remaining `functions` categories
+ * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
+ * with the `create*` factory exclusion now covering `functions/factories` too) and the
+ * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  */
 export const CATEGORIES = [
@@ -97,6 +99,34 @@ export const CATEGORIES = [
   'functions/special',
   'functions/image',
   'functions/cas',
+  'matrix/operations',
+  'functions/typed',
+  'statistics/named-distributions',
+  'statistics/correlation-measures',
+  'statistics/distribution-api',
+  'statistics/experimental-design',
+  'statistics/tests-of-significance',
+  'statistics/parallel-summaries',
+  'statistics/matlab-fitting',
+  'statistics/api-bindings',
+  'statistics/probability-laws',
+  'statistics/matlab-procedures',
+  'statistics/random-generators',
+  'statistics/random-objects',
+  'statistics/counting',
+  'statistics/survival-analysis',
+  'statistics/matlab-inference',
+  'statistics/quality-control',
+  'statistics/copulas',
+  'statistics/spatial-statistics',
+  'statistics/(root)',
+  'statistics/matlab-simulation',
+  'statistics/likelihood-estimation',
+  'statistics/random-variables',
+  'statistics/matlab-two-sample',
+  'statistics/process-distributions',
+  'statistics/smoothed-densities',
+  'statistics/learned-distributions',
   'functions/factories',
   'functions/gpu-kernels',
   'functions/matrix-functions',
@@ -141,11 +171,105 @@ export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set([
 ]);
 
 /**
+ * The categories of wave 6 (#3020), whose pages are restricted to the names the public
+ * API index lists for the package's root entry point. `docs/api/API.md` is generated from
+ * the built entry namespaces and CI-checked (`node tools/generate-public-api-index.mjs
+ * --check`), so it is the generated authority on which exports are public: a record of one
+ * of these categories whose name no `## <npm package>` section of that file lists gets no
+ * page. Earlier-wave categories are outside the set and keep the coverage their wave gave
+ * them, so no committed page turns into an orphan when a later export is renamed.
+ */
+export const PUBLIC_API_ONLY_CATEGORIES = new Set([
+  'statistics/named-distributions',
+  'statistics/correlation-measures',
+  'statistics/distribution-api',
+  'statistics/experimental-design',
+  'statistics/tests-of-significance',
+  'statistics/parallel-summaries',
+  'statistics/matlab-fitting',
+  'statistics/api-bindings',
+  'statistics/probability-laws',
+  'statistics/matlab-procedures',
+  'statistics/random-generators',
+  'statistics/random-objects',
+  'statistics/counting',
+  'statistics/survival-analysis',
+  'statistics/matlab-inference',
+  'statistics/quality-control',
+  'statistics/copulas',
+  'statistics/spatial-statistics',
+  'statistics/(root)',
+  'statistics/matlab-simulation',
+  'statistics/likelihood-estimation',
+  'statistics/random-variables',
+  'statistics/matlab-two-sample',
+  'statistics/process-distributions',
+  'statistics/smoothed-densities',
+  'statistics/learned-distributions',
+]);
+
+/**
+ * The names the public API index lists for one npm package's root entry point, read from
+ * the committed `docs/api/API.md`. The file is read at first use and cached for the
+ * process; a missing file fails loudly.
+ *
+ * @param {string} npmName - The npm package name of the package root entry point.
+ * @returns {Set<string>} The listed export names of the `## <npmName>` section (its
+ *   subpath sections, `## <npmName>/<subpath>`, are not part of the root entry point and
+ *   are not read).
+ */
+export function apiListedNames(npmName) {
+  let byPackage = apiListedNames.cache;
+  if (byPackage === undefined) {
+    byPackage = parseApiListedNames(readFileSync(join(REPO, 'docs', 'api', 'API.md'), 'utf8'));
+    apiListedNames.cache = byPackage;
+  }
+  const names = byPackage.get(npmName);
+  if (names === undefined) {
+    throw new Error(`function pages: docs/api/API.md has no section for ${npmName}`);
+  }
+  return names;
+}
+
+/**
+ * Parses the committed public API index into a map from base package name to the set of
+ * export names its root entry point (`## <npm package>` section) lists. Subpath sections
+ * (`## <npm package>/<subpath>`) are skipped.
+ *
+ * @param {string} text - The full text of `docs/api/API.md`.
+ * @returns {Map<string, Set<string>>} One set of listed names per indexed package.
+ */
+export function parseApiListedNames(text) {
+  const byPackage = new Map();
+  let current = null;
+  for (const line of text.split('\n')) {
+    const heading = line.match(/^## ([^\s]+)\s*$/);
+    if (heading) {
+      const name = heading[1];
+      // A documented subpath surface (for example ./kernels): not the root entry point.
+      current = /^@[^/]+\/[^/]+\/[^/]+$/.test(name) ? null : new Set();
+      if (current !== null) byPackage.set(name, current);
+      continue;
+    }
+    const row = line.match(/^- \[`([^`]+)`\]/);
+    if (row && current !== null) current.add(row[1]);
+  }
+  return byPackage;
+}
+
+/**
  * Returns the inventory records that the generator writes pages for: classification
  * `function`, `surfaces.functionsExport` true, and a `package/category` pair listed in
  * {@link CATEGORIES}. A record of a category in {@link CREATE_FACTORY_EXCLUDED_CATEGORIES}
  * whose name is a `create`-prefixed factory (`createX...`) also excluded: the public API
  * index excludes it.
+ *
+ * A record of a category in {@link PUBLIC_API_ONLY_CATEGORIES} whose name the public API
+ * index does not list for the package's root entry point is also excluded: the pages are
+ * for public API exports only, and the committed `docs/api/API.md` is the generated index
+ * of exactly those names (see the `api-bindings` wrapper `logSoftmax`, the
+ * `correlation-measures` measure `energyDistance`, and the `statistics/(root)` DI
+ * factories for the shape of the excluded records).
  *
  * A name that re-exports another function keeps its own page: it is a public name of the
  * package root, and its page states the alias relation (the `possibleZeroQ` / `isZeroExact`
@@ -164,6 +288,10 @@ export function selectedFunctions(inventory) {
       !(
         /^create[A-Z]/.test(r.name) &&
         CREATE_FACTORY_EXCLUDED_CATEGORIES.has(`${r.package}/${r.category}`)
+      ) &&
+      !(
+        PUBLIC_API_ONLY_CATEGORIES.has(`${r.package}/${r.category}`) &&
+        !apiListedNames(packageNpmName(r.package)).has(r.name)
       )
   );
 }

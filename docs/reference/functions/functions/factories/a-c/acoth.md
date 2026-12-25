@@ -16,7 +16,6 @@ acoth(...args: unknown[]): unknown
 ```
 
 **See Also:** [`acsch`](acsch.md) · [`addScalar`](addScalar.md) · [`asech`](asech.md) · [`clone`](clone.md) · [`coth`](coth.md) · [`csch`](csch.md) · [`erf`](../d-h/erf.md) · [`filter`](../d-h/filter.md)
-
 <!-- END GENERATED -->
 
 Inverse hyperbolic cotangent of a value.

@@ -16,7 +16,6 @@ concat(...args: unknown[]): unknown
 ```
 
 **See Also:** [`csAmd`](csAmd.md) · [`csCounts`](csCounts.md) · [`csSqr`](csSqr.md) · [`csSymperm`](csSymperm.md) · [`inv`](../i-l/inv.md) · [`isInteger`](../i-l/isInteger.md) · [`lsolve`](../i-l/lsolve.md) · [`lsolveAll`](../i-l/lsolveAll.md)
-
 <!-- END GENERATED -->
 
 Concatenate two or more arrays, matrices or strings.

@@ -19,7 +19,6 @@ bigint(x?: unknown): unknown
 ```
 
 **See Also:** [`bignumber`](bignumber.md) · [`boolean`](boolean.md) · [`complex`](complex.md) · [`fraction`](../d-h/fraction.md) · [`matrix`](../m-r/matrix.md) · [`number`](../m-r/number.md) · [`sparse`](../s-t/sparse.md) · [`string`](../s-t/string.md)
-
 <!-- END GENERATED -->
 
 Convert a value to a `bigint`.

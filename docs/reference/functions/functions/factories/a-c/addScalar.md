@@ -16,7 +16,6 @@ addScalar(...args: unknown[]): unknown
 ```
 
 **See Also:** [`acoth`](acoth.md) · [`acsch`](acsch.md) · [`asech`](asech.md) · [`clone`](clone.md) · [`coth`](coth.md) · [`csch`](csch.md) · [`erf`](../d-h/erf.md) · [`filter`](../d-h/filter.md)
-
 <!-- END GENERATED -->
 
 Add two scalar values with typed dispatch over the numeric types.

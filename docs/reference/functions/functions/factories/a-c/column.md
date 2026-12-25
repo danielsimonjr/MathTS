@@ -17,7 +17,6 @@ column(value: unknown, index: number): unknown[] | BridgeMatrix
 ```
 
 **See Also:** [`cross`](cross.md) · [`csChol`](csChol.md) · [`csLu`](csLu.md) · [`csSpsolve`](csSpsolve.md) · [`diff`](../d-h/diff.md) · [`freqz`](../d-h/freqz.md) · [`indexFn`](../i-l/indexFn.md) · [`intersect`](../i-l/intersect.md)
-
 <!-- END GENERATED -->
 
 Extract one column of a two-dimensional array or matrix.

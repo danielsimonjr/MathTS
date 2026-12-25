@@ -20,7 +20,6 @@ tril(a: Input, k?: number): number[][] | DenseMatrix | SparseMatrix | BridgeDens
 ```
 
 **See Also:** [`triu`](triu.md)
-
 <!-- END GENERATED -->
 
 Lower triangular part of a matrix, including the k-th diagonal, in the storage of the input.

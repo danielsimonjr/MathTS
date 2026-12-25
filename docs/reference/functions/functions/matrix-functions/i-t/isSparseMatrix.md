@@ -15,7 +15,6 @@ isSparseMatrix(x: unknown): x is SparseMatrix | NativeSparseMatrix
 ```
 
 **See Also:** [`isCollection`](isCollection.md) · [`isDenseMatrix`](isDenseMatrix.md) · [`isMatrix`](isMatrix.md)
-
 <!-- END GENERATED -->
 
 True for a sparse matrix of either matrix family.

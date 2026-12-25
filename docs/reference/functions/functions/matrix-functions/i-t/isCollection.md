@@ -15,7 +15,6 @@ isCollection(x: unknown): x is unknown[] | Matrix | NativeMatrix<number>
 ```
 
 **See Also:** [`isDenseMatrix`](isDenseMatrix.md) · [`isMatrix`](isMatrix.md) · [`isSparseMatrix`](isSparseMatrix.md)
-
 <!-- END GENERATED -->
 
 True for an `Array` or a matrix of either matrix family.

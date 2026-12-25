@@ -18,7 +18,6 @@ complex(value: unknown): CoreComplex | unknown[] | BridgeMatrix
 ```
 
 **See Also:** [`bigint`](bigint.md) · [`bignumber`](bignumber.md) · [`boolean`](boolean.md) · [`fraction`](../d-h/fraction.md) · [`matrix`](../m-r/matrix.md) · [`number`](../m-r/number.md) · [`sparse`](../s-t/sparse.md) · [`string`](../s-t/string.md)
-
 <!-- END GENERATED -->
 
 Build a complex number from real and imaginary parts, text or another value.
