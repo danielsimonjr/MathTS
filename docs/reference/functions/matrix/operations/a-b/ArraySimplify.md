@@ -36,16 +36,9 @@ Expand a symbolic array expression and apply the symmetry rules.
 ```ts
 const A = ArraySymbol('A', [2, 2]);
 const t = ArraySimplify({
-  kind: 'ArrayDot',
-  left: {
-    kind: 'ArrayLiteral',
-    value: [
-      [1, 0],
-      [0, 1],
-    ],
-    dims: [2, 2],
-  },
-  right: A,
+  kind: 'ArrayScale',
+  scalar: 1,
+  expr: ArrayExpand({ kind: 'ArrayTranspose', expr: { kind: 'ArrayTranspose', expr: A } }),
 });
 t.kind; // => 'ArraySymbol'
 t.name; // => 'A'
