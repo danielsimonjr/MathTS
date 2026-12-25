@@ -16,3 +16,22 @@ fitlmcens(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector, censo
 
 **See Also:** [`CensoredLinearModel`](../a-c/CensoredLinearModel.md) · [`GeneralizedLinearModel`](../g-k/GeneralizedLinearModel.md) · [`LinearModel`](../l/LinearModel.md) · [`MultinomialRegression`](../m-o/MultinomialRegression.md) · [`fitglm`](fitglm.md) · [`fitmnr`](fitmnr.md) · [`fitrqlinear`](fitrqlinear.md) · [`mvregress`](../m-o/mvregress.md)
 <!-- END GENERATED -->
+
+MATLAB `fitlmcens`-shaped censored linear regression.
+
+## Details
+
+- `fitlmcens(X, y, censoredInput?, options?)` fits the Tobit-likelihood linear model of the design `X` against the response `y` with the censor flags per observation, returning the `CensoredLinearModelObject` (see [`CensoredLinearModel`](../a-c/CensoredLinearModel.md) for the fields).
+- Without censor flags every observation is uncensored, so the fit reduces to the ordinary least-squares one.
+
+## Examples
+
+### Basic Examples
+
+```ts
+fitlmcens([[1], [2], [3], [4]], [2, 3.9, 6, 8.2]).numCensored; // => 0
+```
+
+## See Also
+
+[`CensoredLinearModel`](../a-c/CensoredLinearModel.md) documents the model object in full.
