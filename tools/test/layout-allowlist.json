@@ -157,7 +157,8 @@
         "docs/reference/functions/matrix/bridge/c",
         "docs/reference/functions/trigonometry/trig-factories/c",
         "docs/reference/functions/functions/image/c",
-        "docs/reference/functions/statistics/copulas/c"
+        "docs/reference/functions/statistics/copulas/c",
+        "docs/reference/functions/expression/compiler/c"
       ]
     },
     "c-1": {
@@ -322,8 +323,13 @@
       ]
     },
     "evaluator": {
-      "reason": "The public evaluator facade re-exports the expression evaluator. Wave 6 adds `expression/tests/evaluator` (#3020).",
-      "paths": ["evaluator", "expression/src/evaluator", "expression/tests/evaluator"]
+      "reason": "The public evaluator facade re-exports the expression evaluator; `expression/tests/evaluator` mirrors `expression/src/evaluator`, and `docs/reference/functions/expression/evaluator` holds the reference pages of its public root exports (#3020 wave 7).",
+      "paths": [
+        "evaluator",
+        "expression/src/evaluator",
+        "expression/tests/evaluator",
+        "docs/reference/functions/expression/evaluator"
+      ]
     },
     "examples": {
       "reason": "Migration examples accompany the guide independently of runnable repository examples.",
@@ -663,6 +669,22 @@
         "docs/reference/functions/statistics/families/n-o",
         "docs/reference/functions/functions/special/n-o",
         "docs/reference/functions/functions/signal/n-o"
+      ]
+    },
+    "node": {
+      "reason": "expression/src/node holds the AST node classes and expression/tests/node mirrors it; docs/reference/functions/expression/node holds the reference pages of the node helpers the public root exports (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/expression/node",
+        "expression/src/node",
+        "expression/tests/node"
+      ]
+    },
+    "worksheet": {
+      "reason": "expression/src/worksheet holds the worksheet operators and expression/tests/worksheet mirrors it; docs/reference/functions/expression/worksheet holds the reference pages of the worksheet's public root export (vectorize) (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/expression/worksheet",
+        "expression/src/worksheet",
+        "expression/tests/worksheet"
       ]
     },
     "numbertheory": {
@@ -1592,16 +1614,24 @@
         "statistics/src/correlation-measures"
       ]
     },
+    "compiler": {
+      "reason": "expression/src/compiler holds the AST compiler and its tests mirror it; docs/reference/functions/expression/compiler holds the reference pages of the compiler's public root export (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/expression/compiler",
+        "expression/src/compiler",
+        "expression/tests/compiler"
+      ]
+    },
+    "c-r": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/core/factory-substrate/c-r and docs/reference/functions/expression/evaluator/c-r bucket the same letter range of different categories (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/core/factory-substrate/c-r",
+        "docs/reference/functions/expression/evaluator/c-r"
+      ]
+    },
     "counting": {
       "reason": "Reference category of the statistics package (#3020 wave 6): the reference pages at `docs/reference/functions/statistics/counting` pair with the package source at `statistics/src/counting`.",
       "paths": ["docs/reference/functions/statistics/counting", "statistics/src/counting"]
-    },
-    "d-r": {
-      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/expression/scalar-tree/d-r`, `docs/reference/functions/statistics/random-generators/d-r` bucket the same letter range of different categories (#3020 wave 6).",
-      "paths": [
-        "docs/reference/functions/expression/scalar-tree/d-r",
-        "docs/reference/functions/statistics/random-generators/d-r"
-      ]
     },
     "distribution-api": {
       "reason": "Reference category of the statistics package (#3020 wave 6): the reference pages at `docs/reference/functions/statistics/distribution-api` pair with the package source at `statistics/src/distribution-api`.",
