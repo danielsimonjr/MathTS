@@ -12,7 +12,7 @@
  * Run with `node --test tools/function-pages/doctest-function-pages.test.mjs` after
  * `bun run build`.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -329,17 +329,82 @@ test('every documented function name resolves in the doc-test scope', () => {
   }
 });
 
-test('every relative Markdown link inside a page resolves to a page file', () => {
+/**
+ * Lists a directory once and caches the exact-case entry names (no case folding), so a
+ * target whose basename differs only in case from the real file is detected even on a
+ * case-insensitive file system.
+ *
+ * @param {string} dir - Directory to list (absolute or resolved path).
+ * @returns {Set<string>} Exact-case entry names of that single directory.
+ */
+const exactCaseEntries = new Map();
+function entriesExactCase(dir) {
+  let names = exactCaseEntries.get(dir);
+  if (names === undefined) {
+    names = new Set(readdirSync(dir));
+    exactCaseEntries.set(dir, names);
+  }
+  return names;
+}
+
+/**
+ * Resolves a relative link target against a page directory without case folding.
+ *
+ * Every path segment — not just the basename — is matched against the exact-case listing
+ * of the directory it occurs in, so a link that only `existsSync` would accept (Windows
+ * resolves `meijerG.md` to `MeijerG.md`) fails. A missing entry at any level fails too,
+ * which `existsSync` also caught.
+ *
+ * @param {string} pageDir - Absolute directory of the page holding the link.
+ * @param {string} linkText - The link target as written (undecoded is fine; callers
+ *   decode first).
+ * @returns {boolean} True when every segment exists with the exact case as written.
+ */
+function targetExistsExactCase(pageDir, linkText) {
+  let dir = pageDir;
+  const segments = decodeURIComponent(linkText).split(/[/\\]+/);
+  const file = segments.pop();
+  for (const segment of segments) {
+    if (segment === '.' || segment === '') continue;
+    if (segment === '..') {
+      dir = dirname(dir);
+      continue;
+    }
+    if (!entriesExactCase(dir).has(segment)) return false;
+    dir = join(dir, segment);
+  }
+  return entriesExactCase(dir).has(file);
+}
+
+test('every relative Markdown link inside a page resolves with exact case', () => {
   const failures = [];
   for (const page of discoverPages(PAGES_ROOT)) {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
     for (const match of md.matchAll(/\]\(([^)#]+\.md)\)/g)) {
-      const target = join(dirname(page), decodeURIComponent(match[1]));
-      if (!existsSync(target)) failures.push(`${rel} -> ${match[1]}`);
+      if (!targetExistsExactCase(dirname(page), match[1])) {
+        failures.push(`${rel} -> ${match[1]}`);
+      }
     }
   }
   assert.deepEqual(failures, [], `${failures.length} broken page link(s)`);
+});
+
+test('the exact-case link check rejects a case-only mismatch', () => {
+  // Real page on disk; the reference is written with different case.
+  const pageDir = resolve(PAGES_ROOT, 'functions/special/m-1');
+  assert.ok(entriesExactCase(pageDir).has('MeijerG.md'), 'real page MeijerG.md listed');
+  assert.ok(targetExistsExactCase(pageDir, 'MeijerG.md'), 'exact-case target resolves');
+  assert.ok(!targetExistsExactCase(pageDir, 'meijerG.md'), 'case-only mismatch is rejected');
+  assert.ok(
+    !targetExistsExactCase(pageDir, '../m-1/MeijerG.MD'),
+    'wrong extension case is rejected'
+  );
+  assert.ok(
+    !targetExistsExactCase(pageDir, '.missing/MeijerG.md'),
+    'missing directory is rejected'
+  );
+  assert.ok(!targetExistsExactCase(pageDir, '../..//no-such-page.md'), 'missing page is rejected');
 });
 
 test('a Prettier-wrapped operator continues on the next line', () => {
