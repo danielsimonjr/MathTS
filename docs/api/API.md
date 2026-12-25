@@ -3317,9 +3317,9 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`csapi`](../reference/functions/functions/numeric/c-1/csapi.md) · function · `(x: SplineVectorInput, y: SplineVectorInput): PPForm`
 - [`csaps`](../reference/functions/functions/numeric/c-1/csaps.md) · function · `(x: SplineVectorInput, y: SplineVectorInput, p?: number): CsapsPPForm`
 - [`cscvn`](../reference/functions/functions/numeric/c-1/cscvn.md) · function · `(points: readonly (readonly number[])[]): PPForm`
-- [`cubature`](../reference/functions/functions/numeric/c-1/cubature.md) · function · `(f: (x: number[]) => number, a: readonly number[], b: readonly number[], opts?: CubatureOptions & { vectorized?: false }): CubatureResult<number>`
+- [`cubature`](../reference/functions/functions/numeric/c-2/cubature.md) · function · `(f: (x: number[]) => number, a: readonly number[], b: readonly number[], opts?: CubatureOptions & { vectorized?: false }): CubatureResult<number>`
 - [`CubicSpline`](functions.md) · class · `new (x: SplineVectorInput, y: SplineVectorInput, options: CubicSplineOptions | CubicSplineBC = {})`
-- [`cumulativeSimpson`](../reference/functions/functions/numeric/c-1/cumulativeSimpson.md) · function · `(y: readonly number[] | Float64Array, opts?: CumulativeSimpsonOptions | NDNumericInput): number[]`
+- [`cumulativeSimpson`](../reference/functions/functions/numeric/c-2/cumulativeSimpson.md) · function · `(y: readonly number[] | Float64Array, opts?: CumulativeSimpsonOptions | NDNumericInput): number[]`
 - [`curveFit`](../reference/functions/functions/numeric/c-2/curveFit.md) · function · `(f: (x: number, params: number[]) => number, xdata: readonly number[], ydata: readonly number[], p0: readonly number[], opts: CurveFitOptions = {}): CurveFitResult`
 - [`CurveFitObject`](functions.md) · class · `new (type: FitType, coefficients: SplineVectorInput, problem: SplineVectorInput = [], statistics: FitStatistics | null = null)`
 - [`CustomStartPointSet`](functions.md) · class · `new (points: readonly (readonly number[])[])`
@@ -8166,7 +8166,7 @@ Root exports: 143. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`ravel`](../reference/functions/functions/typed/r-1/ravel.md) · function · `(t: Tensor): Tensor`
 - [`repeat`](../reference/functions/functions/typed/r-1/repeat.md) · function · `(t: Tensor, repeats: number | ReadonlyArray<number> | Tensor, axis?: number): Tensor`
 - [`roll`](../reference/functions/functions/typed/r-2/roll.md) · function · `(t: Tensor, shifts: number | readonly number[], axes?: number | readonly number[]): Tensor`
-- [`scatter`](../reference/functions/tensor/operations/a-s/scatter.md) · function · `(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor`
+- [`scatter`](tensor.md) · function · `(t: Tensor, axis: number, indices: readonly number[], updates: Tensor, opts?: ScatterOpts): Tensor`
 - [`searchsorted`](../reference/functions/tensor/operations/a-s/searchsorted.md) · function · `(t: Tensor, v: Tensor | NestedTensorValue, side?: SearchSortedSide, sorter?: ReadonlyArray<number> | Tensor): Tensor`
 - [`slice`](../reference/functions/tensor/operations/a-s/slice.md) · function · `(t: Tensor, ranges: (SliceRange | null)[]): Tensor`
 - [`solveBatched`](../reference/functions/matrix/operations/s-1/solveBatched.md) · function · `<T extends TensorBoxLike>(A: T, b: PageArrayInput): T`
@@ -8514,34 +8514,34 @@ Root exports: 33. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 ### charts (20)
 
 - [`area`](../reference/functions/geometry/shapes/a-n/area.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
-- [`bar`](plot.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
-- [`bodePlot`](plot.md) · function · `(sys: FrequencyCurveInput, options: BodePlotOptions & { plotLayout: 'list'; }): [string, string]`
-- [`contour`](plot.md) · function · `(z: unknown, opts?: PlotOptions & { levels?: number; }): string`
-- [`errorbar`](plot.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], yerr: Layer2D['yerr'], opts?: PlotOptions): string`
-- [`graphPlot`](plot.md) · function · `(input: GraphInput, options?: GraphPlotOptions): string`
-- [`heatmap`](plot.md) · function · `(z: unknown, opts?: PlotOptions): string`
+- [`bar`](../reference/functions/plot/charts/b-u/bar.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
+- [`bodePlot`](../reference/functions/plot/charts/b-u/bodePlot.md) · function · `(sys: FrequencyCurveInput, options: BodePlotOptions & { plotLayout: 'list'; }): [string, string]`
+- [`contour`](../reference/functions/plot/charts/b-u/contour.md) · function · `(z: unknown, opts?: PlotOptions & { levels?: number; }): string`
+- [`errorbar`](../reference/functions/plot/charts/b-u/errorbar.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], yerr: Layer2D['yerr'], opts?: PlotOptions): string`
+- [`graphPlot`](../reference/functions/plot/charts/b-u/graphPlot.md) · function · `(input: GraphInput, options?: GraphPlotOptions): string`
+- [`heatmap`](../reference/functions/plot/charts/b-u/heatmap.md) · function · `(z: unknown, opts?: PlotOptions): string`
 - [`histogram`](../reference/functions/statistics/descriptive-measures/d-h/histogram.md) · function · `(data: unknown, opts?: PlotOptions & { bins?: number; }): string`
-- [`line`](plot.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
-- [`nicholsPlot`](plot.md) · function · `(sys: FrequencyCurveInput, options?: NicholsPlotOptions): string`
-- [`nyquistPlot`](plot.md) · function · `(sys: FrequencyCurveInput, options?: NyquistPlotOptions): string`
-- [`overlay`](plot.md) · function · `(layers: Layer2D[], opts?: PlotOptions): string`
-- [`plot`](plot.md) · function · `(a: unknown, b?: unknown, c?: PlotOptions): string`
-- [`polar`](plot.md) · function · `(theta: PolarData, r: PolarData, opts?: PolarOptions): string`
-- [`poleZeroPlot`](plot.md) · function · `(sys: LtiModelInput, options?: PoleZeroPlotOptions): string`
-- [`quiver`](plot.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], u: Layer2D['u'], v: Layer2D['v'], opts?: PlotOptions): string`
-- [`scatter`](../reference/functions/tensor/operations/a-s/scatter.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
+- [`line`](../reference/functions/plot/charts/b-u/line.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
+- [`nicholsPlot`](../reference/functions/plot/charts/b-u/nicholsPlot.md) · function · `(sys: FrequencyCurveInput, options?: NicholsPlotOptions): string`
+- [`nyquistPlot`](../reference/functions/plot/charts/b-u/nyquistPlot.md) · function · `(sys: FrequencyCurveInput, options?: NyquistPlotOptions): string`
+- [`overlay`](../reference/functions/plot/charts/b-u/overlay.md) · function · `(layers: Layer2D[], opts?: PlotOptions): string`
+- [`plot`](../reference/functions/plot/charts/b-u/plot.md) · function · `(a: unknown, b?: unknown, c?: PlotOptions): string`
+- [`polar`](../reference/functions/plot/charts/b-u/polar.md) · function · `(theta: PolarData, r: PolarData, opts?: PolarOptions): string`
+- [`poleZeroPlot`](../reference/functions/plot/charts/b-u/poleZeroPlot.md) · function · `(sys: LtiModelInput, options?: PoleZeroPlotOptions): string`
+- [`quiver`](../reference/functions/plot/charts/b-u/quiver.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], u: Layer2D['u'], v: Layer2D['v'], opts?: PlotOptions): string`
+- [`scatter`](../reference/functions/plot/charts/b-u/scatter.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
 - [`step`](../reference/functions/functions/control/s-1/step.md) · function · `(x: Layer2D['x'], y: Layer2D['y'], opts?: PlotOptions): string`
-- [`toTikZ`](plot.md) · function · `(a: unknown, b?: unknown, c?: PlotOptions): string`
-- [`update`](plot.md) · function · `(el: PlotHostElement, y: Layer2D['y'], opts?: PlotOptions): void`
+- [`toTikZ`](../reference/functions/plot/charts/b-u/toTikZ.md) · function · `(a: unknown, b?: unknown, c?: PlotOptions): string`
+- [`update`](../reference/functions/plot/charts/b-u/update.md) · function · `(el: PlotHostElement, y: Layer2D['y'], opts?: PlotOptions): void`
 
 ### numeric (2)
 
-- [`createMesh`](plot.md) · function · `(f: MeshFunction | MeshFunctionTuple, options?: CreateMeshOptions): MeshResult`
-- [`createSpace`](plot.md) · function · `(f: SpaceCurveFunction | SpaceCurveFunctionTuple, options?: CreateSpaceOptions): SpaceResult`
+- [`createMesh`](../reference/functions/functions/numeric/c-1/createMesh.md) · function · `(f: MeshFunction | MeshFunctionTuple, options?: CreateMeshOptions): MeshResult`
+- [`createSpace`](../reference/functions/functions/numeric/c-1/createSpace.md) · function · `(f: SpaceCurveFunction | SpaceCurveFunctionTuple, options?: CreateSpaceOptions): SpaceResult`
 
 ### render (1)
 
-- [`viridis`](plot.md) · function · `(t: number): string`
+- [`viridis`](../reference/functions/plot/render/v/viridis.md) · function · `(t: number): string`
 
 ### shapes (6)
 
@@ -8554,9 +8554,9 @@ Root exports: 33. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### three (3)
 
-- [`curve3d`](plot.md) · function · `(space: { X: unknown; Y: unknown; Z: unknown; }, opts?: P3Opts): string`
-- [`scatter3d`](plot.md) · function · `(space: { X: unknown; Y: unknown; Z: unknown; }, opts?: P3Opts): string`
-- [`surface`](plot.md) · function · `(z: unknown, opts?: Omit<PlotOptions, 'kind'> & { azim?: number; elev?: number; kind?: 'wireframe' | 'filled'; }): string`
+- [`curve3d`](../reference/functions/plot/three/c-s/curve3d.md) · function · `(space: { X: unknown; Y: unknown; Z: unknown; }, opts?: P3Opts): string`
+- [`scatter3d`](../reference/functions/plot/three/c-s/scatter3d.md) · function · `(space: { X: unknown; Y: unknown; Z: unknown; }, opts?: P3Opts): string`
+- [`surface`](../reference/functions/plot/three/c-s/surface.md) · function · `(z: unknown, opts?: Omit<PlotOptions, 'kind'> & { azim?: number; elev?: number; kind?: 'wireframe' | 'filled'; }): string`
 
 ## @danielsimonjr/mathts-compat
 

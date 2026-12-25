@@ -39,4 +39,4 @@ Array.from(again.data); // => [0.6011037519201636, 0.44829055899754167, 0.852465
 
 ## See Also
 
-[`scatter`](scatter.md) writes known values into known positions, and the `'orthogonal'` distribution builds a random isometry for contraction tests.
+`scatter` writes known values into known positions, and the `'orthogonal'` distribution builds a random isometry for contraction tests.

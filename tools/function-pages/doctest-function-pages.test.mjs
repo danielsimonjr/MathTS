@@ -34,6 +34,7 @@ import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as mx from '@danielsimonjr/mathts-matrix';
 import * as expr from '@danielsimonjr/mathts-expression';
+import * as plot from '@danielsimonjr/mathts-plot';
 import * as gpu from '@danielsimonjr/mathts-gpu';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -61,9 +62,8 @@ const END = '<!-- END GENERATED -->';
  * Names available to every example block: the tensor package root (spread first, so a name
  * that another package also exports keeps that other package's meaning in the `with` scope),
  * the autograd namespace (bound for namespace-object disambiguation, with its non-colliding
- * exports spread as bare names), trigonometry (root and the `create*`
- * trig factories of `/internal`), geometry, arithmetic, functions, gpu, autograd, matrix and
- * expression
+ * exports spread as bare names), trigonometry (root and the `create*` trig factories of
+ * `/internal`), geometry, arithmetic, functions, gpu, autograd, matrix, expression and plot
  * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
  * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`,
  * `Tensor`) and `typed` (the shared typed-function instance), plus the package exports the
@@ -105,6 +105,7 @@ const scope = {
   ...geoInternal,
   ...gpu,
   ...mx,
+  ...plot,
   ...expr,
   ...functions,
   // Wave 7: the autograd exports with no scope-name collision spread as bare names.
@@ -126,6 +127,29 @@ const wanted = new Set(CATEGORIES);
 const documentedNames = selectedFunctions(loadInventory())
   .filter((r) => wanted.has(`${r.package}/${r.category}`))
   .map((r) => r.name);
+
+/**
+ * Per-package exports for the page-scoped example runner: the first path segment of a page
+ * names its declaring package, and that package's root exports win over the base scope, so
+ * two packages that export the same name (geometry's shape `area`, the control `step` and
+ * the plot `step`; the statistics `histogram` and the plot `histogram`) each keep working
+ * examples. Only the plot surface overrides today: its wave-7 pages are the first pages of
+ * names a base-scope surface already exports, and the earlier pages stay written against
+ * the base scope.
+ */
+const packageSurfaces = { plot };
+
+/**
+ * The example scope of one page: the base scope with the page's own package root exports on
+ * top. Pages outside a package directory (none today) run against the base scope.
+ *
+ * @param {string} rel - The page path relative to the pages root.
+ * @returns {object} The scope object for that page.
+ */
+function scopeFor(rel) {
+  const extra = packageSurfaces[rel.split('/')[0]];
+  return extra ? { ...scope, ...extra } : scope;
+}
 
 /**
  * Recursively lists every page `.md` file under a directory, skipping index files.
@@ -286,7 +310,7 @@ function endsIncomplete(text) {
  * @param {string} label - The page path for error messages.
  * @param {string[]} failures - Accumulated failure strings.
  */
-export function runBlock(block, label, failures) {
+export function runBlock(block, label, failures, pageScope = scope) {
   // Prettier wraps a method chain with the `.` on the next line. Join that continuation to
   // the statement before it, as with a bracket-wrapped call.
   const lines = [];
@@ -327,7 +351,7 @@ export function runBlock(block, label, failures) {
   }
 
   const runner = new Function('__scope', '__check', `with (__scope) {\n${body.join('\n')}\n}`);
-  runner(scope, (actual, expectedLiteral, loc) => {
+  runner(pageScope, (actual, expectedLiteral, loc) => {
     const expected = parseExpected(expectedLiteral);
     if (!approxEqual(actual, expected)) {
       failures.push(`${loc}: ${format(actual)} !== ${format(expected)}`);
@@ -343,7 +367,7 @@ test('every function-page example matches its // => value', () => {
   for (const page of pages) {
     const md = readFileSync(page, 'utf8');
     const rel = relative(PAGES_ROOT, page).replace(/\\/g, '/');
-    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures);
+    for (const block of extractTsBlocks(md)) runBlock(block, rel, failures, scopeFor(rel));
   }
 
   assert.deepEqual(failures, [], `${failures.length} doc-test failure(s)`);

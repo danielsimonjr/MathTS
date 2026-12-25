@@ -22,7 +22,6 @@ Generated index of every function in this category. See
 - [`leviCivitaTensor`](a-s/leviCivitaTensor.md)
 - [`partition`](a-s/partition.md)
 - [`randomTensor`](a-s/randomTensor.md)
-- [`scatter`](a-s/scatter.md)
 - [`searchsorted`](a-s/searchsorted.md)
 - [`slice`](a-s/slice.md)
 - [`symmetric`](a-s/symmetric.md)

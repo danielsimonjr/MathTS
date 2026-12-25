@@ -45,4 +45,4 @@ Array.from(tensor.gather(t, 0, [-1]).data); // => [7, 8, 9]
 
 ## See Also
 
-[`scatter`](scatter.md) is the write-back inverse, and [`slice`](slice.md) picks a contiguous range instead of an index list.
+`scatter` is the write-back inverse, and [`slice`](slice.md) picks a contiguous range instead of an index list.
