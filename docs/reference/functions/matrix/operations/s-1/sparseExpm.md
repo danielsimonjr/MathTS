@@ -14,7 +14,7 @@
 sparseExpm(A: SparseMatrixInput): SparseMatrix
 ```
 
-**See Also:** [`factorized`](../e-f/factorized.md) · [`sparseInv`](../s-2/sparseInv.md) · [`sparseMatrixPower`](../s-2/sparseMatrixPower.md) · [`spilu`](../s-2/spilu.md) · [`splu`](../s-2/splu.md) · [`spnorm`](../s-2/spnorm.md) · [`spsolve`](../s-2/spsolve.md) · [`spsolveTriangular`](../s-2/spsolveTriangular.md)
+**See Also:** [`factorized`](../f-h/factorized.md) · [`sparseInv`](../s-2/sparseInv.md) · [`sparseMatrixPower`](../s-2/sparseMatrixPower.md) · [`spilu`](../s-2/spilu.md) · [`splu`](../s-2/splu.md) · [`spnorm`](../s-2/spnorm.md) · [`spsolve`](../s-2/spsolve.md) · [`spsolveTriangular`](../s-2/spsolveTriangular.md)
 <!-- END GENERATED -->
 
 Sparse matrix exponential by Padé scaling-and-squaring.
@@ -42,4 +42,4 @@ typeof E; // => 'object'
 
 ## See Also
 
-[`expmMultiply`](../e-f/expmMultiply.md) applies [`exp(A)`](../../../arithmetic/arith-dispatch/a-l/exp.md) without forming it, and `expm` in the bridge category is the dense entry.
+[`expmMultiply`](../e/expmMultiply.md) applies [`exp(A)`](../../../arithmetic/arith-dispatch/a-l/exp.md) without forming it, and `expm` in the bridge category is the dense entry.

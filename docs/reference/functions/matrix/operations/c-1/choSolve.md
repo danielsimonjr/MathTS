@@ -16,7 +16,7 @@ choSolve(factor: ChoFactorInput, b: readonly (readonly number[])[] | DenseMatrix
 choSolve(factor: ChoFactorInput, b: readonly number[] | Float64Array | readonly (readonly number[])[] | DenseMatrix, options?: ChoSolveOptions): number[] | number[][]
 ```
 
-**See Also:** [`choFactor`](choFactor.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md) · [`cholesky_banded`](cholesky_banded.md)
+**See Also:** [`choFactor`](choFactor.md) · [`choSolveBanded`](choSolveBanded.md) · [`cho_factor`](cho_factor.md) · [`cho_solve`](cho_solve.md) · [`cho_solve_banded`](cho_solve_banded.md) · [`chol`](chol.md) · [`cholFlag`](cholFlag.md) · [`choleskyBanded`](choleskyBanded.md)
 <!-- END GENERATED -->
 
 Solve a linear system from a Cholesky factor.
@@ -45,4 +45,4 @@ choSolve(f, [1, 2]); // => [-0.125, 0.75]
 
 ## See Also
 
-[`choFactor`](choFactor.md) builds the factor, [`cho_solve`](cho_solve.md) is the snake-case spelling, and [`lstsq`](../j-l/lstsq.md) handles rectangular systems.
+[`choFactor`](choFactor.md) builds the factor, [`cho_solve`](cho_solve.md) is the snake-case spelling, and [`lstsq`](../l/lstsq.md) handles rectangular systems.

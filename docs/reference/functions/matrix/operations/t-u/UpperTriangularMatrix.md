@@ -14,7 +14,7 @@
 UpperTriangularMatrix(A: ComplexOrRealMatrixInput, k?: number): number[][] | Complex[][]
 ```
 
-**See Also:** [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) · [`BlockUpperTriangularMatrix`](../a-b/BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../g-i/HermitianMatrix.md) · [`JordanMatrix`](../j-l/JordanMatrix.md) · [`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../o/OrthogonalMatrix.md) · [`PermutationMatrix`](../p-1/PermutationMatrix.md)
+**See Also:** [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) · [`BlockUpperTriangularMatrix`](../a-b/BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../f-h/HermitianMatrix.md) · [`JordanMatrix`](../i-j/JordanMatrix.md) · [`LowerTriangularMatrix`](../l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../n-o/OrthogonalMatrix.md) · [`PermutationMatrix`](../p-1/PermutationMatrix.md)
 <!-- END GENERATED -->
 
 Build an upper-triangular matrix from one triangle of the input.
@@ -52,4 +52,4 @@ UpperTriangularMatrix(
 
 ## See Also
 
-[`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) mirrors the other triangle and [`UpperTriangularMatrixQ`](UpperTriangularMatrixQ.md) tests the shape.
+[`LowerTriangularMatrix`](../l/LowerTriangularMatrix.md) mirrors the other triangle and [`UpperTriangularMatrixQ`](UpperTriangularMatrixQ.md) tests the shape.

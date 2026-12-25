@@ -14,7 +14,7 @@
 dissect(A: SparseMatrixInput): number[]
 ```
 
-**See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dmperm`](dmperm.md) · [`equilibrate`](../e-f/equilibrate.md) · [`etree`](../e-f/etree.md) · [`isSptriangular`](../g-i/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md) · [`spaugment`](../s-2/spaugment.md)
+**See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dmperm`](dmperm.md) · [`equilibrate`](../e/equilibrate.md) · [`etree`](../e/etree.md) · [`isSptriangular`](../i-j/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md) · [`spaugment`](../s-2/spaugment.md)
 <!-- END GENERATED -->
 
 Nested-dissection ordering of a symmetric sparse pattern.
@@ -41,4 +41,4 @@ typeof dissect([
 
 ## See Also
 
-[`symrcm`](../s-3/symrcm.md) runs the reverse Cuthill-McKee ordering, and [`etree`](../e-f/etree.md) builds the elimination tree.
+[`symrcm`](../s-3/symrcm.md) runs the reverse Cuthill-McKee ordering, and [`etree`](../e/etree.md) builds the elimination tree.

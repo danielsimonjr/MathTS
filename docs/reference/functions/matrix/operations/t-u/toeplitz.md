@@ -18,7 +18,7 @@ toeplitz(c: ComplexVectorInput, r: DenseMatrix | SparseMatrix | BoxedMatrixLike)
 toeplitz(c: ComplexVectorInput, r?: ComplexVectorInput): ToeplitzResult
 ```
 
-**See Also:** [`convolutionMatrix`](../c-2/convolutionMatrix.md) · [`convolution_matrix`](../c-2/convolution_matrix.md) · [`fiedlerCompanion`](../e-f/fiedlerCompanion.md) · [`fiedler_companion`](../e-f/fiedler_companion.md) · [`invpascal`](../g-i/invpascal.md) · [`magic`](../m-n/magic.md) · [`rosser`](../q-r/rosser.md) · [`wilkinson`](../v-w/wilkinson.md)
+**See Also:** [`convolutionMatrix`](../c-2/convolutionMatrix.md) · [`convolution_matrix`](../c-2/convolution_matrix.md) · [`fiedlerCompanion`](../f-h/fiedlerCompanion.md) · [`fiedler_companion`](../f-h/fiedler_companion.md) · [`invpascal`](../i-j/invpascal.md) · [`magic`](../m/magic.md) · [`rosser`](../q-r/rosser.md) · [`wilkinson`](../v-w/wilkinson.md)
 <!-- END GENERATED -->
 
 Build a Toeplitz matrix from column (and optionally row) vectors.
@@ -48,4 +48,4 @@ toeplitz([1, 2], [1, 0]); // => [[1, 0], [2, 1]]
 
 ## See Also
 
-[`matmulToeplitz`](../m-n/matmulToeplitz.md) multiplies without building, and [`magic`](../m-n/magic.md) and [`wilkinson`](../v-w/wilkinson.md) build other named matrices.
+[`matmulToeplitz`](../m/matmulToeplitz.md) multiplies without building, and [`magic`](../m/magic.md) and [`wilkinson`](../v-w/wilkinson.md) build other named matrices.
