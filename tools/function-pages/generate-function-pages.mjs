@@ -409,11 +409,7 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
       r.classification === 'function' &&
       wanted.has(pairOf(r)) &&
       r.surfaces?.functionsExport === true &&
-      (isCreateFactoryExcluded(r)
-        ? false
-        : publicApiOnly.has(pairOf(r))
-          ? isListed(r)
-          : true)
+      (isCreateFactoryExcluded(r) ? false : publicApiOnly.has(pairOf(r)) ? isListed(r) : true)
   );
   const paged = new Set(selected.map((r) => r.name));
 
