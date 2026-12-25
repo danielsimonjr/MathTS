@@ -14,7 +14,7 @@
 sparseInv(A: SparseMatrixInput): SparseMatrix
 ```
 
-**See Also:** [`factorized`](../e-f/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`splu`](splu.md) · [`spnorm`](spnorm.md) · [`spsolve`](spsolve.md) · [`spsolveTriangular`](spsolveTriangular.md)
+**See Also:** [`factorized`](../f-h/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`splu`](splu.md) · [`spnorm`](spnorm.md) · [`spsolve`](spsolve.md) · [`spsolveTriangular`](spsolveTriangular.md)
 <!-- END GENERATED -->
 
 Sparse inverse of a square matrix through its LU factors.

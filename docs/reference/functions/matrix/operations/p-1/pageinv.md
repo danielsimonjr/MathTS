@@ -45,4 +45,4 @@ pageinv([
 
 ## See Also
 
-[`pagemldivide`](pagemldivide.md) solves instead of inverting, and [`invBatched`](../g-i/invBatched.md) is the batched alias.
+[`pagemldivide`](pagemldivide.md) solves instead of inverting, and [`invBatched`](../i-j/invBatched.md) is the batched alias.

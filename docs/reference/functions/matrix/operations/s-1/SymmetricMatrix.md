@@ -14,7 +14,7 @@
 SymmetricMatrix(A: ComplexOrRealMatrixInput, mode?: SymmetryMode): number[][] | Complex[][]
 ```
 
-**See Also:** [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) · [`BlockUpperTriangularMatrix`](../a-b/BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../g-i/HermitianMatrix.md) · [`JordanMatrix`](../j-l/JordanMatrix.md) · [`LowerTriangularMatrix`](../j-l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../o/OrthogonalMatrix.md) · [`PermutationMatrix`](../p-1/PermutationMatrix.md)
+**See Also:** [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) · [`BlockUpperTriangularMatrix`](../a-b/BlockUpperTriangularMatrix.md) · [`CauchyMatrix`](../c-1/CauchyMatrix.md) · [`HermitianMatrix`](../f-h/HermitianMatrix.md) · [`JordanMatrix`](../i-j/JordanMatrix.md) · [`LowerTriangularMatrix`](../l/LowerTriangularMatrix.md) · [`OrthogonalMatrix`](../n-o/OrthogonalMatrix.md) · [`PermutationMatrix`](../p-1/PermutationMatrix.md)
 <!-- END GENERATED -->
 
 Build the symmetric matrix matching one triangle of the input.
@@ -41,4 +41,4 @@ SymmetricMatrix([
 
 ## See Also
 
-[`SymmetricMatrixQ`](SymmetricMatrixQ.md) tests the property, and [`HermitianMatrix`](../g-i/HermitianMatrix.md) conjugates.
+[`SymmetricMatrixQ`](SymmetricMatrixQ.md) tests the property, and [`HermitianMatrix`](../f-h/HermitianMatrix.md) conjugates.

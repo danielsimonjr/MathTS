@@ -16,7 +16,7 @@ spsolve(A: SparseMatrixInput, b: ReadonlyArray<readonly number[]> | DenseMatrix 
 spsolve(A: SparseMatrixInput, b: SparseRhs, opts?: SpluOptions): number[] | number[][]
 ```
 
-**See Also:** [`factorized`](../e-f/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](sparseInv.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`splu`](splu.md) · [`spnorm`](spnorm.md) · [`spsolveTriangular`](spsolveTriangular.md)
+**See Also:** [`factorized`](../f-h/factorized.md) · [`sparseExpm`](../s-1/sparseExpm.md) · [`sparseInv`](sparseInv.md) · [`sparseMatrixPower`](sparseMatrixPower.md) · [`spilu`](spilu.md) · [`splu`](splu.md) · [`spnorm`](spnorm.md) · [`spsolveTriangular`](spsolveTriangular.md)
 <!-- END GENERATED -->
 
 Solve a sparse square system with the exact LU factors.

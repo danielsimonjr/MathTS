@@ -57,9 +57,8 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * Names available to every example block: the trigonometry (root and the `create*`
- * trig factories of `/internal`), geometry, arithmetic, functions, matrix, expression and
- * parallel exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
- * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
+ * trig factories of `/internal`), geometry, arithmetic, functions, gpu, matrix, parallel and
+ * expression exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the * core numeric types (`Complex`, `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`)
  * and `typed` (the shared typed-function instance), plus the gpu package exports for the
  * package-root paged set (`gpu/(root)`). When the root core surface and a core
  * subpath export the same name, the root surface wins: every core-category example is
@@ -87,10 +86,10 @@ const scope = {
   ...trig,
   ...geo,
   ...statistics,
-  ...gpu,
   ...trigFactories,
   ...arithmetic,
   ...geoInternal,
+  ...gpu,
   ...mx,
   ...expr,
   ...functions,

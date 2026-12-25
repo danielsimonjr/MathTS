@@ -14,7 +14,7 @@
 sparseEye(m: number, n?: number, k?: number): SparseMatrix
 ```
 
-**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../m-n/nnz.md) · [`nonzeros`](../m-n/nonzeros.md) · [`spalloc`](spalloc.md) · [`sparseBlockDiag`](sparseBlockDiag.md) · [`sparseBmat`](sparseBmat.md) · [`sparseFind`](../s-2/sparseFind.md)
+**See Also:** [`density`](../d/density.md) · [`diags`](../d/diags.md) · [`nnz`](../n-o/nnz.md) · [`nonzeros`](../n-o/nonzeros.md) · [`spalloc`](spalloc.md) · [`sparseBlockDiag`](sparseBlockDiag.md) · [`sparseBmat`](sparseBmat.md) · [`sparseFind`](../s-2/sparseFind.md)
 <!-- END GENERATED -->
 
 Build a sparse identity (or shifted identity) matrix.
