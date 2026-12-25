@@ -44,11 +44,17 @@
       ]
     },
     "a-n": {
-      "reason": "The generated reference pages bucket a category's functions by first letter, so the `a-n` bucket recurs under two categories: geometry/shapes/a-n and functions/finance/a-n (#3020 wave 3). Wave 6 adds `docs/reference/functions/statistics/correlation-measures/a-n` (#3020).",
+      "reason": "The generated reference pages bucket a category's functions by first letter, so the `a-n` bucket recurs under two categories: geometry/shapes/a-n and functions/finance/a-n (#3020 wave 3).",
       "paths": [
         "docs/reference/functions/functions/finance/a-n",
-        "docs/reference/functions/geometry/shapes/a-n",
-        "docs/reference/functions/statistics/correlation-measures/a-n"
+        "docs/reference/functions/geometry/shapes/a-n"
+      ]
+    },
+    "a-l": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/arithmetic/arith-dispatch/a-l and docs/reference/functions/statistics/correlation-measures/a-l bucket the same letter range of different categories (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-dispatch/a-l",
+        "docs/reference/functions/statistics/correlation-measures/a-l"
       ]
     },
     "a-p": {
@@ -1666,13 +1672,6 @@
         "statistics/src/named-distributions"
       ]
     },
-    "p-x": {
-      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/geometry/shapes/p-x`, `docs/reference/functions/statistics/correlation-measures/p-x` bucket the same letter range of different categories (#3020 wave 6).",
-      "paths": [
-        "docs/reference/functions/geometry/shapes/p-x",
-        "docs/reference/functions/statistics/correlation-measures/p-x"
-      ]
-    },
     "parallel-summaries": {
       "reason": "Reference category of the statistics package (#3020 wave 6): the reference pages at `docs/reference/functions/statistics/parallel-summaries` pair with the package source at `statistics/src/parallel-summaries`.",
       "paths": [
@@ -1832,6 +1831,13 @@
       "paths": [
         "docs/reference/functions/core/types/s-v",
         "docs/reference/functions/functions/image/s-v"
+      ]
+    },
+    "x": {
+      "reason": "First-letter bucket folders for reference categories: docs/reference/functions/arithmetic/arith-factories/x and docs/reference/functions/statistics/correlation-measures/x bucket the same letter of different categories (#3020 wave 7).",
+      "paths": [
+        "docs/reference/functions/arithmetic/arith-factories/x",
+        "docs/reference/functions/statistics/correlation-measures/x"
       ]
     }
   },
