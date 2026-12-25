@@ -38,25 +38,10 @@ lyap(
     [1, 0],
     [0, 1],
   ]
-).toArray();
+); // => [[-0.5,0],[0,-0.5]]
 ```
 
-With `A = I` the equation `2x = -q` solves directly:
-
-```ts
-lyap(
-  [
-    [1, 0],
-    [0, 1],
-  ],
-  [
-    [1, 0],
-    [0, 1],
-  ]
-)
-  .toArray()
-  .map((r) => r[0]); // => [-0.5,-0.5]
-```
+With `A = I` the equation `A·X + X·A' = -Q` solves directly: every entry is `-0.5`.
 
 ## See Also
 
