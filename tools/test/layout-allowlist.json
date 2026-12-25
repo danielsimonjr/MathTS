@@ -5,12 +5,17 @@
   },
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under three packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root) and docs/reference/functions/gpu/(root) (#3020 waves 3 and 6).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under four packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root) and docs/reference/functions/packages/typed-function/(root) (#3020 waves 3, 6 and 7).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
-        "docs/reference/functions/gpu/(root)"
+        "docs/reference/functions/gpu/(root)",
+        "docs/reference/functions/packages/typed-function/(root)"
       ]
+    },
+    "packages": {
+      "reason": "The typed-function reference pages live under the nested workspace's directory name, so the function-pages tree adds a second `packages` directory beside the workspace root (#3020 wave 7).",
+      "paths": ["packages", "docs/reference/functions/packages"]
     },
     "a": {
       "reason": "First-letter bucket folders for five reference categories: docs/reference/functions/trigonometry/trig-dispatch/a, docs/reference/functions/functions/special/a, docs/reference/functions/functions/numeric/a, docs/reference/functions/functions/image/a and docs/reference/functions/functions/signal/a bucket the same letter of different categories (#3020 wave 5).",
@@ -1113,8 +1118,13 @@
       ]
     },
     "typed-function": {
-      "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests.",
-      "paths": ["core/src/typed-function", "core/tests/typed-function", "packages/typed-function"]
+      "reason": "Core adapts the typed-function package and mirrors its adapter directory in tests, and the wave-7 reference pages of the package root live under docs/reference/functions/packages/typed-function (#3020 wave 7).",
+      "paths": [
+        "core/src/typed-function",
+        "core/tests/typed-function",
+        "packages/typed-function",
+        "docs/reference/functions/packages/typed-function"
+      ]
     },
     "types": {
       "reason": "Local types and their tests belong to each package; compat/tests/types mirrors compat/src/types and holds the compat type-surface and constructor-reflection tests. docs/reference/functions/core/types and docs/reference/functions/matrix/types hold the core and matrix types reference pages (#3020 wave 3).",

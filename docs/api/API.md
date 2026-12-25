@@ -152,7 +152,7 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 
 ### typed-function (15)
 
-- [`create`](core.md) · function · `() => TypedInstance`
+- [`create`](<../reference/functions/packages/typed-function/(root)/b-t/create.md>) · function · `() => TypedInstance`
 - [`createMathTSTyped`](core.md) · function · `(): TypedInstance`
 - [`createTypedFunction`](core.md) · function · `<T>(name: string, signatures: { [signature: string]: (...args: never[]) => T; }, typedInstance?: TypedInstance): (...args: unknown[]) => T`
 - [`initTypedWasm`](core.md) · function · `(options?: { preferWasm?: boolean; }): Promise<boolean>`
@@ -165,7 +165,7 @@ Root exports: 320. Excluded here: 0 `create*` DI factories, 0 namespace aggregat
 - [`MATHTS_TYPES`](core.md) · constant
 - [`mathTyped`](core.md) · function · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): TypedResult<Signatures>`
 - [`registerNativeTypes`](core.md) · function · `(): void`
-- [`typed`](core.md) · function · `(name: string, signatures: Record<string, SignatureImpl | ReferTo | ReferToSelf>): TypedFunction`
+- [`typed`](<../reference/functions/packages/typed-function/(root)/b-t/typed.md>) · function · `(name: string, signatures: Record<string, SignatureImpl | ReferTo | ReferToSelf>): TypedFunction`
 - [`TypeRegistry`](core.md) · class · `new (): TypeRegistry`
 
 ### types (201)
@@ -8573,7 +8573,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`COMPLEX_ONE`](compat.md) · constant
 - [`COMPLEX_ZERO`](compat.md) · constant
 - [`computePool`](compat.md) · constant
-- [`create`](compat.md) · function · `(factories?: CompatFactoryInput, config?: Partial<CompatConfig> & { number?: 'number'; matrix?: 'Matrix' }): DefaultInstance`
+- [`create`](<../reference/functions/packages/typed-function/(root)/b-t/create.md>) · function · `(factories?: CompatFactoryInput, config?: Partial<CompatConfig> & { number?: 'number'; matrix?: 'Matrix' }): DefaultInstance`
 - [`DenseMatrix`](compat.md) · alias · `new (data?: unknown[] | BridgeDenseMatrix | DenseMatrix | { data: unknown[]; size: number[]; datatype?: string; } | null, datatype?: string): import("...`
 - [`FRACTION_ONE`](compat.md) · constant
 - [`FRACTION_ZERO`](compat.md) · constant
@@ -9218,7 +9218,7 @@ Root exports: 792. Excluded here: 372 `create*` DI factories, 1 namespace aggreg
 - [`traceDependencies`](compat.md) · constant
 - [`transposeDependencies`](compat.md) · constant
 - [`trueDependencies`](compat.md) · constant
-- [`typed`](compat.md) · alias · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[k...`
+- [`typed`](<../reference/functions/packages/typed-function/(root)/b-t/typed.md>) · alias · `<Signatures extends SignatureRecord>(name: string, signatures: Signatures): Omit<...> & ... 1 more ... & ((...args: unknown[]) => Signatures[k...`
 - [`typeOf`](../reference/functions/functions/factories/s-t/typeOf.md) · alias · `(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...`
 - [`typeOfDependencies`](compat.md) · constant
 - [`unaryMinus`](../reference/functions/arithmetic/arith-dispatch/t-v/unaryMinus.md) · alias · `(args_0: BigNumber): BigNumber`
@@ -9415,40 +9415,40 @@ Root exports: 35. Excluded here: 0 `create*` DI factories, 0 namespace aggregate
 
 ### (root) (35)
 
-- [`buildSignature`](typed-function.md) · function · `(...types: string[]): string`
-- [`create`](typed-function.md) · function · `() => VendorTypedInstance`
-- [`createRobustSubtypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, parentProp: string): (x: unknown) => boolean`
-- [`createRobustTypeDef`](typed-function.md) · function · `(name: string, instanceProp: string, protoProp?: string): TypeDef`
-- [`createRobustTypeTest`](typed-function.md) · function · `(typeName: string, instanceProp: string, protoProp?: string): (x: unknown) => boolean`
-- [`createSafeConversion`](typed-function.md) · function · `<T>(TargetClass: new (...args: never[]) => T, transform?: (value: unknown) => unknown[]): (value: unknown) => T`
-- [`createSafeConversionDef`](typed-function.md) · function · `<T>(from: string, to: string, TargetClass: new (...args: never[]) => T, transform?: (value: unknown) => unknown[]): ConversionDef`
-- [`createSymbolTypeDef`](typed-function.md) · function · `(name: string): TypeDef`
-- [`createSymbolTypeTest`](typed-function.md) · function · `(typeName: string): (x: unknown) => boolean`
+- [`buildSignature`](<../reference/functions/packages/typed-function/(root)/b-t/buildSignature.md>) · function · `(...types: string[]): string`
+- [`create`](<../reference/functions/packages/typed-function/(root)/b-t/create.md>) · function · `() => VendorTypedInstance`
+- [`createRobustSubtypeTest`](<../reference/functions/packages/typed-function/(root)/b-t/createRobustSubtypeTest.md>) · function · `(typeName: string, instanceProp: string, parentProp: string): (x: unknown) => boolean`
+- [`createRobustTypeDef`](<../reference/functions/packages/typed-function/(root)/b-t/createRobustTypeDef.md>) · function · `(name: string, instanceProp: string, protoProp?: string): TypeDef`
+- [`createRobustTypeTest`](<../reference/functions/packages/typed-function/(root)/b-t/createRobustTypeTest.md>) · function · `(typeName: string, instanceProp: string, protoProp?: string): (x: unknown) => boolean`
+- [`createSafeConversion`](<../reference/functions/packages/typed-function/(root)/b-t/createSafeConversion.md>) · function · `<T>(TargetClass: new (...args: never[]) => T, transform?: (value: unknown) => unknown[]): (value: unknown) => T`
+- [`createSafeConversionDef`](<../reference/functions/packages/typed-function/(root)/b-t/createSafeConversionDef.md>) · function · `<T>(from: string, to: string, TargetClass: new (...args: never[]) => T, transform?: (value: unknown) => unknown[]): ConversionDef`
+- [`createSymbolTypeDef`](<../reference/functions/packages/typed-function/(root)/b-t/createSymbolTypeDef.md>) · function · `(name: string): TypeDef`
+- [`createSymbolTypeTest`](<../reference/functions/packages/typed-function/(root)/b-t/createSymbolTypeTest.md>) · function · `(typeName: string): (x: unknown) => boolean`
 - [`isArray`](../reference/functions/core/type-guards/i-1/isArray.md) · type-guard · `(x: unknown) => x is unknown[]`
-- [`isArrayBuffer`](typed-function.md) · type-guard · `(x: unknown) => x is ArrayBuffer`
+- [`isArrayBuffer`](<../reference/functions/packages/typed-function/(root)/b-t/isArrayBuffer.md>) · type-guard · `(x: unknown) => x is ArrayBuffer`
 - [`isBigInt`](../reference/functions/core/type-guards/i-1/isBigInt.md) · type-guard · `(x: unknown) => x is bigint`
 - [`isBoolean`](../reference/functions/core/type-guards/i-1/isBoolean.md) · type-guard · `(x: unknown) => x is boolean`
-- [`isFiniteNumber`](typed-function.md) · type-guard · `(x: unknown) => x is number`
-- [`isFloat32Array`](typed-function.md) · type-guard · `(x: unknown) => x is Float32Array`
-- [`isFloat64Array`](typed-function.md) · type-guard · `(x: unknown) => x is Float64Array`
+- [`isFiniteNumber`](<../reference/functions/packages/typed-function/(root)/b-t/isFiniteNumber.md>) · type-guard · `(x: unknown) => x is number`
+- [`isFloat32Array`](<../reference/functions/packages/typed-function/(root)/b-t/isFloat32Array.md>) · type-guard · `(x: unknown) => x is Float32Array`
+- [`isFloat64Array`](<../reference/functions/packages/typed-function/(root)/b-t/isFloat64Array.md>) · type-guard · `(x: unknown) => x is Float64Array`
 - [`isFunction`](../reference/functions/core/type-guards/i-1/isFunction.md) · type-guard · `(x: unknown) => x is (...args: unknown[]) => unknown`
-- [`isInt32Array`](typed-function.md) · type-guard · `(x: unknown) => x is Int32Array`
+- [`isInt32Array`](<../reference/functions/packages/typed-function/(root)/b-t/isInt32Array.md>) · type-guard · `(x: unknown) => x is Int32Array`
 - [`isInteger`](../reference/functions/functions/factories/i-l/isInteger.md) · type-guard · `(x: unknown) => x is number`
 - [`isNaN`](../reference/functions/functions/factories/i-l/isNaN.md) · type-guard · `(x: unknown) => x is number`
-- [`isNonNegativeInteger`](typed-function.md) · type-guard · `(x: unknown) => x is number`
+- [`isNonNegativeInteger`](<../reference/functions/packages/typed-function/(root)/b-t/isNonNegativeInteger.md>) · type-guard · `(x: unknown) => x is number`
 - [`isNull`](../reference/functions/core/type-guards/i-1/isNull.md) · type-guard · `(x: unknown) => x is null`
-- [`isNullOrUndefined`](typed-function.md) · type-guard · `(x: unknown) => x is null | undefined`
+- [`isNullOrUndefined`](<../reference/functions/packages/typed-function/(root)/b-t/isNullOrUndefined.md>) · type-guard · `(x: unknown) => x is null | undefined`
 - [`isNumber`](../reference/functions/functions/shared/i/isNumber.md) · type-guard · `(x: unknown) => x is number`
 - [`isObject`](../reference/functions/core/type-guards/i-1/isObject.md) · type-guard · `(x: unknown) => x is object`
-- [`isPositiveInteger`](typed-function.md) · type-guard · `(x: unknown) => x is number`
+- [`isPositiveInteger`](<../reference/functions/packages/typed-function/(root)/b-t/isPositiveInteger.md>) · type-guard · `(x: unknown) => x is number`
 - [`isString`](../reference/functions/core/type-guards/i-2/isString.md) · type-guard · `(x: unknown) => x is string`
-- [`isTypedArray`](typed-function.md) · type-guard · `(x: unknown) => x is ArrayBufferView`
-- [`isUint32Array`](typed-function.md) · type-guard · `(x: unknown) => x is Uint32Array`
+- [`isTypedArray`](<../reference/functions/packages/typed-function/(root)/b-t/isTypedArray.md>) · type-guard · `(x: unknown) => x is ArrayBufferView`
+- [`isUint32Array`](<../reference/functions/packages/typed-function/(root)/b-t/isUint32Array.md>) · type-guard · `(x: unknown) => x is Uint32Array`
 - [`isUndefined`](../reference/functions/core/type-guards/i-2/isUndefined.md) · type-guard · `(x: unknown) => x is undefined`
 - [`NoMatchingSignatureError`](typed-function.md) · class · `new (functionName: string, actualTypes: string[], availableSignatures: string[])`
-- [`parseSignature`](typed-function.md) · function · `(signature: string): string[]`
+- [`parseSignature`](<../reference/functions/packages/typed-function/(root)/b-t/parseSignature.md>) · function · `(signature: string): string[]`
 - [`TypeConversionError`](typed-function.md) · class · `new (fromType: string, toType: string, originalError?: Error | undefined)`
-- [`typed`](typed-function.md) · function · `(name: string, signatures: Record<string, ((...args: never[]) => unknown) | { referTo: { references: string[]; callback: (...fns: Array<(...args: unknown[]) => unknown>) => (...args: unknown[]) => unknown; }; } | { referToSelf: { callbac...`
+- [`typed`](<../reference/functions/packages/typed-function/(root)/b-t/typed.md>) · function · `(name: string, signatures: Record<string, ((...args: never[]) => unknown) | { referTo: { references: string[]; callback: (...fns: Array<(...args: unknown[]) => unknown>) => (...args: unknown[]) => unknown; }; } | { referToSelf: { callbac...`
 - [`TYPED_FUNCTION_TYPE`](typed-function.md) · constant
 
 ## @danielsimonjr/mathts-parallel/worker

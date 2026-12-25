@@ -149,6 +149,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 3,
+  'packages/typed-function/(root)': 21,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -170,7 +171,16 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport ||
+          (r.surfaces.packageRoot &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    ),
+    'every selected record pages through the functions export or a paged package root'
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -570,7 +580,90 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], ['packages/typed-function/(root)']);
+});
+
+test('a package-root pair pages only the names another package does not already page', () => {
+  // The wave-7 shape of the committed inventory: the typed-function package root carries
+  // type-guard records whose name a functions-export surface of another package already
+  // pages (`isArray` under core/type-guards), beside names no other package pages
+  // (`isTypedArray`). `docs/api/API.md` links a name at its plain-key form only while one
+  // page in the whole pages root carries it, so a second declaration of the same public
+  // name would repoint the API row away from the page that serves it.
+  const inventory = loadInventory();
+  const rootPairs = selectedFunctions(inventory).filter(
+    (r) => `${r.package}/${r.category}` === 'packages/typed-function/(root)'
+  );
+  const names = rootPairs.map((r) => r.name);
+  for (const already of [
+    'isArray',
+    'isBigInt',
+    'isBoolean',
+    'isFunction',
+    'isInteger',
+    'isNaN',
+    'isNull',
+    'isNumber',
+    'isObject',
+    'isString',
+    'isUndefined',
+  ]) {
+    ok(!names.includes(already), `${already} is served by another package's page`);
+  }
+  for (const expected of [
+    'typed',
+    'create',
+    'parseSignature',
+    'buildSignature',
+    'isTypedArray',
+    'isUint32Array',
+    'isArrayBuffer',
+    'isFiniteNumber',
+    'isFloat32Array',
+    'isFloat64Array',
+    'isInt32Array',
+    'isNonNegativeInteger',
+    'isNullOrUndefined',
+    'isPositiveInteger',
+    'createRobustSubtypeTest',
+    'createRobustTypeDef',
+    'createRobustTypeTest',
+    'createSafeConversion',
+    'createSafeConversionDef',
+    'createSymbolTypeDef',
+    'createSymbolTypeTest',
+  ]) {
+    ok(names.includes(expected), `${expected} keeps its page`);
+  }
+  equal(names.length, 21);
+});
+
+test('a package-root pair skips a name a functions-export surface of another pair pages', () => {
+  // Synthetic: `isEven` is paged by core/type-guards through its functions-export surface;
+  // `isOdd` is not paged anywhere else. The package-root pair pages only `isOdd`, and a
+  // create* record of the pair whose name the create-factory exclusion never touches keeps
+  // its page.
+  const inventory = {
+    records: [
+      packageRootRecord({ name: 'isEven', pkg: 'packages/typed-function', cat: '(root)' }),
+      packageRootRecord({ name: 'isOdd', pkg: 'packages/typed-function', cat: '(root)' }),
+      {
+        ...packageRootRecord({ name: 'typed', pkg: 'packages/typed-function', cat: '(root)' }),
+        signatures: ['(name: string, signatures: object): FunctionObject'],
+      },
+      makeRecord({ name: 'isEven', pkg: 'core', cat: 'type-guards', file: 'c.ts' }),
+    ],
+    aliases: [],
+  };
+  const apiNames = new Map([
+    ['@danielsimonjr/mathts-typed-function', new Set(['isEven', 'isOdd', 'typed'])],
+  ]);
+  // `isOdd` and `typed` take their first pages; the core `isEven` record stays selected
+  // beside them, and the package-root `isEven` record under the pair is skipped.
+  deepEqual(
+    selectedFunctions(inventory, apiNames).map((r) => r.name),
+    ['isOdd', 'typed', 'isEven']
+  );
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -741,5 +834,6 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
-  equal(outside.length, 5682);
+  // Wave 7 adds the packages/typed-function package root outside the set: +21 = 5703.
+  equal(outside.length, 5703);
 });

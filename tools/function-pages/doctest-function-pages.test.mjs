@@ -30,6 +30,7 @@ import * as coreFactorySubstrate from '@danielsimonjr/mathts-core/factory-substr
 import * as coreSpecial from '@danielsimonjr/mathts-core/special';
 import * as statistics from '@danielsimonjr/mathts-statistics';
 import * as mx from '@danielsimonjr/mathts-matrix';
+import * as typedFunction from '@danielsimonjr/mathts-typed-function';
 import * as expr from '@danielsimonjr/mathts-expression';
 import { BigNumber, Complex, Fraction, mathTyped as typed } from '@danielsimonjr/mathts-core';
 import { DenseMatrix, SparseMatrix } from '@danielsimonjr/mathts-matrix';
@@ -92,6 +93,13 @@ const scope = {
   Fraction,
   typed,
 };
+// Wave 7: the @danielsimonjr/mathts-typed-function pages need their package's exports in the
+// scope. A name the earlier surfaces already bind keeps that binding (`typed` stays the
+// core `mathTyped` instance; its call semantics are the vendored typed-function's, so the
+// examples read the same), and a name no earlier surface binds takes the package's export.
+for (const [name, value] of Object.entries(typedFunction)) {
+  if (scope[name] === undefined) scope[name] = value;
+}
 
 const wanted = new Set(CATEGORIES);
 const documentedNames = selectedFunctions(loadInventory())
