@@ -22,7 +22,7 @@ Compose a list of functions left to right over a value, collecting each stage.
 ## Details
 
 - `fns` — Functions applied in order.
-- [`value`](../../../core/types/t-v/value.md) — Initial value.
+- [`value`](../../../core/types/s-v/value.md) — Initial value.
 
 ## Examples
 

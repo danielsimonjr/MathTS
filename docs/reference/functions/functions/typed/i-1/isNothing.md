@@ -21,7 +21,7 @@ Whether a value is the `nothing` sentinel.
 
 ## Details
 
-- [`value`](../../../core/types/t-v/value.md) — Value tested.
+- [`value`](../../../core/types/s-v/value.md) — Value tested.
 
 ## Examples
 

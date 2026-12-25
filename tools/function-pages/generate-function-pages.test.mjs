@@ -83,13 +83,17 @@ const EXPECTED_PER_CATEGORY = {
   'geometry/spatial': 8,
   'geometry/transforms': 36,
   'geometry/triangulation': 20,
-  'core/types': 57,
+  'core/types': 93,
   'core/type-guards': 32,
-  'core/numeric': 10,
-  'core/factory-substrate': 7,
+  'core/numeric': 31,
+  'core/factory-substrate': 8,
   'core/special-functions': 1,
   'core/decimal': 1,
   'core/collections': 1,
+  'core/config': 2,
+  'core/error': 4,
+  'core/function-registry': 1,
+  'core/typed-function': 8,
   'functions/numbertheory': 144,
   'functions/combinatorics': 128,
   'statistics/families': 241,
@@ -149,7 +153,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/shared': 2,
   'functions/wasm': 2,
   'gpu/(root)': 21,
-  'packages/typed-function/(root)': 21,
+  'packages/typed-function/(root)': 19,
   'matrix/operations': 286,
   'statistics/statistical-models': 160,
   'statistics/stochastic-processes': 103,
@@ -175,8 +179,8 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.every(
       (r) =>
         r.classification === 'function' &&
-        (r.surfaces.functionsExport ||
-          (r.surfaces.packageRoot &&
+        (r.surfaces.functionsExport === true ||
+          (r.surfaces.packageRoot === true &&
             PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
     ),
     'every selected record pages through the functions export or a paged package root'
@@ -577,12 +581,18 @@ test('a public-API-only category pages the functions-export surface only', () =>
   const inventory = { records: [rootOnly, unlisted], aliases: [] };
   const apiNames = new Map([['@danielsimonjr/mathts-statistics', new Set(['cumsum'])]]);
   deepEqual(selectedFunctions(inventory, apiNames), []);
-  // The set holds the 30 wave-6 statistics categories; the package-root-only pairs are
-  // wave 7's gpu/(root) (matrix/(root) keeps the functions-export catalog its wave
-  // authored) and wave 7's packages/typed-function/(root).
+  // The set holds the 30 wave-6 statistics categories; wave 7 adds the seven package-root
+  // pairs of core, the gpu package root and the packages/typed-function package root.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], [
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'core/config',
+    'core/error',
+    'core/factory-substrate',
+    'core/function-registry',
+    'core/numeric',
+    'core/typed-function',
+    'core/types',
     'gpu/(root)',
     'packages/typed-function/(root)',
   ]);
@@ -612,12 +622,12 @@ test('a package-root pair pages only the names another package does not already 
     'isObject',
     'isString',
     'isUndefined',
+    'create',
+    'typed',
   ]) {
     ok(!names.includes(already), `${already} is served by another package's page`);
   }
   for (const expected of [
-    'typed',
-    'create',
     'parseSignature',
     'buildSignature',
     'isTypedArray',
@@ -640,7 +650,7 @@ test('a package-root pair pages only the names another package does not already 
   ]) {
     ok(names.includes(expected), `${expected} keeps its page`);
   }
-  equal(names.length, 21);
+  equal(names.length, 19);
 });
 
 test('a package-root pair skips a name a functions-export surface of another pair pages', () => {
@@ -664,10 +674,12 @@ test('a package-root pair skips a name a functions-export surface of another pai
     ['@danielsimonjr/mathts-typed-function', new Set(['isEven', 'isOdd', 'typed'])],
   ]);
   // `isOdd` and `typed` take their first pages; the core `isEven` record stays selected
-  // beside them, and the package-root `isEven` record under the pair is skipped.
+  // beside them, and the package-root `isEven` record under the pair is skipped. The
+  // two-pass selection lists pass 1 (the earlier waves' functions-export coverage, with
+  // the core `isEven`) before pass 2 (the package-root additions, `isOdd` and `typed`).
   deepEqual(
     selectedFunctions(inventory, apiNames).map((r) => r.name),
-    ['isOdd', 'typed', 'isEven']
+    ['isEven', 'isOdd', 'typed']
   );
 });
 
@@ -681,6 +693,34 @@ test('a package-root record outside CATEGORIES is not paged', () => {
   } finally {
     PACKAGE_ROOT_PAGED_CATEGORIES.delete('tensor/math');
   }
+});
+
+test('a wave-7 package-root selection pages only the listed, unpaged names', () => {
+  const rootOnly = (name, cat) => {
+    const r = makeRecord({ name, pkg: 'core', cat, file: 'c.ts' });
+    r.surfaces = { functionsExport: false, packageRoot: true };
+    return r;
+  };
+  const listed = rootOnly('setDeterministic', 'config'); // core/config is wave 7
+  const unlisted = rootOnly('unlistedSecret', 'config');
+  const alreadyPaged = rootOnly('isNumber', 'typed-function'); // functions/shared pages it
+  const functionsRecord = makeRecord({
+    name: 'isNumber',
+    pkg: 'functions',
+    cat: 'shared',
+    file: 'f.ts',
+  });
+  const statisticsRootOnly = rootOnly('cumsum', 'api-bindings'); // PUBLIC_API_ONLY pair — no page
+  const inventory = {
+    records: [functionsRecord, listed, unlisted, alreadyPaged, statisticsRootOnly],
+    aliases: [],
+  };
+  const apiNames = new Map([['@danielsimonjr/mathts-core', new Set(['setDeterministic'])]]);
+  deepEqual(
+    selectedFunctions(inventory, apiNames).map((r) => r.name),
+    ['isNumber', 'setDeterministic'],
+    'a listed unpaged name pages; a paged, unlisted or publicly-gated name does not'
+  );
 });
 
 test('surfacesLine states the package root only when it is the sole surface', () => {
@@ -807,10 +847,10 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
     }
     // Only the records the built root does not export are dropped: every other function
     // record of the category keeps its page. A record whose sole surface is the package
-    // root (`functionsExport` false) is a wave-7 inventory addition: the package-root
-    // pairs in PACKAGE_ROOT_PAGED_CATEGORIES are gpu/(root) and
-    // packages/typed-function/(root), so such a record pages nothing
-    // until its wave adds the pair there (the `polyFit` record of
+    // root (`functionsExport` false) is a wave-7 inventory addition: the wave-7 pairs in
+    // PACKAGE_ROOT_PAGED_CATEGORIES are gpu/(root), the seven core pairs and
+    // packages/typed-function/(root), so such a record pages nothing outside them (the
+    // `polyFit` record of
     // `statistics/statistical-models`).
     for (const record of inventoryCategory) {
       if (expectedExcluded.includes(record.name)) continue;
@@ -841,7 +881,8 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // 4486 under the pre-stats-a CATEGORIES alone; typed (767), matrix/operations (286) and
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here; wave 7 adds gpu/(root)'s 18
-  // package-root pages and the packages/typed-function package root's 21 pages:
-  // 4486 + 767 + 286 + 143 + 18 + 21 = 5721.
-  equal(outside.length, 5721);
+  // package-root pages, core's 73 and the packages/typed-function package root's 19
+  // remaining pages (`create` and `typed` keep their core/typed-function pages, so 2 of
+  // the branch's 21 stay there): 4486 + 767 + 286 + 143 + 18 + 73 + 19 = 5792.
+  equal(outside.length, 5792);
 });
