@@ -4,4 +4,24 @@
 
 ### Changed
 
+- **Merge 6 — wave 7 plot pages (`849be35fd`) union-merged into the compat lane:** `CATEGORIES`
+  and `PACKAGE_ROOT_PAGED_CATEGORIES` hold the compat pairs beside matrix, gpu, core, autograd
+  and now the three plot pairs (`plot/charts`, `plot/three`, `plot/render`, with the exported
+  `PLOT_PACKAGE_ROOT_PAGED_CATEGORIES` guard limited to the plot pairs); `selectedFunctions`
+  unites the branch's four compat pairs, kind-gated `loadPublicApiEntries` and pass-3 alias rule
+  with main's two-pass gate (`pagePairIndex`, prose-carry `writePage`) and the main-plot
+  `create*` exception (`listedAnywhere`: a package that re-exports `createMesh`/`createSpace`
+  pages them); the compat pairs keep their cross-package `create`/`factory` pages beside core's.
+  `pageHref` in the API index unites the branch's `<pkg>|<name>` package-unique key and
+  lexicographically-last plain-name fallback with main's plot package-root guard, the
+  multi-page `PageIndexMap.pages` rule and the canonical-record fallback. `docs/api/API.md`
+  keeps every detail link main serves (per-path occurrence audit vs `origin/main`: 6565 paths,
+  0 net dropped — the two count shifts are compat's `create`/`factory` rows moving to their own
+  committed compat pages through the documented cross-package sibling exception, the two-pass
+  autograd `derivative`/`jacobian` skips and every core/gpu/functions/matrix/plot link intact)
+  and gains the compat links (6,565 → 6,580 unique paths). Gates: generator `--check`, generator
+  suite 38/38, doc-test 5/5, API index `--check` (12,435 entries) with main's 17 unit tests
+  17/17, layout 0 errors (allowlist needed no change), `docs:code-check` 0 MUST, prettier clean
+  on every changed tools file. `bun.lock` stays at blob
+  `57f50cd93847030113214cf4a04418e160e25894`.
 - **Merge 5 — wave 7 autograd pages (`fcf714d29`) union-merged into the compat lane:** `CATEGORIES` and `PACKAGE_ROOT_PAGED_CATEGORIES` hold the compat pairs beside matrix, gpu, core and now `autograd/(root)`; the two-pass `selectedFunctions` (pages-tree `pagePairIndex` gate, kind-gated `loadPublicApiEntries`, pass-3 alias rule, prose-carry `writePage`) and main's `pageHref` canonical-record fallback compose unchanged. `docs/api/API.md` keeps every detail link of both parents — the 5 autograd links (`forwardDiagonalGrad`, `forwardGrad`, `grad`, `reverseGrad`, `valueAndGrad`), the matrix, functions, core and gpu links, plus the 15 new compat links (compat's `create`/`factory` keep their cross-package pages beside core's through the wave-7 sibling exception). Gates: generator `--check`, generator suite 36/36, doc-test 5/5, API index `--check` (12,435 entries), layout 0 errors (allowlist needed no change), `docs:code-check` 0 MUST, prettier clean on the changed tools files. `bun.lock` stays at blob `57f50cd93847030113214cf4a04418e160e25894`.

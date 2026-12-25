@@ -42,7 +42,10 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_REF, DEFAULT_REPO_FILE, NPM_PACKAGE_PAGE, repositoryUrl } from './site-config.mjs';
-import { simplifyType } from './function-pages/generate-function-pages.mjs';
+import {
+  PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
+  simplifyType,
+} from './function-pages/generate-function-pages.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
@@ -254,36 +257,81 @@ export function docPageFallbackNames(docText) {
 }
 
 /**
+ * Page-path prefixes of the wave-7 plot package-root surface, the PLOT_PACKAGE_ROOT_PAGED
+ * pairs. These are the only package-root pages this branch adds beyond `main`: the guard
+ * below stops their rows' names from claiming existing detail links of other packages, and
+ * only theirs. The core package-root pages (`core/types`, `core/typed-function`, ...) and the
+ * `gpu/(root)` pages land on `main` with their own verified link behavior, so they stay
+ * outside the guard — `main`'s detail links of every row they serve are kept untouched.
+ */
+const PLOT_PACKAGE_ROOT_PAGE_PREFIXES = [...PLOT_PACKAGE_ROOT_PAGED_CATEGORIES].map(
+  (pair) => `${pair}/`
+);
+
+/** Does a page path (page-index relative) sit under a plot package-root-paged surface? */
+function isPlotPackageRootPage(rel) {
+  return PLOT_PACKAGE_ROOT_PAGE_PREFIXES.some((prefix) => rel.startsWith(prefix));
+}
+
+/**
  * Markdown link for the export name: its function page, or the package docs page.
  *
  * A row of a package resolves by its `<pkg>|<category>|<name>` key first, then by the
- * `<pkg>|<name>` key a package-unique name carries. The plain-name key exists only when
- * the name has a single page across the whole pages root. When a name is paged under more
- * than one package (wave 7 paged `derivative` in both `functions` and `autograd`), the
- * plain-name lookup misses and the row would fall back to the package docs page — it
- * would silently drop a detail link. The final fallback therefore picks the candidate
- * page of the record that carries the name's canonical functions export (the
- * `functionsExport` surface), which is where an alias or re-export of another package
- * binds. The resolution context is optional so callers without the inventory keep the
- * earlier behavior.
+ * `<pkg>|<name>` key a package-unique name carries (compat's `create` beside core's keeps
+ * each package's own page). The plain-name key exists only when the name has a single page
+ * across the whole pages root. When a name is paged under more than one package (wave 7
+ * pages `derivative` in both `functions` and `autograd`), the plain-name lookup misses and
+ * the row would fall back to the package docs page — it would silently drop a detail
+ * link. Three guards then decide: the final fallback picks the candidate page of the
+ * record that carries the name's canonical functions export (the `functionsExport`
+ * surface), which is where an alias or re-export of another package binds; the multi-page
+ * rule prefers the page of the record's own package, then a page outside the plot
+ * package-root surfaces; and a plot package-root page never replaces an earlier row's
+ * existing link. The resolution context is optional so callers without the inventory keep
+ * the earlier behavior.
  *
  * @param {string} pkgKey workspace directory basename of the listing section
  * @param {string} category the record's category in the listing section
  * @param {string} name export name
  * @param {Map<string, string>} pageIndex name → page path, from {@link buildPageIndexMap}
  * @param {string} [docPage] relative docs page of the listing package
- * @param {{pagesByName?: Map<string, Set<string>>, canonicalPackage?: string|null}} [resolution]
+ * @param {{pagesByName?: Map<string, Set<string>>, canonicalPackage?: string|null, record?: object|null}} [resolution]
  *   `pagesByName` maps a name to every page path that carries it; `canonicalPackage` is
- *   the workspace directory of the name's canonical functions-export record
+ *   the workspace directory of the name's canonical functions-export record; `record` is
+ *   the inventory record of the listing row, for the plot package-root guard and the
+ *   own-package preference
  * @returns {string} a `docs/api/API.md`-relative link
  */
-export function pageHref(pkgKey, category, name, pageIndex, docPage, resolution) {
-  const rel =
-    pageIndex.get(`${pkgKey}|${category}|${name}`) ??
-    pageIndex.get(`${pkgKey}|${name}`) ??
-    pageIndex.get(name);
-  if (rel) return `../reference/functions/${rel}`;
-  if (resolution?.pagesByName && resolution.canonicalPackage) {
+export function pageHref(pkgKey, category, name, pageIndex, docPage, resolution = {}) {
+  const full = pageIndex.get(`${pkgKey}|${category}|${name}`);
+  if (full) return `../reference/functions/${full}`;
+  // The package-unique key: a row whose package pages the name exactly once keeps that
+  // page even when other packages also page the same name (compat's `create` beside
+  // core's). The page of the row's own package key never displaces another package's
+  // link, so it needs no plot-package-root guard.
+  const pkgRow = pageIndex.get(`${pkgKey}|${name}`);
+  if (pkgRow) return `../reference/functions/${pkgRow}`;
+  // The resolution carries the record object, or (legacy single-key form) is the record
+  // shape itself: a `{ package }` object with no index context acts as the row's record.
+  const record = resolution.record ?? ('package' in resolution ? resolution : null);
+  const plain = pageIndex.get(name);
+  const pages = typeof pageIndex.pages === 'function' ? pageIndex.pages(name) : [];
+  // A plot package-root page must not replace a row's existing detail link: when the only
+  // page of the name sits under a plot package-root surface and the record names another
+  // package, the row keeps its package docs page.
+  if (
+    plain &&
+    isPlotPackageRootPage(plain) &&
+    basename(record?.package ?? '') !== plain.split('/')[0]
+  ) {
+    return docPage ?? '';
+  }
+  if (plain) return `../reference/functions/${plain}`;
+  // The name carries several pages (two packages page functions of the same name), so the
+  // plain-name link does not exist. The canonical-record fallback picks the page of the
+  // package that carries the name's canonical functions export — where an alias or
+  // re-export of another package binds — before it falls back to the package docs page.
+  if (resolution.pagesByName && resolution.canonicalPackage) {
     const candidates = [...(resolution.pagesByName.get(name) ?? [])].sort();
     for (const candidate of candidates) {
       if (
@@ -294,32 +342,62 @@ export function pageHref(pkgKey, category, name, pageIndex, docPage, resolution)
       }
     }
   }
+  // Without a canonical package the multi-page rule decides: prefer the page of the
+  // record's own package, then a page outside the plot package-root surfaces, and take
+  // the package docs page when that leaves zero or several candidates.
+  if (pages.length > 1) {
+    const ownPkg = record?.package ? basename(record.package) : null;
+    let candidates = ownPkg ? pages.filter((p) => p.split('/')[0] === ownPkg) : [];
+    if (candidates.length !== 1) {
+      candidates = pages.filter((p) => !isPlotPackageRootPage(p));
+      if (candidates.length !== 1) candidates = [];
+    }
+    if (candidates.length === 1) return `../reference/functions/${candidates[0]}`;
+  }
   return docPage ?? '';
+}
+
+/**
+ * A page-index map that also remembers every page of each plain name, so a row whose
+ * plain-name link vanished when a second page of the name landed can still find its page.
+ */
+export class PageIndexMap extends Map {
+  #pagesByName = new Map();
+
+  /** Record that `rel` is one of the pages carrying `name` (idempotent). */
+  note(name, rel) {
+    const list = this.#pagesByName.get(name);
+    if (list) {
+      if (!list.includes(rel)) list.push(rel);
+    } else {
+      this.#pagesByName.set(name, [rel]);
+    }
+  }
+
+  /** Every page path that carries the name, in walk order. */
+  pages(name) {
+    return this.#pagesByName.get(name) ?? [];
+  }
 }
 
 /**
  * Build the name→page map from the function-pages category indexes, keyed by
  * `<pkg>|<cat>|<name>`, by the workspace-basename spelling of `<pkg>`, at the
- * `<pkg>|<name>` key for a name whose page is unique within one package, and at the
- * plain-name key — by a page whose name is unique across the whole pages root (an export
- * name with a single page anywhere links it), or, when several packages page one name,
- * by the lexicographically last page path, so every row of a package that carries no
- * page of its own still reaches a page.
- *
- * The package-scoped key keeps rows linked when two packages page the same name (wave 7
- * pages `create` for compat and for core and `factory` for both): the plain-name
- * fallback is silenced by the second page, but each package's own row still reaches its
- * own page.
+ * `<pkg>|<name>` key for a name whose page is unique within one package (compat's `create`
+ * beside core's still links each package's own rows), and at the plain-name key — by a page
+ * whose name is unique across the whole pages root (an export name with a single page
+ * anywhere links it). The map also holds every page of each name so a row whose plain-name
+ * link vanished when a second page landed can still find its page.
  *
  * A page path is `<package>/<category>/index.md`. `<package>` is the record's workspace
  * directory, which is two segments for the `packages/typed-function` workspace, so the
  * category is read as the second-to-last segment and the package as everything before it.
  *
  * @param {string} pagesRoot absolute path of docs/reference/functions
- * @returns {Map<string, string>} keys to page paths relative to `pagesRoot`
+ * @returns {PageIndexMap} keys to page paths relative to `pagesRoot`
  */
 export function buildPageIndexMap(pagesRoot) {
-  const map = new Map();
+  const map = new PageIndexMap();
   const counts = new Map(); // plain name → number of pages that carry it
   const pkgCounts = new Map(); // `pkg|name` → number of pages that carry it in one package
   const walk = (dir, rel) => {
@@ -340,6 +418,7 @@ export function buildPageIndexMap(pagesRoot) {
           for (const key of new Set([pkg, basename(pkg)])) {
             map.set(`${key}|${cat}|${name}`, `${rel}/${target}`);
           }
+          map.note(name, `${rel}/${target}`);
           counts.set(name, (counts.get(name) ?? 0) + 1);
           for (const key of new Set([pkg, basename(pkg)])) {
             pkgCounts.set(`${key}|${name}`, (pkgCounts.get(`${key}|${name}`) ?? 0) + 1);
@@ -359,7 +438,7 @@ export function buildPageIndexMap(pagesRoot) {
       // compat and for core): the plain-name key stays set, and the lexicographically
       // last page path wins the lookup — one deterministic page for every row of a
       // package that carries no page of its own. Rows of a package with a page resolve
-      // by their `<pkg>|<cat>|<name>` or `<pkg>|<name>` key first.
+      // by their `<pkg>|<cat>|<name>` key first.
       const rels = [];
       for (const [key, rel] of map) {
         if (key.endsWith(`|${name}`)) rels.push(rel);
@@ -569,6 +648,7 @@ async function buildData({ rows, npmNameToKey, pageIndex, inventory, mods, ref, 
         href: pageHref(pkgKey, category, name, pageIndex, row.docPage, {
           pagesByName,
           canonicalPackage: canonicalPackage.get(name) ?? null,
+          record,
         }),
       });
     }
