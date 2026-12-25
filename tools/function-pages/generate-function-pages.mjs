@@ -55,13 +55,13 @@ const END = '<!-- END GENERATED -->';
  * `gpu` package root. Add a new pair to extend the pages
  * to another category.
  *
- * Wave 7 adds no pair: every listed name's `package/category` pair is already here (the
- * `statistics` categories of the wave-6 catalog and, for `erfi`, `statistics/probability-laws`,
- * whose statistics record the functions root re-exports). Wave 7 instead fixes the
- * listed-name gate: a wave-6 statistics record whose public listing sits under
- * `@danielsimonjr/mathts-functions` now pages through the functions-export set (see
- * {@link selectedFunctions}). Wave 7 also inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}).
+ * Wave 7 pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
+ * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
+ * package-root surface of a pair already listed here (#3020). Wave 7 also fixes the
+ * listed-name gate of the statistics categories: a wave-6 statistics record whose public
+ * listing sits under `@danielsimonjr/mathts-functions` now pages through the
+ * functions-export set (see {@link selectedFunctions}), and the wave-7 inventory adds the
+ * package-root surface (see {@link PUBLIC_API_ONLY_CATEGORIES}).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -233,13 +233,15 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Still empty in wave 7: every listed name pages through
- * its functions-export record instead, and adding the package-root pair that carries `erfi`
- * (`assembly/ops`) would page every AssemblyScript kernel the wasm root lists, which is the
- * wasm lane's catalog. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 adds the `gpu` package root (#3020): its
+ * records are package-root-only — the gpu package ships no `functions` export — so they
+ * paged nothing until the pair joined this set. The statistics categories stay out of this
+ * set: every listed name there pages through its functions-export record instead, and
+ * adding the package-root pair that carries `erfi` (`assembly/ops`) would page every
+ * AssemblyScript kernel the wasm root lists, which is the wasm lane's catalog. A pair in
+ * this set also keeps the listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['gpu/(root)']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
