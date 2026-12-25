@@ -79,13 +79,13 @@ const END = '<!-- END GENERATED -->';
  * exception on the {@link selectedFunctions} factory exclusion) without joining that
  * set, because both names are public through a package root that re-exports them.
  *
- * Wave 7 also pages the `gpu/(root)` records through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it
- * adds no pair to this list (the `gpu/(root)` pair joined in wave 6) and pages the
- * package-root surface of a pair already listed here (#3020). The `gpu` package holds no
- * key in {@link PACKAGE_ROOT_PAGED_NAMES_FILE}, so its pair pages every listed record,
- * which is what main's wave 7 gpu pages recorded. Wave 7 pages the package-root surface of
- * pairs already listed here (see
- * {@link PACKAGE_ROOT_PAGED_CATEGORIES}): the `gpu/(root)` records through the gpu rule, and
+ * Wave 7 also pages the package-root surface of pairs already listed here (see
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES}): the `statistics` kernels lane pages the wave-7
+ * inventory records in `statistics/(root)` and `statistics/descriptive-measures` through
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES} (the `@danielsimonjr/mathts-statistics/kernels`
+ * subpath re-exports them while their records carry only the package-root surface), the
+ * `gpu/(root)` records through the gpu rule — the `gpu` package holds no key in
+ * {@link PACKAGE_ROOT_PAGED_NAMES_FILE}, so its pair pages every listed record — and
  * the seven `core` pairs with `core/config`, `core/error`, `core/function-registry` and
  * `core/typed-function` joining this list (#3020), the four `matrix` pairs, and the
  * three plot pairs through theirs; `core/factory-substrate`, `core/numeric`
@@ -313,7 +313,13 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * `autograd` package root is here too: its AD entry points `derivative`,
  * `forwardDiagonalGrad`, `forwardGrad`, `grad`, `jacobian`, `reverseGrad` and
  * `valueAndGrad` are listed only under the
- * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`. A package-root-only
+ * `## @danielsimonjr/mathts-autograd` section of `docs/api/API.md`, and the two
+ * `statistics` pairs that the `@danielsimonjr/mathts-statistics/kernels` subpath
+ * re-exports: the wave-7 inventory recorded the quantile/numeric kernels of
+ * `statistics/(root)` and the Kendall and moment cores of
+ * `statistics/descriptive-measures` with only the package-root surface (their names sit in
+ * the `kernels` section of `docs/api/API.md` rather than in the section of the base
+ * package). A package-root-only
  * record of one of these pairs takes a page only when `docs/api/API.md` lists the name for
  * the record's package root, because these pages are authored for the package-root export
  * set. A pair in this set also keeps the listed-name gate of
@@ -323,11 +329,10 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * pair never enters the set, so `{@link PUBLIC_API_ONLY_CATEGORIES}'s whole-record gate is
  * unchanged.
  *
- * The statistics categories stay out of this set: every listed name there pages through its
- * functions-export record instead, and adding the package-root pair that carries `erfi`
- * (`assembly/ops`) would page every AssemblyScript kernel the wasm root lists, which is the
- * wasm lane's catalog. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * The other statistics categories stay out of this set: their listed names page through
+ * their functions-export record instead, and adding the package-root pair that carries
+ * `erfi` (`assembly/ops`) would page every AssemblyScript kernel the wasm root lists,
+ * which is the wasm lane's catalog.
  *
  * A name already paged anywhere keeps its one page: a package-root record whose name
  * another record of any package already pages (a wave's `functionsExport` selection, for
@@ -380,7 +385,8 @@ export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
   'core/types',
   ...PLOT_PACKAGE_ROOT_PAGED_CATEGORIES,
   'autograd/(root)',
-  'parallel/workerpool',
+  'statistics/(root)',
+  'statistics/descriptive-measures',
 ]);
 
 /** File holding the package-root names each wave pages, keyed by workspace directory. */
@@ -573,6 +579,30 @@ export function resolveUnresolvedRecord(r, publicApiNames) {
 }
 
 /**
+ * Is `doc/api/API.md` listing the name a public listing of the package? A name is public
+ * for the package when the section of the package itself lists it (`## <npm name>`) or when
+ * a documented subpath section of the same package lists it (`## <npm name>/<subpath>`, for
+ * example `## @danielsimonjr/mathts-statistics/kernels`). {@link loadPublicApiNames} keys
+ * each `##` heading separately, so a re-export a subpath surface adds is public exactly
+ * there — the base section holds only the names the base `.` entry exports, and the missing
+ * name there does not make the subpath listing private.
+ *
+ * @param {string} baseNpm - The package's npm name, without a subpath.
+ * @param {string} name - The export name.
+ * @param {Map<string, Set<string>>} publicApiNames - Per-heading name sets, from
+ *   {@link loadPublicApiNames}.
+ * @returns {boolean} True when the package itself or one of its documented subpaths lists it.
+ */
+export function listedForPackage(baseNpm, name, publicApiNames) {
+  if (publicApiNames.get(baseNpm)?.has(name) === true) return true;
+  const prefix = `${baseNpm}/`;
+  for (const [heading, names] of publicApiNames) {
+    if (heading !== baseNpm && heading.startsWith(prefix) && names.has(name)) return true;
+  }
+  return false;
+}
+
+/**
  * The names that already have a page under {@link PAGES_ROOT}, mapped to the
  * `package/category` pairs that hold a page of that name. A stem with the
  * case-disambiguation suffix (`adjugate-2`) maps back to its name, so a gate checks the
@@ -626,21 +656,18 @@ export function pagePairIndex(pagesRoot = PAGES_ROOT) {
  *
  * The listed-name rule binds both sets: the pages are for public API exports only, and the
  * committed `docs/api/API.md` is the generated index of exactly those names (see the
- * `correlation-measures` measure `energyDistance` and the `statistics/(root)` DI factories
- * for the shape of the excluded records). The listing gate checks the functions-export set, not the record's own package alone. The
- * pages of these categories are authored for the functions-export surface (the set the
- * `surfaces.functionsExport` flag names), and a wave-6 statistics record whose public listing
- * sits under `@danielsimonjr/mathts-functions` — the `api-bindings` wrapper `logSoftmax`, the
- * probability-laws specials `betainc`/`erfc`/`erfinv` and their siblings — is public exactly
- * because that section lists it. A record whose own package also lists the name keeps the
- * coverage its wave gave it; a record neither section lists pages nothing. Inside {@link
- * PUBLIC_API_ONLY_CATEGORIES} the functions-export surface is the only one that pages there,
- * because those pages document the functions-export set. A pair outside both sets keeps the
- * coverage its wave gave it.
+ * `api-bindings` wrapper `logSoftmax`, the `correlation-measures` measure `energyDistance`
+ * and the `statistics/(root)` DI factories for the shape of the excluded records). A
+ * functions-export record whose public listing sits under `@danielsimonjr/mathts-functions`
+ * — the wave-6 statistics records like the `api-bindings` wrapper `logSoftmax` and the
+ * probability-laws specials `betainc`/`erfc`/`erfinv` — is public exactly because that
+ * section lists it, and its package-root-listed sibling records stay paged through their own
+ * package's route (see {@link listedForPackage}). A record no section lists pages nothing.
  *
  * A package-root-only record of a pair that joins
  * {@link PACKAGE_ROOT_PAGED_CATEGORIES} pages (wave 7 and later) only when `docs/api/API.md`
- * lists the name for the record's package root (the package-root export set), and a
+ * lists the name for the record's package root or one of its documented subpaths (the
+ * `kernels` section holds the listing of the `statistics` kernels lane), and a
  * functions-export record of a pair that joins {@link PACKAGE_ROOT_PAGED_CATEGORIES} keeps
  * the coverage its earlier wave gave.
  *
@@ -704,7 +731,7 @@ export function selectedFunctions(
   // package section lists.
   const reexportAuthority = packageNpmName('functions');
   const isListed = (r) =>
-    publicApiNames.get(packageNpmName(r.package))?.has(r.name) === true ||
+    listedForPackage(packageNpmName(r.package), r.name, publicApiNames) === true ||
     publicApiNames.get(reexportAuthority)?.has(r.name) === true;
   const pairOf = (r) => `${r.package}/${r.category}`;
   const isCreateFactoryExcluded = (r) =>
@@ -714,21 +741,29 @@ export function selectedFunctions(
   const resolved = inventory.records.map((r) => resolveUnresolvedRecord(r, publicApiNames));
 
   // Pass 1: the functions-export coverage of every earlier wave, unchanged. The wave-6
-  // statistics pairs keep their listed-name gate (the wave-7 fix: the listing gate reads the
-  // functions-export set too, not the record's own package alone); a pair that joins
+  // statistics pairs keep their listed-name gate (the wave-7 fix: the listing gate reads their
+  // documented subpath sections — see {@link listedForPackage} — and the functions-export set
+  // too, not the record's base package section alone); a pair that joins
   // PACKAGE_ROOT_PAGED_CATEGORIES later keeps the functions-export coverage its earlier
   // wave gave (the five unlisted `core/factory-substrate` pages are the case this keeps).
-  const selected = resolved.filter(
-    (r) =>
-      r.classification === 'function' &&
-      wanted.has(pairOf(r)) &&
-      r.surfaces?.functionsExport === true &&
-      (isCreateFactoryExcluded(r) ? false : publicApiOnly.has(pairOf(r)) ? isListed(r) : true)
-  );
+  // A functionsExport record of a package-root-paged pair keeps its own surface's
+  // listing route: that surface is the functions package root, so its section may hold
+  // the listing (the `clamp` / `sigmoid` / `weightedMean` family of descriptive-measures
+  // pages is the precedent — the statistics runtime re-exports them to functions, and
+  // only the functions section of API.md lists them).
+  const selected = resolved.filter((r) => {
+    if (r.classification !== 'function' || !wanted.has(pairOf(r))) return false;
+    if (r.surfaces?.functionsExport !== true) return false;
+    if (isCreateFactoryExcluded(r)) return false;
+    if (publicApiOnly.has(pairOf(r)) && !isListed(r)) return false;
+    return true;
+  });
   const paged = new Set(selected.map((r) => r.name));
 
   // Pass 2: the package-root coverage of the pairs that page it. Each record must surface
-  // the package root, must be listed by `docs/api/API.md` for its package root, must not be
+  // the package root, must be listed by `docs/api/API.md` for its package (the package's own
+  // section or one of its documented subpath sections — the `kernels` section holds the
+  // listing of the `statistics` kernels lane) or by the functions-export set, must not be
   // an excluded create* factory, and must take a name no page carries yet — the pages root
   // stays name-unique across every package and category, which is the invariant the public
   // API index's plain-name fallback (the `buildPageIndexMap` count of one) depends on: a
@@ -748,7 +783,6 @@ export function selectedFunctions(
       if (
         r.surfaces?.packageRoot === true &&
         wanted.has(pairOf(r)) &&
-        publicApiOnly.has(pairOf(r)) === false &&
         isListed(r) &&
         !isCreateFactoryExcluded(r) &&
         !paged.has(r.name)
@@ -1110,6 +1144,43 @@ async function formatMarkdown(content, path) {
 }
 
 /**
+ * Collects the hand-written prose of every existing page under `root`, keyed by
+ * `package/category/name`. The prose of a page is the text before {@link BEGIN} and
+ * after {@link END}; the text between the markers is ignored. A page without both
+ * markers, or without a leading `# <name>` heading, contributes no entry.
+ *
+ * @param {string} [root=PAGES_ROOT] - Directory to walk for pages.
+ * @returns {Map<string, {relPath: string, head: string, tail: string, consumed?: boolean}>}
+ *   Prose entries keyed by `package/category/name`.
+ */
+export function collectProse(root = PAGES_ROOT) {
+  const prose = new Map();
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const abs = join(dir, entry.name);
+      if (entry.isDirectory()) walk(abs);
+      else if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== INDEX_NAME) {
+        const text = readFileSync(abs, 'utf8');
+        const start = text.indexOf(BEGIN);
+        const end = text.indexOf(END);
+        if (start === -1 || end === -1) continue;
+        const heading = text.slice(0, start).match(/^# (.+)$/m);
+        if (!heading) continue;
+        const rel = relative(root, abs).replace(/\\/g, '/');
+        const [pkg, cat] = rel.split('/');
+        prose.set(`${pkg}/${cat}/${heading[1]}`, {
+          relPath: rel,
+          head: text.slice(0, start),
+          tail: text.slice(end + END.length),
+        });
+      }
+    }
+  };
+  if (existsSync(root)) walk(root);
+  return prose;
+}
+
+/**
  * Splits a page's text into its key (`<npm package>#<name>`) and its hand-written prose
  * (the text after the {@link END} marker line, empty when the page carries no prose).
  * A page without markers has no key: only a generated block identifies the function.
@@ -1150,6 +1221,30 @@ export function buildProseCarryIndex(root) {
   };
   if (existsSync(root)) walk(root);
   return index;
+}
+
+/**
+ * Deletes the old location of every page whose prose carried to a new path: that stale
+ * path is an orphan now, and `--check` would flag it. A consumed entry whose path is still
+ * expected is never deleted.
+ *
+ * @param {Map<string, {relPath: string, consumed?: boolean}>} prose - The map {@link collectProse} built.
+ * @param {object} ctx - The context of {@link buildContext}, for the expected page paths.
+ * @param {string} [root=PAGES_ROOT] - Directory the pages live under.
+ */
+export function pruneMovedPages(prose, ctx, root = PAGES_ROOT) {
+  const expected = new Set(
+    ctx.categories.flatMap((category) =>
+      ctx.contexts
+        .get(category)
+        .functions.map((record) => pagePath(record, ctx.contexts.get(category)).replace(/\\/g, '/'))
+    )
+  );
+  for (const entry of prose.values()) {
+    if (entry.consumed && !expected.has(entry.relPath)) {
+      rmSync(join(root, entry.relPath), { force: true });
+    }
+  }
 }
 
 /** The carry index of the repository's pages root, built on first use. */
@@ -1265,7 +1360,9 @@ export function listPages() {
 }
 
 /**
- * Runs generation: rewrites every page's generated block and every category index.
+ * Runs generation: rewrites every page's generated block and every category index. A page
+ * a bucket change moves keeps its prose at its new path: {@link writePage} carries the
+ * prose and removes the page's stale location when it writes the new one.
  */
 async function generate() {
   const ctx = buildContext(loadInventory());

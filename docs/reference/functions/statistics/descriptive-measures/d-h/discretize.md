@@ -15,7 +15,7 @@ discretize(x: NumericVec, edgesOrNumBins: number | readonly number[], opts?: Dis
 discretize<T>(x: NumericVec, edgesOrNumBins: number | readonly number[], values: readonly T[], opts?: Omit<DiscretizeOptions<T>, 'values'>): (T | undefined)[]
 ```
 
-**See Also:** [`accumarray`](../a-c/accumarray.md) · [`findgroups`](findgroups.md) · [`groupcounts`](groupcounts.md) · [`groupfilter`](groupfilter.md) · [`groupsummary`](groupsummary.md) · [`grouptransform`](grouptransform.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
+**See Also:** [`accumarray`](../_-c/accumarray.md) · [`findgroups`](findgroups.md) · [`groupcounts`](groupcounts.md) · [`groupfilter`](groupfilter.md) · [`groupsummary`](groupsummary.md) · [`grouptransform`](grouptransform.md) · [`normalize`](../m-o/normalize.md) · [`splitapply`](../s/splitapply.md)
 <!-- END GENERATED -->
 
 Bin continuous numeric data into discrete indices (`discretize` parity).

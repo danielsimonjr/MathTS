@@ -22,7 +22,7 @@ Global minimization by basin-hopping (random perturbation plus local minimum).
 ## Details
 
 - `f` — Objective.
-- [`bounds`](../../../statistics/descriptive-measures/a-c/bounds.md) — Box bounds per coordinate.
+- [`bounds`](../../../statistics/descriptive-measures/_-c/bounds.md) — Box bounds per coordinate.
 - `opts` — Minimize options plus `{ nHops }`.
 
 ## Examples

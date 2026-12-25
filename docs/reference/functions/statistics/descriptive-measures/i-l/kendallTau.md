@@ -14,7 +14,7 @@
 kendallTau(x: Vec | VectorMatrix, y: Vec | VectorMatrix): number
 ```
 
-**See Also:** [`describe`](../d-h/describe.md) · [`gmean`](../d-h/gmean.md) · [`histogram`](../d-h/histogram.md) · [`hmean`](../d-h/hmean.md) · [`iqr`](iqr.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md) · [`spearman`](../s/spearman.md)
+**See Also:** [`_kendallTauCore`](../_-c/_kendallTauCore.md) · [`describe`](../d-h/describe.md) · [`gmean`](../d-h/gmean.md) · [`histogram`](../d-h/histogram.md) · [`hmean`](../d-h/hmean.md) · [`iqr`](iqr.md) · [`ptp`](../p-r/ptp.md) · [`sem`](../s/sem.md)
 <!-- END GENERATED -->
 
 Kendall's τ-b rank correlation of two paired samples.

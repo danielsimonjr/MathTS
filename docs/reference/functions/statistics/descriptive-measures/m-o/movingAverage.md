@@ -15,7 +15,7 @@ movingAverage(x: Vec, w: number): number[]
 movingAverage(a: VectorMatrix, w: number): OutputMatrix
 ```
 
-**See Also:** [`acf`](../a-c/acf.md) · [`detrend`](../d-h/detrend.md) · [`ewma`](../d-h/ewma.md)
+**See Also:** [`acf`](../_-c/acf.md) · [`detrend`](../d-h/detrend.md) · [`ewma`](../d-h/ewma.md)
 <!-- END GENERATED -->
 
 Simple moving average over a trailing window (`movingAverage` parity).

@@ -17,7 +17,7 @@ rmmissing<T>(data: readonly T[], opts?: RemoveMissingOptions): T[]
 rmmissing<T>(data: readonly (readonly T[])[], opts?: RemoveMissingOptions): T[][]
 ```
 
-**See Also:** [`allbetween`](../a-c/allbetween.md) · [`anymissing`](../a-c/anymissing.md) · [`fillmissing`](../d-h/fillmissing.md) · [`fillmissing2`](../d-h/fillmissing2.md) · [`isbetween`](../i-l/isbetween.md) · [`ismissing`](../i-l/ismissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
+**See Also:** [`allbetween`](../_-c/allbetween.md) · [`anymissing`](../_-c/anymissing.md) · [`fillmissing`](../d-h/fillmissing.md) · [`fillmissing2`](../d-h/fillmissing2.md) · [`isbetween`](../i-l/isbetween.md) · [`ismissing`](../i-l/ismissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
 <!-- END GENERATED -->
 
 Remove missing entries from an array (`rmmissing` parity).

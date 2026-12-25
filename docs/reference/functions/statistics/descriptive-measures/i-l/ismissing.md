@@ -15,7 +15,7 @@ ismissing(data: readonly (readonly unknown[])[], indicators?: readonly unknown[]
 ismissing(data: readonly unknown[] | Float64Array, indicators?: readonly unknown[]): boolean[]
 ```
 
-**See Also:** [`allbetween`](../a-c/allbetween.md) · [`anymissing`](../a-c/anymissing.md) · [`fillmissing`](../d-h/fillmissing.md) · [`fillmissing2`](../d-h/fillmissing2.md) · [`isbetween`](isbetween.md) · [`rmmissing`](../p-r/rmmissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
+**See Also:** [`allbetween`](../_-c/allbetween.md) · [`anymissing`](../_-c/anymissing.md) · [`fillmissing`](../d-h/fillmissing.md) · [`fillmissing2`](../d-h/fillmissing2.md) · [`isbetween`](isbetween.md) · [`rmmissing`](../p-r/rmmissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
 <!-- END GENERATED -->
 
 Logical mask of missing entries (`ismissing` parity).

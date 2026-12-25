@@ -14,7 +14,7 @@
 fillmissing2(A: readonly (readonly number[])[], method: FillMissing2Method, valueOrOpts?: number | readonly [number, number] | FillMissing2Options, opts?: FillMissing2Options): number[][]
 ```
 
-**See Also:** [`allbetween`](../a-c/allbetween.md) · [`anymissing`](../a-c/anymissing.md) · [`fillmissing`](fillmissing.md) · [`isbetween`](../i-l/isbetween.md) · [`ismissing`](../i-l/ismissing.md) · [`rmmissing`](../p-r/rmmissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
+**See Also:** [`allbetween`](../_-c/allbetween.md) · [`anymissing`](../_-c/anymissing.md) · [`fillmissing`](fillmissing.md) · [`isbetween`](../i-l/isbetween.md) · [`ismissing`](../i-l/ismissing.md) · [`rmmissing`](../p-r/rmmissing.md) · [`standardizeMissing`](../s/standardizeMissing.md)
 <!-- END GENERATED -->
 
 Fill missing entries of a 2-D grid (`fillmissing2` parity).

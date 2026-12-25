@@ -42,4 +42,4 @@ yeojohnson([-1, 0, 1], null).lmbda; // => 0.9999999603310219
 
 ## See Also
 
-[`boxcox`](../a-c/boxcox.md) is the positive-data-only sibling.
+[`boxcox`](../_-c/boxcox.md) is the positive-data-only sibling.

@@ -1,14 +1,15 @@
 {
   "accepted": {
     "(root)": {
-      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under six packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root), docs/reference/functions/parallel/(root), docs/reference/functions/assembly/(root) and docs/reference/functions/autograd/(root) (#3020 waves 3, 6 and 7).",
+      "reason": "The generator's `(root)` pseudo-category holds a package's top-level reference pages, so it recurs under seven packages: docs/reference/functions/geometry/(root), docs/reference/functions/matrix/(root), docs/reference/functions/gpu/(root), docs/reference/functions/parallel/(root), docs/reference/functions/assembly/(root), docs/reference/functions/autograd/(root) and docs/reference/functions/statistics/(root) (#3020 waves 3, 6 and 7, the wave-7 wasm pages and the wave-7 statistics kernels lane).",
       "paths": [
         "docs/reference/functions/geometry/(root)",
         "docs/reference/functions/matrix/(root)",
         "docs/reference/functions/gpu/(root)",
         "docs/reference/functions/parallel/(root)",
         "docs/reference/functions/assembly/(root)",
-        "docs/reference/functions/autograd/(root)"
+        "docs/reference/functions/autograd/(root)",
+        "docs/reference/functions/statistics/(root)"
       ]
     },
     "a": {
@@ -51,10 +52,9 @@
       ]
     },
     "a-c": {
-      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/functions/control/a-c and docs/reference/functions/statistics/descriptive-measures/a-c hold the same letter range of different categories (#3020 wave 5), joined by docs/reference/functions/functions/factories/a-c and docs/reference/functions/statistics/statistical-models/a-c with the wave-6 statistics categories (#3020 wave 6).",
+      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/functions/control/a-c holds the same letter range of a different category (#3020 wave 5), joined by docs/reference/functions/functions/factories/a-c and docs/reference/functions/statistics/statistical-models/a-c with the wave-6 statistics categories (#3020 wave 6).",
       "paths": [
         "docs/reference/functions/functions/control/a-c",
-        "docs/reference/functions/statistics/descriptive-measures/a-c",
         "docs/reference/functions/functions/factories/a-c",
         "docs/reference/functions/statistics/statistical-models/a-c"
       ]
@@ -98,10 +98,11 @@
       ]
     },
     "a-t": {
-      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/statistics/matlab-procedures/a-t and docs/reference/functions/matrix/types/a-t hold the same letter range of different categories (#3020 waves 6 and 7).",
+      "reason": "First-letter bucket folder shared by function-page categories: docs/reference/functions/statistics/matlab-procedures/a-t, docs/reference/functions/matrix/types/a-t and docs/reference/functions/statistics/(root)/a-t (the wave-7 statistics kernels bucket) hold the same letter range of different categories (#3020 waves 6 and 7).",
       "paths": [
         "docs/reference/functions/statistics/matlab-procedures/a-t",
-        "docs/reference/functions/matrix/types/a-t"
+        "docs/reference/functions/matrix/types/a-t",
+        "docs/reference/functions/statistics/(root)/a-t"
       ]
     },
     "a-v": {

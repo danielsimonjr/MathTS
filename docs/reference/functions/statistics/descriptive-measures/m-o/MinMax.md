@@ -14,7 +14,7 @@
 MinMax(x: NumericSequence, padding?: number | readonly [number, number]): [number, number]
 ```
 
-**See Also:** [`AugmentedSymmetricPolynomial`](../a-c/AugmentedSymmetricPolynomial.md) · [`BiweightLocation`](../a-c/BiweightLocation.md) · [`BiweightMidvariance`](../a-c/BiweightMidvariance.md) · [`Counts`](../a-c/Counts.md) · [`Cumulant`](../a-c/Cumulant.md) · [`RootMeanSquare`](../p-r/RootMeanSquare.md) · [`bayes_mvs`](../a-c/bayes_mvs.md) · [`bounds`](../a-c/bounds.md)
+**See Also:** [`AugmentedSymmetricPolynomial`](../_-c/AugmentedSymmetricPolynomial.md) · [`BiweightLocation`](../_-c/BiweightLocation.md) · [`BiweightMidvariance`](../_-c/BiweightMidvariance.md) · [`Counts`](../_-c/Counts.md) · [`Cumulant`](../_-c/Cumulant.md) · [`RootMeanSquare`](../p-r/RootMeanSquare.md) · [`bayes_mvs`](../_-c/bayes_mvs.md) · [`bounds`](../_-c/bounds.md)
 <!-- END GENERATED -->
 
 Smallest and largest elements of a sample as `[min, max]` (`MinMax[list]` parity).
@@ -36,4 +36,4 @@ MinMax([3, 1, 7], 0.5); // => [0.5, 7.5]
 
 ## See Also
 
-[`bounds`](../a-c/bounds.md) returns a `{ min, max }` object.
+[`bounds`](../_-c/bounds.md) returns a `{ min, max }` object.

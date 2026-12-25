@@ -37,4 +37,4 @@ median_abs_deviation([1, 2, 3, 4, 5], { scale: 'normal' }); // => 1.482602218505
 
 ## See Also
 
-[`BiweightMidvariance`](../a-c/BiweightMidvariance.md) is the smooth robust counterpart.
+[`BiweightMidvariance`](../_-c/BiweightMidvariance.md) is the smooth robust counterpart.
