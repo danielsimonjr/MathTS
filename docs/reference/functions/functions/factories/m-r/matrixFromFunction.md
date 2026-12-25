@@ -1,0 +1,19 @@
+# matrixFromFunction
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
+
+**Source:** [`functions/src/factories/tiers/tier-03.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/factories/tiers/tier-03.ts)
+
+**Surfaces:** functions export · expression scope
+
+**Usage**
+
+```ts
+matrixFromFunction(name: string, signatures: { [x: string]: (...args: never[]) => unknown; } | TypedFunction, ...moreSignatures: Array<{ [x: string]: (...args: never[]) => unknown; } | import("@daniel...
+matrixFromFunction(...args: unknown[]): unknown
+```
+
+**See Also:** [`count`](../a-c/count.md) · [`det`](../d-h/det.md) · [`diag`](../d-h/diag.md) · [`identity`](../i-l/identity.md) · [`kron`](../i-l/kron.md) · [`matrixFromColumns`](matrixFromColumns.md) · [`matrixFromRows`](matrixFromRows.md) · [`ones`](ones.md)
+<!-- END GENERATED -->

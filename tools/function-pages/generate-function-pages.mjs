@@ -47,7 +47,10 @@ const END = '<!-- END GENERATED -->';
  * pseudo-category of a package's top-level exports); waves 3 and later also add the
  * arithmetic families and the trigonometry factories; wave 4 the scalar and PDE sets;
  * wave 5 `functions/signal`, `functions/graph`, `functions/control`, `functions/special`
- * (with the alias re-export rule) and `functions/image`. Add a new pair to extend the pages
+ * (with the alias re-export rule) and `functions/image`; wave 6 the remaining `functions`
+ * categories (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`,
+ * `wasm` — with the `create*` factory exclusion now covering `functions/factories` too) and
+ * the `gpu` package root. Add a new pair to extend the pages
  * to another category.
  */
 export const CATEGORIES = [
@@ -94,6 +97,14 @@ export const CATEGORIES = [
   'functions/special',
   'functions/image',
   'functions/cas',
+  'functions/factories',
+  'functions/gpu-kernels',
+  'functions/matrix-functions',
+  'functions/ml',
+  'functions/statistics',
+  'functions/shared',
+  'functions/wasm',
+  'gpu/(root)',
 ];
 
 /** The most direct files (pages) a single directory may hold before it must split. */
@@ -118,9 +129,16 @@ export function loadInventory() {
  * the public API index excludes. The `create*` records of these categories are not listed
  * in `docs/api/API.md` for their package, so they are not public API exports of the
  * package root entry points and get no page (a record of a category not in this set keeps
- * the coverage its wave gave it).
+ * the coverage its wave gave it). `functions/factories` joined with wave 6: its only
+ * `create*` record, `createUnit`, is a typed-function registration factory that
+ * `docs/api/API.md` does not list. Pages are only for the names the public API index
+ * lists, so the factory exclusion holds for every later-wave category too: a wave 7
+ * category joins the set together with its `CATEGORIES` entry.
  */
-export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set(['functions/numeric']);
+export const CREATE_FACTORY_EXCLUDED_CATEGORIES = new Set([
+  'functions/numeric',
+  'functions/factories',
+]);
 
 /**
  * Returns the inventory records that the generator writes pages for: classification

@@ -103,6 +103,14 @@ const EXPECTED_PER_CATEGORY = {
   'functions/special': 390,
   'functions/image': 368,
   'functions/cas': 418,
+  'functions/factories': 117,
+  'functions/gpu-kernels': 6,
+  'functions/matrix-functions': 6,
+  'functions/ml': 5,
+  'functions/statistics': 2,
+  'functions/shared': 2,
+  'functions/wasm': 2,
+  'gpu/(root)': 3,
 };
 
 test('selectedFunctions covers every category with the committed inventory counts', () => {
@@ -344,6 +352,25 @@ test('the factory exclusion stays scoped to its category', () => {
       .join(', ')}`
   );
   ok(kept.length > 0, 'earlier waves cover create* factory pages; the filter must not remove them');
+});
+
+test('selectedFunctions excludes createUnit, the create* factory of functions/factories', () => {
+  const inventory = loadInventory();
+  const factories = selectedFunctions(inventory).filter(
+    (r) => r.package === 'functions' && r.category === 'factories'
+  );
+  deepEqual(
+    factories.filter((r) => /^create[A-Z]/.test(r.name)).map((r) => r.name),
+    []
+  );
+  // `createUnit` exists in the inventory with functionsExport, but is not listed in
+  // docs/api/API.md for the package root entry point, so it is not a public export here.
+  const unit = inventory.records.find(
+    (r) => r.package === 'functions' && r.category === 'factories' && r.name === 'createUnit'
+  );
+  ok(unit !== undefined && unit.surfaces?.functionsExport === true);
+  // The category's public functions stay covered.
+  equal(factories.length, EXPECTED_PER_CATEGORY['functions/factories']);
 });
 
 test('checkPages reports nothing when the committed pages are in sync', async () => {
