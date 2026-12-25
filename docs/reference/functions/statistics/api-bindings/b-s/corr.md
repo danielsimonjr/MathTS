@@ -34,4 +34,4 @@ corr([1, 2, 3], [2, 4, 5]); // => 0.9819805060619659
 
 ## See Also
 
-[`corrcoef`](../../correlation-measures/a-n/corrcoef.md) gives the full matrix explicitly; [`pearsonr`](../../correlation-measures/p-x/pearsonr.md) adds a test.
+[`corrcoef`](../../correlation-measures/a-l/corrcoef.md) gives the full matrix explicitly; [`pearsonr`](../../correlation-measures/m-w/pearsonr.md) adds a test.

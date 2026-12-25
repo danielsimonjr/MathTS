@@ -36,4 +36,4 @@ r.pValue; // => 0.0979020979020979
 
 ## See Also
 
-[`knntest`](knntest.md) tests the same null with nearest neighbors; [`rjtest`](rjtest.md) is one-sample; [`hoeffdingDTest`](../../correlation-measures/a-n/hoeffdingDTest.md) is an association view of the same rows.
+[`knntest`](knntest.md) tests the same null with nearest neighbors; [`rjtest`](rjtest.md) is one-sample; [`hoeffdingDTest`](../../correlation-measures/a-l/hoeffdingDTest.md) is an association view of the same rows.

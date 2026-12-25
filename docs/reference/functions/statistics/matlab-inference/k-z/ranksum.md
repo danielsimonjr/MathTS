@@ -33,4 +33,4 @@ ranksum([1, 2, 3], [4, 5, 6]).pValue; // => 0.1
 
 ## See Also
 
-[`mannWhitneyTest`](../../tests-of-significance/a-p/mannWhitneyTest.md) is the SciPy form; `signrank` is the paired name without a page; [`somersd`](../../correlation-measures/p-x/somersd.md) measures association instead of a shift.
+[`mannWhitneyTest`](../../tests-of-significance/a-p/mannWhitneyTest.md) is the SciPy form; `signrank` is the paired name without a page; [`somersd`](../../correlation-measures/m-w/somersd.md) measures association instead of a shift.
