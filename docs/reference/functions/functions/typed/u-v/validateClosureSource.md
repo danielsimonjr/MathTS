@@ -30,7 +30,8 @@ Check a closure's source against the allow-list used before dispatching it to a 
 ### Basic Examples
 
 ```ts
-validateClosureSource((x) => Math.sin(x), 'x'); // => true
+validateClosureSource('(x) => Math.sin(x)'); // => undefined (the source passes)
+validateClosureSource('(x) => helper(x)'); // throws for the unknown identifier
 ```
 
 ## See Also
