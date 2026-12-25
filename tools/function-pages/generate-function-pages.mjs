@@ -56,7 +56,11 @@ const END = '<!-- END GENERATED -->';
  * to another category.
  *
  * Wave 7 adds no pair: it inventories the package-root surface (see
- * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories.
+ * {@link PUBLIC_API_ONLY_CATEGORIES}) so a later wave can page those categories. Wave 7
+ * later pages `statistics/correlation-measures` from the package root: its `mldivide` and
+ * `mrdivide` records carry only the package-root surface (`functions/src/cas/sym-operators.ts`
+ * holds the unrelated alias records of the functions package), so the pair joins
+ * {@link PACKAGE_ROOT_PAGED_CATEGORIES} (#3020).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -228,11 +232,12 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * and later): the inventory records them because a public entry point exports them, but no
  * earlier surface does. A pair must be listed here before it is added to {@link CATEGORIES},
  * so a category cannot page a name that `docs/api/API.md` does not list for its package —
- * that page would have no link to it. Empty in wave 7, which adds the inventory records only,
- * so this wave adds no page. A pair in this set also keeps the listed-name gate of
- * {@link PUBLIC_API_ONLY_CATEGORIES}.
+ * that page would have no link to it. Wave 7 adds `statistics/correlation-measures`: its
+ * `mldivide` and `mrdivide` records carry only the package-root surface and are both listed
+ * by `docs/api/API.md` for `@danielsimonjr/mathts-statistics` (#3020). A pair in this set
+ * also keeps the listed-name gate of {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['statistics/correlation-measures']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');

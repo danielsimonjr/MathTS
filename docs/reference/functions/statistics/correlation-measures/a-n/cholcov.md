@@ -14,7 +14,7 @@
 cholcov(Sigma: NumericMatrix2D): CholCovResult
 ```
 
-**See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`BlomqvistBeta`](BlomqvistBeta.md) · [`corrcov`](corrcov.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md) · [`robustcov`](../p-x/robustcov.md) · [`xcorr`](../p-x/xcorr.md)
+**See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`BlomqvistBeta`](BlomqvistBeta.md) · [`corrcov`](corrcov.md) · [`mldivide`](mldivide.md) · [`mrdivide`](mrdivide.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md)
 <!-- END GENERATED -->
 
 Cholesky-like factor `T` with `T^T T = Sigma` (MATLAB `cholcov`).

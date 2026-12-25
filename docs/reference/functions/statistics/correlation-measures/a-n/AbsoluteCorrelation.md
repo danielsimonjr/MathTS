@@ -15,7 +15,7 @@ AbsoluteCorrelation(a: NumericSequence, b: NumericSequence): number
 AbsoluteCorrelation(a: NumericMatrix2D, b?: NumericMatrix2D): number[][]
 ```
 
-**See Also:** [`BlomqvistBeta`](BlomqvistBeta.md) · [`cholcov`](cholcov.md) · [`corrcov`](corrcov.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md) · [`robustcov`](../p-x/robustcov.md) · [`xcorr`](../p-x/xcorr.md)
+**See Also:** [`BlomqvistBeta`](BlomqvistBeta.md) · [`cholcov`](cholcov.md) · [`corrcov`](corrcov.md) · [`mldivide`](mldivide.md) · [`mrdivide`](mrdivide.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md)
 <!-- END GENERATED -->
 
 Uncentered second cross-moment (Wolfram `AbsoluteCorrelation`).

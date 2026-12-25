@@ -17,7 +17,7 @@ partialcorr(X: NumericMatrix2D, Z: NumericSequence | NumericMatrix2D, opts?: Par
 partialcorr(X: NumericSequence | NumericMatrix2D, Y: NumericSequence | NumericMatrix2D, Z: NumericSequence | NumericMatrix2D, opts?: PartialCorrOptions): PartialCorrResult<number | number[][]>
 ```
 
-**See Also:** [`AbsoluteCorrelation`](../a-n/AbsoluteCorrelation.md) · [`BlomqvistBeta`](../a-n/BlomqvistBeta.md) · [`cholcov`](../a-n/cholcov.md) · [`corrcov`](../a-n/corrcov.md) · [`nearcorr`](../a-n/nearcorr.md) · [`partialcorri`](partialcorri.md) · [`robustcov`](robustcov.md) · [`xcorr`](xcorr.md)
+**See Also:** [`AbsoluteCorrelation`](../a-n/AbsoluteCorrelation.md) · [`BlomqvistBeta`](../a-n/BlomqvistBeta.md) · [`cholcov`](../a-n/cholcov.md) · [`corrcov`](../a-n/corrcov.md) · [`mldivide`](../a-n/mldivide.md) · [`mrdivide`](../a-n/mrdivide.md) · [`nearcorr`](../a-n/nearcorr.md) · [`partialcorri`](partialcorri.md)
 <!-- END GENERATED -->
 
 Linear or rank partial correlations of a controlling set.

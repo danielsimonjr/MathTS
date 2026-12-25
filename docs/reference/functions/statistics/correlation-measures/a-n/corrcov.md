@@ -14,7 +14,7 @@
 corrcov(C: NumericMatrix2D): CorrCovResult
 ```
 
-**See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`BlomqvistBeta`](BlomqvistBeta.md) · [`cholcov`](cholcov.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md) · [`robustcov`](../p-x/robustcov.md) · [`xcorr`](../p-x/xcorr.md)
+**See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`BlomqvistBeta`](BlomqvistBeta.md) · [`cholcov`](cholcov.md) · [`mldivide`](mldivide.md) · [`mrdivide`](mrdivide.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md)
 <!-- END GENERATED -->
 
 Covariance matrix into a correlation matrix and a standard-deviation vector.

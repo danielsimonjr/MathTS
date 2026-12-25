@@ -14,7 +14,7 @@
 xcorr(x: NumericSequence, arg2?: NumericSequence | number | XCorrScale | XCorrOptions, arg3?: number | XCorrScale | XCorrOptions, arg4?: XCorrScale): XCorrResult
 ```
 
-**See Also:** [`AbsoluteCorrelation`](../a-n/AbsoluteCorrelation.md) · [`BlomqvistBeta`](../a-n/BlomqvistBeta.md) · [`cholcov`](../a-n/cholcov.md) · [`corrcov`](../a-n/corrcov.md) · [`nearcorr`](../a-n/nearcorr.md) · [`partialcorr`](partialcorr.md) · [`partialcorri`](partialcorri.md) · [`robustcov`](robustcov.md)
+**See Also:** [`AbsoluteCorrelation`](../a-n/AbsoluteCorrelation.md) · [`BlomqvistBeta`](../a-n/BlomqvistBeta.md) · [`cholcov`](../a-n/cholcov.md) · [`corrcov`](../a-n/corrcov.md) · [`mldivide`](../a-n/mldivide.md) · [`mrdivide`](../a-n/mrdivide.md) · [`nearcorr`](../a-n/nearcorr.md) · [`partialcorr`](partialcorr.md)
 <!-- END GENERATED -->
 
 Cross-correlation over a lag window (MATLAB `xcorr`).

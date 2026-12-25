@@ -770,10 +770,10 @@ Root exports: 6,911. Excluded here: 71 `create*` DI factories, 16 namespace aggr
 - [`MellinTransform`](../reference/functions/functions/cas/m/MellinTransform.md) · function · `(expr: string, x: string, s: string): string`
 - [`minimalPolynomial`](../reference/functions/functions/cas/m/minimalPolynomial.md) · function · `(expr: string, varName: string): string | null`
 - [`MinLimit`](../reference/functions/functions/cas/m/MinLimit.md) · function · `(expr: SymInput, variable: string, to: SymInput, options?: LimitBoundOptions): string`
-- [`mldivide`](functions.md) · alias · `(A: number, B: number): number`
+- [`mldivide`](../reference/functions/statistics/correlation-measures/a-n/mldivide.md) · alias · `(A: number, B: number): number`
 - [`MonomialList`](../reference/functions/functions/cas/m/MonomialList.md) · function · `(poly: string | number, vars?: string | readonly string[], options: MonomialOrderOptions = {}): string[]`
 - [`mpower`](functions.md) · alias · `(a: unknown, p: unknown): unknown`
-- [`mrdivide`](functions.md) · alias · `(A: number, B: number): number`
+- [`mrdivide`](../reference/functions/statistics/correlation-measures/a-n/mrdivide.md) · alias · `(A: number, B: number): number`
 - [`mtimes`](../reference/functions/functions/cas/m/mtimes.md) · function · `(a: unknown, b: unknown): unknown`
 - [`multiplySides`](../reference/functions/functions/cas/m/multiplySides.md) · function · `(eq1: string, eq2OrFactor: string, assumptions?: AssumptionInput): string`
 - [`multivariateTaylor`](../reference/functions/functions/cas/m/multivariateTaylor.md) · function · `(expr: string, vars: string[], x0: f64[], n: number = 1): string`
@@ -10608,8 +10608,8 @@ Root exports: 1,261. Excluded here: 0 `create*` DI factories, 3 namespace aggreg
 - [`kendtau`](../reference/functions/statistics/correlation-measures/a-n/kendtau.md) · function · `(x: AssocNumericSeq, y: AssocNumericSeq, opts?: KendallVariantOptions): number`
 - [`kendtau2`](../reference/functions/statistics/correlation-measures/a-n/kendtau2.md) · function · `(x: AssocNumericSeq, y: AssocNumericSeq, opts?: KendallVariantOptions): KendallTau2Result`
 - [`linregress`](../reference/functions/statistics/correlation-measures/a-n/linregress.md) · function · `(x: Vec | VectorMatrix, y: Vec | VectorMatrix): LinRegressResult`
-- [`mldivide`](statistics.md) · function · `(A: number, B: number): number`
-- [`mrdivide`](statistics.md) · function · `(A: number, B: number): number`
+- [`mldivide`](../reference/functions/statistics/correlation-measures/a-n/mldivide.md) · function · `(A: number, B: number): number`
+- [`mrdivide`](../reference/functions/statistics/correlation-measures/a-n/mrdivide.md) · function · `(A: number, B: number): number`
 - [`multiscaleGraphcorr`](../reference/functions/statistics/correlation-measures/a-n/multiscaleGraphcorr.md) · function · `(xInput: Vec | NativeMatrixInput<readonly (readonly number[])[]>, yInput: Vec | NativeMatrixInput<readonly (readonly number[])[]>, opts?: MultiscaleGraphcorrOptions): MultiscaleGraphcorrResult`
 - [`nearcorr`](../reference/functions/statistics/correlation-measures/a-n/nearcorr.md) · function · `(A: NumericMatrix2D, opts?: NearCorrOptions): number[][]`
 - [`pareto`](../reference/functions/statistics/correlation-measures/p-x/pareto.md) · function · `(data: readonly (string | number)[] | Float64Array, labels?: readonly (string | number)[]): ParetoResult`

@@ -14,7 +14,7 @@
 nearcorr(A: NumericMatrix2D, opts?: NearCorrOptions): number[][]
 ```
 
-**See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`BlomqvistBeta`](BlomqvistBeta.md) · [`cholcov`](cholcov.md) · [`corrcov`](corrcov.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md) · [`robustcov`](../p-x/robustcov.md) · [`xcorr`](../p-x/xcorr.md)
+**See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`BlomqvistBeta`](BlomqvistBeta.md) · [`cholcov`](cholcov.md) · [`corrcov`](corrcov.md) · [`mldivide`](mldivide.md) · [`mrdivide`](mrdivide.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md)
 <!-- END GENERATED -->
 
 Nearest correlation matrix in the Frobenius norm, by Higham's alternating projections.

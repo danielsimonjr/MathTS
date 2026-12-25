@@ -25,6 +25,8 @@ Generated index of every function in this category. See
 - [`kendtau`](a-n/kendtau.md)
 - [`kendtau2`](a-n/kendtau2.md)
 - [`linregress`](a-n/linregress.md)
+- [`mldivide`](a-n/mldivide.md)
+- [`mrdivide`](a-n/mrdivide.md)
 - [`multiscaleGraphcorr`](a-n/multiscaleGraphcorr.md)
 - [`nearcorr`](a-n/nearcorr.md)
 

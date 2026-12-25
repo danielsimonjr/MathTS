@@ -14,7 +14,7 @@
 robustcov(X: NumericMatrix2D, opts?: RobustCovOptions): RobustCovResult
 ```
 
-**See Also:** [`AbsoluteCorrelation`](../a-n/AbsoluteCorrelation.md) · [`BlomqvistBeta`](../a-n/BlomqvistBeta.md) · [`cholcov`](../a-n/cholcov.md) · [`corrcov`](../a-n/corrcov.md) · [`nearcorr`](../a-n/nearcorr.md) · [`partialcorr`](partialcorr.md) · [`partialcorri`](partialcorri.md) · [`xcorr`](xcorr.md)
+**See Also:** [`AbsoluteCorrelation`](../a-n/AbsoluteCorrelation.md) · [`BlomqvistBeta`](../a-n/BlomqvistBeta.md) · [`cholcov`](../a-n/cholcov.md) · [`corrcov`](../a-n/corrcov.md) · [`mldivide`](../a-n/mldivide.md) · [`mrdivide`](../a-n/mrdivide.md) · [`nearcorr`](../a-n/nearcorr.md) · [`partialcorr`](partialcorr.md)
 <!-- END GENERATED -->
 
 Robust multivariate location and covariance via Fast-MCD or OGK.

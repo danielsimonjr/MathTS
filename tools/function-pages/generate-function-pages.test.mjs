@@ -115,7 +115,7 @@ const EXPECTED_PER_CATEGORY = {
   'functions/control': 181,
   'functions/special': 390,
   'statistics/named-distributions': 56,
-  'statistics/correlation-measures': 42,
+  'statistics/correlation-measures': 44,
   'statistics/distribution-api': 45,
   'statistics/experimental-design': 44,
   'statistics/tests-of-significance': 30,
@@ -170,7 +170,15 @@ test('selectedFunctions covers every category with the committed inventory count
     functions.length,
     Object.values(EXPECTED_PER_CATEGORY).reduce((a, b) => a + b, 0)
   );
-  ok(functions.every((r) => r.classification === 'function' && r.surfaces.functionsExport));
+  ok(
+    functions.every(
+      (r) =>
+        r.classification === 'function' &&
+        (r.surfaces.functionsExport ||
+          (r.surfaces.packageRoot &&
+            PACKAGE_ROOT_PAGED_CATEGORIES.has(`${r.package}/${r.category}`)))
+    )
+  );
 });
 
 test('selectedFunctions excludes every non-public name of a wave-6 statistics category', () => {
@@ -570,7 +578,9 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // The set holds the 30 wave-6 statistics categories and no package-root-only pair.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], []);
+  // Wave 7 pages one package-root-only pair, the wave-6 statistics category that holds the
+  // only package-root functions of the package (mldivide, mrdivide).
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES], ['statistics/correlation-measures']);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {
@@ -742,4 +752,45 @@ test('the public-API-only filter keeps only the names API.md lists under the sta
   // the leftovers categories (143) sit outside the public-only set. The stats-a categories
   // (366 pages) sit inside it, so they add nothing here: 4486 + 767 + 286 + 143 = 5682.
   equal(outside.length, 5682);
+});
+
+test('the wave-7 pair pages its package-root functions through the API listing', async () => {
+  // mldivide/mrdivide carry only the package-root surface: their records are
+  // functions-export false (the functions package holds unrelated cas alias records under
+  // the same names), so the pair must select them through PACKAGE_ROOT_PAGED_CATEGORIES.
+  const { loadPublicApiNames } = await import('./generate-function-pages.mjs');
+  const inventory = loadInventory();
+  const apiNames = loadPublicApiNames();
+  const selected = selectedFunctions(inventory, apiNames).filter(
+    (r) => r.package === 'statistics' && r.category === 'correlation-measures'
+  );
+  for (const name of ['mldivide', 'mrdivide']) {
+    ok(
+      selected.some((r) => r.name === name),
+      `${name} is selected through the package-root surface`
+    );
+    const record = inventory.records.find(
+      (r) => r.package === 'statistics' && r.category === 'correlation-measures' && r.name === name
+    );
+    ok(record !== undefined && record.surfaces?.functionsExport === false, `${name} is root-only`);
+    ok(
+      record !== undefined && record.surfaces?.packageRoot === true,
+      `${name} has the root surface`
+    );
+  }
+  // The listed-name gate still binds: a root-only name API.md does not list pages nothing.
+  const ghost = {
+    ...inventory.records.find(
+      (r) =>
+        r.package === 'statistics' && r.category === 'correlation-measures' && r.name === 'mldivide'
+    ),
+    name: 'unlistedRootOnly',
+  };
+  deepEqual(
+    selectedFunctions({ records: [ghost], aliases: [] }, apiNames).map((r) => r.name),
+    []
+  );
+  // Both names are listed in docs/api/API.md for the statistics root.
+  const listed = apiNames.get('@danielsimonjr/mathts-statistics');
+  ok(listed.has('mldivide') && listed.has('mrdivide'), 'API.md lists both names');
 });

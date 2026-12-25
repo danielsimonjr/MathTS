@@ -15,7 +15,7 @@ BlomqvistBeta(a: NumericSequence, b: NumericSequence): number
 BlomqvistBeta(a: NumericMatrix2D, b?: NumericMatrix2D): number[][]
 ```
 
-**See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`cholcov`](cholcov.md) · [`corrcov`](corrcov.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md) · [`robustcov`](../p-x/robustcov.md) · [`xcorr`](../p-x/xcorr.md)
+**See Also:** [`AbsoluteCorrelation`](AbsoluteCorrelation.md) · [`cholcov`](cholcov.md) · [`corrcov`](corrcov.md) · [`mldivide`](mldivide.md) · [`mrdivide`](mrdivide.md) · [`nearcorr`](nearcorr.md) · [`partialcorr`](../p-x/partialcorr.md) · [`partialcorri`](../p-x/partialcorri.md)
 <!-- END GENERATED -->
 
 Blomqvist's medial correlation coefficient (the Wolfram name).
