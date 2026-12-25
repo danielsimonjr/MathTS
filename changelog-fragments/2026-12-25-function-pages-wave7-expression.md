@@ -16,8 +16,8 @@ and allowlist entries, the final merge reconciles the package-root pair set (fiv
 expression pairs beside the four matrix pairs, the five assembly pairs, the three plot
 pairs and `autograd/(root)`), reconciles the outside-length pin at 6,204 (5,886 + the 32
 expression pages + the 286 assembly pages), de-duplicates nothing in the merged layout allowlist (the
-union already held one entry per key; the stale `d-r` entry dropped after the scalar-tree
-bucket rename made it single-path), and every merge kept every parent's
+union already held one entry per key; the stale `d-r` entry dropped in the follow-up
+allowlist commit after the scalar-tree bucket rename made it single-path), and every merge kept every parent's
 `reference/functions/` detail link in the regenerated API index (11 scalar-tree links sit
 at the moved `d-s` paths with their hand-written prose intact). bun.lock stays at blob
 `57f50cd93847030113214cf4a04418e160e25894`.

@@ -490,10 +490,6 @@
         "docs/reference/functions/matrix/(root)/d-l"
       ]
     },
-    "d-r": {
-      "reason": "First-letter bucket folders for reference categories: `docs/reference/functions/statistics/random-generators/d-r` holds one side of the shared range. The expression/scalar-tree side renamed its bucket d-r → d-s (#3020 wave 7).",
-      "paths": ["docs/reference/functions/statistics/random-generators/d-r"]
-    },
     "d-s": {
       "reason": "First-letter page buckets of two reference categories: docs/reference/functions/expression/scalar-tree/d-s and docs/reference/functions/gpu/(root)/d-s bucket the same letter range of different categories (#3020 waves 3 and 7).",
       "paths": [

@@ -24,7 +24,7 @@ Location: relocated to repo root in 2026-05-23 (was `docs/refactoring/TODO.md`)
       allowlist is main's list plus this branch's entries (`c` path
       `expression/compiler/c`, `d-s`, `v`, `evaluator` docs path, `node`, `worksheet`,
       `compiler`, `c-r`); the stale single-path `d-r` entry dropped after check-layout
-      named it. `docs/api/API.md` keeps every `reference/functions/` detail link of both
+      named it (dropped in the follow-up commit after the merge head). `docs/api/API.md` keeps every `reference/functions/` detail link of both
       parents (distinct-href set: 6,593 branch + 6,837 main → 6,869 merged, 0 lost; the 11
       main scalar-tree links renamed `d-r` → `d-s` sit again at the moved paths, each moved
       page byte-equal in hand-written prose to main's). Regenerated; bun.lock stays at blob
