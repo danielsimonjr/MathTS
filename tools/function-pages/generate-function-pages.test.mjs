@@ -458,7 +458,10 @@ test('selectedFunctions excludes the unmatched create* DI factories of a factory
   // re-exports them, so the factory exclusion no longer drops them: their pages document the
   // public builders.
   deepEqual(
-    numeric.filter((r) => /^create[A-Z]/.test(r.name)).map((r) => r.name).sort(),
+    numeric
+      .filter((r) => /^create[A-Z]/.test(r.name))
+      .map((r) => r.name)
+      .sort(),
     ['createMesh', 'createSpace']
   );
   // The one create* record the index never lists stays excluded.
@@ -527,7 +530,12 @@ test('a create* record is paged exactly when some package root lists it', () => 
 test('a listed create* record of an excluded category gets its page from the declaring package', () => {
   // The record stays under functions/numeric: the page documents the declaring package, and
   // the package root that re-exports the name links it.
-  const listed = makeRecord({ name: 'createGauge', pkg: 'functions', cat: 'numeric', file: 'f.ts' });
+  const listed = makeRecord({
+    name: 'createGauge',
+    pkg: 'functions',
+    cat: 'numeric',
+    file: 'f.ts',
+  });
   const unlisted = makeRecord({
     name: 'createOptimProblem',
     pkg: 'functions',
@@ -630,10 +638,11 @@ test('a public-API-only category pages the functions-export surface only', () =>
   // The set holds the 30 wave-6 statistics categories plus the three wave-7 plot pairs.
   equal(PUBLIC_API_ONLY_CATEGORIES.size, 30);
   for (const pair of PUBLIC_API_ONLY_CATEGORIES) ok(pair.startsWith('statistics/'), pair);
-  deepEqual(
-    [...PACKAGE_ROOT_PAGED_CATEGORIES].sort(),
-    ['plot/charts', 'plot/render', 'plot/three']
-  );
+  deepEqual([...PACKAGE_ROOT_PAGED_CATEGORIES].sort(), [
+    'plot/charts',
+    'plot/render',
+    'plot/three',
+  ]);
 });
 
 test('a package-root record outside CATEGORIES is not paged', () => {

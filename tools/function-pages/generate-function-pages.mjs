@@ -242,11 +242,7 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * A pair in this set also keeps the listed-name gate of
  * {@link PUBLIC_API_ONLY_CATEGORIES}.
  */
-export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
-  'plot/charts',
-  'plot/three',
-  'plot/render',
-]);
+export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set(['plot/charts', 'plot/three', 'plot/render']);
 
 /** Path of the generated public API index, the authority for a package root's names. */
 const API_DOC = join(REPO, 'docs', 'api', 'API.md');
