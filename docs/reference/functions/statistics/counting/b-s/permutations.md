@@ -21,7 +21,7 @@ permutations(args_0: bigint | Fraction, args_1: Fraction): Fraction
 permutations(args_0: bigint | Fraction, args_1: number): number
 ```
 
-**See Also:** [`bernoulli`](bernoulli.md) · [`combinations`](combinations.md) · [`combinationsWithRep`](combinationsWithRep.md) · [`multinomial`](multinomial.md)
+**See Also:** [`bernoulli`](bernoulli.md) · [`bernoulliNumbers`](bernoulliNumbers.md) · [`combinations`](combinations.md) · [`combinationsWithRep`](combinationsWithRep.md) · [`multinomial`](multinomial.md)
 <!-- END GENERATED -->
 
 Number of ordered subsets `P(n, k) = n! / (n-k)!`; one argument is `n!`.
