@@ -52,9 +52,13 @@ const END = '<!-- END GENERATED -->';
  * categories and `matrix/operations` (#3020), then the remaining `functions` categories
  * (`factories`, `gpu-kernels`, `matrix-functions`, `ml`, `statistics`, `shared`, `wasm` —
  * with the `create*` factory exclusion now covering `functions/factories` too) and the
- * `gpu` package root. Wave 7 pages the four `workbook` categories, whose records carry the
- * package-root surface only (see {@link PACKAGE_ROOT_PAGED_CATEGORIES}). Add a new pair to
- * extend the pages to another category.
+ * `gpu` package root. Add a new pair to extend the pages to another category.
+ *
+ * Wave 7 pages the four `workbook` categories, whose records carry the package-root
+ * surface only (see {@link PACKAGE_ROOT_PAGED_CATEGORIES}). It also pages the `gpu/(root)`
+ * records, through {@link PACKAGE_ROOT_PAGED_CATEGORIES}: it adds no pair to this list for
+ * the gpu root (the `gpu/(root)` pair joined in wave 6) and pages the package-root surface
+ * of a pair already listed here (#3020).
  */
 export const CATEGORIES = [
   'trigonometry/trig-dispatch',
@@ -234,9 +238,12 @@ export const PUBLIC_API_ONLY_CATEGORIES = new Set([
  * {@link PUBLIC_API_ONLY_CATEGORIES}: the pages are for public API exports only. Wave 7
  * pages the public workbook surface of #3020: the `(root)`, `document`, `execution` and
  * `render` categories of `@danielsimonjr/mathts-workbook`, whose records carry the
- * package-root surface only.
+ * package-root surface only. It also pages the `gpu` package root's package-root-only
+ * records (#3020): the gpu package ships no `functions` export, so they paged nothing until
+ * the pair joined this set.
  */
 export const PACKAGE_ROOT_PAGED_CATEGORIES = new Set([
+  'gpu/(root)',
   'workbook/(root)',
   'workbook/document',
   'workbook/execution',
