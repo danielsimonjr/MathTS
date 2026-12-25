@@ -34,6 +34,6 @@ vpa('sqrt(2)', 10); // => '1.414213562'
 vpa(Math.PI, 6); // => '3.14159'
 ```
 
-### See Also
+## See Also
 
-`[floatDigits](../f-2/floatDigits.md)`, `[worksheet](worksheet.md)`, `[sympref](../s-4/sympref.md)`
+[`floatDigits`](../f-2/floatDigits.md), [`worksheet`](worksheet.md), [`sympref`](../s-4/sympref.md)

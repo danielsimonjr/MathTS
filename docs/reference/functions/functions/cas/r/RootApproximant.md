@@ -32,4 +32,6 @@ The algebraic form of a decimal.
 RootApproximant('3.14626437').poly; // => [1, 0, -10, 0, 1]
 ```
 
-### See Also`[RootReduce](RootReduce.md)`, `[IsolatingInterval](../i-1/IsolatingInterval.md)`, `[ToNumberField](../t-z/ToNumberField.md)`
+## See Also
+
+[`RootReduce`](RootReduce.md), [`IsolatingInterval`](../i-1/IsolatingInterval.md), [`ToNumberField`](../t-z/ToNumberField.md).

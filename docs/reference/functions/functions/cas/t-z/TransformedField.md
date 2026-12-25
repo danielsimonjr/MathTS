@@ -33,6 +33,6 @@ TransformedField('Polar', 'Cartesian', 'r^2*cos(t)', ['r', 't'], ['x', 'y']); //
 TransformedField('Cartesian', 'Polar', ['-y', 'x'], ['x', 'y'], ['r', 't']); // => ['0', 'r']
 ```
 
-### See Also
+## See Also
 
-`[ArcCurvature](../a-1/ArcCurvature.md)`, `[curl](../c-2/curl.md)`, `[divergence](../d-2/divergence.md)`
+[`ArcCurvature`](../a-1/ArcCurvature.md), [`curl`](../c-2/curl.md), [`divergence`](../d-2/divergence.md)

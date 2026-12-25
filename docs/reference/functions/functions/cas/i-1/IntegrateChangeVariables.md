@@ -34,4 +34,6 @@ Change the variables of an unevaluated integral.
 IntegrateChangeVariables('integral(x*exp(x^2), x, 0, 2)', 'u', 'u == x^2'); // => 'integral(exp(u) / 2, u, 0, 4)'
 ```
 
-### See Also`[changeIntegrationVariable](../c-1/changeIntegrationVariable.md)`, `[integrateByParts](integrateByParts.md)`, `[DSolveChangeVariables](../d-1/DSolveChangeVariables.md)`, `[symbolicIntegral](../s-3/symbolicIntegral.md)`
+## See Also
+
+[`changeIntegrationVariable`](../c-1/changeIntegrationVariable.md), [`integrateByParts`](integrateByParts.md), [`DSolveChangeVariables`](../d-1/DSolveChangeVariables.md), [`symbolicIntegral`](../s-3/symbolicIntegral.md).

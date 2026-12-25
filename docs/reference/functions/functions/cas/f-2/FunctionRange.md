@@ -34,4 +34,6 @@ FunctionRange('x^2', 'x', 'y'); // => 'y >= 0'
 FunctionRange('sin(x)', 'x', 'y'); // => '-1 <= y && y <= 1'
 ```
 
-### See Also`[FunctionDomain](FunctionDomain.md)`, `[globalMinima](../g-h/globalMinima.md)`, `[globalMaxima](../g-h/globalMaxima.md)`
+## See Also
+
+[`FunctionDomain`](FunctionDomain.md), [`globalMinima`](../g-h/globalMinima.md), [`globalMaxima`](../g-h/globalMaxima.md).

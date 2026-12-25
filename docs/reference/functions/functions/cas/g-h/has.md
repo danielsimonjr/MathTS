@@ -31,4 +31,6 @@ Whether an expression holds a symbol.
 has('x^2 + 1', 'x'); // => true
 ```
 
-### See Also`[findSymType](../f-2/findSymType.md)`, `[hasSymType](hasSymType.md)`, `[syms](../s-4/syms.md)`
+## See Also
+
+[`findSymType`](../f-2/findSymType.md), [`hasSymType`](hasSymType.md), [`syms`](../s-4/syms.md).

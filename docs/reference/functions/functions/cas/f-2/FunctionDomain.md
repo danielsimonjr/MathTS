@@ -34,4 +34,6 @@ FunctionDomain('sqrt(x^2 - 1)/(x - 2)', 'x'); // => 'x <= -1 || (1 <= x && x < 2
 FunctionDomain('log(1 - x^2 - y^2)', ['x', 'y']); // => '1 - x^2 - y^2 > 0'
 ```
 
-### See Also`[FunctionRange](FunctionRange.md)`, `[discontPoints](../d-2/discontPoints.md)`, `[Reduce](../r/Reduce.md)`
+## See Also
+
+[`FunctionRange`](FunctionRange.md), [`discontPoints`](../d-2/discontPoints.md), [`Reduce`](../r/Reduce.md).

@@ -35,4 +35,6 @@ FindInstance(['x^2 = 4', 'x > 0'], 'x', 'Reals'); // => [{ x: 2 }]
 FindInstance('x + y = 3', ['x', 'y'], 'Integers', 2); // => [{ x: 0, y: 3 }, { x: 1, y: 2 }]
 ```
 
-### See Also`[SolveValues](../s-1/SolveValues.md)`, `[NSolveValues](../n-o/NSolveValues.md)`, `[Exists](../e/Exists.md)`
+## See Also
+
+[`SolveValues`](../s-1/SolveValues.md), [`NSolveValues`](../n-o/NSolveValues.md), [`Exists`](../e/Exists.md).

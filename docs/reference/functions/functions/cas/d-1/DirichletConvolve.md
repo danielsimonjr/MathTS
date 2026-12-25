@@ -42,4 +42,6 @@ DirichletConvolve('moebiusMu(n)', 'n', 'n', 12); // => 4
 DirichletConvolve('1', '1', 'n', 12); // => 6
 ```
 
-### See Also`[DirichletTransform](DirichletTransform.md)`, `[DiscreteConvolve](DiscreteConvolve.md)`, `divisorSigma`
+## See Also
+
+[`DirichletTransform`](DirichletTransform.md), [`DiscreteConvolve`](DiscreteConvolve.md), `divisorSigma.

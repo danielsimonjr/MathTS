@@ -41,6 +41,6 @@ ArcCurvature('x^2', 'x'); // => '2 / (4 * x^2 + 1)^(3 / 2)'
 ArcCurvature(['cos(t)', 'sin(t)'], 't'); // => '1'
 ```
 
-### See Also
+## See Also
 
 [`D`](../d-1/D.md) differentiates symbolic expressions, and [`Normalize`](../n-o/Normalize.md) divides a vector by its norm.

@@ -32,4 +32,6 @@ The uncertainty of a computation from its inputs.
 computeUncertainty('a + b', { a: 1, b: 2 }); // => { value: 3, sigma: 0, partials: { a: 1, b: 1 } }
 ```
 
-### See Also`[propagateUncertainty](../p-q/propagateUncertainty.md)`, `[vpa](../t-z/vpa.md)`, `[worksheet](../t-z/worksheet.md)`
+## See Also
+
+[`propagateUncertainty`](../p-q/propagateUncertainty.md), [`vpa`](../t-z/vpa.md), [`worksheet`](../t-z/worksheet.md).

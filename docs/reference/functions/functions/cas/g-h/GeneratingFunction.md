@@ -33,4 +33,6 @@ GeneratingFunction('n', 'n', 'x'); // => 'x/(x - 1)^2'
 GeneratingFunction('1/(1 + n)', 'n', 'x'); // => '-log(1 - x)/x'
 ```
 
-### See Also`[ExponentialGeneratingFunction](../e/ExponentialGeneratingFunction.md)`, `[FindGeneratingFunction](../f-1/FindGeneratingFunction.md)`, `[symbolicSum](../s-3/symbolicSum.md)`
+## See Also
+
+[`ExponentialGeneratingFunction`](../e/ExponentialGeneratingFunction.md), [`FindGeneratingFunction`](../f-1/FindGeneratingFunction.md), [`symbolicSum`](../s-3/symbolicSum.md).

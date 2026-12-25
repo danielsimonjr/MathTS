@@ -31,4 +31,6 @@ The local maxima of a function.
 localMaxima('sin(x)', 'x').length; // => 1
 ```
 
-### See Also`[localExtrema](localExtrema.md)`, `[localMinima](localMinima.md)`, `[globalMaxima](../g-h/globalMaxima.md)`
+## See Also
+
+[`localExtrema`](localExtrema.md), [`localMinima`](localMinima.md), [`globalMaxima`](../g-h/globalMaxima.md).

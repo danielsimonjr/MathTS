@@ -32,4 +32,6 @@ The inverse one-sided Laplace transform.
 InverseLaplaceTransform('1/(s + 1)', 's', 't'); // => 'exp(-t)'
 ```
 
-### See Also`[LaplaceTransform](../j-l/LaplaceTransform.md)`, `[ilaplace](ilaplace.md)`, `[InverseBilateralLaplaceTransform](InverseBilateralLaplaceTransform.md)`
+## See Also
+
+[`LaplaceTransform`](../j-l/LaplaceTransform.md), [`ilaplace`](ilaplace.md), [`InverseBilateralLaplaceTransform`](InverseBilateralLaplaceTransform.md).

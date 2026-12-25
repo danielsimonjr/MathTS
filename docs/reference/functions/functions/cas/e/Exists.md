@@ -35,4 +35,6 @@ Exists('x', 'x^2 < 0', 'Reals'); // => false
 Exists('x', 'x^2 = 2', 'Reals'); // => true
 ```
 
-### See Also`[ForAll](../f-1/ForAll.md)`, `[Resolve](../r/Resolve.md)`, `[Reduce](../r/Reduce.md)`, `[inDomain](../i-1/inDomain.md)`
+## See Also
+
+[`ForAll`](../f-1/ForAll.md), [`Resolve`](../r/Resolve.md), [`Reduce`](../r/Reduce.md), [`inDomain`](../i-1/inDomain.md).

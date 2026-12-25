@@ -33,4 +33,6 @@ The inverse two-sided Laplace transform on a strip.
 InverseBilateralLaplaceTransform('2/(s^2 - 1)', 's', 't'); // => '-exp(-t)*heaviside(t) - exp(t)*heaviside(-t)'
 ```
 
-### See Also`[BilateralLaplaceTransform](../b/BilateralLaplaceTransform.md)`, `[LaplaceTransform](../j-l/LaplaceTransform.md)`, `[InverseLaplaceTransform](InverseLaplaceTransform.md)`
+## See Also
+
+[`BilateralLaplaceTransform`](../b/BilateralLaplaceTransform.md), [`LaplaceTransform`](../j-l/LaplaceTransform.md), [`InverseLaplaceTransform`](InverseLaplaceTransform.md).

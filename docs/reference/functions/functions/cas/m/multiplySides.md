@@ -32,4 +32,6 @@ Multiply both sides of a relation.
 multiplySides('x = 2', '3'); // => '3*x = 6'
 ```
 
-### See Also`[divideSides](../d-2/divideSides.md)`, `[addSides](../a-1/addSides.md)`, `[subtractSides](../s-2/subtractSides.md)`
+## See Also
+
+[`divideSides`](../d-2/divideSides.md), [`addSides`](../a-1/addSides.md), [`subtractSides`](../s-2/subtractSides.md).

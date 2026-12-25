@@ -34,4 +34,6 @@ LaplaceTransform('exp(-2*t)', 't', 's'); // => '1/(s + 2)'
 LaplaceTransform('cos(k*t)', 't', 's'); // => 's/(k^2 + s^2)'
 ```
 
-### See Also`[InverseLaplaceTransform](../i-1/InverseLaplaceTransform.md)`, `[ilaplace](../i-1/ilaplace.md)`, `[BilateralLaplaceTransform](../b/BilateralLaplaceTransform.md)`
+## See Also
+
+[`InverseLaplaceTransform`](../i-1/InverseLaplaceTransform.md), [`ilaplace`](../i-1/ilaplace.md), [`BilateralLaplaceTransform`](../b/BilateralLaplaceTransform.md).

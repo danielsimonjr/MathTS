@@ -39,6 +39,6 @@ ApartSquareFree('(x^3 + 1)/((x^2 - 2)^2*x)'); // => '(1 - x/4)/(x^2 - 2) + (x/2 
 ApartSquareFree('(x^2 + 1)/(x*(x - 1)^2)'); // => '2/(x - 1)^2 + 1/x'
 ```
 
-### See Also
+## See Also
 
 [`FactorSquareFreeList`](../f-1/FactorSquareFreeList.md) lists the square-free factors of a polynomial, [`Factor`](../f-1/Factor.md) factors a polynomial fully, and [`FactorTermsList`](../f-1/FactorTermsList.md) pulls out the factors that do not depend on some variables.

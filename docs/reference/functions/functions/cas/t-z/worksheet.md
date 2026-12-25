@@ -32,6 +32,6 @@ worksheet().evaluate('f(x) := x^3; f(2)'); // => 8
 worksheet().evaluate('(x + 1)^2 → expand'); // => 'x^2 + 2*x + 1'
 ```
 
-### See Also
+## See Also
 
-`[symbolicEvaluate](../s-3/symbolicEvaluate.md)`, `SolveBlock`, `[vpa](vpa.md)`
+[`symbolicEvaluate`](../s-3/symbolicEvaluate.md), `SolveBlock`, [`vpa`](vpa.md)

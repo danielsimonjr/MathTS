@@ -31,6 +31,6 @@ Solve a linear recurrence (MATLAB-style name).
 solveRecurrence(['f(n+2) = f(n+1) + f(n)', 'f(0) = 0', 'f(1) = 1'], 'f').expression; // => 'sqrt(5)*(1/2 + sqrt(5)/2)^n/5 - sqrt(5)*(1/2 - sqrt(5)/2)^n/5'
 ```
 
-### See Also
+## See Also
 
-`[RSolve](../r/RSolve.md)`, `[RSolveValue](../r/RSolveValue.md)`, `[RecurrenceTable](../r/RecurrenceTable.md)`
+[`RSolve`](../r/RSolve.md), [`RSolveValue`](../r/RSolveValue.md), [`RecurrenceTable`](../r/RecurrenceTable.md)

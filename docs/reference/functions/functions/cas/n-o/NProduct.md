@@ -40,4 +40,6 @@ NProduct('1 + 1/k^2', 'k', 1, Infinity); // => 3.6760779103749783
 
 `NProduct('1 + 1/k^2', 'k', 1, Infinity)` is sinh(pi)/pi.
 
-### See Also`[NSum](NSum.md)`, `[symbolicProduct](../s-3/symbolicProduct.md)`, `[AsymptoticProduct](../a-1/AsymptoticProduct.md)`
+## See Also
+
+[`NSum`](NSum.md), [`symbolicProduct`](../s-3/symbolicProduct.md), [`AsymptoticProduct`](../a-1/AsymptoticProduct.md).

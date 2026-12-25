@@ -34,6 +34,6 @@ isolate('x^2 - 2 = 0', 'x'); // => 'x = sqrt(2)'
 isolate('2*x + 3 = 7', 'x'); // => 'x = 2'
 ```
 
-### See Also
+## See Also
 
-`solve`, `[Solve](../s-1/Solve.md)`, `[finverse](../f-2/finverse.md)`
+`solve`, [`Solve`](../s-1/Solve.md), [`finverse`](../f-2/finverse.md)

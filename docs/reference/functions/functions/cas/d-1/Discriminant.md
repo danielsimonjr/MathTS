@@ -35,4 +35,6 @@ The discriminant of a polynomial.
 Discriminant('x^3 + a*x + 1', 'x'); // => '-4*a^3 - 27'
 ```
 
-### See Also`[Resultant](../r/Resultant.md)`, `[Subresultants](../s-1/Subresultants.md)`, `[Roots](../r/Roots.md)`
+## See Also
+
+[`Resultant`](../r/Resultant.md), [`Subresultants`](../s-1/Subresultants.md), [`Roots`](../r/Roots.md).

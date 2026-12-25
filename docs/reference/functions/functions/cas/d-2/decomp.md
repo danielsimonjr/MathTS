@@ -34,4 +34,6 @@ Names for the repeated parts of an expression.
 decomp('sin(a + b)^2*(a + b)'); // => { expr: 't1*sin(t1)^2', definitions: [['t1', 'a + b']] }
 ```
 
-### See Also`[subexpr](../s-1/subexpr.md)`, `[Collect](../c-1/Collect.md)`, `[simplifyFraction](../s-1/simplifyFraction.md)`
+## See Also
+
+[`subexpr`](../s-1/subexpr.md), [`Collect`](../c-1/Collect.md), [`simplifyFraction`](../s-1/simplifyFraction.md).

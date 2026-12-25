@@ -33,4 +33,6 @@ DiscreteRatio('factorial(n)', 'n'); // => 'n + 1'
 DiscreteRatio('2^(n^2)', ['n', 2]); // => '4'
 ```
 
-### See Also`[DiscreteShift](DiscreteShift.md)`, `[DifferenceDelta](DifferenceDelta.md)`, `[FindLinearRecurrence](../f-1/FindLinearRecurrence.md)`
+## See Also
+
+[`DiscreteShift`](DiscreteShift.md), [`DifferenceDelta`](DifferenceDelta.md), [`FindLinearRecurrence`](../f-1/FindLinearRecurrence.md).

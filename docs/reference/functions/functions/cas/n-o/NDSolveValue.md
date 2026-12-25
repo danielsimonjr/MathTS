@@ -38,4 +38,6 @@ Numerical solutions of ordinary and evolution equations, as functions.
 NDSolveValue("y' = -2*y, y(0) = 1", 'y', ['x', 0, 1])(1); // => 0.1353352832382299
 ```
 
-### See Also`[NDSolve](NDSolve.md)`, `[DSolveValue](../d-1/DSolveValue.md)`, `[ParametricNDSolveValue](../p-q/ParametricNDSolveValue.md)`
+## See Also
+
+[`NDSolve`](NDSolve.md), [`DSolveValue`](../d-1/DSolveValue.md), [`ParametricNDSolveValue`](../p-q/ParametricNDSolveValue.md).

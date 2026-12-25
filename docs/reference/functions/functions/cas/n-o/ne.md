@@ -31,4 +31,6 @@ Elementwise inequality, or a symbolic relation.
 ne(1, 2); // => true
 ```
 
-### See Also`[eq](../e/eq.md)`, `[isequaln](../i-2/isequaln.md)`, `[ge](../g-h/ge.md)`
+## See Also
+
+[`eq`](../e/eq.md), [`isequaln`](../i-2/isequaln.md), [`ge`](../g-h/ge.md).

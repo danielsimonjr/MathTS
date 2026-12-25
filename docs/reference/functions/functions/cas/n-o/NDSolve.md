@@ -36,4 +36,6 @@ NDSolve(["y'' = -y", 'y(0) = 0', "y'(0) = 1"], 'y', ['x', 0, 10]).y(2); // => 0.
 NDSolve(["y'' = -y", 'y(0) = 0', "y'(0) = 1"], 'y', ['x', 0, 10]).y.derivative(2); // => -0.41614683651189066
 ```
 
-### See Also`[NDSolveValue](NDSolveValue.md)`, `[DSolve](../d-1/DSolve.md)`, `[ParametricNDSolve](../p-q/ParametricNDSolve.md)`
+## See Also
+
+[`NDSolveValue`](NDSolveValue.md), [`DSolve`](../d-1/DSolve.md), [`ParametricNDSolve`](../p-q/ParametricNDSolve.md).

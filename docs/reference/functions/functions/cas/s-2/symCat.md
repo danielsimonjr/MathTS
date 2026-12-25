@@ -32,4 +32,6 @@ symCat(1, [1, 2], [3, 4]); // => [[1, 2], [3, 4]]
 symCat(2, [1, 2], [3, 4]); // => [1, 2, 3, 4]
 ```
 
-### See Also`[symVertcat](../s-3/symVertcat.md)`, `[symReshape](../s-3/symReshape.md)`, `[symSort](../s-3/symSort.md)`
+## See Also
+
+[`symVertcat`](../s-3/symVertcat.md), [`symReshape`](../s-3/symReshape.md), [`symSort`](../s-3/symSort.md).

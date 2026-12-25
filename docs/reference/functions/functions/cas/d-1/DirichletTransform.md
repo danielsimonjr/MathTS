@@ -32,4 +32,6 @@ The Dirichlet series of an arithmetic function.
 DirichletTransform('eulerPhi(n)', 'n', 's'); // => 'zeta(s - 1)/zeta(s)'
 ```
 
-### See Also`[DirichletConvolve](DirichletConvolve.md)`, `[ZTransform](../t-z/ZTransform.md)`, `zeta`
+## See Also
+
+[`DirichletConvolve`](DirichletConvolve.md), [`ZTransform`](../t-z/ZTransform.md), `zeta.

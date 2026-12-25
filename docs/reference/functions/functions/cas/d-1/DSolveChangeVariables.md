@@ -33,4 +33,6 @@ Rewrite a differential equation in new variables.
 DSolveChangeVariables("x^2*y''(x) + x*y'(x) + y(x) = 0", 'y(x)', 'u(t)', 'x = exp(t)'); // => 'diff(u(t), t, 2) + u(t) == 0'
 ```
 
-### See Also`[DSolve](DSolve.md)`, `[IntegrateChangeVariables](../i-1/IntegrateChangeVariables.md)`, `[DSolveValue](DSolveValue.md)`
+## See Also
+
+[`DSolve`](DSolve.md), [`IntegrateChangeVariables`](../i-1/IntegrateChangeVariables.md), [`DSolveValue`](DSolveValue.md).

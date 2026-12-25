@@ -37,4 +37,6 @@ symTriu(
 ); // => [['0', 'b'], ['0', '0']]
 ```
 
-### See Also`[symTril](symTril.md)`, `[symDiag](../s-2/symDiag.md)`, `[symReshape](symReshape.md)`
+## See Also
+
+[`symTril`](symTril.md), [`symDiag`](../s-2/symDiag.md), [`symReshape`](symReshape.md).

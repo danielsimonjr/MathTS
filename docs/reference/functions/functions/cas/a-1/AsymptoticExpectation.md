@@ -36,6 +36,6 @@ AsymptoticExpectation('x^4', 'x', ['Poisson', 'm'], 'm', 'Infinity', { terms: 2 
 AsymptoticExpectation('1/(1 + x)', 'x', ['Exponential', 'r'], 'r', 'Infinity', { terms: 2 }); // => '1 - 1 / r'
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticProbability`](../a-1/AsymptoticProbability.md) expands the probability of an event, and [`AsymptoticIntegrate`](../a-1/AsymptoticIntegrate.md) expands an integral over a parameter.

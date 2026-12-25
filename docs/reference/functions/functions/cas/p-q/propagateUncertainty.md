@@ -32,6 +32,6 @@ The propagated uncertainty of a computation.
 propagateUncertainty('x/y', { x: 4, y: 2 }, { x: 0.2, y: 0.1 }).sigma; // => 0.14142135623730953
 ```
 
-### See Also
+## See Also
 
-`[computeUncertainty](../c-1/computeUncertainty.md)`, `[vpa](../t-z/vpa.md)`, `[worksheet](../t-z/worksheet.md)`
+[`computeUncertainty`](../c-1/computeUncertainty.md), [`vpa`](../t-z/vpa.md), [`worksheet`](../t-z/worksheet.md)

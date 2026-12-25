@@ -31,4 +31,6 @@ The cumulative convergents of a continued fraction.
 Convergents([3, 7, 15, 1]).map((f) => [f.numerator, f.denominator]); // => [[3n, 1n], [22n, 7n], [333n, 106n], [355n, 113n]]
 ```
 
-### See Also`[ContinuedFractionK](ContinuedFractionK.md)`, `[confrac](../c-2/confrac.md)`, `[continuedFraction](../../numbertheory/c-e/continuedFraction.md)`
+## See Also
+
+[`ContinuedFractionK`](ContinuedFractionK.md), [`confrac`](../c-2/confrac.md), [`continuedFraction`](../../numbertheory/c-e/continuedFraction.md).

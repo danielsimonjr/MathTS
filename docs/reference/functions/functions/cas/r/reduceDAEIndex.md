@@ -31,6 +31,6 @@ Lower the index of a DAE.
 reduceDAEIndex(['x1 - sin(x2) = 0', "x2' = u"], ['x1', 'x2']).index; // => 1
 ```
 
-### See Also
+## See Also
 
-`[isLowIndexDAE](../i-2/isLowIndexDAE.md)`, `[reduceDAEToODE](reduceDAEToODE.md)`, `[daeIncidenceMatrix](../d-1/daeIncidenceMatrix.md)`
+[`isLowIndexDAE`](../i-2/isLowIndexDAE.md), [`reduceDAEToODE`](reduceDAEToODE.md), [`daeIncidenceMatrix`](../d-1/daeIncidenceMatrix.md)

@@ -31,6 +31,6 @@ The inverse symbolic Fourier transform (MATLAB name).
 ifourier('2/(1 + w^2)', 'w', 't'); // => 'exp(-abs(t))'
 ```
 
-### See Also
+## See Also
 
-`[symbolicFourier](../s-3/symbolicFourier.md)`, `[InverseFourierTransform](InverseFourierTransform.md)`, `[sympref](../s-4/sympref.md)`
+[`symbolicFourier`](../s-3/symbolicFourier.md), [`InverseFourierTransform`](InverseFourierTransform.md), [`sympref`](../s-4/sympref.md)

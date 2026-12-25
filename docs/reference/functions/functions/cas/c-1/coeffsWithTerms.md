@@ -32,4 +32,6 @@ coeffsWithTerms('2*x^2 + 3*x', 'x').coeffs; // => ['3', '2']
 coeffsWithTerms('2*x^2 + 3*x', 'x').terms; // => ['x', 'x^2']
 ```
 
-### See Also`[coeffs](coeffs.md)`, `[MonomialList](../m/MonomialList.md)`, `[CoefficientRules](CoefficientRules.md)`
+## See Also
+
+[`coeffs`](coeffs.md), [`MonomialList`](../m/MonomialList.md), [`CoefficientRules`](CoefficientRules.md).

@@ -33,4 +33,6 @@ The convolution of two sequences over all integers.
 DiscreteConvolve('2^(-n)*UnitStep(n)', 'UnitStep(n)', 'n', 'm'); // => 'UnitStep(m)*(2 - 1/2^m)'
 ```
 
-### See Also`[UnilateralDiscreteConvolve](../t-z/UnilateralDiscreteConvolve.md)`, `[DiscreteShift](DiscreteShift.md)`, `[BilateralZTransform](../b/BilateralZTransform.md)`
+## See Also
+
+[`UnilateralDiscreteConvolve`](../t-z/UnilateralDiscreteConvolve.md), [`DiscreteShift`](DiscreteShift.md), [`BilateralZTransform`](../b/BilateralZTransform.md).

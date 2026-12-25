@@ -31,6 +31,6 @@ The distinct real roots as exact text (lowercase name).
 toRadicals('x^2 - 2'); // => ['-sqrt(2)', 'sqrt(2)']
 ```
 
-### See Also
+## See Also
 
-`[ToRadicals](ToRadicals.md)`, `[Roots](../r/Roots.md)`, `solve`
+[`ToRadicals`](ToRadicals.md), [`Roots`](../r/Roots.md), `solve`

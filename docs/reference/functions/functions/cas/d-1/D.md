@@ -36,4 +36,6 @@ D('x^2*y', [['x', 'y']]); // => ['2*x*y', 'x^2']
 D('x*y', 'x', { nonConstants: ['y'] }); // => 'diff(y, x)*x + y'
 ```
 
-### See Also`[Dt](Dt.md)`, `[casDerivative](../c-1/casDerivative.md)`, `[directionalDerivative](../d-2/directionalDerivative.md)`, `[hessian](../g-h/hessian.md)`, `[jacobian](../j-l/jacobian.md)`
+## See Also
+
+[`Dt`](Dt.md), [`casDerivative`](../c-1/casDerivative.md), [`directionalDerivative`](../d-2/directionalDerivative.md), [`hessian`](../g-h/hessian.md), [`jacobian`](../j-l/jacobian.md).

@@ -34,4 +34,6 @@ Coefficient('a*x^2 + b*x + c', 'x', 1); // => 'b'
 Coefficient('a*x^2 + b*x + c', 'x', 0); // => 'c'
 ```
 
-### See Also`[CoefficientList](CoefficientList.md)`, `[CoefficientRules](CoefficientRules.md)`, `[Exponent](../e/Exponent.md)`
+## See Also
+
+[`CoefficientList`](CoefficientList.md), [`CoefficientRules`](CoefficientRules.md), [`Exponent`](../e/Exponent.md).

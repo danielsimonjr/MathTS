@@ -33,4 +33,6 @@ NLineIntegrate(['x*y', 'y'], ['x', 'y'], { r: ['cos(t)', 't^2'], t: ['t', 0, 1] 
 NLineIntegrate(1, ['x', 'y'], { type: 'circle', radius: 1 }); // => 6.283185307179568
 ```
 
-### See Also`[LineIntegrate](../j-l/LineIntegrate.md)`, `[NSurfaceIntegrate](NSurfaceIntegrate.md)`, `[SurfaceIntegrate](../s-1/SurfaceIntegrate.md)`
+## See Also
+
+[`LineIntegrate`](../j-l/LineIntegrate.md), [`NSurfaceIntegrate`](NSurfaceIntegrate.md), [`SurfaceIntegrate`](../s-1/SurfaceIntegrate.md).

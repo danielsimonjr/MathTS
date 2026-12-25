@@ -32,6 +32,6 @@ ldivide(2, 6); // => 3
 ldivide([[2]], [[6]]); // => [[3]]
 ```
 
-### See Also
+## See Also
 
-`[mtimes](../m/mtimes.md)`, `[symLinsolve](../s-2/symLinsolve.md)`, `[colon](../c-1/colon.md)`
+[`mtimes`](../m/mtimes.md), [`symLinsolve`](../s-2/symLinsolve.md), [`colon`](../c-1/colon.md)

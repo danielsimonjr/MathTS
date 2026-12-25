@@ -40,6 +40,6 @@ AsymptoticEqual('(2 + sin(x))*x', 'x', 'x'); // => true
 AsymptoticEqual('x^2', 'x^3', 'x'); // => false
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticEquivalent`](../a-1/AsymptoticEquivalent.md) requires the quotient to go to 1, [`AsymptoticLessEqual`](../a-1/AsymptoticLessEqual.md) bounds `f` by `g`, and [`Limit`](../j-l/Limit.md) computes the limit of the quotient directly.

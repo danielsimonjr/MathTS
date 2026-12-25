@@ -40,6 +40,6 @@ AsymptoticEquivalent('2*x', 'x', 'x'); // => false
 AsymptoticEqual('2*x', 'x', 'x'); // => true
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticEqual`](../a-1/AsymptoticEqual.md) only requires the same order, and [`Limit`](../j-l/Limit.md) computes the limit of the quotient directly.

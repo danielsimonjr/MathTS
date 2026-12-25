@@ -32,4 +32,6 @@ globalExtrema('sin(x)', 'x').length; // => 2
 globalMaxima('sin(x)', 'x')[0].value; // => '1'
 ```
 
-### See Also`[globalMaxima](globalMaxima.md)`, `[globalMinima](globalMinima.md)`, `[localExtrema](../j-l/localExtrema.md)`
+## See Also
+
+[`globalMaxima`](globalMaxima.md), [`globalMinima`](globalMinima.md), [`localExtrema`](../j-l/localExtrema.md).

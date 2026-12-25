@@ -31,4 +31,6 @@ The denominator of a rational expression.
 denom('(x^2 + 1)/(x - 1)'); // => 'x - 1'
 ```
 
-### See Also`[numer](../n-o/numer.md)`, `[numden](../n-o/numden.md)`, `[simplifyFraction](../s-1/simplifyFraction.md)`
+## See Also
+
+[`numer`](../n-o/numer.md), [`numden`](../n-o/numden.md), [`simplifyFraction`](../s-1/simplifyFraction.md).

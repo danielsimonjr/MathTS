@@ -31,6 +31,6 @@ The principal exact roots of a periodic equation.
 solveExact('sin(x) = 1/2', 'x').period; // => '2*pi'
 ```
 
-### See Also
+## See Also
 
-`solve`, `[Solve](Solve.md)`, `[ToRadicals](../t-z/ToRadicals.md)`
+`solve`, [`Solve`](Solve.md), [`ToRadicals`](../t-z/ToRadicals.md)

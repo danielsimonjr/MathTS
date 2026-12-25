@@ -31,4 +31,6 @@ The numerator of a rational expression.
 numer('x^2/(x + 1)'); // => 'x^2'
 ```
 
-### See Also`[denom](../d-2/denom.md)`, `[numden](numden.md)`, `[partialFractionElements](../p-q/partialFractionElements.md)`
+## See Also
+
+[`denom`](../d-2/denom.md), [`numden`](numden.md), [`partialFractionElements`](../p-q/partialFractionElements.md).

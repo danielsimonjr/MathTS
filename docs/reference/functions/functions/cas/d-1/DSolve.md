@@ -35,4 +35,6 @@ DSolve("y'' + y = 0", 'y', 'x').solutions; // => [{ y: 'C1*cos(x) + C2*sin(x)' }
 DSolve(["y' = 2*x*y", 'y(0) = 3'], 'y', 'x').solutions; // => [{ y: '3*exp(x^2)' }]
 ```
 
-### See Also`[DSolveValue](DSolveValue.md)`, `[AsymptoticDSolveValue](../a-1/AsymptoticDSolveValue.md)`, `[NDSolve](../n-o/NDSolve.md)`, `[ParametricNDSolve](../p-q/ParametricNDSolve.md)`
+## See Also
+
+[`DSolveValue`](DSolveValue.md), [`AsymptoticDSolveValue`](../a-1/AsymptoticDSolveValue.md), [`NDSolve`](../n-o/NDSolve.md), [`ParametricNDSolve`](../p-q/ParametricNDSolve.md).

@@ -31,4 +31,6 @@ One partial derivative of an expression.
 partialDerivative('x^2*y', 'x', { x: 2, y: 3 }); // => 12.000000000641126
 ```
 
-### See Also`[D](../d-1/D.md)`, `[gradientSymbolic](../g-h/gradientSymbolic.md)`, `[directionalDerivative](../d-2/directionalDerivative.md)`
+## See Also
+
+[`D`](../d-1/D.md), [`gradientSymbolic`](../g-h/gradientSymbolic.md), [`directionalDerivative`](../d-2/directionalDerivative.md).

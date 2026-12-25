@@ -34,4 +34,6 @@ RootReduce('sqrt(2) + sqrt(3)').poly; // => [1, 0, -10, 0, 1]
 RootReduce('cos(2*pi/7)').poly; // => [-1, -4, 4, 8]
 ```
 
-### See Also`[RootApproximant](RootApproximant.md)`, `[ToRadicals](../t-z/ToRadicals.md)`, `[ToNumberField](../t-z/ToNumberField.md)`, `[IsolatingInterval](../i-1/IsolatingInterval.md)`
+## See Also
+
+[`RootApproximant`](RootApproximant.md), [`ToRadicals`](../t-z/ToRadicals.md), [`ToNumberField`](../t-z/ToNumberField.md), [`IsolatingInterval`](../i-1/IsolatingInterval.md).

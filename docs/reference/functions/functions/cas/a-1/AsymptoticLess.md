@@ -40,6 +40,6 @@ AsymptoticLess('x', 'x^2', 'x'); // => true
 AsymptoticLess('x^2', 'x', 'x'); // => false
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticLessEqual`](../a-1/AsymptoticLessEqual.md) allows the same order, and [`AsymptoticGreater`](../a-1/AsymptoticGreater.md) makes the symmetric claim about `g` and `f`.

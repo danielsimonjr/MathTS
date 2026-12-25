@@ -31,6 +31,6 @@ A closed-form product over an exact range.
 symbolicProd('k/(k+1)', 'k', 1, 'n'); // => '1 / (n + 1)'
 ```
 
-### See Also
+## See Also
 
-`[symprod](../s-4/symprod.md)`, `[symsum](../s-4/symsum.md)`, `[AsymptoticProduct](../a-1/AsymptoticProduct.md)`
+[`symprod`](../s-4/symprod.md), [`symsum`](../s-4/symsum.md), [`AsymptoticProduct`](../a-1/AsymptoticProduct.md)

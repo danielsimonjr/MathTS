@@ -33,4 +33,6 @@ The sine series of an expression on [0, pi].
 FourierSinSeries('1', 't', 2); // => '4*sin(t)/pi'
 ```
 
-### See Also`[FourierSinCoefficient](../f-1/FourierSinCoefficient.md)`, `[FourierCosSeries](../f-1/FourierCosSeries.md)`, `[FourierTrigSeries](FourierTrigSeries.md)`
+## See Also
+
+[`FourierSinCoefficient`](../f-1/FourierSinCoefficient.md), [`FourierCosSeries`](../f-1/FourierCosSeries.md), [`FourierTrigSeries`](FourierTrigSeries.md).

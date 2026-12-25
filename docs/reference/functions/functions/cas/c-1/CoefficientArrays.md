@@ -35,4 +35,6 @@ CoefficientArrays('2*x + 3*y + 1', ['x', 'y']); // => ['1', ['2', '3']]
 CoefficientArrays(['x + y + 1', 'x - y'], ['x', 'y']); // => [['1', '0'], [['1', '1'], ['1', '-1']]]
 ```
 
-### See Also`[CoefficientList](CoefficientList.md)`, `[Coefficient](Coefficient.md)`, `[equationsToMatrix](../e/equationsToMatrix.md)`
+## See Also
+
+[`CoefficientList`](CoefficientList.md), [`Coefficient`](Coefficient.md), [`equationsToMatrix`](../e/equationsToMatrix.md).

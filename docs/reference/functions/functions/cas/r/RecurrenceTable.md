@@ -36,4 +36,6 @@ The values of a recurrence over a range of indices.
 RecurrenceTable(['a(n+1) = 3*a(n)', 'a(1) = 7'], 'a', ['n', 1, 4]); // => [7, 21, 63, 189]
 ```
 
-### See Also`[RSolve](RSolve.md)`, `[RSolveValue](RSolveValue.md)`, `[LinearRecurrence](../j-l/LinearRecurrence.md)`
+## See Also
+
+[`RSolve`](RSolve.md), [`RSolveValue`](RSolveValue.md), [`LinearRecurrence`](../j-l/LinearRecurrence.md).

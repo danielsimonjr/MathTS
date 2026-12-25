@@ -34,9 +34,6 @@ assumeAlso('x', 'integer');
 clearAssumptions('x');
 ```
 
-```
+## See Also
 
-### See Also
-
-### See Also`[assume](../a-1/assume.md)`, `[getAssumptions](../g-h/getAssumptions.md)`, `[hasAssumption](../g-h/hasAssumption.md)`
-```
+[`assume`](../a-1/assume.md), [`getAssumptions`](../g-h/getAssumptions.md), [`hasAssumption`](../g-h/hasAssumption.md).

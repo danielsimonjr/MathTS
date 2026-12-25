@@ -32,4 +32,6 @@ The piecewise-defined function of conditions.
 piecewise(['x < 0', 'x >= 0'], ['-x', 'x'])({ x: -3 }); // => 3
 ```
 
-### See Also`[regionFunction](../r/regionFunction.md)`, `[isAlways](../i-2/isAlways.md)`, `[inDomain](../i-1/inDomain.md)`
+## See Also
+
+[`regionFunction`](../r/regionFunction.md), [`isAlways`](../i-2/isAlways.md), [`inDomain`](../i-1/inDomain.md).

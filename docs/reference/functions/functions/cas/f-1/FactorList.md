@@ -34,4 +34,6 @@ FactorList('2*x^2 - 2'); // => [['2', 1], ['x - 1', 1], ['x + 1', 1]]
 FactorList('x^2 + 1', { gaussianIntegers: true }); // => [['1', 1], ['x + i', 1], ['x - i', 1]]
 ```
 
-### See Also`[Factor](Factor.md)`, `[FactorSquareFreeList](FactorSquareFreeList.md)`, `[FactorTermsList](FactorTermsList.md)`
+## See Also
+
+[`Factor`](Factor.md), [`FactorSquareFreeList`](FactorSquareFreeList.md), [`FactorTermsList`](FactorTermsList.md).

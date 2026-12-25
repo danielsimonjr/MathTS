@@ -36,4 +36,6 @@ FromFiniteField(FiniteField(5, 'x^2 + 2').element([3, 4]), 't'); // => '4*t + 3'
 FromFiniteField(FiniteField(5, 'x^2 + 2').element(3)); // => 3
 ```
 
-### See Also`[ToFiniteField](../t-z/ToFiniteField.md)`, `[FiniteFieldIndex](../f-1/FiniteFieldIndex.md)`, `[FromFiniteFieldIndex](FromFiniteFieldIndex.md)`
+## See Also
+
+[`ToFiniteField`](../t-z/ToFiniteField.md), [`FiniteFieldIndex`](../f-1/FiniteFieldIndex.md), [`FromFiniteFieldIndex`](FromFiniteFieldIndex.md).

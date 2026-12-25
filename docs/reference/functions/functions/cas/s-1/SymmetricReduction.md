@@ -31,4 +31,6 @@ A polynomial as a symmetric part plus a remainder.
 SymmetricReduction('x^2 + y^2 + x*y', ['x', 'y']); // => ['(x + y)^2 - x*y', '0']
 ```
 
-### See Also`[SymmetricPolynomial](SymmetricPolynomial.md)`, `[Collect](../c-1/Collect.md)`, `[GroebnerBasis](../g-h/GroebnerBasis.md)`
+## See Also
+
+[`SymmetricPolynomial`](SymmetricPolynomial.md), [`Collect`](../c-1/Collect.md), [`GroebnerBasis`](../g-h/GroebnerBasis.md).

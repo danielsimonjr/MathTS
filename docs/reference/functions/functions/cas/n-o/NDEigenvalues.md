@@ -32,4 +32,6 @@ The first eigenvalues of a differential operator, numerically.
 NDEigenvalues("-u''(x) + x^2*u(x)", 'u(x)', ['x', -5, 5], 2); // => [0.9999999998398436, 2.999999992290182]
 ```
 
-### See Also`[NDEigensystem](NDEigensystem.md)`, `[DEigensystem](../d-1/DEigensystem.md)`, `[NDSolveValue](NDSolveValue.md)`
+## See Also
+
+[`NDEigensystem`](NDEigensystem.md), [`DEigensystem`](../d-1/DEigensystem.md), [`NDSolveValue`](NDSolveValue.md).

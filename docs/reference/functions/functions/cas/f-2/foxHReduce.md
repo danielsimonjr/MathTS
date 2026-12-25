@@ -31,4 +31,6 @@ An expression as a Fox H function.
 foxHReduce('besselK(0, x)', 'x').text; // => '1/2*FoxH([[], []], [[[0, 1], [0, 1]], []], x^2/4)'
 ```
 
-### See Also`[meijerGReduce](../m/meijerGReduce.md)`, `[symbolicIntegral](../s-3/symbolicIntegral.md)`, `[MellinTransform](../m/MellinTransform.md)`
+## See Also
+
+[`meijerGReduce`](../m/meijerGReduce.md), [`symbolicIntegral`](../s-3/symbolicIntegral.md), [`MellinTransform`](../m/MellinTransform.md).

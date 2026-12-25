@@ -33,6 +33,6 @@ systemsModelLinearity(
 ); // => 'inputAffine'
 ```
 
-### See Also
+## See Also
 
-`[nonlinearStateSpaceModel](../n-o/nonlinearStateSpaceModel.md)`, `[systemsModelVectorRelativeOrders](systemsModelVectorRelativeOrders.md)`, `[affineStateSpaceModel](../a-1/affineStateSpaceModel.md)`
+[`nonlinearStateSpaceModel`](../n-o/nonlinearStateSpaceModel.md), [`systemsModelVectorRelativeOrders`](systemsModelVectorRelativeOrders.md), [`affineStateSpaceModel`](../a-1/affineStateSpaceModel.md)

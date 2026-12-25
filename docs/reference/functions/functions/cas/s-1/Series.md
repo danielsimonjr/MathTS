@@ -35,4 +35,6 @@ Series('1/sin(x)', ['x', 0, 3]).toString(); // => '1/x + x/6 + 7*x^3/360 + O(x^4
 Series('sqrt(x)*exp(x)', ['x', 0, 2]).normal(); // => 'sqrt(x) + x^(3/2)'
 ```
 
-### See Also`[SeriesCoefficient](SeriesCoefficient.md)`, `[SeriesNormal](SeriesNormal.md)`, `[BigO](../b/BigO.md)`, `[ComposeSeries](../c-1/ComposeSeries.md)`
+## See Also
+
+[`SeriesCoefficient`](SeriesCoefficient.md), [`SeriesNormal`](SeriesNormal.md), [`BigO`](../b/BigO.md), [`ComposeSeries`](../c-1/ComposeSeries.md).

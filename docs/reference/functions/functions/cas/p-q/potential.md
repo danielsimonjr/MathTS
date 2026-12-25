@@ -31,6 +31,6 @@ The scalar potential of a gradient field.
 potential(['y', 'x'], ['x', 'y']); // => 'x * y'
 ```
 
-### See Also
+## See Also
 
-`[vectorPotential](../t-z/vectorPotential.md)`, `[gradientSymbolic](../g-h/gradientSymbolic.md)`, `[LineIntegrate](../j-l/LineIntegrate.md)`
+[`vectorPotential`](../t-z/vectorPotential.md), [`gradientSymbolic`](../g-h/gradientSymbolic.md), [`LineIntegrate`](../j-l/LineIntegrate.md)

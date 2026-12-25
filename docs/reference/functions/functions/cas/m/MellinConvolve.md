@@ -33,4 +33,6 @@ The Mellin convolution of two expressions.
 MellinConvolve('exp(-x)', 'exp(-2*x)', 'x', 'y'); // => '2*besselK(0, 2*sqrt(y)*sqrt(2))'
 ```
 
-### See Also`[MellinTransform](MellinTransform.md)`, `[InverseMellinTransform](../i-1/InverseMellinTransform.md)`, `[UnilateralConvolve](../t-z/UnilateralConvolve.md)`
+## See Also
+
+[`MellinTransform`](MellinTransform.md), [`InverseMellinTransform`](../i-1/InverseMellinTransform.md), [`UnilateralConvolve`](../t-z/UnilateralConvolve.md).

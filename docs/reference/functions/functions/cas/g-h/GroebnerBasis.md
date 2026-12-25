@@ -33,4 +33,6 @@ The reduced Gröbner basis of a polynomial ideal.
 GroebnerBasis(['x^2 - y', 'y - 1'], ['x', 'y']); // => ['x^2 - 1', 'y - 1']
 ```
 
-### See Also`[Eliminate](../e/Eliminate.md)`, `[PolynomialReduce](../p-q/PolynomialReduce.md)`, `[Solve](../s-1/Solve.md)`
+## See Also
+
+[`Eliminate`](../e/Eliminate.md), [`PolynomialReduce`](../p-q/PolynomialReduce.md), [`Solve`](../s-1/Solve.md).

@@ -31,4 +31,6 @@ The incidence matrix of a DAE.
 daeIncidenceMatrix(['x1 - sin(x2) = 0', "x2' = u"], ['x1', 'x2']); // => [[1, 1], [0, 1]]
 ```
 
-### See Also`[reduceDAEIndex](../r/reduceDAEIndex.md)`, `[isLowIndexDAE](../i-2/isLowIndexDAE.md)`, `[daeFunction](daeFunction.md)`
+## See Also
+
+[`reduceDAEIndex`](../r/reduceDAEIndex.md), [`isLowIndexDAE`](../i-2/isLowIndexDAE.md), [`daeFunction`](daeFunction.md).

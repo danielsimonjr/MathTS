@@ -40,4 +40,6 @@ DiscreteLimit('(-1)^n', 'n'); // => 'Indeterminate'
 DiscreteLimit('sin(pi*n)', 'n'); // => '0'
 ```
 
-### See Also`[Limit](../j-l/Limit.md)`, `[DiscreteMaxLimit](DiscreteMaxLimit.md)`, `[DiscreteMinLimit](DiscreteMinLimit.md)`, `NLimit`
+## See Also
+
+[`Limit`](../j-l/Limit.md), [`DiscreteMaxLimit`](DiscreteMaxLimit.md), [`DiscreteMinLimit`](DiscreteMinLimit.md), `NLimit.

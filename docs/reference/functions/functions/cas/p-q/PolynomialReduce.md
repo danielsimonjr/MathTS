@@ -32,4 +32,6 @@ Divide a polynomial by a list of divisors.
 PolynomialReduce('x^2 + y^2', ['x - y', 'y + a'], ['x', 'y']); // => [['x + y', '2*y - 2*a'], '2*a^2']
 ```
 
-### See Also`[PolynomialReduction](PolynomialReduction.md)`, `[GroebnerBasis](../g-h/GroebnerBasis.md)`, `polynomialReduce`
+## See Also
+
+[`PolynomialReduction`](PolynomialReduction.md), [`GroebnerBasis`](../g-h/GroebnerBasis.md), `polynomialReduce.

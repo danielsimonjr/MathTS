@@ -33,4 +33,6 @@ The inverse Hankel transform.
 InverseHankelTransform('1/(s^2 + 1)^(3/2)', 's', 'r'); // => 'exp(-r)'
 ```
 
-### See Also`[HankelTransform](../g-h/HankelTransform.md)`, `[FourierTransform](../f-2/FourierTransform.md)`, `[MellinTransform](../m/MellinTransform.md)`
+## See Also
+
+[`HankelTransform`](../g-h/HankelTransform.md), [`FourierTransform`](../f-2/FourierTransform.md), [`MellinTransform`](../m/MellinTransform.md).

@@ -32,6 +32,6 @@ symbolicProduct('k', 'k', 1, 5); // => 120
 symbolicProduct('2*k', 'k', 1, 4); // => 384
 ```
 
-### See Also
+## See Also
 
-`[symbolicSum](symbolicSum.md)`, `[symprod](../s-4/symprod.md)`, `[NProduct](../n-o/NProduct.md)`
+[`symbolicSum`](symbolicSum.md), [`symprod`](../s-4/symprod.md), [`NProduct`](../n-o/NProduct.md)

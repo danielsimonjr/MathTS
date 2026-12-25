@@ -33,4 +33,6 @@ Factor an expression (CAS batch entry).
 casFactor('x^2 - y^2'); // => '(x - y)*(x + y)'
 ```
 
-### See Also`[Factor](../f-1/Factor.md)`, `[casExpand](casExpand.md)`, `[casSimplify](casSimplify.md)`
+## See Also
+
+[`Factor`](../f-1/Factor.md), [`casExpand`](casExpand.md), [`casSimplify`](casSimplify.md).

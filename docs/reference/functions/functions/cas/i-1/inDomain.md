@@ -32,6 +32,6 @@ inDomain(1, 'Integers'); // => true
 inDomain(0.5, 'Integers'); // => false
 ```
 
-### See Also
+## See Also
 
-`[notElement](../n-o/notElement.md)`, `[symIn](../s-2/symIn.md)`, `[Exists](../e/Exists.md)`
+[`notElement`](../n-o/notElement.md), [`symIn`](../s-2/symIn.md), [`Exists`](../e/Exists.md)

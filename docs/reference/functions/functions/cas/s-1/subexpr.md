@@ -31,6 +31,6 @@ The shared sub-expression of an expression.
 subexpr('sin(a + b)^2*(a + b)'); // => { expression: 'sin(sigma)^2*sigma', subexpression: 'a + b', symbol: 'sigma', replacements: [{ symbol: 'sigma', expression: 'a + b' }] }
 ```
 
-### See Also
+## See Also
 
-`[decomp](../d-2/decomp.md)`, `[Collect](../c-1/Collect.md)`, `[simplifyFraction](simplifyFraction.md)`
+[`decomp`](../d-2/decomp.md), [`Collect`](../c-1/Collect.md), [`simplifyFraction`](simplifyFraction.md)

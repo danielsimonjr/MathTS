@@ -32,4 +32,6 @@ The solvable blocks of a system.
 findDecoupledBlocks(['x1', 'x2'], ['x1', 'x2']); // => { equationBlocks: [[0], [1]], variableBlocks: [[0], [1]] }
 ```
 
-### See Also`[equationsToMatrix](../e/equationsToMatrix.md)`, `[symLinsolve](../s-2/symLinsolve.md)`, `[Solve](../s-1/Solve.md)`
+## See Also
+
+[`equationsToMatrix`](../e/equationsToMatrix.md), [`symLinsolve`](../s-2/symLinsolve.md), [`Solve`](../s-1/Solve.md).

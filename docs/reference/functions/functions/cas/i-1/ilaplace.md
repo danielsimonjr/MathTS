@@ -32,6 +32,6 @@ ilaplace('1/(s + 2)', 's', 't'); // => 'exp(-2*t)'
 ilaplace('1/s^2', 's', 't'); // => 't'
 ```
 
-### See Also
+## See Also
 
-`[laplace](../j-l/laplace.md)`, `[LaplaceTransform](../j-l/LaplaceTransform.md)`, `[InverseLaplaceTransform](InverseLaplaceTransform.md)`
+[`laplace`](../j-l/laplace.md), [`LaplaceTransform`](../j-l/LaplaceTransform.md), [`InverseLaplaceTransform`](InverseLaplaceTransform.md)

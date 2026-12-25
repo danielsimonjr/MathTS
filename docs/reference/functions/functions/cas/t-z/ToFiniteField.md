@@ -35,4 +35,6 @@ ToFiniteField('1/2', FiniteField(7, 2)).toString(); // => '4'
 ToFiniteField('t^2 + 3*t', FiniteField(7, 2), 't').toString(); // => '2*g + 4'
 ```
 
-### See Also`[FromFiniteField](../f-2/FromFiniteField.md)`, `[FiniteFieldIndex](../f-1/FiniteFieldIndex.md)`, `[FrobeniusAutomorphism](../f-2/FrobeniusAutomorphism.md)`
+## See Also
+
+[`FromFiniteField`](../f-2/FromFiniteField.md), [`FiniteFieldIndex`](../f-1/FiniteFieldIndex.md), [`FrobeniusAutomorphism`](../f-2/FrobeniusAutomorphism.md).

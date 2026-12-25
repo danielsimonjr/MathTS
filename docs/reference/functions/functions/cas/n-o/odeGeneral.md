@@ -33,4 +33,6 @@ The solution points of a first-order scalar equation.
 odeGeneral('-y', 'y', 't', 0, 1, 1).length; // => 101
 ```
 
-### See Also`[odeFunction](odeFunction.md)`, `[NDSolveValue](NDSolveValue.md)`, `[solveRecurrence](../s-1/solveRecurrence.md)`
+## See Also
+
+[`odeFunction`](odeFunction.md), [`NDSolveValue`](NDSolveValue.md), [`solveRecurrence`](../s-1/solveRecurrence.md).

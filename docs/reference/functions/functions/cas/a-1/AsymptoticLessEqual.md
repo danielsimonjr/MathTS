@@ -39,6 +39,6 @@ AsymptoticLessEqual('x^2*exp(x)', 'exp(x)', 'x'); // => false
 AsymptoticGreaterEqual('x^2*exp(x)', 'exp(x)', 'x'); // => true
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticLess`](../a-1/AsymptoticLess.md) is the strict version, and [`AsymptoticGreaterEqual`](../a-1/AsymptoticGreaterEqual.md) makes the symmetric claim about `g` and `f`.

@@ -34,6 +34,6 @@ logical(1); // => true
 logical('x > 0'); // => true
 ```
 
-### See Also
+## See Also
 
-`[all](../a-1/all.md)`, `[any](../a-1/any.md)`, `[isAlways](../i-2/isAlways.md)`
+[`all`](../a-1/all.md), [`any`](../a-1/any.md), [`isAlways`](../i-2/isAlways.md)

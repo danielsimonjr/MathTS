@@ -32,4 +32,6 @@ The leading term and growth order of an expression.
 asymptotic('(x^2 + 1) / x', 'x', Infinity); // => { leadingTerm: '1*x', order: 1, coefficient: 1 }
 ```
 
-### See Also`[AsymptoticSum](../a-1/AsymptoticSum.md)`, `[AsymptoticIntegrate](../a-1/AsymptoticIntegrate.md)`, `series`, `[taylor](../t-z/taylor.md)`
+## See Also
+
+[`AsymptoticSum`](../a-1/AsymptoticSum.md), [`AsymptoticIntegrate`](../a-1/AsymptoticIntegrate.md), `series`, [`taylor`](../t-z/taylor.md).

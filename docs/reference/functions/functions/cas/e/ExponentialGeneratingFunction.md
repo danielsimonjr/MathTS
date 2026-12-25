@@ -33,4 +33,6 @@ ExponentialGeneratingFunction('1', 'n', 'x'); // => 'exp(x)'
 ExponentialGeneratingFunction('factorial(n)', 'n', 'x'); // => '1/(1 - x)'
 ```
 
-### See Also`[GeneratingFunction](../g-h/GeneratingFunction.md)`, `[FindGeneratingFunction](../f-1/FindGeneratingFunction.md)`, `[symbolicSum](../s-3/symbolicSum.md)`
+## See Also
+
+[`GeneratingFunction`](../g-h/GeneratingFunction.md), [`FindGeneratingFunction`](../f-1/FindGeneratingFunction.md), [`symbolicSum`](../s-3/symbolicSum.md).

@@ -32,4 +32,6 @@ The subresultant polynomial remainder sequence of two polynomials.
 SubresultantPolynomialRemainders('x^3 - 1', 'x^2 - 1', 'x'); // => ['x^3 - 1', 'x^2 - 1', 'x - 1']
 ```
 
-### See Also`[Subresultants](Subresultants.md)`, `[SubresultantPolynomials](SubresultantPolynomials.md)`, `[PolynomialGCD](../p-q/PolynomialGCD.md)`
+## See Also
+
+[`Subresultants`](Subresultants.md), [`SubresultantPolynomials`](SubresultantPolynomials.md), [`PolynomialGCD`](../p-q/PolynomialGCD.md).

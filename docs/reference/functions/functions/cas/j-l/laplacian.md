@@ -34,6 +34,6 @@ laplacian('x^2 + y^2', ['x', 'y']); // => '4'
 laplacian('exp(x)', ['x']); // => 'exp(x)'
 ```
 
-### See Also
+## See Also
 
-`[divergence](../d-2/divergence.md)`, `[gradientSymbolic](../g-h/gradientSymbolic.md)`, `[hessian](../g-h/hessian.md)`
+[`divergence`](../d-2/divergence.md), [`gradientSymbolic`](../g-h/gradientSymbolic.md), [`hessian`](../g-h/hessian.md)

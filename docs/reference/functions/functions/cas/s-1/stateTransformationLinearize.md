@@ -32,6 +32,6 @@ stateTransformationLinearize(affineStateSpaceModel({ a: ['x'], b: [['1']], c: ['
   .coordinates; // => ['x']
 ```
 
-### See Also
+## See Also
 
-`[feedbackLinearize](../f-2/feedbackLinearize.md)`, `[carlemanLinearize](../c-1/carlemanLinearize.md)`, `[affineStateSpaceModel](../a-1/affineStateSpaceModel.md)`
+[`feedbackLinearize`](../f-2/feedbackLinearize.md), [`carlemanLinearize`](../c-1/carlemanLinearize.md), [`affineStateSpaceModel`](../a-1/affineStateSpaceModel.md)

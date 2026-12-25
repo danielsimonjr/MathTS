@@ -33,4 +33,6 @@ The bilateral z-transform over all integers.
 BilateralZTransform('(1/2)^abs(n)', 'n', 'z'); // => { expression: '-3*z/(2*z^2 - 5*z + 2)', inner: '1/2', outer: '2' }
 ```
 
-### See Also`[InverseBilateralZTransform](../i-1/InverseBilateralZTransform.md)`, `[ZTransform](../t-z/ZTransform.md)`, `[ztrans](../t-z/ztrans.md)`
+## See Also
+
+[`InverseBilateralZTransform`](../i-1/InverseBilateralZTransform.md), [`ZTransform`](../t-z/ZTransform.md), [`ztrans`](../t-z/ztrans.md).

@@ -32,6 +32,6 @@ A function of matrix variables.
 symfunmatrix(symmatrix('A', 2).det(), [symmatrix('A', 2)]);
 ```
 
-### See Also
+## See Also
 
-`[symfunmatrix2symfun](../s-4/symfunmatrix2symfun.md)`, `symmatrix`, `[symfun](symfun.md)`
+[`symfunmatrix2symfun`](../s-4/symfunmatrix2symfun.md), `symmatrix`, [`symfun`](symfun.md)

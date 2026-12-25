@@ -35,4 +35,6 @@ The left side of the Euler–Lagrange equation.
 functionalDerivative('m*diff(x(t), t)^2/2 - k*x(t)^2/2', 'x(t)'); // => '-m * diff(x(t), t, 2) - k * x(t)'
 ```
 
-### See Also`[Dt](../d-1/Dt.md)`, `[daeFunction](../d-1/daeFunction.md)`, `[D](../d-1/D.md)`
+## See Also
+
+[`Dt`](../d-1/Dt.md), [`daeFunction`](../d-1/daeFunction.md), [`D`](../d-1/D.md).

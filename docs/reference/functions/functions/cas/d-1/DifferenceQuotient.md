@@ -32,4 +32,6 @@ The difference quotient of an expression.
 DifferenceQuotient('(x^2 - 1)/2', 'x'); // => 'h/2 + x'
 ```
 
-### See Also`[DifferenceDelta](DifferenceDelta.md)`, `[D](D.md)`, `limit`
+## See Also
+
+[`DifferenceDelta`](DifferenceDelta.md), [`D`](D.md), `limit.

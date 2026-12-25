@@ -33,6 +33,6 @@ systemsModelVectorRelativeOrders(
 ); // => [2]
 ```
 
-### See Also
+## See Also
 
-`[feedbackLinearize](../f-2/feedbackLinearize.md)`, `[asymptoticOutputTracker](../a-2/asymptoticOutputTracker.md)`, `[systemsModelLinearity](systemsModelLinearity.md)`
+[`feedbackLinearize`](../f-2/feedbackLinearize.md), [`asymptoticOutputTracker`](../a-2/asymptoticOutputTracker.md), [`systemsModelLinearity`](systemsModelLinearity.md)

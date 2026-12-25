@@ -34,6 +34,6 @@ Infinity-ness of numeric entries.
 isinf(Infinity); // => true
 ```
 
-### See Also
+## See Also
 
-`[isfinite](isfinite.md)`, `[isnan](isnan.md)`, `[logical](../j-l/logical.md)`
+[`isfinite`](isfinite.md), [`isnan`](isnan.md), [`logical`](../j-l/logical.md)

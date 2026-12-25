@@ -33,4 +33,6 @@ Whether an entry passes a test.
 any([false, true]); // => true
 ```
 
-### See Also`[all](all.md)`, `[symMax](../s-2/symMax.md)`, `[symMin](../s-3/symMin.md)`
+## See Also
+
+[`all`](all.md), [`symMax`](../s-2/symMax.md), [`symMin`](../s-3/symMin.md).

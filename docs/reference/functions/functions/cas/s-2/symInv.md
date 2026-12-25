@@ -35,4 +35,6 @@ symInv([
 ]); // => [['1/2', '0'], ['0', '1/4']]
 ```
 
-### See Also`[symDet](symDet.md)`, `[adjoint](../a-1/adjoint.md)`, `[symPinv](../s-3/symPinv.md)`
+## See Also
+
+[`symDet`](symDet.md), [`adjoint`](../a-1/adjoint.md), [`symPinv`](../s-3/symPinv.md).

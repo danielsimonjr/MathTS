@@ -34,4 +34,6 @@ Exact solutions of ordinary differential equations (MATLAB name).
 dsolve("y' = -y", { variable: 't' }).solutions; // => [{ y: 'C1*exp(-t)' }]
 ```
 
-### See Also`[DSolve](../d-1/DSolve.md)`, `[DSolveValue](../d-1/DSolveValue.md)`, `[odeToVectorField](../n-o/odeToVectorField.md)`
+## See Also
+
+[`DSolve`](../d-1/DSolve.md), [`DSolveValue`](../d-1/DSolveValue.md), [`odeToVectorField`](../n-o/odeToVectorField.md).

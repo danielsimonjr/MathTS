@@ -32,6 +32,6 @@ True when f grows at least as fast as g, f = Ω(g).
 AsymptoticGreaterEqual('x^2', '5*x^2 + x', 'x'); // => true
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticGreater`](../a-1/AsymptoticGreater.md) is the strict version, and [`AsymptoticLessEqual`](../a-1/AsymptoticLessEqual.md) makes the symmetric claim about `g` and `f`.

@@ -33,4 +33,6 @@ The Radon transform of a plane function.
 RadonTransform('exp(-x^2 - y^2)', ['x', 'y'], ['p', 'phi']); // => 'sqrt(pi)*exp(-p^2)'
 ```
 
-### See Also`[InverseRadonTransform](../i-1/InverseRadonTransform.md)`, `[FourierTransform](../f-2/FourierTransform.md)`, `[htrans](../g-h/htrans.md)`
+## See Also
+
+[`InverseRadonTransform`](../i-1/InverseRadonTransform.md), [`FourierTransform`](../f-2/FourierTransform.md), [`htrans`](../g-h/htrans.md).

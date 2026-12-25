@@ -30,6 +30,6 @@ Evaluate the steps of a symbolic worksheet.
 symbolicEvaluate('x^2 + x'); // => '(x)*(x + 1)'
 ```
 
-### See Also
+## See Also
 
-`[worksheet](../t-z/worksheet.md)`, `[casSimplify](../c-1/casSimplify.md)`, `[casDerivative](../c-1/casDerivative.md)`
+[`worksheet`](../t-z/worksheet.md), [`casSimplify`](../c-1/casSimplify.md), [`casDerivative`](../c-1/casDerivative.md)

@@ -44,4 +44,6 @@ symSqrtm([
 ]); // => [['sqrt(a)', '1/(2*sqrt(a))'], ['0', 'sqrt(a)']]
 ```
 
-### See Also`[symFunm](../s-2/symFunm.md)`, `[symExpm](../s-2/symExpm.md)`, `[symNthroot](symNthroot.md)`
+## See Also
+
+[`symFunm`](../s-2/symFunm.md), [`symExpm`](../s-2/symExpm.md), [`symNthroot`](symNthroot.md).

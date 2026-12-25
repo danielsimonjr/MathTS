@@ -32,4 +32,6 @@ The principal subresultant coefficients of two polynomials.
 Subresultants('a*x^2 + b*x + c', '2*a*x + b', 'x'); // => ['4*a^2*c - a*b^2', '2*a']
 ```
 
-### See Also`[Resultant](../r/Resultant.md)`, `[SubresultantPolynomials](SubresultantPolynomials.md)`, `[Discriminant](../d-1/Discriminant.md)`
+## See Also
+
+[`Resultant`](../r/Resultant.md), [`SubresultantPolynomials`](SubresultantPolynomials.md), [`Discriminant`](../d-1/Discriminant.md).

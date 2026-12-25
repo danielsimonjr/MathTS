@@ -32,4 +32,6 @@ The square-free factors of a polynomial with their exponents.
 FactorSquareFreeList('2*(x + 1)*(x + 2)*(x^2 - 5)^3'); // => [['2', 1], ['x^2 + 3*x + 2', 1], ['x^2 - 5', 3]]
 ```
 
-### See Also`[FactorSquareFree](FactorSquareFree.md)`, `[ApartSquareFree](../a-1/ApartSquareFree.md)`, `[FactorList](FactorList.md)`
+## See Also
+
+[`FactorSquareFree`](FactorSquareFree.md), [`ApartSquareFree`](../a-1/ApartSquareFree.md), [`FactorList`](FactorList.md).

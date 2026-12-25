@@ -33,4 +33,6 @@ Quotient and remainder of polynomial division.
 PolynomialQuotientRemainder('x^3', 'x + a', 'x'); // => ['-a*x + a^2 + x^2', '-a^3']
 ```
 
-### See Also`[PolynomialGCD](PolynomialGCD.md)`, `[PolynomialMod](PolynomialMod.md)`, `[PolynomialReduce](PolynomialReduce.md)`
+## See Also
+
+[`PolynomialGCD`](PolynomialGCD.md), [`PolynomialMod`](PolynomialMod.md), [`PolynomialReduce`](PolynomialReduce.md).

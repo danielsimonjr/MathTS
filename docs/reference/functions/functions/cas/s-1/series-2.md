@@ -37,6 +37,6 @@ series('exp(x)', 'x'); // => '1 + x + x^2/2 + x^3/6 + x^4/24 + x^5/120'
 series('1/(1 - x)', 'x', 0, 3, { exact: true }); // => '1 + x + x^2 + x^3'
 ```
 
-### See Also
+## See Also
 
-`[Series](Series.md)`, `[taylor](../t-z/taylor.md)`, `[SeriesCoefficient](SeriesCoefficient.md)`
+[`Series`](Series.md), [`taylor`](../t-z/taylor.md), [`SeriesCoefficient`](SeriesCoefficient.md)

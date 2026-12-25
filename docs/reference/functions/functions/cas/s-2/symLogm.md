@@ -34,4 +34,6 @@ symLogm([
 ]); // => [['log(4)', '0'], ['0', 'log(16)']]
 ```
 
-### See Also`[symExpm](symExpm.md)`, `[symFunm](symFunm.md)`, `[logm](../j-l/logm.md)`
+## See Also
+
+[`symExpm`](symExpm.md), [`symFunm`](symFunm.md), [`logm`](../j-l/logm.md).

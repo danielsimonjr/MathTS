@@ -32,4 +32,6 @@ The square-free factorization of a polynomial as a product.
 FactorSquareFree('x^5*(x + 1)^2'); // => '(x + 1)^2*x^5'
 ```
 
-### See Also`[FactorSquareFreeList](FactorSquareFreeList.md)`, `[Factor](Factor.md)`, `[FactorList](FactorList.md)`
+## See Also
+
+[`FactorSquareFreeList`](FactorSquareFreeList.md), [`Factor`](Factor.md), [`FactorList`](FactorList.md).

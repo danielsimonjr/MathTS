@@ -33,4 +33,6 @@ UnitStep(0); // => 1
 UnitStep(-2, 3); // => 0
 ```
 
-### See Also`[DiscreteDelta](../d-1/DiscreteDelta.md)`, `KroneckerDelta`, `[heaviside](../../../arithmetic/ufuncs/f-n/heaviside.md)`
+## See Also
+
+[`DiscreteDelta`](../d-1/DiscreteDelta.md), `KroneckerDelta`, [`heaviside`](../../../arithmetic/ufuncs/f-n/heaviside.md).

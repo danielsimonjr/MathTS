@@ -31,4 +31,6 @@ The local extreme points of a function.
 localExtrema('x^3 - 3*x', 'x').length; // => 2
 ```
 
-### See Also`[localMaxima](localMaxima.md)`, `[localMinima](localMinima.md)`, `[globalExtrema](../g-h/globalExtrema.md)`
+## See Also
+
+[`localMaxima`](localMaxima.md), [`localMinima`](localMinima.md), [`globalExtrema`](../g-h/globalExtrema.md).

@@ -34,4 +34,6 @@ NSolve('x^2 = 2', 'x'); // => [{ x: -1.4142135623730951 }, { x: 1.41421356237309
 NSolve(['x + y = 3', 'x*y = 2'], ['x', 'y']); // => [{ x: 2, y: 1 }, { x: 1, y: 2 }]
 ```
 
-### See Also`[NSolveValues](NSolveValues.md)`, `[NRoots](NRoots.md)`, `[Solve](../s-1/Solve.md)`
+## See Also
+
+[`NSolveValues`](NSolveValues.md), [`NRoots`](NRoots.md), [`Solve`](../s-1/Solve.md).

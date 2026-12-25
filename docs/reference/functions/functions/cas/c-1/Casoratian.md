@@ -34,4 +34,6 @@ Casoratian(['2^n', '3^n'], 'n'); // => '6^n'
 Casoratian('a(n+2) = a(n+1) + a(n)', 'a', 'n'); // => '(-1)^n'
 ```
 
-### See Also`[RSolve](../r/RSolve.md)`, `[RSolveValue](../r/RSolveValue.md)`, `[FindLinearRecurrence](../f-1/FindLinearRecurrence.md)`
+## See Also
+
+[`RSolve`](../r/RSolve.md), [`RSolveValue`](../r/RSolveValue.md), [`FindLinearRecurrence`](../f-1/FindLinearRecurrence.md).

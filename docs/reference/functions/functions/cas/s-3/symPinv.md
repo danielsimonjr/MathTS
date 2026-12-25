@@ -31,4 +31,6 @@ The Moore-Penrose inverse of a symbolic matrix.
 symPinv([['a'], ['b']]); // => [['a/(a^2 + b^2)', 'b/(a^2 + b^2)']]
 ```
 
-### See Also`[symInv](../s-2/symInv.md)`, `[symRref](symRref.md)`, `[symRank](symRank.md)`
+## See Also
+
+[`symInv`](../s-2/symInv.md), [`symRref`](symRref.md), [`symRank`](symRank.md).

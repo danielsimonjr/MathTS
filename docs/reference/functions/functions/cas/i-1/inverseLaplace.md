@@ -31,6 +31,6 @@ The inverse Laplace transform (lowercase name).
 inverseLaplace('1/(s + 1)', 's', 't'); // => 'exp(-1*t)'
 ```
 
-### See Also
+## See Also
 
-`inverseLaplaceTransform`, `[ilaplace](ilaplace.md)`, `[InverseLaplaceTransform](InverseLaplaceTransform.md)`
+`inverseLaplaceTransform`, [`ilaplace`](ilaplace.md), [`InverseLaplaceTransform`](InverseLaplaceTransform.md)

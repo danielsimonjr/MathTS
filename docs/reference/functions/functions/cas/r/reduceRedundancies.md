@@ -35,6 +35,6 @@ reduceRedundancies(['x - x = 0'], ['x']).equations; // => []
 
 Contradictory equations throw: `reduceRedundancies(['x = 1', 'x = 2'], ['x'])` raises "the equations contradict each other".
 
-### See Also
+## See Also
 
-`[reduceDifferentialOrder](reduceDifferentialOrder.md)`, `[Solve](../s-1/Solve.md)`, `EquationsToMatrix`
+[`reduceDifferentialOrder`](reduceDifferentialOrder.md), [`Solve`](../s-1/Solve.md), `EquationsToMatrix`

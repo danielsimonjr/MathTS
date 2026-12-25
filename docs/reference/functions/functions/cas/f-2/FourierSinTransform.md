@@ -33,4 +33,6 @@ The Fourier sine transform of an expression.
 FourierSinTransform('exp(-t)*unitStep(t)', 't', 'w'); // => 'w*sqrt(2)/((w^2 + 1)*sqrt(pi))'
 ```
 
-### See Also`[FourierTransform](FourierTransform.md)`, `[FourierCosTransform](../f-1/FourierCosTransform.md)`, `[InverseFourierSinTransform](../i-1/InverseFourierSinTransform.md)`
+## See Also
+
+[`FourierTransform`](FourierTransform.md), [`FourierCosTransform`](../f-1/FourierCosTransform.md), [`InverseFourierSinTransform`](../i-1/InverseFourierSinTransform.md).

@@ -32,4 +32,6 @@ The sequence behind a bilateral z-transform.
 InverseBilateralZTransform('z/(z - 1/2)', 'z', 'n'); // => 'UnitStep(n)/2^n'
 ```
 
-### See Also`[BilateralZTransform](../b/BilateralZTransform.md)`, `[ZTransform](../t-z/ZTransform.md)`, `[FourierSequenceTransform](../f-1/FourierSequenceTransform.md)`
+## See Also
+
+[`BilateralZTransform`](../b/BilateralZTransform.md), [`ZTransform`](../t-z/ZTransform.md), [`FourierSequenceTransform`](../f-1/FourierSequenceTransform.md).

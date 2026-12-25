@@ -34,4 +34,6 @@ const p = IsolatingInterval('sqrt(2)', 0.01);
 [p[0].numerator, p[0].denominator, p[1].numerator, p[1].denominator]; // => [181n, 128n, 91n, 64n]
 ```
 
-### See Also`[RootApproximant](../r/RootApproximant.md)`, `[ToNumberField](../t-z/ToNumberField.md)`, `[QuadraticIrrationalQ](../p-q/QuadraticIrrationalQ.md)`
+## See Also
+
+[`RootApproximant`](../r/RootApproximant.md), [`ToNumberField`](../t-z/ToNumberField.md), [`QuadraticIrrationalQ`](../p-q/QuadraticIrrationalQ.md).

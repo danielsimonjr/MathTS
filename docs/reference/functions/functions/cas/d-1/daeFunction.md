@@ -38,4 +38,6 @@ const cb = daeFunction(['x1 - sin(x2) = 0', "x2' = u"], ['x1', 'x2'], {
 cb(0.5, [0.5, 0.2], [1.5, 1], [1]); // => [0.3013306692049388, 0]
 ```
 
-### See Also`[odeFunction](../n-o/odeFunction.md)`, `[daeIncidenceMatrix](daeIncidenceMatrix.md)`, `[massMatrixForm](../m/massMatrixForm.md)`
+## See Also
+
+[`odeFunction`](../n-o/odeFunction.md), [`daeIncidenceMatrix`](daeIncidenceMatrix.md), [`massMatrixForm`](../m/massMatrixForm.md).

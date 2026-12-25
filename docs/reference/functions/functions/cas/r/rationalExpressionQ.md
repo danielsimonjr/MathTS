@@ -31,6 +31,6 @@ Whether an expression is rational in the variables.
 rationalExpressionQ('(x + 1)/(x - 1)', 'x'); // => true
 ```
 
-### See Also
+## See Also
 
-`[polynomialExpressionQ](../p-q/polynomialExpressionQ.md)`, `[numden](../n-o/numden.md)`, `[simplifyFraction](../s-1/simplifyFraction.md)`
+[`polynomialExpressionQ`](../p-q/polynomialExpressionQ.md), [`numden`](../n-o/numden.md), [`simplifyFraction`](../s-1/simplifyFraction.md)

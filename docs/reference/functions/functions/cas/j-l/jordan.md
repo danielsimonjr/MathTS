@@ -36,4 +36,6 @@ jordan([
 ]).J; // => [[0, 1], [0, 0]]
 ```
 
-### See Also`[symJordan](../s-2/symJordan.md)`, `[symEig](../s-2/symEig.md)`, `[logm](logm.md)`
+## See Also
+
+[`symJordan`](../s-2/symJordan.md), [`symEig`](../s-2/symEig.md), [`logm`](logm.md).

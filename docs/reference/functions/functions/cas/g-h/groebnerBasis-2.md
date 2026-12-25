@@ -31,4 +31,6 @@ The reduced Gröbner basis (lowercase name).
 groebnerBasis(['x^2 - y', 'y - 1'], ['x', 'y']); // => ['x^2 - 1', 'y - 1']
 ```
 
-### See Also`[GroebnerBasis](GroebnerBasis.md)`, `[Eliminate](../e/Eliminate.md)`, `[PolynomialReduce](../p-q/PolynomialReduce.md)`
+## See Also
+
+[`GroebnerBasis`](GroebnerBasis.md), [`Eliminate`](../e/Eliminate.md), [`PolynomialReduce`](../p-q/PolynomialReduce.md).

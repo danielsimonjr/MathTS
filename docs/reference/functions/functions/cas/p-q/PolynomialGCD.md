@@ -33,4 +33,6 @@ The greatest common divisor of polynomials.
 PolynomialGCD('x^2 - 1', 'x - 1'); // => 'x - 1'
 ```
 
-### See Also`[PolynomialExtendedGCD](PolynomialExtendedGCD.md)`, `[Factor](../f-1/Factor.md)`, `[FactorList](../f-1/FactorList.md)`, `[FactorSquareFreeList](../f-1/FactorSquareFreeList.md)`
+## See Also
+
+[`PolynomialExtendedGCD`](PolynomialExtendedGCD.md), [`Factor`](../f-1/Factor.md), [`FactorList`](../f-1/FactorList.md), [`FactorSquareFreeList`](../f-1/FactorSquareFreeList.md).

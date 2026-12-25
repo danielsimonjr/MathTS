@@ -33,4 +33,6 @@ The element of a field with an index.
 FromFiniteFieldIndex(23, FiniteField(5, 'x^2 + 2')).toString(); // => '4*g + 3'
 ```
 
-### See Also`[FiniteFieldIndex](../f-1/FiniteFieldIndex.md)`, `[ToFiniteField](../t-z/ToFiniteField.md)`, `[FromFiniteField](FromFiniteField.md)`
+## See Also
+
+[`FiniteFieldIndex`](../f-1/FiniteFieldIndex.md), [`ToFiniteField`](../t-z/ToFiniteField.md), [`FromFiniteField`](FromFiniteField.md).

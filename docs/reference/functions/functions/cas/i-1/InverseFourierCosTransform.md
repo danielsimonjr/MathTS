@@ -32,4 +32,6 @@ The inverse Fourier cosine transform.
 InverseFourierCosTransform('1/(1 + w^2)', 'w', 't'); // => 'sqrt(pi)*sqrt(2)*exp(-abs(t))/2'
 ```
 
-### See Also`[FourierCosTransform](../f-1/FourierCosTransform.md)`, `[InverseFourierTransform](InverseFourierTransform.md)`, `[InverseFourierSinTransform](InverseFourierSinTransform.md)`
+## See Also
+
+[`FourierCosTransform`](../f-1/FourierCosTransform.md), [`InverseFourierTransform`](InverseFourierTransform.md), [`InverseFourierSinTransform`](InverseFourierSinTransform.md).

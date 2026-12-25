@@ -39,4 +39,6 @@ symQr([
 ])['R']; // => [['5', '11/5'], ['0', '2/5']]
 ```
 
-### See Also`[symChol](../s-2/symChol.md)`, `[symLu](../s-2/symLu.md)`, `[symOrth](symOrth.md)`
+## See Also
+
+[`symChol`](../s-2/symChol.md), [`symLu`](../s-2/symLu.md), [`symOrth`](symOrth.md).

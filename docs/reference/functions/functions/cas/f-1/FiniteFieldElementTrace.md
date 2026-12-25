@@ -33,4 +33,6 @@ The trace of an element of a finite field.
 FiniteFieldElementTrace(FiniteField(3, 'x^2 + 1').element([1, 1])); // => 2
 ```
 
-### See Also`[FiniteFieldElementNorm](FiniteFieldElementNorm.md)`, `[FrobeniusAutomorphism](../f-2/FrobeniusAutomorphism.md)`, `[FiniteFieldEmbedding](FiniteFieldEmbedding.md)`
+## See Also
+
+[`FiniteFieldElementNorm`](FiniteFieldElementNorm.md), [`FrobeniusAutomorphism`](../f-2/FrobeniusAutomorphism.md), [`FiniteFieldEmbedding`](FiniteFieldEmbedding.md).

@@ -32,4 +32,6 @@ The shifted values of a sequence.
 DiscreteShift('n^2', ['n', 2]); // => '(n + 2)^2'
 ```
 
-### See Also`[DiscreteRatio](DiscreteRatio.md)`, `[DifferenceDelta](DifferenceDelta.md)`, `[Casoratian](../c-1/Casoratian.md)`
+## See Also
+
+[`DiscreteRatio`](DiscreteRatio.md), [`DifferenceDelta`](DifferenceDelta.md), [`Casoratian`](../c-1/Casoratian.md).

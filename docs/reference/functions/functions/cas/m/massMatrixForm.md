@@ -33,6 +33,6 @@ massMatrixForm(["x*x' + y' = t", "x' = y^2"], ['x', 'y']).M; // => [['x(t)', '1'
 massMatrixForm(["x*x' + y' = t", "x' = y^2"], ['x', 'y']).F; // => ['t', 'y(t)^2']
 ```
 
-### See Also
+## See Also
 
-`[odeFunction](../n-o/odeFunction.md)`, `[daeFunction](../d-1/daeFunction.md)`, `[reduceDAEToODE](../r/reduceDAEToODE.md)`
+[`odeFunction`](../n-o/odeFunction.md), [`daeFunction`](../d-1/daeFunction.md), [`reduceDAEToODE`](../r/reduceDAEToODE.md)

@@ -32,4 +32,6 @@ The functional inverse of an expression.
 finverse('exp(x)', 'x'); // => 'log(x)'
 ```
 
-### See Also`[compose](../c-1/compose.md)`, `[Solve](../s-1/Solve.md)`, `[ToRadicals](../t-z/ToRadicals.md)`
+## See Also
+
+[`compose`](../c-1/compose.md), [`Solve`](../s-1/Solve.md), [`ToRadicals`](../t-z/ToRadicals.md).

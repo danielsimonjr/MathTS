@@ -31,4 +31,6 @@ A linear system as a matrix and right side.
 equationsToMatrix(['x + y = 1', 'x - y = 1'], ['x', 'y']); // => { A: [['1', '1'], ['1', '-1']], b: ['1', '1'], variables: ['x', 'y'] }
 ```
 
-### See Also`[CoefficientArrays](../c-1/CoefficientArrays.md)`, `[symLinsolve](../s-2/symLinsolve.md)`, `[Solve](../s-1/Solve.md)`
+## See Also
+
+[`CoefficientArrays`](../c-1/CoefficientArrays.md), [`symLinsolve`](../s-2/symLinsolve.md), [`Solve`](../s-1/Solve.md).

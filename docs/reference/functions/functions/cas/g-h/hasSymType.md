@@ -31,4 +31,6 @@ Whether a subexpression of the type exists.
 hasSymType('x^2 + 1', 'variable'); // => true
 ```
 
-### See Also`[findSymType](../f-2/findSymType.md)`, `[isSymType](../i-2/isSymType.md)`, `[mapSymType](../m/mapSymType.md)`
+## See Also
+
+[`findSymType`](../f-2/findSymType.md), [`isSymType`](../i-2/isSymType.md), [`mapSymType`](../m/mapSymType.md).

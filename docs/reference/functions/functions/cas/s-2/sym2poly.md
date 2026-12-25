@@ -31,4 +31,6 @@ The coefficients of a polynomial as numbers.
 sym2poly('x^2 + 2*x + 3'); // => [1, 2, 3]
 ```
 
-### See Also`[poly2sym](../p-q/poly2sym.md)`, `[coeffs](../c-1/coeffs.md)`, `[CoefficientList](../c-1/CoefficientList.md)`
+## See Also
+
+[`poly2sym`](../p-q/poly2sym.md), [`coeffs`](../c-1/coeffs.md), [`CoefficientList`](../c-1/CoefficientList.md).

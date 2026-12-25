@@ -39,4 +39,6 @@ FourierTransform('exp(-abs(t))', 't', 'w'); // => 'sqrt(2)/((w^2 + 1)*sqrt(pi))'
 InverseFourierTransform(FourierTransform('exp(-abs(t))', 't', 'w'), 'w', 't'); // => 'exp(-abs(t))'
 ```
 
-### See Also`[InverseFourierTransform](../i-1/InverseFourierTransform.md)`, `[FourierCosTransform](../f-1/FourierCosTransform.md)`, `[FourierSinTransform](FourierSinTransform.md)`, `[symbolicFourier](../s-3/symbolicFourier.md)`
+## See Also
+
+[`InverseFourierTransform`](../i-1/InverseFourierTransform.md), [`FourierCosTransform`](../f-1/FourierCosTransform.md), [`FourierSinTransform`](FourierSinTransform.md), [`symbolicFourier`](../s-3/symbolicFourier.md).

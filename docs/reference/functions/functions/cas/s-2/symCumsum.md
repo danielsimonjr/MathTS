@@ -31,6 +31,6 @@ The cumulative sums of symbolic entries.
 symCumsum([1, 2, 3]); // => [1, 3, 6]
 ```
 
-### See Also
+## See Also
 
-`[symCumprod](symCumprod.md)`, `[symsum](../s-4/symsum.md)`, `[symbolicSum](../s-3/symbolicSum.md)`
+[`symCumprod`](symCumprod.md), [`symsum`](../s-4/symsum.md), [`symbolicSum`](../s-3/symbolicSum.md)

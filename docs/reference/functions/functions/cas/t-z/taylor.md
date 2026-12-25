@@ -38,6 +38,6 @@ taylor('exp(x)', 'x', 0, 4); // => '1 + x + 0.5*x^2 + 0.1666666667*x^3 + 0.04166
 taylor('exp(x)', 'x', 0, 4, { exact: true }); // => '1 + x + x^2/2 + x^3/6 + x^4/24'
 ```
 
-### See Also
+## See Also
 
-`series`, `[multivariateTaylor](../m/multivariateTaylor.md)`, `[Series](../s-1/Series.md)`
+`series`, [`multivariateTaylor`](../m/multivariateTaylor.md), [`Series`](../s-1/Series.md)

@@ -33,6 +33,6 @@ symsum('k^2', 'k', 1, 'n'); // => 'n^3/3 + n^2/2 + n/6'
 symsum('1/k^2', 'k', 1, Infinity); // => 'pi^2/6'
 ```
 
-### See Also
+## See Also
 
-`[symbolicSum](../s-3/symbolicSum.md)`, `[NSum](../n-o/NSum.md)`, `[symprod](symprod.md)`
+[`symbolicSum`](../s-3/symbolicSum.md), [`NSum`](../n-o/NSum.md), [`symprod`](symprod.md)

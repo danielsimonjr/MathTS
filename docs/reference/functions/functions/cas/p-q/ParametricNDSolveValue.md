@@ -36,4 +36,6 @@ Numerical solutions with parameters, as functions of the parameters.
 ParametricNDSolveValue("y' = -a*y, y(0) = 1", 'y', ['t', 0, 1], ['a'])(2)(1); // => 0.1353352832382299
 ```
 
-### See Also`[ParametricNDSolve](ParametricNDSolve.md)`, `[NDSolveValue](../n-o/NDSolveValue.md)`, `[NDSolve](../n-o/NDSolve.md)`
+## See Also
+
+[`ParametricNDSolve`](ParametricNDSolve.md), [`NDSolveValue`](../n-o/NDSolveValue.md), [`NDSolve`](../n-o/NDSolve.md).

@@ -33,4 +33,6 @@ addSides('x + 1 = 3', 'x - 1'); // => '2*x = x + 2'
 addSides('x <= 2', 'y = 1'); // => 'x + y <= 3'
 ```
 
-### See Also`[subtractSides](../s-2/subtractSides.md)`, `[multiplySides](../m/multiplySides.md)`, `[divideSides](../d-2/divideSides.md)`
+## See Also
+
+[`subtractSides`](../s-2/subtractSides.md), [`multiplySides`](../m/multiplySides.md), [`divideSides`](../d-2/divideSides.md).

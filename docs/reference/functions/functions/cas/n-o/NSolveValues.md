@@ -33,4 +33,6 @@ The solution values of an equation or a polynomial system.
 NSolveValues('x^2 = 2', 'x').length; // => 2
 ```
 
-### See Also`[NSolve](NSolve.md)`, `[FindInstance](../f-1/FindInstance.md)`, `[SolveValues](../s-1/SolveValues.md)`
+## See Also
+
+[`NSolve`](NSolve.md), [`FindInstance`](../f-1/FindInstance.md), [`SolveValues`](../s-1/SolveValues.md).

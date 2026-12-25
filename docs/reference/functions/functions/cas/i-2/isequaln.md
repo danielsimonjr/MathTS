@@ -33,4 +33,6 @@ Elementwise equality that treats NaN as equal.
 isequaln([1, 2], [1, 2]); // => true
 ```
 
-### See Also`[eq](../e/eq.md)`, `[ne](../n-o/ne.md)`, `[isfinite](isfinite.md)`
+## See Also
+
+[`eq`](../e/eq.md), [`ne`](../n-o/ne.md), [`isfinite`](isfinite.md).

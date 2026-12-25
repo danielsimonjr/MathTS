@@ -35,6 +35,6 @@ Asymptotic expansion of an integral that depends on a large parameter.
 AsymptoticIntegrate('exp(-s*t)/(1 + t)', ['t', 0, 'Infinity'], 's', 'Infinity', { terms: 3 }); // => '1 / s - 1 / s^2 + 2 / s^3'
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticSum`](../a-1/AsymptoticSum.md) expands sums, [`symbolicIntegral`](../s-3/symbolicIntegral.md) computes integrals exactly, and [`AsymptoticExpectation`](../a-1/AsymptoticExpectation.md) expands expectations.

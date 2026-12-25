@@ -35,4 +35,6 @@ Dt('a*x^2', 'x', { constants: ['a'] }); // => '2 * a * x'
 Dt('x*y'); // => 'y * Dt(x) + x * Dt(y)'
 ```
 
-### See Also`[D](D.md)`, `[functionalDerivative](../f-3/functionalDerivative.md)`, `[implicitDiff](../i-1/implicitDiff.md)`
+## See Also
+
+[`D`](D.md), [`functionalDerivative`](../f-3/functionalDerivative.md), [`implicitDiff`](../i-1/implicitDiff.md).

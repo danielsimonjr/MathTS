@@ -36,4 +36,6 @@ LinearRecurrence([1, 1], [1, 1], 6); // => [1, 1, 2, 3, 5, 8]
 LinearRecurrence([1n, 1n], [1n, 1n], [100, 100]); // => [354224848179261915075n]
 ```
 
-### See Also`[FindLinearRecurrence](../f-1/FindLinearRecurrence.md)`, `[RSolveValue](../r/RSolveValue.md)`, `[RecurrenceTable](../r/RecurrenceTable.md)`
+## See Also
+
+[`FindLinearRecurrence`](../f-1/FindLinearRecurrence.md), [`RSolveValue`](../r/RSolveValue.md), [`RecurrenceTable`](../r/RecurrenceTable.md).

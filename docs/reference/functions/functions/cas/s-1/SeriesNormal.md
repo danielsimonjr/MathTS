@@ -31,4 +31,6 @@ A series without its error term.
 SeriesNormal(Series('exp(x)', ['x', 0, 2])); // => '1 + x + x^2/2'
 ```
 
-### See Also`[Series](Series.md)`, `[BigO](../b/BigO.md)`, `[SeriesCoefficient](SeriesCoefficient.md)`
+## See Also
+
+[`Series`](Series.md), [`BigO`](../b/BigO.md), [`SeriesCoefficient`](SeriesCoefficient.md).

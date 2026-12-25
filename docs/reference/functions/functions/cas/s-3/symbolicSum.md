@@ -33,6 +33,6 @@ symbolicSum('k^2', 'k', 1, 'n'); // => 'n*(n + 1)*(2*n + 1)/6'
 symbolicSum('1/k^2', 'k', 1, 'n'); // => 'pi^2/6 - polygamma(1, n + 1)'
 ```
 
-### See Also
+## See Also
 
-`[symsum](../s-4/symsum.md)`, `[AsymptoticSum](../a-1/AsymptoticSum.md)`, `[NSum](../n-o/NSum.md)`, `[summation](../s-2/summation.md)`
+[`symsum`](../s-4/symsum.md), [`AsymptoticSum`](../a-1/AsymptoticSum.md), [`NSum`](../n-o/NSum.md), [`summation`](../s-2/summation.md)

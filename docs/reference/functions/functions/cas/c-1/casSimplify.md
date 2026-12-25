@@ -34,4 +34,6 @@ Simplify an expression (CAS batch entry).
 casSimplify('x*x + x*x'); // => '2*x^2'
 ```
 
-### See Also`[refine](../r/refine.md)`, `[casDerivative](casDerivative.md)`, `[casFactor](casFactor.md)`
+## See Also
+
+[`refine`](../r/refine.md), [`casDerivative`](casDerivative.md), [`casFactor`](casFactor.md).

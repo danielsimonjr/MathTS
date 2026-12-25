@@ -32,4 +32,6 @@ The inverse Hilbert transform.
 InverseHilbertTransform(htrans('sin(t)', 't', 'x'), 'x', 't'); // => 'sin(t)'
 ```
 
-### See Also`[htrans](../g-h/htrans.md)`, `[ihtrans](ihtrans.md)`, `[FourierTransform](../f-2/FourierTransform.md)`
+## See Also
+
+[`htrans`](../g-h/htrans.md), [`ihtrans`](ihtrans.md), [`FourierTransform`](../f-2/FourierTransform.md).

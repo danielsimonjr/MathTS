@@ -32,6 +32,6 @@ Higher-order equations as a first-order system.
 reduceDifferentialOrder(["y'' + y'*sin(y) = t"], ['y(t)']).relations[0].variable; // => 'Dyt(t)'
 ```
 
-### See Also
+## See Also
 
-`[odeToVectorField](../n-o/odeToVectorField.md)`, `[reduceDAEToODE](reduceDAEToODE.md)`, `[daeFunction](../d-1/daeFunction.md)`
+[`odeToVectorField`](../n-o/odeToVectorField.md), [`reduceDAEToODE`](reduceDAEToODE.md), [`daeFunction`](../d-1/daeFunction.md)

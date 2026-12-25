@@ -31,4 +31,6 @@ The local minima of a function.
 localMinima('x^2', 'x').length; // => 1
 ```
 
-### See Also`[localExtrema](localExtrema.md)`, `[localMaxima](localMaxima.md)`, `[globalMinima](../g-h/globalMinima.md)`
+## See Also
+
+[`localExtrema`](localExtrema.md), [`localMaxima`](localMaxima.md), [`globalMinima`](../g-h/globalMinima.md).

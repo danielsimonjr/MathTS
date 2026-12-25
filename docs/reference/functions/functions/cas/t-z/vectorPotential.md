@@ -31,6 +31,6 @@ The vector potential of a divergence-free field.
 vectorPotential([0, 0, '2*y'], ['x', 'y', 'z']); // => ['-y^2', '0', '0']
 ```
 
-### See Also
+## See Also
 
-`[potential](../p-q/potential.md)`, `[curl](../c-2/curl.md)`, `[divergence](../d-2/divergence.md)`
+[`potential`](../p-q/potential.md), [`curl`](../c-2/curl.md), [`divergence`](../d-2/divergence.md)

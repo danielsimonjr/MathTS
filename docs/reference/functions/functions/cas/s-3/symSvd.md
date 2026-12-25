@@ -43,4 +43,6 @@ symSvd([
 ]).values; // => ['abs(a)', '2']
 ```
 
-### See Also`[symEig](../s-2/symEig.md)`, `[symNorm](symNorm.md)`, `[symCond](../s-2/symCond.md)`
+## See Also
+
+[`symEig`](../s-2/symEig.md), [`symNorm`](symNorm.md), [`symCond`](../s-2/symCond.md).

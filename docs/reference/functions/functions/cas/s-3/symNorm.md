@@ -47,4 +47,6 @@ symNorm([
 ]); // => 'sqrt(2)*sqrt(3 + sqrt(5))/2'
 ```
 
-### See Also`[symCond](../s-2/symCond.md)`, `[symSvd](symSvd.md)`, `[Normalize](../n-o/Normalize.md)`
+## See Also
+
+[`symCond`](../s-2/symCond.md), [`symSvd`](symSvd.md), [`Normalize`](../n-o/Normalize.md).

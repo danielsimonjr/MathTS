@@ -31,6 +31,6 @@ A symbolic membership test.
 symIn('x', 'Integers').expr; // => 'in(x, Integers)'
 ```
 
-### See Also
+## See Also
 
-`[inDomain](../i-1/inDomain.md)`, `[notElement](../n-o/notElement.md)`, `[Exists](../e/Exists.md)`
+[`inDomain`](../i-1/inDomain.md), [`notElement`](../n-o/notElement.md), [`Exists`](../e/Exists.md)

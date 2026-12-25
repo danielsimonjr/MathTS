@@ -32,4 +32,6 @@ The subresultant polynomials of two polynomials.
 SubresultantPolynomials('x^3 - 1', 'x^2 - 1', 'x'); // => ['0', 'x - 1', 'x^2 - 1']
 ```
 
-### See Also`[Subresultants](Subresultants.md)`, `[SubresultantPolynomialRemainders](SubresultantPolynomialRemainders.md)`, `[Resultant](../r/Resultant.md)`
+## See Also
+
+[`Subresultants`](Subresultants.md), [`SubresultantPolynomialRemainders`](SubresultantPolynomialRemainders.md), [`Resultant`](../r/Resultant.md).

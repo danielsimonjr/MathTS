@@ -31,4 +31,6 @@ Reduce a polynomial by divisors (MATLAB form).
 polynomialReduce('x^2 + y^2', ['x - y', 'x + y'], ['x', 'y']); // => { r: '2*y^2', q: ['x + y', '0'] }
 ```
 
-### See Also`[PolynomialReduce](PolynomialReduce.md)`, `[PolynomialReduction](PolynomialReduction.md)`, `groebnerBasis`
+## See Also
+
+[`PolynomialReduce`](PolynomialReduce.md), [`PolynomialReduction`](PolynomialReduction.md), `groebnerBasis.

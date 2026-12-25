@@ -33,6 +33,6 @@ One coefficient of a power series (lowercase name).
 seriesCoefficient('exp(x)', 'x', 0, 2); // => 0.5
 ```
 
-### See Also
+## See Also
 
-`[SeriesCoefficient](SeriesCoefficient.md)`, `series`, `[taylor](../t-z/taylor.md)`
+[`SeriesCoefficient`](SeriesCoefficient.md), `series`, [`taylor`](../t-z/taylor.md)

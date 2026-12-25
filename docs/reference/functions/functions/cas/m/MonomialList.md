@@ -33,4 +33,6 @@ The terms of a polynomial, each with its coefficient.
 MonomialList('(x + y)^2', ['x', 'y']); // => ['x^2', '2*x*y', 'y^2']
 ```
 
-### See Also`[CoefficientRules](../c-1/CoefficientRules.md)`, `[CoefficientList](../c-1/CoefficientList.md)`, `[Collect](../c-1/Collect.md)`
+## See Also
+
+[`CoefficientRules`](../c-1/CoefficientRules.md), [`CoefficientList`](../c-1/CoefficientList.md), [`Collect`](../c-1/Collect.md).

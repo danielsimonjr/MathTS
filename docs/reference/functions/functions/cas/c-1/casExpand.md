@@ -33,4 +33,6 @@ Expand an expression (CAS batch entry).
 casExpand('(x + 1)^3'); // => 'x^3 + 3*x^2 + 3*x + 1'
 ```
 
-### See Also`[casFactor](casFactor.md)`, `[Collect](Collect.md)`, `[casSimplify](casSimplify.md)`
+## See Also
+
+[`casFactor`](casFactor.md), [`Collect`](Collect.md), [`casSimplify`](casSimplify.md).

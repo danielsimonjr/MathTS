@@ -38,4 +38,6 @@ CoefficientList('x^3 + 2*x + 1', 'x'); // => ['1', '2', '0', '1']
 CoefficientList([1, 2, 3]); // => [1, 2, 3]
 ```
 
-### See Also`[Coefficient](Coefficient.md)`, `[CoefficientRules](CoefficientRules.md)`, `[Exponent](../e/Exponent.md)`
+## See Also
+
+[`Coefficient`](Coefficient.md), [`CoefficientRules`](CoefficientRules.md), [`Exponent`](../e/Exponent.md).

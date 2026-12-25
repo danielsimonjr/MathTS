@@ -33,6 +33,6 @@ NaN-ness of numeric entries.
 isnan(NaN); // => true
 ```
 
-### See Also
+## See Also
 
-`[isfinite](isfinite.md)`, `[isinf](isinf.md)`, `[isequaln](isequaln.md)`
+[`isfinite`](isfinite.md), [`isinf`](isinf.md), [`isequaln`](isequaln.md)

@@ -31,4 +31,6 @@ A polynomial from its coefficients.
 poly2sym([1, 2, 3]); // => 'x^2 + 2*x + 3'
 ```
 
-### See Also`[sym2poly](../s-2/sym2poly.md)`, `[coeffs](../c-1/coeffs.md)`, `[polynomialDegree](polynomialDegree.md)`
+## See Also
+
+[`sym2poly`](../s-2/sym2poly.md), [`coeffs`](../c-1/coeffs.md), [`polynomialDegree`](polynomialDegree.md).

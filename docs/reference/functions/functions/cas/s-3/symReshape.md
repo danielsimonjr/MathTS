@@ -38,4 +38,6 @@ symReshape(
 ); // => [['a', 'c', 'b', 'd']]
 ```
 
-### See Also`[symCat](../s-2/symCat.md)`, `[symSort](symSort.md)`, `[symDiag](../s-2/symDiag.md)`
+## See Also
+
+[`symCat`](../s-2/symCat.md), [`symSort`](symSort.md), [`symDiag`](../s-2/symDiag.md).

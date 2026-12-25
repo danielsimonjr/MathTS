@@ -31,4 +31,6 @@ The interval bounds of an assumed variable.
 getAssumptionBounds('x'); // => undefined
 ```
 
-### See Also`[getAssumptions](getAssumptions.md)`, `[hasAssumption](hasAssumption.md)`, `[assume](../a-1/assume.md)`
+## See Also
+
+[`getAssumptions`](getAssumptions.md), [`hasAssumption`](hasAssumption.md), [`assume`](../a-1/assume.md).

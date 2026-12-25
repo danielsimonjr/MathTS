@@ -31,4 +31,6 @@ Divide both sides of a relation.
 divideSides('a*x = b', 'x'); // => 'a = b/x'
 ```
 
-### See Also`[multiplySides](../m/multiplySides.md)`, `[addSides](../a-1/addSides.md)`, `[strictInequalities](../s-1/strictInequalities.md)`
+## See Also
+
+[`multiplySides`](../m/multiplySides.md), [`addSides`](../a-1/addSides.md), [`strictInequalities`](../s-1/strictInequalities.md).

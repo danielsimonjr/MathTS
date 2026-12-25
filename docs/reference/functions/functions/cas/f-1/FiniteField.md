@@ -42,4 +42,6 @@ FiniteField(3, 'x^2 + 1').order; // => 9n
 FiniteField(2, 3).element(2).pow(3).toString(); // => 'g + 1'
 ```
 
-### See Also`[FiniteFieldElement](FiniteFieldElement.md)`, `[ToFiniteField](../t-z/ToFiniteField.md)`, `[FromFiniteField](../f-2/FromFiniteField.md)`, `[FiniteFieldIndex](FiniteFieldIndex.md)`
+## See Also
+
+[`FiniteFieldElement`](FiniteFieldElement.md), [`ToFiniteField`](../t-z/ToFiniteField.md), [`FromFiniteField`](../f-2/FromFiniteField.md), [`FiniteFieldIndex`](FiniteFieldIndex.md).

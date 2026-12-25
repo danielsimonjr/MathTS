@@ -36,4 +36,6 @@ lu([
 ]).U.data; // => [4, 3, 0, -0.5]
 ```
 
-### See Also`[symLu](../s-2/symLu.md)`, `[symChol](../s-2/symChol.md)`, `[symQr](../s-3/symQr.md)`
+## See Also
+
+[`symLu`](../s-2/symLu.md), [`symChol`](../s-2/symChol.md), [`symQr`](../s-3/symQr.md).

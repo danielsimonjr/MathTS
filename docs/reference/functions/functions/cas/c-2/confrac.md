@@ -30,4 +30,6 @@ The continued fraction of a number.
 confrac(Math.PI, 4).denominators; // => ['3', '7', '15', '1', '292', '1', '1', '1', '2', '1']
 ```
 
-### See Also`[Convergents](../c-1/Convergents.md)`, `[ContinuedFractionK](../c-1/ContinuedFractionK.md)`, `[FindSequenceFunction](../f-1/FindSequenceFunction.md)`
+## See Also
+
+[`Convergents`](../c-1/Convergents.md), [`ContinuedFractionK`](../c-1/ContinuedFractionK.md), [`FindSequenceFunction`](../f-1/FindSequenceFunction.md).

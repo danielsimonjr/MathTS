@@ -33,4 +33,6 @@ Symbolic solutions of a linear recurrence.
 RSolve(['a(n+2) = a(n+1) + a(n)', 'a(0) = 0', 'a(1) = 1'], 'a', 'n').expression; // => '(1/sqrt(5))*((1 + sqrt(5))/2)^n + (-1/sqrt(5))*((1 - sqrt(5))/2)^n'
 ```
 
-### See Also`[RSolveValue](RSolveValue.md)`, `[RecurrenceTable](RecurrenceTable.md)`, `[LinearRecurrence](../j-l/LinearRecurrence.md)`, `[DifferenceRootReduce](../d-1/DifferenceRootReduce.md)`
+## See Also
+
+[`RSolveValue`](RSolveValue.md), [`RecurrenceTable`](RecurrenceTable.md), [`LinearRecurrence`](../j-l/LinearRecurrence.md), [`DifferenceRootReduce`](../d-1/DifferenceRootReduce.md).

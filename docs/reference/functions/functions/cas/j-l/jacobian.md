@@ -40,6 +40,6 @@ jacobian(['x*y', 'x - y'], ['x', 'y']); // => [['y', 'x'], ['1', '-1']]
 jacobian(['x*y', 'x - y'], ['x', 'y'], { x: 2, y: 3 }); // => [[3.0000000000492593, 2.00000000064963], [1.000000000010252, -1.0000000001767855]]
 ```
 
-### See Also
+## See Also
 
-`[gradientSymbolic](../g-h/gradientSymbolic.md)`, `[hessian](../g-h/hessian.md)`, `[curl](../c-2/curl.md)`
+[`gradientSymbolic`](../g-h/gradientSymbolic.md), [`hessian`](../g-h/hessian.md), [`curl`](../c-2/curl.md)

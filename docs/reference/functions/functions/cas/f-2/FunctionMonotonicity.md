@@ -40,4 +40,6 @@ FunctionMonotonicity('x^2', 'x', { domain: [-3, 0] }); // => -1
 FunctionMonotonicity('floor(x)', 'x', { domain: [0, 4], strict: true }); // => null
 ```
 
-### See Also`[FunctionRange](FunctionRange.md)`, `[globalExtrema](../g-h/globalExtrema.md)`, `[isContinuous](../i-2/isContinuous.md)`
+## See Also
+
+[`FunctionRange`](FunctionRange.md), [`globalExtrema`](../g-h/globalExtrema.md), [`isContinuous`](../i-2/isContinuous.md).

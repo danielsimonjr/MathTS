@@ -34,4 +34,6 @@ symLu([
 ]).U; // => [['2', '1'], ['0', '1']]
 ```
 
-### See Also`[symChol](symChol.md)`, `[symRref](../s-3/symRref.md)`, `[lu](../j-l/lu.md)`
+## See Also
+
+[`symChol`](symChol.md), [`symRref`](../s-3/symRref.md), [`lu`](../j-l/lu.md).

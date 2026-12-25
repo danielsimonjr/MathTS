@@ -31,4 +31,6 @@ Whether a statement holds under assumptions.
 isAlways('x + 0 == x', { for: ['x'] }); // => true
 ```
 
-### See Also`[assume](../a-1/assume.md)`, `[ForAll](../f-1/ForAll.md)`, `[Resolve](../r/Resolve.md)`, `symbolicEqual`
+## See Also
+
+[`assume`](../a-1/assume.md), [`ForAll`](../f-1/ForAll.md), [`Resolve`](../r/Resolve.md), `symbolicEqual.

@@ -33,4 +33,6 @@ The curl of a three-component vector field.
 curl(['-y', 'x', '0'], ['x', 'y', 'z']); // => ['0', '0', '2']
 ```
 
-### See Also`[divergence](../d-2/divergence.md)`, `[jacobian](../j-l/jacobian.md)`, `[vectorPotential](../t-z/vectorPotential.md)`
+## See Also
+
+[`divergence`](../d-2/divergence.md), [`jacobian`](../j-l/jacobian.md), [`vectorPotential`](../t-z/vectorPotential.md).

@@ -35,4 +35,6 @@ Resultant('x^3 + a*x + 1', '2*x + 1', 'x'); // => '4*a - 7'
 Resultant([1, 0, -2], [3, 1]); // => -17
 ```
 
-### See Also`[Discriminant](../d-1/Discriminant.md)`, `[Subresultants](../s-1/Subresultants.md)`, `[GroebnerBasis](../g-h/GroebnerBasis.md)`
+## See Also
+
+[`Discriminant`](../d-1/Discriminant.md), [`Subresultants`](../s-1/Subresultants.md), [`GroebnerBasis`](../g-h/GroebnerBasis.md).

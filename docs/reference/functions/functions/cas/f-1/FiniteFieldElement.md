@@ -32,4 +32,6 @@ An element of a finite field with its arithmetic.
 FiniteField(2, 3).element(2).pow(3).toString(); // => 'g + 1'
 ```
 
-### See Also`[FiniteField](FiniteField.md)`, `[FiniteFieldElementTrace](FiniteFieldElementTrace.md)`, `[FiniteFieldElementNorm](FiniteFieldElementNorm.md)`
+## See Also
+
+[`FiniteField`](FiniteField.md), [`FiniteFieldElementTrace`](FiniteFieldElementTrace.md), [`FiniteFieldElementNorm`](FiniteFieldElementNorm.md).

@@ -34,4 +34,6 @@ An exact constant as an element of a number field.
 ToNumberField('sqrt(2) + sqrt(3)').minPoly.map((f) => f.toString()); // => ['1', '0', '-10', '0', '1']
 ```
 
-### See Also`[RootReduce](../r/RootReduce.md)`, `[IsolatingInterval](../i-1/IsolatingInterval.md)`, `[RootApproximant](../r/RootApproximant.md)`
+## See Also
+
+[`RootReduce`](../r/RootReduce.md), [`IsolatingInterval`](../i-1/IsolatingInterval.md), [`RootApproximant`](../r/RootApproximant.md).

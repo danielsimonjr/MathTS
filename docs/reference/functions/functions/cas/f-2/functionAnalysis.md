@@ -32,4 +32,6 @@ The discontinuities, extrema and monotonicity of a function.
 functionAnalysis('sin(x)', 'x').localExtrema.length; // => 2
 ```
 
-### See Also`[localExtrema](../j-l/localExtrema.md)`, `[globalExtrema](../g-h/globalExtrema.md)`, `[functionDiscontinuities](functionDiscontinuities.md)`
+## See Also
+
+[`localExtrema`](../j-l/localExtrema.md), [`globalExtrema`](../g-h/globalExtrema.md), [`functionDiscontinuities`](functionDiscontinuities.md).

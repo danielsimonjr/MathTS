@@ -34,6 +34,6 @@ The symbolic type of a function definition.
 symFunType('f(x, y) = x^2', 'f'); // => 'eq'
 ```
 
-### See Also
+## See Also
 
-`[findSymType](../f-2/findSymType.md)`, `[symfun](../s-3/symfun.md)`, `[argnames](../a-1/argnames.md)`
+[`findSymType`](../f-2/findSymType.md), [`symfun`](../s-3/symfun.md), [`argnames`](../a-1/argnames.md)

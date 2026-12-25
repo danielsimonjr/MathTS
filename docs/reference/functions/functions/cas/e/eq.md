@@ -31,4 +31,6 @@ Elementwise equality, or a symbolic equation object.
 eq([1, 2], [1, 3]); // => [true, false]
 ```
 
-### See Also`[ne](../n-o/ne.md)`, `[isequaln](../i-2/isequaln.md)`, `[lt](../j-l/lt.md)`
+## See Also
+
+[`ne`](../n-o/ne.md), [`isequaln`](../i-2/isequaln.md), [`lt`](../j-l/lt.md).

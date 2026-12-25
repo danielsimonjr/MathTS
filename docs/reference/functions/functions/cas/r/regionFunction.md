@@ -31,4 +31,6 @@ A membership predicate for a region formula.
 regionFunction('x^2 + y^2 < 1', ['x', 'y'])(0.5, 0.5); // => true
 ```
 
-### See Also`[CylindricalDecompositionFunction](../c-1/CylindricalDecompositionFunction.md)`, `[inDomain](../i-1/inDomain.md)`, `[Reduce](Reduce.md)`
+## See Also
+
+[`CylindricalDecompositionFunction`](../c-1/CylindricalDecompositionFunction.md), [`inDomain`](../i-1/inDomain.md), [`Reduce`](Reduce.md).

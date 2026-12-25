@@ -32,8 +32,6 @@ The affine state-space model of an affine or polynomial system.
 carlemanLinearize(affineStateSpaceModel({ a: ['-x + x^2'], b: [['1']], c: ['x'] }, ['x']), 2).A; // => [[-1, 1], [0, -2]]
 ```
 
-### See Also
+## See Also
 
-`nonlinearStateSpaceModel`, `carlemanLinearize`, `odeToVectorField`
-
-### See Also`[nonlinearStateSpaceModel](../n-o/nonlinearStateSpaceModel.md)`, `[carlemanLinearize](../c-1/carlemanLinearize.md)`, `[odeToVectorField](../n-o/odeToVectorField.md)`
+[`nonlinearStateSpaceModel`](../n-o/nonlinearStateSpaceModel.md), [`carlemanLinearize`](../c-1/carlemanLinearize.md), [`odeToVectorField`](../n-o/odeToVectorField.md).

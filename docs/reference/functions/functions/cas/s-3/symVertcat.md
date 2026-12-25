@@ -32,4 +32,6 @@ Vertical concatenation of symbolic rows.
 symVertcat([['a', 'b']], [['c', 'd']]); // => [['a', 'b'], ['c', 'd']]
 ```
 
-### See Also`[symCat](../s-2/symCat.md)`, `[symReshape](symReshape.md)`, `[symSort](symSort.md)`
+## See Also
+
+[`symCat`](../s-2/symCat.md), [`symReshape`](symReshape.md), [`symSort`](symSort.md).

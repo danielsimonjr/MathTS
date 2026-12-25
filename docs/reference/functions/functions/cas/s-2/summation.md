@@ -32,6 +32,6 @@ summation('k', 'k', 1, 100); // => 5050
 summation('k^2', 'k', 1, 10); // => 385
 ```
 
-### See Also
+## See Also
 
-`[symbolicSum](../s-3/symbolicSum.md)`, `[NSum](../n-o/NSum.md)`, `[symbolicProduct](../s-3/symbolicProduct.md)`
+[`symbolicSum`](../s-3/symbolicSum.md), [`NSum`](../n-o/NSum.md), [`symbolicProduct`](../s-3/symbolicProduct.md)

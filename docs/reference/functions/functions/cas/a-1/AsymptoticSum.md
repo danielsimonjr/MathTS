@@ -40,6 +40,6 @@ AsymptoticSum('exp(-k/s)', 'k', 1, 'Infinity', 's', 3); // => 's - 1/2 + 1/(12*s
 AsymptoticSum('k', 'k', 1, 'n', 'n'); // => 'n^2/2 + n/2'
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticProduct`](../a-1/AsymptoticProduct.md) is the multiplicative counterpart, and [`symsum`](../s-4/symsum.md) computes closed-form sums.

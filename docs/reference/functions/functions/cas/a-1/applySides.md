@@ -32,4 +32,6 @@ Apply a function to both sides of a relation.
 applySides('square', 'x^2 = 4'); // => 'square(x^2) = square(4)'
 ```
 
-### See Also`[addSides](addSides.md)`, `[multiplySides](../m/multiplySides.md)`, `[divideSides](../d-2/divideSides.md)`
+## See Also
+
+[`addSides`](addSides.md), [`multiplySides`](../m/multiplySides.md), [`divideSides`](../d-2/divideSides.md).

@@ -33,6 +33,6 @@ Asymptotic expansions of the solutions of a linear recurrence.
 AsymptoticRSolveValue('(n+1)*a(n+1) = (4*n+2)*a(n)', 'a', ['n', Infinity, 2]); // => 'C1*(-1/(8*n) + 1/(128*n^2) + 1)*2^(2*n)/sqrt(n)'
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticSolve`](../a-1/AsymptoticSolve.md) expands algebraic solutions, and [`RSolveValue`](../r/RSolveValue.md) solves recurrences exactly.

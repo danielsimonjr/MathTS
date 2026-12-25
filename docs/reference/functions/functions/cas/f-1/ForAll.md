@@ -34,4 +34,6 @@ ForAll('x', 'x^2 >= 0', 'Reals'); // => true
 ForAll(['x', 'y', 'z'], 'x == 0 or x < 0', 'Reals'); // => false
 ```
 
-### See Also`[Exists](../e/Exists.md)`, `[Resolve](../r/Resolve.md)`, `[Reduce](../r/Reduce.md)`, `[inDomain](../i-1/inDomain.md)`
+## See Also
+
+[`Exists`](../e/Exists.md), [`Resolve`](../r/Resolve.md), [`Reduce`](../r/Reduce.md), [`inDomain`](../i-1/inDomain.md).

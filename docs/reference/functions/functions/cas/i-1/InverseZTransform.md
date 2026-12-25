@@ -32,4 +32,6 @@ The sequence behind a z-transform.
 InverseZTransform('z/(z - 1/2)', 'z', 'n'); // => '1/2^n'
 ```
 
-### See Also`[ZTransform](../t-z/ZTransform.md)`, `[BilateralZTransform](../b/BilateralZTransform.md)`, `[GeneratingFunction](../g-h/GeneratingFunction.md)`
+## See Also
+
+[`ZTransform`](../t-z/ZTransform.md), [`BilateralZTransform`](../b/BilateralZTransform.md), [`GeneratingFunction`](../g-h/GeneratingFunction.md).

@@ -33,4 +33,6 @@ The full trigonometric series of an expression.
 FourierTrigSeries('t', 't', 2); // => '2*sin(t) - sin(2*t)'
 ```
 
-### See Also`[FourierCosSeries](../f-1/FourierCosSeries.md)`, `[FourierSinSeries](FourierSinSeries.md)`, `[FourierCosCoefficient](../f-1/FourierCosCoefficient.md)`
+## See Also
+
+[`FourierCosSeries`](../f-1/FourierCosSeries.md), [`FourierSinSeries`](FourierSinSeries.md), [`FourierCosCoefficient`](../f-1/FourierCosCoefficient.md).

@@ -34,4 +34,6 @@ symTril([
 ]); // => [['a', '0'], ['c', 'd']]
 ```
 
-### See Also`[symTriu](symTriu.md)`, `[symDiag](../s-2/symDiag.md)`, `[symReshape](symReshape.md)`
+## See Also
+
+[`symTriu`](symTriu.md), [`symDiag`](../s-2/symDiag.md), [`symReshape`](symReshape.md).

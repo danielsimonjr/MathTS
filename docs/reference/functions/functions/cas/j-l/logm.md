@@ -37,4 +37,6 @@ logm([
 ]); // => [[1.386294361119891, 0], [0, 2.7725887222397807]]
 ```
 
-### See Also`[symLogm](../s-2/symLogm.md)`, `[symExpm](../s-2/symExpm.md)`, `[jordan](jordan.md)`
+## See Also
+
+[`symLogm`](../s-2/symLogm.md), [`symExpm`](../s-2/symExpm.md), [`jordan`](jordan.md).

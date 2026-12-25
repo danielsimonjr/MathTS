@@ -33,4 +33,6 @@ SeriesCoefficient('exp(x)', ['x', 0, 3]); // => '1/6'
 SeriesCoefficient('1/sin(x)', ['x', 0, -1]); // => '1'
 ```
 
-### See Also`[Series](Series.md)`, `[Coefficient](../c-1/Coefficient.md)`, `[BigO](../b/BigO.md)`
+## See Also
+
+[`Series`](Series.md), [`Coefficient`](../c-1/Coefficient.md), [`BigO`](../b/BigO.md).

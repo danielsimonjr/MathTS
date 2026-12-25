@@ -32,4 +32,6 @@ The fixed points of autonomous recurrences.
 RFixedPoints('x(n+1) = r*x(n)*(1 - x(n))', 'x', 'n'); // => [['0'], ['1 - 1/r']]
 ```
 
-### See Also`[RStabilityConditions](RStabilityConditions.md)`, `[RSolve](RSolve.md)`, `[LinearRecurrence](../j-l/LinearRecurrence.md)`
+## See Also
+
+[`RStabilityConditions`](RStabilityConditions.md), [`RSolve`](RSolve.md), [`LinearRecurrence`](../j-l/LinearRecurrence.md).

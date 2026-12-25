@@ -35,6 +35,6 @@ symMatrix([
 ]).entries; // => [['1', 'x'], ['0', '1']]
 ```
 
-### See Also
+## See Also
 
-`[sym](sym.md)`, `[symDet](symDet.md)`, `[symCtranspose](symCtranspose.md)`
+[`sym`](sym.md), [`symDet`](symDet.md), [`symCtranspose`](symCtranspose.md)

@@ -31,4 +31,6 @@ The additive partial-fraction elements of a rational expression.
 partialFractionElements('(x^2 + 1)/((x + 1)^2*x)', 'x'); // => ['1/x', '-2/(x + 1)^2']
 ```
 
-### See Also`[ApartSquareFree](../a-1/ApartSquareFree.md)`, `[numden](../n-o/numden.md)`, `[simplifyFraction](../s-1/simplifyFraction.md)`
+## See Also
+
+[`ApartSquareFree`](../a-1/ApartSquareFree.md), [`numden`](../n-o/numden.md), [`simplifyFraction`](../s-1/simplifyFraction.md).

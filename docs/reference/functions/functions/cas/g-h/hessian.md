@@ -34,4 +34,6 @@ The Hessian matrix of an expression.
 hessian('x^2*y', ['x', 'y']); // => [['2 * y', '2 * x'], ['2 * x', '0']]
 ```
 
-### See Also`[jacobian](../j-l/jacobian.md)`, `[laplacian](../j-l/laplacian.md)`, `[gradientSymbolic](gradientSymbolic.md)`
+## See Also
+
+[`jacobian`](../j-l/jacobian.md), [`laplacian`](../j-l/laplacian.md), [`gradientSymbolic`](gradientSymbolic.md).

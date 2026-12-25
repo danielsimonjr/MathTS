@@ -32,6 +32,6 @@ An expression as a Meijer G function.
 meijerGReduce('sin(x)', 'x').text; // => 'sqrt(pi)*MeijerG([[], []], [[1/2], [0]], x^2/4)'
 ```
 
-### See Also
+## See Also
 
-`[foxHReduce](../f-2/foxHReduce.md)`, `[symbolicIntegral](../s-3/symbolicIntegral.md)`, `[MellinTransform](MellinTransform.md)`
+[`foxHReduce`](../f-2/foxHReduce.md), [`symbolicIntegral`](../s-3/symbolicIntegral.md), [`MellinTransform`](MellinTransform.md)

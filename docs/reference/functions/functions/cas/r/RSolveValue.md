@@ -34,4 +34,6 @@ RSolveValue(['a(n+1) == 2*a(n)', 'a(0) == 3'], 'a(n)'); // => '3*2^n'
 RSolveValue(['a(n+1) == 2*a(n)', 'a(0) == 3'], 'a(5)'); // => '96'
 ```
 
-### See Also`[RSolve](RSolve.md)`, `[RecurrenceTable](RecurrenceTable.md)`, `[solveRecurrence](../s-1/solveRecurrence.md)`, `[DifferenceRootReduce](../d-1/DifferenceRootReduce.md)`
+## See Also
+
+[`RSolve`](RSolve.md), [`RecurrenceTable`](RecurrenceTable.md), [`solveRecurrence`](../s-1/solveRecurrence.md), [`DifferenceRootReduce`](../d-1/DifferenceRootReduce.md).

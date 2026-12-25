@@ -37,4 +37,6 @@ Normalize([3, 4]); // => [0.6, 0.8]
 Normalize(['a', 'b']); // => ['a / sqrt(a^2 + b^2)', 'b / sqrt(a^2 + b^2)']
 ```
 
-### See Also`[ArcCurvature](../a-1/ArcCurvature.md)`, `[vectorPotential](../t-z/vectorPotential.md)`, `[potential](../p-q/potential.md)`
+## See Also
+
+[`ArcCurvature`](../a-1/ArcCurvature.md), [`vectorPotential`](../t-z/vectorPotential.md), [`potential`](../p-q/potential.md).

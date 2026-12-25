@@ -30,6 +30,6 @@ The closed-form integral of an expression.
 symbolicIntegral('x^2', 'x'); // => '(x)^3 / 3'
 ```
 
-### See Also
+## See Also
 
-`[integrate](../i-1/integrate.md)`, `[symbolicSum](symbolicSum.md)`, `[AsymptoticIntegrate](../a-1/AsymptoticIntegrate.md)`
+[`integrate`](../i-1/integrate.md), [`symbolicSum`](symbolicSum.md), [`AsymptoticIntegrate`](../a-1/AsymptoticIntegrate.md)

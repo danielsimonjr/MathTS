@@ -33,4 +33,6 @@ QuadraticIrrationalQ('sqrt(2)'); // => true
 QuadraticIrrationalQ('1 + sqrt(5)/2'); // => true
 ```
 
-### See Also`[IsolatingInterval](../i-1/IsolatingInterval.md)`, `[RootApproximant](../r/RootApproximant.md)`, `[RootReduce](../r/RootReduce.md)`
+## See Also
+
+[`IsolatingInterval`](../i-1/IsolatingInterval.md), [`RootApproximant`](../r/RootApproximant.md), [`RootReduce`](../r/RootReduce.md).

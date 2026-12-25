@@ -35,6 +35,6 @@ InverseFourierSequenceTransform(
 ); // => 'UnitStep(n)/2^n'
 ```
 
-### See Also
+## See Also
 
-`[FourierSequenceTransform](../f-1/FourierSequenceTransform.md)`, `[InverseZTransform](InverseZTransform.md)`, `inverseFourier`
+[`FourierSequenceTransform`](../f-1/FourierSequenceTransform.md), [`InverseZTransform`](InverseZTransform.md), `inverseFourier`

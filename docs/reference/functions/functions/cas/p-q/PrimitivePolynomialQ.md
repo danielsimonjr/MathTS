@@ -32,4 +32,6 @@ Whether a polynomial over a finite field is primitive.
 PrimitivePolynomialQ(FiniteField(3, 2).modulus, 3); // => true
 ```
 
-### See Also`[IrreduciblePolynomialQ](../i-1/IrreduciblePolynomialQ.md)`, `[FiniteField](../f-1/FiniteField.md)`, `[Cyclotomic](../c-1/Cyclotomic.md)`
+## See Also
+
+[`IrreduciblePolynomialQ`](../i-1/IrreduciblePolynomialQ.md), [`FiniteField`](../f-1/FiniteField.md), [`Cyclotomic`](../c-1/Cyclotomic.md).

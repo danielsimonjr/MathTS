@@ -31,6 +31,6 @@ A closed-form product (MATLAB name).
 symprod('k', 'k', 1, 4); // => '24'
 ```
 
-### See Also
+## See Also
 
-`[symbolicProd](../s-3/symbolicProd.md)`, `[symsum](symsum.md)`, `[AsymptoticProduct](../a-1/AsymptoticProduct.md)`
+[`symbolicProd`](../s-3/symbolicProd.md), [`symsum`](symsum.md), [`AsymptoticProduct`](../a-1/AsymptoticProduct.md)

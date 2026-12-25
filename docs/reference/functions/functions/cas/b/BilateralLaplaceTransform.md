@@ -34,4 +34,6 @@ The two-sided Laplace transform: an integral over the whole line.
 BilateralLaplaceTransform('exp(-t)*heaviside(t)', 't', 's'); // => '1/(s + 1)'
 ```
 
-### See Also`[LaplaceTransform](../j-l/LaplaceTransform.md)`, `[InverseLaplaceTransform](../i-1/InverseLaplaceTransform.md)`, `[BilateralZTransform](BilateralZTransform.md)`
+## See Also
+
+[`LaplaceTransform`](../j-l/LaplaceTransform.md), [`InverseLaplaceTransform`](../i-1/InverseLaplaceTransform.md), [`BilateralZTransform`](BilateralZTransform.md).

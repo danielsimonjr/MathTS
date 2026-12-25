@@ -32,4 +32,6 @@ The derivative of a field along a direction.
 directionalDerivative('x*y*z', ['x', 'y', 'z'], [1, 1, 1], { x: 1, y: 2, z: 3 }); // => 6.350852961204408
 ```
 
-### See Also`[gradientSymbolic](../g-h/gradientSymbolic.md)`, `[partialDerivative](../p-q/partialDerivative.md)`, `[jacobian](../j-l/jacobian.md)`
+## See Also
+
+[`gradientSymbolic`](../g-h/gradientSymbolic.md), [`partialDerivative`](../p-q/partialDerivative.md), [`jacobian`](../j-l/jacobian.md).

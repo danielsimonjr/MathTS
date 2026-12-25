@@ -40,4 +40,6 @@ NorlundB(2, 'a'); // => 'a^2/4 - a/12'
 
 `NorlundB(2n, 1)` are the classical Bernoulli numbers, and `NorlundB(n+1, n+1)` are the Bernoulli polynomials of degree n at 1.
 
-### See Also`[DirichletTransform](../d-1/DirichletTransform.md)`, `[ExponentialGeneratingFunction](../e/ExponentialGeneratingFunction.md)`, `[GeneratingFunction](../g-h/GeneratingFunction.md)`
+## See Also
+
+[`DirichletTransform`](../d-1/DirichletTransform.md), [`ExponentialGeneratingFunction`](../e/ExponentialGeneratingFunction.md), [`GeneratingFunction`](../g-h/GeneratingFunction.md).

@@ -31,6 +31,6 @@ A high-precision sum.
 vpasum('1/k^2', 'k', 1, Infinity); // => '1.644934066848226436472415166646'
 ```
 
-### See Also
+## See Also
 
-`[symsum](../s-4/symsum.md)`, `[NSum](../n-o/NSum.md)`, `[vpaintegral](vpaintegral.md)`
+[`symsum`](../s-4/symsum.md), [`NSum`](../n-o/NSum.md), [`vpaintegral`](vpaintegral.md)

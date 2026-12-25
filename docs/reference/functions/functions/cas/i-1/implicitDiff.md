@@ -33,6 +33,6 @@ dy/dx of an implicit equation at a point.
 implicitDiff('x^2 + y^2 - 25', 'x', 'y', { x: 3, y: 4 }); // => -0.7500000002683039
 ```
 
-### See Also
+## See Also
 
-`[partialDerivative](../p-q/partialDerivative.md)`, `[D](../d-1/D.md)`, `[Dt](../d-1/Dt.md)`
+[`partialDerivative`](../p-q/partialDerivative.md), [`D`](../d-1/D.md), [`Dt`](../d-1/Dt.md)

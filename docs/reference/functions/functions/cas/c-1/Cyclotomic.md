@@ -35,4 +35,6 @@ Cyclotomic(6, 'x'); // => 'x^2 - x + 1'
 Cyclotomic(6, 2); // => 3
 ```
 
-### See Also`[Factor](../f-1/Factor.md)`, `[IrreduciblePolynomialQ](../i-1/IrreduciblePolynomialQ.md)`, `[PolynomialGCD](../p-q/PolynomialGCD.md)`
+## See Also
+
+[`Factor`](../f-1/Factor.md), [`IrreduciblePolynomialQ`](../i-1/IrreduciblePolynomialQ.md), [`PolynomialGCD`](../p-q/PolynomialGCD.md).

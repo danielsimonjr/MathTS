@@ -34,4 +34,6 @@ symCtranspose([
 ]); // => [['conj(a)', 'conj(c)'], ['conj(b)', 'conj(d)']]
 ```
 
-### See Also`[symTranspose](../s-3/symTranspose.md)`, `[adjoint](../a-1/adjoint.md)`, `[symInv](symInv.md)`
+## See Also
+
+[`symTranspose`](../s-3/symTranspose.md), [`adjoint`](../a-1/adjoint.md), [`symInv`](symInv.md).

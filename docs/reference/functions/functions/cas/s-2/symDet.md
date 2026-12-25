@@ -38,4 +38,6 @@ symDet([
 ]); // => 'a*d - b*c'
 ```
 
-### See Also`[symInv](symInv.md)`, `[adjoint](../a-1/adjoint.md)`, `[symCond](symCond.md)`
+## See Also
+
+[`symInv`](symInv.md), [`adjoint`](../a-1/adjoint.md), [`symCond`](symCond.md).

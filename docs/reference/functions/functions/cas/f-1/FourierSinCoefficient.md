@@ -34,4 +34,6 @@ The coefficient of sin(n t) in the sine series on [0, pi].
 FourierSinCoefficient('t', 't', 1); // => '2'
 ```
 
-### See Also`[FourierSinSeries](../f-2/FourierSinSeries.md)`, `[FourierCosCoefficient](FourierCosCoefficient.md)`, `[FourierTrigSeries](../f-2/FourierTrigSeries.md)`
+## See Also
+
+[`FourierSinSeries`](../f-2/FourierSinSeries.md), [`FourierCosCoefficient`](FourierCosCoefficient.md), [`FourierTrigSeries`](../f-2/FourierTrigSeries.md).

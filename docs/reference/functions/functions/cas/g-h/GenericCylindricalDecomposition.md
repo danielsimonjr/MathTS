@@ -34,4 +34,6 @@ The full-dimension part of the solution set, with the boundary surfaces.
 GenericCylindricalDecomposition('x^2 + y^2 <= 1', ['x', 'y']); // => { region: '-1 < x && x < 1 && -sqrt(1 - x^2) < y && y < sqrt(1 - x^2)', boundary: 'x - 1 == 0 || x + 1 == 0 || x^2 + y^2 - 1 == 0' }
 ```
 
-### See Also`[CylindricalDecomposition](../c-1/CylindricalDecomposition.md)`, `[CylindricalDecompositionFunction](../c-1/CylindricalDecompositionFunction.md)`, `[Resolve](../r/Resolve.md)`
+## See Also
+
+[`CylindricalDecomposition`](../c-1/CylindricalDecomposition.md), [`CylindricalDecompositionFunction`](../c-1/CylindricalDecompositionFunction.md), [`Resolve`](../r/Resolve.md).

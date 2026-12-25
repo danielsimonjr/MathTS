@@ -31,6 +31,6 @@ Integration by parts in an unevaluated integral.
 integrateByParts('integrate(x*exp(x), x)', 'exp(x)'); // => 'x * exp(x) - integral(exp(x), x)'
 ```
 
-### See Also
+## See Also
 
-`[changeIntegrationVariable](../c-1/changeIntegrationVariable.md)`, `[IntegrateChangeVariables](IntegrateChangeVariables.md)`, `[symbolicIntegral](../s-3/symbolicIntegral.md)`
+[`changeIntegrationVariable`](../c-1/changeIntegrationVariable.md), [`IntegrateChangeVariables`](IntegrateChangeVariables.md), [`symbolicIntegral`](../s-3/symbolicIntegral.md)

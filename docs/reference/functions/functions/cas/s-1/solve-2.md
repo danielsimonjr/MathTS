@@ -42,6 +42,6 @@ solve('exp(x) = 2', 'x'); // => ['log(2)']
 solve('cos(x) - x', 'x', { numeric: true, range: [0, 1] }); // => [0.7390851332151607]
 ```
 
-### See Also
+## See Also
 
-`[solveExact](solveExact.md)`, `[Solve](Solve.md)`, `[NSolve](../n-o/NSolve.md)`, `[Roots](../r/Roots.md)`
+[`solveExact`](solveExact.md), [`Solve`](Solve.md), [`NSolve`](../n-o/NSolve.md), [`Roots`](../r/Roots.md)

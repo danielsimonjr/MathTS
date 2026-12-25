@@ -32,4 +32,6 @@ FactorTerms('4*x + 6*y'); // => '2*(2*x + 3*y)'
 FactorTerms('2*a*x*y + 2*a*y + 4*x + 4', 'x'); // => '2*(a*y + 2)*(x + 1)'
 ```
 
-### See Also`[FactorTermsList](FactorTermsList.md)`, `[Factor](Factor.md)`, `[Collect](../c-1/Collect.md)`
+## See Also
+
+[`FactorTermsList`](FactorTermsList.md), [`Factor`](Factor.md), [`Collect`](../c-1/Collect.md).

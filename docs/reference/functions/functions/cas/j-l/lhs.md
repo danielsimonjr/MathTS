@@ -31,4 +31,6 @@ The left side of a relation.
 lhs('a = b'); // => 'a'
 ```
 
-### See Also`[rhs](../r/rhs.md)`, `[addSides](../a-1/addSides.md)`, `[applySides](../a-1/applySides.md)`
+## See Also
+
+[`rhs`](../r/rhs.md), [`addSides`](../a-1/addSides.md), [`applySides`](../a-1/applySides.md).

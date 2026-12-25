@@ -40,6 +40,6 @@ sympref('PolynomialDisplayStyle', 'default'); // => 'ascend'
 sympref('PolynomialDisplayStyle'); // => 'default'
 ```
 
-### See Also
+## See Also
 
-`[ifourier](../i-1/ifourier.md)`, `[symbolicFourier](../s-3/symbolicFourier.md)`, `[ilaplace](../i-1/ilaplace.md)`
+[`ifourier`](../i-1/ifourier.md), [`symbolicFourier`](../s-3/symbolicFourier.md), [`ilaplace`](../i-1/ilaplace.md)

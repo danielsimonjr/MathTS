@@ -32,4 +32,6 @@ strictInequalities('x <= 1'); // => 'x < 1'
 strictInequalities('x < 1', false); // => 'x <= 1'
 ```
 
-### See Also`[isStrictInequality](../i-2/isStrictInequality.md)`, `[between](../b/between.md)`, `[Reduce](../r/Reduce.md)`
+## See Also
+
+[`isStrictInequality`](../i-2/isStrictInequality.md), [`between`](../b/between.md), [`Reduce`](../r/Reduce.md).

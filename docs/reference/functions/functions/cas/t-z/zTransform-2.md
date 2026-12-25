@@ -31,6 +31,6 @@ The one-sided z-transform (table name).
 zTransform('n^2', 'n', 'z'); // => 'z*(z + 1)/(z - 1)^3'
 ```
 
-### See Also
+## See Also
 
-`[ztrans](ztrans.md)`, `[ZTransform](ZTransform.md)`, `[InverseZTransform](../i-1/InverseZTransform.md)`
+[`ztrans`](ztrans.md), [`ZTransform`](ZTransform.md), [`InverseZTransform`](../i-1/InverseZTransform.md)

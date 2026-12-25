@@ -30,6 +30,6 @@ Rewrite an expression under assumptions.
 refine('abs(x)', 'x > 0'); // => 'x'
 ```
 
-### See Also
+## See Also
 
-`[abs](../../../arithmetic/arith-dispatch/a-l/abs.md)` and assumptions: see `[assume](../a-1/assume.md)`, `[assumeAlso](../a-2/assumeAlso.md)`, `[isAlways](../i-2/isAlways.md)`
+[`abs`](../../../arithmetic/arith-dispatch/a-l/abs.md) and assumptions: see [`assume`](../a-1/assume.md), [`assumeAlso`](../a-2/assumeAlso.md), [`isAlways`](../i-2/isAlways.md)

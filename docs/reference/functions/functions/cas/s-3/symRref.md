@@ -34,4 +34,6 @@ symRref([
 ]); // => [['1', '0', '1/8'], ['0', '1', '5/8']]
 ```
 
-### See Also`[symColspace](../s-2/symColspace.md)`, `[symRank](symRank.md)`, `[symPinv](symPinv.md)`
+## See Also
+
+[`symColspace`](../s-2/symColspace.md), [`symRank`](symRank.md), [`symPinv`](symPinv.md).

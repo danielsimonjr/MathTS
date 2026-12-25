@@ -31,6 +31,6 @@ The inverse Laplace transform of a node or text.
 inverseLaplaceTransform('1/(s^2 + 1)', 's', 't'); // => 'sin(1 * t)'
 ```
 
-### See Also
+## See Also
 
-`[inverseLaplace](inverseLaplace.md)`, `[ilaplace](ilaplace.md)`, `[LaplaceTransform](../j-l/LaplaceTransform.md)`
+[`inverseLaplace`](inverseLaplace.md), [`ilaplace`](ilaplace.md), [`LaplaceTransform`](../j-l/LaplaceTransform.md)

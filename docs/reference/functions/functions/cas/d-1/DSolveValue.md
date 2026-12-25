@@ -35,4 +35,6 @@ DSolveValue("y' = -2*y, y(0) = 1", 'y(x)', 'x'); // => 'exp(-2 * x)'
 DSolveValue("y'' + y = 0", 'y(x)', 'x'); // => 'C1 * cos(x) + C2 * sin(x)'
 ```
 
-### See Also`[DSolve](DSolve.md)`, `[AsymptoticDSolveValue](../a-1/AsymptoticDSolveValue.md)`, `[NDSolveValue](../n-o/NDSolveValue.md)`
+## See Also
+
+[`DSolve`](DSolve.md), [`AsymptoticDSolveValue`](../a-1/AsymptoticDSolveValue.md), [`NDSolveValue`](../n-o/NDSolveValue.md).

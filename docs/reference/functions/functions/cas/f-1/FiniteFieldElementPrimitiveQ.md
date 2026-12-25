@@ -32,4 +32,6 @@ FiniteFieldElementPrimitiveQ(FiniteField(3, 'x^2 + 1').element([1, 1])); // => t
 FiniteFieldElementPrimitiveQ(FiniteField(3, 'x^2 + 1').element([0, 1])); // => false
 ```
 
-### See Also`[FiniteField](FiniteField.md)`, `[FrobeniusAutomorphism](../f-2/FrobeniusAutomorphism.md)`, `[FiniteFieldElementTrace](FiniteFieldElementTrace.md)`
+## See Also
+
+[`FiniteField`](FiniteField.md), [`FrobeniusAutomorphism`](../f-2/FrobeniusAutomorphism.md), [`FiniteFieldElementTrace`](FiniteFieldElementTrace.md).

@@ -30,6 +30,6 @@ The rectangular form of a complex expression.
 rectangular('3 + 2*i'); // => '3 + 2*i'
 ```
 
-### See Also
+## See Also
 
-`[explicit](../e/explicit.md)`, `[decomp](../d-2/decomp.md)`, `[simplifyFraction](../s-1/simplifyFraction.md)`
+[`explicit`](../e/explicit.md), [`decomp`](../d-2/decomp.md), [`simplifyFraction`](../s-1/simplifyFraction.md)

@@ -33,4 +33,6 @@ The extended greatest common divisor of two polynomials.
 PolynomialExtendedGCD('x^2 + 1', 'x - 1', 'x'); // => ['1', ['1/2', '-x/2 - 1/2']]
 ```
 
-### See Also`[PolynomialGCD](PolynomialGCD.md)`, `[PolynomialQuotientRemainder](PolynomialQuotientRemainder.md)`, `[PolynomialMod](PolynomialMod.md)`
+## See Also
+
+[`PolynomialGCD`](PolynomialGCD.md), [`PolynomialQuotientRemainder`](PolynomialQuotientRemainder.md), [`PolynomialMod`](PolynomialMod.md).

@@ -31,4 +31,6 @@ The poles of a rational function.
 poles('1/((z + 1)^2)', 'z'); // => { poles: ['-1'], orders: [2], residues: ['0'] }
 ```
 
-### See Also`[functionPoles](../f-3/functionPoles.md)`, `[ResidueSum](../r/ResidueSum.md)`, `[finverse](../f-2/finverse.md)`
+## See Also
+
+[`functionPoles`](../f-3/functionPoles.md), [`ResidueSum`](../r/ResidueSum.md), [`finverse`](../f-2/finverse.md).

@@ -32,4 +32,6 @@ The Frobenius map of a finite field.
 FrobeniusAutomorphism(FiniteField(2, 3).element(2)).toString(); // => 'g^2'
 ```
 
-### See Also`[FiniteFieldElementTrace](../f-1/FiniteFieldElementTrace.md)`, `[FiniteFieldElementNorm](../f-1/FiniteFieldElementNorm.md)`, `[FiniteFieldEmbedding](../f-1/FiniteFieldEmbedding.md)`
+## See Also
+
+[`FiniteFieldElementTrace`](../f-1/FiniteFieldElementTrace.md), [`FiniteFieldElementNorm`](../f-1/FiniteFieldElementNorm.md), [`FiniteFieldEmbedding`](../f-1/FiniteFieldEmbedding.md).

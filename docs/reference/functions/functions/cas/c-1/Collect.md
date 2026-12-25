@@ -33,4 +33,6 @@ Collect the terms of an expression by powers of one or more variables.
 Collect('(1 + x)^2*y', 'x'); // => 'y*x^2 + 2*y*x + y'
 ```
 
-### See Also`Expand`, `[FactorTermsList](../f-1/FactorTermsList.md)`, `[MonomialList](../m/MonomialList.md)`
+## See Also
+
+`Expand`, [`FactorTermsList`](../f-1/FactorTermsList.md), [`MonomialList`](../m/MonomialList.md).

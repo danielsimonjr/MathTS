@@ -35,4 +35,6 @@ Closed-form eigenvalues and eigenfunctions of a linear differential operator.
 DEigensystem(["-u''(x)", 'u = 0'], 'u(x)', ['x', 0, 'L'], 2); // => { eigenvalues: ['pi^2 / L^2', '4 * pi^2 / L^2'], eigenfunctions: ['sin(pi * x / L)', 'sin(2 * pi * x / L)'] }
 ```
 
-### See Also`[DEigenvalues](DEigenvalues.md)`, `[NDEigensystem](../n-o/NDEigensystem.md)`, `[NDEigenvalues](../n-o/NDEigenvalues.md)`
+## See Also
+
+[`DEigenvalues`](DEigenvalues.md), [`NDEigensystem`](../n-o/NDEigensystem.md), [`NDEigenvalues`](../n-o/NDEigenvalues.md).

@@ -33,4 +33,6 @@ The surface integral of a field by nested adaptive quadrature.
 NSurfaceIntegrate('x^2', ['x', 'y', 'z'], { type: 'sphere', radius: 1 }); // => 4.188790204786366
 ```
 
-### See Also`[SurfaceIntegrate](../s-1/SurfaceIntegrate.md)`, `[NLineIntegrate](NLineIntegrate.md)`, `[Volume](../t-z/Volume.md)`
+## See Also
+
+[`SurfaceIntegrate`](../s-1/SurfaceIntegrate.md), [`NLineIntegrate`](NLineIntegrate.md), [`Volume`](../t-z/Volume.md).

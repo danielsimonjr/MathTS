@@ -35,4 +35,6 @@ PolynomialMod('x^2', 'a*x + 1'); // => 'x^2'
 PolynomialMod('x^3 + 1', ['x^2 + 1', 5]); // => '4*x + 1'
 ```
 
-### See Also`[PolynomialQuotientRemainder](PolynomialQuotientRemainder.md)`, `[PolynomialReduce](PolynomialReduce.md)`, `[Factor](../f-1/Factor.md)`
+## See Also
+
+[`PolynomialQuotientRemainder`](PolynomialQuotientRemainder.md), [`PolynomialReduce`](PolynomialReduce.md), [`Factor`](../f-1/Factor.md).

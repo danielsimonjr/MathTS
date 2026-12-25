@@ -47,4 +47,6 @@ symEig([
 ]).values; // => ['(a + b - sqrt(a^2 - 2*a*b + b^2))/2', '(a + b + sqrt(a^2 - 2*a*b + b^2))/2']
 ```
 
-### See Also`[symJordan](symJordan.md)`, `[jordan](../j-l/jordan.md)`, `[symDet](symDet.md)`
+## See Also
+
+[`symJordan`](symJordan.md), [`jordan`](../j-l/jordan.md), [`symDet`](symDet.md).

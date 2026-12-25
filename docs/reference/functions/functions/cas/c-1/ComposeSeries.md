@@ -32,4 +32,6 @@ The composition of power series.
 ComposeSeries(Series('exp(x)', ['x', 0, 3]), Series('sin(x)', ['x', 0, 3])).toString(); // => '1 + x + x^2/2 + O(x^4)'
 ```
 
-### See Also`[InverseSeries](../i-1/InverseSeries.md)`, `[Series](../s-1/Series.md)`, `[BigO](../b/BigO.md)`
+## See Also
+
+[`InverseSeries`](../i-1/InverseSeries.md), [`Series`](../s-1/Series.md), [`BigO`](../b/BigO.md).

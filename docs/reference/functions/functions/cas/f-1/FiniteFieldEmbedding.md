@@ -36,4 +36,6 @@ const embed = FiniteFieldEmbedding(FiniteField(2, 2), FiniteField(2, 4));
 embed(FiniteField(2, 2).element(2)).toString(); // => 'g^2 + g'
 ```
 
-### See Also`[FiniteField](FiniteField.md)`, `[FrobeniusAutomorphism](../f-2/FrobeniusAutomorphism.md)`, `[FromFiniteField](../f-2/FromFiniteField.md)`
+## See Also
+
+[`FiniteField`](FiniteField.md), [`FrobeniusAutomorphism`](../f-2/FrobeniusAutomorphism.md), [`FromFiniteField`](../f-2/FromFiniteField.md).

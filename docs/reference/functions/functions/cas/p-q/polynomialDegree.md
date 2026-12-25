@@ -31,4 +31,6 @@ The degree of a symbolic polynomial.
 polynomialDegree('x^3 + 2*x', 'x'); // => 3
 ```
 
-### See Also`[Exponent](../e/Exponent.md)`, `[sym2poly](../s-2/sym2poly.md)`, `[CoefficientRules](../c-1/CoefficientRules.md)`
+## See Also
+
+[`Exponent`](../e/Exponent.md), [`sym2poly`](../s-2/sym2poly.md), [`CoefficientRules`](../c-1/CoefficientRules.md).

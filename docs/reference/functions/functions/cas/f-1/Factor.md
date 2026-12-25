@@ -42,4 +42,6 @@ Factor('x^2 + 1', { gaussianIntegers: true }); // => '(x + i)*(x - i)'
 Factor('x^2 - 2', { extension: 'sqrt(2)' }); // => '(x - sqrt(2))*(x + sqrt(2))'
 ```
 
-### See Also`[FactorList](FactorList.md)`, `[FactorSquareFree](FactorSquareFree.md)`, `[FactorTermsList](FactorTermsList.md)`, `[IrreduciblePolynomialQ](../i-1/IrreduciblePolynomialQ.md)`
+## See Also
+
+[`FactorList`](FactorList.md), [`FactorSquareFree`](FactorSquareFree.md), [`FactorTermsList`](FactorTermsList.md), [`IrreduciblePolynomialQ`](../i-1/IrreduciblePolynomialQ.md).

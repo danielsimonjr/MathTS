@@ -33,4 +33,6 @@ The solution values of equations.
 SolveValues('x^2 = 4', 'x'); // => [-2, 2]
 ```
 
-### See Also`[Solve](Solve.md)`, `[NSolveValues](../n-o/NSolveValues.md)`, `[FindInstance](../f-1/FindInstance.md)`
+## See Also
+
+[`Solve`](Solve.md), [`NSolveValues`](../n-o/NSolveValues.md), [`FindInstance`](../f-1/FindInstance.md).

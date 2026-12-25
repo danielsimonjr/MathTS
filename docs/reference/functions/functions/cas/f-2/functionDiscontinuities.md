@@ -31,4 +31,6 @@ The discontinuities of a function.
 functionDiscontinuities('1/x', 'x'); // => { variable: 'x', points: [0], conditions: ['x = 0'], isEverywhereContinuous: false }
 ```
 
-### See Also`[discontPoints](../d-2/discontPoints.md)`, `[functionContinuous](functionContinuous.md)`, `[isContinuous](../i-2/isContinuous.md)`
+## See Also
+
+[`discontPoints`](../d-2/discontPoints.md), [`functionContinuous`](functionContinuous.md), [`isContinuous`](../i-2/isContinuous.md).

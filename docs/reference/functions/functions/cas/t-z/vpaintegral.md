@@ -31,6 +31,6 @@ A high-precision integral.
 vpaintegral('exp(-x^2)', 'x', 0, Infinity); // => '0.88622692545275801364908374167057'
 ```
 
-### See Also
+## See Also
 
-`[vpasum](vpasum.md)`, `[integrate](../i-1/integrate.md)`, `[vpa](vpa.md)`
+[`vpasum`](vpasum.md), [`integrate`](../i-1/integrate.md), [`vpa`](vpa.md)

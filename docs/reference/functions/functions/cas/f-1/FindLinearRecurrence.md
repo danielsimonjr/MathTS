@@ -34,4 +34,6 @@ FindLinearRecurrence([1, 1, 2, 3, 5, 8]); // => [1, 1]
 FindLinearRecurrence([1, 2, 6, 24, 120]); // => null
 ```
 
-### See Also`[LinearRecurrence](../j-l/LinearRecurrence.md)`, `[FindSequenceFunction](FindSequenceFunction.md)`, `[FindGeneratingFunction](FindGeneratingFunction.md)`
+## See Also
+
+[`LinearRecurrence`](../j-l/LinearRecurrence.md), [`FindSequenceFunction`](FindSequenceFunction.md), [`FindGeneratingFunction`](FindGeneratingFunction.md).

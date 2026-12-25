@@ -41,4 +41,6 @@ FourierCosCoefficient('t^2', 't', 2); // => '1'
 FourierCosSeries('abs(t)', 't', 2); // => 'pi/2 - 4*cos(t)/pi'
 ```
 
-### See Also`[FourierCosSeries](FourierCosSeries.md)`, `[FourierSinCoefficient](FourierSinCoefficient.md)`, `[FourierTrigSeries](../f-2/FourierTrigSeries.md)`
+## See Also
+
+[`FourierCosSeries`](FourierCosSeries.md), [`FourierSinCoefficient`](FourierSinCoefficient.md), [`FourierTrigSeries`](../f-2/FourierTrigSeries.md).

@@ -34,4 +34,6 @@ ZTransform('a^n', 'n', 'z'); // => 'z/(z - a)'
 ZTransform('n', 'n', 'z'); // => 'z/(z^2 - 2*z + 1)'
 ```
 
-### See Also`[InverseZTransform](../i-1/InverseZTransform.md)`, `[BilateralZTransform](../b/BilateralZTransform.md)`, `[FourierSequenceTransform](../f-1/FourierSequenceTransform.md)`
+## See Also
+
+[`InverseZTransform`](../i-1/InverseZTransform.md), [`BilateralZTransform`](../b/BilateralZTransform.md), [`FourierSequenceTransform`](../f-1/FourierSequenceTransform.md).

@@ -35,4 +35,6 @@ Reduce('(x - 1)/(x + 2) <= 0', 'x'); // => '-2 < x <= 1'
 Reduce('sin(x) >= 1/2', 'x', { domain: [0, '2*pi'] }); // => 'pi/6 <= x <= 5*pi/6'
 ```
 
-### See Also`[FunctionDomain](../f-2/FunctionDomain.md)`, `[Resolve](Resolve.md)`, `[CylindricalDecomposition](../c-1/CylindricalDecomposition.md)`, `[ForAll](../f-1/ForAll.md)`
+## See Also
+
+[`FunctionDomain`](../f-2/FunctionDomain.md), [`Resolve`](Resolve.md), [`CylindricalDecomposition`](../c-1/CylindricalDecomposition.md), [`ForAll`](../f-1/ForAll.md).

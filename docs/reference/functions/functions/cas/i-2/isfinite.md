@@ -34,6 +34,6 @@ isfinite(3.5); // => true
 isfinite(Infinity); // => false
 ```
 
-### See Also
+## See Also
 
-`[isinf](isinf.md)`, `[isnan](isnan.md)`, `[logical](../j-l/logical.md)`
+[`isinf`](isinf.md), [`isnan`](isnan.md), [`logical`](../j-l/logical.md)

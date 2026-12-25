@@ -37,4 +37,6 @@ CylindricalDecomposition('x^3 - x > 0', 'x'); // => '-1 < x && x < 0 || x > 1'
 CylindricalDecomposition('x^2 + y^2 <= 1', ['x', 'y']); // => '-1 <= x && x <= 1 && -sqrt(1 - x^2) <= y && y <= sqrt(1 - x^2)'
 ```
 
-### See Also`[GenericCylindricalDecomposition](../g-h/GenericCylindricalDecomposition.md)`, `[Resolve](../r/Resolve.md)`, `[Reduce](../r/Reduce.md)`
+## See Also
+
+[`GenericCylindricalDecomposition`](../g-h/GenericCylindricalDecomposition.md), [`Resolve`](../r/Resolve.md), [`Reduce`](../r/Reduce.md).

@@ -31,4 +31,6 @@ Expand the numerators of a rational expression.
 expandNumerator('(x + 1)^2/(x - 1)'); // => '(x^2 + 2*x + 1)/(x - 1)'
 ```
 
-### See Also`[expandDenominator](expandDenominator.md)`, `[numden](../n-o/numden.md)`, `[simplifyFraction](../s-1/simplifyFraction.md)`
+## See Also
+
+[`expandDenominator`](expandDenominator.md), [`numden`](../n-o/numden.md), [`simplifyFraction`](../s-1/simplifyFraction.md).

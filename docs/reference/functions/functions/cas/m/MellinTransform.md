@@ -40,4 +40,6 @@ MellinTransform('exp(-x)', 'x', 's'); // => 'gamma(s)'
 InverseMellinTransform(MellinTransform('exp(-x)', 'x', 's'), 's', 'x'); // => 'exp(-x)'
 ```
 
-### See Also`[InverseMellinTransform](../i-1/InverseMellinTransform.md)`, `[MellinConvolve](MellinConvolve.md)`, `[LaplaceTransform](../j-l/LaplaceTransform.md)`
+## See Also
+
+[`InverseMellinTransform`](../i-1/InverseMellinTransform.md), [`MellinConvolve`](MellinConvolve.md), [`LaplaceTransform`](../j-l/LaplaceTransform.md).

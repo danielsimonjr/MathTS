@@ -38,4 +38,6 @@ casDerivative('x^3 + x', 'x'); // => '3 * x ^ 2 + 1'
 
 The list form returns a Promise and its values stay in prose: `casDerivative(['x^2', 'x^3'], 'x')` gives `['2*x', '3*x^2']`.
 
-### See Also`[D](../d-1/D.md)`, `[casSimplify](casSimplify.md)`, `[casExpand](casExpand.md)`
+## See Also
+
+[`D`](../d-1/D.md), [`casSimplify`](casSimplify.md), [`casExpand`](casExpand.md).

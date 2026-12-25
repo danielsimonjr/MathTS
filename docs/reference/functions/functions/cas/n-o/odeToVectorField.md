@@ -33,4 +33,6 @@ odeToVectorField("y'' = (1 - y^2)*y' - y").V; // => ['Y[2]', '-Y[1]^2*Y[2] - Y[1
 odeToVectorField("y'' = (1 - y^2)*y' - y").S; // => ['y(t)', 'diff(y(t), t)']
 ```
 
-### See Also`[reduceDifferentialOrder](../r/reduceDifferentialOrder.md)`, `[odeFunction](odeFunction.md)`, `[reduceDAEToODE](../r/reduceDAEToODE.md)`
+## See Also
+
+[`reduceDifferentialOrder`](../r/reduceDifferentialOrder.md), [`odeFunction`](odeFunction.md), [`reduceDAEToODE`](../r/reduceDAEToODE.md).

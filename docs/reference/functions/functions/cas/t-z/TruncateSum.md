@@ -32,6 +32,6 @@ Truncate sums and products in an expression.
 TruncateSum('1 + symsum(x^k/k!, k, 0, Infinity)', 3); // => 'x^2/2 + x + 2'
 ```
 
-### See Also
+## See Also
 
-`[symsum](../s-4/symsum.md)`, `[symbolicSum](../s-3/symbolicSum.md)`, `[AsymptoticSum](../a-1/AsymptoticSum.md)`, `[NSum](../n-o/NSum.md)`
+[`symsum`](../s-4/symsum.md), [`symbolicSum`](../s-3/symbolicSum.md), [`AsymptoticSum`](../a-1/AsymptoticSum.md), [`NSum`](../n-o/NSum.md)

@@ -34,4 +34,6 @@ changeIntegrationVariable('integral(f(x + c), x, a, b)', 'x + c', 'x'); // => 'i
 changeIntegrationVariable('integral(cos(log(x)), x)', 'log(x)', 't'); // => 'integral(cos(t) * exp(t), t)'
 ```
 
-### See Also`[IntegrateChangeVariables](../i-1/IntegrateChangeVariables.md)`, `[integrateByParts](../i-1/integrateByParts.md)`, `[symbolicIntegral](../s-3/symbolicIntegral.md)`
+## See Also
+
+[`IntegrateChangeVariables`](../i-1/IntegrateChangeVariables.md), [`integrateByParts`](../i-1/integrateByParts.md), [`symbolicIntegral`](../s-3/symbolicIntegral.md).

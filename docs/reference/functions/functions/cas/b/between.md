@@ -38,4 +38,6 @@ between([0, 3])(1.5); // => true
 between('x', [0, '2*pi']); // => '0 <= x && x <= 2*pi'
 ```
 
-### See Also`[Reduce](../r/Reduce.md)`, `[FunctionDomain](../f-2/FunctionDomain.md)`, `[strictInequalities](../s-1/strictInequalities.md)`
+## See Also
+
+[`Reduce`](../r/Reduce.md), [`FunctionDomain`](../f-2/FunctionDomain.md), [`strictInequalities`](../s-1/strictInequalities.md).

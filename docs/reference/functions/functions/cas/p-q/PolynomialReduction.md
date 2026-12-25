@@ -31,4 +31,6 @@ The remainder of a polynomial division by a list of divisors.
 PolynomialReduction('x^3*y', ['x^2 - y', 'y^2 - 1'], ['x', 'y']); // => 'x'
 ```
 
-### See Also`[PolynomialReduce](PolynomialReduce.md)`, `[GroebnerBasis](../g-h/GroebnerBasis.md)`, `[PolynomialMod](PolynomialMod.md)`
+## See Also
+
+[`PolynomialReduce`](PolynomialReduce.md), [`GroebnerBasis`](../g-h/GroebnerBasis.md), [`PolynomialMod`](PolynomialMod.md).

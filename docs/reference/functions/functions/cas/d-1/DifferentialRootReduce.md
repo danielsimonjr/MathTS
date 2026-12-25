@@ -34,4 +34,6 @@ DifferentialRootReduce('x*exp(x)', 'x').coefficients; // => ['-x - 1', 'x']
 DifferentialRootReduce('x*exp(x)', 'x').initial; // => ['y(1) == e']
 ```
 
-### See Also`[DifferenceRootReduce](DifferenceRootReduce.md)`, `[D](D.md)`, `[DSolve](DSolve.md)`
+## See Also
+
+[`DifferenceRootReduce`](DifferenceRootReduce.md), [`D`](D.md), [`DSolve`](DSolve.md).

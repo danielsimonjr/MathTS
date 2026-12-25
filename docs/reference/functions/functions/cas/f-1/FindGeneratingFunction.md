@@ -34,4 +34,6 @@ FindGeneratingFunction([1, 1, 2, 3, 5, 8, 13], 'x'); // => '1/(1 - x^2 - x)'
 FindGeneratingFunction([1, 1, 1 / 2, 1 / 6, 1 / 24, 1 / 120], 'x'); // => 'exp(x)'
 ```
 
-### See Also`[GeneratingFunction](../g-h/GeneratingFunction.md)`, `[LinearRecurrence](../j-l/LinearRecurrence.md)`, `[FindSequenceFunction](FindSequenceFunction.md)`
+## See Also
+
+[`GeneratingFunction`](../g-h/GeneratingFunction.md), [`LinearRecurrence`](../j-l/LinearRecurrence.md), [`FindSequenceFunction`](FindSequenceFunction.md).

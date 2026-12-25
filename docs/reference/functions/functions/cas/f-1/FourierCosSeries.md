@@ -33,4 +33,6 @@ The cosine series of an expression on [0, pi].
 FourierCosSeries('abs(t)', 't', 2); // => 'pi/2 - 4*cos(t)/pi'
 ```
 
-### See Also`[FourierCosCoefficient](FourierCosCoefficient.md)`, `[FourierSinSeries](../f-2/FourierSinSeries.md)`, `[FourierTrigSeries](../f-2/FourierTrigSeries.md)`
+## See Also
+
+[`FourierCosCoefficient`](FourierCosCoefficient.md), [`FourierSinSeries`](../f-2/FourierSinSeries.md), [`FourierTrigSeries`](../f-2/FourierTrigSeries.md).

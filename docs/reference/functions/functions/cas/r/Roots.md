@@ -33,4 +33,6 @@ The roots of a polynomial equation as a disjunction.
 Roots('x^3 = 2*x^2', 'x'); // => 'x = 0 || x = 0 || x = 2'
 ```
 
-### See Also`[Solve](../s-1/Solve.md)`, `[ToRadicals](../t-z/ToRadicals.md)`, `[NRoots](../n-o/NRoots.md)`
+## See Also
+
+[`Solve`](../s-1/Solve.md), [`ToRadicals`](../t-z/ToRadicals.md), [`NRoots`](../n-o/NRoots.md).

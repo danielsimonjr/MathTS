@@ -32,4 +32,6 @@ The one-sided convolution of two functions.
 UnilateralConvolve('exp(-x)', 'x', 'x', 'y'); // => 'y + exp(-y) - 1'
 ```
 
-### See Also`[UnilateralDiscreteConvolve](UnilateralDiscreteConvolve.md)`, `[LaplaceTransform](../j-l/LaplaceTransform.md)`, `[MellinConvolve](../m/MellinConvolve.md)`
+## See Also
+
+[`UnilateralDiscreteConvolve`](UnilateralDiscreteConvolve.md), [`LaplaceTransform`](../j-l/LaplaceTransform.md), [`MellinConvolve`](../m/MellinConvolve.md).

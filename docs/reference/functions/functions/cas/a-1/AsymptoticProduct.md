@@ -38,6 +38,6 @@ AsymptoticProduct('k', 'k', 1, 'n', 'n', 1); // => 'n^n*exp(-n)*(sqrt(n)*sqrt(pi
 
 `AsymptoticProduct('k', 'k', 1, 'n', 'n', 1)` is Stirling's formula for n!.
 
-### See Also
+## See Also
 
 [`AsymptoticSum`](../a-1/AsymptoticSum.md) is the additive counterpart, and [`symbolicProduct`](../s-3/symbolicProduct.md) computes finite products exactly.

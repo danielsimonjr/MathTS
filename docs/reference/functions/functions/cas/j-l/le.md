@@ -32,4 +32,6 @@ le(1, 1); // => true
 le('x', 'y').expr; // => 'x <= y'
 ```
 
-### See Also`[ge](../g-h/ge.md)`, `[lt](lt.md)`, `[gt](../g-h/gt.md)`, `[eq](../e/eq.md)`
+## See Also
+
+[`ge`](../g-h/ge.md), [`lt`](lt.md), [`gt`](../g-h/gt.md), [`eq`](../e/eq.md).

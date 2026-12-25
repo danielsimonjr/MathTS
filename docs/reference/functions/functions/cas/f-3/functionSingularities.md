@@ -33,4 +33,6 @@ functionSingularities('1/(x^2 - 1)', 'x').points.length; // => 2
 functionSingularities('tan(x)', 'x', { domain: [0, 10] }).points.length; // => 3
 ```
 
-### See Also`[functionDiscontinuities](../f-2/functionDiscontinuities.md)`, `[functionPoles](functionPoles.md)`, `[discontPoints](../d-2/discontPoints.md)`
+## See Also
+
+[`functionDiscontinuities`](../f-2/functionDiscontinuities.md), [`functionPoles`](functionPoles.md), [`discontPoints`](../d-2/discontPoints.md).

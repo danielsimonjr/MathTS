@@ -42,4 +42,6 @@ Wronskian(['exp(x)', 'exp(2*x)'], 'x'); // => 'exp(x)*exp(2 * x)'
 Wronskian(['exp(x)', 'exp(2*x)'], 'x', { at: 0.5 }); // => 4.4816890703380645
 ```
 
-### See Also`[DifferentialRootReduce](../d-1/DifferentialRootReduce.md)`, `[DSolve](../d-1/DSolve.md)`, `[D](../d-1/D.md)`
+## See Also
+
+[`DifferentialRootReduce`](../d-1/DifferentialRootReduce.md), [`DSolve`](../d-1/DSolve.md), [`D`](../d-1/D.md).

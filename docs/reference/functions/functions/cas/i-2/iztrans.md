@@ -31,6 +31,6 @@ The inverse z-transform (MATLAB name).
 iztrans('z/(z - 1/2)', 'z', 'n'); // => '1/2^n'
 ```
 
-### See Also
+## See Also
 
-`[ztrans](../t-z/ztrans.md)`, `[InverseZTransform](../i-1/InverseZTransform.md)`, `[BilateralZTransform](../b/BilateralZTransform.md)`
+[`ztrans`](../t-z/ztrans.md), [`InverseZTransform`](../i-1/InverseZTransform.md), [`BilateralZTransform`](../b/BilateralZTransform.md)

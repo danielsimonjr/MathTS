@@ -36,6 +36,6 @@ solveBlock({
 }).find({ r: 5 }).values.x; // => 2.2360679775069987
 ```
 
-### See Also
+## See Also
 
-`[FindInstance](../f-1/FindInstance.md)`, `solve`, `[NSolveValues](../n-o/NSolveValues.md)`
+[`FindInstance`](../f-1/FindInstance.md), `solve`, [`NSolveValues`](../n-o/NSolveValues.md)

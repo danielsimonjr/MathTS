@@ -31,4 +31,6 @@ Whether a function is bijective on the reals.
 functionBijective('x^3', 'x'); // => true
 ```
 
-### See Also`[functionSurjective](../f-3/functionSurjective.md)`, `[Solve](../s-1/Solve.md)`, `[finverse](finverse.md)`
+## See Also
+
+[`functionSurjective`](../f-3/functionSurjective.md), [`Solve`](../s-1/Solve.md), [`finverse`](finverse.md).

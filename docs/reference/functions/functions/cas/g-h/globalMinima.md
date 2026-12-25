@@ -31,4 +31,6 @@ The global minima of a function.
 globalMinima('x^2', 'x').length; // => 1
 ```
 
-### See Also`[globalExtrema](globalExtrema.md)`, `[globalMaxima](globalMaxima.md)`, `[localMinima](../j-l/localMinima.md)`
+## See Also
+
+[`globalExtrema`](globalExtrema.md), [`globalMaxima`](globalMaxima.md), [`localMinima`](../j-l/localMinima.md).

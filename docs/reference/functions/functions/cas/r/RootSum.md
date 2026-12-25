@@ -34,4 +34,6 @@ RootSum('x^3 - x + 1', 'x', '1/(x + 2)').exact; // => '11/5'
 RootSum('x^2 - 2', 'x', 'exp(x)').value; // => 4.356367113217141
 ```
 
-### See Also`[Roots](Roots.md)`, `[Resultant](Resultant.md)`, `[RootReduce](RootReduce.md)`
+## See Also
+
+[`Roots`](Roots.md), [`Resultant`](Resultant.md), [`RootReduce`](RootReduce.md).

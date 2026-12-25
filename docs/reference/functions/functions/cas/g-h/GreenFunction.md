@@ -34,4 +34,6 @@ The Green function of a linear differential operator.
 GreenFunction(["-u''(x)", 'u(0) = 0', 'u(1) = 0'], 'u(x)', ['x', 0, 1], 's'); // => '(s - s * x) * heaviside(x - s) + (x - s * x) * heaviside(s - x)'
 ```
 
-### See Also`[DSolve](../d-1/DSolve.md)`, `[DEigensystem](../d-1/DEigensystem.md)`, `[DSolveValue](../d-1/DSolveValue.md)`
+## See Also
+
+[`DSolve`](../d-1/DSolve.md), [`DEigensystem`](../d-1/DEigensystem.md), [`DSolveValue`](../d-1/DSolveValue.md).

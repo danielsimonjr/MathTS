@@ -34,6 +34,6 @@ Asymptotic expansion of the probability of an event.
 AsymptoticProbability('x > a', 'x', ['Normal', 0, 1], 'a'); // => 'sqrt(2) * exp(-a^2 / 2) / (2 * sqrt(pi) * a)'
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticExpectation`](../a-1/AsymptoticExpectation.md) expands expectations, and [`AsymptoticIntegrate`](../a-1/AsymptoticIntegrate.md) expands integrals.

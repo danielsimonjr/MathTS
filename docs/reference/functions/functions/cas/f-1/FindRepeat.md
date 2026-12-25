@@ -35,4 +35,6 @@ FindRepeat([1, 2, 3, 1, 2, 3, 1]); // => [1, 2, 3]
 FindRepeat('abababa'); // => 'ab'
 ```
 
-### See Also`[FindTransientRepeat](FindTransientRepeat.md)`, `[FindSequenceFunction](FindSequenceFunction.md)`, `[LinearRecurrence](../j-l/LinearRecurrence.md)`
+## See Also
+
+[`FindTransientRepeat`](FindTransientRepeat.md), [`FindSequenceFunction`](FindSequenceFunction.md), [`LinearRecurrence`](../j-l/LinearRecurrence.md).

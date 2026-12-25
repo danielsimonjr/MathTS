@@ -38,4 +38,6 @@ symJordan([
 ]).P; // => [['1', '0'], ['0', '1']]
 ```
 
-### See Also`[symEig](symEig.md)`, `[jordan](../j-l/jordan.md)`, `[symExpm](symExpm.md)`
+## See Also
+
+[`symEig`](symEig.md), [`jordan`](../j-l/jordan.md), [`symExpm`](symExpm.md).

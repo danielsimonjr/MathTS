@@ -34,4 +34,6 @@ The Hankel transform of an expression.
 HankelTransform('exp(-r)', 'r', 's'); // => '1/(s^2 + 1)^(3/2)'
 ```
 
-### See Also`[InverseHankelTransform](../i-1/InverseHankelTransform.md)`, `[LaplaceTransform](../j-l/LaplaceTransform.md)`, `[FourierTransform](../f-2/FourierTransform.md)`
+## See Also
+
+[`InverseHankelTransform`](../i-1/InverseHankelTransform.md), [`LaplaceTransform`](../j-l/LaplaceTransform.md), [`FourierTransform`](../f-2/FourierTransform.md).

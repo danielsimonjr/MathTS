@@ -39,4 +39,6 @@ sym([
 sym('x').expr; // => 'x'
 ```
 
-### See Also`[syms](../s-4/syms.md)`, `[symMatrix](symMatrix.md)`, `[vpa](../t-z/vpa.md)`
+## See Also
+
+[`syms`](../s-4/syms.md), [`symMatrix`](symMatrix.md), [`vpa`](../t-z/vpa.md).

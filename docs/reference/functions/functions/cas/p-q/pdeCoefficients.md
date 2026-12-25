@@ -32,4 +32,6 @@ The coefficients of a PDE for the finite-element solvers.
 pdeCoefficients('-diff(u(x,t), x, 2) + sin(x)', 'u(x,t)', ['x', 't']).f; // => '-sin(x)'
 ```
 
-### See Also`[pdeCoefficientsToDouble](pdeCoefficientsToDouble.md)`, `[NDSolveValue](../n-o/NDSolveValue.md)`, `[DSolveChangeVariables](../d-1/DSolveChangeVariables.md)`
+## See Also
+
+[`pdeCoefficientsToDouble`](pdeCoefficientsToDouble.md), [`NDSolveValue`](../n-o/NDSolveValue.md), [`DSolveChangeVariables`](../d-1/DSolveChangeVariables.md).

@@ -37,6 +37,6 @@ symLinsolve(
 ).x; // => ['1', '0']
 ```
 
-### See Also
+## See Also
 
-`[equationsToMatrix](../e/equationsToMatrix.md)`, `[Solve](../s-1/Solve.md)`, `[symInv](symInv.md)`
+[`equationsToMatrix`](../e/equationsToMatrix.md), [`Solve`](../s-1/Solve.md), [`symInv`](symInv.md)

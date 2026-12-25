@@ -38,4 +38,6 @@ symExpm([
 ]); // => [['exp(1)', '0'], ['0', 'exp(2)']]
 ```
 
-### See Also`[symFunm](symFunm.md)`, `[symLogm](symLogm.md)`, `[symSqrtm](../s-3/symSqrtm.md)`
+## See Also
+
+[`symFunm`](symFunm.md), [`symLogm`](symLogm.md), [`symSqrtm`](../s-3/symSqrtm.md).

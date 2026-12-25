@@ -48,6 +48,6 @@ The antiderivative of `x*exp(x)` comes back with explicit coefficients:
 integrate('x*exp(x)', 'x'); // => '1 * (x) * exp(x) - 1 * exp(x)'
 ```
 
-### See Also
+## See Also
 
-`[symbolicIntegral](../s-3/symbolicIntegral.md)`, `[changeIntegrationVariable](../c-1/changeIntegrationVariable.md)`, `[integrateByParts](integrateByParts.md)`, `[LaplaceTransform](../j-l/LaplaceTransform.md)`
+[`symbolicIntegral`](../s-3/symbolicIntegral.md), [`changeIntegrationVariable`](../c-1/changeIntegrationVariable.md), [`integrateByParts`](integrateByParts.md), [`LaplaceTransform`](../j-l/LaplaceTransform.md)

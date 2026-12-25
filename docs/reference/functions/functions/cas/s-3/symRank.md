@@ -34,4 +34,6 @@ symRank([
 ]); // => 1
 ```
 
-### See Also`[symRref](symRref.md)`, `[symColspace](../s-2/symColspace.md)`, `[symPinv](symPinv.md)`
+## See Also
+
+[`symRref`](symRref.md), [`symColspace`](../s-2/symColspace.md), [`symPinv`](symPinv.md).

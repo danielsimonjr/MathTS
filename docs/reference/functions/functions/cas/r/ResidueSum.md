@@ -41,4 +41,6 @@ The sum of a region with floating roots carries small numerical noise in the rea
 ResidueSum('1/(z^2+1)', { region: (p) => p.im > 0 }).im; // => -0.5000000000000003
 ```
 
-### See Also`[contourIntegrate](../c-2/contourIntegrate.md)`, `[poles](../p-q/poles.md)`, `[symbolicPrincipalValue](../s-3/symbolicPrincipalValue.md)`
+## See Also
+
+[`contourIntegrate`](../c-2/contourIntegrate.md), [`poles`](../p-q/poles.md), [`symbolicPrincipalValue`](../s-3/symbolicPrincipalValue.md).

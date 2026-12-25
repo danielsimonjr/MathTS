@@ -29,6 +29,6 @@ A model in new state coordinates.
 
 `stateSpaceTransform(ss([[0, 1], [-2, -3]], [[0], [1]], [[1, 0]], [[0]]), [[1, 1], [-1, -2]])` gives a model whose `A` is `diag(-1, -2)`: it composes with the model builders (`ss`, `affineStateSpaceModel`, `nonlinearStateSpaceModel`).
 
-### See Also
+## See Also
 
-`[nonlinearStateSpaceModel](../n-o/nonlinearStateSpaceModel.md)`, `[carlemanLinearize](../c-1/carlemanLinearize.md)`, `[reduceDifferentialOrder](../r/reduceDifferentialOrder.md)`
+[`nonlinearStateSpaceModel`](../n-o/nonlinearStateSpaceModel.md), [`carlemanLinearize`](../c-1/carlemanLinearize.md), [`reduceDifferentialOrder`](../r/reduceDifferentialOrder.md)

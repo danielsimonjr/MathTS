@@ -48,6 +48,6 @@ Area(
 ); // => 6
 ```
 
-### See Also
+## See Also
 
 [`Volume`](../t-z/Volume.md) measures three-dimensional regions and solids, and [`Region`](../../../geometry/regions/r-1/Region.md) builds regions of any dimension.

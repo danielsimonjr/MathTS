@@ -34,4 +34,6 @@ symTranspose([
 ]); // => [['a', 'c'], ['b', 'd']]
 ```
 
-### See Also`[symCtranspose](../s-2/symCtranspose.md)`, `[symTril](symTril.md)`, `[symTriu](symTriu.md)`
+## See Also
+
+[`symCtranspose`](../s-2/symCtranspose.md), [`symTril`](symTril.md), [`symTriu`](symTriu.md).

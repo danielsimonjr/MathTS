@@ -33,4 +33,6 @@ hasAssumption('g', 'integer'); // => true
 clearAssumptions('g');
 ```
 
-### See Also`[assume](../a-1/assume.md)`, `[hasAssumption](../g-h/hasAssumption.md)`, `[getAssumptions](../g-h/getAssumptions.md)`
+## See Also
+
+[`assume`](../a-1/assume.md), [`hasAssumption`](../g-h/hasAssumption.md), [`getAssumptions`](../g-h/getAssumptions.md).

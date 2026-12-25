@@ -31,4 +31,6 @@ The Horner form of a polynomial.
 horner('x^3 + 2*x^2 + x', 'x'); // => 'x*(x*(x + 2) + 1)'
 ```
 
-### See Also`[coeffs](../c-1/coeffs.md)`, `[Collect](../c-1/Collect.md)`, `[decomp](../d-2/decomp.md)`
+## See Also
+
+[`coeffs`](../c-1/coeffs.md), [`Collect`](../c-1/Collect.md), [`decomp`](../d-2/decomp.md).

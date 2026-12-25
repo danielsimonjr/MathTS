@@ -46,4 +46,6 @@ symSort(
 ).values; // => [['1', '3'], ['1', '4']]
 ```
 
-### See Also`[symCat](../s-2/symCat.md)`, `[symReshape](symReshape.md)`, `[colon](../c-1/colon.md)`
+## See Also
+
+[`symCat`](../s-2/symCat.md), [`symReshape`](symReshape.md), [`colon`](../c-1/colon.md).

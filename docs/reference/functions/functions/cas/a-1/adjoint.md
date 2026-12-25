@@ -37,4 +37,6 @@ adjoint([
 ]); // => [[4, -2], [-3, 1]]
 ```
 
-### See Also`[symCtranspose](../s-2/symCtranspose.md)`, `[symTranspose](../s-3/symTranspose.md)`, `[symInv](../s-2/symInv.md)`
+## See Also
+
+[`symCtranspose`](../s-2/symCtranspose.md), [`symTranspose`](../s-3/symTranspose.md), [`symInv`](../s-2/symInv.md).

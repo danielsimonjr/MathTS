@@ -32,6 +32,6 @@ laplace('1', 't', 's'); // => '1/s'
 laplace('t^2', 't', 's'); // => '2/s^3'
 ```
 
-### See Also
+## See Also
 
-`[LaplaceTransform](LaplaceTransform.md)`, `[ilaplace](../i-1/ilaplace.md)`, `[symbolicFourier](../s-3/symbolicFourier.md)`
+[`LaplaceTransform`](LaplaceTransform.md), [`ilaplace`](../i-1/ilaplace.md), [`symbolicFourier`](../s-3/symbolicFourier.md)

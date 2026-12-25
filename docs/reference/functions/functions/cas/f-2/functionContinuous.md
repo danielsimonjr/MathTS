@@ -31,4 +31,6 @@ Whether a function is continuous.
 functionContinuous('x^2', 'x'); // => true
 ```
 
-### See Also`[isContinuous](../i-2/isContinuous.md)`, `[functionDiscontinuities](functionDiscontinuities.md)`, `[discontPoints](../d-2/discontPoints.md)`
+## See Also
+
+[`isContinuous`](../i-2/isContinuous.md), [`functionDiscontinuities`](functionDiscontinuities.md), [`discontPoints`](../d-2/discontPoints.md).

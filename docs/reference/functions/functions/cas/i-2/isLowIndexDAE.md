@@ -31,6 +31,6 @@ Whether a DAE already has index 1.
 isLowIndexDAE(['x1 - sin(x2) = 0', "x2' = u"], ['x1', 'x2']); // => true
 ```
 
-### See Also
+## See Also
 
-`[reduceDAEIndex](../r/reduceDAEIndex.md)`, `[daeIncidenceMatrix](../d-1/daeIncidenceMatrix.md)`, `[daeFunction](../d-1/daeFunction.md)`
+[`reduceDAEIndex`](../r/reduceDAEIndex.md), [`daeIncidenceMatrix`](../d-1/daeIncidenceMatrix.md), [`daeFunction`](../d-1/daeFunction.md)

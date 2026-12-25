@@ -32,4 +32,6 @@ The inverse Fourier transform.
 InverseFourierTransform(FourierTransform('exp(-abs(t))', 't', 'w'), 'w', 't'); // => 'exp(-abs(t))'
 ```
 
-### See Also`[FourierTransform](../f-2/FourierTransform.md)`, `[InverseFourierCosTransform](InverseFourierCosTransform.md)`, `[InverseFourierSinTransform](InverseFourierSinTransform.md)`, `[ifourier](ifourier.md)`
+## See Also
+
+[`FourierTransform`](../f-2/FourierTransform.md), [`InverseFourierCosTransform`](InverseFourierCosTransform.md), [`InverseFourierSinTransform`](InverseFourierSinTransform.md), [`ifourier`](ifourier.md).

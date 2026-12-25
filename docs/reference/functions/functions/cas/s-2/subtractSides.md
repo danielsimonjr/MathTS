@@ -32,6 +32,6 @@ subtractSides('x + 1 = 3', '1'); // => 'x = 2'
 addSides('x <= 2', '-1'); // => 'x - 1 <= 1'
 ```
 
-### See Also
+## See Also
 
-`[addSides](../a-1/addSides.md)`, `[multiplySides](../m/multiplySides.md)`, `[divideSides](../d-2/divideSides.md)`
+[`addSides`](../a-1/addSides.md), [`multiplySides`](../m/multiplySides.md), [`divideSides`](../d-2/divideSides.md)

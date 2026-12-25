@@ -34,4 +34,6 @@ all([true, true]); // => true
 all([]); // => true
 ```
 
-### See Also`[any](any.md)`, `[symMax](../s-2/symMax.md)`, `[symMin](../s-3/symMin.md)`
+## See Also
+
+[`any`](any.md), [`symMax`](../s-2/symMax.md), [`symMin`](../s-3/symMin.md).

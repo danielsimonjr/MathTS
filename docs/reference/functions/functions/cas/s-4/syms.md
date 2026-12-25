@@ -33,4 +33,6 @@ syms('x', 'positive').x.expr; // => 'x'
 syms('f(x, y)').f.params; // => ['x', 'y']
 ```
 
-### See Also`[assume](../a-1/assume.md)`, `[sym](../s-2/sym.md)`, `[symfun](../s-3/symfun.md)`
+## See Also
+
+[`assume`](../a-1/assume.md), [`sym`](../s-2/sym.md), [`symfun`](../s-3/symfun.md).

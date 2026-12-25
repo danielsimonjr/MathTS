@@ -31,4 +31,6 @@ The Hilbert transform (MATLAB name).
 htrans('sin(t)', 't', 'x'); // => '-cos(x)'
 ```
 
-### See Also`[ihtrans](../i-1/ihtrans.md)`, `[InverseHilbertTransform](../i-1/InverseHilbertTransform.md)`, `[FourierTransform](../f-2/FourierTransform.md)`
+## See Also
+
+[`ihtrans`](../i-1/ihtrans.md), [`InverseHilbertTransform`](../i-1/InverseHilbertTransform.md), [`FourierTransform`](../f-2/FourierTransform.md).

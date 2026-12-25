@@ -42,4 +42,6 @@ LineIntegrate(
 ); // => 'sqrt(2) / 3'
 ```
 
-### See Also`[SurfaceIntegrate](../s-1/SurfaceIntegrate.md)`, `[Area](../a-1/Area.md)`, `[NLineIntegrate](../n-o/NLineIntegrate.md)`
+## See Also
+
+[`SurfaceIntegrate`](../s-1/SurfaceIntegrate.md), [`Area`](../a-1/Area.md), [`NLineIntegrate`](../n-o/NLineIntegrate.md).

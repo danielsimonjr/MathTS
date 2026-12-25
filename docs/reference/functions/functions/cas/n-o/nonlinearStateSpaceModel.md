@@ -37,4 +37,6 @@ nonlinearStateSpaceModel(
 ).linearize().A; // => [[0, 1], [-9.81, 0]]
 ```
 
-### See Also`[affineStateSpaceModel](../a-1/affineStateSpaceModel.md)`, `[stateSpaceTransform](../s-1/stateSpaceTransform.md)`, `[carlemanLinearize](../c-1/carlemanLinearize.md)`
+## See Also
+
+[`affineStateSpaceModel`](../a-1/affineStateSpaceModel.md), [`stateSpaceTransform`](../s-1/stateSpaceTransform.md), [`carlemanLinearize`](../c-1/carlemanLinearize.md).

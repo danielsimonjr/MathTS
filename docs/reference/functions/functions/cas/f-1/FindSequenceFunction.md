@@ -35,4 +35,6 @@ FindSequenceFunction([1, 4, 9, 16, 25]); // => 'n^2'
 FindSequenceFunction([1, 2, 6, 24, 120, 720]); // => 'gamma(n + 1)'
 ```
 
-### See Also`[FindLinearRecurrence](FindLinearRecurrence.md)`, `[FindGeneratingFunction](FindGeneratingFunction.md)`, `[LinearRecurrence](../j-l/LinearRecurrence.md)`
+## See Also
+
+[`FindLinearRecurrence`](FindLinearRecurrence.md), [`FindGeneratingFunction`](FindGeneratingFunction.md), [`LinearRecurrence`](../j-l/LinearRecurrence.md).

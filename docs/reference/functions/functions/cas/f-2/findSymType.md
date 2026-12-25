@@ -32,4 +32,6 @@ findSymType('3', 'constant'); // => ['3']
 findSymType('x', 'variable'); // => ['x']
 ```
 
-### See Also`[mapSymType](../m/mapSymType.md)`, `[isSymType](../i-2/isSymType.md)`, `[symFunType](../s-2/symFunType.md)`
+## See Also
+
+[`mapSymType`](../m/mapSymType.md), [`isSymType`](../i-2/isSymType.md), [`symFunType`](../s-2/symFunType.md).

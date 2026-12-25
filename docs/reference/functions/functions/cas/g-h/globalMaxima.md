@@ -31,4 +31,6 @@ The global maxima of a function.
 globalMaxima('sin(x)', 'x').length; // => 1
 ```
 
-### See Also`[globalExtrema](globalExtrema.md)`, `[globalMinima](globalMinima.md)`, `[localMaxima](../j-l/localMaxima.md)`
+## See Also
+
+[`globalExtrema`](globalExtrema.md), [`globalMinima`](globalMinima.md), [`localMaxima`](../j-l/localMaxima.md).

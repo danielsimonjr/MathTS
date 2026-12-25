@@ -31,6 +31,6 @@ The Cauchy principal value.
 symbolicPrincipalValue('1/x', 'x', -1, 1); // => '0'
 ```
 
-### See Also
+## See Also
 
-`[contourIntegrate](../c-2/contourIntegrate.md)`, `[ResidueSum](../r/ResidueSum.md)`, `[symbolicIntegral](symbolicIntegral.md)`
+[`contourIntegrate`](../c-2/contourIntegrate.md), [`ResidueSum`](../r/ResidueSum.md), [`symbolicIntegral`](symbolicIntegral.md)

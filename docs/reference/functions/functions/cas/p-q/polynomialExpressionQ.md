@@ -31,4 +31,6 @@ Whether an expression is a polynomial.
 polynomialExpressionQ('x^2 + 1', 'x'); // => true
 ```
 
-### See Also`[rationalExpressionQ](../r/rationalExpressionQ.md)`, `[polynomialDegree](polynomialDegree.md)`, `polynomialReduce`
+## See Also
+
+[`rationalExpressionQ`](../r/rationalExpressionQ.md), [`polynomialDegree`](polynomialDegree.md), `polynomialReduce.

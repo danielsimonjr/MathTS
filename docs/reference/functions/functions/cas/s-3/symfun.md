@@ -32,6 +32,6 @@ A symbolic function object.
 symfun('x^2 + y^2', ['x', 'y'], 'f').call(2, 3).expr; // => '13'
 ```
 
-### See Also
+## See Also
 
-`[argnames](../a-1/argnames.md)`, `[formula](../f-2/formula.md)`, `[symFunType](../s-2/symFunType.md)`, `[syms](../s-4/syms.md)`
+[`argnames`](../a-1/argnames.md), [`formula`](../f-2/formula.md), [`symFunType`](../s-2/symFunType.md), [`syms`](../s-4/syms.md)

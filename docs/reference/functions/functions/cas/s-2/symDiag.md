@@ -42,4 +42,6 @@ symDiag(
 ); // => ['2']
 ```
 
-### See Also`[symTril](../s-3/symTril.md)`, `[symTriu](../s-3/symTriu.md)`, `[symVertcat](../s-3/symVertcat.md)`
+## See Also
+
+[`symTril`](../s-3/symTril.md), [`symTriu`](../s-3/symTriu.md), [`symVertcat`](../s-3/symVertcat.md).

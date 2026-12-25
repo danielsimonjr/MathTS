@@ -31,4 +31,6 @@ The convexity of a function.
 functionConvexity('x^2', 'x'); // => 1
 ```
 
-### See Also`[FunctionMonotonicity](FunctionMonotonicity.md)`, `[globalExtrema](../g-h/globalExtrema.md)`, `[localExtrema](../j-l/localExtrema.md)`
+## See Also
+
+[`FunctionMonotonicity`](FunctionMonotonicity.md), [`globalExtrema`](../g-h/globalExtrema.md), [`localExtrema`](../j-l/localExtrema.md).

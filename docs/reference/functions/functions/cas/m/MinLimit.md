@@ -40,6 +40,6 @@ MinLimit('abs(x)/x', 'x', 0); // => '-1'
 MaxLimit('abs(x)/x', 'x', 0); // => '1'
 ```
 
-### See Also
+## See Also
 
 [`MaxLimit`](../m/MaxLimit.md) gives the largest limit point, and [`Limit`](../j-l/Limit.md) gives the limit when it exists.

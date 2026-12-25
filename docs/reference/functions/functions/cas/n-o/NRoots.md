@@ -32,4 +32,6 @@ All complex roots of a polynomial equation, numerically.
 NRoots('x^5 = 1', 'x').length; // => 5
 ```
 
-### See Also`[NSolve](NSolve.md)`, `[Roots](../r/Roots.md)`, `[ToRadicals](../t-z/ToRadicals.md)`
+## See Also
+
+[`NSolve`](NSolve.md), [`Roots`](../r/Roots.md), [`ToRadicals`](../t-z/ToRadicals.md).

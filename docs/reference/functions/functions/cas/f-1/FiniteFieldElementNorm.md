@@ -33,4 +33,6 @@ The norm of an element of a finite field.
 FiniteFieldElementNorm(FiniteField(3, 'x^2 + 1').element([1, 1])); // => 2
 ```
 
-### See Also`[FiniteFieldElementTrace](FiniteFieldElementTrace.md)`, `[FiniteFieldEmbedding](FiniteFieldEmbedding.md)`, `[FrobeniusAutomorphism](../f-2/FrobeniusAutomorphism.md)`
+## See Also
+
+[`FiniteFieldElementTrace`](FiniteFieldElementTrace.md), [`FiniteFieldEmbedding`](FiniteFieldEmbedding.md), [`FrobeniusAutomorphism`](../f-2/FrobeniusAutomorphism.md).

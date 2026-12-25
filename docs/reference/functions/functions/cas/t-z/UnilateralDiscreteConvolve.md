@@ -31,4 +31,6 @@ The one-sided convolution of two sequences.
 UnilateralDiscreteConvolve('n', '1', 'n', 'm'); // => 'm*(m + 1)/2'
 ```
 
-### See Also`[DiscreteConvolve](../d-1/DiscreteConvolve.md)`, `[DiscreteShift](../d-1/DiscreteShift.md)`, `[DirichletConvolve](../d-1/DirichletConvolve.md)`
+## See Also
+
+[`DiscreteConvolve`](../d-1/DiscreteConvolve.md), [`DiscreteShift`](../d-1/DiscreteShift.md), [`DirichletConvolve`](../d-1/DirichletConvolve.md).

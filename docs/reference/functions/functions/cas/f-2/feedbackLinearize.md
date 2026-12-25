@@ -33,4 +33,6 @@ feedbackLinearize(affineStateSpaceModel({ a: ['-x^2'], b: [['1']], c: ['x'] }, [
   .relativeOrders; // => [1]
 ```
 
-### See Also`[stateTransformationLinearize](../s-1/stateTransformationLinearize.md)`, `[asymptoticOutputTracker](../a-2/asymptoticOutputTracker.md)`, `[affineStateSpaceModel](../a-1/affineStateSpaceModel.md)`
+## See Also
+
+[`stateTransformationLinearize`](../s-1/stateTransformationLinearize.md), [`asymptoticOutputTracker`](../a-2/asymptoticOutputTracker.md), [`affineStateSpaceModel`](../a-1/affineStateSpaceModel.md).

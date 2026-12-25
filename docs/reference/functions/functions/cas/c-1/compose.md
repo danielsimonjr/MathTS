@@ -31,4 +31,6 @@ Compose two expressions.
 compose('sin(x)^2', 'x + 1', 'z'); // => 'sin(z + 1)^2'
 ```
 
-### See Also`[ComposeSeries](ComposeSeries.md)`, `[D](../d-1/D.md)`, `[finverse](../f-2/finverse.md)`
+## See Also
+
+[`ComposeSeries`](ComposeSeries.md), [`D`](../d-1/D.md), [`finverse`](../f-2/finverse.md).

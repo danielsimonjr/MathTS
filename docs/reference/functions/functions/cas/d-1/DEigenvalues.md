@@ -32,4 +32,6 @@ Closed-form eigenvalues of a linear differential operator.
 DEigenvalues("-u''(x) + x^2*u(x)", 'u(x)', ['x', '-Infinity', 'Infinity'], 3); // => ['1', '3', '5']
 ```
 
-### See Also`[DEigensystem](DEigensystem.md)`, `[NDEigenvalues](../n-o/NDEigenvalues.md)`, `[NDEigensystem](../n-o/NDEigensystem.md)`
+## See Also
+
+[`DEigensystem`](DEigensystem.md), [`NDEigenvalues`](../n-o/NDEigenvalues.md), [`NDEigensystem`](../n-o/NDEigensystem.md).

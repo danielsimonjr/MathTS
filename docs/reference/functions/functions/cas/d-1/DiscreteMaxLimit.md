@@ -32,4 +32,6 @@ The limit superior of a sequence over the integers.
 DiscreteMaxLimit('(-1)^n*(1 + 1/n)', 'n'); // => '1'
 ```
 
-### See Also`[DiscreteMinLimit](DiscreteMinLimit.md)`, `[DiscreteLimit](DiscreteLimit.md)`, `[MaxLimit](../m/MaxLimit.md)`
+## See Also
+
+[`DiscreteMinLimit`](DiscreteMinLimit.md), [`DiscreteLimit`](DiscreteLimit.md), [`MaxLimit`](../m/MaxLimit.md).

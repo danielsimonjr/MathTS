@@ -35,6 +35,6 @@ AsymptoticSolve('y^2 = 1 + x', 'y', ['x', 0, 2]); // => [{ y: '-x^2/8 + x/2 + 1'
 AsymptoticSolve('y^2 = x^3', 'y', ['x', 0, 2]); // => [{ y: 'x^(3/2)' }, { y: '-x^(3/2)' }]
 ```
 
-### See Also
+## See Also
 
 [`AsymptoticDSolveValue`](../a-1/AsymptoticDSolveValue.md) expands ODE solutions, [`Solve`](../s-1/Solve.md) solves algebraically, and [`Series`](../s-1/Series.md) expands expressions.

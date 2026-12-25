@@ -36,4 +36,6 @@ InverseRadonTransform(
 ); // => 'exp(-x^2 - y^2)'
 ```
 
-### See Also`[RadonTransform](../r/RadonTransform.md)`, `[FourierTransform](../f-2/FourierTransform.md)`, `[htrans](../g-h/htrans.md)`
+## See Also
+
+[`RadonTransform`](../r/RadonTransform.md), [`FourierTransform`](../f-2/FourierTransform.md), [`htrans`](../g-h/htrans.md).

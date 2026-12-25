@@ -34,4 +34,6 @@ The divergence of a vector field.
 divergence(['x', 'y', 'z'], ['x', 'y', 'z']); // => '3'
 ```
 
-### See Also`[curl](../c-2/curl.md)`, `[vectorPotential](../t-z/vectorPotential.md)`, `[laplacian](../j-l/laplacian.md)`
+## See Also
+
+[`curl`](../c-2/curl.md), [`vectorPotential`](../t-z/vectorPotential.md), [`laplacian`](../j-l/laplacian.md).

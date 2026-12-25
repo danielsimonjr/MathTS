@@ -31,4 +31,6 @@ The right side of a relation.
 rhs('a = b'); // => 'b'
 ```
 
-### See Also`[lhs](../j-l/lhs.md)`, `[addSides](../a-1/addSides.md)`, `[subtractSides](../s-2/subtractSides.md)`
+## See Also
+
+[`lhs`](../j-l/lhs.md), [`addSides`](../a-1/addSides.md), [`subtractSides`](../s-2/subtractSides.md).

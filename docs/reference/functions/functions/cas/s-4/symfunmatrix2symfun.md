@@ -36,6 +36,6 @@ symfunmatrix2symfun(symfunmatrix(symmatrix('A', 2).det(), [symmatrix('A', 2)]))[
 ).expr; // => '-2'
 ```
 
-### See Also
+## See Also
 
-`[symfunmatrix](../s-3/symfunmatrix.md)`, `[symmatrix2sym](symmatrix2sym.md)`, `[symfun](../s-3/symfun.md)`
+[`symfunmatrix`](../s-3/symfunmatrix.md), [`symmatrix2sym`](symmatrix2sym.md), [`symfun`](../s-3/symfun.md)

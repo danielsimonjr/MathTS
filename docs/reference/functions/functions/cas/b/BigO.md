@@ -33,10 +33,6 @@ A series object that carries only the error term O((variable - center)^n).
 BigO('x', 3).add('exp(x)').toString(); // => '1 + x + x^2/2 + O(x^3)'
 ```
 
-### See Also
+## See Also
 
 [`Series`](../s-1/Series.md) builds a series from an expression, and [`SeriesCoefficient`](../s-1/SeriesCoefficient.md) reads one coefficient.
-
-```
-
-```

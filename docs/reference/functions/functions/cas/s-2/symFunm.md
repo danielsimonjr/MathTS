@@ -37,4 +37,6 @@ symFunm(
 ); // => [['1', '1'], ['0', '1']]
 ```
 
-### See Also`[symExpm](symExpm.md)`, `[symLogm](symLogm.md)`, `[symSqrtm](../s-3/symSqrtm.md)`
+## See Also
+
+[`symExpm`](symExpm.md), [`symLogm`](symLogm.md), [`symSqrtm`](../s-3/symSqrtm.md).

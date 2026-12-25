@@ -41,4 +41,6 @@ The result value is a complex record; read its parts:
 contourIntegrate('exp(z) / z^3', 'z', { center: 0, radius: 1 }).value.re; // => 0
 ```
 
-### See Also`[ResidueSum](../r/ResidueSum.md)`, `[functionPoles](../f-3/functionPoles.md)`, `[symbolicPrincipalValue](../s-3/symbolicPrincipalValue.md)`
+## See Also
+
+[`ResidueSum`](../r/ResidueSum.md), [`functionPoles`](../f-3/functionPoles.md), [`symbolicPrincipalValue`](../s-3/symbolicPrincipalValue.md).

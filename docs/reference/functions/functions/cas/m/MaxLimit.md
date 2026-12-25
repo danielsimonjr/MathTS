@@ -41,6 +41,6 @@ MinLimit('sin(x)^2 + 3', 'x', 'Infinity'); // => '3'
 MinLimit('abs(x)/x', 'x', 0); // => '-1'
 ```
 
-### See Also
+## See Also
 
 [`MinLimit`](../m/MinLimit.md) gives the smallest limit point, and [`Limit`](../j-l/Limit.md) gives the limit when it exists.

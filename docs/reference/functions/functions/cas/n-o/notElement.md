@@ -31,4 +31,6 @@ notElement(0.5, 'Integers'); // => true
 notElement(1, 'Integers'); // => false
 ```
 
-### See Also`[inDomain](../i-1/inDomain.md)`, `[symIn](../s-2/symIn.md)`, `[Exists](../e/Exists.md)`
+## See Also
+
+[`inDomain`](../i-1/inDomain.md), [`symIn`](../s-2/symIn.md), [`Exists`](../e/Exists.md).

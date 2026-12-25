@@ -32,4 +32,6 @@ The polynomial data behind an expression.
 extractSymbolicPolynomial('a*x^2 + 1', 'x').denseCoeffs; // => ['1', '0', 'a']
 ```
 
-### See Also`[CoefficientList](../c-1/CoefficientList.md)`, `[Collect](../c-1/Collect.md)`, `[Exponent](Exponent.md)`
+## See Also
+
+[`CoefficientList`](../c-1/CoefficientList.md), [`Collect`](../c-1/Collect.md), [`Exponent`](Exponent.md).

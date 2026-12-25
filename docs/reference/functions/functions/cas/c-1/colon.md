@@ -34,4 +34,6 @@ The integer sequence of a range.
 colon(1, 5); // => [1, 2, 3, 4, 5]
 ```
 
-### See Also`[all](../a-1/all.md)`, `[any](../a-1/any.md)`, `[symCat](../s-2/symCat.md)`, `[mtimes](../m/mtimes.md)`
+## See Also
+
+[`all`](../a-1/all.md), [`any`](../a-1/any.md), [`symCat`](../s-2/symCat.md), [`mtimes`](../m/mtimes.md).

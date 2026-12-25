@@ -34,4 +34,6 @@ Exponent('x^3 + 2*x + 1', 'x'); // => 3
 Exponent([1, 2, 3]); // => 2
 ```
 
-### See Also`[Coefficient](../c-1/Coefficient.md)`, `[CoefficientList](../c-1/CoefficientList.md)`, `[CoefficientRules](../c-1/CoefficientRules.md)`
+## See Also
+
+[`Coefficient`](../c-1/Coefficient.md), [`CoefficientList`](../c-1/CoefficientList.md), [`CoefficientRules`](../c-1/CoefficientRules.md).

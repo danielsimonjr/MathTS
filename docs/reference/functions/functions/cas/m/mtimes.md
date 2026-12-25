@@ -40,4 +40,6 @@ mtimes(
 ); // => [[1, 2], [3, 4]]
 ```
 
-### See Also`[colon](../c-1/colon.md)`, `[ldivide](../j-l/ldivide.md)`, `[symInv](../s-2/symInv.md)`
+## See Also
+
+[`colon`](../c-1/colon.md), [`ldivide`](../j-l/ldivide.md), [`symInv`](../s-2/symInv.md).

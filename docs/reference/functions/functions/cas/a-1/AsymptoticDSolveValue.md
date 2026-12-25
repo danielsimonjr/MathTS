@@ -40,6 +40,6 @@ AsymptoticDSolveValue("y' = y", 'y', ['x', 0, 3]); // => 'C1*(x^3/6 + x^2/2 + x 
 
 An irregular singular point has no series: `AsymptoticDSolveValue("x^2*y' = y", 'y', ['x', 0, 3])` throws a RangeError.
 
-### See Also
+## See Also
 
 [`DSolve`](../d-1/DSolve.md) solves ODEs exactly, [`Series`](../s-1/Series.md) expands an expression in powers, and [`NDSolve`](../n-o/NDSolve.md) solves ODEs numerically.

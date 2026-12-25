@@ -31,4 +31,6 @@ Whether a function maps onto the reals.
 functionSurjective('x^2', 'x'); // => false
 ```
 
-### See Also`[functionBijective](../f-2/functionBijective.md)`, `[Solve](../s-1/Solve.md)`, `[finverse](../f-2/finverse.md)`
+## See Also
+
+[`functionBijective`](../f-2/functionBijective.md), [`Solve`](../s-1/Solve.md), [`finverse`](../f-2/finverse.md).

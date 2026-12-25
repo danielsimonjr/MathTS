@@ -31,6 +31,6 @@ The inverse Hilbert transform (MATLAB name).
 ihtrans(htrans('sin(t)', 't', 'x'), 'x', 't'); // => 'sin(t)'
 ```
 
-### See Also
+## See Also
 
-`[htrans](../g-h/htrans.md)`, `[InverseHilbertTransform](InverseHilbertTransform.md)`, `[ifourier](ifourier.md)`
+[`htrans`](../g-h/htrans.md), [`InverseHilbertTransform`](InverseHilbertTransform.md), [`ifourier`](ifourier.md)

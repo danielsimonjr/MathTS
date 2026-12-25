@@ -31,4 +31,6 @@ A symmetric polynomial of a degree.
 SymmetricPolynomial(2, ['x', 'y']); // => 'x*y'
 ```
 
-### See Also`[SymmetricReduction](SymmetricReduction.md)`, `[CoefficientRules](../c-1/CoefficientRules.md)`, `[MonomialList](../m/MonomialList.md)`
+## See Also
+
+[`SymmetricReduction`](SymmetricReduction.md), [`CoefficientRules`](../c-1/CoefficientRules.md), [`MonomialList`](../m/MonomialList.md).

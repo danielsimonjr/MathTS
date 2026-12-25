@@ -31,6 +31,6 @@ The symbolic maximum of entries.
 symMax(['x', 'y']).expr; // => 'max(x, y)'
 ```
 
-### See Also
+## See Also
 
-`[symMin](../s-3/symMin.md)`, `[all](../a-1/all.md)`, `[any](../a-1/any.md)`
+[`symMin`](../s-3/symMin.md), [`all`](../a-1/all.md), [`any`](../a-1/any.md)

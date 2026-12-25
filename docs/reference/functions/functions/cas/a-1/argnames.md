@@ -32,8 +32,6 @@ argnames('f(x, y) = x^2 + y'); // => ['x', 'y']
 argnames('x*a + y*b'); // => ['a', 'b', 'x', 'y']
 ```
 
-### See Also
+## See Also
 
-`findSymType`, `formula`, `symfun`
-
-### See Also`[findSymType](../f-2/findSymType.md)`, `[formula](../f-2/formula.md)`, `[symfun](../s-3/symfun.md)`
+[`findSymType`](../f-2/findSymType.md), [`formula`](../f-2/formula.md), [`symfun`](../s-3/symfun.md).

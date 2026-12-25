@@ -33,4 +33,6 @@ The integral of a field over a surface.
 SurfaceIntegrate(1, ['x', 'y', 'z'], { type: 'sphere', radius: 'R' }); // => '4 * pi * R^2'
 ```
 
-### See Also`[NSurfaceIntegrate](../n-o/NSurfaceIntegrate.md)`, `[LineIntegrate](../j-l/LineIntegrate.md)`, `[Volume](../t-z/Volume.md)`
+## See Also
+
+[`NSurfaceIntegrate`](../n-o/NSurfaceIntegrate.md), [`LineIntegrate`](../j-l/LineIntegrate.md), [`Volume`](../t-z/Volume.md).

@@ -32,4 +32,6 @@ Constants at a fixed number of significant digits.
 floatDigits('sqrt(2)', 5); // => '1.4142'
 ```
 
-### See Also`[vpa](../t-z/vpa.md)`, `[sympref](../s-4/sympref.md)`, `[sym](../s-2/sym.md)`
+## See Also
+
+[`vpa`](../t-z/vpa.md), [`sympref`](../s-4/sympref.md), [`sym`](../s-2/sym.md).

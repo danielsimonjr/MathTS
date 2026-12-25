@@ -31,4 +31,6 @@ Whether a function is analytic.
 functionAnalytic('exp(x)', 'x'); // => true
 ```
 
-### See Also`[functionContinuous](functionContinuous.md)`, `[functionMeromorphic](../f-3/functionMeromorphic.md)`, `[functionPoles](../f-3/functionPoles.md)`
+## See Also
+
+[`functionContinuous`](functionContinuous.md), [`functionMeromorphic`](../f-3/functionMeromorphic.md), [`functionPoles`](../f-3/functionPoles.md).

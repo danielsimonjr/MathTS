@@ -37,4 +37,6 @@ NSum('1/k^2', 'k', 1, Infinity); // => 1.6449340668482264
 NSum((k) => (-1) ** k / (k + 1), 0, Infinity); // => 0.6931471805599453
 ```
 
-### See Also`[NProduct](NProduct.md)`, `[summation](../s-2/summation.md)`, `[AsymptoticSum](../a-1/AsymptoticSum.md)`
+## See Also
+
+[`NProduct`](NProduct.md), [`summation`](../s-2/summation.md), [`AsymptoticSum`](../a-1/AsymptoticSum.md).

@@ -36,4 +36,6 @@ f.contains(1, 1); // => false
 String(f); // => '-1 <= x && x <= 1 && -sqrt(1 - x^2) <= y && y <= sqrt(1 - x^2)'
 ```
 
-### See Also`[CylindricalDecomposition](CylindricalDecomposition.md)`, `[GenericCylindricalDecomposition](../g-h/GenericCylindricalDecomposition.md)`, `[SemialgebraicComponentInstances](../s-1/SemialgebraicComponentInstances.md)`
+## See Also
+
+[`CylindricalDecomposition`](CylindricalDecomposition.md), [`GenericCylindricalDecomposition`](../g-h/GenericCylindricalDecomposition.md), [`SemialgebraicComponentInstances`](../s-1/SemialgebraicComponentInstances.md).

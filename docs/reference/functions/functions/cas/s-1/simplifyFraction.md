@@ -31,6 +31,6 @@ Cancel a rational expression.
 simplifyFraction('(x^2 - 1)/(x - 1)'); // => 'x + 1'
 ```
 
-### See Also
+## See Also
 
-`[numden](../n-o/numden.md)`, `[partialFractionElements](../p-q/partialFractionElements.md)`, `[Collect](../c-1/Collect.md)`
+[`numden`](../n-o/numden.md), [`partialFractionElements`](../p-q/partialFractionElements.md), [`Collect`](../c-1/Collect.md)

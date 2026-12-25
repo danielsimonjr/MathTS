@@ -36,4 +36,6 @@ colspace([
 ]); // => [[1], [2]]
 ```
 
-### See Also`[symColspace](../s-2/symColspace.md)`, `[symRank](../s-3/symRank.md)`, `[symRref](../s-3/symRref.md)`
+## See Also
+
+[`symColspace`](../s-2/symColspace.md), [`symRank`](../s-3/symRank.md), [`symRref`](../s-3/symRref.md).

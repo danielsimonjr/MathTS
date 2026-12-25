@@ -32,4 +32,6 @@ The compositional inverse of a power series.
 InverseSeries(Series('exp(x) - 1', ['x', 0, 4])).toString(); // => 'x - x^2/2 + x^3/3 - x^4/4 + O(x^5)'
 ```
 
-### See Also`[ComposeSeries](../c-1/ComposeSeries.md)`, `[Series](../s-1/Series.md)`, `[SeriesNormal](../s-1/SeriesNormal.md)`
+## See Also
+
+[`ComposeSeries`](../c-1/ComposeSeries.md), [`Series`](../s-1/Series.md), [`SeriesNormal`](../s-1/SeriesNormal.md).

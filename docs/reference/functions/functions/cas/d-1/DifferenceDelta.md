@@ -33,4 +33,6 @@ DifferenceDelta('n^2', 'n'); // => '2*n + 1'
 DifferenceDelta('n^2', 'n', 1, 'h'); // => 'h*(2*n + h)'
 ```
 
-### See Also`[DifferenceQuotient](DifferenceQuotient.md)`, `[DiscreteShift](DiscreteShift.md)`, `[DiscreteRatio](DiscreteRatio.md)`
+## See Also
+
+[`DifferenceQuotient`](DifferenceQuotient.md), [`DiscreteShift`](DiscreteShift.md), [`DiscreteRatio`](DiscreteRatio.md).

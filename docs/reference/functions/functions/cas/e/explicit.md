@@ -31,8 +31,6 @@ Substitute values into an expression.
 explicit('x^2 + y^2', { x: 3, y: 4 }); // => '3 ^ 2 + 4 ^ 2'
 ```
 
-### See Also`[decomp](../d-2/decomp.md)`, `[evaluate](../../support/c-w/evaluate.md)`, `[vpa](../t-z/vpa.md)`
+## See Also
 
-```
-
-```
+[`decomp`](../d-2/decomp.md), [`evaluate`](../../support/c-w/evaluate.md), [`vpa`](../t-z/vpa.md).

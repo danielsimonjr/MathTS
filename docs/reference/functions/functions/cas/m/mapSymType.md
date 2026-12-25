@@ -31,4 +31,6 @@ Rewrite the subexpressions of one symbolic type.
 mapSymType('sin(x) + 1', 'variable', (s) => 'y'); // => 'y(y) + 1'
 ```
 
-### See Also`[findSymType](../f-2/findSymType.md)`, `[hasSymType](../g-h/hasSymType.md)`, `[isSymType](../i-2/isSymType.md)`
+## See Also
+
+[`findSymType`](../f-2/findSymType.md), [`hasSymType`](../g-h/hasSymType.md), [`isSymType`](../i-2/isSymType.md).

@@ -34,4 +34,6 @@ PolynomialSumOfSquaresList('x^2 + 2*x*y + 3*y^2'); // => ['x + y', 'sqrt(2)*y']
 PolynomialSumOfSquaresList('x^2 - 1'); // => null
 ```
 
-### See Also`[Discriminant](../d-1/Discriminant.md)`, `[Resultant](../r/Resultant.md)`, `[GroebnerBasis](../g-h/GroebnerBasis.md)`
+## See Also
+
+[`Discriminant`](../d-1/Discriminant.md), [`Resultant`](../r/Resultant.md), [`GroebnerBasis`](../g-h/GroebnerBasis.md).

@@ -33,4 +33,6 @@ The first eigenvalues and eigenfunctions of a differential operator, numerically
 NDEigensystem(["-u''(x)", 'u = 0'], 'u(x)', ['x', 0, 1], 2).eigenvalues; // => [9.869604401089193, 39.47841760435738]
 ```
 
-### See Also`[DEigensystem](../d-1/DEigensystem.md)`, `[NDEigenvalues](NDEigenvalues.md)`, `[NDSolveValue](NDSolveValue.md)`
+## See Also
+
+[`DEigensystem`](../d-1/DEigensystem.md), [`NDEigenvalues`](NDEigenvalues.md), [`NDSolveValue`](NDSolveValue.md).

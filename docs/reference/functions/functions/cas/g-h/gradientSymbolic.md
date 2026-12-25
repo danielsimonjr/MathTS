@@ -33,4 +33,6 @@ The gradient of an expression.
 gradientSymbolic('x^2*y', ['x', 'y']); // => ['2 * y * x', 'x ^ 2']
 ```
 
-### See Also`[jacobian](../j-l/jacobian.md)`, `[laplacian](../j-l/laplacian.md)`, `[directionalDerivative](../d-2/directionalDerivative.md)`
+## See Also
+
+[`jacobian`](../j-l/jacobian.md), [`laplacian`](../j-l/laplacian.md), [`directionalDerivative`](../d-2/directionalDerivative.md).

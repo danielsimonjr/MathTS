@@ -33,4 +33,6 @@ clearAssumptions('x');
 hasAssumption('x', 'PositiveReals'); // => false
 ```
 
-### See Also`[assume](../a-1/assume.md)`, `[assumeAlso](../a-2/assumeAlso.md)`, `[hasAssumption](../g-h/hasAssumption.md)`
+## See Also
+
+[`assume`](../a-1/assume.md), [`assumeAlso`](../a-2/assumeAlso.md), [`hasAssumption`](../g-h/hasAssumption.md).

@@ -36,4 +36,6 @@ DiscreteAsymptotic('binomial(2*n, n)', 'n'); // => '2^(2 * n) / (sqrt(pi) * sqrt
 DiscreteAsymptotic('sum(sqrt(k), k, 1, n)', 'n', { terms: 2 }); // => '2 * n^(3 / 2) / 3 + sqrt(n) / 2'
 ```
 
-### See Also`[AsymptoticSum](../a-1/AsymptoticSum.md)`, `[DiscreteLimit](DiscreteLimit.md)`, `[AsymptoticRSolveValue](../a-1/AsymptoticRSolveValue.md)`
+## See Also
+
+[`AsymptoticSum`](../a-1/AsymptoticSum.md), [`DiscreteLimit`](DiscreteLimit.md), [`AsymptoticRSolveValue`](../a-1/AsymptoticRSolveValue.md).

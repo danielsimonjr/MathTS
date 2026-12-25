@@ -31,6 +31,6 @@ A matrix expression with scalar symbols.
 symmatrix2sym(symmatrix('A', 2).transpose()).toArray()[1][0]; // => 'A1_2'
 ```
 
-### See Also
+## See Also
 
-`symmatrix`, `[symmatrix2sym](symmatrix2sym.md)` and `[symfunmatrix](../s-3/symfunmatrix.md)` compose; see `[symfun](../s-3/symfun.md)`, `[symMatrix](../s-2/symMatrix.md)`
+`symmatrix`, [`symmatrix2sym`](symmatrix2sym.md) and [`symfunmatrix`](../s-3/symfunmatrix.md) compose; see [`symfun`](../s-3/symfun.md), [`symMatrix`](../s-2/symMatrix.md)

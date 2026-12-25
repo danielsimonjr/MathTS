@@ -36,4 +36,6 @@ coeffs('a*x^2 + b*x + c', 'x'); // => ['c', 'b', 'a']
 coeffs('a*x^2 + b*x + c', 'x', 'desc'); // => ['a', 'b', 'c']
 ```
 
-### See Also`[Coefficient](Coefficient.md)`, `[CoefficientList](CoefficientList.md)`, `[coeffsWithTerms](coeffsWithTerms.md)`
+## See Also
+
+[`Coefficient`](Coefficient.md), [`CoefficientList`](CoefficientList.md), [`coeffsWithTerms`](coeffsWithTerms.md).

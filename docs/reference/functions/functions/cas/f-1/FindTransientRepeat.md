@@ -34,4 +34,6 @@ Split a list into a non-repeating start and a repeating block.
 FindTransientRepeat([9, 1, 2, 1, 2, 1, 2], 2); // => [[9], [1, 2]]
 ```
 
-### See Also`[FindRepeat](FindRepeat.md)`, `[FindSequenceFunction](FindSequenceFunction.md)`, `[LinearRecurrence](../j-l/LinearRecurrence.md)`
+## See Also
+
+[`FindRepeat`](FindRepeat.md), [`FindSequenceFunction`](FindSequenceFunction.md), [`LinearRecurrence`](../j-l/LinearRecurrence.md).

@@ -31,6 +31,6 @@ The symbolic Fourier transform (MATLAB `fourier`).
 symbolicFourier('exp(-t^2)', 't', 'w'); // => 'sqrt(pi)*exp(-w^2/4)'
 ```
 
-### See Also
+## See Also
 
-`[ifourier](../i-1/ifourier.md)`, `[FourierTransform](../f-2/FourierTransform.md)`, `[sympref](../s-4/sympref.md)`
+[`ifourier`](../i-1/ifourier.md), [`FourierTransform`](../f-2/FourierTransform.md), [`sympref`](../s-4/sympref.md)

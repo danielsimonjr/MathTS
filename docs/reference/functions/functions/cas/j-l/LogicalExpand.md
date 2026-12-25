@@ -33,4 +33,6 @@ Expand a Boolean formula into simplified disjunctive normal form.
 LogicalExpand('(x > 0) => (y > 1)'); // => 'x <= 0 || y > 1'
 ```
 
-### See Also`[ForAll](../f-1/ForAll.md)`, `[Exists](../e/Exists.md)`, `[CylindricalDecomposition](../c-1/CylindricalDecomposition.md)`, `[isAlways](../i-2/isAlways.md)`
+## See Also
+
+[`ForAll`](../f-1/ForAll.md), [`Exists`](../e/Exists.md), [`CylindricalDecomposition`](../c-1/CylindricalDecomposition.md), [`isAlways`](../i-2/isAlways.md).

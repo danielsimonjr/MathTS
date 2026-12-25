@@ -35,4 +35,6 @@ The z-transform of a finite list.
 ListZTransform([1, 2, 3], 2); // => 2.75
 ```
 
-### See Also`[ZTransform](../t-z/ZTransform.md)`, `[InverseZTransform](../i-1/InverseZTransform.md)`, `[BilateralZTransform](../b/BilateralZTransform.md)`
+## See Also
+
+[`ZTransform`](../t-z/ZTransform.md), [`InverseZTransform`](../i-1/InverseZTransform.md), [`BilateralZTransform`](../b/BilateralZTransform.md).

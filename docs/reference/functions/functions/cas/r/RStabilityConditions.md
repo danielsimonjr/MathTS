@@ -33,4 +33,6 @@ Stability conditions of the fixed points of recurrences.
 RStabilityConditions('x(n+1) = r*x(n)*(1 - x(n))', 'x', 'n'); // => [{ point: ['0'], conditions: ['1 - r > 0', 'r + 1 > 0'], stable: null }, { point: ['1 - 1/r'], conditions: ['r - 1 > 0', '3 - r > 0'], stable: null }]
 ```
 
-### See Also`[RFixedPoints](RFixedPoints.md)`, `[RSolve](RSolve.md)`, `[LinearRecurrence](../j-l/LinearRecurrence.md)`
+## See Also
+
+[`RFixedPoints`](RFixedPoints.md), [`RSolve`](RSolve.md), [`LinearRecurrence`](../j-l/LinearRecurrence.md).

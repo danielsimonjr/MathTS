@@ -32,6 +32,6 @@ isSymType('4', 'constant'); // => true
 isSymType('x^2', 'variable'); // => false
 ```
 
-### See Also
+## See Also
 
-`[findSymType](../f-2/findSymType.md)`, `[hasSymType](../g-h/hasSymType.md)`, `[mapSymType](../m/mapSymType.md)`
+[`findSymType`](../f-2/findSymType.md), [`hasSymType`](../g-h/hasSymType.md), [`mapSymType`](../m/mapSymType.md)

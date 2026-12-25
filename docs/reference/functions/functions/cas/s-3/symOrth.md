@@ -34,4 +34,6 @@ symOrth([
 ]); // => [['sqrt(5)/5'], ['2*sqrt(5)/5']]
 ```
 
-### See Also`[symQr](symQr.md)`, `[symRank](symRank.md)`, `[symPinv](symPinv.md)`
+## See Also
+
+[`symQr`](symQr.md), [`symRank`](symRank.md), [`symPinv`](symPinv.md).

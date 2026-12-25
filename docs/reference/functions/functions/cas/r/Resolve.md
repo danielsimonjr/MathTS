@@ -35,4 +35,6 @@ Resolve('ForAll(x, Exists(y, y > x))'); // => true
 Resolve('Exists(x, a*x + b == 0)', 'Complexes'); // => 'b == 0 || a != 0'
 ```
 
-### See Also`[ForAll](../f-1/ForAll.md)`, `[Exists](../e/Exists.md)`, `[CylindricalDecomposition](../c-1/CylindricalDecomposition.md)`, `[Reduce](Reduce.md)`
+## See Also
+
+[`ForAll`](../f-1/ForAll.md), [`Exists`](../e/Exists.md), [`CylindricalDecomposition`](../c-1/CylindricalDecomposition.md), [`Reduce`](Reduce.md).

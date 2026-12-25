@@ -34,4 +34,6 @@ The Fourier transform of a sequence over all integers.
 FourierSequenceTransform('unitStep(n)*(1/2)^n', 'n', 'w'); // => '2/(2 - exp(-i*w))'
 ```
 
-### See Also`[InverseFourierSequenceTransform](../i-1/InverseFourierSequenceTransform.md)`, `[ZTransform](../t-z/ZTransform.md)`, `[BilateralZTransform](../b/BilateralZTransform.md)`
+## See Also
+
+[`InverseFourierSequenceTransform`](../i-1/InverseFourierSequenceTransform.md), [`ZTransform`](../t-z/ZTransform.md), [`BilateralZTransform`](../b/BilateralZTransform.md).

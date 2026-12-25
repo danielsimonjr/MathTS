@@ -32,4 +32,6 @@ Fourier coefficients of a periodic function.
 fourierSeries('t', 't', 2).bn; // => [1.9999934202594047, -0.999986840492831]
 ```
 
-### See Also`[FourierTrigSeries](FourierTrigSeries.md)`, `[FourierCosSeries](../f-1/FourierCosSeries.md)`, `[FourierSinSeries](FourierSinSeries.md)`
+## See Also
+
+[`FourierTrigSeries`](FourierTrigSeries.md), [`FourierCosSeries`](../f-1/FourierCosSeries.md), [`FourierSinSeries`](FourierSinSeries.md).

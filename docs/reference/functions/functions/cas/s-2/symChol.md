@@ -34,4 +34,6 @@ symChol([
 ]); // => [['2', '1'], ['0', 'sqrt(2)']]
 ```
 
-### See Also`chol`, `[symQr](../s-3/symQr.md)`, `[symLu](symLu.md)`
+## See Also
+
+`chol`, [`symQr`](../s-3/symQr.md), [`symLu`](symLu.md).

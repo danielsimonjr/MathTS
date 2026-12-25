@@ -32,4 +32,6 @@ The inverse Mellin transform.
 InverseMellinTransform('gamma(s)', 's', 'x'); // => 'exp(-x)'
 ```
 
-### See Also`[MellinTransform](../m/MellinTransform.md)`, `[MellinConvolve](../m/MellinConvolve.md)`, `[InverseLaplaceTransform](InverseLaplaceTransform.md)`
+## See Also
+
+[`MellinTransform`](../m/MellinTransform.md), [`MellinConvolve`](../m/MellinConvolve.md), [`InverseLaplaceTransform`](InverseLaplaceTransform.md).

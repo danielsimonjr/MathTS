@@ -33,4 +33,6 @@ The exponent vectors and coefficients of every term of a polynomial.
 CoefficientRules('(x + y)^2', ['x', 'y']); // => [[[2, 0], '1'], [[1, 1], '2'], [[0, 2], '1']]
 ```
 
-### See Also`[MonomialList](../m/MonomialList.md)`, `[CoefficientList](CoefficientList.md)`, `[Coefficient](Coefficient.md)`
+## See Also
+
+[`MonomialList`](../m/MonomialList.md), [`CoefficientList`](CoefficientList.md), [`Coefficient`](Coefficient.md).

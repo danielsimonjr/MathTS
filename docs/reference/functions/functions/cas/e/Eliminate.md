@@ -32,4 +32,6 @@ Remove variables from a system of polynomial equations.
 Eliminate(['x + y = 1', 'x - y = 3'], 'y'); // => ['x - 2 = 0']
 ```
 
-### See Also`[GroebnerBasis](../g-h/GroebnerBasis.md)`, `[Solve](../s-1/Solve.md)`, `[Reduce](../r/Reduce.md)`
+## See Also
+
+[`GroebnerBasis`](../g-h/GroebnerBasis.md), [`Solve`](../s-1/Solve.md), [`Reduce`](../r/Reduce.md).

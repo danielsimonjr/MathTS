@@ -31,6 +31,6 @@ Convert a DAE to an ODE system.
 reduceDAEToODE(["x' = y'", '0 = x'], ['x(t)', 'y(t)']).index; // => 1
 ```
 
-### See Also
+## See Also
 
-`[reduceDAEIndex](reduceDAEIndex.md)`, `[odeToVectorField](../n-o/odeToVectorField.md)`, `[reduceDifferentialOrder](reduceDifferentialOrder.md)`
+[`reduceDAEIndex`](reduceDAEIndex.md), [`odeToVectorField`](../n-o/odeToVectorField.md), [`reduceDifferentialOrder`](reduceDifferentialOrder.md)

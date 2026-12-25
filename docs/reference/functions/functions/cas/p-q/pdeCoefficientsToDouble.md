@@ -31,4 +31,6 @@ Numeric PDE coefficients.
 pdeCoefficientsToDouble(pdeCoefficients('-diff(u(x,t), x, 2) + sin(x)', 'u(x,t)', ['x', 't'])).m; // => 0
 ```
 
-### See Also`[pdeCoefficients](pdeCoefficients.md)`, `[NDSolveValue](../n-o/NDSolveValue.md)`, `[adaptmesh](../../pde/a-d/adaptmesh.md)`
+## See Also
+
+[`pdeCoefficients`](pdeCoefficients.md), [`NDSolveValue`](../n-o/NDSolveValue.md), [`adaptmesh`](../../pde/a-d/adaptmesh.md).

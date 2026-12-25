@@ -34,4 +34,6 @@ symCond([
 ]); // => 'max(2, 1)/min(2, 1)'
 ```
 
-### See Also`[symNorm](../s-3/symNorm.md)`, `[symDet](symDet.md)`, `[symInv](symInv.md)`
+## See Also
+
+[`symNorm`](../s-3/symNorm.md), [`symDet`](symDet.md), [`symInv`](symInv.md).

@@ -31,4 +31,6 @@ Coefficients that make an identity hold.
 SolveAlways('a*x + b == 2*x + 3', 'x'); // => [{ a: '2', b: '3' }]
 ```
 
-### See Also`[Solve](Solve.md)`, `[PolynomialGCD](../p-q/PolynomialGCD.md)`, `[GroebnerBasis](../g-h/GroebnerBasis.md)`
+## See Also
+
+[`Solve`](Solve.md), [`PolynomialGCD`](../p-q/PolynomialGCD.md), [`GroebnerBasis`](../g-h/GroebnerBasis.md).

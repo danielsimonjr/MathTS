@@ -33,4 +33,6 @@ DiscreteDelta(0, 0); // => 1
 DiscreteDelta(0, 3); // => 0
 ```
 
-### See Also`[UnitStep](../t-z/UnitStep.md)`, `DiracDelta`, `KroneckerDelta`
+## See Also
+
+[`UnitStep`](../t-z/UnitStep.md), `DiracDelta`, `KroneckerDelta.

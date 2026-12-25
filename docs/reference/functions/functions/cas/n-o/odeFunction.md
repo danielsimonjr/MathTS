@@ -36,4 +36,6 @@ A right-hand-side function of an ODE for the numeric solvers.
 odeFunction("y'' = -y", ['y'], { variable: 't' })(0.3, [1, 0]); // => [0, -1]
 ```
 
-### See Also`[daeFunction](../d-1/daeFunction.md)`, `[massMatrixForm](../m/massMatrixForm.md)`, `[NDSolve](NDSolve.md)`
+## See Also
+
+[`daeFunction`](../d-1/daeFunction.md), [`massMatrixForm`](../m/massMatrixForm.md), [`NDSolve`](NDSolve.md).

@@ -33,6 +33,6 @@ symmatrix('T', 2, 2).size; // => [2, 2]
 symmatrix2sym(symmatrix('A', 2).transpose()).toArray()[0][1]; // => 'A2_1'
 ```
 
-### See Also
+## See Also
 
-`[symmatrix2sym](symmatrix2sym.md)`, `[symfunmatrix](../s-3/symfunmatrix.md)`, `[symMatrix](../s-2/symMatrix.md)`
+[`symmatrix2sym`](symmatrix2sym.md), [`symfunmatrix`](../s-3/symfunmatrix.md), [`symMatrix`](../s-2/symMatrix.md)

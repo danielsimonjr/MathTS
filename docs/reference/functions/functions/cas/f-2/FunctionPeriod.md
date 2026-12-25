@@ -32,4 +32,6 @@ The period of a real function.
 FunctionPeriod('sin(2*x)', 'x'); // => 'pi'
 ```
 
-### See Also`[FunctionMonotonicity](FunctionMonotonicity.md)`, `[FunctionRange](FunctionRange.md)`, `[FunctionDomain](FunctionDomain.md)`
+## See Also
+
+[`FunctionMonotonicity`](FunctionMonotonicity.md), [`FunctionRange`](FunctionRange.md), [`FunctionDomain`](FunctionDomain.md).

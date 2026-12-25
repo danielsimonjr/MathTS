@@ -35,4 +35,6 @@ IrreduciblePolynomialQ('x^4 + 1', { modulus: 5 }); // => false
 IrreduciblePolynomialQ('x^4 + 1', { extension: 'sqrt(2)' }); // => false
 ```
 
-### See Also`[Factor](../f-1/Factor.md)`, `[FactorList](../f-1/FactorList.md)`, `[PrimitivePolynomialQ](../p-q/PrimitivePolynomialQ.md)`
+## See Also
+
+[`Factor`](../f-1/Factor.md), [`FactorList`](../f-1/FactorList.md), [`PrimitivePolynomialQ`](../p-q/PrimitivePolynomialQ.md).

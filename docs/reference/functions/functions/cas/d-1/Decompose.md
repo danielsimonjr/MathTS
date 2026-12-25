@@ -31,6 +31,6 @@ A polynomial split into composed factors.
 Decompose('x^4 + 2*x^2 + 1', 'x'); // => ['x^2 + 2*x + 1', 'x^2']
 ```
 
-### See Also
+## See Also
 
-`[Factor](../f-1/Factor.md)`, `[Collect](../c-1/Collect.md)`, `[horner](../g-h/horner.md)`
+[`Factor`](../f-1/Factor.md), [`Collect`](../c-1/Collect.md), [`horner`](../g-h/horner.md)

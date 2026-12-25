@@ -34,4 +34,6 @@ Solve('x^2 = 4', 'x'); // => [{ x: -2 }, { x: 2 }]
 Solve(['x + y = 3', 'x - y = 1'], ['x', 'y']); // => [{ x: 2, y: 1 }]
 ```
 
-### See Also`solve`, `[solveExact](solveExact.md)`, `[SolveValues](SolveValues.md)`, `[NSolve](../n-o/NSolve.md)`, `[Roots](../r/Roots.md)`
+## See Also
+
+`solve`, [`solveExact`](solveExact.md), [`SolveValues`](SolveValues.md), [`NSolve`](../n-o/NSolve.md), [`Roots`](../r/Roots.md).

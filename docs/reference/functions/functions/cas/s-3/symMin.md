@@ -31,6 +31,6 @@ The symbolic minimum of entries.
 symMin(['x', 'y']).expr; // => 'min(x, y)'
 ```
 
-### See Also
+## See Also
 
-`[symMax](../s-2/symMax.md)`, `[all](../a-1/all.md)`, `[any](../a-1/any.md)`
+[`symMax`](../s-2/symMax.md), [`all`](../a-1/all.md), [`any`](../a-1/any.md)

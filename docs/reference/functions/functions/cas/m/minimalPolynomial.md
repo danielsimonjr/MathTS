@@ -33,4 +33,6 @@ minimalPolynomial('sqrt(2)', 'x'); // => 'x^2 - 2'
 minimalPolynomial('1.618033988749895', 'x'); // => 'x^2 - x - 1'
 ```
 
-### See Also`[RootReduce](../r/RootReduce.md)`, `[ToNumberField](../t-z/ToNumberField.md)`, `[FactorSquareFreeList](../f-1/FactorSquareFreeList.md)`
+## See Also
+
+[`RootReduce`](../r/RootReduce.md), [`ToNumberField`](../t-z/ToNumberField.md), [`FactorSquareFreeList`](../f-1/FactorSquareFreeList.md).

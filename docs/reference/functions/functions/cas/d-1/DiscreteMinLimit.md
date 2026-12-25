@@ -32,4 +32,6 @@ The limit inferior of a sequence over the integers.
 DiscreteMinLimit('sin(n) + 1/n', 'n'); // => '-1'
 ```
 
-### See Also`[DiscreteMaxLimit](DiscreteMaxLimit.md)`, `[DiscreteLimit](DiscreteLimit.md)`, `[MinLimit](../m/MinLimit.md)`
+## See Also
+
+[`DiscreteMaxLimit`](DiscreteMaxLimit.md), [`DiscreteLimit`](DiscreteLimit.md), [`MinLimit`](../m/MinLimit.md).

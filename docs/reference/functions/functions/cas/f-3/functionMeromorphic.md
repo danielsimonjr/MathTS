@@ -31,4 +31,6 @@ Whether a function is meromorphic.
 functionMeromorphic('1/(z^2 + 1)', 'z'); // => true
 ```
 
-### See Also`[functionPoles](functionPoles.md)`, `[contourIntegrate](../c-2/contourIntegrate.md)`, `[ResidueSum](../r/ResidueSum.md)`
+## See Also
+
+[`functionPoles`](functionPoles.md), [`contourIntegrate`](../c-2/contourIntegrate.md), [`ResidueSum`](../r/ResidueSum.md).

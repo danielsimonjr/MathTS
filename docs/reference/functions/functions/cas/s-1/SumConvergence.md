@@ -34,4 +34,6 @@ SumConvergence('x^n', 'n'); // => 'abs(x) < 1'
 SumConvergence('1/n^s', 'n'); // => 's > 1'
 ```
 
-### See Also`[AsymptoticSum](../a-1/AsymptoticSum.md)`, `[NSum](../n-o/NSum.md)`, `[AsymptoticEquivalent](../a-1/AsymptoticEquivalent.md)`
+## See Also
+
+[`AsymptoticSum`](../a-1/AsymptoticSum.md), [`NSum`](../n-o/NSum.md), [`AsymptoticEquivalent`](../a-1/AsymptoticEquivalent.md).

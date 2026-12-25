@@ -34,4 +34,6 @@ SemialgebraicComponentInstances('x^2 > 2', 'x'); // => [{ x: '-3' }, { x: '3' }]
 SemialgebraicComponentInstances('x^3 == 2', 'x'); // => [{ x: '2^(1/3)' }]
 ```
 
-### See Also`[CylindricalDecomposition](../c-1/CylindricalDecomposition.md)`, `[FindInstance](../f-1/FindInstance.md)`, `[Resolve](../r/Resolve.md)`
+## See Also
+
+[`CylindricalDecomposition`](../c-1/CylindricalDecomposition.md), [`FindInstance`](../f-1/FindInstance.md), [`Resolve`](../r/Resolve.md).

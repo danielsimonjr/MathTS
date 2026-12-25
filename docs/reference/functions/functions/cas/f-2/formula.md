@@ -31,4 +31,6 @@ The body of a symbolic function definition.
 formula('f(x) = x^2 + 1'); // => 'x^2 + 1'
 ```
 
-### See Also`[argnames](../a-1/argnames.md)`, `[symfun](../s-3/symfun.md)`, `[symCat](../s-2/symCat.md)`
+## See Also
+
+[`argnames`](../a-1/argnames.md), [`symfun`](../s-3/symfun.md), [`symCat`](../s-2/symCat.md).

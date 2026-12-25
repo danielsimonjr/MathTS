@@ -32,8 +32,6 @@ The Carleman linearization of an affine model.
 carlemanLinearize(affineStateSpaceModel({ a: ['-x + x^2'], b: [['1']], c: ['x'] }, ['x']), 2).A; // => [[-1, 1], [0, -2]]
 ```
 
-### See Also
+## See Also
 
-`affineStateSpaceModel`, `asymptoticOutputTracker`, `feedbackLinearize`
-
-### See Also`[affineStateSpaceModel](../a-1/affineStateSpaceModel.md)`, `[asymptoticOutputTracker](../a-2/asymptoticOutputTracker.md)`, `[feedbackLinearize](../f-2/feedbackLinearize.md)`
+[`affineStateSpaceModel`](../a-1/affineStateSpaceModel.md), [`asymptoticOutputTracker`](../a-2/asymptoticOutputTracker.md), [`feedbackLinearize`](../f-2/feedbackLinearize.md).

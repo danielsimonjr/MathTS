@@ -31,4 +31,6 @@ The poles of a function of a complex variable.
 functionPoles('1/(z^2 + 1)', 'z').length; // => 2
 ```
 
-### See Also`[functionMeromorphic](functionMeromorphic.md)`, `[ResidueSum](../r/ResidueSum.md)`, `[contourIntegrate](../c-2/contourIntegrate.md)`
+## See Also
+
+[`functionMeromorphic`](functionMeromorphic.md), [`ResidueSum`](../r/ResidueSum.md), [`contourIntegrate`](../c-2/contourIntegrate.md).

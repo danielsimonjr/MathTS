@@ -36,4 +36,6 @@ ContinuedFractionK('1', '1', ['k', 1, Infinity]); // => 0.6180339887498943
 ContinuedFractionK('1', 'k', ['k', 1, 4], { exact: true }); // => '30/43'
 ```
 
-### See Also`[Convergents](Convergents.md)`, `[confrac](../c-2/confrac.md)`, `[FactorSquareFreeList](../f-1/FactorSquareFreeList.md)`
+## See Also
+
+[`Convergents`](Convergents.md), [`confrac`](../c-2/confrac.md), [`FactorSquareFreeList`](../f-1/FactorSquareFreeList.md).

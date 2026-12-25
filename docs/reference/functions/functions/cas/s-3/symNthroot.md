@@ -41,4 +41,6 @@ symNthroot('x^3', 3); // => 'x'
 symNthroot([['x^3'], ['8']], 2); // => [['sqrt(x^3)'], ['2*sqrt(2)']]
 ```
 
-### See Also`[sqrt](../../../arithmetic/arith-dispatch/m-s/sqrt.md)`, `[symSqrtm](symSqrtm.md)`, `[symNorm](symNorm.md)`
+## See Also
+
+[`sqrt`](../../../arithmetic/arith-dispatch/m-s/sqrt.md), [`symSqrtm`](symSqrtm.md), [`symNorm`](symNorm.md).

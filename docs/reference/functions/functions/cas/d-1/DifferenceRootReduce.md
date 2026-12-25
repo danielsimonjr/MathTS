@@ -34,4 +34,6 @@ The linear recurrence of lowest order behind a sequence.
 DifferenceRootReduce('n!', 'n').recurrence; // => 'y(n)*(-n - 1) + y(n + 1) = 0'
 ```
 
-### See Also`[RSolveValue](../r/RSolveValue.md)`, `[RecurrenceTable](../r/RecurrenceTable.md)`, `[FindGeneratingFunction](../f-1/FindGeneratingFunction.md)`
+## See Also
+
+[`RSolveValue`](../r/RSolveValue.md), [`RecurrenceTable`](../r/RecurrenceTable.md), [`FindGeneratingFunction`](../f-1/FindGeneratingFunction.md).

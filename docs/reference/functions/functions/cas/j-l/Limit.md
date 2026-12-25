@@ -36,4 +36,6 @@ Limit('a*x', 'x', Infinity, { assumptions: 'a < 0' }); // => '-Infinity'
 Limit('abs(x)/x', 'x', 0, { direction: 'left' }); // => '-1'
 ```
 
-### See Also`limit`, `[DiscreteLimit](../d-1/DiscreteLimit.md)`, `[MaxLimit](../m/MaxLimit.md)`, `[MinLimit](../m/MinLimit.md)`, `[AsymptoticEqual](../a-1/AsymptoticEqual.md)`
+## See Also
+
+`limit`, [`DiscreteLimit`](../d-1/DiscreteLimit.md), [`MaxLimit`](../m/MaxLimit.md), [`MinLimit`](../m/MinLimit.md), [`AsymptoticEqual`](../a-1/AsymptoticEqual.md).

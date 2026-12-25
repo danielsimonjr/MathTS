@@ -31,4 +31,6 @@ The discontinuity points of an expression.
 discontPoints('1/(x^2 - 1)', 'x'); // => [{ x: '-1', approx: -1, left: 'Infinity', right: '-Infinity', kind: 'infinite' }, { x: '1', approx: 1, left: '-Infinity', right: 'Infinity', kind: 'infinite' }]
 ```
 
-### See Also`[isContinuous](../i-2/isContinuous.md)`, `[FunctionDomain](../f-2/FunctionDomain.md)`, `limit`
+## See Also
+
+[`isContinuous`](../i-2/isContinuous.md), [`FunctionDomain`](../f-2/FunctionDomain.md), `limit.

@@ -32,6 +32,6 @@ limit('sin(x)/x', 'x', 0); // => 1
 limit('abs(x)/x', 'x', 0); // => NaN
 ```
 
-### See Also
+## See Also
 
-`[Limit](Limit.md)`, `[DiscreteLimit](../d-1/DiscreteLimit.md)`, `[MaxLimit](../m/MaxLimit.md)`, `[MinLimit](../m/MinLimit.md)`
+[`Limit`](Limit.md), [`DiscreteLimit`](../d-1/DiscreteLimit.md), [`MaxLimit`](../m/MaxLimit.md), [`MinLimit`](../m/MinLimit.md)
