@@ -14,7 +14,7 @@
 spaugment(A: SparseMatrixInput, c?: number): SparseMatrix
 ```
 
-**See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dissect`](../d/dissect.md) · [`dmperm`](../d/dmperm.md) · [`equilibrate`](../e-f/equilibrate.md) · [`etree`](../e-f/etree.md) · [`isSptriangular`](../g-i/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md)
+**See Also:** [`colamd`](../c-1/colamd.md) · [`colperm`](../c-1/colperm.md) · [`dissect`](../d/dissect.md) · [`dmperm`](../d/dmperm.md) · [`equilibrate`](../e/equilibrate.md) · [`etree`](../e/etree.md) · [`isSptriangular`](../i-j/isSptriangular.md) · [`sparseConnectedComponents`](../s-1/sparseConnectedComponents.md)
 <!-- END GENERATED -->
 
 Build the `[c·I, A; Aᵀ, 0]` augmented block matrix.
@@ -37,4 +37,4 @@ spaugment([[2]], 1).toArray(); // => [[1, 2], [2, 0]]
 
 ## See Also
 
-[`lstsq`](../j-l/lstsq.md) solves the same problem directly, and [`splu`](splu.md) factors the augmented form.
+[`lstsq`](../l/lstsq.md) solves the same problem directly, and [`splu`](splu.md) factors the augmented form.
