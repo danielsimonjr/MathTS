@@ -16,3 +16,25 @@ cohensD(a: Vec, b: Vec): number
 
 **See Also:** [`etaSquared`](etaSquared.md) · [`glassDelta`](../f-q/glassDelta.md) · [`hedgesG`](../f-q/hedgesG.md) · [`rankBiserial`](../r-w/rankBiserial.md)
 <!-- END GENERATED -->
+
+Cohen's d: the pooled standardized mean difference of two samples.
+
+## Details
+
+- `cohensD(a, b)` returns `(mean(a) - mean(b)) / sd_pooled` with the pooled variance `((n1-1) var(a) + (n2-1) var(b)) / (n1 + n2 - 2)` (ddof 1 for each sample).
+- Each sample needs at least 2 values; fewer throws a `RangeError`.
+- When a variance leaves the safe window the samples are divided by one exact power of 2 first, so squares of deviations neither overflow nor lose digits; ordinary data keeps its plain path bit for bit.
+- `NaN` in a sample propagates through the means and the variance.
+
+## Examples
+
+### Basic Examples
+
+```ts
+cohensD([1, 2, 3, 4], [3, 4, 5, 6]); // => -1.5491933384829668
+cohensD([10, 12, 14], [10, 12, 14]); // => 0
+```
+
+## See Also
+
+[`hedgesG`](../f-q/hedgesG.md) applies the small-sample correction; [`glassDelta`](../f-q/glassDelta.md) standardizes with the control's standard deviation alone; [`rankBiserial`](../r-w/rankBiserial.md) is the rank-based effect size.
