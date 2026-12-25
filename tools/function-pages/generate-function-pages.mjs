@@ -440,9 +440,10 @@ export function selectedFunctions(inventory, publicApiNames = loadPublicApiNames
   // would orphan a committed page the API index links.
   for (const r of inventory.records) {
     if (!packageRootPaged.has(pairOf(r)) || !wanted.has(pairOf(r))) continue;
-    if (
-      !(r.classification === 'function' || (aliasTypeGuard(r) && r.surfaces?.packageRoot === true))
-    ) {
+    if (!(
+      r.classification === 'function' ||
+      (aliasTypeGuard(r) && r.surfaces?.packageRoot === true)
+    )) {
       continue;
     }
     if (r.surfaces?.functionsExport !== true) {
