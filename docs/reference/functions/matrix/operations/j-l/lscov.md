@@ -47,4 +47,4 @@ lscov(
 
 ## See Also
 
-[`lstsq`](lstsq.md) is the unweighted solve, and `lsqr` runs iteratively on sparse systems.
+[`lstsq`](lstsq.md) is the unweighted solve, and [`lsqr`](lsqr.md) runs iteratively on sparse systems.

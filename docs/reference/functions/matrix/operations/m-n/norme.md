@@ -46,4 +46,4 @@ norme([
 
 ## See Also
 
-[`norm1`](norm1.md), [`normi`](normi.md), and `vectorNorm` give the other orders.
+[`norm1`](norm1.md), [`normi`](normi.md), and [`vectorNorm`](../v-w/vectorNorm.md) give the other orders.

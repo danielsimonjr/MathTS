@@ -49,4 +49,4 @@ issymmetric(
 
 ## See Also
 
-[`SymmetricMatrixQ`](../s-1/SymmetricMatrixQ.md) is the Mathematica spelling, and `ishermitian` conjugates.
+[`SymmetricMatrixQ`](../s-1/SymmetricMatrixQ.md) is the Mathematica spelling, and [`ishermitian`](ishermitian.md) conjugates.

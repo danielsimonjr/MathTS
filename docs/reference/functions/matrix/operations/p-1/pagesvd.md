@@ -48,4 +48,4 @@ pagesvd(
 
 ## See Also
 
-[`pageeig`](pageeig.md) is the eigenvalue family member, and `svdBatched` the batched alias.
+[`pageeig`](pageeig.md) is the eigenvalue family member, and [`svdBatched`](../s-2/svdBatched.md) the batched alias.

@@ -43,4 +43,4 @@ vhlookup(2, 'b', [
 
 ## See Also
 
-[`Indexed`](../g-i/Indexed.md) reads by position instead of key, and `Span` slices the table.
+[`Indexed`](../g-i/Indexed.md) reads by position instead of key, and [`Span`](../s-1/Span.md) slices the table.

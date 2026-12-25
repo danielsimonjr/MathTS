@@ -43,4 +43,4 @@ r.lu; // => [[4, 2], [0.5, 2]]
 
 ## See Also
 
-[`lu_factor`](lu_factor.md) is the snake-case spelling, and `lu` in the bridge category returns unpacked factors.
+[`lu_factor`](lu_factor.md) is the snake-case spelling, and [`lu`](../../../functions/cas/j-l/lu.md) in the bridge category returns unpacked factors.

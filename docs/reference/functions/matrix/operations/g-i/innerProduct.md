@@ -53,4 +53,4 @@ innerProduct(
 
 ## See Also
 
-`dot` contracts differently (`functions` package), and [`ArrayDot`](../a-b/ArrayDot.md) contracts configurable axes.
+[`dot`](../../../arithmetic/arith-dispatch/a-l/dot.md) contracts differently (`functions` package), and [`ArrayDot`](../a-b/ArrayDot.md) contracts configurable axes.

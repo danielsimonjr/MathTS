@@ -49,4 +49,4 @@ ishermitian(
 
 ## See Also
 
-[`HermitianMatrixQ`](HermitianMatrixQ.md) is the Mathematica spelling, and `issymmetric` drops the conjugation.
+[`HermitianMatrixQ`](HermitianMatrixQ.md) is the Mathematica spelling, and [`issymmetric`](issymmetric.md) drops the conjugation.

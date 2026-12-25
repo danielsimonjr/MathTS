@@ -40,4 +40,4 @@ typeof symbfact([
 
 ## See Also
 
-[`etree`](../e-f/etree.md) gives just the parents, and `splu`-style factors drop fill where this predicts it.
+[`etree`](../e-f/etree.md) gives just the parents, and [`splu`](../s-2/splu.md)-style factors drop fill where this predicts it.

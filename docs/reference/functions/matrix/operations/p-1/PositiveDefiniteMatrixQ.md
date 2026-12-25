@@ -45,4 +45,4 @@ PositiveDefiniteMatrixQ([
 
 ## See Also
 
-[`PositiveSemidefiniteMatrixQ`](PositiveSemidefiniteMatrixQ.md) allows zeros, and `IndefiniteMatrixQ` in this category tests the mixed case.
+[`PositiveSemidefiniteMatrixQ`](PositiveSemidefiniteMatrixQ.md) allows zeros, and [`IndefiniteMatrixQ`](../g-i/IndefiniteMatrixQ.md) in this category tests the mixed case.

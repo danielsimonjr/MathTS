@@ -57,4 +57,4 @@ bandwidth(
 
 ## See Also
 
-[`Band`](Band.md) places values on diagonals and `spbandwidth` measures the bandwidth of the stored structure of a sparse matrix.
+[`Band`](Band.md) places values on diagonals and [`spbandwidth`](../s-2/spbandwidth.md) measures the bandwidth of the stored structure of a sparse matrix.

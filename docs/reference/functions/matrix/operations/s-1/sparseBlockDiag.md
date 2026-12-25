@@ -44,4 +44,4 @@ s.toArray(); // => [[1, 0, 0], [0, 2, 0], [0, 0, 3]]
 
 ## See Also
 
-[`sparseBmat`](sparseBmat.md) lays out a full block grid, and `BlockLowerTriangularMatrix` builds dense block triangles.
+[`sparseBmat`](sparseBmat.md) lays out a full block grid, and [`BlockLowerTriangularMatrix`](../a-b/BlockLowerTriangularMatrix.md) builds dense block triangles.

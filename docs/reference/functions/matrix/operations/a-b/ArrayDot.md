@@ -64,4 +64,4 @@ ArrayDot(
 
 ## See Also
 
-[`tensorinv`](../t-u/tensorinv.md) and [`tensorsolve`](../t-u/tensorsolve.md) invert and solve linear systems over tensors, and `dot` in the `functions` package computes related products.
+[`tensorinv`](../t-u/tensorinv.md) and [`tensorsolve`](../t-u/tensorsolve.md) invert and solve linear systems over tensors, and [`dot`](../../../arithmetic/arith-dispatch/a-l/dot.md) in the `functions` package computes related products.

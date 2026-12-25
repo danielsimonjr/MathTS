@@ -46,4 +46,4 @@ solvehBanded(
 
 ## See Also
 
-[`choSolveBanded`](../c-1/choSolveBanded.md) takes the Cholesky factor instead, and `solveCirculant` multiplies the circulant family.
+[`choSolveBanded`](../c-1/choSolveBanded.md) takes the Cholesky factor instead, and [`solveCirculant`](solveCirculant.md) multiplies the circulant family.

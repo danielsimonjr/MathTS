@@ -37,4 +37,4 @@ sparseEye(2).toArray(); // => [[1, 0], [0, 1]]
 
 ## See Also
 
-[`spdiags`](../s-2/spdiags.md) places specific diagonals, and `spalloc` reserves empty storage.
+[`spdiags`](../s-2/spdiags.md) places specific diagonals, and [`spalloc`](spalloc.md) reserves empty storage.

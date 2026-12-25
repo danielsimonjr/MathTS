@@ -43,4 +43,4 @@ r.rank; // => 1
 
 ## See Also
 
-[`RangeSpace`](RangeSpace.md) gives just the basis, and `svd` measures the same rank numerically.
+[`RangeSpace`](RangeSpace.md) gives just the basis, and [`svd`](../s-2/svd.md) measures the same rank numerically.

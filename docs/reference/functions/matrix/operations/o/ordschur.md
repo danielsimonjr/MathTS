@@ -48,4 +48,4 @@ ordschur(
 
 ## See Also
 
-[`OrderedSchurDecomposition`](OrderedSchurDecomposition.md) runs the decomposition and reordering in one call, and `rsf2csf` converts the form.
+[`OrderedSchurDecomposition`](OrderedSchurDecomposition.md) runs the decomposition and reordering in one call, and [`rsf2csf`](../q-r/rsf2csf.md) converts the form.

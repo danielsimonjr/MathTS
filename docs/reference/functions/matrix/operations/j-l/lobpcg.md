@@ -49,4 +49,4 @@ r.eigenvalues[0]; // => 5
 
 ## See Also
 
-[`eigsSparse`](../e-f/eigsSparse.md) handles nonsymmetric or shifted problems, and `aslinearoperator` wraps matrix-free inputs.
+[`eigsSparse`](../e-f/eigsSparse.md) handles nonsymmetric or shifted problems, and [`aslinearoperator`](../a-b/aslinearoperator.md) wraps matrix-free inputs.

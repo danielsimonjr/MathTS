@@ -45,4 +45,4 @@ spsolve(
 
 ## See Also
 
-[`spsolveTriangular`](spsolveTriangular.md) skips the factorization for triangular systems, and `splu` keeps the factor object.
+[`spsolveTriangular`](spsolveTriangular.md) skips the factorization for triangular systems, and [`splu`](splu.md) keeps the factor object.

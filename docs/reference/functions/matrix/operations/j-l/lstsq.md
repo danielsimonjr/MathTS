@@ -66,4 +66,4 @@ lstsq(
 
 ## See Also
 
-[`lstsqFull`](lstsqFull.md) always returns the structured result, and `lsqr` runs iteratively.
+[`lstsqFull`](lstsqFull.md) always returns the structured result, and [`lsqr`](lsqr.md) runs iteratively.

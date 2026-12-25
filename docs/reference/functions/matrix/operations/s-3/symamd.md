@@ -40,4 +40,4 @@ typeof symamd([
 
 ## See Also
 
-[`colamd`](../c-1/colamd.md) is the unsymmetric variant, and `symbfact` predicts the factor nonzeros.
+[`colamd`](../c-1/colamd.md) is the unsymmetric variant, and [`symbfact`](symbfact.md) predicts the factor nonzeros.

@@ -44,4 +44,4 @@ eigvalsh([
 
 ## See Also
 
-[`eigh`](eigh.md) adds the vectors, and `eigvals` handles nonsymmetric matrices.
+[`eigh`](eigh.md) adds the vectors, and [`eigvals`](eigvals.md) handles nonsymmetric matrices.

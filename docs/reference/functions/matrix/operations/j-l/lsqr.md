@@ -49,4 +49,4 @@ lsqr(
 
 ## See Also
 
-[`lsmr`](lsmr.md) runs the newer monotone variant, and `lstsq` the direct SVD solve.
+[`lsmr`](lsmr.md) runs the newer monotone variant, and [`lstsq`](lstsq.md) the direct SVD solve.

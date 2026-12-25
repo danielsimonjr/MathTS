@@ -41,4 +41,4 @@ typeof symrcm([
 
 ## See Also
 
-[`symamd`](symamd.md) minimizes degree instead, and `spbandwidth` measures what the ordering changes.
+[`symamd`](symamd.md) minimizes degree instead, and [`spbandwidth`](../s-2/spbandwidth.md) measures what the ordering changes.

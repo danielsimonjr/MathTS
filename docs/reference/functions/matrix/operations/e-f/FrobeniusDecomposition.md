@@ -44,4 +44,4 @@ r.F; // => [[0, 1], [1, 1]]
 
 ## See Also
 
-[`FrobeniusReduce`](FrobeniusReduce.md) returns just the block form, and `JordanReduce` gives the tighter complex form.
+[`FrobeniusReduce`](FrobeniusReduce.md) returns just the block form, and [`JordanReduce`](../j-l/JordanReduce.md) gives the tighter complex form.

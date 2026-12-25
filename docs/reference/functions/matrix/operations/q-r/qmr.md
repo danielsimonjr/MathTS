@@ -46,4 +46,4 @@ qmr(
 
 ## See Also
 
-[`bicg`](../a-b/bicg.md) is the related two-sided method, and `tfqmr` removes the transpose need.
+[`bicg`](../a-b/bicg.md) is the related two-sided method, and [`tfqmr`](../t-u/tfqmr.md) removes the transpose need.

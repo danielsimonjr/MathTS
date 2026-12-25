@@ -56,4 +56,4 @@ typeof ordqz(
 
 ## See Also
 
-[`ordschur`](ordschur.md) is the single-matrix variant and `gsvd` another matrix-pair factorization.
+[`ordschur`](ordschur.md) is the single-matrix variant and [`gsvd`](../g-i/gsvd.md) another matrix-pair factorization.

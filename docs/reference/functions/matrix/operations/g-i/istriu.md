@@ -44,4 +44,4 @@ istriu([
 
 ## See Also
 
-[`UpperTriangularMatrixQ`](../t-u/UpperTriangularMatrixQ.md) is the Mathematica spelling, and `istril` mirrors it.
+[`UpperTriangularMatrixQ`](../t-u/UpperTriangularMatrixQ.md) is the Mathematica spelling, and [`istril`](istril.md) mirrors it.

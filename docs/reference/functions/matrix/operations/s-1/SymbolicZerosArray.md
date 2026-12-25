@@ -37,4 +37,4 @@ SymbolicZerosArray([2, 2]).kind; // => 'ArrayZero'
 
 ## See Also
 
-[`SymbolicOnesArray`](SymbolicOnesArray.md) is the opposite fill and `ArraySimplify` absorbs this node.
+[`SymbolicOnesArray`](SymbolicOnesArray.md) is the opposite fill and [`ArraySimplify`](../a-b/ArraySimplify.md) absorbs this node.

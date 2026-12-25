@@ -40,4 +40,4 @@ nnz([
 
 ## See Also
 
-[`nonzeros`](nonzeros.md) lists the values and `density` their fraction.
+[`nonzeros`](nonzeros.md) lists the values and [`density`](../d/density.md) their fraction.

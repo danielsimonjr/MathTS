@@ -37,4 +37,4 @@ typeof sprand(2, 2, 0.5); // => 'object'
 
 ## See Also
 
-[`sprandn`](sprandn.md) draws normal values, and `density` measures what came out.
+[`sprandn`](sprandn.md) draws normal values, and [`density`](../d/density.md) measures what came out.

@@ -46,4 +46,4 @@ lgmres(
 
 ## See Also
 
-[`gcrotmk`](../g-i/gcrotmk.md) recycles a subspace instead, and `lsqr` handles rectangular systems.
+[`gcrotmk`](../g-i/gcrotmk.md) recycles a subspace instead, and [`lsqr`](lsqr.md) handles rectangular systems.

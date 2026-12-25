@@ -51,4 +51,4 @@ aslinearoperator([
 
 ## See Also
 
-[`isLinearOperator`](../g-i/isLinearOperator.md) tests the brand, and `lobpcg`, `bicg`, and `lsqr` accept operators of this shape.
+[`isLinearOperator`](../g-i/isLinearOperator.md) tests the brand, and [`lobpcg`](../j-l/lobpcg.md), [`bicg`](bicg.md), and [`lsqr`](../j-l/lsqr.md) accept operators of this shape.

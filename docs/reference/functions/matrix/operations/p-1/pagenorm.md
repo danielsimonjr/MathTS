@@ -43,4 +43,4 @@ pagenorm([
 
 ## See Also
 
-[`matrixNorm`](../m-n/matrixNorm.md) is the flat-array entry, and `pagesvd` gives the nuclear norm's ingredients.
+[`matrixNorm`](../m-n/matrixNorm.md) is the flat-array entry, and [`pagesvd`](pagesvd.md) gives the nuclear norm's ingredients.

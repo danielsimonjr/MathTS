@@ -45,4 +45,4 @@ symmlq(
 
 ## See Also
 
-[`pcg`](../p-1/pcg.md) requires positive definiteness, and `minres`-style indefinite solvers pair with this scheme.
+[`pcg`](../p-1/pcg.md) requires positive definiteness, and [`minres`](../../../functions/numeric/m/minres.md)-style indefinite solvers pair with this scheme.

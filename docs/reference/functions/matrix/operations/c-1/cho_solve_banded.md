@@ -48,4 +48,4 @@ cho_solve_banded(
 
 ## See Also
 
-[`choSolveBanded`](choSolveBanded.md) is the camel-case spelling and `cholesky_banded` the matching factor.
+[`choSolveBanded`](choSolveBanded.md) is the camel-case spelling and [`cholesky_banded`](cholesky_banded.md) the matching factor.

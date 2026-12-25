@@ -40,4 +40,4 @@ svdvals([
 
 ## See Also
 
-[`svd`](../s-2/svd.md) adds the factors, and `normest`-style estimators approximate the top one.
+[`svd`](../s-2/svd.md) adds the factors, and [`normest`](../m-n/normest.md)-style estimators approximate the top one.

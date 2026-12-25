@@ -46,4 +46,4 @@ gcrotmk(
 
 ## See Also
 
-[`lgmres`](../j-l/lgmres.md) augments with outer approximations instead, and `gmres`-style plain restarts have no entry here.
+[`lgmres`](../j-l/lgmres.md) augments with outer approximations instead, and [`gmres`](../../../functions/numeric/g-h/gmres.md)-style plain restarts have no entry here.

@@ -45,4 +45,4 @@ x[2]; // => 0.25
 
 ## See Also
 
-[`matmulToeplitz`](../m-n/matmulToeplitz.md) multiplies the Toeplitz family, and `solvehBanded` the banded SPD family.
+[`matmulToeplitz`](../m-n/matmulToeplitz.md) multiplies the Toeplitz family, and [`solvehBanded`](solvehBanded.md) the banded SPD family.

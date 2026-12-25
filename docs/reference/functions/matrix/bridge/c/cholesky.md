@@ -51,4 +51,4 @@ cholesky(
 
 ## See Also
 
-[`lu`](../../../functions/cas/j-l/lu.md), `qr`, and `solve`.
+[`lu`](../../../functions/cas/j-l/lu.md), `qr`, and [`solve`](../../../functions/cas/s-1/solve-2.md).

@@ -45,4 +45,4 @@ cgs(
 
 ## See Also
 
-[`bicg`](../a-b/bicg.md) pairs the adjoint solve, and `bicgstabl` and `tfqmr` stabilize the sequence.
+[`bicg`](../a-b/bicg.md) pairs the adjoint solve, and [`bicgstabl`](../a-b/bicgstabl.md) and [`tfqmr`](../t-u/tfqmr.md) stabilize the sequence.

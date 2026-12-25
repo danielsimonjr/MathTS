@@ -44,4 +44,4 @@ typeof d.R; // => 'object'
 
 ## See Also
 
-[`qrInsert`](qrInsert.md) adds rows or columns, and `qrUpdate` applies a rank-1 change.
+[`qrInsert`](qrInsert.md) adds rows or columns, and [`qrUpdate`](qrUpdate.md) applies a rank-1 change.

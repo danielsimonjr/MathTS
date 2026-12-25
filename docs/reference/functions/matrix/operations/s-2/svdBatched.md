@@ -44,4 +44,4 @@ typeof svdBatched([
 
 ## See Also
 
-[`pagesvd`](../p-1/pagesvd.md) carries page-axis options, and `svd` is the single-page entry.
+[`pagesvd`](../p-1/pagesvd.md) carries page-axis options, and [`svd`](svd.md) is the single-page entry.

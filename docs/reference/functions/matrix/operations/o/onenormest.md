@@ -45,4 +45,4 @@ onenormest([
 
 ## See Also
 
-[`normest`](../m-n/normest.md) estimates the 2-norm and `expmCond`-style routines consume this estimator.
+[`normest`](../m-n/normest.md) estimates the 2-norm and [`expmCond`](../e-f/expmCond.md)-style routines consume this estimator.

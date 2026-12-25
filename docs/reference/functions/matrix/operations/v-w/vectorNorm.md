@@ -51,4 +51,4 @@ vectorNorm(
 
 ## See Also
 
-[`vecnorm`](vecnorm.md) is the MATLAB row/column form, and `matrixNorm` the induced matrix norms.
+[`vecnorm`](vecnorm.md) is the MATLAB row/column form, and [`matrixNorm`](../m-n/matrixNorm.md) the induced matrix norms.

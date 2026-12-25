@@ -55,4 +55,4 @@ condeig(
 
 ## See Also
 
-[`conde`](conde.md) gives one scalar for the whole matrix, and `eigvals` lists the eigenvalues these numbers pair with.
+[`conde`](conde.md) gives one scalar for the whole matrix, and [`eigvals`](../e-f/eigvals.md) lists the eigenvalues these numbers pair with.

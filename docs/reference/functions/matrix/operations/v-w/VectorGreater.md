@@ -45,4 +45,4 @@ VectorGreater([
 
 ## See Also
 
-[`VectorGreaterEqual`](VectorGreaterEqual.md) allows equality, and `VectorLess`/`VectorLessEqual` flip the direction.
+[`VectorGreaterEqual`](VectorGreaterEqual.md) allows equality, and [`VectorLess`](VectorLess.md)/[`VectorLessEqual`](VectorLessEqual.md) flip the direction.

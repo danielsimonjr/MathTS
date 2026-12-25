@@ -47,4 +47,4 @@ eigsSparse(
 
 ## See Also
 
-[`eigsK`](eigsK.md) computes the dense selection, and `lobpcg` the Hermitian LOBPCG variant.
+[`eigsK`](eigsK.md) computes the dense selection, and [`lobpcg`](../j-l/lobpcg.md) the Hermitian LOBPCG variant.

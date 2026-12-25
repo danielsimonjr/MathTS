@@ -47,4 +47,4 @@ typeof r.S; // => 'object'
 
 ## See Also
 
-[`svdappend`](svdappend.md) updates an existing factorization, and `svd` computes exactly.
+[`svdappend`](svdappend.md) updates an existing factorization, and [`svd`](svd.md) computes exactly.

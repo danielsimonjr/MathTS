@@ -41,4 +41,4 @@ typeof PopovDecomposition([
 
 ## See Also
 
-[`PolynomialSmithDecomposition`](PolynomialSmithDecomposition.md) diagonalizes instead, and `PolynomialHermiteReduce` gives the column form.
+[`PolynomialSmithDecomposition`](PolynomialSmithDecomposition.md) diagonalizes instead, and [`PolynomialHermiteReduce`](PolynomialHermiteReduce.md) gives the column form.

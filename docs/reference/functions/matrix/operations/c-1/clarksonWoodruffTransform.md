@@ -60,4 +60,4 @@ clarksonWoodruffTransform(
 
 ## See Also
 
-[`clarkson_woodruff_transform`](clarkson_woodruff_transform.md) is the snake-case spelling, and `svdsketch` runs the related sketch idea for SVD.
+[`clarkson_woodruff_transform`](clarkson_woodruff_transform.md) is the snake-case spelling, and [`svdsketch`](../s-2/svdsketch.md) runs the related sketch idea for SVD.

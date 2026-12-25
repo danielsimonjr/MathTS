@@ -49,4 +49,4 @@ sparseFind([
 
 ## See Also
 
-[`nonzeros`](../m-n/nonzeros.md) lists values only, and `ArrayRules` lists index-value rule pairs.
+[`nonzeros`](../m-n/nonzeros.md) lists values only, and [`ArrayRules`](../a-b/ArrayRules.md) lists index-value rule pairs.

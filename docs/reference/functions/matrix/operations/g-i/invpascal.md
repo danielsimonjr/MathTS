@@ -44,4 +44,4 @@ invpascal(3, 'lower'); // => [[1, 0, 0], [-1, 1, 0], [1, -2, 1]]
 
 ## See Also
 
-[`HermiteReduce`](HermiteReduce.md) reduces the same ring differently, and `magic` and `toeplitz` build other named matrices.
+[`HermiteReduce`](HermiteReduce.md) reduces the same ring differently, and [`magic`](../m-n/magic.md) and [`toeplitz`](../t-u/toeplitz.md) build other named matrices.

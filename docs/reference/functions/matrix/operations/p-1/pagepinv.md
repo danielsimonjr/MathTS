@@ -43,4 +43,4 @@ pagepinv([
 
 ## See Also
 
-[`pagelsqminnorm`](pagelsqminnorm.md) solves with it, and `pinvh` specializes to Hermitian pages.
+[`pagelsqminnorm`](pagelsqminnorm.md) solves with it, and [`pinvh`](pinvh.md) specializes to Hermitian pages.

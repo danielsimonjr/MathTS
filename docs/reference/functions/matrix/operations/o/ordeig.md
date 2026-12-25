@@ -41,4 +41,4 @@ ordeig([
 
 ## See Also
 
-[`ordschur`](ordschur.md) applies the reordering, and `eigvals` computes unstructured eigenvalues.
+[`ordschur`](ordschur.md) applies the reordering, and [`eigvals`](../e-f/eigvals.md) computes unstructured eigenvalues.

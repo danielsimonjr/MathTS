@@ -46,4 +46,4 @@ spsolveTriangular(
 
 ## See Also
 
-[`spsolve`](spsolve.md) handles the general case, and `splu`'s triangular factors reuse this solver internally.
+[`spsolve`](spsolve.md) handles the general case, and [`splu`](splu.md)'s triangular factors reuse this solver internally.

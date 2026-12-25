@@ -41,4 +41,4 @@ conde([
 
 ## See Also
 
-[`cond1`](cond1.md) uses the 1-norm, and `condeig` computes per-eigenvalue condition numbers instead.
+[`cond1`](cond1.md) uses the 1-norm, and [`condeig`](condeig.md) computes per-eigenvalue condition numbers instead.

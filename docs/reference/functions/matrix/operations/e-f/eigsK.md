@@ -36,8 +36,16 @@ Select `k` eigenvalues and eigenvectors of a square matrix by a criterion or shi
 
 ### Basic Examples
 
-````ts
-eigsK([[2, 1], [1, 2]], 1).values[0].re; // => 3```
+```ts
+eigsK(
+  [
+    [2, 1],
+    [1, 2],
+  ],
+  1
+).values[0].re; // => 3
+```
+
 ## See Also
+
 [`eigvals`](eigvals.md) lists all eigenvalues, and [`eigsSparse`](eigsSparse.md) runs the matrix-free Arnoldi variant for large operators.
-````

@@ -41,4 +41,4 @@ density([
 
 ## See Also
 
-[`nnz`](../m-n/nnz.md) counts and `spalloc` reserves the storage.
+[`nnz`](../m-n/nnz.md) counts and [`spalloc`](../s-1/spalloc.md) reserves the storage.

@@ -44,4 +44,4 @@ vecmat(
 
 ## See Also
 
-[`vecdot`](vecdot.md) is the vector-vector case, and `matvec` in this category applies from the left.
+[`vecdot`](vecdot.md) is the vector-vector case, and [`matvec`](../m-n/matvec.md) in this category applies from the left.

@@ -41,4 +41,4 @@ colperm([
 
 ## See Also
 
-[`colamd`](colamd.md) minimizes expected fill-in, and `dmperm` finds a block triangular form.
+[`colamd`](colamd.md) minimizes expected fill-in, and [`dmperm`](../d/dmperm.md) finds a block triangular form.

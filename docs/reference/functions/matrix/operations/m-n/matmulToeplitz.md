@@ -41,4 +41,4 @@ matmulToeplitz([1, 2], [3, 4]); // => [11, 10]
 
 ## See Also
 
-[`solveCirculant`](../s-1/solveCirculant.md) solves the circulant variant, and `toeplitz` builds the matrix.
+[`solveCirculant`](../s-1/solveCirculant.md) solves the circulant variant, and [`toeplitz`](../t-u/toeplitz.md) builds the matrix.

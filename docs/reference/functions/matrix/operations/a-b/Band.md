@@ -58,4 +58,4 @@ Band(
 
 ## See Also
 
-[`DiagonalMatrixQ`](../d/DiagonalMatrixQ.md) tests diagonality, [`bandwidth`](bandwidth.md) measures band structure, and `spdiags` builds indexed diagonals of a sparse matrix.
+[`DiagonalMatrixQ`](../d/DiagonalMatrixQ.md) tests diagonality, [`bandwidth`](bandwidth.md) measures band structure, and [`spdiags`](../s-2/spdiags.md) builds indexed diagonals of a sparse matrix.

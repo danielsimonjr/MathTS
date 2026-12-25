@@ -45,4 +45,4 @@ choSolveBanded([f, false], [1, 2]); // => [0.09090909090909091, 0.63636363636363
 
 ## See Also
 
-[`choSolve`](choSolve.md) solves dense factors, and `choleskyBanded` builds the banded factor.
+[`choSolve`](choSolve.md) solves dense factors, and [`choleskyBanded`](choleskyBanded.md) builds the banded factor.

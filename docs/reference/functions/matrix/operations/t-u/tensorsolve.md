@@ -46,4 +46,4 @@ x[1]; // => 2
 
 ## See Also
 
-[`tensorinv`](tensorinv.md) inverts the map, and `solveBatched` batched the same square core.
+[`tensorinv`](tensorinv.md) inverts the map, and [`solveBatched`](../s-1/solveBatched.md) batched the same square core.

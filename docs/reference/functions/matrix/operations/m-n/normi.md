@@ -46,4 +46,4 @@ normi([
 
 ## See Also
 
-[`norm1`](norm1.md), [`norme`](norme.md), and `matrixNorm` give the other views.
+[`norm1`](norm1.md), [`norme`](norme.md), and [`matrixNorm`](matrixNorm.md) give the other views.

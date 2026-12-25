@@ -47,4 +47,4 @@ pagemldivide(
 
 ## See Also
 
-[`pagemrdivide`](pagemrdivide.md) solves from the right, and `pageinv` inverts the pages.
+[`pagemrdivide`](pagemrdivide.md) solves from the right, and [`pageinv`](pageinv.md) inverts the pages.

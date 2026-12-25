@@ -46,4 +46,4 @@ norm1([
 
 ## See Also
 
-[`norme`](norme.md), [`normi`](normi.md), and `norm` in the `functions` package give the other orders.
+[`norme`](norme.md), [`normi`](normi.md), and [`norm`](../../../arithmetic/arith-dispatch/m-s/norm.md) in the `functions` package give the other orders.

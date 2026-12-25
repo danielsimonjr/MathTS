@@ -44,4 +44,4 @@ tfqmr(
 
 ## See Also
 
-[`qmr`](../q-r/qmr.md) needs the transpose, and `bicgstabl` stabilizes the related BiCG series.
+[`qmr`](../q-r/qmr.md) needs the transpose, and [`bicgstabl`](../a-b/bicgstabl.md) stabilizes the related BiCG series.

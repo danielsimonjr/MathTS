@@ -40,4 +40,4 @@ sparseInv([
 
 ## See Also
 
-[`spsolve`](spsolve.md) solves with the same factorization, and `sparseMatrixPower` raises through the inverse.
+[`spsolve`](spsolve.md) solves with the same factorization, and [`sparseMatrixPower`](sparseMatrixPower.md) raises through the inverse.

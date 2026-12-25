@@ -45,4 +45,4 @@ r.B[0][0]; // => 16
 
 ## See Also
 
-[`balance`](../a-b/balance.md) is the MATLAB 1-norm variant, and `eigvals` uses the same balancing internally.
+[`balance`](../a-b/balance.md) is the MATLAB 1-norm variant, and [`eigvals`](../e-f/eigvals.md) uses the same balancing internally.

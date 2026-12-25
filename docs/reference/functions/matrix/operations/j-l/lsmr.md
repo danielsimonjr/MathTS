@@ -48,4 +48,4 @@ lsmr(
 
 ## See Also
 
-[`lsqr`](lsqr.md) runs the Paige-Saunders variant, and `lstsq` the direct SVD solve.
+[`lsqr`](lsqr.md) runs the Paige-Saunders variant, and [`lstsq`](lstsq.md) the direct SVD solve.

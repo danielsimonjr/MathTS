@@ -48,4 +48,4 @@ multiDot([
 
 ## See Also
 
-[`matmulBatched`](matmulBatched.md) batches two factors, and `matvec` applies one vector.
+[`matmulBatched`](matmulBatched.md) batches two factors, and [`matvec`](matvec.md) applies one vector.

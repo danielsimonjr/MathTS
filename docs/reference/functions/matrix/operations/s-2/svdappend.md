@@ -47,4 +47,4 @@ up.S.length; // => 2
 
 ## See Also
 
-[`svdsketch`](svdsketch.md) sketches from scratch, and `svd` is the full computation.
+[`svdsketch`](svdsketch.md) sketches from scratch, and [`svd`](svd.md) is the full computation.

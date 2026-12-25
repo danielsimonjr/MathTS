@@ -39,4 +39,4 @@ UnitVector(3, 1); // => [0, 1, 0]
 
 ## See Also
 
-[`TargetStructure`](TargetStructure.md) converts arrays to a requested form, and `sparseEye`-style matrices stack unit columns.
+[`TargetStructure`](TargetStructure.md) converts arrays to a requested form, and [`sparseEye`](../s-1/sparseEye.md)-style matrices stack unit columns.

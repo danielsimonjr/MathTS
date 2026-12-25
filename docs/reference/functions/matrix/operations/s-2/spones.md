@@ -40,4 +40,4 @@ spones([
 
 ## See Also
 
-[`spfun`](spfun.md) runs a general callback, and `sprank` counts the structural rank of this pattern.
+[`spfun`](spfun.md) runs a general callback, and [`sprank`](sprank.md) counts the structural rank of this pattern.

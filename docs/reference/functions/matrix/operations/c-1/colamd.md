@@ -42,4 +42,4 @@ colamd([
 
 ## See Also
 
-[`colperm`](colperm.md) sorts by column counts, and `symamd` runs the symmetric variant.
+[`colperm`](colperm.md) sorts by column counts, and [`symamd`](../s-3/symamd.md) runs the symmetric variant.

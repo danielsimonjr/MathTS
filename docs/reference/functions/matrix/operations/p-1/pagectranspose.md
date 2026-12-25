@@ -44,4 +44,4 @@ pagectranspose([
 
 ## See Also
 
-[`pagetranspose`](pagetranspose.md) drops the conjugation, and `pageinv` in the same family inverts pages.
+[`pagetranspose`](pagetranspose.md) drops the conjugation, and [`pageinv`](pageinv.md) in the same family inverts pages.

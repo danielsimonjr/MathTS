@@ -45,4 +45,4 @@ pageeig([
 
 ## See Also
 
-[`pagesvd`](pagesvd.md) is the singular-value family member, and `eigBatched` carries the same page loop under its own name.
+[`pagesvd`](pagesvd.md) is the singular-value family member, and [`eigBatched`](../e-f/eigBatched.md) carries the same page loop under its own name.

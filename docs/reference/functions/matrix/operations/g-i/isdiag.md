@@ -44,4 +44,4 @@ isdiag([
 
 ## See Also
 
-[`DiagonalMatrixQ`](../d/DiagonalMatrixQ.md) is the Mathematica spelling, and `bandwidth` measures the exact band.
+[`DiagonalMatrixQ`](../d/DiagonalMatrixQ.md) is the Mathematica spelling, and [`bandwidth`](../a-b/bandwidth.md) measures the exact band.

@@ -41,4 +41,4 @@ splu([
 
 ## See Also
 
-[`factorized`](../e-f/factorized.md) returns just the solve, and `spsolve` the one-shot entry.
+[`factorized`](../e-f/factorized.md) returns just the solve, and [`spsolve`](spsolve.md) the one-shot entry.

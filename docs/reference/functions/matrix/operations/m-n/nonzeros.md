@@ -40,4 +40,4 @@ nonzeros([
 
 ## See Also
 
-[`nnz`](nnz.md) counts them, and `ArrayRules` lists index-value pairs.
+[`nnz`](nnz.md) counts them, and [`ArrayRules`](../a-b/ArrayRules.md) lists index-value pairs.

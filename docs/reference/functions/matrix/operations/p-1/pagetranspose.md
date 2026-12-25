@@ -44,4 +44,4 @@ pagetranspose([
 
 ## See Also
 
-[`pagectranspose`](pagectranspose.md) conjugates, and `pageinv` in the same family inverts pages.
+[`pagectranspose`](pagectranspose.md) conjugates, and [`pageinv`](pageinv.md) in the same family inverts pages.

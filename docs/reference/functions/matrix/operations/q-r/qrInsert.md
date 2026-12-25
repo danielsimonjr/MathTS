@@ -43,4 +43,4 @@ ins.R.length; // => 3
 
 ## See Also
 
-[`qrDelete`](qrDelete.md) removes rows or columns, and `qrUpdate` applies a rank-1 change.
+[`qrDelete`](qrDelete.md) removes rows or columns, and [`qrUpdate`](qrUpdate.md) applies a rank-1 change.

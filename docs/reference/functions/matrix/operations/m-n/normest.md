@@ -42,4 +42,4 @@ normest([
 
 ## See Also
 
-[`onenormest`](../o/onenormest.md) estimates the 1-norm, and `svdvals` computes the exact 2-norm as the top singular value.
+[`onenormest`](../o/onenormest.md) estimates the 1-norm, and [`svdvals`](../s-3/svdvals.md) computes the exact 2-norm as the top singular value.

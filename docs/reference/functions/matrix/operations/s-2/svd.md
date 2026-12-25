@@ -42,4 +42,4 @@ r.S; // => [4, 3]
 
 ## See Also
 
-[`svdvals`](../s-3/svdvals.md) drops the factors and `svdBatched` batches pages.
+[`svdvals`](../s-3/svdvals.md) drops the factors and [`svdBatched`](svdBatched.md) batches pages.

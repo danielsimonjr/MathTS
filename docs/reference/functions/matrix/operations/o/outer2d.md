@@ -37,4 +37,4 @@ outer2d([1, 2], [3, 4]); // => [[3, 4], [6, 8]]
 
 ## See Also
 
-[`innerProduct`](../g-i/innerProduct.md) contracts instead of expanding, and `matmulBatched` multiplies stacks.
+[`innerProduct`](../g-i/innerProduct.md) contracts instead of expanding, and [`matmulBatched`](../m-n/matmulBatched.md) multiplies stacks.

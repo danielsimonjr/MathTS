@@ -46,4 +46,4 @@ OrderedSchurDecomposition(
 
 ## See Also
 
-[`ordschur`](ordschur.md) reorders an existing pair, and `rsf2csf` converts the real form to the complex one.
+[`ordschur`](ordschur.md) reorders an existing pair, and [`rsf2csf`](../q-r/rsf2csf.md) converts the real form to the complex one.

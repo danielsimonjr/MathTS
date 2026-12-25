@@ -45,4 +45,4 @@ eigBanded([
 
 ## See Also
 
-[`eigvalsBanded`](eigvalsBanded.md) skips the vectors, and `eighTridiagonal` runs directly on the two tridiagonal diagonals.
+[`eigvalsBanded`](eigvalsBanded.md) skips the vectors, and [`eighTridiagonal`](eighTridiagonal.md) runs directly on the two tridiagonal diagonals.
