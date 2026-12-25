@@ -29,7 +29,7 @@ Imaginary error function of an `f64`.
 ### Basic Examples
 
 ```ts
-wasm.erfi(0.5); // => 0.6149521055367568
+wasm.erfi(0.5); // => 0.6149520946965108
 ```
 
 ## See Also
