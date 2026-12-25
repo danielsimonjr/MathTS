@@ -14,7 +14,7 @@
 DiagonalizableMatrixQ(A: ComplexOrRealMatrixInput, tol?: number): boolean
 ```
 
-**See Also:** [`AntihermitianMatrixQ`](../a-b/AntihermitianMatrixQ.md) · [`AntisymmetricMatrixQ`](../a-b/AntisymmetricMatrixQ.md) · [`DiagonalMatrixQ`](DiagonalMatrixQ.md) · [`HermitianMatrixQ`](../g-i/HermitianMatrixQ.md) · [`IndefiniteMatrixQ`](../g-i/IndefiniteMatrixQ.md) · [`LowerTriangularMatrixQ`](../j-l/LowerTriangularMatrixQ.md) · [`NegativeDefiniteMatrixQ`](../m-n/NegativeDefiniteMatrixQ.md) · [`NegativeSemidefiniteMatrixQ`](../m-n/NegativeSemidefiniteMatrixQ.md)
+**See Also:** [`AntihermitianMatrixQ`](../a-b/AntihermitianMatrixQ.md) · [`AntisymmetricMatrixQ`](../a-b/AntisymmetricMatrixQ.md) · [`DiagonalMatrixQ`](DiagonalMatrixQ.md) · [`HermitianMatrixQ`](../f-h/HermitianMatrixQ.md) · [`IndefiniteMatrixQ`](../i-j/IndefiniteMatrixQ.md) · [`LowerTriangularMatrixQ`](../l/LowerTriangularMatrixQ.md) · [`NegativeDefiniteMatrixQ`](../n-o/NegativeDefiniteMatrixQ.md) · [`NegativeSemidefiniteMatrixQ`](../n-o/NegativeSemidefiniteMatrixQ.md)
 <!-- END GENERATED -->
 
 Test whether a matrix is diagonalizable over the complex numbers.
@@ -45,4 +45,4 @@ DiagonalizableMatrixQ([
 
 ## See Also
 
-[`JordanDecomposition`](../j-l/JordanDecomposition.md) produces the Jordan form that makes the defect visible, and [`eigvals`](../e-f/eigvals.md) lists the eigenvalues.
+[`JordanDecomposition`](../i-j/JordanDecomposition.md) produces the Jordan form that makes the defect visible, and [`eigvals`](../e/eigvals.md) lists the eigenvalues.

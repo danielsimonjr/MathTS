@@ -15,7 +15,7 @@ PfaffianDet(A: readonly (readonly number[])[]): number
 PfaffianDet(A: ExactMatrixInput): ExactMatrixEntry
 ```
 
-**See Also:** [`LDLDecomposition`](../j-l/LDLDecomposition.md)
+**See Also:** [`LDLDecomposition`](../l/LDLDecomposition.md)
 <!-- END GENERATED -->
 
 Pfaffian of an antisymmetric matrix.
@@ -42,4 +42,4 @@ PfaffianDet([
 
 ## See Also
 
-[`LDLDecomposition`](../j-l/LDLDecomposition.md) factors symmetric matrices in the same exact-arithmetic family.
+[`LDLDecomposition`](../l/LDLDecomposition.md) factors symmetric matrices in the same exact-arithmetic family.

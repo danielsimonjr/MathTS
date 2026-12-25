@@ -57,7 +57,7 @@ const END = '<!-- END GENERATED -->';
 
 /**
  * Names available to every example block: the trigonometry (root and the `create*`
- * trig factories of `/internal`), geometry, arithmetic, functions, matrix and expression
+ * trig factories of `/internal`), geometry, arithmetic, functions, gpu, matrix and expression
  * exports, the core exports (root, `/internal`, `/factory-substrate` and `/special`), the
  * statistics exports (root and the `kernels` subpath), the core numeric types (`Complex`,
  * `BigNumber`, `Fraction`, `DenseMatrix`, `SparseMatrix`) and `typed` (the shared
@@ -84,10 +84,10 @@ const scope = {
   ...geo,
   ...statisticsKernels,
   ...statistics,
-  ...gpu,
   ...trigFactories,
   ...arithmetic,
   ...geoInternal,
+  ...gpu,
   ...mx,
   ...expr,
   ...functions,
