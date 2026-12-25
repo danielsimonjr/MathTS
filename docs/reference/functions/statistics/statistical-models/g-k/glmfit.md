@@ -16,3 +16,24 @@ glmfit(XInput: NativeMatrixInput<number[][]>, yInput: ScientificVector | readonl
 
 **See Also:** [`glm`](glm.md)
 <!-- END GENERATED -->
+
+MATLAB-shaped generalized linear model fit.
+
+## Details
+
+- `glmfit(X, y, distr?, options?)` fits the GLM of the design `X` (rows are observations) against the response `y` with family `distr` — a family name string (default `'normal'`; one of `'poisson'`, `'gamma'`, `'binomial'`, `'normal'`, `'gaussian'`, `'inversegaussian'`) — by iteratively reweighted least squares.
+- The result is `{ b, dev, stats }`: `b` the coefficient vector (intercept first), `dev` the residual deviance, and `stats` with `beta`, `dfe`, `s`, `se`, `t`, `p`, `covb`, `coeffcorr`, `resid`, `link` and `family`.
+- `options` follows `GlmFitOptions` (tolerance, iteration cap, link overrides).
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = glmfit([[1], [2], [3], [4]], [0, 0, 1, 1], 'binomial');
+r.b[1]; // => 35.01214611668037
+```
+
+## See Also
+
+[`glm`](glm.md) shares the IRLS machinery in the Mathematica-shaped result.

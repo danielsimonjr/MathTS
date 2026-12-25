@@ -16,3 +16,23 @@ glm(XInput: NativeMatrixInput<number[][]>, response: ScientificVector, opts: Glm
 
 **See Also:** [`glmfit`](glmfit.md)
 <!-- END GENERATED -->
+
+Generalized linear model fit with coefficient inference.
+
+## details
+
+- `glm(X, response, opts)` requires `opts.family` (one of `'poisson'`, `'gamma'`, `'binomial'`, `'normal'`, `'gaussian'`, `'inversegaussian'`) and fits the IRLS maximum-likelihood coefficients of that error law with its canonical link.
+- The result carries `coefficients`, `deviance`, and the inference statistics of the fit (per-coefficient standard errors, t/z statistics and p-values).
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = glm([[1], [2], [3], [4]], [0, 0, 1, 1], { family: 'binomial' });
+Math.round(r.coefficients[1] * 1e6) / 1e6; // => 35.012146
+```
+
+## See Also
+
+[`glmfit`](glmfit.md) is the MATLAB `glmfit`-shaped version.
