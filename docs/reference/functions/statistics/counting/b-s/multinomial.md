@@ -15,7 +15,7 @@ multinomial(args_0: bigint | BigNumber | Fraction): number | bigint | BigNumber 
 multinomial(...args: unknown[]): number | bigint | BigNumber | Fraction
 ```
 
-**See Also:** [`bernoulli`](bernoulli.md) · [`combinations`](combinations.md) · [`combinationsWithRep`](combinationsWithRep.md) · [`permutations`](permutations.md)
+**See Also:** [`bernoulli`](bernoulli.md) · [`bernoulliNumbers`](bernoulliNumbers.md) · [`combinations`](combinations.md) · [`combinationsWithRep`](combinationsWithRep.md) · [`permutations`](permutations.md)
 <!-- END GENERATED -->
 
 Multinomial coefficient `n! / (a1! a2! ...)` of non-negative integer parts.
