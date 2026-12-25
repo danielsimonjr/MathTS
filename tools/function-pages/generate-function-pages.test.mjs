@@ -22,6 +22,7 @@ import {
   checkPages,
   CREATE_FACTORY_EXCLUDED_CATEGORIES,
   fileStems,
+  pagePairIndex,
   loadInventory,
   loadPublicApiNames,
   renderFactsBlock,
@@ -649,11 +650,11 @@ test('a public-API-only category pages the functions-export surface only', () =>
     'core/typed-function',
     'core/types',
     'gpu/(root)',
-    'parallel/workerpool',
     'matrix/(root)',
     'matrix/backends',
     'matrix/operations',
     'matrix/types',
+    'parallel/workerpool',
   ]);
 });
 
@@ -928,12 +929,31 @@ test('a package-root record whose name another covered package pages is skipped'
     ).map((r) => `${r.package}/${r.name}`),
     ['arithmetic/initializePool']
   );
-  // Without the functions-export owner the package-root record stays selected: the rule
-  // never removes the only page of a name.
+  // The committed pages also gate the pair (main's pagePairIndex rule): the arithmetic
+  // arith-dispatch page of the name holds it without any owner record in the call.
+  const committedPairs = pagePairIndex();
+  ok(committedPairs.get('initializePool')?.has('arithmetic/arith-dispatch'), 'committed page');
+  deepEqual(
+    selectedFunctions({ records: [duplicate], aliases: [] }).map((r) => r.name),
+    []
+  );
+  // With no other pair holding the name, the functions-export owner decides, and without
+  // the owner the package-root record stays selected: the rule never removes the only
+  // page of a name.
+  const emptyPairs = new Map();
+  deepEqual(
+    selectedFunctions(
+      { records: [owner, duplicate], aliases: [] },
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]]),
+      emptyPairs
+    ).map((r) => `${r.package}/${r.name}`),
+    ['arithmetic/initializePool']
+  );
   deepEqual(
     selectedFunctions(
       { records: [duplicate], aliases: [] },
-      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]])
+      new Map([['@danielsimonjr/mathts-parallel', new Set(['initializePool'])]]),
+      emptyPairs
     ).map((r) => r.name),
     ['initializePool']
   );
