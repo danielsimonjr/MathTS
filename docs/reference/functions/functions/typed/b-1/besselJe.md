@@ -1,0 +1,43 @@
+# besselJe
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
+
+**Source:** [`functions/src/typed/special/bessel.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/special/bessel.ts)
+
+**Surfaces:** functions export · expression scope
+
+**Usage**
+
+```ts
+besselJe(args_0: number, args_1: number): number
+besselJe(args_0: number, args_1: Float64Array<ArrayBufferLike>): Float64Array<ArrayBufferLike>
+besselJe(args_0: Complex, args_1: Complex): Complex
+besselJe(args_0: bigint | Fraction | BigNumber, args_1: number): number
+besselJe(args_0: number, args_1: bigint | Fraction | BigNumber): number
+besselJe(args_0: bigint | Fraction | BigNumber, args_1: bigint | Fraction | BigNumber): number
+besselJe(args_0: number, args_1: Complex): Complex
+besselJe(args_0: Complex, args_1: number): Complex
+```
+
+**See Also:** [`besselI`](besselI.md) · [`besselIe`](besselIe.md) · [`besselJ`](besselJ.md) · [`besselJ0`](besselJ0.md) · [`besselJ1`](besselJ1.md) · [`besselK`](besselK.md) · [`besselKe`](besselKe.md) · [`besselY`](besselY.md)
+<!-- END GENERATED -->
+
+Exponentially scaled first-kind Bessel `exp(-|Im(x)|) J_v(x)` (SciPy [`jve`](../../special/j/jve.md)).
+
+## Details
+
+- `v`, `x` — Order and argument.
+
+## Examples
+
+### Basic Examples
+
+```ts
+besselJe(0, 1); // => 0.7651976865579673
+```
+
+## See Also
+
+[`besselJ`](besselJ.md).

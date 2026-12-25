@@ -1,0 +1,41 @@
+# fuseUnaryChainAsync
+
+<!-- BEGIN GENERATED (tools/function-pages/generate-function-pages.mjs) -->
+
+**Package:** [`@danielsimonjr/mathts-functions`](https://www.npmjs.com/package/@danielsimonjr/mathts-functions)
+
+**Source:** [`functions/src/typed/fast-paths/fused.ts`](https://github.com/danielsimonjr/MathTS/blob/main/functions/src/typed/fast-paths/fused.ts)
+
+**Surfaces:** functions export · expression scope
+
+**Usage**
+
+```ts
+function fuseUnaryChainAsync(
+  ops: WasmElementwiseOp[],
+  xs: Float64Array,
+  options?: GpuChainOptions
+): Promise<Float64Array>;
+```
+
+**See Also:** [`fuseUnaryChain`](fuseUnaryChain.md) · [`fuseUnaryChainReduceAsync`](fuseUnaryChainReduceAsync.md)
+<!-- END GENERATED -->
+
+Async sibling of `fuseUnaryChain` that may run the chain on the GPU.
+
+## Details
+
+- `ops`, `xs` — Chain names and `Float64Array`, as `fuseUnaryChain`.
+- Returns a `Promise<Float64Array>`; the sync `fuseUnaryChain` keeps its synchronous contract.
+
+## Examples
+
+### Basic Examples
+
+```ts
+// `await fuseUnaryChainAsync(['sin', 'exp'], xs)` equals fuseUnaryChain(['sin', 'exp'], xs).
+```
+
+## See Also
+
+[`fuseUnaryChain`](fuseUnaryChain.md) is the synchronous tier.
