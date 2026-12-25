@@ -16,3 +16,24 @@ CoordinateBounds(points: readonly number[] | Float64Array | readonly (readonly n
 
 **See Also:** [`CoordinateBoundingBox`](CoordinateBoundingBox.md) · [`CountDistinct`](CountDistinct.md) · [`CountDistinctBy`](CountDistinctBy.md) · [`FindKClique`](../f/FindKClique.md) · [`GrowCutComponents`](../g-k/GrowCutComponents.md) · [`LongestCommonSubsequence`](../l/LongestCommonSubsequence.md) · [`MaximalBy`](../m-o/MaximalBy.md) · [`MinimalBy`](../m-o/MinimalBy.md)
 <!-- END GENERATED -->
+
+Min-max extents of a point set.
+
+## Details
+
+- `CoordinateBounds(points, padding?)` returns the `[low, high]` pair per axis of the bounding box (a scalar `padding` grows both sides per axis, a per-axis list controls each axis).
+
+## Examples
+
+### Basic Examples
+
+```ts
+CoordinateBounds([
+  [1, 2],
+  [3, 4],
+]); // => [[1, 3], [2, 4]]
+```
+
+## See Also
+
+[`CoordinateBoundingBox`](CoordinateBoundingBox.md) shifts the extent away from the data.

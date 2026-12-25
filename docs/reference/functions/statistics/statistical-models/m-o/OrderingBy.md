@@ -16,3 +16,21 @@ OrderingBy<T>(list: readonly T[], fn: (item: T, index: number) => unknown, opts?
 
 **See Also:** [`CoordinateBoundingBox`](../a-c/CoordinateBoundingBox.md) · [`CoordinateBounds`](../a-c/CoordinateBounds.md) · [`CountDistinct`](../a-c/CountDistinct.md) · [`CountDistinctBy`](../a-c/CountDistinctBy.md) · [`FindKClique`](../f/FindKClique.md) · [`GrowCutComponents`](../g-k/GrowCutComponents.md) · [`LongestCommonSubsequence`](../l/LongestCommonSubsequence.md) · [`MaximalBy`](MaximalBy.md)
 <!-- END GENERATED -->
+
+Indices that sort a list by its projections.
+
+## Details
+
+- `OrderingBy(list, fn, opts?)` returns the positions that order the list as `SortBy` would (ascending by default; `opts` follows `OrderingByOptions` with descending and stability settings).
+
+## Examples
+
+### Basic Examples
+
+```ts
+OrderingBy(['abc', 'de', 'f'], (s) => s.length); // => [2, 1, 0]
+```
+
+## See Also
+
+[`SortBy`](../s/SortBy.md) returns the sorted elements instead of the positions.

@@ -16,3 +16,21 @@ LinearOffsetFunction(offset: number | readonly number[] | ((index: number, predi
 
 **See Also:** [`CriterionFunction`](../a-c/CriterionFunction.md) · [`DispersionEstimatorFunction`](../d-e/DispersionEstimatorFunction.md) · [`DistanceFunction`](../d-e/DistanceFunction.md) · [`FitDegree`](../f/FitDegree.md) · [`LinkFunction`](LinkFunction.md) · [`Listable`](Listable.md) · [`NominalVariables`](../m-o/NominalVariables.md) · [`PerformanceGoal`](../p-r/PerformanceGoal.md)
 <!-- END GENERATED -->
+
+Linear-offset spec for regression and GLM fits.
+
+## Details
+
+- `LinearOffsetFunction(offset)` wraps the scalar, vector, or per-row `(index, predictors) => number` offset into the frozen `LinearOffsetSpec` that a GLM or regression fit adds to its linear predictor; the spec exposes `kind` and the wrapped `offset`.
+
+## Examples
+
+### Basic Examples
+
+```ts
+LinearOffsetFunction(1).kind; // => 'LinearOffsetFunction'
+```
+
+## See Also
+
+[`LinkFunction`](LinkFunction.md) is the other GLM option wrapper of the file.

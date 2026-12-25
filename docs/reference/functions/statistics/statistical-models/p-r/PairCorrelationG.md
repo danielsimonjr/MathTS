@@ -17,3 +17,30 @@ PairCorrelationG(points: SpatialPointCloud, r: readonly number[], opts?: PairCor
 
 **See Also:** [`DesignMatrix`](../d-e/DesignMatrix.md) · [`HistogramPointDensity`](../g-k/HistogramPointDensity.md) · [`MeanShift`](../m-o/MeanShift.md) · [`NearestNeighborG`](../m-o/NearestNeighborG.md) · [`SmoothPointDensity`](../s/SmoothPointDensity.md) · [`SpatialEstimate`](../s/SpatialEstimate.md) · [`SpatialEstimatorFunction`](../s/SpatialEstimatorFunction.md) · [`SpatialJ`](../s/SpatialJ.md)
 <!-- END GENERATED -->
+
+Pair-correlation function of a point pattern.
+
+## Details
+
+- `PairCorrelationG(points, r, opts?)` estimates the pair-correlation `g(r)`, the normalized density of point pairs at distance `r` (a number or a list; `opts` carries the window and edge-correction settings of `PairCorrelationGOptions`).
+- Under complete spatial randomness `g(r)` approaches `1`; above `1` indicates clustering, below `1` inhibition.
+
+## Examples
+
+### Basic Examples
+
+```ts
+const r = PairCorrelationG(
+  [
+    [0, 0],
+    [1, 1],
+    [2, 2],
+  ],
+  1
+);
+r < 1; // => true
+```
+
+## See Also
+
+[`NearestNeighborG`](../m-o/NearestNeighborG.md) is the nearest-neighbor companion.

@@ -16,3 +16,21 @@ TakeLargest<T = number>(list: readonly T[] | ArrayLike<T>, n: number, opts?: Tak
 
 **See Also:** [`CoordinateBoundingBox`](../a-c/CoordinateBoundingBox.md) · [`CoordinateBounds`](../a-c/CoordinateBounds.md) · [`CountDistinct`](../a-c/CountDistinct.md) · [`CountDistinctBy`](../a-c/CountDistinctBy.md) · [`FindKClique`](../f/FindKClique.md) · [`GrowCutComponents`](../g-k/GrowCutComponents.md) · [`LongestCommonSubsequence`](../l/LongestCommonSubsequence.md) · [`MaximalBy`](../m-o/MaximalBy.md)
 <!-- END GENERATED -->
+
+Largest `n` elements of a list.
+
+## Details
+
+- `TakeLargest(list, n, opts?)` returns the `n` elements in descending order (the natural order of the values, or the projection and comparator of `TakeLargestOptions`); `n = 0` yields an empty list and `n` above the length the sorted list.
+
+## Examples
+
+### Basic Examples
+
+```ts
+TakeLargest([1, 5, 3], 2); // => [5, 3]
+```
+
+## See Also
+
+[`MaximalBy`](../m-o/MaximalBy.md) selects by a projection rather than a count.

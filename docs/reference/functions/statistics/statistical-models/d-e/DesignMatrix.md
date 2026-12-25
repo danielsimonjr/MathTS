@@ -16,3 +16,28 @@ DesignMatrix(data: SpatialPointCloud, basisOrOpts?: readonly DesignBasisTerm[] |
 
 **See Also:** [`HistogramPointDensity`](../g-k/HistogramPointDensity.md) · [`MeanShift`](../m-o/MeanShift.md) · [`NearestNeighborG`](../m-o/NearestNeighborG.md) · [`PairCorrelationG`](../p-r/PairCorrelationG.md) · [`SmoothPointDensity`](../s/SmoothPointDensity.md) · [`SpatialEstimate`](../s/SpatialEstimate.md) · [`SpatialEstimatorFunction`](../s/SpatialEstimatorFunction.md) · [`SpatialJ`](../s/SpatialJ.md)
 <!-- END GENERATED -->
+
+Design matrix over a spatial point cloud and a trend basis.
+
+## Details
+
+- `DesignMatrix(data, basisOrOpts?)` expands the point cloud (one point per row) to the design columns of the trend basis — `basisOrOpts` a term list (`DesignBasisTerm` exponent pairs) or a `DesignMatrixBasisOptions` object (degree, names) — returning the plain `n x m` numeric matrix.
+
+## Examples
+
+### Basic Examples
+
+```ts
+DesignMatrix(
+  [
+    [0, 0],
+    [1, 1],
+    [2, 2],
+  ],
+  { degree: 1 }
+); // => [[1, 0, 0], [1, 1, 1], [1, 2, 2]]
+```
+
+## See Also
+
+[`x2fx`](../t-x/x2fx.md) expands generic predictor matrices.

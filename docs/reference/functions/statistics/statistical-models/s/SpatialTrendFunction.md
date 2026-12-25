@@ -16,3 +16,21 @@ SpatialTrendFunction(spec?: SpatialTrendName | ((point: readonly number[]) => nu
 
 **See Also:** [`CriterionFunction`](../a-c/CriterionFunction.md) · [`DispersionEstimatorFunction`](../d-e/DispersionEstimatorFunction.md) · [`DistanceFunction`](../d-e/DistanceFunction.md) · [`FitDegree`](../f/FitDegree.md) · [`LinearOffsetFunction`](../l/LinearOffsetFunction.md) · [`LinkFunction`](../l/LinkFunction.md) · [`Listable`](../l/Listable.md) · [`NominalVariables`](../m-o/NominalVariables.md)
 <!-- END GENERATED -->
+
+Trend (mean-structure) spec for spatial fitting.
+
+## Details
+
+- `SpatialTrendFunction(spec?)` with a trend name (`'Constant'`, `'Linear'`, `'Quadratic'`, ...) or a custom `(point) => number[]` basis returns the frozen `SpatialTrendSpec` a spatial fit reads as its mean-structure option.
+
+## Examples
+
+### Basic Examples
+
+```ts
+SpatialTrendFunction().kind; // => 'SpatialTrendFunction'
+```
+
+## See Also
+
+[`SpatialNoiseLevel`](SpatialNoiseLevel.md) is the variance spec of the same family.

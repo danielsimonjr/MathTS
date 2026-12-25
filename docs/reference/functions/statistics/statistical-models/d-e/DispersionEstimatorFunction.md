@@ -16,3 +16,21 @@ DispersionEstimatorFunction(spec?: DispersionEstimatorName | ((data: readonly nu
 
 **See Also:** [`CriterionFunction`](../a-c/CriterionFunction.md) · [`DistanceFunction`](DistanceFunction.md) · [`FitDegree`](../f/FitDegree.md) · [`LinearOffsetFunction`](../l/LinearOffsetFunction.md) · [`LinkFunction`](../l/LinkFunction.md) · [`Listable`](../l/Listable.md) · [`NominalVariables`](../m-o/NominalVariables.md) · [`PerformanceGoal`](../p-r/PerformanceGoal.md)
 <!-- END GENERATED -->
+
+Dispersion estimator spec for GLM and count fits.
+
+## Details
+
+- `DispersionEstimatorFunction(spec?)` with a name (`‘Automatic’`, `'PearsonChiSquare'`, `'PearsonChiSquareDegreesOfFreedom'`, ...) or a custom `(data) => number` returns the frozen `DispersionEstimatorSpec` a GLM fit reads as its `EstimatedDispersion` option.
+
+## Examples
+
+### Basic Examples
+
+```ts
+DispersionEstimatorFunction().kind; // => 'DispersionEstimatorFunction'
+```
+
+## See Also
+
+[`LinkFunction`](../l/LinkFunction.md) is the other named spec of the GLM option family.

@@ -16,3 +16,21 @@ FitDegree(degree: number | readonly number[]): FitDegreeSpec
 
 **See Also:** [`CriterionFunction`](../a-c/CriterionFunction.md) · [`DispersionEstimatorFunction`](../d-e/DispersionEstimatorFunction.md) · [`DistanceFunction`](../d-e/DistanceFunction.md) · [`LinearOffsetFunction`](../l/LinearOffsetFunction.md) · [`LinkFunction`](../l/LinkFunction.md) · [`Listable`](../l/Listable.md) · [`NominalVariables`](../m-o/NominalVariables.md) · [`PerformanceGoal`](../p-r/PerformanceGoal.md)
 <!-- END GENERATED -->
+
+Degree-spec of a polynomial trend fit.
+
+## Details
+
+- `FitDegree(degree)` wraps a fixed degree (a number) or a candidate list for an automatic-degree search into the frozen `FitDegreeSpec` a spatial or trend fit reads as its degree option.
+
+## Examples
+
+### Basic Examples
+
+```ts
+FitDegree(2).degree; // => 2
+```
+
+## See Also
+
+[`PolynomialModel`](../p-r/PolynomialModel.md) declares the full polynomial model instead.
