@@ -29,7 +29,7 @@ Western Electric and Nelson control-chart rules over a charted series.
 ### Basic Examples
 
 ```ts
-controlrules('we1', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, 1).anyViolation; // => false
+controlrules('we1', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0, 1).violations[0][0]; // => false
 ```
 
 ## See Also
