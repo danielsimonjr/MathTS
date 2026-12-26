@@ -19,6 +19,54 @@ on `[1e16, 1, -1e16]`. Naive and pairwise summation give zero.
 including signed zero. NaNs are compared by class. The seeded samples
 exercise tails, block boundaries, shifts, slices, and extreme magnitudes.
 
+<details>
+<summary>Kernel examples using Float directly</summary>
+
+The same generic definitions also work with Lean's `Float`. The following
+examples compare raw bits for both sum variants, the compensated sum and
+a scaled norm. They use kernel reduction. Save the snippet as `Native.lean`
+under `lean/lake` and run `lake env lean -DwarningAsError=true Native.lean`
+there after building `MathTS.Num.Stable`.
+
+```lean
+import MathTS.Num.Stable
+open MathTS.Num.Stable
+
+def fops : Operations Float where
+  zero := 0
+  one := 1
+  nan := Float.ofBits 0x7ff8000000000000
+  inf := Float.ofBits 0x7ff0000000000000
+  add := (· + ·)
+  sub := (· - ·)
+  mul := (· * ·)
+  div := (· / ·)
+  abs := Float.abs
+  sqrt := Float.sqrt
+  isZero := (· == 0)
+  isNaN := Float.isNaN
+  isInf := Float.isInf
+  le := fun a b => decide (a ≤ b)
+  lt := fun a b => decide (a < b)
+
+def xs : Array Float := #[10000000000000000, 1, -10000000000000000]
+
+set_option maxHeartbeats 4000000 in
+example : (neumaierSum fops xs).toBits = 0x3ff0000000000000 := by decide +kernel
+
+set_option maxHeartbeats 4000000 in
+example : (pairwiseSum fops.zero fops.add (fun i => xs[i]!) 0 3).toBits = 0 := by decide +kernel
+
+set_option maxHeartbeats 4000000 in
+example : (norm2 fops #[3,4]).toBits = 0x4014000000000000 := by decide +kernel
+
+set_option maxHeartbeats 4000000 in
+example : (pairwiseSumChecked fops.zero fops.add (fun i => some xs[i]!) 3).map Float.toBits =
+    some 0 := by decide +kernel
+```
+
+</details>
+
 ## Norm overflow
 
 Let a = 8927481135601791 and b = 1195708571551120. Their squares sum to
@@ -41,14 +89,105 @@ absolute values. Each leaf contributes through a product of at most d
 rounding factors. The base block contributes at most 20 levels and each
 recursive split adds one. Cancellation can make relative error arbitrarily
 large. A formal rounding-error proof needs further lemmas about binary64
-addition. FloatSpec would require a separate Mathlib project and a toolchain
-compatibility review.
+addition. The experiment below checks just the rounding step.
 
 Parallel workers use the same lane pattern for each chunk but sum the
 partials in a different tree. With two equal chunks,
 `[1e16, 0, -1e16, 1]` gives zero after combining partials and one in the
 sequential tail. Norm partials also group rounding differently and omit
 the raw inputs required for the exact overflow check.
+
+## Choosing a rounding proof for pairwiseSum
+
+In a two-minute feasibility check for #3037, we spent 86 seconds on the
+Lean probes and dependency inspection. The final timings are single wall-clock
+measurements on a shared Linux worker with Lean 4.37.1.
+
+**Core Lean.** Start with the exact nonnegative significand `m + r/q`, where
+`0 ≤ r < q`. The probe calls the implementation of round-to-nearest-even in
+`Float.Model`. It proves an error of at most half a unit in the last place,
+including ties. For `m ≥ 2^52` this gives relative error at most `2^-53`.
+It also checks that the round and sticky bits encode the same rounding
+decision and that shifting right once preserves the classification of the
+discarded fraction. Checking the snippet took 2.301 seconds. The axiom
+report for the bound and shift used only `propext`, `Classical.choice` and
+`Quot.sound`. The residual-bit equivalence used no axioms.
+
+**FloatSpec.** At [revision 158263e](https://github.com/Beneficial-AI-Foundation/FloatSpec/tree/158263e983ec3925e02b10f5b312498bf414e0f1),
+[`FLT_plus_error_N_ex`](https://github.com/Beneficial-AI-Foundation/FloatSpec/blob/158263e983ec3925e02b10f5b312498bf414e0f1/FloatSpec/src/Prop/Plus_error.lean#L734)
+already states a relative bound for the nearest-rounded sum of two values
+in its real-number format. Its `lean-toolchain` and `lakefile.lean` pin Lean,
+Mathlib and CSLib to `v4.34.0-rc2`. In the dependency-free environment,
+`import FloatSpec.src.Prop.Plus_error` stopped at module lookup in 1.021 seconds.
+This measures only the missing dependency. We did not build FloatSpec or
+establish whether it compiles after a toolchain upgrade. Even after a port,
+using this lemma requires relating its real-valued rounding operation to
+`Float.Model.add`, including ties, gradual underflow and the finite range.
+
+**Decision.** Continue with core Lean for this reduction. Keep any FloatSpec
+port in the separate Mathlib experiment (#3040). The next proof needs to
+connect exponent alignment, repeated shifts, normalization and packing to
+the one-step bound. Sums too small to be normal require a separate argument
+using exact integer multiples of the smallest subnormal. Finally propagate
+the local bounds through the actual tree and prove the depth bound including
+the eight lanes and the tail. The snippet is an experiment outside the
+audited theorem inventory. It proves neither an error bound for a complete
+binary64 addition nor the conditional estimate for the whole tree.
+
+<details>
+<summary>Reproduce the core probe with lean -DwarningAsError=true Probe.lean</summary>
+
+```lean
+import Init.Data.Float.Model
+open Float.Model.UnpackedFloat
+
+def dist (a b : Nat) := a - b + (b - a)
+
+def classify (r q : Nat) : Accuracy :=
+  if r = 0 then .exact
+  else if 2 * r < q then .inexact .lt
+  else if 2 * r = q then .inexact .eq
+  else .inexact .gt
+
+theorem halfUnit (m r q : Nat) (h : r < q) :
+    let y := Accuracy.roundToNearestEven m (classify r q)
+    2 * dist (y * q) (m * q + r) ≤ q := by
+  simp only [classify]
+  repeat' split
+  all_goals simp only [Accuracy.roundToNearestEven, Nat.add_mul, Nat.one_mul, dist]
+  all_goals
+    first | omega | (have he : m % 2 = 0 ∨ m % 2 = 1 := by omega
+                     rcases he with he | he <;> simp only [he, Nat.zero_mul, Nat.one_mul] <;> omega)
+
+theorem normalized (m r q : Nat) (h : r < q) (hi : 2^52 ≤ m) :
+    let y := Accuracy.roundToNearestEven m (classify r q)
+    2^53 * dist (y * q) (m * q + r) ≤ m * q + r := by
+  have bound := Nat.mul_le_mul_left (2^52) (halfUnit m r q h)
+  have low := Nat.mul_le_mul_right q hi
+  omega
+#print axioms normalized
+
+theorem residualBits (m : Nat) (a : Accuracy) :
+    (ExtendedMantissa.ofMantissaAndAccuracy m a).roundedMantissa =
+      Accuracy.roundToNearestEven m a := by
+  cases a with
+  | exact => rfl
+  | inexact o => cases o <;> rfl
+#print axioms residualBits
+
+theorem shiftOne (m r q : Nat) (h : r < q) :
+    (ExtendedMantissa.ofMantissaAndAccuracy m (classify r q)).shiftRightOne.accuracy =
+      classify ((m % 2) * q + r) (2 * q) := by
+  have hp : m % 2 = 0 ∨ m % 2 = 1 := by omega
+  rcases hp with hp | hp <;>
+    simp only [hp, Nat.one_mul, Nat.zero_mul, Nat.zero_add, classify]
+  all_goals repeat' split
+  all_goals first | omega | simp [ExtendedMantissa.shiftRightOne, ExtendedMantissa.accuracy,
+    ExtendedMantissa.ofMantissaAndAccuracy, hp]
+#print axioms shiftOne
+```
+
+</details>
 
 ## Verification
 
